@@ -1,12 +1,14 @@
 pkgbase = r-derfinderhelper
 	pkgdesc = derfinder helper package
-	pkgver = 1.48.0
+	pkgver = 1.48.3
 	pkgrel = 1
 	url = https://bioconductor.org/packages/derfinderHelper
 	arch = any
 	license = Artistic2.0
 	depends = r
+	depends = r-cli
 	depends = r-iranges
+	depends = r-rlang
 	depends = r-s4vectors
 	optdepends = r-biocstyle
 	optdepends = r-covr
@@ -15,7 +17,7 @@ pkgbase = r-derfinderhelper
 	optdepends = r-rmarkdown
 	optdepends = r-sessioninfo
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/derfinderHelper_1.48.0.tar.gz
-	sha256sums = 5c36b13a74c85079456c0bee377503d07b76bc6f89fd2cf5b2fe154b928ce4c3
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/derfinderHelper_1.48.3.tar.gz
+	sha256sums = d7280ac4eea9b61ba488a01d5f9fd50842ad9a21e2db51d74f3420bfefc828be
 
 pkgname = r-derfinderhelper

@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=derfinderHelper
-_pkgver=1.48.0
+_pkgver=1.48.3
 pkgname=r-${_pkgname,,}
-pkgver=1.48.0
+pkgver=1.48.3
 pkgrel=1
 pkgdesc='derfinder helper package'
 arch=('any')
@@ -11,7 +11,9 @@ url="https://bioconductor.org/packages/${_pkgname}"
 license=('Artistic2.0')
 depends=(
   r
+  r-cli
   r-iranges
+  r-rlang
   r-s4vectors
 )
 optdepends=(
@@ -24,7 +26,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('5c36b13a74c85079456c0bee377503d07b76bc6f89fd2cf5b2fe154b928ce4c3')
+sha256sums=('d7280ac4eea9b61ba488a01d5f9fd50842ad9a21e2db51d74f3420bfefc828be')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
