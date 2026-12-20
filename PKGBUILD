@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=paseo
-pkgver=0.21.6
+pkgver=0.22.1
 pkgrel=1
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (built from source, runs on system Electron)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
     'trace-desktop.mjs'
     'system-electron-paths.patch'
 )
-sha256sums=('d6b17af3ca35fd10eead89992a519b64523f45c3ca4bbd205ef8a49722c5cd49'
+sha256sums=('0963ffb5e6b5c13515b4eb31bc24222f3fa58d5036b662c360d4f97b7c2d549c'
             'f9e194a879a87d87021ad06f489a9e4197ded629055a38e2da3557a423785de4'
             '2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8'
             'df0d01b98ac405c5c25edbb91d61bb9e05355a57e0e652e00823d6331618d686'
@@ -89,6 +89,9 @@ prepare() {
     # onnxruntime binary downloads — mirrors upstream nix/desktop-package.nix).
     export npm_config_cache="${srcdir}/npm-cache"
     export npm_config_update_notifier=false
+    # npm 12 blocks URL tarball deps by default. packages/protocol declares
+    # zod-aot as a GitHub release tarball (workspace manifest), so allow it.
+    export npm_config_allow_remote=root
     # Survive transient registry ECONNRESETs (npm defaults to only 2 retries).
     export npm_config_fetch_retries=5
     export npm_config_fetch_retry_mintimeout=20000
