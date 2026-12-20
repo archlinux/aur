@@ -152,6 +152,41 @@ function patchTray(rel, source) {
   return source.replace(TRAY_ORIGINAL, TRAY_PATCHED);
 }
 
+// 3.1.27 起主进程入口换成 esbuild 打包的 dist/main/bundle/index.cjs，
+// dist/main/modules/tray/index.js 只剩没人加载的源码副本：只改后者的话
+// 运行时仍是上游的 setContextMenu(null)，托盘菜单为空、关闭窗口后无法退出。
+const TRAY_BUNDLE_ORIGINAL = `  t.setContextMenu(null);
+  t.on("click", () => {
+    bringToFront();
+  });
+  t.on("right-click", () => {
+    t.popUpContextMenu(createContextMenu());
+  });`;
+
+const TRAY_BUNDLE_PATCHED = `  if (process.platform === "linux") {
+    t.setContextMenu(createContextMenu());
+    t.on("click", () => {
+      bringToFront();
+    });
+    return;
+  }
+  t.setContextMenu(null);
+  t.on("click", () => {
+    bringToFront();
+  });
+  t.on("right-click", () => {
+    t.popUpContextMenu(createContextMenu());
+  });`;
+
+function patchTrayBundle(rel, source) {
+  const hits = source.split(TRAY_BUNDLE_ORIGINAL).length - 1;
+  if (hits !== 1) {
+    throw new Error(`tray bundle patch point count ${hits} in ${rel}`);
+  }
+  patched++;
+  return source.replace(TRAY_BUNDLE_ORIGINAL, TRAY_BUNDLE_PATCHED);
+}
+
 function main() {
   const { fd, header, dataOffset } = readHeader(asarPath);
   const packed = collectPacked(header);
@@ -168,6 +203,7 @@ function main() {
     if (isPkg) out = patchPackageName(item.rel, source);
     else if (mode === 'intl' && (isEnv || isJs)) out = patchIntl(item.rel, source);
     if (item.rel === 'dist/main/modules/tray/index.js') out = patchTray(item.rel, out);
+    if (item.rel === 'dist/main/bundle/index.cjs') out = patchTrayBundle(item.rel, out);
     if (out !== source) {
       item.patched = Buffer.from(out, 'utf8');
     } else if (mode === 'cn' && isEnv) {
@@ -183,8 +219,15 @@ function main() {
   }
 
   const trayItem = packed.find((i) => i.rel === 'dist/main/modules/tray/index.js');
-  if (!trayItem || !trayItem.patched) {
+  if (trayItem && !trayItem.patched) {
     throw new Error('tray module was not patched (asar layout changed)');
+  }
+
+  // 实际被 electron 加载的入口必须带上托盘补丁，否则托盘菜单又会消失。
+  const mainRel = JSON.parse(pkgItem.patched.toString('utf8')).main.replace(/^\.\//, '');
+  const mainItem = packed.find((i) => i.rel === mainRel);
+  if (!mainItem || !mainItem.patched) {
+    throw new Error(`main entry ${mainRel} was not patched (tray menu would be empty)`);
   }
 
   if (mode === 'intl') {
