@@ -2,7 +2,7 @@
 
 pkgname=python-nativeres
 _origpkgname=nativeres
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Descale analysis tools for VapourSynth"
 arch=("x86_64")
@@ -27,7 +27,7 @@ makedepends=(
 	"python-versioningit"
 )
 source=("https://files.pythonhosted.org/packages/source/n/${_origpkgname}/${_origpkgname}-${pkgver}.tar.gz")
-sha256sums=('364f049820a2622cdf1999a9cad7c620f768a6bbff483c89414996e73dbf442e')
+sha256sums=('902c03d7d474432d1d50412fda172b32c49f8461b327afd6b5cc2630fefbcd42')
 
 package() {
 	cd "${_origpkgname}-${pkgver}" || exit
