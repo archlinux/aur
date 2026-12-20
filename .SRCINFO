@@ -1,10 +1,11 @@
 pkgbase = capsimage
 	pkgdesc = Library to access IPF and CTR files
 	pkgver = 5.21
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.kryoflux.com/
 	arch = x86_64
 	license = custom:SPS License
+	makedepends = cmake
 	depends = gcc-libs
 	provides = libcapsimage.so=5-64
 	source = https://www.kryoflux.com/download/spsdeclib_5.21_source.zip
