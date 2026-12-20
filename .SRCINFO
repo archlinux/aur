@@ -1,6 +1,6 @@
 pkgbase = realfilter
-	pkgdesc = PipeWire AEC and noise suppression plugins with LV2 and offline CLI
-	pkgver = 0.2.0
+	pkgdesc = PipeWire AEC and noise suppression plugins with LV2, offline CLI and settings window
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/gotenksIN/realfilter
 	arch = x86_64
@@ -17,8 +17,15 @@ pkgbase = realfilter
 	depends = libsndfile
 	depends = libpipewire
 	depends = libstdc++
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
 	depends = pipewire-audio
-	source = realfilter-0.2.0.tar.gz::https://github.com/gotenksIN/realfilter/archive/v0.2.0.tar.gz
-	sha256sums = e4c438770c1700737adfa7c9441513a99a23b99eeb52c131c3c34d21c4777792
+	depends = wayland
+	optdepends = vulkan-icd-loader: GPU drawing for realfilter-gui
+	source = realfilter-0.3.0.tar.gz::https://github.com/gotenksIN/realfilter/archive/v0.3.0.tar.gz
+	source = realfilter-gui-0.3.0::https://github.com/gotenksIN/realfilter/releases/download/v0.3.0/realfilter-gui-0.3.0-x86_64-linux-gnu
+	sha256sums = ce5796a7098c867ce0f8564f2b4a16362abea0befbd04ed15276afda43fce6c6
+	sha256sums = f17bdbe0f0a4dd8641cad8ed3f302500dc60567b67737d15ef342a738cd0c378
 
 pkgname = realfilter
