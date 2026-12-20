@@ -11,7 +11,6 @@ license=('MIT')
 backup=('etc/conf.d/beellama.conf')
 depends=(
   'cuda'
-  'curl'
   'gcc-libs'
   'glibc'
   'nvidia-utils'
