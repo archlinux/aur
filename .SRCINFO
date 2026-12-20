@@ -1,6 +1,6 @@
 pkgbase = mcbtodo
 	pkgdesc = Local-first task and workflow manager with terminal and desktop interfaces
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo
 	arch = x86_64
@@ -21,7 +21,8 @@ pkgbase = mcbtodo
 	depends = libx11
 	depends = vulkan-icd-loader
 	depends = vulkan-driver
-	source = mcbtodo-0.6.0-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.6.0/mcbtodo-0.6.0-source.tar.gz
-	sha256sums = 9a50aab724bd864e3a9a4a55d3fd16ef04775f00ec0cd4c595c001ec10778150
+	options = !lto
+	source = mcbtodo-0.7.0-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.7.0/mcbtodo-0.7.0-source.tar.gz
+	sha256sums = 1f292d6f21e6c4e41f13f0a9c1708c02fabc580a3e2eef1ac88358a3ff2f8f05
 
 pkgname = mcbtodo
