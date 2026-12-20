@@ -1,6 +1,6 @@
 # Maintainer: gimgiwer
 pkgname=fwbridge-git
-pkgver=r13.g29ee21a
+pkgver=r15.g33c1ca3
 pkgrel=1
 pkgdesc='Development version of the OEM Windows BIOS/UEFI package bridge for fwupd'
 arch=('x86_64')
