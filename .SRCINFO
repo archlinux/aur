@@ -1,22 +1,22 @@
 pkgbase = edikt-bin
 	pkgdesc = Lossless, format-preserving editor for configuration files
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/jhheider/edikt
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
-	provides = edikt=0.9.0
+	provides = edikt=0.10.0
 	conflicts = edikt
 	options = !strip
 	options = !debug
-	source = edikt-0.9.0-LICENSE-MIT::https://raw.githubusercontent.com/jhheider/edikt/v0.9.0/LICENSE-MIT
-	source = edikt-0.9.0-LICENSE-APACHE::https://raw.githubusercontent.com/jhheider/edikt/v0.9.0/LICENSE-APACHE
+	source = edikt-0.10.0-LICENSE-MIT::https://raw.githubusercontent.com/jhheider/edikt/v0.10.0/LICENSE-MIT
+	source = edikt-0.10.0-LICENSE-APACHE::https://raw.githubusercontent.com/jhheider/edikt/v0.10.0/LICENSE-APACHE
 	sha256sums = 00ec7c3870c5123baf6812024c02736f69d156a3634b1a57cfd754e873148f44
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = edikt-0.9.0-linux-x86_64.tar.gz::https://github.com/jhheider/edikt/releases/download/v0.9.0/edikt-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8fb238f76c45b7fe282e4c2ed5442dce0dd8a87997f5fb9eb1176edaa5d0dfc9
-	source_aarch64 = edikt-0.9.0-linux-aarch64.tar.gz::https://github.com/jhheider/edikt/releases/download/v0.9.0/edikt-linux-aarch64.tar.gz
-	sha256sums_aarch64 = b33a57873d464cd9f7c25ada7b95e6a37cd12633bdd6b487820b7722b95082c1
+	source_x86_64 = edikt-0.10.0-linux-x86_64.tar.gz::https://github.com/jhheider/edikt/releases/download/v0.10.0/edikt-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 703fe11f2afc267340d091a9b085759fcbd94147f5f0a2416c164f662eff2d6b
+	source_aarch64 = edikt-0.10.0-linux-aarch64.tar.gz::https://github.com/jhheider/edikt/releases/download/v0.10.0/edikt-linux-aarch64.tar.gz
+	sha256sums_aarch64 = bebbf4d1191c363ac858cf5f8ab644ce27e0f64cf91f5c87788ea101a6e1185a
 
 pkgname = edikt-bin
