@@ -1,6 +1,6 @@
 pkgbase = emdash-bin
 	pkgdesc = Run multiple coding agents in parallel
-	pkgver = 1.2.19
+	pkgver = 1.2.20
 	pkgrel = 1
 	url = https://emdash.sh
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = emdash-bin
 	conflicts = emdash
 	options = !strip
 	options = !debug
-	source = emdash-bin-1.2.19.deb::https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-amd64.deb
-	sha256sums = a45d6d40f97c73d56d5572d598a7fc30aa309cc5c75d9dcce7015cde4792b0a6
+	source = emdash-bin-1.2.20.deb::https://github.com/generalaction/emdash/releases/download/v1.2.20/emdash-amd64.deb
+	sha256sums = f73498bfb95be86d854e7fa2b847599316be7993eedf5cfde94afe647e3a42ec
 
 pkgname = emdash-bin
