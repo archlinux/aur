@@ -571,7 +571,7 @@ index 0000000..2d7e2ee
 +if __name__ == "__main__":
 +    raise SystemExit(main())
 diff --git a/wall-it-weather-overlay.py b/wall-it-weather-overlay.py
-index a29171a..b22b803 100755
+index e9a97b9..21dd12e 100755
 --- a/wall-it-weather-overlay.py
 +++ b/wall-it-weather-overlay.py
 @@ -35,6 +35,8 @@ import json
@@ -701,7 +701,7 @@ index a29171a..b22b803 100755
          self.area.set_has_depth_buffer(False)
          self.area.set_has_stencil_buffer(False)
          try:
-@@ -826,14 +854,40 @@ class GLView:
+@@ -826,6 +854,23 @@ class GLView:
          self.area.connect("render", self.on_render)
          self.area.connect("unrealize", self.on_unrealize)
  
@@ -725,25 +725,7 @@ index a29171a..b22b803 100755
      # ── GL lifecycle ─────────────────────────────────────────────────────────
      def on_realize(self, area):
          area.make_current()
-         if area.get_error() is not None:
-             print(f"\u274c GLArea error: {area.get_error()}")
-+            self.app.fail()
-             return
-         try:
--            self.ctx = moderngl.create_context(require=330)
-+            # GTK already owns the current EGL context. create_context() can
-+            # fall back to GLX after the first window populates ModernGL's
-+            # default cache. Explicit initialization attaches a NEW wrapper to
-+            # this GLArea's current context, including on the second monitor.
-+            # Do not use standalone=True: that would replace GTK's context.
-+            moderngl.init_context()
-+            self.ctx = moderngl.get_context()
-+            if self.ctx.version_code < 330:
-+                raise RuntimeError("Weather shaders require OpenGL 3.3 or newer")
-         except Exception as exc:
-             print(f"\u274c Failed to create GL context: {exc}")
-             self.app.fail()
-@@ -850,6 +904,7 @@ class GLView:
+@@ -862,6 +907,7 @@ class GLView:
          self._upload_texture()
  
      def on_unrealize(self, area):
@@ -751,7 +733,7 @@ index a29171a..b22b803 100755
          for vao in self.vaos.values():
              try:
                  vao.release()
-@@ -879,24 +934,21 @@ class GLView:
+@@ -891,24 +937,21 @@ class GLView:
              except Exception:
                  pass
              self.texture = None
@@ -783,7 +765,7 @@ index a29171a..b22b803 100755
              self._upload_texture()
  
          scale = area.get_scale_factor() or 1
-@@ -914,6 +966,9 @@ class GLView:
+@@ -926,6 +969,9 @@ class GLView:
  
          t = self.app.elapsed()
          for effect, params in self.app.effects:
@@ -793,7 +775,7 @@ index a29171a..b22b803 100755
              prog = self.programs.get(effect)
              vao = self.vaos.get(effect)
              if prog is None or vao is None:
-@@ -945,13 +1000,12 @@ class WeatherOverlay:
+@@ -957,13 +1003,12 @@ class WeatherOverlay:
      def __init__(self, force=None):
          self.force = force
          self.effects = resolve_effects(force)
@@ -809,7 +791,7 @@ index a29171a..b22b803 100755
          self.app = Gtk.Application(application_id="dev.wallit.WeatherOverlay")
          self.app.connect("activate", self.on_activate)
  
-@@ -1014,7 +1068,8 @@ class WeatherOverlay:
+@@ -1026,7 +1071,8 @@ class WeatherOverlay:
              except Exception:
                  pass
  
@@ -819,7 +801,7 @@ index a29171a..b22b803 100755
              win.set_child(view.area)
              win.connect("map", self._on_map)
              win.present()
-@@ -1054,14 +1109,11 @@ class WeatherOverlay:
+@@ -1066,14 +1112,11 @@ class WeatherOverlay:
          return GLib.SOURCE_CONTINUE
  
      def _check_wallpaper(self):
@@ -839,7 +821,7 @@ index a29171a..b22b803 100755
          return GLib.SOURCE_CONTINUE
  
      def _refresh_weather(self):
-@@ -1080,6 +1132,7 @@ class WeatherOverlay:
+@@ -1092,6 +1135,7 @@ class WeatherOverlay:
  
      # ── shutdown ─────────────────────────────────────────────────────────────
      def fail(self):
@@ -847,7 +829,7 @@ index a29171a..b22b803 100755
          if not self._stopping:
              print("\u274c GPU initialisation failed - exiting")
              self.quit()
-@@ -1096,7 +1149,8 @@ class WeatherOverlay:
+@@ -1108,7 +1152,8 @@ class WeatherOverlay:
          self.app.quit()
  
      def run(self):

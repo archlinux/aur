@@ -1,6 +1,6 @@
 pkgname=wall-it-git
 pkgver=2.1.0.r24.g5f72f74
-pkgrel=5
+pkgrel=8
 pkgdesc="Professional modular wallpaper manager for Wayland and X11 desktops"
 arch=('any')
 url="https://github.com/DiscoCevapi/Wall-IT"
@@ -27,22 +27,27 @@ makedepends=('git')
 provides=('wall-it')
 conflicts=('wall-it')
 source=("git+${url}.git"
+        'wall-it-egl-context.patch'
         'wall-it-weather-fixes.patch')
 sha256sums=('SKIP'
-            '71a323eae13640c941554bf820a967925c8ff549f9f59c806f372973301b9a7e')
+            'dc706f17fc36c6d0fb014d1a2735187ebb0db1bf24055c8c15faf5e7dee9569d'
+            '4dd3da5fb58fd95c2ccea3cedc2dbba9c99ddaf9feb5485096aebb08321aa704')
 
 prepare() {
   local _src="${srcdir}/Wall-IT"
-  local _patch="${srcdir}/wall-it-weather-fixes.patch"
-  # Temporary downstream fixes: https://github.com/DiscoCevapi/Wall-IT/pull/1
+  local _patch
+  # Keep the upstream EGL fix separate from the remaining downstream fixes:
+  # https://github.com/DiscoCevapi/Wall-IT/pull/1
   # Check runtime/docs only: added test files can grow after the upstream merge,
   # making a reverse deletion check fail even though all shipped fixes exist.
-  if git -C "${_src}" apply --reverse --check --exclude='tests/*' "${_patch}" 2>/dev/null; then
-    printf 'Weather UI and renderer fixes already present upstream.\n'
-  else
-    git -C "${_src}" apply --check "${_patch}"
-    git -C "${_src}" apply "${_patch}"
-  fi
+  for _patch in "${srcdir}/wall-it-egl-context.patch" "${srcdir}/wall-it-weather-fixes.patch"; do
+    if git -C "${_src}" apply --reverse --check --exclude='tests/*' "${_patch}" 2>/dev/null; then
+      printf 'Weather fixes already present: %s\n' "${_patch##*/}"
+    else
+      git -C "${_src}" apply --check "${_patch}" || return
+      git -C "${_src}" apply "${_patch}" || return
+    fi
+  done
 }
 
 pkgver() {
