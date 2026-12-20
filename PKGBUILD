@@ -2,7 +2,7 @@
 
 pkgname=beellama.cpp-cuda
 _pkgname=beellama.cpp
-pkgver=0.5.0
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="DFlash & TurboQuant fork of llama.cpp — up to 3x faster generation and 7.5x more KV cache (CUDA)"
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=(
   "beellama.conf"
   "beellama.service"
 )
-sha256sums=('1140c1aa17cc02f1dc7ce129f515c8f27b82940e6d3fcaeb359b3c568d9f08ce'
+sha256sums=('1faf4f9e4ba7441dd55c2a8e0d3d0a4d840e39b7af64b8cefb928958209490a9'
             '53fa70cfe40cb8a3ca432590e4f76561df0f129a31b121c9b4b34af0da7c4d87'
             'b019eb0dbc511f0e411214650184d1fb1fb39a40bce0f418d53dd71bf244e01b')
 
