@@ -1,7 +1,7 @@
 # Maintainer: a821 at mail de
 
 pkgname=python-pynndescent
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Simple fast approximate nearest neighbor search"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools
 checkdepends=('python-pytest')
 source=("https://pypi.io/packages/source/p/pynndescent/pynndescent-${pkgver}.tar.gz"
         "fix-tests.patch")
-sha256sums=('8d59474808002a23d790bcfd7722ef15a5d8068aa828ea34b56adbcc61176e90'
+sha256sums=('98948cccf3dae8664b026cf95c457e45eb71e8dff813117cc45472a8f75a5601'
             '728d7f537c30df4ee7171d8be1e6dc96c4365f391470baab786429cbf638daa6')
 
 prepare() {
