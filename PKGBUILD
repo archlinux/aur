@@ -2,7 +2,7 @@
 _base=xeus-python-shell
 pkgname=python-${_base}
 pkgdesc="The xeus-python core python logic"
-pkgver=0.8.1
+pkgver=0.9.1
 pkgrel=1
 arch=(any)
 url="https://github.com/jupyter-xeus/${_base}"
@@ -12,7 +12,7 @@ makedepends=(python-build python-installer python-setuptools python-wheel)
 optdepends=('ipython: IPython support'
   'python-pyjs: wasm support')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('e57bc7a1668b06cad6ca107c350e672c7f5368c6127952ba97cb25382ae39d391a47607ecc2dbf18771b288e590e526c301c779a928291ed810ddd1dee346342')
+sha512sums=('ae63e9a7d2a1ef89eb15fc52a0a9682ea17b5180ed7331fd7d1df3f321c76fe2737a87285fd65ceafccc2600ac705f26c8f518e5419928984651a28f30bbccc8')
 
 build() {
   cd ${_base}-${pkgver}

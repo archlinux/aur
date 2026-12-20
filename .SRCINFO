@@ -1,6 +1,6 @@
 pkgbase = python-xeus-python-shell
 	pkgdesc = The xeus-python core python logic
-	pkgver = 0.8.1
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/jupyter-xeus/xeus-python-shell
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-xeus-python-shell
 	depends = python-debugpy
 	optdepends = ipython: IPython support
 	optdepends = python-pyjs: wasm support
-	source = xeus-python-shell-0.8.1.tar.gz::https://github.com/jupyter-xeus/xeus-python-shell/archive/0.8.1.tar.gz
-	sha512sums = e57bc7a1668b06cad6ca107c350e672c7f5368c6127952ba97cb25382ae39d391a47607ecc2dbf18771b288e590e526c301c779a928291ed810ddd1dee346342
+	source = xeus-python-shell-0.9.1.tar.gz::https://github.com/jupyter-xeus/xeus-python-shell/archive/0.9.1.tar.gz
+	sha512sums = ae63e9a7d2a1ef89eb15fc52a0a9682ea17b5180ed7331fd7d1df3f321c76fe2737a87285fd65ceafccc2600ac705f26c8f518e5419928984651a28f30bbccc8
 
 pkgname = python-xeus-python-shell
