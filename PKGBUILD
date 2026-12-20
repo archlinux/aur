@@ -5,7 +5,7 @@
 # the source of truth to copy from. See ../README.md for the publish
 # procedure.
 pkgname=tesseract-matrix-git
-pkgver=0.9.10.r0.gd0a11f9c
+pkgver=0.9.11.r0.ge42ce52d
 pkgrel=1
 pkgdesc="Cross-platform Matrix chat client (latest git build)"
 arch=('x86_64')
