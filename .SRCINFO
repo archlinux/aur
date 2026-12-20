@@ -1,6 +1,6 @@
 pkgbase = corralctl-bin
 	pkgdesc = Clone and organise repositories from GitHub, GitLab, Gitea, Forgejo, Codeberg and Bitbucket, and serve them to AI agents over MCP
-	pkgver = 0.0.66
+	pkgver = 0.0.67
 	pkgrel = 1
 	url = https://github.com/sebastienrousseau/corralctl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = corralctl-bin
 	depends = git
 	provides = corralctl
 	conflicts = corralctl
-	source_x86_64 = corralctl-bin-0.0.66-x86_64.tar.gz::https://github.com/sebastienrousseau/corralctl/releases/download/v0.0.66/corralctl_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 70898a635cc34314030f186c01a1cbcb2ef436e78abc3ee704f9200cec8c2dd5
-	source_aarch64 = corralctl-bin-0.0.66-aarch64.tar.gz::https://github.com/sebastienrousseau/corralctl/releases/download/v0.0.66/corralctl_Linux_arm64.tar.gz
-	sha256sums_aarch64 = a7d80a1d3cf1282328b8d1cefd701bac0124f266f747e43f1ec3bef91cae68f1
+	source_x86_64 = corralctl-bin-0.0.67-x86_64.tar.gz::https://github.com/sebastienrousseau/corralctl/releases/download/v0.0.67/corralctl_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = f10acf131548577ceccb82ac530b4e2c7188bbe4aae022eab0477bbf29324ef9
+	source_aarch64 = corralctl-bin-0.0.67-aarch64.tar.gz::https://github.com/sebastienrousseau/corralctl/releases/download/v0.0.67/corralctl_Linux_arm64.tar.gz
+	sha256sums_aarch64 = e0b600fc1118a60dda57e441a865926f7cbcd7c9a51234de793fedcb27e3cd22
 
 pkgname = corralctl-bin
