@@ -1,19 +1,19 @@
 pkgbase = kubedb-bin
 	pkgdesc = Painlessly work with Kubernetes databases
-	pkgver = 1.20.1
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://github.com/clevyr/kubedb
 	license = GPL-3.0
 	conflicts = kubedb
 	provides = kubedb
 	arch = aarch64
-	source_aarch64 = https://github.com/clevyr/kubedb/releases/download/v1.20.1/kubedb_1.20.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 736282f8f6168ec6e87ec2ef05cb6f082d313f3dde34a244d8b4db223a7ba524
+	source_aarch64 = kubedb-bin_1.21.0_aarch64.tar.gz::https://github.com/clevyr/kubedb/releases/download/v1.21.0/kubedb_1.21.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4b914ce75ed02052ea0db26f8d024b04fcf1aab4c7aa41f0a017f5e4aa7f4b87
 	arch = armv7h
-	source_armv7h = https://github.com/clevyr/kubedb/releases/download/v1.20.1/kubedb_1.20.1_linux_armv7.tar.gz
-	sha256sums_armv7h = 6825e722f3abc8fd46b843ff7186b7b6d8a7b1f2948540b595f484e153535b2a
+	source_armv7h = kubedb-bin_1.21.0_armv7h.tar.gz::https://github.com/clevyr/kubedb/releases/download/v1.21.0/kubedb_1.21.0_linux_armv7.tar.gz
+	sha256sums_armv7h = b070739b304d4307f06282b7f2124ea502e113e31fb4b77f57c5905e4bc399d1
 	arch = x86_64
-	source_x86_64 = https://github.com/clevyr/kubedb/releases/download/v1.20.1/kubedb_1.20.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = ec7d659ea94bb6d750d1b79f8c195965c225742f40d9683a7357c449e2cef11b
+	source_x86_64 = kubedb-bin_1.21.0_x86_64.tar.gz::https://github.com/clevyr/kubedb/releases/download/v1.21.0/kubedb_1.21.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7614bd9a504e2f0c90bb6878f02f85672bf3d1960c0b558c20089b0da31ecd38
 	
 pkgname = kubedb-bin
