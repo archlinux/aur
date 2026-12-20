@@ -57,7 +57,7 @@ prepare() {
   done
 
   sed -i 's/==/>=/' requirements.txt
-  sed -i '/^\(dlib\|psycopg2-binary\)[<=>]/d' requirements.txt
+  sed -i '/^\(dlib\|psycopg2-binary\|deepstack-python\)[<=>]/d' requirements.txt
 }
 
 build() {
