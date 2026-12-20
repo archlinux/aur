@@ -1,6 +1,6 @@
 # Maintainer: eddi <support@heyjunior.ai>
 pkgname=junior-desktop
-pkgver=3.2.89
+pkgver=3.2.90
 pkgrel=1
 pkgdesc="The desktop app for Junior"
 arch=('x86_64')
@@ -26,7 +26,7 @@ _source_name="${pkgname}_${pkgver}_amd64"
 source=(
   "${_source_name}.deb::https://github.com/Andrew-AI-JR/Desktop-Releases/releases/download/v${pkgver}/${_source_name}.deb"
 )
-sha256sums=('a02b495ad66dc2b84e4a3b798b78a791cb87bb0d619336a2f6233208882c1405')
+sha256sums=('3783489ac2c6287d5abf56b52655df6495d7b5584f1de6b9c1d89ba8eacfd07b')
 
 prepare() {
   bsdtar -xf "${_source_name}.deb"
