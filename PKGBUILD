@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=python-free-proxy
 _name="free_proxy"
 pkgver=1.3.1
