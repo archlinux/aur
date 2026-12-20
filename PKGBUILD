@@ -1,6 +1,6 @@
 # Maintainer: Eric Jingryd <tidynest@proton.me>
 pkgname=linux-hardener
-pkgver=1.11.0
+pkgver=1.11.1
 pkgrel=1
 pkgdesc="Linux security automation: scanning, hardening, and rollback across 8 domains"
 arch=('x86_64')
@@ -71,9 +71,9 @@ optdepends=(
 # which is what docs/guide/installation.md promises for every packaging.
 backup=('etc/linux-hardener/config.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/tidynest/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-# sha256 of the v1.11.0 source tarball - regenerate once the tag is pushed:
+# sha256 of the v1.11.1 source tarball - regenerate once the tag is pushed:
 #   updpkgsums  &&  makepkg --printsrcinfo > .SRCINFO
-sha256sums=('06b2ca4cfdf56eb402329842e5b8e3940fe9f1460450182aa77d4c3a586c0ece')
+sha256sums=('4839d2ae216e969fc012dfa0e51321acb164248567c7fbc4e7d2e3fab14ba57d')
 
 build() {
     cd "$pkgname-$pkgver"
