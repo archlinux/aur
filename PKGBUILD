@@ -1,9 +1,7 @@
-# Maintainer: manner82
-
 pkgbase=artitux
 pkgname=('artitux' 'artitux-kmod-dkms')
-pkgver=1.1.5
-pkgrel=2
+pkgver=1.1.6
+pkgrel=1
 pkgdesc="Lightweight Rust compatibility runtime for Windows games running through Wine and Proton"
 arch=('x86_64')
 url="https://github.com/Lumice/artitux"
@@ -15,8 +13,8 @@ source=(
   "artitux"
 )
 
-sha256sums=('9e26c96f636c6488a170201a1f6a8cc6c1f8ccfb4bdb38b315b94951d54aefab'
-            'd691454f95ca7d391f6686d74e3f95911d4edbe783e799adea52b72698b90947')
+sha256sums=('9e6d3206a32345b4ccea9d863325f733291db8ae1f923c4793ed53e1ed0de8dc'
+            '3f9be1785244494473ba03d2000cd7a68dac983f5dffe3cbc9551560ac175bb2')
 
 prepare() {
   cd "$pkgbase-$pkgver"

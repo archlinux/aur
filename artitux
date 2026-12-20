@@ -3,7 +3,7 @@ set -eu
 set -f
 
 lib='/usr/lib/Artitux.so'
-version='v1.1.5'
+version='v1.1.6'
 
 check() {
     failed=0
