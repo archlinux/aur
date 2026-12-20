@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=cherry-studio-desktop-bin
-pkgver=2.2.8
+pkgver=2.2.9
 pkgrel=1
 pkgdesc="AI productivity studio with smart chat, autonomous agents, and 300+ assistants"
 arch=('x86_64' 'aarch64')
@@ -68,8 +68,8 @@ source_aarch64=(
   "${_deb_aarch64}::https://github.com/CherryHQ/cherry-studio/releases/download/v${pkgver}/${_deb_aarch64}"
 )
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('cae6b4130c134d284c22d6c3d4c4fef5fb01c3e0f1b005e92020d486750f320e')
-sha256sums_aarch64=('6db9b2875100ff0106d82e2dc202d9f4ead9e54164dff30347e1f4eee025abd6')
+sha256sums_x86_64=('379ef12585a36a806f7b5e628d58b79bb5c030e97abae072da265dc2b38193b5')
+sha256sums_aarch64=('714f8e34448d417e46a88fd98dccbe5903ebf09f62b497a6e027a7e089652b82')
 
 package() {
   local deb_var="_deb_${CARCH}"
