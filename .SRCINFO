@@ -1,7 +1,7 @@
 pkgbase = iput-git
 	pkgdesc = iPod sync tool for music and music videos
-	pkgver = 0.1.8.r0.g1d88678dcfa3
-	pkgrel = 4
+	pkgver = 0.1.9.r0.g33dfda4130bf
+	pkgrel = 1
 	url = https://github.com/atmosphera-dev/iput
 	arch = x86_64
 	license = GPL-3.0-or-later
