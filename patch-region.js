@@ -98,3 +98,68 @@ if (region === 'mainland-cn') {
     process.exit(1);
   }
 }
+
+// 4. 加载链自检：区域判定函数被压缩后放在 out/ 里按内容哈希命名的分片，
+//    只有从 package.json 的 main 出发沿 require/import 可达时才会真正执行。
+//    上游改分片引用方式后，补丁可能落进没人加载的死文件，而构建依然“成功”。
+const modules = new Map(
+  jsFiles().map((file) => [path.relative(root, file).split(path.sep).join('/'), file])
+);
+const mainRel = pkg.main.replace(/^\.\//, '');
+if (!modules.has(mainRel)) {
+  console.error(`package.json 的 main 不在 out/ 中: ${mainRel}`);
+  process.exit(1);
+}
+
+const specifierRe =
+  /(?:require|import)\s*\(\s*["'`](\.[^"'`]*)["'`]\s*\)|(?:from|import)\s*["'`](\.[^"'`]*)["'`]/g;
+function resolveSpecifier(fromRel, spec) {
+  const parts = fromRel.split('/').slice(0, -1).concat(spec.split('/'));
+  const out = [];
+  for (const part of parts) {
+    if (part === '.' || part === '') continue;
+    if (part === '..') out.pop();
+    else out.push(part);
+  }
+  return out.join('/');
+}
+
+const reachable = new Map();
+const queue = [mainRel];
+while (queue.length) {
+  const rel = queue.shift();
+  if (reachable.has(rel)) continue;
+  const file = modules.get(rel);
+  if (!file) continue;
+  const source = fs.readFileSync(file, 'utf8');
+  reachable.set(rel, source);
+  for (const match of source.matchAll(specifierRe)) {
+    const base = resolveSpecifier(rel, match[1] || match[2]);
+    const next = [base, `${base}.cjs`, `${base}.js`, `${base}.mjs`, `${base}/index.cjs`]
+      .find((candidate) => modules.has(candidate) && !reachable.has(candidate));
+    if (next) queue.push(next);
+  }
+}
+
+const targetRel = path.relative(root, target.filePath).split(path.sep).join('/');
+if (!reachable.has(targetRel)) {
+  console.error(
+    `区域补丁落在 ${targetRel}，但它不在 ${mainRel} 的加载链上` +
+      `（可达 ${reachable.size} 个模块），补丁不会生效`
+  );
+  process.exit(1);
+}
+console.log(
+  `加载链自检: ${targetRel} 可从 ${mainRel} 到达（${reachable.size} 个模块）`
+);
+
+// 国内版的自定义协议必须由主进程注册，否则 xdg 仍会把 kimi-code:// 交给国际版。
+if (region === 'mainland-cn') {
+  const schemeRegistered = [...reachable].some(([, source]) =>
+    source.includes('kimi-code-cn:')
+  );
+  if (!schemeRegistered) {
+    console.error(`自定义协议 kimi-code-cn 不在 ${mainRel} 的加载链上`);
+    process.exit(1);
+  }
+}
