@@ -2,11 +2,11 @@
 
 pkgname=parrot-tts
 _pkgname="${pkgname%%-*}"
-pkgver=26.12.2
+pkgver=26.12.3
 pkgrel=1
 pkgdesc="A free, offline, private AI text-to-speech desktop app built on Rust 🦜"
 url="https://github.com/rishiskhare/parrot"
-_tag=e04513dc19fd1840d7da362102cb1f8b4dada4b9
+_tag=eb461d30f866ae0baee22a866ed1162c8579b569
 license=("MIT")
 arch=("x86_64" "aarch64")
 depends=(
@@ -52,7 +52,7 @@ source=(
 )
 
 conflicts=("$pkgname-bin")
-sha256sums=('a6ed0aaff8e76ee02fbf16f0d445abeb071fc7660d20ee05db2b9b7aae4db9f8')
+sha256sums=('f4ca241a537d8f1c7cb6f90b02532780f4d5624c0c67323cf4991a990f62cb18')
 
 build() {
   cd "$pkgname-$pkgver"
