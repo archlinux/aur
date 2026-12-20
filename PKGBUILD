@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=chisel-tunnel
-pkgver=1.12.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="A fast TCP/UDP tunnel over HTTP"
 arch=("x86_64" "i686")
@@ -10,7 +10,7 @@ license=("MIT")
 depends=("glibc")
 makedepends=("go")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('7159b0cdcad062509be128c3a9c10ce6a5e75e251bc9bbe1b7454c61eda1f5274c69218465b9bb7da00e0dc188004d95da2a70803899cf8daac58cd512eb7684')
+b2sums=('2fad184a6c68665e33bfea96ae8a9951fdb8a63db41499499535d583c232b0f6d79bab5fee4e17790fe2e208bf920055f631aee765f1807e3510aa7d887a7adc')
 
 build() {
   cd chisel-${pkgver}
