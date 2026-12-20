@@ -8,8 +8,12 @@ Wants=network-online.target
 # Requires=postgresql.service
 
 [Service]
-Type=notify-reload
-ReloadSignal=SIGHUP
+# Upstream 1.1.0 uses Type=notify-reload + ReloadSignal=SIGHUP, but RustFS only
+# installs its SIGHUP handler after publishing READY=1. systemd >= 262 verifies
+# the handler at that point and refuses to start the unit, so keep Type=notify
+# locally until upstream reorders startup. SIGHUP hot reload still works after
+# startup via `kill -HUP $MAINPID`.
+Type=notify
 NotifyAccess=main
 User=rustfs
 Group=rustfs
@@ -22,8 +26,6 @@ WorkingDirectory=/opt/rustfs
 # from RUSTFS_* variables. See `../config/rustfs.env` for an example template.
 EnvironmentFile=/etc/default/rustfs
 ExecStart=/usr/bin/rustfs server
-# Reload is synchronous via Type=notify-reload + ReloadSignal=SIGHUP (RELOADING=1 / MONOTONIC_USEC / READY=1).
-TimeoutReloadSec=120s
 
 # service log and state directories
 LogsDirectory=rustfs

@@ -2,7 +2,7 @@
 
 pkgname=rustfs-bin
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="🚀 High-performance distributed object storage for MinIO alternative."
 arch=('x86_64' 'aarch64')
 url="https://github.com/rustfs/rustfs"
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 
 source_x86_64=("rustfs-${pkgver//_/-}-x86_64.zip::https://github.com/rustfs/rustfs/releases/download/${pkgver//_/-}/rustfs-linux-x86_64-musl-v${pkgver//_/-}.zip")
 source_aarch64=("rustfs-${pkgver//_/-}-aarch64.zip::https://github.com/rustfs/rustfs/releases/download/${pkgver//_/-}/rustfs-linux-aarch64-musl-v${pkgver//_/-}.zip")
-sha256sums=('ff7ff5ef3d555be8f7ba127bfa8e186a0b81ab2105e31ebe291cebc207dc2851'
+sha256sums=('a261d72ac28999a6d2066cc1ddab9a02a45eae9c32fb70ef3fc5a18f23f697a2'
             'ca1d01a8b6d3fa5c280e911ed3299bb23df122ce18965dacf4d20c5ce1b178d2'
             '981bebef4a2e535766f9385e508d8f241c694fe14ee1ee1a397c71d016c25c55'
             '21ccdb6a75d863265a213b34468d1a4d4d2f57536d1822612ed3220a3ab00573'
