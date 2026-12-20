@@ -1,6 +1,6 @@
 pkgbase = meza-desktop-bin
 	pkgdesc = Meza desktop client - real-time encrypted chat
-	pkgver = 0.4.19
+	pkgver = 0.4.20
 	pkgrel = 1
 	url = https://meza.chat
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = meza-desktop-bin
 	conflicts = meza-desktop
 	options = !strip
 	options = !debug
-	source = meza-desktop-bin-0.4.19.AppImage::https://github.com/mezalabs/meza/releases/download/desktop-v0.4.19/Meza-0.4.19-linux-x86_64.AppImage
-	sha256sums = 975ee077813fec32c33a448e127686815bd9fe82fa2ab415238aaf4f583bb88d
+	source = meza-desktop-bin-0.4.20.AppImage::https://github.com/mezalabs/meza/releases/download/desktop-v0.4.20/Meza-0.4.20-linux-x86_64.AppImage
+	sha256sums = 74ec94f0f4c2584286b868acb237e1f226fbd49f4c14ee7df522a038815c23c3
 
 pkgname = meza-desktop-bin
