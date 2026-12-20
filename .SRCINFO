@@ -1,6 +1,6 @@
 pkgbase = paseo-desktop-bin-edge
 	pkgdesc = One interface for all your Claude Code, Codex and OpenCode agents. (edge - latest upstream release, beta or stable)
-	pkgver = 0.22.2_nightly.20261219.1
+	pkgver = 0.22.2_nightly.20261220.1
 	pkgrel = 2
 	url = https://paseo.sh
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = paseo-desktop-bin-edge
 	depends = expat
 	depends = libstdc++
 	depends = libxfixes
-	provides = paseo=0.22.2_nightly.20261219.1
+	provides = paseo=0.22.2_nightly.20261220.1
 	conflicts = paseo
 	conflicts = paseo-bin
 	conflicts = paseo-appimage
@@ -44,7 +44,7 @@ pkgbase = paseo-desktop-bin-edge
 	conflicts = paseo-cli-git-bin
 	conflicts = paseo-desktop-git
 	conflicts = paseo-desktop-git-bin
-	source = https://github.com/getpaseo/paseo/releases/download/v0.22.2-nightly.20261219.1/Paseo-0.22.2-nightly.20261219.1-amd64.deb
-	sha256sums = 3360b45a90e16de45d1a5775b8a9237f1f4139ca21235a2ea5df9c1182b05918
+	source = https://github.com/getpaseo/paseo/releases/download/v0.22.2-nightly.20261220.1/Paseo-0.22.2-nightly.20261220.1-amd64.deb
+	sha256sums = 5480c657d6a14e57f868502fd647604c2213329ad7c60089288eab3b9acda400
 
 pkgname = paseo-desktop-bin-edge
