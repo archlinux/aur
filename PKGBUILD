@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='pashly-bin'
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Password generation, hashing, and verification CLI for IAM/CIAM migrations.'
 url='https://github.com/cerberauth/pashly'
@@ -12,16 +12,16 @@ provides=('pashly')
 conflicts=('pashly')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/pashly/releases/download/v${pkgver}/pashly_Linux_arm64.tar.gz")
-sha256sums_aarch64=('c3b32475957d1778f089823d2318544495856efbb19c4494825eb9086ea75568')
+sha256sums_aarch64=('d2155d9232b12581a09c4d50755ba747321c2ee013cfab4f0e30f9ca5288de15')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/pashly/releases/download/v${pkgver}/pashly_Linux_armv7.tar.gz")
-sha256sums_armv7h=('091de9bfa724a0b2c1a650959da6e89d285226b851f1ec6934ac93c1d1a21a97')
+sha256sums_armv7h=('16e1fbee862405233e962869621bf7e38e15f714775f76e92409915f10f91fd1')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/pashly/releases/download/v${pkgver}/pashly_Linux_i386.tar.gz")
-sha256sums_i686=('aad41763b2f9043611f9e4e64a2d50b11c49dde5dcb4787fb951d7e41cf2cab8')
+sha256sums_i686=('01a8bcb2542033cc6071dde51e3ab4b4ce9e86cb32f64fb2824296a724256260')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/pashly/releases/download/v${pkgver}/pashly_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('639e9e70e96de5b9fd03aefbaee12821f24e3be24825811114466e7c5275abbf')
+sha256sums_x86_64=('8dadb33445889fae7202b0db7f1f2f85f10a15f5eea376688cc523ee00fe8035')
 
 package() {
   install -Dm755 "./pashly" "${pkgdir}/usr/bin/pashly"
