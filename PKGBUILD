@@ -1,7 +1,7 @@
 # Maintainer: Sqrilizz <https://github.com/Sqrilizz>
 
 pkgname=ffind-rs-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="High-performance, multi-threaded file finder for Linux with gitignore support and fuzzy matching (prebuilt binary)"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=(MIT)
 provides=(ffind)
 conflicts=(ffind ffind-rs)
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/ffind-v$pkgver-x86_64-linux-musl.tar.gz")
-sha256sums=("747d132a9302ffde10ae1efe321705273f0ae99b10aeef857249002337ccd94b")
+sha256sums=("6493da498320b57f968831774ef3071fa1ee6ac9b5b6d545a2509eb2a9b7d406")
 
 package() {
   cd "$srcdir/ffind-v$pkgver-x86_64-linux-musl"
