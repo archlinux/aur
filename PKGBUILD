@@ -2,7 +2,7 @@
 
 pkgname=minimax-code-intl-bin
 pkgver=3.1.27
-pkgrel=1
+pkgrel=2
 _electron=42.11.16
 pkgdesc='MiniMax Code 桌面应用（国际版），非官方 Linux 移植'
 arch=('x86_64')
@@ -65,7 +65,7 @@ sha256sums=(
   '8cc06e25e29f9c258ee9a09eecd7707c1ea2e99d9e76151e53dbe39f8d6b4a09'
   'a7eb8773af875c30047d8df4c2e63840965ab1a17b173771f07eb65944696ee1'
   '08e05d837c6b3faefdd3e77ac3155c2654392a62d241961bcccc221f3783170a'
-  'd005faf11535c33fdcc89df8d196d0830e461caec0f8b5cc1a43de35727ce0a2'
+  'ae2dcad25aa28ccda455b639748602017f7a404734bb93a0178bb68bf5fbc9b1'
   'ef50b80ae1d55a5f48c94db21cf74c3543723af4e89f85eb9d80c0900b1efdf1'
   'd44c2e236aee3b2fe75d5814ef0891e6e9016c9c328d8b2a8582d0db7073ca61'
   'c79f379706ec1cd3691a0f34c26bb0cca715b7e096e68b092b846fb64c52fa92'
