@@ -1,7 +1,7 @@
 # Maintainer: Hua <majicdh@gmail.com>
 
 pkgname=server-box-bin
-pkgver=1.0.2129
+pkgver=1.0.2155
 pkgrel=1
 pkgdesc="ServerBox - A flutter app that helps you connect to your server."
 arch=('x86_64')
@@ -13,10 +13,10 @@ provides=('server-box')
 options=(!strip)
 
 # 通过 GitHub API 动态获取的实际文件名，由 auto-update workflow 自动维护
-_appimage_filename="ServerBox_v1.0.2129_amd64.AppImage"
+_appimage_filename="ServerBox_v1.0.2155_amd64.AppImage"
 
 source=("${_appimage_filename}::${url}/releases/download/v${pkgver}/${_appimage_filename}")
-sha256sums=('70be7154a762355d7928b4ff86a7c74a66c112cba64724426c0b9498734bccd8')
+sha256sums=('2da144c5263ffc8b1bd399510b5c93486ea1a88e46fb93f93d1beb0f9e5f0a0a')
 
 prepare() {
     chmod +x "$srcdir/$_appimage_filename"
