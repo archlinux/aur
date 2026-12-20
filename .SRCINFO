@@ -1,6 +1,6 @@
 pkgbase = openrgb-ruler
 	pkgdesc = GUI for automated RGB lighting control rules via OpenRGB (Rust + GPUI Kit)
-	pkgver = 3.3.0
+	pkgver = 3.3.2
 	pkgrel = 1
 	url = https://github.com/oguzkaganeren/openrgb-ruler
 	install = openrgb-ruler.install
@@ -17,7 +17,7 @@ pkgbase = openrgb-ruler
 	optdepends = grim: screen color sampling for Ambient Sync on Wayland
 	optdepends = imagemagick: screen color sampling for Ambient Sync on X11 (import)
 	optdepends = xorg-xprop: active window detection fallback on X11
-	source = https://github.com/oguzkaganeren/openrgb-ruler/releases/download/v3.3.0/openrgb-ruler-v3.3.0-linux-x86_64.tar.gz
-	sha256sums = c7770a6fdfe96f64ab58e565e7fed4b153c0767e9bac47d0616d46350e08b509
+	source = https://github.com/oguzkaganeren/openrgb-ruler/releases/download/v3.3.2/openrgb-ruler-v3.3.2-linux-x86_64.tar.gz
+	sha256sums = 9c528b2bc88f22f3c76e409dc19aaf454e5d20ece261c3ddca914dbd43cd2b48
 
 pkgname = openrgb-ruler
