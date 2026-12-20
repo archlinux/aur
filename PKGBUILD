@@ -7,7 +7,7 @@
 set -u
 pkgname='atari800'
 #pkgname+='-git'
-pkgver=7.2.1
+pkgver=7.3.1
 pkgrel=1
 pkgdesc='An emulator of the Atari 800/800XL/130XE/5200 with various extensions'
 arch=('i686' 'x86_64')
@@ -19,6 +19,7 @@ license=('GPL-2.0-only')
 depends=('glibc' 'sdl2-compat' 'readline' 'curl' 'zlib' 'lame' 'libpng')
 #optdepends=('libpng: PNG screenshot support')
 #options=('!strip')
+options=('!debug')
 _srcdir="${pkgname%-git}-${pkgver%.r*}"
 _srcf="${_srcdir^^}"
 _srcf="${_srcf//./_}"
@@ -33,10 +34,10 @@ if ! :; then
   _srcdir="${pkgname%-git}-${_srcf}"
 fi
 unset _srcf
-md5sums=('3cae877b82ebe6fb6174f36254fbdf18'
+md5sums=('4b6d71d14161333d80d2d0a172bd73ff'
          '6cb048df098263556dd7529d22e83f05'
          '82d425a60aa04f7596ffe0d3cf3dfd92')
-sha256sums=('b05b7b0932a19754eef42839aa0f04aa8a5ec1e55f51054ef3f802d83c7362f7'
+sha256sums=('61b53aa27a0b8bf58ca8c1065e4494dd643687d54471aac8913030ae98761c13'
             'cc88a1b8e91d248e575e42410c2c6eb05bdff28f883f2990a4362565df1b8ccf'
             '95e03020358a0855e12ee19b62abebb336e472fcf525f7eb42dcc28419588df9')
 
