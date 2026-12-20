@@ -1,0 +1,25 @@
+pkgbase = atc
+	pkgdesc = Agents with Tracked Capabilities: a safety-first coding agent built on Scala 3 capture checking
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/lampepfl/atc
+	install = atc.install
+	arch = any
+	license = Apache-2.0
+	makedepends = java-environment>=21
+	depends = java-runtime>=21
+	depends = bash
+	depends = coreutils
+	depends = findutils
+	depends = grep
+	depends = sed
+	source = atc-0.3.0.tar.gz::https://github.com/lampepfl/atc/archive/refs/tags/0.3.0.tar.gz
+	source = atc.sh
+	source = atc-rebuild-startup-cache
+	source = atc-startup-cache.hook
+	sha256sums = 8b36deb4a1ba4c8ced2e533e795d72c523f0078a7a21acde16a95d472ea8970f
+	sha256sums = 4a2ae8bb9313aff2e7bd467b1aeab3ad6335b898da233eb91d3cfec61d860fdb
+	sha256sums = 296e5034d6901a07abc78253ef2cb0378ffd95a5953f4caa036fe8a3617b69f2
+	sha256sums = 9dec93fcaf7e3f30a7fa20794888133366aa11a3b4aefa248949f848bdc8753e
+
+pkgname = atc
