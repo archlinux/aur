@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=otel-desktop-viewer-bin
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Local OpenTelemetry viewer for traces, metrics and logs"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/otel-desktop-viewer_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/otel-desktop-viewer_linux_arm64.tar.gz")
-sha256sums_x86_64=('a1f1d15b7070cfb1e58aabb09c11785a8b138441b76eed53631228b8deaf9d55')
-sha256sums_aarch64=('29e303fe5a807711ab1b24596c7da5a022481e23d1a56a9ad18d970bbfd5b2f1')
+sha256sums_x86_64=('2e297440f6c633b194479101561726be635bc19c400c71616b26a92f46ae8bcd')
+sha256sums_aarch64=('a5f019ebaa3abf89938fe2e8221c2e456d03944ba871fe6ebf3bf6628a5a45db')
 
 package() {
   install -Dm755 "otel-desktop-viewer" "${pkgdir}/usr/bin/otel-desktop-viewer"
