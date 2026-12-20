@@ -1,6 +1,6 @@
 pkgbase = hottyterm-bin
 	pkgdesc = A fork of Ghostty with native hotty 0.13 (HTML over the TTY)
-	pkgver = 26.12.20.r363.c98408b
+	pkgver = 26.12.20.r364.ef52b45
 	pkgrel = 1
 	url = https://github.com/neuroplastio/hottyterm
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = hottyterm-bin
 	conflicts = hottyterm
 	options = !strip
 	options = !debug
-	source_x86_64 = hottyterm-26.12.20-dev.c98408b-linux-x86_64.tar.gz::https://github.com/neuroplastio/hottyterm/releases/download/26.12.20-dev.c98408b/hottyterm-26.12.20-dev.c98408b-linux-x86_64.tar.gz
-	sha256sums_x86_64 = eba639c335992311b0865db827f4129fc06f69873e35ead1b4af9ae8b4f8edda
+	source_x86_64 = hottyterm-26.12.20-dev.ef52b45-linux-x86_64.tar.gz::https://github.com/neuroplastio/hottyterm/releases/download/26.12.20-dev.ef52b45/hottyterm-26.12.20-dev.ef52b45-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2762241e3c24461b71f3ec04a1b1bf7c195b33133bd79ecdc8917cd7c8ca3d44
 
 pkgname = hottyterm-bin
