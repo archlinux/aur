@@ -1,6 +1,6 @@
 # Maintainer: meledo <meledo@duck.com>
 pkgname=patchwire-bin
-pkgver=0.1.2b
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="PipeWire audio output router with GTK4 UI"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 provides=('patchwire')
 conflicts=('patchwire')
 source=("patchwire-bin-v$pkgver-x86_64-linux.tar.gz::https://github.com/mel-edo/patchwire/releases/download/v$pkgver/patchwire-v$pkgver-x86_64-linux.tar.gz")
-sha256sums=("237fc418c20c14eda73b44c71b688c086a9d57265528c763143dbb2798421810")
+sha256sums=("3872ff0a809d72ce0ac5432e9d11f4fff2b61ebcad4d82fe687e2af7d10e6520")
 
 package() {
     cd "$srcdir"
