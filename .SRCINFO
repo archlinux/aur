@@ -1,7 +1,7 @@
 pkgbase = connected-desktop-bin
 	pkgdesc = High-speed, offline, cross-platform ecosystem bridging devices (Binary)
-	pkgver = 3.6.0
-	pkgrel = 2
+	pkgver = 3.6.1
+	pkgrel = 1
 	url = https://github.com/paterkleomenis/connected
 	arch = x86_64
 	arch = aarch64
@@ -27,9 +27,9 @@ pkgbase = connected-desktop-bin
 	sha256sums = 1779fd850557e2b6a16736057486d348682f2068e0f1b9882eaa2b68cf6a173d
 	sha256sums = fdc5b45803bf8f5d4435509da25399414072b3d95badd6b09b2e84c2f1f198d5
 	sha256sums = 6bbe4ace8a1818f89b96dfdda9f9d4b9a178bc047c3dc2511a3d93d51f86d7ae
-	source_x86_64 = connected-desktop-3.6.0::https://github.com/paterkleomenis/connected/releases/download/3.6.0/connected-desktop-linux-x86_64
-	sha256sums_x86_64 = f2ea51e0c07c9efeaa4bdffe3379b15405bb62e60ac08a2246d9c898821320db
-	source_aarch64 = connected-desktop-3.6.0::https://github.com/paterkleomenis/connected/releases/download/3.6.0/connected-desktop-linux-aarch64
-	sha256sums_aarch64 = 42808a08b06fba5c226e1cabb3b8fc3d03ce43052b958676a13ed1abe2261275
+	source_x86_64 = connected-desktop-3.6.1::https://github.com/paterkleomenis/connected/releases/download/3.6.1/connected-desktop-linux-x86_64
+	sha256sums_x86_64 = 4b2c06f5f51ee9e908c4126256863eeb26da6d2d5e3db8cf7bfbed5c05ea17d4
+	source_aarch64 = connected-desktop-3.6.1::https://github.com/paterkleomenis/connected/releases/download/3.6.1/connected-desktop-linux-aarch64
+	sha256sums_aarch64 = ed8ec82a2796fbd3fdcacce35ecca173fdc9cf45ce2bb596b18630cc4a0a13da
 
 pkgname = connected-desktop-bin
