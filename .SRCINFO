@@ -1,6 +1,6 @@
 pkgbase = mihomo-party-bin
 	pkgdesc = Another Mihomo GUI.
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://github.com/mihomo-party-org/mihomo-party
 	install = mihomo-party.install
@@ -21,9 +21,9 @@ pkgbase = mihomo-party-bin
 	conflicts = mihomo-party
 	source = mihomo-party.sh
 	sha256sums = 242609b1259e999e944b7187f4c03aacba8134a7671ff3a50e2e246b4c4eff48
-	source_x86_64 = mihomo-party-2.0.5-x86_64.deb::https://github.com/mihomo-party-org/mihomo-party/releases/download/v2.0.5/clash-party-linux-2.0.5-amd64.deb
-	sha256sums_x86_64 = 277a9cd9d41c946dc1a1b52231a6b32d88fd874d041371518f7da02874b4cdc6
-	source_aarch64 = mihomo-party-2.0.5-aarch64.deb::https://github.com/mihomo-party-org/mihomo-party/releases/download/v2.0.5/clash-party-linux-2.0.5-arm64.deb
-	sha256sums_aarch64 = e82979aff40897c864f477e1c095017c19f411213ea63491a28310207c807268
+	source_x86_64 = mihomo-party-2.0.6-x86_64.deb::https://github.com/mihomo-party-org/mihomo-party/releases/download/v2.0.6/clash-party-linux-2.0.6-amd64.deb
+	sha256sums_x86_64 = fa193b553f90bc1d547db0c5cd4c8cd44f47f234e63c37b20ad769788b18901d
+	source_aarch64 = mihomo-party-2.0.6-aarch64.deb::https://github.com/mihomo-party-org/mihomo-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.deb
+	sha256sums_aarch64 = 6414c3cde0c422ac09be8671eb62b72ff078cd715a54f151b894940cda7cdaff
 
 pkgname = mihomo-party-bin
