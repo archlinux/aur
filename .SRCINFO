@@ -1,6 +1,6 @@
 pkgbase = kaniko
 	pkgdesc = Build Container Images In Kubernetes
-	pkgver = 1.25.21
+	pkgver = 1.25.22
 	pkgrel = 3
 	url = https://github.com/chainguard-forks/kaniko
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = kaniko
 	depends = glibc
 	optdepends = bash: run_in_docker.sh script
 	options = !lto
-	source = https://github.com/chainguard-forks/kaniko/archive/refs/tags/v1.25.21.tar.gz
-	sha256sums = fba78095c2d971bf91410c3dbb837727daebd806ac7bfe8d06bb6d8b9dee1d30
+	source = https://github.com/chainguard-forks/kaniko/archive/refs/tags/v1.25.22.tar.gz
+	sha256sums = 6c0a8429c3b678a1057109763d5a327c5763ade027a10d0cca60925bb191e3d3
 
 pkgname = kaniko
