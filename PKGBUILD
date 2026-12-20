@@ -78,12 +78,7 @@ checkdepends=(
     'python-whoosh'
 
     # For mypy
-    'mypy'
-    'python-types-beautifulsoup4'
-    'python-types-docutils'
-    'python-types-pygments'
-    'python-types-pyyaml'
-    'python-types-requests'
+    'ty'
 )
 provides=("papis=$pkgver")
 conflicts=('papis')
@@ -112,13 +107,7 @@ build() {
 check() {
   cd "${_pkgname}"
 
-  # Override papis python version selection which is too old for us,
-  # see https://github.com/papis/papis/pull/1137
-  build-env/bin/python -m mypy \
-    --python-version \
-      "$(python -c 'import platform; print(
-        ".".join(platform.python_version_tuple()[:2])
-        )')"
+  ty check papis tests
 
   build-env/bin/python -m pytest \
     --disable-plugin-autoload -o addopts='' \
