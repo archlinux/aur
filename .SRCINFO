@@ -1,6 +1,6 @@
 pkgbase = adrs-bin
 	pkgdesc = Architectural Decision Record tool
-	pkgver = 0.14.1
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/joshrotenberg/adrs
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = adrs-bin
 	provides = adrs
 	conflicts = adrs
 	options = !debug
-	source_x86_64 = adrs-bin-0.14.1-x86_64.tar.xz::https://github.com/joshrotenberg/adrs/releases/download/v0.14.1/adrs-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = dd67e0cfc31597cf3d98ab70ca7ff647df67ea52780a061cd51525d59b2c3730
-	source_aarch64 = adrs-bin-0.14.1-aarch64.tar.xz::https://github.com/joshrotenberg/adrs/releases/download/v0.14.1/adrs-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 32208665a1c1453d9e21add6046ce1d060c2ea5e7ffb1a4a64c9768369bdcb12
+	source_x86_64 = adrs-bin-0.15.0-x86_64.tar.xz::https://github.com/joshrotenberg/adrs/releases/download/v0.15.0/adrs-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 30bba3dbe8bc1c4de712d948f3f0f90cf16ec3506103714c0a53505133ae415c
+	source_aarch64 = adrs-bin-0.15.0-aarch64.tar.xz::https://github.com/joshrotenberg/adrs/releases/download/v0.15.0/adrs-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = addaaa64b79fae6275920afe2a79795be93ced8fd29975cc4cd10dfa1fd25151
 
 pkgname = adrs-bin
