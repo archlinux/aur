@@ -1,0 +1,13 @@
+pkgbase = nec2c
+	pkgdesc = Antenna simulator, a C translation of the NEC2 Numerical Electromagnetics Code
+	pkgver = 1.3.3
+	pkgrel = 1
+	url = https://github.com/KJ7LNW/nec2c
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = glibc
+	source = nec2c-1.3.3.tar.gz::https://github.com/KJ7LNW/nec2c/archive/refs/tags/v1.3.3.tar.gz
+	sha256sums = 73cb820c2d00abb97e5d43819a12ebc49729df639557e911fb65df0c094d9231
+
+pkgname = nec2c
