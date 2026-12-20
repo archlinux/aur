@@ -1,0 +1,20 @@
+pkgbase = enola-code-graph-bin
+	pkgdesc = Code graph and architecture check with an MCP server for coding agents
+	pkgver = 0.5.9
+	pkgrel = 1
+	url = https://enola.tech
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = enola-code-graph
+	conflicts = enola
+	conflicts = enola-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/enola-labs/enola/releases/download/v0.5.9/enola-0.5.9-linux-amd64.tar.gz
+	sha256sums_x86_64 = 566305f2baf9ffdf64d9987aa33049df0b8ce615deb475d0506a21bdca219fcf
+	source_aarch64 = https://github.com/enola-labs/enola/releases/download/v0.5.9/enola-0.5.9-linux-arm64.tar.gz
+	sha256sums_aarch64 = 227523919056d91ad575143ed69113b9499764f7996277c1d1a3f8a13c815756
+
+pkgname = enola-code-graph-bin
