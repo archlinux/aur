@@ -2,7 +2,7 @@
 # Contributor: Massimiliano Torromeo <mtorromeo@archlinux.org>
 
 pkgname=sonora
-pkgver=0.55.0
+pkgver=0.55.1
 pkgrel=1
 pkgdesc='A native, familiar music streaming client'
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ optdepends=('vulkan-radeon: Vulkan driver for AMD GPUs'
 makedepends=('rust' 'cmake')
 options=('!lto')
 source=("https://github.com/sonorahq/sonora/archive/refs/tags/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('81b7bba542a39361bebde58546ba02f6f1b95d2052db5b53fc12c783d50ef2a5')
+sha256sums=('e5a7143af00fbf3cc3e818ad84a375757279b89b02d5e2c98a810f4f5c26587f')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
