@@ -1,7 +1,7 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
 
 pkgname=env0-cli-bin
-pkgver=2.7.2
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="The env0 command-line interface"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('env0-cli')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::https://registry.npmjs.org/@env0/cli-linux-x64/-/cli-linux-x64-${pkgver}.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::https://registry.npmjs.org/@env0/cli-linux-arm64/-/cli-linux-arm64-${pkgver}.tgz")
-sha256sums_x86_64=('7ff9e61b609b1d01433a079408e5f5ae1750bc59ac8dc62c8c63713d79466781')
-sha256sums_aarch64=('9dee6140395888f6cc0632e49a7ae8954b698870be9175418f747e3ea93a3971')
+sha256sums_x86_64=('6c236f08b822ba4fabe157df8c215090d08052290ce389d55a2e514ab063558f')
+sha256sums_aarch64=('e3916aefdb385d875c63c87a090d493149eeccdb78a0183ac8a5a4ae972f7aa9')
 
 build() {
   cd "${srcdir}/package"
