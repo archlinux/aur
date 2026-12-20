@@ -1,6 +1,6 @@
 pkgbase = cpdf
 	pkgdesc = manipulate PDF files including merge, encrypt, decrypt, scale, crop, rotate, bookmarks, stamp, logos, page numbers
-	pkgver = 2.9.3
+	pkgver = 2.9.4
 	pkgrel = 1
 	url = https://www.coherentpdf.com/
 	arch = x86_64
@@ -9,11 +9,12 @@ pkgbase = cpdf
 	makedepends = ocaml
 	makedepends = ocaml-findlib
 	depends = glibc
-	depends = camlpdf>=2.9.3
+	depends = camlpdf>=2.9.4
 	options = !makeflags
 	options = staticlibs
-	source = cpdf-source-2.9.3.tar.gz::https://github.com/johnwhitington/cpdf-source/archive/v2.9.3.tar.gz
-	md5sums = f8ac08b6673d7559a3117d422c4645d6
-	sha256sums = 21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20
+	options = !debug
+	source = cpdf-source-2.9.4.tar.gz::https://github.com/johnwhitington/cpdf-source/archive/v2.9.4.tar.gz
+	md5sums = 15e0f5a13ce2ad9d9af923abe0daac05
+	sha256sums = 36a218cc5c2117b02d7315855c028f65dcca4f40befa9e65685bdeeeaa577424
 
 pkgname = cpdf

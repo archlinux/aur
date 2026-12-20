@@ -16,7 +16,7 @@
 set -u
 _pkgname='cpdf'
 pkgname="${_pkgname}"
-pkgver='2.9.3'
+pkgver='2.9.4'
 pkgrel=1
 pkgdesc='manipulate PDF files including merge, encrypt, decrypt, scale, crop, rotate, bookmarks, stamp, logos, page numbers'
 arch=('x86_64' 'i686')
@@ -26,7 +26,7 @@ license=('AGPL-3.0-or-later')
 depends=('glibc' "camlpdf>=${pkgver}")
 makedepends=('ocaml' 'ocaml-findlib')
 #conflicts=('cpdf-bin') # temporary
-options=('!makeflags' 'staticlibs')
+options=('!makeflags' 'staticlibs' '!debug')
 
 _srcfile="v${pkgver}"
 _srcdir="${_pkgname}-source-${_srcfile#v}"; _srcdirname="${_srcdir}"
@@ -55,8 +55,8 @@ else
   pkgdesc="${pkgdesc//##/cpdf}"
 fi
 unset _srcfile _srcdirname
-md5sums=('f8ac08b6673d7559a3117d422c4645d6')
-sha256sums=('21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20')
+md5sums=('15e0f5a13ce2ad9d9af923abe0daac05')
+sha256sums=('36a218cc5c2117b02d7315855c028f65dcca4f40befa9e65685bdeeeaa577424')
 
 _pkgver_disabled() {
   local -; set -u
