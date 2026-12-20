@@ -6,7 +6,7 @@
 # makepkg supplies srcdir/pkgdir and consumes the metadata checked in below.
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=agent-glovebox
-pkgver=0.122.0
+pkgver=0.123.0
 pkgrel=1
 pkgdesc='Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding'
 arch=('x86_64')
@@ -24,8 +24,8 @@ package() {
   # pacman -Qkk then reports a permissions mismatch on it. A new link takes the usual mode.
   find "$pkgdir" -type l -exec sh -c 'for l; do ln -sfn -- "$(readlink -- "$l")" "$l"; done' sh {} +
 }
-source=("$url/releases/download/v$pkgver/agent-glovebox-0.122.0-1-x86_64.pkg.tar.zst")
-sha256sums=('2913943ffa692746c1e6c9e80f95251b02181a64c1adc4619d5a88144391412d')
-noextract=('agent-glovebox-0.122.0-1-x86_64.pkg.tar.zst')
+source=("$url/releases/download/v$pkgver/agent-glovebox-0.123.0-1-x86_64.pkg.tar.zst")
+sha256sums=('5335a4e4b745d69ba81c63d1cd9698790dc42d278af568cb17dcd60574524e27')
+noextract=('agent-glovebox-0.123.0-1-x86_64.pkg.tar.zst')
 depends=('bash>=5' 'systemd' 'git' 'openssl' 'tmux' 'nftables' 'publicsuffix-list' 'sudo' 'curl>=7.75' 'iproute2' 'containerd' 'device-mapper' 'e2fsprogs' 'iptables' 'jq' 'util-linux')
 optdepends=('nodejs')
