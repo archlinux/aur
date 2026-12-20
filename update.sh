@@ -20,17 +20,19 @@ new_ver=$(field version)
 url=$(field url)
 sha=$(field sha256)
 distro=$(sed -n 's#^.*/linux/x64/\([^/]*\)/full\.distro$#\1#p' <<<"$url")
+channel=$(sed -n 's#^https://\([a-z]*\)\.dl2\.discordapp\.net/distro/phoenix/\1/linux/x64/.*#\1#p' <<<"$url")
 
 if [[ ! "$new_ver" =~ ^[0-9.]+$ || ! "$sha" =~ ^[0-9a-f]{64}$ || -z "$distro" ]] ||
-	[[ "$url" != "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$distro/full.distro" ]]; then
+	[[ -z "$channel" || "$url" != "https://$channel.dl2.discordapp.net/distro/phoenix/$channel/linux/x64/$distro/full.distro" ]]; then
 	echo "Could not read a valid linux-x86_64 build from update.sunbird.tools (version='$new_ver' url='$url')" >&2
 	exit 1
 fi
 
 current_ver=$(awk -F= '/^pkgver=/{print $2}' "$pkgbuild")
 current_distro=$(awk -F= '/^_distro=/{print $2}' "$pkgbuild")
+current_channel=$(awk -F= '/^_channel=/{print $2}' "$pkgbuild")
 
-if [[ "$new_ver" == "$current_ver" && "$distro" == "$current_distro" ]]; then
+if [[ "$new_ver" == "$current_ver" && "$distro" == "$current_distro" && "$channel" == "$current_channel" ]]; then
 	echo "Already up to date ($current_ver, package $current_distro)"
 	exit 0
 fi
@@ -40,6 +42,7 @@ sed -i \
 	-e "s/^pkgver=.*/pkgver=$new_ver/" \
 	-e "s/^pkgrel=.*/pkgrel=1/" \
 	-e "s/^_distro=.*/_distro=$distro/" \
+	-e "s/^_channel=.*/_channel=$channel/" \
 	-e "s/^sha256sums=('[0-9a-f]*'/sha256sums=('$sha'/" \
 	"$pkgbuild"
 

@@ -3,6 +3,7 @@ pkgname=discord-phoenix-bin
 pkgver=2.0.100825
 pkgrel=2
 _distro=2.0.100825
+_channel=development
 pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
 url="https://sunbird.tools/"
@@ -18,7 +19,7 @@ options=('!strip' '!debug')
 install=$pkgname.install
 # The package is Discord's own Phoenix build (the one Sunbird recommends, from
 # update.sunbird.tools/discord.json) from Discord's package host, with the checksum Sunbird lists.
-_distrourl="https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${_distro}/full.distro"
+_distrourl="https://${_channel}.dl2.discordapp.net/distro/phoenix/${_channel}/linux/x64/${_distro}/full.distro"
 source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "discord-phoenix.desktop"
         "com.discord.libdiscord-16.png"
