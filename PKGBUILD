@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins
+# Maintainer: marcool04
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 # Contributor: Daniel Wallace <danielwallace at gtmanfred dot com>
 # Contributor: Thomas S Hatch <thatch45@gmail.com>
