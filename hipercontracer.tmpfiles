@@ -1,0 +1,8 @@
+d /var/hipercontracer 0755 hipercontracer hipercontracer -
+d /var/hipercontracer/data 0755 hipercontracer hpct-nodes -
+d /var/hipercontracer/good 0755 hipercontracer hpct-nodes -
+d /var/hipercontracer/bad 0755 hipercontracer hpct-nodes -
+A+ /var/hipercontracer/data - - - - d:u:hipercontracer:rwx,u:hipercontracer:rwx
+A+ /var/hipercontracer/good - - - - d:u:hipercontracer:rwx,u:hipercontracer:rwx
+A+ /var/hipercontracer/bad - - - - d:u:hipercontracer:rwx,u:hipercontracer:rwx
+d /var/hipercontracer/ssh 0700 hipercontracer hipercontracer -

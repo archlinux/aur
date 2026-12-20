@@ -1,0 +1,3 @@
+g hpct-nodes -
+u hipercontracer - "HiPerConTracer User" /var/hipercontracer
+m hipercontracer hpct-nodes
