@@ -1,6 +1,6 @@
 # Maintainer: gimgiwer
 pkgname=fwbridge-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Prebuilt OEM Windows BIOS/UEFI package bridge for fwupd and UEFI Capsule-on-Disk'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glibc')
 provides=('fwbridge')
 conflicts=('fwbridge' 'fwbridge-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/gimgiwer/fwbridge/releases/download/v$pkgver/fwbridge-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('13657e0a6092b7939b9491618ee4678f468d82fa80cd19729cf6ef1f2c2aba58')
+sha256sums=('f34dd6b42ebc8a6c578b7a2bdcf5409ca6ed35a513bcbeede45a1e8fc2df8da6')
 
 package() {
   cd "$srcdir/fwbridge-v$pkgver-x86_64-unknown-linux-gnu"
