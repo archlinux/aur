@@ -1,4 +1,4 @@
-# Maintainer: Raidriar <aur.raidriar at pm dot me>
+# Contributor: Raidriar <aur.raidriar at pm dot me>
 # Contributor: bredo <bredo at bredo dot tech>
 
 _pkgname=renderide
