@@ -2,7 +2,7 @@
 # Contributor: c0repwn3r <core@coredoes.dev>
 pkgname=i386-elf-gdb
 pkgver=18.1
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="GNU debugger crosscompiled for i386 development"
 arch=(x86_64)
@@ -22,7 +22,7 @@ build() {
     mkdir -p "i386-gdb-$pkgver-build"
     cd "i386-gdb-$pkgver-build"
     # Configure, we are building in seperate directory to cleanly seperate the binaries from the source
-    ../gdb-$pkgver/configure --target=i386-elf --prefix=/usr --program-prefix=i386-elf-
+    ../gdb-$pkgver/configure --without-guile --target=i386-elf --prefix=/usr --program-prefix=i386-elf-
 
     # Build
     make
