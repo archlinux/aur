@@ -1,0 +1,25 @@
+pkgbase = nanocr
+	pkgdesc = Screen-region and image OCR with PP-OCRv6 small on ONNX Runtime
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/ayoubdya/nanocr
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = tar
+	optdepends = wl-clipboard: copy recognized text to the Wayland clipboard
+	optdepends = slurp: select a screen region on wlroots compositors (Hyprland, Sway, ...)
+	optdepends = grim: capture the selected region on wlroots compositors
+	optdepends = spectacle: capture the selected region on KDE Plasma
+	optdepends = gnome-screenshot: capture the selected region on GNOME
+	optdepends = glib2: GNOME Shell D-Bus screenshot capture (gdbus)
+	optdepends = libnotify: desktop notifications (notify-send)
+	optdepends = xclip: fallback clipboard tool
+	optdepends = xsel: fallback clipboard tool
+	options = !lto
+	source = nanocr-0.1.1.tar.gz::https://static.crates.io/crates/nanocr/nanocr-0.1.1.crate
+	sha256sums = 13cb88f37e84cc3808ea46e09589bcb7f426610c2493ec27fd846bbcfae638ac
+
+pkgname = nanocr
