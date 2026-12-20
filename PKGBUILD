@@ -1,13 +1,13 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=drift-browser-git
 _name=drift
-pkgver=0.1.0.r15.gf240c61
+pkgver=1.0.0.r0.g0000000
 pkgrel=1
-pkgdesc="Drift: an Arc-inspired browser with its own from-scratch engine"
+pkgdesc="Drift: an Arc-inspired browser based on the system's WebView"
 arch=('x86_64' 'aarch64')
 url="https://github.com/praneethashok14/drift"
 license=('MIT')
-depends=('alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxrandr' 'libxi' 'gcc-libs' 'glibc')
+depends=('webkit2gtk-4.1' 'gtk3' 'alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'libxfixes' 'libxcursor' 'libxrandr' 'libxi' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'git')
 provides=('drift-browser')
 conflicts=('drift-browser')
@@ -38,6 +38,9 @@ package() {
   cd "$_name"
   install -Dm755 target/release/drift "$pkgdir/usr/bin/drift"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  for s in 16 32 48 64 128 256 512; do
+    install -Dm644 "assets/logo/drift-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/drift.png"
+  done
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/drift.desktop" <<DESKTOP
 [Desktop Entry]
@@ -46,6 +49,7 @@ Name=Drift
 GenericName=Web Browser
 Comment=An Arc-inspired browser
 Exec=drift %u
+Icon=drift
 Terminal=false
 Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
