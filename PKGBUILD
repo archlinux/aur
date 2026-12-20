@@ -2,7 +2,7 @@
 
 _pkgname=quaver-music
 pkgname=${_pkgname}-appimage
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Third-party QQ Music client built with Electron (AppImage)"
 arch=('x86_64')
@@ -47,7 +47,7 @@ options=('!strip' '!debug')
 
 _asset="Quaver-${pkgver}-x86_64.AppImage"
 source=("${_asset}::${url}/releases/download/v${pkgver}/${_asset}")
-sha256sums=('d8a8f5a08300592160043f109f09137c353d2017277069b48971c37d67d1332e')
+sha256sums=('a113d1e0bba40fc910d29611e1698986be9d199bc65f46dd559da0de2367280a')
 
 prepare() {
   cd "$srcdir"
