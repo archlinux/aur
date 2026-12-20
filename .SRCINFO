@@ -1,6 +1,6 @@
 pkgbase = steam-manifest-downloader
 	pkgdesc = Download Steam game depots and manifests with a native desktop app
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/MCbabel/Steam-Manifest-Downloader
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = steam-manifest-downloader
 	optdepends = xdg-desktop-portal: file and folder dialogs
 	optdepends = zenity: file and folder dialogs without a desktop portal
 	options = !lto
-	source = steam-manifest-downloader-2.0.0.tar.gz::https://github.com/MCbabel/Steam-Manifest-Downloader/archive/refs/tags/v2.0.0.tar.gz
-	sha256sums = d69501aa68670dfbf94c517c2b55178734d8139599dc5af5dadba28181a9c78e
+	source = steam-manifest-downloader-2.0.1.tar.gz::https://github.com/MCbabel/Steam-Manifest-Downloader/archive/refs/tags/v2.0.1.tar.gz
+	sha256sums = ce63a09e24ad5eb268463eb4375e4b7c8feebc492a53aca22520db32293d1214
 
 pkgname = steam-manifest-downloader
