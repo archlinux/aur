@@ -15,7 +15,7 @@
 # extracted binary leaves pacman as the update path.
 
 pkgname=kettu-appimage-bin
-pkgver=0.1.83
+pkgver=0.1.85
 pkgrel=1
 pkgdesc='Desktop workbench for terminal coding agents, side by side (official Linux AppImage)'
 arch=('x86_64' 'aarch64')
@@ -71,8 +71,8 @@ source_aarch64=("kettu-${pkgver}-aarch64.AppImage::https://github.com/KettuAI/Ke
 noextract=("kettu-${pkgver}-x86_64.AppImage"
            "kettu-${pkgver}-aarch64.AppImage")
 sha256sums=()
-sha256sums_x86_64=('80563469be497f8d4261950091888556be3a5f7eee0e54b9ef43f82cea4ccde0')
-sha256sums_aarch64=('5d49797780a4c546b467d0e0755d71d80ee83494856060aeba329a5518854ca1')
+sha256sums_x86_64=('1192c48e808b978317cfa2b4bc0bb4d67c2be6e4898fcb77dd0e03db9ce35a24')
+sha256sums_aarch64=('2b0caecef48031fd0a77f77012576d12fb0c2b8bd92b459837bbd4075d613dbd')
 
 prepare() {
   local _img _arch _version
