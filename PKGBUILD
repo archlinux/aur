@@ -2,7 +2,7 @@
 
 pkgname=homemesh-git
 _name=homemesh
-pkgver=0.14.0.r64.g62e022e
+pkgver=0.15.0.r67.g84615fb
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code (development version)'
 arch=('any')
@@ -41,7 +41,7 @@ pkgver() {
 
 check() {
   cd "$_name"
-  # The full suite (make test: 254 tests, real sshd instances) runs before
+  # The full suite (make test: 296 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
@@ -60,6 +60,7 @@ EOF
 package() {
   cd "$_name"
   make -s DESTDIR="$pkgdir" PREFIX=/usr install
+  install -Dm644 packaging/arch/homemesh-switch.hook -t "$pkgdir/usr/share/libalpm/hooks/"
   install -Dm644 README.md README.pl.md -t "$pkgdir/usr/share/doc/$_name/"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   # The modules live in a private directory that users cannot write to, so
