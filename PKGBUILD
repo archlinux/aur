@@ -2,7 +2,7 @@
 # Contributor: Matthias Baur <aur@matthiasbaur.me>
 
 pkgname=noson-app
-pkgver=5.7.6
+pkgver=5.7.8
 pkgrel=1
 pkgdesc="SONOS controller for Linux platforms"
 arch=(x86_64 aarch64 armv7h)
@@ -30,7 +30,7 @@ makedepends=(
     vulkan-icd-loader
     )
 source=("git+https://github.com/janbar/noson-app.git#tag=${pkgver}")
-sha256sums=('31f0ebd28ca1ac89a561ba9c37275e618e49ecd2ad27165c7ef0a56451938df2')
+sha256sums=('58659390b3e3df0306bcebd416dc97a8f628b8dbc0194c8bfde2a7a59a39873c')
 
 build() {
   local _flags=(

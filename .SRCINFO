@@ -1,6 +1,6 @@
 pkgbase = noson-app
 	pkgdesc = SONOS controller for Linux platforms
-	pkgver = 5.7.6
+	pkgver = 5.7.8
 	pkgrel = 1
 	url = https://github.com/janbar/noson-app
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = noson-app
 	depends = openssl
 	depends = sh
 	depends = zlib
-	source = git+https://github.com/janbar/noson-app.git#tag=5.7.6
-	sha256sums = 31f0ebd28ca1ac89a561ba9c37275e618e49ecd2ad27165c7ef0a56451938df2
+	source = git+https://github.com/janbar/noson-app.git#tag=5.7.8
+	sha256sums = 58659390b3e3df0306bcebd416dc97a8f628b8dbc0194c8bfde2a7a59a39873c
 
 pkgname = noson-app
