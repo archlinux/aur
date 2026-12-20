@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-br
 	pkgdesc = Breton language pack for Firefox Nightly
-	pkgver = 164.0a1.20261219.213407
+	pkgver = 164.0a1.20261220.094423
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-br
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-br-164.0a1.20261219.213407.xpi
-	source = firefox-nightly-i18n-br-164.0a1.20261219.213407.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.br.langpack.xpi
-	sha256sums = 9e953b30491eac9fbf6ecf509b5a92218828356dbb67d2ec898d8c526e292bde
+	noextract = firefox-nightly-i18n-br-164.0a1.20261220.094423.xpi
+	source = firefox-nightly-i18n-br-164.0a1.20261220.094423.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.br.langpack.xpi
+	sha256sums = 7aa3d4c8d740d83459c091ce8e531ea367ee878e3ad5f22e593c7900e7c7b834
 
 pkgname = firefox-nightly-i18n-br
