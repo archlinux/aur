@@ -12,8 +12,8 @@ provides=('termide')
 conflicts=('termide')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/termide/termide/releases/download/$pkgver/termide-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/termide/termide/releases/download/$pkgver/termide-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3cb4942fa6f2a09f59e92d61cec67342d18511f6832f5996d67800ee8af0e4f8')
-sha256sums_aarch64=('9816034b7d2081308f81787a165cd14463f313856bc493febceb9bb80f83ce1e')
+sha256sums_x86_64=('4af22999cb2e3b20072c799de604e1f5cef9a893af267a5926e61f51cb503a9f')
+sha256sums_aarch64=('9a3bef2c87de9b625de3e92609c5677fc433a21936b9580d447682ed404ef1e0')
 
 package() {
     # Install binary
