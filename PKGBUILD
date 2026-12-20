@@ -1,7 +1,7 @@
 pkgname=patchy-image-editor-git
-pkgver=0.89.r890.g2ef0358
+pkgver=1.57.r4916.g8d51a1e
 pkgrel=1
-pkgdesc="PSD-oriented image editor built from the latest Git revision"
+pkgdesc="Open-source image editor focused on PSD compatibility (git version)"
 arch=('x86_64')
 url="https://github.com/SethRobinson/Patchy"
 license=('MIT')
@@ -40,7 +40,7 @@ pkgver() {
 
 build() {
   cmake -S Patchy -B build -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DPATCHY_BUILD_TESTS=OFF
   cmake --build build
