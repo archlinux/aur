@@ -6,8 +6,7 @@ pkgver=2.1.1
 pkgrel=1
 pkgdesc="Local AI security scanner: reviews source code and pentests web apps you are authorized to test"
 arch=('x86_64' 'aarch64')
-url="https://openhack.com"
-_repo="https://github.com/openhackai/OpenHack"
+url="https://github.com/openhackai/OpenHack"
 license=('AGPL-3.0-only')
 depends=('glibc')
 optdepends=(
@@ -26,8 +25,8 @@ options=('!strip' '!debug')
 # next to each archive; the checksums below were checked against them.
 # Self-update (`openhack update`, Update button in the dashboard) needs to overwrite
 # the executable; it is disabled in /usr/bin, so pacman stays in charge of updates.
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_repo}/releases/download/v${pkgver}/openhack-${pkgver}-linux-x64.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_repo}/releases/download/v${pkgver}/openhack-${pkgver}-linux-arm64.tar.gz")
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/openhack-${pkgver}-linux-x64.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/openhack-${pkgver}-linux-arm64.tar.gz")
 sha256sums_x86_64=('60e9cf0d17320bd4399d76cda72892f8280a3a2a9a79a8c5fb0e4154c54302c9')
 sha256sums_aarch64=('fddd13c6f4db16409281884ecca8b8dbf8ab74af60e32764e8b62f6b6c2057e0')
 
