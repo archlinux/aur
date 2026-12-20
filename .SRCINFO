@@ -1,8 +1,8 @@
 pkgbase = neosolve-daily-git
 	pkgdesc = Parametric 2D/3D CAD: SolveSpace with fillet, chamfer, shell, loft and sweep
-	pkgver = 3.3.r2471.g4551c494
+	pkgver = 3.3.r2475.g7fbd60de
 	pkgrel = 1
-	url = https://github.com/dodox1/neosolve
+	url = https://github.com/0xSeren/neosolve
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cmake
@@ -22,7 +22,7 @@ pkgbase = neosolve-daily-git
 	depends = zlib
 	provides = neosolve
 	conflicts = neosolve
-	source = neosolve::git+https://github.com/dodox1/neosolve.git#branch=daily-bugfix
+	source = neosolve::git+https://github.com/0xSeren/neosolve.git#branch=daily-bugfix
 	sha256sums = SKIP
 
 pkgname = neosolve-daily-git

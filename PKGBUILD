@@ -1,15 +1,15 @@
 # Maintainer: dodox1
 # Contributor: 0xSeren <https://github.com/0xSeren>
-# Builds the daily-bugfix branch of https://github.com/dodox1/neosolve, which is
-# neosolve plus fixes that have not been merged there yet. Derived from the
-# PKGBUILD in pkg/arch of the source tree.
+# Builds the daily-bugfix branch of https://github.com/0xSeren/neosolve, where
+# fixes land before master moves up to them. Derived from the PKGBUILD in
+# pkg/arch of the source tree.
 pkgname=neosolve-daily-git
 _branch=daily-bugfix
-pkgver=3.3.r2471.g4551c494
+pkgver=3.3.r2475.g7fbd60de
 pkgrel=1
 pkgdesc="Parametric 2D/3D CAD: SolveSpace with fillet, chamfer, shell, loft and sweep"
 arch=('x86_64')
-url="https://github.com/dodox1/neosolve"
+url="https://github.com/0xSeren/neosolve"
 license=('GPL-3.0-or-later')
 depends=(
     'cairo'
@@ -32,7 +32,7 @@ makedepends=(
 )
 provides=('neosolve')
 conflicts=('neosolve')
-source=("neosolve::git+https://github.com/dodox1/neosolve.git#branch=${_branch}")
+source=("neosolve::git+https://github.com/0xSeren/neosolve.git#branch=${_branch}")
 sha256sums=('SKIP')
 
 pkgver() {
