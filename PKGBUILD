@@ -1,7 +1,7 @@
 # Maintainer: Fabio Manganiello <fabio@manganiello.tech>
 
 pkgname=platypush
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Universal multi-platform command executor and automation manager"
 arch=('any')
@@ -101,7 +101,7 @@ conflicts=("${pkgname}-git")
 provides=('platypush')
 options=(!strip)
 source=("v${pkgver}.tar.gz::https://git.platypush.tech/${pkgname}/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=('b008117c65ceba0212a0aa47011496b1b4b57183fe9d030fd16c0788cbc446598a3f3e2b95e6b5bcad751566b5bfbf1393e9741cf25a541e395ff144f7ddc4ce')
+sha512sums=('414802eacad2686ff7ebef44e134cf63a544f081c2aaeceb38a7d2b3f61ce4a40e4cc9405f830931195f0c9c83c52d1056107c18ccfdc5aa753f28b31cde8f18')
 
 package() {
     cd "${srcdir}/${pkgname}"
