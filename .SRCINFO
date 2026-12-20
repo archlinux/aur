@@ -1,0 +1,14 @@
+pkgbase = plasma6-applets-kodi-remote
+	pkgdesc = Plasma 6 widget to remote-control Kodi: playback, navigation pad, subtitles and audio, movie and episode details with cast, season and episode browser
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://git.spectronet.org/public-access/kodi-plasma-widget
+	arch = any
+	license = GPL-2.0-or-later
+	checkdepends = nodejs
+	makedepends = git
+	depends = plasma-workspace
+	source = git+https://git.spectronet.org/public-access/kodi-plasma-widget.git#tag=v1.1.0
+	sha256sums = af3d9ebcf6ae93887293d42d899de5dac4b5108a2b2b50a203ad6873c9afe528
+
+pkgname = plasma6-applets-kodi-remote
