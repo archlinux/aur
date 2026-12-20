@@ -1,5 +1,5 @@
 pkgname=patchy-image-editor-git
-pkgver=1.57.r4916.g8d51a1e
+pkgver=1.57.r4957.g3b6e5ba
 pkgrel=1
 pkgdesc="Open-source image editor focused on PSD compatibility (git version)"
 arch=('x86_64')
@@ -18,13 +18,19 @@ makedepends=(
   'qt6-tools'
 )
 optdepends=(
+  'alsa-utils: sound effects through ALSA'
+  'gegl: GEGL filters'
   'kimageformats: additional image formats, including HEIC/HEIF'
+  'libgphoto2: import from cameras'
   'libheif: HEIC/HEIF codec support'
+  'libpulse: sound effects through PulseAudio or PipeWire'
+  'pipewire: sound effects through PipeWire'
+  'sane: import from scanners'
 )
 provides=("patchy-image-editor=${pkgver}")
 conflicts=('patchy-image-editor-bin')
 options=('!debug')
-source=('Patchy::git+https://github.com/SethRobinson/Patchy.git#branch=main')
+source=('git+https://github.com/SethRobinson/Patchy.git#branch=main')
 sha256sums=('SKIP')
 
 pkgver() {
@@ -48,5 +54,12 @@ build() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
+
+  # The GEGL filters load libgegl from /usr/lib/patchy/gegl/lib and take the
+  # module, extension and catalog folders beside it. Use the Arch packages.
+  local gegldir="${pkgdir}/usr/lib/patchy/gegl"
+  install -d "${gegldir}/lib" "${gegldir}/share"
+  ln -s /usr/lib/libgegl-0.4.so.0 /usr/lib/gegl-0.4 /usr/lib/babl-0.1 "${gegldir}/lib/"
+  ln -s /usr/share/locale "${gegldir}/share/locale"
   install -Dm644 Patchy/LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
