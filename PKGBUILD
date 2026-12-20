@@ -1,7 +1,7 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori-git
 _pkgname=shotori
-pkgver=0.21.1.r0.g6bfefd1
+pkgver=0.21.2.r0.gd47279a
 pkgrel=1
 pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (git)"
 arch=('x86_64' 'aarch64')
