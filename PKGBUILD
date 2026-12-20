@@ -2,7 +2,7 @@
 
 pkgname=mornye-git
 _pkgname=mornye
-pkgver=5.4.5.r1.gaf9a4d6
+pkgver=5.5.5.r1.ga0de389
 pkgrel=1
 pkgdesc='Desktop music player and library manager built with Flutter and Rust (git version)'
 arch=('x86_64' 'aarch64')
@@ -25,10 +25,13 @@ depends=(
   'hicolor-icon-theme'
   'json-glib'
   'libepoxy'
+  'libglvnd'
   'libsecret'
   'mpv'
   'pango'
   'wayland'
+  'xdg-desktop-portal'
+  'xdg-desktop-portal-gtk'
 )
 makedepends=(
   'cargo'
@@ -48,7 +51,7 @@ makedepends=(
 optdepends=(
   'gst-plugins-base: additional GStreamer audio codecs'
   'gst-plugins-good: additional GStreamer audio codecs'
-  'xdg-desktop-portal: native folder picker dialogs'
+  'gnome-keyring: secure extension credentials if no Secret Service is running'
   'xdg-utils: open external links and folders'
 )
 provides=("${_pkgname}")
@@ -143,6 +146,7 @@ package() {
 
   install -dm755 "${pkgdir}/usr/lib/${_pkgname}" "${pkgdir}/usr/bin"
   cp -a "${bundle}/." "${pkgdir}/usr/lib/${_pkgname}/"
+  rm -rf "${pkgdir}/usr/lib/${_pkgname}/lib/cmake"
   local lib
   for lib in "${pkgdir}/usr/lib/${_pkgname}/lib"/lib*_plugin.so; do
     [[ -f "${lib}" ]] && patchelf --set-rpath '$ORIGIN' "${lib}"
