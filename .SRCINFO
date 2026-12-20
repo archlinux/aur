@@ -1,6 +1,6 @@
 pkgbase = ardia-bin
 	pkgdesc = A Chromium-based browser with Arc's sidebar and Dia's polish (prebuilt binary)
-	pkgver = 0.2.51
+	pkgver = 0.2.52
 	pkgrel = 1
 	url = https://ardia.dev
 	arch = x86_64
@@ -48,7 +48,7 @@ pkgbase = ardia-bin
 	conflicts = ardia
 	options = !strip
 	options = !debug
-	source = ardia-bin-0.2.51.tar.xz::https://github.com/ardia-browser/ardia/releases/download/v0.2.51/Ardia-0.2.51-linux-x64.tar.xz
+	source = ardia-bin-0.2.52.tar.xz::https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-linux-x64.tar.xz
 	sha256sums = fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48
 
 pkgname = ardia-bin
