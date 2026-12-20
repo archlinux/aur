@@ -1,6 +1,6 @@
 pkgname=viseron
 pkgver=3.7.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Self-hosted, local only NVR with object detection"
 arch=('x86_64')
 url="https://github.com/roflcoopter/viseron"
@@ -51,6 +51,7 @@ source=(
     '08-optional-sdk-imports.patch'
     '09-share-yolo-detector.patch'
     '10-psycopg3-utcdatetime-interval.patch'
+    '11-psycopg3-thumbnail-id-int.patch'
 
 )
 b2sums=('fa3e0be224975934ab06ff81c0559d1450695f196bb06737d01d33c9ecef26055818ee44f5c4e4d96a348de93248ee1bb49ceafb9583e3350b648986047fafdc'
@@ -69,7 +70,8 @@ b2sums=('fa3e0be224975934ab06ff81c0559d1450695f196bb06737d01d33c9ecef26055818ee4
         '13ff5fc4c6f1c67532569438e43f4ae8a8cdeb892e9f6a2f7f629ed8a7aa016615fab063ac86e04a22ae1372a6b2153d897e11698edc33a8eb52dd30d1e13644'
         '0a3e4c19ef4baf4f49edd048ea54373b17574ab6ad74fd47aeb75a3b2c3c7249d751fb0d6c34aca63ac7a13a208d75f7a05f6c0bd863510b727cc534d49c722a'
         'b61fd5b4cba2a4a8b63424cb62d347007429cbf6ba7c2155a6a13ff8442d2379d012716efceab7c80377aeb4f0d6a2af05b002e62a5c7cc9541455315485b08e'
-        '2586b522250bc141be2e33ef614b032fe5693e1390f90e4ee29cf52cec35e77c287676bd685fe82b7fc3835481bcc42faf8ad2937f1361180ab1cce9479a0c08')
+        '2586b522250bc141be2e33ef614b032fe5693e1390f90e4ee29cf52cec35e77c287676bd685fe82b7fc3835481bcc42faf8ad2937f1361180ab1cce9479a0c08'
+        'e82e51946c5e31f85cd4e491c6945bb0fc11fef2322df4c20e855cd1c158de4354d4030b1f3366caa8634ef9898e42787222404035ff5a832c7f55a08ab2ca72')
 
 prepare() {
   cd "$pkgname-$pkgver"

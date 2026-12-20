@@ -1,0 +1,26 @@
+--- a/viseron/components/storage/tier_handler.py
++++ b/viseron/components/storage/tier_handler.py
+@@ -944,12 +944,22 @@ class ThumbnailTierHandler(TierHandler):
+ 
+     def _on_created(self, event: FileCreatedEvent) -> None:
+         src_path = _src_path(event)
++        recording_id_str = os.path.basename(src_path).split(".")[0]
++
++        try:
++            recording_id = int(recording_id_str)
++        except ValueError:
++            self._logger.error(
++                "Failed to parse recording id from thumbnail path: %s", src_path
++            )
++            super()._on_created(event)
++            return
+ 
+         try:
+             with self._storage.get_session() as session:
+                 stmt = (
+                     update(Recordings)
+-                    .where(Recordings.id == os.path.basename(src_path).split(".")[0])
++                    .where(Recordings.id == recording_id)
+                     .values(thumbnail_path=src_path)
+                 )
+                 session.execute(stmt)
