@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [at] hotmail [ðot] com>
+# Maintainer: marcool04
 pkgname=elan-bin
 _pkgname=elan
 _pkgname_caps=ELAN
