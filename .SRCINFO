@@ -25,6 +25,7 @@ pkgbase = crychic-git
 	optdepends = gst-plugins-good: common media demuxers and decoders
 	optdepends = gstreamer: video playback and notification sounds
 	optdepends = icu: select Chinese and Japanese text word by word
+	optdepends = libva: hardware-accelerated video encoding and decoding
 	optdepends = org.freedesktop.secrets: store login credentials in the system keyring
 	optdepends = xdg-desktop-portal: native file chooser and system settings integration
 	provides = crychic

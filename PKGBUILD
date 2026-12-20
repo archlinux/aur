@@ -27,6 +27,7 @@ optdepends=(
   'gst-plugins-good: common media demuxers and decoders'
   'gstreamer: video playback and notification sounds'
   'icu: select Chinese and Japanese text word by word'
+  'libva: hardware-accelerated video encoding and decoding'
   'org.freedesktop.secrets: store login credentials in the system keyring'
   'xdg-desktop-portal: native file chooser and system settings integration'
 )
@@ -63,8 +64,18 @@ build() {
   export CGO_ENABLED=0
   export GOFLAGS='-trimpath -mod=readonly -modcacherw'
 
-  local _appver
+  local _appver _buildver _buildnum _shortrev _stamp _y _md _hms
   _appver=$(tr -d '[:space:]' < VERSION)
+  _shortrev=$(git rev-parse --short=7 HEAD)
+  IFS=' ' read -r _stamp _y _md _hms < <(
+    TZ=UTC0 git show -s --format='%cd' --date=format-local:'%Y%m%d.%H%M%S %Y %m%d %H%M%S' HEAD
+  )
+  _buildnum="$((10#$_y)).$((10#$_md)).$((10#$_hms))"
+  if [ "$_appver" = canary ]; then
+    _buildver="canary-$_stamp-$_shortrev"
+  else
+    _buildver="$_appver"
+  fi
 
   mkdir -p build
   local _build=$PWD/build
@@ -73,14 +84,36 @@ build() {
     cd cmd/crychic
     go tool nsgo licenses -o "$_build/THIRD_PARTY_NOTICES.txt" -overlay "$_build/notices"
   )
+  # nsgo licenses ignores engine/SQLCIPHER-LICENSE because its prefix is SQLCIPHER.
+  local _sqlcipher_lic _notices_expr
+  _sqlcipher_lic=$(go list -m -f '{{.Dir}}' github.com/liustack/sqlite)/engine/SQLCIPHER-LICENSE
+  if [ -f "$_sqlcipher_lic" ] && ! grep -q 'ZETETIC LLC' "$_build/THIRD_PARTY_NOTICES.txt"; then
+    {
+      printf '\nSQLCipher\n---------\n\nLicense: BSD-3-Clause\n\n'
+      cat "$_sqlcipher_lic"
+    } >> "$_build/THIRD_PARTY_NOTICES.txt"
+    _notices_expr=$(sed -n 's/^func init() { core\.SetBundledThirdPartyNotices(\(.*\)) }$/\1/p' "$_build/notices/zz_nsgo_notices.go")
+    [ -n "$_notices_expr" ] || return 1
+    {
+      printf '// Written by nsgo: the app'\''s third-party notices.\n\n'
+      printf 'package main\n\n'
+      printf 'import "github.com/nsgo-dev/nsgo/core"\n\n'
+      printf 'func init() { core.SetBundledThirdPartyNotices(%s + `\nSQLCipher\n---------\n\nLicense: BSD-3-Clause\n\n' "$_notices_expr"
+      tr -d '\r`' < "$_sqlcipher_lic"
+      printf '`) }\n'
+    } > "$_build/notices/zz_nsgo_notices.go.tmp"
+    mv "$_build/notices/zz_nsgo_notices.go.tmp" "$_build/notices/zz_nsgo_notices.go"
+  fi
   export GOFLAGS="$GOFLAGS -overlay=$_build/notices/overlay.json"
   go build -tags 'goolm sqlite_fts5' \
     -ldflags "-s -w \
       -X github.com/nsgo-dev/nsgo/core.appName=Crychic \
       -X github.com/nsgo-dev/nsgo/core.appID=crychic.moe \
-      -X github.com/nsgo-dev/nsgo/core.appVersion=$_appver \
-      -X github.com/nsgo-dev/nsgo/core.appBuild=$_appver \
+      -X github.com/nsgo-dev/nsgo/core.appVersion=$_buildver \
+      -X github.com/nsgo-dev/nsgo/core.appBuild=$_buildnum \
       -X github.com/nsgo-dev/nsgo/core.appRelease=1 \
+      -X crychic.buildVersion=$_buildver \
+      -X crychic.buildCommit=$_shortrev \
       -X github.com/nsgo-dev/nsgo/internal/backend.singleInstance=strict" \
     -o build/crychic ./cmd/crychic
 
