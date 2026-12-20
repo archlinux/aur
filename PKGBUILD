@@ -3,7 +3,7 @@
 _pkgauthor=mostlygeek
 _pkgname=llama-swap
 pkgname=${_pkgname}-bin
-pkgver=284
+pkgver=285
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Model swapping for llama.cpp (or any local OpenAPI compatible server)"
@@ -24,10 +24,10 @@ source=("CONFIG-${pkgver}.yaml::${_urlraw}/docs/config.example.yaml"
         "${_pkgname}.service")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums=('6ad31f64a6a1584ae76c909c4d621fd425d5f91e6ab1113db3fc6c3d13a5c516'
+sha256sums=('5c578a21113b73d75d16d827160984f6c19d822064dc819483c2afccc61ab55a'
             '685ccad3805b8b071490fb7b19ac5c616d144b48eac37a17fe89b68fcd13d04f')
-sha256sums_x86_64=('206d5f22da8846188317d9ab05c387fb46c0ff9aa1e009d425f164de2bb4a4ea')
-sha256sums_aarch64=('22486a22c06a5df651124413868dc11338bf47b6d72ca800ea2d020be54683c0')
+sha256sums_x86_64=('2706b7be93cc235a2e78a166cef401bc019b1f8fd41d231e41fbd013acf2a38f')
+sha256sums_aarch64=('b8304ef36f20bd0e5f27582e4f9aa69f2a9e49eb1253d8117b8b5eb07648a457')
 
 
 package() {
