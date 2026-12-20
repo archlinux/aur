@@ -1,0 +1,7 @@
+post_install() {
+    echo 'NOTE: Darkly Qt style config (from $XDG_CONFIG_HOME/darklyrc or $HOME/.config/darklyrc) are applied during installation. To apply config changes, please reinstall the package.'
+}
+
+post_upgrade() {
+    echo 'NOTE: Darkly Qt style config (from $XDG_CONFIG_HOME/darklyrc or $HOME/.config/darklyrc) are applied during installation. To apply config changes, please reinstall the package.'
+}
