@@ -1,7 +1,7 @@
 pkgbase = makemkv-qt6
 	pkgdesc = DVD and Blu-ray to MKV converter
 	pkgver = 2.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.makemkv.com
 	install = makemkv.install
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = makemkv-qt6
 	depends = qt6-base
 	depends = zlib
 	optdepends = java-runtime: bdjava https://www.makemkv.com/bdjava/
+	optdepends = qt6-wayland: Wayland session
 	provides = makemkv
 	conflicts = makemkv
 	source = https://www.makemkv.com/download/makemkv-bin-2.1.0.tar.gz

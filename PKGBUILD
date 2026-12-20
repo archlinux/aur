@@ -5,7 +5,7 @@
 
 pkgname=makemkv-qt6
 pkgver=2.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="DVD and Blu-ray to MKV converter"
 arch=(x86_64 i686 aarch64)
 url="https://www.makemkv.com"
@@ -21,7 +21,10 @@ depends=(
     qt6-base
     zlib
     )
-optdepends=('java-runtime: bdjava https://www.makemkv.com/bdjava/')
+optdepends=(
+    'java-runtime: bdjava https://www.makemkv.com/bdjava/'
+    'qt6-wayland: Wayland session'
+    )
 install=makemkv.install
 provides=(makemkv)
 conflicts=(makemkv)
