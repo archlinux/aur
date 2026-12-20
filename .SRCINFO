@@ -1,11 +1,11 @@
 pkgbase = icinga-php-library
 	pkgdesc = Bundle for all Icinga PHP libraries
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/Icinga/icinga-php-library
 	arch = any
 	license = MIT
-	source = icinga-php-library-1.2.1.tar.gz::https://github.com/Icinga/icinga-php-library/archive/refs/tags/v1.2.1.tar.gz
-	sha256sums = b994465e66ce7237fc7485c2beda9af7cd4c8b4452b42aedde33dacede9a3440
+	source = icinga-php-library-1.2.2.tar.gz::https://github.com/Icinga/icinga-php-library/archive/refs/tags/v1.2.2.tar.gz
+	sha256sums = 168e03f1eaf58ccad2684ab0293f205bbd975083d4eadfeaed4d46747e40c223
 
 pkgname = icinga-php-library
