@@ -1,5 +1,5 @@
 pkgbase = perl-net-ftpssl
-	pkgdesc = NET::FTPSSL perl module
+	pkgdesc = FTP over TLS/SSL client class for Perl
 	pkgver = 0.42
 	pkgrel = 2
 	url = https://metacpan.org/release/Net-FTPSSL
