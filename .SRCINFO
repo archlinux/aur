@@ -1,6 +1,6 @@
 pkgbase = pkgstate
 	pkgdesc = The perfect companion your dotfiles repo: declaratively define your installed packages, systemd services, and user groups
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://github.com/pol-rivero/pkgstate
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = pkgstate
 	optdepends = paru: To be able to install AUR packages
 	provides = pkgstate
 	conflicts = pkgstate
-	source = pkgstate-0.2.5.tar.gz::https://github.com/pol-rivero/pkgstate/archive/refs/tags/0.2.5.tar.gz
-	sha256sums = 536c7e0b8f0c7beef0d4ae259f86144aee2ec6ab7c05e7f67a167ba9c340e8e8
+	source = pkgstate-0.2.6.tar.gz::https://github.com/pol-rivero/pkgstate/archive/refs/tags/0.2.6.tar.gz
+	sha256sums = ef15c6a4eb4fa73d7976117c5ea4b233eea4344996f8179d091d202983530ce9
 
 pkgname = pkgstate
