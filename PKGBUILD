@@ -2,7 +2,7 @@
 
 pkgname=atc-git
 _pkgname=atc
-pkgver=0.2.5.r34.g8201d52
+pkgver=0.3.0.r0.g3a7c86c
 pkgrel=1
 pkgdesc='Agents with Tracked Capabilities: a safety-first coding agent built on Scala 3 capture checking'
 arch=('any')
