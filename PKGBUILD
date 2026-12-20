@@ -7,7 +7,7 @@
 # binary, see rpicard-bin.
 
 pkgname=rpicard
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Raspberry Pi SD card manager: back up, write, test, check and boot Pi SD cards in a virtual Pi"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ optdepends=('qemu-img: boot cards and images in a virtual Pi'
             'fakeroot: write Arch Linux ARM with e2fsprogs older than 1.47.1')
 conflicts=('rpicard-bin')
 source=("git+https://git.spectronet.org/public-access/rpicard.git#tag=v${pkgver}")
-sha256sums=('8099d151f4589019d046134c4f5d32d77719d6b9eff4de27e15dbb0f9b465ba1')
+sha256sums=('dd8074a3e360c83e36de96c89aa08d4a3232fb4a2af09944bbf0b9866055c8e8')
 
 prepare() {
   cd rpicard
