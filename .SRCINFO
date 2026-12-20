@@ -1,0 +1,26 @@
+pkgbase = klassik
+	pkgdesc = A modern recreation of the classic KDE 3 desktop experience for KDE Plasma 6.
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/neeeeow/Klassik
+	arch = x86_64
+	license = GPL
+	makedepends = extra-cmake-modules
+	makedepends = cmake
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = kcoreaddons
+	depends = kconfig
+	depends = ki18n
+	depends = kiconthemes
+	depends = kxmlgui
+	depends = kwidgetsaddons
+	depends = knotifications
+	depends = plasma-workspace
+	depends = plasma-activities
+	depends = kdecoration
+	depends = plasma-desktop
+	source = https://github.com/neeeeow/Klassik/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 5aec77b5121e88fd3ef8f7c147ac370fee42b501d8ee22d9b6bb1e34068278d1
+
+pkgname = klassik
