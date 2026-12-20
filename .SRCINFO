@@ -1,0 +1,25 @@
+pkgbase = ufo-core
+	pkgdesc = OpenCL framework for streaming scientific image processing
+	pkgver = 0.17.0
+	pkgrel = 1
+	url = https://github.com/ufo-kit/ufo-core
+	arch = x86_64
+	license = LGPL-3.0-or-later
+	checkdepends = pocl
+	checkdepends = libtiff
+	makedepends = meson
+	makedepends = glib2-devel
+	makedepends = opencl-headers
+	makedepends = gobject-introspection
+	makedepends = bash-completion
+	depends = glibc
+	depends = glib2
+	depends = json-glib
+	depends = ocl-icd
+	depends = python
+	source = ufo-core-0.17.0.tar.gz::https://github.com/ufo-kit/ufo-core/archive/refs/tags/v0.17.0.tar.gz
+	source = ufo-filters-0.17.0.tar.gz::https://github.com/ufo-kit/ufo-filters/archive/refs/tags/v0.17.0.tar.gz
+	sha256sums = 903d3a9669b2e47026f033687d2f07c321ad68201a73291d670c1f452105d35b
+	sha256sums = caf4c16a3870596604dfe226102c9727efaa60f74e010ba38ff55da6917409df
+
+pkgname = ufo-core
