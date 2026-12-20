@@ -1,0 +1,13 @@
+pkgbase = pnscan
+	pkgdesc = Multi-threaded TCP port scanner that can send and match strings
+	pkgver = 1.14.1
+	pkgrel = 1
+	url = https://github.com/ptrrkssn/pnscan
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	depends = glibc
+	source = pnscan-1.14.1.tar.gz::https://github.com/ptrrkssn/pnscan/archive/refs/tags/v1.14.1.tar.gz
+	sha256sums = d7c569900cd7cdcaafdc0de74de12cc44988f7ad76917b5a2c224aa9de5fc3f8
+
+pkgname = pnscan
