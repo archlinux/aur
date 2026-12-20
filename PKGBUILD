@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=analog
-pkgver=6.0.19
+pkgver=6.0.20
 pkgrel=1
 pkgdesc="Web server log file analyser (Analog CE)"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 optdepends=('perl: anlgform.pl, the CGI front end for anlgform.html')
 backup=('etc/analog.cfg')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7b5041cdf2edaa3b69e5a83d3d39bbf0234adac5324c054310d9bb9e55e3e8b3')
+sha256sums=('77d9ca5c5a372fa32002a755b1b7caf58105e99ccaa4d19b447076758d284d5e')
 
 prepare() {
   cd "analog-ce-${pkgver}/src"
