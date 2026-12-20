@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/termide/termide/archive/$pkgver.tar.gz")
-sha256sums=('c041c12302e54d4ef0223f1efe77a21ec1081caaa725ded2d2e2c5ce7b4962a1')
+sha256sums=('ffaf2ed6573c720c60752050d8a348210032b4b6dc8ccb94edb9017099cd4141')
 # makepkg's LTO turns the grammars' C objects into GCC bytecode that rustc's
 # link cannot resolve (undefined tree_sitter_* symbols).
 options=('!lto')

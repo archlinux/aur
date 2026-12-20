@@ -11,6 +11,6 @@ pkgbase = termide
 	depends = gcc-libs
 	options = !lto
 	source = termide-0.53.0.tar.gz::https://github.com/termide/termide/archive/0.53.0.tar.gz
-	sha256sums = c041c12302e54d4ef0223f1efe77a21ec1081caaa725ded2d2e2c5ce7b4962a1
+	sha256sums = ffaf2ed6573c720c60752050d8a348210032b4b6dc8ccb94edb9017099cd4141
 
 pkgname = termide
