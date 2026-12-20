@@ -4,9 +4,9 @@
 # before verification, build and publication. Historical bootstrap placeholders
 # must never reach the AUR.
 pkgname=sway-session
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
-_commit=4680177a6b03d412526680d0fbf1e7a182e3430b
+_commit=6fb4a7f5d098573a40ab45ebc41a039cbebb5b50
 pkgdesc="Persistent work sessions for Sway"
 arch=('x86_64' 'aarch64')
 url="https://entire.com/et/marang/sway-session"
@@ -14,8 +14,8 @@ license=('MIT')
 depends=('sway')
 makedepends=('go>=1.26.10')
 options=('!debug')
-source=("sway-session-$pkgver.tar.gz::https://get.izoone.com/sway-session/v$pkgver/sway-session-4680177a6b03d412526680d0fbf1e7a182e3430b.tar.gz")
-sha256sums=('38e380873872f0f0dbd87341db25f02f3d691a4ce8e91136b1e70eb09e7400a9')
+source=("sway-session-$pkgver.tar.gz::https://get.izoone.com/sway-session/v$pkgver/sway-session-6fb4a7f5d098573a40ab45ebc41a039cbebb5b50.tar.gz")
+sha256sums=('e2155ba75dfb1c2441134226f00d365496d39f774d3a897da66dfb3afe0ffc9d')
 
 _go_build_flags=(-buildmode=pie -trimpath -buildvcs=false -mod=readonly -modcacherw)
 # This historical source uses the old module; release preparation rebinds the
@@ -23,7 +23,7 @@ _go_build_flags=(-buildmode=pie -trimpath -buildvcs=false -mod=readonly -modcach
 _go_ldflags=(-s -w -buildid= -X "main.version=$pkgver" -X "main.commit=$_commit" -X "main.modified=false" -X "go.izoone.com/sway-session/internal/buildmetadata.Stamp=sway-session-build-v1|$pkgver|$_commit|false|end-sway-session-build-v1")
 
 build() {
-  cd "sway-session-4680177a6b03d412526680d0fbf1e7a182e3430b"
+  cd "sway-session-6fb4a7f5d098573a40ab45ebc41a039cbebb5b50"
   export GOCACHE="$srcdir/go-build"
   export GOMODCACHE="$srcdir/go-mod"
   export GOTOOLCHAIN=local
@@ -32,7 +32,7 @@ build() {
 }
 
 check() {
-  cd "sway-session-4680177a6b03d412526680d0fbf1e7a182e3430b"
+  cd "sway-session-6fb4a7f5d098573a40ab45ebc41a039cbebb5b50"
   export GOCACHE="$srcdir/go-build"
   export GOMODCACHE="$srcdir/go-mod"
   export GOTOOLCHAIN=local
@@ -41,7 +41,7 @@ check() {
 }
 
 package() {
-  cd "sway-session-4680177a6b03d412526680d0fbf1e7a182e3430b"
+  cd "sway-session-6fb4a7f5d098573a40ab45ebc41a039cbebb5b50"
   install -Dm755 sway-session "$pkgdir/usr/bin/sway-session"
   install -Dm644 contrib/completions/bash/sway-session "$pkgdir/usr/share/bash-completion/completions/sway-session"
   install -Dm644 contrib/completions/zsh/_sway-session "$pkgdir/usr/share/zsh/site-functions/_sway-session"

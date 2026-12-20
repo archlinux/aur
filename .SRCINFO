@@ -1,6 +1,6 @@
 pkgbase = sway-session
 	pkgdesc = Persistent work sessions for Sway
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://entire.com/et/marang/sway-session
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sway-session
 	makedepends = go>=1.26.10
 	depends = sway
 	options = !debug
-	source = sway-session-0.12.0.tar.gz::https://get.izoone.com/sway-session/v0.12.0/sway-session-4680177a6b03d412526680d0fbf1e7a182e3430b.tar.gz
-	sha256sums = 38e380873872f0f0dbd87341db25f02f3d691a4ce8e91136b1e70eb09e7400a9
+	source = sway-session-0.13.0.tar.gz::https://get.izoone.com/sway-session/v0.13.0/sway-session-6fb4a7f5d098573a40ab45ebc41a039cbebb5b50.tar.gz
+	sha256sums = e2155ba75dfb1c2441134226f00d365496d39f774d3a897da66dfb3afe0ffc9d
 
 pkgname = sway-session
