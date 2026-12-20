@@ -2,8 +2,8 @@
 
 pkgname=squirrel-disk
 _pkgname=squirreldisk
-pkgver=2.6.1
-pkgrel=2
+pkgver=2.7.0
+pkgrel=1
 pkgdesc='Fast, cross-platform disk usage analyzer with an animated sunburst (native Rust rewrite)'
 arch=('x86_64')
 url='https://github.com/adileo/squirreldisk'
@@ -32,7 +32,7 @@ options=('!lto')
 conflicts=('squirrel-disk-bin' 'squirreldisk' 'squirreldisk-bin')
 provides=('squirreldisk')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6a9f1dc9e831a86a4290499c551188483a759b501205ee10c26a6bd1a38a061f')
+sha256sums=('455add084c83fda1e628efa6bb4f3462de71e19f80ed45c02d7ae7688c5c56e2')
 
 prepare() {
   cd "$_pkgname-$pkgver"

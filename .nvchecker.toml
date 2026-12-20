@@ -1,0 +1,4 @@
+[squirrel-disk]
+source = "git"
+git = "https://github.com/adileo/squirreldisk.git"
+prefix = "v"
