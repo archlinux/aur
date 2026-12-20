@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=sharpemu-bin
-pkgver=0.0.9_violet
+pkgver=0.0.10_obsidian
 pkgrel=1
 pkgdesc="Experimental PlayStation 5 emulator (prebuilt)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ options=('!strip')
 _upver="${pkgver//_/-}"
 noextract=("sharpemu-${_upver}-linux-x64.tar.gz")
 source_x86_64=("https://github.com/sharpemu/sharpemu/releases/download/v${_upver}/sharpemu-${_upver}-linux-x64.tar.gz")
-sha256sums_x86_64=('b2dfa425e4f3b6c84655ec85dd4363127eb27881f3650442df82d33e7f870195')
+sha256sums_x86_64=('046408ed4fc2d3b3de3968fa6992a5e370bcea56616a03f7ad20138d11671a81')
 
 package() {
   # extracted straight into pkgdir so new files in future upstream archives
