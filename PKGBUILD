@@ -1,5 +1,5 @@
 pkgname=pipixiv-bin
-pkgver=2.9.1
+pkgver=2.9.2
 pkgrel=1
 pkgdesc="Cross-platform Pixiv client (Compose Multiplatform) | 全平台第三方 Pixiv 客户端，支持免代理直连、AI 翻译小说与动图导出"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('MIT')
 options=(!debug)
 depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'libx11' 'libxcb' 'freetype2' 'fontconfig' 'mesa-utils')
 source=("PiPixiv-v$pkgver-x86_64.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v$pkgver/PiPixiv-v$pkgver-x86_64.AppImage")
-sha256sums=('ea38b77a3b17cedfbe491cdea0681ee17ca9022946e0f1a9a3e9ecfe75b0d9ad')
+sha256sums=('7e6cff0632156fde406582ae1151058d9ccbf1584f120cd56a1fd6638e764a76')
 
 noextract=("PiPixiv-v$pkgver-x86_64.AppImage")
 
