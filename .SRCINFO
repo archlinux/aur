@@ -1,0 +1,16 @@
+pkgbase = sail-agent-sandbox
+	pkgdesc = Isolated development environments for AI coding agents
+	pkgver = 0.84.17
+	pkgrel = 1
+	url = https://standardapplied.com/products/sail/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = maven
+	makedepends = git
+	makedepends = jdk25-graalvm-bin
+	depends = jdk25-graalvm-bin
+	source = git+https://github.com/standardapplied/sail.git#tag=v0.84.17
+	sha512sums = SKIP
+
+pkgname = sail-agent-sandbox
