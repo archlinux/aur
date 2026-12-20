@@ -1,6 +1,6 @@
 pkgbase = edex-de
 	pkgdesc = eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop
-	pkgver = 4.9.2
+	pkgver = 4.11.0
 	pkgrel = 1
 	url = https://github.com/eDEX-OS/eDEX-DE
 	install = edex-de.install
@@ -51,6 +51,7 @@ pkgbase = edex-de
 	optdepends = lyrebird: obfs4 bridges
 	optdepends = snowflake-pt-client: Snowflake bridges
 	optdepends = fprintd: fingerprint enrolment and login
+	optdepends = sqlite: Wispr Flow results in the eDEX bubble
 	optdepends = power-profiles-daemon: power profiles
 	optdepends = accountsservice: user account editing
 	optdepends = pavucontrol: advanced audio mixer
@@ -67,7 +68,7 @@ pkgbase = edex-de
 	optdepends = brave-bin: Brave follows the eDEX theme (edex-de brave-setup)
 	options = !lto
 	backup = etc/edex-greeter/greeter.toml
-	source = edex-de-4.9.2.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.9.2.tar.gz
-	sha256sums = 3d6d58e402d74dc18d59f839e95c22ccef1a07296732d1059dc6dabfd2c6ba39
+	source = edex-de-4.11.0.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.11.0.tar.gz
+	sha256sums = a0480d0e1e0fd1f17c82ddf1c6b1a70899a441aed4334ddb4d9f97497a741e04
 
 pkgname = edex-de

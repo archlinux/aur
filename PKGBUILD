@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.9.2
+pkgver=4.11.0
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -47,6 +47,7 @@ optdepends=(
     'lyrebird: obfs4 bridges'
     'snowflake-pt-client: Snowflake bridges'
     'fprintd: fingerprint enrolment and login'
+    'sqlite: Wispr Flow results in the eDEX bubble'
     'power-profiles-daemon: power profiles'
     'accountsservice: user account editing'
     'pavucontrol: advanced audio mixer'
@@ -67,7 +68,7 @@ options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3d6d58e402d74dc18d59f839e95c22ccef1a07296732d1059dc6dabfd2c6ba39')
+sha256sums=('a0480d0e1e0fd1f17c82ddf1c6b1a70899a441aed4334ddb4d9f97497a741e04')
 
 build() {
     cd "eDEX-DE-${pkgver}"
