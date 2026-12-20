@@ -1,7 +1,7 @@
 # Maintainer: David Foucher <dev@tyjak.net>
 
 pkgname=wego
-pkgver=2.4
+pkgver=3.0
 pkgrel=1
 pkgdesc='Weather app for the terminal'
 url=https://github.com/schachmat/wego
@@ -10,7 +10,7 @@ license=('ISC')
 depends=('glibc')
 makedepends=('go')
 source=("wego-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha512sums=('ded9c29e3c55e165d58315f827e9b1f056d801dddd8c5be8e37986a13b7d177e9a39d06fb665144704277106297b00b600391b983d22de4a13cb7088a7d217b6')
+sha512sums=('319f56070311c40442f33ab18da4f13189b18b1c512ee0ca1a15440d8b7de3651c72500f94629bd923639042471b3aa8f07f2b20632c6339a5c0903a2979d0ec')
 
 prepare() {
   cd wego-$pkgver
