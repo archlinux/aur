@@ -1,18 +1,18 @@
 pkgbase = pandoc-crossref-bin
 	pkgdesc = Pandoc filter for cross-references - executable only
-	pkgver = 0.3.26.b
+	pkgver = 0.3.27
 	pkgrel = 1
 	url = https://github.com/lierdakil/pandoc-crossref/
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-or-later
-	depends = pandoc>=3.14
+	depends = pandoc>=3.15
 	provides = pandoc-crossref
 	conflicts = pandoc-crossref
 	options = !strip
-	source_x86_64 = pandoc-crossref-x64-0.3.26b.tar.xz::https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.26b/pandoc-crossref-Linux-X64.tar.xz
-	sha256sums_x86_64 = 4ba5c4b2e265a72f6f7eff490d7e4f17dbffd0e24be8fad45121b060f91aa8c9
-	source_aarch64 = pandoc-crossref-arm64-0.3.26b.tar.xz::https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.26b/pandoc-crossref-Linux-ARM64.tar.xz
-	sha256sums_aarch64 = 0ab52294a4e06b65cb7a0bd8b3d25c12a7ca778807cc3b696cdaffda20148c78
+	source_x86_64 = pandoc-crossref-x64-0.3.27.tar.xz::https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.27/pandoc-crossref-Linux-X64.tar.xz
+	sha256sums_x86_64 = a986024a9828d6766f0d57509ee49bcf151265dfbadeb0f92143fc987ef7cc66
+	source_aarch64 = pandoc-crossref-arm64-0.3.27.tar.xz::https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.27/pandoc-crossref-Linux-ARM64.tar.xz
+	sha256sums_aarch64 = a7861524346b2a554d2ba267ff404407e387480394533efe6310c6de066b5ef0
 
 pkgname = pandoc-crossref-bin
