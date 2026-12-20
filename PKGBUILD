@@ -4,7 +4,7 @@
 # module and a CLI. Installing never edits PAM: run `ryface setup` afterwards.
 
 pkgname=ryface
-pkgver=0.8.4
+pkgver=0.8.5
 pkgrel=1
 pkgdesc='Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (replaces howdy)'
 arch=(x86_64 aarch64)
@@ -18,7 +18,7 @@ conflicts=(ryface-git)
 install=ryface.install
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1a818de6ca5c48a797d53e2157478d518c97f468aa83044b09b891ded1b54f9f')
+sha256sums=('98df598b17b5d801cd09b785851a3812286df03099210fbb50a3c8c190d0a038')
 
 # PORTABLE_CPU (e.g. x86-64-v3) replaces the native CPU flags of makepkg.conf, so one
 # package runs on every machine of that level instead of only on the CPU it was built on.
