@@ -15,9 +15,9 @@
 # python-valkey-git provides the same virtual name for end users.
 pkgname=searxng-git-autotrack
 _pkgname=searxng
-_commit=d32e8c0b9d3457cb8fac222ab7696fe0dd1a7504
-pkgver=r9953.d32e8c0
-pkgrel=2
+_commit='7338ddb4683a620c534c4803b7c29dc091949131'
+pkgver=r9955.7338ddb
+pkgrel=1
 pkgdesc='Privacy-respecting, hackable metasearch engine (master, lilac-tracked)'
 arch=('any')
 url='https://searxng.org/'
