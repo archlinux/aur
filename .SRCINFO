@@ -1,6 +1,6 @@
 pkgbase = r-shadowtext
 	pkgdesc = Shadow Text Grob and Layer
-	pkgver = 0.1.6
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=shadowtext
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = r-shadowtext
 	optdepends = r-knitr
 	optdepends = r-prettydoc
 	optdepends = r-rmarkdown
-	source = https://cran.r-project.org/src/contrib/shadowtext_0.1.6.tar.gz
-	sha256sums = aa9b9b3d4e11f6cd57476b798fa61780bb89a6bf5baac8be3707d87507ead870
+	source = https://cran.r-project.org/src/contrib/shadowtext_0.2.0.tar.gz
+	sha256sums = 4ff7ff57ee658918beee83eeec21a5043292e4dcff3d8f0e5e51bd20af2f2610
 
 pkgname = r-shadowtext

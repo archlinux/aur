@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=shadowtext
-_pkgver=0.1.6
+_pkgver=0.2.0
 pkgname=r-${_pkgname,,}
-pkgver=0.1.6
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Shadow Text Grob and Layer'
 arch=('any')
@@ -24,7 +24,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('aa9b9b3d4e11f6cd57476b798fa61780bb89a6bf5baac8be3707d87507ead870')
+sha256sums=('4ff7ff57ee658918beee83eeec21a5043292e4dcff3d8f0e5e51bd20af2f2610')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
