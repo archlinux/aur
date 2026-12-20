@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=hybridsocial-app
-pkgver=0.1.0beta.9
+pkgver=0.1.0beta.12
 pkgrel=1
 pkgdesc="Official HybridSocial app, a decentralized social network federated over ActivityPub"
 arch=('x86_64')
@@ -41,7 +41,7 @@ optdepends=('xdg-utils: open links in the browser'
 _tag=${pkgver/beta/-beta}
 _flutterver=3.50.3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz")
-sha256sums=('b73928fb4543754aa199fe923c1bea1b73ab8f593a6147a51294e8f4addcd09f')
+sha256sums=('31663cf471163628f0abec3561299128ac2beed9a19914b6e724b5beeef8d018')
 
 build() {
   cd "$pkgname-$_tag"
