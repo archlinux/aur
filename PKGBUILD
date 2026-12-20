@@ -17,7 +17,7 @@ pkgname=searxng-git-autotrack
 _pkgname=searxng
 _commit=d32e8c0b9d3457cb8fac222ab7696fe0dd1a7504
 pkgver=r9953.d32e8c0
-pkgrel=1
+pkgrel=2
 pkgdesc='Privacy-respecting, hackable metasearch engine (master, lilac-tracked)'
 arch=('any')
 url='https://searxng.org/'
@@ -46,17 +46,19 @@ depends=(
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'python-yaml')
 provides=('searxng')
 conflicts=('searx' 'searx-git' 'searxng' 'searxng-git' 'searxng-uwsgi' 'searxng-uwsgi-git' 'searxng-uwsgi-novenv-git' 'searxng-rama')
-backup=('etc/searxng/settings.yml' 'etc/searxng/limiter.toml')
+backup=('etc/searxng/settings.yml' 'etc/searxng/limiter.toml' 'etc/searxng/searxng.env')
 source=(
   "${_pkgname}::git+https://github.com/searxng/searxng.git#commit=${_commit}"
   'settings.yml'
+  'searxng.env'
   'searxng.service'
   'searxng.sysusers'
   'searxng.tmpfiles'
 )
 sha512sums=('SKIP'
-            'af84fb0f1c1cc2515837cd21f93c1fe82486b3d9e561bb124997ee7d23bf04eceb4850eb5bf41e3f532bac3518ca125426d871356ebf32288f709706ef0cfba7'
-            '1ff84ecf13fff4d143d72ca8d96ad7f35aeb6fc6236fcfe140cc1c99c1fab88cf42bd91bd674c204498970ec89ff59b79f27d3da5dd04e6a4f6bdabfa19eedec'
+            'c32e3136051782b8843435bc230ef89e940e23ebba801df8048c3542b522f9ded97907a2aa54ca48be3d19b1cfce192dadd61520e2405c340b14dfb1aa695bc4'
+            '8d631ea939b14f40daf03a7bf2343364012185e75421c623a41b5d404045c1d2a653132897fc24656ab3d3e629169935fd06b22e9608b110dc3be9f1f5e00433'
+            '69a9d09c8d6b58426efb81185039aba984bc0fd405a16460019a2d07ae68c17d38fa74a1f48b052e0cbbd1ea1f0830ae87dd3a5ecc724c73c58e68f730c1dd14'
             '0334102bd1009811477e70991dc1721311d356c4b3d70124387dd128685b357da7ff188478c690730d2111536186b6ff52a7c08a7dd6f32989f2919901bcb0b6'
             '65cdcbed41457491c66f8469b68e53e4e7d7bf45357da78f2388a8cfcc4d42172fbd9cc1edc082861589f2ee42c1f7f18d1ab3db612e4dad6d4a6a0ae94b2501')
 
@@ -83,6 +85,7 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 
   install -Dm640 "$srcdir/settings.yml" "$pkgdir/etc/searxng/settings.yml"
+  install -Dm640 "$srcdir/searxng.env" "$pkgdir/etc/searxng/searxng.env"
   install -Dm640 searx/limiter.toml "$pkgdir/etc/searxng/limiter.toml"
   install -Dm644 "$srcdir/searxng.service" "$pkgdir/usr/lib/systemd/system/searxng.service"
   install -Dm644 "$srcdir/searxng.sysusers" "$pkgdir/usr/lib/sysusers.d/searxng.conf"

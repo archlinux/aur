@@ -4,6 +4,12 @@
 use_default_settings: true
 
 server:
+    # Package default is 8899 (8888 is often taken by local dev servers).
+    # Both values can be overridden from /etc/searxng/searxng.env via
+    # SEARXNG_PORT / SEARXNG_BIND_ADDRESS.
+    port: 8899
+    bind_address: "127.0.0.1"
+
     # Deliberately keep the upstream placeholder: a secret key must never be
     # baked into a shared package. Set a unique value per instance, e.g. via
     # `openssl rand -hex 32`, before exposing the instance publicly.
