@@ -272,7 +272,7 @@ fi
 
 pkgbase="linux-$_pkgsuffix"
 _major=7.3
-_minor=8
+_minor=10
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
@@ -308,7 +308,7 @@ _tagrel=1
 # the same kernel version, so every build has its own `uname -r` and installs as a
 # visible upgrade. That is all it does: it does not protect the running kernel's
 # module tree, see the HAZARD above.
-pkgrel=2
+pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 # Kept short: the split packages append their own suffixes to this string
 # ("... kernel and modules", "Non-stripped vmlinux file for the ..."), so a long
@@ -352,7 +352,7 @@ makedepends=(
 # downloads them fresh. The dkms-clang and scheduler patches are also saved as
 # <name>-${_major}.patch (the name::url form) to keep the series in the file name.
 _patchsource="https://raw.githubusercontent.com/cachyos/kernel-patches/master/${_major}"
-_nv_ver=615.78.08
+_nv_ver=620.85.02
 _nv_pkg="NVIDIA-Linux-x86_64-${_nv_ver}"
 _nv_open_pkg="NVIDIA-kernel-module-source-${_nv_ver}"
 source=(
@@ -373,6 +373,7 @@ source=(
 validpgpkeys=(
   E18447AC260021D31F3FF6C4C8A2A4774B8B63C4  # Eric Naim <dnaim@cachyos.org>
   E8B9AA39F054E30E8290D492C3C4820857F654FE  # Peter Jung <admin@ptr1337.dev>
+  FA8F4EED8E0A3C02E087A18E886DC30D41BCA90F  # Peter Jung <ptr1337@cachyos.org>
 )
 
 # LLVM makedepends
@@ -405,7 +406,7 @@ fi
 # ZFS support
 if [ "$_build_zfs" = "yes" ]; then
     makedepends+=(git)
-    source+=("git+https://github.com/cachyos/zfs.git#commit=fb48c76e17d3e0092fbba430a9eec1960e1b9961")
+    source+=("git+https://github.com/cachyos/zfs.git#commit=ee9e4c47d2e1693b5c74ddceda8b528be3870b73")
 fi
 
 
@@ -835,6 +836,40 @@ prepare() {
     # IP6_NF_IPTABLES set below.
     echo "Enabling the netfilter CONNMARK target and match..."
     scripts/config -m NETFILTER_XT_CONNMARK
+
+    # The base config has WIREGUARD off, so `ip link add type wireguard` fails with
+    # "Unknown device type" and wg-quick cannot bring up a plain WireGuard profile or
+    # WiFiman Desktop's Teleport tunnel (its daemon logs TELEPORT_WG_START_FAILED).
+    # WireGuard has no userspace fallback that is reachable here: wg-quick only falls
+    # back to wireguard-go when a binary of that name is on PATH. WIREGUARD selects
+    # NET_UDP_TUNNEL, DST_CACHE and the Curve25519 and ChaCha20-Poly1305 library
+    # options, so none of them needs its own line. Listing wireguard in modules.always
+    # keeps localmodconfig from dropping it, since PC1 loads it only when a tunnel is
+    # brought up.
+    echo "Enabling WireGuard..."
+    scripts/config -m WIREGUARD
+
+    # wg-quick sets up a full tunnel (an AllowedIPs entry ending in /0) with an nft
+    # table whose raw chain holds `fib saddr type != local drop`. The base config has
+    # NFT_FIB_IPV4 and NFT_FIB_IPV6 off, so nft answers "Could not process rule: No such
+    # file or directory", wg-quick exits 1 after it has built the interface, and
+    # WiFiman Desktop reports TELEPORT_WG_START_FAILED (reproduced in a throwaway
+    # namespace: the same ruleset loads once the fib line is removed). NFT_FIB_IPV4 and
+    # NFT_FIB_IPV6 select NFT_FIB. wg-quick builds its table in the ip and ip6 families,
+    # so NFT_FIB_INET is not needed for it; it is enabled anyway so an inet-family fib
+    # rule works too. NETFILTER_XT_MATCH_COMMENT is what wg-quick's iptables branch
+    # (used when no nft binary is installed) and iptables-nft rules with a comment
+    # need. Listing the matching modules in modules.always keeps localmodconfig from
+    # dropping them, since PC1 loads them only when a full tunnel comes up.
+    # A dress rehearsal of the vendor wg-quick full-tunnel path (fwmark, ip rules,
+    # table 51820 routes, the sysctl, the nft mark rules and the teardown) passed on
+    # the 7.3.8-3 kernel in a throwaway namespace with only the fib rule removed, so
+    # nothing else in that path needs a kernel option.
+    echo "Enabling the nftables fib expression and the iptables comment match..."
+    scripts/config -m NFT_FIB_IPV4
+    scripts/config -m NFT_FIB_IPV6
+    scripts/config -m NFT_FIB_INET
+    scripts/config -m NETFILTER_XT_MATCH_COMMENT
 
     ### CI-only stuff
     if _is_ci_build; then
@@ -1292,11 +1327,11 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('2c4431a2b5033832bb934845977ee8a6355228b41527fd70e0c3dc51453344c639710f28718e503a880b2273d8c82af5976ff20b8aabb3c1a372e3f37de89864'
+b2sums=('2b3b4456bee9b7d19fc05727e32f87cdd0fc2a13bea7101ada416947a0e44ecf7d1c5ce1034fce02a51555178cc70ea61c37949e1f5f32c75b1fefc5542fdc14'
         'SKIP'
-        '2603493a0e4d579a666925dd9dd6d5d85bb5d5553306a007e4ff94a4c8726e3a69d12e19578a7bba3862561d33583d8d415b31c4ad6f40ef4a2669f7ef948f21'
+        'f859de41bc69bd45bedeeb8688424eaee7182453f2f8cf05620b0dba0bd57fd7c8746591741681ada6b9e247a2fbb39800915e50fe2d42b5e326c0c91e164152'
         '4103183a51f761fcc79e38dd6c48560a1bc7e7bd952bdaa5c2fbe0bf5e1ed593f896c00cfa2ce031ce720654c2078ecdb37d6c586417c75db7356569f44cb850'
-        '1bedc10f4e0db13af96071907c90da7e13c83827b9e37172fe938539a182fc2a379fa7694a047155dfe7c508fda773b0d0abe7a66c3a1678b7bc791fc4378f6d'
+        'a1ffb75e9f27f726ad6d3477ecf556514c71a5c28af43fcbf286cea96c34110c4d4f2ad263c7e3cf2ad6561eb8bb9509eaaff6497e0e312299d01bf9c3fa39ec'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
         '878140c69a01b0bdc2c638bfd98483a607903a2da32811c802a282f88cbcb66017a0356f68877939e18a9ff71d0d55f2515e47a4bbed01709bc5b892c61dfe47')
 

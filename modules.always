@@ -68,3 +68,9 @@ prom21_xhci
 ntfs
 xt_mark
 xt_connmark
+wireguard
+nft_fib
+nft_fib_ipv4
+nft_fib_ipv6
+nft_fib_inet
+xt_comment
