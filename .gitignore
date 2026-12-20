@@ -1,0 +1,6 @@
+# Track only the files that belong in the AUR repository; sources,
+# build directories, packages and build logs stay local.
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
