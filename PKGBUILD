@@ -3,7 +3,7 @@
 # are overwritten on every stable release.
 # Maintainer: Section9Labs <matias@section9labs.com>
 pkgname=rupu-bin
-pkgver=0.88.0
+pkgver=0.89.0
 pkgrel=1
 pkgdesc="Agentic code-development CLI (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip')
 
 source_x86_64=("rupu-$pkgver-x86_64::$url/releases/download/v$pkgver/rupu-linux-x64")
 source_aarch64=("rupu-$pkgver-aarch64::$url/releases/download/v$pkgver/rupu-linux-arm64")
-sha256sums_x86_64=('dda32364525cf096056279899fc1eebd72c88fb92edbcf21725dcada2dc6e63b')
-sha256sums_aarch64=('a2daa88f9be1132c2e380689ed15bb9ab5de1ff7fa89469ed54c5db9edab9900')
+sha256sums_x86_64=('d15840a33987c7c65733c0cfc29dbce3f02488d77a263a20b15341ae9602092e')
+sha256sums_aarch64=('a213b024ce0b9d51de4e2d91a6e0e098e44be221950cbaa060e3f8094441f5a6')
 
 package() {
   local _bin
