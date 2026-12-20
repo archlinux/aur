@@ -1,0 +1,5 @@
+[textql-bin]
+source = "github"
+github = "dinedal/textql"
+use_latest_release = true
+prefix = "v"

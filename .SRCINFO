@@ -1,0 +1,19 @@
+pkgbase = textql-bin
+	pkgdesc = Execute SQL against structured text like CSV or TSV
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/dinedal/textql
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = textql
+	conflicts = textql
+	options = !strip
+	source = README-2.1.0.md::https://raw.githubusercontent.com/dinedal/textql/v2.1.0/Readme.md
+	sha256sums = 6375a835eb37151ca0d9c9a655d397c4afc1fec8f3738d3b3bab05dfd348128d
+	source_x86_64 = textql-x86_64-2.1.0.tgz::https://github.com/dinedal/textql/releases/download/v2.1.0/textql_2.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3fcb9a760d28c67d1a22bce1c12198f57ed52c2c144f421e61d08c1dc77a8e54
+	source_aarch64 = textql-aarch64-2.1.0.tgz::https://github.com/dinedal/textql/releases/download/v2.1.0/textql_2.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = e7a57c8b0afb2fc6c74579db898508742eaf497ecfda214b557d6e2fdf4565e8
+
+pkgname = textql-bin
