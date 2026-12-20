@@ -1,10 +1,9 @@
 pkgbase = uefictl
-	pkgdesc = Show UEFI settings as they appear in the firmware setup menu
-	pkgver = 0.1.0
+	pkgdesc = Show the motherboard firmware (UEFI or legacy BIOS) settings as the setup menu shows them
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/madmoh/uefictl
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	depends = glibc
@@ -13,7 +12,7 @@ pkgbase = uefictl
 	conflicts = uefictl-bin
 	options = !debug
 	options = !lto
-	source = uefictl-0.1.0.tar.gz::https://github.com/madmoh/uefictl/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = bdac7ea66d61e49ef020f883bd6fced9802947090a7884842d9171ad368145fc
+	source = uefictl-0.2.0.tar.gz::https://github.com/madmoh/uefictl/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 8481147242e5f8a52acd842667eac14f9fcdf2b15b99c1ad87c48ba7f24dbff8
 
 pkgname = uefictl

@@ -1,8 +1,8 @@
 pkgname=uefictl
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Show UEFI settings as they appear in the firmware setup menu"
-arch=('x86_64' 'aarch64')
+pkgdesc="Show the motherboard firmware (UEFI or legacy BIOS) settings as the setup menu shows them"
+arch=('x86_64')
 url="https://github.com/madmoh/uefictl"
 license=('MIT')
 depends=('glibc' 'libgcc')
@@ -10,10 +10,17 @@ makedepends=('cargo')
 conflicts=('uefictl-git' 'uefictl-bin')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bdac7ea66d61e49ef020f883bd6fced9802947090a7884842d9171ad368145fc')
+sha256sums=('8481147242e5f8a52acd842667eac14f9fcdf2b15b99c1ad87c48ba7f24dbff8')
+
+prepare() {
+  cd "uefictl-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
 
 build() {
   cd "uefictl-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
   cargo build --release --frozen
 }
 
