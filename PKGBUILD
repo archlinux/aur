@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=crossuo-bin
-pkgver=2.0.9
+pkgver=2.0.10
 pkgrel=1
 pkgdesc="Open-source Ultima Online client"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/crossuo
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/crossuo-linux-x64-v${pkgver}.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/crossuo-linux-arm64-v${pkgver}.tar.gz")
 sha256sums=('e9df4c4e4e64b8168a71c3c67668dcffabbe8fca11d4ac4a7d5482562cd1679c')
-sha256sums_x86_64=('274d3068dc5ed02248ff0043f404c3821f9d1de42ceb541b6d3e25758f677bb2')
-sha256sums_aarch64=('0b77f099bacca0ef7d5cdcd43e46d8e4fa45370b2fe17d66d534e91e50949498')
+sha256sums_x86_64=('7ce6e9d5c7255faf7b2ea93dd30731e8fb27f88895bc0e06b205e6886b4d9139')
+sha256sums_aarch64=('f7a31c10c8f3d91f227f5b7180b7dd3edb9eb6bf77ef29b520299add663a9570')
 
 package() {
   local _dir
