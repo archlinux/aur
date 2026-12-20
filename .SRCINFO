@@ -1,0 +1,27 @@
+pkgbase = daleph-bar
+	pkgdesc = Daleph Wayland/Hyprland status bar, Control Center, and native notification daemon
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://github.com/dalmatheo/daleph
+	arch = x86_64
+	groups = daleph
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = lld
+	depends = gcc-libs
+	depends = glibc
+	depends = wayland
+	depends = libxkbcommon
+	depends = fontconfig
+	optdepends = networkmanager: Wi-Fi controls in Control Center
+	optdepends = bluez: Bluetooth controls in Control Center
+	optdepends = wireplumber: PipeWire audio mixer and device switching
+	optdepends = curl: remote notification GIF/image previews
+	optdepends = ffmpeg: animated GIF and WebP notification previews
+	options = !debug
+	options = !lto
+	source = daleph-0.0.4.tar.gz::https://github.com/dalmatheo/daleph/archive/refs/tags/v0.0.4.tar.gz
+	sha256sums = 01bdfe6d2f6b57e133bfc24103ceab6918da1e426fcb295bf9102df5767ae17f
+
+pkgname = daleph-bar
