@@ -1,5 +1,5 @@
 pkgname=paxman
-pkgver=0.5.5
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A modern and fast package manager for Arch-based systems"
 arch=('x86_64')
@@ -28,4 +28,4 @@ package() {
     "${srcdir}/pax" --completions fish |
         install -Dm644 /dev/stdin "${pkgdir}/usr/share/fish/vendor_completions.d/pax.fish"
 }
-sha256sums=('d1efb188e670b1eebe9bcf845371b36fed59bb3ed224750bbe95e194f92e4d1e')
+sha256sums=('7db377ca7a53270d9a4d56335ae6d1bbd82a3683c4f513bc78a71937f3006870')
