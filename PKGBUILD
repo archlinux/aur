@@ -3,7 +3,7 @@
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
 pkgname='caelestia-lib'
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 pkgdesc='Shared C++ library for Caelestia'
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ provides=($pkgname)
 conflicts=($pkgname-git)
 _pkg="${pkgname}-v${pkgver}"
 source=("${url}/releases/download/v${pkgver}/${_pkg}.tar.gz")
-sha256sums=('88182f9b34002e4a41fbf644c57085fab1d6d99164022b56ccccbeb9ba29c413')
+sha256sums=('796d04fb821533f0a761a7d3480927d856de1de41152c6cd331fd61f72a61080')
 
 build() {
     cd "${srcdir}/${_pkg}"
