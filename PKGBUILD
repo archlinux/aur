@@ -1,4 +1,4 @@
-# caelestia-cli
+# caelestia-cli-git
 
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
