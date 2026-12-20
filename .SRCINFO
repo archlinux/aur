@@ -1,6 +1,6 @@
 pkgbase = r-regionreport
 	pkgdesc = Generate HTML or PDF reports for a set of genomic regions or DESeq2/edgeR results
-	pkgver = 1.47.0
+	pkgver = 1.48.2
 	pkgrel = 1
 	url = https://bioconductor.org/packages/regionReport
 	arch = any
@@ -36,7 +36,7 @@ pkgbase = r-regionreport
 	optdepends = r-sessioninfo
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
 	optdepends = r-whisker
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/regionReport_1.47.0.tar.gz
-	sha256sums = c27b8e14052906ec4e52833b9b4972a8c374fd39a2244bab5bad3a590adc3ea7
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/regionReport_1.48.2.tar.gz
+	sha256sums = cf4c2ae718181f8405c230dbc9c7a1f1f9a9ca6583ec3e394a0347b93f217f98
 
 pkgname = r-regionreport

@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=regionReport
-_pkgver=1.47.0
+_pkgver=1.48.2
 pkgname=r-${_pkgname,,}
-pkgver=1.47.0
+pkgver=1.48.2
 pkgrel=1
 pkgdesc='Generate HTML or PDF reports for a set of genomic regions or DESeq2/edgeR results'
 arch=('any')
@@ -45,7 +45,7 @@ optdepends=(
   r-whisker
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c27b8e14052906ec4e52833b9b4972a8c374fd39a2244bab5bad3a590adc3ea7')
+sha256sums=('cf4c2ae718181f8405c230dbc9c7a1f1f9a9ca6583ec3e394a0347b93f217f98')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
