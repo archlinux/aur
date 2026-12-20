@@ -1,0 +1,26 @@
+pkgbase = drift-browser-git
+	pkgdesc = Drift: an Arc-inspired browser with its own from-scratch engine
+	pkgver = 0.1.0.r8.gead1109
+	pkgrel = 1
+	url = https://github.com/praneethashok14/drift
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = alsa-lib
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxrandr
+	depends = libxi
+	depends = gcc-libs
+	depends = glibc
+	provides = drift-browser
+	conflicts = drift-browser
+	options = !lto
+	source = drift::git+https://github.com/praneethashok14/drift.git
+	sha256sums = SKIP
+
+pkgname = drift-browser-git
