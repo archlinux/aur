@@ -1,7 +1,7 @@
 # Maintainer: SoftExpert <softexpert at gmail dot com>
 # Maintainer: Jonas Geiler <aur@jonasgeiler.com>
 pkgname=yaak-beta-bin
-_betaver=2
+_betaver=4
 pkgver=2026.10.0
 pkgrel=0.${_betaver}
 pkgdesc='Offline and Git friendly API client for HTTP, GraphQL, WebSockets, SSE, and gRPC (Pre-compiled version)'
@@ -38,7 +38,7 @@ source_x86_64=(
 #	"${pkgname}-${pkgver}.deb::https://github.com/mountain-loop/yaak/releases/download/v${pkgver}/yaak_${pkgver}_amd64.deb"
 	"${pkgname}-${pkgver}.LICENSE::https://raw.githubusercontent.com/mountain-loop/yaak/refs/tags/v${pkgver}-beta.${_betaver}/LICENSE"
 )
-b2sums_x86_64=('2d50b229c9b37a99e854a816c60fe04dcb24f5ec62bbd3f267db0032e3f0bc781aeb65f6ca84cedae0c418b6a9e6b70250665bdee97e2cc84ac5f285c716ec9c'
+b2sums_x86_64=('bd77139265f48878e916a2080145e34028bca99b790a65942c0767372ed78918bcf73b8325f83422f110d8f1bca5b48bd23f9ac3944c0b82e1a05e9af1b98774'
                '011fb406bfe4a8944efbae1f9cfa420fe421f1de3ae628802548676a1fe1318850a5f98c60cd29899efe3946dec329b6607f04917e966808f62f9e4ecaaea13b')
 
 prepare() {
