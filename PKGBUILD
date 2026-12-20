@@ -5,7 +5,7 @@
 
 pkgname=artcraft-effectcraft-bin
 _pkgname=effectcraft
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc='Motion graphics and visual effects compositor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -31,14 +31,14 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
 _x86_64_arch=x86_64
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('5c7208b499b28b7589a014a6d5517ae6912923b197dd2f3f0323c7d512bb614d'
+sha256sums=('c58ac9346a351aa89bfea9947c1af073b93e6454f0f907b5769a748870e92fbf'
             '7ee27fdb49f96a969ab80d5f800d8422aa17cb39d1cca286d18aa6227d8c7628'
             '6f7a100b47da67df0c9e8e06397a7222766932c36cdebeff2e89cb2cd2917b85'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             'cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a')
-sha256sums_x86_64=('d176035efd5abb0a8b55e387504aa9cf71d00b4fbd562d20f68fadf6fec73757')
-sha256sums_aarch64=('4a91cf28ab393173e5fee65db7d83b35ca0bf7ac2fa9d1294217603d12973fce')
+sha256sums_x86_64=('dc9374a70cc151a4a00ceea2dbfa0e90181c6fa89d74d111890794a62c0cb285')
+sha256sums_aarch64=('68d91e20820680220d8d4a90dbd1f7d54fbe3a2b7387e457b4aa7b22baec42d4')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
