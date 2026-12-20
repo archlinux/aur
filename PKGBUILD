@@ -2,7 +2,7 @@
 
 pkgname=ds4u
 pkgver=0.1.4
-pkgrel=2
+pkgrel=4
 pkgdesc="DualSense 4 You — DualSense controller manager for Linux"
 arch=('x86_64')
 url="https://github.com/deadYokai/ds4u"
@@ -11,19 +11,19 @@ provides=('ds4u')
 conflicts=('ds4u-git')
 depends=('hidapi' 'libxkbcommon' 'openssl' 'alsa-lib')
 makedepends=('rust' 'cargo' 'clang' 'lld')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver-2.tar.gz")
 sha256sums=('SKIP')
 
 prepare()
 {
-    cd "$pkgname"
+	cd "$srcdir/$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
-    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build()
 {
-    cd "$pkgname"
+	cd "$srcdir/$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     export CC=clang
@@ -34,7 +34,7 @@ build()
 
 package()
 {
-    cd "$pkgname"
+	cd "$srcdir/$pkgname-$pkgver"
 
     install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
