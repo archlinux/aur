@@ -1,9 +1,9 @@
 # Maintainer: Daniel Korbelainen <officialpand@gmail.com>
 # pkgver and sha256sums are set by CI (.github/workflows/release.yml) from the git tag.
 pkgname=sniptext
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
-pkgdesc="Screen text extractor: region capture, Tesseract OCR, clipboard"
+pkgdesc="Select a screen region, get its text in the clipboard"
 arch=('any')
 url="https://github.com/dkorbelainen/sniptext"
 license=('MIT')
@@ -15,28 +15,28 @@ depends=(
     'python-pyyaml'
     'python-loguru'
     'python-pytesseract'
+    'python-onnxruntime'
     'tesseract'
     'tesseract-data-eng'
     'libnotify'
 )
 optdepends=(
-    'tesseract-data-rus: Russian language support'
+    'tesseract-data-rus: second reading of Russian text'
     'tesseract-data-ell: Greek language support'
     'tesseract-data-equ: Mathematical equations and symbols'
-    'tesseract-data-fra: French language support'
-    'tesseract-data-deu: German language support'
-    'tesseract-data-spa: Spanish language support'
     'tesseract-data-jpn: Japanese language support'
     'tesseract-data-chi_sim: Chinese Simplified support'
-    'slurp: Wayland region selection'
-    'grim: Wayland screenshots'
+    'slurp: region selection on wlroots compositors'
+    'grim: screenshots on wlroots compositors'
+    'gnome-screenshot: screenshots on GNOME'
+    'spectacle: screenshots on KDE'
     'wl-clipboard: Wayland clipboard'
     'maim: X11 screenshots'
     'xclip: X11 clipboard'
 )
-makedepends=('python-build' 'python-installer' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1d2a777ba1c06eb7c6cc081cc32f02e7968dd7ddfc9fdd4443c8dd9999d8c853')
+sha256sums=('980829dfd746c9696df6295ba5ee83121cdda991e0c78d84947d744d53ffd5d0')
 
 build() {
     cd "$pkgname-$pkgver"

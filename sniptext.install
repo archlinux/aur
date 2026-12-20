@@ -16,13 +16,15 @@ SnipText: select a screen region, the text lands in the clipboard.
 
 2. Install the capture and clipboard tools:
 
-   Wayland:  sudo pacman -S slurp grim wl-clipboard
-   X11:      sudo pacman -S maim xclip
+   Hyprland, Sway:  sudo pacman -S slurp grim wl-clipboard
+   GNOME:           sudo pacman -S gnome-screenshot wl-clipboard
+   KDE:             sudo pacman -S spectacle wl-clipboard
+   X11:             sudo pacman -S maim xclip
 
-3. Other languages (optional):
+3. 15 languages work without setup. Others are read by Tesseract:
 
-   sudo pacman -S tesseract-data-rus
-   then in ~/.config/sniptext/config.yaml:  ocr_language: eng+rus
+   sudo pacman -S tesseract-data-ell
+   then in ~/.config/sniptext/config.yaml:  ocr_language: eng+ell
 
 Try it:         sniptext --capture-now
 Documentation:  /usr/share/doc/sniptext/README.md
@@ -36,6 +38,16 @@ post_install() {
 
 post_upgrade() {
     _setup
+    if [ "$(vercmp "$2" 0.6.0)" -lt 0 ]; then
+        cat << 'MSG'
+Changes in 0.6.0:
+
+- A bundled model reads the text. Tesseract is asked where the model is not
+  certain, and for languages the model does not know.
+- `engine: tesseract` in ~/.config/sniptext/config.yaml restores the old reading.
+
+MSG
+    fi
     if [ "$(vercmp "$2" 0.5.0)" -lt 0 ]; then
         cat << 'MSG'
 Changes in 0.5.0:
