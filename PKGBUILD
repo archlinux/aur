@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=python-anonymise-odt-docx-git
 _name="anonymize"
 pkgver=r96.ae619ab
