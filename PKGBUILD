@@ -12,13 +12,13 @@
 pkgname=mimo-desktop-bin
 # Version from the deb control archive. A Debian revision is part of the
 # upstream release when present ("26.1107.70703-211"); Arch spells "-" as "_".
-pkgver=26.1209.91715
+pkgver=26.1218.181730
 pkgrel=1
 # CDN file names omit the Debian revision but append the build number:
 # ".../XiaomiMiMo-${_srcver}-x64.${_debbuild}.deb". Both values come from the
 # manifest entry named above, and the file name without the build number does
 # not exist (HTTP 404), so always copy them from there.
-_srcver=26.1209.91715
+_srcver=26.1218.181730
 _debbuild=10001
 _debfile="XiaomiMiMo-${_srcver}-x64.${_debbuild}.deb"
 _appdir='Xiaomi MiMo'
@@ -75,7 +75,7 @@ sha256sums=(
   '3a02c404108777c5a444de018c27702c7118b4cb105c5c22331012c60057704e'
   '4cb67c9a57a66131eb9b495bd7f0d29153f1c6df5ce0c707c279b19861438b9b'
 )
-sha256sums_x86_64=('0c48e53a96281261a29b541fb4bdb6dd02b22e4b3be9c0bc61c42d9ba5f0044c')
+sha256sums_x86_64=('607c12fd6af0d59a59002bd1dbbc5471e57d2f1bca0adab3aedc68f085c52267')
 
 build() {
   # Older builds serialised the built-in agent prompts (four ~37 KiB copies)
