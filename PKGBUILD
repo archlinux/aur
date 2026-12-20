@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=relic-secrets-bin
-pkgver=0.11.2
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="End-to-end encrypted secrets for developers and AI agents"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/heycupola/relic/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/relic-linux-x64.tar.gz")
 sha256sums=('c5a392b040aa7f06cfd78c6e19bb0a4fc2801d19585a46a036f9793bd908e53a')
-sha256sums_x86_64=('e18267500687166511d34745a2cea5b22795ffebe9256e7aa4b71d234545d8e3')
+sha256sums_x86_64=('e2e24cb40991f7d18fcbd419537778b1f2d0286ecae746a7dbd75ab40f585b2d')
 
 package() {
   install -d "${pkgdir}/opt/${pkgname}"
