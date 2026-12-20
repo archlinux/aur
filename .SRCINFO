@@ -16,6 +16,6 @@ pkgbase = zen-koan
 	optdepends = zenity: alternative plain-text dialog frontend
 	optdepends = noto-fonts-cjk: CJK brush-serif rendering for 無門関 header
 	source = zen-koan-1.4.tar.gz::https://gitlab.com/bodhi.zazen/zen-koan/-/archive/v1.4/zen-koan-v1.4.tar.gz
-	sha256sums = 16507fd19f20af8d9cdc589da0510f33d91efb7331d15aa27c7e7113b8e7e8dd
+	sha256sums = f5c378a1982d3d175c6c32c75d37dee5b2141d0abcc9bff48798d72a4c02ef65
 
 pkgname = zen-koan
