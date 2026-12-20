@@ -1,0 +1,23 @@
+pkgbase = tear-bin
+	pkgdesc = Deterministic simulation and model-based testing toolkit for finding concurrency, state and protocol bugs
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/anomalyco/tear
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = bun: run *.tear.ts model tests
+	optdepends = nodejs: run property tests and tear exports in Node runners
+	optdepends = rust: test Rust crates
+	optdepends = ffmpeg: export recordings with tear view --video
+	provides = tear
+	conflicts = tear
+	conflicts = tear-git
+	source_x86_64 = https://github.com/anomalyco/tear/releases/download/v0.4.0/tear-0.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2f1b9d104b7f88c412cfd1c900f65d94dfa3154814ec979ac7695ab4a194b6d5
+	source_aarch64 = https://github.com/anomalyco/tear/releases/download/v0.4.0/tear-0.4.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 20a3588fab7c0e3e7740ffb08b88a49902ff68df087960b075f24532c9f1f220
+
+pkgname = tear-bin

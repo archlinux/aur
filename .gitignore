@@ -1,0 +1,5 @@
+pkg
+src
+tear-*
+*.tar.gz
+*.tar.zst
