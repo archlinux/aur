@@ -1,6 +1,6 @@
 pkgbase = mister-download-manager-bin
 	pkgdesc = Open-source download manager with multi-connection downloads, browser integration, video and torrent support
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://misterdownloadmanager.com
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = mister-download-manager-bin
 	depends = libxkbcommon-x11
 	provides = misterdownloadmanager
 	conflicts = misterdownloadmanager
-	noextract = MisterDownloadManager-0.6.0-linux-x86_64.deb
+	noextract = MisterDownloadManager-0.6.1-linux-x86_64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = MisterDownloadManager-0.6.0-linux-x86_64.deb::https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-linux-x86_64.deb
-	sha256sums_x86_64 = bfa01dda8495ef769894ad514f2bc539749732f2032312d37aff86d098853f65
+	source_x86_64 = MisterDownloadManager-0.6.1-linux-x86_64.deb::https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb
+	sha256sums_x86_64 = 5216a9eaac1ff6ba129a7f5e8142a5bb97d0b72c4407d648982a65c3f8e3580c
 
 pkgname = mister-download-manager-bin
