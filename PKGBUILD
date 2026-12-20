@@ -1,7 +1,7 @@
 # Maintainer: Xitee <59659167+Xitee1@users.noreply.github.com>
 
 pkgname=mic-ducker-git
-pkgver=r2.4867c17
+pkgver=r3.4a1d464
 pkgrel=1
 pkgdesc='Lower music automatically while a program records from a microphone'
 arch=('any')
