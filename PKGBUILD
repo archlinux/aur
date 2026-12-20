@@ -1,6 +1,6 @@
 # Maintainer: meledo <meledo@duck.com>
 pkgname=patchwire-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="PipeWire audio output router with GTK4 UI"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 provides=('patchwire')
 conflicts=('patchwire')
 source=("patchwire-bin-v$pkgver-x86_64-linux.tar.gz::https://github.com/mel-edo/patchwire/releases/download/v$pkgver/patchwire-v$pkgver-x86_64-linux.tar.gz")
-sha256sums=("3a6ed7eab0ae71117327eb5c03d987dcf4320237ae57dd21f2aa730323be63e8")
+sha256sums=("a4aeb0d6d1b9afdaae76a6ade874d0d6416e7834721558e3676cb5b6689d7691")
 
 package() {
     cd "$srcdir"
@@ -25,5 +25,6 @@ package() {
     install -Dm644 patchwire.service "$pkgdir/usr/lib/systemd/user/patchwire.service"
     install -Dm644 patchwire.desktop "$pkgdir/usr/share/applications/patchwire.desktop"
     install -Dm644 com.patchwire.Gtk.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.patchwire.Gtk.svg"
+    install -Dm644 com.patchwire.Gtk.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/com.patchwire.Gtk.png"
     install -Dm644 LICENSE           "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
