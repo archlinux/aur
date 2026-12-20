@@ -1,0 +1,27 @@
+pkgbase = cachysaver
+	pkgdesc = Omarchy-inspired terminal screensaver for CachyOS and niri
+	pkgver = 0.12.11
+	pkgrel = 3
+	url = https://github.com/KADHIRAVANEG/cachysaver
+	arch = any
+	license = MIT
+	license = BSD-3-Clause
+	depends = bash
+	depends = coreutils
+	depends = python>=3.11
+	depends = util-linux
+	depends = figlet
+	depends = python-terminaltexteffects>=0.15.0
+	optdepends = swayidle: idle launch and resume
+	optdepends = niri: Wayland compositor integration
+	optdepends = jq: output placement on niri
+	optdepends = kitty: terminal emulator
+	optdepends = foot: terminal emulator
+	optdepends = alacritty: terminal emulator
+	optdepends = swaylock: optional lock after exit
+	source = cachysaver-0.12.11.tar.gz::https://github.com/KADHIRAVANEG/cachysaver/archive/refs/tags/v0.12.11.tar.gz
+	source = cachysaver-setup
+	sha256sums = 2dd3f0a1ddf4dfa625f95a1daa5e3b1d018b9403856d0da7646f0d0bc32d21cb
+	sha256sums = 4f8d7bd95460b23e388b11e9b58b4bc14a32add85c59d5b6651101a144ca394e
+
+pkgname = cachysaver

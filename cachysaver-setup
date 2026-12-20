@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Configure CachySaver for the invoking user after package installation."""
+import argparse
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--widget", action="store_true", help="configure the Noctalia widget and idle action")
+    args = parser.parse_args()
+    if os.geteuid() == 0:
+        parser.error("run as your normal desktop user")
+    if args.widget:
+        subprocess.run(["noctalia", "msg", "config-get", "idle"], check=True, stdout=subprocess.DEVNULL)
+    shared = Path("/usr/share/cachysaver")
+    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    data = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
+    personal = config / "cachysaver"
+    personal.mkdir(parents=True, exist_ok=True)
+    if not (personal / "config.toml").exists():
+        shutil.copyfile(shared / "cachysaver.toml.example", personal / "config.toml")
+        (personal / "disabled").touch()
+    art = personal / "branding/screensaver.txt"
+    art.parent.mkdir(parents=True, exist_ok=True)
+    if not art.exists():
+        shutil.copyfile(shared / "branding/screensaver.txt", art)
+    niri = config / "niri/config.kdl"
+    niri.parent.mkdir(parents=True, exist_ok=True)
+    content = niri.read_text() if niri.exists() else ""
+    marker = "// BEGIN CACHYSAVER FULLSCREEN"
+    if marker not in content:
+        rule = (shared / "niri-window-rule.kdl.example").read_text()
+        updated = content + "\n" + marker + "\n" + rule + "\n// END CACHYSAVER FULLSCREEN\n"
+        with tempfile.NamedTemporaryFile(mode="w", dir=niri.parent, delete=False) as stream:
+            stream.write(updated)
+            candidate = Path(stream.name)
+        try:
+            subprocess.run(["niri", "validate", "-c", str(candidate)], check=True)
+            if niri.exists():
+                shutil.copy2(niri, str(niri) + ".cachysaver-backup")
+                candidate.chmod(niri.stat().st_mode & 0o777)
+            candidate.replace(niri)
+        finally:
+            candidate.unlink(missing_ok=True)
+    if args.widget:
+        destination = data / "noctalia/plugins/cachysaver"
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in ("plugin.toml", "widget.luau"):
+            shutil.copyfile(shared / "noctalia" / name, destination / name)
+        shutil.copytree(shared / "noctalia/translations", destination / "translations", dirs_exist_ok=True)
+        subprocess.run(["cachysaver-noctalia", "setup"], check=True)
+        subprocess.run(["noctalia", "msg", "plugins", "enable", "kadhiravaneg/cachysaver"], check=True)
+    print("CachySaver user setup complete. Use cachysaver --enable when ready.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"cachysaver-setup: {error}")
