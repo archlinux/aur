@@ -3,7 +3,7 @@ pkgname=misterdownloadmanager-bin
 _pkgname=misterdownloadmanager
 _upstream_url=https://github.com/anefzaoui/misterdownloadmanager
 _distname=MisterDownloadManager
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="The ultimate open-source download manager (prebuilt binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ options=('!strip')
 source=("misterdownloadmanager.png")
 sha256sums=('fc59e4d4bff9763fe526f418e5d9230d15e2d42fb368869b7163e4d8a2720f1b')
 source_x86_64=("$_distname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_distname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('44a4a4d7469e81cba5b7f7b973f0cb62791d24cc20dc66230bf568c685bf2897')
+sha256sums_x86_64=('b2b35b757d575698e91cba8f940cd8004ef84616f9d55d6b4896d8fc8c49d5e0')
 
 package() {
 	local _root="$srcdir/$_distname-$pkgver-linux-x86_64"
