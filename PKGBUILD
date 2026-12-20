@@ -2,7 +2,7 @@
 # Contributor: Iswad
 
 pkgname=touchdesigner-linux
-pkgver=1.10.9
+pkgver=1.10.10
 pkgrel=1
 pkgdesc="Run TouchDesigner on Linux"
 arch=('x86_64')
@@ -36,18 +36,47 @@ _soda_url="https://github.com/bottlesdevs/wine/releases/download/soda-${_soda_ve
 _td_url="https://download.derivative.ca/TouchDesigner.${_td_ver}.exe"
 _dxvk_version="2.7.1"
 _dxvk_url="https://github.com/doitsujin/dxvk/releases/download/v${_dxvk_version}/dxvk-${_dxvk_version}.tar.gz"
-_winetricks_url="https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks"
+_winetricks_tag="20260125"
+_winetricks_url="https://raw.githubusercontent.com/Winetricks/winetricks/${_winetricks_tag}/src/winetricks"
+# What `winetricks corefonts` downloads. makepkg cuts the network in build(), so
+# the files have to be sources; build() puts them in winetricks' cache.
+_corefonts=(andale32.exe arial32.exe arialb32.exe comic32.exe courie32.exe georgi32.exe
+            impact32.exe times32.exe trebuc32.exe verdan32.exe webdin32.exe)
 
 source=(
     "${pkgname}-${pkgver}.tar.gz::${_repo_url}"
     "soda-${_soda_version}.tar.xz::${_soda_url}"
     "TouchDesigner.${_td_ver}.exe::${_td_url}"
     "dxvk-${_dxvk_version}.tar.gz::${_dxvk_url}"
-    "winetricks::${_winetricks_url}"
+    "winetricks-${_winetricks_tag}::${_winetricks_url}"
     "touchdesigner-launcher.py"
     "touchdesigner-linux.install"
+    "${_corefonts[@]/#/https://github.com/pushcx/corefonts/raw/master/}"
 )
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+noextract=("${_corefonts[@]}")
+# Pinned to the same versions and hashes as td_lib/wine.py (checked by the tests);
+# the font hashes are the ones winetricks itself checks.
+# Still SKIP: the repo tarball (this file is inside it, so it cannot hold its own
+# hash), the TouchDesigner installer (bumped automatically, no published hash),
+# and the two local files, which come from the same git repository as this one.
+sha256sums=('SKIP'
+            'c38fe0ad3c12a49b61ec1fcaea5c5d8da4a3d1afc5991befe2af6b125f014c28'
+            'SKIP'
+            'd85ce7c79f57ecd765aaa1b9e7007cb875e6fde9f6d331df799bce73d513ce87'
+            '431f82fc74000e6c864409f1d8fb495d696c03928808e3e8acffc45179312a7b'
+            'SKIP'
+            'SKIP'
+            '0524fe42951adc3a7eb870e32f0920313c71f170c859b5f770d82b4ee111e970'
+            '85297a4d146e9c87ac6f74822734bdee5f4b2a722d7eaa584b7f2cbf76f478f6'
+            'a425f0ffb6a1a5ede5b979ed6177f4f4f4fdef6ae7c302a7b7720ef332fec0a8'
+            '9c6df3feefde26d4e41d4a4fe5db2a89f9123a772594d7f59afd062625cd204e'
+            'bb511d861655dde879ae552eb86b134d6fae67cb58502e6ff73ec5d9151f3384'
+            '2c2c7dcda6606ea5cf08918fb7cd3f3359e9e84338dc690013f20cd42e930301'
+            '6061ef3b7401d9642f5dfdb5f2b376aa14663f6275e60a51207ad4facf2fccfb'
+            'db56595ec6ef5d3de5c24994f001f03b2a13e37cee27bc25c58f6f43e8f807ab'
+            '5a690d9bb8510be1b8b4fe49f1f2319651fe51bbe54775ddddd8ef0bd07fdac9'
+            'c1cb61255e363166794e47664e2f21af8e3a26cb6346eb8d2ae2fa85dd5aad96'
+            '64595b5abc1080fba8610c5c34fab5863408e806aafe84653ca8575bed17d75a')
 
 # TouchDesigner's installer is a 7z archive wrapping an Inno Setup executable up
 # to 2025.33230, which innoextract can unpack. From 2025.33500 on it is a single
@@ -105,7 +134,7 @@ build() {
     mkdir -p soda-wine && tar -xJf "soda-${_soda_version}.tar.xz" -C soda-wine --strip-components=1 >/dev/null 2>&1
     msg2 "Extracting DXVK..."
     mkdir -p dxvk && tar -xzf "dxvk-${_dxvk_version}.tar.gz" -C dxvk --strip-components=1 >/dev/null 2>&1
-    chmod +x winetricks
+    install -m755 "winetricks-${_winetricks_tag}" winetricks
 
     msg2 "Setting up Wine prefix..."
     export WINEPREFIX="${srcdir}/prefix-template" WINEDLLOVERRIDES="mscoree="
@@ -120,8 +149,17 @@ build() {
         tail -n 20 "${srcdir}/wineboot.log" >&2 2>/dev/null || true
         return 1
     fi
-    "${srcdir}/dxvk/setup_dxvk.sh" install >/dev/null 2>&1 || true
-    "${srcdir}/winetricks" -q corefonts >/dev/null 2>&1 || true
+    # TouchDesigner exits with "Failing to load system fonts" without these.
+    local fonts="${WINEPREFIX}/drive_c/windows/Fonts"
+    mkdir -p "${srcdir}/cache/winetricks/corefonts"
+    (cd "${srcdir}" && cp "${_corefonts[@]}" cache/winetricks/corefonts/)
+    XDG_CACHE_HOME="${srcdir}/cache" "${srcdir}/winetricks" -q corefonts \
+        >"${srcdir}/winetricks.log" 2>&1 || true
+    if [ ! -f "${fonts}/arial.ttf" ] && [ ! -f "${fonts}/Arial.ttf" ]; then
+        error "winetricks could not install the core fonts."
+        tail -n 20 "${srcdir}/winetricks.log" >&2 2>/dev/null || true
+        return 1
+    fi
     msg2 "Wine prefix ready."
 
     msg2 "Extracting TouchDesigner..."
@@ -214,7 +252,7 @@ package() {
         cp -r "${srcdir}/td-commonappdata/"* "${pkgdir}${P}/data/ProgramData/" >/dev/null 2>&1
     fi
 
-    # ── Install DXVK ──
+    # ── Install DXVK ── (the launcher copies it into the user's prefix)
     msg2 "Installing DXVK..."
     mkdir -p "${pkgdir}${P}/dxvk"
     cp -r "${srcdir}/dxvk/"* "${pkgdir}${P}/dxvk/" >/dev/null 2>&1
@@ -237,11 +275,9 @@ package() {
         install -Dm644 "${RD}/Assets/lucon.ttf" "${pkgdir}${P}/lucon.ttf"
     fi
 
-    # ── Backups dir ──
-    mkdir -p "${pkgdir}${P}/backups" && chmod 777 "${pkgdir}${P}/backups"
-
     # ── Version file ──
     {
+        echo "Package ${pkgver}-${pkgrel}"
         echo "TouchDesigner ${_td_ver}"
         echo "Soda Wine ${_soda_version}"
         echo "DXVK ${_dxvk_version}"

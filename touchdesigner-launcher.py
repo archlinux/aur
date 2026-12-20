@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """TouchDesigner launcher for AUR package - handles prefix setup + .toe patching."""
 
+import filecmp
+import hashlib
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 PREFIX = "/opt/touchdesigner"
 WINE = f"{PREFIX}/wine/bin/wine64"
@@ -16,8 +19,9 @@ DXVK_DIR = f"{PREFIX}/dxvk"
 WINETRICKS = f"{PREFIX}/winetricks"
 DATA_DIR = f"{PREFIX}/data"
 FIX_FILE = f"{PREFIX}/wine_ui_fixes.tox"
-BACKUP_DIR = f"{PREFIX}/backups"
-WINE_PREFIX = os.path.expanduser("~/.local/share/touchdesigner-linux/prefix")
+BASE_DIR = os.path.expanduser("~/.local/share/touchdesigner-linux")
+BACKUP_DIR = os.path.join(BASE_DIR, "backups")
+WINE_PREFIX = os.path.join(BASE_DIR, "prefix")
 DOSDEVICES = os.path.join(WINE_PREFIX, "dosdevices")
 INIT_FLAG = os.path.join(WINE_PREFIX, ".td_initialized")
 # Persisted UI-scaling choice, written by 'td-install --dpi'. When present it
@@ -91,13 +95,19 @@ def ensure_drives():
 
 
 def setup_prefix():
-    """Copy pre-made prefix on first run, preserving symlinks."""
-    system_reg = f"{WINE_PREFIX}/drive_c/windows/system.reg"
+    """Copy pre-made prefix on first run, preserving symlinks.
+
+    Wine keeps ``system.reg`` at the root of the prefix. It marks a complete
+    prefix here, so it is copied last: an interrupted first run starts over,
+    and a prefix in use is never overwritten with the package defaults
+    (registry, UI scaling, license).
+    """
+    system_reg = os.path.join(WINE_PREFIX, "system.reg")
     default_prefix = f"{PREFIX}/default-prefix"
     if not os.path.isfile(system_reg) and os.path.isdir(default_prefix):
         print("TouchDesigner - Setting up...")
         os.makedirs(WINE_PREFIX, exist_ok=True)
-        for item in os.listdir(default_prefix):
+        for item in sorted(os.listdir(default_prefix), key=lambda i: i == "system.reg"):
             if item == "dosdevices":
                 continue
             src = os.path.join(default_prefix, item)
@@ -106,9 +116,56 @@ def setup_prefix():
                 shutil.copytree(src, dst, symlinks=True, dirs_exist_ok=True)
             else:
                 shutil.copy2(src, dst)
-        ensure_drives()
+        _write_package_stamp()
     else:
-        ensure_drives()
+        refresh_windows_files()
+    ensure_drives()
+
+
+def _package_version():
+    """What the installed package contains (TouchDesigner, Soda, DXVK versions)."""
+    try:
+        with open(f"{PREFIX}/VERSION") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def _write_package_stamp():
+    try:
+        with open(os.path.join(WINE_PREFIX, ".td_package"), "w") as f:
+            f.write(_package_version())
+    except OSError:
+        pass
+
+
+def refresh_windows_files():
+    """After a package update, bring the packaged C:\\windows into the prefix.
+
+    TouchDesigner's installer puts its Visual C++ runtimes there at build time.
+    Runs once per package version, and leaves the registry, the user folders
+    and ProgramData (license) alone.
+    """
+    template = f"{PREFIX}/default-prefix/drive_c/windows"
+    version = _package_version()
+    if not version or not os.path.isdir(template):
+        return
+    try:
+        with open(os.path.join(WINE_PREFIX, ".td_package")) as f:
+            if f.read().strip() == version:
+                return
+    except OSError:
+        pass
+    print("TouchDesigner - Updating the Windows files...")
+    try:
+        shutil.copytree(
+            template, os.path.join(WINE_PREFIX, "drive_c", "windows"),
+            symlinks=True, dirs_exist_ok=True,
+        )
+    except (OSError, shutil.Error) as e:
+        print(f"  Could not update every file: {e}")
+        return
+    _write_package_stamp()
 
 
 def copy_programdata():
@@ -212,7 +269,7 @@ def _detect_logical_dpi() -> int | None:
     return None
 
 
-def apply_font_dpi():
+def apply_font_dpi(is_first_launch):
     """Set LogPixels DPI for readable UI fonts in TouchDesigner.
 
     TouchDesigner ignores the DPI reported by Wine (winecfg / winetricks
@@ -224,9 +281,11 @@ def apply_font_dpi():
     - ``TD_DPI`` environment variable (session override)
     - a value pinned by ``td-install --dpi`` (persisted, survives updates)
     - auto-detect from Xft.dpi on the first launch only
+
+    ``is_first_launch`` comes from the caller: by the time this runs,
+    ``ensure_wine_ready()`` has already created the flag file.
     """
     dpi_env = os.environ.get("TD_DPI", "").strip().lower()
-    is_first_launch = not os.path.isfile(INIT_FLAG)
     from_pin = False
 
     if dpi_env == "auto":
@@ -285,6 +344,108 @@ def apply_font_dpi():
         print("  Change it with: td-install --dpi <96|120|144|192>")
 
 
+def ensure_dxvk():
+    """Install the packaged DXVK into the prefix (D3D9/10/11 over Vulkan).
+
+    DXVK no longer ships ``setup_dxvk.sh``, so the DLLs are copied and their
+    overrides registered here, like ``td-install`` does. Doing it at launch
+    also fixes prefixes created by older packages. Idempotent, and an override
+    the user already set is left alone.
+    """
+    windows = os.path.join(WINE_PREFIX, "drive_c", "windows")
+    dlls = []
+    for arch, dest in (("x64", "system32"), ("x32", "syswow64")):
+        src_dir = os.path.join(DXVK_DIR, arch)
+        dst_dir = os.path.join(windows, dest)
+        if not os.path.isdir(src_dir) or not os.path.isdir(dst_dir):
+            continue
+        for name in sorted(os.listdir(src_dir)):
+            if not name.endswith(".dll"):
+                continue
+            src = os.path.join(src_dir, name)
+            dst = os.path.join(dst_dir, name)
+            try:
+                if not os.path.isfile(dst) or not filecmp.cmp(src, dst):
+                    # Replace the file: Wine may have put a symlink there
+                    if os.path.lexists(dst):
+                        os.remove(dst)
+                    shutil.copy2(src, dst)
+            except OSError as e:
+                print(f"  DXVK: could not install {name}: {e}")
+                return
+            if arch == "x64":
+                dlls.append(name[: -len(".dll")])
+
+    missing = [d for d in dlls if d not in _dll_overrides()]
+    if not missing:
+        return
+    tmp = tempfile.mkdtemp(prefix="td_dxvk_")
+    reg_file = os.path.join(tmp, "dxvk.reg")
+    with open(reg_file, "w") as f:
+        f.write("REGEDIT4\n\n[HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides]\n")
+        for dll in missing:
+            f.write(f'"{dll}"="native"\n')
+    rc, _, _ = wine_run([WINE, "regedit", f"z:{reg_file}"], timeout=30)
+    shutil.rmtree(tmp, True)
+    if rc == 0:
+        print("  DXVK installed")
+    else:
+        print("  DXVK: could not register the DLL overrides")
+
+
+def _reg_values(reg_file, key):
+    """Raw ``name -> value`` pairs of one key in a Wine registry file."""
+    header = "[" + key.replace("\\", "\\\\") + "]"
+    values = {}
+    in_section = False
+    try:
+        with open(reg_file, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.startswith("["):
+                    in_section = line.startswith(header)
+                elif in_section and line.startswith('"') and '"=' in line:
+                    name, value = line[1:].rstrip("\r\n").split('"=', 1)
+                    values[name] = value
+    except OSError:
+        pass
+    return values
+
+
+def _dll_overrides():
+    """Names of the DLLs that have an override in the prefix registry."""
+    values = _reg_values(
+        os.path.join(WINE_PREFIX, "user.reg"), "Software\\Wine\\DllOverrides"
+    )
+    return {name.lstrip("*").lower() for name in values}
+
+
+def ensure_core_fonts():
+    """Register the packaged fonts the prefix does not know yet.
+
+    Prefixes created by packages without the Microsoft core fonts get the files
+    from refresh_windows_files(), but TouchDesigner only finds Verdana, its UI
+    font, once it is in the registry. Existing entries are left alone.
+    """
+    key = LUCIDA_REG.split("\\", 1)[1]
+    packaged = _reg_values(f"{PREFIX}/default-prefix/system.reg", key)
+    known = _reg_values(os.path.join(WINE_PREFIX, "system.reg"), key)
+    missing = {
+        name: value
+        for name, value in packaged.items()
+        if name not in known and os.path.isfile(os.path.join(LUCIDA_FONTS, value.strip('"')))
+    }
+    if not missing:
+        return
+    tmp = tempfile.mkdtemp(prefix="td_fonts_")
+    reg_file = os.path.join(tmp, "fonts.reg")
+    with open(reg_file, "w") as f:
+        f.write(f"REGEDIT4\n\n[HKEY_LOCAL_MACHINE\\{key}]\n")
+        for name, value in missing.items():
+            f.write(f'"{name}"={value}\n')
+    wine_run([WINE, "regedit", f"z:{reg_file}"], timeout=30)
+    shutil.rmtree(tmp, True)
+
+
 def ensure_lucida_font():
     """Install the "Lucida Console" mono font into the prefix.
 
@@ -329,8 +490,6 @@ def _tree_fingerprint(root: str) -> str | None:
     survive the expand/collapse round-trip unchanged, while node metadata
     (.n/.parm) can legitimately differ after a project save.
     Returns None if the folder does not exist."""
-    import hashlib
-
     if not os.path.isdir(root):
         return None
     h = hashlib.sha256()
@@ -350,6 +509,45 @@ def _tree_fingerprint(root: str) -> str | None:
     return h.hexdigest()
 
 
+def _remove_expansion(toe_path):
+    """Remove what toeexpand writes next to a project: a folder and a .toc file."""
+    shutil.rmtree(toe_path + ".dir", True)
+    try:
+        os.remove(toe_path + ".toc")
+    except OSError:
+        pass
+
+
+def backup_toe(toe_path):
+    """Copy a project to the backup folder before it is modified.
+
+    The name carries a hash of the full path, so two projects with the same
+    file name keep separate backups. Returns False if the copy failed.
+    """
+    path_hash = hashlib.sha256(os.fsencode(os.path.abspath(toe_path))).hexdigest()[:12]
+    name = f"{os.path.basename(toe_path)}.{path_hash}.bak"
+    try:
+        os.makedirs(BACKUP_DIR, exist_ok=True)
+        # copyfile, not copy2: the backup's age counts from now (see prune_backups)
+        shutil.copyfile(toe_path, os.path.join(BACKUP_DIR, name))
+    except OSError as e:
+        print(f"  Backup failed, leaving the project untouched: {e}")
+        return False
+    return True
+
+
+def prune_backups(max_age_days=30):
+    """Delete backups older than ``max_age_days``, like the td-install launcher."""
+    limit = time.time() - max_age_days * 86400
+    try:
+        for entry in os.scandir(BACKUP_DIR):
+            if entry.name.endswith(".bak") and entry.is_file(follow_symlinks=False):
+                if entry.stat().st_mtime < limit:
+                    os.remove(entry.path)
+    except OSError:
+        pass
+
+
 def patch_toe(toe_path):
     """Patch a .toe file with wine_ui_fixes.tox."""
     toe_expand = f"{TD_DIR}/bin/toeexpand.exe"
@@ -362,23 +560,27 @@ def patch_toe(toe_path):
         )
         return
 
+    print(f"  Patching: {toe_path}")
+    tmp = tempfile.mkdtemp(prefix="td_patch_")
+    try:
+        _remove_expansion(toe_path)
+        _inject_fix(toe_path, toe_expand, toe_collapse, tmp)
+    finally:
+        _remove_expansion(toe_path)
+        shutil.rmtree(tmp, True)
+
+
+def _inject_fix(toe_path, toe_expand, toe_collapse, tmp):
+    """Expand ``toe_path``, add the current fix if needed, and collapse it again."""
     toe_dir = toe_path + ".dir"
     toe_toc = toe_path + ".toc"
 
-    shutil.rmtree(toe_dir, True)
-    shutil.rmtree(toe_toc, True)
-    os.remove(toe_toc) if os.path.isfile(toe_toc) else None
-
-    print(f"  Patching: {toe_path}")
-
-    tmp = tempfile.mkdtemp(prefix="td_patch_")
     fix_src = os.path.join(tmp, "fix.tox")
     shutil.copy2(FIX_FILE, fix_src)
 
     rc, _, _ = wine_run([WINE, toe_expand, "z:" + fix_src])
     if rc == -1:
         print("  TIMEOUT expanding fix.tox")
-        shutil.rmtree(tmp, True)
         return
 
     fix_toc_path = fix_src + ".toc"
@@ -396,7 +598,6 @@ def patch_toe(toe_path):
     rc, _, _ = wine_run([WINE, toe_expand, "z:" + toe_path])
     if rc == -1:
         print("  TIMEOUT expanding target .toe")
-        shutil.rmtree(tmp, True)
         return
 
     injected_fp = _tree_fingerprint(os.path.join(toe_dir, "wine_ui_fixes"))
@@ -405,24 +606,19 @@ def patch_toe(toe_path):
         needs_patch = injected_fp != fix_fp
     else:
         needs_patch = injected_fp is None
-    shutil.rmtree(toe_dir, True)
-    shutil.rmtree(toe_toc, True)
+    _remove_expansion(toe_path)
 
     if not needs_patch:
         print("  Already patched, skipping.")
-        shutil.rmtree(tmp, True)
         return
 
     rc, _, _ = wine_run([WINE, toe_expand, "z:" + toe_path])
     if rc == -1 or not os.path.isdir(toe_dir):
         print("  Failed to expand target .toe")
-        shutil.rmtree(tmp, True)
         return
 
-    os.makedirs(BACKUP_DIR, exist_ok=True)
-    shutil.copy2(
-        toe_path, os.path.join(BACKUP_DIR, os.path.basename(toe_path) + ".bak")
-    )
+    if not backup_toe(toe_path):
+        return
 
     if os.path.isdir(fix_dir):
         for f in os.listdir(fix_dir):
@@ -454,10 +650,6 @@ def patch_toe(toe_path):
     rc, _, _ = wine_run([WINE, toe_collapse, "z:" + toe_path])
     if rc == -1:
         print("  TIMEOUT collapsing .toe (partial state may remain)")
-
-    shutil.rmtree(toe_dir, True)
-    shutil.rmtree(toe_toc, True)
-    shutil.rmtree(tmp, True)
 
     new_size = os.path.getsize(toe_path)
     print(f"  Patched OK ({new_size} bytes)")
@@ -535,9 +727,31 @@ def auto_patch_toe_files():
             patch_toe(path)
 
 
+def parse_args(argv):
+    """Return (TouchDesigner.exe override, project path), either may be None."""
+    exe = None
+    project = None
+    args = list(argv)
+    while args:
+        arg = args.pop(0)
+        if arg == "--exe" or arg.startswith("--exe="):
+            exe = arg[len("--exe="):] if "=" in arg else (args.pop(0) if args else "")
+            exe = os.path.abspath(os.path.expanduser(exe)) if exe else ""
+            if not os.path.isfile(exe):
+                print(f"touchdesigner: --exe: file not found: {exe}", file=sys.stderr)
+                sys.exit(2)
+        elif arg.startswith("-"):
+            print(f"touchdesigner: unknown option: {arg}", file=sys.stderr)
+            print("Run 'touchdesigner --help' for usage.", file=sys.stderr)
+            sys.exit(2)
+        elif project is None:
+            project = arg
+    return exe, project
+
+
 def main():
     if "--help" in sys.argv or "-h" in sys.argv or "--h" in sys.argv:
-        print("Usage: touchdesigner [.toe file]")
+        print("Usage: touchdesigner [--exe <path>] [.toe file]")
         print()
         print("Launch TouchDesigner (Wine) on Linux.")
         print()
@@ -554,19 +768,26 @@ def main():
         print("Run 'td-install --dpi' to change the persistent UI scaling.")
         sys.exit(0)
 
-    setup_prefix()
-    # Back up the user's activated licenses BEFORE the package ProgramData
-    # copy and wineboot, and restore them after; otherwise an update (via
-    # paru/yay) or wineboot can wipe the activation (see copy_programdata).
+    exe_override, project = parse_args(sys.argv[1:])
+
+    # Back up the user's activated licenses BEFORE anything writes to the
+    # prefix (template, package ProgramData, wineboot), and restore them after;
+    # otherwise an update (via paru/yay) or wineboot can wipe the activation
+    # (see copy_programdata).
     had_license = backup_license()
+    setup_prefix()
     copy_programdata()
+    is_first_launch = not os.path.isfile(INIT_FLAG)
     ensure_wine_ready()
+    ensure_dxvk()
+    ensure_core_fonts()
     ensure_lucida_font()
-    apply_font_dpi()
+    apply_font_dpi(is_first_launch)
     if had_license:
         restore_license()
 
-    input_path = resolve_path(sys.argv[1] if len(sys.argv) > 1 else None)
+    prune_backups()
+    input_path = resolve_path(project)
     auto_patch_toe_files()
     if (
         input_path
@@ -575,7 +796,7 @@ def main():
     ):
         patch_toe(input_path)
 
-    td_exe = find_td_exe()
+    td_exe = exe_override or find_td_exe()
     if not td_exe:
         print("Error: TouchDesigner not found")
         sys.exit(1)
@@ -584,6 +805,8 @@ def main():
     if input_path:
         args.append("z:" + input_path)
 
+    # execve drops what is still buffered when stdout is not a terminal
+    sys.stdout.flush()
     os.execve(WINE, args, os.environ)
 
 
