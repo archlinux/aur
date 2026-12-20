@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=bowel-bin
-pkgver=0.5.9
+pkgver=0.5.10
 pkgrel=1
 pkgdesc="Desktop client for the mihomo proxy core, for non-commercial use"
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 sha256sums=('29674d8efb4bb229267c3036e3c11aa17857f167a34b8723450bb767c7284c3e'
             'fdd6b28f92ddd5735bd495bfa45629aa8e34692ca0ec7e8d0764998ae49d3494'
             'e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028')
-sha256sums_x86_64=('4836ec7262c0605fb4b12ee89f54967f31bb91c45519a6626c340a1327d005e2')
-sha256sums_aarch64=('cab96144d69c30ffac148dd8a6f1b9d96a8ff1923b20d3ecc2713ca5caa4a2bc')
+sha256sums_x86_64=('4d5a840aa110555de02d03e22022eaf90ba762a9abfccdb81f600aab72b76242')
+sha256sums_aarch64=('35749e6a20c454b3a7d30a7a7f4e9b2e4d0ea777ce5417b8836ff7c1475a46ad')
 
 package() {
   local deb_var="_deb_${CARCH}"
