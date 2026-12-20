@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal weather forecast and rain radar TUI (JMA + Open-Meteo + RainViewer - Kitty graphics)"
 
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('48efb4e6567cd4005d9709905afbe74cf164ee2d36d66dddc106f1b285c9c1f0')
+sha256sums_x86_64=('cbcad0846b2ed5b6014f492da568702937782f57a99b3aff2ea1b031ea0ab423')
 
 
 package() {

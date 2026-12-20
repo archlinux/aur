@@ -1,6 +1,6 @@
 pkgbase = termrain-bin
 	pkgdesc = Terminal weather forecast and rain radar TUI (JMA + Open-Meteo + RainViewer - Kitty graphics)
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/iorinu/termrain
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = termrain-bin
 	provides = termrain
 	conflicts = termrain
 	options = !strip
-	source_x86_64 = termrain-x86_64-0.5.1.tgz::https://github.com/iorinu/termrain/releases/download/v0.5.1/termrain-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 48efb4e6567cd4005d9709905afbe74cf164ee2d36d66dddc106f1b285c9c1f0
+	source_x86_64 = termrain-x86_64-0.5.2.tgz::https://github.com/iorinu/termrain/releases/download/v0.5.2/termrain-v0.5.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = cbcad0846b2ed5b6014f492da568702937782f57a99b3aff2ea1b031ea0ab423
 
 pkgname = termrain-bin
