@@ -10,7 +10,7 @@
 pkgname=pi-hole-ftl-bin
 _pkgname=pi-hole-ftl
 _servicename=pihole-FTL
-pkgver=6.9
+pkgver=6.9.1
 pkgrel=1
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 pkgdesc="The Pi-hole FTL engine"
@@ -24,23 +24,23 @@ install="${_pkgname}.install"
 case "$CARCH" in
     i686)
         _arch="386"
-        sha256sums=('b3fbf7fae9e509eb0898cc5d9bda63d41088e6872961f0c8fef3d4624293dc4e')
+        sha256sums=('3b76a1dc42dc09cb0b5f50a9de1d4e675c9a22c6b49872df553cd99d76152ed3')
         ;;
     x86_64)
         _arch="amd64"
-        sha256sums=('8203d625fa1ee889710471b8f9b8a991fd6dddb4ca6a923d1ff43db47660865d')
+        sha256sums=('f947fb7801f5de49db32791af0795c70f35f66e993b7afa2fee2e86ccfd68c24')
         ;;
     arm|armv6h)
         _arch="armv6"
-        sha256sums=('b8186ed3313a7254725fbf7f5a447e7330fbd4b10fd0406c0f222111374d5e26')
+        sha256sums=('db95c2c23393887dda2e8f417f4c91666def53e10605548ce04de17ab80f2f30')
         ;;
     armv7h)
         _arch="armv7"
-        sha256sums=('6ff75967819653e83118d2cb8d162d75a0869fe6f876c9d53cf0be941395ab1d')
+        sha256sums=('8f904043285c9efb0cea27dc25ed8434fe403df308c46c535b32f88207d958e0')
         ;;
     aarch64)
         _arch="arm64"
-        sha256sums=('00c1d51bca1f9539af7cada95532cdabf9755a42fd8e41802c75e5758a8daa60')
+        sha256sums=('eb8be626d709ccf0398ee444a277c292c9c49d77d4925fbcf64ee0d95b38728d')
         ;;
 esac
 source=("${pkgname}-${CARCH}-v${pkgver}"::"https://github.com/pi-hole/FTL/releases/download/v${pkgver}/pihole-FTL-${_arch}"
