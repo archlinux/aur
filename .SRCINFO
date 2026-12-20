@@ -1,13 +1,15 @@
 pkgbase = dsr
 	pkgdesc = Video compression tool
 	pkgver = 2.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.mylloon.fr/Anri/dsr
 	arch = x86_64
 	license = AGPL3
 	optdepends = ffmpeg: needed for some encoders
 	provides = dsr
 	conflicts = dsr
+	options = !strip
+	options = !debug
 	source_x86_64 = dsr-2.6.0.zip::https://git.mylloon.fr/Anri/dsr/releases/download/2.6.0/dsr-linux-x64-2.6.0.zip
 	source_x86_64 = https://git.mylloon.fr/Anri/dsr/raw/branch/main/image/icon.png
 	sha256sums_x86_64 = f8252e60ff34d560d59b24cd0b32a87edf260747b57560059476dd20c510b3e5
