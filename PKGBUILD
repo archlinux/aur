@@ -1,29 +1,29 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=sheprd
-pkgver=20261211.129 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
+pkgver=20261220.350 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
 pkgrel=1
 pkgdesc="Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/sheprd-labs/sheprd"
 license=('Apache-2.0')
 depends=(
-	'glibc'
-	'gcc-libs'
-	'libstdc++' # vendored C/C++ (Luau)
-	'sqlite'
 	'alsa-lib'
-	'libxcb'
-	'libxkbcommon'
-	'libxkbcommon-x11'
-	'wayland'
-	'vulkan-icd-loader'
-	'hicolor-icon-theme'
-	'fontconfig'
-	'freetype2'
+	'cairo'
+	'glib2'
+	'glibc'
 	'gtk3'
-	'webkit2gtk-4.1'
+	'hicolor-icon-theme'
+	'libgcc'
 	'libsoup3'
+	'libstdc++' # vendored C/C++ (Luau)
+	'libxcb'
+	'libxkbcommon-x11'
+	'libxkbcommon'
+	'sqlite'
+	'vulkan-icd-loader'
+	'wayland'
+	'webkit2gtk-4.1'
 )
 makedepends=('cargo')
 checkdepends=('openssh')
@@ -41,7 +41,7 @@ conflicts=('herdr-gpui' "$pkgname-bin")
 replaces=('herdr-gpui')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('3454fe841e4f87504f854a9b54ef57e3a91bdd2e71ca8ab8f21ae97ce57ba6162ab9ffea04815cd67dbc2a5738752f88aa89be44cbddfa402dd553fc10173aa7')
+b2sums=('fbd0c8ff63a457ca83fea3a8c1f690948fb618352440b23441cc8c9a90b666257d0ec2c5cb48a8c5c8c4ea4f72a34c6bb9258368aad63d2f811444bdbbb03440')
 
 prepare() {
 	cd "$pkgname-$pkgver"
