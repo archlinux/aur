@@ -3,7 +3,7 @@
 # Maintainer: Andy Botting <andy@andybotting.com>
 _base=wikitextparser
 pkgname=python-${_base}
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="A simple parsing tool for MediaWiki's wikitext markup"
 arch=(any)
@@ -13,7 +13,7 @@ depends=(python-regex python-wcwidth)
 makedepends=(python-build python-installer python-flit-core python-wheel)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('6658d207b74e163bf8340574d9a5e5ad4779080dbf7927b10dc8c4e874b3281efa07009e26b0f2b54be0e6ee4b0e58997c2a3a3dcd2a98e9efb693a12560d265')
+sha512sums=('96216c99a38fb9982737fb4d056d0e7c6fefe5ddc8ceca64a45ee1b4e5b5ad229cbbeeeb30068c8b1651435cd4791a322c515c5227acdb00df8b9db288ea3130')
 
 build() {
   cd ${_base}-${pkgver}

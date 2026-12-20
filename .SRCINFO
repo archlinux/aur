@@ -1,6 +1,6 @@
 pkgbase = python-wikitextparser
 	pkgdesc = A simple parsing tool for MediaWiki's wikitext markup
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/5j9/wikitextparser
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-wikitextparser
 	makedepends = python-wheel
 	depends = python-regex
 	depends = python-wcwidth
-	source = wikitextparser-3.0.0.tar.gz::https://github.com/5j9/wikitextparser/archive/v3.0.0.tar.gz
-	sha512sums = 6658d207b74e163bf8340574d9a5e5ad4779080dbf7927b10dc8c4e874b3281efa07009e26b0f2b54be0e6ee4b0e58997c2a3a3dcd2a98e9efb693a12560d265
+	source = wikitextparser-3.0.1.tar.gz::https://github.com/5j9/wikitextparser/archive/v3.0.1.tar.gz
+	sha512sums = 96216c99a38fb9982737fb4d056d0e7c6fefe5ddc8ceca64a45ee1b4e5b5ad229cbbeeeb30068c8b1651435cd4791a322c515c5227acdb00df8b9db288ea3130
 
 pkgname = python-wikitextparser
