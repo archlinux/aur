@@ -1,8 +1,8 @@
 # Maintainer: Juniper <trixelit.alias@gmail.com>
 
 pkgname=rox-player-git
-pkgver=2.0.0.r0.gb51c129
-pkgrel=2
+pkgver=2.0.1.r0.g82267bb
+pkgrel=1
 pkgdesc="Fast, composable music player written in rust (foobar2000 for the current year)"
 arch=('x86_64')
 url="https://github.com/zealsprince/rox"
