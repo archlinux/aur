@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=biocthis
-_pkgver=1.24.0
+_pkgver=1.24.25
 pkgname=r-${_pkgname,,}
-pkgver=1.24.0
+pkgver=1.24.25
 pkgrel=1
 pkgdesc='Automate package and project setup for Bioconductor packages'
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
   r-utils
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('851fddb635e5db2244b4df766a7f95c9ddc52c836957be8d035e7b330738bcf5')
+sha256sums=('9a4f0f242d7f3e0a73d1b3e34dfaa9f08bf24e4574116b438832ff97d6f3fa3e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
