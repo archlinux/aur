@@ -1,0 +1,10 @@
+post_install() {
+  modprobe uinput 2>/dev/null || true
+  echo ">> Enable the service: systemctl --user enable --now gearshiftd"
+  echo ">> Then unplug and replug your Logitech receivers once."
+}
+
+post_upgrade() {
+  modprobe uinput 2>/dev/null || true
+  echo ">> A running gearshiftd restarts itself with the new version within ~20 seconds."
+}
