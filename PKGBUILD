@@ -5,7 +5,7 @@
 
 pkgname=sonora-bin
 _pkgname=sonora
-pkgver=0.55.0
+pkgver=0.55.1
 pkgrel=1
 pkgdesc='A native, familiar music streaming client'
 arch=('x86_64' 'aarch64')
@@ -25,9 +25,9 @@ options=('!strip' '!debug')
 source=("${url}/archive/refs/tags/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-x86_64-unknown-linux-gnu")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-aarch64-unknown-linux-gnu")
-sha256sums=('81b7bba542a39361bebde58546ba02f6f1b95d2052db5b53fc12c783d50ef2a5')
-sha256sums_x86_64=('17ea5d08969b5eaae1161883f349bddf57da7d27fb2949123b138cce9a8dfe7d')
-sha256sums_aarch64=('005dc6c9d7039fa4c37c61973fdfbe5591d490ae3973f007ef987224b4590388')
+sha256sums=('e5a7143af00fbf3cc3e818ad84a375757279b89b02d5e2c98a810f4f5c26587f')
+sha256sums_x86_64=('53fd972e7f115c1efa539280baeb1b340fe977da6919cd7a269e1096cc9f4210')
+sha256sums_aarch64=('727401a8e9b634c603085b450a33ef80dc909bb484bc0c48636a48913a5310bd')
 
 package() {
   cd "${_pkgname}-${pkgver}"
