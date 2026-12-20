@@ -1,6 +1,6 @@
 pkgbase = ai-jail
 	pkgdesc = Sandbox wrapper for AI coding agents
-	pkgver = 3.5.0
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://github.com/akitaonrails/ai-jail
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ai-jail
 	conflicts = ai-jail-bin
 	options = !debug
 	options = !lto
-	source = ai-jail-3.5.0.tar.gz::https://github.com/akitaonrails/ai-jail/archive/refs/tags/v3.5.0.tar.gz
-	sha256sums = 42540cc983c9940ad2a2c7bb3d18e3dc6e7a6e3018cfdd4189595b672f1b6d0f
+	source = ai-jail-3.10.0.tar.gz::https://github.com/akitaonrails/ai-jail/archive/refs/tags/v3.10.0.tar.gz
+	sha256sums = 299144e8f3e68656b3cfbf9e56a88bfe7a8ec07f22602d978e0e0a0eb05908c9
 
 pkgname = ai-jail
