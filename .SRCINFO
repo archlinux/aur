@@ -1,0 +1,20 @@
+pkgbase = voidray
+	pkgdesc = Privacy-focused multi-protocol VPN desktop client supporting sing-box and Xray-core
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/ahbandegan/VoidRay-desktop
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = qt6-wayland
+	optdepends = sing-box: sing-box VPN core engine
+	optdepends = xray: Xray-core VPN engine
+	optdepends = polkit: graphical administrator prompt for TUN Mode
+	source = voidray-1.0.0.tar.gz::https://github.com/ahbandegan/VoidRay-desktop/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 95b751e3b10fd6410d1e9b9fa833bf0c78ad551478d8f185854b5131b9de77d3
+
+pkgname = voidray
