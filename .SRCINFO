@@ -1,6 +1,6 @@
 pkgbase = es40
 	pkgdesc = AlphaServer ES40 emulator
-	pkgver = 0.92.1
+	pkgver = 0.96
 	pkgrel = 1
 	url = https://github.com/ES40-Emu/es40
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = es40
 	depends = libstdc++
 	provides = es40
 	conflicts = es40
-	source = es40-0.92.1.tar.gz::https://github.com/ES40-Emu/es40/archive/refs/tags/v0.92.1.tar.gz
-	sha512sums = 0aad4b4027517858b94f9dfb5b8688c685f2ce26b604d4569bf581d1421cd8941701e9c93191e04884707b3d3677b7a29b7058627f44b069c1b5a1e3e33a367e
+	source = es40-0.96.tar.gz::https://github.com/ES40-Emu/es40/archive/refs/tags/v0.96.tar.gz
+	sha512sums = b8d262fc859685dbd000a1c5a0ee3d70be3d9869a4057125cc3069fabbf90dc6c58309fbd34d0a72492fe06bc1c4856b15069969f61bda3d6e3cfc30ccd835ea
 
 pkgname = es40

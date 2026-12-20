@@ -1,7 +1,7 @@
 # Maintainer: Alexander Jacocks <alexander@redhat.com>
 # Contributor: Lili1228 <aur at lili dot lgbt>
 pkgname=es40
-pkgver=0.92.1
+pkgver=0.96
 pkgrel=1
 pkgdesc='AlphaServer ES40 emulator'
 arch=('x86_64' 'aarch64') # aarch64 not tested but there's a macOS version
@@ -13,7 +13,7 @@ makedepends=('cmake>=3.24' 'git' 'libxt')
 provides=('es40')
 conflicts=('es40')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ES40-Emu/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('0aad4b4027517858b94f9dfb5b8688c685f2ce26b604d4569bf581d1421cd8941701e9c93191e04884707b3d3677b7a29b7058627f44b069c1b5a1e3e33a367e')
+sha512sums=('b8d262fc859685dbd000a1c5a0ee3d70be3d9869a4057125cc3069fabbf90dc6c58309fbd34d0a72492fe06bc1c4856b15069969f61bda3d6e3cfc30ccd835ea')
 
 build() {
 	cmake -Bbuild -S${pkgname}-${pkgver} -DES40_DISABLE_LSS_LSM=on -DES40_DISABLE_IDB=on
