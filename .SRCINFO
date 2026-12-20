@@ -1,0 +1,14 @@
+pkgbase = exifprobe
+	pkgdesc = Probe and report the structure and metadata of digital camera image files
+	pkgver = 2.0.1.r57.geee65ff
+	pkgrel = 1
+	url = https://github.com/hfiguiere/exifprobe
+	arch = x86_64
+	arch = aarch64
+	license = BSD-2-Clause
+	depends = glibc
+	depends = sh
+	source = exifprobe-eee65ff3c62fed3fff35e690230820bd80c90381.tar.gz::https://github.com/hfiguiere/exifprobe/archive/eee65ff3c62fed3fff35e690230820bd80c90381.tar.gz
+	sha256sums = 5cc11a6a8933a6b2e47673c11c60964f2e6ebb4824796cd6d4102b2c5d755be1
+
+pkgname = exifprobe
