@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 hat hotmail ðot com>
+# Maintainer: marcool04
 
 pkgname=vectorscan-docs
 _name=${pkgname%%-docs}
