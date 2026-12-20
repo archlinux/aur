@@ -1,17 +1,17 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=qlinux-device-manager-appimage
-pkgver=2.0.0
+pkgver=2.9.9
 pkgrel=1
 pkgdesc='Device manager and hardware information viewer for Linux (bundled AppImage)'
 arch=('x86_64')
 url='https://github.com/birdie-github/QLinuxDeviceManager'
 license=('GPL-3.0-only')
 options=('!strip' '!debug')
-depends=('fuse2')
-source=("QLinuxDeviceManager-$pkgver-Linux-AppImage-x86_64.zip::https://github.com/birdie-github/QLinuxDeviceManager/releases/download/v$pkgver/QLinuxDeviceManager-$pkgver-Linux-AppImage-x86_64.zip")
-sha256sums=('147dd66d78b3a4b2a61551cac1da8eaade170dc5b412d403472e7479376ae8b1')
+depends=('fuse2' 'hicolor-icon-theme')
+source=("QLinuxDeviceManager-$pkgver-beta-Linux-AppImage-x86_64.zip::https://github.com/birdie-github/QLinuxDeviceManager/releases/download/$pkgver/QLinuxDeviceManager-$pkgver-beta-Linux-AppImage-x86_64.zip")
+sha256sums=('3dfb21da15bd1e6eed2a86b846cd53786319730fedbdb0aae01edcc734f245c2')
 
 package() {
     # makepkg unpacks the zip into $srcdir
