@@ -1,6 +1,6 @@
 pkgbase = recompia-bin
 	pkgdesc = Pokopia recompilation launcher with multiplayer support (requires game files)
-	pkgver = 0.25.8
+	pkgver = 0.25.9
 	pkgrel = 1
 	url = https://github.com/Dittobyte/Recompia
 	arch = x86_64
@@ -26,10 +26,10 @@ pkgbase = recompia-bin
 	conflicts = recompia
 	options = !strip
 	options = !debug
-	source = Recompia-0.25.8-linux-x86_64.tar.gz::https://github.com/Dittobyte/Recompia/releases/download/v0.25.8/Recompia-0.25.8-linux-x86_64.tar.gz
+	source = Recompia-0.25.9-linux-x86_64.tar.gz::https://github.com/Dittobyte/Recompia/releases/download/v0.25.9/Recompia-0.25.9-linux-x86_64.tar.gz
 	source = recompia
 	source = recompia.desktop
-	sha256sums = bae0b249db3758983eab4673ea74bfb8f599f7d4f8692d60f45d842da1a748be
+	sha256sums = 0229f69259391a60a28c2d0df0a52af1d46392071981bbacc3c1b65fbb6f129a
 	sha256sums = daf607e9694adffb76a967c6863c4bc959a7bb274a59e9fbbeca2a1bb44f5806
 	sha256sums = 9e5e3c9c8cb09a8e65b35031c3c1ab91cee072871fe1e22fa8611defeec1dbb0
 
