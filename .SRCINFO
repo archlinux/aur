@@ -1,6 +1,6 @@
 pkgbase = bakaswipe-bin
 	pkgdesc = Fill your MyAnimeList list by swiping (native Wayland)
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/ClaudeGontier/BakaSwipe-Rebirth
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = bakaswipe-bin
 	conflicts = bakaswipe
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/ClaudeGontier/BakaSwipe-Rebirth/releases/download/v2.0.2/bakaswipe-2.0.2-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 0a1059e9f1a25a5b7fd9078eced626abc3e6d23c178ee5c9b7482cfee60c41e3
+	source_x86_64 = https://github.com/ClaudeGontier/BakaSwipe-Rebirth/releases/download/v2.0.3/bakaswipe-2.0.3-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 1eb1278c015e17b45a6a7ce4e7a5b334eff83f4832bd0eebc2d96532c4b1fd56
 
 pkgname = bakaswipe-bin

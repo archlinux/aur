@@ -3,7 +3,7 @@
 # Template: .github/workflows/aur.yml fills in pkgver + sha256 and pushes to the AUR on every release.
 pkgname=bakaswipe-bin
 _pkgname=bakaswipe
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="Fill your MyAnimeList list by swiping (native Wayland)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!debug' '!strip')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums_x86_64=('0a1059e9f1a25a5b7fd9078eced626abc3e6d23c178ee5c9b7482cfee60c41e3')
+sha256sums_x86_64=('1eb1278c015e17b45a6a7ce4e7a5b334eff83f4832bd0eebc2d96532c4b1fd56')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"
