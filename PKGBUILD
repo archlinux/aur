@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-mkcert-bin'
-pkgver=1.4.6
+pkgver=1.4.7
 pkgrel=1
 pkgdesc='DDEV'\''s maintained fork of mkcert, for locally-trusted development certificates'
 url='https://github.com/ddev/mkcert'
@@ -14,10 +14,10 @@ conflicts=('mkcert')
 optdepends=('nss: Firefox and Chromium trust for mkcert certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.binary::https://github.com/ddev/mkcert/releases/download/v${pkgver}/mkcert-v${pkgver}-linux-arm64")
-sha256sums_aarch64=('985a46355647068dc25d1d0197b29ea4e2ee69768bb63d8f7de3df82156806a7')
+sha256sums_aarch64=('74ac5daeeb0b110dc34daed5c1fd4e5e2b9ad7c372d4ac0a31cb73681743baf6')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.binary::https://github.com/ddev/mkcert/releases/download/v${pkgver}/mkcert-v${pkgver}-linux-amd64")
-sha256sums_x86_64=('88221df5c3b6721a3bed962764a1be95e39ba3615fd556905c8cd4984ad3931a')
+sha256sums_x86_64=('e7622de690775b4a05510b8f05ece3d60b63564996ecf2dde15c228a59e7e970')
 
 package() {
   install -Dm755 "./${pkgname}_${pkgver}_${CARCH}.binary" "${pkgdir}/usr/bin/mkcert"

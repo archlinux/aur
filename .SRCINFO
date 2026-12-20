@@ -1,6 +1,6 @@
 pkgbase = ddev-mkcert-bin
 	pkgdesc = DDEV's maintained fork of mkcert, for locally-trusted development certificates
-	pkgver = 1.4.6
+	pkgver = 1.4.7
 	pkgrel = 1
 	url = https://github.com/ddev/mkcert
 	license = BSD-3-Clause
@@ -8,10 +8,10 @@ pkgbase = ddev-mkcert-bin
 	conflicts = mkcert
 	provides = mkcert
 	arch = aarch64
-	source_aarch64 = ddev-mkcert-bin_1.4.6_aarch64.binary::https://github.com/ddev/mkcert/releases/download/v1.4.6/mkcert-v1.4.6-linux-arm64
-	sha256sums_aarch64 = 985a46355647068dc25d1d0197b29ea4e2ee69768bb63d8f7de3df82156806a7
+	source_aarch64 = ddev-mkcert-bin_1.4.7_aarch64.binary::https://github.com/ddev/mkcert/releases/download/v1.4.7/mkcert-v1.4.7-linux-arm64
+	sha256sums_aarch64 = 74ac5daeeb0b110dc34daed5c1fd4e5e2b9ad7c372d4ac0a31cb73681743baf6
 	arch = x86_64
-	source_x86_64 = ddev-mkcert-bin_1.4.6_x86_64.binary::https://github.com/ddev/mkcert/releases/download/v1.4.6/mkcert-v1.4.6-linux-amd64
-	sha256sums_x86_64 = 88221df5c3b6721a3bed962764a1be95e39ba3615fd556905c8cd4984ad3931a
+	source_x86_64 = ddev-mkcert-bin_1.4.7_x86_64.binary::https://github.com/ddev/mkcert/releases/download/v1.4.7/mkcert-v1.4.7-linux-amd64
+	sha256sums_x86_64 = e7622de690775b4a05510b8f05ece3d60b63564996ecf2dde15c228a59e7e970
 	
 pkgname = ddev-mkcert-bin
