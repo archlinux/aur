@@ -1,5 +1,5 @@
 pkgname=evbunpack
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 pkgdesc='Rust implementation of the Enigma Virtual Box unpacker (CLI)'
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ license=('Apache-2.0')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("${pkgname}-rs-v${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-rs-v${pkgver}.tar.gz")
-sha256sums=('e7bae0e0a1b0ae7c949cf329ef7d65e9991d1360f4b7ba5fb40366f79080cbe1')
+sha256sums=('54db0b096765d777faa00205e108d0efe34c0e60e478fbd797162c89264fb28b')
 
 prepare() {
   cd "${srcdir}/${pkgname}-rs-v${pkgver}"
