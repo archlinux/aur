@@ -1,6 +1,6 @@
 pkgbase = ptui
 	pkgdesc = Picture TUI - terminal image viewer with a file browser and live previews
-	pkgver = 2.8.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/narbs/ptui
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = ptui
 	depends = jp2a
 	provides = ptui
 	conflicts = ptui
-	source = https://github.com/narbs/ptui/releases/download/v2.8.0/ptui-2.8.0-x86_64.tar.gz
-	sha256sums = 5e057980afcf3aa554f268df36a4b0a46da856bd4378ec18f2f59d55e34c90ab
+	source = https://github.com/narbs/ptui/releases/download/v2.9.0/ptui-2.9.0-x86_64.tar.gz
+	sha256sums = d56b7499ef6642de9e4a01d869e92806248747a3ef715ffbf306a58eea32a9fb
 
 pkgname = ptui-bin
