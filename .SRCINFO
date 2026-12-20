@@ -1,6 +1,6 @@
 pkgbase = nah-bin
 	pkgdesc = Safety guard that blocks catastrophic coding-agent tool calls before they run
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/manuelschipper/nah
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = nah-bin
 	license = MIT
 	provides = nah
 	conflicts = nah
-	source_x86_64 = nah-2.0.0-x86_64.tar.gz::https://github.com/manuelschipper/nah/releases/download/v2.0.0/nah-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 142c918690abb7d2f036bb0f1ff7d2224f02a0b44a4892d87818896018e2931d
-	source_aarch64 = nah-2.0.0-aarch64.tar.gz::https://github.com/manuelschipper/nah/releases/download/v2.0.0/nah-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 7a4e8f78814b7bd88e2c91712b5d422e032414910b3e26262ff97859fe2bd9b3
+	source_x86_64 = nah-2.0.1-x86_64.tar.gz::https://github.com/manuelschipper/nah/releases/download/v2.0.1/nah-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = a256815ac90cec7bda619f2f7747388b81e318692bbec8df8244be6d01a6c85e
+	source_aarch64 = nah-2.0.1-aarch64.tar.gz::https://github.com/manuelschipper/nah/releases/download/v2.0.1/nah-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = b0f65ad18691aa60caa69fe9bd087ae5c3e2189ba3cca04d77271abb74fa1a95
 
 pkgname = nah-bin
