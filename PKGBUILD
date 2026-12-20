@@ -34,6 +34,7 @@ depends=(
   'openexr'
   'openjpeg2'
   'wayland'
+  'zlib'
   )
 optdepends=('bash-completion: Bash completions')
 provides=("${_pkgname}")
