@@ -2,7 +2,7 @@
 pkgname=aurwarden
 pkgver=1.5.0
 pkgrel=1
-pkgdesc="paru frontend that lets Claude review AUR and chaotic-aur packages for malware before installation"
+pkgdesc="paru frontend: Claude reviews AUR and chaotic-aur packages for malware and checks the Arch news before upgrades"
 arch=('any')
 url="https://github.com/refsada/aurwarden"
 license=('MIT')
