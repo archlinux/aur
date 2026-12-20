@@ -1,6 +1,17 @@
+_note() {
+  echo "4L-cli now runs without gksu/root. Access to the drive is granted"
+  echo "to the active local user by systemd-logind (uaccess ACL on /dev/sr*)."
+  echo "If the drive is not detected, check: getfacl /dev/sr0"
+}
 
 post_install() {
   echo "Don't forget to edit /etc/lightscribe.rc"
+  _note
 }
 
-
+post_upgrade() {
+  if [ "$(vercmp "$2" 1.0r6-12)" -lt 0 ]; then
+    _note
+    echo "gksu is no longer needed by 4L-cli and can be removed if you don't have anything else depending on it."
+  fi
+}
