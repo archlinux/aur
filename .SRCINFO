@@ -1,6 +1,6 @@
 pkgbase = shotori-bin
 	pkgdesc = Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (prebuilt binary)
-	pkgver = 0.21.1
+	pkgver = 0.21.2
 	pkgrel = 1
 	url = https://shotori.mengh04.top
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = shotori-bin
 	depends = wayland
 	optdepends = vulkan-driver: GPU rendering backend
 	optdepends = xdg-desktop-portal: native Save As file dialog
-	provides = shotori=0.21.1
+	provides = shotori=0.21.2
 	conflicts = shotori
 	options = !strip
 	options = !debug
-	source_x86_64 = shotori-0.21.1-x86_64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.21.1/shotori-v0.21.1-x86_64.tar.gz
-	sha256sums_x86_64 = 7c96c904c6a689055634efba6f2a8cf61f46c5664745f77b5b6b65f6cad317d9
-	source_aarch64 = shotori-0.21.1-aarch64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.21.1/shotori-v0.21.1-aarch64.tar.gz
-	sha256sums_aarch64 = 9e2de554f2f1b6f9980f1ddb84fa2f3431d37826442f6ad23714df98375235e3
+	source_x86_64 = shotori-0.21.2-x86_64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.21.2/shotori-v0.21.2-x86_64.tar.gz
+	sha256sums_x86_64 = 1833d747c0d625ac463ff122c6c874c85f45a0f99180b4926cb1f2543ed10ad5
+	source_aarch64 = shotori-0.21.2-aarch64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.21.2/shotori-v0.21.2-aarch64.tar.gz
+	sha256sums_aarch64 = 0218905365467897912769d727b2a05f9785ebb9083a053a13880957961f8473
 
 pkgname = shotori-bin
