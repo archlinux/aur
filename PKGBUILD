@@ -1,49 +1,35 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=fw-fanctrl-gui
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Graphical fan curve editor and tray controller for fw-fanctrl on Framework laptops"
 arch=('x86_64')
 url="https://github.com/jslay88/fw-fanctrl-gui"
 license=('MIT')
-depends=('fw-fanctrl' 'hicolor-icon-theme' 'gtk3' 'dbus' 'glib2' 'gdk-pixbuf2' 'libsoup3' 'webkit2gtk-4.1'
-	 'cairo' 'libgcc' 'glibc')
-makedepends=('cargo' 'cargo-tauri' 'npm' 'typescript')
+depends=('libxcb' 'libgcc' 'hicolor-icon-theme' 'libxkbcommon' 'libxkbcommon-x11' 'glibc' 'fw-fanctrl')
+makedepends=('cargo' 'fontconfig')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b68901eed8f76c5ca11a802807a4390891193330b6c486e801f1d08562f37ed3')
+sha256sums=('f276722b4a72709ebeb4f720f4f9c047932655c2747c6b714cbffef51e94e8d1')
 
 prepare() {
-	cd "$srcdir/$pkgname-$pkgver/src-tauri"
+	cd "$srcdir/$pkgname-$pkgver"
 	export RUSTUP_DEFAULT=stable
 	cargo fetch --locked --target host-tuple
-	cd "$srcdir/$pkgname-$pkgver"
-	export npm_config_cache="${srcdir}/npm-cache"
-	export npm_config_init_module="${srcdir}/.npm-init.js"
-	export npm_config_userconfig="${srcdir}/.npmrc"
-	npm ci
-
 }
 
 build() {
 	cd "$pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
-	export npm_config_cache="${srcdir}/npm-cache"
-	export npm_config_init_module="${srcdir}/.npm-init.js"
-	export npm_config_userconfig="${srcdir}/.npmrc"
-	export npm_config_prefer_offline=true
-	cargo-tauri build -b deb -t "$(rustc -vV | sed -n 's/host: //p')"
-	cargo-tauri bundle -b deb -t "$(rustc -vV | sed -n 's/host: //p')"
-}
-
-check() {
-	cd "$pkgname-$pkgver"
+	export CXXFLAGS+=" -ffat-lto-objcets"
+	export CFLAGS+=" -ffat-lto-objects"
+	cargo build --frozen --release --all-features
 }
 
 package() {
 	cd "$srcdir/$pkgname-$pkgver"
-	install -Dm755 src-tauri/target/"$(rustc -vV | sed -n 's/host: //p')"/release/fw-fanctrl-gui "$pkgdir/usr/bin/fw-fanctrl-gui"
-	install -Dm644 src-tauri/target/"$(rustc -vV | sed -n 's/host: //p')"/release/bundle/deb/${pkgname}_${pkgver}_amd64/data/usr/share/applications/fw-fanctrl-gui.desktop "${pkgdir}/usr/share/applications/fw-fanctrl-gui.desktop"
-	cd "$srcdir/$pkgname-$pkgver/src-tauri/icons"
+	install -Dm755 target/release/${pkgname} "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm644 packaging/${pkgname}.desktop "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+	cd "$srcdir/$pkgname-$pkgver/assets/icons"
 	for _size1 in {32,64,128,256}
 	do
 		_size2=${_size1}
@@ -52,5 +38,4 @@ package() {
 	done
 
 	install -Dm644 "$srcdir/$pkgname-$pkgver/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
-
 }
