@@ -1,13 +1,18 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-git
-pkgver=0.1.0.r0.gbe28ae8561bf
-pkgrel=1
+pkgver=0.1.4.r0.g6c597d094b96
+pkgrel=2
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/iput'
 license=('GPL-3.0-or-later')
-depends=('qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-dbusqml>=1.1.2' 'qt6-svg' 'libgpod' 'taglib>=2.0' 'sqlite' 'ffmpeg' 'glib2' 'udisks2')
+depends=('qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'libgpod' 'taglib>=2.0' 'sqlite' 'ffmpeg' 'glib2' 'udisks2')
+optdepends=(
+    'xdg-desktop-portal: choose folders and cover images in the app'
+    'xdg-desktop-portal-gtk: file chooser for GTK-based desktops'
+    'xdg-desktop-portal-kde: file chooser for KDE Plasma'
+)
 makedepends=('cmake>=3.28' 'ninja' 'qt6-tools' 'git')
 provides=('iput')
 conflicts=('iput' 'iput-bin')
