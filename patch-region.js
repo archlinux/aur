@@ -133,5 +133,16 @@ if (desktopHits.length === 1) {
   console.log('desktopName 运行时覆盖不存在，沿用 package.json 的 desktopName');
 }
 
+// 所有补丁点都改在 pkg.main 这个真正被 Electron 加载的文件里，最后再复核
+// 关键特征，避免锚点匹配后又被后续替换覆盖、或上游结构调整时静默失效。
+if (!source.includes(`return "${region}"`)) {
+  console.error(`主进程入口缺少区域常量: ${pkg.main}`);
+  process.exit(1);
+}
+if (!source.includes('KIMI_WORK_RESOURCES')) {
+  console.error(`主进程入口缺少资源路径重写: ${pkg.main}`);
+  process.exit(1);
+}
+
 fs.writeFileSync(mainPath, source);
 console.log(`patched ${pkg.main}: region=${region}, name=${appName}`);
