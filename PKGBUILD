@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=highcharter
-_pkgver=0.9.5
+_pkgver=12.6.0
 pkgname=r-${_pkgname,,}
-pkgver=0.9.5
+pkgver=12.6.0
 pkgrel=1
 pkgdesc="A Wrapper for the 'Highcharts' Library"
 arch=('any')
@@ -30,6 +30,7 @@ depends=(
   r-tidyr
   r-xts
   r-yaml
+  r-yyjsonr
   r-zoo
 )
 optdepends=(
@@ -49,7 +50,7 @@ optdepends=(
   r-viridislite
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c52d3146522aac45afa9ca89622516bf5eacbc6ef684301c049aa110b7dac452')
+sha256sums=('6f82669274a377141b84ead00995a47664a306d96b1a4514b3b4715ae1b7a378')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
