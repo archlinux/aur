@@ -1,7 +1,7 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 pkgname=qoder-agent
 _pkgname=Qoder
-pkgver=0.6.9
+pkgver=0.6.11
 _electronversion=43
 pkgrel=1
 pkgdesc="Qoder new form, with programming agents as the core engine, from idea to implementation, easy to handle."
@@ -32,7 +32,7 @@ source=(
     "qoder.js"
     "qoder.sh"
 )
-sha256sums=('1f18b244f3a5edf0b403a52836489fb6280dc097a216e3efbc8ebbb96e1838c1'
+sha256sums=('a3eb9a1db273ee02ca4a248b5c09e6d1fdb05a41b7c24de980a6a09a2e9e22df'
             'd93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61'
             '40b6fe2dac644f8052fedf84edc90f973942c4cf7d3ab7579d036e6d49c125fe'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21')
