@@ -1,6 +1,6 @@
 pkgbase = atk-control
 	pkgdesc = Native GTK4/libadwaita configuration tool for ATK/VXE gaming mice
-	pkgver = 0.9.22
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/NasirA1991/atk-control
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = atk-control
 	conflicts = compx-control-git
 	conflicts = atk-control-git
 	replaces = compx-control
-	source = atk-control-0.9.22.tar.gz::https://github.com/NasirA1991/atk-control/releases/download/v0.9.22/atk-control-0.9.22.tar.gz
-	sha256sums = b14dbbd7deddb003e9d4a6ff1b6c718616ef99141967b19a7ffa74b21272b921
+	source = atk-control-0.10.0.tar.gz::https://github.com/NasirA1991/atk-control/releases/download/v0.10.0/atk-control-0.10.0.tar.gz
+	sha256sums = 663a54a0f9d72f09840cb1a64a33d196cba1b23d3b5f36cc35cb4dee50eaf6a8
 
 pkgname = atk-control
