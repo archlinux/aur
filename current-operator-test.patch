@@ -1,0 +1,51 @@
+--- a/src/vai_runtime/xir/test/test_graph_impl.cpp
++++ b/src/vai_runtime/xir/test/test_graph_impl.cpp
+@@ -23,6 +23,19 @@
+ #include "xir/graph/graph.hpp"
+ #include "xir/util/data_type.hpp"
+ 
++// Current operator definitions require typed shapes and a payload for constants.
++std::unique_ptr<xir::Attrs> tensor_attrs(const std::vector<int>& shape, bool constant) {
++  auto attrs = xir::Attrs::create();
++  attrs->set_attr<std::vector<int>>("shape", shape);
++  attrs->set_attr<std::string>("data_type", "FLOAT32");
++  if (constant) {
++    size_t count = 1;
++    for (auto dimension : shape) count *= dimension;
++    attrs->set_attr<std::vector<char>>("data", std::vector<char>(count * sizeof(float), 0));
++  }
++  return attrs;
++}
++
+ int main(int, char* argv[]) {
+   UniLog::Initial(argv[0], UNI_LOG_STD, UNI_LOG_LEVEL_INFO,
+                   UNI_LOG_STD_LEVEL_INFO);
+@@ -33,16 +46,16 @@
+   UNI_LOG_INFO << g->get_attr<std::string>("test");
+ 
+   UNI_LOG_INFO << "Graph name: " << g->get_name();
+-  auto w1 = g->add_op("conv1_w", "const", xir::Attrs::create(), {},
++  auto w1 = g->add_op("conv1_w", "const", tensor_attrs({8, 3, 3, 3}, true), {},
+                       xir::DataType{"FLOAT32"});
+   UNI_LOG_INFO << "Add Op " << w1->get_name();
+-  auto i = g->add_op("input_data", "data", xir::Attrs::create(), {},
++  auto i = g->add_op("input_data", "data", tensor_attrs({1, 32, 32, 3}, false), {},
+                      xir::DataType{"FLOAT32"});
+   UNI_LOG_INFO << "Add Op " << i->get_name();
+   auto attrs = xir::Attrs::create();
+   attrs->set_attr<std::vector<int>>("kernel", {3, 3});
+   attrs->set_attr<std::vector<int>>("stride", {3, 3});
+-  attrs->set_attr<int>("pad_mode", 0);
++  attrs->set_attr<std::string>("pad_mode", "FLOOR");
+   attrs->set_attr<std::vector<int>>("pad", {1, 1, 1, 1});
+   std::cout << attrs->debug_info() << std::endl;
+   auto c1 =
+@@ -50,7 +63,7 @@
+                 {{"weights", {w1}}, {"input", {i}}}, xir::DataType{"FLOAT32"});
+   UNI_LOG_INFO << "Add Op " << c1->get_name();
+ 
+-  auto w2 = g->add_op("conv2_w", "const", xir::Attrs::create(), {},
++  auto w2 = g->add_op("conv2_w", "const", tensor_attrs({8, 3, 3, 8}, true), {},
+                       xir::DataType{"FLOAT32"});
+   UNI_LOG_INFO << "Add Op " << w2->get_name();
+   auto c2 =
