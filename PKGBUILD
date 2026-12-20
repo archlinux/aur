@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=quil-bin
-pkgver=1.104.0
+pkgver=1.105.1
 pkgrel=1
 pkgdesc="Terminal multiplexer that restores your workspace across reboots"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/quil_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/quil_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7cc7b8388798e43e919a71488be70122886f9a7e1ead13108096db3cdd1cb4a6')
-sha256sums_aarch64=('79c54da32175fccfab913bc99faede04b647498c962ecc3063f634a65ab6ab6e')
+sha256sums_x86_64=('39b98985d0d60032e4b67cae758798b2ce253a30933c439de2e11c63b5393088')
+sha256sums_aarch64=('1a2105c37ab546caa0dc1b7d2ec62a4f1d48ff19de8997a453017a076b2a1a04')
 
 package() {
   install -Dm755 "quil" "${pkgdir}/usr/bin/quil"
