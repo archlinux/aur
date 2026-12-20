@@ -1,7 +1,7 @@
 pkgbase = eglantine-pgo-bin
 	pkgdesc = Nintendo Switch 2 emulator binary (stable PGO build).
-	pkgver = 1.0.1
-	pkgrel = 2
+	pkgver = 1.1.0
+	pkgrel = 1
 	url = https://github.com/Eglantine-Community/Eglantine
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -30,10 +30,10 @@ pkgbase = eglantine-pgo-bin
 	conflicts = eglantine-git
 	options = !strip
 	options = !debug
-	source = eglantine_v1.0.1_linux-x86_64-pgo.tar.gz::https://github.com/Eglantine-Community/Eglantine/releases/download/v1.0.1/eglantine_v1.0.1_linux-x86_64-pgo.tar.gz
+	source = eglantine_v1.1.0_linux-x86_64-pgo.tar.gz::https://github.com/Eglantine-Community/Eglantine/releases/download/v1.1.0/eglantine_v1.1.0_linux-x86_64-pgo.tar.gz
 	source = dev.eglantine.eglantine.desktop::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eglantine.eglantine.desktop
 	source = dev.eden_emu.eden.svg::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eden_emu.eden.svg
-	sha256sums = 51cdbd6400d5ef81fca0dc9e815e5c11920b04e6f3e6b9d6f47e0fe99fec270e
+	sha256sums = 5d92be2a56976819954c10d96116d582f5853bbdb66c49a35ecbabc01da6197b
 	sha256sums = fc112e7ab1d405045c72ea8ea748c781ab570c82016a733fbd9ccaebf43214b7
 	sha256sums = cfb13fb470acc7b45bc8708ff2839c9ff85dbf711166b3009d1c3d716b3f8c5a
 
