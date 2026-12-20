@@ -1,0 +1,14 @@
+pkgbase = tkcon
+	pkgdesc = Enhanced Tk console for Tcl with history, completion and tabs
+	pkgver = 2.7.11
+	pkgrel = 1
+	url = https://github.com/wjoye/tkcon
+	arch = any
+	license = TCL
+	depends = hicolor-icon-theme
+	depends = tcl
+	depends = tk
+	source = tkcon-2.7.11.tar.gz::https://github.com/wjoye/tkcon/archive/refs/tags/v2.7.11.tar.gz
+	sha256sums = 957e2908b00accef13e6a18059cc898aa95c5b4ac4e561f1d55035e054925fdb
+
+pkgname = tkcon
