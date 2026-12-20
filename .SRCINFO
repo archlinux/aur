@@ -1,21 +1,21 @@
 pkgbase = linux-xanmod-linux-bin-x64v3
 	pkgdesc = The Linux kernel and modules with Xanmod patches - Current Stable (MAIN) - Prebuilt version - x64v3
-	pkgver = 7.3.9
+	pkgver = 7.3.10
 	pkgrel = 1
 	url = http://www.xanmod.org/
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = curl
 	makedepends = libxml2
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.9-xanmod1/7.3.9-x64v3-xanmod1/linux-image-7.3.9-x64v3-xanmod1_7.3.9-x64v3-xanmod1-0~20261214.gbc5b821_amd64.deb
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.9-xanmod1/7.3.9-x64v3-xanmod1/linux-headers-7.3.9-x64v3-xanmod1_7.3.9-x64v3-xanmod1-0~20261214.gbc5b821_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.10-xanmod2/7.3.10-x64v3-xanmod2/linux-image-7.3.10-x64v3-xanmod2_7.3.10-x64v3-xanmod2-0~20261219.g5e1366b_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.10-xanmod2/7.3.10-x64v3-xanmod2/linux-headers-7.3.10-x64v3-xanmod2_7.3.10-x64v3-xanmod2-0~20261219.g5e1366b_amd64.deb
 	options = !strip
-	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.9-xanmod1/7.3.9-x64v3-xanmod1/linux-image-7.3.9-x64v3-xanmod1_7.3.9-x64v3-xanmod1-0~20261214.gbc5b821_amd64.deb
-	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.9-xanmod1/7.3.9-x64v3-xanmod1/linux-headers-7.3.9-x64v3-xanmod1_7.3.9-x64v3-xanmod1-0~20261214.gbc5b821_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.10-xanmod2/7.3.10-x64v3-xanmod2/linux-image-7.3.10-x64v3-xanmod2_7.3.10-x64v3-xanmod2-0~20261219.g5e1366b_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.10-xanmod2/7.3.10-x64v3-xanmod2/linux-headers-7.3.10-x64v3-xanmod2_7.3.10-x64v3-xanmod2-0~20261219.g5e1366b_amd64.deb
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
-	sha256sums = 8f6240e652599a8189c480dc6486241a0e502a5a0bcbe8533c3ec5fbf19b88a3
-	sha256sums = a83cca32eb6d8f4a1c8c9f91bf146f49024a08f467f0868ea159119a5627d020
+	sha256sums = 0f73dccecb70ee7673d3d3d5562d8aaa092347b373f1f09fdf77818b567360ce
+	sha256sums = f3a5e530f1fb6b038e193e14b84bdbe397382de35013507b5589fb658bca691d
 
 pkgname = linux-xanmod-linux-bin-x64v3
 
