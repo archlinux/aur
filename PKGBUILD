@@ -1,6 +1,6 @@
 pkgname=mihomo-party-electron-bin
 _pkgname=mihomo-party
-pkgver=2.0.5
+pkgver=2.0.6
 pkgrel=1
 pkgdesc="Another Mihomo GUI."
 arch=('x86_64' 'aarch64')
@@ -18,18 +18,26 @@ sha256sums=(
     "96a6250f67517493f839f964c024434dbcf784b25a73f074bb505f1521f52844"
     "87fddbcd4a4cc7bda22ec4cadff0040e54395bb13184ee4688b58788c1fa7180"
 )
-sha256sums_x86_64=("277a9cd9d41c946dc1a1b52231a6b32d88fd874d041371518f7da02874b4cdc6")
-sha256sums_aarch64=("e82979aff40897c864f477e1c095017c19f411213ea63491a28310207c807268")
+sha256sums_x86_64=("fa193b553f90bc1d547db0c5cd4c8cd44f47f234e63c37b20ad769788b18901d")
+sha256sums_aarch64=("6414c3cde0c422ac09be8671eb62b72ff078cd715a54f151b894940cda7cdaff")
 options=('!lto')
 
 package() {
     bsdtar -xf data.tar.xz -C $srcdir
-    asar extract $srcdir/opt/clash-party/resources/app.asar ${pkgdir}/opt/mihomo-party
-    cp -r $srcdir/opt/clash-party/resources/sidecar ${pkgdir}/opt/mihomo-party/resources/
-    cp -r $srcdir/opt/clash-party/resources/files ${pkgdir}/opt/mihomo-party/resources/
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo-alpha
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo-smart
+    asar extract $srcdir/opt/clash-party/resources/app.asar ${pkgdir}/opt/clash-party
+    mkdir -p "${pkgdir}/opt/clash-party/resources"
+    cp -r $srcdir/opt/clash-party/resources/sidecar ${pkgdir}/opt/clash-party/resources/
+    cp -r $srcdir/opt/clash-party/resources/helper ${pkgdir}/opt/clash-party/resources/
+    cp -r $srcdir/opt/clash-party/resources/files ${pkgdir}/opt/clash-party/resources/
+    chmod -R go-w "${pkgdir}/opt/clash-party"
+    for bin in \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo" \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo-alpha" \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo-smart" \
+        "${pkgdir}/opt/clash-party/resources/helper/clash-party-helper"; do
+        chmod a-s "$bin"
+        chmod 0755 "$bin"
+    done
     install -Dm755 "${srcdir}/${_pkgname}.sh" "${pkgdir}/usr/bin/${_pkgname}"
     install -Dm644 "${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
     install -Dm644 "${pkgdir}/opt/clash-party/resources/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_pkgname}.png"
