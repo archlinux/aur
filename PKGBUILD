@@ -1,21 +1,21 @@
 # Maintainer: Omkar Chandorkar <gotenksIN@aospa.co>
 
 pkgname=realfilter
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="PipeWire AEC and noise suppression plugins with LV2, offline CLI and settings window"
 arch=('x86_64')
 url="https://github.com/gotenksIN/realfilter"
 license=('MIT')
-depends=('fftw' 'glibc' 'libgcc' 'libsndfile' 'libpipewire' 'libstdc++' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'pipewire-audio' 'wayland')
+depends=('fftw' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libsndfile' 'libpipewire' 'libstdc++' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'pipewire-audio' 'wayland')
 optdepends=('vulkan-icd-loader: GPU drawing for realfilter-gui')
 makedepends=('clang' 'lld' 'llvm' 'cmake' 'pkgconf' 'lv2')
 # realfilter-gui is a Rust binary that the release workflow builds and attaches to each release.
 # The workflow fills in its checksum when it publishes this recipe to the AUR.
 source=("realfilter-$pkgver.tar.gz::https://github.com/gotenksIN/realfilter/archive/v$pkgver.tar.gz"
         "realfilter-gui-$pkgver::https://github.com/gotenksIN/realfilter/releases/download/v$pkgver/realfilter-gui-$pkgver-x86_64-linux-gnu")
-sha256sums=('c4151f0d82ad2cca7b5040b8f750954d4c74cfb27099ab90de0b4b5b17e23530'
-            '2fe51ca853e607fc71f7f529530bfcb37065eb24b27d46b0d27562c36e1f5475')
+sha256sums=('c0b977fc48664d4499810e37792e1b4d11b054c246192c779940b66d38806f6d'
+            '2f9086bd4e19f774209c38379127e55829409f7057ebf3080d540286dfe2673f')
 
 build() {
 	cd "$srcdir/realfilter-$pkgver"
