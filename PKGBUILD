@@ -1,7 +1,7 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=heidisql-gtk2-git
 pkgver=r474.71bb25b2
-pkgrel=3
+pkgrel=4
 pkgdesc="A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases (GTK2)"
 arch=(x86_64)
 url="https://www.heidisql.com/"
@@ -22,7 +22,7 @@ pkgver() {
 build() {
   cd "${srcdir}/${pkgname}"
 
-  lazbuild --lazarusdir=/usr/lib/lazarus -B --bm=Release --ws=gtk2 heidisql.lpi
+  lazbuild --lazarusdir=/usr/lib/lazarus --pcp="${srcdir}/lazarus-config" -B -r --bm=Release --ws=gtk2 heidisql.lpi
 }
 
 package() {
