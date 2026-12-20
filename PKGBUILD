@@ -2,7 +2,7 @@
 
 _pkgname=FreeHand
 pkgname=freehand
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="AI agent harness with model-managed context and terminal and web interfaces"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
   'xdg-utils: open files and URLs'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('893285f05eb9d0c93f60f4eeca63bf426a163f485e89c16e10831a52da43107c')
+sha256sums=('8947e691c473d083efb724887ca46531482dbcf1aeb19a3911c5a9d5d13ecb68')
 
 build() {
   cd "${_pkgname}-${pkgver}"
