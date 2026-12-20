@@ -2,7 +2,7 @@
 
 pkgname=synkopa-bin
 _pkgname=synkopa
-pkgver=0.9.63
+pkgver=0.9.64
 pkgrel=1
 pkgdesc="Pattern-based digital audio workstation with channel rack, piano roll and vocal tuning"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/miskib
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/Synkopa_${pkgver}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('55a9b44bf996469dfef70bbd762f18e780f69f6380fc70d740f941bb6b330f76')
+sha256sums_x86_64=('210404ba2be2423843455e952fc07c8a7a49c20a2dd06b7166f73da0d5726bb8')
 
 package() {
   bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xpf - -C "${pkgdir}"
