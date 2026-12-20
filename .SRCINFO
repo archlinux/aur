@@ -1,6 +1,6 @@
 pkgbase = hyprmon-bin
 	pkgdesc = A multi-monitor profile manager for Hyprland
-	pkgver = 0.0.17
+	pkgver = 0.0.18
 	pkgrel = 1
 	url = https://github.com/erans/hyprmon
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = hyprmon-bin
 	source = hyprmon.png
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_x86_64 = hyprmon-0.0.17-linux-amd64::https://github.com/erans/hyprmon/releases/download/v0.0.17/hyprmon-linux-amd64.tar.gz
-	sha256sums_x86_64 = 0d21d9845183e12be640b622ed5adcaa04f77e835cc3671a26a291caf7f2e9c9
-	source_aarch64 = hyprmon-0.0.17-linux-arm64::https://github.com/erans/hyprmon/releases/download/v0.0.17/hyprmon-linux-arm64.tar.gz
-	sha256sums_aarch64 = f675a01a1ce43b2d219bb5dba23fbc3d4016fbc1fd9b217c6851068fe1264354
+	source_x86_64 = hyprmon-0.0.18-linux-amd64::https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-amd64.tar.gz
+	sha256sums_x86_64 = 627b6861512e7b47049b4d97c2a21ae545ff3267d70d3388cfe15c71eb38af16
+	source_aarch64 = hyprmon-0.0.18-linux-arm64::https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-arm64.tar.gz
+	sha256sums_aarch64 = b51e81cfb0e96bbd8285f7c17fd629498f6393eb8c172ec98155bbdbdb826323
 
 pkgname = hyprmon-bin

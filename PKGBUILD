@@ -1,6 +1,6 @@
 # Maintainer: Eran Sandler <eran@sandler.co.il>
 pkgname=hyprmon-bin
-pkgver=0.0.17
+pkgver=0.0.18
 pkgrel=1
 pkgdesc="A multi-monitor profile manager for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ source=('hyprmon.desktop' 'hyprmon.png')
 source_x86_64=("hyprmon-${pkgver}-linux-amd64::${url}/releases/download/v${pkgver}/hyprmon-linux-amd64.tar.gz")
 source_aarch64=("hyprmon-${pkgver}-linux-arm64::${url}/releases/download/v${pkgver}/hyprmon-linux-arm64.tar.gz")
 sha256sums=('SKIP' 'SKIP')
-sha256sums_x86_64=('0d21d9845183e12be640b622ed5adcaa04f77e835cc3671a26a291caf7f2e9c9')
-sha256sums_aarch64=('f675a01a1ce43b2d219bb5dba23fbc3d4016fbc1fd9b217c6851068fe1264354')
+sha256sums_x86_64=('627b6861512e7b47049b4d97c2a21ae545ff3267d70d3388cfe15c71eb38af16')
+sha256sums_aarch64=('b51e81cfb0e96bbd8285f7c17fd629498f6393eb8c172ec98155bbdbdb826323')
 
 package() {
     cd "$srcdir"
