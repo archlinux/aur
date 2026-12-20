@@ -1,7 +1,7 @@
 # Maintainer: reakjra <reakjra@proton.me>
 pkgname=omikuji-bin
 _pkgname=omikuji
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 pkgdesc='Qt/QML based wine apps launcher for Linux'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=("$_pkgname")
 options=('!strip')
 _tarball="omikuji-${pkgver}-x86_64.tar.zst"
 source=("${url}/releases/download/v${pkgver}/${_tarball}")
-sha256sums=('aebb1ae297fee9302293b572bbac376ddd5a0c4f03bf5016dc0b227a6d9c8724')
+sha256sums=('3a0fd864fc1281b85a6ff985b871cb72739928f49505f588fd0f1a7c0c698da3')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
