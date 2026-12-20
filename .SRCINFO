@@ -1,8 +1,8 @@
 pkgbase = ds4u
 	pkgdesc = DualSense 4 You — DualSense controller manager for Linux
 	pkgver = 0.1.4
-	pkgrel = 1
-	url = https://git.yokai.digital/deadYokai/ds4u
+	pkgrel = 2
+	url = https://github.com/deadYokai/ds4u
 	arch = x86_64
 	license = MIT
 	makedepends = rust
@@ -15,7 +15,7 @@ pkgbase = ds4u
 	depends = alsa-lib
 	provides = ds4u
 	conflicts = ds4u-git
-	source = ds4u-0.1.4.tar.gz::https://git.yokai.digital/deadYokai/ds4u/archive/v0.1.4.tar.gz
+	source = ds4u-0.1.4.tar.gz::https://github.com/deadYokai/ds4u/archive/v0.1.4.tar.gz
 	sha256sums = 3aa44671d31064f6036d75ef5343a61c051744140609372e7e99b78099357599
 
 pkgname = ds4u

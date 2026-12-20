@@ -2,10 +2,10 @@
 
 pkgname=ds4u
 pkgver=0.1.4
-pkgrel=1
+pkgrel=2
 pkgdesc="DualSense 4 You — DualSense controller manager for Linux"
 arch=('x86_64')
-url="https://git.yokai.digital/deadYokai/ds4u"
+url="https://github.com/deadYokai/ds4u"
 license=('MIT')
 provides=('ds4u')
 conflicts=('ds4u-git')
