@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 # Contributor: CrocoDuck <crocoduck dot oducks at gmail dot com>
 pkgname=gmsh-bin
-pkgver=4.15.2
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="An three-dimensional finite element mesh generator with built-in pre- and post-processing facilities (includes SDK)"
 arch=(x86_64)
@@ -16,7 +16,7 @@ optdepends=('python: for gmsh.py'
 provides=("${pkgname%-*}")
 conflicts=("${pkgname%-*}")
 source=(${url}/bin/Linux/${pkgname%-*}-${pkgver}-Linux64-sdk.tgz)
-sha512sums=('117fb576c5a72734328e83c1689c0b6df89c548b493f2fdbf4f0c6d7f25a600daed10cac5f3af559966b60addfdebc395bb1e312742cffc4b895c9a74e1657f9')
+sha512sums=('3fa82102da0b1edb4049e4367c3e689bafc6ab06bf3a7c17cac0d5ba82b50c77230cc7201a5989d395c61ffed5cb7f66b53be2430ee5b5a66bc1e8f7e947504c')
 
 prepare() {
   # Set Icon and Launcher:
