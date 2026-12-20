@@ -1,6 +1,6 @@
 pkgbase = helix-db-bin
 	pkgdesc = CLI for an OLTP graph database with vector and full-text search (prebuilt)
-	pkgver = 3.10.0
+	pkgver = 3.10.1
 	pkgrel = 1
 	url = https://github.com/HelixDB/helix-db
 	install = helix-db.install
@@ -12,11 +12,11 @@ pkgbase = helix-db-bin
 	optdepends = docker: run local instances
 	optdepends = npm: TypeScript queries and agent skill installs
 	optdepends = podman: run local instances
-	provides = helix-db=3.10.0
+	provides = helix-db=3.10.1
 	conflicts = helix-db
-	source_x86_64 = helix-3.10.0-x86_64-unknown-linux-gnu::https://github.com/HelixDB/helix-db/releases/download/v3.10.0/helix-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = 342656f0fc4bdbe0b6a3a535668b80c6462e299e8a37bbef4e151ca5ebf34756
-	source_aarch64 = helix-3.10.0-aarch64-unknown-linux-gnu::https://github.com/HelixDB/helix-db/releases/download/v3.10.0/helix-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 9ff25a49d4a7db08e31e2e4b5dd0799249d6b7c0b345c491c842d9734589c6a4
+	source_x86_64 = helix-3.10.1-x86_64-unknown-linux-gnu::https://github.com/HelixDB/helix-db/releases/download/v3.10.1/helix-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = 65a38e3b132dd400b2520cf64b1cbcf01bb2e9583502bf7785de3b49f151f096
+	source_aarch64 = helix-3.10.1-aarch64-unknown-linux-gnu::https://github.com/HelixDB/helix-db/releases/download/v3.10.1/helix-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = a5ecffc9984d92c7db70ddc0f535f1231d3edfa9608d0afff6f7ab465c102afa
 
 pkgname = helix-db-bin
