@@ -1,6 +1,6 @@
 pkgname=mihomo-party-electron
 _pkgname=mihomo-party
-pkgver=2.0.5
+pkgver=2.0.6
 pkgrel=1
 pkgdesc="Another Mihomo GUI."
 arch=('x86_64' 'aarch64')
@@ -9,14 +9,14 @@ license=('GPL3')
 conflicts=("$_pkgname" "$_pkgname-git" "$_pkgname-bin" "$_pkgname-electron-bin")
 depends=('electron' 'gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
 optdepends=('libappindicator-gtk3: Allow mihomo-party to extend a menu via Ayatana indicators in Unity, KDE or Systray (GTK+ 3 library).')
-makedepends=('nodejs' 'pnpm' 'libxcrypt-compat' 'asar')
+makedepends=('nodejs' 'pnpm' 'cargo' 'libxcrypt-compat' 'asar')
 install=$_pkgname.install
 source=(
     "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "${_pkgname}.desktop"
     "${_pkgname}.sh"
 )
-sha256sums=("c07ef65d6cd048dd25ec2c1293d69ef52e67760c1c9303b97682c3e84511147c"
+sha256sums=("f013cbd6fd6dbd00b03fbcc50ba07fa768a39303e9b7cc9f1956eaf463e409ec"
 "96a6250f67517493f839f964c024434dbcf784b25a73f074bb505f1521f52844"
 "87fddbcd4a4cc7bda22ec4cadff0040e54395bb13184ee4688b58788c1fa7180"
 )
@@ -29,17 +29,25 @@ prepare(){
 }
 
 build(){
-    cd $srcdir/${_pkgname}-${pkgver}
+    cd $srcdir/clash-party-${pkgver}
     pnpm build:linux deb
 }
 
 package() {
-    asar extract $srcdir/${_pkgname}-${pkgver}/dist/linux-unpacked/resources/app.asar ${pkgdir}/opt/mihomo-party
-    cp -r $srcdir/${_pkgname}-${pkgver}/extra/sidecar ${pkgdir}/opt/mihomo-party/resources/
-    cp -r $srcdir/${_pkgname}-${pkgver}/extra/files ${pkgdir}/opt/mihomo-party/resources/
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo-alpha
-    chmod +sx ${pkgdir}/opt/clash-party/resources/sidecar/mihomo-smart
+    asar extract $srcdir/clash-party-${pkgver}/dist/linux-unpacked/resources/app.asar ${pkgdir}/opt/clash-party
+    mkdir -p "${pkgdir}/opt/clash-party/resources"
+    cp -r $srcdir/clash-party-${pkgver}/extra/sidecar ${pkgdir}/opt/clash-party/resources/
+    cp -r $srcdir/clash-party-${pkgver}/extra/helper ${pkgdir}/opt/clash-party/resources/
+    cp -r $srcdir/clash-party-${pkgver}/extra/files ${pkgdir}/opt/clash-party/resources/
+    chmod -R go-w "${pkgdir}/opt/clash-party"
+    for bin in \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo" \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo-alpha" \
+        "${pkgdir}/opt/clash-party/resources/sidecar/mihomo-smart" \
+        "${pkgdir}/opt/clash-party/resources/helper/clash-party-helper"; do
+        chmod a-s "$bin"
+        chmod 0755 "$bin"
+    done
     install -Dm755 "${_pkgname}.sh" "${pkgdir}/usr/bin/${_pkgname}"
     install -Dm644 "${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
     install -Dm644 "${pkgdir}/opt/clash-party/resources/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_pkgname}.png"
