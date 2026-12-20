@@ -1,16 +1,19 @@
 pkgbase = bip39-git
-	pkgdesc = Generate mnemonic codes according to BIP-0039
-	pkgver = 0.2.0.r1.6463895
+	pkgdesc = Command-line tool to generate BIP-0039 mnemonic phrases
+	pkgver = 0.3.1.r0.g2890e81
 	pkgrel = 1
 	url = https://github.com/kugland/bip39
 	arch = x86_64
+	arch = aarch64
 	license = MIT
-	checkdepends = cunit
+	makedepends = cunit
 	makedepends = git
 	makedepends = meson
+	depends = glibc
 	depends = libsodium
+	provides = bip39
 	conflicts = bip39
-	source = bip39::git+https://github.com/kugland/bip39.git
+	source = bip39::git+https://github.com/kugland/bip39#branch=master
 	sha256sums = SKIP
 
 pkgname = bip39-git
