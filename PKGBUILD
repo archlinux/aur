@@ -1,6 +1,6 @@
 pkgname=cockatrice-client-beta
 pkgver=3.2.0beta7
-pkgrel=2
+pkgrel=3
 pkgdesc='Open-source multiplatform program for playing tabletop card games over a network (development beta release)'
 arch=('x86_64')
 url='https://cockatrice.github.io/'
@@ -40,7 +40,7 @@ build() {
         -DCMAKE_BUILD_TYPE=None \
         -DCMAKE_INSTALL_PREFIX=/usr
 
-    cmake --build build
+   cmake --build build --parallel "$(nproc)"
 }
 
 package() {
