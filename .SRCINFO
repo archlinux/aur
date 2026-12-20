@@ -1,6 +1,6 @@
 pkgbase = rs-pug-bin
 	pkgdesc = Blazing fast tui music player
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/JustRoccat/rs-pug
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = rs-pug-bin
 	optdepends = pipewire: visualizer capture through pw-cat
 	provides = rs-pug
 	conflicts = rs-pug
-	source_x86_64 = https://github.com/JustRoccat/rs-pug/releases/download/v2.2.0/rs-pug-v2.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = c963dc3a1db2632ec1591a4220f377ca64f234759ccc05c6efa24361de859565
+	source_x86_64 = https://github.com/JustRoccat/rs-pug/releases/download/v2.2.1/rs-pug-v2.2.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 44dba18d80f43d9dc56f2ebb50dafea7da20ed2bce5f9c22ca3d82058441ee72
 
 pkgname = rs-pug-bin
