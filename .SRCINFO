@@ -1,6 +1,6 @@
 pkgbase = ahk
 	pkgdesc = An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine
-	pkgver = 0.9.14
+	pkgver = 0.9.15
 	pkgrel = 1
 	url = https://github.com/danalec/ahk
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ahk
 	provides = ahk
 	conflicts = ahk-git
 	options = !strip
-	source = ahk-v0.9.14-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v0.9.14/ahk-v0.9.14-x86_64-linux-gnu.tar.gz
-	sha256sums = 7a8a5d098a018f0af88845f0b1ed31a8755ecbbd21a69074314e696b21d33534
+	source = ahk-v0.9.15-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v0.9.15/ahk-v0.9.15-x86_64-linux-gnu.tar.gz
+	sha256sums = 7fbd89a41d5160147a1bd70c9fd3edc82911828091c678c9dba1168d69cb69b2
 
 pkgname = ahk
