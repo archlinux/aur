@@ -1,0 +1,23 @@
+pkgbase = forkfs-bin
+	pkgdesc = ForkFS allows you to sandbox a process's changes to your file system
+	pkgver = 0.2.8
+	pkgrel = 1
+	url = https://github.com/SUPERCILEX/forkfs
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = forkfs
+	conflicts = forkfs
+	options = !strip
+	source = README-0.2.8.md::https://raw.githubusercontent.com/SUPERCILEX/forkfs/0.2.8/README.md
+	source = LICENSE-0.2.8::https://raw.githubusercontent.com/SUPERCILEX/forkfs/0.2.8/LICENSE
+	sha256sums = 7e8e7c711e475476d2c115ce913c562a3ab9956fa7281a630fbd078600ea7857
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	source_x86_64 = forkfs-x86_64-0.2.8::https://github.com/SUPERCILEX/forkfs/releases/download/0.2.8/forkfs-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = 04568352e698c85d67cad0f43733a874a4e7e164a4554b1e3731afc4de1e90f4
+	source_aarch64 = forkfs-aarch64-0.2.8::https://github.com/SUPERCILEX/forkfs/releases/download/0.2.8/forkfs-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 5c32062d4e9dea7f35698e87366f0eb72f2b4069aca2a0d56abcd91119d677b2
+
+pkgname = forkfs-bin

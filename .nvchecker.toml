@@ -1,0 +1,5 @@
+[forkfs-bin]
+source = "github"
+github = "SUPERCILEX/forkfs"
+use_latest_release = true
+prefix = ""
