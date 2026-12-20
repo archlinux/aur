@@ -1,7 +1,7 @@
 pkgbase = cachysaver
 	pkgdesc = Omarchy-inspired terminal screensaver for CachyOS and niri
 	pkgver = 0.12.11
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/KADHIRAVANEG/cachysaver
 	arch = any
 	license = MIT
@@ -21,7 +21,9 @@ pkgbase = cachysaver
 	optdepends = swaylock: optional lock after exit
 	source = cachysaver-0.12.11.tar.gz::https://github.com/KADHIRAVANEG/cachysaver/archive/refs/tags/v0.12.11.tar.gz
 	source = cachysaver-setup
+	source = setup-command.patch
 	sha256sums = 2dd3f0a1ddf4dfa625f95a1daa5e3b1d018b9403856d0da7646f0d0bc32d21cb
 	sha256sums = 4f8d7bd95460b23e388b11e9b58b4bc14a32add85c59d5b6651101a144ca394e
+	sha256sums = 10899f79cd7afe640f80deba2230b6e702e6776e107af453d9b8906f91ea7f0a
 
 pkgname = cachysaver

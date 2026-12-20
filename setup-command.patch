@@ -1,0 +1,16 @@
+--- a/bin/cachysaver
++++ b/bin/cachysaver
+@@ -31,8 +31,12 @@
+ preview_effect=''
+ idle_mode=false
+ case ${1:-} in
++  --setup)
++    shift
++    [[ -x /usr/lib/cachysaver/setup ]] || { echo "For a source installation, rerun install.sh --widget." >&2; exit 2; }
++    exec /usr/lib/cachysaver/setup "$@" ;;
+   --help|-h)
+-    echo "usage: cachysaver [--preview|--preview-effect EFFECT|--idle|--enable|--disable|--enabled|--stop|--status|--list-effects|--timeout [SECONDS]|--update]"
++    echo "usage: cachysaver [--setup [--widget]|--preview|--preview-effect EFFECT|--idle|--enable|--disable|--enabled|--stop|--status|--list-effects|--timeout [SECONDS]|--update]"
+     echo "See man cachysaver for details."
+     exit 0 ;;
+   --update)
