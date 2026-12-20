@@ -1,7 +1,7 @@
 # Maintainer: Slashbunny <demodevil5[at]yahoo>
 
 pkgname=prometheus-bin
-pkgver=3.15.1
+pkgver=3.16.0
 pkgrel=1
 pkgdesc="An open-source service monitoring system and time series database (binary, not built from source)"
 arch=('x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -15,11 +15,11 @@ install='prometheus.install'
 backup=('etc/prometheus/prometheus.yml')
 source=('prometheus.service')
 sha256sums=('0c99b68b282d72feb9fd2bc0b190554659a59dada74ec92ca2b2f48016a9b805')
-sha256sums_x86_64=('6a726885328ad9efebbf36e876ce2fb6225468a71fd1e7ce3ba666d5f4d97a84')
-sha256sums_arm=('9e660ed6ae67ca3ebabc70a840bcf8afaedc08681d5e4c91a6b11098ccd20254')
-sha256sums_armv6h=('278c2c0baa6f47de39654dfcb5235336788e2e12fe1754d0f485d75c48a817af')
-sha256sums_armv7h=('237e87ca03537496675396e702fe2ac304103fc7d671a2c9ead30d1e639f242f')
-sha256sums_aarch64=('ceb6d21493c37ca0b4513b147642797c68cf39a0f50a444d50e1e80c74f21b26')
+sha256sums_x86_64=('68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34')
+sha256sums_arm=('4af55e30e0761dfac0eb765ee1cf8ee010f3d502fe457ae99417778c9372119c')
+sha256sums_armv6h=('53611b47d0a21ab16d160245ce339fe34f518926aec190ed2c6e5f89ed16a22f')
+sha256sums_armv7h=('428cc25a679c2ba9d40197d11cfee78a88bfdb0eed71b2cd02307a8518bb4199')
+sha256sums_aarch64=('fd8571b8162f4020232d886f17340bcf92e1722985ae3b4c1d096157826c0fbe')
 source_x86_64=("https://github.com/prometheus/prometheus/releases/download/v$pkgver/prometheus-$pkgver.linux-amd64.tar.gz")
 source_arm=("https://github.com/prometheus/prometheus/releases/download/v$pkgver/prometheus-$pkgver.linux-armv5.tar.gz")
 source_armv6h=("https://github.com/prometheus/prometheus/releases/download/v$pkgver/prometheus-$pkgver.linux-armv6.tar.gz")
