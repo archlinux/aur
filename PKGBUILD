@@ -1,7 +1,7 @@
 # Maintainer: Adrian Perez de Castro <aperez@igalia.com>
 
 pkgname=gameoftrees
-pkgver=0.132
+pkgver=0.133
 pkgrel=1
 pkgdesc='A version control system which prioritizes ease of use and simplicity over flexibility'
 arch=(x86_64)
@@ -11,7 +11,7 @@ conflicts=(gameoftrees-git got got-git got-bin)
 depends=(ncurses util-linux-libs libbsd libevent zlib libretls)
 makedepends=(pkgconf git)
 source=("$url/releases/portable/got-portable-$pkgver.tar.gz")
-b2sums=('1a03360b7a3cb67166728d43e45a36494e117b6abcbf7e1d66de1eedd97f4a17fc72d85236827614286ded8d0e038341d357e5723d0b1785870daee51569a542')
+b2sums=('4db36c66a436ee739f432b28164c1c3d1e09a20de9b9528230dde4136cf4d7e34233b14c549414acb1a9d46204262f0a904bc98f933ddcc0beb5ba26ff5b3dbf')
 
 build () {
 	cd "got-portable-$pkgver"
