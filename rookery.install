@@ -1,6 +1,6 @@
 post_install() {
     echo "Setting CAP_SYS_RESOURCE capabilities on /usr/bin/rookery..."
-    setcap 'cap_sys_resource+eip' usr/bin/rookery
+    setcap 'cap_sys_resource+eip' /sr/bin/rookery
 }
 
 post_upgrade() {
