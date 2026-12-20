@@ -1,6 +1,6 @@
 # Maintainer: crazy <0crazy.dev@gmail.com>
 pkgname=gdiff
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="CLI tool to copy git staged diffs along with a set of rules to the clipboard"
 arch=('any')
