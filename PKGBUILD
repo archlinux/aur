@@ -1,6 +1,6 @@
 # Maintainer: Faris Aghna <frsaghna@gmail.com>
 pkgname=zeiger-bin
-pkgver=0.9.0_beta
+pkgver=0.9.1_beta
 pkgrel=1
 pkgdesc='Phone as trackpad, keyboard and clipboard - one command, QR scan, no tray GUI (beta binary)'
 arch=('x86_64')
@@ -14,10 +14,10 @@ optdepends=(
   'xclip: clipboard support on X11'
 )
 source=(
-  "zeiger-linux-x86_64-$pkgver::https://github.com/frsaghna/zeiger/releases/download/v0.9.0-beta/zeiger-linux-x86_64"
-  "LICENSE-$pkgver::https://raw.githubusercontent.com/frsaghna/zeiger/v0.9.0-beta/LICENSE"
+  "zeiger-linux-x86_64-$pkgver::https://github.com/frsaghna/zeiger/releases/download/v0.9.1-beta/zeiger-linux-x86_64"
+  "LICENSE-$pkgver::https://raw.githubusercontent.com/frsaghna/zeiger/v0.9.1-beta/LICENSE"
 )
-sha256sums=('8ba45a7d0ac8ed654aebc4fced611d132a03e939bb62166d992a30f818634774'
+sha256sums=('8e00bcc43a95a9a93ef335eddf7fa1472a60a30b7385b8b96008d9a228beba1f'
             '0c813d96598275718e584db45e901d7ecd36cca49079389aa8b6ded1d546e5da')
 
 package() {
