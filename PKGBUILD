@@ -5,7 +5,7 @@
 
 pkgname=artcraft-designcraft-bin
 _pkgname=designcraft
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='Page layout and desktop publishing (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -32,15 +32,15 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
 _x86_64_arch=x86_64
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('62f0b42a6c7b745a10e729e9b7d80b010fac04a6c5a43199c787c1d04da768c6'
+sha256sums=('14c52cc542aaa05e644725502cb5575e1e43653813ea13d8d5b879fcb9c177fb'
             '68fb0e786130f8ead0350a352f66d7027d0f8a8ebebcf30d51de9146405f670e'
             'eb3f3cfc6437fd370e31ca8449c7312314c191d15347bd70934d9ce2df5331bd'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             '56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328'
             'c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464')
-sha256sums_x86_64=('cef3956cbbd4df1087bc845200e59e5c478666a40b1829d4b96592e007fd9ba6')
-sha256sums_aarch64=('a560d4197e153dbcccc2ed69ac448db7f54a2f615aa31ef0ae4a5b2ce9b03a04')
+sha256sums_x86_64=('571fbaac477cabaf8f4d65a9a03e00d14fd355dbaccbd54107c9c56ded4f5c14')
+sha256sums_aarch64=('39d7a6bdb8f9835b8eda9e8c1fa27167c4622efc8104265ad9f3bf9d41fdc6d5')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
