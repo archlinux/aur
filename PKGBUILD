@@ -1,8 +1,8 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-cli-git
-pkgver=0.1.8.r0.g1d88678dcfa3
-pkgrel=2
+pkgver=0.1.9.r0.g33dfda4130bf
+pkgrel=1
 pkgdesc='iPod sync tool for music and music videos (CLI and daemon only)'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/iput'
