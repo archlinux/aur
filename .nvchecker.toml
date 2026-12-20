@@ -1,0 +1,8 @@
+# Upstream tags stable releases as vX.Y.Z (older v0.x tags belong to the retired
+# Python version) and attaches the Linux archives to the release, so the latest
+# release is always installable.
+["openhack-bin"]
+source = "github"
+github = "openhackai/OpenHack"
+use_latest_release = true
+prefix = "v"

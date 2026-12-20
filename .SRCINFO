@@ -1,0 +1,20 @@
+pkgbase = openhack-bin
+	pkgdesc = Local AI security scanner: reviews source code and pentests web apps you are authorized to test
+	pkgver = 2.1.1
+	pkgrel = 1
+	url = https://openhack.com
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	optdepends = docker: sandbox that pentests run in (source scans do not need it)
+	provides = openhack=2.1.1
+	conflicts = openhack
+	options = !strip
+	options = !debug
+	source_x86_64 = openhack-bin-2.1.1-x86_64.tar.gz::https://github.com/openhackai/OpenHack/releases/download/v2.1.1/openhack-2.1.1-linux-x64.tar.gz
+	sha256sums_x86_64 = 60e9cf0d17320bd4399d76cda72892f8280a3a2a9a79a8c5fb0e4154c54302c9
+	source_aarch64 = openhack-bin-2.1.1-aarch64.tar.gz::https://github.com/openhackai/OpenHack/releases/download/v2.1.1/openhack-2.1.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = fddd13c6f4db16409281884ecca8b8dbf8ab74af60e32764e8b62f6b6c2057e0
+
+pkgname = openhack-bin
