@@ -1,6 +1,6 @@
 pkgbase = panasonic-posture-manager-bin
 	pkgdesc = Prebuilt posture management and screen orientation for convertible Linux 2-in-1 laptops
-	pkgver = 3.2.1
+	pkgver = 3.2.2
 	pkgrel = 1
 	url = https://github.com/adogecheems/panasonic-posture-manager
 	install = panasonic-posture-manager-bin.install
@@ -24,7 +24,7 @@ pkgbase = panasonic-posture-manager-bin
 	conflicts = panasonic-posture-manager
 	options = !strip
 	options = !debug
-	source = panasonic-posture-manager-3.2.1-1-x86_64.pkg.tar.zst::https://github.com/adogecheems/panasonic-posture-manager/releases/download/v3.2.1/panasonic-posture-manager-3.2.1-1-x86_64.pkg.tar.zst
-	sha256sums = f9e7a79b6364d4e644330f8b69771fc36ffd9242603326cb1ac0972db7f605fe
+	source = panasonic-posture-manager-3.2.2-1-x86_64.pkg.tar.zst::https://github.com/adogecheems/panasonic-posture-manager/releases/download/v3.2.2/panasonic-posture-manager-3.2.2-1-x86_64.pkg.tar.zst
+	sha256sums = 0d60e35b3dfea5efdf85df3205bd97af30416e8fe186fa3df791743270508f7a
 
 pkgname = panasonic-posture-manager-bin
