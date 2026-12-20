@@ -64,6 +64,9 @@ build() {
   # asset tag, so the download falls through to that bucket's `latest`, whose
   # asset layout this tree's UI validator rejects, and a fetched asset set would
   # in any case be bytes no checksum in source=() covers.
+  # NCCL is autodetected from the build host and never declared: a nccl built
+  # for another CUDA major fails the link (undefined cuda*@libcudart.so.N), and
+  # the payload would silently differ per machine.
   cmake \
     -G Ninja \
     -B build \
@@ -82,6 +85,7 @@ build() {
     -DGGML_LTO=ON \
     -DGGML_OPENMP=ON \
     -DGGML_RPC=ON \
+    -DGGML_CUDA_NCCL=OFF \
     -DLLAMA_BUILD_TESTS=OFF \
     -DLLAMA_BUILD_SERVER=ON \
     -DLLAMA_OPENSSL=ON \
