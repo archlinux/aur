@@ -1,6 +1,6 @@
 # Maintainer: Henrik Bernhardt <57109108+Henriklmao@users.noreply.github.com>
 pkgname=headset-tui-git
-pkgver=0.2.0.r128.gd50efa5
+pkgver=1.0.0.r135.gfc85414
 pkgrel=1
 pkgdesc='Waybar integration for HeadsetControl with an interactive TUI (git version)'
 arch=('x86_64')
@@ -31,4 +31,7 @@ package() {
     cd "$srcdir/headset-tui"
     install -Dm755 "$srcdir/target/release/headset-tui" "$pkgdir/usr/bin/headset-tui"
     install -Dm755 "install-waybar-config.sh" "$pkgdir/usr/share/headset-tui/install-waybar-config.sh"
+    install -Dm644 "headset-tui.desktop" "$pkgdir/usr/share/applications/headset-tui.desktop"
+    install -Dm644 "assets/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/headset-tui.png"
+    install -Dm644 "assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/headset-tui.svg"
 }
