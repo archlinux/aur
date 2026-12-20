@@ -2,7 +2,7 @@
 
 _plugin=split-planes
 pkgname=vsview-${_plugin}
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A vsview plugin displaying video clips' constituent planes"
 arch=("x86_64")
