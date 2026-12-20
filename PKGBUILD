@@ -2,7 +2,7 @@
 # Maintainer: j4y <j4y_w4lk3r@pobox.com>
 
 pkgname='ttcli-bin'
-pkgver=0.7.5
+pkgver=0.7.6
 pkgrel=1
 pkgdesc='TickTick CLI: tasks, lists, pomodoro/focus over the private web API.'
 url='https://github.com/j4y-w4lk3r/ttcli'
@@ -13,13 +13,13 @@ conflicts=('ttcli' 'ttcli-git')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/j4y-w4lk3r/ttcli/releases/download/v${pkgver}/ttcli_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('73b26164265bdd21f8a44f398cdff91f19882c834ea0ea4b5b9682b8c20d895b')
+sha256sums_aarch64=('90302e59c61603d32573c1c14be52b3232ef1d39d3cdd3cc39cec7d15556f2e1')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/j4y-w4lk3r/ttcli/releases/download/v${pkgver}/ttcli_${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('2034cf31e15ebe0af097a2e93c13af3979fcc5c36d4e7b177d28dfee64e0ac1a')
+sha256sums_armv7h=('c45c07978aad64583871080ee1ed1666d67532df69bd01727396a2e8f30af3b7')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/j4y-w4lk3r/ttcli/releases/download/v${pkgver}/ttcli_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('db819e32929de9511b8e4471065c12c23e50f4fce504da1359e91af1a430f49e')
+sha256sums_x86_64=('921a2e08fd537f58ec5ea9c3930a450f5eca3ae5bc56170eb1097939126552f7')
 
 package() {
   install -Dm755 "./ttcli" "${pkgdir}/usr/bin/ttcli"
