@@ -1,6 +1,6 @@
 # Maintainer: Nischal Dahal (broisnees) <nischaldahal01395 at gmail dot com>
 pkgname=smooly
-pkgver=0.6.21
+pkgver=0.6.22
 pkgrel=1
 pkgdesc="Smooth scrolling, button remapping and gestures for any mouse"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'hicolor-icon-them
 makedepends=('cmake' 'ninja')
 install=smooly.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('67fb28e750ac181b5f63edac1b11201dabc1210ea74de761f88a6d8e65a5139b')
+sha256sums=('8ab0011ec849920ed06ad81e22277f9c4b99d4a20a3a6f3c253cede093719e9a')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
