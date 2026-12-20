@@ -15,19 +15,19 @@ optdepends=('meo-release: shared MeoArch application catalog and channel integra
             'flatpak: install applications from Flatpak remotes')
 provides=('omnistore' 'omnistore-bin=0.2.1beta4')
 conflicts=('omnistore' 'omnistore-git' 'omnistore-bin')
-source=('f468602b917de0de1d657548d115aead66dd36d8::https://codeload.github.com/QwQdoge/OmniStore/tar.gz/f468602b917de0de1d657548d115aead66dd36d8'
+source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.2.1-beta.4/omnistore-linux-x64.tar.gz'
         'org.meo.OmniStore.json'
         'omnistore.desktop'
-        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/64c861ccafa067e77efb67df11598cd0ec6862a0/verify_release_exporter_contract.py')
-sha256sums=('8706ba5c32d4d4c460de9972e61c4b0a8a92d28130a68037381a11e0a413bdca'
+        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/f468602b917de0de1d657548d115aead66dd36d8/verify_release_exporter_contract.py')
+sha256sums=('92af5eee3b3f991b4c2191f936ff88acab69b44771c646598736a6397d5aea4f'
             'bb9f5e8267d2106ffed2927047df4dc0a2037a65c5b50002b51a2cf213484e1d'
             '50279aede8e00311980b46812ef4eaaf2ca33b8100d9bbb5850c9017a3df1904'
             'd4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773')
-noextract=('f468602b917de0de1d657548d115aead66dd36d8')
+noextract=('omnistore-linux-x64.tar.gz')
 
 prepare() {
   mkdir -p "$srcdir/release_bundle"
-  bsdtar -xf "$srcdir/f468602b917de0de1d657548d115aead66dd36d8" -C "$srcdir/release_bundle"
+  bsdtar -xf "$srcdir/omnistore-linux-x64.tar.gz" -C "$srcdir/release_bundle"
   test -x "$srcdir/release_bundle/backends/python_server"
   test -x "$srcdir/release_bundle/omnistore-native"
   test -f "$srcdir/release_bundle/data/systemd/user/omnistore-task.service"
