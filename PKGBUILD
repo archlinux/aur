@@ -1,6 +1,6 @@
 # Maintainer: egoroff <egoroff@gmail.com>
 pkgname=grok-tool-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 arch=('x86_64' 'aarch64')
 pkgdesc="GROK is a tool like UNIX grep on steroids. Ofter regular expressions become huge and vague. To resolve this situation macros or grok could be applied. Grok is a peculiar regular expression's macros name."
@@ -8,8 +8,8 @@ url="https://github.com/aegoroff/grok"
 license=('MIT')
 source_x86_64=("https://github.com/aegoroff/grok/releases/download/${pkgver}/grok-${pkgver}-x86_64-linux-musl.tar.gz")
 source_aarch64=("https://github.com/aegoroff/grok/releases/download/${pkgver}/grok-${pkgver}-aarch64-linux-musl.tar.gz")
-sha256sums_x86_64=('4e8a3502d05293ca8976f769376bb43fc24817c2e83c8d35c76edc1aa5da26c9')
-sha256sums_aarch64=('8f2c7c985b084cdffa9184bc5601ffceace89cc4a181a45e5586cdedb2fe1bd3')
+sha256sums_x86_64=('f5927747ccb39eb333daaaa13d1835b9ffc4942dc2acbdef95edd548fbf9fbe0')
+sha256sums_aarch64=('8f47b2412def38bd84e98f46c8fd61c9daa1d081cd3a0d2f77d8df6bf3550cf4')
 
 build() {
   return 0
