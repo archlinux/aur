@@ -1,0 +1,26 @@
+pkgbase = python-mir-eval
+	pkgdesc = Metrics for music information retrieval and audio processing
+	pkgver = 0.8.2
+	pkgrel = 1
+	url = https://github.com/craffel/mir_eval
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-cov
+	checkdepends = python-pytest-mpl
+	checkdepends = python-packaging
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	depends = python-decorator
+	depends = python-matplotlib
+	source = python-mir-eval-0.8.2.tar.gz::https://github.com/craffel/mir_eval/archive/refs/tags/0.8.2.tar.gz
+	source = mir-eval-mpl311-29f521a1f9d5843a172e1ace6785b9796eb674b2.tar.gz::https://github.com/mir-evaluation/mir_eval/archive/29f521a1f9d5843a172e1ace6785b9796eb674b2.tar.gz
+	sha256sums = dc8575e4c05ff5c9a7117770b53d04acc2d426ec5d7b800d6bc17aaee6bb7c16
+	sha256sums = 7eea50a2acf6850386b018cf8f6366aeb52728197363324934bb53206093936e
+
+pkgname = python-mir-eval
