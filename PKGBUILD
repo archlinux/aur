@@ -3,7 +3,7 @@
 # Contributor: pusi77-robot <pusineriandrea+gmail+com>
 
 pkgname=hypnotix-wayland
-pkgver=5.10
+pkgver=5.13
 pkgrel=1
 pkgdesc="An IPTV streaming application. (With Wayland support)."
 arch=(any)
@@ -23,7 +23,7 @@ depends=(
         )
 conflicts=(hypnotix hypnotix-git)
 source=("hypnotix-$pkgver.tar.gz::https://github.com/linuxmint/hypnotix/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a0aef01c372c7fc649a03e60ca8da88f417bf591ed0bacf6cb4ff104b1fca1cc')
+sha256sums=('83e68f1867e3a2198f12b90f6c8c097fa7cb735cdf3f21f4857defb720290048')
 prepare() {
         cd hypnotix-$pkgver
         sed -i "s/__DEB_VERSION__/$pkgver/g" usr/lib/hypnotix/hypnotix.py
