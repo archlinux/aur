@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system curl HTTPS trust from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=freebuff-desktop-bin
 pkgver=0.0.212
-pkgrel=3
+pkgrel=4
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -42,7 +42,12 @@ depends=('alsa-lib'
 optdepends=('dunst: notification daemon for sessions without one'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+            'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode on Broadwell and newer'
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
+            'libva: VA-API frontend for Chromium hardware video decode (libva.so.2, libva-drm.so.2)'
+            'libva-intel-driver: legacy Intel VA-API driver (i965_drv_video.so) for hardware video decode on Haswell and older'
+            'libva-nvidia-driver: VA-API frontend for NVIDIA NVDEC (nvidia_drv_video.so) on NVIDIA GPUs'
+            'networkmanager: org.freedesktop.NetworkManager network state notifications'
             'pipewire: media server for audio playback and microphone capture (libpipewire and libpulse clients)'
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
