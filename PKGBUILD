@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=rufin-bin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers;  local folders,  WebDAV including a direct Nextcloud browser login path, Samba and NAS shares.'
 arch=('x86_64')
@@ -27,8 +27,8 @@ depends=(
 provides=("rufin=${pkgver}")
 conflicts=('rufin')
 options=('!strip' '!debug')
-source_x86_64=("https://github.com/rufin-app/rufin/releases/download/v0.22.0/rufin-0.22.0-archlinux-x86_64.tar.zst")
-sha256sums_x86_64=('824dc5a94e6bc9761490f37119cd9bc23fa2f2b488c95974239592bdd1c52737')
+source_x86_64=("https://github.com/rufin-app/rufin/releases/download/v0.23.0/rufin-0.23.0-archlinux-x86_64.tar.zst")
+sha256sums_x86_64=('d5ad7e995592600b474c37cf1a1fbc2c924a92ff8d8a4f2236436e7631895508')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
