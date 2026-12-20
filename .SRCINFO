@@ -1,6 +1,6 @@
 pkgbase = steam-manifest-downloader-bin
 	pkgdesc = Download Steam game depots and manifests with a native desktop app (precompiled)
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/MCbabel/Steam-Manifest-Downloader
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = steam-manifest-downloader-bin
 	optdepends = vulkan-driver: hardware accelerated rendering
 	optdepends = xdg-desktop-portal: file and folder dialogs
 	optdepends = zenity: file and folder dialogs without a desktop portal
-	provides = steam-manifest-downloader=2.0.1
+	provides = steam-manifest-downloader=2.0.2
 	conflicts = steam-manifest-downloader
-	noextract = steam-manifest-downloader-2.0.1.AppImage
+	noextract = steam-manifest-downloader-2.0.2.AppImage
 	options = !strip
-	source = steam-manifest-downloader-2.0.1.AppImage::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v2.0.1/Steam.Manifest.Downloader_2.0.1_amd64.AppImage
-	source = LICENSE-2.0.1::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v2.0.1/LICENSE
-	sha256sums = acd9e54b624a7c1d25879967256d77e7a8ac24053be92bd507649222993213f7
+	source = steam-manifest-downloader-2.0.2.AppImage::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v2.0.2/Steam.Manifest.Downloader_2.0.2_amd64.AppImage
+	source = LICENSE-2.0.2::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v2.0.2/LICENSE
+	sha256sums = 49c81f849a22166357c90eb10c3bfa6334358fe08fc24a6e82e8e7acd9295e8a
 	sha256sums = f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505
 
 pkgname = steam-manifest-downloader-bin
