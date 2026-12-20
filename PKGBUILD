@@ -1,9 +1,9 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=discord-phoenix-bin
-pkgver=2.0.100825
-pkgrel=2
-_distro=2.0.100825
-_channel=development
+pkgver=2.0.101321
+pkgrel=1
+_distro=2.0.101321
+_channel=stable
 pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
 url="https://sunbird.tools/"
@@ -30,7 +30,7 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "com.discord.libdiscord-128.png"
         "com.discord.libdiscord-256.png"
         "com.discord.libdiscord-512.png")
-sha256sums=('0d7c2f8b1e672ef96e0ed293e3a52b7ff204bc97ee136a5787fdfe57bdda5402'
+sha256sums=('50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577'
             '5e6b531ac59351975b0bfa7780897bc44ba73d857ccffb19fa90db0e27439fe2'
             '161642680b20e55521d1fcabc9e4a6b8e6dd274b166c66b986b3b37ed4c68ffc'
             '3abf7f0dcce8d9eab71effc2970078fdfa8c67ed680da3153d2c9ede03636293'
