@@ -1,0 +1,27 @@
+pkgbase = qttinysa
+	pkgdesc = Graphical interface for tinySA and tinySA Ultra spectrum analysers
+	pkgver = 2.0.3
+	pkgrel = 1
+	url = https://github.com/g4ixt/QtTinySA
+	arch = any
+	license = GPL-3.0-or-later
+	depends = pyside6
+	depends = python
+	depends = python-colorama
+	depends = python-numpy
+	depends = python-pillow
+	depends = python-platformdirs
+	depends = python-pyqtgraph
+	depends = python-pyserial
+	depends = qt6-declarative
+	depends = qt6-graphs
+	depends = qt6-tools
+	depends = sh
+	source = qttinysa-2.0.3.tar.gz::https://github.com/g4ixt/QtTinySA/archive/refs/tags/v2.0.3.tar.gz
+	source = qttinysa.desktop
+	source = qttinysa.sh
+	sha256sums = 0dfbdd65e2cbc74b824217eebb04ae634d62c8049957ad3e28f178e168378207
+	sha256sums = 565a91716b5500b4da642b613d96f4fd36c6747e87432d3e18b7307b8e86c3e1
+	sha256sums = d32c220ae545a5f4782c2e9cee6e7e37557eed874666cb814776630d1be2bd40
+
+pkgname = qttinysa

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=QtTinySA
+GenericName=Spectrum Analyser
+Comment=Control a tinySA spectrum analyser
+Exec=qttinysa
+Icon=qttinysa
+Terminal=false
+Categories=HamRadio;Science;Electronics;
+Keywords=tinySA;spectrum;radio;
