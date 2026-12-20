@@ -1,6 +1,6 @@
 pkgbase = omarchy-flux
 	pkgdesc = Connect an Omarchy computer to your phone with Flux for Android
-	pkgver = 0.21.0
+	pkgver = 0.21.1
 	pkgrel = 1
 	url = https://github.com/bjarneo/flux
 	install = omarchy-flux.install
@@ -27,7 +27,7 @@ pkgbase = omarchy-flux
 	optdepends = wtype: the phone keyboard
 	optdepends = gpu-screen-recorder: the remote desktop on the phone
 	optdepends = wf-recorder: the extended screen on a phone or a tablet
-	source = omarchy-flux-0.21.0.tar.gz::https://github.com/bjarneo/flux/archive/refs/tags/v0.21.0.tar.gz
-	sha256sums = 3baeeba88399e631a9ed917fcf5f9c4810b8a245e6fe554a7d62e5223ac02ae5
+	source = omarchy-flux-0.21.1.tar.gz::https://github.com/bjarneo/flux/archive/refs/tags/v0.21.1.tar.gz
+	sha256sums = fa1e7b00ec688137d2b26018e66258a4b55fb5706bb96e37218a12a23dfcafd5
 
 pkgname = omarchy-flux
