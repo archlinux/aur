@@ -3,7 +3,7 @@
 
 # Maintainer: Sergiu Deitsch <sergiu dot deitsch at gmail dot com>
 pkgname=mull
-pkgver=0.39.1
+pkgver=0.39.2
 pkgrel=1
 pkgdesc="Practical mutation testing and fault injection for C and C++"
 arch=(x86_64)
@@ -16,7 +16,7 @@ options=(!debug)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mull-project/mull/archive/refs/tags/$pkgver.tar.gz"
         arch-linux-support.patch
         valid_age.c)
-sha256sums=('8648f387fa21299463c2787393640f27ba199ff9728715b36757d182696711d9'
+sha256sums=('41a8d47c4603be1ae78235d57c49b8cdb7cefdac7a1459ee57e3d5fe8da045d3'
             'c8374d6dfc3de8467b228d93d47c5826cb1297b60d404ca7f9ac1ded99177957'
             'd96b721f8a1cb83721163ca88e8da592c9d6f5a837cd971218e3fb7c6405b470')
 
