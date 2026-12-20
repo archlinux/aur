@@ -1,6 +1,6 @@
 pkgbase = project-reclaimer-bin
 	pkgdesc = A rewrite of Bungie's Halo Games. Uses Master Chief Collection on Steam for game data.
-	pkgver = 0.10.14
+	pkgver = 0.10.15
 	pkgrel = 1
 	url = https://github.com/ProjectReclaimer/project-reclaimer-releases
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = project-reclaimer-bin
 	optdepends = steam: Project Reclaimer requires game data from steam, and can use steam to pull maps and mods from the workshop
 	provides = project-reclaimer
 	conflicts = project-reclaimer
-	source = https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.10.14/project-reclaimer-client-v0.10.14-linux-x86_64.tar.gz
-	sha256sums = 52767d88afa46949ab8aee0ff56b59638aef877af2fec8378c92fe89032e25b5
+	source = https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.10.15/project-reclaimer-client-v0.10.15-linux-x86_64.tar.gz
+	sha256sums = fb05138d1c7e05f7134c249c50a775e4fe7d724767fa925e07ef3727158a2ece
 
 pkgname = project-reclaimer-bin
