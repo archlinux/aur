@@ -6,8 +6,8 @@
 # program holds, and passes by and names each VT that a display manager, a
 # greeter, a graphical session or kmscon holds. vtium console makes systemd
 # start vtium at boot on each VT it claims, through vtium@.service. Seat
-# mode, through vtium-seat@.service, is the user's choice, and the install
-# never turns it on. A removal gives the VTs back first, with vtium console
+# mode uses vtium-seat@.service or vtium-seat-split@.service. Only the user
+# turns it on. A removal gives the VTs back first, with vtium console
 # disable --all, which turns off whichever mode each VT has, while
 # /usr/bin/vtium is still installed. An upgrade changes no VT, so a user who
 # gave the VTs back keeps them back. Nothing here starts, stops or restarts
@@ -41,10 +41,11 @@ _vtium_console() {
 }
 
 # The units of vtium that run now, in direct mode (vtium@ttyN.service) or
-# in seat mode (vtium-seat@ttyN.service), one name a line, or nothing.
+# in either seat unit, one name per line.
 _vtium_running() {
-  systemctl list-units 'vtium@*' 'vtium-seat@*' --state=running --plain --no-legend 2>/dev/null |
-    awk '$1 ~ /^vtium(-seat)?@tty[0-9]+\.service$/ { print $1 }'
+  systemctl list-units 'vtium@*' 'vtium-seat@*' 'vtium-seat-split@*' \
+    --state=running --plain --no-legend 2>/dev/null |
+    awk '$1 ~ /^vtium(-seat(-split)?)?@tty[0-9]+\.service$/ { print $1 }'
 }
 
 # The VTs whose vtium still runs the build it started with, under a heading,
@@ -58,7 +59,7 @@ _vtium_still_running() {
   printf '      %s\n' $running
 }
 
-# The links to vtium's units, vtium@.service and vtium-seat@.service, under
+# The links to vtium's direct and seat units under
 # /etc/systemd/system, one path a line, or nothing: the template link, each
 # VT's own link, and each VT's want at boot. Each outlives the package and
 # then names a unit that is gone, until another vtium console package
@@ -66,10 +67,14 @@ _vtium_still_running() {
 _vtium_links() {
   local l d=/etc/systemd/system
   for l in "$d"/autovt@.service "$d"/autovt@tty*.service \
-    "$d"/getty.target.wants/vtium@tty*.service "$d"/getty.target.wants/vtium-seat@tty*.service; do
+    "$d"/getty.target.wants/vtium@tty*.service \
+    "$d"/getty.target.wants/vtium-seat@tty*.service \
+    "$d"/getty.target.wants/vtium-seat-split@tty*.service; do
     [ -L "$l" ] || continue
     case $(readlink "$l") in
-    /usr/lib/systemd/system/vtium@.service | /usr/lib/systemd/system/vtium-seat@.service)
+    /usr/lib/systemd/system/vtium@.service | \
+    /usr/lib/systemd/system/vtium-seat@.service | \
+    /usr/lib/systemd/system/vtium-seat-split@.service)
       printf '%s\n' "$l" ;;
     esac
   done
@@ -86,13 +91,13 @@ _vtium_links() {
 # boot on those VTs, in the mode the template link names, and changes
 # nothing. vtium console status names the same VTs.
 _vtium_boot_note() {
-  local d=/etc/systemd/system n w mode list them vts=()
-  case $(readlink "$d/autovt@.service" 2>/dev/null) in
+  local d=/etc/systemd/system n w mode list them unit vts=()
+  unit=$(readlink "$d/autovt@.service" 2>/dev/null) || return 0
+  case $unit in
   /usr/lib/systemd/system/vtium@.service) mode=--direct ;;
-  /usr/lib/systemd/system/vtium-seat@.service)
-    # Without seat mode's unit, those VTs have no console unit at all,
-    # which post_install names, and --seat cannot run.
-    [ -e /usr/lib/systemd/system/vtium-seat@.service ] || return 0
+  /usr/lib/systemd/system/vtium-seat@.service | /usr/lib/systemd/system/vtium-seat-split@.service)
+    # Give the boot command only when the template's unit is installed.
+    [ -e /usr/lib/systemd/system/"${unit##*/}" ] || return 0
     mode=--seat ;;
   *) return 0 ;;
   esac
@@ -157,16 +162,15 @@ EOF
 EOF
 }
 
-# The links among those _vtium_links prints that name seat mode's unit,
-# when this package does not ship it, one path a line, or nothing. A console
-# built without libseat and logind, such as a minspec one, ships no
-# vtium-seat@.service, so a VT whose link names it has no console unit.
+# The seat links whose target is missing, one per line. A package may
+# ship one seat unit without the other. A minspec package ships neither.
 _vtium_seat_orphans() {
-  [ -e /usr/lib/systemd/system/vtium-seat@.service ] && return 0
-  local l
+  local l unit
   while IFS= read -r l; do
     [ -n "$l" ] || continue
-    [ "$(readlink "$l")" = /usr/lib/systemd/system/vtium-seat@.service ] && printf '%s\n' "$l"
+    unit=$(readlink "$l") || continue
+    [ "$unit" != /usr/lib/systemd/system/vtium@.service ] || continue
+    [ -e /usr/lib/systemd/system/"${unit##*/}" ] || printf '%s\n' "$l"
   done <<<"$1"
   return 0
 }
@@ -179,27 +183,27 @@ _vtium_seat_orphans() {
 # them to vtium in direct mode. A vtium that still runs keeps the build it
 # started with until it restarts.
 post_install() {
-  local links running orphans direct
+  local links running orphans installed
   links=$(_vtium_links)
   running=$(_vtium_running)
   orphans=$(_vtium_seat_orphans "$links")
   if [ -n "$orphans" ]; then
-    direct=$(grep -vxF -f <(printf '%s\n' "$orphans") <<<"$links" || true)
+    installed=$(grep -vxF -f <(printf '%s\n' "$orphans") <<<"$links" || true)
     cat <<'EOF'
 ==> vtium already holds VTs on this machine, through links that an earlier
     install of vtium left, so this install gives vtium no other VT.
 EOF
-    if [ -n "$direct" ]; then
+    if [ -n "$installed" ]; then
       cat <<'EOF'
-    These links name vtium@.service, which this package installs, so those
-    VTs stay vtium's:
+    These links name units this package installs, so those VTs stay
+    vtium's:
 EOF
       # shellcheck disable=SC2086 # one path a word
-      printf '      %s\n' $direct
+      printf '      %s\n' $installed
     fi
     cat <<'EOF'
-    These links name seat mode's unit, vtium-seat@.service, which this
-    package does not ship, so the VTs they name have no console unit:
+    The following links point to missing seat units. The VTs they name
+    have no console unit:
 EOF
     # shellcheck disable=SC2086 # one path a word
     printf '      %s\n' $orphans
@@ -303,14 +307,13 @@ pre_remove() {
   printf '%s\n' "    until it stops:"
   # shellcheck disable=SC2086 # one unit name a word
   printf '      %s\n' $running
-  printf '%s\n' "    sudo systemctl stop vtium@ttyN.service stops one, which ends every"
-  printf '%s\n' "    session on that VT."
+  printf '%s\n' "    To stop one, run sudo systemctl stop UNIT with a name listed above."
+  printf '%s\n' "    This ends every session on that VT."
   if [ -n "$(_vtium_links)" ]; then
     printf '%s\n' "    A VT whose link still names one of vtium's units then has no console"
     printf '%s\n' "    unit; pacman lists those links when the removal ends. If pacman removes"
-    printf '%s\n' "    this package to install another vtium console package, that package"
-    printf '%s\n' "    installs vtium's units again, the links stay valid, and you do not need"
-    printf '%s\n' "    to do anything."
+    printf '%s\n' "    this package to install another console package, check which units"
+    printf '%s\n' "    the new package provides before stopping a running console."
   fi
   return 0
 }
@@ -327,7 +330,13 @@ post_remove() {
   local l vt left='' getty='' records=/var/lib/vtium/console
   while IFS= read -r l; do
     [ -n "$l" ] || continue
-    left+="      sudo rm $l"$'\n'
+    # Keep the longest path and its command within 78 columns.
+    case ${l##*/} in
+    vtium-seat-split@*)
+      left+="      sudo rm \\"$'\n'"        $l"$'\n' ;;
+    *)
+      left+="      sudo rm $l"$'\n' ;;
+    esac
     case $l in
     */autovt@.service)
       getty+="      sudo systemctl preset getty@.service"$'\n' ;;
@@ -339,11 +348,10 @@ post_remove() {
   left+=$getty
   [ -n "$left" ] || return 0
   printf '%s\n' "==> If pacman removed this package to install another vtium console package,"
-  printf '%s\n' "    such as vtium-minspec in place of vtium, that package installs vtium's"
-  printf '%s\n' "    units again, the links below stay valid, and you do not need to do"
-  printf '%s\n' "    anything. Otherwise vtium is removed, but these links to vtium's units,"
-  printf '%s\n' "    vtium@.service and vtium-seat@.service, are left and point at nothing,"
-  printf '%s\n' "    so logind would start nothing on those VTs. Remove each, and enable its"
+  printf '%s\n' "    check its install message. It may lack one or both seat units."
+  printf '%s\n' "    When no package replaces vtium, these links point at missing units."
+  printf '%s\n' "    They name vtium@.service, vtium-seat@.service or"
+  printf '%s\n' "    vtium-seat-split@.service. Remove each broken link and enable its"
   printf '%s\n' "    VT's getty at boot again. Where kmscon served a VT, skip that VT's"
   printf '%s\n' "    add-wants line and link the VT to kmscon instead, as shown below:"
   printf '%s' "$left"
