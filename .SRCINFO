@@ -1,6 +1,6 @@
 pkgbase = mcbtodo-bin
 	pkgdesc = Local-first task and workflow manager with terminal and desktop interfaces (prebuilt)
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo
 	arch = x86_64
@@ -20,13 +20,13 @@ pkgbase = mcbtodo-bin
 	depends = libx11
 	depends = vulkan-icd-loader
 	depends = vulkan-driver
-	provides = mcbtodo=0.6.0
+	provides = mcbtodo=0.7.0
 	conflicts = mcbtodo
 	options = !strip
 	options = !debug
-	source_x86_64 = mcbtodo-desktop-0.6.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.6.0/mcbtodo-desktop-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 36a078275dca3298d0216087186a33ef69a5bb97ac58a688adaa6753f22c2506
-	source_aarch64 = mcbtodo-desktop-0.6.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.6.0/mcbtodo-desktop-linux-aarch64.tar.gz
-	sha256sums_aarch64 = ce78b017c6d290d76b0034eb9220ecb907d33817d327e12d31358cd5961fbdf9
+	source_x86_64 = mcbtodo-suite-0.7.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.7.0/mcbtodo-suite-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ac7621247c8c42fa4db6d824a712b4490ef32ae68bdaa7b141e5e57182ad7c94
+	source_aarch64 = mcbtodo-suite-0.7.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.7.0/mcbtodo-suite-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 2a4d8f46ea82f16c15e845fdf60e31e0693df3b66ac03a1fc87b56cc309fdbd8
 
 pkgname = mcbtodo-bin
