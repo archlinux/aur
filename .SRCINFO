@@ -1,6 +1,6 @@
 pkgbase = portable-packer
 	pkgdesc = Packaging utility for Portable
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/Kimiblock/stashpak
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = portable-packer
 	depends = desktop-file-utils
 	depends = git
 	conflicts = portable<14.99
-	source = source::git+https://github.com/Kimiblock/portable-packer.git#tag=1.1.0
-	sha256sums = ff0139096220aff34ea1f77ea7cfacebc1bf40ab341a27fa65df1f4a1d1e91ff
+	source = source::git+https://github.com/Kimiblock/portable-packer.git#tag=1.1.1
+	sha256sums = f0804a3fdce464ed59bf271b118092358dae30c9957ee58470a280c07f8ab684
 
 pkgname = portable-packer
