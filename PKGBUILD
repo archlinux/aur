@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=renovate
-pkgver=45.44.4
+pkgver=45.44.5
 pkgrel=1
 pkgdesc="Automated dependency update tool"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('git' 'pnpm' 'semver')
 url="https://github.com/renovatebot/renovate"
 license=('AGPL-3.0-only')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('cb03fa49106e8e1c4bacc9886bc25af693bbff2ea74b37a01ad889936e73c66b')
+sha256sums=('b0a2a33e15cd4f0d71646dff216ed9730e3c813a2bc611e4bd6749ed1f60968a')
 
 _check_node() {
   current_node="$(node -v)"
