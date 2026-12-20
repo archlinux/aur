@@ -2,7 +2,7 @@
 # AUR package built from the release tarball (prebuilt binaries).
 # pkgver and sha256sums are updated by scripts/publish-release.py for each release.
 pkgname=penates-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Turn websites into desktop apps with their own window, icon and login"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('penates')
 conflicts=('penates')
 options=('!debug')   # prebuilt binaries: a debug package would be empty
 source=("https://github.com/natetronn/penates/releases/download/v${pkgver}/penates-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('56e298c32d1dc50378f9912ac3c3c5c5dec0847f1062c3e60a0adfeda2806a5f')
+sha256sums=('4315adef0a3feed6dfacc59fe0ca6cc2bef05c58f1e945ff10f8b4b0c7a8565e')
 
 package() {
   cd "penates-${pkgver}-x86_64-unknown-linux-gnu"
