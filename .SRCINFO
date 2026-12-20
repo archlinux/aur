@@ -1,6 +1,6 @@
 pkgbase = hearthstone-linux-gui-appimage
 	pkgdesc = Native GTK4 Linux GUI manager for installing, logging into, and launching Hearthstone (AppImage)
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/DawnMagnet/hearthstone-linux-gui
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = hearthstone-linux-gui-appimage
 	conflicts = hearthstone-linux-gui
 	conflicts = hearthstone-linux-gui-bin
 	options = !strip
-	source = https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.1/hearthstone-linux-gui-0.4.1-x86_64.AppImage
-	sha256sums = 0db2b769530095ba7811888e03b10eb7581553ad31cc97ec3d495279e4cce43d
+	source = https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.2/hearthstone-linux-gui-0.4.2-x86_64.AppImage
+	sha256sums = 0a1707842a66c6b97479f56ba5aec73dc484236467d19508fbcb096d93ec0ae3
 
 pkgname = hearthstone-linux-gui-appimage

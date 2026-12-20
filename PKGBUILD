@@ -4,7 +4,7 @@
 # sha256sums from SHA256SUMS.txt. A pkgrel in a future filename is recorded
 # as written; it is not assumed to be 1, and it is not this package's pkgrel.
 pkgname=hearthstone-linux-gui-appimage
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Native GTK4 Linux GUI manager for installing, logging into, and launching Hearthstone (AppImage)'
 arch=('x86_64')
@@ -16,8 +16,8 @@ depends=('glibc' 'fuse2' 'hicolor-icon-theme' 'xdg-utils')
 provides=('hearthstone-linux-gui')
 conflicts=('hearthstone-linux-gui' 'hearthstone-linux-gui-bin')
 options=('!strip')
-source=("https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.1/hearthstone-linux-gui-0.4.1-x86_64.AppImage")
-sha256sums=('0db2b769530095ba7811888e03b10eb7581553ad31cc97ec3d495279e4cce43d')
+source=("https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.2/hearthstone-linux-gui-0.4.2-x86_64.AppImage")
+sha256sums=('0a1707842a66c6b97479f56ba5aec73dc484236467d19508fbcb096d93ec0ae3')
 
 prepare() {
   shopt -s nullglob
