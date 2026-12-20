@@ -1,6 +1,6 @@
 pkgbase = cratty-bin
 	pkgdesc = Native GPU-rendered SSH client with an encrypted host vault (release binaries)
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/auf-gg/cratty
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = cratty-bin
 	provides = cratty
 	conflicts = cratty
 	conflicts = cratty-git
-	source_x86_64 = https://github.com/auf-gg/cratty/releases/download/v0.3.8/cratty-0.3.8-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 25faa263eea8fa59e2538f3126eff23db76cdf31b764d089cf947895be4bc389
-	source_aarch64 = https://github.com/auf-gg/cratty/releases/download/v0.3.8/cratty-0.3.8-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 53b970d8bc1c53398541c74181bda2971a99a970e4f10abe99aaef10b61ecf2f
+	source_x86_64 = https://github.com/auf-gg/cratty/releases/download/v0.3.9/cratty-0.3.9-x86_64-linux.tar.gz
+	sha256sums_x86_64 = ac140c8e2481e41953759fec52fa19c3aa151c3f8c09ef7d45f09c7800e563a4
+	source_aarch64 = https://github.com/auf-gg/cratty/releases/download/v0.3.9/cratty-0.3.9-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 176a2fa9c16050330102fa10024fa68a1ba0c3f68192b0d1fece6c0267d8b4cf
 
 pkgname = cratty-bin
