@@ -3,7 +3,7 @@
 _libadwaita_support=1
 
 pkgname=darkly-gtk-git
-pkgver=r23.f40c27b
+pkgver=r38.60836b8
 pkgrel=1
 pkgdesc="Darkly GTK theme"
 arch=('any')
@@ -12,7 +12,7 @@ license=('LGPL2.1')
 depends=()
 makedepends=('git' 'sassc')
 conflicts=('darkly-gtk')
-source=("${pkgname}::git+https://github.com/ponleou/darkly-gtk.git#branch=fix/button-focus-style")
+source=("${pkgname}::git+https://github.com/wrymt/darkly-gtk.git")
 sha256sums=('SKIP')
 install=darkly-gtk-git.install
 

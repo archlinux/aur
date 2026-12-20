@@ -1,6 +1,6 @@
 pkgbase = darkly-gtk-git
 	pkgdesc = Darkly GTK theme
-	pkgver = r23.f40c27b
+	pkgver = r38.60836b8
 	pkgrel = 1
 	url = https://github.com/wrymt/darkly-gtk
 	install = darkly-gtk-git.install
@@ -9,7 +9,7 @@ pkgbase = darkly-gtk-git
 	makedepends = git
 	makedepends = sassc
 	conflicts = darkly-gtk
-	source = darkly-gtk-git::git+https://github.com/ponleou/darkly-gtk.git#branch=fix/button-focus-style
+	source = darkly-gtk-git::git+https://github.com/wrymt/darkly-gtk.git
 	sha256sums = SKIP
 
 pkgname = darkly-gtk-git
