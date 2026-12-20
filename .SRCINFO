@@ -1,6 +1,6 @@
 pkgbase = r-bluster
 	pkgdesc = Clustering Algorithms for Bioconductor
-	pkgver = 1.24.0
+	pkgver = 1.24.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/bluster
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = r-bluster
 	optdepends = r-testthat
 	optdepends = r-vegan
 	optdepends = r-viridis
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/bluster_1.24.0.tar.gz
-	sha256sums = 0355ddf389f367b15fd4da843b14566b0a4e13f9c1719f7d1f044cdfe685d086
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/bluster_1.24.1.tar.gz
+	sha256sums = 2568d460728f66dfedd6dd21e3af26c314b1a01148496640fce49ec08e7411fa
 
 pkgname = r-bluster
