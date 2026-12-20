@@ -1,6 +1,6 @@
 pkgbase = tray-idle-inhibitor
 	pkgdesc = Tray applet: idle inhibitor (wayland + logind) for Wayland (labwc/LXQt)
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/JageloR/tray-idle-inhibitor
 	install = tray-idle-inhibitor.install
@@ -9,7 +9,7 @@ pkgbase = tray-idle-inhibitor
 	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
-	source = tray-idle-inhibitor-0.1.7.tar.gz::https://github.com/JageloR/tray-idle-inhibitor/archive/refs/tags/0.1.7.tar.gz
-	sha256sums = c268eba828104c511e0e278f7749247dc6fa00a9254fd57530f3eb1290ee65f9
+	source = tray-idle-inhibitor-0.1.8.tar.gz::https://github.com/JageloR/tray-idle-inhibitor/archive/refs/tags/0.1.8.tar.gz
+	sha256sums = 2d7496f01c499353121d91584d27b4bbd733b93e3b04e7ae26114f2f4f3db331
 
 pkgname = tray-idle-inhibitor

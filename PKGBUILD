@@ -1,6 +1,6 @@
 # Maintainer: JageloR <jagelor@yandex.ru>
 pkgname=tray-idle-inhibitor
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Tray applet: idle inhibitor (wayland + logind) for Wayland (labwc/LXQt)"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gcc-libs')
 makedepends=('cargo')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('c268eba828104c511e0e278f7749247dc6fa00a9254fd57530f3eb1290ee65f9')
+sha256sums=('2d7496f01c499353121d91584d27b4bbd733b93e3b04e7ae26114f2f4f3db331')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
