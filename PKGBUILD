@@ -1,5 +1,5 @@
 pkgname=itarmykit-bin
-pkgver=2.6.7
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Desktop shell for BaseTool load-testing workflows"
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('itarmykit')
 conflicts=('itarmykit')
 options=('!debug')
 source=("itarmykit-${pkgver}-amd64.deb::https://download.itarmy.com.ua/releases/${pkgver}/itarmykit-linux-amd64.deb")
-sha256sums=('6fed4bb25a6d08bb02e9576c052a4a641c50016a1f0edd8773bb56ad9c8cbb65')
+sha256sums=('2c2780eef63bac42875373d3c54276d7e7abe4fbe470a36007c8523c9bee2f63')
 
 latestver() {
   curl -fsSL https://download.itarmy.com.ua/index.html |
