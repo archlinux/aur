@@ -46,6 +46,7 @@ package() {
   install -Dm644 rox.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/rox.svg"
   install -Dm644 rox.png "$pkgdir/usr/share/pixmaps/rox.png"
   install -Dm644 rox.metainfo.xml "$pkgdir/usr/share/metainfo/rox.metainfo.xml"
+  install -Dm644 com.zealsprince.rox.xml "$pkgdir/usr/share/mime/packages/com.zealsprince.rox.xml"
 
   install -Dm644 README.txt "$pkgdir/usr/share/doc/$pkgname/README.txt"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
