@@ -1,12 +1,12 @@
 pkgbase = pi-hole-web
 	pkgdesc = Pi-hole Dashboard for stats and more.
-	pkgver = 6.6.1
+	pkgver = 6.6.2
 	pkgrel = 1
 	url = https://github.com/pi-hole/web
 	install = pi-hole-web.install
 	arch = any
 	license = EUPL-1.2
-	source = web-6.6.1.tar.gz::https://github.com/pi-hole/web/archive/refs/tags/v6.6.1.tar.gz
-	sha256sums = 34d82b58a0b601803769e66c0f3e1d8bd06513449625e38e07afa007399284d9
+	source = web-6.6.2.tar.gz::https://github.com/pi-hole/web/archive/refs/tags/v6.6.2.tar.gz
+	sha256sums = 5efa8fbefe5bcb88b0d96a1c713088ff111e4e201a9184d55ef673b34675973e
 
 pkgname = pi-hole-web
