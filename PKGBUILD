@@ -1,26 +1,23 @@
 # Maintainer: yznnyz <yzniu1@gmail.com>
-# Maintainer: Chih-Hsuan Yen <base64_decode("eXUzYWN0eHQydHR0ZmlteEBjaHllbi5jYwo=")>
 _module='onnx2pytorch'
 pkgname=python-$_module
-_src_folder='onnx2pytorch-0.5.1'
-pkgver='0.5.1'
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Library to transform onnx model to pytorch."
 url="https://github.com/ToriML/onnx2pytorch"
 depends=('python' 'python-pytorch' 'python-onnx' 'python-torchvision')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
-license=('custom:Apache Software License')
+license=('Apache-2.0')
 arch=('any')
-source=("https://files.pythonhosted.org/packages/66/85/ff182f63c81419607182184d4dc7da3bbfc244dcdef3ac4aea2f1ab6b1a0/onnx2pytorch-0.5.1.tar.gz")
-sha256sums=('5c3ddf004838e67793817751affb426d77955290e473b492a058fc6edcee8d14')
+source=("https://files.pythonhosted.org/packages/6f/eb/a9bdc5d5f74c716c687fd66db2fa1e9095385405f1134f80eb903e9b8a9c/onnx2pytorch-${pkgver}.tar.gz")
+sha256sums=('b38762a1426944e1273e808a361011358895dbe7cbd87f2d762e0f058e98afa8')
 
 build() {
-    cd "${srcdir}/${_src_folder}"
+    cd "${srcdir}/${_module}-${pkgver}"
     python -m build --wheel --no-isolation
 }
 
 package() {
-
-    cd "${srcdir}/${_src_folder}"
+    cd "${srcdir}/${_module}-${pkgver}"
     python -m installer --destdir="${pkgdir}" dist/*.whl
 }
