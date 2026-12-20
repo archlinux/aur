@@ -3,7 +3,7 @@
 _base=umap
 pkgname=python-${_base}-learn
 pkgdesc="Uniform Manifold Approximation and Projection"
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 arch=(any)
 url="https://github.com/lmcinnes/${_base}"
@@ -22,7 +22,7 @@ checkdepends=(python-pytest) # python-tensorflow python-nose
 #   'python-tensorflow: for '
 #   'python-tensorflow-probability: for ')
 source=(${_base}-release-${pkgver}.tar.gz::${url}/archive/release-${pkgver}.tar.gz)
-sha512sums=('392cb029459b94cd3bdb29370632099c2d4d8cdf98111ac39b6e2c0cc7104a303d9fcd3b749b4a09b3d806be2ca6c1a37576e1800aae66d2fa62efe9d4336c97')
+sha512sums=('75dc586c1c7f28bdc66f5ce9d03cfee0bad981b95302e18ef00c37c0a830a9af03afb66ed1cd7270ed357efee2046f1e70edd4fcf973e0187e09e1caf5316533')
 
 build() {
   cd ${_base}-release-${pkgver}
