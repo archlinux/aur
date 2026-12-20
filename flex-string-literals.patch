@@ -1,0 +1,26 @@
+--- a/src/eckit/sql/sqll.l
++++ b/src/eckit/sql/sqll.l
+@@ -152,11 +152,11 @@
+ 
+ \"|\'   {
+             int c, end = yytext[0];
++            std::string str;
+ 
+-            yyleng = 0;
+             while ((c = yyinput(yyscanner)) && c != end)
+             {
+-                yytext[yyleng++] = (c == '\\') ? yyinput(yyscanner) : c;
++                str.push_back((c == '\\') ? yyinput(yyscanner) : c);
+                 if (c == '\n')
+                 {
+                     struct yyguts_t * yyg = (struct yyguts_t*) yyscanner;
+@@ -164,8 +164,7 @@
+                 }
+             }
+ 
+-            yytext[yyleng++] = 0;
+-            yylval->val = yytext;
++            yylval->val = str;
+             return STRING;
+         }
+ 
