@@ -1,0 +1,27 @@
+pkgbase = hkl
+	pkgdesc = Diffractometer computation library and the ghkl interface for crystallography
+	pkgver = 5.2.2
+	pkgrel = 1
+	url = https://repo.or.cz/hkl.git
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = python-gobject
+	checkdepends = python-matplotlib
+	checkdepends = python-numpy
+	makedepends = autoconf-archive
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = gtk-doc
+	makedepends = openssl
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gsl
+	depends = gtk4
+	optdepends = python-gobject: use the library from Python
+	source = hkl::git+https://repo.or.cz/hkl.git#tag=v5.2.2
+	sha256sums = 72a5e04352c8db8def0b6283c75030df1d60b785640935e2320457c7e5f560d0
+
+pkgname = hkl
