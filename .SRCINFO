@@ -1,0 +1,17 @@
+pkgbase = aprsdigi
+	pkgdesc = APRS digipeater and monitor for AX.25 packet radio interfaces
+	pkgver = 3.11.0
+	pkgrel = 1
+	url = https://github.com/n2ygk/aprsdigi
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = groff
+	depends = glibc
+	depends = libax25
+	optdepends = ax25-tools: send the beacon from aprsbeacon.service
+	backup = etc/logrotate.d/aprsdigi
+	source = aprsdigi-3.11.0.tar.gz::https://github.com/n2ygk/aprsdigi/archive/refs/tags/v3.11.0.tar.gz
+	sha256sums = d4e038c3c5df059abd98efe9b9269d6096d854958fa77e110cf78154a5379640
+
+pkgname = aprsdigi
