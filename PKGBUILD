@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AnnotationHubData
-_pkgver=1.43.1
+_pkgver=1.44.1
 pkgname=r-${_pkgname,,}
-pkgver=1.43.1
+pkgver=1.44.1
 pkgrel=1
 pkgdesc='Transform public data resources into Bioconductor Data Structures'
 arch=('any')
@@ -46,7 +46,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('5f026e9d52fe3bb1197636ad7aeadfe789aee439cac1f18f5b4d0c984be54d4a')
+sha256sums=('4da87726b1c51c2c9efe61eb7c7956b15d2bf0dbc730b720002b7503e393884e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
