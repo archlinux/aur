@@ -6,7 +6,7 @@
 _pkgname='fuc'
 pkgname="$_pkgname-bin"
 pkgdesc='Fast Unix Commands: Performance focused alternatives to cp(1) and rm(1) (pre-compiled)'
-pkgver=3.2.1
+pkgver=3.3.0
 pkgrel=1
 url='https://github.com/SUPERCILEX/fuc'
 changelog="$_pkgname.changelog"
@@ -39,13 +39,13 @@ package() {
 }
 
 sha256sums_aarch64=(
-  '9cc92b35f8d96e60e01e58ce98d002ec43363eb56ad26e81599eb1124f0e478e'
-  '62059f80a71715d6c4197c0729f157a9c1bbe537a5bdfa830397c47b3ae1ed74'
+  '9fdf05a1d1983f64906f2cdd430a26d979fdcd67772c2604ca248a642456a923'
+  '70425301eafc02aca3fcdfe51ca50d5b64df5aa28393186993d738e972b21f1f'
   'SKIP'
 )
 sha256sums_x86_64=(
-  '4964046e8b9cb29bb8b27d6ce647329924a58ad78b793f9dece23957b2aac4ea'
-  'e2c2c07e731d9422dfe3f14e17e010c6dd5f7a4ad54a9c9bcd141cb8a5ec4fb1'
+  'b394313893d0f26450ca5babb0642f67418d20c273bf47668adbfbd2d64fe0be'
+  '2ea77fdbf1b13cef795413e400634d8f47bc45cd8d1a2377516c3697544599c1'
   'SKIP'
 )
 
