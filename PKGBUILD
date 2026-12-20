@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=minuimus
 pkgver=4.2
 pkgrel=2
