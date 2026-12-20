@@ -1,6 +1,6 @@
 pkgbase = bigpdfview
 	pkgdesc = Leitor de PDF rápido para Linux, focado em imprimir com as configurações desejadas (GTK4/libadwaita/Poppler)
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	arch = x86_64
 	arch = aarch64
@@ -15,7 +15,15 @@ pkgbase = bigpdfview
 	depends = cups
 	optdepends = tesseract: OCR de documentos escaneados (só-imagem)
 	optdepends = tesseract-data-por: OCR em português
-	source = bigpdfview-1.1.0.tar.gz::https://github.com/eltonfabricio10/bigpdfview/archive/refs/tags/v1.1.0.tar.gz
-	sha256sums = 58ab1a5c01d47a904a7a3c31fd0ac1399a071964df6c3ffd13f8d820e619c0cd
+	optdepends = tesseract-data-eng: OCR em inglês
+	optdepends = tesseract-data-spa: OCR em espanhol
+	optdepends = tesseract-data-fra: OCR em francês
+	optdepends = tesseract-data-deu: OCR em alemão
+	optdepends = tesseract-data-ita: OCR em italiano
+	optdepends = tesseract-data-rus: OCR em russo
+	optdepends = tesseract-data-chi_sim: OCR em chinês simplificado
+	optdepends = tesseract-data-jpn: OCR em japonês
+	source = bigpdfview-1.2.0.tar.gz::https://github.com/eltonfabricio10/bigpdfview/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = e529c832c8b4f5655cf6e15cd2bfaa25c5aafa0c23a1483bb9809f60b3adfa91
 
 pkgname = bigpdfview
