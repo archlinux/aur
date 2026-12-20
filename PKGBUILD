@@ -1,7 +1,7 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=heidisql-qt6
 pkgver=12.23
-pkgrel=1
+pkgrel=2
 pkgdesc="A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases (Qt6)"
 arch=(x86_64)
 url="http://www.heidisql.com/"
@@ -16,7 +16,7 @@ sha256sums=('a0d32359d534cf1a58d2dbb9fde12ced38b81a0aa7a1bc15a7c89e4b38bbd372')
 build() {
   cd "${srcdir}/HeidiSQL-${pkgver}"
   
-  lazbuild --lazarusdir=/usr/lib/lazarus -B --bm=Release --ws=qt6 heidisql.lpi
+  lazbuild --lazarusdir=/usr/lib/lazarus --pcp="${srcdir}/lazarus-config" -B -r --bm=Release --ws=qt6 heidisql.lpi
 }
 
 package() {
