@@ -1,0 +1,25 @@
+post_install() {
+  echo ""
+  echo "==> Disclaimer & Affiliation:"
+  echo "    - No Affiliation with Apple: LiTunes is a completely independent"
+  echo "      open-source project. It is NOT affiliated with, endorsed by,"
+  echo "      sponsored by, or connected to Apple Inc. in any way."
+  echo "      iPhone, iOS, Apple Books, Apple TV, and iTunes are trademarks"
+  echo "      of Apple Inc."
+  echo "    - Work in Progress — Use at Your Own Risk: This software is under"
+  echo "      active development and interacts with low-level USB/Wi-Fi device"
+  echo "      protocols. It is provided \"AS IS\", without warranty or liability"
+  echo "      of any kind. Always keep a verified backup of important data."
+  echo ""
+  echo "==> Optional: Start the system USB iOS daemon (usbmuxd is socket/udev-activated):"
+  echo "      sudo systemctl start usbmuxd.service"
+  echo "    (If usbmuxd is not running, LiTunes automatically uses its built-in pure-Rust"
+  echo "     rusbmux direct USB backend.)"
+  echo ""
+  echo "==> Connect your iPhone/iPad via USB and tap 'Trust' on the device if prompted."
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}
