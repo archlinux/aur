@@ -1,0 +1,53 @@
+--- a/dvrescue/tools/dvplay
++++ b/dvrescue/tools/dvplay
+@@ -82,7 +82,7 @@
+ }
+ 
+ _maketemp(){
+-    mktemp -q -t "$(basename "${0}")"
++    mktemp -q -t "$(basename "${0}").XXXXXXXX"
+     if [ "${?}" -ne 0 ]; then
+         echo "${0}: Can't create temp file, exiting..."
+         exit 1
+@@ -442,6 +442,8 @@
+     DEFAULTFONT="/Library/Fonts/LetterGothicStd.otf"
+ elif [[ -f "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf" ]] ; then
+     DEFAULTFONT="/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
++elif [[ -f "/usr/share/fonts/liberation/LiberationSans-Regular.ttf" ]] ; then
++    DEFAULTFONT="/usr/share/fonts/liberation/LiberationSans-Regular.ttf"
+ else
+     _report -w "$(basename "${0}") can't find a preferred font to use :("
+ fi
+--- a/dvrescue/tools/dvloupe
++++ b/dvrescue/tools/dvloupe
+@@ -34,7 +34,7 @@
+ }
+ 
+ _maketemp(){
+-    mktemp -q -t "$(basename "${0}")"
++    mktemp -q -t "$(basename "${0}").XXXXXXXX"
+     if [ "${?}" -ne 0 ]; then
+         echo "${0}: Can't create temp file, exiting..."
+         exit 1
+--- a/dvrescue/tools/dvpackager
++++ b/dvrescue/tools/dvpackager
+@@ -151,7 +151,7 @@
+ fi
+ 
+ _maketemp(){
+-    mktemp -q -t "$(basename "${0}")"
++    mktemp -q -t "$(basename "${0}").XXXXXXXX"
+     if [ "${?}" -ne 0 ]; then
+         echo "${0}: Can't create temp file, exiting..."
+         exit 1
+--- a/dvrescue/tools/dvsampler
++++ b/dvrescue/tools/dvsampler
+@@ -38,6 +38,8 @@
+   DEFAULTFONT="/Library/Fonts/Microsoft/Lucida\Console.ttf"
+ elif [[ -f "/Library/Fonts/LetterGothicStd.otf" ]] ; then
+   DEFAULTFONT="/Library/Fonts/LetterGothicStd.otf"
++elif [[ -f "/usr/share/fonts/liberation/LiberationMono-Regular.ttf" ]] ; then
++  DEFAULTFONT="/usr/share/fonts/liberation/LiberationMono-Regular.ttf"
+ else
+   _report -wt "$(basename "${0}") can't find a preferred font to use"
+ fi

@@ -1,15 +1,27 @@
 pkgbase = dvrescue
 	pkgdesc = Archivist-made software that supports data migration from DV tapes into digital files suitable for long-term preservation
-	pkgver = 0.20.11
+	pkgver = 24.07
 	pkgrel = 1
 	url = https://mediaarea.net/DVRescue
-	arch = i686
 	arch = x86_64
-	license = BSD
-	makedepends = libzen>=0.4.38
-	makedepends = libmediainfo>=20.09
-	makedepends = xmlstarlet
-	source = https://mediaarea.net/download/source/dvrescue/0.20.11/dvrescue_0.20.11.tar.xz
-	sha256sums = 7eb31561616d6b87f486414f91094a3a10a0364485575b27e2c2cbf903b50864
+	license = BSD-3-Clause
+	depends = libzen>=0.4.41
+	depends = libmediainfo>=24.06
+	depends = libavc1394
+	depends = libiec61883
+	depends = libraw1394
+	depends = ffmpeg
+	depends = xmlstarlet
+	depends = mediainfo
+	depends = xxd
+	depends = perl
+	depends = bc
+	depends = ttf-liberation
+	optdepends = curl: dvsampler downloading sample files
+	optdepends = unzip: dvsampler unpacking downloaded samples
+	source = https://mediaarea.net/download/source/dvrescue/24.07/dvrescue_24.07.tar.xz
+	source = fix_tools_linux.patch
+	sha256sums = a2fbf5e1cbdaa6da16f0890520701510d923250e533dc80c88b56b859e64fafe
+	sha256sums = 17b575c39487ebd07f40586a36eca37e8cd6c49b89571d441e3886a17e363f87
 
 pkgname = dvrescue
