@@ -1,6 +1,6 @@
 pkgbase = openrct2-appimage
 	pkgdesc = Develop appimages for OpenRCT2
-	pkgver = 0.5.8.42
+	pkgver = 0.5.8.43
 	pkgrel = 1
 	url = https://openrct2.io
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = openrct2-appimage
 	provides = openrct2-appimage
 	conflicts = openrct2-appimage
 	options = !strip
-	source = openrct2-0.5.8.42.AppImage::https://github.com/OpenRCT2/OpenRCT2-binaries/releases/download/v0.5.8-42-g6203e52418/OpenRCT2-v0.5.8-42-g6203e52418-linux-x86_64.AppImage
-	sha256sums = b2050b90b0775ad6b420112e1b0484f42de4300a3ccb829a81aa5189936abf19
+	source = openrct2-0.5.8.43.AppImage::https://github.com/OpenRCT2/OpenRCT2-binaries/releases/download/v0.5.8-43-g12a8a72538/OpenRCT2-v0.5.8-43-g12a8a72538-linux-x86_64.AppImage
+	sha256sums = c2b257b3fb7cf4c1e578582ddc6eeb430980cd1c5d776e5444044daa7638f49f
 
 pkgname = openrct2-appimage
