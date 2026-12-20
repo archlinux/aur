@@ -1,4 +1,4 @@
-# Maintainer: Demir Yerli <demiryerli@gmail.com>
+# Maintainer: Demir Yerli <me@mrquantumoff.dev>
 
 pkgname=gearshift-git
 _pkgname=gearshift
