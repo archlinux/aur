@@ -3,7 +3,7 @@
 # shellcheck shell=bash
 
 pkgname=dotnet-markdig
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Fast, powerful, CommonMark compliant, extensible Markdown processor for .NET (NuGet packages)"
 arch=(any)
@@ -15,8 +15,8 @@ makedepends=(
   git
 )
 source=("git+$url.git#tag=$pkgver")
-sha512sums=('ac36f9aa9ecc1ba259142be7c7bb6742ce8370dacf396c65720727978e92c14bc9d7ce5b729fc7e08c1c33d353eaaaf66a34c60d909cee1127bc56ce94c07139')
-b2sums=('ddbb8231ed7f220c7b236fa2a24de68397b9fda29aead9d6fbd8e9fb0f1afc1db5207ddd374f6488bc4c37f028e373812b1b386ad744f08d816f037988bfb0b8')
+sha512sums=('9b6769f35e04c9d93b9d0e088123c643b208cfa007cd84643501a046f53d58a0868943b3bdc2db8a77f2509efb26198dbbbce264ca76c1dedd100a3eafd5118d')
+b2sums=('f9d21c73cd55c0e9c0cad7a04e4107dcecf6eef23f468fcdde0bbb5f0f037fbed8c53a899d379c0dc8810fcb75736726a0d37faf386a694bb40c6c7d1df14077')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
