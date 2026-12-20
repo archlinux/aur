@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=pacman-hook-aur-set-notifications
 _name=aur-set-notifications
 pkgver=0.1.9
