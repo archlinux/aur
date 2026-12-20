@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=thingspanel-backend-community-bin
-pkgver=1.4.1
+pkgver=1.4.8
 pkgrel=1
 pkgdesc="Backend server for the ThingsPanel IoT platform"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ThingsP
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/thingspanel-backend-community-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/thingspanel-backend-community-linux-arm64.tar.gz")
 sha256sums=('4691ae29626cb29c623b497d2d7a727b4520d9a44c577053fec315e241ecfe04')
-sha256sums_x86_64=('6ef0f708ce9b23778e667bbc4c2dee308a0b4647c2ad0d5aeb33ea5437616ab3')
-sha256sums_aarch64=('50e56f0e00b64250ca5b030533366b5017f3e006374e52562327af0cb9e828cb')
+sha256sums_x86_64=('2de57ab72db90c4d22d7fe6e8be582efca530e5619f8d9fe4a28386a772458d6')
+sha256sums_aarch64=('b8fbf2848bfcc7c87272250454279df76fffdd0f5d0e334c7ae0d73c19fa7d3a')
 
 package() {
   local _dir
