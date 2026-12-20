@@ -1,6 +1,6 @@
 pkgbase = globalprotect-openconnect-git
 	pkgdesc = A GUI client for GlobalProtect VPN, based on OpenConnect, supports the SSO authentication method.
-	pkgver = 3.7.1.r3.g2160bd8
+	pkgver = 3.8.0.r3.g3f2dde1
 	pkgrel = 1
 	url = https://github.com/yuezk/GlobalProtect-openconnect
 	install = gp.install
@@ -34,7 +34,6 @@ pkgbase = globalprotect-openconnect-git
 	depends = shared-mime-info
 	depends = desktop-file-utils
 	depends = xdg-utils
-	optdepends = wmctrl: for window management
 	provides = globalprotect-openconnect
 	provides = gpclient
 	provides = gpservice
