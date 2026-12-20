@@ -1,0 +1,35 @@
+From 702141b3752bd38abf82215e74f255fffc1a6266 Mon Sep 17 00:00:00 2001
+From: Amine Hassane <sporif@posteo.net>
+Date: Mon, 16 Jan 2023 18:25:14 +0000
+Subject: [PATCH] Remove usage of unstable feature 'iter_advance_by'
+
+---
+ src/devices.rs | 4 +++-
+ src/main.rs    | 2 --
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/devices.rs b/src/devices.rs
+index e5060ea..24e791d 100644
+--- a/src/devices.rs
++++ b/src/devices.rs
+@@ -14,7 +14,9 @@ fn parse_id(line: &str, search_str: &str) -> Result<u32> {
+     let start_idx = pos + search_str.len();
+     let mut chars = line.chars();
+     // we know chars is at least as long as start_idx
+-    unsafe { chars.advance_by(start_idx).unwrap_unchecked() };
++    for _ in 0..start_idx {
++        chars.next();
++    }
+     let end_idx = start_idx
+         + chars
+             .position(|c| !c.is_numeric())
+diff --git a/src/main.rs b/src/main.rs
+index cd84809..ec42a68 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,5 +1,3 @@
+-#![feature(iter_advance_by)]
+-
+ mod config;
+ mod devices;
+ mod dummy_keyboard;

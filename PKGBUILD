@@ -10,7 +10,7 @@ license=(MIT)
 depends=(libevdev libgcc glibc acl i2c-tools)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-        "$url/commit/702141b3752bd38abf82215e74f255fffc1a6266.patch"
+        stable-rust.patch
         $pkgname.{sysusers,service,rules,modules})
 b2sums=('74bd538beb97f8455f2b6dd059bd43d6638b7db58f102d7e0e9a03455c5e80bc1be41537197fb523ad78a15314fc90904a0d5cbe635f602b9aa9e7c169eab924'
         'f0eb246a1b80566ea6faca8b9fb2977f7adb273a8bcef1f4a1fce3488b80d4ead55da41ba27993153c8aa792b69839f90ed514552b73e3ecc0b6458b0f467d97'
@@ -22,8 +22,8 @@ b2sums=('74bd538beb97f8455f2b6dd059bd43d6638b7db58f102d7e0e9a03455c5e80bc1be4153
 prepare() {
   cd $pkgname-$pkgver
 
-  # use stable rust toolchain
-  patch -p1 < ../702141b3752bd38abf82215e74f255fffc1a6266.patch
+  # upstream 702141b, after v0.4.1: drops a nightly-only iterator method
+  patch -Np1 -i ../stable-rust.patch
 
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
