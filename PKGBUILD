@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.11.0 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=openchamber-desktop-bin
 pkgver=2.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -43,7 +43,12 @@ conflicts=('openchamber-bin'
 optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without one'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+            'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode on Broadwell and newer'
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
+            'libva: VA-API frontend for Chromium hardware video decode (libva.so.2, libva-drm.so.2)'
+            'libva-intel-driver: legacy Intel VA-API driver (i965_drv_video.so) for hardware video decode on Haswell and older'
+            'libva-nvidia-driver: VA-API frontend for NVIDIA NVDEC (nvidia_drv_video.so) on NVIDIA GPUs'
+            'networkmanager: org.freedesktop.NetworkManager network state notifications'
             'pipewire: media server for audio playback and voice capture (libpipewire and libpulse clients)'
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
