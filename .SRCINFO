@@ -1,6 +1,6 @@
 pkgbase = oss-cad-suite-build-bin
 	pkgdesc = Nightly builds of open-source FPGA tools
-	pkgver = 20261206
+	pkgver = 20261220
 	pkgrel = 1
 	url = https://github.com/YosysHQ/oss-cad-suite-build
 	install = path.install
@@ -14,9 +14,9 @@ pkgbase = oss-cad-suite-build-bin
 	options = !strip
 	source = path.install
 	sha256sums = 478fef6781eeda227e7b4b0a560ff9ab5b7a55ed5ba904eca84d69a3a473181e
-	source_x86_64 = https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-06/oss-cad-suite-linux-x64-20261206.tgz
-	sha256sums_x86_64 = 887e88efc5dce62d18823d8a0a9d68c4c822c5a69fd81fe47072bdc4048cfdf5
-	source_aarch64 = https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-06/oss-cad-suite-linux-arm64-20261206.tgz
-	sha256sums_aarch64 = 384358e35c8a0f1ac1389a82e6489418c2a50445891fdfc4e1c33b0fc12270e9
+	source_x86_64 = https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-20/oss-cad-suite-linux-x64-20261220.tgz
+	sha256sums_x86_64 = 0a72cf8a947889e1852a773f7ae357d2b493005781ddbae2eeda23849d35eb1c
+	source_aarch64 = https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-20/oss-cad-suite-linux-arm64-20261220.tgz
+	sha256sums_aarch64 = 54fbfbb23a5cc493e5daeb8a3914c357a8c864c67aa79c6b1edd4ac5b003afe1
 
 pkgname = oss-cad-suite-build-bin
