@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=an-anime-game-launcher
-pkgver=3.19.8
-pkgrel=2
+pkgver=3.19.9
+pkgrel=1
 pkgdesc="A Launcher for a specific anime game with auto-patching, discord rpc and time tracking"
 arch=('x86_64')
 url="https://github.com/an-anime-team/an-anime-game-launcher"
@@ -14,12 +14,12 @@ optdepends=(
 	 'gamescope: Micro-Compositor'
 	 'gamemode: CPU Scaling Control')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ce4ebe5c1e3654e1ebe02ce7d4a65653fe5707deceaaa2b5ee2945cb83dffa6d')
+sha256sums=('3609aa060202d94af953adb0acdda341b656f0e0346988a37ce4183a20e9f1e5')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
-    	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    	cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
