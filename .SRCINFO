@@ -1,6 +1,6 @@
 pkgbase = tfstate-lookup-bin
 	pkgdesc = Look up resource attributes in Terraform state
-	pkgver = 1.12.3
+	pkgver = 1.13.0
 	pkgrel = 1
 	url = https://github.com/fujiwara/tfstate-lookup
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tfstate-lookup-bin
 	provides = tfstate-lookup
 	conflicts = tfstate-lookup
 	options = !debug
-	source_x86_64 = tfstate-lookup-bin-1.12.3-x86_64.tar.gz::https://github.com/fujiwara/tfstate-lookup/releases/download/v1.12.3/tfstate-lookup_1.12.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9c0098ad109f2b65ad96fdc2f5483aa589cf6cfe6c070d7c212209f2389fbe25
-	source_aarch64 = tfstate-lookup-bin-1.12.3-aarch64.tar.gz::https://github.com/fujiwara/tfstate-lookup/releases/download/v1.12.3/tfstate-lookup_1.12.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3eb5074918c4a6d6701be3e74af9d2a93d763bde6cbef7f2f6fa7fd655986efd
+	source_x86_64 = tfstate-lookup-bin-1.13.0-x86_64.tar.gz::https://github.com/fujiwara/tfstate-lookup/releases/download/v1.13.0/tfstate-lookup_1.13.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ee71ee627e75a7d66a43d01c5fbaf0cbc3831f74dca284bcd0a2aef530fcfa42
+	source_aarch64 = tfstate-lookup-bin-1.13.0-aarch64.tar.gz::https://github.com/fujiwara/tfstate-lookup/releases/download/v1.13.0/tfstate-lookup_1.13.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 242ef61519e3ddea3e718ad5381c05af5c58567cf1a0e8c773ba5022d72593a0
 
 pkgname = tfstate-lookup-bin
