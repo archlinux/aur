@@ -5,7 +5,7 @@ _pkgname=tie
 pkgname=${_pkgname}
 pkgdesc="A fast, mouse-friendly code editor for your terminal"
 
-pkgver=1.3.3
+pkgver=1.3.5
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,7 +22,7 @@ makedepends=('go')
 provides=("${_pkgname}")
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_pkgvername}.tar.gz")
-sha256sums=('847ef89f85a353dd46c72bd7e642cd9c31d514e7dbeee1ba6f6f8072a3992eac')
+sha256sums=('1d159693a42de002a1a0be636f6e5ea7546bbad2cbaf863a631cfb3c27bf346e')
 
 
 prepare() {
