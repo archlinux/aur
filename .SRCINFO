@@ -1,6 +1,6 @@
 pkgbase = penates
 	pkgdesc = Turn websites into desktop apps with their own window, icon and login
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/natetronn/penates
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = penates
 	optdepends = xdg-utils: open links and downloads in your browser
 	conflicts = penates-bin
 	options = !lto
-	source = penates-0.1.5.tar.gz::https://github.com/natetronn/penates/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = 14d42204f132d4dc60029c96340959c2fa9a2bc8bc72dd37ab86ff9d5f948695
+	source = penates-0.1.6.tar.gz::https://github.com/natetronn/penates/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = 3e40ffb320e853a9fe8f08b767b3e78b1056290b88757550571e827b523d5cbd
 
 pkgname = penates
