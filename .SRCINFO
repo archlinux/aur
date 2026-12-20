@@ -1,6 +1,6 @@
 pkgbase = gistui
 	pkgdesc = A terminal UI for managing GitHub Gists
-	pkgver = 0.25.3
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/akunzai/gistui
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = gistui
 	depends = glibc
 	depends = libgcc
 	provides = gistui
-	source = gistui-0.25.3.tgz::https://github.com/akunzai/gistui/archive/v0.25.3.tar.gz
-	sha256sums = 02788a9dbebc314a9599f5134c6702d614e833c75d903a4564111a98be6ae287
+	source = gistui-0.26.0.tgz::https://github.com/akunzai/gistui/archive/v0.26.0.tar.gz
+	sha256sums = 69bd832cd6e86da9f91405888730d1493f6b68334ab1fd2367582f3a254a0d05
 
 pkgname = gistui
