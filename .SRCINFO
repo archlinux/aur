@@ -1,6 +1,6 @@
 pkgbase = trs80gp-bin
 	pkgdesc = A TRS-80 Model 1,2,3,4,12,16,6000,MC-10,Color Computer,DT-1,Videotex Emulator
-	pkgver = 2.5.8
+	pkgver = 2.5.9
 	pkgrel = 1
 	url = http://48k.ca/trs80gp.html
 	arch = x86_64
@@ -65,7 +65,7 @@ pkgbase = trs80gp-bin
 	depends = pango
 	depends = pixman
 	depends = tracker3
-	source = trs80gp-2.5.8.zip::http://48k.ca/trs80gp-2.5.8.zip
+	source = trs80gp-2.5.9.zip::http://48k.ca/trs80gp-2.5.9.zip
 	source = LICENSE
 	source = trs80gp.desktop
 	source = trs80gp.man
