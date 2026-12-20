@@ -23,12 +23,12 @@ _build=fa32a818
 _hostver=5.11.8.45417984
 _hostbuild=2cb2a2cb
 _electron=37.10.3
-_sandbox=5.14.4
+_sandbox=5.14.5
 _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=1
+pkgrel=2
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -91,14 +91,14 @@ sha256sums=(
 sha256sums_x86_64=(
   'c761395802140b5f37b2936208ad9f1079ec29e521f3386d81fc6bc63f34fd29'
   '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
-  '0f93ecfad60a75d7344ea35c4ee6c03c3b2f9ee69d35914ddb46cee98087684d'
+  '37e535a450ebb8a1ebc45cb2b86b2fc2f6e127e6cd41187e8e5a1750714212a2'
   '834fe6f1a07cecc42ffbd8ef263cc9a1eb08c515457ab1ca0121917cbb88ebe9'
   '1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce'
 )
 sha256sums_aarch64=(
   'c761395802140b5f37b2936208ad9f1079ec29e521f3386d81fc6bc63f34fd29'
   '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a'
-  '35c610f5b8debda07e81a8bb5bc3c2185b75ce09127a34794f43f2ca80fecc35'
+  '3f031662d1315edd26fdd0429f5511a48200842683044b831f5e1419862a15a1'
   '6651fa80faac30d822a9ee3e44f342db26f381110c5da5ef3b931eb8c7d4e704'
   '6287aa46b6c375d816e63ae66d024fbbfd70404825aabdfdf898a970871d2f4b'
 )
