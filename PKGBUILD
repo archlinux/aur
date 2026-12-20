@@ -1,7 +1,7 @@
 # Maintainer: username227 <gfrank227 at gmail dot com> 
 
 pkgname=deemix-gui
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='A GUI electron app for the deemix library. Download music from deezer.'
 url=https://github.com/bambanah/deemix
@@ -13,7 +13,7 @@ depends=('electron')
 makedepends=('git' 'dpkg' 'pnpm' 'cairo' 'zip' 'nvm')
 source=("git+https://github.com/bambanah/deemix#tag=${pkgname}@${pkgver}"
 		"desktop_patch.patch")
-b2sums=('ea5381fe6a48b40beecba36968268789a270ed42d1f03503cff221266e5e7cdab8e448694caa7ea6a2ba177721b1e5fa98454fbc18d0f1febc7db3e57a0ebae8'
+b2sums=('d184033faee60a11373a122c7f046ba44992d2f7aa6d829a782062d0b9e6c6d29c2b381ec0bf916c083f5848ce283aa3942b8ae4ec6a419d65a0b51bd4609727'
         '169cd20411165c1e1ef594c79ab19a76b46ea7ab78da07e7c348cb8f0348047c3b92666fbda0806e833c8f3862ea68095c1f1e8d8220656323351e0f65d6f1b1')
 options=('!strip')
 
