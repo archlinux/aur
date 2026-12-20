@@ -1,6 +1,6 @@
 pkgbase = ansible-dev-environment
 	pkgdesc = A pip-like install for ansible collections.
-	pkgver = 26.10.0
+	pkgver = 26.11.0
 	pkgrel = 1
 	url = https://github.com/ansible/ansible-dev-environment
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = ansible-dev-environment
 	depends = ansible-runner
 	depends = git
 	optdepends = ansible: check official ansible collections
-	source = ansible-dev-environment-26.10.0.tar.gz::https://github.com/ansible/ansible-dev-environment/archive/refs/tags/v26.10.0.tar.gz
-	sha256sums = acf58f7c7ca58cffb77ed67d28577a2f8c611f9139dd56462d924f6c887940f9
+	source = ansible-dev-environment-26.11.0.tar.gz::https://github.com/ansible/ansible-dev-environment/archive/refs/tags/v26.11.0.tar.gz
+	sha256sums = e1a345eb45d683e03182417fd10c454ce7815f4ab750f4cb37ceebf63fca8a97
 
 pkgname = ansible-dev-environment

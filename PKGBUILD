@@ -2,7 +2,7 @@
 
 _pkgname="ansible_dev_environment"
 pkgname="ansible-dev-environment"
-pkgver=26.10.0
+pkgver=26.11.0
 pkgrel=1
 pkgdesc="A pip-like install for ansible collections."
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=(python-{build,installer,pip,setuptools,setuptools-scm,wheel})
 checkdepends=('python-pytest')
 optdepends=('ansible: check official ansible collections')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('acf58f7c7ca58cffb77ed67d28577a2f8c611f9139dd56462d924f6c887940f9')
+sha256sums=('e1a345eb45d683e03182417fd10c454ce7815f4ab750f4cb37ceebf63fca8a97')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
