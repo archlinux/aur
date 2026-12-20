@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ko
 	pkgdesc = Korean language pack for Firefox Nightly
-	pkgver = 164.0a1.20261219.085230
+	pkgver = 164.0a1.20261219.213407
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ko
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ko-164.0a1.20261219.085230.xpi
-	source = firefox-nightly-i18n-ko-164.0a1.20261219.085230.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ko.langpack.xpi
-	sha256sums = 81be225aa599177a899c3479113d40fc46a919784894da4cea3c4e395873ac83
+	noextract = firefox-nightly-i18n-ko-164.0a1.20261219.213407.xpi
+	source = firefox-nightly-i18n-ko-164.0a1.20261219.213407.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ko.langpack.xpi
+	sha256sums = defa83a897ad6d9eca13e68b439f5dcd54171a0685119c412137f4cc1f711493
 
 pkgname = firefox-nightly-i18n-ko
