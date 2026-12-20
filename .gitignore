@@ -1,6 +1,11 @@
-*.zip
-*.pkg.tar.zst
-/README.md
-/LICENSE
-/src/
-/pkg/
+# 白名单模式：先忽略根目录下的所有内容
+/*
+
+# 再放行需要纳入版本控制的文件
+!/.SRCINFO
+!/.gitignore
+!/PKGBUILD
+!/rustfs.env
+!/systemd.service
+!/sysusers.conf
+!/tmpfiles.conf

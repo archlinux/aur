@@ -8,7 +8,8 @@ Wants=network-online.target
 # Requires=postgresql.service
 
 [Service]
-Type=notify
+Type=notify-reload
+ReloadSignal=SIGHUP
 NotifyAccess=main
 User=rustfs
 Group=rustfs
@@ -21,9 +22,12 @@ WorkingDirectory=/opt/rustfs
 # from RUSTFS_* variables. See `../config/rustfs.env` for an example template.
 EnvironmentFile=/etc/default/rustfs
 ExecStart=/usr/bin/rustfs server
+# Reload is synchronous via Type=notify-reload + ReloadSignal=SIGHUP (RELOADING=1 / MONOTONIC_USEC / READY=1).
+TimeoutReloadSec=120s
 
-# service log configuration
+# service log and state directories
 LogsDirectory=rustfs
+StateDirectory=rustfs
 StandardOutput=journal
 StandardError=journal
 
@@ -54,7 +58,7 @@ ProtectKernelModules=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true
 RestrictRealtime=true
-ReadWritePaths=/var/lib/rustfs /var/log/rustfs
+ReadWritePaths=/var/lib/rustfs /var/log/rustfs /etc/default/rustfs
 
 [Install]
 WantedBy=multi-user.target
