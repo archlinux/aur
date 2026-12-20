@@ -1,6 +1,6 @@
 # Maintainer: Dennis Blümer <dennis.bluemer@ducart.de>
 pkgname=resonance-bin
-pkgver=3.7.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc="A local-first, zero-account API client with excellent user experience"
 arch=('x86_64' 'aarch64')
@@ -23,9 +23,9 @@ source_x86_64=(
 source_aarch64=(
     "resonance-$pkgver-arm64.deb::https://github.com/db-mobile/resonance/releases/download/v$pkgver/resonance_${pkgver}_arm64.deb"
 )
-sha256sums=('3f3f55dd3b296bf0e61f495c459ba4e9c7828a1faf6262af2429a8bddfde76ff')
-sha256sums_x86_64=('2375e7af18aa469e5e04402aa8eccd9e3480dec4d7febbde80dbf42c4f454595')
-sha256sums_aarch64=('972053ac8d0d78b216d98617b0bf7fccc9a369e1583f6e1fd14ab03f3b11c86e')
+sha256sums=('5e6915623efff3bedc9102955b66ff07a4b060fb2dc905ec5d19b07d9bfc5240')
+sha256sums_x86_64=('81b2960eb830834cf52fea9283c3f1a169eba63d55bc6b75a57aad2faa846108')
+sha256sums_aarch64=('a053195f527da6a5a7f888a0c00d86149e1068db3adacd62144643300ba4673f')
 
 package() {
     # Detect architecture-specific .deb filename
