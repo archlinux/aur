@@ -3,7 +3,7 @@
 
 pkgname=python-skidl
 _name=${pkgname#python-}
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="A Python package for textually describing electronic circuit schematics."
 arch=(any)
@@ -37,7 +37,7 @@ options=('!emptydirs' '!strip' '!debug')
 install=
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 #source=("${_name}-${pkgver}.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('265f2b188a87c4e7190a46e08ac76e8e010b00232aef5093f5d801e062885b0e')
+sha256sums=('c1db37b035e6d62128385f65444d824a44f80cc7eab601c674e660c8996509a4')
 
 build() {
   cd "${srcdir}/${_name}-${pkgver}"
