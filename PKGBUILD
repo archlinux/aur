@@ -1,6 +1,6 @@
 # Maintainer: Nikita Kolmogorov <ubuntu@borodutch.com>
 pkgname=myground
-pkgver=0.1.118
+pkgver=0.1.119
 pkgrel=1
 pkgdesc='Self-hosting platform — hold your ground'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('docker')
 makedepends=('cargo' 'bun-bin')
 install=myground.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/backmeupplz/myground/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9ed770894e02cca73c698367cffff9b77048fbf254f8e3442257515f14d54936')
+sha256sums=('0dde2fb392ef2abe4d6a36a4640acefac57e857692655f10cb19340972550066')
 
 prepare() {
   cd "$pkgname-$pkgver"
