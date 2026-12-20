@@ -1,7 +1,7 @@
 pkgbase = backintime-gnome
 	pkgdesc = Native GNOME (GTK4 + libadwaita) frontend for Back In Time
 	pkgver = 0.5.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/gnacho/backintime-gnome
 	arch = any
 	license = GPL-2.0-or-later
@@ -14,6 +14,7 @@ pkgbase = backintime-gnome
 	depends = python-cairo
 	depends = glib2
 	depends = hicolor-icon-theme
+	depends = which
 	optdepends = backintime: D-Bus service helper for udev-based schedules
 	optdepends = cronie: cron-based automatic backups
 	optdepends = gocryptfs: encrypted profiles, where the engine supports them

@@ -2,7 +2,7 @@
 
 pkgname=backintime-gnome
 pkgver=0.5.4
-pkgrel=2
+pkgrel=3
 _commit=e54be0a5cfebf56c7d343827699b4a10ad95a041
 pkgdesc="Native GNOME (GTK4 + libadwaita) frontend for Back In Time"
 arch=(any)
@@ -21,8 +21,13 @@ optdepends=('backintime: D-Bus service helper for udev-based schedules'
 # why nothing ever broke, and namcap reports every one of them as an error
 # anyway: this is pure Python running /usr/bin/python, it imports
 # gi.repository.GLib, and it installs into /usr/share/icons/hicolor (#253).
+# which: the engine runs that binary while being imported, in
+# common/schedule.py, and Arch does not install it by default. Without
+# it the import raises and the app opens a window with no engine behind
+# it: measured, no profile, no snapshot list, no backup (#260). Upstream
+# should be using shutil.which; until then this costs one word.
 depends=(backintime-cli gtk4 libadwaita python python-gobject python-cairo glib2
-         hicolor-icon-theme)
+         hicolor-icon-theme which)
 makedepends=(gettext)
 # Named after the commit, not the version: makepkg reuses a download it
 # already has, and under the old name an archive of any commit ever built
