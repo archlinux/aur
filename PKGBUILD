@@ -5,7 +5,7 @@
 
 pkgname=git-wipe-git
 _pkgname=git-wipe
-pkgver=0.9.0.r0.gdef0e31
+pkgver=0.10.0.r0.ga409c3f
 pkgrel=1
 pkgdesc="Wipe out merged local branches and worktrees (git)"
 arch=('x86_64' 'aarch64')
