@@ -2,7 +2,7 @@
 
 pkgname=openecraft-bin
 _pkgname=openecraft
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="Electrical CAE editor for schematics, reports and 3D panel layout"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/OpenECraft-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('9c68353d2a41091b24d5ad73fd5f90ce763a464403c55df0f015d8aa6c446f5a')
+sha256sums_x86_64=('9a23d1e169497bc22388b1a794dbd983489739f1d3e98b54ae1b0cfe06bcb696')
 
 package() {
   cd "${_pkgname}-${pkgver}-linux-x86_64"
