@@ -1,7 +1,7 @@
 # Maintainer: Umar Alfarouk <medrivia@gmail.com>
 
 pkgname=relax-git
-pkgver=r6702.044548143
+pkgver=r6703.a1de1bddb
 pkgrel=1
 pkgdesc="Live compiler and JIT runtime for Rust: runs Cargo packages straight from source"
 arch=('x86_64')
