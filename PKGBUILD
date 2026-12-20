@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 
 _name='mesh-mini'
 pkgname="${_name}-git"
