@@ -1,6 +1,6 @@
 pkgbase = omnidotdev-fractal-cli-bin
 	pkgdesc = CLI for Fractal, the Omni deployment platform (pre-built)
-	pkgver = 0.1.0.18
+	pkgver = 0.1.0.19
 	pkgrel = 1
 	url = https://fractal.omni.dev
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = omnidotdev-fractal-cli-bin
 	conflicts = omnidotdev-fractal-cli
 	conflicts = fractal
 	options = !debug
-	source = omnidotdev-fractal-cli-bin-0.1.0.18-LICENSE.md::https://raw.githubusercontent.com/omnidotdev/fractal-cli/cli-v18/LICENSE.md
+	source = omnidotdev-fractal-cli-bin-0.1.0.19-LICENSE.md::https://raw.githubusercontent.com/omnidotdev/fractal-cli/cli-v19/LICENSE.md
 	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
-	source_x86_64 = omnidotdev-fractal-cli-bin-0.1.0.18::https://github.com/omnidotdev/fractal-cli/releases/download/cli-v18/fractal-linux-amd64
-	sha256sums_x86_64 = da018500a24352d5f4a1886dc8adfa5f0add9a35adc76b978d8385a7ddb9619f
-	source_aarch64 = omnidotdev-fractal-cli-bin-0.1.0.18::https://github.com/omnidotdev/fractal-cli/releases/download/cli-v18/fractal-linux-arm64
-	sha256sums_aarch64 = 769b8dacc8393a311fed1d6ff43ad7d396344fda5398253bd61a6c953b23c241
+	source_x86_64 = omnidotdev-fractal-cli-bin-0.1.0.19::https://github.com/omnidotdev/fractal-cli/releases/download/cli-v19/fractal-linux-amd64
+	sha256sums_x86_64 = c925b4b99b7eea07aeb740b14ecd07105a49f0e814a6de7b35b7cda330cba774
+	source_aarch64 = omnidotdev-fractal-cli-bin-0.1.0.19::https://github.com/omnidotdev/fractal-cli/releases/download/cli-v19/fractal-linux-arm64
+	sha256sums_aarch64 = c6e0ab12efafd3403b4e1cbce77d67cfdaab59d3923ac97f5f9b42c956c490f4
 
 pkgname = omnidotdev-fractal-cli-bin

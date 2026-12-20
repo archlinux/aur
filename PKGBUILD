@@ -5,7 +5,7 @@
 # printed by `fractal --version` as "(build N, <sha>)". The release workflow
 # rewrites pkgver and the checksums on every release
 pkgname=omnidotdev-fractal-cli-bin
-pkgver=0.1.0.18
+pkgver=0.1.0.19
 pkgrel=1
 pkgdesc="CLI for Fractal, the Omni deployment platform (pre-built)"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source=("${pkgname}-${pkgver}-LICENSE.md::https://raw.githubusercontent.com/omni
 source_x86_64=("${pkgname}-${pkgver}::${_release}/fractal-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}::${_release}/fractal-linux-arm64")
 sha256sums=('64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92')
-sha256sums_x86_64=('da018500a24352d5f4a1886dc8adfa5f0add9a35adc76b978d8385a7ddb9619f')
-sha256sums_aarch64=('769b8dacc8393a311fed1d6ff43ad7d396344fda5398253bd61a6c953b23c241')
+sha256sums_x86_64=('c925b4b99b7eea07aeb740b14ecd07105a49f0e814a6de7b35b7cda330cba774')
+sha256sums_aarch64=('c6e0ab12efafd3403b4e1cbce77d67cfdaab59d3923ac97f5f9b42c956c490f4')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}" "${pkgdir}/usr/bin/fractal"
