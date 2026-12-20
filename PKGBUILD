@@ -2,7 +2,7 @@
 # Build from the repo root: PKGDEST=dist SRCDEST=dist makepkg -si
 
 pkgname=clawd-pet
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Clawd mascot as a terminal Tamagotchi pet, with clawdsay cowfiles"
 url="https://github.com/code-irisnk/clawd-pet"
@@ -13,7 +13,7 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 checkdepends=('cowsay')
 optdepends=('cowsay: clawdsay command')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('93ab7dc403ebf71bd405cd5c79a0850132582b0d90c859b606e924afe9a672da')
+sha256sums=('94bf82fd14bb92f08152484cc29dbeb03847b942284a01e334964159917c36da')
 
 build() {
   cd "${pkgname}-${pkgver}"
