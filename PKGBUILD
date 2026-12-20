@@ -12,7 +12,7 @@ optdepends=(
     'noto-fonts-cjk: CJK brush-serif rendering for 碧巌録 header'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/blue-cliff-record-v$pkgver.tar.gz")
-sha256sums=('5ff135f7ed69c82ed6c579a763fbcb001cb58072ee9ce87cde4a0c8b5a36af5f')
+sha256sums=('45173cef5327a20579fc0876b04bdf82150b016ce918e3b3f9cef7d912402304')
 
 package() {
     cd "$srcdir/blue-cliff-record-v$pkgver"
