@@ -1,0 +1,5 @@
+/knobs
+/pkg
+/src/
+/build.sh
+/*.tar.zst
