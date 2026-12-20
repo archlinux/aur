@@ -1,42 +1,46 @@
 # Maintainer: cosct
-#
-# AUR binary package (pdf-compressor-bin): installs the .pkg.tar.zst published
-# on GitHub Releases — no Rust/Node toolchain needed at install time. The zst
-# is produced by the release workflow via scripts/build-arch-bundle.sh, the
-# same makepkg pipeline as a local `pnpm run tauri:arch`, so this package
-# cannot drift from the deb/appimage bundles.
-#
-# The release workflow fills in pkgver + sha256sums from the tagged release
-# and pushes this file (with a regenerated .SRCINFO) to the AUR.
-
+# AUR binary package: installs the native GPUI/CLI zst produced by
+# scripts/build-arch-bundle.sh. Release automation fills the checksum.
 pkgname=pdf-compressor-bin
-pkgver=0.10.0
+pkgver=1.0.0
 pkgrel=1
-pkgdesc='Local-first desktop PDF compressor built with Vue, Tauri, and Rust (GUI + headless CLI)'
+pkgdesc='Local-first native GPUI PDF compressor with a shared Rust engine and headless CLI'
 arch=('x86_64')
 url='https://github.com/cosct/pdf-compressor'
-license=('MIT')
+license=('MIT' 'Apache-2.0' 'ISC' 'Zlib' 'BSD' 'custom:IJG')
+# Direct ELF dependencies: libc/libm, libgcc_s, libxcb, libxkbcommon{,-x11}.
+# GPUI also loads Wayland, fontconfig/freetype and GPU backends at runtime.
+# Recheck the final release ELF when upgrading GPUI; no WebKit/GTK webview.
 depends=(
-  'gtk3'
-  'webkit2gtk-4.1'
+  'glibc'
+  'gcc-libs'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'fontconfig'
+  'freetype2'
+  'vulkan-icd-loader'
+  'libglvnd'
   'hicolor-icon-theme'
 )
 optdepends=(
   'libnotify: desktop notifications for the right-click quick-compress mode'
+  'xdg-desktop-portal: native file dialogs and desktop integration'
+  'vulkan-driver: GPU rendering with the Vulkan backend'
+  'ttf-dejavu: fallback fonts'
 )
 makedepends=('libarchive')
 provides=('pdf-compressor')
 conflicts=('pdf-compressor')
-# Prebuilt binaries ship stripped already; install them byte-identical.
-options=(!strip)
-source=("${pkgname}-${pkgver}.zst::${url}/releases/download/v${pkgver}/pdf-compressor_${pkgver}_amd64.pkg.tar.zst")
-# Filled in by the release workflow with the sha256 of the released zst.
-sha256sums=('32df84fb82cdb8731061abd19f581ff51a5eb3e1a9573ec43bb0b53e927e5cd8')
+# Keep the verified release binaries byte-identical.
+options=(!strip !debug)
+source=("${pkgname}-${pkgver}.pkg.tar.zst::${url}/releases/download/v${pkgver}/pdf-compressor_${pkgver}_amd64.pkg.tar.zst")
+# Template placeholder only; release automation must replace this checksum.
+sha256sums=('01da5b20b777887609f66bb8eeb634ce8c0c8362447a1ea4b49460ddb1704524')
 
-# The zst is a plain tar — makepkg auto-extracts its contents (usr/, .PKGINFO,
-# .MTREE, .BUILDINFO) into srcdir.
 package() {
   cd "${srcdir}"
-  rm -f .PKGINFO .MTREE .BUILDINFO
+  # Copy the package payload, never the outer package manager metadata.
   cp -a usr "${pkgdir}/"
 }
