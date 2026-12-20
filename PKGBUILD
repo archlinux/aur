@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=firefox-extension-atria
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Minimal new tab page for Firefox with sandboxed plugins"
 arch=('any')
@@ -11,7 +11,7 @@ groups=('firefox-addons')
 depends=('firefox')
 makedepends=('nodejs' 'npm' 'zip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('544a31e7433ac5ea38b84b8a6e0809ca804cfa59f016e646dad733be4e1f95ae')
+sha256sums=('2039005d915fba5c8bac791c3d84a51a21907644a1f219af062b4676438f5b25')
 _id="atria@panahifarah.github.io"
 
 prepare() {
