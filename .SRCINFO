@@ -1,6 +1,6 @@
 pkgbase = doot
 	pkgdesc = A fast, simple and intuitive dotfiles manager that just gets the job done
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/pol-rivero/doot
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = doot
 	optdepends = diffutils: To display changes before overwriting a file
 	provides = doot
 	conflicts = doot
-	source = doot-0.7.0.tar.gz::https://github.com/pol-rivero/doot/archive/refs/tags/0.7.0.tar.gz
-	sha256sums = a15d04efdee1ecbf5bf668f9b32fc838b8e81fee6e1e4e82e8ca163040282f5b
+	source = doot-0.7.1.tar.gz::https://github.com/pol-rivero/doot/archive/refs/tags/0.7.1.tar.gz
+	sha256sums = 2a08e6d559012227e92d2863de69fc90d7c1b94dbf604d9567f76c16c889561e
 
 pkgname = doot

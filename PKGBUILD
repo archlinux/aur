@@ -1,6 +1,6 @@
 # Maintainer: Pol Rivero <aur at polrivero dot com>
 pkgname=doot
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A fast, simple and intuitive dotfiles manager that just gets the job done"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('git' 'go' 'sed')
 optdepends=('diffutils: To display changes before overwriting a file')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pol-rivero/doot/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a15d04efdee1ecbf5bf668f9b32fc838b8e81fee6e1e4e82e8ca163040282f5b')
+sha256sums=('2a08e6d559012227e92d2863de69fc90d7c1b94dbf604d9567f76c16c889561e')
 
 build() {
     tar -xzf "${pkgname}-${pkgver}.tar.gz"
