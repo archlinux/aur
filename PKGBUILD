@@ -2,7 +2,7 @@
 
 pkgname=capy-ai-bin
 _pkgname=capy-ai
-pkgver=0.4.6
+pkgver=0.13.1
 pkgrel=1
 pkgdesc="Capy runs your coding agents in the cloud"
 arch=('x86_64' 'aarch64')
@@ -50,8 +50,8 @@ source=("$_pkgname.desktop")
 source_x86_64=("$_pkgname-$pkgver-x86_64.AppImage::https://downloads.capy.ai/stable/capy-$pkgver-x86_64.AppImage")
 source_aarch64=("$_pkgname-$pkgver-aarch64.AppImage::https://downloads.capy.ai/stable/capy-$pkgver-arm64.AppImage")
 sha256sums=('db798f3d048bea2cee12a5e3b4adfcecd2bdc69c64e952aa7ccb08d294ae304e')
-sha256sums_x86_64=('7e8646ba869682cc1ed086274730bec579e405d681548553cfe0831577bd3c8e')
-sha256sums_aarch64=('b76b6ac1538317af1b6063d93c94e43c482998696677bdac0e239c69690b94d0')
+sha256sums_x86_64=('a6f874b846469fe485443d486aee9e00d7102a022ec5fa4baec6081aea39e0f7')
+sha256sums_aarch64=('6d78e5fe6798ca5fdb026ceed33ae2d28ed46d0029234e59a1ecc7c0f1159f2f')
 
 prepare() {
   rm -rf squashfs-root

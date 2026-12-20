@@ -1,6 +1,6 @@
 pkgbase = capy-ai-bin
 	pkgdesc = Capy runs your coding agents in the cloud
-	pkgver = 0.4.6
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://capy.ai
 	arch = x86_64
@@ -43,9 +43,9 @@ pkgbase = capy-ai-bin
 	options = !debug
 	source = capy-ai.desktop
 	sha256sums = db798f3d048bea2cee12a5e3b4adfcecd2bdc69c64e952aa7ccb08d294ae304e
-	source_x86_64 = capy-ai-0.4.6-x86_64.AppImage::https://downloads.capy.ai/stable/capy-0.4.6-x86_64.AppImage
-	sha256sums_x86_64 = 7e8646ba869682cc1ed086274730bec579e405d681548553cfe0831577bd3c8e
-	source_aarch64 = capy-ai-0.4.6-aarch64.AppImage::https://downloads.capy.ai/stable/capy-0.4.6-arm64.AppImage
-	sha256sums_aarch64 = b76b6ac1538317af1b6063d93c94e43c482998696677bdac0e239c69690b94d0
+	source_x86_64 = capy-ai-0.13.1-x86_64.AppImage::https://downloads.capy.ai/stable/capy-0.13.1-x86_64.AppImage
+	sha256sums_x86_64 = a6f874b846469fe485443d486aee9e00d7102a022ec5fa4baec6081aea39e0f7
+	source_aarch64 = capy-ai-0.13.1-aarch64.AppImage::https://downloads.capy.ai/stable/capy-0.13.1-arm64.AppImage
+	sha256sums_aarch64 = 6d78e5fe6798ca5fdb026ceed33ae2d28ed46d0029234e59a1ecc7c0f1159f2f
 
 pkgname = capy-ai-bin
