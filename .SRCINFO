@@ -1,0 +1,22 @@
+pkgbase = runecord-git
+	pkgdesc = Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)
+	pkgver = 0.1.0.r67.g555e2b3
+	pkgrel = 1
+	url = https://github.com/chess10kp/runecord
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = dbus
+	depends = systemd-libs
+	depends = vulkan-icd-loader
+	depends = libxkbcommon
+	depends = wayland
+	optdepends = gnome-keyring: store the login token in the system keyring
+	optdepends = kwallet: store the login token in the system keyring
+	provides = runecord
+	conflicts = runecord
+	source = runecord::git+https://github.com/chess10kp/runecord.git
+	sha256sums = SKIP
+
+pkgname = runecord-git
