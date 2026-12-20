@@ -1,8 +1,8 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-cli-git
-pkgver=0.1.7.r0.gb53d81a393f0
-pkgrel=1
+pkgver=0.1.8.r0.g1d88678dcfa3
+pkgrel=2
 pkgdesc='iPod sync tool for music and music videos (CLI and daemon only)'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/iput'
@@ -39,7 +39,7 @@ build() {
 
 check() {
     cd "$srcdir"
-    QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+    QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -LE real-device
 }
 
 package() {
