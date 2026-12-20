@@ -1,21 +1,21 @@
 # Maintainer: ClaudeGontier
-# Paquet AUR bakaswipe-bin : binaire de l'archive Linux de la release GitHub.
-# Modèle : .github/workflows/aur.yml remplit pkgver + sha256 et pousse sur l'AUR à chaque release.
+# AUR package bakaswipe-bin: binary from the GitHub release's Linux archive.
+# Template: .github/workflows/aur.yml fills in pkgver + sha256 and pushes to the AUR on every release.
 pkgname=bakaswipe-bin
 _pkgname=bakaswipe
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
-pkgdesc="Remplis ta liste MyAnimeList en swipant (Wayland natif)"
+pkgdesc="Fill your MyAnimeList list by swiping (native Wayland)"
 arch=('x86_64')
 url="https://github.com/ClaudeGontier/BakaSwipe-Rebirth"
 license=('GPL-3.0-only')
 depends=('fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libxkbcommon' 'wayland')
-optdepends=('xdg-utils: ouvrir la page de connexion MyAnimeList dans le navigateur')
+optdepends=('xdg-utils: open the MyAnimeList sign-in page in the browser')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!debug' '!strip')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums_x86_64=('98fe2c5d1ca84aa474860ccdb49ab30558bc5019fe307fc165e4ffecc4958ba1')
+sha256sums_x86_64=('e789a312118277d75cd8a47928293f7ad71601bb8b145c3c683a1f5623c865c9')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"

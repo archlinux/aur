@@ -1,6 +1,6 @@
 pkgbase = bakaswipe-bin
-	pkgdesc = Remplis ta liste MyAnimeList en swipant (Wayland natif)
-	pkgver = 2.0.0
+	pkgdesc = Fill your MyAnimeList list by swiping (native Wayland)
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/ClaudeGontier/BakaSwipe-Rebirth
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = bakaswipe-bin
 	depends = libglvnd
 	depends = libxkbcommon
 	depends = wayland
-	optdepends = xdg-utils: ouvrir la page de connexion MyAnimeList dans le navigateur
+	optdepends = xdg-utils: open the MyAnimeList sign-in page in the browser
 	provides = bakaswipe
 	conflicts = bakaswipe
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/ClaudeGontier/BakaSwipe-Rebirth/releases/download/v2.0.0/bakaswipe-2.0.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 98fe2c5d1ca84aa474860ccdb49ab30558bc5019fe307fc165e4ffecc4958ba1
+	source_x86_64 = https://github.com/ClaudeGontier/BakaSwipe-Rebirth/releases/download/v2.0.1/bakaswipe-2.0.1-x86_64-linux.tar.gz
+	sha256sums_x86_64 = e789a312118277d75cd8a47928293f7ad71601bb8b145c3c683a1f5623c865c9
 
 pkgname = bakaswipe-bin
