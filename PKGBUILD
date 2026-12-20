@@ -1,7 +1,7 @@
 # Maintainer: Giovanni Harting <539@idlegandalf.com>
 
 pkgname=alhp-mirrorlist
-pkgver=20260324
+pkgver=20261220
 pkgrel=1
 pkgdesc='ALHP mirror list for use by pacman'
 arch=(any)
@@ -13,7 +13,7 @@ backup=(
 )
 makedepends=(git)
 source=("git+$url#tag=$pkgver")
-b2sums=('93a64d29e4c427850e172a6165ebdaace9c82a1e62bd7deb00f16a145c99c63cbb72fa57aa5bc4e404efb9585904db63a3be2cbaf96bf4f58aaff8a71d75d49a')
+b2sums=('eb62585fd16eb260d98297bb239b3605f726e723362b5b1ca8b3618bf111687fcbc976da077338f97dcd19029e1fe8357707cb7cc3948bacbd8047589d9662de')
 
 package() {
   install -Dm644 alhp-mirrorlist/mirrorlist "$pkgdir"/etc/pacman.d/alhp-mirrorlist
