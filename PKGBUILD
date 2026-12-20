@@ -2,7 +2,7 @@
 
 pkgbase=linux-mnt-reform-bin
 pkgname=('linux-mnt-reform-bin' 'linux-mnt-reform-bin-headers')
-pkgver=7.3.9.reform2
+pkgver=7.3.10.reform1
 pkgrel=1
 _base_kernel_version="${pkgver%%.reform*}"
 # The kernel always reports three numbers: 7.4 is 7.4.0.
@@ -33,17 +33,17 @@ source_riscv64=(
 )
 sha256sums=(
   '19f4c4f1606daa548e5b8b9f007f76f11b57a205f6fb8217540858eafe132ee7'
-  'e67292e80ff9e96de895d59470394956ae7d438ec1f9cb5520c99b083906dba7'
+  '1ece7d785fa766c830a99d6425add2709a88616d3043aa6db4705d76ce7dd08a'
   '24e36fc74f7aa27fe699e5eac923c14ae80c7bc85038cfab3d8cd93148d7cb3e'
-  'b0e161c6a6194d6b7764785c643ec6d0d5c220a01ab5d469727b47fe36dd564d'
+  'eb8f8a4ca1dd8de8cea8a147dccdc8d5eb04480eabe0ebed52543f960cf1d05d'
 )
 sha256sums_aarch64=(
-  'c915b85beacd6047da5d2505790512d24146130d89ee2c569118dd1e73cb7dfa'
-  'a135dd254d8847a8445764eb42469f56113663e1f80c0c7c824b11433f17deaf'
+  '0915799cf8428db81fda5446af495f7051a7ea4a5727ce79eefebef311be4a3b'
+  'a5271cc45e3bed09cef90e9db6279c8f73aa8d1607f3813bfb4935336bb3fdd9'
 )
 sha256sums_x86_64=(
-  '2b0520f345e06946bc90d3effb431c6eed344d3235af46e2d7e83879eb763c50'
-  'ed909d1e3fe932861f40683282bfcdb5bdece6313cc9bfbeac4b968706a29ec1'
+  '7d849a17d81bdc1bb2047212b80af879f844cf65fc271f0696a9747ddad1c8bb'
+  'fad8f52ab08baabd3bdc457e1fbdbfe5616142f09ba8ae98b7ed8e23b129da85'
 )
 sha256sums_riscv64=(
   '0000000000000000000000000000000000000000000000000000000000000000'
