@@ -1,0 +1,16 @@
+pkgbase = zotp
+	pkgdesc = Zero-dependency RFC 6238 TOTP authenticator CLI written in Zig
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/crabvk/zotp
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = zig>=0.17.1
+	optdepends = wl-clipboard: copy TOTP codes to clipboard on Wayland
+	optdepends = xclip: copy TOTP codes to clipboard on X11
+	optdepends = xsel: copy TOTP codes to clipboard on X11
+	source = zotp-0.1.0.tar.gz::https://github.com/crabvk/zotp/archive/refs/tags/0.1.0.tar.gz
+	b2sums = a6df39101cb20b0342a535a49cde9556e90f0ed6416523ef0737f7b57272614c7006ff93f9fb78afadce44e1cd3aff6d64175f8b948e2d60d280ae185cf7cf91
+
+pkgname = zotp
