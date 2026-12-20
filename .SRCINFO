@@ -1,6 +1,6 @@
 pkgbase = python-stackslib
 	pkgdesc = UNO card game engine and multiplayer server
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/workonfire/stackslib
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = python-stackslib
 	makedepends = meson
 	depends = python
 	depends = python-websockets
-	source = stackslib-1.2.1.tar.gz::https://github.com/workonfire/stackslib/archive/refs/tags/1.2.1.tar.gz
-	sha256sums = 9df3635a375321e1debd112dac49048e5a3b17f2e91b00767db7b8de141dc937
+	source = stackslib-1.2.2.tar.gz::https://github.com/workonfire/stackslib/archive/refs/tags/1.2.2.tar.gz
+	sha256sums = 5cd825c3acdafd6449ccc7f6dbd7688c6ad2664432f9b44e59482221fe44ddfe
 
 pkgname = python-stackslib
