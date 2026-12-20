@@ -1,6 +1,6 @@
 pkgbase = shotori-git
 	pkgdesc = Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (git)
-	pkgver = 0.21.0.r0.g7046a43
+	pkgver = 0.21.1.r0.g6bfefd1
 	pkgrel = 1
 	url = https://shotori.mengh04.top
 	arch = x86_64
