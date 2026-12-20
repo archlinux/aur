@@ -3,7 +3,7 @@
 
 set -u
 pkgname='camlpdf'
-_pkgver='2.9.3'
+_pkgver='2.9.4'
 pkgver="${_pkgver//atchlevel/}"
 pkgver="${pkgver//-/.}"
 pkgrel='1'
@@ -13,11 +13,11 @@ url="https://github.com/johnwhitington/camlpdf"
 license=('LGPL-2.1-or-later')
 depends=('glibc')
 makedepends=('ocaml-findlib')
-options=('!makeflags' 'staticlibs')
+options=('!makeflags' 'staticlibs' '!debug')
 _srcdir="camlpdf-${_pkgver}"
 source=("${_srcdir}.tar.gz::https://github.com/johnwhitington/camlpdf/archive/v${_pkgver}.tar.gz")
-md5sums=('cfcf413fc92e65e28a012444e6ca2711')
-sha256sums=('b90f79dacd9cfbae140581c8548b3d2e5cdda7176ce62d2724e616f94750f6cb')
+md5sums=('69f874eef2104993564893c927457302')
+sha256sums=('7537e41ca837f0f0eeeee9b29b7a074cd566dbca8d5bad165b1bc3f3ef5745ec')
 
 _setvars() {
   _OCAMLFIND_DESTDIR="${pkgdir}/$(ocamlfind printconf destdir)"
