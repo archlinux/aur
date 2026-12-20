@@ -51,4 +51,11 @@ for (const skill of fs.readdirSync(skillsDir)) {
   written++;
 }
 
+// 一个都没写到说明上游改了技能清单布局，此时补丁等于没打；让构建失败而不是
+// 静默产出缺少 linux 依赖清单的包。
+if (written === 0) {
+  console.error('no <skill>/dependencies.json found under the skills dir');
+  process.exit(1);
+}
+
 console.log(`linux skill manifests written: ${written}`);

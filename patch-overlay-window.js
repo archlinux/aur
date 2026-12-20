@@ -130,6 +130,55 @@ function main() {
       throw new Error(`replacement verification failed in ${target.rel}`);
     }
   }
+  // 补丁落点必须是 Electron 真正加载的模块。上游若把 bootstrap.js 的
+  // import 目标换掉、或把浮层实现搬进别的分片，按内容仍能找到文件，
+  // 但那个文件永远不会被加载 —— 补丁静默失效。这里从 package.json 的
+  // main 出发沿 require/import 做可达性 BFS，不可达就让构建失败。
+  const byRel = new Map(packed.map((item) => [item.rel, item]));
+  const moduleText = (rel) => {
+    const item = byRel.get(rel);
+    if (!item || !/\.(js|cjs|mjs)$/.test(rel)) return null;
+    return readEntry(fd, dataOffset, item.entry).toString('utf8');
+  };
+  const specifierRe =
+    /(?:require|import)\s*\(\s*["'`](\.[^"'`]*)["'`]\s*\)|(?:from|import)\s*["'`](\.[^"'`]*)["'`]/g;
+  const pkgItem = byRel.get('package.json');
+  if (!pkgItem) throw new Error('package.json missing from asar');
+  const mainRel = JSON.parse(
+    readEntry(fd, dataOffset, pkgItem.entry).toString('utf8')
+  ).main.replace(/^\.\//, '');
+  const reachable = new Set();
+  const queue = [mainRel];
+  while (queue.length) {
+    const rel = queue.shift();
+    if (reachable.has(rel)) continue;
+    reachable.add(rel);
+    const text = moduleText(rel);
+    if (text === null) continue;
+    for (const match of text.matchAll(specifierRe)) {
+      const spec = match[1] || match[2];
+      const dir = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : '';
+      const parts = (dir ? dir.split('/') : []).concat(spec.split('/'));
+      const resolved = [];
+      for (const part of parts) {
+        if (part === '.' || part === '') continue;
+        if (part === '..') resolved.pop();
+        else resolved.push(part);
+      }
+      const base = resolved.join('/');
+      const candidate = [base, `${base}.js`, `${base}.cjs`, `${base}.mjs`, `${base}/index.js`]
+        .find((p) => byRel.has(p) && !reachable.has(p));
+      if (candidate) queue.push(candidate);
+    }
+  }
+  if (!reachable.has(target.rel)) {
+    throw new Error(
+      `overlay bundle ${target.rel} is not reachable from ${mainRel} ` +
+        `(only ${reachable.size} modules loaded); the patch would have no effect`
+    );
+  }
+  console.log(`  load-path check: ${target.rel} reachable from ${mainRel} (${reachable.size} modules)`);
+
   const patched = Buffer.from(source, 'utf8');
   console.log(`  patched ${target.rel} (${targetBuf.length} -> ${patched.length} bytes)`);
 
