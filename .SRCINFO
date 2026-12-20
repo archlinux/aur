@@ -1,21 +1,20 @@
 pkgbase = obs-backgroundremoval-git
 	pkgdesc = Background removal plugin for OBS studio
-	pkgver = 1.4.1.r13.gc097c67
+	pkgver = 2.1.0.r0.gca22937
 	pkgrel = 1
 	url = https://github.com/royshil/obs-backgroundremoval
 	arch = x86_64
-	license = GPL-3.0-or-later
+	license = GPL-3.0-or-later AND Apache-2.0 AND CC0-1.0
 	makedepends = cmake
+	makedepends = git
 	makedepends = ninja
-	depends = curl
+	makedepends = simde
 	depends = obs-studio
-	depends = onnxruntime
-	depends = opencv
+	depends = qt6-base
 	provides = obs-backgroundremoval
-	provides = obs-backgroundremoval-debug
 	conflicts = obs-backgroundremoval
 	conflicts = obs-backgroundremoval-debug
-	source = obs-backgroundremoval::git+https://github.com/royshil/obs-backgroundremoval.git
+	source = obs-backgroundremoval-git::git+https://github.com/royshil/obs-backgroundremoval.git
 	sha256sums = SKIP
 
 pkgname = obs-backgroundremoval-git
