@@ -2,12 +2,12 @@
 
 pkgname=nanocr
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Screen-region and image OCR with PP-OCRv6 small on ONNX Runtime"
 arch=('x86_64')
 url="https://github.com/ayoubdya/nanocr"
 license=('MIT')
-options=('!lto')
+options=('!lto' '!debug')
 depends=('gcc-libs' 'glibc' 'tar')
 makedepends=('cargo')
 optdepends=(

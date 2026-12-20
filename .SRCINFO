@@ -1,7 +1,7 @@
 pkgbase = nanocr
 	pkgdesc = Screen-region and image OCR with PP-OCRv6 small on ONNX Runtime
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ayoubdya/nanocr
 	arch = x86_64
 	license = MIT
@@ -19,6 +19,7 @@ pkgbase = nanocr
 	optdepends = xclip: fallback clipboard tool
 	optdepends = xsel: fallback clipboard tool
 	options = !lto
+	options = !debug
 	source = nanocr-0.1.1.tar.gz::https://static.crates.io/crates/nanocr/nanocr-0.1.1.crate
 	sha256sums = 13cb88f37e84cc3808ea46e09589bcb7f426610c2493ec27fd846bbcfae638ac
 
