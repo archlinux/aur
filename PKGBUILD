@@ -57,6 +57,14 @@ prepare() {
         s/@electronversion@/${_electronversion}/g
         s/@appname@/qoder-cn/g
     " "${srcdir}/qoder-cn.sh" "${srcdir}/qoder-cn.js"
+    # 系统 electron 不认识本包放在 /usr/lib/qoder-cn 下的资源，全靠 qoder-cn.js
+    # 钩子改写 resourcesPath。启动脚本必须 --require 它、钩子必须保留改写逻辑，
+    # 上游改动任一处都会让包静默失去功能，所以在这里直接让构建失败。
+    if ! grep -qF '"${_APPDIR}/qoder-cn.js"' "${srcdir}/qoder-cn.sh" ||
+        ! grep -qF 'process.resourcesPath' "${srcdir}/qoder-cn.js"; then
+        echo "ERROR: 启动脚本未加载 qoder-cn.js 钩子，或钩子缺少 resourcesPath 重写" >&2
+        return 1
+    fi
     sed -i "s/\/opt\/${_pkgname}\///g" "${srcdir}/usr/share/applications/qoder-cn.desktop"
     # Upstream lists x-scheme-handler/qoder-cn twice in MimeType. Deduplicate so
     # desktop-file-validate stays quiet and file managers show one association.
