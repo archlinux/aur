@@ -1,0 +1,26 @@
+pkgbase = deskdive-bin
+	pkgdesc = Native Rust real-time voice and vision desktop control agent
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/lymvista/DeskDive
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	optdepends = grim: Wayland screen capture on wlroots compositors (Sway, Hyprland)
+	optdepends = spectacle: Wayland screen capture on KDE Plasma
+	optdepends = gst-plugins-base: ScreenCast capture via gst-launch-1.0 on GNOME
+	optdepends = gst-plugin-pipewire: PipeWire source for ScreenCast capture on GNOME
+	optdepends = xdg-desktop-portal: ScreenCast portal on Wayland (GNOME also needs xdg-desktop-portal-gnome)
+	optdepends = alsa-utils: arecord/aplay for local voice input and output
+	provides = deskdive
+	conflicts = deskdive
+	conflicts = deskdive-git
+	source_x86_64 = deskdive-0.4.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/lymvista/DeskDive/releases/download/v0.4.1/deskdive-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e4ee68918f1ed86cec87a62f3a5f2a192a8b5a0521c01ecdfff219a7a7921633
+	source_aarch64 = deskdive-0.4.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/lymvista/DeskDive/releases/download/v0.4.1/deskdive-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e53839cca419d195a6786e9c94ca76111413f28c63df96d8bc0191f2b11924f9
+
+pkgname = deskdive-bin
