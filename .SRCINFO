@@ -1,7 +1,7 @@
 pkgbase = svtplay-dl
 	pkgdesc = Media downloader for play sites (e.g. SVT Play)
-	pkgver = 4.211
-	pkgrel = 2
+	pkgver = 4.223
+	pkgrel = 1
 	url = https://github.com/spaam/svtplay-dl
 	arch = any
 	license = MIT
@@ -15,7 +15,7 @@ pkgbase = svtplay-dl
 	depends = ffmpeg
 	depends = python-yaml
 	optdepends = python-pysocks: proxy support
-	source = svtplay-dl-4.211.tar.gz::https://github.com/spaam/svtplay-dl/archive/4.211.tar.gz
-	sha256sums = 47f5386fbc22edc320649abb205e56af4319dbeaccea0f030218af8c111c4934
+	source = svtplay-dl-4.223.tar.gz::https://github.com/spaam/svtplay-dl/archive/4.223.tar.gz
+	sha256sums = f772860963142127006e2232c0b81a6b2299fdc13731f6ae71ee8b745c96f4c4
 
 pkgname = svtplay-dl
