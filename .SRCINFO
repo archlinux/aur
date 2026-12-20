@@ -1,0 +1,14 @@
+pkgbase = webdex-bin
+	pkgdesc = Router that picks the lightest headless browser engine for each page, under a memory cap
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/alfonsodg/webdex
+	arch = x86_64
+	license = MIT
+	provides = webdex
+	conflicts = webdex
+	options = !strip
+	source = https://github.com/alfonsodg/webdex/releases/download/v0.1.0/webdex-0.1.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums = 4f8a8170a88e9bbcd797a903115f729905da7cd1f711f24d117d3d7e7b342851
+
+pkgname = webdex-bin
