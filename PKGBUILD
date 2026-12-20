@@ -2,7 +2,7 @@
 _base=MPSPlots
 pkgname=python-${_base,,}
 pkgdesc="A matplotlib wrapper for defered plots and plotting styles"
-pkgver=1.9.6
+pkgver=1.9.8
 pkgrel=1
 arch=(any)
 url="https://github.com/MartinPdeS/${_base}"
@@ -11,7 +11,7 @@ depends=(python-pyvista)
 makedepends=(python-build python-installer python-setuptools-scm python-wheel)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('4d9566815803cd879d404c7dd412cc14e4d84e575b66c7b650bfde86db0f5cb071ad164982f89f7e3cb0d3ac261639fb94b9ef004ab2da02d95790c0f24514f6')
+sha512sums=('94121755a59f559e658df3f8fd913e55a2d3a122cf8220940f903e23236cca48e92fee2b6dd89b2739509b0270baf9e297b4eebe60387273b1b68b632e7cd19f')
 
 build() {
   cd ${_base}-${pkgver}
