@@ -1,6 +1,6 @@
 pkgbase = iput-bin
 	pkgdesc = iPod sync tool for music and music videos
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/iput
 	arch = x86_64
@@ -20,10 +20,11 @@ pkgbase = iput-bin
 	depends = sdl2
 	depends = glib2
 	depends = udisks2
+	depends = noto-fonts-cjk
 	optdepends = xdg-desktop-portal: choose folders and cover images in the app
 	optdepends = xdg-desktop-portal-gtk: file chooser for GTK-based desktops
 	optdepends = xdg-desktop-portal-kde: file chooser for KDE Plasma
-	provides = iput=0.1.7
+	provides = iput=0.1.8
 	provides = iput-cli
 	conflicts = iput
 	conflicts = iput-git
@@ -32,7 +33,7 @@ pkgbase = iput-bin
 	conflicts = iput-cli-git
 	options = !strip
 	options = !debug
-	source = https://github.com/atmosphera-dev/iput/releases/download/v0.1.7/iput-0.1.7-linux-x86_64.tar.gz
-	sha256sums = 9a4c2e9d266b7f4d7f7349e3e604d07c241783720596f4562c25d90d85857b19
+	source = https://github.com/atmosphera-dev/iput/releases/download/v0.1.8/iput-0.1.8-linux-x86_64.tar.gz
+	sha256sums = 5b3461c78bdf1d10be346fa373fe6d6cae7c0576684e0f1d0d0fa1cd236be377
 
 pkgname = iput-bin
