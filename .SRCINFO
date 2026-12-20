@@ -1,6 +1,6 @@
 pkgbase = endstate-bin
 	pkgdesc = Reinstall apps and restore settings on a fresh machine from one file
-	pkgver = 2.35.4
+	pkgver = 2.35.5
 	pkgrel = 1
 	url = https://github.com/Artexis10/endstate
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = endstate-bin
 	provides = endstate
 	conflicts = endstate
 	options = !debug
-	source = endstate-bin-2.35.4-LICENSE::https://raw.githubusercontent.com/Artexis10/endstate/v2.35.4/LICENSE
+	source = endstate-bin-2.35.5-LICENSE::https://raw.githubusercontent.com/Artexis10/endstate/v2.35.5/LICENSE
 	sha256sums = 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
-	source_x86_64 = endstate-bin-2.35.4-x86_64::https://github.com/Artexis10/endstate/releases/download/v2.35.4/endstate-linux-amd64
-	sha256sums_x86_64 = 6ae58b0b5d44f592c46f66382b2388b0341b0d7aa21199a76ddf34f09b232456
-	source_aarch64 = endstate-bin-2.35.4-aarch64::https://github.com/Artexis10/endstate/releases/download/v2.35.4/endstate-linux-arm64
-	sha256sums_aarch64 = b6682c3071a2ee9413b3290b82c2e69a7aaa2fb6529436d43345047ccfc457b0
+	source_x86_64 = endstate-bin-2.35.5-x86_64::https://github.com/Artexis10/endstate/releases/download/v2.35.5/endstate-linux-amd64
+	sha256sums_x86_64 = d5fd2d74aa8374953d75f1ba775acaef76eb6c946d19cc16ae386ed8cc8e741e
+	source_aarch64 = endstate-bin-2.35.5-aarch64::https://github.com/Artexis10/endstate/releases/download/v2.35.5/endstate-linux-arm64
+	sha256sums_aarch64 = bf0bb12faf516833a0d7bae48b94e06f39976035d43bc0974813360c7c602832
 
 pkgname = endstate-bin
