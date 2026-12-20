@@ -1,0 +1,20 @@
+pkgbase = minimalist-bin
+	pkgdesc = Prebuilt terminal client for Todoist
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/flessan/minimalist
+	arch = x86_64
+	license = MIT
+	makedepends = libarchive
+	depends = bash
+	depends = ca-certificates
+	depends = gcc-libs
+	depends = glibc
+	depends = util-linux
+	provides = minimalist=0.6.1
+	conflicts = minimalist
+	options = !debug
+	source_x86_64 = minimalist-0.6.1-1-x86_64-root.tar.zst::https://github.com/flessan/minimalist/releases/download/v0.6.1/minimalist-0.6.1-1-x86_64-root.tar.zst
+	sha256sums_x86_64 = 0ac03b8be8671f12092f8e922fe9182fa761e177477886de4500fe01e29476d7
+
+pkgname = minimalist-bin
