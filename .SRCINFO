@@ -1,0 +1,25 @@
+pkgbase = assified-desktop-big-picture
+	pkgdesc = Steam Deck-style Big Picture with Gamescope and MangoApp on your existing desktop
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/assified-desktop-big-picture
+	arch = any
+	license = MIT
+	checkdepends = desktop-file-utils
+	depends = python
+	depends = python-pyqt6
+	depends = qt6-svg
+	depends = qt6-wayland
+	depends = gamescope
+	depends = xorg-xwayland
+	depends = mangohud
+	depends = steam
+	depends = procps-ng
+	depends = systemd
+	optdepends = libnotify: desktop notifications
+	optdepends = wayland-utils: Wayland diagnostics
+	optdepends = libkscreen: KDE display diagnostics
+	source = assified-desktop-big-picture-1.0.0.tar.gz::https://codeload.github.com/TheAssFoundation/assified-desktop-big-picture/tar.gz/refs/tags/v1.0.0
+	sha256sums = 1330edf4070f3a1b5e994c7cea42a08748a202f471437059e1696fc7d32703ad
+
+pkgname = assified-desktop-big-picture
