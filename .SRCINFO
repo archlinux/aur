@@ -1,0 +1,15 @@
+pkgbase = r-carrier
+	pkgdesc = Isolate Functions for Remote Execution
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://cran.r-project.org/package=carrier
+	arch = any
+	license = MIT
+	depends = r-lobstr
+	depends = r-rlang
+	optdepends = r-testthat
+	source = https://cran.r-project.org/src/contrib/carrier_0.4.0.tar.gz
+	md5sums = 38bb86eb07cdddf511ace86ce2cffa0e
+	b2sums = 8ecbca61149b9a0bd72352168c7226f770145f30fa77ae636ad3a3b041cf28c4d3947c51e1b811e1c4d86b5792278798875171957b98e1b0f64675831d6a54f6
+
+pkgname = r-carrier
