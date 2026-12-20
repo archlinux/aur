@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nowen-video-bin
-pkgver=1.3.8
+pkgver=1.3.9
 pkgrel=1
 pkgdesc="Self-hosted media server with TMDb metadata and HLS streaming"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nowen-video-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nowen-video-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('136d10f531959d9dc766e641c53af85fa27c2c55d890fc81134efb68d04902f4')
-sha256sums_aarch64=('fa835e97a855256fe935b6a0e0b8335ef794f1df2e1706d0db31c686dadc623a')
+sha256sums_x86_64=('670a632a82d4fab31d86d9a8c210bc2307d6dad726b38d833e422cd5f5750b88')
+sha256sums_aarch64=('ad7383ef8ec5a2cad63f93ed45b3f9caef4e31fde2e6f60645d6632138137828')
 
 package() {
   install -Dm755 "./nowen-video" "${pkgdir}/usr/bin/nowen-video"
