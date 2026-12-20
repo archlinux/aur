@@ -2,9 +2,9 @@
 # Contributor: KVT ICT <hephaestus@noreply.kvt.nl> (maintainer of kvt version)
 
 pkgname=rusty-teams
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
-_commit=7c0d7e3a0f78ee1264b4c98f6bffcb3f2043e686
+_commit=7e1ad6c0841b88401548415456709b45fc1c8ac4
 _webrtc_tag=webrtc-89d790b
 pkgdesc='A fast, native Microsoft Teams client written in Rust'
 arch=('x86_64')
@@ -40,7 +40,7 @@ makedepends=(
 )
 optdepends=(
   'libpipewire: Wayland screen sharing in calls'
-  'libva: VA-API hardware-accelerated video encoding in calls'
+  'libva: VA-API hardware-accelerated video encoding and decoding in calls'
   'libxcomposite: X11 screen capture in calls'
   'libxdamage: X11 screen capture in calls'
   'libxext: X11 screen capture in calls'
@@ -56,7 +56,7 @@ source=(
   "$pkgname::git+https://github.com/danieldaeschle/rusty-teams.git#tag=v${pkgver}"
   "webrtc-linux-x64-release-${_webrtc_tag}.zip::https://github.com/livekit/rust-sdks/releases/download/${_webrtc_tag}/webrtc-linux-x64-release.zip"
 )
-sha256sums=('ec147c27d01a5b720b1dbb394dadf62d381807b2c0aed3aab77861df0e59d7d4'
+sha256sums=('76b82439240c3031c5fe625e8338ab46daf129b4eb451534d42ec135446ed61a'
             'b167adad5291cea0e4d66a0454d9d52d2ad714e6b0ed70f4410317d3ebde70c5')
 
 prepare() {
