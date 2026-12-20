@@ -1,7 +1,7 @@
 # Maintainer: Ait contributors <https://github.com/ait-app/ait>
 
 pkgname=ait-bin
-pkgver=0.3.23
+pkgver=0.3.24
 pkgrel=1
 pkgdesc='Local-first multi-agent manager with an Electron desktop and Rust daemon'
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=(
 )
 noextract=("${_appimage}")
 sha256sums=(
-  'b858f2d25cae320cc5e3e2cc997207be8f2502ab3231b4dbe76adee96569eadf'
+  '3cd4614070a95e1dc01ffc63ec8acfe2114363d5d6e3e817e77f0a408b9947a9'
   'c046b482bf9d9ba6ce161a6b242fa506798e908b5b5dfbf5e27776558e803cc0'
 )
 
