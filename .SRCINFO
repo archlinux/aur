@@ -1,23 +1,21 @@
 pkgbase = hyprlarp
-	pkgdesc = Hyprland terminal video viewer with adaptive dynamic layout.
-	pkgver = 0.1.2
+	pkgdesc = Synchronized video rendering across Kitty terminals on Hyprland
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/AmmarSyamil/HyprLarp
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
-	makedepends = pkgconf
 	makedepends = nlohmann-json
 	depends = qt6-base
 	depends = ffmpeg
 	depends = opencv
 	depends = simdjson
-	depends = sh4lt
 	depends = hyprland
 	depends = kitty
 	depends = gcc-libs
 	depends = glibc
-	source = hyprlarp-0.1.2.tar.gz::https://github.com/AmmarSyamil/HyprLarp/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = c3451c69bfc720e0d50e76271f53677912f248324a3a0fa34c98e787c658dbb6
+	source = hyprlarp-1.0.0.tar.gz::https://github.com/AmmarSyamil/HyprLarp/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 4f8834e2f514062a84d7c0f28b2d0465f01b0adf99c06856abba799c65ecad44
 
 pkgname = hyprlarp
