@@ -1,7 +1,7 @@
 # Maintainer: Yufan You <ouuansteve at gmail>
 
 pkgname=pomchat-bin
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 provides=('pomchat')
 conflicts=('pomchat')
@@ -15,7 +15,7 @@ source=(
     "$url/raw/refs/tags/v$pkgver/LICENSE"
     "pomchat.desktop"
 )
-sha256sums=('acd473ba01eb9af4ce451ac8ceb2b5d3269441b3a40706167827432a45cf886c'
+sha256sums=('4d44a05d1eb7b5797eee79558e579c1294ca2f0806b13a926b0fcf78e533516c'
             '6f83a3354bd403442a0391078b470b471c611157c5246061367ba9a93dd34836'
             '0440b7b0ecf812c826c12693f37eae6d7f1703130bd8409a8af170e2719c667f')
 

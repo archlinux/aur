@@ -1,6 +1,6 @@
 pkgbase = pomchat-bin
 	pkgdesc = 通过本地音频 + ASS字幕实现即时通讯聊天渲染并导出视频的桌面工具
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/AlanWanco/PomChat
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = pomchat-bin
 	makedepends = imagemagick
 	provides = pomchat
 	conflicts = pomchat
-	source = https://github.com/AlanWanco/PomChat/releases/download/v0.7.2/PomChat-0.7.2-linux-x64.tar.gz
-	source = https://github.com/AlanWanco/PomChat/raw/refs/tags/v0.7.2/LICENSE
+	source = https://github.com/AlanWanco/PomChat/releases/download/v0.7.3/PomChat-0.7.3-linux-x64.tar.gz
+	source = https://github.com/AlanWanco/PomChat/raw/refs/tags/v0.7.3/LICENSE
 	source = pomchat.desktop
-	sha256sums = acd473ba01eb9af4ce451ac8ceb2b5d3269441b3a40706167827432a45cf886c
+	sha256sums = 4d44a05d1eb7b5797eee79558e579c1294ca2f0806b13a926b0fcf78e533516c
 	sha256sums = 6f83a3354bd403442a0391078b470b471c611157c5246061367ba9a93dd34836
 	sha256sums = 0440b7b0ecf812c826c12693f37eae6d7f1703130bd8409a8af170e2719c667f
 
