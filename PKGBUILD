@@ -4,7 +4,7 @@
 # Contributor: Eric Le Lay <contact@elelay.fr>
 
 pkgname=ansifilter
-pkgver=2.24
+pkgver=2.25
 pkgrel=1
 pkgdesc="remove or convert ANSI codes to another format"
 arch=('i686' 'x86_64' 'pentium4' 'i486' 'aarch64')
@@ -13,7 +13,7 @@ license=('GPL3')
 depends=('glibc' 'gcc-libs')
 options=(!debug)
 source=("https://gitlab.com/saalen/ansifilter/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.bz2")
-sha256sums=('e1f2ae665e49631c30f483e9048d4f6c7fc6f4854d945fbe3c68995c6bf5ec65')
+sha256sums=('0983063e7897014105c6e6f9b86bfd465578facf9f8ddb63909d55bdb5285604')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
