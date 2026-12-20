@@ -1,7 +1,7 @@
 pkgbase = plasma-theme-master
 	pkgdesc = Daemon and GUI to generate/synchronize and control theme dynamically across KDE Plasma and universal applications
-	pkgver = 2.1.0
-	pkgrel = 2
+	pkgver = 2.1.5
+	pkgrel = 1
 	url = https://github.com/SonOfMithras/plasma-theme-master
 	install = plasma-theme-master.install
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = plasma-theme-master
 	optdepends = python-pipx: for Material You color generation support
 	optdepends = kvantum: for Kvantum theme support
 	optdepends = klassy: for window decoration preset switching support
-	source = plasma-theme-master-2.1.0.tar.gz::https://github.com/SonOfMithras/plasma-theme-master/archive/refs/tags/v2.1.0.tar.gz
-	sha256sums = cf99fcfb6a9f0fd0a986cd836f320c67329122bfe0d4ef1067f8babef06e21ac
+	source = plasma-theme-master-2.1.5.tar.gz::https://github.com/SonOfMithras/plasma-theme-master/archive/refs/tags/v2.1.5.tar.gz
+	sha256sums = 628ab417f637e60a01e83e36913ad7cf44cff861bdae22f0aafd22092f373e0f
 
 pkgname = plasma-theme-master
