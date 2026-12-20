@@ -2,7 +2,7 @@
 _base=gotranx
 pkgname=python-${_base}
 pkgdesc="A declarative language describing ordinary differential equations"
-pkgver=2.11.0
+pkgver=2.11.1
 pkgrel=1
 arch=(any)
 url="https://github.com/finsberg/${_base}"
@@ -14,7 +14,7 @@ checkdepends=(python-pytest-cov cmake)
 optdepends=('python-clang-format-docs: for formatter support'
   'python-black: for formatter support')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('972c85a587d203771fe09d49bc6de46060719e76bf4898be09d4d4975706cee306df7175619395313c9714b958a9ffb65cf1a48d84024c35051d447d364cbbcc')
+sha512sums=('043c7e665ed51b603e6ce29d7acf94982755c2d6e62dc7091310a4b08e2c7166b7ae3546e11df51c3f41a96d9d7f58ba73998eae5b025ab41ad09a7bdcba88f6')
 
 build() {
   cd ${_base}-${pkgver}
