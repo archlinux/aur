@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 hat hotmail ðot com>
+# Maintainer: marcool04
 # Contributor: j.r <j.r@jugendhacker.de>
 # Contributor: Matthew Murray <matt@mattmurr.xyz>
 pkgname=open-fprintd
