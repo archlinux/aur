@@ -1,7 +1,7 @@
 # Maintainer: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
 
 pkgname=guitar-git
-pkgver=1.3.1.r317.ga661d04
+pkgver=1.3.1.r586.gf4b56ca
 pkgrel=1
 pkgdesc="Open source Git GUI Client"
 arch=(x86_64 i686 armv7h aarch64)
@@ -9,9 +9,12 @@ url="https://soramimi.github.io/Guitar/"
 license=(GPL-2.0-only)
 depends=(
     git
+    glib2
     glibc
     hicolor-icon-theme
     libgcc
+    libsecret
+    libsodium
     libstdc++
     openssl
     qt6-base
@@ -33,7 +36,7 @@ pkgver() {
 }
 
 build() {
-  cd "${srcdir}/Guitar"
+  cd "Guitar"
   qmake6 Guitar.pro
   make
 }
