@@ -1,7 +1,7 @@
 pkgbase = privacynotes-bin
 	pkgdesc = End-to-end encrypted notes, tasks, files, passwords, journal and bookmarks. (deb version)
 	pkgver = 0.992.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LifetimeLabsDev/PrivacyNotes.app
 	arch = x86_64
 	arch = aarch64

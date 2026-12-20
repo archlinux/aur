@@ -3,7 +3,7 @@
 _pkgname=privacynotes
 pkgname=${_pkgname}-bin
 pkgver=0.992.0
-pkgrel=1
+pkgrel=2
 pkgdesc='End-to-end encrypted notes, tasks, files, passwords, journal and bookmarks. (deb version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/LifetimeLabsDev/PrivacyNotes.app'
@@ -33,7 +33,7 @@ sha256sums_aarch64=('9b440b77d2c486ebe7e144b7feee3f71591f971e0ecadda16004984b022
 package() {
 
   cd "${srcdir}"
-  tar -xzf "${srcdir}/data.tar.gz"
+  tar --zstd -xf "${srcdir}/data.tar.zst"
 
   install -dm755 "${pkgdir}/usr/bin"
   install -m755  "${srcdir}/usr/bin/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
