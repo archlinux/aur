@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=megadepth
-_pkgver=1.23.0
+_pkgver=1.24.10
 pkgname=r-${_pkgname,,}
-pkgver=1.23.0
+pkgver=1.24.10
 pkgrel=1
 pkgdesc='megadepth: BigWig and BAM related utilities'
 arch=('any')
@@ -34,7 +34,7 @@ optdepends=(
   r-tools
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('61d126985ec15cf39f1f8ff360c44502fa69487ac9b31cecd712d0cf9a7cb6cc')
+sha256sums=('c353f84da37f361c1f45137298931a2f3b2bdb0323b3a4df876cc7d4a6100825')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
