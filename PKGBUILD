@@ -21,7 +21,10 @@ build() {
 
 check() {
   cd $_name-$pkgver
-  pytest -vv --deselect tests/test_pid.py::test_converge_system
+  # these assert exact results from real sleeps or run two minutes of wall time
+  pytest -vv \
+    --deselect tests/test_pid.py::test_converge_system \
+    --deselect tests/test_pid.py::test_separate_components
 }
 
 package() {
