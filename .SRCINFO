@@ -1,0 +1,18 @@
+pkgbase = mic-ducker-git
+	pkgdesc = Lower music automatically while a program records from a microphone
+	pkgver = r2.4867c17
+	pkgrel = 1
+	url = https://github.com/Xitee1/mic-ducker
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = python
+	depends = pipewire
+	depends = pipewire-pulse
+	depends = libpulse
+	provides = mic-ducker
+	conflicts = mic-ducker
+	source = git+https://github.com/Xitee1/mic-ducker.git
+	sha256sums = SKIP
+
+pkgname = mic-ducker-git
