@@ -1,6 +1,6 @@
 pkgbase = python-felupe
 	pkgdesc = Finite Element Analysis
-	pkgver = 12.7.0
+	pkgver = 12.7.1
 	pkgrel = 1
 	url = https://github.com/adtzlr/felupe
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = python-felupe
 	optdepends = python-tensortrax: for automatic differentiation support
 	optdepends = python-jax: for automatic differentiation support
 	optdepends = python-tqdm: for showing progress bars during job evaluation
-	source = felupe-12.7.0.tar.gz::https://github.com/adtzlr/felupe/archive/v12.7.0.tar.gz
-	sha512sums = 3a58a62381064e56c7a34d7dd1f95ab7bcbb25c257d862c09a775516b83037a8ba8fe25f2dfd317a7c1a3bc984472694ad1508ee592b6a56a7ef505eda372d06
+	source = felupe-12.7.1.tar.gz::https://github.com/adtzlr/felupe/archive/v12.7.1.tar.gz
+	sha512sums = 1732dfc0300692f590382e3db1e7b9081a538285467b960b50f21048b586e977170dcbaaeef45c16573c439bb0b3b4114ee765d0764666cd8d7d707fd553db3a
 
 pkgname = python-felupe
