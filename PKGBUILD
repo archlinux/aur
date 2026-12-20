@@ -1,25 +1,31 @@
-# Maintainer: cam <cam@legitbiz.xyz>
+# Maintainer: legit{biz} research <research at legitbiz dot xyz>
 pkgname=unredact-tools
-pkgver=0.2.1
+_name=unredact_tools
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="See what metadata and hidden content your files leak, then scrub them locally"
 arch=('any')
 url="https://unredact.tools"
 license=('MIT')
-depends=('python' 'python-lxml' 'python-pikepdf' 'python-pillow' 'python-pymupdf')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-optdepends=('ffmpeg: video/audio metadata scrubbing' 'tesseract: OCR inspection')
-source=("unredact_tools-0.2.1.tar.gz::https://files.pythonhosted.org/packages/27/2c/a0cfad19f497e24a5a5d80147d66d883077a6c429068e5ee2a138e29f9f3/unredact_tools-0.2.1.tar.gz")
-sha256sums=('65b8c38c94a23425fd3ca9b34d4d39b9847ee04e9143a80421a2bee2ceddfe19')
+depends=('python' 'python-pillow' 'python-pymupdf' 'python-pikepdf' 'python-lxml')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-setuptools-scm')
+optdepends=('python-pillow-heif: HEIC/HEIF images'
+            'python-opencv: face and QR detection'
+            'python-numpy: face and QR detection'
+            'python-zxing-cpp: barcode detection'
+            'python-geonamescache: offline place names for GPS tags'
+            'ffmpeg: audio and video metadata'
+            'tesseract: OCR of text in images')
+source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
+sha256sums=('293b6010813af61978c5a37b7d598556bcda37e940b884d1e81394bc7a614c65')
 
 build() {
-    cd "unredact_tools-0.2.1"
-    python -m build --wheel --no-isolation
+  cd "$_name-$pkgver"
+  SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "unredact_tools-0.2.1"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/unredact-tools/LICENSE"
-    install -Dm0644 README.md "$pkgdir/usr/share/doc/unredact-tools/README.md"
+  cd "$_name-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
