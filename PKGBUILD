@@ -11,7 +11,7 @@ provides=('ds4u')
 conflicts=('ds4u-git')
 depends=('hidapi' 'libxkbcommon' 'openssl' 'alsa-lib')
 makedepends=('rust' 'cargo' 'clang' 'lld')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver-2.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 prepare()

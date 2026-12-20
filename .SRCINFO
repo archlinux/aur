@@ -15,7 +15,7 @@ pkgbase = ds4u
 	depends = alsa-lib
 	provides = ds4u
 	conflicts = ds4u-git
-	source = ds4u-0.1.4.tar.gz::https://github.com/deadYokai/ds4u/archive/v0.1.4-2.tar.gz
+	source = ds4u-0.1.4.tar.gz::https://github.com/deadYokai/ds4u/archive/v0.1.4.tar.gz
 	sha256sums = SKIP
 
 pkgname = ds4u
