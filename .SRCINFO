@@ -1,6 +1,6 @@
 pkgbase = python-yte
 	pkgdesc = YAML template engine with Python expressions
-	pkgver = 1.9.4
+	pkgver = 1.9.5
 	pkgrel = 1
 	url = https://github.com/yte-template-engine
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = python-yte
 	makedepends = python-wheel
 	depends = python-argparse_dataclass
 	depends = python-dpath
-	depends = python-pyyaml
-	source = yte-1.9.4.tar.gz::https://github.com/yte-template-engine/yte/archive/refs/tags/v1.9.4.tar.gz
-	sha256sums = b55072f942bfbaa37bcf67455201c14be0ff9f3f85c267bb95c39a9515cc3647
+	depends = python-yaml
+	source = yte-1.9.5.tar.gz::https://github.com/yte-template-engine/yte/archive/refs/tags/v1.9.5.tar.gz
+	sha256sums = 5787dabc07f8758557b877e3e7db0bdba82e89f80aef3ab0c427db58b782ac3c
 
 pkgname = python-yte
