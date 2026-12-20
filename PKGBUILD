@@ -5,7 +5,7 @@
 _watch=('https://hiawatha.leisink.net/changelog' 'body' 'regex' '\"version\">(\d[\d.]*\d+)<' 'pkgver')
 
 pkgname=hiawatha
-pkgver=12.4
+pkgver=12.5
 pkgrel=1
 pkgdesc="Secure and advanced webserver"
 url="https://hiawatha.leisink.net/"
@@ -23,7 +23,7 @@ source=("https://hiawatha.leisink.net/files/download/$pkgname-$pkgver.tar.gz"
         'hiawatha.service'
         'lefh-renew.service'
         'lefh-renew.timer')
-sha256sums=('c80f87b5f9f04520b57af96ac52905198f96de38c3b7d988abc0f758cdd46d2e'
+sha256sums=('4535e5591c4da4284cf787f094f8126a0b4e6b01e1182ff0c8c0a50f42ee837f'
             '4671d2586cbe3cd6497b16ff422c6143cdab40641ef3c9c4988c478351a8f5e7'
             'b5a2671703b52eec376cfc4697b86aafa4f7fdd9b2b9203798e2117770bafa53'
             '2598480f8b249aaf7028ea66bac0195e1c017fb17c2c169b69e0b66413728457'
