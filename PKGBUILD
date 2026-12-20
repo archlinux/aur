@@ -10,7 +10,7 @@
 _pkgname="helium"
 pkgname="${_pkgname}-browser-beta-bin"
 _binaryname="helium-browser"
-pkgver=0.23.1.1
+pkgver=0.23.4.1
 pkgrel=1
 pkgdesc="Private, fast, and honest web browser based on Chromium (pre-release)"
 arch=('x86_64' 'aarch64')
@@ -38,9 +38,9 @@ validpgpkeys=('BE677C1989D35EAB2C5F26C9351601AD01D6378E') # Helium <helium@imput
 sha256sums=('dde36ffcdf581744893f0b7776bd37cdceed15111eaec4e358403543e64f26b4'
             '5534a6aaf533b27fae5b523e7d6be30bd84b9db9a42e8bbb9552286bf998f083'
             '9539b394e4179952698894bd62ef6566b6804ab0ff360dcf3a511cfaf7f78c4d')
-sha256sums_x86_64=('2c20396cfabe9d554503f6c754b7d646e015d9f260780b09565efd876c6c579d'
+sha256sums_x86_64=('05ecfa04c5a3297046156afccb72c3962d2108fa46d9566399e03a763d3fd3fa'
                    'SKIP')
-sha256sums_aarch64=('fbf72c4a0d2b3e19dcd33ef02f2e95865cffaaba8fccd886acdb5aec36653427'
+sha256sums_aarch64=('3a7c85705098e1cf9ec539686e954a7eab4ab1a639402d1f1bd9e52410bb410f'
                     'SKIP')
 prepare() {
   # Get architecture specific directory
