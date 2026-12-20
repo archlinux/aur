@@ -21,8 +21,9 @@ latest_ver=$(field version)
 url=$(field url)
 app_sha=$(field sha256)
 latest_distro=$(sed -n 's#^.*/linux/x64/\([^/]*\)/full\.distro$#\1#p' <<<"$url")
+channel=$(sed -n 's#^https://\([a-z]*\)\.dl2\.discordapp\.net/distro/phoenix/\1/linux/x64/.*#\1#p' <<<"$url")
 if [[ ! "$latest_ver" =~ ^[0-9.]+$ || ! "$app_sha" =~ ^[0-9a-f]{64}$ || -z "$latest_distro" ]] ||
-	[[ "$url" != "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$latest_distro/full.distro" ]]; then
+	[[ -z "$channel" || "$url" != "https://$channel.dl2.discordapp.net/distro/phoenix/$channel/linux/x64/$latest_distro/full.distro" ]]; then
 	echo "Could not read a valid linux-x86_64 build from update.sunbird.tools (version='$latest_ver' url='$url')" >&2
 	exit 1
 fi
@@ -35,11 +36,12 @@ if [[ -z "$latest_loader" ]]; then
 fi
 
 current_distro=$(awk -F= '/^_distro=/{print $2}' "$pkgbuild")
+current_channel=$(awk -F= '/^_channel=/{print $2}' "$pkgbuild")
 current_loader=$(awk -F= '/^_loader=/{print $2}' "$pkgbuild")
 current_ver=$(awk -F= '/^pkgver=/{print $2}' "$pkgbuild")
 current_rel=$(awk -F= '/^pkgrel=/{print $2}' "$pkgbuild")
 
-if [[ "$latest_ver" == "$current_ver" && "$latest_distro" == "$current_distro" && "$latest_loader" == "$current_loader" ]]; then
+if [[ "$latest_ver" == "$current_ver" && "$latest_distro" == "$current_distro" && "$channel" == "$current_channel" && "$latest_loader" == "$current_loader" ]]; then
 	echo "Already up to date ($current_ver, package $current_distro, loader $current_loader)"
 	exit 0
 fi
@@ -67,11 +69,11 @@ license_sha=$(sha256sum "$workdir/LICENSE" | cut -d' ' -f1)
 new_ver=$current_ver
 new_rel=$((current_rel + 1))
 
-if [[ "$latest_ver" != "$current_ver" || "$latest_distro" != "$current_distro" ]]; then
+if [[ "$latest_ver" != "$current_ver" || "$latest_distro" != "$current_distro" || "$channel" != "$current_channel" ]]; then
 	echo "Updating $current_ver ($current_distro) -> $latest_ver ($latest_distro)"
 	new_ver=$latest_ver
 	new_rel=1
-	sed -i "s/^_distro=.*/_distro=$latest_distro/; s/^sha256sums=('[0-9a-f]*'/sha256sums=('$app_sha'/" "$pkgbuild"
+	sed -i "s/^_distro=.*/_distro=$latest_distro/; s/^_channel=.*/_channel=$channel/; s/^sha256sums=('[0-9a-f]*'/sha256sums=('$app_sha'/" "$pkgbuild"
 else
 	echo "Updating loader $current_loader -> $latest_loader"
 fi

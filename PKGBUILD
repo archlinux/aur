@@ -4,6 +4,7 @@ epoch=1
 pkgver=2.0.100825
 pkgrel=3
 _distro=2.0.100825
+_channel=development
 _loader=2026.12.12.2131-2282a20fd
 _sunbird=2282a20fdf4fae8c2e643df545e6d4b140d5b497
 pkgdesc="Native Rust Discord client (alpha) with the Sunbird plugin runtime preloaded"
@@ -21,7 +22,7 @@ replaces=('discord-phoenix-sunbird-bin')
 options=('!strip' '!debug')
 # The package is Discord's own Phoenix build (the one Sunbird recommends, from
 # update.sunbird.tools/discord.json) from Discord's package host, with the checksum Sunbird lists.
-_distrourl="https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${_distro}/full.distro"
+_distrourl="https://${_channel}.dl2.discordapp.net/distro/phoenix/${_channel}/linux/x64/${_distro}/full.distro"
 # The loader is Sunbird's (EUPL-1.2) prebuilt LD_PRELOAD runtime from assets.sunbird.tools, the
 # build matching the version sunbird.tools publishes (_loader). Its source is the Sunbird
 # commit _sunbird (the one _loader was built from). Nothing is patched on disk: the launcher
