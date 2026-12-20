@@ -16,7 +16,7 @@
 # tested on Linux until upstream adds desktop discovery.
 
 pkgname=claudemom
-pkgver=0.1.18
+pkgver=0.1.19
 pkgrel=1
 pkgdesc="Turn an Anthropic-compatible API key into the Claude Desktop login mode, with localization and dictation"
 arch=('x86_64')
@@ -44,7 +44,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/BigPizzaV3/ClaudeMom/archive/refs/tags/v${pkgver}.tar.gz"
   "sherpa-onnx-v1.13.8-linux-x64-static-lib.tar.bz2::https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-linux-x64-static-lib.tar.bz2"
 )
-sha256sums=('7ee532961a05ffc0c08165643dfa57308998e9d97943bd03fc9d1242fe0bd47a'
+sha256sums=('e7be4f7d6937358212eed8cf10d2ec0078798c9b0bb7e6af78e0f975b30ee818'
             'e1fdc5b67530e15741ef897fa5ffff297056f3bf0c6d829a27af9225a4c4b5a6')
 
 prepare() {
