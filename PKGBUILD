@@ -2,8 +2,8 @@
 # Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=pake-cli
-pkgver=3.22.0
-pkgrel=2
+pkgver=3.23.0
+pkgrel=1
 pkgdesc="Turn any webpage into a desktop app with one command (Tauri/Rust-based CLI)"
 arch=('any')
 url="https://github.com/tw93/Pake"
@@ -19,7 +19,7 @@ options=('!debug')
 _pkgname=pake-cli
 
 source=("https://registry.npmjs.org/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
-b2sums=('e3693bda0965a080180452d86837926e1af804ba5dcb5b159084af6bc1e32fb09cc0da9572e29ef8d05e9bcd17b245b0fea88af3259f5ac5e1decb7727be3757')
+b2sums=('9f21afc76561214b789e8fd4258da9ed3cbdd7309e87094099f11382bc9b69a232643fee258208e6edbb3a59ba3c6d731bb95369d4a049048202c24fea283368')
 
 prepare() {
     bsdtar -xf "${_pkgname}-${pkgver}.tgz"
