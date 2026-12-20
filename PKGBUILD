@@ -1,7 +1,7 @@
 # Maintainer: Daniel Korbelainen <officialpand@gmail.com>
 # pkgver and sha256sums are set by CI (.github/workflows/release.yml) from the git tag.
 pkgname=sniptext
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Select a screen region, get its text in the clipboard"
 arch=('any')
@@ -36,7 +36,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('980829dfd746c9696df6295ba5ee83121cdda991e0c78d84947d744d53ffd5d0')
+sha256sums=('cb41085cdc7ebf6b91b5eca34b0862e832f5666c3f9dd2fd0b40672e8995ca24')
 
 build() {
     cd "$pkgname-$pkgver"
