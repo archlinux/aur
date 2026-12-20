@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=the0-bin
-pkgver=1.26.2
+pkgver=1.26.3
 pkgrel=1
 pkgdesc="Open-source algorithmic trading engine"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/alexand
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/the0-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/the0-linux-arm64")
 sha256sums=('1c098e124c5d0368cbaaaac3038d90ab834881b8dec8ee04b4ad39a3035c4792')
-sha256sums_x86_64=('afeb5782ee24d77a059eb8e275d3af4eca724ca440554a7f14c52d805b89708c')
-sha256sums_aarch64=('cbfd94d6826a3dea6e6a4ed628dfd7d1c75e04e4b99729638a7f3c088a6f06b7')
+sha256sums_x86_64=('4fd756daf1773b4b655933f07313d9b328a036f6ae0ef50b32ad42fdfcb0f19e')
+sha256sums_aarch64=('aae5dd7783b53674e6eea25531b6468aed11c2fba9dca0f79eb6d7f231944125')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/the0"

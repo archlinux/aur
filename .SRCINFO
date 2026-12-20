@@ -1,6 +1,6 @@
 pkgbase = the0-bin
 	pkgdesc = Open-source algorithmic trading engine
-	pkgver = 1.26.2
+	pkgver = 1.26.3
 	pkgrel = 1
 	url = https://github.com/alexanderwanyoike/the0
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = the0-bin
 	provides = the0
 	conflicts = the0
 	options = !debug
-	source = the0-bin-1.26.2-LICENSE::https://raw.githubusercontent.com/alexanderwanyoike/the0/v1.26.2/LICENSE
+	source = the0-bin-1.26.3-LICENSE::https://raw.githubusercontent.com/alexanderwanyoike/the0/v1.26.3/LICENSE
 	sha256sums = 1c098e124c5d0368cbaaaac3038d90ab834881b8dec8ee04b4ad39a3035c4792
-	source_x86_64 = the0-bin-1.26.2-x86_64::https://github.com/alexanderwanyoike/the0/releases/download/v1.26.2/the0-linux-amd64
-	sha256sums_x86_64 = afeb5782ee24d77a059eb8e275d3af4eca724ca440554a7f14c52d805b89708c
-	source_aarch64 = the0-bin-1.26.2-aarch64::https://github.com/alexanderwanyoike/the0/releases/download/v1.26.2/the0-linux-arm64
-	sha256sums_aarch64 = cbfd94d6826a3dea6e6a4ed628dfd7d1c75e04e4b99729638a7f3c088a6f06b7
+	source_x86_64 = the0-bin-1.26.3-x86_64::https://github.com/alexanderwanyoike/the0/releases/download/v1.26.3/the0-linux-amd64
+	sha256sums_x86_64 = 4fd756daf1773b4b655933f07313d9b328a036f6ae0ef50b32ad42fdfcb0f19e
+	source_aarch64 = the0-bin-1.26.3-aarch64::https://github.com/alexanderwanyoike/the0/releases/download/v1.26.3/the0-linux-arm64
+	sha256sums_aarch64 = aae5dd7783b53674e6eea25531b6468aed11c2fba9dca0f79eb6d7f231944125
 
 pkgname = the0-bin
