@@ -1,6 +1,6 @@
 pkgbase = flowingside
 	pkgdesc = Fast, zero-hassle CLI download manager for links, torrents, SFTP, and video streams
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ycftbwc/flowingside
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = flowingside
 	depends = zstd
 	optdepends = ffmpeg: download and remux HLS/DASH video streams
 	optdepends = yt-dlp: download from 1,000+ media sites (YouTube, Twitch, Vimeo, etc.)
-	source = flowingside-1.1.1.tar.gz::https://github.com/ycftbwc/flowingside/archive/refs/tags/v1.1.1.tar.gz
-	sha256sums = 50c3f81e303ea9b8562ca86957514f8e7a4a34bf0c92f3e71600fd74caf86209
+	source = flowingside-1.2.0.tar.gz::https://github.com/ycftbwc/flowingside/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = faa19b2cb6dd7602b6b220af4cb1522e9db89ba2f25238e6e0b4acdbc5129000
 
 pkgname = flowingside

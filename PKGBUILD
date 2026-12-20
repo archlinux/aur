@@ -2,7 +2,7 @@
 # Owner: ycftbwc
 
 pkgname=flowingside
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Fast, zero-hassle CLI download manager for links, torrents, SFTP, and video streams"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('gcc' 'pkgconf' 'boost' 'python')
 optdepends=('ffmpeg: download and remux HLS/DASH video streams'
             'yt-dlp: download from 1,000+ media sites (YouTube, Twitch, Vimeo, etc.)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('50c3f81e303ea9b8562ca86957514f8e7a4a34bf0c92f3e71600fd74caf86209')
+sha256sums=('faa19b2cb6dd7602b6b220af4cb1522e9db89ba2f25238e6e0b4acdbc5129000')
 
 build() {
   cd "$pkgname-$pkgver"
