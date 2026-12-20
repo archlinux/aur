@@ -7,13 +7,14 @@
 #      该 so 同时包含：
 #        - 截图/共享屏幕黑屏修复：C 版进程内取帧（Portal ScreenCast + PipeWire 编入 winex11.so）
 #        - 最小化到状态栏后单击还原/缩小修复
+#        - 拒绝授权后再次截屏快速重试：用户取消授权(code=1)只 1 秒冷却，不再干等 30 秒
 # 性质：deb -> pacman 包的重打包 + 修复 so 覆盖 + launch.sh 注入一处取屏开关，
 #       不编译任何源码，不改 prefix；无需 LD_PRELOAD hook 或包装脚本。
 #
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=9
+pkgrel=7
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版|weixin.work|wxwork|linux 企业微信，好用如原生应用'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -27,7 +28,7 @@ _debname="com.qq.wecom.spark_${_debver}_amd64.deb"
 _appdir="/opt/apps/${pkgname}/files"
 
 # 预编译修复 so 单独打成 tar.gz 上传；makepkg 自动解包到 $srcdir：
-#   winex11.so —— 私有 Wine 11.20 winex11.drv，含 C 版取屏 + 状态栏还原修复
+#   winex11.so —— 私有 Wine 11.20 winex11.drv，含 C 版取屏 + 状态栏还原 + 拒绝授权快速重试修复
 # C 版取屏已编入 so，不再需要 LD_PRELOAD 的 wecom-x11-hook.so。
 _sotar='wecom-fix-so.tar.gz'
 _winex11so='winex11.so'
@@ -56,7 +57,7 @@ source_x86_64=(
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  'c0c5ef4e716561ebfb8370e14e82c7a40506a78fae46591fb6886feb78da32ff'
+  'b878e1c62c4118c463496c3775b8d806a3f772be61cbc2420401efed34c64d5b'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
   '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
