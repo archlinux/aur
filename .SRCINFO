@@ -1,0 +1,12 @@
+pkgbase = ideep
+	pkgdesc = C++ interface to oneDNN for PyTorch
+	pkgver = 0.0.20261030.g788fed8
+	pkgrel = 1
+	url = https://github.com/intel/ideep
+	arch = any
+	license = MIT
+	depends = onednn
+	source = ideep-0.0.20261030.g788fed8.tar.gz::https://github.com/intel/ideep/archive/788fed8c794f1e934b1c2330b69de3fed3905bec.tar.gz
+	sha256sums = fdfcdc96c366cf69d4d27686f7d814573bf4eec8f77c1dae25ac0df7dce62f4e
+
+pkgname = ideep
