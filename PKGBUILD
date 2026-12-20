@@ -3,7 +3,7 @@
 # Contributor: Andreas Radke <andyrtr@archlinux.org>
 
 pkgbase=linux-lts612
-pkgver=6.12.122
+pkgver=6.12.123
 pkgrel=1
 pkgdesc="LTS ${pkgver%.*} Linux"
 url='https://www.kernel.org'
@@ -42,14 +42,14 @@ validpgpkeys=(
   '647F28654894E3BD457199BE38DBBDC86092693E'  # Greg Kroah-Hartman
 )
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
-md5sums=('3f546dae3d92ee970608ec91f94ce838'
+md5sums=('9d81562b5885896ec2ce269d64735c7b'
          'SKIP'
          '6e12aeef82de5db1f202eede9ace645e'
          '0ec6fa86283fd967c86e22c5f84616d2'
          '8dc9cab39152a3c147c353ae6c2680c4'
          '5942163730c4ccde467e29a9cd4b4002'
          '030378d63753e2d818f01e0c53fb8e17')
-sha256sums=('9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a'
+sha256sums=('392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5'
             'SKIP'
             '3cf389ced2b40e6457421cb27892bf126b73032fbf1de895ecc37b13d981a17c'
             '423b2c6fbc8d6df79997550bef1b1e4f6f402b668007d150013623a83a12b49e'
