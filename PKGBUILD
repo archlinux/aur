@@ -1,6 +1,6 @@
 # Maintainer: Marcus Ziade <marcus@midgarcorp.cc>
 pkgname=flaccy-server-bin
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Headless OpenSubsonic server for one music folder, made for Flaccy and any Subsonic app"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('flaccy-server')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/guitaripod/flaccy/releases/download/server-v${pkgver}/flaccy-server-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/guitaripod/flaccy/releases/download/server-v${pkgver}/flaccy-server-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('2daf8d83d8194b6350e1120c0abd8a2467f95f5773fcd102260e756293fc1967')
-sha256sums_aarch64=('aff52c6fe04aebb0825807e95d21ec702ca8af065421d8fdf04cf552ad5e99a7')
+sha256sums_x86_64=('194ff5f8e7016c5abba91ecd6716c0c39a11f7e62f4ab2494ed7a86869fabf18')
+sha256sums_aarch64=('50a605f3453f2eae286cd0428069876e7776fb08989a035f2c0266e552c844d5')
 
 package() {
   cd "$srcdir/flaccy-server-${pkgver}-linux-${CARCH}"
