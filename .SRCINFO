@@ -1,7 +1,7 @@
 pkgbase = undertalemodtool-avalonia-bin
 	pkgdesc = The rewrite of UndertaleModTool with a cross-platform framework Avalonia
 	pkgver = 2026.12.20
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/luizzeroxis/UndertaleModTool
 	arch = x86_64
 	license = GPL-3.0
