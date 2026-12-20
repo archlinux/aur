@@ -1,6 +1,6 @@
 pkgbase = hatoba-bin
 	pkgdesc = Open-source desktop SSH client with an AI assistant and end-to-end encrypted sync through your own Cloudflare account
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://hatoba.fog.moe
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = hatoba-bin
 	conflicts = hatoba
 	options = !strip
 	options = !debug
-	source_x86_64 = Hatoba_0.9.1_linux-x64.deb::https://github.com/scarletkc/Hatoba/releases/download/v0.9.1/Hatoba_0.9.1_linux-x64.deb
-	sha256sums_x86_64 = 2d822464183c98d29c32e31cdb01dc158f64182d4559f947455b63b5a5b1b9aa
+	source_x86_64 = Hatoba_0.9.2_linux-x64.deb::https://github.com/scarletkc/Hatoba/releases/download/v0.9.2/Hatoba_0.9.2_linux-x64.deb
+	sha256sums_x86_64 = 54926b53eaa727ce2c9ca912f36226e25054838dc414089880a6e18ae952d5bb
 
 pkgname = hatoba-bin
