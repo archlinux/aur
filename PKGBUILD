@@ -1,7 +1,7 @@
 # Maintainer: Otreblan <otreblain@gmail.com>
 
 pkgname='python-gql'
-pkgver=4.0.0
+pkgver=4.4.0
 pkgrel=1
 pkgdesc="Python GraphQL client"
 arch=('any')
@@ -20,7 +20,7 @@ depends=(
 )
 makedepends=('python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('5aae3dbae14d4b9963569c37adf3e99a90f82bfe7a9b8fe5208ae5db96f88d76')
+sha256sums=('663cba5bd8cbfd0f9594c47bd4108dc5392788911cdf3ac92346f980793a9cec')
 
 prepare() {
 	cd "$srcdir"

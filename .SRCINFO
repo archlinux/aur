@@ -1,6 +1,6 @@
 pkgbase = python-gql
 	pkgdesc = Python GraphQL client
-	pkgver = 4.0.0
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://github.com/graphql-python/gql
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-gql
 	depends = python-requests
 	depends = python-websockets
 	depends = python-yarl
-	source = python-gql-4.0.0.tar.gz::https://github.com/graphql-python/gql/archive/v4.0.0.tar.gz
-	sha256sums = 5aae3dbae14d4b9963569c37adf3e99a90f82bfe7a9b8fe5208ae5db96f88d76
+	source = python-gql-4.4.0.tar.gz::https://github.com/graphql-python/gql/archive/v4.4.0.tar.gz
+	sha256sums = 663cba5bd8cbfd0f9594c47bd4108dc5392788911cdf3ac92346f980793a9cec
 
 pkgname = python-gql
