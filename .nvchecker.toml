@@ -1,0 +1,5 @@
+[python-cplot]
+source = "github"
+github = "nschloe/cplot"
+use_max_tag = "true"
+prefix = "v"

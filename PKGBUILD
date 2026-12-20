@@ -2,7 +2,7 @@
 _base=cplot
 pkgname=python-${_base}
 pkgdesc="Plot complex functions"
-pkgver=0.10.4
+pkgver=0.10.6
 pkgrel=1
 arch=(any)
 url="https://github.com/nschloe/${_base}"
@@ -12,7 +12,7 @@ makedepends=(python-setuptools)
 checkdepends=(python-pytest-codeblocks python-networkx) # python-pyvista openmpi fmt jsoncpp libx11 libxcursor glew
 optdepends=('python-pyvista: for create an unstructured grid')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('66da5be8cb9ab511d379f2594116bfb8f4286fcf0b0b1bf3243850d6a71ad71f86400b3517dc2f0c29f1844a8812550cc4d66a6323a6c3ddfc3f90e38e3af4ed')
+sha512sums=('3b64fa9423a25244c24f75e8649b0c45635ad236320cbe94ebe12862b31b242063c5ce9b6f3e213853b0abd9c992a0ad3137bd5b6b793f1a07921c166d35f2d0')
 
 build() {
   cd ${_base}-${pkgver}
