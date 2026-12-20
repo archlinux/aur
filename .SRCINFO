@@ -1,0 +1,18 @@
+pkgbase = aurwarden
+	pkgdesc = paru frontend that lets Claude review AUR and chaotic-aur packages for malware before installation
+	pkgver = 1.5.0
+	pkgrel = 1
+	url = https://github.com/refsada/aurwarden
+	arch = any
+	license = MIT
+	depends = python
+	depends = paru
+	depends = git
+	depends = pacman
+	depends = zenity
+	optdepends = claude-code: Claude CLI used for the review (required unless installed another way)
+	optdepends = fzf: interactive selection for "aurwarden search"
+	source = aurwarden-1.5.0.tar.gz::https://github.com/refsada/aurwarden/archive/refs/tags/v1.5.0.tar.gz
+	sha256sums = 580b8583435a9fe15eb8a21c4f0668500958eebbf47d6c306097bd47de15f796
+
+pkgname = aurwarden
