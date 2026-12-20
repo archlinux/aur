@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GSVA
-_pkgver=3.0.7
+_pkgver=3.0.11
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -42,7 +42,6 @@ optdepends=(
   r-doparallel
   r-duckdb
   r-edger
-  r-experimenthub
   r-foreach
   r-future
   r-genefilter
@@ -65,14 +64,14 @@ optdepends=(
   r-shinybusy
   r-shinydashboard
   r-shinyjs
-  r-spatiallibd
+  r-stexampledata
   r-sva
   r-tenxpbmcdata
   r-tenxvisiumdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8b5754b262005125709f34071ac365ce')
-b2sums=('74aa8f842c10a3e46ad875dd2d63535c33e626abff3419ed4214620b06ea5926d0246eabb02783e6fcf1db187cc843c71da5227d9853051750ce506ab8a2458a')
+md5sums=('ae841224c2512e0dbfd37a42cdc55a5d')
+b2sums=('9674cbc83a0440b5224de06cb98326d58c3f02916a044426be045616f32a19e40c165f03d0b0a54b2a4575db3c343558d0c824fd270019583263ca49920ee429')
 
 build() {
   mkdir build
