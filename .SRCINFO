@@ -1,17 +1,17 @@
 pkgbase = steam-manifest-downloader-terminal-bin
 	pkgdesc = Terminal UI and headless CLI (smd) of Steam Manifest Downloader (precompiled)
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/MCbabel/Steam-Manifest-Downloader
 	arch = x86_64
 	license = GPL-2.0-or-later
 	optdepends = openssl: for the optional DepotDownloaderMod engine
-	provides = steam-manifest-downloader-terminal=2.0.0
+	provides = steam-manifest-downloader-terminal=2.0.1
 	conflicts = steam-manifest-downloader-terminal
 	options = !strip
-	source = smd-2.0.0::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v2.0.0/Steam-Manifest-Downloader-Terminal_2.0.0_linux-x64
-	source = LICENSE-2.0.0::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v2.0.0/LICENSE
-	sha256sums = a0a9f21faf0c9b4efb8a60b884d198add0c7625ccbc4e2113064198b0b06f7e9
+	source = smd-2.0.1::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v2.0.1/Steam-Manifest-Downloader-Terminal_2.0.1_linux-x64
+	source = LICENSE-2.0.1::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v2.0.1/LICENSE
+	sha256sums = 8188684ea569b498af7d3fd2c576ea228ce8797ab0f385e1bae9614d29e43939
 	sha256sums = f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505
 
 pkgname = steam-manifest-downloader-terminal-bin
