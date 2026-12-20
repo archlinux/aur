@@ -6,8 +6,7 @@ pkgver=4.3.0
 pkgrel=1
 pkgdesc="Desktop client for the Jubbio community chat and voice platform"
 arch=('x86_64')
-url="https://jubbio.com"
-_repo="https://github.com/jubbio/jubbio"
+url="https://github.com/jubbio/jubbio"
 license=('AGPL-3.0-only')
 depends=(
     'alsa-lib'
@@ -50,7 +49,7 @@ options=('!strip' '!debug')
 # Jubbio.deb on its GitHub release. The asset name carries no version, so the
 # local file name does. A deb install cannot replace itself (only the AppImage
 # can), so pacman stays in charge of updates.
-source_x86_64=("${pkgname}-${pkgver}.deb::${_repo}/releases/download/v${pkgver}/Jubbio.deb")
+source_x86_64=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Jubbio.deb")
 sha512sums_x86_64=('3eea3428d9fd14a6dd4bc9f57c748555bdf8050722496143fb2a9ce98b661fd416f450b6c77d24b7c6c5a3f24fdd5c524118928ebaf147172d1ee02eb585cdcf')
 
 package() {
