@@ -1,6 +1,6 @@
 pkgbase = bigtube-bin
 	pkgdesc = Universal Multimedia Downloader (GTK4/libadwaita + GStreamer)
-	pkgver = 2.4.77
+	pkgver = 2.4.78
 	pkgrel = 1
 	url = https://github.com/eltonfabricio10/bigtube
 	arch = x86_64
@@ -13,7 +13,6 @@ pkgbase = bigtube-bin
 	depends = gst-plugins-bad
 	depends = gst-plugin-gtk4
 	depends = gst-plugin-va
-	depends = yt-dlp
 	optdepends = ffmpeg: audio extraction and media conversion
 	optdepends = aria2: faster multi-connection downloads
 	optdepends = intel-media-driver: hardware video decode on Intel Gen9+ GPUs
@@ -22,7 +21,7 @@ pkgbase = bigtube-bin
 	provides = bigtube
 	conflicts = bigtube
 	conflicts = bigtube-rs
-	source = bigtube-2.4.77-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.4.77/bigtube-2.4.77-x86_64.tar.gz
-	sha256sums = 01cb187c1e74a26e4105699059ba3b2f77f08063f8fd61664f80178a28daa4a4
+	source = bigtube-2.4.78-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.4.78/bigtube-2.4.78-x86_64.tar.gz
+	sha256sums = c2413c0c3c6a9eadfcf8e22e299c512cb3c60a67a35caeedf220464bcb418f52
 
 pkgname = bigtube-bin

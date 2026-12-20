@@ -5,14 +5,16 @@
 # machine.
 pkgname=bigtube-bin
 _pkgname=bigtube
-pkgver=2.4.77
+pkgver=2.4.78
 pkgrel=1
 pkgdesc="Universal Multimedia Downloader (GTK4/libadwaita + GStreamer)"
 arch=('x86_64')
 url="https://github.com/eltonfabricio10/bigtube"
 license=('MIT')
+# No yt-dlp dependency: the app downloads and updates its own copy in
+# ~/.local/share/bigtube/bin, which stays newer than the distro's.
 depends=('gtk4' 'libadwaita' 'gstreamer' 'gst-plugins-base' 'gst-plugins-good'
-         'gst-plugins-bad' 'gst-plugin-gtk4' 'gst-plugin-va' 'yt-dlp')
+         'gst-plugins-bad' 'gst-plugin-gtk4' 'gst-plugin-va')
 optdepends=('ffmpeg: audio extraction and media conversion'
             'aria2: faster multi-connection downloads'
             'intel-media-driver: hardware video decode on Intel Gen9+ GPUs'
@@ -22,7 +24,7 @@ provides=('bigtube')
 conflicts=('bigtube' 'bigtube-rs')
 # Prebuilt tarball published by the release workflow (layout rooted at usr/).
 source=("bigtube-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/bigtube-${pkgver}-x86_64.tar.gz")
-sha256sums=('01cb187c1e74a26e4105699059ba3b2f77f08063f8fd61664f80178a28daa4a4')
+sha256sums=('c2413c0c3c6a9eadfcf8e22e299c512cb3c60a67a35caeedf220464bcb418f52')
 
 package() {
   # The tarball already mirrors the install layout (usr/bin, usr/share, ...).
