@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=thclaws-bin
-pkgver=0.159.0
+pkgver=0.160.0
 pkgrel=1
 pkgdesc="AI agent harness with GUI, CLI, headless and web modes in one binary"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/thClaws
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/thclaws-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/thclaws-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('c265d0a2ccf456efbcd66e60e8818e545ec98431362bb1abe21d71741db149d7')
-sha256sums_x86_64=('863373ff0032753ec6316d22b704cac6eb95fa0f8309bd4016b86436fb8d4d06')
-sha256sums_aarch64=('d1f1c6b5154f7e07ffdea281a579a23ef83966303aa228d289f04f328cb28dbf')
+sha256sums_x86_64=('cfb259347442286ac1686510b5cd7744d46b2818521a7cb44a78b7ef68863326')
+sha256sums_aarch64=('c3768bc41da083744f25f5c59f56c412d05f9f0440993fa2544110541b35a4a2')
 
 package() {
   install -Dm755 "thclaws" "${pkgdir}/usr/bin/thclaws"
