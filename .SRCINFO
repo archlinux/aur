@@ -1,0 +1,22 @@
+pkgbase = cryptsetup-suspend
+	pkgdesc = Wipe LUKS volume keys from memory on system suspend
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/besendorf/cryptsetup-suspend-arch
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later AND GPL-2.0-or-later
+	depends = bash
+	depends = coreutils
+	depends = cryptsetup
+	depends = glibc
+	depends = grep
+	depends = kbd
+	depends = kmod
+	depends = systemd
+	depends = util-linux
+	backup = etc/cryptsetup-suspend.conf
+	source = cryptsetup-suspend-0.1.2.tar.gz::https://github.com/besendorf/cryptsetup-suspend-arch/archive/501c8bddde0b925c9692d7eddf089ea8b8a3dadc/cryptsetup-suspend-0.1.2.tar.gz
+	sha256sums = f8fb21bdbf6875b97d66b997d69701075aeead2f900e19a698e0f9b7e8312a1c
+
+pkgname = cryptsetup-suspend
