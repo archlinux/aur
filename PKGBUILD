@@ -1,5 +1,5 @@
 pkgname=orca-note-appimage
-pkgver=1.105.0
+pkgver=1.106.0
 pkgrel=1
 pkgdesc='一款既适合大纲写作，也适合长篇写作的笔记应用'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('fuse2')
 source=(
   "https://github.com/sethyuan/orca-note/releases/download/v${pkgver}/orcanote-linux-x86_64-${pkgver}.AppImage"
 )
-sha512sums=('4cdf6e9307afdac06e173f5d55efcc3ff681960cda81fbc050dafc59e9a8beb7ba2d525142f6dac503ca8b22d519aa7d71164f5e25a8a125dd3750c4baed0445')
+sha512sums=('63d55bdb3173b082b8808be01bcb24f924ad6e744f2543ab8af580c25f62292ae5e376a7a32fb1727a7d68f2bcdaef2432154bd77932556b6978dac6c5131cb7')
 
 _installdir=/opt/orca-note
 
