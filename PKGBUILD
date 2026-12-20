@@ -2,7 +2,7 @@
 
 _name=jsonschema-rs
 pkgname=python-$_name
-pkgver=0.66.1
+pkgver=0.67.0
 pkgrel=1
 pkgdesc="A high-performance JSON Schema validator for Python."
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ checkdepends=('python-hypothesis'
 options=('!strip' 'lto')
 source=("$_name::git+$url.git#tag=python-v$pkgver"
         "git+https://github.com/json-schema-org/JSON-Schema-Test-Suite#commit=5b0ee16")
-sha256sums=('c6b892c668e07329ebcdc12083bda41d2e9714b6dd6dd4d469c79e5100ae4661'
+sha256sums=('fb2a5153b2dfe461877640e1d8a4ed67a17eb1808c0c30e449bd3408067e62cb'
             '5477d894cb15fc844862d0baf5d0dfbd26b5a5f112087350a6802289b089c3b1')
 
 prepare() {
