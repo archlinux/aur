@@ -1,11 +1,12 @@
 pkgbase = cockatrice-client-beta
 	pkgdesc = Open-source multiplatform program for playing tabletop card games over a network (development beta release)
 	pkgver = 3.2.0beta7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cockatrice.github.io/
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = cmake
+	makedepends = ninja
 	makedepends = qt6-tools
 	depends = hicolor-icon-theme
 	depends = openssl
@@ -22,6 +23,7 @@ pkgbase = cockatrice-client-beta
 	conflicts = cockatrice-client-stable
 	conflicts = cockatrice-client-git
 	conflicts = cockatrice
+	options = !lto
 	source = https://github.com/Cockatrice/Cockatrice/archive/refs/tags/2026-12-17-Development-3.2.0-beta.7.zip
 	sha256sums = SKIP
 
