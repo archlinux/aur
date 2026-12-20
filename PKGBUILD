@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=R.devices
-_pkgver=2.17.4
+_pkgver=2.18.0
 pkgname=r-${_pkgname,,}
-pkgver=2.17.4
+pkgver=2.18.0
 pkgrel=1
 pkgdesc='Unified Handling of Graphics Devices'
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
   r-r.rsp
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('d4327aa9eb8d97441ce97629e6450ef74fbcb0e0b1976040796bc9e349d6f792')
+sha256sums=('afbaec9e047e458c1a2f24a52be285d681259f478faf4fad598318c5b6170b9a')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
