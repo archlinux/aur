@@ -1,0 +1,48 @@
+diff '--exclude=.git' -ura --new-file ./actionswf-actionswf-1.187-0/tests/ffdec/a.oc actionswfnew/tests/ffdec/a.oc
+--- ./actionswf-actionswf-1.187-0/tests/ffdec/a.oc	2026-11-23 11:49:29.000000000 +0000
++++ actionswfnew/tests/ffdec/a.oc	2026-12-20 11:51:56.719336560 +0000
+@@ -14,11 +14,11 @@
+ 	call puts("prexx_flags flagpre_mix flagpre_write_no") # 0x41509
+ 	set f (prexx_flags|flagpre_mix|flagpre_write_no) #xx to test also at ffdec
+ elseif argc=2
+-	call puts("xx_flags flag_compress flag_splitter_n")
+-	set f (xx_flags|flag_compress|flag_splitter_n)
++	call puts("xx_flags flag_compress")
++	set f (xx_flags|flag_compress)
+ elseif argc=3
+-	call puts("flag_alt read_done flag_compress flag_splitter_n")
+-	set f (flag_alt|read_done|flag_compress|flag_splitter_n)
++	call puts("flag_alt read_done flag_compress")
++	set f (flag_alt|read_done|flag_compress)
+ else
+ 	importx "sscanf" sscanf
+ 	call sscanf(a1,"%x",#f)  #long is only to test
+@@ -42,7 +42,7 @@
+ #call swf_button_last("var a;a=1","Qubmit")
+ 
+ call action("
+-/*function f(){
++function f(){
+ 	while(true){
+ 		if(a){
+ 			if(b)break;
+@@ -50,8 +50,8 @@
+ 		return 1;
+ 	}
+ 	return 2;
+-}*/
+-function f()
++}
++/*function f()
+ {
+    if(a)
+    {
+@@ -66,7 +66,7 @@
+       return 2;
+    }
+    return 1;
+-}
++}*/
+ 
+ function c(){
+ }
