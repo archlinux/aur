@@ -2,14 +2,14 @@
 
 pkgname=plasma-applet-claude-usage-git
 _pkgname=plasma-applet-claude-usage
-pkgver=r38.60b4a57
+pkgver=r40.d21e94c
 pkgrel=1
-pkgdesc="A KDE Plasma 6 system tray widget that displays AI coding assistant usage statistics (Claude, GLM, Codex/OpenAI, Antigravity)"
+pkgdesc="A KDE Plasma 6 system tray widget that displays AI coding assistant usage statistics (Claude, GLM, Codex, Antigravity, Vercel Token Pass)"
 arch=(any)
 url="https://github.com/asermax/plasma-applet-claude-usage"
 license=(MIT)
-depends=(plasma-workspace python)
-optdepends=('antigravity-cli: Antigravity quota tracking' 'claude-code: Claude usage tracking')
+depends=(plasma-workspace plasma5support curl)
+optdepends=('claude-code: Claude usage tracking' 'openai-codex: Codex usage tracking' 'antigravity-cli: Antigravity quota tracking')
 makedepends=(git)
 provides=(${pkgname%-git})
 conflicts=(${pkgname%-git})
