@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=puck
 pkgver=2.3.71
 pkgrel=1
