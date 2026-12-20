@@ -1,0 +1,22 @@
+pkgbase = untrunc-bin
+	pkgdesc = Restores damaged (truncated) mp4, m4v, mov and 3gp videos, prebuilt with static FFmpeg
+	pkgver = 2026.12.20
+	pkgrel = 1
+	url = https://github.com/anthwlock/untrunc
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	depends = glibc
+	depends = gcc-libs
+	provides = untrunc
+	conflicts = untrunc
+	conflicts = untrunc-git
+	conflicts = untrunc-anthwlock-git
+	options = !strip
+	options = !debug
+	source_x86_64 = untrunc-2026.12.20-linux-x86_64.tar.gz::https://github.com/leylabuyuk/untrunc-linux-builds/releases/download/2026.12.20/untrunc-2026.12.20-linux-x86_64.tar.gz
+	sha256sums_x86_64 = d4888166f62306f42e6404b8ad66b4b880af040c8fe7f3c36ac4ff833fc581b3
+	source_aarch64 = untrunc-2026.12.20-linux-aarch64.tar.gz::https://github.com/leylabuyuk/untrunc-linux-builds/releases/download/2026.12.20/untrunc-2026.12.20-linux-aarch64.tar.gz
+	sha256sums_aarch64 = d4cf3661c880e9767614d7eb01a27c9b9599dce3914e5cb8c5dd44c4f40bbf7c
+
+pkgname = untrunc-bin

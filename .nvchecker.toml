@@ -1,0 +1,4 @@
+[untrunc-bin]
+source = "github"
+github = "leylabuyuk/untrunc-linux-builds"
+use_latest_release = true
