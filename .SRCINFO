@@ -1,6 +1,6 @@
 pkgbase = robotraconteur
 	pkgdesc = Robot Raconteur is a communication framework for Robotics and Automation
-	pkgver = 1.3.2
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/robotraconteur/robotraconteur
 	arch = x86_64
@@ -19,8 +19,8 @@ pkgbase = robotraconteur
 	makedepends = python-pip
 	makedepends = gtest
 	makedepends = base-devel
-	source = https://github.com/robotraconteur/robotraconteur/releases/download/v1.3.2/RobotRaconteur-1.3.2-Source.tar.gz
-	sha256sums = f8d545cd0df5c946758529a39e51c6acb5388ace38fae798c1eee1f00916de9c
+	source = https://github.com/robotraconteur/robotraconteur/releases/download/v1.4.0/RobotRaconteur-1.4.0-Source.tar.gz
+	sha256sums = ea912406038978be554969830f155eb2856ed48bc19ea2871d4137a3c1ae26ab
 
 pkgname = librobotraconteurcore1
 	pkgdesc = Robot Raconteur runtime library
