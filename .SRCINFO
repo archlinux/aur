@@ -1,6 +1,6 @@
 pkgbase = caelestia-shell-git
 	pkgdesc = The desktop shell for the Caelestia dotfiles
-	pkgver = 2.5.0.r31.g5dec9b5
+	pkgver = 2.6.0.r279.g17cc95d
 	pkgrel = 1
 	url = https://github.com/caelestia-dots/shell
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = caelestia-shell-git
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = qt6-shadertools
+	depends = caelestia-lib
 	depends = caelestia-cli
 	depends = quickshell-git
 	depends = glibc
