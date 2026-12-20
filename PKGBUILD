@@ -9,7 +9,7 @@
 # When a new version is released, update pkgver and run updpkgsums.
 
 pkgname=tuxmix-bin
-pkgver=0.3.23
+pkgver=0.3.24
 pkgrel=1
 pkgdesc="Open-source TotalMix replacement for RME audio interfaces on Linux (prebuilt)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=("tuxmix=${pkgver}")
 conflicts=('tuxmix')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/tuxmix-${pkgver}-x86_64.tar.gz")
-sha256sums=('10c18860af7be44f27b5c25aebcf4fa10ff5e61f111e9cd76d146e4f11d48534')
+sha256sums=('08b6194b27bd242f01b6e45a305338b3f255a6ed8e57a8c7720be6ddae1120a8')
 
 package() {
     # The tarball is the installed tree (tools/release/package.sh).
