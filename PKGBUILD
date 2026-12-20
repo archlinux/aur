@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tfmcp
-pkgver=0.2.4
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Terraform Model Context Protocol server"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9eb67399692ec7f5d188e4a42064157592286d6ad906c9e2736501f5d697b324')
+sha256sums=('fced10a94d11bc0e5794497204783b7a2cf438d0d764ad00ddd2ea91d6e62ffc')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

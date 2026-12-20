@@ -1,6 +1,6 @@
 pkgbase = tfmcp
 	pkgdesc = Terraform Model Context Protocol server
-	pkgver = 0.2.4
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/nwiizo/tfmcp
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = tfmcp
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = tfmcp-0.2.4.tar.gz::https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.2.4.tar.gz
-	sha256sums = 9eb67399692ec7f5d188e4a42064157592286d6ad906c9e2736501f5d697b324
+	source = tfmcp-0.3.0.tar.gz::https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = fced10a94d11bc0e5794497204783b7a2cf438d0d764ad00ddd2ea91d6e62ffc
 
 pkgname = tfmcp
