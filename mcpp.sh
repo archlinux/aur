@@ -1,27 +1,20 @@
 #!/bin/sh
 # mcpp launcher (Arch / AUR mcpp-bin package).
 #
-# The AUR package installs mcpp's self-contained tree read-only under
-# /opt/mcpp (shared by every user). But mcpp WRITES its registry sandbox,
-# BMI/metadata caches, logs and downloaded toolchains into MCPP_HOME at
-# runtime — that has to be a per-user, writable location, never /opt.
+# The AUR package installs mcpp's bundle tree read-only under /opt/mcpp (shared
+# by every user). But mcpp WRITES its registry, caches, logs and downloaded
+# toolchains into MCPP_HOME at run time — that has to be a per-user, writable
+# location, never /opt.
 #
-# mcpp resolves MCPP_HOME from the binary's real path (/proc/self/exe, which
-# resolves symlinks), so a plain /usr/bin symlink would make MCPP_HOME land in
-# the root-owned /opt tree and every command would fail to write. This wrapper
-# fixes that by pinning the two env knobs the binary honors:
+# mcpp takes MCPP_HOME from the directory it was unpacked into (/opt/mcpp here),
+# so every command would fail to write. This wrapper pins it:
 #
-#   MCPP_HOME            — per-user home (default ~/.mcpp, same as install.sh)
-#   MCPP_VENDORED_XLINGS — the bundled xlings under /opt, which mcpp copies
-#                          into $MCPP_HOME/registry/bin/xlings on first run
+#   MCPP_HOME — per-user home (default ~/.mcpp, same as install.sh)
 #
-# Both respect a value the user already exported, so power users can still
-# point mcpp at a custom home or xlings.
+# A value the user already exported is kept. The bundle's launcher then starts
+# this machine's runner with the image of its architecture.
 set -eu
 
-MCPP_OPT="/opt/mcpp"
-
 export MCPP_HOME="${MCPP_HOME:-$HOME/.mcpp}"
-export MCPP_VENDORED_XLINGS="${MCPP_VENDORED_XLINGS:-$MCPP_OPT/registry/bin/xlings}"
 
-exec "$MCPP_OPT/bin/mcpp" "$@"
+exec /opt/mcpp/bin/mcpp "$@"
