@@ -1,7 +1,7 @@
 pkgbase = sccache-jetm
 	pkgdesc = Shared compilation cache - build with distributed-compile fixes
-	pkgver = 0.21.0
-	pkgrel = 2
+	pkgver = 0.22.0
+	pkgrel = 1
 	url = https://github.com/mozilla/sccache
 	arch = x86_64
 	license = Apache-2.0
@@ -12,12 +12,12 @@ pkgbase = sccache-jetm
 	depends = openssl
 	optdepends = memcached: Memcached support
 	optdepends = valkey: Redis support
-	provides = sccache=0.21.0
+	provides = sccache=0.22.0
 	conflicts = sccache
 	options = !lto
-	source = sccache-0.21.0.tar.gz::https://github.com/mozilla/sccache/archive/refs/tags/v0.21.0.tar.gz
+	source = sccache-0.22.0.tar.gz::https://github.com/mozilla/sccache/archive/refs/tags/v0.22.0.tar.gz
 	source = 0001-jetm-carry.patch
-	sha256sums = 9c4e1b4f0da88a35b4018141d8331535b538a662027d8138b39d1f8099df7027
-	sha256sums = 5bb577b15557023344a4585c513340bfd526ad781ff89c2394ede68782e2592c
+	sha256sums = 0ae6beb0d06d5816b2057edbb16febc497c55109859a8642b8549e2422a26d6c
+	sha256sums = e6ebc885c9a5f134c39451c9ca03d7c4e0bd4beb19ba1eb4edcc241261cf4bcf
 
 pkgname = sccache-jetm
