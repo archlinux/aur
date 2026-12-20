@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=divemakeup-bin
-pkgver=0.5.3
+pkgver=0.7.5
 pkgrel=1
 pkgdesc="Real-time visual desktop tutor and AI computer-use companion (Linux preview)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v${pkgver}/DiveMakeup-${pkgver}-linux-amd64-preview.tar.gz")
-sha256sums_x86_64=('8a91c02ec0c52a7a10d86e53ece9289639bfe4e48a84db27f7ddb552fd7b5ecb')
-sha256sums_aarch64=('15163761f3f74b32df484aee78f9db36ca802402fe94ad9ca38258c4f49ba99e')
+sha256sums_x86_64=('322e2821b5e293299703315d94d44e3a008fbaff7443c93c4114d6d066c45828')
+sha256sums_aarch64=('e64368d8612664dc8b693f67728147fcc2e66587bd1b544ef3e19b7d9496301f')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v${pkgver}/DiveMakeup-${pkgver}-linux-arm64-preview.tar.gz")
 
 # The payload is already-stripped Go binaries: stripping removes nothing but still
@@ -43,7 +43,7 @@ package() {
   install -d "${pkgdir}/usr/bin"
   ln -s /opt/divemakeup/dive-launcher "${pkgdir}/usr/bin/divemakeup"
 
-  install -Dm644 "${_src}/divemakeup.desktop" "${pkgdir}/usr/share/applications/divemakeup.desktop"
+  install -Dm644 "${_src}/com.webcasa.divemakeup.desktop" "${pkgdir}/usr/share/applications/com.webcasa.divemakeup.desktop"
   install -Dm644 "${_src}/divemakeup.png" "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/divemakeup.png"
   install -Dm644 "${_src}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "${_src}/THIRD_PARTY_NOTICES.md" "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
