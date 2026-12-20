@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nanopi-bin
-pkgver=0.19.0
+pkgver=0.19.2
 pkgrel=1
 pkgdesc="Small statically linked terminal coding agent for low-resource Linux machines"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ChrisZh
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/nanopi-v${pkgver}-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/nanopi-v${pkgver}-linux-aarch64-musl")
 sha256sums=('42d10bc678d75ffc9fdbd50b6c41df997a2af487e68831812c15161eb28763e2')
-sha256sums_x86_64=('23595316c7efbf6f72be620d17d16e1c08edc211f8ccf35c824e7a774b0c27cd')
-sha256sums_aarch64=('021633de124af08b5e3874a92f180640a05c920b1d9d302dde377a1fa4b25acd')
+sha256sums_x86_64=('ccd77255e9acad385f8b6b4bf968ec6b5f0b728393f0537fb50eca23af4ddcb2')
+sha256sums_aarch64=('9c19bcaa91744d06f978e8d82289e821db2309b189657c2d02b53f01c9fbd302')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/nanopi"
