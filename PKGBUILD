@@ -1,14 +1,17 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-app-git-bin
-pkgver=0.6.0.dev.f94459e
+pkgver=0.6.0.dev.ddf999a
 pkgrel=1
 pkgdesc="Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt development build)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/omawarden/omawarden-app"
 license=('MIT')
-depends=('gtk4' 'webkitgtk-6.0' 'libsecret' 'polkit' 'wl-clipboard' 'omawarden-bin')
-optdepends=('libfido2: WebAuthn / Passkey / FIDO2 security key support')
+depends=('gtk4' 'libsecret' 'wl-clipboard' 'omawarden-bin')
+optdepends=(
+  'libfido2: WebAuthn / Passkey / FIDO2 security key support'
+  'polkit: Quick Unlock with system authentication'
+)
 # The package was called omawarden-app-dev-bin before the rename. Naming the
 # old package in conflicts makes pacman replace it on upgrade instead of
 # failing with "exists in filesystem".
@@ -16,9 +19,9 @@ provides=('omawarden-app' 'omawarden-app-dev-bin')
 conflicts=('omawarden-app' 'omawarden-app-dev-bin')
 install='omawarden-policy.install'
 source_x86_64=("omawarden-app-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.6.0-dev-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1cbe88d43b6bf1321f63d49f07ece2aeb27d8172179747559577ef7b494c4b0a')
+sha256sums_x86_64=('c7c06fa33b78cf703b917ef0988bd593c693f95d64f98c264108c000c070115f')
 source_aarch64=("omawarden-app-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.6.0-dev-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('3312d7f51ecad67433af730f75ce6890bd179ecc700362c8d9c165866d7be2c9')
+sha256sums_aarch64=('d7736ec717ddebb808710f677db0f8df65cb8645e1595133447af67d83e0a12a')
 
 package() {
   local appdir
