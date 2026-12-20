@@ -1,6 +1,6 @@
 pkgbase = yaqmc-bin
 	pkgdesc = Unofficial QQ Music client (official Electron binary release)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/YAQMC/YAQMC
 	arch = x86_64
@@ -39,11 +39,11 @@ pkgbase = yaqmc-bin
 	conflicts = yaqmc-git
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/YAQMC/YAQMC/v0.1.2/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/YAQMC/YAQMC/v0.1.3/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = YAQMC-linux-x64.deb::https://github.com/YAQMC/YAQMC/releases/download/v0.1.2/YAQMC-linux-x64.deb
-	sha256sums_x86_64 = f9c12d8c91d209daeb63b3a02bd94050569bb92cd4000ee8d4e3865669dfd2d3
-	source_aarch64 = YAQMC-linux-arm64.deb::https://github.com/YAQMC/YAQMC/releases/download/v0.1.2/YAQMC-linux-arm64.deb
-	sha256sums_aarch64 = cea318b985ee06e931bce8b5dbf8b0299e7569ce241c3ff8c5a16ee3e63a7385
+	source_x86_64 = YAQMC-linux-x64.deb::https://github.com/YAQMC/YAQMC/releases/download/v0.1.3/YAQMC-linux-x64.deb
+	sha256sums_x86_64 = ac474cdc7d1598eeb0e1f0f0b112503d541460229ea995f169ff85cceab0811c
+	source_aarch64 = YAQMC-linux-arm64.deb::https://github.com/YAQMC/YAQMC/releases/download/v0.1.3/YAQMC-linux-arm64.deb
+	sha256sums_aarch64 = febb99455c915654fd8e261054f5618796025bfb5f2794ec6a781ecd3f29a970
 
 pkgname = yaqmc-bin
