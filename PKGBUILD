@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins
+# Maintainer: marcool04
 
 pkgname=flowkeeper
 _name="fk-desktop"
