@@ -1,6 +1,6 @@
 pkgbase = mifblender-mcp
 	pkgdesc = Unofficial community package: MCP server and Blender add-on that let an AI assistant drive a running Blender. Issues go to github.com/mifsopo1/MifBlender
-	pkgver = 1.5.6
+	pkgver = 1.5.7
 	pkgrel = 1
 	url = https://github.com/mifsopo1/MifBlender
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = mifblender-mcp
 	optdepends = blender: the add-on host, Blender 3.6 to 5.3
 	optdepends = python-pillow: JPEG stills and the Roblox texture sheets
 	optdepends = usd: pxr, for the USD hand-off operations
-	source = mifblender-mcp-1.5.6.tar.gz::https://files.pythonhosted.org/packages/source/m/mifblender-mcp/mifblender_mcp-1.5.6.tar.gz
-	sha256sums = 5d3abd42e6aeadd7da631c7b0ff5bfa23d7081437815269284c2664220ed2f76
+	source = mifblender-mcp-1.5.7.tar.gz::https://files.pythonhosted.org/packages/source/m/mifblender-mcp/mifblender_mcp-1.5.7.tar.gz
+	sha256sums = 522bdf61ae981dea529f864a0cdeea356511f3d8f86482434622e9535ced3242
 
 pkgname = mifblender-mcp
