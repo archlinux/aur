@@ -1,0 +1,18 @@
+--- a/dvrescue/Source/GUI/dvrescue/ffmpeg.pri
++++ b/dvrescue/Source/GUI/dvrescue/ffmpeg.pri
+@@ -37,7 +37,6 @@
+                         -lavfilter \
+                         -lavformat \
+                         -lavcodec \
+-                        -lpostproc \
+                         -lswresample \
+                         -lswscale \
+                         -lavutil
+@@ -57,7 +56,6 @@
+                      -L$$FFMPEG_AVFILTER -lavfilter \
+                      -L$$FFMPEG_AVFORMAT -lavformat \
+                      -L$$FFMPEG_AVCODEC -lavcodec \
+-                     -L$$FFMPEG_POSTPROC -lpostproc \
+                      -L$$FFMPEG_SWRESAMPLE -lswresample \
+                      -L$$FFMPEG_SWSCALE -lswscale \
+                      -L$$FFMPEG_AVUTIL -lavutil

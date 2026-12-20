@@ -1,0 +1,25 @@
+pkgbase = dvrescue-gui
+	pkgdesc = Archivist-made software that supports data migration from DV tapes into digital files suitable for long-term preservation (GUI)
+	pkgver = 24.07
+	pkgrel = 1
+	url = https://mediaarea.net/DVRescue
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = alsa-lib
+	makedepends = freetype2
+	depends = dvrescue>=24.07
+	depends = ffmpeg
+	depends = qwt-qt5
+	depends = qt5-base
+	depends = qt5-declarative
+	depends = qt5-multimedia
+	depends = qt5-quickcontrols
+	depends = qt5-quickcontrols2
+	depends = qt5-svg
+	depends = qt5-graphicaleffects
+	source = https://mediaarea.net/download/source/dvrescue/24.07/dvrescue_24.07.tar.xz
+	source = fix_ffmpeg8_no_postproc.patch
+	sha256sums = a2fbf5e1cbdaa6da16f0890520701510d923250e533dc80c88b56b859e64fafe
+	sha256sums = 1a093afea579dc111c0ce11995b910b7c3b78fc965b9a73e4d34442da3a3437a
+
+pkgname = dvrescue-gui
