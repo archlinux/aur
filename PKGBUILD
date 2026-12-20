@@ -2,7 +2,7 @@
 
 pkgbase=cutelyst
 pkgname=('cutelyst' 'cutelyst-docs')
-pkgver=5.0.1
+pkgver=5.2.0
 pkgrel=1
 pkgdesc='A Web Framework built on top of Qt'
 arch=('i686' 'x86_64')
@@ -43,4 +43,4 @@ package_cutelyst() {
   install -d -m755 "${pkgdir}/usr/share/qtcreator/templates/wizards/"
   cp -r "${srcdir}/${pkgname}-${pkgver}/qtcreator/cutelyst" "${pkgdir}/usr/share/qtcreator/templates/wizards/"
 }
-sha256sums=('38c059da13bfd1d0002eafb033e2d4a452b644f6a0c6cb909acad3495b31bd23')
+sha256sums=('1d51858d42ed667b8c0a5cf166275365be9d5cc2afbdb23cd2ab158bcf204ea2')
