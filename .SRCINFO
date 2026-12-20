@@ -1,7 +1,7 @@
 pkgbase = python-gql
 	pkgdesc = Python GraphQL client
 	pkgver = 4.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/graphql-python/gql
 	arch = any
 	license = MIT
@@ -11,6 +11,7 @@ pkgbase = python-gql
 	depends = python-backoff
 	depends = python-graphql-core
 	depends = python-requests
+	depends = python-tenacity
 	depends = python-websockets
 	depends = python-yarl
 	source = python-gql-4.4.0.tar.gz::https://github.com/graphql-python/gql/archive/v4.4.0.tar.gz

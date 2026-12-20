@@ -2,7 +2,7 @@
 
 pkgname='python-gql'
 pkgver=4.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python GraphQL client"
 arch=('any')
 provides=()
@@ -15,6 +15,7 @@ depends=(
 	'python-backoff'
 	'python-graphql-core'
 	'python-requests'
+	'python-tenacity'
 	'python-websockets'
 	'python-yarl'
 )
