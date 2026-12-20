@@ -2,7 +2,7 @@
 # Contributor: Michele Mocciola <mimocciola@yahoo.com>
 _base=TFEL
 pkgname=${_base,,}
-pkgver=5.1.0
+pkgver=5.2.0
 pkgrel=1
 pkgdesc="TFEL/MFront introduces DSLs based on C++ to handle material knowledge"
 arch=(x86_64)
@@ -13,7 +13,7 @@ provides=(mfront)
 makedepends=(cmake gcc-fortran)
 optdepends=()
 source=(${url}/archive/${_base}-${pkgver}.tar.gz)
-sha512sums=('384f6f19b0ad7587f5bf6f1ff5c32483982369bf6b97c3e5c2fb473a310e8eba916b012eebd2771875a385eec1e1a223fa94b0404b18c181e164663ee9cae2d1')
+sha512sums=('2edd496e2e0b4665d00673d986f830686cd6cca41bac7d78e0781a6bd539929a2810ae73e6c4ad12a7b8a3b61062942ca20d6a2eb2993b0025d3d12aedb37169')
 
 build() {
   cmake \
