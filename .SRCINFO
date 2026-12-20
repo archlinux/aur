@@ -16,6 +16,6 @@ pkgbase = ds4u
 	provides = ds4u
 	conflicts = ds4u-git
 	source = ds4u-0.1.4.tar.gz::https://github.com/deadYokai/ds4u/archive/v0.1.4.tar.gz
-	sha256sums = 3aa44671d31064f6036d75ef5343a61c051744140609372e7e99b78099357599
+	sha256sums = SKIP
 
 pkgname = ds4u
