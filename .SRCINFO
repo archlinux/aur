@@ -1,6 +1,6 @@
 pkgbase = r-annotationhub
 	pkgdesc = Client to access AnnotationHub resources
-	pkgver = 4.4.0
+	pkgver = 4.4.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/AnnotationHub
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = r-annotationhub
 	optdepends = r-runit
 	optdepends = r-summarizedexperiment
 	optdepends = r-variantannotation
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/AnnotationHub_4.4.0.tar.gz
-	sha256sums = 0078aafcfeaee73a1244b8f22272c12f9ac8966c66305c9dcbed0840f6e5d36d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/AnnotationHub_4.4.1.tar.gz
+	sha256sums = fa1ae4718e5c36f3dc59a6c760c1dce7ac43bd497012734bf507117ed1bc87db
 
 pkgname = r-annotationhub

@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AnnotationHub
-_pkgver=4.4.0
+_pkgver=4.4.1
 pkgname=r-${_pkgname,,}
-pkgver=4.4.0
+pkgver=4.4.1
 pkgrel=1
 pkgdesc='Client to access AnnotationHub resources'
 arch=('x86_64')
@@ -52,7 +52,7 @@ optdepends=(
   r-variantannotation
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0078aafcfeaee73a1244b8f22272c12f9ac8966c66305c9dcbed0840f6e5d36d')
+sha256sums=('fa1ae4718e5c36f3dc59a6c760c1dce7ac43bd497012734bf507117ed1bc87db')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
