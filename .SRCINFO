@@ -1,6 +1,6 @@
 pkgbase = grocy
 	pkgdesc = web-based self-hosted groceries & household management solution for your home
-	pkgver = 4.7.1
+	pkgver = 4.8.1
 	pkgrel = 1
 	url = https://grocy.info/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = grocy
 	depends = php-gd
 	depends = php-intl
 	backup = etc/webapps/grocy/config.php
-	source = https://github.com/grocy/grocy/archive/v4.7.1.zip
-	sha512sums = 58820511fccdc148d5215393fe292abd012250aa40de364457681611ef9e17cb7b1a8374f5546629fb7cdda9ed24ca4f6f611ebb000425970b65f4d7e8f9b43a
+	source = https://github.com/grocy/grocy/archive/v4.8.1.zip
+	sha512sums = 74dee0951f0e50438174949ef813ad6d38e7c0dbbaf831d2ff74f1f0de29e973c5ef282de7ff52ae40087fc00d307028318a1e59c07d2d65db604f97c4fbf4ba
 
 pkgname = grocy
