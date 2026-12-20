@@ -9,7 +9,6 @@ pkgbase = renderide-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	makedepends = sccache
 	depends = gstreamer
 	depends = gst-plugins-base-libs
 	depends = zenity
