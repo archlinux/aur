@@ -2,7 +2,7 @@
 
 _pkgname=mdwatch
 pkgname="${_pkgname}"
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
 pkgdesc="A simple CLI tool to live-preview Markdown files in your browser"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 provides=("${_pkgname}=$pkgver")
 conflicts=("${_pkgname}")
 source=("${_pkgname}-${pkgver}.zip::https://github.com/vimlinuz/${_pkgname}/archive/refs/tags/v${pkgver}.zip")
-sha256sums=('57ab614ec211aa51358f2ea509e5359d35811b357fc63843b5dacf8f3ba97982')
+sha256sums=('17f1d1a2bca12444ce4c28f70ba77b6df7247003de30091cdc0570c83257fb21')
 
 prepare() {
 	cd "${_pkgname}-${pkgver}"
