@@ -1,0 +1,27 @@
+pkgbase = yolocam-linux-git
+	pkgdesc = Native controls, live preview and firmware updates for the YoloLiv YoloCam S3 (development version)
+	pkgver = 0.2.0.r0.ga376d70
+	pkgrel = 1
+	url = https://github.com/rwfresh/yolocam-linux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	provides = yolocam-linux=0.2.0
+	conflicts = yolocam-linux
+	options = !lto
+	source = yolocam-linux::git+https://github.com/rwfresh/yolocam-linux.git
+	sha256sums = SKIP
+
+pkgname = yolocam-linux-git
