@@ -1,6 +1,6 @@
 pkgbase = deadbeef
 	pkgdesc = Modular GTK audio player for GNU/Linux
-	pkgver = 1.10.3
+	pkgver = 1.10.4
 	pkgrel = 1
 	url = https://github.com/DeaDBeeF-Player/deadbeef
 	arch = x86_64
@@ -65,7 +65,7 @@ pkgbase = deadbeef
 	optdepends = yasm: required to build assembly portions of ffap plugin
 	optdepends = zlib: for Audio Overload plugin (psf, psf2, etc), GME (for vgz)
 	conflicts = deadbeef-pipewire-plugin-git
-	source = https://sourceforge.net/projects/deadbeef/files/Builds/1.10.3/linux/deadbeef-1.10.3.tar.bz2
-	sha512sums = 0d464c6586deb91fa5009b3b7cb70bd0814901946ebdb848156ee5e6828a4a6eb35ec33df6c851387eec55c3b269eddef6bbb8db45dcd05a209c8ca659008825
+	source = https://sourceforge.net/projects/deadbeef/files/Builds/1.10.4/linux/deadbeef-1.10.4.tar.bz2
+	sha512sums = 2af7d59d7f65089788d185e5de2cb7cbecb9ccc604fff663e07ef60bc922eb5900268148b01cee1ae9dee1b0e27b1561ef41b25ac0294da33122d26d4f46fea3
 
 pkgname = deadbeef
