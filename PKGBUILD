@@ -2,7 +2,7 @@
 # Contributor: Andreas Radke <andyrtr@archlinux.org>
 
 pkgbase=linux-lts61
-pkgver=6.1.195
+pkgver=6.1.196
 pkgrel=1
 pkgdesc="LTS ${pkgver%.*} Linux"
 url='https://www.kernel.org'
@@ -45,7 +45,7 @@ validpgpkeys=(
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
 md5sums=('475320de08f16c9fa486fc4edfe98b30'
          'SKIP'
-         '4811f5715e77c3f585289b76054045fd'
+         '50ebee545858cc5ae790774194a17851'
          'cb32cb125ea45ac05782630dfc9fc951'
          '806e76e95002ecbf49b03d6e655dc567'
          'd15820a808c3cc159e6e5916a8c05e8f'
@@ -55,7 +55,7 @@ md5sums=('475320de08f16c9fa486fc4edfe98b30'
          'c7f23b1bcb226f29451d47bb7ae8604b')
 sha256sums=('2ca1f17051a430f6fed1196e4952717507171acfd97d96577212502703b25deb'
             'SKIP'
-            '9060bc25e5dc21078e668c3667a90b5c3317bd43c78b473aa94f8a3a2ca3a3a6'
+            'aeba4f8fbf124d122b9dad0259ffea70d2e5e35dcf8c9c409fddc30cb2064844'
             '21195509fded29d0256abfce947b5a8ce336d0d3e192f3f8ea90bde9dd95a889'
             '08ef05d8a4fc8117d131f219d753caa138a0fb7c8f00690ff6dc35ac6aacdb83'
             '64b521b3963781c60e9a33db40c523bf65a119cb1dfec182a737e90d2609df5a'
