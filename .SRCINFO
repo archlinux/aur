@@ -1,7 +1,7 @@
 pkgbase = heidisql-qt6-git
 	pkgdesc = A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases (Qt6)
 	pkgver = r732.9da8a802
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.heidisql.com/
 	arch = x86_64
 	license = GPL-2.0-or-later

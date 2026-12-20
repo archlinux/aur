@@ -1,7 +1,7 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=heidisql-qt6-git
 pkgver=r732.9da8a802
-pkgrel=2
+pkgrel=3
 pkgdesc="A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases (Qt6)"
 arch=(x86_64)
 url="https://www.heidisql.com/"
@@ -22,12 +22,7 @@ pkgver() {
 build() {
   cd "${srcdir}/${pkgname}"
 
-  #LAZARUS_PKG_REPO="https://packages.lazarus-ide.org" \
-  #LAZARUS_PKG_TMP="${srcdir}/lazarus-packages" \
-  #LAZARUSDIR="/usr/lib/lazarus" \
-  #python "${srcdir}/lazarus-packages.py"
-
-  lazbuild --lazarusdir=/usr/lib/lazarus -B --bm=Release --ws=qt6 heidisql.lpi
+  lazbuild --lazarusdir=/usr/lib/lazarus --pcp="${srcdir}/lazarus-config" -B -r --bm=Release --ws=qt6 heidisql.lpi
 }
 
 package() {
