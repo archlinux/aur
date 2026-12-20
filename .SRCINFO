@@ -1,6 +1,6 @@
 pkgbase = r-edger
 	pkgdesc = Empirical Analysis of Digital Gene Expression Data in R
-	pkgver = 5.0.0
+	pkgver = 5.0.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/edgeR
 	arch = x86_64
@@ -21,8 +21,8 @@ pkgbase = r-edger
 	optdepends = r-s4vectors
 	optdepends = r-seuratobject
 	optdepends = r-summarizedexperiment
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/edgeR_5.0.0.tar.gz
-	md5sums = 68c8bd0c9b7e7ae9a7b4b4aa2377c1c3
-	b2sums = 893edc0464e66b34e6939c660a718f69c97d13e9eeee356fb7c8de43e951e5225ef318b035613ec38ea80da854109d15edf31d2176b146dc2a0513734786d543
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/edgeR_5.0.1.tar.gz
+	md5sums = 00f0d99f2ba1c4bf4fcfeb3de101d31d
+	b2sums = fcb4479a666ff3150ed840a7930d5f27b39df4021b4f2c775d6393020ca518739c103aaaed7bb8957e01bd956fc35d09b4895dda8b117e0ab8572c48ba7c3025
 
 pkgname = r-edger

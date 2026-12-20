@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=edgeR
-_pkgver=5.0.0
+_pkgver=5.0.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,8 +32,8 @@ optdepends=(
   r-summarizedexperiment
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('68c8bd0c9b7e7ae9a7b4b4aa2377c1c3')
-b2sums=('893edc0464e66b34e6939c660a718f69c97d13e9eeee356fb7c8de43e951e5225ef318b035613ec38ea80da854109d15edf31d2176b146dc2a0513734786d543')
+md5sums=('00f0d99f2ba1c4bf4fcfeb3de101d31d')
+b2sums=('fcb4479a666ff3150ed840a7930d5f27b39df4021b4f2c775d6393020ca518739c103aaaed7bb8957e01bd956fc35d09b4895dda8b117e0ab8572c48ba7c3025')
 
 build() {
   mkdir build
