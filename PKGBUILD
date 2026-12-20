@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=porta-bin
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Open-source SSH client with an encrypted local vault and zero-trust sync (terminal UI)"
 arch=('x86_64')
