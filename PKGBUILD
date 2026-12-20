@@ -1,7 +1,7 @@
 # Maintainer: Sivasubramanian Ramanathan <sivasub987@gmail.com>
 
 pkgname=learnharness-bin
-pkgver=0.7.0
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Agent harness for adaptive teaching, practice, and a knowledge graph"
 arch=('x86_64')
@@ -47,13 +47,15 @@ options=('!strip' '!debug')
 source=(
   "learnharness-${pkgver}.svg::https://raw.githubusercontent.com/amosblomqvist/learnharness/v${pkgver}/build/icon-flat.svg"
   'disable-auto-update.patch'
+  "LICENSE-AGPL-3.0::https://raw.githubusercontent.com/amosblomqvist/learnharness/v${pkgver}/LICENSE"
 )
 source_x86_64=("learnharness-${pkgver}.deb::https://github.com/amosblomqvist/learnharness/releases/download/v${pkgver}/LearnHarness-${pkgver}-amd64.deb")
 sha256sums=(
   '6cf253fe5b5dcc88329faa24391249b996518ed6ba394980da945981b2981927'
   '0382ce601f83691cc1cb922ecadd4985eceb8fd382de1d11902d911cacd1b98c'
+  '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
-sha256sums_x86_64=('365509b339c6d19191b6f8fcc30bf61dd3b4c874214fb0486eede1ee105326d6')
+sha256sums_x86_64=('412d32bde20d80b861aaeaccbfa02d143f032e6ce63a30d234b2184f5c10b66c')
 
 package() {
   local resources="${pkgdir}/opt/LearnHarness/resources"
@@ -91,6 +93,8 @@ package() {
   install -Dm644 "${srcdir}/learnharness-${pkgver}.svg" \
     "${pkgdir}/usr/share/icons/hicolor/scalable/apps/learnharness.svg"
 
-  install -Dm644 "${standalone}/LICENSE" \
+  # Up to 0.7.0 the AGPL text shipped inside the standalone server payload;
+  # 0.9.x dropped it, so the license now comes from the pinned upstream copy.
+  install -Dm644 "${srcdir}/LICENSE-AGPL-3.0" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
