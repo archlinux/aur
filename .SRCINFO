@@ -1,6 +1,6 @@
 pkgbase = dbar
 	pkgdesc = A small, event-driven Wayland status bar for Sway, SwayFX, niri and Hyprland
-	pkgver = 0.9.5
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/dborovcanin/dbar
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = dbar
 	optdepends = sway: one of the compositors dbar reads workspaces and window titles from
 	optdepends = niri: one of the compositors dbar reads workspaces and window titles from
 	optdepends = hyprland: one of the compositors dbar reads workspaces and window titles from
-	provides = dbar=0.9.5
+	provides = dbar=0.9.7
 	conflicts = dbar-bin
 	conflicts = dbar-git
 	options = !debug
-	source = dbar-0.9.5.tar.gz::https://github.com/dborovcanin/dbar/archive/refs/tags/v0.9.5.tar.gz
-	sha256sums = ff49231e165f9f5cff642c196f5433449e541be0cdf6065d56890937feb1230a
+	source = dbar-0.9.7.tar.gz::https://github.com/dborovcanin/dbar/archive/refs/tags/v0.9.7.tar.gz
+	sha256sums = 740bb99b4d47925ea7cf4f012bee1d4c76ad82c7a0dc2cb10bfc8d614baede75
 
 pkgname = dbar
