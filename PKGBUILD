@@ -8,7 +8,7 @@ pkgdesc='Collection of ALHP utils'
 arch=(x86_64)
 url="https://somegit.dev/ALHP/$_name"
 license=(GPL-2.0-or-later)
-depends=(glibc pacman)
+depends=(glibc libalpm.so)
 makedepends=(go git)
 source=("git+$url.git#tag=$pkgver")
 b2sums=('ba2ae7ec96cf656a6a7e4fb0f22c6ce8ffd78074b9bc264ae532bcb36bee0c1acb86764b03ee88aedf81884209beac2acbc90570fb4acc2cb7065cb765d1a798')
