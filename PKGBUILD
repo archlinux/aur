@@ -1,7 +1,7 @@
 # Maintainer: danalec
 pkgname=rgy-search-bin
 install='rgy-search-bin.install'
-pkgver=0.4.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (binary release)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 conflicts=('rgy-search-avx2-bin' 'rgy-search-znver4-bin')
 source=("rgy-v${pkgver}-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v${pkgver}/rgy-v${pkgver}-x86_64-linux.tar.gz")
-sha256sums=('861049aab69c11a9557b6b783d2a27d1ba78445ad53fb08fe9b797039322dad8')
+sha256sums=('22484ed02caec6db4edc6fccf4cbd599657908bea85d3afeb782841f3209d20d')
 options=('!strip')
 
 package() {
