@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -83,7 +83,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=6d39b934fa9a1919d064e993c91743d2792f2071")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=acd902bffe7da23400f930b9df125cb1168c837f")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -330,6 +330,8 @@ package() {
     "$pkgdir/usr/bin/hornero-clipboard"
   install -Dm755 "$repo_root/bin/hornero-polkit-fallback" \
     "$pkgdir/usr/bin/hornero-polkit-fallback"
+  install -Dm755 "$repo_root/bin/hornero-veasel" \
+    "$pkgdir/usr/bin/hornero-veasel"
   # Hornero Apps trust policy read-only baseline + desktop launcher entries.
   install -Dm644 "$repo_root/desktop/hornero-apps/policy.json" \
     "$pkgdir/usr/share/hornero/apps/policy.json"
