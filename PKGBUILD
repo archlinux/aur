@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=assified-desktop-big-picture
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Steam Deck-style Big Picture with Gamescope and MangoApp on your existing desktop'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python' 'python-pyqt6' 'qt6-svg' 'qt6-wayland' 'gamescope' 'xorg-xwayl
 optdepends=('libnotify: desktop notifications' 'wayland-utils: Wayland diagnostics' 'libkscreen: KDE display diagnostics')
 checkdepends=('desktop-file-utils')
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/TheAssFoundation/$pkgname/tar.gz/refs/tags/v$pkgver")
-sha256sums=('1330edf4070f3a1b5e994c7cea42a08748a202f471437059e1696fc7d32703ad')
+sha256sums=('69fdb358a558a1021476fc63a44c0ab68cfa2cc366774982e6596e4a36659fbe')
 
 check() {
     cd "$pkgname-$pkgver"
