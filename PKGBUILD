@@ -2,9 +2,9 @@
 # Contributor: Robert Greener <me@r0bert.dev>
 
 _pkgname=languageserver
-_pkgver=0.3.22
+_pkgver=0.3.23
 pkgname=r-${_pkgname,,}
-pkgver=0.3.22
+pkgver=0.3.23
 pkgrel=1
 pkgdesc='Language Server Protocol'
 arch=('x86_64')
@@ -36,7 +36,7 @@ optdepends=(
   r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('917e244f8a49af0463661e57c18ef720b1d3f5165589dd80db65c5939ec68f42')
+sha256sums=('c08fe35ec07e22abb0bf43a082242219a1eba08b16ee9ab6f84341a9cb235478')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

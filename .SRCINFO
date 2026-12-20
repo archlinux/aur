@@ -1,6 +1,6 @@
 pkgbase = r-languageserver
 	pkgdesc = Language Server Protocol
-	pkgver = 0.3.22
+	pkgver = 0.3.23
 	pkgrel = 1
 	url = https://cran.r-project.org/package=languageserver
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = r-languageserver
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-withr
-	source = https://cran.r-project.org/src/contrib/languageserver_0.3.22.tar.gz
-	sha256sums = 917e244f8a49af0463661e57c18ef720b1d3f5165589dd80db65c5939ec68f42
+	source = https://cran.r-project.org/src/contrib/languageserver_0.3.23.tar.gz
+	sha256sums = c08fe35ec07e22abb0bf43a082242219a1eba08b16ee9ab6f84341a9cb235478
 
 pkgname = r-languageserver
