@@ -3,7 +3,7 @@
 # Contributor: Fredy García <frealgagu at gmail dot com>
 # Contributor: Sebastian Krebs <sebastian@krebs.one>
 pkgname=kaniko
-pkgver=1.25.24
+pkgver=1.25.25
 pkgrel=3
 pkgdesc='Build Container Images In Kubernetes'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('bash: run_in_docker.sh script')
 makedepends=('go')
 options=(!lto)
 source=("https://github.com/chainguard-forks/kaniko/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6ab71a06441d40bfdbc21a6bb482a6361c0e3bb7a6bec8828543bbfb15198bc3')
+sha256sums=('2ec0523e5940210c109752217e3267177eddf8f782484be1e00d9f45819d6e2b')
 
 build() {
   cd "$pkgname-$pkgver"
