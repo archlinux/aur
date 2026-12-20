@@ -1,6 +1,6 @@
 pkgbase = mihomo-party
 	pkgdesc = Another Mihomo GUI.
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://github.com/mihomo-party-org/mihomo-party
 	install = mihomo-party.install
@@ -9,6 +9,7 @@ pkgbase = mihomo-party
 	license = GPL3
 	makedepends = nodejs
 	makedepends = pnpm
+	makedepends = cargo
 	makedepends = libxcrypt-compat
 	depends = gtk3
 	depends = libnotify
@@ -25,9 +26,9 @@ pkgbase = mihomo-party
 	conflicts = mihomo-party-electron
 	conflicts = mihomo-party-electron-bin
 	options = !lto
-	source = mihomo-party-2.0.5.tar.gz::https://github.com/mihomo-party-org/mihomo-party/archive/refs/tags/v2.0.5.tar.gz
+	source = mihomo-party-2.0.6.tar.gz::https://github.com/mihomo-party-org/mihomo-party/archive/refs/tags/v2.0.6.tar.gz
 	source = mihomo-party.sh
-	sha256sums = c07ef65d6cd048dd25ec2c1293d69ef52e67760c1c9303b97682c3e84511147c
+	sha256sums = f013cbd6fd6dbd00b03fbcc50ba07fa768a39303e9b7cc9f1956eaf463e409ec
 	sha256sums = 242609b1259e999e944b7187f4c03aacba8134a7671ff3a50e2e246b4c4eff48
 
 pkgname = mihomo-party
