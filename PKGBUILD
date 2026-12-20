@@ -1,13 +1,12 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 #
 # Anaconda's Kilo Desktop. Upstream publishes a single mutable "latest" deb
-# per architecture (no versioned URLs, no update manifest), and that deb's
-# control metadata is stuck at Version 1.0.0 even though the payload changes:
-# the packaged app.asar and every native prebuild are rebuilt per release.
-# The build date from the deb's Last-Modified header is therefore appended to
-# pkgver so a rebuilt artifact still reads as an upgrade. sha256sums pin the
-# exact bytes that were audited, so an unnoticed upstream rebuild fails here
-# instead of silently shipping.
+# per architecture (no versioned URLs, no update manifest). The control
+# Version used to stay at 1.0.0 across releases; since 1.0.2 it does move
+# (1.0.3 as of 2026-12-18), but a rebuild can still keep the same Version, so
+# the deb's Last-Modified date stays appended to pkgver and a rebuilt artifact
+# still reads as an upgrade. sha256sums pin the exact bytes that were audited,
+# so an unnoticed upstream rebuild fails here instead of silently shipping.
 #
 # The deb bundles prebuilt Electron 45 runtime, app.asar and the unpacked
 # native modules (keytar, koffi, better-sqlite3, @parcel/watcher, runtimed).
@@ -15,8 +14,8 @@
 # rebuilt against the distro's electron package.
 
 pkgname=kilo-desktop-bin
-_appver=1.0.2
-_builddate=20261211
+_appver=1.0.3
+_builddate=20261218
 pkgver=${_appver}.${_builddate}
 pkgrel=1
 pkgdesc="Kilo Desktop by Anaconda, an AI coding agent with local notebooks and plugins"
@@ -44,8 +43,8 @@ source_x86_64=(
 source_aarch64=(
   "kilo-desktop-${pkgver}-aarch64.deb::https://autoupdate.desktop.anaconda.com/kilo-desktop/latest/latest/linux/arm64/kilo-desktop.deb"
 )
-sha256sums_x86_64=('667b63d1ca6c7eb4d44e459615694dacc4b50142390f9e71538c52bf97f215fe')
-sha256sums_aarch64=('f4ccb08b5a1faa2003821a725fa548a5dfccd87c59e3a351b064cd63b7f17dfd')
+sha256sums_x86_64=('a793e70c29d0aaaed2226244456d108a879028b9e6e10cf3acd0ef5620046558')
+sha256sums_aarch64=('fceb63eb2fac3fea60ba5f498a3e4f37486c9f853d6e4b5f687841c185333b0f')
 noextract=(
   "kilo-desktop-${pkgver}-x86_64.deb"
   "kilo-desktop-${pkgver}-aarch64.deb"
