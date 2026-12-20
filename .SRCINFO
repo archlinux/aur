@@ -1,0 +1,30 @@
+pkgbase = cerberus-login-bin
+	pkgdesc = Cerberus login manager for Theia (prebuilt binary)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Aion-Kosmos/TheiaDE
+	install = cerberus-login-bin.install
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = fontconfig
+	depends = libinput
+	depends = libxkbcommon
+	depends = mesa
+	depends = pam
+	depends = seatd
+	depends = systemd
+	depends = systemd-libs
+	optdepends = theia-de-bin: the desktop it starts
+	optdepends = theia-de-bare-bin: the compositor-only session
+	optdepends = gnome-keyring: unlock the keyring with your login password
+	provides = cerberus-login=1.0.0
+	conflicts = cerberus
+	conflicts = cerberus-login
+	options = !strip
+	backup = etc/pam.d/cerberus
+	source = cerberus-login-bin-1.0.0.tar.gz::https://github.com/Aion-Kosmos/TheiaDE/releases/download/v1.0.0/cerberus.tar.gz
+	source = cerberus-login-bin-1.0.0-TRADEMARK.md::https://raw.githubusercontent.com/Aion-Kosmos/TheiaDE/v1.0.0/TRADEMARK.md
+	sha256sums = 056e5ff1264542d740c18e6c43b8cce4a57ace9cd8dfea12e3ccb428b943b876
+	sha256sums = e547920853d2e190e2627e9d622ce5ad8bda50524fecfc670a167b8cf936c5cb
+
+pkgname = cerberus-login-bin
