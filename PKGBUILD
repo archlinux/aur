@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mcpstore-bin
-pkgver=2.3.4
+pkgver=2.3.7
 pkgrel=1
 pkgdesc="Manage MCP services"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mcpstore-v${pkgver}-linux-x64-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/mcpstore-v${pkgver}-linux-arm64-gnu.tar.gz")
-sha256sums_x86_64=('0a2b28021747ca75ede33366ad94b8f4a8fc4996d405e2e084f1642485149e63')
-sha256sums_aarch64=('4d3a880eb1c6b76291740e291257efa832e33ba525cb143b03d55a19bfaa5b79')
+sha256sums_x86_64=('4b1a07845b5e67d76490002c0af15a29185352d8954848742fa5a2edd23f17fb')
+sha256sums_aarch64=('71e280566096ee7a2bc99dc697e788c93ed2b9c02dbc478a211c5ead33943169')
 
 package() {
   install -Dm755 "mcpstore" "${pkgdir}/usr/bin/mcpstore"
