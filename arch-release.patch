@@ -1,0 +1,35 @@
+--- a/apps/roam/scripts/release-local.ts
++++ b/apps/roam/scripts/release-local.ts
+@@ -64,20 +64,8 @@
+ 	return ordered;
+ }
+ 
+-/**
+- * Every system pi-env ships a daemon for, as its `bin/` names them: a released Pi Roam deploys them to SSH machines, so
+- * its pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list).
+- */
+-export const DAEMON_SYSTEMS = [
+-	"linux-x64",
+-	"linux-arm64",
+-	"android-arm64",
+-	"android-x64",
+-	"darwin-arm64",
+-	"darwin-x64",
+-	"windows-x64",
+-	"windows-arm64",
+-] as const;
++// Arch supplies the native daemon in the separate pi-env package.
++export const DAEMON_SYSTEMS: string[] = [];
+ 
+ /** Daemon `system`'s path in pi-env's `bin/`. */
+ function daemonPath(system: (typeof DAEMON_SYSTEMS)[number]): string {
+@@ -233,7 +221,8 @@
+ 
+ /** Packs the package in `directory` into `tarballs`. */
+ function pack(directory: string, tarballs: string): Packed {
+-	const [packed] = JSON.parse(npm(["pack", "--json", "--pack-destination", tarballs], directory)) as [
++	// npm 12 keys the result by package name; earlier versions return an array.
++	const [packed] = Object.values(JSON.parse(npm(["pack", "--json", "--pack-destination", tarballs], directory))) as [
+ 		{
+ 			readonly name: string;
+ 			readonly filename: string;
