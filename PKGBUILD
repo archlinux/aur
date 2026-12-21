@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=aider-desk-appimage
-pkgver=0.96.0
+pkgver=0.97.0
 pkgrel=1
 pkgdesc="Transparent, steerable AI orchestration platform for software engineers (AppImage)"
 url="https://github.com/magiksoft/aider-desk"
@@ -15,10 +15,10 @@ license=("Apache-2.0")
 
 source_x86_64=("aider-desk-appimage-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/aider-desk-${pkgver}-x86_64.AppImage" "aider-desk.png::https://raw.githubusercontent.com/magiksoft/aider-desk/main/build/icon.png" "aider-desk.desktop::https://raw.githubusercontent.com/Cleboost/missing-aur/main/packages/aider-desk/aider-desk.desktop")
 source_aarch64=("aider-desk-appimage-${pkgver}-aarch64.AppImage::${url}/releases/download/v${pkgver}/aider-desk-${pkgver}-arm64.AppImage" "aider-desk.png::https://raw.githubusercontent.com/magiksoft/aider-desk/main/build/icon.png" "aider-desk.desktop::https://raw.githubusercontent.com/Cleboost/missing-aur/main/packages/aider-desk/aider-desk.desktop")
-sha256sums_x86_64=('f0cb077cf6e96920630fda93f9b6b2f3920e39741a45e69fb2d0f9ebd3659c88'
+sha256sums_x86_64=('28fcfa870f9d5c9ed95afe99e22ce337ad8a89c1f3d78640426754a1ea246a13'
                    '5154bb7bfefbe1b93fe94fbc44de529ee59b5b7ceb07dc60b9d748c7857efbc1'
                    '2bf07bf24eaaf3710a63ed5ab1208eb6143b27b9ed3f73de9c865fb3bf59204b')
-sha256sums_aarch64=('19d8a761719cf89f24d957c289de2be539f2a44aa6091a792a220422ba0ac885'
+sha256sums_aarch64=('af56028974f6731278a2c4edf8f357acd42ed5d96e95b879aab63a054ae2fb11'
                     '5154bb7bfefbe1b93fe94fbc44de529ee59b5b7ceb07dc60b9d748c7857efbc1'
                     '2bf07bf24eaaf3710a63ed5ab1208eb6143b27b9ed3f73de9c865fb3bf59204b')
 
