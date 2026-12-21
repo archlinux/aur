@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rustinel-bin
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="Endpoint detection with Sigma, YARA and IOC rules on native telemetry"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Karib0u
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rustinel-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rustinel-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
 sha256sums=('58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd')
-sha256sums_x86_64=('8fcaac4ce27e49dbd1e585f387151586a109bc423396ad022f4e876616c7c364')
-sha256sums_aarch64=('36983b7028cd1faa465cb7e64b7dc20026dc4a7d040c9baf411edb9a72bfe450')
+sha256sums_x86_64=('2e73157b02de395fe3e54b9a3442bcd323892a0b8f8981a332f0827fdc1ede9c')
+sha256sums_aarch64=('f3431ba90a534e7676966b46f6eb7dc5d7976188ae2a30bb95f4edc3a4bf1d76')
 
 package() {
   local _dir
