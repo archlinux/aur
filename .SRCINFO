@@ -1,6 +1,6 @@
 pkgbase = ee-bin
 	pkgdesc = A quick simple editor for your needs. Aims to be smooth like butter when opening large files.
-	pkgver = 0.11.26
+	pkgver = 0.11.27
 	pkgrel = 1
 	url = https://github.com/ffimnsr/ee
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = ee-bin
 	provides = ee
 	conflicts = ee
 	options = !strip
-	source_x86_64 = ee-x86_64-0.11.26.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.26/ee-0.11.26-x86_64-unknown-linux-musl.tar.gz
-	source_x86_64 = ee-language-pack-x86_64-0.11.26.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.26/ee-language-pack-0.11.26-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 78bcdc105b6b4a85c64dccdd9e38f3eb56cf149dd7690ac8a1f481e8c27b9681
-	sha256sums_x86_64 = 4ab3e4516b9c0c125f791a411aa4eeba6accbaa1b46d8fe6889068ec2de9eccf
+	source_x86_64 = ee-x86_64-0.11.27.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.27/ee-0.11.27-x86_64-unknown-linux-musl.tar.gz
+	source_x86_64 = ee-language-pack-x86_64-0.11.27.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.27/ee-language-pack-0.11.27-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = f9364dc73c2eb53913c186d8f2ff619b3ee8997e8a0b647c90c6199759ee949c
+	sha256sums_x86_64 = cfd52657a2b2fd26930969d0144ede4a56eebc958c9e3636080d89fb40e8795b
 
 pkgname = ee-bin
