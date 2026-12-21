@@ -1,6 +1,6 @@
 pkgbase = emailctl-bin
 	pkgdesc = Rust email CLI with Gmail OAuth and generic IMAP/SMTP support
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/emailctl
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = emailctl-bin
 	depends = openssl
 	provides = emailctl
 	conflicts = emailctl
-	source_x86_64 = emailctl-bin-0.1.3-x86_64.tar.gz::https://github.com/LIghtJUNction/emailctl/releases/download/v0.1.3/emailctl-0.1.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0c2872b28260666cf4f42ebe157955837422d6ef607092f95461c43511e19cb9
+	source_x86_64 = emailctl-bin-0.1.4-x86_64.tar.gz::https://github.com/LIghtJUNction/emailctl/releases/download/v0.1.4/emailctl-0.1.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 86d20ed2e816ca371996767424fda41b73c924f21d70e97b785d029b93c8c1d1
 
 pkgname = emailctl-bin
