@@ -1,18 +1,18 @@
 pkgbase = plasma6-applets-ai-usagebar
 	pkgdesc = KDE Plasma 6 widget for AI Usage Bar
-	pkgver = 1.59.0
+	pkgver = 1.62.0
 	pkgrel = 1
 	url = https://github.com/akitaonrails/ai-usagebar
 	arch = any
 	license = MIT
-	depends = ai-usagebar>=1.59.0
+	depends = ai-usagebar>=1.62.0
 	depends = kcmutils
 	depends = kirigami
 	depends = libplasma
 	depends = plasma-workspace
 	depends = plasma5support
 	depends = qt6-declarative
-	source = ai-usagebar-1.59.0.tar.gz::https://github.com/akitaonrails/ai-usagebar/archive/refs/tags/v1.59.0.tar.gz
-	sha256sums = bc09060058ce3b39c5684fdc40cd712da9879e14fec2176999eae173fd6dca18
+	source = ai-usagebar-1.62.0.tar.gz::https://github.com/akitaonrails/ai-usagebar/archive/refs/tags/v1.62.0.tar.gz
+	sha256sums = 03c1757946f602870cccb3d18999cab123d459a6ba7380542a4f55ad2f1dfc36
 
 pkgname = plasma6-applets-ai-usagebar
