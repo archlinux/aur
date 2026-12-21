@@ -2,17 +2,15 @@
 # Maintainer: zerou <zerou@staropensource.de>
 
 pkgname=minlib
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 pkgdesc="Small collection of useful C++ single header libraries"
 url="https://git.staropensource.de/StarOpenSource/minlib.git"
 license=("AGPL-3.0-or-later")
 arch=("any")
 
-source=("minlib::git+${url}"
-        "sanmake::git+https://gitlab.com/niansa/sanmake.git")
-sha512sums=("SKIP"
-            "SKIP")
+source=("minlib::https://git.staropensource.de/StarOpenSource/minlib/archive/v0.0.3.tar.gz")
+sha512sums=("SKIP")
 
 makedepends=("gcc"
              "cmake"
@@ -22,22 +20,7 @@ depends=("glibc"
          "libgcc")
 conflicts=("minlib")
 
-
-prepare() {
-  # Checkout sanmake
-  cd "sanmake"
-  git fetch
-  git switch --detach v1.3
-  
-  # Checkout minlib
-  cd "../minlib"
-  git fetch
-  git switch --detach v0.0.2
-  
-  # Create sanmake submodule symlink
-  rmdir "dist/submodules/sanmake" || rm "dist/submodules/sanmake"
-  ln -vs "../../../sanmake" "dist/submodules/sanmake"
-}
+options=("!debug")
 
 
 build() {
@@ -52,9 +35,9 @@ build() {
     "-DCMAKE_UNITY_BUILD=ON"
     "-DCMAKE_INSTALL_PREFIX=/usr"
     
-    "-DSANMAKE=OFF"
-    "-DMINLIB_DEPS_SANMAKE=OFF"
     "-DMINLIB_DEBUG=OFF"
+    "-DMINLIB_DEV=OFF"
+    "-DMINLIB_DEPS_SANMAKE=OFF"
   )
   
   cmake "${cmake_options[@]}" -B "build"

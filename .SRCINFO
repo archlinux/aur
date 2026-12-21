@@ -1,6 +1,6 @@
 pkgbase = minlib
 	pkgdesc = Small collection of useful C++ single header libraries
-	pkgver = 0.0.2
+	pkgver = 0.0.3
 	pkgrel = 1
 	url = https://git.staropensource.de/StarOpenSource/minlib.git
 	arch = any
@@ -12,9 +12,8 @@ pkgbase = minlib
 	depends = libstdc++
 	depends = libgcc
 	conflicts = minlib
-	source = minlib::git+https://git.staropensource.de/StarOpenSource/minlib.git
-	source = sanmake::git+https://gitlab.com/niansa/sanmake.git
-	sha512sums = SKIP
+	options = !debug
+	source = minlib::https://git.staropensource.de/StarOpenSource/minlib/archive/v0.0.3.tar.gz
 	sha512sums = SKIP
 
 pkgname = minlib
