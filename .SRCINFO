@@ -1,0 +1,15 @@
+pkgbase = sdl3trs
+	pkgdesc = TRS-80 Model I/III/4/4P emulator (SDL3 version, with hardware rendering)
+	pkgver = 1.2.36
+	pkgrel = 1
+	url = https://gitlab.com/jengun/sdltrs
+	arch = x86_64
+	license = BSD-2-Clause
+	makedepends = cmake
+	makedepends = git
+	depends = hicolor-icon-theme
+	depends = sdl3
+	source = git+https://gitlab.com/jengun/sdltrs.git#commit=fa5730feca2afbb3cf8b86243bcc6d049f73f7e6
+	b2sums = SKIP
+
+pkgname = sdl3trs
