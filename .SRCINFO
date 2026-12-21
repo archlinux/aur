@@ -1,17 +1,18 @@
 pkgbase = python-cdifflib
 	pkgdesc = C-extension drop-in replacement for stdlib difflib (faster diff)
-	pkgver = 1.2.9
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/mduggan/cdifflib
 	arch = x86_64
 	license = BSD-3-Clause
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
 	makedepends = python-setuptools
-	makedepends = gcc
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/c/cdifflib/cdifflib-1.2.9.tar.gz
-	sha256sums = 6286da08f72b7ddb5b40145dcb8f214ad913a86d72b1f62cc8d6cf7a92029590
+	depends = glibc
+	source = python-cdifflib-2.0.0.tar.gz::https://github.com/mduggan/cdifflib/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = f0628d6408a0b0a619bec6ad80dbd67e0d7098cd7303ec902efd0d890ee42f05
 
 pkgname = python-cdifflib
