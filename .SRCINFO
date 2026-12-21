@@ -1,6 +1,6 @@
 pkgbase = bili-shadowreplay-bin
 	pkgdesc = A tool for caching bilibili live broadcasts and editing submissions in real time.一个缓存BiliBili直播并进行实时编辑投稿的工具
-	pkgver = 2.28.1
+	pkgver = 2.29.0
 	pkgrel = 1
 	url = http://bsr.powerlive.io
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = bili-shadowreplay-bin
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
-	provides = bili-shadowreplay=2.28.1
+	provides = bili-shadowreplay=2.29.0
 	conflicts = bili-shadowreplay
-	source = bili-shadowreplay-2.28.1.deb::https://github.com/powerlive-io/bili-shadowreplay/releases/download/v2.28.1/bili-shadowreplay_2.28.1_amd64.deb
-	source = LICENSE-2.28.1::https://raw.githubusercontent.com/Xinrea/bili-shadowreplay/v2.28.1/LICENSE
-	sha256sums = 12874b6171161e41a96bee6eac766e3f170fdba8da79cff53ef7aecdbbab187b
+	source = bili-shadowreplay-2.29.0.deb::https://github.com/powerlive-io/bili-shadowreplay/releases/download/v2.29.0/bili-shadowreplay_2.29.0_amd64.deb
+	source = LICENSE-2.29.0::https://raw.githubusercontent.com/Xinrea/bili-shadowreplay/v2.29.0/LICENSE
+	sha256sums = e03bd5b9bb419bd0748a1ad15a431f0d125e9fcd43d475b56c5b10bf3eeba44f
 	sha256sums = 4cbb91ff4be21fae9f321899a00b75e05f7b40aee1b2aa5d4896a7155822cb45
 
 pkgname = bili-shadowreplay-bin
