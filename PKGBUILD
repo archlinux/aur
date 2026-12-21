@@ -1,6 +1,6 @@
 # Maintainer: Critlist <critlist at proton dot me>
 pkgname=restohack
-pkgver=1.1.8
+pkgver=1.1.9
 pkgrel=1
 pkgdesc="A faithful restoration of Hack v1.0.3 (1984-85), modernized and maintained"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('BSD-3-Clause')
 depends=('ncurses' 'glibc')
 makedepends=('cmake' 'gcc' 'git')
 source=("restoHack-${pkgver}.tar.gz::https://github.com/Critlist/restoHack/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('84677314942353df46b3241baf97ca7b03131a25a42471dd851dd93d7fd00409')
+sha256sums=('2d153509868db977374340b62da0ab8293de9ac0e20877ab9304a4c0073a4055')
 keywords=('hack' 'nethack' 'retro' 'game' 'unix' 'bsd-games''roguelike' 'preservation' 'dungeon''nethack')
 
 build() {
