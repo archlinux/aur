@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=smooth-git
-pkgver=0.9.10.r75.ga7295bb
+pkgver=0.9.10.r104.gf8b7d44
 pkgrel=1
 pkgdesc="An object oriented C++ class library"
 arch=('x86_64')
@@ -23,10 +23,11 @@ depends=(
   'zlib'
 )
 makedepends=(
+  'cmake'
   'git'
   'wayland-protocols'
 )
-provides=("${pkgname%-git}" 'libsmooth-0.9.so=0')
+provides=("${pkgname%-git}" 'libsmooth-0.9.so')
 conflicts=("${pkgname%-git}")
 source=('git+https://github.com/enzo1982/smooth.git')
 sha256sums=('SKIP')
@@ -36,38 +37,18 @@ pkgver() {
   git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
-prepare() {
-  cd "${pkgname%-git}"
-  find . -type f -exec sed -i 's|/usr/local|/usr|g' {} \;
-}
-
 build() {
-  cd "${pkgname%-git}"
-  make config="systemlibbz2,\
-    systemlibcpuid,\
-    systemlibcurl,\
-    systemlibfribidi,\
-    systemlibiconv,\
-    systemlibjpeg,\
-    systemlibpng,\
-    systemlibwebp,\
-    systemlibxml2,\
-    systemzlib"
+  local cmake_options=(
+    -B build
+    -S "${pkgname%-git}"
+    -W no-author
+    -D CMAKE_BUILD_TYPE='RelWithDebInfo'
+    -D CMAKE_INSTALL_PREFIX='/usr'
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
 package() {
-  cd "${pkgname%-git}"
-  make config="systemlibbz2,\
-    systemlibcpuid,\
-    systemlibcurl,\
-    systemlibfribidi,\
-    systemlibiconv,\
-    systemlibjpeg,\
-    systemlibpng,\
-    systemlibwebp,\
-    systemlibxml2,\
-    systemzlib" \
-    DESTDIR="${pkgdir}" install
-
-  ln -sv "/usr/lib/libsmooth-${pkgver%.*.r*}.so.0" "${pkgdir}/usr/lib/libsmooth.so"
+  DESTDIR="$pkgdir" cmake --install build
 }
