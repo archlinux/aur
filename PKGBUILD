@@ -21,11 +21,13 @@ sha256sums=(
 
 prepare() {
   cd "wings-$pkgver"
+
   mkdir -p build/
 }
 
 build() {
   cd "wings-$pkgver"
+
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
@@ -37,8 +39,9 @@ build() {
 
 package() {
   cd "wings-$pkgver"
+
   install -d "$pkgdir/etc/pelican"
-  install -D -m 755 build/wings "$pkgdir/usr/bin/wings"
-  install -D -m 644 "$srcdir/$pkgname.service" "$pkgdir/usr/lib/systemd/system/$pkgname.service"
-  install -D -m 644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm755 build/wings "$pkgdir/usr/bin/wings"
+  install -Dm644 "$srcdir/$pkgname.service" "$pkgdir/usr/lib/systemd/system/$pkgname.service"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
