@@ -154,13 +154,13 @@ else
 fi
 
 pkgbase="linux-$_pkgsuffix"
-_major=7.3
-_minor=9
+_major=7.4
+_minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
 _tagrel=1
-pkgrel=2
+pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux EEVDF + Cachy Sauce + Handheld Kernel by CachyOS with other patches and improvements.'
 _kernver="$pkgver-$pkgrel"
@@ -245,6 +245,7 @@ if [ "$_build_nvidia_580xx" = "yes" ]; then
     source+=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${_nv_580xx_ver}/${_nv_580xx_pkg}.run"
              "${_patchsource}/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch"
              "${_patchsource}/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch"
+             "${_patchsource}/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch"
              "${_patchsource}/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch")
 fi
 
@@ -349,11 +350,6 @@ prepare() {
 
     echo "Selecting '$_use_llvm_lto' LLVM level..."
 
-    echo "Enabling QR Code Panic"
-    scripts/config --set-str DRM_PANIC_SCREEN qr_code -e DRM_PANIC_SCREEN_QR_CODE \
-        --set-str DRM_PANIC_SCREEN_QR_CODE_URL https://panic.archlinux.org/panic_report# \
-        --set-val CONFIG_DRM_PANIC_SCREEN_QR_VERSION 40
-
     ### Select tick rate
     case "$_HZ_ticks" in
         100|250|500|600|750|1000)
@@ -447,7 +443,7 @@ prepare() {
         -m HID_ASUS_ALLY \
         -m HID_LENOVO_GO \
         -m HID_LENOVO_GO_S \
-        -m HID_MSI_CLAW \
+        -m MSI_WMI_PLATFORM \
         -m ZOTAC_ZONE_HID \
         -m LEDS_STEAMDECK \
         -m LEDS_VALVE \
@@ -822,8 +818,8 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('dd6d5bf09ed0edafd56b8a4421aa9c431e3d169bb3701ad377240edc674ae49b3a92df396a3a2f4b791fbafb6391aeb62f488054285e7910d0c93e75531e214d'
+b2sums=('e8d03173e177b8312c00eb676f970031a40613b9fa3ba6142573b6e7b244ced3f8af4bc9521f274c99c90d68c3e7db9c4f2c2997ba2703fd27c828582341001a'
         'SKIP'
-        'e6fc382da6b317f14b0ffe1e22e120ea8c9efa03a95ee58360765629b7b81f89e98f04349134232215ae0ff8aa10c2200a7551a3c3aeb1e5d1fb1e4c5673f0e9'
-        'ddaf90fd846e13cb213fb343f9599447d377dd51111cd2cbfbda2334836ba7c6925a28453353017a785163dbd1d5d44f1c7eca036c611a8dcf2cecab7d35c2de'
-        'db9cfa795f30d452f376e25ddec357bdb5012b574c67ffb8a6aa21a21e86c69ecd08877be625701529bc7564d1a8036d6c9baed5dfb2a759c11d7a7fc9278a9a')
+        '8c3d46ba9f6b83ca27a796374841254f02bd4600f58a78a9a07b88719996c3e546569cebab39611fc438ddb844aa54aa8968aed471acfa3530ae7c5eee19eea5'
+        '6c25279c3133e2a0f431bfb4b3e9b4a604cd4702ef0c0edd3ba87aa2d1b1362624def9ece86ae43c4010648f968d63607aeacb130628119db66f6e62aba8e4b5'
+        'e3e85bc2f1ac786247699dc2c8dadd4dc15cd3cc611b2535266d84bb742304ac147e1364bd7a3219e040c642f84bcb38e86eed90b91dba1d4fc0aa74ef204c27')
