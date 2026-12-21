@@ -2,7 +2,7 @@
 
 pkgname=omen-space-git
 _pkgname=Omen-Space
-pkgver=2.8.2
+pkgver=2.9.0.r10.682d504
 pkgrel=1
 pkgdesc="Advanced HP Omen/Victus laptop manager for Linux with RGB, Fan, and MUX control"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
     'gamemode: GameMode performance integration'
     'fwupd: Firmware update checks'
 )
-makedepends=('git' 'gcc' 'make' 'pkg-config' 'rust')
+makedepends=('git' 'gcc' 'make' 'pkg-config' 'rust' 'glib2-devel')
 provides=('omen-space')
 conflicts=('omen-space' 'hp-laptop-manager' 'omenctl')
 # makepkg's default 'lto' adds -flto to CFLAGS: the hidapi crate's static C
@@ -42,6 +42,7 @@ package() {
   mkdir -p "$pkgdir/usr/libexec/omen-space"
   mkdir -p "$pkgdir/etc/omen-space"
   mkdir -p "$pkgdir/etc/dbus-1/system.d"
+  mkdir -p "$pkgdir/usr/share/dbus-1/system-services"
   mkdir -p "$pkgdir/usr/share/polkit-1/actions"
   mkdir -p "$pkgdir/usr/lib/systemd/system"
   mkdir -p "$pkgdir/usr/lib/sysusers.d"
@@ -66,6 +67,7 @@ package() {
 
   # System configuration files
   cp data/org.hp.omen.conf "$pkgdir/etc/dbus-1/system.d/"
+  cp data/org.hp.omen.service "$pkgdir/usr/share/dbus-1/system-services/"
   cp data/org.hp.omen.policy "$pkgdir/usr/share/polkit-1/actions/"
   cp data/omen-space-daemon.service "$pkgdir/usr/lib/systemd/system/"
   cp data/sysusers.d/omen-space.conf "$pkgdir/usr/lib/sysusers.d/"
