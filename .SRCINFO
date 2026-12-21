@@ -1,6 +1,6 @@
 pkgbase = otk
 	pkgdesc = Open Terminal Kit, a browser UI for coding-agent backends
-	pkgver = 0.1.0beta1
+	pkgver = 0.1.0beta2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/alexindigo/otk
@@ -16,7 +16,7 @@ pkgbase = otk
 	conflicts = otk-git
 	options = !strip
 	options = !debug
-	source = otk-0.1.0-beta.1.tar.gz::https://github.com/alexindigo/otk/archive/refs/tags/v0.1.0-beta.1.tar.gz
-	sha256sums = 1dff8ebf3247fa53d83a49cb02a1a9d822435aaaa8a02cfeab4e600ad45c115d
+	source = otk-0.1.0-beta.2.tar.gz::https://github.com/alexindigo/otk/archive/refs/tags/v0.1.0-beta.2.tar.gz
+	sha256sums = 8415d1139c1761c15c752c8985d49f7dddae3dcb61df2eaa17b7e2fe62d69a96
 
 pkgname = otk

@@ -2,8 +2,8 @@
 
 pkgname=otk
 epoch=1
-pkgver=0.1.0beta1
-_version=0.1.0-beta.1
+pkgver=0.1.0beta2
+_version=0.1.0-beta.2
 pkgrel=1
 pkgdesc='Open Terminal Kit, a browser UI for coding-agent backends'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ provides=('otk')
 conflicts=('otk-bin' 'otk-git')
 options=('!strip' '!debug')
 source=("otk-${_version}.tar.gz::${url}/archive/refs/tags/v${_version}.tar.gz")
-sha256sums=('1dff8ebf3247fa53d83a49cb02a1a9d822435aaaa8a02cfeab4e600ad45c115d')
+sha256sums=('8415d1139c1761c15c752c8985d49f7dddae3dcb61df2eaa17b7e2fe62d69a96')
 
 build() {
     cd "${srcdir}/otk-${_version}"
@@ -33,4 +33,5 @@ package() {
     install -Dm644 README.md "${pkgdir}/usr/share/doc/otk/README.md"
     install -Dm644 defaults/otk.toml "${pkgdir}/usr/share/doc/otk/otk.toml.example"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 THIRD-PARTY-NOTICES.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY-NOTICES.md"
 }
