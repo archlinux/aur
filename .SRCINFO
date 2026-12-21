@@ -1,7 +1,7 @@
 pkgbase = searxng-git-autotrack
 	pkgdesc = Privacy-respecting, hackable metasearch engine (master, lilac-tracked)
 	pkgver = r9955.7338ddb
-	pkgrel = 1
+	pkgrel = 2
 	url = https://searxng.org/
 	arch = any
 	license = AGPL-3.0-or-later
@@ -22,7 +22,7 @@ pkgbase = searxng-git-autotrack
 	depends = python-dateutil
 	depends = python-pyyaml
 	depends = python-curl_cffi
-	depends = python-valkey
+	depends = python-valkey-git
 	depends = python-markdown-it-py
 	depends = python-msgspec
 	depends = python-typer

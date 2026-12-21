@@ -10,14 +10,14 @@
 # virtual name is used:
 #   redis         -> provided by valkey (cache server)
 #   python-pyyaml -> provided by python-yaml
-# The `valkey` Python client is AUR-only; the local shadow package
-# `python-valkey` installs it as an Arch package and the AUR variant
-# python-valkey-git provides the same virtual name for end users.
+# The `valkey` Python client is AUR-only; use the existing AUR package
+# python-valkey-git (it provides the virtual name python-valkey). A local
+# shadow with the same name is built by lilac for the clean chroot.
 pkgname=searxng-git-autotrack
 _pkgname=searxng
 _commit='7338ddb4683a620c534c4803b7c29dc091949131'
 pkgver=r9955.7338ddb
-pkgrel=1
+pkgrel=2
 pkgdesc='Privacy-respecting, hackable metasearch engine (master, lilac-tracked)'
 arch=('any')
 url='https://searxng.org/'
@@ -34,7 +34,7 @@ depends=(
   'python-dateutil'
   'python-pyyaml'
   'python-curl_cffi'
-  'python-valkey'
+  'python-valkey-git'
   'python-markdown-it-py'
   'python-msgspec'
   'python-typer'
