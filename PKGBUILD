@@ -1,13 +1,14 @@
 # Maintainer: CxOrg <clx.org@cloud-org.uk>
 pkgname=baresip-qt-gui-git
 pkgver=4.10.1
-pkgrel=13
+pkgrel=14
 pkgdesc="Baresip bundled with custom native Qt applet and simple call interface for KDE Plasma6 (Wayland)"
 arch=('x86_64')
 url="https://github.com/CxOrg/baresip-qt"
 license=('BSD-3-Clause')
 
-depends=('qt6-base' 'layer-shell-qt' 'kconfigwidgets' 'libre' 'openssl'
+depends=('qt6-base' 'layer-shell-qt' 'kconfigwidgets' 'kstatusnotifieritem'
+         'knotifications' 'libre' 'openssl'
          'opus' 'frameworkintegration' 'bash')
 # Module libraries are listed in makedepends so every build produces
 # the complete module set (each module's CMakeLists auto-skips when a
