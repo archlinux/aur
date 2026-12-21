@@ -2,8 +2,8 @@
 # Contributor: jackreeds
 pkgname=neovide-bin
 _pkgname=neovide
-pkgver=0.16.2
-pkgrel=1.1
+pkgver=0.17.7
+pkgrel=1.0
 pkgdesc="No Nonsense Neovim Client in Rust"
 arch=(x86_64)
 url="https://github.com/neovide/neovide"
@@ -22,7 +22,7 @@ depends=(
 )
 # install=.install
 source_x86_64=(
-    "${_pkgname}-${pkgver}-x86_64.tar::${url}/releases/download/${pkgver}/${_pkgname}-linux-x86_64.tar"
+    "${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/${pkgver}/${_pkgname}-linux-x86_64.tar.gz"
     "${_pkgname}.desktop::${url}/raw/refs/tags/${pkgver}/assets/${_pkgname}.desktop"
     "${_pkgname}.svg::${url}/raw/refs/tags/${pkgver}/assets/${_pkgname}.svg"
     "${_pkgname}-16x16.png::${url}/raw/refs/tags/${pkgver}/assets/${_pkgname}-16x16.png"
@@ -32,7 +32,7 @@ source_x86_64=(
     "${_pkgname}-1024x1024.png::${url}/raw/refs/tags/${pkgver}/assets/${_pkgname}-1024.png"
 )
 sha256sums_x86_64=(
-    'd3f4a50921b7144d6ab45096587d5f9bef3ad167f3d83e522e100b73efa73560'
+    'eafac9690af5949b196d6bd144fade968cda1847903031bb334ff19ccb9520ff'
     '028fe24eee4a367dfba9cb223725055da327b1c261325cc33049192ca0fdd2f8'
     'a6870391ded090cc5f24f0cb40a8ffa67930faf109a419753ec25ac0a03177a9'
     '155562150a8ba263dc542fde26aeba8faff57acd89d9346c68d0c2afef736de9'
