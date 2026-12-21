@@ -1,5 +1,5 @@
 pkgname=ioruba-desktop
-pkgver=1.11.2
+pkgver=1.11.3
 pkgrel=1
 pkgdesc="Tactile audio mixer for Arduino-based Linux control"
 arch=('x86_64')
@@ -16,7 +16,7 @@ replaces=('ioruba')
 # !debug: nao publicamos pacote de debug symbols.
 options=('!lto' '!debug')
 source=("ioruba-${pkgver}.tar.gz::https://github.com/bernardopg/ioruba/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7b69c240cec7cefcec86cd4231b64217f4279c0d08da7d5bceac9d1ebc9d29d8')
+sha256sums=('97ca127cc81185d338f83ee1235227fa8ad101c5255d7893abb930723336fa30')
 
 prepare() {
   cd "ioruba-${pkgver}"
