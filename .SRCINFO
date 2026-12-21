@@ -1,6 +1,6 @@
 pkgbase = evince-no-gnome
 	pkgdesc = Document viewer, no gnome dependencies
-	pkgver = 48.5
+	pkgver = 48.6
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/evince
 	arch = x86_64
@@ -17,7 +17,6 @@ pkgbase = evince-no-gnome
 	depends = dconf
 	depends = djvulibre
 	depends = exempi
-	depends = gcc-libs
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
@@ -29,12 +28,14 @@ pkgbase = evince-no-gnome
 	depends = gtk3
 	depends = hicolor-icon-theme
 	depends = libarchive
+	depends = libgcc
 	depends = libgxps
 	depends = libhandy
 	depends = libspectre
 	depends = libsynctex
 	depends = libtiff
 	depends = libxml2
+	depends = nuspell
 	depends = pango
 	depends = poppler-glib
 	optdepends = gvfs: for session saving and bookmarking
@@ -46,8 +47,8 @@ pkgbase = evince-no-gnome
 	conflicts = libevdocument3.so
 	conflicts = libevview3.so
 	options = !emptydirs
-	source = git+https://gitlab.gnome.org/GNOME/evince.git?signed#tag=48.5
+	source = git+https://gitlab.gnome.org/GNOME/evince.git?signed#tag=48.6
 	validpgpkeys = 3289FDCF12AC2321BB41E9EF342B349ED9FE78F0
-	b2sums = c968b1c0c3a1f541d3914953063005f49beb689a53b57a302d0662a88c714ce7d7119c615706abd6e1f8d98abaa591253f5fed4987489686290b02211695216d
+	b2sums = e747f64300dd6527c1fd89724a98802d218450ce3b8ee355ab549c138af0bf4bdeb654066776ec7e9ebcf00a3f477a15ac1033809ba6cb73217453771182a129
 
 pkgname = evince-no-gnome
