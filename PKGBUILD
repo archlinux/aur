@@ -6,8 +6,8 @@
 pkgname=vesktop-bin
 _pkgname=vesktop
 _appname=vencord-desktop
-pkgver=1.7.2
-pkgrel=2
+pkgver=1.7.3
+pkgrel=1
 pkgdesc="A cross platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed."
 arch=(
     'aarch64'
@@ -45,8 +45,8 @@ noextract=("${_pkgname}-${pkgver}.tar.gz" "${_pkgname}-${pkgver}-arm64.tar.gz")
 sha256sums=('db901fa9af0ce812f48ecba9c338162bd5b12f6586fefca2bc6b6509430ea351'
             '455c00b862aa0a7e18ca8e23d65d5c5ee4506cdfb15f1bf6f622cce39827de46'
             '7d0f9dbdb3c86f800577d7fb26a22defeb7025d10c405f634d3c2b939a75be7f')
-sha256sums_aarch64=('a6927995840369edb940b31a0a1ec1c5e3fff8628692627547a9b6bf0122b8eb')
-sha256sums_x86_64=('488373d9593602d991226b751c70379672f4411ae0142c7e04bbad3bd9a7d50e')
+sha256sums_aarch64=('6dc256a0fcb9473bf4fadcd35a6f534bff9c0ce595f2e339f865de9e29a11f61')
+sha256sums_x86_64=('5b4612247da63a9cbdc69c3f8bd6fe46bb6bfe7ade61558c24e140bed959dfac')
 
 prepare() {
     sed -i -e "
