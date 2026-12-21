@@ -1,10 +1,12 @@
 pkgbase = voidsprite
 	pkgdesc = Free pixelart editor made in SDL3 C++
-	pkgver = 2026.09+beta
+	pkgver = 2026.11+beta
 	pkgrel = 1
 	url = https://github.com/counter185/voidsprite
 	arch = i686
 	arch = x86_64
+	arch = aarch64
+	arch = armv7h
 	license = GPL-2.0-only
 	makedepends = git
 	makedepends = gcc
@@ -45,7 +47,15 @@ pkgbase = voidsprite
 	depends = pugixml
 	depends = xdg-utils
 	depends = libjxl
-	source = voidsprite::git+https://github.com/counter185/voidsprite.git#tag=beta-2026.09
+	depends = sdl3
+	depends = sdl3_image
+	depends = sdl3_mixer
+	depends = sdl3_net
+	depends = sdl3_ttf
+	depends = zlib
+	depends = libavif
+	depends = liblcf
+	source = voidsprite::git+https://github.com/counter185/voidsprite.git#tag=beta-2026.11
 	sha256sums = SKIP
 
 pkgname = voidsprite
