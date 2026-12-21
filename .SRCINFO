@@ -1,6 +1,6 @@
 pkgbase = sharkord-bin
 	pkgdesc = Lightweight self-hosted chat server with voice, video, text and screen sharing
-	pkgver = 0.0.34
+	pkgver = 0.0.35
 	pkgrel = 1
 	url = https://github.com/Sharkord/sharkord
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = sharkord-bin
 	provides = sharkord
 	conflicts = sharkord
 	options = !debug
-	source = sharkord-bin-0.0.34-LICENSE::https://raw.githubusercontent.com/Sharkord/sharkord/v0.0.34/LICENSE
+	source = sharkord-bin-0.0.35-LICENSE::https://raw.githubusercontent.com/Sharkord/sharkord/v0.0.35/LICENSE
 	sha256sums = 2e6d0651742cf8c9bde6aa7713e06f82db92143732c7a5b430f5a5ccbd6891f9
-	source_x86_64 = sharkord-bin-0.0.34-x86_64::https://github.com/Sharkord/sharkord/releases/download/v0.0.34/sharkord-linux-x64
-	sha256sums_x86_64 = 87ae59bf1e9bca56eb5f593c4b2ecc622f8b23ed1d24a60ca5a9bbd7ba0b864a
-	source_aarch64 = sharkord-bin-0.0.34-aarch64::https://github.com/Sharkord/sharkord/releases/download/v0.0.34/sharkord-linux-arm64
-	sha256sums_aarch64 = b5db50917d6fe5153e10568cc9a5212541dbf91a3f5a7f8616ee1752579fe968
+	source_x86_64 = sharkord-bin-0.0.35-x86_64::https://github.com/Sharkord/sharkord/releases/download/v0.0.35/sharkord-linux-x64
+	sha256sums_x86_64 = 54682085034cf36d697cd879a83c29951cfbd0252ecb5e0ca948b0805c9da1a2
+	source_aarch64 = sharkord-bin-0.0.35-aarch64::https://github.com/Sharkord/sharkord/releases/download/v0.0.35/sharkord-linux-arm64
+	sha256sums_aarch64 = 2dd3a329016c5196edf4c7a14a55f4d24ebf28e45b19526ccf97c06a067bf187
 
 pkgname = sharkord-bin
