@@ -1,6 +1,6 @@
 pkgbase = reylo-bin
 	pkgdesc = Import .sql files into TypeScript with full type inference and zero codegen
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/reylosql/reylo
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = reylo-bin
 	provides = reylo
 	conflicts = reylo
 	options = !debug
-	source_x86_64 = reylo-bin-0.12.0-x86_64.tar.gz::https://github.com/reylosql/reylo/releases/download/v0.12.0/reylo-linux-x64.tar.gz
-	sha256sums_x86_64 = 8fce32c11af4936359ff0ed599e4f498a7d75d765b625ad5609a77c19e324110
-	source_aarch64 = reylo-bin-0.12.0-aarch64.tar.gz::https://github.com/reylosql/reylo/releases/download/v0.12.0/reylo-linux-arm64.tar.gz
-	sha256sums_aarch64 = 251013cf7cda8486d36d496e4e788b824048e06ee7d0a032d3827cec9910531d
+	source_x86_64 = reylo-bin-0.13.0-x86_64.tar.gz::https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-linux-x64.tar.gz
+	sha256sums_x86_64 = 9f0c5388d8f45544110d776186dc9bdedb5301339974696b5077c3c8790127a9
+	source_aarch64 = reylo-bin-0.13.0-aarch64.tar.gz::https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5b656c61d9f8ed1198652c4759096bac7bad436e8eb72c55edce020a028d35cc
 
 pkgname = reylo-bin
