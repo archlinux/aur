@@ -22,8 +22,11 @@ else
 fi
 makedepends=('git' 'help2man')
 checkdepends=('swtpm')
-source=("$pkgname::git+https://git.kernel.org/pub/scm/linux/kernel/git/jejb/openssl_tpm2_engine.git#tag=v$pkgver")
+source=("$pkgname::git+https://git.kernel.org/pub/scm/linux/kernel/git/jejb/openssl_tpm2_engine.git#tag=v$pkgver?signed")
 sha256sums=('432678983b8932ede05e1bfebb28d8c759c701c3efc7254d66b4a854df06996e')
+validpgpkeys=(
+  'D5606E73C8B46271BEAD9ADF814AE47C214854D6'  # James Bottomley RSA2048
+)
 
 pkgver() {
   cd $pkgname
