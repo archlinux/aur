@@ -1,6 +1,6 @@
 pkgbase = lyra-music-bin
 	pkgdesc = Lyra Music Desktop - Official AppImage version
-	pkgver = 1.0.43
+	pkgver = 1.0.45
 	pkgrel = 0
 	url = https://github.com/Lyra-Music-App/Lyra-Desktop-Releases
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = lyra-music-bin
 	depends = hicolor-icon-theme
 	options = !strip
 	options = !debug
-	source = lyra-music-bin-1.0.43.AppImage::https://github.com/Lyra-Music-App/Lyra-Desktop-Releases/releases/download/v1.0.43/Lyra-Music-1.0.43-x86_64.AppImage
-	sha256sums = ce9a8a1f77b11f821e5beed30ea4bf5b2a207cf85c591e1e1b9711bb83e9dc7f
+	source = lyra-music-bin-1.0.45.AppImage::https://github.com/Lyra-Music-App/Lyra-Desktop-Releases/releases/download/v1.0.45/Lyra-Music-1.0.45-x86_64.AppImage
+	sha256sums = f9390f7bc74e8cdc89e5b81fc915f68413bfb5747cd774cb9c3d456cf8bcad26
 
 pkgname = lyra-music-bin
