@@ -1,6 +1,6 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 pkgname=colophon
-pkgver=0.0.52
+pkgver=0.0.53
 pkgrel=1
 pkgdesc="Themed Markdown static-site generator with pluggable publishers"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 makedepends=('go' 'git')
 conflicts=('colophon-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/jmylchreest/colophon/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9ef7e3836d30c568d48e5fb7bac7eb25dc4a8824307acb0e3a410864c582f46e')
+sha256sums=('2edc910de8932e00a360c8aceb753bd30ef60446efbd83258e27ed62490abbec')
 
 build() {
     cd "${pkgname}-${pkgver}"
