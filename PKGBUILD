@@ -186,17 +186,22 @@ _opt_Integrated_LIBTIFF=2
 # 1 link to system libtiff. New versions are often incompatible.
 _opt_HF_System_LIBTIFF=1
 
+#_opt_OpenSSL='-1.1'
+_opt_OpenSSL=''      # system default
+_opt_OpenSSL='-3'    # specified version
+#_opt_OpenSSL='null' # disabled
+
 set -u
 pkgname='hylafaxplus'
 _pkgnick='hylafax'
-pkgver='7.0.11'
+pkgver='7.0.12'
 pkgrel='1'
 _sendfaxvsicommit='18fabc74490362cd26690331d546d727c727db25'
 pkgdesc='Enterprise Fax Server'
 arch=('i686' 'x86_64')
-url='http://hylafax.sourceforge.net/'
-license=('custom')
-depends=('glibc' 'gcc-libs' 'bash' 'perl' 'dash' 'libtiff' 'pam' 'ghostscript' 'sharutils' 'jbigkit' 'lcms2' 'gawk' 'libjpeg-turbo' 'libldap' 'libxcrypt' 'openssl' 'zlib') # 'gsfonts-type1') # 'cron'
+url='https://hylafax.sourceforge.net/'
+license=('LicenseRef-Callaway-BSD-with-advertising' 'BSD-3-Clause' 'BSD-4-Clause' 'Spencer-94' 'libtiff' 'GPL-2.0-only')
+depends=('glibc' 'gcc-libs' 'libgcc' 'libstdc++' 'bash' 'perl' 'dash' 'libtiff' 'pam' 'ghostscript' 'sharutils' 'jbigkit' 'lcms2' 'gawk' 'libjpeg-turbo' 'libldap' 'libxcrypt' 'openssl' 'zlib') # 'gsfonts-type1') # 'cron'
 depends[1]='libtiff>=4.6.0' # 'libtiff<4.6.0' https://sourceforge.net/p/hylafax/mailman/message/38259441/
 # BASE64 is the default so HylaFAX+ doesn't need uuencode but I put it in anyways to placate configure and the bin finder in faxsetup!
 optdepends=(
@@ -228,6 +233,9 @@ else
   depends[1]='libtiff>=4.7.0'
   conflicts+=('libtiff5-hylafaxplus')
 fi
+if [[ "${_opt_OpenSSL}" = '-'* ]]; then
+  depends+=("openssl${_opt_OpenSSL}")
+fi
 # backup=(var/spool/hylafax/bin/{faxrcvd,notify})
 options=('!buildflags') # get rid of Class 1 errors No response to PPS MPS, RSPREC DCN, No receiver protocol, Failure to train remote modem
 install="${_pkgnick}.install"
@@ -248,7 +256,7 @@ source=(
   '0006-hylafaxplus-jobfmt-assigned-modem-to-used-modem.patch'
   '1000-hylafaxplus-modem-support.patch'
 )
-md5sums=('5c69915169456cd37d371470b3d6171f'
+md5sums=('58c25f4c012590b4b60faf5fc60bddc1'
          '3af38f1eaa4f9fb92cac2f0cf9544321'
          '916f2c100eb2b41ef6b35f96bdb9444a'
          'ae0a86260ab7ed94187a5d8e560a82ac'
@@ -260,7 +268,7 @@ md5sums=('5c69915169456cd37d371470b3d6171f'
          '0de848f554e2a93c09352eadb2b2e260'
          '151567ca960d860c88ff0e5154cb5b78'
          'dd1e2859dd1cc13db863ba74bc539ca0')
-sha256sums=('d696df653b1c59664fddd2c703edc77ed42766a16b2ce19c958933d76fd62287'
+sha256sums=('3c6584276dd70217da5744b3617084b55a367421a38598a415adaa590232d9f6'
             '0aed186ab30fdb7cf36895a0ff50b03bd4a68db63cf4f19763995dabd9caffb0'
             '466ab17cdaa1eb1f1f0b5bdc444a90df5835a1896b1363584264920bbc3929f2'
             '8b2dbf38d13d0c25e6164e691187b4f45ae971c009e80911cd96aac0f61cf871'
@@ -293,7 +301,7 @@ sha256sums=('d696df653b1c59664fddd2c703edc77ed42766a16b2ce19c958933d76fd62287'
 
 if [ "${_opt_Integrated_LIBTIFF}" -eq 1 ]; then
 _libtiff_top() {
-set -u
+local -; set -u
 local _pkgname=tiff
 #pkgname=libtiff
 #pkgname+='5'
@@ -318,7 +326,7 @@ source+=(
 _libtiff_top
 
 _libtiff_prepare() {
-  set -u
+  local -; set -u
   cd "${_libtiff_srcdir}"
   # apply patch from the source array (should be a pacman feature)
   local _src
@@ -330,14 +338,13 @@ _libtiff_prepare() {
       patch -Np1 -i "../${_src}"
     fi
   done
-  set +u
 }
 
 _libtiff_incdir='libtiff-hylafaxplus'
 _libtiff_libdir='libtiff-hylafaxplus'
 
 _libtiff_build() {
-  set -u
+  local -; set -u
   local _configure_options=(
     --prefix=/usr
     #--sysconfdir=/etc
@@ -354,18 +361,16 @@ _libtiff_build() {
     ./configure "${_configure_options[@]}"
   fi
   make -s
-  set +u
 }
 
 _libtiff_check() {
-  set -u
+  local -; set -u
   cd "${_libtiff_srcdir}"
   make check
-  set +u
 }
 
 _libtiff_package() {
-  set -u
+  local -; set -u
   cd "${_libtiff_srcdir}"
   make DESTDIR="${pkgdir}" install
   install -Dm644 'COPYRIGHT' -t "${pkgdir}/usr/share/licenses/${pkgname}"
@@ -395,7 +400,6 @@ _libtiff_package() {
   fi
   shopt -u failglob
   #sed -e 's:^TIFFBIN=.*$:TIFFBIN=/usr/bin:g' -i "${pkgdir}/usr/bin/faxsetup" # not needed if we change TIFFBIN detection to tiffcp
-  set +u
 }
 else
 _libtiff_incdir='libtiff5'
@@ -419,8 +423,8 @@ _pkginit
 unset -f _pkginit
 
 prepare() {
+  local -; set -u
   _libtiff_prepare; cd "${srcdir}"
-  set -u
   cd "${_srcdir}"
 
   # sbin is deprecated and should not be used. We'll obliterate 
@@ -551,8 +555,8 @@ prepare() {
 }
 
 build() {
+  local -; set -u
   _libtiff_build; cd "${srcdir}"
-  set -u
   cd "${_srcdir}"
   if [ ! -s 'Makefile' ]; then
     local _conf=(
@@ -584,6 +588,24 @@ build() {
       --with-LIBTIFF="-L/usr/lib/${_libtiff_libdir} -ltiff"
     )
     fi
+    if [ ! -z "${_opt_OpenSSL}" ]; then
+      if [ "${_opt_OpenSSL}" = 'null' ]; then
+        export DISABLE_SSL='yes'
+      else
+        local _seds=(
+          -e "/CheckForLibrary TLSv1_2_method/ s: -lssl : -I/usr/include/openssl${_opt_OpenSSL} -L/usr/lib/openssl${_opt_OpenSSL}&:g"
+          -e "s:CheckForIncludeFile openssl/ssl.h:CheckForIncludeFile /usr/include/openssl${_opt_OpenSSL}/openssl/ssl.h:g"
+          -e 's:\tSSL="'":&-I/usr/include/openssl${_opt_OpenSSL} -L/usr/lib/openssl${_opt_OpenSSL} :g"
+        )
+        sed -E "${_seds[@]}" -i 'configure'
+        _conf+=(--disable-ldap) # this uses the latest version of openssl
+      fi
+    fi
+    local _seds=(
+      -e 's:\$SED :sed :g'
+      -e '/\\[.()]/ s:\bsed :env -u POSIXLY_CORRECT sed :g'
+    )
+    sed -E "${_seds[@]}" -i 'configure' 'config.sub'
     # On my system LN has something in it. Short variable names should be avoided in scripts.
     LD_LIBRARY_PATH="${_LDPATH}"
     LN= \
@@ -594,7 +616,6 @@ build() {
 
   make -s -j1 # hylafax is not multi threaded make compatible
   make -C "${srcdir}/sendfaxvsi-${_sendfaxvsicommit}" -j1
-  set +u
 }
 
 check() {
@@ -602,7 +623,7 @@ check() {
 }
 
 package() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
 
   local _chown="${pkgdir}/_install_chown.sh"
@@ -1069,7 +1090,7 @@ _fn_\${1:-build}
 EOF
   ) "${pkgdir}/usr/share/libalpm/scripts/hylafax-ps2afm.sh"
 
-  install -Dpm644 'COPYRIGHT' "${pkgdir}/usr/share/licenses/${_pkgnick}/COPYRIGHT"
+  install -Dpm644 'COPYRIGHT' -t "${pkgdir}/usr/share/licenses/${pkgname}/"
   set +u
   cd "${srcdir}"; _libtiff_package
 }
