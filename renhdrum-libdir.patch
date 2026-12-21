@@ -1,0 +1,39 @@
+diff --git a/src/input_common/drivers/renhdrum_api.h b/src/input_common/drivers/renhdrum_api.h
+index 77d77dc08e..5b7eba9c90 100644
+--- a/src/input_common/drivers/renhdrum_api.h
++++ b/src/input_common/drivers/renhdrum_api.h
+@@ -13,13 +13,18 @@ namespace InputCommon {
+ class RenHDrumApi {
+     static SDL_SharedObject* Open() {
+         const char* base = SDL_GetBasePath();
++#ifdef _WIN32
+         if (!base || !*base) {
+             return nullptr;
+         }
+-#ifdef _WIN32
+         return SDL_LoadObject((std::string{base} + "renhdrum.dll").c_str());
+ #else
+-        return SDL_LoadObject((std::string{base} + "librenhdrum.so").c_str());
++        if (base && *base) {
++            if (auto* lib = SDL_LoadObject((std::string{base} + "librenhdrum.so").c_str())) {
++                return lib;
++            }
++        }
++        return SDL_LoadObject("/usr/lib/lichii/librenhdrum.so");
+ #endif
+     }
+ 
+diff --git a/src/input_common/renhdrum.cmake b/src/input_common/renhdrum.cmake
+index a641d5150f..4e3fd0b892 100644
+--- a/src/input_common/renhdrum.cmake
++++ b/src/input_common/renhdrum.cmake
+@@ -35,5 +35,8 @@ add_library(renhdrum INTERFACE)
+ add_dependencies(renhdrum build_renhdrum)
+ target_include_directories(renhdrum INTERFACE "${renhdrum_SOURCE_DIR}/include")
+ 
+-install(FILES "${renhdrum_lib}" DESTINATION bin)
++if (NOT DEFINED CMAKE_INSTALL_LIBDIR)
++    set(CMAKE_INSTALL_LIBDIR lib)
++endif()
++install(FILES "${renhdrum_lib}" DESTINATION "${CMAKE_INSTALL_LIBDIR}/lichii")
+ install(FILES ${renhdrum_notices} DESTINATION share/licenses/renhdrum)
