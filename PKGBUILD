@@ -1,22 +1,23 @@
 # Maintainer: Michael Schubert <mschu.dev at gmail> github.com/mschubert/PKGBUILDs
 # Contributor: Mick Elliot <micke at sfu dot ca>
 pkgname=ncbi-toolkit
-pkgver=30.7.0
+pkgver=30.10.0
 pkgrel=1
 pkgdesc="Applications, scripts and C++ libraries for the analysis of biological data"
 arch=('x86_64')
 url="https://github.com/ncbi/ncbi-cxx-toolkit-public"
 license=('custom')
-depends=('python' 'pcre' 'sqlite' 'lzo' 'libtiff' 'giflib' 'libxpm'
-         'mariadb-libs' 'libpng' 'gnutls' 'libxml2' 'libxslt')
-optdepends=('fltk' 'wxgtk' 'fcgi')
-makedepends=('autoconf' 'cpio')
+depends=('python' 'sqlite' 'lzo' 'libtiff' 'giflib' 'libxpm'
+         'mariadb-libs' 'libpng' 'libxml2' 'libxslt'
+         'curl' 'openssl' 'zlib' 'bzip2' 'zstd')
+optdepends=('wxwidgets-gtk3' 'fcgi')
+makedepends=('autoconf' 'cpio' 'git' 'cmake')
 provides=('blast+-bin')
 conflicts=('blast+-bin')
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/release/$pkgver.tar.gz
         LICENSE)
-sha256sums=('81bfb82c75f4fe0e0d3cb7414d837d34d6d01089b6a06989b429e4f5c0726906'
-            '78bbf3f310ff43f1b5f711e7221d51da1e6f055831bd6c6941e0650bf1261df2')
+sha256sums=('569a7ec8236f895ed2e40bf40077876b554118e7e957fd0fec1b1c39a6770bb6'
+            '528acb17fe080dc606ce2078ebb946f10772a951ec7dc0910aeb6292543d8dd4')
 
 build() {
   # https://ncbi.github.io/cxx-toolkit/pages/ch_config#ch_config.UNIX
@@ -45,4 +46,5 @@ package() {
   cd ncbi-cxx-toolkit-public-release-$pkgver
   make prefix="$pkgdir"/usr libdir="$pkgdir"/usr/lib install
   find "$pkgdir"/usr/bin -name "*test*" -delete
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
