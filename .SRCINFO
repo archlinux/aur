@@ -1,8 +1,8 @@
 pkgbase = mako-render
 	pkgdesc = Next-generation, Vulkan-powered graphics layer for Linux gaming
-	pkgver = 5.8.0
+	pkgver = 5.9.0
 	pkgrel = 1
-	url = https://eugeniosegala.github.io/MAKO
+	url = https://mako-fg.app
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = Zlib
@@ -15,7 +15,7 @@ pkgbase = mako-render
 	makedepends = lib32-libx11
 	makedepends = lib32-vulkan-icd-loader
 	makedepends = meson
-	makedepends = spirv-headers
+	makedepends = python
 	depends = bash
 	depends = glibc
 	depends = hicolor-icon-theme
@@ -23,19 +23,19 @@ pkgbase = mako-render
 	depends = libglvnd
 	depends = libstdc++
 	depends = libx11
-	depends = python
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = vulkan-icd-loader
-	source = MAKO-render-v5.8.0.tar.gz::https://github.com/eugeniosegala/MAKO/archive/refs/tags/render-v5.8.0.tar.gz
+	source = MAKO-render-v5.9.0.tar.gz::https://github.com/eugeniosegala/MAKO/archive/refs/tags/render-v5.9.0.tar.gz
 	source = vkBasalt-mako-v0.3.2.10-25.tar.gz::https://github.com/eugeniosegala/vkBasalt/archive/refs/tags/mako-v0.3.2.10-25.tar.gz
 	source = git+https://github.com/KhronosGroup/Vulkan-Headers#tag=v1.4.365
-	sha256sums = e9dcf01002def6eac0a362479a048f2c3296e43de8d5f3a773825bb3fdfb3e5f
+	sha256sums = c36cb752d9b516f6dc04e433ec8d7c8635a448f541112d667c4bbd5eda78126f
 	sha256sums = a546126d71c6ede71137cda43c89f75cbfe173006936bcc721ff761ff4cd9cbe
 	sha256sums = 370e49717f9f926114725400096e928e905c28b70d0d64039c14702d683478dc
 
 pkgname = mako-render
 	optdepends = lib32-mako-render: 32-bit support
+	optdepends = python: Native Steam Remote Play and per-game Gamescope VRR and Zink composition overrides
 	optdepends = qt6-wayland: Native configuration UI under Wayland sessions
 	optdepends = vkd3d: LS1 scaling and DirectX LSFG models
 
