@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Fast service fingerprinting CLI for 170+ protocols (TCP/UDP/SCTP)"
 
-pkgver=1.94.2
+pkgver=1.94.7
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9d21a3c4e3b310aafb6b7e15cd23520b324cf62fa5bd6d63404e72f19c0d2f54')
-sha256sums_aarch64=('a4d09d9e9d1c23945bd4f2b5d96b16e7c3d65cd88af830192393bfecc8110111')
+sha256sums_x86_64=('5b558789263bc0ecc9aa41486ea0c4a015f89c9537bdd52063e1c5fad6da17d8')
+sha256sums_aarch64=('e8b429465d93b3465c594de76be9530d0168afb0445b8937a49ace7976abd49d')
 
 
 package() {

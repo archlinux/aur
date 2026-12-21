@@ -1,6 +1,6 @@
 pkgbase = nerva-bin
 	pkgdesc = Fast service fingerprinting CLI for 170+ protocols (TCP/UDP/SCTP)
-	pkgver = 1.94.2
+	pkgver = 1.94.7
 	pkgrel = 1
 	url = https://github.com/praetorian-inc/nerva
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = nerva-bin
 	provides = nerva
 	conflicts = nerva
 	options = !strip
-	source_x86_64 = nerva-x86_64-1.94.2.tgz::https://github.com/praetorian-inc/nerva/releases/download/v1.94.2/nerva_1.94.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9d21a3c4e3b310aafb6b7e15cd23520b324cf62fa5bd6d63404e72f19c0d2f54
-	source_aarch64 = nerva-aarch64-1.94.2.tgz::https://github.com/praetorian-inc/nerva/releases/download/v1.94.2/nerva_1.94.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = a4d09d9e9d1c23945bd4f2b5d96b16e7c3d65cd88af830192393bfecc8110111
+	source_x86_64 = nerva-x86_64-1.94.7.tgz::https://github.com/praetorian-inc/nerva/releases/download/v1.94.7/nerva_1.94.7_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5b558789263bc0ecc9aa41486ea0c4a015f89c9537bdd52063e1c5fad6da17d8
+	source_aarch64 = nerva-aarch64-1.94.7.tgz::https://github.com/praetorian-inc/nerva/releases/download/v1.94.7/nerva_1.94.7_linux_arm64.tar.gz
+	sha256sums_aarch64 = e8b429465d93b3465c594de76be9530d0168afb0445b8937a49ace7976abd49d
 
 pkgname = nerva-bin
