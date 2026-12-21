@@ -2,7 +2,7 @@
 
 _pkgname=rodger
 pkgname=$_pkgname-git
-pkgver=0.11.1.r4.g8f702e5
+pkgver=0.11.1.r7.g182db2a
 pkgrel=1
 epoch=0
 pkgdesc="A CLI Resonite mod manager"
