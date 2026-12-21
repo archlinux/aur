@@ -1,0 +1,7 @@
+[generals-modernized]
+source = "git"
+git = "https://github.com/Shin-Aska/Command-and-Conquer-Generals-Modernized.git"
+include_regex = 'v\d+\.\d+\.\d+-classic'
+prefix = "v"
+from_pattern = "-classic$"
+to_pattern = ""

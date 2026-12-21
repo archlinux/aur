@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Generals Modernized
+Comment=Play Command & Conquer Generals and Zero Hour
+Exec=generals-modernized
+Icon=generals-modernized
+Categories=Game;StrategyGame;
+Terminal=false

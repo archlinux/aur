@@ -1,0 +1,95 @@
+pkgbase = generals-modernized
+	pkgdesc = Native Command & Conquer Generals and Zero Hour engine (requires original game data)
+	pkgver = 1.2.1
+	pkgrel = 1
+	url = https://github.com/Shin-Aska/Command-and-Conquer-Generals-Modernized
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = LGPL-2.1-or-later
+	license = GPL-2.0-or-later
+	license = Zlib
+	license = BSD-3-Clause
+	license = BSD-2-Clause
+	license = MIT
+	license = Apache-2.0
+	license = Unlicense OR MIT-0
+	license = CC0-1.0
+	license = LicenseRef-LZH-Light
+	makedepends = cmake
+	makedepends = dbus
+	makedepends = git
+	makedepends = libdecor
+	makedepends = libdrm
+	makedepends = libx11
+	makedepends = libxcursor
+	makedepends = libxext
+	makedepends = libxfixes
+	makedepends = libxi
+	makedepends = libxkbcommon
+	makedepends = libxrandr
+	makedepends = libxss
+	makedepends = libxtst
+	makedepends = lld
+	makedepends = mesa
+	makedepends = ninja
+	makedepends = python
+	makedepends = systemd-libs
+	makedepends = unzip
+	makedepends = vulkan-headers
+	makedepends = wayland
+	makedepends = wayland-protocols
+	depends = fontconfig
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = ttf-liberation
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	optdepends = alsa-lib: ALSA audio
+	optdepends = dbus: desktop portal integration
+	optdepends = libdecor: Wayland window decorations
+	optdepends = libpulse: PulseAudio or PipeWire audio
+	optdepends = libx11: X11 window support
+	optdepends = libxcursor: X11 cursors
+	optdepends = libxext: X11 extensions
+	optdepends = libxfixes: X11 cursor extensions
+	optdepends = libxi: X11 input
+	optdepends = libxkbcommon: keyboard support
+	optdepends = libxrandr: X11 display configuration
+	optdepends = libxss: X11 screen saver integration
+	optdepends = libxtst: X11 screen saver inhibition
+	optdepends = wayland: Wayland window support
+	optdepends = xdg-desktop-portal: game data folder chooser
+	optdepends = zenity: fallback game data folder chooser
+	noextract = zlib-1.1.4.zip
+	noextract = ffmpeg-8.1.2.tar.xz
+	noextract = mbedtls-3.6.7.tar.bz2
+	options = !lto
+	source = generals-modernized::git+https://github.com/Shin-Aska/Command-and-Conquer-Generals-Modernized.git#tag=v1.2.1-classic
+	source = zlib-1.1.4.zip::https://codeload.github.com/madler/zlib/zip/a383133c4e7b93113cee912f213cf9502d785fa7
+	source = lzhl::git+https://github.com/TheSuperHackers/lzhl-1.0.git#commit=dfd96e2
+	source = gamespy::git+https://github.com/TheSuperHackers/GamespySDK.git#commit=b1b77d8
+	source = SDL3::git+https://github.com/libsdl-org/SDL.git#commit=fa2c02bb6e21974a89ea9824bc53c9932abe5f9c
+	source = miniaudio::git+https://github.com/mackron/miniaudio.git#commit=9634bedb5b5a2ca38c1ee7108a9358a4e233f14d
+	source = glslang::git+https://github.com/KhronosGroup/glslang.git#commit=168d452a4f460d24b588fed08477a81c44ee27a1
+	source = SPIRV-Cross::git+https://github.com/KhronosGroup/SPIRV-Cross.git#commit=1a6169566c73d3da552748fc372fe2bbb856e46e
+	source = SDL_shadercross::git+https://github.com/libsdl-org/SDL_shadercross.git#commit=1ff05bec573988a98ef9e0260b4da44f512b8367
+	source = freetype::git+https://github.com/freetype/freetype.git#commit=0a0221a1347e2f1e07c395263540026e9a0aa7c7
+	source = https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+	source = https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2
+	source = generals-modernized.desktop
+	sha256sums = SKIP
+	sha256sums = 1bdcfab5468ad13cb6a249316b7cfef7a02587162565060c64ba153135841776
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = 464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+	sha256sums = a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+	sha256sums = dcda6a43eb3816e8af3e4175035891f86e131d5e0ace015182cbecc213f6232e
+
+pkgname = generals-modernized

@@ -1,0 +1,17 @@
+/src/
+/pkg/
+/*.pkg.tar*
+/*.src.tar*
+/*.log
+/generals-modernized/
+/lzhl/
+/gamespy/
+/SDL3/
+/miniaudio/
+/glslang/
+/SPIRV-Cross/
+/SDL_shadercross/
+/freetype/
+/*.zip
+/*.tar.xz
+/*.tar.bz2
