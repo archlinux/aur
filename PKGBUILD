@@ -5,7 +5,7 @@ _pkgname=envdiff
 pkgname=${_pkgname}-bin
 pkgdesc="CLI tool to snapshot and diff environments - helping find the differences that matter"
 
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,8 +24,8 @@ conflicts=("${_pkgname}")
 #         "README-${pkgver}.md::${_urlraw}/README.md")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('c0205121f92d1ae9b61d67f2bd7d554a7acbc6f281ec1dc439b83891bcd0d8f0')
-sha256sums_aarch64=('5270f3fa850e8c28789a711267b1ee87ba0e4e08073d310e62d10da0cfed5e8c')
+sha256sums_x86_64=('3999dcb633ed05d31647cd9b152982ed4e55c49fbc011b7ed405418a91908998')
+sha256sums_aarch64=('4ba2edde454d52cf726d354fde31279407594a38a89dd192b8f4868a30d5da43')
 
 
 package() {
