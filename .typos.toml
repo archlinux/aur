@@ -23,6 +23,7 @@ extend-ignore-re = [
 
 [default.extend-identifiers]
 ACKNOWLEDGMENTS = "ACKNOWLEDGMENTS"
+AppArmor = "AppArmor"
 CorePsTypeCatalog = "CorePsTypeCatalog"
 DateHumanize = "DateHumanize"
 EnumHumanizeWithCustomDescriptionPropertyNamesTests = "EnumHumanizeWithCustomDescriptionPropertyNamesTests"
