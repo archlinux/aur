@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='jwtop-bin'
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='JWT operations CLI - decode, verify, create, sign, and exploit JWTs.'
 url='https://github.com/cerberauth/jwtop'
@@ -12,16 +12,16 @@ provides=('jwtop')
 conflicts=('jwtop')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/jwtop/releases/download/v${pkgver}/jwtop_Linux_arm64.tar.gz")
-sha256sums_aarch64=('a3291c5e4f714e9324a5efa9513622a126a421512dca026d7f54702eae25e7d0')
+sha256sums_aarch64=('135317ccc599bde62f489def3531b0af39edca5807751b02b28ab2ef2c717c0a')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/jwtop/releases/download/v${pkgver}/jwtop_Linux_armv7.tar.gz")
-sha256sums_armv7h=('0a768dcc423ef6b89399bfc699d31ca63f992e8771c93ad4b0e9be7eab426ea2')
+sha256sums_armv7h=('4247aca3f2ca37e31e8495bf30549e32a07267fe6ea7070b6e6427841a470dac')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/jwtop/releases/download/v${pkgver}/jwtop_Linux_i386.tar.gz")
-sha256sums_i686=('397570522acafb592b9d5f3bbe9bf775f8197d3c1839abfb507afdaee98341d8')
+sha256sums_i686=('0d8ff2d9fb8b51620bbc2ff02d919960b9a038421a00892cb2963cad209a3da7')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/jwtop/releases/download/v${pkgver}/jwtop_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('62fd890fdc9f583de0c3d3729e0281cc62ff802c72b224a0e2866bdbaa2f3b14')
+sha256sums_x86_64=('6ba87f3a59dd6385b189851979ffb7e8e687534217dc314e1eb78b0208411953')
 
 package() {
   install -Dm755 "./jwtop" "${pkgdir}/usr/bin/jwtop"
