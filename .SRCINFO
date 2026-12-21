@@ -1,6 +1,6 @@
 pkgbase = koreader-nightly-bin
 	pkgdesc = An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats (Nightly Build)
-	pkgver = 2026.07.2_432_gabc1062bd
+	pkgver = 2026.07.2_436_g6c1ca45f1
 	pkgrel = 1
 	url = https://github.com/koreader/koreader/
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = koreader-nightly-bin
 	provides = koreader
 	conflicts = koreader
 	conflicts = koreader-bin
-	source_x86_64 = koreader-nightly-x86_64-2026.07.2_432_gabc1062bd.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/19155020270/artifacts/raw/koreader/koreader_2026.07.2-432-gabc1062bd-1_amd64.deb
-	sha256sums_x86_64 = 34fc11e72eebdb172ac443bc97ed2b77b37582761c9e05077f1d24e3e70aeb60
-	source_aarch64 = koreader-nightly-aarch64-2026.07.2_432_gabc1062bd.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/19155020271/artifacts/raw/koreader/koreader_2026.07.2-432-gabc1062bd-1_arm64.deb
-	sha256sums_aarch64 = 470d0a1103f9fa7b35332dc1b7f38f1d6374671f62bf328335495fbecc65e306
+	source_x86_64 = koreader-nightly-x86_64-2026.07.2_436_g6c1ca45f1.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/19170101342/artifacts/raw/koreader/koreader_2026.07.2-436-g6c1ca45f1-1_amd64.deb
+	sha256sums_x86_64 = 569addffc7cbc0f106674ad064d331b6f865a124941f674ced3521b753159d9e
+	source_aarch64 = koreader-nightly-aarch64-2026.07.2_436_g6c1ca45f1.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/19170101343/artifacts/raw/koreader/koreader_2026.07.2-436-g6c1ca45f1-1_arm64.deb
+	sha256sums_aarch64 = fc4466dea3336cbab91d25f723b117dbd7f0677b736689c5f96adab1caa35bb1
 
 pkgname = koreader-nightly-bin
