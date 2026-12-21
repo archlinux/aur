@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=adsbdb-bin
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Public API server for aircraft, airline and flight route data"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/mrjackw
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/adsbdb_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/adsbdb_linux_aarch64.tar.gz")
 sha256sums=('29bd87d6eb6b22e949bd6e5a3387ddb667ca9381d51d06d33485a0155cac155a')
-sha256sums_x86_64=('3d9abc9fa6879a9816e744a22352425e01af564b7299762841cf943d5ce90bc6')
-sha256sums_aarch64=('d9d3ff0ed2c2af49c8ae61c168f9bea88accbaed70252940871604baa5d09eb7')
+sha256sums_x86_64=('934ab512226cd776d87517ea9546fa81fc0da1f9dcdb870b876eb874372b1d90')
+sha256sums_aarch64=('8021a164371393a14e1ff734c8239b8fbb8034dd3bb9fb9f44c48e37b53e11f4')
 
 package() {
   install -Dm755 "adsbdb" "${pkgdir}/usr/bin/adsbdb"
