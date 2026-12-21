@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=orbien-desktop-bin
-pkgver=3.10.0
+pkgver=3.11.0
 pkgrel=1
 pkgdesc="Lightweight, high-performance intranet tunneling tool with a native desktop client"
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ source_aarch64=(
   "${_deb_aarch64}::https://github.com/orbien-org/orbien/releases/download/v${pkgver}/${_deb_aarch64}"
 )
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('607260986a9e69eeb92abd2927d19c251ea03738cf5c78718cf767b31b9615cd')
-sha256sums_aarch64=('8c65e4e38c7c52bd0be321b3f64d800806bef9d8dce9cfcf1f5ee6f7f25b67c9')
+sha256sums_x86_64=('bf77e0f349aac77320b97983188b603da937a3dd1af71b9b5e607ba918f5e4d4')
+sha256sums_aarch64=('deb375e2ee8e15fbcb052fe54b3f8a8d9bf1dd6e5f799680b9fd879d100e6570')
 
 package() {
   local deb_var="_deb_${CARCH}"
