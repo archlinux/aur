@@ -1,7 +1,7 @@
 # Maintainer: smiley <smiley@archlinux.org>
 
 pkgname=cosmic-ext-mail
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Mail client for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
@@ -27,29 +27,15 @@ makedepends=(
 )
 conflicts=('cosmic-ext-mail-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-source_x86_64=('libmozjs-x86_64.tar.gz::https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.6.0-1/libmozjs-x86_64-unknown-linux-gnu.tar.gz')
-source_aarch64=('libmozjs-aarch64.tar.gz::https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.6.0-1/libmozjs-aarch64-unknown-linux-gnu.tar.gz')
-sha256sums=('c5c63cc735291b394c4718065ffd6ab2d26a8ef92a2aff6a0ee593f9e284328b')
-sha256sums_x86_64=('4b08d48e98839e058c6523ed103f7874874acfa57a1d54ef93cadc21e7168f37')
-sha256sums_aarch64=('69808fce029a3751079892fa1c103776d8c29da6395a03e63f5fa039259780a6')
+sha256sums=('efea288d876c2549a4b6a83d30b31dad6859cdb6587597650edcde4900e42307')
 
 prepare() {
   cd "$pkgname-$pkgver"
   cargo fetch --locked --target "$(rustc --print host-tuple)"
-
-  # Upstream ships an empty MimeType=, so the app is never registered for
-  # `mailto:` and COSMIC Settings only offers other handlers (e.g. Firefox).
-  # Drop this patch once fixed upstream (issue / PR):
-  # https://github.com/cosmic-ext-orbit/cosmic-ext-mail/issues/12
-  # https://github.com/cosmic-ext-orbit/cosmic-ext-mail/pull/13
-  sed -i '/^MimeType=/d' resources/app.desktop
-  printf 'MimeType=x-scheme-handler/mailto;\n' >> resources/app.desktop
 }
 
 build() {
   cd "$pkgname-$pkgver"
-  # Use the prebuilt SpiderMonkey archive instead of building it from source.
-  export MOZJS_ARCHIVE="$srcdir/libmozjs-$CARCH.tar.gz"
   export CARGO_TARGET_DIR=target
   just build-release --frozen
 }
@@ -61,4 +47,11 @@ package() {
   install -Dm644 target/xdgen/app.metainfo.xml "$pkgdir/usr/share/appdata/dev.edfloreshz.Mail.metainfo.xml"
   install -Dm644 resources/icons/hicolor/scalable/apps/icon.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.edfloreshz.Mail.svg"
+  install -Dm644 resources/icons/hicolor/symbolic/apps/dev.edfloreshz.Mail-symbolic.svg \
+    "$pkgdir/usr/share/icons/hicolor/symbolic/apps/dev.edfloreshz.Mail-symbolic.svg"
+  install -Dm644 resources/icons/hicolor/symbolic/apps/dev.edfloreshz.Mail-unread-symbolic.svg \
+    "$pkgdir/usr/share/icons/hicolor/symbolic/apps/dev.edfloreshz.Mail-unread-symbolic.svg"
+  install -d "$pkgdir/usr/share/dbus-1/services"
+  sed 's|@bin@|/usr/bin/cosmic-ext-mail|' resources/app.service \
+    > "$pkgdir/usr/share/dbus-1/services/dev.edfloreshz.Mail.service"
 }
