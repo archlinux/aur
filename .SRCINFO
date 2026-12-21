@@ -1,6 +1,6 @@
 pkgbase = debmirror
 	pkgdesc = Debian partial mirror script, with ftp and package pool support
-	pkgver = 2.50
+	pkgver = 2.51
 	pkgrel = 1
 	url = https://salsa.debian.org/debian/debmirror
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = debmirror
 	optdepends = ed: for --diff mode (absent: falls back to --diff=none)
 	optdepends = gnupg: provides gpgv for Release signature verification
 	optdepends = patch: for --diff mode (absent: falls back to --diff=none)
-	source = debmirror-2.50.tar.bz2::https://salsa.debian.org/debian/debmirror/-/archive/debian/1%252.50/debmirror-debian-1%252.50.tar.bz2
-	sha256sums = 4129c10b2f7e4f4d5a2e2748c5cc049353e2ccd2fb64a032ce5e3a59905869ff
+	source = debmirror-2.51.tar.bz2::https://salsa.debian.org/debian/debmirror/-/archive/debian/1%252.51/debmirror-debian-1%252.51.tar.bz2
+	sha256sums = df633bbb0af0dcb1afe4b43452c5ea15f1167c22c60c81720eaab672fe10d0ad
 
 pkgname = debmirror
