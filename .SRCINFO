@@ -1,16 +1,16 @@
 pkgbase = wasmline-ui-bin
 	pkgdesc = AOT build, compatibility matrix and Wasm analysis platform for wasmline (prebuilt)
-	pkgver = 0.1.9
+	pkgver = 0.1.11
 	pkgrel = 1
 	url = https://github.com/wasm-dev/wasmline-ui
 	arch = x86_64
 	license = Apache-2.0
 	provides = wasmline-ui
 	conflicts = wasmline-ui
-	noextract = wasmline-ui-v0.1.9-x86_64-unknown-linux-gnu.tar.gz
+	noextract = wasmline-ui-v0.1.11-x86_64-unknown-linux-gnu.tar.gz
 	options = !strip
 	options = !debug
-	source = https://github.com/wasm-dev/wasmline-ui/releases/download/v0.1.9/wasmline-ui-v0.1.9-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = b21ab4dbf63725cd1e9f0bb17f1e7649037504c4a4be1a916e90db16907318fe
+	source = https://github.com/wasm-dev/wasmline-ui/releases/download/v0.1.11/wasmline-ui-v0.1.11-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 0bfafe3af93c666d8fc96f31a565591a9b4404029bc0b2e1e2162d1bb53c3b14
 
 pkgname = wasmline-ui-bin
