@@ -17,7 +17,7 @@
 #  - no upstream test suite/check(): this package only installs the wheel.
 pkgname=python-unsloth-zoo-bin
 _pkgname=unsloth_zoo
-pkgver=2026.12.10
+pkgver=2026.12.11
 pkgrel=1
 pkgdesc='Utility functions for Unsloth fine-tuning framework (prebuilt PyPI wheel)'
 arch=('any')
@@ -68,9 +68,9 @@ optdepends=(
 provides=("python-unsloth-zoo=$pkgver")
 conflicts=('python-unsloth-zoo')
 source=(
-  "${_pkgname}-2026.12.10-py3-none-any.whl::https://files.pythonhosted.org/packages/87/2f/61a08ba66ebe44a71cc19a4365097223c7ef1c9f113570bd53099c80e78e/unsloth_zoo-2026.12.10-py3-none-any.whl"
+  "${_pkgname}-2026.12.11-py3-none-any.whl::https://files.pythonhosted.org/packages/93/f2/3ed4b8ae5e4bca8b5e95e1bd09915280793279c1a93fc257d775547eb1bb/unsloth_zoo-2026.12.11-py3-none-any.whl"
 )
-sha512sums=('d48939dea384c79e3706292b652ab0bcb5cd84b7da7afde6e028dd61dc7d07926ede9328bd799654f849b2d0f3fd7d40da1ef159638fed3a8ec3951dd10478f8')
+sha512sums=('165a8b84d011473584857f5ffd119118488d7d18b66cc6554476247c468e983dcea257b78e2e2496ca4609132f94d0a9a50735c4640f3d535a51eeac7dadaf6c')
 
 package() {
   cd "$srcdir"
