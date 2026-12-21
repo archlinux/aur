@@ -1,7 +1,7 @@
 # Maintainer: quest <quest at mac dot com>
 
 pkgname="celestial-gtk-theme"
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc='A modern, customizable GTK theme with multiple color variants.'
 arch=('any')
@@ -18,7 +18,7 @@ conflicts=("${pkgname}-git")
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 )
-b2sums=('900e31076aedd7169e636fccc4b7367144d598728bb56ded6b1143c338cd349ed9c1cc71adc0954f267f5d8f08580d4521632e4d691f635ebe1bf2a68fa3f580')
+b2sums=('6902e067df823417a115f841dc09eab19c8544e99e3ade8852e3d5a5fa184c1483e2d1ee49aa83b9ab8daf866c76fc1bfc39df1986ced5e8c253cf38e1e16786')
 
 package() {
   cd "${pkgname}-${pkgver}"
