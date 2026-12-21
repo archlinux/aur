@@ -1,6 +1,7 @@
 d /etc/llamactl 0750 root llamactl -
 z /etc/llamactl/config.yaml 0640 root llamactl -
 d /var/lib/llamactl 0750 llamactl llamactl -
+d /var/lib/llamactl/models 0750 llamactl llamactl -
 d /var/cache/llamactl 0750 llamactl llamactl -
 d /var/log/llamactl 0750 llamactl llamactl -
 # Point the default (~/.cache) locations of llamactl, llama.cpp and huggingface_hub at the cache directory, for convenience

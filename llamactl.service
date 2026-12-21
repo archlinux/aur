@@ -18,6 +18,7 @@ Environment=LLAMACTL_DATA_DIRECTORY=/var/lib/llamactl
 Environment=LLAMACTL_LOGS_DIR=/var/log/llamactl
 Environment=XDG_CACHE_HOME=/var/cache/llamactl
 Environment=HF_HOME=/var/cache/llamactl/huggingface
+Environment=LLAMA_ARG_MODELS_DIR=/var/lib/llamactl/models
 EnvironmentFile=-/etc/conf.d/llamactl
 
 StateDirectory=llamactl
