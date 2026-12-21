@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=bark-and-bake
-pkgver=0.r37.g07e5ab2
+pkgver=0.r41.ga5a4fbd
 pkgrel=1
 pkgdesc='Local image-to-3D workspace for separately installed AMD ROCm models and backends'
 arch=('any')
@@ -17,17 +17,17 @@ depends=('bash' 'coreutils' 'python' 'python-anyio' 'python-audioop-lts'
          'python-typer' 'python-typing_extensions' 'systemd' 'uvicorn')
 optdepends=('blender: optional TRELLIS.2 geometry finishing'
             'libnotify: desktop completion notifications')
-_commit=07e5ab2cb5efd6df96788eb7b1ef418a6da7f793
+_commit=a5a4fbd5ba5fd2a368ede998561e7b679076d54f
 _gradio=6.32.0
 _gradio_client=2.7.2
-source=("bark-and-bake-07e5ab2.tar.gz::https://codeload.github.com/TheAssFoundation/BarkAndBake/tar.gz/$_commit"
+source=("bark-and-bake-a5a4fbd.tar.gz::https://codeload.github.com/TheAssFoundation/BarkAndBake/tar.gz/$_commit"
         "https://files.pythonhosted.org/packages/fd/a1/b9fd9e9ca76ebb88ae503a2383661bbb3a37db87f51a457fcc6090e3d974/gradio-$_gradio-py3-none-any.whl"
         "https://files.pythonhosted.org/packages/b5/56/ce1104ac287709af37628c4bd3b24f0e78c925facda3dc8915d10b787846/gradio_client-$_gradio_client-py3-none-any.whl"
         'gradio-httpx2.patch' 'gradio-mcp-v2.patch'
         'bark-and-bake' 'README.Arch')
 noextract=("gradio-$_gradio-py3-none-any.whl"
            "gradio_client-$_gradio_client-py3-none-any.whl")
-sha256sums=('9c0ca95fed5d975b0172a2bcc966b766489bfca2bda8e50305292d14e891a50c'
+sha256sums=('7b72a9f9f3686b32ae0c66a636d3027d4cd72a1be9c212fa2e8f63376ae55c52'
             '0d5170c3dfa445ee932979ecf0abac43a3814b603868d4d2c6efec5b5605372c'
             '12c9d2d940df28eb8dce58eef61f5e808265ad87bbbca53704d1330aa701e5e2'
             'd145cec8a819e9b10e55d1092ee4ddf7d0b2f9f114afc25db9415e09d5b29152'
