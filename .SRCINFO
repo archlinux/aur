@@ -1,7 +1,7 @@
 pkgbase = imageflow-bin
-	pkgdesc = Photoshop-class image editor with layers, masks, PSD support and on-device AI (upstream binary)
-	pkgver = 1.1.0
-	pkgrel = 2
+	pkgdesc = Photoshop-class image editor with layers, masks, PSD support and on-device AI (binary release)
+	pkgver = 1.2.1
+	pkgrel = 1
 	url = https://imageflow.dev
 	arch = x86_64
 	license = LicenseRef-ImageFlow
@@ -32,11 +32,11 @@ pkgbase = imageflow-bin
 	depends = pango
 	depends = systemd-libs
 	optdepends = xdg-utils: open links with the default desktop applications
-	provides = imageflow=1.1.0
+	provides = imageflow=1.2.1
 	conflicts = imageflow
 	options = !debug
 	options = !strip
-	source = https://updates.imageflow.dev/releases/1.1.0/ImageFlow-1.1.0-linux-amd64.deb
-	sha256sums = 0ecba8d8629d8e5c7ee2c0227d61badec7d9766acd179790b8fd26e8970c227b
+	source = https://updates.imageflow.dev/releases/1.2.1/ImageFlow-1.2.1-linux-amd64.deb
+	sha256sums = 69f099494917d08917d6b785113244e33fdc6a12857424ade532aadf4519af0e
 
 pkgname = imageflow-bin
