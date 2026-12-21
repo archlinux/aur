@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with command-line and terminal interfaces'
 arch=('x86_64' 'aarch64')
@@ -9,11 +9,11 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs' 'systemd')
 makedepends=('cargo')
 checkdepends=('jq')
-provides=('mcbtodo-workspace-ipc-4')
+provides=('mcbtodo-workspace-ipc-5')
 # GCC LTO objects from bundled SQLite cannot be linked by Rust's LLD.
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('5f20b763bd9b368be8e90bc9034c4d9322f3caabbee3fd86de732313a4d5bdc6')
+sha256sums=('6feabf0cdde287036909bc45f2b0b36b71ab2a6b19f04a6a9ccfef2045660aa9')
 
 build() {
   export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src"
@@ -25,7 +25,7 @@ check() {
   cd "$srcdir/mcbtodo-$pkgver/target/release"
   [[ $(./mcbtodo --version) == "mcbtodo $pkgver" ]]
   ./mcbtodo --build-info | jq -e --arg version "$pkgver" \
-    '. == {program:"mcbtodo",version:$version,workspace_ipc:4}' >/dev/null
+    '. == {program:"mcbtodo",version:$version,workspace_ipc:5}' >/dev/null
   ./mcbtodo serve --help >/dev/null
 }
 
