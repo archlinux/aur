@@ -1,15 +1,15 @@
 pkgbase = ruby-dry-cli
 	pkgdesc = Common framework to build command line interfaces with Ruby
-	pkgver = 1.4.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://dry-rb.org/gems/dry-cli
 	arch = any
 	license = MIT
 	depends = ruby
 	depends = ruby-concurrent
-	noextract = dry-cli-1.4.1.gem
+	noextract = dry-cli-2.0.0.gem
 	options = !emptydirs
-	source = https://rubygems.org/downloads/dry-cli-1.4.1.gem
-	sha256sums = b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874
+	source = https://rubygems.org/downloads/dry-cli-2.0.0.gem
+	sha256sums = 472fef1e0aa0a7051e4ade0ae6011db365efc5009f44f237337eb904f764d8d9
 
 pkgname = ruby-dry-cli

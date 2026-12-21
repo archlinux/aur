@@ -2,7 +2,7 @@
 
 _gemname=dry-cli
 pkgname=ruby-${_gemname}
-pkgver=1.4.1 # renovate: datasource=rubygems depName=dry-cli
+pkgver=2.0.0 # renovate: datasource=rubygems depName=dry-cli
 pkgrel=1
 pkgdesc='Common framework to build command line interfaces with Ruby'
 arch=(any)
@@ -21,4 +21,4 @@ package() {
   install -D -m644 "${pkgdir}/${_gemdir}/gems/${_gemname}-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/$pkgname/LICENSE"
 }
 
-sha256sums=('b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874')
+sha256sums=('472fef1e0aa0a7051e4ade0ae6011db365efc5009f44f237337eb904f764d8d9')
