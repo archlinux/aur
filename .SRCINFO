@@ -1,6 +1,6 @@
 pkgbase = ghostpdl
 	pkgdesc = Ghostscript RIP for PS, PDF, PCL-5, PCL-XL, SVG and XPS.
-	pkgver = 10.08.0
+	pkgver = 10.08.1
 	pkgrel = 1
 	url = https://www.ghostscript.com
 	arch = i686
@@ -19,8 +19,9 @@ pkgbase = ghostpdl
 	depends = bash
 	depends = libx11
 	depends = libpaper
-	source = https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostpdl-10.08.0.tar.xz
-	md5sums = 98960f12dbf9252c8ff8ec1741deb07f
-	sha256sums = 94943e3c4adb7115d132b3c28b913672f2e62e6a9d802f7e754e716b1634174a
+	options = !debug
+	source = https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.xz
+	md5sums = 6a29d424fa8c3d6c9a17668710bb0cd9
+	sha256sums = 907c16d16b29ffcc4932dc92ce11b4e792e1ff69ae492d7a1b4f86c46f7d6eb7
 
 pkgname = ghostpdl

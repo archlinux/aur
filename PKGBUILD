@@ -16,7 +16,7 @@
 
 set -u
 pkgname='ghostpdl'
-pkgver='10.08.0'
+pkgver='10.08.1'
 pkgrel='1'
 pkgdesc='Ghostscript RIP for PS, PDF, PCL-5, PCL-XL, SVG and XPS.'
 arch=('i686' 'x86_64')
@@ -24,13 +24,14 @@ url='https://www.ghostscript.com'
 license=('AGPL-3.0-or-later')
 depends=('ghostscript' 'libxt')
 depends+=('libgcc' 'libstdc++' 'glibc' 'perl' 'tcl' 'python' 'fontconfig' 'libcups' 'bash' 'libx11' 'libpaper')
+options=('!debug')
 #_verwatch=('http://downloads.ghostscript.com/public/' "${pkgname}-\(.*\)\.tar\.bz2" 'l')
 #source=("${_verwatch[0]}${pkgname}-${pkgver}.tar.bz2") # .gz and .bz2 are available. Unpacking .bz2 is a LOT slower so is not suited for package testing.
 _giturl="https://github.com/ArtifexSoftware/${pkgname}-downloads"
 #_verwatch=("${_giturl}/releases.atom" '\s\+<title>Ghostscript/GhostPDL \([0-9\.]\+\)</title>.*' 'f')
 source=("${_giturl}/releases/download/gs${pkgver//./}/${pkgname}-${pkgver}.tar.xz")
-md5sums=('98960f12dbf9252c8ff8ec1741deb07f')
-sha256sums=('94943e3c4adb7115d132b3c28b913672f2e62e6a9d802f7e754e716b1634174a')
+md5sums=('6a29d424fa8c3d6c9a17668710bb0cd9')
+sha256sums=('907c16d16b29ffcc4932dc92ce11b4e792e1ff69ae492d7a1b4f86c46f7d6eb7')
 
 prepare() {
   local -; set -u
