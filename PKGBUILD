@@ -1,6 +1,6 @@
 # Maintainer: David Henning <dev@webcodr.io>
 pkgname=jwtd-bin
-pkgver=5.11.0
+pkgver=5.11.1
 pkgrel=1
 pkgdesc="Decode and pretty-print JSON Web Tokens with syntax highlighting"
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ conflicts=('jwtd')
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/webcodr/jwtd/v${pkgver}/LICENSE")
 sha256sums=('e7d4d4a62b2b6a2b38cf9aa43f4e4613a63a261a4444d9dd89d5b89d6cebf7aa')
 source_x86_64=("jwtd-${pkgver}-x86_64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v${pkgver}/jwtd-linux-amd64.tar.gz")
-sha256sums_x86_64=('f9c594e7bc5005f71fcdd9a0c5ab3a8fa6bdceaf27180c1ff68bbb1374032ade')
+sha256sums_x86_64=('c5b6184dd97bd5272df177b61f50b753764c3d846b1801ca4490969f7a900794')
 source_aarch64=("jwtd-${pkgver}-aarch64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v${pkgver}/jwtd-linux-arm64.tar.gz")
-sha256sums_aarch64=('b7fb7fa882aa969e9eb3fecf45347146f7d661e04ee13354e71bbe09a05ff265')
+sha256sums_aarch64=('4ec42528a3732505e9401090b0f3d979a228d36cbe9a9da3f3444f752b5a9b30')
 
 package() {
 	install -Dm755 "${srcdir}/jwtd" "${pkgdir}/usr/bin/jwtd"

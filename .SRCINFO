@@ -1,6 +1,6 @@
 pkgbase = jwtd-bin
 	pkgdesc = Decode and pretty-print JSON Web Tokens with syntax highlighting
-	pkgver = 5.11.0
+	pkgver = 5.11.1
 	pkgrel = 1
 	url = https://github.com/webcodr/jwtd
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = jwtd-bin
 	license = MIT
 	provides = jwtd
 	conflicts = jwtd
-	source = LICENSE-5.11.0::https://raw.githubusercontent.com/webcodr/jwtd/v5.11.0/LICENSE
+	source = LICENSE-5.11.1::https://raw.githubusercontent.com/webcodr/jwtd/v5.11.1/LICENSE
 	sha256sums = e7d4d4a62b2b6a2b38cf9aa43f4e4613a63a261a4444d9dd89d5b89d6cebf7aa
-	source_x86_64 = jwtd-5.11.0-x86_64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v5.11.0/jwtd-linux-amd64.tar.gz
-	sha256sums_x86_64 = f9c594e7bc5005f71fcdd9a0c5ab3a8fa6bdceaf27180c1ff68bbb1374032ade
-	source_aarch64 = jwtd-5.11.0-aarch64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v5.11.0/jwtd-linux-arm64.tar.gz
-	sha256sums_aarch64 = b7fb7fa882aa969e9eb3fecf45347146f7d661e04ee13354e71bbe09a05ff265
+	source_x86_64 = jwtd-5.11.1-x86_64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v5.11.1/jwtd-linux-amd64.tar.gz
+	sha256sums_x86_64 = c5b6184dd97bd5272df177b61f50b753764c3d846b1801ca4490969f7a900794
+	source_aarch64 = jwtd-5.11.1-aarch64.tar.gz::https://github.com/webcodr/jwtd/releases/download/v5.11.1/jwtd-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4ec42528a3732505e9401090b0f3d979a228d36cbe9a9da3f3444f752b5a9b30
 
 pkgname = jwtd-bin
