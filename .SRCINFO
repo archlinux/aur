@@ -1,6 +1,6 @@
 pkgbase = inkstone-git
 	pkgdesc = A lightweight desktop client for pi, with MCP and project workspaces.
-	pkgver = 0.19.3.r0.gb8ba7d1
+	pkgver = 0.20.4.r23.g53b834b
 	pkgrel = 1
 	url = https://github.com/Yu-DaTouX/Inkstone
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = inkstone-git
 	depends = electron45
 	depends = nodejs
 	depends = python
-	provides = inkstone=0.19.3
+	provides = inkstone=0.20.4
 	conflicts = inkstone
 	source = inkstone.git::git+https://github.com/Yu-DaTouX/Inkstone.git
 	source = inkstone.js
