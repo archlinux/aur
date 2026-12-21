@@ -6,7 +6,7 @@ _pkgname=plenti
 pkgname=${_pkgname}-bin
 pkgdesc="Static Site Generator with Go backend and Svelte frontend"
 
-pkgver=0.8.25
+pkgver=0.8.26
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,7 +22,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
-sha256sums_x86_64=('94d12566329bd3b83518acc3aff7d459f544037c42d1d15071a0ce5f327b3a17')
+sha256sums_x86_64=('b4be94a795c5ddd65ec175bfaad050c92a202cd9a973c6b60dbcfcc80a324f6e')
 
 
 package() {
