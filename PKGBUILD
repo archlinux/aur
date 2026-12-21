@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 
 pkgname=olean-export
-pkgver=0.9.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Read Lean 4 .olean files and emit lean4export-compatible NDJSON for kernel checkers"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4e8c46d8d6c068153ccf001d33c9eed606d4495ac65091830096720cfbc497fe')
+sha256sums=('de349ae199ffa659e4af39d49f14758b84b9429392b51f4ce2ebe140e0893422')
 
 prepare() {
   cd "$pkgname-$pkgver"

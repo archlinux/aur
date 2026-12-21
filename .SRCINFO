@@ -1,6 +1,6 @@
 pkgbase = olean-export
 	pkgdesc = Read Lean 4 .olean files and emit lean4export-compatible NDJSON for kernel checkers
-	pkgver = 0.9.1
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/sdiehl/olean-export
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = olean-export
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = olean-export-0.9.1.tar.gz::https://github.com/sdiehl/olean-export/archive/refs/tags/v0.9.1.tar.gz
-	sha256sums = 4e8c46d8d6c068153ccf001d33c9eed606d4495ac65091830096720cfbc497fe
+	source = olean-export-0.11.0.tar.gz::https://github.com/sdiehl/olean-export/archive/refs/tags/v0.11.0.tar.gz
+	sha256sums = de349ae199ffa659e4af39d49f14758b84b9429392b51f4ce2ebe140e0893422
 
 pkgname = olean-export
