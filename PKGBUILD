@@ -19,7 +19,7 @@
 # PostgreSQL 15+ and nginx are runtime deps (matches the RPM spec which
 # pins postgresql-server >= 12 and Requires: nginx).
 pkgname=sysmanage
-pkgver=3.16.1.21
+pkgver=3.16.1.22
 pkgrel=1
 pkgdesc="Centralized system management server with web-based interface"
 arch=('any')
@@ -54,7 +54,7 @@ depends=(
 makedepends=('python-setuptools' 'python-pip')
 backup=('etc/sysmanage.yaml' 'etc/nginx/conf.d/sysmanage-nginx.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d6715f5740c5356bb5c8d7ce1eeaac4d5d195be3f19aef4f7c6cdc4dd34ef259')
+sha256sums=('ab3627a6d3fc529382f9c0a7fb390de9a06f6cc829dd6ae6827b80e9eeb5f007')
 # Enables the restart watcher ("Restart SysManage now" in the UI).
 install=sysmanage.install
 
