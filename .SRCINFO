@@ -1,6 +1,6 @@
 pkgbase = proton-drive-for-linux
 	pkgdesc = Unofficial Proton Drive client: files-on-demand FUSE mount, CLI, GTK4 app and tray
-	pkgver = 4.4.2
+	pkgver = 4.4.3
 	pkgrel = 1
 	url = https://proton-drive.narl.io
 	install = proton-drive.install
@@ -25,15 +25,15 @@ pkgbase = proton-drive-for-linux
 	optdepends = xdg-utils: "Open folder" action in the tray menu
 	optdepends = fzf: search-as-you-type launcher (pdfs-prompt --fzf)
 	optdepends = foot: terminal that hosts pdfs-prompt --fzf when started from a keybinding
-	provides = proton-drive-linux=4.4.2
+	provides = proton-drive-linux=4.4.3
 	provides = pdfs
 	conflicts = proton-drive-linux
 	conflicts = proton-drive-for-linux-bin
 	conflicts = proton-drive-for-linux-git
 	options = !lto
-	source = proton-drive-for-linux-4.4.2.tar.gz::https://github.com/narrrl/proton-drive-linux/archive/refs/tags/v4.4.2.tar.gz
+	source = proton-drive-for-linux-4.4.3.tar.gz::https://github.com/narrrl/proton-drive-linux/archive/refs/tags/v4.4.3.tar.gz
 	source = basemap-v1.pmtiles::https://github.com/narrrl/proton-rs/releases/download/basemap-v1/basemap-v1.pmtiles
-	sha256sums = df652bc4fa8db97ccec441cacc407df9027acb3012ba1b6067340212a769f26d
+	sha256sums = dd00ca0a7eee9d24aa1caf29450812ee9e8b876020629b44e891dbfc84a3f764
 	sha256sums = ce9acab1b7ed7f15b23e2365b1b6a580db79f4bc4421851ee673eff4c920d280
 
 pkgname = proton-drive-for-linux
