@@ -5,7 +5,7 @@
 # Contributor: Frederik “Freso” S. Olesen <freso.dk@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 pkgname=lutris-git
-pkgver=0.5.22.r488.g175b67f
+pkgver=0.5.23.r313.gafcae90
 pkgrel=1
 pkgdesc="Open Gaming Platform"
 arch=('any')
@@ -17,7 +17,7 @@ depends=(
   'curl'
   'glib2'
   'glib-networking'
-  'gtk3'
+  'gtk4'
   'hicolor-icon-theme'
   'libnotify'
   'mesa-utils'
@@ -36,7 +36,7 @@ depends=(
   'python-urllib3'
   'python-yaml'
   'unzip'
-  'webkit2gtk-4.1'
+  'webkitgtk-6.0'
   'xdg-desktop-portal-impl'
   'xdg-utils'
   'xorg-xrandr'
@@ -47,11 +47,12 @@ makedepends=(
 )
 checkdepends=(
   'appstream-glib'
-#  'pciutils'
-#  'python-nose2'
-#  'procps-ng'
-#  'vulkan-tools'
-#  'xorg-server-xvfb'
+  'desktop-file-utils'
+  # 'pciutils'
+  # 'python-nose2'
+  # 'procps-ng'
+  # 'vulkan-tools'
+  # 'xorg-server-xvfb'
 )
 optdepends=(
   'fluidsynth: For games that have MIDI music'
@@ -96,11 +97,12 @@ build() {
 check() {
   meson test -C build --no-rebuild --print-errorlogs
 
-  cd "${pkgname%-git}"
-
-  # Tests pass in chroot, but touch files in user diretory
-#  python -m venv --clear --without-pip --system-site-packages test-env
-#  xvfb-run test-env/bin/python -m nose2 --exclude-ci
+  # Tests attempt to download various archives, touch files in user diretory
+  # and needs the 'D3D Extras' runtime component installed from Lutris
+  # cd "${pkgname%-git}"
+  # export LIBGL_ALWAYS_SOFTWARE=1
+  # python -m venv --clear --without-pip --system-site-packages test-env
+  # xvfb-run test-env/bin/python -I -m nose2 --exclude-ci
 }
 
 package() {
