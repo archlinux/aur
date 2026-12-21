@@ -1,6 +1,6 @@
 pkgbase = handbook-git
 	pkgdesc = Create small, movable, and easily concealable windows for quick use.
-	pkgver = 1.6.3.r0.g0a2463c
+	pkgver = 1.7.0.r0.g91b4d23
 	pkgrel = 1
 	url = https://github.com/ECRomaneli/Handbook
 	arch = any
@@ -10,12 +10,15 @@ pkgbase = handbook-git
 	makedepends = git
 	makedepends = gendesk
 	makedepends = jq
-	depends = electron44
-	provides = handbook=1.6.3
+	makedepends = imagemagick
+	depends = electron45
+	provides = handbook=1.7.0
 	conflicts = handbook
 	source = handbook.git::git+https://github.com/ECRomaneli/Handbook.git
+	source = handbook.js
 	source = handbook.sh
 	sha256sums = SKIP
-	sha256sums = cebedc3391cbab6d43f37fbf3a87ddaad16597cb5ea487a4d55b1f478d810082
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = handbook-git
