@@ -1,6 +1,6 @@
 Bluetooth: btusb/btmtk: compat fixes for pre-7.0 host kernels
 
-This DKMS package extracts btusb.c and btmtk.c from the kernel 7.3
+This DKMS package extracts btusb_main.c and btmtk.c from the kernel 7.4
 tarball but compiles them against the host kernel, which is commonly
 6.17 through 7.0 (Fedora 43, Ubuntu 24.04, Bazzite, Proxmox, etc.).
 
@@ -30,8 +30,8 @@ Two pre-7.0 build issues arise:
  	if (!dr) {
  		usb_free_urb(urb);
  		return -ENOMEM;
---- a/btusb.c
-+++ b/btusb.c
+--- a/btusb_main.c
++++ b/btusb_main.c
 @@ -8,6 +8,7 @@
  
  #include <linux/cpufeature.h>

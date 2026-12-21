@@ -20,8 +20,8 @@ to it. Reported and tested by majkm4 (GitHub #87).
  	{ 0x0489, 0xe0fa },	/* Lenovo Legion Pro 7 16ARX9 */
  	{ 0x0489, 0xe10f },	/* Gigabyte Z790 AORUS MASTER X */
  	{ 0x0489, 0xe110 },	/* MSI X870E Ace Max */
---- a/btusb.c
-+++ b/btusb.c
+--- a/btusb_main.c
++++ b/btusb_main.c
 @@ -755,6 +755,8 @@
  						     BTUSB_WIDEBAND_SPEECH },
  	{ USB_DEVICE(0x0489, 0xe13a), .driver_info = BTUSB_MEDIATEK |

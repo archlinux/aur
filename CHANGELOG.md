@@ -5,6 +5,22 @@ All notable changes to the MediaTek MT7927 DKMS package are documented here.
 Format: `v<pkgver>-<pkgrel>` where pkgver bumps for driver/patch changes
 and pkgrel bumps for PKGBUILD packaging changes.
 
+## [2.19-1] - 2026-12-21
+
+### Driver
+
+- Rebase the `mt76` WiFi and `btusb`/`btmtk` Bluetooth sources from Linux 7.3.5 to 7.4 (tarball sha256 `59e4a449...`, checked against kernel.org's `sha256sums.asc`). Fixes the DKMS build failure on 7.4 kernels: 7.4's mac80211 changed `ieee80211_rx_list()` to take a `struct ieee80211_link_sta *` and dropped `link_valid`/`link_id` from `struct ieee80211_rx_status`, so the 7.3.5 sources stopped compiling against 7.4 headers (`mac80211.c:1319`)
+- Drop the two join-ROC backports (`mt7927-wifi-backport-01`, `-02`) and `mt6639-bt-compat-payload-bounds`: 7.4 contains the join-ROC fixes (`6f591a4bb5d9`, `ac22c8c723c6`) and `btmtk_fw_validate_layout()` plus the `%.16s` fix
+- `mt7925e` now links `cached_cal.o`, which 7.4 added to the module
+- Bluetooth: `btusb.c` is split upstream into `btusb_main.c` and an optional `btusb_qcom.c`; both are staged. On hosts older than 7.3 the core `hci_h4.c` and its header are bundled because `btusb_main.c` calls `h4_recv_skb()` from the core
+
+### Compatibility
+
+- New compat patch `mt7927-wifi-compat-rx-link-sta-for-pre-7.4-kernels` and a header probe (`MT76_OLD_RX_API`), a `devm_kzalloc_obj()` family shim probed on the host header, and updated NAN and `kzalloc_flex` compat patches for the reworked 7.4 NAN code
+- WiFi modules compile with 0 errors, 0 warnings and no unresolved mt76 symbols against the 7.4 host and stable 7.3, 7.2, 7.1, 7.0, 6.18 and 6.17 headers. Bluetooth modules compile cleanly against the 7.4 host, a 7.4 tree with `BT_HCIBTUSB_QCOM`, stable 7.3 to 6.17 and mainline v6.8
+- On v6.8 the six quirks the 6.8 core lacks are skipped and `mem_is_zero()` is replaced by `memchr_inv()`
+- Not verified: any hardware run of the 7.4 base, Ubuntu's own linux-hwe-6.8 header set (mainline v6.8 was used), distro kernels other than the 7.4 CachyOS host, and DKMS releases older than 3.5.1
+
 ## [2.18-2] - 2026-11-20
 
 ### Packaging

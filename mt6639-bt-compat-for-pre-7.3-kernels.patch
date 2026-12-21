@@ -1,6 +1,6 @@
 Bluetooth: btusb: use local hci_acl_dlen() and HCI reset helpers
 
-The Linux 7.3 btusb.c this DKMS package extracts uses two helpers that the
+The Linux 7.4 btusb_main.c this DKMS package extracts uses two helpers that the
 Bluetooth core only gained in 7.3: the hci_acl_dlen() inline in hci.h and the
 exported __hci_reset_sync() in hci_sync.c. Building against any earlier host
 fails with "call to undeclared function".
@@ -12,11 +12,11 @@ A header probe would add a failure mode, since a wrong probe on a 7.3 host would
 redefine the core's inline, while the local helpers behave identically on all of
 them.
 
---- a/btusb.c
-+++ b/btusb.c
-@@ -30,6 +30,26 @@
- #include "btrtl.h"
- #include "btmtk.h"
+--- a/btusb_main.c
++++ b/btusb_main.c
+@@ -32,6 +32,26 @@
+ #include "hci_uart.h"
+ #include "btusb_qcom.h"
  
 +/* The Bluetooth core only gained hci_acl_dlen() and __hci_reset_sync() in
 + * Linux 7.3. These local versions do the same thing on every host.
@@ -38,10 +38,10 @@ them.
 +	return 0;
 +}
 +
- #define VERSION "0.8"
+ #define VERSION "1.0"
  
  static bool disable_scofix;
-@@ -1410,7 +1430,7 @@
+@@ -1496,7 +1516,7 @@
  
  		if (skb->len == HCI_ACL_HDR_SIZE) {
  			/* Complete ACL header */
@@ -50,7 +50,7 @@ them.
  
  			if (skb_tailroom(skb) < hci_skb_expect(skb)) {
  				kfree_skb(skb);
-@@ -4005,7 +4025,7 @@
+@@ -4139,7 +4159,7 @@
  {
  	int err;
  

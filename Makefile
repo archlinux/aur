@@ -78,6 +78,15 @@ endif
 		--strip-components=3 \
 		-C "$(SRCDIR)/bluetooth" \
 		"linux-$(MT76_KVER)/drivers/bluetooth"
+	@# Linux 7.4's btusb calls h4_recv_skb(), which 7.4 moved into the core
+	@# Bluetooth module. Carry the core file and header for hosts that lack them;
+	@# bluetooth.Makefile builds hci_h4.o only when the host has no hci_h4.h.
+	tar -xf "$(KERNEL_TARBALL)" --strip-components=3 \
+		-C "$(SRCDIR)/bluetooth" "linux-$(MT76_KVER)/net/bluetooth/hci_h4.c"
+	mkdir -p "$(SRCDIR)/bluetooth/compat/include/net/bluetooth"
+	tar -xf "$(KERNEL_TARBALL)" --strip-components=4 \
+		-C "$(SRCDIR)/bluetooth/compat/include/net/bluetooth" \
+		"linux-$(MT76_KVER)/include/net/bluetooth/hci_h4.h"
 ifeq ($(BUILD_WIFI),yes)
 	@echo "==> Applying MT7927 WiFi patches..."
 	@for p in $(TOPDIR)mt7927-wifi-*.patch; do \
@@ -105,6 +114,7 @@ ifeq ($(BUILD_WIFI),yes)
 	mkdir -p "$(SRCDIR)/mt76/compat/include/linux/soc/airoha"
 	cp "$(TOPDIR)compat-airoha-offload.h" \
 		"$(SRCDIR)/mt76/compat/include/linux/soc/airoha/airoha_offload.h"
+	cp "$(TOPDIR)compat-devm-obj.h" "$(SRCDIR)/mt76/compat/include/mt76-devm-obj.h"
 endif
 	@echo "==> Sources ready in $(SRCDIR)/"
 	@touch "$(STAMP)"
@@ -132,7 +142,14 @@ endif
 	install -Dm755 "$(TOPDIR)check-wifi-firmware.sh" "$(DESTDIR)$(DKMS_PREFIX)/check-wifi-firmware.sh"
 	# Bluetooth source for DKMS btusb builds
 	install -dm755 "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth"
-	install -m644 $(SRCDIR)/bluetooth/btusb.c  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	# Linux 7.4 builds btusb from btusb_main.c plus an optional Qualcomm transport.
+	install -m644 $(SRCDIR)/bluetooth/btusb_main.c  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	install -m644 $(SRCDIR)/bluetooth/btusb_qcom.c  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	install -m644 $(SRCDIR)/bluetooth/btusb_qcom.h  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	install -m644 $(SRCDIR)/bluetooth/hci_uart.h    "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	install -m644 $(SRCDIR)/bluetooth/hci_h4.c      "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
+	install -Dm644 $(SRCDIR)/bluetooth/compat/include/net/bluetooth/hci_h4.h \
+		"$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/compat/include/net/bluetooth/hci_h4.h"
 	install -m644 $(SRCDIR)/bluetooth/btmtk.c  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
 	install -m644 $(SRCDIR)/bluetooth/btmtk.h  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
 	install -m644 $(SRCDIR)/bluetooth/btbcm.c  "$(DESTDIR)$(DKMS_PREFIX)/drivers/bluetooth/"
@@ -154,6 +171,9 @@ ifeq ($(BUILD_WIFI),yes)
 	install -dm755 "$(DESTDIR)$(DKMS_PREFIX)/mt76/compat/include/linux/soc/airoha"
 	install -m644 $(SRCDIR)/mt76/compat/include/linux/soc/airoha/airoha_offload.h \
 		"$(DESTDIR)$(DKMS_PREFIX)/mt76/compat/include/linux/soc/airoha/"
+	# devm_kmalloc_obj() family for hosts older than 7.4
+	install -m644 $(SRCDIR)/mt76/compat/include/mt76-devm-obj.h \
+		"$(DESTDIR)$(DKMS_PREFIX)/mt76/compat/include/"
 	install -m644 $(SRCDIR)/mt76/mt7921/*.c $(SRCDIR)/mt76/mt7921/*.h \
 		"$(DESTDIR)$(DKMS_PREFIX)/mt76/mt7921/"
 	install -m644 $(SRCDIR)/mt76/mt7921/Kbuild "$(DESTDIR)$(DKMS_PREFIX)/mt76/mt7921/"

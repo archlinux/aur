@@ -233,11 +233,21 @@ sudo mkdir -p /var/lib/dkms
 sudo openssl req -new -x509 -newkey rsa:2048 \
   -keyout /var/lib/dkms/mok.key \
   -out /var/lib/dkms/mok.pub \
+  -outform DER \
   -days 36500 \
   -subj "/CN=DKMS module signing key/" \
   -nodes
 
 sudo chmod 600 /var/lib/dkms/mok.key
+```
+
+`mokutil` accepts only a DER certificate. If Step 3 fails with `Abort!!! /var/lib/dkms/mok.pub is not
+a valid x509 certificate in DER format`, the key was generated as PEM. Keep the key pair and convert
+the certificate in place:
+
+```bash
+sudo openssl x509 -inform PEM -in /var/lib/dkms/mok.pub -outform DER -out /var/lib/dkms/mok.der
+sudo mv /var/lib/dkms/mok.der /var/lib/dkms/mok.pub
 ```
 
 **Step 3 — Enroll the key with Secure Boot:**

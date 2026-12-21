@@ -27,5 +27,14 @@ subdir-ccflags-y += $(if $(shell grep -qs NL80211_IFTYPE_NAN_DATA $(srctree)/inc
 subdir-ccflags-y += $(if $(shell grep -qs ieee80211_txq_aql_pending $(srctree)/include/net/mac80211.h && echo y),,-DMT76_NO_AQL_PENDING)
 subdir-ccflags-y += $(if $(shell grep -qs ieee80211_nan_cluster_joined $(srctree)/include/net/mac80211.h && echo y),,-DMT76_NO_NAN_CLUSTER_JOINED)
 
+# Linux 7.4 changed ieee80211_rx_list() to take a link station and dropped the
+# link fields from the rx status the 7.3 sources filled in. The probe matches the
+# old prototype, so a host that has the new one keeps the 7.4 code path.
+subdir-ccflags-y += $(if $(shell grep -qs 'void ieee80211_rx_list.struct ieee80211_hw .hw, struct ieee80211_sta' $(srctree)/include/net/mac80211.h && echo y),-DMT76_OLD_RX_API,)
+
+# The 7.4 sources allocate with devm_kmalloc_obj() and friends. Hosts whose
+# devres.h lacks them get the equivalent macros from the compat header.
+subdir-ccflags-y += $(if $(shell grep -qs devm_kzalloc_obj $(srctree)/include/linux/device/devres.h && echo y),,-include $(src)/compat/include/mt76-devm-obj.h)
+
 CFLAGS_trace.o := -I$(src)
 CFLAGS_mt792x_trace.o := -I$(src)

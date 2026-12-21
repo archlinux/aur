@@ -1,11 +1,11 @@
-wifi: mt76: compat: Linux 7.3 allocator and mac80211 helpers on older hosts
+wifi: mt76: compat: Linux 7.4 allocator and mac80211 helpers on older hosts
 
-Four constructs in the Linux 7.3 mt76 sources need helpers that older hosts do
+Four constructs in the Linux 7.4 mt76 sources need helpers that older hosts do
 not have:
 
   - kzalloc_flex() and kzalloc_obj(), which 6.17 hosts lack (6.18 and later
-    stable kernels have them) and which the new regd.c allocations and
-    mt7925_mac_sta_add() use. They
+    stable kernels have them) and which the new regd.c allocations,
+    mt7925_mac_sta_add() and cached_cal.c use. They
     expand to kzalloc(struct_size(...), GFP_KERNEL) and
     kzalloc(sizeof(*p), GFP_KERNEL), so those calls use the plain form, which
     is valid everywhere.
@@ -20,6 +20,81 @@ not have:
 Kbuild tests for the symbol in the host headers, not the kernel version, so a
 distro kernel that backported one keeps using it.
 
+--- a/mt7921/regd.c
++++ b/mt7921/regd.c
+@@ -309,7 +309,7 @@
+ 		goto err;
+ 	}
+ 
+-	regd = kzalloc_flex(*regd, reg_rules, num_of_rules);
++	regd = kzalloc(struct_size(regd, reg_rules, num_of_rules), GFP_KERNEL);
+ 	if (!regd) {
+ 		ret = -ENOMEM;
+ 		goto err;
+--- a/mt7925/cached_cal.c
++++ b/mt7925/cached_cal.c
+@@ -76,7 +76,7 @@
+ 	if (!dev->cached_cal.va)
+ 		return -EINVAL;
+ 
+-	req = kzalloc_obj(*req);
++	req = kzalloc(sizeof(*req), GFP_KERNEL);
+ 	if (!req)
+ 		return -ENOMEM;
+ 
+@@ -195,7 +195,7 @@
+ 	if (data_len > MT7925_FACT_CAL_DATA_BUF_LEN)
+ 		return -EINVAL;
+ 
+-	req = kzalloc_obj(*req);
++	req = kzalloc(sizeof(*req), GFP_KERNEL);
+ 	if (!req)
+ 		return -ENOMEM;
+ 
+@@ -225,7 +225,7 @@
+ 	if (!dev->cached_cal.va)
+ 		return -EINVAL;
+ 
+-	tbl = kzalloc_obj(*tbl);
++	tbl = kzalloc(sizeof(*tbl), GFP_KERNEL);
+ 	if (!tbl)
+ 		return -ENOMEM;
+ 
+--- a/mt7925/main.c
++++ b/mt7925/main.c
+@@ -1134,7 +1134,7 @@
+ 			mlink = &msta->deflink;
+ 			is_deflink = true;
+ 		} else {
+-			mlink = kzalloc_obj(*mlink);
++			mlink = kzalloc(sizeof(*mlink), GFP_KERNEL);
+ 			if (!mlink) {
+ 				err = -ENOMEM;
+ 				break;
+--- a/mt7925/nan.c
++++ b/mt7925/nan.c
+@@ -598,8 +598,10 @@
+ 	dev_dbg(dev->mt76.dev, "nan: own_nmi=%pM master_nmi=%pM\n",
+ 		de_evt->own_nmi, de_evt->master_nmi);
+ 
++#ifndef MT76_NO_NAN_CLUSTER_JOINED
+ 	/* joined an existing cluster, not a self-anchored new one */
+ 	ieee80211_nan_cluster_joined(dev->nan_vif, cluster_id, false, GFP_KERNEL);
++#endif
+ }
+ 
+ /* Runs the deferred NAN MCU events in process context; takes wiphy_lock
+@@ -628,8 +630,10 @@
+ 	if (!vif || !ieee80211_vif_nan_started(vif))
+ 		goto out;
+ 
++#ifndef MT76_NO_NAN_CLUSTER_JOINED
+ 	if (test_bit(MT7925_NAN_DEFERRED_STARTED_CLUSTER, &pending))
+ 		ieee80211_nan_cluster_joined(vif, cluster_id, true, GFP_KERNEL);
++#endif
+ 
+ 	if (test_bit(MT7925_NAN_DEFERRED_SCHED_UPDATE_DONE, &pending))
+ 		ieee80211_nan_sched_update_done(vif);
 --- a/mt7925/regd.c
 +++ b/mt7925/regd.c
 @@ -336,7 +336,7 @@
@@ -31,31 +106,9 @@ distro kernel that backported one keeps using it.
  	if (!regd) {
  		ret = -ENOMEM;
  		goto err;
---- a/mt7921/regd.c
-+++ b/mt7921/regd.c
-@@ -289,7 +289,7 @@
- 		goto err;
- 	}
- 
--	regd = kzalloc_flex(*regd, reg_rules, num_of_rules);
-+	regd = kzalloc(struct_size(regd, reg_rules, num_of_rules), GFP_KERNEL);
- 	if (!regd) {
- 		ret = -ENOMEM;
- 		goto err;
---- a/mt7925/main.c
-+++ b/mt7925/main.c
-@@ -1118,7 +1118,7 @@
- 			mlink = &msta->deflink;
- 			is_deflink = true;
- 		} else {
--			mlink = kzalloc_obj(*mlink);
-+			mlink = kzalloc(sizeof(*mlink), GFP_KERNEL);
- 			if (!mlink) {
- 				err = -ENOMEM;
- 				break;
 --- a/tx.c
 +++ b/tx.c
-@@ -505,8 +505,10 @@
+@@ -510,8 +510,10 @@
  	if (test_bit(MT_WCID_FLAG_PS, &wcid->flags)) {
  		if (!(dev->drv->drv_flags & MT_DRV_HW_PS_BUFFERING))
  			return 0;
@@ -66,15 +119,3 @@ distro kernel that backported one keeps using it.
  	}
  
  	if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) >=
---- a/mt7925/nan.c
-+++ b/mt7925/nan.c
-@@ -541,7 +541,9 @@
- 	dev_dbg(dev->mt76.dev, "nan: own_nmi=%pM master_nmi=%pM\n",
- 		de_evt->own_nmi, de_evt->master_nmi);
- 
-+#ifndef MT76_NO_NAN_CLUSTER_JOINED
- 	ieee80211_nan_cluster_joined(dev->nan_vif, cluster_id, true, GFP_KERNEL);
-+#endif
- }
- 
- void mt7925_nan_mcu_event(struct mt792x_dev *dev, struct sk_buff *skb)

@@ -1,0 +1,85 @@
+wifi: mt76: compat: build the Linux 7.4 sources on hosts older than 7.4
+
+Two things in the Linux 7.4 mt76 sources do not exist on older hosts, and both
+broke the build on a 7.3 or older kernel:
+
+  - mac80211 7.4 changed ieee80211_rx_list() to take a struct ieee80211_link_sta
+    and removed link_valid and link_id from struct ieee80211_rx_status
+    (commit a8188bb7644f "wifi: mac80211: change public RX API to use link
+    stations"). Older hosts want the station and read the link from the rx
+    status. Kbuild defines MT76_OLD_RX_API when the host's mac80211.h still has
+    the old ieee80211_rx_list() prototype. mt76_rx_convert() then fills the
+    status fields the way the 7.3 sources did and returns the deflink of the
+    station, and mt76_ieee80211_rx_list() passes link_sta->sta on, so the station
+    mac80211 receives is the one the 7.3 sources gave it. A host with the new
+    prototype takes the unmodified 7.4 path.
+
+  - The 7.4 sources allocate with devm_kmalloc_obj(), devm_kzalloc_obj() and the
+    _objs array forms, which 7.4 added to devres.h. Kbuild force-includes
+    compat/include/mt76-devm-obj.h only when the host's devres.h lacks them. It
+    maps each to devm_kmalloc(), devm_kzalloc(), devm_kmalloc_array() or
+    devm_kcalloc() with the same typed pointer, GFP_KERNEL default and
+    overflow-checked array size. This patch needs no source change for that, so
+    the header and the Kbuild probe carry it.
+
+Both probes test the host's headers, not the kernel version, so a distro kernel
+that backported the 7.4 interfaces keeps the 7.4 code.
+
+--- a/mac80211.c
++++ b/mac80211.c
+@@ -1314,12 +1314,23 @@
+ 	       sizeof(mstat.chain_signal));
+ 
+ 	sta = wcid_to_sta(mstat.wcid);
++#ifdef MT76_OLD_RX_API
++	/* Before Linux 7.4 mac80211 takes the station, and the link comes from
++	 * the rx status. The wrapper below passes only link_sta->sta on.
++	 */
++	if (mstat.wcid) {
++		status->link_valid = mstat.wcid->link_valid;
++		status->link_id = mstat.wcid->link_id;
++	}
++	*link_sta = sta ? &sta->deflink : NULL;
++#else
+ 	if (!sta)
+ 		*link_sta = NULL;
+ 	else if (mstat.wcid->link_valid)
+ 		*link_sta = rcu_dereference(sta->link[mstat.wcid->link_id]);
+ 	else
+ 		*link_sta = &sta->deflink;
++#endif
+ 
+ 	*hw = mt76_phy_hw(dev, mstat.phy_idx);
+ }
+@@ -1543,6 +1554,13 @@
+ 	ieee80211_sta_ps_transition(sta, ps);
+ }
+ 
++#ifdef MT76_OLD_RX_API
++#define mt76_ieee80211_rx_list(hw, link_sta, skb, list)			\
++	ieee80211_rx_list(hw, (link_sta) ? (link_sta)->sta : NULL, skb, list)
++#else
++#define mt76_ieee80211_rx_list ieee80211_rx_list
++#endif
++
+ void mt76_rx_complete(struct mt76_dev *dev, struct sk_buff_head *frames,
+ 		      struct napi_struct *napi)
+ {
+@@ -1558,7 +1576,7 @@
+ 		mt76_check_ccmp_pn(skb);
+ 		skb_shinfo(skb)->frag_list = NULL;
+ 		mt76_rx_convert(dev, skb, &hw, &link_sta);
+-		ieee80211_rx_list(hw, link_sta, skb, &list);
++		mt76_ieee80211_rx_list(hw, link_sta, skb, &list);
+ 
+ 		/* subsequent amsdu frames */
+ 		while (nskb) {
+@@ -1567,7 +1585,7 @@
+ 			skb->next = NULL;
+ 
+ 			mt76_rx_convert(dev, skb, &hw, &link_sta);
+-			ieee80211_rx_list(hw, link_sta, skb, &list);
++			mt76_ieee80211_rx_list(hw, link_sta, skb, &list);
+ 		}
+ 	}
+ 	spin_unlock(&dev->rx_lock);

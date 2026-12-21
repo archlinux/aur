@@ -8,8 +8,8 @@ This identifies the package; it does not claim support for another ABI.
 Source: Linux 7.2 drivers/bluetooth/{btusb,btmtk}.c
 SPDX-License-Identifier: GPL-2.0-or-later
 
---- a/btusb.c
-+++ b/btusb.c
+--- a/btusb_main.c
++++ b/btusb_main.c
 @@ -4755,1 +4755,5 @@
 +#ifdef BT_BACKPORT_VERSION
 +MODULE_VERSION(BT_BACKPORT_VERSION);
