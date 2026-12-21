@@ -1,7 +1,7 @@
 # Maintainer: Luke Taylor <luket@pm.me>
 
 pkgname=fooyin-git
-pkgver=0.13.1.r176.g0e14101
+pkgver=0.16.2.r47.g8780b23
 pkgrel=1
 pkgdesc="A customisable music player"
 url="https://github.com/fooyin/fooyin"
@@ -21,6 +21,7 @@ depends=(
     hicolor-icon-theme
     zlib
     libarchive
+    qtkeychain-qt6
 )
 makedepends=(
     git

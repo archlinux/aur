@@ -1,6 +1,6 @@
 pkgbase = fooyin-git
 	pkgdesc = A customisable music player
-	pkgver = 0.13.1.r176.g0e14101
+	pkgver = 0.16.2.r47.g8780b23
 	pkgrel = 1
 	url = https://github.com/fooyin/fooyin
 	arch = x86_64
@@ -40,6 +40,7 @@ pkgbase = fooyin-git
 	depends = hicolor-icon-theme
 	depends = zlib
 	depends = libarchive
+	depends = qtkeychain-qt6
 	optdepends = sdl2-compat: For the SDL2 audio output plugin
 	optdepends = libpipewire: For the PipeWire audio output plugin
 	optdepends = libpulse: For the PulseAudio audio output plugin
