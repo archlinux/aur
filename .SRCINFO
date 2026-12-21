@@ -1,0 +1,20 @@
+pkgbase = python-dataclass-click
+	pkgdesc = Use PEP 593 annotations to define click options and arguments
+	pkgver = 1.0.4
+	pkgrel = 1
+	url = https://github.com/couling/dataclass-click
+	arch = any
+	license = BSD-3-Clause
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	makedepends = python-wheel
+	depends = python
+	depends = python-click
+	source = dataclass-click-1.0.4.tar.gz::https://files.pythonhosted.org/packages/source/d/dataclass_click/dataclass_click-1.0.4.tar.gz
+	source = dataclass-click-1.0.4-tests.tar.gz::https://github.com/couling/dataclass-click/archive/refs/tags/1.0.4.tar.gz
+	sha256sums = 10e7de638dd9e68ae9abd5086f61d8ddee42b1873a70f5fd9fd2167856afac11
+	sha256sums = b07bc2349e75d93fc5699ebf80f6d910e93e9920328d52f767dc257602041269
+
+pkgname = python-dataclass-click
