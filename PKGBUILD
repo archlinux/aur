@@ -1,6 +1,7 @@
+# Maintainer: Martin Fritz <Fritz.Martin99@web.de> 
 pkgname=klassik
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A modern recreation of the classic KDE 3 desktop experience for KDE Plasma 6."
 arch=('x86_64')
 url="https://github.com/neeeeow/Klassik"
