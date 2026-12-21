@@ -4,7 +4,7 @@
 _pkgauthor=gabrie30
 _pkgname=ghorg
 pkgname=${_pkgname}-bin
-pkgver=1.11.18
+pkgver=1.11.19
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="Quickly clone or backup an entire org/users repositories into one directory"
@@ -20,9 +20,9 @@ conflicts=("${_pkgname}")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[0]}.tar.gz")
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[1]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('1fd5ff435f551485b1cf2ab8776d0468e5ef90170e1b56a287e12e28b2a23405')
-sha256sums_i686=('a119b5d53ce2310e733ced7854c354989312aca505ab90c9c5d270b1efb5d059')
-sha256sums_aarch64=('0b4172863153be0377a4ca75b7839a2cb62f52f499e123e6a9d829145815c27d')
+sha256sums_x86_64=('249c453b36744f8d2f781bab353156e3a19d4cc658da728b0a3acaf61e0fe974')
+sha256sums_i686=('28bdc7814cb2993f0b3ee94cac978b7ab34e706a72fe271b6eb25e57fa722241')
+sha256sums_aarch64=('43acabb62e98d77864d0d56f2759d111625f6c886960b183c1d7464371e7fa04')
 
 
 package() {
