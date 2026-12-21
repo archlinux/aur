@@ -1,4 +1,4 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=label-studio
 pkgver=1.23.2
 pkgrel=2
