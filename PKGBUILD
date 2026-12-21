@@ -2,7 +2,7 @@
 
 _pkgname=dwproton
 pkgname=${_pkgname}-bin
-_srcver=11.0-19
+_srcver=11.0-20
 pkgver=${_srcver//-/_}
 pkgrel=1
 epoch=1
@@ -14,7 +14,7 @@ options=(!strip emptydirs)
 provides=('proton' 'dwproton')
 _srcdir="${_pkgname}-${_srcver}-${CARCH}"
 source=("${url}/releases/download/${_pkgname}-${_srcver}/${_srcdir}.tar.xz")
-sha512sums=('cb64c3e89805782df920bad86d56ed84589da22694c886c6f74276f8a2647e4a4392f1e28514ba5297ec9a752a6c505585027957ce28ad042d7cd17cedca2fba')
+sha512sums=('91bfd795d8e79018f0690c9944d7f35196c37a4665610fcc9bd10f47d3ab829d58c50355aee670bfa7765710c21cb501987d64364056f3679f6223ba4e5e3908')
 depends=(
   bash
   coreutils
