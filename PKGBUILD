@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gremlins-bin
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Mutation testing for Go"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gremlins_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gremlins_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('51a3e4e62d8b4ab62026464202a96a9c2e1ccc08737b3e79e2e9c78313e09686')
-sha256sums_aarch64=('766317ba80ec094db7f1a2d0ea2ff6a5b7f9587012b9cc10017f8d2b0f1443d9')
+sha256sums_x86_64=('9bdf6dc19f5686499ff3a7345f0e06694674bd9ac7c892ddfecc9209cb465f33')
+sha256sums_aarch64=('ae38f4a744b60602f19bf6ad2ec812c405ec8133b1e10cd24f05022b6f28fcc8')
 
 package() {
   install -Dm755 "gremlins" "${pkgdir}/usr/bin/gremlins"
