@@ -1,7 +1,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-app-git-bin
-pkgver=0.7.0.dev.08fa47a
+pkgver=0.7.0.dev.9ca56de
 pkgrel=1
 pkgdesc="Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt development build)"
 arch=('x86_64' 'aarch64')
@@ -12,16 +12,15 @@ optdepends=(
   'libfido2: WebAuthn / Passkey / FIDO2 security key support'
   'polkit: Quick Unlock with system authentication'
 )
-# The package was called omawarden-app-dev-bin before the rename. Naming the
-# old package in conflicts makes pacman replace it on upgrade instead of
-# failing with "exists in filesystem".
+# Naming sibling packages in conflicts lets pacman replace them cleanly on
+# channel switches instead of failing with "exists in filesystem".
 provides=('omawarden-app' 'omawarden-app-dev-bin')
 conflicts=('omawarden-app' 'omawarden-app-dev-bin')
 install='omawarden-policy.install'
 source_x86_64=("omawarden-app-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('66e381a18bf6d8506c2a0c32d994b1c05cd1a2d752c6edb26689fab927682028')
+sha256sums_x86_64=('0f86345674260bf1f072ab051c7ea2106f651f39cb33bbfe2209ba841e1f8009')
 source_aarch64=("omawarden-app-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('47634aee185ef6976f97e5d6189c1f415c60ddac52dbd4a6f8381aadae7caef2')
+sha256sums_aarch64=('128f130f65c789c54abe678c9a1b379ca57c26700505ea5a742c2e245214c998')
 
 package() {
   local appdir
