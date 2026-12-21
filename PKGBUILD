@@ -1,7 +1,7 @@
 # Maintainer: Tércio Martins <echo dGVyY2lvd2VuZGVsQGdtYWlsLmNvbQo= | base64 -d>
 
 pkgname=sdltrs
-pkgver=1.2.35
+pkgver=1.2.36
 pkgrel=1
 arch=('x86_64')
 pkgdesc="TRS-80 Model I/III/4/4P emulator"
@@ -10,7 +10,7 @@ license=('BSD-2-Clause')
 depends=('hicolor-icon-theme' 'sdl2')
 makedepends=('cmake')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-b2sums=('6d63c8c31d20800a0c5cf8a38579697312985375535196e69fa360cac450e8e621a93278d5ab12ea751b15c9302861d2fffed66652b32466635ea89701274422')
+b2sums=('e7e339ac3bc04daeccae9892765d81566d61a858770b513c0cc9eb69ce24dc92b07040339202c17b5c282fefdeabb273aee1406040dfc365c04d7a4eb287162a')
 
 build() {
   cmake $pkgname-$pkgver \
