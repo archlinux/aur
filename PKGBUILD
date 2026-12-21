@@ -2,7 +2,7 @@
 # Contributor and Ahthor: qier22 <qier222@outlook.com>
 pkgname=yesplaymusic-git
 _pkgname=YesPlayMusic
-pkgver=3.0.0.r0.gbb8912f
+pkgver=3.2.0.r2.g2fcde2f
 pkgrel=1
 pkgdesc="A better-looking desktop music player for local files, media servers, and plugins.高颜值的桌面音乐播放器，音乐源由插件提供"
 arch=(
@@ -23,72 +23,69 @@ conflicts=(
     "r3playx"
 )
 depends=(
-    'gtk3'
+    'glibc'
+    'hicolor-icon-theme'
     'mpv'
 )
+optdepends=(
+    'webkitgtk-6.0: 网页登录（插件的 host.webSignIn）需要 WebKitGTK 6.0'
+)
 makedepends=(
-    'flutter-bin'
+    'go>=1.27.3'
     'git'
-    'pkgconf'
 )
-source=(
-    "${pkgname//-/.}::git+${_ghurl}.git#branch=main"
-    "${pkgname%-git}.sh"
-)
-sha256sums=('SKIP'
-            'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
+source=("${pkgname%-git}.git::git+${_ghurl}.git#branch=main")
+sha256sums=('SKIP')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "pubspec.yaml" -not -path "*/.git/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	local _t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$' || :)
-	local _n=$(git rev-list --count "${_t:+$_t..}HEAD") _s=$(git rev-parse --short=7 HEAD) _v=${_t#v}; _v=${_v//-/_}
-	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "$_v" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
+	set -o pipefail
+	git describe --long --tags --abbrev=7 2>/dev/null |
+		sed 's/^[vV]\([0-9]\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+		printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
-_get_bundle_dir() {
-	local _archdir=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || echo x64)
-	echo "$(_get_project_dir)/build/linux/${_archdir}/release/bundle"
+_set_build_cache() {
+	export HOME="${srcdir}/.home"
+	export XDG_CACHE_HOME="${HOME}/.cache"
+	export XDG_CONFIG_HOME="${HOME}/.config"
+	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
 }
-_set_flutter_build_env() {
-    export HOME="${srcdir}/.home"
-    export XDG_CACHE_HOME="${HOME}/.cache"
-    export XDG_CONFIG_HOME="${HOME}/.config"
-    export XDG_DATA_HOME="${HOME}/.local/share"
-    export XDG_STATE_HOME="${HOME}/.local/state"
-    export PUB_CACHE="${HOME}/.pub-cache"
-    export FLUTTER_SUPPRESS_ANALYTICS=1
-    export DO_NOT_TRACK=1
-    export PUB_HOSTED_URL="${PUB_HOSTED_URL:-https://pub.dev}"
-    mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}" "${PUB_CACHE}"
+_set_go_build_env() {
+	_set_build_cache
+	export GOPATH="${HOME}/go" GOCACHE="${HOME}/go-build" GOENV="${HOME}/go/env"
+	export CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off
+	export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+	mkdir -p "${GOCACHE}" "$(dirname "${GOENV}")" && : > "${GOENV}"
+	export PATH="${GOPATH}/bin:${PATH}"
 }
-prepare() {
-    cd "$(_get_project_dir)"
-    _set_flutter_build_env
-    sed -i -e "
-        s/@appname@/${pkgname%-git}/g
-        s/@runname@/${pkgname%-git}/g
-    " "${srcdir}/${pkgname%-git}.sh"
+makedepends+=('imagemagick')
+_generate_icons() {
+	_src="${_app_dir}/packaging/linux/${pkgname%-git}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
+	done
 }
 build() {
-    cd "$(_get_project_dir)"
-    _set_flutter_build_env
-    local _ver _major _minor _patch _build
-    _ver="$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' pubspec.yaml)"
-    IFS=. read -r _major _minor _patch <<< "${_ver}"
-    _build=$((_major * 10000 + _minor * 100 + _patch))
-    flutter build linux --release \
-        --build-name "${_ver}" \
-        --build-number "${_build}"
+	_app_dir="$(_get_project_dir)/mygo"
+	cd "${_app_dir}" || return 1
+	_set_go_build_env
+	go build -ldflags "-s -w -X main.release=1" -o "${pkgname%-git}" .
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
-    install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-git}"
-    cp -a "$(_get_bundle_dir)/." "${pkgdir}/usr/lib/${pkgname%-git}/"
-    install -Dm644 "$(_get_project_dir)/linux/packaging/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
-    install -Dm644 "$(_get_project_dir)/linux/packaging/${pkgname%-git}.png" -t "${pkgdir}/usr/share/icons/hicolor/512x512/apps"
-    install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	_app_dir="$(_get_project_dir)/mygo"
+	install -Dm755 "${_app_dir}/${pkgname%-git}" -t "${pkgdir}/usr/bin"
+	install -Dm644 "${_app_dir}/packaging/linux/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
