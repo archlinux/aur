@@ -3,11 +3,11 @@
 pkgname=vinylfox-bin
 _pkgname="${pkgname%-bin}"
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 _tag="v${pkgver}"
 _srcdir="${_pkgname}-${pkgver}"
 _arcdir="${_pkgname}-${_tag}-${CARCH}-unknown-linux-gnu"
-pkgdesc="现代化的 TUI 本地曲库和第三方流媒体播放器"
+pkgdesc="现代化的 TUI 本地曲库和第三方流媒体播放器, 支持网易云音乐"
 arch=("x86_64")
 url="https://github.com/Uyanide/vinylfox"
 license=("Apache-2.0")
