@@ -1,6 +1,6 @@
 pkgbase = crowdsec-firewall-bouncer
 	pkgdesc = Crowdsec bouncer written in golang for firewalls
-	pkgver = 0.0.36
+	pkgver = 0.0.38
 	pkgrel = 3
 	url = https://doc.crowdsec.net/docs/bouncers/firewall/
 	install = cs-firewall-bouncer.install
@@ -13,10 +13,10 @@ pkgbase = crowdsec-firewall-bouncer
 	provides = cs-firewall-bouncer
 	conflicts = cs-firewall-bouncer
 	backup = etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
-	source_x86_64 = crowdsec-firewall-bouncer-0.0.36.tar.gz::https://github.com/crowdsecurity/cs-firewall-bouncer/releases/download/v0.0.36/crowdsec-firewall-bouncer-linux-amd64.tgz
-	sha256sums_x86_64 = f86e4b72693549d99f40a9402abefb894108f047a3fbe6e72fada25ee17ce88b
-	source_aarch64 = crowdsec-firewall-bouncer-0.0.36.tar.gz::https://github.com/crowdsecurity/cs-firewall-bouncer/releases/download/v0.0.36/crowdsec-firewall-bouncer-linux-arm64.tgz
-	sha256sums_aarch64 = ce184d3b1ae5888189d237bb0ff1d2414be2ef12729750a7321a4abd2d253de6
+	source_x86_64 = crowdsec-firewall-bouncer-0.0.38.tar.gz::https://github.com/crowdsecurity/cs-firewall-bouncer/releases/download/v0.0.38/crowdsec-firewall-bouncer-linux-amd64.tgz
+	sha256sums_x86_64 = 3cb7ca302438ede690849218d585dee6cbba7915982f79f3dd45024a9eced31e
+	source_aarch64 = crowdsec-firewall-bouncer-0.0.38.tar.gz::https://github.com/crowdsecurity/cs-firewall-bouncer/releases/download/v0.0.38/crowdsec-firewall-bouncer-linux-arm64.tgz
+	sha256sums_aarch64 = 5da2f17c05d042748fbc8eed9b8c3dfaeeac571c81b087a600fa2ba226c2116c
 
 pkgname = crowdsec-firewall-bouncer-iptables
 	pkgdesc = Crowdsec bouncer written in golang for firewalls (iptables)
