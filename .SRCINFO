@@ -1,6 +1,6 @@
 pkgbase = chatpane
 	pkgdesc = Unofficial desktop app for Facebook Messenger
-	pkgver = 3.4.1
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://chatpane.app/
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = chatpane
 	replaces = carrier
 	options = !strip
 	options = !debug
-	source = LICENSE-3.4.1::https://raw.githubusercontent.com/kristofferR/Chatpane/v3.4.1/LICENSE
+	source = LICENSE-3.5.0::https://raw.githubusercontent.com/kristofferR/Chatpane/v3.5.0/LICENSE
 	sha256sums = 957e3579dea42e66b0d3cdea831c3b93edaaa8a3566e4115efd11959f60c0d9d
-	source_x86_64 = chatpane-3.4.1-x86_64.deb::https://github.com/kristofferR/Chatpane/releases/download/v3.4.1/Chatpane_3.4.1_lin_x64.deb
-	sha256sums_x86_64 = 8d4117649b0bc635cc1914d750af84c172476a1b5d38c191cd8bd4c3c409eabf
-	source_aarch64 = chatpane-3.4.1-aarch64.deb::https://github.com/kristofferR/Chatpane/releases/download/v3.4.1/Chatpane_3.4.1_lin_arm.deb
-	sha256sums_aarch64 = 876b0cb463cc7c5b569b8c9b3c79697e2a4d186e44ab1bb58fb8b970ae3ab0c3
+	source_x86_64 = chatpane-3.5.0-x86_64.deb::https://github.com/kristofferR/Chatpane/releases/download/v3.5.0/Chatpane_3.5.0_lin_x64.deb
+	sha256sums_x86_64 = 39ae2e231867050747d7e90a3b900b980d7f83505645e4c307b8a05b6178fac5
+	source_aarch64 = chatpane-3.5.0-aarch64.deb::https://github.com/kristofferR/Chatpane/releases/download/v3.5.0/Chatpane_3.5.0_lin_arm.deb
+	sha256sums_aarch64 = 5880557efe975acabc8dd72098032c349229427cf9ddf7a407d524092cbc272a
 
 pkgname = chatpane
