@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zch
-pkgver=3.1.0
+pkgver=3.2.0
 pkgrel=1
 _srcdir="zch-${pkgver}"
 pkgdesc="A competitive programming dashboard that runs Codeforces samples"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('aec7b848e9c3f1b627e942d64883ff41d642e13084b21ea32f8b6e9924513776')
+sha256sums=('6aea4449cafcaac82c771d66f61ee7cb70ceb71f416413fec0c01c2b4d623826')
 
 prepare() {
   cd "${_srcdir}"
