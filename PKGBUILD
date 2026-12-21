@@ -1,32 +1,33 @@
 # Contributor: Mantas Mikulėnas <grawity@gmail.com>
 # Contributor: Christian Neukirchen <chneukirchen@gmail.com>
 pkgname=knc
-pkgver=1.12.r263.gc498ccf
+pkgver=1.13
 pkgrel=1
 pkgdesc="kerberised netcat, provides mutually authenticated tunnel"
 arch=('i686' 'x86_64')
 url="http://oskt.secure-endpoints.com/knc.html"
 license=('MIT')
 depends=('krb5')
-_commit=c498ccf95b96a63e495b13434c876481cb824e41 # 1.12
+_commit=d6e43356f123faa0ba7261f410c315dea7f8b382 # 1.13
 source=("git+https://github.com/elric1/knc.git#commit=$_commit")
 sha256sums=('SKIP')
 
-pkgver() {
-  cd "$srcdir/knc"
-
-  #git tag -f 1.12 c498ccf95b96a63e495b13434c876481cb824e41
-  #git tag -f 1.10 effa13c08b9aa6e4c10336a3cf118eea289ca14d
-  #git tag -f 1.8 712fc0fb1fc3b9de0200dee9bcdd7f8a1fc1aa78
-  #git describe --tags | sed "s/-/.r/; s/-/./"
-
-  local ver=$({ echo 'changequote([,])dnl'
-                echo 'define(AC_INIT,$2)dnl'
-                grep '^AC_INIT(.*)' configure.ac; } | m4)
-  local rev=$(git rev-list --count HEAD)
-  local git=$(git rev-parse --short HEAD)
-  echo "$ver.r$rev.g$git"
-}
+#pkgver() {
+#  cd "$srcdir/knc"
+#
+#  #git tag -f 1.13 d6e43356f123faa0ba7261f410c315dea7f8b382
+#  #git tag -f 1.12 c498ccf95b96a63e495b13434c876481cb824e41
+#  #git tag -f 1.10 effa13c08b9aa6e4c10336a3cf118eea289ca14d
+#  #git tag -f 1.8 712fc0fb1fc3b9de0200dee9bcdd7f8a1fc1aa78
+#  #git describe --tags | sed "s/-/.r/; s/-/./"
+#
+#  local ver=$({ echo 'changequote([,])dnl'
+#                echo 'define(AC_INIT,$2)dnl'
+#                grep '^AC_INIT(.*)' configure.ac; } | m4)
+#  local rev=$(git rev-list --count HEAD)
+#  local git=$(git rev-parse --short HEAD)
+#  echo "$ver.r$rev.g$git"
+#}
 
 build() {
   cd "$srcdir/knc"
