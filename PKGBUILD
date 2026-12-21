@@ -1,7 +1,7 @@
 # Maintainer: dhruvasambrani <dhruvasambrani19 at gmail>
 
 pkgname=quarto-cli-bin-pre-release
-pkgver="1.12.3"
+pkgver="1.12.4"
 pkgrel=1
 pkgdesc="An open-source scientific and technical publishing system built on Pandoc  (pre-release binary from official repo)"
 arch=('x86_64' 'aarch64')
@@ -25,6 +25,6 @@ package() {
     ln -s "/opt/quarto/bin/tools/${CARCH}/pandoc" "${pkgdir}/opt/quarto/bin/tools/pandoc" 
 }
 
-sha256sums_x86_64=('0a8f63916880fbb7e4ff2f622320a95800acafe9e3a878a69ef477f4305529e3')
-sha256sums_aarch64=('c543096a6678c54bc7eeb76b3b5b8db2daa20644536792137dc8740f79072717')
+sha256sums_x86_64=('23db922b41c14dfcff9e11fa1ffd78b1d3d3231659956f5b36e09feee8dbfc67')
+sha256sums_aarch64=('f995b92e9614beff1e02b73ba8f1e86390760534a71a659a5b3861a4abed6d88')
 
