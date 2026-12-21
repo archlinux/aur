@@ -1,17 +1,17 @@
 pkgbase = dotnet-yamldotnet
 	pkgdesc = YAML library for .NET (NuGet packages)
-	pkgver = 18.1.1
+	pkgver = 18.1.2
 	pkgrel = 1
 	url = https://github.com/aaubry/YamlDotNet
 	arch = any
 	license = MIT
 	makedepends = dotnet-build-deps-10.0
 	makedepends = git
-	source = git+https://github.com/aaubry/YamlDotNet.git#tag=v18.1.1
+	source = git+https://github.com/aaubry/YamlDotNet.git#tag=v18.1.2
 	source = git+https://github.com/yaml/yaml-test-suite.git#commit=6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f
-	sha512sums = c55e35b1c5adae59d68e4667b3ada59361993fff16d6d83b7c8b76809d6324a42682b59a051ecbef1de58a51cd744235275b20fb15f28944a4d346abb4dabaae
+	sha512sums = 082c8cbf8e2e52eb9715c309684ab1285abaa0f9496861f2d9150102177c9eb30e38933c8b8689fd03d827d3733fe873a08e7c3a7a287d58b4e5207d6e6d3255
 	sha512sums = 98910241a52f9a5700a6c3b4e000bfb7d3096aad7e668b98a6f0407899f633cbbea4853680e55e1249489d833b32bd671dc7ec6dd5796e11514be99f07777c5a
-	b2sums = 7bd3ba6f9b3b02585207f0eaf0936469581dd7cd8126a7c19490568bec214ce1bc780db77689081bde7b1d9869902c5fc27116823fc82b3a6cd689f2b7087803
+	b2sums = 923b6ce49134332e23d2fa44ae6400bfa5a46f70a0e46d766156c7b455a10e98dc735fe660e43e25c68087b3e755aa2b9711b8a9acf6f11121809098ad805467
 	b2sums = 63d603bb657770e91f236c4891d12f297360a1f374eae97f0cd2d6a870cdedaa84200efafd36951f69e073c6eba6d58c7bcfab89584c7e50644d6b352594a368
 
 pkgname = dotnet-yamldotnet
