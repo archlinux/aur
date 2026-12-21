@@ -1,6 +1,6 @@
 pkgbase = zcalld-compat
 	pkgdesc = Optional privacy worker and community plugin compatibility for zcalld
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/zcalld-compat
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = zcalld-compat
 	optdepends = bun: JavaScript community plugin runtime
 	optdepends = git: install pinned Git community sources
 	options = !lto
-	source = zcalld-compat-0.3.2-source.tar.gz::https://github.com/LIghtJUNction/zcalld-compat/releases/download/v0.3.2/zcalld-compat-0.3.2-source.tar.gz
-	sha256sums = febac6ab3a304f7d5bf6fbd5900a143689e76369aa71e1fb4655a7d44703b4ef
+	source = zcalld-compat-0.3.3-source.tar.gz::https://github.com/LIghtJUNction/zcalld-compat/releases/download/v0.3.3/zcalld-compat-0.3.3-source.tar.gz
+	sha256sums = 9509d9f345fbc35dd486fa22e80ca3530b832df21b4b04f88746b0502b8f100f
 
 pkgname = zcalld-compat

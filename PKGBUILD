@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction <lightjunction@users.noreply.github.com>
 pkgname=zcalld-compat
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Optional privacy worker and community plugin compatibility for zcalld'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ checkdepends=('python')
 optdepends=('bun: JavaScript community plugin runtime' 'git: install pinned Git community sources')
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('febac6ab3a304f7d5bf6fbd5900a143689e76369aa71e1fb4655a7d44703b4ef')
+sha256sums=('9509d9f345fbc35dd486fa22e80ca3530b832df21b4b04f88746b0502b8f100f')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
