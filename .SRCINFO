@@ -1,6 +1,6 @@
 pkgbase = nettray
 	pkgdesc = Network status system tray (Wi-Fi, wired, VPN, airplane mode) with daemon, tray and CLI
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/dodys/nettray
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = nettray
 	optdepends = kdialog: fallback passphrase dialog for the tray
 	options = !lto
 	backup = etc/nettray/config.toml
-	source = nettray-0.2.0.tar.gz::https://github.com/dodys/nettray/archive/v0.2.0.tar.gz
-	sha256sums = 1a6731cd61af3ec701f23c978f8343a77985f33c3acd461986994f8a91a2d475
+	source = nettray-0.3.0.tar.gz::https://github.com/dodys/nettray/archive/v0.3.0.tar.gz
+	sha256sums = f53a9f36f3c715c7ad2de9a49fac4e7a6b8c1868e2e22fba62dfa31d76064463
 
 pkgname = nettray
