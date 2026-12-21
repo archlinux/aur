@@ -63,6 +63,11 @@ build() {
 	rm --recursive --force \
 		"Omnissa-Horizon-serialportClient-${_long_ver}.x64/usr/lib/omnissa/"{'horizon/scannerSerialPortCommon/','rdpvcbridge'}
 
+	# force X11 for all components
+	sed -i \
+		-e '/^export GDK_BACKEND=x11$/a export EGL_PLATFORM=x11' \
+		"Omnissa-Horizon-Client-${_long_ver}.x64/usr/bin/horizon-client"{,-next}
+
 	# add a Comment and StartupWMClass to desktop file, use proper icon
 	sed -i \
 		-e '/Name=Omnissa/a Comment=Connect to Omnissa Horizon View virtual machines' \
