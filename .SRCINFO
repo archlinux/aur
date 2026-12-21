@@ -1,0 +1,18 @@
+pkgbase = workdirs
+	pkgdesc = Jump to the working directory of another interactive shell on Linux
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://codeberg.org/metamacro/workdirs
+	install = workdirs.install
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = cargo
+	optdepends = bash: ws command with TAB completion
+	optdepends = zsh: ws command with TAB completion
+	optdepends = fish: ws command with TAB completion
+	optdepends = nushell: ws command with TAB completion
+	optdepends = fzf: fuzzy picker over the same list (FZF_ALT_C_COMMAND=workdirs)
+	source = workdirs-0.1.0.tar.gz::https://codeberg.org/metamacro/workdirs/archive/v0.1.0.tar.gz
+	b2sums = 9c81b701a15cabb843bbd9e0e21aa6939aaaaba85d24f508d88c81bed51f1eb7b693e5ae15d9902c43351fa2c8187ed9fce668b54f0aa8fbb9076ee11fe820ec
+
+pkgname = workdirs

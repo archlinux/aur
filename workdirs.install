@@ -1,0 +1,3 @@
+post_install() {
+	echo "workdirs: to enable the ws command, follow the 'Shell setup' section of 'workdirs --help'"
+}
