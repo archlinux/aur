@@ -1,7 +1,7 @@
 # Maintainer: edombek <edombek@yandex.ru>
 
 pkgname=shellrs
-pkgver=0.1.23
+pkgver=0.1.25
 pkgrel=1
 pkgdesc="High-performance native SSH client in Rust, GPU-rendered with GPUI"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('base-devel' 'rust' 'cmake' 'clang' 'pkgconf' 'vulkan-headers'
 optdepends=('gnome-keyring: store passwords in the system keyring (Secret Service)'
             'keepassxc: alternative Secret Service provider for the keyring')
 source=("shell-rs-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2e3f2b3c49667e25119f0649b1c9076577b0cd7df68c48a5d165a0d0aa12653f')
+sha256sums=('bb4a9148665609c483b55d74b0cab461e71db972fd8865741f810885392e8da4')
 
 build() {
   cd "$srcdir/shell-rs-$pkgver"
@@ -36,7 +36,7 @@ build() {
   # SHELLRS_UPDATE_CHANNEL is intentionally unset: the built-in updater
   # stays off and pacman manages updates. The commit is stamped so bug
   # reports can say exactly what was built.
-  export SHELLRS_COMMIT=30311dab68ca6ecd8212fc6d6784a2f80157a0fa
+  export SHELLRS_COMMIT=2295df5896e9545b69bb9e176400d4410d66bf5b
   cargo build --release --locked --bin shellrs
 }
 
