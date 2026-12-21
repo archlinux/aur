@@ -6,7 +6,7 @@ _appname=Prism
 pkgname=${_gitname}-bin
 pkgdesc="The fast, beautiful, open-source download manager for Windows, macOS and Linux — Up to 32 connections, browser integration, video & MP3 downloads, crash-safe resume"
 
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,7 +32,7 @@ source_x86_64=("${_appname,,}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/downl
 sha256sums=('6ea0b55c136fc5dc4e2b2825cdde9f2995bf5bc3df55ae45cee9fdc97fa3a672'
             'fac4b9b64b882d101f9484f7629bba10cd8b3fc528e261e783564a5c29cde2c7'
             '25a36f52335b77308ed7ed587d1b70e074e1757d997686ef6eb936952c5da956')
-sha256sums_x86_64=('34ea4532d103472a18d8e2b356807a42fb06f9b8851936923df2bce5a1664cd0')
+sha256sums_x86_64=('ff680f562a75ec375b9365937344f966973e7b9c872e75bdb880e799f9234066')
 
 
 package() {
