@@ -1,7 +1,7 @@
 # Maintainer: fnrir <fnr1r0@protonmail.com>
 pkgname=g3mtool
-pkgver=1.3.9
-_tag=2026.12.04
+pkgver=1.3.10
+_tag=2026.12.11
 pkgrel=1
 epoch=
 pkgdesc="Command-line tool for modding GameMaker games"
@@ -12,9 +12,9 @@ groups=()
 depends=(
     glibc libgcc
     libstdc++
-    dotnet-runtime
+    dotnet-runtime-10.0
 )
-makedepends=(dotnet-sdk)
+makedepends=(dotnet-sdk-10.0)
 checkdepends=()
 optdepends=()
 provides=()
@@ -26,7 +26,7 @@ install=
 changelog=
 source=("G3MTool-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
 noextract=()
-sha256sums=('114ac30b747e3ccaee7000ce39847f19e6929e99796cc0b7286c52ca77f3cf3d')
+sha256sums=('bd004749aee48d0dc7a71beed5f072024745d1f900b2ace63aad5453933be5dd')
 validpgpkeys=()
 
 _dotnet_arch=x64
