@@ -1,18 +1,18 @@
 pkgbase = garamontio-font
 	pkgdesc = a fork of EB Garamond
-	pkgver = 1.337
+	pkgver = 1.339
 	pkgrel = 1
 	url = https://m-casanova.codeberg.page/Garamontio/
 	arch = any
 	license = OFL
-	source = Garamontio-1.337-otf.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.337/garamontio_otf.zip
-	source = Garamontio-1.337-ttf.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.337/garamontio_ttf.zip
-	source = Garamontio-1.337-var.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.337/garamontio_var.zip
-	source = Garamontio-1.337.tar.gz::https://codeberg.org/m-casanova/Garamontio/archive/v1.337.tar.gz
-	sha256sums = 2f573cf5003f4f3535c27e2b9b9a03d6ef523cfa1ba7810f60b359a5a5bb888a
-	sha256sums = 36091fad3e19caa3f1f3641f465cddbf4ec509e5e882aed00db2c86c8f75c583
-	sha256sums = 41721d35d51e35042b039f425b285ecc2cbe5389ffb26f370be6a3e190228bcd
-	sha256sums = 16d36ab957e948ead6011916fe8775c1bc9f04f8405b6acc00ba9ff852b59b7c
+	source = Garamontio-1.339-otf.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.339/garamontio_otf.zip
+	source = Garamontio-1.339-ttf.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.339/garamontio_ttf.zip
+	source = Garamontio-1.339-var.zip::https://codeberg.org/m-casanova/Garamontio/releases/download/v1.339/garamontio_var.zip
+	source = Garamontio-1.339.tar.gz::https://codeberg.org/m-casanova/Garamontio/archive/v1.339.tar.gz
+	sha256sums = cb7b891326723c82b7e7f202ebbcdda5e5f2fa45c723b33dbd5f5cfc95880133
+	sha256sums = 35d0a19827a2ecca3615b61da62371d4c6d510ee8573c6dce7472ee644c4e249
+	sha256sums = 01f533769ef0ad8fc4361030340b8401ac8d245b793ab6141338dc0645b9d3ba
+	sha256sums = 4fe95f8b02871ec0d4e80eb37eeaf186e6fd30596cbda992c76eba33358cf9ff
 
 pkgname = otf-garamontio
 	provides = garamontio-font
