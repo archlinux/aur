@@ -1,6 +1,6 @@
 pkgbase = workdaddy-m87-bin
 	pkgdesc = WorkBuddy desktop enhancement assistant (WorkDaddy M87 community fork, Linux DEB repack)
-	pkgver = 5.2.0.14
+	pkgver = 5.2.0.15
 	pkgrel = 1
 	url = https://github.com/M87shaonv/workdaddy-M87
 	arch = x86_64
@@ -21,13 +21,13 @@ pkgbase = workdaddy-m87-bin
 	optdepends = zenity: graphical launcher dialogs (channel menu, restart confirmation, wallpaper folder picker)
 	provides = workdaddy
 	conflicts = workdaddy
-	noextract = WorkDaddy_5.2.0.14_amd64.deb
-	noextract = WorkDaddy_5.2.0.14_arm64.deb
+	noextract = WorkDaddy_5.2.0.15_amd64.deb
+	noextract = WorkDaddy_5.2.0.15_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = WorkDaddy_5.2.0.14_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.14/WorkDaddy_5.2.0.14_amd64.deb
-	sha256sums_x86_64 = dc591996b50f9cb977e65b76ab789e96036d6f6e95f2e19beb4032855e71016d
-	source_aarch64 = WorkDaddy_5.2.0.14_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.14/WorkDaddy_5.2.0.14_arm64.deb
-	sha256sums_aarch64 = be5d035bca871f238c967779e9d57ca95c7d84facc20c923458273ea1ab148f6
+	source_x86_64 = WorkDaddy_5.2.0.15_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.15/WorkDaddy_5.2.0.15_amd64.deb
+	sha256sums_x86_64 = 0a8f66660e698679e93ddc4220cfde3dddc980b1afa2255a8dd9682bfabf8632
+	source_aarch64 = WorkDaddy_5.2.0.15_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.15/WorkDaddy_5.2.0.15_arm64.deb
+	sha256sums_aarch64 = 63c67ceac6a5534d10717c753b8acd7a2d3b27cec8bfb126ba41fb7af16ba9b4
 
 pkgname = workdaddy-m87-bin
