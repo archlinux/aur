@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="geargrafx"
-pkgver=1.8.10
+pkgver=1.8.11
 pkgrel=1
 pkgdesc="PC Engine / TurboGrafx-16 emulator and debugger"
 url="https://github.com/drhelius/Geargrafx"
@@ -13,7 +13,7 @@ source=(
     "geargrafx.desktop"
 )
 sha256sums=(
-    "df777fd40fde6c58dadf4560e95f0c8e5f403f322d7d1f6f95707eae843789c4"
+    "bb1182ebf616b7e875cacf696bbc0526c227e1410381b6ee4c5ac4b971882b90"
     "3e5d494cc806759e6e10e8209983bc8a4223844d7a1f3755e3423fc6cdb441cd"
 )
 
