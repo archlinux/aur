@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Simple LLM service identification - translate IP:Port to Ollama, vLLM, LiteLLM, or 60+ other AI services in seconds"
 
-pkgver=1.7.9
+pkgver=1.7.12
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('996261eecd82ce6353b7f45b0935026ce849b05b04f25a04bf8481215a9edc46')
-sha256sums_aarch64=('14c9e18c548a0236a6fa3914c29d7a11d3198aa080c227968d787748891d64f8')
+sha256sums_x86_64=('96660f2369c5fc26cd7f6f410dd2461bcbf1ad6cd749049e5963160379d8b4ab')
+sha256sums_aarch64=('6c7462374548e68f959467cb52444cd014affa877a8c7f1f06da14e294a3a55b')
 
 
 package() {

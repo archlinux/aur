@@ -1,6 +1,6 @@
 pkgbase = julius-bin
 	pkgdesc = Simple LLM service identification - translate IP:Port to Ollama, vLLM, LiteLLM, or 60+ other AI services in seconds
-	pkgver = 1.7.9
+	pkgver = 1.7.12
 	pkgrel = 1
 	url = https://github.com/praetorian-inc/julius
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = julius-bin
 	provides = julius
 	conflicts = julius
 	options = !strip
-	source_x86_64 = julius-x86_64-1.7.9.tgz::https://github.com/praetorian-inc/julius/releases/download/v1.7.9/julius_1.7.9_linux_amd64.tar.gz
-	sha256sums_x86_64 = 996261eecd82ce6353b7f45b0935026ce849b05b04f25a04bf8481215a9edc46
-	source_aarch64 = julius-aarch64-1.7.9.tgz::https://github.com/praetorian-inc/julius/releases/download/v1.7.9/julius_1.7.9_linux_arm64.tar.gz
-	sha256sums_aarch64 = 14c9e18c548a0236a6fa3914c29d7a11d3198aa080c227968d787748891d64f8
+	source_x86_64 = julius-x86_64-1.7.12.tgz::https://github.com/praetorian-inc/julius/releases/download/v1.7.12/julius_1.7.12_linux_amd64.tar.gz
+	sha256sums_x86_64 = 96660f2369c5fc26cd7f6f410dd2461bcbf1ad6cd749049e5963160379d8b4ab
+	source_aarch64 = julius-aarch64-1.7.12.tgz::https://github.com/praetorian-inc/julius/releases/download/v1.7.12/julius_1.7.12_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6c7462374548e68f959467cb52444cd014affa877a8c7f1f06da14e294a3a55b
 
 pkgname = julius-bin
