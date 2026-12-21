@@ -80,6 +80,8 @@ build() {
   export CC=clang CXX=clang++
   # Preserve .cargo/config.toml's mold linker arg when makepkg exports RUSTFLAGS (e.g. DEBUG_RUSTFLAGS).
   export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C link-arg=-fuse-ld=mold"
+  # Prevent Cargo from auto-stripping DWARF debuginfo on release builds; makepkg handles stripping/debug splitting.
+  export CARGO_PROFILE_RELEASE_STRIP=none
   # Devendor libraries provided by Arch Linux.
   export AWS_LC_SYS_USE_SYSTEM=1
   export AWS_LC_SYS_STATIC=0
