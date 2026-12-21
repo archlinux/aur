@@ -6,7 +6,7 @@
 # primeiro lançamento com binário ele fica SKIP de propósito: não
 # inventamos checksum do que ainda não existe).
 pkgname=bigpdfview
-pkgver=1.2.15
+pkgver=1.2.16
 pkgrel=1
 pkgdesc="Leitor de PDF rápido para Linux, focado em imprimir com as configurações desejadas (GTK4/libadwaita/Poppler) — binário pronto, sem compilar"
 arch=('x86_64')
@@ -22,11 +22,15 @@ optdepends=('tesseract: OCR de documentos escaneados (só-imagem)'
             'tesseract-data-ita: OCR em italiano'
             'tesseract-data-rus: OCR em russo'
             'tesseract-data-chi_sim: OCR em chinês simplificado'
-            'tesseract-data-jpn: OCR em japonês')
+            'tesseract-data-jpn: OCR em japonês'
+            'python: motor da voz natural da leitura em voz alta (baixado na primeira vez, a pedido)'
+            'curl: baixar o motor e a voz natural na primeira vez'
+            'pipewire: tocar a voz natural (pw-play; ou alsa-utils)'
+            'alsa-utils: tocar a voz natural (aplay; ou pipewire)')
 # Binário já stripado no lançamento; makepkg não mexe nele.
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eltonfabricio10/bigpdfview/releases/download/v$pkgver/bigpdfview-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('fa1d03be2fa7220137aacbc71afc21378352b264c1031d87af167b16d27c69bd')
+sha256sums=('24077d6472285cb5bae8fada16b4b0dd4664698e52bfb8e96c22cce69c787711')
 
 package() {
   cd "bigpdfview-$pkgver-linux-x86_64"
