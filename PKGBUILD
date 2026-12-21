@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=gh-axi
-pkgver=0.1.54
+pkgver=0.1.55
 pkgrel=1
 pkgdesc="AXI-compliant GitHub CLI wrapper with token-efficient output and suggestions"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('nodejs' 'github-cli')
 makedepends=('npm')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha512sums=('5303d9f45730b52fbe6c623c2c62f603672ccb84bde40c850de2c6ee95c6092ae01c7de0ae4fae7bea1bdbc97d6b7325ecb6d07e6226d4fe98465c78d2f79bb1')
+sha512sums=('b3c8f555cd2e5c06cfd1331520fa663eb2c05c32a2e661c36145f26532d8038477f7eb692e9e416e75befd417e655c45097de243d59f53fe7b0630f0cdf1bd01')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${pkgname}/latest" | jq -r '.version'
