@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=plein-git
 _pkgname=Plein
-pkgver=0.17.5.r0.ge871175
+pkgver=0.17.7.r3.g638a701
 _electronversion=45
 _nodeversion=26
 pkgrel=1
@@ -43,11 +43,10 @@ _get_project_dir() {
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	local _t _n _s
-	_t=$(git tag | grep -iE '^v?[0-9]+(\.[0-9]+)+$' | sort -rVf | head -n1)
-	_n=$(git rev-list --count "${_t:+$_t..}HEAD")
-	_s=$(git rev-parse --short=7 HEAD)
-	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#[vV]}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
+	_pkver_tag=$(git describe --tags --abbrev=0 2>/dev/null || :)
+	_pkver_count=$(git rev-list --count "${_pkver_tag:+${_pkver_tag}..}HEAD");_pkver_short=$(git rev-parse --short=7 HEAD)
+	_pkver_version=${_pkver_tag#[vV]}; _pkver_version=${_pkver_version//-/_}
+	[[ -n ${_pkver_tag} ]] && printf '%s.r%s.g%s\n' "${_pkver_version}" "${_pkver_count}" "${_pkver_short}" || printf 'r%s.%s\n' "${_pkver_count}" "${_pkver_short}"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -60,15 +59,20 @@ _get_app_dir() {
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
-	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/apps/desktop/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	local _pkgjson
+	for _pkgjson in "$(_get_project_dir)/apps/desktop/package.json" "$(_get_project_dir)/package.json"; do
+		[[ -f ${_pkgjson} ]] || continue
+		_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "${_pkgjson}" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+		[[ "$_electronversion" =~ ^[0-9] ]] && break
+	done
 	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
-	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
-	[[ -d $a/resources ]] && a+=/resources
+	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
+	[[ -d ${_app_dir}/resources ]] && a+=/resources
 	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
 	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
-	find "$a" -mindepth 1 -regextype posix-extended \
+	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
 		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
 		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
@@ -108,9 +112,10 @@ _set_pnpm_build_env() {
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/site/favicon.ico" _s _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="$(_get_project_dir)/site/favicon.ico"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
@@ -146,20 +151,22 @@ build() {
 	_set_pnpm_build_env
 	export NODE_ENV=production
 	export PLEIN_VERSION="${pkgver%.r*}"
-	cd apps/web
+	cd "$(_get_project_dir)/apps/web"
 	pnpm run build
-	cd ../desktop
+	cd "$(_get_project_dir)/apps/desktop"
 	pnpm run stage:server
 	pnpm -c exec "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} --config electron-builder.config.mjs"
+	_app_dir="$(_get_app_dir)"
 	_delete_other_arch_files
 	install -Dm755 -d "$(_get_app_dir)/resources/ffmpeg"
-	ln -sf "/usr/bin/ffmpeg" "$(_get_app_dir)/resources/ffmpeg/ffmpeg"
-	ln -sf "/usr/bin/ffprobe" "$(_get_app_dir)/resources/ffmpeg/ffprobe"
+	ln -sf "/usr/bin/ffmpeg" "${_app_dir}/resources/ffmpeg/ffmpeg"
+	ln -sf "/usr/bin/ffprobe" "${_app_dir}/resources/ffmpeg/ffprobe"
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
 	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"

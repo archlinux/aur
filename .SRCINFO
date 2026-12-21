@@ -1,6 +1,6 @@
 pkgbase = plein-git
 	pkgdesc = Start from a single idea, lay out the script, storyboard, shots and voiceover on the canvas, and finish your work together with an AI agent.
-	pkgver = 0.17.5.r0.ge871175
+	pkgver = 0.17.7.r3.g638a701
 	pkgrel = 1
 	url = https://plein.ikuyu.com
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = plein-git
 	depends = ffmpeg
 	depends = nodejs
 	depends = libass
-	provides = plein=0.17.5
+	provides = plein=0.17.7
 	conflicts = plein
 	options = !strip
 	options = !emptydirs
