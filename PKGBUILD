@@ -14,7 +14,7 @@ _debug=false
 _generic_release=false
 
 ## real pkgrel is the eval one
-pkgver=11.2.w0.s497d457
+pkgver=12.0.rc3.w0.s7f2b027
 pkgrel=1
 eval pkgrel=1
 
@@ -33,12 +33,11 @@ _enabled_staging=()
 
 ## if all staging patches are to be applied, what (array of) patches to omit?
 ## e.g. "Compiler_Warnings user32-. . ."
-_disabled_staging=(winedevice-Default_Drivers dsound-EAX mountmgr-DosDevices)
+_disabled_staging=(winedevice-Default_Drivers mountmgr-DosDevices)
                    # some patches are known to cause performance issues with path/directory traversal
-                   # dsound-EAX causes crashing in osu! with compat. mode enabled
 
 ## main AUR version control setting, wine/staging base will be taken from this if custompatches=false (default)
-_patchbase_tag="02-07-2026-87ba10bb-497d4578"
+_patchbase_tag="12-21-2026-c8cb7286-7f2b0278"
 
 ## to use this, set this to true, create a "custompatches" folder in the top-level PKGBUILD directory, and place your patches there.
 ## the patches from the wine-osu-patches git repo will no longer be applied, but you can copy them to the
@@ -49,8 +48,8 @@ _custompatches=false
 ## (custompatches=true) uses wine/staging master if empty, uses given commit or tag if set
 ##                     (if you want to update them to current master, just set them empty)
 ## (custompatches=false) ignored and overwritten by upstream commits from patchbase repo
-_desired_wine_commit=87ba10bb3aa8ea636dff5c2030b376da1627910a
-_desired_staging_commit=497d45786dfadc5ab053e96fd9215a907309146b
+_desired_wine_commit=c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32
+_desired_staging_commit=7f2b0278e9a7cba850e7756c5fc1b6bfbce3b575
 
 ## (custompatches=true) ignore the _desired_wine_commit above and take the wine commit from the "upstream-commit" file in the staging repo
 _use_staging_upstream=false
@@ -200,6 +199,7 @@ depends=(
   libxkbcommon        libxrandr
   libxcomposite       libxdamage
   libpulse            libxi
+  libpipewire
   bash                gettext
   ffmpeg              freetype2
   gst-plugins-good    glu
@@ -236,7 +236,7 @@ optdepends=(
 )
 
 if [ "${_wow64build}" != "true" ]; then
-  depends+=(lib32-libxkbcommon libvulkan.so=1-32 lib32-gst-plugins-good lib32-gnutls lib32-libxcomposite lib32-libpulse lib32-fontconfig lib32-lcms2 lib32-libxml2 lib32-libxcursor lib32-libxrandr lib32-libxdamage lib32-libxi lib32-gettext lib32-freetype2 lib32-glu lib32-libsm lib32-gcc-libs lib32-libpcap)
+  depends+=(lib32-libxkbcommon libvulkan.so=1-32 lib32-gst-plugins-good lib32-gnutls lib32-libxcomposite lib32-libpulse lib32-libpipewire lib32-fontconfig lib32-lcms2 lib32-libxml2 lib32-libxcursor lib32-libxrandr lib32-libxdamage lib32-libxi lib32-gettext lib32-freetype2 lib32-glu lib32-libsm lib32-gcc-libs lib32-libpcap)
   makedepends+=(lib32-ffmpeg-minimal-dev lib32-zlib lib32-xz lib32-wayland lib32-gtk3 lib32-attr lib32-giflib lib32-libpng lib32-libxmu lib32-libxxf86vm lib32-libldap lib32-mpg123 lib32-openal lib32-alsa-lib lib32-mesa lib32-mesa-libgl lib32-libxslt lib32-sdl2)
   optdepends+=(lib32-ffmpeg lib32-gst-libav lib32-libusb lib32-libxinerama lib32-giflib lib32-libpng lib32-libldap lib32-mpg123 lib32-openal lib32-alsa-plugins lib32-alsa-lib lib32-libjpeg-turbo lib32-libxcomposite lib32-libxinerama lib32-libxslt lib32-vkd3d lib32-sdl2)
   if [ "${_use_clang}" = "true" ]; then makedepends+=(lib32-clang lib32-llvm-libs); fi
