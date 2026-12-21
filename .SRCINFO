@@ -1,32 +1,23 @@
 pkgbase = mcbtodo-bin
-	pkgdesc = Local-first task and workflow manager with terminal and desktop interfaces (prebuilt)
-	pkgver = 0.7.0
+	pkgdesc = Local-first task and workflow manager with command-line and terminal interfaces (prebuilt)
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
+	checkdepends = jq
 	depends = glibc
 	depends = gcc-libs
 	depends = systemd
-	depends = libxkbcommon
-	depends = libxkbcommon-x11
-	depends = fontconfig
-	depends = freetype2
-	depends = noto-fonts
-	depends = noto-fonts-cjk
-	depends = wayland
-	depends = libxcb
-	depends = libx11
-	depends = vulkan-icd-loader
-	depends = vulkan-driver
-	provides = mcbtodo=0.7.0
+	provides = mcbtodo=0.8.0
+	provides = mcbtodo-workspace-ipc-4
 	conflicts = mcbtodo
 	options = !strip
 	options = !debug
-	source_x86_64 = mcbtodo-suite-0.7.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.7.0/mcbtodo-suite-linux-x86_64.tar.gz
-	sha256sums_x86_64 = ac7621247c8c42fa4db6d824a712b4490ef32ae68bdaa7b141e5e57182ad7c94
-	source_aarch64 = mcbtodo-suite-0.7.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.7.0/mcbtodo-suite-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 2a4d8f46ea82f16c15e845fdf60e31e0693df3b66ac03a1fc87b56cc309fdbd8
+	source_x86_64 = mcbtodo-0.8.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.8.0/mcbtodo-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 900be55f9fe7f16b88ab0acd046f21d06295e4ca178ad9e088be817dbc457218
+	source_aarch64 = mcbtodo-0.8.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.8.0/mcbtodo-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a12568a2b50f72528ac1e32e803a4d93f6dfae04bc318943db166758d58b6a0c
 
 pkgname = mcbtodo-bin
