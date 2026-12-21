@@ -6,7 +6,7 @@
 
 _pkgname=qpdf
 pkgname="${_pkgname}-zopfli"
-pkgver=12.4.3
+pkgver=12.4.4
 pkgrel=1
 pkgdesc="QPDF: A Content-Preserving PDF Transformation System (with Zopfli support)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cmake')
 provides=('qpdf')
 conflicts=('qpdf')
 source=("https://github.com/qpdf/qpdf/releases/download/v$pkgver/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563')
+sha256sums=('a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef')
 
 build() {
   cd ${_pkgname}-${pkgver}
