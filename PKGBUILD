@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=zux
-pkgver=1.25.2
+pkgver=1.25.3
 pkgrel=1
 pkgdesc="mDNS-SD Visualizer - A cross platform mDNS browsing visualizer written in Rust using tauri and svelte"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('cargo' 'cargo-auditable' 'git' 'file' 'nodejs' 'pnpm' 'base-devel'
 options=('!strip' '!emptydirs')
 source=("$pkgname-v$pkgver.tar.gz::https://github.com/hrzlgnm/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-v$pkgver.tar.gz.sig::https://github.com/hrzlgnm/$pkgname/releases/download/v$pkgver/v$pkgver.tar.gz.asc")
-sha256sums=('d0b90c3ad35931414616369213f0b42944c6b7493e5e6b7b218d005a18ab6832' 'SKIP')
+sha256sums=('64dcde3bc4eaa356e5d184b63ced71c98b73540488b3fd177e4b8a0a51bb7b0d' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="$pkgname-$pkgver"
 prepare() {
