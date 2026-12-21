@@ -1,7 +1,7 @@
 # Maintainer: Loek Le Blansch <loek dot le-blansch dot pv at renesas dot com>
 pkgname=skmt-bin
-pkgver=1.11
-pkgrel=2
+pkgver=1.13
+pkgrel=1
 epoch=1
 pkgdesc="Support tool for key management systems and secure functions using Renesas security IP"
 arch=(x86_64)
@@ -19,7 +19,7 @@ source=(
 	"skmt.desktop"
 )
 sha256sums=(
-	'05e2e86b256ef17f0e6c457166dcff22cebad515c1a208eb223d62e1802c6621'
+	'22c0bdeaf07f6319a6de7bd4529cac4fbab318aff52bba09764aff12e3fe0671'
 	'ed3cdafe9a2e919f8b8fb847e981ab9f20f61533c786c3936cba547ae302200a'
 )
 
