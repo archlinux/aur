@@ -3,7 +3,7 @@
 _pkgname=assimp
 pkgname=mingw-w64-${_pkgname}
 pkgver=6.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Portable Open Source library to import various well-known 3D model formats in an uniform manner (mingw-w64)"
 arch=('any')
 license=('BSD-3-Clause')
@@ -14,6 +14,7 @@ url='http://www.assimp.org/'
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/${_pkgname}/${_pkgname}/archive/v${pkgver}.tar.gz")
 options=('!strip' '!buildflags' 'staticlibs') #'!lto'
 sha256sums=('5f7ed412b76575621df0525a762b31da5874afff352b3a890c6308db4ac7204c')
+
 _architectures="${MINGW_W64_ARCHS:-x86_64-w64-mingw32}"
 _flags=(
 	-Wno-dev -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE='-DNDEBUG' -DCMAKE_C_FLAGS_RELEASE='-DNDEBUG'
@@ -35,6 +36,8 @@ prepare()
 	sed -i 's|\.\.\\\\|../|' 'tools/assimp_view/code/assimp_view.rc'
 
 	sed -i 's/add_test( unittests unit )/add_test( NAME unittests COMMAND unit )/' 'test/CMakeLists.txt'
+
+	sed -i 's|include <unzip.h>|include <minizip/unzip.h>|' 'code/Common/ZipArchiveIOSystem.cpp' 'code/AssetLib/IFC/IFCLoader.cpp'
 }
 
 build()
