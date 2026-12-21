@@ -2,7 +2,7 @@
 
 pkgbase=cardwire-bin
 pkgname=cardwire-bin
-pkgver=0.12.4
+pkgver=0.12.5
 pkgrel=1
 pkgdesc='GPU manager for Linux using eBPF LSM hooks'
 arch=('x86_64')
@@ -10,7 +10,7 @@ url='https://github.com/OpenGamingCollective/cardwire'
 license=('GPL3')
 depends=('hwdata' 'dbus' 'sqlite' 'systemd' 'upower' 'libdrm')
 source=("https://github.com/OpenGamingCollective/cardwire/releases/download/v$pkgver/cardwire-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('3617ceb479d160128a01053a63aaa7e501ab1034dfdfa3d34d6d44634c5dc11e')
+sha256sums=('a0b8e1e59d91f2ea65b577c67d309386d9ba8df556160728746997723d943ce3')
 
 provides=('cardwire' 'switcheroo-control')
 conflicts=('cardwire' 'switcheroo-control')
