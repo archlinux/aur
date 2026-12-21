@@ -8,6 +8,6 @@ pkgbase = uninstaller
 	makedepends = cargo
 	depends = gcc-libs
 	source = uninstaller-2.0.0.tar.gz::https://github.com/Neuwj-00/uninstaller/archive/refs/tags/2.0.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = 652dc69c0b87f8948729f7510a846e67efdec9f53f35cb097ea0cc98c57f72c8
 
 pkgname = uninstaller
