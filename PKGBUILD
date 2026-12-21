@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 pkgname=opencadstudio
-pkgver=2026.51.0
+pkgver=2026.52.0
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering"
 arch=('x86_64')
@@ -15,22 +15,25 @@ makedepends=(
 options=(!debug !lto)
 # The tag drops the trailing .0: pkgver 2026.44.0 -> tag v2026.44 -> extracts to OpenCADStudio-2026.44
 source=("$pkgname-$pkgver.tar.gz::https://github.com/HakanSeven12/OpenCADStudio/archive/refs/tags/v${pkgver%.*}.tar.gz")
-sha256sums=('45718283e02c8960359895d1f807997c265d8bff2235f9d251afe7adf81bf188')
+sha256sums=('c12afcd4649f7fd239fd85cf0c29f47b43177edcc9d78b3d02542bb3ed4aa024')
 
 _pkgdir="OpenCADStudio-${pkgver%.*}"
 
 prepare() {
   cd "$_pkgdir"
+  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "$_pkgdir"
+  export RUSTUP_TOOLCHAIN=stable
   cargo build --release --locked
 }
 
 check() {
   cd "$_pkgdir"
+  export RUSTUP_TOOLCHAIN=stable
   cargo test --release --locked 2>/dev/null || true
 }
 
