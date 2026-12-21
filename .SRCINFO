@@ -1,6 +1,6 @@
 pkgbase = solomd
 	pkgdesc = Lightweight local-first Markdown and plain text editor with AI and vault sync
-	pkgver = 5.6.5
+	pkgver = 5.6.6
 	pkgrel = 1
 	url = https://solomd.app
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = solomd
 	options = !debug
 	source = LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/main/LICENSE
 	b2sums = 641e9d73557ac2df2e994a60e8dabdff4af685eb9f4aab1684b2d4cc3492b2ea6463c7f02a99522cf2699b33957e6f2eaef3c0e879ce8b539b19e1b26217f68b
-	source_x86_64 = https://github.com/zhitongblog/solomd/releases/download/v5.6.5/SoloMD_5.6.5_amd64.deb
-	b2sums_x86_64 = ffa1e53a4ac1b70b0bf3c1a827d989a88f6ca9ca861384069a4bc2d44d60270abebc376dedf08f6faaf77f944032a7779e25456e08b8f8ec7052828834723780
-	source_aarch64 = https://github.com/zhitongblog/solomd/releases/download/v5.6.5/SoloMD_5.6.5_arm64.deb
-	b2sums_aarch64 = efbeeb258b9c889390cc8d445797ae3897ebe3c3994e8f91957997059b81ce81ceb86fd07ee3e4dd317a1ad7e4cfae646d2aea2bee393f8d206c188319c72bbe
+	source_x86_64 = https://github.com/zhitongblog/solomd/releases/download/v5.6.6/SoloMD_5.6.6_amd64.deb
+	b2sums_x86_64 = dcbaf00531ab00a15380b951fbeaf47d1e230ccc97b612eedf5d8d5ac3791fa24c765545c1777a62c263d4295787b0b2a7d1e50ffc9d666c7ac6cae6370d4043
+	source_aarch64 = https://github.com/zhitongblog/solomd/releases/download/v5.6.6/SoloMD_5.6.6_arm64.deb
+	b2sums_aarch64 = 162063c8ca5f738867021e875a92bb9bb9f41337f0b39a1b332cc152eb8db8a5f68638eef048db23755a3d2b24f928091af8dd699628ea3c0b7d9a14d03bc2a6
 
 pkgname = solomd
