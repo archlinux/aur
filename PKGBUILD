@@ -1,6 +1,6 @@
 # Maintainer: vmvarela <vmvarela@gmail.com>
 pkgname=sql-pipe
-pkgver=0.28.1
+pkgver=0.28.2
 pkgrel=1
 pkgdesc="Read CSV via stdin, run SQL, emit CSV via stdout"
 arch=('x86_64' 'aarch64')
@@ -14,10 +14,10 @@ source=("${pkgname}-${pkgver}.LICENSE::https://raw.githubusercontent.com/vmvarel
 sha256sums=('aa0a1ee0bc207810098f0c95dce3cd21e47dca12b9fbd642ddfaff418b199faf')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/vmvarela/sql-pipe/releases/download/v${pkgver}/sql-pipe-x86_64-linux")
-sha256sums_x86_64=('cdb8a9149facb5779cf4bd03f55df7ac55495cbe38ae7ea4d1c4ee1682ca6f54')
+sha256sums_x86_64=('7c0d971257654df71ed7bc8f6959930677fd3f9c68f1a8cc0f166a5b42933c04')
 
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/vmvarela/sql-pipe/releases/download/v${pkgver}/sql-pipe-aarch64-linux")
-sha256sums_aarch64=('51e0a6755ed3bb0bc132439bed75e026135d8e53f9b66a966356e37989854ef7')
+sha256sums_aarch64=('f7f53d35e45c4d8ca7578445d1e539722ba69d7f4d2a0c5c357735aad153f8b9')
 
 package() {
     install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/${pkgname}"
