@@ -1,0 +1,21 @@
+pkgbase = venus-git
+	pkgdesc = A tabbed terminal client for MPD with cover art, metadata, Tidal and Qobuz
+	pkgver = 0.1.0.r15.g0adc73d
+	pkgrel = 1
+	url = https://github.com/prietus/venus
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = mpd: the server, when it is on this computer
+	provides = venus=0.1.0.r15.g0adc73d
+	conflicts = venus
+	options = !lto
+	options = !debug
+	source = venus::git+https://github.com/prietus/venus.git
+	sha256sums = SKIP
+
+pkgname = venus-git
