@@ -1,7 +1,7 @@
 pkgbase = libreoffice-slim-git
 	pkgdesc = A slimmed down Git version of LibreOffice
 	pkgver = latest
-	pkgrel = 6
+	pkgrel = 7
 	url = https://www.libreoffice.org/community/developers/
 	arch = x86_64
 	license = GPL
@@ -9,6 +9,7 @@ pkgbase = libreoffice-slim-git
 	makedepends = yasm
 	makedepends = bison
 	makedepends = cppunit
+	makedepends = python
 	depends = gperf
 	depends = zip
 	depends = unzip

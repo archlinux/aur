@@ -1,12 +1,12 @@
 # Maintainer: Simon Wilper <sxw@chronowerks.de>
 pkgname=libreoffice-slim-git
 pkgver=latest
-pkgrel=6
+pkgrel=7
 pkgdesc="A slimmed down Git version of LibreOffice"
 arch=('x86_64')
 url="https://www.libreoffice.org/community/developers/"
 license=('GPL')
-makedepends=(git yasm bison cppunit )
+makedepends=(git yasm bison cppunit python)
 depends=(gperf zip unzip libcmis clucene xmlsec
   libetonyek libstaroffice boost boost-libs unixodbc sane
   argon2 redland)
@@ -39,15 +39,16 @@ prepare() {
     --disable-report-builder\
     --with-package-format=archive\
     --disable-cups\
-    --disable-lpsolve\
     --disable-coinmp\
+    --disable-eot\
     --disable-pdfimport\
     --disable-crashdump\
     --enable-optimized=yes\
     --enable-lto\
     --disable-gio\
     --enable-release-build\
-    --enable-python=fully-internal\
+    --enable-python=system\
+    --without-dotnet\
     --disable-mariadb-sdbc\
     --disable-postgresql-sdbc\
     --disable-firebird-sdbc\
@@ -70,6 +71,7 @@ prepare() {
     --with-system-zxcvbn=no\
     --with-system-altlinuxhyph=no\
     --with-system-box2d=no\
+    --without-system-lzma\
     --without-help\
     --with-vendor="sxw@chronowerks.de"\
     --with-extra-buildid="built by Chronowerks: ${build_hash}-${build_date}"
