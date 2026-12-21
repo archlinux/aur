@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-bn
 	pkgdesc = Bengali language pack for Firefox Nightly
-	pkgver = 164.0a1.20261220.094423
+	pkgver = 164.0a1.20261220.205213
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-bn
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-bn-164.0a1.20261220.094423.xpi
-	source = firefox-nightly-i18n-bn-164.0a1.20261220.094423.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.bn.langpack.xpi
-	sha256sums = 836f472eed3ffa350ce8c9276756f804061463cbc6940e3c987abb6fc2480a3c
+	noextract = firefox-nightly-i18n-bn-164.0a1.20261220.205213.xpi
+	source = firefox-nightly-i18n-bn-164.0a1.20261220.205213.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.bn.langpack.xpi
+	sha256sums = d52fe8a230eefcb85860c990e50077cf1793ce6ac71d8e4339c774759759e4ee
 
 pkgname = firefox-nightly-i18n-bn
