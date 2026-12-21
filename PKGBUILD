@@ -17,7 +17,7 @@
 
 pkgname=kotora-bin
 _name=kotora
-pkgver=0.6.1
+pkgver=0.6.2
 # The upstream build: 1 is tag v<version>, a rebuild of the same version is v<version>-<build>.
 _build=1
 if ((_build > 1)); then _rel=$pkgver-$_build; else _rel=$pkgver; fi
@@ -55,7 +55,7 @@ conflicts=("$_name")
 options=('!strip' '!debug')
 _tarball=$_name-$_rel-linux-x86_64.tar.gz
 source=("$pkgname-$_rel.tar.gz::https://github.com/hanami117/kotora/releases/download/v$_rel/$_tarball")
-sha256sums=('1c9deea4952d1ce34ed5e8681e76c436a226d822930ff99855d574acc02d435d')
+sha256sums=('0e00c2271e1c089a965c0772b11c5342172e3f24f2aaeeab0f85fc77f1883ece')
 
 package() {
   cd "$_name-$pkgver-linux-x86_64"
