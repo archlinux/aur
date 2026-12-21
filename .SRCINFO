@@ -1,0 +1,26 @@
+pkgbase = gimex
+	pkgdesc = Fcitx5 frontend for Google Japanese Input running under Wine
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/owasikohu/gimex
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = util-linux
+	makedepends = cmake
+	makedepends = mingw-w64-gcc
+	depends = awk
+	depends = ca-certificates
+	depends = coreutils
+	depends = curl
+	depends = fcitx5
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = sh
+	depends = wine>=11
+	optdepends = fcitx5-configtool: configure Fcitx5 input methods
+	optdepends = noto-fonts-cjk: Japanese font support
+	source = gimex-0.3.3.tar.gz::https://github.com/owasikohu/gimex/archive/refs/tags/v0.3.3.tar.gz
+	sha256sums = 17b982f44bfdd0c9c5b48cdf051d854ed7514812ff0dfa872bbe3c30277f49e5
+
+pkgname = gimex
