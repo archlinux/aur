@@ -1,13 +1,13 @@
 pkgbase = r-emt
 	pkgdesc = Exact Multinomial Test: Goodness-of-Fit Test for Discrete Multivariate Data
-	pkgver = 1.3.2
+	pkgver = 1.3.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=EMT
 	arch = any
 	license = GPL-2.0-or-later
 	depends = r
-	source = https://cran.r-project.org/src/contrib/EMT_1.3.2.tar.gz
-	md5sums = 27ae9cd4a4c9f9fa052e18058dac8335
-	b2sums = b78e8b5943d7b737576dd0327cd6959d09dbfd47f91dfa851ad37004df2ae6fc0edda4d1af5d860cd334d35eab95f9f09dba4ec55693a6d07e92b8e7ac64d726
+	source = https://cran.r-project.org/src/contrib/EMT_1.3.3.tar.gz
+	md5sums = 39505e5cfc8cd72e61894737aea0b650
+	b2sums = 28750370762302d5154d3aca800cef32244b50f6d5455c5eb6d1d0bcf05b8ae9bd0a3fdb2b25744b965761ae986df9e5e6ac84188e3be17365470ec4c9dc0b20
 
 pkgname = r-emt

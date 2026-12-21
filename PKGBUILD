@@ -2,7 +2,7 @@
 # Contributor: Viktor Drobot (aka dviktor) linux776 [at] gmail [dot] com
 
 _pkgname=EMT
-_pkgver=1.3.2
+_pkgver=1.3.3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -14,8 +14,8 @@ depends=(
   r
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('27ae9cd4a4c9f9fa052e18058dac8335')
-b2sums=('b78e8b5943d7b737576dd0327cd6959d09dbfd47f91dfa851ad37004df2ae6fc0edda4d1af5d860cd334d35eab95f9f09dba4ec55693a6d07e92b8e7ac64d726')
+md5sums=('39505e5cfc8cd72e61894737aea0b650')
+b2sums=('28750370762302d5154d3aca800cef32244b50f6d5455c5eb6d1d0bcf05b8ae9bd0a3fdb2b25744b965761ae986df9e5e6ac84188e3be17365470ec4c9dc0b20')
 
 build() {
   mkdir build
