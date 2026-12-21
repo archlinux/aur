@@ -1,6 +1,6 @@
 # Maintainer: JageloR <jagelor@yandex.ru>
 pkgname=kb-indicator-rs
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="Keyboard layout indicator in the tray for Wayland (LXQt/labwc); индикатор раскладки клавиатуры в трее"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ optdepends=('ttf-dejavu: шрифт по умолчанию для иконки 
 makedepends=('cargo')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('1cdf65853e45a3cb900f7d56eaf9784b68782b039522afcf9becbabc3edf6121')
+sha256sums=('d106612565879c79b43a1c8bd2981e3b22b7b58709251cd02c1c85b9c486a7f8')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
