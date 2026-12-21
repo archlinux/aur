@@ -271,8 +271,8 @@ else
 fi
 
 pkgbase="linux-$_pkgsuffix"
-_major=7.3
-_minor=10
+_major=7.4
+_minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
@@ -1327,13 +1327,12 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('2b3b4456bee9b7d19fc05727e32f87cdd0fc2a13bea7101ada416947a0e44ecf7d1c5ce1034fce02a51555178cc70ea61c37949e1f5f32c75b1fefc5542fdc14'
+b2sums=('e8d03173e177b8312c00eb676f970031a40613b9fa3ba6142573b6e7b244ced3f8af4bc9521f274c99c90d68c3e7db9c4f2c2997ba2703fd27c828582341001a'
         'SKIP'
         'f859de41bc69bd45bedeeb8688424eaee7182453f2f8cf05620b0dba0bd57fd7c8746591741681ada6b9e247a2fbb39800915e50fe2d42b5e326c0c91e164152'
         '4103183a51f761fcc79e38dd6c48560a1bc7e7bd952bdaa5c2fbe0bf5e1ed593f896c00cfa2ce031ce720654c2078ecdb37d6c586417c75db7356569f44cb850'
         'a1ffb75e9f27f726ad6d3477ecf556514c71a5c28af43fcbf286cea96c34110c4d4f2ad263c7e3cf2ad6561eb8bb9509eaaff6497e0e312299d01bf9c3fa39ec'
-        'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
-        '22335114e75c5d84a816db4022fe41e1c494b8ac9cc1c41ff3a60815f45f61fb2f6a6c601e607dbe5f5bbf99b18180a35ed1a32b3dffdadba1b56ab28f909f84')
+        'cb10d76ed978235db2f7db2de8a239331cf0b1bbf0482d32a5037e3602d6f9fb10a582a719ea49d53b7c15ff465e0f1a0594e61f3b235508336c67aa13f12bb4')
 
 # One entry per source, in source order. The BORE patch is the last source and is
 # fetched only for the bore family, so its sum is appended only then; a scheduler
