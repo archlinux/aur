@@ -22,6 +22,7 @@ depends=(
   qt6-base
   qt6-positioning
   ttf-liberation
+  vulkan-icd-loader
   wayland
   xcb-util-wm
 )
@@ -40,6 +41,7 @@ makedepends=(
   rustup
   tar
   unzip
+  vulkan-headers
   zip
 )
 optdepends=(
