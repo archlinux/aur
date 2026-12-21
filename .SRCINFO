@@ -1,6 +1,6 @@
 pkgbase = penguin-citizen-bin
 	pkgdesc = A Linux management tool for Star Citizen — RSI Launcher GUI with Wine/Proton runner management
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/TomRhodan/penguin-citizen
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = penguin-citizen-bin
 	conflicts = penguin-citizen
 	options = !strip
 	options = !emptydirs
-	source = penguin-citizen-0.6.0.deb::https://github.com/TomRhodan/penguin-citizen/releases/download/v0.6.0/Penguin.Citizen_0.6.0_amd64.deb
-	sha256sums = 45c0aa3ed00ea567c641e042b585bceba28936545432ded75714c3e6c12dcf32
+	source = penguin-citizen-0.6.1.deb::https://github.com/TomRhodan/penguin-citizen/releases/download/v0.6.1/Penguin.Citizen_0.6.1_amd64.deb
+	sha256sums = 4ddf36bad068310cee9dd9cef10aed78ac0765d9ea4ad9bdf96463a359769637
 
 pkgname = penguin-citizen-bin
