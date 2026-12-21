@@ -3,7 +3,7 @@
 
 _pkgname=pocket-sync
 pkgname=$_pkgname-bin
-pkgver=7.2.1
+pkgver=7.3.0
 pkgrel=1
 pkgdesc='A GUI to do stuff with the Analogue Pocket'
 url='https://github.com/neil-morrison44/pocket-sync'
@@ -15,7 +15,7 @@ provides=($_pkgname)
 conflicts=($_pkgname)
 options=('!strip')
 source=("https://github.com/neil-morrison44/pocket-sync/releases/download/v${pkgver}/Pocket.Sync_${pkgver}_amd64.deb")
-sha512sums=('dae94db119d9da40b3455f7f71b1bc623052a7fc0fe88fb43cb20db8ffc30814be26b79c3ebdc30f3a02d387d40c3d9f6e0e53e879c3ae7842b83de68e29b784')
+sha512sums=('3b5fa83c2e165990dc93053322a057c8a5bdefb92f25412d7182494d79c49215311a60e283432bbf8ec7507e0149ee1d916d6a3839596ce976561223358ec1ba')
 
 prepare() {
   tar -zxvf data.tar.gz
