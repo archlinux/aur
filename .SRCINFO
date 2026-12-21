@@ -1,15 +1,14 @@
 pkgbase = helm-ls
 	pkgdesc = Language server for Helm
 	pkgver = 0.5.5
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/mrjosh/helm-ls
 	arch = x86_64
 	license = MIT
-	checkdepends = yaml-language-server>=2.0.0
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	optdepends = yaml-language-server: yamlls integration
+	optdepends = yaml-language-server>=2.0.0: yamlls integration
 	options = !debug
 	source = helm-ls::git+https://github.com/mrjosh/helm-ls.git#tag=v0.5.5
 	md5sums = SKIP

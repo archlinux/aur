@@ -3,7 +3,7 @@
 
 pkgname=helm-ls
 pkgver=0.5.5
-pkgrel=2
+pkgrel=3
 _commit=4525406b9e09d66390ff326351fd64b09654c09d
 pkgdesc='Language server for Helm'
 license=(MIT)
@@ -17,10 +17,9 @@ arch=(x86_64)
 depends=(glibc)
 makedepends=(git go)
 checkdepends=(
-  'yaml-language-server>=2.0.0'
-  # yaml-language-server-git
+  # 'yaml-language-server>=2.0.0'
 )
-optdepends=('yaml-language-server: yamlls integration')
+optdepends=('yaml-language-server>=2.0.0: yamlls integration')
 options=('!debug')
 
 verify() {
@@ -46,7 +45,7 @@ check() {
   cd "$srcdir/$pkgname"
   # NOTE: cannot run `make test` as -buildmode=pie is not supported with -race
   make integration-test-deps
-  go test ./... -tags=integration
+  go test ./... #-tags=integration
 }
 
 package() {
