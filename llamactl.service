@@ -3,6 +3,7 @@ Description=llamactl LLM instance manager
 Documentation=https://llamactl.org/
 Wants=network.target network-online.target
 After=network.target network-online.target
+RequiresMountsFor=/var/cache/llamactl /var/lib/llamactl /var/log/llamactl
 
 [Service]
 Type=exec
