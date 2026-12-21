@@ -1,18 +1,19 @@
-# Maintainer: cam <cam@legitbiz.xyz>
+# Maintainer: legit{biz} research <research at legitbiz dot xyz>
 pkgname=amass-wizard
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Interactive install, credential import, and live-validation wizard for OWASP Amass v5"
+pkgdesc="Interactive install, credential import and live-validation wizard for OWASP Amass v5"
 arch=('any')
 url="https://github.com/legitbizXYZ/amass-wizard"
 license=('MIT')
-depends=('amass' 'jq' 'yq')
-source=("amass-wizard-0.1.0.tar.gz::https://github.com/legitbizXYZ/amass-wizard/archive/bb898b53ef4a7d1a023152205e8713b1e07a45bd.tar.gz")
-sha256sums=('6640af2e89ea720c9477f53c6c00742828e8a35e99cb65b34327fb64e8190f7f')
+depends=('bash' 'jq' 'go-yq' 'curl')
+optdepends=('amass: the tool this wizard configures (AUR)')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/legitbizXYZ/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('2e3ce132b74ac486695079be0c6c926f20f920cb4aeae75630107cad1363ffe4')
 
 package() {
-    cd "amass-wizard-bb898b53ef4a7d1a023152205e8713b1e07a45bd"
-    install -Dm0755 amass_wizard.sh "$pkgdir/usr/bin/amass-wizard"
-    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/amass-wizard/LICENSE"
-    install -Dm0644 README.md "$pkgdir/usr/share/doc/amass-wizard/README.md"
+  cd "$pkgname-$pkgver"
+  install -Dm755 amass_wizard.sh "$pkgdir/usr/bin/amass-wizard"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

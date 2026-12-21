@@ -1,14 +1,16 @@
 pkgbase = amass-wizard
-	pkgdesc = Interactive install, credential import, and live-validation wizard for OWASP Amass v5
-	pkgver = 0.1.0
+	pkgdesc = Interactive install, credential import and live-validation wizard for OWASP Amass v5
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/legitbizXYZ/amass-wizard
 	arch = any
 	license = MIT
-	depends = amass
+	depends = bash
 	depends = jq
-	depends = yq
-	source = amass-wizard-0.1.0.tar.gz::https://github.com/legitbizXYZ/amass-wizard/archive/bb898b53ef4a7d1a023152205e8713b1e07a45bd.tar.gz
-	sha256sums = 6640af2e89ea720c9477f53c6c00742828e8a35e99cb65b34327fb64e8190f7f
+	depends = go-yq
+	depends = curl
+	optdepends = amass: the tool this wizard configures (AUR)
+	source = amass-wizard-0.2.0.tar.gz::https://github.com/legitbizXYZ/amass-wizard/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 2e3ce132b74ac486695079be0c6c926f20f920cb4aeae75630107cad1363ffe4
 
 pkgname = amass-wizard
