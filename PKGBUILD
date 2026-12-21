@@ -1,6 +1,6 @@
 # Maintainer: aevre <immort521+aur@gmail.com>
 
-pkgname=zaly-bin
+pkgname=zaly
 pkgver=0.15.0
 pkgrel=2
 _npmver=11.21.3
@@ -8,6 +8,7 @@ pkgdesc='Terminal coding agent with instant resume and TypeScript plugins'
 arch=('x86_64' 'aarch64')
 url='https://github.com/folke/zaly'
 license=('MIT')
+conflicts=('zaly-bin')
 depends=('nodejs>=22.18.0' 'bash' 'bubblewrap' 'socat' 'ripgrep' 'glibc' 'gcc-libs')
 optdepends=(
     'git: repository integration'
