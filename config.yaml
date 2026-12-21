@@ -1,0 +1,19 @@
+# llamactl configuration.
+# See /usr/share/doc/llamactl/configuration.md for all options and their defaults.
+# LLAMACTL_* variables set in /etc/conf.d/llamactl take precedence over this file.
+
+server:
+  host: "127.0.0.1"
+  port: 8080
+
+# NOTE: $LLAMACTL_DATA_DIRECTORY takes precedence.
+#data_dir: /var/lib/llamactl
+
+#instances:
+#  # NOTE: $LLAMACTL_LOGS_DIR takes precedence.
+#  logs_dir: /var/log/llamactl
+
+#auth:
+#  # If no management keys are set, a random key is generated on every start
+#  # and printed to the journal.
+#  management_keys: []

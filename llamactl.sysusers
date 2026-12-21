@@ -1,0 +1,3 @@
+u! llamactl - "llamactl LLM instance manager" /var/lib/llamactl
+m llamactl render
+m llamactl video

@@ -1,0 +1,34 @@
+[Unit]
+Description=llamactl LLM instance manager
+Documentation=https://llamactl.org/
+Wants=network.target network-online.target
+After=network.target network-online.target
+
+[Service]
+Type=exec
+User=llamactl
+Group=llamactl
+
+ExecStart=/usr/bin/llamactl
+
+WorkingDirectory=/var/lib/llamactl
+Environment=LLAMACTL_CONFIG_PATH=/etc/llamactl/config.yaml
+Environment=LLAMACTL_DATA_DIRECTORY=/var/lib/llamactl
+Environment=LLAMACTL_LOGS_DIR=/var/log/llamactl
+Environment=XDG_CACHE_HOME=/var/cache/llamactl
+Environment=HF_HOME=/var/cache/llamactl/huggingface
+EnvironmentFile=-/etc/conf.d/llamactl
+
+StateDirectory=llamactl
+CacheDirectory=llamactl
+LogsDirectory=llamactl
+
+StateDirectoryMode=0750
+CacheDirectoryMode=0750
+LogsDirectoryMode=0750
+
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

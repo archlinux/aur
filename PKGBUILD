@@ -20,13 +20,29 @@ optdepends=(
   'llama-cpp: llama.cpp backend'
   'docker: containerized backends'
 )
+backup=(
+  'etc/llamactl/config.yaml'
+  'etc/conf.d/llamactl'
+)
 _srcname="llamactl-${pkgver}"
 source=(
   "${_srcname}.tar.gz::https://github.com/lordmathis/llamactl/archive/refs/tags/v${pkgver}.tar.gz"
+  'llamactl.service'
   'llamactl.user.service'
+  'override-hardened.conf'
+  'llamactl.sysusers'
+  'llamactl.tmpfiles'
+  'llamactl.conf'
+  'config.yaml'
 )
 sha256sums=('530c92704f3d26b7a2542da92a4265fc870513e1e4f3fe772c4d3f433e080637'
-            '85adb210ca9893010ae09354fc6b8a6900545b05e99e6eee17f7cd0a010673be')
+            '5a1eefe07961885771a38aa5dffc82c16637b99e24c146801880728fed636e69'
+            '85adb210ca9893010ae09354fc6b8a6900545b05e99e6eee17f7cd0a010673be'
+            'e8215d37313513146ab2d28d47ae8c3c79575de129eacf9034d93d1a069869cd'
+            '6f7a2d6fb71d58a7cc7ceb319335a582a482a9d822555a136fef934dbf0c4ed3'
+            '451a635ca5f67941088c334f527868cf5e11bd0ca222ecfc54ff67bb98a19b57'
+            '79e6d9350bec04e88afc0734a10f75ba16869bbcf490b6350ad0dc232231ac90'
+            '413f1f5136228aa079219e74c5d5cda72ce941694182461cf53941ca5bf6bf76')
 
 prepare() {
   cd "${_srcname}"
@@ -82,6 +98,21 @@ check() {
 }
 
 package() {
+  install -Dm644 llamactl.service \
+    -t "${pkgdir}/usr/lib/systemd/system"
+  install -Dm644 override-hardened.conf \
+    -t "${pkgdir}/usr/lib/systemd/system/llamactl.service.d"
+  install -Dm644 llamactl.user.service \
+    "${pkgdir}/usr/lib/systemd/user/llamactl.service"
+  install -Dm644 llamactl.sysusers \
+    "${pkgdir}/usr/lib/sysusers.d/llamactl.conf"
+  install -Dm644 llamactl.tmpfiles \
+    "${pkgdir}/usr/lib/tmpfiles.d/llamactl.conf"
+  install -Dm600 llamactl.conf \
+    "${pkgdir}/etc/conf.d/llamactl"
+  install -Dm640 config.yaml \
+    -t "${pkgdir}/etc/llamactl"
+
   cd "${_srcname}"
 
   install -Dm755 llamactl \
@@ -91,7 +122,4 @@ package() {
     -t "${pkgdir}/usr/share/doc/${pkgname}"
   install -Dm644 LICENSE \
     -t "${pkgdir}/usr/share/licenses/${pkgname}"
-
-  install -Dm644 "${srcdir}/llamactl.user.service" \
-    "${pkgdir}/usr/lib/systemd/user/llamactl.service"
 }
