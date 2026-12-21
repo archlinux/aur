@@ -1,7 +1,7 @@
 #Maintainer: Larzid <juanitocampamocha@gmail.com>
 pkgname=sotw
-pkgver=1.9.2
-pkgrel=3
+pkgver=1.9.9
+pkgrel=1
 epoch=
 pkgdesc="Shadow Of The Wyrm by Julian Day - Development branch."
 arch=('x86_64')
@@ -20,7 +20,7 @@ install=post.install
 changelog=
 source=('git+https://github.com/prolog/shadow-of-the-wyrm.git' 'https://www.shadowofthewyrm.org/assets/ShadowOfTheWyrm-assets.zip')
 noextract=()
-md5sums=('SKIP' 'd6fc3df6fd0631595ef241b865404ae7')
+md5sums=('SKIP' '03d437f951215e5a6c875f44af1a6bfe')
 validpgpkeys=()
 
 build() {
@@ -29,7 +29,7 @@ build() {
  	cp -R ../assets ./
  	sed -i 's/"boost_system",//g' ${srcdir}/shadow-of-the-wyrm/premake5.lua
 	premake5 --lua_include=/usr/include/lua5.1 --lua_link=lua5.1 gmake
-	make -j 10 config=release
+	make config=release
 }
 
 package() {
