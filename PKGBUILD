@@ -4,7 +4,7 @@ _pkgexec=mpm
 _pkgauthor=kdeldycke
 _pkgname=meta-package-manager
 pkgname=${_pkgname}-bin
-pkgver=8.3.1
+pkgver=8.4.0
 pkgrel=1
 pkgdesc='A wrapper around all package managers'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -21,10 +21,10 @@ source=("LICENSE-${pkgver}::${_urlraw}/license"
 source_x86_64=("${_pkgexec}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.bin")
 source_aarch64=("${_pkgexec}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.bin")
 sha256sums=('8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643'
-            '74c784f25c33bafcb0c03ea4216a62c36a8475741c09418abba5d4738a619316'
-            'b1a4f390ac34751b66c127232294e740bbc23ee77bbf0b294fee8ae704d2d89f')
-sha256sums_x86_64=('1951070851cc79f8ae17aa679ac32437ff2c46742bb24d5e901b2b973e1ab161')
-sha256sums_aarch64=('1951070851cc79f8ae17aa679ac32437ff2c46742bb24d5e901b2b973e1ab161')
+            'dade39918361c4dd5c2400a5bdf39699f6746b76410aa3f7c5e3649d8d66cf10'
+            '898219c2ce50efe5321b2eb0e1c6ee2b2402fbbb602440e9409248ffa863d9ce')
+sha256sums_x86_64=('661053d91728b5f713b4c23aadd5f85815912582bfc8d7fc84c4ad15255b8632')
+sha256sums_aarch64=('661053d91728b5f713b4c23aadd5f85815912582bfc8d7fc84c4ad15255b8632')
 
 package() {
   cd "${srcdir}/" || exit
