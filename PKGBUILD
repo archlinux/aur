@@ -1,8 +1,8 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=emailctl-bin
-pkgver=0.1.2
-pkgrel=2
+pkgver=0.1.3
+pkgrel=1
 pkgdesc='Rust email CLI with Gmail OAuth and generic IMAP/SMTP support'
 arch=(x86_64)
 url='https://github.com/LIghtJUNction/emailctl'
@@ -11,7 +11,7 @@ provides=(emailctl)
 conflicts=(emailctl)
 depends=(openssl)
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/emailctl-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('827132bdb1574bfe71a040c48faa331c1b7bb197b19463fc9a4c068f7ad0b1e4')
+sha256sums_x86_64=('0c2872b28260666cf4f42ebe157955837422d6ef607092f95461c43511e19cb9')
 
 package() {
     cd "emailctl-$pkgver-$CARCH-unknown-linux-gnu"
