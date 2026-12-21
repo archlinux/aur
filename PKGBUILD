@@ -8,7 +8,7 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=mythtv-git
-pkgver=36.0.r13.gababe58
+pkgver=36.0.r48.gc41447a
 pkgrel=1
 pkgdesc="A Homebrew PVR project (Stable '-fixes' branch)"
 arch=('x86_64')
@@ -34,6 +34,7 @@ depends=(
     'libxml2'
     'libxrandr'
     'libzip'
+    'mariadb-libs'
     'qt5-script'
     'qt5-webengine'
     'soundtouch'
@@ -46,7 +47,6 @@ makedepends=(
     'git'
     'libcdio'
     'libcec'
-    'libmariadbclient'
     'lirc'
     'nasm'
     'perl-dbd-mysql'
@@ -100,6 +100,12 @@ sha256sums=(
 pkgver() {
   cd "$srcdir/mythtv/mythtv"
   printf "%s" "$(git describe --long --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')"
+}
+
+prepare() {
+  cd "$srcdir/mythtv/mythtv/external/FFmpeg"
+  # FFmpeg 8538c65: Vulkan-Headers 1.4.370 no longer define the portability subset extension's name.
+  sed -i 's/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/"VK_KHR_portability_subset"/' libavutil/hwcontext_vulkan.c
 }
 
 build() {
