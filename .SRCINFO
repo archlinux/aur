@@ -1,6 +1,6 @@
 pkgbase = zeiger-bin
-	pkgdesc = Phone as trackpad, keyboard and clipboard - one command, QR scan, no tray GUI (beta binary)
-	pkgver = 0.9.2_beta
+	pkgdesc = Phone as trackpad, keyboard and clipboard - one command, QR scan, no tray GUI (binary)
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/frsaghna/zeiger
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = zeiger-bin
 	conflicts = zeiger
 	options = !debug
 	options = !strip
-	source = zeiger-linux-x86_64-0.9.2_beta::https://github.com/frsaghna/zeiger/releases/download/v0.9.2-beta/zeiger-linux-x86_64
-	source = LICENSE-0.9.2_beta::https://raw.githubusercontent.com/frsaghna/zeiger/v0.9.2-beta/LICENSE
-	sha256sums = 0a3e3e64c044c20d028f9db819b3c3b81f495c2bbbcb02dec6fb6cc086ce6210
+	source = zeiger-linux-x86_64-0.10.0::https://github.com/frsaghna/zeiger/releases/download/v0.10.0/zeiger-linux-x86_64
+	source = LICENSE-0.10.0::https://raw.githubusercontent.com/frsaghna/zeiger/v0.10.0/LICENSE
+	sha256sums = b62d21feb748560cb8b3e22a39840b8b128b36e066fa361cfdffd46b438259cb
 	sha256sums = 0c813d96598275718e584db45e901d7ecd36cca49079389aa8b6ded1d546e5da
 
 pkgname = zeiger-bin
