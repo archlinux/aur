@@ -2,7 +2,7 @@
 
 pkgname=atomdrift-scan-bin
 _binary_name=atomscan
-pkgver=3.0.0_rc.4
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="0-day malware detection for binaries, source & scripts (that doesn't suck)"
 arch=('x86_64')
@@ -20,8 +20,8 @@ optdepends=(
   "rizin: binary disassembly and import/export analysis"
 )
 conflicts=(atomdrift-scan)
-source=("${url}/releases/download/v${pkgver//_/-}/${_binary_name}-${pkgver//_/-}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('7e29a3ad9ea030aacf3c6b38ad2d4de5fedb566117c108ea9856b31a61650eaf')
+source=("${url}/releases/download/v${pkgver}/${_binary_name}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('7df030c99f22933530a3b38ab2cbb123a63b96e69651da3aa0156219ae148638')
 
 package() {
   install -Dm755 ${_binary_name} "${pkgdir}/usr/bin/${_binary_name}"
