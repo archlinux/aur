@@ -9,7 +9,7 @@ license=('GPL-2.0-or-later')
 depends=('opencie-pkcs11' 'gtk3' 'pcsclite')
 makedepends=('fvm' 'clang' 'cmake' 'ninja' 'pkgconf' 'git' 'patchelf')
 # Flutter SDK version to build with (matches upstream CI); fetched via fvm.
-_flutter=3.50.3 # renovate: datasource=github-tags depName=flutter/flutter
+_flutter=3.50.4 # renovate: datasource=github-tags depName=flutter/flutter
 source=("$pkgname-$pkgver.tar.gz::https://github.com/M0Rf30/opencie/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('1f3eeb2029a7b46c9524de9d9fc22c8e7adc87aa46edd9c956d35d18f16fd74f')
 
