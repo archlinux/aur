@@ -17,7 +17,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk-cuda
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — CUDA flavor, upstream release binaries'
 arch=(x86_64)
@@ -36,7 +36,7 @@ source=("LICENSE::$url/raw/v$pkgver/LICENSE" 'c0wrk.desktop' 'c0wrk.png')
 sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '7004f261089ce6744435156a4c6952e2d4d87ad6eec1a1a9af347ae6a1f76938')
 
 source_x86_64=("c0wrk-desktop-$pkgver-linux-amd64-cuda13.tar.gz::$url/releases/download/v$pkgver/c0wrk-desktop-linux-amd64-cuda13.tar.gz")
-sha256sums_x86_64=('a6da631dcf2ac01ad723acd98ac0baa185a4d6ec5d9a3f9d74df5c69a84adb21')
+sha256sums_x86_64=('229d8da53a93e2a9a3c09c1b451e588b86ac1601adcdee4e6af4e5d8b5b47fa9')
 
 package() {
   cd "$srcdir"
