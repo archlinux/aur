@@ -1,6 +1,6 @@
 pkgbase = catchlight-bin
 	pkgdesc = Realtime 2.5D character animation editor
-	pkgver = 0.13.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/hyperlogue/catchlight
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = catchlight-bin
 	provides = catchlight
 	conflicts = catchlight
 	options = !debug
-	source_x86_64 = catchlight-bin-0.13.0-x86_64.tar.gz::https://github.com/hyperlogue/catchlight/releases/download/v0.13.0/catchlight-editor-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 719becddf3c0a24b29dad8f22d64ed048edcec62b4f989086ed7db58e85b7cd5
-	source_aarch64 = catchlight-bin-0.13.0-aarch64.tar.gz::https://github.com/hyperlogue/catchlight/releases/download/v0.13.0/catchlight-editor-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3139de395442813d8cbd8f6774080c273830abf81b5a0a8480d53cd33b837afb
+	source_x86_64 = catchlight-bin-0.14.0-x86_64.tar.gz::https://github.com/hyperlogue/catchlight/releases/download/v0.14.0/catchlight-editor-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = dbf9d72f849f534bab304bcc7bab0d80c07af2d7fdd07423bb53a6c1ea755c7b
+	source_aarch64 = catchlight-bin-0.14.0-aarch64.tar.gz::https://github.com/hyperlogue/catchlight/releases/download/v0.14.0/catchlight-editor-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = dd815e6154303cf7da35d671dd2073ae4b7fe60d304b07d83518a00cb870b3a5
 
 pkgname = catchlight-bin
