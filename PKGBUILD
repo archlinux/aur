@@ -14,9 +14,9 @@
 # releases of one day sort in the order they were made.
 pkgname=hottyterm-bin
 _pkgname=hottyterm
-pkgver=26.12.21.r370.2bbb3d6
+pkgver=26.12.21.r371.1d9453c
 pkgrel=1
-_release=26.12.21-dev.2bbb3d6
+_release=26.12.21-dev.1d9453c
 pkgdesc="A fork of Ghostty with native hotty 0.13 (HTML over the TTY)"
 arch=('x86_64')
 url="https://github.com/neuroplastio/hottyterm"
@@ -29,7 +29,7 @@ conflicts=("$_pkgname")
 # debug package.
 options=('!strip' '!debug')
 source_x86_64=("hottyterm-${_release}-linux-${CARCH}.tar.gz::https://github.com/neuroplastio/hottyterm/releases/download/${_release}/hottyterm-${_release}-linux-${CARCH}.tar.gz")
-sha256sums_x86_64=('608856d7c185db828281416e73fd49b89075c3b6db6aa3c227fe859fc853a61f')
+sha256sums_x86_64=('25dc6a10b3f08f9835eaa82fec01c759446341df1929001b434628fa578fcf71')
 
 package() {
   local id=io.github.neuroplastio.hottyterm f
