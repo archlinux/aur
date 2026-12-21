@@ -1,6 +1,6 @@
 pkgbase = iceshrimp.net-git
 	pkgdesc = Decentralized and federated social networking service, implementing the ActivityPub standard
-	pkgver = 2026.1.beta.r492.gb9e607be
+	pkgver = 2026.2.beta.r2.g7a0286a0
 	pkgrel = 1
 	url = https://iceshrimp.dev/iceshrimp/iceshrimp.net
 	install = iceshrimp.net.install
