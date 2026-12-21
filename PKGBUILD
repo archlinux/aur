@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=howdy-next
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="Modern C++ reimplementation of Howdy facial authentication on Linux"
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ source=(
 	"polkit-agent-helper-howdy.conf"
 )
 b2sums=(
-	'ba495a7b14d3a0f6101e9b1e8ef32d05e325840a983c3adf402af9aefc3abd6fc2c62a20d6e1b815443b2c34aca9869c1e6e8a82bb893a71fd35ec7d2eec9559'
+	'8dad64599e8a7f6a46888f22b9b7c9e468e6ac777cac28ee22fec82470bf48cd615ccf4609cff106598cdc4e6351c03a557d087fd8c560b2b499052f3599a386'
 	'ac6c1a82d6b4a00e4d518ad49592d5eb0aa4590e6c584328230fe875af0604b56861235cfbf9cd8a93bc9f1130eafb02392705cfa3a247770eb013da8576922b'
 )
 

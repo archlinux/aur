@@ -1,6 +1,6 @@
 pkgbase = howdy-next
 	pkgdesc = Modern C++ reimplementation of Howdy facial authentication on Linux
-	pkgver = 3.5.0
+	pkgver = 3.5.1
 	pkgrel = 1
 	url = https://github.com/nathawatc/howdy-next
 	install = howdy-next.install
@@ -23,9 +23,9 @@ pkgbase = howdy-next
 	conflicts = howdy
 	conflicts = howdy-next-git
 	backup = etc/howdy/config.ini
-	source = howdy-next-3.5.0.tar.gz::https://github.com/nathawatc/howdy-next/archive/refs/tags/v3.5.0.tar.gz
+	source = howdy-next-3.5.1.tar.gz::https://github.com/nathawatc/howdy-next/archive/refs/tags/v3.5.1.tar.gz
 	source = polkit-agent-helper-howdy.conf
-	b2sums = ba495a7b14d3a0f6101e9b1e8ef32d05e325840a983c3adf402af9aefc3abd6fc2c62a20d6e1b815443b2c34aca9869c1e6e8a82bb893a71fd35ec7d2eec9559
+	b2sums = 8dad64599e8a7f6a46888f22b9b7c9e468e6ac777cac28ee22fec82470bf48cd615ccf4609cff106598cdc4e6351c03a557d087fd8c560b2b499052f3599a386
 	b2sums = ac6c1a82d6b4a00e4d518ad49592d5eb0aa4590e6c584328230fe875af0604b56861235cfbf9cd8a93bc9f1130eafb02392705cfa3a247770eb013da8576922b
 
 pkgname = howdy-next
