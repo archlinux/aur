@@ -1,12 +1,12 @@
 pkgbase = pv-migrate-bin
 	pkgdesc = CLI tool to easily migrate Kubernetes persistent volumes
-	pkgver = 3.8.0
+	pkgver = 3.9.0
 	pkgrel = 1
 	url = https://github.com/utkuozdemir/pv-migrate
 	arch = x86_64
 	license = Apache
 	provides = pv-migrate
-	source = https://github.com/utkuozdemir/pv-migrate/releases/download/v3.8.0/pv-migrate_v3.8.0_linux_x86_64.tar.gz
-	sha256sums = 8bb14641fc4d7e0b0d6f555d106a3c639ba05ed7f0df95502a879f225a9f364b
+	source = https://github.com/utkuozdemir/pv-migrate/releases/download/v3.9.0/pv-migrate_v3.9.0_linux_x86_64.tar.gz
+	sha256sums = c46b28288abcfba8b7754a80d0b738e210b18eadb52734175eee7e19d360426c
 
 pkgname = pv-migrate-bin
