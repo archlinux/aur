@@ -7,7 +7,7 @@ _obs_studio=obs-studio
 pkgbase=obs-rust-git
 _pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-git" "$_obs_studio-rust-plugin-browser-git")
-pkgver=1.1.0beta.20261220.r25.g1909a41
+pkgver=1.1.0.r40.g1909a41
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -68,7 +68,7 @@ prepare() {
 
 pkgver() {
   cd "$_pkgbase"
-  git describe --long --abbrev=7 --tags --match="$_obs_studio-rust-v*" |
+  git describe --long --abbrev=7 --tags --match="$_obs_studio-rust-v*" --exclude '*-beta.*' |
     sed 's/^.*-v//;s/-\(alpha\|beta\|rc\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
