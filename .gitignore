@@ -1,0 +1,7 @@
+Tern-*.tar.gz
+
+# makepkg
+/pkg/
+/src/
+*.pkg.tar.*
+*.log
