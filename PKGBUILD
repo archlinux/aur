@@ -2,7 +2,7 @@
 
 _name=fintech
 pkgname=python-$_name
-pkgver=8.0.1
+pkgver=8.0.2
 pkgrel=1
 pkgdesc='Finance tech: SEPA, EBICS & more'
 arch=(any)
@@ -18,7 +18,7 @@ optdepends=(
 makedepends=(python-installer)
 _wheel="${_name/-/_}-$pkgver-cp3$_pyminor-none-any.whl"
 source=("https://files.pythonhosted.org/packages/cp3$_pyminor/${_name::1}/$_name/$_wheel")
-sha256sums=('4ab71f338965a492b64be6d2f3bd29c673f9671185dae59183044166a37abf13')
+sha256sums=('dd3cf1f953b60d079c3324fd64f20362f2207da55790030fa225e780636895f9')
 noextract=("$_wheel")
 
 package() {
