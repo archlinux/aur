@@ -3,7 +3,7 @@
 
 pkgname=adguardhome-bin
 _name=${pkgname%-bin}
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='Network-wide ads and trackers blocking DNS server'
 arch=(armv7h aarch64 pentium4 powerpc64le riscv64 x86_64)
@@ -21,12 +21,12 @@ source_riscv64=(AdGuardHome-$pkgver-riscv64.tar.gz::$url/releases/download/v$pkg
 source_x86_64=(AdGuardHome-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/AdGuardHome_linux_amd64.tar.gz)
 sha256sums=('b3763af1dae4d32645f3489cde5f07c919c7de9c76495a87268410347c67b873'
             'cdbb882eb167461418ea7ea5cca65d32fd018a231ac1a8bb7f3e7140345c8cf1')
-sha256sums_armv7h=('4b201f55f605b628f0e6a0d212fdafe34bc4fcf1a366fd67820a7c1823e331d2')
-sha256sums_aarch64=('811d8c8a0ef66cc2950b98b0becf62d2f065b0306d2d8b5fba4f60c763ea0835')
-sha256sums_pentium4=('c8304da5d6485d44a7ebd5a494f86ec26320a9c3dd2d80a7b28cf43b4c36aa10')
-sha256sums_powerpc64le=('6034c09949fdcdf7560483346f94db728338ec86b6e0713bdab84158295b9628')
-sha256sums_riscv64=('481e0724f1bef32cf4b6b92799270157fbc208bc106393b6b073e3eeb5c2f1dd')
-sha256sums_x86_64=('65272303eebdbf85f12a752e3c6e779c2761aa77f98ee03f9ff20134314fec2c')
+sha256sums_armv7h=('08616f8bc62a696c9b7fc0514a217fbdfcf6114c194f7e6ce2e009c2367e37b7')
+sha256sums_aarch64=('87ccc0d235f4d6b1746ca173d4df9e6badda0a03ff91c499c4bf6d2df78cee45')
+sha256sums_pentium4=('e60a6157c23b529b92c823d2796a00f77baaeb753ba58e4e4790f9b8472968e8')
+sha256sums_powerpc64le=('d5a5dccf443a133ed6b92e0e123e67ea6ab6328f4acf5a3579c4b8195a680108')
+sha256sums_riscv64=('946f48a2cd60980fc69b23e1a3d701f68ab1bab0a809bbbc751684e51032360d')
+sha256sums_x86_64=('a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e')
 
 package() {
     install -Dm755 AdGuardHome/AdGuardHome "$pkgdir/usr/bin/$_name"
