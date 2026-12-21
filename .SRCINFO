@@ -1,19 +1,19 @@
 pkgbase = animu-bin
 	pkgdesc = An easy to use desktop application for watching anime.
-	pkgver = 0.8.8
+	pkgver = 0.8.9
 	pkgrel = 1
 	url = https://github.com/Owca525/animu
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = imagemagick
-	provides = animu=0.8.8
+	depends = electron45
+	provides = animu=0.8.9
 	conflicts = animu
-	source = animu-0.8.8.deb::https://github.com/Owca525/animu/releases/download/v0.8.8/animu-0.8.8.deb
+	source = animu-0.8.9.deb::https://github.com/Owca525/animu/releases/download/v0.8.9/animu-0.8.9.deb
 	source = animu.js
 	source = animu.sh
-	sha256sums = fe6838042053550ca5ad22c3dff0fff17978dc92c2370a8f1ba27bcbdc681430
+	sha256sums = 84c55fb21cf9c558c413de57eecd48a40e401e0f20424c0628056dba971be052
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = animu-bin
-	depends = electron
