@@ -1,7 +1,7 @@
 pkgbase = mpv-omniphony
 	pkgdesc = mpv with the orender spatial audio decoder (object rendering via liborender)
 	pkgver = 0.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mgth/mpv-omniphony
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -12,6 +12,7 @@ pkgbase = mpv-omniphony
 	depends = ffmpeg>=2:9.0
 	depends = libass
 	depends = libplacebo>=7.387.0
+	depends = libdisplay-info
 	depends = luajit
 	depends = libx11
 	depends = mesa
@@ -24,6 +25,7 @@ pkgbase = mpv-omniphony
 	depends = libswscale.so
 	depends = libass.so
 	depends = libplacebo.so
+	depends = libdisplay-info.so
 	optdepends = harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin
 	provides = mpv=1:0.42.0
 	provides = libmpv.so=2-64

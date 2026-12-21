@@ -17,16 +17,16 @@ _tag=v0.8.0              # mpv-omniphony release tag
 _forktag=orender-v0.8.0  # mgth/mpv tag that release builds: MPV_FORK_STABLE_TAG of mpv-fork.env at $_tag
 _mpvver=0.42.0           # upstream mpv release the fork tag is based on (without the 'v')
 pkgver=0.8.0             # $_tag without the 'v' (hyphens, if any, become '.')
-pkgrel=1
+pkgrel=2
 pkgdesc="mpv with the orender spatial audio decoder (object rendering via liborender)"
 arch=('x86_64')
 url="https://github.com/mgth/mpv-omniphony"
 license=('GPL-3.0-or-later')
-# ffmpeg, libass and libplacebo are declared twice on purpose: once as packages
+# ffmpeg, libass, libplacebo and libdisplay-info are listed both as packages
 # (so the right provider gets pulled in) and once as bare sonames. makepkg's
 # find_libdepends() rewrites every bare `.so` entry into `name.so=MAJOR-64`
 # read from the binaries actually built here (e.g. libavcodec.so=63-64), so a
-# soname bump in ffmpeg/libass/libplacebo makes pacman refuse the upgrade until
+# soname bump in any of them makes pacman refuse the upgrade until
 # this package is rebuilt, instead of letting the installed mpv break.
 # This is not hypothetical: 0.4.2-1 was built against ffmpeg 8 (libavcodec.so.62),
 # ffmpeg 9 landed, pacman said nothing, and /usr/bin/mpv died at startup with
@@ -40,13 +40,13 @@ license=('GPL-3.0-or-later')
 # With both, this package does what mpv-omniphony-fel was a separate package
 # for. It links the distribution's libplacebo as it is: the patch of
 # patches-libplacebo/ (FP16 for externally managed color) is not applied here.
-# Only mpv's mandatory libraries are listed as sonames; feature-dependent ones
-# (libbluray, libcdio, lcms2...) vary with what is present at build time and
-# would just warn on builds that skip them.
-depends=('orender>=0.8.0' 'ffmpeg>=2:9.0' 'libass' 'libplacebo>=7.387.0' 'luajit' 'libx11' 'mesa'
+# mpv uses libdisplay-info for DRM. The 0.3 to 0.4 upgrade broke both
+# mpv and libmpv when this dependency was left to build-time detection.
+depends=('orender>=0.8.0' 'ffmpeg>=2:9.0' 'libass' 'libplacebo>=7.387.0'
+         'libdisplay-info' 'luajit' 'libx11' 'mesa'
          'libavcodec.so' 'libavdevice.so' 'libavfilter.so' 'libavformat.so'
          'libavutil.so' 'libswresample.so' 'libswscale.so'
-         'libass.so' 'libplacebo.so')
+         'libass.so' 'libplacebo.so' 'libdisplay-info.so')
 optdepends=('harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin')
 makedepends=('meson' 'ninja' 'python')
 # Match the repo mpv's epoch (1:) so `mpv>=1:x` dependencies resolve, and
