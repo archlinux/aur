@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sonora-tui-bin
-pkgver=0.37.1
+pkgver=0.38.0
 pkgrel=1
 pkgdesc="A terminal music player for TIDAL, Spotify, Apple Music, Deezer, YouTube Music, Subsonic"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/sonora-tui-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/sonora-tui-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('00c403703510b50dc714ab50f5ba11cb928e688129577cd116f4269b7ba6e96a')
-sha256sums_aarch64=('b1a4f58873e759a202f4d8bdfcfc8a8919626e8244312e97ae74f4be721ffec8')
+sha256sums_x86_64=('d9b479468f8ee6ff56ed7f39d46b84204541a2e673567100f37e9979d0c892c4')
+sha256sums_aarch64=('1e5ee09ccb68f5c377604e82a62572c5f1d053b065f2f95a8cc0cf733a2aad68')
 
 package() {
   local _dir
