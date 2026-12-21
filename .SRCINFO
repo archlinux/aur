@@ -1,7 +1,7 @@
 pkgbase = fluffychat-bin
 	pkgdesc = Open. Nonprofit. Cute. Easy to use (matrix) messenger. Secure and decentralized.
-	pkgver = 2.11.6
-	pkgrel = 2
+	pkgver = 2.12.0
+	pkgrel = 1
 	url = https://fluffychat.im/
 	arch = x86_64
 	license = AGPL3
@@ -15,7 +15,7 @@ pkgbase = fluffychat-bin
 	optdepends = kdialog: for flutter_file_picker
 	provides = fluffychat
 	conflicts = fluffychat
-	source_x86_64 = fluffychat-v2.11.6_x86_64.tar.gz::https://github.com/krille-chan/fluffychat/releases/download/v2.11.6/fluffychat-linux-x64.tar.gz
-	sha256sums_x86_64 = e9b56bd58bcc597125c4576a1e6a9a274bfb214d9a4fba4666192e32d9880ad2
+	source_x86_64 = fluffychat-v2.12.0_x86_64.tar.gz::https://github.com/krille-chan/fluffychat/releases/download/v2.12.0/fluffychat-linux-x64.tar.gz
+	sha256sums_x86_64 = 5e9ffe4b177eba44a4fa78448d27d46d00373ddcfe2fb0e036d1e1039f906783
 
 pkgname = fluffychat-bin
