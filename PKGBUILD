@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=bazel-diff
-pkgver=86.0.0
+pkgver=87.0.0
 pkgrel=1
 pkgdesc='Determine impacted Bazel targets between two revisions'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('bazel: generate target hashes of a workspace'
             'git: partial graph hashing and the serve command')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('417c16009e567eced5ae5754b3cc8ecfb244eab718111d2fec630078cfae24eb')
+sha256sums=('b1e4d22002be0a5f166b76e68ce3a25681fa9d77bcac9e993c786409d3b9068f')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
