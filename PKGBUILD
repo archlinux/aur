@@ -6,7 +6,7 @@ set -u
 _pkgname='littler'
 pkgname="${_pkgname}"
 #pkgname+='-git'
-pkgver='0.3.23'
+pkgver='0.3.24'
 pkgrel=1
 pkgdesc='a hash-bang and simple command line pipe front end for GNU R'
 arch=('i686' 'x86_64')
@@ -17,13 +17,14 @@ license=('GPL-2.0-or-later')
 #groups=('science')
 depends=('glibc')
 makedepends=('make' 'r')
+options=('!debug')
 _giturl="https://github.com/eddelbuettel/${_pkgname}"
 source=("https://cran.r-project.org/src/contrib/littler_${pkgver}.tar.gz")
 #source=("${_pkgname}-${pkgver}.tar.gz::${_giturl}/archive/${pkgver}.tar.gz")
 #source=("http://dirk.eddelbuettel.com/code/littler/${pkgname}_${pkgver}.tar.gz")
 #source=("http://http.debian.net/debian/pool/main/l/littler/littler_0.2.3.orig.tar.gz")
-md5sums=('2b59a79ed011e040a5018bc07ba53041')
-sha256sums=('c7d47e41589123d559e54d11999902bb86c5799e12777586638b99b54526110c')
+md5sums=('10861b11a07e27cef49e6b0e7be83458')
+sha256sums=('73d367b1d030c5c47b5aca63eec40a8dafb84e3e10c669d93c70ef2d6994d83d')
 
 if [ "${pkgname%-git}" != "${pkgname}" ]; then # this is easily done with case
   _srcdir="${_pkgname}"
