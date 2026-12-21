@@ -1,6 +1,6 @@
 pkgbase = linux-mnt-reform-rc-bin
 	pkgver = 7.4.rc7.reform1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cetola/mnt-build
 	arch = aarch64
 	arch = x86_64
@@ -14,11 +14,13 @@ pkgbase = linux-mnt-reform-rc-bin
 	source = mnt-reform-rc-initramfs.hook
 	source = mnt-reform-rc-initramfs.sh
 	source = mnt-reform-rc-extlinux
+	source = mnt-reform-display.conf
 	sha256sums = e1fdb3a49865a0b4e4526c035a572181105b20c48102a79e3b3707f9916c5602
 	sha256sums = 2e645ac7eeb7cffee66f3bf01c50b33fb7d22d73e6ae22962d12b97d44a25d10
 	sha256sums = f61ab5d6b9a6914fe5b458678bc711262f19b711a0104924ec7f4a238396fb1c
 	sha256sums = 0d36ca00044217cbb87e71014017f8a7f04da4de2f8576fca5716f953f19d36f
 	sha256sums = ed7a95ce5a00ee7aeae02130ea0b2a74bd3b69c85154024b2cd139bc3e91e4c3
+	sha256sums = b363a1773b49d81b8d333eb842b11e34ed3478bf36157d0a84de161668a71a23
 	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc7.reform1-aarch64/kernel-7.4-rc7.reform1-aarch64.tar.gz
 	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc7.reform1-aarch64/headers-7.4-rc7.reform1-aarch64.tar.gz
 	sha256sums_aarch64 = 7bc0fde53482ef2e483298607550c4f2ca0b6c64ce369692cf69124aa1dd086e
@@ -44,4 +46,4 @@ pkgname = linux-mnt-reform-rc-bin
 pkgname = linux-mnt-reform-rc-bin-headers
 	pkgdesc = Header files and scripts for building modules for linux-mnt-reform-rc-bin kernel
 	depends = perl
-	depends = linux-mnt-reform-rc-bin=7.4.rc7.reform1-1
+	depends = linux-mnt-reform-rc-bin=7.4.rc7.reform1-2

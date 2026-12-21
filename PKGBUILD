@@ -4,7 +4,7 @@
 pkgbase=linux-mnt-reform-rc-bin
 pkgname=('linux-mnt-reform-rc-bin' 'linux-mnt-reform-rc-bin-headers')
 pkgver=7.4.rc7.reform1
-pkgrel=1
+pkgrel=2
 _tagver="${pkgver/.rc/-rc}"
 _base="${_tagver%%.reform*}"          # 7.4-rc5
 _core="${_base%%-*}"                  # 7.4
@@ -21,6 +21,7 @@ source=(
   'mnt-reform-rc-initramfs.hook'
   'mnt-reform-rc-initramfs.sh'
   'mnt-reform-rc-extlinux'
+  'mnt-reform-display.conf'
 )
 source_aarch64=(
   "https://github.com/cetola/mnt-build/releases/download/pre-${_tagver}-aarch64/kernel-${_tagver}-aarch64.tar.gz"
@@ -40,6 +41,7 @@ sha256sums=(
   'f61ab5d6b9a6914fe5b458678bc711262f19b711a0104924ec7f4a238396fb1c'
   '0d36ca00044217cbb87e71014017f8a7f04da4de2f8576fca5716f953f19d36f'
   'ed7a95ce5a00ee7aeae02130ea0b2a74bd3b69c85154024b2cd139bc3e91e4c3'
+  'b363a1773b49d81b8d333eb842b11e34ed3478bf36157d0a84de161668a71a23'
 )
 sha256sums_aarch64=(
   '7bc0fde53482ef2e483298607550c4f2ca0b6c64ce369692cf69124aa1dd086e'
@@ -106,6 +108,9 @@ package_linux-mnt-reform-rc-bin() {
 
   install -Dm755 "$srcdir/mnt-reform-rc-initramfs.sh" \
     "$pkgdir/usr/lib/linux-mnt-reform-rc-bin/mnt-reform-rc-initramfs.sh"
+
+  install -Dm644 "$srcdir/mnt-reform-display.conf" \
+    "$pkgdir/usr/lib/dracut/dracut.conf.d/40-mnt-display-rc.conf"
 }
 
 package_linux-mnt-reform-rc-bin-headers() {
