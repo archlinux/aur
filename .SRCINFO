@@ -1,6 +1,6 @@
 pkgbase = cpplayer-bin
 	pkgdesc = Cross-platform music player (Material 3 Expressive) - prebuilt binaries
-	pkgver = 2.9.1
+	pkgver = 2.10.0
 	pkgrel = 1
 	url = https://github.com/Aurora-Nasa-1/CPPlayer-KMP
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = cpplayer-bin
 	depends = libxi
 	provides = cpplayer
 	conflicts = cpplayer
-	source = CPPlayer-2.9.1-linux-x64.tar.gz::https://github.com/Aurora-Nasa-1/CPPlayer-KMP/releases/download/v2.9.1/CPPlayer-2.9.1-linux-x64.tar.gz
-	sha256sums = 7df14583a221c39e855d8d465fd643f055316a6b2e10c55d642fe08dff36aa68
+	source = CPPlayer-2.10.0-linux-x64.tar.gz::https://github.com/Aurora-Nasa-1/CPPlayer-KMP/releases/download/v2.10.0/CPPlayer-2.10.0-linux-x64.tar.gz
+	sha256sums = 9f13117f7cf81d439643efad0c4e8d86ddc3ba5e828e99b0a100e225c401a2fb
 
 pkgname = cpplayer-bin
