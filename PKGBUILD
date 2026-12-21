@@ -4,7 +4,7 @@
 
 _appname=oxfmt
 pkgname=${_appname}-bin
-pkgver=0.83.0
+pkgver=0.84.0
 oxfmt_pkgver=${pkgver}
 pkgrel=1
 pkgdesc="Oxfmt is a high-performance formatter for the JavaScript ecosystem"
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_github_url_raw}/README.md"
 source_x86_64=("${_binary_x86_64}-$pkgver.tar.gz::${_github_url}/${_binary_x86_64}.tar.gz")
 source_aarch64=("${_binary_aarch64}-$pkgver.tar.gz::${_github_url}/${_binary_aarch64}.tar.gz")
 
-sha256sums=('51a70dc4077a418dc58ab1036dbd504d21f4a93aa53ab997e4c458d058b1806e'
+sha256sums=('5294acada339ca812a6fa4f6b6a32ce62d0efe7f2335aac02fd2e6cecb96981b'
             '95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3')
-sha256sums_x86_64=('a5c76f580e4f57e4a853af57b6d4d8a217b1be25ad1736f5887fd64b62cd7df9')
-sha256sums_aarch64=('d5b0030d10f176c8cef7ebdab6a8c872f56e2290814cf19b05fa73a2b353ffb3')
+sha256sums_x86_64=('7e80198fcf4a3f93989615cea0d0d3f06987dd71595a676f9c92330571e44ade')
+sha256sums_aarch64=('b7d94cac8eaa08a7c2cb5ead923e468f04867355e1eb0fdf428cde39ab8d8143')
 
 package() {
     local _binary_var="_binary_${CARCH}"
