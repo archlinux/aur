@@ -1,8 +1,8 @@
 # Maintainer: neilg <neil.r.green+aur@gmail.com>
 # Contributor: Julien Nicoulaud <julien.nicoulaud@gmail.com>
 pkgname=yourkit
-_version=2026.9
-_build=149
+_version=2026.12
+_build=87
 pkgver=${_version}.b${_build}
 pkgrel=1
 pkgdesc="Java CPU and memory profiler."
@@ -24,9 +24,9 @@ source=(
   yourkit-yjp.desktop
   yourkit.sh
 )
-sha256sums_x86_64=('bd51af153b6791e47db05e43ff4e38cc4cf5fc30bfb8577e99cd16fce2761af1')
+sha256sums_x86_64=('ef9877a5500382aed2b2c5b9222e727c8ac6c14b67c6c38f129c1d29856747a5')
 sha256sums_i686=("${sha256sums_x86_64[@]}") # Same as sha256sums_x86_64
-sha256sums_aarch64=('34646b835f326e267a3b1618bf2d1ff91f332e09fcac54a7573c7927ba18cdb0')
+sha256sums_aarch64=('a65ca6da31a5a3bc83d22f26cd9fe15847651d9549e508d83f6968b9baa24a43')
 sha256sums=('b071670d8264f4ec8c61d83f3717e83c7c87873c678a75d60670a002e185373d'
             '6fc9612a76e2b50bb84130b0c40fcaccd04fe513e23ced398e707087459cc50e')
 

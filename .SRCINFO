@@ -1,6 +1,6 @@
 pkgbase = yourkit
 	pkgdesc = Java CPU and memory profiler.
-	pkgver = 2026.9.b149
+	pkgver = 2026.12.b87
 	pkgrel = 1
 	url = http://www.yourkit.com
 	arch = i686
@@ -17,11 +17,11 @@ pkgbase = yourkit
 	source = yourkit.sh
 	sha256sums = b071670d8264f4ec8c61d83f3717e83c7c87873c678a75d60670a002e185373d
 	sha256sums = 6fc9612a76e2b50bb84130b0c40fcaccd04fe513e23ced398e707087459cc50e
-	source_i686 = https://download.yourkit.com/yjp/2026.9.149/YourKit-Java-Profiler-2026.9.149-x64.zip
-	sha256sums_i686 = bd51af153b6791e47db05e43ff4e38cc4cf5fc30bfb8577e99cd16fce2761af1
-	source_x86_64 = https://download.yourkit.com/yjp/2026.9.149/YourKit-Java-Profiler-2026.9.149-x64.zip
-	sha256sums_x86_64 = bd51af153b6791e47db05e43ff4e38cc4cf5fc30bfb8577e99cd16fce2761af1
-	source_aarch64 = https://download.yourkit.com/yjp/2026.9.149/YourKit-Java-Profiler-2026.9.149-arm64.zip
-	sha256sums_aarch64 = 34646b835f326e267a3b1618bf2d1ff91f332e09fcac54a7573c7927ba18cdb0
+	source_i686 = https://download.yourkit.com/yjp/2026.12.87/YourKit-Java-Profiler-2026.12.87-x64.zip
+	sha256sums_i686 = ef9877a5500382aed2b2c5b9222e727c8ac6c14b67c6c38f129c1d29856747a5
+	source_x86_64 = https://download.yourkit.com/yjp/2026.12.87/YourKit-Java-Profiler-2026.12.87-x64.zip
+	sha256sums_x86_64 = ef9877a5500382aed2b2c5b9222e727c8ac6c14b67c6c38f129c1d29856747a5
+	source_aarch64 = https://download.yourkit.com/yjp/2026.12.87/YourKit-Java-Profiler-2026.12.87-arm64.zip
+	sha256sums_aarch64 = a65ca6da31a5a3bc83d22f26cd9fe15847651d9549e508d83f6968b9baa24a43
 
 pkgname = yourkit
