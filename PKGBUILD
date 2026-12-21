@@ -3,7 +3,7 @@
 
 _pkgname=sone
 pkgname=sone-git
-pkgver=0.23.0.r328.g675e28d
+pkgver=0.24.0.r0.ge7e94e5
 pkgrel=1
 pkgdesc="Native Linux TIDAL client — lossless streaming with bit-perfect ALSA output (git)"
 arch=('x86_64')
