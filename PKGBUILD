@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=designcraft-private-bin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe InDesign 替代（排版出版），上游 storytold/designcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/designcraft/releases/download/v${pkgver}/designcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('f8c411aeceb168de3b4a4c70250ab41acb179675fa562ea6a6c752f19fa430e0')
+sha256sums=('1e998c66f640d94dca6d95ab175f030d403bdac6aa9c3285d9a352085fe8325e')
 
 package() {
   bsdtar -xf "$srcdir/designcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
