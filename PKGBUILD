@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-git
-pkgver=0.1.14.r0.ga13ad34bb8a0
+pkgver=0.1.15.r0.g90f028f8e89d
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=(
     'xdg-desktop-portal-gtk: file chooser for GTK-based desktops'
     'xdg-desktop-portal-kde: file chooser for KDE Plasma'
 )
-makedepends=('cmake>=3.28' 'ninja' 'qt6-tools' 'git')
+makedepends=('cmake>=3.28' 'ninja' 'qt6-tools' 'git' 'cppcheck')
 provides=('iput' 'iput-cli')
 conflicts=('iput' 'iput-bin' 'iput-cli' 'iput-cli-bin' 'iput-cli-git')
 options=('!debug')

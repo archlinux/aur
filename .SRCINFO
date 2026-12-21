@@ -1,6 +1,6 @@
 pkgbase = iput-git
 	pkgdesc = iPod sync tool for music and music videos
-	pkgver = 0.1.14.r0.ga13ad34bb8a0
+	pkgver = 0.1.15.r0.g90f028f8e89d
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/iput
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = iput-git
 	makedepends = ninja
 	makedepends = qt6-tools
 	makedepends = git
+	makedepends = cppcheck
 	depends = qt6-base>=6.8
 	depends = qt6-declarative>=6.8
 	depends = qt6-svg
