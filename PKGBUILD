@@ -18,7 +18,7 @@
 
 pkgname=uu-remote-official-bin-hyprland-patch
 _upstream_name=uuyc-hyprland-bridge
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Hyprland bridge plugin for official UU Remote (UU远程): PipeWire ScreenCast, virtual input & monitor D-Bus adapter'
 arch=('x86_64' 'aarch64')
@@ -29,6 +29,7 @@ depends=(
   'hyprland'
   'xdg-desktop-portal-hyprland'
   'pipewire'
+  'libpipewire'
   'glib2'
   'json-glib'
   'wayland'
@@ -49,7 +50,7 @@ source=(
   '90-uuyc-hyprland-bridge.hook'
 )
 sha256sums=(
-  'd9435b91e08abb1d82f23bbc0bd39fe3f047a457ecd41c50a596a18fe7534192'
+  'f1fffae4869591396fe48a60cefc0954e19837853b7d82d25b9152ea74518f32'
   'eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0'
 )
 
@@ -57,7 +58,8 @@ build() {
   cmake -S "${srcdir}/${_upstream_name}-${pkgver}" -B "${srcdir}/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DBUILD_SELFTEST=OFF
+    -DBUILD_SELFTEST=OFF \
+    -DBUILD_TESTS=OFF
   cmake --build "${srcdir}/build"
 }
 
