@@ -1,6 +1,6 @@
 pkgbase = insync
 	pkgdesc = An unofficial Dropbox, Google Drive, and OneDrive client that runs on Linux, with support for various desktops
-	pkgver = 3.9.11.60043
+	pkgver = 3.9.12.60053
 	pkgrel = 1
 	url = https://www.insynchq.com/downloads
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = insync
 	depends = libxcrypt
 	optdepends = lib32-libappindicator-gtk2: Required for tray icon in some configurations
 	options = !strip
-	source = http://cdn.insynchq.com/builds/linux/3.9.11.60043/insync_3.9.11.60043-noble_amd64.deb
+	source = http://cdn.insynchq.com/builds/linux/3.9.12.60053/insync_3.9.12.60053-noble_amd64.deb
 	source = insync@.service
 	source = insync.service
-	sha256sums = 7adca8fe8b9c76250e4687a70b028e5902b9f444a7cb260c87734a14c9ae1ff0
+	sha256sums = fd3e2ee63d752ac83229f2261098723b605a73817181a2e6b02dedb19ea970b6
 	sha256sums = cf276c1dbf1592ea63a21c2d61c75f7ad6ec3b13e87b3aaa331e9c14799f4598
 	sha256sums = 1432141539a6b3c5333631a2ee6696fab9bd2fe8770643bc670d95e4e96203e0
 
