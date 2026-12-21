@@ -1,7 +1,7 @@
 pkgbase = python-onnx-asr
 	pkgdesc = Speech recognition with ONNX models (Parakeet, Whisper, GigaAM and others)
 	pkgver = 0.12.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/istupakov/onnx-asr
 	arch = any
 	license = MIT
