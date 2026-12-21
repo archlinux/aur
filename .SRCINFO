@@ -1,6 +1,6 @@
 pkgbase = python-conda-libmamba-solver
 	pkgdesc = The libmamba based solver for conda.
-	pkgver = 26.10.1
+	pkgver = 26.12.0
 	pkgrel = 1
 	url = https://github.com/conda/conda-libmamba-solver
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-conda-libmamba-solver
 	depends = python-msgpack
 	depends = python-requests
 	depends = python-zstandard
-	source = python-conda-libmamba-solver-26.10.1.tar.gz::https://github.com/conda/conda-libmamba-solver/archive/refs/tags/26.10.1.tar.gz
-	sha256sums = 7cf8b8aa80316147ccc9ff1d512e5620ce4bf6ed1a3bb69f3d7da644708213cc
+	source = python-conda-libmamba-solver-26.12.0.tar.gz::https://github.com/conda/conda-libmamba-solver/archive/refs/tags/26.12.0.tar.gz
+	sha256sums = 118aff2d6c675e924d302a548a606141909b0e0a642d784721372bfebeb8eb16
 
 pkgname = python-conda-libmamba-solver
