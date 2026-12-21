@@ -1,5 +1,5 @@
 pkgname=rowtrail-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Local read-only visual explorer for SQLite databases'
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("rowtrail=$pkgver")
 conflicts=('rowtrail')
 options=('!strip' '!debug')
 source=("rowtrail-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/rowtrail-linux-x86_64.tar.gz")
-sha256sums=('8e25850be80d58c9a228378ddc2fe2256ba23ef5feffe92718f60ce04f56f43d')
+sha256sums=('a9de0ead625db4c260817d0891b1b5cdead721db5054f154c8a54f29cefe36c7')
 
 package() {
   install -Dm755 rowtrail "$pkgdir/usr/bin/rowtrail"
