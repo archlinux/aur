@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=memoh-bin
-pkgver=2026.12.10.1
+pkgver=2026.12.20.2
 pkgrel=1
 pkgdesc="Give your agent a cloud computer - cloud-first multi-agent platform where every agent has its own desktop, files and network, running 24/7"
 arch=('x86_64')
@@ -9,9 +9,9 @@ license=('custom')
 depends=('alsa-lib' 'avahi' 'dbus' 'gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
 optdepends=('libappindicator: system tray support')
 makedepends=('libarchive')
-_debver="2026.12.10-1"
+_debver="2026.12.20-2"
 source=("Memoh-${_debver}-linux-amd64.deb::https://desktopresource.memoh.ai/Memoh-${_debver}-linux-amd64.deb")
-sha256sums=('fdd0b8f62a41f24c499650e13e3955aaa6286b30034ee214ee09d2539ae52d70')
+sha256sums=('ed0698ee6e5a7d31a8a87c4672b3af674257529b738a129e21950674d71015a1')
 
 package() {
     # Dynamically select the data archive member in case the deb compression changes
