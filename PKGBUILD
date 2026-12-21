@@ -2,7 +2,7 @@
 
 pkgname="python-katharos"
 pkgdesc="A functional programming and concurrency library for Python"
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 
 _pypi_package=${pkgname##python-}
@@ -18,7 +18,7 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a9be2677d48706a5dcda9ec25f01883f14c74fa3d8419d2baf65f774dcfaf947')
+sha256sums=('ff4e6c4f42ce8d983b41afc677ce4b839a45562405bc0d416fa865c4513b7664')
 
 
 prepare() {
