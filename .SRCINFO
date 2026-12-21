@@ -1,12 +1,12 @@
 pkgbase = helm-docs
 	pkgdesc = A tool for automatically generating markdown documentation for helm charts
-	pkgver = 1.15.1
+	pkgver = 1.16.1
 	pkgrel = 1
 	url = https://github.com/norwoodj/helm-docs
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = helm
-	source = https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Linux_x86_64.tar.gz
-	sha256sums = cf91a800baa3da3443ffb0842317b0f9d2ecffb2deb598ddefd2bc53cd634b88
+	source = https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Linux_x86_64.tar.gz
+	sha256sums = cb5c16ef31b591c4cfe9c11ff164ec4df9edb9f62c479bfac32749a6af496f8a
 
 pkgname = helm-docs
