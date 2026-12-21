@@ -6,6 +6,7 @@ pkgbase = zed-sdk-bin
 	install = zed-sdk-bin.install
 	arch = x86_64
 	license = LicenseRef-ZED-SDK
+	makedepends = patchelf
 	makedepends = zstd
 	depends = cuda>=13.2
 	depends = cudnn
@@ -14,7 +15,6 @@ pkgbase = zed-sdk-bin
 	depends = libglvnd
 	depends = libusb
 	depends = libx11
-	depends = patchelf
 	depends = qt5-svg
 	depends = qt6-base
 	depends = zlib
@@ -22,6 +22,8 @@ pkgbase = zed-sdk-bin
 	optdepends = python-pip: Python API installation
 	optdepends = python-requests: required for Python API installation script
 	optdepends = opencv: OpenCV integration for samples
+	optdepends = python-numpy: Python samples
+	optdepends = python-opengl: Python sample viewers
 	provides = zed-sdk=5.6.1
 	conflicts = zed-sdk
 	noextract = zed-sdk-bin-5.6.1.run

@@ -29,6 +29,13 @@ post_install() {
     silent failures with ZED cameras. V4L2 streaming may hang indefinitely.
     Use AMD native (Matisse, Renoir, X470+) or Intel XHCI controllers instead.
 
+==> NOTE: first run after an upgrade
+    The first run re-downloads and re-optimises the AI models, which can
+    take a while.
+
+==> NOTE: GEN_3 area files
+    Area files saved by SDK 5.6 cannot be loaded by older SDK versions.
+
 ==> Make sure your user is in the 'video' group:
       sudo usermod -aG video \$USER
 

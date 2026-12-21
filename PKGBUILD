@@ -1,3 +1,6 @@
+# Maintainer: Bink
+# Contributor: Guillaume Binet <gbin@gootz.net>
+
 pkgname=zed-sdk-bin
 pkgver=5.6.1
 pkgrel=1
@@ -17,12 +20,12 @@ depends=(
     'libglvnd'
     'libusb'
     'libx11'
-    'patchelf'
     'qt5-svg' # Needed by ZED_Explorer
     'qt6-base'
     'zlib'
 )
 makedepends=(
+    'patchelf'
     'zstd'
 )
 optdepends=(
@@ -30,6 +33,8 @@ optdepends=(
     'python-pip: Python API installation'
     'python-requests: required for Python API installation script'
     'opencv: OpenCV integration for samples'
+    'python-numpy: Python samples'
+    'python-opengl: Python sample viewers'
 )
 # NOTE: Using Ubuntu 26 build; no Arch-specific build is provided by upstream.
 
@@ -87,6 +92,11 @@ package() {
     find "${pkgdir}/opt/zed/tools" -type f -exec chmod 755 {} \;
     find "${pkgdir}/opt/zed" -name "*.sh" -exec chmod 755 {} \;
 
+    # Strip group and other write bits
+    for dir in firmware samples; do
+        [ -d "${pkgdir}/opt/zed/${dir}" ] && chmod -R go-w "${pkgdir}/opt/zed/${dir}"
+    done
+
     # Allow members of the 'video' group to write models/configs that the ZED
     # tools download at runtime. The setgid bit (2775) ensures files created in
     # these directories inherit the 'video' group.
@@ -142,9 +152,6 @@ EOF
     # Install udev rules
     install -Dm644 "${extracted}/99-slabs.rules" \
         "${pkgdir}/usr/lib/udev/rules.d/99-slabs.rules"
-
-    # Fix upstream bug: hidraw rules hardcode busnum==1, should match any bus
-    sed -i 's/ATTRS{busnum}=="1", //g' "${pkgdir}/usr/lib/udev/rules.d/99-slabs.rules"
 
     # Install modprobe.d config for USBFS memory buffer (works when usbcore is a module)
     install -dm755 "${pkgdir}/usr/lib/modprobe.d"
