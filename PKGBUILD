@@ -3,8 +3,8 @@
 
 _pkgname=nperf-gui
 pkgname=nperf-gui-appimage
-pkgver=3.0.3
-pkgrel=2
+pkgver=3.0.4
+pkgrel=1
 pkgdesc="Nperf wide-area network speed test application."
 arch=('x86_64')
 url="https://www.nperf.com/"
@@ -14,7 +14,7 @@ optdepends=('xorg-xwayland: required in Wayland sessions')
 provides=('nperf-gui')
 _filename="nPerf-${pkgver}-${arch}.AppImage"
 source=("https://repo.nperf.com/linux/nperf/nPerf-${pkgver}-${arch}.AppImage")
-sha256sums=('67f47e0b7c04310f3e8eef39893d839e6484cb4c6598044affc8fd3f0a202ac7')
+sha256sums=('9b4ce331358c5caf5962967f42a61a1d1f4221ab90bd6807d93ee58507defed7')
 options=('!strip' '!debug')
 prepare() 
 {
