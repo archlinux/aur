@@ -1,6 +1,6 @@
 # Maintainer: yakuda <yakuda@outlook.de>
 pkgname=linuxvr-viewshot
-pkgver=1.2.5
+pkgver=1.2.6
 pkgrel=1
 pkgdesc="Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app"
 # Der OpenXR-Layer ist eine native .so (Rust) -> nicht 'any'
@@ -21,7 +21,7 @@ depends=('glibc' 'gcc-libs' 'vulkan-icd-loader' 'fontconfig' 'onnxruntime'
          'libx11' 'libxcursor' 'libxi')
 # makedepends=('cargo')
 # pkgconf: fontconfig-Bindung der App (yeslogic-fontconfig-sys)
-makedepends=('cargo' 'pkgconf')
+makedepends=('cargo' 'pkgconf' 'cmake' 'clang')
 # Kein LTO von makepkg: sonst baut gcc die C-Teile von „ring“ (TLS für ureq) als
 # GCC-LTO-Code, und Rusts Linker (rust-lld, Standard seit Rust 1.90) kann den nicht
 # lesen → „undefined symbol: ring_core_…“. Rust macht sein eigenes LTO (Cargo.toml).
@@ -57,7 +57,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
 # Hinweis nach Installation/Update: einmal "Installieren" in der App drücken
 install="${pkgname}.install"
 # sha256sums=('SKIP')   # vor dem Upload mit  updpkgsums  ersetzen!
-sha256sums=('41a1e312a1ddc53c9c5a790ec19aa7061edd6cc235c3944b418622d0626d56e6'
+sha256sums=('d580cff75394399cc138df7d836818b9d490d1fcb11413cbd493438f652039ea'
             '090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f'
             'e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c'
             '6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884')
@@ -75,7 +75,7 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     # cargo build --frozen --release
-    cargo build --frozen --release -p linuxvr-viewshot-layer -p linuxvr-viewshot-daemon -p linuxvr-viewshot-app
+    cargo build --frozen --release -p linuxvr-viewshot-layer -p linuxvr-viewshot-daemon -p linuxvr-viewshot-app -p linuxvr-viewshot-steamvr
 }
 
 check() {
@@ -99,6 +99,8 @@ package() {
     # ⚙ Hintergrund-Dienst (uebersetzt ohne offene App) – die App kopiert ihn nach ~/.local
     install -Dm755 target/release/viewshot-daemon \
         "${pkgdir}/usr/lib/${pkgname}/viewshot-daemon"
+    install -Dm755 target/release/viewshot-steamvr \
+        "${pkgdir}/usr/lib/${pkgname}/viewshot-steamvr"
     install -Dm644 manifest/linuxvr_viewshot.json.in \
         "${pkgdir}/usr/share/${pkgname}/manifest/linuxvr_viewshot.json.in"
 
