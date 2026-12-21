@@ -1,4 +1,4 @@
-# Maintainer: Juan Francisco Miranda Aguilar <developer@kev314.dev>
+# Maintainer: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 # This PKGBUILD repackages Microsoft's official Debian package for Arch.
 # Only the .deb's file payload (data.tar.xz) is used: its embedded install
@@ -9,7 +9,7 @@
 pkgname=freehand-desktop-bin
 _pkgname=freehand-desktop
 pkgver=0.1.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Official FreeHand AI desktop app from Microsoft"
 arch=('x86_64')
 url="https://github.com/microsoft/freehand"
@@ -19,22 +19,19 @@ conflicts=("$_pkgname")
 
 depends=('alsa-lib'
          'at-spi2-core'
-         'bubblewrap'
          'cairo'
          'dbus'
          'expat'
-         'gcc-libs'
          'glib2'
          'glibc'
          'gtk3'
          'hicolor-icon-theme'
-         'libcap-ng'
          'libcups'
-         'libdrm'
+         'libgcc'
          'libnotify'
          'libpipewire'
-         'libseccomp'
          'libsecret'
+         'libstdc++'
          'libx11'
          'libxcb'
          'libxcomposite'
@@ -48,10 +45,7 @@ depends=('alsa-lib'
          'nspr'
          'nss'
          'pango'
-         'socat'
          'systemd-libs'
-         'util-linux-libs'
-         'virtiofsd'
          'xdg-desktop-portal'
          'xdg-utils')
 
@@ -70,8 +64,12 @@ source_x86_64=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb"
 sha256sums_x86_64=('e9d66b27428a633c8f01f8656067b5da391be6b74efc581910f4dcd134557a79')
 
 package() {
-  bsdtar -xf "$srcdir/${_pkgname}_${pkgver}_amd64.deb" -C "$srcdir" data.tar.xz
   bsdtar -xf "$srcdir/data.tar.xz" -C "$pkgdir"
+
+  # hicolor has no 1024x1024 directory in its index, so icon lookup skips it
+  install -d "$pkgdir/usr/share/pixmaps"
+  ln -s "/usr/share/icons/hicolor/1024x1024/apps/$_pkgname.png" \
+    "$pkgdir/usr/share/pixmaps/$_pkgname.png"
 
   install -d "$pkgdir/usr/bin"
   ln -s /opt/Freehand/freehand-desktop "$pkgdir/usr/bin/$_pkgname"
