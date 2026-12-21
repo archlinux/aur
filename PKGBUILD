@@ -3,8 +3,8 @@
 
 pkgname=python-apscheduler
 _name=apscheduler
-pkgver=3.11.3
-pkgrel=2
+pkgver=3.11.4
+pkgrel=1
 pkgdesc="In-process task scheduler with Cron-like capabilities"
 url="https://github.com/agronholm/apscheduler"
 license=('MIT')
@@ -21,7 +21,7 @@ optdepends=(
   'python-redis: For jobstores/redis'
 )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-b2sums=('7d87ec4e56531d4a8f3a7896a7ed378c52ebe28ff62bed30803f990ed532d18bc63de826add4760504d26a071b0689d488acd1e1a8d821026a271a67b270b181')
+b2sums=('43379bdc63d332fb7ca096cd13f7cf0ce7b7eeecc73d45fafefb7022cb214d3ce734c194b2750a264308563aa19290e539c80ba1f181c02804ddf7ba7dec4410')
 
 build() {
   cd "$_name-$pkgver"
