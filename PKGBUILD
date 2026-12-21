@@ -1,4 +1,4 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=apps2samsung-bin
 pkgver=3.3.1
 pkgrel=2
