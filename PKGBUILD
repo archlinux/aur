@@ -14,7 +14,7 @@
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=7
+pkgrel=8
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版|weixin.work|wxwork|linux 企业微信，好用如原生应用'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -57,7 +57,7 @@ source_x86_64=(
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  'b878e1c62c4118c463496c3775b8d806a3f772be61cbc2420401efed34c64d5b'
+  '8a6b58eb119e46f8a836e20eda1f96c7f98da66b8bc272f4c6c2ed7666aa3cf3'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
   '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
