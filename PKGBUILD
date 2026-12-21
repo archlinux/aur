@@ -1,15 +1,15 @@
 # Maintainer: buj <buj351@outlook.com>
 pkgname=voidsprite-git 
-pkgver=2026.09.30+git
+pkgver=2026.12.21+git
 pkgrel=1
 pkgdesc='Free pixelart editor made in SDL3 C++'
 url='https://github.com/counter185/voidsprite'
 source=('voidsprite::git+https://github.com/counter185/voidsprite.git')
-arch=('i686' 'x86_64')
+arch=(i686 x86_64 aarch64 armv7h)
 conflicts=('voidsprite')
 provides=('voidsprite')
 sha256sums=(SKIP)
-depends=(pugixml xdg-utils libjxl)
+depends=(pugixml xdg-utils libjxl sdl3 sdl3_image sdl3_mixer sdl3_net sdl3_ttf zlib libavif liblcf)
 makedepends=(git gcc ninja python mold
              # SDL3 deps
              alsa-lib cmake hidapi ibus jack libdecor libthai fribidi libgl libpulse libusb libx11
@@ -25,10 +25,10 @@ pkgver() {
 
 build() {
     cd "$srcdir/voidsprite"
-    git submodule update --init --recursive
     if [ ! -d build ]; then mkdir build; fi
     cmake -DVOIDSPRITE_ASSETS_PATH=/usr/share/voidsprite -G Ninja -B build \
-        -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=mold" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=mold"  .
+        -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=mold" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=mold" \
+        -DVSP_VENDORED_ALL_OFF=ON .
     (cd build && ninja)
 }
 
