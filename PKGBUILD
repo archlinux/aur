@@ -10,7 +10,7 @@
 # Maintainer: The skwir authors
 
 pkgname=skwird
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='An index of file names kept current, answered over a local socket'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 install=skwird.install
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/v$pkgver.tar.gz")
-sha256sums=('94954733e71c09c9d7bfbe1ae1377ae15ccc24ed738d6c4da44ff7acc6ba821a')
+sha256sums=('15b5022a367e44cfba5f1e49f2852b1d38c9cc0727de7efc876351f827b8be68')
 
 prepare() {
   cd "$pkgname-$pkgver"

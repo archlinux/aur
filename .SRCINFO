@@ -1,6 +1,6 @@
 pkgbase = skwird
 	pkgdesc = An index of file names kept current, answered over a local socket
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://skwir.org
 	install = skwird.install
@@ -10,7 +10,7 @@ pkgbase = skwird
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
-	source = skwird-0.3.0.tar.gz::https://github.com/skwir-org/skwird/archive/v0.3.0.tar.gz
-	sha256sums = 94954733e71c09c9d7bfbe1ae1377ae15ccc24ed738d6c4da44ff7acc6ba821a
+	source = skwird-0.4.0.tar.gz::https://github.com/skwir-org/skwird/archive/v0.4.0.tar.gz
+	sha256sums = 15b5022a367e44cfba5f1e49f2852b1d38c9cc0727de7efc876351f827b8be68
 
 pkgname = skwird
