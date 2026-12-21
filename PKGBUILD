@@ -9,7 +9,7 @@
 # Maintainer: The skwir authors
 
 pkgname=skwird-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='An index of file names kept current, answered over a local socket (its release'"'"'s build)'
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=("skwird=$pkgver")
 conflicts=('skwird')
 install=skwird.install
 source=("skwird-$pkgver-linux-x86_64.tar.gz::$_repo/releases/download/v$pkgver/skwird-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('7442a9e140f9ad59f079d27ca0d24d1beb0537832f0fded55b382a800f8e5256')
+sha256sums=('f6df2326ae1ecbf61a3258cbfc92c9c2f3ea80d23275e8dd5916199f7a14a7be')
 
 package() {
   cd "skwird-$pkgver-linux-x86_64"
