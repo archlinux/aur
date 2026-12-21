@@ -5,7 +5,7 @@
 # Contributor: Jason Lenz <Jason@Lenzplace.org>
 _pkgname=oscar
 pkgname=oscar
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Open-source, cross platform, sleep tracking software with a focus on monitoring CPAP treatment. Fork of the sleepyhead project."
 arch=('i686' 'x86_64')
@@ -14,6 +14,7 @@ license=('GPL-3.0-only')
 depends=(
   'qt6-base'
   'qt6-serialport'
+  'qt6-connectivity'
   'libgcc'
   'zlib'
   'glibc'
@@ -32,7 +33,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://gitlab.com/CrimsonNape/oscar-sql/-/archive/v${pkgver}/oscar-sql-v${pkgver}.tar.gz"
   'oscar.desktop'
 )
-sha256sums=('c00a45be25cb3a2543eeced4029ddc3b84c8716419111f9f51a34f8c7010ac22'
+sha256sums=('1ad70d077a0ce462be2f78f6e00a88149f7892c1db0148f14ab7f0878a758361'
             '6b2f735622f218e2ac5ef61475886fadfeeedd5f15b04fa0d54451162ee394ad')
 
 prepare() {
