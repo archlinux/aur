@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=terminal-space-program-bin
-pkgver=0.76.0
+pkgver=0.76.1
 pkgrel=1
 pkgdesc="Terminal orbital-mechanics rocket simulator"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/terminal-space-program-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/terminal-space-program-linux-arm64.tar.gz")
-sha256sums_x86_64=('e069e2a2ffefbae2a91b2826fae1123f958f8ec9b4f7286537db50662bdc4a03')
-sha256sums_aarch64=('6f93b0f17a655845a27bbb2492bacc3b4791060edbba425fb40e9796710d805a')
+sha256sums_x86_64=('9b925b37d229a53adf8a4f8c5f5cfd887cf4c6cc6fab1bcbbde30af8dc4dbbcf')
+sha256sums_aarch64=('4a830785ce2970b489a66502ef565b1be3793047c42cca750c2a6193579c3654')
 
 package() {
   install -Dm755 "terminal-space-program" "${pkgdir}/usr/bin/terminal-space-program"
