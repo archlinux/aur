@@ -1,7 +1,7 @@
 # Maintainer: shuhai <shuhai at nako dot foo>
 pkgname=zerror-bin
-pkgver=2.3.1
-pkgrel=3
+pkgver=2.3.3
+pkgrel=1
 pkgdesc="Tauri + Vue based AI question bank app with OCS, custom AI providers and models"
 arch=('x86_64')
 url="https://app.zerror.cc"
@@ -25,7 +25,7 @@ conflicts=('zerror')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/Miaozeqiu/ZError/releases/download/v${pkgver}/ZError_${pkgver}_amd64.AppImage"
         "zerror.desktop")
-sha256sums=('9a0b24268aa49df0d46e7ba4f192d4eb0b050cb06349f3c754189237ae31105b'
+sha256sums=('9023ab75c469a7c7d0ff4ee805433ee91235172f86d884be1a33b81ae134266a'
             'SKIP')
 
 prepare() {
