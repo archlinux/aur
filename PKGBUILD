@@ -15,7 +15,7 @@
 #
 pkgname=ai-memory-bin
 _pkgname=ai-memory
-pkgver=3.7.6
+pkgver=3.7.7
 pkgrel=1
 pkgdesc="Local-first long-term memory MCP server for AI coding agents (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -33,9 +33,9 @@ install=ai-memory.install
 options=('!strip' '!debug')
 
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_repo/releases/download/v$pkgver/$_pkgname-linux-x86_64.tar.gz")
-sha256sums_x86_64=('c77012f02ee834f2923d807f3b8eec8640b61e7c4499d72692e123a1aec52126')
+sha256sums_x86_64=('dde1ece285532d1a1e199b5ec5726959dc00a9b45a7e591a2eaa128a08f9675c')
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_repo/releases/download/v$pkgver/$_pkgname-linux-aarch64.tar.gz")
-sha256sums_aarch64=('6fa8c5a2794d0c87f85d764c99572ff1e596b1b719b561444c276b1994e15601')
+sha256sums_aarch64=('d3e6a57adde5f2cf7105cacf3ca090dac63f1e5279cad62db31ae0a04e0d32ce')
 
 package() {
     install -Dm0755 ai-memory "$pkgdir/usr/bin/ai-memory"
