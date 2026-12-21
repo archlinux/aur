@@ -1,14 +1,22 @@
 pkgbase = mldy
-	pkgdesc = Terminal UI for downloading videos using yt-dlp
-	pkgver = 1.2
+	pkgdesc = Desktop application for downloading videos with yt-dlp
+	pkgver = 1.3
 	pkgrel = 1
 	url = https://github.com/milkyicedtea/mldy
 	arch = x86_64
-	license = zlib
+	license = Zlib
 	makedepends = go
+	makedepends = bun
+	makedepends = pkgconf
+	depends = gtk4
+	depends = webkitgtk-6.0
+	depends = hicolor-icon-theme
 	depends = yt-dlp
 	depends = ffmpeg
-	source = https://github.com/milkyicedtea/mldy/archive/refs/tags/v1.2.tar.gz
-	sha256sums = 34ef161343b683fd0b011879d400ac1f901b5e338f0f2c84685b9f3aff0028b6
+	optdepends = deno: JavaScript runtime for yt-dlp YouTube extraction
+	optdepends = nodejs: Alternative JavaScript runtime for yt-dlp
+	optdepends = bun: Alternative JavaScript runtime for yt-dlp
+	source = mldy-1.3.tar.gz::https://github.com/milkyicedtea/mldy/archive/refs/tags/v1.3.tar.gz
+	sha256sums = 63ff2c6da3e04244f8b9de4bc5cc01dc3ada16820118332adfc2cafb2e1adb79
 
 pkgname = mldy

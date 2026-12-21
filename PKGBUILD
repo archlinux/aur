@@ -1,22 +1,49 @@
+# Maintainer: Cheek <81954613+milkyicedtea at users dot noreply dot github dot com>
+# Published to the AUR by .github/workflows/aur.yml.
 pkgname=mldy
-pkgver=1.2
+pkgver=1.3
 pkgrel=1
-pkgdesc="Terminal UI for downloading videos using yt-dlp"
+pkgdesc="Desktop application for downloading videos with yt-dlp"
 arch=('x86_64')
 url="https://github.com/milkyicedtea/mldy"
-license=('zlib')
-depends=('yt-dlp' 'ffmpeg')
-makedepends=('go')
-source=("https://github.com/milkyicedtea/mldy/archive/refs/tags/v$pkgver.tar.gz")
+license=('Zlib')
+depends=('gtk4' 'webkitgtk-6.0' 'hicolor-icon-theme' 'yt-dlp' 'ffmpeg')
+makedepends=('go' 'bun' 'pkgconf')
+optdepends=(
+    'deno: JavaScript runtime for yt-dlp YouTube extraction'
+    'nodejs: Alternative JavaScript runtime for yt-dlp'
+    'bun: Alternative JavaScript runtime for yt-dlp'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('63ff2c6da3e04244f8b9de4bc5cc01dc3ada16820118332adfc2cafb2e1adb79')
+
+prepare() {
+    cd "$pkgname-$pkgver/frontend"
+    bun install --frozen-lockfile
+}
 
 build() {
-  cd "$srcdir/mldy-$pkgver"
-  go build -o mldy
+    cd "$pkgname-$pkgver"
+    (cd frontend && bun run build)
+
+    export CGO_CPPFLAGS="${CPPFLAGS}"
+    export CGO_CFLAGS="${CFLAGS}"
+    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export CGO_LDFLAGS="${LDFLAGS}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+
+    # Mirrors the Wails production build flags (version drives the updater).
+    CGO_ENABLED=1 GOOS=linux go build -tags production -buildvcs=false \
+        -ldflags="-w -s -X main.version=$pkgver -linkmode=external -extldflags \"${LDFLAGS}\"" \
+        -o mldy .
 }
 
 package() {
-  cd "$srcdir/mldy-$pkgver"
-  install -Dm755 mldy "$pkgdir/usr/bin/mldy"
+    cd "$pkgname-$pkgver"
+    install -Dm755 mldy "$pkgdir/usr/bin/mldy"
+    install -Dm644 build/appicon.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/mldy.png"
+    install -Dm644 packaging/linux/mldy.desktop "$pkgdir/usr/share/applications/mldy.desktop"
+    install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
-sha256sums=('34ef161343b683fd0b011879d400ac1f901b5e338f0f2c84685b9f3aff0028b6')
+# vim: set ft=sh:
