@@ -1,4 +1,4 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-bin
 pkgver=2.0.101652
 pkgrel=1
