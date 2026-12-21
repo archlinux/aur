@@ -1,7 +1,7 @@
 pkgbase = staruml
 	pkgdesc = A sophisticated software modeler
-	pkgver = 8.1.0
-	pkgrel = 2
+	pkgver = 8.2.0
+	pkgrel = 1
 	url = http://staruml.io/
 	arch = x86_64
 	license = custom:staruml
@@ -10,7 +10,7 @@ pkgbase = staruml
 	depends = nss
 	depends = alsa-lib
 	depends = gtk2
-	source = staruml-8.1.0_amd64.deb::https://staruml.io/api/download/releases-v8/staruml_8.1.0_amd64.deb
-	sha256sums = fb0f4e3d63a48884160551d3e10fc2184e794ec756f17f1a00d7308effff49bb
+	source = staruml-8.2.0_amd64.deb::https://staruml.io/api/download/releases-v8/staruml_8.2.0_amd64.deb
+	sha256sums = 880ad7831cab9dde7bc21d6b5df9fc93fb2639710508de4c3c968c94468c38e6
 
 pkgname = staruml

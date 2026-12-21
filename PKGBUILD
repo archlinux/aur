@@ -1,14 +1,14 @@
 # Maintainer: cookie <coookieuniverse@gmail.com>
 pkgname=staruml
-pkgver=8.1.0
-pkgrel=2
+pkgver=8.2.0
+pkgrel=1
 pkgdesc="A sophisticated software modeler"
 arch=('x86_64')
 url="http://staruml.io/"
 license=('custom:staruml')
 depends=('libxss' 'libxtst' 'nss' 'alsa-lib' 'gtk2')
 source=("$pkgname-${pkgver}_amd64.deb::https://staruml.io/api/download/releases-v8/${pkgname}_${pkgver}_amd64.deb")
-sha256sums=('fb0f4e3d63a48884160551d3e10fc2184e794ec756f17f1a00d7308effff49bb')
+sha256sums=('880ad7831cab9dde7bc21d6b5df9fc93fb2639710508de4c3c968c94468c38e6')
 
 prepare() {
     # Extract package data
