@@ -1,0 +1,38 @@
+#!/bin/sh
+# nexo launcher from the AUR package nexo-bin. nexo itself lives per user, where the official
+# install.sh puts it (${NEXO_INSTALL_DIR:-$HOME/.local/bin}/nexo), and updates itself with `nexo update`.
+# The first run installs it for the current user; every run then starts that copy.
+set -eu
+
+say() { printf 'nexo: %s\n' "$*" >&2; }
+
+self="$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")"
+if [ -z "${NEXO_INSTALL_DIR:-}" ] && [ -z "${HOME:-}" ]; then
+    say "HOME is not set, so there is no place to install nexo for this user"
+    exit 1
+fi
+dir="${NEXO_INSTALL_DIR:-$HOME/.local/bin}"
+target="$dir/nexo"
+# the pinned installer this package ships (/usr/share/nexo-bin/install.sh)
+installer="$(dirname "$self")/../share/nexo-bin/install.sh"
+
+# the per-user copy must never be this launcher, or it would start itself forever
+is_self() { [ -e "$1" ] && [ "$(readlink -f "$1" 2>/dev/null)" = "$self" ]; }
+if is_self "$target" || [ "$(readlink -f "$dir" 2>/dev/null)" = "$(dirname "$self")" ]; then
+    say "$target is this launcher ($self); set NEXO_INSTALL_DIR to a folder of your own"
+    exit 1
+fi
+
+if [ ! -x "$target" ]; then
+    say "first run: installing nexo for $(id -un 2>/dev/null || echo this user) in $dir"
+    # with the folder first on PATH, install.sh leaves shell startup files alone: this launcher finds nexo
+    PATH="$dir:$PATH" sh "$installer" >&2 || {
+        say "the install failed; run it again with: nexo, or see https://github.com/Locotir/nexo"
+        exit 1
+    }
+    if [ ! -x "$target" ] || is_self "$target"; then
+        say "the installer finished, but $target is missing"
+        exit 1
+    fi
+fi
+exec "$target" "$@"

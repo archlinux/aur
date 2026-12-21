@@ -1,0 +1,11 @@
+post_install() {
+  echo "==> The first run of 'nexo' installs nexo for your user in ~/.local/bin; update it with 'nexo update'."
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  echo "==> Each user's nexo stays in ~/.local/bin/nexo; remove it there if no longer needed."
+}

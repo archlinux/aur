@@ -1,21 +1,25 @@
 # Maintainer: Locotir <locotir at users dot noreply dot github dot com>
 
+# Installs once: /usr/bin/nexo installs nexo per user on first run with the official install.sh,
+# and nexo then updates itself with `nexo update`. This package does not follow nexo releases.
 pkgname=nexo-bin
-pkgver=20261213.083106
+pkgver=20261221
 pkgrel=1
-_commit=a6f3512
-pkgdesc='Terminal coding agent for multiple model providers'
+_commit=1819d14b62df6efb44754fb684fbbd65da54fab5
+pkgdesc='Terminal coding agent for multiple model providers (launcher: installs nexo per user on first run; nexo update updates it)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Locotir/nexo'
 license=('Apache-2.0')
+depends=('curl')
 provides=('nexo')
 conflicts=('nexo')
-options=('!strip')
-source_x86_64=("nexo-linux-x86_64::${url}/releases/download/build-${_commit}/nexo-linux-x86_64")
-source_aarch64=("nexo-linux-aarch64::${url}/releases/download/build-${_commit}/nexo-linux-aarch64")
-sha256sums_x86_64=('72b0e3ece63f2b5659f2e1ee185c0c1999493783742d41198bd30670fe01f0e1')
-sha256sums_aarch64=('b5f3ec3c6dda512794dd2f8098906d54d9f006bae1be1710098da9e505dbadd9')
+install=nexo-bin.install
+source=("install-${_commit:0:7}.sh::https://raw.githubusercontent.com/Locotir/nexo/${_commit}/install.sh"
+        'nexo')
+sha256sums=('f2d815ee9b26183f66fe29b23e4289635567a4469a64b39bd9db93c1e89dcf78'
+            'e9b265ca2388530b8dd1abc49f74a34359cb4b05e11531bb27aa01137560000c')
 
 package() {
-  install -Dm755 "$srcdir/nexo-linux-$CARCH" "$pkgdir/usr/bin/nexo"
+  install -Dm755 nexo "$pkgdir/usr/bin/nexo"
+  install -Dm644 "install-${_commit:0:7}.sh" "$pkgdir/usr/share/nexo-bin/install.sh"
 }
