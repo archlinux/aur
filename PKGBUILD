@@ -2,7 +2,7 @@
 
 pkgname=netcatty-bin
 _pkgname=netcatty
-pkgver=1.2.3
+pkgver=1.2.4
 pkgrel=1
 pkgdesc='AI-Powered SSH Client, SFTP Browser & Terminal Manager'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.pacman::https://github.com/binaricat/Netcatty/releases/download/v${pkgver}/Netcatty-${pkgver}-linux-x64.pacman")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.pacman::https://github.com/binaricat/Netcatty/releases/download/v${pkgver}/Netcatty-${pkgver}-linux-aarch64.pacman")
 
-sha256sums_x86_64=('c854bd994675a5c4be954499e620584ca7d64068d691d117378f609fd842526a')
-sha256sums_aarch64=('7b4e7ab7b88c1c6c312aa84665b3b0534413f180027cf858951dfb0ce9fa83fe')
+sha256sums_x86_64=('2a10cbd8ab26a801196ee7de9c47f7470ad8c556fff4b519a6484a50236ddbe2')
+sha256sums_aarch64=('2414af7c6cedc3eb7762d51e4e55a2d0e758e5c67dd51ad6bf7bd3b295b46ff7')
 
 package() {
     bsdtar -xf "${_pkgname}-${pkgver}-"*.pacman -C "${pkgdir}" \
