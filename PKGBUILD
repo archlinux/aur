@@ -2,7 +2,7 @@
 # Contributor: Hilton Medeiros <medeiros.hilton@gmail.com>
 
 pkgname=pixelorama
-pkgver=1.2.3
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="A free & open-source 2D sprite editor"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('hicolor-icon-theme' 'libglvnd' 'libxcursor' 'libxi' 'libxinerama' 'lib
 makedepends=('curl' 'godot>=4.3' 'godot-export-templates-linux' 'unzip')
 provides=('pixelorama')
 source=("${pkgname^}-${pkgver}.tar.gz::${_url}/archive/v${pkgver}.tar.gz")
-b2sums=('c4923aab208888e62cb15920cb2e61c97352b11b0aeb8ca909ff27cfad366c298ee75b600a296a446baa5965f71e3fa6286218cb55cc8e735caa9beedefd6f1f')
+b2sums=('b2f0d50f23c86079bcc0f2c0f3b67fa771919e4a532dce6e700f54e90c428907f68346b5ca7cab7ab91d98c0789770c0521b34c470cd4c1a1a80abda382ab50d')
 
 prepare() {
   # Set godot templates location
