@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=paranoia-bin
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Local-first reverse-engineering tool for PE, ELF and Mach-O (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -21,10 +21,10 @@ source_x86_64=("${_release}/Paranoia-${pkgver}-linux-amd64.deb"
                "${_release}/paranoia-cli-v${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${_release}/Paranoia-${pkgver}-linux-arm64.deb"
                 "${_release}/paranoia-cli-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('197f13a6f3e60405e64a8caa3a63f9a1e44442bb7ead77d04e3a75d8da29c943'
-                   'ef76def9dae0a6202179d704835869910acecbcb044ab8770f2240f8999c580d')
-sha256sums_aarch64=('e9c1fec7058364463cbf3423067f3bbcf676cd902abb8fe5834f8cf2dcad124c'
-                    '104ec6ec63999b569f1a330e6021d6c755beae3bfdf16b7e4e8fb571f014f94b')
+sha256sums_x86_64=('041a37a90c43646ce75abd39b6c8082716fbbca3cd024d64eabb83159652894a'
+                   '4a88d6b21911b33fd1a7ef8322bd79e345ca7a305b28c8c464ee5cd9b4c83fa1')
+sha256sums_aarch64=('1baa741c942f4e71deca591032b58b138206ed66b088afb7db06c86f05f10439'
+                    'eab1aa3b58265ddc5719d8757b2ee16614bd17f0d35d1b9cc97ab4ab43aa609b')
 
 prepare() {
   bsdtar -xf data.tar.xz

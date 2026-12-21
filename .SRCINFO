@@ -1,6 +1,6 @@
 pkgbase = paranoia-bin
 	pkgdesc = Local-first reverse-engineering tool for PE, ELF and Mach-O (prebuilt)
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/Altumptic/paranoia
 	arch = x86_64
@@ -33,15 +33,15 @@ pkgbase = paranoia-bin
 	optdepends = libsecret: keep the assistant API key in the keyring
 	optdepends = python: Python scripting in the app and in paranoia script
 	optdepends = xdg-utils: open links in the browser
-	provides = paranoia=0.9.0
+	provides = paranoia=0.10.0
 	conflicts = paranoia
-	source_x86_64 = https://github.com/Altumptic/paranoia/releases/download/v0.9.0/Paranoia-0.9.0-linux-amd64.deb
-	source_x86_64 = https://github.com/Altumptic/paranoia/releases/download/v0.9.0/paranoia-cli-v0.9.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 197f13a6f3e60405e64a8caa3a63f9a1e44442bb7ead77d04e3a75d8da29c943
-	sha256sums_x86_64 = ef76def9dae0a6202179d704835869910acecbcb044ab8770f2240f8999c580d
-	source_aarch64 = https://github.com/Altumptic/paranoia/releases/download/v0.9.0/Paranoia-0.9.0-linux-arm64.deb
-	source_aarch64 = https://github.com/Altumptic/paranoia/releases/download/v0.9.0/paranoia-cli-v0.9.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = e9c1fec7058364463cbf3423067f3bbcf676cd902abb8fe5834f8cf2dcad124c
-	sha256sums_aarch64 = 104ec6ec63999b569f1a330e6021d6c755beae3bfdf16b7e4e8fb571f014f94b
+	source_x86_64 = https://github.com/Altumptic/paranoia/releases/download/v0.10.0/Paranoia-0.10.0-linux-amd64.deb
+	source_x86_64 = https://github.com/Altumptic/paranoia/releases/download/v0.10.0/paranoia-cli-v0.10.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 041a37a90c43646ce75abd39b6c8082716fbbca3cd024d64eabb83159652894a
+	sha256sums_x86_64 = 4a88d6b21911b33fd1a7ef8322bd79e345ca7a305b28c8c464ee5cd9b4c83fa1
+	source_aarch64 = https://github.com/Altumptic/paranoia/releases/download/v0.10.0/Paranoia-0.10.0-linux-arm64.deb
+	source_aarch64 = https://github.com/Altumptic/paranoia/releases/download/v0.10.0/paranoia-cli-v0.10.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1baa741c942f4e71deca591032b58b138206ed66b088afb7db06c86f05f10439
+	sha256sums_aarch64 = eab1aa3b58265ddc5719d8757b2ee16614bd17f0d35d1b9cc97ab4ab43aa609b
 
 pkgname = paranoia-bin
