@@ -1,6 +1,6 @@
 pkgbase = openapi-changes-bin
 	pkgdesc = OpenAPI breaking changes detector
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/pb33f/openapi-changes
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = openapi-changes-bin
 	provides = openapi-changes
 	conflicts = openapi-changes
 	options = !debug
-	source_x86_64 = openapi-changes-bin-0.5.0-x86_64.tar.gz::https://github.com/pb33f/openapi-changes/releases/download/v0.5.0/openapi-changes_0.5.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 9f31cdd47ca3b23823090b9fc666310b3956f1eb7ff69a0e28ba3d7ebbd0b434
-	source_aarch64 = openapi-changes-bin-0.5.0-aarch64.tar.gz::https://github.com/pb33f/openapi-changes/releases/download/v0.5.0/openapi-changes_0.5.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2dc0c6aef06f4c701c8c6af5aeff92cdfeb682c48862b3f54188ce04b3caffdc
+	source_x86_64 = openapi-changes-bin-0.6.0-x86_64.tar.gz::https://github.com/pb33f/openapi-changes/releases/download/v0.6.0/openapi-changes_0.6.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = d9c34545489fba89f0d18aa65b83595ed60785309ee281e31a5e18f59ba4a5c6
+	source_aarch64 = openapi-changes-bin-0.6.0-aarch64.tar.gz::https://github.com/pb33f/openapi-changes/releases/download/v0.6.0/openapi-changes_0.6.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 617c4ee70b47794f5a99c4d97b529489996f93ad72e1f1858d5acc651bb7b93b
 
 pkgname = openapi-changes-bin
