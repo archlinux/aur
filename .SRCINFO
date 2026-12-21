@@ -1,14 +1,14 @@
 pkgbase = jsonnet-bundler-bin
 	pkgdesc = jsonnet package manager
-	pkgver = 0.6.0
-	pkgrel = 2
+	pkgver = 0.6.1
+	pkgrel = 1
 	url = https://github.com/jsonnet-bundler/jsonnet-bundler
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	source_x86_64 = jb-v0.6.0-x86_64::https://github.com/jsonnet-bundler/jsonnet-bundler/releases/download/v0.6.0/jb-linux-amd64
-	sha256sums_x86_64 = 78e54afbbc3ff3e0942b1576b4992277df4f6beb64cddd58528a76f0cd70db54
-	source_aarch64 = jb-v0.6.0-aarch64::https://github.com/jsonnet-bundler/jsonnet-bundler/releases/download/v0.6.0/jb-linux-arm64
-	sha256sums_aarch64 = 19f2da64816137cd87a82dd963c752ff4b7c8701fc1ed7b979c356321dcf3f5a
+	source_x86_64 = jb-v0.6.1-x86_64::https://github.com/jsonnet-bundler/jsonnet-bundler/releases/download/v0.6.1/jb-linux-amd64
+	sha256sums_x86_64 = ae7ed05078a9ec163b3779458f758f052887df1d857b28e655d451059217c968
+	source_aarch64 = jb-v0.6.1-aarch64::https://github.com/jsonnet-bundler/jsonnet-bundler/releases/download/v0.6.1/jb-linux-arm64
+	sha256sums_aarch64 = 72b2ea6cff026f02f6f0a2aeed6905733f7c77a2c17dd4ba70f38ab77e38d71d
 
 pkgname = jsonnet-bundler-bin
