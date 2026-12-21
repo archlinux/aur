@@ -1,4 +1,4 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=pomme-rs-git
 pkgver=0.2.13.r0.g0000000
 pkgrel=1
