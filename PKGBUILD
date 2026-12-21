@@ -7,7 +7,7 @@ pkgname=(sourcemod-dev-scripting sourcemod-dev sourcemod-dev-src)
 # SourceMod's development builds: the tags of master's builds (1.13, released by upstream as
 # prereleases), <version>.<build>, the build being the number of commits, which SourceMod's
 # versioning counts with git
-pkgver=1.13.0.7520
+pkgver=1.13.0.7521
 pkgrel=1
 pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers (development builds)"
 arch=(x86_64 aarch64)
@@ -67,7 +67,7 @@ source=("git+https://github.com/alliedmodders/sourcemod.git#tag=$_tag"
   sourcemod-plugins-relative-path.patch
   source-sdk.txt
   spcomp.sh)
-sha512sums=('f6e08f9926923a2884b0cc793bbab7f4bf60d3bd4c11f08a5ef55b2785c02b1f178a934910cdb394773cbef8c1336de9487632a4bc38a032b9df88373a8661e3'
+sha512sums=('b1c179e052356b3abc146d171121f646393668e7667584b1d4cc0871a419b972051142a60b5062c77aae199b390812ecb0538764716f934db0179de969924515'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -92,7 +92,7 @@ sha512sums=('f6e08f9926923a2884b0cc793bbab7f4bf60d3bd4c11f08a5ef55b2785c02b1f178
   'f4e07de3fcc806cfa3387f32132c3db99a2b51681c3c8d0987e5daaa881ceb459b67d9d549ddec691f41f0cda14168fc65ae468fec72c15fb38c0323c1ba654e'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3'
   '3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2')
-b2sums=('c716bcf40d6db8db69b4e5106fda899f9a02919ecde86ef685d312b2d2590bae48f7bb317d0b3885492a0a0922bce9a911179d9d0c50c58c2f70aba692af0cf1'
+b2sums=('5466d5c06347307a2e0ee8ac3d8d6321a63174775a04b0f11e957773110d42e20f51221f4d866bb0cd20644fe3a9cde260845eafa8b1a2af5c3f9868d85bba05'
   'SKIP'
   'SKIP'
   'SKIP'
