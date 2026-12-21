@@ -1,14 +1,14 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=drift-browser-git
 _name=drift
-pkgver=1.0.0.r0.g0000000
+pkgver=1.0.0.r23.g6935165
 pkgrel=1
-pkgdesc="Drift: an Arc-inspired browser based on the system's WebView"
+pkgdesc="Drift: an Arc-inspired browser with web pages by Servo"
 arch=('x86_64' 'aarch64')
 url="https://github.com/praneethashok14/drift"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3' 'alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'libxfixes' 'libxcursor' 'libxrandr' 'libxi' 'gcc-libs' 'glibc')
-makedepends=('cargo' 'git')
+depends=('fontconfig' 'freetype2' 'mesa' 'alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxrandr' 'libxi' 'gcc-libs' 'glibc')
+makedepends=('cargo' 'git' 'clang' 'cmake' 'python')
 provides=('drift-browser')
 conflicts=('drift-browser')
 options=('!lto')
