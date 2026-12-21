@@ -2,8 +2,8 @@
 # Contributor: BIGBEASTISHANK <ishank at bigbeastishank dot com>
 
 pkgname=bixsync-bin
-pkgver=2.32.0
-pkgrel=2
+pkgver=2.36.1
+pkgrel=1
 pkgdesc='A lightweight, peer-to-peer LAN folder synchronization tool written in Rust'
 arch=('x86_64')
 options=('!debug')
@@ -18,7 +18,7 @@ source=(
   "COPYING::https://raw.githubusercontent.com/BIGBEASTISHANK/BixSync/master/COPYING"
 )
 
-sha256sums=('37b4388eb916cc33f6827e7a2c915946c5b8ed6c8e0878369e72556088f63611'
+sha256sums=('ecb62101f1173ccdcd642efd5dd77e34eb718564db94f3e9c245907d47266e6d'
             '212c62e393ed579f837717bc4bbd1911120a4f544a708b2ba3a1f4fe82c46f54'
             'adf9221cc2ce4af4ea50c9a11e10a14015d36a6f7a5db1e8481a28fbb1da62ae'
             '8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b')
