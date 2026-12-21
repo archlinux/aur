@@ -1,6 +1,6 @@
 pkgbase = nythera-files-git
 	pkgdesc = Nythera Files native Wayland file manager
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/Nythera-Files
 	arch = x86_64
@@ -16,33 +16,20 @@ pkgbase = nythera-files-git
 	depends = libglvnd
 	depends = libblake3
 	depends = xxhash
-	depends = nythera-lib-core-git>=0.9.0-1
+	depends = nythera-lib-git>=0.10.0-1
 	depends = libnythera_core.so
-	depends = nythera-lib-config-git>=0.9.0-1
 	depends = libnythera_config.so
-	depends = nythera-lib-filesystem-git>=0.9.0-1
 	depends = libnythera_filesystem.so
-	depends = nythera-lib-network-git>=0.9.0-1
 	depends = libnythera_network.so
-	depends = nythera-lib-discovery-git>=0.9.0-1
 	depends = libnythera_discovery.so
-	depends = nythera-lib-imaging-git>=0.9.0-1
 	depends = libnythera_imaging.so
-	depends = nythera-lib-metadata-core-git>=0.9.0-1
 	depends = libnythera_metadata_core.so
-	depends = nythera-lib-metadata-documents-git>=0.9.0-1
 	depends = libnythera_metadata_documents.so
-	depends = nythera-lib-metadata-media-git>=0.9.0-1
 	depends = libnythera_metadata_media.so
-	depends = nythera-lib-metadata-images-git>=0.9.0-1
 	depends = libnythera_metadata_images.so
-	depends = nythera-lib-theme-git>=0.9.0-1
 	depends = libnythera_theme.so
-	depends = nythera-lib-gui-git>=0.9.0-1
 	depends = libnythera_gui.so
-	depends = nythera-lib-widgets-git>=0.9.0-1
 	depends = libnythera_widgets.so
-	depends = nythera-lib-filedialogs-git>=0.9.0-1
 	depends = libnythera_filedialogs.so
 	depends = desktop-file-utils
 	depends = gdk-pixbuf2
@@ -77,7 +64,7 @@ pkgbase = nythera-files-git
 	optdepends = ripgrep: plain-text file content search
 	optdepends = ripgrep-all: extracted content search in supported files and archives
 	optdepends = pandoc: extended document content search
-	provides = nythera-files=0.5.0
+	provides = nythera-files=0.6.0
 	conflicts = nythera-files
 	options = !debug
 	source = nythera-files::git+https://github.com/Nythera-Dev/Nythera-Files.git#branch=testing
