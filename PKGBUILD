@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=boca-git
-pkgver=1.0.7.r88.g843f5d5
+pkgver=1.0.7.r103.g584219f
 pkgrel=1
 epoch=2
 pkgdesc="A component library used by the fre:ac audio converter"
@@ -17,8 +17,11 @@ depends=(
   'uriparser'
   'zlib'
 )
-makedepends=('git')
-provides=("${pkgname%-git}" 'libboca-1.0.so=3' 'freac_cdk')
+makedepends=(
+  'cmake'
+  'git'
+)
+provides=("${pkgname%-git}" 'libboca-1.0.so' 'freac_cdk')
 conflicts=("${pkgname%-git}" 'freac_cdk')
 source=('git+https://github.com/enzo1982/BoCA.git')
 sha256sums=('SKIP')
@@ -34,14 +37,17 @@ prepare() {
 }
 
 build() {
-  cd BoCA
-  make config="systemlibexpat,systemliburiparser,systemzlib"
+  local cmake_options=(
+    -B build
+    -S BoCA
+    -W no-author
+    -D CMAKE_BUILD_TYPE='RelWithDebInfo'
+    -D CMAKE_INSTALL_PREFIX='/usr'
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
 package() {
-  cd BoCA
-  make config="systemlibexpat,systemliburiparser,systemzlib" \
-    DESTDIR="$pkgdir/" install
-
-  ln -sv "/usr/lib/libboca-${pkgver%.*.r*}.so.3" "${pkgdir}/usr/lib/libboca.so"
+  DESTDIR="$pkgdir" cmake --install build
 }

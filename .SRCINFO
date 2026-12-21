@@ -1,11 +1,12 @@
 pkgbase = boca-git
 	pkgdesc = A component library used by the fre:ac audio converter
-	pkgver = 1.0.7.r88.g843f5d5
+	pkgver = 1.0.7.r103.g584219f
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/enzo1982/BoCA
 	arch = x86_64
 	license = GPL-2.0-or-later
+	makedepends = cmake
 	makedepends = git
 	depends = alsa-lib
 	depends = expat
@@ -16,7 +17,7 @@ pkgbase = boca-git
 	depends = uriparser
 	depends = zlib
 	provides = boca
-	provides = libboca-1.0.so=3
+	provides = libboca-1.0.so
 	provides = freac_cdk
 	conflicts = boca
 	conflicts = freac_cdk
