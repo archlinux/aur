@@ -1,4 +1,5 @@
 # Maintainer: Thomas Wearmouth <tomwmth@pm.me>
+
 pkgname='hytale-updater'
 pkgver='1.0.0'
 pkgrel=1
@@ -49,12 +50,11 @@ package() {
     cd "$srcdir/$pkgname-$pkgver"
 
     install -Dm755 "src/$pkgname" "${pkgdir}/usr/bin/$pkgname"
-
-    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-
     install -Dm644 "$srcdir/$_appid.desktop" "$pkgdir/usr/share/applications/$_appid.desktop"
 
     for size in 32 48 64 128 256; do
         install -Dm644 "$srcdir/$size.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$_appid.png"
     done
+
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
