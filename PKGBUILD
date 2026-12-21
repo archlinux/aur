@@ -3,7 +3,7 @@
 
 pkgname=sillytavern
 _pkgname=SillyTavern
-pkgver=1.19.1
+pkgver=1.20.1
 pkgrel=1
 pkgdesc="Locally installed user interface for LLMs, image generation, and TTS voice models"
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=('sillytavern-git')
 options=('!strip' '!debug')
 install=sillytavern.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('6f234727c5409160be6d64c2047d80943b303f50b0a8c6ee05735d7f3ed2716b2879845fc73ea0e8fa17c90a309b8722c1e73c24903d61f9b0fb83338cc94ec3')
+b2sums=('39a7e97ee48c984534c49ba5ba96be5a4100c9d4ea560888a4cd395083e1a0b28401ad260eb6c55f7c6a579918e13c708ee5ee4f0b699e04f15991e8bd016c81')
 
 prepare() {
 	cd "$srcdir/$_pkgname-$pkgver"

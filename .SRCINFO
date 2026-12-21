@@ -1,6 +1,6 @@
 pkgbase = sillytavern
 	pkgdesc = Locally installed user interface for LLMs, image generation, and TTS voice models
-	pkgver = 1.19.1
+	pkgver = 1.20.1
 	pkgrel = 1
 	url = https://github.com/SillyTavern/SillyTavern
 	install = sillytavern.install
@@ -14,7 +14,7 @@ pkgbase = sillytavern
 	conflicts = sillytavern-git
 	options = !strip
 	options = !debug
-	source = sillytavern-1.19.1.tar.gz::https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz
-	b2sums = 6f234727c5409160be6d64c2047d80943b303f50b0a8c6ee05735d7f3ed2716b2879845fc73ea0e8fa17c90a309b8722c1e73c24903d61f9b0fb83338cc94ec3
+	source = sillytavern-1.20.1.tar.gz::https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz
+	b2sums = 39a7e97ee48c984534c49ba5ba96be5a4100c9d4ea560888a4cd395083e1a0b28401ad260eb6c55f7c6a579918e13c708ee5ee4f0b699e04f15991e8bd016c81
 
 pkgname = sillytavern
