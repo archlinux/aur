@@ -1,6 +1,6 @@
 pkgbase = anvil
 	pkgdesc = Build, sign, and manage Linux kernels for Firecracker and Kata Containers
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/Work-Fort/Anvil
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = anvil
 	optdepends = perl: kernel compilation
 	optdepends = xz: kernel compression
 	optdepends = libelf: kernel compilation
-	source = anvil-0.1.5.tar.gz::https://github.com/Work-Fort/Anvil/archive/refs/tags/cli-v0.1.5.tar.gz
-	sha256sums = 4a746c47e4ab6357925bf49eb22acd15f758934a91446e1699148f0e597688c7
+	source = anvil-0.1.6.tar.gz::https://github.com/Work-Fort/Anvil/archive/refs/tags/cli-v0.1.6.tar.gz
+	sha256sums = faf0e3c42e4719fe12bcaa9cb6bf6b2fc19556fb462879b4f74081fa9c4f6cd1
 
 pkgname = anvil
