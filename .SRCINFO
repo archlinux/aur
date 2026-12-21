@@ -1,6 +1,6 @@
 pkgbase = pi-ext-subagents
 	pkgdesc = Subagents extension for pi coding agent
-	pkgver = 0.90.0
+	pkgver = 0.91.0
 	pkgrel = 1
 	url = https://github.com/nicobailon/pi-subagents
 	install = pi-ext.install
@@ -11,7 +11,7 @@ pkgbase = pi-ext-subagents
 	optdepends = pi-coding-agent-git
 	options = !strip
 	options = !debug
-	source = pi-ext-subagents-0.90.0.tar.gz::https://github.com/nicobailon/pi-subagents/archive/refs/tags/v0.90.0.tar.gz
-	sha256sums = 248126fc4bf63a85bdc2ce3f487690544a2f47288f20aa9d98a81861bd054455
+	source = pi-ext-subagents-0.91.0.tar.gz::https://github.com/nicobailon/pi-subagents/archive/refs/tags/v0.91.0.tar.gz
+	sha256sums = f767625b29cee102bc46ca82ca66265c0e70398901b6cda6cb3978dba4d72b8c
 
 pkgname = pi-ext-subagents
