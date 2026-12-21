@@ -1,0 +1,26 @@
+pkgbase = opencode-teejer-git
+	pkgdesc = Teejer OpenCode fork with message and activity timestamps
+	pkgver = 2.6.6.r2.g3e4fc18
+	pkgrel = 1
+	url = https://github.com/Teejer/opencode
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = bun
+	makedepends = git
+	depends = glibc
+	depends = gcc-libs
+	depends = ripgrep
+	provides = opencode
+	conflicts = opencode
+	conflicts = opencode-beta
+	conflicts = opencode-bin
+	conflicts = opencode-git
+	options = !strip
+	options = !debug
+	source = opencode::git+https://github.com/Teejer/opencode.git#branch=message-timestamps
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b
+
+pkgname = opencode-teejer-git
