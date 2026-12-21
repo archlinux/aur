@@ -1,6 +1,6 @@
 pkgbase = davinci-ffmpeg-encoder-plugin
 	pkgdesc = FFmpeg Encoder Plugin for DaVinci Resolve Studio
-	pkgver = 1.5.1
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/EdvinNilsson/ffmpeg_encoder_plugin
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = davinci-ffmpeg-encoder-plugin
 	makedepends = vulkan-headers
 	depends = ffmpeg
 	optdepends = davinci-resolve-studio
-	source = davinci-ffmpeg-encoder-plugin-1.5.1.tar.gz::https://github.com/EdvinNilsson/ffmpeg_encoder_plugin/archive/v1.5.1.tar.gz
-	sha256sums = a853826d7032d018b551bda85d64df4e5d882ecab225f4888513f03c504721d1
+	source = davinci-ffmpeg-encoder-plugin-1.5.2.tar.gz::https://github.com/EdvinNilsson/ffmpeg_encoder_plugin/archive/v1.5.2.tar.gz
+	sha256sums = 25b22730813f4bf82ad63e600187d3545f96d041207d6d94f74e7c367b16ffcc
 
 pkgname = davinci-ffmpeg-encoder-plugin
