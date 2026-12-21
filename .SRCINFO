@@ -1,6 +1,6 @@
 pkgbase = seristack-bin
 	pkgdesc = A lightweight automation engine designed to bridge the gap between local task execution and remote triggers
-	pkgver = 0.4.12
+	pkgver = 0.4.13
 	pkgrel = 1
 	url = https://github.com/TechXploreLabs/seristack
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = seristack-bin
 	license = Apache-2.0
 	provides = seristack
 	conflicts = seristack
-	source_x86_64 = seristack-x86_64-0.4.12.tgz::https://github.com/TechXploreLabs/seristack/releases/download/v0.4.12/seristack_0.4.12_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0d0ed0287d47b41832dba1425ea768b175e0179dfcee722a1eece0904314d55d
-	source_aarch64 = seristack-aarch64-0.4.12.tgz::https://github.com/TechXploreLabs/seristack/releases/download/v0.4.12/seristack_0.4.12_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6a9dc1c679721e3cfde4461cb042dec89fe3d3c29d0c4bd7da6839e3a39a110a
+	source_x86_64 = seristack-x86_64-0.4.13.tgz::https://github.com/TechXploreLabs/seristack/releases/download/v0.4.13/seristack_0.4.13_linux_amd64.tar.gz
+	sha256sums_x86_64 = 265ba08c084f82e3812b733f2c71ddb65c2e9bdba8a34e69e0152c00286db89a
+	source_aarch64 = seristack-aarch64-0.4.13.tgz::https://github.com/TechXploreLabs/seristack/releases/download/v0.4.13/seristack_0.4.13_linux_arm64.tar.gz
+	sha256sums_aarch64 = ef393d978b04db749c7f78900dd7efb31906e8b054bc7187ed3fdfc7e646bb72
 
 pkgname = seristack-bin
