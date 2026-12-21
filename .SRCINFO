@@ -1,6 +1,6 @@
 pkgbase = bootc
 	pkgdesc = Boot and upgrade via container images
-	pkgver = 1.17.6
+	pkgver = 1.17.7
 	pkgrel = 1
 	url = https://github.com/bootc-dev/bootc
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = bootc
 	depends = ostree
 	depends = zlib
 	depends = zstd
-	source = https://github.com/bootc-dev/bootc/releases/download/v1.17.6/bootc-1.17.6.tar.zstd
-	sha256sums = f32959757c347ef8042361cae44cef6839856d01851ddead57ee07d1ac58b7f8
+	source = https://github.com/bootc-dev/bootc/releases/download/v1.17.7/bootc-1.17.7.tar.zstd
+	sha256sums = ccacd98defd93d307e7888638afa7ce7f8089bfe22899745af7ae5d9a831daf5
 
 pkgname = bootc
