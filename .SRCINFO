@@ -1,6 +1,6 @@
 pkgbase = onair
 	pkgdesc = SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR
-	pkgver = 5.3
+	pkgver = 5.4
 	pkgrel = 1
 	url = https://github.com/adswill/OnAir
 	arch = x86_64
@@ -55,7 +55,7 @@ pkgbase = onair
 	optdepends = libperseus-sdr-git: Microtelecom Perseus HF receiver (dlopened at run time; AUR only, no stable package)
 	optdepends = libsecret: store credentials for the plugin store (dlopened at run time)
 	conflicts = onair-bin
-	source = onair-5.3.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v5.3.tar.gz
-	sha256sums = 29d2206b9c082f6fb58f0aaa964b539ae06af1bebc02fdfa3182bc47df506525
+	source = onair-5.4.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v5.4.tar.gz
+	sha256sums = 87d8d7f0e1040c12134361c385aea6162b67e5faaab262a52693cb6aae16f58d
 
 pkgname = onair
