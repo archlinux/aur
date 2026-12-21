@@ -3,14 +3,14 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.32.3
+pkgver=2.32.4
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
 license=('GPL-2.0-only')
 # make, gcc: DKMS builds the kernel modules for every new kernel; cuda: only nvml.h and the stub library for the build
-depends=("qt6-base" "qt6-5compat" "qt6-declarative" "protobuf" "hidapi" "dkms" "make" "gcc")
+depends=("qt6-base" "qt6-5compat" "qt6-declarative" "qt6-svg" "protobuf" "hidapi" "dkms" "make" "gcc")
 makedepends=("git" "cuda" "rust" "pkgconf")
 optdepends=("nvidia-utils: NVIDIA GPU (NVML module: clocks, power, temperature, clock offsets)")
 conflicts=("lenovo-legion-linux-toolkit")
