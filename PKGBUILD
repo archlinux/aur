@@ -1,7 +1,7 @@
 # Maintainer: riccardomarotti (rutilante on AUR)
 # Generated from this template by .github/workflows/karere.yml.
 pkgname=karere
-pkgver=4.7.0
+pkgver=4.7.1
 pkgrel=1
 pkgdesc='A fast, native WhatsApp client for Linux with GTK4/LibAdwaita'
 arch=('x86_64')
@@ -35,7 +35,7 @@ source=(
   'cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal.zip::https://github.com/tobagin/karere/releases/download/cef-156.0.31-proprietary-codecs/cef_binary_156.0.31%2Bge603d97%2Bchromium-156.0.8078.100_linux64_minimal.zip'
 )
 sha256sums=(
-  'd756d26af2c140ca7b3b503e7494ff44d60ae3deba4fd4e209d8b4f644de7c2a'
+  '207345f321492beefa093728452cbb3b1f5bb39cca8ec424c36c2092762bd827'
   '7b4634eed06ff6a808eea3d2590b5ef0b914364077b44dbcfc6558a5de76fbbc'
 )
 
