@@ -3,7 +3,7 @@
 pkgname=pake-deepseek
 _appname=DeepSeek
 _appname_lower=deepseek
-_pkgver=3.11.7
+_pkgver=3.23.0
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="${_appname} wrapped as a desktop app using Pake"
@@ -17,8 +17,8 @@ source=(
     "${_appname}-${_pkgver}.deb::https://github.com/tw93/Pake/releases/download/V${_pkgver}/${_appname}_${CARCH}.deb"
     "LICENSE-${_pkgver}::https://raw.githubusercontent.com/tw93/Pake/V${_pkgver}/LICENSE"
 )
-sha256sums=('cf078aa290dd7d879d582312cc9effabdfc979bab97c8347280be92bebe4f500'
-            '462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758')
+sha256sums=('c1787bb08353d62536f5d25f826f9d6d08184703dce82d374319619c0135857d'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${_appname}-${_pkgver}.deb" -C "${srcdir}"

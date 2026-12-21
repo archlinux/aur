@@ -1,6 +1,6 @@
 pkgbase = pake-deepseek
 	pkgdesc = DeepSeek wrapped as a desktop app using Pake
-	pkgver = 3.11.7
+	pkgver = 3.23.0
 	pkgrel = 1
 	url = https://github.com/tw93/Pake
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = pake-deepseek
 	depends = libayatana-appindicator
 	options = !strip
 	options = !debug
-	source = DeepSeek-3.11.7.deb::https://github.com/tw93/Pake/releases/download/V3.11.7/DeepSeek_x86_64.deb
-	source = LICENSE-3.11.7::https://raw.githubusercontent.com/tw93/Pake/V3.11.7/LICENSE
-	sha256sums = cf078aa290dd7d879d582312cc9effabdfc979bab97c8347280be92bebe4f500
-	sha256sums = 462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758
+	source = DeepSeek-3.23.0.deb::https://github.com/tw93/Pake/releases/download/V3.23.0/DeepSeek_x86_64.deb
+	source = LICENSE-3.23.0::https://raw.githubusercontent.com/tw93/Pake/V3.23.0/LICENSE
+	sha256sums = c1787bb08353d62536f5d25f826f9d6d08184703dce82d374319619c0135857d
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = pake-deepseek
