@@ -1,0 +1,14 @@
+pkgbase = ttf-sumi-emono
+	pkgdesc = Sumi-eMono, monospaced programming typeface drawn from handwriting (five static weights)
+	pkgver = 0.010
+	pkgrel = 1
+	url = https://github.com/kitasael-burakku/Sumi-eMono
+	arch = any
+	license = OFL-1.1-RFN
+	license = MIT
+	provides = sumi-emono-font
+	conflicts = ttf-sumi-emono-variable
+	source = https://github.com/kitasael-burakku/Sumi-eMono/releases/download/v0.010/Sumi-eMono-0.010-static.zip
+	sha256sums = 52a1909cbd174c7fc0cc251799ce4c9e97e38666c490fb735645fa947e60594e
+
+pkgname = ttf-sumi-emono
