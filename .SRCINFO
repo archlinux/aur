@@ -1,0 +1,22 @@
+pkgbase = finallyshell-bin
+	pkgdesc = SSH client with FinalShell-like layout and vertical session tabs, built with Go and MyGo
+	pkgver = 0.6.0
+	pkgrel = 2
+	url = https://github.com/TooonyChen/finallyshell
+	arch = x86_64
+	arch = aarch64
+	license = custom:PolyForm-Noncommercial-1.0.0
+	makedepends = imagemagick
+	depends = webkit2gtk-4.1
+	optdepends = libayatana-appindicator: tray icon
+	optdepends = libsecret: store passwords in the Secret Service keyring
+	optdepends = gnome-keyring: Secret Service provider for stored passwords
+	provides = finallyshell
+	conflicts = finallyshell
+	options = !strip
+	source_x86_64 = https://github.com/TooonyChen/finallyshell/releases/download/v0.6.0/finallyshell-0.6.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = c4a87b252abe3b2bc4299bfe401984f5bb50e8249a82f136e2b85ba5e4e4486d
+	source_aarch64 = https://github.com/TooonyChen/finallyshell/releases/download/v0.6.0/finallyshell-0.6.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8c4ee2c86d62d142e931b023c897f971fae2ce5e99f613429d53783f5c3c59dd
+
+pkgname = finallyshell-bin
