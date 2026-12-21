@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=dffy-render-markdown-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="dffy renderer plugin that draws Markdown as rendered text for the diff view: headings, lists, quotes, tables and links, with Mermaid fences drawn as diagrams"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_aarch64=("${_tar_aarch64}::https://github.com/amalucelli/dffy/releases/do
 # Both archives hold a file called dffy-render-markdown, so they are unpacked
 # by arch below instead of into the same source directory.
 noextract=("${_tar_x86_64}" "${_tar_aarch64}")
-sha256sums_x86_64=('8c0ea880c4e859b13ba0f6f5e0243f6250a90b419416c4f60b70a2f35ac6ddb1')
-sha256sums_aarch64=('5b694daff8a8317246d74672958e3a53ca4c94647f28d3dd437af269f19d9150')
+sha256sums_x86_64=('ee2ab742e6613989078653fea2b6714ea9f89ec08122b00d642e39e42bb22b4b')
+sha256sums_aarch64=('70ada639d3f4d4d04ca5a2cecad5a6f7376eb83517b17df737ee675f22321b10')
 
 package() {
   local tar_var="_tar_${CARCH}"
