@@ -1,7 +1,7 @@
 # Maintainer: Guillaume VanderEst <gvanderest@gmail.com>
 pkgname=datadog-pup-cli-bin
 _binname=pup
-pkgver=3.2.7
+pkgver=3.2.8
 pkgrel=1
 pkgdesc="Datadog API CLI (pup) — OAuth2/API-key CLI for metrics, logs, monitors, traces across 30+ Datadog products (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('datadog-pup-cli' 'pup' 'pup-bin' 'pup-git')
 options=('!strip')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/${_binname}_${pkgver}_Linux_x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/${_binname}_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_x86_64=('a5b6df5758000407787643deb7aed11385020194e0fb3ff1dc5de9b37ecdf5be')
-sha256sums_aarch64=('f464513b6c90f31f7f3fb4b96a359bf03d131289fd6750e460b08e591d389e49')
+sha256sums_x86_64=('0cac0cadf5fb8ee4007bca213b430d2746f6435089aaf8a587295df39470daad')
+sha256sums_aarch64=('a006c975cd318ed246b56172d09ebda636e803adf6e53adad3c69a002056bcd0')
 
 package() {
     install -Dm755 "$srcdir/pup" "$pkgdir/usr/bin/pup"
