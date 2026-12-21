@@ -1,4 +1,4 @@
-# Maintainer: invinciblesmalltree
+# Maintainer: insmtr <insmtr@insmtr.cn>
 
 pkgname=rime-ice-erjian
 pkgver=1.0.0
