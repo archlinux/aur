@@ -1,6 +1,6 @@
 pkgbase = dnsink
 	pkgdesc = Caching, recursive DNS resolver with DNSSEC, encrypted DNS, local names and ad blocking
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/iksteen/dnsink
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dnsink
 	depends = libgcc
 	options = !lto
 	backup = etc/dnsink/dnsink.toml
-	source = dnsink-0.3.0.tar.gz::https://github.com/iksteen/dnsink/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 0cf4a97ce87c3b1f6e88c48a37ba9271531e5d1c805fa1441a05a2117be7a6d2
+	source = dnsink-0.3.1.tar.gz::https://github.com/iksteen/dnsink/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = b8e46cc3d40dd168b7ff643316dab3a5c9a5add0edd1ce9e1ed5832dfc6d4ddf
 
 pkgname = dnsink
