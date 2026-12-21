@@ -2,7 +2,7 @@
 
 pkgname=signal-desktop-git
 _pkgname=Signal-Desktop
-pkgver=8.39.0.alpha.1.r66.g01e5971945
+pkgver=8.42.0.alpha.1.r56.g2ad75a9dd5
 pkgrel=1
 pkgdesc="Signal Private Messenger for Linux"
 license=('AGPL-3.0-only')
@@ -83,7 +83,7 @@ prepare() {
   git lfs install
 
   # Allow higher Node versions
-  sed 's#"node": "#&>=#' -i package.json
+  sed -E 's/("node": ")([0-9])/\1>=\2/' -i package.json
 
   # Install dependencies for sticker-creator
   pnpm install --dir sticker-creator
@@ -93,7 +93,7 @@ prepare() {
     "aarch64") electron_arch="arm64" ;;
     *) electron_arch="x64" ;;
   esac
-  node scripts/prepare_linux_build.mjs deb "${electron_arch}"
+  node scripts/prepare_linux_build.mts deb "${electron_arch}"
 
   # Install dependencies for signal-desktop
   pnpm install --frozen-lockfile
