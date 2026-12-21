@@ -7,12 +7,15 @@
 
 pkgname="powershell-editor-services"
 pkgver=4.7.0
-pkgrel=7
+pkgrel=8
 pkgdesc='A common platform for PowerShell development support in any editor or application'
 url="https://github.com/PowerShell/PowerShellEditorServices"
 # The assemblies are compiled to ReadyToRun images for the architecture
 arch=(x86_64 aarch64)
 license=(MIT)
+# What builds on PowerShell here, for pacman -S powershell-extra and pkgkiln build powershell-extra,
+# against the PowerShell given (powershell-lts, powershell-preview) or powershell
+groups=(powershell-extra)
 # The .NET of powershell, whose process PSES runs in and whose System.Management.Automation it is
 # compiled against: PowerShell 7.7 runs on .NET 11
 _dotnetsdkver='11.0'
