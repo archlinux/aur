@@ -1,7 +1,7 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-bin
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
 url='https://github.com/chess10kp/runecord'
@@ -17,7 +17,7 @@ source=("$url/releases/download/v$pkgver/runecord-$pkgver-x86_64-linux.tar.gz"
         'runecord.svg')
 sha256sums=('44732810c37222b8d62c158050cfac073bcf2709e601587f3ca6e3ac073dfedb'
             '236672ce6a071d3d6ee5cf7407aec8d9ca96b70abea66cbef38b859d386ec595'
-            '7cbd457d62a4d0830f08c05bbb2db7834f56c5c299e9dcfba62edcd7e6513f4d')
+            '5f6a44d988826c6fc7e11d290502d3eeb231663cc08735d3eafd596f568b8cea')
 
 package() {
   cd "runecord-$pkgver-x86_64"
