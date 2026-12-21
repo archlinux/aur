@@ -1,6 +1,6 @@
 pkgbase = cassa
 	pkgdesc = Manage Docker and Podman containers, locally or over SSH
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/mfat/cassa
 	arch = x86_64
@@ -21,10 +21,10 @@ pkgbase = cassa
 	depends = libadwaita
 	optdepends = docker: manage the local Docker daemon
 	optdepends = podman: manage local Podman containers
-	source = cassa-0.4.0.tar.gz::https://github.com/mfat/cassa/archive/refs/tags/v0.4.0.tar.gz
+	source = cassa-0.5.0.tar.gz::https://github.com/mfat/cassa/archive/refs/tags/v0.5.0.tar.gz
 	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0.tar.gz
 	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0-deps.tar.gz
-	sha256sums = 86f060a8d6b072d1f8c8983445f2db60c5fad92389bc581272e7938690d280c4
+	sha256sums = 961c2d64aee4cdf3dd18505e0f58f22bae449cec78be5452e74f1fc03b6b4b50
 	sha256sums = 4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676
 	sha256sums = 4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29
 
