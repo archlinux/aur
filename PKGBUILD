@@ -1,7 +1,7 @@
 # Maintainer: mfat <https://github.com/mfat>
 
 pkgname=cassa
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Manage Docker and Podman containers, locally or over SSH'
 url='https://github.com/mfat/cassa'
@@ -13,7 +13,7 @@ depends=('python' 'gtk4' 'libadwaita')
 # zig builds libghostty-vt for the gtkghostty widget. libghostty-vt 1.0.0
 # needs Zig 0.17.x; the bound turns a future Zig update into a clear
 # dependency error instead of a compile failure.
-makedepends=('meson' 'ninja' 'gobject-introspection' 'desktop-file-utils'
+makedepends=('meson' 'ninja' 'glib2' 'gobject-introspection' 'desktop-file-utils'
              'appstream' 'zig>=0.17' 'zig<0.18')
 optdepends=('docker: manage the local Docker daemon'
             'podman: manage local Podman containers')
@@ -21,7 +21,7 @@ _ghostty_vt=1.0.0
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}-deps.tar.gz")
-sha256sums=('fbbdb3bfc2845a1c4a40e56624649819b2ab7f9cdadfe18bbd4cc9cdcb608761'
+sha256sums=('86f060a8d6b072d1f8c8983445f2db60c5fad92389bc581272e7938690d280c4'
             '4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676'
             '4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29')
 
