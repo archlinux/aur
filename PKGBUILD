@@ -2,7 +2,7 @@
 # Maintainer: Raj Nakarja <raj@siliconwitchery.com>
 
 pkgname='superstack-bin'
-pkgver=0.0.9
+pkgver=0.0.11
 pkgrel=1
 pkgdesc='The Superstack command line interface'
 url='https://github.com/siliconwitchery/superstack-cli'
@@ -12,10 +12,10 @@ provides=('superstack')
 conflicts=('superstack')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v${pkgver}/superstack_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('453a7e5ccf048060eec9f32291de31164dc29a57d749ee48a90d61a6e599b837')
+sha256sums_aarch64=('0c159f86b0f9c3c1d1d7e9c4ff85c533db501d883ca918cb3f7dd68de52016f2')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v${pkgver}/superstack_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('99facffa7bc60f9118c4088185d047f4bceb3f35bdf1f6b4028f06fb115ab079')
+sha256sums_x86_64=('c1978c3a204c587dc198a6aad46e9b1937a1bbf95ba569a9449a4be62d1d5a45')
 
 package() {
   install -Dm755 "./superstack" "${pkgdir}/usr/bin/superstack"
