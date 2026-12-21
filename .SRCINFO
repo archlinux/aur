@@ -1,0 +1,18 @@
+pkgbase = python-lazy-imports
+	pkgdesc = Tool to support lazy imports
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/bachorp/lazy-imports
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-packaging
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = lazy-imports-1.2.0.tar.gz::https://files.pythonhosted.org/packages/source/l/lazy_imports/lazy_imports-1.2.0.tar.gz
+	sha256sums = 3c546b3c1e7c4bf62a07f897f6179d9feda6118e71ef6ecc47a339cab3d2e2d9
+
+pkgname = python-lazy-imports
