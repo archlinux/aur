@@ -1,10 +1,12 @@
 pkgbase = editide
 	pkgdesc = Source-code editor with basic project support
-	pkgver = 4.0.6
+	pkgver = 4.0.7
 	pkgrel = 1
 	url = https://editide.frama.io
 	arch = x86_64
-	license = CC0-1.0 AND CC-BY-SA-3.0 AND LGPL-2.1-or-later
+	license = CC0-1.0
+	license = CC-BY-SA-3.0
+	license = LGPL-2.1-or-later
 	checkdepends = appstream
 	makedepends = desktop-file-utils
 	makedepends = git
@@ -17,9 +19,9 @@ pkgbase = editide
 	optdepends = git: For the git extension
 	optdepends = libadwaita: For the Adwaita theme and recoloring
 	optdepends = libspelling: For the spellchecking extension
-	source = git+https://framagit.org/editide/releases.git#tag=4.0.6
+	source = git+https://framagit.org/editide/releases.git#tag=4.0.7
 	source = git+https://framagit.org/editide/editide.git
-	sha256sums = 4ff1f087a3f4b3e8283a0314dc959cad7e174c2caf30c6eb0481a6ae1fa6bed8
+	sha256sums = 15a32028202591892ea8013e6c8ca50632e8c4d6f37d2df8eb4d097c7e6c61d1
 	sha256sums = SKIP
 
 pkgname = editide

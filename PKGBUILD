@@ -1,12 +1,16 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=editide
 _app_id="io.frama.$pkgname.$pkgname"
-pkgver=4.0.6
+pkgver=4.0.7
 pkgrel=1
 pkgdesc="Source-code editor with basic project support"
 arch=('x86_64')
 url="https://editide.frama.io"
-license=('CC0-1.0 AND CC-BY-SA-3.0 AND LGPL-2.1-or-later')
+license=(
+  'CC0-1.0'
+  'CC-BY-SA-3.0'
+  'LGPL-2.1-or-later'
+)
 depends=(
   'gtk4'
   'gtksourceview5'
@@ -27,7 +31,7 @@ optdepends=(
 )
 source=("git+https://framagit.org/editide/releases.git#tag=$pkgver"
         'git+https://framagit.org/editide/editide.git')
-sha256sums=('4ff1f087a3f4b3e8283a0314dc959cad7e174c2caf30c6eb0481a6ae1fa6bed8'
+sha256sums=('15a32028202591892ea8013e6c8ca50632e8c4d6f37d2df8eb4d097c7e6c61d1'
             'SKIP')
 
 prepare() {
