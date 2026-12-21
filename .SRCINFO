@@ -1,6 +1,6 @@
 pkgbase = quarto-cli-bin
 	pkgdesc = An open-source scientific and technical publishing system built on Pandoc (binary from official repo)
-	pkgver = 1.11.9
+	pkgver = 1.11.10
 	pkgrel = 1
 	url = http://quarto.org/
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = quarto-cli-bin
 	depends = bash
 	provides = quarto
 	options = !strip
-	source = https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.deb
-	sha256sums = 64078d1623d9ab89da766591f3410a0756f3737a37efb0897c7e84b863bf092a
+	source = https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.10/quarto-1.11.10-linux-amd64.deb
+	sha256sums = 30b1e4bda36aa55571c29c8d325f427d632e3a26108a017832e6a72ffc7b9d37
 
 pkgname = quarto-cli-bin
