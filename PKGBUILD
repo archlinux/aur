@@ -3,7 +3,7 @@
 
 pkgname=ruby-plist
 _gemname=${pkgname#ruby-}
-pkgver=3.7.2
+pkgver=3.7.3
 pkgrel=1
 pkgdesc='A library to manipulate Property List files'
 arch=(any)
@@ -14,7 +14,7 @@ makedepends=(rubygems
              ruby-rdoc)
 _archive="$_gemname-$pkgver"
 source=("https://rubygems.org/downloads/$_archive.gem")
-sha256sums=('d37a4527cc1116064393df4b40e1dbbc94c65fa9ca2eec52edf9a13616718a42')
+sha256sums=('97b60da3572a281d3247b615648a5a05d6b143ec5c90b33bce54fb0aa283606f')
 
 package() {
 	cd "$srcdir"
