@@ -1,4 +1,4 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=pomme-rs-bin
 pkgver=0.2.16
 _mc=26.3
