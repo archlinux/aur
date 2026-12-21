@@ -2,7 +2,7 @@
 
 pkgname=wuwa-tappo-linux
 pkgver=1.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial native Rust/Wayland Linux port of Wuwa Tappo (Global)"
 arch=('x86_64')
 url="https://github.com/MaksSuRitik/wuwa-tappo-linux"
@@ -29,23 +29,23 @@ install="${pkgname}.install"
 options=('!lto')
 
 source=(
-  "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+  "${pkgname}-${pkgver}-${pkgrel}.tar.gz::${url}/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz"
   "WuwaTappo-global_${pkgver}_x64-setup.exe::https://wutheringwaves-wuwatappo.kurogames-global.com/app/913ef0c2-3449-4d82-89cd-cd345f3e749b/WuwaTappo-global_${pkgver}_x64-setup.exe"
 )
 noextract=("WuwaTappo-global_${pkgver}_x64-setup.exe")
 sha256sums=(
-  'c4bbd8fdf3f69dad3a6dd3314398a53c329a25f018fe9a6394d7f33e54b3f8be'
+  '815539d6b3dd6f509027b6faa7976806e826996f6ef7901cf8c50cfbd9773b84'
   'ed5ea0871b1fca6cc86d41d7fe7e1e85fc7083cb937873669d212754e65ad72c'
 )
 
 prepare() {
-  cd "${pkgname}-${pkgver}"
+  cd "${pkgname}-${pkgver}-${pkgrel}"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --manifest-path rust/Cargo.toml --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "${pkgname}-${pkgver}"
+  cd "${pkgname}-${pkgver}-${pkgrel}"
   python3 tools/extract_installer.py \
     --installer "${srcdir}/WuwaTappo-global_${pkgver}_x64-setup.exe" \
     --output vendor/original \
@@ -58,14 +58,14 @@ build() {
 }
 
 check() {
-  cd "${pkgname}-${pkgver}"
+  cd "${pkgname}-${pkgver}-${pkgrel}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=rust/target
   cargo test --frozen --release --manifest-path rust/Cargo.toml
 }
 
 package() {
-  cd "${pkgname}-${pkgver}"
+  cd "${pkgname}-${pkgver}-${pkgrel}"
 
   install -Dm755 rust/target/release/wuwatappo-linux \
     "${pkgdir}/usr/lib/${pkgname}/bin/wuwatappo-linux"
