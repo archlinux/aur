@@ -2,7 +2,7 @@
 _appname=dashplayer
 pkgname="${_appname//hp/h-p}-bin"
 _pkgname=DashPlayer
-pkgver=6.33.0
+pkgver=7.3.0
 _electronversion=45
 pkgrel=1
 pkgdesc="A video player designed specifically for English learning.一款专为英语学习打造的视频播放器"
@@ -23,7 +23,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('d1a4354334aba2413a94cec07d618ce8ce6ab7b5112bca3718cd45ea5e276ec9'
+sha256sums=('89c84a3ad1b3bfe656b35a67516989681f63dc4eb147f86d3787d2155afdc8b3'
             '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
