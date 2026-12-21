@@ -2,7 +2,7 @@
 # Contributor: Sergiu Puscas <srg.pscs at gmail dot com>
 
 pkgname=ghost-cli
-pkgver=1.34.1
+pkgver=1.35.1
 pkgrel=1
 pkgdesc="CLI Tool for installing & updating Ghost"
 arch=(any)
@@ -12,7 +12,7 @@ depends=('nodejs-lts-jod' 'npm' 'pnpm')
 optdepends=()
 source=(https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz)
 noextract=(${pkgname}-${pkgver}.tgz)
-sha256sums=('7adfc6d658c2dacde5791a89901fec348577718e5c6d8e7e96e91aa28087a4a6')
+sha256sums=('5a9d7ea647f49956e0eb996a3491d2b3b6d8e4e85617a9b4164b050c14f8c8e8')
 
 package() {
   cd $srcdir
