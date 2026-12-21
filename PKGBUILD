@@ -5,7 +5,7 @@
 # the bump (aur.yml) has run.
 pkgname=xtermium-nightly-bin
 _pkgname=xtermium
-pkgver=20261220.020137
+pkgver=20261221.020701
 pkgrel=1
 pkgdesc='Terminal and session manager for humans and agents (nightly build)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.deb::https://github.com/xtermium/xtermium/releases/download/nightly/${_pkgname}_nightly_amd64.deb")
-sha256sums=('81da7229b63d772edf3a959a2d0ce65f5b7c6f6c704450614d7c3858f3030138')
+sha256sums=('a4f49c6e6097a5bac55210ba08ad31b650ee55378c882ff433d03360022408a0')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
