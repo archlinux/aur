@@ -13,6 +13,6 @@ pkgbase = ftr
 	depends = wl-clipboard
 	depends = gcc-libs
 	source = Foldertree-1.0.0.tar.gz::https://github.com/Neuwj-00/Foldertree/archive/refs/tags/1.0.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = 04133f86ebac354379ab84dd4d9c3c01531772ad7b4f22493a1c609b0c08fab0
 
 pkgname = ftr
