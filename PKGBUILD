@@ -1,19 +1,19 @@
 # Maintainer: Zoron <zoronlivingston@gmail.com>
 
 pkgname=ppd-editor
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Editor for 2D paperdoll file"
 arch=('any')
 url="https://github.com/fralonra/ppd-editor"
 license=('MIT')
-makedepends=('rust' 'git')
+makedepends=('rust')
 source=("https://github.com/fralonra/$pkgname/archive/v${pkgver}.tar.gz")
-md5sums=('229024a70900a9018385aa6936ac1756')
+sha256sums=('af9812d777f97f23a4db35aa4839fb13cae6efee6ab21e7db7960960b02a33fb')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
-  GIT_COMMIT_HASH=0ddee8e cargo build --release
+  GIT_COMMIT_HASH=709175a cargo build --release
 }
 
 package() {
