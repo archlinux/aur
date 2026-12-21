@@ -1,6 +1,6 @@
 pkgbase = python-mistralai
 	pkgdesc = Python Client SDK for the Mistral AI API.
-	pkgver = 3.9.0
+	pkgver = 3.12.0
 	pkgrel = 1
 	url = https://github.com/mistralai/client-python
 	arch = any
@@ -46,7 +46,9 @@ pkgbase = python-mistralai
 	optdepends = python-cryptography: workflow_payload_encryption
 	optdepends = python-msgpack: workflow_payload_compression
 	optdepends = python-zstandard: workflow_payload_compression
-	source = https://github.com/mistralai/client-python/archive/refs/tags/v3.9.0.tar.gz
-	sha256sums = 95504f1f46bbb371fd4d40d6d787e276da0b3f0b77e46a3459d5fe596ef6d961
+	optdepends = python-numpy: voice-agents
+	optdepends = python-pyaudio: voice-agents
+	source = python-mistralai-3.12.0.tar.gz::https://github.com/mistralai/client-python/archive/refs/tags/v3.12.0.tar.gz
+	sha256sums = 7aca1c9ac2c8bbfc664b0da86bc86bab76398d479e837b4dbaa54449d80838b4
 
 pkgname = python-mistralai

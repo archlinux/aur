@@ -3,7 +3,7 @@
 
 _name=mistralai
 pkgname=python-$_name
-pkgver=3.9.0
+pkgver=3.12.0
 pkgrel=1
 pkgdesc="Python Client SDK for the Mistral AI API."
 arch=('any')
@@ -58,9 +58,12 @@ optdepends=('python-google-auth: gcp'
             'python-cryptography: workflow_payload_encryption'
 
             'python-msgpack: workflow_payload_compression'
-            'python-zstandard: workflow_payload_compression')
-source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('95504f1f46bbb371fd4d40d6d787e276da0b3f0b77e46a3459d5fe596ef6d961')
+            'python-zstandard: workflow_payload_compression'
+
+            'python-numpy: voice-agents'
+            'python-pyaudio: voice-agents')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('7aca1c9ac2c8bbfc664b0da86bc86bab76398d479e837b4dbaa54449d80838b4')
 
 build() {
   cd "$srcdir"/client-python-$pkgver
@@ -81,5 +84,6 @@ check(){
 package() {
   cd "$srcdir"/client-python-$pkgver
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
