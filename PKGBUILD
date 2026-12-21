@@ -2,7 +2,7 @@
 # Maintainer: Fabio Di Giorgio <ravnos at duck dot com>
 
 pkgname=openidea-bin
-pkgver=0.1.61
+pkgver=0.1.62
 pkgrel=1
 pkgdesc="Open-source IntelliJ IDEA-style IDE rebuilt in Rust"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source=("LICENSE")
 source_x86_64=("OpenIDEA-${pkgver}-1.x86_64.rpm::https://github.com/l0ng-ai/openidea/releases/download/v${pkgver}/OpenIDEA-${pkgver}-1.x86_64.rpm")
 source_aarch64=("OpenIDEA-${pkgver}-1.aarch64.rpm::https://github.com/l0ng-ai/openidea/releases/download/v${pkgver}/OpenIDEA-${pkgver}-1.aarch64.rpm")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('e427b6660b3307febe59ed5c592550b16b2408949c49ebed3abfaaf57f1bd5d3')
-sha256sums_aarch64=('87baa806417d0a4141b3aaf792a9079490bf23d8bf672e4fed1d032b8ab8f71a')
+sha256sums_x86_64=('fa0ebb4de018ad2ed7d118d696d73363a85c66ac71d3169398de993327529764')
+sha256sums_aarch64=('ee3e9e6704c71f1ac3ab9131cd8ae1e50c19aad89365865b04c254b28e497855')
 
 package() {
     # The RPM payload already contains /usr/bin/openidea, the desktop entry
