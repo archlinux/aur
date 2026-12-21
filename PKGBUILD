@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=eightctl-bin
-pkgver=0.2.12
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Fetch data from and control Eight Sleep pods"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/steipet
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/eightctl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/eightctl_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('62316704df7426e5a79d2827ff8aca36e9abb3a73b8e68557030749ebefec667')
-sha256sums_x86_64=('ac3be8ace339bf4069f8fe44d9592d4790fdc347dfe0f2d64e39e6a3f89bd54f')
-sha256sums_aarch64=('9bfa2992bfce19896bd79ee777dcc108a731c326f1eba60aabe37a5baf514d87')
+sha256sums_x86_64=('bbbca053f3cf95d15946712e676b0873ca3193b99133d2b11167105bcb222388')
+sha256sums_aarch64=('01c56da05c68a167acbf62d4a3b718f1c5b8697b4757332c9a14b690e1ac6ee9')
 
 package() {
   install -Dm755 "./eightctl" "${pkgdir}/usr/bin/eightctl"
