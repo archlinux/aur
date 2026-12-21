@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-js-bin
 pkgdesc="Run JavaScript with browser Web APIs, right from your terminal"
 
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d19c9d4bbf335f0abb84255c64d1187e9997c7a58d8e76b99eb73725823f8787')
-sha256sums_aarch64=('bdf20b86c1406feae2fd8d84ceeee48b6f2a62166621871aa2c76065c7557432')
+sha256sums_x86_64=('0712489cd07e76bd52be912fb8fedfa1e8b3edf0c8f06cc517bd09d2380b2bf9')
+sha256sums_aarch64=('7c36a3d434a0bc8eeeb01f691093557232194a9e96265c7f168e91dc6072c155')
 
 
 case ${CARCH} in
