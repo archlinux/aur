@@ -1,7 +1,7 @@
 # Maintainer: Stephen Seo <seo.disparate@gmail.com>
 pkgname=libtai
 pkgver=0.60
-pkgrel=3
+pkgrel=4
 epoch=
 pkgdesc="a library for storing and manipulating dates and times"
 arch=(x86_64)
@@ -47,7 +47,8 @@ build() {
     fi
     echo Making shared library...
     ${CC} -shared \
-    -o "libtai.$pkgver.so" \
+    -Wl,-soname,libtai.so.0 \
+    -o "libtai.so.$pkgver" \
     tai_add.o tai_now.o tai_pack.o \
 	tai_sub.o tai_unpack.o taia_add.o taia_approx.o \
 	taia_fmtfrac.o taia_frac.o taia_half.o taia_less.o \
@@ -64,9 +65,9 @@ package() {
     # static library
     install -D -m444 libtai.a "$pkgdir/usr/lib/libtai.a"
     # shared library
-    install -D -m444 libtai.$pkgver.so "$pkgdir/usr/lib/libtai.$pkgver.so"
-    ln -s /usr/lib/libtai.$pkgver.so "$pkgdir/usr/lib/libtai.0.so"
-    ln -s /usr/lib/libtai.0.so "$pkgdir/usr/lib/libtai.so"
+    install -D -m444 libtai.so.$pkgver "$pkgdir/usr/lib/libtai.so.$pkgver"
+    ln -s libtai.so.$pkgver "$pkgdir/usr/lib/libtai.so.0"
+    ln -s libtai.so.0 "$pkgdir/usr/lib/libtai.so"
 
     # headers
     install -D -m444 tai.h "$pkgdir/usr/include/tai.h"
