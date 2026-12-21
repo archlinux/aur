@@ -6,7 +6,7 @@ _appname=git-tree
 pkgname=${_appname}-bin
 pkgdesc="Local-first visual Git client for macOS, Windows and Linux"
 
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/Git-Tree-Linux.deb")
-sha256sums_x86_64=('bdaa03aed31da8ed75d1041e5d5b5411e2adc71d6adb89f112673c4651659378')
+sha256sums_x86_64=('ac695447c9fdcb4f203e7444e9ba8f99adf001739c2f3142d650b7c7c9395ae3')
 
 
 package() {
