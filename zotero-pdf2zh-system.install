@@ -1,0 +1,46 @@
+post_install() {
+	cat <<'MSG'
+==> Zotero PDF2zh 服务端(系统依赖打包)安装完成。
+
+    开机自启并立即启动:  sudo systemctl enable --now zotero-pdf2zh
+    查看日志:            journalctl -u zotero-pdf2zh -f
+    健康检查:            curl http://127.0.0.1:8890/health
+    监控页面:            http://127.0.0.1:8890/
+
+    默认监听 127.0.0.1:8890。要改地址或端口,在 /etc/conf.d/zotero-pdf2zh 里写
+    ZOTERO_PDF2ZH_HOST=... / ZOTERO_PDF2ZH_PORT=...,然后 systemctl restart。
+
+    服务端 Python 依赖来自 Arch 官方包(python-flask/python-pymupdf 等),
+    启动服务不需要联网创建 venv。首次翻译时 uv 仍会创建 pdf2zh/pdf2zh_next
+    翻译环境(几百 MB 到 1 GB 以上),进度可在 http://127.0.0.1:8890/ 上看到;
+    国内网络慢时可在 /etc/conf.d/zotero-pdf2zh 里加一行换 PyPI 镜像:
+      UV_DEFAULT_INDEX=https://mirrors.ustc.edu.cn/pypi/simple
+
+    数据目录 /var/lib/zotero-pdf2zh:
+      app/            实际运行的代码副本(启动时从 /usr/lib/zotero-pdf2zh 同步)
+      app/config/     配置文件;也可以只在 Zotero 插件里设置,插件会写到这里
+      app/translated/ 翻译结果
+      .cache/uv       uv 下载的 Python 与依赖缓存在这里
+
+    注意:服务端自带的"启动时检查并更新源码"已关闭,版本由 pacman 管理。
+MSG
+}
+
+post_upgrade() {
+	cat <<'MSG'
+==> Zotero PDF2zh 服务端(系统依赖打包)已升级。
+
+    配置、翻译结果和翻译环境都在 /var/lib/zotero-pdf2zh,升级不会动它们;
+    已建好的翻译环境也不会因为升级而重建。
+    重启服务以生效: sudo systemctl restart zotero-pdf2zh
+MSG
+}
+
+pre_remove() {
+	cat <<'MSG'
+==> 注意:数据目录 /var/lib/zotero-pdf2zh 不会被自动删除,
+    里面还留着配置、翻译结果和 uv 建好的翻译环境(可能有好几个 GB)。
+    确认不再需要时再自行删除: sudo rm -rf /var/lib/zotero-pdf2zh
+    系统用户 zotero-pdf2zh 同样会保留,不需要时: sudo userdel zotero-pdf2zh
+MSG
+}
