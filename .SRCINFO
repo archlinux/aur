@@ -1,6 +1,6 @@
 pkgbase = reach-bin
 	pkgdesc = SSH client and remote server manager with tabbed terminals and an SFTP browser
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/alexandrosnt/reach
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = reach-bin
 	optdepends = libayatana-appindicator: tray icon
 	provides = reach
 	conflicts = reach
-	noextract = reach-0.9.3-x86_64.deb
+	noextract = reach-0.9.4-x86_64.deb
 	options = !strip
 	options = !debug
-	source = reach-0.9.3-LICENSE::https://raw.githubusercontent.com/alexandrosnt/reach/v0.9.3/LICENSE
+	source = reach-0.9.4-LICENSE::https://raw.githubusercontent.com/alexandrosnt/reach/v0.9.4/LICENSE
 	sha256sums = 015d4048f2eacd0e692ffea5b85535969c54920135c82fcca6e86d51361f587f
-	source_x86_64 = reach-0.9.3-x86_64.deb::https://github.com/alexandrosnt/reach/releases/download/v0.9.3/Reach_0.9.3_amd64.deb
-	sha256sums_x86_64 = 102e8f10bf15b615048d9fe67461d9899601d303d9783f5fb7848c5fbe79a4c3
+	source_x86_64 = reach-0.9.4-x86_64.deb::https://github.com/alexandrosnt/reach/releases/download/v0.9.4/Reach_0.9.4_amd64.deb
+	sha256sums_x86_64 = df69e2bd6b032e4bba8011ec79e78a54f2a4c9355c992714288ee0da4d6f5651
 
 pkgname = reach-bin

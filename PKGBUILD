@@ -2,7 +2,7 @@
 
 pkgname=reach-bin
 _pkgname=reach
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc="SSH client and remote server manager with tabbed terminals and an SFTP browser"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/alexan
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/Reach_${pkgver}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb")
 sha256sums=('015d4048f2eacd0e692ffea5b85535969c54920135c82fcca6e86d51361f587f')
-sha256sums_x86_64=('102e8f10bf15b615048d9fe67461d9899601d303d9783f5fb7848c5fbe79a4c3')
+sha256sums_x86_64=('df69e2bd6b032e4bba8011ec79e78a54f2a4c9355c992714288ee0da4d6f5651')
 
 package() {
   bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xpf - -C "${pkgdir}"
