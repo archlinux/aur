@@ -5,7 +5,7 @@
 
 pkgname=artcraft-vectorcraft-bin
 _pkgname=vectorcraft
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc='Vector illustration and graphics editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -41,8 +41,8 @@ sha256sums=('be12e908001d0ac553de763615f3807507b95d67b1434597510c3e44b8b1cc20'
             '56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328'
             'c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('46af105429dbf799e1150123ed19e40c546ecfe2a77a9b790a29b7438ce48691')
-sha256sums_aarch64=('1fe0ce226ff060a694762975246077a7e8f7aa31dd84241a8fd81adcc60417bc')
+sha256sums_x86_64=('1d1beaa36fb701c503a2b4973bd9d9a402f355779b6b688e3755a8483a2e18f7')
+sha256sums_aarch64=('1a4a3195b8cc8e9a141ad398745ccd4326cb928d5a3fb64200eb3defd7e10ef8')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
