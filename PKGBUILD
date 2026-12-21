@@ -5,7 +5,7 @@ _pkgname=rookery
 pkgname=${_pkgname}-bin
 pkgdesc="Local inference command center"
 
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -34,12 +34,12 @@ source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/
 sha256sums=('e4555c44eef28c0de9660da0878d0a3b7df15c60e77a21783f356e7fb8aeaab6'
             '2e9608ff75fc8f216898cf1f4eb05c54978810f85c458cb7eeb192e5f044bead'
             '525b7709fb61a9e9f6bf321c20aea65d2b8a384b3fb4edf75ac70246a2aebdad'
-            '3ccfc95a7fccd792f3e4461f10154555202dc8e71934576b9b8fb4fc639b3b4c'
+            '1d14cf92150534a903efbf1ba4c84eea6cc0063eadf11468dcb207fb4e7336a5'
             '2b57e57f32eaace6f429b81de2705061e6056128b60ff7990e4f0199422f48f8'
             'dee60470438ecf75bb0a0e7b655fed25aa460232b569f55c10af42a3acbc17aa'
             '41c94c4b6c7f3068f1f4d820c0aed7f40537aa2f283fac18f1c2670b3e8ca491')
-sha256sums_x86_64=('52016fbb5e65dd35c23d501e89986127be02fef74b439ff200fde0e110845f5e')
-sha256sums_aarch64=('52016fbb5e65dd35c23d501e89986127be02fef74b439ff200fde0e110845f5e')
+sha256sums_x86_64=('e40d22c57e6559cc8730e9d4840bb3ca6300e99d10e535a3eca4d70a679e0c6c')
+sha256sums_aarch64=('e40d22c57e6559cc8730e9d4840bb3ca6300e99d10e535a3eca4d70a679e0c6c')
 
 build() {
 	cd "${srcdir}/" || exit
