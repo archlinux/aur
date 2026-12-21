@@ -2,7 +2,7 @@
 
 _pkgname=metacubexd-desktop
 pkgname=${_pkgname}-electron
-pkgver=1.280.4
+pkgver=1.281.0
 pkgrel=1
 pkgdesc="MetaCubeXD official desktop client (system-wide Electron and Mihomo)"
 arch=('any')
@@ -22,7 +22,7 @@ source=(
   "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${pkgname}.desktop"
 )
-b2sums=('74e62f5aac4725751d14eb7f34640efcc8f1c9d4004dd357394a65e239f7a35c91e1e9214292749e90cf46d8d50ab410a6feb8335a9c73dbdb18da4d1790b731'
+b2sums=('3952878785cff86b11bade260393cd9b08cbaf0950afc681c162a1b1d9fd0de4007ac1f8f819346214a9a52a8980b70f1c4657e8eab411e223a3a5f1dca1e206'
         '32fc7f1255170819e175875d25566a27e4b3655b90ee6fd01c97259e1297e4eea722fd9cfc97bc43837618b1e99ddf46ee160bb1da207766674335497dd5feaa')
 
 prepare() {
