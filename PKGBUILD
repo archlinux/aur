@@ -1,7 +1,7 @@
 # Maintainer: ycna07 <aozakitouko at foxmail dot com>
 pkgname=reinamanager-bin
 _pkgname=ReinaManager
-pkgver=0.35.0
+pkgver=0.36.1
 pkgrel=1
 pkgdesc="A lightweight galgame/visual-novel manager,Under development..."
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}-git" "${pkgname%-bin}")
 source_x86_64=("${_pkgname}_${pkgver}_x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${_pkgname}_${pkgver}_arm64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
-sha256sums_x86_64=('fda4d34070281dd07ae8ffa8d2b9d82dbc24038b2fe2653ce891d31c3aade013')
-sha256sums_aarch64=('96429a1238e4d3ea91644747a6122bd4edb1ff9a2076a88f357dc14e76c6ec6b')
+sha256sums_x86_64=('2e33382bb44c9832332e39d8bb7b1bd1961e6e667475154a166aa4246becaa65')
+sha256sums_aarch64=('b27806226f95bf83707d4ee486cba928d98a9399c9aa8b49749a6a3ed55d17c8')
 
 
 package() {
