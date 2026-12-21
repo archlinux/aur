@@ -1,6 +1,6 @@
 pkgbase = stroke-nightly-bin
 	pkgdesc = Stroke Nightly: the daily build of the native database client, installed next to Stroke
-	pkgver = 3.10.6.nightly.202612200714
+	pkgver = 3.10.7.nightly.202612210759
 	pkgrel = 1
 	url = https://stroke.click
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = stroke-nightly-bin
 	conflicts = stroke-nightly
 	options = !strip
 	options = !debug
-	source = stroke-nightly-3.10.6.nightly.202612200714.deb::https://github.com/stroke-app/stroke/releases/download/nightly/stroke-nightly_amd64.deb
-	source = LICENSE-3.10.6.nightly.202612200714::https://raw.githubusercontent.com/stroke-app/stroke/2784a497e0bd5ac8271460be18b204ffc015555f/LICENSE
-	sha256sums = 0c280a3da8670f83c3463fb7fcc2217192d7b192c98b2f3eb267d14c978c4d1e
+	source = stroke-nightly-3.10.7.nightly.202612210759.deb::https://github.com/stroke-app/stroke/releases/download/nightly/stroke-nightly_amd64.deb
+	source = LICENSE-3.10.7.nightly.202612210759::https://raw.githubusercontent.com/stroke-app/stroke/e1c22983b5cafda8f30ef9c083543f8762d1a0c9/LICENSE
+	sha256sums = 20384062da7c176814dc12c2dd97fb759dfa214088fe24b43e1090143a490543
 	sha256sums = SKIP
 
 pkgname = stroke-nightly-bin
