@@ -1,10 +1,10 @@
 pkgbase = python-jaxtyping
-	pkgdesc = Type annotations and runtime checking for shape and dtype of JAX arrays, and PyTrees.
-	pkgver = 0.3.8
+	pkgdesc = Type annotations and runtime checking for shape and dtype of JAX arrays.
+	pkgver = 0.3.11
 	pkgrel = 1
 	url = https://github.com/patrick-kidger/jaxtyping
 	arch = any
-	groups = jax
+	groups = jax-ml
 	license = Apache-2.0
 	makedepends = python-build
 	makedepends = python-hatchling
@@ -13,7 +13,7 @@ pkgbase = python-jaxtyping
 	depends = python-wadler-lindig
 	optdepends = python-jax: Original JAX type system support.
 	optdepends = python-pytest: Extension for pytest with jaxtyping plugin.
-	source = python-jaxtyping-0.3.8.tar.gz::https://github.com/google/jaxtyping/archive/refs/tags/v0.3.8.tar.gz
-	sha256sums = 07cc747e41b01a29b3e220520db8a4788b5923e582364b16d51bf7e711896298
+	source = python-jaxtyping-0.3.11.tar.gz::https://github.com/patrick-kidger/jaxtyping/archive/refs/tags/v0.3.11.tar.gz
+	sha256sums = 036563f822e36522ef92aaae2f0cc5ba3515798a12181890a51266440059d7d8
 
 pkgname = python-jaxtyping
