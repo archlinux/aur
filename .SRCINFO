@@ -1,27 +1,27 @@
 pkgbase = ccusage-statusline-rs-bin
 	pkgdesc = Fast statusline for Claude Code w/usage tracking, billing blocks, burn rate monitoring
-	pkgver = 1.18.0
+	pkgver = 1.18.1
 	pkgrel = 1
 	url = https://github.com/ticpu/ccusage-statusline-rs
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = ccusage-statusline-rs=1.18.0
+	provides = ccusage-statusline-rs=1.18.1
 	conflicts = ccusage-statusline-rs
 	options = !strip
 	options = !debug
-	source = ccusage-statusline-rs-1.18.0.tar.xz::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-1.18.0.tar.xz
-	source = ccusage-statusline-rs-1.18.0.tar.xz.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-1.18.0.tar.xz.asc
+	source = ccusage-statusline-rs-1.18.1.tar.xz::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-1.18.1.tar.xz
+	source = ccusage-statusline-rs-1.18.1.tar.xz.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-1.18.1.tar.xz.asc
 	validpgpkeys = E5998E49DC9E1DCFDB9B46EC77EBA10790CFFCCD
-	sha256sums = 7f36eec211848d4a20e9646d5d873ef988047eb85a58fdeecb267c2bd11b8a33
+	sha256sums = 7a04adaef061dfa44c2d325130f716587a47c6e5b3a086dddf644eb21c428921
 	sha256sums = SKIP
-	source_x86_64 = ccusage-statusline-rs-1.18.0-x86_64::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-linux-x86_64
-	source_x86_64 = ccusage-statusline-rs-1.18.0-x86_64.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-linux-x86_64.asc
-	sha256sums_x86_64 = 773eaf045f7aaf28d0a40e639f46208aef8593240cd1252a0480b6591c58cdb7
+	source_x86_64 = ccusage-statusline-rs-1.18.1-x86_64::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-linux-x86_64
+	source_x86_64 = ccusage-statusline-rs-1.18.1-x86_64.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-linux-x86_64.asc
+	sha256sums_x86_64 = c8e1e0677cd91c10c2d2820f0e1619ed24bacd1ca9c6259ab88c9ba216d39371
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = ccusage-statusline-rs-1.18.0-aarch64::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-linux-aarch64
-	source_aarch64 = ccusage-statusline-rs-1.18.0-aarch64.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.0/ccusage-statusline-rs-linux-aarch64.asc
-	sha256sums_aarch64 = 55e1991a984812f09fde32a1f141803b1d07c39d9127030790d6d9b27f6de9fa
+	source_aarch64 = ccusage-statusline-rs-1.18.1-aarch64::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-linux-aarch64
+	source_aarch64 = ccusage-statusline-rs-1.18.1-aarch64.asc::https://github.com/ticpu/ccusage-statusline-rs/releases/download/v1.18.1/ccusage-statusline-rs-linux-aarch64.asc
+	sha256sums_aarch64 = ac35eda323b79aec631dbd358debf7f88f43945088a62f3fdb5b4fdf2520fce5
 	sha256sums_aarch64 = SKIP
 
 pkgname = ccusage-statusline-rs-bin

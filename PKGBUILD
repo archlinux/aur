@@ -1,7 +1,7 @@
 # Maintainer: Jérôme Poulin <jeromepoulin@gmail.com>
 pkgname=ccusage-statusline-rs-bin
 _pkgname=ccusage-statusline-rs
-pkgver=1.18.0
+pkgver=1.18.1
 pkgrel=1
 pkgdesc="Fast statusline for Claude Code w/usage tracking, billing blocks, burn rate monitoring"
 arch=('x86_64' 'aarch64')
@@ -18,11 +18,11 @@ source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/$_pkgn
                "$_pkgname-$pkgver-x86_64.asc::$url/releases/download/v$pkgver/$_pkgname-linux-x86_64.asc")
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64"
                 "$_pkgname-$pkgver-aarch64.asc::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.asc")
-sha256sums=('7f36eec211848d4a20e9646d5d873ef988047eb85a58fdeecb267c2bd11b8a33'
+sha256sums=('7a04adaef061dfa44c2d325130f716587a47c6e5b3a086dddf644eb21c428921'
             'SKIP')
-sha256sums_x86_64=('773eaf045f7aaf28d0a40e639f46208aef8593240cd1252a0480b6591c58cdb7'
+sha256sums_x86_64=('c8e1e0677cd91c10c2d2820f0e1619ed24bacd1ca9c6259ab88c9ba216d39371'
                    'SKIP')
-sha256sums_aarch64=('55e1991a984812f09fde32a1f141803b1d07c39d9127030790d6d9b27f6de9fa'
+sha256sums_aarch64=('ac35eda323b79aec631dbd358debf7f88f43945088a62f3fdb5b4fdf2520fce5'
                     'SKIP')
 
 package() {
