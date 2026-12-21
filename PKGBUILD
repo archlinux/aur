@@ -4,7 +4,7 @@
 # GPG keys: https://github.com/visorcraft.gpg
 
 pkgname=caishen
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 pkgdesc="Local-first, always-encrypted household financial ledger"
 arch=('x86_64')
@@ -42,7 +42,7 @@ provides=('caishen-desktop' 'caishen-host')
 conflicts=('caishen-bin' 'caishen-git')
 options=('!lto')
 source=("$pkgname::git+$url#tag=v$pkgver?signed")
-sha256sums=('306aca946b1fc39b0050a7db9d140e6386297f1f9afbef402fc28e743c2b5c0d')
+sha256sums=('53c9f4df339cc88ae19d7f8748cfee039c45f7beb4cc46b9e3d1c4ad2e338357')
 validpgpkeys=('198BC500E85FE8B2C24227B90526453161165CE5')
 
 prepare() {
