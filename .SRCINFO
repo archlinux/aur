@@ -1,6 +1,6 @@
 pkgbase = mx-packageinstaller
 	pkgdesc = MX Package Installer - a tool for managing packages and Flatpaks
-	pkgver = 26.11.1
+	pkgver = 26.12arch
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/MX-Linux/mx-packageinstaller
@@ -13,7 +13,7 @@ pkgbase = mx-packageinstaller
 	depends = polkit
 	depends = flatpak
 	optdepends = paru: AUR helper for AUR tab operations and Snap setup (snapd is built from the AUR)
-	source = https://github.com/MX-Linux/mx-packageinstaller/archive/refs/tags/26.11.1.tar.gz
-	sha256sums = 67c79fe63ef7b9adac8a8f764f6d1c4ddda1e17d7341ac67fe9bebd3d1af70c6
+	source = https://github.com/MX-Linux/mx-packageinstaller/archive/refs/tags/26.12arch.tar.gz
+	sha256sums = 4c6066364bcdf1cd51f93d5be8c9f13e3d7bc84ea8823ca84662512684eb8c1d
 
 pkgname = mx-packageinstaller

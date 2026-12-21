@@ -1,7 +1,15 @@
 # Maintainer: Adrian <adrian@mxlinux.org>
 
+# PKGBUILD for building on the Open Build Service.
+#
+# OBS build VMs have no network, so every source has to be present in the
+# package's OBS sources before the build starts. OBS imports the source
+# archives committed to debs/, including separate Arch-only releases.
+#
+# Keep pkgver in step with the source archive filename.
+
 pkgname=mx-packageinstaller
-pkgver=26.11.1
+pkgver=26.12arch
 # The AUR previously shipped 36.03.1.
 epoch=1
 pkgrel=1
@@ -12,24 +20,23 @@ license=("GPL3")
 depends=("qt6-base" "polkit" "flatpak")
 makedepends=("cmake" "ninja" "qt6-tools")
 optdepends=("paru: AUR helper for AUR tab operations and Snap setup (snapd is built from the AUR)")
-source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('67c79fe63ef7b9adac8a8f764f6d1c4ddda1e17d7341ac67fe9bebd3d1af70c6')
+source=("https://github.com/MX-Linux/mx-packageinstaller/archive/refs/tags/26.12arch.tar.gz")
+sha256sums=('4c6066364bcdf1cd51f93d5be8c9f13e3d7bc84ea8823ca84662512684eb8c1d')
 
-_srcdir="${pkgname}-${pkgver}"
+# Both Debian and Arch-only archives unpack into src/.
+_srcdir="mx-packageinstaller-26.12arch"
 
 build() {
   cd "${srcdir}/${_srcdir}"
   mkdir -p build
   cd build
 
-  # Pin the version. CMakeLists falls back to the root PKGBUILD's stale
-  # pkgver=${PKGVER:-26.06.2} when dpkg-parsechangelog is missing, which is
-  # always the case on Arch - so without this the binary reports the wrong
-  # version while the package carries the right one.
+  # CMake requires a numeric project version, including for Arch-only tags.
   cmake -G Ninja .. \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DPROJECT_VERSION_OVERRIDE="${pkgver}" \
+    -DPROJECT_VERSION_OVERRIDE="${pkgver%arch}" \
+    -DPACKAGE_BACKEND=pacman \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
   ninja
