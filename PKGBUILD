@@ -2,8 +2,8 @@
 
 pkgname=otk-git
 epoch=1
-pkgver=0.1.0beta1.r0.gb0d9350
-pkgrel=2
+pkgver=0.1.0beta2.r0.g432b4df
+pkgrel=1
 pkgdesc='Open Terminal Kit, a browser UI for coding-agent backends (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/alexindigo/otk'
@@ -53,4 +53,5 @@ package() {
     install -Dm644 README.md "${pkgdir}/usr/share/doc/otk/README.md"
     install -Dm644 defaults/otk.toml "${pkgdir}/usr/share/doc/otk/otk.toml.example"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 THIRD-PARTY-NOTICES.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY-NOTICES.md"
 }

@@ -1,7 +1,7 @@
 pkgbase = otk-git
 	pkgdesc = Open Terminal Kit, a browser UI for coding-agent backends (git version)
-	pkgver = 0.1.0beta1.r0.gb0d9350
-	pkgrel = 2
+	pkgver = 0.1.0beta2.r0.g432b4df
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/alexindigo/otk
 	arch = x86_64
