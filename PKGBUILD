@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A terminal and session manager for teams who look after a lot of servers and network devices together."
 
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,7 +31,7 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${pkgver}-${_barch[0]}.deb")
 sha256sums=('42d78dfd58f1c166e9fc533a7494b7025ded2b74a213b237585fcf9b475ff39e'
             '01a7f589f25b2f1a3421e9aaf9c239e4a72fd04b0157ad62099c0bc85b330d25')
-sha256sums_x86_64=('d4b8215db41f780f978959fe672f1ef8d7ee7c50a365bb56945eb9963a51ad00')
+sha256sums_x86_64=('1c50d9209629678c794df8a56b7b0603d48c2ea0b8d95d5f4218867e38e85d70')
 
 
 package() {
