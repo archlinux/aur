@@ -2,7 +2,7 @@
 
 pkgauthor="xavierog"
 pkgname="moulti"
-pkgver=1.34.1
+pkgver=1.34.2
 pkgrel=1
 pkgdesc="CLI-driven Terminal User Interface (TUI) that enables you to assign the numerous lines emitted by your scripts to visual, collapsible blocks called steps"
 
@@ -24,7 +24,7 @@ depends=('bash' 'python' 'python-argcomplete' 'python-pyperclip' 'python-rich' '
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7b260b8febddf278fc9c917c6eb3081016a0c7532c93696dc03322854af70a90')
+sha256sums=('5508d7b88c28fc07ab36f9e7c5058cdacf2b43c7bb4e3e989c618a40df5a39da')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
