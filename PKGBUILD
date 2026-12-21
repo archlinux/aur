@@ -8,7 +8,7 @@ _pkgname=misterdownloadmanager
 _upstream=anefzaoui/misterdownloadmanager
 _distname=MisterDownloadManager
 _iconrev=8d68f9bf6dc7a84d16a0b7088d916a7ca16368b7
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=5
 pkgdesc='自用维护：多线程/断点续传/浏览器接管/BT 下载管理器，上游 anefzaoui/misterdownloadmanager'
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=("${_pkgname}")
 options=('!strip')
 source=("${_distname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/${_upstream}/releases/download/v${pkgver}/${_distname}-${pkgver}-linux-x86_64.tar.gz"
         "misterdownloadmanager.png::https://raw.githubusercontent.com/${_upstream}/${_iconrev}/art/Mister%20Download%20Manager.png")
-sha256sums=('44a4a4d7469e81cba5b7f7b973f0cb62791d24cc20dc66230bf568c685bf2897'
+sha256sums=('b2b35b757d575698e91cba8f940cd8004ef84616f9d55d6b4896d8fc8c49d5e0'
             '0bd9403acd085b2bbe8c8c2ebcc9f082faba8d0c0a649327164b0ea95d77d425')
 
 package() {
