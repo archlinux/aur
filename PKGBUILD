@@ -3,7 +3,7 @@
 # Template for the AUR package: packaging/aur/prepare.sh fills in pkgver,
 # pkgrel and the checksum for a release (see packaging/aur/README.md).
 pkgname=restroke
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Easystroke-style mouse gestures for Wayland: hold a button, draw a shape, run an action'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ optdepends=(
   'wtype: typing text and layout-dependent shortcuts from gesture commands'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('77d6e288c0d9d25442b764d536b0d1bfe6cf93810cd249948fc76090e9418e5b')
+sha256sums=('03c52166e1c2ac00c3111f8efd786a11d4d5dd6358bf81b6da419a8b8a4e46a1')
 
 prepare() {
   cd "$pkgname-$pkgver"
