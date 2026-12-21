@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Notion
+GenericName=Notes and Workspace
+Comment=Write, plan, collaborate and get organized
+Exec=notion-desktop %U
+Icon=notion-desktop
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=Notion
+Categories=Office;
+MimeType=x-scheme-handler/notion;x-scheme-handler/notion-agents;text/markdown;text/x-r-markdown;
