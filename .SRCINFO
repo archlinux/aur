@@ -1,0 +1,23 @@
+pkgbase = shitter-git
+	pkgdesc = Alternative Twitter front-end. Fork of zedeus/nitter.
+	pkgver = r1397.9a309eb
+	pkgrel = 1
+	url = https://codeberg.org/shitter/shitter
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = nim
+	makedepends = libsass
+	makedepends = pcre
+	makedepends = git
+	provides = nitter
+	conflicts = nitter
+	conflicts = nitter-git
+	conflicts = shitter
+	conflicts = shitter-git
+	backup = etc/shitter.env
+	source = shitter-git::git+https://codeberg.org/shitter/shitter.git
+	source = shitter.sysusers
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = shitter-git
