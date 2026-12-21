@@ -1,6 +1,6 @@
 pkgbase = sunder-bin
 	pkgdesc = A desktop YouTube music client that doesn't spy on you (prebuilt binary)
-	pkgver = 1.4.17
+	pkgver = 1.4.18
 	pkgrel = 1
 	url = https://github.com/FrogSnot/Sunder
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = sunder-bin
 	depends = ffmpeg
 	provides = sunder
 	conflicts = sunder
-	source = LICENSE-1.4.17::https://raw.githubusercontent.com/FrogSnot/Sunder/v1.4.17/LICENSE
-	source = README-1.4.17.md::https://raw.githubusercontent.com/FrogSnot/Sunder/v1.4.17/README.md
-	source = Sunder_1.4.17_amd64.deb::https://github.com/FrogSnot/Sunder/releases/download/v1.4.17/Sunder_1.4.17_amd64.deb
+	source = LICENSE-1.4.18::https://raw.githubusercontent.com/FrogSnot/Sunder/v1.4.18/LICENSE
+	source = README-1.4.18.md::https://raw.githubusercontent.com/FrogSnot/Sunder/v1.4.18/README.md
+	source = Sunder_1.4.18_amd64.deb::https://github.com/FrogSnot/Sunder/releases/download/v1.4.18/Sunder_1.4.18_amd64.deb
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	sha256sums = ca400e4aded6301b2a743beee98358368a49459ece4ad22c0f2e7dd82e4503dc
-	sha256sums = 453c4271742bbe110261698f139eb576ace2146e31c494b2e9b7e30900681d2f
+	sha256sums = f5f370e0cb5d47dc01b41b8d4813819333de03c80216eaec43d0c52fb7538a52
+	sha256sums = 9609c6fe7639d12f33a1ea0e6c77cd70ff6fe01fb47ccb4629d952d14de3efda
 
 pkgname = sunder-bin
