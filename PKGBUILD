@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=kwi-git
-pkgver=0.2.0.r32.ga8a7566
+pkgver=0.2.0.r66.g4717dae
 pkgrel=1
 epoch=
 pkgdesc="Kwi is a modern and fast terminal for KDE Plasma and other desktops built on libghostty-vt"
@@ -18,7 +18,7 @@ depends=('kirigami-app-components' 'glibc' 'qt6-declarative' 'kxmlgui' 'kparts'
 	 'kwindowsystem' 'kwidgetsaddons' 'kguiaddons' 'kdbusaddons' 'ki18n'
 	 'knotifications' 'kcoreaddons' 'qt6-base' 'kirigami' 'kirigami-addons'
 	 'hicolor-icon-theme' 'libstdc++' 'kconfig' 'kpty' 'libghostty-vt' 'union'
-	 'kconfigwidgets' 'kio' 'kcolorscheme' 'kiconthemes')
+	 'kconfigwidgets' 'kio' 'kcolorscheme' 'kiconthemes' 'kservice')
 makedepends=('git' 'cmake' 'ninja' 'extra-cmake-modules' 'vulkan-headers' 'qqc2-desktop-style' 'appstream')
 checkdepends=()
 optdepends=()

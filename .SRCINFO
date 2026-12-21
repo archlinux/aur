@@ -1,6 +1,6 @@
 pkgbase = kwi-git
 	pkgdesc = Kwi is a modern and fast terminal for KDE Plasma and other desktops built on libghostty-vt
-	pkgver = 0.2.0.r32.ga8a7566
+	pkgver = 0.2.0.r66.g4717dae
 	pkgrel = 1
 	url = https://apps.kde.org/kwi/
 	arch = x86_64
@@ -42,6 +42,7 @@ pkgbase = kwi-git
 	depends = kio
 	depends = kcolorscheme
 	depends = kiconthemes
+	depends = kservice
 	provides = kwi
 	conflicts = kwi
 	source = git+https://invent.kde.org/utilities/kwi.git
