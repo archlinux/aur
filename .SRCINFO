@@ -1,6 +1,6 @@
 pkgbase = podgents-bin
 	pkgdesc = Turn your coding agents into a team that ships. Source-available, self-hosted multi-agent workspace.
-	pkgver = 0.1.0.13
+	pkgver = 0.1.0.14
 	pkgrel = 1
 	url = https://podgents.com
 	arch = aarch64
@@ -9,17 +9,17 @@ pkgbase = podgents-bin
 	makedepends = imagemagick
 	depends = electron45
 	depends = nodejs
-	provides = podgents=0.1.0.13
+	provides = podgents=0.1.0.14
 	conflicts = podgents
-	source = LICENSE-0.1.0.13::https://raw.githubusercontent.com/podgents/podgents/v0.1.0.13/LICENSE
+	source = LICENSE-0.1.0.14::https://raw.githubusercontent.com/podgents/podgents/v0.1.0.14/LICENSE
 	source = podgents.js
 	source = podgents.sh
 	sha256sums = 6654c2bc00173d62379a14f7e57afa260f4442e75380b500444705abdf9e0e3e
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = podgents-0.1.0.13-aarch64.AppImage::https://github.com/podgents/podgents/releases/download/v0.1.0.13/PodGents-0.1.0-11-linux-arm64.AppImage
-	sha256sums_aarch64 = f268381c31c3ec7854b61133245c7c2cbdc981284df9dfc95097be178802ef22
-	source_x86_64 = podgents-0.1.0.13-x86_64.AppImage::https://github.com/podgents/podgents/releases/download/v0.1.0.13/PodGents-0.1.0-11-linux-x86_64.AppImage
-	sha256sums_x86_64 = 96eef17265d16cd90236714ba9e26371098f66147f2a9334e09e8b4b46108a3d
+	source_aarch64 = podgents-0.1.0.14-aarch64.AppImage::https://github.com/podgents/podgents/releases/download/v0.1.0.14/PodGents-0.1.0-12-linux-arm64.AppImage
+	sha256sums_aarch64 = 190f45061c8dabb07a82815bfa0530e1c314799cff3dc48fd2a3a68da8a32aa5
+	source_x86_64 = podgents-0.1.0.14-x86_64.AppImage::https://github.com/podgents/podgents/releases/download/v0.1.0.14/PodGents-0.1.0-12-linux-x86_64.AppImage
+	sha256sums_x86_64 = f934594dcb6e03f6bc748faefa60d08bd13878c26486af57b330ff3ad2c06054
 
 pkgname = podgents-bin
