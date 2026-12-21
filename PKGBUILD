@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=rakazo-bin
 _pkgname=Rakazo
-pkgver=0.35.0
+pkgver=0.38.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Open-source Grok Bot alternative. Choose your own model and sandbox."
@@ -21,29 +21,21 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('8b2b3c3130d68a5b3563e3247e9b16aa28646a779b970dfe3642df305acc7e2e'
-	'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-	'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('1273cb23b2e23e7aac1e303aa8170a13e7aade8ea5835fc97f87440237967f4c'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
 }
 _check_electron_version() {
 	_ev=$(strings "$(find "${_app_dir}" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
-	[[ -z "$_ev" ]] && {
-		echo -e "\033[1;31mNON-ELECTRON SOFTWARE DETECTED\033[0m"
-		return
-	}
-	[[ "$_ev" != "$_electronversion" ]] && {
-		echo -e "Electron version mismatch: \033[1;31m${_ev}\033[0m (declared \033[1;32m${_electronversion}\033[0m); update _electronversion and regenerate .SRCINFO"
-		error "aborting"
-		exit 1
-	}
+	[[ -z "$_ev" ]] && { echo -e "\033[1;31mNON-ELECTRON SOFTWARE DETECTED\033[0m"; return; }
+	[[ "$_ev" != "$_electronversion" ]] && { echo -e "Electron version mismatch: \033[1;31m${_ev}\033[0m (declared \033[1;32m${_electronversion}\033[0m); update _electronversion and regenerate .SRCINFO"; error "aborting"; exit 1; }
 	echo -e "Electron version: \033[1;32m${_ev}\033[0m"
 }
 _delete_other_arch_files() {
-	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'
-	_target_dir="${_app_dir}/resources"
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
 	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
 	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
 	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
@@ -55,11 +47,12 @@ makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${_app_dir}/usr/share/icons/hicolor/1024x1024/apps/${pkgname%-bin}.png"
 	_dir="${pkgdir}/usr/share/icons/hicolor"
-	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
-	for _size in 16 24 32 48 64 96 128 256 512 1024; do
-		((_size <= _max)) || continue
+	_max=$(magick identify -format '%w' "${_src}[0]") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 22 24 32 48 64 96 128 192 256 512 1024; do
+		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+		magick "${_src}[0]" -background none -filter Lanczos -resize "${_size}x${_size}^" \
 			-gravity center -extent "${_size}x${_size}" -strip \
 			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
