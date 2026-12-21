@@ -1,5 +1,5 @@
 pkgname=roplayer
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="RoPlayer - a desktop music player for Linux built with PyQt6"
 arch=('any')
@@ -7,7 +7,7 @@ url="https://github.com/rohanisawesome/RoPlayer"
 license=('MIT')
 depends=('python' 'python-pyqt6' 'python-mutagen' 'python-pychromecast' 'python-dbus' 'python-gobject')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rohanisawesome/RoPlayer/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('dc0a9b98a52d47f1e76189d1d5f4cc8bfb93d08b1138af4162477b0854332fcf')
+sha256sums=('c1a0702a8a8fc1342d6bdefd9e7295487cc99a3c53bec597e258c48850119853')
 
 package() {
     cd "$srcdir"/RoPlayer-*
@@ -21,6 +21,9 @@ package() {
 
     cp player.py "${pkgdir}/usr/share/roplayer/"
     install -Dm644 -t "${pkgdir}/usr/share/roplayer/roplayer_app" roplayer_app/*.py
+    # The RoPlayer DJ's voice clips (see roplayer_app/dj.py)
+    cp -r dj_voice "${pkgdir}/usr/share/roplayer/"
+    chmod -R u=rwX,go=rX "${pkgdir}/usr/share/roplayer/dj_voice"
     install -m755 roplayer "${pkgdir}/usr/bin/roplayer"
 
     install -m644 roplayer.desktop "${pkgdir}/usr/share/applications/roplayer.desktop"
