@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=batchtools
-_pkgver=0.9.18
+_pkgver=0.10.0
 pkgname=r-${_pkgname,,}
-pkgver=0.9.18
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Tools for Computation on Batch Systems'
 arch=('x86_64')
@@ -42,7 +42,7 @@ optdepends=(
   r-tibble
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('47ffd7be8f4e06d89207f58aa7fdf49343e2af5578b539447ca2338fc0e7f0cf')
+sha256sums=('45a2387079f83ff3a2bb57f9518f345dee1c0a22e5a4ac716e69af7fb3198f91')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
