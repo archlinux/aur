@@ -6,7 +6,13 @@ post_install() {
         __include: rime_ice_erjian:/patch
 
     双拼方案改用对应的 custom 文件，如 double_pinyin_flypy.custom.yaml。
-    然后重新部署 Rime。详见 /usr/share/doc/rime-ice-erjian/README.md
+
+    注意：同一个 patch: 里有 __include 时，以 /+ 结尾的键会从追加变成整个替换
+    （例如双拼会退化成全拼）。只追加一项改用 /@next；追加多项就不要用
+    __include，把 /usr/share/rime-data/rime_ice_erjian.yaml 里 patch: 下的几项
+    直接复制进 custom 文件。
+
+    改好后重新部署 Rime。详见 /usr/share/doc/rime-ice-erjian/README.md
 EOF
 }
 
