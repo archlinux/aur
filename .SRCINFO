@@ -1,7 +1,7 @@
 pkgbase = oxiclean
 	pkgdesc = Fast Cross-Distribution Linux System Cleaner
-	pkgver = 1.10.0
-	pkgrel = 2
+	pkgver = 1.11.0
+	pkgrel = 1
 	url = https://github.com/croaky-fx/oxiclean
 	arch = x86_64
 	license = MIT
@@ -9,7 +9,7 @@ pkgbase = oxiclean
 	makedepends = git
 	depends = gcc-libs
 	options = !lto
-	source = oxiclean::git+https://github.com/croaky-fx/oxiclean#tag=v1.10.0
-	sha256sums = SKIP
+	source = oxiclean::git+https://github.com/croaky-fx/oxiclean#tag=v1.11.0
+	sha256sums = 3f38216c334d481428f465844d08d69153408212e50dbad25d00cefcfb7fd285
 
 pkgname = oxiclean
