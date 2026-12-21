@@ -1,6 +1,6 @@
 pkgbase = mimic-node
 	pkgdesc = An OverlayFS-based sing-box Reality node manager
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/Mimic-Node
 	install = mimic-node.install
@@ -27,7 +27,7 @@ pkgbase = mimic-node
 	optdepends = iptables: firewall diagnostics
 	provides = mimictl
 	conflicts = mimic-node-git
-	source = mimic-node-0.2.1.tar.gz::https://github.com/LIghtJUNction/Mimic-Node/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 4756b71237e7034d88888e2645de6d3859392dbb02cbc6b32d04e985a460d440
+	source = mimic-node-0.2.2.tar.gz::https://github.com/LIghtJUNction/Mimic-Node/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 35ac049f08e7e2cd597c968a4b236b5a7b60d59229f451f36d93451b5e7c96a9
 
 pkgname = mimic-node

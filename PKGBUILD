@@ -1,7 +1,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 # Maintainer: LightJunction <lightjunction.me@gmail.com>
 pkgname=mimic-node
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='An OverlayFS-based sing-box Reality node manager'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ provides=('mimictl')
 conflicts=('mimic-node-git')
 install=mimic-node.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4756b71237e7034d88888e2645de6d3859392dbb02cbc6b32d04e985a460d440')
+sha256sums=('35ac049f08e7e2cd597c968a4b236b5a7b60d59229f451f36d93451b5e7c96a9')
 
 _cargo_env() {
     export RUSTUP_TOOLCHAIN=stable
