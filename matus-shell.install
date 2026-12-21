@@ -1,0 +1,23 @@
+post_install() {
+  cat <<'EOF'
+
+==> matus-shell installed!
+  • Quickshell config: /etc/xdg/quickshell/matus  (run with: matus run  or  qs -c matus)
+  • Optional dotfiles: run 'matus setup' to interactively install matus-dots into $HOME
+  • System check:      run 'matus doctor' to verify dependencies, shaders, and permissions
+  • Input group:       if key/input features require it, run:
+                         sudo usermod -aG input "$USER"
+                       and log out/in.
+
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+
+==> matus-shell upgraded!
+  • Restart the running shell with: matus restart
+  • Optionally update dotfiles with: matus update --skip-pkg --dots
+
+EOF
+}
