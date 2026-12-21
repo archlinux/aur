@@ -62,7 +62,7 @@ keywords=("wecom" "企业微信" "wxwork" "weixin.work" "wechat-work" "weixin")
 
 source_x86_64=(
   "https://github.com/pujx233/wecom-linux/releases/download/v${_urlver}/${_debname}"
-  "https://gitee.com/luosoy/wecom-archlinux/blob/master/build/wecom-fix-so.tar.gz"
+  "https://gitee.com/luosoy/wecom-archlinux/raw/master/build/wecom-fix-so.tar.gz"
   "${_nativereg}"
   "${_configure}"
 )
