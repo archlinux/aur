@@ -1,7 +1,7 @@
 # Maintainer: Sven Karsten Greiner <sven@sammyshp.de>
 
 pkgname=plus42
-pkgver=1.5.5
+pkgver=1.5.6
 pkgrel=1
 pkgdesc="Advanced scientific programmable calculator, based on Free42"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL-2.0-only')
 depends=('gtk3')
 source=("http://thomasokken.com/plus42/upstream/$pkgname-upstream-$pkgver.tgz"
         "plus42.desktop")
-md5sums=('56c49a479bc27bbd207626caa885e977'
+md5sums=('b2dc33f6827fa9fa9e8fa6c018172bd0'
          'ba6d9ff8d83e9a244b5da63acbfc018e')
 
 build() {
