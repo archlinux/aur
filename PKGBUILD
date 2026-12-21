@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=oxideterm-bin
 _pkgname=OxideTerm
-pkgver=2.5.5
+pkgver=2.5.6
 pkgrel=1
 pkgdesc="AI-native workspace for local shells and remote machines.Zero Webview, zero OpenSSL, zero telemetry, and no app subscription."
 arch=(
@@ -26,14 +26,12 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_x64.deb")
-sha256sums_aarch64=('ed3ea1f1f6b5feeddf485f06d69e1da8de1f4d4d97a444c5f47d2eea97e3f6d7')
-sha256sums_x86_64=('c4e1d219feb27dffe84a472320db3fa4e73d8aa67cb7f95b53b74b796b5cf004')
+sha256sums_aarch64=('6f97173aa856899adc94267e2f8fa7dacf46a33f9f9999a713460e090223a6b3')
+sha256sums_x86_64=('da40adb4d3fc4efded43c8075b21eab3aeb66b25631be5287e66d6a2034d42de')
 _install_icons() {
-	_search_dir="${1:-$srcdir}"
-	_app_name="${pkgname%-bin}"
+	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
-		_icon_ext=${_icon##*.}
-		_icon_size=scalable
+		_icon_ext=${_icon##*.}; _icon_size=scalable
 		[[ $_icon_ext == png ]] && {
 			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
