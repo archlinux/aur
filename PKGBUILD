@@ -3,7 +3,7 @@
 pkgname=mim
 _pkgname=mimir
 pkgver=0.6
-pkgrel=1
+pkgrel=2
 _commit=542855790e
 pkgdesc='MimIR: a higher-order, dependently typed intermediate representation with plugins'
 arch=('x86_64')
@@ -14,6 +14,12 @@ makedepends=('cmake' 'ninja' 'clang')
 optdepends=('clang: compile emitted LLVM IR and JIT regex matchers from Python')
 source=("https://github.com/mimir/mimir/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
 sha256sums=('5ad275ad263653c9ef01aff1f0dc8e5ff4f3f34d54d4a183e9e8b87cbf7879c0')
+
+prepare() {
+  # Fixed in fe 0.18.1; drop at the next mim release.
+  sed -i 's/find_package(unordered_dense CONFIG REQUIRED)/find_package(unordered_dense CONFIG REQUIRED GLOBAL)/' \
+    "$_pkgname-$pkgver/submodules/fe/CMakeLists.txt"
+}
 
 build() {
   # Log messages embed std::source_location paths.
