@@ -1,6 +1,6 @@
 pkgbase = rustconn
 	pkgdesc = Modern connection manager for SSH, RDP, VNC, SPICE and more
-	pkgver = 0.28.1
+	pkgver = 0.29.0
 	pkgrel = 1
 	url = https://github.com/totoshko88/RustConn
 	arch = x86_64
@@ -50,7 +50,7 @@ pkgbase = rustconn
 	optdepends = tigervnc: External VNC client fallback
 	optdepends = virt-viewer: External SPICE client fallback
 	optdepends = waypipe: Wayland application forwarding for SSH connections
-	source = RustConn-0.28.1.tar.gz::https://github.com/totoshko88/RustConn/archive/refs/tags/v0.28.1.tar.gz
-	sha256sums = 191bde0de706ac382ec63cf8f849639829985123a15b7516ce0c917ece68177a
+	source = RustConn-0.29.0.tar.gz::https://github.com/totoshko88/RustConn/archive/refs/tags/v0.29.0.tar.gz
+	sha256sums = 00aaa4bbefe072d05ec41a69c4fa603e8a1b90eae46c0d89beb01160a5fbef6a
 
 pkgname = rustconn
