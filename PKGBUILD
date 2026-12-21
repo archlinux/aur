@@ -21,7 +21,7 @@
 #   本 PKGBUILD 由 bootstrap/flclash-private-bin/ 模板渲染；
 #   packages/pkg-flclash-private-bin.sh 每次更新都从模板整份重写，不依赖 AUR 上的现有内容。
 pkgname=flclash-private-bin
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc='自用维护：FlClash 代理客户端（concord-net/FlClash 预编译 Debian 包重打包）'
 arch=('x86_64')
@@ -51,10 +51,10 @@ conflicts=('flclash' 'flclash-bin' 'flclash-oixcloud' 'flclash-appimage-bin'
 options=('!strip' '!debug')
 
 # 上游 tag 原样（v0.9.6；重建 tag 如 v0.9.6+1），资产名里 + 记作 .。
-_tag='v0.9.6'
-_assetver='0.9.6'
+_tag='v0.9.7'
+_assetver='0.9.7'
 source=("https://github.com/concord-net/FlClash/releases/download/${_tag}/FlClash-${_assetver}-linux-amd64.deb")
-sha256sums=('e5ebe87a9132f01922796ca0c36bebc8f57a669e66c853ec2e5e50afaceed239')
+sha256sums=('e4a6f40e77fd4d8653c98675012f2290602e8af73bde0f6e3750c62de740a999')
 # helper 在用户首次启用 TUN 时写入的 systemd 单元不在包内，卸载时清理。
 install=flclash-private-bin.install
 

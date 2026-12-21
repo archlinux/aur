@@ -1,6 +1,6 @@
 pkgbase = flclash-private-bin
 	pkgdesc = 自用维护：FlClash 代理客户端（concord-net/FlClash 预编译 Debian 包重打包）
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/concord-net/FlClash
 	install = flclash-private-bin.install
@@ -21,7 +21,7 @@ pkgbase = flclash-private-bin
 	depends = fontconfig
 	depends = libsecret
 	optdepends = polkit: 启用 TUN 模式时用 pkexec 提权（缺失时回退 sudo）
-	provides = flclash=0.9.6
+	provides = flclash=0.9.7
 	conflicts = flclash
 	conflicts = flclash-bin
 	conflicts = flclash-oixcloud
@@ -30,7 +30,7 @@ pkgbase = flclash-private-bin
 	conflicts = flclash-myflavor
 	options = !strip
 	options = !debug
-	source = https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.deb
-	sha256sums = e5ebe87a9132f01922796ca0c36bebc8f57a669e66c853ec2e5e50afaceed239
+	source = https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb
+	sha256sums = e4a6f40e77fd4d8653c98675012f2290602e8af73bde0f6e3750c62de740a999
 
 pkgname = flclash-private-bin
