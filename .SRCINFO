@@ -1,6 +1,6 @@
 pkgbase = tether-bin
 	pkgdesc = Bridge an iPhone to the Linux desktop: clipboard, files, messages, and notifications
-	pkgver = 0.3.10
+	pkgver = 0.3.11
 	pkgrel = 1
 	url = https://github.com/zackb/tether
 	install = tether.install
@@ -23,7 +23,7 @@ pkgbase = tether-bin
 	provides = tether
 	conflicts = tether
 	conflicts = tether-git
-	source = https://github.com/zackb/tether/releases/download/v0.3.10/tether-0.3.10.tar.gz
-	sha256sums = 5993e06c6600bbdaa34c8c0ae5fb51ebed7281606480f11c3f06c0179fbd62ea
+	source = https://github.com/zackb/tether/releases/download/v0.3.11/tether-0.3.11.tar.gz
+	sha256sums = e2c3fdcacbcab6a2574955f88e5be06e83120adac1ad37adad77fc67d8540014
 
 pkgname = tether-bin
