@@ -2,7 +2,7 @@
 pkgname=gridplayer-appimage
 _pkgname=GridPlayer
 _appname="com.vzhd1701.${pkgname%-appimage}"
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Simple VLC-based media player that can play multiple videos at the same time."
 arch=(
@@ -18,19 +18,19 @@ options=('!strip')
 _install_path="/usr/lib/appimages"
 source_aarch64=("${pkgname%-appimage}-${pkgver}-aarch64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-aarch64.AppImage")
 source_x86_64=("${pkgname%-appimage}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.AppImage")
-sha256sums_aarch64=('abfeb9405172d5ee9124024beaaec57b80a0e5b1ccdae5dfeebeacc4ace00653')
-sha256sums_x86_64=('5f105360f7bce75c6189772b56f993b024759f8fe3c5a67cb0bcbfafcb34f949')
+sha256sums_aarch64=('fd14cac13c19eeccf8a77159b1603171916e41fb44320c5e963044112f691200')
+sha256sums_x86_64=('9c9e8db9f3c0478098480bf9b9a8b4bb440e7390c4e25f766506545202b5f094')
 _install_icons() {
-	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
-	while IFS= read -r -d '' _i; do
-		_e=${_i##*.}
-		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
-		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
-		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
-		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
-		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
-		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
+	while IFS= read -r -d '' _icon; do
+		_icon_ext=${_icon##*.}; _icon_size=scalable
+		[[ $_icon_ext == png ]] && {
+			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
+			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
+		}
+		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
 	chmod +x "${srcdir}/${pkgname%-appimage}-${pkgver}-${CARCH}.AppImage"
