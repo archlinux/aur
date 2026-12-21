@@ -1,6 +1,6 @@
 pkgbase = r-epir
 	pkgdesc = Tools for the Analysis of Epidemiological Data
-	pkgver = 3.0.2
+	pkgver = 3.0.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=epiR
 	arch = any
@@ -25,8 +25,8 @@ pkgbase = r-epir
 	optdepends = r-spatstat
 	optdepends = r-spdata
 	optdepends = r-tidyr
-	source = https://cran.r-project.org/src/contrib/epiR_3.0.2.tar.gz
-	md5sums = 023945079be59a32a280951aedff5cbb
-	b2sums = 93c0169760661bc86137f01119e9c2e5799d51e9b6f25fc3de1a6161ae6a3a78e7a0d8de351902aace16407b8d414ab8a6775fefb765fce408268cc84b7147c3
+	source = https://cran.r-project.org/src/contrib/epiR_3.0.3.tar.gz
+	md5sums = d366944840135223b9d2f33546c02503
+	b2sums = 658fb8531b1c917606ac97d289fe29fff1945efc04d879bad5ab715625cb92a45a60e7c22da451ebe530e69bbe2223e09cc5314c6736aa7e632293289af6de1d
 
 pkgname = r-epir

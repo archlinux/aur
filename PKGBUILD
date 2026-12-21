@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=epiR
-_pkgver=3.0.2
+_pkgver=3.0.3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -35,8 +35,8 @@ optdepends=(
   r-tidyr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('023945079be59a32a280951aedff5cbb')
-b2sums=('93c0169760661bc86137f01119e9c2e5799d51e9b6f25fc3de1a6161ae6a3a78e7a0d8de351902aace16407b8d414ab8a6775fefb765fce408268cc84b7147c3')
+md5sums=('d366944840135223b9d2f33546c02503')
+b2sums=('658fb8531b1c917606ac97d289fe29fff1945efc04d879bad5ab715625cb92a45a60e7c22da451ebe530e69bbe2223e09cc5314c6736aa7e632293289af6de1d')
 
 build() {
   mkdir build
