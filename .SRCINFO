@@ -6,7 +6,6 @@ pkgbase = nperf-gui-appimage
 	arch = x86_64
 	license = LicenseRef-nPerf
 	depends = fuse3
-	optdepends = xorg-xwayland: required in Wayland sessions
 	provides = nperf-gui
 	options = !strip
 	options = !debug

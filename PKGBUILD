@@ -10,7 +10,6 @@ arch=('x86_64')
 url="https://www.nperf.com/"
 license=('LicenseRef-nPerf')
 depends=('fuse3')
-optdepends=('xorg-xwayland: required in Wayland sessions')
 provides=('nperf-gui')
 _filename="nPerf-${pkgver}-${arch}.AppImage"
 source=("https://repo.nperf.com/linux/nperf/nPerf-${pkgver}-${arch}.AppImage")
@@ -30,8 +29,7 @@ package()
   install -Dm755 "${srcdir}/${_filename}" "${pkgdir}/opt/appimages/${_filename}"
 
   # Install Exec Script
-  # 3.0.3 added a native Wayland plugin that can abort at startup: force X11
-  ExecScript="#!/bin/sh\nexport QT_QPA_PLATFORM=xcb\nexec /opt/appimages/${_filename} \"\$@\""
+  ExecScript="#!/bin/sh\nexec /opt/appimages/${_filename} \"\$@\""
   install -dm755 "${pkgdir}/usr/bin"
   echo -e $ExecScript > "${pkgdir}/usr/bin/${_pkgname}"
   chmod 755 "${pkgdir}/usr/bin/${_pkgname}"
