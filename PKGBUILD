@@ -3,7 +3,7 @@
 
 pkgname=rusty-teams-git
 _pkgname=rusty-teams
-pkgver=0.10.1.r162.g0a8d16f
+pkgver=0.11.0.r76.g549f933
 pkgrel=1
 pkgdesc='A fast, native Microsoft Teams client written in Rust (git version)'
 arch=('x86_64')
@@ -91,6 +91,8 @@ build() {
   export CC=clang CXX=clang++
   # Preserve .cargo/config.toml's mold linker arg when makepkg exports RUSTFLAGS (e.g. DEBUG_RUSTFLAGS).
   export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C link-arg=-fuse-ld=mold"
+  # Prevent Cargo from auto-stripping DWARF debuginfo on release builds; makepkg handles stripping/debug splitting.
+  export CARGO_PROFILE_RELEASE_STRIP=none
   # Devendor libraries provided by Arch Linux.
   export AWS_LC_SYS_USE_SYSTEM=1
   export AWS_LC_SYS_STATIC=0
