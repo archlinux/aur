@@ -1,13 +1,13 @@
 pkgbase = boxesandglue-glu
 	pkgdesc = a command line interface for boxes and glue using Lua scripting
-	pkgver = 0.0.63
+	pkgver = 0.0.65
 	pkgrel = 1
 	url = https://github.com/boxesandglue/glu
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = https://github.com/boxesandglue/glu/archive/refs/tags/v0.0.63/glu-0.0.63.tar.gz
-	sha256sums = 96e6e7f2a54caa4c0a20615a5f91aa1f6e984c1950f104ab15b3c603d2061de3
+	source = https://github.com/boxesandglue/glu/archive/refs/tags/v0.0.65/glu-0.0.65.tar.gz
+	sha256sums = 2d99928bad7db7c3a6f96e21b02dfaf9842fd550924dade2979a1634592ded81
 
 pkgname = boxesandglue-glu
