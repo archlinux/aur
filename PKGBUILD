@@ -21,18 +21,27 @@ pkgver() {
     "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+# rustup users without a default toolchain: pick stable explicitly (rustup installs it if
+# missing); with the plain `rust` package the variable is ignored.
+_rust_env() {
+  export RUSTUP_TOOLCHAIN=stable
+}
+
 prepare() {
+  _rust_env
   cd "$_pkgname"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
+  _rust_env
   cd "$_pkgname"
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p ryface -p ryfaced -p pam_ryface
 }
 
 package() {
+  _rust_env
   cd "$_pkgname"
   cargo xtask install --prefix /usr --destdir "$pkgdir" --no-build --systemd yes --pam-configs no
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
