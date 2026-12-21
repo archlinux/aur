@@ -1,6 +1,6 @@
 # Maintainer: Thorsten Foltz <thorsten.foltz@live.com>
 pkgname=octa-bin
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc="Viewer, editor, CLI and MCP server for tabular data: 30+ formats, SQL, databases, cloud (pre-compiled)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('octa')
 conflicts=('octa')
 options=(!debug)
 source=("octa-$pkgver-linux-x86_64.tar.gz::$url/releases/download/$pkgver/octa-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('faa93631888c2084b6d052cfe89183fb825737500758014204bbd60c0cfc227e')
+sha256sums=('2a25bfbc2d7ef1cf5432d086222ca5c0565518cc84690d69786b45ba8aff239c')
 
 package() {
     cd "octa-$pkgver-linux-x86_64"
