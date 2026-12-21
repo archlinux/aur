@@ -1,7 +1,7 @@
 # Maintainer: TJ Smith
 
 pkgname='cfgd'
-pkgver='0.13.0'
+pkgver='0.13.1'
 pkgrel=1
 pkgdesc='Declarative, GitOps-style machine configuration management'
 arch=('aarch64' 'x86_64')
@@ -13,7 +13,7 @@ optdepends=('git: GitOps source sync from remote repositories')
 conflicts=('cfgd')
 provides=('cfgd')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/tj-smith47/cfgd/releases/download/v${pkgver}/cfgd-${pkgver}-source.tar.gz")
-sha256sums=('2f409f6b8b7558f7a867b14898d622237753e822f19efa90ae1c342c51d4ce82')
+sha256sums=('68aeed6b11435dbcb0e612d040315caa30befd40c8a72295273ff473f7d77c1e')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
