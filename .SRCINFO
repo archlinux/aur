@@ -1,6 +1,6 @@
 pkgbase = myxterm
 	pkgdesc = Open-source SSH client and connection manager (MobaXterm alternative)
-	pkgver = 0.1.3
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://myxterm.org
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = myxterm
 	optdepends = openssh: ssh-agent and ~/.ssh/config support
 	options = !lto
 	options = !debug
-	source = myxterm::git+https://github.com/adramelech/MyXterm.git#tag=v0.1.3
+	source = myxterm::git+https://github.com/adramelech/MyXterm.git#tag=v0.1.5
 	sha256sums = SKIP
 
 pkgname = myxterm

@@ -4,7 +4,7 @@
 # pacman delivers updates (the same choice upstream makes for its Flatpak build).
 
 pkgname=myxterm
-pkgver=0.1.3
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="Open-source SSH client and connection manager (MobaXterm alternative)"
 arch=('x86_64')
@@ -30,7 +30,8 @@ build() {
   export RUSTUP_TOOLCHAIN=1.100.0
   export CARGO_TARGET_DIR=target
   export MYXTERM_VERSION="$pkgver"
-  cargo build --frozen --release -p myxterm-desktop --no-default-features
+  # agents: the MCP server preview, built into upstream's Linux releases; off until enabled in Settings.
+  cargo build --frozen --release -p myxterm-desktop --no-default-features --features agents
   cargo build --frozen --release -p myxterm-vnc-engine
   cargo build --frozen --release --manifest-path engines/rdp-engine/Cargo.toml --target-dir target
 }
