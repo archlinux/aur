@@ -2,7 +2,7 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname='downjack-bin'
-pkgver=0.2.13
+pkgver=0.2.14
 pkgrel=1
 pkgdesc='Set up your gitignore and license files like using a lumberjack'
 url='https://github.com/chardoncs/downjack'
@@ -13,16 +13,16 @@ conflicts=('downjack')
 optdepends=('git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/chardoncs/downjack/releases/download/v${pkgver}/downjack_Linux_arm64.tar.gz")
-sha256sums_aarch64=('b885da74b0a2c59b0c96ec1886daa095f6041612fe0bc4933f30bf72664290b3')
+sha256sums_aarch64=('d1df242d35427ecdb05ab2e697be1e8893c9883cfcd2ceef2800d99c975f8928')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/chardoncs/downjack/releases/download/v${pkgver}/downjack_Linux_armv7.tar.gz")
-sha256sums_armv7h=('d76b692173d02b67c1f318e2a8872d53c3c9c60830973a34802df1b5edc59ea0')
+sha256sums_armv7h=('bb1e9642db3cc241f1a0d451c6f2890d231e13dba500f64231fa5406e66ba272')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/chardoncs/downjack/releases/download/v${pkgver}/downjack_Linux_i386.tar.gz")
-sha256sums_i686=('2fb1798064f5bb40001313c77005798289836b5c766cbaacef886071ecc99991')
+sha256sums_i686=('c9626db6e4b891d9706231ba3ea07e2fd653c2b58ec7074213ceb42eaea038b1')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/chardoncs/downjack/releases/download/v${pkgver}/downjack_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('cd45a94a53020e8f4e216475212cad3a38e2eb6e305b57a08b7bba2b8c9da784')
+sha256sums_x86_64=('933e79d8479e4c85f9282a2472b067f140dc346e58c98a43c2f966e00781585a')
 
 package() {
   cd "${srcdir}/downjack_Linux_${CARCH}"
