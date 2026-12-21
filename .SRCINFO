@@ -1,6 +1,6 @@
 pkgbase = klassy-bin
 	pkgdesc = Highly customizable binary Window Decoration, Application Style and Global Theme plugin for recent versions of the KDE Plasma desktop.
-	pkgver = 6.7.3
+	pkgver = 6.7.4
 	pkgrel = 1
 	url = https://github.com/paulmcauley/klassy
 	arch = x86_64
@@ -27,8 +27,8 @@ pkgbase = klassy-bin
 	conflicts = klassy
 	replaces = classik
 	options = !debug
-	source = https://download.opensuse.org/repositories/home:/paulmcauley/Arch/x86_64/klassy-6.7.3-1-x86_64.pkg.tar.zst
-	source = LICENSE-6.7.3::https://raw.githubusercontent.com/paulmcauley/klassy/v6.7.3/LICENSES/MIT.txt
+	source = https://download.opensuse.org/repositories/home:/paulmcauley/Arch/x86_64/klassy-6.7.4-1-x86_64.pkg.tar.zst
+	source = LICENSE-6.7.4::https://raw.githubusercontent.com/paulmcauley/klassy/v6.7.4/LICENSES/MIT.txt
 	sha256sums = SKIP
 	sha256sums = SKIP
 
