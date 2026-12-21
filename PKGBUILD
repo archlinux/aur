@@ -22,7 +22,7 @@ md5sums=($_pkg_md5sum
 
 build() {
   cd "$srcdir"
-  ./mk-udev-hwdb opt/brother/scanner/brscan4/{Brsane4.ini,models4/*.ini} > hwdb
+  gawk -f ./mk-udev-hwdb opt/brother/scanner/brscan4/{Brsane4.ini,models4/*.ini} > hwdb
 }
 
 package() {
