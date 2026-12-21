@@ -2,7 +2,7 @@
 
 _pkgname=replaywebpage
 pkgname=$_pkgname-bin
-pkgver=2.5.7
+pkgver=2.5.8
 pkgrel=1
 pkgdesc='Serverless Web Archive Replay'
 url='https://github.com/webrecorder/replayweb.page'
@@ -14,7 +14,7 @@ provides=($_pkgname)
 conflicts=($_pkgname)
 options=('!strip')
 source=("https://github.com/webrecorder/replayweb.page/releases/download/v${pkgver}/ReplayWeb.page-${pkgver}.AppImage")
-sha512sums=('7f21a154af20f664ae8930f09ed4609602e0b5bf08a94dd0413b8914c2a2648013c021163d9faf7941d121709a67ef5928a1ece29f38a445bfdeb2339e099f51')
+sha512sums=('afeb1374ec92e8a56c2aae86495661dc1471604d31d1678c2734498bf06167d5e00598670619f63826b9e0d7613edac8a663a4b24c3b2ffa26b55583b7c25932')
 
 prepare() {
   [[ -d squashfs-root ]] && rm -rf squashfs-root
