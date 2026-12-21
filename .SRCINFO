@@ -1,0 +1,27 @@
+pkgbase = pavucontrol-compact-ng-git
+	pkgdesc = A GTK volume control for PulseAudio. Compact fork, GTK4 next generation.
+	pkgver = 6.3.0.g7bb6ed4
+	pkgrel = 1
+	url = https://github.com/mxmilkiib/pavucontrol-compact
+	arch = i686
+	arch = x86_64
+	license = GPL
+	makedepends = git
+	makedepends = meson
+	makedepends = lynx
+	depends = gtkmm-4.0
+	depends = libpulse
+	depends = json-glib
+	depends = libcanberra
+	optdepends = pulseaudio
+	optdepends = pipewire-pulse
+	provides = pavucontrol
+	provides = pavucontrol-git
+	provides = pavucontrol-compact-ng-git
+	conflicts = pavucontrol
+	conflicts = pavucontrol-git
+	conflicts = pavucontrol-compact-ng-git
+	source = pavucontrol::git+https://github.com/mxmilkiib/pavucontrol-compact.git#branch=compact-ui-updated
+	sha256sums = SKIP
+
+pkgname = pavucontrol-compact-ng-git
