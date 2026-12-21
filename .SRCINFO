@@ -1,6 +1,6 @@
 pkgbase = blunderdb-bin
 	pkgdesc = Backgammon blunder analysis tool (precompiled, webkit2gtk-4.1)
-	pkgver = 0.67.0
+	pkgver = 0.68.0
 	pkgrel = 1
 	url = https://github.com/kevung/blunderDB
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = blunderdb-bin
 	provides = blunderdb
 	conflicts = blunderdb
 	options = !strip
-	source_x86_64 = blunderdb-0.67.0-x86_64.tar.gz::https://github.com/kevung/blunderDB/releases/download/0.67.0/blunderDB-linux-webkit2gtk-4.1-0.67.0.tar.gz
-	sha256sums_x86_64 = 84c68115b488060c610a6deeb719d1445c73759606aaaf4004aec0650ed8a020
-	source_aarch64 = blunderdb-0.67.0-aarch64.tar.gz::https://github.com/kevung/blunderDB/releases/download/0.67.0/blunderDB-linux-arm64-webkit2gtk-4.1-0.67.0.tar.gz
-	sha256sums_aarch64 = 9855908b002ac33f3fd3df0fa187130ca3a34741df3a444ec1094d161812052f
+	source_x86_64 = blunderdb-0.68.0-x86_64.tar.gz::https://github.com/kevung/blunderDB/releases/download/0.68.0/blunderDB-linux-webkit2gtk-4.1-0.68.0.tar.gz
+	sha256sums_x86_64 = eca2da40c1e28fac876ea9e8850a60df4385aab6feb8888e48e5d198599b8877
+	source_aarch64 = blunderdb-0.68.0-aarch64.tar.gz::https://github.com/kevung/blunderDB/releases/download/0.68.0/blunderDB-linux-arm64-webkit2gtk-4.1-0.68.0.tar.gz
+	sha256sums_aarch64 = 5e08108669eedccabe01b562ed038190752257478d7008e0ee6e2ff9c5e5b03e
 
 pkgname = blunderdb-bin
