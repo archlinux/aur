@@ -3,45 +3,33 @@
 pkgname="pengvin-git"
 _pkgname="pengvin"
 pkgver="0.3.0.r25.gbd66bed"
-pkgrel="1"
+pkgrel="2"
 pkgdesc="Native Linux runner for an Xbox Series X|S title dump (AMD RDNA GPUs, AVX2 CPUs)"
 arch=("x86_64")
 url="https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b"
 license=("GPL-3.0-or-later")
 depends=("gcc-libs" "glibc"
          # graphics
-         "vulkan-icd-loader"
+         "vulkan-icd-loader" "vulkan-driver" "libglvnd"
          # windowing
-         "libxcb" "libx11" "libxshmfence" "libxrandr" "wayland" "libxcursor" "libxi" "libxss" "libxkbcommon-x11" "fontconfig"
+         "libxcb" "libx11" "libxrender" "wayland" "libxcursor" "libxi" "libxss" "libxkbcommon-x11" "fontconfig" "dbus"
          # audio
          "libpipewire" "alsa-lib" "libpulse"
-         # run by the mod browser
-         "git" "unzip")
-makedepends=(# release signature check in prepare()
-             "radicle"
-             # rust or rustup, rustup follows the pin in rust-toolchain.toml
-             "cargo"
-             # shaders compiled at build time
-             "glslang" "vulkan-headers"
-             # listed by install.sh as build tools
-             "python" "cmake" "ninja")
+         # mod browser
+         "git" "unzip"
+         # `pengvin setup mesa` builds the patched RADV the title runs on
+         "python" "gcc" "pkgconf" "ninja" "glslang" "make" "flex" "bison" "libxshmfence" "libxrandr")
+makedepends=("radicle" "cargo")
 # tools of the optional `pengvin setup` steps, each step checks for its own
 optdepends=("curl: setup downloads (fsr4, xess, ray-regeneration, dlss, dlssg)"
-            "python: setup mesa, fsr-mfg, dlss, dlssg"
-            "gcc: setup mesa, ray-regeneration, dlss, dlssg"
-            "glslang: setup mesa, ray-regeneration, dlss, dlssg"
-            "ninja: setup mesa, ray-regeneration"
-            "make: setup mesa, dlssg"
             "patch: setup ray-regeneration, dlssg"
             "vulkan-headers: setup fsr-mfg, dlss, dlssg"
-            "pkgconf: setup mesa"
-            "flex: setup mesa"
-            "bison: setup mesa"
             "cmake: setup ray-regeneration"
             "spirv-tools: setup fsr-mfg"
             "mingw-w64-gcc: setup fsr-mfg"
             "7zip: setup dlss"
-            "rust: setup dlssg")
+            "rust: setup dlssg"
+            "libsndfile: audio files in mods")
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=("!lto")
