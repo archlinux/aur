@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wacrawl-bin
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Archive and search your WhatsApp history locally"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wacrawl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wacrawl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('697dfbf8e2e4303c0e450a5dc68ed7550da92dab746d2efdbb0c7b1201ddfbc8')
-sha256sums_aarch64=('d00d91a0fd1b0fac2e1061b6da65f7b6b655dbc8ab54210ad83fef24b6330fae')
+sha256sums_x86_64=('d98957c5ad79655d805cccc1908415f21390fb6adceade06b11437d3447b4fb4')
+sha256sums_aarch64=('9f7b6d3be76b64bbb57da0460814b86ee181e8fe1015ab8c8ad0cda65834a6ba')
 
 package() {
   install -Dm755 "./wacrawl" "${pkgdir}/usr/bin/wacrawl"
