@@ -2,7 +2,7 @@
 # Contributor: AchmadFathoni <fathoni.id@gmail.com>
 
 pkgname=xgboost
-pkgver=3.4.2
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="An optimized distributed gradient boosting library"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('Apache')
 depends=(gcc-libs glibc)
 makedepends=(cmake cuda git nccl)
 source=("$pkgname.tar.gz"::"$url/releases/download/v$pkgver/xgboost-src-$pkgver.tar.gz")
-b2sums=('13de955f2559b16f9c877b8a1405e1e5daebd2e74e0653e542b48bc601a16f86d5a005bdc49eea04340022e85b4e96ca4407d18b435bc92d145585e3fe7c4e4f')
+b2sums=('e5969a3b73e224f84ca225817ed350c1cd7f9dd3141904ea1f5424b795a66c81b2b077ebe687490b2d3b9fcfe2dcd0584d61618626a14c9a7eba03fec4de6247')
 
 prepare() {
     sed -i 's/NAMES ${NCCL_LIB_NAME}/NAMES nccl ${NCCL_LIB_NAME}/' \
