@@ -5,7 +5,7 @@
 # Contributor: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 pkgname=pycharm
-pkgver=2026.3.1
+pkgver=2026.3.2
 pkgrel=1
 provides=("pycharm")
 replaces=("pycharm-professional")
@@ -34,8 +34,8 @@ source_aarch64=("https://download.jetbrains.com/python/${pkgname}-${pkgver}-aarc
 
 sha256sums=('444611514a2e2e168d20ec866af0102fbdd0472af00925847471609578b187b7'
             '944d01526dcc0e6d4c321873bd42d2c7885973e929f3b363c31019f642af0101')
-sha256sums_x86_64=('7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4')
-sha256sums_aarch64=('16ebb055a0d1bb3a93f4af187e16c04bda2d67a12a3ce5942e887b17dd42d58c')
+sha256sums_x86_64=('966ab369e6426ec9e25c05586b3e85e306ee0281bf9e3b842fecd1a261594ffb')
+sha256sums_aarch64=('11a6e0384b382345781e6c8c8b014635e55b8f573eb3882e25516456002f9618')
 
 makedepends=('python-setuptools' 'cython')
 optdepends=(
