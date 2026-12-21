@@ -4,8 +4,8 @@
 pkgbase=xorg-server-bug865
 pkgname=xorg-server-bug865
 
-pkgver=21.1.22
-pkgrel=2
+pkgver=26.1.0
+pkgrel=4
 arch=('x86_64')
 license=('LicenseRef-Adobe-Display-PostScript'
          'BSD-3-Clause'
@@ -35,14 +35,15 @@ source=(xorg-server::git+https://gitlab.freedesktop.org/xorg/xserver.git?signed#
         xvfb-run # with updates from FC master
         xvfb-run.1
         freedesktop-bug-865.patch)
-validpgpkeys=('3C2C43D9447D5938EF4551EBE23B7E70B467F0BF'  # Peter Hutterer (Who-T) <office@who-t.net>
-              '67DC86F2623FC5FD4BB5225D14706DBE1E4B4540'  # Olivier Fourdan <fourdan@xfce.org>
-              'FD0004A26EADFE43A4C3F249C6F7AE200374452D' # Povilas Kanapickas <povilas@radix.lt>
-              '3BB639E56F861FA2E86505690FDD682D974CA72A') # Matt Turner <mattst88@gmail.com>
-sha512sums=('81644a6a95b387fdd8e5582100d63cf4efbe6353e6a6b9bdd6435555018f6bae9318fb3f67c5a2f574b9b4b997917c077027162f37fc26f94b0745d6f531fba6'
+# validpgpkeys=('3C2C43D9447D5938EF4551EBE23B7E70B467F0BF'  # Peter Hutterer (Who-T) <office@who-t.net>
+#               '67DC86F2623FC5FD4BB5225D14706DBE1E4B4540'  # Olivier Fourdan <fourdan@xfce.org>
+#               'FD0004A26EADFE43A4C3F249C6F7AE200374452D' # Povilas Kanapickas <povilas@radix.lt>
+#               '3BB639E56F861FA2E86505690FDD682D974CA72A') # Matt Turner <mattst88@gmail.com>
+validpgpkeys=('3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2') # Alan Coopersmith <alan.coopersmith@oracle.com>
+sha512sums=('8dfaca3786ea53044a5abcadefd818d7b650d3a5d76182e009e74105b437376c964d5621e86a7609e0ce6ac247371e3e62ee7d2d327b0d104598f2b22c7732f9'
             '672375cb5028ba9cda286e317d17bd8c9a9039483e7f79c21f223fd08ba07655729e9f59a082f4b8f5d8de45a77a9e9affce1002fb8c6657e26ef1a490654e49'
             'de5e2cb3c6825e6cf1f07ca0d52423e17f34d70ec7935e9dd24be5fb9883bf1e03b50ff584931bd3b41095c510ab2aa44d2573fd5feaebdcb59363b65607ff22'
-            'c3b541c7ac95c94f682577cacedc06e79427003a870cde844056a7662087873b59dc06933552bb867b16fc0387f8a061672df780454769f26aa3e53b13a94edf')
+            'e23d5a32e32721738c6586548a94efb405d643485ac182fcfcd7eebbb5c51239b64e8de07865ed9e7b201553fe72ae07cadfd2db495df426d62ba8d398717fbe')
 
 prepare() {
   cd "xorg-server"
@@ -98,12 +99,24 @@ _install() {
 package_xorg-server-bug865() {
   pkgdesc="Xorg X server with the patch for freedesktop bug 865 (need to kick hotkeys on release, not press)"
   depends=(libepoxy libxfont2 pixman xorg-server-common libunwind
-           dbus libgl xf86-input-libinput nettle
+           dbus libgl nettle
            libxdmcp sh glibc libxau systemd-libs libtirpc
            libpciaccess libdrm libxshmfence libxcvt) # FS#52949
+  depends+=(xf86-input-libinput)
   # see xorg-server-*/hw/xfree86/common/xf86Module.h for ABI versions - we provide major numbers that drivers can depend on
   # and /usr/lib/pkgconfig/xorg-server.pc in xorg-server-devel pkg
-  provides=('X-ABI-VIDEODRV_VERSION=25.2' 'X-ABI-XINPUT_VERSION=24.4' 'X-ABI-EXTENSION_VERSION=10.0' 'x-server' "xorg-server=$pkgver")
+  abi_def=fakeinstall/usr/include/xorg/xf86Module.h
+  abi_videodrv="=$(sed -nE 's|.*ABI_VIDEODRV_VERSION.*\((.*), (.*)\)|\1.\2|p' $abi_def)"
+  abi_xinput="=$(sed -nE 's|.*ABI_XINPUT_VERSION.*\((.*), (.*)\)|\1.\2|p' $abi_def)"
+  abi_extension="=$(sed -nE 's|.*ABI_EXTENSION_VERSION.*\((.*), (.*)\)|\1.\2|p' $abi_def)"
+  provides=(
+    "X-ABI-VIDEODRV_VERSION${abi_videodrv}"
+    "X-ABI-XINPUT_VERSION${abi_xinput}"
+    "X-ABI-EXTENSION_VERSION${abi_extension}"
+    x-server
+    xorg-server=$pkgver
+  )
+
   conflicts=('nvidia-utils<=331.20' 'glamor-egl' 'xf86-video-modesetting' 'xorg-server')
   replaces=('glamor-egl' 'xf86-video-modesetting')
   install=xorg-server.install
@@ -112,7 +125,7 @@ package_xorg-server-bug865() {
   _install fakeinstall/usr/lib/Xorg{,.wrap}
   _install fakeinstall/usr/lib/xorg/modules/*
   _install fakeinstall/usr/share/X11/xorg.conf.d/10-quirks.conf
-  _install fakeinstall/usr/share/man/man1/{Xorg,Xorg.wrap,gtf}.1
+  _install fakeinstall/usr/share/man/man1/{Xkdrive,Xorg,Xorg.wrap,gtf}.1
   _install fakeinstall/usr/share/man/man4/{exa,fbdevhw,inputtestdrv,modesetting}.4
   _install fakeinstall/usr/share/man/man5/{Xwrapper.config,xorg.conf,xorg.conf.d}.5
 

@@ -1,6 +1,8 @@
---- xorg-server-21.1.1/xkb/xkbActions.c.orig	2021-11-07 02:45:18.000000000 +0300
-+++ xorg-server-21.1.1/xkb/xkbActions.c	2021-11-12 07:21:48.463995722 +0300
-@@ -352,26 +352,83 @@
+diff --git xkb/xkbActions.c xkb/xkbActions.c
+index 4362231dc..48477b415 100644
+--- a/xkb/xkbActions.c
++++ b/xkb/xkbActions.c
+@@ -351,26 +351,83 @@ _XkbFilterLatchState(XkbSrvInfoPtr xkbi,
      return 1;
  }
  
@@ -93,17 +95,19 @@
          filter->upAction = *pAction;
          if (!(filter->upAction.mods.flags & XkbSA_LockNoLock))
              xkbi->state.locked_mods |= pAction->mods.mask;
-@@ -1284,9 +1341,12 @@
-         *sendEvent = _XkbFilterLatchState(xkbi, filter, key, act);
+@@ -1301,10 +1358,14 @@ XkbActionGetFilter(DeviceIntPtr dev, DeviceEvent *event, KeyCode key,
+             *sendEvent = _XkbFilterLatchState(xkbi, filter, key, act);
          break;
      case XkbSA_LockMods:
 +        filter = _XkbNextFreeFilter(xkbi);
-+        *sendEvent = _XkbFilterLockMods(xkbi, filter, key, act);
++        if (filter)
++            *sendEvent = _XkbFilterLockMods(xkbi, filter, key, act);
 +        break;
      case XkbSA_LockGroup:
          filter = _XkbNextFreeFilter(xkbi);
--        *sendEvent = _XkbFilterLockState(xkbi, filter, key, act);
-+        *sendEvent = _XkbFilterLockGroup(xkbi, filter, key, act);
+         if (filter)
+-            *sendEvent = _XkbFilterLockState(xkbi, filter, key, act);
++            *sendEvent = _XkbFilterLockGroup(xkbi, filter, key, act);
          break;
      case XkbSA_ISOLock:
          filter = _XkbNextFreeFilter(xkbi);
