@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=phiola-bin
-pkgver=2.16
+pkgver=2.17
 pkgrel=1
 pkgdesc="Fast audio player, recorder, converter."
 arch=(
@@ -27,8 +27,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.zst::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-aarch64.tar.zst")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.zst::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-x86_64.tar.zst")
 sha256sums=('a86a5988cb40aac382d8734e79a64ea3a2b36bf498253ed2e58d1c0fbfe1c01f')
-sha256sums_aarch64=('620e387ee3166e6ea6cd096eed63f836198270e05662b92169368bd0e850f645')
-sha256sums_x86_64=('fb2cbfcd57a5f9cc29e22aa76648bac4ef8b67182545d0c359a0b01e86c2e5d0')
+sha256sums_aarch64=('676798f0219bdbd6a229ca85da515f6724bc9571cd8df652f088100eb096c077')
+sha256sums_x86_64=('35d03d1d76079565a0ed91e1504482ce2d2d4b92a2fccdd6697cffadbed97170')
 prepare() {
 	sed -i -e "
 		s/@appname@/${pkgname%-bin}/g
