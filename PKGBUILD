@@ -1,5 +1,5 @@
 pkgname=roplayer
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="RoPlayer - a desktop music player for Linux built with PyQt6"
 arch=('any')
@@ -7,7 +7,7 @@ url="https://github.com/rohanisawesome/RoPlayer"
 license=('MIT')
 depends=('python' 'python-pyqt6' 'python-mutagen' 'python-pychromecast' 'python-dbus' 'python-gobject')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rohanisawesome/RoPlayer/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7e73bd3ce6e8e29fc399bbb9fa169a8224f4ef0b8cdad8cf7d37a62b62845613')
+sha256sums=('8ee689162b96c677e254031073e9d25dc0a389b34604fa028d57d1278b4edece')
 
 package() {
     cd "$srcdir"/RoPlayer-*
