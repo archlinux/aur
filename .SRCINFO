@@ -1,6 +1,6 @@
 pkgbase = datadog-pup-cli
 	pkgdesc = Datadog API CLI (pup) — OAuth2/API-key CLI for metrics, logs, monitors, traces across 30+ Datadog products (built from source)
-	pkgver = 3.2.7
+	pkgver = 3.2.8
 	pkgrel = 1
 	url = https://github.com/DataDog/pup
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = datadog-pup-cli
 	conflicts = pup-git
 	options = !lto
 	options = !debug
-	source = datadog-pup-cli-3.2.7.tar.gz::https://github.com/DataDog/pup/releases/download/v3.2.7/pup_3.2.7_source.tar.gz
-	sha256sums = 5af355c1e5112d54bb906193106e82e5fa89b0a41b700f2e84267bd522781030
+	source = datadog-pup-cli-3.2.8.tar.gz::https://github.com/DataDog/pup/releases/download/v3.2.8/pup_3.2.8_source.tar.gz
+	sha256sums = 92df158bb9caf79d7b06e649774ca4a182ea2e10f03f312f359e4716e66161a7
 
 pkgname = datadog-pup-cli
