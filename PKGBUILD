@@ -3,7 +3,7 @@
 
 _pkgname=onetalker
 pkgname=$_pkgname-bin
-pkgver=2026.11
+pkgver=2026.12
 pkgrel=1
 pkgdesc='An Augmentative and Alternative Communication (AAC) Aid'
 arch=(x86_64)
@@ -26,7 +26,7 @@ source=(
   "https://downloads.onetalker.org/v${pkgver}/OneTalker-${pkgver}-x86_64-no-selfupdate-linux.tar.gz"
   "onetalker.sh"
 )
-sha256sums=('777ea230dcf5b31aa6b11550073e37ed71f09b43af722a4d2e27a91264ce361d'
+sha256sums=('b42ffcec7fb103ed40664212c3c209c402d40abeadbeff7e5d2268f5940dcab8'
             '01e25123d26a68289424b1a5640c5d220f1aed8d94c41392f1a2610cac4011f5')
 
 package() {
