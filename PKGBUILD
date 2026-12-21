@@ -1,6 +1,6 @@
 # Maintainer: Nota maintainers <https://github.com/lqy306>
 pkgname=nota-md
-pkgver=0.20.11
+pkgver=0.23.0unstable
 pkgrel=1
 pkgdesc='Local-first WYSIWYG Markdown editor with Lua extensions'
 arch=('x86_64' 'aarch64')
@@ -23,15 +23,15 @@ makedepends=(
 provides=('nota-md')
 conflicts=('nota' 'nota-md-bin' 'nota-md-git')
 
-_upstream_version='0.20.11'
-_tag='v0.20.11'
+_upstream_version='0.23.0-unstable'
+_tag='v0.23.0-unstable'
 
 source=(
   "nota-md-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
   "LICENSE-${pkgver}::${url}/raw/${_tag}/LICENSE"
 )
 sha256sums=(
-  '5c6b2078cbb38bf0d61e2813a84e25ac927a01433207e5d95e5ec64e061816cd'
+  'ab190de6271945eb4d7d2d1304cb875b75724e94e624ed0492abd165a29bb985'
   '8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f'
 )
 
@@ -44,7 +44,7 @@ build() {
 }
 
 package() {
-  local deb
+  local data_tar deb
   deb=$(find "${srcdir}/cargo-target/release/bundle/deb" \
     -maxdepth 1 -type f -name '*.deb' -print -quit)
   [[ -n "$deb" ]] || {
@@ -52,8 +52,12 @@ package() {
     return 1
   }
 
-  bsdtar -xf "$deb" -C "$srcdir" data.tar.gz
-  bsdtar -xf "${srcdir}/data.tar.gz" -C "$pkgdir"
+  data_tar=$(bsdtar -tf "$deb" | awk '/^data\.tar\./ { print; found = 1; exit } END { exit !found }') || {
+    echo "The Debian bundle has no data.tar.* payload" >&2
+    return 1
+  }
+  bsdtar -xf "$deb" -C "$srcdir" "$data_tar"
+  bsdtar -xf "${srcdir}/${data_tar}" -C "$pkgdir"
   install -Dm644 "${srcdir}/LICENSE-${pkgver}" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
