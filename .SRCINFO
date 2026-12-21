@@ -1,6 +1,6 @@
 pkgbase = trueblocks-core-bin
 	pkgdesc = Local-first indexing and querying of Ethereum data
-	pkgver = 5.9.3
+	pkgver = 6.9.0
 	pkgrel = 1
 	url = https://github.com/TrueBlocks/trueblocks-core
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = trueblocks-core-bin
 	provides = trueblocks-core
 	conflicts = trueblocks-core
 	options = !debug
-	source_x86_64 = trueblocks-core-bin-5.9.3-x86_64.tar.gz::https://github.com/TrueBlocks/trueblocks-core/releases/download/v5.9.3/trueblocks-core_linux_amd64.tar.gz
-	sha256sums_x86_64 = 918095ab0beb0658986c7bdb18fef167cbd2cec4739834e9a265d03faf8a42bc
-	source_aarch64 = trueblocks-core-bin-5.9.3-aarch64.tar.gz::https://github.com/TrueBlocks/trueblocks-core/releases/download/v5.9.3/trueblocks-core_linux_arm64.tar.gz
-	sha256sums_aarch64 = 75dc6911c60a29aa9f73e62ac0f150cf7e326a408f3914c6e1b02ecc25cce910
+	source_x86_64 = trueblocks-core-bin-6.9.0-x86_64.tar.gz::https://github.com/TrueBlocks/trueblocks-core/releases/download/v6.9.0/trueblocks-core_linux_amd64.tar.gz
+	sha256sums_x86_64 = d7d8f04966a41d8e651d1e440d852d4041bf20056f16ba4ee1d7bbcadb2ce034
+	source_aarch64 = trueblocks-core-bin-6.9.0-aarch64.tar.gz::https://github.com/TrueBlocks/trueblocks-core/releases/download/v6.9.0/trueblocks-core_linux_arm64.tar.gz
+	sha256sums_aarch64 = 82308e32f869ef31b49a0112add484b4e09e3208b84ac25334a2a9910aa6a055
 
 pkgname = trueblocks-core-bin
