@@ -1,11 +1,11 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=ming-bin
-pkgver=0.1.16
+pkgver=0.1.23
 pkgrel=1
 pkgdesc="MingHub desktop client for the EasyTier control plane"
 arch=('x86_64')
-url="https://github.com/ca-x/minghub"
+url="https://ca-x.github.io/minghub-web/"
 license=('GPL-3.0-only')
 depends=('cairo' 'dbus' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'graphene' 'gtk4' 'harfbuzz' 'hicolor-icon-theme' 'pango')
 optdepends=('xdg-desktop-portal: desktop portal integration')
@@ -14,10 +14,8 @@ conflicts=('ming' 'ming-git')
 options=('!strip' '!debug')
 
 _archive="ming-linux-x86_64.tar.gz"
-source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/ca-x/minghub/ming-v${pkgver}/LICENSE")
-source_x86_64=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/ca-x/minghub/releases/download/ming-v${pkgver}/${_archive}")
-sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('34b0d3556779b1fca98b8e1f6e30f87147fcce20f462fa3a9abd1463a18bb59c')
+source_x86_64=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v${pkgver}/${_archive}")
+sha256sums_x86_64=('2e4a57153b7c5eb61f1fac3f73d279bb86b544bd47902b69b1a132bda48bd414')
 
 package() {
     # The NSH runtime resolves nsh/ next to the canonical executable path, so
@@ -41,6 +39,4 @@ package() {
         "${pkgdir}/usr/share/metainfo/app.minghub.ming.metainfo.xml"
     rm -f "${pkgdir}/usr/lib/ming/app.minghub.ming.metainfo.xml"
 
-    install -Dm644 "${srcdir}/LICENSE-${pkgver}" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
