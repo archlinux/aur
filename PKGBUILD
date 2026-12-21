@@ -9,8 +9,8 @@ export DEBUG_CXXFLAGS="-g1"
 
 _pkgname=exdesktop
 pkgname="$_pkgname-git"
-pkgver=7.5.1.3.r5.ga54cafc8
-pkgrel=2
+pkgver=7.5.3.1.r14.g68c04e17
+pkgrel=1
 pkgdesc='Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)'
 arch=('x86_64')
 url='https://github.com/metawka/exDesktop'
@@ -97,15 +97,16 @@ _pkgsrc_we=wallet-engine
 # see Telegram/build/docker/centos_env/Dockerfile.
 _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
 # The Rust libraries that upstream builds into one tdesktop_rust archive, and
-# the desktop-app/patches commit that carries the wallet-engine patch, all
-# pinned the same way in that Dockerfile.
+# the desktop-app/patches commit that carries the wallet-engine patch and the
+# manifest and lockfile of tdesktop_rust, all pinned the same way in that
+# Dockerfile.
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _we_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
 _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-_patches_commit=cb0462cbe5e54f7db94d91a5986ecd32ce65943b
+_patches_commit=9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b
 
 source=(
 	"$_pkgsrc"::"git+$url.git${_commit:+#commit=$_commit}${_commit:-${_branch:+#branch=$_branch}}"
@@ -117,6 +118,8 @@ source=(
 	"tmath"::"git+https://github.com/desktop-app/tmath.git#commit=$_tmath_commit"
 	"tmarkdown"::"git+https://github.com/desktop-app/tmarkdown.git#commit=$_tmarkdown_commit"
 	"wallet-engine-$_patches_commit.patch::https://github.com/desktop-app/patches/raw/$_patches_commit/wallet-engine.patch"
+	"tdesktop_rust-$_patches_commit.Cargo.toml::https://github.com/desktop-app/patches/raw/$_patches_commit/tdesktop_rust/Cargo.toml"
+	"tdesktop_rust-$_patches_commit.Cargo.lock::https://github.com/desktop-app/patches/raw/$_patches_commit/tdesktop_rust/Cargo.lock"
 )
 sha256sums=('SKIP'
             '142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9'
@@ -126,7 +129,9 @@ sha256sums=('SKIP'
             '73213bfaae033d9765c5af02a9119ad5891a0b19662da8263d7f78e402e7635b'
             'aff05a83c0e19c1d7053b19a44d0bc8a685c38dbc85da934883262d649ec73a0'
             '9de6f5a9473a56426b92a460884273abe60234c057ea5db7883cc52eea5c83c3'
-            '47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe')
+            'a5b985ea04c87bd263bcabb9fd7f15a3675fd1596d8fcc862ff18535a02fa808'
+            'cc4a0d069a13d1d8cb723875f035508ef98a604601d99d816583e81b18ef8e57'
+            '37f3391d46651ef36d960fd7ec11bddf1b6ebffb3154767b0cbbe42a4d2a662c')
 
 prepare() {
 	local _target="$(rustc -vV | sed -n 's/^host: //p')"
@@ -136,23 +141,23 @@ prepare() {
 	patch -Np1 -i "$srcdir/wallet-engine-$_patches_commit.patch"
 	# The serde pin that upstream applies in its Dockerfile.
 	sed -i 's/1.0.229/1.0.228/' Cargo.toml crates/ton-connect-client/Cargo.toml crates/ton-connect-core/Cargo.toml
+	cargo update --manifest-path bindgen/cpp/bindgen/Cargo.toml -p serde --precise 1.0.228
 	cargo fetch --locked --manifest-path bindgen/cpp/bindgen/Cargo.toml --target "$_target"
 	cd ..
 
 	# Every Rust library goes into one archive, the way the tdesktop_rust stage
 	# of upstream's Dockerfile builds it: each staticlib carries its own copy of
-	# the Rust standard library, and two of them do not link together.
+	# the Rust standard library, and two of them do not link together. The
+	# manifest and lockfile come from desktop-app/patches, as upstream takes them.
 	rm -rf tdesktop_rust
-	cargo new --lib --vcs none tdesktop_rust
+	mkdir -p tdesktop_rust/src
 	cd tdesktop_rust
 	printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\npub use ::tmath_c;\npub use ::tmarkdown_c;\n' > src/lib.rs
-	cargo add --path ../tlottie --features c-api
-	cargo add --path "../$_pkgsrc_we"
-	cargo add --path ../tinyasr --features c-api
-	cargo add --path ../tinylid --features c-api
-	cargo add --path ../tmath/ffi
-	cargo add --path ../tmarkdown/ffi
-	cargo fetch --target "$_target"
+	cp "$srcdir/tdesktop_rust-$_patches_commit.Cargo.toml" Cargo.toml
+	cp "$srcdir/tdesktop_rust-$_patches_commit.Cargo.lock" Cargo.lock
+	# Keep the lockfile in sync with the wallet-engine serde pin above.
+	cargo update -p serde --precise 1.0.228
+	cargo fetch --locked --target "$_target"
 	cd ..
 
 	cd "$_pkgsrc"

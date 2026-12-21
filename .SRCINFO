@@ -1,7 +1,7 @@
 pkgbase = exdesktop-git
 	pkgdesc = Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)
-	pkgver = 7.5.1.3.r5.ga54cafc8
-	pkgrel = 2
+	pkgver = 7.5.3.1.r14.g68c04e17
+	pkgrel = 1
 	url = https://github.com/metawka/exDesktop
 	arch = x86_64
 	license = GPL-3.0-or-later WITH OpenSSL-exception
@@ -69,7 +69,7 @@ pkgbase = exdesktop-git
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)
 	optdepends = webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)
 	optdepends = xdg-desktop-portal: desktop integration
-	provides = exdesktop=7.5.1.3
+	provides = exdesktop=7.5.3.1
 	conflicts = exdesktop
 	conflicts = exdesktop-bin
 	conflicts = telegram-desktop
@@ -82,7 +82,9 @@ pkgbase = exdesktop-git
 	source = tinylid::git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 	source = tmath::git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
 	source = tmarkdown::git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
-	source = wallet-engine-cb0462cbe5e54f7db94d91a5986ecd32ce65943b.patch::https://github.com/desktop-app/patches/raw/cb0462cbe5e54f7db94d91a5986ecd32ce65943b/wallet-engine.patch
+	source = wallet-engine-9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b.patch::https://github.com/desktop-app/patches/raw/9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b/wallet-engine.patch
+	source = tdesktop_rust-9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b.Cargo.toml::https://github.com/desktop-app/patches/raw/9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b/tdesktop_rust/Cargo.toml
+	source = tdesktop_rust-9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b.Cargo.lock::https://github.com/desktop-app/patches/raw/9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b/tdesktop_rust/Cargo.lock
 	sha256sums = SKIP
 	sha256sums = 142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9
 	sha256sums = e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7
@@ -91,6 +93,8 @@ pkgbase = exdesktop-git
 	sha256sums = 73213bfaae033d9765c5af02a9119ad5891a0b19662da8263d7f78e402e7635b
 	sha256sums = aff05a83c0e19c1d7053b19a44d0bc8a685c38dbc85da934883262d649ec73a0
 	sha256sums = 9de6f5a9473a56426b92a460884273abe60234c057ea5db7883cc52eea5c83c3
-	sha256sums = 47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe
+	sha256sums = a5b985ea04c87bd263bcabb9fd7f15a3675fd1596d8fcc862ff18535a02fa808
+	sha256sums = cc4a0d069a13d1d8cb723875f035508ef98a604601d99d816583e81b18ef8e57
+	sha256sums = 37f3391d46651ef36d960fd7ec11bddf1b6ebffb3154767b0cbbe42a4d2a662c
 
 pkgname = exdesktop-git
