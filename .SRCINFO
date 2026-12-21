@@ -1,6 +1,6 @@
 pkgbase = pi-go-bin
 	pkgdesc = Go implementation of the pi coding agent
-	pkgver = 0.4.8
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/dimetron/pi-go
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pi-go-bin
 	provides = pi-go
 	conflicts = pi-go
 	options = !debug
-	source_x86_64 = pi-go-bin-0.4.8-x86_64.tar.gz::https://github.com/dimetron/pi-go/releases/download/v0.4.8/pi-go_0.4.8_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7698969f9c761b465012b34d938e5089d5419ef759d782cf71c928baa9b526c6
-	source_aarch64 = pi-go-bin-0.4.8-aarch64.tar.gz::https://github.com/dimetron/pi-go/releases/download/v0.4.8/pi-go_0.4.8_linux_arm64.tar.gz
-	sha256sums_aarch64 = 44d825ba09d66332aabc9154f12e55831e8097935795afcd5738c81c9ba21732
+	source_x86_64 = pi-go-bin-0.5.0-x86_64.tar.gz::https://github.com/dimetron/pi-go/releases/download/v0.5.0/pi-go_0.5.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4c97eec13e3732b37a34dbc69b621805c86764ab581a565cd52052b2f2cfdf4e
+	source_aarch64 = pi-go-bin-0.5.0-aarch64.tar.gz::https://github.com/dimetron/pi-go/releases/download/v0.5.0/pi-go_0.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = cd1cb7f22f7229f62e8a1f28468c9ff7beeae23e044dc3ff64a982c610b7a494
 
 pkgname = pi-go-bin
