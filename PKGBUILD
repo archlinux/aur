@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=vera-bin
-pkgver=2.5.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Local code search with BM25, vector similarity and reranking"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/VeraToo
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/vera-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/vera-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('012a6c80a8db91d19822d5f9582fdbdfbe515f16838e8329e4be339c97f869b3')
-sha256sums_x86_64=('11e359acf7d453fad27e3879657be986a7a7bb7aa181296f36820c8b8539314c')
-sha256sums_aarch64=('9564e7b27ea11683d44a61424ba5783ea966f869e4b3d603140bb5a5586d5f97')
+sha256sums_x86_64=('28e04df2050f607636383cdce4d55b2a83606c4dcd788caf8022ba08315ef755')
+sha256sums_aarch64=('3cfada0f2734fac13f630f67c5ac3d94d45d48ed61d9da08dd8289e05b5186b2')
 
 package() {
   local _dir
