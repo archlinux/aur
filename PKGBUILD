@@ -1,7 +1,7 @@
 # Maintainer: VConet <v-conet@outlook.com>
 
 pkgname=open-cad-studio-appimage
-pkgver=2026.51
+pkgver=2026.52
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (AppImage)"
 arch=('x86_64')
