@@ -1,6 +1,6 @@
 pkgbase = cortexdb-bin
 	pkgdesc = Local-first AI agent memory with a knowledge graph in one SQLite file
-	pkgver = 2.185.0
+	pkgver = 2.186.0
 	pkgrel = 1
 	url = https://github.com/liliang-cn/cortexdb
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = cortexdb-bin
 	provides = cortexdb
 	conflicts = cortexdb
 	options = !debug
-	source = cortexdb-bin-2.185.0-LICENSE::https://raw.githubusercontent.com/liliang-cn/cortexdb/v2.185.0/LICENSE
+	source = cortexdb-bin-2.186.0-LICENSE::https://raw.githubusercontent.com/liliang-cn/cortexdb/v2.186.0/LICENSE
 	sha256sums = d9d06b2de5041e1de210cfbcf4fffcc7ae8bf4e151a1925285105a6794e0cde5
-	source_x86_64 = cortexdb-bin-2.185.0-x86_64.tar.gz::https://github.com/liliang-cn/cortexdb/releases/download/v2.185.0/cortexdb-grpc_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3a26ea5ff6b5a41d56b8ee882e312b5a903535d4949ce91e6b6ae3be14ff9657
-	source_aarch64 = cortexdb-bin-2.185.0-aarch64.tar.gz::https://github.com/liliang-cn/cortexdb/releases/download/v2.185.0/cortexdb-grpc_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3e89ad152677c496f85118a7afb4ac628d6972d50828b2b575a6818fc0667106
+	source_x86_64 = cortexdb-bin-2.186.0-x86_64.tar.gz::https://github.com/liliang-cn/cortexdb/releases/download/v2.186.0/cortexdb-grpc_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5fa9df78574f3a12b74fa3ba9a35b5a650887b25c93af7fb150d58d1c6d5b0a7
+	source_aarch64 = cortexdb-bin-2.186.0-aarch64.tar.gz::https://github.com/liliang-cn/cortexdb/releases/download/v2.186.0/cortexdb-grpc_linux_arm64.tar.gz
+	sha256sums_aarch64 = 525b2095a00ad1ea9834c65b19510bd37316932c2b42d2e47db4a5038bec1156
 
 pkgname = cortexdb-bin
