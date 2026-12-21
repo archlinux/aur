@@ -6,8 +6,8 @@
 
 pkgname=jdk8-openj9-bin
 pkgrel=1
-_pkgver_minor=504
-_pkgver_patch=5
+_pkgver_minor=514
+_pkgver_patch=0
 pkgver=8.0.${_pkgver_minor}.${_pkgver_patch}
 pkgdesc="IBM Semeru OpenJ9 with openjdk8"
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=('coreutils' 'bash')
 source=("https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-${pkgver}/ibm-semeru-open-jdk_x64_linux_${pkgver}.tar.gz")
 noextract=("ibm-semeru-open-jdk_x64_linux_${pkgver}.tar.gz")
 
-sha256sums=('212b7d085e5deacaeb455d661c1205b38d1751e194c3355dd90214cf7fb177d5')
+sha256sums=('08071f88c01a34b86ee55506b6a54b8b8082ef942008dd9cda5bad3c9838fa94')
 
 package() {
     cd "$srcdir"
