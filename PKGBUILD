@@ -2,8 +2,8 @@
 
 pkgname=pi-roam
 _piver=1.10.0
-_commit=a48e3bd9583cabb001cdd41931571033be1d1f7c
-pkgver=${_piver}.r3295.g${_commit:0:9}
+_commit=0f4cef67ba340911232e75aa98f378e8e7238126
+pkgver=${_piver}.r3324.g${_commit:0:9}
 pkgrel=1
 pkgdesc="Personal Pi AI agent server with a web interface and per-session workers"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${_commit}.tar.gz"
         "pi-ai-${_piver}.tgz::https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${_piver}.tgz"
         'arch-release.patch')
-sha256sums=('5fb8ceca05daf7cf66cd6b9b7b732f0d61b9ad778468cd7bb70f6fee50e7e395'
+sha256sums=('28555f4ba60203833e8906748b88b4f8dca99a9a23ed353ead3fd64115fa5c2a'
             'f420440083d4019e957ebaa8cad67d81873c666232f088b9bc4dd4ae558d7c11'
             '995f6dd12149ac8e46e2258fd8085a3911cd94d979e99504ca97dc7b5be1538c')
 
