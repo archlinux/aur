@@ -1,0 +1,18 @@
+pkgbase = llamactl
+	pkgdesc = Unified management and routing for llama.cpp, MLX and vLLM models with a web dashboard
+	pkgver = 0.23.1
+	pkgrel = 1
+	url = https://github.com/lordmathis/llamactl
+	arch = x86_64
+	license = MIT
+	makedepends = go
+	makedepends = nodejs
+	makedepends = npm
+	depends = glibc
+	depends = sqlite
+	optdepends = llama-cpp: llama.cpp backend
+	optdepends = docker: containerized backends
+	source = llamactl-0.23.1.tar.gz::https://github.com/lordmathis/llamactl/archive/refs/tags/v0.23.1.tar.gz
+	sha256sums = 530c92704f3d26b7a2542da92a4265fc870513e1e4f3fe772c4d3f433e080637
+
+pkgname = llamactl
