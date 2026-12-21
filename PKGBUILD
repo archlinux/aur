@@ -1,5 +1,5 @@
 pkgname=discord-phoenix
-pkgver=2.0.101991
+pkgver=2.0.102043
 pkgrel=1
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ sha256sums=('SKIP' '8be0fce0efb4bed7fe51d6b7f2508e9631347f7bf95d8a17103c0b07c5ad
 # versioned filename: makepkg reuses an existing $SRCDEST file by name, so a
 # plain full.distro would fail checksums after an update
 source_x86_64=("full.distro-$pkgver::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
-sha256sums_x86_64=('9f61eb27b665b2cdb22d77c286f62041c1a603a37b678565e51e9d8d95f1e141')
+sha256sums_x86_64=('7d77c3b393f61941f92a42d99645b19c43b705d450776570ec7ce0a825de6364')
 # arm64 lags x64 upstream, so its version is tracked separately
 _arm64ver=2.0.2
 source_aarch64=("full.distro-$_arm64ver::https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/$_arm64ver/full.distro")
