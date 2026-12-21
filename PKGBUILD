@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=appmanager
 _app_id=com.github.AppManager
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 _zsync_rs_ver=0.3.0
 pkgdesc="MacOS style AppImage installer and management application"
@@ -40,7 +40,7 @@ optdepends=('appimage-thumbnailer: generate thumbnails for AppImages')
 source=("AppManager-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "https://static.crates.io/crates/zsync-rs/zsync-rs-${_zsync_rs_ver}.zip")
 noextract=("zsync-rs-${_zsync_rs_ver}.zip")
-sha256sums=('b9395b521a9ccf9e048fe9a16da03bb91df7b3769f5551557406cfbc8242b769'
+sha256sums=('db12249d54e6a75a985316ee11537f458b2223094fc989071baf3d5f5d950598'
             'adcdeb2c59a85783aa6062d6d27d09d4693c98b3f03f64c120af0b9fa7bb8a0e')
 
 prepare() {
@@ -60,13 +60,16 @@ build() {
   cargo build --frozen --release --bin zsync
   popd
 
-  arch-meson "AppManager-$pkgver" build \
-    -Dbundle_dwarfs=false \
-    -Dbundle_zsync=false \
-    -Dbundle_unsquashfs=false \
-    -Dbundle_squashfuse=false \
-    -Dseccomp=enabled \
+  local meson_options=(
+    -Dbundle_dwarfs=false
+    -Dbundle_zsync=false
+    -Dbundle_unsquashfs=false
+    -Dbundle_squashfuse=false
+    -Dseccomp=enabled
     -Dwayland_security_context=enabled
+  )
+
+  arch-meson "AppManager-$pkgver" build "${meson_options[@]}"
   meson compile -C build
 }
 

@@ -1,6 +1,6 @@
 pkgbase = appmanager
 	pkgdesc = MacOS style AppImage installer and management application
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/kem-a/AppManager
 	arch = x86_64
@@ -29,9 +29,9 @@ pkgbase = appmanager
 	depends = xdg-dbus-proxy
 	optdepends = appimage-thumbnailer: generate thumbnails for AppImages
 	noextract = zsync-rs-0.3.0.zip
-	source = AppManager-4.0.0.tar.gz::https://github.com/kem-a/AppManager/archive/refs/tags/v4.0.0.tar.gz
+	source = AppManager-4.0.1.tar.gz::https://github.com/kem-a/AppManager/archive/refs/tags/v4.0.1.tar.gz
 	source = https://static.crates.io/crates/zsync-rs/zsync-rs-0.3.0.zip
-	sha256sums = b9395b521a9ccf9e048fe9a16da03bb91df7b3769f5551557406cfbc8242b769
+	sha256sums = db12249d54e6a75a985316ee11537f458b2223094fc989071baf3d5f5d950598
 	sha256sums = adcdeb2c59a85783aa6062d6d27d09d4693c98b3f03f64c120af0b9fa7bb8a0e
 
 pkgname = appmanager
