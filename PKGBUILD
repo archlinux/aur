@@ -1,6 +1,6 @@
 # Maintainer: Wyrd Company <support@wyrd.company>
 pkgname='toha-bin'
-pkgver='0.5.1'
+pkgver='0.6.0'
 pkgrel=1
 pkgdesc='Generate projects and files from templates'
 arch=('x86_64' 'aarch64')
@@ -9,10 +9,10 @@ license=('Apache-2.0')
 provides=('toha')
 conflicts=('toha')
 options=('!strip')
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://repo.wyrd.foo/artifacts/toha/0.5.1/toha_0.5.1_linux_x86_64.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://repo.wyrd.foo/artifacts/toha/0.5.1/toha_0.5.1_linux_aarch64.tar.gz")
-sha256sums_x86_64=('764891a397e7d3b83d6ae775bc9fa0a3dfea01d90292f27dcce134b11e54b2ad')
-sha256sums_aarch64=('828fb74d0fb3936c395237b12a675b01c8d68a71bb073a7c9541d47a9f419a71')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://repo.wyrd.foo/artifacts/toha/0.6.0/toha_0.6.0_linux_x86_64.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://repo.wyrd.foo/artifacts/toha/0.6.0/toha_0.6.0_linux_aarch64.tar.gz")
+sha256sums_x86_64=('5ef963abbc042d3ac06a602b178a575ef8bf80fb4c0295bd1493b8564d98d1ee')
+sha256sums_aarch64=('dfd4550d9d72ac107bebb97fdb31ff7a5354b99d1f609cddeaeb3714b3adcbca')
 
 package() {
   install -Dm755 "${srcdir}/toha" "${pkgdir}/usr/bin/toha"
