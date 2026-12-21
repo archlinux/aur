@@ -1,0 +1,27 @@
+pkgbase = gitilla-bin
+	pkgdesc = Fast, keyboard-friendly desktop Git client built with Tauri, React, and Rust (prebuilt binary)
+	pkgver = 0.7.9
+	pkgrel = 1
+	url = https://github.com/gitilla/gitilla
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = cairo
+	depends = dbus
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = git
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = gitilla=0.7.9
+	conflicts = gitilla
+	noextract = gitilla-bin-0.7.9.deb
+	options = !strip
+	source = gitilla-bin-0.7.9.deb::https://github.com/gitilla/gitilla/releases/download/v0.7.9/Gitilla_0.7.9_amd64.deb
+	source = LICENSE-0.7.9::https://raw.githubusercontent.com/gitilla/gitilla/v0.7.9/LICENSE
+	sha256sums = 50ce9bfa923d6c4257478bf772248605e7350930e28e045e636e6cb16a3a243a
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+
+pkgname = gitilla-bin
