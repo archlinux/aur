@@ -3,7 +3,7 @@
 pkgbase=linux-mnt-reform-bin
 pkgname=('linux-mnt-reform-bin' 'linux-mnt-reform-bin-headers')
 pkgver=7.3.10.reform1
-pkgrel=1
+pkgrel=2
 _base_kernel_version="${pkgver%%.reform*}"
 # The kernel always reports three numbers: 7.4 is 7.4.0.
 _kernbase="${_base_kernel_version}"
@@ -18,6 +18,7 @@ source=(
   'linux-mnt-reform-bin.install'
   'mnt-reform-initramfs.hook'
   'mnt-reform-initramfs.sh'
+  'mnt-reform-display.conf'
 )
 source_aarch64=(
   "https://github.com/cetola/mnt-build/releases/download/${pkgver}-aarch64/kernel-${pkgver}-aarch64.tar.gz"
@@ -36,6 +37,7 @@ sha256sums=(
   '1ece7d785fa766c830a99d6425add2709a88616d3043aa6db4705d76ce7dd08a'
   '24e36fc74f7aa27fe699e5eac923c14ae80c7bc85038cfab3d8cd93148d7cb3e'
   'eb8f8a4ca1dd8de8cea8a147dccdc8d5eb04480eabe0ebed52543f960cf1d05d'
+  'b363a1773b49d81b8d333eb842b11e34ed3478bf36157d0a84de161668a71a23'
 )
 sha256sums_aarch64=(
   '0915799cf8428db81fda5446af495f7051a7ea4a5727ce79eefebef311be4a3b'
@@ -100,6 +102,9 @@ package_linux-mnt-reform-bin() {
 
   install -Dm755 "$srcdir/mnt-reform-initramfs.sh" \
     "$pkgdir/usr/lib/linux-mnt-reform-bin/mnt-reform-initramfs.sh"
+
+  install -Dm644 "$srcdir/mnt-reform-display.conf" \
+    "$pkgdir/usr/lib/dracut/dracut.conf.d/40-mnt-display.conf"
 }
 
 package_linux-mnt-reform-bin-headers() {

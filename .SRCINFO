@@ -1,6 +1,6 @@
 pkgbase = linux-mnt-reform-bin
 	pkgver = 7.3.10.reform1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cetola/mnt-build
 	arch = aarch64
 	arch = x86_64
@@ -13,10 +13,12 @@ pkgbase = linux-mnt-reform-bin
 	source = linux-mnt-reform-bin.install
 	source = mnt-reform-initramfs.hook
 	source = mnt-reform-initramfs.sh
+	source = mnt-reform-display.conf
 	sha256sums = 19f4c4f1606daa548e5b8b9f007f76f11b57a205f6fb8217540858eafe132ee7
 	sha256sums = 1ece7d785fa766c830a99d6425add2709a88616d3043aa6db4705d76ce7dd08a
 	sha256sums = 24e36fc74f7aa27fe699e5eac923c14ae80c7bc85038cfab3d8cd93148d7cb3e
 	sha256sums = eb8f8a4ca1dd8de8cea8a147dccdc8d5eb04480eabe0ebed52543f960cf1d05d
+	sha256sums = b363a1773b49d81b8d333eb842b11e34ed3478bf36157d0a84de161668a71a23
 	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.10.reform1-aarch64/kernel-7.3.10.reform1-aarch64.tar.gz
 	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.10.reform1-aarch64/headers-7.3.10.reform1-aarch64.tar.gz
 	sha256sums_aarch64 = 0915799cf8428db81fda5446af495f7051a7ea4a5727ce79eefebef311be4a3b
@@ -44,6 +46,6 @@ pkgname = linux-mnt-reform-bin
 pkgname = linux-mnt-reform-bin-headers
 	pkgdesc = Header files and scripts for building modules for linux-mnt-reform-bin kernel
 	depends = perl
-	depends = linux-mnt-reform-bin=7.3.10.reform1-1
+	depends = linux-mnt-reform-bin=7.3.10.reform1-2
 	provides = linux-headers=7.3.10
 	conflicts = linux-mnt-reform-headers
