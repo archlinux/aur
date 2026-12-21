@@ -1,0 +1,25 @@
+pkgbase = omawarden-app-bin
+	pkgdesc = Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt binary)
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/omawarden/omawarden-app
+	install = omawarden-policy.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gtk4
+	depends = libsecret
+	depends = wl-clipboard
+	depends = omawarden-bin
+	optdepends = libfido2: WebAuthn / Passkey / FIDO2 security key support
+	optdepends = polkit: Quick Unlock with system authentication
+	provides = omawarden-app
+	conflicts = omawarden-app
+	conflicts = omawarden-app-git-bin
+	conflicts = omawarden-app-dev-bin
+	source_x86_64 = omawarden-app-0.7.0-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/v0.7.0/omawarden-app-0.7.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c3fd6f478e4ac49ff2d53c0a2fa839231b6ab2f7035fcac7826744a22a6cff76
+	source_aarch64 = omawarden-app-0.7.0-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/v0.7.0/omawarden-app-0.7.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 82e1652d054984f660f2c1e451719afdb54b8338d6ffd6f612c1737cb4db07de
+
+pkgname = omawarden-app-bin
