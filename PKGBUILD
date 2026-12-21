@@ -2,7 +2,7 @@
 
 pkgauthor=jonathanobino
 pkgname=prettygit
-pkgver=0.9.4
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Lightweight, read-only Git TUI with interactive commit history, status and syntax-highlighted diffs"
 
@@ -18,7 +18,7 @@ depends=('ncurses' 'git')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('fb81e74575024872acfe3402d225c600d3577deaf48a2a73e5c71b0cd69b9423')
+sha256sums=('110abdb7d9c896bdca015ca9569c0f307bccbfb4a64d685f0bdb7175e951134e')
 
 
 build() {
