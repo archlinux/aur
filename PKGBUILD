@@ -1,5 +1,5 @@
 pkgname=airctl-bin
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="WiFi network manager GUI (prebuilt binary)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   "airctl.png"
 )
 
-sha256sums=('a1ed210529af209fbc2b88b48d1efd45913b74751218847fefd8c56938ede985'
+sha256sums=('faece8f5859084aa723650e89eaa6599317142c6d261b590c362623b4c87d84b'
             '6793e486bfb640f93e7456364172355bdee80b759502d638ecf7cc3fdc078a5b'
             '52a7739d4c5df047278af3d363ce6b0c6463d2afa151eeb0efda392b683dcb29')
 
