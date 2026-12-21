@@ -1,7 +1,7 @@
 # Maintainer: Shashoto Nur <shashoto.nur@proton.me>
 
 pkgname=kreuzer
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Full-screen terminal tracker for income, expenses and budgets'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('bash>=4.4' 'gawk' 'coreutils' 'util-linux' 'findutils' 'grep' 'tar')
 checkdepends=('bats')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Placeholder: replaced by `updpkgsums` once the v$pkgver tag is pushed.
-sha256sums=('fde1c726e34932d03d0f3fe04d572bbada889b8d12da7d0f20817585c072e890')
+sha256sums=('5744960579afe81e690b176a4be34eff65e5c894c66056d734b1c5e16027277f')
 
 check() {
   cd "$pkgname-$pkgver"

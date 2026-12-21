@@ -1,6 +1,6 @@
 pkgbase = kreuzer
 	pkgdesc = Full-screen terminal tracker for income, expenses and budgets
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/shashotoNur/kreuzer
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = kreuzer
 	depends = findutils
 	depends = grep
 	depends = tar
-	source = kreuzer-0.1.1.tar.gz::https://github.com/shashotoNur/kreuzer/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = fde1c726e34932d03d0f3fe04d572bbada889b8d12da7d0f20817585c072e890
+	source = kreuzer-0.2.0.tar.gz::https://github.com/shashotoNur/kreuzer/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 5744960579afe81e690b176a4be34eff65e5c894c66056d734b1c5e16027277f
 
 pkgname = kreuzer
