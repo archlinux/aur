@@ -1,7 +1,7 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryfile-git
 _pkgname=ryfile
-pkgver=0.8.26.r0.gfad23cb
+pkgver=0.8.27.r0.g9caf9f2
 pkgrel=1
 pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (development version)'
 arch=(x86_64 aarch64)
@@ -18,6 +18,7 @@ optdepends=(
   'udisks2: mount and eject drives from the sidebar'
   'libheif: HEIC/HEIF photos'
   'ffmpegthumbnailer: video thumbnails'
+  'mpv: play video and audio in the quick look'
   'poppler: PDF pages in the quick look and their thumbnails'
   'ffmpeg: codecs and bitrate in the info panel'
   'unrar: extract RAR archives'
