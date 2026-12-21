@@ -1,0 +1,25 @@
+pkgbase = zaly-bin
+	pkgdesc = Terminal coding agent with instant resume and TypeScript plugins
+	pkgver = 0.15.0
+	pkgrel = 1
+	url = https://github.com/folke/zaly
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = npm
+	depends = nodejs>=22.18.0
+	depends = bash
+	depends = bubblewrap
+	depends = socat
+	depends = ripgrep
+	depends = glibc
+	depends = gcc-libs
+	optdepends = git: repository integration
+	optdepends = java-runtime: running Java programs with sandbox proxy support
+	noextract = zaly-bin-0.15.0.tgz
+	options = !strip
+	options = !debug
+	source = zaly-bin-0.15.0.tgz::https://registry.npmjs.org/@zaly/cli/-/cli-0.15.0.tgz
+	sha256sums = f4f7708787f81365d72a3ccf21bf6c156d6a5382d541a0c8787515fd00de8f4f
+
+pkgname = zaly-bin
