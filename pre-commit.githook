@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! makepkg --help &> /dev/null; then
+  cat << EOF >&2
+Warning: makepkg is not installed or on \$PATH.
+         Not validating whether .SRCINFO is out of sync.
+EOF
+  exit 0
+fi
+
+DIFFFILE="$(mktemp)"
+makepkg --printsrcinfo > "${DIFFFILE}"
+
+if ! cmp -s "${DIFFFILE}" ".SRCINFO"; then
+  cat << EOF >&2
+Error: The .SRCINFO file is out of sync.
+       Please update the .SRCINFO file using the following commands:
+       
+       makepkg --printsrcinfo > .SRCINFO
+       git add .SRCINFO
+EOF
+  exit 1
+fi
+
+exit 0
