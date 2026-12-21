@@ -1,10 +1,12 @@
 # LibreWolf
 
-## PGO profiling conflicting with Firefox
+## Splitted PGO profile
 
-The PGO profiling of our `librewolf` and `firefox` packages conflicts with each other. As such, both packages cannot be built at the same time on the same machine (e.g. the build server), otherwise one of the build with failed with an "address already in use" error.
+As an attempt to make the `firefox` package reproducible, the PGO profile used by the build has been splitted into a separate [`firefox-pgo-data` package](https://archlinux.org/packages/extra/x86_64/firefox-pgo-data/). The `librewolf` package relies on the same PGO profile, and therefore also uses the `firefox-pgo-data` package as a make dependency (*hopefully* also enjoying the related benefits in terms of reproducibility).
 
-As such, make sure that a `firefox` build is not currently running on the build server before building `librewolf` (note that ongoing package builds running on the build server can be listed with `check-builds` command provided by the `archlinux-contrib` package).
+As an additional benefit, this also avoids the `firefox` and `librewolf` packages to conflict each other if they are both built at the same time (a shared address used during PGO profiling, likely due to `xvfb-run`, would prevent both to be built at the same time otherwise).
+
+That means however that the `firefox-pgo-data` package should be bumped and built before bumping and building the `librewolf` and `firefox` packages.
 
 ## Custom `pkgver` setup
 

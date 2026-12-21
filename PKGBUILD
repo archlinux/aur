@@ -6,7 +6,7 @@ conflicts=(librewolf)
 # The pkgver should always ends with a trailing ".0" for "round" release, so "155.0_1" should instead be "155.0.0_1" for instance
 # Otherwise, we will face version comparison issues: "warning: librewolf: local (154.0_2-1) is newer than extra-testing (154.0.1_2-1)"
 # We therefore "re-compute" the pkgver to match the actual upstream version scheme in the custom _pkgver variable, see README.md for more details
-pkgver=162.0.0_1
+pkgver=162.0.1_1
 # Extract the first part of the pkgver, this represents the Firefox release this LibreWolf release is based on
 _firefoxver="${pkgver%_*}"
 # Remove any trailing ".0" to match the real Firefox version, as "round" Firefox releases actually doesn't contain it,
@@ -17,7 +17,7 @@ _realfirefoxver="${_firefoxver%.0}"
 _librewolfver="${pkgver#*_}"
 # Combine the "re-computed" pkgver (which actually matches the upstream version scheme) into a custom _pkgver variable
 _pkgver="${_realfirefoxver}-${_librewolfver}"
-pkgrel=1
+pkgrel=3
 pkgdesc="Community-maintained fork of Firefox, focused on privacy, security and freedom"
 url="https://librewolf.net/"
 arch=(x86_64 aarch64)
@@ -60,6 +60,7 @@ makedepends=(
   cbindgen
   clang
   diffutils
+  firefox-pgo-data
   git
   imake
   jack
@@ -77,7 +78,6 @@ makedepends=(
   wasi-libc
   wasi-libc++
   wasi-libc++abi
-  xorg-server-xvfb
   yasm
   zip
   dane-without-root
@@ -103,7 +103,7 @@ source=(
   z_librewolf_ui_patch.patch
 )
 
-sha256sums=('a19a267b051e6f249454f95ef4d674e2a37d63656fe31a34f1cad66de8aa9834'             'SKIP'             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'             '212a5e453afb4274235e7a4aea333c3893928de6f1af5db9d160e2312fe49279'             'd3d43b2fc1e71be1fced6788c050e83289bdadfec00e4e54bc4e005445661f0d') 
+sha256sums=('bd73aa4af5a317a8a138e7a7ae0930f410aabf562993be4729a4ad62ecef13a3'             'SKIP'             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'             '212a5e453afb4274235e7a4aea333c3893928de6f1af5db9d160e2312fe49279'             'd3d43b2fc1e71be1fced6788c050e83289bdadfec00e4e54bc4e005445661f0d') 
 
 validpgpkeys=('662E3CDD6FE329002D0CA5BB40339DD82B12EF16') # https://rpm.librewolf.net/pubkey.gpg
 
@@ -132,9 +132,12 @@ prepare() {
   sed 's/^\([a-zA-Z].*(.*$\)/__attribute__((visibility("default")))\n\1/g' /usr/include/dane_without_root.h | tee security/certverifier/dane_without_root.h
   copy_dane_lib
 
-  mv mozconfig ../mozconfig
+  # Fix up PGO profile paths
+  llvm-profdata merge --text -o merged.proftext /usr/lib/pgo-data/firefox/merged.profdata
+  sed -i "s|^/build/firefox/src/firefox/|/build/librewolf/src/librewolf-$_pkgver/|" merged.proftext
+  llvm-profdata merge -o merged.profdata merged.proftext
 
-  cat >>../mozconfig <<END
+  cat >>./mozconfig <<END
 mk_add_options MOZ_OBJDIR=${PWD@Q}/obj
 
 ac_add_options --prefix=/usr
@@ -152,7 +155,7 @@ ac_add_options --with-app-name=${_original_name}
 export MOZ_APP_REMOTINGNAME=${_original_name}
 
 # Language packs
-ac_add_options --with-l10n-base=$PWD/lw/l10n
+ac_add_options --with-l10n-base=${PWD@Q}/lw/l10n
 
 # System libraries
 ac_add_options --with-system-nspr
@@ -164,6 +167,12 @@ ac_add_options --enable-alsa
 ac_add_options --enable-jack
 ac_add_options --enable-pulseaudio
 ac_add_options --disable-updater
+
+# PGO
+ac_add_options --enable-lto=cross
+ac_add_options --enable-profile-use=cross
+ac_add_options --with-pgo-profile-path=${PWD@Q}/merged.profdata
+ac_add_options --with-pgo-jarlog=/usr/lib/pgo-data/firefox/jarlog
 END
 
   # reduce chance of builds failung during linking due to running out of memory
@@ -198,47 +207,6 @@ build() {
   # LTO needs more open files
   ulimit -n 4096
 
-  # temporarily disable ublock-origin, interferes with profiling
-  cp "lw/policies.json" "$srcdir/policies.json"
-  jq 'del(.policies.Extensions.Install)' "$srcdir/policies.json" > "lw/policies.json"
-
-  # Do 3-tier PGO
-  echo "Building instrumented browser..."
-  cat >.mozconfig ../mozconfig - <<END
-ac_add_options --enable-profile-generate=cross
-END
-  #copy_dane_lib
-  ./mach build --priority normal
-
-  echo "Profiling instrumented browser..."
-  copy_dane_lib
-  ./mach package
-  copy_dane_lib
-  LLVM_PROFDATA=llvm-profdata JARLOG_FILE="$PWD/jarlog" \
-    dbus-run-session \
-    xvfb-run -s "-screen 0 1920x1080x24 -nolisten local" \
-    ./mach python build/pgo/profileserver.py
-
-  stat -c "Profile data found (%s bytes)" merged.profdata
-  test -s merged.profdata
-
-  stat -c "Jar log found (%s bytes)" jarlog
-  test -s jarlog
-
-  echo "Removing instrumented browser..."
-  ./mach clobber objdir
-  copy_dane_lib
-
-  # reenable ublock-origin
-  cp "$srcdir/policies.json" "lw/policies.json"
-
-  echo "Building optimized browser..."
-  cat >.mozconfig ../mozconfig - <<END
-ac_add_options --enable-lto=cross
-ac_add_options --enable-profile-use=cross
-ac_add_options --with-pgo-profile-path=${PWD@Q}/merged.profdata
-ac_add_options --with-pgo-jarlog=${PWD@Q}/jarlog
-END
   ./mach build --priority normal
   copy_dane_lib
 
