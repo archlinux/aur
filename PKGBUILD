@@ -15,7 +15,7 @@
 
 pkgname=tokedex-bin
 _pkgname=tokedex
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='Self-hosted gateway for language model APIs: routing, token management and a dashboard (official prebuilt build)'
 arch=('x86_64' 'aarch64')
@@ -38,11 +38,11 @@ _accept='Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker
 
 # 下面五个值由 update.sh 从 Docker Hub 取回后改写，都是 64 位十六进制：
 # tag ${pkgver} 指向的多平台清单，以及每个架构各自的镜像清单和 /app 所在的层
-_index_sha256='d7b7876a79cf0a58fadc9b4a9b8d8e7b734961ab45d3a675c735b94f7afbf22e'
-_manifest_sha256_x86_64='a7961607e8bad20aaa4d0f44fab6006ab5d2029fa349f0f8f97d4e274ed38546'
-_manifest_sha256_aarch64='290461c0b65bfbf4b9140d1272a38d9d6cee8c1d8b481457aee3a689fc17dd6e'
-_app_layer_sha256_x86_64='9a73088e4d59fa90942beeeacfa98f2bf7a11718dd1a07a193c3c5125cfdbfd3'
-_app_layer_sha256_aarch64='d28c84a94fa9025d1445f1f792e6eb6c58f65f8b416bd1827f1644a67529468c'
+_index_sha256='7a9d205bac27d1cbcb28c36f65e13732a2558bcc12269d160183476debfd1040'
+_manifest_sha256_x86_64='a8667fc896e2bcba40f6dc96c7d5a3a7bd88f65e605253c9f32e2a6b692530ec'
+_manifest_sha256_aarch64='9ba004e1bc959135d365c34494aac72676375037b23e1e5bbd9e01a15291a1e8'
+_app_layer_sha256_x86_64='0ca97bddb8813793cd2fd1281df187920bf15ece17a25f4fe7e5ab8b8f350d0b'
+_app_layer_sha256_aarch64='d9ab93a00771e40b0d1740fba0ccb2dc23525bcabc3f5cfe28282756f84495a8'
 
 # 从 Docker Hub 取一个文件并核对 sha256。镜像层会被重定向到 CDN，curl 跟随重定向时
 # 不会把 Authorization 头带到别的主机
