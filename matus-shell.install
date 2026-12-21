@@ -8,6 +8,8 @@ post_install() {
   • Input group:       if key/input features require it, run:
                          sudo usermod -aG input "$USER"
                        and log out/in.
+  • Discord (help):    highly recommended to join if you need help:
+                         https://discord.gg/cqfYA2FuGh
 
 EOF
 }
