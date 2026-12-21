@@ -5,7 +5,7 @@
 # Built from source instead: theia-de-git. Compositor only: theia-de-bare-bin.
 # Installs side by side with theia-de-bare-bin; conflicts with theia-de-git.
 pkgname=theia-de-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Theia Wayland compositor and desktop shell (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -42,10 +42,10 @@ sha256sums=('c3878841130d1c3a7d6b5223f2964de7f6fd4d9351dbeadf4ea8eb8ec418af3f'
             '1586ad6824f2d512a07c21f73c20378f775d7bc8ac4c8715e006320fb3867f0c'
             '464afb8f435f0310a66691d7f850f7b01655f9c0a162c456f0a1584842fd0beb'
             'a151ba7aebf73e8ce7ea1fb1d7df821e038c1a4ea32ad97061e118c6cdaca45b'
-            'e854961162f1c1ab7657136a6ecaba007f3e2c3a45864e24902d0b51e0bc4c54'
+            '9facdc3576eb17b711f969cee67731f1cfb2e931042da2cfd5fb855d65291ba8'
             'e547920853d2e190e2627e9d622ce5ad8bda50524fecfc670a167b8cf936c5cb')
-sha256sums_x86_64=('c9c61a1b1430c0063b88bc42f67440e2f783bfff37d36de9dcd69a24a2bdc9ab')
-sha256sums_aarch64=('38e9f44bc7407d76f7507f40321b56952727b892aa72e7abf7dfffde5c1d3acb')
+sha256sums_x86_64=('e82e327414845910864cb6479796023e49a8e48cf657410d6d31f17cf9686fd8')
+sha256sums_aarch64=('452d80b6869fa97325adb1709351ff032d4c445e5f04bfe9a8acdda754265ba6')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/theia-host"
