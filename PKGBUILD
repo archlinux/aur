@@ -2,7 +2,7 @@
 
 _pkgname=gomuks-web
 pkgname=${_pkgname}-bin
-pkgver=0.2610.0
+pkgver=0.2612.0
 pkgrel=1
 pkgdesc="A Matrix client written in Go using mautrix-go. Web Frontend."
 arch=(x86_64 aarch64 armv7h)
@@ -23,10 +23,10 @@ source_x86_64=("gomuks-${pkgver}.bin-x86_64::$_bin_base_source-amd64")
 source_aarch64=("gomuks-${pkgver}.bin-aarch64::$_bin_base_source-arm64")
 source_armv7h=("gomuks-${pkgver}.bin-armv7h::$_bin_base_source-arm")
 
-sha256sums=('246906bcdea41417e2c1ae42667f1bc8278623682b652512de59efd3773dfadf')
-sha256sums_x86_64=('c07241cdf824eacf0ce6ac8a471795469bdf663e91a36145386908b64f90eb43')
-sha256sums_aarch64=('6786b5d66fb537c1aa5b3c65327535607ff7f752843fccd026c695345428f66c')
-sha256sums_armv7h=('e488b1b722a27c19d1c1be10bafd5b46511be5909cf3b38e8646c6340d45a343')
+sha256sums=('f2c9f8eea68e7a0024f82a816ee21c482c6192372e0981eac7578f79d49b4988')
+sha256sums_x86_64=('7a34814a0a1a9f10948e7ba060540874b0c004fd3af10a4cdfb641ae4bc603a8')
+sha256sums_aarch64=('06147610220f87d778b4ed856741fa5cadaba16becda0ac6bcc5f7fb71e7b5c9')
+sha256sums_armv7h=('76f8763d81a24677a512c3b868702a2dddbd7e568591294b346a860c2fd3a14c')
 
 
 package() {
