@@ -8,7 +8,7 @@
 
 _pkgname=neovim
 pkgname="$_pkgname-git"
-pkgver=0.13.0.r202.gc3c06723f0
+pkgver=0.14.0.r91.g94322c6b2f
 pkgrel=1
 pkgdesc='Fork of Vim aiming to improve user experience, plugins, and GUIs'
 arch=(i686 x86_64 armv7h armv6h aarch64)
@@ -17,6 +17,7 @@ backup=('etc/xdg/nvim/sysinit.vim')
 license=('custom:neovim')
 depends=(
   'libluv'
+  'libghostty-vt'
   'libutf8proc'
   'libuv'
   'lua51-lpeg'
