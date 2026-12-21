@@ -1,6 +1,6 @@
 pkgbase = mine-core-bin
 	pkgdesc = A full-featured, TUI-based IDE for Coalton and Common Lisp
-	pkgver = 0.1.6
+	pkgver = 0.3.0
 	pkgrel = 1
 	epoch = 0
 	url = https://coalton-lang.github.io/mine
@@ -9,9 +9,9 @@ pkgbase = mine-core-bin
 	depends = glibc
 	provides = mine
 	options = !strip
-	source = https://github.com/coalton-lang/coalton/releases/download/mine-v0.1.6/mine-core-linux-x86_64-v0.1.6.zip
+	source = https://github.com/coalton-lang/coalton/releases/download/mine-v0.3.0/mine-core-linux-x86_64-v0.3.0.zip
 	source = https://raw.githubusercontent.com/coalton-lang/coalton/refs/heads/main/LICENSE.txt
-	sha256sums = bd34d4be280c891df36927a8b08764aa2fad484709a10a7b11783e6f6dd87567
+	sha256sums = e7f7a29f3bdd30ebf8c354a1782a1442a6d5c8d79125b40dee2a714f19f38e9c
 	sha256sums = cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d
 
 pkgname = mine-core-bin
