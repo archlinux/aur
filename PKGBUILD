@@ -1,7 +1,7 @@
 # Maintainer: Adler Dias <adlersd@gmail.com>
 pkgname=rustman-bin
-pkgver=0.4.1dev53
-_tag="v0.4.1-dev.53"
+pkgver=0.4.1dev54
+_tag="v0.4.1-dev.54"
 pkgrel=1
 pkgdesc="Native, lightweight, open-source API testing desktop client built in Rust"
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_aarch64=(
 )
 
 sha256sums=('db76917f96986f1af108c96de2a8512c569ced7c743551d5abf8748890a3d593')
-sha256sums_x86_64=('b72e19dfe3c41699de5f51759977e8030c58f5f5ea35cb2210d398cc975bcf74')
-sha256sums_aarch64=('8c0456b93d46312efb45b57f67345180569e65860e74d39e370bb3a911525995')
+sha256sums_x86_64=('84b7a13dd05cdd5a6307d3c8dd3034ceb4dcceb858569db59ef50398e91b8818')
+sha256sums_aarch64=('5b3bc2b676e35191f17cb25115c703eeb9269af9c6f66eac790d34247b0f93b6')
 
 package() {
   install -Dm755 "${srcdir}/rustman/rustman" \
