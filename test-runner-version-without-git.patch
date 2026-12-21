@@ -1,0 +1,55 @@
+From 3d543f824ac725dbc5ebbe101a601f34a9fec097 Mon Sep 17 00:00:00 2001
+From: Ben Copeland <ben.copeland@linaro.org>
+Date: Mon, 21 Dec 2026 15:05:39 +0000
+Subject: [PATCH] automated: utils: test-runner: record a version outside a git
+ checkout
+
+test-runner records the test version by running `git rev-parse HEAD` in
+the copied test directory, and the run dies if git is missing or the
+tree is not a git checkout, for example a release tarball or a
+distribution package.
+
+Fall back to TEST_DEFINITIONS_VERSION when it is set, otherwise
+"unknown", and log a warning. A git checkout still records the commit.
+Drop the Python 2 branch while here.
+
+Signed-off-by: Ben Copeland <ben.copeland@linaro.org>
+---
+ automated/utils/test-runner.py | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/automated/utils/test-runner.py b/automated/utils/test-runner.py
+index 2720b80a..4ad69d4e 100755
+--- a/automated/utils/test-runner.py
++++ b/automated/utils/test-runner.py
+@@ -833,13 +833,20 @@ class ResultParser(object):
+         else:
+             path = os.getcwd()
+             os.chdir(self.test["test_path"])
+-            if sys.version_info[0] < 3:
+-                test_version = subprocess.check_output("git rev-parse HEAD", shell=True)
+-            else:
+-                test_version = subprocess.check_output(
+-                    "git rev-parse HEAD", shell=True
+-                ).decode("utf-8")
+-            self.results["version"] = test_version.rstrip()
++            try:
++                test_version = (
++                    subprocess.check_output(
++                        ["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL
++                    )
++                    .decode("utf-8")
++                    .rstrip()
++                )
++            except (OSError, subprocess.CalledProcessError):
++                test_version = os.environ.get("TEST_DEFINITIONS_VERSION", "unknown")
++                self.logger.warning(
++                    "Not a git checkout, recording the test version as %s", test_version
++                )
++            self.results["version"] = test_version
+             os.chdir(path)
+         self.lava_run = args.lava_run
+         if self.lava_run and not shutil.which("lava-test-case"):
+-- 
+2.56.1
+

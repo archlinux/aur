@@ -1,0 +1,22 @@
+pkgbase = test-definitions
+	pkgdesc = Linaro test definitions for LAVA, with test-runner to run them without LAVA
+	pkgver = 2026.09.02
+	pkgrel = 1
+	url = https://github.com/Linaro/test-definitions
+	arch = any
+	license = GPL-2.0-only
+	license = GPL-3.0-only
+	license = ISC
+	license = MIT
+	license = LicenseRef-stream
+	depends = bash
+	depends = python
+	depends = python-pexpect
+	depends = python-requests
+	depends = python-yaml
+	source = test-definitions-2026.09.02.tar.gz::https://github.com/Linaro/test-definitions/archive/refs/tags/2026.09.02.tar.gz
+	source = test-runner-version-without-git.patch
+	sha256sums = 92276e23a230c6e85ef9909d96459d83f50c9f808d7ef0bc09b336e6bc2857a7
+	sha256sums = 8348d9481bcb495771392e8571d1ef0e702968ffae11c34d1524fada20133dc9
+
+pkgname = test-definitions
