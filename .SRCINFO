@@ -1,16 +1,16 @@
 pkgbase = mattermost-plugin-gitlab
 	pkgdesc = a GitLab plugin for Mattermost
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/mattermost/mattermost-plugin-gitlab
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = jq
 	options = !strip
-	source = https://github.com/mattermost/mattermost-plugin-gitlab/releases/download/v2.0.0/mattermost-plugin-gitlab-v2.0.0.tar.gz
-	source = https://github.com/mattermost/mattermost-plugin-gitlab/releases/download/v2.0.0/mattermost-plugin-gitlab-v2.0.0.tar.gz.asc
+	source = https://github.com/mattermost/mattermost-plugin-gitlab/releases/download/v2.1.0/mattermost-plugin-gitlab-v2.1.0.tar.gz
+	source = https://github.com/mattermost/mattermost-plugin-gitlab/releases/download/v2.1.0/mattermost-plugin-gitlab-v2.1.0.tar.gz.asc
 	validpgpkeys = C55881B80F69E863B85AD5D1D1B54B47A5CEFEC4
-	sha256sums = eab6fe97c76d29c0687e4f4b498cba48ab7bfca3b0b19a61632e4ef79802de2f
+	sha256sums = 8d59c81f7425f6111ddef28806b535342d3d1cb231c5d7d64fe1a2951d40cfd1
 	sha256sums = SKIP
 
 pkgname = mattermost-plugin-gitlab
