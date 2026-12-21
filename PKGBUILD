@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Gives every project the same short terminal commands (dev, build, test, etc.) regardless of the tooling underneath"
 
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,10 +27,10 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md" "LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('e6e6e18421d2ab469ace5b6c1d301d26dd710e4dfcd004563b0e89a849444e50'
+sha256sums=('79c1e66967c33cce98b4a5c04991e64685ee83fb35bef2e4313390c9cc2cb425'
             '276bb3fb5df710c40c2eb702b305f900df51fb16e9b8ca668a4c78b7e4ba696b')
-sha256sums_x86_64=('11f7788b49b71ac1aff630ef39f60cea1448e549855f3565218892052cc31118')
-sha256sums_aarch64=('4937d974a6b7f76c3c38e27fb9a2be890efb9895db5baa5342ec36875a5fbf9e')
+sha256sums_x86_64=('206953a0efc21fa77ed53b2ffde0da5bd15b3a5a3eb9c3f59433e95494b0374b')
+sha256sums_aarch64=('2c9828fd57cd7912c08281285399e518a60f51be71fbcd01613c920b457006b3')
 
 
 package() {
