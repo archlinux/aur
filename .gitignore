@@ -3,6 +3,5 @@
 !.SRCINFO
 !BUILDING
 !PKGBUILD
+!codium.desktop
 !vscodium-uri-handler.desktop
-!vscodium-wayland.desktop
-!vscodium.desktop
