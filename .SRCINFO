@@ -1,19 +1,21 @@
 pkgbase = handbook-bin
 	pkgdesc = Create small, movable, and easily concealable windows for quick use.
-	pkgver = 1.6.3
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/ECRomaneli/Handbook
 	arch = x86_64
 	license = MIT
-	depends = electron44
-	provides = handbook=1.6.3
+	depends = electron45
+	provides = handbook=1.7.0
 	conflicts = handbook
 	options = !emptydirs
-	source = handbook-1.6.3.rpm::https://github.com/ECRomaneli/Handbook/releases/download/1.6.3/handbook-1.6.3.x86_64.rpm
-	source = LICENSE-1.6.3::https://raw.githubusercontent.com/ECRomaneli/Handbook/1.6.3/LICENSE
+	source = handbook-1.7.0.deb::https://github.com/ECRomaneli/Handbook/releases/download/1.7.0/handbook_1.7.0_amd64.deb
+	source = LICENSE-1.7.0::https://raw.githubusercontent.com/ECRomaneli/Handbook/1.7.0/LICENSE
+	source = handbook.js
 	source = handbook.sh
-	sha256sums = 760cb44a5287f6951db4eeaf1a91902138f498857b39546191772cf13fa4e141
+	sha256sums = 0813f495bdadc5e594c84254d1105c2ffbceb307f766dbd5ffc9af665d365bef
 	sha256sums = f0cf8bd391f773dca303159de1b19dbb8626d86f4aae45a548320031f113283b
-	sha256sums = cebedc3391cbab6d43f37fbf3a87ddaad16597cb5ea487a4d55b1f478d810082
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = handbook-bin
