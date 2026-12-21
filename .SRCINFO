@@ -1,0 +1,19 @@
+pkgbase = flipperui-bin
+	pkgdesc = Desktop manager for Flipper Zero: file browser, signal library, app manager, screen mirroring, and DuckyScript editor (binary release)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/fuckmaz/FlipperUI
+	arch = x86_64
+	license = PolyForm-Noncommercial-1.0.0
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	provides = flipperui
+	conflicts = flipperui
+	options = !strip
+	source = https://github.com/fuckmaz/FlipperUI/releases/download/v0.5.0/FlipperUI_0.5.0_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/fuckmaz/FlipperUI/v0.5.0/LICENSE
+	sha256sums = a71f47bf033bc3347a2685c52e545382d86015ff4501c6fc947ef741203547b9
+	sha256sums = 709feaf336782879e0931f0180957ab8d3a7bf66f45db309b3456a310223fcc2
+
+pkgname = flipperui-bin
