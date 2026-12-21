@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=kettu-bin
 _pkgname=Kettu
-pkgver=0.1.83
+pkgver=0.1.88
 _electronversion=44
 pkgrel=1
 pkgdesc="All your coding agents, side by side in one window that looks good and feels right."
@@ -30,8 +30,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-x86_64.AppImage")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('5d49797780a4c546b467d0e0755d71d80ee83494856060aeba329a5518854ca1')
-sha256sums_x86_64=('80563469be497f8d4261950091888556be3a5f7eee0e54b9ef43f82cea4ccde0')
+sha256sums_aarch64=('62cefb3ac4a4f05f93266378e8101ab7a2d7ec8e3283c5cf350086f5c7ac1bfd')
+sha256sums_x86_64=('74cd2a97fb98a7ed00a5d5bee46f1813f5f215c2a1f697a9bc41fd4c25c32e18')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
