@@ -1,6 +1,6 @@
 pkgbase = agentdock-bin
 	pkgdesc = Secure MCP runtime for AI agents to operate local machines, servers and containers
-	pkgver = 1.2.0
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/uvwt/agentdock
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = agentdock-bin
 	provides = agentdock
 	conflicts = agentdock
 	options = !debug
-	source = agentdock-bin-1.2.0-LICENSE::https://raw.githubusercontent.com/uvwt/agentdock/v1.2.0/LICENSE
+	source = agentdock-bin-1.3.0-LICENSE::https://raw.githubusercontent.com/uvwt/agentdock/v1.3.0/LICENSE
 	sha256sums = 52329d75f907341ab1b9ef45c762b3b113cf2cf54182aad3abb052816fe16ef1
-	source_x86_64 = agentdock-bin-1.2.0-x86_64.tar.gz::https://github.com/uvwt/agentdock/releases/download/v1.2.0/agentdock_linux_amd64.tar.gz
-	sha256sums_x86_64 = fe48ff62941f9772eb753b84bcb0164c9250edf4c8c9993cd827eaaada5b7355
-	source_aarch64 = agentdock-bin-1.2.0-aarch64.tar.gz::https://github.com/uvwt/agentdock/releases/download/v1.2.0/agentdock_linux_arm64.tar.gz
-	sha256sums_aarch64 = 842ab832930110b324d315c47628336b430b83d798abbb8699a89ce47e8992be
+	source_x86_64 = agentdock-bin-1.3.0-x86_64.tar.gz::https://github.com/uvwt/agentdock/releases/download/v1.3.0/agentdock_linux_amd64.tar.gz
+	sha256sums_x86_64 = e4bdfb5d068a806deb75c3478e26f28a5f77b294f77441842a89a0ec50eb7279
+	source_aarch64 = agentdock-bin-1.3.0-aarch64.tar.gz::https://github.com/uvwt/agentdock/releases/download/v1.3.0/agentdock_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5c6ee73c4744438a30b249de7b38839a455faee788069f963cf5a0acde8f89e9
 
 pkgname = agentdock-bin
