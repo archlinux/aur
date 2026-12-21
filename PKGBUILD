@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=allinssl-bin
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc="AllinSSL SSLAllinSSL is an all-in-one SSL certificate lifecycle management tool that integrates certificate application, management, deployment, and monitoring"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/allinssl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/allinssl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e5cf94d3f615cc1c0adecfcad99339fb2ca6908e7a06cfb04945274e9b9f404e')
-sha256sums_aarch64=('1aa5b8f582838459deb835d143f1d53713721890f33202a09c99a5b296977e11')
+sha256sums_x86_64=('4ff55677ed0b356d19f601ea90a9b345f38006db511fbbbdbb3d3120a0275811')
+sha256sums_aarch64=('8391adcfcec01f03911b4f874e0a7fe80dcae7eb696c720ee55e80c1646d72a3')
 
 package() {
   install -Dm755 "allinssl" "${pkgdir}/usr/bin/allinssl"
