@@ -1,6 +1,6 @@
 pkgbase = threema-desktop-beta
 	pkgdesc = Threema Desktop 2.0 Beta.
-	pkgver = 2.0_beta68
+	pkgver = 2.0_beta69
 	pkgrel = 1
 	url = https://github.com/threema-ch/threema-desktop
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = threema-desktop-beta
 	depends = nss
 	depends = pango
 	depends = systemd-libs
-	source = threema-desktop-v2.0-beta68.tar.gz::https://github.com/threema-ch/threema-desktop/archive/refs/tags/v2.0-beta68.tar.gz
-	b2sums = 561f89a8c061f0e4f5d9f8bfebd7ed946e91ec802480d03a3e810b1e608d4514bf6ea30561f94c5a7de7ae6808b5e56b3350ab0f74090ff34f2fb05939d16128
+	source = threema-desktop-v2.0-beta69.tar.gz::https://github.com/threema-ch/threema-desktop/archive/refs/tags/v2.0-beta69.tar.gz
+	b2sums = bf88902d71d97ba58ca2d275015112503c73ada0eab248c73ba20411accfe9e2ec44955473d3f56a61bb714b3cb6e75ba3eb58d71465786d9597837243f4c2a0
 
 pkgname = threema-desktop-beta
