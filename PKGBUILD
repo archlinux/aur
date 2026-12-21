@@ -1,7 +1,7 @@
 # Maintainer: Fluree <development@flur.ee>
 
 pkgname=fluree-bin
-pkgver=5.0.2
+pkgver=5.0.3
 pkgrel=1
 pkgdesc='Fluree — semantic graph database (CLI and embedded server)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ _release_url="https://github.com/fluree/db/releases/download/v${pkgver}"
 source_x86_64=("${_archive_x86_64}-${pkgver}.tar.xz::${_release_url}/${_archive_x86_64}.tar.xz")
 source_aarch64=("${_archive_aarch64}-${pkgver}.tar.xz::${_release_url}/${_archive_aarch64}.tar.xz")
 
-sha256sums_x86_64=('7f58f4fc9d91eb7b5eafd4f8488c0c7c2605eac608b2707e77018dd166b50051')
-sha256sums_aarch64=('b55fda60b3bc713be3f28b6ac56f1a93c9ba34e7957d5c1ba86f9693245d5d89')
+sha256sums_x86_64=('161d29e180499c6abe2582faa8fe7f89b9d29edf1ddbb7582291a8e3cb9ee4f1')
+sha256sums_aarch64=('1c68ca2d59bb28bce02152a05eef0516fbf9670b2d2f1f68579fded721092ed8')
 
 package() {
   local _archive_var="_archive_${CARCH}"

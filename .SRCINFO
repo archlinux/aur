@@ -1,6 +1,6 @@
 pkgbase = fluree-bin
 	pkgdesc = Fluree — semantic graph database (CLI and embedded server)
-	pkgver = 5.0.2
+	pkgver = 5.0.3
 	pkgrel = 1
 	url = https://flur.ee
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = fluree-bin
 	conflicts = fluree
 	options = !strip
 	options = !debug
-	source_x86_64 = fluree-db-cli-x86_64-unknown-linux-gnu-5.0.2.tar.xz::https://github.com/fluree/db/releases/download/v5.0.2/fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 7f58f4fc9d91eb7b5eafd4f8488c0c7c2605eac608b2707e77018dd166b50051
-	source_aarch64 = fluree-db-cli-aarch64-unknown-linux-gnu-5.0.2.tar.xz::https://github.com/fluree/db/releases/download/v5.0.2/fluree-db-cli-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = b55fda60b3bc713be3f28b6ac56f1a93c9ba34e7957d5c1ba86f9693245d5d89
+	source_x86_64 = fluree-db-cli-x86_64-unknown-linux-gnu-5.0.3.tar.xz::https://github.com/fluree/db/releases/download/v5.0.3/fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 161d29e180499c6abe2582faa8fe7f89b9d29edf1ddbb7582291a8e3cb9ee4f1
+	source_aarch64 = fluree-db-cli-aarch64-unknown-linux-gnu-5.0.3.tar.xz::https://github.com/fluree/db/releases/download/v5.0.3/fluree-db-cli-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 1c68ca2d59bb28bce02152a05eef0516fbf9670b2d2f1f68579fded721092ed8
 
 pkgname = fluree-bin
