@@ -1,6 +1,6 @@
 # Maintainer: paranoica <mitjumper@gmail.com>
 pkgname=rayshot
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc="Fast screenshot and annotation tool for Linux (GNOME/Wayland)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'glib2')
 provides=('rayshot')
 conflicts=('rayshot-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c9830311471a2efe3f1a72c47dadf2447a94a0ca6ac9314b6d59f0bc6efb3cd4')
+sha256sums=('ded03ec05c55c9babd7089798e2ae3e7df4dd4343b77ca456da88a5d68d8b3ba')
 install=rayshot.install
 
 prepare() {
