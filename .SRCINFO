@@ -1,6 +1,6 @@
 pkgbase = rustzone-bin
 	pkgdesc = Native student client for DMU LearningZone (prebuilt binary)
-	pkgver = 0.9.2
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/qwlsp/rustzone
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = rustzone-bin
 	provides = rustzone
 	conflicts = rustzone
 	options = !strip
-	source = rustzone-0.9.2-x86_64.tar.gz::https://github.com/qwlsp/rustzone/releases/download/v0.9.2/rustzone-0.9.2-x86_64.tar.gz
-	sha256sums = fa6e1bf32c6535241b916d055b58f936da0e26ed09eeec0db19155fa4f6c0726
+	source = rustzone-0.9.4-x86_64.tar.gz::https://github.com/qwlsp/rustzone/releases/download/v0.9.4/rustzone-0.9.4-x86_64.tar.gz
+	sha256sums = 940ab9cba307e4e05ca033e859bda431a1c63984f008e0c73aac4b34ca622e13
 
 pkgname = rustzone-bin
