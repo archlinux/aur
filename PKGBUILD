@@ -13,7 +13,7 @@ makedepends=('cargo' 'git')
 provides=('tri7d')
 conflicts=('tri7d')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SamiAhmed7777/tri7/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('de8b8707842d296634070406b1dcba03f89606e4fc03658d3f21e8ece1e3d6de')
+sha256sums=('78185e2f0e443ad73a9be94c458bd02db8a6ba4ea1f1800481dbfd72296fe661')
 
 # NOTE: this PKGBUILD builds from the tagged source of the tri7 repo.
 # While the tri7 repo is PRIVATE the source URL 404s — flip the repo
