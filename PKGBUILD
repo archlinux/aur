@@ -3,7 +3,7 @@
 
 pkgname=azd-cli
 _pkgname=azure-dev
-pkgver=1.40.0
+pkgver=1.41.0
 pkgrel=1
 pkgdesc='A developer CLI for working with Azure resources to build and deploy AI applications'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("https://github.com/azure/${_pkgname}/releases/download/${_pkgnam
 source_aarch64=("https://github.com/azure/${_pkgname}/releases/download/${_pkgname}-cli_${pkgver}/azd-linux-arm64.tar.gz")
 
 sha256sums=('24341ac14899292f68659fbd52b6dd4453cd1b304f43ef9f9cc4e8aa77e81f51')
-sha256sums_x86_64=('bb0fc0ac252beb55f8d6f3a8a62e45ca0bab66f782c90c67311a3c5649694ef7')
-sha256sums_aarch64=('6382320215e439225e655d1276c34fef076c1796e44b5dbf8af00b10f62ca0c6')
+sha256sums_x86_64=('fe64f8862ddc63516ab4a85df13c9fcbead36bbf09acb239291915434a725d55')
+sha256sums_aarch64=('71c9c97de9f319a449509519c4d409303beb41142795bd1dcbf260fa474bd8db')
 
 package() {
     #install -Dm755 azd "$pkgdir/usr/bin/azd"
