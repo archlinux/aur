@@ -1,6 +1,6 @@
 pkgbase = pi-harness-bin
 	pkgdesc = Operational Superset Harness and Desktop Control Plane for Pi Coding Agent.
-	pkgver = 2.4.38
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/wangmiaozero/pi-harness
 	arch = x86_64
@@ -10,14 +10,17 @@ pkgbase = pi-harness-bin
 	depends = npm
 	depends = python
 	depends = python-packaging
-	provides = pi-harness=2.4.38
+	depends = gstreamer
+	depends = python-gobject
+	depends = gst-plugins-base-libs
+	provides = pi-harness=2.5.0
 	conflicts = pi-harness
 	options = !strip
 	options = !emptydirs
-	source = pi-harness-2.4.38-x86_64.AppImage::https://github.com/wangmiaozero/pi-harness/releases/download/v2.4.38/Pi-Harness-2.4.38.AppImage
+	source = pi-harness-2.5.0-x86_64.AppImage::https://github.com/wangmiaozero/pi-harness/releases/download/v2.5.0/Pi-Harness-2.5.0.AppImage
 	source = pi-harness.js
 	source = pi-harness.sh
-	sha256sums = 41fa2e04ac06c3ea5f463ceda2eaeb422648dcbed68d36dbad7648d77a1d95d0
+	sha256sums = 8debbbad4ec32ba53d2be176ef393a5ee081e83060cdda6ca9d17d1516e588da
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 

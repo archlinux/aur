@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=pi-harness-bin
 _pkgname=Pi-Harness
-pkgver=2.4.38
+pkgver=2.5.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Operational Superset Harness and Desktop Control Plane for Pi Coding Agent."
@@ -16,6 +16,9 @@ depends=(
 	'npm'
 	'python'
 	'python-packaging'
+	'gstreamer'
+	'python-gobject'
+	'gst-plugins-base-libs'
 )
 options=(
 	'!strip'
@@ -26,7 +29,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('41fa2e04ac06c3ea5f463ceda2eaeb422648dcbed68d36dbad7648d77a1d95d0'
+sha256sums=('8debbbad4ec32ba53d2be176ef393a5ee081e83060cdda6ca9d17d1516e588da'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
