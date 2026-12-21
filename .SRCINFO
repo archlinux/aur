@@ -1,0 +1,39 @@
+pkgbase = limen
+	pkgdesc = Boot entry and snapshot automation for the Limine bootloader
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://code.hosaka.cc/hosaka/limen
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = zig>=0.17.1
+	makedepends = zig<0.18
+	source = limen-0.6.0.tar.gz::https://code.hosaka.cc/hosaka/limen/archive/v0.6.0.tar.gz
+	source = limen-dracut.hook
+	sha256sums = 2f10cd9051350085a1b5610f8769ce8b629f22bad122c243c0e34c0c8b765933
+	sha256sums = 6eb7b45067a54c38028224e6f70dc3cd6581f848159ba154028e48687a83e2d9
+
+pkgname = limen
+	install = limen.install
+	depends = limine
+	optdepends = limen-mkinitcpio: snapshot entries with mkinitcpio
+	optdepends = limen-dracut: snapshot entries with dracut
+	optdepends = snapper: snapshot entries
+	optdepends = sbctl: Secure Boot
+	conflicts = limine-entry-tool
+	conflicts = limine-mkinitcpio-hook
+	conflicts = limine-dracut-support
+	conflicts = limine-snapper-sync
+	conflicts = limine-snapper-sync-git
+	conflicts = limine-snapper-cli
+	backup = etc/limen.conf
+
+pkgname = limen-mkinitcpio
+	pkgdesc = mkinitcpio hook for limen's snapshot entries
+	depends = limen
+	depends = mkinitcpio
+	backup = etc/mkinitcpio.conf.d/limen.conf
+
+pkgname = limen-dracut
+	pkgdesc = dracut configuration for limen's snapshot entries
+	depends = limen
+	depends = dracut

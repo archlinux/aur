@@ -1,0 +1,10 @@
+post_install() {
+  cat <<'MESSAGE'
+==> To set limen up, mount the ESP at /boot and run, as root:
+      limen init
+      limen sync --dry-run
+      limen sync
+==> For snapshot entries, install limen-mkinitcpio or limen-dracut as well.
+==> The setup is in /usr/share/doc/limen/README.md.
+MESSAGE
+}

@@ -1,0 +1,10 @@
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/dracut/dracut.conf.d/limen.conf
+
+[Action]
+Description = Updating the initramfs with dracut for limen's snapshot entries...
+When = PostTransaction
+Exec = /bin/sh -c 'for f in /usr/lib/modules/*/pkgbase; do [ -f "$f" ] && echo "${f#/}"; done | /usr/share/libalpm/scripts/dracut-install'
