@@ -1,6 +1,6 @@
 pkgbase = uu-remote-official-bin-hyprland-patch
 	pkgdesc = Hyprland bridge plugin for official UU Remote (UU远程): PipeWire ScreenCast, virtual input & monitor D-Bus adapter
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/crystaldust/uuyc-hyprland-bridge
 	install = uu-remote-official-bin-hyprland-patch.install
@@ -16,7 +16,6 @@ pkgbase = uu-remote-official-bin-hyprland-patch
 	depends = pipewire
 	depends = libpipewire
 	depends = glib2
-	depends = json-glib
 	depends = wayland
 	depends = libxkbcommon
 	depends = gcc-libs
@@ -24,9 +23,9 @@ pkgbase = uu-remote-official-bin-hyprland-patch
 	provides = uuyc-hyprland-bridge
 	conflicts = uuyc-hyprland-bridge
 	conflicts = uu-remote-official-bin-hyprland
-	source = uuyc-hyprland-bridge-0.1.1.tar.gz::https://github.com/crystaldust/uuyc-hyprland-bridge/archive/refs/tags/v0.1.1.tar.gz
+	source = uuyc-hyprland-bridge-0.1.2.tar.gz::https://github.com/crystaldust/uuyc-hyprland-bridge/archive/refs/tags/v0.1.2.tar.gz
 	source = 90-uuyc-hyprland-bridge.hook
-	sha256sums = f1fffae4869591396fe48a60cefc0954e19837853b7d82d25b9152ea74518f32
+	sha256sums = ba852e64554f2570fa7bc879a402e3ab8140bb0e7608eec7637f58b99e297626
 	sha256sums = eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0
 
 pkgname = uu-remote-official-bin-hyprland-patch
