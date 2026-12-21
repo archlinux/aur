@@ -1,6 +1,6 @@
 # Maintainer: dergigi <dergigi@pm.me>
 pkgname=syncthing-observatory
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Read-only dashboard for a Syncthing swarm'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python')
 optdepends=('syncthing: local sync engine and API for the viewer and reporter')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3431fdc8031394a6ef768ad33f18b2623865e6a268ae4044ee34361d27c8b1ee')
+sha256sums=('c6ad79e4510f21bf1e1bba93955995b8d7eeb892073ccd1b1057980990161de8')
 
 build() {
     cd "$pkgname-$pkgver"

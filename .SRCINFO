@@ -1,6 +1,6 @@
 pkgbase = syncthing-observatory
 	pkgdesc = Read-only dashboard for a Syncthing swarm
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/dergigi/syncthing-observatory
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = syncthing-observatory
 	makedepends = python-wheel
 	depends = python
 	optdepends = syncthing: local sync engine and API for the viewer and reporter
-	source = syncthing-observatory-0.2.0.tar.gz::https://github.com/dergigi/syncthing-observatory/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 3431fdc8031394a6ef768ad33f18b2623865e6a268ae4044ee34361d27c8b1ee
+	source = syncthing-observatory-0.3.0.tar.gz::https://github.com/dergigi/syncthing-observatory/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = c6ad79e4510f21bf1e1bba93955995b8d7eeb892073ccd1b1057980990161de8
 
 pkgname = syncthing-observatory
