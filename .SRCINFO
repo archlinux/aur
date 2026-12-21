@@ -1,7 +1,8 @@
 pkgbase = theia-de-bare-git
 	pkgdesc = Theia Wayland compositor, no shell (bring your own bar)
-	pkgver = 4.34.4.r11.gef9b4b8
+	pkgver = 1.1.1.r0.gd0cfdee
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/Aion-Kosmos/TheiaDE
 	arch = x86_64
 	license = GPL-3.0-only
@@ -25,7 +26,7 @@ pkgbase = theia-de-bare-git
 	optdepends = waybar: a status bar
 	optdepends = mako: notifications
 	optdepends = hyprlock: a lock screen (any ext-session-lock locker works)
-	provides = theia-de-bare=4.34.4.r11.gef9b4b8
+	provides = theia-de-bare=1.1.1.r0.gd0cfdee
 	conflicts = theia-de-bare
 	source = theia-de-bare-git::git+https://github.com/Aion-Kosmos/TheiaDE.git
 	sha256sums = SKIP

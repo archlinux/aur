@@ -5,7 +5,8 @@
 # DankMaterialShell. Same code as theia-de-git, built without the `shell` feature:
 # a smaller binary and no PAM dependency. Installs side by side with theia-de-git.
 pkgname=theia-de-bare-git
-pkgver=4.34.4.r11.gef9b4b8
+epoch=1
+pkgver=1.1.1.r0.gd0cfdee
 pkgrel=1
 pkgdesc='Theia Wayland compositor, no shell (bring your own bar)'
 arch=('x86_64')
