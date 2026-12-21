@@ -1,0 +1,5 @@
+*.pkg.tar.zst
+*.AppImage
+*.tar.gz
+pkg/
+src/
