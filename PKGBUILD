@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="pipelex"
-pkgver=0.143.0
+pkgver=0.144.0
 pkgrel=1
 pkgdesc="Open-source language for AI Agents to create and run repeatable AI workflows"
 
@@ -18,7 +18,7 @@ depends=('python' 'python-tomlkit' 'python-anthropic' 'python-rich' 'python-inst
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('00b678abe201c43560911e98fb18285f712dcd7810e6eb90dcbd60290a81af94')
+sha256sums=('39deabab2ff35c3a9450685d3c4eb3761e3d9dabce793d61a2831dfffbe714e0')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
