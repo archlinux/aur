@@ -1,13 +1,13 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput
-pkgver=0.1.9
+pkgver=0.1.13
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/iput'
 license=('GPL-3.0-or-later')
-depends=('qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'libgpod' 'taglib>=2.0' 'sqlite' 'ffmpeg' 'glib2' 'udisks2' 'noto-fonts-cjk')
+depends=('qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'libgpod' 'taglib>=2.0' 'sqlite' 'ffmpeg' 'glib2' 'udisks2' 'noto-fonts-cjk' 'ttf-liberation')
 optdepends=(
     'xdg-desktop-portal: choose folders and cover images in the app'
     'xdg-desktop-portal-gtk: file chooser for GTK-based desktops'
@@ -18,7 +18,7 @@ provides=('iput-cli')
 conflicts=('iput-git' 'iput-bin' 'iput-cli' 'iput-cli-bin' 'iput-cli-git')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bcefd0410094d34f655f55dad6ccf0f6d7694c5dc7cceafb6d899c06e0501f31')
+sha256sums=('c1171b2804b76f2fe6fa0cfc98cd9e0c593fb5672644fa6aa13ad07a896c1133')
 
 build() {
     cd "$srcdir"
