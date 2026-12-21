@@ -1,0 +1,14 @@
+pkgbase = ttf-sumi-emono-nl-variable
+	pkgdesc = Sumi-eMono NL, Sumi-eMono without programming ligatures (variable wght 300-700)
+	pkgver = 0.010
+	pkgrel = 1
+	url = https://github.com/kitasael-burakku/Sumi-eMono
+	arch = any
+	license = OFL-1.1-RFN
+	license = MIT
+	provides = sumi-emono-font
+	conflicts = ttf-sumi-emono-nl
+	source = https://github.com/kitasael-burakku/Sumi-eMono/releases/download/v0.010/Sumi-eMonoNL-0.010-variable.zip
+	sha256sums = 5631d8c447fdc3a8b58cd9c980fe445f1a43dbe57df5fd1824c25650457f77cb
+
+pkgname = ttf-sumi-emono-nl-variable
