@@ -1,6 +1,6 @@
 # Maintainer: crowforkotlin <crowforkotlin@gmail.com>
 pkgname=wasmline-ui
-pkgver=0.1.9
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='AOT build, compatibility matrix and Wasm analysis platform for wasmline'
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url='https://github.com/wasm-dev/wasmline-ui'
 license=('Apache-2.0')
 makedepends=('cargo' 'nodejs' 'npm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e59ea16bc7c0500e281e22be3657e7d3892c29c5de23ee74f34147f388eda059')
+sha256sums=('72135dc47f73e7a71c9b78958f203f2ca171a7f937f1b3e665cb43a9d418f5fe')
 options=('!debug')
 
 build() {
