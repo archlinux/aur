@@ -1,7 +1,7 @@
 # Maintainer: zaps166 <mumei6102@gmail.com>
 
 pkgname=qmplay2-git
-pkgver=26.08.02.r2.g31e0f2af
+pkgver=26.12.21.r0.g80d8203c
 pkgrel=1
 pkgdesc='QMPlay2 is a video and audio player which can play most formats and codecs'
 arch=('i686' 'x86_64' 'armv7h' 'armv6h' 'aarch64')
@@ -10,7 +10,7 @@ license=('LGPL')
 depends=('qt6-base' 'qt6-svg' 'qt6-declarative' 'qt6-5compat' 'ffmpeg' 'libass' 'libgl' 'libva' 'libxv' 'alsa-lib' 'libcdio' 'taglib' 'libcddb' 'libpulse' 'libgme' 'libsidplayfp' 'pipewire' 'rubberband' 'libopenmpt')
 conflicts=('qmplay2<=25.09.11-1')
 provides=('qmplay2')
-makedepends=('ninja' 'clang' 'llvm' 'lld' 'git' 'pkg-config' 'qt6-tools' 'cmake' 'fakeroot' 'shaderc')
+makedepends=('ninja' 'clang' 'llvm' 'lld' 'git' 'qt6-tools' 'cmake' 'shaderc')
 options=(!lto !debug)
 source=(
     'git+https://github.com/zaps166/QMPlay2.git'
