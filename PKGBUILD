@@ -6,7 +6,7 @@ _obs_ver=32.2.2
 _obs_studio=obs-studio
 pkgbase=obs-rust
 pkgname=("$_obs_studio-rust" "$_obs_studio-rust-plugin-browser")
-pkgver=1.0.1beta.20261218
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
   "${pkgbase}-obs-browser::git+$url/obs-browser.git"
   "${pkgbase}-obs-websocket::git+$url/obs-websocket.git"
 )
-sha256sums=('2a659a6c0c9052b26d1cdcb01c99d2b2724d6b20390f6de3fbc3b37cac4eac6d'
+sha256sums=('ed12f78bafcfc91bae3a518e179edf49b921b2ad85b908dccb6af10c9c361cf8'
             'SKIP'
             'SKIP'
             'SKIP')
