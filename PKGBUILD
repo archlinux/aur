@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 
 pkgname=nano-lean
-pkgver=0.4.8
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Small parallel Lean 4 type checker based on unbound de Bruijn indices'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 # libmimalloc-sys and blake3 bundle C code; the binaries still get Rust's own fat LTO
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('743a7cf3de34eb9a024865332f2723201989291ad7cbf104e59ea1525d8235f4cde02726762bc9d7a8334b32917fe9b48c6bdf87e1ccd87c4fd03d84fa4b8a8f')
+b2sums=('f48988c85b610fb00b16440827620423dabcb76c53d32258810dda16d84b44bf2efb7f1949750ce4c62a228edb12b983b2246ce678ba5144d6353345b439d2b9')
 
 prepare() {
     cd "$pkgname-$pkgver"
