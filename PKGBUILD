@@ -1,7 +1,7 @@
 # Maintainer: Timur Bagautdinov <mr.bagautdinov14 at gmail dot com>
 
 pkgname="meitou-launcher-bin"
-pkgver=1.29.0
+pkgver=1.30.0
 _appimage="MeitouLauncher-linux-x64-$pkgver.AppImage"
 pkgrel=1
 pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi."
@@ -19,7 +19,7 @@ source=(
     "MeitouLauncher.desktop"
 )
 sha256sums=(
-    "d4a9bcae638dab2892df560a5759f21e6c73c68b01855aad771a5ced67c8f558"
+    "82ca3f7abba23539be32aac8fa14855acacf5200d521872aeb8750f75ad73a56"
     "1835ba8738375ade3f958e5a793fdcb9dc860febefc14e82fd8b6e6aae8e0691"
     "8b2414ef56db5879c89c37a9ff20d7e9b2a2c4f7ae937d52db34a26f48205b64"
 )
