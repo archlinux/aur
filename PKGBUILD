@@ -2,7 +2,7 @@
 
 _pkgname=metacubexd-desktop
 pkgname=${_pkgname}-bin
-pkgver=1.280.4
+pkgver=1.281.0
 pkgrel=1
 pkgdesc="MetaCubeXD Official Desktop Client (Precompiled version)"
 arch=('x86_64' 'aarch64')
@@ -46,8 +46,8 @@ source_x86_64=("${pkgname}-${pkgver}-x64.pacman::${url}/releases/download/v${pkg
 source_aarch64=("${pkgname}-${pkgver}-aarch64.pacman::${url}/releases/download/v${pkgver}/MetaCubeXD-${pkgver}-linux-aarch64.pacman")
 
 b2sums=('e054b16548c555ae5bb461e634f18fd48956f976dbe546e6b0dae65954f12e19c99fa3f3b41fdb4faf5b9959266366e2430774d9bc072b22b09fffa09d231e37')
-b2sums_x86_64=('b3ef350d8a05a262ea3787702829dc2e372897d43331033465a0a4eb5e8efb085dce6797f8c45ea283e38944031b392fc5eb23a19b99d085c74169ca440d7a73')
-b2sums_aarch64=('144f3d7741da339003c15aa537508f400f63049bf65fbd72ab796a2d32ab31144f936aff6745e3b6de39cd96df6ed49317f1901f2b549843ac5fde6f485cd7af')
+b2sums_x86_64=('b560fcb4bb34c1a0112d76db158e1f39fedaedf0e386cd8c9108ae08e5f756f7792f8c59a233eab5614a512f6e9da78014834516d3d0fc294af845c59b1eff07')
+b2sums_aarch64=('c08273486053a7899653ee63e9087e42ffa96fd4f15153e2536d2206ab44e0fe29a113ce4e3d803b00f5484164a85070c7c1ac7d0d28983620daa10661a00795')
 
 package() {
     cp -r "${srcdir}/opt" "${pkgdir}/"
