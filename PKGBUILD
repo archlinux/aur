@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=anicraft
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -15,7 +15,7 @@ depends=(alsa-lib
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('a0c43156a4ee4b4c2bc541f0dca7e580c78e26ae64680b67a8e44264b3dda448')
+sha256sums=('6fa962bbdfa65d34095ea796672664c893f628bced044cb3cfc04b75feaadc71')
 
 _srcenv() {
 	cd "$_archive"
