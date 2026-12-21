@@ -1,6 +1,6 @@
 pkgbase = flclash-bin
 	pkgdesc = A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free.
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/chen08209/FlClash
 	arch = aarch64
@@ -13,14 +13,14 @@ pkgbase = flclash-bin
 	depends = libkeybinder3
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = flclash=0.9.6
+	provides = flclash=0.9.7
 	conflicts = flclash
 	options = !strip
 	source = flclash.sh
 	sha256sums = a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe
-	source_aarch64 = flclash-0.9.6-aarch64.deb::https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.deb
-	sha256sums_aarch64 = 98b9624f5bcc9fd9fd41029aabc7deb620ad332d5c4f1a517f26870e3ca91aa3
-	source_x86_64 = flclash-0.9.6-x86_64.deb::https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.deb
-	sha256sums_x86_64 = e5ebe87a9132f01922796ca0c36bebc8f57a669e66c853ec2e5e50afaceed239
+	source_aarch64 = flclash-0.9.7-aarch64.deb::https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.deb
+	sha256sums_aarch64 = 36b2aae18cb75281251a520d6c528b2d6159a7044d1bb6153c8e5ba7a6130673
+	source_x86_64 = flclash-0.9.7-x86_64.deb::https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb
+	sha256sums_x86_64 = e4a6f40e77fd4d8653c98675012f2290602e8af73bde0f6e3750c62de740a999
 
 pkgname = flclash-bin
