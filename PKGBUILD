@@ -1,7 +1,7 @@
 # Maintainer: Max Roder <maxroder@mailbox.org>
 
 pkgname='pmwiki'
-pkgver='2.7.11'
+pkgver='2.7.12'
 pkgrel='2'
 pkgdesc='Wiki software based on PHP'
 url='https://www.pmwiki.org'
@@ -10,7 +10,7 @@ license=('GPL')
 depends=('php')
 install='pmwiki.install'
 source=("https://www.pmwiki.org/pub/${pkgname}/${pkgname}-${pkgver}.tgz")
-sha256sums=('9d17066df7e68b876f984ff745161a537d32f99b6987bfe03a69420c6d7045ec')
+sha256sums=('6bb6d41ce487ed685ef6d7bd613a0b2b4ba20cc1065765e58f404bb510cb109b')
 
 package() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
