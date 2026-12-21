@@ -2,7 +2,7 @@
 # Maintainer: Kyohei Kadota <lufia (at) lufia.org>
 # Contributor: Yusuke Miyazaki <miyazaki.dev (at) gmail.com>
 pkgname=mackerel-agent
-pkgver=0.84.3
+pkgver=0.89.0
 pkgrel=1
 pkgdesc="A revolutionary new kind of application performance management"
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ conflicts=('mackerel-agent-git')
 makedepends=('go-pie')
 backup=('etc/mackerel-agent/mackerel-agent.conf')
 source=("https://github.com/mackerelio/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('75a42076909fb38c22b9ae8dd0844fd652e73e7e073884ffe695a6034d6657b4')
+sha256sums=('cc9c36f6e1cbd1be70427f8ac74c1deb7e293f140574db57a709773b63237ce6')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
