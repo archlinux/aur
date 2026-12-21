@@ -1,6 +1,6 @@
 pkgbase = agents-anywhere
 	pkgdesc = Open-source cross-device AI agent workbench desktop app (built from source)
-	pkgver = 2.2.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/anywhere-labs/Agents-Anywhere
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = agents-anywhere
 	depends = libappindicator-gtk3
 	options = !strip
 	options = !debug
-	source = Agents-Anywhere-2.2.0.tar.gz::https://github.com/anywhere-labs/Agents-Anywhere/archive/refs/tags/v2.2.0.tar.gz
-	sha256sums = fe7f6675115212f8d7943d50fbb502e2be97622eb1156d1c9887c7de7968c00b
+	source = Agents-Anywhere-3.0.0.tar.gz::https://github.com/anywhere-labs/Agents-Anywhere/archive/refs/tags/v3.0.0.tar.gz
+	sha256sums = fc524ef1a61df9e7981eb07a5d133646671c00e66fafd78891b031cb2c78fc96
 
 pkgname = agents-anywhere
