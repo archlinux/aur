@@ -1,6 +1,6 @@
 pkgname=patchy-image-editor-bin
-pkgver=1.57
-pkgrel=2
+pkgver=1.58
+pkgrel=1
 pkgdesc="Open-source image editor focused on PSD compatibility (binary release)"
 arch=('x86_64')
 url="https://github.com/SethRobinson/Patchy"
@@ -10,28 +10,32 @@ depends=(
   'qt6-declarative'
   'qt6-imageformats'
   'qt6-svg'
+  'qt6-webengine'
 )
 makedepends=('ostree' 'patchelf')
 optdepends=(
+  'alsa-utils: sound effects through ALSA'
   'gegl: GEGL filters'
   'kimageformats: additional image formats, including HEIC/HEIF'
   'libgphoto2: import from cameras'
   'libheif: HEIC/HEIF codec support'
+  'libpulse: sound effects through PulseAudio or PipeWire'
   'onnxruntime-cpu: Object Selection'
+  'pipewire: sound effects through PipeWire'
   'sane: import from scanners'
 )
 provides=("patchy-image-editor=${pkgver}")
 conflicts=('patchy-image-editor-git')
 options=('!debug' '!strip')
 source=(
-  "PatchyLinux-${pkgver}.flatpak::https://github.com/SethRobinson/Patchy/releases/download/v${pkgver}/PatchyLinux.flatpak"
+  "https://github.com/SethRobinson/Patchy/releases/download/v${pkgver}/PatchyLinux.flatpak"
   'LICENSE'
 )
-sha256sums=('d92546a8aaf866d72615f22f678fa87aace12551025810ab28e22eb78cfacb64'
+sha256sums=('faf82830bfd6dfbbe8631db07e98a06ce80b0077a261ed4ce80edd20631d9962'
             'bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d')
 
 prepare() {
-  local bundle="${srcdir}/PatchyLinux-${pkgver}.flatpak"
+  local bundle="${srcdir}/PatchyLinux.flatpak"
   local commit
   local repo="${srcdir}/ostree-repo"
 

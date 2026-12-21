@@ -1,7 +1,7 @@
 pkgbase = patchy-image-editor-bin
 	pkgdesc = Open-source image editor focused on PSD compatibility (binary release)
-	pkgver = 1.57
-	pkgrel = 2
+	pkgver = 1.58
+	pkgrel = 1
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
 	license = MIT
@@ -11,19 +11,23 @@ pkgbase = patchy-image-editor-bin
 	depends = qt6-declarative
 	depends = qt6-imageformats
 	depends = qt6-svg
+	depends = qt6-webengine
+	optdepends = alsa-utils: sound effects through ALSA
 	optdepends = gegl: GEGL filters
 	optdepends = kimageformats: additional image formats, including HEIC/HEIF
 	optdepends = libgphoto2: import from cameras
 	optdepends = libheif: HEIC/HEIF codec support
+	optdepends = libpulse: sound effects through PulseAudio or PipeWire
 	optdepends = onnxruntime-cpu: Object Selection
+	optdepends = pipewire: sound effects through PipeWire
 	optdepends = sane: import from scanners
-	provides = patchy-image-editor=1.57
+	provides = patchy-image-editor=1.58
 	conflicts = patchy-image-editor-git
 	options = !debug
 	options = !strip
-	source = PatchyLinux-1.57.flatpak::https://github.com/SethRobinson/Patchy/releases/download/v1.57/PatchyLinux.flatpak
+	source = https://github.com/SethRobinson/Patchy/releases/download/v1.58/PatchyLinux.flatpak
 	source = LICENSE
-	sha256sums = d92546a8aaf866d72615f22f678fa87aace12551025810ab28e22eb78cfacb64
+	sha256sums = faf82830bfd6dfbbe8631db07e98a06ce80b0077a261ed4ce80edd20631d9962
 	sha256sums = bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d
 
 pkgname = patchy-image-editor-bin
