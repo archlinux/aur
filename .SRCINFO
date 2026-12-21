@@ -1,0 +1,25 @@
+pkgbase = openbnet-git
+	pkgdesc = Open-source game launcher for Battle.net titles on Linux
+	pkgver = r93.2580f11
+	pkgrel = 1
+	url = https://github.com/GloriousEggroll/openbnet
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = rust
+	makedepends = git
+	makedepends = pkgconf
+	depends = gtk4
+	depends = webkitgtk-6.0
+	depends = wpewebkit
+	depends = libsoup3
+	depends = libxkbcommon
+	depends = hicolor-icon-theme
+	optdepends = umu-launcher: use the system umu-run instead of the bundled copy
+	optdepends = proton-ge-custom: recommended Proton build for running games
+	provides = openbnet
+	conflicts = openbnet
+	options = !lto
+	source = openbnet-git::git+https://github.com/GloriousEggroll/openbnet.git
+	sha256sums = SKIP
+
+pkgname = openbnet-git
