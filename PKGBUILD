@@ -4,8 +4,8 @@
 # refs, missing deps, and missing options three times. Verify after publish:
 # llama-launcher/utils/check-aur-sync.sh must report OK for all packages.
 pkgname=freeclaw
-pkgver=37
-pkgrel=2
+pkgver=38
+pkgrel=1
 pkgdesc="Community fork of OpenClaw with local inference improvements"
 arch=(x86_64)
 url="https://codeberg.org/LuminaNAO/freeclaw"
