@@ -12,13 +12,16 @@ arch=("any")
 source=("minlib::git+${url}")
 sha512sums=("SKIP")
 
-makedepends=("gcc"
+makedepends=("git"
+             "gcc"
              "cmake"
              "ninja")
 depends=("glibc"
          "libstdc++"
          "libgcc")
 conflicts=("minlib")
+
+options=("!debug")
 
 
 pkgver() {
