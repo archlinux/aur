@@ -1,6 +1,6 @@
 pkgbase = go-camo-bin
 	pkgdesc = Secure image proxy server
-	pkgver = 3.1
+	pkgver = 3.2
 	pkgrel = 1
 	url = https://github.com/cactus/go-camo
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = go-camo-bin
 	provides = go-camo
 	conflicts = go-camo
 	options = !debug
-	source = go-camo-bin-3.1-LICENSE::https://raw.githubusercontent.com/cactus/go-camo/v3.1/LICENSE.md
+	source = go-camo-bin-3.2-LICENSE::https://raw.githubusercontent.com/cactus/go-camo/v3.2/LICENSE.md
 	sha256sums = 4d6ddf005ea9b925c44a1725a89e6b8510e98179f1aee6f1081d1315bfe3cba7
-	source_x86_64 = go-camo-bin-3.1-x86_64.tar.gz::https://github.com/cactus/go-camo/releases/download/v3.1/go-camo-3.1.go1273.linux-amd64.tar.gz
-	sha256sums_x86_64 = 021c8edcf884dc0f618b8f3ed6de0ce7bf8976697940523e9ca7e263bd769505
-	source_aarch64 = go-camo-bin-3.1-aarch64.tar.gz::https://github.com/cactus/go-camo/releases/download/v3.1/go-camo-3.1.go1273.linux-arm64.tar.gz
-	sha256sums_aarch64 = e29660f499a071aac7c140f1ea0c7578b138510e805b0d641669c9daacf6a2f6
+	source_x86_64 = go-camo-bin-3.2-x86_64.tar.gz::https://github.com/cactus/go-camo/releases/download/v3.2/go-camo-3.2.go1275.linux-amd64.tar.gz
+	sha256sums_x86_64 = 30a520cf0c6f0634660a249b1ca9ce27ee766248b2d18d2b2cc451fc6d67aaaf
+	source_aarch64 = go-camo-bin-3.2-aarch64.tar.gz::https://github.com/cactus/go-camo/releases/download/v3.2/go-camo-3.2.go1275.linux-arm64.tar.gz
+	sha256sums_aarch64 = f3f233d852a9cfffeb9e84b70a616c4aee741f44c1cdf19b4eb0580d8f607e71
 
 pkgname = go-camo-bin
