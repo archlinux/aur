@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='cache-detective-bin'
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='HTTP cache & CDN behavior analysis CLI - cacheability, live cache state, CDN fingerprinting, and cache poisoning/deception checks.'
 url='https://github.com/cerberauth/cache-detective'
@@ -12,16 +12,16 @@ provides=('cache-detective')
 conflicts=('cache-detective')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/cache-detective/releases/download/v${pkgver}/cache-detective_Linux_arm64.tar.gz")
-sha256sums_aarch64=('8ced3ef30291c53797e54e5848ac9c0cc81855af867f3d9a630fbc6ebfdae6e2')
+sha256sums_aarch64=('0bb55378499affcc65af1287c81d18543f3118891f907adb80428fc8bd767935')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/cache-detective/releases/download/v${pkgver}/cache-detective_Linux_armv7.tar.gz")
-sha256sums_armv7h=('f74dee64c8f3ec55ad34c4d383b0dd5e705fc7f3073d281407f5cd949b5330d8')
+sha256sums_armv7h=('f05c2d0fde791dd437672273057e0d5ea978146e0e290c4e57b44970911aa467')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/cache-detective/releases/download/v${pkgver}/cache-detective_Linux_i386.tar.gz")
-sha256sums_i686=('6ec45ef5bf50140eaa49076e3f369b0f486cd219a54ae589e1db6b29585c12c0')
+sha256sums_i686=('93263a8684102fbd5066ffaffc2effed78ba3e4480e06c40f732da934e2286cf')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/cache-detective/releases/download/v${pkgver}/cache-detective_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('af0a97d29bab36d9bce350c18171c713a0b369e31824571054b26720ed2e034c')
+sha256sums_x86_64=('73272fdfdff36cae2e0a2fafc7611bb6d62e65ed581f550c11549cad9ec82fc9')
 
 package() {
   install -Dm755 "./cache-detective" "${pkgdir}/usr/bin/cache-detective"
