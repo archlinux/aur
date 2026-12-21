@@ -2,7 +2,7 @@
 
 pkgbase=kh-ucanfd
 pkgname=(kh-ucanfd kh-ucanfd-dkms)
-pkgver=1.5.2
+pkgver=1.6.0
 pkgrel=1
 epoch=
 pkgdesc="KunHong UCANFD Linux driver"
@@ -30,7 +30,7 @@ _name=KH-UCANFD_Linux_SDK
 source=(
     "${_name}-${pkgver}.zip::${url}/releases/download/${pkgver}/${_name}.zip"
 )
-sha256sums=('581a1b3ce0d9c124a0e9921f198821c53fb766fb4795fdd34e8bd25ceaf28862')
+sha256sums=('a86c8f9fefa7500bfa9a7a451d5e2c31c750274926e2342e345c3823c9d2cf4e')
 noextract=()
 
 build() {
@@ -92,11 +92,12 @@ package_kh-ucanfd-dkms() {
     install -Dm0755 kcan_monitor -t ${pkgdir}/usr/bin/
     install -Dm0755 udev/kcan_usb_minor_check.bash -t ${pkgdir}/usr/bin/
     install -Dm0644 kcan.conf -t ${pkgdir}/usr/lib/modprobe.d/
-    install -Dm0644 udev/45-kcan.rules -t ${pkgdir}/usr/lib/udev/rules.d/
+    install -Dm0644 udev/*.rules -t ${pkgdir}/usr/lib/udev/rules.d/
     install -Dm0644 udev/blacklist-kunhong.conf -t ${pkgdir}/usr/lib/modprobe.d/
 
     install -Dm0644 Makefile -t "${_src_dir}/"
     install -Dm0644 *.h -t "${_src_dir}/"
+    install -Dm0644 *.mk -t "${_src_dir}/"
     install -Dm0644 src/* -t "${_src_dir}/src"
 
     install -Dm644 /dev/stdin "${_src_dir}/dkms.conf" <<EOF
