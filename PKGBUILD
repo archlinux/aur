@@ -1,7 +1,7 @@
 # Maintainer: Nikos Toutountzoglou <nikos.toutou@protonmail.com>
 
 pkgname=snmpb-bin
-pkgver=2.0.4
+pkgver=2.0.5
 pkgrel=1
 pkgdesc="Desktop SNMP MIB browser, editor and trap receiver written in Qt 6"
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=(
 )
 sha256sums=(
   '7aec75ec7e444c58f5f34cf659fb07d04bda4beec316b2d379cf547fb1f3c8d5'
-  '0f455676d81a6277ee581c806e858bdd1151c7f40453a08e23b228077ef4a795'
+  '0d612b4965121163bd200c23fce0f89f11c03dd0b2d0a46ecb4d9e4132882097'
 )
 
 prepare() {
