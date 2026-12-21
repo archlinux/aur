@@ -155,13 +155,13 @@ else
 fi
 
 pkgbase="linux-$_pkgsuffix"
-_major=7.3
-_minor=9
+_major=7.4
+_minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
 _tagrel=1
-pkgrel=2
+pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux BORE scheduler and hardened Kernel by CachyOS with other patches and improvements'
 _kernver="$pkgver-$pkgrel"
@@ -245,6 +245,7 @@ if [ "$_build_nvidia_580xx" = "yes" ]; then
     source+=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${_nv_580xx_ver}/${_nv_580xx_pkg}.run"
              "${_patchsource}/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch"
              "${_patchsource}/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch"
+             "${_patchsource}/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch"
              "${_patchsource}/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch")
 fi
 
@@ -348,11 +349,6 @@ prepare() {
     esac
 
     echo "Selecting '$_use_llvm_lto' LLVM level..."
-
-    echo "Enabling QR Code Panic"
-    scripts/config --set-str DRM_PANIC_SCREEN qr_code -e DRM_PANIC_SCREEN_QR_CODE \
-        --set-str DRM_PANIC_SCREEN_QR_CODE_URL https://panic.archlinux.org/panic_report# \
-        --set-val CONFIG_DRM_PANIC_SCREEN_QR_VERSION 40
 
     ### Select tick rate
     case "$_HZ_ticks" in
@@ -799,8 +795,8 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('dd6d5bf09ed0edafd56b8a4421aa9c431e3d169bb3701ad377240edc674ae49b3a92df396a3a2f4b791fbafb6391aeb62f488054285e7910d0c93e75531e214d'
+b2sums=('e8d03173e177b8312c00eb676f970031a40613b9fa3ba6142573b6e7b244ced3f8af4bc9521f274c99c90d68c3e7db9c4f2c2997ba2703fd27c828582341001a'
         'SKIP'
-        'a037870de32fe2c4cb68a1a1ec8609bc8edfe049a9bd90337a7b2235d37994dacb5cf82928ce194d8d370b87728f0f715dca99387afeb22fcf723f5511211fa4'
-        '3470b597d98b365656f3685dfed5dc37c0ecfea68c248659e0f95f467fb8302df7c30ee58efcedbadb820743407cec04740a68736700de1ac9074cc050287135'
-        'df724d565e26a78cf16ac9ce9f39f164f3964147bcc5a20de60b22d9eefeb1dc4a3703a73e36635f8037be073dbb79769b5a664f0214e558dc342f852c75a7f2')
+        '4ce386303ac343dfda93e336447c6b80fe39c6f1bccfc6068f0b91487020ce94b2f4ca4d9240ae7e2be17a0279492c0594339496df4d7bf306a56cb0a7577665'
+        'a6c9f3dc181698d64a46ecc024aa1e0373b544b54690206595becace63f601ee01865ec0e4c55a435a22ebfd10b040bd33a3d7bcf2c0c24cafee72627c839fcb'
+        '1bd7043eeaacb26089f24429495bd4a335ddb73da34a508344fa591c4adb164972d310bdbdc86ae4fe0df29f4779e757a6037119fe4298e5645de8021acc98fb')
