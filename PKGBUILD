@@ -9,23 +9,64 @@
 
 pkgbase=handbrake-git
 pkgname=(handbrake-git handbrake-cli-git)
-pkgver=1.10.0.r0.gdba479e9f
+pkgver=1.11.2.r1.g49b25b128
 pkgrel=1
 pkgdesc="Multithreaded video transcoder. Enabled: x265, nvenc, nvdec, qsv, vce, numa, hardened, libdovi. Last stable branch"
-arch=(i686 x86_64)
+arch=(x86_64)
 url="https://github.com/HandBrake/HandBrake"
 license=(GPL-2.0-only)
-source=("git+https://github.com/HandBrake/HandBrake.git#branch=1.10.x")
-_commondeps=(libxml2 libass libvorbis opus speex libtheora lame libjpeg-turbo
-             x264 libx264.so jansson libvpx libva numactl)
-_guideps=(gst-plugins-base gtk4 libgudev)
-makedepends=(git intltool python nasm wget cmake meson llvm clang cargo-c
-             "${_commondeps[@]}" "${_guideps[@]}")
-optdepends=('libdvdcss: for decoding encrypted DVDs'
-            'intel-media-sdk: for enabling Intel QSV'
-            'nvidia-utils: for Nvidia users, enable Nvidia nvenc'
-            'cuda: for Nvidia users, enable Nvidia nvdec'
-            'amf-amdgpu-pro: for enabling AMD AMF')
+source=("git+https://github.com/HandBrake/HandBrake.git#branch=1.11.x")
+_commondeps=(
+    bzip2
+    glibc
+    jansson
+    lame
+    libass
+    libdrm
+    libgcc
+    libjpeg-turbo
+    libstdc++
+    libtheora
+    libva
+    libvorbis
+    libvpx
+    numactl
+    opus
+    speex
+    x264 libx264.so
+    xz
+    zlib
+    )
+_guideps=(
+    gdk-pixbuf2
+    glib2
+    gst-plugins-base
+    gtk4
+    hicolor-icon-theme
+    #libgudev
+    libxml2
+    pango
+    )
+makedepends=(
+    cargo-c
+    clang
+    cmake
+    git
+    intltool
+    llvm
+    meson
+    nasm
+    python
+    wget
+    "${_commondeps[@]}"
+    "${_guideps[@]}"
+    )
+optdepends=(
+    'amf-amdgpu-pro: for enabling AMD AMF' # Still true?
+    'cuda: for Nvidia users, enable Nvidia nvdec'
+    'intel-media-sdk: for enabling Intel QSV'
+    'nvidia-utils: for Nvidia users, enable Nvidia nvenc'
+    )
 sha256sums=('SKIP')
 options=(!lto)
 
@@ -45,11 +86,13 @@ build() {
     --prefix=/usr \
     --harden \
     --enable-x265 \
-    --enable-libdovi \
     --enable-numa \
-    --enable-nvdec \
+    --enable-libdovi \
     --enable-nvenc \
+    --enable-nvdec \
     --enable-qsv \
+    --enable-vaapi \
+    --enable-amfdec \
     --enable-vce
 
   make -C build
