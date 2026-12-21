@@ -3,9 +3,9 @@
 # Contributor: Asuka Minato
 _appname=teams-for-linux
 pkgname="${_appname}-electron-bin"
-pkgver=2.35.1
+pkgver=2.36.0
 _electronversion=45
-pkgrel=2
+pkgrel=1
 pkgdesc="Unofficial Microsoft Teams for Linux client."
 arch=(
 	'aarch64'
@@ -33,8 +33,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_appname}_${pkgver}_amd64.deb")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('3fd3c99755daa1cec19c2fcc0693b10b397bd4808f4a8af9431ad0bd8187208f')
-sha256sums_x86_64=('93b9f12fb9d49f4b7aee9bf631cd2ca0973b93fe27a6b6b13a4fe7d969a20722')
+sha256sums_aarch64=('bea7082b5e75a2419dbbf34b9838a56a9943e7287980519eba1ea9f800520b69')
+sha256sums_x86_64=('c9730aefd189fcf8cf1bd4440e8eee1612406cb179faff77748d47dc2a95662f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null

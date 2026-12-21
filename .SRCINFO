@@ -1,13 +1,13 @@
 pkgbase = teams-for-linux-electron-bin
 	pkgdesc = Unofficial Microsoft Teams for Linux client.
-	pkgver = 2.35.1
-	pkgrel = 2
+	pkgver = 2.36.0
+	pkgrel = 1
 	url = https://ismaelmartinez.github.io/teams-for-linux/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = electron45
-	provides = teams-for-linux-electron=2.35.1
+	provides = teams-for-linux-electron=2.36.0
 	conflicts = teams-for-linux
 	conflicts = teams-for-linux-wayland-hook
 	conflicts = teams-for-linux-git
@@ -17,9 +17,9 @@ pkgbase = teams-for-linux-electron-bin
 	source = teams-for-linux-electron.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = teams-for-linux-electron-2.35.1-aarch64.deb::https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.35.1/teams-for-linux_2.35.1_arm64.deb
-	sha256sums_aarch64 = 3fd3c99755daa1cec19c2fcc0693b10b397bd4808f4a8af9431ad0bd8187208f
-	source_x86_64 = teams-for-linux-electron-2.35.1-x86_64.deb::https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.35.1/teams-for-linux_2.35.1_amd64.deb
-	sha256sums_x86_64 = 93b9f12fb9d49f4b7aee9bf631cd2ca0973b93fe27a6b6b13a4fe7d969a20722
+	source_aarch64 = teams-for-linux-electron-2.36.0-aarch64.deb::https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.36.0/teams-for-linux_2.36.0_arm64.deb
+	sha256sums_aarch64 = bea7082b5e75a2419dbbf34b9838a56a9943e7287980519eba1ea9f800520b69
+	source_x86_64 = teams-for-linux-electron-2.36.0-x86_64.deb::https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.36.0/teams-for-linux_2.36.0_amd64.deb
+	sha256sums_x86_64 = c9730aefd189fcf8cf1bd4440e8eee1612406cb179faff77748d47dc2a95662f
 
 pkgname = teams-for-linux-electron-bin
