@@ -1,0 +1,208 @@
+# Boot-entry management for linux-aarch64-btf, sourced by pacman.
+#
+# On extlinux systems the package owns exactly one label and rewrites it in
+# place, so it can sit next to the vendor kernel. Other bootloaders get the
+# kernel files and the mkinitcpio preset but no automatic entry.
+#
+# EXTLINUX_CONF  extlinux.conf to edit (tests override it)
+# BOOT_IS_MOUNT  "1" when /boot is a mount point; extlinux paths then omit the
+#                /boot prefix, the same rule acu uses (design §9)
+# INITRAMFS_PATH initramfs removed by post_remove (tests override it)
+
+_linux_aarch64_btf_label=linux-aarch64-btf
+_linux_aarch64_btf_conf_default=/boot/extlinux/extlinux.conf
+
+_linux_aarch64_btf_conf() {
+  printf '%s\n' "${EXTLINUX_CONF:-$_linux_aarch64_btf_conf_default}"
+}
+
+_linux_aarch64_btf_boot_is_mount() {
+  if [ -n "${BOOT_IS_MOUNT:-}" ]; then
+    printf '%s\n' "$BOOT_IS_MOUNT"
+  elif mountpoint -q /boot; then
+    printf '1\n'
+  else
+    printf '0\n'
+  fi
+}
+
+_linux_aarch64_btf_prefix() {
+  if [ "$(_linux_aarch64_btf_boot_is_mount)" = 1 ]; then
+    return 0
+  fi
+  printf '/boot\n'
+}
+
+# Everything except our own label block. The block is our `label` line plus the
+# indented option lines after it; global directives (default, timeout, ...) and
+# every other label are left byte-for-byte untouched. extlinux keywords are
+# case-insensitive, so our label line is matched case-insensitively too.
+_linux_aarch64_btf_other_labels() {
+  awk -v label="$_linux_aarch64_btf_label" '
+    {
+      if (tolower($0) ~ /^label[[:space:]]/ && tolower($2) == label) {
+        inside = 1
+        next
+      }
+      if (tolower($0) ~ /^label[[:space:]]/) inside = 0
+      if (inside) {
+        if ($0 ~ /^[[:space:]]/ || $0 == "") next
+        inside = 0
+      }
+      print
+    }
+  ' "$1"
+}
+
+_linux_aarch64_btf_warn_stale() {
+  _lab_conf=$1
+  if [ ! -f "$_lab_conf" ]; then
+    return 0
+  fi
+  _lab_bootdir=$(dirname "$(dirname "$_lab_conf")")
+  _lab_tab=$(printf '\t')
+  awk -v label="$_linux_aarch64_btf_label" '
+    tolower($0) ~ /^label[[:space:]]/ {
+      name = $2
+      wanted = (tolower(name) != label)
+      found = 0
+      next
+    }
+    wanted && !found && tolower($0) ~ /^[[:space:]]*kernel[[:space:]]/ {
+      print name "\t" $2
+      found = 1
+    }
+  ' "$_lab_conf" |
+    while IFS="$_lab_tab" read -r _lab_name _lab_kernel; do
+      # extlinux paths are relative to the boot tree: /boot is the tree itself
+      # when it is a mount point, otherwise the tree is the root directory.
+      _lab_check=$_lab_kernel
+      case "$_lab_check" in
+        /boot/*) _lab_check=${_lab_check#/boot} ;;
+        /*) ;;
+        *) _lab_check="/$_lab_check" ;;
+      esac
+      if [ ! -e "$_lab_bootdir$_lab_check" ]; then
+        printf "linux-aarch64-btf: warning: extlinux label '%s' points at missing kernel %s\n" \
+          "$_lab_name" "$_lab_kernel" >&2
+      fi
+    done
+}
+
+# $1 = 1 when our label must become the default (post_install), 0 when a
+# deliberate choice must be kept (post_upgrade).
+_linux_aarch64_btf_write_entry() {
+  _lab_set_default=$1
+  _lab_conf=$(_linux_aarch64_btf_conf)
+  if [ ! -f "$_lab_conf" ]; then
+    # No extlinux here: another bootloader keeps its own configuration.
+    return 0
+  fi
+
+  _lab_prefix=$(_linux_aarch64_btf_prefix)
+  # First existing append line, verbatim: root UUID, console and cgroup args.
+  _lab_append=$(grep -im1 '^[[:space:]]*append[[:space:]]' "$_lab_conf" || true)
+  _lab_had_default=0
+  if grep -iq '^default[[:space:]]' "$_lab_conf"; then
+    _lab_had_default=1
+  fi
+
+  _lab_backup="$_lab_conf.bak.$(date +%s)"
+  if ! cp -p "$_lab_conf" "$_lab_backup"; then
+    echo "linux-aarch64-btf: cannot back up ${_lab_conf}; leaving the boot entry unchanged" >&2
+    return 1
+  fi
+
+  _lab_body=$(_linux_aarch64_btf_other_labels "$_lab_conf")
+
+  if [ "$_lab_set_default" = 1 ]; then
+    _lab_body=$(
+      printf '%s\n' "$_lab_body" | awk -v line="default $_linux_aarch64_btf_label" '
+        tolower($0) ~ /^default[[:space:]]/ {
+          if (!seen) { print line; seen = 1 }
+          next
+        }
+        { print }
+      '
+    )
+  fi
+
+  # Write a sibling temporary file and rename it over the config: an interrupted
+  # or failing rewrite leaves the original extlinux.conf intact (same pattern as
+  # post_remove below), with the backup still available.
+  _lab_new="$_lab_conf.new.$$"
+  if ! {
+    if [ "$_lab_set_default" = 1 ] && [ "$_lab_had_default" = 0 ]; then
+      printf 'default %s\n' "$_linux_aarch64_btf_label"
+    fi
+    printf 'label %s\n' "$_linux_aarch64_btf_label"
+    printf '    kernel %s/vmlinuz-%s\n' "$_lab_prefix" "$_linux_aarch64_btf_label"
+    printf '    initrd %s/initramfs-%s.img\n' "$_lab_prefix" "$_linux_aarch64_btf_label"
+    printf '    devicetreedir %s/dtbs/%s\n' "$_lab_prefix" "$_linux_aarch64_btf_label"
+    if [ -n "$_lab_append" ]; then
+      printf '%s\n' "$_lab_append"
+    fi
+    printf '\n'
+    printf '%s\n' "$_lab_body"
+  } > "$_lab_new"; then
+    rm -f -- "$_lab_new"
+    echo "linux-aarch64-btf: cannot write ${_lab_conf}; leaving the boot entry unchanged" >&2
+    return 1
+  fi
+  if ! mv -f -- "$_lab_new" "$_lab_conf"; then
+    rm -f -- "$_lab_new"
+    echo "linux-aarch64-btf: cannot replace ${_lab_conf}; leaving the boot entry unchanged" >&2
+    return 1
+  fi
+
+  echo "linux-aarch64-btf: backed up ${_lab_conf} to ${_lab_backup}"
+  if [ "$_lab_set_default" = 1 ]; then
+    echo "linux-aarch64-btf: the boot default is now ${_linux_aarch64_btf_label}"
+  fi
+  echo "linux-aarch64-btf: restore ${_lab_backup} to undo the boot entry change"
+  if [ -z "$_lab_append" ]; then
+    echo "linux-aarch64-btf: warning: no append line in ${_lab_conf}; add a root= line to the ${_linux_aarch64_btf_label} label before rebooting" >&2
+  fi
+
+  _linux_aarch64_btf_warn_stale "$_lab_conf"
+}
+
+post_install() {
+  _linux_aarch64_btf_write_entry 1
+}
+
+post_upgrade() {
+  # Later upgrades never change `default`, so a manual choice sticks.
+  _linux_aarch64_btf_write_entry 0
+}
+
+post_remove() {
+  _lab_conf=$(_linux_aarch64_btf_conf)
+  if [ -f "$_lab_conf" ]; then
+    _lab_backup="$_lab_conf.bak.$(date +%s)"
+    if cp -p "$_lab_conf" "$_lab_backup"; then
+      # Drop our label; a `default` that names it would point at a kernel that
+      # no longer exists, so it goes too. Any other default is left alone and
+      # the bootloader falls back to the first remaining label.
+      if _lab_body=$(_linux_aarch64_btf_other_labels "$_lab_conf") &&
+        printf '%s\n' "$_lab_body" | awk -v label="$_linux_aarch64_btf_label" '
+          tolower($0) ~ "^default[[:space:]]+" label "[[:space:]]*$" { next }
+          { print }
+        ' > "$_lab_conf.new.$$"; then
+        if mv -f "$_lab_conf.new.$$" "$_lab_conf"; then
+          echo "linux-aarch64-btf: removed the ${_linux_aarch64_btf_label} boot entry"
+        else
+          echo "linux-aarch64-btf: cannot rewrite ${_lab_conf}; the ${_linux_aarch64_btf_label} boot entry is still present" >&2
+        fi
+      else
+        rm -f "$_lab_conf.new.$$"
+        echo "linux-aarch64-btf: cannot rewrite ${_lab_conf}; the ${_linux_aarch64_btf_label} boot entry is still present" >&2
+      fi
+      echo "linux-aarch64-btf: backed up ${_lab_conf} to ${_lab_backup}"
+    else
+      echo "linux-aarch64-btf: cannot back up ${_lab_conf}; leaving the boot entry unchanged" >&2
+    fi
+  fi
+  INITRAMFS_PATH="${INITRAMFS_PATH:-/boot/initramfs-linux-aarch64-btf.img}"
+  rm -f "$INITRAMFS_PATH"
+}
