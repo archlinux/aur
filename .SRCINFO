@@ -1,0 +1,24 @@
+pkgbase = ai-drop-git
+	pkgdesc = Drop misbehaving AI crawlers fast with eBPF/XDP
+	pkgver = 0.1.r77.g6e48510
+	pkgrel = 1
+	url = https://rocketgit.com/user/catalinux/ai-drop
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	makedepends = clang
+	makedepends = linux-api-headers
+	makedepends = pkgconf
+	depends = glibc
+	depends = libbpf
+	depends = libxdp
+	optdepends = xdp-tools: inspect/unload attached XDP programs
+	optdepends = bpf: bpftool for inspecting the ai-drop BPF maps
+	provides = ai-drop
+	conflicts = ai-drop
+	backup = etc/ai-drop.conf
+	source = ai-drop::git+https://rocketgit.com/user/catalinux/ai-drop
+	sha256sums = SKIP
+
+pkgname = ai-drop-git
