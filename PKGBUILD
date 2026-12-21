@@ -6,8 +6,8 @@
 
 _electron=electron
 pkgname=proton-pass
-pkgver=1.44.0
-pkgrel=2
+pkgver=1.46.0
+pkgrel=1
 pkgdesc="Open-source and secure identity manager"
 arch=('aarch64' 'x86_64')
 url="https://proton.me/pass"
@@ -17,7 +17,7 @@ makedepends=('go-yq' 'nodejs' 'pnpm' 'rust')
 conflicts=('proton-pass-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ProtonMail/WebClients/archive/refs/tags/${pkgname}@${pkgver}.tar.gz"
         "proton-pass.desktop")
-sha256sums=('6660e16afce81a32a816537d9478ea9be3e6ee0d2e878d5e99235da3476a7d76'
+sha256sums=('268a4733edaa1387cb8f13005cc97504f179f4c1b7088b3ee94891e13958859e'
             '1c5c6373a3e3be71e34e42fa6c7486601f04a645763496c5a808bc843456e0fc')
 
 prepare() {
