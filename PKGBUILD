@@ -2,19 +2,19 @@
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
 
 pkgname=proton-mail
-pkgver=1.16.1
-pkgrel=2
+pkgver=1.17.0
+pkgrel=1
 pkgdesc='Proton official desktop application for Proton Mail and Proton Calendar'
 arch=(any)
-url='https://proton.me/mail'
+url=https://proton.me/mail
 license=(GPL-3.0-or-later)
 _electron=electron43
 depends=(bash $_electron hicolor-icon-theme)
-makedepends=(git jq nodejs-lts-krypton pnpm)
+makedepends=(jq nodejs pnpm)
 source=(https://github.com/ProtonMail/WebClients/archive/proton-inbox-desktop@$pkgver/$pkgname-$pkgver.tar.gz
         proton-mail.desktop
         proton-mail.sh)
-b2sums=('8557172b56bf64cc07dd5b24bfa9889d70ab3ffa0d3a4ca40cd081883d2bf335d7b4703d2620bc0fa213dcb07695f86fbcfe6c8c02b569ba1581ec5eafab7145'
+b2sums=('3ccda4353a6a9986bfadde97a4bb884bb2404334152fa3290b5b015c59b6cd19d0f725206438e53488a0a8a5dcb4d4cd26a9d62d27690716d201f6c77f52b81c'
         'f0a2b4eca51362b204f487c6484e07080b2d953f38acb3b7ce81a05394fe2f57e5fd42f8806111c467aa528e539654a6b1adc3965328668c4734b3eecf3407e9'
         '45d089576f2260cc425b6c9bdde79e882b24c7dd4b8173f485fb67a0d0ccaf451dbba6f403f3bd8a0d622d99132d076da79984525ed8f89e97738557e8e23bad')
 
@@ -22,7 +22,7 @@ prepare() {
     cd WebClients-proton-inbox-desktop-$pkgver
 
     # Find out which major release of electron this version of proton-mail requires
-    local _electron_major=$(jq --raw-output '.devDependencies.electron' < "applications/inbox-desktop/package.json" | sed 's/^[~^]\?\([0-9]\+\)\(\.[0-9]\+\)*$/\1/')
+    local _electron_major=$(pnpm list --pm-on-fail=ignore --lockfile-only --filter proton-inbox-desktop electron --json | jq -r '.[0].devDependencies.electron.version | split(".")[0]')
 
     # Check if we depend on the correct electron version
     if [ "$_electron" != "electron$_electron_major" ] ; then
@@ -33,7 +33,11 @@ prepare() {
     # Specify electron version in launcher
     sed -i "s|@ELECTRON@|$_electron|" "$srcdir/proton-mail.sh"
 
-    pnpm install --frozen-lockfile --filter 'proton-inbox-desktop...' --ignore-scripts --trust-lockfile \
+    sed -i '/"preinstall":/d' package.json
+
+    pnpm install --frozen-lockfile --filter 'proton-inbox-desktop...' --ignore-scripts \
+        --pm-on-fail=ignore \
+        --trust-lockfile \
         --config.@protontech:registry=https://registry.npmjs.org/ \
         --config.@proton-meet:registry=https://registry.npmjs.org/ \
         --store-dir "$srcdir/.pnpm-store"
@@ -41,12 +45,12 @@ prepare() {
 
 build() {
     cd WebClients-proton-inbox-desktop-$pkgver
-    pnpm --filter proton-inbox-desktop run package
+    pnpm --pm-on-fail=ignore --filter proton-inbox-desktop run package
 }
 
 check() {
     cd WebClients-proton-inbox-desktop-$pkgver
-    pnpm --filter proton-inbox-desktop run test
+    pnpm --pm-on-fail=ignore --filter proton-inbox-desktop run test
 }
 
 package() {
