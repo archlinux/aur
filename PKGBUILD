@@ -24,8 +24,8 @@ source_aarch64=(
     "$pkgbase-$pkgver.tar.gz::https://github.com/crowdsecurity/cs-firewall-bouncer/releases/download/v${pkgver}/${pkgbase}-linux-arm64.tgz"
 )
 
-sha256sums_x86_64=('f86e4b72693549d99f40a9402abefb894108f047a3fbe6e72fada25ee17ce88b')
-sha256sums_aarch64=('ce184d3b1ae5888189d237bb0ff1d2414be2ef12729750a7321a4abd2d253de6')
+sha256sums_x86_64=('3cb7ca302438ede690849218d585dee6cbba7915982f79f3dd45024a9eced31e')
+sha256sums_aarch64=('5da2f17c05d042748fbc8eed9b8c3dfaeeac571c81b087a600fa2ba226c2116c')
 
     
 prepare() {
