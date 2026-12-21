@@ -5,7 +5,7 @@
 # DankMaterialShell. The prebuilt release binary of theia-de-bare-git: a smaller
 # binary and no PAM dependency. Installs side by side with theia-de-bin.
 pkgname=theia-de-bare-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Theia Wayland compositor, no shell (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -41,10 +41,10 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64::${_rel}/theia-bare-aarch64-unknow
 sha256sums=('17e1be06d558d3d9c43839345a662d1bd95197293e2d30e09bc9dacf17d9b8c0'
             '2fc2630f8c1d2c29c8cfa702883b41ebce9cefcca51ba663f475c33e0e9a9d16'
             'fa4274444f617c398219ca943b76dcdaa9276cb7a3d00be99a7e1ea18dbb845d'
-            'e854961162f1c1ab7657136a6ecaba007f3e2c3a45864e24902d0b51e0bc4c54'
+            '9facdc3576eb17b711f969cee67731f1cfb2e931042da2cfd5fb855d65291ba8'
             'e547920853d2e190e2627e9d622ce5ad8bda50524fecfc670a167b8cf936c5cb')
-sha256sums_x86_64=('d001d1de5bd30bd464933f8fae440629483a0d8d8c8d07186329cd2ad448d7a5')
-sha256sums_aarch64=('17e6cddfd00d302d1fbe1f36994fe4cec4bcdb3713109c7845857e1d8bf1d22b')
+sha256sums_x86_64=('96765f7948777a859c93556177f90c1fa12e67749f92c4f51537d8641d912135')
+sha256sums_aarch64=('b365ed2a2bc5c726883a21af02cae9a437f3118f595aee037d32c631b2f1ba93')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/theia-bare"
