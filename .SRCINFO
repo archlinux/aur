@@ -1,6 +1,6 @@
 pkgbase = odn-bin
 	pkgdesc = Command-line tool for Odin projects and toolchains
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/skorotkiewicz/just-odin
 	arch = x86_64
@@ -11,20 +11,20 @@ pkgbase = odn-bin
 	optdepends = bash-completion: load Bash completions automatically
 	optdepends = wasmtime: run WASI modules
 	optdepends = emscripten: build sites using the Emscripten backend
-	provides = odn=0.1.0
+	provides = odn=0.1.1
 	conflicts = odn
 	conflicts = odn-git
-	noextract = odn-0.1.0-linux-x86_64.tar.gz
-	noextract = odn-0.1.0-linux-aarch64.tar.gz
+	noextract = odn-0.1.1-linux-x86_64.tar.gz
+	noextract = odn-0.1.1-linux-aarch64.tar.gz
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.0/odn-0.1.0-linux-x86_64.tar.gz
-	source_x86_64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.0/odn-0.1.0-linux-x86_64.tar.gz.sha256
-	sha256sums_x86_64 = dc557719ddd4511c04b01dd9e1d8ad7f80d7d98c482729f579163171de304a69
-	sha256sums_x86_64 = 14988b9b3c9280469f48fe15a11bd6ef25ee1950426250a579bb3d25d376493d
-	source_aarch64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.0/odn-0.1.0-linux-aarch64.tar.gz
-	source_aarch64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.0/odn-0.1.0-linux-aarch64.tar.gz.sha256
-	sha256sums_aarch64 = 3aa18714b730dd85c0bee4bb9a2710c14f0660ad85f9f1a5e2260e7d77133e91
-	sha256sums_aarch64 = e4f9c9457847ffb31c0cf74b56f8c84d6800f08b5cfa50bf147b1e93bb9ff7ae
+	source_x86_64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.1/odn-0.1.1-linux-x86_64.tar.gz
+	source_x86_64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.1/odn-0.1.1-linux-x86_64.tar.gz.sha256
+	sha256sums_x86_64 = 91a543c53743b179dd680a8f321d3350853ed20ba64b98f23c988bdfbb7d920d
+	sha256sums_x86_64 = 101ee2df7ed8a39d53d63f8566d63f260fc2c8d0b3a987dc422b5a9a91c65bb3
+	source_aarch64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.1/odn-0.1.1-linux-aarch64.tar.gz
+	source_aarch64 = https://github.com/skorotkiewicz/just-odin/releases/download/v0.1.1/odn-0.1.1-linux-aarch64.tar.gz.sha256
+	sha256sums_aarch64 = 71f310318062dd89085728cacd25e3bc27a1da599ac56424dbd9bc240c7e8ed3
+	sha256sums_aarch64 = fac23d88c42f96f9c9a09207dfc20776d577e8421e60c959d6e67f72dba28c9a
 
 pkgname = odn-bin

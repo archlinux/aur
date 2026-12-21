@@ -1,5 +1,5 @@
 pkgname=odn-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Command-line tool for Odin projects and toolchains'
 arch=('x86_64' 'aarch64')
@@ -21,10 +21,10 @@ source_x86_64=("$_release/$_x86_64" "$_release/$_x86_64.sha256")
 source_aarch64=("$_release/$_aarch64" "$_release/$_aarch64.sha256")
 # prepare() verifies the published SHA-256 before extracting.
 noextract=("$_x86_64" "$_aarch64")
-sha256sums_x86_64=('dc557719ddd4511c04b01dd9e1d8ad7f80d7d98c482729f579163171de304a69'
-                   '14988b9b3c9280469f48fe15a11bd6ef25ee1950426250a579bb3d25d376493d')
-sha256sums_aarch64=('3aa18714b730dd85c0bee4bb9a2710c14f0660ad85f9f1a5e2260e7d77133e91'
-                    'e4f9c9457847ffb31c0cf74b56f8c84d6800f08b5cfa50bf147b1e93bb9ff7ae')
+sha256sums_x86_64=('91a543c53743b179dd680a8f321d3350853ed20ba64b98f23c988bdfbb7d920d'
+                   '101ee2df7ed8a39d53d63f8566d63f260fc2c8d0b3a987dc422b5a9a91c65bb3')
+sha256sums_aarch64=('71f310318062dd89085728cacd25e3bc27a1da599ac56424dbd9bc240c7e8ed3'
+                    'fac23d88c42f96f9c9a09207dfc20776d577e8421e60c959d6e67f72dba28c9a')
 
 prepare() {
   cd "$srcdir"
