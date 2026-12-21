@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <title>Runecord</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7252a5"/>
-      <stop offset="1" stop-color="#40305f"/>
-    </linearGradient>
+    <path id="bubble" d="M38 8H90C109 8 118 17 118 36V81C118 100 109 109 90 109H43L23 120Q18 122.5 19.5 117L23.5 106.5Q10 100 10 81V36C10 17 19 8 38 8Z"/>
   </defs>
-  <rect x="5" y="5" width="118" height="118" rx="29" fill="url(#bg)"/>
-  <path d="M27 34a13 13 0 0 1 13-13h48a13 13 0 0 1 13 13v42a13 13 0 0 1-13 13H53L34 105V89a13 13 0 0 1-7-12Z" fill="#fff"/>
-  <circle cx="49" cy="56" r="6" fill="#514073"/>
-  <circle cx="64" cy="56" r="6" fill="#514073"/>
-  <circle cx="79" cy="56" r="6" fill="#514073"/>
+  <use xlink:href="#bubble" fill="#0E1419"/>
+  <use xlink:href="#bubble" fill="#0E1419" transform="translate(0 -2)"/>
+  <path fill="#5865F2" fill-rule="evenodd" d="M41 17H50V100H41ZM56 16L92 44 65 66 97 100H82L56 71V61L78 44 56 28Z"/>
 </svg>

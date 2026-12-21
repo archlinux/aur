@@ -2,7 +2,7 @@
 pkgname=runecord-git
 _pkgname=runecord
 pkgver=0.2.0.r83.ga80092b
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
 url='https://github.com/chess10kp/runecord'
@@ -16,7 +16,7 @@ conflicts=("$_pkgname")
 source=("$_pkgname::git+$url.git" 'runecord.desktop' 'runecord.svg')
 sha256sums=('SKIP'
             '236672ce6a071d3d6ee5cf7407aec8d9ca96b70abea66cbef38b859d386ec595'
-            '7cbd457d62a4d0830f08c05bbb2db7834f56c5c299e9dcfba62edcd7e6513f4d')
+            '5f6a44d988826c6fc7e11d290502d3eeb231663cc08735d3eafd596f568b8cea')
 
 pkgver() {
   cd "$_pkgname"
