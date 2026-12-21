@@ -5,7 +5,7 @@
 pkgname=rclone-beta-bin
 _srcname=rclone
 pkgrel=1
-pkgver=1.77.0_beta.10940.d4681adba
+pkgver=1.77.0_beta.10947.8c7410122
 _upver=${pkgver//_/-}
 # The version string ends in the commit it was built from; the beta zips
 # carry no licence file, so it comes from that exact commit.
@@ -31,11 +31,11 @@ source_armv7h=("rclone-v${_upver}-linux-arm-v7.zip::https://beta.rclone.org/v${_
 source_aarch64=("rclone-v${_upver}-linux-arm64.zip::https://beta.rclone.org/v${_upver}/rclone-v${_upver}-linux-arm64.zip")
 
 b2sums=('aa3374959b1ee491c635f4b2414b4848405d8ad931be6344c3effeba9c1557db0a7fe09f00c9a1c51281249994e0712f811e1c98dc9d13c45a541be9bcac804c')
-b2sums_i686=('d40ce1e1e6a181ac7fa3847fabd28fbd0ea24b07cee6bbe9fa5dda6470274af9cfad8cb585cce506e66cbf12ebdf95b336ef4e74bdc6ac5007c19be5e33dac13')
-b2sums_x86_64=('c8f104b9d542cf7ad4bfef5080873104ecb27bb1b8c1f14bb79718778950ea6877a95f7af7bf350ccf9583065425e940bfeabc4ef8fbb576837ec69ea48b5644')
-b2sums_armv6h=('cbabe1284bed66d342956c5d66dceec90d38b427d082627b823d3447712912290f8681a578a2e1b3a6c3e8e5694c49c7ea5f3319989fd18aa87b59c1c6ff1212')
-b2sums_armv7h=('f274d810089fef68f518e50100e087061f18ad3053fafcc0b14891647ffb136c860d0915fc28730dd7ca29222dfb88410cf908a4c37a0d229c62e2b2ea481247')
-b2sums_aarch64=('b2b2976ec52e329735de4fc259a86fb4740b23ab325b28f57a65b00ad10286ed21a0587621083ebac56fe6ab3af8afd41c00aa4a43e5d0647b4346b7c0841be7')
+b2sums_i686=('77deee0f545bc8b55d14fe35503d8b8341d9a68c99090c52b03cb46a33d8b61e4673baad342799221ec90fb547914b576b3a79df74de33e4c4f25b548ab8bca4')
+b2sums_x86_64=('d3cec1186a107e632bd9fe06f8711aa5dc1c00e624372139fd3aa87791fdbf9051828bedac8089e9228b47193042c520d3c3900b78654fc175f7a977f11589c5')
+b2sums_armv6h=('1e54c14c7790ffd0029d45daaafa5938626a1cbcf4f8a2313393ae4f8b7976f233742763c068b55c205f896b4ecef58a37dbb9a4500169bfd5bf4d1fe327f49d')
+b2sums_armv7h=('c6c71588bf4c3fc9d572695ddd35fd0fc7b360d76af0ef76d874e699978af4e8621ed89fc7bd2d00a0f2446223ff7525498ec84ed716455aec2d8a56e897dfac')
+b2sums_aarch64=('d4f60edd7aa83c749756aac317be50c9b149e278b08ef790f36c4476dae90f4c5b89d7fb475171436e17c22a704650307f7db7996d8d933cbdf9e4edf3bd9dcf')
 
 latestver() {
     local size ver
