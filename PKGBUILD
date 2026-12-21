@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=ducter-bin
-pkgver=0.1.242
+pkgver=0.1.246
 pkgrel=1
 pkgdesc="Personal AI that dispatches work to coding agents on your own machines and reports back"
 arch=('x86_64' 'aarch64')
@@ -32,9 +32,9 @@ source_aarch64=(
     "${_tar_aarch64}::${_repo}/releases/download/v${pkgver}/${_tar_aarch64}"
     "LICENSE::${_repo}/raw/v${pkgver}/LICENSE"
 )
-sha256sums_x86_64=('d95ec2496fdcf2672e7b95263d8af788a3c3cd52b1133bd027156a96da454a30'
+sha256sums_x86_64=('39a264a8ced732fb05bd11e91916fbbbfe7af9314553cff6c81cbfef7ada21e0'
                    'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_aarch64=('4baa1c01a1c55480b47eb5217e9e3df9862cba429f31afebea324d618a41126b'
+sha256sums_aarch64=('0f3ddd103668560b4792a6e730426fbd45fc10fe867d811bf9bc65869118e295'
                     'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
 
 package() {
