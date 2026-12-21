@@ -32,12 +32,8 @@ build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 
-	# Upstream links glibc statically through .cargo/config.toml, to skip the dynamic loader
-	# on every TAB. makepkg's RUSTFLAGS override that file, so repeat it here.
+	# Static glibc
 	RUSTFLAGS+=" -C target-feature=+crt-static"
-
-	# No build user's home directory in the binary
-	RUSTFLAGS+=" --remap-path-prefix=${CARGO_HOME:-${HOME}/.cargo}=/cargo"
 
 	cargo build --frozen --release
 }
