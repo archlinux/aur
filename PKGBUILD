@@ -1,7 +1,7 @@
 # Maintainer: windx-foobar <bezalkogolnycoder at gmail dot com>
 
 pkgname='mts-linkchats'
-pkgver=0.91.0
+pkgver=0.92.0
 pkgrel=2
 pkgdesc='MTS Linkchats desktop application based on Electron and React'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('custom:proprietary')
 url='https://mts-link.ru'
 source=("https://apps.webinar.ru/weteams/linkchats-desktop.tar.gz"
   "${pkgname}.desktop")
-b2sums=('96f92b86868896f5040d39b3024dcc3090d3a83f57b03d91e8dedf7eb1efe5250cc6d5fb774f403982a1c6c75f895488f73f08358d8d9d61525d56900b10afdd'
+b2sums=('7be26cbb54571698b0706c9c5f674f7e1a70e1ab734242c0e2756359548248cc08408a9f6a708186985b4a61785eb2e59918e248a2ba63e534b4baf2fd3d0097'
   'SKIP')
 provides=("${pkgname}")
 
