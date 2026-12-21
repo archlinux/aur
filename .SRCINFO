@@ -1,14 +1,14 @@
 pkgbase = openssl-tpm2-engine
 	pkgdesc = OpenSSL engine & provider for TPM-backed keys using IBM's TPM2 software stack
 	pkgver = 4.4.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://git.kernel.org/pub/scm/linux/kernel/git/jejb/openssl_tpm2_engine.git
 	arch = x86_64
 	license = LGPL2.1
 	checkdepends = swtpm
 	makedepends = git
 	makedepends = help2man
-	depends = openssl
+	depends = openssl-3
 	depends = ibm-tss
 	source = openssl-tpm2-engine::git+https://git.kernel.org/pub/scm/linux/kernel/git/jejb/openssl_tpm2_engine.git#tag=v4.4.3?signed
 	validpgpkeys = D5606E73C8B46271BEAD9ADF814AE47C214854D6
@@ -19,4 +19,3 @@ pkgname = openssl-tpm2-engine
 pkgname = openssl-tpm2-engine-alias
 	pkgdesc = 'tpm2' alias for openssl-tpm2-engine as drop-in replacement for tpm2-openssl
 	depends = openssl-tpm2-engine
-	conflicts = tpm2-openssl
