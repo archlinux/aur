@@ -1,6 +1,6 @@
 pkgbase = yutu-git
 	pkgdesc = CLI, MCP server, and AI agent to automate YouTube workflows (git version)
-	pkgver = r874.bd55c29
+	pkgver = r894.f9c85b4
 	pkgrel = 1
 	url = https://github.com/eat-pray-ai/yutu
 	arch = x86_64
