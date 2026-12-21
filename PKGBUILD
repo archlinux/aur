@@ -3,18 +3,21 @@
 
 _pkgname=libratbag
 pkgname=libratbag-git
-pkgver=0.11.r7.47cc5fc
+pkgver=0.18.r30.f77322f9
 pkgrel=1
 pkgdesc='A DBus daemon to configure gaming mice - git version'
 arch=('x86_64')
 url='https://github.com/libratbag/libratbag'
 license=('MIT')
-depends=('glib2' 'libevdev' 'libudev.so' 'libunistring' 'json-glib' 'python' 'python-evdev')
+depends=('glib2' 'libevdev' 'libudev.so' 'libunistring' 'json-glib'
+         'python' 'python-evdev' 'python-gobject')
 optdepends=('linux: Linux 5.2 is required for Logitech wireless devices')
 makedepends=('meson' 'swig' 'git' 'python-sphinx' 'python-sphinx_rtd_theme')
 checkdepends=('check' 'valgrind' 'python-gobject' 'python-lxml')
-source=('git+https://github.com/libratbag/libratbag.git')
-sha512sums=('SKIP')
+source=('git+https://github.com/libratbag/libratbag.git'
+        'black-format.patch')
+sha512sums=('SKIP'
+            '2dbc57847a9c0dd0172a3575863cb7b2aa8a944439a48dbdf743c63bb407a69496f51536d31f8c2b6d1ef5e70966c19c3e1428a3c99c0920ccc90a5b3b0c40dd')
 provides=('libratbag' "libratbag=$pkgver" 'ratbagd' 'liblur')
 conflicts=('libratbag' 'ratbagd' 'liblur')
 
@@ -28,6 +31,7 @@ prepare() {
   cd "$srcdir/$_pkgname"
 
   sed -i 's|sphinx-build3|sphinx-build|' doc/meson.build
+  patch -d "$srcdir/libratbag" -Np1 -i "$srcdir/black-format.patch"
 }
 
 build() {
@@ -44,9 +48,9 @@ build() {
   fi
 
   arch-meson .. \
-  	-Dsystemd-unit-dir=/usr/lib/systemd/system \
-  	-Ddocumentation=true \
-  	-Dtests="$check"
+	-Dsystemd-unit-dir=/usr/lib/systemd/system \
+	-Ddocumentation=true \
+	-Dtests="$check"
 
   ninja
 }
@@ -63,6 +67,9 @@ package() {
   cd "$srcdir/$_pkgname"
   
   cd build
+
+  # remove Sphinx cache files
+  rm -rf doc/html/.doctrees
 
   DESTDIR="$pkgdir" ninja install
 
