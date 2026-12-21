@@ -21,7 +21,7 @@ pkgver() {
 
 prepare() {
     cd "$pkgname"
-    git submodule update --init --recursive
+    git submodule update --init --recursive --depth 1
 }
 
 build() {
