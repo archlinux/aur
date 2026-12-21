@@ -1,7 +1,7 @@
 # Maintainer: dec05eba <dec05eba@protonmail.com>
 
 pkgname=quickmedia
-pkgver=r1473.ef7fd3d
+pkgver=r1474.8cea72f
 pkgrel=1
 pkgdesc='A rofi inspired native client for web services. Supports youtube, peertube, lbry, soundcloud, nyaa.si, 4chan, matrix, saucenao, hotexamples, anilist, dramacool and several manga sites.'
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
 )
 noextract=("twemoji-2.tar.gz")
 sha512sums=(
-    '97b363073a3937254fcc109fe96733d3cec616a5caf7519c9532841950411eb00bb4c2fd33038e75db7baddc6c1f4cb550726ca95b5bd844115acf8006cdd16d'
+    '338abdb618e707a01bcc06dab61a47637e1d0ea5f7881a016e6369b101788751d457615336020c816e7627833460619801e8e2556de6a0a1bb306397f9b37cc9'
     'a3c7a268bd48bd79b6bfc771affd56d71ffd78ba4df8e2a9e1783162a78c1f053c408e02f4d49ca96eee6a0a19b8cfc85197ad40d497cd89934b8311dcfebe2b'
 )
 
