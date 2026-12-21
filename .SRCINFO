@@ -7,7 +7,6 @@ pkgbase = disco-parrot-git
 	license = MIT
 	makedepends = git
 	makedepends = make
-	makedepends = qt6-base
 	depends = layer-shell-qt
 	depends = qt6-base
 	provides = disco-parrot
