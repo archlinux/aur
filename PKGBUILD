@@ -2,7 +2,7 @@
 # Maintainer: Infisical, Inc <support@infisical.com>
 
 pkgname='infisical-bin'
-pkgver=0.46.3
+pkgver=0.46.4
 pkgrel=1
 pkgdesc='The official Infisical CLI'
 url='https://infisical.com'
@@ -11,17 +11,17 @@ license=('MIT')
 provides=('cli')
 conflicts=('cli')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.3/cli_0.46.3_linux_arm64.tar.gz")
-sha256sums_aarch64=('1b0c13eda3289fd2056e1e1182e3f4eb576faa11b687caa0b9fe69a69fff39ac')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.4/cli_0.46.4_linux_arm64.tar.gz")
+sha256sums_aarch64=('f3462b46d1d3025bbdcdf55a25a7f00b6b3b06962d08c456739919d490b9514a')
 
-source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.3/cli_0.46.3_linux_armv7.tar.gz")
-sha256sums_armv7h=('3c7d9ca1a91ba28e4d3bd1d566a3ba9bdbb6c4a1fab2061c56dd62594bda6b94')
+source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.4/cli_0.46.4_linux_armv7.tar.gz")
+sha256sums_armv7h=('b6bff15d400b8595e046298fa722b8e37a5bc2777b5a2f891d37c696c26097c7')
 
-source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.3/cli_0.46.3_linux_386.tar.gz")
-sha256sums_i686=('92eb3a0cb8a35659c92e74fdbfd49858bf816dc458fdc370ec2aadd5cdf43a79')
+source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.4/cli_0.46.4_linux_386.tar.gz")
+sha256sums_i686=('4eb51da2fbe1265464a7b04b27c448b18259bf83ccaea5c3e848f626d4fbfa33')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.3/cli_0.46.3_linux_amd64.tar.gz")
-sha256sums_x86_64=('02796ba189f44a26d5cbbcb8e00839db1a81201a560c5cc6d1447e9627026c02')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Infisical/cli/releases/download/v0.46.4/cli_0.46.4_linux_amd64.tar.gz")
+sha256sums_x86_64=('552379d791af8b1ee1857caeaaddca2ec562ca0b1e20590608b7fdbbf9cca269')
 
 package() {
   # bin
