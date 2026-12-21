@@ -1,6 +1,6 @@
 pkgbase = bazel-diff-bin
 	pkgdesc = Determine impacted Bazel targets between two revisions (prebuilt)
-	pkgver = 86.0.0
+	pkgver = 87.0.0
 	pkgrel = 1
 	url = https://github.com/Tinder/bazel-diff
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = bazel-diff-bin
 	license = BSD-3-Clause
 	optdepends = bazel: generate target hashes of a workspace
 	optdepends = git: partial graph hashing and the serve command
-	provides = bazel-diff=86.0.0
+	provides = bazel-diff=87.0.0
 	conflicts = bazel-diff
-	source = bazel-diff-86.0.0-LICENSE::https://raw.githubusercontent.com/Tinder/bazel-diff/v86.0.0/LICENSE
+	source = bazel-diff-87.0.0-LICENSE::https://raw.githubusercontent.com/Tinder/bazel-diff/v87.0.0/LICENSE
 	sha256sums = 74ea95dab7744942b7fdbb94e296bc1c391862a62081c092d965cd873c0457ed
-	source_x86_64 = bazel-diff-rust-86.0.0-x86_64::https://github.com/Tinder/bazel-diff/releases/download/v86.0.0/bazel-diff-rust-linux-amd64
-	sha256sums_x86_64 = e843b9d2eb5e7cd123aee8cccfc23cb01a0c87ad442081e0964f6ca69727359e
-	source_aarch64 = bazel-diff-rust-86.0.0-aarch64::https://github.com/Tinder/bazel-diff/releases/download/v86.0.0/bazel-diff-rust-linux-arm64
-	sha256sums_aarch64 = 8d097c1fa028c45610c26d133e9bc04c2d0b33f1c3226443697b692be43f1119
+	source_x86_64 = bazel-diff-rust-87.0.0-x86_64::https://github.com/Tinder/bazel-diff/releases/download/v87.0.0/bazel-diff-rust-linux-amd64
+	sha256sums_x86_64 = 9c99f09a83d5afcfeac816e0c0ff5d4ddaee207a878ee9a0916d2a113a0a850a
+	source_aarch64 = bazel-diff-rust-87.0.0-aarch64::https://github.com/Tinder/bazel-diff/releases/download/v87.0.0/bazel-diff-rust-linux-arm64
+	sha256sums_aarch64 = 25b3fa410aedb1560c8d82167248759ee6d3db92b138cc858f8fc308b75d46d6
 
 pkgname = bazel-diff-bin
