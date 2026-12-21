@@ -15,6 +15,7 @@ pkgbase = waft-git
 	depends = gtk4
 	depends = libadwaita
 	depends = gtk4-layer-shell
+	depends = libpipewire
 	optdepends = brightnessctl: laptop backlight control (brightness plugin)
 	optdepends = ddcutil: external monitor brightness control (brightness plugin)
 	optdepends = networkmanager: WiFi/Ethernet/VPN management (networkmanager plugin)

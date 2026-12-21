@@ -5,7 +5,7 @@ pkgdesc="Waft central daemon and plugin ecosystem (entity-based Wayland desktop 
 arch=('x86_64' 'aarch64')
 url="https://github.com/readyplayernan/waft"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'dbus' 'gtk4' 'libadwaita' 'gtk4-layer-shell')
+depends=('gcc-libs' 'glibc' 'dbus' 'gtk4' 'libadwaita' 'gtk4-layer-shell' 'libpipewire')
 makedepends=('cargo' 'git' 'rust')
 optdepends=(
   'brightnessctl: laptop backlight control (brightness plugin)'
@@ -64,7 +64,7 @@ build() {
 
   mapfile -t _plugin_bins < <(_discover_plugin_bins)
 
-  local bin_args=(--bin waft --bin waft-overview --bin waft-settings --bin waft-launcher)
+  local bin_args=(--bin waft --bin waft-overview --bin waft-settings --bin waft-launcher --bin waft-activity-viewer)
   local b
   for b in "${_plugin_bins[@]}"; do
     bin_args+=(--bin "$b")
