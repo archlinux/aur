@@ -1,6 +1,6 @@
 # Maintainer: lightjunction
 pkgname=lab-safety-system-bin
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Prebuilt laboratory safety management information system (zero-config setup)"
 arch=('x86_64')
@@ -39,7 +39,7 @@ sha256sums=(
   '304768226126ec5d377514979e00efe4c73158d343bf516251afc6ee8601fe8b'
 )
 sha256sums_x86_64=(
-  '03d29645cc694504f0cefc416d61c25e4a4ecccf91e6c3fca7923ccd10be582f'
+  'f30ab8f63fe9d1b23fa2926b53d84ba86166e71eb6e351ea7a02d01c603ee03d'
 )
 
 package() {
