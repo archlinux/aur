@@ -1,6 +1,6 @@
 pkgbase = iput-git
 	pkgdesc = iPod sync tool for music and music videos
-	pkgver = 0.1.9.r0.g33dfda4130bf
+	pkgver = 0.1.13.r0.g29c1f74580a0
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/iput
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = iput-git
 	depends = glib2
 	depends = udisks2
 	depends = noto-fonts-cjk
+	depends = ttf-liberation
 	optdepends = xdg-desktop-portal: choose folders and cover images in the app
 	optdepends = xdg-desktop-portal-gtk: file chooser for GTK-based desktops
 	optdepends = xdg-desktop-portal-kde: file chooser for KDE Plasma
