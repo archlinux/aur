@@ -1,0 +1,18 @@
+pkgbase = disco-parrot-git
+	pkgdesc = Disco Elysium quote on your wayland wallpaper
+	pkgver = 0.1.0.r2.f820fb2
+	pkgrel = 1
+	url = https://github.com/arduinocc04/disco-parrot
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = make
+	makedepends = qt6-base
+	depends = layer-shell-qt
+	depends = qt6-base
+	provides = disco-parrot
+	conflicts = disco-parrot
+	source = disco-parrot::git+https://github.com/arduinocc04/disco-parrot.git
+	md5sums = SKIP
+
+pkgname = disco-parrot-git
