@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=crossdesk-server-bin
-pkgver=1.1.55
+pkgver=1.1.57
 pkgrel=1
 pkgdesc="Relay server for CrossDesk remote desktop"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/kunkund
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/crossdesk_server-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/crossdesk_server-linux-arm64")
 sha256sums=('ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1')
-sha256sums_x86_64=('f9913c1efb755a834b5bd8e07eae1bdc7311c218a3d137bc9b3b5f02f9188bbc')
-sha256sums_aarch64=('12036f808cd9f5b5734889426a841d5773360ded290b83b4bf129fffd2bc7e25')
+sha256sums_x86_64=('bca7ed94dbe0c4dfba6339f567914faeb72ee7f5ef699aeaee6e5ea6fe002d97')
+sha256sums_aarch64=('13fc44d3f34e349c04bd1a84a8f29146f9dea1d908f2e3a234323c64b77d7071')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/crossdesk_server"
