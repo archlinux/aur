@@ -1,7 +1,7 @@
 pkgbase = edisyn-bin
 	pkgdesc = A cross-platform synthesizer patch editor library
 	pkgver = 38
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/eclab/edisyn/
 	arch = i686
 	arch = x86_64
@@ -15,6 +15,6 @@ pkgbase = edisyn-bin
 	source = edisyn.sh
 	sha256sums = 1289c219c96432dda9780cae74cbfcb37b7dcdb84ef77b985c944ccac5b64cb0
 	sha256sums = 6545bfc5fb5e41d1f6917c0c40145f8168c5d205a70ad1fb6810cf57c68fb618
-	sha256sums = 21af7c783d92f63d28a49663b688c4e9b5a6f8797640b2c1f88c8f4e589170b0
+	sha256sums = 71de48697a7777fdb8ca9a9bdf774eb7e1cc5a9b3dd3b586dd5b247170d7c3ab
 
 pkgname = edisyn-bin

@@ -3,7 +3,7 @@
 _pkgname=edisyn
 pkgname=$_pkgname-bin
 pkgver=38
-pkgrel=1
+pkgrel=2
 pkgdesc='A cross-platform synthesizer patch editor library'
 arch=(i686 x86_64)
 url='https://github.com/eclab/edisyn/'
@@ -17,7 +17,7 @@ source=("$_pkgname-$pkgver.jar::https://people.cs.gmu.edu/~eclab/projects/$_pkgn
 noextract=("$_pkgname-$pkgver.jar")
 sha256sums=('1289c219c96432dda9780cae74cbfcb37b7dcdb84ef77b985c944ccac5b64cb0'
             '6545bfc5fb5e41d1f6917c0c40145f8168c5d205a70ad1fb6810cf57c68fb618'
-            '21af7c783d92f63d28a49663b688c4e9b5a6f8797640b2c1f88c8f4e589170b0')
+            '71de48697a7777fdb8ca9a9bdf774eb7e1cc5a9b3dd3b586dd5b247170d7c3ab')
 
 package() {
   install -vDm 644 "$srcdir"/$_pkgname-$pkgver.jar \
