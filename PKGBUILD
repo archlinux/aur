@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=ptah-bin
 _pkgname=Ptah
-pkgver=2.1.3
+pkgver=2.1.4
 _electronversion=44
 pkgrel=1
 pkgdesc="An Electron desktop for Claude, Codex, and the coding CLIs already on your machine."
@@ -30,10 +30,10 @@ options=(
 	'!strip'
 	'!emptydirs'
 )
-sha256sums=('4b1e24ebd90ee6dd14abc1a9615094881a2c306c6f050e7946e358899e544495'
-			'5ab364f1934f7d5fb85fc140fa353f2b319cc70a5d2a4732287e5bcd0501d636'
-			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('19bc6dff9a0ab84326cf1ab01d4374c3dc540f8afde4a4cfb095aab818e20282'
+            '5ab364f1934f7d5fb85fc140fa353f2b319cc70a5d2a4732287e5bcd0501d636'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
