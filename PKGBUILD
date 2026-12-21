@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=quosparr-bin
-pkgver=1.13.6
+pkgver=1.13.7
 pkgrel=1
 pkgdesc='Native desktop tray monitor for AI quotas, session usage and costs'
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ sha256sums=('d2c535ac87269936489c905af000254cd08025010c6d9ea7dba7a7990b9b6a61'
             '6f2f21c5f8db34635d31848e9ff831d5dc421bb83ffc9d37f82651364047ae58'
             '2a01584463645eae170d2baceaba17c97912d4249bf511bbebd193a2ecd53e7f'
             '3eecfd3f22fa4b71e4043b5575c26818372489e97963c037a57c20fc4dead602')
-sha256sums_x86_64=('58fb2b485527d6853c100ad25f5ceceb70846520e6aed9794181b116f5dff151')
-sha256sums_aarch64=('7a15d69f29f9799aee4fff701710779543e45f7dcba3e367cf41c3844f909844')
+sha256sums_x86_64=('e143cf559e96f6158cc33205f0e49e947d4b6e940acab03bfb960499e0dc5b39')
+sha256sums_aarch64=('dd5664fdaa2c51813d2c52393c42e147df777bf07e81ce2e9952bb579e51b95c')
 
 package() {
     install -Dm755 quosparr libmygo-sqlite3.so -t "$pkgdir/usr/lib/quosparr/"
