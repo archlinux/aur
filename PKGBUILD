@@ -4,21 +4,22 @@
 # crumBS as /usr/bin/crumbs, so it conflicts with that one.
 pkgname=crum-bs
 _pkgname=crumbs
-pkgver=0.9.6
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Find and remove app leftovers, caches and system bloat"
 arch=('x86_64')
 url="https://github.com/asafelobotomy/crumbs"
 license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc')
-optdepends=('uq: the Storage and cleanup page in Settings and an "Uninstall…" entry in the app menus')
+optdepends=('uq: the Storage and cleanup page in Settings and an "Uninstall…" entry in the app menus'
+            'libnotify: the low-space warning')
 makedepends=('cargo')
 conflicts=('crumbs')
 # Rust's own LTO is set in the release profile.
 options=('!lto')
 # The release uploads this tarball (git archive of the tag).
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
-sha256sums=('87936e2ecc3ab822c43afac16b145d26633cfb62b0f67afa2972d9fa24d02a85')
+sha256sums=('a0c644092a78943d79a9bd25a2fee8c2f2b94417a01b1bcf4ec56fc8f6a48ce7')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -57,5 +58,7 @@ package() {
     install -Dm644 -t "$pkgdir/usr/share/uq/launcher/actions" uq/launcher/actions/*.appaction
     # Dolphin's "Uninstall with crumbs…" on AppImages and launchers.
     install -Dm644 packaging/kio/crumbs-uninstall.desktop "$pkgdir/usr/share/kio/servicemenus/crumbs-uninstall.desktop"
+    # The low-space warning: off until someone switches it on.
+    install -Dm644 packaging/systemd/crumbs-watch.service "$pkgdir/usr/lib/systemd/user/crumbs-watch.service"
     install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/crumbs" uq/pages/crumbs/*
 }
