@@ -5,7 +5,7 @@
 
 pkgname=myxterm
 pkgver=0.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source SSH client and connection manager (MobaXterm alternative)"
 arch=('x86_64')
 url="https://myxterm.org"
@@ -33,7 +33,10 @@ build() {
   # agents: the MCP server preview, built into upstream's Linux releases; off until enabled in Settings.
   cargo build --frozen --release -p myxterm-desktop --no-default-features --features agents
   cargo build --frozen --release -p myxterm-vnc-engine
-  cargo build --frozen --release --manifest-path engines/rdp-engine/Cargo.toml --target-dir target
+  # The RDP engine is its own workspace: crates it uses from the main tree would carry absolute
+  # $srcdir paths in panic locations. Remap them to relative ones.
+  RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/$pkgname/=" \
+    cargo build --frozen --release --manifest-path engines/rdp-engine/Cargo.toml --target-dir target
 }
 
 package() {

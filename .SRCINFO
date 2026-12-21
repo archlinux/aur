@@ -1,7 +1,7 @@
 pkgbase = myxterm
 	pkgdesc = Open-source SSH client and connection manager (MobaXterm alternative)
 	pkgver = 0.1.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://myxterm.org
 	arch = x86_64
 	license = Apache-2.0
