@@ -1,7 +1,7 @@
 pkgbase = pengvin-git
-	pkgdesc = Native Linux runner for an Xbox Series X|S title dump (AMD RDNA GPUs, AVX2 CPUs)
+	pkgdesc = Run an Xbox Series title natively on Linux
 	pkgver = 0.3.0.r25.gbd66bed
-	pkgrel = 2
+	pkgrel = 3
 	url = https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b
 	arch = x86_64
 	license = GPL-3.0-or-later
