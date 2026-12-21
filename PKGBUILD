@@ -2,7 +2,7 @@
 # Installs the prebuilt Linux binary from the GitHub release (no compiling).
 pkgname=gputube-bin
 _name=gputube
-pkgver=0.54.0
+pkgver=0.55.0
 pkgrel=1
 pkgdesc='Lightweight, configurable YouTube desktop client: GPUI, embedded mpv, yt-dlp (prebuilt binary)'
 arch=('x86_64')
@@ -16,10 +16,12 @@ provides=("$_name" 'unbloatedtube' 'unbloated-youtube')
 conflicts=("$_name")
 options=('!strip')
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('9ea2e8080ae12987075ac37b2256ed19c6f86f71a9ff5b677438e7b5e21fc62d')
+sha256sums=('f438d47fc7f47c3e558372aad569e436cd410a343578b384c43e9cc37df16283')
 
 package() {
   cd "$_name-$pkgver-x86_64-linux"
+  install -Dm755 sabr-probe "$pkgdir/usr/bin/sabr-probe"
+  install -Dm644 sabr-probe.LICENSE "$pkgdir/usr/share/licenses/$pkgname/sabr-probe.LICENSE"
   install -Dm755 "$_name" "$pkgdir/usr/bin/$_name"
   # Old command names, so key bindings and scripts keep working.
   ln -s "$_name" "$pkgdir/usr/bin/ubt"
