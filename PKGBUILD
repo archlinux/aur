@@ -2,7 +2,7 @@
 
 pkgname=jikkou-bin
 _pkgname=jikkou
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Open Source Resource as Code framework for Apache Kafka"
 arch=("x86_64")
@@ -13,7 +13,7 @@ conflicts=('jikkou')
 source=("https://github.com/streamthoughts/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-${CARCH}.tar.gz")
 depends=('zlib')
 
-b2sums=('2770b228e0aead4b706e53230492a2a109473724860ed13cdfbc0f5182ec70c42640ffb3aedcc8ef0baf32963bfccf86644288e0d311ade471e275c77fe08d27')
+b2sums=('22a24cdaacfc9fa2da46428168301a7c20ce620a9c2de9ce57e91ee23a3fa41208ccc39e99162b5e44a6faa07454937161238e70bb832e490b4023e6d607d55a')
 
 package() {
     cd "$srcdir/${_pkgname}-${pkgver}-linux-${CARCH}/"
