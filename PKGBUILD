@@ -1,6 +1,6 @@
 # Maintainer: crowforkotlin <crowforkotlin@gmail.com>
 pkgname=wasmline-ui-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='AOT build, compatibility matrix and Wasm analysis platform for wasmline (prebuilt)'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 provides=('wasmline-ui')
 conflicts=('wasmline-ui')
 source=("$url/releases/download/v$pkgver/wasmline-ui-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('d6b9ab7b4b27169c37121e1f0f2dec22797a5b6048acd545a432f91fe184edb0')
+sha256sums=('59bb78d881381c8015b9cfc044e4c9277f3404bdec1472054ae5d694d80f09ab')
 noextract=("wasmline-ui-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 options=('!strip' '!debug')
 
