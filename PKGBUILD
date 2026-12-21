@@ -2,7 +2,7 @@
 
 pkgname=shorin-pac-git
 _pkgname=shorin-pac
-pkgver=r52.b3d7983
+pkgver=r56.02156c8
 pkgrel=1
 pkgdesc="Simple fzf-based TUI to install/remove pacman, AUR and Flatpak packages on Arch, with AI-assisted AUR review and leftover cleanup"
 arch=('any')
@@ -13,7 +13,7 @@ makedepends=('git')
 install="${_pkgname}.install"
 optdepends=(
     'flatpak: list, install and remove Flatpak apps in pac / pacr'
-    'trash-cli: send leftovers to the trash instead of deleting'
+    'trash-cli: trash backend for leftovers when gio is not available'
     'claude-code: AI backend via the claude CLI subscription'
     'opencode: AI backend via the opencode CLI'
     'litemiyu-bin: AI backend via LiteMiyu, and import of LiteMiyu provider settings'
@@ -57,7 +57,7 @@ complete -c pac -l check -s c -d 'Review AUR packages only'
 complete -c pac -l upgrade -s u -d 'Upgrade repo and AUR packages'
 complete -c pac -l refresh -s y -d 'Force refresh AUR cache and Flatpak app list'
 complete -c pac -l ai -r -d 'AI provider[:model] for this run'
-complete -c pac -l no-ai -d 'Disable AI for this run (install without review)'
+complete -c pac -l no-ai -d 'Disable AI for this run (no AUR review, ask before each build)'
 FISH
     cat << 'FISH' > "${pkgdir}/usr/share/fish/vendor_completions.d/pacr.fish"
 complete -c pacr -f

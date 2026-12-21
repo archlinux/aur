@@ -1,6 +1,6 @@
 pkgbase = shorin-pac-git
 	pkgdesc = Simple fzf-based TUI to install/remove pacman, AUR and Flatpak packages on Arch, with AI-assisted AUR review and leftover cleanup
-	pkgver = r52.b3d7983
+	pkgver = r56.02156c8
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-pac
 	install = shorin-pac.install
@@ -15,7 +15,7 @@ pkgbase = shorin-pac-git
 	depends = pacman
 	depends = sudo
 	optdepends = flatpak: list, install and remove Flatpak apps in pac / pacr
-	optdepends = trash-cli: send leftovers to the trash instead of deleting
+	optdepends = trash-cli: trash backend for leftovers when gio is not available
 	optdepends = claude-code: AI backend via the claude CLI subscription
 	optdepends = opencode: AI backend via the opencode CLI
 	optdepends = litemiyu-bin: AI backend via LiteMiyu, and import of LiteMiyu provider settings
