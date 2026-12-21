@@ -1,0 +1,15 @@
+post_install() {
+  cat <<'EOF'
+==> 启用二简开关：在 Rime 用户文件夹的 rime_ice.custom.yaml 里加入
+
+      patch:
+        __include: rime_ice_erjian:/patch
+
+    双拼方案改用对应的 custom 文件，如 double_pinyin_flypy.custom.yaml。
+    然后重新部署 Rime。详见 /usr/share/doc/rime-ice-erjian/README.md
+EOF
+}
+
+post_upgrade() {
+  echo "==> 二简转换表已更新，重新部署 Rime 后生效。"
+}
