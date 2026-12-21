@@ -1,36 +1,43 @@
-# Maintainer: pavel.finkelshtein@gmail.com <asm0dey>
-pkgname=askgit-bin
-pkgver=0.5.0
-pkgrel=2
-epoch=
-pkgdesc="Query git repositories with SQL. Generate reports, perform status checks, analyze codebases."
-arch=("x86_64")
-url="https://github.com/askgitdev/askgit"
-license=("MIT")
-groups=()
-depends=("pcre" "openssl")
-makedepends=()
-checkdepends=()
-optdepends=()
-provides=()
-conflicts=(mergestat-bin)
-replaces=()
-backup=()
-options=()
-install=
-changelog=
-source=("askgit-$pkgver.tar.gz::https://github.com/mergestat/mergestat/releases/download/v$pkgver/mergestat-linux-amd64.tar.gz"
-	"https://raw.githubusercontent.com/mergestat/mergestat/main/LICENSE")
-sha256sums=('18bbd785265e25bae895a600746db574950da953d72b60f63826ca41b0056c12'
-'526fbd13526ae2cc7eade7fc3360c8675f1ce31225fd4057b031f9ff2cfc6434')
-noextract=()
-validpgpkeys=()
+# Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
+
+_gitauthor=patrickdevivo
+_gitname=askgit
+_appname=${_gitname}
+pkgname=${_appname}-bin
+pkgdesc="Query local Git history with SQL"
+
+pkgver=1.1.0
+pkgrel=1
+_gitversion=v${pkgver}
+
+arch=('x86_64' 'aarch64')
+_barch=('x86_64-unknown-linux-gnu' 'aarch64-unknown-linux-gnu')
+
+_ghurl="https://github.com/${_gitauthor}/${_gitname}"
+_ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
+url=${_ghurl}
+
+license=('MIT')
+
+provides=("${_appname}")
+conflicts=("${pkgname%-bin}")
+
+depends=('glibc' 'libgcc' 'libstdc++' 'git')
+
+options=('!strip')
+
+source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
+source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
+sha256sums_x86_64=('481cdd28a6ef556bf4e2ab0c525a561a1201eecab4a7fc528629c913ba36dda2')
+sha256sums_aarch64=('d6c2ad75c38a4a93f901bceecc8184c4825958403a9652e170e2f4c905beee2a')
+
 
 package() {
-	install -Dm 755 "$srcdir/mergestat" "$pkgdir/usr/bin/mergestat"
-	mkdir -p "$pkgdir/usr/lib"
-	ln -s /usr/lib/libpcre.so "$pkgdir"/usr/lib/libpcre.so.3
-    ln -s /usr/bin/mergestat "$pkgdir/usr/bin/askgit"
-    install -Dm 644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/askgit-bin/LICENSE"
+	cd "${srcdir}/" || exit
 
+	install -Dm755 "${_appname}" "${pkgdir}/usr/bin/${_appname}"
+
+	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+
+	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

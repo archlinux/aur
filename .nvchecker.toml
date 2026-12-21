@@ -1,0 +1,5 @@
+[askgit-bin]
+source = "github"
+github = "patrickdevivo/askgit"
+use_latest_release = true
+prefix = "v"
