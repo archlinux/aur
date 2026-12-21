@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=crypt-desktop-bin
-pkgver=0.2.2
+pkgver=0.2.6
 pkgrel=1
 pkgdesc="Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ options=('!strip' '!debug')
 # Upstream serves the artifact from a content-addressed path, so one sha256 is both the URL
 # component and the checksum. A version bump edits pkgver and the two hashes together; prepare()
 # fails the build when they disagree.
-_sha_x86_64=c13e82c68205693cfdb45524a109882e0f2f0b633ba75c5e434c6fd927cabc87
-_sha_aarch64=8ed1f7cd843d526ba3c06f9b339f1cc1daee1dd0a7b86e57ae3d5e5754ce14e1
+_sha_x86_64=bcdada8a8fc846c4f9de83737308559309ff968bbb6c06c3fee07ec4c61861d6
+_sha_aarch64=807cb9dbbed5470603ad82bf09e8ae535c52ba3e011206728cd1a84146571740
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://anoma.ly/release/crypt/files/${_sha_x86_64}/Crypt-linux-x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://anoma.ly/release/crypt/files/${_sha_aarch64}/Crypt-linux-arm64.deb")
