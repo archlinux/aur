@@ -109,8 +109,10 @@ package_linux-mnt-reform-rc-bin() {
   install -Dm755 "$srcdir/mnt-reform-rc-initramfs.sh" \
     "$pkgdir/usr/lib/linux-mnt-reform-rc-bin/mnt-reform-rc-initramfs.sh"
 
-  install -Dm644 "$srcdir/mnt-reform-display.conf" \
-    "$pkgdir/usr/lib/dracut/dracut.conf.d/40-mnt-display-rc.conf"
+  if [[ "${CARCH}" == aarch64 ]]; then
+    install -Dm644 "$srcdir/mnt-reform-display.conf" \
+      "$pkgdir/usr/lib/dracut/dracut.conf.d/40-mnt-display-rc.conf"
+  fi
 }
 
 package_linux-mnt-reform-rc-bin-headers() {
