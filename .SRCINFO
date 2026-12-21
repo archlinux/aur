@@ -1,7 +1,7 @@
 pkgbase = marqueeplayer-bin
 	pkgdesc = Music player for local libraries, Plex and Subsonic, with a focus on album art (prebuilt)
 	pkgver = 2026.12.20.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/OffbeatDX/MarqueePlayer
 	arch = x86_64
 	license = GPL-3.0-or-later

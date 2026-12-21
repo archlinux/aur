@@ -1,7 +1,7 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=marqueeplayer-bin
 pkgver=2026.12.20.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Music player for local libraries, Plex and Subsonic, with a focus on album art (prebuilt)"
 arch=('x86_64')
 url="https://github.com/OffbeatDX/MarqueePlayer"
@@ -43,6 +43,9 @@ package() {
     for file in share/applications/"$_id.desktop" share/metainfo/"$_id.metainfo.xml" \
                 share/icons/hicolor/*/apps/"$_id.png" share/doc/marquee-player/{README.md,LICENSE.txt,THIRD-PARTY-NOTICES.txt}; do
         install -Dm644 "$file" "$pkgdir/usr/$file"
+    done
+    for file in "$pkgdir"/usr/share/icons/hicolor/*/apps/"$_id.png"; do
+        ln -s "$_id.png" "${file%/*}/marqueeplayer.png"
     done
     if [[ $pkgver == 2026.12.19.1 ]]; then
         sed -i "/<project_license>/a\\  <url type=\"homepage\">$url</url>" "$pkgdir/usr/share/metainfo/$_id.metainfo.xml"
