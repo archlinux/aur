@@ -4,7 +4,7 @@
 
 _pkgname="vita3k"
 pkgname="$_pkgname-git"
-pkgver=r4225.99ec7cad6
+pkgver=r4713.187b09ede
 pkgrel=1
 pkgdesc="Experimental PlayStation Vita emulator"
 arch=('x86_64')
@@ -42,6 +42,7 @@ source=(
 	"vita3k-qt-translations.zip"::"https://github.com/nishinji/vita3k_translations/releases/latest/download/vita3k-qt-translations.zip"
 
 	# submodules for vita3k
+	'7zip'::'git+https://github.com/ip7z/7zip.git'
 	'SPIRV-Cross'::'git+https://github.com/KhronosGroup/SPIRV-Cross.git'
 	'VulkanMemoryAllocator-Hpp'::'git+https://github.com/YaaZ/VulkanMemoryAllocator-Hpp.git'
 	'capstone'::'git+https://github.com/aquynh/capstone.git'
@@ -96,6 +97,7 @@ sha256sums=(
 	'889982c3350282912181d0408a5dc60b045d6bd677f275f7c5e9fe7ea84c9acb'
 	'SKIP' # Translations
 
+	'SKIP' # 7zip
 	'SKIP' # SPIRV-Cross
 	'SKIP' # VulkabnMemoryAllocator-Hpp
 	'SKIP' # capstone
@@ -157,6 +159,7 @@ prepare() {
 	(
 		# submodules for vita3k
 		local -A _submodules=(
+			['7zip']='external/7zip'
 			['SPIRV-Cross']='external/SPIRV-Cross'
 			['VulkanMemoryAllocator-Hpp']='external/VulkanMemoryAllocator-Hpp'
 			['capstone']='external/capstone'
