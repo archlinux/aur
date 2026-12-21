@@ -1,6 +1,6 @@
 pkgbase = kw1281test-bin
 	pkgdesc = Test tool for the VW KW1281 diagnostic protocol
-	pkgver = 1.0.17
+	pkgver = 1.0.18
 	pkgrel = 1
 	url = https://github.com/gmenounos/kw1281test
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = kw1281test-bin
 	provides = kw1281test
 	conflicts = kw1281test
 	options = !debug
-	source = kw1281test-bin-1.0.17-LICENSE::https://raw.githubusercontent.com/gmenounos/kw1281test/v1.0.17/LICENSE.txt
+	source = kw1281test-bin-1.0.18-LICENSE::https://raw.githubusercontent.com/gmenounos/kw1281test/v1.0.18/LICENSE.txt
 	sha256sums = 6643da0f8a3756988ad9505e8ad972376bc4a86acc570bdee6eb9cd0ad6a90cf
-	source_x86_64 = kw1281test-bin-1.0.17-x86_64.zip::https://github.com/gmenounos/kw1281test/releases/download/v1.0.17/kw1281test_1.0.17_Linux-x64.zip
-	sha256sums_x86_64 = 32a55ae53d4b23c9da8fcb0ee4b98e1b4fe83b95642dfd75a15fc7d82a6b857e
-	source_aarch64 = kw1281test-bin-1.0.17-aarch64.zip::https://github.com/gmenounos/kw1281test/releases/download/v1.0.17/kw1281test_1.0.17_Linux-Arm64.zip
-	sha256sums_aarch64 = 62462a79335f2266f5c7acf5f82d4ba6bc148fc5a39b98061f345dadda50769b
+	source_x86_64 = kw1281test-bin-1.0.18-x86_64.zip::https://github.com/gmenounos/kw1281test/releases/download/v1.0.18/kw1281test_1.0.18_Linux-x64.zip
+	sha256sums_x86_64 = 07f9bc7d5dd8cdb125754a9b3c00fb96946401c1e83dba5ca98fc3753c3a5fcf
+	source_aarch64 = kw1281test-bin-1.0.18-aarch64.zip::https://github.com/gmenounos/kw1281test/releases/download/v1.0.18/kw1281test_1.0.18_Linux-Arm64.zip
+	sha256sums_aarch64 = 05aa79fb5c9f10a32518776fa7a6e3139153996deb7724fbf5ff58256140c33d
 
 pkgname = kw1281test-bin
