@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname=kprint
-pkgver=0.70.0
+pkgver=0.71.0
 pkgrel=1
 pkgdesc='Pluggable and configurable code formatter, forked from dprint (kjanat)'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=('dprint' 'dprint-git' 'kprint-bin' 'kprint-git')
 options=('!lto')
 _tag="${pkgver}"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kjanat/kprint/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('6d789835ad07dcc212d7ce05ba9b270a72a3570081fb9e68f78806b3f7ac96e2')
+sha256sums=('5c2a9633c2a6e9cd26ecdd95f3cd637ff98e21749eb4713bbe30218928a7daf4')
 
 prepare() {
 	cd "kprint-${_tag}" || exit
