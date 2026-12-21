@@ -1,13 +1,13 @@
 # Maintainer: Jasmin <theblazehen@gmail.com>
 pkgname=blender-mcp-git
-pkgver=r332.4cae3ff
+pkgver=r336.ed60f22
 pkgrel=1
 pkgdesc="Connect Blender to Claude AI via Model Context Protocol for prompt-assisted 3D modeling"
 arch=('any')
 url="https://github.com/ahujasid/blender-mcp"
-license=('MIT')
-depends=('python' 'python-pydantic' 'python-requests' 'python-numpy' 'python-httpx' 'python-zstandard')
-optdepends=('blender: Blender (bpy, mathutils, gpu)' 'python-fastmcp: MCP server support' 'python-supabase: supabase client')
+license=('GPL-3.0-or-later')
+depends=('python' 'python-mcp' 'python-pydantic' 'python-requests' 'python-numpy' 'python-httpx' 'python-zstandard')
+optdepends=('blender: Blender (bpy, mathutils, gpu)' 'python-supabase: supabase client')
 makedepends=('git' 'python-pip' 'python-tomli')
 provides=('blender-mcp')
 conflicts=('blender-mcp')
@@ -42,4 +42,5 @@ package() {
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
 }
