@@ -1,7 +1,7 @@
 pkgbase = geezer
 	pkgdesc = Native Deezer music player for GNOME
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/coxackie/geezer
 	arch = x86_64
 	license = GPL-3.0-only
@@ -28,7 +28,7 @@ pkgbase = geezer
 	depends = libcrypto.so
 	optdepends = gst-plugin-pipewire: native PipeWire audio output
 	optdepends = gst-plugins-base: ALSA audio output
-	source = https://github.com/coxackie/geezer/releases/download/0.1.0/geezer-0.1.0.tar.gz
-	sha256sums = 3a7e02f57186069fce1066ee93e20a353cc3ec09b5bd37ee7180c5c93d9d54b1
+	source = https://github.com/coxackie/geezer/releases/download/0.1.1/geezer-0.1.1.tar.gz
+	sha256sums = ae637f85acaf74540a99eacca8eb12e02596c10505117c8d7cd5b3473b3fd369
 
 pkgname = geezer
