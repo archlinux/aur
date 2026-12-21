@@ -5,9 +5,9 @@
 
 pkgname=sonora-nightly-bin
 _pkgname=sonora
-pkgver=0.55.1.nightly.20261220
+pkgver=0.55.1.nightly.20261221
 pkgrel=1
-_commit=8bd804209802678ea7ce223d40ae266b0c1e3465
+_commit=45eb875906fc3bcddf896f092fa9935b2143abf6
 pkgdesc='A native, familiar music streaming client (nightly build of main)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sonorahq/sonora'
@@ -27,9 +27,9 @@ source=("${_pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz"
         "sonora-build-${pkgver}.json::${url}/releases/download/nightly-build/sonora-build.json")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${url}/releases/download/nightly-build/sonora-nightly-x86_64-unknown-linux-gnu")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${url}/releases/download/nightly-build/sonora-nightly-aarch64-unknown-linux-gnu")
-sha256sums=('ba0ccc662d53fb3da249badb9da3ae34fe448904213e2bf75811dbde3ce53a58' 'f61c5d5975d5f01d18b774586ed4876dae31c801fa2cc192c4b5c37968c653ca')
-sha256sums_x86_64=('53fd972e7f115c1efa539280baeb1b340fe977da6919cd7a269e1096cc9f4210')
-sha256sums_aarch64=('727401a8e9b634c603085b450a33ef80dc909bb484bc0c48636a48913a5310bd')
+sha256sums=('6ec665c70979a9797598efc6c519858a9d0e68b79b2a0feab45712270ce92e85' 'f82293a171c53222b093d6884424fbbe2c2e73e20223b16865ced537f9d14b59')
+sha256sums_x86_64=('8379fab585dc2547d9161eeddcd9954ec6fbca6b850e2d921c349488a3d9a717')
+sha256sums_aarch64=('042ea1bede4cf33d881d642658d32c3e4fec9a93861836857e53513ed13e7bf7')
 
 package() {
   cd "${_pkgname}-${_commit}"
