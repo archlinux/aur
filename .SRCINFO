@@ -1,6 +1,6 @@
 pkgbase = cumora-bin
 	pkgdesc = A workspace where AI teammates live, not visit.
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://cumora.ai
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = cumora-bin
 	depends = util-linux-libs
 	depends = libsecret
 	optdepends = libappindicator-gtk3: for system tray icon support
-	source = cumora_0.20.0_amd64.deb::https://updates.cumora.ai/cumora_0.20.0_amd64.deb
-	md5sums = 042e137c107975a9833c954d12330c56
+	source = cumora_0.21.0_amd64.deb::https://updates.cumora.ai/cumora_0.21.0_amd64.deb
+	md5sums = 7113d3a39ca12ed3ee0c06dcf952cc77
 
 pkgname = cumora-bin
