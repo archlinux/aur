@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=fantascene-dynamic-wallpaper-git
-pkgver=2.1.2.r6.gcd10b82
+pkgver=2.1.6.r23.g85cf83c
 pkgrel=1
 pkgdesc=" dynamic wallpaper. A very nice animated wallpaper on X11 systems.Support Movie and Web animated wallpaper."
 arch=($CARCH)
@@ -12,7 +12,6 @@ conflicts=(${pkgname} ${pkgname%-git})
 _qt=qt6
 depends=(
     glib2
-    libgcc_s.so
     libstdc++.so
     libglvnd
     libx11
@@ -23,12 +22,12 @@ depends=(
     ${_qt}-charts
     ${_qt}-base
     ${_qt}-multimedia
+    ${_qt}-webengine
 )
 makedepends=(
     git
     ${_qt}-tools
-    ${_qt}-webengine
-    pkgconfig
+    pkgconf
     make
 )
 source=("${pkgname%-git}::git+${url}.git")
@@ -44,16 +43,10 @@ prepare() {
 
     cd "${srcdir}/${pkgname%-git}"
 
-    # Qt6 最低要求 C++17，.pro 中写的 c++11 已被 qmake6 忽略（实际编译用的是 C++20）
-    # 改为 c++17 与 Qt6 要求一致
-    sed -i 's/CONFIG += c++11/CONFIG += c++17/' src/*.pro
-
-    # Fix: C++20 中 u8 前缀生成 char8_t*，Qt6 的 QByteArray 不接受 char8_t*
-    # 源码中的 u8"" 字符串全是 ASCII，移除 u8 前缀即可
-    find . \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) | \
-        while IFS= read -r f; do
-            sed -i 's/u8"/"/g' "$f"
-        done
+    # Fix: Qt 6.12 不再通过 QFileIconProvider 间接提供 QFileInfo 完整定义
+    # iconprovider.cpp 调用了 info.filePath()，需要显式包含 QFileInfo
+    sed -i '/#include <QImageReader>/a #include <QFileInfo>' \
+        src/desktop/iconprovider.cpp
 }
 
 build() {
