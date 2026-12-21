@@ -1,0 +1,5 @@
+[plasma6-applets-deskhome]
+source = "github"
+github = "Charonscope/deskhome"
+use_max_tag = true
+prefix = "v"
