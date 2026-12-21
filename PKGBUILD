@@ -2,7 +2,7 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname='downjack'
-pkgver=0.2.13
+pkgver=0.2.14
 pkgrel=1
 pkgdesc='Set up your gitignore and license files like using a lumberjack'
 url='https://github.com/chardoncs/downjack'
@@ -13,7 +13,7 @@ conflicts=('downjack')
 makedepends=('go')
 optdepends=('git')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/chardoncs/downjack/releases/download/v${pkgver}/downjack-${pkgver}.tar.gz")
-sha256sums=('952e5490c2ede1a71f15f61db29b7083678834e07a6831ed51dbe9c933d658a6')
+sha256sums=('beaa3c56423721357c436152946e6195ea467494759201485cb4c883c36600b5')
 prepare() {
   go mod download
 }
