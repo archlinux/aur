@@ -5,7 +5,7 @@ _pkgname=snapmaker-orca
 _Pkgname=Snapmaker_Orca
 
 pkgname="${_pkgname}"-appimage
-pkgver=2.4.2
+pkgver=2.4.3
 pkgrel=1
 pkgdesc="G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
 arch=('x86_64')
@@ -17,11 +17,11 @@ makedepends=('unzip')
 provides=('snapmaker-orca')
 
 _appimage="${pkgname}-${pkgver}.AppImage"
-source_x86_64=("${_appimage}::https://github.com/Snapmaker/OrcaSlicer/releases/download/v${pkgver}/Snapmaker_Orca_Linux_ubuntu_2404_V${pkgver}.AppImage"
+source_x86_64=("${_appimage}::https://github.com/Snapmaker/OrcaSlicer/releases/download/v${pkgver}/Snapmaker_Orca_Linux_ubuntu_V${pkgver}_x86_64.AppImage"
                "LICENSE::https://raw.githubusercontent.com/Snapmaker/OrcaSlicer/refs/heads/main/LICENSE.txt"
               )
 noextract=("${_appimage}")
-sha256sums_x86_64=('aa0a0fd603f8070911edd6346dafc388daf75e1d3fe08cff8f8c910e36f07b58'
+sha256sums_x86_64=('6d87682e140862ebbcbb223d7854f3cc5919ba57d73f12ceeb57668d21407d94'
                    '57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6'
                   )
 
