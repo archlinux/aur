@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A persistent terminal workspace and session manager for desktop, browser, and mobile. tmux-style UI, built-in dev tools, and coding agent support"
 
-pkgver=0.0.259
+pkgver=0.0.261
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,10 +31,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('9c9cb1632e9d30301b4a6322bafb85f315b0a503edc86a23da5a146f3f2b57b5'
+sha256sums=('2b5624449b7c228773abe9e7fa3b70ec74e9577625293258c5cf3107dde8a5c1'
             '6767451d6f8834c148d0403d2a55fde5d5b70984059d28fe1c614ec8f08a3250')
-sha256sums_x86_64=('45e663cc049178a260f610010c9864c312784187d40eb2583b5e6e1760f830b4')
-sha256sums_aarch64=('8e33bdcf58980ff1a60fc96aec31da95bc635aa42e3d8afd25e5f6db6abb2a5a')
+sha256sums_x86_64=('54b3a654fe838c10617d3b88e6e8091ed1b45d887fba6a7b9b7491b8db041995')
+sha256sums_aarch64=('2cafc6f52410b1c28947bdc24a92ad41917721deadc8ad9650e2db95aac1fabd')
 
 
 package() {
