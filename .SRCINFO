@@ -1,6 +1,6 @@
 pkgbase = proton-autogen
 	pkgdesc = Automatic Proton/Wine launcher for Windows executables
-	pkgver = 3.4.7
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://github.com/N3oRay/proton-autogen
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = proton-autogen
 	optdepends = dolphin: Dolphin file manager integration
 	optdepends = nemo: Nemo file manager integration
 	optdepends = python-nautilus: Nautilus file manager integration
-	source = proton-autogen-3.4.7.tar.gz::https://github.com/N3oRay/proton-autogen/archive/refs/tags/v3.4.7.tar.gz
-	sha256sums = 926f7b39eed20d9d4ed33e3dda9a2df6dd68a9689f8451f5117443f84ffa33d5
+	source = proton-autogen-3.5.0.tar.gz::https://github.com/N3oRay/proton-autogen/archive/refs/tags/v3.5.0.tar.gz
+	sha256sums = 5ca9c0791b3a761bd36dff046ced575753e997658fe35ba8f7df77d361c1ff1a
 
 pkgname = proton-autogen

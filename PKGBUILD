@@ -1,6 +1,6 @@
 # Maintainer: N3oRay <n3oray77 at gmail dot com>
 pkgname=proton-autogen
-pkgver=3.4.7
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="Automatic Proton/Wine launcher for Windows executables"
 arch=('any')
@@ -41,7 +41,7 @@ makedepends=(
 
 source=("proton-autogen-${pkgver}.tar.gz::https://github.com/N3oRay/proton-autogen/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('926f7b39eed20d9d4ed33e3dda9a2df6dd68a9689f8451f5117443f84ffa33d5')
+sha256sums=('5ca9c0791b3a761bd36dff046ced575753e997658fe35ba8f7df77d361c1ff1a')
 
 prepare() {
     cd "$srcdir/$pkgname-$pkgver"
