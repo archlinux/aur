@@ -1,13 +1,13 @@
 # Maintainer: deadYokai
 
 pkgname=ds4u-git
-pkgver=r74.g2f5597f
+pkgver=r77.g0733039
 pkgrel=1
 pkgdesc="DualSense 4 You — DualSense controller manager (git)"
 arch=('x86_64')
 url="https://github.com/deadYokai/ds4u"
 license=('MIT')
-depends=('hidapi' 'libxkbcommon' 'openssl' 'alsa-lib')
+depends=('hidapi' 'openssl' 'alsa-lib' 'hicolor-icon-theme')
 makedepends=('rust' 'cargo' 'git' 'clang' 'lld')
 provides=('ds4u')
 conflicts=('ds4u')
@@ -51,6 +51,8 @@ package()
         "$pkgdir/usr/lib/udev/rules.d/70-ds4u.rules" <<'EOF'
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0ce6", MODE="0664", GROUP="input", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0df2", MODE="0664", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", KERNELS=="0005:054C:0CE6.*", MODE="0664", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", KERNELS=="0005:054C:0DF2.*", MODE="0664", GROUP="input", TAG+="uaccess"
 EOF
 
     install -Dm644 /dev/stdin \
