@@ -3,7 +3,7 @@
 pkgname=pake-twitter
 _appname=Twitter
 _appname_lower=twitter
-_pkgver=3.11.7
+_pkgver=3.23.0
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="${_appname} wrapped as a desktop app using Pake"
@@ -17,8 +17,8 @@ source=(
     "${_appname}-${_pkgver}.deb::https://github.com/tw93/Pake/releases/download/V${_pkgver}/${_appname}_${CARCH}.deb"
     "LICENSE-${_pkgver}::https://raw.githubusercontent.com/tw93/Pake/V${_pkgver}/LICENSE"
 )
-sha256sums=('ce8fd53060d3eb1c8ed3175e09b3ed19327d0ec55fc97337ca2bd2306f605b54'
-            '462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758')
+sha256sums=('28f558b2a53ca61ab974778a14c9ec4244d0bc76b20e5f19e5a1ac879538479e'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${_appname}-${_pkgver}.deb" -C "${srcdir}"
