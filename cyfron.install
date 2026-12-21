@@ -42,8 +42,39 @@ enable it for your account:
 EOF
 }
 
+# Key protection can seal keys with the TPM, whose device (/dev/tpmrm0)
+# belongs to the `tss` group. Say so when the installing user is not in
+# it; never change anyone's groups from a package script.
+_tpm_group_hint() {
+    local dev=/dev/tpmrm0 grp user
+    [ -c "$dev" ] || return 0
+    grp="$(stat -c %G "$dev" 2>/dev/null)" || return 0
+    user="${SUDO_USER:-}"
+    [ -n "$user" ] && [ "$user" != root ] || user="$(logname 2>/dev/null || true)"
+    [ -n "$user" ] && [ "$user" != root ] || return 0
+    if [ "$grp" = root ]; then
+        cat <<EOF
+
+:: This computer has a TPM, but only root can open $dev. Install your
+   distribution's TPM udev rules (they give it the tss group), then add
+   yourself to it to protect keys with the TPM.
+EOF
+        return 0
+    fi
+    id -nG "$user" 2>/dev/null | tr ' ' '\n' | grep -qx "$grp" && return 0
+    cat <<EOF
+
+:: This computer has a TPM. To protect keys with it, add $user to the
+   $grp group and log in again:
+
+       sudo usermod -aG $grp $user
+
+EOF
+}
+
 post_install() {
     local uid
+    _tpm_group_hint
     # Enable the per-user unit for every user at the system level. Runs as
     # root, needs no uid detection, and autostarts the service on each
     # user's next login. `systemctl --user enable` only covers one

@@ -1,6 +1,6 @@
 pkgbase = cyfron
 	pkgdesc = Cyfron desktop app and background service (prebuilt)
-	pkgver = 0.7.7
+	pkgver = 0.7.8
 	pkgrel = 1
 	url = https://releases.cyfron.app
 	install = cyfron.install
@@ -22,7 +22,7 @@ pkgbase = cyfron
 	options = !strip
 	options = !debug
 	backup = etc/cyfron/cyfron-defaults.json
-	source = cyfron-0.7.7-x86_64.tar.zst::https://releases.cyfron.app/cyfron-desktop/linux/cyfron-0.7.7-x86_64.tar.zst
-	sha256sums = 5850d38d277497d9046c0680a7e73d66e7e0732681b10eef7d6aafa0d7665eb8
+	source = cyfron-0.7.8-x86_64.tar.zst::https://releases.cyfron.app/cyfron-desktop/linux/cyfron-0.7.8-x86_64.tar.zst
+	sha256sums = 37345bd3f5530f260a6f3e8e4d7ebdced702f1e31fcb590c736e54b9e9abe026
 
 pkgname = cyfron
