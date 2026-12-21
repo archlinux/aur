@@ -9,7 +9,7 @@ pkgname=signal-desktop-beta
 _pkgname=Signal-Desktop
 _sticker_creator="sticker-creator"
 _desktop_file='signal beta.desktop'
-pkgver=8.39.0beta1
+pkgver=8.40.0beta4
 pkgrel=1
 pkgdesc='Signal Private Messenger for Linux - Beta version.'
 license=('GPL3')
@@ -61,7 +61,7 @@ source=(
   "${_desktop_file}"
   "${pkgname}.sh"
   )
-sha512sums=('ad0053d0d2b24e0168a187ce3fb3853da834d71c04e0d1978ecd511ee73050d0be5da7c79715231d632c77613c6c32d9911c11dd1490a19c5d9551ac44f880f2'
+sha512sums=('df4005df7114424f7ee29c0eb85a57a95138a6af9f969dd22ca8a83607547f3e8ab6870aadb2a8d7ac4f1a920f75eb5a67a0de9cf8f96fc9db359955ea181531'
             '5032201efb1089e2e8f78cf5cc06d458f2b068900a4de74b7c2ef87a0a0e7779cc681df7b95ce2d9af131ef9ea148f3621ee1fa2a9812982cdecc7aba9eeb87c'
             'b3d8e56d0524711e13f5ef3770b49c5723ad3d7e50855ae578ea63f653b5e64edd7a9e68b56ba35c0240959f091195ece3580fc8550240ef40b00d0ad7fb97e8')
 
