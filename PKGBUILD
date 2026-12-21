@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=miteiru-bin
 _pkgname=Miteiru
-pkgver=8.7.0
+pkgver=8.8.2
 pkgrel=1
 pkgdesc="Free video player for learning Japanese, Mandarin, Cantonese and Vietnamese from what you watch. Click any subtitle word for its reading and offline dictionary meaning. Plays local files and YouTube, with dual subtitles, karaoke lyrics and Anki export."
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb"
 	"LICENSE-${pkgver}.md::https://raw.githubusercontent.com/hockyy/miteiru/v${pkgver}/LICENSE.md"
 )
-sha256sums=('aaeba6d2419242b9f34b57fcdb537b421a35b09edf844c5a2fadd68875ff20c1'
+sha256sums=('7d47952a54db4c7e8ebb9e2c6be996776854492a5673c41d80ab1983325385b4'
             '32b8056672bc415bbd3829a9a737d776795f6b73af61ce0934107ed81ee8a7a0')
 makedepends+=('imagemagick')
 _generate_icons() {
