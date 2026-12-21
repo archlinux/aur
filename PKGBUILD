@@ -1,7 +1,7 @@
 # Maintainer: ry2x
 
 pkgname=hyprcrop
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Wayland screenshot tool for Hyprland and MangoWM"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 )
 makedepends=('rust' 'cargo' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f880f315d569563ddfd6eb44d36e4b81b83aefcdb2a4cdc749aadfded25da6fd')
+sha256sums=('61c2266c77d7b7af14c716eadca80619059c4170638ae901b585ee91b4a4f37a')
 
 prepare() {
     cd "$pkgname-$pkgver"
