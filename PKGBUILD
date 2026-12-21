@@ -6,7 +6,7 @@
 # Change the package here, not on the AUR.
 
 pkgname=strax
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Lean text editor that starts in under 150 ms'
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ optdepends=(
 # reach the C code the build compiles.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('65a5ee143dd1a64f4d3aab9d3d27cfbff8fddcc412d5ef9af7d9020e1363fe2d')
+sha256sums=('12dab3601ffa4f7e3af89fe9e7f1baf381a2222c28026ccd06d53d035ab82c22')
 
 prepare() {
   cd "$pkgname-$pkgver"
