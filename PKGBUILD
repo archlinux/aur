@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A quick simple editor for your needs. Aims to be smooth like butter when opening large files."
 
-pkgver=0.11.25
+pkgver=0.11.26
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz"
 			   "${_appname}-language-pack-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-language-pack-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('26fd07fc6718c1cd2e8be9e8a352ad8f5589f3ad2eff6ce4c242c1036b1b7de8'
-                   '651d20530360615a280edabcd042503cc55d9fa99cc1c2323af22c32f14f5096')
+sha256sums_x86_64=('78bcdc105b6b4a85c64dccdd9e38f3eb56cf149dd7690ac8a1f481e8c27b9681'
+                   '4ab3e4516b9c0c125f791a411aa4eeba6accbaa1b46d8fe6889068ec2de9eccf')
 
 
 case ${CARCH} in
