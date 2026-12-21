@@ -118,7 +118,7 @@ package() {
   install -Dm755 llamactl \
     -t "${pkgdir}/usr/bin"
 
-  install -Dm644 README.md \
+  install -Dm644 README.md docs/*.md \
     -t "${pkgdir}/usr/share/doc/${pkgname}"
   install -Dm644 LICENSE \
     -t "${pkgdir}/usr/share/licenses/${pkgname}"
