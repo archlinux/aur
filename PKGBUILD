@@ -4,7 +4,7 @@
 # Contributor: Bruno Filipe < gmail-com: bmilreu >
 
 pkgname=ffmpeg-amd-full-git
-pkgver=9.2.r130332.g6dcf0b21bd
+pkgver=9.2.r130505.g065ec55e1d
 pkgrel=1
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
 _svt_av2_ver='cc7c435ea4ba9b183d35ebf6b0d0dbbff963d3cd'
@@ -146,6 +146,7 @@ makedepends=(
     'lv2'
     'nasm'
     'opencl-headers'
+    'spirv-headers'
     'vulkan-headers')
 provides=(
     'ffmpeg'
