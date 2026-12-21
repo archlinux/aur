@@ -26,7 +26,7 @@
 #   then set _upver, run updpkgsums, makepkg --printsrcinfo > .SRCINFO
 #
 pkgname=caldera-music-beta-bin
-_upver=1.2.0-beta.35
+_upver=1.2.0-beta.38
 pkgver=${_upver//-/}
 pkgver=${pkgver//beta./beta}
 pkgrel=1
@@ -55,9 +55,9 @@ noextract=("caldera-music-$_upver-x86_64.tar.gz"
            "caldera-music-$_upver-armv7h.tar.gz")
 sha256sums=('f7cfc22555d54cad4f907e2edc539266ee6a5916e48d3d169f015abe1415fc89'
             '912fb61bce6c0888bd5154c1e3fd12a141a7509f3e3c3b56f288bae6249ba922')
-sha256sums_x86_64=('2d894c25187bc7ceaac3619730f27841716fc95b8172453b968e4380c8eaa69a')
-sha256sums_aarch64=('0bd1a67ea5a77384809c4c16a4a3f4d34082e83e0bcae9e8cf5152866067ba57')
-sha256sums_armv7h=('b5e6ed49b9abbd4310e2ff72414d1c7e635369a089d78cae8b8412c894b1e980')
+sha256sums_x86_64=('3bce64630ed27f1c9dae3d380e6c939d5a3e28a6af6aae4b2209a3307c139907')
+sha256sums_aarch64=('56700b07edf1315261e1476ab89fcfcb368820d62d812c29a58432e59606b304')
+sha256sums_armv7h=('411779f403ac4501f40002d53df3cc3f1e4f321a2e06a56b61c4397bd447af9c')
 
 prepare() {
     rm -rf caldera-music
