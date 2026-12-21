@@ -1,6 +1,6 @@
 pkgbase = proton-stream
 	pkgdesc = Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders
-	pkgver = 2.11.2
+	pkgver = 2.11.3
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-stream
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = proton-stream
 	conflicts = proton-stream-bin
 	conflicts = proton-stream-git
 	options = !lto
-	source = proton-stream-2.11.2.tar.gz::https://github.com/narrrl/proton-stream/archive/refs/tags/v2.11.2.tar.gz
-	sha256sums = 399d526c022f9c047f39b7b7fa9c0ee7e9fcfc7a001aa494afae782a954ab039
+	source = proton-stream-2.11.3.tar.gz::https://github.com/narrrl/proton-stream/archive/refs/tags/v2.11.3.tar.gz
+	sha256sums = e8d18934de8a45aef9ffb3a9f9506eed3ed5c71f7da72480667838417da6737f
 
 pkgname = proton-stream
