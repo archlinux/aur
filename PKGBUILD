@@ -1,6 +1,6 @@
 # Maintainer: shreudi
 pkgname=matus-shell-git
-pkgver=r22.b5a44db
+pkgver=r24.92d6101
 pkgrel=1
 pkgdesc="Material 3 Expressive Quickshell desktop shell for Hyprland (git)"
 arch=('x86_64')
@@ -9,6 +9,7 @@ license=('GPL-3.0-or-later')
 provides=('matus-shell')
 conflicts=('matus-shell')
 depends=(
+  'bibata-cursor-theme-bin'
   'bluez'
   'bluez-utils'
   'brightnessctl'
@@ -17,10 +18,13 @@ depends=(
   'cpupower'
   'ddcutil'
   'ffmpeg'
-  'foot'
   'fish'
+  'fontconfig'
+  'foot'
+  'git'
   'gnome-keyring'
   'gpu-screen-recorder'
+  'gsettings-desktop-schemas'
   'hyprland'
   'hyprsunset'
   'jq'
@@ -31,10 +35,13 @@ depends=(
   'networkmanager'
   'noto-fonts-emoji'
   'papirus-icon-theme'
+  'pciutils'
   'pipewire'
+  'polkit'
   'qt6-base'
   'qt6-declarative'
   'qt6-m3shapes-git'
+  'qt6-multimedia'
   'qt6-svg'
   'qt6-wayland'
   'quickshell'
@@ -47,15 +54,15 @@ depends=(
   'ttf-jetbrains-mono-nerd'
   'ttf-material-symbols-variable'
   'wireplumber'
+  'wl-clip-persist'
   'wl-clipboard'
+  'xdg-desktop-portal-gtk'
   'xdg-desktop-portal-hyprland'
   'xdg-utils'
   'yad'
-  'bibata-cursor-theme-bin'
   'yamis-icon-theme-git'
 )
 makedepends=(
-  'git'
   'go'
   'qt6-shadertools'
 )
@@ -67,7 +74,12 @@ optdepends=(
   'qtengine: Qt theming engine for Matugen'
   'kitty: Kitty terminal config in matus-dots'
   'yazi: Yazi theme in matus-dots'
-  'fastfetch: Fastfetch config in matus-dots'
+  'fastfetch: Fastfetch config and greeting in matus-dots'
+  'eza: Modern ls replacement used in Fish aliases'
+  'fzf: Fuzzy finder integration in Fish'
+  'zoxide: Smart cd integration in Fish'
+  'lazygit: Git TUI alias (lg) in Fish'
+  'figlet: ASCII welcome banner in Fish'
   'skwd-deck-steamworks-bin: Wallpaper Engine support for skwd-walld'
 )
 install=matus-shell.install
