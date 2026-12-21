@@ -2,7 +2,7 @@
 
 pkgname=zapzap
 _pkgname=com.rtosta.zapzap
-pkgver=7.5.1
+pkgver=7.5.3
 _tag=${pkgver//\~/-}
 pkgrel=1
 pkgdesc='WhatsApp desktop application written in Pyqt6 + PyQt6-WebEngine'
@@ -14,7 +14,7 @@ makedepends=('git' 'python-build' 'python-installer' 'python-setuptools>=40.8.0'
 optdepends=('hunspell: spell check')
 source=("git+$url#tag=$_tag"
         'com.rtosta.zapzap.nogpu.desktop')
-b2sums=('40f8cab20d19e4a84a9751ad265182cbfa197fb3e3fbd49f644d9ebc8052f3d07146757bc7f025cf20ca4f6f66cefc7ed65417a08c68bfdc90d017291c2f9d9d'
+b2sums=('eedc239cb9a5e98fd44c4d9332df6f2476a59d660816e12adec62a9ede5aad3a7212c9b5f7ab09a4c98f6469178d46ae00a960100301fc2f145bb6c735edadfb'
         '35b0bad1219847bfc5a346e4d5006888d25dbeeef6c87c0c644d4b5db411a4137c3473d173409122802f5986ccbbd342e7180c487bf065f772c4773c4da7efea')
 
 build() {
