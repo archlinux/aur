@@ -1,11 +1,11 @@
 pkgname=waft-bin
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 pkgdesc="Waft central daemon and plugin ecosystem (prebuilt release binaries)"
 arch=('x86_64')
 url="https://github.com/readyplayernan/waft"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'dbus' 'gtk4' 'libadwaita' 'gtk4-layer-shell')
+depends=('gcc-libs' 'glibc' 'dbus' 'gtk4' 'libadwaita' 'gtk4-layer-shell' 'libpipewire')
 optdepends=(
   'brightnessctl: laptop backlight control (brightness plugin)'
   'ddcutil: external monitor brightness control (brightness plugin)'
@@ -27,7 +27,7 @@ optdepends=(
 provides=('waft')
 conflicts=('waft' 'waft-git' 'waft-overview-git' 'waft-settings-git' 'waft-launcher-git')
 source_x86_64=("waft-${pkgver}-x86_64.tar.gz::https://github.com/ReadyPlayerNaN/waft/releases/download/v${pkgver}/waft-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('6740ba43091a8b8a52cc9a6cb292f2446ea8a9f6553182786f8f066ee29e10b0')
+sha256sums_x86_64=('70e9b7111c2697a856a58554c8ea23fd0dc9c61738934e363c7b6449b651b4f8')
 
 package() {
   local root="$srcdir/waft-${pkgver}-x86_64"
