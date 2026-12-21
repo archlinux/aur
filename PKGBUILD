@@ -4,11 +4,14 @@
 
 pkgname=powershell-dsc
 pkgver=3.3.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Microsoft Desired State Configuration v3 platform"
 arch=(x86_64 aarch64)
 url='https://github.com/PowerShell/DSC'
 license=(MIT)
+# What builds on PowerShell here, for pacman -S powershell-extra and pkgkiln build powershell-extra,
+# against the PowerShell given (powershell-lts, powershell-preview) or powershell
+groups=(powershell-extra)
 depends=(glibc libgcc bash)
 # PowerShell before 7.6.9-3 crashes when started from pwsh, which the PowerShell adapter does
 optdepends=('powershell>=7.6.9-3: PowerShell adapter and resources')

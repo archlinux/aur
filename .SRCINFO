@@ -1,10 +1,11 @@
 pkgbase = powershell-dsc
 	pkgdesc = Microsoft Desired State Configuration v3 platform
 	pkgver = 3.3.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/PowerShell/DSC
 	arch = x86_64
 	arch = aarch64
+	groups = powershell-extra
 	license = MIT
 	checkdepends = powershell-pester
 	checkdepends = powershell-pester-4
