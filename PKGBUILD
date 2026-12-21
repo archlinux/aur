@@ -2,22 +2,21 @@
 # Installs the prebuilt Linux binary from the GitHub release (no compiling).
 pkgname=gputube-bin
 _name=gputube
-pkgver=0.53.41
+pkgver=0.54.0
 pkgrel=1
 pkgdesc='Lightweight, configurable YouTube desktop client: GPUI, embedded mpv, yt-dlp (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/antlis/gputube'
 license=('AGPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libglvnd'
-         'vulkan-icd-loader' 'vulkan-driver' 'mpv' 'yt-dlp' 'deno' 'gtk3' 'webkit2gtk-4.1'
-         'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-libav')
+         'vulkan-icd-loader' 'vulkan-driver' 'mpv' 'yt-dlp' 'deno')
 # The package was unbloated-youtube-bin before 0.34.0 and unbloatedtube-bin before the GPUTube
 # rename; both are now transitional packages that depend on this one, so don't conflict with them.
 provides=("$_name" 'unbloatedtube' 'unbloated-youtube')
 conflicts=("$_name")
 options=('!strip')
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('64c385483de90fdd4091a288987c0ed9df79801e6008e42a9adfc5006c2e43e1')
+sha256sums=('9ea2e8080ae12987075ac37b2256ed19c6f86f71a9ff5b677438e7b5e21fc62d')
 
 package() {
   cd "$_name-$pkgver-x86_64-linux"
