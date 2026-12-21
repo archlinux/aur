@@ -4,7 +4,7 @@
 # the values here are placeholders and lag behind the AUR.
 pkgname=jotty-git
 _pkgname=jotty
-pkgver=2.6.0.r0.g9766cd4
+pkgver=2.7.0.r0.gb7b91c4
 pkgrel=1
 pkgdesc='An opinionated, Wayland-native terminal emulator that supports both CPU and GPU renderer'
 arch=('x86_64' 'aarch64')
