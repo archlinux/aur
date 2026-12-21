@@ -24,7 +24,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk-openvino
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — OpenVINO flavor, upstream release binaries'
 arch=(x86_64)
@@ -43,7 +43,7 @@ source=("LICENSE::$url/raw/v$pkgver/LICENSE" 'c0wrk.desktop' 'c0wrk.png')
 sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '7004f261089ce6744435156a4c6952e2d4d87ad6eec1a1a9af347ae6a1f76938')
 
 source_x86_64=("c0wrk-desktop-$pkgver-linux-amd64-openvino.tar.gz::$url/releases/download/v$pkgver/c0wrk-desktop-linux-amd64-openvino.tar.gz")
-sha256sums_x86_64=('1f724f48e0e93fa2148d6a34a468700df986975fb151d66c6edf5016e73f3037')
+sha256sums_x86_64=('fb4446551c2c0ac87613b36576e7ca9b0c2838f1799f268c2256dc368d571bd0')
 
 package() {
   cd "$srcdir"
