@@ -9,7 +9,6 @@ arch=('aarch64' 'x86_64')
 url="https://github.com/92es/Thermal-Camera-Redux"
 license=('Apache-2.0')
 depends=('opencv' 'qt6-base' 'vtk' 'hdf5')
-#makedepends=('gtk-doc')
 options=('!debug')
 source=('git+https://github.com/92es/Thermal-Camera-Redux.git')
 sha512sums=('SKIP')
