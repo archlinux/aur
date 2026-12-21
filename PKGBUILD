@@ -2,7 +2,7 @@
 # Contributor: pikl <me@pikl.uk>
 # Contributor: CountMurphy (sarif)
 pkgname=immich-machine-learning
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 _model_commit=0de5234e6cc35ebc24edf6251e151df784559cb9
 pkgdesc="Machine learning server for the Immich photo management system"
@@ -46,7 +46,7 @@ source=("immich-${pkgver}.tar.gz::https://github.com/immich-app/immich/archive/r
 	"ml-models-${_model_commit}.tar.gz::https://github.com/immich-app/ml-models/archive/${_model_commit}.tar.gz"
 	'immich-machine-learning.service'
 	'opencv.patch')
-b2sums=('536d2d7e55e245defb4d340c3ea097643708a7500347d8db68fda9dd3ade880e4763ec86bf966a40e977ae1b9932fc9dcae4c704208eb13f2d3dfaccaa1be531'
+b2sums=('a0281811231b18aa3bbbfaeda753064c208d1d4f3cd0d78494e102de18b207fa1bc4fdb359924cb01e4d48bb26f16b42868c51e4dc449371b1491c00bc0ad4f1'
         '58b080e09a75640511779fcc0c64aaa3c58879ee0557ee39e191045127645da25d4f72418d8d168f9da18a84228a265bf5cc76b4323e0260b5e134b27b65d02f'
         '2097cfbe79d07d32f696be0ec4998f987976cd3031ad5f693e84619a5da758c78a4a25171eb983b08a9b9ab567159e9be51f56226ad66ab0ea0c01d4d167d2f6'
         '2c18901487a3f279b0bfa19f875c6def44386bc0fdb283990ca4e9b86a928ca085093db6ff1f1833be3c93b3ae99e91044a6196a88d456d1698d2ed7f7be0481')
