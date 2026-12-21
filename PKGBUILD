@@ -2,7 +2,7 @@
 
 pkgname='python-letterboxdpy'
 _name=${pkgname#python-}
-pkgver=6.7.0
+pkgver=6.8.0
 pkgrel=1
 pkgdesc="A Python library for Letterboxd data."
 arch=('any')
@@ -22,7 +22,7 @@ makedepends=(
 )
 
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha512sums=('86c5489d9af10be9160ad921fb17d1ba5b38b72b35d2d69949dc906e48b56670947d68afe5594706d32d588d49965771092d33f871cca9770eba883fe307f79d')
+sha512sums=('763577b469332510aaf582f135ab013eb970caa1b33615b197493ce43e3fe59a91e130be43d4f681491627c09f89bcb9046152271ec41a024385b22712df27b0')
 
 build() {
     cd $_name-$pkgver

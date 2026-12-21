@@ -1,6 +1,6 @@
 pkgbase = python-letterboxdpy
 	pkgdesc = A Python library for Letterboxd data.
-	pkgver = 6.7.0
+	pkgver = 6.8.0
 	pkgrel = 1
 	url = https://github.com/nmcassa/letterboxdpy
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-letterboxdpy
 	depends = python-lxml
 	depends = python-curl_cffi
 	depends = python-fastfingertips
-	source = https://files.pythonhosted.org/packages/source/l/letterboxdpy/letterboxdpy-6.7.0.tar.gz
-	sha512sums = 86c5489d9af10be9160ad921fb17d1ba5b38b72b35d2d69949dc906e48b56670947d68afe5594706d32d588d49965771092d33f871cca9770eba883fe307f79d
+	source = https://files.pythonhosted.org/packages/source/l/letterboxdpy/letterboxdpy-6.8.0.tar.gz
+	sha512sums = 763577b469332510aaf582f135ab013eb970caa1b33615b197493ce43e3fe59a91e130be43d4f681491627c09f89bcb9046152271ec41a024385b22712df27b0
 
 pkgname = python-letterboxdpy
