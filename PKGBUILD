@@ -3,7 +3,7 @@
 pkgname=incipit-bin
 # The upstream names its pre-releases with a hyphen, which a package may not
 # carry; a tilde sorts before the final release, as the hyphen does there.
-pkgver=1.0.0~alpha.15
+pkgver=1.0.0~alpha.19
 pkgrel=1
 pkgdesc="Quiet, local-first writing workspace in Markdown"
 arch=('x86_64' 'aarch64')
@@ -36,8 +36,8 @@ source_x86_64=("${_deb_x86_64}::https://github.com/caelyreth/incipit/releases/do
 source_aarch64=("${_deb_aarch64}::https://github.com/caelyreth/incipit/releases/download/${_tag}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('3e6ca3c703b7dd1fa46724c5e1ce81ff33548579303fdee9fd726267f86beef9')
-sha256sums_aarch64=('aa011a707d8a221860265dd62498b9fea7a4d554bc5b18da714654f672f75cbe')
+sha256sums_x86_64=('4a1d79a9aae3d269873c36036c32c7b0054638eefe84478d1aec6cfced65e8a4')
+sha256sums_aarch64=('e746f4f922a69210daa036dc451bcf327d2725b696de583aec40e718e3d27d2a')
 
 package() {
   local _deb_var="_deb_${CARCH}"
