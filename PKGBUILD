@@ -3,7 +3,7 @@
 _appauthor=takashialpha
 _appname=swagsh
 pkgname=${_appname}-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="A fast, minimal, modern Linux shell. Named after swag, slang for stylish flair."
 arch=('x86_64')
@@ -21,9 +21,9 @@ install=${_appname}.install
 source=("README-${pkgver}.md::${_urlraw}/README.md"
         "LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_appname}-v${pkgver}-${arch[0]}-linux.tar.gz")
-sha256sums=('400124484bf59675c16c69ede0259b74a0c54ce7cfc3998882cb4dcb3ed7c86e'
+sha256sums=('9c6f07f71f568ad20f5044c24502789f22add3b46b35b409d55d6fd6da23570e'
             '57cc106ace991803e3788ffb7027a82545d8ea04c8ad7a37d42a4292532a692c')
-sha256sums_x86_64=('4485874a42a9931ce02ac6779a1e9ab46d7956b23b94d6759d376017b8d83257')
+sha256sums_x86_64=('5159f0e1b4c40bdc2d29894c8783de5a816a63b547836cf27b888c9c6290d371')
 
 package() {
 	cd "${srcdir}/" || exit
