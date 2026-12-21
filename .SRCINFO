@@ -7,6 +7,7 @@ pkgbase = phiola-bin
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = icoutils
+	makedepends = imagemagick
 	depends = gtk3
 	depends = jack
 	depends = libpulse
