@@ -1,6 +1,6 @@
 pkgbase = drawio-desktop-bin
 	pkgdesc = Diagram drawing application built on web technology
-	pkgver = 32.8.0
+	pkgver = 33.0.6
 	pkgrel = 1
 	url = https://www.drawio.com
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = drawio-desktop-bin
 	provides = drawio-desktop
 	provides = drawio-desktop-bin
 	conflicts = drawio-desktop
-	source = LICENSE-32.8.0::https://raw.githubusercontent.com/jgraph/drawio-desktop/refs/heads/dev/LICENSE
+	source = LICENSE-33.0.6::https://raw.githubusercontent.com/jgraph/drawio-desktop/refs/heads/dev/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = drawio-desktop-bin-32.8.0-x86_64.deb::https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/drawio-amd64-32.8.0.deb
-	sha256sums_x86_64 = 4c1b6a9a6c9faf6659c856aec830685e7ee0c95ebe2ed22896babe49c1ca468e
-	source_aarch64 = drawio-desktop-bin-32.8.0-aarch64.deb::https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/drawio-arm64-32.8.0.deb
-	sha256sums_aarch64 = e2392604c1db7094036efa172c966a51b9e60854ea614454c69613051b77786a
+	source_x86_64 = drawio-desktop-bin-33.0.6-x86_64.deb::https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-amd64-33.0.6.deb
+	sha256sums_x86_64 = 16810174f9ec5d567b021b13e048e4bea95bc663d0253ff12d803ab8e2eaef82
+	source_aarch64 = drawio-desktop-bin-33.0.6-aarch64.deb::https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-arm64-33.0.6.deb
+	sha256sums_aarch64 = 182e6cd6336dc71b4aeda8ea303937eeb5a5c3eb11f2832adb13b6feb9f7c9de
 
 pkgname = drawio-desktop-bin
