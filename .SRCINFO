@@ -12,6 +12,6 @@ pkgbase = tri7d-bin
 	provides = tri7d
 	conflicts = tri7d
 	source = tri7d-bin-7.0.4.tar.gz::https://github.com/SamiAhmed7777/tri7/archive/refs/tags/v7.0.4.tar.gz
-	sha256sums = 78185e2f0e443ad73a9be94c458bd02db8a6ba4ea1f1800481dbfd72296fe661
+	sha256sums = 122ac5f6badbc14d32dd520652697309d3d73fcbf4e8d45287524c380d01f3a4
 
 pkgname = tri7d-bin
