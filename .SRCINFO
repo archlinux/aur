@@ -1,11 +1,12 @@
 pkgbase = nythera-lib-git
-	pkgdesc = Shared infrastructure for Nythera Shell and Files
-	pkgver = 0.9.0
+	pkgdesc = Shared infrastructure for Nythera Shell, Files and Resonance
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/NytheraLib
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0
+	license = GPL-3.0-only
 	makedepends = clang
 	makedepends = lld
 	makedepends = cmake
@@ -17,255 +18,54 @@ pkgbase = nythera-lib-git
 	makedepends = toml11>=4.4
 	makedepends = toml11<5
 	makedepends = wayland-protocols
-	makedepends = libblake3
-	makedepends = xxhash
-	makedepends = exiv2
-	makedepends = ffmpeg
-	makedepends = gdk-pixbuf2
-	makedepends = libarchive
-	makedepends = libxml2
-	makedepends = poppler-glib
-	makedepends = sqlite
-	makedepends = cairo
-	makedepends = curl
-	makedepends = fontconfig
-	makedepends = freetype2
-	makedepends = glib2
-	makedepends = glibc
-	makedepends = harfbuzz
-	makedepends = libgcc
-	makedepends = libglvnd
-	makedepends = libjxl
-	makedepends = librsvg
-	makedepends = libstdc++
-	makedepends = libwebp
-	makedepends = libxkbcommon
-	makedepends = md4c
-	makedepends = nlohmann-json
-	makedepends = pango
-	makedepends = tomlplusplus
-	makedepends = wayland
-	makedepends = zlib
+	depends = libblake3
+	depends = xxhash
+	depends = exiv2
+	depends = ffmpeg
+	depends = gdk-pixbuf2
+	depends = libarchive
+	depends = libxml2
+	depends = poppler-glib
+	depends = sqlite
+	depends = cairo
+	depends = curl
+	depends = fontconfig
+	depends = freetype2
+	depends = glib2
+	depends = glibc
+	depends = harfbuzz
+	depends = libgcc
+	depends = libglvnd
+	depends = libjxl
+	depends = librsvg
+	depends = libstdc++
+	depends = libwebp
+	depends = libxkbcommon
+	depends = md4c
+	depends = nlohmann-json
+	depends = pango
+	depends = tomlplusplus
+	depends = wayland
+	depends = zlib
+	provides = nythera-lib=0.10.0
+	provides = libnythera_core.so=1-64
+	provides = libnythera_config.so=1-64
+	provides = libnythera_filesystem.so=2-64
+	provides = libnythera_network.so=1-64
+	provides = libnythera_discovery.so=1-64
+	provides = libnythera_imaging.so=1-64
+	provides = libnythera_metadata_core.so=1-64
+	provides = libnythera_metadata_documents.so=1-64
+	provides = libnythera_metadata_media.so=1-64
+	provides = libnythera_metadata_images.so=1-64
+	provides = libnythera_theme.so=2-64
+	provides = libnythera_gui.so=2-64
+	provides = libnythera_widgets.so=2-64
+	provides = libnythera_filedialogs.so=2-64
+	conflicts = nythera-lib
 	options = !debug
 	options = staticlibs
 	source = nythera-lib::git+https://github.com/Nythera-Dev/NytheraLib.git#branch=testing
 	sha256sums = SKIP
 
-pkgname = nythera-lib-core-git
-	pkgdesc = Nythera core module
-	license = MIT
-	license = Apache-2.0
-	license = GPL-3.0-only
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = nlohmann-json
-	provides = nythera-lib-core=0.9.0
-	provides = libnythera_core.so=1-64
-	conflicts = nythera-lib
-	conflicts = nythera-lib-git
-
-pkgname = nythera-lib-config-git
-	pkgdesc = Nythera config module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = tomlplusplus
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-config=0.9.0
-	provides = libnythera_config.so=1-64
-
-pkgname = nythera-lib-filesystem-git
-	pkgdesc = Nythera filesystem module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libblake3
-	depends = xxhash
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-filesystem=0.9.0
-	provides = libnythera_filesystem.so=2-64
-
-pkgname = nythera-lib-network-git
-	pkgdesc = Nythera network module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = curl
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-network=0.9.0
-	provides = libnythera_network.so=1-64
-
-pkgname = nythera-lib-discovery-git
-	pkgdesc = Nythera discovery module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libxml2
-	depends = curl
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-discovery=0.9.0
-	provides = libnythera_discovery.so=1-64
-
-pkgname = nythera-lib-imaging-git
-	pkgdesc = Nythera imaging module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = cairo
-	depends = librsvg
-	depends = zlib
-	depends = libwebp
-	depends = libjxl
-	depends = glib2
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-imaging=0.9.0
-	provides = libnythera_imaging.so=1-64
-
-pkgname = nythera-lib-metadata-core-git
-	pkgdesc = Nythera metadata-core module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = sqlite
-	depends = nlohmann-json
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-metadata-core=0.9.0
-	provides = libnythera_metadata_core.so=1-64
-
-pkgname = nythera-lib-metadata-documents-git
-	pkgdesc = Nythera metadata-documents module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libarchive
-	depends = libxml2
-	depends = poppler-glib
-	depends = nythera-lib-metadata-core=0.9.0
-	depends = libnythera_metadata_core.so=1-64
-	provides = nythera-lib-metadata-documents=0.9.0
-	provides = libnythera_metadata_documents.so=1-64
-
-pkgname = nythera-lib-metadata-media-git
-	pkgdesc = Nythera metadata-media module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = ffmpeg
-	depends = nythera-lib-metadata-core=0.9.0
-	depends = libnythera_metadata_core.so=1-64
-	provides = nythera-lib-metadata-media=0.9.0
-	provides = libnythera_metadata_media.so=1-64
-
-pkgname = nythera-lib-metadata-images-git
-	pkgdesc = Nythera metadata-images module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = exiv2
-	depends = gdk-pixbuf2
-	depends = nythera-lib-metadata-core=0.9.0
-	depends = libnythera_metadata_core.so=1-64
-	provides = nythera-lib-metadata-images=0.9.0
-	provides = libnythera_metadata_images.so=1-64
-
-pkgname = nythera-lib-theme-git
-	pkgdesc = Nythera theme module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libxkbcommon
-	depends = tomlplusplus
-	depends = nlohmann-json
-	depends = nythera-lib-config=0.9.0
-	depends = libnythera_config.so=1-64
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	depends = nythera-lib-filesystem=0.9.0
-	depends = libnythera_filesystem.so=2-64
-	provides = nythera-lib-theme=0.9.0
-	provides = libnythera_theme.so=2-64
-
-pkgname = nythera-lib-gui-git
-	pkgdesc = Nythera gui module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = wayland
-	depends = libglvnd
-	depends = cairo
-	depends = pango
-	depends = harfbuzz
-	depends = glib2
-	depends = freetype2
-	depends = fontconfig
-	depends = libxkbcommon
-	depends = nythera-lib-theme=0.9.0
-	depends = libnythera_theme.so=2-64
-	depends = nythera-lib-imaging=0.9.0
-	depends = libnythera_imaging.so=1-64
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-gui=0.9.0
-	provides = libnythera_gui.so=2-64
-
-pkgname = nythera-lib-widgets-git
-	pkgdesc = Nythera widgets module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libxkbcommon
-	depends = md4c
-	depends = wayland
-	depends = nythera-lib-gui=0.9.0
-	depends = libnythera_gui.so=2-64
-	depends = nythera-lib-filesystem=0.9.0
-	depends = libnythera_filesystem.so=2-64
-	depends = nythera-lib-theme=0.9.0
-	depends = libnythera_theme.so=2-64
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	depends = nythera-lib-imaging=0.9.0
-	depends = libnythera_imaging.so=1-64
-	provides = nythera-lib-widgets=0.9.0
-	provides = libnythera_widgets.so=2-64
-
-pkgname = nythera-lib-filedialogs-git
-	pkgdesc = Nythera filedialogs module
-	depends = glibc
-	depends = libgcc
-	depends = libstdc++
-	depends = glib2
-	depends = libwebp
-	depends = wayland
-	depends = libxkbcommon
-	depends = nythera-lib-widgets=0.9.0
-	depends = libnythera_widgets.so=2-64
-	depends = nythera-lib-filesystem=0.9.0
-	depends = libnythera_filesystem.so=2-64
-	depends = nythera-lib-imaging=0.9.0
-	depends = libnythera_imaging.so=1-64
-	depends = nythera-lib-gui=0.9.0
-	depends = libnythera_gui.so=2-64
-	depends = nythera-lib-theme=0.9.0
-	depends = libnythera_theme.so=2-64
-	depends = nythera-lib-core=0.9.0
-	depends = libnythera_core.so=1-64
-	provides = nythera-lib-filedialogs=0.9.0
-	provides = libnythera_filedialogs.so=2-64
+pkgname = nythera-lib-git
