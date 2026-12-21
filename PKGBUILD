@@ -2,7 +2,7 @@
 
 pkgname=epiq
 pkgdesc="CLI based issue tracker TUI - distributed and backed by git"
-pkgver=1.19.3
+pkgver=1.19.4
 pkgrel=1
 arch=("x86_64")
 url="https://github.com/ljtn/epiq"
@@ -21,7 +21,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('b9983bd447885a51f4b0e676787493fde166e0119918f068ea7f2fd85e0691f36e6ed84bd147e1c28ba70f1a1cb27141b0776b3da9745aea1d2c230a0e138341')
+b2sums=('0a96430ec5d2281b9c9459d4461803a3eebb687dac7ad1b8951347edaf190be60b404d2cd48e34ea0b204447accbcc472bc17a36e859165b197fa16e1d44ba55')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
