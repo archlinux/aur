@@ -1,6 +1,6 @@
 pkgbase = pake-programmusic
 	pkgdesc = ProgramMusic wrapped as a desktop app using Pake
-	pkgver = 3.11.7
+	pkgver = 3.23.0
 	pkgrel = 1
 	url = https://github.com/tw93/Pake
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = pake-programmusic
 	depends = libayatana-appindicator
 	options = !strip
 	options = !debug
-	source = ProgramMusic-3.11.7.deb::https://github.com/tw93/Pake/releases/download/V3.11.7/ProgramMusic_x86_64.deb
-	source = LICENSE-3.11.7::https://raw.githubusercontent.com/tw93/Pake/V3.11.7/LICENSE
-	sha256sums = fcd47c1ccd40bfe047122fcf4780086378842a6f590147ee48059bc6107823a5
-	sha256sums = 462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758
+	source = ProgramMusic-3.23.0.deb::https://github.com/tw93/Pake/releases/download/V3.23.0/ProgramMusic_x86_64.deb
+	source = LICENSE-3.23.0::https://raw.githubusercontent.com/tw93/Pake/V3.23.0/LICENSE
+	sha256sums = 2676e4681bc15348f810cdfec3a2cdaea545d1d8d44e98cbfba93d6097c2f47c
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = pake-programmusic

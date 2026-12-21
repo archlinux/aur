@@ -3,7 +3,7 @@
 pkgname=pake-programmusic
 _appname=ProgramMusic
 _appname_lower=programmusic
-_pkgver=3.11.7
+_pkgver=3.23.0
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="${_appname} wrapped as a desktop app using Pake"
@@ -17,8 +17,8 @@ source=(
     "${_appname}-${_pkgver}.deb::https://github.com/tw93/Pake/releases/download/V${_pkgver}/${_appname}_${CARCH}.deb"
     "LICENSE-${_pkgver}::https://raw.githubusercontent.com/tw93/Pake/V${_pkgver}/LICENSE"
 )
-sha256sums=('fcd47c1ccd40bfe047122fcf4780086378842a6f590147ee48059bc6107823a5'
-            '462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758')
+sha256sums=('2676e4681bc15348f810cdfec3a2cdaea545d1d8d44e98cbfba93d6097c2f47c'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${_appname}-${_pkgver}.deb" -C "${srcdir}"
