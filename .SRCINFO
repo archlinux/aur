@@ -1,24 +1,24 @@
 pkgbase = pocket-casts-desktop-bin
 	pkgdesc = The Pocket Casts webapp, packaged for the Linux Desktop.
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/felicianotech/pocket-casts-desktop-app
 	arch = aarch64
 	arch = x86_64
 	license = MIT
-	depends = electron44
-	provides = pocket-casts=0.14.0
+	depends = electron45
+	provides = pocket-casts=0.15.0
 	conflicts = pocket-casts-desktop
 	conflicts = pocket-casts
 	options = !strip
 	options = !emptydirs
-	source = LICENSE-0.14.0::https://raw.githubusercontent.com/felicianotech/pocket-casts-desktop-app/v0.14.0/LICENSE
+	source = LICENSE-0.15.0::https://raw.githubusercontent.com/felicianotech/pocket-casts-desktop-app/v0.15.0/LICENSE
 	source = pocket-casts-desktop.sh
-	sha256sums = 5478e5a98666c41de828fb7f50c3ea53b05755b7bda7d11211c6b1406d3046ba
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = pocket-casts-desktop-0.14.0-aarch64.rpm::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.14.0/pocket-casts-0.14.0-1.arm64.rpm
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = pocket-casts-desktop-0.15.0-aarch64.deb::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.15.0/pocket-casts_0.15.0_arm64.deb
 	sha256sums_aarch64 = 5371c6fbd56ced0ec734f1f0c30b6afd4ffeba52e58e107d1f23521f4d69f729
-	source_x86_64 = pocket-casts-desktop-0.14.0-x86_64.rpm::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.14.0/pocket-casts-0.14.0-1.x86_64.rpm
+	source_x86_64 = pocket-casts-desktop-0.15.0-x86_64.deb::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.15.0/pocket-casts_0.15.0_x86_64.deb
 	sha256sums_x86_64 = 687e9a670086b2e26c6882ce5bdcec190ed8c97251064186a834bf90a1613c39
 
 pkgname = pocket-casts-desktop-bin
