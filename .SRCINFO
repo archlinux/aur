@@ -10,7 +10,7 @@ pkgbase = crane-gps-watch-git
 	provides = crane-gps-watch
 	conflicts = crane-gps-watch
 	options = !emptydirs
-	source = git+https://github.com/mru00/crane_gps_watch.git
+	source = git+https://github.com/knedlyk/crane_gps_watch.git
 	md5sums = SKIP
 
 pkgname = crane-gps-watch-git
