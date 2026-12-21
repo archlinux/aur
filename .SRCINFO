@@ -1,0 +1,21 @@
+pkgbase = blite-bin
+	pkgdesc = A console text editor with the keys and behavior of BRIEF 3.1, the DOS programmer's editor
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/archfrog/Blite
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	optdepends = wl-clipboard: share the scrap with the clipboard on Wayland
+	optdepends = xclip: share the scrap with the clipboard on X11
+	provides = blite
+	conflicts = blite
+	conflicts = blite-git
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/archfrog/Blite/releases/download/v2.1.0/blite-2.1.0-linux-x64.tar.gz
+	sha256sums_x86_64 = e146f9b979699bf34324a91a8ba6650a7cd809dea5ffd67f9227993aaa04af8a
+	source_aarch64 = https://github.com/archfrog/Blite/releases/download/v2.1.0/blite-2.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = b85ed9afb281a1ac877dc45a004c452f7ed74baf99b7bd1df1bb7dc0a564f064
+
+pkgname = blite-bin
