@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Self-hosted yt-dlp download manager: Web UI, TUI and CLI over one shared queue"
 
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}")
 sha256sums=('c1d17de3b713d5c4b9e10b3e2514a5f688e0888993a335440c678c50ed415a98'
             '426634662573d640259eb5c91df92344c36589556017ce870c84f9a787888153')
-sha256sums_x86_64=('7a31004beaa448ecd2895c30d20f1bb555970d6c9a0f21ba3b09b1521bed8dc1')
-sha256sums_aarch64=('871c9f9277e9d80d76c63cb43b3a643b6d4be24c61eaf92710218fcac8ffa72b')
+sha256sums_x86_64=('c8d68d642d1c48b5ce7033c57255afe5d034c369b7b7b0cf60104eb437f2327e')
+sha256sums_aarch64=('95231fe55f7eeaf28667c11e72dc0360cd26d778a0936d662c9912b0f2f14437')
 
 
 package() {
