@@ -1,6 +1,6 @@
 pkgbase = zentinel-bin
 	pkgdesc = Security-first reverse proxy
-	pkgver = 26.12_20
+	pkgver = 26.12_22
 	pkgrel = 1
 	url = https://github.com/zentinelproxy/zentinel
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = zentinel-bin
 	provides = zentinel
 	conflicts = zentinel
 	options = !debug
-	source = zentinel-bin-26.12_20-LICENSE::https://raw.githubusercontent.com/zentinelproxy/zentinel/26.12_20/LICENSE
+	source = zentinel-bin-26.12_22-LICENSE::https://raw.githubusercontent.com/zentinelproxy/zentinel/26.12_22/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = zentinel-bin-26.12_20-x86_64.tar.gz::https://github.com/zentinelproxy/zentinel/releases/download/26.12_20/zentinel-26.12_20-linux-amd64.tar.gz
-	sha256sums_x86_64 = 9c032a5e1cf5e14962e6af016b5d434a039936d2263298f0807c97c94df77eed
-	source_aarch64 = zentinel-bin-26.12_20-aarch64.tar.gz::https://github.com/zentinelproxy/zentinel/releases/download/26.12_20/zentinel-26.12_20-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5d68a85c26f33e86ca1b1f4a5a0ff740801dd54e91591ce9da7a5b0cade6ca9a
+	source_x86_64 = zentinel-bin-26.12_22-x86_64.tar.gz::https://github.com/zentinelproxy/zentinel/releases/download/26.12_22/zentinel-26.12_22-linux-amd64.tar.gz
+	sha256sums_x86_64 = c2a5ea77eb25aed5b0fe29c7e327ffd0beb4605d98be3d440f48654c3fc301a4
+	source_aarch64 = zentinel-bin-26.12_22-aarch64.tar.gz::https://github.com/zentinelproxy/zentinel/releases/download/26.12_22/zentinel-26.12_22-linux-arm64.tar.gz
+	sha256sums_aarch64 = 71ed971d6a4bb519eeb2c6e9eadf726908b12a9ccea3cdaa322e0d7fe615d9d8
 
 pkgname = zentinel-bin
