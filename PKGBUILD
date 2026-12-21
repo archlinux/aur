@@ -5,8 +5,8 @@ pkgname=(
 )
 pkgbase=lsfg-vk
 _app_id="gay.pancake.$pkgbase-ui"
-pkgver=2.0.0
-pkgrel=2
+pkgver=2.1.0
+pkgrel=1
 pkgdesc="Lossless Scaling Frame Generation on Linux"
 arch=('x86_64')
 url="https://lsfg-vk.dev"
@@ -23,9 +23,8 @@ makedepends=(
   'git'
 )
 checkdepends=('appstream')
-install="$pkgbase.install"
 source=("git+https://git.lsfg-vk.dev/lsfg-vk.git#tag=$pkgver")
-sha256sums=('150b29e94f257797cab7e79d1649477da09f0830af361f944395490dcbfbf11e')
+sha256sums=('3dd55e6d839a84be84db8c841bf1da862c1d34fb25d459e886e4da912b1becbb')
 
 prepare() {
   cd "$pkgbase"
@@ -82,6 +81,7 @@ check() {
 
 package_lsfg-vk() {
   optdepends=('lib32-lsfg-vk: 32-bit support')
+  install="$pkgbase.install"
 
   DESTDIR="$pkgdir" cmake --install build
 

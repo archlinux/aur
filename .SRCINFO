@@ -1,9 +1,8 @@
 pkgbase = lsfg-vk
 	pkgdesc = Lossless Scaling Frame Generation on Linux
-	pkgver = 2.0.0
-	pkgrel = 2
+	pkgver = 2.1.0
+	pkgrel = 1
 	url = https://lsfg-vk.dev
-	install = lsfg-vk.install
 	arch = x86_64
 	license = CC-BY-NC-ND-4.0
 	checkdepends = appstream
@@ -14,10 +13,11 @@ pkgbase = lsfg-vk
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = vulkan-icd-loader
-	source = git+https://git.lsfg-vk.dev/lsfg-vk.git#tag=2.0.0
-	sha256sums = 150b29e94f257797cab7e79d1649477da09f0830af361f944395490dcbfbf11e
+	source = git+https://git.lsfg-vk.dev/lsfg-vk.git#tag=2.1.0
+	sha256sums = 3dd55e6d839a84be84db8c841bf1da862c1d34fb25d459e886e4da912b1becbb
 
 pkgname = lsfg-vk
+	install = lsfg-vk.install
 	optdepends = lib32-lsfg-vk: 32-bit support
 
 pkgname = lib32-lsfg-vk
