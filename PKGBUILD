@@ -2,7 +2,7 @@
 
 pkgname=kite-desktop-bin
 _pkgname=kite
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Desktop app of Kite, a modern Kubernetes dashboard (beta, prebuilt binary)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=(
 noextract=("${_pkgname}-${pkgver}-linux-amd64.tar.gz")
 # The update manifest only carries upstream's signature, which prepare() checks,
 # so it is not pinned: upstream may re-upload it.
-sha256sums=('53bf8811f91a89ae45c3adc4ff75fd7e9f0e6b0aaf321575464242ec1b9047d8'
+sha256sums=('dbbe63a7f581628a85e52cc5913b3f09add688e2b8bb4aebdadb3bd48afa4853'
             'SKIP'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
 
