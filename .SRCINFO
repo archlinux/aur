@@ -1,13 +1,13 @@
 pkgbase = v2ray-domain-list-custom
 	pkgdesc = A list of domains to be used as geosites for routing purpose in Project V (Loyalsoldier's rules)
-	pkgver = 202612192203
+	pkgver = 202612202206
 	pkgrel = 1
 	url = https://github.com/Loyalsoldier/v2ray-rules-dat
 	arch = any
 	license = GPL3
 	provides = v2ray-domain-list-community
 	conflicts = v2ray-domain-list-community
-	source = geosite-202612192203.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612192203/geosite.dat
-	sha256sums = 5432e15b638ea2a1166afe87ffe14deacec2ad221871a1a1aab2594da56bf28b
+	source = geosite-202612202206.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612202206/geosite.dat
+	sha256sums = 31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602
 
 pkgname = v2ray-domain-list-custom
