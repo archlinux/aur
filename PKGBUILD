@@ -6,8 +6,8 @@
 # basic info
 pkgname="darkly"
 _gitname="Darkly"
-pkgver=0.5.49
-pkgrel=1
+pkgver=0.6.0
+pkgrel=2
 pkgdesc="Fork of Lightly (A modern style for Qt applications)"
 url="https://github.com/Bali10050/darkly"
 arch=('x86_64' 'aarch64')
@@ -17,6 +17,8 @@ build_dir="build_kf6"
 makedepends=(
   'cmake'
   'extra-cmake-modules'
+  'kwin'
+  'vulkan-headers'
 )
 
 options=(!emptydirs)
@@ -26,7 +28,7 @@ source=(
 )
 
 sha256sums=(
-  '14e4072d72fe946f4ad095a1a02411a6b0518b03ff065db17cf044553aa3fb03'
+  '8c7ca1a0ba73f4f88e9a744e9e87e3cc750c8d68aacdebd18a2114de3b8d3341'
 )
 
 # KF6/Qt6
