@@ -2,7 +2,7 @@
 
 pkgname=python-contact
 _name=${pkgname#python-}
-pkgver=1.7.4
+pkgver=1.7.5
 pkgrel=1
 arch=('any')
 license=('GPLv3')
@@ -11,7 +11,7 @@ url="https://github.com/pdxlocations/contact"
 depends=('python>=3.10' 'meshtastic-python' 'python-pyserial')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'git' 'python-virtualenv' 'python-poetry' 'python-poetry-core')
 source=("${url}/releases/download/${pkgver}/${_name}-${pkgver}.tar.gz")
-sha256sums=('275abd83c7aae13111dc54a68be5027848f81e600440acacb519362b3ebbbad1')
+sha256sums=('0bb915b1886978333e479a6eca6c7bd5df895b383ba38eef9cb002a0207d2d23')
 
 build() {
     cd "${_name}-${pkgver}"
