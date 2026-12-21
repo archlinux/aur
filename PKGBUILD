@@ -1,7 +1,7 @@
 # Maintainer: ynnsn
 
 pkgname=softmaker-office-nx-bin
-pkgver=1506
+pkgver=1508
 pkgrel=2
 pkgdesc='Proprietary office suite (subscription version)'
 arch=('x86_64')
@@ -37,7 +37,7 @@ sha512sums=('ecbc4477727ecff2606256bbb1ae75bc18b28e347d8e8c934ad092c81ca5bef7174
             '2e7a3f1ec6b6dbb476d8ba232d3f376ad6eb0a18c8bb95a3db859146495b8f68d5e10868a9fb1cbe4c33cf06e60bd6257936311322cad0a63da1ddcaf2b0ad18'
             '83879bc58e22b58df193ef9434a292b3c4108d72000db85a7739317ecd10630c6ae578a97947a95c782f3838e6f155ce093399a42dc0044e623d5a437f1d4550'
             '94bb97083f6630b883cf1f642a5170ef17de088bfa78210068b9bf65107cc2a5984927f49014cd8040a55d9e0723d3de8ee30875f3dc3bc4f752181d7e04893d'
-            '320a3a36e15ffcd148caba3dd3dd312cd3d0f85d020497fec9e48b0c82c7299074fdd1fccaf94fbb60f6d4b0c3cd17e315a711b007c163aa1cdc39e30fd2a936')
+            '9a46622344d874d19e5f518c81e1ff6a07b360f1f80a0a462f15c6a537354778ca563cb5dd5570e3262aafafb6379ce258b88ecc4f868395e9f67303f040f553')
 
 package() {
   install -dm755 "${pkgdir}/usr/share/officenx"
