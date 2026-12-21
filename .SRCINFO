@@ -1,10 +1,10 @@
 pkgbase = grass-desktop-node
 	pkgdesc = The Grass Desktop Node is a lightweight standalone application that is designed to run on any desktop. Users of the desktop node are awarded priority network traffic and are able to earn additional rewards for occasional access to the user's bandwidth.
-	pkgver = 8.1.0
+	pkgver = 8.1.2
 	pkgrel = 1
 	url = https://app.grass.io/dashboard
 	arch = x86_64
-	license = unknown
+	license = LicenseRef-Grass
 	depends = cairo
 	depends = gdk-pixbuf2
 	depends = glib2
@@ -15,7 +15,8 @@ pkgbase = grass-desktop-node
 	depends = libgcc
 	depends = libsoup3
 	depends = webkit2gtk-4.1
-	source = https://files.grass.io/file/grass-extension-upgrades/v8.1.0/grass-desktop_8.1.0_amd64.deb
-	sha256sums = 76b28055bb4936064f1b2b29f4e4adc1605993cf6fae8bf35ffcbbf60b4639e8
+	options = !strip
+	source = https://files.grass.io/file/grass-extension-upgrades/v8.1.2/grass-desktop_8.1.2_amd64.deb
+	sha256sums = bfdf2d9c7fb643a57bb5266046467ee4056e34b12513a1f6cfe7fbfc0beb7451
 
 pkgname = grass-desktop-node
