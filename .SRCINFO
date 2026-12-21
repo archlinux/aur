@@ -1,6 +1,6 @@
 pkgbase = langspan-bin
 	pkgdesc = Coordinate Claude Code and Codex agents working in one Git checkout
-	pkgver = 0.68.0
+	pkgver = 0.68.1
 	pkgrel = 1
 	url = https://github.com/Langspan/LangSpan.dev
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = langspan-bin
 	provides = langspan
 	conflicts = langspan
 	options = !debug
-	source_x86_64 = langspan-bin-0.68.0-x86_64.tar.gz::https://github.com/Langspan/LangSpan.dev/releases/download/v0.68.0/langspan-v0.68.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 1caa8bd1976bc81da1022b3d4f076e7008327fa61549d05d43ceba98458e99e3
-	source_aarch64 = langspan-bin-0.68.0-aarch64.tar.gz::https://github.com/Langspan/LangSpan.dev/releases/download/v0.68.0/langspan-v0.68.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 509ffd5f2795a66cf0eedc06750427f79cc065fd7dc809c9d69353217abd9289
+	source_x86_64 = langspan-bin-0.68.1-x86_64.tar.gz::https://github.com/Langspan/LangSpan.dev/releases/download/v0.68.1/langspan-v0.68.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 91e8649a159e0e8c30de2212c2959bef3b26f67f1569ad3b37d625db61c57992
+	source_aarch64 = langspan-bin-0.68.1-aarch64.tar.gz::https://github.com/Langspan/LangSpan.dev/releases/download/v0.68.1/langspan-v0.68.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bb96a3de16a60ef1c2f4d328bedc5669ee983c6641e83730419c5fcf33bdd3d1
 
 pkgname = langspan-bin

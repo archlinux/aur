@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=langspan-bin
-pkgver=0.68.0
+pkgver=0.68.1
 pkgrel=1
 pkgdesc="Coordinate Claude Code and Codex agents working in one Git checkout"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/langspan-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/langspan-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1caa8bd1976bc81da1022b3d4f076e7008327fa61549d05d43ceba98458e99e3')
-sha256sums_aarch64=('509ffd5f2795a66cf0eedc06750427f79cc065fd7dc809c9d69353217abd9289')
+sha256sums_x86_64=('91e8649a159e0e8c30de2212c2959bef3b26f67f1569ad3b37d625db61c57992')
+sha256sums_aarch64=('bb96a3de16a60ef1c2f4d328bedc5669ee983c6641e83730419c5fcf33bdd3d1')
 
 package() {
   cd "langspan-v${pkgver}-${CARCH}-unknown-linux-gnu"
