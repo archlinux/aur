@@ -2,7 +2,7 @@
 
 pkgname=open-cad-studio
 _pkgname=OpenCADStudio 
-pkgver=2026.51
+pkgver=2026.52
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ source=(
     "logo.png"
     "OpenCADStudio.desktop"
 )
-sha256sums=('45718283e02c8960359895d1f807997c265d8bff2235f9d251afe7adf81bf188'
+sha256sums=('c12afcd4649f7fd239fd85cf0c29f47b43177edcc9d78b3d02542bb3ed4aa024'
             '7c0c21229d5cc12db7ee404188652adce00a3acb51ec2631221c5605c01741bf'
             '178b67c82a369bf193dfe87e26ea8cc5dab823b0dc9382466c971e5845bc1638')
 
