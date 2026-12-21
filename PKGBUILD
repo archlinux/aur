@@ -2,7 +2,7 @@
 
 pkgdesc='A terminal user interface that extracts and displays tasks from notes files'
 pkgname=taskfinder
-pkgver=2.19.0
+pkgver=2.20.0
 pkgrel=1
 url="https://codeberg.org/kdwarn/$pkgname"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(gcc-libs
          glibc)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c6ee7fc78213c422785770b6754cf43fe0f5e0fede5f7919bde26135312b3513')
+sha256sums=('187fdc0cb5964982e96299cdff377e72564ef8a864f82bd5fcd3829a020bd38e')
 
 _srcenv() {
 	cd "$pkgname"
