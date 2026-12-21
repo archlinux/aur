@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-bin
-pkgver=0.1.9
+pkgver=0.1.13
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(
     'qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'libgpod' 'taglib>=2.0' 'sqlite'
     'ffmpeg' 'libavformat.so=63-64' 'libavcodec.so=63-64' 'libavutil.so=61-64'
     'libswscale.so=10-64' 'libswresample.so=7-64' 'sdl2'
-    'glib2' 'udisks2' 'noto-fonts-cjk'
+    'glib2' 'udisks2' 'noto-fonts-cjk' 'ttf-liberation'
 )
 optdepends=(
     'xdg-desktop-portal: choose folders and cover images in the app'
@@ -22,7 +22,7 @@ provides=("iput=${pkgver}" 'iput-cli')
 conflicts=('iput' 'iput-git' 'iput-cli' 'iput-cli-bin' 'iput-cli-git')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/iput-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('914c456a66fa4fc256803d817b08f3aaa9f670dcda172097859e12cef498830d')
+sha256sums=('eb89e39b842fd41806bdc7ff566c797ed9eb344e5d95077364bdc5784667391f')
 
 package() {
     cp -a "${srcdir}/iput-${pkgver}-linux-x86_64/usr" "${pkgdir}/"
