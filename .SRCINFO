@@ -1,17 +1,17 @@
 pkgbase = koboldcpp-cuda-bin
        pkgdesc = A simple one-file way to run various GGML and GGUF models with KoboldAI's UI, CUDA version
-       pkgver = 1.126.2
+       pkgver = 1.127
        pkgrel = 1
        url = https://github.com/LostRuins/koboldcpp
        arch = x86_64
        license = AGPL3
        depends = glibc
-       provides = koboldcpp=1.126.2
+       provides = koboldcpp=1.127
        conflicts = koboldcpp
-       source = koboldcpp-cuda-bin-1.126.2::https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp-linux-x64
+       source = koboldcpp-cuda-bin-1.127::https://github.com/LostRuins/koboldcpp/releases/download/v1.127/koboldcpp-linux-x64
        source = koboldcpp.desktop
        source = koboldcpp.png
-       sha256sums = 13c5fc9bb3b389a1b6faf390a08c8c6eb7447e161b02b00161919dbfebdd654d
+       sha256sums = 050cb11b6027db58c26e7f1f3c3ca08e8a1af77ce1c27a8c6c01dd41e3b4cd8e
        sha256sums = fcec7b843b908e1c03496fdc0605e6509f52526a855c43db16e287ef646503ef
        sha256sums = d244788c74a693a383bea7db6ab2bb2f762e6020de900be977b16e18dcd20f54
 
