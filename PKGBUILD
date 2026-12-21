@@ -3,7 +3,7 @@
 # Contributor: Chuah Chee Shian <shian15810@gmail.com>
 
 pkgname=scala-cli
-pkgver=1.19.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='A command-line tool to interact with the Scala language'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ url='https://scala-cli.virtuslab.org'
 license=('Apache-2.0')
 source_x86_64=("$pkgname-x86_64-$pkgver.gz::https://github.com/VirtusLab/scala-cli/releases/download/v$pkgver/scala-cli-x86_64-pc-linux.gz")
 source_aarch64=("$pkgname-aarch64-$pkgver.gz::https://github.com/VirtusLab/scala-cli/releases/download/v$pkgver/scala-cli-aarch64-pc-linux.gz")
-sha256sums_x86_64=('a1abc4164543937b9eb98b640983d4d3084aee989ffa03286a926b1a2fe14254')
-sha256sums_aarch64=('dda8a8a277e202cea7a44d0bbb272c0bf67619c94e1c983359e9f244ea0d9e15')
+sha256sums_x86_64=('851f337e64168fcb884d747ec44d45ced66b4426ce2b0a1b95c920118e197d29')
+sha256sums_aarch64=('ee1dc0737db11ce554d3d409848161dc1f9234e6b340dd3ed115fa2aaa23fa6c')
 # Avoid stripping debug info, which requries a seperate
 # debug package and only saves ~200KiB.
 #
