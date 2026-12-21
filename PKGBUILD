@@ -1,7 +1,7 @@
 # Maintainer: Martin Vacek <mpvvac at gmail dot com>
 
 pkgname=keyd-mapper
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Visual editor for keyd configuration files"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python
 checkdepends=('python-pytest')
 install=keyd-mapper.install
 source=("git+$url.git#tag=v$pkgver")
-b2sums=('903fb186d9fff66657af58e05582f9cc2059b719b19e0005742e7124a32f2c810a54306983005fa059fae9bf0dc3fe44821282e20f0b8aebab426195814ec08b')
+b2sums=('9a4a0d9e85d59ef2f8f33b7c92d106660f6381fc7403e00d2d3f7ebb47d80694c7ca928bd06b7426bdc8e97a3eda969aadc8259a34d873e5afd7555242ec150a')
 
 build() {
     cd KeydMapper
