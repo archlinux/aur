@@ -1,6 +1,6 @@
 pkgbase = orca-ade-bin
 	pkgdesc = Next-gen IDE for parallel agentic development
-	pkgver = 1.4.316
+	pkgver = 1.4.317
 	pkgrel = 1
 	url = https://onorca.dev/
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = orca-ade-bin
 	depends = xorg-server-xvfb
 	optdepends = libappindicator-gtk3: system tray indicator
 	optdepends = vulkan-icd-loader: Vulkan backend for GPU-backed features
-	provides = orca-ide=1.4.316
+	provides = orca-ide=1.4.317
 	conflicts = orca-ide
 	conflicts = orca-ide-bin
 	conflicts = onorca-bin
@@ -53,11 +53,11 @@ pkgbase = orca-ade-bin
 	conflicts = stably-orca-git
 	options = !strip
 	options = !debug
-	source = LICENSE-1.4.316::https://raw.githubusercontent.com/stablyai/orca/v1.4.316/LICENSE
+	source = LICENSE-1.4.317::https://raw.githubusercontent.com/stablyai/orca/v1.4.317/LICENSE
 	sha512sums = faaf3b47b8ad4018071f90277e350ec5a6f393f0b43cf7f8d8ce94ac5553a57c94476ed282491e6899da0543fcdecd08598931e3ef1bb06ca8aaa388da13e70f
-	source_x86_64 = https://github.com/stablyai/orca/releases/download/v1.4.316/orca-ide_1.4.316_amd64.deb
-	sha512sums_x86_64 = af133388082100ef6bc2c31ced53172d9b081ec90734651e1d6cf753b99812b88ffccfb594b1f16b36df808c98d1ac84a0bf42496edfdb5b32992e48c91ec8e0
-	source_aarch64 = https://github.com/stablyai/orca/releases/download/v1.4.316/orca-ide_1.4.316_arm64.deb
-	sha512sums_aarch64 = faee5ce4eb023db9872f691cdacb16c6ad48fc20095158570e4e5cb59c086451d5aeb25bf65c78fc9d82dbd2bec1152b85428ad3cf8018b0b38c4f491473236c
+	source_x86_64 = https://github.com/stablyai/orca/releases/download/v1.4.317/orca-ide_1.4.317_amd64.deb
+	sha512sums_x86_64 = a7131a7f2b6b72b0c9b0d5049825482d6344bd384e7cf4ee3982b710401557fcd1361866492078676d991e2d658677005904b30e6ca3df1c48b4738531701895
+	source_aarch64 = https://github.com/stablyai/orca/releases/download/v1.4.317/orca-ide_1.4.317_arm64.deb
+	sha512sums_aarch64 = c90a2f5b0ec8a72204ac6afba61bb647d860d044e5822b5cd47fe9f1827283b68050cff943a872554c6929517d16e4e4e208da29aa3e6927f805a48e3bd43453
 
 pkgname = orca-ade-bin
