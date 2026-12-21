@@ -1,0 +1,13 @@
+pkgbase = biplan
+	pkgdesc = Interpreted language designed for microcontrollers and real-time operating systems
+	pkgver = CR.1.1
+	pkgrel = 1
+	url = https://github.com/gioblu/BIPLAN
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = curl
+	makedepends = jq
+	source = BIPLAN-CR.1.1.tar.gz::https://github.com/gioblu/BIPLAN/archive/refs/tags/CR.1.1.tar.gz
+	b2sums = f5827137b9f76a21ed61acb32580dae6ea2a5b9ba534bf157dcc7c12180fec34e71bba3a723d6fb924fc8b2544947a15744ac6d75119095f1ac5f852ba9c0b40
+
+pkgname = biplan
