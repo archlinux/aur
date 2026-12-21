@@ -3,7 +3,7 @@ _pkggen=komodo
 _pkgcat=periphery
 _pkgname=${_pkggen}-${_pkgcat}
 pkgname=${_pkgname}-bin
-pkgver=2.3.4
+pkgver=2.4.0
 pkgrel=0
 epoch=0
 pkgdesc='Periphery server for the komodo monitor'
@@ -23,7 +23,7 @@ source=(
     'komodo-peripheryd.tmpfiles'
     'periphery.config.toml'
 )
-sha256sums=('46d50313970aea59d293bbe237648f4becea74e8abc2f30f1bb62b73456fc72e'
+sha256sums=('ff36cbf8310cdb2497c57189eaa445b3830a0a82580881c41d74b037a4baf369'
             'b03c59288a25abdb3e84a58c30bb4996ef3b046b7aa60133a7ebe3fdea81475a'
             '08aa0be0c76bcfb0ea6e73a08db5d619eb7f3dd76fa1ff74888ed9a13eb36d4d'
             '11ad45b19ebce10027eefc16e04362cefda528048f05b43f2d499ebbfec7da84'
