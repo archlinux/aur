@@ -3,8 +3,8 @@
 pkgbase="linux-pf"
 _suffix=""
 pkgname=(${pkgbase}${_suffix} ${pkgbase}-headers${_suffix})
-_rev=759e0d923ef1ce5e6755c7632d83442f3ef239b7
-pkgver=7.4.pf5
+_rev=cad1a3988265417ae67192f9d4cb77812884cbf1
+pkgver=7.4.pf6
 pkgrel=1
 pkgdesc="pf-kernel"
 arch=(x86_64)
@@ -15,7 +15,7 @@ options=(!debug !strip)
 source=(https://codeberg.org/pf-kernel/linux/archive/${_rev}.tar.gz
 		config)
 b2sums=(SKIP
-		'79a20c44b550016057d43b216bc1922781dc0924972339460a82df240680d772546b68e8d39ca04c14e90a2091c2fb37682833d98cb777d904129dcab6c3b7db')
+		'9dbd18c9a760d91627e8a19832b85a5cfcccee6a5a8ed5d02a1ba37dbc8be1ed148db707728aca02054dc211ac78786a254926145936893ebefd173d4b906ac9')
 
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=${pkgbase}
