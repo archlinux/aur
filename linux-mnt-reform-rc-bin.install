@@ -50,6 +50,10 @@ _select_dtb_links() {
 _extlinux_hint() {
     echo "==> /boot/extlinux/extlinux.conf was not changed."
     echo "    Run mnt-reform-rc-extlinux to print an entry for this kernel."
+    if [ -d /loader/entries ] || [ -d /boot/loader/entries ]; then
+        echo "==> This system has barebox loader entries, so barebox ignores extlinux.conf."
+        echo "    Boot a newer kernel with 'mnt-build install' instead."
+    fi
 }
 
 post_install() {
