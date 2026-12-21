@@ -29,17 +29,19 @@ sha256sums=('15b288d80c0e85828e2dee3e366b47129f13021a2f3b822cdc8a1d0c9e1afb80')
 #  echo "$ver.r$rev.g$git"
 #}
 
+prepare() {
+  cd "$srcdir/knc"
+  autoreconf -fi
+}
+
 build() {
   cd "$srcdir/knc"
-
-  autoreconf -f -i
   ./configure --prefix=/usr
   make
 }
 
 package() {
   cd "$srcdir/knc"
-
   make DESTDIR="$pkgdir/" install
   install -D -m644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 
