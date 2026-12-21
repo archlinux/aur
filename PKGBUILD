@@ -1,6 +1,6 @@
 # Maintainer: aurora <aurora@example.com>
 pkgname=anich
-pkgver=1.5.29
+pkgver=1.5.32
 pkgrel=1
 pkgdesc='一个支持超分辨率的在线动漫弹幕APP。多平台，多番剧源，多弹幕，高清无广告。追番看番必备软件。'
 arch=('x86_64')
@@ -10,7 +10,7 @@ optdepends=('libappindicator-gtk3: tray icon support')
 conflicts=('anich-bin' 'anich-app-bin')
 options=('!strip')
 source=("${pkgname}-${pkgver}.zip::https://github.com/Sle2p/AniCh/releases/download/${pkgver}/anich-linux-${pkgver}.zip")
-sha256sums=('a7f7e5d23d52e6c40fc461d3d4fe19dea1407cd4d9900a6d5d5e3954e43dc2da')
+sha256sums=('5f8316d553df5f705a09977c6c6b9098b8be8cb2b3f71924e01e237ed4b43969')
 
 package() {
     # 安装二进制包到 /opt/anich
