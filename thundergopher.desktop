@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=thundergopher
+Comment=Keyboard-driven desktop email client
+Exec=thundergopher
+Icon=mail-client
+Terminal=false
+Categories=Network;Email;
+Keywords=mail;email;imap;smtp;
+StartupNotify=false
