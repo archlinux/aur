@@ -1,14 +1,14 @@
 pkgbase = hc-tui-bin
 	pkgdesc = Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)
 	pkgver = 0.1.51
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/followcat/hc-tui
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	optdepends = herdr-core: local/remote terminal runtime backend (hc)
 	optdepends = openssh: attach to remote herdr-core sessions over SSH
-	provides = hc-tui
+	provides = hc-tui=0.1.51
 	conflicts = hc-tui
 	conflicts = hc-tui-git
 	options = !strip

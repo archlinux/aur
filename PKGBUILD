@@ -2,23 +2,21 @@
 # Co-Maintainer: ooxxcc <chinazp1@gmail.com>
 # Upstream: https://github.com/followcat/hc-tui
 
-pkgname=hc-tui-bin
 _pkgname=hc-tui
+pkgname=hc-tui-bin
 pkgver=0.1.51
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/followcat/hc-tui"
 license=('Apache-2.0')
-provides=('hc-tui')
-conflicts=('hc-tui' 'hc-tui-git')
 depends=()
 optdepends=(
     'herdr-core: local/remote terminal runtime backend (hc)'
     'openssh: attach to remote herdr-core sessions over SSH'
 )
-options=('!strip' '!debug')
-
+provides=("hc-tui=$pkgver")
+conflicts=('hc-tui' 'hc-tui-git')
 source=(
     "LICENSE-${pkgver}::https://raw.githubusercontent.com/followcat/hc-tui/v${pkgver}/LICENSE"
     "NOTICE-${pkgver}::https://raw.githubusercontent.com/followcat/hc-tui/v${pkgver}/NOTICE"
@@ -29,11 +27,11 @@ source_x86_64=(
 source_aarch64=(
     "${_pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-musl.tar.gz"
 )
-
-# Run ../homebrew/hc-tui-brew.sh sync or updpkgsums to populate real SHA-256 checksums
-sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4' '4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb')
+sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
+            '4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb')
 sha256sums_x86_64=('e2358172e65ab95e30538395fb29ed87f769b165a6d389afc3ee2083ebdb9d4e')
 sha256sums_aarch64=('a51afe1ad8f9c2391f466433113cbf85493967e7c59ca69574f3590d0898813a')
+options=('!strip' '!debug')
 
 package() {
     local _bin
