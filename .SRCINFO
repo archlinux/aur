@@ -1,6 +1,6 @@
 pkgbase = moandrop
 	pkgdesc = Find and share subtitles for a video by what the file is, not what it is called
-	pkgver = 0.4.0
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/Anastylosis/MoanDrop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = moandrop
 	depends = libxxf86vm
 	depends = libxkbcommon
 	depends = wayland
-	source = moandrop-0.4.0.tar.gz::https://github.com/Anastylosis/MoanDrop/archive/v0.4.0.tar.gz
-	sha256sums = c618ff4933de31d5dcbb02fa7e4638c26e7f9ff255a64d092ab974cf4249222e
+	source = moandrop-0.4.2.tar.gz::https://github.com/Anastylosis/MoanDrop/archive/v0.4.2.tar.gz
+	sha256sums = 1546367b23e12dae02ab45fadfeed9446566540f43983fa43fd45dc076cc913c
 
 pkgname = moandrop
