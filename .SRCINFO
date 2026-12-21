@@ -1,6 +1,6 @@
 pkgbase = swi-prolog-devel
 	pkgdesc = Prolog environment (development version)
-	pkgver = 11.1.1
+	pkgver = 11.1.2
 	pkgrel = 1
 	url = https://www.swi-prolog.org/
 	arch = x86_64
@@ -36,7 +36,7 @@ pkgbase = swi-prolog-devel
 	optdepends = java-runtime: for using Prolog from Java
 	provides = swi-prolog
 	conflicts = swi-prolog
-	source = https://www.swi-prolog.org/download/devel/src/swipl-11.1.1.tar.gz
-	sha256sums = 0b8e19fdcbc54e3e6cd51f206acf5cd097d5a087aa24098cf7ec465649b15d74
+	source = https://www.swi-prolog.org/download/devel/src/swipl-11.1.2.tar.gz
+	sha256sums = 8c797f864d00234d02b52f988e2d025cf6cfae105bd123f22401d6d1af459ff1
 
 pkgname = swi-prolog-devel
