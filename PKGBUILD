@@ -2,7 +2,7 @@
 
 pkgname=ech0-bin
 _pkgname=ech0
-pkgver=6.0.0
+pkgver=6.0.1
 pkgrel=1
 pkgdesc="Self-hosted lightweight publishing platform for sharing short posts and ideas"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/lin-sn
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ech0-linux-amd64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ech0-linux-arm64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('b416133781a3397be16e913a6059d78a464a2698b767d125e41ec61871b1c260')
-sha256sums_aarch64=('c39024ada5003b7fdaeb4982f176fff3ea56e0f88d59c454b6069b30f2a14881')
+sha256sums_x86_64=('563d9ad6a96d730c036da74561025f8ccd2bab1e7decc3841df57a91aa86ec59')
+sha256sums_aarch64=('fe01223fe4488d1a4affabe122198af81bf69edfc4dfe3309dacb2cba251c851')
 
 package() {
   local _arch
