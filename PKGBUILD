@@ -3,18 +3,22 @@
 # 打包对象：
 #   1) pujx233/wecom-linux 发布的官方 deb
 #      （企业微信 5.0.13.8035-8~rc12，内置私有 Wine 11.20）
-#   2) 修复版 winex11.so（已编译好的私有 Wine 11.20 winex11.drv，直接覆盖 deb 内同名文件）
-#      该 so 同时包含：
-#        - 截图/共享屏幕黑屏修复：C 版进程内取帧（Portal ScreenCast + PipeWire 编入 winex11.so）
-#        - 最小化到状态栏后单击还原/缩小修复
-#        - 拒绝授权后再次截屏快速重试：用户取消授权(code=1)只 1 秒冷却，不再干等 30 秒
-# 性质：deb -> pacman 包的重打包 + 修复 so 覆盖 + launch.sh 注入一处取屏开关，
+#   2) 修复版 Wine 11.20 模块（已编译好的私有 Wine，直接覆盖 deb 内同名文件）
+#      - winex11.so：C 版进程内取屏（Portal ScreenCast + PipeWire 编入 so）、
+#        最小化到状态栏单击还原/缩小、拒绝授权 1 秒快速重试、托盘 XEmbed/SNI 双后端
+#      - win32u.so：托盘回调 cursor scope / menu_owner 焦点链路
+#      - explorer.exe（x86_64 / i386）：托盘右键走 WM_WINE_NOTIFYICON，托盘窗口 NOACTIVATE
+#      - combase.dll（x86_64 / i386）：STA 在同步 SendMessage 回调中延迟释放跨进程代理，
+#        修复 WeMail.exe <-> WXWorkWeb.exe 销毁子窗口时的 ABBA 死锁
+#      - wineserver：driver-only 硬件消息查询不再被阻塞兄弟线程置 got_one，
+#        修复共享 thread_input 的 QS_HARDWARE 忙等活锁
+# 性质：deb -> pacman 包的重打包 + 修复文件覆盖 + launch.sh 注入一处取屏开关，
 #       不编译任何源码，不改 prefix；无需 LD_PRELOAD hook 或包装脚本。
 #
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=8
+pkgrel=9
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版|weixin.work|wxwork|linux 企业微信，好用如原生应用'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -27,11 +31,18 @@ _urlver='5.0.13.8035-8-rc12'
 _debname="com.qq.wecom.spark_${_debver}_amd64.deb"
 _appdir="/opt/apps/${pkgname}/files"
 
-# 预编译修复 so 单独打成 tar.gz 上传；makepkg 自动解包到 $srcdir：
-#   winex11.so —— 私有 Wine 11.20 winex11.drv，含 C 版取屏 + 状态栏还原 + 拒绝授权快速重试修复
+# 预编译修复文件单独打成 tar.gz 上传；makepkg 自动解包到 $srcdir：
+#   winex11.so / win32u.so / explorer-x86_64.exe / explorer-i386.exe /
+#   combase-x86_64.dll / combase-i386.dll / wineserver
 # C 版取屏已编入 so，不再需要 LD_PRELOAD 的 wecom-x11-hook.so。
 _sotar='wecom-fix-so.tar.gz'
 _winex11so='winex11.so'
+_win32uso='win32u.so'
+_explorer64='explorer-x86_64.exe'
+_explorer32='explorer-i386.exe'
+_combase64='combase-x86_64.dll'
+_combase32='combase-i386.dll'
+_wineserver='wineserver'
 
 # 聊天窗口点击附件 -> 宿主机默认程序（winebrowser -> xdg-open）的扩展名关联
 _nativereg='native-file-open.reg'
@@ -51,13 +62,13 @@ keywords=("wecom" "企业微信" "wxwork" "weixin.work" "wechat-work" "weixin")
 
 source_x86_64=(
   "https://github.com/pujx233/wecom-linux/releases/download/v${_urlver}/${_debname}"
-  "${_sotar}"
+  "https://gitee.com/luosoy/wecom-archlinux/blob/master/build/wecom-fix-so.tar.gz"
   "${_nativereg}"
   "${_configure}"
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  '8a6b58eb119e46f8a836e20eda1f96c7f98da66b8bc272f4c6c2ed7666aa3cf3'
+  '081a3b7dc6886355d91066ad1eda81a040bc7fe1f1c2872cbb58b19acc1f0c5e'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
   '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
@@ -130,6 +141,39 @@ package() {
     error 'deb 内未找到 winex11.so，上游路径已变化，请检查'
   fi
   install -m755 "${srcdir}/${_winex11so}" "${winex11_dst}"
+
+  # ---- 托盘菜单/焦点链路：覆盖 win32u.so 与 explorer.exe ----
+  # win32u.so 增加 tray callback 的 cursor scope / menu_owner 焦点特例；
+  # explorer.exe 托盘右键统一走 WM_WINE_NOTIFYICON，托盘窗口 WS_EX_NOACTIVATE。
+  msg2 '安装托盘菜单/焦点链路版 win32u.so 与 explorer.exe…'
+  local win32u_dst="${pkgdir}${_appdir}/wine/lib/wine/x86_64-unix/win32u.so"
+  [[ -f ${win32u_dst} ]] || error 'deb 内未找到 win32u.so，上游路径已变化，请检查'
+  install -m755 "${srcdir}/${_win32uso}" "${win32u_dst}"
+
+  local explorer64="${pkgdir}${_appdir}/wine/lib/wine/x86_64-windows/explorer.exe"
+  local explorer32="${pkgdir}${_appdir}/wine/lib/wine/i386-windows/explorer.exe"
+  [[ -f ${explorer64} && -f ${explorer32} ]] || error 'deb 内未找到 explorer.exe，上游路径已变化，请检查'
+  install -m755 "${srcdir}/${_explorer64}" "${explorer64}"
+  install -m755 "${srcdir}/${_explorer32}" "${explorer32}"
+  # 同步 template 中的 explorer.exe（deb 内与 wine 目录为硬链接，install 后需分别覆盖）
+  install -m755 "${srcdir}/${_explorer64}" "${pkgdir}${_appdir}/template/drive_c/windows/explorer.exe"
+  install -m755 "${srcdir}/${_explorer64}" "${pkgdir}${_appdir}/template/drive_c/windows/system32/explorer.exe"
+  install -m755 "${srcdir}/${_explorer32}" "${pkgdir}${_appdir}/template/drive_c/windows/syswow64/explorer.exe"
+
+  # ---- WeMail/WXWorkWeb 跨进程 COM 死锁 + wineserver 硬件消息活锁 ----
+  msg2 '安装 combase.dll（双架构）与 wineserver…'
+  local combase64="${pkgdir}${_appdir}/wine/lib/wine/x86_64-windows/combase.dll"
+  local combase32="${pkgdir}${_appdir}/wine/lib/wine/i386-windows/combase.dll"
+  [[ -f ${combase64} && -f ${combase32} ]] || error 'deb 内未找到 combase.dll，上游路径已变化，请检查'
+  install -m755 "${srcdir}/${_combase64}" "${combase64}"
+  install -m755 "${srcdir}/${_combase32}" "${combase32}"
+  # 同步 template 中的 combase.dll（deb 内与 wine 目录为硬链接，install 后需分别覆盖）
+  install -m755 "${srcdir}/${_combase64}" "${pkgdir}${_appdir}/template/drive_c/windows/system32/combase.dll"
+  install -m755 "${srcdir}/${_combase32}" "${pkgdir}${_appdir}/template/drive_c/windows/syswow64/combase.dll"
+
+  local wineserver_dst="${pkgdir}${_appdir}/wine/bin/wineserver"
+  [[ -f ${wineserver_dst} ]] || error 'deb 内未找到 wineserver，上游路径已变化，请检查'
+  install -m755 "${srcdir}/${_wineserver}" "${wineserver_dst}"
 
   # ---- 开启 C 版取屏：只需 launch.sh 里一行开关 ----
   # 新 so 的 get_desktop_image() 以 WINE_X11_SCREENCAST 非空为启用条件；
