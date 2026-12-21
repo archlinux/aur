@@ -3,7 +3,7 @@
 # Maintainer: Andrey Kolchenko <andrey@kolchenko.me>
 
 pkgname=kontur-plugin
-pkgver=4.15.1.6119
+pkgver=4.16.0.6195
 pkgrel=1
 pkgdesc='Kontur.Plugin is an extension for web browsers that allows users to perform cryptographic operations in SKB Kontur services.'
 arch=('x86_64')
@@ -15,8 +15,8 @@ depends=(
 )
 optdepends=('rutoken-connect')
 url='https://help.kontur.ru/plugin/'
-source=("${pkgname}-${pkgver}.deb::https://install.kontur.ru/files/kontur.plugin_amd64.deb")
-sha256sums=('2375f779afd7c1ec64c6b84a78aacf89cb7d68a7ba7a921933e44d1c2b2062f5')
+source=("${pkgname}-${pkgver}.deb::https://api.kontur.ru/drive/v1/public/diag/files/kontur.plugin.admin.003256.deb")
+sha256sums=('f4f39cfdd9178d2daa9eac2e32925c64f6c67e359277758b06a3bd28f980731b')
 
 pkgver() {
     bsdtar -xf control.tar.gz
