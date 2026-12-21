@@ -1,8 +1,8 @@
 # Maintainer: carstene1ns <arch carsten-teibes de> - http://git.io/ctPKG
 # Contributors: Frederic Bezies, Ronan Rabouin, Yamashiro <dev cosmicheron com>
 
-pkgname='yamagi-quake2'
-pkgver='8.70'
+pkgname="yamagi-quake2"
+pkgver='8.80'
 pkgrel='1'
 pkgdesc='Enhanced Quake II engine optimized for modern systems'
 url='https://www.yamagi.org/quake2/'
@@ -15,19 +15,18 @@ optdepends=('curl: http download support'
 	'quake2-demo: shareware data files')
 makedepends=('openal' 'mesa' 'curl')
 install="${pkgname}.install"
-source=("https://deponie.yamagi.org/quake2/quake2-${pkgver}.tar.xz"
+_src="${pkgname#*-}-${pkgver}"
+source=("${_src}.tar.xz::https://deponie.yamagi.org/quake2/${_src}.tar.xz"
 	"${pkgname}.desktop")
-b2sums=(
-	'e2d59ff97f316517176dc9194f6e43af565164b40565252219b0abddfbf888e4e7659ac15588e733e748792d3bf478e495a78b6d835f3dc11bd62cdd50cac478'
-	'bfd3220b0bf1a59cac844940d6d7953f5e0de03e5444d8e3c1e2f6260882cc46409c40ec2d1e54fd62a1163c8f287d7394419566952711df2c31a9ddcb385000'
-)
+b2sums=('03ece2a18c7295eb2a8495ead50469c83226ae621f8f033a98c739817019e524ce0c6263d28859108c8c8146af9db1f7e16c4e5948b0884a6bbad7975eac8300'
+	'bfd3220b0bf1a59cac844940d6d7953f5e0de03e5444d8e3c1e2f6260882cc46409c40ec2d1e54fd62a1163c8f287d7394419566952711df2c31a9ddcb385000')
 
 build() {
-	make -C "quake2-${pkgver}" WITH_RPATH=no WITH_SYSTEMWIDE=yes
+	make -C "${_src}" WITH_RPATH=no WITH_SYSTEMWIDE=yes
 }
 
 package() {
-	cd "quake2-${pkgver}"
+	cd "${_src}"
 
 	# client + server binaries, renderer libraries
 	install -Dm755 -t "${pkgdir}/usr/lib/${pkgname}" release/{quake2,q2ded}

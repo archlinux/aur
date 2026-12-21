@@ -1,6 +1,6 @@
 pkgbase = yamagi-quake2
 	pkgdesc = Enhanced Quake II engine optimized for modern systems
-	pkgver = 8.70
+	pkgver = 8.80
 	pkgrel = 1
 	url = https://www.yamagi.org/quake2/
 	install = yamagi-quake2.install
@@ -19,9 +19,9 @@ pkgbase = yamagi-quake2
 	optdepends = openal: alternative audio backend
 	optdepends = quake2-data: game files
 	optdepends = quake2-demo: shareware data files
-	source = https://deponie.yamagi.org/quake2/quake2-8.70.tar.xz
+	source = quake2-8.80.tar.xz::https://deponie.yamagi.org/quake2/quake2-8.80.tar.xz
 	source = yamagi-quake2.desktop
-	b2sums = e2d59ff97f316517176dc9194f6e43af565164b40565252219b0abddfbf888e4e7659ac15588e733e748792d3bf478e495a78b6d835f3dc11bd62cdd50cac478
+	b2sums = 03ece2a18c7295eb2a8495ead50469c83226ae621f8f033a98c739817019e524ce0c6263d28859108c8c8146af9db1f7e16c4e5948b0884a6bbad7975eac8300
 	b2sums = bfd3220b0bf1a59cac844940d6d7953f5e0de03e5444d8e3c1e2f6260882cc46409c40ec2d1e54fd62a1163c8f287d7394419566952711df2c31a9ddcb385000
 
 pkgname = yamagi-quake2
