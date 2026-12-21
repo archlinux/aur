@@ -6,7 +6,7 @@ _appname=${_pkgname//-/}
 pkgname=${_appname}
 pkgdesc="Hierarchical environment management with secure vault storage"
 
-pkgver=7.1.1
+pkgver=8.0.1
 pkgrel=1
 _appvername=v${pkgver//_/-}
 
@@ -23,7 +23,7 @@ depends=('glibc' 'gcc-libs' 'direnv' 'sops')
 provides=("${_appname}")
 
 source=("${_appname}-${_appvername}.tgz::${url}/archive/${_appvername}.tar.gz")
-sha256sums=('af2bcf0bfcaff6887a8eb213769a46810a7df255df6c9534562a9f398aedb799')
+sha256sums=('c7843a29eedd7d8bc42478c952f211d16aa104bca004f16ac0d82246116c2df6')
 
 
 build() {
