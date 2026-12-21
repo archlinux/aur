@@ -2,7 +2,7 @@
 
 pkgname=asgi-webdav
 pkgver=2.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="An asynchronous WebDAV server implementation, Support multi-provider, multi-account and permission control."
 arch=("any")
 url="https://github.com/rexzhang/${pkgname}"
@@ -29,7 +29,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "config.json")
 sha256sums=('a6c9ab781b378b8b1f4c39c97e1e7b586457b15275acc8ff3272b94b7dd0300d'
             '323b0abc7b6e632f63ccf0fe65e36b6d3c16e1d12e778a3d77d6e26df35e6660'
-            '8cb4ce55b744f831068d14c5063043860eb2f35bfbf2e2b132ab9e6276b9ba6a'
+            '630e27672920d13d01270406e74bed0efbd12e057a763e6db36cf44d2af193b1'
             'd49d08608329a156ec7c15a7a81e699374b6c9f0ddf178738acbdda787c70608'
             'd230496ce61436b709d34078273df5e4b6036eab316b5c9f54f5d261a5c61ea8'
             '2bd803c67278fbe9e0575df00e4c41d85ee1cd75e2fa6078d2747b024ecc038f'
