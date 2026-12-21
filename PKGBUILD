@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=boxplayer-bin
 _pkgname=BoxPlayer
-pkgver=6.0.5
+pkgver=6.0.7
 pkgrel=1
 pkgdesc="Unified cloud drive management, smart media library, media servers, and high-speed downloads.多网盘文件管理、媒体库、媒体服务器、AI Agent、音乐播放器和电子书阅读器，放在同一个跨平台桌面App里."
 arch=(
@@ -23,8 +23,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('a1ec3b1432623c5ba849364712f0732fe74c19621b32705862407beed880534d')
-sha256sums_x86_64=('e55440dbff7656a1f1ccd8e0df9ceed4ec4ec59910ce906e4bae30a31381cee3')
+sha256sums_aarch64=('788dfc0eecc804ba2b7a52c9f8fc40760c7f8c56c60a1826592c28f57a10f7da')
+sha256sums_x86_64=('fed9e74b8ad7b3908debaa5b217cf2ac45d9bac6e512ee03ce931466ea0bf94a')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/256x256@2/apps/${pkgname%-bin}-6.png"
