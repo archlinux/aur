@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=effectcraft
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -15,7 +15,7 @@ depends=(alsa-lib
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('c63bc708a0190b54ac14d059d80e24530eb6e60367274380738322a0d5954ec7')
+sha256sums=('38375a46f79e5c4c4da3036c91a98c58640b4cabbbf87f9e026a3e87149e8284')
 
 _srcenv() {
 	cd "$_archive"
