@@ -1,6 +1,6 @@
 pkgbase = whosgot-bin
 	pkgdesc = See what holds your local dev ports, and stop it safely
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/sirrryasir/whosgot
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = whosgot-bin
 	license = MIT
 	provides = whosgot
 	conflicts = whosgot
-	source_x86_64 = https://github.com/sirrryasir/whosgot/releases/download/v0.1.0/whosgot-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 53a21100f41a13cb06353f242478b8cee5ae1d67a1bfb368fbbfe4f237876988
-	source_aarch64 = https://github.com/sirrryasir/whosgot/releases/download/v0.1.0/whosgot-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = e7e7f2c995b7db91403cd062ef76da1935056dfc2e5945ca6dd79d29032f8099
+	source_x86_64 = https://github.com/sirrryasir/whosgot/releases/download/v0.1.1/whosgot-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 71c77b98b0f2a0d27f7d04c4a55fb73d94d780be158adc6b71e77ca160fc1088
+	source_aarch64 = https://github.com/sirrryasir/whosgot/releases/download/v0.1.1/whosgot-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = a47a3ba603b5e9ec8dd5f4752182522c610d51947d2b9fb69abc285f1142c856
 
 pkgname = whosgot-bin
