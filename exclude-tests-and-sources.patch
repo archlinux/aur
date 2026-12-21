@@ -1,0 +1,25 @@
+--- a/setup.py
++++ b/setup.py
+@@ -77,6 +77,14 @@
+       self.run_command("generate_protos")
+       super().run()
+ 
++    def find_package_modules(self, package, package_dir):
++      modules = super().find_package_modules(package, package_dir)
++      return [
++          (pkg, name, path)
++          for pkg, name, path in modules
++          if not name.endswith("_test") and name not in ("pytest", "testing_util")
++      ]
++
+   from pybind11.setup_helpers import Pybind11Extension  # pylint: disable=g-import-not-at-top  # pyrefly: ignore[missing-import]
+ 
+   ext_modules = [
+@@ -96,6 +104,7 @@
+           "build_py": BuildPyCommand,
+           "generate_protos": GenerateProtosCommand,
+       },
++      exclude_package_data={"": ["*.cc", "testdata/*"]},
+       ext_modules=ext_modules,
+       setup_requires=["grpcio-tools"],
+   )
