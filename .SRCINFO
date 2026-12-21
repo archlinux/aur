@@ -12,6 +12,7 @@ pkgbase = llamactl
 	depends = sqlite
 	optdepends = llama-cpp: llama.cpp backend
 	optdepends = docker: containerized backends
+	optdepends = python-huggingface-hub: manage downloaded models with the hf tool
 	backup = etc/llamactl/config.yaml
 	backup = etc/conf.d/llamactl
 	source = llamactl-0.23.1.tar.gz::https://github.com/lordmathis/llamactl/archive/refs/tags/v0.23.1.tar.gz

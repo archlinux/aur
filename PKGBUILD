@@ -19,6 +19,7 @@ makedepends=(
 optdepends=(
   'llama-cpp: llama.cpp backend'
   'docker: containerized backends'
+  'python-huggingface-hub: manage downloaded models with the hf tool'
 )
 backup=(
   'etc/llamactl/config.yaml'
