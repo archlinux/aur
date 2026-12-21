@@ -1,7 +1,7 @@
 # Maintainer: DBeidachazi <269502169@qq.com>
 
 pkgname=fcitx5-wetypex-git
-pkgver=3.0.3.697.3.r0.g07ddd39
+pkgver=3.0.3.697.4.r0.ga55ba8a
 pkgrel=1
 pkgdesc="Native Linux compatibility layer for WeType on Fcitx5 (git version)"
 provides=('fcitx5-wetypex')
