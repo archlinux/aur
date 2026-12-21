@@ -1,7 +1,7 @@
 # Maintainer: Trumpetrespas <milesward2004 [at] gmail [dot] com>
 pkgname=dvdoc
 _name="${pkgname}s"
-pkgver=0.5.0
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="A simple cli documentation program that utilizes the documentation you already have"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ depends=(
 )
 makedepends=('cargo' 'clang')
 source=("$_name-$pkgver.tar.gz::https://github.com/mward25/$_name/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2268c8e36028331f473760c0694423915da352287cdc4a635d6140332f11bf61')
+sha256sums=('3c0c217c0571ca635b7aa55da817dd1e0c9260abd4bf6b044ac8b56c3f8035ae')
 _src_env() {
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export ZSTD_SYS_USE_PKG_CONFIG=1
