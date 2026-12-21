@@ -1,6 +1,6 @@
 pkgbase = cosmic-ext-calendar
 	pkgdesc = Calendar application for the COSMIC desktop
-	pkgver = 0.2.2
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/cosmic-ext-orbit/cosmic-ext-calendar
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cosmic-ext-calendar
 	depends = openssl
 	conflicts = cosmic-ext-calendar-git
 	options = !lto
-	source = cosmic-ext-calendar-0.2.2.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/archive/refs/tags/0.2.2.tar.gz
-	sha256sums = 07eac121d9f0a85606cbb4d597827cff6ab2f7e85b83158c63b5da8bf7f2ecdc
+	source = cosmic-ext-calendar-0.2.4.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/archive/refs/tags/0.2.4.tar.gz
+	sha256sums = 21330e7b78f81e89b1880da2f7bbdec850c24fa588d2fac66947a0df714b8306
 
 pkgname = cosmic-ext-calendar
