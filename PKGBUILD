@@ -1,7 +1,7 @@
 # Maintainer: El Bachir <bachiralfa@gmail.com>
 
 pkgname=python-odrpack
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Python bindings for the odrpack95 solver"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(python python-numpy)
 makedepends=(python-build python-installer python-pip meson meson-python ninja gcc-fortran)
 checkdepends=(python-pytest)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/HugoMVale/odrpack-python/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('75a4efbdac7fa9b3f49d68937b32fa012c50f5bd56c2da1b82d00bb3b445aafe')
+sha256sums=('fcde73ab3e7d2dd994dd1ecd276605b4932e07e0fd2763934291ac54f2ae24e3')
 
 build() {
 	cd "$srcdir/odrpack-python-$pkgver"
