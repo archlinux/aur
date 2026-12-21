@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=jdk-temurin-ea-bin
-pkgver=28+27
-pkgrel=2
+pkgver=28+29
+pkgrel=1
 _major=${pkgver%%+*}
 pkgdesc="Temurin ${_major} early access build, OpenJDK binaries by Adoptium"
 arch=('x86_64' 'aarch64' 'powerpc64le' 'riscv64')
@@ -36,7 +36,7 @@ backup=(etc/java-temurin-ea/bash-completion/jcmd
 install="${pkgname}.install"
 options=('!strip')
 _release="https://github.com/adoptium/temurin${_major}-binaries/releases/download/jdk-${pkgver}-ea-beta"
-_file="linux_hotspot_${pkgver/+/_}-ea.tar.gz"
+_file="linux_hotspot_${pkgver/+/_}.tar.gz"
 # The JDK icons, as extra/java-openjdk installs them, from the tag this build was made from
 _icons="https://raw.githubusercontent.com/adoptium/jdk/jdk-${pkgver}_adopt/src/java.desktop/unix/classes/sun/awt/X11"
 source=('java.desktop'
@@ -57,10 +57,10 @@ sha256sums=('e269163fa682197c04252ca202f1239965dfe842173e154cf75df954edb0314f'
             'c9079bc3676873b39967861c24036074bf6d224442994b4c4ce79e888602fcd5'
             '8b2491d0b5cbc67075dcae4d29c8a92b9ab813d9eca05a2f16ee3b3efb970e65'
             'e15912c341217081f40f73a89203c765e501470ef3a01099c1995139214ff4d6')
-sha256sums_x86_64=('d777e2e98788a2726a6ef3bc9a0be85494a6286c3b56861f141d8b731c751d24')
-sha256sums_aarch64=('01f1c22e6f43e02a957ded21e64109f49f5b9f38dc95bc0ca3d3cb88fa44963b')
-sha256sums_powerpc64le=('05187041058e51893b9d3ad4da36bc3eb59fed62cae41a4c4222af8d5fb3c140')
-sha256sums_riscv64=('2c3ee59ee279a622661854e5218758428cd57de7a9a5b9d1b8e4f50957781ec4')
+sha256sums_x86_64=('bde54446e30dc8caf0d050810f2ae5ce84a81714190e3e90f202e89da6ceb6fc')
+sha256sums_aarch64=('c73dc74e9346b1cc7eaee24f9b60be4a4dc459cda1908d8cd4ac2a60ec5c3d97')
+sha256sums_powerpc64le=('0be26f3129dbb843b0385932acf2c474d6e0f27b99aaca281455b1f2d796cdd5')
+sha256sums_riscv64=('68cdbc017a132c7d7e11897e78e87cd0e8a8437089f1a08445867ae57b5df7fc')
 
 # No major version in the directory name, so the default set with
 # archlinux-java survives the move of the tip to a new major
