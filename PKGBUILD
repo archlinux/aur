@@ -5,7 +5,7 @@ appauthor=yurijmikhalevich
 appname=rclip
 
 pkgname=${appname}-bin
-pkgver=5.1.0
+pkgver=5.1.3
 pkgrel=1
 pkgdesc="AI-Powered Semantic Photo Search for the Command Line"
 
@@ -30,9 +30,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_url_github_raw}/README.md")
 source_x86_64=("${appname}-${arch[0]}-${pkgver}.tgz::${_url_github}/releases/download/v${pkgver}/${appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${appname}-${arch[1]}-${pkgver}.tgz::${_url_github}/releases/download/v${pkgver}/${appname}-${_barch[1]}.tar.gz")
-sha256sums=('9cd6df3e6e412925479acb47a52e8789930af106cccc5df5f5b96d8e9a08060b')
-sha256sums_x86_64=('f4598cb9ffa40997c1f63883fe72c085c3da73d1487d1f3cdb7df3434ab9644a')
-sha256sums_aarch64=('3d56804980bf1ec9749a68a9055c84dfa95216a6977ab06ca49a6756cd9fd2d9')
+sha256sums=('9b1594deeca4308d5ded001501eb4b2d35d7a9234fc5593e865f9a23a2138102')
+sha256sums_x86_64=('50afe43d5a384dcb074719bfe0bc614abf2f621be89d8e05b26e41b16525033a')
+sha256sums_aarch64=('2e4fbdc302ec4959c4275b38be2684a259d5381613d008416bf2bfad710059b4')
 
 
 case ${CARCH} in

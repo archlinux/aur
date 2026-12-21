@@ -1,6 +1,6 @@
 pkgbase = rclip-bin
 	pkgdesc = AI-Powered Semantic Photo Search for the Command Line
-	pkgver = 5.1.0
+	pkgver = 5.1.3
 	pkgrel = 1
 	url = https://github.com/yurijmikhalevich/rclip
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = rclip-bin
 	provides = rclip
 	conflicts = rclip
 	options = !strip
-	source = README-5.1.0.md::https://raw.githubusercontent.com/yurijmikhalevich/rclip/v5.1.0/README.md
-	sha256sums = 9cd6df3e6e412925479acb47a52e8789930af106cccc5df5f5b96d8e9a08060b
-	source_x86_64 = rclip-x86_64-5.1.0.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.1.0/rclip-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f4598cb9ffa40997c1f63883fe72c085c3da73d1487d1f3cdb7df3434ab9644a
-	source_aarch64 = rclip-aarch64-5.1.0.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.1.0/rclip-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3d56804980bf1ec9749a68a9055c84dfa95216a6977ab06ca49a6756cd9fd2d9
+	source = README-5.1.3.md::https://raw.githubusercontent.com/yurijmikhalevich/rclip/v5.1.3/README.md
+	sha256sums = 9b1594deeca4308d5ded001501eb4b2d35d7a9234fc5593e865f9a23a2138102
+	source_x86_64 = rclip-x86_64-5.1.3.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.1.3/rclip-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 50afe43d5a384dcb074719bfe0bc614abf2f621be89d8e05b26e41b16525033a
+	source_aarch64 = rclip-aarch64-5.1.3.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.1.3/rclip-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2e4fbdc302ec4959c4275b38be2684a259d5381613d008416bf2bfad710059b4
 
 pkgname = rclip-bin
