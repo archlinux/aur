@@ -2,7 +2,7 @@
 # contributor: Asuka Minato <asukaminato at nyan dot eu dot org>
 pkgname=nextai-translator-bin
 _pkgname=NextAI.Translator
-pkgver=0.6.84
+pkgver=0.6.85
 pkgrel=1
 pkgdesc="Browser extension and cross-platform desktop application for translation based on ChatGPT API.基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用"
 arch=('x86_64')
@@ -20,17 +20,17 @@ depends=(
 	'openssl-3'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('7b5ccd2ed06f4fc45841d91958c7f729f026975600cd5d364ccc6f74bc9ca3e4')
+sha256sums=('b6f0cb9249ad2c2f02603e44cc08b9fbf16750f300895f820888354d647b2388')
 _install_icons() {
-	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
-	while IFS= read -r -d '' _i; do
-		_e=${_i##*.}
-		_z=scalable
-		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | \
-			awk '{print $1"x"$2}')
-		[[ $_z =~ ^[0-9]+x[0-9]+$ ]] || _z=scalable
-		install -Dm644 "$_i" "${pkgdir}/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
+	while IFS= read -r -d '' _icon; do
+		_icon_ext=${_icon##*.}; _icon_size=scalable
+		[[ $_icon_ext == png ]] && {
+			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
+			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
+		}
+		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
