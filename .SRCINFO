@@ -1,14 +1,15 @@
 pkgbase = jwasm
 	pkgdesc = a free MASM-compatible assembler
-	pkgver = 2.20
+	pkgver = 2.21
 	pkgrel = 1
 	url = https://github.com/Baron-von-Riedesel/JWasm
 	arch = i686
 	arch = x86_64
 	license = Watcom-1.0
 	depends = glibc
-	source = JWasm-2.20.tar.gz::https://github.com/Baron-von-Riedesel/JWasm/archive/refs/tags/v2.20.tar.gz
-	md5sums = dba111af3e60ef801f32a785477e7689
-	sha256sums = a9b78dfe18af47ea9eb55fdee0bf1fb5b8b3d9a8f3d0a490cf6b2b984151ccde
+	options = !debug
+	source = JWasm-2.21.tar.gz::https://github.com/Baron-von-Riedesel/JWasm/archive/refs/tags/v2.21.tar.gz
+	md5sums = 0da23173502bcf0b097821f63e9b3419
+	sha256sums = 931fc2a283fe728732c9bd75047ea245b0ff6f5f833e3ad3aaf398a14d7bed74
 
 pkgname = jwasm
