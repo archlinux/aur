@@ -4,9 +4,10 @@
 # Contributor: Bruno Filipe < gmail-com: bmilreu >
 
 pkgname=ffmpeg-amd-full-git
-pkgver=9.2.r129650.g2b5f17425f
+pkgver=9.2.r130332.g6dcf0b21bd
 pkgrel=1
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
+_svt_av2_ver='cc7c435ea4ba9b183d35ebf6b0d0dbbff963d3cd'
 _whispercpp_ver='1.9.6'
 pkgdesc='Complete solution to record, convert and stream audio and video (all possible features for AMD, including libfdk-aac; git version)'
 arch=('x86_64')
@@ -108,6 +109,7 @@ depends=(
     'speex'
     'srt'
     'svt-av1'
+    'svt-av2'
     'svt-hevc'
     'svt-jpeg-xs'
     'svt-vp9'
@@ -167,16 +169,22 @@ source=('git+https://git.ffmpeg.org/ffmpeg.git'
         '040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch'
         '060-ffmpeg-lensfun-fix-pkgconfig.patch'
         '070-ffmpeg-whisper.cpp-fix-pkgconfig.patch'
+        '080-ffmpeg-add-svt-av2-part-0001.patch'
+        '090-ffmpeg-add-svt-av2-part-0002.patch'::"https://raw.githubusercontent.com/AOMediaCodec/SVT-AV2/${_svt_av2_ver}/ffmpeg_plugin/n9.0/0002-avformat-ivfenc-riff-add-AV2-support.patch"
+        '100-ffmpeg-add-svt-av2-part-0003.patch'::"https://raw.githubusercontent.com/AOMediaCodec/SVT-AV2/${_svt_av2_ver}/ffmpeg_plugin/n9.0/0003-avcodec-add-SVT-AV2-encoder-wrapper.patch"
         'LICENSE')
 sha256sums=('SKIP'
             'SKIP'
             '7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445'
-            'bf222066441afd11473dc755a6dcaacfa78a7b0a1f3bcb95d36ce54fc95f96e2'
+            '1276e5b43f3b0db5a04ca331f6a966abac72cd27f62c6ccc21e9c2264458cec1'
             'a164ebdc4d281352bf7ad1b179aae4aeb33f1191c444bed96cb8ab333c046f81'
-            'b55beed25b9377e0c9c9727e19307f219c6d750094ac37a38887309e26e4b116'
+            'be04faf1d15b1c0dc53aafba057f2a52d3f6ef0ce230c38dc9f3e8de48d1087b'
             '141981e5596b6f7031825f117036fe152121c255ea3be7b3baf8871a87f64599'
             'c39addf190d25d1182c5c5658677f77ee7c1ae542969b2004441c62a425d324b'
             '2c846c629ad129ae8ce50791de4f1d390714db6d6420a35406b83b9b44999d4a'
+            'ec300db5d82b63e48d90d523a38685a8a986947d9a41e81879525e5b777a5f70'
+            '11e20c4cec6ecd672b6daadb9be434f9578b8135c5923889da87381506cea315'
+            '57ab64101c5dc2d401deb3c6ed55b10605bfff9a6b7663361ebb70c1e567ca75'
             '04a7176400907fd7db0d69116b99de49e582a6e176b3bfb36a03e50a4cb26a36')
 
 prepare() {
@@ -191,6 +199,9 @@ prepare() {
     patch -d ffmpeg -Np1 -i "${srcdir}/040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch"
     patch -d lensfun -Np1 -i "${srcdir}/060-ffmpeg-lensfun-fix-pkgconfig.patch"
     patch -d "whisper.cpp-${_whispercpp_ver}" -Np1 -i "${srcdir}/070-ffmpeg-whisper.cpp-fix-pkgconfig.patch"
+    patch -d ffmpeg -Np1 -i "${srcdir}/080-ffmpeg-add-svt-av2-part-0001.patch"
+    patch -d ffmpeg -Np1 -i "${srcdir}/090-ffmpeg-add-svt-av2-part-0002.patch"
+    patch -d ffmpeg -Np1 -i "${srcdir}/100-ffmpeg-add-svt-av2-part-0003.patch"
 }
 
 pkgver() {
@@ -332,6 +343,7 @@ build() {
         --enable-libsrt \
         --enable-libssh \
         --enable-libsvtav1 \
+        --enable-libsvtav2 \
         --enable-libsvthevc \
         --enable-libsvtjpegxs \
         --enable-libsvtvp9 \
