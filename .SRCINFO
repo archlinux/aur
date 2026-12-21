@@ -1,6 +1,6 @@
 pkgbase = magnitude-desktop
 	pkgdesc = Discover and run local models
-	pkgver = 0.3.44
+	pkgver = 0.3.47
 	pkgrel = 1
 	url = https://magnitude.dev
 	install = magnitude-desktop.install
@@ -37,7 +37,7 @@ pkgbase = magnitude-desktop
 	depends = xdg-utils
 	options = !strip
 	options = !debug
-	source = magnitude-desktop-0.3.44-115-x86_64.pkg.tar.zst::https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%400.3.44/magnitude-desktop-0.3.44-115-x86_64.pkg.tar.zst
-	sha256sums = 0d30aa908755be05ee2ffe489c529733accde6ecc30e22e9aea8c6a66dd02912
+	source = magnitude-desktop-0.3.47-118-x86_64.pkg.tar.zst::https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%400.3.47/magnitude-desktop-0.3.47-118-x86_64.pkg.tar.zst
+	sha256sums = 772fe6cf4a401df5e2a2eb0bde7f559f8e1e1955986380b79b2a8e1e67c9731f
 
 pkgname = magnitude-desktop
