@@ -1,0 +1,27 @@
+# lamboot-inspect also comes with lamboot-tools, so neither package owns
+# /usr/bin/lamboot-inspect. Each registers its copy and the newer one runs.
+
+_unsigned_notice() {
+    cat <<'MSG'
+==> This LamBoot build is unsigned.
+    It works with Secure Boot off, or with your own key enrolled and your own
+    signature on the loader. It won't start under Secure Boot through shim.
+==> If you use Secure Boot with shim, install the signed package instead.
+    That's lamboot-bin on the AUR (it conflicts with this package).
+    Project docs: https://lamco.ai/products/lamboot/
+MSG
+}
+
+post_install() {
+    /usr/share/lamboot/lamboot-inspect-alternative register /usr/share/lamboot
+    _unsigned_notice
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    /usr/share/lamboot/lamboot-inspect-alternative unregister /usr/share/lamboot
+    find /usr/share/lamboot -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+}
