@@ -1,7 +1,7 @@
 # Maintainer: Dux Labs <DuxLabsDev at gmail dot com>
 
 pkgname=dux-icons
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Icon theme generator that follows your Material colors'
 arch=(x86_64 aarch64)
@@ -10,7 +10,7 @@ license=(MIT Apache-2.0)
 depends=(hicolor-icon-theme)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fb77accfd3d07822f0d35f239a29862c79f4ec355995080169ffde9d2771648e')
+sha256sums=('23db5123a5fcce9f31179091e7987a97799ce81918d252ca0279da6c23a98712')
 
 prepare() {
   mkdir -p gomodcache
