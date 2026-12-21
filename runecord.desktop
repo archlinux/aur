@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Runecord
+GenericName=Chat Client
+Comment=Unofficial Discord client for Linux
+Exec=runecord
+Icon=runecord
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=Discord;Chat;Messaging;
+StartupNotify=true
