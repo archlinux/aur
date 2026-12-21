@@ -1,11 +1,11 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.12.4
+pkgver=4.13.0
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
 url="https://github.com/eDEX-OS/eDEX-DE"
-license=('GPL-3.0-only')
+license=('GPL-3.0-only' 'AGPL-3.0-or-later')
 depends=(
     'hyprland>=0.55'
     'libxkbcommon'
@@ -42,7 +42,7 @@ depends=(
     'nftables'
     'acl'
 )
-makedepends=('rust' 'cargo' 'git' 'librsvg' 'pkgconf' 'vulkan-headers' 'cmake' 'clang')
+makedepends=('rust' 'cargo' 'git' 'librsvg' 'pkgconf' 'vulkan-headers' 'cmake' 'clang' 'go')
 optdepends=(
     'tailscale: Tailscale controls in the privacy panel'
     'lyrebird: obfs4 bridges'
@@ -58,24 +58,31 @@ optdepends=(
     'greetd: the eDEX login screen (optional; any display manager works)'
     'greetd-tuigreet: text fallback for the eDEX login screen'
     'cage: kiosk compositor that runs the eDEX login screen'
+    'avahi: eDEX Link finds the phone on any local network (mDNS)'
+    'bluez: eDEX Link over Bluetooth'
     'gpu-screen-recorder: screen recording (quick toggle, SUPER+SHIFT+R)'
     'wf-recorder: screen recording when gpu-screen-recorder is missing'
     'jq: window screenshots shared with Aetheris'
     'inter-font: the Modern preset UI font'
     'brave-bin: Brave follows the eDEX theme (edex-de brave-setup)'
+    'webkit2gtk-4.1: eDEX Link Google sign-in window (texts pairing)'
+    'python-gobject: eDEX Link Google sign-in window (texts pairing)'
 )
 # aws-lc-sys (rustls crypto) builds C code; makepkg's LTO flags break linking it.
 options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f3dbdccc5cba74ceaa9a99a93155c26c943a63d461673ec4228869126f77106a')
+sha256sums=('9bbf94a5358802f4749abade52359f3575af0c48d4aa4aab24e5bebe0ba75416')
 
 build() {
     cd "eDEX-DE-${pkgver}"
     export CARGO_HOME="$srcdir/cargo-home"
     cargo build --release --locked --workspace --bins
     assets/make-assets.sh assets/generated
+    # eDEX Link's Google Messages helper (libgm, AGPL-3.0, a separate program).
+    export GOPATH="$srcdir/go" GOMODCACHE="$srcdir/go/mod" GOFLAGS="-modcacherw" CGO_ENABLED=0
+    link-gm/build.sh "$srcdir/edex-link-gm"
 }
 
 check() {
@@ -119,6 +126,15 @@ package() {
     install -Dm644 docs/architecture.md "$pkgdir/usr/share/doc/$pkgname/architecture.md"
     install -Dm644 docs/ipc.md "$pkgdir/usr/share/doc/$pkgname/ipc.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    # eDEX Link: the daemon, its CLI and user unit (enabled from Settings → Bluetooth), the
+    # Google Messages helper (AGPL-3.0; source in link-gm/) and the protocol.
+    install -Dm755 -t "$pkgdir/usr/bin" target/release/edex-linkd target/release/edex-link
+    install -Dm644 packaging/systemd/edex-linkd.service "$pkgdir/usr/lib/systemd/user/edex-linkd.service"
+    install -Dm755 "$srcdir/edex-link-gm" "$pkgdir/usr/lib/edex-de/edex-link-gm"
+    install -Dm755 link-gm/edex-link-signin "$pkgdir/usr/lib/edex-de/edex-link-signin"
+    install -Dm644 link-gm/botguard.js "$pkgdir/usr/lib/edex-de/botguard.js"
+    install -Dm644 link-gm/LICENSE "$pkgdir/usr/share/licenses/$pkgname/edex-link-gm-AGPL-3.0"
+    install -Dm644 docs/link/PROTOCOL.md "$pkgdir/usr/share/doc/$pkgname/link-protocol.md"
     # Tor modes: eDEX's own tor instance, the mode/bridge helpers (pkexec, polkit rule for wheel)
     # and the transparent-mode firewall template.
     install -Dm755 -t "$pkgdir/usr/bin" packaging/tor/edex-tor-mode packaging/tor/edex-tor-bridges
