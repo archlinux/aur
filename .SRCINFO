@@ -1,6 +1,6 @@
 pkgbase = capacities-appimage
 	pkgdesc = Personal Knowledge Management app - A studio for your mind
-	pkgver = 1.75.2
+	pkgver = 1.75.3
 	pkgrel = 1
 	url = https://capacities.io/
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = capacities-appimage
 	depends = hicolor-icon-theme
 	depends = fuse2
 	provides = capacities
-	noextract = capacities-1.75.2-x86_64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2.AppImage
-	noextract = capacities-1.75.2-aarch64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2-arm64.AppImage
+	noextract = capacities-1.75.3-x86_64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.3.AppImage
+	noextract = capacities-1.75.3-aarch64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.3-arm64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = capacities-1.75.2-x86_64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2.AppImage
-	sha256sums_x86_64 = 8c9501bd3fe503e2f3831fe217bd518dc97c491d82a088b8dcf3d4ba65f967d9
-	source_aarch64 = capacities-1.75.2-aarch64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2-arm64.AppImage
-	sha256sums_aarch64 = 7796a71e55598e3740bec5444dbbc8b6342698875a73f437570492b6d66c2322
+	source_x86_64 = capacities-1.75.3-x86_64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.3.AppImage
+	sha256sums_x86_64 = 2e8e2ab2b123a034e980084318746c95191aa600bbe184dae0d4bd4c02714041
+	source_aarch64 = capacities-1.75.3-aarch64.AppImage::https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.3-arm64.AppImage
+	sha256sums_aarch64 = 069217672e4713769ee7ae1ef403260d3b9351f317b3519a273e7552c89e6505
 
 pkgname = capacities-appimage
