@@ -1,7 +1,7 @@
 pkgbase = qlcplus
 	pkgdesc = Q Light Controller Plus - The open DMX lighting desk software for controlling professional lighting fixtures.
 	pkgver = 5.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = http://qlcplus.org/
 	install = qlcplus.install
 	arch = x86_64
@@ -22,6 +22,7 @@ pkgbase = qlcplus
 	depends = qt6-websockets
 	depends = qt6-svg
 	depends = qt6-3d
+	depends = assimp
 	optdepends = ola: Open Lighting Architecture plugin
 	conflicts = qlc
 	conflicts = qlc-svn
