@@ -1,13 +1,13 @@
 pkgbase = mcbtodo-desktop
 	pkgdesc = Desktop client for mcbtodo workspaces
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo-desktop
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = mcbtodo-workspace-ipc-4
+	depends = mcbtodo-workspace-ipc-5
 	depends = glibc
 	depends = gcc-libs
 	depends = libxkbcommon
@@ -22,7 +22,7 @@ pkgbase = mcbtodo-desktop
 	depends = vulkan-icd-loader
 	depends = vulkan-driver
 	options = !lto
-	source = mcbtodo-desktop-0.9.0-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo-desktop/releases/download/v0.9.0/mcbtodo-desktop-0.9.0-source.tar.gz
-	sha256sums = e0766e77b78591dce36a9a750bfd2186c5f2eaf94de600ddb4b370437f9ab867
+	source = mcbtodo-desktop-0.10.0-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo-desktop/releases/download/v0.10.0/mcbtodo-desktop-0.10.0-source.tar.gz
+	sha256sums = 335400b07e16af7f6506701e90e0ecbdfc7a491735aa70974b28a4a4974c99ea
 
 pkgname = mcbtodo-desktop
