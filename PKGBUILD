@@ -1,5 +1,5 @@
 pkgname=graphify-bin
-pkgver=0.9.131
+pkgver=0.9.132
 pkgrel=1
 pkgdesc="AI coding assistant skill - turn any folder into a queryable knowledge graph"
 arch=(x86_64 aarch64)
@@ -10,8 +10,8 @@ depends=("python>=3.10" "python" "python-pip")
 conflicts=("graphifyy")
 provides=(graphify)
 
-source=("https://files.pythonhosted.org/packages/source/g/graphifyy/graphifyy-0.9.131.tar.gz")
-sha256sums=('2ca0812e5632870c11bc32c66f4904d5c35b29351cf39ad9d87aca2ccb886db5')
+source=("https://files.pythonhosted.org/packages/source/g/graphifyy/graphifyy-0.9.132.tar.gz")
+sha256sums=('1304573a47b6e46387098bb136cb23436d7a437beb57c09d9862b97e046dd45f')
 
 build() {
     cd "${srcdir}/graphifyy-${pkgver}"
