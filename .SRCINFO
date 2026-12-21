@@ -1,6 +1,6 @@
 pkgbase = vlmx-git
 	pkgdesc = A Wayland volume mixer layer shell
-	pkgver = r43.e9208cf
+	pkgver = r43.c37087f
 	pkgrel = 1
 	url = https://github.com/SsubezZ/vlmx
 	arch = x86_64
