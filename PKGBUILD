@@ -1,7 +1,7 @@
 # Maintainer: Rodney Osodo <socials@rodneyosodo.com>
 
 pkgname=absmach-propeller-bin
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc='WebAssembly workload orchestrator for the cloud-edge continuum'
 arch=(x86_64 aarch64)
@@ -25,18 +25,14 @@ source_aarch64=(
   "propeller-$pkgver-proxy-arm64::https://github.com/absmach/propeller/releases/download/v$pkgver/proxy-linux-arm64"
 )
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=(
-  '6d490f4b368475e1b122bb46a0922fb02e9235497f11ce73218924a82c0fcf3a'
-  '470cbd8df0fc193227ad5dd7728c129ef91f7c8d9b5d234891af2caa98d9771c'
-  'de3338cdebf0da5c3d7bc327a8222d3eff99d045d07839717f2d74f9b9f10c75'
-  '22a600b68a7599188e3cd412dfd8c4019c6579f5da8ef5fc13c10a031a22d53e'
-)
-sha256sums_aarch64=(
-  '9ad99d6dd49a367e97d49ef384308a3371e3afda20c191d9742b3c9bb543b75e'
-  'e93adf8e29715f9abdbd77ee7cf06c24acb00aaba1ec56efda37a81645581c14'
-  'db68c68f34945b06400c9959544711bc8d7220c60bfd51acc9e81282d4060758'
-  'b218fe6fb5c2166e7e9fe58520a7b48c37c3d6b82c9db32b569ef50ee128c8f8'
-)
+sha256sums_x86_64=('c59a0378830ae3b92f1aa0b2ad8f185cdf430bdb4657b021ee4cd97b028242b3'
+                   'e7968a64fc29233efb3f7135bb5f61256eb7fade6ecf035a4153b1db1268a6da'
+                   '31a810cfb5fa9872180135ecbda061ca9e078c132df6a8ac9179a16f9453728b'
+                   '8a0baccb4028adc13332ce6ed229b9987347c452739827531e67c7ae140cc1ac')
+sha256sums_aarch64=('eef22770ede80eee824a0570bac80ac8eb92ce2c54704b3df4fa145bbbe5aaf9'
+                    '8587777356135f85047a5eae25217beed34b27ff3480e816e5dc7061dffb4e7d'
+                    '126657add360a501285f889f01f2bcd2cbb87d797df232a63039a60bea0f1ec6'
+                    '394bc0c2e2cc256ad41f7c48dc1e16e48cbbdfaba6614aab2d26f4f0a8e81ddd')
 
 package() {
   local arch_suffix=amd64
