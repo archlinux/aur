@@ -1,6 +1,6 @@
 pkgbase = openclaude
 	pkgdesc = OpenClaude is an open-source coding-agent CLI for cloud and local model providers.
-	pkgver = 0.37.0
+	pkgver = 0.39.1
 	pkgrel = 1
 	url = https://github.com/Twigpine/openclaude
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = openclaude
 	depends = nodejs
 	optdepends = ripgrep: for faster file search within openclaude
 	options = !debug
-	source = openclaude-0.37.0.tar.gz::https://github.com/Twigpine/openclaude/archive/refs/tags/v0.37.0.tar.gz
-	sha256sums = 90225dbc85dd3c6473fb95428c9be95f83b53164b21a2db21c4a3b5a203023f7
+	source = openclaude-0.39.1.tar.gz::https://github.com/Twigpine/openclaude/archive/refs/tags/v0.39.1.tar.gz
+	sha256sums = c5f982315da92f6168ee71489e71c04e4f80b100ef702d2c4d3cb998f0e08af6
 
 pkgname = openclaude

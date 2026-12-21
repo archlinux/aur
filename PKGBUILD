@@ -1,7 +1,7 @@
 # Maintainer: LandWarderer2772 <navaneethbinoy@gmail.com>
 # Maintainer: Amog-us at amogussugomus dot proton dot me
 pkgname=openclaude
-pkgver=0.37.0
+pkgver=0.39.1
 pkgrel=1
 pkgdesc="OpenClaude is an open-source coding-agent CLI for cloud and local model providers."
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('ripgrep: for faster file search within openclaude')
 makedepends=('bun' 'git')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('90225dbc85dd3c6473fb95428c9be95f83b53164b21a2db21c4a3b5a203023f7')
+sha256sums=('c5f982315da92f6168ee71489e71c04e4f80b100ef702d2c4d3cb998f0e08af6')
 
 build() {
   cd "${pkgname}-${pkgver}"
