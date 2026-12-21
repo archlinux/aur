@@ -2,7 +2,7 @@
 # Contributor: Sami Ahmed <SamiAhmed7777@users.noreply.github.com>
 
 pkgname=tri7d-bin
-pkgver=7.0.0
+pkgver=7.0.4
 pkgrel=1
 pkgdesc="Cryptographic Triangles (TRI) lightweight Rust daemon (tri7) — PoS staking, Tor + I2P, built-in explorer"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('cargo' 'git')
 provides=('tri7d')
 conflicts=('tri7d')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SamiAhmed7777/tri7/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3c1b1845d2b11e76a3a30624ceab3694f23c465cd7489944840e0a7604270a83')
+sha256sums=('1981350452f4c4c802c0cd285e78af5ea7bab538a25e047af61dcb3077aeeb54')
 
 # NOTE: this PKGBUILD builds from the tagged source of the tri7 repo.
 # While the tri7 repo is PRIVATE the source URL 404s — flip the repo
