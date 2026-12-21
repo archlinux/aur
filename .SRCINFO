@@ -1,0 +1,15 @@
+pkgbase = thermal-camera-redux-git
+	pkgdesc = Topdon TC001 (and clone) thermal camera app to read and display live and offline thermal data
+	pkgver = 0.9.3.r87
+	pkgrel = 1
+	url = https://github.com/92es/Thermal-Camera-Redux
+	arch = aarch64
+	arch = x86_64
+	license = Apache-2.0
+	depends = opencv
+	provides = thermal-camera-redux
+	options = !debug
+	source = git+https://github.com/92es/Thermal-Camera-Redux.git
+	sha512sums = SKIP
+
+pkgname = thermal-camera-redux-git
