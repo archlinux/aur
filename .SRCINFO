@@ -1,6 +1,6 @@
 pkgbase = knobs
 	pkgdesc = View or change system performance settings.
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://codeberg.org/junip0r/knobs
 	arch = x86_64

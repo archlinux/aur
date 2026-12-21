@@ -1,7 +1,7 @@
 # Maintainer: eckso <eckso@eckso.io>
 
 pkgname=knobs
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='View or change system performance settings.'
 arch=(x86_64)
@@ -13,7 +13,7 @@ conflicts=(knobs)
 source=("$pkgname::git+https://codeberg.org/junip0r/knobs")
 sha1sums=(SKIP)
 
-_knobs_commit=f0fe68a30dd33a94444dbe45afb72a6a5558ecab
+_knobs_commit=c055613f3ce9b4a6a9b02d28f838f3159ec4b22b
 _ryzenadj_commit=44438e1ba2bd5882b7ce68b6d2cfae9599fcf2b8
 
 # FIXME when using gcc, the linker doesn't receive a -L for the dir containing libryzenadj.a
@@ -45,7 +45,7 @@ prepare() {
 
 build() {
   cd $pkgname
-  if command -v rustup > /dev/null 2>&1; then
+  if command -v rustup >/dev/null 2>&1; then
     rustup run stable cargo build $_cargoflags
   else
     cargo build $_cargoflags
