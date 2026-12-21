@@ -1,12 +1,11 @@
 pkgname=crane-gps-watch-git
 _pkgname=crane_gps_watch
-pkgver=20261217
+pkgver=20261222
 pkgrel=1
 pkgdesc="Linux client for Crane gps watch (from Aldi or Hofer). It reads from the watch and writes to '.tcx', Garmin Training Center file."
 arch=('any')
-url="https://github.com/mru00/crane_gps_watch"
-source=("git+https://github.com/mru00/crane_gps_watch.git"
-        "epo_serial.patch")
+url="https://github.com/knedlyk/crane_gps_watch"
+source=("git+https://github.com/mru00/crane_gps_watch.git")
 license=('GPL')
 depends=('libxml2')
 makedepends=('git')
@@ -22,7 +21,7 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/$_pkgname"
-  patch -p1 < $srcdir/epo_serial.patch 
+
 }
 
 package(){
@@ -33,5 +32,4 @@ package(){
   make || return 1
   make DESTDIR="$pkgdir/" install
 }
-md5sums=('SKIP'
-         '214964a4dd017b8aa2eda2d7fced5656')
+md5sums=('SKIP')
