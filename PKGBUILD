@@ -1,9 +1,9 @@
 # Maintainer: Simone Felici <felicisimone9@gmail.com>
 
 pkgname=quackshell-git
-pkgver=r0.0000000
+pkgver='r66.4b5f47e'
 pkgrel=2
-pkgdesc="A status bar inspired by ashell"
+pkgdesc="An ashell-inspired status bar"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SimoneFelici/quackshell"
 license=('MIT')

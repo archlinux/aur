@@ -1,6 +1,6 @@
 pkgbase = quackshell-git
-	pkgdesc = A status bar inspired by ashell
-	pkgver = r0.0000000
+	pkgdesc = An ashell-inspired status bar
+	pkgver = r66.4b5f47e
 	pkgrel = 2
 	url = https://github.com/SimoneFelici/quackshell
 	arch = x86_64
