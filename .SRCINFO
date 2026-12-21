@@ -1,10 +1,11 @@
 pkgbase = spice2tux-bin
 	pkgdesc = Linux launcher and PipeWire/Wine runtime companion for upstream Spice2x (prebuilt)
-	pkgver = 2026.12.21.3
+	pkgver = 2026.12.21.4
 	pkgrel = 1
 	url = https://github.com/OffbeatDX/spice2tux
 	arch = x86_64
 	license = GPL-3.0-or-later
+	makedepends = librsvg
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
@@ -19,14 +20,15 @@ pkgbase = spice2tux-bin
 	optdepends = gst-libav: in-game H.264 video playback
 	optdepends = pcsclite: smart card reader support (-scard)
 	optdepends = ccid: USB CCID smart card reader driver
+	optdepends = acsccid: ACS ACR122U/ACR1252U smart card reader driver
 	optdepends = cabextract: DirectX June 2010 cabinet extraction
 	optdepends = kdialog: native KDE folder picker and error dialogs
 	optdepends = zenity: native GTK folder picker and error dialogs
-	provides = spice2tux=2026.12.21.3
+	provides = spice2tux=2026.12.21.4
 	conflicts = spice2tux
 	options = !strip
 	options = !debug
-	source = https://github.com/OffbeatDX/spice2tux/releases/download/v2026.12.21.3/spice2tux-2026.12.21.3-linux-x86_64.tar.gz
-	sha256sums = 5ffcb1577d064e4c53531981dcd69e82ec166721b296a583105f9adf0832fc2b
+	source = https://github.com/OffbeatDX/spice2tux/releases/download/v2026.12.21.4/spice2tux-2026.12.21.4-linux-x86_64.tar.gz
+	sha256sums = a44b3a6f0240b17e4accb7ea63e104b38468e686130c24abc4539b8a34826003
 
 pkgname = spice2tux-bin
