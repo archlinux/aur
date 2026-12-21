@@ -1,6 +1,6 @@
 # Maintainer: wearzdk <hi@wearzdk.me>
 pkgname=nahimic-linux
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc='Nahimic speaker effects and equalizer for supported Linux laptops'
 arch=('x86_64')
@@ -31,5 +31,6 @@ build() {
 package() {
     make -C "$srcdir/$pkgname" DESTDIR="$pkgdir" install
     install -d "$pkgdir/usr/share/nahimic-linux"
-    cp -r "$srcdir/runtime/vendor" "$srcdir/runtime/factory" "$srcdir/runtime/vendor-apo3" "$srcdir/runtime/factory-apo3" "$pkgdir/usr/share/nahimic-linux/"
+    cp -r "$srcdir/runtime/vendor" "$srcdir/runtime/factory" "$srcdir/runtime/factory-17AA3DCB" \
+        "$srcdir/runtime/vendor-apo3" "$srcdir/runtime/factory-apo3" "$pkgdir/usr/share/nahimic-linux/"
 }
