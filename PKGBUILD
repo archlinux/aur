@@ -1,7 +1,7 @@
 # Maintainer: Rinne <aur@rinne.in>
 
 pkgname=openzwork-electron-bin
-pkgver=4.2.0+openzwork.3
+pkgver=4.2.0+openzwork.4
 pkgrel=1
 pkgdesc="AI coding workbench with a desktop app, browser UI and terminal agent"
 arch=('x86_64')
@@ -14,10 +14,10 @@ conflicts=('openzwork')
 options=('!strip')
 
 _electronversion=44
-_archive="OpenZWork-4.2.0+openzwork.3-linux-x64.pkg.tar.zst"
-source_x86_64=("${_archive}::https://github.com/BlueSkyXN/OpenZWork/releases/download/v4.2.0%2Bopenzwork.3/OpenZWork-4.2.0%2Bopenzwork.3-linux-x64.pkg.tar.zst")
+_archive="OpenZWork-4.2.0+openzwork.4-linux-x64.pkg.tar.zst"
+source_x86_64=("${_archive}::https://github.com/BlueSkyXN/OpenZWork/releases/download/v4.2.0%2Bopenzwork.4/OpenZWork-4.2.0%2Bopenzwork.4-linux-x64.pkg.tar.zst")
 noextract=("${_archive}")
-sha256sums_x86_64=('8bc2dde25c4154c078afa2b24a34804dc15e431287da5fe4e525f3f47ce1c8d8')
+sha256sums_x86_64=('5b6b4cd089d68dc79f265fed0d006025567bc06159f091eb8d516f51a4bf6e4b')
 
 _find_app_dir() {
   find "${srcdir}" -type f -name resources.pak -exec dirname {} + | head -n 1
