@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-mac2-driver
 	pkgdesc = XCTest-based Appium driver for macOS apps automation
-	pkgver = 5.6.0
+	pkgver = 5.6.1
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-mac2-driver
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-mac2-driver-5.6.0.tgz
-	source = nodejs-appium-mac2-driver-5.6.0.tgz::https://registry.npmjs.org/appium-mac2-driver/-/appium-mac2-driver-5.6.0.tgz
-	sha256sums = 86fb79f95d52bdb86e79b335c602597f7a858ab0a6138d054b52f4f6b13ddd80
+	noextract = nodejs-appium-mac2-driver-5.6.1.tgz
+	source = nodejs-appium-mac2-driver-5.6.1.tgz::https://registry.npmjs.org/appium-mac2-driver/-/appium-mac2-driver-5.6.1.tgz
+	sha256sums = 04d3ed914b52b5680ef845079c5c63f7b2abc9152660d057b4fb0bbcd5c837b0
 
 pkgname = nodejs-appium-mac2-driver
