@@ -1,8 +1,8 @@
 # Maintainer: Oleksandr Chekhovskyi <oleksandr.chekhovskyi@gmail.com>
 
 pkgname=hax
-pkgver=0.7.0
-pkgrel=2
+pkgver=0.8.0
+pkgrel=1
 pkgdesc="Minimalist, terminal-native coding agent written in C"
 arch=("x86_64" "aarch64")
 url="https://github.com/OleksandrChekhovskyi/hax"
@@ -18,7 +18,7 @@ optdepends=(
     "xsel: clipboard support on X11"
 )
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz")
-sha256sums=("b1f90f87f87630c89292b141eaa8d000a54e0b3fd5214180d0cf92299bf55827")
+sha256sums=("b3ba9fd6360bdaa6fa4a009f9c8bc05ea5ff2525b8af163c1488e8c590e112bb")
 
 build() {
     arch-meson "$pkgname-$pkgver" build

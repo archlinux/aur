@@ -1,7 +1,7 @@
 pkgbase = hax
 	pkgdesc = Minimalist, terminal-native coding agent written in C
-	pkgver = 0.7.0
-	pkgrel = 2
+	pkgver = 0.8.0
+	pkgrel = 1
 	url = https://github.com/OleksandrChekhovskyi/hax
 	arch = x86_64
 	arch = aarch64
@@ -19,7 +19,7 @@ pkgbase = hax
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support and image paste on X11
 	optdepends = xsel: clipboard support on X11
-	source = hax-0.7.0.tar.xz::https://github.com/OleksandrChekhovskyi/hax/releases/download/v0.7.0/hax-0.7.0.tar.xz
-	sha256sums = b1f90f87f87630c89292b141eaa8d000a54e0b3fd5214180d0cf92299bf55827
+	source = hax-0.8.0.tar.xz::https://github.com/OleksandrChekhovskyi/hax/releases/download/v0.8.0/hax-0.8.0.tar.xz
+	sha256sums = b3ba9fd6360bdaa6fa4a009f9c8bc05ea5ff2525b8af163c1488e8c590e112bb
 
 pkgname = hax
