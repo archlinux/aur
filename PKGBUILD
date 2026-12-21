@@ -1,7 +1,7 @@
 # Maintainer: Humberto Alves
 
 pkgname=pacdelta
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="Fast, byte-exact pacman sync database updates over slow links"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python>=3.14' 'curl' 'gzip')
 optdepends=('pacman-contrib: pacdelta-checkupdates')
 makedepends=('python-build' 'python-installer' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('26c81b8ef689ea8833471e05271788d2258db3ad69a11a10f1611852c471e329')
+sha256sums=('98b6eb69ff0abcc49b162dc2c9228286d2b39efd397cbbed83ec6e6e1ac4c359')
 
 build() {
   cd "$pkgname-$pkgver"
