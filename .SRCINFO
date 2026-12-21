@@ -1,6 +1,6 @@
 pkgbase = sisiya-client
 	pkgdesc = The SisIYA client. This package is installed on every server that is going to be monitored by SisIYA.
-	pkgver = 1.0.88
+	pkgver = 1.0.89
 	pkgrel = 1
 	url = https://sisiya.de
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = sisiya-client
 	depends = python3
 	depends = sysstat
 	backup = etc/sisiya-client/config.json
-	source = https://gitlab.com/api/v4/projects/70802198/packages/generic/sisiya-client/1.0.88/sisiya-client-1.0.88.tar.gz
-	md5sums = 1d8bd38b07da910f7a2706289e4b9204
+	source = https://gitlab.com/api/v4/projects/70802198/packages/generic/sisiya-client/1.0.89/sisiya-client-1.0.89.tar.gz
+	md5sums = f2fdf180f2c0629287e4515a26e0210d
 
 pkgname = sisiya-client
