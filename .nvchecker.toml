@@ -1,0 +1,5 @@
+[vinylfox-bin]
+source = "github"
+github = "Uyanide/vinylfox"
+prefix = "v"
+use_latest_release = true
