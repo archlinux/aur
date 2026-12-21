@@ -1,6 +1,6 @@
 pkgbase = deemix-gui
 	pkgdesc = A GUI electron app for the deemix library. Download music from deezer.
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/bambanah/deemix
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = deemix-gui
 	conflicts = deemix-fix-gui-appimage-git
 	conflicts = deemix-fix-gui-git
 	options = !strip
-	source = git+https://github.com/bambanah/deemix#tag=deemix-gui@0.6.1
+	source = git+https://github.com/bambanah/deemix#tag=deemix-gui@0.6.2
 	source = desktop_patch.patch
-	b2sums = c2654523384ee8b2de9573e771109b000bfdf050c846d80dbe94ca3dc3884f258baa4ede308559c330949d8e49983560f35a513717c4e16861e7c65320123285
+	b2sums = 0ebc55852e763d6c7b25a1b0a11c3f1eafaacf82f2aa230d92122d2463924546b67aa9d0d4091d92f8ce95ce48a6588c637e9c8a9365004e52dacc974e2f3c8a
 	b2sums = 169cd20411165c1e1ef594c79ab19a76b46ea7ab78da07e7c348cb8f0348047c3b92666fbda0806e833c8f3862ea68095c1f1e8d8220656323351e0f65d6f1b1
 
 pkgname = deemix-gui
