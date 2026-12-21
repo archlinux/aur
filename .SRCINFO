@@ -1,6 +1,6 @@
 pkgbase = kodi-addon-rivulet
 	pkgdesc = Kodi video add-on reimplementing the Stremio client experience: catalogs, add-on management, stream resolution and playback
-	pkgver = 0.50.6
+	pkgver = 0.51.0
 	pkgrel = 1
 	url = https://github.com/rivulet-kodi/plugin.video.rivulet
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = kodi-addon-rivulet
 	depends = kodi
 	optdepends = rivulet-engine: local streaming server for playback
 	options = !strip
-	source = plugin.video.rivulet-0.50.6.zip::https://github.com/rivulet-kodi/plugin.video.rivulet/releases/download/v0.50.6/plugin.video.rivulet-0.50.6.zip
-	sha256sums = 2f823df2ed5063530e8a16bc0f7c3e0c483696f3f50427b49e38dcd398b575c5
+	source = plugin.video.rivulet-0.51.0.zip::https://github.com/rivulet-kodi/plugin.video.rivulet/releases/download/v0.51.0/plugin.video.rivulet-0.51.0.zip
+	sha256sums = b8efbe814878439a23fa9973a6aaf113f07205125193fb0ee725dc9bb10cc973
 
 pkgname = kodi-addon-rivulet
