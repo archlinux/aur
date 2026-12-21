@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=rizoma
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="File manager for Linux, a Genoma app in Bioma's style"
 arch=('any')
@@ -8,18 +8,17 @@ url="https://github.com/AkusenArcade/Rizoma"
 license=('MIT')
 # genoma reads, copies and draws all of it; the thumbnails other programs make
 # come from theirs.
-depends=('genoma>=0.1.36' 'hicolor-icon-theme' 'shared-mime-info')
+depends=('genoma>=0.1.45' 'hicolor-icon-theme' 'shared-mime-info')
 optdepends=('udisks2: drives mounted and ejected'
             'gvfs: folders on other machines over SFTP'
             'gvfs-smb: Windows and NAS shares'
             'xdg-desktop-portal: the Open and Save dialogs of other programs'
             'bubblewrap: other programs'"'"' thumbnailers, sandboxed'
-            'ffmpegthumbnailer: thumbnails of videos'
             'poppler-glib: thumbnails of PDFs'
             'xdg-terminal-exec: the desktop'"'"'s own terminal'
             'ttf-ibm-plex: the names'"'"' serif when the desktop names no font')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9422eb86a8e4ed22cc0a8b2ebe54866eb5a0bfa24089cd29febb081d259f4a9a')
+sha256sums=('724be77aa2d231cf6006a920428f46ef046df6381881e3b4ed11393a2be3a28b')
 
 package() {
   cd "Rizoma-$pkgver"
