@@ -1,22 +1,22 @@
 pkgbase = wizread-bin
 	pkgdesc = A next-generation e-book reader for passionate readers.
-	pkgver = 1.0.21
+	pkgver = 1.0.22
 	pkgrel = 1
 	url = https://wizread.io
 	arch = x86_64
 	license = LicenseRef-proprietary
-	provides = wizread=1.0.21
+	depends = electron45
+	provides = wizread=1.0.22
 	conflicts = wizread
 	options = !emptydirs
 	options = !strip
-	source = wizread-1.0.21.deb::https://github.com/wizread/wizread-releases//releases/download/v1.0.21/wizread_1.0.21_amd64.deb
+	source = wizread-1.0.22.deb::https://github.com/wizread/wizread-releases//releases/download/v1.0.22/wizread_1.0.22_amd64.deb
 	source = LICENSE::https://wizread.io/tos
 	source = wizread.js
 	source = wizread.sh
-	sha256sums = 3e3ed59bda35ce60bd80f68575a2eb6a7bdd9a117d75a3a4bc903ac9234fd8c3
+	sha256sums = ea9193df49dcbafd571556d1e13bf43f6bfc4d701c7113004df439cbe3be5981
 	sha256sums = 35cb55ddeefa536f0473cb237c5475e686aae4f605810a0d5558ff9a72be5c9a
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = wizread-bin
-	depends = electron
