@@ -1,9 +1,9 @@
 # Maintainer: zotan <aur@zotan.email>
 
-_pkgver=v2026.1.4-beta
+_pkgver=v2026.2-beta
 
 pkgname=iceshrimp.net-bin
-pkgver=2026.1.4.beta
+pkgver=2026.2.beta
 pkgrel=1
 pkgdesc="Decentralized and federated social networking service, implementing the ActivityPub standard"
 arch=(x86_64 aarch64)
@@ -45,8 +45,8 @@ sha512sums=('cfb7adf7e9f0d9d05ab89b2237ddf1ef4135ed9dde463e96c7cd94e03e497a85c77
             '0665aa7af2b2aa4405289ce9119439ddcc6b9e6c81dc8e3b9ed5d8ecdc4a39d49c950d41d3098ce99fe294ce51a2dee55ec7248c1756783b0e9aad0bde4654fa'
             '0a0467df278f3bd739114725b373f5ec6c7296f609f0a9bcb4f8142b44856fc63e32f76390adf757005035dc691a4c54a662cc8a287572b61e215c29e3d3cbf2'
             '6e17d76acea901a753d2be261e17fc4113351b17f060c9eaf5cb878d6b6ab38c26efb3982411454626be4a0d21845e74ebef5efe18b11ac19b52e9c55442466a')
-sha512sums_x86_64=('d1b214449e30564f7b94c8b9834d24a68374d1ad566361f0508fd1c07b5dcd4f42886bd9ec64cb5f9b25368f1f4cff928b620fa4e5c6a95b5b980f379b83cfc6')
-sha512sums_aarch64=('b4f4abb53a4ac3dfb58a582e925cceb40df71dfbcb017cc0bcae191a6fb06d1db9079f0d1b2ad2fb5b05f0bb4dec35e0924163a1c091c7e6c4473ed7c5b82eca')
+sha512sums_x86_64=('ca9eef0d71f86cf91dd05b050c40f0c00e557bfa64a15335d678c46f34581fcce507dbf021a745a856660a2b276a3e05e830d0619dfffb1d6993b77d3cf8420e')
+sha512sums_aarch64=('52f12b89d3412d3dda4178e2c25438e749ff87be8f3777d7913ad2bc48443a710d6ca70daa1657a70ee7775d6dca748a3c7e13a2023053e3b3c1c6b522a17349')
 
 pkgver() {
   local res
