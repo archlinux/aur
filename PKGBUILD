@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bibavpn
-pkgver=1.7.6
+pkgver=1.7.7
 pkgrel=1
 pkgdesc="DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket (server, client, invite minter)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ options=('!lto')
 depends=('gcc-libs')
 makedepends=('cargo' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('197a5f3c214b0bc54888d6acfeebe7fcd2bb55a75b7232286b21a78fead18dc9')
+sha256sums=('00c3fe97e456e64d1bd5c2afabe5cee7717160ed8e1f92dde01ff742fae202a1')
 
 latestver() {
     git ls-remote --tags --refs "$url" |
