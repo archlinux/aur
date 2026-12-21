@@ -1,6 +1,6 @@
 pkgbase = obs-rust-git
 	pkgdesc = Free, open source software for live streaming and recording
-	pkgver = 1.0.1beta.20261106.r2.g6fda448
+	pkgver = 1.1.0beta.20261220.r25.g1909a41
 	pkgrel = 1
 	url = https://github.com/obs-rust
 	arch = x86_64
@@ -37,10 +37,10 @@ pkgbase = obs-rust-git
 	depends = qrcodegencpp-cmake
 	depends = python
 	depends = luajit
-	source = obs-rust-git::git+https://github.com/obs-rust/obs-studio.git
-	source = obs-rust-git-libdshowcapture::git+https://github.com/obs-rust/libdshowcapture.git
-	source = obs-rust-git-obs-browser::git+https://github.com/obs-rust/obs-browser.git
-	source = obs-rust-git-obs-websocket::git+https://github.com/obs-rust/obs-websocket.git
+	source = obs-rust::git+https://github.com/obs-rust/obs-studio.git
+	source = obs-rust-libdshowcapture::git+https://github.com/obs-rust/libdshowcapture.git
+	source = obs-rust-obs-browser::git+https://github.com/obs-rust/obs-browser.git
+	source = obs-rust-obs-websocket::git+https://github.com/obs-rust/obs-websocket.git
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
@@ -55,7 +55,7 @@ pkgname = obs-studio-rust-git
 	optdepends = v4l2loopback-dkms: virtual camera support
 	optdepends = xdg-desktop-portal-impl: Wayland window/screen capture
 	optdepends = obs-studio-plugin-browser: CEF-based browser plugin
-	provides = obs-studio-rust=1.0.1beta.20261106.r2
+	provides = obs-studio-rust=1.1.0beta.20261220.r25
 	provides = obs-studio=32.2.2
 
 pkgname = obs-studio-rust-plugin-browser-git
@@ -68,6 +68,6 @@ pkgname = obs-studio-rust-plugin-browser-git
 	depends = libx11
 	depends = obs-studio-rust
 	depends = qt6-base
-	provides = obs-studio-rust-plugin-browser=1.0.1beta.20261106.r2.g6fda448
+	provides = obs-studio-rust-plugin-browser=1.1.0beta.20261220.r25.g1909a41
 	provides = obs-studio-plugin-browser=32.2.2
 	conflicts = obs-studio-plugin-browser

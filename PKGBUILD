@@ -5,12 +5,13 @@ _obs_ver=32.2.2
 
 _obs_studio=obs-studio
 pkgbase=obs-rust-git
+_pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-git" "$_obs_studio-rust-plugin-browser-git")
-pkgver=1.0.1beta.20261106.r2.g6fda448
+pkgver=1.1.0beta.20261220.r25.g1909a41
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
-url="https://github.com/${pkgbase%-git}"
+url="https://github.com/$_pkgbase"
 license=('GPL-2.0-only')
 depends=('ffmpeg' 'jansson' 'libxinerama' 'libxkbcommon-x11' 'mbedtls3' 'rnnoise' 'pciutils'
          'qt6-svg' 'curl' 'jack' 'gtk-update-icon-cache' 'pipewire' 'libxcomposite'
@@ -19,10 +20,10 @@ makedepends=('cef' 'cmake' 'libfdk-aac' 'x264' 'swig' 'sndio' 'nlohmann-json'
              'ffnvcodec-headers' 'websocketpp' 'asio' 'extra-cmake-modules'
              'git' 'rust')
 source=(
-  "$pkgbase::git+$url/$_obs_studio.git"
-  "${pkgbase}-libdshowcapture::git+$url/libdshowcapture.git"
-  "${pkgbase}-obs-browser::git+$url/obs-browser.git"
-  "${pkgbase}-obs-websocket::git+$url/obs-websocket.git"
+  "$_pkgbase::git+$url/$_obs_studio.git"
+  "$_pkgbase-libdshowcapture::git+$url/libdshowcapture.git"
+  "$_pkgbase-obs-browser::git+$url/obs-browser.git"
+  "$_pkgbase-obs-websocket::git+$url/obs-websocket.git"
 )
 sha256sums=('SKIP'
             'SKIP'
@@ -45,13 +46,13 @@ _srcenv() {
 }
 
 prepare() {
-  cd "$pkgbase"
+  cd "$_pkgbase"
 
   git submodule init
 
-  git config submodule."plugins/obs-browser".url "${srcdir}/${pkgbase}"-obs-browser
-  git config submodule."plugins/obs-websocket".url "${srcdir}/${pkgbase}"-obs-websocket
-  git config submodule."plugins/win-dshow/libdshowcapture".url "${srcdir}/${pkgbase}"-libdshowcapture
+  git config submodule."plugins/obs-browser".url "${srcdir}/${_pkgbase}"-obs-browser
+  git config submodule."plugins/obs-websocket".url "${srcdir}/${_pkgbase}"-obs-websocket
+  git config submodule."plugins/win-dshow/libdshowcapture".url "${srcdir}/${_pkgbase}"-libdshowcapture
 
   git -c protocol.file.allow=always submodule update --init --recursive
 
@@ -66,7 +67,7 @@ prepare() {
 }
 
 pkgver() {
-  cd "$pkgbase"
+  cd "$_pkgbase"
   git describe --long --abbrev=7 --tags --match="$_obs_studio-rust-v*" |
     sed 's/^.*-v//;s/-\(alpha\|beta\|rc\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
@@ -79,7 +80,7 @@ build() {
 
   local cmake_options=(
     -B build
-    -S $pkgbase
+    -S $_pkgbase
     -DCMAKE_INSTALL_PREFIX="/usr"
     -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
     -DOBS_BRAND_RUST=ON
