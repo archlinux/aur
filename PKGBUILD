@@ -1,22 +1,22 @@
 pkgname=gnome-shell-extension-vicinae
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
-pkgdesc="Companion GNOME extension for Vicinae with clipboard monitoring and window management APIs"
+pkgdesc="Companion GNOME extension for the Vicinae launcher with clipboard monitoring and window management APIs"
 arch=('any')
 url="https://github.com/vicinaehq/gnome-extension"
 license=('MIT')
 depends=('gnome-shell')
 conflicts=("${pkgname}-git")
 _uuid='vicinae@dagimg-dot'
-source=("${_uuid}-${pkgver}.zip::${url}/releases/download/v${pkgver}/${_uuid}.shell-extension-v${pkgver}.zip")
-noextract=("${_uuid}-${pkgver}.zip")
-sha256sums=('8bac485400dc167effb189f1775f00d083a34b574e61b9c9a4167345cafe829e')
+source=("${url}/releases/download/v${pkgver}/${_uuid}.shell-extension-v${pkgver}.zip")
+noextract=("${_uuid}.shell-extension-v${pkgver}.zip")
+sha256sums=('768ac1e9b959f07c29c8bce5a1abf5a34496c56960105f74e8b9395fffa35b24')
 
 package() {
   local extension_dir="${pkgdir}/usr/share/gnome-shell/extensions/${_uuid}"
 
   install -d "${extension_dir}"
-  bsdtar -xf "${_uuid}-${pkgver}.zip" \
+  bsdtar -xf "${_uuid}.shell-extension-v${pkgver}.zip" \
     -C "${extension_dir}" --no-same-owner
 
   install -Dm644 \
