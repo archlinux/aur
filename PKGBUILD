@@ -18,6 +18,7 @@ depends=(
   'ddcutil'
   'ffmpeg'
   'foot'
+  'fish'
   'gnome-keyring'
   'gpu-screen-recorder'
   'hyprland'
