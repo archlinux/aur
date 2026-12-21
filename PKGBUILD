@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=localix-cli-bin
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Agent runtime for coding and CI"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/localix-cli-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/localix-cli-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('529bfddde97384bf5353c598f1f521d770fd4e76720bd69e026a57399035bb29')
-sha256sums_aarch64=('1142f2db8a545858d3a5a933e4b1ea2bdf45a6ad5c348e3a11c5959ceed41534')
+sha256sums_x86_64=('d4d55c34e9dea6da17c042c8fc01a89d26289604d46ef88f8714273b08da39ea')
+sha256sums_aarch64=('559a5a43fc8a53b55e135578c0899c62334d5b044b5aeb7e379fc542f32756fb')
 
 package() {
   install -Dm755 "llx" "${pkgdir}/usr/bin/llx"

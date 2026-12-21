@@ -1,6 +1,6 @@
 pkgbase = localix-cli-bin
 	pkgdesc = Agent runtime for coding and CI
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/localixai/localix-cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = localix-cli-bin
 	provides = localix-cli
 	conflicts = localix-cli
 	options = !debug
-	source_x86_64 = localix-cli-bin-0.11.1-x86_64.tar.gz::https://github.com/localixai/localix-cli/releases/download/v0.11.1/localix-cli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 529bfddde97384bf5353c598f1f521d770fd4e76720bd69e026a57399035bb29
-	source_aarch64 = localix-cli-bin-0.11.1-aarch64.tar.gz::https://github.com/localixai/localix-cli/releases/download/v0.11.1/localix-cli-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1142f2db8a545858d3a5a933e4b1ea2bdf45a6ad5c348e3a11c5959ceed41534
+	source_x86_64 = localix-cli-bin-0.12.0-x86_64.tar.gz::https://github.com/localixai/localix-cli/releases/download/v0.12.0/localix-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d4d55c34e9dea6da17c042c8fc01a89d26289604d46ef88f8714273b08da39ea
+	source_aarch64 = localix-cli-bin-0.12.0-aarch64.tar.gz::https://github.com/localixai/localix-cli/releases/download/v0.12.0/localix-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 559a5a43fc8a53b55e135578c0899c62334d5b044b5aeb7e379fc542f32756fb
 
 pkgname = localix-cli-bin
