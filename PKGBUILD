@@ -1,6 +1,6 @@
 # Maintainer: voxan24 <admin@hessfr.fr>
 pkgname=3proxy
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc="A tiny crossplatform proxy server"
 arch=('any')
@@ -14,7 +14,7 @@ source=("https://github.com/3proxy/3proxy/archive/$pkgver.tar.gz"
         "sysusers"
         "tmpfiles"
 )
-sha256sums=('a3ffd3f977306f9d35b4e09eefa35134355e35c7b91650e154336aaa0173c913'
+sha256sums=('b2892962eefa35d5496f4a5d14602281b073cab42e821442a37f8a7de98c5edc'
             'eaa4aa2d8792ce3b2873043124532786eebbe59e3e4df864538163b60dbfff3b'
             '862161b0e139a0c501b7c1d1941189234018d9730013f3bb23797a7893a098f5'
             'cf3892e615f10576d9cbb6d324b7f7c35c8364ac12154a7d6cef718638696538')
