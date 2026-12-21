@@ -3,7 +3,7 @@
 
 _pkgname=Freelens
 pkgname=freelens-bin
-pkgver=2.1.0 # datasource=github-releases depName=freelensapp/freelens
+pkgver=2.2.0 # datasource=github-releases depName=freelensapp/freelens
 pkgrel=1
 pkgdesc='Free Open Source Kubernetes IDE'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("freelens.desktop")
 source_x86_64=(${_pkgname}-${pkgver}-x86_64.AppImage::"https://github.com/freelensapp/freelens/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.AppImage")
 source_aarch64=(${_pkgname}-${pkgver}-aarch64.AppImage::"https://github.com/freelensapp/freelens/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.AppImage")
 b2sums=('e2fe3e0c27ab531419ebaf2b233dd25ef09e9c5d8da607295ce5438c5277461bfa653fba07f94021788b758bb05af4c2295e815a7c3254385ec1829650260154')
-b2sums_x86_64=('7c164ddd9572e9132ccc876cd70a980986ea5f2df0651773c5b19c6fe237ef8d4af9cfed4ddcc1f2fcae065717cc15842b5d03e6f54f4fa3b239474b07df575d')
-b2sums_aarch64=('9478e99d5f8cf993968e198d041d0895864b9e40fdcafd030e1539c44bc18b6fef2e6b62ad0069b07099cd990015bfc33053c820bc8c3bf4b89f6d0fbc2d4ae9')
+b2sums_x86_64=('7b5cfb5a5b269902dc1c725bfb5794223631dbdd5633d4bf800bd77821a6f179973f3c675fc48540b01e0f93a0f8a306dc9fa987c1de299dba92de5b593c6a9b')
+b2sums_aarch64=('298f1dff042175f607e2451c38d3c3f23f8912d0687b76cc346fd2d671c93b40aa24430486187f751b8d1ea26aaab4deecce01ef7341b98e0674f31068a143c0')
 
 prepare() {
   chmod +x "${_pkgname}-${pkgver}-${CARCH}.AppImage"
