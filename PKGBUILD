@@ -4,7 +4,8 @@
 # OSD, settings, lock screen, polkit agent). For the compositor alone see
 # theia-de-bare-git; the two install side by side and show up as two sessions.
 pkgname=theia-de-git
-pkgver=4.34.4.r11.gef9b4b8
+epoch=1
+pkgver=1.1.1.r0.gd0cfdee
 pkgrel=1
 pkgdesc='Theia Wayland compositor and desktop shell'
 arch=('x86_64')

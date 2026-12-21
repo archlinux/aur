@@ -1,7 +1,8 @@
 pkgbase = theia-de-git
 	pkgdesc = Theia Wayland compositor and desktop shell
-	pkgver = 4.34.4.r11.gef9b4b8
+	pkgver = 1.1.1.r0.gd0cfdee
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/Aion-Kosmos/TheiaDE
 	arch = x86_64
 	license = GPL-3.0-only
@@ -24,7 +25,7 @@ pkgbase = theia-de-git
 	optdepends = polkit: privilege prompts
 	optdepends = xorg-xwayland: X11 application support
 	optdepends = ttf-jetbrains-mono-nerd: bar and shell icons
-	provides = theia-de=4.34.4.r11.gef9b4b8
+	provides = theia-de=1.1.1.r0.gd0cfdee
 	conflicts = theia-de
 	backup = etc/pam.d/theia-lock
 	source = theia-de-git::git+https://github.com/Aion-Kosmos/TheiaDE.git
