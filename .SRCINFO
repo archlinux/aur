@@ -1,12 +1,15 @@
 pkgbase = yesplaymusic-bin
 	pkgdesc = A better-looking desktop music player for local files, media servers, and plugins.高颜值的桌面音乐播放器，音乐源由插件提供
-	pkgver = 3.1.1
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://yesplaymusic.0xtangerine.com
+	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = gtk3
-	provides = yesplaymusic=3.1.1
+	makedepends = imagemagick
+	depends = glibc
+	depends = hicolor-icon-theme
+	provides = yesplaymusic=3.2.0
 	conflicts = yesplaymusic
 	conflicts = yesplaymusic-electron
 	conflicts = yesplaymusicosd-electron
@@ -14,11 +17,11 @@ pkgbase = yesplaymusic-bin
 	conflicts = my-yesplaymusic
 	conflicts = r3play
 	conflicts = r3playx
-	source = yesplaymusic-3.1.1.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-linux-x64.tar.gz
-	source = LICENSE-3.1.1::https://raw.githubusercontent.com/qier222/YesPlayMusic/v3.1.1/LICENSE
-	source = yesplaymusic.sh
-	sha256sums = c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5
+	source = LICENSE-3.2.0::https://raw.githubusercontent.com/qier222/YesPlayMusic/v3.2.0/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	sha256sums = d7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c
+	source_aarch64 = yesplaymusic-3.2.0-aarch64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1f81f84f07654769295b691b8447b25fc09b0fa6c03b9ef16ab0c1e197b8b10f
+	source_x86_64 = yesplaymusic-3.2.0-x86_64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 318dd4181c81b00c1b2ddf4be64cd51dbce4fe5ab9a879d9010f9437feedfede
 
 pkgname = yesplaymusic-bin
