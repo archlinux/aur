@@ -2,8 +2,8 @@
 
 pkgname=quackshell-bin
 pkgver=0.1.3
-pkgrel=1
-pkgdesc="A status bar inspired by ashell"
+pkgrel=2
+pkgdesc="An ashell-inspired status bar"
 arch=('x86_64')
 url="https://github.com/SimoneFelici/quackshell"
 license=('MIT')
