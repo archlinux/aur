@@ -1,7 +1,7 @@
 pkgbase = libtai
 	pkgdesc = a library for storing and manipulating dates and times
 	pkgver = 0.60
-	pkgrel = 4
+	pkgrel = 5
 	url = https://cr.yp.to/libtai.html
 	arch = x86_64
 	license = Unlicense
