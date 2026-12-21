@@ -3,7 +3,7 @@
 pkgname=pake-chatgpt
 _appname=ChatGPT
 _appname_lower=chatgpt
-_pkgver=3.11.7
+_pkgver=3.23.0
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="${_appname} wrapped as a desktop app using Pake"
@@ -17,8 +17,8 @@ source=(
     "${_appname}-${_pkgver}.deb::https://github.com/tw93/Pake/releases/download/V${_pkgver}/${_appname}_${CARCH}.deb"
     "LICENSE-${_pkgver}::https://raw.githubusercontent.com/tw93/Pake/V${_pkgver}/LICENSE"
 )
-sha256sums=('c8e5c73beaa052291e3f9b4909a910c7173c0aacaa619a570eecc7d5f81d419c'
-            '462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758')
+sha256sums=('91130106a3faa160bf2380dbba8fdc456e943cbd96232a267ff25e21a646dac1'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${_appname}-${_pkgver}.deb" -C "${srcdir}"
