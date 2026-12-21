@@ -1,0 +1,25 @@
+pkgbase = python-array-record
+	pkgdesc = An array format derived from Riegeli for IO efficiency
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/google/array_record
+	arch = x86_64
+	groups = jax-ml
+	license = Apache-2.0
+	makedepends = bazel
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = python-absl
+	depends = python-etils
+	depends = python-fsspec
+	depends = python-typing_extensions
+	depends = python-zipp
+	source = python-array_record-0.10.0.tar.gz::https://github.com/google/array_record/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = 3e78673bae0f4fd36e75738229a10789a69db677d93aa3af8958d241c2535024
+
+pkgname = python-array-record
