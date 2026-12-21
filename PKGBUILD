@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 pkgname=anvil
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='Build, sign, and manage Linux kernels for Firecracker and Kata Containers'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ optdepends=(
     'libelf: kernel compilation'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/cli-v${pkgver}.tar.gz")
-sha256sums=('26f325c01321ed5e773100c91dc8a337a923a3f4d6f10000bc4dd5dd3fe918a2')
+sha256sums=('c2074f76ac236e59405c3adab2d882b6e58de92002f9ad49e6848470b2aa90b1')
 
 build() {
     cd "Anvil-cli-v${pkgver}"
