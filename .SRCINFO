@@ -1,0 +1,19 @@
+pkgbase = pdf2epub
+	pkgdesc = Convert PDF to EPUB and Markdown
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/overcuriousity/pdf2epub
+	arch = any
+	license = MIT
+	depends = python-latex2mathml
+	depends = python-markdown
+	depends = python-marker-pdf
+	depends = python-pytorch
+	depends = python-transformers
+	optdepends = python-pytorch-cuda: GPU acceleration with Nvidia CUDA
+	optdepends = python-pytorch-rocm: GPU acceleration with AMD ROCm
+	optdepends = python-pytorch-xpu: GPU acceleration with Intel XPU
+	source = pdf2epub-1.1.0.tar.gz::https://github.com/overcuriousity/pdf2epub/archive/refs/tags/v1.1.0.tar.gz
+	b2sums = 08f3a39798445cf85c7cccbfa233b94131fc7d3c34421c7fec7c749934d6d6915b7755a5779470c866bdd0389c392603c7eaf906b15085782281a84d10849989
+
+pkgname = pdf2epub
