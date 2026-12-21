@@ -2,7 +2,7 @@
 
 pkgname=neru-bin
 _pkgname=neru
-pkgver=1.64.0
+pkgver=1.65.0
 pkgrel=1
 pkgdesc="tool to navigate your entire screen without touching the mouse"
 provides=("${_pkgname}")
@@ -13,7 +13,7 @@ license=("MIT")
 _filename="${_pkgname}-linux-amd64.zip"
 _archive="${_pkgname}-${pkgver}.zip"
 source=("${_archive}::https://github.com/y3owk1n/${_pkgname}/releases/download/v${pkgver}/${_filename}" "${_pkgname}_license::https://raw.githubusercontent.com/y3owk1n/${_pkgname}/main/LICENSE")
-sha256sums=('8625be3da44245db0747b167901fbc4a78f4b73f893e8aef6d725bab0545f792'
+sha256sums=('cfd87e7d933ab3728f778f0c13341877d780d0f7c1dc8e97a333c171786c8be6'
             'SKIP')
 
 # disable -debug package
@@ -29,8 +29,8 @@ depends=(
 	"libxkbcommon"
 	"wayland"
 	"libxfixes"
-	# for screen ocr
-	"tesseract"
+	# neru use yomi for ocr now
+	# "tesseract"
 	"libpipewire"
 )
 makedepends=("curl" "unzip")
