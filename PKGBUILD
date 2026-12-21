@@ -1,7 +1,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-app-git-bin
-pkgver=0.6.0.dev.57029a2
+pkgver=0.6.0.dev.5ca36b3
 pkgrel=1
 pkgdesc="Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt development build)"
 arch=('x86_64' 'aarch64')
@@ -19,9 +19,9 @@ provides=('omawarden-app' 'omawarden-app-dev-bin')
 conflicts=('omawarden-app' 'omawarden-app-dev-bin')
 install='omawarden-policy.install'
 source_x86_64=("omawarden-app-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.6.0-dev-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e8170c178177f2feafff09cb8d44337a058d5d1720b145d70716ccd5f47517ca')
+sha256sums_x86_64=('09ac1c2e80237580694c7cbe7816161aea0063f36b7d39f68b77bb5d8e5d904d')
 source_aarch64=("omawarden-app-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.6.0-dev-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('cb9b042d5d19c635201bb8b3d15cb52ce4b4433e2c43a9d53aa41c8dde708e50')
+sha256sums_aarch64=('d8e7a3eb1ecef0794e32164df390cc2635986ef65974f5cf8c53361a8c684dcc')
 
 package() {
   local appdir
