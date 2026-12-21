@@ -1,0 +1,20 @@
+pkgbase = python-httpx2-kerberos
+	pkgdesc = Kerberos authentication for HTTPX2
+	pkgver = 2.1.1
+	pkgrel = 1
+	url = https://github.com/achapkowski/httpx2_kerberos
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-cryptography
+	depends = python-httpx2
+	depends = python-pyspnego
+	source = httpx2-kerberos-2.1.1.tar.gz::https://files.pythonhosted.org/packages/source/h/httpx2_kerberos/httpx2_kerberos-2.1.1.tar.gz
+	sha256sums = 6ed09d0eec5e8331f58275b306ac93d3f5f950111caf6e3fe37ba52b7fb59371
+
+pkgname = python-httpx2-kerberos
