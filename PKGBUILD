@@ -9,8 +9,8 @@ url="https://git.staropensource.de/StarOpenSource/minlib.git"
 license=("AGPL-3.0-or-later")
 arch=("any")
 
-source=("minlib::https://git.staropensource.de/StarOpenSource/minlib/archive/v0.0.3.tar.gz")
-sha512sums=("SKIP")
+source=("minlib-${pkgver}.tar.gz::https://git.staropensource.de/StarOpenSource/minlib/archive/v0.0.3.tar.gz")
+sha512sums=("48476de5fb9ce2df112fdaabfad216f41daf89fe1e1be3ffef1961a8a9ab5d8f91a2b5118df97bb548a9eb92bf349728de4a5a99f07fd0c9419d819ccb0af485")
 
 makedepends=("gcc"
              "cmake"
