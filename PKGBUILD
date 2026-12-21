@@ -2,7 +2,7 @@
 # Contributor: Robert Greener <me@r0bert.dev>
 
 _pkgname=cNORM
-_pkgver=3.7.0
+_pkgver=4.0.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('35d8c2136498c8a126897252907f49d9')
-b2sums=('5923c64c2518f506a035c61f6a5e3d550cfd97af4f80523b62a3de8d0359536591563b855f25ecf67614979ce3f39d48e856e28f64bccdb63e8c0246809e3c60')
+md5sums=('dcc0ea3e224e2dbeb582133ceb922086')
+b2sums=('d258ddfcfd8fb2c14e99199c905532029bb8f4e3bd25b4f2d9b1b65b2b3177d48f15767cd42ef586d2d2873634ccea8f2fafc2f77cde50b07fbe97fcc994a1be')
 
 build() {
   mkdir build
