@@ -1,12 +1,12 @@
 pkgbase = ppd-editor
 	pkgdesc = Editor for 2D paperdoll file
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/fralonra/ppd-editor
 	arch = any
 	license = MIT
 	makedepends = rust
-	source = https://github.com/fralonra/ppd-editor/archive/v0.2.0.tar.gz
-	sha256sums = af9812d777f97f23a4db35aa4839fb13cae6efee6ab21e7db7960960b02a33fb
+	source = https://github.com/fralonra/ppd-editor/archive/v0.2.1.tar.gz
+	sha256sums = b282134e5161587b426cfb4c1e0c178c593a52d4781f3d83b2b51b63614a7393
 
 pkgname = ppd-editor
