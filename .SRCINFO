@@ -1,6 +1,6 @@
 pkgbase = designcraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe InDesign
-	pkgver = 0.22.0
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://getartcraft.com/apps/designcraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = designcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/designcraft/archive/refs/tags/v0.22.0/designcraft-0.22.0.tar.gz
-	sha256sums = 3898b5d7c6dfcedbf49a314514992aa04f294f5ad6fd8eeead8f66b0ca7e7db8
+	source = https://github.com/storytold/designcraft/archive/refs/tags/v0.23.0/designcraft-0.23.0.tar.gz
+	sha256sums = 030f485826b2ffcdd15af65e1d956899cdc60f546a506e4d1467a55c7e183a21
 
 pkgname = designcraft
 	depends = glibc
