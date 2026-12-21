@@ -1,6 +1,6 @@
 pkgbase = olivetin-bin
 	pkgdesc = Safe and simple access to predefined shell commands from a web interface
-	pkgver = 3000.24.2
+	pkgver = 3000.24.3
 	pkgrel = 1
 	url = https://www.olivetin.app/
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = olivetin-bin
 	source = olivetin@.service
 	b2sums = 402097ad54be50688a22223b96f32a6630ec5479bcf4f99dbaf98d1b212cac4316c4adcf8dd7aeb9216d28dd815b5b80820023a4ca710ebe60f7603795931489
 	b2sums = 90c4f129b8a481612a7b4c051b48930bce6259df1a1f02c7fcadcabe4eb3031feaa7bc620fd543ed66d2453464c7f5c383e58d7146019a01c98c333ccf382f25
-	source_x86_64 = olivetin-bin-3000.24.2-x86_64.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.2/OliveTin-linux-amd64.tar.gz
-	b2sums_x86_64 = ee8d015259689f68f05f422611c7fef8b0c877cb447bfd9fafb9f7c92c810316c216aebc160b1273c75424de72a8cc78ac545d2e8c47525b8f88925ce7a8e5ec
-	source_aarch64 = olivetin-bin-3000.24.2-aarch64.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.2/OliveTin-linux-arm64.tar.gz
-	b2sums_aarch64 = d61d27343a5792204abf031f7d47f4f5de1ae609ecc38c8ca723171474332304fdeeafb9876447eebdc95906d9f5d82643aedf142277aa2ecb10e6952e9ce3e4
-	source_armv7h = olivetin-bin-3000.24.2-armv7h.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.2/OliveTin-linux-arm7.tar.gz
-	b2sums_armv7h = 7e527b168293b6d176893e50dca90cd8caad00c42ac872b8122b36a50d54fdd7f5bc230ef5e7b098d06d143e2c5153565b777234d90fe2609ef68e868fd7ff0a
+	source_x86_64 = olivetin-bin-3000.24.3-x86_64.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.3/OliveTin-linux-amd64.tar.gz
+	b2sums_x86_64 = f90ac88d9778fdecefac3d3fc0b6c023278cc8a2abd071d1bc416b8ac56b919548688087aa5529fcf580aa0932b21c219d77cac3681bc50b0e5b6fc8fb07f447
+	source_aarch64 = olivetin-bin-3000.24.3-aarch64.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.3/OliveTin-linux-arm64.tar.gz
+	b2sums_aarch64 = 6d43accd79ef4a4fa4583602003801ea9bb2458f90926ed39b93eb2c3a64a4bf3b4cac9711a66d89ce95cfcb6b056b1691099ea84423a611641fde3f489aff4c
+	source_armv7h = olivetin-bin-3000.24.3-armv7h.tar.gz::https://github.com/OliveTin/OliveTin/releases/download/3000.24.3/OliveTin-linux-arm7.tar.gz
+	b2sums_armv7h = aa47b47685d7f62906f025f13895b2408068be4904be41c49db57e56279736e57f304952b3ba439cef118d2c078e585aaf0873d95cda533579753318f323ab9a
 
 pkgname = olivetin-bin
