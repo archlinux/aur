@@ -1,0 +1,21 @@
+pkgbase = laser-view
+	pkgdesc = Previews of laser cutting SVGs: a 3D view of the cut parts with their engraves and scores
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/gyscos/laser-view
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	source = laser-view-0.8.1.tar.gz::https://github.com/gyscos/laser-view/archive/refs/tags/v0.8.1.tar.gz
+	sha256sums = 71fc5f485e4e9774cade82d34e08dd55498cd9be6e4045a1faf81f0fc570b7af
+
+pkgname = laser-view
+	depends = gcc-libs
+	depends = glibc
+
+pkgname = laser-view-thumbnailer
+	pkgdesc = Thumbnails of laser cutting SVGs (*.laser.svg) for file managers, drawn by laser-view
+	arch = any
+	depends = laser-view=0.8.1
+	depends = shared-mime-info
