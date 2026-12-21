@@ -4,7 +4,8 @@
 
 
 pkgname=metrolist-desktop-nightly-bin
-pkgver=20261221.r2694.g6aec6c4
+epoch=1
+pkgver=14.2.0.r180.gbbd9829
 pkgrel=1
 pkgdesc="YouTube Music client for desktop (Nightly)"
 arch=('x86_64')
@@ -31,12 +32,10 @@ options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 noextract=("${_appimage}")
 source=(
-  "${_appimage}::${url}/releases/download/nightly/metrolist-desktop-linux-x64.AppImage"
-  'metrolist-nightly'
+  "${_appimage}::${url}/releases/download/nightly/Metrolist-Desktop-linux-x64.AppImage"
   'LICENSE'
 )
 sha256sums=('SKIP'
-            'e2f611b2a3ea170c12d38e42016e2abb0d2212e62c3946615a50aad6c97643bd'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 
@@ -48,7 +47,7 @@ prepare() {
     -e 's/^Name=.*/Name=Metrolist (nightly)/' \
     -e 's/^Exec=.*/Exec=metrolist-nightly %u/' \
     -e 's/^Icon=.*/Icon=metrolist-nightly/' \
-    squashfs-root/Metrolist.desktop
+    squashfs-root/usr/share/applications/com.metrolist.desktop.desktop
 
   chmod -R u+rwX,go+rX squashfs-root
   rm -f squashfs-root/{AppRun,.DirIcon,resources}
@@ -57,10 +56,10 @@ prepare() {
 package() {
   install -dm755 "$pkgdir/opt/${pkgname}"
   cp -a squashfs-root/bin squashfs-root/lib "$pkgdir/opt/${pkgname}/"
-  install -Dm755 "$srcdir/metrolist-nightly" \
-    "$pkgdir/usr/bin/metrolist-nightly"
-  install -Dm644 squashfs-root/Metrolist.desktop \
-    "$pkgdir/usr/share/applications/metrolist-nightly.desktop"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s "/opt/${pkgname}/bin/Metrolist" "$pkgdir/usr/bin/metrolist-nightly"
+  install -Dm644 squashfs-root/usr/share/applications/com.metrolist.desktop.desktop \
+    "$pkgdir/usr/share/applications/com.metrolist.desktop.nightly.desktop"
   install -Dm644 "$srcdir/LICENSE" \
     "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 squashfs-root/Metrolist.png \
