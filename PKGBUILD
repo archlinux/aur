@@ -1,7 +1,7 @@
 # Maintainer: Jason Wang <wangborong0@gmail.com>
 
 pkgname=freerouting-bin
-pkgver=2.5.0
+pkgver=2.6.0
 _pkgname=freerouting
 pkgrel=1
 pkgdesc="Advanced PCB autorouter (pre-built binary release)"
@@ -15,7 +15,7 @@ conflicts=("${_pkgname}" "${_pkgname}-git" "${_pkgname}-zh-cn" "${_pkgname}-zh-c
 options=('!strip')
 source=("${_pkgname}-${pkgver}-linux-x64.zip::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.zip"
         "${_pkgname}.desktop")
-sha512sums=('92e6968707dbf33b22a56296cfc93ae1c81e2740b0dbb415b6c603ea34312768e2e0d4251d419aa8f5d26adcfc7c5752cd7fc513af061b72a55cc79945464489'
+sha512sums=('fd2675f374fe6d8c362eb2446a2561f60059dd97aa8e476609982f9b5a19a814ebb062f674c77dbacb2448357d085ea6ad68675883d1141c22964a36d15c1f82'
             '04b749854ddb921bc3e6dc6a0fe56a85af7020cc57dd7c32fcab4d66c2186513fdd3949816f936cefe27a3e6372e3d9ce49d9e88f3be3775ff21d054b4ea0f30')
 
 package() {
