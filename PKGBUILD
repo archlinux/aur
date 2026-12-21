@@ -4,7 +4,7 @@
 # .github/workflows/release.yml on every non-prerelease GitHub release. Edit the
 # render script rather than this file; CI overwrites it on the next release.
 pkgname=geolibre-bin
-pkgver=3.14.0
+pkgver=3.15.0
 pkgrel=1
 pkgdesc="Lightweight, cloud-native GIS platform for visualizing and analyzing geospatial data"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('geolibre')
 conflicts=('geolibre')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::https://github.com/opengeos/GeoLibre/releases/download/v${pkgver}/GeoLibre.Desktop_${pkgver}_amd64.deb")
-sha256sums=('e31c51fae4403e58539cd23362e8a3b8427f1796b0796c1c2c9bd02b0162c297')
+sha256sums=('01454791d4a0fc69bb80a5d08f4bc8cc0a70023e4727f78a40d9874ef1fd5029')
 noextract=("${pkgname}-${pkgver}.deb")
 
 package() {
