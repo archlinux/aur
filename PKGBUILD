@@ -1,45 +1,37 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
-pkgdesc='Local-first task and workflow manager with terminal and desktop interfaces'
+pkgdesc='Local-first task and workflow manager with command-line and terminal interfaces'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcbtodo'
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'systemd' 'libxkbcommon' 'libxkbcommon-x11' 'fontconfig'
-         'freetype2' 'noto-fonts' 'noto-fonts-cjk' 'wayland' 'libxcb' 'libx11'
-         'vulkan-icd-loader' 'vulkan-driver')
+depends=('glibc' 'gcc-libs' 'systemd')
 makedepends=('cargo')
+checkdepends=('jq')
+provides=('mcbtodo-workspace-ipc-4')
 # GCC LTO objects from bundled SQLite cannot be linked by Rust's LLD.
 options=('!lto')
-source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/mcbtodo-$pkgver-source.tar.gz")
-sha256sums=('1f292d6f21e6c4e41f13f0a9c1708c02fabc580a3e2eef1ac88358a3ff2f8f05')
+source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
+sha256sums=('5f20b763bd9b368be8e90bc9034c4d9322f3caabbee3fd86de732313a4d5bdc6')
 
 build() {
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src"
   cd "$srcdir/mcbtodo-$pkgver"
-
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/mcbtodo-$pkgver=/usr/src/mcbtodo-$pkgver"
   cargo build --locked --release --target-dir target -p mcbtodo --bin mcbtodo
-
-  cargo build --locked --release --manifest-path desktop/Cargo.toml \
-    --target-dir "$PWD/target" --bin mcbtodo-desktop
 }
 
 check() {
   cd "$srcdir/mcbtodo-$pkgver/target/release"
   [[ $(./mcbtodo --version) == "mcbtodo $pkgver" ]]
-  [[ $(./mcbtodo-desktop --version) == "mcbtodo-desktop $pkgver" ]]
+  ./mcbtodo --build-info | jq -e --arg version "$pkgver" \
+    '. == {program:"mcbtodo",version:$version,workspace_ipc:4}' >/dev/null
   ./mcbtodo serve --help >/dev/null
 }
 
 package() {
   cd "$srcdir/mcbtodo-$pkgver"
-
   install -Dm755 target/release/mcbtodo "$pkgdir/usr/bin/mcbtodo"
-
-  install -Dm755 target/release/mcbtodo-desktop "$pkgdir/usr/bin/mcbtodo-desktop"
-  install -Dm644 distro/desktop/mcbtodo.desktop \
-    "$pkgdir/usr/share/applications/mcbtodo.desktop"
   install -Dm644 crates/platform/assets/mcbtodo-daemon.service \
     "$pkgdir/usr/lib/systemd/user/mcbtodo-daemon.service"
   install -d "$pkgdir/usr/share/doc/mcbtodo"
