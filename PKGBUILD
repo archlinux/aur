@@ -1,7 +1,7 @@
 # Maintainer: mark.blakeney at bullet-systems dot net
 _pkgname="leetcode"
 pkgname="${_pkgname}-cli"
-pkgver=0.5.5
+pkgver=0.5.6
 pkgrel=1
 epoch=1
 pkgdesc="A command line tool to manage LeetCode challenges"
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha512sums=('c4a2905b39f56618c12327d0a56fa72cc0128ab25798a944c1353f45723fc1ad3e0143e9a02a02a72778e0402657542bb129833bd64dd10c46e81af0446e01d2')
+sha512sums=('2a4d00a57a6512adf6fc5f86ce9c7b357dd09f5e50248c4a54a6964f7dac204b6e3426a5e35c8234bf5304fad04c3a4b4355598a29b56af1eb1b0fc9c14c6545')
 
 prepare() {
   cd "$pkgname-$pkgver"
