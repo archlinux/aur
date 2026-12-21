@@ -1,10 +1,9 @@
 pkgbase = hyprlab-mote-bin
-	pkgdesc = GNOME remote desktop client for RDP and VNC (upstream binary)
-	pkgver = 1.7.0
+	pkgdesc = GNOME-native RDP and VNC client (binary release)
+	pkgver = 1.7.1
 	pkgrel = 1
-	url = https://mote.hyprlab.co/
+	url = https://github.com/hyprlab/mote
 	arch = x86_64
-	arch = aarch64
 	license = AGPL-3.0-or-later
 	depends = cairo
 	depends = glib2
@@ -19,14 +18,12 @@ pkgbase = hyprlab-mote-bin
 	optdepends = openssl-3: anonymous TLS for VNC
 	optdepends = opus: Opus audio decoding
 	optdepends = org.freedesktop.secrets: password storage
-	provides = hyprlab-mote=1.7.0
+	provides = hyprlab-mote=1.7.1
 	conflicts = hyprlab-mote
 	conflicts = hyprlab-mote-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/hyprlab/mote/releases/download/v1.7.0/mote_1.7.0-1_amd64.deb
-	sha256sums_x86_64 = ef5d01677a0a93d5cfaada58bbee3de63b0e058ea1e8d8a0c8e95b03fef33a72
-	source_aarch64 = https://github.com/hyprlab/mote/releases/download/v1.7.0/mote_1.7.0-1_arm64.deb
-	sha256sums_aarch64 = 9c541342c4bae49cce22386678a41a73728e7220d6e43ad6035449f9b3ce8cb2
+	source = https://github.com/hyprlab/mote/releases/download/v1.7.1/mote_1.7.1-1_amd64.deb
+	sha256sums = e036cf456e77e73a46acd471734d1f8c7f615adba2aacf549ba90758df43cf45
 
 pkgname = hyprlab-mote-bin
