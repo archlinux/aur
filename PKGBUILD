@@ -1,7 +1,7 @@
 # Maintainer: DeedleFake <deedlefake@users.noreply.github.com>
 
 pkgname=trayscale
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="An unofficial GUI wrapper for the Tailscale CLI client."
 arch=(i686 x86_64 aarch64)
@@ -12,7 +12,7 @@ makedepends=('go>=2:1.21.0' 'gobject-introspection')
 optdepends=('tailscale: provides daemon that manages connection')
 provides=(trayscale)
 source=("https://github.com/DeedleFake/trayscale/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a04ab01c23f2d1ac3e1cf6ec765e9aa2d3ce54b5044b8c2518fc125c70c43490')
+sha256sums=('f910580e237dfe42be8589b29d70bf81b85c60cea3ffe01a033d63d5d78a8974')
 
 build() {
   cd "$pkgname-$pkgver"
