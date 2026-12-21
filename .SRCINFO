@@ -1,6 +1,6 @@
 pkgbase = system-bridge
 	pkgdesc = A bridge for your systems
-	pkgver = 5.33.0
+	pkgver = 5.34.0
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/timmo001/system-bridge
@@ -26,7 +26,7 @@ pkgbase = system-bridge
 	conflicts = system-bridge-git
 	conflicts = system-bridge-git-debug
 	options = !strip
-	source = system-bridge-5.33.0.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.33.0.tar.gz
-	sha256sums = 45ffa6715bd83d04f34b0da75a82026dc2ff93536c3dda51abc9d3cae363070f
+	source = system-bridge-5.34.0.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.34.0.tar.gz
+	sha256sums = cd52ba2a733691ba410b68f368d11c5cd91ec3a5744fa510889d02dad576b0f9
 
 pkgname = system-bridge

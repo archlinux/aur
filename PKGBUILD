@@ -6,13 +6,13 @@
 # pkgver and source checksum are replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge
-pkgver=5.33.0
+pkgver=5.34.0
 epoch=2
 pkgrel=1
 pkgdesc="A bridge for your systems"
 makedepends=('git' 'mise')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.33.0.tar.gz")
-sha256sums=('45ffa6715bd83d04f34b0da75a82026dc2ff93536c3dda51abc9d3cae363070f')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.34.0.tar.gz")
+sha256sums=('cd52ba2a733691ba410b68f368d11c5cd91ec3a5744fa510889d02dad576b0f9')
 conflicts=('system-bridge-git' 'system-bridge-git-debug')
 
 arch=('x86_64')
