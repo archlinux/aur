@@ -1,6 +1,6 @@
 pkgbase = musicfree-desktop-git
 	pkgdesc = Plug-in, customized, ad-free music player.插件化、定制化、无广告的免费音乐播放器
-	pkgver = 1.0.0_beta.4.r288.g3dca9c3
+	pkgver = 1.0.2.r3.g548ab8e
 	pkgrel = 1
 	url = https://musicfree.catcat.work/
 	arch = any
