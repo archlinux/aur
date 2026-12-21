@@ -1,6 +1,6 @@
 pkgbase = python-playwright-captcha
 	pkgdesc = Helps solve captchas in Playwright or Playwright-based frameworks (like Camoufox or Patchright) automatically.
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://pypi.org/project/playwright-captcha/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-playwright-captcha
 	makedepends = python-wheel
 	depends = python
 	depends = python-playwright
-	source = https://pypi.org/packages/source/p/playwright_captcha/playwright_captcha-0.1.5.tar.gz
-	sha256sums = ac2b772f9a3fc0381bfb2702981a9403e4d04368fba40d748f55b0a0a115b9cd
+	source = https://pypi.org/packages/source/p/playwright_captcha/playwright_captcha-0.1.6.tar.gz
+	sha256sums = 3aebd0dd2af60954b629b6a225dc64202c3b905aabc706fbb24946bda7f7a4a2
 
 pkgname = python-playwright-captcha
