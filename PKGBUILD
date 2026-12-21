@@ -4,7 +4,7 @@
 _vkprefix=Vulkan-Tools-vulkan-sdk
 pkgname=lib32-vulkan-tools
 pkgver=1.4.370.0
-pkgrel=1
+pkgrel=2
 arch=(x86_64)
 url="https://www.khronos.org/vulkan/"
 pkgdesc="Vulkan Utilities and Tools (32-bit)"
@@ -37,10 +37,26 @@ build() {
 package() {
   DESTDIR="${pkgdir}" cmake --install build
 
+  # Remove conflicts with 64-bit vulkan-tools
+  sed -ri \
+     -e 's|Name=(.*)|Name=\1 (32-bit)|' \
+     -e 's|Comment=(.*)|Comment=32-bit \1|' \
+     -e 's|Exec=(.*)|Exec=\132|' \
+     -e 's|StartupWMClass=(.*)|StartupWMClass=\132|' \
+     "${pkgdir}"/usr/share/applications/vkcube{,pp}.desktop
+
+  for i in "${pkgdir}/usr/share/applications/"*; do
+    _frog="${i/.desktop/}"
+    mv "$i" "${_frog}"32.desktop
+  done
+
+  rm -r "${pkgdir}/usr/share/icons"
+
   for i in "${pkgdir}/usr/bin/"*; do
     mv "$i" "$i"32
   done
 
+  # License file
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
   install -m644 "${_vkprefix}-${pkgver}/LICENSE.txt" "${pkgdir}/usr/share/licenses/${pkgname}"
 }
