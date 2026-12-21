@@ -1,6 +1,6 @@
 pkgbase = sdl2trs
-	pkgdesc = TRS-80 Model I/III/4/4P emulator (with hardware rendering)
-	pkgver = 1.2.35
+	pkgdesc = TRS-80 Model I/III/4/4P emulator (SDL2 version, with hardware rendering)
+	pkgver = 1.2.36
 	pkgrel = 1
 	url = https://gitlab.com/jengun/sdltrs
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sdl2trs
 	makedepends = git
 	depends = hicolor-icon-theme
 	depends = sdl2
-	source = git+https://gitlab.com/jengun/sdltrs.git#commit=96d531a4ced487b75448597944d0d3a3c9972f82
+	source = git+https://gitlab.com/jengun/sdltrs.git#commit=2f2f48a5031ffb235c89a7560478ebcbc262a4a3
 	b2sums = SKIP
 
 pkgname = sdl2trs

@@ -2,20 +2,17 @@
 
 pkgname=sdl2trs
 _pkgname=sdltrs
-pkgver=1.2.35
-_commit=96d531a4ced487b75448597944d0d3a3c9972f82
+pkgver=1.2.36
+_commit=2f2f48a5031ffb235c89a7560478ebcbc262a4a3
 pkgrel=1
 arch=('x86_64')
-pkgdesc="TRS-80 Model I/III/4/4P emulator (with hardware rendering)"
+pkgdesc="TRS-80 Model I/III/4/4P emulator (SDL2 version, with hardware rendering)"
 url="https://gitlab.com/jengun/sdltrs"
 license=('BSD-2-Clause')
 depends=('hicolor-icon-theme' 'sdl2')
 makedepends=('cmake' 'git')
-#source=("$url/-/archive/$_commit/$_pkgname-$_commit.tar.gz")
 source=("git+${url}.git#commit=${_commit}")
 b2sums=('SKIP')
-
-DLAGENTS=("https::/usr/bin/curl -A 'Mozilla' -fLC - --retry 3 --retry-delay 3 -o %o %u")
 
 build() {
   cmake $_pkgname \
