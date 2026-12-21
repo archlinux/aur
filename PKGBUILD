@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=data-peek
 _pkgname=Data-Peek
-pkgver=0.41.1
+pkgver=0.41.2
 _electronversion=38
 _nodeversion=24
 pkgrel=1
@@ -29,9 +29,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('090306670e5ea62353b243e554ac2a6c2f3ecdd0808a27a6d7418cbe5d4a3158'
-			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('d2c6e935744b774333e005e08483196d8e9669770cddbe45913d172394528e82'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
@@ -50,14 +50,13 @@ _get_electron_version() {
 	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
-	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
-	[[ -d ${_app_dir}/resources ]] && a+=/resources
-	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
-	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
-	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
-		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
-		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -76,20 +75,14 @@ _set_build_cache() {
 }
 _set_pnpm_build_env() {
 	_set_build_cache
-		export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
-		pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" \
-		pnpm_config_state_dir="${HOME}/.pnpm/state" pnpm_config_node_linker=hoisted \
-		pnpm_config_minimum_release_age=0 pnpm_config_update_notifier=false \
-		pnpm_config_block_exotic_subdeps=false pnpm_config_strict_dep_builds=false \
-		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
-	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export npm_config_registry="${COREPACK_NPM_REGISTRY}"
-	mkdir -p "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
+	export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" pnpm_config_node_linker=hoisted COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
+	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}" npm_config_registry="${COREPACK_NPM_REGISTRY}"
+	mkdir -p "${PNPM_HOME}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
 	export PATH="${PNPM_HOME}:${PATH}"
-	local _pkgjson="$(_get_project_dir)/package.json" _ver
-	_ver="${_pnpmver:-$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')}"
-	[ -n "${_ver}" ] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
-	[ -n "${_ver}" ] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}" || :
+	_pkgjson="$(_get_project_dir)/package.json"
+	_ver="${_pnpmver:-$(awk '/"packageManager"[[:space:]]*:[[:space:]]*\{/{pm=1; next} /"packageManager"[[:space:]]*:[[:space:]]*"/{pm=1} pm && /"version"/{gsub(/[^0-9.]/,""); print; exit}' "${_pkgjson}" 2>/dev/null)}"
+	[[ -n "${_ver}" ]] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | head -n1 | grep -oE '[0-9][0-9.]*')"
+	[[ -n "${_ver}" ]] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}"
 }
 makedepends+=('imagemagick')
 _generate_icons() {
