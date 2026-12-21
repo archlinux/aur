@@ -1,45 +1,33 @@
-# Maintainer: murkl <murkl@users.noreply.github.com>
-# Stamped by tools/aur.sh at a release, which fills the placeholders.
+# Maintainer: Moritz Schaal <22978275+murkl@users.noreply.github.com>
+# Stamped by aur/release.sh at a release, which fills the placeholders.
 
 pkgname=d2launcher
-pkgver=5.2.0
+pkgver=5.3.0
 pkgrel=1
-pkgdesc='Median XL for Diablo II on Linux, with Wine, D2Stats and tweaks'
+pkgdesc='Diablo II launcher for Linux, with Median XL, tweaks and Wine'
 # The Wine it downloads is x86_64.
 arch=('x86_64')
 url='https://github.com/murkl/d2launcher'
 license=('MIT')
 # What the launcher runs, then what its Wine loads for the game: windows and
 # input, OpenGL, fonts and sound. No Wine of the system, no 32-bit library.
-# tools/distro-check.sh starts that Wine on these alone.
 depends=(
-    'bash' 'coreutils' 'curl' 'hicolor-icon-theme' 'jq' 'procps-ng' 'tar' 'unzip' 'util-linux' 'xz' 'zenity' 'zip'
+    'bash' 'coreutils' 'curl' 'diffutils' 'hicolor-icon-theme' 'jq' 'tar' 'unzip' 'util-linux' 'xz' 'zenity' 'zip'
     'fontconfig' 'freetype2' 'libgcc' 'libpulse' 'libx11' 'libxcursor' 'libxext' 'libxi' 'libxrandr'
     'opengl-driver' 'systemd-libs'
 )
 optdepends=(
     'xdg-utils: opens the reference from the help button'
-    'gamemode: gamemoderun in the launch options'
-    'gamescope: gamescope in the launch options'
+    'gamemode: gamemoderun as game_wrapper'
+    'gamescope: gamescope as game_wrapper'
+    'python: the tweak D2MXLUtils on GNOME'
+    'vulkan-icd-loader: the tweak D2Stats'
+    'vulkan-driver: the tweak D2Stats'
 )
-source=("${url}/releases/download/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('10933eb63ac8d1db43b100ab4ba1c24d559e58929a80e8b92e49ef001f2d985b')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('68f6ee14d6d670dc8ac244f42cb649cf1bdf3598accccba2151cdd321f64ca47')
 
-# What ships answers with the version it was built for.
-check() {
-    cd "${pkgname}-${pkgver}"
-    [ "$(./d2launcher --version)" = "$pkgver" ]
-}
-
-# The launcher keeps its files beside it, as a copy unpacked by hand does.
 package() {
     cd "${pkgname}-${pkgver}"
-    install -Dm755 d2launcher -t "${pkgdir}/usr/share/d2launcher"
-    install -Dm644 d2launcher.svg -t "${pkgdir}/usr/share/d2launcher"
-    install -Dm644 tweaks/*.sh -t "${pkgdir}/usr/share/d2launcher/tweaks"
-    install -d "${pkgdir}/usr/bin"
-    ln -s /usr/share/d2launcher/d2launcher "${pkgdir}/usr/bin/d2launcher"
-    install -Dm644 d2launcher.desktop -t "${pkgdir}/usr/share/applications"
-    install -Dm644 d2launcher.svg -t "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
-    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    make DESTDIR="$pkgdir" PREFIX=/usr VERSION="$pkgver" install
 }
