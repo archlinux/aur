@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 _pkgname=draw.io
 pkgname="${_pkgname//./}-desktop-git"
-pkgver=32.8.8.r0.gd322c06
+pkgver=33.0.6.r0.g144bbc6
 _electronversion=45
 _nodeversion=24
 pkgrel=1

@@ -1,6 +1,6 @@
 pkgbase = drawio-desktop-git
 	pkgdesc = A diagramming and whiteboarding desktop app based on Electron that wraps the core draw.io editor.
-	pkgver = 32.8.8.r0.gd322c06
+	pkgver = 33.0.6.r0.g144bbc6
 	pkgrel = 1
 	url = https://www.diagrams.net/
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = drawio-desktop-git
 	makedepends = jq
 	makedepends = imagemagick
 	depends = electron45
-	provides = drawio-desktop=32.8.8.r0.gd322c06
+	provides = drawio-desktop=33.0.6.r0.g144bbc6
 	conflicts = drawio-desktop
 	source = drawio-desktop.git::git+https://github.com/jgraph/drawio-desktop.git
 	source = drawio-desktop.xml
