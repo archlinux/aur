@@ -1,6 +1,6 @@
 pkgbase = mddog-bin
 	pkgdesc = Real Markdown, right in your terminal
-	pkgver = 1.18.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/qu8n/mddog
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = mddog-bin
 	provides = mdd
 	conflicts = mddog
 	options = !strip
-	source = README-1.18.0.md::https://raw.githubusercontent.com/qu8n/mddog/v1.18.0/README.md
-	source = LICENSE-1.18.0::https://raw.githubusercontent.com/qu8n/mddog/v1.18.0/LICENSE
+	source = README-2.0.0.md::https://raw.githubusercontent.com/qu8n/mddog/v2.0.0/README.md
+	source = LICENSE-2.0.0::https://raw.githubusercontent.com/qu8n/mddog/v2.0.0/LICENSE
 	sha256sums = 217f08209ff0452f2b5a64c27601c8d4010c47a5d66a37b889cb633457d88606
 	sha256sums = 30c5c6791b321d00ab79f1acc16cf45e970f19ca47df93e90ac83dd09b5052bd
-	source_x86_64 = mdd-x86_64-1.18.0.tgz::https://github.com/qu8n/mddog/releases/download/v1.18.0/mdd-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 5c25ef1611b271ffa146d3006310b692a92de8262388ae7ae55b110eca2806d9
-	source_aarch64 = mdd-aarch64-1.18.0.tgz::https://github.com/qu8n/mddog/releases/download/v1.18.0/mdd-linux-arm64.tar.gz
-	sha256sums_aarch64 = bdb5e229573568b1fcadee148e4e8e5a19f1c260e95a267def5d87d36eaa2076
+	source_x86_64 = mdd-x86_64-2.0.0.tgz::https://github.com/qu8n/mddog/releases/download/v2.0.0/mdd-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e2c4c574ec89ec13cff933c97aaeca4d4b7322b614239d4c14c756d1c5b975ca
+	source_aarch64 = mdd-aarch64-2.0.0.tgz::https://github.com/qu8n/mddog/releases/download/v2.0.0/mdd-linux-arm64.tar.gz
+	sha256sums_aarch64 = 883bd6c71dab486627d49c31fc2c3617fc3836113e38b2e035b7e0c135afda8d
 
 pkgname = mddog-bin
