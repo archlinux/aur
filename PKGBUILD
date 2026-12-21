@@ -42,6 +42,8 @@ package() {
 	install -Dm644 "$srcdir/$pkgname/nitter.example.conf" "$pkgdir/usr/share/$pkgname/nitter.conf"
 	install -Dm644 "$srcdir/$pkgname/sessions.jsonl" "$pkgdir/usr/share/$pkgname/sessions.jsonl"
 
+	cp -r "$srcdir/$pkgname/public" "$pkgdir/usr/share/$pkgname/public"
+
 	install -d "$pkgdir/etc"
 	ln -s "/usr/share/$pkgname" "$pkgdir/etc/$pkgname"
 
@@ -49,4 +51,4 @@ package() {
 
 	install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-backup=("etc/$_pkgname_base.env")
+backup=("usr/share/$pkgname/nitter.conf" "usr/share/$pkgname/sessions.jsonl")
