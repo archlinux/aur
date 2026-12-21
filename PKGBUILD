@@ -2,12 +2,12 @@
 
 pkgbase=kh-ucanfd
 pkgname=(kh-ucanfd kh-ucanfd-dkms)
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 epoch=
 pkgdesc="KunHong UCANFD Linux driver"
 arch=($CARCH)
-url="https://gitee.com/ChengDu-KunHong/KH-UCANFD_Linux_SDK"
+url="https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK"
 license=('GPL-2.0-only' 'LGPL-2.1-only')
 depends=(
     sh
@@ -31,7 +31,7 @@ source=(
     "${_name}-${pkgver}.zip::${url}/releases/download/${pkgver}/${_name}.zip"
     kcan-rps-tag-ptr-compat.patch
 )
-sha256sums=('456e14291926deaba77f676cab8265c74380b4dd37d6ed2472f2a7a41c05d1cd'
+sha256sums=('67a88987038b8d512834c28acd9cd96c679327f7eb6440b884a2129075ee5f5e'
             'eb608e4b443680762483e205a90d052d8f87713e084ee81a751787281f8c2dc2')
 noextract=()
 
@@ -45,9 +45,9 @@ prepare() {
 
 build() {
     cd ${srcdir}/${_name}-${pkgver}
+    # Do not inject DESTDIR into Makefile variables here. The package step
+    # passes absolute PKGDIR paths directly to INSTALL_DIR/SCRIPT_DIR.
     sed -i -e 's|sudo ||g' \
-        -e 's|$(INSTALL_DIR)|$(DESTDIR)$(INSTALL_DIR)|g' \
-        -e 's|$(SCRIPT_DIR)|$(DESTDIR)$(SCRIPT_DIR)|g' \
         -e 's|-m|-Dm|g' KH-socket-can-test/Makefile
 
     make -C tools/fw_tool/ 
@@ -74,9 +74,16 @@ package_kh-ucanfd() {
     cd ${srcdir}/${_name}-${pkgver}
 
     make -C tools/fw_tool/ PREFIX="/usr" DESTDIR="$pkgdir" install
-    make -C KH-socket-can-test INSTALL_DIR="/usr/bin" DESTDIR="$pkgdir" install
+    make -C KH-socket-can-test \
+        INSTALL_DIR="${pkgdir}/usr/bin" \
+        SCRIPT_DIR="${pkgdir}/usr/bin" \
+        install
     install -Dm0755 tools/fw_tool/kcan_fw_upgrade.py -t ${pkgdir}/usr/bin/
-    install -Dm644 tools/fw_tool/README.md -t ${pkgdir}/usr/share/doc/${pkgname}/
+    install -Dm0644 tools/fw_tool/README.md -t ${pkgdir}/usr/share/doc/${pkgname}/
+
+    install -Dm0644 tools/kcan_rx_balance.py -t ${pkgdir}/usr/lib/${pkgname}/tools/
+    install -Dm0644 tools/time_sync/*.py -t ${pkgdir}/usr/lib/${pkgname}/tools/time_sync/
+
     install -Dm644 LICENSE* -t ${pkgdir}/usr/share/licenses/${pkgname}/
     rm -rf ${pkgdir}/build
 }
@@ -122,5 +129,5 @@ EOF
     install -Dm644 /dev/stdin "${pkgdir}/etc/modules-load.d/${pkgname}.conf" <<EOF
 kcan
 EOF
-    install -Dm644 "${srcdir}"/${_name}-${pkgver}/LICENSE* -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    install -Dm644 ../LICENSE* -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
