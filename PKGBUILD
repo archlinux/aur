@@ -4,7 +4,7 @@
 # shellcheck disable=SC2034,SC2164
 
 pkgname=xiu
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Simple, fast and secure live media server in pure Rust'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=('gcc-libs' 'opus')
 makedepends=('cargo' 'mold')
 conflicts=("${pkgname}-bin" "${pkgname}-git")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1b2a97fa03bcf1621ff18e0927edde9c9742ffff22d3b199a414dde54b21dcbe')
+sha256sums=('e07cd11ac7b99e5bed80f3ee1544402adebfbacea37ef1070df35fd46663e076')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -60,8 +60,4 @@ package() {
     -t "$pkgdir/usr/share/doc/$pkgname"
 
   install -Dm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
-
-  install -Dm 644 protocol/webrtc/src/clients/index.html \
-    protocol/webrtc/src/clients/whep.js \
-    -t "$pkgdir/usr/share/$pkgname"
 }
