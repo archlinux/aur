@@ -3,7 +3,7 @@
 _sdk=10.0
 _Name="CSharpier"
 pkgname="${_Name,,}"
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="An opinionated code formatter for C#"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=("dotnet-sdk-${_sdk}")
 options=('!strip' '!debug')
 _pkgsrc="${_url##*/}-${pkgver}"
 source=("${_pkgsrc}.tar.gz::${_url}/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('77e75bce2dbfdc6662d0c461f60e2aa5c3d98353905582b4e3b7a5bce04053eeb6b25e3047cc0bb42904b56380e896bacdc38b04bf0af4b86bdcabb20c39c573')
+b2sums=('666cf6bf105a6a261507bc7321d277f5c05bdb5ff0881c6ff74ffe3ec931527bfbdec0fe06dad04207067234aeeaa637d148cdd0dfd4085bb98d0b0f1119d3e9')
 
 if   [ "${CARCH}" = 'aarch64' ]; then _msarch=arm64;
 elif [ "${CARCH}" = 'armv7h'  ]; then _msarch=arm;
