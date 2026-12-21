@@ -1,7 +1,7 @@
 pkgbase = syna3602-bridge
 	pkgdesc = SYNA3602 Touchpad Bridge – filters garbage contacts, enables two-finger scrolling
-	pkgver = 2.0.0
-	pkgrel = 2
+	pkgver = 2.1.0
+	pkgrel = 1
 	url = https://github.com/torvalds/linux/blob/master/drivers/hid/hid-multitouch.c
 	arch = any
 	license = MIT

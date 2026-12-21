@@ -16,8 +16,8 @@
 # Self-contained: no external sources needed, everything is embedded here.
 
 pkgname=syna3602-bridge
-pkgver=2.0.0
-pkgrel=2
+pkgver=2.1.0
+pkgrel=1
 pkgdesc="SYNA3602 Touchpad Bridge – filters garbage contacts, enables two-finger scrolling"
 arch=('any')
 url="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-multitouch.c"
@@ -40,8 +40,11 @@ from evdev import ecodes as e, UInput, InputDevice
 import select
 import signal
 import sys
+import time
 
-DEVICE_NAME = "SYNA3602:00 0911:5288 Touchpad"
+DEVICE_NAME_PREFIX = "SYNA3602"
+DEVICE_VENDOR = 0x0911
+DEVICE_PRODUCT = 0x5288
 UINPUT_NAME = "SYNA3602 Touchpad (filtered)"
 ABS_X_MIN, ABS_X_MAX = 0, 2628
 ABS_Y_MIN, ABS_Y_MAX = 0, 1332
@@ -53,12 +56,26 @@ running = True
 
 
 def find_touchpad():
-    for path in evdev.list_devices():
+    """Findet das echte Touchpad: Hersteller/Produkt + ABS_MT_POSITION_X.
+
+    Der Geraetename ist kernelabhaengig ('SYNA3602:00 0911:5288 Touchpad'
+    bis Kernel 7.1, danach ohne Suffix), deshalb kein exakter Vergleich
+    mehr. Das relative Zeigergeraet (mouse0/event9) hat keine ABS-Achsen
+    und wird so automatisch uebersprungen.
+    """
+    for path in sorted(evdev.list_devices()):
         try:
             dev = InputDevice(path)
-            if dev.name == DEVICE_NAME:
+            try:
+                caps = dev.capabilities(absinfo=False)
+                has_mt = e.ABS_MT_POSITION_X in caps.get(e.EV_ABS, [])
+                is_device = (dev.info.vendor == DEVICE_VENDOR
+                             and dev.info.product == DEVICE_PRODUCT)
+                is_named = dev.name.startswith(DEVICE_NAME_PREFIX)
+                if has_mt and (is_device or is_named):
+                    return path
+            finally:
                 dev.close()
-                return path
         except (PermissionError, FileNotFoundError, OSError):
             continue
     return None
@@ -211,9 +228,16 @@ if __name__ == "__main__":
     signal.signal(signal.SIGINT, handle_signal)
     signal.signal(signal.SIGTERM, handle_signal)
     source = find_touchpad()
-    if not source:
-        print(f"ERROR: '{DEVICE_NAME}' not found!", file=sys.stderr)
-        sys.exit(1)
+    warned = False
+    while not source and running:
+        if not warned:
+            print(f"Touchpad ({DEVICE_NAME_PREFIX}) nicht gefunden – warte ...",
+                  file=sys.stderr, flush=True)
+            warned = True
+        time.sleep(2)
+        source = find_touchpad()
+    if not running:
+        sys.exit(0)
     try:
         src = InputDevice(source)
     except PermissionError:
@@ -235,7 +259,7 @@ After=multi-user.target
 Type=simple
 ExecStart=/usr/bin/syna3602-bridge.py
 Restart=on-failure
-RestartSec=2
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
