@@ -24,9 +24,9 @@
 
 pkgname=uu-remote-official-bin-hyprland
 _bridge_name=uuyc-hyprland-bridge
-_bridge_ver=0.1.1
+_bridge_ver=0.1.2
 pkgver=4.50.0.7156
-pkgrel=2
+pkgrel=3
 pkgdesc='Official NetEase UU Remote (UU远程) Linux client bundled with native Hyprland ScreenCast & virtual input bridge plugin'
 arch=('x86_64')
 url='https://github.com/crystaldust/uuyc-hyprland-bridge'
@@ -41,7 +41,7 @@ depends=(
   'libxkbcommon' 'libxkbcommon-x11' 'libdrm' 'libglvnd' 'vulkan-icd-loader'
   'libpulse' 'webkit2gtk-4.1' 'bubblewrap' 'apparmor' 'xkeyboard-config'
   # Hyprland Mutter D-Bus bridge plugin dependencies
-  'hyprland' 'xdg-desktop-portal-hyprland' 'pipewire' 'libpipewire' 'json-glib' 'wayland'
+  'hyprland' 'xdg-desktop-portal-hyprland' 'pipewire' 'libpipewire' 'wayland'
 )
 makedepends=(
   'libarchive'
@@ -78,7 +78,7 @@ source=(
 )
 sha256sums=(
   'bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171'
-  'f1fffae4869591396fe48a60cefc0954e19837853b7d82d25b9152ea74518f32'
+  'ba852e64554f2570fa7bc879a402e3ab8140bb0e7608eec7637f58b99e297626'
   'eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0'
 )
 
