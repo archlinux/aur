@@ -1,0 +1,14 @@
+pkgbase = tock
+	pkgdesc = Powerful time tracking tool for the command line with an interactive TUI
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://github.com/kriuchkov/tock
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = go
+	depends = glibc
+	source = tock-2.5.0.tar.gz::https://github.com/kriuchkov/tock/archive/refs/tags/v2.5.0.tar.gz
+	b2sums = d2c740a44f35f8d99b58252bdf79a164c548beb649c1b61f5319115d29fd2f15e7d639090eef2ac04a86519ed294985acd4594686051e0152c1ed0796880019f
+
+pkgname = tock
