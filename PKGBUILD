@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=effectcraft-private-bin
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe After Effects 替代（动效合成），上游 storytold/effectcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/effectcraft/releases/download/v${pkgver}/effectcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('0bfd3f72e4a58f612a7fc9ed0139d25e7c044acacd0b728def816704751b71a3')
+sha256sums=('85b92d47ba9cf83c1f191ad3d2ab651388597f80ca19ce248aadd7f69c77bc9c')
 
 package() {
   bsdtar -xf "$srcdir/effectcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
