@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/wlroots0.20-vmwgfx
 pkgname=wlroots0.20-vmwgfx
-pkgver=0.20.2
+pkgver=0.20.3
 pkgrel=1
 pkgdesc=Modular\ Wayland\ compositor\ library\ with\ a\ vmwgfx\ compatibility\ patch
 arch=(x86_64 )
@@ -16,15 +16,15 @@ provides=(libwlroots-0.20.so wlroots0.20 )
 conflicts=(wlroots0.20 )
 validpgpkeys=(34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48 9DDA3B9FA5D58DD5392C78E652CB6609B22DA89A 4100929B33EEB0FD1DB852797BC79407090047CA )
 
-source=(0001-vmwgfx-disable-dmabuf-import-check-after-close-failure.patch wlroots0.20-vmwgfx::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.2\?signed )
+source=(0001-vmwgfx-disable-dmabuf-import-check-after-close-failure.patch wlroots0.20-vmwgfx::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.3\?signed )
 sha256sums=('04e162eeef30b990a64b29e55fe1145d762d3621b3ed59ed4e9828fd142f3647'
-            '6c8595da579a8df74bc307294c2485e90f5379b84390381f500da33ff3f276d2')
+            'adc0f8f769c3ae755b719e8a3e2ebb7dc95943addd8b9cf43f93a6e5b514b59b')
 
 _source_dir=wlroots0.20-vmwgfx
 _build_dir=build
 _run_check=false
 _patch_files=(0001-vmwgfx-disable-dmabuf-import-check-after-close-failure.patch )
-_meson_options=()
+_meson_options=(-Dwerror=false )
 _check_args=()
 _doc_files=()
 _license_files=(LICENSE )

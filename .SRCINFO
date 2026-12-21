@@ -1,6 +1,6 @@
 pkgbase = wlroots0.20-vmwgfx
 	pkgdesc = Modular Wayland compositor library with a vmwgfx compatibility patch
-	pkgver = 0.20.2
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://gitlab.freedesktop.org/wlroots/wlroots
 	arch = x86_64
@@ -38,11 +38,11 @@ pkgbase = wlroots0.20-vmwgfx
 	provides = wlroots0.20
 	conflicts = wlroots0.20
 	source = 0001-vmwgfx-disable-dmabuf-import-check-after-close-failure.patch
-	source = wlroots0.20-vmwgfx::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.2?signed
+	source = wlroots0.20-vmwgfx::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.3?signed
 	validpgpkeys = 34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48
 	validpgpkeys = 9DDA3B9FA5D58DD5392C78E652CB6609B22DA89A
 	validpgpkeys = 4100929B33EEB0FD1DB852797BC79407090047CA
 	sha256sums = 04e162eeef30b990a64b29e55fe1145d762d3621b3ed59ed4e9828fd142f3647
-	sha256sums = 6c8595da579a8df74bc307294c2485e90f5379b84390381f500da33ff3f276d2
+	sha256sums = adc0f8f769c3ae755b719e8a3e2ebb7dc95943addd8b9cf43f93a6e5b514b59b
 
 pkgname = wlroots0.20-vmwgfx
