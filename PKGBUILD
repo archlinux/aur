@@ -5,7 +5,7 @@
 # Contributor: hexchain <i@hexchain.org>
 
 pkgname=mercurygram-desktop
-pkgver=7.5.3.1
+pkgver=7.5.3.3
 # tde2e, tg_owt and Rust crate pins from snap/snapcraft.yaml at the v${pkgver} tag.
 _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
 _tg_owt_commit=b0f60203a4348eb4062346a18276170a499f9234
@@ -15,7 +15,7 @@ _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-pkgrel=2
+pkgrel=1
 pkgdesc='Privacy-focused Telegram Desktop fork'
 arch=('x86_64')
 url="https://mercurygram.org/"
@@ -111,7 +111,7 @@ source=(
   "git+https://github.com/desktop-app/tmath.git#commit=${_tmath_commit}"
   "git+https://github.com/desktop-app/tmarkdown.git#commit=${_tmarkdown_commit}"
 )
-sha512sums=('0dbcd847620d32bb1449e8513b115191bac7753966a570199f0cb92c8843b4119be5e40e8e2556e1c9f8f3af0d40b85a63e6820567e18c3d8986e5d92b7946d6'
+sha512sums=('af2977d688c352b7c9e7bff796795bf22f8a12b5d181d1d4b79a8289fd57a4877dacf8a6c87a048316af578b36fbf6adc063ad7a4d88e632e1f5ceea474ff0bc'
             'd622b8f3580ee49415546d025c4ba45f5b2de50b315fc379dc57c0427c5f815c7cc3820cca937c12182ee461641bb61f87ebc99b6c74a1a666cea9a08f0f41a0'
             'a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e'
             'SKIP'
@@ -125,11 +125,6 @@ sha512sums=('0dbcd847620d32bb1449e8513b115191bac7753966a570199f0cb92c8843b4119be
 
 prepare() {
   local _patches="$srcdir/tdesktop-$pkgver-full/Telegram/ThirdParty/patches"
-
-  # Install the widget helper in its own libexec folder, upstream reuses
-  # telegram-desktop's /usr/lib/TelegramDesktop and conflicts with it
-  sed -i 's|/TelegramDesktop"|/MercurygramDesktop"|' \
-    "$srcdir/tdesktop-$pkgver-full/Telegram/cmake/telegram_widget_helper.cmake"
 
   cd "$srcdir/tg_owt"
   git rm src/third_party/{abseil-cpp,libsrtp}
