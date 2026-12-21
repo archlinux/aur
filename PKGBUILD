@@ -1,5 +1,5 @@
 pkgname=postsrsd
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=1
 pkgdesc="Provides the Sender Rewriting Scheme (SRS) via TCP-based lookup tables for Postfix"
 arch=('i686' 'x86_64' 'armv7h')
@@ -12,7 +12,7 @@ install=$pkgname.install
 license=(GPL-3.0-only)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/roehling/$pkgname/archive/refs/tags/${pkgver}.tar.gz"
         "${pkgname}.install" "sysusers.d-$pkgname.conf" "tmpfiles.d-$pkgname.conf")
-sha256sums=('77baf13fd39af9faa389c97f4156e0f0e050c0f3617e26fda062060ab0b2f820'
+sha256sums=('642dc82dd3efb189acaf65c5c2b36bea4a1a7324faf518e1ddeaecdbbc05cce5'
             'f0e50360ee5761ab4ccd550e32a386d33fd07b30228b8450d199594e67bdf767'
             'f3d61362ed64e9ad33427b23b471c028b613b7eedd51dc01a203c8ba1c0e3427'
             '8613b3c1a6eec65d0137d97781c8919a84879c49be137b48f8bd29ee3b96cd08')
