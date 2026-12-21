@@ -1,5 +1,5 @@
 pkgname=datacraft
-pkgver=0.24.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc='Lightweight desktop client for SQL databases'
 arch=('x86_64' 'aarch64')
@@ -17,5 +17,5 @@ package() {
   install -Dm644 "$srcdir/DataCraft/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 "$srcdir/DataCraft/LICENSE-APACHE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
 }
-sha256sums_x86_64=('9d11c479a4dca0307ebd89ef03e117ccec3afc7f02f7e2266ac5f2baa9010e53')
-sha256sums_aarch64=('6bb3130e4d2d4ff4bbde4943bc510d8479b0da94328278003e383faf303934e8')
+sha256sums_x86_64=('611e00b310209f0f8feacfe202f817634c4b14bb29d5d9e8e61f1259df5adfc8')
+sha256sums_aarch64=('4a95b55681cd6b384e69bdd271e26022da4b0b5cd6b3754413c97caceaa69d41')
