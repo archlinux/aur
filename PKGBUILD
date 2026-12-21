@@ -2,8 +2,8 @@
 # Maintainer: Samuel Bernard <samuel.bernard@gmail.com>
 
 pkgname=oneleet-agent
-pkgver=2.5.0
-pkgrel=2
+pkgver=2.7.2
+pkgrel=1
 pkgdesc='Endpoint security and compliance agent by Oneleet'
 arch=('x86_64' 'aarch64')
 url='https://www.oneleet.com/'
@@ -55,8 +55,8 @@ sha512sums=('aedfdecee1d0af7d0f86d06b5cb9a3e95c2e59abe846e17060da40524f71cff92e8
             'fa747a1264dcc02553ec02fbb0b106d8106393b7504f85c8d7490c5c0ca30258d3bebe460fbcb7236bda6319d3360c65aca2f10941807680b8d6310e134f3a92'
             '7d5e70eab38baf8b1b131375024c1a35f3312831ee02187075c7e94ef7df748e8376b1a0e4e946ae83e37b25252ae8603ed5ac1c9925225e8c2e701ae979692d'
             '1c412894e2cb1b273293be4101476064ce37d6d51d763e3e7c785ab2de18196ca502ed228767c0a14e7d747df76eaf5c3e02e1c865662cf12346230c52fba88d')
-sha512sums_x86_64=('d3e71265f559f54d896c5cd9b4a4338c73a0c02121470b3b56d0c2acb0523e3939fe5c100d37bc77a4b32c1491562c5d3063ba056ae52f94015db27e68d9f0e9')
-sha512sums_aarch64=('76a75f5d09d002ccd06a3897aa593741afdaf76246eeaf38c7f2df6a99004916f9e9e89facecd08616944826be5eb711bdff90aa1c11d3d1b16d3cf2d98a72b3')
+sha512sums_x86_64=('4636b6616e5eba946e65aaddd66d7eee95961db12461c7d891b3a52da82c6a084ae791f420887998676ede28c36625a87614f058d1b1e20efd2fc05adcc6c1d1')
+sha512sums_aarch64=('dd1a46deba897fd6da8364a81402e663d483d575e335a4f90a8d2af42ec5b2bd99b2caf0f774c678616646d349ac0e9e33647b202e07fa5d3e93b306e21365ba')
 
 package() {
   bsdtar --no-same-owner -xf data.tar.xz -C "$pkgdir"
