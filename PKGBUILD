@@ -1,7 +1,7 @@
 # Maintainer: Jochem Kuipers <jochem@kuipers.cc>
 
 pkgname=ltbox-bin
-pkgver=3.3.8
+pkgver=3.4.0
 pkgrel=1
 pkgdesc='Lenovo tablet firmware tool (region, root, EDL) — binary release'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_aarch64=(
   "LTBox-linux_arm64-v${pkgver}.tar.gz::https://github.com/miner7222/LTBox/releases/download/v${pkgver}/LTBox-linux_arm64-v${pkgver}.tar.gz"
 )
 sha256sums=('0368938d93e75ec541dcd05c45307d1fb536e379b87341a9f332607c566bdbe0')
-sha256sums_x86_64=('f71ba0c25346d4ab6d24fffa0d89a9e0fec4475a4b0a6076f19c134db4623597')
-sha256sums_aarch64=('54045689971825fa476ee95f94b3ba54692df65d745aaf1ff431ed5c5f1c1e47')
+sha256sums_x86_64=('6ba6ccb8c0f90683af17833fa429dc51b19aae32bf93e7a02658bac2ee50325c')
+sha256sums_aarch64=('ee0d16983223d83e9202b4e988f008439c0acbdf6f33b50dca2812af192d1b02')
 
 package() {
   local _srcdir

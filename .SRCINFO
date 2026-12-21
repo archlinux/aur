@@ -1,6 +1,6 @@
 pkgbase = ltbox-bin
 	pkgdesc = Lenovo tablet firmware tool (region, root, EDL) — binary release
-	pkgver = 3.3.8
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = https://github.com/miner7222/LTBox
 	install = ltbox-bin.install
@@ -16,11 +16,11 @@ pkgbase = ltbox-bin
 	conflicts = ltbox
 	options = !strip
 	options = !debug
-	source = 51-ltbox-qcom.rules::https://raw.githubusercontent.com/miner7222/LTBox/v3.3.8/misc/udev/51-ltbox-qcom.rules
+	source = 51-ltbox-qcom.rules::https://raw.githubusercontent.com/miner7222/LTBox/v3.4.0/misc/udev/51-ltbox-qcom.rules
 	sha256sums = 0368938d93e75ec541dcd05c45307d1fb536e379b87341a9f332607c566bdbe0
-	source_x86_64 = LTBox-linux_x86_64-v3.3.8.tar.gz::https://github.com/miner7222/LTBox/releases/download/v3.3.8/LTBox-linux_x86_64-v3.3.8.tar.gz
-	sha256sums_x86_64 = f71ba0c25346d4ab6d24fffa0d89a9e0fec4475a4b0a6076f19c134db4623597
-	source_aarch64 = LTBox-linux_arm64-v3.3.8.tar.gz::https://github.com/miner7222/LTBox/releases/download/v3.3.8/LTBox-linux_arm64-v3.3.8.tar.gz
-	sha256sums_aarch64 = 54045689971825fa476ee95f94b3ba54692df65d745aaf1ff431ed5c5f1c1e47
+	source_x86_64 = LTBox-linux_x86_64-v3.4.0.tar.gz::https://github.com/miner7222/LTBox/releases/download/v3.4.0/LTBox-linux_x86_64-v3.4.0.tar.gz
+	sha256sums_x86_64 = 6ba6ccb8c0f90683af17833fa429dc51b19aae32bf93e7a02658bac2ee50325c
+	source_aarch64 = LTBox-linux_arm64-v3.4.0.tar.gz::https://github.com/miner7222/LTBox/releases/download/v3.4.0/LTBox-linux_arm64-v3.4.0.tar.gz
+	sha256sums_aarch64 = ee0d16983223d83e9202b4e988f008439c0acbdf6f33b50dca2812af192d1b02
 
 pkgname = ltbox-bin
