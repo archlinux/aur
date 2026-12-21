@@ -1,13 +1,13 @@
 pkgbase = viquest
 	pkgdesc = a dungeon made of text, walked with real vi keys
-	pkgver = 1.1.5
+	pkgver = 1.1.6
 	pkgrel = 1
 	url = https://github.com/mellen9999/viquest
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	source = viquest-1.1.5.tar.gz::https://github.com/mellen9999/viquest/archive/refs/tags/v1.1.5.tar.gz
-	sha256sums = 4afc602873ba47ec0241a3aed82feca06a340780f5241fed262e58a38b875bc7
+	source = viquest-1.1.6.tar.gz::https://github.com/mellen9999/viquest/archive/refs/tags/v1.1.6.tar.gz
+	sha256sums = 7d2287e2882a32b7febe562b6987e33e52215ec33488870c8ede91a4f46c15b9
 
 pkgname = viquest
