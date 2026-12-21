@@ -1,6 +1,6 @@
 pkgbase = yamagi-quake2-ctf
 	pkgdesc = Quake II - Three Wave Capture The Flag for yamagi-quake2
-	pkgver = 1.13
+	pkgver = 1.14
 	pkgrel = 1
 	url = https://www.yamagi.org/quake2/
 	arch = i686
@@ -10,10 +10,10 @@ pkgbase = yamagi-quake2-ctf
 	depends = bash
 	depends = glibc
 	depends = yamagi-quake2
-	source = https://deponie.yamagi.org/quake2/quake2-ctf-1.13.tar.xz
+	source = quake2-ctf-1.14.tar.xz::https://deponie.yamagi.org/quake2/quake2-ctf-1.14.tar.xz
 	source = yamagi-quake2-ctf.sh
 	source = yamagi-quake2-ctf.desktop
-	b2sums = 824c60d959aa35da62bd5f2ece4345d70de0df2854ca34dc5756bbad833aaea6de81408811510fa8f9dfe49e097de2474b1895a3d413ba82cef58ba5b2c6fec7
+	b2sums = 4fd8d5b6ebdbe0aa03a18ebaef611dfd4a9e813278391614903675c306da801af225e8e7687a6166f8ba0c60254eb077c79fad7588671d1752a25584d59548a1
 	b2sums = b8052d3ffb3c3ae019b9133eed4efc13c13220d0f44081e3c5e7d19a6904005f22a2fb66be1b52d502e4459384898eb77eebe9fe7e8a152e2bfedea09e8a8019
 	b2sums = e982a00b16c4982aea0fd566632b5c4e2d0680059025b56a92d844795700b65d77a79c9506dee07a8ab537bee960b3307c29f72b464d72d8a34a9244a04e2d47
 
