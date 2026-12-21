@@ -1,6 +1,6 @@
 pkgbase = vscodium-git
 	pkgdesc = Free/Libre Open Source Software Binaries of VSCode (git build from latest commit).
-	pkgver = 1.95.1.24307.r5.gd598450
+	pkgver = 1.143.17232.r4.g822731d0
 	pkgrel = 1
 	url = https://github.com/VSCodium/vscodium.git
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = vscodium-git
 	makedepends = python
 	makedepends = python-distutils-extra
 	makedepends = pkg-config
+	makedepends = rustup
 	depends = fontconfig
 	depends = libxtst
 	depends = gtk3
@@ -39,12 +40,10 @@ pkgbase = vscodium-git
 	options = !strip
 	options = !debug
 	source = git+https://github.com/VSCodium/vscodium.git#branch=master
-	source = vscodium-git.desktop
-	source = vscodium-git-wayland.desktop
+	source = codium.desktop
 	source = vscodium-git-uri-handler.desktop
 	sha256sums = SKIP
-	sha256sums = 608baf1de99fe3ebfa63dafd6e9aaf1c177d5709388f93d630bf89237a84c293
-	sha256sums = ef5759114cb0bada639bf89b778679bc7cf4d829151dc5fbf95eb33df4addcd6
-	sha256sums = eecbc3b4eb61b654ee8246dfd3c6211d218b2fc8a9f1763f9169fcbad32956ac
+	sha256sums = 4058eecd76c0d8a8d3365a1853c13868a051557a7a84d4b42e7ded86a34461df
+	sha256sums = f9dca87b6200ef4faeadd178d0895b7ef3725218c2a23bed6c5bea315fc665f3
 
 pkgname = vscodium-git

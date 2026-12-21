@@ -2,11 +2,11 @@
 Name=VSCodium - URL Handler
 Comment=Code Editing. Redefined.
 GenericName=Text Editor
-Exec=/usr/share/vscodium-git/bin/codium --open-url %U
+Exec=/usr/bin/codium --open-url %U
 Icon=vscodium-git
 Type=Application
 NoDisplay=true
-StartupNotify=true
+StartupNotify=false
 Categories=Utility;TextEditor;Development;IDE;
-MimeType=x-scheme-handler/vscode;x-scheme-handler/vscodium;
-Keywords=vscode;
+MimeType=x-scheme-handler/vscodium;
+Keywords=vscodium;codium;vscode;

@@ -2,7 +2,7 @@
 # Inspired from the PKGBUILD for vscodium-bin and code-stable-git.
 
 pkgname=vscodium-git
-pkgver=1.95.1.24307.r5.gd598450
+pkgver=1.143.17232.r4.g822731d0
 pkgrel=1
 pkgdesc="Free/Libre Open Source Software Binaries of VSCode (git build from latest commit)."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -37,17 +37,16 @@ makedepends=(
     'python'
     'python-distutils-extra'
     'pkg-config'
+    'rustup'
 )
 source=(
     "git+${url}#branch=master"
-    "${pkgname}.desktop"
-    "${pkgname}-wayland.desktop"
+    "codium.desktop"
     "${pkgname}-uri-handler.desktop"
 )
 sha256sums=('SKIP'
-            '608baf1de99fe3ebfa63dafd6e9aaf1c177d5709388f93d630bf89237a84c293'
-            'ef5759114cb0bada639bf89b778679bc7cf4d829151dc5fbf95eb33df4addcd6'
-            'eecbc3b4eb61b654ee8246dfd3c6211d218b2fc8a9f1763f9169fcbad32956ac')
+            '4058eecd76c0d8a8d3365a1853c13868a051557a7a84d4b42e7ded86a34461df'
+            'f9dca87b6200ef4faeadd178d0895b7ef3725218c2a23bed6c5bea315fc665f3')
 provides=(
     'codium'
     'vscodium'
@@ -83,17 +82,9 @@ version() {
     echo "$@" | tr 'v' ' ' | awk -F. '{ printf("%03d%03d%03d%03d\n", $1,$2,$3,$4); }'
 }
 
-prepare() {
+pkgver() {
     cd "vscodium"
-    
-    git checkout $( echo $pkgver | sed 's/\.r\([0-9]\+\)\./-r\1-/' )
-    
-    current=$( git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g' )
-    
-    if [ ! "$pkgver" == $current ]; then
-        echo "current: $current != $pkgver"
-        return 1
-    fi
+    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
@@ -125,6 +116,8 @@ build() {
     fi
     echo "Installed version of node ["$(node --version)"] matches required version ["$nvmrc_version"], continuing."
 
+    rustup default stable
+
     # Remove old build
     if [ -d "vscode" ]; then
         rm -rf vscode* VSCode*
@@ -133,6 +126,7 @@ build() {
     # Export necessary environment variables
     export SHOULD_BUILD="yes"
     export SHOULD_BUILD_REH="no"
+    export SHOULD_BUILD_REH_WEB="no"
     export CI_BUILD="no"
     export OS_NAME="linux"
     export VSCODE_ARCH="${_vscode_arch}"
@@ -141,10 +135,6 @@ build() {
     # the app will be updated with pacman
     export DISABLE_UPDATE="yes"
 
-    # Disabling this patch, since it is for win32 and does not apply here
-    rm -rf patches/cleanup-archive.patch
-    # Same for ppc64le-support.patch since that is not a supported architecture
-    rm -rf patches/ppc64le-support.patch
     . get_repo.sh
     . build.sh
 }
@@ -160,10 +150,10 @@ package() {
     ln -s /usr/share/${pkgname}/bin/codium ${pkgdir}/usr/bin/codium
     ln -s /usr/share/${pkgname}/bin/codium ${pkgdir}/usr/bin/vscodium
     
-    install -D -m644 ${pkgname}.desktop ${pkgdir}/usr/share/applications/${pkgname}.desktop
-    install -D -m644 ${pkgname}-wayland.desktop ${pkgdir}/usr/share/applications/${pkgname}-wayland.desktop
+    install -D -m644 codium.desktop ${pkgdir}/usr/share/applications/codium.desktop
     install -D -m644 ${pkgname}-uri-handler.desktop ${pkgdir}/usr/share/applications/${pkgname}-uri-handler.desktop
     install -D -m644 ${srcdir}/vscodium/VSCode-linux-${_vscode_arch}/resources/app/resources/linux/code.png ${pkgdir}/usr/share/pixmaps/${pkgname}.png
+    install -D -m644 ${srcdir}/vscodium/src/stable/resources/linux/code.svg ${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg
 
     # Symlink shell completions
     install -d -m755 ${pkgdir}/usr/share/zsh/site-functions
