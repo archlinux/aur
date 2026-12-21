@@ -1,6 +1,6 @@
 pkgbase = prometheus-podman-exporter
 	pkgdesc = Prometheus exporter for podman environments exposing containers, pods, images, volumes and networks information.
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/containers/prometheus-podman-exporter
 	arch = x86_64
@@ -14,10 +14,11 @@ pkgbase = prometheus-podman-exporter
 	makedepends = systemd
 	makedepends = gpgme
 	makedepends = device-mapper
+	makedepends = sqlite
 	makedepends = pkgconf
 	makedepends = make
-	depends = podman>=5
-	source = prometheus-podman-exporter-2.0.0.tar.gz::https://github.com/containers/prometheus-podman-exporter/archive/v2.0.0.tar.gz
-	sha256sums = 3aaedf7d77732ab91f8ad658e8c1474f2b50d80e815e7cae1c675e921ea907e2
+	depends = podman>=6
+	source = prometheus-podman-exporter-2.1.0.tar.gz::https://github.com/containers/prometheus-podman-exporter/archive/v2.1.0.tar.gz
+	sha256sums = 6bdd1928f4efc27d2fadfe534f856d958a4c72bce25caca137dfea9f2f6b6d77
 
 pkgname = prometheus-podman-exporter
