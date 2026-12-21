@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=freac-git
-pkgver=1.1.7.r217.10d73f2
+pkgver=1.1.7.r273.8d74f0b
 pkgrel=1
 pkgdesc="Audio converter and CD ripper with support for various popular formats and encoders."
 arch=('x86_64')
@@ -24,6 +24,7 @@ depends=(
   'speex'
 )
 makedepends=(
+  'cmake'
   'desktop-file-utils'
   'git'
 )
@@ -39,7 +40,6 @@ pkgver() {
 
 prepare() {
   cd "${pkgname%-git}"
-  find . -type f -exec sed -i 's|/usr/local|/usr|g' {} \;
 
   # Set StartupWMClass
   desktop-file-edit --set-key=StartupWMClass --set-value="fre:ac" \
@@ -47,11 +47,17 @@ prepare() {
 }
 
 build() {
-  cd "${pkgname%-git}"
-  make
+  local cmake_options=(
+    -B build
+    -S "${pkgname%-git}"
+    -W no-author
+    -D CMAKE_BUILD_TYPE='RelWithDebInfo'
+    -D CMAKE_INSTALL_PREFIX='/usr'
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
 package() {
-  cd "${pkgname%-git}"
-  make DESTDIR="$pkgdir/" install
+  DESTDIR="$pkgdir" cmake --install build
 }
