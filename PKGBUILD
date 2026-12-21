@@ -5,8 +5,9 @@
 
 pkgname=ffmpeg-amd-full
 pkgver=9.1
-pkgrel=2
+pkgrel=3
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
+_svt_av2_ver='cc7c435ea4ba9b183d35ebf6b0d0dbbff963d3cd'
 _whispercpp_ver='1.9.6'
 pkgdesc='Complete solution to record, convert and stream audio and video (all possible features including libfdk-aac for AMD)'
 arch=('x86_64')
@@ -108,6 +109,7 @@ depends=(
     'speex'
     'srt'
     'svt-av1'
+    'svt-av2'
     'svt-hevc'
     'svt-jpeg-xs'
     'svt-vp9'
@@ -145,6 +147,8 @@ makedepends=(
     'lv2'
     'nasm'
     'opencl-headers'
+    'patchutils'
+    'spirv-headers'
     'vulkan-headers')
 provides=(
     'ffmpeg'
@@ -166,6 +170,13 @@ source=("https://ffmpeg.org/releases/ffmpeg-${pkgver}.tar.xz"{,.asc}
         '040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch'
         '060-ffmpeg-lensfun-fix-pkgconfig.patch'
         '070-ffmpeg-whisper.cpp-fix-pkgconfig.patch'
+        '080-ffmpeg-add-svt-av2-part-0001.patch'
+        '090-ffmpeg-add-svt-av2-part-0002.patch'::"https://raw.githubusercontent.com/AOMediaCodec/SVT-AV2/${_svt_av2_ver}/ffmpeg_plugin/n9.0/0002-avformat-ivfenc-riff-add-AV2-support.patch"
+        '100-ffmpeg-add-svt-av2-part-0003.patch'::"https://raw.githubusercontent.com/AOMediaCodec/SVT-AV2/${_svt_av2_ver}/ffmpeg_plugin/n9.0/0003-avcodec-add-SVT-AV2-encoder-wrapper.patch"
+        '110-ffmpeg-add-shine4-support-part-001.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/d332cdafecf141e6d9c2de4f18b8b5f3891d81fc'
+        '120-ffmpeg-add-shine4-support-part-002.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/68e479d1dca720ef2b6191c27fd60905186b8324'
+        '130-ffmpeg-add-shine4-support-part-003.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/1a54c7b714e1953902a78b8269259124c1161e1c'
+        '140-ffmpeg-vulkan-headers-1.4.370-fix.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8538c65284488a4d6fb16e1a2f1624269b98e7bc'
         'LICENSE')
 sha256sums=('1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433'
             'SKIP'
@@ -177,6 +188,13 @@ sha256sums=('1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433'
             '141981e5596b6f7031825f117036fe152121c255ea3be7b3baf8871a87f64599'
             'c39addf190d25d1182c5c5658677f77ee7c1ae542969b2004441c62a425d324b'
             '2c846c629ad129ae8ce50791de4f1d390714db6d6420a35406b83b9b44999d4a'
+            'c8f15915394e4fbe1de7a041518b6ec246ad0a2d9d0b98019ca97e3e02443d9e'
+            '11e20c4cec6ecd672b6daadb9be434f9578b8135c5923889da87381506cea315'
+            '57ab64101c5dc2d401deb3c6ed55b10605bfff9a6b7663361ebb70c1e567ca75'
+            '155aac71af55850ccfe94fc63534de34bf7a148751c11e5da6f30f2946b7bc89'
+            'c320f9ac4b25f52ec43d8ff174f443ac2eec711594b06a6192e35b3ae1225dc5'
+            '3ce0655ffea9c1ba5123bcf6ca49a91561c170eeb4b9809b4f55023c37f631b3'
+            '4fd5c5fb31905ae78d1c0928ec7243e83afe9e4ceeb79979d8cde64e70c67853'
             '04a7176400907fd7db0d69116b99de49e582a6e176b3bfb36a03e50a4cb26a36')
 validpgpkeys=('FCF986EA15E6E293A5644F10B4322F04D67658D8')
 
@@ -192,6 +210,13 @@ prepare() {
     patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch"
     patch -d lensfun -Np1 -i "${srcdir}/060-ffmpeg-lensfun-fix-pkgconfig.patch"
     patch -d "whisper.cpp-${_whispercpp_ver}" -Np1 -i "${srcdir}/070-ffmpeg-whisper.cpp-fix-pkgconfig.patch"
+    patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/080-ffmpeg-add-svt-av2-part-0001.patch"
+    patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/090-ffmpeg-add-svt-av2-part-0002.patch"
+    patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/100-ffmpeg-add-svt-av2-part-0003.patch"
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -x '*/tests/*' "${srcdir}/110-ffmpeg-add-shine4-support-part-001.patch")
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -i '*/mpegaudio.h' "${srcdir}/120-ffmpeg-add-shine4-support-part-002.patch")
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -x '*/tests/*' "${srcdir}/130-ffmpeg-add-shine4-support-part-003.patch")
+    patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/140-ffmpeg-vulkan-headers-1.4.370-fix.patch"
 }
 
 build() {
@@ -230,7 +255,7 @@ build() {
     cd "ffmpeg-${pkgver}"
     printf '%s\n' '  -> Running ffmpeg configure script...'
 
-    export CFLAGS+=" -isystem ${srcdir}/include"
+    export CFLAGS+=" -isystem${srcdir}/include"
 
     # fix build of libavfilter/asrc_flite.c with gcc 14
     export CFLAGS+=' -Wno-error=incompatible-pointer-types'
@@ -327,6 +352,7 @@ build() {
         --enable-libsrt \
         --enable-libssh \
         --enable-libsvtav1 \
+        --enable-libsvtav2 \
         --enable-libsvthevc \
         --enable-libsvtjpegxs \
         --enable-libsvtvp9 \
