@@ -1,0 +1,24 @@
+pkgbase = openshell-vm-kernel
+	pkgdesc = Shared OpenShell guest kernel for desktop and Kubernetes microVMs
+	pkgver = 6.18.68
+	pkgrel = 1
+	url = https://github.com/ai-openshell/sandbox-kernels
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = bc
+	makedepends = libelf
+	makedepends = pahole
+	makedepends = perl
+	makedepends = python
+	makedepends = zlib
+	source = sandbox-kernels-747c7f6fd5a53a612bd25f8892389ed33a2b1666.tar.gz::https://github.com/ai-openshell/sandbox-kernels/archive/747c7f6fd5a53a612bd25f8892389ed33a2b1666.tar.gz
+	source = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.xz
+	source = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.sign
+	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
+	validpgpkeys = E27E5D8A3403A2EF66873BBCDEA66FF797772CDC
+	b2sums = 629d1b4f0ec812bfe9891206fc86474e3fb43de7fd82a1864020ca4ca55893bd25f14dba2c6692fc660d53f55b786b0c9028d318a641fb14dd73207ad8079e28
+	b2sums = 9bb924b42a3f8197ad16d80d6cc83039f2560840f7d0b655b9023a65736ffb40cedf6f833b7b482347055a75915207e60d13e3ca061adf2b9c2c3179f05183e8
+	b2sums = SKIP
+
+pkgname = openshell-vm-kernel
