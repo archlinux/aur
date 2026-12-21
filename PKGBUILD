@@ -5,7 +5,7 @@
 
 pkgname=ryface
 pkgver=0.8.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (replaces howdy)'
 arch=(x86_64 aarch64)
 url='https://github.com/rylos/ryface'
@@ -31,12 +31,20 @@ _portable_flags() {
   export CFLAGS RUSTFLAGS
 }
 
+# rustup users without a default toolchain: pick stable explicitly (rustup installs it if
+# missing); with the plain `rust` package the variable is ignored.
+_rust_env() {
+  export RUSTUP_TOOLCHAIN=stable
+}
+
 prepare() {
+  _rust_env
   cd "$pkgname-$pkgver"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
+  _rust_env
   _portable_flags
   cd "$pkgname-$pkgver"
   export CARGO_TARGET_DIR=target
@@ -44,6 +52,7 @@ build() {
 }
 
 check() {
+  _rust_env
   _portable_flags
   cd "$pkgname-$pkgver"
   # two jobs: test binaries are linked with LTO in parallel otherwise, which needs more
@@ -52,6 +61,7 @@ check() {
 }
 
 package() {
+  _rust_env
   cd "$pkgname-$pkgver"
   cargo xtask install --prefix /usr --destdir "$pkgdir" --no-build --systemd yes --pam-configs no
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
