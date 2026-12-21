@@ -1,0 +1,71 @@
+From 0cc53dd792dc308101308f9a6f37c3e2e3b3b953 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Thu, 17 Dec 2026 04:21:07 -0600
+Subject: [PATCH] Use libdisplay-info fork supporting 0.4 (#4916)
+
+* Use libdisplay-info fork supporting 0.4
+
+Use the PolyMeilex libdisplay-info-rs fork with libdisplay-info 0.4
+support. Patch crates.io so Smithay's dependency also uses the fork.
+
+* fixes
+
+---------
+
+Co-authored-by: Ivan Molodetskikh <yalterz@gmail.com>
+---
+ .github/workflows/ci.yml | 6 ------
+ Cargo.lock               | 9 +++------
+ Cargo.toml               | 5 +++++
+ 3 files changed, 8 insertions(+), 12 deletions(-)
+ 
+diff --git a/Cargo.lock b/Cargo.lock
+index acb0db2976..1d12427d9e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1800,8 +1800,7 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+ [[package]]
+ name = "libdisplay-info"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "59fd96dbb2381ff31f314f07accbdf8550febdcc5cd8761ecaf7c1763361c359"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?rev=a2890463af474e4ec3f0037d54d53caba2b9f38b#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "bitflags",
+  "libc",
+@@ -1813,8 +1812,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-derive"
+ version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8dc2c710cf5819e91220a446d9e64acc6814386cc22c509c3f0df83c0b874a98"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?rev=a2890463af474e4ec3f0037d54d53caba2b9f38b#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -1824,8 +1822,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-sys"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26590d55b8819f9c6b0d95d9d12dc9edbfd1f2413e88814a33b631ac049bb51f"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?rev=a2890463af474e4ec3f0037d54d53caba2b9f38b#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "semver",
+  "system-deps",
+diff --git a/Cargo.toml b/Cargo.toml
+index f945c0ea66..4052e7c284 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -125,6 +125,11 @@ features = [
+     "wayland_frontend",
+ ]
+ 
++[patch.crates-io]
++# Support libdisplay-info v0.4.
++# FIXME: remove this once v0.4 support is upstreamed.
++libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", rev = "a2890463af474e4ec3f0037d54d53caba2b9f38b" }
++
+ [dev-dependencies]
+ approx = "0.5.1"
+ calloop-wayland-source = "0.4.1"

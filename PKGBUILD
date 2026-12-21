@@ -14,8 +14,8 @@ pkgname=(riri-git riri-portal-git)
 # satisfy a dependency that asks for niri 26.04. The tagged release adds a
 # sub-version on top, so both the release identity and the niri compatibility
 # stay truthful.
-_tag=riri-v0.1.0
-pkgver=26.04.1
+_tag=riri-v0.2.0
+pkgver=26.04.2
 pkgrel=1
 pkgdesc="Scrollable-tiling Wayland compositor with remote desktop support"
 arch=(x86_64 aarch64)
@@ -42,15 +42,18 @@ optdepends=('fuzzel: application launcher'
             'gnome-keyring: secret portal'
             'polkit-gnome: privilege prompts')
 
-source=("$url/archive/refs/tags/$_tag.tar.gz")
+source=("$url/archive/refs/tags/$_tag.tar.gz" switch_to_libdisplay-info-rs_0.4.0_fork.patch)
 # GitHub's archive has one top-level directory named after the repository and the
-# tag, not after the package: riri-riri-v0.1.0/.
-_srcdir=riri-riri-v0.1.0
+# tag, not after the package: riri-riri-v0.2.0/.
+_srcdir=riri-riri-v0.2.0
 
-b2sums=('b863ac9aa51f0e256c113ac18c5a30143af647ab3de03523798f41e6b6e4c53828d8e553963753b8c1a19a1cc4f741da99449032b42a3b6094baeb48a569eb53')
+b2sums=('8462fb9a2cc5727cbf9eca5ee8d4cb32783cf42238752120c2ce1e6f26668626e4fa9c76f61cf10d75ae67b3553a8a4fc999e08aa3c07e62c97a2c376c68f505' '47e5bb21e3aaf0330a28e3898c269c687911d3bdde58c07a484d2fc1b739fcf0aac2c1d034de379f5fd86369424cfa74de6a999bcc1a5b31ce8b3cc6384b8d5c')
 
 build() {
     cd "$srcdir/$_srcdir"
+
+    # Support Arch's libdisplay-info 0.4 until upstream crates.io bindings follow.
+    patch -Np1 -i "$srcdir/switch_to_libdisplay-info-rs_0.4.0_fork.patch"
     export CARGO_TARGET_DIR="$srcdir/$_srcdir/target"
 
     # `remote` is what adds org.riri.Remote1, EIS and the privacy shield. A

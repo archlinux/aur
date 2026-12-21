@@ -1,6 +1,6 @@
 pkgbase = riri-git
 	pkgdesc = Scrollable-tiling Wayland compositor with remote desktop support
-	pkgver = 26.04.1
+	pkgver = 26.04.2
 	pkgrel = 1
 	url = https://github.com/lingdiansr/riri
 	arch = x86_64
@@ -21,8 +21,10 @@ pkgbase = riri-git
 	optdepends = polkit-gnome: privilege prompts
 	options = !debug
 	options = !lto
-	source = https://github.com/lingdiansr/riri/archive/refs/tags/riri-v0.1.0.tar.gz
-	b2sums = b863ac9aa51f0e256c113ac18c5a30143af647ab3de03523798f41e6b6e4c53828d8e553963753b8c1a19a1cc4f741da99449032b42a3b6094baeb48a569eb53
+	source = https://github.com/lingdiansr/riri/archive/refs/tags/riri-v0.2.0.tar.gz
+	source = switch_to_libdisplay-info-rs_0.4.0_fork.patch
+	b2sums = 8462fb9a2cc5727cbf9eca5ee8d4cb32783cf42238752120c2ce1e6f26668626e4fa9c76f61cf10d75ae67b3553a8a4fc999e08aa3c07e62c97a2c376c68f505
+	b2sums = 47e5bb21e3aaf0330a28e3898c269c687911d3bdde58c07a484d2fc1b739fcf0aac2c1d034de379f5fd86369424cfa74de6a999bcc1a5b31ce8b3cc6384b8d5c
 
 pkgname = riri-git
 	pkgdesc = Scrollable-tiling Wayland compositor with remote desktop support
@@ -46,7 +48,7 @@ pkgname = riri-git
 	optdepends = gnome-keyring: secret portal
 	optdepends = polkit-gnome: privilege prompts
 	optdepends = riri-portal-git: ScreenCast and RemoteDesktop backend
-	provides = niri=26.04.1
+	provides = niri=26.04.2
 	conflicts = niri
 	conflicts = niri-git
 	conflicts = niri-bin
@@ -58,4 +60,4 @@ pkgname = riri-portal-git
 	depends = glib2
 	depends = gtk4
 	depends = libadwaita
-	depends = riri-git=26.04.1
+	depends = riri-git=26.04.2
