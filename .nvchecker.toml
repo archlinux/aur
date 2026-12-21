@@ -1,0 +1,4 @@
+[gnome-shell-extension-rounded-window-corners-native]
+source = "git"
+git = "https://github.com/ztrahmet/rounded-window-corners.git"
+prefix = "v"
