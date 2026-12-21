@@ -1,0 +1,10 @@
+# Copyright (c) 2024-2026 Bryan Everly
+# Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+# See the LICENSE file in the project root for the full terms.
+
+# Upgrade: the virtualization tools left the sudoers file (server ROADMAP
+# 28.3); a host that already runs VMs keeps them, once (the root helper puts
+# its own copy of the rules in /etc/sudoers.d).
+post_upgrade() {
+    /usr/bin/sysmanage-agent-helper grant-migrate >/dev/null 2>&1 || true
+}

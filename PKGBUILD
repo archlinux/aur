@@ -26,7 +26,7 @@
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.16.1.21
+pkgver=3.16.1.24
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
@@ -56,8 +56,9 @@ makedepends=('gettext')
 # Pure Python: nothing to strip, no debug package.
 options=('!strip' '!debug')
 backup=('etc/sysmanage-agent.yaml' 'etc/sysmanage-agent-helper.json')
+install=sysmanage-agent.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6e7e48d93c06da79bac5a7714218ae247c1e698c50d7da6e1c5d01835cf03e35')
+sha256sums=('2a0318b57aa2d28c8406d4ae79bb846b1ff0a8dac8c8f2a034c2a6f22918e9c2')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -121,6 +122,8 @@ LAUNCH_EOF
         "${pkgdir}/usr/bin/sysmanage-agent-helper-files"
     install -Dm 0644 installer/common/agent-helper-plan \
         "${pkgdir}/usr/bin/sysmanage-agent-helper-plan"
+    install -Dm 0644 installer/common/agent-helper-run \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-run"
     install -Dm 0644 installer/common/agent-helper-ops \
         "${pkgdir}/usr/bin/sysmanage-agent-helper-ops"
     install -Dm 0644 installer/common/agent-helper-backup \
