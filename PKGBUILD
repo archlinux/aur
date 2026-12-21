@@ -3,7 +3,7 @@
 # https://github.com/AlvaroParker/ardia-bin, not to the Ardia project.
 
 pkgname=unofficial-ardia-bin
-pkgver=0.2.51
+pkgver=0.2.52
 pkgrel=1
 pkgdesc="Chromium-based browser with a tab sidebar (unofficial package of the official binaries)"
 arch=('x86_64')
@@ -65,7 +65,7 @@ provides=("ardia=$pkgver")
 conflicts=('ardia' 'ardia-bin')
 options=('!strip' '!debug')
 source=("https://github.com/ardia-browser/ardia/releases/download/v$pkgver/Ardia-$pkgver-linux-x64.tar.xz")
-sha256sums=('fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48')
+sha256sums=('e0cd7236df2c0fb97c758a1a8fb88cbef0be6418cd801cb9b13492346a9b4414')
 
 package() {
   ardia/install.sh --prefix /usr --destdir "$pkgdir"
