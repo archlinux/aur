@@ -1,0 +1,56 @@
+pkgbase = linux-aarch64-btf
+	pkgver = 7.4
+	pkgrel = 1
+	url = http://www.kernel.org/
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = pahole
+	makedepends = xmlto
+	makedepends = docbook-xsl
+	makedepends = kmod
+	makedepends = inetutils
+	makedepends = bc
+	makedepends = git
+	makedepends = dtc
+	makedepends = python
+	options = !strip
+	source = https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz
+	source = 0001-arm64-dts-rockchip-disable-pwm0-on-rk3399-firefly.patch
+	source = 0002-pps-Compatibility-hack-should-be-X86-specific.patch
+	source = 0003-Revert-arm64-dts-rockchip-Move-rk3568-PCIe3-MSI-to-u.patch
+	source = 0004-serial-amba-pl011-add-arm-pl011-axi-binding-for-RP1.patch
+	source = 0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch
+	source = 0006-arm64-dts-rockchip-odroid-m2-fix-ethernet-tx-delays.patch
+	source = config
+	source = linux.preset
+	sha256sums = 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
+	sha256sums = 3cc4e31aef52c091b86609f2750069cad44a089c3b9228585d2375b72967d076
+	sha256sums = b0ac7e7828601b034c5f82cf5d0bf7a0fdc67fc79644fc4ebd2ac20c167c13a7
+	sha256sums = 9b7bbd201e08602a829fb1293541764863dddcc4f046e5befd801a9af78ca9e9
+	sha256sums = ca9adf0aed11a8b2372998477cc9e91ea3564cef7066d6ddc4fd0007dbe5d4e5
+	sha256sums = 4360d3598c029c4b38cac470d64c463da2e2af3cecbd7f271e2f9f9cd82b4a4a
+	sha256sums = f656e5aa590e043f9adf4010e9e01440511a6cf4d4417bce79fffa60dfd80a04
+	sha256sums = 8de2c93e36cc588a398db72d2fddc0044690cffbdc23155a1c3a33ce71e0be5b
+	sha256sums = 20d170962a2170588b7aad29c5698ed58e6152d821da74c932e41dff60f86f2a
+
+pkgname = linux-aarch64-btf
+	pkgdesc = The Linux Kernel and modules - AArch64 multi-platform with BTF
+	install = linux-aarch64-btf.install
+	depends = coreutils
+	depends = kmod
+	depends = mkinitcpio>=0.7
+	optdepends = firmware-raspberrypi: WiFi and Bluetooth firmware for Raspberry Pi
+	optdepends = linux-firmware: firmware images needed for some devices
+	optdepends = raspberry-pi5-armstub: NEEDED to boot RPi5 with linux-aarch64 mainline kernel
+	optdepends = wireless-regdb: to set the correct wireless channels of your country
+	provides = linux=7.4
+	provides = KSMBD-MODULE
+	provides = WIREGUARD-MODULE
+	conflicts = linux
+	conflicts = linux-aarch64-btf-bin
+
+pkgname = linux-aarch64-btf-headers
+	pkgdesc = Header files and scripts for building modules for linux kernel - AArch64 multi-platform with BTF
+	depends = linux-aarch64-btf
+	provides = linux-headers=7.4
+	conflicts = linux-headers
