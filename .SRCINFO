@@ -8,6 +8,7 @@ pkgbase = python-browserforge
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
+	makedepends = python-hatchling
 	depends = python
 	source = https://pypi.org/packages/source/b/browserforge/browserforge-2.0.1.tar.gz
 	sha256sums = a002eb31f47a20f897123917fe5147a6955264f43f1c59fac6ae26ef0c3dc3b4
