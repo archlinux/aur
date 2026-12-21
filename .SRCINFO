@@ -1,6 +1,6 @@
 pkgbase = pake-lizhi
 	pkgdesc = LiZhi wrapped as a desktop app using Pake
-	pkgver = 3.11.7
+	pkgver = 3.23.0
 	pkgrel = 1
 	url = https://github.com/tw93/Pake
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = pake-lizhi
 	depends = libayatana-appindicator
 	options = !strip
 	options = !debug
-	source = LiZhi-3.11.7.deb::https://github.com/tw93/Pake/releases/download/V3.11.7/LiZhi_x86_64.deb
-	source = LICENSE-3.11.7::https://raw.githubusercontent.com/tw93/Pake/V3.11.7/LICENSE
-	sha256sums = aa5042ee9cd96696f558bad3516b956215a27dc41b1b62a834e4066787ac54a6
-	sha256sums = 462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758
+	source = LiZhi-3.23.0.deb::https://github.com/tw93/Pake/releases/download/V3.23.0/LiZhi_x86_64.deb
+	source = LICENSE-3.23.0::https://raw.githubusercontent.com/tw93/Pake/V3.23.0/LICENSE
+	sha256sums = f3a36d84b000ba29a665cb4413f734b48c8587567c4b0233d2e4915b5ebc09d5
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = pake-lizhi

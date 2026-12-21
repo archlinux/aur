@@ -3,7 +3,7 @@
 pkgname=pake-lizhi
 _appname=LiZhi
 _appname_lower=lizhi
-_pkgver=3.11.7
+_pkgver=3.23.0
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="${_appname} wrapped as a desktop app using Pake"
@@ -17,8 +17,8 @@ source=(
     "${_appname}-${_pkgver}.deb::https://github.com/tw93/Pake/releases/download/V${_pkgver}/${_appname}_${CARCH}.deb"
     "LICENSE-${_pkgver}::https://raw.githubusercontent.com/tw93/Pake/V${_pkgver}/LICENSE"
 )
-sha256sums=('aa5042ee9cd96696f558bad3516b956215a27dc41b1b62a834e4066787ac54a6'
-            '462d57d8d84d48d7b40c9d2464f47be9898b3cb750690b1822587f653da06758')
+sha256sums=('f3a36d84b000ba29a665cb4413f734b48c8587567c4b0233d2e4915b5ebc09d5'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${_appname}-${_pkgver}.deb" -C "${srcdir}"
