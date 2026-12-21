@@ -1,0 +1,28 @@
+pkgbase = skills-hub-bin
+	pkgdesc = Install and sync AI agent skills across coding tools
+	pkgver = 1.2.1
+	pkgrel = 1
+	url = https://aiskillshub.link
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = dbus
+	depends = desktop-file-utils
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = webkit2gtk-4.1
+	depends = xdg-utils
+	provides = skills-hub=1.2.1
+	conflicts = skills-hub
+	options = !strip
+	options = !debug
+	source_x86_64 = skills-hub.deb::https://github.com/qufei1993/skills-hub/releases/download/v1.2.1/Skills-Hub-v1.2.1-Linux-x64.deb
+	source_x86_64 = LICENSE-1.2.1::https://raw.githubusercontent.com/qufei1993/skills-hub/v1.2.1/LICENSE
+	sha256sums_x86_64 = 5ff94a9dc3c4febb86096c25bb15a85d61e922b17c80f0c9b1f5a53e392ea781
+	sha256sums_x86_64 = 36f3d88328565cfd61e18002835fec58bdcd69e7c5428d2feb89b4000992d61c
+	source_aarch64 = skills-hub.deb::https://github.com/qufei1993/skills-hub/releases/download/v1.2.1/Skills-Hub-v1.2.1-Linux-arm64.deb
+	source_aarch64 = LICENSE-1.2.1::https://raw.githubusercontent.com/qufei1993/skills-hub/v1.2.1/LICENSE
+	sha256sums_aarch64 = 0c7fd6c1d2f5a322a08d58061441436dc53459e37f00c16465f0f2c952823252
+	sha256sums_aarch64 = 36f3d88328565cfd61e18002835fec58bdcd69e7c5428d2feb89b4000992d61c
+
+pkgname = skills-hub-bin
