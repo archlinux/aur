@@ -2,7 +2,7 @@
 
 pkgname=arch-skm-bin
 _pkgname=arch-skm
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Automated linux kernel building with Signed Kernel Modules (in-tree & out-of-tree) (prebuilt binaries)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ _asset="${_pkgname}_${_arch}.tar.gz"
 _archive="${_pkgname}_v${pkgver}_${_arch}.tar.gz"
 _dir="${_pkgname}_${_arch}" 
 source=("${_archive}::${url}/releases/download/v${pkgver}/${_asset}")
-sha256sums=('e5d56bf715efcfd0187794188ba6be8a245310f3dca92df9541146298b6f0840')
+sha256sums=('bff309b2e3cca6c5bb3d48ff4400261076385923b12aec298a79036521de3965')
 
 package() {
   cd "${srcdir}/${_dir}"
