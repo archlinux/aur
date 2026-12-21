@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=arcmd-bin
-pkgver=0.9.4
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="Native Markdown editor with a rich-text canvas"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/arcmd-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/arcmd-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('714f2ba284777fc6dac41141bb847a25c4ec7331da4e4907954da98d61729c8c')
-sha256sums_aarch64=('0a203a7d599f4c67f323f180e7f773601aad6787cb4bb5ba6c790ef2e68172af')
+sha256sums_x86_64=('7ac0b2d4509005c0b9e5fca0044cdebe0788b2138b6d9a3033ceba04367dcb53')
+sha256sums_aarch64=('5f2b92400edb9cb5d8583bb8375a382d748bb75703b44fbea2be0abec1390344')
 
 package() {
   install -Dm755 "arcmd" "${pkgdir}/usr/bin/arcmd"
