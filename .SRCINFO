@@ -1,6 +1,6 @@
 pkgbase = colophon
 	pkgdesc = Themed Markdown static-site generator with pluggable publishers
-	pkgver = 0.0.51
+	pkgver = 0.0.52
 	pkgrel = 1
 	url = https://github.com/jmylchreest/colophon
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = colophon
 	makedepends = go
 	makedepends = git
 	conflicts = colophon-bin
-	source = colophon-0.0.51.tar.gz::https://github.com/jmylchreest/colophon/archive/refs/tags/v0.0.51.tar.gz
-	sha256sums = bb808a10cd3661ed302e59f20f97e30caa8c8fd977bcb024b3ca9ef7980c5058
+	source = colophon-0.0.52.tar.gz::https://github.com/jmylchreest/colophon/archive/refs/tags/v0.0.52.tar.gz
+	sha256sums = 9ef7e3836d30c568d48e5fb7bac7eb25dc4a8824307acb0e3a410864c582f46e
 
 pkgname = colophon
