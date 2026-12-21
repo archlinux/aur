@@ -1,0 +1,19 @@
+pkgbase = tunely-bin
+	pkgdesc = Lightweight SSH tunnel manager built with Go and MyGo's native UI (prebuilt Debian binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/mengdu/tunely
+	arch = x86_64
+	license = MIT
+	makedepends = libarchive
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = libayatana-appindicator
+	noextract = tunely_0.1.0_amd64.deb
+	options = !strip
+	options = !debug
+	source = tunely_0.1.0_amd64.deb::https://github.com/mengdu/tunely/releases/download/v0.1.0/tunely_0.1.0_amd64.deb
+	sha256sums = ae9e2178ff627cdefb7eb16fc7c271bda766a16be4877cdb6de5c619247d0396
+
+pkgname = tunely-bin
