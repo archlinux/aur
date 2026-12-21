@@ -14,7 +14,7 @@
 
 pkgname=opera
 pkgver=142.0.6098.45
-pkgrel=1
+pkgrel=2
 pkgdesc="A fast and secure web browser"
 url="https://www.opera.com/"
 options=(!strip !zipman)
@@ -53,7 +53,7 @@ prepare() {
 }
 
 package() {
-    tar -xf data.tar.zst --exclude=usr/share/{lintian,menu} -C "$pkgdir/"
+    tar --no-same-owner -xf data.tar.zst --exclude=usr/share/{lintian,menu} -C "$pkgdir/"
 
     # get rid of the extra subfolder {i386,x86_64}-linux-gnu
     (
