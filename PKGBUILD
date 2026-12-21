@@ -3,8 +3,8 @@
 # Contributor: Zanny <lordzanny@gmail.com>
 
 pkgname=oda-file-converter
-pkgver=27.10
-pkgrel=2
+pkgver=27.11
+pkgrel=1
 pkgdesc="Converts files between the .dwg and .dxf file formats"
 arch=('x86_64')
 url="https://www.opendesign.com/guestfiles/oda_file_converter"
@@ -18,7 +18,7 @@ source=("ODAFileConverter_QT6_lnxX64_11dll_${pkgver}.deb::https://www.opendesign
         'oda-file-converter'
         'oda-file-converter.desktop'
         'LICENSE')
-sha256sums=('c432002cc688f89ddf6a68ad68e877cd16da1d99ab8729386009c552cf73beb5'
+sha256sums=('a3d7b9a3ed599f9c0e3f3d55b8433e12d79435005b5a5b86e61d6af719ca9143'
             'c1a5bfca03b577a7f7e62dc41b4bfadd85941c5224628547d03ffa3358c3c2ac'
             '5fa2d6a8298bd9740dba27bf5c5af5c25536fc4b69a314f13517faba59f0db7b'
             'e94d9a6b54e6ce2c5e91454819aea622d45269b315cee7a4b89828386969e18a')
