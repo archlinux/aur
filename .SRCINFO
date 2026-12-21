@@ -13,6 +13,8 @@ pkgbase = llamactl
 	optdepends = llama-cpp: llama.cpp backend
 	optdepends = docker: containerized backends
 	source = llamactl-0.23.1.tar.gz::https://github.com/lordmathis/llamactl/archive/refs/tags/v0.23.1.tar.gz
+	source = llamactl.user.service
 	sha256sums = 530c92704f3d26b7a2542da92a4265fc870513e1e4f3fe772c4d3f433e080637
+	sha256sums = 85adb210ca9893010ae09354fc6b8a6900545b05e99e6eee17f7cd0a010673be
 
 pkgname = llamactl

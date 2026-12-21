@@ -23,8 +23,10 @@ optdepends=(
 _srcname="llamactl-${pkgver}"
 source=(
   "${_srcname}.tar.gz::https://github.com/lordmathis/llamactl/archive/refs/tags/v${pkgver}.tar.gz"
+  'llamactl.user.service'
 )
-sha256sums=('530c92704f3d26b7a2542da92a4265fc870513e1e4f3fe772c4d3f433e080637')
+sha256sums=('530c92704f3d26b7a2542da92a4265fc870513e1e4f3fe772c4d3f433e080637'
+            '85adb210ca9893010ae09354fc6b8a6900545b05e99e6eee17f7cd0a010673be')
 
 prepare() {
   cd "${_srcname}"
@@ -90,16 +92,6 @@ package() {
   install -Dm644 LICENSE \
     -t "${pkgdir}/usr/share/licenses/${pkgname}"
 
-  install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/user/llamactl.service" <<"EOF"
-[Unit]
-Description=llamactl LLM instance manager
-
-[Service]
-Type=exec
-ExecStart=/usr/bin/llamactl
-Restart=on-failure
-
-[Install]
-WantedBy=default.target
-EOF
+  install -Dm644 "${srcdir}/llamactl.user.service" \
+    "${pkgdir}/usr/lib/systemd/user/llamactl.service"
 }

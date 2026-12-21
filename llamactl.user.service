@@ -1,0 +1,12 @@
+[Unit]
+Description=llamactl LLM instance manager
+Documentation=https://llamactl.org/
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/llamactl
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
