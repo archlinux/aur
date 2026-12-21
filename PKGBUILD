@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Execute SQL against structured text like CSV or TSV"
 
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,9 +27,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/Readme.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('6375a835eb37151ca0d9c9a655d397c4afc1fec8f3738d3b3bab05dfd348128d')
-sha256sums_x86_64=('3fcb9a760d28c67d1a22bce1c12198f57ed52c2c144f421e61d08c1dc77a8e54')
-sha256sums_aarch64=('e7a57c8b0afb2fc6c74579db898508742eaf497ecfda214b557d6e2fdf4565e8')
+sha256sums=('a6c82d9cd69543c9f41af323b40dde222d33d30afc03a6d2a2750e034aa3cf20')
+sha256sums_x86_64=('9de8af9477328ca612f39d3766be31d240cf49228efd88334e72a305c6de41f6')
+sha256sums_aarch64=('430085dddca14e182afd3357b8a20cf6f6c138109da1d51b6ae9ee915f2eade1')
 
 
 package() {

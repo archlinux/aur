@@ -1,6 +1,6 @@
 pkgbase = textql-bin
 	pkgdesc = Execute SQL against structured text like CSV or TSV
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/dinedal/textql
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = textql-bin
 	provides = textql
 	conflicts = textql
 	options = !strip
-	source = README-2.1.0.md::https://raw.githubusercontent.com/dinedal/textql/v2.1.0/Readme.md
-	sha256sums = 6375a835eb37151ca0d9c9a655d397c4afc1fec8f3738d3b3bab05dfd348128d
-	source_x86_64 = textql-x86_64-2.1.0.tgz::https://github.com/dinedal/textql/releases/download/v2.1.0/textql_2.1.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3fcb9a760d28c67d1a22bce1c12198f57ed52c2c144f421e61d08c1dc77a8e54
-	source_aarch64 = textql-aarch64-2.1.0.tgz::https://github.com/dinedal/textql/releases/download/v2.1.0/textql_2.1.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e7a57c8b0afb2fc6c74579db898508742eaf497ecfda214b557d6e2fdf4565e8
+	source = README-2.2.0.md::https://raw.githubusercontent.com/dinedal/textql/v2.2.0/Readme.md
+	sha256sums = a6c82d9cd69543c9f41af323b40dde222d33d30afc03a6d2a2750e034aa3cf20
+	source_x86_64 = textql-x86_64-2.2.0.tgz::https://github.com/dinedal/textql/releases/download/v2.2.0/textql_2.2.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 9de8af9477328ca612f39d3766be31d240cf49228efd88334e72a305c6de41f6
+	source_aarch64 = textql-aarch64-2.2.0.tgz::https://github.com/dinedal/textql/releases/download/v2.2.0/textql_2.2.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 430085dddca14e182afd3357b8a20cf6f6c138109da1d51b6ae9ee915f2eade1
 
 pkgname = textql-bin
