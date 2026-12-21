@@ -2,9 +2,9 @@
 # GPG keys: https://github.com/LIghtJUNction.gpg
 
 pkgname=emailctl
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
-_commit=6456528
+_commit=70e87c0
 pkgdesc='Rust email CLI with Gmail OAuth and generic IMAP/SMTP support'
 arch=(x86_64)
 url='https://github.com/LIghtJUNction/emailctl'
@@ -14,7 +14,7 @@ depends=(openssl)
 makedepends=(cargo git)
 options=(!lto)
 source=("$pkgname::git+$url#commit=$_commit?signed")
-sha256sums=('b3b642eaee8fb7786c530e5a3c27a5c93687c0523c235140e655a612b5015267')
+sha256sums=('10effc2a865969da1461e31d90f4f9b540233af2752e21d350eef667859cb66a')
 validpgpkeys=(EB21B83AB1E982DF66F08387A67178405F7736FD)
 
 prepare() {
@@ -40,6 +40,5 @@ package() {
     cd "$pkgname"
     install -Dm755 target/release/email -t "$pkgdir/usr/bin/"
     install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
