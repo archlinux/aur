@@ -1,6 +1,6 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
 pkgname=cloudquery-cli
-pkgver=6.52.0
+pkgver=6.52.1
 pkgrel=1
 pkgdesc=" The open source high performance ELT framework powered by Apache Arrow"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ options=(!lto)
 license=('MPL-2.0')
 makedepends=('go>=1.21')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v${pkgver}.zip")
-sha256sums=('de6aec954a464bcee2ffb18aa969760afc46a941a78e57c66408a5c2ce54bd5b')
+sha256sums=('fc10301de91d6ee0cc9945f0c434c648abf7212afd4478f8436e80b33e4fb8ea')
 
 build() {
   export CGO_CPPFLAGS="${CPPFLAGS}"
