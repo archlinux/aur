@@ -1,6 +1,6 @@
 pkgbase = dopamine-git
 	pkgdesc = An elegant audio player which tries to make organizing and listening to music as simple and pretty as possible.
-	pkgver = 3.0.12.r9.g713ada9
+	pkgver = 3.0.13.r0.g01e2ce1
 	pkgrel = 1
 	url = https://digimezzo.github.io/site/
 	arch = any
@@ -9,14 +9,15 @@ pkgbase = dopamine-git
 	makedepends = git
 	makedepends = nvm
 	makedepends = jq
-	depends = electron38-bin
-	provides = dopamine=3.0.12
+	makedepends = imagemagick
+	depends = electron43-bin
+	provides = dopamine=3.0.13
 	conflicts = dopamine
 	source = dopamine.git::git+https://github.com/digimezzo/dopamine.git
 	source = dopamine.js
 	source = dopamine.sh
 	sha256sums = SKIP
-	sha256sums = b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = dopamine-git
