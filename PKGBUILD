@@ -1,7 +1,7 @@
 # Maintainer: Umut Dag <me@umtdg.com>
 
 pkgname=quark-quick-access-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Quick access application for Proton Pass using pass-cli'
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
 options=('!strip' '!emptydirs')
 
 source=("${url}/releases/download/v${pkgver}/Quark_${pkgver}_amd64.deb")
-sha256sums=('5e2a65f6584a4bffcb1d1827679ff842a0ae643bcc7ac097534c4fff133f3b57')
+sha256sums=('5711d92c5b12146713f9844484c33961b1bad37d65d50b8c7e2670fe803b901d')
 
 package() {
     tar -xvf data.tar.gz -C "${pkgdir}"
