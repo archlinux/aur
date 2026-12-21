@@ -2,7 +2,7 @@
 
 pkgname=grove-worktree-bin
 _bin=gw
-pkgver=1.1.21
+pkgver=1.1.22
 pkgrel=1
 pkgdesc='Git worktree workspace orchestrator: one command creates a workspace with worktrees from multiple repos on the same branch'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 install="$pkgname.install"
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/${_bin}_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/${_bin}_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('5b9073061c89e9c5cba5a62cdcf3cd6e6355ea6a7fc729b9b79048428d7a41be')
-sha256sums_aarch64=('b2d76f9dcc8125551b27c60b8b9e40865f811885c403621b269b154723db10e3')
+sha256sums_x86_64=('0737c8c9cbd398d3289faad7eaaefde7775646637f337f6c6df7000af7d814e5')
+sha256sums_aarch64=('91688d7bf7674baa3f38fbb0475341113e89a8bde927142f7009b97febfc7019')
 
 build() {
   cd "$srcdir"
