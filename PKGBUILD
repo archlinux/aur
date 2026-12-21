@@ -1,6 +1,6 @@
 # Maintainer: Joidy App <https://github.com/Axel-DaMage/joidy>
 pkgname=joidy
-pkgver=2.2.1
+pkgver=2.4.0
 _tag=${pkgver//_/-}
 pkgrel=1
 pkgdesc="Personal knowledge management with gamification"
@@ -11,7 +11,7 @@ depends=('docker')
 install=joidy.install
 source=("https://github.com/Axel-DaMage/joidy/archive/v${_tag}.tar.gz"
         "joidy.install")
-sha256sums=('c067714c38155b12cae1fcdfaa713395eac658e859ba5768b75ec02891c08052' '1e450ad23eb90939a47e1c3e9c97e19fc20f41293843744bfc61ccedb67d049c')
+sha256sums=('861f02f791117b16485df30549a2ada383c71b6c9cb10431b341013eebf28360' '1e450ad23eb90939a47e1c3e9c97e19fc20f41293843744bfc61ccedb67d049c')
 
 package() {
   cd "${srcdir}/joidy-${_tag}"
