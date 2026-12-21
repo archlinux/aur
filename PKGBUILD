@@ -2,13 +2,14 @@
 pkgname=bosectl-qt-git
 _pkgname=bosectl-qt
 pkgver=0.3.0.r3.g1bca24a
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt6 system tray app for controlling Bose headphones via the BMAP protocol (git version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronsb/bosectl-qt"
 license=('MIT')
 depends=(
     'qt6-base'
+    'qt6-svg'  # QIcon loads the tray SVGs through the Qt SVG plugin.
     'bluez-libs'
     'bluez'
     # CMake installs bosectl-qt.svg into
