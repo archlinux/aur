@@ -2,7 +2,7 @@
 
 pkgbase=kh-ucanfd
 pkgname=(kh-ucanfd kh-ucanfd-dkms)
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 epoch=
 pkgdesc="KunHong UCANFD Linux driver"
@@ -30,11 +30,11 @@ _name=KH-UCANFD_Linux_SDK
 source=(
     "${_name}-${pkgver}.zip::${url}/releases/download/${pkgver}/${_name}.zip"
 )
-sha256sums=('2edc0c7fa45fd4fbbac03fbb1bb6894a2b5c76b1331a4b47dc0de452fbbe183a')
+sha256sums=('581a1b3ce0d9c124a0e9921f198821c53fb766fb4795fdd34e8bd25ceaf28862')
 noextract=()
 
 build() {
-    cd ${srcdir}/${_name}
+    cd ${srcdir}/${_name}-${pkgver}
     sed -i -e 's|sudo ||g' \
         -e 's|$(INSTALL_DIR)|$(DESTDIR)$(INSTALL_DIR)|g' \
         -e 's|$(SCRIPT_DIR)|$(DESTDIR)$(SCRIPT_DIR)|g' \
@@ -61,7 +61,7 @@ package_kh-ucanfd() {
     )
     arch=($CARCH)
 
-    cd ${srcdir}/${_name}
+    cd ${srcdir}/${_name}-${pkgver}
 
     make -C tools/fw_tool/ PREFIX="/usr" DESTDIR="$pkgdir" install
     make -C KH-socket-can-test INSTALL_DIR="/usr/bin" DESTDIR="$pkgdir" install
@@ -82,7 +82,7 @@ package_kh-ucanfd-dkms() {
     arch=(any)
     options=('!strip' '!debug')
 
-    cd ${srcdir}/${_name}/driver
+    cd ${srcdir}/${_name}-${pkgver}/driver
 
     local _src_dir="${pkgdir}/usr/src/${pkgname}-${pkgver}"
 
@@ -111,5 +111,5 @@ EOF
     install -Dm644 /dev/stdin "${pkgdir}/etc/modules-load.d/${pkgname}.conf" <<EOF
 kcan
 EOF
-    install -Dm644 "${srcdir}"/${_name}/LICENSE* -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    install -Dm644 "${srcdir}"/${_name}-${pkgver}/LICENSE* -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
