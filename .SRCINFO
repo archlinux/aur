@@ -1,6 +1,6 @@
 pkgbase = proton-mail-bin
 	pkgdesc = Proton official desktop application for Proton Mail and Proton Calendar
-	pkgver = 1.16.1
+	pkgver = 1.17.0
 	pkgrel = 1
 	url = https://proton.me/mail
 	arch = any
@@ -10,11 +10,11 @@ pkgbase = proton-mail-bin
 	depends = hicolor-icon-theme
 	provides = proton-mail
 	conflicts = proton-mail
-	source = proton-mail-1.16.1.deb::https://proton.me/download/mail/linux/1.16.1/ProtonMail-desktop-beta.deb
+	source = proton-mail-1.17.0.deb::https://proton.me/download/mail/linux/1.17.0/ProtonMail-desktop-beta.deb
 	source = proton-mail.sh
-	sha512sums = 5e2585499351eaf025add077823e3a842833c57922274a7605aca93f56a4af7584133626b869ffe6e10db81e2b82004b9d122b229d9fd53ce1b37be894c51905
+	sha512sums = 6cd263aca9985fb8dddc8118bcf948f3ac798a72d8035aa0ebce627c41ab91c361f1a053c849a49cdf2a512bd7356bc7ce5529453800028ad785ba69a170f09d
 	sha512sums = d8304e653256b917f9ef607e3d0085020c3f8ceaf86f438a411e517622806b8ea5014fb77d96683dfd6be396ebf2cd50443630512debb17b20abdf1447de0616
-	b2sums = 704f3e7c5baacbf55fdf20442932e660ee51d46fc2ddc986ab53a4afbebde00ffbd856d3966f8c6792dacde7a42cb7fa953094fe1f1bedb95135a814491db27e
+	b2sums = f075f5f2ffce5408d821ddd344c1eb64807c579ba60f3193a4f73d122fd964106cbd02219c3e4bde528c69a61c028692efd1bbca30288622ad01bb34fdad0bca
 	b2sums = 45d089576f2260cc425b6c9bdde79e882b24c7dd4b8173f485fb67a0d0ccaf451dbba6f403f3bd8a0d622d99132d076da79984525ed8f89e97738557e8e23bad
 
 pkgname = proton-mail-bin
