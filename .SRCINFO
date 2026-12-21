@@ -1,6 +1,6 @@
 pkgbase = gitty-desktop
 	pkgdesc = A lightweight, modern Git client built with Tauri
-	pkgver = 2026.12.3
+	pkgver = 2026.12.4
 	pkgrel = 1
 	url = https://code.cbsk-tech.de/Christoph/Gitty
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = gitty-desktop
 	depends = xdotool
 	options = !lto
 	options = !debug
-	source = gitty-desktop-2026.12.3.tar.gz::https://code.cbsk-tech.de/Christoph/Gitty/archive/2026.12.3.tar.gz
-	sha256sums = c526fadbb8b14f60ab08bcd0f2692f3388e80845e715cc56ac76a099485690e4
+	source = gitty-desktop-2026.12.4.tar.gz::https://code.cbsk-tech.de/Christoph/Gitty/archive/2026.12.4.tar.gz
+	sha256sums = ad26ca268e1b821f222a7fcf443d86b8b30f15fd7effbf9283958534aece875d
 
 pkgname = gitty-desktop
