@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=opensky-bin
 _pkgname=Opensky
-pkgver=0.9.8
+pkgver=0.9.9
 _electronversion=45
 pkgrel=1
 pkgdesc="Control your desktop by voice or text."
@@ -27,7 +27,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('4c85a0126efc006a2611509d937b3010dbd18916b90b5191e5f61c6609d32a6b'
+sha256sums=('48e8a9dc3e5dca0513f1a96303581af683876ef8bf3e2adb2d950913867ee3d5'
             '0e9f947fde9cfce1a29b679842c7ae8d57f905a95d367957209f173ef9a37814'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
