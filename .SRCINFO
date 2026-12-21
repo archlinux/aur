@@ -1,16 +1,16 @@
 pkgbase = beads-bin
 	pkgdesc = Graph-based memory + issue tracker for coding agents (binary release)
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://github.com/steveyegge/beads
 	arch = x86_64
 	license = MIT
-	provides = bd=1.4.0
-	provides = beads=1.4.0
+	provides = bd=1.4.1
+	provides = beads=1.4.1
 	conflicts = beads
 	options = !strip
 	options = !debug
-	source_x86_64 = beads-1.4.0-linux-amd64.tar.gz::https://github.com/steveyegge/beads/releases/download/v1.4.0/beads_1.4.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = aa15ed0645ad56ccccfb152d636c88877a3b8715c5c0c4a517da72dab0b81c5d
+	source_x86_64 = beads-1.4.1-linux-amd64.tar.gz::https://github.com/steveyegge/beads/releases/download/v1.4.1/beads_1.4.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 52198be6685886f30a0f05d2888f1c5731c500ae3fb48f330f53ddb98a979160
 
 pkgname = beads-bin
