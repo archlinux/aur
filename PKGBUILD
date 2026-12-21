@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=asgi-webdav
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="An asynchronous WebDAV server implementation, Support multi-provider, multi-account and permission control."
 arch=("any")
@@ -13,12 +13,13 @@ provides=("python-${pkgname}")
 conflicts=("python-${pkgname}")
 replaces=("python-${pkgname}")
 depends=("python-aiofiles" "python-asgiref" "python-asgi-middleware-static-file" "python-chardet" "python-click"
-         "python-dataclass-wizard" "python-dotenv" "python-httptools" "python-uvloop" "python-xmltodict" "uvicorn")
+         "python-dataclass-click" "python-dataclass-wizard" "python-dotenv" "python-httptools" "python-jinja"
+         "python-lazy-imports" "python-uvloop" "python-xmltodict" "uvicorn")
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-checkdepends=("python-httpx" "python-httpx-kerberos" "python-icecream" "python-pytest" "python-pytest-asyncio" "python-pytest-cov" "python-pytest-mock" "python-requests")
+checkdepends=("python-asyncssh" "python-httpx2" "python-httpx2-kerberos" "python-icecream" "python-pytest" "python-pytest-asyncio" "python-pytest-cov" "python-pytest-mock" "python-requests")
 optdepends=("python-bonsai: LDAP support"
-            "python-httpx: WEBHDFS support"
-            "python-httpx-kerberos: WEBHDFS support")
+            "python-httpx2: WEBHDFS support"
+            "python-httpx2-kerberos: WEBHDFS support")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgname}.env"
         "${pkgname}.service"
@@ -26,12 +27,12 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles"
         "config.json")
-sha256sums=('f9bd6a872bf323c719fd51dd36f36462465ce8c0cc4a0d2aebaa8fe7a0a999e7'
+sha256sums=('a6c9ab781b378b8b1f4c39c97e1e7b586457b15275acc8ff3272b94b7dd0300d'
             '323b0abc7b6e632f63ccf0fe65e36b6d3c16e1d12e778a3d77d6e26df35e6660'
-            '86299b5dfcbb28da4f9703213e3754d44a67fafb93e0da034d6457267a702dfe'
-            '59e04c680dfce93154a618c25bc868a8c44e0c5482cbf2c18319b82b86b50e1a'
+            '8cb4ce55b744f831068d14c5063043860eb2f35bfbf2e2b132ab9e6276b9ba6a'
+            'd49d08608329a156ec7c15a7a81e699374b6c9f0ddf178738acbdda787c70608'
             'd230496ce61436b709d34078273df5e4b6036eab316b5c9f54f5d261a5c61ea8'
-            'a1bc83acb2b0429b4aef7b1bda3a5c0b19312ef4b6680040cc81b34e233e469c'
+            '2bd803c67278fbe9e0575df00e4c41d85ee1cd75e2fa6078d2747b024ecc038f'
             'd10c0e9cafc0e1df19a842d78b0e6d537369752ee00e3d33c87ae8579b3d336c')
 
 build() {
