@@ -10,7 +10,7 @@ license=('MIT')
 depends=('krb5')
 _commit=d6e43356f123faa0ba7261f410c315dea7f8b382 # 1.13
 source=("git+https://github.com/elric1/knc.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('15b288d80c0e85828e2dee3e366b47129f13021a2f3b822cdc8a1d0c9e1afb80')
 
 #pkgver() {
 #  cd "$srcdir/knc"
