@@ -1,6 +1,6 @@
 pkgbase = codexhub-bin
 	pkgdesc = Remote-control Codex from Feishu, WeChat or Telegram
-	pkgver = 0.4.31
+	pkgver = 0.4.32
 	pkgrel = 1
 	url = https://github.com/happy-loki/codexhub
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = codexhub-bin
 	provides = codexhub
 	conflicts = codexhub
 	options = !debug
-	source = codexhub-bin-0.4.31-LICENSE::https://raw.githubusercontent.com/happy-loki/codexhub/v0.4.31/LICENSE
+	source = codexhub-bin-0.4.32-LICENSE::https://raw.githubusercontent.com/happy-loki/codexhub/v0.4.32/LICENSE
 	sha256sums = 2f79417897731d0363eb62662e5920b64b2ad2dbe0cddbadf4b680bae7e8e820
-	source_x86_64 = codexhub-bin-0.4.31-x86_64.tar.gz::https://github.com/happy-loki/codexhub/releases/download/v0.4.31/CodexHub.Linux.x86_64.tar.gz
-	sha256sums_x86_64 = 71805c37067482e929cb4a487978e6e749fdeb2cfb5ce556934047aead116884
+	source_x86_64 = codexhub-bin-0.4.32-x86_64.tar.gz::https://github.com/happy-loki/codexhub/releases/download/v0.4.32/CodexHub.Linux.x86_64.tar.gz
+	sha256sums_x86_64 = 6133584a8854d3deb4c3f9bb4f1e0c17d45d239fb287d4393ea6ae291d8f5eba
 
 pkgname = codexhub-bin
