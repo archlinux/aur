@@ -1,6 +1,6 @@
 pkgbase = openviking-cli
 	pkgdesc = Rust CLI client for OpenViking
-	pkgver = 0.5.6
+	pkgver = 0.5.7
 	pkgrel = 1
 	url = https://github.com/volcengine/OpenViking
 	arch = i686
@@ -18,7 +18,7 @@ pkgbase = openviking-cli
 	depends = libgcc
 	depends = xz
 	conflicts = ov
-	source = openviking-cli-0.5.6.tar.gz::https://github.com/volcengine/OpenViking/archive/refs/tags/cli@0.5.6.tar.gz
-	sha256sums = 4fac50a03f254374a1ea369ae7f1cb5f4e35fcc0427294f007839e11badf0f14
+	source = openviking-cli-0.5.7.tar.gz::https://github.com/volcengine/OpenViking/archive/refs/tags/cli@0.5.7.tar.gz
+	sha256sums = 2ffb235997172dcfc06a2e7f4185b038e417b0946e242b6febe236e60d390819
 
 pkgname = openviking-cli
