@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="gearsystem"
-pkgver=3.9.27
+pkgver=3.9.28
 pkgrel=1
 pkgdesc="Sega Master System / Game Gear / SG-1000 Emulator"
 url="https://github.com/drhelius/Gearsystem"
@@ -13,7 +13,7 @@ source=(
     "gearsystem.desktop"
 )
 sha256sums=(
-    "48fa4417c957e5aa6d0064a59037296c6bdb90a5915bea0d5abdec8aca2bc276"
+    "f4540e38bb1be1a78eace6f6a43938c6c3bcabc2f51b5ad07474620ff179cbc1"
     "214a0ff5b5d932ccde5c4cd2df1e048441981bbab928412da740b5a3ad9ed74e"
 )
 
