@@ -1,5 +1,5 @@
 pkgbase = opencode-teejer-git
-	pkgdesc = Teejer OpenCode fork with message and activity timestamps
+	pkgdesc = Teejer OpenCode fork with message, thought, and tool-run timestamp PR
 	pkgver = 2.6.6.r2.g3e4fc18
 	pkgrel = 1
 	url = https://github.com/Teejer/opencode
