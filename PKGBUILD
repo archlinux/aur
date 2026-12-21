@@ -5,7 +5,7 @@
 
 pkgauthor=sysid
 pkgname=bkmr
-pkgver=8.11.4
+pkgver=8.12.0
 pkgrel=1
 pkgdesc="A Unified CLI Tool for Bookmark, Snippet, and Knowledge Management"
 
@@ -19,7 +19,7 @@ makedepends=('cargo')
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('f5d3af5558531e5de8f7c100ab14f75e340315553774ee5ef9e2161de4a4e2da')
+sha256sums=('85ba1a3491df8b04b1d61627f84fb207e08138db6d95ef0a9517d4ef0608e1f2')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
