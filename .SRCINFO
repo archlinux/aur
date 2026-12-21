@@ -1,6 +1,6 @@
 pkgbase = yay-bin
 	pkgdesc = Yet another yogurt. Pacman wrapper and AUR helper written in go. Pre-compiled.
-	pkgver = 13.1.0
+	pkgver = 13.1.1
 	pkgrel = 1
 	url = https://github.com/Jguer/yay
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = yay-bin
 	depends = git
 	optdepends = sudo: privilege elevation
 	optdepends = doas: privilege elevation
-	provides = yay
+	provides = yay=13.1.1
 	conflicts = yay
-	source_x86_64 = https://github.com/Jguer/yay/releases/download/v13.1.0/yay_13.1.0_x86_64.tar.gz
-	sha256sums_x86_64 = 18acab0ff3aa3927eba21cd774bac52cfd6dd366dc68b0d1a12b10120190cd3c
-	source_aarch64 = https://github.com/Jguer/yay/releases/download/v13.1.0/yay_13.1.0_aarch64.tar.gz
-	sha256sums_aarch64 = be9bde82b0ae601365bf38515a4bfe60840a0b9945994cc8631a974c0492aa2c
-	source_armv7h = https://github.com/Jguer/yay/releases/download/v13.1.0/yay_13.1.0_armv7h.tar.gz
-	sha256sums_armv7h = 92b4efa177c5820ce849b7933d67cff297b1a671c3a55580a83eaf030763077d
+	source_x86_64 = https://github.com/Jguer/yay/releases/download/v13.1.1/yay_13.1.1_x86_64.tar.gz
+	sha256sums_x86_64 = 1b3f9049ce9482bcace58d8612e906afc1cd7fd7c9852d4546f5e3227862c8da
+	source_aarch64 = https://github.com/Jguer/yay/releases/download/v13.1.1/yay_13.1.1_aarch64.tar.gz
+	sha256sums_aarch64 = c180429bb96ec68b4ef82b2562594eb8190fc2279493d6b24681d4b5121e8d07
+	source_armv7h = https://github.com/Jguer/yay/releases/download/v13.1.1/yay_13.1.1_armv7h.tar.gz
+	sha256sums_armv7h = 8ba7565e324f94fe985f2ba0a9cf156c742a93964be1c55a59c2b162c00c52bd
 
 pkgname = yay-bin
