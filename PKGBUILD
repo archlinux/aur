@@ -1,5 +1,5 @@
 pkgname=opencode-desktop-git-bin
-pkgver=2.6.6.dev.r6572.g2130f3a
+pkgver=2.6.6.dev.r6577.gc0cba03
 pkgrel=1
 pkgdesc='OpenCode desktop client (prebuilt dev binary)'
 arch=('x86_64')
@@ -9,9 +9,9 @@ depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxkbcommon' 'opencode')
 provides=('opencode-desktop' 'opencode-rune')
 conflicts=('opencode-desktop' 'opencode-desktop-git' 'opencode-rune-git' 'opencode-rune-git-bin' 'opencode-rune-bin')
 options=('!strip' '!debug')
-source=("opencode-desktop-git-2.6.6.dev.r6572.g2130f3a-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-desktop/releases/download/bin-2.6.6.dev.r6572.g2130f3a/opencode-desktop-git-2.6.6.dev.r6572.g2130f3a-1-x86_64.pkg.tar.zst")
-sha256sums=('c4d93c482facb351f2d71465418d960030dca8c84653c7a2bb4d16a602516cb3')
+source=("opencode-desktop-git-2.6.6.dev.r6577.gc0cba03-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-desktop/releases/download/bin-2.6.6.dev.r6577.gc0cba03/opencode-desktop-git-2.6.6.dev.r6577.gc0cba03-1-x86_64.pkg.tar.zst")
+sha256sums=('b280c41d42df41d63acb1237ae0be37dcacd12ed6305bcd3ed20f40242820fb3')
 package() {
-  bsdtar -xf "$srcdir/opencode-desktop-git-2.6.6.dev.r6572.g2130f3a-1-x86_64.pkg.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/opencode-desktop-git-2.6.6.dev.r6577.gc0cba03-1-x86_64.pkg.tar.zst" -C "$pkgdir"
   rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO" "$pkgdir/.INSTALL"
 }
