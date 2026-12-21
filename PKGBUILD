@@ -1,20 +1,22 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-git
 _pkgname=runecord
-pkgver=0.1.0.r67.g555e2b3
+pkgver=0.2.0.r83.ga80092b
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
 url='https://github.com/chess10kp/runecord'
 license=('GPL-3.0-or-later')
-depends=('dbus' 'systemd-libs' 'vulkan-icd-loader' 'libxkbcommon' 'wayland')
+depends=('dbus' 'systemd-libs' 'vulkan-icd-loader' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
 makedepends=('cargo' 'git')
 optdepends=('gnome-keyring: store the login token in the system keyring'
             'kwallet: store the login token in the system keyring')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+source=("$_pkgname::git+$url.git" 'runecord.desktop' 'runecord.svg')
+sha256sums=('SKIP'
+            '236672ce6a071d3d6ee5cf7407aec8d9ca96b70abea66cbef38b859d386ec595'
+            '7cbd457d62a4d0830f08c05bbb2db7834f56c5c299e9dcfba62edcd7e6513f4d')
 
 pkgver() {
   cd "$_pkgname"
@@ -38,4 +40,6 @@ package() {
   install -Dm755 target/release/$_pkgname "$pkgdir/usr/bin/$_pkgname"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/runecord.desktop" "$pkgdir/usr/share/applications/runecord.desktop"
+  install -Dm644 "$srcdir/runecord.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/runecord.svg"
 }
