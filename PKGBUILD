@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=onair-bin
 _pkgname="${pkgname%-bin}"
-pkgver=5.3 # renovate: datasource=github-releases depName=adswill/OnAir
+pkgver=5.4 # renovate: datasource=github-releases depName=adswill/OnAir
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -58,5 +58,5 @@ package() {
 }
 
 sha256sums=('a508083875ed75d1090c24f88abef9895ad65f0f1b54e96d74094478f0c400e6')
-sha256sums_x86_64=('8a662ea419a2822fafe4747981d537c8f9313aedcc08df1a4ffda80713a34b26')
-sha256sums_aarch64=('438e7f27ca96b98a3a46d26dba9f0c19828b2ef4df094f77118e43acc8b9b19e')
+sha256sums_x86_64=('4045b014d0fa2d6a768c2e553220ea49c613ca83124fc48292ba3cb1b633c4a3')
+sha256sums_aarch64=('d0948a0b3f12799792df7a30fe4f8687c6e7785e396f0fc8fab1b521637d6a2b')
