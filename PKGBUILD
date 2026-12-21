@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=azahar
 pkgver=2127.1.1
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="An open-source 3DS emulator project based on Citra."
 arch=('x86_64')
@@ -53,7 +53,7 @@ build() {
 	-DUSE_SYSTEM_QT=ON \
 	-DUSE_SYSTEM_SDL2=ON \
 	-DUSE_SYSTEM_SOUNDTOUCH=ON \
-	-DUSE_SYSTEM_VULKAN_HEADERS=ON \
+	-DUSE_SYSTEM_VULKAN_HEADERS=OFF \
 	-DUSE_SYSTEM_ZSTD=OFF \
 	-DENABLE_FFMPEG="${_ffmpeg}" \
 	-DCITRA_USE_PRECOMPILED_HEADERS=OFF \
