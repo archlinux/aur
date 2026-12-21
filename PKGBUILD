@@ -1,6 +1,6 @@
 # Maintainer: AuthenticSm1les <khidarlaminehamdi@gmail.com>
 pkgname=cosmic-ext-tasks
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc="A simple task management application for the COSMIC desktop"
 arch=('x86_64' 'aarch64')
