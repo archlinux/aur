@@ -66,7 +66,6 @@ optdepends=(
   'python-materialyoucolor: Terminal color harmonization'
   'qtengine: Qt theming engine for Matugen'
   'kitty: Kitty terminal config in matus-dots'
-  'fish: Fish shell config in matus-dots'
   'yazi: Yazi theme in matus-dots'
   'fastfetch: Fastfetch config in matus-dots'
   'skwd-deck-steamworks-bin: Wallpaper Engine support for skwd-walld'

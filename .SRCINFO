@@ -59,7 +59,6 @@ pkgbase = matus-shell-git
 	optdepends = python-materialyoucolor: Terminal color harmonization
 	optdepends = qtengine: Qt theming engine for Matugen
 	optdepends = kitty: Kitty terminal config in matus-dots
-	optdepends = fish: Fish shell config in matus-dots
 	optdepends = yazi: Yazi theme in matus-dots
 	optdepends = fastfetch: Fastfetch config in matus-dots
 	optdepends = skwd-deck-steamworks-bin: Wallpaper Engine support for skwd-walld
