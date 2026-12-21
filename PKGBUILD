@@ -45,7 +45,7 @@ makedepends=(
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
-  git describe --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 _pkgsrc="$pkgname"
@@ -55,10 +55,13 @@ sha256sums=('SKIP')
 export CC=clang
 export CXX=clang++
 
-build() {
-    cd "$srcdir/$_pkgsrc"
-
+prepare() {
+  cd "$srcdir/$_pkgsrc"
   npm install
+}
+
+build() {
+  cd "$srcdir/$_pkgsrc"
   cargo tauri build --no-bundle
 }
 
@@ -79,7 +82,8 @@ build() {
     mkdir -p "$pkgdir/usr/share/icons/hicolor/128x128@2/apps/"
     install -m644 "src-tauri/icons/128x128@2.png" \
         "$pkgdir/usr/share/icons/hicolor/128x128@2/apps/nx-markview.png"
-        install -Dm644 "nx-markview.desktop" \
-            "$pkgdir/usr/share/applications/nx-markview.desktop"
+    install -Dm644 "nx-markview.desktop" \
+         "$pkgdir/usr/share/applications/nx-markview.desktop"
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 
 }
