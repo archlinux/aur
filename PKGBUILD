@@ -2,14 +2,14 @@
 
 pkgname=perl-date-leapyear
 _dist=Date-Leapyear
-pkgver=1.72
+pkgver=1.76
 pkgrel=1
 pkgdesc='Is a particular year a leap year?'
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
 
 url="https://metacpan.org/release/$_dist"
 source=("$pkgname-$pkgver.tar.gz::https://cpan.metacpan.org/authors/id/R/RB/RBOW/$_dist-$pkgver.tar.gz")
-sha256sums=('706360e57a85cf5c0de1cc6502d0366e876df7b42a2e60192861a273750fa603')
+sha256sums=('00cbdf2f668342e400f034e87649e7882f1d51aee49d1c7f1d4d40c1d342356c')
 
 arch=(any)
 depends=(perl)
