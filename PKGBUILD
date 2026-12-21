@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Makunin <aleksandr@makunin.com>
 
 pkgname=clod-clash-bin
-pkgver=0.1.17
+pkgver=0.1.18
 pkgrel=1
 pkgdesc='A cross-platform GUI proxy client powered by Mihomo, built with Tauri.'
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip')
 _deb="clod-clash-${pkgver}-amd64.deb"
 source=("${_deb}::${url}/releases/download/clod-v${pkgver}/Clod.Clash_amd64.deb")
 noextract=("${_deb}")
-sha256sums=('e195f3cfdd734f012f9f932c7967f1fc5b94d6ba4329c0a8680b6069f2115468')
+sha256sums=('5d87cd84dc7866caa206f22ed091f3a4169e7d605a4c229626d748397f6ea25b')
 
 package() {
   ar p "$srcdir/$_deb" data.tar.gz | bsdtar --no-same-owner -xzf - -C "$pkgdir"

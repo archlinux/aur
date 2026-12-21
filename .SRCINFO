@@ -1,6 +1,6 @@
 pkgbase = clod-clash-bin
 	pkgdesc = A cross-platform GUI proxy client powered by Mihomo, built with Tauri.
-	pkgver = 0.1.17
+	pkgver = 0.1.18
 	pkgrel = 1
 	url = https://github.com/Mrvibecodic/clod-clash
 	arch = x86_64
@@ -16,15 +16,15 @@ pkgbase = clod-clash-bin
 	depends = libsoup3
 	depends = webkit2gtk-4.1
 	optdepends = polkit: authorize TUN service management from the desktop
-	provides = clod-clash=0.1.17
+	provides = clod-clash=0.1.18
 	conflicts = clod-clash
 	conflicts = clash-verge-bin
 	conflicts = clash-verge-rev
 	conflicts = clash-verge-rev-bin
 	conflicts = clash-verge-rev-autobuild-bin
-	noextract = clod-clash-0.1.17-amd64.deb
+	noextract = clod-clash-0.1.18-amd64.deb
 	options = !strip
-	source = clod-clash-0.1.17-amd64.deb::https://github.com/Mrvibecodic/clod-clash/releases/download/clod-v0.1.17/Clod.Clash_amd64.deb
-	sha256sums = e195f3cfdd734f012f9f932c7967f1fc5b94d6ba4329c0a8680b6069f2115468
+	source = clod-clash-0.1.18-amd64.deb::https://github.com/Mrvibecodic/clod-clash/releases/download/clod-v0.1.18/Clod.Clash_amd64.deb
+	sha256sums = 5d87cd84dc7866caa206f22ed091f3a4169e7d605a4c229626d748397f6ea25b
 
 pkgname = clod-clash-bin
