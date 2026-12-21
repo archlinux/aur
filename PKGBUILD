@@ -1,17 +1,17 @@
 # Maintainer: Macitron <macitron3000@gmail.com>
 
 pkgname='polyversal-patcher'
-pkgver=2.3.2
-pkgrel=2
+pkgver=2.3.3
+pkgrel=1
 pkgdesc="A utility script for installing Committee of Zero patches for Science Adventure titles"
 arch=('any')
 url="https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher"
 license=('MIT')
 depends=('bash' 'curl' 'protontricks' 'zenity' 'xdg-utils')
 optdepends=('flatpak: fall back on Flatpak Protontricks in case of system Protontricks failure')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-_srcdir="polyversal-coz-linux-patcher-$pkgver"
-b2sums=('6d30283a8195951ab8a20c673c8dd6f0f224a37ac257b89a75583d1392c921db263c9aa764959d864fad7bac85a432276b6ff79e904bb1ad61719e9fc98e49ab')
+source=("git+$url.git#tag=$pkgver")
+_srcdir="polyversal-coz-linux-patcher"
+b2sums=('bd5edc8b0574a6e301d8b463a727f4588b938441cc5aae86ce6ce597bdd8fdcd4e6aa8b8fc82e7463ef54d0c12482ba04f21984c43104d1bd631a12afd7abed0')
 
 prepare() {
     cd "$_srcdir"

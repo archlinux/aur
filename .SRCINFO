@@ -1,7 +1,7 @@
 pkgbase = polyversal-patcher
 	pkgdesc = A utility script for installing Committee of Zero patches for Science Adventure titles
-	pkgver = 2.3.2
-	pkgrel = 2
+	pkgver = 2.3.3
+	pkgrel = 1
 	url = https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher
 	arch = any
 	license = MIT
@@ -11,7 +11,7 @@ pkgbase = polyversal-patcher
 	depends = zenity
 	depends = xdg-utils
 	optdepends = flatpak: fall back on Flatpak Protontricks in case of system Protontricks failure
-	source = polyversal-patcher-2.3.2.tar.gz::https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher/archive/refs/tags/2.3.2.tar.gz
-	b2sums = 6d30283a8195951ab8a20c673c8dd6f0f224a37ac257b89a75583d1392c921db263c9aa764959d864fad7bac85a432276b6ff79e904bb1ad61719e9fc98e49ab
+	source = git+https://github.com/CommitteeOfZero/polyversal-coz-linux-patcher.git#tag=2.3.3
+	b2sums = bd5edc8b0574a6e301d8b463a727f4588b938441cc5aae86ce6ce597bdd8fdcd4e6aa8b8fc82e7463ef54d0c12482ba04f21984c43104d1bd631a12afd7abed0
 
 pkgname = polyversal-patcher
