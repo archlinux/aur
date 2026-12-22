@@ -1,6 +1,6 @@
 pkgbase = emobie
 	pkgdesc = Compact emoji palette with macros and optional text expansion
-	pkgver = 0.11.8
+	pkgver = 0.11.10
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/emobie
 	install = emobie.install
@@ -21,7 +21,7 @@ pkgbase = emobie
 	optdepends = noto-fonts: characters for every font style (script, fraktur, circled and the rest)
 	conflicts = uq<0.3.41
 	options = !lto
-	source = emobie-0.11.8.tar.gz::https://github.com/asafelobotomy/emobie/archive/refs/tags/v0.11.8.tar.gz
-	sha256sums = 59adf9d8a30e2f4a3cb5045b77da14b484662694d5231e2456e7c225d2457312
+	source = emobie-0.11.10.tar.gz::https://github.com/asafelobotomy/emobie/archive/refs/tags/v0.11.10.tar.gz
+	sha256sums = c08599950d7444164ea0f981cbb762292c57fe37dfc2c10cd202394311786277
 
 pkgname = emobie
