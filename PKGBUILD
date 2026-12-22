@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uq-bin
-pkgver=0.3.106
+pkgver=0.3.107
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uq'
@@ -16,9 +16,9 @@ conflicts=('uq' 'bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqv
 backup=('etc/pam.d/uq-greetd' 'etc/pam.d/uq-greeter' 'etc/pam.d/uq-lock' 'etc/pam.d/uq-lock-fingerprint' 'etc/uq/greetd.toml' 'etc/uq/greeter.toml')
 install='uq-bin.install'
 options=('!strip' '!debug')
-source=('uq-0.3.106-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.106/uq-0.3.106-1-x86_64.pkg.tar.zst')
+source=('uq-0.3.107-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.107/uq-0.3.107-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('3a80355ac4746456867b0faf8a5a9ed9b4d3bc61855afd1929d14386fc1d5d5f')
+sha256sums=('642f5aa0b4dda758688854e582ef99cb67c375379a1d299a5c14a93ae2b5376e')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
