@@ -1,6 +1,6 @@
 pkgbase = dualsensectl-gui
 	pkgdesc = Desktop GUI for dualsensectl: lightbar, LEDs, audio, adaptive triggers and Xbox 360 emulation for a PS5 DualSense
-	pkgver = 1.5
+	pkgver = 1.6
 	pkgrel = 1
 	url = https://gitlab.com/00sen/dualsensectl-gui
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = dualsensectl-gui
 	depends = libxcursor
 	depends = libxi
 	depends = libxrandr
-	source = dualsensectl-gui::git+https://gitlab.com/00sen/dualsensectl-gui.git#tag=v1.5
-	sha256sums = e691e55f1dbd18973417bc7ca6ac465d924c92097164e11cd3d2b9982a0f2257
+	source = dualsensectl-gui::git+https://gitlab.com/00sen/dualsensectl-gui.git#tag=v1.6
+	sha256sums = 2840bd177648781be1602034a871edf0d7da3667e0ae3aec0043da7b7a3dcfdd
 
 pkgname = dualsensectl-gui
