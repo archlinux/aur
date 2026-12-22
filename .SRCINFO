@@ -1,6 +1,6 @@
 pkgbase = atf
 	pkgdesc = Automated Testing Framework libs to write tests in C, C++ and shell
-	pkgver = 0.24
+	pkgver = 0.27.1
 	pkgrel = 1
 	url = https://github.com/freebsd/atf
 	arch = i686
@@ -9,7 +9,7 @@ pkgbase = atf
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = https://github.com/freebsd/atf/archive/atf-0.24.zip
-	sha256sums = a3ee51279162173a7920c1481804cc4695e416ea8e8820e4689b1ef98bf1d732
+	source = https://github.com/freebsd/atf/archive/atf-0.27.1.zip
+	sha256sums = d3cefb98879807af11dfd51ce740a1deb6f6aad7199e1d047905de4423492d5c
 
 pkgname = atf
