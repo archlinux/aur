@@ -1,6 +1,6 @@
 # Maintainer: hikari <me@metantesan.com>
 pkgname=mitsuzo-bin
-pkgver=0.15.4
+pkgver=0.15.9
 pkgrel=1
 pkgdesc='Encrypted, self-hostable handoff for secrets and short-lived files (CLI, prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("mitsuzo-${pkgver}-x86_64.zip::https://github.com/${_repo}/releas
 source_aarch64=("mitsuzo-${pkgver}-aarch64.zip::https://github.com/${_repo}/releases/download/v${pkgver}/mitsuzo-aarch64-unknown-linux-gnu.zip")
 sha256sums=('361891259c2eb84d05465c6ce04eb8d6327baecd95462a78c3604ebfcd7d570a'
             '48254d4c6776a8ce1691e3f02e568277bf140974271d6e02537674d466be46a4')
-sha256sums_x86_64=('a70b156800504dcd80e402d8499fa38adc6ed8879dd9f4ae770f01b276c55731')
-sha256sums_aarch64=('cb6de8ad02c2a51e75068a5b00d4bfc1c072f75ca889467538de9805f830d277')
+sha256sums_x86_64=('e59b2d7ab4f3de982867ae7a57f6874770c9113d260d4eeba7b3581c364aa902')
+sha256sums_aarch64=('8cb46684e3366791ea9add0eb7694feea390e92dbfa52a0d64b785e9ea80719e')
 
 package() {
   install -Dm755 "${srcdir}/mitsuzo" "${pkgdir}/usr/bin/mitsuzo"
