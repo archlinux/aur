@@ -7,7 +7,7 @@
 # After editing, regenerate .SRCINFO: makepkg --printsrcinfo > .SRCINFO
 
 pkgname=romforge
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="Identify, tidy and play your ROM collection"
 arch=('x86_64')
@@ -29,7 +29,7 @@ conflicts=('romforge-bin')
 # Rust does its own LTO; makepkg's C flags for it break the bundled C code.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('90fddee53ae529f352564900571ef12994d099ece1ffc5ac23b9320dc98169b9')
+sha256sums=('9f036e9c91b38fcc195cc8a3a188997c59ac8403b9cd69278b9bf16455f4f45d')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.86')  # uq-compat: from uQ's compat/family.toml
 
@@ -97,6 +97,13 @@ DESKTOP
     "$pkgdir/usr/share/uq/integrations/romforge/rules.toml"
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/romforge" uq/pages/romforge/*
   install -Dm644 uq/diag/romforge.toml "$pkgdir/usr/share/uq/diag/romforge.toml"
+
+  # The in-game hotkeys' virtual keyboard: /dev/uinput for the user at the
+  # seat, and the module loaded (GUIDE.md, "Hotkeys").
+  install -Dm644 packaging/udev/70-romforge-uinput.rules \
+    "$pkgdir/usr/lib/udev/rules.d/70-romforge-uinput.rules"
+  install -Dm644 packaging/udev/romforge-uinput.conf \
+    "$pkgdir/usr/lib/modules-load.d/romforge-uinput.conf"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md GUIDE.md
