@@ -1,0 +1,33 @@
+pkgbase = ibus-ngosen-bin
+	pkgdesc = Ngó Sen, a Vietnamese input method for IBus (prebuilt)
+	pkgver = 1.11.0
+	pkgrel = 1
+	url = https://github.com/ngosen/ibus-ngosen
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = LGPL-2.1-or-later
+	license = MIT
+	license = GPL-2.0-or-later
+	license = CC-BY-SA-4.0
+	license = ODC-By-1.0
+	license = CC0-1.0
+	depends = ibus
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = hicolor-icon-theme
+	depends = glibc
+	depends = gcc-libs
+	depends = libxcb
+	depends = wayland
+	provides = ibus-ngosen=1.11.0-1
+	conflicts = ibus-ngosen
+	conflicts = fcitx5-ngosen
+	noextract = ibus-ngosen-1.11.0-1-x86_64.pkg.tar.zst
+	options = !debug
+	options = !strip
+	source = https://github.com/ngosen/ibus-ngosen/releases/download/ibus-ngosen-1.11.0-1/ibus-ngosen-1.11.0-1-x86_64.pkg.tar.zst
+	sha256sums = 5e7bc7aba93859195a94938f15ec3b04622d8ab7853d7d09fbfbf0da7f664488
+
+pkgname = ibus-ngosen-bin
