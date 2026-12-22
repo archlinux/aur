@@ -1,6 +1,6 @@
 # Maintainer: dougEfresh <dchimento@gmail.com>
 pkgname=pi-ext-cursor-sdk
-pkgver=0.5.70
+pkgver=0.5.71
 pkgrel=1
 pkgdesc='pi provider extension backed by Cursor SDK local agents'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('nodejs')
 optdepends=('pi-coding-agent' 'pi-coding-agent-git')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/fitchmultz/pi-cursor-sdk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('95fe9011044a1c0611c0cd90bf1465b4e8ac11a6fc80978317b546ff74b3c04c')
+sha256sums=('af5472aa7be194aacd0e5f691ef70b2adb9e7c99ad51b9c17b254e450973b388')
 options=('!strip' '!debug')
 install='pi-ext.install'
 
