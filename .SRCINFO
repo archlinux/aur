@@ -1,13 +1,13 @@
 pkgbase = mmaid
 	pkgdesc = Terminal Mermaid diagram renderer - inline diagrams from Mermaid syntax in your terminal
-	pkgver = 0.6.1
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/aaronsb/mmaid-go
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = go>=1.23
-	source = mmaid-0.6.1.tar.gz::https://github.com/aaronsb/mmaid-go/archive/v0.6.1.tar.gz
-	sha256sums = a220feac64062521eca290ef56bfe49b11918d82d3787ee643ea48dc3d9ec46e
+	source = mmaid-0.7.0.tar.gz::https://github.com/aaronsb/mmaid-go/archive/v0.7.0.tar.gz
+	sha256sums = ff9899ad129e8fdbdf55359e94fbed870093a5b86fbbd3cdb24b6f3aa6a2ac11
 
 pkgname = mmaid
