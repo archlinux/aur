@@ -1,5 +1,5 @@
 pkgbase = vodka-bin
-	pkgdesc = High-performance Windows D3D12 Xbox Series compatibility layer and launcher for Grand Theft Auto VI (Linux build)
+	pkgdesc = High-performance Xbox Series compatibility layer and desktop launcher (Linux build)
 	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/skuza-oss/vodka
