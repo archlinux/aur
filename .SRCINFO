@@ -1,6 +1,6 @@
 pkgbase = gogh-git
 	pkgdesc = Color Scheme for Gnome Terminal, Pantheon Terminal and Tilix
-	pkgver = 1375.5a889bf2
+	pkgver = 1378.045caa03
 	pkgrel = 1
 	url = https://github.com/Gogh-Co/Gogh
 	arch = any
