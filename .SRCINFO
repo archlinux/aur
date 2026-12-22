@@ -1,6 +1,6 @@
 pkgbase = klogg-bin-git
 	pkgdesc = A multi-platform GUI application that helps browse and search through long and complex log files. It is designed with programmers and system administrators in mind and can be seen as a graphical, interactive combination of grep, less, and tail
-	pkgver = 26.11.25.1362
+	pkgver = 26.12.14.1380
 	pkgrel = 1
 	url = https://klogg.filimonov.dev
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = klogg-bin-git
 	depends = zlib
 	provides = klogg
 	conflicts = klogg
-	source = klogg-bin-26.11.25.1362.deb::https://github.com/ZEACENT/klogg/releases/download/continuous/klogg-26.11.25.1362-noble-vs-gen.deb
-	sha256sums = 73797b814789b60aeaa361168a6525f7cfcd44f9a4333b9b74161c46bbc9d1f6
+	source = klogg-bin-26.12.14.1380.deb::https://github.com/ZEACENT/klogg/releases/download/continuous/klogg-26.12.14.1380-noble-vs-gen.deb
+	sha256sums = 0390fd12b74cea112f662b51bae0ad99f6a241a48a02fdd62fe94383e7428236
 
 pkgname = klogg-bin-git
