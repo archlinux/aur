@@ -1,5 +1,5 @@
 pkgname=agentbench-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Harness that runs coding agents in git worktrees with an issue tracker, desktop app and headless server'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=('!debug')
 _asset=agentbench-v$pkgver
 source_x86_64=("$_asset-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/agentbench/releases/download/v$pkgver/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_asset-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/agentbench/releases/download/v$pkgver/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('706e4f96f282ff1ae547f59e2d006259fa6682c421fd07c242f19daeb452ba76')
-sha256sums_aarch64=('702fbfe53969735d8a0135b36dec16f2336bdb5801f83d3b6c55c8949eae7acf')
+sha256sums_x86_64=('956e53dcd1582af8b9db75a7b45a68a07a24d518b6217ab3d39d1176a9b03e19')
+sha256sums_aarch64=('2f6a5fdb7f3781a71fec4daaf44c7f649680d9bb7b00703c981782056deb8b2f')
 
 package() {
     cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
