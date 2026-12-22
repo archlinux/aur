@@ -1,0 +1,25 @@
+pkgbase = kudari-gnome-bin
+	pkgdesc = A drop-down terminal for the GNOME desktop
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/MarcJose/kudari
+	arch = x86_64
+	license = MIT AND Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = glib2
+	depends = gtk4
+	depends = libadwaita
+	depends = cairo
+	depends = graphene
+	depends = pango
+	depends = gnome-shell
+	depends = hicolor-icon-theme
+	provides = kudari-gnome=0.10.0
+	conflicts = kudari-gnome
+	options = !debug
+	source_x86_64 = https://github.com/MarcJose/kudari/releases/download/v0.10.0/kudari-gnome-0.10.0-x86_64-linux.tar.xz
+	sha256sums_x86_64 = 5b0b0b9dcb20e714eeba7566c84ccd7da7004ca052bd9a3c4363bd489644f5ad
+	sha512sums_x86_64 = c0ae4ebe7f1325d2cb673434a2a8a04675a80b5fc9e74c71175ac04c7976b15fd4d24d063bf4f069d7a84130eb011834a3c78a01bb67a96d3edfd794b250f2a8
+
+pkgname = kudari-gnome-bin
