@@ -1,6 +1,6 @@
 pkgbase = aros-tools-bin
 	pkgdesc = Reproducible host-side build and development tools for AROS
-	pkgver = 0.6.23
+	pkgver = 0.6.25
 	pkgrel = 1
 	url = https://github.com/metaneutrons/aros-tools
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = aros-tools-bin
 	provides = aros-tools
 	conflicts = aros-tools
 	options = !strip
-	source_x86_64 = https://github.com/metaneutrons/aros-tools/releases/download/v0.6.23/aros-tools-v0.6.23-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5bcd91ed4953a22407f658da1362c08c2b15da5b072eb84428ef306255d43eda
-	source_aarch64 = https://github.com/metaneutrons/aros-tools/releases/download/v0.6.23/aros-tools-v0.6.23-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f50c047141082563ae46568811e82cd39b81ac8fa1acb8aef06c36da02dfacbe
+	source_x86_64 = https://github.com/metaneutrons/aros-tools/releases/download/v0.6.25/aros-tools-v0.6.25-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1b1f36acb700ea1d286b357763cb1f046a602f8840e5553cabd6f72edbde22e6
+	source_aarch64 = https://github.com/metaneutrons/aros-tools/releases/download/v0.6.25/aros-tools-v0.6.25-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 617f50b5c8f55fbba91be754884998cfbc1542d41d3ea2443f3fb9723ca713b2
 
 pkgname = aros-tools-bin
