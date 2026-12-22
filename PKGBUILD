@@ -1,6 +1,6 @@
 # Maintainer: Clemens Brunner < clemens dot brunner at gmail dot com >
 pkgname=rstudio-desktop-bin
-pkgver=2026.12.0.298
+pkgver=2026.12.1.304
 _pkgver=${pkgver%.*}-${pkgver##*.}
 pkgrel=1
 pkgdesc="An integrated development environment (IDE) for R (binary from RStudio official repository)"
@@ -14,7 +14,7 @@ conflicts=('rstudio-desktop' 'rstudio-desktop-git' 'rstudio-desktop-preview-bin'
 provides=("rstudio-desktop=${pkgver}")
 options=(!strip)
 
-sha256sums_x86_64=('7db0fba368f593545087a8f39841e555b55690939cff466981c9c3a21575ff76')
+sha256sums_x86_64=('2787dd2a94a4392b87f5de2a28713e18a8bc44b2e1fc167fafb0385f8ac7b418')
 
 source_x86_64=("https://download1.rstudio.org/electron/jammy/amd64/rstudio-${_pkgver}-amd64.deb")
 
