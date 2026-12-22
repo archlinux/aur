@@ -15,7 +15,7 @@
 pkgname=salt-onedir
 provides=('salt')
 pkgver=3008.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Central system and configuration manager (onedir installation +[${SALT_ADDITIONAL_PIP_PACKAGES}])"
 arch=('x86_64' 'aarch64')
 url='https://saltproject.io'
@@ -41,7 +41,7 @@ source=("https://github.com/saltstack/salt/releases/download/v${pkgver}/salt-${p
         0000-services.patch)
 sha256sums=('c8f5dc0ac5d94b69370b1c0ee1a4af13cc73bb9f5f42799d67dfb7d79566b566'
             'abecc3c1be124c4afffaaeb3ba32b60dfee8ba6dc32189edfa2ad154ecb7a215'
-            '6eb7d8840c40da7070167d3c742e7337c45f80d639fb7ef72f196fcaa2843469')
+            'fe5e9a4ae2ef68ce4458a160f1c9c87d58e2cc9d4b5de3c361ed424a2acd55f7')
 
 
 prepare() {

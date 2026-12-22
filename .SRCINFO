@@ -1,7 +1,7 @@
 pkgbase = salt-onedir
 	pkgdesc = Central system and configuration manager (onedir installation +[])
 	pkgver = 3008.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://saltproject.io
 	arch = x86_64
 	arch = aarch64
@@ -22,7 +22,7 @@ pkgbase = salt-onedir
 	source = 0000-services.patch
 	sha256sums = c8f5dc0ac5d94b69370b1c0ee1a4af13cc73bb9f5f42799d67dfb7d79566b566
 	sha256sums = abecc3c1be124c4afffaaeb3ba32b60dfee8ba6dc32189edfa2ad154ecb7a215
-	sha256sums = 6eb7d8840c40da7070167d3c742e7337c45f80d639fb7ef72f196fcaa2843469
+	sha256sums = fe5e9a4ae2ef68ce4458a160f1c9c87d58e2cc9d4b5de3c361ed424a2acd55f7
 	source_x86_64 = https://github.com/saltstack/salt/releases/download/v3008.7/salt-3008.7-onedir-linux-x86_64.tar.xz
 	sha256sums_x86_64 = 7899e9eeb3827ad8dd5551c969c1811b26ba12c021ef4a0bfc8d395c76241a54
 	source_aarch64 = https://github.com/saltstack/salt/releases/download/v3008.7/salt-3008.7-onedir-linux-arm64.tar.xz

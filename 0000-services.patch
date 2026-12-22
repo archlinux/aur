@@ -34,6 +34,8 @@ index 69aff18..047a508 100644
  LimitNOFILE=8192
 -ExecStart=/usr/bin/salt-minion
 +ExecStart=/opt/salt/salt-minion
+ Restart=on-failure
+ RestartSec=15
  
  [Install]
  WantedBy=multi-user.target
