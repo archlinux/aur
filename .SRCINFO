@@ -1,13 +1,14 @@
 pkgbase = gnucash-select
 	pkgdesc = GnuCash File Selector
 	pkgver = 2.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bulletmark/gnucash-select
 	arch = any
 	license = GPL-3.0-or-later
 	depends = python>=3.10
 	depends = python-platformdirs
 	depends = python-argparse-from-file
+	depends = tk
 	source = gnucash-select-2.10.tar.gz::https://github.com/bulletmark/gnucash-select/archive/2.10.tar.gz
 	md5sums = 59eae71ab89fcbb486379f60db265bb2
 
