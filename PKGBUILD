@@ -2,7 +2,7 @@
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/antigravity-tools-bin
 pkgname=antigravity-tools-bin
 pkgver=5.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc=Professional\ Antigravity\ Account\ Manager\ \&\ Switcher
 arch=(x86_64 )
 url=https://github.com/lbjlaq/Antigravity-Manager
@@ -28,6 +28,7 @@ _service_file=''
 _service_install_path=''
 _doc_files=()
 _license_files=(LICENSE )
+_share_dirs=()
 
 
 prepare() {
@@ -79,6 +80,16 @@ package() {
     for license_file in "${_license_files[@]}"; do
         [ -f "${srcdir}/${license_file}" ] || continue
         install -Dm644 "${srcdir}/${license_file}" "${pkgdir}/usr/share/licenses/${pkgname}/$(basename "${license_file}")"
+    done
+
+    local share_spec share_src share_dest share_source_dir
+    for share_spec in "${_share_dirs[@]}"; do
+        share_src="${share_spec%%:*}"
+        share_dest="${share_spec#*:}"
+        share_source_dir="${srcdir}/${share_src}"
+        [ -d "${share_source_dir}" ] || { printf 'Expected directory for share entry: %s\n' "${share_src}" >&2; return 1; }
+        install -dm755 "${pkgdir}${share_dest}"
+        cp -a "${share_source_dir}/." "${pkgdir}${share_dest}/"
     done
 
     if [ -n "${_service_file}" ] && [ -f "${srcdir}/${_service_file}" ]; then
