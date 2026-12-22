@@ -1,0 +1,23 @@
+pkgbase = retch-bin
+	pkgdesc = A fast, feature-rich system information fetcher written in Rust
+	pkgver = 0.37.6
+	pkgrel = 1
+	url = https://github.com/l1a/retch
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	provides = retch
+	conflicts = retch
+	options = !strip
+	source = MAN-0.37.6.1::https://github.com/l1a/retch/releases/download/v0.37.6/retch.1
+	source = README-0.37.6.md::https://raw.githubusercontent.com/l1a/retch/v0.37.6/README.md
+	source = LICENSE-0.37.6::https://raw.githubusercontent.com/l1a/retch/v0.37.6/LICENSE
+	sha256sums = c20a76fbf500a22105cb3b896688906ecfdccc258f93f8b05f8988c87b0d0207
+	sha256sums = 6105f0f79f12e26cda071a9d1ca13acde1f289b8c6896e51c482d9ea341581cb
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = retch-x86_64-0.37.6::https://github.com/l1a/retch/releases/download/v0.37.6/retch-linux-x86_64
+	sha256sums_x86_64 = fb5b9fdd77bdfb52d266930babb3a76a0bc67434a2a5e4dd5582773518a9461e
+	source_aarch64 = retch-aarch64-0.37.6.tgz::https://github.com/l1a/retch/releases/download/v0.37.6/retch-linux-arm64
+	sha256sums_aarch64 = d090b8924023aaec953de377229673744707f92fa1a9ff7aaa35e95c589a184d
+
+pkgname = retch-bin

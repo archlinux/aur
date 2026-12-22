@@ -1,0 +1,5 @@
+[retch-bin]
+source = "github"
+github = "l1a/retch"
+use_latest_release = true
+prefix = "v"
