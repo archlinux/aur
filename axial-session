@@ -1,0 +1,11 @@
+#!/bin/bash
+# SPDX-License-Identifier: 0BSD
+set -eu
+unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET
+export XDG_CURRENT_DESKTOP=Axial XDG_SESSION_TYPE=wayland
+export XDG_DATA_DIRS="/usr/share/axial:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export AXIAL_WLR_CONFIG=/usr/share/axial/xdg-desktop-portal-wlr.ini
+if [[ -x /usr/bin/grim || -x /usr/lib/xdg-desktop-portal-wlr ]]; then
+  set -- --screencopy "$@"
+fi
+exec dbus-run-session -- env AXIAL_PRIVATE_BUS=1 /usr/bin/axial "$@"
