@@ -3,8 +3,8 @@
 
 _pkgname=fvm
 pkgname=${_pkgname}-sourcebuild
-pkgver=4.3.2
-pkgrel=2
+pkgver=4.3.3
+pkgrel=1
 provides=(${_pkgname})
 conflicts=(${_pkgname})
 pkgdesc="Flutter Version Management: A simple CLI to manage Flutter SDK versions. (Build engine from sources)"
@@ -17,7 +17,7 @@ options=('!strip')
 source=(
 	"$_pkgname-$pkgver.tar.gz::https://github.com/leoafarias/fvm/archive/refs/tags/v$pkgver.tar.gz"
 	"${pkgname}-wrapper")
-sha256sums=('e16b1e76eb4df5b22d00ab40fe77cfd8c261be6f968e94eb081ad39af5615059'
+sha256sums=('1329a9920ed1fefebf36d5a3ff4d1de2ebf26b7021c6dec2ba455a8f7c55a57d'
             '568eddfb7c8fc5809aec12d27ba0537ab2e9136238591376d59feaeb3f3d59a0')
 
 prepare() {
