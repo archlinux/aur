@@ -1,11 +1,11 @@
 pkgbase = findent
 	pkgdesc = Indent, beautify and relabel Fortran source, generates dependencies
 	pkgver = 4.4.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.ratrabbit.nl/ratrabbit/findent
 	arch = i686
 	arch = x86_64
-	license = BSD-3-clause
+	license = BSD-3-Clause
 	depends = bash
 	source = https://www.ratrabbit.nl/downloads/findent/findent-4.4.3.tar.gz
 	sha512sums = 616e9f91c4138134db2c2641c78e32c7e24342d325c93ca95fc69149dccdb5f081d2d38196c77e6042cb14d5f8932c5be2ad800aa4da53bfb686c4123c4f28af
