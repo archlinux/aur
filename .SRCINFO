@@ -1,0 +1,24 @@
+pkgbase = histreel
+	pkgdesc = Your terminal year, rewound: shell history wrapped as a TUI with SVG, PNG and HTML export
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/freiversum/histreel
+	arch = any
+	license = GPL-3.0-or-later
+	license = OFL-1.1
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-textual
+	optdepends = librsvg: PNG export
+	optdepends = resvg: PNG export (alternative)
+	optdepends = git: commit counts
+	optdepends = gitleaks: find more passwords and tokens
+	optdepends = tealdeer: tldr examples for frequent commands
+	source = histreel-0.5.1.tar.gz::https://github.com/freiversum/histreel/archive/refs/tags/v0.5.1.tar.gz
+	sha256sums = fffc43129be3dbcdad6fcc84c94830f033e4ec293ff07ee3881ba4911c760522
+
+pkgname = histreel
