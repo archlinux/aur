@@ -2,9 +2,9 @@
 
 _pkgbase=tkginstaller
 pkgname=${_pkgbase}-git
-pkgver=0.61.8.r413.g53fec88
+pkgver=0.61.9.r414.g7367d8e
 pkgrel=1
-_commit=53fec88d986cc38ae5bbc2fdfa6a85337f333c58
+_commit=7367d8eddd85a79502914bda95b8d5681f2bfb93
 provides=("${_pkgbase}=${pkgver}")
 conflicts=("${_pkgbase}")
 pkgdesc="Build & install Frogging-Family stuff with ease"
@@ -31,7 +31,7 @@ source=(
     "_${_pkgbase}::https://raw.githubusercontent.com/damachine/${_pkgbase}/${_commit}/completions/_${_pkgbase}"
 )
 sha256sums=(
-    'c7bb7aaf355a4cdcec6ed0267602b27260c7d9d0cabf963a102551d600f4bebb'
+    'fcabbd96a3be346daaa9b06659a8dc29321de1b5a1f02fc99a125506ea707d29'
     '15d011a6a0e1864129376834f73e023acf441a5d409c58a25c6b5301e5f4213b'
     'd32d5f418690af48edffd2912fa523ff4bc8f23b7938d83aaf08412bef85a37f'
 )
