@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=animathio-bin
 _pkgname=AniMathIO
-pkgver=2.14.0
+pkgver=2.14.1
 pkgrel=1
 pkgdesc="AniMathIO revolutionizes the creation of mathematical videos, tailored for educators, students, and professionals seeking to bring complex concepts to life."
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/AniMathIO/AniMathIO/v${pkgver}/LICENSE"
 )
-sha256sums=('361a32f30ad62f57f09e20eb7888944a42568ed9d1ef36cc439cc117c9da274f'
+sha256sums=('69ea786b5da3da5d1670ead4fb199fcdace5fbb9157ca945ac82b18eb3192a30'
             '48f6289b2552d107a41350b2ee3339010373d1e0dd59834b4c7de5ecab96df72')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
