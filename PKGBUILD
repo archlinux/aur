@@ -1,7 +1,7 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=textmerger-bin
 _pkgname=textmerger
-pkgver=2.11.1
+pkgver=2.11.2
 pkgrel=1
 pkgdesc="Merge text from multiple files into a single output"
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!debug')
 source=("textmerger-${pkgver}.deb::https://github.com/pierspad/textmerger/releases/download/v${pkgver}/textmerger_${pkgver}_amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/pierspad/textmerger/main/LICENSE")
 
-sha256sums=('b117836c25d1abc1a32a6962e4ed338b6b2b3e4d67a165d78d34c1b5b4c49962'
+sha256sums=('09cb4f348d3bdb09c14641be54dec96373bfec92b7cfbfaae030153462189b29'
             'e0492c8870ed6ed7720ccdf98de84b894a5f778dd98ea916004af3e3623b70db')
 
 package() {
