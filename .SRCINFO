@@ -1,0 +1,12 @@
+pkgbase = cinnamon-applet-nbfc
+	pkgdesc = Cinnamon applet for NBFC-Linux
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/nbfc-linux/cinnamon-applet-nbfc
+	arch = any
+	license = GPL-3.0-or-later
+	depends = cinnamon
+	source = https://github.com/nbfc-linux/cinnamon-applet-nbfc/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = 986c59a8ce4f0a17324040c8abb1c389cbe34fd00079ef75633178ae43e36329
+
+pkgname = cinnamon-applet-nbfc
