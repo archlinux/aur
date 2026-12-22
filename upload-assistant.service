@@ -1,0 +1,24 @@
+[Unit]
+Description=Upload Assistant WebUI
+Documentation=file:///usr/share/doc/upload-assistant/docs/web-ui.md
+# The application exits with status 0 even when the WebUI cannot start, so it
+# is always restarted, and the limit turns repeated exits into a failure.
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+Environment=NO_COLOR=1
+Environment=UA_WEBUI_ADDRESS=127.0.0.1:5000
+# Must exist and set UA_BROWSE_ROOTS, see
+# /usr/share/doc/upload-assistant/webui.env.example
+EnvironmentFile=%E/upload-assistant/webui.env
+ExecStart=/usr/bin/ua --webui ${UA_WEBUI_ADDRESS}
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

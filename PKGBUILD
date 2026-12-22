@@ -3,7 +3,7 @@
 pkgname=upload-assistant
 _reponame=Upload-Assistant
 pkgver=5.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Prepare media and upload it to private trackers and Usenet indexers (wastaken7 fork)'
 arch=('any')
 url='https://github.com/wastaken7/Upload-Assistant'
@@ -73,10 +73,14 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
   'system-tools-and-config-mode.patch'
   'NOTICE'
+  'upload-assistant.service'
+  'webui.env.example'
 )
 sha256sums=('c406b9b2362de426e6c31002533d607e94e87741742d183b3572354ef20cd07f'
             '0c2cd792848ea2f555ae84552e13c9ade4aee805af2edb9b0b9327bfe29d5257'
-            'be6e88de57cc1413424658d21a487c2c661af5cc7801be347e56b4f9fff50142')
+            'be6e88de57cc1413424658d21a487c2c661af5cc7801be347e56b4f9fff50142'
+            '9b107f51d8d84bdc8d5483bbe9f18e60835185bb31532d1fb9be92f477364dd9'
+            '6572b5019aaab37c7951d5697cf58da32349bdee41489895afab3e7b2e5a843c')
 
 prepare() {
   cd "${_reponame}-${pkgver}"
@@ -137,6 +141,9 @@ package() {
   python -O -m compileall -q -s "$pkgdir" -p / "$_appdir"
 
   install -Dm755 ua "$pkgdir/usr/bin/ua"
+
+  install -Dm644 "$srcdir/upload-assistant.service" -t "$pkgdir/usr/lib/systemd/user/"
+  install -Dm644 "$srcdir/webui.env.example" -t "$pkgdir/usr/share/doc/$pkgname/"
 
   install -Dm644 ua.bash "$pkgdir/usr/share/bash-completion/completions/ua"
   install -Dm644 ua.zsh "$pkgdir/usr/share/zsh/site-functions/_ua"
