@@ -1,0 +1,13 @@
+post_install() {
+  cat <<'EOF'
+==> fcitx5-sogou-wayland-fix installed:
+      /usr/lib/fcitx5/libsogouwaylandfix.so
+      /usr/share/fcitx5/addon/sogouwaylandfix.conf
+
+    Restart Fcitx 5 (or re-login to your Wayland session) to load the addon.
+EOF
+}
+
+post_upgrade() {
+  printf '%s\n' '==> fcitx5-sogou-wayland-fix upgraded. Restart Fcitx 5 (or re-login) to reload the addon.'
+}
