@@ -1,0 +1,15 @@
+pkgbase = ttf-tiny5
+	pkgdesc = Five-pixel fonts in proportional Tiny5 and heavier Tiny5 Duo styles
+	pkgver = 2.007
+	pkgrel = 1
+	url = https://github.com/Gissio/font_Tiny5
+	arch = any
+	license = OFL-1.1-no-RFN
+	source = ttf-tiny5-2.007.tar.gz::https://github.com/Gissio/font_Tiny5/archive/refs/tags/2.007.tar.gz
+	sha256sums = 0627355362edc791b252f2b7f87fb71e1d80d13ec71649117dd9a3c24b3b9717
+
+pkgname = ttf-tiny5
+
+pkgname = ttf-tiny5-extra
+	pkgdesc = CRT, LCD and Matrix faces for Tiny5 and Tiny5 Duo
+	depends = ttf-tiny5
