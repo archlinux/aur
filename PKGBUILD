@@ -3,6 +3,7 @@
 pkgname=xenia-edge-bin
 pkgver=20261222.1
 pkgrel=2
+epoch=1
 pkgdesc="Fork of the Xenia emulator based on Xenia Canary, with aims for quicker iterations and improvements on Vulkan and Linux support."
 arch=('x86_64')
 url="https://github.com/has207/xenia-edge/"
