@@ -1,5 +1,5 @@
 pkgbase = jaggermail-bin
-	pkgdesc = Mail, calendar, contacts and To Do in one app (beta)
+	pkgdesc = Mail, calendar, contacts and tasks for Microsoft 365, Gmail and IMAP (beta)
 	pkgver = 2.2.20beta263552349
 	pkgrel = 1
 	url = https://github.com/NeySlim/jaggermail
