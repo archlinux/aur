@@ -3,16 +3,17 @@
 
 : ${CARGO_HOME:=$SRCDEST/cargo-home}
 : ${CARGO_TARGET_DIR:=target}
-: ${RUSTUP_TOOLCHAIN:=stable}
-export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
+: ${RUSTUP_HOME:=$SRCDEST/rustup-home}
+: ${RUSTUP_TOOLCHAIN:=1.99}
+export CARGO_HOME CARGO_TARGET_DIR RUSTUP_HOME RUSTUP_TOOLCHAIN
 
-: ${_commit:=b0f3f80dad6ef9976b447992337c2483bbb3725a} # 0.3.6
+: ${_commit:=4884ace33ed560ba058e5fa2824b4f3852f0ca90} # 0.3.6.r7
 
 _pkgname="eruption"
 pkgname="$_pkgname"
 pkgdesc='Realtime RGB LED Driver for Linux'
 pkgver=0.3.6
-pkgrel=3
+pkgrel=4
 url="https://github.com/eruption-project/eruption"
 license=('GPL-3.0-or-later')
 arch=('i686' 'x86_64')
@@ -31,12 +32,8 @@ depends=(
 makedepends=(
   'cmake'
   'git'
-  'gtk3'
-  'libxrandr'
-  'pkgconf'
-  'protobuf'
-  'rust'
-  'xorg-server-devel'
+  'protobuf' # /usr/bin/protoc
+  'rustup'
 )
 
 backup=(
@@ -53,8 +50,8 @@ options=('!lto')
 
 _pkgsrc="$_pkgname-$_commit"
 _pkgext="tar.gz"
-source=("$_pkgname-$pkgver.$_pkgext"::"$url/archive/$_commit.$_pkgext")
-sha256sums=('357ed6ab085e59ed0758553b11d54128dd411292400649eada9837cf319a3c68')
+source=("$_pkgname-$pkgver-${_commit::7}.$_pkgext"::"$url/archive/$_commit.$_pkgext")
+sha256sums=('72f1452fffda9b6960e40f82a58e0a9f14e13286b0833fbf7a4e12a6655651be')
 
 prepare() {
   cd "$_pkgsrc"
