@@ -17,16 +17,8 @@ optdepends=(
 )
 options=('!strip' '!debug')
 
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-        "pi-ai-${pkgver}.tgz::https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${pkgver}.tgz")
-sha256sums=('07f66fd63c6beeb0a47fcec056b04a7bc925784fd7dbb1e816703f24795246fb'
-            'b1ccd2f7bdb787ed8d7ee7255e7354a691f9a0a6108addbc6637ef751453ee01')
-
-prepare() {
-  rm -rf "${srcdir}/${pkgname}-${pkgver}/packages/ai/src/providers/data"
-  cp -a "${srcdir}/package/dist/providers/data" \
-    "${srcdir}/${pkgname}-${pkgver}/packages/ai/src/providers/"
-}
+source=("${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
+sha256sums=('74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374')
 
 build() {
   cd "${pkgname}-${pkgver}"
