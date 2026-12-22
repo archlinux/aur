@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=markflowy-bin
 _pkgname=MarkFlowy
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="A local-first Markdown editor. Write visually or in source, organize your own folders, and bring in AI when it helps. Local editing works without an account or an AI provider."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 	'openssl-3'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_v${pkgver}_amd64.deb")
-sha256sums=('d5d98446f3fc4cc4b11942b7ddb554cea38d65b44c207f2301e7cc8b0143c2fd')
+sha256sums=('6a98950d6a130707e992738c91f968617b02908416a60b85ec107ed29c8a91de')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
