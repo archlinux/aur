@@ -1,5 +1,5 @@
 diff --git a/build-win32.txt b/build-win32.txt
-index 40e9d47d7..26d44878b 100644
+index 40e9d47d7..2e2f01ddd 100644
 --- a/build-win32.txt
 +++ b/build-win32.txt
 @@ -1,9 +1,10 @@
@@ -19,7 +19,7 @@ index 40e9d47d7..26d44878b 100644
  [properties]
  needs_exe_wrapper = true
 diff --git a/build-win64.txt b/build-win64.txt
-index 8eb1b29d1..4f2f90e28 100644
+index 8eb1b29d1..b4bebd415 100644
 --- a/build-win64.txt
 +++ b/build-win64.txt
 @@ -1,9 +1,10 @@
@@ -39,7 +39,7 @@ index 8eb1b29d1..4f2f90e28 100644
  [properties]
  needs_exe_wrapper = true
 diff --git a/meson.build b/meson.build
-index 9d352e1ca..52eaed2da 100644
+index 27e7098a5..c6fd9ef9b 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -7,7 +7,7 @@ fs = import('fs')
@@ -51,7 +51,7 @@ index 9d352e1ca..52eaed2da 100644
  
  compiler_args = [
    '-msse',
-@@ -95,11 +95,10 @@ if platform == 'windows'
+@@ -101,11 +101,10 @@ if platform == 'windows'
      # setup file alignment + enable PDB output for MSVC builds
      # PDBs are useful for Windows consumers of DXVK 
      compiler_args += [
@@ -65,20 +65,3 @@ index 9d352e1ca..52eaed2da 100644
      ]
    endif
  
-diff --git a/subprojects/libdisplay-info/meson.build b/subprojects/libdisplay-info/meson.build
-index cccaa8d39..299d29dec 100644
---- a/subprojects/libdisplay-info/meson.build
-+++ b/subprojects/libdisplay-info/meson.build
-@@ -23,10 +23,11 @@ cc = meson.get_compiler('c')
- 
- math = cc.find_library('m', required: false)
- 
--if cc.get_id() != 'msvc'
-+if false
- 	add_project_arguments(['-D_POSIX_C_SOURCE=200809L'], language: 'c')
- 	add_project_arguments(['-Dstatic_array=static'], language: 'c')
- else
-+    add_project_arguments(['-D_CRT_SECURE_NO_WARNINGS'], language: 'c')
- 	add_project_arguments(['-Dstatic_array='], language: 'c')
- 	add_project_arguments(['-Dssize_t=intptr_t'], language: 'c')
- endif

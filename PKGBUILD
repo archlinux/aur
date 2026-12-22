@@ -6,7 +6,7 @@
 
 # shellcheck disable=SC2034
 pkgname=dxvk-msvc-git
-pkgver=2.7.1.r195.g2f9309786
+pkgver=3.2.1.r11.g104cf5c72
 pkgrel=1
 pkgdesc="A Vulkan-based compatibility layer for Direct3D 8/9/10/11 which allows running 3D applications on Linux using Wine (Clang+MSVC headers DLL version)"
 arch=('x86_64')
@@ -43,7 +43,7 @@ sha256sums=('SKIP'
             'd06d0375a6976ccbf452bba2feb7d7e5db43c6631bd4d59ad563315e9c973ccb'
             'bf7883203d9c8fe729131f1f9d82da799f33a1c3c3ebb22d2070ac77e337de8c'
             'fb2bb15494d0ccf35452e8da98621264bcf4d44ac916db0ef5adbdf25f3790c8'
-            'eb4dfed4a4e47dbd7b8ed8ed24c03795d95bba1ae93e3cf8c409a2954439a36d')
+            '9d63f360838cb12c5cc19e739f13ce6447f2a157155a7756f597abce8192e9de')
 
 pkgver() {
     # shellcheck disable=SC2154
@@ -200,6 +200,7 @@ build() {
         --cross-file dxvk/build-win64.txt \
         --prefix "/usr/share/dxvk/x64" \
         --bindir "" --libdir "" \
+        --force-fallback-for=libdisplay-info \
         --buildtype ${buildtype} ${_strip} \
         -Db_vscrt=static_from_buildtype
     ninja -C "build/x64"
@@ -212,6 +213,7 @@ build() {
         --cross-file dxvk/build-win32.txt \
         --prefix "/usr/share/dxvk/x32" \
         --bindir "" --libdir "" \
+        --force-fallback-for=libdisplay-info \
         --buildtype ${buildtype} ${_strip} \
         -Db_vscrt=static_from_buildtype
     ninja -C "build/x32"
@@ -229,10 +231,10 @@ package() {
 
     export PATH="${srcdir}:${_msvcpath}/x86:${_regpath}" && BIN="${_msvcpath}/x86" . "${srcdir}/msvc-wine/msvcenv-native.sh"
     # shellcheck disable=SC2154
-    meson install -C "build/x32" --destdir="${pkgdir}" --no-rebuild --tags runtime
+    meson install -C "build/x32" --destdir="${pkgdir}" --no-rebuild --skip-subprojects --tags runtime
 
     export PATH="${srcdir}:${_msvcpath}/x64:${_regpath}" && BIN="${_msvcpath}/x64" . "${srcdir}/msvc-wine/msvcenv-native.sh"
-    meson install -C "build/x64" --destdir="${pkgdir}" --no-rebuild --tags runtime
+    meson install -C "build/x64" --destdir="${pkgdir}" --no-rebuild --skip-subprojects --tags runtime
 
     install -Dm 644 setup_dxvk.sh "${pkgdir}/usr/share/dxvk/setup_dxvk.sh"
     mkdir -p "${pkgdir}/usr/bin"
