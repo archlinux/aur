@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=kuraokami-git
-pkgver=r85.53b39a9
+pkgver=r87.3202a4d
 pkgrel=1
 pkgdesc="Tiny, fast, power-friendly, animation-focused GPU terminal emulator written in Odin"
 arch=('x86_64' 'aarch64')
