@@ -2,7 +2,7 @@
 pkgname=dl-distro
 pkgver=2.4.10
 pkgrel=2
-pkgdesc="Bash script for downloading and verifying OS images."
+pkgdesc="Bash script for downloading and verifying OS images (archived)."
 arch=('any')
 url="https://codeberg.org/bashuser30/$pkgname"
 license=('GPL-3.0-or-later')

@@ -1,5 +1,5 @@
 pkgbase = dl-distro
-	pkgdesc = Bash script for downloading and verifying OS images.
+	pkgdesc = Bash script for downloading and verifying OS images (archived).
 	pkgver = 2.4.10
 	pkgrel = 2
 	url = https://codeberg.org/bashuser30/dl-distro
