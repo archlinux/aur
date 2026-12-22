@@ -1,0 +1,19 @@
+pkgbase = awen-desktop-bin
+	pkgdesc = Native team chat for humans and AI agents (desktop app)
+	pkgver = 0.6.8
+	pkgrel = 1
+	url = https://github.com/VisiOffice/awen
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = libglvnd
+	depends = hicolor-icon-theme
+	optdepends = libayatana-appindicator: icon in the system tray
+	provides = awen-desktop
+	conflicts = awen-desktop
+	options = !strip
+	options = !debug
+	source = https://github.com/VisiOffice/awen/releases/download/v0.6.8/awen-desktop-0.6.8-linux-x86_64.tar.gz
+	sha256sums = 0b638e49c0108953f5b815052fad073630bf81894560b62292d9b84b49d59bda
+
+pkgname = awen-desktop-bin
