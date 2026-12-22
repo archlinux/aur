@@ -1,6 +1,6 @@
 pkgbase = ivpn-ui
 	pkgdesc = IVPN - Secure VPN for Privacy
-	pkgver = 3.15.15
+	pkgver = 3.17.1
 	pkgrel = 1
 	url = https://www.ivpn.net
 	install = ivpn-ui.install
@@ -8,8 +8,8 @@ pkgbase = ivpn-ui
 	license = GPL3
 	makedepends = npm
 	makedepends = nvm
-	depends = ivpn>=3.15.15
-	source = ivpn-ui-src-v3.15.15.tar.gz::https://github.com/ivpn/desktop-app/archive/v3.15.15.tar.gz
-	sha256sums = 9e2723a65b61df6e191a68a22fe81cd6839c0e3dd1df4dc97be3f29157241e62
+	depends = ivpn>=3.17.1
+	source = ivpn-ui-src-v3.17.1.tar.gz::https://github.com/ivpn/desktop-app/archive/v3.17.1.tar.gz
+	sha256sums = 4f59e55ffd00be77eb0072f86e46b4e45a372b4a740508e7a4263d6d03872352
 
 pkgname = ivpn-ui
