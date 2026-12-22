@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname='sonarqube-cli'
-pkgver=1.14.0.18819
+pkgver=1.15.0.19232
 pkgrel=1
 pkgdesc="Command line interface for SonarQube Server and SonarQube Cloud"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,9 @@ license=('LGPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'icu')
 options=('!strip')
 makedepends=('bun')
+checkdepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('0423d59871535cc1009c909ea9776791a00201223a3045ce6b384b329aee58d3')
+sha256sums=('e7426ffec7667b676fe6f13ee26d935bb303fb5e1b75c12ece3238e0ed1d5d10')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
@@ -57,6 +58,10 @@ build() {
 check() {
     cd "${pkgname}-${pkgver}"
     export NO_COLOR=1
+
+    # Link tests expect the sources to be in a git repository.
+    git init -q
+
     bun run test:unit
     dist/sonarqube-cli --version
 }

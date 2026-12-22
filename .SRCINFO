@@ -1,17 +1,18 @@
 pkgbase = sonarqube-cli
 	pkgdesc = Command line interface for SonarQube Server and SonarQube Cloud
-	pkgver = 1.14.0.18819
+	pkgver = 1.15.0.19232
 	pkgrel = 1
 	url = https://github.com/SonarSource/sonarqube-cli
 	arch = x86_64
 	arch = aarch64
 	license = LGPL-3.0-or-later
+	checkdepends = git
 	makedepends = bun
 	depends = gcc-libs
 	depends = glibc
 	depends = icu
 	options = !strip
-	source = sonarqube-cli-1.14.0.18819.tar.gz::https://github.com/SonarSource/sonarqube-cli/archive/refs/tags/1.14.0.18819.tar.gz
-	sha256sums = 0423d59871535cc1009c909ea9776791a00201223a3045ce6b384b329aee58d3
+	source = sonarqube-cli-1.15.0.19232.tar.gz::https://github.com/SonarSource/sonarqube-cli/archive/refs/tags/1.15.0.19232.tar.gz
+	sha256sums = e7426ffec7667b676fe6f13ee26d935bb303fb5e1b75c12ece3238e0ed1d5d10
 
 pkgname = sonarqube-cli
