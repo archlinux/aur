@@ -29,7 +29,8 @@ install=$pkgname.install
 # The OnlyOffice editors and x2t, CryptPad's builds of them, which install-office.sh downloads with
 # curl: as sources, so build() needs no network, and curl doesn't write into the build folder, which
 # the profile of curl that apparmor ships denies (it may only write in the home and in /tmp).
-# The versions install-office.sh names, which prepare() compares.
+# prepare() compares the versions with it.
+# version: the ones install-office.sh names
 _officever=v9.3.2+3
 _x2tver=v9.3.2+3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz"
