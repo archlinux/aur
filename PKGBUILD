@@ -6,8 +6,10 @@ pkgname=crowdsec-nginx-bouncer
 pkgver=1.2.6
 # lua-cs-bouncer, the Lua half that upstream's release puts together with the nginx configuration:
 # the version its Makefile clones (LUA_BOUNCER_BRANCH), which check() compares
+# version: the one upstream's Makefile names
 _luaver=1.0.19
 # Test::Nginx, the test scaffold of lua-cs-bouncer, for check()
+# version: only for the tests
 _testnginxver=0.32
 pkgrel=1
 pkgdesc="CrowdSec bouncer for Nginx"
