@@ -9,8 +9,8 @@
 
 pkgbase=phpstorm-eap
 pkgname=(phpstorm-eap phpstorm-eap-jre)
-pkgver=263.9005.32
-dl_pkgver=263.9005.32
+pkgver=263.9005.83
+dl_pkgver=2026.3.2
 pkgrel=1
 pkgdesc="Lightning-smart PHP IDE. Early Access Program."
 arch=('x86_64' 'i686')
@@ -21,7 +21,7 @@ makedepends=('rsync')
 options=('!strip')
 source=(https://download.jetbrains.com/webide/PhpStorm-${dl_pkgver}.tar.gz
         jetbrains-phpstorm-eap.desktop)
-sha256sums=('813fdf6bf69a6d9adbba4ad0adbc00556dfa0426fcf52c82899d2eec544449fd'
+sha256sums=('d6ef646c13feda6291f8e10dc4fd9126951c1a661063191bc66cf18913cfa3ed'
             '72bffbc2ca1d8c97fb0a18a9493faf6323fef28bf9e38e0c573602d8630982c7')
 
 package_phpstorm-eap() {
