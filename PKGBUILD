@@ -2,15 +2,15 @@
 
 pkgname=bart-view-git
 _pkgname=view
-pkgver=0.2.00.r11.g1f0d99d
+pkgver=0.4.00.r0.g97a81b1
 pkgrel=1
 pkgdesc="Small image viewer for multi-dimensional files"
 arch=('x86_64')
-url="https://github.com/mrirecon/view"
+url="https://codeberg.org/IBI-TUGraz/view"
 license=('BSD')
 depends=('bart' 'gtk3')
 makedepends=('git')
-source=('view::git+https://github.com/mrirecon/view.git')
+source=('view::git+https://codeberg.org/IBI-TUGraz/view.git')
 sha512sums=('SKIP')
 
 pkgver() {

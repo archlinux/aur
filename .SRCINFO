@@ -1,14 +1,14 @@
 pkgbase = bart-view-git
 	pkgdesc = Small image viewer for multi-dimensional files
-	pkgver = 0.2.00.r11.g1f0d99d
+	pkgver = 0.4.00.r0.g97a81b1
 	pkgrel = 1
-	url = https://github.com/mrirecon/view
+	url = https://codeberg.org/IBI-TUGraz/view
 	arch = x86_64
 	license = BSD
 	makedepends = git
 	depends = bart
 	depends = gtk3
-	source = view::git+https://github.com/mrirecon/view.git
+	source = view::git+https://codeberg.org/IBI-TUGraz/view.git
 	sha512sums = SKIP
 
 pkgname = bart-view-git
