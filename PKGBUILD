@@ -1,8 +1,8 @@
 # Maintainer: hyperpuncher
 pkgname=yoink-git
 pkgver=0.1.0.r0.g0000000
-pkgrel=1
-pkgdesc='url > md cli'
+pkgrel=2
+pkgdesc='url > md'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/yoink'
 license=('MIT')
