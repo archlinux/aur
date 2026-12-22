@@ -3,11 +3,27 @@ _pkgname=sesh
 pkgname=${_pkgname}-bin
 pkgver=2.39.0
 pkgrel=1
-pkgdesc="Smart session manager for the terminal"
+pkgdesc="Smart multiplexer session manager"
 arch=("x86_64" "aarch64" "i686")
 url="https://github.com/joshmedeski/sesh"
 license=("MIT")
-depends=("tmux")
+depends=('sh')
+optdepends=(
+    'defuddle: richer page rendering for sesh url --preview'
+    'git: clone repos and manage git worktrees'
+    'github-cli: GitHub issue and PR titles, worktree checkout'
+    'glab: GitLab issue and MR titles, worktree checkout'
+    'herdr-app-bin: Herdr desktop app as the multiplexer backend'
+    'herdr-bin: herdr as the multiplexer backend'
+    'jujutsu: clone with jj and manage jj workspaces'
+    'rex-bin: Rex as the multiplexer backend'
+    'tmux: default multiplexer backend'
+    'tmuxinator: list tmuxinator projects as sessions'
+    'wl-clipboard: read issue and PR URLs from the Wayland clipboard'
+    'xclip: read issue and PR URLs from the X11 clipboard'
+    'xdg-utils: open links from sesh url'
+    'xsel: read issue and PR URLs from the X11 clipboard, alternative to xclip'
+)
 provides=('sesh')
 conflicts=('sesh')
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
