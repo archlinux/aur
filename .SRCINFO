@@ -1,6 +1,6 @@
 pkgbase = simplenote-electron-bin
 	pkgdesc = The simplest way to keep notes
-	pkgver = 2.27.2
+	pkgver = 2.27.3
 	pkgrel = 1
 	url = https://github.com/Automattic/simplenote-electron
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = simplenote-electron-bin
 	depends = gtk3
 	depends = libxss
 	provides = simplenote
-	source_x86_64 = https://github.com/Automattic/simplenote-electron/releases/download/v2.27.2/Simplenote-linux-2.27.2-amd64.deb
-	sha256sums_x86_64 = a3a96cb4004165e20ca34913784283fc36dc2a0da33fec2a4545e45879a3bcfd
-	source_aarch64 = https://github.com/Automattic/simplenote-electron/releases/download/v2.27.2/Simplenote-linux-2.27.2-arm64.deb
-	sha256sums_aarch64 = 22d14cf08e3f7af454140c5df84bd616bfe9434e138c9316b637de9ad6d0c039
+	source_x86_64 = https://github.com/Automattic/simplenote-electron/releases/download/v2.27.3/Simplenote-linux-2.27.3-amd64.deb
+	sha256sums_x86_64 = 6e7d19224b9a4b083ec30fe2c07ba1cc6c646d94489f2316abb8566eb02726c3
+	source_aarch64 = https://github.com/Automattic/simplenote-electron/releases/download/v2.27.3/Simplenote-linux-2.27.3-arm64.deb
+	sha256sums_aarch64 = 9f2a90d3746645f3b73065449a8f65f07365f885baa7584fa95f2e65fc9c99f4
 
 pkgname = simplenote-electron-bin
