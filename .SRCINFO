@@ -1,0 +1,33 @@
+pkgbase = rn-launcher-bin
+	pkgdesc = A small launcher for sway and other wlroots compositors (prebuilt)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/dborovcanin/rn
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = libgcc
+	depends = pango
+	depends = wl-clipboard
+	optdepends = xdg-utils: open files and links
+	optdepends = curl: weather and favicons
+	optdepends = libnotify: notifications when a script fails
+	optdepends = foot: default terminal for files and folders
+	provides = rn-launcher=0.3.0
+	conflicts = rn-launcher
+	conflicts = rn
+	conflicts = rn-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/dborovcanin/rn/releases/download/v0.3.0/rn-0.3.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f22ce5100bda279cf0793156de9dda8b8e8a8cc46d3ad4244dc8a6c99ad23fd7
+	source_aarch64 = https://github.com/dborovcanin/rn/releases/download/v0.3.0/rn-0.3.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 097eaad2c408b2ec26c88b8241f8ea9396f3b2905fda6ec611d71673906df217
+
+pkgname = rn-launcher-bin
