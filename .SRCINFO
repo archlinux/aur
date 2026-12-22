@@ -1,10 +1,11 @@
 pkgbase = basic256
 	pkgdesc = Educational BASIC programming environment
-	pkgver = 2.3.3
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://basic256.org/
 	arch = x86_64
 	license = GPL-3.0-or-later
+	license = MIT
 	makedepends = cmake
 	makedepends = bison
 	makedepends = flex
@@ -14,9 +15,9 @@ pkgbase = basic256
 	depends = qt6-multimedia
 	depends = qt6-serialport
 	depends = qt6-speech
-	source = basic256-2.3.3.tar.gz::https://github.com/uglymike17/basic256/archive/refs/tags/v2.3.3.tar.gz
+	source = basic256-2.4.0.tar.gz::https://github.com/uglymike17/basic256/archive/refs/tags/v2.4.0.tar.gz
 	source = basic256.desktop
-	sha256sums = 4e11a162622686abfdf20a63804037a8b4fa1152ac4a66e76083dfb8bdda45f9
+	sha256sums = 9f07e748eb1bebad4acce7aa7eafe5db1d01ab5cb54f88f7c4b759cfdafc202f
 	sha256sums = 601fe0147cc4b394e2c01afa20e371f7dffc9e7787ce9360ae0332545f6e62ec
 
 pkgname = basic256
