@@ -1,10 +1,11 @@
 pkgbase = asteroidz-bar
 	pkgdesc = The asteroidz shell: status bar and HDR10 wallpaper, out of the compositor
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/asteroidzman/asteroidz-bar
 	arch = x86_64
 	license = MIT
+	makedepends = go>=1.26
 	makedepends = meson
 	makedepends = ninja
 	makedepends = wayland-protocols
@@ -27,7 +28,7 @@ pkgbase = asteroidz-bar
 	optdepends = pipewire-audio: audible notifications (pw-play)
 	optdepends = grim: contrib/tray-test.sh
 	provides = notification-daemon
-	source = git+https://github.com/asteroidzman/asteroidz-bar.git#tag=0.8.0
+	source = git+https://github.com/asteroidzman/asteroidz-bar.git#tag=0.9.0
 	sha256sums = SKIP
 
 pkgname = asteroidz-bar

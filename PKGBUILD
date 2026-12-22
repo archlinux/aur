@@ -1,6 +1,6 @@
 # Maintainer: ralf <ralf.wierzbicki@gmail.com>
 pkgname=asteroidz-bar
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='The asteroidz shell: status bar and HDR10 wallpaper, out of the compositor'
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
   # pulled from it.
   'libheif' 'libpng'
 )
-makedepends=('meson' 'ninja' 'wayland-protocols' 'git')
+makedepends=('go>=1.26' 'meson' 'ninja' 'wayland-protocols' 'git')
 # It owns org.freedesktop.Notifications itself, so it satisfies anything asking
 # for a notification daemon. Not `conflicts`: having swaync installed is fine,
 # running it alongside this is what does not work, and that is a session
