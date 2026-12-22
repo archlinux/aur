@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=nvx-bin
-pkgver=0.1.0dev20261220045718+ce29402fe272
+pkgver=0.1.0dev20261222071326+7cc75ff7579a
 pkgrel=1
 pkgdesc='Cross-platform micro-VM sandbox for agentic workloads (prebuilt)'
 arch=('x86_64')
