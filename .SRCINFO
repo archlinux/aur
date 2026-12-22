@@ -1,7 +1,7 @@
 pkgbase = lava
 	pkgdesc = Linaro Automated Validation Architecture
 	pkgver = 2026.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/lava/lava
 	arch = any
 	license = GPL-2.0-or-later
@@ -18,7 +18,7 @@ pkgbase = lava
 	source = lava-server.tmpfiles
 	sha256sums = e5756debe86dc878a5bbbb98c9dc8f48a254b33154a9f272a25be7239376006d
 	sha256sums = fff67f5b39481fd6ddb996cb184ae4fbfa814bac46c9556a9a51b9914a698d6a
-	sha256sums = 7566a3d70188fe9a7dac6b66fb7b1ae0e2c79e6f56056fb119dfcf7936de3d20
+	sha256sums = 841e8287ba18aaa43d16a98d06efeb2591cac5b7a47574e218e4c34ff187a4dd
 
 pkgname = lava-common
 	pkgdesc = LAVA common modules shared by the server and workers
@@ -31,7 +31,7 @@ pkgname = lava-common
 
 pkgname = lava-docker-worker
 	pkgdesc = LAVA worker that runs the dispatcher in Docker containers (lava-dispatcher-host)
-	depends = lava-common=2026.12-1
+	depends = lava-common=2026.12-2
 	depends = python
 	depends = python-jinja
 	depends = python-requests
@@ -48,7 +48,7 @@ pkgname = lava-docker-worker
 pkgname = lava-server
 	pkgdesc = LAVA server: web interface, scheduler and job API
 	install = lava-server.install
-	depends = lava-common=2026.12-1
+	depends = lava-common=2026.12-2
 	depends = python
 	depends = python-django>=5.2
 	depends = python-django-rest-framework

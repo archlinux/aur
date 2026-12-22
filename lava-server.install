@@ -13,7 +13,7 @@ post_install() {
        SQLite: put this in /etc/lava-server/settings.d/00-database.yaml:
          DATABASES:
            default: {ENGINE: django.db.backends.sqlite3,
-                     NAME: /var/lib/lava-server/lava.sqlite3}
+                     NAME: /var/lib/lava-server/db/lava.sqlite3}
     2. Put a secret key in /etc/lava-server/settings.d/00-secret-key.yaml:
          SECRET_KEY: <output of: openssl rand -hex 32>
        Make both files readable by the server only:

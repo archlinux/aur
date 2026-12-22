@@ -1,4 +1,5 @@
 d /var/lib/lava-server 0755 lavaserver lavaserver -
+d /var/lib/lava-server/db 0700 lavaserver lavaserver -
 d /var/lib/lava-server/home 0755 lavaserver lavaserver -
 d /var/lib/lava-server/default 0755 lavaserver lavaserver -
 d /var/lib/lava-server/default/media 0755 lavaserver lavaserver -

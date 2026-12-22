@@ -2,7 +2,7 @@
 pkgbase=lava
 pkgname=('lava-common' 'lava-docker-worker' 'lava-server')
 pkgver=2026.12
-pkgrel=1
+pkgrel=2
 pkgdesc="Linaro Automated Validation Architecture"
 arch=('any')
 url="https://gitlab.com/lava/lava"
@@ -15,7 +15,7 @@ source=("https://gitlab.com/lava/lava/-/archive/$pkgver/lava-$pkgver.tar.gz"
         'lava-server.tmpfiles')
 sha256sums=('e5756debe86dc878a5bbbb98c9dc8f48a254b33154a9f272a25be7239376006d'
             'fff67f5b39481fd6ddb996cb184ae4fbfa814bac46c9556a9a51b9914a698d6a'
-            '7566a3d70188fe9a7dac6b66fb7b1ae0e2c79e6f56056fb119dfcf7936de3d20')
+            '841e8287ba18aaa43d16a98d06efeb2591cac5b7a47574e218e4c34ff187a4dd')
 
 _site() {
   python -c 'import site; print(site.getsitepackages()[0])'
