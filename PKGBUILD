@@ -1,6 +1,6 @@
 pkgbase=rust-dos
 pkgname=('rust-dos' 'libretro-rust-dos')
-pkgver=1.10.2
+pkgver=1.11.0
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/dividebysandwich/rust-dos"
@@ -11,7 +11,7 @@ makedepends=('cargo')
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Update with updpkgsums once v$pkgver is tagged.
-sha256sums=('e215f16b66f49e4fd1ca6396b5cd543f9e3332f8da3acbbcfea22592e2ed2e58')
+sha256sums=('a9dbf37a488f138af0fbc38cd9def167dc45f4bbd93cb6a2fe6babdffa53614c')
 
 prepare() {
     cd "$pkgbase-$pkgver"
