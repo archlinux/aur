@@ -4,13 +4,14 @@
 pkgname=python-transformers
 _pkgname=${pkgname#python-}
 pkgver=5.27.1
-pkgrel=1
+pkgrel=2
 pkgdesc='State-of-the-art pretrained models for inference and training'
 arch=('any')
 url='https://github.com/huggingface/transformers'
 license=('Apache-2.0')
 depends=(
   'python-huggingface-hub'
+  'python-kernels'
   'python-numpy'
   'python-packaging'
   'python-regex'
