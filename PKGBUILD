@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openings-mcp-bin
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="MCP server that searches job boards and career sites"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openings-mcp_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openings-mcp_linux_arm64.tar.gz")
-sha256sums_x86_64=('6cff8b1c62fcbf615c82426e119380da031f5da5a2fa40b5fdf7f05c03c4a5c8')
-sha256sums_aarch64=('655af9bd731dd827fce8477935364a583f8c510379e6414610b896c4ee5cb291')
+sha256sums_x86_64=('bdf289a159e31eb0651b2da313556179a37e1177def93e8e1a25be855fe052d7')
+sha256sums_aarch64=('b8ae6676fdec80377327b1646f2f2b42cb2f36f4c2b34e2ea213246aea2557d7')
 
 package() {
   install -Dm755 "openings-mcp" "${pkgdir}/usr/bin/openings-mcp"
