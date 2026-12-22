@@ -2,7 +2,7 @@
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/cpa-usage-keeper-bin
 pkgname=cpa-usage-keeper-bin
 pkgver=2.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc=Standalone\ CLIProxyAPI\ usage\ persistence\ and\ dashboard\ service
 arch=(x86_64 aarch64 )
 url=https://github.com/Willxup/cpa-usage-keeper
@@ -33,6 +33,7 @@ _service_file=cpa-usage-keeper.service
 _service_install_path=/usr/lib/systemd/user/cpa-usage-keeper.service
 _doc_files=(cpa-usage-keeper.env.example \*/README.md \*/README.en.md \*/CONTRIBUTORS.md )
 _license_files=(\*/LICENSE )
+_share_dirs=()
 
 
 package() {
@@ -96,6 +97,16 @@ package() {
     local license_file
     for license_file in "${_license_files[@]}"; do
         _install_optional_source_files "$license_file" "/usr/share/licenses/${pkgname}" 644
+    done
+
+    local share_spec share_src share_dest share_source_dir
+    for share_spec in "${_share_dirs[@]}"; do
+        share_src="${share_spec%%:*}"
+        share_dest="${share_spec#*:}"
+        share_source_dir="${srcdir}/${share_src}"
+        [ -d "${share_source_dir}" ] || { printf 'Expected directory for share entry: %s\n' "${share_src}" >&2; return 1; }
+        install -dm755 "${pkgdir}${share_dest}"
+        cp -a "${share_source_dir}/." "${pkgdir}${share_dest}/"
     done
 
     if [ -n "${_service_file}" ] && [ -f "${srcdir}/${_service_file}" ]; then
