@@ -1,0 +1,26 @@
+--- a/monitoring.py
++++ b/monitoring.py
+@@ -17,7 +17,6 @@ from app.db import Session
+ from app.log import LOG
+ from app.metrics_server import start_metrics_server_from_config
+ from job_runner import get_jobs_to_run_query
+-from monitor.metric_exporter import MetricExporter
+ 
+ # the number of consecutive fails
+ # if more than _max_nb_fails, alert
+@@ -278,9 +277,12 @@ if __name__ == "__main__":
+     collectors = enabled_collectors()
+     # Only build the exporter when needed: it requires the Upcloud credentials
+     # and the New Relic config file, and raises at startup without them.
+-    exporter = (
+-        MetricExporter(get_newrelic_license()) if config.MONITOR_UPCLOUD_DB else None
+-    )
++    exporter = None
++    if config.MONITOR_UPCLOUD_DB:
++        # Imported lazily: it needs newrelic-telemetry-sdk, which Arch does not package
++        from monitor.metric_exporter import MetricExporter
++
++        exporter = MetricExporter(get_newrelic_license())
+     LOG.i(
+         "Monitoring enabled for: %s%s",
+         [fn.__name__ for fn in collectors],

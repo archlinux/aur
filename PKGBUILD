@@ -1,13 +1,13 @@
 pkgname=simplelogin-server
-pkgver=4.83.5
-pkgrel=2
+pkgver=4.85.1
+pkgrel=1
 pkgdesc='Self-hosted SimpleLogin email alias server'
 arch=('x86_64')
 url='https://github.com/simple-login/app'
 license=('AGPL-3.0-only')
 install='simplelogin-server.install'
 
-_slpgpver=0.1.1
+_slpgpver=0.2.0
 
 depends=(
   'python'
@@ -39,6 +39,7 @@ depends=(
   'python-flask-login'
   'python-flask-migrate'
   'python-flask-profiler'
+  'python-flask-sqlalchemy'
   'python-flask-wtf'
   'python-gevent'
   'python-gnupg'
@@ -54,7 +55,7 @@ depends=(
   'python-pgpy'
   'python-phpserialize'
   'python-protobuf'
-  'python-psycopg2'
+  'python-psycopg'
   'python-pycryptodome'
   'python-pyopenssl'
   'python-pyotp'
@@ -95,23 +96,18 @@ optdepends=(
 
 source=(
   "simplelogin-${pkgver}.tar.gz::https://github.com/simple-login/app/archive/refs/tags/v${pkgver}.tar.gz"
-  "sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_31_x86_64.whl::https://github.com/simple-login/sl-pgp-rs/releases/download/${_slpgpver}/sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_31_x86_64.whl"
-  'sqlalchemy2-legacy-annotations.patch'
-  'wtforms3-emailfield.patch'
+  "sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_34_x86_64.whl::https://github.com/simple-login/sl-pgp-rs/releases/download/${_slpgpver}/sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_34_x86_64.whl"
   'redis-unix-socket.patch'
-  'flask3-compat.patch'
-  'flask-limiter4-compat.patch'
-  'flask-admin2-compat.patch'
-  'arrow-api-compat.patch'
   're2-compat.patch'
-  'sqlalchemy2-api-compat.patch'
   'email-handler-listen-address.patch'
-  'sqlalchemy2-migrations-compat.patch'
   'jwcrypto-api-compat.patch'
   'bcrypt5-compat.patch'
   'webauthn3-compat.patch'
-  'werkzeug-user-agent-compat.patch'
   'sentry-sdk3-tracing.patch'
+  'flask-babel4-admin.patch'
+  'pyotp2-secret-length.patch'
+  'monitoring-optional-newrelic.patch'
+  'pg-trgm-migration.patch'
   'arch-compat-tests.patch'
   'simplelogin.service'
   'simplelogin-email.service'
@@ -121,25 +117,20 @@ source=(
   'simplelogin.env.example'
 )
 
-sha256sums=('f734532ccc165ed642740eaf6f4d1e1b4bb9c663ec5c9cb9871a584e8f78559d'
-            '1cda5d1953388d25641e0383f6dc0630a42f22256aa1da9eafb9979909b71d17'
-            '43585103727c465c90c437c167a7f608c6f4daebdb1dff7222a1918cda33e451'
-            'cd2b3e5e7583139acb389505947cceb9860acf28c87d1eaef5ee5d5f02a75b18'
-            'a6a7d9286762aab73c672bff2c081a047ea0d46204e36e8981abfc3b8e7bf009'
-            'fe5fa8d0beecdbfb1359dd900c55d4921377f8701d251a1ffb944c4d24c96f3a'
-            '62aa7cf433a75c04459c4e38c6200ae50755b3754c786b3820c2008996248941'
-            '2442c5849bcc447275473ad06eecd7212baccb9c35da476913db7e26645f50d7'
-            '79b8ba1e448904a8d1bb62addb0d40786f4724e5816f511b0b30c148eebd7d11'
+sha256sums=('efa1340c187613ee85f57fbba03bc6fca98e0085efc7ecdafacbf301dc5b2825'
+            '28ed8a1e5c93cac6489bcb41cf319e3a2a57f9e8958a674a5dc3ebc122bd0020'
+            'a39c453c87ebda11593f0184f41957e75e8c474b130e96b733040703f743a23d'
             'cacad537c38d146f3cbc06a8e0b87f4f577e1f5cc880451f8be12df3be691d59'
-            '5267684be8a1d14fe3033b39c19c9e2b4936b4bf9e28ce1814c92d75f7cc45c5'
-            '1015d26493f207945ac04af2a6c4234d1f6881cf52a92cb035bf384b8d7385e2'
-            '00aad070cf6ab19e3bb556809a5244132ce17ec5eab9b2ced4036b3ed00ceb27'
-            '80feb5585a74e704df2c579249b51035e5a5a6c34236a8217eb2127830325798'
-            'bd3c35b89dfd1151050da2c8f693b1e7ab5a87870b29f9fae9208cb4676de20b'
-            'a1ac5e01215fa5b23bcf0082b2b2157fdceb4299070ed0c9ea32cd23680551cc'
-            '67f4d8355ace39cd7babbf36866e3f52c086b8102638fed0c692963b6ee336cf'
-            '02f9260d874d23cfac0aa025acfd1920d3f7d83143687299d27555ef2378048d'
-            '5c11dc74b6e94cedbcaac38e9b87b5415aa906a369b701c8743acc542fa0c423'
+            'bdb6a9596842ccac325b0366b248b994103f2cf2630ac76210d70a7d6057a358'
+            'eeb93a89c79d70f963b42eefe9dec1172b58b0a6400822f9c25a10fbf21536ce'
+            '829bd113b5ccf913c315e94fc52223b4c23da78efbd719c15c2f8162b7e3fe1e'
+            'c2ae5bb5f4589b8c9d46080a9461188fec10af2c89eefdf3e6a97bc76c17fe45'
+            'ae36b153d1f26fb33f9fd315584e4d675db415a1104ee4542a5e0b0ed029ea59'
+            'b890d12c2974875304962dcc537988459cf1d0d828d6e848450b7731e22ee5ef'
+            '2d6c5175d6bbd5800cb993c53cbaf61359ac27f3b8db6fd437d42642f18a6b15'
+            '75d2e8d0f0d3292748311a9f49e67a08f0ea40570eb4602c6a7c9397955fac02'
+            '25a7ecc14a35cfd8c11b30a360d5946f504cf15ce0d51ae7f3bde960c5c78d26'
+            'aae1ee0fd9cdb46367f4ec618b04380ae5670072b4cb61b7d913311a8917fa11'
             '8e5f5fe52d6c72eda036bbc195ccc71140efb7829df7bae11e7667bf772b0061'
             'e6e594c7ca5d46fae0bfec33551741b1e3efe1515c444d7e33395d73bafae65e'
             '37a6a6569c1709c01cfc9026c275c5e468ccb812c12c2877174e365f06e2caa6'
@@ -150,22 +141,17 @@ sha256sums=('f734532ccc165ed642740eaf6f4d1e1b4bb9c663ec5c9cb9871a584e8f78559d'
 prepare() {
   cd "$srcdir/app-${pkgver}"
 
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/sqlalchemy2-legacy-annotations.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/wtforms3-emailfield.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/redis-unix-socket.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/flask3-compat.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/flask-limiter4-compat.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/flask-admin2-compat.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/arrow-api-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/re2-compat.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/sqlalchemy2-api-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/email-handler-listen-address.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/sqlalchemy2-migrations-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/jwcrypto-api-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/bcrypt5-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/webauthn3-compat.patch"
-  patch --no-backup-if-mismatch -Np1 -i "$srcdir/werkzeug-user-agent-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/sentry-sdk3-tracing.patch"
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/flask-babel4-admin.patch"
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/pyotp2-secret-length.patch"
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/monitoring-optional-newrelic.patch"
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/pg-trgm-migration.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/arch-compat-tests.patch"
 }
 
@@ -204,7 +190,7 @@ package() {
 
   python -m installer \
     --destdir="$pkgdir" \
-    "$srcdir/sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_31_x86_64.whl"
+    "$srcdir/sl_pgp-${_slpgpver}-cp310-abi3-manylinux_2_34_x86_64.whl"
 
   install -Dm644 LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

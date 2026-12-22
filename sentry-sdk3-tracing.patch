@@ -1,6 +1,6 @@
 --- a/email_handler.py
 +++ b/email_handler.py
-@@ -2470,7 +2470,10 @@ class EmailHandler:
+@@ -2514,7 +2514,10 @@
  
          send_version_event("email_handler")
          with create_light_app().app_context():
@@ -10,3 +10,5 @@
 +                attributes={"sentry.op": "email-handler"},
 +            ):
                  return_status = handle(envelope, msg)
+                 elapsed = time.time() - start
+                 # Only bounce messages if the return-path passes the spf check. Otherwise black-hole it.

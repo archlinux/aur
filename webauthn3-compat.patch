@@ -163,7 +163,7 @@
              sign_count=fido_credential.sign_count,
              name=fido_token_form.key_name.data,
              user_id=current_user.id,
-@@ -108,7 +100,7 @@ def fido_setup():
+@@ -110,7 +102,7 @@ def fido_setup():
          Session.commit()
  
          LOG.d(
@@ -172,7 +172,7 @@
          )
  
          flash("Security key has been activated", "success")
-@@ -123,33 +115,10 @@ def fido_setup():
+@@ -125,33 +117,10 @@ def fido_setup():
      )
      challenge = secrets.token_urlsafe(32)
  

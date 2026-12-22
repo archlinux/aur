@@ -1,15 +1,23 @@
 --- a/app/redis_services.py
 +++ b/app/redis_services.py
-@@ -7,7 +7,11 @@ from app.session import RedisSessionStore
- 
+@@ -14,7 +14,10 @@ def redis_storage_options(redis_url: str) -> dict:
+         "socket_timeout": config.MEM_STORE_SOCKET_TIMEOUT,
+         "socket_connect_timeout": config.MEM_STORE_SOCKET_TIMEOUT,
+     }
+-    options = {**timeouts, "socket_keepalive": True, "health_check_interval": 30}
++    options = {**timeouts, "health_check_interval": 30}
++    # TCP keepalive does not apply to Unix sockets, and redis-py rejects the option
++    if not redis_url.startswith("redis+unix://"):
++        options["socket_keepalive"] = True
+     if redis_url.startswith("redis+sentinel://"):
+         options["sentinel_kwargs"] = timeouts
+     return options
+@@ -22,7 +25,7 @@ def redis_storage_options(redis_url: str) -> dict:
  
  def initialize_redis_services(app: flask.Flask, redis_url: str):
+     options = redis_storage_options(redis_url)
 -    if redis_url.startswith("redis://") or redis_url.startswith("rediss://"):
-+    if (
-+        redis_url.startswith("redis://")
-+        or redis_url.startswith("rediss://")
-+        or redis_url.startswith("redis+unix://")
-+    ):
-         storage = limits.storage.RedisStorage(redis_url)
++    if redis_url.startswith(("redis://", "rediss://", "redis+unix://")):
+         storage = limits.storage.RedisStorage(redis_url, **options)
          app.session_interface = RedisSessionStore(storage.storage, storage.storage, app)
          set_redis_concurrent_lock(storage)

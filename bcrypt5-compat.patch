@@ -1,11 +1,11 @@
 --- a/app/pw_models.py
 +++ b/app/pw_models.py
-@@ -10,12 +10,13 @@ class PasswordOracle:
+@@ -13,12 +13,13 @@ class PasswordOracle:
  
      def set_password(self, password):
          password = unicodedata.normalize(_NORMALIZATION_FORM, password)
 +        # Preserve bcrypt <5 semantics for existing hashes, including UTF-8 passwords.
-         salt = bcrypt.gensalt()
+         salt = bcrypt.gensalt(rounds=BCRYPT_ROUNDS)
 -        self.password = bcrypt.hashpw(password.encode(), salt).decode()
 +        self.password = bcrypt.hashpw(password.encode()[:72], salt).decode()
  
