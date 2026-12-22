@@ -5,7 +5,7 @@
 #
 pkgname=fireminipro-git
 _pkgname=fireminipro
-pkgver=r215.a735509
+pkgver=r220.da65201
 pkgrel=1
 pkgdesc="MiniPro GUI wrapper for MiniPro CLI"
 arch=("x86_64")

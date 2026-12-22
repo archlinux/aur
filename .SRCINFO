@@ -1,6 +1,6 @@
 pkgbase = fireminipro-git
 	pkgdesc = MiniPro GUI wrapper for MiniPro CLI
-	pkgver = r215.a735509
+	pkgver = r220.da65201
 	pkgrel = 1
 	url = https://github.com/Jartza/fireminipro
 	arch = x86_64
