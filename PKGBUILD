@@ -7,7 +7,7 @@
 # /usr/share/typora/resources/window.html,并用 pacman hook 在 typora
 # 升级覆盖 window.html 后重新注入(该文件属 typora 包,不能由本包拥有)。
 pkgname=typora-community-plugin
-pkgver=2.10.107
+pkgver=2.10.120
 pkgrel=1
 pkgdesc="Typora 社区插件系统:插件市场、命令面板、多标签工作区"
 url="https://github.com/typora-community-plugin/typora-community-plugin"
@@ -22,7 +22,7 @@ source=(
   'typora-community-plugin.sh'
   'typora-community-plugin.hook'
 )
-sha256sums=('6731aa03b3b27e0411ff8f0452264773b476b7ed74cd0be9f2fb46a05c6f760a'
+sha256sums=('60afb4a98dd86c75195d03c81961350d619e73805d58d1ce36c687fbc37074d3'
             '731f5be0037576f31f566458da9817c261db3e8b8c5fc4703841005d5ac53823'
             'ccafa03d4982da3ca3eaebea538bd64d472383dd743b962c71bac0d02e038a62'
             '4a4cefac90a4fdf9ce3987ddd7819c00c28b5a99812a1997ff086bea5121d680')
