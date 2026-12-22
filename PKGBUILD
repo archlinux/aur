@@ -19,8 +19,8 @@
 #   wheel layer). SGLang is its own serving engine and does NOT depend on
 #   vLLM; never use the stock python-pytorch (CUDA) on this machine.
 pkgname=sglang-rocm-gfx90a
-_commit=7724dd6fc33dc72c5db46f1850e98db23a8efcee
-pkgver=0.5.12.r24497.g7724dd6
+_commit=c240b38c4c48745a582cefec090af71e5377887f
+pkgver=0.5.12.r24498.gc240b38
 pkgrel=1
 pkgdesc='Fast serving framework for LLMs and multimodal models (jdjingdian gfx90a/MI210 fork)'
 arch=('x86_64')

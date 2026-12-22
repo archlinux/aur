@@ -1,6 +1,6 @@
 pkgbase = sglang-rocm-gfx90a
 	pkgdesc = Fast serving framework for LLMs and multimodal models (jdjingdian gfx90a/MI210 fork)
-	pkgver = 0.5.12.r24497.g7724dd6
+	pkgver = 0.5.12.r24498.gc240b38
 	pkgrel = 1
 	url = https://github.com/jdjingdian/sglang
 	arch = x86_64
@@ -63,7 +63,7 @@ pkgbase = sglang-rocm-gfx90a
 	conflicts = sglang
 	conflicts = sglang-git
 	options = !debug
-	source = sglang-rocm-gfx90a::git+https://github.com/jdjingdian/sglang.git#commit=7724dd6fc33dc72c5db46f1850e98db23a8efcee
+	source = sglang-rocm-gfx90a::git+https://github.com/jdjingdian/sglang.git#commit=c240b38c4c48745a582cefec090af71e5377887f
 	sha512sums = SKIP
 
 pkgname = sglang-rocm-gfx90a
