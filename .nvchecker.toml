@@ -2,3 +2,11 @@
 source = "git"
 git = "https://github.com/coreruleset/coreruleset.git"
 prefix = "v"
+
+# The ModSecurity modsecurity.conf comes from: Arch Linux's, whose rules it has
+["modsecurity-crs:_modsecver"]
+source = "archpkg"
+archpkg = "libmodsecurity"
+strip_release = true
+from_pattern = '^\d+:'
+to_pattern = ""
