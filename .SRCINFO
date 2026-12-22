@@ -1,26 +1,26 @@
 pkgbase = openartifact-bin
 	pkgdesc = Free-as-in-freedom artifact repository manager (Maven, npm, PyPI, OCI, Helm, ...) - prebuilt binaries
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://github.com/openartifact/openartifact
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
-	provides = openartifact=0.31.0
-	provides = oa-cli=0.31.0
+	provides = openartifact=0.32.0
+	provides = oa-cli=0.32.0
 	conflicts = openartifact
-	noextract = openartifact-bin-0.31.0-x86_64.tar.gz
-	noextract = oa-0.31.0-x86_64.tar.gz
+	noextract = openartifact-bin-0.32.0-x86_64.tar.gz
+	noextract = oa-0.32.0-x86_64.tar.gz
 	backup = etc/openartifact/openartifact.yaml
 	source = openartifact.service
 	sha256sums = bc1ec1cb88982f5c3bfc5a86505bcc8b87e6e83541609526b90b298ea2c473cb
-	source_x86_64 = openartifact-bin-0.31.0-x86_64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.31.0/openartifact_0.31.0_linux_amd64.tar.gz
-	source_x86_64 = oa-0.31.0-x86_64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.31.0/oa_0.31.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = bb36ff1ed7e4d87e1badaebf5cb6509a12ac3e9ae515fbdfd9b9e623d58eb6b1
-	sha256sums_x86_64 = e8178b826d943660f146cd15ef9869bb5c3632e54ebb01a1e819227c4cb09776
-	source_aarch64 = openartifact-bin-0.31.0-aarch64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.31.0/openartifact_0.31.0_linux_arm64.tar.gz
-	source_aarch64 = oa-0.31.0-aarch64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.31.0/oa_0.31.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = cc76e0874941f983ab5285b518ff491cc68d56b003fe25a4bd0ed4e0117cef39
-	sha256sums_aarch64 = c34ec03c0f9aaffc4fe9b0ed647271a94aebb62aa5a55ec6046e141d812c87f7
+	source_x86_64 = openartifact-bin-0.32.0-x86_64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.32.0/openartifact_0.32.0_linux_amd64.tar.gz
+	source_x86_64 = oa-0.32.0-x86_64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.32.0/oa_0.32.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2aebb34ac4ccf427dcbc4482de202b447491634e6ea80e6eb8754db8dc5de382
+	sha256sums_x86_64 = 8fb945b16578f56f921850343643178a8fde4f9b72aecea2fc509e57359269a6
+	source_aarch64 = openartifact-bin-0.32.0-aarch64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.32.0/openartifact_0.32.0_linux_arm64.tar.gz
+	source_aarch64 = oa-0.32.0-aarch64.tar.gz::https://github.com/openartifact/openartifact/releases/download/v0.32.0/oa_0.32.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 13ae39b86b757852efbd984c57734b428c06d351ed193ce424ce2f495c180f7d
+	sha256sums_aarch64 = 3983ebbe74b39723fb975bed54aeef194f3c3f22d47a70f15ae2b6e14a9f6c4a
 
 pkgname = openartifact-bin
