@@ -3,7 +3,7 @@
 
 _name=mistralai
 pkgname=python-$_name
-pkgver=3.12.0
+pkgver=3.14.0
 pkgrel=1
 pkgdesc="Python Client SDK for the Mistral AI API."
 arch=('any')
@@ -33,7 +33,11 @@ checkdepends=('python-pyyaml'
               'python-websockets'
               'python-zstandard'
               'python-google-auth')
-optdepends=('python-google-auth: gcp'
+optdepends=('python-livekit: voice-agents'
+            'python-numpy: voice-agents'
+            'python-pyaudio: voice-agents'
+
+            'python-google-auth: gcp'
             'python-requests: gcp'
 
             'python-mcp: mcp'
@@ -58,15 +62,13 @@ optdepends=('python-google-auth: gcp'
             'python-cryptography: workflow_payload_encryption'
 
             'python-msgpack: workflow_payload_compression'
-            'python-zstandard: workflow_payload_compression'
-
-            'python-numpy: voice-agents'
-            'python-pyaudio: voice-agents')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7aca1c9ac2c8bbfc664b0da86bc86bab76398d479e837b4dbaa54449d80838b4')
+            'python-zstandard: workflow_payload_compression')
+_commit=b53a00c8156b802392f86d12474ba4d1b4a78f38
+source=("$_name-$pkgver.tar.gz::$url/archive/$_commit.tar.gz")
+sha256sums=('f1a98d3e6689f9d69a45bd4a2b0cd3d3981eae4cada3521aff6a8186612ceeb7')
 
 build() {
-  cd "$srcdir"/client-python-$pkgver
+  cd "client-python-$_commit"
   python -m build --wheel --no-isolation
 }
 
@@ -75,15 +77,15 @@ check(){
     -vv
     --disable-warnings
   )
-  cd "$srcdir"/client-python-$pkgver
+  cd "client-python-$_commit"
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
   test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {
-  cd "$srcdir"/client-python-$pkgver
+  cd "client-python-$_commit"
   python -m installer --destdir="$pkgdir" dist/*.whl
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
 
