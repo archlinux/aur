@@ -1,7 +1,7 @@
 # Maintainer: brave-prerelease <aur-prerelease@brave.com>
 
 pkgname=brave-origin-beta-bin
-pkgver=1.102.71
+pkgver=1.103.53
 pkgrel=1
 pkgdesc='The minimalist browser from the makers of Brave (beta binary release).'
 arch=(x86_64 aarch64)
@@ -19,8 +19,8 @@ options=(!strip)
 source_x86_64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/${pkgname%-bin}-beta_${pkgver}_arm64.deb")
 sha512sums=('d29202fe9c1433cc70f2f8032c1d3c8d61d4eac88324c4ddd475f59ce9198e1ff6b6ec2c6005e932960dda83439aae5092251c7dd90321c91b9775b31c4f5d51')
-sha512sums_x86_64=('26e717579d6be8536fd249bc1e8b797e6716af58673435e94461b5ce5dd1e766e4c0266372706f90a7ff07fc632556c377e07a9993d26ee4f3358649b133b70e')
-sha512sums_aarch64=('0f7d41d9f7548c2793e99d547a94a8eaec8624badb7c0744600c81a11ed0341bf1a9ec35f048d8b8ffba9fe14f2773fbe47cca22cac05b65a61b94e12ba6dec1')
+sha512sums_x86_64=('fb15727eef4b6ab3b2e729c29e6c5f38a2e96214fe1a15e8b9a9fc9fe4e9fff63167629552c9e177085d4c8de89c14ce6a0f03d2128dc36a5b476dac9b17008f')
+sha512sums_aarch64=('e8d8eb4042c55c41455739b0a0510b7b1ceddccdc3a6f64e1799ba904b52d863e052be16bb820cb452338859589ac180feeb634a65b69d4c41eab1bb11cfaed0')
 
 prepare() {
   mkdir -p brave
