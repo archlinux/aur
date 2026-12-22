@@ -1,6 +1,6 @@
 pkgbase = rclone-manager-git
 	pkgdesc = User-friendly GUI for Rclone
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/Zarestia-Dev/rclone-manager
 	arch = x86_64
@@ -31,7 +31,6 @@ pkgbase = rclone-manager-git
 	depends = pango
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
-	optdepends = rclone: for cloud storage operations,
 	optdepends = fuse3: for mounting remote filesystems
 	provides = rclone-manager
 	conflicts = rclone-manager

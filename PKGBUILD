@@ -1,14 +1,14 @@
 # Maintainer: Hakan İSMAİL <hakanismail53@gmail.com>
 pkgname=rclone-manager-git
 appname='RClone.Manager'
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 pkgdesc="User-friendly GUI for Rclone"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Zarestia-Dev/rclone-manager"
 license=('GPL-3.0-or-later')
 depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup' 'pango' 'webkit2gtk-4.1' 'libayatana-appindicator')
-optdepends=('rclone: for cloud storage operations', 'fuse3: for mounting remote filesystems')
+optdepends=('fuse3: for mounting remote filesystems')
 makedepends=('git' 'openssl' 'appmenu-gtk-module' 'libappindicator-gtk3' 'librsvg' 'cargo' 'npm' 'nodejs' 'pkg-config' 'zstd' 'xz' 'clang' 'lld' 'nss' 'nspr')
 options=('!strip' '!debug')
 provides=('rclone-manager')
@@ -39,7 +39,7 @@ build() {
   # Ensure pkg-config can find all libraries
   export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/share/pkgconfig"
   
-  npm run tauri build -- --bundles deb --config '{"bundle":{"createUpdaterArtifacts":false}}'
+  npm run tauri build -- --bundles deb
 }
 
 package() {
