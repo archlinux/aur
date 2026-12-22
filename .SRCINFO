@@ -1,20 +1,20 @@
 pkgbase = wp-desktop-bin
 	pkgdesc = WordPress.com for Desktop.
-	pkgver = 8.2.7
+	pkgver = 8.2.8
 	pkgrel = 1
 	url = https://apps.wordpress.com/desktop/
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = electron42
 	depends = nodejs
-	provides = wp-desktop=8.2.7
+	provides = wp-desktop=8.2.8
 	conflicts = wp-desktop
 	options = !strip
 	options = !emptydirs
-	source = wp-desktop-8.2.7.deb::https://github.com/Automattic/wp-desktop/releases/download/v8.2.7/wordpress.com-linux-deb-8.2.7.deb
+	source = wp-desktop-8.2.8.deb::https://github.com/Automattic/wp-desktop/releases/download/v8.2.8/wordpress.com-linux-deb-8.2.8.deb
 	source = wp-desktop.js
 	source = wp-desktop.sh
-	sha256sums = 0818d8007e910e12e23d4447ec85572ae98b2580b5e32057e7a7f2f108d51299
+	sha256sums = 5d4f63c6212f67e94dade6b9bc4e5ca40b550de94945a55585432db1d9f45dd7
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
