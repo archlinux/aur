@@ -1,8 +1,8 @@
 pkgbase = buffr-bin
-	pkgdesc = Vim-inspired browser. Native, GPU-accelerated. Rust + CEF. (binary release)
-	pkgver = 0.14.17
+	pkgdesc = Vim-inspired, GPU-accelerated web browser built on CEF (binary release)
+	pkgver = 0.15.0
 	pkgrel = 1
-	url = https://buffr.kryptic.sh/
+	url = https://www.kryptic.sh/projects/buffr/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -15,13 +15,13 @@ pkgbase = buffr-bin
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = libglvnd
-	provides = buffr=0.14.17
+	provides = buffr=0.15.0
 	conflicts = buffr
 	options = !strip
 	options = !debug
-	source_x86_64 = buffr-0.14.17-x86_64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v0.14.17/buffr-0.14.17-x86_64.tar.gz
-	sha256sums_x86_64 = a7fc3ef87b419e2f191e29eea174ac5522a36d37fb22b26103d08d43b6b6aff9
-	source_aarch64 = buffr-0.14.17-aarch64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v0.14.17/buffr-0.14.17-aarch64.tar.gz
-	sha256sums_aarch64 = 93be35592a88bb820bfe8dacb694170544e203e4f08537d7a64e76b96e09f9d9
+	source_x86_64 = buffr-0.15.0-x86_64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v0.15.0/buffr-0.15.0-x86_64.tar.gz
+	sha256sums_x86_64 = c059fc44c4eddf5ebac0a5a4181df9c484d36e8f1701f81830507e9114bf674f
+	source_aarch64 = buffr-0.15.0-aarch64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v0.15.0/buffr-0.15.0-aarch64.tar.gz
+	sha256sums_aarch64 = f35073f6d3d9bf5850b7951d5812cd1e2f5ba02ed93e564abcaf2dd3bd20fdea
 
 pkgname = buffr-bin

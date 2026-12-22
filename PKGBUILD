@@ -1,16 +1,19 @@
-# Maintainer: kryptic.sh <hello at kryptic dot sh>
+# Maintainer: mxaddict <mxaddict@kryptic.sh>
 #
 # Auto-generated. Source: https://github.com/kryptic-sh/buffr
 # Edits made directly to the AUR repo will be overwritten on the next
 # release. To change this PKGBUILD, edit `pkg/aur/PKGBUILD-bin.in` in
-# the upstream repo and let `.github/workflows/aur.yml` republish.
+# the upstream repo and let the `aur-bin` job of `.github/workflows/ci.yml`
+# republish. kryptic-sh/actions' aur-bin fills in the placeholders: the
+# version and checksums from the release, the rest from the `buffr`
+# package's Cargo.toml.
 pkgname=buffr-bin
 _pkgname=buffr
-pkgver=0.14.17
+pkgver=0.15.0
 pkgrel=1
-pkgdesc="Vim-inspired browser. Native, GPU-accelerated. Rust + CEF. (binary release)"
+pkgdesc="Vim-inspired, GPU-accelerated web browser built on CEF (binary release)"
 arch=('x86_64' 'aarch64')
-url="https://buffr.kryptic.sh/"
+url="https://www.kryptic.sh/projects/buffr/"
 license=('MIT')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
@@ -23,8 +26,8 @@ options=(!strip !debug)
 
 source_x86_64=("buffr-${pkgver}-x86_64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v${pkgver}/buffr-${pkgver}-x86_64.tar.gz")
 source_aarch64=("buffr-${pkgver}-aarch64.tar.gz::https://github.com/kryptic-sh/buffr/releases/download/v${pkgver}/buffr-${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('a7fc3ef87b419e2f191e29eea174ac5522a36d37fb22b26103d08d43b6b6aff9')
-sha256sums_aarch64=('93be35592a88bb820bfe8dacb694170544e203e4f08537d7a64e76b96e09f9d9')
+sha256sums_x86_64=('c059fc44c4eddf5ebac0a5a4181df9c484d36e8f1701f81830507e9114bf674f')
+sha256sums_aarch64=('f35073f6d3d9bf5850b7951d5812cd1e2f5ba02ed93e564abcaf2dd3bd20fdea')
 
 package() {
     local _arch
@@ -52,4 +55,21 @@ package() {
     install -Dm644 "$pkgdir/opt/buffr/buffr.png" \
         "$pkgdir/usr/share/icons/hicolor/512x512/apps/buffr.png"
     rm "$pkgdir/opt/buffr/buffr.desktop" "$pkgdir/opt/buffr/buffr.png"
+
+    # The completions and man page ship inside the tarball too.
+    install -Dm644 "$pkgdir/opt/buffr/completions/buffr.bash" \
+        "$pkgdir/usr/share/bash-completion/completions/buffr"
+    install -Dm644 "$pkgdir/opt/buffr/completions/_buffr" \
+        "$pkgdir/usr/share/zsh/site-functions/_buffr"
+    install -Dm644 "$pkgdir/opt/buffr/completions/buffr.fish" \
+        "$pkgdir/usr/share/fish/vendor_completions.d/buffr.fish"
+    install -Dm644 "$pkgdir/opt/buffr/man/buffr.1" \
+        "$pkgdir/usr/share/man/man1/buffr.1"
+    rm "$pkgdir/opt/buffr/completions/buffr.bash" \
+        "$pkgdir/opt/buffr/completions/_buffr" \
+        "$pkgdir/opt/buffr/completions/buffr.fish" \
+        "$pkgdir/opt/buffr/man/buffr.1"
+    rmdir "$pkgdir/opt/buffr/completions" "$pkgdir/opt/buffr/man"
+    install -Dm644 "$pkgdir/opt/buffr/LICENSE" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
