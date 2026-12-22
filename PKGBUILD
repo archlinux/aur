@@ -4,7 +4,7 @@
 # Contributor: Samuel Walladge <samuel at swalladge dot net>
 
 pkgname=tagspaces-bin
-pkgver=6.15.1
+pkgver=6.15.2
 pkgrel=1
 pkgdesc="An offline, open source, document manager with tagging support"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=("${pkgname%-bin}")
 
 source=("https://github.com/tagspaces/tagspaces/releases/download/v$pkgver/${pkgname%-bin}-linux-amd64-$pkgver.deb")
 
-sha256sums=('62cc9533c2df9268d188894b8f77769e38552dd7bd7977c8337f4f073b6e0420')
+sha256sums=('d9a1c31a4dd3693c53577432d0020de2393fc14304e2ec79874acd83cdf5ec8a')
 
 package() {
   bsdtar -xvf data.tar.xz -C "$pkgdir/"
