@@ -2,7 +2,7 @@
 
 pkgname=crum-bs-bin
 _pkgname=crumbs
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Find and remove app leftovers, caches and system bloat (static binary)"
 arch=('x86_64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 # unpacks it to $_pkgname-$pkgver/, so the binary has a different name.
 source=("$_pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
 source_x86_64=("$_pkgname-$pkgver-$CARCH-linux-musl::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$CARCH-linux-musl")
-sha256sums=('d35c6e5b76c4341dfd2b33ffc1127609206bb339c4c13cf1de15e413d0310ff8')
-sha256sums_x86_64=('7e151800d41ba2f339c343dc5f28afe7662c1149ceb2adad20b9a2ee88381657')
+sha256sums=('c62256327b6879fcf781bdce03dfc6f9fb47b4b574ccff62a2b365733b207255')
+sha256sums_x86_64=('873ec7f3e7d6b2d539e30bfe495dcdcc5815acda29dc11ba6fc58a25061d84e4')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -37,4 +37,5 @@ package() {
     install -Dm644 packaging/systemd/crumbs-upkeep.service "$pkgdir/usr/lib/systemd/user/crumbs-upkeep.service"
     install -Dm644 packaging/systemd/crumbs-upkeep.timer "$pkgdir/usr/lib/systemd/user/crumbs-upkeep.timer"
     install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/crumbs" uq/pages/crumbs/*
+    install -Dm644 -t "$pkgdir/usr/share/uq/diag" uq/diag/*.toml
 }
