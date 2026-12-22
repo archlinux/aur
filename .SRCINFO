@@ -1,6 +1,6 @@
 pkgbase = flycast-git
 	pkgdesc = Sega Dreamcast, Naomi, and Atomiswave emulator
-	pkgver = 2.7.r3.gd5e74ad
+	pkgver = 2.7.r125.g6c97987
 	pkgrel = 1
 	url = https://github.com/flyinghead/flycast
 	arch = x86_64
