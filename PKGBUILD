@@ -2,7 +2,7 @@
 # Stamped by aur/release.sh at a release, which fills the placeholders.
 
 pkgname=d2launcher
-pkgver=5.3.0
+pkgver=5.3.1
 pkgrel=1
 pkgdesc='Diablo II launcher for Linux, with Median XL, tweaks and Wine'
 # The Wine it downloads is x86_64.
@@ -25,7 +25,7 @@ optdepends=(
     'vulkan-driver: the tweak D2Stats'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('68f6ee14d6d670dc8ac244f42cb649cf1bdf3598accccba2151cdd321f64ca47')
+sha256sums=('f1ee1d56e29a847702c01f877920ba81269e452cb64ec834381d565864485375')
 
 package() {
     cd "${pkgname}-${pkgver}"
