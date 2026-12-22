@@ -1,0 +1,24 @@
+pkgbase = dionysos-glass-bin
+	pkgdesc = Discord in a Rust window (fork of Dorion, CEF) with Vencord built in and a frosted glass theme
+	pkgver = 7.1.0.r5
+	pkgrel = 1
+	url = https://github.com/PIWI10/dionysos-glass
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = gtk3
+	depends = nss
+	depends = alsa-lib
+	depends = mesa
+	depends = libayatana-appindicator
+	depends = libxkbcommon-x11
+	optdepends = xdg-desktop-portal: screen sharing on Wayland
+	provides = dionysos-glass
+	conflicts = dionysos-glass
+	options = !strip
+	options = !debug
+	source = dionysos-glass-7.1.0.r5.tar.gz::https://github.com/PIWI10/dionysos-glass/releases/download/glass-7.1.0-r5/dionysos-glass-linux-x86_64.tar.gz
+	source = dionysos-glass-7.1.0.r5.desktop::https://raw.githubusercontent.com/PIWI10/dionysos-glass/glass-7.1.0-r5/packaging/dionysos-glass.desktop
+	sha256sums = 906525ad7001d3eee38389217474355cfda468e462bc0561e4c512fd1da40091
+	sha256sums = c1915ce2ed9ef18bef12f28ab209cc139aacdefc53aec4af06918f7dcf902c2d
+
+pkgname = dionysos-glass-bin
