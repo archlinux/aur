@@ -25,7 +25,7 @@ package() {
   cd "${srcdir}/bliss-${pkgver}"
   for _arch in ${_architectures}; do
     DESTDIR="$pkgdir" cmake --build build-${_arch} --target install
-    rm "$pkgdir"/usr/${_arch}/bin/*.exe
+    #rm "$pkgdir"/usr/${_arch}/bin/*.exe
     ${_arch}-strip --strip-unneeded "$pkgdir"/usr/${_arch}/bin/*.dll
     ${_arch}-strip -g "$pkgdir"/usr/${_arch}/lib/*.a
   done
