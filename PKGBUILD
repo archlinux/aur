@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ectool-rs
-pkgver=0.2.0
-pkgrel=2
+pkgver=0.3.1
+pkgrel=1
 pkgdesc="Reusable flashing and UniLog tools for EigenComm cellular chips"
 arch=($CARCH)
 url="https://github.com/yuzhan-tech/ectool"
@@ -27,7 +27,7 @@ backup=()
 options=('!lto')
 install=
 source=("${pkgname%-rs}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('e0837e194221ac8b0f6d351f32be5cea364b9275faa0a2ce26ebc987445a3fe0')
+sha256sums=('79078ff6a8caace6536544c5eecc0e0ff3ab533f397e6637c18db4e4228cf6e2')
 
 prepare() {
     git -C "${srcdir}/${pkgname%-rs}" clean -dfx
