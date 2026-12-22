@@ -9,7 +9,7 @@ pkgname=('authentik-cli-bin'
          'authentik-sysd-bin'
          'libpam-authentik-bin' 
          'libnss-authentik-bin')
-pkgver=0.75.1
+pkgver=0.81.0
 pkgrel=1
 url="https://github.com/goauthentik/platform"
 license=('MIT')
@@ -38,18 +38,18 @@ source_aarch64=("authentik-agent.deb::https://pkg.goauthentik.io/pool/main/a/aut
 sha256sums=('16e52ff7d18c8aa97edc8f0b06da0ac0f45f4a87ca0ce3a8cf700b5477cfaf57'
             '1db5d2f9fb1d5d6e5f9cca34e58f1b3b9f55e161d478c76198a4889dfca9fada'
             'ce6e0895be72586d3944c2b1efdffc3ee16d9e8897690a07f44be733d19b77cf')
-sha256sums_x86_64=('2bdcfcf9afd455e8dc7d53aa4dad96160b8bcf110cef77af668712d1159a2e45'
-                   '4bd54798dfaddd797251e05578238716bffdb5dcc664f784f2d2d2a9f85f9fe0'
-                   'e701a765f76a0d3c56b126eb5c2950db56e1ce7a11f33acc0578a30e7bfe9551'
-                   'c993d89cb65658e02c4e246a3e64cc82375ae46375a6733a5e8f9b1930884674'
-                   '430e1f32659abd8d6d5a1f86829b0cddc8cd1b0fc51edfd6123e215b27240e4d'
-                   'ee60d9876e9dce7ab580cacab4ea9f2757e951d1db15adecb23a8b3c45dd2dfc')
-sha256sums_aarch64=('2bdcfcf9afd455e8dc7d53aa4dad96160b8bcf110cef77af668712d1159a2e45'
-                    '4bd54798dfaddd797251e05578238716bffdb5dcc664f784f2d2d2a9f85f9fe0'
-                    'e701a765f76a0d3c56b126eb5c2950db56e1ce7a11f33acc0578a30e7bfe9551'
-                    'c993d89cb65658e02c4e246a3e64cc82375ae46375a6733a5e8f9b1930884674'
-                    '430e1f32659abd8d6d5a1f86829b0cddc8cd1b0fc51edfd6123e215b27240e4d'
-                    'ee60d9876e9dce7ab580cacab4ea9f2757e951d1db15adecb23a8b3c45dd2dfc')
+sha256sums_x86_64=('98831bc8aaf638208887aead17004e1b4fb713f62227a3270eba6557e3013211'
+                   'a407474c4fbd049a68e4102a76babde966963198299018590fe115837b41f6b0'
+                   'bc2819e8aa5b23793f01eb815a93a20211c6b39e47db89421d0d7774dd5b1d09'
+                   '87c50c3d2fac1d328a17d0e58afb7ad1940d26fdd463c4ec448f81b230d8e534'
+                   '25765940bf0e2a86ca65240699743beb5163cd2df32a26ae89c6b6fb517b9b52'
+                   'a03cfd90140a5d6f41c41a481ee4e990fc5796c30a05bdf1829b9abf6c546b1c')
+sha256sums_aarch64=('98831bc8aaf638208887aead17004e1b4fb713f62227a3270eba6557e3013211'
+                    'a407474c4fbd049a68e4102a76babde966963198299018590fe115837b41f6b0'
+                    'bc2819e8aa5b23793f01eb815a93a20211c6b39e47db89421d0d7774dd5b1d09'
+                    '87c50c3d2fac1d328a17d0e58afb7ad1940d26fdd463c4ec448f81b230d8e534'
+                    '25765940bf0e2a86ca65240699743beb5163cd2df32a26ae89c6b6fb517b9b52'
+                    'a03cfd90140a5d6f41c41a481ee4e990fc5796c30a05bdf1829b9abf6c546b1c')
 
 noextract=('authentik-agent.deb'
            'authentik-agent-desktop.deb'
