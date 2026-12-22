@@ -4,7 +4,7 @@
 
 pkgname=gnome-shell-extension-zorin-taskbar
 _name=zorin-taskbar
-pkgver=69.2
+pkgver=74.2.1
 pkgrel=1
 pkgdesc="Various settings and changes for the panel in Zorin Desktop."
 arch=('any')
@@ -14,8 +14,8 @@ depends=('gnome-shell')
 options=('!emptydirs' '!strip')
 install=${pkgname}.install
 source=(${_name}-${pkgver}.tar.gz::https://github.com/ZorinOS/${_name}/archive/refs/tags/${pkgver}.tar.gz)
-md5sums=('3eaeeb4101b35854ac536c7a25bd5057')
-sha256sums=('f26736ec301eed9bffee34ca8493b2cf014c95618caf611d9e6c5d669f384a57')
+md5sums=('1e36d3a131e943c950848654b215d312')
+sha256sums=('1bce0bc978f815395079b000634df8095af8b53989129d92ed8531d7a5adfe17')
 
 build() {
   cd "${srcdir}"/${_name}-${pkgver}

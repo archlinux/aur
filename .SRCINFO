@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-zorin-taskbar
 	pkgdesc = Various settings and changes for the panel in Zorin Desktop.
-	pkgver = 69.2
+	pkgver = 74.2.1
 	pkgrel = 1
 	url = https://github.com/ZorinOS/zorin-taskbar
 	install = gnome-shell-extension-zorin-taskbar.install
@@ -9,8 +9,8 @@ pkgbase = gnome-shell-extension-zorin-taskbar
 	depends = gnome-shell
 	options = !emptydirs
 	options = !strip
-	source = zorin-taskbar-69.2.tar.gz::https://github.com/ZorinOS/zorin-taskbar/archive/refs/tags/69.2.tar.gz
-	md5sums = 3eaeeb4101b35854ac536c7a25bd5057
-	sha256sums = f26736ec301eed9bffee34ca8493b2cf014c95618caf611d9e6c5d669f384a57
+	source = zorin-taskbar-74.2.1.tar.gz::https://github.com/ZorinOS/zorin-taskbar/archive/refs/tags/74.2.1.tar.gz
+	md5sums = 1e36d3a131e943c950848654b215d312
+	sha256sums = 1bce0bc978f815395079b000634df8095af8b53989129d92ed8531d7a5adfe17
 
 pkgname = gnome-shell-extension-zorin-taskbar
