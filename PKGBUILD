@@ -1,8 +1,8 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/boxd-cli-bin
 pkgname=boxd-cli-bin
-pkgver=0.3.12
-pkgrel=2
+pkgver=0.3.13
+pkgrel=1
 pkgdesc=External\ CLI\ for\ managing\ boxd\ cloud\ VMs
 arch=(x86_64 aarch64 )
 url=https://boxd.sh/
@@ -18,12 +18,12 @@ validpgpkeys=()
 install=boxd-cli-bin.install
 source=(LICENSE )
 sha256sums=('7f5da622099b2595235408e5130e231f74b8a4d6972fd0d5234be963f5baa247')
-sha256sums_x86_64=('f8be39405897ac8cba9702672c31bfd47e463623c87333ffa1fda9f971d22725')
-sha256sums_aarch64=('e5e061d4422c33f993cfc1155b8199c523c3d420066a3d9a0169e1ef44d51a26')
-source_x86_64=(boxd-cli-bin-0.3.12-x86_64::https://boxd.sh/downloads/cli/boxd-linux-amd64 )
-source_aarch64=(boxd-cli-bin-0.3.12-aarch64::https://boxd.sh/downloads/cli/boxd-linux-arm64 )
+sha256sums_x86_64=('5fcda4a1d04ca6d9eefb5ec4c2556e8403b9a48dea8ad5735795185112f173a4')
+sha256sums_aarch64=('eeca29a63f186fced253bbf7e89824b7526d14ea8fbd213f11febb313b89c103')
+source_x86_64=(boxd-cli-bin-0.3.13-x86_64::https://boxd.sh/downloads/cli/boxd-linux-amd64 )
+source_aarch64=(boxd-cli-bin-0.3.13-aarch64::https://boxd.sh/downloads/cli/boxd-linux-arm64 )
 
-_binary_source_path=boxd-cli-bin-0.3.12-\*
+_binary_source_path=boxd-cli-bin-0.3.13-\*
 _install_bin_path=/usr/bin/boxd
 _wrapper_source_path=''
 _wrapper_install_path=''
