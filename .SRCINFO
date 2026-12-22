@@ -1,0 +1,17 @@
+pkgbase = open-wallpaper-engine-bin
+	pkgdesc = Open source scene renderer, mostly for linux.
+	pkgver = 0.4.3
+	pkgrel = 1
+	url = https://github.com/waywallen/open-wallpaper-engine
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	depends = waywallen-bin
+	conflicts = open-wallpaper-engine
+	noextract = open-wallpaper-engine-bin-0.4.3.zip
+	options = !strip
+	options = !debug
+	source = open-wallpaper-engine-bin-0.4.3.zip::https://github.com/waywallen/open-wallpaper-engine/releases/download/v0.4.3/open-wallpaper-engine-0.4.3-linux-x86_64.zip
+	sha256sums = ff6e85cca59acd1780b4e1bfeccd945e25f7ea4488f8518fb6201c89cd1a4ec9
+
+pkgname = open-wallpaper-engine-bin
