@@ -3,7 +3,7 @@
 # For the AUR. libghostty-vt is the pinned archive in the source tree
 # (packaging/libghostty-vt), installed privately in /usr/lib/flickterm.
 pkgname=flickterm
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='Cross-platform terminal app powered by libghostty and GTK4'
 arch=('x86_64' 'aarch64')
@@ -12,10 +12,11 @@ license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'OFL-1.1')
 depends=('gtk4' 'libadwaita' 'libpeas-2' 'gtk4-layer-shell' 'pango' 'libx11' 'glib2')
 makedepends=('meson' 'gobject-introspection')
 checkdepends=('desktop-file-utils' 'appstream' 'python')
-optdepends=('python-gobject: plugins in Python')
+optdepends=('python-gobject: plugins in Python'
+            'curl: install plugins from Preferences')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 # The AUR's copy has the checksum (.github/workflows/packages.yml).
-sha256sums=('22ba893f38b66f728a4a3aa9eaae3e90909d00badc798d5bf99b13c17173f4ea')
+sha256sums=('afdf73c6c993315ef4f2032ca3d02a0cea062e08a626c69fe56527a2364b8c47')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -33,5 +34,4 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   meson install -C build --destdir "$pkgdir"
-  rm -f "$pkgdir/usr/lib/$pkgname/libflickterm-plugin-1.so"
 }
