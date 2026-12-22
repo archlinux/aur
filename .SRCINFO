@@ -1,10 +1,11 @@
 pkgbase = rats-search-bin
 	pkgdesc = BitTorrent P2P multi-platform search engine for Desktop and Web servers with integrated torrent client.
-	pkgver = 2.3.7
-	pkgrel = 2
+	pkgver = 2.3.8
+	pkgrel = 1
 	url = https://github.com/librats/rats-search
 	arch = x86_64
 	license = MIT
+	makedepends = imagemagick
 	makedepends = imagemagick
 	depends = libx11
 	depends = libglvnd
@@ -22,12 +23,12 @@ pkgbase = rats-search-bin
 	depends = xcb-util-cursor
 	depends = xcb-util-image
 	depends = pcre2
-	provides = rats-search=2.3.7
+	provides = rats-search=2.3.8
 	conflicts = rats-search
-	source = rats-search-2.3.7-x86_64.AppImage::https://github.com/librats/rats-search/releases/download/v2.3.7/RatsSearch-Linux-x64-v2.3.7.AppImage
-	source = LICENSE-2.3.7::https://raw.githubusercontent.com/librats/rats-search/v2.3.7/LICENSE
+	source = rats-search-2.3.8-x86_64.AppImage::https://github.com/librats/rats-search/releases/download/v2.3.8/RatsSearch-Linux-x64-v2.3.8.AppImage
+	source = LICENSE-2.3.8::https://raw.githubusercontent.com/librats/rats-search/v2.3.8/LICENSE
 	source = rats-search.sh
-	sha256sums = 1efe7f80d908af28799c1367395e7f809b1d65a32002b3462b31373bc2563aa5
+	sha256sums = c65d2459adef5145fc462740f69c2455c2c10d74bf66e792bfebce85e4e85cc9
 	sha256sums = fa6a25af037d88ee811669579da9674e5694611599600b11e691115054f6fe2f
 	sha256sums = 11bcb7be9276fdd5bf485e04d3fc589c1dbc6a08c1812451cc93f804ae606645
 

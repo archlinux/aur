@@ -2,8 +2,8 @@
 _appname=ratssearch
 pkgname="${_appname//ss/s-s}-bin"
 _pkgname=RatsSearch
-pkgver=2.3.7
-pkgrel=2
+pkgver=2.3.8
+pkgrel=1
 pkgdesc="BitTorrent P2P multi-platform search engine for Desktop and Web servers with integrated torrent client."
 arch=('x86_64')
 url="https://github.com/librats/rats-search"
@@ -36,30 +36,21 @@ source=(
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/librats/rats-search/v${pkgver}/LICENSE"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('1efe7f80d908af28799c1367395e7f809b1d65a32002b3462b31373bc2563aa5'
-			'fa6a25af037d88ee811669579da9674e5694611599600b11e691115054f6fe2f'
-			'11bcb7be9276fdd5bf485e04d3fc589c1dbc6a08c1812451cc93f804ae606645')
+sha256sums=('c65d2459adef5145fc462740f69c2455c2c10d74bf66e792bfebce85e4e85cc9'
+            'fa6a25af037d88ee811669579da9674e5694611599600b11e691115054f6fe2f'
+            '11bcb7be9276fdd5bf485e04d3fc589c1dbc6a08c1812451cc93f804ae606645')
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${srcdir}/squashfs-root/usr/share/icons/hicolor/512x512/apps/${_appname}.png"
-	local _size _max _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _size = 16; _size <= _max; _size *= 2 )); do
-		_sizes+=("$_size")
-		if (( _size <= 64 && _size * 3 / 2 <= _max )); then
-			_sizes+=("$((_size * 3 / 2))")
-		fi
-	done
-	for _size in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps"
-		magick "${_src}" \
-			-background none \
-			-filter Lanczos \
-			-resize "${_size}x${_size}^" \
-			-gravity center \
-			-extent "${_size}x${_size}" \
-			-strip \
-			-define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/${pkgname%-bin}.png"
+	_src="${srcdir}/squashfs-root/usr/share/icons/hicolor/512x512/apps/${_appname}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%w' "${_src}[0]") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 22 24 32 48 64 96 128 192 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "${_src}[0]" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
