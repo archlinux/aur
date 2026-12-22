@@ -2,7 +2,7 @@
 # https://github.com/SimonSchubert/LinuxCommandLibrary
 
 pkgname=lcl-gui-bin
-pkgver=4.9.2
+pkgver=4.9.3
 pkgrel=1
 pkgdesc='Linux command reference and cheat sheets - native Qt desktop application'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,6 @@ depends=(
   'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
-  # The Kotlin/Native runtime links libcrypt.so.1; Arch ships libcrypt.so.2.
-  'libxcrypt-compat'
   'qt6-base'
   'qt6-declarative'
   'qt6-svg'
@@ -38,14 +36,13 @@ options=('!strip')
 _base="https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v${pkgver}"
 source_x86_64=("LinuxCommandLibrary-${pkgver}-linux-gui-x86_64.tar.gz::${_base}/LinuxCommandLibrary-${pkgver}-linux-gui-x86_64.tar.gz")
 source_aarch64=("LinuxCommandLibrary-${pkgver}-linux-gui-aarch64.tar.gz::${_base}/LinuxCommandLibrary-${pkgver}-linux-gui-aarch64.tar.gz")
-sha256sums_x86_64=('180126306a94ea76fd651c66060edcb6dc0571ff32fa41af52077e60462d0467')
-sha256sums_aarch64=('e494c865f4c743dd4761ca9e5f57232f1fdce2f7e1b670af67a7b22a75939a61')
+sha256sums_x86_64=('1590d653a7ae79fa12a16ebba5b6873562b3a8607598537aba1c1b573f52f5d8')
+sha256sums_aarch64=('8fec6fc184228b45561ffa3880441d24e685eec8885447d0de839a47b432a233')
 
 package() {
     cd "${srcdir}/lcl-gui-${pkgver}"
 
     install -Dm755 bin/lcl-gui "${pkgdir}/usr/bin/lcl-gui"
-    install -Dm755 lib/liblcl.so "${pkgdir}/usr/lib/liblcl.so"
 
     install -dm755 "${pkgdir}/usr/share/lcl"
     cp -r share/lcl/assets "${pkgdir}/usr/share/lcl/assets"
