@@ -1,6 +1,6 @@
 # Maintainer: Christian Holme (Nordwin) <hcmh [at] mailbox [dot] org>
 pkgname=systemrescue-systemd-boot
-pkgver="13.03"
+pkgver="13.04"
 pkgrel=1
 pkgdesc="SystemRescue as systemd-boot loader entry"
 url="https://www.system-rescue.org/"
@@ -15,7 +15,7 @@ source=(
 )
 noextract=(systemrescue-"${pkgver}"-amd64.iso)
 
-sha256sums=('b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891'
+sha256sums=('0bceef177de6a39b7088a2625ab9100b953470d02948a03fe81f5ee9dba68938'
             '3069828b2396c65e2ba23d0639ddf6eb50d543f30c57ac019d5a07135c0f93f3')
 
 prepare() {
