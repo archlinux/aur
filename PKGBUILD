@@ -4,21 +4,23 @@
 # tools/aur_update.sh VERSION after a release is published, then copy this file and .SRCINFO to the AUR repository.
 
 pkgname=blite-bin
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='A console text editor with the keys and behavior of BRIEF 3.1, the DOS programmer'"'"'s editor'
 arch=('x86_64' 'aarch64')
-url='https://github.com/archfrog/Blite'
+url='https://brief-editor.org'
+# The home page above is not where the releases are: they are on GitHub.
+_releases='https://github.com/archfrog/Blite/releases/download'
 license=('GPL-3.0-or-later')
 provides=('blite')
 conflicts=('blite' 'blite-git')
 optdepends=('wl-clipboard: share the scrap with the clipboard on Wayland'
             'xclip: share the scrap with the clipboard on X11')
 options=('!strip' '!debug')
-source_x86_64=("$url/releases/download/v$pkgver/blite-$pkgver-linux-x64.tar.gz")
-source_aarch64=("$url/releases/download/v$pkgver/blite-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('e146f9b979699bf34324a91a8ba6650a7cd809dea5ffd67f9227993aaa04af8a')
-sha256sums_aarch64=('b85ed9afb281a1ac877dc45a004c452f7ed74baf99b7bd1df1bb7dc0a564f064')
+source_x86_64=("$_releases/v$pkgver/blite-$pkgver-linux-x64.tar.gz")
+source_aarch64=("$_releases/v$pkgver/blite-$pkgver-linux-arm64.tar.gz")
+sha256sums_x86_64=('f7b9339d85a924759e42192e66457c055ecac1493ff8d2d87454f63efc8cf06a')
+sha256sums_aarch64=('37931ff13f40faec45de4018ad02c956f7d359d16ab0c480501ce27070d06332')
 
 package()
 {
