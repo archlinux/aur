@@ -1,0 +1,35 @@
+pkgbase = lwpe-ng-git
+	pkgdesc = use steam's wallpaperengine on linux (community fork with pending upstream fixes)
+	pkgver = r796.142e424
+	pkgrel = 1
+	url = https://github.com/AakrishtSP/lwpe-ng
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = cmake
+	makedepends = sdl2
+	makedepends = glm
+	makedepends = wayland-protocols
+	makedepends = xorg-xrandr
+	depends = lz4
+	depends = ffmpeg
+	depends = mpv
+	depends = glfw
+	depends = glew
+	depends = freeglut
+	depends = libpulse
+	depends = libcups
+	depends = at-spi2-core
+	depends = nss
+	depends = libxcomposite
+	depends = libxdamage
+	depends = nspr
+	provides = linux-wallpaperengine
+	conflicts = linux-wallpaperengine
+	conflicts = linux-wallpaperengine-git
+	conflicts = linux-wallpaperengine-ng-git
+	replaces = linux-wallpaperengine-ng-git
+	source = lwpe-ng-git::git+https://github.com/AakrishtSP/lwpe-ng.git#branch=main
+	sha512sums = SKIP
+
+pkgname = lwpe-ng-git
