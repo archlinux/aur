@@ -1,0 +1,26 @@
+pkgbase = antigravity-server-bin
+	pkgdesc = Headless server and browser dashboard for Antigravity Account Manager
+	pkgver = 5.0.8
+	pkgrel = 1
+	url = https://github.com/lbjlaq/Antigravity-Manager
+	install = antigravity-server-bin.install
+	arch = x86_64
+	license = custom:CC-BY-NC-SA-4.0
+	depends = glibc
+	depends = gcc-libs
+	depends = glib2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	provides = antigravity-server
+	conflicts = antigravity-server
+	options = !strip
+	source = LICENSE
+	source = antigravity-server.service
+	sha256sums = 6f0afc78b16f446941c6201dcc0a53e1d19dcb96b9fc2ccb497b1bf029aa3512
+	sha256sums = 4b47d86e60e697f8dc4e02f9430f26adea4e4ace4d2beac25d0c10013af9011a
+	source_x86_64 = antigravity-server-bin-5.0.8-x86_64.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.8/antigravity-server-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ac68e620ff3360cf5208611e3d7820acb51d44cd0d59609da648c1f4240c8678
+
+pkgname = antigravity-server-bin

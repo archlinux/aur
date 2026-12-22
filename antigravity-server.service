@@ -1,0 +1,13 @@
+[Unit]
+Description=Antigravity Server (headless)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/antigravity-server
+Environment=ABV_BIND_LOCAL_ONLY=1
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

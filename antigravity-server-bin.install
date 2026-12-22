@@ -1,0 +1,32 @@
+post_install() {
+    echo ":: Packaging issues? Report at: https://github.com/theorangeguo/aur-packages"
+    echo ::\ Enable\ and\ start\ the\ user\ service:
+    echo \ \ \ systemctl\ --user\ enable\ --now\ antigravity-server.service
+    echo ::\ Web\ UI:\ http://127.0.0.1:8045\ \(API\ key\ is\ configured\ via\ upstream\ config/env\)
+    echo ::\ The\ unit\ sets\ ABV_BIND_LOCAL_ONLY=1\;\ override\ with:\ systemctl\ --user\ edit\ antigravity-server.service
+    echo ::\ To\ keep\ the\ service\ running\ without\ an\ active\ login\ session:\ loginctl\ enable-linger\ \$USER
+    echo ""
+    echo ":: Service Management"
+    echo "   > User Level (Recommended):"
+    echo "     systemctl --user enable --now antigravity-server.service"
+    echo "   > System Level:"
+    echo "     (System Service is not available for this package)"
+}
+
+post_upgrade() {
+    echo ":: Service Management"
+    echo "   > User Level:"
+    echo "     systemctl --user daemon-reload"
+    echo "     systemctl --user restart antigravity-server.service"
+    echo "   > System Level:"
+    echo "     (System Service is not available for this package)"
+}
+
+post_remove() {
+    echo ":: Service Management"
+    echo "   > User Level:"
+    echo "     The service file has been removed. Stop the service if running:"
+    echo "     systemctl --user stop antigravity-server.service"
+    echo "   > System Level:"
+    echo "     (System Service is not available for this package)"
+}
