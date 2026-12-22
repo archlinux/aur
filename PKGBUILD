@@ -2,7 +2,7 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ checkdepends=('jq' 'iproute2' 'openssl' 'dbus' 'git' 'nodejs' 'fish' 'zsh' 'proc
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a6cd08a8bf4e76e67c2cf9cb2889d122229b63f0ac8c8b3a8d18a58536519159')
+sha256sums=('64bfc7afbfd26b64e3e31c592e40dd29854c478e25a644c972cd46d2efd81a55')
 
 build() {
   cd "$pkgname-$pkgver/core"
