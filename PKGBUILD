@@ -12,6 +12,7 @@ arch=('x86_64' 'aarch64')
 url='https://github.com/deeadly137/caelestia-plugins'
 license=('GPL-3.0-only')
 depends=(
+    'caelestia-lib'
     'caelestia-cli'
     'git'
     'quickshell-git'
