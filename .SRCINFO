@@ -1,44 +1,111 @@
 pkgbase = x3d-toggle
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
-	url = https://github.com/X3D-Toggle/x3d-toggle-main
+	url = https://github.com/X3D-Toggle/x3d-toggle
 	arch = x86_64
 	license = GPL-3.0-or-later
-	makedepends = clang
-	makedepends = llvm
-	makedepends = make
 	makedepends = bpf
-	makedepends = libbpf
-	makedepends = pkgconf
+	makedepends = clang
+	makedepends = cmake
+	makedepends = go
 	makedepends = glib2-devel
 	makedepends = gtk4
+	makedepends = kirigami
+	makedepends = layer-shell-qt
 	makedepends = libadwaita
+	makedepends = libbpf
+	makedepends = libplasma
+	makedepends = llvm
+	makedepends = make
+	makedepends = openssl
+	makedepends = pkgconf
+	makedepends = plasma-workspace
+	makedepends = qt6-base
+	makedepends = qt6-declarative
+	makedepends = qt6-svg
 	options = !strip
 	options = !lto
-	source = x3d-toggle-2.1.1.tar.gz::https://github.com/X3D-Toggle/x3d-toggle-main/archive/refs/tags/v2.1.1.tar.gz
-	sha256sums = a7a3424b3a6c2519b1c3dca7e2ada88e25b598f54b2aaccce5d01144e4513e90
+	source = x3d-toggle-2.2.0.tar.gz::https://github.com/X3D-Toggle/x3d-toggle/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = 3682f863a18cbdd6b021b35f12364c52979b5ed186dd5f407ea943eabd83656f
 
 pkgname = x3d-toggle
-	pkgdesc = AMD Ryzen X3D V-Cache CCD priority optimizer daemon and CLI (POSIX C / eBPF)
+	pkgdesc = AMD Ryzen X3D V-Cache optimizer runtime service and CLI with XUI
 	install = x3d-toggle.install
 	depends = glibc
+	depends = hicolor-icon-theme
 	depends = libbpf
+	depends = openssl
 	depends = systemd-libs
-	optdepends = x3d-toggle-gui: GTK4/libadwaita desktop dashboard
-	optdepends = polkit: Passwordless x3d-toggle group service control
-	optdepends = ethtool: NIC IRQ coalescing tuning
-	optdepends = gzip: Diagnostic session log archiving
+	optdepends = x3d-toggle-dev: developer audit and debug observer payload
+	optdepends = x3d-toggle-web: HTTPS remote UI
+	optdepends = x3d-toggle-gtk4: GTK4/libadwaita dashboard with Zenity
+	optdepends = x3d-toggle-qt6: Qt6 dashboard with KDialog and native SNI
+	optdepends = x3d-toggle-plasmoid: optional native KDE Plasma 6 system tray applet
+	optdepends = polkit: interactive authorization for dangerous IPC classes
+	optdepends = ethtool: NIC IRQ coalescing inspection
+	optdepends = gzip: diagnostic session log archiving
+	provides = x3d-toggle-common
+	conflicts = x3d-toggle-common
+	replaces = x3d-toggle-common
 	backup = etc/x3d-toggle.d/settings.conf
 	backup = etc/x3d-toggle.d/games.conf
 	backup = etc/x3d-toggle.d/irq.conf
 	backup = etc/x3d-toggle.d/networking.conf
 	backup = etc/x3d-toggle.d/advanced.conf
-	backup = etc/x3d-toggle.d/daemon.conf
+	backup = etc/x3d-toggle.d/runtime.conf
 
-pkgname = x3d-toggle-gui
-	pkgdesc = GTK4/libadwaita desktop dashboard for X3D Toggle
-	depends = x3d-toggle=2.1.1-1
+pkgname = x3d-toggle-dev
+	pkgdesc = Developer toolsets and bounded debug observer for X3D Toggle
+	arch = any
+	depends = x3d-toggle=2.2.0-1
+	optdepends = bear: Clang-Tidy compile database generation
+	optdepends = clang: C/C++ compiler diagnostics
+	optdepends = cppcheck: static C analysis
+	optdepends = shellcheck: shell script analysis
+	optdepends = valgrind: memory and descriptor leak checks
+
+pkgname = x3d-toggle-web
+	pkgdesc = HTTPS remote UI for the embedded X3D Toggle backend
+	install = x3d-toggle-web.install
+	depends = x3d-toggle=2.2.0-1
+	depends = openssl
+	optdepends = x3d-toggle-gtk4: native GTK4 dashboard
+	optdepends = x3d-toggle-qt6: native Qt6 dashboard
+
+pkgname = x3d-toggle-gtk4
+	pkgdesc = GTK4/libadwaita dashboard and native Zenity control panel for X3D Toggle
+	depends = x3d-toggle=2.2.0-1
 	depends = gtk4
 	depends = libadwaita
 	optdepends = lact: AMD GPU clocks, voltages, power limits, and fan curves
-	optdepends = corectrl: Application-specific AMD GPU performance profiles
+	optdepends = corectrl: application-specific AMD GPU performance profiles
+	optdepends = y-cruncher: optional integrated CPU/RAM stress and Pi benchmark runner
+	provides = x3d-toggle-ux
+	provides = x3d-toggle-gui
+	conflicts = x3d-toggle-gtk
+	replaces = x3d-toggle-gtk
+
+pkgname = x3d-toggle-qt6
+	pkgdesc = Qt6 dashboard, KDialog, and native StatusNotifierItem tray for X3D Toggle
+	depends = x3d-toggle=2.2.0-1
+	depends = layer-shell-qt
+	depends = qt6-base
+	depends = qt6-svg
+	optdepends = x3d-toggle-plasmoid: native KDE Plasma 6 system tray applet
+	optdepends = lact: AMD GPU clocks, voltages, power limits, and fan curves
+	optdepends = corectrl: application-specific AMD GPU performance profiles
+	optdepends = kdialog: interactive KDE KDialog control panel (x3d-toggle-kdialog)
+	optdepends = y-cruncher: optional integrated CPU/RAM stress and Pi benchmark runner
+	provides = x3d-toggle-ux
+	provides = x3d-toggle-gui
+	conflicts = 
+	replaces = 
+
+pkgname = x3d-toggle-plasmoid
+	pkgdesc = Optional native KDE Plasma 6 system tray Plasmoid for X3D Toggle
+	depends = x3d-toggle=2.2.0-1
+	depends = kirigami
+	depends = libplasma
+	depends = qt6-declarative
+	optdepends = x3d-toggle-qt6: native Qt6 full dashboard launched from the Plasmoid
+	optdepends = x3d-toggle-gtk4: native GTK4 full dashboard launched from the Plasmoid

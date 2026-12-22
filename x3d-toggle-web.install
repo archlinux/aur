@@ -1,0 +1,83 @@
+# shellcheck shell=bash
+
+provision_tls_material() {
+    credential_dir=/etc/x3d-toggle.d/web
+    install -d -m0750 "$credential_dir"
+    # Pacman's sysusers transaction hook runs after package install scripts.
+    if ! id -u x3d-toggle >/dev/null 2>&1 ||
+       ! getent group x3d-toggle >/dev/null 2>&1; then
+        if ! command -v systemd-sysusers >/dev/null 2>&1 ||
+           ! systemd-sysusers \
+                /usr/lib/sysusers.d/x3d-toggle-sysusers.conf; then
+            echo "==> ERROR: Unable to create the x3d-toggle service identity."
+            return 1
+        fi
+    fi
+    if ! id -u x3d-toggle >/dev/null 2>&1 ||
+       ! getent group x3d-toggle >/dev/null 2>&1; then
+        echo "==> ERROR: The x3d-toggle service identity is missing."
+        return 1
+    fi
+    chown root:x3d-toggle "$credential_dir" || return 1
+    chmod 0750 "$credential_dir" || return 1
+
+    if [ ! -f "$credential_dir/backend.crt" ] ||
+       [ ! -f "$credential_dir/backend.key" ]; then
+        if ! openssl req -x509 -newkey rsa:3072 -nodes -days 3650 \
+            -subj "/CN=127.0.0.1" \
+            -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" \
+            -keyout "$credential_dir/backend.key" \
+            -out "$credential_dir/backend.crt" >/dev/null 2>&1; then
+            echo "==> ERROR: Backend TLS generation failed."
+            return 1
+        fi
+        chmod 0600 "$credential_dir/backend.key" || return 1
+        chmod 0644 "$credential_dir/backend.crt" || return 1
+    fi
+
+    if [ ! -f "$credential_dir/server.crt" ] ||
+       [ ! -f "$credential_dir/server.key" ]; then
+        if ! openssl req -x509 -newkey rsa:3072 -nodes -days 3650 \
+            -subj "/CN=127.0.0.1" \
+            -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" \
+            -keyout "$credential_dir/server.key" \
+            -out "$credential_dir/server.crt" >/dev/null 2>&1; then
+            echo "==> ERROR: Remote UI TLS generation failed."
+            return 1
+        fi
+        chmod 0600 "$credential_dir/server.key" || return 1
+        chmod 0644 "$credential_dir/server.crt" || return 1
+    fi
+
+    if [ ! -f "$credential_dir/backend.token" ]; then
+        openssl rand -hex 32 > "$credential_dir/backend.token" || return 1
+        chmod 0600 "$credential_dir/backend.token" || return 1
+    fi
+    if [ ! -f "$credential_dir/token" ]; then
+        openssl rand -hex 32 > "$credential_dir/token" || return 1
+        chmod 0600 "$credential_dir/token" || return 1
+    fi
+
+    chown x3d-toggle:x3d-toggle \
+        "$credential_dir/backend.key" \
+        "$credential_dir/backend.token" || return 1
+}
+
+post_install() {
+    provision_tls_material || return 1
+    cat << 'EOF'
+==> X3D Toggle HTTPS remote UI installed.
+==> Loopback-only TLS credentials were created under /etc/x3d-toggle.d/web.
+==> Replace the UI certificate/key before binding to a non-loopback address.
+==> Start the backend-enabled runtime service and web service:
+      sudo systemctl enable --now x3d-toggle-web.service
+EOF
+}
+
+post_upgrade() {
+    provision_tls_material || return 1
+}
+
+pre_remove() {
+    systemctl disable --now x3d-toggle-web.service 2>/dev/null || true
+}

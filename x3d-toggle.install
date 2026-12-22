@@ -1,22 +1,59 @@
+# shellcheck shell=bash
+
+legacy_runtime_config=/etc/x3d-toggle.d/daemon.conf
+runtime_config=/etc/x3d-toggle.d/runtime.conf
+
+migrate_runtime_config() {
+    if [ -f "$legacy_runtime_config" ]; then
+        install -Dm600 "$legacy_runtime_config" "$runtime_config" || return 1
+        rm -f "$legacy_runtime_config" || return 1
+    fi
+}
+
+repair_log_permissions() {
+    local log_root=/var/log/x3d-toggle
+    [ -d "$log_root" ] && [ ! -L "$log_root" ] || return 0
+    if id -u x3d-toggle >/dev/null 2>&1 && getent group x3d-toggle >/dev/null 2>&1; then
+        # Restore execute/setgid bits on subdirectories clobbered to 0664 by
+        # legacy 2.1.x tmpfiles wildcards and normalize ownership safely.
+        find "$log_root" -mindepth 1 -type d ! -type l -exec chmod 2775 {} + 2>/dev/null || true
+        find "$log_root" -mindepth 1 \( ! -user x3d-toggle -o ! -group x3d-toggle \) \
+            -exec chown -h x3d-toggle:x3d-toggle {} + 2>/dev/null || true
+    fi
+}
+
+probe_ycruncher_install() {
+    if [ -x /usr/lib/x3d-toggle/framework/ycruncher.sh ]; then
+        DIR_ETC=/etc/x3d-toggle.d /usr/lib/x3d-toggle/framework/ycruncher.sh --probe-install || true
+    fi
+}
+
 post_install() {
+    migrate_runtime_config || return 1
+    repair_log_permissions
+    probe_ycruncher_install
     cat << 'EOF'
 ==> X3D Toggle has been installed.
-==> To manage the daemon without sudo, add your user to the x3d-toggle group:
+==> To manage the runtime service without sudo, add your user to the x3d-toggle group:
       sudo usermod -aG x3d-toggle "$USER"
     (Log out and back in for the group membership to take effect.)
-==> To enable and start the background optimizer daemon:
+==> To enable and start the background optimizer runtime service:
       sudo systemctl enable --now x3d-toggle.service
 EOF
 }
 
 post_upgrade() {
+    migrate_runtime_config || return 1
+    repair_log_permissions
+    probe_ycruncher_install
     cat << 'EOF'
 ==> X3D Toggle has been upgraded.
-==> If the daemon is running, restart it to load the new binary:
+==> If the runtime service is running, restart it to load the new binary:
       sudo systemctl restart x3d-toggle.service
 EOF
 }
 
 pre_remove() {
+    systemctl stop x3d-toggle-debug.service 2>/dev/null || true
     systemctl disable --now x3d-toggle.service 2>/dev/null || true
 }
