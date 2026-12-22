@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.27.1
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -14,6 +14,7 @@ depends=(
   'python-pydantic'
   'python-defusedxml'
   'python-gobject'
+  'libnotify'
   'gtk4'
   'libadwaita'
   'polkit'
@@ -36,7 +37,7 @@ optdepends=(
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('36f989f56800ada9a7941baef52dbd5b8541315d42f42b84a5878eda89a562aa')
+sha256sums=('d48914702b77adea8cdfb06df79211ea63c7611facbcf6d7420f192c65a29d02')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -78,10 +79,19 @@ EOF
     packaging/systemd/background.slice
   install -Dm644 packaging/systemd/oysterav.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/oysterav.conf"
 
+  # Threat alerts: shown the moment there is one, and at sign-in for what happened before.
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/user" \
+    packaging/systemd/oysterav-alerts.service packaging/systemd/oysterav-alerts.path
+  install -d "$pkgdir/usr/lib/systemd/user/default.target.wants"
+  ln -s ../oysterav-alerts.path "$pkgdir/usr/lib/systemd/user/default.target.wants/oysterav-alerts.path"
+  install -Dm644 packaging/oysterav/oysterav-alerts.desktop \
+    "$pkgdir/etc/xdg/autostart/oysterav-alerts.desktop"
+
   # uQ integration (inert without uQ): uq/README.md lists what each file adds.
   install -Dm644 -t "$pkgdir/usr/share/uq/shell/widgets/oysterav" uq/widgets/oysterav/*
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/oysterav-security" \
     uq/pages/oysterav-security/*
+  install -Dm644 uq/diag/oysterav.toml "$pkgdir/usr/share/uq/diag/oysterav.toml"
 
   for size in 16 32 48 128 256; do
     install -Dm644 "branding/hicolor/${size}x${size}/apps/oysterav.png" \
