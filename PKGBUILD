@@ -6,28 +6,32 @@
 # The update feed flags are left out on purpose: a package updates with
 # pacman, not the app's own updater.
 #
+# The source is the boussou/Mayoi fork's tag, not upstream's: the PHP plugin
+# ships from the fork first. Point url and source back at sorrycc/Mayoi when
+# upstream carries a release with it.
+#
 # To bump: set pkgver, run updpkgsums, re-check the libghostty-vt sums below
 # against plugins/terminal/mygo-plugin.json of the mygo version go.mod pins,
 # sync package() with mygo.json if its linux section changed, and regenerate
 # .SRCINFO with: makepkg --printsrcinfo > .SRCINFO
 pkgname=mayoi
-pkgver=0.23.12
+pkgver=0.23.13
 pkgrel=1
 pkgdesc="A small, fast code editor written in Go with a native GPU-drawn UI (no webview, no Electron)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/sorrycc/Mayoi"
+url="https://github.com/boussou/Mayoi"
 license=('MIT')
 depends=('gtk3' 'webkit2gtk-4.1' 'hicolor-icon-theme')
 optdepends=('gtk-layer-shell: native Wayland layer-shell support')
 makedepends=('go' 'jq')
 install=$pkgname.install
-source=("https://github.com/sorrycc/Mayoi/archive/refs/tags/v$pkgver.tar.gz")
+source=("https://github.com/boussou/Mayoi/archive/refs/tags/v$pkgver.tar.gz")
 # libghostty-vt, the terminal's emulator library, from the mygo release that
 # the mygo version go.mod pins; its name and sums live in that module's
 # plugins/terminal/mygo-plugin.json.
 source_x86_64=("https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-amd64.so")
 source_aarch64=("https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-arm64.so")
-sha256sums=('323cc6e0b2463e7baa4e51a97c001d1e19684a229fc2385bdb43e8a234c1aec3')
+sha256sums=('3f9fbcfb331154dd901184316c20f410fe9425731eee245ff36fff65379b5001')
 sha256sums_x86_64=('b03722253ca1664665954c0c30d2c2f9f0d431fb20742258a9295927fa00ec74')
 sha256sums_aarch64=('95a991a78f200ddd4aae798c430f08d3122aedd991bdecdb190c4bbc66f446b4')
 
