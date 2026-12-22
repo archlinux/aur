@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MegaBasterd2
+Comment=Yet another unofficial (and ugly) cross-platform MEGA downloader/uploader/streaming suite
+Icon=io.github.tonikelope.megabasterd2
+TryExec=megabasterd2
+Exec=megabasterd2 %U
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=io.github.tonikelope.megabasterd2
