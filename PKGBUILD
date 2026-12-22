@@ -1,6 +1,6 @@
 # Maintainer: Softer <softer@lin.in.ua>
 pkgname=razer-tray
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc='Minimal Linux tray indicator for Razer wireless mouse and keyboard battery level'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'dbus' 'openrazer-driver-dkms')
 makedepends=('cargo')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Softer/razer-tray/archive/v$pkgver.tar.gz")
-sha256sums=('4f295845d9c173f12abf576d9c93f088b61245072c60fafbd0cd0f888fc6190b')
+sha256sums=('916ea45329cb4c0ee044ca690685ccd79026135b0a846e7213ed5f4a806136eb')
 
 prepare() {
     cd "$pkgname-$pkgver"
