@@ -1,16 +1,19 @@
 pkgbase = nbfc-gtk
 	pkgdesc = Graphical User Interface (GUI) for NBFC-Linux (Gtk-based)
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/nbfc-linux/nbfc-gtk
 	arch = any
-	license = GPL-3.0-only
+	license = GPL-3.0-or-later
 	makedepends = python3
 	depends = nbfc-linux>=0.4.0
+	depends = python
 	depends = python-gobject
 	depends = gtk4
 	depends = polkit
-	source = https://github.com/nbfc-linux/nbfc-gtk/archive/refs/tags/1.0.0.tar.gz
-	sha256sums = dadbce8e35c9084974ae30be7806229949265845e9ca177661d5a8043765c7ea
+	depends = hicolor-icon-theme
+	depends = glib2
+	source = nbfc-gtk-1.1.0.tar.gz::https://github.com/nbfc-linux/nbfc-gtk/archive/refs/tags/1.1.0.tar.gz
+	sha256sums = 0875846e1e897f47bbbf644c7a21c947993b4c8c2c133f9fd1b582bac70fc56d
 
 pkgname = nbfc-gtk
