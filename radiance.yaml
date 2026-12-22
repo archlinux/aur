@@ -33,7 +33,7 @@ server:
 
 scheduler:
   # Default true: at start the server fills free VRAM with the other models, which here
-  # means fetching ernie55's 120 GiB and loading it onto cards qwen4exp holds.
+  # means fetching a large deferred model and loading it onto cards qwen4exp holds.
   warm-up: false
 
 memory:
@@ -79,27 +79,23 @@ memory:
 #     draft-depth-load: on
 #     draft-suffix: on
 
-  # Card 2 is shared with qwen4 below: the two do not fit at once, so the fleet parks the
-  # idle one to host RAM. Unpinned for that reason -- pinning either blocks the other.
-  # Not on disk yet, so pre-fetch its 14.43 GiB rather than paying it on the first request:
-  #   sudo /usr/libexec/radiance/hfget.sh StillDeadcode/inkling-2-mini-iq4r-v4 /srv/models/rad/StillDeadcode/inkling-2-mini-iq4r-v4
-  # inkling2-mini:
-  #   model: StillDeadcode/inkling-2-mini-iq4r-v4
-  #   model-revision: e1eca628d2c9b855d82e0e402a0f1e2d1c54f49e
+  # muse15:
+  #   model: Danielkgr/Muse-Glimmer-1.5-30B-IQ4R-Radiance
   #   tp: 1
-  #   cards: [2]
-  #   max-model-len: 800000
+  #   kv-cache-dtype: i8
+  #   max-model-len: 262144
   #   max-num-seqs: 8
   #   max-num-batched-tokens: 2048
-  #   kv-cache-dtype: i8
-  #   num-speculative-tokens: 7          # DFlash2 drafts a block of 7 in one pass
-  #   draft-window: adaptive
+  #   num-speculative-tokens: 15
+  #   prefix-cache-mib: 4096
+  #   checkpoint-slots: 32
+  #   mm-max-patches: 16384
 
   # A repo id is refused here: StillDeadcode/qwen4-35b-a3b-iqr-v4 holds 15 containers, so it
   # would fetch ~620 GiB and then be refused as ambiguous. Local path only.
   # placement: all_vram keeps the 15.28 GiB expert plane on the card (19.21 GiB of weights), and
   # only flex: experts: min-mib makes the fleet claim all of it -- its default claim covers just
-  # what the host pool cannot hold, so all_vram refused 1.94 GiB short. Inkling2-mini (18.33 GiB)
+  # what the host pool cannot hold, so all_vram refused 1.94 GiB short. The other card-2 model (18.33 GiB)
   # cannot co-reside: the fleet parks or unloads it when qwen4 is requested, and vice versa.
   # qwen4:
   #   model: /srv/models/rad/qwen4-35b-a3b-iq4r-v4-df2.rad
@@ -119,23 +115,28 @@ memory:
     # control-vector: on
     # control-vector-file: /srv/models/rad/ocast/control-vector.shim.gguf
 
-  # Deferred: needs two free gfx1201 cards and ~90 GiB free host RAM, so it cannot load
-  # while qwen4exp holds cards 0+1. Its container carries no chat template, so
-  # override-chat-template is required and the load fails if that file cannot be read.
-  # ernie55:
-  #   model: eniga/ernie-5.5-flash-iq3r-s
-  #   model-revision: 8433b1915dd068aabefb0ed656d0ece0eaf8a54d
-  #   override-chat-template: /srv/models/rad/eniga/ernie-5.5-flash-iq3r-s/ernie55-chat-template.jinja
+  # Mistral 5 Nano 95B-A7B preview plugin-free (stock Radiance, TP2):
+  # https://huggingface.co/danielcherubini/NemoChonk-Nano-95B-A7B-Preview-Radiance
+  # This repo has 3 .rad files, so it must be downloaded manually and named by
+  # explicit local file path below, as a repo id would be ambiguous. 
+  # No third-party plugin required, as plugin-options.mistrallarge5 below is a 
+  # built-in stock arch option.
+  # mistral-5-nano:
+  #   model: /srv/models/rad/danielcherubini/NemoChonk-Nano-95B-A7B-Preview-Radiance/nemochonk-nano-mxfp4-iq8r-trunk-df2.rad
   #   tp: 2
-  #   cards: [0, 1]
+  #   p2p: on
   #   tp-wire: exact
-  #   placement: expert_tiered
-  #   host-pool-mib: 86016               # needs ~90 GiB free host RAM
-  #   flex: {experts: {min-mib: 21504}}  # experts 12.09 -> ~18.9 GiB a card
-  #   kv-cache-dtype: i8
-  #   max-num-seqs: 4
-  #   max-model-len: 200000
-  #   max-num-batched-tokens: 2048
-  #   prefix-cache-mib: 2048
-  #   num-speculative-tokens: 7          # DSpark drafter, inside the container
+  #   plugin-options:
+  #     mistrallarge5:
+  #       expert-split: width
+  #   placement: all_vram
+  #   host-pool-mib: 0
+  #   kv-cache-dtype: fp8
+  #   state-cache-dtype: f32
+  #   embedding-placement: ram
+  #   vision-tower-placement: ram
+  #   num-speculative-tokens: 3
   #   draft-window: adaptive
+  #   max-model-len: 524288
+  #   max-num-seqs: 8
+  #   max-num-batched-tokens: 2048
