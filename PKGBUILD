@@ -2,7 +2,7 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=postsleuth
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 _tag=v$pkgver
 _srcdir="postsleuth-$pkgver"
@@ -13,7 +13,7 @@ license=('MIT')
 depends=('glibc' 'postfix')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Blackman99/postsleuth/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ee1bc9add357323f94a7a1bdeae6386b8dd3aa3a5da279d259a18f6809f6610b')
+sha256sums=('b8b1bc77b1419e44b3a2a430e785012a049f48e1da14a2bddc539443422bfe94')
 
 prepare() {
 	cd "$_srcdir"
