@@ -1,6 +1,6 @@
 pkgname=clash-verge-rev-autobuild-bin
 _pkgname=clash-verge-rev
-pkgver=2.6.1+autobuild.1221.b22195fe
+pkgver=2.6.1+autobuild.1222.b0a3d70c
 pkgrel=1
 epoch=1
 pkgdesc="Continuation of Clash Verge | A Clash Meta GUI based on Tauri"
@@ -14,7 +14,7 @@ install=.install
 
 source_x86_64=("Clash.Verge_${pkgver}_amd64.deb::${url}/releases/download/autobuild/Clash.Verge_${pkgver}_amd64.deb")
 
-sha256sums_x86_64=('8139397fd8a37d8003b07fd40d1aba5c3f65df0b546e37722c0a3af1daedfab0')
+sha256sums_x86_64=('a0a043a86b49193f8b62287ca1d32b73addcebb520639984f15aa8147fd446ea')
 
 package() {
     tar xpf data.tar.gz -C ${pkgdir}
