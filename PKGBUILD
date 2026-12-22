@@ -5,7 +5,7 @@ pkgname="$_pkgname-git"
 # Placeholder only: pkgver() derives the real version from git describe at build time, so this
 # line does not need to change on every push. Same shape as caelestia-shell-git and
 # midnight-shell-git.
-pkgver=2.5.0.r363.g8202988
+pkgver=2.5.0.r366.gd08c615
 pkgrel=1
 pkgdesc='Caelestia Shell with the plugin system (git)'
 arch=('x86_64' 'aarch64')
