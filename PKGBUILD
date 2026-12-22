@@ -6,7 +6,7 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r86.g58efe5a
+pkgver=r87.gb867423
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
