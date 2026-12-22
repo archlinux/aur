@@ -1,0 +1,140 @@
+# Maintainer: Jorge Barroso <github@alias.230593.xyz>
+
+pkgname=upload-assistant
+_reponame=Upload-Assistant
+pkgver=5.3
+pkgrel=1
+pkgdesc='Prepare media and upload it to private trackers and Usenet indexers (wastaken7 fork)'
+arch=('any')
+url='https://github.com/wastaken7/Upload-Assistant'
+license=('LicenseRef-UAPL-1.0')
+
+depends=(
+  'ffmpeg'
+  'python'
+  'python-aiofiles'
+  'python-anitopy'
+  'python-argcomplete'
+  'python-argon2-cffi'
+  'python-babel'
+  'python-bbcode'
+  'python-beautifulsoup4'
+  'python-bencode.py'
+  'python-cachelib'
+  'python-certifi'
+  'python-cli-ui'
+  'python-click'
+  'python-cloudscraper'
+  'python-cryptography'
+  'python-defusedxml'
+  'python-deluge-client'
+  'python-ffmpeg-python'
+  'python-flask'
+  'python-flask-cors'
+  'python-flask-limiter'
+  'python-flask-session'
+  'python-guessit'
+  'python-httpx'
+  'python-jinja'
+  'python-langcodes'
+  'python-lxml'
+  'python-mutagen'
+  'python-packaging'
+  'python-pillow'
+  'python-psutil'
+  'python-pycountry'
+  'python-pyimgbox'
+  'python-pymupdf'
+  'python-pyotp'
+  'python-qbittorrent-api'
+  'python-rarfile'
+  'python-requests'
+  'python-rich'
+  'python-tmdbsimple'
+  'python-torf'
+  'python-transmission-rpc'
+  'python-unidecode'
+  'python-waitress'
+)
+
+optdepends=(
+  'mkbrr: system mkbrr for torrent creation (otherwise downloaded to the user data directory)'
+  'mediainfo: system MediaInfo, used when mediainfo_path is set in the configuration'
+  'python-mobi: metadata extraction from MOBI ebooks'
+  'unrar: extraction of RAR-based comic archives'
+  '7zip: Usenet and game archive handling'
+  'par2cmdline: PAR2 recovery data for Usenet uploads'
+  'nyuu: Usenet posting backend'
+  'dovi-tool: Dolby Vision plots'
+  'hdr10plus-tool: HDR10+ plots'
+)
+
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('c406b9b2362de426e6c31002533d607e94e87741742d183b3572354ef20cd07f')
+
+prepare() {
+  cd "${_reponame}-${pkgver}"
+
+  # When requirements.txt sits next to the application, it is compared against
+  # the installed versions at every start, and any package missing from that
+  # fully pinned list (transitive and test ones included) aborts the program.
+  # Upstream's own wheel does not ship the file either.
+  rm requirements.txt
+}
+
+build() {
+  cd "${_reponame}-${pkgver}"
+
+  # upload.py is started through a wrapper named "ua"
+  cat > ua <<'EOF'
+#!/bin/sh
+exec /usr/bin/python /usr/lib/upload-assistant/upload.py "$@"
+EOF
+
+  local _shell
+  for _shell in bash zsh fish; do
+    register-python-argcomplete --shell "$_shell" ua > "ua.$_shell"
+  done
+}
+
+check() {
+  cd "${_reponame}-${pkgver}"
+
+  local _home="$srcdir/check-home"
+  rm -rf "$_home"
+  install -Dm644 data/example_config.py "$_home/data/config.py"
+
+  # Keep the application away from the builder's own configuration
+  local -x HOME="$_home" UA_DATA_DIR="$_home" XDG_CONFIG_HOME="$_home/.config"
+  local -x PYTHONDONTWRITEBYTECODE=1
+
+  # Importing these pulls in the runtime dependencies
+  python -c 'import upload, web_ui.server' > /dev/null
+  python upload.py --help > /dev/null
+}
+
+package() {
+  cd "${_reponame}-${pkgver}"
+
+  # Upstream uses generic top-level module names (src, bin, data), so the
+  # application lives in a private directory instead of site-packages.
+  local _appdir="$pkgdir/usr/lib/$pkgname"
+  install -d "$_appdir"
+  cp -r --no-preserve=ownership bin data src web_ui upload.py "$_appdir/"
+  find "$_appdir" -type d -name __pycache__ -exec rm -rf {} +
+  rm -f "$_appdir"/web_ui/static/js/{.eslintrc.js,package.json,package-lock.json} \
+    "$_appdir/web_ui/static/img/trackers/.gitkeep"
+
+  python -m compileall -q -s "$pkgdir" -p / "$_appdir"
+  python -O -m compileall -q -s "$pkgdir" -p / "$_appdir"
+
+  install -Dm755 ua "$pkgdir/usr/bin/ua"
+
+  install -Dm644 ua.bash "$pkgdir/usr/share/bash-completion/completions/ua"
+  install -Dm644 ua.zsh "$pkgdir/usr/share/zsh/site-functions/_ua"
+  install -Dm644 ua.fish "$pkgdir/usr/share/fish/vendor_completions.d/ua.fish"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r --no-preserve=ownership docs "$pkgdir/usr/share/doc/$pkgname/"
+}
