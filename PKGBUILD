@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=skill-up-bin
-pkgver=0.17.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Evaluate AI agent skills and environments"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/skill-up_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/skill-up_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('efcf794f31fef31acfd28ed1ad7d5e9b93f0b55365860de20f2b17507aaf5e95')
-sha256sums_aarch64=('c5f00df9c53bf744b77bb4801f8ce0e10b6c8ba21fc8c91f008c5d5c850fde5b')
+sha256sums_x86_64=('257077b88543145d179f24a84431680f24d730233edb3c0098c66be75b558d57')
+sha256sums_aarch64=('ec5a2472c9aacd261282e032d2cabb3d8b40d182423b1e3396e773cfcbb36f40')
 
 package() {
   install -Dm755 "skill-up" "${pkgdir}/usr/bin/skill-up"
