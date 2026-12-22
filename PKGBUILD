@@ -2,14 +2,15 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.15.0.r207.g8303cd5
+pkgver=0.20.0.r29.g6d118a6
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jaoppb/cranky"
 license=('MIT')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'fontconfig' 'dbus')
-optdepends=('uwsm: for systemd session management')
+optdepends=('uwsm: for systemd session management'
+            'pulse-native-provider: volume state for the audio signal')
 makedepends=('cargo' 'pkgconf' 'git')
 # The text rendering unit tests need a font, which a clean chroot lacks.
 checkdepends=('ttf-dejavu')
