@@ -3,7 +3,7 @@
 
 pkgname=salamlang
 _pkgname=salam
-pkgver=0.6.16
+pkgver=0.7.7
 pkgrel=1
 pkgdesc="General-purpose systems programming language with a built-in DSL"
 arch=('x86_64' 'aarch64')
@@ -16,16 +16,16 @@ conflicts=('salam-bin')
 options=('!strip' '!debug')
 
 # Salam's compiler is written in Salam, so the build needs an existing Salam.
-_seedver=0.6.12
+_seedver=0.7.6
 _rel="${url}/releases/download"
 
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9a3f7d2c7e8bdda61b67fa68ae1aaac7e1bab0838f5423a65a9ee8a74da4c781')
+sha256sums=('73be3a180492179b51070c88ea87599084c47f713ad7dd5b08e978c3b6ae9ef6')
 
 source_x86_64=("salam-seed-${_seedver}-x86_64.tar.gz::${_rel}/v${_seedver}/salam-${_seedver}-linux-x86_64.tar.gz")
 source_aarch64=("salam-seed-${_seedver}-aarch64.tar.gz::${_rel}/v${_seedver}/salam-${_seedver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('88d3915ea91c6ee54bc1a92a9ba0d6a0855c0ca4f90e8a6d17cf00d31b138b38')
-sha256sums_aarch64=('a112e9ec1c80d0afe61f017ae6c1a422f0f63a17d4101ab125f734943c0e5420')
+sha256sums_x86_64=('6cf3bdeb934115e3ae11823870832c1ffeaa10efe03187d88f54ed1b342ba591')
+sha256sums_aarch64=('b4f9d5f01d5c9fa05c804ba947985fe645cd338a37f2ac861172fd6bb0190217')
 
 _seeddir() {
     case "$CARCH" in
@@ -44,7 +44,7 @@ build() {
 check() {
     cd "${srcdir}/Salam-${pkgver}"
     printf 'func main:\n    println "salam"\nend\n' > "${srcdir}/hello.salam"
-    SALAM_STD="${srcdir}/Salam-${pkgver}/std" ./salam exec "${srcdir}/hello.salam" | grep -qx salam
+    SALAM_STD="${srcdir}/Salam-${pkgver}/std" ./salam run "${srcdir}/hello.salam" --backend=vm | grep -qx salam
 }
 
 package() {
@@ -56,6 +56,7 @@ package() {
     cp -a std/. "${pkgdir}/usr/lib/${_pkgname}/std/"
     find "${pkgdir}/usr/lib/${_pkgname}/std" -type d -exec chmod 755 {} +
     find "${pkgdir}/usr/lib/${_pkgname}/std" -type f -exec chmod 644 {} +
+    sh tools/bash/stage-mobile.sh "${pkgdir}/usr/lib/${_pkgname}"
 
     install -dm755 "${pkgdir}/usr/bin"
     cat > "${pkgdir}/usr/bin/${_pkgname}" <<'EOF'
