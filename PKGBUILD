@@ -5,8 +5,12 @@ pkgver=0.13.0
 pkgrel=1
 pkgdesc='Mod Engine 3, a framework for modding and instrumenting From Software games.'
 arch=('x86_64')
+url="https://github.com/garyttierney/me3"
 
 depends=(
+    'glibc'
+    'libgcc'
+    'openssl-3'
     'hicolor-icon-theme'
 )
 
