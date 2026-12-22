@@ -1,6 +1,6 @@
 pkgbase = zerobyte-bin
 	pkgdesc = Backup automation for self-hosters
-	pkgver = 0.47.0
+	pkgver = 0.47.1
 	pkgrel = 1
 	url = https://github.com/nicotsx/zerobyte
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = zerobyte-bin
 	provides = zerobyte
 	conflicts = zerobyte
 	options = !debug
-	source = zerobyte-bin-0.47.0-LICENSE::https://raw.githubusercontent.com/nicotsx/zerobyte/v0.47.0/LICENSE
+	source = zerobyte-bin-0.47.1-LICENSE::https://raw.githubusercontent.com/nicotsx/zerobyte/v0.47.1/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = zerobyte-bin-0.47.0-x86_64::https://github.com/nicotsx/zerobyte/releases/download/v0.47.0/zerobyte-agent-linux-x64
-	sha256sums_x86_64 = 57d6966ae6f4b3c88611cda7259e40c8b763e13dd6e288f046d54549f149a5bb
-	source_aarch64 = zerobyte-bin-0.47.0-aarch64::https://github.com/nicotsx/zerobyte/releases/download/v0.47.0/zerobyte-agent-linux-arm64
-	sha256sums_aarch64 = 2a15405bc763393e6142cda23aa5ef9af9c659892f0014d9c7edc0963177c81e
+	source_x86_64 = zerobyte-bin-0.47.1-x86_64::https://github.com/nicotsx/zerobyte/releases/download/v0.47.1/zerobyte-agent-linux-x64
+	sha256sums_x86_64 = db347aa69384ba752c8356fb6e8c56fcb67d889c658d5f65b919ec34d02c77f8
+	source_aarch64 = zerobyte-bin-0.47.1-aarch64::https://github.com/nicotsx/zerobyte/releases/download/v0.47.1/zerobyte-agent-linux-arm64
+	sha256sums_aarch64 = 38fc084541ffdb10da950190cfa4ba35ab4313dc111305cfcdde857e3b58a9a6
 
 pkgname = zerobyte-bin
