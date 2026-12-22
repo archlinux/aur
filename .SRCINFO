@@ -1,6 +1,6 @@
 pkgbase = alevin-fry
 	pkgdesc = A suite of tools for the rapid, accurate and memory-frugal processing single-cell and single-nucleus sequencing data
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://alevin-fry.readthedocs.io/en/latest/
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = alevin-fry
 	depends = glibc
 	depends = bzip2
 	options = !lto
-	source = alevin-fry-0.20.0.tar.gz::https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.20.0.tar.gz
-	sha256sums = 71ff89b2fef2e5bf4d4df5d1252f96b360473eabfe05732b45157d7a0aa8c7d9
+	source = alevin-fry-0.21.0.tar.gz::https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.21.0.tar.gz
+	sha256sums = 7f1f4a6c9b4d8093c2bc6f7c499a75ef67916f4601b76d140cc5eed79830db69
 
 pkgname = alevin-fry
