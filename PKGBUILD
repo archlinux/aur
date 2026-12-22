@@ -1,7 +1,7 @@
 # Maintainer: Andrew O'Neill <andrew at haunted dot sh>
 
 pkgname=oci-cli
-pkgver=3.99.0
+pkgver=3.99.1
 pkgrel=1
 pkgdesc='Command line interface for Oracle Cloud Infrastructure'
 arch=('any')
@@ -12,7 +12,7 @@ depends=('python' 'python-oci' 'python-arrow' 'python-certifi' 'python-click' 'p
 makedepends=('python-setuptools')
 optdepends=('python-cx-oracle: Used by the database service')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('69d0e086033e877ac1dd55076fddbff9e31e1acb3971793a90a3ca2a055fef6d')
+sha256sums=('93149bf89cde6630f1326c6d07d0021e8a67c037afa53ebf2a73232f2b1e89d8')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
