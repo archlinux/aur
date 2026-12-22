@@ -1,0 +1,30 @@
+Subject: comdlg32: Export the wow64 unixlib table for the portal backend
+
+MR !10060 only exports __wine_unix_call_funcs. In a WoW64 build
+(--enable-archs=x86_64,i386) ntdll looks up __wine_unix_call_wow64_funcs
+for 32-bit processes. Without that table 32-bit applications never reach
+the portal and get the built-in Wine dialog.
+
+diff --git a/dlls/comdlg32/unixlib.c b/dlls/comdlg32/unixlib.c
+index 89ce9b3..0b67e15 100644
+--- a/dlls/comdlg32/unixlib.c
++++ b/dlls/comdlg32/unixlib.c
+@@ -66,3 +66,18 @@ const unixlib_entry_t __wine_unix_call_funcs[] =
+ };
+ 
+ C_ASSERT( ARRAYSIZE(__wine_unix_call_funcs) == unix_portal_is_available + 1 );
++
++#ifdef _WIN64
++
++/* The portal parameter structs hold no pointers or handles, so their layout is
++ * the same for 32-bit and 64-bit callers and needs no thunking. */
++const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
++{
++    unix_portal_open_file_wrapper,
++    unix_portal_save_file_wrapper,
++    unix_portal_is_available_wrapper,
++};
++
++C_ASSERT( ARRAYSIZE(__wine_unix_call_wow64_funcs) == unix_portal_is_available + 1 );
++
++#endif /* _WIN64 */

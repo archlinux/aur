@@ -1,0 +1,6 @@
+src/
+pkg/
+wine/
+wine-staging/
+*.pkg.tar.*
+*.log

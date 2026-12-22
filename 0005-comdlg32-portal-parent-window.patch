@@ -1,0 +1,246 @@
+Subject: comdlg32: Attach portal dialogs to the application window
+
+MR !10060 sends an empty parent_window, so the window manager does not know
+which window the dialog belongs to. Clicking the application then raises the
+application over the dialog. The application is disabled while the dialog is
+open, so it looks frozen.
+
+Send the X11 window of the owner's top-level window as "x11:<id>".
+
+A portal that runs as a Wayland client may ignore X11 parents. The KDE portal
+(6.8.4) does. winewayland does not export its surfaces, so dialogs of
+applications on that driver still have no parent.
+
+diff --git a/dlls/comdlg32/filedlg.c b/dlls/comdlg32/filedlg.c
+index 415c4af..dae59f9 100644
+--- a/dlls/comdlg32/filedlg.c
++++ b/dlls/comdlg32/filedlg.c
+@@ -4810,7 +4810,7 @@ BOOL WINAPI GetOpenFileNameW(OPENFILENAMEW *ofn)
+         params.max_results = max_results;
+ 
+         TRACE("Calling unix_portal_open_file...\n");
+-        status = portal_call_modal(ofn->hwndOwner, unix_portal_open_file, &params, &params.cancel);
++        status = portal_call_modal(ofn->hwndOwner, unix_portal_open_file, &params, &params.request);
+         TRACE("Portal returned status: 0x%08lx\n", (long)status);
+ 
+         if (status == STATUS_BUFFER_TOO_SMALL)
+@@ -5037,7 +5037,7 @@ BOOL WINAPI GetSaveFileNameW(
+         params.flags = ofn->Flags;
+ 
+         TRACE("Calling unix_portal_save_file...\n");
+-        status = portal_call_modal(ofn->hwndOwner, unix_portal_save_file, &params, &params.cancel);
++        status = portal_call_modal(ofn->hwndOwner, unix_portal_save_file, &params, &params.request);
+         TRACE("Portal returned status: 0x%08lx\n", (unsigned long)status);
+ 
+         if (status == STATUS_BUFFER_TOO_SMALL)
+diff --git a/dlls/comdlg32/itemdlg.c b/dlls/comdlg32/itemdlg.c
+index c11fe04..e929aef 100644
+--- a/dlls/comdlg32/itemdlg.c
++++ b/dlls/comdlg32/itemdlg.c
+@@ -2594,12 +2594,12 @@ static ULONG WINAPI IFileDialog2_fnRelease(IFileDialog2 *iface)
+ 
+ /* Shows a portal dialog. Close() can end the dialog while this call runs. */
+ static NTSTATUS call_portal_dialog(FileDialogImpl *This, HWND owner, enum comdlg32_unix_funcs code,
+-                                   void *params, LONG *cancel)
++                                   void *params, struct portal_request *request)
+ {
+     NTSTATUS status;
+ 
+-    This->portal_cancel = cancel;
+-    status = portal_call_modal(owner, code, params, cancel);
++    This->portal_cancel = &request->cancel;
++    status = portal_call_modal(owner, code, params, request);
+     This->portal_cancel = NULL;
+     return status;
+ }
+@@ -2966,7 +2966,7 @@ static HRESULT try_portal_itemdlg(FileDialogImpl *This, HWND hwndOwner)
+ 		open_params.result_buffer_len = 0;
+ 
+         /* Call Unix library */
+-        status = call_portal_dialog(This, hwndOwner, unix_portal_open_file, &open_params, &open_params.cancel);
++        status = call_portal_dialog(This, hwndOwner, unix_portal_open_file, &open_params, &open_params.request);
+ 
+         /* Set the file type first, because listeners may change the file name in OnTypeChange */
+         if (status == STATUS_SUCCESS)
+@@ -3137,7 +3137,7 @@ static HRESULT try_portal_itemdlg(FileDialogImpl *This, HWND hwndOwner)
+ 		save_params.flags = 0;
+ 
+         /* Call Unix library */
+-        status = call_portal_dialog(This, hwndOwner, unix_portal_save_file, &save_params, &save_params.cancel);
++        status = call_portal_dialog(This, hwndOwner, unix_portal_save_file, &save_params, &save_params.request);
+         TRACE("portal save: status=%08lx len=%u first=%04x path=%s\n",
+               status, save_params.result_path_len,
+               save_params.result_path[0], debugstr_w(save_params.result_path));
+diff --git a/dlls/comdlg32/portal.c b/dlls/comdlg32/portal.c
+index f5f8524..eaf39b7 100644
+--- a/dlls/comdlg32/portal.c
++++ b/dlls/comdlg32/portal.c
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include <stdarg.h>
++#include <stdio.h>
+ 
+ #include "ntstatus.h"
+ #define WIN32_NO_STATUS
+@@ -70,10 +71,25 @@ static HWND get_modal_owner( HWND owner )
+     return owner == GetDesktopWindow() ? NULL : owner;
+ }
+ 
++/* Writes the portal's identifier for a top-level window, or an empty string.
++ * winex11 stores the X11 window in a window property. winewayland has nothing
++ * to offer here, because it does not export its surfaces. */
++static void get_parent_identifier( HWND hwnd, char *buffer, size_t size )
++{
++    ULONG_PTR xid = hwnd ? (ULONG_PTR)GetPropW( hwnd, L"__wine_x11_whole_window" ) : 0;
++
++    buffer[0] = 0;
++    if (xid)
++    {
++        snprintf( buffer, size, "x11:%Ix", xid );
++    }
++}
++
+ /* Runs a portal dialog on a worker thread and dispatches the caller's window
+  * messages until the dialog is done, so the application keeps painting.
+- * cancel must point into params. Setting *cancel closes the dialog. */
+-NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *params, LONG *cancel )
++ * request must point into params. Setting request->cancel closes the dialog. */
++NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *params,
++                            struct portal_request *request )
+ {
+     struct portal_thread_args args = { code, params, STATUS_UNSUCCESSFUL };
+     BOOL owner_was_disabled = FALSE, quit = FALSE;
+@@ -82,6 +98,10 @@ NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *par
+     HANDLE thread;
+     MSG msg;
+ 
++    /* The thread reads the identifier, so set the identifier first */
++    owner = get_modal_owner( owner );
++    get_parent_identifier( owner, request->parent_window, sizeof(request->parent_window) );
++
+     if (!(thread = CreateThread( NULL, 0, portal_thread, &args, 0, NULL )))
+     {
+         WARN( "failed to create the portal thread, error %lu\n", GetLastError() );
+@@ -92,7 +112,7 @@ NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *par
+     ReleaseCapture();
+     ClipCursor( NULL );
+ 
+-    if ((owner = get_modal_owner( owner )))
++    if (owner)
+     {
+         owner_was_disabled = EnableWindow( owner, FALSE );
+     }
+@@ -112,7 +132,7 @@ NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *par
+         {
+             quit = TRUE;
+             quit_code = msg.wParam;
+-            InterlockedExchange( cancel, TRUE );
++            InterlockedExchange( &request->cancel, TRUE );
+             continue;
+         }
+ 
+diff --git a/dlls/comdlg32/portal_dbus.c b/dlls/comdlg32/portal_dbus.c
+index acbb454..cc5c5db 100644
+--- a/dlls/comdlg32/portal_dbus.c
++++ b/dlls/comdlg32/portal_dbus.c
+@@ -806,12 +806,12 @@ static NTSTATUS portal_call_and_wait(struct portal_context *ctx,
+                                       UINT filter_count,
+                                       UINT current_filter_index,
+                                       DWORD flags,
+-                                      const LONG *cancel)
++                                      const struct portal_request *caller)
+ {
+     DBusMessage *request, *reply;
+     DBusMessageIter args, options_dict;
+     DBusError error;
+-    const char *parent_window = "";
++    const char *parent_window = caller->parent_window;
+     const char *request_handle;
+     char match_rule[512];
+     char token[64];
+@@ -975,7 +975,7 @@ static NTSTATUS portal_call_and_wait(struct portal_context *ctx,
+ 
+     while (!ctx->response_received)
+     {
+-        if (__atomic_load_n(cancel, __ATOMIC_SEQ_CST))
++        if (__atomic_load_n(&caller->cancel, __ATOMIC_SEQ_CST))
+         {
+             TRACE("portal_call_and_wait: cancelled by the caller\n");
+             portal_close_request(ctx);
+@@ -1120,7 +1120,7 @@ NTSTATUS CDECL portal_open_file(void *args)
+                                   params->filter_count,
+                                   params->current_filter_index,
+                                   params->flags,
+-                                  &params->cancel);
++                                  &params->request);
+     TRACE("portal_open_file: portal_call_and_wait returned 0x%08x\n", (unsigned int)status);
+     params->result_filter_index = ctx.result_filter_index;
+ 
+@@ -1293,7 +1293,7 @@ NTSTATUS CDECL portal_save_file(void *args)
+                                   params->filter_count,
+                                   params->current_filter_index,
+                                   params->flags,
+-                                  &params->cancel);
++                                  &params->request);
+     TRACE("portal_save_file: portal_call_and_wait returned 0x%08x\n", (unsigned int)status);
+     params->result_filter_index = ctx.result_filter_index;
+ 
+diff --git a/dlls/comdlg32/unixlib.h b/dlls/comdlg32/unixlib.h
+index 2feae57..5e40af3 100644
+--- a/dlls/comdlg32/unixlib.h
++++ b/dlls/comdlg32/unixlib.h
+@@ -15,8 +15,19 @@
+ #define PORTAL_OPEN_FLAG_MULTIPLE   0x00000001
+ #define PORTAL_OPEN_FLAG_DIRECTORY  0x00000002
+ 
++/* Longest parent window identifier, including the final NUL */
++#define PORTAL_PARENT_MAX  32
++
++/* The part that all dialog requests share */
++struct portal_request
++{
++    char parent_window[PORTAL_PARENT_MAX]; /* In: identifier for the portal, empty if unknown */
++    LONG cancel;                           /* In: set nonzero at any time to close the dialog */
++};
++
+ struct portal_open_file_params
+ {
++    struct portal_request request;
+     char title_utf8[PORTAL_STR_MAX];
+     char initial_dir_utf8[PORTAL_PATH_MAX];
+     char filters_blob[PORTAL_FILTERS_MAX];
+@@ -25,7 +36,6 @@ struct portal_open_file_params
+     UINT current_filter_index; /* 1-based index, 0 if unset */
+     UINT result_filter_index;  /* Out: 1-based index of the chosen filter, 0 if unknown */
+     DWORD flags;
+-    LONG cancel;               /* In: set nonzero at any time to close the dialog */
+     UINT max_results;
+     UINT result_count; /* 0 if none */
+     UINT result_grouped; /* nonzero if buffer is dir + filenames */
+@@ -35,6 +45,7 @@ struct portal_open_file_params
+ 
+ struct portal_save_file_params
+ {
++    struct portal_request request;
+     char title_utf8[PORTAL_STR_MAX];
+     char initial_dir_utf8[PORTAL_PATH_MAX];
+     char initial_filename_utf8[PORTAL_PATH_MAX];
+@@ -45,7 +56,6 @@ struct portal_save_file_params
+     UINT current_filter_index; /* 1-based index, 0 if unset */
+     UINT result_filter_index;  /* Out: 1-based index of the chosen filter, 0 if unknown */
+     DWORD flags;
+-    LONG cancel;               /* In: set nonzero at any time to close the dialog */
+     WCHAR result_path[PORTAL_PATH_MAX]; /* Out: selected path */
+     UINT result_path_len; /* characters, excluding NUL; 0 if none */
+ };
+@@ -64,7 +74,8 @@ enum comdlg32_unix_funcs
+ 
+ #ifndef WINE_UNIX_LIB
+ NTSTATUS portal_unix_call( enum comdlg32_unix_funcs code, void *params );
+-NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *params, LONG *cancel );
++NTSTATUS portal_call_modal( HWND owner, enum comdlg32_unix_funcs code, void *params,
++                            struct portal_request *request );
+ #endif
+ 
+ #endif /* __WINE_COMDLG32_UNIXLIB_H */
