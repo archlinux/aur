@@ -1,0 +1,17 @@
+pkgbase = lisette
+	pkgdesc = Little language inspired by Rust that compiles to Go
+	pkgver = 0.13.2
+	pkgrel = 1
+	url = https://github.com/ivov/lisette
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = go
+	depends = libgcc
+	optdepends = git: create a repository in new projects
+	source = lisette-0.13.2.tar.gz::https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.13.2.tar.gz
+	sha256sums = 331ebfca7e27f00df831d364d5be2083570ed6cbb876942d7e9b1c92de145dcb
+
+pkgname = lisette
