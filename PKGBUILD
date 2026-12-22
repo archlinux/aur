@@ -2,18 +2,18 @@
 
 _name=signxml
 pkgname=python-signxml
-pkgver=5.5.2
+pkgver=5.6.1
 pkgrel=1
 pkgdesc="Python XML Signature and XAdES library"
 arch=(any)
 url="https://github.com/XML-Security/signxml"
 license=(Apache-2.0)
-depends=(python python-certifi python-cryptography python-lxml)
+depends=(python python-certifi python-cryptography python-lxml python-tsp-client)
 makedepends=(python-build python-installer python-hatchling python-hatch-vcs)
 checkdepends=(python-pytest)
 optdepends=('python-pyinstaller: collect signxml data files when freezing apps')
 source=(${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/s/signxml/signxml-${pkgver}.tar.gz)
-sha256sums=('03b0dab2262bd9e5f0d80c246d1d8499c538fe9efa267ea43aa636f9bec1edb1')
+sha256sums=('3d30bacdd226d48ad098d5026ddd84a9a389f8116291f4bd4a0cce1ea0a2a415')
 
 latestver() {
   curl -fsSL 'https://pypi.org/pypi/signxml/json' | jq -r '.info.version'
