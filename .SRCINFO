@@ -1,0 +1,23 @@
+pkgbase = docmd-git
+	pkgdesc = Documentation generator that builds a website, search and AI context from Markdown (git version)
+	pkgver = r1922.52a79b6
+	pkgrel = 1
+	url = https://github.com/docmd-io/docmd
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = jq
+	makedepends = npm
+	makedepends = pnpm
+	depends = nodejs
+	optdepends = git: page history and edit dates
+	optdepends = lsof: stop a server by its port
+	optdepends = npm: install plugins, templates and the live editor
+	optdepends = python: Python engine
+	provides = docmd
+	conflicts = docmd
+	source = docmd::git+https://github.com/docmd-io/docmd.git
+	sha256sums = SKIP
+
+pkgname = docmd-git
