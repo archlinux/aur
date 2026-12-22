@@ -54,6 +54,7 @@ depends=(
   'python-newrelic'
   'python-pgpy'
   'python-phpserialize'
+  'python-prometheus_client'
   'python-protobuf'
   'python-psycopg'
   'python-pycryptodome'
@@ -89,7 +90,6 @@ optdepends=(
   'valkey: Redis-compatible session and rate-limit backend'
   'spamassassin: optional spamd backend'
   'ipython: interactive SimpleLogin shell helper'
-  'python-prometheus_client: Prometheus metrics backend'
   'python-flask-debugtoolbar: optional Flask debug toolbar'
   'python-facebook-sdk: optional Facebook authentication support'
 )
