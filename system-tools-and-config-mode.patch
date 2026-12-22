@@ -1,0 +1,44 @@
+Prefer the system MediaInfo and mkbrr, and create config.py readable by its owner only.
+
+--- a/bin/get_mediainfo.py
++++ b/bin/get_mediainfo.py
+@@ -66,6 +66,9 @@
+ 
+     @classmethod
+     def find_existing_binary(cls, base_dir: str | Path) -> str | None:
++        if system_binary := shutil.which("mediainfo"):
++            return system_binary
++
+         if cls._is_android():
+             return shutil.which("mediainfo")
+         try:
+@@ -78,6 +81,9 @@
+ 
+     @classmethod
+     async def ensure_mediainfo_binary(cls, base_dir: str | Path) -> str:
++        if system_binary := shutil.which("mediainfo"):
++            return system_binary
++
+         if cls._is_android():
+             binary = cls.find_existing_binary(base_dir)
+             if binary:
+--- a/src/app_paths.py
++++ b/src/app_paths.py
+@@ -70,4 +70,6 @@
+     if CONFIG_PATH.exists():
+         return False
+     shutil.copy2(bundled_example_config_path(), CONFIG_PATH)
++    # The file will hold API keys and passwords; later writes keep this mode.
++    CONFIG_PATH.chmod(0o600)
+     return True
+--- a/src/external_tools.py
++++ b/src/external_tools.py
+@@ -262,7 +262,7 @@
+                 statuses[key] = _available_result(key, managed_environment, "Upload Assistant environment")
+                 continue
+ 
+-        if key in {"dovi_tool_path", "hdr10plus_tool_path"}:
++        if key in {"mediainfo_path", "mkbrr_path", "dovi_tool_path", "hdr10plus_tool_path"}:
+             command = _COMMANDS[key]
+             if detected := shutil.which(command):
+                 statuses[key] = _available_result(key, detected, "System PATH")

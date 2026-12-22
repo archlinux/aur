@@ -11,6 +11,8 @@ license=('LicenseRef-UAPL-1.0')
 
 depends=(
   'ffmpeg'
+  'mediainfo'
+  'mkbrr'
   'python'
   'python-aiofiles'
   'python-anitopy'
@@ -58,8 +60,6 @@ depends=(
 )
 
 optdepends=(
-  'mkbrr: system mkbrr for torrent creation (otherwise downloaded to the user data directory)'
-  'mediainfo: system MediaInfo, used when mediainfo_path is set in the configuration'
   'python-mobi: metadata extraction from MOBI ebooks'
   'unrar: extraction of RAR-based comic archives'
   '7zip: Usenet and game archive handling'
@@ -69,11 +69,19 @@ optdepends=(
   'hdr10plus-tool: HDR10+ plots'
 )
 
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c406b9b2362de426e6c31002533d607e94e87741742d183b3572354ef20cd07f')
+source=(
+  "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+  'system-tools-and-config-mode.patch'
+  'NOTICE'
+)
+sha256sums=('c406b9b2362de426e6c31002533d607e94e87741742d183b3572354ef20cd07f'
+            '0c2cd792848ea2f555ae84552e13c9ade4aee805af2edb9b0b9327bfe29d5257'
+            'be6e88de57cc1413424658d21a487c2c661af5cc7801be347e56b4f9fff50142')
 
 prepare() {
   cd "${_reponame}-${pkgver}"
+
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/system-tools-and-config-mode.patch"
 
   # When requirements.txt sits next to the application, it is compared against
   # the installed versions at every start, and any package missing from that
@@ -135,6 +143,8 @@ package() {
   install -Dm644 ua.fish "$pkgdir/usr/share/fish/vendor_completions.d/ua.fish"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # Required by the license (sections 2 and 4.3) for modified versions
+  install -Dm644 "$srcdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r --no-preserve=ownership docs "$pkgdir/usr/share/doc/$pkgname/"
 }

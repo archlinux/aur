@@ -1,0 +1,12 @@
+This is a modified version of the Upload Assistant project and is not
+affiliated with or endorsed by Audionut.
+
+It is an unofficial Arch Linux package of the fork maintained by wastaken7
+(https://github.com/wastaken7/Upload-Assistant), and is not the official
+version of either project.
+
+Changes made by the package:
+- The system MediaInfo is used instead of a downloaded copy, and the WebUI
+  reports the system MediaInfo and mkbrr.
+- A newly created config.py is readable and writable by its owner only.
+- requirements.txt is not installed.
