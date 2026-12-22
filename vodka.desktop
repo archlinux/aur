@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=VODKA
+Name[zh_CN]=VODKA（GTA 6）
+Comment=VODKA game compatibility layer and launcher
+Comment[zh_CN]=VODKA 游戏兼容层与启动器
+Exec=/usr/bin/vodka-launcher
+Icon=vodka
+Terminal=false
+Categories=Game;Emulator;
+StartupNotify=false
+StartupWMClass=vodka-launcher
