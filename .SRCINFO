@@ -1,7 +1,7 @@
 pkgbase = litunes-bin
 	pkgdesc = iOS/iPhone/iPad manager (iTunes/iMazing alternative): USB/Wi-Fi, AirPlay, iCloud
-	pkgver = 0.3.0
-	pkgrel = 2
+	pkgver = 0.3.1
+	pkgrel = 1
 	url = https://github.com/molnari811023/LiTunes
 	install = litunes.install
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = litunes-bin
 	conflicts = litunes
 	conflicts = litunes-git
 	options = !strip
-	source = litunes-v0.3.0-x86_64-linux.tar.gz::https://github.com/molnari811023/LiTunes/releases/download/v0.3.0/litunes-v0.3.0-x86_64-linux.tar.gz
-	sha256sums = 50fd21cb350e98219cfff28b461d5fa9a884a1874dd01bd1b439a77511919d3c
+	source = litunes-v0.3.1-x86_64-linux.tar.gz::https://github.com/molnari811023/LiTunes/releases/download/v0.3.1/litunes-v0.3.1-x86_64-linux.tar.gz
+	sha256sums = ed636b0443788a872ba6438040c1d860138ec48d9f913f5b1ad51c5f4096e7ae
 
 pkgname = litunes-bin
