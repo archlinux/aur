@@ -1,6 +1,6 @@
 # Maintainer: Haseeb Khalid <haseebkhalid1507@gmail.com>
 pkgname=synaps
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc="Terminal-native AI agent runtime built in Rust"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'oniguruma')
 # ring-dependent Rust packages.
 options=(!lto)
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7f24467f06a4257c0aa104f01ec68a6ca38a8f4a12cea7095b04a65444b9c15d')
+sha256sums=('ad98a4f835880a79b2cfd1aa8953754f404433c316028108c35a1fcf489c1b5b')
 
 prepare() {
   cd "SynapsCLI-$pkgver"
