@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=wl-longshot-git
-pkgver=r46.4df957f
+pkgver=r49.f13066e
 pkgrel=1
 pkgdesc="A scrolling screenshot tool (long screenshot tool) for Wayland Compositors"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/SHORiN-KiWATA/wl-longshot"
 license=('GPL3') 
 
 depends=(
-    'bash' 'grim' 'slurp' 'wl-clipboard' 'wayland'
+    'bash' 'slurp' 'wl-clipboard' 'wayland'
 )
 makedepends=(
     'git' 'cargo' 'rust'
@@ -16,6 +16,7 @@ makedepends=(
 optdepends=(
     'satty: Post-capture editing'
     'xdg-utils: For opening images in default viewer'
+    'grim: Grim screenshot backend support'
     'fuzzel: Menu UI for wrapper mode'
     'rofi: Alternative menu UI for wrapper mode'
     'wofi: Alternative menu UI for wrapper mode'
