@@ -8,11 +8,11 @@
 # forward by lilac (update_on: GitHub commits API); its diff line also
 # satisfies the -git AUR gate (pkgver/pkgrel-only diffs never pass it).
 
-_commit='2e450ae41c67e940f1d7bf35a9ae3e3113ee0bcb'
+_commit='8a13f51f77a3565c0166de0929352b50afa11128'
 pkgname=python-modelscope-hub-git
 _name=modelscope_hub
-pkgver=0.7.2.r245.g2e450ae
-pkgrel=3
+pkgver=0.8.0.r246.g8a13f51
+pkgrel=1
 pkgdesc='The official Python client to connect with ModelScope Hub (git version)'
 arch=('any')
 url='https://github.com/modelscope/modelscope_hub'
@@ -20,7 +20,7 @@ license=('Apache-2.0')
 # Versioned provide: python-modelscope depends on modelscope-hub>=0.7.0 and
 # the injected -git artifact must satisfy that floor inside the chroot. The
 # number mirrors src/modelscope_hub/version.py (pre_build keeps it in sync).
-provides=('python-modelscope-hub=0.7.2')
+provides=('python-modelscope-hub=0.8.0')
 conflicts=('python-modelscope-hub')
 depends=(
   'python'
