@@ -1,0 +1,27 @@
+pkgbase = audio-tagger-bin
+	pkgdesc = Tag editor for audio files in the style of Mp3tag, with a command line tool (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/audio-tagger
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = cairo
+	depends = curl
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = pango
+	depends = taglib
+	depends = zlib
+	optdepends = rsgain: ReplayGain
+	provides = audio-tagger=0.1.0
+	conflicts = audio-tagger
+	options = !debug
+	options = !strip
+	source_x86_64 = https://github.com/TheElevatedOne/audio-tagger/releases/download/0.1.0/audio-tagger-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 9e5e459ce49ad11a32f34b32b7f27c303a918d04fe8176903ea1bd32e56e112a
+
+pkgname = audio-tagger-bin
