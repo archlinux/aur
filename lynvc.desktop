@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=lynvc
+GenericName=Voice changer
+Comment=Real-time male-to-female voice changer
+Exec=lynvc
+Icon=lynvc
+Terminal=false
+Categories=AudioVideo;Audio;
