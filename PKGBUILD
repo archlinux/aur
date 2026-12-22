@@ -9,7 +9,7 @@
 
 pkgname=dbar-bin
 _pkgname=dbar
-pkgver=0.9.7
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A small, event-driven Wayland status bar for Sway, SwayFX, niri and Hyprland (prebuilt)"
 # The Release workflow publishes one binary, and it is x86-64.
@@ -39,8 +39,8 @@ conflicts=('dbar' 'dbar-git')
 # the release asset is the binary on its own.
 source=("$_pkgname-$pkgver-linux-x86_64::$url/releases/download/v$pkgver/dbar-linux-x86_64"
   "$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5dda12bf7153c0905e7b82bb43eae2ba8f9acdd667693a2c80f9302fd83bae4a'
-            '740bb99b4d47925ea7cf4f012bee1d4c76ad82c7a0dc2cb10bfc8d614baede75')
+sha256sums=('3a8a82a0289f562333584b2fb0445bf350119273b3373dc8f254b0a0bb89f44a'
+            'c2a64ee5765fed85accd5732b7579339eaa8d1b9c5694f55e7d1986307f03a42')
 
 package() {
   install -Dm755 "$srcdir/$_pkgname-$pkgver-linux-x86_64" "$pkgdir/usr/bin/$_pkgname"
