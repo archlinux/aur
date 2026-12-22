@@ -1,0 +1,14 @@
+pkgbase = ttf-zed-sans
+	pkgdesc = The Zed Sans typefaces, custom built from Iosevka. Mono counterpart is ttf-zed-mono-nerd. This is a minimalist set of them. Regular, Italic, Bold, Light
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/zed-industries/zed-fonts
+	arch = any
+	license = OFL-1.1
+	provides = zed-sans
+	source = https://github.com/zed-industries/zed-fonts/releases/download/1.2.0/zed-sans-1.2.0.zip
+	source = https://raw.githubusercontent.com/zed-industries/zed-fonts/refs/heads/zed-plex/LICENSE.md
+	sha256sums = eb861c35c6f1639a674793f71135b1370ffefc9bd6e69a5ff5fffa2659f150c1
+	sha256sums = 72c3d557ff41d871680652f56afd565ba6834c90eadc45a4ec15410dce1c0c80
+
+pkgname = ttf-zed-sans
