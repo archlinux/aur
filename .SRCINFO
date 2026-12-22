@@ -1,6 +1,6 @@
 pkgbase = rimor-bin
 	pkgdesc = Terminal workbench for PostgreSQL, MySQL, SQL Server and SQLite (prebuilt)
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://rimor.dev
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = rimor-bin
 	conflicts = rimor
 	options = !debug
 	options = !strip
-	source_x86_64 = rimor-bin-0.12.0-x86_64.tar.gz::https://github.com/alchemy/rimor/releases/download/v0.12.0/rimor-v0.12.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 094f315199ffa5020724f4cb0ddbea6fe68cb58ee83c7ad332e1e06fd8fe7dd7
-	source_aarch64 = rimor-bin-0.12.0-aarch64.tar.gz::https://github.com/alchemy/rimor/releases/download/v0.12.0/rimor-v0.12.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 0c0d896fdf8c3aaef8f4a2fb892cd64608bf72c0bd41d2aca5e4a8e24aa1dfe9
+	source_x86_64 = rimor-bin-0.13.0-x86_64.tar.gz::https://github.com/alchemy/rimor/releases/download/v0.13.0/rimor-v0.13.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 8655d06830600fffa81cee57eb91f6dbd054e272841b9db5c1d3e6fdba57cb77
+	source_aarch64 = rimor-bin-0.13.0-aarch64.tar.gz::https://github.com/alchemy/rimor/releases/download/v0.13.0/rimor-v0.13.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1a9a14d556736ca8444c56b5f2a31b4ea2cb34f2ca626568c924151aa9fc39cf
 
 pkgname = rimor-bin
