@@ -1,6 +1,6 @@
 # Maintainer: nasedkinpv <nasedkinpv@users.noreply.github.com>
 pkgname=numr
-pkgver=0.9.4
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="A text calculator for natural language expressions with a vim-style TUI"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('numr' 'numr-cli')
 conflicts=('numr-git')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/nasedkinpv/numr/releases/download/v$pkgver/numr-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/nasedkinpv/numr/releases/download/v$pkgver/numr-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('92506a89bff01623ca9b877e588e555d5650e5c0a90d22082fbe52a4df1982f0')
-sha256sums_aarch64=('f8968e342c3414f2f65eceae9477d6e0e6952bcdf0361cc243b29168e6ff89d7')
+sha256sums_x86_64=('dbf781362c2cbaf3faa7aa04e37cf0d50184d8bb1e527ac44b0d024d76bdb7d1')
+sha256sums_aarch64=('b8ede7f5e49bbc7a7be49ba86b242aa61e950b629912066fcb6b6ace70e12ca0')
 
 package() {
     install -Dm755 "numr" "$pkgdir/usr/bin/numr"
