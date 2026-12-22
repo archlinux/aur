@@ -2,8 +2,8 @@
 # Contributor: Roald Clark <roaldclark@gmail.com>
 
 pkgname=krita-ai-diffusion
-pkgver=2.0.0beta
-_tag=v2.0.0-beta
+pkgver=2.0.1
+_tag=v2.0.1
 pkgrel=1
 pkgdesc="Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required"
 arch=('any')
@@ -25,7 +25,7 @@ checkdepends=(
 install=krita-ai-diffusion.install
 source=("${pkgname}::git+${url}.git#tag=${_tag}"
         "disable-self-update.patch")
-sha256sums=('7e2bd7592dffa039e7a39362dc2b5d45b9d659a1c63bad9e47efefeeffbb2312'
+sha256sums=('981b51b2117750f4862db5daa27910d42730ef1b26c2adf94319a4ba2d269c09'
             'a96809961a030a55159c60b8664897dd7cc50a96cb8f4d3c497fdff908910084')
 
 # If `git lfs install` was run before, `makepkg` may error
