@@ -1,6 +1,6 @@
 pkgbase = ssc-codec-git
 	pkgdesc = Samsung Scalable/Seamless Codec (SSC) A2DP codec for PipeWire (Galaxy Buds), replaces the aptx plugin
-	pkgver = 0.1.0.r0.g0000000
+	pkgver = 0.1.0.r37.g0cb02df
 	pkgrel = 1
 	url = https://github.com/lori28167/SamsungScalableCodec-linux
 	install = ssc-codec.install

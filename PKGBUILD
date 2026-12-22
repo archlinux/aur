@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Maintainer: lori28167 <lori28167@users.noreply.github.com>
 pkgname=ssc-codec-git
-pkgver=0.1.0.r0.g0000000
+pkgver=0.1.0.r37.g0cb02df
 pkgrel=1
 pkgdesc='Samsung Scalable/Seamless Codec (SSC) A2DP codec for PipeWire (Galaxy Buds), replaces the aptx plugin'
 arch=('x86_64')
@@ -43,6 +43,7 @@ check() {
 package() {
     # not in the PipeWire plugin directory: that file belongs to pipewire-audio (aptx), see ssc-codec.hook
     install -Dm755 build/libspa-codec-bluez5-aptx.so "$pkgdir/usr/lib/ssc-codec/libspa-codec-bluez5-aptx.so"
+    install -Dm644 SamsungScalableCodec-linux/src/pipewire/60-ssc-codec.conf "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/60-ssc-codec.conf"
     install -Dm755 ssc-codec-activate "$pkgdir/usr/share/libalpm/scripts/ssc-codec-activate"
     install -Dm644 ssc-codec.hook "$pkgdir/usr/share/libalpm/hooks/ssc-codec.hook"
     install -Dm644 SamsungScalableCodec-linux/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
