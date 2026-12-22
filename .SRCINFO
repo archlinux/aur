@@ -1,6 +1,6 @@
 pkgbase = late-sh-cli
 	pkgdesc = Companion CLI for late.sh terminal clubhouse
-	pkgver = 0.54.13_cli
+	pkgver = 0.54.16_cli
 	pkgrel = 1
 	url = https://github.com/mpiorowski/late-sh
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = late-sh-cli
 	depends = webkit2gtk-4.1
 	options = !debug
 	options = !lto
-	source = git+https://github.com/mpiorowski/late-sh.git#tag=v0.54.13-cli
-	sha256sums = 2ad40aae857477962c297a37000870f9e473ec1b0cdc6d36221d57d86090e4e6
+	source = git+https://github.com/mpiorowski/late-sh.git#tag=v0.54.16-cli
+	sha256sums = 3f363dbb7b4afa833669a1fffee367fa6cad68168d87843320b16475a529a820
 
 pkgname = late-sh-cli
