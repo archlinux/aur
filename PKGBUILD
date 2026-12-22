@@ -6,7 +6,7 @@ _appname=${_pkgname%-rs}
 pkgname=${_pkgname}
 pkgdesc="A structural text editor for searching and rewriting byte ranges"
 
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,7 +24,7 @@ provides=("${_appname[@]}")
 conflicts=("${_appname}")
 
 source=("${pkgname}-${pkgver}.crate::${url}/releases/download/${_pkgvername}/${pkgname}-${pkgver}.crate")
-sha256sums=('36d216fe6006a0770e342278423aca4f7dba6a74d9eb005131f6f85d1bb43f7d')
+sha256sums=('d500d324e621e9240ba2239214f40e922f2cc1a99a7f382368f6d57fbf63ecfb')
 
 
 prepare() {

@@ -1,6 +1,6 @@
 pkgbase = se-rs
 	pkgdesc = A structural text editor for searching and rewriting byte ranges
-	pkgver = 0.1.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/lolt3under/se-rs
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = se-rs
 	depends = libgcc
 	provides = se
 	conflicts = se
-	source = se-rs-0.1.0.crate::https://github.com/lolt3under/se-rs/releases/download/v0.1.0/se-rs-0.1.0.crate
-	sha256sums = 36d216fe6006a0770e342278423aca4f7dba6a74d9eb005131f6f85d1bb43f7d
+	source = se-rs-1.0.0.crate::https://github.com/lolt3under/se-rs/releases/download/v1.0.0/se-rs-1.0.0.crate
+	sha256sums = d500d324e621e9240ba2239214f40e922f2cc1a99a7f382368f6d57fbf63ecfb
 
 pkgname = se-rs
