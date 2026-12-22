@@ -1,7 +1,7 @@
 # Maintainer: brave <aur-release@brave.com>
 
 pkgname=brave-origin-bin
-pkgver=1.101.67
+pkgver=1.101.68
 pkgrel=1
 epoch=1
 pkgdesc='The minimalist browser from the makers of Brave (binary release).'
@@ -22,8 +22,8 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::https://github.com/brave/brav
 noextract=("${pkgname}-${pkgver}-x86_64.zip" "${pkgname}-${pkgver}-aarch64.zip")
 sha256sums=('5ff70ee473f35c2fc7642c422c8abe20aaac0d7cc30a3292744eb9fbeafba1bd'
             'c70bc71c696b6764247070375ae111bd76c8bad9c7bda4d46e03975b95571a8a')
-sha256sums_x86_64=('5bd7a0253c29dd5961969ecac4d78b67f36f96d787b6f4c11404bda9cc64dab8')
-sha256sums_aarch64=('a8aa60f0de9c77f717411b6fc4f381070949f1c4c72f14d1ec5650e9826d8462')
+sha256sums_x86_64=('32ceec792f30572b810dd1d7976fa3039e01117ec94e25af6a665c211812177f')
+sha256sums_aarch64=('6bf9123fa6b429cef6dd0b69594961c9a9e607ee23cc2372ece61305ee01e533')
 
 prepare() {
 	mkdir -p brave
