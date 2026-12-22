@@ -4,11 +4,12 @@
 pkgname=qrcode-barcode-scanner-bin
 pkgver=0.14.1
 pkgrel=1
-pkgdesc='Command-line QR code and barcode scanner with QR quality diagnostics'
+pkgdesc='Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)'
 arch=('x86_64' 'aarch64')
 url='https://qrcode-ai.com/en-US/qr-code-scanner/cli'
 license=('MIT AND Apache-2.0')
 depends=('glibc')
+optdepends=('jq: pick the text of each code from the JSON report')
 provides=("qrcode-barcode-scanner=$pkgver")
 # The independent qrscan-bin package provides qrscan and owns /usr/bin/qrscan.
 conflicts=('qrcode-barcode-scanner' 'qrscan')

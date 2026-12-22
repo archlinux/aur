@@ -1,5 +1,5 @@
 pkgbase = qrcode-barcode-scanner-bin
-	pkgdesc = Command-line QR code and barcode scanner with QR quality diagnostics
+	pkgdesc = Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)
 	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://qrcode-ai.com/en-US/qr-code-scanner/cli
@@ -7,6 +7,7 @@ pkgbase = qrcode-barcode-scanner-bin
 	arch = aarch64
 	license = MIT AND Apache-2.0
 	depends = glibc
+	optdepends = jq: pick the text of each code from the JSON report
 	provides = qrcode-barcode-scanner=0.14.1
 	conflicts = qrcode-barcode-scanner
 	conflicts = qrscan
