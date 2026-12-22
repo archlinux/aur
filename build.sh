@@ -281,6 +281,48 @@ if missing:
 	sys.exit(f"window-resize anchors not found: {', '.join(missing)} - upstream code changed")
 PY
 
+# ------------------------------------------ 5c. stale WiFi IP on DHCP ------
+# A machine that changes Wi-Fi address (DHCP lease renewal, router restart)
+# stays reachable: the discover worker finds it at the new IP and
+# `batchUpdateFromDiscovery()` refreshes `connectInfos[].targetId`, but
+# `_mergeDiscoveryPatch()` only merges name/firmware/protocol and leaves
+# `machineInfo.deviceIP.wlan[0]` at the old address. The connect wrapper then
+# trusts `machineInfo.deviceIP.wlan[0]` over the freshly discovered targetId
+# ("WiFi targetId 与 machineInfo.deviceIP 不一致，使用新 IP") and dials the dead
+# address until it times out. Sync the discovered Wi-Fi IP back into
+# machineInfo so every consumer (connect, UI) sees the current address.
+log "Fixing stale cached WiFi IP after the device changes address"
+python3 - "$OUT/resources/app/.vite/renderer/editor/static/js" <<'PY'
+import pathlib, sys
+
+root = pathlib.Path(sys.argv[1])
+anchor = (
+	"i.protocolVersion&&i.protocolVersion!==n.protocolVersion"
+	"&&(n.protocolVersion=i.protocolVersion,r=!0),{merged:n,changed:r}}"
+)
+insert = (
+	"i.protocolVersion&&i.protocolVersion!==n.protocolVersion"
+	"&&(n.protocolVersion=i.protocolVersion,r=!0),"
+	"r=(()=>{if(String(t.discoverChannel||``).toUpperCase()!==`WIFI`||!t.targetId||!n.deviceIP)return r;"
+	"let w=n.deviceIP.wlan||[];"
+	"return w.length===1&&w[0]===t.targetId?r:(n.deviceIP={...n.deviceIP,wlan:[t.targetId]},!0)})(),"
+	"{merged:n,changed:r}}"
+)
+applied = 0
+for path in sorted(root.glob("*.js")):
+	text = path.read_text(encoding="utf-8", errors="surrogateescape")
+	n = text.count(anchor)
+	if n == 0:
+		continue
+	if n != 1:
+		sys.exit(f"{path.name}: WiFi-IP anchor found {n} times (expected 1)")
+	path.write_text(text.replace(anchor, insert), encoding="utf-8", errors="surrogateescape")
+	print(f"    patched {path.name}")
+	applied += n
+if applied != 1:
+	sys.exit(f"WiFi-IP discovery anchor found {applied} times (expected 1) - upstream code changed")
+PY
+
 # ----------------------------------------------------------- 6. algo-server --
 log "Building the Wine IPC bridge for the algorithm worker"
 x86_64-w64-mingw32-gcc -O2 -o "$WORK/algo-ipc-bridge.exe" "$TOOLS/algo-ipc-bridge.c" -lws2_32

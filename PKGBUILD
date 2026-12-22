@@ -13,6 +13,9 @@
 #   * makes forked service workers tolerant of stdio EPIPE
 #   * fixes the vendored kill-port helper, which otherwise SIGKILLs the
 #     discover worker (and with it device discovery) on Linux
+#   * syncs a Wi-Fi device's newly discovered IP back into its cached device
+#     info, so the app reconnects after a DHCP lease change instead of dialing
+#     the stale address
 #   * runs the closed-source algorithm worker (toolpath generation) under Wine,
 #     bridged from the AF_UNIX socket the app expects to a Win32 named pipe
 #   * pins GTK 3, because Chromium 136 initialises GTK4 next to GTK3 and aborts
@@ -21,7 +24,7 @@
 
 pkgname=xtool-studio
 pkgver=1.11.9
-pkgrel=1
+pkgrel=2
 pkgdesc='Design and control software for xTool laser machines (Linux port of the official Windows build)'
 keywords=('xtool' 'xsc' 'laser' 'engraver' 'cutter')
 arch=('x86_64')
@@ -72,7 +75,7 @@ sha256sums=(
 	'013dface80733221d4153aaf538e8969b93f50d68798d7de2425d5e758e6956b'
 	'862c148e7ea5640e95a829ef63e8e83fe8674757eae6a81106ddf65b88f6e7a4'
 	'68bc2ce6a4b3be82d76d708d1467c6adf2be878fefe09c499017b6273c3f024d'
-	'd50cb2b1d601115157f7f6ccbeb8eedfbaad80aeaec43ead1a4896bd280f6d3d'
+	'7a4c52a828a584f4e8b80ba284d8d1bdfeb603732ea61c3116d94690e720c00f'
 	'4f1c5c9e287137d87604c69f623613f062f478030a4c24ea675cc9444904b423'
 	'4f276f4873aaf83c619d1d2652d5f90c8b01e0b328c3d2e3508805a56b3b0e8a'
 	'ef4cd570d5bf5b3014cf064c14bd7b2230199700c322ec7836ec34fb6d677d47'

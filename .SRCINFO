@@ -1,7 +1,7 @@
 pkgbase = xtool-studio
 	pkgdesc = Design and control software for xTool laser machines (Linux port of the official Windows build)
 	pkgver = 1.11.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.xtool.com/pages/software
 	install = xtool-studio.install
 	arch = x86_64
@@ -57,7 +57,7 @@ pkgbase = xtool-studio
 	sha256sums = 013dface80733221d4153aaf538e8969b93f50d68798d7de2425d5e758e6956b
 	sha256sums = 862c148e7ea5640e95a829ef63e8e83fe8674757eae6a81106ddf65b88f6e7a4
 	sha256sums = 68bc2ce6a4b3be82d76d708d1467c6adf2be878fefe09c499017b6273c3f024d
-	sha256sums = d50cb2b1d601115157f7f6ccbeb8eedfbaad80aeaec43ead1a4896bd280f6d3d
+	sha256sums = 7a4c52a828a584f4e8b80ba284d8d1bdfeb603732ea61c3116d94690e720c00f
 	sha256sums = 4f1c5c9e287137d87604c69f623613f062f478030a4c24ea675cc9444904b423
 	sha256sums = 4f276f4873aaf83c619d1d2652d5f90c8b01e0b328c3d2e3508805a56b3b0e8a
 	sha256sums = ef4cd570d5bf5b3014cf064c14bd7b2230199700c322ec7836ec34fb6d677d47

@@ -91,6 +91,15 @@ installer is untouched.
    old size in the corner of the window until a new tab recreated its view.
    `build.sh` adds `updateViewBounds()` to `onMaximize`/`onUnmaximize`/`onShow`
    and re-applies it 250/700 ms later, once the WM has settled.
+8. **Stale cached Wi-Fi IP after a DHCP change** — when a machine's Wi-Fi
+   address changes (DHCP lease renewal, router restart), the discover worker
+   finds it at the new IP and refreshes `connectInfos[].targetId`, but
+   `_mergeDiscoveryPatch()` only merges name/firmware/protocol and leaves
+   `machineInfo.deviceIP.wlan[0]` at the old address. The connect wrapper then
+   trusts the cached address over the freshly discovered targetId ("WiFi
+   targetId 与 machineInfo.deviceIP 不一致，使用新 IP") and times out after 3 s
+   on every attempt. `build.sh` syncs the discovered Wi-Fi IP back into
+   `machineInfo.deviceIP.wlan` so connect and UI both use the current address.
 
 ---
 
@@ -108,6 +117,7 @@ built tree (`dist/xtool-studio`).
 | Host info | startup log reports real memory/OS data from the JS `system-rs` port |
 | Algorithm worker | the app itself spawns the shim; its log shows `path_planning`/`ApplyCorrectSync` → **`invoke succeeded output_len=124 elapsed_ms=577`**, `POST /api/v1/invoke status=200` |
 | **Real xTool M1 (USB + Wi-Fi)** | discovered: `targetId 10.0.0.94`, `name xTool_M1_v2_`, `sncode MLM22120596296BAC2`; machine profile fetched over HTTP; `[DeviceService] Registering reconnection … method: WIFI / USB`, priority `['USB','WIFI']`; UI opens the `M1` device tab |
+| **Wi-Fi IP change (2026-12-23)** | M1 moved `10.0.0.166` → `10.0.0.167` via DHCP; before the fix the app dialed `.166` (`connect_failed`, `timeout of 3000ms exceeded`), after it discovers `.167`, connects `ws://10.0.0.167:8081` and the live camera view works |
 
 ### Known limitations
 
