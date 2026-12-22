@@ -1,0 +1,4 @@
+[gitunia]
+source = "git"
+git = "https://github.com/Aleksanderis/gitunia.git"
+prefix = "v"

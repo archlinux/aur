@@ -1,0 +1,19 @@
+pkgbase = gitunia
+	pkgdesc = A keyboard-first terminal Git client
+	pkgver = 0.28.0
+	pkgrel = 1
+	url = https://github.com/Aleksanderis/gitunia
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = clang
+	makedepends = dotnet-sdk
+	makedepends = zlib
+	depends = gcc-libs
+	depends = git
+	depends = zlib
+	options = !strip
+	source = https://github.com/Aleksanderis/gitunia/archive/v0.28.0/Gitunia-0.28.0.tar.gz
+	sha256sums = 7739dcaeb038cd7703d3c9e908ec52498dd557f7a374372d679b3b78757e6521
+
+pkgname = gitunia
