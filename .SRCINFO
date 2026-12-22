@@ -1,0 +1,21 @@
+pkgbase = levelrail-cli
+	pkgdesc = Command line client for Levelrail, a self-hosted deployment platform
+	pkgver = 1.8.2
+	pkgrel = 1
+	url = https://github.com/glincker/levelrail
+	install = levelrail-cli.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = git
+	makedepends = go
+	depends = glibc
+	optdepends = git: check that a commit is pushed and add git remotes
+	optdepends = mariadb-clients: open MySQL and MariaDB databases with databases connect --launch
+	optdepends = postgresql-libs: open PostgreSQL databases with databases connect --launch
+	optdepends = valkey: open Redis and Valkey databases with databases connect --launch
+	optdepends = xdg-utils: open previews and the dashboard in a browser
+	source = levelrail-1.8.2.tar.gz::https://github.com/glincker/levelrail/archive/refs/tags/v1.8.2.tar.gz
+	sha256sums = 4c1178c94c121e21e695744b79cb91fca1b56c93791d39c5dd37bb501d9c71c3
+
+pkgname = levelrail-cli
