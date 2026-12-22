@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=rakazo-bin
 _pkgname=Rakazo
-pkgver=0.39.0
+pkgver=0.40.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Open-source Grok Bot alternative. Choose your own model and sandbox."
@@ -21,7 +21,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('1b7067c6a62a062a019e973857bb9cf1d1a101add91914ffeccd044f70a64307'
+sha256sums=('51933844e1719ec4ca6fafd10821143a6ee2b18928376acb454465b8ced92844'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
