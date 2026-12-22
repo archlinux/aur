@@ -1,6 +1,6 @@
 pkgbase = neferwl-bin
 	pkgdesc = A Vulkan-based tiling Wayland compositor written in Go without cgo
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://git.bnema.dev/neferwl
 	install = neferwl.install
@@ -24,12 +24,15 @@ pkgbase = neferwl-bin
 	optdepends = xdg-desktop-portal-gnome: screen sharing and screenshots through the portal
 	optdepends = pipewire: screen sharing streams
 	optdepends = nefercap: screenshots and screen recording
+	optdepends = polkit: grant permissions from the denial notification
+	optdepends = libnotify: denial notifications (notify-send)
 	provides = neferwl
 	conflicts = neferwl
 	conflicts = neferwl-git
-	source_aarch64 = neferwl-bin_0.20.0_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.20.0/neferwl_0.20.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 95ff53881b41865315857bdaecdbf16563480d7cb83753b0ac6dbe95933def5f
-	source_x86_64 = neferwl-bin_0.20.0_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.20.0/neferwl_0.20.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = fcb684c0e71a9e84ba63e489f7d3e870cb8f6b1b507b9acb15cad7f37fe5079d
+	backup = etc/neferwl/permissions
+	source_aarch64 = neferwl-bin_0.21.0_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.21.0/neferwl_0.21.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2bd6ee0c4afc9f36ee50d9e3d2e9f7a6e38e76a7abbca835d43ac2bf0c2c032e
+	source_x86_64 = neferwl-bin_0.21.0_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.21.0/neferwl_0.21.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = c120b367f0bcbad8776c8cd0952b05d8c09ba8dc4288b38cd8a7ad0da6a363a2
 
 pkgname = neferwl-bin

@@ -2,7 +2,7 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='neferwl-bin'
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='A Vulkan-based tiling Wayland compositor written in Go without cgo'
 url='https://git.bnema.dev/neferwl'
@@ -11,14 +11,15 @@ license=('AGPL-3.0-only')
 provides=('neferwl')
 conflicts=('neferwl' 'neferwl-git')
 depends=('glibc' 'libinput' 'libxkbcommon' 'seatd' 'systemd-libs' 'vulkan-icd-loader' 'vulkan-driver' 'wayland' 'dbus' 'libcap')
-optdepends=('xorg-xwayland: X11 apps (built-in window manager)' 'foot: default terminal' 'fuzzel: launcher' 'xdg-desktop-portal-gtk: file pickers and settings for apps' 'xdg-desktop-portal-gnome: screen sharing and screenshots through the portal' 'pipewire: screen sharing streams' 'nefercap: screenshots and screen recording')
+optdepends=('xorg-xwayland: X11 apps (built-in window manager)' 'foot: default terminal' 'fuzzel: launcher' 'xdg-desktop-portal-gtk: file pickers and settings for apps' 'xdg-desktop-portal-gnome: screen sharing and screenshots through the portal' 'pipewire: screen sharing streams' 'nefercap: screenshots and screen recording' 'polkit: grant permissions from the denial notification' 'libnotify: denial notifications (notify-send)')
+backup=('etc/neferwl/permissions')
 install=neferwl.install
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v${pkgver}/neferwl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('95ff53881b41865315857bdaecdbf16563480d7cb83753b0ac6dbe95933def5f')
+sha256sums_aarch64=('2bd6ee0c4afc9f36ee50d9e3d2e9f7a6e38e76a7abbca835d43ac2bf0c2c032e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v${pkgver}/neferwl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('fcb684c0e71a9e84ba63e489f7d3e870cb8f6b1b507b9acb15cad7f37fe5079d')
+sha256sums_x86_64=('c120b367f0bcbad8776c8cd0952b05d8c09ba8dc4288b38cd8a7ad0da6a363a2')
 
 package() {
   install -Dm755 ./neferwl "${pkgdir}/usr/bin/neferwl"
@@ -29,7 +30,10 @@ package() {
   install -Dm644 ./packaging/neferwl.desktop "${pkgdir}/usr/share/wayland-sessions/neferwl.desktop"
   install -Dm644 ./packaging/neferwl-portals.conf "${pkgdir}/usr/share/xdg-desktop-portal/neferwl-portals.conf"
   install -Dm644 ./examples/config "${pkgdir}/usr/share/doc/neferwl/config.example"
-  install -Dm644 ./examples/capture-allow "${pkgdir}/usr/share/doc/neferwl/capture-allow.example"
+  install -dm755 "${pkgdir}/etc/neferwl"
+  grep -v '^/usr/libexec/' ./packaging/permissions >"${pkgdir}/etc/neferwl/permissions"
+  chmod 644 "${pkgdir}/etc/neferwl/permissions"
+  install -Dm644 ./packaging/dev.bnema.neferwl.permission.policy "${pkgdir}/usr/share/polkit-1/actions/dev.bnema.neferwl.permission.policy"
   install -Dm644 ./README.md "${pkgdir}/usr/share/doc/neferwl/README.md"
   install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
