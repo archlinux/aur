@@ -6,7 +6,7 @@
 # shellcheck shell=bash disable=SC2034,SC2164
 
 pkgname=arnis
-pkgver=3.5.0
+pkgver=3.6.0
 pkgrel=1
 pkgdesc='Generate any location from the real world in Minecraft'
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=('cairo' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme'
 makedepends=('cargo')
 conflicts=("${pkgname}-bin" "${pkgname}-git")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('94f5c562c858af9799ac749b70e1ae239a23e05454e2b4fa4d1a9c8791077238')
+sha256sums=('ffe3f12655474a07413c92b2cfae413ada977cfa3242404754d6f13e4264cada')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
