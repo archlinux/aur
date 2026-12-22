@@ -1,6 +1,6 @@
 # Maintainer: The-Best-Codes <bestcodes dot official at gmail dot com>
 pkgname=agent-one-bin
-pkgver=1.3.3
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="AgentOne is a powerful AI agent that gives you freedom to choose your models and control your data."
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('agent-one')
 options=('!strip' '!debug')
 install=${pkgname}.install
 source_x86_64=("https://github.com/AgentOne-Dev/agent-one-public/releases/download/agent-one-v${pkgver}/AgentOne_${pkgver}_amd64.deb")
-sha256sums_x86_64=('55f13b08aae0f7e6cba8e60970758c582b7e293d43137ca18bf1adcc7878ffde')
+sha256sums_x86_64=('0592e164ecd56883bd003e47deedc1b735fa923d58269835d0c2505335413800')
 
 package() {
   tar -xf data.tar.gz -C "${pkgdir}"
