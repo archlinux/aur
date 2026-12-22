@@ -1,6 +1,6 @@
 pkgbase = netron-git
 	pkgdesc = Visualizer for neural network, deep learning and machine learning models.
-	pkgver = 9.4.0.r6.g6fb3caa
+	pkgver = 9.4.1.r6.gf0f2cf7
 	pkgrel = 1
 	url = https://netron.app/
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = netron-git
 	depends = electron45
 	optdepends = python-onnx: serializing ONNX models
 	optdepends = python-pytorch: serializing PyTorch models
-	provides = netron=9.4.0
+	provides = netron=9.4.1
 	conflicts = netron
 	source = netron.git::git+https://github.com/lutzroeder/netron.git
 	source = netron.js
