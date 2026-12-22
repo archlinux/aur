@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}
 pkgdesc="A lightweight, multi-layer Linux sandbox for secure, auditable code execution"
 
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ provides=("${_appname//-/_}")
 options=(!strip)
 
 source=("git+${url}.git#tag=${_gitversion}")
-sha256sums=('2fa4a4d5bfff2a0a133a7bae97314b6d0c46ae74630bef5d0a5da6c1d5aee636')
+sha256sums=('72a4b1d89da487b12af2eb7b20e2220af9304b2ac50cea2524191904033dd992')
 
 
 prepare() {
