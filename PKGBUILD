@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=hybridsocial
-pkgver=2026.12.0
+pkgver=2026.12.1
 pkgrel=1
 pkgdesc="Self-hosted social network federated over ActivityPub (server)"
 arch=('x86_64')
@@ -49,7 +49,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-frontend.service"
         "$pkgname.sh"
         "Caddyfile.example")
-sha256sums=('b664dd1df79b07a73c9b40b96a42d9cce1f16c92ad5951538315c16a67246f63'
+sha256sums=('b5a9384c346ada338c8871be2d92391c7ef650fd2eeaae02b5d7ed2a6c3da45c'
             '7d3923ed9fd16d83a3736a53fbf96babb83f11fc471cca925e2acb9b52e20051'
             'abc4b7d6a2b4c34df4a3b751f8e1b7da8cce4ecea106213c64fb8c0fa3fb7453'
             '2a4d8671607b7a29db71b619077ef0186fba483216f1906eff56d41cd0bdc22b'
