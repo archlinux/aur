@@ -2,14 +2,14 @@
 
 _pkgname=crain
 pkgname="${_pkgname}-git"
-pkgver=r36.c555421
+pkgver=r40.f66217c
 pkgrel=1
 pkgdesc="the worst storm this side of the silicon (terminal-based rain)"
 url="https://codeberg.org/mazylol/crain"
 arch=('x86_64')
 license=('GPL-3.0-only')
 depends=('ncurses')
-makedepends=('git' 'clang')
+makedepends=('git' 'clang' 'meson' 'ninja' 'pkgconf')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("${_pkgname}::git+${url}.git")
@@ -23,11 +23,11 @@ pkgver() {
 
 build() {
     cd "$srcdir/${_pkgname}"
-    clang nob.c -o nob
-    ./nob
+    CC=clang meson setup build --prefix=/usr --buildtype=release
+    meson compile -C build
 }
 
 package() {
     cd "$srcdir/${_pkgname}"
-    install -Dm755 build/"${_pkgname}" "$pkgdir/usr/bin/${_pkgname}"
+    meson install -C build --destdir "$pkgdir"
 }
