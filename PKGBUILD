@@ -5,7 +5,7 @@
 
 _pkgname=arnis
 pkgname=arnis-bin
-pkgver=3.5.0
+pkgver=3.6.0
 pkgrel=1
 pkgdesc='Generate any location from the real world in Minecraft (binary version)'
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=("${_pkgname}-linux-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver
         "${_pkgname}-512x-v${pkgver}.png::${url}/raw/v${pkgver}/assets/icons/icon.png"
         "${_pkgname}-128x-v${pkgver}.png::${url}/raw/v${pkgver}/assets/icons/128x128.png"
         "${_pkgname}.desktop")
-sha256sums=('edbb012789d4aa4b64779b66b4de8f39d357cc29612812f42ee1cf1f31d9a237'
-            '559812ea3713411866019cf163bb598b74d6269cc4743bb3abbe395edb473511'
+sha256sums=('a4c84ba1a036f003fa8d9f5ecda8f7a04635a609a4cc63425455f4249dce8c82'
+            '1abd4f5798ccf9def25ad18b15d95c350f6a57ed3cd9f2543f4f72131659b531'
             '04e4f85dbd53dc824e93811b05a2fe567f53c66df5f473bc4b0b0fa16970b483'
             '2bb9a2312ff258bc762d435840c12daf2bdc5c95e0c179d2356b17dd9536de5b'
             '70eb77205fb1f39588a8296903919b05af7e77cfe2ab9c42849d81e7580fd231')
