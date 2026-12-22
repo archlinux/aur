@@ -1,6 +1,6 @@
 pkgbase = python-maestro-cli
 	pkgdesc = Play songs (or any audio) in the terminal, feature-full music player
-	pkgver = 2.0.5
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/PrajwalVandana/maestro-cli
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-maestro-cli
 	depends = python-mutagen
 	depends = python-requests
 	depends = youtube-dl
-	source = maestro-cli-2.0.5.tar.gz::https://codeload.github.com/PrajwalVandana/maestro-cli/tar.gz/refs/tags/2.0.5
-	sha256sums = a7a0952235dc21afb33f0d0da3623ac42f6d46dab4fbf08d1917f7ac51e70d36
+	source = maestro-cli-2.1.0.tar.gz::https://codeload.github.com/PrajwalVandana/maestro-cli/tar.gz/refs/tags/2.1.0
+	sha256sums = 39d6f60c5eeb5d2f5fd061470d82d857aa9ad3719b2e325866d0a9e3c002695d
 
 pkgname = python-maestro-cli

@@ -3,7 +3,7 @@
 
 pkgname=python-maestro-cli
 _pkgname=maestro-cli
-pkgver=2.0.5
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Play songs (or any audio) in the terminal, feature-full music player"
 arch=('any')
@@ -11,10 +11,10 @@ url="https://github.com/PrajwalVandana/maestro-cli"
 license=('MIT')
 depends=('python' 'python-mpv' 'mpv' 'python-mutagen' 'python-requests' 'youtube-dl')
 makedepends=('python-build' 'python-installer' 'python-wheel')
-_tag="2.0.5"
-_srcdir="maestro-cli-2.0.5"
+_tag="${pkgver}"
+_srcdir="maestro-cli-${pkgver}"
 source=("$_pkgname-$pkgver.tar.gz::https://codeload.github.com/PrajwalVandana/maestro-cli/tar.gz/refs/tags/$_tag")
-sha256sums=('a7a0952235dc21afb33f0d0da3623ac42f6d46dab4fbf08d1917f7ac51e70d36')
+sha256sums=('39d6f60c5eeb5d2f5fd061470d82d857aa9ad3719b2e325866d0a9e3c002695d')
 
 build() {
 	cd "$_srcdir"
