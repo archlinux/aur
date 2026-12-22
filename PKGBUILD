@@ -21,7 +21,7 @@ pkgver() {
 
 build() {
     cd "$srcdir/SJNmusic/daemon"
-    cargo build --release
+    cargo build --release --locked
 }
 
 package() {
