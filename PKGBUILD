@@ -1,6 +1,6 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium
-pkgver=0.125.0
+pkgver=0.125.1
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - desktop client"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("devinorium-v$pkgver.tar.gz::https://github.com/justacalico/devinorium/r
         "flutter_linux_${_flutterver}-stable.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutterver}-stable.tar.xz"
         "devinorium.desktop"
         "devinorium.svg")
-sha256sums=('5e732494170d30a97bfe809941a47d605b6cddccd14a45dc54071faa837393c8'
+sha256sums=('d9e827c2db95b0d3f0b334fe101341ed05b0fa5a4b423a7e7e0b347a57f02a7d'
             'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230'
             'SKIP'
             'SKIP')
