@@ -1,0 +1,24 @@
+post_install() {
+    cat <<'MSG'
+
+==> To finish setting up Nextcloud actions for Luciole:
+  1. As your normal user (not root), run:  luciole-nextcloud-setup
+  2. Add your Nextcloud under Settings > Online Accounts, and open it once.
+  3. Right-click an item inside it and choose Scripts.
+
+If Scripts is missing inside the mount, browse through a symlink instead:
+  ls /run/user/$(id -u)/gvfs/
+  ln -s "/run/user/$(id -u)/gvfs/<dav folder>" ~/Nextcloud
+
+MSG
+}
+
+post_upgrade() {
+    echo "==> Run luciole-nextcloud-setup as your normal user to link any new actions."
+}
+
+pre_remove() {
+    echo "==> Each user who ran setup should first run: luciole-nextcloud-setup --remove"
+    echo "==> If this package is already gone, delete the broken 'Nextcloud - ' links"
+    echo "    in ~/.local/share/luciole/scripts/"
+}
