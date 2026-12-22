@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-claude-bridge
-pkgver=0.13.3
+pkgver=0.13.4
 pkgrel=1
 pkgdesc='Claude Pro/Max subscription provider for the Pi coding agent, routed through the official Claude Code CLI'
 arch=('any')
@@ -19,7 +19,7 @@ _piname=pi-claude-bridge
 _npmname=pi-claude-bridge
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('ff4deaff6e1d5d2af28cdd16b461fb137dc30d0da70c34a02a1ead4c01a2e87b')
+sha256sums=('ab1eb11ef279024b6c0cfa3e264fefb8cc77d571f83cdfa6f5e30360dab02618')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
