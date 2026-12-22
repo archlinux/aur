@@ -11,11 +11,11 @@
 # Published AUR build defaults to https://github.com/TheAirick/ravel.git at tag=v${_release_ver}.
 
 pkgname=ravel-browser
-_release_ver=0.1.0-nightly.10
-pkgver=0.1.0nightly.10
+_release_ver=0.1.0-nightly.11
+pkgver=0.1.0nightly.11
 pkgrel=1
 # Must equal "rev" in pins/ladybird.json and pins/content-blocker-lists.json for this Ravel release.
-_ladybird_rev=ab7e603064beec0e8f8b0df70f2cdae7b4c0e7d4
+_ladybird_rev=a50b56e4906bcf6f58792a5197013daf13d59095
 _easylist_rev=63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1
 _ravel_git="${RAVEL_GIT_URL:-https://github.com/TheAirick/ravel.git}"
 _ravel_git_ref="${RAVEL_GIT_REF:-tag=v${_release_ver}}"
@@ -23,7 +23,7 @@ _engine_prefix=/usr/lib/ravel/ladybird
 pkgdesc="Standalone Linux web browser on the upstream Ladybird engine"
 arch=('x86_64' 'aarch64')
 url="https://ravelbrowser.com"
-license=('BSD-2-Clause')
+license=('BSD-2-Clause' 'OFL-1.1')
 # Both Ravel and the unrelated GNOME viewer (AUR ravel-bin / ravel-git, which provide ravel)
 # install /usr/bin/ravel, as did Ravel's own earlier manual/source packages named ravel.
 conflicts=('ravel-browser-bin' 'ravel')
@@ -169,7 +169,9 @@ build() {
     --licenses "$srcdir/ravel/packaging/content-blocking" \
     --out "$srcdir/content-blocking"
 
-  # 4. Qt Quick shell, linked against the staged engine but pointing at its final path.
+  # 4. Qt Quick shell, linked against the staged engine but pointing at its final path. Built outside
+  # the checkout: a build folder inside it makes git report changes, and every version label then says
+  # +dev (RAV-198).
   cd "$srcdir/ravel"
   local cmake_extra=()
   if [ -n "${RAVEL_BUILD_VERSION:-}" ]; then
@@ -181,7 +183,7 @@ build() {
   if [ -n "${RAVEL_BUILD_TIMESTAMP:-}" ]; then
     cmake_extra+=(-DRAVEL_BUILD_TIMESTAMP="$RAVEL_BUILD_TIMESTAMP")
   fi
-  cmake -S shell -B build-shell -G Ninja \
+  cmake -S shell -B "$srcdir/build-shell" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_C_COMPILER=clang \
@@ -194,7 +196,7 @@ build() {
     -DRAVEL_BUILD_TESTS=OFF \
     -DRAVEL_EMBED_DEV_QT_PATHS=OFF \
     "${cmake_extra[@]}"
-  cmake --build build-shell
+  cmake --build "$srcdir/build-shell"
 
   # 5. Rust CLI and opt-in automation daemon.
   cargo build --release --locked --offline -p raveld -p ravel-cli
@@ -221,14 +223,14 @@ check() {
     LADYBIRD_LIBEXEC_DIR="$srcdir/engine-stage$_engine_prefix/libexec" \
     LD_LIBRARY_PATH="$srcdir/engine-stage$_engine_prefix/lib" \
     RAVEL_CONTENT_BLOCKER_LISTS_DIR="$srcdir/content-blocking" \
-    ./build-shell/ravel-shell --smoke-test || rc=$?
+    "$srcdir/build-shell/ravel-shell" --smoke-test || rc=$?
   rm -rf "$sandbox"
   return "$rc"
 }
 
 package() {
   cd "$srcdir/ravel"
-  DESTDIR="$pkgdir" cmake --install build-shell
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build-shell"
   install -Dm755 target/release/raveld "$pkgdir/usr/bin/raveld"
   install -Dm755 target/release/ravel "$pkgdir/usr/bin/ravel"
 
@@ -264,6 +266,8 @@ package() {
   cp -r "$srcdir/content-blocking" "$pkgdir/usr/share/ravel/content-blocking"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$srcdir/ladybird/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.ladybird"
+  # RAV-195: Inter, the interface font inside ravel-shell.
+  install -Dm644 shell/fonts/Inter-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE.inter"
   install -Dm644 packaging/content-blocking/NOTICE.txt \
     "$pkgdir/usr/share/licenses/$pkgname/content-blocking-NOTICE.txt"
   install -Dm644 packaging/content-blocking/LICENSE-GPL-3.0.txt \
