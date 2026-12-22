@@ -2,14 +2,14 @@
 
 pkgname=pattn
 _name=PattN
-pkgver=8.0.5.P49
+pkgver=8.0.6.P50
 pkgrel=1
 pkgdesc="A GUI client for Windows, Linux and macOS, support Xray and sing-box and others"
 arch=('x86_64')
 url="https://github.com/patterniha/PattN"
 license=('GPL-3.0-only')
-depends=('bash' 'dotnet-runtime=10.0' 'fontconfig' 'glibc' 'libgcc' 'libstdc++' 'xray')
-makedepends=('dotnet-sdk=10.0' 'gendesk' 'git')
+depends=('bash' 'dotnet-runtime-10.0' 'fontconfig' 'glibc' 'libgcc' 'libstdc++' 'xray')
+makedepends=('dotnet-sdk-10.0' 'gendesk' 'git')
 source=("git+${url}#tag=${pkgver//.P/-P}"
         "git+https://github.com/2dust/GlobalHotKeys.git"
         "git+https://github.com/Chocolate4U/Iran-sing-box-rules.git#branch=rule-set"
@@ -19,7 +19,7 @@ source=("git+${url}#tag=${pkgver//.P/-P}"
         "sing-box-rules-geoip::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geoip"
         "sing-box-rules-geosite::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geosite"
         "${pkgname}.sh")
-sha256sums=('51573502ef1cf9421556968186e01797765d226832ff7cffe5eb7741b8029af4'
+sha256sums=('3389b0d8c75e918234701264ff1ec99c1b8c663372ba2a50d427d8205f3da041'
             'SKIP'
             'SKIP'
             'SKIP'
