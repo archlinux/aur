@@ -1,0 +1,5 @@
+[Unit]
+Description=SimpleLogin scheduled jobs
+
+[Install]
+WantedBy=timers.target

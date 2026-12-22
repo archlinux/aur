@@ -51,7 +51,6 @@ depends=(
   'python-limits'
   'python-markupsafe'
   'python-memory-profiler'
-  'python-newrelic'
   'python-pgpy'
   'python-phpserialize'
   'python-prometheus_client'
@@ -90,6 +89,7 @@ optdepends=(
   'valkey: Redis-compatible session and rate-limit backend'
   'spamassassin: optional spamd backend'
   'ipython: interactive SimpleLogin shell helper'
+  'python-newrelic: New Relic metrics backend'
   'python-flask-debugtoolbar: optional Flask debug toolbar'
   'python-facebook-sdk: optional Facebook authentication support'
 )
@@ -112,6 +112,8 @@ source=(
   'simplelogin.service'
   'simplelogin-email.service'
   'simplelogin-job-runner.service'
+  'simplelogin-cron@.service'
+  'simplelogin-cron.target'
   'simplelogin.sysusers'
   'simplelogin.tmpfiles'
   'simplelogin.env.example'
@@ -134,9 +136,11 @@ sha256sums=('efa1340c187613ee85f57fbba03bc6fca98e0085efc7ecdafacbf301dc5b2825'
             '8e5f5fe52d6c72eda036bbc195ccc71140efb7829df7bae11e7667bf772b0061'
             'e6e594c7ca5d46fae0bfec33551741b1e3efe1515c444d7e33395d73bafae65e'
             '37a6a6569c1709c01cfc9026c275c5e468ccb812c12c2877174e365f06e2caa6'
+            'd840b233f138c31cf578c254f6852fd92eab352c5695dd68af864a270125eb2d'
+            '8231cf4f8a0b88359f7ae38b1e1d0b5a400a466590ad0ac4bd8787c1c53691e6'
             '5c42c5338fadb4a8be7fe6bf233332831074b27b331681ec95fed2f294d94792'
             '99732b7040b0aae127b0ac12b6b54f9603f59d8bb96130a437b2e93c3a1450a9'
-            '73b6f460c478e88197d2c1caa7ca8361afa03a0fcf6118435e644b8360d71aac')
+            'ef36a13801de6c1d1f2d3649d8de0742556225fe06f44bdf13ec4186f4a4281f')
 
 prepare() {
   cd "$srcdir/app-${pkgver}"
@@ -163,6 +167,47 @@ build() {
     --no-audit \
     --no-fund \
     --package-lock=false
+}
+
+# Generate one systemd timer per job in upstream's crontab.yml
+_install_cron_timers() {
+  local unitdir="$pkgdir/usr/lib/systemd/system"
+  local wants="$unitdir/simplelogin-cron.target.wants"
+  local key value job minute hour rest
+
+  install -d "$wants"
+
+  while read -r key value; do
+    case "$key" in
+      command:)
+        job="${value##*-j }"
+        ;;
+      schedule:)
+        read -r minute hour rest <<< "$(cut -d'"' -f2 <<< "$value")"
+
+        if [[ ! "$job" =~ ^[a-z_]+$ || "$rest" != '* * *' ]]; then
+          echo "Unsupported crontab.yml entry: $job $value" >&2
+          return 1
+        fi
+
+        cat > "$unitdir/simplelogin-cron@$job.timer" <<EOF
+[Unit]
+Description=SimpleLogin scheduled job timer: $job
+PartOf=simplelogin-cron.target
+
+[Timer]
+OnCalendar=*-*-* ${hour/#\*\//0/}:${minute/#\*\//0/}:00
+RandomizedDelaySec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+        ln -s "../simplelogin-cron@$job.timer" "$wants/"
+        job=
+        ;;
+    esac
+  done < crontab.yml
 }
 
 package() {
@@ -212,6 +257,14 @@ package() {
 
   install -Dm644 "$srcdir/simplelogin-job-runner.service" \
     "$pkgdir/usr/lib/systemd/system/simplelogin-job-runner.service"
+
+  install -Dm644 "$srcdir/simplelogin-cron@.service" \
+    "$pkgdir/usr/lib/systemd/system/simplelogin-cron@.service"
+
+  install -Dm644 "$srcdir/simplelogin-cron.target" \
+    "$pkgdir/usr/lib/systemd/system/simplelogin-cron.target"
+
+  _install_cron_timers
 
   install -Dm644 "$srcdir/simplelogin.sysusers" \
     "$pkgdir/usr/lib/sysusers.d/simplelogin.conf"

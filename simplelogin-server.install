@@ -59,6 +59,9 @@ Services:
   simplelogin-email.service
   simplelogin-job-runner.service
 
+Scheduled jobs (cleanup, notifications, resending of failed emails):
+  simplelogin-cron.target
+
 They are not enabled automatically.
 
 MSG
@@ -73,6 +76,16 @@ If this release contains database migrations, run:
 
   cd /usr/lib/simplelogin
   sudo -u simplelogin env CONFIG=/etc/simplelogin/simplelogin.env /usr/bin/alembic upgrade head
+
+Upstream's scheduled jobs (cleanup, notifications, resending of failed
+emails) can be run by systemd timers. If nothing else runs them, enable:
+
+  simplelogin-cron.target
+
+python-newrelic is now an optional dependency. If you do not use New Relic,
+set this in /etc/simplelogin/simplelogin.env:
+
+  METRICS_BACKENDS=noop
 
 Review /usr/share/doc/simplelogin-server/example.env for new upstream
 configuration options when upgrading between SimpleLogin releases.
