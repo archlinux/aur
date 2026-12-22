@@ -2,12 +2,12 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=1.1.0.1.r66.gc4db84c
+pkgver=1.2.0.r69.gd594b0f
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nightranger73/PlayOnTV"
-license=('MIT')
+license=('CC0-1.0')
 depends=('qt6pas' 'qt6-base' 'libx11' 'hicolor-icon-theme')
 makedepends=('git' 'fpc' 'lazarus-qt6')
 optdepends=(
@@ -15,6 +15,7 @@ optdepends=(
   'librsvg: SVG icon rendering for Linux .desktop entries'
   'libcec: TV remote control via HDMI-CEC (cec-client)'
   'libxtst: built-in gamepad mouse & keyboard emulation on X11'
+  'wireplumber: Quick Menu volume & audio output control via wpctl'
   'libpulse: UI navigation sound effects (PulseAudio / PipeWire-Pulse)'
   'pipewire-audio: UI navigation sound effects via pw-play'
   'alsa-utils: fallback UI navigation sound effects via aplay'
@@ -45,7 +46,10 @@ build() {
   cd "${srcdir}/${_pkgname}"
   local _appver
   _appver=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')
-  [ -z "${_appver}" ] && _appver="${pkgver}"
+  if [ -z "${_appver}" ] && [ -f version.inc ]; then
+    _appver=$(sed -n "s/.*APP_VERSION = '\([^']*\)'.*/\1/p" version.inc | head -n 1)
+  fi
+  [ -z "${_appver}" ] && _appver="1.2.5"
   printf "const\n  APP_VERSION = '%s';\n  GITHUB_REPO = 'nightranger73/PlayOnTV';\n" "${_appver}" > version.inc
   mkdir -p "${srcdir}/lazconfig"
 
@@ -135,11 +139,6 @@ package() {
   install -Dm644 packaging/linux/playontv.desktop \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
 
-  if [ -f packaging/linux/playontv-autostart.desktop ]; then
-    install -Dm644 packaging/linux/playontv-autostart.desktop \
-      "${pkgdir}/etc/xdg/autostart/${_pkgname}.desktop"
-  fi
-
   if [ -f launcher_config.json ]; then
     install -Dm644 launcher_config.json \
       "${pkgdir}/usr/share/${_pkgname}/launcher_config.json"
@@ -155,9 +154,9 @@ package() {
       "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
   fi
 
-  if [ -f LICENSE ]; then
-    install -Dm644 LICENSE \
-      "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  if [ -f LICENSE.txt ]; then
+    install -Dm644 LICENSE.txt \
+      "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
   fi
 
   if [ -f packaging/linux/icon.png ]; then
