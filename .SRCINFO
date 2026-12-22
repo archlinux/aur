@@ -1,11 +1,12 @@
 pkgbase = deepchat-bin
 	pkgdesc = A smart assistant that connects powerful AI to your personal world.
-	pkgver = 1.1.5
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://deepchat.thinkinai.xyz/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
+	makedepends = imagemagick
 	depends = electron43
 	depends = python
 	depends = python-six
@@ -14,16 +15,16 @@ pkgbase = deepchat-bin
 	depends = python-pillow
 	depends = python-yaml
 	depends = nodejs
-	provides = deepchat=1.1.5
+	provides = deepchat=1.2.0
 	conflicts = deepchat
 	options = !strip
 	source = deepchat.js
 	source = deepchat.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = deepchat-1.1.5-aarch64.AppImage::https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-linux-arm64.AppImage
-	sha256sums_aarch64 = 074f277b9eb65b05d37b3f7c072e2ea74f7e8592d14b75db1f911ab097d5309d
-	source_x86_64 = deepchat-1.1.5-x86_64.AppImage::https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-linux-x86_64.AppImage
-	sha256sums_x86_64 = 40b61c81b864a6ad040be170c0c9150d6dea5152ad0ff671fc6f1a6bb5ee313e
+	source_aarch64 = deepchat-1.2.0-aarch64.deb::https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.2.0/DeepChat-1.2.0-linux-arm64.deb
+	sha256sums_aarch64 = 8e1c751d03e9c996f3a4ed0b55129af390d8481732f93361ff276b19f3319280
+	source_x86_64 = deepchat-1.2.0-x86_64.deb::https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.2.0/DeepChat-1.2.0-linux-amd64.deb
+	sha256sums_x86_64 = 6cf042f70e41ff575d9744de45463873f7b1e637dcfe1726f0bbdd6b9d55eb0d
 
 pkgname = deepchat-bin
