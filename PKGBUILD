@@ -1,8 +1,8 @@
 # Maintainer: Cristo Cola <hello@argyrolabs.com>
 pkgname=fast-folder-bin
-pkgver=3.22.1
+pkgver=3.23.0
 pkgrel=1
-pkgdesc="Template-driven project folder generator with a guided TUI and CLI (fastf) — prebuilt binary"
+pkgdesc="A project folder manager and organizer for the terminal (fastf), prebuilt binary"
 arch=(x86_64)
 url="https://github.com/cristocola/fast-folder"
 license=(MIT)
@@ -10,7 +10,7 @@ provides=(fast-folder)
 conflicts=(fast-folder)
 # Static musl build from the GitHub release — no runtime deps.
 source=("$url/releases/download/v$pkgver/fastf-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
-sha256sums=('136bd222c4be531387b81dcae96082edd1c6fe9d11b04e043f645598af73a4dc')
+sha256sums=('6d9cbf7a850d62f4d3d04d4fb23d4e6460a9502ea3c8e09f1b5edeeceb2d4130')
 
 package() {
   cd "fastf-v$pkgver-x86_64-unknown-linux-musl"
