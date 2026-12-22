@@ -1,7 +1,7 @@
 # Maintainer: codevski <aur.deity726@passmail.net>
 
 pkgname=ps5upload-bin
-pkgver=13.1.52
+pkgver=13.1.55
 pkgrel=1
 pkgdesc="All-in-one PS5 companion app for uploading, installing and managing games over the network (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkg
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/PS5Upload-${pkgver}-linux-arm64.deb")
 sha256sums=('d462353c1ec39604430d578dba3076833cf5af897d1542b3b052b38cfde2e2d0'
             'b6596371fc9f4da30b64d30813b798b545b08ecc754547ed1b10c923ffb84666')
-sha256sums_x86_64=('7273094ea84d558890b5ba09c3ab6b482ad27d780af9ede39d0e291800fd1684')
-sha256sums_aarch64=('bbaa9c5ae3482bace3ee7dd60dfc88f6d65d54437489a2a32e43f2c6966e6e94')
+sha256sums_x86_64=('d72f712efcb866925b6d0233ec3f8ef2808d6a21a6a5e0ec5d6a9d4dca4bda3c')
+sha256sums_aarch64=('89839b120a4494383547d7a0bdbe176eaf8e61e5cc0b583929a8458f45baa4ac')
 
 package() {
   # makepkg unpacks the .deb into control.tar.* + data.tar.*; the data
