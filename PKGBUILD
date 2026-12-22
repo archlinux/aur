@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=getnote-cli-bin
-pkgver=1.16.0
+pkgver=1.16.2
 pkgrel=1
 pkgdesc="Command-line client for the Get Notes app, for humans and AI agents"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/iswalle
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/getnote-cli_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/getnote-cli_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('e4f2c00f20e17094a2de1e4a770cdd97068eb6d815abd3b98b376c383c75638d')
-sha256sums_x86_64=('87a79a688fb5458db19b20d05bda6b157a26e9add89ff5e1befe7ea58aee0066')
-sha256sums_aarch64=('8ab9c3f9bbb46f7a1d68a283ae8dce962ff251464e0585d045da7ee2bad0c3ca')
+sha256sums_x86_64=('1fbb2eebbe3eeacff37032e9cb5ab1e330e0b73ac36e8422d21900ab8e5e98c4')
+sha256sums_aarch64=('e6bb108a30cd3cff21c87ccdccec5db03e70e60ad5098f6dd48e31e65c013d6b')
 
 package() {
   install -Dm755 "getnote" "${pkgdir}/usr/bin/getnote"
