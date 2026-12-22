@@ -1,7 +1,7 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # shellcheck disable=all
 pkgname=full-upgrade
-pkgver=4.15.0
+pkgver=4.15.1
 pkgrel=1
 pkgdesc="Orquestrador Bash modular para atualizar, manter e auditar máquinas Arch Linux"
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
 )
 makedepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('717677a06d1cd8af862ca19d486db67c2c6ecbac9c61e3e90e5b4c0891fe3dee')
+sha256sums=('26c658c779d42072eed60767c4fad3acc8b8a1f7fcfb0da8a5b6af2347c4d94b')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
