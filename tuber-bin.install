@@ -22,4 +22,20 @@ post_upgrade() {
     https://github.com/tuberq/tuber/blob/v0.24.0/README.md#lost-jobs
 EOF
 	fi
+	if [ "$(vercmp "$2" 0.35.0)" -lt 0 ]; then
+		cat <<EOF
+==> tuber 0.35.0 serves on one thread, where it used one per core, and uses
+    40 to 50% less CPU a job below full load. If threads-busy-percent in
+    stats stays over 70, set TUBER_THREADS=2 in /etc/tuber/tuber.env.
+EOF
+	fi
+	if [ "$(vercmp "$2" 0.31.0)" -lt 0 ]; then
+		cat <<EOF
+==> Since 0.31.0 some stats and metrics names have changed, a put of a buried
+    job's idp: key tries it again, and a duplicate put adds its grp: group to
+    the job it matched. Check dashboards, alerts and clients against the
+    "Upgrading from" notes for 0.31.0 to 0.33.0:
+    https://github.com/tuberq/tuber/blob/v0.36.0/CHANGES.md
+EOF
+	fi
 }
