@@ -7,6 +7,7 @@ import base64
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import sys
 import urllib.error
@@ -169,11 +170,26 @@ def run(action, file_path):
 
 
 def confirm(paths):
+    """Ask before removing links. Anything but a clear yes means no."""
     names = "\n".join(os.path.basename(p) for p in paths)
-    return subprocess.run(
-        ["zenity", "--question", "--no-markup", "--title", TITLE, "--text",
-         "Remove all your public links for these items?\n\n" + names]
-    ).returncode == 0
+    text = "Remove all your public links for these items?\n\n" + names
+    for cmd in (
+        ["zenity", "--question", "--no-markup", "--title", TITLE, "--text", text],
+        ["kdialog", "--title", TITLE, "--yesno", text],
+    ):
+        if shutil.which(cmd[0]):
+            return subprocess.run(cmd).returncode == 0
+
+    # No dialog tool: use a notification button
+    try:
+        reply = subprocess.run(
+            ["notify-send", "-a", TITLE, "-u", "critical",
+             "-A", "remove=Remove links", "-A", "cancel=Cancel", TITLE, text],
+            capture_output=True, text=True, timeout=120,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+    return reply.stdout.strip() == "remove"
 
 
 def main():

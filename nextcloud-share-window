@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Share window for one Nextcloud item."""
+import ctypes
+import datetime
+import os
+import runpy
+import subprocess
+import sys
+import threading
+
+import gi
+
+# Layer shell must be loaded before GTK connects to Wayland
+try:
+    ctypes.CDLL("libgtk4-layer-shell.so.0")
+    gi.require_version("Gtk4LayerShell", "1.0")
+    from gi.repository import Gtk4LayerShell as LayerShell
+except (OSError, ValueError, ImportError):
+    LayerShell = None
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+
+here = os.path.dirname(os.path.realpath(__file__))
+nc = runpy.run_path(os.path.join(here, "nextcloud-action"), run_name="nc")
+
+
+def copy(text):
+    subprocess.run(["wl-copy"], input=text, text=True, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+class Window(Adw.ApplicationWindow):
+    def __init__(self, app, path):
+        super().__init__(application=app, title="Share", default_width=440,
+                         default_height=600)
+        self.path, self.account, self.rows = path, None, []
+        self.set_resizable(False)  # many tilers float fixed-size windows
+        if LayerShell and LayerShell.is_supported():
+            # an overlay surface is never tiled
+            LayerShell.init_for_window(self)
+            LayerShell.set_namespace(self, "nextcloud-share")
+            LayerShell.set_layer(self, LayerShell.Layer.TOP)
+            LayerShell.set_keyboard_mode(self, LayerShell.KeyboardMode.ON_DEMAND)
+
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", lambda _, key, *a:
+                     key == Gdk.KEY_Escape and (self.close() or True))
+        self.add_controller(keys)
+
+        page = Adw.PreferencesPage(sensitive=False)
+        self.page = page
+
+        folder = os.path.isdir(path)
+        hero = Adw.PreferencesGroup()
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.append(Gtk.Image(
+            icon_name="folder" if folder else "text-x-generic", pixel_size=64))
+        box.append(Gtk.Label(label=os.path.basename(path), wrap=True,
+                             wrap_mode=2, justify=Gtk.Justification.CENTER,
+                             css_classes=["title-2"]))
+        hero.add(box)
+        page.add(hero)
+
+        self.links = Adw.PreferencesGroup(title="Public links")
+        page.add(self.links)
+
+        new = Adw.PreferencesGroup(title="New public link")
+        self.edit = Adw.SwitchRow(title="Allow editing")
+        self.password = Adw.PasswordEntryRow(title="Password (optional)")
+        self.days = Adw.SpinRow.new_with_range(0, 365, 1)
+        self.days.set_title("Expires in days")
+        self.days.set_subtitle("0 uses the server default")
+        for row in (self.edit, self.password, self.days):
+            new.add(row)
+        primary = self.button("Create and copy link", self.create)
+        primary.add_css_class("suggested-action")
+        new.add(primary)
+        page.add(new)
+
+        people = Adw.PreferencesGroup(title="People with a Nextcloud account")
+        self.user = Adw.EntryRow(title="Username", show_apply_button=True)
+        self.user.connect("apply", lambda *_: self.invite())
+        people.add(self.user)
+        people.add(self.button("Copy internal link", self.internal))
+        page.add(people)
+
+        self.toasts = Adw.ToastOverlay(child=page)
+        view = Adw.ToolbarView(content=self.toasts)
+        header = Adw.HeaderBar()
+        header.set_title_widget(Adw.WindowTitle(title="Share"))
+        view.add_top_bar(header)
+        view.add_css_class("panel")
+        view.set_overflow(Gtk.Overflow.HIDDEN)  # clip children to the corners
+        self.add_css_class("share")
+        self.set_content(view)
+        self.work(self.load, self.show_links)
+
+    def button(self, label, action):
+        button = Gtk.Button(label=label, margin_top=12,
+                            halign=Gtk.Align.CENTER, css_classes=["pill"])
+        button.connect("clicked", lambda *_: action())
+        return button
+
+    def toast(self, message):
+        self.toasts.add_toast(Adw.Toast(title=message, use_markup=False))
+
+    def work(self, job, done):
+        """Run network calls off the UI thread."""
+        self.page.set_sensitive(False)
+
+        def finish(result, error):
+            self.page.set_sensitive(self.account is not None)
+            if error:
+                self.toast(error)
+            else:
+                done(result)
+
+        def target():
+            try:
+                GLib.idle_add(finish, job(), None)
+            except Exception as e:
+                GLib.idle_add(finish, None, str(e))
+
+        threading.Thread(target=target, daemon=True).start()
+
+    def load(self):
+        if not self.account:
+            base, self.remote, user, password = nc["find_account"](self.path)
+            if self.remote == "/":
+                raise nc["ShareError"]("Your whole Nextcloud can't be shared.")
+            self.account = (base, user, password)
+        return nc["public_links"](self.account, self.remote)
+
+    def show_links(self, links):
+        for row in self.rows:
+            self.links.remove(row)
+        self.rows = []
+        for link in links:
+            row = Adw.ActionRow(title=link["url"], use_markup=False,
+                                title_lines=1)
+            row.set_subtitle("Expires " + link["expiration"][:10]
+                             if link.get("expiration") else "No expiry")
+            for icon, tip, action in (
+                ("edit-copy-symbolic", "Copy", self.copied),
+                ("user-trash-symbolic", "Remove", self.ask_remove),
+            ):
+                b = Gtk.Button(icon_name=icon, tooltip_text=tip,
+                               valign=Gtk.Align.CENTER)
+                b.connect("clicked", lambda _, a=action, l=link: a(l))
+                row.add_suffix(b)
+            self.links.add(row)
+            self.rows.append(row)
+        self.links.set_description(None if links else "None yet")
+
+    def copied(self, link):
+        copy(link["url"])
+        self.toast("Link copied")
+
+    def post(self, data):
+        data["path"] = self.remote
+        return nc["ocs"](*self.account, method="POST", data=data)
+
+    def create(self):
+        folder = os.path.isdir(self.path)
+        data = {"shareType": 3,
+                "permissions": (15 if folder else 3) if self.edit.get_active() else 1}
+        if self.password.get_text():
+            data["password"] = self.password.get_text()
+        if days := int(self.days.get_value()):
+            day = datetime.date.today() + datetime.timedelta(days=days)
+            data["expireDate"] = day.isoformat()
+
+        def done(link):
+            self.password.set_text("")
+            self.copied(link)
+            self.work(self.load, self.show_links)
+
+        self.work(lambda: self.post(data), done)
+
+    def invite(self):
+        name = self.user.get_text().strip()
+        if not name:
+            return
+
+        def done(_):
+            self.user.set_text("")
+            self.toast("Shared with " + name)
+
+        # read-only share with a user
+        self.work(lambda: self.post(
+            {"shareType": 0, "shareWith": name, "permissions": 1}), done)
+
+    def internal(self):
+        def done(url):
+            copy(url)
+            self.toast("Internal link copied")
+
+        self.work(lambda: nc["internal_url"](self.account, self.remote), done)
+
+    def ask_remove(self, link):
+        dialog = Adw.AlertDialog(heading="Remove this link?",
+                                 body="Anyone using it will lose access.")
+        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("remove", "Remove")
+        dialog.set_response_appearance("remove",
+                                       Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def answer(_, response):
+            if response == "remove":
+                self.work(lambda: nc["ocs"](
+                    *self.account, suffix=f"/{int(link['id'])}",
+                    method="DELETE"), lambda _: self.work(self.load, self.show_links))
+
+        dialog.connect("response", answer)
+        dialog.present(self)
+
+
+CSS = b"""
+window.share { background: transparent; box-shadow: none; }
+.panel {
+    background-color: @window_bg_color;
+    border: 1px solid alpha(currentColor, .2);
+    border-radius: 18px;
+}
+"""
+
+
+def startup(_app):
+    css = Gtk.CssProvider()
+    css.load_from_data(CSS, len(CSS))
+    Gtk.StyleContext.add_provider_for_display(
+        Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+
+def main():
+    if len(sys.argv) < 2:
+        nc["notify"]("Select a file or folder first.", error=True)
+        return 1
+    path = os.path.realpath(sys.argv[1])
+    app = Adw.Application(application_id="local.NextcloudShare",
+                          flags=Gio.ApplicationFlags.NON_UNIQUE)
+    app.connect("startup", startup)
+    app.connect("activate", lambda a: Window(a, path).present())
+    return app.run([])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
