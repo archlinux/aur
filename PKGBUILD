@@ -1,6 +1,6 @@
 pkgname=iscsi-util-bin
 pkgver=5.2.4
-pkgrel=1
+pkgrel=2
 pkgdesc="GUI and CLI for managing iSCSI targets, sessions and CHAP."
 arch=('x86_64')
 license=('MIT')
@@ -26,7 +26,7 @@ depends=(
 options=('!debug' '!strip')
 
 source=("https://github.com/mijocecr/iscsi-util/releases/download/iscsi-util_v5.2.4/ISCSI-Util.tar.gz")
-sha256sums=('82309b4e9840541ad921a832d51e4802f222b5cd6c7aef967b0de6e1d96938bd')
+sha256sums=('4a277dc773734147b9dad39f3f5b0dfdb87056e6987c45c853488bbc1a9d8d20')
 
 package() {
   install -d "$pkgdir/usr/lib/iscsi-util"
