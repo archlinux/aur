@@ -1,6 +1,6 @@
 pkgbase = project-avalanche-bin
 	pkgdesc = Native Linux port of SSX (2012)
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/MnkyArts/ProjectAvalanche
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = project-avalanche-bin
 	optdepends = pulseaudio: audio via PulseAudio
 	provides = project-avalanche
 	conflicts = project-avalanche
-	source = project-avalanche-0.4.3.tar.gz::https://github.com/MnkyArts/ProjectAvalanche/releases/download/v0.4.3/ProjectAvalanche-linux-x64.tar.gz
-	sha256sums = 950cd6d13286a8df7c99c50a0f921fdf835825bf36855f5d4d4130802bf5babd
+	source = project-avalanche-0.4.4.tar.gz::https://github.com/MnkyArts/ProjectAvalanche/releases/download/v0.4.4/ProjectAvalanche-linux-x64.tar.gz
+	sha256sums = 0ebe4fb338dead8978ef2e76a4446fa6d6a9e1f2e5214cd0f6247be698138e83
 
 pkgname = project-avalanche-bin
