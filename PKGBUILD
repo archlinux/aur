@@ -51,7 +51,11 @@ check()
 package()
 {
 	cd "${srcdir}/${_pkgname}"
-  #cmake --install _build.out --prefix "${pkgdir}"
-	install -D -m 0755 _build.out/minipro-gui "${pkgdir}/usr/bin/minipro-gui"
-	install -D -m 0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  cmake --install _build.out --prefix "${pkgdir}/usr"
+
+  #install -D -m 0755 _build.out/minipro-gui "${pkgdir}/usr/bin/minipro-gui"
+  install -D -m 0644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
 }
+
+# EOF
