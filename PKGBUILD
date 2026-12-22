@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=crypt-desktop-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI"
 arch=('x86_64' 'aarch64')
@@ -25,13 +25,13 @@ options=('!strip' '!debug')
 # Upstream serves the artifact from a content-addressed path, so the sha256 is the URL component:
 # _update_metadata() rewrites it from the release manifest on a version bump, updpkgsums re-derives
 # the checksum arrays from the payload, and prepare() rejects a payload whose version disagrees.
-_sha_x86_64=9772f8f86eda1d07dfd162a993e69a807fe5eb272998bf00d52792d4fdf1e6f3
-_sha_aarch64=c959c93bfeb62a640ee9f41c167bff49073a393e411dd5f415f2ba6736935977
+_sha_x86_64=a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf
+_sha_aarch64=4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://anoma.ly/release/crypt/files/${_sha_x86_64}/Crypt-linux-x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://anoma.ly/release/crypt/files/${_sha_aarch64}/Crypt-linux-arm64.deb")
-sha256sums_x86_64=('9772f8f86eda1d07dfd162a993e69a807fe5eb272998bf00d52792d4fdf1e6f3')
-sha256sums_aarch64=('c959c93bfeb62a640ee9f41c167bff49073a393e411dd5f415f2ba6736935977')
+sha256sums_x86_64=('a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf')
+sha256sums_aarch64=('4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38')
 
 latestver() {
     curl -fsSL "https://anoma.ly/release/crypt/desktop/stable.json" | jq -r '.release.version'
@@ -56,11 +56,13 @@ _update_metadata() {
 }
 
 prepare() {
+    # The URL is content-addressed, so the checksum proves the bytes are the ones this
+    # PKGBUILD names; this proves those bytes are the version it claims.
     local _payloadver
     _payloadver=$(bsdtar -xOf control.tar.* control | sed -nE 's/^Version: *//p')
     if [[ $_payloadver != "$pkgver" ]]; then
-        printf 'error: payload is %s but pkgver is %s; update _sha_%s from\n  https://anoma.ly/release/crypt/desktop/stable.json\n' \
-            "$_payloadver" "$pkgver" "$CARCH" >&2
+        printf 'error: the downloaded Crypt is version %s but this package is %s; upstream changed the release - check for a newer %s\n' \
+            "$_payloadver" "$pkgver" "$pkgname" >&2
         return 1
     fi
 }
