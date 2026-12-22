@@ -1,0 +1,18 @@
+pkgbase = mg2a
+	pkgdesc = Small, fast, and portable Micro Emacs-like editor (troglobit fork)
+	pkgver = 5.0
+	pkgrel = 1
+	url = https://github.com/troglobit/mg
+	arch = x86_64
+	license = Unlicense
+	depends = glibc
+	depends = ncurses
+	optdepends = ctags: for ctags navigation support
+	optdepends = cscope: for Cscope code browsing support
+	optdepends = git: for version control integration
+	provides = mg
+	conflicts = mg
+	source = https://github.com/troglobit/mg/releases/download/v5.0/mg-5.0.tar.gz
+	sha256sums = e72497b10a743e25b6e9bcb3f46b91ae2dcd3b3b25696d6c2a0c228bbc3e8cbf
+
+pkgname = mg2a

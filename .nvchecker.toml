@@ -1,0 +1,5 @@
+[mg2a]
+source = "git"
+git = "https://github.com/troglobit/mg.git"
+prefix = "v"
+include_regex = "v\\d+(\\.\\d+)*"
