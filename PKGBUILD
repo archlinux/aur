@@ -1,6 +1,6 @@
 # Maintainer: nasedkinpv <nasedkinpv@users.noreply.github.com>
 pkgname=numr-desktop-bin
-pkgver=0.9.3
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Desktop app for the numr text calculator: variables, units, currencies, live rates"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ source=("LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE")
 source_x86_64=("$pkgname-$pkgver-amd64.deb::$url/releases/download/v$pkgver/numr_${pkgver}_amd64.deb")
 source_aarch64=("$pkgname-$pkgver-arm64.deb::$url/releases/download/v$pkgver/numr_${pkgver}_arm64.deb")
 sha256sums=('SKIP')
-sha256sums_x86_64=('e347bb01177ff8bae77f1a1b0acdc800e279388e6ba1bf4f28a260996fd654dc')
-sha256sums_aarch64=('4587141aa801a912f9b537770bfc307658d5e9a9fd640485a5dd5c196f22655c')
+sha256sums_x86_64=('992147eb2787ac04feca399f429ae15d590afc4593ca9cb27415c16c6b737707')
+sha256sums_aarch64=('53b262c93d5db2052fc6586ebc07183b7df5f63f9dcab428eb16f24cc279d145')
 
 package() {
     # makepkg already unpacked the .deb; data.tar.gz holds the file tree.
