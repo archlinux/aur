@@ -7,7 +7,7 @@
 pkgname=scale_tail
 # For a release, CI's `aur` job (scripts/aur-files.sh) fills in pkgver and the tarball's sha256
 # and writes .SRCINFO; copy that artifact to the AUR repository, and back here.
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc='System-tray control centre for the Tailscale CLI'
 arch=(x86_64 aarch64)
@@ -26,7 +26,7 @@ optdepends=('libnotify: notifications (notify-send)'
 options=(!lto !debug)
 install=scale_tail.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f8bb10f645a4c869050461b48be425d32c30f9c2ec9847f209ce3baa40bff184')
+sha256sums=('17165fbca13fc76c5a7b6bffd71d30bf72d43feb1c5674c56df40fd613016dfa')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -76,7 +76,8 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 
-  # uQ integration (Phase 4 spec §2.6): widgets and settings pages.
+  # uQ integration (Phase 4 spec §2.6): widgets, settings pages and problem codes.
   _install_uq_folders uq/widgets "$pkgdir/usr/share/uq/shell/widgets"
   _install_uq_folders uq/pages "$pkgdir/usr/share/uq/settings/pages"
+  install -Dm644 uq/diag/scale-tail.toml "$pkgdir/usr/share/uq/diag/scale-tail.toml"
 }
