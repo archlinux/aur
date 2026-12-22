@@ -15,9 +15,9 @@
 # mirrored by the python-modelscope / python-modelscope-hub shadow packages
 # in this repo for future chroot builds).
 pkgname=funasr-rocm-git
-_tag='v1.4.29'
-pkgver=1.4.29
-pkgrel=2
+_tag='v1.4.30'
+pkgver=1.4.30
+pkgrel=3
 pkgdesc='OpenAI-compatible speech recognition toolkit with an agent-friendly CLI (ROCm python stack)'
 arch=('any')
 url='https://github.com/modelscope/FunASR'
@@ -64,6 +64,7 @@ depends=(
   'python-umap-learn'
 )
 optdepends=(
+  'python-kaldi-native-fbank: knf feature-extractor backend (FunASR knf extra)'
   'python-vllm-rocm-arch-bundle: vLLM engine for FunASR JEV models'
 )
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
@@ -74,7 +75,7 @@ source=(
   funasr-rocm-example.md
   funasr-lazy-kaldiio.patch
 )
-sha512sums=(            '767750ec01e6934b36edbccefe68727f592146e1309d804d65affbabf702c17e6d3d6396bb5eb9288f388b49375e726ab378b30e1b66d9382e8ad75fcb61a5f3'
+sha512sums=('b6ea4c5290f7bb9713bc83be608ba8ad8896e2ed2cae16f2942e35ef1851516e3d3d2cea6dd96d733e9707fca43dad4934ffc54a72be5049c47a676a5f7e827f'
             '226d066672d892deb2d6b49db384ec7e01c61f6a07f12b4e17214e5c00cbb8baef38f8d62a52abd3a7450e500e7d5045e27e5628e2ebfbe9bc74d12413ba9751'
             '73964ae0d937af64335efad9040a10ff5259cb2d97b07bb9014bdc47448382e25df9da8db5e952ada2960e0c23dd279fcfc7de77f383ffb88e7f021dffd8367e')
 
