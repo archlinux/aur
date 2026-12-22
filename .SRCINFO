@@ -1,6 +1,6 @@
 pkgbase = wasmline-ui
 	pkgdesc = AOT build, compatibility matrix and Wasm analysis platform for wasmline
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/wasm-dev/wasmline-ui
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = wasmline-ui
 	makedepends = nodejs
 	makedepends = npm
 	options = !debug
-	source = wasmline-ui-1.0.4.tar.gz::https://github.com/wasm-dev/wasmline-ui/archive/refs/tags/v1.0.4.tar.gz
-	sha256sums = e3c08a65ac3139c6966c59d72d12f1d7955307ff8ed2505fe2dd061a6b049774
+	source = wasmline-ui-1.0.5.tar.gz::https://github.com/wasm-dev/wasmline-ui/archive/refs/tags/v1.0.5.tar.gz
+	sha256sums = f0adace6092fb5eaf544125a9626c9e585cfde0ebd0eb1b7d56665361e372da7
 
 pkgname = wasmline-ui
