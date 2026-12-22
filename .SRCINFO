@@ -1,7 +1,7 @@
 pkgbase = kube-diagrams-git
 	pkgdesc = Kubernetes architecture diagrams from manifests, Helm charts and helmfiles (git version)
-	pkgver = r675.70e1dda
-	pkgrel = 2
+	pkgver = r677.1e99012
+	pkgrel = 1
 	url = https://github.com/philippemerle/KubeDiagrams
 	arch = any
 	license = Apache-2.0
