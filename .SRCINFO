@@ -1,6 +1,6 @@
 pkgbase = trufflehog
 	pkgdesc = Tool for finding secrets like private keys and credentials.
-	pkgver = 3.100.2
+	pkgver = 3.101.0
 	pkgrel = 1
 	url = https://github.com/trufflesecurity/trufflehog
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = trufflehog
 	makedepends = go
 	depends = glibc
 	provides = trufflehog
-	source = trufflehog-3.100.2.tar.gz::https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.100.2.tar.gz
-	sha512sums = f124636d3c32707de4cef1946ac3b267467076611f6f25462f942447fd7e1a4531227dd01c14ef2cbce7e6c0333d2b0625a0295d63838706a408a14242dc5c0b
+	source = trufflehog-3.101.0.tar.gz::https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.101.0.tar.gz
+	sha512sums = 1ad5c848b21b23536e9aac4abd59421c7e9fcc705c0ec030ff328aedf5721950df22207c257270b0abf55cf0d99a7a483d79454b6c1ce39d21b72aba53318bb0
 
 pkgname = trufflehog
