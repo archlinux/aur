@@ -1,0 +1,17 @@
+pkgbase = tach-bin
+	pkgdesc = Pure-Rust terminal system monitor with braille wave graphs and glow bars
+	pkgver = 0.3.15
+	pkgrel = 1
+	url = https://github.com/l1a/tach
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	provides = tach
+	conflicts = tach
+	options = !strip
+	source_x86_64 = tach-x86_64-0.3.15::https://github.com/l1a/tach/releases/download/v0.3.15/tach-v0.3.15-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a0f8edd1e83211bd78890d4a28d3ea7a1e7cf9c169fc44dc15ef60ed2b160dba
+	source_aarch64 = tach-aarch64-0.3.15.tgz::https://github.com/l1a/tach/releases/download/v0.3.15/tach-v0.3.15-linux-aarch64.tar.gz
+	sha256sums_aarch64 = be13d3489c024778ec1995c1957376f42cc2a8ce74230b27ee6a0ad04ebe0ec6
+
+pkgname = tach-bin

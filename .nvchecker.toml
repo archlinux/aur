@@ -1,0 +1,5 @@
+[tach-bin]
+source = "github"
+github = "l1a/tach"
+use_latest_release = true
+prefix = "v"
