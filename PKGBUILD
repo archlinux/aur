@@ -1,12 +1,12 @@
 #Maintainer: Okabe Zero-Link (okbzl). Email: okabezerolink@gmail.com
 
 pkgname=system3-sdl2
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="SDL2 port of AliceSoft's System3 game engine."
 arch=(x86_64)
 url="https://github.com/kichikuou/system3-sdl2"
-license=('GPL-2.0-only')
+license=('GPL-2.0-or-later')
 depends=(sdl2 sdl2_ttf sdl2_mixer rtmidi)
 makedepends=(cmake nlohmann-json)
 provides=("system3=${pkgver}")
