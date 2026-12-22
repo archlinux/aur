@@ -1,6 +1,6 @@
 # Maintainer: mrFrok <https://github.com/mrFrok>
 pkgname=lfff-bin
-pkgver=3.7.5
+pkgver=3.7.6
 pkgrel=1
 pkgdesc="Free, open-source firmware flasher for Android A/B devices — CLI + GUI (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -23,12 +23,12 @@ source_aarch64=(
   "lfff-gui-${pkgver}-linux-aarch64.tar.gz::https://github.com/mrFrok/LibreFastbootFirmwareFlasher/releases/download/v$pkgver/lfff-gui-linux-aarch64.tar.gz"
 )
 sha256sums_x86_64=(
-  '631ebcb65f442873af18a51f1afa4ec557894b46d3f916830586f42f681338d8'
-  '74c24eb39fd7b78cddcf4fbd539ced162e16b6d888863d6f0c326574567eec23'
+  'b730122568f99c7464d70113dde96955f848a2cd2c59710b19acec6bb2f7bb33'
+  'a2acd29cc033ce7899bc3c85e65b8df6ec51a7c27fe6cccbc530454e0fcb72ca'
 )
 sha256sums_aarch64=(
-  '80129ee95cbc2087bfff5794fe884e29565db5b2ffedb79c93621d68acbb4d2b'
-  '1e901b9883af843df368afe8a8b79ba0539c3217424446c924848b39ed5d9abf'
+  'be1b6b218c4012afc0dc9903413c6cd9b217010d75ec77a472afe222c52b9158'
+  'b78ad583d8fb18c2e128b5c32a4d0e9101539ce12170c11ab532246598c7a430'
 )
 
 source+=(
