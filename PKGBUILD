@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=fogping-bin
-pkgver=1.9.2
+pkgver=1.9.7
 pkgrel=1
 pkgdesc="Lightweight SmokePing-like network latency monitor with a web UI"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/fogping-v${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('04d9bbcacbc81f7894862fef868bc6e37fbcae856054e3297191df6013211b64')
+sha256sums_x86_64=('680f8130ef85547c32613d8ce196116696388049c596da7f0128175737109dd9')
 
 package() {
   install -Dm755 "fogping" "${pkgdir}/usr/bin/fogping"

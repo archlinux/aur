@@ -1,6 +1,6 @@
 pkgbase = fogping-bin
 	pkgdesc = Lightweight SmokePing-like network latency monitor with a web UI
-	pkgver = 1.9.2
+	pkgver = 1.9.7
 	pkgrel = 1
 	url = https://github.com/githubflyideas/fogping
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = fogping-bin
 	provides = fogping
 	conflicts = fogping
 	options = !debug
-	source_x86_64 = fogping-bin-1.9.2-x86_64.tar.gz::https://github.com/githubflyideas/fogping/releases/download/v1.9.2/fogping-v1.9.2-linux-amd64.tar.gz
-	sha256sums_x86_64 = 04d9bbcacbc81f7894862fef868bc6e37fbcae856054e3297191df6013211b64
+	source_x86_64 = fogping-bin-1.9.7-x86_64.tar.gz::https://github.com/githubflyideas/fogping/releases/download/v1.9.7/fogping-v1.9.7-linux-amd64.tar.gz
+	sha256sums_x86_64 = 680f8130ef85547c32613d8ce196116696388049c596da7f0128175737109dd9
 
 pkgname = fogping-bin
