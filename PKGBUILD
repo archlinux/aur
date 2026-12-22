@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=rmzqc
-_pkgver=0.7.0
+_pkgver=0.7.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -20,8 +20,8 @@ depends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8540ea51954eac00caffc9fc53d70290')
-b2sums=('ec08f7d7e8bf723ee984a85dd50c6c4318e625cabd3b6f38472e4c627f86e007ff4024216001ebb6f791749e6f9090cbe9c1b8b7af98d1bd1df1d5dbf17d80de')
+md5sums=('ffe4b84771a7c68c0940eff6b0b62fab')
+b2sums=('ed87eda80b4f29f929cdbecf3b24ac069d2f2978c6b44bd04f0ad55d23cb6912e2ed5cc89a30fea497ca4ebf7bc142ceb26543140035a8504eca191abd41de6f')
 
 build() {
   mkdir build
