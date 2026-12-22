@@ -1,7 +1,7 @@
 # Maintainer: Trevor Facer <trevordf@protonmail.com>
 
 pkgname=docker-model-plugin
-pkgver=1.2.8
+pkgver=1.2.11
 pkgrel=1
 pkgdesc='Docker CLI plugin for Model Runner - manage and run AI models in containers'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go>=2:1.25')
 optdepends=('docker: for Docker Engine container operations')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/docker/model-runner/archive/v${pkgver}.tar.gz")
-sha256sums=('4586f3bd9c069b87eeb14f18803a1a0140a8c8fb921a0652a9f7a11e092ebeea')
+sha256sums=('fb698d924abe6b07803e8cb8ec27bae7d5350afc6895de5ad66d866595cf7bcd')
 
 prepare() {
   cd "model-runner-${pkgver}"
