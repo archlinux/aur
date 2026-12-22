@@ -23,8 +23,8 @@ optdepends=('mesa: OpenGL fallback and software rendering'
 options=('!strip' '!debug')
 
 # Upstream serves the artifact from a content-addressed path, so one sha256 is both the URL
-# component and the checksum. A version bump edits pkgver and the two hashes together; prepare()
-# fails the build when they disagree.
+# component and the checksum. _update_metadata() below keeps them in step with pkgver; prepare()
+# fails the build when the payload disagrees.
 _sha_x86_64=bcdada8a8fc846c4f9de83737308559309ff968bbb6c06c3fee07ec4c61861d6
 _sha_aarch64=807cb9dbbed5470603ad82bf09e8ae535c52ba3e011206728cd1a84146571740
 
@@ -35,6 +35,24 @@ sha256sums_aarch64=("${_sha_aarch64}")
 
 latestver() {
     curl -fsSL "https://anoma.ly/release/crypt/desktop/stable.json" | jq -r '.release.version'
+}
+
+# Maintainer-side only; makepkg never calls it. source=() is static, so the hash that builds the
+# URL cannot be fetched while the PKGBUILD is parsed without making every build depend on when it
+# runs. The updater runs this after writing a new pkgver, which makes a version bump the only
+# edit a maintainer makes. The manifest is the same document latestver() reads, so version and
+# hashes cannot come from different releases.
+_update_metadata() {
+    local _manifest _x86_64 _aarch64
+    _manifest=$(curl -fsSL https://anoma.ly/release/crypt/desktop/stable.json) || return 1
+    if [[ $(jq -r '.release.version' <<<"${_manifest}") != "${pkgver}" ]]; then
+        printf 'error: manifest is %s, pkgver is %s\n' "$(jq -r '.release.version' <<<"${_manifest}")" "${pkgver}" >&2
+        return 1
+    fi
+    _x86_64=$(jq -er '.release.targets["linux-x64-deb"].sha256' <<<"${_manifest}") || return 1
+    _aarch64=$(jq -er '.release.targets["linux-arm64-deb"].sha256' <<<"${_manifest}") || return 1
+    sed -i -E "s|^_sha_x86_64=.*|_sha_x86_64=${_x86_64}|; s|^_sha_aarch64=.*|_sha_aarch64=${_aarch64}|" PKGBUILD
+    printf '_sha_x86_64=%s\n_sha_aarch64=%s\n' "${_x86_64}" "${_aarch64}"
 }
 
 prepare() {
