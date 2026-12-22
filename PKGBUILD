@@ -1,7 +1,7 @@
 # Maintainer: Ismet Togay <ismet.togay at gmail dot com>
 pkgname=auggie
 _npmname=@augmentcode/auggie
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Augment Code's agentic AI CLI for context-aware code analysis and automation"
 arch=('any')
@@ -15,7 +15,7 @@ replaces=('auggie-bin')
 source=("https://registry.npmjs.org/${_npmname}/-/${pkgname}-${pkgver}.tgz"
         "auggie.js")
 noextract=("${pkgname}-${pkgver}.tgz")
-b2sums=('a73b02ae187fc92b3b23340308d1ee935954a498a02d038817170fbf4af96b596a8e67119047817c6aa1e77d8b7279330f28b50a3c2b9bb44904588459c1d4a3'
+b2sums=('5551ea895a799b5a3a69a161afd7bddab33d5c20344a213c76453e03bb7fcca851f9cf3970d83492beb25f850ee6769ea347043f5084ab040cbd353cf19ba260'
         '2c8f1a5c09118a74bac9f426dd5602652c71325e61a001198753b64337567e5696a44ba29d6cea3ee344842d71ad89b5f71137f017166f3a2bd140d2295a7308')
 
 check() {
