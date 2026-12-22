@@ -1,7 +1,7 @@
 pkgbase = sqlitexx
 	pkgdesc = A C++ API for Sqlite.
 	pkgver = 0.0.4
-	pkgrel = 4
+	pkgrel = 5
 	url = https://git.andreasbaumann.cc/cgit/sqlitexx/
 	arch = i686
 	arch = x86_64
