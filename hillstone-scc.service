@@ -1,0 +1,22 @@
+[Unit]
+Description=Hillstone Secure Connect Core VPN Service (Headless)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+KillMode=process
+Restart=on-failure
+RestartSec=3s
+ExecStart=/usr/lib/hillstone-scc-cli/HillstoneSecureConnectService
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -s QUIT $MAINPID
+RuntimeDirectory=hillstone-scc-cli
+RuntimeDirectoryMode=0755
+StateDirectory=hillstone-scc-cli
+LogsDirectory=hillstone-scc-cli
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

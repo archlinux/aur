@@ -1,0 +1,31 @@
+post_install() {
+    printf '%s\n' \
+        'hillstone-scc-cli-bin: the proprietary Qt5 GUI has been stripped.' \
+        'Only HillstoneSecureConnectService and the Rust IPC CLI are installed.' \
+        '' \
+        'To enable and start the headless VPN service:' \
+        '  sudo systemctl enable --now hillstone-scc.service' \
+        '' \
+        'To generate a starter XDG config (mode 0600):' \
+        '  hillstone-scc-cli init-config' \
+        '' \
+        'To store credentials securely (Freedesktop Secret Service or 0700/0600 file):' \
+        '  hillstone-scc-cli -p default cred set' \
+        '' \
+        'Example config: /usr/share/doc/hillstone-scc-cli/config.example.toml' \
+        'Check status:   hillstone-scc-cli ping'
+}
+
+post_upgrade() {
+    printf '%s\n' \
+        'hillstone-scc-cli-bin was upgraded. If the daemon is running, restart it:' \
+        '  sudo systemctl restart hillstone-scc.service' \
+        ''
+    post_install
+}
+
+pre_remove() {
+    printf '%s\n' \
+        'Before removing hillstone-scc-cli-bin, stop and disable the service if enabled:' \
+        '  sudo systemctl disable --now hillstone-scc.service'
+}
