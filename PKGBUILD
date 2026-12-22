@@ -2,7 +2,7 @@
 # Contributor: tassiovirginio <tassiovirginio@gmail.com>
 
 pkgname=strata-bin
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux'
 arch=('x86_64' 'aarch64')
@@ -15,6 +15,7 @@ depends=(
     "cairo"
     "fontconfig"
     "gdk-pixbuf2"
+    "glibc"
     "glib2"
     "gvfs"
     "libxkbcommon"
@@ -43,8 +44,8 @@ optdepends=(
 source_x86_64=(
   "https://github.com/lgse/strata/releases/download/v${pkgver}/strata-${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
 )
-sha256sums_x86_64=('390aca62c9b78b02e0a004da4143154c802f7c0622a4779004c60fd969cd2ea2')
-sha256sums_aarch64=('30d6fa804c38a35441f4bdbeae885e1a18984496152d682029e1f89e9caa6130')
+sha256sums_x86_64=('25d0d584f20de777616870f6f6a6b4bc0d347fb5161a09ac9cb3b82b6fdae813')
+sha256sums_aarch64=('ca59e2c26b9e92e59f62611dcd1267abc87b4e1f0d894160b83b1b6c245f9120')
 
 source_aarch64=(
   "https://github.com/lgse/strata/releases/download/v${pkgver}/strata-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
