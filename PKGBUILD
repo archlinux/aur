@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=clue
-_pkgver=0.3-68
+_pkgver=0.3-69
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -19,8 +19,8 @@ optdepends=(
   r-relations
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('cb7c5175d1d59bfebdbd4529724a099f')
-b2sums=('3870670c10c228db6293f169e69eebe9161a08cf1e9a18c0cf767b7080b88eaa2d54e8b2fe8e58462e266d54f1752e304f68930d3a90278998a6ec21c3ba80e3')
+md5sums=('0ff6739c88b82104f66e16ba6bc9acab')
+b2sums=('fac4a205814bc59949e237b936391d1b461bc5f1a3221c5d03cc0ebbcd3720993d36b47afa04200080b70977660245a78d3dbf9547a44a5263a80a984cc72690')
 
 build() {
   mkdir build
