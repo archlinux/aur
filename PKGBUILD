@@ -17,7 +17,7 @@
 
 pkgname=syna3602-bridge
 pkgver=2.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="SYNA3602 Touchpad Bridge – filters garbage contacts, enables two-finger scrolling"
 arch=('any')
 url="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-multitouch.c"
@@ -56,12 +56,12 @@ running = True
 
 
 def find_touchpad():
-    """Findet das echte Touchpad: Hersteller/Produkt + ABS_MT_POSITION_X.
+    """Find the real touchpad by vendor/product and ABS_MT_POSITION_X.
 
-    Der Geraetename ist kernelabhaengig ('SYNA3602:00 0911:5288 Touchpad'
-    bis Kernel 7.1, danach ohne Suffix), deshalb kein exakter Vergleich
-    mehr. Das relative Zeigergeraet (mouse0/event9) hat keine ABS-Achsen
-    und wird so automatisch uebersprungen.
+    The device name depends on the kernel ('SYNA3602:00 0911:5288 Touchpad'
+    up to kernel 7.1, without the suffix afterwards), so no exact name match
+    is used anymore. The relative pointer device (mouse0/event9) has no ABS
+    axes and is skipped automatically.
     """
     for path in sorted(evdev.list_devices()):
         try:
@@ -231,7 +231,7 @@ if __name__ == "__main__":
     warned = False
     while not source and running:
         if not warned:
-            print(f"Touchpad ({DEVICE_NAME_PREFIX}) nicht gefunden – warte ...",
+            print(f"Touchpad ({DEVICE_NAME_PREFIX}) not found – waiting ...",
                   file=sys.stderr, flush=True)
             warned = True
         time.sleep(2)
@@ -265,7 +265,7 @@ RestartSec=5
 WantedBy=multi-user.target
 SERVEOF
 
-  # ---- post-install hint (shown during makepkg / yay) ---- (shown during makepkg / yay) ----
+  # ---- post-install hint (shown during makepkg / yay) ----
   echo ""
   echo "============================================"
   echo "  Enable the service on your machine:"
