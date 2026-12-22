@@ -2,6 +2,8 @@
 
 cd $(dirname $0)
 
+git pull
+
 PKGBUILD_VERSION_RAW=$(cat PKGBUILD | grep 'pkgver=' | cut -d'=' -f2)
 # Replace the _ with -
 PKGBUILD_VERSION=${PKGBUILD_VERSION_RAW/_/-}
