@@ -1,6 +1,6 @@
 pkgbase = python-smithy-aws-core
 	pkgdesc = Core Smithy components for AWS services and protocols.
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-aws-core
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = python-smithy-aws-core
 	optdepends = python-smithy-aws-event-stream: eventstream
 	optdepends = python-smithy-json: json
 	optdepends = python-smithy-xml: xml
-	source = smithy-aws-core-0.18.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-aws-core/v0.18.0.tar.gz
-	sha256sums = 2136cf4bf1f6246d6ced75a5ab30fc81f56b7f89796995a82214dc23ef1d71df
+	source = smithy-aws-core-0.19.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-aws-core/v0.19.0.tar.gz
+	sha256sums = 7ef3cf5a94d8c0195686008ae758a61a4842fd43dd610259fccbe30cee881b6a
 
 pkgname = python-smithy-aws-core
