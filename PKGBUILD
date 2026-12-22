@@ -4,6 +4,7 @@
 
 pkgname=dotnet-mediatr-12
 pkgver=12.5.0
+# version: the MediatR.Contracts of MediatR 12
 _contractsver=2.0.1
 pkgrel=2
 pkgdesc="Simple mediator implementation in .NET, MediatR 12 and MediatR.Contracts (NuGet packages)"
