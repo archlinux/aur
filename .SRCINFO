@@ -1,18 +1,18 @@
 pkgbase = blanc-bin
 	pkgdesc = Open-source desktop browser with a minimal Island interface, built-in ad and tracker blocking, private tabs.
-	pkgver = 1.56.0
+	pkgver = 1.56.1
 	pkgrel = 1
 	url = https://blanc.day
 	arch = x86_64
 	license = MIT
 	depends = electron45
-	provides = blanc=1.56.0
+	provides = blanc=1.56.1
 	conflicts = blanc
-	source = blanc-1.56.0-x86_64.AppImage::https://github.com/bnfy/blanc/releases/download/v1.56.0/Blanc-1.56.0.AppImage
-	source = LICENSE-1.56.0::https://raw.githubusercontent.com/bnfy/blanc/v1.56.0/LICENSE
+	source = blanc-1.56.1-x86_64.AppImage::https://github.com/bnfy/blanc/releases/download/v1.56.1/Blanc-1.56.1.AppImage
+	source = LICENSE-1.56.1::https://raw.githubusercontent.com/bnfy/blanc/v1.56.1/LICENSE
 	source = blanc.js
 	source = blanc.sh
-	sha256sums = f14c5a7fb6952f74ac95585739fede7de4f56931ec63e727b799c25646d0ddef
+	sha256sums = e033131486a809744cb7be839571541fb67437fed89f7372254b74676d43a786
 	sha256sums = 2ed3f1dce1cdce4260ece8e13f7bb6e367be1b9766b479624c0f4c4cf6701369
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
