@@ -1,4 +1,8 @@
+#!/bin/bash
+
 cd $(dirname $0)
+
+git pull
 
 PKGBUILD_VERSION=$(cat PKGBUILD | grep 'pkgver=' | cut -d'=' -f2)
 echo "Current PKGBUILD version:"
