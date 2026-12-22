@@ -1,7 +1,7 @@
 # Maintainer: Ali Mohammad Pur <totally@fakegmail.ch>
 
 pkgname=ladybird-bin
-pkgver=2026.51.2
+pkgver=2026.52.0
 _debrel=1~ubuntu26.04
 pkgrel=1
 pkgdesc='Truly independent web browser (alpha release)'
@@ -19,9 +19,9 @@ source_aarch64=("https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${pkgver
 validpgpkeys=('4F3D5DFE64EBD9BB35D58FBDCF9EF7324C4B27AE') # Ladybird APT repository <https://apt.ladybird.org/ladybird.asc>
 noextract=("ladybird_${pkgver}-${_debrel}_amd64.deb" "ladybird_${pkgver}-${_debrel}_arm64.deb")
 sha256sums=('275f18944ac7ba41acabbb468387c1c9e8e2f81f7d49e6442dafe37c25ffeea7')
-sha256sums_x86_64=('f56ad65ffa14df85af7cf2b7b93c078996ef1b7bfe900a5e7a3ff55b5e05461d'
+sha256sums_x86_64=('1bf1b3d0e82e50c7ea342a2646946e6d1e8527c50dca656f584b0efb10a154a8'
                    'SKIP')
-sha256sums_aarch64=('6298d7f133b6bd380000b5f7c4668624e075c5b1bcb030de2e0f70391313e8bd'
+sha256sums_aarch64=('517c052d4b7f17d840e4d4bba0595e9747ae24cc8b5a2cbb514d1d03997c8ca0'
                     'SKIP')
 
 package() {
