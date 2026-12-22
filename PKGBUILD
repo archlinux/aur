@@ -33,6 +33,7 @@ makedepends=(
 )
 # PSScriptAnalyzer, which the editor services bundle (RestorePsesModules in
 # PowerShellEditorServices.build.ps1). PSReadLine isn't bundled, PowerShell already has it.
+# version: the one upstream's build bundles
 _pssaver=1.25.0
 source=("git+$url.git#tag=v$pkgver"
   "git+https://github.com/PowerShell/PSScriptAnalyzer.git#tag=$_pssaver"
