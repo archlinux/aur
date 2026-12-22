@@ -2,7 +2,7 @@
 
 pkgname=idp-scim-sync-bin
 _pkgname=idp-scim-sync
-pkgver=0.46.2
+pkgver=0.46.5
 pkgrel=1
 pkgdesc="Sync Google Workspace users and groups to AWS IAM Identity Center over SCIM"
 arch=('x86_64' 'aarch64')
@@ -18,10 +18,10 @@ source_x86_64=("idpscim-${pkgver}-x86_64.zip::${_dl}/idpscim-linux-amd64.zip"
 source_aarch64=("idpscim-${pkgver}-aarch64.zip::${_dl}/idpscim-linux-arm64.zip"
                 "idpscimcli-${pkgver}-aarch64.zip::${_dl}/idpscimcli-linux-arm64.zip")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('9a17ac3a77602464a30afa684d65605a167f1f707a94c412018fd6f8c9f35e3d'
-                   '9fb28ad928cbed4b774b12d9b5ec9a11381b0f627c601b84ba28c662bf8a50fb')
-sha256sums_aarch64=('9df3f341653bd8e304d0dde2443b085daab4bc175bb2ee8dde4174ab49b807ca'
-                    'ab00d71b1cfa4622302fb643218816ae0940bedb6fa211ad9d80bc497a383281')
+sha256sums_x86_64=('8f1c57bb2840de32d95593180b3cbe618e525a6fc9f1542d2c956c315356f3e6'
+                   '33640748e244beecbd907316367784a26012b086effb475ddba144df69f20462')
+sha256sums_aarch64=('29b395b7936f9826c655c6125009bf3ef57c8cc02bd19e3e177f6a1b2ebde3e8'
+                    '634919f317fb03d9aebd55f62234b3f03f813f3a6c397f094c12474c083f1707')
 
 package() {
   local _arch
