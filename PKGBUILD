@@ -13,7 +13,7 @@ url='https://github.com/deeadly137/caelestia-plugins'
 license=('GPL-3.0-only')
 depends=(
     'caelestia-lib'
-    'caelestia-cli'
+    'caelestia-cli-git>=1.1.4.r6' # the C++ rewrite; the Python CLI crashes on the lib's scheme.json
     'git'
     'quickshell-git'
     'glibc'

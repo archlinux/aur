@@ -10,7 +10,7 @@ pkgbase = caelestia-shell-plugins-git
 	makedepends = ninja
 	makedepends = qt6-shadertools
 	depends = caelestia-lib
-	depends = caelestia-cli
+	depends = caelestia-cli-git>=1.1.4.r6
 	depends = git
 	depends = quickshell-git
 	depends = glibc
