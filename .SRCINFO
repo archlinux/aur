@@ -1,6 +1,6 @@
 pkgbase = sashiko
 	pkgdesc = Agentic code review for the Linux kernel and other systems software
-	pkgver = 0.9.9
+	pkgver = 0.9.10
 	pkgrel = 1
 	url = https://github.com/sashiko-dev/sashiko
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = sashiko
 	depends = glibc
 	depends = git
 	options = !lto
-	source = https://github.com/sashiko-dev/sashiko/releases/download/v.0.9.9/sashiko-v.0.9.9-src.tar.gz
-	sha256sums = 2b02925bbea23edd16b2bf3478976288b457f7611555e0e13e8617eadef3cb5a
+	source = https://github.com/sashiko-dev/sashiko/releases/download/v.0.9.10/sashiko-v.0.9.10-src.tar.gz
+	sha256sums = 5d9696058508b61c118f06c56a238eb26346988b73febb0f9194389a3d5b1f28
 
 pkgname = sashiko

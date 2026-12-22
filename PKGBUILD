@@ -1,6 +1,6 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=sashiko
-pkgver=0.9.9
+pkgver=0.9.10
 pkgrel=1
 pkgdesc="Agentic code review for the Linux kernel and other systems software"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc' 'git')
 makedepends=('cargo' 'cmake' 'clang')
 options=('!lto')
 source=("https://github.com/sashiko-dev/sashiko/releases/download/v.$pkgver/sashiko-v.$pkgver-src.tar.gz")
-sha256sums=('2b02925bbea23edd16b2bf3478976288b457f7611555e0e13e8617eadef3cb5a')
+sha256sums=('5d9696058508b61c118f06c56a238eb26346988b73febb0f9194389a3d5b1f28')
 
 prepare() {
   cd "sashiko-v.$pkgver"
