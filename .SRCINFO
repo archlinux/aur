@@ -1,0 +1,24 @@
+pkgbase = rusticprofile-bin
+	pkgdesc = A local, per-machine scheduler and orchestrator for rustic backups
+	pkgver = 0.2.74
+	pkgrel = 1
+	url = https://github.com/l1a/rusticprofile
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = rustic
+	provides = rusticprofile
+	conflicts = rusticprofile
+	options = !strip
+	source = MAN-0.2.74.1::https://github.com/l1a/rusticprofile/releases/download/v0.2.74/rusticprofile.1
+	source = README-0.2.74.md::https://raw.githubusercontent.com/l1a/rusticprofile/v0.2.74/README.md
+	source = LICENSE-0.2.74::https://raw.githubusercontent.com/l1a/rusticprofile/v0.2.74/LICENSE
+	sha256sums = a0d21b95a6e161e8c1d1cd7e6d4e812c561764cace036edbdaa966b8e4fcef8f
+	sha256sums = 23d2ad3f80cdcc8c0e606651aefa6974806140dd29b685590674cce560e94faf
+	sha256sums = 6fe6924db6bab24465d56e32e1705163d91fa151fb8db6328a0f23404cf1e3e2
+	source_x86_64 = rusticprofile-x86_64-0.2.74::https://github.com/l1a/rusticprofile/releases/download/v0.2.74/rusticprofile-linux-x86_64
+	sha256sums_x86_64 = 18720a8e72372754ddc0734bdb1cecb5dbb35ac60ebd75bd966126da6a9f8db6
+	source_aarch64 = rusticprofile-aarch64-0.2.74.tgz::https://github.com/l1a/rusticprofile/releases/download/v0.2.74/rusticprofile-linux-arm64
+	sha256sums_aarch64 = 8eb865ba8475ae3118dd8f9e5b81274f5531f7534528e0a7f16b1d4bf805d033
+
+pkgname = rusticprofile-bin
