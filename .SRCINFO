@@ -1,13 +1,13 @@
 pkgbase = pmwiki
 	pkgdesc = Wiki software based on PHP
-	pkgver = 2.7.12
+	pkgver = 2.7.13
 	pkgrel = 2
 	url = https://www.pmwiki.org
 	install = pmwiki.install
 	arch = any
 	license = GPL
 	depends = php
-	source = https://www.pmwiki.org/pub/pmwiki/pmwiki-2.7.12.tgz
-	sha256sums = 6bb6d41ce487ed685ef6d7bd613a0b2b4ba20cc1065765e58f404bb510cb109b
+	source = https://www.pmwiki.org/pub/pmwiki/pmwiki-2.7.13.tgz
+	sha256sums = 8889a7c0d5f27d6706df63779c15745412495efd13dd121b80065bfcdef3e271
 
 pkgname = pmwiki
