@@ -1,25 +1,21 @@
 pkgbase = python-zev
 	pkgdesc = Look up shell commands using natural language (LLM-powered)
-	pkgver = 0.11.1
-	pkgrel = 2
+	pkgver = 0.12.1
+	pkgrel = 1
 	url = https://github.com/dtnewman/zev
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
-	depends = python
-	depends = python-openai
-	depends = python-platformdirs
-	depends = python-pydantic
-	depends = python-pyperclip
-	depends = python-dotenv
+	depends = python>=3.10
 	depends = python-questionary
 	depends = python-rich
+	optdepends = python-azure-identity: Azure OpenAI authentication
 	optdepends = xclip: portapapeles en X11
 	optdepends = xsel: portapapeles en X11 (alternativa)
 	optdepends = wl-clipboard: portapapeles en Wayland
-	source = zev-0.11.1.tar.gz::https://codeload.github.com/dtnewman/zev/tar.gz/refs/tags/v0.11.1
-	sha256sums = df65698442d5ed86e7a77914d046cc1b8ba3f202aa0499b39c7f9de81cea4cf5
+	source = zev-0.12.1.tar.gz::https://codeload.github.com/dtnewman/zev/tar.gz/refs/tags/v0.12.1
+	sha256sums = 1ee28d8a31cb5bb77db2e4738c6d55d8c453636baa5a0c1c4947022cf8a1587c
 
 pkgname = python-zev

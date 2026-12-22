@@ -3,19 +3,19 @@
 
 pkgname=python-zev
 _pkgname=zev
-pkgver=0.11.1
-pkgrel=2
+pkgver=0.12.1
+pkgrel=1
 pkgdesc="Look up shell commands using natural language (LLM-powered)"
 arch=('any')
 url="https://github.com/dtnewman/zev"
 license=('MIT')
-depends=('python' 'python-openai' 'python-platformdirs' 'python-pydantic' 'python-pyperclip' 'python-dotenv' 'python-questionary' 'python-rich')
-optdepends=('xclip: portapapeles en X11' 'xsel: portapapeles en X11 (alternativa)' 'wl-clipboard: portapapeles en Wayland')
+depends=('python>=3.10' 'python-questionary' 'python-rich')
+optdepends=('python-azure-identity: Azure OpenAI authentication' 'xclip: portapapeles en X11' 'xsel: portapapeles en X11 (alternativa)' 'wl-clipboard: portapapeles en Wayland')
 makedepends=('python-build' 'python-installer' 'python-wheel')
-_tag="v0.11.1"
-_srcdir="zev-0.11.1"
+_tag="v${pkgver}"
+_srcdir="zev-${pkgver}"
 source=("$_pkgname-$pkgver.tar.gz::https://codeload.github.com/dtnewman/zev/tar.gz/refs/tags/$_tag")
-sha256sums=('df65698442d5ed86e7a77914d046cc1b8ba3f202aa0499b39c7f9de81cea4cf5')
+sha256sums=('1ee28d8a31cb5bb77db2e4738c6d55d8c453636baa5a0c1c4947022cf8a1587c')
 
 build() {
 	cd "$_srcdir"
