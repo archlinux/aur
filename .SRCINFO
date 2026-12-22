@@ -1,6 +1,6 @@
 pkgbase = verde-bin
 	pkgdesc = Desktop GUI for coding agents like Codex and OpenCode
-	pkgver = 0.1.133
+	pkgver = 0.1.134
 	pkgrel = 1
 	url = https://github.com/JonathanRiche/verde
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = verde-bin
 	conflicts = verde
 	conflicts = verde-git
 	options = !strip
-	source = verde-bin-0.1.133.tar.gz::https://github.com/JonathanRiche/verde/releases/download/v0.1.133/verde-v0.1.133-linux-x86_64.tar.gz
-	source = LICENSE::https://raw.githubusercontent.com/JonathanRiche/verde/v0.1.133/LICENSE
-	sha256sums = d71adf7c46e76a9d48527ffdf5a3335fa724a9ad61609385460ada8309cd0d23
+	source = verde-bin-0.1.134.tar.gz::https://github.com/JonathanRiche/verde/releases/download/v0.1.134/verde-v0.1.134-linux-x86_64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/JonathanRiche/verde/v0.1.134/LICENSE
+	sha256sums = 98b48ea317d00a7aacd6c5c5c41554a6a4cbc974d6e82454965cd296e84535cd
 	sha256sums = 9952749c80ab34ca65ef1b4e8653dcf5760361aecc44dfd7dc398d991e7d9f3e
 
 pkgname = verde-bin
