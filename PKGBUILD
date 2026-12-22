@@ -2,7 +2,7 @@
 # Contributor: Jade Herd <toxicaven@disroot.org>
 pkgname=vencord-installer-bin
 _pkgname=Installer
-pkgver=1.5.3
+pkgver=1.6.1
 pkgrel=1
 pkgdesc='A CLI tool for installing Vencord'
 license=('GPL-3.0-only')
@@ -11,7 +11,7 @@ url="https://github.com/Vencord/Installer"
 provides=("${pkgname::-4}")
 conflicts=("${pkgname::-4}")
 source=("VencordInstaller-${pkgver}::https://github.com/Vencord/Installer/releases/download/v${pkgver}/VencordInstallerCli-linux")
-sha256sums=('4068b155008dcecbbffd22c9871ef1576b7770a7301a330dd88caef0ad989a4b')
+sha256sums=('0f0946f167c67753431aed0436d7935bab3f76a2e5d8ccfe50deb208f9d85409')
 
 package() {
     install -Dm755 VencordInstaller-${pkgver} "${pkgdir}/usr/bin/vencordinstaller"
