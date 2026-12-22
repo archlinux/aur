@@ -1,6 +1,6 @@
 pkgbase = claudefm-bin
 	pkgdesc = Play the Claude FM live stream in the terminal, drawn as coloured characters (unofficial)
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/kevinboss/claudefm
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = claudefm-bin
 	conflicts = claudefm
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/kevinboss/claudefm/releases/download/v0.4.1/claudefm-v0.4.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 674656a492470bb338f1aa4be52bdd28340dc5888fe1af5b3f9230d8d1cc520a
+	source_x86_64 = https://github.com/kevinboss/claudefm/releases/download/v0.5.0/claudefm-v0.5.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 24f5683d65b8aab09bb37e151639677e0d25f9de787a1214959edad6fdeb6579
 
 pkgname = claudefm-bin
