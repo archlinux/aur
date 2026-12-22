@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=android-knot-bin
 _pkgname=Knot
-pkgver=26.12.15
+pkgver=26.12.22
 pkgrel=1
 pkgdesc="An intelligent multi-scenario recording tool inspired by the minimalist concept of ancient 'knot-tying' memorization."
 arch=('x86_64')
@@ -32,16 +32,16 @@ source=(
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/ic005k/Knot/${pkgver}/LICENSE"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('e115e9caa2dfc6faeccd8f7c0e095373b72594c838069801ff252a0e8cc9a5ed'
-			'5076e0113e6e491d04559dd9ec0a80a35392bec88928393d47b8dd620aa96d66'
-			'216b754c5be3b7d33ebc915743a3bc4d6663a63b0a07468c88cc26bf20908cb4')
+sha256sums=('d5f33964691fdac4dc88614a9c7a352011f2641a189aa738e7770f30618d1b8a'
+            '5076e0113e6e491d04559dd9ec0a80a35392bec88928393d47b8dd620aa96d66'
+            '216b754c5be3b7d33ebc915743a3bc4d6663a63b0a07468c88cc26bf20908cb4')
 _get_app_dir() {
 	printf '%s\n' "${srcdir}/opt/${_pkgname}"
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${_app_dir}/icon.png" _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="${_app_dir}/icon.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
