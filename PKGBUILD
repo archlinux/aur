@@ -2,7 +2,7 @@
 # Maintainer: Dan Fuhry <dan@fuhry.com>
 
 pkgbase=coder
-pkgver=2.34.3
+pkgver=2.40.2
 pkgrel=1
 pkgdesc="Provision remote development environments via Terraform"
 arch=('i386' 'x86_64' 'armv7h' 'aarch64')
@@ -10,6 +10,7 @@ url="https://github.com/coder/coder"
 # If this is changed to "Proprietary", enterprise binaries will be built.
 # Those binaries may not be legally redistributed.
 license=('AGPL-3.0-only')
+#license=('Proprietary')
 depends=('glibc')
 makedepends=('go>=1.22.0' 'pnpm' 'nodejs-lts-krypton' 'protobuf' 'git')
 
@@ -20,7 +21,9 @@ _package_agent=0
 _oss_tag=""
 
 source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/coder/coder/archive/refs/tags/v${pkgver}.tar.gz"
-        "coder-oss.install")
+        "git+https://github.com/coder/tailscale#commit=0fde3fc36b30244df84ae1404fc6ab089ab16c1d"
+        "coder-oss.install"
+        "0001-tstime-mono-remove-unsafe.tailscale.patch")
 
 determine_goarch() {
     case "${CARCH}" in
@@ -65,13 +68,20 @@ prepare() {
         msg "enterprise servers. Change license to ('Proprietary') to build"
         msg "non-redistributable enterprise binaries."
     fi
-    cd "${srcdir}/${pkgbase}-${pkgver}"
     for f in "${source[@]}"; do
         if [ "${f##*.}" = "patch" ]; then
+            if [[ "$f" =~ \.([a-z0-9-]+)\.patch ]]; then
+                cd "${srcdir}/${BASH_REMATCH[1]}"
+            else
+                cd "${srcdir}/${pkgbase}-${pkgver}"
+            fi
             msg "Aplying patch: ${f}"
             patch -Np1 -i "${srcdir}/${f}"
         fi
     done
+
+    cd "${srcdir}/${pkgbase}-${pkgver}"
+    go mod edit -replace tailscale.com=../tailscale
 }
 
 build() {
@@ -193,5 +203,7 @@ if test $_package_agent -eq 0 ; then
 fi
 
 
-sha512sums=('9f04b5fad33ad8debb62659996cfbf281186b7270881fa3c89368e8268c9d564776022ff3965b64d5895df48357e806076e250be1601e0d533a0eec217ec0bc0'
-            '2882e905971ace0722f4e28dcabaacab8f9ab0eb555fd71448a71725dbc8d397f52467c522aa982e50239bd2486c6448cc8bb5a2b23891312520a425038e14f4')
+sha512sums=('0b4569a2e0388b280308f0e98aa17bc99dcbfc5091a468fc265307c647c736d10d95e7441e3a70f610cd8af94c93bb0a57fb05fbcd31ea1f4c3ca7a1c2934080'
+            '64424b2f52d93afe0b56d243d1deb35a9b0c9e83ed653a2edc0517b64647c741efbff3d37e25190f6708a053f649ac629b09f25f51e1a6dccda370c29e03e594'
+            '2882e905971ace0722f4e28dcabaacab8f9ab0eb555fd71448a71725dbc8d397f52467c522aa982e50239bd2486c6448cc8bb5a2b23891312520a425038e14f4'
+            'a820549ca53cd0a1c72bd6b2529b6d1fd588abd3e17e2237b3079ecfdfe7040e83682a2e65f857c62f75ab64bc9a1155e023f0c70f294caf02d71694d4cfa1cc')
