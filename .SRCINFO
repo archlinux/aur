@@ -1,11 +1,11 @@
 pkgbase = remya-bar-bin
 	pkgdesc = A Material Design 3 Expressive desktop bar for Hyprland on Linux
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-bar
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
-	depends = remya-core>=0.5.0
+	depends = remya-core>=0.6.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = libcanberra
@@ -27,11 +27,11 @@ pkgbase = remya-bar-bin
 	optdepends = noto-fonts-cjk: default CJK fonts
 	optdepends = remya-screen-capture: screenshot, recording, color, QR code and text tiles
 	optdepends = remya-launcher: clipboard and characters
-	provides = remya-bar=0.5.0
+	provides = remya-bar=0.6.0
 	conflicts = remya-bar
 	conflicts = remya-bar-git
 	options = !strip
-	source = remya_bar-0.5.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-bar/releases/download/v0.5.0/remya_bar-0.5.0-linux-x86_64.tar.zst
-	sha256sums = e3e9a4d8dbea28491b5cbacb103c5e254e858652e17097fd1883e79b14facd93
+	source = remya_bar-0.6.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-bar/releases/download/v0.6.0/remya_bar-0.6.0-linux-x86_64.tar.zst
+	sha256sums = 41ac6b29ebb4ff353589799e77fb6afb4d306973ef6ba4442198a90e99d67e60
 
 pkgname = remya-bar-bin
