@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=snippet-notes
 _zhsname='效能笔记'
-pkgver=0.7.5
+pkgver=0.7.7
 _electronversion=22
 _nodeversion=18
 pkgrel=1
@@ -26,7 +26,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('e83839b67a231988eb75a2d336203f7d50c11a4455d371f967b6527ec299e81a'
+sha256sums=('c8f44368787a73c7a1073e67fea3cc4dd98035ebcba90d2851a6d42883b5f83e'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
