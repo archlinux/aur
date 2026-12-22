@@ -16,7 +16,7 @@ pkgname=(
   skwir-wasm-git skwir-poppler-git skwir-mupdf-git skwir-git
   skwir-full-git skwir-mermaid-git skwir-math-git skwir-minimal-git
 )
-pkgver=0.10.0.r0.g99c7859
+pkgver=0.11.0.r0.g82bc1a3
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents (its last commit)'
 arch=('x86_64' 'aarch64')
