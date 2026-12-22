@@ -1,5 +1,5 @@
 pkgname=daleph
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 pkgdesc="Daleph Wayland/Hyprland desktop shell suite (meta-package)"
 arch=('any')
