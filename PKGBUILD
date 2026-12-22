@@ -5,7 +5,7 @@
 # does not update itself: Awen tells the user to update it through the package.
 
 pkgname=awen-desktop-bin
-pkgver=0.6.8
+pkgver=0.6.9
 pkgrel=1
 pkgdesc='Native team chat for humans and AI agents (desktop app)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('awen-desktop')
 options=('!strip' '!debug')
 _name="awen-desktop-${pkgver}-linux-x86_64"
 source=("${url}/releases/download/v${pkgver}/${_name}.tar.gz")
-sha256sums=('0b638e49c0108953f5b815052fad073630bf81894560b62292d9b84b49d59bda')
+sha256sums=('4b6a2d08d6b135132801a67ba5cf60aa6b7f2fded526049f0773ad52d66124f0')
 
 package() {
   cd "${srcdir}/${_name}"

@@ -1,6 +1,6 @@
 pkgbase = awen-desktop-bin
 	pkgdesc = Native team chat for humans and AI agents (desktop app)
-	pkgver = 0.6.8
+	pkgver = 0.6.9
 	pkgrel = 1
 	url = https://github.com/VisiOffice/awen
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = awen-desktop-bin
 	conflicts = awen-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/VisiOffice/awen/releases/download/v0.6.8/awen-desktop-0.6.8-linux-x86_64.tar.gz
-	sha256sums = 0b638e49c0108953f5b815052fad073630bf81894560b62292d9b84b49d59bda
+	source = https://github.com/VisiOffice/awen/releases/download/v0.6.9/awen-desktop-0.6.9-linux-x86_64.tar.gz
+	sha256sums = 4b6a2d08d6b135132801a67ba5cf60aa6b7f2fded526049f0773ad52d66124f0
 
 pkgname = awen-desktop-bin
