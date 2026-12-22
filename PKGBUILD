@@ -1,5 +1,5 @@
 pkgname=daleph-greeter
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 pkgdesc="Daleph themed Wayland greeter for greetd with keyboard layout and background controls"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 )
 options=('!debug' '!lto')
 source=("daleph-$pkgver.tar.gz::https://github.com/dalmatheo/daleph/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('01bdfe6d2f6b57e133bfc24103ceab6918da1e426fcb295bf9102df5767ae17f')
+sha256sums=('766e4dbe7a99313553d797196ca540fe9c71f5952105ed100a4b585633659bc1')
 
 prepare() {
   cd "$srcdir/daleph-$pkgver"
