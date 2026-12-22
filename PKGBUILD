@@ -2,14 +2,14 @@
 pkgname=remya-bar
 pkgdesc="A Material Design 3 Expressive desktop bar for Hyprland on Linux"
 _app_id=remya_bar
-_upstream_ver=0.5.0
-pkgver=0.5.0
+_upstream_ver=0.6.0
+pkgver=0.6.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-bar"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.5.0'
+  'remya-core>=0.6.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'libcanberra'
@@ -79,7 +79,7 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/virtual-keyboard-unstable-v1.xml"
 }
 
-_core_ver=0.5.0
+_core_ver=0.6.0
 makedepends=(
   'clang'
   'cmake'
@@ -93,8 +93,8 @@ source=(
   "remya-bar-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
   "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
 )
-sha256sums=('e5a1f3b464bc5c67901b90a11b7e1939166acec5b208e4f8f8f074e0c824daf6'
-            '861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
+sha256sums=('516a5268ba77d3a9e97b0386ef7c06bc4dbaf5b81285364f1c4ce5eee835b482'
+            'f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8')
 _srcdir="remya-bar"
 
 prepare() {

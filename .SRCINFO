@@ -1,6 +1,6 @@
 pkgbase = remya-bar
 	pkgdesc = A Material Design 3 Expressive desktop bar for Hyprland on Linux
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-bar
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = remya-bar
 	makedepends = ninja
 	makedepends = python
 	makedepends = rustup
-	depends = remya-core>=0.5.0
+	depends = remya-core>=0.6.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = libcanberra
@@ -36,9 +36,9 @@ pkgbase = remya-bar
 	conflicts = remya-bar-bin
 	conflicts = remya-bar-git
 	options = !strip
-	source = remya-bar-0.5.0.tar.gz::https://github.com/remya-apps/remya-bar/archive/refs/tags/v0.5.0.tar.gz
-	source = remya-core-0.5.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = e5a1f3b464bc5c67901b90a11b7e1939166acec5b208e4f8f8f074e0c824daf6
-	sha256sums = 861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4
+	source = remya-bar-0.6.0.tar.gz::https://github.com/remya-apps/remya-bar/archive/refs/tags/v0.6.0.tar.gz
+	source = remya-core-0.6.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 516a5268ba77d3a9e97b0386ef7c06bc4dbaf5b81285364f1c4ce5eee835b482
+	sha256sums = f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8
 
 pkgname = remya-bar
