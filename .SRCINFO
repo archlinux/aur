@@ -1,6 +1,6 @@
 pkgbase = minipro-gui-git
 	pkgdesc = MiniPro GUI wrapper for MiniPro CLI
-	pkgver = r176.9652183
+	pkgver = r275.0563f2c
 	pkgrel = 1
 	url = https://github.com/twelve-chairs/minipro-gui
 	arch = x86_64

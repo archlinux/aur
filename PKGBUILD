@@ -5,7 +5,7 @@
 #
 pkgname=minipro-gui-git
 _pkgname=minipro-gui
-pkgver=r176.9652183
+pkgver=r275.0563f2c
 pkgrel=1
 pkgdesc="MiniPro GUI wrapper for MiniPro CLI "
 arch=("x86_64")
@@ -45,7 +45,7 @@ check()
   cmake -S . -B .
   cmake --build .
 
-  ./minipro-gui
+  ./mainwindow_test
 }
 
 package()
