@@ -1,13 +1,19 @@
 post_install() {
   cat <<'EOF'
 ==> fcitx5-sogou-wayland-fix installed:
-      /usr/lib/fcitx5/libsogouwaylandfix.so
-      /usr/share/fcitx5/addon/sogouwaylandfix.conf
-
-    Restart Fcitx 5 (or re-login to your Wayland session) to load the addon.
+      1. Paired Chinese punctuation fix (/usr/lib/fcitx5/libsogouwaylandfix.so)
+         Loads automatically when Fcitx 5 restarts.
+      2. Sogou XWayland panel drag & placement fix (/usr/lib/fcitx5-sogou-wayland-fix/libsogoupanelfix.so)
+         Enable per-user D-Bus/systemd launcher & view Hyprland window rules with:
+           fcitx5-sogou-wayland-fix-setup --enable
+           fcitx5-sogou-wayland-fix-setup --print-hyprland
 EOF
 }
 
 post_upgrade() {
-  printf '%s\n' '==> fcitx5-sogou-wayland-fix upgraded. Restart Fcitx 5 (or re-login) to reload the addon.'
+  if [[ "$(vercmp "$2" "0.2.0")" -lt 0 ]]; then
+    post_install
+  else
+    printf '%s\n' '==> fcitx5-sogou-wayland-fix upgraded. Restart Fcitx 5 and cpis-panel.service (or re-login) to reload.'
+  fi
 }

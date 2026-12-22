@@ -1,13 +1,14 @@
 # Maintainer: Zhen Ju (crystaldust) <crystaldust@users.noreply.github.com>
 
 pkgname=fcitx5-sogou-wayland-fix
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Fcitx 5 module addon fixing Sogou Input paired Chinese punctuation selection/overwrite on Wayland'
+pkgdesc='Wayland & Hyprland fixes for Fcitx 5 Sogou Input (punctuation & panel drag/pos)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/crystaldust/fcitx5-sogou-wayland-fix'
 license=('MIT')
 depends=(
+  'bash'
   'fcitx5'
   'wayland'
   'gcc-libs'
@@ -15,6 +16,7 @@ depends=(
 )
 optdepends=(
   'fcitx5-sogou: Sogou Pinyin input method for Fcitx 5'
+  'hyprland: Wayland compositor IPC for Sogou XWayland panel placement & drag'
 )
 makedepends=(
   'cmake'
@@ -25,7 +27,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  '65032bfe7b7ccaaa1feccfb66a78c99e05ee4c260c7d0b66a6052528c4ecadba'
+  'e569a9afb9c4e6d59e14fa37671f2a9b0f8e0d0f88e30d351d700ff201b38631'
 )
 
 build() {
