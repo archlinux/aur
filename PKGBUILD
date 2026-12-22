@@ -1,7 +1,7 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 
 pkgname=overbright-bin
-pkgver=0.8.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Native reimplementation of Need for Speed: Underground 2 in Rust and wgpu (requires original PC game files)'
 arch=('x86_64')
@@ -27,17 +27,17 @@ conflicts=('overbright')
 options=('!strip' '!debug')
 _archive="overbright-${pkgver}-linux-${CARCH}"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('a02250ae768f075790d19f20e5d964d26179dfbf9786ed0125df53b299516257')
+sha256sums=('f0447cce896eb1d622b705dfb6da0fbbdacf675a5b71d6747cde88856c164654')
 
 package() {
   cd "${srcdir}/${_archive}"
 
   # Keep the launcher and the executables it starts in the same directory.
   install -Dm755 -t "${pkgdir}/usr/lib/overbright" \
-    overbright game overbright-editor overbright-studio overbright-studio-cli
+    overbright game overbright-studio overbright-studio-cli
   install -d "${pkgdir}/usr/bin"
   local executable
-  for executable in overbright overbright-editor overbright-studio overbright-studio-cli; do
+  for executable in overbright overbright-studio overbright-studio-cli; do
     ln -s "../lib/overbright/${executable}" "${pkgdir}/usr/bin/${executable}"
   done
   ln -s ../lib/overbright/game "${pkgdir}/usr/bin/overbright-game"
