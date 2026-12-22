@@ -1,0 +1,17 @@
+_opencast_example() {
+  cat <<'EOM'
+==> OpenCast example: /usr/share/doc/radiance-inference-opencast/radiance.yaml
+==> Do not copy it over /etc/radiance/radiance.yaml wholesale; merge the
+==> relevant settings into /etc/radiance/radiance.yaml (radiance.service
+==> reads only that file), then:
+==>   sudo radiance --config /etc/radiance/radiance.yaml --check
+EOM
+}
+
+post_install() {
+  _opencast_example
+}
+
+post_upgrade() {
+  _opencast_example
+}

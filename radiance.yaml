@@ -1,0 +1,102 @@
+# radiance.yaml -- example server configuration for radiance-inference-opencast.
+#
+# WARNING: Do not copy this file wholesale to /etc/radiance/radiance.yaml.
+# Documentation-only example: merge only the relevant settings (the
+# server.kernels order and plugin-options.opencast) into your existing
+# /etc/radiance/radiance.yaml, checking every path below against your
+# machine first. The paths below are the user's live paths (see
+# models.qwen4 and plugin-options.opencast); there are no secrets here.
+#
+# Validate without serving (loads no model, starts no server):
+#   radiance --config ./radiance.yaml --check
+#
+# Compatibility (verified against this package):
+#   radiance-inference=2.12.0, plugin ABI 52, layout 0xc2f0ea07fa17b3f1,
+#   gfx1201 kernels, OpenCast 6.5.0 at /usr/share/radiance/kernels/opencast.so.
+# The plugin loader refuses an ABI/layout mismatch, so rebuild the plugin
+# against the new engine headers when radiance bumps either value.
+#
+# Example model: qwen4 -- the user's live qwen4 entry, adapted for 2.12
+# (control-vector uncommented; see models.qwen4 below).
+#
+# OpenCast ships no model or vector artifacts. The model, the .ocast bundle,
+# and the GGUF control-vector shim below are all supplied by the user.
+
+server:
+  # Set explicitly: the documentation and the code disagree on the default,
+  # so do not rely on either. Loopback only; put a TLS-terminating proxy in
+  # front before exposing this anywhere else.
+  host: 127.0.0.1
+  port: 8080
+
+  # download-dir from the live /etc/radiance/radiance.yaml: where a repo id
+  # is fetched to.
+  download-dir: /srv/models/rad
+
+  # Kernel order is first-wins, and every library must be named: unnamed
+  # libraries are not loaded. opencast must precede libr4d -- the two
+  # register 6 overlapping hc_cast_*/hc_token_gate_* ops, and whichever
+  # loads first wins them. Omitting server.kernels is NOT equivalent:
+  # default discovery puts libr4d ahead of opencast. This stock-preserving
+  # order keeps every stock library, with libref (the reference
+  # implementation) last:
+  kernels: opencast,glm,libavx,libr4d,spechub,libgeneric,libref
+
+  # server.radiance-home is a runtime, colon-separated search path for
+  # kernels/, architectures/ and quantizers/; earlier homes shadow later
+  # ones. Omit it for the stock default (/usr/share/radiance, via
+  # RADIANCE_HOME or the compiled default). RAD_PLUGIN_INSTALL_HOME is
+  # build-time only and is not a runtime setting -- do not confuse the two.
+  # radiance-home: /usr/share/radiance
+
+# plugin-options.opencast declares all five options below (see
+# `rad-info --plugins`). Environment variables override these YAML values:
+# OPENCAST_BUNDLE, OPENCAST_PROFILE, OPENCAST_TTC_PORT, OPENCAST_TTC_HOST
+# and OPENCAST_BACKEND. The TTC gateway is enabled below (ttc-port: 8081),
+# so a loaded bundle is required for it to serve.
+plugin-options:
+  opencast:
+    # Path to the .ocast control-vector bundle, from the live commented
+    # intent. This is distinct from the GGUF shim in
+    # models.qwen4.control-vector-file below.
+    bundle: /srv/models/rad/ocast/control-vector.ocast
+    # Steering profile; default auto. README examples: quality, fast,
+    # agentic-safe. Live intent: quality.
+    profile: quality
+    # Embedded Multi-Stream TTC gateway listen port. 0 disables the
+    # gateway; 1..65535 enables it. The gateway needs a loaded bundle and
+    # a positive port <= 65535. Live intent: 8081, while server.port
+    # stays 8080 above.
+    ttc-port: 8081
+    # TTC gateway listen host; default 127.0.0.1. The live file used
+    # 0.0.0.0; this example keeps loopback to match server.host above.
+    ttc-host: 127.0.0.1
+    # Radiance HTTP server host:port the TTC gateway talks to; default
+    # 127.0.0.1:8080. The live file used 0.0.0.0:8080; this example uses
+    # loopback, and backend must match server.port (8080) above.
+    backend: 127.0.0.1:8080
+
+# The parser requires at least one active model. qwen4 below is the user's
+# live entry adapted for 2.12; --check validates the configuration only
+# and does not load a model.
+models:
+  # qwen4: the user's live entry, adapted for 2.12 / OpenCast -- the
+  # control-vector lines are uncommented (active) here.
+  qwen4:
+    model: /srv/models/rad/StillDeadcode/qwen4-35b-a3b-iqr-v4/qwen4-35b-a3b-iq5r-s-v4-df2-1215.rad
+    tp: 1
+    max-num-seqs: 8
+    max-model-len: 524288
+    kv-cache-dtype: i8
+    ngram-placement: disk
+    checkpoint-slots: 32
+    num-speculative-tokens: 7
+    placement: all_vram
+    flex: {experts: {min-mib: 18432}}
+    host-pool-mib: 2048
+    control-vector: on
+    # GGUF control-vector shim, distinct from the .ocast bundle above.
+    # Generate it (and its matching JSON sidecar -- keep the sidecar)
+    # from the bundle with:
+    #   ocast-cli emit-shim control-vector.ocast -o control-vector.shim.gguf
+    control-vector-file: /srv/models/rad/ocast/control-vector.shim.gguf

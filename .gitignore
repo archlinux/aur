@@ -6,3 +6,5 @@
 !.gitignore
 !update.conf
 !update.sh
+!radiance.yaml
+!radiance-inference-opencast.install
