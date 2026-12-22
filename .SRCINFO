@@ -1,6 +1,6 @@
 pkgbase = zephyr-sdk
 	pkgdesc = SDK for Zephyr real-time operating system
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://www.zephyrproject.org/
 	install = zephyr-sdk.install
@@ -23,9 +23,9 @@ pkgbase = zephyr-sdk
 	optdepends = pyocd: programming and debugging ARM MCUs
 	optdepends = python-west: Zephyr RTOS Project meta-tool
 	options = !strip
-	source = https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v1.0.0/zephyr-sdk-1.0.0_linux-x86_64_gnu.tar.xz
+	source = https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v1.0.1/zephyr-sdk-1.0.1_linux-x86_64_gnu.tar.xz
 	source = zephyrrc
-	sha256sums = 6cc9a7ad6b6cf65cbba567e011d8e77a785897fa2386fb18a17fb4ac57efcfa9
+	sha256sums = 37a8c5b5569c2b482d39099c65fe3ddac4e43524996c731907e1e9f5818cbba7
 	sha256sums = 7a1257272c64bdec281283d391e3149cece065935c9e8394d6bece32d0f6fc05
 
 pkgname = zephyr-sdk
