@@ -8,7 +8,7 @@
 _pkgname="flycast"
 pkgname="$_pkgname"
 pkgver=2.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Sega Dreamcast, Naomi, and Atomiswave emulator'
 url="https://github.com/flyinghead/flycast"
 license=('GPL-2.0-only')
@@ -68,6 +68,7 @@ prepare() {
 
   # use system vulkan-headers
   sed -E -e '/add_subdirectory/s&^.*Vulkan-Headers.*$&find_package(VulkanHeaders)&' -i CMakeLists.txt
+  sed -e '/KHRPortabilitySubsetExtensionName/d' -i core/rend/vulkan/vulkan_context.cpp
 
   # use system libjuice
   sed -E -e 's&(LibJuice)Static&\1&' \
