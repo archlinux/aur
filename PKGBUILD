@@ -45,14 +45,14 @@ depends=(
     'qt6-m3shapes-git'
 
     # Extra functionality
-    'swappy'
-    'fish'
     'bash'
 )
 optdepends=(
     'asdbctl: controlling the brightness of Apple Studio Displays'
     'fprintd: fingerprint unlock for the lock screen'
     'howdy-next: face unlock for the lock screen'
+    'fish: opening launcher calculations in a terminal, and updating from the Welcome plugin'
+    'libnotify: profile picture change messages and Better Sidebar reminders'
     'unzip: extracting zipped Shimeji frame packs'
 )
 makedepends=('cmake' 'ninja' 'qt6-shadertools')
