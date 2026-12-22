@@ -3,7 +3,7 @@
 # Submit by pushing this (plus the generated .SRCINFO) to ssh://aur@aur.archlinux.org/open-city-builder-bin.git
 #   makepkg --printsrcinfo > .SRCINFO
 pkgname=open-city-builder-bin
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="City building on Linux, on your own installed copy of the game (GOG, Steam or disc edition)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('pipewire-audio: sound through PipeWire (else PulseAudio or ALSA)'
             'xdg-desktop-portal: the folder picker through the desktop')
 options=('!strip')   # self-contained .NET single file: stripping breaks it
 source=("$url/releases/download/v$pkgver/open-city-builder-$pkgver-linux-x64.tar.gz")
-sha256sums=('35d9288584c2f82f545dc7f7d193b47441e254a7476bb94d0eb86ddd2bb94ede')
+sha256sums=('b0ba3464057d0cf4a9233e63cc0d1bdc1b1794b83a90a6fbc90396c9947eaff3')
 # Unpacked in package() into a folder of its own: makepkg keeps srcdir between builds, so an upgrade built where the last
 # version was built would otherwise find the previous version's files there.
 noextract=("open-city-builder-$pkgver-linux-x64.tar.gz")
