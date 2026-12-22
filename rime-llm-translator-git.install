@@ -1,7 +1,7 @@
 post_install() {
     cat <<'MSG'
-rime-llm-translator 装好了，还差两步（用普通用户运行，不要加 sudo）：
-  rime-llm-config init   改好 Rime 配置并重启 Fcitx5，支持雾凇拼音和小鹤双拼
-  rime-llm-config        填 API 密钥、选模型
+rime-llm-translator 安装完成。请使用普通用户运行以下命令完成配置，不要使用 sudo：
+  1. rime-llm-config init    初始化 Rime 配置并重启 Fcitx5，支持雾凇拼音和小鹤双拼。
+  2. rime-llm-config         打开配置界面，填写密钥并选择模型。
 MSG
 }
