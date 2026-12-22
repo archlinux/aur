@@ -1,15 +1,17 @@
 pkgbase = nbfc-qt
 	pkgdesc = Graphical User Interface (GUI) for NBFC-Linux (Qt-based)
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/nbfc-linux/nbfc-qt
 	arch = any
-	license = GPL-3.0-only
+	license = GPL-3.0-or-later
 	makedepends = python3
 	depends = nbfc-linux>=0.4.0
+	depends = python
 	depends = python-pyqt6
 	depends = polkit
-	source = https://github.com/nbfc-linux/nbfc-qt/archive/refs/tags/1.1.0.tar.gz
-	sha256sums = eda189d531bc6eda3d80412344e29882044262dc6678ffc8bc5a248df916d7c1
+	depends = hicolor-icon-theme
+	source = nbfc-qt-1.2.0.tar.gz::https://github.com/nbfc-linux/nbfc-qt/archive/refs/tags/1.2.0.tar.gz
+	sha256sums = 6491799ecc766cebc341cf81c33bcb5c1044ac93a70c5e150b3f8334b4d02e92
 
 pkgname = nbfc-qt
