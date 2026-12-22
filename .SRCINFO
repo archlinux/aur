@@ -1,0 +1,20 @@
+pkgbase = dockerfmt-bin
+	pkgdesc = Dockerfile formatter, a modern dockfmt (prebuilt)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/reteps/dockerfmt
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = dockerfmt=1.0.0
+	conflicts = dockerfmt
+	source = dockerfmt-1.0.0-README.md::https://raw.githubusercontent.com/reteps/dockerfmt/v1.0.0/README.md
+	source = dockerfmt-1.0.0-LICENSE::https://raw.githubusercontent.com/reteps/dockerfmt/v1.0.0/LICENSE
+	sha256sums = 325bb06037e62c1e16f8c0a35775094c3d71e798a6fd4b96e537898c78845018
+	sha256sums = 304964844e8909b2e759fc086beea94b22f631ba05333806e42038b706d88cc9
+	source_x86_64 = https://github.com/reteps/dockerfmt/releases/download/v1.0.0/dockerfmt-v1.0.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = da0cd8bbb3f1b6cdbe0bc16d4e762ffb2351a69eb259d84a7ddc35bcf156e1f7
+	source_aarch64 = https://github.com/reteps/dockerfmt/releases/download/v1.0.0/dockerfmt-v1.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = fb361d10597b998766c72db47c4a70350832860571bb772a8b8cfc780377b7c9
+
+pkgname = dockerfmt-bin
