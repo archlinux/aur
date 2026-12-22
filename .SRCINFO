@@ -1,6 +1,6 @@
 pkgbase = subminer-bin
 	pkgdesc = All-in-one sentence mining overlay with AnkiConnect and dictionary integration
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/ksyasuda/SubMiner
 	arch = x86_64
@@ -25,16 +25,16 @@ pkgbase = subminer-bin
 	optdepends = python-guessit: improved AniSkip title and episode inference
 	optdepends = alass-git: preferred subtitle synchronization engine
 	optdepends = python-ffsubsync: fallback subtitle synchronization engine
-	provides = subminer=0.23.0
+	provides = subminer=0.24.0
 	conflicts = subminer
-	noextract = SubMiner-0.23.0.AppImage
+	noextract = SubMiner-0.24.0.AppImage
 	options = !strip
 	options = !debug
-	source = SubMiner-0.23.0.AppImage::https://github.com/ksyasuda/SubMiner/releases/download/v0.23.0/SubMiner-0.23.0.AppImage
-	source = subminer-0.23.0::https://github.com/ksyasuda/SubMiner/releases/download/v0.23.0/subminer
-	source = subminer-assets-0.23.0.tar.gz::https://github.com/ksyasuda/SubMiner/releases/download/v0.23.0/subminer-assets.tar.gz
-	sha256sums = d3daaa97116d406dbf486eb1ec6f1af2085d82dac2e7ebd3a3d781a263c703cc
+	source = SubMiner-0.24.0.AppImage::https://github.com/ksyasuda/SubMiner/releases/download/v0.24.0/SubMiner-0.24.0.AppImage
+	source = subminer-0.24.0::https://github.com/ksyasuda/SubMiner/releases/download/v0.24.0/subminer
+	source = subminer-assets-0.24.0.tar.gz::https://github.com/ksyasuda/SubMiner/releases/download/v0.24.0/subminer-assets.tar.gz
+	sha256sums = 0d970c68556329d1e9a81b48537cbf18367c5f51fc97ad5248ffecc912274b19
 	sha256sums = 4d1c8c4ffbecf514cbf009b0f26ef10f0f42b41417ed3c46a9fdeebea67015e8
-	sha256sums = 1d7a591dee240a297cd3f6264d364dee5986b8c95bdd3e56af0a5871d2312b1f
+	sha256sums = 0bb9718a6bde9b24d451577f50aab2b561f7940d93d263967c92d0d3c4389c33
 
 pkgname = subminer-bin
