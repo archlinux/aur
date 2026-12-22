@@ -1,36 +1,36 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=openshell
-pkgver=0.1.12 # renovate: datasource=github-releases depName=ai-openshell/openshell
+pkgver=0.1.13 # renovate: datasource=github-releases depName=ai-openshell/openshell
 pkgrel=1
 pkgdesc="The safe, private runtime for autonomous AI agents."
 arch=('x86_64' 'aarch64')
 url='https://github.com/ai-openshell/openshell'
 license=('Apache-2.0')
-install="$pkgname.install"
-depends=('z3' 'sqlite' 'git')
+depends=('glibc' 'libgcc' 'z3' 'git')
 makedepends=(
 	'cargo'
-	'cmake'  # aws-lc-sys (TLS)
-	'pandoc' # man pages
+	'cmake' # aws-lc-sys (TLS)
 )
 checkdepends=('openssh') # forward_ssh_command_overrides_user_multiplexing_and_forking
 optdepends=(
 	'bash-completion: bash completions'
-	'docker: compute driver'
-	'podman: compute driver'
+	'openshelld: OpenShell desktop daemon'
 	'openssh: ssh access and port forwarding'
+	'xdg-utils: xdg-open'
 )
+provides=('openshell-prover')
 conflicts=("$pkgname-bin" "$pkgname-git")
 options=('!lto')
+install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('44344acda603e52fc9b77b2d12c1e84b5d813ea4537007b5c6ab7e84e0a27b0a8ae8322fb76b565e1f85025d1766fd5f8bbfae0188a5bd4515abec66d88693b0')
+b2sums=('a27d7f713b218a454ba644b355d9c204b281361cc6e1269dc1a723b9c28a5613ae4b2183c70034a92dfa166d381ccd3b5373a7c07bcad0dfb291ab38adacb0ac')
 
 prepare() {
 	cd "$pkgname-$pkgver"
 	export RUSTC_WRAPPER=
 
-	# stamp pkgver like openshell.spec; sync lock for --frozen
+	# stamp pkgver like the release pipeline; sync lock for --frozen
 	sed -i "s/^version = \"0.0.0\"/version = \"$pkgver\"/" Cargo.toml
 	grep -q "version = \"$pkgver\"" Cargo.toml || {
 		echo "Cargo.toml version stamp failed" >&2
@@ -44,26 +44,13 @@ prepare() {
 build() {
 	cd "$pkgname-$pkgver"
 	export CARGO_TARGET_DIR=target
-	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export OPENSHELL_GIT_VERSION="$pkgver"
 	export OPENSHELL_IMAGE_TAG="$pkgver"
 	export GIT_CEILING_DIRECTORIES="$PWD" # prevent git-describing the enclosing repo
 	export AWS_LC_SYS_USE_SYSTEM=0        # always build vendored aws-lc
 	export RUSTC_WRAPPER=
 
-	# telemetry-free gateway; separate build to avoid telemetry via feature unification
-	cargo build --frozen --release -p openshell-gateway \
-		--no-default-features --features defaults-without-telemetry
-
-	cargo build --frozen --release --no-default-features \
-		-p openshell-cli \
-		-p openshell-prover-cli \
-		-p openshell-driver-docker \
-		-p openshell-driver-podman
-
-	# man pages (markdown -> roff)
-	pandoc -s -t man deploy/man/openshell.1.md -o openshell.1
-	pandoc -s -t man deploy/man/openshell-gateway.8.md -o openshell-gateway.8
+	cargo build --frozen --release -p openshell-cli -p openshell-prover-cli
 
 	# shell completions
 	target/release/openshell completions bash >openshell.bash
@@ -74,47 +61,24 @@ build() {
 check() {
 	cd "$pkgname-$pkgver"
 	export CARGO_TARGET_DIR=target
-	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export OPENSHELL_GIT_VERSION="$pkgver"
 	export OPENSHELL_IMAGE_TAG="$pkgver"
 	export GIT_CEILING_DIRECTORIES="$PWD"
 	export AWS_LC_SYS_USE_SYSTEM=0
 	export RUSTC_WRAPPER=
 
-	cargo test --frozen --lib -p openshell-gateway \
-		--no-default-features --features defaults-without-telemetry
+	cargo test --frozen --lib -p openshell-cli
 
-	cargo test --frozen --lib --no-default-features \
-		-p openshell-cli \
-		-p openshell-prover-cli
+	local _bin
+	for _bin in target/release/{openshell,openshell-prover}; do
+		"$_bin" --version | grep -qF " $pkgver"
+	done
 }
 
 package() {
 	cd "$pkgname-$pkgver"
-	install -Dm0755 target/release/openshell -t "$pkgdir/usr/bin/"
-	install -Dm0755 target/release/openshell-prover -t "$pkgdir/usr/bin/"
-
-	# the gateway finds its drivers next to its own executable
-	install -Dm0755 target/release/openshell-gateway -t "$pkgdir/usr/lib/$pkgname/"
-	install -Dm0755 target/release/openshell-driver-docker -t "$pkgdir/usr/lib/$pkgname/"
-	install -Dm0755 target/release/openshell-driver-podman -t "$pkgdir/usr/lib/$pkgname/"
-	ln -s ../lib/$pkgname/openshell-gateway "$pkgdir/usr/bin/openshell-gateway"
-
-	install -Dm0644 deploy/deb/openshell-gateway.service \
-		"$pkgdir/usr/lib/systemd/user/openshell-gateway.service"
-
-	install -Dm0644 deploy/rpm/gateway.toml.default \
-		"$pkgdir/usr/share/openshell-gateway/gateway.toml.default"
-
-	install -Dm0644 deploy/rpm/QUICKSTART.md \
-		"$pkgdir/usr/share/doc/openshell-gateway/QUICKSTART.md"
-	install -Dm0644 deploy/rpm/CONFIGURATION.md \
-		"$pkgdir/usr/share/doc/openshell-gateway/CONFIGURATION.md"
-	install -Dm0644 deploy/rpm/TROUBLESHOOTING.md \
-		"$pkgdir/usr/share/doc/openshell-gateway/TROUBLESHOOTING.md"
-
-	install -Dm0644 openshell.1 "$pkgdir/usr/share/man/man1/openshell.1"
-	install -Dm0644 openshell-gateway.8 "$pkgdir/usr/share/man/man8/openshell-gateway.8"
+	install -Dm0755 -t "$pkgdir/usr/bin/" target/release/openshell \
+		target/release/openshell-prover
 
 	install -Dm0644 openshell.bash "$pkgdir/usr/share/bash-completion/completions/openshell"
 	install -Dm0644 _openshell "$pkgdir/usr/share/zsh/site-functions/_openshell"
