@@ -1,7 +1,7 @@
 pkgbase = python-quart-schema
 	pkgdesc = Quart extension that provides schema validation and auto-generated API documentation
-	pkgver = 0.23.0
-	pkgrel = 2
+	pkgver = 0.25.0
+	pkgrel = 1
 	url = https://github.com/pgjones/quart-schema
 	arch = any
 	license = MIT
@@ -15,10 +15,9 @@ pkgbase = python-quart-schema
 	makedepends = python-pdm-backend
 	makedepends = python-wheel
 	depends = python
-	depends = python-humps
 	depends = python-quart
 	depends = python-msgspec
-	source = https://github.com/pgjones/quart-schema/archive/0.23.0/quart-schema-0.23.0.tar.gz
-	sha256sums = 9127f6cd031427d162d3f58d769722dbe0783b9386ca08871b82e452924766d4
+	source = https://github.com/pgjones/quart-schema/archive/0.25.0/quart-schema-0.25.0.tar.gz
+	sha256sums = 46a16886d83b3929ba09e58cf2987c77420c46fbf8cd23b4e51ed3561ae6552b
 
 pkgname = python-quart-schema

@@ -3,15 +3,14 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=python-quart-schema
-pkgver=0.23.0
-pkgrel=2
+pkgver=0.25.0
+pkgrel=1
 pkgdesc="Quart extension that provides schema validation and auto-generated API documentation"
 arch=(any)
 url="https://github.com/pgjones/quart-schema"
 license=(MIT)
 depends=(
   python
-  python-humps
   python-quart
   python-msgspec
 )
@@ -29,7 +28,7 @@ checkdepends=(
   python-pytest-asyncio
 )
 source=("$url/archive/$pkgver/${pkgname#python-}-$pkgver.tar.gz")
-sha256sums=('9127f6cd031427d162d3f58d769722dbe0783b9386ca08871b82e452924766d4')
+sha256sums=('46a16886d83b3929ba09e58cf2987c77420c46fbf8cd23b4e51ed3561ae6552b')
 
 build() {
   cd "${pkgname#python-}-$pkgver"
