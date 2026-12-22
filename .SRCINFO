@@ -1,6 +1,6 @@
 pkgbase = cromma-code-bin
 	pkgdesc = The playful desktop terminal for Claude Code and Codex: watch agents work as a game and dispatch worker bees
-	pkgver = 1.0.59
+	pkgver = 1.0.60
 	pkgrel = 1
 	url = https://cromma.ai/code
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = cromma-code-bin
 	optdepends = nvidia-utils: NVIDIA GPU support
 	provides = crommacode
 	conflicts = crommacode
-	noextract = crommacode-1.0.59.deb
+	noextract = crommacode-1.0.60.deb
 	options = !strip
 	options = !debug
-	source = crommacode-1.0.59.deb::https://dl.cromma.ai/code/artifacts/1.0.59/CrommaCode-1.0.59-linux-amd64.deb
-	sha256sums = d52d72e0dad8280a5e40c73e4bd6696aebc3516ce7aad72512649e8550a9b65e
+	source = crommacode-1.0.60.deb::https://dl.cromma.ai/code/artifacts/1.0.60/CrommaCode-1.0.60-linux-amd64.deb
+	sha256sums = 4bf470c4f5d02c7bf48f72767be3d8360d791425a2d537ef801e7ca7e6a7fe9d
 
 pkgname = cromma-code-bin
