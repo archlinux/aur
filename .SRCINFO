@@ -1,7 +1,7 @@
 pkgbase = glint-viewer-git
 	pkgdesc = Minimal, fast image viewer with SVG support
-	pkgver = 1.0.0.r13.gd97e90f
-	pkgrel = 2
+	pkgver = 1.2.0.r0.g1c008e2
+	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/glint
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -19,6 +19,7 @@ pkgbase = glint-viewer-git
 	depends = libxkbcommon-x11
 	depends = wayland
 	optdepends = ttf-font: text in SVG images
+	optdepends = libheif: AVIF and HEIC images
 	provides = glint-viewer
 	conflicts = glint-viewer
 	conflicts = glint

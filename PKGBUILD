@@ -1,7 +1,7 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer-git
-pkgver=1.0.0.r13.gd97e90f
-pkgrel=2
+pkgver=1.2.0.r0.g1c008e2
+pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support'
 arch=('x86_64')
 url='https://git.arch-box.net/LukasVH/glint'
@@ -11,7 +11,8 @@ depends=('fontconfig' 'glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi'
          'libxkbcommon' 'libxkbcommon-x11' 'wayland')
 makedepends=('cargo' 'git')
 checkdepends=('ttf-dejavu')
-optdepends=('ttf-font: text in SVG images')
+optdepends=('ttf-font: text in SVG images'
+            'libheif: AVIF and HEIC images')
 provides=('glint-viewer')
 # The AUR package "glint" is another program that also installs /usr/bin/glint.
 conflicts=('glint-viewer' 'glint')
