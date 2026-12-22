@@ -1,7 +1,7 @@
 # Maintainer: Ivan Odnoorov <elcheshirecat at yandex dot ru>
 pkgname=ymusic-cli
 _repo=ymusic
-pkgver=3.19.0
+pkgver=3.19.1
 pkgrel=1
 pkgdesc="Terminal client for Yandex Music: My Wave, likes, stations (TUI)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('pipewire-pulse: share the sound card with other programs (without a
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('608179e32abc01168ed79fd146696701c98499a849abff9a8a536099b6297510')
+sha256sums=('1eba034c52ac9f29e089f16274e83d6ff9badb91efcb29081556aa34f19f52e3')
 
 prepare() {
   cd "$_repo-$pkgver"
