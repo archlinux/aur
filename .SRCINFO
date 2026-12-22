@@ -1,6 +1,6 @@
 pkgbase = rodger-git
 	pkgdesc = A CLI Resonite mod manager
-	pkgver = 0.11.1.r7.g182db2a
+	pkgver = 0.12.0.r0.gad87c95
 	pkgrel = 1
 	epoch = 0
 	url = https://codeberg.org/Raidriar/Rodger
