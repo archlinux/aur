@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=hindsight-cli
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='Command-line client for a semantic memory server for AI agents'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 optdepends=('npm: launch the web control plane with hindsight ui')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('233f11786b63253f8f320d06bffcafec2013f2a18f08563a6f15237fd5f434e3')
+sha256sums=('cd5d7e9e1102a880d67be73cd68cf08ef5559cda8c6c1365ddb80c8d16846ab6')
 
 prepare() {
   cd "hindsight-${pkgver}/hindsight-cli"
