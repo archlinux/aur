@@ -1,6 +1,6 @@
 pkgbase = docker-mcp
 	pkgdesc = Docker CLI plugin for MCP Gateway - manage and run MCP servers in containers
-	pkgver = 0.44.1
+	pkgver = 0.44.3
 	pkgrel = 1
 	url = https://github.com/docker/mcp-gateway
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = docker-mcp
 	makedepends = go>=2:1.24
 	depends = glibc
 	optdepends = docker: for Docker Engine container operations
-	source = docker-mcp-0.44.1.tar.gz::https://github.com/docker/mcp-gateway/archive/v0.44.1.tar.gz
-	sha256sums = a9b25cd975a3438759436d60fd854ae40c5ffaa30b812feeb0e0d62e826cc4ac
+	source = docker-mcp-0.44.3.tar.gz::https://github.com/docker/mcp-gateway/archive/v0.44.3.tar.gz
+	sha256sums = 75929fedab2ea821a0b87b34a67a8f79b280c6e6c527253a38fa6670305aaaa9
 
 pkgname = docker-mcp

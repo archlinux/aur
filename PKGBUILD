@@ -1,7 +1,7 @@
 # Maintainer: Trevor Facer <trevordf@protonmail.com>
 
 pkgname=docker-mcp
-pkgver=0.44.1
+pkgver=0.44.3
 pkgrel=1
 pkgdesc='Docker CLI plugin for MCP Gateway - manage and run MCP servers in containers'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go>=2:1.24')
 optdepends=('docker: for Docker Engine container operations')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/docker/mcp-gateway/archive/v${pkgver}.tar.gz")
-sha256sums=('a9b25cd975a3438759436d60fd854ae40c5ffaa30b812feeb0e0d62e826cc4ac')
+sha256sums=('75929fedab2ea821a0b87b34a67a8f79b280c6e6c527253a38fa6670305aaaa9')
 
 prepare() {
   cd "mcp-gateway-${pkgver}"
