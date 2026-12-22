@@ -2,10 +2,10 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=treeport
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 _repo=treeport
-_tag=v0.1.3
+_tag=v${pkgver}
 _srcdir="$_repo-$pkgver"
 pkgdesc="Read-only filename portability checks for directories, JSONL manifests, and ZIP entries; reports destination name collisions and path-length violations"
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rad1092/treeport/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('a6d4859130775e1ecff520863e328b99fb93034cab12f40922411d07aa1165b7')
+sha256sums=('4cd3cf9e630af50b12d76fbdb86b291a6d9c42cc642b8ab4783de60aea15c0b9')
 
 build() {
 	cd "$_srcdir"
