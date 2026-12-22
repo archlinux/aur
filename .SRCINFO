@@ -1,0 +1,26 @@
+pkgbase = prism-sandbox-bin
+	pkgdesc = Bubblewrap sandbox for Prism Launcher, with a settings app
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/BUR4KBEY/prism-launcher-sandboxing
+	arch = x86_64
+	license = MIT
+	license = OFL-1.1
+	license = ISC
+	depends = bubblewrap
+	depends = xorg-xwayland
+	depends = python
+	depends = gcc-libs
+	depends = glibc
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = xdg-utils
+	provides = prism-sandbox=0.7.0
+	conflicts = prism-sandbox
+	options = !debug
+	options = !strip
+	source = https://github.com/BUR4KBEY/prism-launcher-sandboxing/releases/download/v0.7.0/prism-sandbox-0.7.0-1-x86_64.pkg.tar.zst
+	sha256sums = 3c6c8c153fac69d28ee22c5cda32bee27c5e55462d3ab5e02c357583fbcd31cd
+
+pkgname = prism-sandbox-bin
