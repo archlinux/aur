@@ -2,7 +2,7 @@
 
 pkgname=libastal-tray-git
 _pkgname=tray
-pkgver=r786.ca3190d
+pkgver=r1026.c1d0713
 pkgrel=2
 provides=(astal-tray libastal-tray libastal-tray.so=0-64)
 pkgdesc="Library and cli tool for managing the systemtray."
@@ -15,7 +15,7 @@ depends=(
   json-glib
   gtk3
   gdk-pixbuf2
-  appmenu-glib-translator-git
+  appmenu-gtk-module
 )
 makedepends=(
   meson
@@ -43,4 +43,3 @@ package() {
   cd astal/lib/$_pkgname
   meson install -C build --destdir "$pkgdir"
 }
-
