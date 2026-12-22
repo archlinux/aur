@@ -1,7 +1,7 @@
 # Maintainer: Zesko
 _pkgname="limine-entry-tool"
 pkgname="limine-dracut-support"
-_pkgver=1.41.1
+_pkgver=1.41.2
 _extver=""
 pkgver="${_pkgver}${_extver}"
 pkgrel=1
@@ -28,7 +28,7 @@ optdepends=(
 	'journalctl-desktop-notification: Sends desktop notifications when errors occur'
 )
 makedepends=('git' 'gradle')
-sha256sums=('6d397c1421fce922f1781ef7a42328faa017198e05f2826aff2cd8490db71609')
+sha256sums=('3fcbe65a6945514f4b88b1e737e368a3268d22e77cd5433ff177ccca1a7e1413')
 sha256sums_x86_64=('d792848db26f1602f0a5cf2cd9279d9a652d32ab450d891ce616c9ca67e359d0')
 sha256sums_aarch64=('d8e6edf0009bb5d70c6a670eb030d36aa804795427306434c0f7f63c01435307')
 backup=(etc/limine-entry-tool.conf)

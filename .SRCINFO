@@ -1,6 +1,6 @@
 pkgbase = limine-dracut-support
 	pkgdesc = Install kernels for the Limine bootloader.
-	pkgver = 1.41.1
+	pkgver = 1.41.2
 	pkgrel = 1
 	url = https://gitlab.com/Zesko/limine-entry-tool
 	arch = x86_64
@@ -22,8 +22,8 @@ pkgbase = limine-dracut-support
 	options = !debug
 	options = !strip
 	backup = etc/limine-entry-tool.conf
-	source = limine-entry-tool::git+https://gitlab.com/Zesko/limine-entry-tool.git#tag=1.41.1
-	sha256sums = 6d397c1421fce922f1781ef7a42328faa017198e05f2826aff2cd8490db71609
+	source = limine-entry-tool::git+https://gitlab.com/Zesko/limine-entry-tool.git#tag=1.41.2
+	sha256sums = 3fcbe65a6945514f4b88b1e737e368a3268d22e77cd5433ff177ccca1a7e1413
 	source_x86_64 = https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1_linux-x64_bin.tar.gz
 	sha256sums_x86_64 = d792848db26f1602f0a5cf2cd9279d9a652d32ab450d891ce616c9ca67e359d0
 	source_aarch64 = https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1_linux-aarch64_bin.tar.gz
