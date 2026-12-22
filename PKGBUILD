@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-pretty-bash
-pkgver=1.0.20
+pkgver=1.0.21
 pkgrel=1
 pkgdesc='Syntax-colored Bash commands and rich result displays for the Pi coding agent'
 arch=('any')
@@ -16,7 +16,7 @@ _npmname=@giladbarnea/pi-pretty-bash
 _tarball=pi-pretty-bash
 
 source=("${_tarball}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_tarball}-${pkgver}.tgz")
-sha256sums=('baa0340c87ac6126142296dbb9a5bdcb2e0b8827d23481b27b34a19ae017428e')
+sha256sums=('9af997f414902e4a1e170eb340e89d06b3cb7661ceccc11f939d19b830d60cad')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
