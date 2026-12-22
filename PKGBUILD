@@ -4,7 +4,7 @@
 # Contributor: Zhuoyun Wei <wzyboy@wzyboy.org>
 
 pkgname=nghttp2
-pkgver=1.71.0
+pkgver=1.72.0
 pkgrel=1
 pkgdesc='Client, server and proxy programs from the nghttp2 library'
 arch=(x86_64)
@@ -17,7 +17,7 @@ backup=(
   etc/nghttpx/nghttpx.conf
   etc/logrotate.d/nghttpx
 )
-sha256sums=('c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116')
+sha256sums=('19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e')
 
 build() {
   cd nghttp2-$pkgver
