@@ -1,6 +1,6 @@
 _pyname=panoramax_cli
 pkgname=${_pyname}
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="CLI tool for uploading your pictures to Panoramax"
 arch=(any)
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 optdepends=()
 conflicts=()
 source=("https://gitlab.com/panoramax/clients/cli/-/archive/${pkgver}/cli-${pkgver}.tar.gz")
-b2sums=('db23a54bc3874dab8790e91d7cb66a7ca5473ae634f31f38358147ccf4c4d6d6d76637605bd9f307cc5860c8a0bb04d6863b14c06cf1c205147dfc1b793c6f31')
+b2sums=('5b3c865e6505ec41ae598c2b1002a887e94265692f8a46e18d196ee86e6bf05b5f70db252a735e5db516cbe792f4e690ef33615d2c0eba1efe050a25ea155c4e')
 
 build() {
   cd "cli-${pkgver}"
