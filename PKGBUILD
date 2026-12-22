@@ -1,6 +1,6 @@
 # Maintainer: Yuval Adam <aur@yuv.al>
 pkgname=spill
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc='BitTorrent engine and daemon for modern swarms'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ options=('!lto')
 backup=('etc/spill/spill.toml')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'spill-system.service' 'spill-user.service' 'spill.sysusers' 'spill.tmpfiles' 'spill.toml')
-sha256sums=('af68ad5386435fcf3e9f2372fce970a28f2c74b4a3276c25b083b25d1832bdc2'
+sha256sums=('4f98b0cad52f37ebb70ad593e3e9c73c0e69fb65db0c01a19f3e294641f623ff'
             '6338521f958cc4ec924fe1c6ffeff061f2a9ee114466ef3ef8d44f0cb6a16809'
             '63823c9811430e54479b3283abe9bee1a9b63b059520dfe561c945ab6f81fdea'
             '48eff72045dc86fc4a8ab0e45186aadef232d03a71029e74ac42b272824968e1'
