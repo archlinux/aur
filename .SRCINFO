@@ -1,0 +1,15 @@
+pkgbase = ttf-dotmatrix
+	pkgdesc = Standard-width dot-matrix fonts modeled on the Epson FX-80
+	pkgver = 2.000
+	pkgrel = 2
+	url = https://github.com/Gissio/font_DotMatrix
+	arch = any
+	license = OFL-1.1-no-RFN
+	source = https://github.com/Gissio/font_DotMatrix/releases/download/2.000/DotMatrix-2.000.zip
+	sha256sums = 0b6c0ae4d3501a2e1d6526372f90364918a48cb359ebd7407b8038d6a5d9b44b
+
+pkgname = ttf-dotmatrix
+
+pkgname = ttf-dotmatrix-extra
+	pkgdesc = Alternate-width faces for DotMatrix Mono, Code and Sans
+	depends = ttf-dotmatrix
