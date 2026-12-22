@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bibavpn-desktop
-pkgver=1.7.7
+pkgver=1.7.8
 pkgrel=1
 pkgdesc="BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cargo' 'npm' 'cmake' 'clang' 'git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname.desktop")
-sha256sums=('00c3fe97e456e64d1bd5c2afabe5cee7717160ed8e1f92dde01ff742fae202a1'
+sha256sums=('d5aa8e1ccfb4da3fd1978ebdc9d9dc632f561976ecd8ea85cc8fb403e3b89789'
             '9206b96bb3ead05c48b6f28da7a4931f4a6a6b7f3cebd809006d5b6f4bd73171')
 
 latestver() {
