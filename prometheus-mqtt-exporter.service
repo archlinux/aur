@@ -1,0 +1,35 @@
+[Unit]
+Description=Prometheus exporter for MQTT messages
+Documentation=https://github.com/kpetremann/mqtt-exporter
+Wants=network-online.target
+After=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/conf.d/prometheus-mqtt-exporter
+ExecStart=/usr/bin/mqtt-exporter
+Restart=on-failure
+RestartSec=5
+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

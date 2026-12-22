@@ -1,0 +1,24 @@
+pkgbase = prometheus-mqtt-exporter
+	pkgdesc = Generic MQTT Prometheus exporter for IoT devices (zigbee2mqtt, ESPHome, Z-Wave and others)
+	pkgver = 1.13.1
+	pkgrel = 1
+	url = https://github.com/kpetremann/mqtt-exporter
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-mock
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-uv-build
+	depends = python
+	depends = python-paho-mqtt
+	depends = python-prometheus_client
+	backup = etc/conf.d/prometheus-mqtt-exporter
+	source = prometheus-mqtt-exporter-1.13.1.tar.gz::https://github.com/kpetremann/mqtt-exporter/archive/refs/tags/v1.13.1.tar.gz
+	source = prometheus-mqtt-exporter.service
+	source = prometheus-mqtt-exporter.conf
+	sha256sums = 0c0c75ffbfa8b087d1d1da274919987ab024a14c7a6e07385ee541824c626347
+	sha256sums = 78f611bad253cc5ce34d4b1380deba7a4ce5dc72a961c51e6abc5750edd9356b
+	sha256sums = 0df9aaa76ce41dcd2011e7d5d9e1718fc6dbba488633f8bb63552a6f9c92b64f
+
+pkgname = prometheus-mqtt-exporter
