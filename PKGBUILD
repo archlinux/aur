@@ -29,7 +29,7 @@ sha512sums=('52747e3d452afb73c3fa0404b9733855f1ce4504101537291e4f5cd5487bc9b3b3f
 options=('!debug')
 
 prepare() {
-  sh "NVIDIA_Nsight_Graphics_${pkgver}.run" --target "${srcdir}" --noexec
+  sh "NVIDIA_Nsight_Graphics_${pkgver}.run" --nox11 --target "${srcdir}" --noexec
 }
 
 package() {
