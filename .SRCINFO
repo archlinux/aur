@@ -1,0 +1,13 @@
+pkgbase = atrix
+	pkgdesc = Unicode rain for the terminal with customizable character sets and colors
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/alpwrk/atrix
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = ncurses
+	source = https://github.com/alpwrk/atrix/releases/download/v0.1.0/atrix-0.1.0.tar.gz
+	sha256sums = 46bd5a6ce4e986a12acc2e9d6c7653c6bc18b25cfa8ac3e58d1c69c7285db957
+
+pkgname = atrix
