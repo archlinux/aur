@@ -1,16 +1,16 @@
 pkgbase = mindustry
 	pkgdesc = A sandbox tower defense game
-	pkgver = 160.8
+	pkgver = 160.9
 	pkgrel = 1
 	url = https://github.com/Anuken/Mindustry
 	arch = any
 	license = GPL-3.0-only
 	makedepends = java-environment=17
 	makedepends = libicns
-	source = mindustry-160.8.tar.gz::https://github.com/Anuken/Mindustry/archive/v160.8.tar.gz
-	source = mindustry-arc-160.8.tar.gz::https://github.com/Anuken/Arc/archive/refs/tags/v160.8.tar.gz
-	sha256sums = 6f016f560d2a9798ea3394fa5480290576c3d93f48fb5f87f7c9a03ed43e478b
-	sha256sums = 54dc6f324d14e61d23bcfe599e6b559728bee991032a12471d4a6b5004fb0781
+	source = mindustry-160.9.tar.gz::https://github.com/Anuken/Mindustry/archive/v160.9.tar.gz
+	source = mindustry-arc-160.9.tar.gz::https://github.com/Anuken/Arc/archive/refs/tags/v160.9.tar.gz
+	sha256sums = 93ac5d18c26e285fbeb5dc72cd6713cc168c60b60e6522020c2886ca35d53395
+	sha256sums = 12181b330037c92f3495967ff9f564b84b26747e0b28271edc212d34a0ae6252
 
 pkgname = mindustry
 	depends = java-runtime>=17
