@@ -24,12 +24,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
 sha256sums=('5a861dbc1748725817e8613471de5751f951487c269473f8042cc33e921f6302')
 
 build() {
-  # AUR helpers may reuse a CMake cache from the previous Makefiles build.
-  local -a configure_flags=()
-  if [[ -f build/CMakeCache.txt ]] && ! grep -qx 'CMAKE_GENERATOR:INTERNAL=Ninja' build/CMakeCache.txt; then
-    configure_flags+=(--fresh)
-  fi
-  cmake -S "${pkgname}-${pkgver}" -B build -G Ninja "${configure_flags[@]}" \
+  cmake -S "${pkgname}-${pkgver}" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DBUILD_TESTING=OFF
