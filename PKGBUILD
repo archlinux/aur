@@ -4,7 +4,7 @@
 
 pkgname=lunar-client-bin
 _pkgname=lunarclient
-pkgver=3.8.9
+pkgver=3.8.10
 pkgrel=1
 pkgdesc="All-in-one modpack with mods, settings and cosmetics for all Minecraft versions (upstream AppImage)"
 arch=('x86_64')
@@ -23,9 +23,9 @@ provides=('lunar-client' 'lunarclient')
 conflicts=('lunar-client' 'lunarclient')
 options=('!strip' '!debug')
 # maintained by CI together with pkgver (upstream varies the filename suffix)
-_appimage="Lunar%20Client-3.8.9-ow.AppImage"
+_appimage="Lunar%20Client-3.8.10-ow.AppImage"
 source=("${_pkgname}-${pkgver}.AppImage::https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/${_appimage}")
-sha256sums=('eaf33e1e1c92c1d39f486d4ce029cc4875c557e5dd9053b98605597cde426f8b')
+sha256sums=('beb2d1826f1ae115cf1f652edb2aef110b4810b900b2973d78b52e964a7bf12c')
 
 prepare() {
   chmod +x "${_pkgname}-${pkgver}.AppImage"
