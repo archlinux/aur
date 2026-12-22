@@ -1,6 +1,6 @@
 # Maintainer: Kewl <xrjy@nygb.rh.bet(rot13)>
 pkgname=genwallet-git
-pkgver=0.8.11.r78.c0bb56e
+pkgver=0.9.0.r79.9a9b6b1
 pkgrel=1
 pkgdesc="Ethereum vanity wallet generator with pattern matching (CPU with AVX2)"
 arch=('x86_64')
