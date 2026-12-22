@@ -1,5 +1,5 @@
 pkgname=kotlin-lsp-bin
-pkgver=271.3588.0
+pkgver=271.4960.0
 pkgrel=1
 pkgdesc="Smart code completion, diagnostics and more for Kotlin using the Language Server Protocol"
 arch=(any)
@@ -9,7 +9,7 @@ conflicts=('kotlin-lsp-git')
 provides=('kotlin-lsp')
 depends=('java-runtime>=17')
 source=("https://download.jetbrains.com/language-server/kotlin-server/${pkgver}/kotlin-server-${pkgver}.tar.gz")
-sha256sums=('0232cf959ff59e138c7ce2e8665018ca4622cad1088d63aa727e5b4f6ce73717')
+sha256sums=('97f7b150f2e5fa99ef6839f9aa6c1d2a66a9abcce04b1a6d5ba1379f9ee5ebaf')
 
 package() {
     source_dir=$srcdir/kotlin-server-${pkgver}
