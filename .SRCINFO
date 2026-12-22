@@ -1,6 +1,6 @@
 pkgbase = electron46-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt
-	pkgver = 46.0.0beta6
+	pkgver = 46.0.0beta7
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = aarch64
@@ -16,20 +16,20 @@ pkgbase = electron46-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	provides = electron46=46.0.0beta6
+	provides = electron46=46.0.0beta7
 	conflicts = electron46
-	noextract = electron46-chromedriver-46.0.0beta6-x86_64.zip
-	noextract = electron46-46.0.0beta6-x86_64.zip
+	noextract = electron46-chromedriver-46.0.0beta7-x86_64.zip
+	noextract = electron46-46.0.0beta7-x86_64.zip
 	options = !debug
 	source = electron46.sh
 	sha256sums = 3721240f57668b7ed7970b7fc2dcb9a548acf4956a5b1406d0193af296b8ffad
-	source_aarch64 = electron46-chromedriver-46.0.0beta6-aarch64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.6/chromedriver-v46.0.0-beta.6-linux-arm64.zip
-	source_aarch64 = electron46-46.0.0beta6-aarch64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.6/electron-v46.0.0-beta.6-linux-arm64.zip
-	sha256sums_aarch64 = c4429892a8c73efde8ce93d369a9e4697cb449cc070357ef6bcddea09e0a1917
-	sha256sums_aarch64 = da0951d218571b06368c78ca48e656b43c562e66307a8aae59a6ca780a6777a9
-	source_x86_64 = electron46-chromedriver-46.0.0beta6-x86_64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.6/chromedriver-v46.0.0-beta.6-linux-x64.zip
-	source_x86_64 = electron46-46.0.0beta6-x86_64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.6/electron-v46.0.0-beta.6-linux-x64.zip
-	sha256sums_x86_64 = b06cd403ff788ef3c8cd63f6fa5f7a1aed7707780744e10f9fa800b3e41314e8
-	sha256sums_x86_64 = a941c1ae9fcb880599dd844001f0e167cf7fee336a5fb109d66be6d8b8a6525a
+	source_aarch64 = electron46-chromedriver-46.0.0beta7-aarch64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.7/chromedriver-v46.0.0-beta.7-linux-arm64.zip
+	source_aarch64 = electron46-46.0.0beta7-aarch64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.7/electron-v46.0.0-beta.7-linux-arm64.zip
+	sha256sums_aarch64 = 7b0ed8d14c2ee7f092affea7b610c98425b5a8007bb23c9fbccccf71733683dc
+	sha256sums_aarch64 = 4cd6404c5bb8d62db96c7adb04216d7cd6b75e7814c31ffbe36b6067d1c6f07e
+	source_x86_64 = electron46-chromedriver-46.0.0beta7-x86_64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.7/chromedriver-v46.0.0-beta.7-linux-x64.zip
+	source_x86_64 = electron46-46.0.0beta7-x86_64.zip::https://github.com/electron/electron/releases/download/v46.0.0-beta.7/electron-v46.0.0-beta.7-linux-x64.zip
+	sha256sums_x86_64 = ae03a04ae487cc7ed5755a937c23d2a671555e344c51fead8dbf73c027ec92fd
+	sha256sums_x86_64 = d51cf9cf0b90293cc253aedc7bb06553f7d23d749eb38111da21b52a15173d90
 
 pkgname = electron46-bin
