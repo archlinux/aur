@@ -2,12 +2,14 @@
 
 pkgname=opencode-browse-bin
 pkgver=0.5.1
-pkgrel=1
-pkgdesc="MCP server and relay that let AI agents drive your own Chromium-family browser"
+pkgrel=2
+pkgdesc="Let your AI agents use your real browser (native MCP server and CLI)"
 arch=('x86_64' 'aarch64')
 url="https://opencode.ai/product/browse"
 license=('MIT')
 depends=('glibc')
+provides=('opencode-browse')
+conflicts=('opencode-browse')
 optdepends=('xdg-utils: open the extension page from `browse install`')
 options=('!strip' '!debug')
 install="$pkgname.install"

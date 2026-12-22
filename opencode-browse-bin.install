@@ -7,9 +7,10 @@ Browse runs in two halves: this CLI and a Chromium extension.
   2. Run `browse install` to add the MCP server to the agents found on this computer and pair
      the extension.
 
-`browse install` copies this binary to ~/.local/bin/browse and writes that path into the agent
-configurations, because that is the one location upstream keeps updated by downloading newer
-releases itself. To let pacman own the updates instead, delete ~/.local/bin/browse after step 2
-and point the `browse` command in each agent's MCP configuration at /usr/bin/browse.
+This copy is owned by pacman, which browse detects: it writes the agent configurations with
+/usr/bin/browse and installs no second copy in ~/.local/bin, and `browse update` defers to your
+AUR helper or pacman instead of replacing the binary behind the package manager's back.
+
+Firefox-family browsers connect without the extension (beta): `browse firefox`.
 EOF
 }
