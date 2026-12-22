@@ -2,7 +2,7 @@
 pkgname=lwpe-ng-git
 _pkgname=linux-wallpaperengine
 pkgver=r796.142e424
-pkgrel=1
+pkgrel=2
 pkgdesc="use steam's wallpaperengine on linux (community fork with pending upstream fixes)"
 arch=('x86_64')
 url="https://github.com/AakrishtSP/lwpe-ng"
@@ -44,5 +44,7 @@ export LD_LIBRARY_PATH="/opt/${_pkgname}/lib:\$LD_LIBRARY_PATH"
 cd /opt/${_pkgname}; exec ./${_pkgname} "\$@"
 EOF
     chmod +x "${pkgdir}/usr/bin/${_pkgname}"
+    ln -s "${_pkgname}" "${pkgdir}/usr/bin/lwpe"
+    ln -s "${_pkgname}" "${pkgdir}/usr/bin/lwpe-ng"
     chmod +x "${pkgdir}/opt/${_pkgname}/${_pkgname}"
 }
