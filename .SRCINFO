@@ -1,6 +1,6 @@
 pkgbase = rclone-manager
 	pkgdesc = User-friendly GUI for Rclone
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/Zarestia-Dev/rclone-manager
 	install = rclone-manager.install
@@ -16,13 +16,12 @@ pkgbase = rclone-manager
 	depends = pango
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
-	optdepends = rclone: for cloud storage operations
 	optdepends = fuse3: for mounting remote filesystems
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Zarestia-Dev/rclone-manager/releases/download/v0.3.8/rclone-manager-0.3.8-linux-x64.pkg.tar.zst
-	sha256sums_x86_64 = fedc9443215df4fd84803ae2f494ad0eaab82fb5a7f3c0b1c18a7ce6d1fc3618
-	source_aarch64 = https://github.com/Zarestia-Dev/rclone-manager/releases/download/v0.3.8/rclone-manager-0.3.8-linux-arm64.pkg.tar.zst
-	sha256sums_aarch64 = bf48ced1da5407124800801f7752cb8119796369908cb4e1389965fdbab00fa3
+	source_x86_64 = https://github.com/Zarestia-Dev/rclone-manager/releases/download/v0.3.9/rclone-manager-0.3.9-linux-x64.pkg.tar.zst
+	sha256sums_x86_64 = 55c2bbcc3ca33ac0ccb4aeab576a2403cf6990aa857ef81ba429cfc2d34a00ed
+	source_aarch64 = https://github.com/Zarestia-Dev/rclone-manager/releases/download/v0.3.9/rclone-manager-0.3.9-linux-arm64.pkg.tar.zst
+	sha256sums_aarch64 = 6f9a1eb6516eb6fbd1afc4e8493e587e1235826a8332772771a515113ade2b38
 
 pkgname = rclone-manager
