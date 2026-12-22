@@ -11,7 +11,7 @@ depends=(
 )
 makedepends=(
   'git'
-  'go>=1.27.4'
+  'go>=1.27.5'
 )
 provides=("nuclei=$pkgver")
 conflicts=("nuclei"{,-debug})
