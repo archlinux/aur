@@ -1,0 +1,17 @@
+From 7b85b16a445f3af36e2d3f4fa9da5d63a764a33a Mon Sep 17 00:00:00 2001
+From: Username404-59 <53659497+Username404-59@users.noreply.github.com>
+Date: Wed, 29 Jul 2026 15:14:56 +0200
+Subject: [PATCH] Add wheel to admin groups
+
+---
+ src/admin-groups | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/admin-groups b/src/admin-groups
+index 6a89116..81e57d9 100644
+--- a/src/admin-groups
++++ b/src/admin-groups
+@@ -1,2 +1,3 @@
+ adm
+ sudo
++wheel
