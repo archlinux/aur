@@ -22,6 +22,6 @@ pkgbase = iscsi-util-bin
 	options = !debug
 	options = !strip
 	source = https://github.com/mijocecr/iscsi-util/releases/download/iscsi-util_v5.2.4/ISCSI-Util.tar.gz
-	sha256sums = 4a277dc773734147b9dad39f3f5b0dfdb87056e6987c45c853488bbc1a9d8d20
+	sha256sums = 7846441258885fd4d905c74cc176babc2c742199547732d8f4af99c0ea7f06d2
 
 pkgname = iscsi-util-bin
