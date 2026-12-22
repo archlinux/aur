@@ -1,0 +1,30 @@
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp
+@@ -1449,7 +1449,9 @@
+ 		return;
+ 
+-	// remove from table
+-//	m_drawableHash.erase( draw->getID() );
+-	m_drawableVector[ draw->getID() ] = NULL;
++	// Reset clears and shrinks the lookup before destroying the old drawables.
++	// A drawable created during a tick may also be waiting for its first slot.
++	const size_t id = static_cast<size_t>( draw->getID() );
++	if( id < m_drawableVector.size() && m_drawableVector[ id ] == draw )
++		m_drawableVector[ id ] = NULL;
+ 
+ }  // end removeDrawableFromLookupTable
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp
+@@ -6368,7 +6368,9 @@
+ 		return;
+ 
+-	// remove from lookup table
+-//	m_objHash.erase( obj->getID() );
+-	m_objVector[ obj->getID() ] = NULL;
++	// Reset rebuilds the lookup before destroying the previous mission's objects.
++	// An old ID may be outside the new table or no longer belong to this object.
++	const size_t id = static_cast<size_t>( obj->getID() );
++	if( id < m_objVector.size() && m_objVector[ id ] == obj )
++		m_objVector[ id ] = NULL;
+ 
+ }  // end removeObjectFromLookupTable

@@ -2,7 +2,7 @@
 
 pkgname=generals-modernized
 pkgver=1.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Command & Conquer Generals and Zero Hour engine (requires original game data)'
 arch=('x86_64')
 url='https://github.com/Shin-Aska/Command-and-Conquer-Generals-Modernized'
@@ -89,27 +89,27 @@ source=(
   'https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz'
   'https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2'
   "$pkgname.desktop"
+  mission-reset.patch
 )
 noextract=(
   'zlib-1.1.4.zip'
   'ffmpeg-8.1.2.tar.xz'
   'mbedtls-3.6.7.tar.bz2'
 )
-sha256sums=(
-  'SKIP'
-  '1bdcfab5468ad13cb6a249316b7cfef7a02587162565060c64ba153135841776'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  '464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c'
-  'a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6'
-  'dcda6a43eb3816e8af3e4175035891f86e131d5e0ace015182cbecc213f6232e'
-)
+sha256sums=('a1cc79b15c412f9f219fc9bc984712029601c7a51cb9ac83d41ccf4f1894cb5f'
+            '1bdcfab5468ad13cb6a249316b7cfef7a02587162565060c64ba153135841776'
+            'fbc49518e220c756540ef3d6aae85c04508ab1d37c481e787da9fe12c427a486'
+            '50e466af5d2ca8933c4b247439f90c6c1f170704251545d6673358820869ec7b'
+            'c0d164dcaf9f443d654cf33c9fa346dfec5bec0859782ef8913a0a131b7bca3d'
+            '5c8e8abbc2a43f20324a8ae9280f4aba6ec0235923b54c99a6d1b1d999927333'
+            '8643f6ebfeb91fd6cbdc1462a428862b6ea8ae288d91562603a146365d9c70c6'
+            'c7b024fd9d99e49c6af671cf6c2d94e6a99c88394b818491c5071d7d75786c67'
+            '4d7513eedc122742240ec125fd1619e72d593382c368049dc3f43a6c3cc4641e'
+            'fbd592d50596d98cba6b27bf6028c8ed9edd473d42325e84995849c39d998836'
+            '464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c'
+            'a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6'
+            'dcda6a43eb3816e8af3e4175035891f86e131d5e0ace015182cbecc213f6232e'
+            'e792e2f00d7774866e46f90327a0346bf61e92f4f8299a6be7d5d7d59172c36d')
 
 prepare() {
   # Populate vendor.sh's cache from makepkg's pinned sources. Its own extraction
@@ -135,6 +135,9 @@ prepare() {
       --output="$cache/$archive" HEAD
   done
   TMPDIR="$srcdir/vendor-cache" "$srcdir/$pkgname/GeneralsMD/Code/Tools/vendor.sh" --no-art --force
+
+  cd $pkgname
+  patch -Np1 < ../mission-reset.patch
 }
 
 build() {
