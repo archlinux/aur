@@ -33,5 +33,10 @@ sed -i "s/^sha256sums_aarch64=('[^']*')/sha256sums_aarch64=('$arm64_sum')/" "$pk
 echo "Regenerating .SRCINFO..."
 (cd "$dir" && makepkg --printsrcinfo > .SRCINFO)
 
+if [[ "${SKIP_VERIFY:-0}" != 1 ]]; then
+  echo "Validating sources..."
+  (cd "$dir" && makepkg --verifysource)
+fi
+
 echo "Done. New PKGBUILD:"
 cat "$pkgbuild"
