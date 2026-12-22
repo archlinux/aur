@@ -1,6 +1,6 @@
 pkgbase = python-smithy-xml
 	pkgdesc = XML serialization and deserialization support for Smithy tooling.
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-xml
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-smithy-xml
 	makedepends = python-installer
 	depends = python
 	depends = python-smithy-core
-	source = smithy-xml-0.8.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-xml/v0.8.0.tar.gz
-	sha256sums = bb9027281f888c01f5c5534cd7d782e6eb48cd6fd41827a527d560e081cb956d
+	source = smithy-xml-0.9.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-xml/v0.9.0.tar.gz
+	sha256sums = 1e5cf127c4b8efa44eae6483f2ee909e6585207d136bb0f007eae6808fbcc01a
 
 pkgname = python-smithy-xml

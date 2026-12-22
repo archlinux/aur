@@ -2,7 +2,7 @@
 
 _name=smithy-xml
 pkgname=python-$_name
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='XML serialization and deserialization support for Smithy tooling.'
 arch=('any')
@@ -17,7 +17,7 @@ makedepends=('python-hatchling'
 checkdepends=('python-pytest'
               'python-smithy-test')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('bb9027281f888c01f5c5534cd7d782e6eb48cd6fd41827a527d560e081cb956d')
+sha256sums=('1e5cf127c4b8efa44eae6483f2ee909e6585207d136bb0f007eae6808fbcc01a')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
