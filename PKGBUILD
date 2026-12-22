@@ -3,7 +3,7 @@
 # 跟踪 zhl-HFUT/vtype-linux 的 main 分支：上游无 tag、无 release，版本只能由
 # commit 推导。
 pkgname=vtype-linux-git
-pkgver=r120.c1cb167
+pkgver=r120.c7ee946
 pkgrel=1
 pkgdesc="Run WeChat input method's official Android engine under Fcitx5"
 arch=('x86_64' 'aarch64')

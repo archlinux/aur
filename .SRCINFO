@@ -1,6 +1,6 @@
 pkgbase = vtype-linux-git
 	pkgdesc = Run WeChat input method's official Android engine under Fcitx5
-	pkgver = r120.c1cb167
+	pkgver = r120.c7ee946
 	pkgrel = 1
 	url = https://github.com/zhl-HFUT/vtype-linux
 	arch = x86_64
