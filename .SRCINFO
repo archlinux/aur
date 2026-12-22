@@ -1,0 +1,28 @@
+pkgbase = r3dbrowser
+	pkgdesc = A fast, light web browser built on WebKitGTK
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/R3dWolfie/R3DBrowser
+	arch = x86_64
+	arch = aarch64
+	license = MPL-2.0
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = webkitgtk-6.0>=2.52
+	depends = libadwaita>=1:1.6
+	depends = gtk4>=1:4.18
+	depends = libsecret
+	depends = libsoup3
+	depends = sqlite
+	depends = glib2
+	depends = pango
+	depends = cairo
+	depends = graphene
+	depends = gcc-libs
+	depends = glibc
+	optdepends = nss: import passwords from Firefox
+	source = r3dbrowser::git+https://github.com/R3dWolfie/R3DBrowser.git#tag=v0.2.0
+	sha256sums = SKIP
+
+pkgname = r3dbrowser
