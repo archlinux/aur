@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqword
-pkgver=0.3.1
+pkgver=0.3.4
 pkgrel=1
 pkgdesc="uQ's text editor: notes, plain text and code in a Qt Quick window that follows the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Text editor page in uQ Settings, notes and recent files in the launcher'
             'polkit: edit system files as administrator')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('87043f378b6c0ef57ce044ccf4281a31c3012e8038885fdb4f7cc31ac91d7af6')
+sha256sums=('aea2529c05ea59f89224a49f92eff483110b6d1d8e5e4e37b710edaecf2895f9')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
