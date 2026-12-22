@@ -1,14 +1,14 @@
 pkgbase = meristema
 	pkgdesc = Calculator for Linux, a Genoma app in Bioma's style: sums, units and currencies on a tape
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Meristema
 	arch = any
 	license = MIT
-	depends = genoma>=0.1.46
+	depends = genoma>=0.1.48
 	depends = libqalculate
 	depends = hicolor-icon-theme
-	source = meristema-1.0.0.tar.gz::https://github.com/AkusenArcade/Meristema/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = aa06daee7dec4a9c345a8b0ec3485647abebcabd1a524326e9690f1e41cc803e
+	source = meristema-1.0.1.tar.gz::https://github.com/AkusenArcade/Meristema/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = ee9837e1f6d48db50ed062dc8040fb056f42ffd46feb476cd631e03453f4db8c
 
 pkgname = meristema
