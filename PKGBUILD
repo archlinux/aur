@@ -3,7 +3,7 @@
 _pkgname=comfy-cli
 _pipname=${_pkgname//-/_}
 pkgname="python-${_pkgname}"
-pkgver=1.25.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc="Command Line Interface for Managing ComfyUI"
 arch=('any')
@@ -33,7 +33,7 @@ optdepends=('aria2: aria2 RPC download backend'
 'git-lfs'
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pipname}-${pkgver}.tar.gz")
-sha256sums=('54ed5e3da353854caa44ab1a98f2322230c718dff81105f8c0a42efea832f8d7')
+sha256sums=('087d0fe5032a2f6b9532c1c01c459b1c5896ab4af4ec0dfb91510a5f78798ea8')
 
 prepare() {
     sed -i -e '/"typing-extensions/d' -e '/"ruff",/d' \
