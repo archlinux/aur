@@ -1,0 +1,38 @@
+#!/bin/bash
+# Keep the viewer independent of the reporter and the browser process.
+set -u
+url=http://127.0.0.1:8765/
+unit=syncthing-observatory-viewer.service
+
+fail() {
+  printf 'Observatory: %s\n' "$1" >&2
+  notify-send --app-name=Observatory Observatory "$1" 2>/dev/null || true
+  exit 1
+}
+
+viewer_ready() {
+  local page
+  page=$(curl --noproxy '*' -fs --max-time 1 --max-filesize 65536 "$url") || return 1
+  [[ $page == *'<title>Observatory for Syncthing</title>'* ]]
+}
+
+# Omarchy tools may only be on the interactive shell's PATH.
+export PATH="$PATH:${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/omarchy}/bin"
+if command -v omarchy-launch-webapp >/dev/null; then
+  window=(omarchy-launch-webapp "$url")
+elif command -v chromium >/dev/null; then
+  window=(chromium --app="$url")
+else
+  fail "Install Chromium to open the app, or run syncthing-observatory in a terminal."
+fi
+
+if ! viewer_ready; then
+  systemctl --user start "$unit" || fail "Could not start the viewer. Check systemctl --user status $unit."
+  for ((i=0; i<50; i++)); do
+    viewer_ready && break
+    systemctl --user is-active --quiet "$unit" || fail "Check whether another app is using port 8765."
+    sleep 0.1
+  done
+  (( i < 50 )) || fail "The viewer did not respond on port 8765."
+fi
+exec "${window[@]}"

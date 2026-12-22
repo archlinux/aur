@@ -1,0 +1,7 @@
+[Unit]
+Description=Observatory viewer for Syncthing
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/syncthing-observatory --no-browser

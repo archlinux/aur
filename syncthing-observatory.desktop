@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Observatory
+GenericName=Syncthing Dashboard
+Comment=See folder copies, transfers and disk usage across Syncthing devices
+Exec=/usr/lib/syncthing-observatory/launch
+Icon=syncthing-observatory
+Terminal=false
+Categories=Network;
+Keywords=Syncthing;Sync;Dashboard;Storage;
