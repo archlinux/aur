@@ -1,6 +1,6 @@
 pkgbase = kodelife
 	pkgdesc = Real-time GPU shader editor, live-code performance tool and graphics prototyping sketchpad
-	pkgver = 1.1.9.194
+	pkgver = 1.3.1.220
 	pkgrel = 1
 	url = https://hexler.net/software/kodelife
 	arch = x86_64
@@ -8,7 +8,11 @@ pkgbase = kodelife
 	depends = alsa-lib
 	depends = libcurl-gnutls
 	depends = gst-plugins-base-libs
-	source = https://hexler.net/pub/kodelife/kodelife-1.1.9.194-linux-x64.zip
-	sha256sums = bdb8fd0bc33a3fac1a2551c62ec5eaf9879beb3d4154fc73525475410069c267
+	source = https://hexler.net/pub/kodelife/kodelife-1.3.1.220-linux-x64.zip
+	source = kodelife.png::https://hexler.net/site/images/app_icons/png_black/KodeLife-icon.png
+	source = kodelife.desktop
+	sha256sums = 79bbed755c41631e6de7b2828080266ce156b5aa5df9a0a3a253be3a708cbe76
+	sha256sums = b6102d822e31e5cedf9b7bc080c127b72610ca805eca80d1b32826fd1b3cb876
+	sha256sums = d8395806fc0078ffad0bb29f1edb38c7aa9122c3b5b8d2d4e1349127bfb09566
 
 pkgname = kodelife
