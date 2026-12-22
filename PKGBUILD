@@ -6,7 +6,7 @@ _projname=${_pkgname}-cli
 pkgname=${_projname}-bin
 pkgdesc="A terminal regex tester with real-time matching and multi-engine support"
 
-pkgver=0.14.5
+pkgver=0.14.6
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,8 +24,8 @@ depends=('glibc' 'libgcc' 'pcre2')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_projname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_projname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('9d2a183d5945edb83df5f2b1642c3cbb241813f0b55af5a25304a5e9b3f0f352')
-sha256sums_aarch64=('82413a10b8f4dec80ca5cecdb62a5d6cdf6e108a34807c5bdeadb4e3435380ee')
+sha256sums_x86_64=('859c3a147105349d37762459518f6f11e461035a43fc793aa9632638a95e7001')
+sha256sums_aarch64=('b09faec1b40a5f8cf2728c228b48cbc23e7e82f1dc5bb3b901cdbf466a7c8976')
 
 
 case ${CARCH} in
