@@ -15,9 +15,9 @@ pkgbase = pi-bolt-bin
 	conflicts = pi-bolt-avx2-bin-release-git
 	options = !strip
 	options = !debug
-	source_x86_64 = pi-bolt-linux-x64-baseline-1.5.0.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/bolt-v1.5.0/pi-bolt-linux-x64-baseline.tar.xz
+	source_x86_64 = pi-bolt-linux-x64-baseline-1.5.0.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.5.0/pi-bolt-linux-x64-baseline.tar.xz
 	sha256sums_x86_64 = 10d6578981309bcd7ed109c0170dee2e68b9d434c9af1c77a41b182adf010c00
-	source_aarch64 = pi-bolt-linux-arm64-1.5.0.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/bolt-v1.5.0/pi-bolt-linux-arm64.tar.xz
+	source_aarch64 = pi-bolt-linux-arm64-1.5.0.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.5.0/pi-bolt-linux-arm64.tar.xz
 	sha256sums_aarch64 = c0505ad2fa6a19b4327917c88277444fc8b7e954bae16f568dab3e1979e61ed9
 
 pkgname = pi-bolt-bin
