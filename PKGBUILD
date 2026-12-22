@@ -1,7 +1,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=daftar-bin
-pkgver=0.40.1
+pkgver=0.41.0
 pkgrel=1
 pkgdesc="A native GTK app and a command line for an Obsidian vault in a Git repository"
 arch=(x86_64)
@@ -17,7 +17,7 @@ provides=('daftar' 'daftar-cli')
 conflicts=('daftar' 'daftar-cli' 'daftar-cli-bin')
 source=("https://github.com/elcuaderno/daftar-linux/releases/download/v${pkgver}/daftar-${pkgver}-x86_64.tar.gz"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/elcuaderno/daftar-linux/v${pkgver}/LICENSE")
-sha256sums=('5e8c6cc547dcf95d8cc34056ae8b64946b6b46bfe9face4544b31e7db9f62d9f'
+sha256sums=('c2d1bf4869924edc4939c49c7fa9528df6d0cce6629c93d61a676ceaf69f40fd'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
@@ -25,6 +25,10 @@ package() {
   install -Dm755 daftar-cli "$pkgdir/usr/bin/daftar-cli"
   install -Dm644 me.parham1995.notes.desktop "$pkgdir/usr/share/applications/me.parham1995.notes.desktop"
   install -Dm644 me.parham1995.notes.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/me.parham1995.notes.png"
+  # Releases up to 0.40.1 have no metainfo in their archive.
+  if [[ -f me.parham1995.notes.metainfo.xml ]]; then
+    install -Dm644 me.parham1995.notes.metainfo.xml "$pkgdir/usr/share/metainfo/me.parham1995.notes.metainfo.xml"
+  fi
   install -Dm644 "LICENSE-${pkgver}" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # The completions call daftar-cli back, so they follow its commands and the vault's notes.
   local cli="$pkgdir/usr/bin/daftar-cli"
