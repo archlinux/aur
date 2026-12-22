@@ -1,7 +1,7 @@
 pkgname=sparkle-rolling-bin
 _pkgname=sparkle
-pkgver=1.26.11.r1347.d08aeae
-_releasever=1.26.11-rolling-d08aeae
+pkgver=1.26.12.r1350.1e27380
+_releasever=1.26.12-rolling-1e27380
 pkgrel=1
 pkgdesc="Another Mihomo GUI (rolling binary release)"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=("${_pkgname}.sh")
 source_x86_64=("${_pkgname}-${_releasever}-x86_64.deb::${url}/releases/download/rolling/${_pkgname}-linux-${_releasever}-amd64.deb")
 source_aarch64=("${_pkgname}-${_releasever}-aarch64.deb::${url}/releases/download/rolling/${_pkgname}-linux-${_releasever}-arm64.deb")
 sha256sums=('68c3b948301007f29e4f0db9b1b413766c2bcacf7eaf5305c7e7b83f547df3b5')
-sha256sums_x86_64=('0f6240195c315d05250ccc649b6922e3f7c1a0bc67589640901b5cb487c03fa9')
-sha256sums_aarch64=('2c31e031f39412f3f3c79f4f73a9ad2c758757cd5194301e3e405e605f5a0c9a')
+sha256sums_x86_64=('45b5167a6ca30022445d699640c9d7edd67375313fffef46da13104b3342c243')
+sha256sums_aarch64=('73416b0758bf06885ec8edef292d6c9d7ea1efdd11adbfd0be9a3f2a3103a827')
 
 package() {
     bsdtar -xf data.tar.xz -C "$pkgdir"
