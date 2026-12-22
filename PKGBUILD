@@ -1,7 +1,7 @@
 # Maintainer: yuzujr <15568103056@163.com>
 
 pkgname=coomer
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Zoomer application for everyone on Linux"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ makedepends=(
 )
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c2c0b1eb5320bcf6a9a41d3f1f282728c99fd76413003a1e180a4d577574c2cd')
+sha256sums=('5f514bc90ea81b096fe52d8f15c157c2704e68d8ba115fd15e4d72162743ad33')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = coomer
 	pkgdesc = Zoomer application for everyone on Linux
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/yuzujr/coomer
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = coomer
 	depends = libxkbcommon
 	depends = dbus
 	optdepends = xdg-desktop-portal: portal screenshot backend
-	source = coomer-1.3.0.tar.gz::https://github.com/yuzujr/coomer/archive/refs/tags/v1.3.0.tar.gz
-	sha256sums = c2c0b1eb5320bcf6a9a41d3f1f282728c99fd76413003a1e180a4d577574c2cd
+	source = coomer-1.3.1.tar.gz::https://github.com/yuzujr/coomer/archive/refs/tags/v1.3.1.tar.gz
+	sha256sums = 5f514bc90ea81b096fe52d8f15c157c2704e68d8ba115fd15e4d72162743ad33
 
 pkgname = coomer
