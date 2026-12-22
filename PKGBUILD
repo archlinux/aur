@@ -17,9 +17,9 @@ package() {
 
     # minimal set for basic needs
     local fontfiles=(
-        "zed-sans-extended" "zed-sans-extendeditalic"
-        "zed-sans-extendedbold" "zed-sans-extendedbolditalic"
-        "zed-sans-extendedlight" "zed-sans-extendedlightitalic"
+        "zed-sans-regular" "zed-sans-italic"
+        "zed-sans-bold" "zed-sans-bolditalic"
+        "zed-sans-light" "zed-sans-lightitalic"
     )
 
     local basepath="/usr/share/fonts/$_basename"
