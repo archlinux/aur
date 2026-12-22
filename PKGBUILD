@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=crypt-desktop-bin
-pkgver=0.2.6
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI"
 arch=('x86_64' 'aarch64')
@@ -22,16 +22,16 @@ optdepends=('mesa: OpenGL fallback and software rendering'
 # libwgpu_native.so's (~400 KiB). Keeping the bytes upstream served is worth more than that.
 options=('!strip' '!debug')
 
-# Upstream serves the artifact from a content-addressed path, so one sha256 is both the URL
-# component and the checksum. _update_metadata() below keeps them in step with pkgver; prepare()
-# fails the build when the payload disagrees.
-_sha_x86_64=bcdada8a8fc846c4f9de83737308559309ff968bbb6c06c3fee07ec4c61861d6
-_sha_aarch64=807cb9dbbed5470603ad82bf09e8ae535c52ba3e011206728cd1a84146571740
+# Upstream serves the artifact from a content-addressed path, so the sha256 is the URL component:
+# _update_metadata() rewrites it from the release manifest on a version bump, updpkgsums re-derives
+# the checksum arrays from the payload, and prepare() rejects a payload whose version disagrees.
+_sha_x86_64=9772f8f86eda1d07dfd162a993e69a807fe5eb272998bf00d52792d4fdf1e6f3
+_sha_aarch64=c959c93bfeb62a640ee9f41c167bff49073a393e411dd5f415f2ba6736935977
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://anoma.ly/release/crypt/files/${_sha_x86_64}/Crypt-linux-x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://anoma.ly/release/crypt/files/${_sha_aarch64}/Crypt-linux-arm64.deb")
-sha256sums_x86_64=("${_sha_x86_64}")
-sha256sums_aarch64=("${_sha_aarch64}")
+sha256sums_x86_64=('9772f8f86eda1d07dfd162a993e69a807fe5eb272998bf00d52792d4fdf1e6f3')
+sha256sums_aarch64=('c959c93bfeb62a640ee9f41c167bff49073a393e411dd5f415f2ba6736935977')
 
 latestver() {
     curl -fsSL "https://anoma.ly/release/crypt/desktop/stable.json" | jq -r '.release.version'
