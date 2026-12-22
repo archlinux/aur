@@ -1,6 +1,6 @@
 pkgbase = plaintext-bin
 	pkgdesc = Post-quantum, end-to-end encrypted password manager: command line and MCP server
-	pkgver = 0.1.12
+	pkgver = 0.1.13
 	pkgrel = 1
 	url = https://getplaintext.org
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = plaintext-bin
 	conflicts = plaintext
 	options = !debug
 	options = !strip
-	source = LICENSE-0.1.12::https://raw.githubusercontent.com/backmeupplz/plaintext/v0.1.12/LICENSE
+	source = LICENSE-0.1.13::https://raw.githubusercontent.com/backmeupplz/plaintext/v0.1.13/LICENSE
 	sha256sums = 2c25f03189db7cff9d30559cef7c46f381e4287c0cf868f1cb1c191fa7cddc97
-	source_x86_64 = plaintext-0.1.12-1-x86_64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/v0.1.12/plaintext-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 779b23380e8dbe98bd2b8783fbea43f4e48ca719d3007556bb9cbe66ea05d6c9
-	source_aarch64 = plaintext-0.1.12-1-aarch64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/v0.1.12/plaintext-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 8e9c09d727283ebdd48243f13f20e7f028c90cae1b12950f3b845e8c60e1fdfe
+	source_x86_64 = plaintext-0.1.13-1-x86_64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/v0.1.13/plaintext-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = e11e2a83d9479c5175c1c02a1cfaae4bcfc3e1c315f34231797bb468ff3d3c62
+	source_aarch64 = plaintext-0.1.13-1-aarch64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/v0.1.13/plaintext-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = bd2f42bfead1a7c90407ab94fc9122c8e2f3cd5de0194acbcdd8689d49de8906
 
 pkgname = plaintext-bin
