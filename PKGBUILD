@@ -2,17 +2,17 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=trzsz-ssh
-pkgver=0.1.26
+pkgver=0.1.29
 pkgrel=1
 pkgdesc="Drop-in openssh client replacement with login prompt, trzsz, zmodem (rz/sz) and udp mode"
 arch=('x86_64' 'aarch64')
 url="https://github.com/trzsz/trzsz-ssh"
 license=('MIT')
 depends=('openssh')
-makedepends=('go>=1.25.0')
+makedepends=('go>=1.26.0')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('67c9082543e1785ece3f5ab09f6299cd655e3657593d55cc85751c097c1bb381')
+sha256sums=('4408da4e7b3b716114524d3ea21964bed7f336227bf80d2012b5b5c7827b4cbf')
 
 prepare() {
 	cd "$pkgname-$pkgver"

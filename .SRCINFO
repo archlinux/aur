@@ -1,15 +1,15 @@
 pkgbase = trzsz-ssh
 	pkgdesc = Drop-in openssh client replacement with login prompt, trzsz, zmodem (rz/sz) and udp mode
-	pkgver = 0.1.26
+	pkgver = 0.1.29
 	pkgrel = 1
 	url = https://github.com/trzsz/trzsz-ssh
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = go>=1.25.0
+	makedepends = go>=1.26.0
 	depends = openssh
 	options = !lto
-	source = trzsz-ssh-0.1.26.tar.gz::https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.26.tar.gz
-	sha256sums = 67c9082543e1785ece3f5ab09f6299cd655e3657593d55cc85751c097c1bb381
+	source = trzsz-ssh-0.1.29.tar.gz::https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.29.tar.gz
+	sha256sums = 4408da4e7b3b716114524d3ea21964bed7f336227bf80d2012b5b5c7827b4cbf
 
 pkgname = trzsz-ssh
