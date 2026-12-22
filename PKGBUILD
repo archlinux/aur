@@ -1,7 +1,7 @@
 # Maintainer: Cheek <81954613+milkyicedtea at users dot noreply dot github dot com>
 # Published to the AUR by .github/workflows/aur.yml.
 pkgname=mldy
-pkgver=1.3
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Desktop application for downloading videos with yt-dlp"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
     'bun: Alternative JavaScript runtime for yt-dlp'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('63ff2c6da3e04244f8b9de4bc5cc01dc3ada16820118332adfc2cafb2e1adb79')
+sha256sums=('ef1cb796b7241250d6bfca4cee93a7cc47a847e123b7fdf5cf91bd8578f6da02')
 
 prepare() {
     cd "$pkgname-$pkgver/frontend"
