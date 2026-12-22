@@ -1,13 +1,18 @@
 pkgbase = cmdchamp
-	pkgdesc = CLI trainer — 30 levels from ls to privilege escalation
-	pkgver = 1.14.2
+	pkgdesc = learn the shell, C and the big CLI tools by typing real commands
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/mellen9999/cmdchamp
 	arch = any
 	license = MIT
-	depends = bash>=4.4
-	optdepends = bubblewrap: sandbox mode for real command execution
-	source = cmdchamp-1.14.2.tar.gz::https://github.com/mellen9999/cmdchamp/archive/v1.14.2.tar.gz
-	sha256sums = d3b82347a7b463454b1f5214f63f42a987dc47869f87f41ed507ce2dbc108f1c
+	depends = bash
+	depends = coreutils
+	depends = gawk
+	optdepends = bubblewrap: run answers behind a wall (strongly recommended)
+	optdepends = gcc: the c track
+	optdepends = vi: the editor the c track teaches
+	optdepends = python: the tools track lab
+	source = cmdchamp-2.0.0.tar.gz::https://github.com/mellen9999/cmdchamp/archive/v2.0.0.tar.gz
+	sha256sums = 8c0ffb2ca52d8098efb99e3f55dd7c3c335307b8596521afc2ad18ef327a2205
 
 pkgname = cmdchamp

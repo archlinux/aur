@@ -1,21 +1,30 @@
 pkgname=cmdchamp
-pkgver=1.14.2
+pkgver=2.0.0
 pkgrel=1
-pkgdesc='CLI trainer — 30 levels from ls to privilege escalation'
+pkgdesc='learn the shell, C and the big CLI tools by typing real commands'
 arch=('any')
 url='https://github.com/mellen9999/cmdchamp'
 license=('MIT')
-depends=('bash>=4.4')
-optdepends=('bubblewrap: sandbox mode for real command execution')
+depends=('bash' 'coreutils' 'gawk')
+optdepends=('bubblewrap: run answers behind a wall (strongly recommended)'
+            'gcc: the c track'
+            'vi: the editor the c track teaches'
+            'python: the tools track lab')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d3b82347a7b463454b1f5214f63f42a987dc47869f87f41ed507ce2dbc108f1c')
+sha256sums=('8c0ffb2ca52d8098efb99e3f55dd7c3c335307b8596521afc2ad18ef327a2205')
 
 check() {
   cd "$pkgname-$pkgver"
-  ./cmdchamp test
+  ./test quick
 }
 
 package() {
   cd "$pkgname-$pkgver"
-  make DESTDIR="$pkgdir" PREFIX=/usr install
+  install -d "$pkgdir/usr/share/cmdchamp"
+  tar cf - --exclude=PKGBUILD --exclude=.SRCINFO --exclude=.github --exclude='.git*' \
+    --exclude=Makefile --exclude=install.sh --exclude=push --exclude=test . \
+    | tar xf - -C "$pkgdir/usr/share/cmdchamp"
+  echo "$pkgver" > "$pkgdir/usr/share/cmdchamp/VERSION"
+  install -Dm755 wrapper "$pkgdir/usr/bin/cmdchamp"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
