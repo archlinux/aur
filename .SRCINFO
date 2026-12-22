@@ -1,19 +1,20 @@
 pkgbase = owasp-core-ruleset
 	pkgdesc = OWASP ModSecurity Core Rule Set
-	pkgver = 4.31.0
-	pkgrel = 2
+	pkgver = 4.32.0
+	pkgrel = 1
 	url = https://github.com/coreruleset/coreruleset/
 	arch = any
 	license = Apache-2.0
 	depends = apache
-	depends = modsecurity
+	depends = bash
+	depends = libmodsecurity
 	backup = etc/httpd/conf/extra/mod_security_recommended.conf
-	source = owasp-core-ruleset-4.31.0.zip::https://github.com/coreruleset/coreruleset//archive/refs/tags/v4.31.0.zip
+	source = owasp-core-ruleset-4.32.0.zip::https://github.com/coreruleset/coreruleset//archive/refs/tags/v4.32.0.zip
 	source = mod_security_recommended.conf::https://github.com/owasp-modsecurity/ModSecurity/raw/refs/heads/v2/master//modsecurity.conf-recommended
 	source = https://github.com/owasp-modsecurity/ModSecurity/raw/refs/heads/v2/master//unicode.mapping
 	source = owasp-core-ruleset.install
-	sha256sums = 95b93a43a0edc115a4cb30a1f136e2be3e770794bdde3f245262245949428307
-	sha256sums = 4ccf9d91a0523feaf667a129a1b46ef703190eef41366a69694e94a9ad40ac23
+	sha256sums = 5b3eab7d1a8cc145d5a04543184b3e9199dc8146fe09b98422ec3dd0577c7b55
+	sha256sums = 1c8ef75855ce99e195fa69d64c423ef254c9c05327f02ffc81446ad0fd58355e
 	sha256sums = 5e4500ef82e45c49d8edd9513648939710d6c8cc2d5997513b32866dc5d9be23
 	sha256sums = 185172d4dafa4c1cc2fad1748801326d6bb4270d441c717daac1f7184f746b1f
 

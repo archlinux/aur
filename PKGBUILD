@@ -1,8 +1,8 @@
 # Maintainer: Mark Collins <tera_1225 hat hotmail dote com>
 pkgname=owasp-core-ruleset
 _name=coreruleset
-pkgver=4.31.0
-pkgrel=2
+pkgver=4.32.0
+pkgrel=1
 pkgdesc="OWASP ModSecurity Core Rule Set"
 arch=('any')
 url="https://github.com/coreruleset/coreruleset/"
@@ -10,14 +10,15 @@ _modsec_url="https://github.com/owasp-modsecurity/ModSecurity/raw/refs/heads/v2/
 license=('Apache-2.0')
 depends=(
   apache
-  modsecurity # either libmodsecurity2 in AUR or libmodsecurity (v3) in extra
+  bash
+  libmodsecurity # either libmodsecurity2 in AUR or libmodsecurity (v3) in extra
 )
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
 	"mod_security_recommended.conf::${_modsec_url}/modsecurity.conf-recommended"
 	"${_modsec_url}/unicode.mapping"
         "${pkgname}.install")
-sha256sums=('95b93a43a0edc115a4cb30a1f136e2be3e770794bdde3f245262245949428307'
-            '4ccf9d91a0523feaf667a129a1b46ef703190eef41366a69694e94a9ad40ac23'
+sha256sums=('5b3eab7d1a8cc145d5a04543184b3e9199dc8146fe09b98422ec3dd0577c7b55'
+            '1c8ef75855ce99e195fa69d64c423ef254c9c05327f02ffc81446ad0fd58355e'
             '5e4500ef82e45c49d8edd9513648939710d6c8cc2d5997513b32866dc5d9be23'
             '185172d4dafa4c1cc2fad1748801326d6bb4270d441c717daac1f7184f746b1f')
 backup=('etc/httpd/conf/extra/mod_security_recommended.conf')
