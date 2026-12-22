@@ -1,0 +1,17 @@
+pkgbase = libddcci-bin
+	pkgdesc = DDC/CI (VESA MCCS) C Library (prebuilt)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/libddcci
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	optdepends = i2c-tools: i2c group and udev rules for /dev/i2c-* access
+	provides = libddcci=0.5.0
+	provides = libddcci.so=1-64
+	conflicts = libddcci
+	options = !debug
+	source = libddcci-0.5.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/libddcci/releases/download/0.5.0/libddcci-0.5.0-linux-x86_64.tar.gz
+	sha256sums = 52523b84c3fc8ebfa8d0b8b768e03a56743e6374a565eed0eb64f1e6211687ba
+
+pkgname = libddcci-bin
