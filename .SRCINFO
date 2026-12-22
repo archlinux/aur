@@ -1,6 +1,6 @@
 pkgbase = ngbrecomp-bin
 	pkgdesc = Ninja Gaiden Black Recompiled, packaged from the official Linux AppImage
-	pkgver = 1.1.4
+	pkgver = 1.2.4
 	pkgrel = 1
 	url = https://github.com/gamboozino/ngbrecomp
 	arch = x86_64
@@ -24,12 +24,12 @@ pkgbase = ngbrecomp-bin
 	depends = wayland
 	depends = zlib
 	depends = zstd
-	provides = ngbrecomp=1.1.4
+	provides = ngbrecomp=1.2.4
 	conflicts = ngbrecomp
-	noextract = ngbrecomp-1.1.4.AppImage
+	noextract = ngbrecomp-1.2.4.AppImage
 	options = !strip
 	options = !debug
-	source = ngbrecomp-1.1.4.AppImage::https://github.com/gamboozino/ngbrecomp/releases/download/v1.1.4/NinjaGaidenBlack-x86_64.AppImage
-	sha256sums = 0a4eb8805ff8af5155ae2886c97fff174b0201a0d2b3c4bf45f29725de5c3609
+	source = ngbrecomp-1.2.4.AppImage::https://github.com/gamboozino/ngbrecomp/releases/download/v1.2.4/NinjaGaidenBlack-x86_64.AppImage
+	sha256sums = dcfd2b90d923f6f2a67b7510ed86103f12c2d01c31a6434321a14b856dcf6141
 
 pkgname = ngbrecomp-bin
