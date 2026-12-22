@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=stably-orca
-pkgver=1.4.316
+pkgver=1.4.319
 pkgrel=1
 pkgdesc='Stably AI Orca agentic coding IDE and headless runtime (built from source)'
 arch=('x86_64' 'aarch64')
@@ -58,12 +58,14 @@ options=('!strip' '!debug')
 install=stably-orca.install
 
 _pnpmver=12.18.0
+_bunver=1.5.0
+_bunrevision=1.5.0+9749a871a
 _electronmajor=45
 # GitHub tag archives are mutable: a retag keeps the same URL and silently
 # changes the payload, so pin the peeled commit of tag v$pkgver instead.
 # Version bumps must resolve `git ls-remote $url "refs/tags/v<ver>^{}"` and
 # update _commit together with pkgver and the source checksum.
-_commit=2c4d6387ff75d332e5c5189f6b1e575cd877dfef
+_commit=1039097d43420466f3316995617c5ae525066317
 source=(
   "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "pnpm-$_pnpmver.tgz::https://registry.npmjs.org/pnpm/-/pnpm-$_pnpmver.tgz"
@@ -79,11 +81,13 @@ source=(
 )
 source_x86_64=(
   "pnpm-exe-linux-x64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-$_pnpmver.tgz"
+  "bun-linux-x64-$_bunver.tgz::https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-$_bunver.tgz"
 )
 source_aarch64=(
   "pnpm-exe-linux-arm64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-$_pnpmver.tgz"
+  "bun-linux-aarch64-$_bunver.tgz::https://registry.npmjs.org/@oven/bun-linux-aarch64/-/bun-linux-aarch64-$_bunver.tgz"
 )
-sha256sums=('814b280b66cae107fd9a9e5cf95173eff4c5643a2aa47f7689d662f22c8adf8c'
+sha256sums=('f1895cb7d74b2d3d52aa7c90848672b4fd088d709ee79f8a9fbc76ed6cf60e62'
   '29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753'
   '44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4'
   '408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281'
@@ -95,19 +99,25 @@ sha256sums=('814b280b66cae107fd9a9e5cf95173eff4c5643a2aa47f7689d662f22c8adf8c'
   'c97fe80d1e55c274207f62c6b388ae4573627028624ae73bcabd0eabcc7d76e5'
   'eacec99a44af83ed452e367f343e69042a21f8d9750f15a6447b7de2991146a0'
 )
-sha256sums_x86_64=('679df2eedf158f639db6d1f00e713d766d0d7afc6a931bc51497a625d1e1bdf7')
-sha256sums_aarch64=('2e326930b9b670712df1c93849d725c85f6b897cdf9239ee724b587c50ddd5bc')
+sha256sums_x86_64=('679df2eedf158f639db6d1f00e713d766d0d7afc6a931bc51497a625d1e1bdf7'
+  'ad27ca7de655a39872dbc6827bb41cd1bdc321eeeacb6d84861d28908784f7b6'
+)
+sha256sums_aarch64=('2e326930b9b670712df1c93849d725c85f6b897cdf9239ee724b587c50ddd5bc'
+  'ede5afe3192cab3d7cfcb808735136e214ee831e062695aeabec5c056aed9a28'
+)
 noextract=(
   "pnpm-$_pnpmver.tgz"
   "pnpm-exe-linux-x64-$_pnpmver.tgz"
   "pnpm-exe-linux-arm64-$_pnpmver.tgz"
+  "bun-linux-x64-$_bunver.tgz"
+  "bun-linux-aarch64-$_bunver.tgz"
 )
 
 prepare() {
-  local pnpm_platform
+  local pnpm_platform bun_platform
   case $CARCH in
-    x86_64) pnpm_platform=linux-x64 ;;
-    aarch64) pnpm_platform=linux-arm64 ;;
+    x86_64) pnpm_platform=linux-x64; bun_platform=linux-x64 ;;
+    aarch64) pnpm_platform=linux-arm64; bun_platform=linux-aarch64 ;;
     *)
       printf 'ERROR: unsupported pnpm platform for architecture %s\n' "$CARCH" >&2
       return 1
@@ -129,6 +139,16 @@ prepare() {
   if [[ $pnpm_version != "$_pnpmver" ]]; then
     printf 'ERROR: expected pnpm %s, found %s\n' \
       "$_pnpmver" "$pnpm_version" >&2
+    return 1
+  fi
+
+  install -d "$srcdir/bun"
+  bsdtar -xf "$srcdir/bun-$bun_platform-$_bunver.tgz" \
+    --strip-components 2 -C "$srcdir/bun" package/bin/bun
+  local bun_revision
+  bun_revision=$("$srcdir/bun/bun" --revision)
+  if [[ $bun_revision != "$_bunrevision" ]]; then
+    printf 'ERROR: expected Bun %s, found %s\n' "$_bunrevision" "$bun_revision" >&2
     return 1
   fi
 
@@ -476,7 +496,11 @@ print(
 )
 PY
 
-  "${pnpm[@]}" exec electron-builder \
+  ORCAD_BUN_EXECUTABLE="$srcdir/bun/bun" \
+    "${pnpm[@]}" run build:desktop:bun-aot --smoke
+  ORCA_REQUIRE_BUNDLED_BUN_AOT_RUNTIME=1 \
+    ORCA_BUNDLED_BUN_AOT_RUNTIME="$PWD/out/desktop-bun-aot/orca-runtime" \
+    "${pnpm[@]}" exec electron-builder \
     --config config/electron-builder.config.cjs \
     --linux dir \
     --publish never \
@@ -606,6 +630,10 @@ package() {
     printf '  %s\n' "${node_pty_zero_files[@]}" >&2
     return 1
   fi
+  [[ -x "$pkgdir/usr/lib/$pkgname/runtime/bun-aot/orca-runtime" ]] || {
+    printf 'ERROR: packaged Orca Bun AOT runtime is missing\n' >&2
+    return 1
+  }
   [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-ide" ]] || {
     printf 'ERROR: packaged Orca CLI shim is missing\n' >&2
     return 1
