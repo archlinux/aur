@@ -1,21 +1,21 @@
 pkgbase = openmarch-bin
 	pkgdesc = A free and open source drill-writing app built on web frameworks.
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = http://openmarch.com/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-or-later
-	provides = openmarch=0.2.0
+	depends = electron43
+	provides = openmarch=0.2.1
 	conflicts = openmarch
 	source = openmarch.js
 	source = openmarch.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = openmarch-0.2.0-aarch64.AppImage::https://github.com/OpenMarch/OpenMarch/releases/download/v0.2.0/OpenMarch-linux-arm64.AppImage
-	sha256sums_aarch64 = 0ad2d6821d187f5ab50cdf011aae92393263906ce9e585cc22e3c86e9dba5e96
-	source_x86_64 = openmarch-0.2.0-x86_64.AppImage::https://github.com/OpenMarch/OpenMarch/releases/download/v0.2.0/OpenMarch-linux-x86_64.AppImage
-	sha256sums_x86_64 = 409119f3466978ba53b7f6d2ad0614f0b38ccb8bebfa0b85e2b687809775da65
+	source_aarch64 = openmarch-0.2.1-aarch64.AppImage::https://github.com/OpenMarch/OpenMarch/releases/download/v0.2.1/OpenMarch-linux-arm64.AppImage
+	sha256sums_aarch64 = 0d6a0ca841925ea36bfa52aa74f04748c466cf711530346a617fbd7a9211bc44
+	source_x86_64 = openmarch-0.2.1-x86_64.AppImage::https://github.com/OpenMarch/OpenMarch/releases/download/v0.2.1/OpenMarch-linux-x86_64.AppImage
+	sha256sums_x86_64 = 2ececf5e3cd73b6a1436cfc65ec23f4b53fefa3ed374cffc47e70905b1c2126d
 
 pkgname = openmarch-bin
-	depends = electron
