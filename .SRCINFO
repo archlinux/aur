@@ -1,6 +1,6 @@
 pkgbase = cephadm
 	pkgdesc = Cephadm deploys and manages a Ceph cluster by connection to hosts from the manager daemon via SSH to add, remove, or update Ceph daemon containers
-	pkgver = 21.2.1
+	pkgver = 21.2.2
 	pkgrel = 1
 	url = https://ceph.com/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = cephadm
 	optdepends = ntp: time sync service
 	provides = cephadm
 	conflicts = cephadm-git
-	source = https://github.com/ceph/ceph/archive/refs/tags/v21.2.1.tar.gz
-	sha256sums = 251a9534e87e2a08a8a6a422e28f932fecadb4d9e96701c51601870ec980c116
+	source = https://github.com/ceph/ceph/archive/refs/tags/v21.2.2.tar.gz
+	sha256sums = 9980cb12ff9d0b4ecee1c7184be47c22b072beffb05a82a0dcbc138854d7e4dd
 
 pkgname = cephadm
