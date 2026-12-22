@@ -1,6 +1,6 @@
 pkgbase = miteiru
 	pkgdesc = Free video player for learning Japanese, Mandarin, Cantonese and Vietnamese from what you watch. Click any subtitle word for its reading and offline dictionary meaning. Plays local files and YouTube, with dual subtitles, karaoke lyrics and Anki export.
-	pkgver = 8.8.2
+	pkgver = 8.9.0
 	pkgrel = 1
 	url = https://miteiru.hocky.id/
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = miteiru
 	optdepends = gst-plugins-bad
 	optdepends = gst-libav
 	conflicts = miteiru
-	source = miteiru-8.8.2.tar.gz::https://github.com/hockyy/miteiru/archive/refs/tags/v8.8.2.tar.gz
-	sha256sums = 420af21af8df0deeec3bdf97b9d34f352a9b42ec0690fb66fc63ba9ba04fc264
+	source = miteiru-8.9.0.tar.gz::https://github.com/hockyy/miteiru/archive/refs/tags/v8.9.0.tar.gz
+	sha256sums = e9f83fca110652fb977511e8388be816beb92af497abeb9f3d98ca9bea13d3b8
 
 pkgname = miteiru
