@@ -1,7 +1,7 @@
 # Maintainer: Abdelzaher Abdelgwad <abdelzaher.abdelgwad@gmail.com>
 # Auto-generated from packaging/aur/PKGBUILD.template by .github/workflows/release.yml
 pkgname=csm-bin
-pkgver=0.3.1
+pkgver=0.4.1
 pkgrel=1
 # v0.3.0 was published to the AUR and then withdrawn in favour of v0.2.1.
 # AUR versions only move forward, so without an epoch pacman would treat the
@@ -21,8 +21,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/AbdelzaherAbdelgwa
 source_x86_64=("csm-${pkgver}-linux-x64::${url}/releases/download/v${pkgver}/csm-linux-x64")
 source_aarch64=("csm-${pkgver}-linux-arm64::${url}/releases/download/v${pkgver}/csm-linux-arm64")
 sha256sums=('ffadef1b35435bbe565d5cc82397052e5447bbace85ca53e86268f64c13f1fed')
-sha256sums_x86_64=('1a1b3f203418aafba356fe0d52382ab409bf5d6f39c284c838fd0466473aa840')
-sha256sums_aarch64=('0847fa910eef374ca9cd9c4dc0c26a2e33469471542652381547ef522d9dc0f5')
+sha256sums_x86_64=('63b140b34fd6daab511123721571cf4494756d49eb04c7cfc0d1e7920d85dd53')
+sha256sums_aarch64=('bab9448d5d02731a154808f3641f144639761c52369d0e6e07c7a02831f45341')
 
 package() {
   install -Dm755 "${srcdir}/csm-${pkgver}-linux-"* "${pkgdir}/usr/bin/csm"

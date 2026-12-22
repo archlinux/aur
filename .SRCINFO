@@ -1,6 +1,6 @@
 pkgbase = csm-bin
 	pkgdesc = Terminal UI for running multiple Claude Code sessions as tabs
-	pkgver = 0.3.1
+	pkgver = 0.4.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui
@@ -13,11 +13,11 @@ pkgbase = csm-bin
 	conflicts = csm
 	options = !strip
 	options = !debug
-	source = LICENSE-0.3.1::https://raw.githubusercontent.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/v0.3.1/LICENSE
+	source = LICENSE-0.4.1::https://raw.githubusercontent.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/v0.4.1/LICENSE
 	sha256sums = ffadef1b35435bbe565d5cc82397052e5447bbace85ca53e86268f64c13f1fed
-	source_x86_64 = csm-0.3.1-linux-x64::https://github.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/releases/download/v0.3.1/csm-linux-x64
-	sha256sums_x86_64 = 1a1b3f203418aafba356fe0d52382ab409bf5d6f39c284c838fd0466473aa840
-	source_aarch64 = csm-0.3.1-linux-arm64::https://github.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/releases/download/v0.3.1/csm-linux-arm64
-	sha256sums_aarch64 = 0847fa910eef374ca9cd9c4dc0c26a2e33469471542652381547ef522d9dc0f5
+	source_x86_64 = csm-0.4.1-linux-x64::https://github.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/releases/download/v0.4.1/csm-linux-x64
+	sha256sums_x86_64 = 63b140b34fd6daab511123721571cf4494756d49eb04c7cfc0d1e7920d85dd53
+	source_aarch64 = csm-0.4.1-linux-arm64::https://github.com/AbdelzaherAbdelgwad/claude-sessions-manager-tui/releases/download/v0.4.1/csm-linux-arm64
+	sha256sums_aarch64 = bab9448d5d02731a154808f3641f144639761c52369d0e6e07c7a02831f45341
 
 pkgname = csm-bin
