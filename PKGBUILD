@@ -1,7 +1,7 @@
 # Maintainer: Daniel Peukert <daniel@peukert.cc>
 _ca='ica'
 pkgname="ca-certificates-$_ca"
-pkgver='20260119'
+pkgver='20261215'
 pkgrel='1'
 pkgdesc='I.CA root & issuing certificates'
 arch=('any')
@@ -9,8 +9,12 @@ url="https://www.$_ca.cz/korenove-certifikaty"
 license=('unknown')
 depends=('ca-certificates-utils')
 source=(
+	# I.CA Root CA/RSA v2 10/2026
+	"$pkgname-$pkgver-rca26v2_rsa_3.pem::https://www.$_ca.cz/sites/default/files/download/2026/rca26v2_rsa_3.pem"						# CN=I.CA Root CA/RSA v2 10/2026, expires 2051/10/14
+	"$pkgname-$pkgver-1qca26v2_rsa_3.pem::https://www.$_ca.cz/sites/default/files/download/2026/1qca26v2_rsa_3.pem"						# CN=I.CA QCA1/RSA v2 10/2026, expires 2036/10/11 (1qca26v2_rsa_2 and 1qca26v2_rsa_3 are identical)
+
 	# I.CA Root CA/ECC 05/2022
-	"$pkgname-$pkgver-rca22_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/rca22_ecc.pem"								# CN=I.CA Root CA/ECC 05/, expires 2047/05/03
+	"$pkgname-$pkgver-rca22_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/rca22_ecc.pem"								# CN=I.CA Root CA/ECC 05/2022, expires 2047/05/03
 	"$pkgname-$pkgver-2qca22_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/2qca22_ecc.pem"								# CN=I.CA EU Qualified CA2/ECC 06/2022, expires 2032/06/17
 	"$pkgname-$pkgver-pca22_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/pca22_ecc.pem"								# CN=I.CA Public CA/ECC 06/2022, expires 2032/06/17
 
@@ -29,11 +33,11 @@ source=(
 	# I.CA Root CA/ECC 12/2016
 	"$pkgname-$pkgver-rca16_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/rca16_ecc.pem"								# CN=I.CA Root CA/ECC 12/2016, expires 2041/12/07
 	"$pkgname-$pkgver-2qca19_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/2qca19_ecc.pem"								# CN=I.CA Qualified 2 CA/ECC 06/2019, expires 2029/06/16
-	"$pkgname-$pkgver-pca16_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/pca16_ecc.pem"								# CN=I.CA Public CA/ECC 12/2016, expires 2026/12/05
+	"$pkgname-$pkgver-pca16_ecc.pem::https://www.$_ca.cz/sites/default/files/download/2025/pca16_ecc.pem"								# CN=I.CA Public CA/ECC 12/2016, expired 2026/12/05, included for verifying past signatures
 
 	# I.CA Root CA/RSA
 	"$pkgname-$pkgver-rca15_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/rca15_rsa.pem"								# CN=I.CA Root CA/RSA, expires 2040/05/27
-	"$pkgname-$pkgver-2qca16_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/2qca16_rsa.pem"								# CN=I.CA Qualified 2 CA/RSA 02/2016, expires 2026/02/08
+	"$pkgname-$pkgver-2qca16_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/2qca16_rsa.pem"								# CN=I.CA Qualified 2 CA/RSA 02/2016, expired 2026/02/08, included for verifying past signatures
 	"$pkgname-$pkgver-qca15_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/qca15_rsa.pem"								# CN=I.CA Qualified CA/RSA 07/2015, expired 2025/07/05, included for verifying past signatures
 	"$pkgname-$pkgver-pca15_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/pca15_rsa.pem"								# CN=I.CA Public CA/RSA 07/2015, expired 2025/07/05, included for verifying past signatures
 	"$pkgname-$pkgver-tsaca22_rsa.pem::https://www.$_ca.cz/sites/default/files/download/2025/tsaca22_rsa.pem"							# CN=I.CA TSACA/RSA 03/2022, expires 2032/03/14
@@ -59,7 +63,9 @@ source=(
 	# I.CA - Standard root certificate (2004)
 	"$pkgname-$pkgver-rootcert_newsica.pem::https://www.$_ca.cz/sites/default/files/download/2025/rootcert_newsica.pem"					# CN=I.CA - Standard root certificate, expired 2010/03/01, included for verifying past signatures
 )
-b2sums=('a5232370d3dd3ffed123e7d84da789c99cd9e96b979c45b2121d3e318c78610a01617c22c0b9a1f3cf55d93465fc339c440c558a77292a1318331d93919921c1'
+b2sums=('877bee915cd41daf580e5faa122bf964904eaff23afc8ef5396fc16a02ced3792d263042778daef48a32356f013f7bd0a331e16b5c39da2e7ea71adc5d31c4e8'
+        'a11e88c5e5cbefc76d94017744446dae3fecd385d7a732b8ded058ca8e7d3502d793b5ba19698e63782e767b4199842541caf163387b55bfed9bfd9c7a9ce95a'
+        'a5232370d3dd3ffed123e7d84da789c99cd9e96b979c45b2121d3e318c78610a01617c22c0b9a1f3cf55d93465fc339c440c558a77292a1318331d93919921c1'
         'cf08b04f4c16aca67915d7048c31fed7657479b1111bb6c9d7f45d6535e26ad805b95c87d4dac94d0ffc7ec9971ae2049b2403d3df593283a5581a1bd741ce35'
         '943fceadebb3aff8f68a594e67a36266a528a6f8679c902528218dfe0742ffbc911f69b5141d8b8c22b4fe88cf4c8e224483067e36820948647a8d3087dd77c3'
         '6536dd4158e04ca72e9240cb297ac2be7d59cbdbe708361bb9a22513d13c165c5d820ea5593ea2fa5e6ca6d07837a1d8a3ce1a7b5353bb510818d5c098f53642'
@@ -90,6 +96,10 @@ b2sums=('a5232370d3dd3ffed123e7d84da789c99cd9e96b979c45b2121d3e318c78610a01617c2
 
 package() {
 	cd "$srcdir/"
+
+	# I.CA Root CA/RSA v2 10/2026
+	install -Dm644 "$pkgname-$pkgver-rca26v2_rsa_3.pem" "$pkgdir/usr/share/ca-certificates/trust-source/anchors/$_ca-rca26v2_rsa_3.pem"
+	install -Dm644 "$pkgname-$pkgver-1qca26v2_rsa_3.pem" "$pkgdir/usr/share/ca-certificates/trust-source/anchors/$_ca-1qca26v2_rsa_3.pem"
 
 	# I.CA Root CA/ECC 05/2022
 	install -Dm644 "$pkgname-$pkgver-rca22_ecc.pem" "$pkgdir/usr/share/ca-certificates/trust-source/anchors/$_ca-rca22_ecc.pem"
