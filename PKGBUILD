@@ -2,7 +2,7 @@
 
 pkgname=strata-terminal
 pkgver=0.2.38
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal and local API frontend for Strata inference engines'
 arch=('any')
 url='https://github.com/Niko1221/Strata'
@@ -37,11 +37,9 @@ source=(
   'stage-terminal.py'
   'strata-launcher'
 )
-sha256sums=(
-  '5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd'
-  'b57a2cc65d3d2e56f1e1b57107908eb59ac45047bcaf73d8518798f1fba8c3d5'
-  '1eb983b395a66a638096afa51b8b23cdd262042dea8df7e9a570a924a95b7388'
-)
+sha256sums=('fab52f3218c0f99d58650f1694be0d452bdf4cc97a0646fa9b1faed00a96827e'
+            'b57a2cc65d3d2e56f1e1b57107908eb59ac45047bcaf73d8518798f1fba8c3d5'
+            '1eb983b395a66a638096afa51b8b23cdd262042dea8df7e9a570a924a95b7388')
 
 package() {
   local app_root="$pkgdir/usr/lib/strata-terminal"
