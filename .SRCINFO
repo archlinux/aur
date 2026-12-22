@@ -1,0 +1,18 @@
+pkgbase = voyager-cli-git
+	pkgdesc = Drive ChatGPT and Google AI sites via the Voyager browser extension (git)
+	pkgver = 0.5.2.r75.gc82ea79
+	pkgrel = 1
+	url = https://github.com/voyager-crew/voyager-cli
+	arch = any
+	license = MIT
+	makedepends = bun
+	makedepends = git
+	depends = nodejs>=20.3
+	optdepends = rclone: upload attachments with --drive
+	provides = voyager-cli
+	conflicts = voyager-cli
+	conflicts = voyager
+	source = voyager-cli::git+https://github.com/voyager-crew/voyager-cli.git
+	sha256sums = SKIP
+
+pkgname = voyager-cli-git

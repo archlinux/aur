@@ -1,0 +1,7 @@
+/voyager-cli/
+/src/
+/pkg/
+/*.pkg.tar.*
+/*.src.tar.*
+/*.log
+/*.log.*
