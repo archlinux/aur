@@ -2,7 +2,7 @@
 # Contributors: Felix Seidel, Claudia Pellegrino, Liu Yuxuan
 
 pkgname=1password-cli
-pkgver=2.43.0
+pkgver=2.44.0
 pkgrel=1
 pkgdesc="1Password command line tool"
 arch=('x86_64' 'i686' 'arm' 'armv6h' 'aarch64')
@@ -18,11 +18,11 @@ source_arm=("https://cache.agilebits.com/dist/1P/op2/pkg/v${pkgver}/op_linux_arm
 source_armv6h=("${source_arm}")
 source_aarch64=("https://cache.agilebits.com/dist/1P/op2/pkg/v${pkgver}/op_linux_arm64_v${pkgver}.zip")
 
-sha256sums_x86_64=('bf8618bc435d44f024459f31c7e6c55f7497dcc4f05caf0168c59edd1facc751')
-sha256sums_i686=('9362679a00a1fc2333f4b56dcb367bb6b84242dbcc34800b010e44ad38db0593')
-sha256sums_arm=('5387cedbf63671f477bd5a9f1808fee5d108c690aae46d4ba1f8e4dcffed8c54')
+sha256sums_x86_64=('1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c')
+sha256sums_i686=('aceb2d184c103fcf9f512eaa397ca2659513e5412458164681f882a179c46c5d')
+sha256sums_arm=('51e603a1e7f60d696248a9f5a83632f5a52ae7d99996675c0f01ed2c54f8ea9b')
 sha256sums_armv6h=("${sha256sums_arm}")
-sha256sums_aarch64=('1c346b87679da8e9457a0a2895501c5a3b9289f00f3bfdfdfdffd485eddf9857')
+sha256sums_aarch64=('8f16080e2a947bdc41b50c1169eb02c1b8a2aacda5a326ffbc67cc3833182c4a')
 
 check() {
   if (( ! SKIPPGPCHECK )); then
