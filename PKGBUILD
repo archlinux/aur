@@ -4,7 +4,7 @@
 # URL: https://github.com/wergosam/Pachul
 
 pkgname=pachul
-pkgver=2.4.2
+pkgver=2.4.3
 pkgrel=2
 pkgdesc="A modern, graphical Pacman/AUR front end for Arch Linux built with GTK4 and libadwaita"
 arch=('any')
@@ -35,7 +35,7 @@ source=(
     "io.github.wergosam.pachul.desktop"
     "io.github.wergosam.pachul-tray.desktop"
 )
-sha256sums=('c56a832026d7c9f2edb368b595aee1acb6ae7a52fe4d348b5d941eb46a1ee632'
+sha256sums=('d598f59e5f2c68a47a45af2676aa06faba830ca1a0e4c2a40afd3ebf0f510d51'
             '393ef45d284abe15a1def6dfbf8ad4b403b28687a3956898afa08ffcc648eb7a'
             'd314b53774132b2f9cbe2f5ad410831e326854970e4505d7b7b8e22f6b74d1b5')
 # The two .desktop files are local files: they must sit next to this PKGBUILD
@@ -77,7 +77,11 @@ package() {
     install -m644 app.py backend.py dialogs.py distro.py i18n.py icons.py \
         localpkg.py models.py notifier.py pkgmanager.py pkgmanager_native.py \
         styles.py toolshub.py tray.py window.py snapbridge.py \
-        backupdialog.py rsyncbackup.py "$pkgdir/usr/share/$pkgname/"
+        backupdialog.py rsyncbackup.py dropdown.py "$pkgdir/usr/share/$pkgname/"
+
+    # Sprachdateien (i18n.py liest sie aus lang/ neben sich)
+    install -d "$pkgdir/usr/share/$pkgname/lang"
+    install -m644 lang/*.json "$pkgdir/usr/share/$pkgname/lang/"
 
     # Master-SVG-Icon liegt laut app.py direkt neben den Modulen
     install -m644 io.github.wergosam.pachul.svg "$pkgdir/usr/share/$pkgname/"
