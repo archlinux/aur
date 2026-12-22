@@ -25,6 +25,7 @@ makedepends=(
 checkdepends=(powershell-pester-4)
 # YamlDotNet 5, the version platyPS is written for: its API changed a lot since, so it isn't
 # dotnet-yamldotnet. It's built into the module, like upstream's.
+# version: the one platyPS is written for
 _yamldotnetver=5.0.0
 source=("git+$url.git#tag=$pkgver"
   "git+https://github.com/aaubry/YamlDotNet.git#tag=v$_yamldotnetver"
