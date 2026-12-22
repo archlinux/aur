@@ -1,0 +1,28 @@
+pkgbase = bcache-tools-colyli-git
+	pkgdesc = Userspace tools for bcache, tracking Coly Li's upstream master (Git version)
+	pkgver = 1.1.r38.g506da7a
+	pkgrel = 1
+	url = https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	depends = util-linux-libs
+	depends = python
+	depends = gawk
+	optdepends = mkinitcpio: mkinitcpio initramfs integration
+	optdepends = dracut: dracut initramfs integration
+	provides = bcache-tools=1.1.r38.g506da7a
+	conflicts = bcache-tools
+	conflicts = bcache-tools-git
+	source = bcache-tools::git+https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools.git#branch=master
+	source = arch-makefile.patch
+	source = bcache-status-shebang.patch
+	source = dracut-export-cached.patch
+	source = initcpio-export-cached-deps.patch
+	b2sums = SKIP
+	b2sums = 122053a30a25cbd4b5f591e61ea60bf76fd43bca07e530ca2d3ff92f23b13f5a30dfd0a4d369f82e92211b5649ebe55d14b7bb1f6c16de87598e24e910e6df40
+	b2sums = 2d2ade91fe132252ac006fd5becaf1025c77baeebe3627050db7a77c83935e1eda0db5c9c518f84ac7c9b296821f15c906ebba4bcd8bfb8e2184cc8c3da01fbc
+	b2sums = 18275370963a0513829e615b836c8eb79edc9ffc836c175db6f3a50f20567e187906f309056264986a73591114ead1287c314892ccfb8e5b950361f802b3b7b3
+	b2sums = 32f604c8f3cfad8237e130bfea33136b4f31e6d6894c980bcf147a0cc0a9c3986384ef751583c9602025b464cc8c9ebb48543cb71dde6e0d5ae4c47986bbd585
+
+pkgname = bcache-tools-colyli-git

@@ -1,0 +1,10 @@
+--- a/dracut/module-setup.sh
++++ b/dracut/module-setup.sh
+@@ -29,6 +29,6 @@
+ }
+ 
+ install() {
+-    inst_multiple ${udevdir}/probe-bcache ${udevdir}/bcache-register
++    inst_multiple ${udevdir}/probe-bcache ${udevdir}/bcache-register ${udevdir}/bcache-export-cached /usr/bin/bcache-super-show /usr/bin/awk
+     inst_rules 69-bcache.rules
+ }

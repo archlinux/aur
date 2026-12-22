@@ -1,0 +1,11 @@
+--- a/initcpio/install
++++ b/initcpio/install
+@@ -2,6 +2,8 @@
+ build() {
+     add_module bcache
+     add_binary /usr/lib/udev/bcache-export-cached
++    add_binary /usr/bin/bcache-super-show
++    add_binary /usr/bin/awk
+     add_binary /usr/lib/udev/bcache-register
+     add_binary /usr/lib/udev/probe-bcache
+     add_file /usr/lib/udev/rules.d/69-bcache.rules
