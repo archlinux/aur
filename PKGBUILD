@@ -2,7 +2,7 @@
 
 pkgname=proton-authenticator-git
 _name=${pkgname%-git}
-pkgver=1.1.5.r59807.g23b362f
+pkgver=1.1.7.r72257.g7ea19be
 pkgrel=1
 pkgdesc='2FA app from Proton to securely sync and backup 2FA codes'
 arch=(x86_64)
@@ -18,7 +18,7 @@ depends=(cairo
          libgcc
          libsoup3
          webkit2gtk-4.1)
-makedepends=(cargo git jq nodejs-lts-jod yarn)
+makedepends=(cargo git jq nodejs pnpm)
 provides=($_name)
 conflicts=($_name)
 source=(ProtonWebClients::git+https://github.com/ProtonMail/WebClients.git
@@ -37,36 +37,37 @@ pkgver() {
 prepare() {
     cd ProtonWebClients
 
-    # Configure Yarn workspaces to build only authenticator instead of all applications
-    sed -i 's/"applications\/\*",/"applications\/authenticator",/' package.json
+    # Modify tauri build script to use --frozen flag for reproducible builds
+    sed -i 's/tauri build -v --no-bundle$/& -- --frozen/' \
+        applications/authenticator/tools/build.sh
 
-    export YARN_CACHE_FOLDER="$srcdir/.yarn-cache"
+    sed -i '/"preinstall":/d' package.json
+    sed -i '/^@protontech:registry=/d' .npmrc
+
     export SENTRYCLI_SKIP_DOWNLOAD=1
-    yarn install
+    pnpm install --frozen-lockfile --trust-lockfile \
+        --store-dir "$srcdir/.pnpm-store" --filter 'proton-authenticator...'
 
     cd applications/authenticator/src-tauri
     export RUSTUP_TOOLCHAIN=stable
-    cargo update
-    cargo fetch --target host-tuple
+    cargo fetch --locked --target host-tuple
 }
 
 build() {
     cd ProtonWebClients
 
-    # Fix ring crate LTO incompatibility with fat LTO objects
-    export CFLAGS="${CFLAGS} -ffat-lto-objects"
-    export CXXFLAGS="${CXXFLAGS} -ffat-lto-objects"
-
+    export CFLAGS+=" -ffat-lto-objects"
+    export CXXFLAGS+=" -ffat-lto-objects"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     export CARGO_PROFILE_RELEASE_DEBUG=true
-
-    yarn workspace proton-authenticator build:desktop
+    # build.sh adds devtools feature unless QA_BUILD=false
+    QA_BUILD=false pnpm --filter proton-authenticator run build:desktop
 }
 
 check() {
     cd ProtonWebClients
-    yarn workspace proton-authenticator test:ci
+    pnpm --filter proton-authenticator run test:ci
 }
 
 package() {
@@ -79,6 +80,6 @@ package() {
     install -Dm644 32x32.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/$_name.png"
     install -Dm644 64x64.png "$pkgdir/usr/share/icons/hicolor/64x64/apps/$_name.png"
     install -Dm644 128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/$_name.png"
-    install -Dm644 128x128@2x.png "$pkgdir/usr/share/icons/hicolor/128x128@2/apps/$_name.png"
+    install -Dm644 128x128@2x.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$_name.png"
     install -Dm644 icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_name.png"
 }
