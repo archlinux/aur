@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=yoink-bin
-pkgver=0.2.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='url > md'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('yoink')
 options=('!strip')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.zst::$url/releases/download/v$pkgver/yoink-linux-x64.tar.zst")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.zst::$url/releases/download/v$pkgver/yoink-linux-arm64.tar.zst")
-sha256sums_x86_64=('5d460579a5deabebdddaa43d2708760f0f29e40be2f8fef2e7af1aa478546549')
-sha256sums_aarch64=('f679a5fcc8a1df5fdc750d6388cfeba86ae121209fefa9a4447f7741c5ad23e8')
+sha256sums_x86_64=('95a0b5005e99f1628646d4b4949934b3ede18643a2dd9a569dd99e12f6f841e7')
+sha256sums_aarch64=('06adac6a74fd685edde9c61bb30fc5845f53c024e791706512d13fd3ef010f84')
 
 package() {
 	cd "$srcdir"
