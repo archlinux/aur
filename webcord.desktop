@@ -1,10 +1,12 @@
 [Desktop Entry]
 Name=WebCord
+StartupWMClass=WebCord
 Comment=A Discord client made with the Electron API
 GenericName=Internet Messenger
 Exec=webcord %U
 Icon=webcord
 Type=Application
+Terminal=false
 StartupNotify=true
 Categories=Network;InstantMessaging;
 

@@ -1,7 +1,7 @@
-_electron='electron43'
+_electron='electron45'
 
 pkgname=webcord
-pkgver=4.14.0
+pkgver=5.0.3
 pkgrel=1
 pkgdesc='A Discord client implemented directly without Discord API'
 arch=('any')
@@ -22,9 +22,9 @@ source=(
 )
 
 sha256sums=(
-    '0f64ccd749b2f40f25d09c62f1a4c62aaf8b97dd51787418910e55304e4b694a'
+    'ef728b8bf5c0c6c689fde11c7fd8b05689b76801be09d081805038b9ceeb9d8e'
     'c803c7227982fad22390a8d6d11f3707171d5e9b1a394731a6a07773eab75b1f'
-    'd64b06be4c431fdd41379e24461cecb4f93dbfac89a09ec727c9399e752b6bb9'
+    'ac76599fa5688f8d7f2649ad793eff5a2bca60b00ece9861fb11a615a19e6a68'
     'c41c46200b0dacf7d2ae3983e66bb9aad8314fdfc821f3ed559245ca205c087c'
 )
 
@@ -41,7 +41,7 @@ build() {
         --outdir='app'
         --minify
         --platform=node
-        --target=es2025
+        --target=es2022
     )
 
     local cjs=(
