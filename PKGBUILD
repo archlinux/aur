@@ -11,7 +11,7 @@
 # so slow machines can install and update without the multi-minute build.
 pkgname=komai-bin
 _pkgname=komai
-pkgver=2026.12.18.0
+pkgver=2026.12.22.0
 pkgrel=1
 pkgdesc="A fine Matrix chat app you can get to love (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ source_aarch64=("komai-${pkgver}-aarch64.AppImage::${_url_base}/komai-${pkgver}-
 # In-tree development keeps SKIP, matching the source komai PKGBUILD. The AUR
 # release process downloads the published AppImages and replaces these with
 # real sha256sums before pushing (see ../komai/README.md for the AUR workflow).
-sha256sums_x86_64=('ca4b7c7cdb47a5f2f9f148653aeb7bd556329b78de9ecbcaa0985763a4e132c5')
-sha256sums_aarch64=('fd7ef6feb0134392ff0c4018df1645d5e5a746db2108cbc5e72fe78b810c68ff')
+sha256sums_x86_64=('dddbbc76e09a8a649e09e63fde56704e22859cf894f9c9512ab19a818f455c52')
+sha256sums_aarch64=('566762bd32da68a803214d02c1bec8b0ef3c3a025cddea2f41dba5ad24b4f1bd')
 noextract=(
 	"komai-${pkgver}-x86_64.AppImage"
 	"komai-${pkgver}-aarch64.AppImage"
