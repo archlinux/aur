@@ -1,0 +1,23 @@
+pkgbase = mayoi
+	pkgdesc = A small, fast code editor written in Go with a native GPU-drawn UI (no webview, no Electron)
+	pkgver = 0.23.12
+	pkgrel = 1
+	url = https://github.com/sorrycc/Mayoi
+	install = mayoi.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	makedepends = jq
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = hicolor-icon-theme
+	optdepends = gtk-layer-shell: native Wayland layer-shell support
+	source = https://github.com/sorrycc/Mayoi/archive/refs/tags/v0.23.12.tar.gz
+	sha256sums = 323cc6e0b2463e7baa4e51a97c001d1e19684a229fc2385bdb43e8a234c1aec3
+	source_x86_64 = https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-amd64.so
+	sha256sums_x86_64 = b03722253ca1664665954c0c30d2c2f9f0d431fb20742258a9295927fa00ec74
+	source_aarch64 = https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-arm64.so
+	sha256sums_aarch64 = 95a991a78f200ddd4aae798c430f08d3122aedd991bdecdb190c4bbc66f446b4
+
+pkgname = mayoi
