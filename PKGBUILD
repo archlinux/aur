@@ -1,8 +1,8 @@
 # rootapp-bin
-# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 1.0.0 x86_64 AppImage, resolved against core+extra 2026-12-16
+# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 1.0.0 x86_64 AppImage, resolved against core+extra 2026-12-22
 pkgname=rootapp-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -155,11 +155,10 @@ EOF
 Type=Application
 Name=Root
 Comment=Root App is a new Discord alternative, designed for gaming communities and large online groups
-Exec=rootapp %U
+Exec=rootapp
 Icon=rootapp
 Terminal=false
 StartupWMClass=Root
 Categories=Network;InstantMessaging;
-MimeType=x-scheme-handler/rootapp;
 EOF
 }
