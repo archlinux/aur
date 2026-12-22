@@ -1,6 +1,6 @@
 pkgbase = schist
 	pkgdesc = Layered image editor with PSD and Affinity support
-	pkgver = 0.15.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Infrawrench/schist
 	arch = x86_64
@@ -8,10 +8,12 @@ pkgbase = schist
 	license = MIT
 	makedepends = cargo
 	makedepends = clang
+	makedepends = libgphoto2
 	makedepends = mold
 	depends = fontconfig
 	depends = freetype2
 	depends = hicolor-icon-theme
+	depends = libgphoto2
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
@@ -20,7 +22,7 @@ pkgbase = schist
 	depends = wayland
 	optdepends = libheif>=1.23.4: HEIC import
 	options = !lto
-	source = schist-0.15.0.tar.gz::https://github.com/Infrawrench/schist/archive/v0.15.0.tar.gz
-	sha256sums = ff11e4d29c47d6a8fe8736cb7efa6293894211b4f96cf9fca5bca9a0e7bb2585
+	source = schist-1.0.0.tar.gz::https://github.com/Infrawrench/schist/archive/v1.0.0.tar.gz
+	sha256sums = f026e89e0b98fe4c8f0d7321ac4ca2767bf2df9da95c72e9bc85965cb6601ee4
 
 pkgname = schist
