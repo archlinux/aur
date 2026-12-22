@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=lampbean-bin
-pkgver=0.7.1
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Personal ebook library and reader with local and server libraries"
 arch=('x86_64')
@@ -25,7 +25,7 @@ _tarball="Lampbean-${pkgver}-linux-x86_64.tar.gz"
 source=("$_tarball::https://github.com/ca-x/Lampbean/releases/download/v${pkgver}/${_tarball}"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/ca-x/Lampbean/v${pkgver}/LICENSE")
 noextract=("$_tarball")
-sha256sums=('0f05f036f9a5e4490583b83bb9777b4c3eca366ee072f15c59132e46fa276f5e'
+sha256sums=('dfb476f156c7fd6e665bc2798dc2aa59cd5067a9ff6090e43c349947a32d83e1'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
 
 package() {
