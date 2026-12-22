@@ -1,7 +1,7 @@
 pkgbase = codearts-agent-bin
 	pkgdesc = AI-powered coding assistant and IDE by Huawei Cloud
 	pkgver = 26.12.100
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codearts.huaweicloud.com/
 	arch = x86_64
 	arch = aarch64
