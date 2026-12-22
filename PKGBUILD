@@ -4,7 +4,7 @@ pkgname=(
   piko-gui-git
 )
 pkgbase=piko-git
-pkgver=1.1.0.r0.g84b520c
+pkgver=1.2.0.r1.g6510c0b
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -16,7 +16,6 @@ depends=(
   'libgcc'
   'libgpg-error'
   'libseccomp'
-  'polkit'
   'zstd'
 )
 makedepends=(
@@ -61,7 +60,7 @@ package_piko-git() {
   conflicts=("${pkgname%-git}")
 
   cd "${pkgbase%-git}"
-  just destdir="$pkgdir" _piko-copy _daemon-copy _updates-copy
+  just destdir="$pkgdir" _piko-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
@@ -72,12 +71,13 @@ package_piko-gui-git() {
     'gtk4'
     'libadwaita'
     'piko-git'
+    'polkit'
   )
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")
 
   cd "${pkgbase%-git}"
-   just destdir="$pkgdir" _gui-copy
+   just destdir="$pkgdir" _gui-copy _daemon-copy _updates-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
