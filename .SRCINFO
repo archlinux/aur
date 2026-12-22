@@ -1,6 +1,6 @@
 pkgbase = un-lock-git
 	pkgdesc = MiUnlockTool developed to retrieve encryptData(token) for Xiaomi devices for unlocking bootloader, It is compatible with all platforms.
-	pkgver = 1.7.5.r1.g43a80a8
+	pkgver = 1.7.6.r0.g7cebd13
 	pkgrel = 1
 	url = https://github.com/MiForge/MiUnlockTool
 	install = miunlocktool-git.install
