@@ -2,7 +2,7 @@
 
 pkgname=sda-gtk4-git
 _pkgname=sda-gtk4
-pkgver=0.1.0_r0_g8639739
+pkgver=0.1.0_r1_g83396ef
 pkgrel=1
 pkgdesc='Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (git version)'
 arch=('x86_64' 'aarch64')

@@ -1,6 +1,6 @@
 pkgbase = sda-gtk4-git
 	pkgdesc = Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (git version)
-	pkgver = 0.1.0_r0_g8639739
+	pkgver = 0.1.0_r1_g83396ef
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/selectdefaultapplication-gtk4
 	arch = x86_64
