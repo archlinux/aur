@@ -2,7 +2,7 @@
 # Contributor: Filipe Nascimento <flipee at tuta dot io>
 
 pkgname=aria2p
-pkgver=0.12.3
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Command-line tool and library to interact with an aria2c daemon process with JSON-RPC"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=('aria2: aria2c daemon'
             'python-asciimatics: interactive interface support'
             'python-pyperclip: interactive interface support')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('c9d505ae6363092b5ea558160b408677adba876c89a50f9129e7505965e56d00')
+sha256sums=('43a423883925c0fb4da72ca8635b2665faad175204d59b0da5b463517a5a3f09')
 
 build() {
     cd "${pkgname}-${pkgver}"
