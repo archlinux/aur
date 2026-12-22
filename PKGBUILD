@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=chaski-bin
 _pkgname=Chaski
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="A content aggregator that helps you focus on what matters."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/app-v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('c98753ae6c0ba4c0f3801282b8684a39828c85b7643440e594524f8ed74231f3')
+sha256sums=('6b70bbc517b34d48c4ca9dadaf5ecf9a6858cc5c050aa8351a1b1d7ed4751c9f')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/256x256@2/apps/${pkgname%-bin}.png"
