@@ -1,6 +1,6 @@
 pkgbase = defguard-client
 	pkgdesc = Defguard VPN Multi-Factor Authentication Desktop Client
-	pkgver = 2.2.3
+	pkgver = 2.2.4
 	pkgrel = 7
 	url = https://github.com/DefGuard/client
 	install = defguard-client.install
@@ -14,7 +14,7 @@ pkgbase = defguard-client
 	depends = pango
 	depends = webkit2gtk-4.1
 	depends = systemd-resolvconf
-	source_x86_64 = https://github.com/DefGuard/client/releases/download/v2.2.3/defguard-client_2.2.3_amd64.deb
-	sha256sums_x86_64 = 187a70403729b67e4d2b033326b83cea04883e8bc628dee1be621a66cb43870a
+	source_x86_64 = https://github.com/DefGuard/client/releases/download/v2.2.4/defguard-client_2.2.4_amd64.deb
+	sha256sums_x86_64 = dd92d517edfb53946a4464e9165bfd1a6f0728ca51af8c0532107d229e93baeb
 
 pkgname = defguard-client
