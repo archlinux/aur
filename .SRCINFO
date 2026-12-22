@@ -1,6 +1,6 @@
 pkgbase = minerva-fm
-	pkgdesc = Retro video game music radio for your terminal (SPC, VGM, NSF, MOD, and more)
-	pkgver = 0.1.1
+	pkgdesc = Retro video game music radio for your terminal (SPC, VGM, NSF, SID, MOD, and more)
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/allthemalware/MiNERVA-FM-Term
 	arch = x86_64
@@ -9,13 +9,15 @@ pkgbase = minerva-fm
 	license = LGPL-2.1-or-later
 	license = GPL-2.0-or-later
 	makedepends = cargo
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = alsa-lib
 	depends = libopenmpt
 	depends = libsidplayfp
 	options = !lto
 	options = !debug
-	source = minerva-fm-0.1.1.tar.gz::https://github.com/allthemalware/MiNERVA-FM-Term/archive/v0.1.1.tar.gz
-	sha256sums = c6fd037c1ae0e9774a600c3bcefbaf8e552097d67c2e2a5dc31293d38b940bcd
+	source = minerva-fm-0.2.0.tar.gz::https://github.com/allthemalware/MiNERVA-FM-Term/archive/v0.2.0.tar.gz
+	sha256sums = 74aed66c640f2edfd3bb984f6d1e4d5635e63cb9f9f4e6c2c1b0e6a4c3a4d08e
 
 pkgname = minerva-fm
