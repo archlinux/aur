@@ -1,0 +1,3 @@
+[nushell-plugin-hcl]
+source = "cratesio"
+cratesio = "nu_plugin_hcl"
