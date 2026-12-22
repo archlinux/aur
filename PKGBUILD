@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=r-rig
-pkgver=0.12.0 # renovate: datasource=github-releases depName=r-lib/rig
+pkgver=0.12.1 # renovate: datasource=github-releases depName=r-lib/rig
 pkgrel=1
 pkgdesc="The R Installation Manager"
 url="https://github.com/r-lib/rig"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/rig-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('13727fbc75121f21adc55c956bf01355db64908db094daae645f56646b38452d317f3578df022e281d8a20cdfef13ed11f842b746879717c86e482b376ca0c4b')
+sha512sums=('9f65e2170217f0a869d37f3dd5a8119c4ff6b323bb92773551b67b073e08683d94a4a1d9620c117c31c7c6619aee73db07f539b9ac6b68ac944d3eedd1a8ee4d')
