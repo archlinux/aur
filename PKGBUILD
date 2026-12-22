@@ -1,8 +1,8 @@
 # Maintainer: aevre <immort521+aur@gmail.com>
 
 pkgname=zaly
-pkgver=0.15.0
-pkgrel=2
+pkgver=0.16.0
+pkgrel=1
 _npmver=11.21.3
 pkgdesc='Terminal coding agent with instant resume and TypeScript plugins'
 arch=('x86_64' 'aarch64')
@@ -22,10 +22,8 @@ source=(
     "npm-${_npmver}.tgz::https://registry.npmjs.org/npm/-/npm-${_npmver}.tgz"
 )
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=(
-    'f4f7708787f81365d72a3ccf21bf6c156d6a5382d541a0c8787515fd00de8f4f'
-    'ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514'
-)
+sha256sums=('995618cee345716a7652f96db65a1965480c11bbde9c71dcc76d9f7fb2f69f9c'
+            'ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514')
 
 build() {
     node "${srcdir}/package/bin/npm-cli.js" install --global --prefix "${srcdir}/install" \
