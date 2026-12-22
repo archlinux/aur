@@ -1,18 +1,19 @@
 pkgbase = liblhdcv5
-	pkgdesc = AOSP LHDC v5 Bluetooth encoder library for Linux
-	pkgver = 0.1.1
+	pkgdesc = LHDC v5 Bluetooth encoder library
+	pkgver = 0.2
 	pkgrel = 1
 	url = https://github.com/DBeidachazi/liblhdcv5
 	arch = x86_64
 	license = Apache-2.0
-	makedepends = rust
-	makedepends = gcc
-	makedepends = make
+	license = BSD-3-Clause
+	license = MIT
+	license = Unicode-3.0
 	makedepends = git
+	makedepends = rust
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = liblhdcv5.so
-	source = git+https://github.com/DBeidachazi/liblhdcv5.git#tag=v0.1.1
-	sha256sums = SKIP
+	source = git+https://github.com/DBeidachazi/liblhdcv5#tag=v0.2
+	b2sums = e463ecbffbcfdf90a0b6ed5eb76aeff197fd23369bb9ca04fa1b9d39909c10c0a026db3ee7f140eed19b8a8a52f0354fd51ac76014048f4c6a3fc286b777103e
 
 pkgname = liblhdcv5
