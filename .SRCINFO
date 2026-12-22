@@ -1,0 +1,18 @@
+pkgbase = lisette-bin
+	pkgdesc = Little language inspired by Rust that compiles to Go (prebuilt)
+	pkgver = 0.13.2
+	pkgrel = 1
+	url = https://github.com/ivov/lisette
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = go
+	optdepends = git: create a repository in new projects
+	provides = lisette=0.13.2
+	conflicts = lisette
+	source_x86_64 = lisette-0.13.2-x86_64.tar.xz::https://github.com/ivov/lisette/releases/download/lisette-v0.13.2/lisette-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = b0dab56576addde7f0d1839b72155ea3b11a911d6ec6e6c869d20b8e7c843e05
+	source_aarch64 = lisette-0.13.2-aarch64.tar.xz::https://github.com/ivov/lisette/releases/download/lisette-v0.13.2/lisette-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 33e7c4a1e97f697e0b35ecfae49cce8c3f23ebe51324b438ab97ea3fe773b76e
+
+pkgname = lisette-bin
