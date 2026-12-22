@@ -1,6 +1,6 @@
 pkgbase = auren
 	pkgdesc = Voice assistant for Omarchy: say what you want, and it uses your desktop
-	pkgver = 0.1.15
+	pkgver = 0.1.16
 	pkgrel = 1
 	url = https://github.com/kvm404/Auren
 	install = auren.install
@@ -24,7 +24,7 @@ pkgbase = auren
 	optdepends = yay: update Auren from its bar panel
 	options = !strip
 	options = !debug
-	source = auren-0.1.15.tar.gz::https://github.com/kvm404/Auren/archive/refs/tags/v0.1.15.tar.gz
-	sha256sums = 7e90d60d4fa7d5d92f9be8cb6a0f3cc0ba8cd37f9c8fdfc02b95a0744f19ce81
+	source = auren-0.1.16.tar.gz::https://github.com/kvm404/Auren/archive/refs/tags/v0.1.16.tar.gz
+	sha256sums = 0f91412c3b716d662994e5a34495bb34fdd80cc4f0de41d2928b00a4724a49e4
 
 pkgname = auren
