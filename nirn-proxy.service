@@ -1,0 +1,44 @@
+[Unit]
+Description=nirn-proxy for Discord
+
+[Service]
+DynamicUser=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+AmbientCapabilities=
+#PrivateNetwork=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+PrivateMounts=yes
+SystemCallArchitectures=native
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+ProtectHostname=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictRealtime=yes
+ProtectSystem=strict
+ProtectProc=invisible
+ProcSubset=pid
+ProtectHome=yes
+PrivateUsers=yes
+PrivateTmp=yes
+UMask=0077
+SystemCallFilter=~@swap @resources @reboot @raw-io @privileged @obsolete @mount @module @debug @cpu-emulation @clock
+ReadOnlyPaths=/usr/local/bin/
+LimitNOFILE=32768
+
+EnvironmentFile=-/etc/conf.d/nirn-proxy.conf
+
+Type=simple
+ExecStart=/usr/bin/nirn-proxy
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

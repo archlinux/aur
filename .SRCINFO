@@ -1,0 +1,23 @@
+pkgbase = nirn-proxy-git
+	pkgdesc = Distributed transparent REST proxy for the Discord API
+	pkgver = r213.1a5ae4c
+	pkgrel = 1
+	url = https://github.com/davfsa/nirn-proxy
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	arch = armv7
+	license = GPL3
+	makedepends = go>=1.25
+	makedepends = git
+	provides = nirn-proxy
+	conflicts = nirn-proxy
+	backup = etc/conf.d/nirn-proxy.conf
+	source = git+https://github.com/davfsa/nirn-proxy.git
+	source = nirn-proxy.conf
+	source = nirn-proxy.service
+	sha512sums = SKIP
+	sha512sums = aef88b627e671155bea7f4d827e6ae6a54555e9e593b8256cf3924969e57e5ba59de4bd8f8ada72a814164606301dcecaed897ffddf0ceab6eaff91520844a1f
+	sha512sums = cff21909364c33c6d182347ab08f8070518eea85eae645d0ed4432ab70474e5bb6d946d5fc216163d5f208497a09db684f5b5491fb8e62ce4100098d972dbb80
+
+pkgname = nirn-proxy-git
