@@ -1,6 +1,6 @@
 # Maintainer: Yuval Adam <aur@yuv.al>
 pkgname=spill-bin
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc='BitTorrent engine and daemon for modern swarms (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             '48eff72045dc86fc4a8ab0e45186aadef232d03a71029e74ac42b272824968e1'
             'e5cddcf77a8f559c7e391e903902d4a8f3bb73cd6df05cf5f7b6865a4ad63d11'
             '4f05efc9f70af7a4492e7dff0526d1f7d8eb6f7d8543efba0bfba62e38ac27ec')
-sha256sums_x86_64=('c18d50b5912a1a576809f34eef1530130d82ad5e19e1f5d81ce1ab2eaea0ac8d')
-sha256sums_aarch64=('dea8223812c3fba3cc10f2621d19044bed6b95fe02790ed2885d5641d72d63c7')
+sha256sums_x86_64=('3a36ac5f825ca6d07e97dbd5f719b619e8f6d5b3ad60355a6e18a841ef6e8cf7')
+sha256sums_aarch64=('7f82ff5db94ce491657023dbac204ee5f33de42836be8186b51a953bc942402e')
 
 package() {
   install -Dm755 spill "$pkgdir/usr/bin/spill"
