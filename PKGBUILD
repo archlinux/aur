@@ -1,8 +1,8 @@
-# Maintainer: Paulo Fino <somepaulo@duck.com>
+# Maintainer: Paulo Fino <somepaulo>
 
 pkgname=scribe-git
 _pkgname=scribe
-pkgver=0.3.20.r0.g8fa7390
+pkgver=0.4.0.r3.g54358c2
 pkgrel=1
 pkgdesc='A native GNOME Markdown editor that renders your document as you type (development version)'
 arch=('x86_64')
@@ -23,6 +23,11 @@ depends=(
   'pango'
 )
 makedepends=('cargo' 'gettext' 'git' 'pkgconf')
+optdepends=(
+  'gvfs: opening and saving documents over SFTP'
+  'gvfs-dnssd: opening and saving documents over WebDAV'
+  'gvfs-smb: opening and saving documents over SMB/CIFS'
+)
 provides=("scribe=$pkgver")
 conflicts=('scribe' 'scribe-bin')
 
@@ -68,8 +73,6 @@ package() {
   install -Dm644 data/io.github.gnacho.Scribe.gschema.xml \
     "$pkgdir/usr/share/glib-2.0/schemas/io.github.gnacho.Scribe.gschema.xml"
 
-  # Include the application and action icons, including symbolic/apps.
-  # Never install a private hicolor index.theme over the system theme.
   for icon in data/icons/hicolor/*/*/*.svg; do
     install -Dm644 "$icon" \
       "$pkgdir/usr/share/icons/hicolor/${icon#data/icons/hicolor/}"
