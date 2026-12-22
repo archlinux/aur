@@ -1,0 +1,20 @@
+pkgbase = versitygw-git
+	pkgdesc = S3 object storage server for a filesystem (git version)
+	pkgver = r3357.2571bb0
+	pkgrel = 1
+	url = https://github.com/versity/versitygw
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	depends = bash
+	provides = versitygw
+	conflicts = versitygw
+	backup = etc/versitygw.d/example.conf
+	backup = etc/versitygw.d/example-iam.conf
+	source = versitygw::git+https://github.com/versity/versitygw.git
+	sha256sums = SKIP
+
+pkgname = versitygw-git
