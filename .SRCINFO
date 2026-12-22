@@ -1,6 +1,6 @@
 pkgbase = warp-terminal-oss-bin
 	pkgdesc = Warp, the Rust-based terminal for developers and teams (OSS build, prebuilt binary)
-	pkgver = r2845.1250905
+	pkgver = r2852.576c20c
 	pkgrel = 1
 	url = https://github.com/leozeli/warp-terminal-oss-aur
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = warp-terminal-oss-bin
 	optdepends = kdialog: for file dialogs in KDE
 	optdepends = org.freedesktop.secrets: for securely storing passwords
 	options = !strip
-	source = warp-terminal-oss-r2845.1250905-x86_64.tar.gz::https://github.com/leozeli/warp-terminal-oss-aur/releases/download/r2845.1250905/warp-terminal-oss-x86_64.tar.gz
-	sha256sums = 8df798b1f8f0f39bcf4aa138ccb80609007b355a4a9e2d3138c9fb984af17b52
+	source = warp-terminal-oss-r2852.576c20c-x86_64.tar.gz::https://github.com/leozeli/warp-terminal-oss-aur/releases/download/r2852.576c20c/warp-terminal-oss-x86_64.tar.gz
+	sha256sums = af72bccb4ad58e2303a58f6558890fa4061864c1b700005c62152e7c613aac54
 
 pkgname = warp-terminal-oss-bin
