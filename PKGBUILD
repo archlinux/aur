@@ -1,7 +1,7 @@
 # Maintainer: BANANASJIM <77719403+BANANASJIM@users.noreply.github.com>
 
 pkgname=bitwig-agent
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Thin MCP/CLI bridge and controller extension for Bitwig Studio'
 arch=('any')
@@ -18,8 +18,8 @@ optdepends=('bitwig-studio: native host; private APIs require exact-JAR-gated 6.
 source=("${url}/releases/download/v${pkgver}/bitwig_agent-${pkgver}.tar.gz"
         "BitwigAgent-${pkgver}.bwextension::${url}/releases/download/v${pkgver}/BitwigAgent.bwextension")
 noextract=("BitwigAgent-${pkgver}.bwextension")
-sha256sums=('643234be189d20994ace38cbbf5c56649569560115a4b90eeac635e9e0964013'
-            '9f05ea0b86d4536f54f5f8ef5395435f9f8e8dd659026b750f5f989e3437aaf4')
+sha256sums=('249581481a34413ffb22e849a413b2b16b6407bb8e355bb40195ae6dd100db75'
+            'edd4b8443f353ee1ace9c2434b27038394c3b2feb2a7a0d22610ea0aaee8ecd9')
 
 build() {
     cd "bitwig_agent-${pkgver}"
