@@ -1,0 +1,26 @@
+pkgbase = kudari-cosmic-git
+	pkgdesc = A drop-down terminal for the COSMIC desktop (newest state of main)
+	pkgver = 0.10.0.r0.gd5fa494
+	pkgrel = 1
+	url = https://github.com/MarcJose/kudari
+	arch = x86_64
+	license = MIT AND Apache-2.0 AND MPL-2.0
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = libgcc
+	depends = libxkbcommon
+	depends = wayland
+	depends = libglvnd
+	depends = hicolor-icon-theme
+	optdepends = vulkan-driver: draw with the graphics card
+	optdepends = xdg-desktop-portal-cosmic: choose files
+	optdepends = xdg-desktop-portal-gtk: print
+	provides = kudari-cosmic=0.10.0.r0.gd5fa494
+	conflicts = kudari-cosmic
+	options = !debug
+	source = git+https://github.com/MarcJose/kudari.git
+	sha256sums = SKIP
+
+pkgname = kudari-cosmic-git
