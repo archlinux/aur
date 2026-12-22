@@ -1,6 +1,6 @@
 pkgbase = septabee
 	pkgdesc = A DAW built around audio rate parameter modulation and a ridiculous amount of optimization.
-	pkgver = B_T37
+	pkgver = B_T38
 	pkgrel = 1
 	url = https://septabee.nekoweb.org
 	install = septabee.install
@@ -12,9 +12,9 @@ pkgbase = septabee
 	optdepends = libpipewire: Audio playback via pipewire
 	options = !debug
 	options = !strip
-	source = septabee_linux_B_T37-1.7z::https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_B_T37.7z
+	source = septabee_linux_B_T38-1.7z::https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_B_T38.7z
 	source = septabee.desktop
-	sha256sums = e759a244ca4558f1cded1a732d3f4b8cdf4fd51a64f65cc88307acb9a33e57e9
+	sha256sums = c96bf04527d6b1b95833b4afa5826bce3c71d60985cdccb8f41edc46ca9a2e17
 	sha256sums = e3b414eb7a8fa5d0b565873cb4753b79dac456e7d0b4e9bc25f1305bcf036734
 
 pkgname = septabee
