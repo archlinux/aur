@@ -3,14 +3,14 @@
 
 pkgname=proton-mail
 pkgver=1.17.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Proton official desktop application for Proton Mail and Proton Calendar'
 arch=(any)
 url=https://proton.me/mail
 license=(GPL-3.0-or-later)
 _electron=electron43
 depends=(bash $_electron hicolor-icon-theme)
-makedepends=(jq nodejs pnpm)
+makedepends=(jq 'nodejs>=26.15.0' pnpm)
 source=(https://github.com/ProtonMail/WebClients/archive/proton-inbox-desktop@$pkgver/$pkgname-$pkgver.tar.gz
         proton-mail.desktop
         proton-mail.sh)

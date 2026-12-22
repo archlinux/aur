@@ -1,12 +1,12 @@
 pkgbase = proton-mail
 	pkgdesc = Proton official desktop application for Proton Mail and Proton Calendar
 	pkgver = 1.17.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://proton.me/mail
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = jq
-	makedepends = nodejs
+	makedepends = nodejs>=26.15.0
 	makedepends = pnpm
 	depends = bash
 	depends = electron43
