@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp
-pkgver=0.24.0
+pkgver=0.30.4
 pkgrel=1
 pkgdesc='Mount and forward local MCP services over HTTPS'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('systemd: system and user service management'
 # Cargo applies Rust LTO. Avoid applying makepkg's C LTO to ring.
 options=('!debug' '!lto')
 source=("$url/releases/download/v$pkgver/ssmcp-$pkgver-source.tar.gz")
-sha256sums=('c2a7a93eb92c9ab2b8bd41c9c99e77f6c36b12c295ac3868d9c0ebf8735f22a3')
+sha256sums=('04241f3a7f70a3742341945690530ad7ccf667466c4b1267b4619fa370285b59')
 
 prepare() {
   cd "$srcdir/ssmcp-$pkgver"
@@ -32,12 +32,21 @@ check() {
   cargo test --frozen --target-dir target
 }
 
+# The tagged 0.30.1 editor referenced a removed completion table.
+if [[ $pkgver == 0.30.1 ]]; then
+  source+=("ConfigSyntax-$pkgver.js::https://raw.githubusercontent.com/LIghtJUNction/ssmcp/03dc6df17b7a83a33e8527cea71359d8584230a8/packaging/omarchy/ConfigSyntax.js")
+  sha256sums+=('bdf1b74bfa5abf00f34c22ecc1176840cfba4a60326af0aaf107203998a36848')
+fi
+
 package() {
   cd "$srcdir/ssmcp-$pkgver"
   install -Dm755 target/release/ssmcp "$pkgdir/usr/bin/ssmcp"
   install -Dm755 target/release/ssmcpd "$pkgdir/usr/bin/ssmcpd"
   make install-systemd PREFIX=/usr DESTDIR="$pkgdir"
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy" packaging/omarchy/*.{qml,js,json}
+  if [[ $pkgver == 0.30.1 ]]; then
+    install -Dm644 "$srcdir/ConfigSyntax-$pkgver.js" "$pkgdir/usr/share/ssmcp/omarchy/ConfigSyntax.js"
+  fi
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy/i18n" packaging/omarchy/i18n/*.json
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/mcpfs" vendor/mcpfs/LICENSE vendor/mcpfs/NOTICE vendor/mcpfs/README.ssmcp.md
