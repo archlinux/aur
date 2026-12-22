@@ -1,6 +1,6 @@
 pkgbase = mdschema-bin
 	pkgdesc = Validate Markdown files against a declarative schema
-	pkgver = 0.17.1
+	pkgver = 0.17.2
 	pkgrel = 1
 	url = https://github.com/jackchuka/mdschema
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mdschema-bin
 	provides = mdschema
 	conflicts = mdschema
 	options = !debug
-	source_x86_64 = mdschema-bin-0.17.1-x86_64.tar.gz::https://github.com/jackchuka/mdschema/releases/download/v0.17.1/mdschema_0.17.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = df6942e05e9181b1c06155d81bb7206a09444e9505e23730bf437d3c833bb230
-	source_aarch64 = mdschema-bin-0.17.1-aarch64.tar.gz::https://github.com/jackchuka/mdschema/releases/download/v0.17.1/mdschema_0.17.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = b649cd8076884b457e6d55cdf856ed25aadaa6fc3050ad67670b125b3276947d
+	source_x86_64 = mdschema-bin-0.17.2-x86_64.tar.gz::https://github.com/jackchuka/mdschema/releases/download/v0.17.2/mdschema_0.17.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = cd0db6d4be572630c516194fa08c5c8d2f18cf61ec8385e85db5a6917006c866
+	source_aarch64 = mdschema-bin-0.17.2-aarch64.tar.gz::https://github.com/jackchuka/mdschema/releases/download/v0.17.2/mdschema_0.17.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4db4f10221ec7897a75bbdd852193a1e8fc1e02a20cf3073c059477c7d3357ba
 
 pkgname = mdschema-bin
