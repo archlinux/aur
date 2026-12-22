@@ -1,6 +1,6 @@
 pkgbase = zephyr-clash-bin
 	pkgdesc = A modern Mihomo GUI client
-	pkgver = 2.6.3
+	pkgver = 2.6.4
 	pkgrel = 1
 	url = https://github.com/Juwan-Hwang/Zephyr
 	install = zephyr-clash-bin.install
@@ -20,7 +20,7 @@ pkgbase = zephyr-clash-bin
 	conflicts = zephyr-clash
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Juwan-Hwang/Zephyr/releases/download/v2.6.3/Zephyr_2.6.3_linux-x86_64-full.deb
-	sha256sums_x86_64 = 7f0c9fdc658b724fb0eecdd45bd526acbf4f62f9c48626564fb5d5a377353f2f
+	source_x86_64 = zephyr-clash-bin-2.6.4-1.deb::https://github.com/Juwan-Hwang/Zephyr/releases/download/v2.6.4/Zephyr_2.6.4_linux-x86_64-full.deb
+	sha256sums_x86_64 = 3083a63c35f17857d01210af883c9fe7f022f97ac2a2a9db4b9ab5f3459faba4
 
 pkgname = zephyr-clash-bin
