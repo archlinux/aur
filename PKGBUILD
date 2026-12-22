@@ -14,7 +14,7 @@ optdepends=('ffmpeg: merge video and audio when downloading')
 makedepends=('go')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c4e8482e8edaf0bd156cdf2f8a9c927c31e8ea764e030c343a02914c84b4f10e')
+sha256sums=('fb520aad99f8c0e89ca5715841a32c1aed449f2083642b07109ed6ee55a761e0')
 
 prepare() {
   cd "$pkgname-$pkgver"
