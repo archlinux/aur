@@ -1,0 +1,78 @@
+diff --git a/GPU_BACKEND/h2_gpu/device_gemm.cu b/GPU_BACKEND/h2_gpu/device_gemm.cu
+index cefacc6..ca0ebda 100644
+--- a/GPU_BACKEND/h2_gpu/device_gemm.cu
++++ b/GPU_BACKEND/h2_gpu/device_gemm.cu
+@@ -24,6 +24,12 @@
+ // (the B fragment read at k ^ 1).  Two DMMAs a fragment pair, real and
+ // imaginary accumulators apart.
+ 
++// Before sm_80, which has neither DMMA nor cp.async, the helpers below do the
++// same with ordinary instructions: DMMA as fused multiply-adds in the same k
++// order on fragments exchanged by warp shuffles (the results are the same to
++// the bit), cp.async as a load and a store that are complete at the next
++// barrier.
++
+ #include "device_kernels.hpp"
+ 
+ #include <stdexcept>
+@@ -38,27 +44,59 @@ constexpr int kBK = 16;
+ constexpr int kStages = 3;
+ constexpr int kPitch = kBK + 4;  // doubles per shared row
+ 
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ < 800
++#define FMM_GPU_NO_DMMA 1
++#endif
++
+ // d += a * b on one 8 x 8 x 4 product (fragment layouts of mma.m8n8k4.f64:
+ // a = A[lane / 4][lane % 4], b = B[lane % 4][lane / 4],
+ // d = D[lane / 4][2 (lane % 4) + {0, 1}]).
+ __device__ __forceinline__ void dmma(double (&d)[2], double a, double b) {
++#ifdef FMM_GPU_NO_DMMA
++    const int lane = threadIdx.x & 31;
++    const int row = lane >> 2, col = 2 * (lane & 3);
++#pragma unroll
++    for (int p = 0; p < 4; ++p) {
++        const double ap = __shfl_sync(0xffffffffu, a, 4 * row + p);
++        d[0] = fma(ap, __shfl_sync(0xffffffffu, b, 4 * col + p), d[0]);
++        d[1] = fma(ap, __shfl_sync(0xffffffffu, b, 4 * (col + 1) + p), d[1]);
++    }
++#else
+     asm("mma.sync.aligned.m8n8k4.row.col.f64.f64.f64.f64 {%0, %1}, {%2}, {%3}, {%0, %1};\n"
+         : "+d"(d[0]), "+d"(d[1])
+         : "d"(a), "d"(b));
++#endif
+ }
+ 
+ // 8 bytes global -> shared, zero-filled when !valid (src is then not read).
+ __device__ __forceinline__ void cp_async8(unsigned dst, const double* src, bool valid) {
++#ifdef FMM_GPU_NO_DMMA
++    *static_cast<double*>(__cvta_shared_to_generic(dst)) = valid ? *src : 0.0;
++#else
+     asm volatile("cp.async.ca.shared.global [%0], [%1], 8, %2;\n" ::"r"(dst), "l"(src), "r"(valid ? 8 : 0));
++#endif
+ }
+ // 16 bytes global -> shared (one complex value), zero-filled when !valid.
+ __device__ __forceinline__ void cp_async16(unsigned dst, const void* src, bool valid) {
++#ifdef FMM_GPU_NO_DMMA
++    const double* from = static_cast<const double*>(src);
++    double* to = static_cast<double*>(__cvta_shared_to_generic(dst));
++    to[0] = valid ? from[0] : 0.0;
++    to[1] = valid ? from[1] : 0.0;
++#else
+     asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;\n" ::"r"(dst), "l"(src), "r"(valid ? 16 : 0));
++#endif
++}
++__device__ __forceinline__ void cp_async_commit() {
++#ifndef FMM_GPU_NO_DMMA
++    asm volatile("cp.async.commit_group;\n" ::);
++#endif
+ }
+-__device__ __forceinline__ void cp_async_commit() { asm volatile("cp.async.commit_group;\n" ::); }
+ template<int kPending>
+ __device__ __forceinline__ void cp_async_wait() {
++#ifndef FMM_GPU_NO_DMMA
+     asm volatile("cp.async.wait_group %0;\n" ::"n"(kPending));
++#endif
+ }
+ 
+ template<int BM, int WM, int WN>

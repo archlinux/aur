@@ -2,13 +2,15 @@
 
 _name=ButterflyPACK
 pkgname=butterflypack-cuda
-pkgver=5.0.0
-pkgrel=2
+pkgver=5.1.0
+pkgrel=1
 pkgdesc="Mathematical software for rapidly solving large-scale dense linear systems with butterfly and low-rank compression (with CUDA)"
 arch=('x86_64')
 url="https://github.com/liuyangzhuan/$_name"
 license=('BSD-3-Clause-LBNL')
-depends=('glibc'
+depends=('python'
+         'python-numpy'
+         'glibc'
          'libgcc'
          'libgfortran'
          'libgomp'
@@ -19,12 +21,12 @@ depends=('glibc'
          'scalapack'
          'zfp'
          'fftw'
-         'python'
-         'python-numpy'
          'arpack'
          'parsec-cuda'
          'magma-cuda'
-         'cuda')
+         'cuda'
+         'nvidia-utils'
+         'nccl')
 makedepends=('cmake'
              'gcc-fortran'
              'pybind11')
@@ -33,21 +35,13 @@ provides=("butterflypack=$pkgver")
 conflicts=('butterflypack')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'magma-offset-precisions.patch'
-        'parsec-cmake-config.patch'
-        'redistribute-empty-1d-block.patch')
-sha256sums=('9a6ba1685b0181851faba3f020285893c61318f6abcfca2309cc26703485ecf5'
+        'device-gemm-before-sm80.patch')
+sha256sums=('2da6962ae22cd1f136cf2b2982b6789f561bb455fadeb97c5b9df068f1139112'
             '1a9c3789fd0698b8d12b65efdb76679f4010a42e33b15cfad0c199ac6a90537e'
-            '03ca84d89dc4678f2cd9f3a12829aa6d4abeddc5adc2a3e06446116cd31ea17f'
-            'ece23da8051902b4c2ea50ccf46b99a9011333a0e5c09030ca3f9d8067e10bc6')
+            'fac301ac1b659822a464024bf874772c6f785e4990bd54a1f1c208c8618e8feb')
 
 prepare() {
   cd "$_name-$pkgver"
-  # Look for PaRSEC in the installed CMake config, since libbutterflypack links PaRSEC::parsec publicly
-  patch -Np1 -i ../parsec-cmake-config.patch
-  # Allocate the 1D buffer on ranks that own no rows too, since passing it unallocated to pgemr2df90 makes gfortran pack it from an undefined descriptor (endless loop in STRUMPACK's SPARSE_HODLR_mpi_1)
-  patch -Np1 -i ../redistribute-empty-1d-block.patch
-  # Don't install the example programs into /usr/lib/EXAMPLE
-  sed -i '/^install(TARGETS .* RUNTIME DESTINATION "${CMAKE_INSTALL_LIBDIR}\/EXAMPLE")/d' EXAMPLE/CMakeLists.txt
   # Install the Python interface into site-packages instead of /usr/lib
   sed -i '/install(TARGETS butterflypack_python/,/)/s/${CMAKE_INSTALL_LIBDIR}/${Python_SITEARCH}/;/FILES ${PY_SCRIPTS}/,/)/s/${CMAKE_INSTALL_LIBDIR}/${Python_SITEARCH}/' SRC/CMakeLists.txt
   # Load the Python interface's library from the module's own directory
@@ -56,11 +50,46 @@ prepare() {
   patch -Np1 -i ../magma-offset-precisions.patch
   # MAGMA single precision uses sizeof_float, which MAGMA_utilities.f90 calls sizeof_real
   grep -rlZ sizeof_float . | xargs -0 sed -i 's/sizeof_float/sizeof_real/g'
+  # Replace the FP64 tensor-core and cp.async instructions of the GPU backend's GEMM with ordinary ones before sm_80, which doesn't have them (ptxas stops on sm_75)
+  patch -Np1 -i ../device-gemm-before-sm80.patch
+  # Make the is_complex_scalar specialization inline, since GCC 16 exports it from every object that includes the header (multiple definitions when linking)
+  sed -i 's/^template<> constexpr bool is_complex_scalar/template<> inline constexpr bool is_complex_scalar/' GPU_BACKEND/gpu_common/device_scalar.hpp
 }
 
 build() {
   cd "$_name-$pkgver"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DBUILD_SHARED_LIBS=ON -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpifort -Denable_mpi=ON -Denable_openmp=ON -Denable_toplevel_openmp=ON -Denable_parsec=ON -Denable_python=ON -Denable_fftw=ON -DTPL_BLAS_LIBRARIES=/usr/lib/libblas.so -DTPL_LAPACK_LIBRARIES=/usr/lib/liblapack.so -DTPL_SCALAPACK_LIBRARIES=/usr/lib/libscalapack.so -DTPL_ZFP_LIBRARIES="/usr/lib/libzFORp.so;/usr/lib/libzfp.so" -DTPL_ZFP_INCLUDE=/usr/include -DCUDAToolkit_ROOT=/opt/cuda -DTPL_ARPACK_LIBRARIES="/usr/lib/libparpack.so;/usr/lib/libarpack.so" -DTPL_MAGMA_LIBRARIES="/opt/cuda/targets/x86_64-linux/lib/libmagma.so;/opt/cuda/targets/x86_64-linux/lib/libcudart.so;/opt/cuda/targets/x86_64-linux/lib/libcublas.so;/opt/cuda/targets/x86_64-linux/lib/libcusparse.so" -DCMAKE_C_FLAGS="$CFLAGS -I/opt/cuda/targets/x86_64-linux/include" -DCMAKE_Fortran_FLAGS="$FFLAGS -ftrampoline-impl=heap" -Wno-dev
+  local _cmake_options=(-DCMAKE_INSTALL_PREFIX=/usr
+                        -DCMAKE_BUILD_TYPE=None
+                        -DBUILD_SHARED_LIBS=ON
+                        -DCMAKE_C_COMPILER=mpicc
+                        -DCMAKE_CXX_COMPILER=mpicxx
+                        -DCMAKE_Fortran_COMPILER=mpifort
+                        -Denable_mpi=ON
+                        -Denable_openmp=ON
+                        -Denable_toplevel_openmp=ON
+                        -Denable_parsec=ON
+                        -Denable_python=ON
+                        -Denable_fftw=ON
+                        -Denable_examples=OFF
+                        -DTPL_BLAS_LIBRARIES=/usr/lib/libblas.so
+                        -DTPL_LAPACK_LIBRARIES=/usr/lib/liblapack.so
+                        -DTPL_SCALAPACK_LIBRARIES=/usr/lib/libscalapack.so
+                        "-DTPL_ZFP_LIBRARIES=/usr/lib/libzFORp.so;/usr/lib/libzfp.so"
+                        -DTPL_ZFP_INCLUDE=/usr/include
+                        -DCUDAToolkit_ROOT=/opt/cuda
+                        -DCMAKE_CUDA_COMPILER=/opt/cuda/bin/nvcc
+                        -DCMAKE_CUDA_ARCHITECTURES=all
+                        -Denable_h2_gpu=ON
+                        -DTPL_H2_MAGMA_LIBRARIES=/opt/cuda/targets/x86_64-linux/lib/libmagma.so
+                        -DTPL_H2_MAGMA_INCLUDE_DIRS=/opt/cuda/targets/x86_64-linux/include
+                        -DTPL_NCCL_LIBRARIES=/usr/lib/libnccl.so
+                        -DTPL_NCCL_INCLUDE_DIRS=/usr/include
+                        "-DTPL_ARPACK_LIBRARIES=/usr/lib/libparpack.so;/usr/lib/libarpack.so"
+                        "-DTPL_MAGMA_LIBRARIES=/opt/cuda/targets/x86_64-linux/lib/libmagma.so;/opt/cuda/targets/x86_64-linux/lib/libcudart.so;/opt/cuda/targets/x86_64-linux/lib/libcublas.so;/opt/cuda/targets/x86_64-linux/lib/libcusparse.so"
+                        "-DCMAKE_C_FLAGS=$CFLAGS -I/opt/cuda/targets/x86_64-linux/include"
+                        "-DCMAKE_Fortran_FLAGS=$FFLAGS -ftrampoline-impl=heap"
+                        -Wno-dev)
+  cmake -S . -B build "${_cmake_options[@]}"
   cmake --build build
 }
 
