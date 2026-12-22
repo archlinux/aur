@@ -11,7 +11,7 @@
 #   gpg --fingerprint barrydeen@protonmail.com  # verify fingerprint
 
 pkgname=scruple-bin
-pkgver=0.0.7
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Scruple (XSL / ℈) — minimalist, post-quantum (SQIsign + RandomX) UTXO cryptocurrency node and desktop wallet"
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=(
   "SHA256SUMS.txt.asc::${url}/releases/download/v${pkgver}/SHA256SUMS.txt.asc"
 )
 sha256sums=(
-  '2dbf25a81fc386fcda0fc2d8cf9a8a26376a7def7757eed71671279b56ac2d02'
+  '00b36de240ea84d71ecac92bfb210f9970f4fa134da1c58c86c6dc80d39d9ddd'
   'SKIP'
   'SKIP'
 )
