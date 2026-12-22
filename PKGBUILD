@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=kuraokami-git
-pkgver=r95.fb675df
+pkgver=r97.d2c2393
 pkgrel=1
 pkgdesc="Tiny, fast, power-friendly, animation-focused GPU terminal emulator written in Odin"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('zsh: built-in shell integration and preset (recommended)'
             'fastfetch: system info in the first tab'
             'libnotify: desktop notifications (OSC 9/777, finished commands)'
             'xdg-utils: open links with Ctrl+click'
-            'sqlite: opencode and Antigravity data in the agent panel')
+            'sqlite: opencode, Codex and Antigravity data in the agent panel')
 provides=('kuraokami')
 conflicts=('kuraokami')
 # The Odin compiler is pinned to the release kuraokami is developed with
