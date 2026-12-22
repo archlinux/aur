@@ -1,12 +1,13 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=pear-music-bin
-pkgver=0.1+git62.adc86b1
+pkgver=0.1+git117.848d92c
 pkgrel=1
 pkgdesc='Independent Apple Music client for Wayland with live radio, music videos and local playback'
 arch=('x86_64')
 url='https://github.com/novesce/pear-music'
 license=('GPL-3.0-only' 'MIT' 'OFL-1.1' 'IJG' 'Zlib')
-depends=('ca-certificates' 'curl' 'dbus' 'ffmpeg' 'freetype2' 'glibc' 'gnupg' 'jansson' 'libpng'
+depends=('ca-certificates' 'curl' 'dbus' 'ffmpeg' 'fontconfig' 'freetype2' 'fribidi' 'glibc' 'gnupg'
+         'harfbuzz' 'jansson' 'libpng'
          'libpulse' 'libxkbcommon' 'mpv' 'openssl-3' 'tar' 'vulkan-icd-loader' 'wayland' 'xz' 'zlib')
 optdepends=('vulkan-driver: render the interface on your GPU (Vulkan 1.4 with VK_EXT_descriptor_heap)'
             'firefox: use a system browser instead of installing the private runtime'
@@ -17,13 +18,14 @@ optdepends=('vulkan-driver: render the interface on your GPU (Vulkan 1.4 with VK
             'webkitgtk-6.0: Cider plugin windows'
             'bubblewrap: isolate Cider plugins'
             'libsecret: remember Apple Music and Last.fm connections'
+            'libthai: dictionary-based line breaks in Thai titles and lyrics'
             'noto-fonts-cjk: Chinese, Japanese and Korean text')
 provides=("pear-music=$pkgver")
 conflicts=('pear-music')
 options=('!strip' '!debug' 'docs')
 _deb="pear-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-adc86b1379efc2b7c3a82c479912eb7e0013fbe7/$_deb")
-sha256sums=('b741ba7536bb8d80fb1430e8329dbb1da8069e816669a176ff19f11eb49753a3')
+source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-848d92c0f6e1b7ff57fb2d6185d379d088eca77e/$_deb")
+sha256sums=('50e37c07319368ba490c230a7fd21647a0d65c2600c2bdc91a590f22c9e46c3f')
 noextract=("$_deb")
 
 package() {
