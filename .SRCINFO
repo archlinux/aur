@@ -1,6 +1,6 @@
 pkgbase = hillstone-scc-cli-bin
 	pkgdesc = Headless Hillstone Secure Connect VPN core service (GUI stripped) with IPC CLI (prebuilt binary)
-	pkgver = 5.7.1.12488
+	pkgver = 5.7.1.12488_0.1.2
 	pkgrel = 1
 	url = https://github.com/GoldBro233/hillstone-scc-cli
 	install = hillstone-scc-cli-bin.install

@@ -3,9 +3,11 @@
 
 pkgname=hillstone-scc-cli-bin
 _appname=hillstone-scc-cli
-pkgver=5.7.1.12488
-_cli_ver=0.1.2
+# <Hillstone client version>_<CLI version>; a release of either one bumps pkgver.
+pkgver=5.7.1.12488_0.1.2
 pkgrel=1
+_core_ver=${pkgver%_*}
+_cli_ver=${pkgver#*_}
 _upstream_url='https://images.hillstonenet.com/uploads/20260130/202601301535170117/o_HillstoneSecureConnect_5.7.1.12488_ff64cf12.run'
 pkgdesc='Headless Hillstone Secure Connect VPN core service (GUI stripped) with IPC CLI (prebuilt binary)'
 arch=('x86_64')
@@ -27,9 +29,9 @@ source=(
 )
 source_x86_64=(
     "$_appname-$_cli_ver-x86_64.tar.gz::$url/releases/download/v$_cli_ver/$_appname-x86_64-unknown-linux-gnu.tar.gz"
-    "HillstoneSecureConnect-$pkgver.run::$_upstream_url"
+    "HillstoneSecureConnect-$_core_ver.run::$_upstream_url"
 )
-noextract=("HillstoneSecureConnect-$pkgver.run")
+noextract=("HillstoneSecureConnect-$_core_ver.run")
 sha256sums=('4958415fde9e937c3080c2260e6fb922612e88992e07232559801586fcd3b10e'
             '6618fdab42f77e44c3c7807e6bc51e3abbad5fa183d197ac64880b56b5422de9')
 sha256sums_x86_64=('5105a677f00183d9569c32379a0b41b923134ec504ccf6bf5d6ae7dd39480673'
@@ -37,7 +39,7 @@ sha256sums_x86_64=('5105a677f00183d9569c32379a0b41b923134ec504ccf6bf5d6ae7dd3948
 
 prepare() {
     python3 "$srcdir/extract-hillstone-core.py" \
-        "$srcdir/HillstoneSecureConnect-$pkgver.run" \
+        "$srcdir/HillstoneSecureConnect-$_core_ver.run" \
         "$srcdir/hillstone-core"
 
     test -f "$srcdir/hillstone-core/bin/HillstoneSecureConnectService"
