@@ -1,13 +1,13 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
-pkgver=2.6.6
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
 url="https://github.com/Faugus/faugus-launcher"
 license=('MIT')
-depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'icoextract' 'gtk4' 'libadwaita' 'libmanette' 'webkitgtk-6.0')
+depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'python-qrcode' 'icoextract' 'gtk4' 'libadwaita' 'libmanette' 'webkitgtk-6.0')
 makedepends=('meson' 'gettext')
 provides=('faugus-launcher')
 conflicts=('faugus-launcher')
