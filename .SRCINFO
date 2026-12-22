@@ -1,12 +1,12 @@
 pkgbase = opa
 	pkgdesc = Command-line utility and REPL for Open Policy Agent
-	pkgver = 1.22.4
+	pkgver = 1.23.2
 	pkgrel = 1
 	url = https://github.com/open-policy-agent/opa
 	arch = x86_64
 	license = Apache
 	makedepends = go
-	source = opa-1.22.4.tar.gz::https://github.com/open-policy-agent/opa/archive/v1.22.4.tar.gz
-	sha256sums = 4eddbf690f65d6ca440fa8c1f2ce2a3439070cdf5d42c7aa8669a9e1552fbd59
+	source = opa-1.23.2.tar.gz::https://github.com/open-policy-agent/opa/archive/v1.23.2.tar.gz
+	sha256sums = 6fe0c57e423a0b1ab01c2137de34aadf4615e06132d45d2eddf78b3c348e5321
 
 pkgname = opa
