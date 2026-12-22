@@ -8,7 +8,7 @@
 
 pkgname=niri-shorin-fork-git
 _pkgname=niri
-pkgver=26.04.r458.gc5c36de
+pkgver=26.04.r667.g20cb4ef
 pkgrel=1
 pkgdesc="Niri fork with built-in screencast portal, grid, cursor enlarge, magnifier, SVG cursors, SHM screencast etc."
 arch=(x86_64 aarch64)
@@ -26,7 +26,11 @@ optdepends=('fuzzel: application launcher similar to rofi drun mode'
             'pipewire: PipeWire daemon, required at runtime for screen casting'
             'xdg-desktop-portal-gtk: file chooser and Access impl required by the screenshot portal'
             'gnome-keyring: implements the secret portal, for certain apps to work'
-            'polkit-gnome: when apps need to ask for root permissions')
+            'polkit-gnome: when apps need to ask for root permissions'
+            'xwayland-satellite: run X11 apps, including Wine and Proton games'
+            'python-gobject: list the controls of a window with niri msg agent ui'
+            'at-spi2-core: list the controls of a window with niri msg agent ui'
+            'rsync: copy logins for niri msg agent firefox')
 provides=("${_pkgname}=${pkgver}" "${_pkgname}-git=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git" "${_pkgname}-bin")
 options=(!debug !lto !strip)
