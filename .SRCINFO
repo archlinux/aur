@@ -1,21 +1,21 @@
 pkgbase = crum-bs-bin
 	pkgdesc = Find and remove app leftovers, caches and system bloat (static binary)
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/crumbs
 	arch = x86_64
 	license = GPL-3.0-or-later
 	optdepends = uq: the Storage and cleanup page in Settings and an "Uninstall…" entry in the app menus
 	optdepends = libnotify: the low-space warning
-	provides = crum-bs=0.11.0
+	provides = crum-bs=0.12.0
 	conflicts = crum-bs
 	conflicts = crumbs
 	conflicts = uq<0.3.41
 	options = !strip
 	options = !debug
-	source = crumbs-0.11.0.tar.gz::https://github.com/asafelobotomy/crumbs/releases/download/v0.11.0/crumbs-0.11.0.tar.gz
-	sha256sums = a0c644092a78943d79a9bd25a2fee8c2f2b94417a01b1bcf4ec56fc8f6a48ce7
-	source_x86_64 = crumbs-0.11.0-x86_64-linux-musl::https://github.com/asafelobotomy/crumbs/releases/download/v0.11.0/crumbs-0.11.0-x86_64-linux-musl
-	sha256sums_x86_64 = affaf4dac54b7b5888d3eee3eb092e70c7741f0f606793a5dffd76a590f568f3
+	source = crumbs-0.12.0.tar.gz::https://github.com/asafelobotomy/crumbs/releases/download/v0.12.0/crumbs-0.12.0.tar.gz
+	sha256sums = d35c6e5b76c4341dfd2b33ffc1127609206bb339c4c13cf1de15e413d0310ff8
+	source_x86_64 = crumbs-0.12.0-x86_64-linux-musl::https://github.com/asafelobotomy/crumbs/releases/download/v0.12.0/crumbs-0.12.0-x86_64-linux-musl
+	sha256sums_x86_64 = 7e151800d41ba2f339c343dc5f28afe7662c1149ceb2adad20b9a2ee88381657
 
 pkgname = crum-bs-bin
