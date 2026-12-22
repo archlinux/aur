@@ -1,0 +1,26 @@
+pkgbase = droast-bin
+	pkgdesc = Dockerfile linter that actually has opinions (prebuilt)
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://github.com/immanuwell/dockerfile-roast
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	optdepends = cosign: verify the signatures of base images
+	optdepends = grype: scan base images for vulnerabilities
+	optdepends = shellcheck: check the shell code of RUN instructions
+	optdepends = trivy: scan base images for vulnerabilities
+	provides = droast=1.9.0
+	conflicts = droast
+	source = droast-1.9.0-README.md::https://raw.githubusercontent.com/immanuwell/dockerfile-roast/1.9.0/README.md
+	source = droast-1.9.0-DOCS.md::https://raw.githubusercontent.com/immanuwell/dockerfile-roast/1.9.0/DOCS.md
+	source = droast-1.9.0-LICENSE::https://raw.githubusercontent.com/immanuwell/dockerfile-roast/1.9.0/LICENSE
+	sha256sums = 118b8275166ffa66596d2c1d44c564f2503c44aed14f8d2a8f4d8b91f13f15f2
+	sha256sums = 34c0eb70037eeb70d6c972e2fdc47be563d0fa1324f736fe6660d3080c332d69
+	sha256sums = 08484cbe91feba3ffef6b5c8948a03dabaeb98f9f8d2beeefc0482e128af6fdf
+	source_x86_64 = droast-1.9.0-linux-x86_64::https://github.com/immanuwell/dockerfile-roast/releases/download/1.9.0/droast-linux-x86_64
+	sha256sums_x86_64 = 0bc75a11d1b26a6fcd6848546b390ef2ae30efa49ee47a30702c27da529bd130
+	source_aarch64 = droast-1.9.0-linux-aarch64::https://github.com/immanuwell/dockerfile-roast/releases/download/1.9.0/droast-linux-arm64
+	sha256sums_aarch64 = 3faf6695f5f9f3923290b98ff114ab0f1ad274e58ea3136dde59451cc159be41
+
+pkgname = droast-bin
