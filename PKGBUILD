@@ -1,7 +1,7 @@
 # Maintainer: Ilya Obukhov <ilya.obukhov.bs@gmail.com>
 # Rendered by deploy/scripts/release-aur.sh from packaging/aur/PKGBUILD.in — edit the template, not the AUR copy.
 pkgname=io-workshop-act-bin
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='ACT — a MyAnimeList client (desktop build)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip')
 _deb="io-workshop-act_${pkgver}_amd64.deb"
 source=("$_deb::https://github.com/MustD/act/releases/download/$pkgver/$_deb" 'LICENSE')
 noextract=("$_deb")
-sha256sums=('29d535e24248510f9c68729f3d5c07c4b92f0bbe85a20d61d9c87decafce94b5' '728f66fa204d52fb356bbd85728252f77f77ba61be57816b9b478d772c7bc914')
+sha256sums=('d9a7b915ae052ce6dfa52a57ddc69c06601c84c401ef3ea9281511ec1a936f92' '728f66fa204d52fb356bbd85728252f77f77ba61be57816b9b478d772c7bc914')
 
 package() {
 	# A .deb's maintainer scripts never run here, so the menu entry, icon and /usr/bin link are installed by hand.
