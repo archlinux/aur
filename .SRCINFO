@@ -1,6 +1,6 @@
 pkgbase = aicoworker-bin
 	pkgdesc = Graphical AI assistant powered by OpenClaw (official binary)
-	pkgver = 2026.8.12
+	pkgver = 2026.8.31
 	pkgrel = 1
 	url = https://github.com/Neurons-AI/aicoworker
 	arch = x86_64
@@ -42,12 +42,12 @@ pkgbase = aicoworker-bin
 	depends = vulkan-icd-loader
 	depends = xdg-utils
 	optdepends = libappindicator: tray integration on desktops using AppIndicator
-	provides = aicoworker=2026.8.12
+	provides = aicoworker=2026.8.31
 	conflicts = aicoworker
-	noextract = AICoworker-2026.8.12-linux-amd64.deb
+	noextract = AICoworker-2026.8.31-linux-amd64.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/Neurons-AI/aicoworker/releases/download/v2026.8.12/AICoworker-2026.8.12-linux-amd64.deb
-	sha256sums = c6eb6ecba158933e7960c7f4b78aab77f330ce3e3267da651ae644df73d4bdbb
+	source = https://github.com/Neurons-AI/aicoworker/releases/download/v2026.8.31/AICoworker-2026.8.31-linux-amd64.deb
+	sha256sums = c9a5f919bee4c2f3caeaf8929ef2a91b61638f2305cb51a1e85a15c9c610b522
 
 pkgname = aicoworker-bin
