@@ -1,11 +1,11 @@
 pkgbase = remya-screen-capture-bin
 	pkgdesc = Screen capture, recording and editing for Hyprland
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-screen-capture
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
-	depends = remya-core>=0.5.0
+	depends = remya-core>=0.6.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = wayland
@@ -27,11 +27,11 @@ pkgbase = remya-screen-capture-bin
 	optdepends = ttf-jetbrains-mono: default monospace font
 	optdepends = noto-fonts-emoji: default emoji font
 	optdepends = noto-fonts-cjk: default CJK fonts
-	provides = remya-screen-capture=0.6.0
+	provides = remya-screen-capture=0.7.0
 	conflicts = remya-screen-capture
 	conflicts = remya-screen-capture-git
 	options = !strip
-	source = remya_screen_capture-0.6.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-screen-capture/releases/download/v0.6.0/remya_screen_capture-0.6.0-linux-x86_64.tar.zst
-	sha256sums = 3a67e1e3386b6dc64e0d31697ed252af4679d8a32c6aad7b8b321176c733dc2a
+	source = remya_screen_capture-0.7.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-screen-capture/releases/download/v0.7.0/remya_screen_capture-0.7.0-linux-x86_64.tar.zst
+	sha256sums = 1201b3c1ff0a0d1ce4f5adca535c2d70a28038d98014f57d10ee78f5e68542a5
 
 pkgname = remya-screen-capture-bin
