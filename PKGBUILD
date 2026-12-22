@@ -1,7 +1,7 @@
-# Maintainer: Paulo Fino <somepaulo@duck.com>
+# Maintainer: Paulo Fino <somepaulo>
 
 pkgname=scribe-bin
-pkgver=0.3.54
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='A native GNOME Markdown editor that renders your document as you type (upstream binary)'
 arch=('x86_64')
@@ -21,6 +21,11 @@ depends=(
   'libgcc'
   'pango'
 )
+optdepends=(
+  'gvfs: opening and saving documents over SFTP'
+  'gvfs-dnssd: opening and saving documents over WebDAV'
+  'gvfs-smb: opening and saving documents over SMB/CIFS'
+)
 provides=("scribe=$pkgver")
 conflicts=('scribe' 'scribe-git')
 options=('!strip' '!debug')
@@ -29,7 +34,7 @@ _debrel=1
 _debfile="scribe_${pkgver}-${_debrel}_amd64.deb"
 source=("https://github.com/gnacho/scribe/releases/download/v${pkgver}/${_debfile}")
 noextract=("$_debfile")
-sha256sums=('f507715d5eede20eeae806f7bad1b9cdbaeef9bf47f24df549af81bba572c33e')
+sha256sums=('d211f5a9f3bae02d0cc7f8a2fe610d50eecb7a9e0dee6e6180a335e2424870bd')
 
 package() {
   bsdtar -xf "$srcdir/$_debfile" -C "$srcdir" data.tar.xz
