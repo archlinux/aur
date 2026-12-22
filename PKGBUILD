@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=kunyin-desktop-bin
 _pkgname="坤音"
-pkgver=1.1.3
+pkgver=1.1.4
 _electronversion=44
 pkgrel=1
 pkgdesc="A desktop music player that aggregates multi-platform audio sources.聚合多平台音源的桌面音乐播放器"
@@ -20,7 +20,7 @@ source=(
     "${pkgname%-bin}.js"
     "${pkgname%-bin}.sh"
 )
-sha256sums=('3fed78692496800ee37e8685cc0a82c63e2d6eba4be8194c1d7250021a6b0223'
+sha256sums=('8a31d78bd8cc6214de8025a6d28f4fde99e39668177dfc3104d5971acd5f4853'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
