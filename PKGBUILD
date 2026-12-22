@@ -1,7 +1,7 @@
 # Maintainer: Zorbatron <46525467+Zorbatron@users.noreply.github.com>
 
 pkgname=openmeters
-pkgver=1.20.0
+pkgver=1.21.0
 pkgrel=1
 pkgdesc="Fast and professional audio metering/visualization for Linux."
 
@@ -13,7 +13,7 @@ makedepends=("git" "cargo" "pkgconf" "clang")
 provides=("openmeters")
 conflicts=("openmeters")
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('9ef0067b9da42f51e7e13dc98837fa34ba8eb7413999b77310b294b0c69d7792')
+sha256sums=('cdbc2164213cb614622cb5ba16ba581db55b5b54fe8c24c2f0ac6b2ca467ab76')
 # force disable lto for this package; it fails linking if it's enabled
 options=('!lto')
 
