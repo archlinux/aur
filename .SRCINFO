@@ -1,6 +1,6 @@
 pkgbase = bibavpn
 	pkgdesc = DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket (server, client, invite minter)
-	pkgver = 1.7.7
+	pkgver = 1.7.8
 	pkgrel = 1
 	url = https://github.com/Eljaja/BibaVPN
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = bibavpn
 	makedepends = git
 	depends = gcc-libs
 	options = !lto
-	source = bibavpn-1.7.7.tar.gz::https://github.com/Eljaja/BibaVPN/archive/refs/tags/v1.7.7.tar.gz
-	sha256sums = 00c3fe97e456e64d1bd5c2afabe5cee7717160ed8e1f92dde01ff742fae202a1
+	source = bibavpn-1.7.8.tar.gz::https://github.com/Eljaja/BibaVPN/archive/refs/tags/v1.7.8.tar.gz
+	sha256sums = d5aa8e1ccfb4da3fd1978ebdc9d9dc632f561976ecd8ea85cc8fb403e3b89789
 
 pkgname = bibavpn
