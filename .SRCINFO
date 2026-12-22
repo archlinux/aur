@@ -1,7 +1,7 @@
 pkgbase = project-avalanche-bin
 	pkgdesc = Native Linux port of SSX (2012)
 	pkgver = 0.4.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MnkyArts/ProjectAvalanche
 	arch = x86_64
 	license = MIT
