@@ -6,7 +6,7 @@
 pkgname=fcitx5-ngosen
 # Ngó Sen numbers its own releases from 0.5.0; the epoch keeps them above the 3.5.10 builds.
 epoch=1
-pkgver=1.20.0
+pkgver=1.20.1
 pkgrel=1
 _tag=ngosen-$pkgver-$pkgrel
 pkgdesc="Ngó Sen, a Vietnamese input method for fcitx5"
@@ -21,23 +21,22 @@ optdepends=('python-qtpy: settings window in Qt'
             'python-gobject: settings window in GTK, opened on GNOME, Cinnamon and Xfce'
             'libadwaita: settings window in GTK, opened on GNOME, Cinnamon and Xfce'
             'fcitx5-configtool: adding Ngó Sen to the fcitx5 input methods')
-makedepends=('cmake' 'extra-cmake-modules' 'rust' 'librsvg')
+makedepends=('cmake' 'ninja' 'extra-cmake-modules' 'rust' 'librsvg')
 options=('!debug')
 install=fcitx5-ngosen.install
 source=("$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('56697c139adc0957b1809edd673139a837c1a25246d2ebaed9774447b5924734')
+sha256sums=('4a60c05d78fbf5582a4a4d19f13a8c9d4b2536f6e3247926cfb05ca705d6b575')
 
 build() {
-    cmake -S "ngosen-$_tag" -B build \
+    # makepkg keeps the folder of an earlier version, which may use another generator.
+    rm -rf build
+    # CI ran the tests on Arch before the release.
+    cmake -S "ngosen-$_tag" -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=/usr/lib \
-        -DBUILD_TESTING=ON
+        -DBUILD_TESTING=OFF
     cmake --build build
-}
-
-check() {
-    ctest --test-dir build --output-on-failure -j"$(nproc)"
 }
 
 package() {
