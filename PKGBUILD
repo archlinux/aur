@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=moai-adk-bin
-pkgver=4.2651.3
+pkgver=4.2652.0
 pkgrel=1
 pkgdesc="Spec-driven agentic development harness for Claude Code"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/modu-ai
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/moai-x86_64-unknown-linux-gnu.tar.xz")
 sha256sums=('955dae34deb3b002225a6e3fee61c7b7570b289a8a6957f78cf8cf4da2102707'
             '4c2dc530395cc303792f779f870e7319054da18c4dc5b30a1272507cee5c4f6d')
-sha256sums_x86_64=('8f5d9d8248781371016d088527e95cc90ace3580a029ce63e21e612ea282cbf5')
+sha256sums_x86_64=('8975e8d09689c69b1d64b6e39c91dae6e3d4aaff02c786d580c2d22982b2d8bc')
 
 package() {
   local _lib="${pkgdir}/usr/lib/${pkgname%-bin}"
