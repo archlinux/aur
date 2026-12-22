@@ -6,7 +6,7 @@
 # L'app riconosce di essere stata installata da qui (`/usr/bin`) e lascia gli aggiornamenti a pacman.
 
 pkgname=reasonance-bin
-pkgver=2.2.5
+pkgver=2.2.6
 pkgrel=1
 # La prima versione di Reasonance su AUR era arrivato alla 3.2.x: senza `epoch` pacman
 # vedrebbe la 1.0.0 come più vecchia e non la proporrebbe mai a chi ha il pacchetto.
@@ -43,7 +43,7 @@ options=('!strip' '!debug')
 source=("reasonance-${pkgver}-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v${pkgver}/reasonance-${pkgver}-linux-x86_64.tar.gz"
 	"LICENSE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/LICENSE"
 	"NOTICE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/NOTICE")
-sha256sums=('891da56129f2225beee8da0ce363544fe5b1ad88d000442a97df489078d0351f'
+sha256sums=('49903c4569550f98f6c3ee93fd4a5f7ff87b1fb4a7edb3cd799425dfed383130'
 	'3c56156a4a00a0c7ef2420518e9eda293377861bbd839f826275fb7fd0b9ad7b'
 	'bf4ac4fa5a21110e1c085509629d52e3eb350a32ee8e6805c8e95797e4d3ad9e')
 
