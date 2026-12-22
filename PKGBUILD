@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=gosec
-pkgver=2.30.0
+pkgver=2.31.0
 pkgrel=1
 pkgdesc="Inspects source code for security problems by scanning the Go AST"
 arch=("x86_64" "i686")
@@ -10,7 +10,7 @@ license=("Apache")
 depends=("glibc")
 makedepends=("go")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/securego/gosec/archive/v${pkgver}.tar.gz")
-b2sums=('9c4d10a4835d070a547b2f1a2bd176ceaa6be4d46c8bd044940f39fc221dbaee4e9c7851ea26ac63b3398f6789802d108694f6c363755477ee5deb9cffac2895')
+b2sums=('653f239134c5cf029d1cbb2ba198d219e926765bcaf8462b4b8899db3f1ce30206ab46ceb64f8f7f97b46ec46e5628c1df68f328912c64b0cbd3c04c932a585b')
 
 build() {
   cd ${pkgname}-${pkgver}/cmd/gosec
