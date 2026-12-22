@@ -1,6 +1,6 @@
 pkgbase = vectorcraft-private-bin
 	pkgdesc = 自用维护：开源 clean-room 版 Adobe Illustrator 替代（矢量插画），上游 storytold/vectorcraft
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 4
 	url = https://getartcraft.com/apps/vectorcraft
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = vectorcraft-private-bin
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: native desktop integration and file dialogs
 	optdepends = cups: printing support
-	provides = vectorcraft=0.26.0
+	provides = vectorcraft=0.27.0
 	conflicts = vectorcraft
 	conflicts = vectorcraft-bin
 	conflicts = vectorcraft-git
 	conflicts = ai.storyteller.vectorcraft
-	source = https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.pkg.tar.zst
-	sha256sums = 415eb39c324b81bbb520bbe375e45125679d92ce568dae4bfa154d2e0979062f
+	source = https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-x86_64.pkg.tar.zst
+	sha256sums = 8ce818547044c0bc767ed96ae42497f34617760a1feba2edc72a0183c595fdbc
 
 pkgname = vectorcraft-private-bin
