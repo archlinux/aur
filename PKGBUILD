@@ -3,7 +3,7 @@
 pkgname=firmware-manager
 _app_id=com.system76.FirmwareManager
 pkgver=0.1.5+30+gfe2d580
-pkgrel=2
+pkgrel=3
 pkgdesc="Generic framework and GTK UI for firmware updates from system76-firmware and fwupd"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pop-os/firmware-manager"
@@ -30,9 +30,11 @@ conflicts=('libfirmware-manager')
 install="$pkgname.install"
 _commit=fe2d580fd89b78297e76613c99be3bc659872d98  # branch/master
 source=("git+https://github.com/pop-os/firmware-manager.git#commit=${_commit}"
+        'add-wheel-to-admin-groups.patch'
         "${_app_id}.policy"
         "$pkgname.sh")
 sha256sums=('3263c4b155f6616226bd4beee578e5dcb478ca911ff29ea00be2db02475e85f4'
+            '2396af019171b772b8986cebfbd2f805bba42b489023a8a60681b9d2775ece6f'
             '3d268c7f9675af3d7f661f141ee165e4ed5471ba0961bf7755059a423cac5319'
             'fb8395e19bfd54f756dad1d073135c5b41caa2ad27ee0621350fba50b2e7363b')
 
@@ -43,6 +45,10 @@ pkgver() {
 
 prepare() {
   cd "$pkgname"
+
+  # https://github.com/pop-os/firmware-manager/pull/164
+  patch -Np1 -i ../add-wheel-to-admin-groups.patch
+
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
 }

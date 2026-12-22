@@ -1,9 +1,6 @@
 post_install() {
-  echo 'Enabling com.system76.FirmwareManager.Notify.timer service...'
-  /usr/bin/systemctl --user enable com.system76.FirmwareManager.Notify.timer
-}
-
-pre_remove() {
-  echo 'Disabling com.system76.FirmwareManager.Notify.timer service...'
-  /usr/bin/systemctl --user disable com.system76.FirmwareManager.Notify.timer
+  echo ""
+  echo "Enable the update notifier:"
+  echo "systemctl --user enable com.system76.FirmwareManager.Notify.timer"
+  echo ""
 }
