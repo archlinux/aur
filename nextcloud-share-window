@@ -52,11 +52,10 @@ class Window(Adw.ApplicationWindow):
         page = Adw.PreferencesPage(sensitive=False)
         self.page = page
 
-        folder = os.path.isdir(path)
         hero = Adw.PreferencesGroup()
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(Gtk.Image(
-            icon_name="folder" if folder else "text-x-generic", pixel_size=64))
+        self.icon = Gtk.Image(icon_name="text-x-generic", pixel_size=64)
+        box.append(self.icon)
         box.append(Gtk.Label(label=os.path.basename(path), wrap=True,
                              wrap_mode=2, justify=Gtk.Justification.CENTER,
                              css_classes=["title-2"]))
@@ -86,7 +85,12 @@ class Window(Adw.ApplicationWindow):
         people.add(self.button("Copy internal link", self.internal))
         page.add(people)
 
-        self.toasts = Adw.ToastOverlay(child=page)
+        overlay = Gtk.Overlay(child=page)
+        self.spinner = Gtk.Spinner(halign=Gtk.Align.CENTER,
+                                   valign=Gtk.Align.CENTER,
+                                   width_request=48, height_request=48)
+        overlay.add_overlay(self.spinner)
+        self.toasts = Adw.ToastOverlay(child=overlay)
         view = Adw.ToolbarView(content=self.toasts)
         header = Adw.HeaderBar()
         header.set_title_widget(Adw.WindowTitle(title="Share"))
@@ -109,8 +113,12 @@ class Window(Adw.ApplicationWindow):
     def work(self, job, done):
         """Run network calls off the UI thread."""
         self.page.set_sensitive(False)
+        self.spinner.set_visible(True)
+        self.spinner.start()
 
         def finish(result, error):
+            self.spinner.stop()
+            self.spinner.set_visible(False)
             self.page.set_sensitive(self.account is not None)
             if error:
                 self.toast(error)
@@ -127,6 +135,9 @@ class Window(Adw.ApplicationWindow):
 
     def load(self):
         if not self.account:
+            # slow on a WebDAV mount, so done here, off the UI thread
+            self.path = os.path.realpath(self.path)
+            self.folder = os.path.isdir(self.path)
             base, self.remote, user, password = nc["find_account"](self.path)
             if self.remote == "/":
                 raise nc["ShareError"]("Your whole Nextcloud can't be shared.")
@@ -134,6 +145,8 @@ class Window(Adw.ApplicationWindow):
         return nc["public_links"](self.account, self.remote)
 
     def show_links(self, links):
+        self.icon.set_from_icon_name(
+            "folder" if self.folder else "text-x-generic")
         for row in self.rows:
             self.links.remove(row)
         self.rows = []
@@ -163,9 +176,8 @@ class Window(Adw.ApplicationWindow):
         return nc["ocs"](*self.account, method="POST", data=data)
 
     def create(self):
-        folder = os.path.isdir(self.path)
         data = {"shareType": 3,
-                "permissions": (15 if folder else 3) if self.edit.get_active() else 1}
+                "permissions": (15 if self.folder else 3) if self.edit.get_active() else 1}
         if self.password.get_text():
             data["password"] = self.password.get_text()
         if days := int(self.days.get_value()):
@@ -238,7 +250,7 @@ def main():
     if len(sys.argv) < 2:
         nc["notify"]("Select a file or folder first.", error=True)
         return 1
-    path = os.path.realpath(sys.argv[1])
+    path = os.path.abspath(sys.argv[1])  # no disk access
     app = Adw.Application(application_id="local.NextcloudShare",
                           flags=Gio.ApplicationFlags.NON_UNIQUE)
     app.connect("startup", startup)

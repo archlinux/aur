@@ -1,7 +1,7 @@
 # Maintainer: Eslam Allam <eslamallam73@gmail.com>
 pkgname=luciole-nextcloud-actions
 pkgver=1.0.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Nextcloud context menu actions for Luciole via GNOME Online Accounts'
 arch=('any')
 url="https://aur.archlinux.org/packages/$pkgname"
@@ -40,7 +40,7 @@ source=(
     'LICENSE'
 )
 sha256sums=(
-    'a5e4f0228228bfa62ce1db24133da565e02a8177f1492b8ca01d8179fb202768'
+    '20ae8dcfd048473987e2ec92579b7a0b506da42e907c8d6d9546f1bf04d3836b'
     '0dbc8994982a439ec47c34bae58239bd8a9c8241dc49e10fd197f297c8af8df5'
     '67425d16b093b19794287d7081940d9ece95ec7a39208ebc7b526a89111a199e'
     'a90897a5df7f24edececd9ec23e1f26f98ddfe314fd933199cc3bea813faf265'
