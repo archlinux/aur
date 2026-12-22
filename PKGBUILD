@@ -1,7 +1,7 @@
 # Maintainer: yuzujr <15568103056@163.com>
 
 pkgname=ani2xcursor
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc="Convert Windows animated cursor themes to Linux Xcursor format"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('82e4d98bcb749a5a53be1287c4c2f4e407ab55de499094ca9155ab7e25d98c56')
+sha256sums=('058edb6e0fbfe95540840230bcfb22a94f402d93dcd31332ee4ea7bd91d2b769')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
