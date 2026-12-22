@@ -14,7 +14,7 @@ provides=('quackshell')
 conflicts=('quackshell-git')
 source=("${url}/releases/download/v${pkgver}/quackshell-${pkgver}-x86_64.tar.xz"
         "LICENSE::https://raw.githubusercontent.com/SimoneFelici/quackshell/v${pkgver}/LICENSE")
-sha256sums=('c5588b126a68dfc926ffe905a50243e5295f31e1c4c2453ff0d565860e9b4884'
+sha256sums=('0f6e0085e1a9e0080b3271a0918e5bb372b8b82ff7d046065a7f78a4cf02f25e'
             '9885da9160b87bf2913771e6cd36c53c50170b778202109e7abe0beb5965a0fc')
 
 package() {
