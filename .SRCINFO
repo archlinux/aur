@@ -1,0 +1,13 @@
+pkgbase = me3
+	pkgdesc = Mod Engine 3, a framework for modding and instrumenting From Software games.
+	pkgver = 0.13.0
+	pkgrel = 1
+	arch = x86_64
+	makedepends = imagemagick
+	makedepends = sed
+	depends = hicolor-icon-theme
+	options = !debug
+	source = https://github.com/garyttierney/me3/releases/download/v0.13.0/me3-linux-amd64.tar.gz
+	sha256sums = f31579deebf75b4702059694b664bdd8917c4773ab0c266715ca8f92e1e93fc1
+
+pkgname = me3
