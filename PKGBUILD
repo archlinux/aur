@@ -1,7 +1,7 @@
 # Maintainer: Dan Fuhry <dan@fuhry.com>
 
 pkgname='mosquitto-auth-plug'
-pkgver=0.1.4
+pkgver=0.1.5
 _fork='fuhry'
 pkgrel=1
 pkgdesc="Mosquitto plugin for custom authentication methods"
@@ -10,8 +10,8 @@ url="https://github.com/${_fork}/mosquitto-auth-plug"
 license=('MIT')
 depends=('mosquitto' 'postgresql-libs' 'hiredis' 'mariadb-libs' 'sqlite' 'libmemcached-awesome')
 source=("git+https://github.com/${_fork}/mosquitto-auth-plug.git#tag=v${pkgver}")
-sha256sums=('SKIP')
-validpgpkeys=(0x2DE80047268BFA285D3108676E715AF940FD6D2E)
+sha256sums=('89bcdafc07fbdcb19d6d25364e5cb4f4f208d084624ca0c58220b3cf2a88c35a')
+validpgpkeys=(0xF4911EC47898A7550EDA7C6FDCD5C4E7C0B94A99)
 
 prepare() {
   cd ${pkgname}
