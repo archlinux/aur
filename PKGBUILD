@@ -4,7 +4,7 @@
 _pkgbase=vibetype
 pkgbase=$_pkgbase
 pkgname=("$_pkgbase" "$_pkgbase-fcitx5" "$_pkgbase-ibus")
-pkgver=0.1.4
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Voice-to-text input method backend with IBus and Fcitx5 frontends"
 arch=('x86_64')
@@ -14,7 +14,8 @@ depends=('gcc-libs' 'glibc' 'python' 'curl' 'alsa-utils')
 makedepends=('cmake' 'git' 'ninja' 'openssl' 'fcitx5')
 optdepends=('wl-clipboard: Wayland clipboard support'
   'xclip: X11 clipboard support'
-  'xdotool: X11 key simulation for auto-paste')
+  'python-gobject: Shared GTK settings interface'
+  'gtk3: Shared GTK settings interface')
 source=("$_pkgbase::git+https://github.com/lingzolabs/vibetype.git#tag=v$pkgver")
 sha256sums=('SKIP')
 
@@ -37,6 +38,10 @@ build() {
     -DBUILD_FCITX5_ADDON=ON \
     -DCPACK_PACKAGE_VERSION="$pkgver"
   cmake --build build -j"$(nproc)"
+}
+
+check() {
+  ctest --test-dir "$srcdir/$_pkgbase/build" --output-on-failure
 }
 
 package_vibetype() {

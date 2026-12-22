@@ -1,6 +1,6 @@
 pkgbase = vibetype
 	pkgdesc = Voice-to-text input method backend with IBus and Fcitx5 frontends
-	pkgver = 0.1.4
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/lingzolabs/vibetype
 	arch = x86_64
@@ -17,8 +17,9 @@ pkgbase = vibetype
 	depends = alsa-utils
 	optdepends = wl-clipboard: Wayland clipboard support
 	optdepends = xclip: X11 clipboard support
-	optdepends = xdotool: X11 key simulation for auto-paste
-	source = vibetype::git+https://github.com/lingzolabs/vibetype.git#tag=v0.1.4
+	optdepends = python-gobject: Shared GTK settings interface
+	optdepends = gtk3: Shared GTK settings interface
+	source = vibetype::git+https://github.com/lingzolabs/vibetype.git#tag=v0.1.6
 	sha256sums = SKIP
 
 pkgname = vibetype
