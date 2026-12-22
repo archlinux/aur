@@ -1,6 +1,6 @@
 pkgbase = limine-bootsmith
 	pkgdesc = Build initramfs images and keep the Limine boot menu in sync with installed kernels
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Nekumiko/limine-bootsmith
 	arch = x86_64
@@ -21,15 +21,15 @@ pkgbase = limine-bootsmith
 	optdepends = mkinitcpio: build initramfs images with mkinitcpio
 	optdepends = sbsigntools: sign and verify EFI images
 	optdepends = systemd-ukify: build unified kernel images with ukify
-	source = limine-bootsmith-0.4.0::git+https://github.com/Nekumiko/limine-bootsmith.git#tag=v0.4.0
-	sha256sums = 14a1ca788affda67b1efcc0c903a0afaf9c72b7eb4f5bd4214af467277f97f67
+	source = limine-bootsmith-0.5.0::git+https://github.com/Nekumiko/limine-bootsmith.git#tag=v0.5.0
+	sha256sums = 78504bb3d8de2eb62289298bc9e203e59b73c3716ead09d4ff3614e1384b5ec0
 
 pkgname = limine-bootsmith
 
 pkgname = limine-bootsmith-hooks
 	pkgdesc = Pacman hooks to rebuild initramfs images and update the Limine boot menu
 	install = limine-bootsmith-hooks.install
-	depends = limine-bootsmith=0.4.0-1
+	depends = limine-bootsmith=0.5.0-1
 	depends = bash
 	depends = efibootmgr
 	depends = initramfs
