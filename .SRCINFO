@@ -1,0 +1,20 @@
+pkgbase = blood-lang-bin
+	pkgdesc = Self-hosting systems language written in Blood
+	pkgver = 0.0.19
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	optdepends = clang: native code generation
+	provides = blood-lang
+	conflicts = blood-lang
+	options = !debug
+	options = !strip
+	source_x86_64 = blood-0.0.19-linux-x86_64.tar.gz::https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8
+	source_aarch64 = blood-0.0.19-linux-arm64.tar.gz::https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-arm64.tar.gz
+	sha256sums_aarch64 = 248d179c4d42c238a05ab8508b5de2c9ee32782290532274e8056393e46d1e90
+
+pkgname = blood-lang-bin
