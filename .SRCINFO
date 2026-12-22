@@ -1,6 +1,6 @@
 pkgbase = uq-bin
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config (prebuilt)
-	pkgver = 0.3.107
+	pkgver = 0.3.112
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq-bin.install
@@ -52,7 +52,7 @@ pkgbase = uq-bin
 	optdepends = xzram: the Memory and swap page in Settings
 	optdepends = scale_tail: the Tailscale page and quick-settings tile
 	optdepends = reelo: the default media player, themed like uQ, with the Media player page
-	optdepends = udisks2: open, format and eject drives in uQportal and other file managers
+	optdepends = udisks2: open, format and eject drives in file managers, and warn when a drive is failing
 	optdepends = ntfsprogs: format, rename and check Windows (NTFS) drives
 	optdepends = exfatprogs: format, rename and check exFAT drives (USB sticks, SD cards)
 	optdepends = dosfstools: format, rename and check FAT32 drives
@@ -73,14 +73,14 @@ pkgbase = uq-bin
 	optdepends = uqword: the text editor and notes, themed like uQ, with the Text editor page
 	optdepends = uqtasks: the task manager the system monitor opens, with the Task manager page
 	optdepends = uqexec: Windows programs installed and run in their own sandbox, with the Windows apps page
-	provides = uq=0.3.107
+	provides = uq=0.3.112
 	conflicts = uq
 	conflicts = bindle<0.1.47
 	conflicts = kyko<1.3.3
 	conflicts = oysterav<0.5.0
 	conflicts = uqbit<0.6.1
 	conflicts = uqview<0.1.6
-	noextract = uq-0.3.107-1-x86_64.pkg.tar.zst
+	noextract = uq-0.3.112-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/uq-greetd
@@ -89,7 +89,7 @@ pkgbase = uq-bin
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.107-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.107/uq-0.3.107-1-x86_64.pkg.tar.zst
-	sha256sums = 642f5aa0b4dda758688854e582ef99cb67c375379a1d299a5c14a93ae2b5376e
+	source = uq-0.3.112-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.112/uq-0.3.112-1-x86_64.pkg.tar.zst
+	sha256sums = e52c3a6d6be7968faf707186eb3e59476a1f3ea5de81bd9d3e44b2aea06adc4a
 
 pkgname = uq-bin
