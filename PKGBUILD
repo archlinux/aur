@@ -1,14 +1,14 @@
 # Maintainer: burgernado <burg at burg dot cool>
 
 pkgname=me3-bin
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Mod loader and instrumentation framework for FromSoftware games"
 arch=('x86_64')
 url="https://github.com/garyttierney/me3"
 license=('MIT OR Apache-2.0')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/me3-linux-amd64.tar.gz")
-sha256sums=('f31579deebf75b4702059694b664bdd8917c4773ab0c266715ca8f92e1e93fc1')
+sha256sums=('0284fe3e7b223f3f8d7cfbd6011915f3916375e94f417dc266613a10adcfba17')
 depends=(
    'glibc'
    'libgcc'
