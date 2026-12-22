@@ -1,0 +1,28 @@
+pkgbase = sys-dashboard-bin
+	pkgdesc = Native desktop system monitor written in Rust (prebuilt)
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/Alejopek/Sys-Dashboard-
+	arch = x86_64
+	license = ISC
+	depends = glibc>=2.34
+	depends = libgcc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	optdepends = iproute2: network interface listing via ip
+	optdepends = iputils: latency and jitter checks via ping
+	optdepends = pipewire-audio: interface sounds via pw-play
+	optdepends = libpulse: interface sounds via paplay
+	optdepends = vulkan-icd-loader: Vulkan rendering backend
+	provides = sys-dashboard=1.3.0
+	conflicts = sys-dashboard
+	options = !strip
+	options = !debug
+	source = https://github.com/Alejopek/Sys-Dashboard-/releases/download/v1.3.0/sys-dashboard-1.3.0-x86_64.tar.gz
+	sha256sums = 8261b4b45a0f7b9790fd4a4460752d75d6dfc5ff343b7e545a834ed77983e02f
+
+pkgname = sys-dashboard-bin
