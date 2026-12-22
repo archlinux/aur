@@ -7,7 +7,7 @@ _bins=(${_appname%era} ${_appname}-server)
 pkgname=${_appname}-bin
 pkgdesc="Self-hosted file and note sharing that cleans up after itself"
 
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -38,10 +38,10 @@ sha256sums=('4808aa59a70bec6258b19893dfc69cdd8f18cd973d183934297e179d2fe813d7'
             'f154f981d00348c50e7ee65b53b7056e3bbea764adafc31c0bd85c2db66966ee'
             '42ff3305b6746b97ec2f168efbb2d83e092da8657df7d6b57b0dd6315f3ddd57'
             '07e1e84a873387fd758aabd84d3f199ce7247e866c3ca82e37abcc82f9271e31')
-sha256sums_x86_64=('3cba6cc764cc98deda9a6516b70585d2300a6e94d5646d82d6257485782ac7d5'
-                   '0e345dbef2ec3d441df476607413eba8151345ddb26e0f0c48daee1e8f108f8e')
-sha256sums_aarch64=('b549ef575d03347132ecfb111d35469f7ee7bd09d0b072abddca77e1c75faf72'
-                    '21a66e7c0e0b927618b25bad5644b67eec8cd92ce8103b0768ec065e38bd4b2d')
+sha256sums_x86_64=('c439883c056a8966ac7aadd2614f8d043b36a69f958d61ebfa1b40931cd1d2cd'
+                   'dd3dad23620ea4a9e26563a90b575d488a191c05254523357ae9ea070c39a3ba')
+sha256sums_aarch64=('d909832fd4fe894e7f99fd221c648d507c315b334f4f7bc86c661887355de22c'
+                    '55bd98973d22e0933f82b8b4a145c3dbacde2199f2ef1d4edaddb6a3b15272c5')
 
 
 prepare() {
