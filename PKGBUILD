@@ -4,7 +4,7 @@
 
 _pkgname=proto
 pkgname="${_pkgname}-bin"
-pkgver=0.65.1
+pkgver=0.65.2
 pkgrel=1
 pkgdesc='Pluggable multi-language version manager'
 license=('MIT')
@@ -16,8 +16,8 @@ depends=('glibc' 'libgcc' 'git' 'unzip' 'gzip' 'xz')
 optdepends=('rustup: support for Rust toolchains')
 source_x86_64=("${_pkgname}-${pkgver}-${arch[0]}.tar.xz::${url}/releases/download/v${pkgver}/proto_cli-${arch[0]}-unknown-linux-gnu.tar.xz")
 source_aarch64=("${_pkgname}-${pkgver}-${arch[1]}.tar.xz::${url}/releases/download/v${pkgver}/proto_cli-${arch[1]}-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('812978cd886ac4aaa9e10c95e2d0e37e8ac169d2850f04977bf4e0bc6f70932d')
-sha256sums_aarch64=('a41d7dd8ec6c3c36621bc0627a242b0b12fda6e9568de9b05db668b37098c5c5')
+sha256sums_x86_64=('f7da48684f28f5a30b53651b9e8e016168047756f6eab3dd0c23136e96dc1687')
+sha256sums_aarch64=('daa0f175ccb22c19c755c74806e3bc62140d73a8820b592522d3b76444ac0bba')
 
 prepare() {
   cd "proto_cli-${CARCH}-unknown-linux-gnu"

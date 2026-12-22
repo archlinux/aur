@@ -1,6 +1,6 @@
 pkgbase = proto-bin
 	pkgdesc = Pluggable multi-language version manager
-	pkgver = 0.65.1
+	pkgver = 0.65.2
 	pkgrel = 1
 	url = https://github.com/moonrepo/proto
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = proto-bin
 	optdepends = rustup: support for Rust toolchains
 	provides = proto
 	conflicts = proto
-	source_x86_64 = proto-0.65.1-x86_64.tar.xz::https://github.com/moonrepo/proto/releases/download/v0.65.1/proto_cli-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 812978cd886ac4aaa9e10c95e2d0e37e8ac169d2850f04977bf4e0bc6f70932d
-	source_aarch64 = proto-0.65.1-aarch64.tar.xz::https://github.com/moonrepo/proto/releases/download/v0.65.1/proto_cli-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = a41d7dd8ec6c3c36621bc0627a242b0b12fda6e9568de9b05db668b37098c5c5
+	source_x86_64 = proto-0.65.2-x86_64.tar.xz::https://github.com/moonrepo/proto/releases/download/v0.65.2/proto_cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = f7da48684f28f5a30b53651b9e8e016168047756f6eab3dd0c23136e96dc1687
+	source_aarch64 = proto-0.65.2-aarch64.tar.xz::https://github.com/moonrepo/proto/releases/download/v0.65.2/proto_cli-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = daa0f175ccb22c19c755c74806e3bc62140d73a8820b592522d3b76444ac0bba
 
 pkgname = proto-bin
