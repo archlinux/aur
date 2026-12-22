@@ -1,6 +1,6 @@
 pkgbase = python-smithy-json
 	pkgdesc = JSON serialization and deserialization support for Smithy tooling.
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-json
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-smithy-json
 	makedepends = python-installer
 	depends = python
 	depends = python-smithy-core
-	source = smithy-json-0.9.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-json/v0.9.0.tar.gz
-	sha256sums = 77a3a22e043bdfb3ad70c5ea385d0e0688408745ade169a9d6d3a864a80e0a1b
+	source = smithy-json-0.10.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-json/v0.10.0.tar.gz
+	sha256sums = b3fce9c801f803ac1bc5a72667fecc76e03b5c42dd2393ad6a4a2e6b7cc351f5
 
 pkgname = python-smithy-json
