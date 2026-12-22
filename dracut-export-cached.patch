@@ -1,3 +1,7 @@
+# The dracut module omitted bcache-export-cached itself (which the
+# upstream initcpio hook includes) plus bcache-super-show and awk, which
+# bcache-export-cached execs; cached-device export would fail in dracut
+# images. Mirror the initcpio hook's payload.
 --- a/dracut/module-setup.sh
 +++ b/dracut/module-setup.sh
 @@ -29,6 +29,6 @@

@@ -1,3 +1,13 @@
+# Arch layout and install-list fixes:
+# - Binaries go to /usr/bin, not /usr/sbin: Arch packages must not contain
+#   /sbin (usr-merged: /sbin -> usr/bin), and /usr/bin is the guidelines'
+#   binaries directory.
+# - Install bcache and bcache-register: upstream's install: prerequisites
+#   omit both, and the old AUR patch dropped bcache from the recipe line.
+# - Drop the initramfs-tools hook: Debian-only path/API that does not exist
+#   on Arch (mkinitcpio and dracut hooks below are the Arch equivalents).
+# - Drop upstream -O2/-g from CFLAGS: makepkg.conf owns optimisation and
+#   debug flags; upstream's appended -O2 would override the user's level.
 --- a/Makefile
 +++ b/Makefile
 @@ -3,17 +3,16 @@

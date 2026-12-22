@@ -1,3 +1,6 @@
+# Use Arch's python interpreter path directly: the declared python
+# dependency provides /usr/bin/python, so #!/usr/bin/env python's PATH
+# lookup is unnecessary indirection for a packaged script.
 --- a/bcache-status
 +++ b/bcache-status
 @@ -1,4 +1,4 @@

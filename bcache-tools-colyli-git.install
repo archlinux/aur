@@ -1,0 +1,11 @@
+post_install() {
+	cat <<-EOF
+	If you intend to boot from a bcache device, make sure to add the bcache
+	module and hook to your mkinitcpio.conf, e.g.:
+
+	  MODULES+=(bcache)
+	  HOOKS+=(... bcache ...)
+
+	then regenerate your initramfs (or use the dracut module instead).
+	EOF
+}
