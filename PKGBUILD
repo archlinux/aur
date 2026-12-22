@@ -1,7 +1,7 @@
 # Maintainer: Gillwilljam <gillbilljam@gmail.com>
 pkgname=quadrahq-bin 
 _pkgname=Quadra
-pkgver=0.55.0
+pkgver=0.55.1
 pkgrel=1
 epoch=
 pkgdesc="Play macOS Roblox on Linux via Rosemary."
@@ -23,9 +23,8 @@ options=()
 source_x86_64=("$pkgname-$pkgver.tar.gz::${_repo}/releases/download/v$pkgver/$_pkgname-v${pkgver}-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver.tar.gz::${_repo}/releases/download/v$pkgver/$_pkgname-v${pkgver}-aarch64.tar.gz")
 noextract=()
-sha512sums_x86_64=('995d9e4c01df1d896924c02d5a4009b8c4794e2e4981eebe2f25657d50de2ed823d2f5a5f60905aa7b02b3fd9fbb3d400e021a96769b1449e1b8763f0259aa9d')
-sha512sums_aarch64=('508b8a70c16d90d8e1d2553b35b14a537120a70ddb1c94cdbbcbcadc45708e4cf4c1aa3147b03dc0880915f059cbedee8e10cbaec93ebc66da986f43a88d5804')
-
+sha512sums_x86_64=('329400e9bd53b27e57fdaac616cd7c6f6f6d0f66cda921ddc83588c74f614b7fb1b128408a0d6b8b18584845a8c81655372bd5881d982a0c87a7e31910a648d1')
+sha512sums_aarch64=('e689a1f0d0213b2ffa3f2158eb87ef225f4214e23728fca44a3db07032dc5f4fd961902f3ad2256a21381d2bd2928aea626043e3f125721621125746a437d16e')
 package() {
 	cd "${srcdir}/$_pkgname-${CARCH}/"  
 	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE" 
