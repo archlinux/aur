@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support'
 arch=('x86_64')
@@ -11,11 +11,12 @@ depends=('fontconfig' 'glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi'
          'libxkbcommon' 'libxkbcommon-x11' 'wayland')
 makedepends=('cargo')
 checkdepends=('ttf-dejavu')
-optdepends=('ttf-font: text in SVG images')
+optdepends=('ttf-font: text in SVG images'
+            'libheif: AVIF and HEIC images')
 # The AUR package "glint" is another program that also installs /usr/bin/glint.
 conflicts=('glint')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fe66a6ecd8c1631bb95e6f9bfd7d7d7379edf8e360d93e89d207f50e55ab2410')
+sha256sums=('7273209ed4b8ee3f57c306a4d4ea5c10bcad25d1f8d80ada6345359e4b03eb4d')
 
 prepare() {
   cd glint
