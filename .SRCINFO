@@ -1,6 +1,6 @@
 pkgbase = aegis-bin
 	pkgdesc = GitOps for Docker Compose stacks: the CLI, the host agent and the controller (release binaries)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/aegis
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = aegis-bin
 	license = Apache-2.0
 	options = !strip
 	options = !debug
-	source = aegis-0.3.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.3.0.tar.gz
-	sha256sums = 97d256cadf88579477f0ef1c0801f2f14c4ff5d99cc32f757aa2fc7972579256
-	source_x86_64 = aegis-v0.3.0-x86_64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.3.0/aegis-v0.3.0-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 6d625c38cef0e4919b7652a72b0740826137fa4557c97a4ccf62c1c5567eaa7d
-	source_aarch64 = aegis-v0.3.0-aarch64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.3.0/aegis-v0.3.0-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 90a80dea25fec1258bcff256db00915c955ed7815863b5907a26a9502ec924a3
+	source = aegis-0.4.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.4.0.tar.gz
+	sha256sums = 43cf744286549a91fdd831b43f2af4ee8af2c978ef764f5a988234e46805cc56
+	source_x86_64 = aegis-v0.4.0-x86_64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.4.0/aegis-v0.4.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = b469a3a4b8f2e3b166181468dc70db97255a7534c372006c52262a65eb306ff1
+	source_aarch64 = aegis-v0.4.0-aarch64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.4.0/aegis-v0.4.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 2f81889e4ca96e26aa4857ec1f3e27ac42d1061bf389d6c5f213275b75e4ca67
 
 pkgname = aegis-bin
 	pkgdesc = Command line to validate, diff, sync and install GitOps stacks
