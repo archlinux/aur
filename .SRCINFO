@@ -1,6 +1,6 @@
 pkgbase = serv-cli-bin
 	pkgdesc = A fast, single-binary static file server with a built-in file browser and viewers (prebuilt)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/codemonkey800/serv
 	arch = x86_64
@@ -11,9 +11,11 @@ pkgbase = serv-cli-bin
 	conflicts = serv-cli
 	conflicts = serv-bin
 	options = !debug
-	source_x86_64 = serv-cli-0.1.0-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.1.0/serv-cli-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 1d3a402afdd25f13ff9e01fffa502dccec4fc58edcafa0b36392f8bc47b8048e
-	source_aarch64 = serv-cli-0.1.0-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.1.0/serv-cli-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = 045f365fee6b7054c96fa3b1983f8daca0eacc61ace7d3e9032939b771d89afa
+	source = serv-cli-0.2.0-serv@.service::https://raw.githubusercontent.com/codemonkey800/serv/v0.2.0/packaging/systemd/serv@.service
+	sha256sums = 1248f63ff3aa409362a86fc89df06470cb50d71b8857c56c1b2162c35a26cb66
+	source_x86_64 = serv-cli-0.2.0-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.2.0/serv-cli-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = bfcb24fbe0efdb292879c3d0aae20bfd642fdd69235ed26d6b1a3a8d3cf9b6db
+	source_aarch64 = serv-cli-0.2.0-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.2.0/serv-cli-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 5d3bf6beb6eaed4b14d63f3a3579cac20cab78c0c9f672e17002adc7826868eb
 
 pkgname = serv-cli-bin
