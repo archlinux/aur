@@ -1,0 +1,20 @@
+#!/bin/bash
+# Run a command as the current user inside the UU network namespace.
+set -euo pipefail
+
+if (( $# == 0 )); then
+  echo "usage: uu-run COMMAND [ARGS...]    e.g. uu-run steam" >&2
+  exit 2
+fi
+if [[ ! -e /run/netns/uu ]]; then
+  echo "uu-run: UU is not running; start it with: sudo systemctl start uuplugin" >&2
+  exit 1
+fi
+
+# The host's resolv.conf may point at a loopback resolver, which the namespace
+# cannot reach, so the command gets the namespace's own copy.
+exec sudo --preserve-env=DISPLAY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,DBUS_SESSION_BUS_ADDRESS \
+  nsenter --net=/run/netns/uu -- \
+  unshare --mount --propagation slave -- \
+  sh -c 'mount --bind /run/uuplugin-netns/resolv.conf /etc/resolv.conf && exec "$@"' sh \
+  runuser -u "$USER" -- env HOME="$HOME" USER="$USER" LOGNAME="$USER" PATH="$PATH" "$@"

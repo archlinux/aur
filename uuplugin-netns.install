@@ -1,0 +1,13 @@
+post_install() {
+  cat <<'EOF'
+uuplugin.service now runs in its own network namespace with its own LAN address.
+
+  sudo systemctl start uuplugin                  start UU
+  uu-run steam                                   start Steam inside the namespace
+  sudo systemctl stop uuplugin uuplugin-netns    stop everything (quit Steam first)
+
+Only programs started with uu-run are accelerated. Quit any running Steam first.
+A wired interface is required; override it in /etc/uuplugin-netns.conf.
+If uuplugin is already running, restart it to apply the isolation.
+EOF
+}

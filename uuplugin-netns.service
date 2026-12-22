@@ -1,0 +1,14 @@
+[Unit]
+Description=Network namespace for UU accelerator and games
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/uuplugin-netns.conf
+RuntimeDirectory=uuplugin-netns
+ExecStart=/usr/lib/uuplugin-netns/uuplugin-netns up
+# Not ExecStopPost: that also runs after a failed start and would delete a
+# namespace this unit did not create.
+ExecStop=/usr/lib/uuplugin-netns/uuplugin-netns down

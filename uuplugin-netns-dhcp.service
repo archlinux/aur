@@ -1,0 +1,11 @@
+[Unit]
+Description=DHCP client for the UU network namespace
+Requires=uuplugin-netns.service
+After=uuplugin-netns.service
+
+[Service]
+Type=forking
+NetworkNamespacePath=/run/netns/uu
+# Only the network is isolated, so dhcpcd's hooks would change the host's
+# hostname, DNS and time servers. Replace the hook script with a no-op.
+ExecStart=/usr/bin/dhcpcd -q -4 -L -w -c /usr/bin/true uu0
