@@ -1,5 +1,5 @@
 pkgname=opencode-git-bin
-pkgver=2.6.6.r659.g9715f79
+pkgver=2.6.6.r664.g0565224
 pkgrel=1
 pkgdesc='The open source coding agent (prebuilt dev binary)'
 arch=('x86_64')
@@ -9,9 +9,9 @@ depends=('curl' 'fzf' 'git' 'glibc' 'icu' 'ripgrep')
 provides=('opencode')
 conflicts=('opencode' 'opencode-git')
 options=('!strip' '!debug')
-source=("opencode-git-2.6.6.r659.g9715f79-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-git/releases/download/bin-2.6.6.r659.g9715f79/opencode-git-2.6.6.r659.g9715f79-1-x86_64.pkg.tar.zst")
-sha256sums=('8e16f19cc51c738ddb999a5f4222db481dbd63ba6cc3950373c66b196ecbef1e')
+source=("opencode-git-2.6.6.r664.g0565224-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-git/releases/download/bin-2.6.6.r664.g0565224/opencode-git-2.6.6.r664.g0565224-1-x86_64.pkg.tar.zst")
+sha256sums=('2aadd7fd1c647a505a888cc1d3f584aff8268cddbdf0242f2fd5742f1c2e266d')
 package() {
-  bsdtar -xf "$srcdir/opencode-git-2.6.6.r659.g9715f79-1-x86_64.pkg.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/opencode-git-2.6.6.r664.g0565224-1-x86_64.pkg.tar.zst" -C "$pkgdir"
   rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO" "$pkgdir/.INSTALL"
 }
