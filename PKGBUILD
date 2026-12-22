@@ -2,7 +2,7 @@
 pkgbase=lava
 pkgname=('lava-common' 'lava-docker-worker' 'lava-server')
 pkgver=2026.12
-pkgrel=2
+pkgrel=3
 pkgdesc="Linaro Automated Validation Architecture"
 arch=('any')
 url="https://gitlab.com/lava/lava"
@@ -79,7 +79,8 @@ package_lava-server() {
   pkgdesc="LAVA server: web interface, scheduler and job API"
   depends=("lava-common=$pkgver-$pkgrel" 'python' 'python-django>=5.2' 'python-django-rest-framework'
            'python-drf-extensions' 'python-django-filter'
-           'python-django-tables2>=3' 'python-django-allauth' 'python-django-environ' 'python-celery'
+           'python-django-tables2' 'python-django-allauth' 'python-django-environ' 'python-celery'
+           'python-dateutil' 'python-tzlocal'
            'python-asgiref' 'python-aiohttp' 'python-defusedxml' 'python-jinja' 'python-junit-xml'
            'python-more-itertools' 'python-psycopg2' 'python-pyzmq' 'python-requests' 'python-tappy'
            'python-whitenoise' 'python-yaml' 'python-voluptuous' 'python-sentry_sdk' 'gunicorn')
