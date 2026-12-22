@@ -1,18 +1,18 @@
 pkgbase = whatsapp-electron-bin
 	pkgdesc = WhatsApp Client built on Electron with multi-account support!
-	pkgver = 1.2.13
+	pkgver = 1.2.14
 	pkgrel = 1
 	url = https://github.com/dagmoller/whatsapp-electron
 	arch = x86_64
 	license = ISC
-	makedepends = fuse2
-	makedepends = asar
 	depends = electron42
-	provides = whatsapp-electron=1.2.13
+	provides = whatsapp-electron=1.2.14
 	conflicts = whatsapp-electron
-	source = whatsapp-electron-1.2.13-x86_64.AppImage::https://github.com/dagmoller/whatsapp-electron/releases/download/v1.2.13/whatsapp-electron-1.2.13.AppImage
+	source = whatsapp-electron-1.2.14-x86_64.AppImage::https://github.com/dagmoller/whatsapp-electron/releases/download/v1.2.14/whatsapp-electron-1.2.14.AppImage
+	source = whatsapp-electron.js
 	source = whatsapp-electron.sh
-	sha256sums = cb05c85de314de72d3960665ea48f9bb3a31e8fd84060608790728a68b0b03f1
-	sha256sums = bd5358d8f323d3c2c2f0733364ee4ea55f551dd86ba0be2a76846210b60897fc
+	sha256sums = 6d6c17dbd56be613d81cf9ab2b99c6e0e17cddec5064092e00f899ec1dc36975
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = whatsapp-electron-bin
