@@ -2,7 +2,7 @@
 # Maintainer: Yoan Wai <106609173+YoanWai@users.noreply.github.com>
 
 pkgname='agent-manager-bin'
-pkgver=0.50.0
+pkgver=0.51.0
 pkgrel=1
 pkgdesc='Run Claude Code, Codex, OpenCode and other AI coding agents in tmux'
 url='https://agent-manager.dev/'
@@ -13,10 +13,10 @@ conflicts=('agent-manager')
 depends=('tmux' 'git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/wainmann/agent-manager/releases/download/v${pkgver}/agent-manager_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('0134b23e9e3bed041824058c05601fb4c58c6a3198a05e28c228004d743c5949')
+sha256sums_aarch64=('8ecd78039e82313f465fd5327604516ef4a84b571286f510e3938c05498b7143')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/wainmann/agent-manager/releases/download/v${pkgver}/agent-manager_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('c9632d4448ef8f55c91942cc100f4efde88d4fd70956d7c7d3fddc2fe2c9e98d')
+sha256sums_x86_64=('2f774bc3a0abeaefea8ae9114d887da030b441dacb6d5a3ae8e03a009f625018')
 
 package() {
   install -Dm755 "./agent-manager" "${pkgdir}/usr/bin/agent-manager"
