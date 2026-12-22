@@ -4,12 +4,12 @@
 _pkgname=data-importer
 pkgname=firefly-iii-$_pkgname
 pkgver=2.3.12
-pkgrel=1
+pkgrel=2
 pkgdesc='The Firefly III Data Importer can import data into Firefly III'
 arch=('any')
 url="https://github.com/firefly-iii/$_pkgname"
 license=('AGPL-3.0-or-later')
-depends=('php>=8.4.0')
+depends=('php>=8.5')
 optdepends=('nginx: HTTP server'
             'apache: HTTP server')
 options=('!strip' '!debug')
