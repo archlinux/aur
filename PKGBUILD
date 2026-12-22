@@ -1,12 +1,12 @@
 # Maintainer: Jesse Pinkman <M-Igashi@users.noreply.github.com>
 pkgname=mp3rgui
-pkgver=3.20.1
+pkgver=3.20.2
 pkgrel=1
 pkgdesc='GUI for mp3rgain - lossless MP3 and AAC volume adjustment using ReplayGain'
 arch=('x86_64' 'aarch64')
 url='https://mp3rgain.tyna.ninja/'
 license=('MIT')
-depends=('gcc-libs' 'gtk3')
+depends=('gcc-libs' 'gtk3' 'libxkbcommon-x11')
 makedepends=('rust' 'cargo')
 optdepends=('mp3rgain: CLI tool for batch processing' 'noto-fonts-cjk: display CJK characters in file names')
 source=("https://github.com/M-Igashi/mp3rgain/archive/v${pkgver}.tar.gz")
