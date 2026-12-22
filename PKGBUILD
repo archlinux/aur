@@ -6,8 +6,8 @@
 # basic info
 pkgname="darkly"
 _gitname="Darkly"
-pkgver=0.6.0
-pkgrel=2
+pkgver=0.6.1
+pkgrel=1
 pkgdesc="Fork of Lightly (A modern style for Qt applications)"
 url="https://github.com/Bali10050/darkly"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source=(
 )
 
 sha256sums=(
-  '8c7ca1a0ba73f4f88e9a744e9e87e3cc750c8d68aacdebd18a2114de3b8d3341'
+  '9680a92e53e78f08fbaf96653e5f7d55dbb3f0e017a97916ad0d9cb34d907e29'
 )
 
 # KF6/Qt6
