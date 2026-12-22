@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=atlas_exporter-bin
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Prometheus exporter for RIPE Atlas measurement results"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/atlas_exporter_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/atlas_exporter_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('5007f14e41eddd5c8ba74a91fd194ddd9c966016dadee1645e9a6495e2c7dd30')
-sha256sums_aarch64=('d4b4d2aa5e510c585796b9f18a0a12bc622ab61fc48e9cd3636a4791ef4daebb')
+sha256sums_x86_64=('fa93c113565a2b61c17b0394e89a68b5c4282d25a22ac05689cfe00bc1c63f1b')
+sha256sums_aarch64=('1f0ed14407677a3ebaab7a441bcaf57e6f23a0f9197e489db16408924caf00dd')
 
 package() {
   install -Dm755 "atlas_exporter" "${pkgdir}/usr/bin/atlas_exporter"
