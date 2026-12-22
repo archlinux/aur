@@ -7,7 +7,7 @@
 
 pkgname=av-morning-star
 _reponame=AV-Morning-Star
-pkgver=0.9.2
+pkgver=0.10.2
 pkgrel=1
 pkgdesc='Video and audio downloader for YouTube, Odysee and 1000+ sites (a yt-dlp front end)'
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('deno: YouTube proof-of-origin tokens (recommended by yt-dlp)'
             'nodejs: YouTube proof-of-origin tokens, if deno is not installed'
             'python-syncedlyrics: more lyrics sources when LRCLIB has none')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8269a0ec6e119c83e043e9de62b2387e8085ace7641b927848dbcb4cdfd4aaa4')
+sha256sums=('efee4aa5976579d0e8de4be2eef13564ea63a8e0030851e127bcc0d38aeaf9ae')
 
 _appdir=/usr/share/av-morning-star
 
@@ -57,6 +57,7 @@ SH
     "$pkgdir/usr/share/metainfo/com.github.asafelobotomy.avmorningstar.appdata.xml"
   # Not square, so not a hicolor theme icon.
   install -Dm644 av-morning-star.png "$pkgdir/usr/share/pixmaps/av-morning-star.png"
+  install -Dm644 uq/diag/av-morning-star.toml "$pkgdir/usr/share/uq/diag/av-morning-star.toml"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
 }
