@@ -1,7 +1,7 @@
 # Maintainer: Finn Künstner <finn dot kuenstner at gmail dot com>
 
 pkgname=cinnabar
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc='Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust'
 arch=('x86_64')
@@ -33,7 +33,7 @@ optdepends=(
 )
 options=('!debug' '!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('83bb9c3356f7b7d6cf07c81e0729e4ec75507ce91836b3bfc64afe12394bf96f')
+sha256sums=('0e2a897ac14b02c0ce5f370a38ae59e344c9c14d8e3b2bd78c5096953116cd23')
 
 prepare() {
   cd "$pkgname-$pkgver"
