@@ -409,6 +409,8 @@ prepare()
 
   #patch -p0 < "${startdir}/codelite-fsw-symlink.patch"
 
+  patch -p1 < "${startdir}/cl-Plugins-CodeFormatter-GenericFormatter-hpp.patch"
+
   # dtl-v1.20 cannot compile on gcc >= 14.1.1 and clang >= 17.0.6
   #( cd submodules/dtl && patch -p0 < "${startdir}/dtl-dtl_Diff_hpp.patch" )
 

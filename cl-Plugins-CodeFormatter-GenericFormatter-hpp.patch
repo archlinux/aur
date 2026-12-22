@@ -1,0 +1,30 @@
+diff --git a/Plugins/CodeFormatter/GenericFormatter.cpp b/Plugins/CodeFormatter/GenericFormatter.cpp
+index 3116f18ffe..54e806ae30 100644
+--- a/Plugins/CodeFormatter/GenericFormatter.cpp
++++ b/Plugins/CodeFormatter/GenericFormatter.cpp
+@@ -224,11 +224,11 @@ JSONItem GenericFormatter::ToJSON() const
+     return json;
+ }
+ 
+-void GenericFormatter::SetCommand(const std::vector<wxString>& command) { SetCommand(to_wx_array(command)); }
++void GenericFormatter::SetCommand(const std::vector<wxString>& command) { m_command = to_wx_array(command); }
+ 
+ void GenericFormatter::SetCommandFromString(const wxString& command)
+ {
+-    SetCommand(StringUtils::BuildCommandArrayFromString(command));
++    m_command = StringUtils::BuildCommandArrayFromString(command);
+ }
+ 
+ wxString GenericFormatter::GetCommandWithComments() const { return get_command_with_desc(m_command, m_description); }
+diff --git a/Plugins/CodeFormatter/GenericFormatter.hpp b/Plugins/CodeFormatter/GenericFormatter.hpp
+index 920626b124..b180fd00a9 100644
+--- a/Plugins/CodeFormatter/GenericFormatter.hpp
++++ b/Plugins/CodeFormatter/GenericFormatter.hpp
+@@ -65,7 +65,6 @@ class GenericFormatter : public SourceFormatterBase
+     bool CanHandleRemoteFile() const { return !m_remote_command.empty(); }
+     void SetRemoteCommand(const wxString& cmd, const wxString& remote_wd, const clEnvList_t& env);
+ 
+-    void SetCommand(const wxArrayString& command) { this->m_command = command; }
+     void SetCommand(const std::vector<wxString>& command);
+     void SetCommandFromString(const wxString& command);
+ 
