@@ -2,7 +2,7 @@
 # Prebuilt binaries from upstream GitHub Release. Named wake-agent-bin
 # because AUR's "wake" is the unrelated SiFive build tool.
 pkgname=wake-agent-bin
-pkgver=0.10.5
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Browse, search and resume your coding agent sessions'
 arch=('x86_64')
@@ -13,8 +13,8 @@ depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon')
 conflicts=('wake')
 source=("wake-agent-bin-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/wake-${pkgver}-linux-amd64.tar.gz"
     "wake-agent-bin-LICENSE::https://raw.githubusercontent.com/iAmCorey/Wake/v${pkgver}/LICENSE")
-sha256sums=('53f14a84bdc3b9c3cc281c41405dd1bf11aef5c15efc2df2851b55451be8980e'
-    'f55cdc249d70963038f7c17973d0a16c58a490912da7404274f0dfaddbdc7cf2')
+sha256sums=('b2121a96c8fe165351ca5a6dfe3f0f421163df3231e1141b15277d70da57244e'
+            'f55cdc249d70963038f7c17973d0a16c58a490912da7404274f0dfaddbdc7cf2')
 
 package() {
     cd "${srcdir}/wake-${pkgver}-linux-amd64"
