@@ -44,6 +44,7 @@ _dotnetsdkver="10.0"
 _psnativecommit="f24d5494b373de20ec3e3d2fdc7c3fc98af1f9f1"
 # The modules PowerShell bundles (src/Modules/PSGalleryModules.csproj) are built from source as well.
 # Most of their releases aren't tagged, so these are commits:
+# version: the ones PSGalleryModules.csproj names
 _psresourcegetver="1.2.1"
 _psreadlinever="2.4.5"
 # - PowerShellGet 2.2.5: last commit (2.2.5.1) of the archived PowerShellGetv2 repository
@@ -54,6 +55,7 @@ _onegetcommit="923260b2f2cbc5b66d90ef2e31f240b9d8579a74"
 #   files are its source, as the release isn't in its repository yet (the servicing branch ends at
 #   1.2.6); back to the release commit once it is
 #   Upstream issue: https://github.com/PowerShell/PowerShell/issues/28410
+# version: the one PSGalleryModules.csproj names
 _archivever="1.2.7"
 # - Microsoft.PowerShell.ThreadJob 2.2.0: release commit
 _threadjobcommit="21d19c867ef05d22fe70aa39e45ab0c479a930e0"
@@ -66,6 +68,7 @@ _markdownrendercommit="c216c18b1fb275aec0a3e84094bd0e1a4c5da685"
 # last commit of the archived repository, which fixes the validity period for time zones after the release
 _selfsignedcertificatecommit="5f720d3d5b28c2cb2e9b33296cfd802ec6f1a668"
 # Pester 4.10.1, which the tests are written for: the latest 4.x, which build.psm1 saves
+# version: the last 4.x
 _pesterver="4.10.1"
 # The tests of PowerShell Standard 5.1.1 (dotnet-powershellstandard-library), which check the reference
 # assembly the modules compile against with this PowerShell: release commit, upstream doesn't tag
