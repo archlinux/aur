@@ -1,0 +1,28 @@
+post_install() {
+cat <<'MSG'
+teskatl is installed and nothing was started. As your own user, not root:
+  systemctl --user daemon-reload
+  systemctl --user enable --now teskatl
+  pi install /usr/share/teskatl/pi
+An earlier "make install" or release archive takes precedence over this package.
+To switch, see /usr/share/doc/teskatl/docs/install.md, "Switching to a package".
+MSG
+}
+
+post_upgrade() {
+cat <<'MSG'
+teskatl: running daemons keep the old version until each user runs:
+  systemctl --user daemon-reload
+  systemctl --user restart teskatl
+Then run /reload in the open Pi sessions.
+MSG
+}
+
+pre_remove() {
+cat <<'MSG'
+teskatl: a daemon that is running goes on until its user stops it:
+  systemctl --user disable --now teskatl
+Sessions, identity and paired devices stay in ~/.local/state/teskatl.
+MSG
+}
+
