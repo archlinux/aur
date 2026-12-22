@@ -6,7 +6,7 @@
 pkgname=fluxer-bin
 # Upstream versions are date-based (see pkg.sh). They sort above the 0.0.x
 # scheme the package used before.
-pkgver=2026.1219.40327
+pkgver=2026.1221.210856
 pkgrel=1
 pkgdesc="Fluxer Desktop Application"
 arch=('x86_64' 'aarch64')
@@ -27,10 +27,10 @@ source=("app.fluxer.FluxerDesktop.desktop")
 sha256sums=('d14f917714dd3cb1bfe84911f973690fba79ee04b1dffb88a88d75581c38c3f7')
 
 source_x86_64=("fluxer-${pkgver}-x64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/x64/${pkgver}/tar_gz")
-sha256sums_x86_64=('847d06f8cd53ae5ec12a0cfd7b3732dc7560389378dba02d3d26d5387f981218')
+sha256sums_x86_64=('d0d598d307550514920abad4a79460c394bac56afef36f77e26b5ea72a32e0b6')
 
 source_aarch64=("fluxer-${pkgver}-arm64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/arm64/${pkgver}/tar_gz")
-sha256sums_aarch64=('39639d4e2e4c7d83a8eb6284015d5bc53d69bc2c2417e8a4b9db090d3e09218b')
+sha256sums_aarch64=('94b9ca33cb72c192682ec5163a1a99ce583695e63df15ee22e8a54803c132b73')
 
 package() {
     local _dir
