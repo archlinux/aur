@@ -1,8 +1,8 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.21.4
+pkgver=2026.12.22.1
 pkgrel=1
-pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream Spice2x (prebuilt)"
+pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
 url="https://github.com/OffbeatDX/spice2tux"
 license=('GPL-3.0-or-later')
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('a44b3a6f0240b17e4accb7ea63e104b38468e686130c24abc4539b8a34826003')
+sha256sums=('148ecd3853a1ad4f460074de468ba95f731bb615b77aa215b58148f31f409804')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
@@ -51,7 +51,7 @@ package() {
     install -Dm755 runtime/lib/libspice2tux-pcsc-filter.so "$root/runtime/lib/libspice2tux-pcsc-filter.so"
     install -Dm644 runtime/alsa.conf "$root/runtime/alsa.conf"
     local dll
-    for dll in SpicePipeWireASIO.dll dsdmo.dll SpiceWMA.dll; do
+    for dll in SpicePipeWireASIO.dll dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll; do
         install -Dm755 "runtime/plugins/$dll" "$root/runtime/plugins/$dll"
     done
     install -Dm755 runtime/plugins/record/nvEncodeAPI64.dll \
@@ -69,8 +69,8 @@ package() {
 [Desktop Entry]
 Type=Application
 Name=Spice2Tux
-GenericName=Spice2x Launcher
-Comment=Run Spice2x arcade games on Linux
+GenericName=spice2x Launcher
+Comment=Run spice2x arcade games on Linux
 Exec=/usr/bin/spice2tux --setup
 Icon=$_id
 Categories=Game;
@@ -94,18 +94,18 @@ EOF
   <project_license>GPL-3.0-or-later</project_license>
   <url type="homepage">$url</url>
   <name>Spice2Tux</name>
-  <summary>Run Spice2x arcade games on Linux</summary>
+  <summary>Run spice2x arcade games on Linux</summary>
   <developer id="io.github.offbeatdx">
     <name>Offbeat</name>
   </developer>
   <description>
     <p>
       Companion Linux launcher and Wine/PipeWire runtime manager for unmodified upstream
-      Spice2x. Keeps DXVK, DirectX June 2010 libraries, Wine prefixes, and plugins outside
+      spice2x. Keeps DXVK, DirectX June 2010 libraries, Wine prefixes, and plugins outside
       your game directories so Windows and Linux can share the same folders cleanly.
     </p>
     <ul>
-      <li>Desktop launcher for managing saved games, settings, SpiceCfg, and shortcuts</li>
+      <li>Desktop launcher for managing saved games, settings, spicecfg, and shortcuts</li>
       <li>Built-in low-latency PipeWire ASIO bridge for ASIO and exclusive-WASAPI games</li>
       <li>Drop-in DirectSound FX (dsdmo.dll), WMAv2 keysound decoding, and optional software recording</li>
       <li>Automatic 120 Hz display sync and portrait rotation across KDE, Hyprland, wlroots, GNOME, and X11</li>
