@@ -2,7 +2,7 @@
 # Submitter and ex-maintainer: Ricky Morabito <codericcardo@gmail.com>
 
 pkgname=tokscale
-pkgver=4.26.1
+pkgver=4.27.1
 pkgrel=1
 pkgdesc='CLI tool and TUI for tracking token usage and costs from AI coding agents'
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('cargo' 'pkg-config')
 provides=('tokscale')
 conflicts=('tokscale-bin' 'tokscale-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/junhoyeo/tokscale/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('f62180d8dc4e4cdc7cacdd67db88939543409881e95d5727a081458235428bd2d97fa53ce985d079d72cecdd5f753ef5bf5ee07926d864a8e344a29fcdf98416')
+b2sums=('07d0d3f2314a40328279f96fff5b26361b3baf5ce6d0bfef7f0149a4f260376c33c45d6231b99a354e6615ef966779ce5e4fe036169254a5b9f16a90b28f79c9')
 options=(!lto)
 
 prepare() {
