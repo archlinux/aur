@@ -1,7 +1,7 @@
 # Maintainer: cgar <notify-cgar -AT- outlook -DOT- com>
 
 pkgname='nkit'
-pkgver='3.2.4'
+pkgver='3.2.5'
 pkgrel=1
 
 _pkgname='NKit'
@@ -16,7 +16,7 @@ arch=('x86_64')
 url='https://github.com/Nanook/NKit'
 license=('MIT')
 
-depends=("nkit-common")
+depends=("nkit-common>=$pkgver")
 makedepends=("dotnet-sdk-$_dotnet_sdk")
 optdepends=('nkit-ui: Graphical interface version')
 options=('!strip' '!debug')
@@ -28,7 +28,7 @@ source=(
 )
 
 b2sums=(
-  63b0a3572ceed9421572b59ad7cf2437035692858c6769542a408aa49fc8d090ac98ae090ec409dc8a4102e8b517e7f7daa3625795fd9867fd898d42af16bbcb
+  7ea09e825fb1b97c71bc6ac411ce8ee397cfe955471c643cd400434ce9e45b9a0600a9cecfa6fb969e61ec0bde492a189119ffc1319dc4fc93d88611c70fcc04
   82c907161dc3b3d0f9d3c2febae077de3f31a1b9817ac3d81501a0c17c37ef0b5b73d816000133240716493a4c8bc7289eefca5677bb416a8d8ad0ba9015d670
 )
 
