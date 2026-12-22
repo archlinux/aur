@@ -1,0 +1,12 @@
+--- a/Makefile
++++ b/Makefile
+@@ -47,8 +47,7 @@
+ 		  -X ${INTERNAL_PKG}/version.gitBranch=${GITBRANCH} \
+ 		  -X ${INTERNAL_PKG}/version.goVersion=${GOVERSION} \
+ 		  -X ${INTERNAL_PKG}/version.buildDate=${BUILDDATE} \
+-		  -s \
+-		  -w
++		  -compressdwarf=false
+ 
+ include build/build.mk
+ include build/containers/container.mk

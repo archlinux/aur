@@ -1,0 +1,22 @@
+pkgbase = jacamar-ci
+	pkgdesc = HPC focused CI/CD driver for the GitLab custom executor
+	pkgver = 0.32.0
+	pkgrel = 1
+	url = https://gitlab.com/ecp-ci/jacamar-ci
+	arch = x86_64
+	license = Apache-2.0 OR MIT
+	makedepends = go
+	depends = bash
+	depends = git
+	depends = glibc
+	depends = libseccomp
+	depends = libseccomp.so=2-64
+	options = !lto
+	source = jacamar-ci-0.32.0.tar.gz::https://gitlab.com/ecp-ci/jacamar-ci/-/archive/v0.32.0/jacamar-ci-v0.32.0.tar.gz
+	source = remove-trimpath.patch
+	source = enable-debug-symbols.patch
+	b2sums = 71ebd1e2893b405cafab38fef782baa9a37606b7104aa7ebd95fb7b10c7f9a1883595f4d1e012eea35c4b66dfaaf77058e90a6d1dc0eb218f321c817ec58a6c0
+	b2sums = 155546d3c11326f46a4a6fc620f372fbea787c7e95d44566a3e3758100c931fa586d69ec86400753b2b62abee62b4a51504a2e12c4c912465f81df898185ee34
+	b2sums = c5eef61dbb544445949952d8b5f4b9b31f45e805c27fd76c7b2a0e80d02a7465d7b29b0dd7b886c16da4981fb379a58b5cb455c75a76c3e51f58fcbabfd19b0b
+
+pkgname = jacamar-ci

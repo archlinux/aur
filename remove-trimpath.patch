@@ -1,0 +1,25 @@
+--- a/build/build.mk
++++ b/build/build.mk
+@@ -7,7 +7,6 @@
+ .PHONY: build-jacamar #B Build jacamar application only.
+ build-jacamar:
+ 	CGO_ENABLED=0 ${GOCMD} build \
+-		-trimpath \
+ 		-ldflags "${LDFLAGS}" \
+ 		-tags netgo,osusergo,getent \
+ 		-o ${BUILDDIR}jacamar \
+@@ -16,7 +15,6 @@
+ .PHONY: build-auth #B Build jacamar-auth application only.
+ build-auth:
+ 	${GOCMD} build \
+-		-trimpath \
+ 		-ldflags '${LDFLAGS}' \
+ 		-tags netgo \
+ 		-o ${BUILDDIR}jacamar-auth \
+@@ -40,6 +38,5 @@
+ .PHONY: pav-tools #B Build tools required for testing via Pavilion2.
+ pav-tools:
+ 	CGO_ENABLED=0 ${GOCMD} build \
+-		-trimpath \
+ 		-o ${BUILDDIR}config2base64 \
+ 		tools/config2base64/config2base64.go
