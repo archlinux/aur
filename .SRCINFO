@@ -1,6 +1,6 @@
 pkgbase = vt-cli
 	pkgdesc = VirusTotal Command Line Interface
-	pkgver = 1.3.1
+	pkgver = 1.4.0
 	pkgrel = 1
 	epoch = 1
 	url = https://virustotal.github.io/vt-cli/
@@ -10,7 +10,7 @@ pkgbase = vt-cli
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = vt-cli::git+https://github.com/VirusTotal/vt-cli#commit=c7e4cdbde9778757444d96e6321785fa6972beed
-	sha256sums = 0e4320c97f802463fe657a46c07c0834d571a92fe950722096caae4646b36a92
+	source = vt-cli::git+https://github.com/VirusTotal/vt-cli#commit=f0da5110371a621e7a7e91ddf4af6bf4b3744c94
+	sha256sums = 02601aad366b6347a747e8aecff904a81b79ff81782fbda57d9a034a5fb65a41
 
 pkgname = vt-cli

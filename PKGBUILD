@@ -1,8 +1,8 @@
 # Maintainer: ml <ml-aur@ransomware.download>
 pkgname=vt-cli
-_gitcommit=c7e4cdbde9778757444d96e6321785fa6972beed
+_gitcommit=f0da5110371a621e7a7e91ddf4af6bf4b3744c94
 epoch=1
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='VirusTotal Command Line Interface'
 arch=('i686' 'x86_64')
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('git' 'go')
 #source=("https://github.com/VirusTotal/vt-cli/archive/$pkgver/$pkgname-$pkgver.tar.gz")
 source=("$pkgname"::git+https://github.com/VirusTotal/vt-cli#commit="${_gitcommit}")
-sha256sums=('0e4320c97f802463fe657a46c07c0834d571a92fe950722096caae4646b36a92')
+sha256sums=('02601aad366b6347a747e8aecff904a81b79ff81782fbda57d9a034a5fb65a41')
 
 build() {
     #cd "$pkgname-$pkgver"
