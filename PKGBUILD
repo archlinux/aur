@@ -7,7 +7,7 @@
 _pkgname='nullfsvfs'
 pkgname='nullfsvfs-dkms'
 pkgdesc='Virtual black hole file system that behaves like /dev/null'
-pkgver=0.28
+pkgver=0.29
 pkgrel=1
 url='https://github.com/abbbi/nullfsvfs'
 changelog="$_pkgname.changelog"
@@ -16,7 +16,7 @@ license=('GPL-3.0-or-later')
 depends=('dkms' 'make')
 options=('!strip')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bbafe9a6eec51240d3e46ad55e0af95838f34eb85f6741cbc9f2ebdfa9d81d02')
+sha256sums=('bc41f5b463b3fc8bb29fbcfc12b60571521a2ab480555ab54ea057c4df9c9fe6')
 
 prepare() {
   cd "$_pkgname-$pkgver"
