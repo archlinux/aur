@@ -1,6 +1,6 @@
 pkgbase = docker-dash-bin
 	pkgdesc = TUI management tool for containers
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/gustavocaso/docker-dash
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = docker-dash-bin
 	provides = docker-dash
 	conflicts = docker-dash
 	options = !debug
-	source = docker-dash-bin-0.1.5-LICENSE::https://raw.githubusercontent.com/gustavocaso/docker-dash/v0.1.5/LICENSE
+	source = docker-dash-bin-0.1.6-LICENSE::https://raw.githubusercontent.com/gustavocaso/docker-dash/v0.1.6/LICENSE
 	sha256sums = 70fc0618959704955d05c496a4472f9f7570bdc8ec60a29f5df01aa526dc7ecf
-	source_x86_64 = docker-dash-bin-0.1.5-x86_64::https://github.com/gustavocaso/docker-dash/releases/download/v0.1.5/docker-dash_v0.1.5_linux-amd64
-	sha256sums_x86_64 = 83f6a40d39d696fb5aaaa4d382d53e5360606b58053037f8387a3e6ca9f0d929
-	source_aarch64 = docker-dash-bin-0.1.5-aarch64::https://github.com/gustavocaso/docker-dash/releases/download/v0.1.5/docker-dash_v0.1.5_linux-arm64
-	sha256sums_aarch64 = 9946222f66aedeef221bf87313f587c2aa03a09467ed92d17ef64fbc05d7c3f5
+	source_x86_64 = docker-dash-bin-0.1.6-x86_64::https://github.com/gustavocaso/docker-dash/releases/download/v0.1.6/docker-dash_v0.1.6_linux-amd64
+	sha256sums_x86_64 = 77c49712ca942824adce3cc00d3195a07f0975ef5c4a444183c89e12d9183bf9
+	source_aarch64 = docker-dash-bin-0.1.6-aarch64::https://github.com/gustavocaso/docker-dash/releases/download/v0.1.6/docker-dash_v0.1.6_linux-arm64
+	sha256sums_aarch64 = 5389e17d840389373c564386adc1fc03d3a27f74f1a97da2ceebd2f77c7a5ecc
 
 pkgname = docker-dash-bin
