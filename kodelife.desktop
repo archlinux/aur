@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KodeLife
+GenericName=Shader Editor
+Comment=Real-time GPU shader editor and live-coding tool
+Exec=KodeLife
+Icon=kodelife
+Terminal=false
+Categories=Development;IDE;
+Keywords=shader;glsl;gpu;livecoding;
