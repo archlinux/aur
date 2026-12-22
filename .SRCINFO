@@ -1,6 +1,6 @@
 pkgbase = kicad-library-nightly
 	pkgdesc = KiCAD component and footprint libraries
-	pkgver = 11.0.0_rc1_21_gf9aae6b601
+	pkgver = 11.0.0_rc1_396_gba2809a3c4
 	pkgrel = 1
 	url = http://kicad.org/
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = kicad-library-nightly
 	depends = kicad-nightly
 	options = !strip
 	source = git+https://gitlab.com/kicad/libraries/kicad-symbols.git#commit=63659d974
-	source = git+https://gitlab.com/kicad/libraries/kicad-footprints.git#commit=eccfd9e539
-	source = git+https://gitlab.com/kicad/libraries/kicad-packages3D.git#commit=706ebf83
+	source = git+https://gitlab.com/kicad/libraries/kicad-footprints.git#commit=316c06e038
+	source = git+https://gitlab.com/kicad/libraries/kicad-packages3D.git#commit=255cd7ac
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
