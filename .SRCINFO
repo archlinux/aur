@@ -1,12 +1,12 @@
 pkgbase = clusterctl
 	pkgdesc = Cluster API command line interface
-	pkgver = 1.15.0
+	pkgver = 1.15.1
 	pkgrel = 1
 	url = https://cluster-api.sigs.k8s.io/
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
-	source = clusterctl-1.15.0.tar.gz::https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.15.0.tar.gz
-	sha256sums = 4055a8b9ea3eda95937950df048a9f27f061a79d720e1205e2903d4ac1869235
+	source = clusterctl-1.15.1.tar.gz::https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.15.1.tar.gz
+	sha256sums = 09c3ab6173c5c881ecad705126c3762b689af9fa2374d6465929922db8ad0dbb
 
 pkgname = clusterctl
