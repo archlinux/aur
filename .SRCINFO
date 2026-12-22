@@ -1,16 +1,16 @@
 pkgbase = podman-tui
 	pkgdesc = Podman Terminal User Interface
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/containers/podman-tui
 	arch = x86_64
 	license = APACHE
-	makedepends = go>=1.23
+	makedepends = go>=1.26.8
 	makedepends = btrfs-progs
 	makedepends = make
 	makedepends = gcc
 	conflicts = podman-tui-git
-	source = podman-tui-2.0.0.tar.gz::https://github.com/containers/podman-tui/archive/v2.0.0.tar.gz
-	sha256sums = 32c8ffced718cda2d5b4bcedddb71299aaa035f035de6886100ab0f6469ca3dd
+	source = podman-tui-2.1.0.tar.gz::https://github.com/containers/podman-tui/archive/v2.1.0.tar.gz
+	sha256sums = 4663b2f026f8adccf95fb6ed72562078f86c1f8799322083de06e94f871aa7d2
 
 pkgname = podman-tui
