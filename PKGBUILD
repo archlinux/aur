@@ -1,10 +1,13 @@
 # Maintainer: Qingxu <me@linioi.com>
 
 pkgname=yesplaymusic
-pkgver=3.1.1
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="Desktop music player with a plugin system"
-arch=('x86_64')
+arch=(
+    'x86_64'
+    'aarch64'
+)
 url="https://github.com/qier222/YesPlayMusic"
 license=('GPL-3.0-or-later')
 conflicts=(
@@ -13,37 +16,35 @@ conflicts=(
     'yesplaymusic-git'
 )
 depends=(
-    'gtk3'
+    'gtk4'
     'hicolor-icon-theme'
-    'mpv' # dlopened at runtime by media_kit (libmpv.so)
-)
-makedepends=(
-    'patchelf'
+    'mpv' # dlopened at runtime (libmpv.so.2)
 )
 optdepends=(
+    'webkitgtk-6.0: plugin web sign-in'
     'xdg-utils: open URLs with default browser'
 )
 install="$pkgname.install"
 options=('!strip' '!debug')
-source=(
+source_x86_64=(
     "YesPlayMusic-${pkgver}-linux-x64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v${pkgver}/YesPlayMusic-${pkgver}-linux-x64.tar.gz"
 )
-sha256sums=('c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5')
+source_aarch64=(
+    "YesPlayMusic-${pkgver}-linux-arm64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v${pkgver}/YesPlayMusic-${pkgver}-linux-arm64.tar.gz"
+)
+sha256sums_x86_64=('318dd4181c81b00c1b2ddf4be64cd51dbce4fe5ab9a879d9010f9437feedfede')
+sha256sums_aarch64=('1f81f84f07654769295b691b8447b25fc09b0fa6c03b9ef16ab0c1e197b8b10f')
 
 package() {
-    local _src="$srcdir/YesPlayMusic-${pkgver}-linux-x64"
+    local _arch
+    case "$CARCH" in
+    x86_64) _arch=x64 ;;
+    aarch64) _arch=arm64 ;;
+    esac
 
-    install -Dm755 "$_src/yesplaymusic" "$pkgdir/usr/lib/$pkgname/yesplaymusic"
-    cp -a "$_src/data" "$_src/lib" "$pkgdir/usr/lib/$pkgname/"
-    chmod -R u=rwX,go=rX "$pkgdir/usr/lib/$pkgname"
+    local _src="$srcdir/YesPlayMusic-${pkgver}-linux-${_arch}"
 
-    # Replace hardcoded CI runner RUNPATH in bundled Flutter plugins
-    find "$pkgdir/usr/lib/$pkgname/lib" -maxdepth 1 -name '*_plugin.so' \
-        -exec patchelf --set-rpath '$ORIGIN' {} \;
-
-    install -dm755 "$pkgdir/usr/bin"
-    ln -sf "/usr/lib/$pkgname/yesplaymusic" "$pkgdir/usr/bin/yesplaymusic"
-
+    install -Dm755 "$_src/yesplaymusic" "$pkgdir/usr/bin/yesplaymusic"
     install -Dm644 "$_src/yesplaymusic.desktop" \
         "$pkgdir/usr/share/applications/yesplaymusic.desktop"
     install -Dm644 "$_src/yesplaymusic.png" \
