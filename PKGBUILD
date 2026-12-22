@@ -1,6 +1,7 @@
+
 # Maintainer: Mylux <luxpirocaboa@gmail.com>
 pkgname=debezium-server
-pkgver=3.6.0
+pkgver=3.8.0
 pkgrel=1
 
 _pkgver="${pkgver}.Final"
@@ -22,7 +23,7 @@ source=(
   'debezium-server.sysusers'
 )
 
-sha256sums=('901ce7b0b75b4dafaac4aa57dac6dfcad5937f96fb7159e25d22759bbf5192e4'
+sha256sums=('7a282fdfb9883c3ac55139fd060ed504bf614d9f46cd4e230857468a864af6a6'
             '73bf36565ac31c7a0a455560342a4e13c6d5bab3aac117ed7365ee62410fef8c'
             '1dd9a8da7d41f9fb01f3b1bd5e9e26c2ee61f6c0d266925b548d77117170e2d1'
             '0101d349fbb466e5556f8afab9aa703ec13124f23759c97a7b783a282cd5db84')
@@ -87,3 +88,4 @@ package() {
     "${srcdir}/debezium-server.sysusers" \
     "${pkgdir}/usr/lib/sysusers.d/debezium-server.conf"
 }
+
