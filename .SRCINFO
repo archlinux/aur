@@ -1,0 +1,29 @@
+pkgbase = opencal-bin
+	pkgdesc = Local calendar and task manager for GTK 4 with command-based sync, plus libopencal for C and Rust (prebuilt)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/opencal
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = pango
+	optdepends = rclone: sync through cloud storage (example script)
+	optdepends = openssh: sync with an ssh server (example script)
+	optdepends = curl: sync with WebDAV (example script)
+	optdepends = git: sync through a git repository (example script)
+	optdepends = libnotify: desktop notification after a sync (example script)
+	provides = opencal=0.2.0
+	provides = libopencal.so=0-64
+	conflicts = opencal
+	options = !debug
+	options = !strip
+	source = opencal-0.2.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/opencal/releases/download/0.2.0/opencal-0.2.0-linux-x86_64.tar.gz
+	sha256sums = 549e4632df5e3a4b3de8cc2a2808372c825a64816c99076623950aa19310318d
+
+pkgname = opencal-bin
