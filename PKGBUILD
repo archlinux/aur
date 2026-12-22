@@ -1,6 +1,6 @@
 
 pkgname=labymodlauncher-bin
-pkgver=3.2.4
+pkgver=3.2.5
 pkgrel=1
 pkgdesc="A launcher for LabyMod, a Minecraft client that adds a bunch of useful features (official)"
 arch=('x86_64')
@@ -9,8 +9,8 @@ license=('LicenseRef-Proprietary')
 provides=('labylauncher')
 depends=('gtk3' 'nss' 'alsa-lib')
 options=(!strip !debug)
-source=("${pkgname}-${pkgver}.AppImage::https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-3.2.4-x86_64.AppImage")
-sha256sums=('bbb38f8c2883c7757186c6ae36fcd62d701be682eb9766d12964b883618927e5')
+source=("${pkgname}-${pkgver}.AppImage::https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-3.2.5-x86_64.AppImage")
+sha256sums=('291d6bc0976fe94048bcf65b3a8b355c5d396c4fc0bfa006f735de3dc44faf67')
 
 package() {
     cd "${srcdir}"
