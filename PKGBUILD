@@ -1,8 +1,8 @@
 pkgname=ktls-utils
 pkgver=1.5.0
 pkgrel=1
-pkgdesc="TLS handshake utilities for NFSv4, NVMe-oF, and other in-kernel TLS consumers"
-url="https://github.com/oracle/ktls-utils"
+pkgdesc="TLS Handshake Daemon (tlshd) for NFSv4, NVMe-oF, and other in-kernel TLS consumers"
+url="https://github.com/linux-nfs/ktls-utils"
 license=(GPL-2.0-only)
 arch=(x86_64)
 depends=(
@@ -16,9 +16,12 @@ depends=(
   #unbound           # for libunbound in --enable-dane
 )
 makedepends=(gcc git make pkg-config)
-source=("git+https://github.com/oracle/ktls-utils#tag=ktls-utils-$pkgver?signed")
+provides=(tlshd=$pkgver)
+source=("git+https://github.com/linux-nfs/ktls-utils#tag=ktls-utils-$pkgver?signed")
 sha256sums=('af913304fc17a7e3d438f903703f22c8f8058e463225db4806857974dcb41e25')
-validpgpkeys=('28B2E5B01286DF243CF23EFE336AB3336F667F97')
+validpgpkeys=(
+  '28B2E5B01286DF243CF23EFE336AB3336F667F97'  # Chuck Lever
+)
 install=$pkgname.install
 backup=(etc/tlshd/config)
 
