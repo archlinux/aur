@@ -1,7 +1,7 @@
 # Maintainer: Gabriele Musco <gabmus@disroot.org>
 
 pkgname=envision-xr-git
-pkgver=3.2.0.r53.gf54b882
+pkgver=3.2.0.r82.g5775152
 pkgrel=1
 pkgdesc='GUI for Monado'
 arch=(x86_64 aarch64)
@@ -31,10 +31,12 @@ depends=(
     libxcb
     monado-git
     xrizer-git
+    libgit2
 )
 makedepends=(
     meson
     rust
+    appstream-glib
 )
 optdepends=(
     'opencomposite: legacy alternative to xrizer for openvr compatibility'
