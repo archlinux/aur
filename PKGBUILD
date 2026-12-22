@@ -5,7 +5,7 @@
 
 pkgname=audacity-bin
 pkgver=4.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Audio editor and recorder (Arch binaries of tagged GitHub Audacity releases, built on OBS)'
 arch=('x86_64')
 url='https://www.audacityteam.org/'
@@ -13,11 +13,11 @@ license=('GPL-3.0-or-later')
 groups=('pro-audio')
 
 # OBS package release is independent of the AUR packaging release above.
-_obs_pkgrel=1
+_obs_pkgrel=2
 # Use the publishing origin: redirecting mirrors can retain an older rebuild.
 _obs_url='https://downloadcontent.opensuse.org/repositories/home:/somepaulo:/Audacity/Arch'
 _obs_archive="${pkgname}-${pkgver}-${_obs_pkgrel}-x86_64.pkg.tar.zst"
-_obs_sha256='b6164cb6dd3351d1118f0d7b9efed87554a85e15bcc366aeb19a6d4541a04301'
+_obs_sha256='c82ffe4d245f0fb2ab198621aaa36bc7c2af9c269ed2979bafec6789609aadb0'
 # Distinguish both makepkg's output and cached copies of previous OBS rebuilds.
 _archive="obs-${_obs_sha256:0:12}-${_obs_archive}"
 
@@ -57,7 +57,7 @@ depends=(
   'systemd-libs'
   'twolame'
   'wavpack'
-  'wxwidgets-common'
+  'wxwidgets-common>=3.4'
   'zix'
   'zlib'
 )
