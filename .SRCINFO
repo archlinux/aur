@@ -1,6 +1,6 @@
 pkgbase = vm-qontrol-bin
 	pkgdesc = Create, run and fine-tune QEMU/KVM virtual machines: guided setup, unattended installs, settings that explain themselves
-	pkgver = 0.0.8
+	pkgver = 0.0.9
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/VM-Qontrol
 	arch = x86_64
@@ -39,9 +39,9 @@ pkgbase = vm-qontrol-bin
 	optdepends = polkit: one-prompt host changes (host drives, PCI handover, huge pages, nested virtualization)
 	provides = vm-qontrol
 	conflicts = vm-qontrol
-	noextract = VMQontrol-0.0.8-linux-x64.tar.gz
+	noextract = VMQontrol-0.0.9-linux-x64.tar.gz
 	options = !strip
-	source = https://github.com/codingncaffeine/VM-Qontrol/releases/download/v0.0.8/VMQontrol-0.0.8-linux-x64.tar.gz
-	sha256sums = 9598aa69df0b268037285693c92e1519e26ce2b1d4f68f406ddd2452196fc94c
+	source = https://github.com/codingncaffeine/VM-Qontrol/releases/download/v0.0.9/VMQontrol-0.0.9-linux-x64.tar.gz
+	sha256sums = ccce85a7cf6e3d8885a7a33d382295035e40f4ce828d5cd7cc6fca7db5f052d7
 
 pkgname = vm-qontrol-bin
