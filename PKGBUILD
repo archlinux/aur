@@ -8,7 +8,7 @@ arch=('x86_64')
 url='https://github.com/docker/model-runner'
 license=('Apache-2.0')
 depends=('glibc')
-makedepends=('go>=2:1.25')
+makedepends=('go>=2:1.26.10')
 optdepends=('docker: for Docker Engine container operations')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/docker/model-runner/archive/v${pkgver}.tar.gz")
 sha256sums=('fb698d924abe6b07803e8cb8ec27bae7d5350afc6895de5ad66d866595cf7bcd')
