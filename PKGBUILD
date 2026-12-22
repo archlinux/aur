@@ -1,7 +1,7 @@
 # Maintainer: asafelobotomy
 # Source build of a tagged release. `updpkgsums` fills the checksum at release time.
 pkgname=bindaru
-pkgver=0.1.28
+pkgver=0.1.30
 pkgrel=1
 pkgdesc='pacman and AUR package store for uQ, with a visible AUR review gate'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Keep !lto: makepkg's LTO flags make the cxx-qt C++ objects unreadable to the linker
 # (undefined reference to cxx_qt_init_crate_*), as in uq's PKGBUILD.
 options=(!lto)
-sha256sums=('d3a78f8e8bafd672372b22ba1aa89a69139c4209a79ddcc9a9b837105a57d17b')
+sha256sums=('5a67d4afeb0d7ccb6baab7c60ea166c307533519f97b47cc85200bc76d929b88')
 
 conflicts+=('bindle<0.1.47' 'oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
