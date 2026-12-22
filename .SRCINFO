@@ -1,6 +1,6 @@
 pkgbase = nitrokey-app2-bin
 	pkgdesc = Nitrokey management application for Nitrokey 3 devices (prebuilt binary)
-	pkgver = 2.7.1
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/Nitrokey/nitrokey-app2
 	arch = x86_64
@@ -8,19 +8,19 @@ pkgbase = nitrokey-app2-bin
 	license = Apache-2.0
 	depends = pcsclite
 	depends = hicolor-icon-theme
-	provides = nitrokey-app2=2.7.1
+	provides = nitrokey-app2=2.8.0
 	conflicts = nitrokey-app2
 	options = !strip
 	options = !debug
-	source = com.nitrokey.nitrokey-app2.desktop::https://github.com/Nitrokey/nitrokey-app2/raw/v2.7.1/meta/com.nitrokey.nitrokey-app2.desktop
-	source = com.nitrokey.nitrokey-app2.svg::https://github.com/Nitrokey/nitrokey-app2/raw/v2.7.1/meta/nk-app2.svg
-	source = com.nitrokey.nitrokey-app2.metainfo.xml::https://github.com/Nitrokey/nitrokey-app2/raw/v2.7.1/meta/com.nitrokey.nitrokey-app2.metainfo.xml
-	sha256sums = 998e95da01257458b52236746d18036254fd292b63d6d5f4b839d1b82fe94a4e
-	sha256sums = e49609f53b375f9eb69d7024699e403ad6913f40453bfe2bdf1bab362e78206e
-	sha256sums = 501a2cdee6323fc0a79f3744ea6a15af07f008a0b301eba70eb4594860173a70
-	source_x86_64 = nitrokeyapp-2.7.1-x86_64::https://github.com/Nitrokey/nitrokey-app2/releases/download/v2.7.1/nitrokey-app-v2.7.1-x64-linux-binary
-	sha256sums_x86_64 = ae7dab9b59d92b940b65903e8245590c5b26c681ec4294c5f2d4ede9207ca92d
-	source_aarch64 = nitrokeyapp-2.7.1-x86_64::https://github.com/Nitrokey/nitrokey-app2/releases/download/v2.7.1/nitrokey-app-v2.7.1-arm64-linux-binary
-	sha256sums_aarch64 = 8c3f1f13dd2800ab34c1fabcbf16731503432e0bc3e53483421bba2b8be75472
+	source = com.nitrokey.nitrokey-app2.desktop::https://github.com/Nitrokey/nitrokey-app2/raw/v2.8.0/meta/com.nitrokey.nitrokey-app2.desktop
+	source = com.nitrokey.nitrokey-app2.svg::https://github.com/Nitrokey/nitrokey-app2/raw/v2.8.0/meta/nk-app2.svg
+	source = com.nitrokey.nitrokey-app2.metainfo.xml::https://github.com/Nitrokey/nitrokey-app2/raw/v2.8.0/meta/com.nitrokey.nitrokey-app2.metainfo.xml
+	sha256sums = 88802ee880355c1a278ea19526201e826c552c5698ebae949b845da938b1bd71
+	sha256sums = 0b7d212649720d825ee1449638df22cafa9fd6ea2ef03d566bdbe13e7cd4dd80
+	sha256sums = e1ad1565fa8f3ececda753eb7addb80f61d993525c839187032feeb924f1c945
+	source_x86_64 = nitrokey-app2-2.8.0-x86_64::https://github.com/Nitrokey/nitrokey-app2/releases/download/v2.8.0/nitrokey-app2-v2.8.0-x64-linux-binary
+	sha256sums_x86_64 = e439bed8b5f2b9510a7fdeb5fb8e2b9aeb2d7b937019243cfb8ca7bb5ca2eee9
+	source_aarch64 = nitrokey-app2-2.8.0-aarch64::https://github.com/Nitrokey/nitrokey-app2/releases/download/v2.8.0/nitrokey-app2-v2.8.0-arm64-linux-binary
+	sha256sums_aarch64 = 1ebde7fee189265202120a1f2c05c55a1f07026bb849f0449b6de9533f1e23e2
 
 pkgname = nitrokey-app2-bin

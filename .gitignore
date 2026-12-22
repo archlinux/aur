@@ -2,6 +2,6 @@ pkg/
 src/
 *.pkg.tar.*
 *.tar.gz
-nitrokeyapp-*-x86_64
-nitrokeyapp-*-aarch64
+nitrokey-app2-*-x86_64
+nitrokey-app2-*-aarch64
 com.nitrokey.nitrokey-app2.*
