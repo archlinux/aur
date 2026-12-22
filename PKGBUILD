@@ -2,7 +2,7 @@
 _appname=jasper
 pkgname="${_appname}-km-bin"
 _pkgname=Jasper
-pkgver=1.3.19
+pkgver=1.3.20
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop app for Jasper Knowledge Management."
@@ -17,35 +17,27 @@ depends=(
 	'docker-compose'
 )
 source=(
-	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-1.3.18.AppImage"
+	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-1.3.20.AppImage"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/cjmalloy/jasper-app/v${pkgver}/LICENSE"
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('50d70ad2c6322c331f9bfe20aea719f0efb95ba5c210588fc824feaba728e3c6'
-	'b841e587a43cbd61006192ad84d3af66c0344e51b882aa4e7efda427d2f30b73'
-	'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-	'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('44197a4353bb2976c7773d9073a62f8dc7bf9f0a24a5c3b7a72742d26e9c0e56'
+            'b841e587a43cbd61006192ad84d3af66c0344e51b882aa4e7efda427d2f30b73'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
 }
 _check_electron_version() {
 	_ev=$(strings "$(find "${_app_dir}" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
-	[[ -z "$_ev" ]] && {
-		echo -e "\033[1;31mNON-ELECTRON SOFTWARE DETECTED\033[0m"
-		return
-	}
-	[[ "$_ev" != "$_electronversion" ]] && {
-		echo -e "Electron version mismatch: \033[1;31m${_ev}\033[0m (declared \033[1;32m${_electronversion}\033[0m); update _electronversion and regenerate .SRCINFO"
-		error "aborting"
-		exit 1
-	}
+	[[ -z "$_ev" ]] && { echo -e "\033[1;31mNON-ELECTRON SOFTWARE DETECTED\033[0m"; return; }
+	[[ "$_ev" != "$_electronversion" ]] && { echo -e "Electron version mismatch: \033[1;31m${_ev}\033[0m (declared \033[1;32m${_electronversion}\033[0m); update _electronversion and regenerate .SRCINFO"; error "aborting"; exit 1; }
 	echo -e "Electron version: \033[1;32m${_ev}\033[0m"
 }
 _delete_other_arch_files() {
-	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'
-	_target_dir="${_app_dir}/resources"
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
 	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
 	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
 	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
@@ -77,8 +69,8 @@ prepare() {
 	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	sed -i -e "
-		s/AppRun --no-sandbox/${pkgname%-bin}/g
-		s/Icon=${_appname}-app/Icon=${pkgname%-bin}/g
+		s/^Exec=.*/Exec=${pkgname%-bin} %U/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
 	" "${_app_dir}/${_appname}-app.desktop"
 	_delete_other_arch_files
 	find "${_app_dir}/resources" -type d -exec chmod 755 {} +
