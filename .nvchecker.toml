@@ -7,3 +7,11 @@ git = "https://github.com/openresty/lua-nginx-module.git"
 use_max_tag = true
 prefix = "v"
 sort_version_key = "vercmp"
+
+# ngx_devel_kit: Arch Linux's, whose headers the module is built against, versioned 1:0.34+0.3.4
+["nginx-mod-lua:_ndkver"]
+source = "archpkg"
+archpkg = "nginx-mod-ndk"
+strip_release = true
+from_pattern = '^.*\+'
+to_pattern = ""

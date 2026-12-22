@@ -22,6 +22,7 @@ _ndkver=0.3.4
 _testnginxcommit=ee25abdaa38f8506309aafb8a1949aec92873488
 # lua-resty-core, for its tests, which need the module and run in check(): the release that goes
 # with pkgver, as in depends
+# version: the one of the module's release
 _restycorever=0.1.35rc3
 pkgdesc="Lua scripting for nginx: the ngx_http_lua module of OpenResty, built for Arch Linux's nginx"
 arch=(x86_64)
