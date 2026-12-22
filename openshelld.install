@@ -1,0 +1,17 @@
+# OpenShell daemon install hooks (man 5 PKGBUILD)
+
+post_install() {
+	cat <<'EOF'
+
+To run the daemon:
+  systemctl --user enable --now openshelld
+EOF
+}
+
+post_upgrade() {
+	cat <<'EOF'
+
+OpenShell upgraded. Restart any running daemon:
+  systemctl --user restart openshelld
+EOF
+}
