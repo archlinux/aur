@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=veasel-code-bin
-pkgver=0.159.0.next.0
+pkgver=0.160.0.next.0
 pkgrel=1
 pkgdesc="Veasel Code terminal CLI and TUI (not the Desktop app)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 )
 noextract=('veasel-Linux.tar.gz')
 sha256sums=(
-  '60a049fc74c85049485bb63a7ea341df7eb4e5e25d1cbc34d82887d060cfb934'
+  '66370d299bbb851832235fca7823b4e7ef0067c0d1f1c7c783aabea70abe104c'
   'e150ff1e9cd21b388ec966f3d77ed4731e86e4731b17f127e879f72ff5b2e3d5'
   'a1d8912d8e72bcbd6b459c70dba2b834f195a7fd7254501b102632df3d96b97d'
 )
