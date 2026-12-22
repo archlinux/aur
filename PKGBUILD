@@ -7,16 +7,25 @@
 
 pkgname=viber
 pkgver=29.7.0.15
-pkgrel=2
+pkgrel=3
 pkgdesc="Free and secure calls and messages to anyone, anywhere, on any device and network, in any country!"
 arch=('x86_64')
 url='https://www.viber.com'
 license=('LicenseRef-Viber-TOS')
 depends=(
-  'libxml2-legacy'
-  'libxslt'
+  'gtk3'
+  'libsm'
+  'libva'
+  'libxkbcommon-x11'
+  'libxkbfile'
   'libxss'
-  'qt6-multimedia'
+  'nss'
+  'pulse-native-provider' # Pipewire or PulseAudio satisfies this
+  'ttf-font' # Ensure that a font is installed in minimal systems
+  'xcb-util-image'
+  'xcb-util-keysyms'
+  'xcb-util-renderutil'
+  'xcb-util-wm'
 )
 optdepends=(
   'xdg-utils: Open links in the default browser'
@@ -26,10 +35,6 @@ optdepends=(
   'epiphany: Browse external links and media'
   'firefox: Browse external links and media'
   'konqueror: Browse external links and media'
-  'qt6-multimedia-ffmpeg: FFMpeg backend for qt6-multimedia'
-  'qt6-multimedia-gstreamer: Gstreamer backend for qt6-multimedia'
-  'gst-plugins-bad: For camera and playback compatibility with gstreamer backend'
-  'gst-plugins-ugly: For camera and playback compatibility with gstreamer backend'
   'jack2: For audio issues with pipewire-jack'
   'pipewire-jack: For audio issues with jack2'
   'pavucontrol: Manage audio devices and sound volume'
@@ -61,7 +66,7 @@ package() {
   install -Dm755 viber.sh.in "$pkgdir/usr/bin/viber"
 
   # Copy all deb files
-  cp -dr --no-preserve=ownership {opt,usr} "$pkgdir"
+  cp -a --no-preserve=ownership {opt,usr} "$pkgdir"
 
   # Copy Viber.svg to viber.svg so Icon=viber in viber.desktop can find it
   cp "$pkgdir/usr/share/icons/hicolor/scalable/apps/Viber.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/viber.svg"
