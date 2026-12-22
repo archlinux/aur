@@ -3,7 +3,7 @@
 # Template: the release workflow sets pkgver, pkgrel and the checksum from
 # the tag, then publishes it to the AUR.
 pkgname=rimor
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Terminal workbench for PostgreSQL, MySQL, SQL Server and SQLite'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('glibc') # the PIE build uses the system's dynamic loader
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/alchemy/rimor/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a25a06fad8df5c9157ea761d939828524634cb4c1a487fb4b8cb10c6c282555f')
+sha256sums=('d4f04048d8dbc8aaee4c93fb0ddd57615b909326bf10f40cf32efe81b73588af')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
