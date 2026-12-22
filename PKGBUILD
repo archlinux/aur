@@ -16,7 +16,7 @@
 # packaging; the license field stays NOASSERTION until upstream adds one.
 
 pkgname=agents-anywhere
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc='Open-source cross-device AI agent workbench desktop app (built from source)'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'libsecret' 'libappindicator
 makedepends=('nodejs' 'curl')
 options=('!strip' '!debug')
 source=("Agents-Anywhere-${pkgver}.tar.gz::https://github.com/anywhere-labs/Agents-Anywhere/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fc524ef1a61df9e7981eb07a5d133646671c00e66fafd78891b031cb2c78fc96')
+sha256sums=('ea93119f551a194be6214c7b52f12b5b6dfb73900967e42ee974e67c559e3b13')
 
 # 多处构建步骤要从 GitHub 下载文件且直连易失速；官方地址优先，失败走
 # 镜像，事后全部按官方校验和文件验证
@@ -74,7 +74,7 @@ aa_verified() {
 }
 
 build() {
-  cd "${srcdir}/Agents-Anywhere-3.0.0/desktop-workbench"
+  cd "${srcdir}/Agents-Anywhere-3.0.1/desktop-workbench"
 
   # corepack 从 registry 拉 yarn 4 时不要交互确认
   export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -216,7 +216,7 @@ NODEJS
 }
 
 package() {
-  local app_dir="${srcdir}/Agents-Anywhere-3.0.0/desktop-workbench/release/linux-unpacked"
+  local app_dir="${srcdir}/Agents-Anywhere-3.0.1/desktop-workbench/release/linux-unpacked"
 
   install -dm755 "${pkgdir}/opt/agents-anywhere"
   cp -a "${app_dir}/." "${pkgdir}/opt/agents-anywhere/"
