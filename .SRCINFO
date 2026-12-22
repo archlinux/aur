@@ -1,0 +1,21 @@
+pkgbase = sda-gtk4-bin
+	pkgdesc = Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/selectdefaultapplication-gtk4
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = gcc-libs
+	depends = glibc
+	depends = glib2
+	depends = gtk4
+	depends = shared-mime-info
+	optdepends = desktop-file-utils: mimeinfo.cache, the order of applications that are nobody's default
+	provides = sda-gtk4=0.1.0
+	conflicts = sda-gtk4
+	options = !debug
+	options = !strip
+	source_x86_64 = https://github.com/TheElevatedOne/selectdefaultapplication-gtk4/releases/download/0.1.0/sda-gtk4-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 433e88783e5f19135e10da1a35fa658bbb0fb5ed8a8e001874a4d459f681f0b6
+
+pkgname = sda-gtk4-bin
