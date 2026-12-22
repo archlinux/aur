@@ -1,21 +1,18 @@
 pkgbase = mender-artifact
 	pkgdesc = Mender.io utility to work with Mender Artifacts.
 	pkgver = 4.4.2
-	pkgrel = 1
-	url = https://docs.mender.io/downloads/workstation-tools
+	pkgrel = 2
+	url = https://github.com/mendersoftware/mender-artifact
 	arch = x86_64
 	license = Apache-2.0
+	makedepends = go
 	depends = glibc
 	depends = openssl-3
 	optdepends = e2fsprogs: inspect and modify ext4 filesystem images
 	optdepends = mtools: inspect and modify FAT boot partitions
 	optdepends = dosfstools: check FAT boot partitions
 	optdepends = openssh: create snapshots from a running device
-	provides = mender-artifact
-	conflicts = mender-artifact
-	options = !strip
-	options = !debug
-	source = mender-artifact-4.4.2.deb::https://downloads.mender.io/repos/workstation-tools/pool/main/m/mender-artifact/mender-artifact_4.4.2-1+debian+trixie_amd64.deb
-	sha256sums = e878d3c1c12d6e18deb3c666aa63a98e5e122ae57d50b1132f2f44e238d19b29
+	source = mender-artifact-4.4.2.tar.gz::https://github.com/mendersoftware/mender-artifact/archive/refs/tags/4.4.2.tar.gz
+	sha256sums = d8e9e18e48a2124e5e367ffafb3313a3dcba7a8a8a8b162b1dcb8791964c6385
 
 pkgname = mender-artifact

@@ -1,29 +1,35 @@
 # Maintainer: Thien An Dang Thanh <thienandangthanh at gmail dot com>
 
 pkgname=mender-artifact
-provides=('mender-artifact')
-conflicts=('mender-artifact')
-pkgdesc="Mender.io utility to work with Mender Artifacts."
-url="https://docs.mender.io/downloads/workstation-tools"
 pkgver=4.4.2
-pkgrel=1
-# Distribution and revision of the upstream Debian package
-_debdist=trixie
-_debrel=1
+pkgrel=2
+pkgdesc="Mender.io utility to work with Mender Artifacts."
 arch=('x86_64')
+url="https://github.com/mendersoftware/mender-artifact"
 license=('Apache-2.0')
-# The upstream binary links against the OpenSSL 3 ABI (libssl.so.3)
+# The upstream OpenSSL binding does not compile against OpenSSL 4
 depends=('glibc' 'openssl-3')
+makedepends=('go')
 optdepends=('e2fsprogs: inspect and modify ext4 filesystem images'
             'mtools: inspect and modify FAT boot partitions'
             'dosfstools: check FAT boot partitions'
             'openssh: create snapshots from a running device')
-options=('!strip' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('d8e9e18e48a2124e5e367ffafb3313a3dcba7a8a8a8b162b1dcb8791964c6385')
 
-source=("$pkgname-$pkgver.deb::https://downloads.mender.io/repos/workstation-tools/pool/main/m/$pkgname/${pkgname}_$pkgver-$_debrel+debian+${_debdist}_amd64.deb")
-sha256sums=('e878d3c1c12d6e18deb3c666aa63a98e5e122ae57d50b1132f2f44e238d19b29')
+build() {
+    cd "$pkgname-$pkgver"
+    export PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig
+    export CGO_ENABLED=1
+    export CGO_CPPFLAGS="$CPPFLAGS"
+    export CGO_CFLAGS="$CFLAGS"
+    export CGO_CXXFLAGS="$CXXFLAGS"
+    export CGO_LDFLAGS="$LDFLAGS"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=vendor -modcacherw"
+    go build -ldflags "-linkmode=external -X github.com/mendersoftware/mender-artifact/cli.Version=$pkgver" -o "$pkgname" .
+}
 
 package() {
-    bsdtar -xf data.tar.xz ./usr/bin/$pkgname
-    install -Dm 755 usr/bin/$pkgname "$pkgdir"/usr/bin/$pkgname
+    cd "$pkgname-$pkgver"
+    install -Dm755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
 }
