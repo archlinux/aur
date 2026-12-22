@@ -2,7 +2,7 @@
 
 pkgname=browser-use-cli
 _pyname=browser_use
-pkgver=1.0.9
+pkgver=1.0.12
 pkgrel=1
 _pydantic_ai_ver=2.66.0
 pkgdesc='CLI for browser automation with AI agents'
@@ -53,14 +53,14 @@ provides=(python-browser-use)
 # pydantic-graph to its own version, hence the shared variable).
 source=(
   "https://files.pythonhosted.org/packages/source/${_pyname::1}/$_pyname/$_pyname-$pkgver.tar.gz"
-  "https://files.pythonhosted.org/packages/source/b/browser_harness/browser_harness-0.1.13.tar.gz"
+  "https://files.pythonhosted.org/packages/source/b/browser_harness/browser_harness-0.1.16.tar.gz"
   "https://files.pythonhosted.org/packages/source/c/cdp_use/cdp_use-1.4.5.tar.gz"
   "https://files.pythonhosted.org/packages/source/f/fetch_use/fetch_use-0.4.0.tar.gz"
   "https://files.pythonhosted.org/packages/source/p/pydantic_ai_slim/pydantic_ai_slim-$_pydantic_ai_ver.tar.gz"
   "https://files.pythonhosted.org/packages/source/p/pydantic_graph/pydantic_graph-$_pydantic_ai_ver.tar.gz"
 )
-sha256sums=('5de98c00579d48b0d626502908de01e29a785bce176a570d33c13934483a0074'
-            '284dc547a042c309feafd9a9f4a74b2a8651b7963ea3ac6cb2f2d64889f6a8f3'
+sha256sums=('397604127a18528d165e078953f283bf765231a460287607d6443bbd22693f06'
+            '37c5027f0ddec2f6c4be5accacf26e38d3d676be6b813dcaff7b2f39ca96802b'
             '0da3a32df46336a03ff5a22bc6bc442cd7d2f2d50a118fd4856f29d37f6d26a0'
             '9511987d4907ec6dac501e21d66946d10098f66b5d21bc2aba4189cd81ba189a'
             '78968fa75086ddae9039bdaa3939e9510f15a40d5f1f58fb3ded04386f9292f2'
