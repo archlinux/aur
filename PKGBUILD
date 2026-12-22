@@ -2,17 +2,17 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=bafi
-pkgver=1.3.0
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Universal JSON, BSON, YAML, CSV, XML translator to ANY format using templates"
 arch=('x86_64' 'aarch64')
 url="https://github.com/mmalcek/bafi"
 license=('MIT')
 depends=()
-makedepends=('go>=1.23')
+makedepends=('go>=1.27.3')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a708573c4709da81a18da4090abe40c9bd2939b1590ca7380c3dea0cc848abec')
+sha256sums=('d9c900355e773b06f8651c25d91d6865d584da8b372d3d641de50d6bdc8430d4')
 
 prepare() {
 	cd "$pkgname-$pkgver"
