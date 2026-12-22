@@ -5,7 +5,7 @@
 
 # basic info
 pkgname="darkly-bin"
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Fork of Lightly (A modern style for Qt applications)"
 url="https://github.com/Bali10050/darkly"
@@ -20,7 +20,7 @@ source=(
 )
 
 sha256sums=(
-  'd974ed127d405388156d3193c60615bf870d8c656c79c1f8139eb25ecf77dc9c'
+  '7a1f164fa2bad49be3bd79da71761179ab157942bcf9d7e83dd2b3722d7df322'
 )
 
 # KF6/Qt6
