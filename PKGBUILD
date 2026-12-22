@@ -3,14 +3,18 @@
 
 pkgname=hillstone-scc-cli
 pkgver=5.7.1.12488
-_cli_ver=0.1.0
-pkgrel=1
+_cli_ver=0.1.1
+pkgrel=2
 _upstream_url='https://images.hillstonenet.com/uploads/20260130/202601301535170117/o_HillstoneSecureConnect_5.7.1.12488_ff64cf12.run'
 pkgdesc='Headless Hillstone Secure Connect VPN core service (GUI stripped) with Rust IPC CLI'
 arch=('x86_64')
 url='https://github.com/GoldBro233/hillstone-scc-cli'
 license=('MIT' 'LicenseRef-Hillstone-Proprietary')
 depends=('glibc' 'libgcc')
+optdepends=(
+    'gnome-keyring: Secret Service backend for user credentials'
+    'kwallet: alternative Secret Service backend for user credentials'
+)
 makedepends=('7zip' 'python' 'rust')
 options=('!strip' '!debug' '!lto')
 install=hillstone-scc-cli.install
@@ -21,9 +25,9 @@ source=(
 )
 source_x86_64=("HillstoneSecureConnect-$pkgver.run::$_upstream_url")
 noextract=("HillstoneSecureConnect-$pkgver.run")
-sha256sums=('1fa1dd5209c3b4673aaaa116fb033b089083a98f6fa5797572dd79364f55898f'
+sha256sums=('0d72b3e29a1197678dc1c4d78274ccafa60d50ff5f80d09a362ca167a7a09e86'
             '4958415fde9e937c3080c2260e6fb922612e88992e07232559801586fcd3b10e'
-            '5f63a8687fd758bc50d6fa61c4f81bdde873a2710efa263446e61885fcefba94')
+            '6618fdab42f77e44c3c7807e6bc51e3abbad5fa183d197ac64880b56b5422de9')
 sha256sums_x86_64=('08211634f204fed9ba94c033ad5a1334dc51773cbd4d52cf66d07cde7cbce0dc')
 
 prepare() {
@@ -57,7 +61,7 @@ package() {
     install -Dm755 "$srcdir/$pkgname-$_cli_ver/target/release/hillstone-scc-cli" \
         "$pkgdir/usr/bin/hillstone-scc-cli"
     install -Dm755 "$srcdir/hillstone-core/bin/HillstoneSecureConnectService" \
-        "$pkgdir/usr/libexec/hillstone-scc/HillstoneSecureConnectService"
+        "$pkgdir/usr/lib/$pkgname/HillstoneSecureConnectService"
 
     install -dm755 "$pkgdir/usr/share/$pkgname/resources"
     cp -a "$srcdir/hillstone-core/resources/." "$pkgdir/usr/share/$pkgname/resources/"

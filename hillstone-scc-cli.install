@@ -9,6 +9,9 @@ post_install() {
         'To generate a starter XDG config (mode 0600):' \
         '  hillstone-scc-cli init-config' \
         '' \
+        'To store credentials securely (Freedesktop Secret Service or 0700/0600 file):' \
+        '  hillstone-scc-cli -p default cred set' \
+        '' \
         'Example config: /usr/share/doc/hillstone-scc-cli/config.example.toml' \
         'Check status:   hillstone-scc-cli ping'
 }
