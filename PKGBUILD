@@ -2,7 +2,7 @@
 
 _pkgname=lightning-matrix
 pkgname=${_pkgname}-appimage
-pkgver=0.10.7
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Native Qt 6 Matrix desktop client using the official Rust Matrix SDK (prebuilt AppImage)'
 arch=('x86_64')
@@ -23,8 +23,8 @@ source_x86_64=(
 )
 noextract=("${_appimage}")
 
-sha256sums_x86_64=('86d44c7bfa00dc0dc7f48245ee04883f6775247ef79c5f1c2c0e995d7e0dc01b'
-                   '091527e3985fda40b00966e76ccdcab3ed18f89d498e333930c05e2d0d55abb5')
+sha256sums_x86_64=('d2cb97695b7a6f6a27caa79735af259d61d20241b3792928daee221d07d0bd02'
+                   '34584e2978718f52e9dde4a14fc134268f0d0bda3a1f6306f6358820e1c608ce')
 
 prepare() {
   local expected
