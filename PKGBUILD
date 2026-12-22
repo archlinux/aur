@@ -1,6 +1,6 @@
 # Maintainer: y0sif <https://github.com/y0sif>
 pkgname=distrohop
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Distro hop without reinstalling'
 arch=(x86_64)
@@ -19,7 +19,7 @@ optdepends=(
 )
 conflicts=(distrohop-bin)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('784073bc8f71a5e2c86751fa06c3a25583fd7bb83054834f382cc7c5f439cae2')
+sha256sums=('3beaff4933aa9251b3ef45f14a6044fa23b6de7c4e26e8eb3bbec3c45e221c96')
 
 prepare() {
   cd $pkgname-$pkgver
