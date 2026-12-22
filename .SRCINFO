@@ -1,6 +1,6 @@
 pkgbase = r4ge-bin
 	pkgdesc = Godot reimplementation of Ridge Racer Type 4 using data from your own US disc image
-	pkgver = 1.0.2
+	pkgver = 1.0.4
 	pkgrel = 1
 	url = https://gitlab.com/snake_p/r4ge
 	arch = x86_64
@@ -27,16 +27,16 @@ pkgbase = r4ge-bin
 	optdepends = libpulse: PulseAudio or PipeWire-Pulse audio
 	optdepends = libdecor: Wayland window decorations
 	optdepends = sdl3: steering wheel force feedback
-	provides = r4ge=1.0.2
+	provides = r4ge=1.0.4
 	conflicts = r4ge
 	options = !strip
 	options = !debug
-	source = R4GE-1.0.2-20261208-31437dbc-linux.zip::https://gitlab.com/api/v4/projects/88368336/packages/generic/r4ge/1.0.2-20261208-31437dbc/R4GE-1.0.2-20261208-31437dbc-linux.zip
-	source = https://gitlab.com/snake_p/r4ge/-/archive/stable-1.0.2-20261208-31437dbc/r4ge-stable-1.0.2-20261208-31437dbc.tar.gz
+	source = R4GE-1.0.4-20261215-d14a6510-linux.zip::https://gitlab.com/api/v4/projects/88368336/packages/generic/r4ge/1.0.4-20261215-d14a6510/R4GE-1.0.4-20261215-d14a6510-linux.zip
+	source = https://gitlab.com/snake_p/r4ge/-/archive/stable-1.0.4-20261215-d14a6510/r4ge-stable-1.0.4-20261215-d14a6510.tar.gz
 	source = r4ge
 	source = r4ge.desktop
-	sha256sums = 29e6ed18ff8a76a4c0df33e7401f503bfaf6a452ec4eb34b7b10b94e75069a37
-	sha256sums = b5c366862908fb9415744a689f80be6914b271707b800889f094fecbe4268cde
+	sha256sums = 129a7371178edf49db193f81b5083b9788491b04fd6cd947e251d33e5b63e588
+	sha256sums = f05b2cd050732ac34a84a54129656bcd9dc43df65e8f1d993a51e9608d583329
 	sha256sums = d93ebe8fb40c5e1e0074b2a3ce88aa385f2cd82bf6282be366d867ffc591d95d
 	sha256sums = 739a118edf7f58b287d002d926a6023d13ab33f9ef011944a319372338c6fab6
 
