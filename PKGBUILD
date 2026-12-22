@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=safe-chain
-pkgver=1.5.31
+pkgver=1.5.32
 pkgrel=1
 pkgdesc='Protect against malicious code installed via npm, yarn, pnpm, pip, uv and poetry'
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('npm: wrap npm and npx'
             'python-poetry: wrap poetry'
             'python-pdm: wrap pdm')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('29ff17da0fe9ea2e198218073017dfaa2ef40efe8245634ccf545dec2d957245')
+sha256sums=('9d1fa20fcc22ed195e3132a2f48c616e630e5914a1a204a699b116a30cc808c4')
 
 _safe_chain_env() {
   export HOME="${srcdir}/home"
