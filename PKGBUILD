@@ -2,7 +2,7 @@
 # The release workflow sets pkgver and publishes this file to the AUR on every
 # release tag, so the AUR version never falls behind the latest tag.
 pkgname=neferwl-git
-pkgver=0.20.0.r0.gd0be002
+pkgver=0.21.0.r0.g0ed7742
 pkgrel=1
 pkgdesc='A Vulkan-based tiling Wayland compositor written in Go without cgo (git version)'
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,13 @@ optdepends=('xorg-xwayland: X11 apps (built-in window manager)'
 	'xdg-desktop-portal-gtk: file pickers and settings for apps'
 	'xdg-desktop-portal-gnome: screen sharing and screenshots through the portal'
 	'pipewire: screen sharing streams'
-	'nefercap: screenshots and screen recording')
+	'nefercap: screenshots and screen recording'
+	'polkit: grant permissions from the denial notification'
+	'polkit-gnome: polkit authentication agent for the denial notification buttons'
+	'libnotify: denial notifications (notify-send)')
 provides=('neferwl')
 conflicts=('neferwl' 'neferwl-bin')
+backup=('etc/neferwl/permissions')
 install=neferwl.install
 source=('git+https://git.bnema.dev/neferwl.git')
 sha256sums=('SKIP')
@@ -61,7 +65,11 @@ package() {
 	install -Dm644 packaging/neferwl.desktop "$pkgdir/usr/share/wayland-sessions/neferwl.desktop"
 	install -Dm644 packaging/neferwl-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/neferwl-portals.conf"
 	install -Dm644 examples/config "$pkgdir/usr/share/doc/neferwl/config.example"
-	install -Dm644 examples/capture-allow "$pkgdir/usr/share/doc/neferwl/capture-allow.example"
+	# Arch has no /usr/libexec: drop the Debian portal path.
+	install -dm755 "$pkgdir/etc/neferwl"
+	grep -v '^/usr/libexec/' packaging/permissions >"$pkgdir/etc/neferwl/permissions"
+	chmod 644 "$pkgdir/etc/neferwl/permissions"
+	install -Dm644 packaging/dev.bnema.neferwl.permission.policy "$pkgdir/usr/share/polkit-1/actions/dev.bnema.neferwl.permission.policy"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/neferwl/README.md"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
