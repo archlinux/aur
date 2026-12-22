@@ -1,0 +1,16 @@
+pkgbase = rpcstools
+	pkgdesc = Download and install official PS3 game updates for RPCS3
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/JochemKuipers/rpcstools
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = openssl
+	optdepends = rpcs3: install downloaded game updates
+	source = rpcstools-0.1.0.tar.gz::https://github.com/JochemKuipers/rpcstools/archive/v0.1.0.tar.gz
+	sha256sums = 673246951a63dc11ff44ed585cf962a7814c2fee2b4d533b03be813db63f0f13
+
+pkgname = rpcstools
