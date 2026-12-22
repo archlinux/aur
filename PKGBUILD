@@ -4,7 +4,7 @@
 _name=mistralai
 pkgname=python-$_name
 pkgver=3.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python Client SDK for the Mistral AI API."
 arch=('any')
 url="https://github.com/mistralai/client-python"
@@ -63,12 +63,11 @@ optdepends=('python-livekit: voice-agents'
 
             'python-msgpack: workflow_payload_compression'
             'python-zstandard: workflow_payload_compression')
-_commit=b53a00c8156b802392f86d12474ba4d1b4a78f38
-source=("$_name-$pkgver.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('f1a98d3e6689f9d69a45bd4a2b0cd3d3981eae4cada3521aff6a8186612ceeb7')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('6869e13174575d438aa5bf0dd529d17e190105f9046c7f6a314dd6288ab1dbea')
 
 build() {
-  cd "client-python-$_commit"
+  cd "client-python-$pkgver"
   python -m build --wheel --no-isolation
 }
 
@@ -77,14 +76,14 @@ check(){
     -vv
     --disable-warnings
   )
-  cd "client-python-$_commit"
+  cd "client-python-$pkgver"
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
   test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {
-  cd "client-python-$_commit"
+  cd "client-python-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
