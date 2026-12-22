@@ -1,0 +1,20 @@
+pkgbase = droast
+	pkgdesc = Dockerfile linter that actually has opinions
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://github.com/immanuwell/dockerfile-roast
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	optdepends = cosign: verify the signatures of base images
+	optdepends = grype: scan base images for vulnerabilities
+	optdepends = shellcheck: check the shell code of RUN instructions
+	optdepends = trivy: scan base images for vulnerabilities
+	options = !lto
+	source = droast-1.9.0.tar.gz::https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.9.0.tar.gz
+	sha256sums = 824bc37ee1792e40db5fc524a56440c5e65975fdc62870f2f0e59a5126fe18dc
+
+pkgname = droast
