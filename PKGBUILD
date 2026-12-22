@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=r-rig-bin
-pkgver=0.12.0 # renovate: datasource=github-releases depName=r-lib/rig
+pkgver=0.12.1 # renovate: datasource=github-releases depName=r-lib/rig
 pkgrel=1
 pkgdesc="The R Installation Manager"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ package() {
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums_x86_64=('c317e16cf926b853c58bd31debdab854a1e09de3c331d2fb1658e097d5470d67'
+sha256sums_x86_64=('690c8554dbc41c64f7eb9690df9a7cc9280f6e074327e2832ad3961ff18a2c5d'
                    '6cd5c8d39a38fe457509cb88b5ab333f078c7b05014d27dfebeb69fd4b490db2')
-sha256sums_aarch64=('6ef3940e5a81601baff7f7f76a385cb252490143116c82cd7c991d612be91c94'
+sha256sums_aarch64=('260ebc81d6c34efa43e94d28eed5f430eae04ac654b20799bc29506fece59cf1'
                     '6cd5c8d39a38fe457509cb88b5ab333f078c7b05014d27dfebeb69fd4b490db2')
