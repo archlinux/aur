@@ -1,0 +1,12 @@
+pkgbase = mayoi-php
+	pkgdesc = PHP language support for Mayoi: phpactor, the language server its bundled PHP plugin runs
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/sorrycc/Mayoi
+	arch = any
+	license = MIT
+	depends = mayoi>=0.23.13
+	depends = php
+	depends = phpactor
+
+pkgname = mayoi-php
