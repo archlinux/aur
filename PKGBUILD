@@ -2,7 +2,7 @@
 
 pkgname=rpcstools-git
 _pkgname=rpcstools
-pkgver=0.1.3.r0.g6144eef
+pkgver=0.1.3.r1.gb1c41b1
 pkgrel=1
 pkgdesc='Download and install official PS3 game updates for RPCS3'
 arch=('x86_64')
