@@ -1,36 +1,90 @@
+# Paths are variables so scripts/test-settings-migration.sh can point the
+# helpers below at a scratch tree.
+_rama_opt=/opt/searxng-rama
+_rama_etc=/etc/searxng-rama
+_rama_lib=/usr/lib/searxng-rama
+
+# Replace the shipped placeholder with a key generated on THIS machine. Never
+# generated at package build time (that would ship one shared key inside the
+# package). Only runs while the placeholder is still present.
+_rama_secret() {
+    local conf="$_rama_etc/settings.yml" key
+    grep -q 'secret_key: "ultrasecretkey"' "$conf" 2>/dev/null || return 0
+    echo "==> Generating unique secret key..."
+    if command -v openssl >/dev/null 2>&1; then
+        key="$(openssl rand -hex 32)"
+    else
+        key="$(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')"
+    fi
+    sed -i "s/secret_key: \"ultrasecretkey\"/secret_key: \"${key}\"/" "$conf"
+}
+
+# Up to RAMA 1.2.0 the live settings, secret included, were a backup file in
+# the service-writable package tree. Take a root-only copy before pacman
+# replaces it. Never follow a symlink there.
+_rama_save_legacy() {
+    local legacy="$_rama_opt/searx/settings.yml" pending="$_rama_etc/settings.yml.pending"
+    [ -e "$_rama_etc/settings.yml" ] && return 0
+    [ -f "$legacy" ] || return 0
+    mkdir -p "$_rama_etc"
+    if ! (umask 077 && dd if="$legacy" of="$pending" iflag=nofollow status=none); then
+        rm -f "$pending"
+        echo "==> WARNING: could not save $legacy; local settings will not be migrated." >&2
+    fi
+}
+
+# Carry the local changes from that copy into the new config, then keep the
+# copy as settings.yml.legacy. It is consumed once.
+_rama_migrate_legacy() {
+    local pending="$_rama_etc/settings.yml.pending" saved="$_rama_etc/settings.yml.legacy"
+    local pacsave="$_rama_opt/searx/settings.yml.pacsave"
+    [ -f "$pending" ] || return 0
+    echo "==> Moving local settings to $_rama_etc/settings.yml..."
+    if ! /usr/bin/python3 -I "$_rama_lib/migrate-settings.py" migrate \
+            --legacy "$pending" \
+            --config "$_rama_etc/settings.yml" \
+            --defaults "$_rama_opt/searx/settings.yml" \
+            --history "$_rama_lib/settings-history.json" \
+            --engines "$_rama_opt/searx/engines"; then
+        echo "==> WARNING: migration failed; SearXNG starts from the defaults." >&2
+        echo "    Copy any local changes into $_rama_etc/settings.yml by hand." >&2
+    fi
+    mv -f "$pending" "$saved"
+    # pacman also leaves a world-readable copy of the old file in /opt.
+    if [ -f "$pacsave" ] && [ ! -L "$pacsave" ] && cmp -s "$pacsave" "$saved"; then
+        rm -f "$pacsave"
+    fi
+    echo "    The old file is kept at $saved (root only)."
+}
+
+_rama_config_perms() {
+    local conf="$_rama_etc/settings.yml"
+    [ -f "$conf" ] || return 0
+    chown root:searxng "$conf"
+    chmod 0640 "$conf"
+}
+
 post_install() {
     echo "==> Creating searxng user..."
     if ! id searxng &>/dev/null; then
         useradd -M -r -s /usr/bin/nologin searxng
     fi
 
-    # Generate a unique secret key on THIS machine. Never generated at package
-    # build time (that would ship one shared key inside the package). Only runs
-    # while the shipped placeholder is still present.
-    local settings="/opt/searxng-rama/searx/settings.yml"
-    if grep -q 'secret_key: "ultrasecretkey"' "$settings" 2>/dev/null; then
-        echo "==> Generating unique secret key..."
-        local key
-        if command -v openssl >/dev/null 2>&1; then
-            key="$(openssl rand -hex 32)"
-        else
-            key="$(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')"
-        fi
-        sed -i "s/secret_key: \"ultrasecretkey\"/secret_key: \"${key}\"/" "$settings"
-    fi
+    _rama_secret
+    _rama_config_perms
 
     echo "==> Setting permissions..."
-    chown -R searxng:searxng /opt/searxng-rama
-    
+    chown -R searxng:searxng "$_rama_opt"
+
     echo "==> Reloading systemd daemon..."
     systemctl daemon-reload
-    
+
     echo "==> Enabling searxng-rama service..."
     systemctl enable searxng-rama.service
-    
+
     cat << 'EOF'
   ████████ ██████████   ██████   ████████   ████  ████ ████    ████   ████████
-████       ████       ████  ████ ████  ████ ████  ████ ██████  ████ ████      
+████       ████       ████  ████ ████  ████ ████  ████ ██████  ████ ████
 ██████████ ████████   ████  ████ ████  ████   ██████   ████████████ ████  ████
       ████ ████       ██████████ ████████   ████  ████ ████  ██████ ████  ████
 ████████   ██████████ ████  ████ ████  ████ ████  ████ ████    ████   ████████
@@ -50,22 +104,27 @@ EOF
     echo "  sudo journalctl -u searxng-rama.service -f"
     echo ""
     echo "Access RAMA Search at http://localhost:8855"
+    echo "Local settings: $_rama_etc/settings.yml"
     echo ""
     echo "To switch theme variant (rama / google-light / google-dark):"
     echo "  sudo searxng-rama-theme <variant>"
     echo ""
 }
 
+pre_upgrade() {
+    _rama_save_legacy
+}
+
 post_upgrade() {
     # The venv pins to the build machine's python3.X path; a Python upgrade can
     # break it. Detect a broken venv and rebuild it (best-effort recovery).
-    local venv="/opt/searxng-rama/venv"
+    local venv="$_rama_opt/venv"
     if [ -d "$venv" ] && ! "$venv/bin/python" -c 'import sys' >/dev/null 2>&1; then
         echo "==> System Python changed — rebuilding venv..."
         rm -rf "$venv"
         if python -m venv "$venv" \
             && "$venv/bin/pip" install --quiet --upgrade pip wheel \
-            && "$venv/bin/pip" install --quiet -r /opt/searxng-rama/requirements.txt; then
+            && "$venv/bin/pip" install --quiet -r "$_rama_opt/requirements.txt"; then
             echo "==> venv rebuilt."
         else
             echo "==> WARNING: venv rebuild failed (network?). Reinstall the package to fix." >&2
@@ -73,15 +132,20 @@ post_upgrade() {
     fi
 
     echo "==> Setting permissions..."
-    chown -R searxng:searxng /opt/searxng-rama 2>/dev/null || true
+    chown -R searxng:searxng "$_rama_opt" 2>/dev/null || true
+
+    _rama_config_perms
+    _rama_migrate_legacy
+    _rama_secret
+    _rama_config_perms
 
     echo "==> Reloading systemd daemon..."
     systemctl daemon-reload
-    
+
     echo ""
     echo "==> SearXNG RAMA upgraded successfully!"
     echo ""
-    echo "Your configuration at /opt/searxng-rama/searx/settings.yml is preserved."
+    echo "Your local settings at $_rama_etc/settings.yml are preserved."
     echo "To apply changes:"
     echo "  sudo systemctl restart searxng-rama.service"
     echo ""
@@ -96,14 +160,14 @@ pre_remove() {
     systemctl stop searxng-rama.service 2>/dev/null || true
     systemctl disable searxng-rama.service 2>/dev/null || true
     systemctl daemon-reload
-    
+
     echo "==> Removing searxng user..."
     userdel searxng 2>/dev/null || true
-    
+
     echo ""
     echo "==> SearXNG RAMA removal complete!"
     echo ""
     echo "To completely remove all files:"
-    echo "  sudo rm -rf /opt/searxng-rama"
+    echo "  sudo rm -rf $_rama_opt $_rama_etc"
     echo ""
 }

@@ -1,7 +1,7 @@
 pkgbase = searxng-rama
 	pkgdesc = SearXNG with a modern theme, secure defaults and systemd service
 	pkgver = r9957.3d7dbb6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Nomadcxx/searxng-RAMA
 	install = searxng-rama.install
 	arch = any
@@ -16,6 +16,7 @@ pkgbase = searxng-rama
 	makedepends = python
 	makedepends = pkgconf
 	depends = python
+	depends = python-yaml
 	depends = systemd
 	optdepends = redis: Caching support for improved performance
 	optdepends = valkey: Alternative caching support
@@ -25,7 +26,7 @@ pkgbase = searxng-rama
 	conflicts = searx
 	conflicts = searx-git
 	conflicts = searxng
-	backup = opt/searxng-rama/searx/settings.yml
+	backup = etc/searxng-rama/settings.yml
 	source = git+https://github.com/searxng/searxng#branch=master
 	source = git+https://github.com/Nomadcxx/searxng-RAMA.git
 	b2sums = SKIP

@@ -2,12 +2,12 @@
 pkgname=searxng-rama
 _pkgname=searxng
 pkgver=r9957.3d7dbb6
-pkgrel=1
+pkgrel=2
 pkgdesc="SearXNG with a modern theme, secure defaults and systemd service"
 arch=('any')
 url="https://github.com/Nomadcxx/searxng-RAMA"
 license=('AGPL3')
-depends=('python' 'systemd')
+depends=('python' 'python-yaml' 'systemd')
 makedepends=('openssl' 'git' 'python-virtualenv' 'npm' 'gcc' 'make' 'libvips' 'python' 'pkgconf')
 optdepends=(
     'redis: Caching support for improved performance'
@@ -17,7 +17,7 @@ optdepends=(
 )
 provides=('searxng')
 conflicts=('searx' 'searx-git' 'searxng')
-backup=('opt/searxng-rama/searx/settings.yml')
+backup=('etc/searxng-rama/settings.yml')
 install=${pkgname}.install
 
 _giturl="https://github.com/searxng/searxng"
@@ -162,6 +162,11 @@ EOF
   # Freeze the reported version: upstream commit this build is based on + RAMA
   # release (from the repo's VERSION file)
   bash "${srcdir}/searxng-RAMA/scripts/freeze-version.sh" "$srcdir/$_pkgname" "${srcdir}/searxng-RAMA"
+
+  # Every engine definition upstream has shipped since the first searxng-rama
+  # package; post_upgrade uses it to tell local edits from stock entries when
+  # moving a 1.2.0 settings file to /etc/searxng-rama.
+  python "${srcdir}/searxng-RAMA/scripts/migrate-settings.py" history "$srcdir/$_pkgname" > "$srcdir/settings-history.json"
 }
 
 package() {
@@ -193,21 +198,16 @@ package() {
 
   # RAMA assets already copied to source in build() and compiled by vite
 
-  # Modify STATIC settings only (verify each placeholder exists before replacing).
-  # The secret_key is intentionally NOT set here — generating it at package time
-  # would bake one shared key into the package (in a backup= file). It is generated
-  # per-machine in post_install() (see searxng-rama.install); the "ultrasecretkey"
-  # placeholder is shipped as-is and replaced on the user's system.
+  # searx/settings.yml stays stock: SearXNG always reads it as the defaults and
+  # every upgrade replaces it. Local settings live in the backup= file
+  # /etc/searxng-rama/settings.yml, merged on top (use_default_settings). Its
+  # "ultrasecretkey" placeholder is replaced per machine in post_install() (see
+  # searxng-rama.install); generating the key here would ship one shared key.
   msg2 "Configuring settings..."
-  local settings_file="${pkgdir}/opt/searxng-rama/searx/settings.yml"
-
-  grep -q 'secret_key: "ultrasecretkey"' "$settings_file" || { echo "ERROR: secret_key placeholder not found"; exit 1; }
-  grep -q 'port: 8888' "$settings_file" || { echo "ERROR: port placeholder not found"; exit 1; }
-  sed -i "s/port: 8888/port: 8855/" "$settings_file"
-  grep -q 'bind_address: "127.0.0.1"' "$settings_file" || { echo "ERROR: bind_address placeholder not found"; exit 1; }
-  sed -i 's/bind_address: "127.0.0.1"/bind_address: "0.0.0.0"/' "$settings_file"
-  grep -q 'instance_name: "SearXNG"' "$settings_file" || { echo "ERROR: instance_name placeholder not found"; exit 1; }
-  sed -i 's/instance_name: "SearXNG"/instance_name: "SearXNG RAMA Edition"/' "$settings_file"
+  install -Dm640 "${srcdir}/searxng-RAMA/config/settings.yml" "$pkgdir/etc/searxng-rama/settings.yml"
+  grep -q 'secret_key: "ultrasecretkey"' "$pkgdir/etc/searxng-rama/settings.yml" || { echo "ERROR: secret_key placeholder not found"; exit 1; }
+  install -Dm755 "${srcdir}/searxng-RAMA/scripts/migrate-settings.py" "$pkgdir/usr/lib/searxng-rama/migrate-settings.py"
+  install -Dm644 "$srcdir/settings-history.json" "$pkgdir/usr/lib/searxng-rama/settings-history.json"
 
   # Create Python virtual environment
   msg2 "Creating Python virtual environment..."
@@ -236,7 +236,7 @@ package() {
   install -dm755 "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/searxng-rama-run" << 'EOF'
 #!/bin/bash
-export SEARXNG_SETTINGS_PATH=/opt/searxng-rama/searx/settings.yml
+export SEARXNG_SETTINGS_PATH=/etc/searxng-rama/settings.yml
 cd /opt/searxng-rama
 exec /opt/searxng-rama/venv/bin/python -m searx.webapp "$@"
 EOF
@@ -259,7 +259,7 @@ After=network.target
 Type=simple
 User=searxng
 WorkingDirectory=/opt/searxng-rama
-Environment="SEARXNG_SETTINGS_PATH=/opt/searxng-rama/searx/settings.yml"
+Environment="SEARXNG_SETTINGS_PATH=/etc/searxng-rama/settings.yml"
 ExecStart=/usr/bin/searxng-rama-run
 Restart=on-failure
 RestartSec=5
