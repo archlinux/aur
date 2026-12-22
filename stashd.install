@@ -1,0 +1,14 @@
+post_install() {
+  local line='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+  local y='\e[1;33m' g='\e[1;32m' b='\e[1m' r='\e[0m'
+  printf '%b\n' \
+    '' \
+    "$y$line$r" \
+    "$y  ACTION NEEDED: stashd is not running yet$r" \
+    '' \
+    "$b  Start it now and at every login (without sudo):$r" \
+    '' \
+    "$g    systemctl --user enable --now stashd$r" \
+    "$y$line$r" \
+    ''
+}

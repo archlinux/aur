@@ -1,8 +1,9 @@
 pkgbase = stashd
 	pkgdesc = Fast native clipboard manager with a popup at the cursor (formerly clipse-gui)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/d7omdev/stashd
+	install = stashd.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
