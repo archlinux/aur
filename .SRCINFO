@@ -12,6 +12,6 @@ pkgbase = thinkpoint
 	optdepends = xorg-xinput: button maps, libinput properties, the detector and the meter
 	optdepends = sudo: writing sysfs values and the udev rule
 	source = thinkpoint-0.4.1.tar.gz::https://github.com/CryptLabs/ThinkPoint/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = bf03d0539cd4b42f11dfb296f35eb5bab7f117fd833633cc8ea40a1063031383
+	sha256sums = 1be02674de4f83afc89404192a867fe29f604dae20f4d7e09116ac1ab08782e1
 
 pkgname = thinkpoint

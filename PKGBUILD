@@ -18,7 +18,7 @@ optdepends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bf03d0539cd4b42f11dfb296f35eb5bab7f117fd833633cc8ea40a1063031383')
+sha256sums=('1be02674de4f83afc89404192a867fe29f604dae20f4d7e09116ac1ab08782e1')
 
 prepare() {
   cd "$_repo-$pkgver"
