@@ -3,7 +3,7 @@
 
 pkgname=salam-bin
 _pkgname=salam
-pkgver=0.6.16
+pkgver=0.7.7
 pkgrel=1
 pkgdesc="General-purpose systems programming language with a built-in DSL (prebuilt binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -17,9 +17,9 @@ _url="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_url}/salam-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_url}/salam-${pkgver}-linux-aarch64.tar.gz")
 source_armv7h=("${pkgname}-${pkgver}-armv7h.tar.gz::${_url}/salam-${pkgver}-linux-armhf.tar.gz")
-sha256sums_x86_64=('81d9a97f48b9e33ca91d7c09385303169c6ed4c344731a86bc43952d2f34b42d')
-sha256sums_aarch64=('edcb2b3d39ff460495de058002a9c986f3c5b1efc11bddb1aae7266f7ee1ff27')
-sha256sums_armv7h=('daaf3d1d73cd5f8c42ef2bac6b48a4b2b2ee4b3cabdfaf1613624205cb00c76c')
+sha256sums_x86_64=('0801471cd2a261385db4fbe8fedb80621915e0676dddbee5e14b6645ad5c265d')
+sha256sums_aarch64=('a8d901a448978287a4a3f2e1d36cfd187e66f671b8937648786ac82c2a2282b1')
+sha256sums_armv7h=('753a1e669fa65a7ec12efc186a255fa3408fb897ed102103f122eca9a28fac0d')
 
 _srcdir() {
     case "$CARCH" in
@@ -46,6 +46,13 @@ package() {
     if [ -d sysroots ]; then
         cp -a sysroots "${pkgdir}/usr/lib/${_pkgname}/sysroots"
     fi
+
+    local part
+    for part in tools mobile android; do
+        if [ -d "$part" ]; then
+            cp -a "$part" "${pkgdir}/usr/lib/${_pkgname}/$part"
+        fi
+    done
 
     install -dm755 "${pkgdir}/usr/bin"
     cat > "${pkgdir}/usr/bin/${_pkgname}" <<'EOF'

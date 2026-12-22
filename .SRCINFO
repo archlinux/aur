@@ -1,21 +1,21 @@
 pkgbase = salam-bin
 	pkgdesc = General-purpose systems programming language with a built-in DSL (prebuilt binary)
-	pkgver = 0.6.16
+	pkgver = 0.7.7
 	pkgrel = 1
 	url = https://github.com/SalamLang/Salam
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
 	license = GPL-3.0-or-later
-	provides = salam=0.6.16
+	provides = salam=0.7.7
 	conflicts = salam
 	options = !strip
 	options = !debug
-	source_x86_64 = salam-bin-0.6.16-x86_64.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.6.16/salam-0.6.16-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 81d9a97f48b9e33ca91d7c09385303169c6ed4c344731a86bc43952d2f34b42d
-	source_aarch64 = salam-bin-0.6.16-aarch64.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.6.16/salam-0.6.16-linux-aarch64.tar.gz
-	sha256sums_aarch64 = edcb2b3d39ff460495de058002a9c986f3c5b1efc11bddb1aae7266f7ee1ff27
-	source_armv7h = salam-bin-0.6.16-armv7h.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.6.16/salam-0.6.16-linux-armhf.tar.gz
-	sha256sums_armv7h = daaf3d1d73cd5f8c42ef2bac6b48a4b2b2ee4b3cabdfaf1613624205cb00c76c
+	source_x86_64 = salam-bin-0.7.7-x86_64.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.7.7/salam-0.7.7-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0801471cd2a261385db4fbe8fedb80621915e0676dddbee5e14b6645ad5c265d
+	source_aarch64 = salam-bin-0.7.7-aarch64.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.7.7/salam-0.7.7-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a8d901a448978287a4a3f2e1d36cfd187e66f671b8937648786ac82c2a2282b1
+	source_armv7h = salam-bin-0.7.7-armv7h.tar.gz::https://github.com/SalamLang/Salam/releases/download/v0.7.7/salam-0.7.7-linux-armhf.tar.gz
+	sha256sums_armv7h = 753a1e669fa65a7ec12efc186a255fa3408fb897ed102103f122eca9a28fac0d
 
 pkgname = salam-bin
