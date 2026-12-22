@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=wu-bin
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="Fast, native code editor in Rust that feels like VS Code"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ conflicts=('wu')
 options=('!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/wu-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/wu-linux-aarch64.tar.gz")
-sha256sums_x86_64=('8dcd0b4be5ee0fb7d1362c9d08d7718814c1f98e143724c69b444089f07ec945')
-sha256sums_aarch64=('322bacf504093a0f711357c5f102c4dd6d3f3d39043cf2a4d61b655fecd45ee1')
+sha256sums_x86_64=('3fc78c2789c370935e9bbd963aacf7b024eeaad9a2ab32a6800d9ac1f6c6eda9')
+sha256sums_aarch64=('283f455a91f7890d27deb24b5540850caa41e2a07f50fb22ad8136373da895e8')
 
 package() {
   # Use Arch's system XCB/XKB libraries instead of the copies in wu.app/lib.
