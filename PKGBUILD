@@ -1,7 +1,7 @@
 # Maintainer: bashuser30 <bashuser30@mailbox.org>
 pkgname=dl-distro
-pkgver=2.4.10
-pkgrel=2
+pkgver=2.4.11
+pkgrel=1
 pkgdesc="Bash script for downloading and verifying OS images (archived)."
 arch=('any')
 url="https://codeberg.org/bashuser30/$pkgname"
@@ -14,7 +14,7 @@ optdepends=('gnupg'
             'minisign: Void Linux verification'
             'signify: OpenBSD verification')
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=('1e137715b0ba00de92836f9109c4072520a5df1b2b6bc46b9c1935d63c786892')
+sha256sums=('90bbdd5b83da481680e48f271aeecbd0f259c599033fa2336d06539c98b5bc5c')
 
 package() {
 	cd "$srcdir/$pkgname"
