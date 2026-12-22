@@ -34,6 +34,7 @@ install="$pkgbase.install"
 # Upstream versions the pre-releases (odd minor versions) as -preview
 _tag="v${pkgver/preview/-preview}"
 # The editor version the extension requires (engines.vscode in package.json)
+# version: the one package.json names
 _editorver=1.114.0
 source=("vscode-powershell-$_tag.tar.gz::$url/archive/$_tag.tar.gz")
 sha512sums=('b8e9fe217265d95bced8ff5dff315449f54b3cb8f8ebb579fa126aaf1faa62de57c74efbf5a78034a29df5206d525449115df4614481145513bc8d8b75747933')
