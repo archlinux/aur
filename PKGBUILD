@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=noti-fi-bin
-pkgver=0.32.0
+pkgver=0.33.3
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/noti-fi'
@@ -11,15 +11,15 @@ pkgdesc='Notification daemon (notifd), command line (notify) and control panel f
 license=('MIT')
 depends=('quickshell' 'qt6-base' 'qt6-declarative' 'kirigami' 'qqc2-desktop-style' 'sqlite' 'dbus' 'pipewire')
 optdepends=('qt6-multimedia: audio and video players in popups' 'flatpak: per-app notification permissions for Flatpak apps' 'uq: the Notifications page in uQ Settings')
-provides=('noti-fi=0.32.0')
+provides=('noti-fi=0.33.3')
 conflicts=('noti-fi' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('noti-fi-0.32.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.32.0/noti-fi-0.32.0-1-x86_64.pkg.tar.zst')
-noextract=('noti-fi-0.32.0-1-x86_64.pkg.tar.zst')
-sha256sums=('5c0bbee8fd1fed867b4ece935453ec7e915f6b34f1fd745d4c533ec8b14ab994')
+source=('noti-fi-0.33.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.33.3/noti-fi-0.33.3-1-x86_64.pkg.tar.zst')
+noextract=('noti-fi-0.33.3-1-x86_64.pkg.tar.zst')
+sha256sums=('6b80217927bcb7ffd6164945803e8e65d855ee782abf3a2093639a53ce1a1fb7')
 
 package() {
-    bsdtar -xpf "$srcdir/noti-fi-0.32.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/noti-fi-0.33.3-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/noti-fi" ] || mv "$pkgdir/usr/share/licenses/noti-fi" "$pkgdir/usr/share/licenses/noti-fi-bin"
 }
