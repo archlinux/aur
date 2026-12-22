@@ -8,7 +8,7 @@
 pkgname=libmodsecurity2
 _name=modsecurity
 pkgver=2.9.17
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross platform web application firewall module for Apache httpd (v2)'
 arch=('x86_64')
 url='https://github.com/owasp-modsecurity/ModSecurity/tree/v2/master'
@@ -30,8 +30,8 @@ depends=(
   'yajl'
 )
 makedepends=('gcc')
-provides=('modsecurity')
-conflicts=("libmodsecurity" "libmodsecurity<3")
+provides=('libmodsecurity')
+conflicts=('libmodsecurity>3')
 source=(
   "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v${pkgver}/${_name}-v${pkgver}.tar.gz" 
 )
