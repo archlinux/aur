@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.26
+pkgver=1.0.27
 pkgrel=1
 pkgdesc="Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands"
 arch=('x86_64')
@@ -18,9 +18,9 @@ optdepends=('claude-code: Claude models on your Claude plan (the claude command)
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=cbeeb3bede8c79803e003de4e93ca79d06df3eb3
+_commit=b6664725b856ee0e7c56d3e401cb5e51c9e564c6
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('a1ade7ffcf56437ff70aee8a5dedc00c168b98989791b7c36f9e5487785d735d')
+sha256sums=('6a1b9a5112b76d1664a6decc12b136972569010fee098dc14665a3efca162ea7')
 options=('!lto')
 
 prepare() {
@@ -62,7 +62,7 @@ package() {
     install -dm755 "$pkgdir/usr/share/plasma/plasmoids"
     cp -r usage-meter/package "$pkgdir/usr/share/plasma/plasmoids/local.usagemeter"
     chmod -R u=rwX,go=rX "$pkgdir/usr/share/plasma/plasmoids/local.usagemeter"
-    install -Dm644 packaging/asscode-usage-meter.service "$pkgdir/usr/lib/systemd/user/asscode-usage-meter.service"
+    install -Dm644 packaging/mesmer-meter.service "$pkgdir/usr/lib/systemd/user/mesmer-meter.service"
     install -Dm644 README.md "$pkgdir/usr/share/doc/asscode/README.md"
     cp -r docs "$pkgdir/usr/share/doc/asscode/docs"
     install -Dm644 usage-meter/README.md "$pkgdir/usr/share/doc/asscode/usage-meter/README.md"

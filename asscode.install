@@ -29,11 +29,14 @@ EOF
 }
 
 setup() {
-    systemctl --global enable asscode-usage-meter.service >/dev/null 2>&1 || true
+    # The service was named asscode-usage-meter.service up to 1.0.26: retire that name, then enable the new one.
+    systemctl --global disable asscode-usage-meter.service >/dev/null 2>&1 || true
+    systemctl --global enable mesmer-meter.service >/dev/null 2>&1 || true
     local user="${SUDO_USER:-}"
     if [ -n "$user" ] && [ "$user" != root ] && [ -d "/run/user/$(id -u "$user" 2>/dev/null)" ]; then
         as_user "$user" timeout 20 systemctl --user daemon-reload >/dev/null 2>&1 || true
-        as_user "$user" timeout 20 systemctl --user restart asscode-usage-meter.service >/dev/null 2>&1 || true
+        as_user "$user" timeout 20 systemctl --user stop asscode-usage-meter.service >/dev/null 2>&1 || true
+        as_user "$user" timeout 20 systemctl --user restart mesmer-meter.service >/dev/null 2>&1 || true
     fi
     if [ -n "$user" ] && [ "$user" != root ]; then
         set_aside_local_copy "$user" || true
@@ -57,5 +60,5 @@ post_upgrade() {
 }
 
 pre_remove() {
-    systemctl --global disable asscode-usage-meter.service >/dev/null 2>&1 || true
+    systemctl --global disable mesmer-meter.service >/dev/null 2>&1 || true
 }
