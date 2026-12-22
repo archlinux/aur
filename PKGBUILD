@@ -1,50 +1,48 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=pandora-box-git
 _pkgname=Pandora-Box
-pkgver=1.0.26.r0.g34aebdc
+pkgver=1.0.27.r0.gd10f523
 _electronversion=45
 _nodeversion=26
 pkgrel=1
 pkgdesc="A Simple Mihomo GUI. 一个简易的 Mihomo 桌面客户端"
 arch=(
-    'aarch64'
-    'x86_64'
+	'aarch64'
+	'x86_64'
 )
 url="https://github.com/snakem982/Pandora-Box"
 license=('GPL-3.0-only')
 conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}=${pkgver%.r*}")
 depends=(
-    "electron${_electronversion}"
+	"electron${_electronversion}"
 )
 makedepends=(
-    'gendesk'
-    'npm'
-    'nvm'
-    'go'
-    'git'
-    'wget'
-    'jq'
+	'gendesk'
+	'npm'
+	'nvm'
+	'go'
+	'git'
+	'wget'
+	'jq'
 )
 source=(
-    "${pkgname%-git}.git::git+${url}"
-    "${pkgname%-git}.js"
+	"${pkgname%-git}.git::git+${url}"
+	"${pkgname%-git}.js"
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            '562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-            'ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e')
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "package.json" ! -path "*/node_modules/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
 }
 pkgver() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || return 1
 	set -o pipefail
-	git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/v//g' ||
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+	git describe --long --tags --abbrev=7 2>/dev/null |
+		sed 's/^[vV]\([0-9]\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+		printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -57,10 +55,17 @@ _get_app_dir() {
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
-	local _v=$(find "$(_get_project_dir)" -name package.json ! -path '*/node_modules/*' -exec jq -r '.. | (.electron? // empty) | strings' {} + 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
-	_v=${_v:-$(grep -hoE 'electron[@":][^0-9]*[0-9]+\.[0-9.]+' "$(_get_project_dir)"/*lock* 2>/dev/null | grep -oE '[0-9]+\.[0-9.]+' | head -1 | sed 's/\..*//')}
-	[[ "$_v" =~ ^[0-9] ]] || return 1
-	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
+	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
+}
+_delete_other_arch_files() {
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -69,83 +74,96 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_npm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_npm_build_env() {
+	_set_build_cache
 	export npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
 	export COREPACK_HOME="${HOME}/.corepack"
 	export npm_config_audit=false
+	local _nodever; _nodever=$(node -v | sed 's/^v//')
+	export npm_config_nodedir="${srcdir}/.nvm/versions/node/v${_nodever}"
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
-	mkdir -p "${HOME}" "${npm_config_cache}" "${COREPACK_HOME}"
+	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
 _set_go_build_env() {
-	export HOME="${srcdir}/.home"
-	export GOPATH="${HOME}/go"
-	export GOCACHE="${HOME}/go-build"
-	export GOENV="${HOME}/go/env"
-	export XDG_CONFIG_HOME="${HOME}/.config"
-	export XDG_CACHE_HOME="${HOME}/.cache"
-	export CGO_CPPFLAGS="${CPPFLAGS}"
-	export CGO_CFLAGS="${CFLAGS}"
-	export CGO_CXXFLAGS="${CXXFLAGS}"
-	export CGO_LDFLAGS="${LDFLAGS}"
-	export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-	export GOTOOLCHAIN=local
-	export GOWORK=off
-	mkdir -p "${HOME}" "${GOCACHE}" "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "$(dirname "${GOENV}")"
-	: > "${GOENV}"
+	_set_build_cache
+	export GOPATH="${HOME}/go" GOCACHE="${HOME}/go-build" GOENV="${HOME}/go/env"
+	export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
+	export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw" GOTOOLCHAIN=local GOWORK=off
+	mkdir -p "${GOCACHE}" "$(dirname "${GOENV}")" && : > "${GOENV}"
 	export PATH="${GOPATH}/bin:${PATH}"
 }
+makedepends+=('imagemagick')
+_generate_icons() {
+	_src="$(_get_project_dir)/build/appicon.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
+	done
+}
 prepare() {
-    cd "$(_get_project_dir)"
-    _get_electron_version
-    sed -i -e "
-        s/@electronversion@/${_electronversion}/g
-        s/@appname@/${pkgname%-git}/g
-    " "${srcdir}/${pkgname%-git}.sh" "${srcdir}/${pkgname%-git}.js"
-    gendesk -q -f -n \
-        --pkgname="${pkgname%-git}" \
-        --pkgdesc="${pkgdesc}" \
-        --categories="Network" \
-        --name="${_pkgname}" \
-        --exec="${pkgname%-git}"
-    _ensure_local_nvm
-    _set_electron_build_env
+	cd "$(_get_project_dir)"
+	_get_electron_version
+	sed -i -e "
+		s/@electronversion@/${_electronversion}/g
+		s/@appname@/${pkgname%-git}/g
+	" "${srcdir}/${pkgname%-git}.sh"
+	gendesk -q -f -n \
+		--pkgname="${pkgname%-git}" \
+		--pkgdesc="${pkgdesc}" \
+		--categories="Network" \
+		--name="${_pkgname}" \
+		--exec="${pkgname%-git}"
+	_ensure_local_nvm
+	_set_electron_build_env
 	_set_npm_build_env
 	_set_go_build_env
-    jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
-    export NODE_ENV=development
-    npm install --legacy-peer-deps
-    cd "$(_get_project_dir)/src-go"
-    go mod tidy
-    local _geo_files=("geoip.metadb" "GeoSite.dat" "GeoLite2-ASN.mmdb")
-    for _f in "${_geo_files[@]}"; do
-        [[ -f "internal/em/${_f}" ]] || wget -O "internal/em/${_f}" "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/${_f}"
-    done
+	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	export NODE_ENV=development
+	npm install --legacy-peer-deps
+	cd "$(_get_project_dir)/src-go"
+	go mod tidy
+	local _geo_files=("geoip.metadb" "GeoSite.dat" "GeoLite2-ASN.mmdb")
+	for _f in "${_geo_files[@]}"; do
+		[[ -f "internal/em/${_f}" ]] || wget -O "internal/em/${_f}" "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/${_f}"
+	done
 }
 build() {
-    cd "$(_get_project_dir)/src-go"
-    _ensure_local_nvm
-    _set_electron_build_env
+	cd "$(_get_project_dir)/src-go"
+	_ensure_local_nvm
+	_set_electron_build_env
 	_set_npm_build_env
 	_set_go_build_env
-    local _VERSION="$(git describe --tags --abbrev=0)"
-    go build -tags=with_gvisor -trimpath \
-        -ldflags "-s -w -X github.com/snakem982/pandora-box/api.Version=${_VERSION}" \
-        -o px
-    cd "$(_get_project_dir)"
-    export NODE_ENV=production
+	local _VERSION="$(git describe --tags --abbrev=0)"
+	go build -tags=with_gvisor -trimpath \
+		-ldflags "-s -w -X github.com/snakem982/pandora-box/api.Version=${_VERSION}" \
+		-o px
+	cd "$(_get_project_dir)"
+	export NODE_ENV=production
 	npm run build
 	npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} --config electron-builder.config.cjs"
-    rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	_app_dir="$(_get_app_dir)"
+	_delete_other_arch_files
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
-    install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
-	cp -a "$(_get_app_dir)/resources/". "${pkgdir}/usr/lib/${pkgname%-git}/"
-    install -Dm644 "$(_get_project_dir)/build/appicon.png" "${pkgdir}/usr/share/pixmaps/${pkgname%-git}.png"
-    install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
+	_app_dir="$(_get_app_dir)"
+	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
+	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
+	cp -a "${_app_dir}/resources/". "${pkgdir}/usr/lib/${pkgname%-git}/"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 }
