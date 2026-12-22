@@ -1,0 +1,7 @@
+/src/
+/pkg/
+/*.tgz
+/*.pkg.tar.*
+/*.src.tar.*
+/*.log
+/*.log.*

@@ -1,0 +1,14 @@
+pkgbase = voyager-cli
+	pkgdesc = Ask ChatGPT from your terminal or coding agent through the Voyager browser extension
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/voyager-crew/voyager-cli
+	arch = any
+	license = MIT
+	depends = nodejs>=20.3
+	optdepends = rclone: upload attachments with --drive
+	conflicts = voyager
+	source = voyager-cli-0.5.2.tgz::https://registry.npmjs.org/@voyager-crew/cli/-/cli-0.5.2.tgz
+	sha256sums = b9353bbdd5b411e674c0a89745da5a4513a16bc335df6650b278fe45507afbef
+
+pkgname = voyager-cli
