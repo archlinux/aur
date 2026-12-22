@@ -1,7 +1,7 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=solomd
-pkgver=5.6.6
+pkgver=5.6.7
 pkgrel=1
 pkgdesc="Lightweight local-first Markdown and plain text editor with AI and vault sync"
 arch=('x86_64' 'aarch64')
@@ -24,11 +24,11 @@ options=('!strip' '!debug')
 # update_source_url 静默失效。上游文件名已含版本号，SRCDEST 不会命中旧缓存。
 # LICENSE 走 main 而非 v${pkgver}：deb 不含上游 MIT 全文，旧 tag 删除还会断构建
 source=("LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/main/LICENSE")
-source_x86_64=("https://github.com/zhitongblog/solomd/releases/download/v5.6.6/SoloMD_5.6.6_amd64.deb")
-source_aarch64=("https://github.com/zhitongblog/solomd/releases/download/v5.6.6/SoloMD_5.6.6_arm64.deb")
+source_x86_64=("https://github.com/zhitongblog/solomd/releases/download/v5.6.7/SoloMD_5.6.7_amd64.deb")
+source_aarch64=("https://github.com/zhitongblog/solomd/releases/download/v5.6.7/SoloMD_5.6.7_arm64.deb")
 b2sums=('641e9d73557ac2df2e994a60e8dabdff4af685eb9f4aab1684b2d4cc3492b2ea6463c7f02a99522cf2699b33957e6f2eaef3c0e879ce8b539b19e1b26217f68b')
-b2sums_x86_64=('dcbaf00531ab00a15380b951fbeaf47d1e230ccc97b612eedf5d8d5ac3791fa24c765545c1777a62c263d4295787b0b2a7d1e50ffc9d666c7ac6cae6370d4043')
-b2sums_aarch64=('162063c8ca5f738867021e875a92bb9bb9f41337f0b39a1b332cc152eb8db8a5f68638eef048db23755a3d2b24f928091af8dd699628ea3c0b7d9a14d03bc2a6')
+b2sums_x86_64=('564b216ae010e8a3623829d5229ed1f9bc9330115398e7cc63b0f3d2e4ef50028a5d77703ae297c790225f089de328f495466ef3c356ff62776b7ad58a426e42')
+b2sums_aarch64=('c2dc9637e637ec10587a0b6170fff9685eba214483c32e50b37ead00c80c57ce24f79a6fe508657d8a57829e706d48a158c63841a60c610c6679b5211099d4e8')
 package() {
     bsdtar --no-same-owner -xf data.tar.* -C "${pkgdir}/"
 
