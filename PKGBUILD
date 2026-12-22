@@ -1,7 +1,7 @@
 # Maintainer: cgar <notify-cgar -AT- outlook -DOT- com>
 
 pkgname='nkit-common'
-pkgver='3.2.4'
+pkgver='3.2.5'
 pkgrel=1
 
 _pkgname='NKit'
@@ -16,7 +16,7 @@ source=(
 )
 
 b2sums=(
-  63b0a3572ceed9421572b59ad7cf2437035692858c6769542a408aa49fc8d090ac98ae090ec409dc8a4102e8b517e7f7daa3625795fd9867fd898d42af16bbcb
+  7ea09e825fb1b97c71bc6ac411ce8ee397cfe955471c643cd400434ce9e45b9a0600a9cecfa6fb969e61ec0bde492a189119ffc1319dc4fc93d88611c70fcc04
 )
 
 package() {
