@@ -1,21 +1,21 @@
 pkgbase = atlassify-bin
 	pkgdesc = Atlassian notifications on your menu bar.
-	pkgver = 3.17.5
+	pkgver = 3.17.6
 	pkgrel = 1
 	url = https://atlassify.io/
 	arch = x86_64
 	license = MIT
-	provides = atlassify=3.17.5
+	depends = electron45
+	provides = atlassify=3.17.6
 	conflicts = atlassify
 	options = !emptydirs
-	source = atlassify-3.17.5.deb::https://github.com/setchy/atlassify/releases/download/v3.17.5/atlassify_3.17.5_amd64.deb
-	source = LICENSE-3.17.5::https://raw.githubusercontent.com/setchy/atlassify/v3.17.5/LICENSE
+	source = atlassify-3.17.6.deb::https://github.com/setchy/atlassify/releases/download/v3.17.6/atlassify_3.17.6_amd64.deb
+	source = LICENSE-3.17.6::https://raw.githubusercontent.com/setchy/atlassify/v3.17.6/LICENSE
 	source = atlassify.js
 	source = atlassify.sh
-	sha256sums = d7d4cd166213a515f79552ac2730dce3c2849c2a9dbbf773d4acc91b063210a0
+	sha256sums = c47f88dd731c5586afd476279313dbbfc76023443b4e1e475accd878621373fe
 	sha256sums = 2030af44675d6523de146944f48720295a82c2e89023ec6f579661e22ad8be2d
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = atlassify-bin
-	depends = electron
