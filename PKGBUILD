@@ -3,7 +3,7 @@
 _execname=nless
 pkgauthor=mpryor
 pkgname=nothing-less
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="A TUI paging application with enhanced support for tabular data and real-time streaming"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-textual' 'python-packaging' 'python-rich' 'python-pype
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${_pypi_version}.tar.gz")
-sha256sums=('60207bdc2c175f5d2c073b14681031f8303f30e422a0a01ac29b7a3987fc8399')
+sha256sums=('052d28e0fa5c7fc7c6164b5801e5498f047881a06fb3c246dab805485a52d014')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
