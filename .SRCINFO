@@ -1,0 +1,15 @@
+pkgbase = ttf-tiny5-mono
+	pkgdesc = Five-pixel monospace fonts with a programming ligature variant
+	pkgver = 3.003
+	pkgrel = 1
+	url = https://github.com/Gissio/font_Tiny5Mono
+	arch = any
+	license = OFL-1.1-no-RFN
+	source = ttf-tiny5-mono-736d2147c4222f9d961dd62ae8f78e7bb3479419.tar.gz::https://github.com/Gissio/font_Tiny5Mono/archive/736d2147c4222f9d961dd62ae8f78e7bb3479419.tar.gz
+	sha256sums = 0c4a14a43ccb5e2f34c12ac4575d597e2aaaf45ceb53e651c35de94194b4675f
+
+pkgname = ttf-tiny5-mono
+
+pkgname = ttf-tiny5-mono-extra
+	pkgdesc = CRT, LCD and Matrix faces for Tiny5 Mono and Tiny5 Code
+	depends = ttf-tiny5-mono
