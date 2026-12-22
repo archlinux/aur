@@ -1,7 +1,7 @@
 # Maintainer: yuzujr <15568103056@163.com>
 
 pkgname=coomer-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Zoomer application for everyone on Linux (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
@@ -31,9 +31,9 @@ source_aarch64=("coomer-v$pkgver-aarch64.AppImage::https://github.com/yuzujr/coo
 sha256sums=('4736f70e8353dc8df73e186c6fa7b44e3dd040de0d9d2efc6b606ffb70544df6'
             'c28862c404c04b1ae16d56dbf27113e3df9dfbee0d96d1f8a8f8ca919de3be1c'
             'e0f1033118fa22c655e0b6ae7ad4ea8268a5f710d2afadea9508e0d13fda9b53'
-            '61e54ffa074c1d33229deb6aa40ccdf3e89779d2992896131195d55b79a16fee')
-sha256sums_x86_64=('1789b1deb133e73a3da2b2f36cf75cc288f235244ce6dd4fe7459fd4dfaaf887')
-sha256sums_aarch64=('2853976755eade759005671d2a13f9cff3912273ebced1b25a787f64e274ab12')
+            '932182b23565b0f07a148a6f6cd66d553af7660cf2b8f989b299f39f5495f595')
+sha256sums_x86_64=('5ac9a5ebe901a1d8086753c850880b1851eb7f4bcabdcc295caf1abd6426c751')
+sha256sums_aarch64=('cd1dcfda8340ff95d2aa568dc4dfd99e933cdfb5eaeed72c19cf45288d7c3534')
 noextract=(
   "coomer-v$pkgver-x86_64.AppImage"
   "coomer-v$pkgver-aarch64.AppImage"
