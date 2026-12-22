@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Muffin
+GenericName=Markdown Editor
+Comment=A native, lightweight, block-level WYSIWYG Markdown editor
+Exec=muffin-editor %F
+Icon=muffin-editor
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/markdown;text/x-markdown;
+Keywords=markdown;editor;wysiwyg;mermaid;math;
+StartupWMClass=Muffin
