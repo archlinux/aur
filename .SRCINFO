@@ -1,6 +1,6 @@
 pkgbase = sshyard-bin
 	pkgdesc = A native desktop SSH / SFTP client with terminals, file management and AI assistance
-	pkgver = 1.15.0
+	pkgver = 1.15.1
 	pkgrel = 1
 	url = https://github.com/Licoy/sshyard
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = sshyard-bin
 	conflicts = sshyard
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/Licoy/sshyard/v1.15.0/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/Licoy/sshyard/v1.15.1/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = sshyard-bin-1.15.0-x86_64.tar.gz::https://github.com/Licoy/sshyard/releases/download/v1.15.0/sshyard-1.15.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = beaf83cec2167f8081c1c7ef78f147e1d3029daab3cfb9536164c828812f5c1f
-	source_aarch64 = sshyard-bin-1.15.0-aarch64.tar.gz::https://github.com/Licoy/sshyard/releases/download/v1.15.0/sshyard-1.15.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 085c691dfee3b3df49f093dbf1805eede3ee4373b737bef538b6d905d7141dd3
+	source_x86_64 = sshyard-bin-1.15.1-x86_64.tar.gz::https://github.com/Licoy/sshyard/releases/download/v1.15.1/sshyard-1.15.1-linux-amd64.tar.gz
+	sha256sums_x86_64 = 0757c92e963ad9ea51c5d5ee2f73b26aebe9cf3453db29ba8415afaf00009375
+	source_aarch64 = sshyard-bin-1.15.1-aarch64.tar.gz::https://github.com/Licoy/sshyard/releases/download/v1.15.1/sshyard-1.15.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = c1a727dbd1c6deb2dafbccaa26470a5ae3d3fce74ae1e395a2b4dd4eba011dd4
 
 pkgname = sshyard-bin
