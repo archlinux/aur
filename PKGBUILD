@@ -1,5 +1,5 @@
 pkgname=('mingw-w64-nanoflann')
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc='a C++ header-only library for Nearest Neighbor (NN) search wih KD-trees (mingw-w64)'
 url='https://github.com/jlblancoc/nanoflann'
@@ -9,7 +9,7 @@ makedepends=('mingw-w64-cmake')
 options=('!strip' '!buildflags' 'staticlibs')
 depends=('mingw-w64-eigen')
 source=("https://github.com/jlblancoc/nanoflann/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a2d6950550ee184b751dcf45c53dd2f4343b603a917450ff8bf5a8de1b268c13')
+sha256sums=('f4e2a6a7ec7d5deb216523247261f996dbd2257950ae518fc52ff65604a9d77d')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
