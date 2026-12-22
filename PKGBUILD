@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Zaoqi
 pkgname=electerm
-pkgver=6.6.6
+pkgver=6.8.6
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -23,7 +23,6 @@ makedepends=(
 	'gendesk'
 	'python-setuptools'
 	'git'
-	'imagemagick'
 	'jq'
 )
 source=(
@@ -31,7 +30,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('e0d64f6a45cb1a29d326920d014f70e9a113e99eba14f1e9cb7e86be915692eb'
+sha256sums=('1ed2db746cc55d98a4997eb26151cf718cbdbf0de93e6f312d339da0ebc669c9'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
