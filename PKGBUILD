@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish."
 
-pkgver=0.1.60
+pkgver=0.1.63
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,10 +26,10 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md" "GUIDE-${pkgver}.md::${_ghurlraw}/GUIDE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[1]}.pkg.tar.zst")
-sha256sums=('8dd0d077cdbad0f1d671a58b6d0589e8dfa89fd7016fd6e4939956d0b44050ca'
-            '2049d3c16b184fc2461d19ce779a438730cd2926259787a50876a11a6f9e0e6b')
-sha256sums_x86_64=('679d911d04ca26ba3f47ea2d922dcbd8709235bfa9a4192b5ce29b2cab6503f2')
-sha256sums_aarch64=('319f50ba7a2169429ea48f467cd1a781378e6d6d1724609e68db7afe77d735c3')
+sha256sums=('f2da81265ed99cb756e50e180baa1c19165bf66c991fd97aeefd41021c88470d'
+            '40326d57cf2bcb49392732d0a20aaeed16d14d56db38ba25012ee8285cac4140')
+sha256sums_x86_64=('571c283b7d900e1025c950a4c302d3798ffef6f1a964d5764a7e10c758332c41')
+sha256sums_aarch64=('6aba09c6328b5ee3d0d5a67484d32b9a9745306194cb2bdb4be2940a93946e9c')
 
 
 package() {
