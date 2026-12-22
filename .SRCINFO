@@ -1,7 +1,7 @@
 pkgbase = python-bflb-flash-command-uart
 	pkgdesc = Bouffalolab Flash Command Tool
-	pkgver = 1.4.3.post1
-	pkgrel = 2
+	pkgver = 1.4.3.post3
+	pkgrel = 1
 	url = https://pypi.org/project/bflb_flash_command_uart
 	arch = any
 	license = MIT
@@ -21,7 +21,7 @@ pkgbase = python-bflb-flash-command-uart
 	optdepends = python-bflb-iot-tool: BOUFFALOLAB IOT TOOL
 	optdepends = python-bflb-iot-tool-uart: Bouffalolab Mcu Tool uart
 	options = !strip
-	source = bflb_flash_command_uart-1.4.3.post1.tar.gz::https://files.pythonhosted.org/packages/source/b/bflb_flash_command_uart/bflb_flash_command_uart-1.4.3.post1.tar.gz
-	sha256sums = 3797d2cf306dd10c996e3e1cba8651380ca6be21ce3f3a19a8014bf151b8c066
+	source = bflb_flash_command_uart-1.4.3.post3.tar.gz::https://files.pythonhosted.org/packages/source/b/bflb_flash_command_uart/bflb_flash_command_uart-1.4.3.post3.tar.gz
+	sha256sums = b120f0b97263170dbfe14049be75fc0972b3eb8f20dd9986a135b54882ee0f86
 
 pkgname = python-bflb-flash-command-uart

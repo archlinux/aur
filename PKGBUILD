@@ -3,8 +3,8 @@
 pkgname=python-bflb-flash-command-uart
 _name=${pkgname#python-}
 _name=${_name//-/_}
-pkgver=1.4.3.post1
-pkgrel=2
+pkgver=1.4.3.post3
+pkgrel=1
 pkgdesc="Bouffalolab Flash Command Tool"
 arch=('any')
 url="https://pypi.org/project/${_name}"
@@ -39,7 +39,7 @@ optdepends=(
 )
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('3797d2cf306dd10c996e3e1cba8651380ca6be21ce3f3a19a8014bf151b8c066')
+sha256sums=('b120f0b97263170dbfe14049be75fc0972b3eb8f20dd9986a135b54882ee0f86')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
