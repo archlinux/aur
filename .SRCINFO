@@ -1,0 +1,20 @@
+pkgbase = mate-applet-nbfc
+	pkgdesc = MATE panel applet for NBFC-Linux
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/nbfc-linux/mate-applet-nbfc
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	makedepends = gcc
+	depends = glibc
+	depends = glib2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = hicolor-icon-theme
+	depends = mate-panel
+	source = mate-applet-nbfc-1.0.0.tar.gz::https://github.com/nbfc-linux/mate-applet-nbfc/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = d09c3feffd1d729d4702cf04d60be1e5bf4855b074603c61a09b8151a1fb4e4e
+
+pkgname = mate-applet-nbfc
