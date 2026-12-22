@@ -1,7 +1,8 @@
 # Maintainer: MrTorex <thehardworker@posteo.com>
+# Contributor: Nobbele <realnobbele@gmail.com>
 
 pkgname=unityhub-beta
-_pkgver=4.0.0-beta.5
+_pkgver=4.1.0-beta.1
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="Unity Hub beta"
@@ -30,9 +31,7 @@ options=('!strip')
 source=(
   "$pkgname-$_pkgver.deb::https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-$_pkgver-amd64.deb"
 )
-sha256sums=(
-  '2552f8adefefebb4e6eff532d1394d55b69ba61e1ee11dc0ad49036be2c4f8e0'
-)
+sha256sums=('ad9858c59ddc53a83ddfb8658908ae31ccb320d9bbb854b968eff295ed860cfd')
 
 package() {
   tar -xf "$srcdir/data.tar.zst" -C "$pkgdir/"
