@@ -1,0 +1,16 @@
+pkgbase = limitbatt-git
+	pkgdesc = Set a battery charge limit on a laptop and keep it over boot, sleep and battery swaps (git version)
+	pkgver = 0.1.0_r0_gfc45108
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/limitbatt
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	provides = limitbatt
+	conflicts = limitbatt
+	source = limitbatt::git+https://github.com/TheElevatedOne/limitbatt.git
+	sha256sums = SKIP
+
+pkgname = limitbatt-git
