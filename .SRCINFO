@@ -1,13 +1,13 @@
 pkgbase = expose
 	pkgdesc = A single-binary, zero-signup alternative to ngrok to expose localhost to the internet
-	pkgver = 0.5.4
+	pkgver = 0.6.6
 	pkgrel = 1
 	url = https://kernelshard.github.io/expose/
 	arch = x86_64
 	license = Apache-2.0
-	makedepends = go
+	makedepends = go>=1.26.0
 	depends = glibc
-	source = expose-0.5.4.tar.gz::https://github.com/kernelshard/expose/archive/refs/tags/v0.5.4.tar.gz
-	sha256sums = 579af3d2282537a621f82f6a0254904b99f3d21dba1fe360eac6570a8bdaefb8
+	source = expose-0.6.6.tar.gz::https://github.com/kernelshard/expose/archive/refs/tags/v0.6.6.tar.gz
+	sha256sums = 7b527aeb932cea1d8dff966a518ae40475f0d5912ef57c8e553ac09bd08d2a77
 
 pkgname = expose

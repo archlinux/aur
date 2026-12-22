@@ -2,19 +2,19 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=expose
-pkgver=0.5.4
+pkgver=0.6.6
 pkgrel=1
 _repo=expose
-_tag=v0.5.4
+_tag=v${pkgver}
 _srcdir="$_repo-$pkgver"
 pkgdesc="A single-binary, zero-signup alternative to ngrok to expose localhost to the internet"
 arch=('x86_64')
 url="https://kernelshard.github.io/expose/"
 license=('Apache-2.0')
 depends=('glibc')
-makedepends=('go')
+makedepends=('go>=1.26.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/kernelshard/expose/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('579af3d2282537a621f82f6a0254904b99f3d21dba1fe360eac6570a8bdaefb8')
+sha256sums=('7b527aeb932cea1d8dff966a518ae40475f0d5912ef57c8e553ac09bd08d2a77')
 
 build() {
 	cd "$_srcdir"
