@@ -2,7 +2,7 @@
 pkgname=go-music-dl-bin
 _pkgname="Go Music DL"
 _rpmname=music-dl-desktop-go
-pkgver=1.1.10
+pkgver=1.1.11
 pkgrel=1
 pkgdesc="一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析."
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=(
 	'ffmpeg'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_rpmname}-linux-amd64.deb")
-sha256sums=('74f91de2a6423988c17c0fc23cff4e86ff3ac2cbfc16387f3f6656a5670f62e0')
+sha256sums=('c95b9676e3adf84785c071196c9c48e3eade4bcad007a2fc75a8f4ba1328f42d')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/256x256/apps/${_rpmname}.png"
