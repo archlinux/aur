@@ -4,7 +4,7 @@ pkgname=thinkpoint
 # extracted directory is not $pkgname-$pkgver.
 _repo=ThinkPoint
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="TUI for TrackPoint tuning, pointer button maps and libinput properties"
 arch=('x86_64' 'aarch64')
 url="https://github.com/CryptLabs/ThinkPoint"

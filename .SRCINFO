@@ -1,7 +1,7 @@
 pkgbase = thinkpoint
 	pkgdesc = TUI for TrackPoint tuning, pointer button maps and libinput properties
 	pkgver = 0.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/CryptLabs/ThinkPoint
 	arch = x86_64
 	arch = aarch64
