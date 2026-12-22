@@ -3,10 +3,10 @@
 
 pkgname=python-csv-quality-gate
 _pkgname=csv-quality-gate
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 _repo=csv-quality-gate
-_tag=v0.3.1
+_tag=v${pkgver}
 _srcdir="$_repo-$pkgver"
 pkgdesc="Checks CSV files for missing columns, empty cells, and duplicate values using configurable profiles, with line-number evidence and pass/warn/fail exit codes"
 arch=('any')
@@ -15,7 +15,7 @@ license=('Apache-2.0')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-pytest' 'python-setuptools')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/roli-lpci/csv-quality-gate/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('3fd75f7fbea824494128e2d73fcefa88f7be92fa9ecfa5ab335160e23dd0ae73')
+sha256sums=('c0f569b0184ed665ca7a39546d226781ca17cd8210105f5437790ad237a5d39d')
 
 build() {
 	cd "$_srcdir"
