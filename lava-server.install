@@ -1,0 +1,36 @@
+post_install() {
+  cat <<'MSG'
+==> lava-server is installed but not configured. To set it up:
+    1. Choose a database. PostgreSQL is recommended; SQLite also works and
+       suits a small or test instance.
+       PostgreSQL: start postgresql.service, then create a role and database:
+         sudo -u postgres createuser -P lavaserver
+         sudo -u postgres createdb -O lavaserver lavaserver
+       and put this in /etc/lava-server/settings.d/00-database.yaml:
+         DATABASES:
+           default: {ENGINE: django.db.backends.postgresql, NAME: lavaserver,
+                     USER: lavaserver, PASSWORD: <password>, HOST: 127.0.0.1}
+       SQLite: put this in /etc/lava-server/settings.d/00-database.yaml:
+         DATABASES:
+           default: {ENGINE: django.db.backends.sqlite3,
+                     NAME: /var/lib/lava-server/lava.sqlite3}
+    2. Put a secret key in /etc/lava-server/settings.d/00-secret-key.yaml:
+         SECRET_KEY: <output of: openssl rand -hex 32>
+       Make both files readable by the server only:
+         chown root:lavaserver /etc/lava-server/settings.d/00-*.yaml
+         chmod 640 /etc/lava-server/settings.d/00-*.yaml
+    3. Create the tables and an admin, as the lavaserver user:
+         sudo -u lavaserver lava-server manage migrate
+         sudo -u lavaserver lava-server manage createsuperuser
+    4. Enable the services: lava-server-gunicorn lava-publisher lava-scheduler
+       (lava-celery-worker also needs a message broker such as RabbitMQ or
+       Redis, set as CELERY_BROKER_URL in /etc/lava-server/settings.d/)
+    5. Put a reverse proxy in front of gunicorn (127.0.0.1:8000), for example
+       /usr/share/lava-server/apache2/lava-server.conf.
+    Settings: https://docs.lavasoftware.org/lava/admin/basic-tutorials/instance/configure.html
+MSG
+}
+
+post_upgrade() {
+  echo "==> Apply database migrations with 'sudo -u lavaserver lava-server manage migrate', then restart the lava services."
+}

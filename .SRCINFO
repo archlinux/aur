@@ -1,0 +1,87 @@
+pkgbase = lava
+	pkgdesc = Linaro Automated Validation Architecture
+	pkgver = 2026.12
+	pkgrel = 1
+	url = https://gitlab.com/lava/lava
+	arch = any
+	license = GPL-2.0-or-later
+	checkdepends = python-yaml
+	checkdepends = python-voluptuous
+	checkdepends = python-jinja
+	checkdepends = python-requests
+	checkdepends = python-sentry_sdk
+	checkdepends = python-pyudev
+	checkdepends = python-urllib3
+	makedepends = python
+	source = https://gitlab.com/lava/lava/-/archive/2026.12/lava-2026.12.tar.gz
+	source = lava-server.sysusers
+	source = lava-server.tmpfiles
+	sha256sums = e5756debe86dc878a5bbbb98c9dc8f48a254b33154a9f272a25be7239376006d
+	sha256sums = fff67f5b39481fd6ddb996cb184ae4fbfa814bac46c9556a9a51b9914a698d6a
+	sha256sums = 7566a3d70188fe9a7dac6b66fb7b1ae0e2c79e6f56056fb119dfcf7936de3d20
+
+pkgname = lava-common
+	pkgdesc = LAVA common modules shared by the server and workers
+	depends = python
+	depends = python-yaml
+	depends = python-voluptuous
+	depends = python-jinja
+	depends = python-requests
+	depends = python-sentry_sdk
+
+pkgname = lava-docker-worker
+	pkgdesc = LAVA worker that runs the dispatcher in Docker containers (lava-dispatcher-host)
+	depends = lava-common=2026.12-1
+	depends = python
+	depends = python-jinja
+	depends = python-requests
+	depends = python-urllib3
+	depends = python-pyudev
+	depends = python-sentry_sdk
+	depends = docker
+	depends = bpf
+	optdepends = python-bcc: share USB devices with job containers
+	optdepends = linux-headers: kernel headers for bcc when the kheaders module is not available
+	provides = lava-dispatcher-host
+	backup = etc/lava-dispatcher-host/lava-docker-worker
+
+pkgname = lava-server
+	pkgdesc = LAVA server: web interface, scheduler and job API
+	install = lava-server.install
+	depends = lava-common=2026.12-1
+	depends = python
+	depends = python-django>=5.2
+	depends = python-django-rest-framework
+	depends = python-drf-extensions
+	depends = python-django-filter
+	depends = python-django-tables2>=3
+	depends = python-django-allauth
+	depends = python-django-environ
+	depends = python-celery
+	depends = python-asgiref
+	depends = python-aiohttp
+	depends = python-defusedxml
+	depends = python-jinja
+	depends = python-junit-xml
+	depends = python-more-itertools
+	depends = python-psycopg2
+	depends = python-pyzmq
+	depends = python-requests
+	depends = python-tappy
+	depends = python-whitenoise
+	depends = python-yaml
+	depends = python-voluptuous
+	depends = python-sentry_sdk
+	depends = gunicorn
+	optdepends = postgresql: local database server
+	optdepends = apache: reverse proxy, see /usr/share/lava-server/apache2/lava-server.conf
+	optdepends = nginx: reverse proxy
+	optdepends = python-django-auth-ldap: LDAP login
+	optdepends = python-mozilla-django-oidc: OpenID Connect login
+	optdepends = python-pymongo: store job logs in MongoDB
+	optdepends = python-gevent: gevent gunicorn workers
+	backup = etc/lava-server/env.yaml
+	backup = etc/lava-server/lava-celery-worker
+	backup = etc/lava-server/lava-publisher
+	backup = etc/lava-server/lava-scheduler
+	backup = etc/lava-server/lava-server-gunicorn

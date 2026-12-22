@@ -1,0 +1,13 @@
+d /var/lib/lava-server 0755 lavaserver lavaserver -
+d /var/lib/lava-server/home 0755 lavaserver lavaserver -
+d /var/lib/lava-server/default 0755 lavaserver lavaserver -
+d /var/lib/lava-server/default/media 0755 lavaserver lavaserver -
+d /var/lib/lava-server/default/media/job-output 0755 lavaserver lavaserver -
+d /var/lib/lava-server/default/archive 0755 lavaserver lavaserver -
+d /var/lib/lava-server/default/archive/job-output 0755 lavaserver lavaserver -
+d /var/log/lava-server 0755 lavaserver lavaserver -
+d /etc/lava-server/dispatcher-config 0755 lavaserver lavaserver -
+d /etc/lava-server/dispatcher-config/devices 0755 lavaserver lavaserver -
+d /etc/lava-server/dispatcher-config/device-types 0755 lavaserver lavaserver -
+d /etc/lava-server/dispatcher-config/health-checks 0755 lavaserver lavaserver -
+d /etc/lava-server/dispatcher.d 0755 lavaserver lavaserver -
