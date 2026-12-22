@@ -21,7 +21,7 @@
 
 _appname='tor-browser'
 pkgname="${_appname}-bin"
-pkgver='16.0.3'
+pkgver='16.0.4'
 pkgrel=1
 pkgdesc='Tor Browser Bundle: anonymous browsing using Firefox and Tor'
 url='https://www.torproject.org/projects/torbrowser.html'
