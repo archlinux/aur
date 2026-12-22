@@ -1,6 +1,6 @@
 # Maintainer: Clement Vassaux <locoxduturfu@gmail.com>
 pkgname=kotofetch
-pkgver=0.2.23
+pkgver=0.2.24
 pkgrel=1
 pkgdesc="Minimalist fetch tool for Japanese quotes (written in Rust)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
   "https://raw.githubusercontent.com/hxpe-dev/kotofetch/v$pkgver/LICENSE"
 )
 sha256sums=(
-  '6e7804f4a23e0aacae2cede7107682aaba7d4e660f0c8cb9222cd9afc90ac28c'
+  '177c3a620c41355ad2a4fd7d9ea78f552b61cf5eb535b531f6046a7951991c84'
   'SKIP'
   'SKIP'
 )

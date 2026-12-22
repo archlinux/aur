@@ -1,16 +1,16 @@
 pkgbase = kotofetch
 	pkgdesc = Minimalist fetch tool for Japanese quotes (written in Rust)
-	pkgver = 0.2.23
+	pkgver = 0.2.24
 	pkgrel = 1
 	url = https://github.com/hxpe-dev/kotofetch
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	options = !debug
-	source = https://github.com/hxpe-dev/kotofetch/releases/download/v0.2.23/kotofetch-v0.2.23-x86_64-unknown-linux-gnu.tar.gz
-	source = https://raw.githubusercontent.com/hxpe-dev/kotofetch/v0.2.23/README.md
-	source = https://raw.githubusercontent.com/hxpe-dev/kotofetch/v0.2.23/LICENSE
-	sha256sums = 6e7804f4a23e0aacae2cede7107682aaba7d4e660f0c8cb9222cd9afc90ac28c
+	source = https://github.com/hxpe-dev/kotofetch/releases/download/v0.2.24/kotofetch-v0.2.24-x86_64-unknown-linux-gnu.tar.gz
+	source = https://raw.githubusercontent.com/hxpe-dev/kotofetch/v0.2.24/README.md
+	source = https://raw.githubusercontent.com/hxpe-dev/kotofetch/v0.2.24/LICENSE
+	sha256sums = 177c3a620c41355ad2a4fd7d9ea78f552b61cf5eb535b531f6046a7951991c84
 	sha256sums = SKIP
 	sha256sums = SKIP
 
