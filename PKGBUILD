@@ -6,7 +6,7 @@
 
 _pkgname=Chatbox
 pkgname="chatbox-bin"
-pkgver=1.24.4
+pkgver=1.25.1
 pkgrel=1
 pkgdesc="User-friendly Desktop Client App for AI Models/LLMs (GPT, Claude, Gemini, Ollama...)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ _appimage="${_pkgname}-${pkgver}-${arch}.AppImage"
 _pkgid="xyz.chatboxapp.app"
 source=("https://download.chatboxai.app/releases/${_appimage}")
 noextract=("$_appimage")
-sha512sums=('d87b30cc3851e858e35b8c12924e420772c2800a6a4ea3d3e97243bfb3cf9f8e608ea4aefbe0a171a4c4e23ab7493243ae5fd7eccd21babf1cd4b087fd8a0eb7')
+sha512sums=('308ba671c120619e7e7ac6d9c244011fd26c293cf44e0f779af99fdb69f8dd56305f3844654023e276de057a0958d5a19d3307e648c30b7c4a4cfe015bbc2777')
 
 prepare() {
     # Make the AppImage executable
