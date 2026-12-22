@@ -15,7 +15,7 @@ depends=(
 )
 optdepends=('start-stop-daemon: sysv support')
 makedepends=(cargo git curl pkgconf openssl)
-sha256sums=('474b42279d7d3c72fa05b6f252b6da448438486a1966b6e18fb2568e1ee90640')
+sha256sums=('15721f699f939e440b093fa77859b49d4f5205a6b11f8fa57d8bf04970976848')
 source=("git+https://git.sr.ht/~yukikoo/dane_without_root?signed#tag=dane-${pkgver}")
 validpgpkeys=('FB798BFB115895C9C95900649C2B29DD4A62ED27')
 backup=(
