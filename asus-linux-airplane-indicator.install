@@ -1,0 +1,4 @@
+post_install() {
+  echo ":: Choose what the light shows in /etc/airplane-led.conf (default: airplane mode)."
+  echo ":: Then run: systemctl enable --now airplane-led.service"
+}
