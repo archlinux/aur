@@ -1,6 +1,6 @@
 pkgbase = dbrust
 	pkgdesc = Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite)
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://github.com/edoaurahman/DbRust
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = dbrust
 	optdepends = zenity: file picker for SQLite databases
 	optdepends = kdialog: file picker for SQLite databases (KDE)
 	options = !lto
-	source = dbrust-0.1.6.tar.gz::https://github.com/edoaurahman/DbRust/archive/refs/tags/v0.1.6.tar.gz
-	sha256sums = a06ecbe07d124fc3bc9b6a68960857011772995abc3d2891acca204078aa0618
+	source = dbrust-0.1.7.tar.gz::https://github.com/edoaurahman/DbRust/archive/refs/tags/v0.1.7.tar.gz
+	sha256sums = 1d59ff47a8f4557437515a75ef88c5782a63d04f7ec638feef7832b41b5185e6
 
 pkgname = dbrust
