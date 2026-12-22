@@ -1,6 +1,6 @@
 # Maintainer: Mivik <mivikq@gmail.com>
 pkgname=rumu-nightly-bin
-pkgver=0.1.0.nightly.202612220013
+pkgver=0.1.0.nightly.202612222251
 pkgrel=1
 pkgdesc="Small, calm AI agent with a good memory (nightly build)"
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ options=('!debug')
 install=rumu.install
 source=('rumu.service')
 sha256sums=('926d47136c3448c2d986a2df0c3ef363e93a383b9dbcad2c57ac6a40de024511')
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612220013-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('7e23b47c762d0b8ae118cff1f654c8e40a08d3f76da9f8c9e79e5fc4f1d05f79')
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612220013-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('e1458eb445114a135f9c2d6cef6056145e379f7bab0e29f776629669c43fbc4f')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612222251-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('81b729c78792306893235bf42fa7d35be4a372c8b662092803b07271d2eaae99')
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612222251-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_aarch64=('e64cff30ce68dc958f1d9a7478d6f028fb4e1efff02908fd670ff7ae8b54d939')
 
 package() {
   install -Dm755 "${srcdir}/rumu" "${pkgdir}/usr/bin/rumu"
