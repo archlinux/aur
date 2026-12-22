@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=lody
-pkgver=0.123.0
+pkgver=0.124.0
 pkgrel=1
 pkgdesc="Lody Desktop - run AI coding agents in parallel with isolated Git worktrees, live diff review and GitHub integration"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('alsa-lib' 'avahi' 'dbus' 'gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' '
 optdepends=('libappindicator: system tray support')
 makedepends=('libarchive')
 source=("Lody-${pkgver}-amd64.deb::https://updates.lody.ai/production/Lody-${pkgver}-amd64.deb")
-sha256sums=('8e098c1f5447ea212c5fe08c9f56856b899bf3750d92279f2c685fdf52020493')
+sha256sums=('f0ac3a2428e1bb772c1a46d001fddf1b327f80b0079a5eabfbf1b83611d7d522')
 
 package() {
     # Dynamically select the data archive member in case the deb compression changes
