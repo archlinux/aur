@@ -1,6 +1,6 @@
 pkgbase = remya-core-bin
 	pkgdesc = Shared Remya daemon, updater and CLI
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-core
 	install = remya-core.install
@@ -22,6 +22,7 @@ pkgbase = remya-core-bin
 	optdepends = networkmanager: network settings
 	optdepends = bluez: Bluetooth settings
 	optdepends = ddcutil: external monitor brightness
+	optdepends = iio-sensor-proxy: ambient light sensor for automatic brightness
 	optdepends = cups: printer and queue management
 	optdepends = libfido2: security key management
 	optdepends = libsecret: Google and AI credential storage through secret-tool
@@ -33,11 +34,11 @@ pkgbase = remya-core-bin
 	optdepends = hyprsunset: night light
 	optdepends = hyprpaper: image wallpapers
 	optdepends = mpvpaper: video wallpapers
-	provides = remya-core=0.5.0
+	provides = remya-core=0.6.0
 	conflicts = remya-core
 	conflicts = remya-core-git
 	options = !strip
-	source = remya_core-0.5.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-core/releases/download/v0.5.0/remya_core-0.5.0-linux-x86_64.tar.zst
-	sha256sums = 5fe88b9c10faf86e26edc1078d8074cd6f3969c1644c36c2decf6df704af4809
+	source = remya_core-0.6.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-core/releases/download/v0.6.0/remya_core-0.6.0-linux-x86_64.tar.zst
+	sha256sums = 0d9f0359a4e4f77bcbc5c756215a574f830e0c05da7340625230b92db49802b1
 
 pkgname = remya-core-bin

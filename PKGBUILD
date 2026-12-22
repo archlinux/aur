@@ -2,8 +2,8 @@
 pkgname=remya-core-bin
 pkgdesc="Shared Remya daemon, updater and CLI"
 _app_id=remya_core
-_upstream_ver=0.5.0
-pkgver=0.5.0
+_upstream_ver=0.6.0
+pkgver=0.6.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-core"
@@ -27,6 +27,7 @@ optdepends=(
   'networkmanager: network settings'
   'bluez: Bluetooth settings'
   'ddcutil: external monitor brightness'
+  'iio-sensor-proxy: ambient light sensor for automatic brightness'
   'cups: printer and queue management'
   'libfido2: security key management'
   'libsecret: Google and AI credential storage through secret-tool'
@@ -76,5 +77,5 @@ EOF
 provides=("remya-core=${pkgver}")
 conflicts=('remya-core' 'remya-core-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('5fe88b9c10faf86e26edc1078d8074cd6f3969c1644c36c2decf6df704af4809')
+sha256sums=('0d9f0359a4e4f77bcbc5c756215a574f830e0c05da7340625230b92db49802b1')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
