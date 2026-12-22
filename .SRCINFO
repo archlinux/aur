@@ -1,6 +1,6 @@
 pkgbase = deepai-code-bin
 	pkgdesc = DeepAI Code desktop app (proprietary, prebuilt AppImage)
-	pkgver = 0.3.60
+	pkgver = 0.3.61
 	pkgrel = 1
 	url = https://deepai.org
 	arch = x86_64
@@ -49,7 +49,7 @@ pkgbase = deepai-code-bin
 	options = emptydirs
 	options = !zipman
 	options = !purge
-	source = https://downloads.deepai.org/deepai-code/releases/DeepAI-Code-0.3.60-x86_64.AppImage
-	sha512sums = 30850a7cd2047a0718e077898c0524b51f78e82486463154a70914c687a5430a396253716a9e7f4141296cff3a9f8dada7a8c85084440285d85bd955c95c9db0
+	source = https://downloads.deepai.org/deepai-code/releases/DeepAI-Code-0.3.61-x86_64.AppImage
+	sha512sums = 3d4bccdc09f7b62b37910183d73a3f522daadc2dfee3bd36a0bd3527b5aec5ed0904e72b81ce968d862e985b5a30aacc27d537bfa02dab196a06d4723899ddb0
 
 pkgname = deepai-code-bin
