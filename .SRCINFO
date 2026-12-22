@@ -1,6 +1,6 @@
 pkgbase = plasmic-cli
 	pkgdesc = Plasmic CLI for syncing local code with Plasmic designs (wraps @plasmicapp/cli)
-	pkgver = 0.1.389
+	pkgver = 0.1.390
 	pkgrel = 1
 	url = https://github.com/plasmicapp/plasmic
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = plasmic-cli
 	makedepends = npm
 	depends = nodejs
 	conflicts = plasmic
-	noextract = plasmic-cli-0.1.389.tgz
-	source = plasmic-cli-0.1.389.tgz::https://registry.npmjs.org/@plasmicapp/cli/-/cli-0.1.389.tgz
-	sha256sums = a7187be6692c62f9fd264b97b59846c137aeb9094df918097c109b6c365f9eb0
+	noextract = plasmic-cli-0.1.390.tgz
+	source = plasmic-cli-0.1.390.tgz::https://registry.npmjs.org/@plasmicapp/cli/-/cli-0.1.390.tgz
+	sha256sums = 6c34416b433ca8572097a83062babba67682bfb07800b0fe3c16f2442a5f11ce
 
 pkgname = plasmic-cli
