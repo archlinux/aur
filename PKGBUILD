@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=qsd77
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc="CLI bridge for Utumno"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=(
   'utumno: the default shell qsd77 talks to'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('94e0bbf3e1841085b99a7f4a4f4c6071ff10d1d5643e82f433d3893e6420e153')
+sha256sums=('d24442e507399f6040922aba4fc3cadaa53d485dd0a9b7b1a91e426fa5c03376')
 
 prepare() {
     cd "$pkgname-$pkgver"
