@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-hu
 	pkgdesc = Hungarian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261221.215106
+	pkgver = 164.0a1.20261222.095517
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-hu
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-hu-164.0a1.20261221.215106.xpi
-	source = firefox-nightly-i18n-hu-164.0a1.20261221.215106.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hu.langpack.xpi
-	sha256sums = 56d7f1b2461d337a94e8fbdc729d1c9b85d236dc7f3dd4232da37c77edc9f15a
+	noextract = firefox-nightly-i18n-hu-164.0a1.20261222.095517.xpi
+	source = firefox-nightly-i18n-hu-164.0a1.20261222.095517.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hu.langpack.xpi
+	sha256sums = 71e33bef561a608815832bba736cd83babd19177c8fc2663bb6eba9c50867268
 
 pkgname = firefox-nightly-i18n-hu
