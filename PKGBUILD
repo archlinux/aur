@@ -2,7 +2,7 @@
 # Maintainer: katt <magunasu.b97@gmail.com>
 
 pkgname=qui
-pkgver=1.39.0
+pkgver=1.40.0
 pkgrel=1
 pkgdesc="A fast, modern web interface for qBittorrent"
 arch=(x86_64)
@@ -19,7 +19,7 @@ source=(git+"${url}".git#tag=v"${pkgver}"
 	"${pkgname}.service"
 	"${pkgname}.sysusers"
 	"${pkgname}.tmpfiles")
-sha256sums=('afa0a7648c528701de4a19573fa8abd9cc01710dc505e9a0dffc27fb618712f1'
+sha256sums=('aaa5ba0b5d9b53dc4e4dd1b971aa049f3ca731264f6b750be95f828135b4f2d7'
             'f9f478c29d18cadb7a58b421c7c65711bc612822e32077c19849e473cc269e6b'
             '149029ffcc078976e0ac6cd1f002b25221bb1561a1c979362dc27d9e6ad5dda3'
             '3bacde8867fbb7b6d566666b635589579c1cc079cd23418284f43a7b37f0c41b')
