@@ -1,6 +1,6 @@
 pkgbase = pi-roam
 	pkgdesc = Personal Pi AI agent server with a web interface and per-session workers
-	pkgver = 1.10.0.r3324.g0f4cef67b
+	pkgver = 1.11.0
 	pkgrel = 1
 	url = https://github.com/earendil-works/pi
 	arch = x86_64
@@ -14,11 +14,7 @@ pkgbase = pi-roam
 	optdepends = openssh: for connecting to remote machines over SSH
 	options = !strip
 	options = !debug
-	source = pi-roam-1.10.0.r3324.g0f4cef67b.tar.gz::https://github.com/earendil-works/pi/archive/0f4cef67ba340911232e75aa98f378e8e7238126.tar.gz
-	source = pi-ai-1.10.0.tgz::https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.10.0.tgz
-	source = arch-release.patch
-	sha256sums = 28555f4ba60203833e8906748b88b4f8dca99a9a23ed353ead3fd64115fa5c2a
-	sha256sums = f420440083d4019e957ebaa8cad67d81873c666232f088b9bc4dd4ae558d7c11
-	sha256sums = 995f6dd12149ac8e46e2258fd8085a3911cd94d979e99504ca97dc7b5be1538c
+	source = https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-1.11.0-source.tar.gz
+	sha256sums = 74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374
 
 pkgname = pi-roam

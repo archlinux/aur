@@ -1,9 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=pi-roam
-_piver=1.10.0
-_commit=0f4cef67ba340911232e75aa98f378e8e7238126
-pkgver=${_piver}.r3324.g${_commit:0:9}
+pkgver=1.11.0
 pkgrel=1
 pkgdesc="Personal Pi AI agent server with a web interface and per-session workers"
 arch=('x86_64' 'aarch64')
@@ -18,44 +16,40 @@ optdepends=(
 )
 options=('!strip' '!debug')
 
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${_commit}.tar.gz"
-        "pi-ai-${_piver}.tgz::https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${_piver}.tgz"
-        'arch-release.patch')
-sha256sums=('28555f4ba60203833e8906748b88b4f8dca99a9a23ed353ead3fd64115fa5c2a'
-            'f420440083d4019e957ebaa8cad67d81873c666232f088b9bc4dd4ae558d7c11'
-            '995f6dd12149ac8e46e2258fd8085a3911cd94d979e99504ca97dc7b5be1538c')
-
-prepare() {
-  cd "pi-${_commit}"
-
-  patch -Np1 -i "${srcdir}/arch-release.patch"
-  rm -rf packages/ai/src/providers/data packages/env/bin
-  cp -a "${srcdir}/package/dist/providers/data" packages/ai/src/providers/
-}
+source=("${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
+sha256sums=('74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374')
 
 build() {
-  cd "pi-${_commit}"
+  cd "pi-${pkgver}"
 
-  npm ci --cache "${srcdir}/npm-cache" --ignore-scripts --no-audit --no-fund
+  export npm_config_cache="${srcdir}/npm-cache"
+  npm ci --ignore-scripts --no-audit --no-fund
+  npm run build:offline
+  npm run build --workspace apps/roam
+  npm pack --workspace apps/roam --silent
 
-  npm --cache "${srcdir}/npm-cache" run release:roam:local -- --out "${srcdir}/release" --force --skip-test
+  # Keep only Roam and its locked runtime dependencies.
+  npm ci --workspace apps/roam --omit=dev --ignore-scripts --no-audit --no-fund
 }
 
 package() {
-  cd "pi-${_commit}"
+  cd "pi-${pkgver}"
 
   local mod_dir="/usr/lib/node_modules/$pkgname"
+  local daemon_dir="$mod_dir/packages/env/bin/pi-env-linux-$(node -p process.arch)"
 
-  install -dm755 "$pkgdir/$mod_dir/node_modules" \
+  install -dm755 "$pkgdir$mod_dir/apps/roam" \
+                 "$pkgdir$daemon_dir" \
                  "$pkgdir/usr/bin" \
                  "$pkgdir/usr/share/doc/$pkgname"
 
-  cp -a "${srcdir}"/release/install/node_modules/* "$pkgdir/$mod_dir/node_modules/"
+  cp -a --parents node_modules/* apps/roam/node_modules packages/*/node_modules/* \
+    packages/{ai,chord,codemode,durable,env,mcp,schema,telemetry}/{dist,package.json,README.md} \
+    packages/{mcp,schema}/THIRD_PARTY_NOTICES "$pkgdir$mod_dir/"
+  bsdtar -xf "earendil-works-${pkgname}-${pkgver}.tgz" -C "$pkgdir$mod_dir/apps/roam" --strip-components=1
 
-  local daemon_dir="$mod_dir/node_modules/@earendil-works/pi-env/bin/pi-env-linux-$(node -p process.arch)"
-  install -dm755 "$pkgdir/$daemon_dir"
-  ln -s /usr/bin/pi-env "$pkgdir/$daemon_dir/pi-env"
-  ln -s "$mod_dir/node_modules/@earendil-works/pi-roam/dist/pi-roam.js" "$pkgdir/usr/bin/pi-roam"
+  ln -s /usr/bin/pi-env "$pkgdir$daemon_dir/pi-env"
+  ln -s "$mod_dir/apps/roam/dist/pi-roam.js" "$pkgdir/usr/bin/pi-roam"
 
   cp -r apps/roam/{docs,examples} "$pkgdir/usr/share/doc/$pkgname/"
   install -m644 apps/roam/README.md "$pkgdir/usr/share/doc/$pkgname/"
