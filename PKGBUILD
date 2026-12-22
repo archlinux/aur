@@ -7,7 +7,7 @@
 _electron=electron
 pkgname=proton-pass
 pkgver=1.46.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Open-source and secure identity manager"
 arch=('aarch64' 'x86_64')
 url="https://proton.me/pass"
@@ -42,16 +42,18 @@ prepare() {
 build() {
     cd WebClients-${pkgname}-${pkgver}/applications/pass-desktop
 
-    # Registry config idea was taken from proton-mail PKGBUILD
-    export pnpm_config_registries="@protontech=https://registry.npmjs.org/"
-
     # preinstall script is ran from a mysterious missing utilities directory (that's why --ignore-scripts is needed)
-    # Also improved package filtering idea was taken from proton-mail PKGBUILD
+    # Also improved package filtering/registry config idea was taken from proton-mail PKGBUILD
     pnpm install --frozen-lockfile --no-runtime --ignore-scripts \
-        --filter "proton-pass-desktop..." --filter "@proton-pass-desktop/native..."
+        --filter "proton-pass-desktop..." \
+        --filter "@proton-pass-desktop/native..." \
+        --config.@protontech:registry="https://registry.npmjs.org/"
 
-    # --filter would be propagated to other unrelated commands otherwise
-    pnpm --filter proton-pass-desktop run build:desktop
+    # pnpm run arguments must not go after the command name (https://pnpm.io/13.x/cli/run#options)
+    pnpm run \
+        --filter proton-pass-desktop \
+        --config.@protontech:registry="https://registry.npmjs.org/" \
+        build:desktop
 
     # HACK: Move Rust target directory to avoid asset-relocator including it (reduces size of .asar file)
     {
