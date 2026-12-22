@@ -2,7 +2,7 @@
 pkgname=autark-bin
 _pkgname=Autark
 _debname=com.teydralab.workforce
-pkgver=0.3.71
+pkgver=0.3.75
 _electronversion=45
 pkgrel=1
 pkgdesc="Open-source AI team on your PC. A manager delegates to specialist agents that work in parallel, use your apps, and report back. Bring your own models."
@@ -30,7 +30,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('b5122cf215ee6fc176a8d70ff6b6894ddaf0bc95dfed77c84c48e348ee254bc6'
+sha256sums=('67b58eb4e6c7d4b5f45a7361d951d07e745ad8d1ba53251a35989307db99c871'
             'ceee0d5f487c6ffa866a37a60035a5d7395bbc889d3714c888c340934e05e4aa'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
