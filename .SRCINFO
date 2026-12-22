@@ -1,6 +1,6 @@
 pkgbase = notecraft-bin
 	pkgdesc = Open-source native note-taking app, OneNote alternative (binary release)
-	pkgver = 0.0.41
+	pkgver = 0.0.42
 	pkgrel = 1
 	url = https://notecraft.cloud
 	arch = x86_64
@@ -50,6 +50,7 @@ pkgbase = notecraft-bin
 	optdepends = libreoffice: printouts of Office documents
 	optdepends = maim: screen clipping
 	optdepends = mythes-en: English thesaurus (or another mythes-* package)
+	optdepends = noto-fonts-cjk: Japanese letterforms in the Japanese interface
 	optdepends = pipewire-alsa: record sound and dictate through PipeWire
 	optdepends = polkit: add the Send to NoteCraft printer from File > Options
 	optdepends = pulseaudio-alsa: record sound and dictate through PulseAudio
@@ -61,16 +62,16 @@ pkgbase = notecraft-bin
 	optdepends = xdg-utils: open links and folders with xdg-open
 	optdepends = xfce4-screenshooter: screen clipping
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = notecraft=0.0.41
+	provides = notecraft=0.0.42
 	conflicts = notecraft
 	options = !debug
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	source = webpki-roots-1.0.12.tar.gz::https://static.crates.io/crates/webpki-roots/webpki-roots-1.0.12.crate
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
 	sha256sums = 7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297
-	source_x86_64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.41/notecraft-0.0.41-linux-x86_64.tar.gz
-	sha256sums_x86_64 = b48a0f12e5f8f99408dba6c35270d113647d5cdb9f320930cd0e1c19ff7af7ff
-	source_aarch64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.41/notecraft-0.0.41-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 86a9d75bd6a6d00a9089de152cc8dbf2cb2587dbaa2c56530aa51dec48a30d3c
+	source_x86_64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.42/notecraft-0.0.42-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 16d474147fa919f0f5a9159a89570693d755d5d6dffb55cb2fccb21afc80d8f4
+	source_aarch64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.42/notecraft-0.0.42-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 11b50b5fbc078d792fb7c54d168fea7eaa73aaa8467a83fa6c5c676c47067787
 
 pkgname = notecraft-bin
