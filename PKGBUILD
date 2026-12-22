@@ -1,6 +1,6 @@
 # Maintainer:neuro_filtered@outlook.com
 pkgname=macrohard-todo-bin
-pkgver=0.4.0
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="MacroHard Todo - a local-first task manager"
 arch=("x86_64")
@@ -11,7 +11,7 @@ source_x86_64=(
     "license::https://raw.githubusercontent.com/lei-ctyh/MacroHardTodo/refs/heads/master/LICENSE"
     )
 sha256sums_x86_64=(
-    'f628179bb0408d70975186724050b463045e2855191bd16754e8db046e31ea20'
+    '20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81'
     '0573f213a04e9aa91c2f54f708ee2e7cfb1a7d311a40fef6aeb4bbd2c28e5a3b'
     )
 depends=(
