@@ -24,6 +24,7 @@ makedepends=(
 # published from an earlier commit, only CI and dependency versions changed since.
 _commit="a601a66c59e570d297e83987aff79038c5449724"
 # The assertions of the tests, see prepare()
+# version: only for the tests
 _awesomeassertionsver=9.6.0
 source=("csharp-language-server-protocol-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
 sha512sums=('cc3e223c5dc2e0096495722e485a296c790cd88a5e55b6990e8e0ab5acfef14ae13ae499616a2e8ccc488f81ac9efaaa5e21961bd5c464d28ba11fc0e5faacfc')
