@@ -4,8 +4,8 @@
 
 _pkgname=hc-tui
 pkgname=hc-tui-bin
-pkgver=0.1.51
-pkgrel=2
+pkgver=0.1.52
+pkgrel=1
 pkgdesc="Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/followcat/hc-tui"
@@ -29,8 +29,8 @@ source_aarch64=(
 )
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
             '4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb')
-sha256sums_x86_64=('e2358172e65ab95e30538395fb29ed87f769b165a6d389afc3ee2083ebdb9d4e')
-sha256sums_aarch64=('a51afe1ad8f9c2391f466433113cbf85493967e7c59ca69574f3590d0898813a')
+sha256sums_x86_64=('b9820f3622ccc273508fb2d7ea050b5a4393b4a627a657246e41055bb3927fd7')
+sha256sums_aarch64=('b4d18975e5ebae97deeaed9aea4f879a167002f896436fa0f9ba432469611f92')
 options=('!strip' '!debug')
 
 package() {
