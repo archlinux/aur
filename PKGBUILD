@@ -1,7 +1,7 @@
 # Maintainer: Shira Nguyen <sn3446409@gmail.com>
 
 pkgname=mkbrr-gui-bin
-_srcver="v1.27.0"
+_srcver="v1.30.0"
 pkgver="${_srcver#v}"
 pkgver="${pkgver/-rc./_rc}"
 pkgrel=1
@@ -21,11 +21,11 @@ depends=(
 options=(!strip)
 provides=('mkbrr-gui')
 conflicts=('mkbrr-gui')
-source=("${pkgname}-${pkgver}.tar.gz::${url}releases/download/${_srcver}/mkbrr-gui_${_srcver}_linux_amd64.tar.gz"
+source=("${pkgname}-${pkgver}.tar.gz::${url}releases/download/${_srcver}/mkbrr-gui_linux_amd64_${_srcver}.tar.gz"
         "mkbrr-gui-license::https://raw.githubusercontent.com/autobrr/mkbrr/${_srcver}/LICENSE"
         mkbrr.png
         mkbrr.desktop)
-sha256sums=('aea49bb40c238cf81892dcea0dc07bd1292bc9252bc0d6ba38073e105845060d'
+sha256sums=('05a171359376aa0b4c348fce2767d8b3019f51a9449a55723fc6bb83a5decaeb'
             'SKIP'
             '3d2ae1c183781e2fab4008b42f7d2004bbefe363f3e965e95b7b4e00bb67b93d'
             'ae73ca45fc81e322750454725b5c315b5566625511854ced2716b0c19a4d1515')
