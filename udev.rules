@@ -1,0 +1,3 @@
+SUBSYSTEMS=="usb|usb_device", ATTRS{idVendor}=="3761", GROUP="uucp", TAG+="uaccess"
+SUBSYSTEMS=="usb|usb_device", ATTRS{idVendor}=="2207", ATTRS{idProduct}=="350a", GROUP="uucp", TAG+="uaccess"
+SUBSYSTEMS=="tty", ATTRS{idVendor}=="3761", GROUP="uucp", TAG+="uaccess"
