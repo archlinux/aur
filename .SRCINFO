@@ -1,6 +1,6 @@
 pkgbase = motrix-git
 	pkgdesc = A full-featured download manager that supports downloading HTTP, FTP, BitTorrent, Magnet, etc.
-	pkgver = 2.6.0.r1.g2131cfa
+	pkgver = 2.7.1.r0.gdf815ca
 	pkgrel = 1
 	url = https://motrix.app/
 	arch = aarch64
@@ -15,7 +15,7 @@ pkgbase = motrix-git
 	makedepends = imagemagick
 	depends = electron45
 	optdepends = ffmpeg
-	provides = motrix=2.6.0.r1.g2131cfa
+	provides = motrix=2.7.1.r0.gdf815ca
 	conflicts = motrix
 	conflicts = motrix-bin
 	source = motrix.git::git+https://github.com/agalwood/Motrix.git
