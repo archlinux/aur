@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Look up Linux syscalls from your terminal"
 
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ac6183617b7ea3fe5f473889376e75460161abf8ab4be7d9f4b89229b598ff8a')
-sha256sums_aarch64=('53b8a190c2e92b09762da3bbb97094502348b2ca74920e93de1d2b8a396e7395')
+sha256sums_x86_64=('3fc5a03813b9463114e28aeaa51625fda02bab48a4d3eda9c8098c8d3f36fbc9')
+sha256sums_aarch64=('e6d60d821c9dd42f4cb56af88a73641c72e744b40d775b2f9299fc38876d34ea')
 
 
 case ${CARCH} in
