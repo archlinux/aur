@@ -1,18 +1,18 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=moonbit
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="A system cleaner for Linux, with a TUI and a CLI"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Nomadcxx/moonbit"
 license=('GPL-3.0-only')
-depends=('systemd')
+depends=('systemd' 'sudo')
 optdepends=(
     'docker: Docker cleanup support'
 )
 makedepends=('go>=1.24')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nomadcxx/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('d62802e31a7e8e3a06fc23959c6e5a536de8f27cc225b257d3a270215f295990')
+sha256sums=('b42ab08218d3f315cb7a06514d8b0cddcc8d85028cb2c3d20f1630e35469e950')
 install=${pkgname}.install
 
 build() {
@@ -49,8 +49,7 @@ package() {
             "${pkgdir}/etc/systemd/system/${unit}"
     done
 
-    # Desktop launcher. pkexec sanitises PATH to /usr/sbin:/usr/bin:/sbin:/bin,
-    # so Exec must be absolute; rewrite it from the from-source /usr/local/bin.
+    # Point the desktop launcher at the packaged binary.
     install -Dm644 packaging/moonbit.desktop "${pkgdir}/usr/share/applications/moonbit.desktop"
     sed -i 's|/usr/local/bin/moonbit|/usr/bin/moonbit|g' \
         "${pkgdir}/usr/share/applications/moonbit.desktop"
