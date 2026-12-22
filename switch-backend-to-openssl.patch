@@ -1,12 +1,11 @@
---- sequoia-git-0.6.1/Cargo.toml	1970-01-01T00:00:01+00:00
-+++ sequoia-git-0.6.1/Cargo.toml	2026-12-02T18:41:26.540719+00:00
-@@ -144,6 +144,8 @@
- 
- [dependencies.sequoia-openpgp]
- version = "2"
-+features = ["crypto-openssl", "compression"]
-+default-features = false
- 
- [dependencies.serde]
- version = "1.0"
-
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -35,7 +35,7 @@
+ serde_json = "1"
+ sequoia-directories = "0.1"
+ sequoia-net = { version = "0.32" }
+-sequoia-openpgp = { version = "2" }
++sequoia-openpgp = { version = "2", default-features = false, features = ["crypto-openssl", "compression"] }
+ sequoia-cert-store = { version = "0.7", default-features = false }
+ tempfile = "3.20"
+ thiserror = { version = ">=1, <3" }

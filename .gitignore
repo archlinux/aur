@@ -4,3 +4,4 @@
 !/.SRCINFO
 !/.gitignore
 !/switch-backend-to-openssl.patch
+!/keys.asc

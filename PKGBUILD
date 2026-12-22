@@ -2,7 +2,7 @@
 
 pkgname=sequoia-git
 pkgver=0.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Authenticate git commit histories with OpenPGP'
 url='https://sequoia-pgp.gitlab.io/sequoia-git/'
 license=('LGPL-2.0-or-later')
@@ -18,11 +18,17 @@ depends=(
 )
 arch=('x86_64') # Other instruction sets might work
 source=(
-	"sequoia-git-$pkgver.tar.gz::https://static.crates.io/crates/sequoia-git/sequoia-git-$pkgver.crate"
+	"sequoia-git-$pkgver::git+https://gitlab.com/sequoia-pgp/sequoia-git.git#tag=v$pkgver?signed"
 	'switch-backend-to-openssl.patch'
 )
-b2sums=('d32120da6800e1f45475cbe3ee3a90b319fc407ef89d2bc4db09b6194687e87e6548a801251f607808b2a61bd51479af1d937b28bdd22e6b57e469feef3dbcf2'
-        '35633fc38b497601613ebf2175b2e94febc859269bc8b7950d9675fdd45a6a3838c400afeaee601e98331348129f97bf96c5c7fce8f1c6fa184c541772ed34ea')
+b2sums=('eaac1827f8fa4a0b12d03a371e64cbca764a0260ebabd030d28b54cdbdaef9009cd279c0e1b8a972fe8808a9e1b376cf6f801fc4aea7acfb33e983a68a53d8de'
+        'SKIP')
+validpgpkeys=(
+    'CBCD8F030588653EEDD7E2659B7DD433F254904A' # Justus Winter <justus@sequoia-pgp.org>
+	'D2F2C5D45BE9FDE6A4EE0AAF31855247603831FD' # Justus Winter <justus@sequoia-pgp.org>
+	'F7173B3C7C685CD9ECC4191B74E445BA0E15C957' # Neal H. Walfield <neal@pep.foundation>
+	'8F17777118A33DDA9BA48E62AACB3243630052D9' # Neal H. Walfield <neal@pep.foundation>
+)
 
 prepare() {
 	cd "sequoia-git-$pkgver"
