@@ -1,7 +1,7 @@
 pkgbase = at32-insight-view-bin
 	pkgdesc = 面向 AT32 MCU 的在线调试与运行状态监控软件，可以实时查看 MCU 的设备信息、GPIO 引脚状态、外设寄存器以及程序运行过程中全局变量的变化情况
 	pkgver = 1.0.00
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.arterytek.com/cn/support/tools.jsp
 	install = at32-insight-view-bin.install
 	arch = x86_64
@@ -32,6 +32,7 @@ pkgbase = at32-insight-view-bin
 	optdepends = artery-isp-console
 	optdepends = at-link-console
 	optdepends = at32-bootloader-doc
+	optdepends = at32-ide
 	optdepends = at32-ide-project-generate
 	optdepends = at32-new-clock-configuration
 	optdepends = at32-work-bench

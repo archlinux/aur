@@ -2,7 +2,7 @@
 
 pkgname=at32-insight-view-bin
 pkgver=1.0.00
-pkgrel=1
+pkgrel=2
 # epoch=1
 pkgdesc="面向 AT32 MCU 的在线调试与运行状态监控软件，可以实时查看 MCU 的设备信息、GPIO 引脚状态、外设寄存器以及程序运行过程中全局变量的变化情况"
 arch=('x86_64')
@@ -42,6 +42,7 @@ optdepends=(
   'artery-isp-console'
   'at-link-console'
   'at32-bootloader-doc'
+  'at32-ide'
   'at32-ide-project-generate'
   'at32-new-clock-configuration'
   'at32-work-bench'
