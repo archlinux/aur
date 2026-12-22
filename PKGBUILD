@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.107
+pkgver=0.3.112
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -41,7 +41,7 @@ optdepends=(
   'xzram: the Memory and swap page in Settings'
   'scale_tail: the Tailscale page and quick-settings tile'
   'reelo: the default media player, themed like uQ, with the Media player page'
-  'udisks2: open, format and eject drives in uQportal and other file managers'
+  'udisks2: open, format and eject drives in file managers, and warn when a drive is failing'
   'ntfsprogs: format, rename and check Windows (NTFS) drives'
   'exfatprogs: format, rename and check exFAT drives (USB sticks, SD cards)'
   'dosfstools: format, rename and check FAT32 drives'
@@ -70,7 +70,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('8749b3445d03021175d84806158f64ec688f1c5bf882265d22a2ceef073aca91')
+sha256sums=('51b878cac1551d1d708a429106aae905b90a0b4883540ced93d19e6d0e206e97')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 

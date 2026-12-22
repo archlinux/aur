@@ -1,6 +1,6 @@
 pkgbase = uq
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config
-	pkgver = 0.3.107
+	pkgver = 0.3.112
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq.install
@@ -58,7 +58,7 @@ pkgbase = uq
 	optdepends = xzram: the Memory and swap page in Settings
 	optdepends = scale_tail: the Tailscale page and quick-settings tile
 	optdepends = reelo: the default media player, themed like uQ, with the Media player page
-	optdepends = udisks2: open, format and eject drives in uQportal and other file managers
+	optdepends = udisks2: open, format and eject drives in file managers, and warn when a drive is failing
 	optdepends = ntfsprogs: format, rename and check Windows (NTFS) drives
 	optdepends = exfatprogs: format, rename and check exFAT drives (USB sticks, SD cards)
 	optdepends = dosfstools: format, rename and check FAT32 drives
@@ -91,7 +91,7 @@ pkgbase = uq
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.107.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.107/uq-0.3.107.tar.gz
-	sha256sums = 8749b3445d03021175d84806158f64ec688f1c5bf882265d22a2ceef073aca91
+	source = uq-0.3.112.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.112/uq-0.3.112.tar.gz
+	sha256sums = 51b878cac1551d1d708a429106aae905b90a0b4883540ced93d19e6d0e206e97
 
 pkgname = uq
