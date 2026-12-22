@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=thunderdome-planning-poker-bin
-pkgver=5.51.0
+pkgver=5.52.1
 pkgrel=1
 pkgdesc="Agile planning poker, sprint retro and story mapping tool"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/thunderdome-planning-poker_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/thunderdome-planning-poker_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('013ab26a369e2fcd69e1097cb4810c7403f6323393b92f856a9e9e7552d30651')
-sha256sums_aarch64=('cc7aa9446bd1ed772d5e023364a805ef67b1cbf332235c5c74d88f658bf82775')
+sha256sums_x86_64=('25f2aa7a981d2f935dcf49e3e22d9980c95c57b389009a60ecb04ddeed3c961c')
+sha256sums_aarch64=('763cc4278f6bd90c606ca86d35651786b2c9b069bec25b912eaa5508a2454570')
 
 package() {
   install -Dm755 "thunderdome-planning-poker" "${pkgdir}/usr/bin/thunderdome-planning-poker"
