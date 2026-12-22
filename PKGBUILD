@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=znote-bin
-pkgver=4.16.0
+pkgver=4.17.0
 _electronversion=36
 pkgrel=1
 pkgdesc="Write a note. Press play. The AI reads your files, runs your code, and writes the result inline.Plain .md files on your disk — yours forever."
@@ -26,10 +26,10 @@ source=(
 	"${pkgname%-bin}.sh"
 )
 sha256sums=('65dff9c234613d5ca892f8a52b54de23fcf3b9f996d51651bc611aca239ef606'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('7f1eae7c41b577642547623ea6ccd45b5359158de3020171eeda778ade76bc79')
-sha256sums_x86_64=('f9a4ba25d4af75226fe6a1bcb58ed24adfc92e9695799b9589e277fba36594e0')
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('4d7449e05975386e0aca250f511e3a32d891bb81a094a5a9f34caceafa0e1604')
+sha256sums_x86_64=('7d0a597cc4bcddfe7f56188c2dfb72dc761db63377f34696e9244c5544483819')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
