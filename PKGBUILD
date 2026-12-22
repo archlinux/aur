@@ -2,7 +2,7 @@
 # Contributor: Victoria Mitchell <victoria@quietmisdreavus.net>
 
 pkgname='git-htmldocs'
-pkgver=2.56.1
+pkgver=2.98.0
 pkgrel=1
 pkgdesc='HTML documentation files for Git'
 arch=('any')
@@ -14,7 +14,7 @@ makedepends=()
 checkdepends=()
 optdepends=()
 source=("https://www.kernel.org/pub/software/scm/git/$pkgname-$pkgver.tar."{xz,sign})
-sha256sums=('e4ef5070b48658d72a301a69c72c7a227e6444258663ee8f93ddfa5ae9d6ff02'
+sha256sums=('4e60669613ddf2a06ffb68f8ea2d7010b2292133c07f25aece3552f13d365ab9'
             'SKIP')
 validpgpkeys=('96E07AF25771955980DAD10020D04E5A713660A7') # Junio C Hamano
 
