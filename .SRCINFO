@@ -1,12 +1,13 @@
 pkgbase = plasmaspan
 	pkgdesc = Span one wallpaper across multiple monitors on KDE Plasma
 	pkgver = 1.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kstorbakken/plasmaspan
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cmake
 	makedepends = extra-cmake-modules
+	makedepends = ninja
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
