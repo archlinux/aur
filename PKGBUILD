@@ -1,6 +1,6 @@
 # Maintainer: Marcus Baw <marcus@bawmedical.co.uk>
 pkgname=sct-rs-bin
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="Local-first SNOMED CT toolchain"
 arch=('x86_64' 'aarch64')
@@ -8,10 +8,10 @@ url="https://github.com/pacharanero/sct"
 license=('AGPL-3.0-or-later')
 provides=("sct-rs=${pkgver}")
 conflicts=('sct-rs' 'sct')
-source_x86_64=("sct-rs-bin-${pkgver}-x86_64.tar.gz::https://github.com/pacharanero/sct/releases/download/v0.31.0/sct-linux-x86_64.tar.gz")
-source_aarch64=("sct-rs-bin-${pkgver}-aarch64.tar.gz::https://github.com/pacharanero/sct/releases/download/v0.31.0/sct-linux-aarch64.tar.gz")
-sha256sums_x86_64=('95250b89afab5be12ed4043edd2de3f66edb46ed1262114bc445ad4de4efb9a9')
-sha256sums_aarch64=('9d7f194dc60f5ed3f90c4bc01b766dd4b0ce6245f505efbb1ccac7d0ecd18e2d')
+source_x86_64=("sct-rs-bin-${pkgver}-x86_64.tar.gz::https://github.com/pacharanero/sct/releases/download/v0.32.0/sct-linux-x86_64.tar.gz")
+source_aarch64=("sct-rs-bin-${pkgver}-aarch64.tar.gz::https://github.com/pacharanero/sct/releases/download/v0.32.0/sct-linux-aarch64.tar.gz")
+sha256sums_x86_64=('64dbe57a313baf2e7ea2bfa9dc0a9feafba9215d66da78c94fc9db77cd3d49a7')
+sha256sums_aarch64=('312ebbe60908f4fa6391fdfcdf88c3ab6bd3ab55f5530cbec477ed5546ffee47')
 
 package() {
   install -Dm755 "${srcdir}/sct" "${pkgdir}/usr/bin/sct"
