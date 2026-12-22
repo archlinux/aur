@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=bowel-bin
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc="Desktop client for the mihomo proxy core, for non-commercial use"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ options=('!strip' '!debug')
 
 # The version of the mihomo core that the release carries. The core is under
 # the GPL, which asks for its source to be offered with it.
-_mihomo_ver=1.19.34
+_mihomo_ver=1.19.35
 
 # The release carries the client as a Debian package for each architecture.
 _deb_x86_64="bowel_${pkgver}_amd64.deb"
@@ -36,9 +36,9 @@ source_aarch64=("${_deb_aarch64}::https://github.com/21stware/bowel/releases/dow
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 sha256sums=('29674d8efb4bb229267c3036e3c11aa17857f167a34b8723450bb767c7284c3e'
             'fdd6b28f92ddd5735bd495bfa45629aa8e34692ca0ec7e8d0764998ae49d3494'
-            'e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028')
-sha256sums_x86_64=('4d5a840aa110555de02d03e22022eaf90ba762a9abfccdb81f600aab72b76242')
-sha256sums_aarch64=('35749e6a20c454b3a7d30a7a7f4e9b2e4d0ea777ce5417b8836ff7c1475a46ad')
+            'e12ba99db5c0d551c32d1701e86e06827942c2e87e675570cdcffacc08fa5647')
+sha256sums_x86_64=('e1a3992f622a9e6cf3d02dac50193fc430eb430de330d88cb47e4dc991d3896e')
+sha256sums_aarch64=('aa0d589430a33935a6e6380af79936c556bcafa4de4de18310ecc09f6ff04b78')
 
 package() {
   local deb_var="_deb_${CARCH}"
