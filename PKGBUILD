@@ -1,7 +1,7 @@
 # Maintainer: RiDDiX <github@egu-rel.de>
 
 pkgname=adguard-tray
-pkgver=2.4.3
+pkgver=2.4.4
 pkgrel=1
 pkgdesc="System tray monitor and controller for adguard-cli (KDE Plasma & Hyprland)"
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
     'nss: install the HTTPS certificate into browsers (certutil)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c6c23240c58545b3d7f1c23ad82522c1e7dfc055111be1ddf93c5499ee618f7f')
+sha256sums=('e33a8aaf4d9ff09343c0c1895547b9c460a2d22486b267baf1714fd1cf8f0ad8')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
