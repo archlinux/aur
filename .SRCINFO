@@ -1,6 +1,6 @@
 pkgbase = rustcord-bin
 	pkgdesc = Unofficial lightweight native Discord client written in Rust
-	pkgver = 0.4.52
+	pkgver = 0.4.53
 	pkgrel = 1
 	url = https://github.com/VRonGitHub/RustCord
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = rustcord-bin
 	conflicts = rustcord
 	options = !strip
 	options = !debug
-	source_x86_64 = rustcord-0.4.52-x86_64.tar.gz::https://github.com/VRonGitHub/RustCord/releases/download/v0.4.52/RustCord-0.4.52-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c56e32101676736668b88968167d77ac91b1abfdc6b1680bb4b4676985edbb2d
+	source_x86_64 = rustcord-0.4.53-x86_64.tar.gz::https://github.com/VRonGitHub/RustCord/releases/download/v0.4.53/RustCord-0.4.53-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2175091466d74d44904fcfe166e237e64744e1a589956ee81cc55878b0d3c452
 
 pkgname = rustcord-bin
