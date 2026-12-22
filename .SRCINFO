@@ -1,15 +1,17 @@
 pkgbase = aegis
 	pkgdesc = GitOps for Docker Compose stacks: the CLI, the host agent and the controller
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/aegis
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
 	options = !lto
-	source = aegis-0.3.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.3.0.tar.gz
-	sha256sums = 97d256cadf88579477f0ef1c0801f2f14c4ff5d99cc32f757aa2fc7972579256
+	source = aegis-0.4.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.4.0.tar.gz
+	sha256sums = 43cf744286549a91fdd831b43f2af4ee8af2c978ef764f5a988234e46805cc56
 
 pkgname = aegis
 	pkgdesc = Command line to validate, diff, sync and install GitOps stacks
