@@ -1,6 +1,6 @@
 # Maintainer: Kyle McNally <kyle@kmcnally.net>
 pkgname=snapraid-daemon
-pkgver=2.2
+pkgver=2.3
 pkgrel=1
 pkgdesc="a background service for SnapRAID: always-on, health monitoring, power management, web ui, rest api, notifications"
 arch=('x86_64' 'i686')
@@ -10,7 +10,7 @@ depends=('libutil-linux' 'glibc' 'snapraid>=15.1' 'zip')
 optdepends=('zlib' 'zstd')
 source=("https://github.com/amadvance/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 backup=('etc/snapraidd.conf')
-sha256sums=('b14a7240b3e50527fa790f58c12e47387bbdb6574888ae4d757d75fc90b94cea')
+sha256sums=('f99f6c6855a134d66c7fdaa4f317e280ead0034dd39420d6b16786169f9e6d8c')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
