@@ -1,16 +1,17 @@
 # Maintainer: grifs <grifoniantaure at gmail dot com>
 pkgname=brother-mfc-l8390cdw
-pkgver=3.5.1
-pkgrel=2
+pkgver=3.5.2
+_rpmrel=0
+pkgrel=1
 pkgdesc="LPR and CUPS driver for the Brother MFC-L8390CDW"
 arch=('i686' 'x86_64')
 url="http://solutions.brother.com/linux"
 license=('GPL2' 'custom:Brother EULA')
 depends_x86_64=('lib32-glibc')
-source=("https://download.brother.com/welcome/dlf105782/mfcl8390cdwpdrv-3.5.1-1.i386.rpm"
+source=("https://download.brother.com/welcome/dlf105782/mfcl8390cdwpdrv-${pkgver}-${_rpmrel}.i386.rpm"
         setupPrintcapij.patch)
-sha256sums=('ddc015aeeb681588c9926ce1ad4b4d6378557dc25d1216763341637c434a0a84'
-            '98050f2292b1444e9bfe82943b736900f2cd5eef59ba49ecd4f08397a76fcfd6')
+sha256sums=('11f4e1ad9c6b2390e4307c3d6ddc605f3c6db23337d7a1ea1e994faa13a7ef83'
+            'a8ca9ca7e0282576a05dd3e25b1ebc1b5f7c2b9068a81f9a71d24e1523af41e1')
 prepare() {
   cd ${srcdir}/opt/brother/Printers/mfcl8390cdw/inf
   patch < ${srcdir}/setupPrintcapij.patch
