@@ -1,6 +1,6 @@
 # Maintainer: Ilyas Turki <ilyasturki at gmail dot com>
 pkgname=ordo-bin
-pkgver=0.18.1
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Terminal-first, single-user project planning tool"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/ordo-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/ordo-linux-arm64")
 sha256sums=('SKIP')
-sha256sums_x86_64=('bbb04bfe2d18f6d4cd88b7f5e0625210f9b530e9154e3734fcef78685b49841a')
-sha256sums_aarch64=('36dfc6c47ce03c55f8d90ac3d74042aed9cbbd585223f518e6ac2395d1f517a5')
+sha256sums_x86_64=('a0eb4fe6f89f2f3b7397ba7efc2fc95ba3ef732de37849ad988112207513e0ce')
+sha256sums_aarch64=('a19c64f7679a274db1c54d16aa06cc5ffdf8c117e5fe170a723dd01b5fd64c34')
 
 package() {
     install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/ordo"
