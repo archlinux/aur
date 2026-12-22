@@ -1,6 +1,6 @@
 pkgbase = python-smithy-http
 	pkgdesc = HTTP components for Smithy tooling.
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-http
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = python-smithy-http
 	optdepends = python-aiohttp: aiohttp
 	optdepends = python-yarl: aiohttp
 	optdepends = python-urllib3: urllib3
-	source = smithy-http-0.12.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-http/v0.12.0.tar.gz
-	sha256sums = d7733b81b45c86e0bcf746ba6b4ea36628272f6e75ec2ca72c58d63c5f454002
+	source = smithy-http-0.13.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-http/v0.13.0.tar.gz
+	sha256sums = e6dc6bb72cfe9b2faf14eeacd89055f39eb4929ee650ad078ef6df39b34c0eef
 
 pkgname = python-smithy-http

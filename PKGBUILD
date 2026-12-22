@@ -2,7 +2,7 @@
 
 _name=smithy-http
 pkgname=python-$_name
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='HTTP components for Smithy tooling.'
 arch=('any')
@@ -37,7 +37,7 @@ optdepends=('python-awscrt: awscrt'
 
             'python-urllib3: urllib3')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('d7733b81b45c86e0bcf746ba6b4ea36628272f6e75ec2ca72c58d63c5f454002')
+sha256sums=('e6dc6bb72cfe9b2faf14eeacd89055f39eb4929ee650ad078ef6df39b34c0eef')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
