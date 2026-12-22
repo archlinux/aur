@@ -1,15 +1,15 @@
 # Maintainer: Cristo Cola <hello@argyrolabs.com>
 pkgname=fast-folder
-pkgver=3.22.1
+pkgver=3.23.0
 pkgrel=1
-pkgdesc="Template-driven project folder generator with a guided TUI and CLI (fastf)"
+pkgdesc="A project folder manager and organizer for the terminal (fastf)"
 arch=(x86_64)
 url="https://github.com/cristocola/fast-folder"
 license=(MIT)
 depends=(gcc-libs)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d9b5365dfca08c6a57e028e01fa35b35ef3e64e278a8bf073d3e96d54be9e7cb')
+sha256sums=('6a1b5c933bebd605e04d84af698d4bde13e62a9fab95edf3ff94bb6de61bede8')
 
 prepare() {
   cd "$pkgname-$pkgver"
