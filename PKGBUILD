@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=goma-gateway-bin
-pkgver=1.2.4
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="Lightweight API gateway and reverse proxy with declarative config"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/jkanind
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/goma-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/goma-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('d169aff893994b0d4292add0b443c1b9dd48349a0702a49dd6741162bc8db285')
-sha256sums_x86_64=('2dbcc11d11d2f07f589487f4e4373b960946f42a3c77f81e1ca2218534c2d0eb')
-sha256sums_aarch64=('9e4b2fd6d12da09262a32d438bd25116a101621ce9d0f3f7019e9a6da24999ed')
+sha256sums_x86_64=('328fdd0d96cc8658df79f67b42582e1177955e3e700b35a6b82137f26888fd72')
+sha256sums_aarch64=('24270c81abffb525b4d1824d1fead6b3dd71e9790209db400204fc6bd34abd8b')
 
 package() {
   install -Dm755 "goma" "${pkgdir}/usr/bin/goma"
