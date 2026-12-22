@@ -1,6 +1,6 @@
 pkgbase = fantascene-dynamic-wallpaper-git
 	pkgdesc = dynamic wallpaper. A very nice animated wallpaper on X11 systems.Support Movie and Web animated wallpaper.
-	pkgver = 2.1.6.r23.g85cf83c
+	pkgver = 2.1.6.r34.gc65462f
 	pkgrel = 1
 	url = https://github.com/dependon/fantascene-dynamic-wallpaper
 	arch = x86_64

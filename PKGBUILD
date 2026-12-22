@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=fantascene-dynamic-wallpaper-git
-pkgver=2.1.6.r23.g85cf83c
+pkgver=2.1.6.r34.gc65462f
 pkgrel=1
 pkgdesc=" dynamic wallpaper. A very nice animated wallpaper on X11 systems.Support Movie and Web animated wallpaper."
 arch=($CARCH)
@@ -40,13 +40,6 @@ pkgver() {
 
 prepare() {
     git -C "${srcdir}/${pkgname%-git}" clean -dfx
-
-    cd "${srcdir}/${pkgname%-git}"
-
-    # Fix: Qt 6.12 不再通过 QFileIconProvider 间接提供 QFileInfo 完整定义
-    # iconprovider.cpp 调用了 info.filePath()，需要显式包含 QFileInfo
-    sed -i '/#include <QImageReader>/a #include <QFileInfo>' \
-        src/desktop/iconprovider.cpp
 }
 
 build() {
