@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 pkgname=python-claude-agent-sdk
 _name=${pkgname#python-}
-pkgver=0.2.202
+pkgver=0.2.203
 pkgrel=1
 pkgdesc="Python SDK for Claude Code"
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
   'python-opentelemetry-api: OpenTelemetry propagation support'
 )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-${pkgver}.tar.gz")
-sha256sums=('e35b6e3eede71c9289fe3f42ba002b2e058bbde58a81abe16bc48781ff1f66ff')
+sha256sums=('22c9f038fb3bd1f14afba44986686b9d7f88cfeb4b486a444a99d035efc4bbcc')
 
 build() {
   cd "${_name//-/_}-${pkgver}"
