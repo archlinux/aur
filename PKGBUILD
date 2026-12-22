@@ -1,5 +1,5 @@
 pkgname=gitquarry
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Terminal CLI for public GitHub repository search with explicit discovery controls"
 arch=('x86_64' 'aarch64')
@@ -7,7 +7,7 @@ url="https://github.com/Microck/gitquarry"
 license=('MIT')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-v$pkgver-source.tar.gz")
-sha256sums=('b2a66a84f317969ec2e812164b7e8cc885f115759c83b57ee9ae97ad86ebf9fd')
+sha256sums=('9e8d550d7689c5c343780b1194a551b6abd106a6ea317b68c6409b8331870bc0')
 
 prepare() {
   cd "$srcdir"

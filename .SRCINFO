@@ -1,13 +1,13 @@
 pkgbase = gitquarry
 	pkgdesc = Terminal CLI for public GitHub repository search with explicit discovery controls
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/Microck/gitquarry
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	source = gitquarry-0.2.0.tar.gz::https://github.com/Microck/gitquarry/releases/download/v0.2.0/gitquarry-v0.2.0-source.tar.gz
-	sha256sums = b2a66a84f317969ec2e812164b7e8cc885f115759c83b57ee9ae97ad86ebf9fd
+	source = gitquarry-0.2.2.tar.gz::https://github.com/Microck/gitquarry/releases/download/v0.2.2/gitquarry-v0.2.2-source.tar.gz
+	sha256sums = 9e8d550d7689c5c343780b1194a551b6abd106a6ea317b68c6409b8331870bc0
 
 pkgname = gitquarry
