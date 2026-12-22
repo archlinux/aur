@@ -5,7 +5,7 @@ _pkgname=xfr
 pkgname=${_pkgname}-bin
 pkgdesc="A modern iperf3 alternative with a live TUI, multi-client server, and QUIC support"
 
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -31,13 +31,13 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 sha256sums=('d11f022dc3ee0811b51d4f23750b3218b9cd1629df3cb2cb105d4fd355434e1d'
             'ebebdb63dd1c9c835c86e93e8f8552c5dc765590f3dbe51ebd03e5675dc55895'
-            '85da7223f219783c1a79e7c544ec33fb477c3bf9b0f75bd16887c64de81a0fa9'
-            'c9448d17318facb1f4279f837ba68a5be3a2e08c5de2397e5e296cccd214d90b'
+            '0a5691723b63cb55df41cf71b20d614e6b2fb9bb9886d6d80280e8ad609958be'
+            '88f76bc657f1c037256a774d82bf7f2b09e828a1cc13f42fa4a46f54168d576d'
             'fc43c7d4e9b55237444e21a047b4a85e0239cc85cae8473438c08bebbbe46ba5'
             'b3699bdf3129bcb12f559d6dcfa597cfae1e3d2b793e90de297f90c4d25cdea0'
             'a2b22ab13af7492f75197a7e5ce71ba8e0ae01f8f27154f8383c8e8ded29c9e0')
-sha256sums_x86_64=('1b860d79171ef819b39cc642ab25cb54c8f75737f740e86187fa4d2d16457c64')
-sha256sums_aarch64=('1b860d79171ef819b39cc642ab25cb54c8f75737f740e86187fa4d2d16457c64')
+sha256sums_x86_64=('3504f67d1ef82fdb0d372dd4c5dbea9bc53e41fc490ee46a76ecf8971ce09e3f')
+sha256sums_aarch64=('3504f67d1ef82fdb0d372dd4c5dbea9bc53e41fc490ee46a76ecf8971ce09e3f')
 
 build() {
 	cd "${srcdir}/" || exit
