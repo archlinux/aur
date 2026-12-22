@@ -1,6 +1,6 @@
 pkgbase = abrowser-bin
 	pkgdesc = Binary version of Abrowser, safe and easy web browser from Mozilla
-	pkgver = 161.0.1
+	pkgver = 162.0.1
 	pkgrel = 1
 	url = https://trisquel.info/en/wiki/abrowser-help
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = abrowser-bin
 	makedepends = curl
 	depends = alsa-lib
 	depends = gtk3
-	source = https://archive.trisquel.info/trisquel/pool/main/f/firefox/abrowser_161.0.1+build1-0ubuntu0.24.04.1~mt1trisquel144_amd64.deb
-	sha256sums = 90e0ee58a103f4724037698c465cc78ef12c0450926e1d25c13be2b68dda4f53
+	source = https://archive.trisquel.info/trisquel/pool/main/f/firefox/abrowser_162.0.1+build1-0ubuntu0.24.04.1~mt1trisquel145_amd64.deb
+	sha256sums = fa6cd0d51c6b9cdae31bba8bdee6c27a991e3d7fb79ba426f229254b30891c8a
 
 pkgname = abrowser-bin
