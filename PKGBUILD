@@ -1,8 +1,8 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=musicdock-bin
 _pkgname=MusicDock
-_zhsname="音乐坞"
-pkgver=2.1.0
+_zhsname='音乐坞'
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Local-first liquid glass music player: Nine-source aggregated search, lossless priority download, automatic cover and lyrics archiving."
 arch=('x86_64')
@@ -19,10 +19,10 @@ options=(
 	'!strip'
 )
 source=(
-    "${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-Linux-x64.deb"
-    "LICENSE-${pkgver}::https://raw.githubusercontent.com/HRuiCcc/RuiC-MusicDock/v${pkgver}/LICENSE"
+	"${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-Linux-x64.deb"
+	"LICENSE-${pkgver}::https://raw.githubusercontent.com/HRuiCcc/RuiC-MusicDock/v${pkgver}/LICENSE"
 )
-sha256sums=('6de58e3d44d6ea11a3cebf4ed2332022284223f91f9b16b52208b9d963ad66e5'
+sha256sums=('3029a044f4eba5f7876c1e5a1bc44660a4293a7c077ee47138268d5d76095b6b'
             '1b713ceeccf6731d85a01b8b182d6bbe6a72a4e538528893316721b9a04443ac')
 makedepends+=('imagemagick')
 _generate_icons() {
