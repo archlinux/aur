@@ -1,6 +1,6 @@
 pkgbase = nub
 	pkgdesc = The fast all-in-one Node.js toolkit
-	pkgver = 0.11.5
+	pkgver = 0.11.6
 	pkgrel = 1
 	url = https://nubjs.com
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = nub
 	makedepends = cmake
 	depends = glibc
 	depends = libgcc
-	source = nub-0.11.5.tar.gz::https://github.com/nubjs/nub/archive/v0.11.5.tar.gz
-	sha256sums = d0e1423248128b7d813b083a975afb01e2875c56c8bbc821846cff65196c868a
+	source = nub-0.11.6.tar.gz::https://github.com/nubjs/nub/archive/v0.11.6.tar.gz
+	sha256sums = 1a7231e7dbf75f531a94692ad2749a5d33934ebe09be6375df6cd822ae7eb59f
 
 pkgname = nub
