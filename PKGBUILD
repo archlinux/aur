@@ -1,10 +1,10 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 
 _pkgname=DPQ
-_pkgver=0.6-2
+_pkgver=0.6-3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="Density, Probability, Quantile ('DPQ') Computations"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -24,8 +24,8 @@ optdepends=(
   r-scatterplot3d
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8c7a10b665bc6897f2fa649deeb32fe5')
-b2sums=('870bf91b4ce157f07a68b2af8470ad4584c543b6fab0ac80661b11d8c7d5fbf1bf03d73701c995e7d0c94aa1d5a35ffea596b00ce8bc394142a81c1301e1e0d5')
+md5sums=('1cb129a0688d0c4224b5e3a54e966815')
+b2sums=('5b285b4e8ae87403badeb6b0012f26c13cb8bc1c56ca739e34b3d238c7ad357060cd1d573f4fd964bfa7cd84e78ea3f077bb4650d43759b3fe3e27691808ae38')
 
 build() {
   mkdir build

@@ -1,7 +1,7 @@
 pkgbase = r-dpq
 	pkgdesc = Density, Probability, Quantile ('DPQ') Computations
-	pkgver = 0.6.2
-	pkgrel = 2
+	pkgver = 0.6.3
+	pkgrel = 1
 	url = https://cran.r-project.org/package=DPQ
 	arch = x86_64
 	license = GPL-2.0-or-later AND GPL-3.0-only
@@ -13,8 +13,8 @@ pkgbase = r-dpq
 	optdepends = r-interp
 	optdepends = r-rmpfr
 	optdepends = r-scatterplot3d
-	source = https://cran.r-project.org/src/contrib/DPQ_0.6-2.tar.gz
-	md5sums = 8c7a10b665bc6897f2fa649deeb32fe5
-	b2sums = 870bf91b4ce157f07a68b2af8470ad4584c543b6fab0ac80661b11d8c7d5fbf1bf03d73701c995e7d0c94aa1d5a35ffea596b00ce8bc394142a81c1301e1e0d5
+	source = https://cran.r-project.org/src/contrib/DPQ_0.6-3.tar.gz
+	md5sums = 1cb129a0688d0c4224b5e3a54e966815
+	b2sums = 5b285b4e8ae87403badeb6b0012f26c13cb8bc1c56ca739e34b3d238c7ad357060cd1d573f4fd964bfa7cd84e78ea3f077bb4650d43759b3fe3e27691808ae38
 
 pkgname = r-dpq
