@@ -1,6 +1,6 @@
 pkgbase = vimma-bin
 	pkgdesc = Keyboard-first web browser built on Firefox, with Neovim-style modes and a tmux-style prefix keymap
-	pkgver = 0.1.34
+	pkgver = 0.1.35
 	pkgrel = 1
 	url = https://github.com/vimma-browser/vimma
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = vimma-bin
 	conflicts = vimma
 	options = !strip
 	options = !debug
-	source_x86_64 = vimma-0.1.34-linux-x86_64.tar.xz::https://github.com/vimma-browser/vimma/releases/download/v0.1.34/vimma-0.1.34-linux-x86_64.tar.xz
-	sha256sums_x86_64 = a6ae17dbbc0a89240e9602826afcfcf3a07a9c9effb3b3dce503e22487ee06d4
+	source_x86_64 = vimma-0.1.35-linux-x86_64.tar.xz::https://github.com/vimma-browser/vimma/releases/download/v0.1.35/vimma-0.1.35-linux-x86_64.tar.xz
+	sha256sums_x86_64 = 7b0f8c176aa1e56140d8f16467be4e34beef1632eff892e54b09195c99151648
 
 pkgname = vimma-bin
