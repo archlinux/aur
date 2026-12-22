@@ -7,7 +7,7 @@ pkgbase=${_pkgbase}-bin
 pkgname=(${_pkgname[0]}-bin ${_pkgname[1]}-bin)
 _pkgdesc="Lossless MP3 volume adjustment"
 
-pkgver=3.20.1
+pkgver=3.20.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -39,8 +39,8 @@ source_x86_64=("${_pkgname[0]}-${arch[0]}-${pkgver}.tgz::${_urlgh}/releases/down
 source_aarch64=("${_pkgname[0]}-${arch[1]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname[0]}-${_pkgvername}-${_barch[1]}.tar.gz"
 				"${_pkgname[1]}-${arch[1]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname[1]}-${_pkgvername}-${_barch[1]}.tar.gz")
 sha256sums=('08e71ca36a425ca384c0c028fa9ee04f2de6caceee94ba539cb0f9c7715e6e89'
-            'f265b3e146759adbe1049d11033482789b8722c098ac08578e66afbe9b00c595'
-            '9119144bbd10f438a1883cfccb852a9794438589fc7ac3cd362adffef6374ccb'
+            '8e1af1e06e011ecae15ec263ecc271db1021628a894d4400a2f3f21efd3927fc'
+            'ffb71a96ceab0f87e55884db60eed63767a50bbdf2b8b9b4e511a2b42330cad2'
             'c0f553ccb5e4d9f922d5651a99f757c4c6e4469226312ddd9146c5f151a2bf35'
             'd5663da72a2e7fadff722207147cd9103868a5b9de7da7483648b74b7971c174'
             '91dad3ec01217a81439663ab9a5838ae0a981aff4a673729db4009cf8594a4f1'
@@ -48,10 +48,10 @@ sha256sums=('08e71ca36a425ca384c0c028fa9ee04f2de6caceee94ba539cb0f9c7715e6e89'
             'd44f58c2eb6c2fc3ce21e45e357ffb49c22006f2279a95c74ef078d2227a3dea'
             '9837d092603c7c1749fad2857287d179ece88b1fdf1b25f36220dccbf92bb083'
             '502ed5dc6994e95e2d00f1714a3f90c4a0f14f2b18448a35eb7ff746850dcaed')
-sha256sums_x86_64=('73a26ae8f1c1f199c482e15ee593c9e7941bc2aa9b362961912f43615374b84e'
-                   'b36a12277d881ace768bfbd4e66b3e7998b85738a18a4cc77440b9773d82bb99')
-sha256sums_aarch64=('6a10016323915264124c796e972865cf68eba540315bca66b212d44afde726c3'
-                    '6493e1009332fd200d1e1e3f8884fab31aad615cc5edd46c61cb8b163310fb60')
+sha256sums_x86_64=('b55a89a9b6a0c9c673337b353ffdd886f0d53ba457ab50e0a41893d7049f0029'
+                   'c6d04891131b32bd2cfbac8b8a8b64ba1dd4711b6385cde3b811ecb8c682116e')
+sha256sums_aarch64=('f219248ddf93a94fb3ab2ccba627520e6f17a4f6b0e65b07021d388904237649'
+                    '860a06fac8ddc88ed992450cbf880c788e6709d2af55bb5ba33561dae141a1d6')
 
 
 package_mp3rgain-bin() {
