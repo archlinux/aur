@@ -5,12 +5,12 @@
 
 pkgname=meta-package-manager
 _pkgname=${pkgname//-/_}
-pkgver=8.3.1
+pkgver=8.4.0
 pkgrel=1
 pkgdesc='A wrapper around all package managers'
 url='https://mpm.run/'
 makedepends=(python-build python-installer python-uv-build)
-depends=(python python-click-extra python-extra-platforms python-tomli-w)
+depends=(python 'python-click-extra>=10.4' 'python-extra-platforms>=15' python-tomli-w 'python-tomlrt>=2.2')
 checkdepends=(python-pytest python-pytest-cov python-pytest-randomly python-pytest-xdist python-yaml)
 optdepends=('apt: support for apt packages'
             'rust: support for Rust packages'
@@ -39,7 +39,7 @@ optdepends=('apt: support for apt packages'
 license=('GPL-2.0-or-later')
 arch=('any')
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_pkgname-$pkgver.tar.gz")
-sha512sums=('0cbfd1ceb95aaa1a771b95eb1ea57b573979ed422711e7190299e708039af8329b51ee3052a801ebe2c82c305c5599fd94e303491313425aed7b5666b1006fcd')
+sha512sums=('fba601b8d9d1f6d873822fd2aa1d0fe2cf7246d7e65e265a94913d9cbd4a2670090e5d1289e8a1047c8fb3a986757397df0df43c6d7ac441beb5494fc9992355')
 
 build() {
     cd "$srcdir/$_pkgname-$pkgver"
