@@ -2,19 +2,19 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=secret-share
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Share messages (secrets and passwords) securely with a CLI"
 arch=('x86_64' 'aarch64')
 url="https://github.com/scosman/secret_share"
 license=('MIT')
 depends=('glibc')
-makedepends=('go>=1.23')
+makedepends=('go>=1.26.0')
 options=('!lto')
 provides=('python-secret-share')
 conflicts=('python-secret-share')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c43ca13f4ed2501ca9720cd1ca371e196f32d07a536b3d1aac09105a1d86c302')
+sha256sums=('d482d1a6c29bcd86c6bb3b75a8afd92fea6928c19bc7a341ce5895a5c8abcdec')
 
 prepare() {
 	cd "secret_share-$pkgver"
