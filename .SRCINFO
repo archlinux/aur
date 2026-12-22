@@ -1,17 +1,19 @@
 pkgbase = aviutl-package-manager-bin
 	pkgdesc = A software that assists in the installation of AviUtl itself and its plugins and scripts.(Prebuilt version.Use system-wide electron)
-	pkgver = 3.15.0
+	pkgver = 3.16.0
 	pkgrel = 1
 	url = https://team-apm.github.io/apm/
 	arch = x86_64
 	license = MIT
-	depends = electron43
+	depends = electron44
 	depends = 7zip
-	provides = aviutl-package-manager=3.15.0
+	provides = aviutl-package-manager=3.16.0
 	conflicts = aviutl-package-manager
-	source = aviutl-package-manager-3.15.0.rpm::https://github.com/team-apm/apm/releases/download/v3.15.0/apm-3.15.0-1.x86_64.rpm
+	source = aviutl-package-manager-3.16.0.deb::https://github.com/team-apm/apm/releases/download/v3.16.0/apm_3.16.0_amd64.deb
+	source = aviutl-package-manager.js
 	source = aviutl-package-manager.sh
-	sha256sums = 7784870e9ea444dd00fc3f63f956782964f15522119045e833c4c77d4d4ce3c1
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 7c4e4f3e7f9e996926ddb6010558bdc8abd60235bb0cb2a5cbf2c6304b360fac
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = aviutl-package-manager-bin
