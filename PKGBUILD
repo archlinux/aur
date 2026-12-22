@@ -1,7 +1,7 @@
 # Maintainer: Guillaume Lefranc <guillaume@signal18.io>
 pkgname=firezone-client-gui-bin
-pkgver=1.5.22
-pkgrel=2
+pkgver=1.5.23
+pkgrel=1
 pkgdesc="Firezone GUI client for Linux - WireGuard-based VPN client"
 arch=('x86_64')
 url="https://github.com/firezone/firezone"
@@ -32,4 +32,4 @@ package() {
         desktop-file-validate "$pkgdir/usr/share/applications/firezone-client-gui.desktop" 2>/dev/null || true
     fi
 }
-sha256sums=('ba677611dceb12a1c46ec0e2eb76669b977c5759b1ac7eab4eb0921e53c2aab9')
+sha256sums=('3e24e3ccd7af8d22b65d28c6d116b579ff5c122ec42cc77cba76cbe1cc88bbe7')
