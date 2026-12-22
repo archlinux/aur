@@ -1,7 +1,7 @@
 # Maintainer: Michał Walenciak <michalwalenciak@gmail.com>
 
 pkgname=strata-terminal
-pkgver=0.2.28
+pkgver=0.2.38
 pkgrel=1
 pkgdesc='Terminal and local API frontend for Strata inference engines'
 arch=('any')

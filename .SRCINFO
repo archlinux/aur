@@ -1,6 +1,6 @@
 pkgbase = strata-terminal
 	pkgdesc = Terminal and local API frontend for Strata inference engines
-	pkgver = 0.2.28
+	pkgver = 0.2.38
 	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = any
@@ -18,13 +18,13 @@ pkgbase = strata-terminal
 	depends = strata-engine-provider
 	optdepends = nodejs: run MCP servers from the web interface
 	optdepends = python-textual: interactive terminal interface
-	provides = strata=0.2.28
+	provides = strata=0.2.38
 	conflicts = strata-bin
 	conflicts = strata-engine-bin
 	conflicts = strata-engine-git
 	conflicts = strata-rocm<0.2.28-1
 	conflicts = strata-terminal-bin
-	source = strata-terminal-0.2.28.tar.gz::https://github.com/Niko1221/Strata/archive/refs/tags/v0.2.28.tar.gz
+	source = strata-terminal-0.2.38.tar.gz::https://github.com/Niko1221/Strata/archive/refs/tags/v0.2.38.tar.gz
 	source = stage-terminal.py
 	source = strata-launcher
 	sha256sums = 5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd
