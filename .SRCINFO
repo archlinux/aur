@@ -1,6 +1,6 @@
 pkgbase = flac-verifier-bin
 	pkgdesc = Forensic FLAC authenticity verifier: detects lossy transcodes, AI upscales and fake Hi-Res (desktop app and CLI)
-	pkgver = 4.3.0
+	pkgver = 4.3.1
 	pkgrel = 1
 	url = https://github.com/FraysKosher/flac-verifier
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = flac-verifier-bin
 	conflicts = flac-verifier
 	options = !strip
 	options = !debug
-	source = https://github.com/FraysKosher/flac-verifier/releases/download/v4.3.0/FLAC_Verifier_4.3.0-x86_64-linux.deb
-	source = https://github.com/FraysKosher/flac-verifier/releases/download/v4.3.0/flac-verifier-cli-4.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = e77bc1cf1c0dcbb308b326f51a722d3de3dbe5d5890813664ed55cda8171cdc8
-	sha256sums = edcb8b12c1a28856dfc46ea3e631d3deb4cbf46fe552936f2e0df9d4189e78b9
+	source = https://github.com/FraysKosher/flac-verifier/releases/download/v4.3.1/FLAC_Verifier_4.3.1-x86_64-linux.deb
+	source = https://github.com/FraysKosher/flac-verifier/releases/download/v4.3.1/flac-verifier-cli-4.3.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 06e248932d5fdd78afae93af1b4ecceb22adf4999da2c49c769312f4335f1893
+	sha256sums = 44e3d9a6f57619c2145edfea300e0c8c34afcea8ffc90076e21e72178153b5a1
 
 pkgname = flac-verifier-bin
