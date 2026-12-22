@@ -14,7 +14,7 @@ pkgbase = fbpanel3p-git
 	provides = fbpanel
 	conflicts = fbpanel3p
 	conflicts = fbpanel
-	source = git+https://github.com/berte/fbpanel3p.git#branch=fbpanel-gtk4-dev
+	source = git+https://github.com/berte/fbpanel3p.git
 	md5sums = SKIP
 
 pkgname = fbpanel3p-git
