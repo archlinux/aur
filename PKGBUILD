@@ -3,11 +3,11 @@
 
 pkgname=vault-crypt-git
 pkgver=r5.ed3af56
-pkgrel=1
+pkgrel=2
 pkgdesc="Minimalist GPG-powered vault encryption for KeePassXC: no cloud, no traces, just your keys"
 arch=('any')
 url="https://github.com/DeadSwitch404/vault-crypt"
-license=('LicenseRef-unknown')
+license=('MIT')
 depends=('bash' 'gnupg')
 makedepends=('git')
 provides=('vault-crypt')
