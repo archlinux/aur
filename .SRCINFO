@@ -1,7 +1,7 @@
 pkgbase = zaly
 	pkgdesc = Terminal coding agent with instant resume and TypeScript plugins
 	pkgver = 0.16.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/folke/zaly
 	arch = x86_64
 	arch = aarch64

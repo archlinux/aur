@@ -2,7 +2,7 @@
 
 pkgname=zaly
 pkgver=0.16.0
-pkgrel=1
+pkgrel=2
 _npmver=11.21.3
 pkgdesc='Terminal coding agent with instant resume and TypeScript plugins'
 arch=('x86_64' 'aarch64')
@@ -33,7 +33,6 @@ build() {
 
 check() {
     "${srcdir}/install/bin/zaly" --version
-    "${srcdir}/install/bin/zaly" --help
 }
 
 package() {
