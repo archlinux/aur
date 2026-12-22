@@ -1,6 +1,6 @@
 # Maintainer: username227 <gfrank227 [at] gmail [dot] com>
 pkgname=pamac-fix
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Pamac-Fix development preview: integrated libpamac, CLI, GTK manager and tray'
 arch=('x86_64')
@@ -14,14 +14,14 @@ conflicts=('libpamac' 'libpamac-aur' 'libpamac-full' 'libpamac-flatpak' 'libpama
 backup=('etc/pamac.conf')
 options=('!debug')
 
-_libpamac_commit='b2f06a46084aef5b6be3dbe63e7f9a12905cc279'
+_libpamac_commit='286b8916fda599313b4927f8f781e87fdc0367df'
 _gtk_commit='2b1873a3e14fe6ae09f68c7a60d346df2445d7b5'
 _cli_commit='66a7df6ceb6928b7bee93924f7e49673d6913696'
 
 source=("libpamac-fix::git+https://github.com/username227/libpamac-fix.git#commit=${_libpamac_commit}"
 		"pamac-gtk-fix::git+https://github.com/username227/pamac-gtk-fix.git#commit=${_gtk_commit}"
 		"pamac-cli-fix::git+https://github.com/username227/pamac-cli-fix.git#commit=${_cli_commit}")
-sha256sums=('5319b4cb646f4fa0fcdb34f83bb0d5ae5db65547a92857904ee45c63048a91b9'
+sha256sums=('8c9e31492120f53a310f7fe49f8837a1919757d8533fbaa95346c2142f09e1dd'
             '29a833d42b176ce267420b793dbddc337b1fd80659a3f5dbfe83451e611af839'
             'd7f03bc62225f3003760d7fcbf294401fb283d134b23d62923dfc0df91d3fd29')
 
