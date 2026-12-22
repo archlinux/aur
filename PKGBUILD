@@ -1,7 +1,7 @@
 # Maintainer: Alesh Slovak <aleshslovak@gmail.com>
 
 pkgname=frzr
-pkgver=0.17.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc="A deployment and update system for read-only btrfs subvolume based operating systems"
 arch=('any')
@@ -9,7 +9,7 @@ url="https://github.com/chimeraos/frzr"
 license=('MIT')
 depends=('btrfs-progs' 'parted' 'libnewt' 'dosfstools' 'jq' 'util-linux' 'expect' 'oras' 'pv')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chimeraos/frzr/archive/$pkgver.tar.gz")
-md5sums=('e0aa0eefdaa5a153dacc414220f387a3')
+md5sums=('6dbb65b4fa601badbb3511651fb13905')
 
 package() {
   mkdir -p "$pkgdir/usr/bin"
