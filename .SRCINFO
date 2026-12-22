@@ -1,0 +1,17 @@
+pkgbase = ghostunnel-git
+	pkgdesc = TLS proxy with mutual authentication for securing non-TLS services (git version)
+	pkgver = r1945.cbf8c6d
+	pkgrel = 1
+	url = https://github.com/ghostunnel/ghostunnel
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = ghostunnel
+	conflicts = ghostunnel
+	source = ghostunnel::git+https://github.com/ghostunnel/ghostunnel.git
+	sha256sums = SKIP
+
+pkgname = ghostunnel-git
