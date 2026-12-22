@@ -1,10 +1,10 @@
 pkgbase = fbpanel3p-git
 	pkgdesc = a lightweight desktop panel based on fbpanel
-	pkgver = r59.738fe14
+	pkgver = r66.af5607d
 	pkgrel = 1
 	url = https://github.com/berte/fbpanel3p
 	arch = x86_64
-	license = GPL-3.0-or-later
+	license = GPL-2.0
 	makedepends = git
 	depends = gtk4
 	optdepends = gtk3: for the gtk3 backend
