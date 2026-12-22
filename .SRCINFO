@@ -1,0 +1,24 @@
+pkgbase = mdbun-git
+	pkgdesc = Read, search and write Markdown in your browser, with math: notes, and PDF textbooks converted by pdf2md
+	pkgver = r108.980434a
+	pkgrel = 1
+	url = https://github.com/colinkeenan/mdBun
+	arch = any
+	license = AGPL-3.0-or-later
+	license = OFL-1.1
+	license = MIT
+	license = CC-BY-NC-SA-4.0
+	makedepends = git
+	depends = bun
+	depends = bash
+	depends = coreutils
+	depends = util-linux
+	depends = curl
+	depends = psmisc
+	depends = xdg-utils
+	provides = mdbun
+	conflicts = mdbun
+	source = mdbun-git::git+https://github.com/colinkeenan/mdBun.git
+	sha256sums = SKIP
+
+pkgname = mdbun-git
