@@ -1,6 +1,6 @@
 pkgbase = wlib-bin
-	pkgdesc = Modern Linux game manager for F95Zone
-	pkgver = 1.3.0
+	pkgdesc = Open-source adult game manager and launcher for F95Zone, LewdCorner and local games
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/kirin-3/wLib
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = wlib-bin
 	provides = wlib
 	conflicts = wlib
 	options = !strip
-	source = wlib-bin-1.3.0.tar.gz::https://github.com/kirin-3/wLib/releases/download/v1.3.0/wLib-v1.3.0-linux-x86_64.tar.gz
-	sha256sums = 47e4e8cafd9bfc821b76dd7ab2ba226ef129ac3f9aa1bf78cb2084fef793bc64
+	source = wlib-bin-2.0.0.tar.gz::https://github.com/kirin-3/wLib/releases/download/v2.0.0/wLib-v2.0.0-linux-x86_64.tar.gz
+	sha256sums = c494712485f01ec1b79782e9ad86a13dc68da7c61bc8499818acb660a7dd2dd1
 
 pkgname = wlib-bin
