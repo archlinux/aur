@@ -22,12 +22,9 @@ sha256sums=('SKIP'
 
 pkgver() {
     cd SamsungScalableCodec-linux
-    local d
-    if d=$(git describe --long --tags 2>/dev/null); then
-        printf '%s' "$d" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
-    else
-        printf '0.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-    fi
+    # version from meson.build plus the total commit count: it never goes backwards, also when a release is tagged
+    printf '%s.r%s.g%s' "$(sed -n "s/^  version: '\(.*\)',$/\1/p" meson.build)" \
+        "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
