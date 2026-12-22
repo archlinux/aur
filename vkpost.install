@@ -1,0 +1,12 @@
+post_install() {
+  echo "vkPost's config is /etc/vkPost.conf, changes apply while games are running."
+  echo "For settings of your own, copy it to ~/.config/vkPost/vkPost.conf, that one is used instead."
+  echo "Enable vkPost for a game with ENABLE_VKPOST=1, e.g. as Steam launch option: ENABLE_VKPOST=1 %command%"
+}
+
+post_upgrade() {
+  if [ "$(vercmp "$2" 0.6.0-1)" -lt 0 ]; then
+    echo "vkPost now installs its default config to /etc/vkPost.conf."
+    echo "Your own ~/.config/vkPost/vkPost.conf or vkBasalt.conf is still used first."
+  fi
+}

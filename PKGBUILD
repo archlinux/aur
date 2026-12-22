@@ -1,4 +1,4 @@
-# Maintainer: Adam Cihelka <haziness_droop794@slmail.me>
+# Maintainer: Kowabunga
 # Contributor: Kowabunga
 # Contributor: yochananmarqos
 # Contributor: bpierre
@@ -6,23 +6,30 @@
 # Contributor: rodrigo21
 
 pkgname='vkpost'
-pkgver=0.4.6
-pkgrel=2
-pkgdesc='A Vulkan Post Processing Layer For Linux. A maintained fork of vkBasalt.'
+pkgver=0.6.2
+pkgrel=1
+pkgdesc='A Vulkan Post Processing Layer For Linux. Next Gen vkBasalt.'
 arch=('x86_64')
 url='https://github.com/KowabungaOfficial/vkPost'
 license=('Zlib')
-depends=('glibc' 'gcc-libs' 'libx11' 'wayland' 'libxkbcommon')
-makedepends=('glslang' 'meson' 'ninja' 'spirv-headers' 'vulkan-headers')
-optdepends=('reshade-shaders-git: collection of shaders to use with vkPost')
+depends=('glibc' 'gcc-libs' 'libx11')
+makedepends=('glslang' 'meson' 'ninja' 'spirv-headers' 'vulkan-headers' 'wayland' 'libxkbcommon')
+optdepends=('reshade-shaders-git: collection of shaders to use with vkPost'
+            'wayland: key bindings in native Wayland games'
+            'libxkbcommon: key bindings in native Wayland games')
 source=("${url}/releases/download/v${pkgver}/vkPost-${pkgver}.tar.gz")
-sha256sums=('827964fa67bcad0973f5245f1e2453aea0cbb104608e1fabbbb3b1cd55fffd14')
+# updated with updpkgsums when releasing, the release workflow does it automatically
+b2sums=('d8c7a75cce8e27d52b212c4d38a9eed0d3ee43d30e76e5309c915f48c54b92a891d9d6b55511f9235a0d5391f87cdf428c64ccbd6aa258fe6a8370c81607ad35')
+# the default config is read from /etc/vkPost.conf; pacman keeps local changes on upgrades (new defaults go to .pacnew)
+backup=('etc/vkPost.conf')
+install=vkpost.install
 
 prepare() {
   cd "${srcdir}/vkPost-${pkgver}"
-  sed -i 's|/path/to/reshade-shaders/Textures|/opt/reshade/textures|g' \
+  # point the default config to the shaders from reshade-shaders-git
+  sed -i 's|^#reshadeTexturePath = ""|reshadeTexturePath = "/opt/reshade/textures"|' \
     "config/vkPost.conf"
-  sed -i 's|/path/to/reshade-shaders/Shaders|/opt/reshade/shaders|g' \
+  sed -i 's|^#reshadeIncludePath = ""|reshadeIncludePath = "/opt/reshade/shaders"|' \
     "config/vkPost.conf"
 }
 
@@ -40,15 +47,6 @@ package() {
 
   DESTDIR="${pkgdir}" ninja -C build install
   mv "${pkgdir}/usr/share/vulkan/implicit_layer.d/vkPost.json" "${pkgdir}/usr/share/vulkan/implicit_layer.d/vkPost.x86_64.json"
-  install -Dm 644 config/vkPost.conf "${pkgdir}/usr/share/vkPost/vkPost.conf.example"
+  install -Dm 644 config/vkPost.conf "${pkgdir}/etc/vkPost.conf"
   install -Dm 644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
-
-	echo
-	echo "#####################################################################################"
-	echo "#                                                                                   #"
-  echo "#     A sample config is included at /usr/share/vkPost/vkPost.conf.example          #"
-  echo "#     Please copy it over to ~/.config/vkPost/vkPost.conf to have vkPost use it     #"
-	echo "#                                                                                   #"
-	echo "#####################################################################################"
-	echo
 }
