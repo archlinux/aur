@@ -1,6 +1,6 @@
 pkgbase = uq-bin
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config (prebuilt)
-	pkgver = 0.3.112
+	pkgver = 0.3.113
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq-bin.install
@@ -64,6 +64,10 @@ pkgbase = uq-bin
 	optdepends = libcanberra: event sounds in GTK and other apps that follow the sound theme
 	optdepends = xorg-xrandr: tells X11 apps which display is the main one
 	optdepends = grim: screenshots (Print)
+	optdepends = ddcutil: the brightness of desktop monitors (Settings, Displays)
+	optdepends = hyprpicker: picking a colour from the screen
+	optdepends = noise-suppression-for-voice: Clear voice, background noise out of the microphone (Settings, Sound)
+	optdepends = tesseract: copy text from the screen (SUPER+SHIFT+T), with tesseract-data-eng or your language
 	optdepends = slurp: pick an area for a screenshot when the uQ shell is not running
 	optdepends = gpu-screen-recorder: screen recording (Shift+Print)
 	optdepends = wf-recorder: screen recording where gpu-screen-recorder is not installed
@@ -73,14 +77,14 @@ pkgbase = uq-bin
 	optdepends = uqword: the text editor and notes, themed like uQ, with the Text editor page
 	optdepends = uqtasks: the task manager the system monitor opens, with the Task manager page
 	optdepends = uqexec: Windows programs installed and run in their own sandbox, with the Windows apps page
-	provides = uq=0.3.112
+	provides = uq=0.3.113
 	conflicts = uq
 	conflicts = bindle<0.1.47
 	conflicts = kyko<1.3.3
 	conflicts = oysterav<0.5.0
 	conflicts = uqbit<0.6.1
 	conflicts = uqview<0.1.6
-	noextract = uq-0.3.112-1-x86_64.pkg.tar.zst
+	noextract = uq-0.3.113-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/uq-greetd
@@ -89,7 +93,7 @@ pkgbase = uq-bin
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.112-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.112/uq-0.3.112-1-x86_64.pkg.tar.zst
-	sha256sums = e52c3a6d6be7968faf707186eb3e59476a1f3ea5de81bd9d3e44b2aea06adc4a
+	source = uq-0.3.113-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.113/uq-0.3.113-1-x86_64.pkg.tar.zst
+	sha256sums = 6f583d8ed70b5741a7e64e1fea83252a34208851cb9f609b988a569d14f1441e
 
 pkgname = uq-bin
