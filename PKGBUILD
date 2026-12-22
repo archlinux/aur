@@ -1,7 +1,7 @@
 # Maintainer: Jochem Kuipers <jochem@kuipers.cc>
 
 pkgname=rpcstools
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Download and install official PS3 game updates for RPCS3'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('gcc-libs' 'glibc' 'openssl')
 makedepends=('cargo')
 optdepends=('rpcs3: install downloaded game updates')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('86ae4a76d16c6835a15be11fec900045b30a75e05db166a56a50840d9704a4cf')
+sha256sums=('76cbed9b449fa3a670e7349a7920d11b670138b5e2c1c4072448a1d17a3616cb')
 
 prepare() {
     cd "$pkgname-$pkgver"
