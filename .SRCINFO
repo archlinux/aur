@@ -1,6 +1,6 @@
 pkgbase = biopass-bin
 	pkgdesc = An alternative to Windows Hello/Howdy
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/phucvinh57/biopass
 	install = biopass-bin.install
@@ -25,9 +25,9 @@ pkgbase = biopass-bin
 	conflicts = biopass
 	options = !strip
 	options = !debug
-	source_x86_64 = biopass_2.2.0_amd64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/edf02beb4a302d64fffcdaf736026c9daf3be5727e052b9dde720501c8927424/biopass_2.2.0_amd64.deb
-	sha256sums_x86_64 = edf02beb4a302d64fffcdaf736026c9daf3be5727e052b9dde720501c8927424
-	source_aarch64 = biopass_2.2.0_arm64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/68be4353978bb603e19c68fe06a94960427c66fe9ab5e2dbba0a1a232a3d0627/biopass_2.2.0_arm64.deb
-	sha256sums_aarch64 = 68be4353978bb603e19c68fe06a94960427c66fe9ab5e2dbba0a1a232a3d0627
+	source_x86_64 = biopass_2.2.1_amd64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/68496506166182b7293b3acc777eeb92d460c6d2c2a02fca624bc318601e8ed1/biopass_2.2.1_amd64.deb
+	sha256sums_x86_64 = 68496506166182b7293b3acc777eeb92d460c6d2c2a02fca624bc318601e8ed1
+	source_aarch64 = biopass_2.2.1_arm64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/55aa0f3d2faff8f9a50dbca6d5da12c1cea3686d2279a8fe0623a7d24233d04d/biopass_2.2.1_arm64.deb
+	sha256sums_aarch64 = 55aa0f3d2faff8f9a50dbca6d5da12c1cea3686d2279a8fe0623a7d24233d04d
 
 pkgname = biopass-bin

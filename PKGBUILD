@@ -1,6 +1,6 @@
 # Maintainer: Himalian <Himalian9227@proton.me>, phucvinh57 <npvinh0507@gmail.com>
 pkgname=biopass-bin
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="An alternative to Windows Hello/Howdy"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ optdepends=('trousers: TPM 1.2 keyring fallback (tcsd)')
 makedepends=('patchelf')
 provides=('biopass')
 conflicts=('biopass')
-sha256sums_x86_64=('edf02beb4a302d64fffcdaf736026c9daf3be5727e052b9dde720501c8927424')
-sha256sums_aarch64=('68be4353978bb603e19c68fe06a94960427c66fe9ab5e2dbba0a1a232a3d0627')
+sha256sums_x86_64=('68496506166182b7293b3acc777eeb92d460c6d2c2a02fca624bc318601e8ed1')
+sha256sums_aarch64=('55aa0f3d2faff8f9a50dbca6d5da12c1cea3686d2279a8fe0623a7d24233d04d')
 _apt_pool="https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass"
 source_x86_64=("biopass_${pkgver}_amd64.deb::${_apt_pool}/${sha256sums_x86_64[0]}/biopass_${pkgver}_amd64.deb")
 source_aarch64=("biopass_${pkgver}_arm64.deb::${_apt_pool}/${sha256sums_aarch64[0]}/biopass_${pkgver}_arm64.deb")
