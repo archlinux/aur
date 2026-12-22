@@ -1,6 +1,6 @@
 pkgbase = oleafly-bin
 	pkgdesc = Local-first AI research workspace for LaTeX, Typst, and Markdown (prebuilt)
-	pkgver = 0.4.15
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Oleafly/Oleafly
 	arch = x86_64
@@ -26,22 +26,22 @@ pkgbase = oleafly-bin
 	optdepends = python: optional bundled AI research skill scripts
 	optdepends = texlive-binextra: external latexmk engine support
 	optdepends = texlive-latex: LaTeX format and core packages for external latexmk builds
-	provides = oleafly=0.4.15
+	provides = oleafly=0.5.0
 	conflicts = oleafly
-	noextract = Oleafly_0.4.15_amd64.deb
+	noextract = Oleafly_0.5.0_amd64.deb
 	options = !strip
 	options = !debug
-	source = Oleafly_0.4.15_amd64.deb::https://github.com/Oleafly/Oleafly/releases/download/v0.4.15/Oleafly_0.4.15_amd64.deb
-	source = Oleafly_0.4.15_amd64.deb.minisig.b64::https://github.com/Oleafly/Oleafly/releases/download/v0.4.15/Oleafly_0.4.15_amd64.deb.sig
-	source = oleafly-0.4.15-LICENSE::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.4.15/LICENSE
-	source = oleafly-0.4.15-NOTICE::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.4.15/NOTICE
-	source = oleafly-0.4.15-THIRD_PARTY_LICENSES.md::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.4.15/THIRD_PARTY_LICENSES.md
+	source = Oleafly_0.5.0_amd64.deb::https://github.com/Oleafly/Oleafly/releases/download/v0.5.0/Oleafly_0.5.0_amd64.deb
+	source = Oleafly_0.5.0_amd64.deb.minisig.b64::https://github.com/Oleafly/Oleafly/releases/download/v0.5.0/Oleafly_0.5.0_amd64.deb.sig
+	source = oleafly-0.5.0-LICENSE::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.5.0/LICENSE
+	source = oleafly-0.5.0-NOTICE::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.5.0/NOTICE
+	source = oleafly-0.5.0-THIRD_PARTY_LICENSES.md::https://raw.githubusercontent.com/Oleafly/Oleafly/v0.5.0/THIRD_PARTY_LICENSES.md
 	source = oleafly.pub
-	sha256sums = fd2776abbf17d874e39e758fa0728b8fd9e269632398e46adb41ef798967e376
-	sha256sums = 8fd44963a969c4639210554d21974fdbf5b86c2c1b64026553549cad67893122
+	sha256sums = 93398e63829557c26f6da3fbcb17818ab0d7427ce90513d6f90d5672b2382aa0
+	sha256sums = da0a871027f8125b3e3f636cd115fddbecf83b613caa47eb25b7d0f937650200
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 	sha256sums = 63162ec77d20609025b4dd83ea0d5c4a002488748d4954675e30cf598beadb29
-	sha256sums = b016784e0eab7b2028ba8a9ad5861518d11c4232566fb244907f052d1d473063
+	sha256sums = 1e19ba80c6be45c563df72ece2a380acf46215649154ed6e227525d71777f788
 	sha256sums = bb414de32bcdfd4cc9de5c2299b2a8c877e32e70e68c3bfebc6d7f6aa104a7dc
 
 pkgname = oleafly-bin
