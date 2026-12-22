@@ -3,7 +3,7 @@
 pkgauthor="kunchenguid"
 pkgname="gnhf"
 pkgdesc="Before I go to bed, I tell my agents: good night, have fun"
-pkgver=0.1.54
+pkgver=0.1.55
 pkgrel=1
 
 _npmname=${pkgname}
@@ -23,7 +23,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('b7460e83d6219baa4720e528a77f5fb71d065c9ce4358e7032fe58f5048ac79e78a03937a2afa8aebaa2daf72115aa5b0175ddfc8019b281eae09f02dedebaad')
+b2sums=('a06f7834477e1ac9718b4d0f3934e0908718e04133678af4da11440a7c47f48a46ac870238c02a51270764f56b8afe30a81bbc555c09ccb41d6e89da5aeecbf4')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
