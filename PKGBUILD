@@ -3,7 +3,7 @@
 # Contributor: Eduardo Sánchez Muñoz <eduardosanchezmunoz@gmail.com>
 
 pkgname=cppcms
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="CppCMS is the web development framework written in C++, that is aimed on development of high performance web application."
 arch=('i486' 'i686' 'pentium4' 'x86_64')
@@ -21,7 +21,7 @@ optdepends=(
 conflicts=('cppcms1' 'libcppcms' 'libbooster')
 provides=('libcppcms' 'libbooster')
 source=("cppcms-$pkgver.tar.gz::https://github.com/artyom-beilis/cppcms/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1775beca6118a9908aa75e44f4f1174b62da8bee1ac2047ffb34897d64bc6bf5')
+sha256sums=('ac5813db4b4adf88413d7703224d40af181e760302ce10f2758bf03f461d6286')
 
 build() {
   rm -rf "$srcdir/cppcms-build"

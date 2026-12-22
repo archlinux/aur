@@ -1,6 +1,6 @@
 pkgbase = cppcms
 	pkgdesc = CppCMS is the web development framework written in C++, that is aimed on development of high performance web application.
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = http://cppcms.sourceforge.net/
 	arch = i486
@@ -25,7 +25,7 @@ pkgbase = cppcms
 	conflicts = cppcms1
 	conflicts = libcppcms
 	conflicts = libbooster
-	source = cppcms-2.0.2.tar.gz::https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = 1775beca6118a9908aa75e44f4f1174b62da8bee1ac2047ffb34897d64bc6bf5
+	source = cppcms-2.0.3.tar.gz::https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.3.tar.gz
+	sha256sums = ac5813db4b4adf88413d7703224d40af181e760302ce10f2758bf03f461d6286
 
 pkgname = cppcms
