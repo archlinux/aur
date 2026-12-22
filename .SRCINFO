@@ -1,0 +1,20 @@
+pkgbase = nbfc-lxqt-tray
+	pkgdesc = LXQt Panel Plugin for NBFC-Linux
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/nbfc-linux/nbfc-lxqt-tray
+	arch = i686
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = lxqt-panel
+	makedepends = qt6-base
+	depends = lxqt-panel
+	depends = qt6-base
+	depends = libstdc++
+	depends = libgcc
+	depends = glibc
+	source = nbfc-lxqt-tray-1.0.0.tar.gz::https://github.com/nbfc-linux/nbfc-lxqt-tray/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = 8873392acdfc65141f342e8fbd7ece20ba242dc5a9c65e4b03fe62bfbf90eb00
+
+pkgname = nbfc-lxqt-tray
