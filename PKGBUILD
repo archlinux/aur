@@ -2,7 +2,7 @@
 
 pkgname=rime-llm-translator-git
 pkgver=r76.87e3f0f
-pkgrel=1
+pkgrel=2
 pkgdesc="给Rime输入法接入大模型进行拼音联想，支持TUI图形化配置"
 arch=('any')
 url="https://github.com/SHORiN-KiWATA/rime-llm-translator"
