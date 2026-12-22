@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=open-pdf-studio-bin
 _pkgname=Open.PDF.Studio
-pkgver=2026.51.7
+pkgver=2026.52.1
 pkgrel=1
 pkgdesc="a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware. "
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('cb6878c21a8d3a69bc240d600da9b063c749205d6f519e86f4a7743f089f3b71')
+sha256sums=('d85b9ac038d5c01e9e6087853da2b04f3bafcdab308f3ccffab979e256e347c0')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"
 	_app_name="${pkgname%-bin}"
