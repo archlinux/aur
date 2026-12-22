@@ -1,6 +1,6 @@
 # Maintainer: Zesko
 pkgname="limine-entry-tool"
-pkgver="1.41.1"
+pkgver="1.41.2"
 pkgrel=1
 pkgdesc="Entry management for the Limine bootloader."
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ depends=(
 makedepends=('git' 'gradle')
 backup=(etc/limine-entry-tool.conf)
 conflicts=('limine-entry-tool')
-sha256sums=('6d397c1421fce922f1781ef7a42328faa017198e05f2826aff2cd8490db71609')
+sha256sums=('3fcbe65a6945514f4b88b1e737e368a3268d22e77cd5433ff177ccca1a7e1413')
 sha256sums_x86_64=('d792848db26f1602f0a5cf2cd9279d9a652d32ab450d891ce616c9ca67e359d0')
 sha256sums_aarch64=('d8e6edf0009bb5d70c6a670eb030d36aa804795427306434c0f7f63c01435307')
 
