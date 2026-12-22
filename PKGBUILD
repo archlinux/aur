@@ -8,12 +8,12 @@
 # and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kohei-Wada/ttymap'
-license=('MIT' 'Apache-2.0')
+license=('MIT' 'Apache-2.0' 'OFL-1.1')
 depends=('gcc-libs' 'git' 'openssl')
 makedepends=('cargo')
 # mlua compiles Lua 5.4 from vendored C sources. Under makepkg's
@@ -22,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('459c2abc4c9aa83ffb797f8326170dfa36e8702509b45eb31e0dff0520988ed1')
+sha256sums=('35063756d8fabcda3e2be87393033da97b0476b7f0f3779ea6b5a6af08b81d8c')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -56,5 +56,6 @@ package() {
 
   install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+  install -Dm644 ttymap-app/assets/fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL-JetBrainsMono.txt"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
