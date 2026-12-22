@@ -7,7 +7,7 @@
 # Contributor: Paul Mattal <paul at archlinux dot org>
 
 pkgname="lib32-ffmpeg-minimal-dev"
-pkgver=8.0.1
+pkgver=9.0.2
 pkgrel=1
 pkgdesc="A minimal set of lib32 headers and development libraries for ffmpeg"
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=(
 source=(
   "git+https://github.com/FFmpeg/FFmpeg.git#tag=n${pkgver}"
 )
-b2sums=('0796d77c58d5db487ccda15454dadf129a6e0ae2a5a9cec562c86f2050b1e9314164c7f2dbf0a6c8cdae37dfd5e28f494d5ac248e970bc7f01b097100971fe8a')
+b2sums=('97bd244a79088e862f349ef91ae75f7a02c1a0c8c1e21601abf6fa5acae1d721d104c2afa4e6e955d7caf18ffd511c175b1a3965b99cc1122754f191b9098bc5')
 
 build() {
   export CFLAGS="${CFLAGS} -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -m32"
@@ -53,6 +53,7 @@ build() {
     --disable-debug \
     --disable-nonfree \
     --disable-hwaccels \
+    --disable-vulkan \
     --arch=x86_32 \
     --target-os=linux \
     --cross-prefix= \
