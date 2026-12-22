@@ -1,6 +1,6 @@
 pkgbase = hindsight-cli-bin
 	pkgdesc = Command-line client for a semantic memory server for AI agents (prebuilt)
-	pkgver = 1.3.3
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/vectorize-io/hindsight
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = hindsight-cli-bin
 	depends = libgcc
 	depends = openssl-3
 	optdepends = npm: launch the web control plane with hindsight ui
-	provides = hindsight-cli=1.3.3
+	provides = hindsight-cli=1.4.0
 	conflicts = hindsight-cli
-	source = hindsight-1.3.3-LICENSE::https://raw.githubusercontent.com/vectorize-io/hindsight/v1.3.3/LICENSE
+	source = hindsight-1.4.0-LICENSE::https://raw.githubusercontent.com/vectorize-io/hindsight/v1.4.0/LICENSE
 	sha256sums = 01fde0bedf83bdc185065d7af524a61690efe576a67f922eaff3a1280c17b63a
-	source_x86_64 = hindsight-1.3.3-linux-amd64::https://github.com/vectorize-io/hindsight/releases/download/v1.3.3/hindsight-linux-amd64
-	sha256sums_x86_64 = d9e49ab41f7bdaa9e3bcd376061fb4ac84e68b20f4eec145617fd79c9d8cf1c5
-	source_aarch64 = hindsight-1.3.3-linux-arm64::https://github.com/vectorize-io/hindsight/releases/download/v1.3.3/hindsight-linux-arm64
-	sha256sums_aarch64 = fec7351d513b616d665bd0d91b7b700de8ec60e83ed977a6b2292b22b38e8e3a
+	source_x86_64 = hindsight-1.4.0-linux-amd64::https://github.com/vectorize-io/hindsight/releases/download/v1.4.0/hindsight-linux-amd64
+	sha256sums_x86_64 = 30bef5d9420b83663ceb6ff8762c5995ec944f8829b9061a5bdb15393f861353
+	source_aarch64 = hindsight-1.4.0-linux-arm64::https://github.com/vectorize-io/hindsight/releases/download/v1.4.0/hindsight-linux-arm64
+	sha256sums_aarch64 = 855ef8dde54932695e9ac62aba6f537f3e336fbb565ec2a2a1a4e53845ceb134
 
 pkgname = hindsight-cli-bin

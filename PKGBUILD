@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=hindsight-cli-bin
-pkgver=1.3.3
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Command-line client for a semantic memory server for AI agents (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("hindsight-${pkgver}-LICENSE::https://raw.githubusercontent.com/vectoriz
 source_x86_64=("hindsight-${pkgver}-linux-amd64::${_release}/hindsight-linux-amd64")
 source_aarch64=("hindsight-${pkgver}-linux-arm64::${_release}/hindsight-linux-arm64")
 sha256sums=('01fde0bedf83bdc185065d7af524a61690efe576a67f922eaff3a1280c17b63a')
-sha256sums_x86_64=('d9e49ab41f7bdaa9e3bcd376061fb4ac84e68b20f4eec145617fd79c9d8cf1c5')
-sha256sums_aarch64=('fec7351d513b616d665bd0d91b7b700de8ec60e83ed977a6b2292b22b38e8e3a')
+sha256sums_x86_64=('30bef5d9420b83663ceb6ff8762c5995ec944f8829b9061a5bdb15393f861353')
+sha256sums_aarch64=('855ef8dde54932695e9ac62aba6f537f3e336fbb565ec2a2a1a4e53845ceb134')
 
 package() {
   install -Dm755 hindsight-"${pkgver}"-linux-* "${pkgdir}/usr/bin/hindsight"
