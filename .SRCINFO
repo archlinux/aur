@@ -1,0 +1,18 @@
+pkgbase = wayreaper
+	pkgdesc = The missing xkill for Wayland: select, inspect and terminate windows (Niri, KDE, GNOME, Hyprland, Sway, COSMIC)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/leoberbert/wayreaper
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = dbus
+	depends = glibc
+	depends = gcc-libs
+	optdepends = gnome-shell: GNOME backend (enable the bundled extension, see docs/GNOME.md)
+	optdepends = notification-daemon: shows the --notify results (mako, dunst, swaync, GNOME and KDE provide one)
+	source = wayreaper-0.1.0.tar.gz::https://github.com/leoberbert/wayreaper/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = f8636e3ac97927daa8f00b0c8ee0751703444713c38b77340ce07cc45306a3fe
+
+pkgname = wayreaper
