@@ -4,3 +4,5 @@
 !LICENSE
 !ocast-test-link-target.patch
 !.gitignore
+!update.conf
+!update.sh
