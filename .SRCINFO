@@ -1,7 +1,7 @@
 pkgbase = mpv-phoenix
 	pkgdesc = A fork of mpv with HDR support on X11
-	pkgver = 0.41.0
-	pkgrel = 6
+	pkgver = 0.42.0
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/dec05eba/mpv
 	arch = x86_64
@@ -13,6 +13,7 @@ pkgbase = mpv-phoenix
 	makedepends = ffnvcodec-headers
 	makedepends = vulkan-headers
 	depends = alsa-lib
+	depends = curl
 	depends = desktop-file-utils
 	depends = ffmpeg
 	depends = glibc
@@ -57,15 +58,16 @@ pkgbase = mpv-phoenix
 	depends = wayland
 	depends = zlib
 	optdepends = yt-dlp: for video-sharing websites playback
-	provides = mpv=1:0.41.0
+	provides = mpv=1:0.42.0
 	provides = libmpv.so
 	conflicts = mpv
 	options = !emptydirs
-	source = mpv-cfbb33214201d4d48c3b09739bdf9cfe8a31717c.tar.gz::https://github.com/dec05eba/mpv/archive/cfbb33214201d4d48c3b09739bdf9cfe8a31717c.tar.gz
-	sha256sums = c26b1984a6660bab979b40a2d1286bf5a383d9e2425f79c336b3518e4032ff4a
+	source = mpv-a48b5fcf8eb526140c3b21fbc97b75e105746aee.tar.gz::https://github.com/dec05eba/mpv/archive/a48b5fcf8eb526140c3b21fbc97b75e105746aee.tar.gz
+	sha256sums = b66bcc533ce4facc7e0b4525e8665bba430e3adcde10efa3521c5f69b1379e0e
 
 pkgname = mpv-phoenix
 	depends = alsa-lib
+	depends = curl
 	depends = desktop-file-utils
 	depends = ffmpeg
 	depends = glibc

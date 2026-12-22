@@ -6,15 +6,15 @@
 
 pkgname=mpv-phoenix
 epoch=1
-pkgver=0.41.0
-pkgrel=6
-_commit=cfbb33214201d4d48c3b09739bdf9cfe8a31717c
+pkgver=0.42.0
+pkgrel=1
+_commit=a48b5fcf8eb526140c3b21fbc97b75e105746aee
 _srcname=mpv-${_commit}
 pkgdesc='A fork of mpv with HDR support on X11'
 arch=('x86_64')
 license=('GPL-2.0-or-later AND LGPL-2.1-or-later')
 url='https://github.com/dec05eba/mpv'
-depends=('alsa-lib' 'desktop-file-utils' 'ffmpeg' 'glibc' 'hicolor-icon-theme'
+depends=('alsa-lib' 'curl' 'desktop-file-utils' 'ffmpeg' 'glibc' 'hicolor-icon-theme'
          'jack' 'lcms2' 'libarchive' 'libass' 'libbluray' 'libcdio'
          'libcdio-paranoia' 'libdisplay-info' 'libdrm' 'libdvdnav' 'libdvdread' 'libegl' 'libgl'
          'libglvnd' 'libjpeg-turbo' 'libplacebo' 'libpulse' 'libsixel' 'libva'
@@ -28,7 +28,7 @@ provides=("mpv=${epoch}:${pkgver}" 'libmpv.so')
 conflicts=('mpv')
 options=('!emptydirs')
 source=("${_srcname}.tar.gz::https://github.com/dec05eba/mpv/archive/${_commit}.tar.gz")
-sha256sums=('c26b1984a6660bab979b40a2d1286bf5a383d9e2425f79c336b3518e4032ff4a')
+sha256sums=('b66bcc533ce4facc7e0b4525e8665bba430e3adcde10efa3521c5f69b1379e0e')
 
 build() {
   local _meson_options=(
