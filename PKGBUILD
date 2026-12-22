@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="webhookd"
-pkgver=1.22.1
+pkgver=1.22.2
 pkgrel=1
 pkgdesc="A very simple webhook server launching scripts."
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
@@ -12,7 +12,7 @@ backup=("etc/default/${pkgname}")
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
         "${pkgname}.service"
         "${pkgname}.user.service")
-sha256sums=('0e3367426eea23f0ec132d06c68fabbb0eb6892cda4d46fae14d563541415b90'
+sha256sums=('67064790d4c53d26483ae906794451e68e52da82e827702eb04f0de8b342e11f'
             '245ea528ce9217ae6255c2b6f2f61ad91d22544822a43e2d4f652f5aef4d65e6'
             'b2fb27f5082b9442ff8aea858f6e5fbe3392bb63299e5debd34e4f9c34fc54f2')
 
