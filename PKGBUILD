@@ -3,7 +3,7 @@
 # At release: set pkgver, put the tarball's sha256 in sha256sums, then push this and the generated .SRCINFO
 # (makepkg --printsrcinfo > .SRCINFO) to ssh://aur@aur.archlinux.org/vm-qontrol-bin.git
 pkgname=vm-qontrol-bin
-pkgver=0.0.9
+pkgver=0.0.10
 pkgrel=1
 pkgdesc="Create, run and fine-tune QEMU/KVM virtual machines: guided setup, unattended installs, settings that explain themselves"
 arch=('x86_64')
@@ -30,7 +30,7 @@ optdepends=('swtpm: the TPM Windows 11 requires'
             'polkit: one-prompt host changes (host drives, PCI handover, huge pages, nested virtualization)')
 options=('!strip')   # a self-contained .NET bundle: stripping breaks it
 source=("$url/releases/download/v$pkgver/VMQontrol-$pkgver-linux-x64.tar.gz")
-sha256sums=('ccce85a7cf6e3d8885a7a33d382295035e40f4ce828d5cd7cc6fca7db5f052d7')
+sha256sums=('d0560c11b62629d7d282a5af5d04756b47c6e103ec90ce7dea09e1f1747ce75b')
 noextract=("VMQontrol-$pkgver-linux-x64.tar.gz")
 
 prepare() {
