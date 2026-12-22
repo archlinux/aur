@@ -1,6 +1,6 @@
 pkgbase = vrcx-0-bin
 	pkgdesc = Friendship management tool for VRChat (Tauri version)
-	pkgver = 2.37.0
+	pkgver = 2.38.0
 	pkgrel = 1
 	url = https://github.com/Map1en/VRCX-0
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = vrcx-0-bin
 	depends = libappindicator
 	provides = vrcx-0
 	conflicts = vrcx-0
-	source = https://github.com/Map1en/VRCX-0/releases/download/v2.37.0/VRCX-0_2.37.0_linux_x86_64.deb
-	sha256sums = 79be1866191eb3dcfa047999ba613687f971dd1072363146720f77d4fe256b2f
+	source = https://github.com/Map1en/VRCX-0/releases/download/v2.38.0/VRCX-0_2.38.0_linux_x86_64.deb
+	sha256sums = dafe100db98d51446887de922fba0797fd4693ad66ad3482794fb38379986dfe
 
 pkgname = vrcx-0-bin
