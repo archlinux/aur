@@ -1,6 +1,6 @@
 pkgbase = chromium-extension-atria
 	pkgdesc = Minimal new tab page for Chromium, Chrome and Brave with sandboxed plugins
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Panahifarah/atria
 	arch = any
@@ -12,9 +12,9 @@ pkgbase = chromium-extension-atria
 	optdepends = chromium: browser to use the extension in
 	optdepends = google-chrome: browser to use the extension in
 	optdepends = brave: browser to use the extension in
-	source = chromium-extension-atria-0.3.2.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.3.2.tar.gz
+	source = chromium-extension-atria-0.4.0.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.4.0.tar.gz
 	source = atria.pem
-	sha256sums = ae6bcd87204654bf1a805afeee49bf6293baff79f211a86e6de409d0cd35926e
+	sha256sums = bc8c2a2684e67abe6e8f954bd90bce20335cd61c900a9b7f6de1fbb29006a2ac
 	sha256sums = 52451bdc0d713cc97b5113af6fec0341d8ffee56d80bf86962c288395831b144
 
 pkgname = chromium-extension-atria
