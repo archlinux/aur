@@ -10,7 +10,7 @@ pkgname=(
          'nextcloud-app-socialsharing-twitter'
          'nextcloud-app-socialsharing-whatsapp'
 )
-pkgver=5.0.4
+pkgver=5.1.0
 pkgrel=1
 arch=("any")
 url="https://github.com/nextcloud/socialsharing"
@@ -19,7 +19,7 @@ makedepends=("npm" "composer" "yq")
 groups=('nextcloud-apps')
 source=("$_appname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgbase.patch")
-sha512sums=('daee5a20275bfcfac6eb759778719a009eaf03bdb2c44a1dee029157b036187cc6f8012c3f170f7ef8cbc827755f0ba01213b5c3b6a85e0f4cbc72e2954cb965'
+sha512sums=('549cbefafed1bff81e34f6dc3fa74b2e13110f76e6c3a1956f8f188a4c359e34854128abb6c383a9a839e0a95c35e36c50a257e7a309965edb16bb59fd87a541'
             'b9065297bc55390cb83ac5a9c07aa80321399a25fb6bd801a9e53b7e1395091f1eb35f1b493577e1d6b91d6977231ba15f3067117ce46ffa80fd41850124c85b')
 
 prepare() {
