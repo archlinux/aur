@@ -1,7 +1,7 @@
 pkgbase = jacamar-ci
 	pkgdesc = HPC focused CI/CD driver for the GitLab custom executor
 	pkgver = 0.32.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/ecp-ci/jacamar-ci
 	arch = x86_64
 	license = Apache-2.0 OR MIT

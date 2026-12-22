@@ -2,7 +2,7 @@
 
 pkgname=jacamar-ci
 pkgver=0.32.0
-pkgrel=1
+pkgrel=2
 pkgdesc="HPC focused CI/CD driver for the GitLab custom executor"
 arch=(x86_64)
 url="https://gitlab.com/ecp-ci/jacamar-ci"
@@ -38,8 +38,6 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -mod=vendor -modcacherw -buildvcs=false"
-  # debugedit does not support Go's DWARF5 .debug_line format yet
-  export GOEXPERIMENT=nodwarf5
 
   local _builddate
   _builddate="$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" +'%Y-%m-%dT%H:%M:%S%z')"
@@ -55,7 +53,6 @@ check() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -mod=vendor -modcacherw -buildvcs=false"
-  export GOEXPERIMENT=nodwarf5
 
   cd "$pkgname-v$pkgver"
   local _packages
