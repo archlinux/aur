@@ -1,6 +1,6 @@
 pkgbase = keyward-bin
 	pkgdesc = Terminal UI to manage SSH keys, edit ~/.ssh/config, and audit your SSH security
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/gateway-of-last-resort/keyward
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = keyward-bin
 	provides = keyward
 	conflicts = keyward
 	options = !strip
-	source_x86_64 = keyward-x86_64-1.1.0.tgz::https://github.com/gateway-of-last-resort/keyward/releases/download/v1.1.0/keyward_1.1.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = ef28a1879e933600f29a7ce5db94d188079b6b1d83ca8dfe11c1c4d3912c368c
-	source_aarch64 = keyward-aarch64-1.1.0.tgz::https://github.com/gateway-of-last-resort/keyward/releases/download/v1.1.0/keyward_1.1.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = f811f6fe4192ecafa0b5ea92158f1485169e346c9d3f4408088b46276ab23dca
+	source_x86_64 = keyward-x86_64-1.2.0.tgz::https://github.com/gateway-of-last-resort/keyward/releases/download/v1.2.0/keyward_1.2.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d0f5d73088b927d8a62a190d64d88d45003fe860c65c7e6e63383a3fbf994068
+	source_aarch64 = keyward-aarch64-1.2.0.tgz::https://github.com/gateway-of-last-resort/keyward/releases/download/v1.2.0/keyward_1.2.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = fb65963c51301598afd46997d3ebcd4d3f4f7bd47671d7f7414952948b28296f
 
 pkgname = keyward-bin
