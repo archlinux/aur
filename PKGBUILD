@@ -1,10 +1,10 @@
 # Maintainer: Marko Zivic <marko.b.zivic@gmail.com>
 pkgname=donacord-rpc
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Small RPC server made from donacord parts. Provides Rich Presence and game detection only."
 arch=('any')
-url="https://github.com/sparklost/$pkgname"
+url="https://github.com/donacord/$pkgname"
 license=('GPL-3.0-only')
 provides=('donacord-rpc')
 conflicts=('donacord-rpc')
