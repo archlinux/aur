@@ -1,6 +1,6 @@
 pkgbase = beam-tv-bin
 	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux (prebuilt)
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/eyadsibai/beam-tv
 	install = beam-tv.install
@@ -19,15 +19,15 @@ pkgbase = beam-tv-bin
 	optdepends = openssh: read LG Developer Mode's token (beam devmode fetch)
 	optdepends = qrencode: a QR code for the phone remote (beam web)
 	optdepends = soco-cli: extended beam sonos commands
-	provides = beam-tv=0.11.0
+	provides = beam-tv=0.12.0
 	conflicts = beam-tv
 	conflicts = beam-tv-git
 	options = !debug
-	source = beam-tv-0.11.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.11.0.tar.gz
-	sha256sums = a6cd08a8bf4e76e67c2cf9cb2889d122229b63f0ac8c8b3a8d18a58536519159
-	source_x86_64 = beam-0.11.0-x86_64::https://github.com/eyadsibai/beam-tv/releases/download/v0.11.0/beam-linux-amd64
-	sha256sums_x86_64 = 28169995c12b7af29818a735d3852d666579759b6e418bedf6ba9faa55219ec8
-	source_aarch64 = beam-0.11.0-aarch64::https://github.com/eyadsibai/beam-tv/releases/download/v0.11.0/beam-linux-arm64
-	sha256sums_aarch64 = 1e0c278532b8f6ffe8fd626218d477316cf3b3538806f8aae7e583250bccd0ab
+	source = beam-tv-0.12.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.12.0.tar.gz
+	sha256sums = 64bfc7afbfd26b64e3e31c592e40dd29854c478e25a644c972cd46d2efd81a55
+	source_x86_64 = beam-0.12.0-x86_64::https://github.com/eyadsibai/beam-tv/releases/download/v0.12.0/beam-linux-amd64
+	sha256sums_x86_64 = 19247e0049d5fdc54895a129da51ea13a985df11d6ca9266fc7d2805d3d8b34c
+	source_aarch64 = beam-0.12.0-aarch64::https://github.com/eyadsibai/beam-tv/releases/download/v0.12.0/beam-linux-arm64
+	sha256sums_aarch64 = f3a690ed3c62a234a07e3bb66c67540f37fd0af46e70af6f9f427efeb4de664b
 
 pkgname = beam-tv-bin
