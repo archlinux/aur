@@ -1,6 +1,6 @@
 pkgbase = imewlconverter
 	pkgdesc = 深蓝词库转换：一款开源免费的输入法词库转换程序
-	pkgver = 3.7.0
+	pkgver = 3.8.0
 	pkgrel = 1
 	url = https://github.com/studyzy/imewlconverter
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = imewlconverter
 	conflicts = imewlconverter
 	replaces = imewlconverter-bin
 	replaces = imewlconverter-cli
-	source = imewlconverter-3.7.0.tar.gz::https://github.com/studyzy/imewlconverter/archive/refs/tags/v3.7.0.tar.gz
-	sha256sums = 541c6fc03db4e0745c9ebd44c8130b4df3c9a82aeb5ab619e60917e5a56d406b
+	source = imewlconverter-3.8.0.tar.gz::https://github.com/studyzy/imewlconverter/archive/refs/tags/v3.8.0.tar.gz
+	sha256sums = 8e630154ab29ea899f55949ea7928c324b9a43da76b6a27608d0512d9b0f75ef
 
 pkgname = imewlconverter
