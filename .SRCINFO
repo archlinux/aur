@@ -1,6 +1,6 @@
 pkgbase = officecli
 	pkgdesc = The first and best Office suite designed for AI agents
-	pkgver = 1.0.165
+	pkgver = 1.0.166
 	pkgrel = 1
 	url = https://github.com/iOfficeAI/OfficeCLI
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = officecli
 	options = !strip
 	options = !debug
 	options = !lto
-	source = officecli::git+https://github.com/iOfficeAI/OfficeCLI.git#tag=v1.0.165
-	sha256sums = c135dd881a60fb0b35c58e181037c75fdc6c99080cd09c07f9d9d6166b168432
+	source = officecli::git+https://github.com/iOfficeAI/OfficeCLI.git#tag=v1.0.166
+	sha256sums = 23068f5c6f468df90ae0a75ba143a757023e778af2e5afc5fd478da96c239905
 
 pkgname = officecli

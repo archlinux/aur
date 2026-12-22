@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=officecli
-pkgver=1.0.165
+pkgver=1.0.166
 pkgrel=1
 pkgdesc="The first and best Office suite designed for AI agents"
 arch=($CARCH)
@@ -30,7 +30,7 @@ optdepends=()
 backup=()
 options=('!strip' '!debug' '!lto')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('c135dd881a60fb0b35c58e181037c75fdc6c99080cd09c07f9d9d6166b168432')
+sha256sums=('23068f5c6f468df90ae0a75ba143a757023e778af2e5afc5fd478da96c239905')
 noextract=()
 
 prepare() {
