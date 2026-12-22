@@ -1,7 +1,7 @@
 # Maintainer: Matthias Mailänder <matthias@mailaender.name>
 
 pkgname=theia-bin
-pkgver=1.77.0
+pkgver=1.78.100
 pkgrel=1
 pkgdesc="Cloud and Desktop IDE Platform"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('theia')
 depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret' 'alsa-lib')
 optdepends=('libappindicator-gtk3: Systray indicator')
 source=("TheiaIDE_x64_${pkgver}.deb::https://download.eclipse.org/theia/ide/${pkgver}/linux/TheiaIDE.deb")
-sha256sums=('62f23c9e5befb9b6ce8b804e96d87736c053e20703848f48039b1a2192137fbc')
+sha256sums=('0edb6d6612c49b1dfa001a87fdfba0a9562c3561f446d2b1a190c8f7552723fb')
 options=('!strip')
 
 package() {
