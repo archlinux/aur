@@ -2,7 +2,7 @@
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/fingerprint-chromium-bin
 pkgname=fingerprint-chromium-bin
 pkgver=150.0.7871.186
-pkgrel=1
+pkgrel=2
 pkgdesc=Fingerprint\ Chromium\ \(Ungoogled\ Chromium\ with\ fingerprinting\ protection\)
 arch=(x86_64 )
 url=https://github.com/adryfish/fingerprint-chromium
@@ -32,6 +32,7 @@ _service_install_path=''
 _desktop_candidates=(ungoogled-chromium.desktop fingerprint-chromium.desktop )
 _icon_candidates=(product_logo_256.png )
 _license_files=()
+_share_dirs=()
 
 
 prepare() {
@@ -90,6 +91,16 @@ package() {
         else
             install -Dm644 "${srcdir}/${_appimage_appdir_name}/${license_file}" "${pkgdir}/usr/share/licenses/${pkgname}/$(basename "${license_file}")"
         fi
+    done
+
+    local share_spec share_src share_dest share_source_dir
+    for share_spec in "${_share_dirs[@]}"; do
+        share_src="${share_spec%%:*}"
+        share_dest="${share_spec#*:}"
+        share_source_dir="${srcdir}/${share_src}"
+        [ -d "${share_source_dir}" ] || { printf 'Expected directory for share entry: %s\n' "${share_src}" >&2; return 1; }
+        install -dm755 "${pkgdir}${share_dest}"
+        cp -a "${share_source_dir}/." "${pkgdir}${share_dest}/"
     done
 
     if [ -n "${_service_file}" ] && [ -f "${srcdir}/${_service_file}" ]; then

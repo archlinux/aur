@@ -1,7 +1,7 @@
 pkgbase = fingerprint-chromium-bin
 	pkgdesc = Fingerprint Chromium (Ungoogled Chromium with fingerprinting protection)
 	pkgver = 150.0.7871.186
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/adryfish/fingerprint-chromium
 	arch = x86_64
 	license = BSD
