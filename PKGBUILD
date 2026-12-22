@@ -4,7 +4,7 @@ pkgname=(
   'piko-gui'
 )
 pkgbase=piko
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -16,7 +16,6 @@ depends=(
   'libgcc'
   'libgpg-error'
   'libseccomp'
-  'polkit'
   'zstd'
 )
 makedepends=(
@@ -28,7 +27,7 @@ makedepends=(
 )
 checkdepends=('desktop-file-utils')
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
-sha256sums=('4d7c07f874f88afd4193e27863e6f29959db48b8ddaca55d461c19e48cc92e74')
+sha256sums=('c126caec490efab7ee08be18c2909d87d6440d54207096a696db9fdc000fe2b4')
 
 prepare() {
   cd "$pkgbase"
@@ -49,10 +48,10 @@ check() {
 }
 
 package_piko() {
-  pkgdesc+=" (daemon and CLI)"
+  pkgdesc+=" (CLI)"
 
   cd "$pkgbase"
-  just destdir="$pkgdir" _piko-copy _daemon-copy _updates-copy
+  just destdir="$pkgdir" _piko-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
@@ -63,10 +62,11 @@ package_piko-gui() {
     'gtk4'
     'libadwaita'
     'piko'
+    'polkit'
   )
 
   cd "$pkgbase"
-  just destdir="$pkgdir" _gui-copy
+  just destdir="$pkgdir" _gui-copy _daemon-copy _updates-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
