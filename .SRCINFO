@@ -1,6 +1,6 @@
 pkgbase = uqbit
 	pkgdesc = uQ's torrent app: a Qt Quick front-end for qBittorrent-nox that follows the uQ theme
-	pkgver = 0.13.5
+	pkgver = 0.13.6
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqbit
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = uqbit
 	optdepends = networkmanager: find the VPN for the kill switch (else by interface name)
 	optdepends = uq: Torrents page in uQ Settings, bar icon and quick settings tile
 	conflicts = uq<0.3.41
-	source = uqbit-0.13.5.tar.gz::https://github.com/asafelobotomy/uqbit/archive/refs/tags/v0.13.5.tar.gz
-	sha256sums = b6a475409a311e6cac1260dcb7e2ec1a31f674d455e27f18964ddd9a4f66c642
+	source = uqbit-0.13.6.tar.gz::https://github.com/asafelobotomy/uqbit/archive/refs/tags/v0.13.6.tar.gz
+	sha256sums = d0c61d41e951a8547de71e11b8fb08139fb46371262d6285d1963b7bc129586d
 
 pkgname = uqbit
