@@ -1,7 +1,7 @@
 # Maintainer: Jove Yu <yushijun110 at 126 dot com>
 
 pkgname=lazycat-cloud-client
-_pkgver=2.1.4-1
+_pkgver=2.1.4
 pkgver=${_pkgver//-/_}
 pkgrel=1
 pkgdesc='懒猫微服'
@@ -23,7 +23,7 @@ source=(
   "lzc-client-desktop")
 install='lazycat-cloud-client.install'
 noextract=("lzc-client-desktop_v${_pkgver}.tar.zst")
-md5sums=('9327226a37cf6d12878b147732410fa2'
+md5sums=('786c0b4d5953881f4e0ef6d482039a56'
          'b043322b2f2cfef1f7ff898ec5ae1801')
 
 package() {
