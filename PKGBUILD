@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sonoscli-bin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Control Sonos speakers from your terminal"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/steipet
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/sonoscli_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/sonoscli_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe')
-sha256sums_x86_64=('7a4a97bb193a7881eee7e2f1ca0f36ba77fbec5c698a6ef47faffad305a7981f')
-sha256sums_aarch64=('d37b8e6ea956e33d7a664dabde20a65ae30d632130cf7bc4c38205183db6a956')
+sha256sums_x86_64=('1b1ce5c2b91d418b27d570b29b1983a26ccadef36cdf0d0181a0694bc3bd149c')
+sha256sums_aarch64=('926bf4681ac6b309be50da565d6bebb78658a6fde4127945692ad3bddd9b190d')
 
 package() {
   install -Dm755 "./sonos" "${pkgdir}/usr/bin/sonos"
