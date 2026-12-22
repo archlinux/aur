@@ -2,7 +2,7 @@
 
 pkgbase=kiri-bin
 pkgname=('kiri-bin' 'kiri-lite-bin' 'kiri-ui-bin')
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc="Tiny, fast container runtime speaking the Docker API"
 arch=('x86_64' 'aarch64')
@@ -24,11 +24,11 @@ noextract=("kiri-${pkgver}-"{x86_64,aarch64}.rpm "kiri-lite-${pkgver}-"{x86_64,a
 sha256sums=('b51af0fe564133bb9c44003954b7179ef29f30a4118712485a54c0db5e43512d'
             '644847bf7123f538aab0e2dad11b491f18905c6237a4e46048d816e2b74d4df9'
             'cc85676414f87b4c07af61e8df1a298fd3cc82fed4ec7024dec250fc629ced47')
-sha256sums_x86_64=('43372842d7cb10b8acc5c6a4dc5f8e91bef5f89e6c832e10bb77cd3fe3d67017'
-                   '9be6d6829dc00aaeb3487b289899409797b8b6987e6b82f852abfd163df29dea'
-                   'd251e933b4e4ced688e8faf580e685d07e354bfc88e1632a907bffd2d83fc304')
-sha256sums_aarch64=('3b26e1dea6a2677b1a7f5057b69dec94b3babb553640179d1169d48810389866'
-                    '8b14f15d7e42545b664f8ee094ab3c3272d9b33fed3c82c367922ba8c47bb0e0')
+sha256sums_x86_64=('5da9f452883772fc8075da7e41d0bb2bbaddf3c0b8e4b354b6b12139d053e029'
+                   'f0fa753df65a348c59eee21121c4ca5844a915e56b1891a2a877fe8efb84bcbb'
+                   'c2b82f5f7b5ac7c9fccb727c263a7489bfddf689bcd57cd944613826493897ec')
+sha256sums_aarch64=('77fea52ef9bf1a90df5253b8d357a58c350df4a7b3b56e06149d859cd1de2021'
+                    '393b6937d94b24174d7f5ac939d8bab893ab12d447663e2ba6e88647f9c5e51d')
 
 _fixup() {
   install -Dm644 "$srcdir/kiri.sysusers" "$pkgdir/usr/lib/sysusers.d/kiri.conf"
