@@ -1,7 +1,7 @@
 # Maintainer: Simon Wilper <sxw@chronowerks.de>
 
 pkgname=libplctag
-pkgver=2.7.2
+pkgver=2.7.3
 pkgrel=1
 pkgdesc='Portable and simple API for accessing Allen-Bradley and Modbus PLC data over Ethernet.'
 arch=('x86_64')
@@ -31,4 +31,4 @@ package() {
   cd "$pkgname-$pkgver/build"
   make DESTDIR="$pkgdir/" install
 }
-sha256sums=('09057d893a418e10c977267fe57a0195a4b8a4d7e512acc2d9ccef0314823056')
+sha256sums=('e7d4b6571c1e71ab64daecb933a053feb3f898a5397b80e72363b9dc90e7aae4')

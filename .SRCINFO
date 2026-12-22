@@ -1,12 +1,12 @@
 pkgbase = libplctag
 	pkgdesc = Portable and simple API for accessing Allen-Bradley and Modbus PLC data over Ethernet.
-	pkgver = 2.7.2
+	pkgver = 2.7.3
 	pkgrel = 1
 	url = https://github.com/kyle-github/libplctag
 	arch = x86_64
 	license = GPL
 	makedepends = cmake
-	source = https://github.com/kyle-github/libplctag/archive/v2.7.2.tar.gz
-	sha256sums = 09057d893a418e10c977267fe57a0195a4b8a4d7e512acc2d9ccef0314823056
+	source = https://github.com/kyle-github/libplctag/archive/v2.7.3.tar.gz
+	sha256sums = e7d4b6571c1e71ab64daecb933a053feb3f898a5397b80e72363b9dc90e7aae4
 
 pkgname = libplctag
