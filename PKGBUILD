@@ -2,14 +2,15 @@
 
 pkgname=python-migate
 _name=${pkgname#python-}
-pkgver=1.1.11
-pkgrel=2
+pkgver=1.2.0
+pkgrel=1
 pkgdesc="migate is a simplified Xiaomi authentication gateway for Python projects"
 provides=(${pkgname})
 conflicts=(${pkgname})
 arch=('any')
 url="https://github.com/MiForge/migate"
 _pydeps=(
+    pyaes
     qrcode
     requests
     rich
@@ -25,7 +26,7 @@ makedepends=(
 )
 license=('MIT')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('4dc9fbd7ce43fd9534c3b97152e1addd8b8c737deccffec1a2b881e25d7aa05b')
+sha256sums=('4d32bf1d81aa6171e03310a43d60136c41f25c8e0ffc5e0936d6a1731cb30059')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx

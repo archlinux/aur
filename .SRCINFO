@@ -1,7 +1,7 @@
 pkgbase = python-migate
 	pkgdesc = migate is a simplified Xiaomi authentication gateway for Python projects
-	pkgver = 1.1.11
-	pkgrel = 2
+	pkgver = 1.2.0
+	pkgrel = 1
 	url = https://github.com/MiForge/migate
 	arch = any
 	license = MIT
@@ -11,12 +11,13 @@ pkgbase = python-migate
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
+	depends = python-pyaes
 	depends = python-qrcode
 	depends = python-requests
 	depends = python-rich
 	provides = python-migate
 	conflicts = python-migate
-	source = migate::git+https://github.com/MiForge/migate.git#tag=v1.1.11
-	sha256sums = 4dc9fbd7ce43fd9534c3b97152e1addd8b8c737deccffec1a2b881e25d7aa05b
+	source = migate::git+https://github.com/MiForge/migate.git#tag=v1.2.0
+	sha256sums = 4d32bf1d81aa6171e03310a43d60136c41f25c8e0ffc5e0936d6a1731cb30059
 
 pkgname = python-migate
