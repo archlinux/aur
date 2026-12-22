@@ -2,7 +2,7 @@
 
 pkgname=parrot-tts-bin
 _pkgname="${pkgname%%-*}"
-pkgver=26.12.3
+pkgver=26.12.4
 pkgrel=1
 pkgdesc="A free, offline, private AI text-to-speech desktop app built on Rust 🦜"
 url="https://github.com/rishiskhare/parrot"
@@ -26,6 +26,7 @@ depends=(
   libpulse
   libsonic
   pcaudiolib
+  libayatana-appindicator
 )
 
 case $CARCH in
@@ -41,8 +42,8 @@ source_aarch64=("$pkgname-$pkgver-$CARCH.deb::$url/releases/download/v$pkgver/${
 source_x86_64=("$pkgname-$pkgver-$CARCH.deb::$url/releases/download/v$pkgver/${_pkgname^}_${pkgver}_$_CARCH.deb")
 
 sha256sums=('568d7ad8cb341b4926f7e4038c2bf8b6a9a0e69569cb6ee9f191f4e106e71cd0')
-sha256sums_x86_64=('a4ce8e15eea6ecb51983ac085c0e8280f864a45c9ba78ac8e36cf5a71bf84954')
-sha256sums_aarch64=('a4ce8e15eea6ecb51983ac085c0e8280f864a45c9ba78ac8e36cf5a71bf84954')
+sha256sums_x86_64=('23604d617c6cb6343fd4aac6ff4031403a7991ef531ab0abffca8eadd3989a60')
+sha256sums_aarch64=('23604d617c6cb6343fd4aac6ff4031403a7991ef531ab0abffca8eadd3989a60')
 
 package() {
   bsdtar -xf "data.tar.gz" -C "$pkgdir"
