@@ -1,0 +1,5 @@
+[dogdns-bin]
+source = "github"
+github = "l1a/dog"
+use_latest_release = true
+prefix = "v"
