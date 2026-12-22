@@ -1,19 +1,19 @@
 pkgbase = wallet-recovery-wizard-bin
 	pkgdesc = Electron-based home for all BitGo recovery tools.
-	pkgver = 5.17.0
+	pkgver = 5.18.0
 	pkgrel = 1
 	url = https://github.com/BitGo/wallet-recovery-wizard
 	arch = x86_64
 	license = Apache-2.0
 	depends = electron45
 	depends = nodejs
-	provides = wallet-recovery-wizard=5.17.0
+	provides = wallet-recovery-wizard=5.18.0
 	conflicts = wallet-recovery-wizard
 	options = !emptydirs
-	source = wallet-recovery-wizard-5.17.0.deb::https://github.com/BitGo/wallet-recovery-wizard/releases/download/v5.17.0/Wallet.Recovery.Wizard-Linux-5.17.0.deb
+	source = wallet-recovery-wizard-5.18.0.deb::https://github.com/BitGo/wallet-recovery-wizard/releases/download/v5.18.0/Wallet.Recovery.Wizard-Linux-5.18.0.deb
 	source = wallet-recovery-wizard.js
 	source = wallet-recovery-wizard.sh
-	sha256sums = e30d7e609bb1942720920a86d42ad8a54e197da4ff32cccd9dde0145a503a49c
+	sha256sums = ff5ee99502a198620ca7fe9e6c31cee1a5bc0c73da78ae09ee0a94f2a0cd7bba
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
