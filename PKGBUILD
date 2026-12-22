@@ -1,7 +1,7 @@
 # Maintainer: insmtr <insmtr@insmtr.cn>
 
 pkgname=rime-ice-erjian
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='雾凇拼音二简字开关：用 OpenCC 把候选转换成《第二次汉字简化方案（草案）》第一、二表字形'
 arch=('any')
@@ -10,11 +10,12 @@ license=('GPL-3.0-only' 'MIT')
 depends=('librime')
 optdepends=(
   'rime-ice-git: 雾凇拼音（也可以自己装在 Rime 用户文件夹）'
-  'ttf-babelstone-han: 显示扩展 G 区及以后的二简字'
+  'ttf-plangothic: 显示扩展区的二简字（黑体）'
+  'ttf-jigmo: 显示扩展区的二简字（宋体）'
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('95c9bc4e42a7dbca3f0901ed6d2f2df2a158029f7e2f8cd23d9fb6eeaecde471')
+sha256sums=('1b6b4096a5d8229d21ef459c2769028289d9a20e7a20e2a0f3fa8801c318dcdb')
 
 package() {
   cd "${pkgname}-${pkgver}"
