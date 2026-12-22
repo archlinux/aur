@@ -1,6 +1,6 @@
 pkgbase = firefox-extension-atria
 	pkgdesc = Minimal new tab page for Firefox with sandboxed plugins
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Panahifarah/atria
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = firefox-extension-atria
 	makedepends = npm
 	makedepends = zip
 	depends = firefox
-	source = firefox-extension-atria-0.3.2.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.3.2.tar.gz
-	sha256sums = ae6bcd87204654bf1a805afeee49bf6293baff79f211a86e6de409d0cd35926e
+	source = firefox-extension-atria-0.4.0.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = bc8c2a2684e67abe6e8f954bd90bce20335cd61c900a9b7f6de1fbb29006a2ac
 
 pkgname = firefox-extension-atria
