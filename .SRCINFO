@@ -1,6 +1,6 @@
 pkgbase = ixo-bin
 	pkgdesc = Ultra-lightweight, privacy-first, GPU-accelerated native Rust web browser
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/ixo-project/ixo
 	install = ixo-bin.install
@@ -24,7 +24,7 @@ pkgbase = ixo-bin
 	provides = ixo
 	conflicts = ixo
 	options = !strip
-	source = ixo-bin-1.7.1.tar.gz::https://github.com/ixo-project/ixo/releases/download/v1.7.1/ixo-1.7.1-linux-x86_64.tar.gz
-	sha256sums = 8bfe6621dd1ae4d2db8265cdaf9ac57781efc1335b7f3960e10e86d678701c04
+	source = ixo-bin-1.7.2.tar.gz::https://github.com/ixo-project/ixo/releases/download/v1.7.2/ixo-1.7.2-linux-x86_64.tar.gz
+	sha256sums = 618a60ec6bdf3272fe1dd8e9c533a0058ce36c0099a9ee1ee16c6151876617d9
 
 pkgname = ixo-bin
