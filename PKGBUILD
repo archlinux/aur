@@ -18,7 +18,9 @@ options=('!strip' '!debug')
 install="${pkgname}.install"
 
 _repo=opensec-git/Pi-Bolt
-_release_url="https://github.com/${_repo}/releases/download/bolt-v${pkgver}"
+# Release tags carry a product-line prefix that upstream renames (bolt-v,
+# pi-bolt-v); latestver() below accepts any of them.
+_release_url="https://github.com/${_repo}/releases/download/pi-bolt-v${pkgver}"
 
 # Runs only on CPUs with AVX2 (Intel Haswell, AMD Zen and later); there is no
 # way to say that in depends=(). pi-bolt-bin carries the same program for any
@@ -30,9 +32,13 @@ source_x86_64=("${_payload}-${pkgver}.tar.xz::${_release_url}/${_payload}.tar.xz
 sha256sums_x86_64=('2c5c281395fffd58ce4d611c7211bf06fab9457d6b72988b321fa879b73a6a51')
 
 latestver() {
-  git ls-remote --tags "https://github.com/${_repo}.git" 'bolt-v[0-9]*' |
+  # Match any prefix ending in "bolt" instead of one literal string, so a tag
+  # rename cannot silently freeze the version; sibling lines such as
+  # ios-v0.1.0 stay out.
+  git ls-remote --tags "https://github.com/${_repo}.git" |
     awk '{print $2}' | sed -e 's|^refs/tags/||' -e 's/\^{}$//' |
-    sort -V -u | tail -1 | sed 's/^bolt-v//'
+    sed -nE 's/^[a-z0-9-]*bolt-v([0-9][0-9.]*)$/\1/p' |
+    sort -V -u | tail -1
 }
 
 check() {
