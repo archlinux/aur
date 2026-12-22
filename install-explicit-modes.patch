@@ -1,0 +1,19 @@
+--- a/Makefile
++++ b/Makefile
+@@ -36,13 +36,13 @@
+ 
+ install: all
+ 	test -d "$(bindir)" || mkdir -p "$(bindir)"
+-	cp pgfuse "$(bindir)"
++	install -m 755 pgfuse "$(bindir)"
+ 	test -d "$(datadir)/man/man1" || mkdir -p "$(datadir)/man/man1"
+-	cp pgfuse.1 "$(datadir)/man/man1"
++	install -m 644 pgfuse.1 "$(datadir)/man/man1"
+ 	gzip "$(datadir)/man/man1/pgfuse.1"
+ 	test -d "$(datadir)/$(PACKAGE_NAME)-$(PACKAGE_VERSION)" || \
+ 		mkdir -p "$(datadir)/$(PACKAGE_NAME)-$(PACKAGE_VERSION)"
+-	cp schema.sql "$(datadir)/$(PACKAGE_NAME)-$(PACKAGE_VERSION)"
++	install -m 644 schema.sql "$(datadir)/$(PACKAGE_NAME)-$(PACKAGE_VERSION)"
+ 	
+ dist:
+ 	rm -rf /tmp/$(PACKAGE_NAME)-$(PACKAGE_VERSION)

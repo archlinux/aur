@@ -1,15 +1,17 @@
 pkgbase = pgfuse
 	pkgdesc = FUSE-based file system with a PostgreSQL storage backend
 	pkgver = 0.0.2
-	pkgrel = 3
+	pkgrel = 5
 	url = https://www.pgfuse.org
 	arch = i686
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = pkg-config
 	depends = fuse
 	depends = postgresql-libs
 	source = https://www.andreasbaumann.cc/pgfuse/pgfuse-0.0.2.tar.gz
+	source = install-explicit-modes.patch
 	md5sums = 19130ec8b1e96f7ce427fa269f316017
+	md5sums = 58de4834eebf384bae7cce02b98df72b
 
 pkgname = pgfuse
