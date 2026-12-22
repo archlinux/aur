@@ -1,13 +1,13 @@
 # Maintainer: Joy Jasper <0x73757375@gmail.com>
 # Contributor: Ahmed Saad
 pkgname=g502-hub
-pkgver=0.8.2
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
 arch=('any')
 url="https://github.com/Ahmedxsaad/g502-hub"
 license=('GPL-3.0-or-later')
-depends=('python' 'pyside6' 'python-numpy' 'python-gobject' 'python-dbus-fast' 'python-evdev'
+depends=('python' 'pyside6' 'qt6-svg' 'python-numpy' 'python-gobject' 'python-dbus-fast' 'python-evdev'
          'libxkbcommon' 'gstreamer' 'gst-plugins-base' 'gst-plugin-pipewire' 'libpulse')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel'
              'clang' 'llvm' 'lld')
