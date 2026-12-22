@@ -1,0 +1,5 @@
+post_install() {
+  echo "  Upstream enables telemetry by default: fastnetmon sends hourly usage"
+  echo "  stats and attack details to community-stats.fastnetmon.com."
+  echo "  Disable it with disable_usage_report = on in /etc/fastnetmon.conf."
+}
