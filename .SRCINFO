@@ -1,0 +1,26 @@
+pkgbase = levelrail-cli-bin
+	pkgdesc = Command line client for Levelrail, a self-hosted deployment platform (prebuilt)
+	pkgver = 1.8.2
+	pkgrel = 1
+	url = https://github.com/glincker/levelrail
+	install = levelrail-cli.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	optdepends = git: check that a commit is pushed and add git remotes
+	optdepends = mariadb-clients: open MySQL and MariaDB databases with databases connect --launch
+	optdepends = postgresql-libs: open PostgreSQL databases with databases connect --launch
+	optdepends = valkey: open Redis and Valkey databases with databases connect --launch
+	optdepends = xdg-utils: open previews and the dashboard in a browser
+	provides = levelrail-cli=1.8.2
+	conflicts = levelrail-cli
+	source = levelrail-1.8.2-README.md::https://raw.githubusercontent.com/glincker/levelrail/v1.8.2/README.md
+	source = levelrail-1.8.2-NOTICE::https://raw.githubusercontent.com/glincker/levelrail/v1.8.2/NOTICE
+	sha256sums = bf7f27a2a1781ef64c2d035ecee78be06d5f3a8764a553fccdce664a25fc2767
+	sha256sums = 76b708263f17bc2b2e2d51cd4da650187ae855577e1ea3c012de34f7746c9071
+	source_x86_64 = levelrail-cli-1.8.2-linux-amd64.deb::https://github.com/glincker/levelrail/releases/download/v1.8.2/levelrail-cli-linux-amd64.deb
+	sha256sums_x86_64 = badb827753271cf85bcf6df8b0fc219437150824cdc831174df05495e7f08a80
+	source_aarch64 = levelrail-cli-1.8.2-linux-arm64.deb::https://github.com/glincker/levelrail/releases/download/v1.8.2/levelrail-cli-linux-arm64.deb
+	sha256sums_aarch64 = 583359b3bef15e219371e1e1df3c1faa7f095e366454fefde1ec94d47ac2b50c
+
+pkgname = levelrail-cli-bin

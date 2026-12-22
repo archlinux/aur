@@ -1,0 +1,5 @@
+post_install() {
+  echo "  Upstream enables an update check by default: once a week, levelrail-cli"
+  echo "  asks api.github.com for the latest release."
+  echo "  Disable it with LEVELRAIL_NO_UPDATE_CHECK=1."
+}
