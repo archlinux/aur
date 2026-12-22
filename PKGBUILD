@@ -29,8 +29,8 @@
 # 0.1.0 (vercmp).
 
 pkgname=vtium-full
-_tag=v0.1.0-alpha.17
-pkgver=0.1.0alpha.17
+_tag=v0.1.0-alpha.18
+pkgver=0.1.0alpha.18
 pkgrel=1
 pkgdesc='Terminal for the Linux console, drawn through KMS/DRM: everything vtium ships, the console with its whole catalog of font sets and fonts'
 arch=('any')
