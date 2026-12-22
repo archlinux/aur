@@ -1,4 +1,4 @@
-# Maintainer: Raidriar <aur.raidriar at pm dot me>
+# Maintainer: Raidriar <aur dot raidriar at pm dot me>
 
 _pkgname=rodger
 pkgname=$_pkgname-git
