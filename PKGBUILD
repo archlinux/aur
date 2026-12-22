@@ -19,7 +19,7 @@ provides=('clipse-gui')
 conflicts=('clipse-gui')
 replaces=('clipse-gui')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')  # set with updpkgsums when the release tag exists
+sha256sums=('11356227043e5805981257eeebcadbaa840aa8dc0744fbe5a58aeea798c698ad')
 
 prepare() {
   cd "$pkgname-$pkgver"
