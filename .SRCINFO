@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-ai-usagebar
 	pkgdesc = Show AI plan usage (Claude, Codex, OpenRouter and more) in the GNOME Shell top panel
-	pkgver = 1.17.1
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://github.com/wilfison/ai-usagebar
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = gnome-shell-extension-ai-usagebar
 	depends = libsecret
 	depends = libsoup3
 	optdepends = org.freedesktop.secrets: store API keys in the keyring instead of dconf
-	source = gnome-shell-extension-ai-usagebar-1.17.1.tar.gz::https://github.com/wilfison/ai-usagebar/archive/refs/tags/v1.17.1.tar.gz
-	sha256sums = 7bef738ac979a462be087334dc7846813ae41a5f09a950d10aa02b5b99b425c6
+	source = gnome-shell-extension-ai-usagebar-1.18.0.tar.gz::https://github.com/wilfison/ai-usagebar/archive/refs/tags/v1.18.0.tar.gz
+	sha256sums = 59e2fa65cc20c17dbf8fce3d1ee2254425675eddff74c27a2a4ae96c4c9ce62d
 
 pkgname = gnome-shell-extension-ai-usagebar
