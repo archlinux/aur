@@ -1,7 +1,7 @@
 pkgbase = viber
 	pkgdesc = Free and secure calls and messages to anyone, anywhere, on any device and network, in any country!
 	pkgver = 29.7.0.15
-	pkgrel = 3
+	pkgrel = 4
 	url = https://www.viber.com
 	arch = x86_64
 	license = LicenseRef-Viber-TOS
@@ -37,7 +37,7 @@ pkgbase = viber
 	source = viber.sh.in
 	source = LicenseRef-Viber-TOS.txt
 	sha256sums = 74024c7f1becba6f0d838641eb94289b3cdc4e840b4cb583a6f4ec5e95825bcb
-	sha256sums = dff778844ee85c120bf24dbe1cfdc105d5dcf7f17b5253d50273b125cecfcbb3
+	sha256sums = 6e286cca04043758fbf24bc2c65cf2fae87e54e9d489ef3798aa32c94baeb44b
 	sha256sums = 2dea25324f68542f4073d3890203943d36af77aee1be66acf22b636b8700f942
 
 pkgname = viber
