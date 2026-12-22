@@ -2,7 +2,7 @@
 # Contributor: monsoon <monsoon235@users.noreply.aur.archlinux.org>
 
 pkgname=strata-engine-rocm
-pkgver=0.2.28
+pkgver=0.2.38
 pkgrel=1
 pkgdesc='Strata inference engine for AMD GPUs using ROCm/HIP'
 arch=('x86_64')
@@ -25,7 +25,7 @@ makedepends=(
 provides=('strata-engine' 'strata-engine-provider')
 options=('!debug' '!lto' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd')
+sha256sums=('fab52f3218c0f99d58650f1694be0d452bdf4cc97a0646fa9b1faed00a96827e')
 
 build() {
   local archs="${STRATA_HIP_ARCHS:-}"
