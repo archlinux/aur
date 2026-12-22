@@ -1,6 +1,6 @@
 pkgbase = chatgpt-desktop
 	pkgdesc = ChatGPT desktop application for Linux (repackaged from the official binary)
-	pkgver = 26.1215.41732
+	pkgver = 26.1218.42203
 	pkgrel = 1
 	url = https://chatgpt.com/download
 	install = chatgpt-desktop.install
@@ -49,10 +49,10 @@ pkgbase = chatgpt-desktop
 	optdepends = kde-cli-tools: move deleted files to the Plasma trash through kioclient
 	optdepends = org.freedesktop.secrets: securely store credentials with a Secret Service backend
 	optdepends = pipewire: enable WebRTC screen sharing under Wayland
-	provides = chatgpt=26.1215.41732
+	provides = chatgpt=26.1218.42203
 	conflicts = chatgpt
-	noextract = chatgpt_26.1215.41732_amd64.deb
-	noextract = chatgpt_26.1215.41732_arm64.deb
+	noextract = chatgpt_26.1218.42203_amd64.deb
+	noextract = chatgpt_26.1218.42203_arm64.deb
 	options = !strip
 	options = !debug
 	backup = etc/apparmor.d/chatgpt
@@ -60,9 +60,9 @@ pkgbase = chatgpt-desktop
 	source = chatgpt-LICENSE
 	sha256sums = aab6b1105d7273443234e77412fbaa35ff9e04098ac63c2f73ae8e87afb43bd2
 	sha256sums = ddd13d7256e03b29bb3f879f07266ba4d6572c161ccddf7a8a2f82e47b24b2b4
-	source_x86_64 = chatgpt_26.1215.41732_amd64.deb::https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_amd64.deb
-	sha256sums_x86_64 = 35f490c7ccc48228f34078d1f226149cd768b306c2015d8e0538b11101041ba1
-	source_aarch64 = chatgpt_26.1215.41732_arm64.deb::https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_arm64.deb
-	sha256sums_aarch64 = aba6d3a47e8504842e1a7ffa415648bc511c50ae81ec0b784f1fbec8d42a1c93
+	source_x86_64 = chatgpt_26.1218.42203_amd64.deb::https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_amd64.deb
+	sha256sums_x86_64 = d4dfb21d0a68b8b14f6d31dbe56fdfefc32855fa30a47817bd35ba6b9a530c4b
+	source_aarch64 = chatgpt_26.1218.42203_arm64.deb::https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_arm64.deb
+	sha256sums_aarch64 = 1dca18fa104bcdf1c2df1581acb7a0d42908d565d418b394ccf5db428742c6a0
 
 pkgname = chatgpt-desktop
