@@ -3,19 +3,19 @@
 
 pkgname=python-parllama
 _pkgname=parllama
-pkgver=0.9.2
-pkgrel=2
+pkgver=0.10.1
+pkgrel=1
 pkgdesc="Terminal UI for Ollama and other LLM providers (Textual-based TUI)"
 arch=('any')
 url="https://github.com/paulrobello/parllama"
 license=('MIT')
-depends=('python' 'python-httpx' 'python-pillow' 'python-pydantic' 'python-dotenv' 'python-pytz' 'python-requests' 'python-rich' 'python-textual' 'python-orjson')
+depends=('python' 'python-httpx' 'python-pillow' 'python-pydantic' 'python-dotenv' 'python-pytz' 'python-requests' 'python-rich' 'python-textual' 'python-orjson' 'python-pypdf' 'python-keyring')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 optdepends=('python-litellm: soporte de proveedor LiteLLM' 'python-openai: proveedor OpenAI' 'python-anthropic: proveedor Anthropic' 'python-google-generativeai: proveedor Google/Gemini' 'python-langchain-openai: integración LangChain OpenAI' 'python-cryptography: cifrado del secrets vault')
-_tag="v0.9.2"
-_srcdir="parllama-0.9.2"
+_tag="v${pkgver}"
+_srcdir="parllama-${pkgver}"
 source=("$_pkgname-$pkgver.tar.gz::https://codeload.github.com/paulrobello/parllama/tar.gz/refs/tags/$_tag")
-sha256sums=('2c2bb92eff73db90a658cb18c5d9138fc944f6edee332ac1263d8ffde8463de2')
+sha256sums=('e54804ffb8b15b877ac7906e5fdbacdfa489680928f6096f23fd6ac1f0e246a9')
 
 build() {
 	cd "$_srcdir"
