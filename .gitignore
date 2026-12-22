@@ -1,0 +1,14 @@
+# makepkg build directories
+/src/
+/pkg/
+
+# built packages
+/*.pkg.tar.zst
+/*.pkg.tar.xz
+/*.pkg.tar.gz
+/*.pkg.tar.lz4
+
+# downloaded source archives
+/*.tar.gz
+/*.zip
+/silero_vad.onnx
