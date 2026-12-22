@@ -3,7 +3,7 @@
 
 _pkgname=squawk
 pkgname="${_pkgname}-cli"
-pkgver=2.75.0
+pkgver=2.76.0
 pkgrel=1
 pkgdesc="Linter for PostgreSQL, focused on migrations"
 arch=(x86_64)
@@ -24,7 +24,7 @@ source=(
 	prevent-rebuild.patch
 	use-system-openssl.patch
 )
-sha256sums=('67174f47ee35e79d56ec09b51e8f01543cf12fd6a97419dbab77cadb5ddcc940'
+sha256sums=('57f24ca914917a2ec5dd6d970d49b0fbe9b11d2de867d8a62a6ff2b332163479'
             'e63a32b66331fe4b8952b6e4e9153cb3c8789a5e1229353e7c25f1271bd4d14e'
             'd524c128516732626fa14acff4ce74de3fcb275405a89130a0d5857d23b3c447')
 
