@@ -1,19 +1,21 @@
 pkgbase = edgetx-buddy-bin
-	pkgdesc = The next generation tool for EdgeTX. A cross platform app, with browser compatibility.(Prebuilt version.Use system-wide electron)
-	pkgver = 0.1.0
-	pkgrel = 14
+	pkgdesc = The next generation tool for EdgeTX. A cross platform app, with browser compatibility.
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://buddy.edgetx.org/
 	arch = x86_64
 	license = MIT
-	makedepends = fuse2
-	depends = electron29
-	provides = edgetx-buddy=0.1.0
+	makedepends = imagemagick
+	depends = electron45
+	provides = edgetx-buddy=0.3.0
 	conflicts = edgetx-buddy
-	source = edgetx-buddy-0.1.0.AppImage::https://github.com/EdgeTX/buddy/releases/download/latest/edgetx-buddy-0.1.0.AppImage
-	source = LICENSE-0.1.0::https://raw.githubusercontent.com/EdgeTX/buddy/latest/LICENSE
+	source = edgetx-buddy-0.3.0-x86_64.AppImage::https://github.com/EdgeTX/buddy/releases/download/v0.3.0/edgetx-buddy-0.3.0.AppImage
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/EdgeTX/buddy/v0.3.0/LICENSE
+	source = edgetx-buddy.js
 	source = edgetx-buddy.sh
-	sha256sums = 60f31ff91aee99a55e14ff0a538f3cbb90e0c2bd37838594fee2170d6fc84aaa
+	sha256sums = 521ec40b3bffc53f5a997a473b5d58ccd6069553595a526705fe66a5e6cb9dcb
 	sha256sums = b439e9847dce86ac976ddeb9949eb190c53322569f05f43d1cb4278ef1d90167
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = edgetx-buddy-bin
