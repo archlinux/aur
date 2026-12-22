@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -57,6 +57,7 @@ optdepends=(
   'btop: monitor defaults under /etc/xdg/btop'
   'cava: visualizer defaults under /etc/xdg/cava'
   'thunar: file manager defaults under /etc/xdg/Thunar'
+  'yazi: terminal file manager defaults seeded for new users'
   'handlr: default-application handler under /etc/xdg/handlr'
   'qt6ct: Qt6 platform-theme defaults under /etc/xdg/qt6ct'
   'qt5ct: Qt5 platform-theme defaults under /etc/xdg/qt5ct'
@@ -83,7 +84,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=a6543137286884424bab640a1fa85b256ce0e0c6")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=90eaf3d9c7a49cf58ca596b85f51cba36aeb841e")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -200,6 +201,12 @@ package() {
   install -Dm644 "$stage/.config/cava/themes/Hornero Dynamic" \
     "$pkgdir/etc/skel/.config/cava/themes/Hornero Dynamic"
 
+  # Yazi reads user XDG configuration rather than /etc/xdg defaults.
+  # Seed new accounts with curated defaults (existing accounts receive
+  # missing-only seeding via seed-user.sh).
+  mkdir -p "$pkgdir/etc/skel/.config"
+  cp -a "$stage/.config/yazi" "$pkgdir/etc/skel/.config/"
+
   # Factory Zsh baseline + editor contract for new accounts (skel).
   install -Dm644 "$stage/.zshrc" "$pkgdir/etc/skel/.zshrc"
   install -Dm644 "$stage/.config/environment.d/10-hornero-editor.conf" \
@@ -272,6 +279,13 @@ package() {
   install -m644 "$repo_root/system/pacman/cachyos-policy.toml" \
     "$repo_root/system/pacman"/cachyos-level*.conf \
     "$pkgdir/usr/share/hornero/pacman/"
+
+  # Arch Python upgrade hooks (uv / pipx): non-failing PostTransaction hooks
+  # that only act when uv or pipx tool environments are present for a user.
+  install -dm755 "$pkgdir/usr/share/libalpm/hooks"
+  install -m644 "$repo_root/system/pacman/hooks/uv-tools-reinstall.hook" \
+    "$repo_root/system/pacman/hooks/pipx-reinstall.hook" \
+    "$pkgdir/usr/share/libalpm/hooks/"
 
   # Alacritty's documented system fallback uses /etc/alacritty. The user
   # config from materialize.sh stays XDG-aware for chezmoi installs.
@@ -447,6 +461,7 @@ package() {
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/libalpm" \
     -type d -exec chmod 755 {} +
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
     "$pkgdir/etc/systemd/user" "$pkgdir/etc/wireplumber" \
@@ -455,6 +470,7 @@ package() {
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/libalpm" \
     -type f -exec chmod 644 {} +
   chmod 755 "$pkgdir"/usr/share/hornero/bin/hornero-*
 
