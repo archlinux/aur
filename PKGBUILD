@@ -5,7 +5,7 @@
 # Contributor: Dhananjay Balan <mail@dbalan.in>
 
 pkgname=pgsty-silo-client
-pkgver=2026.11.12
+pkgver=2026.12.16
 _timever=T00-00-00Z
 _pkgver="${pkgver//./-}${_timever//:/-}"
 pkgrel=1
@@ -43,4 +43,4 @@ package() {
   install -Dm755 mc/mc "$pkgdir/usr/bin/mcli"
 }
 # vim:set ts=2 sw=2 et:
-sha512sums=('ba3e687a09938469bf9cc7a164110e93b5f3dcd0b61cb33c6a711073914f01ce6a8bbb8fc9671693a4b1383283089212f7b5fd17bde0ceb8b3f8fd8117f2d98d')
+sha512sums=('7ac9c3f3438e228cdf68888d807e0387599d944a13a008dd37c66adb8f3b9a2c1984e45c5ab703914be8ddb85d39535ada7cbc880c77fead7f16394fe9fb886c')
