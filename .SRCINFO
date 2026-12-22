@@ -1,6 +1,6 @@
 pkgbase = sv-lang
 	pkgdesc = SystemVerilog compiler and language services
-	pkgver = 12.2
+	pkgver = 12.3
 	pkgrel = 1
 	url = https://github.com/MikePopoloski/slang
 	arch = x86_64
@@ -26,8 +26,8 @@ pkgbase = sv-lang
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = sv-lang::git+https://github.com/MikePopoloski/slang.git#tag=v12.2
-	sha256sums = 4afcbc76214f90748cf1cd88e97a03c210a33ff0fb98b95b33cde07008d3cec0
+	source = sv-lang::git+https://github.com/MikePopoloski/slang.git#tag=v12.3
+	sha256sums = 8d69f180a51ac4a3e1776301c60ab1ae5f1e81c75dc950a092a99ac0c447fc26
 
 pkgname = sv-lang
 	provides = sv-lang

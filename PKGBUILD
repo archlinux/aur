@@ -2,7 +2,7 @@
 
 pkgbase=sv-lang
 pkgname=(sv-lang python-pysvlang)
-pkgver=12.2
+pkgver=12.3
 pkgrel=1
 epoch=
 pkgdesc="SystemVerilog compiler and language services"
@@ -45,7 +45,7 @@ install=
 changelog=
 source=("${pkgbase}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('4afcbc76214f90748cf1cd88e97a03c210a33ff0fb98b95b33cde07008d3cec0')
+sha256sums=('8d69f180a51ac4a3e1776301c60ab1ae5f1e81c75dc950a092a99ac0c447fc26')
 validpgpkeys=()
 
 prepare() {
