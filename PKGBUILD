@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="nginx-ui"
-pkgver=3.2.0
+pkgver=3.3.0
 _pkgver=${pkgver//_/-}
 pkgrel=1
 epoch=1
@@ -12,7 +12,7 @@ backup=("etc/${pkgname}/config.ini")
 license=("AGPL-3.0-or-later")
 makedepends=("bun" "go")
 source=("${pkgname}-${_pkgver}.tar.gz::${url}/archive/refs/tags/v${_pkgver}.tar.gz")
-sha256sums=('457d256696eb8dd84b8b40836a45ab61ad30534ec4abd4a7f15db8259399d1c3')
+sha256sums=('1ff64abaa89e75a0878f9db83e93857af89f203d577958e5a5637a5cbfecfd96')
 
 build() {
     export CGO_CFLAGS="${CFLAGS}"
