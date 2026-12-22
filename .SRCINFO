@@ -1,0 +1,17 @@
+pkgbase = rsv-bible
+	pkgdesc = Terminal reader for the RSV Catholic Bible and Catechism
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/CyberDiary2/RSV
+	arch = any
+	license = custom
+	makedepends = git
+	makedepends = make
+	depends = bash
+	depends = gawk
+	depends = python
+	depends = tar
+	source = git+https://github.com/CyberDiary2/RSV.git#branch=main
+	sha256sums = SKIP
+
+pkgname = rsv-bible
