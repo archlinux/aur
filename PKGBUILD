@@ -1,0 +1,80 @@
+pkgname=atomsk-shell
+pkgver=0.5.0
+pkgrel=1
+pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming'
+arch=('any')
+url='https://github.com/kristyancarvalho/atomsk'
+license=('MIT')
+depends=(
+  'awww'
+  'bluez-utils'
+  'brightnessctl'
+  'cliphist'
+  'git'
+  'gnome-themes-extra'
+  'grim'
+  'hyprland'
+  'hyprlock'
+  'hyprpicker'
+  'hyprpolkitagent'
+  'jq'
+  'kitty'
+  'kvantum'
+  'matugen'
+  'networkmanager'
+  'noto-fonts-emoji'
+  'papirus-icon-theme'
+  'playerctl'
+  'power-profiles-daemon'
+  'python'
+  'python-pillow'
+  'qt6-declarative'
+  'qt5ct'
+  'qt6-imageformats'
+  'qt6-svg'
+  'qt6ct'
+  'qt6-virtualkeyboard'
+  'quickshell>=0.2.0'
+  'sassc'
+  'satty'
+  'sddm'
+  'slurp'
+  'thunar'
+  'ttf-jetbrains-mono-nerd'
+  'ttf-nerd-fonts-symbols-mono'
+  'upower'
+  'wireplumber'
+  'wl-clipboard'
+)
+optdepends=(
+  'chromium: default web application keybindings'
+  'curl: Google Sans Flex user installer'
+  'ddcutil: external monitor brightness control'
+  'fastfetch: themed system information preset'
+  'flatpak: Flatpak application integration'
+  'foot: alternative themed terminal'
+  'hyprsunset: night color mode'
+  'imagemagick: generated Fastfetch logo'
+  'neovim: generated NvChad palette'
+  'pacman-contrib: non-blocking update checks'
+  'snapper: snapshot status widget'
+  'starship: generated shell prompt theme'
+  'tmux: generated terminal multiplexer theme'
+  'wf-recorder: screen recording'
+  'xdg-desktop-portal-gtk: GTK desktop portal backend'
+  'xdg-desktop-portal-hyprland: Hyprland desktop portal backend'
+  'xdg-utils: default application integration'
+  'zathura: generated document viewer theme'
+  'zathura-pdf-mupdf: PDF support for Zathura'
+)
+backup=('etc/pam.d/atomsk-lock')
+conflicts=('hyprism-shell' 'hyprism-shell-git')
+replaces=('hyprism-shell')
+source=("atomsk-shell-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('a47858d73b721772ff5cf4096c8e2ef840aa8ffb198e2cf9744806b9d5e51f10')
+
+package() {
+  cd "atomsk-${pkgver}"
+  make install-system PREFIX=/usr DESTDIR="$pkgdir" PACKAGE_NAME="$pkgname"
+  printf '%s\n' "$pkgver" >"$pkgdir/usr/share/atomsk/VERSION"
+}
