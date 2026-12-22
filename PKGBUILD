@@ -1,7 +1,7 @@
 # Maintainer: Daniel Plaza <daniel.plaza.espi at gmail dot com>
 
 pkgname=mcuxpresso-config-tools
-pkgver=26.09
+pkgver=26.12
 pkgrel=1
 epoch=
 pkgdesc="Integrated suite of configuration tools for NXP's microcontrollers. From BIN package distributed by NXP."
@@ -10,7 +10,7 @@ url="http://www.nxp.com/products/software-and-tools/run-time-software/mcuxpresso
 license=('custom:"NXP"')
 depends=('java-environment' 'libxslt' 'libxtst' 'gcc-libs-multilib' 'gtk2' 'alsa-lib' 'libnet')
 source=("file://mcuxpresso-config-tools-${pkgver}-1_amd64.deb.bin" "LICENSE" "${pkgname}.install")
-sha256sums=('4284a6d4172bccd7219e4d49254e98f082a45a38e8082ad016f73b6fb734ba23'
+sha256sums=('f3b854e68ce99a2bd96c27399697a041e9c75f3cad2c28b2cabcdb0e0c07dd67'
             'aa4a26cafb61cd6dc848df5f7091f85c480c948c5e5f1c20800da4667e5388ea'
             '6435144e9b28ec594ebea3e598e01e23a4d41c3787a67de68dafedcf71bc18ed')
 
