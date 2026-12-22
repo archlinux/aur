@@ -1,7 +1,7 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 
 pkgname=anycode-bin
-pkgver=0.0.129
+pkgver=0.0.130
 pkgrel=1
 pkgdesc='Desktop workspace for AI coding agents (Claude Code, Codex and native)'
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=("AnyCode-${pkgver}.AppImage::https://github.com/incadawr/anycode/release
         'anycode.desktop'
         'anycode.sh'
         'anycode-patches.mjs')
-sha256sums=('54458ceb25b89a874e8d76a44d6fad73a2c1e901239edfa645ae870851ecb991'
+sha256sums=('246e6f5b627587a392bc37cd9ed186ace42807ff3bdae1eeb1cf71f531cdc2de'
             'f65fd74511d34e143f022c7fdf7f8ee7d4ca9321d80e7390ce3f5147f0f94e34'
             'eb3d3a4a865f5cff62ff2a3a3bb77f5e660ee4f0376a90a9d8e238241034df81'
             'd2173b4ad832386fdef35329734ebf7900c4910460792039992b0ebc712cde83'
