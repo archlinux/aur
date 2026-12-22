@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=3x-ui-xray-core
-pkgver=26.11.9
+pkgver=26.12.22
 pkgrel=1
 pkgdesc="Xray, Penetrates Everything. Also the best v2ray-core (for *x-ui)"
 arch=(aarch64 armv7h i686 x86_64)
@@ -14,8 +14,8 @@ conflicts=(x-ui-xray-core)
 options=(!debug)
 install=$pkgname.install
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-sha256sums=('d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d')
-b2sums=('db0c4c9ec2e72c088af48731b52f7a88b235f9385aafee19d37d20b65ff9d87574bc135548057c94e0811f160bf91e33be69350710e12544f4aeff5828cb36d6')
+sha256sums=('afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f')
+b2sums=('eeaa2aec3bc937ef8277b46ba0c776fe37a414b70aad0827221f3a7bd1b621d79048b5f60bd05f3dbfc67819f113fc5a97bd09d79cfb1fa2bfde2d72a76a1396')
 
 build() {
   cd Xray-core-$pkgver
