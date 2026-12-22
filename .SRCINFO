@@ -1,7 +1,7 @@
 pkgbase = hyprwhspr-git
 	pkgdesc = System-wide speech-to-text for Linux desktops (git)
 	pkgver = 0
-	pkgrel = 12
+	pkgrel = 13
 	url = https://github.com/goodroot/hyprwhspr
 	install = hyprwhspr.install
 	arch = x86_64
@@ -14,6 +14,7 @@ pkgbase = hyprwhspr-git
 	depends = python-evdev
 	depends = python-pyudev
 	depends = python-rich
+	depends = python-jsonschema
 	depends = python-pulsectl
 	depends = wtype
 	depends = ydotool

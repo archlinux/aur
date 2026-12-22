@@ -3,7 +3,7 @@
 _pkgname=hyprwhspr
 pkgname=hyprwhspr-git
 pkgver=0
-pkgrel=12
+pkgrel=13
 pkgdesc="System-wide speech-to-text for Linux desktops (git)"
 arch=('x86_64')
 url="https://github.com/goodroot/${_pkgname}"
@@ -22,6 +22,7 @@ depends=(
   'python-evdev'
   'python-pyudev'
   'python-rich'
+  'python-jsonschema'
   'python-pulsectl'
   'wtype'
   'ydotool'
