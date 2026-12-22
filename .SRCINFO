@@ -1,6 +1,6 @@
 pkgbase = opencode-beta
 	pkgdesc = OpenCode beta - the AI coding agent for the terminal
-	pkgver = 2.6.6
+	pkgver = 2.6.7
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = opencode-beta
 	source = opencode2
 	sha256sums = 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b
 	sha256sums = cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c
-	source_x86_64 = opencode-beta-2.6.6-x86_64.tgz::https://registry.npmjs.org/@opencode/cli-linux-x64-baseline/-/cli-linux-x64-baseline-2.6.6.tgz
-	sha256sums_x86_64 = 2fd866ea1cfb75b08727786f46df241cccc29861d49887a79d8a4b19490f617c
-	source_aarch64 = opencode-beta-2.6.6-aarch64.tgz::https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.6.6.tgz
-	sha256sums_aarch64 = c501695409f4150bcb26d4af4aca28692785c0927cc3a93a29c0c1eeb0ba2b44
+	source_x86_64 = opencode-beta-2.6.7-x86_64.tgz::https://registry.npmjs.org/@opencode/cli-linux-x64-baseline/-/cli-linux-x64-baseline-2.6.7.tgz
+	sha256sums_x86_64 = c25f16a0ccd911d9f84ebb672b6dfb6504479d0458e3238c27840624c17af2a8
+	source_aarch64 = opencode-beta-2.6.7-aarch64.tgz::https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.6.7.tgz
+	sha256sums_aarch64 = 844e642c5e194f58e0fa30d975edf222ba16549f449a51b726377f034640d5c7
 
 pkgname = opencode-beta
