@@ -1,16 +1,16 @@
 pkgbase = gpur-bin
-	pkgdesc = btop-style GPU monitor TUI — NVIDIA, AMD, Intel, Apple Silicon (binary release)
-	pkgver = 0.14.1
+	pkgdesc = Btop-style GPU monitor TUI for NVIDIA, AMD, Intel and Apple Silicon (binary release)
+	pkgver = 0.15.0
 	pkgrel = 1
-	url = https://github.com/kryptic-sh/gpur
+	url = https://www.kryptic.sh/projects/gpur/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = gpur=0.14.1
+	provides = gpur=0.15.0
 	conflicts = gpur
-	source_x86_64 = gpur-v0.14.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v0.14.1/gpur-v0.14.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 20756e76c9c8b1b5da05bbe82a27eb1e2b2e218038b4ce06d954266ae691874d
-	source_aarch64 = gpur-v0.14.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v0.14.1/gpur-v0.14.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 2d04e648663ddd0470a973fe8f9e90512c8f9b9bc1ecb354c0414cc5b098630f
+	source_x86_64 = gpur-v0.15.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v0.15.0/gpur-v0.15.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1debd8881612f01b49f63e1385b986c8651dec42eab283b9955e9275503822e3
+	source_aarch64 = gpur-v0.15.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v0.15.0/gpur-v0.15.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 492b7671a1bd6cdd46fa320754cc63e9b99980805edd3872dd5e89628eef5228
 
 pkgname = gpur-bin
