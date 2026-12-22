@@ -2,7 +2,7 @@
 
 pkgname=lupin-bin
 _pkgname=lupin
-pkgver=0.1.63
+pkgver=0.1.64
 pkgrel=1
 pkgdesc='The reference interpreter for the wolf language, and the compiler differential oracle (release archive)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ conflicts=('lupin')
 # bare version with no `+dev` suffix.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lupin-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/lupin-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('45e71c6f8f577f045312d58be28e70abd5f94f2160740043976da041501df554')
-sha256sums_aarch64=('3a8e83f26cf24a3a40450e1508fe66b51abdf53d077107dcac33f3768fd92a6e')
+sha256sums_x86_64=('4a88f2af64298e8972f65052ddf438ac4e9a5dbd52cd0423b32de88267aea882')
+sha256sums_aarch64=('6cd048c0d73dafb63403a4409157ebff476c7a2738d81b1a04406b8fe023f329')
 
 package() {
     local _triple
