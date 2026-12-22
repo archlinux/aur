@@ -12,7 +12,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Command-line program to download image-galleries and collections from several image hosting sites"
 
-pkgver=1.32.22
+pkgver=1.32.23
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -38,9 +38,9 @@ source=("README-${pkgver}.md::${_cburlraw}/README.rst"
 		"LICENSE-${pkgver}::${_cburlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.bin::${_cburl}/releases/download/${_gitversion}/${_appname}.bin"
                "${_appname}-${arch[0]}-${pkgver}.bin.sig::${_cburl}/releases/download/${_gitversion}/${_appname}.bin.sig")
-sha256sums=('12415a3b86bc8173c58aa60bae39369b8a54d5b76d2c993b4f23601b96b54f62'
+sha256sums=('bb1e1eff330cde84f9b6ba4be79b09df353e3b47e0ba84f9d1cc1345515657f9'
             '8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
-sha256sums_x86_64=('f9f8826628f6787ebec03a1077b318b11131ff2e3bbb37abfabf535c78f801f5'
+sha256sums_x86_64=('17ce7be7a4a2d203cba100eb90bfae3b6f30d19fd6a69fee086554d7abdc21c0'
                    'SKIP')
 
 
