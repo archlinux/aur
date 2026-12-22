@@ -1,6 +1,6 @@
 pkgbase = remya-launcher
 	pkgdesc = Application launcher and clipboard history for Hyprland
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-launcher
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = remya-launcher
 	makedepends = ninja
 	makedepends = python
 	makedepends = rustup
-	depends = remya-core>=0.5.0
+	depends = remya-core>=0.6.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = fontconfig
@@ -35,9 +35,9 @@ pkgbase = remya-launcher
 	conflicts = remya-launcher-bin
 	conflicts = remya-launcher-git
 	options = !strip
-	source = remya-launcher-0.3.0.tar.gz::https://github.com/remya-apps/remya-launcher/archive/refs/tags/v0.3.0.tar.gz
-	source = remya-core-0.5.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = ed8b21757c0aca8f5b8f6fb3ffda208d9e7915200c145731f270e976aecc9147
-	sha256sums = 861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4
+	source = remya-launcher-0.4.0.tar.gz::https://github.com/remya-apps/remya-launcher/archive/refs/tags/v0.4.0.tar.gz
+	source = remya-core-0.6.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 9b91a88964ed5300ed740379e6626eecb8751fca9214f0946f513859987980a9
+	sha256sums = f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8
 
 pkgname = remya-launcher

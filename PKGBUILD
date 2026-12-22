@@ -2,14 +2,14 @@
 pkgname=remya-launcher
 pkgdesc="Application launcher and clipboard history for Hyprland"
 _app_id=remya_launcher
-_upstream_ver=0.3.0
-pkgver=0.3.0
+_upstream_ver=0.4.0
+pkgver=0.4.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.5.0'
+  'remya-core>=0.6.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'fontconfig'
@@ -97,7 +97,7 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
 
-_core_ver=0.5.0
+_core_ver=0.6.0
 makedepends=(
   'clang'
   'cmake'
@@ -111,8 +111,8 @@ source=(
   "remya-launcher-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
   "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
 )
-sha256sums=('ed8b21757c0aca8f5b8f6fb3ffda208d9e7915200c145731f270e976aecc9147'
-            '861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
+sha256sums=('9b91a88964ed5300ed740379e6626eecb8751fca9214f0946f513859987980a9'
+            'f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8')
 _srcdir="remya-launcher"
 
 prepare() {
