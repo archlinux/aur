@@ -2,7 +2,7 @@
 
 # Maintainer: Rainer Meier <rainer.meier@gmail.com>
 pkgname=roaming-profiles
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 # epoch=
 pkgdesc="Roaming Profiles for Linux environments."
@@ -22,7 +22,7 @@ depends=('gvfs-smb'
 	'kstart')
 makedepend=('git')
 source=("${pkgname}-${pkgver}.tar.bz2::${url}/-/archive/${pkgver}/linux-roaming-profiles-${pkgver}.tar.bz2")
-sha512sums=(159e68bae75ce632ca76752bcebdfbbf5036940c11d0f519474cdfa09e89fe74d0534e9cb14f4e1d19bf3acb95124f0c283fe08a3929f6ef0eeca2b50c7c090a)
+sha512sums=(f681268dad19d9667d3efbc995d322808337e08bbee776dd32b4b45a969d4bf0b6ddf4f92cc5a5c5101cd87daf15f1cd0f3441768237443c235a87241b50c7a7)
 # checkdepends=()
 # optdepends=()
 # provides=()
