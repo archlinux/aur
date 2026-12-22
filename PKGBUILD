@@ -1,7 +1,7 @@
 pkgname=clash-party-git
 _pkgname=${pkgname%-git}
 _realname=mihomo-party
-pkgver=1.9.4.r11.g1b96e07
+pkgver=2.0.6.r11.g8f3165a
 pkgrel=1
 pkgdesc="Another Mihomo GUI."
 arch=('x86_64' 'aarch64')
@@ -10,9 +10,14 @@ license=('GPL-3.0')
 provides=("$_pkgname" "$_realname")
 conflicts=("$_pkgname" "$_pkgname-bin" "$_pkgname-electron" "$_pkgname-electron-bin"
            "$_realname" "$_realname-git" "$_realname-bin" "$_realname-electron" "$_realname-electron-bin")
-depends=('gtk3' 'nss' 'nspr' 'at-spi2-core')
-optdepends=('libappindicator-gtk3: Allow mihomo-party to extend a menu via Ayatana indicators in Unity, KDE or Systray (GTK+ 3 library).')
-makedepends=('nodejs' 'pnpm' 'jq' 'libxcrypt-compat')
+depends=('alsa-lib' 'gtk3' 'libnotify' 'nss' 'nspr' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret' 'wl-clipboard')
+optdepends=(
+  'libappindicator-gtk3: Allow mihomo-party to extend a menu via Ayatana indicators in Unity, KDE or Systray (GTK+ 3 library).'
+  'systemd: Linux TUN helper socket activation.'
+  'polkit: Authorize privileged helper and profile operations.'
+  'sudo: Alternative helper authorization.'
+)
+makedepends=('git' 'nodejs' 'pnpm' 'rust' 'jq' 'libxcrypt-compat')
 source=("git+$url.git")
 sha256sums=("SKIP")
 options=('!lto')
