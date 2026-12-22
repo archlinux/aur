@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=go-stress-bin
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="HTTP, gRPC and WebSocket load testing tool"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/kamalye
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/go-stress-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/go-stress-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('6a311f63c4c7daaaa7e0d4f1f516eba9050f281539c42eb82f1edb520453b85e')
-sha256sums_aarch64=('774c0b75a0fce3a1dcff6bde0b3ade5b4f597e9ca9dfbbc21f29c5ef40b3c894')
+sha256sums_x86_64=('bfb69fbdf26ca6e9eddd4554e5d5c038c8716fa1d4d1a4001cec06faae28edca')
+sha256sums_aarch64=('29a5b0922bd936afd5ed689abf00a0c11877ec478de37e6a30d45aba1b3ae0f1')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/go-stress"

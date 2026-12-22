@@ -1,6 +1,6 @@
 pkgbase = go-stress-bin
 	pkgdesc = HTTP, gRPC and WebSocket load testing tool
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/kamalyes/go-stress
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = go-stress-bin
 	provides = go-stress
 	conflicts = go-stress
 	options = !debug
-	source = go-stress-bin-2.0.1-LICENSE::https://raw.githubusercontent.com/kamalyes/go-stress/v2.0.1/LICENSE
+	source = go-stress-bin-2.0.2-LICENSE::https://raw.githubusercontent.com/kamalyes/go-stress/v2.0.2/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = go-stress-bin-2.0.1-x86_64::https://github.com/kamalyes/go-stress/releases/download/v2.0.1/go-stress-linux-amd64
-	sha256sums_x86_64 = 6a311f63c4c7daaaa7e0d4f1f516eba9050f281539c42eb82f1edb520453b85e
-	source_aarch64 = go-stress-bin-2.0.1-aarch64::https://github.com/kamalyes/go-stress/releases/download/v2.0.1/go-stress-linux-arm64
-	sha256sums_aarch64 = 774c0b75a0fce3a1dcff6bde0b3ade5b4f597e9ca9dfbbc21f29c5ef40b3c894
+	source_x86_64 = go-stress-bin-2.0.2-x86_64::https://github.com/kamalyes/go-stress/releases/download/v2.0.2/go-stress-linux-amd64
+	sha256sums_x86_64 = bfb69fbdf26ca6e9eddd4554e5d5c038c8716fa1d4d1a4001cec06faae28edca
+	source_aarch64 = go-stress-bin-2.0.2-aarch64::https://github.com/kamalyes/go-stress/releases/download/v2.0.2/go-stress-linux-arm64
+	sha256sums_aarch64 = 29a5b0922bd936afd5ed689abf00a0c11877ec478de37e6a30d45aba1b3ae0f1
 
 pkgname = go-stress-bin
