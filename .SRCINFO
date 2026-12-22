@@ -1,16 +1,20 @@
 pkgbase = mailcowclient-bin
 	pkgdesc = A desktop email / calendar / contacts client for Mailcow servers (Unofficial).(Prebuilt version.Use system-wide electron)
-	pkgver = 0.0.10
+	pkgver = 0.0.11
 	pkgrel = 1
 	url = https://github.com/JAWS-Developers-Opensource/MailcowClient
 	arch = x86_64
 	license = LicenseRef-unknown
+	makedepends = imagemagick
 	depends = electron33
-	provides = mailcowclient=0.0.10
+	depends = libsecret
+	provides = mailcowclient=0.0.11
 	conflicts = mailcowclient
-	source = mailcowclient-0.0.10-x86_64.AppImage::https://github.com/JAWS-Developers-Opensource/MailcowClient/releases/download/v0.0.10/mailcowclient-0.0.10.AppImage
+	source = mailcowclient-0.0.11-x86_64.AppImage::https://github.com/JAWS-Developers-Opensource/MailcowClient/releases/download/v0.0.1/mailcowclient-0.0.11.AppImage
+	source = mailcowclient.js
 	source = mailcowclient.sh
-	sha256sums = 769c254e6ab54df9ed01065ab5e9c744f7d2535ec9787b6aee312ca637618c34
-	sha256sums = 31ad33b633744f5361abd964be306cea53ae1050e760c787115f7eca60045ae6
+	sha256sums = cd0999bf95206fa646aa9e6ed64995d670f8791db3b2fa49d9233e6c661e5176
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mailcowclient-bin
