@@ -3,7 +3,7 @@
 # Rendered from packaging/aur/PKGBUILD.in by deploy/scripts/release-aur.sh. Do not edit a published copy; change the
 # template.
 pkgname=puramai-bin
-pkgver=1.9.0
+pkgver=1.10.1
 pkgrel=1
 pkgdesc='Puramai desktop app (repackaged from the official .deb)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 source=("https://puramai.io-workshop.net/download/puramai_${pkgver}_amd64.deb"
         'LICENSE')
 noextract=("puramai_${pkgver}_amd64.deb")
-sha256sums=('fd7195111df7ed3244bfe352727669617c3d787deef57fa2c928e30645f28132'
+sha256sums=('7ced62bdd36ce5d60e10caac34a243b4323ebe1775d7935b72eda96616f41031'
             '26a02bba9618166b1d2c9f4af1a084be050112c93a344269759370e45cd961d1')
 
 prepare() {
