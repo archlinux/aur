@@ -1,6 +1,6 @@
 pkgbase = python-azure-ai-voicelive
 	pkgdesc = Microsoft Azure AI Voice Live Client Library for Python
-	pkgver = 1.3.1
+	pkgver = 1.3.2
 	pkgrel = 1
 	url = https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/voicelive/azure-ai-voicelive
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = python-azure-ai-voicelive
 	depends = python-typing_extensions
 	noextract = test-proxy-1.0.0-dev.20260521.2-x86_64.tar.gz
 	noextract = test-proxy-1.0.0-dev.20260521.2-aarch64.tar.gz
-	source = azure-ai-voicelive-1.3.1.tar.gz::https://github.com/Azure/azure-sdk-for-python/archive/refs/tags/azure-ai-voicelive_1.3.1.tar.gz
-	sha256sums = 51357ebce7eb5259db3d213489bf9d94bfbdd04366ac6d506ee5accb096212ab
+	source = azure-ai-voicelive-1.3.2.tar.gz::https://github.com/Azure/azure-sdk-for-python/archive/refs/tags/azure-ai-voicelive_1.3.2.tar.gz
+	sha256sums = bf5c1efd1f0785fb951d82b168abe6a513df5aeff2a46602f391ae5c7452b5c0
 
 pkgname = python-azure-ai-voicelive
