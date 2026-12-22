@@ -1,0 +1,23 @@
+pkgbase = strata-engine-cuda
+	pkgdesc = Strata inference engine for NVIDIA GPUs using CUDA
+	pkgver = 0.2.38
+	pkgrel = 1
+	url = https://github.com/Niko1221/Strata
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python
+	depends = gcc-libs
+	depends = glibc
+	depends = cuda>=13.5
+	depends = nvidia-utils>=620.85.02
+	provides = strata-engine
+	provides = strata-engine-provider
+	options = !debug
+	options = !lto
+	options = !strip
+	source = strata-engine-cuda-0.2.38.tar.gz::https://github.com/Niko1221/Strata/archive/refs/tags/v0.2.38.tar.gz
+	sha256sums = fab52f3218c0f99d58650f1694be0d452bdf4cc97a0646fa9b1faed00a96827e
+
+pkgname = strata-engine-cuda
