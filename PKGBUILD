@@ -1,7 +1,7 @@
 # Maintainer: voidlesity <me@voidlesity.dev>
 
 pkgname=logseq-desktop-nightly-bin
-pkgver=20261218
+pkgver=20261222
 _appver=2.0.4-alpha
 pkgrel=1
 pkgdesc="Nightly build of Logseq, a privacy-first, open-source knowledge management platform"
@@ -22,8 +22,8 @@ noextract=("$pkgname-$pkgver.zip")
 
 sha256sums=('1d2ca6e23e6cdff83e58fbe9e1ef27da2091556f3cbab8aed86dd1aa158d6f05'
             'e3801c054138a9cc5eb555c0cea985620716ddf621421369213da82b9fff557a')
-sha256sums_x86_64=('99239cbcd713cfed0e55454fa67d1b83335158fb6f1e41ae9df44da32095f56d')
-sha256sums_aarch64=('99239cbcd713cfed0e55454fa67d1b83335158fb6f1e41ae9df44da32095f56d')
+sha256sums_x86_64=('18b945d09c2fa461bb2939f4df7cc01ed6944be1eb5d1cbac1e0afe0207237fe')
+sha256sums_aarch64=('18b945d09c2fa461bb2939f4df7cc01ed6944be1eb5d1cbac1e0afe0207237fe')
 
 package() {
   # App files (the zip has no top-level folder, so extract it straight in).
