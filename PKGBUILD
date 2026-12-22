@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tailpipe-bin
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Open-source SIEM for log analysis from the terminal, powered by DuckDB"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/turbot/
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tailpipe.linux.amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tailpipe.linux.arm64.tar.gz")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('ec580d9c28234057c773cbfc726586935e6e2286bb9f5e07045edd3a8b0f2237')
-sha256sums_aarch64=('88364f87ade310dccb5de0a30661283bdfd215634d85129258b9a4c20fbc8445')
+sha256sums_x86_64=('ce4814c3c1ccfd4e0f48115422b4bc184e67ca5756af3851e403e09b8f9e2aa0')
+sha256sums_aarch64=('c3e8d8d2052a5dca6d456e634ef3b1313050c37664389e80aa5baf1721a540c4')
 
 package() {
   install -Dm755 "tailpipe" "${pkgdir}/usr/bin/tailpipe"
