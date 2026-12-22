@@ -1,16 +1,15 @@
 pkgbase = asus-linux-airplane-indicator
 	pkgdesc = Control the airplane mode light on the ASUS TUF Gaming A16 (FA617NSR), or use it for Num Lock and more
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/syrupderg/asus-linux-airplane-indicator
 	install = asus-linux-airplane-indicator.install
-	arch = any
+	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = python>=3.13
-	depends = systemd
+	depends = glibc
 	conflicts = asus-airplane-led
 	backup = etc/airplane-led.conf
-	source = asus-linux-airplane-indicator-1.0.0.tar.gz::https://github.com/syrupderg/asus-linux-airplane-indicator/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = ed6a6be416dddde34888888db795474824ad12d9f413d2d73283848653a9f800
+	source = asus-linux-airplane-indicator-1.1.0.tar.gz::https://github.com/syrupderg/asus-linux-airplane-indicator/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 1b1591a1f707be4b1be90908ba56828571a50ef4d59db48eb7d43283aa9fda09
 
 pkgname = asus-linux-airplane-indicator
