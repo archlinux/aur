@@ -1,6 +1,6 @@
 # Maintainer: Daniel Peukert <daniel@peukert.cc>
 pkgname='pie'
-pkgver='1.5.5'
+pkgver='1.6.4'
 pkgrel='1'
 pkgdesc='The PHP Installer for Extensions'
 arch=('any')
@@ -9,7 +9,7 @@ license=('BSD-3-Clause')
 depends=('php' 'git')
 makedepends=('composer' 'php-box')
 source=("$pkgname::git+$url#tag=$pkgver?signed")
-b2sums=('00da6c37e9ec2e23c4a1d55adaa30949932610ecdf196376db7c7b241da47dc0e11162321f9059a9c51d1aad8ab9e9fd23d078ab74b41b7ee2c38aeae72e5a74')
+b2sums=('2a2b480b135d1d5b81768476aeae882166cd2e34b3301cf65413c2c00cbc6dff65a5a6b77309674f66702179a926278923c5dc47ff98907798fc30a80f1a3b24')
 validpgpkeys=('9DF6EF8E20B7258D38940D789FC9ACAF5F2D9B75') # James Titcumb <james@asgrim.com> (https://github.com/asgrim.gpg)
 
 _sourcedirectory="$pkgname"
