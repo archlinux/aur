@@ -1,5 +1,5 @@
 pkgname=cloudfleet-cli
-pkgver=1.14.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="Cloudfleet CLI"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url="https://cloudfleet.ai"
 source=("cloudfleet_linux_amd64-${pkgver}.zip::https://downloads.cloudfleet.ai/cli/${pkgver}/cloudfleet_linux_amd64.zip"
         "cloudfleet_linux_arm64-${pkgver}.zip::https://downloads.cloudfleet.ai/cli/${pkgver}/cloudfleet_linux_arm64.zip")
 
-sha256sums=('bcbcb873cee4ddf3173e43dacd012d4b145e1c20d895800e7a2b756f15ef0aa7' '41135d4063a4fef46c95cf44fc8b2e8dfe196cd0d10fad81c9148f8741b1a076')
+sha256sums=('0c7f35a25e49701e39a89e130a0f35772440321ebade362a61f7e15190044e19' '34f8f50c4933646b5210e54c273dedc035ffd6c55afccbe09789da5ea71cc5a2')
 
 prepare() {
     cd "$srcdir"
