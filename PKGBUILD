@@ -1,7 +1,7 @@
 # Maintainer: Bin Jin <bjin@protonmail.com>
 
 pkgname=oh-my-pi-bin
-pkgver=19.8.9
+pkgver=19.8.10
 pkgrel=1
 pkgdesc="Coding agent with the IDE wired in (release binary)"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source=("LICENSE-${pkgver}-${pkgrel}::https://raw.githubusercontent.com/can1357/
 source_x86_64=("omp-${pkgver}-${pkgrel}::https://github.com/can1357/oh-my-pi/releases/download/v${pkgver}/omp-linux-x64")
 source_aarch64=("omp-${pkgver}-${pkgrel}::https://github.com/can1357/oh-my-pi/releases/download/v${pkgver}/omp-linux-arm64")
 sha256sums=('16c45f9d667442781f03fa198914cc39abcaa48ec5ed8f644643e554ca2fbf63')
-sha256sums_x86_64=('9e7bc1217986edbf40c013fa89b41bced3b8befd427bace736d0aa74415108e9')
-sha256sums_aarch64=('40f99ec25878ccbec94a0239f936a0150e2c608f3f57f81775a6554304769748')
+sha256sums_x86_64=('844408ef5a4cc0c269b20430fd7531d855abd38bc530f31181895330233fbdec')
+sha256sums_aarch64=('d96c86fbcbaf46b0b226b9977aa88bf27e85e63614d0a2b7ef08cb07d30a587b')
 
 _install_completions() {
     local _omp_bin="$1"
