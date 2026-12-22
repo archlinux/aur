@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Todoist TUI and CLI for the terminal"
 
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ provides=("${_appname}")
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('b54e6984abc2984464b0af56a7a6188e3ad6b89525fdebd5bb0c57565baf223c')
+sha256sums=('4b2bad5842be4ab2dad5bea196dd6a6156f2e9c3289e18e8efc6fac419f6147b')
 
 
 prepare() {

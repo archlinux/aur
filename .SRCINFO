@@ -1,6 +1,6 @@
 pkgbase = godoist
 	pkgdesc = Todoist TUI and CLI for the terminal
-	pkgver = 1.9.1
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://github.com/biomassa/godoist
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = godoist
 	makedepends = go
 	provides = godoist
 	options = !strip
-	source = godoist-1.9.1.tgz::https://github.com/biomassa/godoist/archive/v1.9.1.tar.gz
-	sha256sums = b54e6984abc2984464b0af56a7a6188e3ad6b89525fdebd5bb0c57565baf223c
+	source = godoist-1.9.2.tgz::https://github.com/biomassa/godoist/archive/v1.9.2.tar.gz
+	sha256sums = 4b2bad5842be4ab2dad5bea196dd6a6156f2e9c3289e18e8efc6fac419f6147b
 
 pkgname = godoist
