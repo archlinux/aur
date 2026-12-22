@@ -4,11 +4,11 @@
 pkgname=python-json-leaves
 _pkgname=json-leaves
 pkgver=1.2.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Extract the leaves from a JSON file and show the paths to them"
 arch=('any')
 url="https://github.com/talwrii/json-leaves"
-license=('LicenseRef-unknown')
+license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-wheel')
 _tag="1.2.2"
