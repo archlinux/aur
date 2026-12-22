@@ -1,21 +1,21 @@
-# Maintainer: Carl Smedstad <carl.smedstad at protonmail dot com>
+# Maintainer: LA-MJ <4mr.minj [at] goooglemail>
+# Contributor: Carl Smedstad <carl.smedstad at protonmail dot com>
 # Contributor: Lukas Fleischer <lfleischer@archlinux.org>
 # Contributor: Aaron Schaefer <aaron@elasticdog.com>
 # Contributor: Erwin Van de Velde <erwin.vandevelde@gmail.com>
 
 pkgname=rdiff-backup
-pkgver=2.2.6
-pkgrel=2
+pkgver=2.2.7
+pkgrel=1
 pkgdesc="Reverse differential backup tool, over a network or locally"
 arch=(x86_64)
 url="https://github.com/rdiff-backup/rdiff-backup"
-license=(GPL-2.0-only)
+license=(GPL-2.0-or-later)
 depends=(
   glibc
   librsync
-  procps-ng
   python
-  python-psutil
+  python-importlib-metadata
   python-yaml
 )
 makedepends=(
@@ -31,20 +31,19 @@ checkdepends=(
   python-pyxattr
 )
 optdepends=(
+  'python-psutil: implement secure locking'
   'python-pylibacl: access control list support'
   'python-pyxattr: extended attribute support'
 )
 
-_rdiff_backup_filesrepo_hash=6139d14cd60e62ded4281a30e1d64b66d8a42797
+_rdiff_backup_filesrepo_hash=461b3e84f5311a790b4ac0b5f1108158ada3bca4
 
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   "rdiff-backup-filesrepo-$_rdiff_backup_filesrepo_hash.tar.gz::https://github.com/rdiff-backup/rdiff-backup-filesrepo/archive/$_rdiff_backup_filesrepo_hash.tar.gz"
 )
-sha256sums=(
-  '5c7aeda0e37e1c0720a18831cb612d57802319118759af2896ae0f7308c8d629'
-  '96395a278b0b2b23a2005449ab50a771cdd168683e5942bfcfa3d04f5980c9f2'
-)
+sha256sums=('1783a140cb2aeba52d28cc0ba5de7a8b4f51dcaab2df765209f026baaa9c8ee8'
+            '1a770659473c265fed04adfd0ed9f2e4d2ee7fd52edb9bbbdc3b9991747802de')
 
 _archive="$pkgname-$pkgver"
 
@@ -123,6 +122,7 @@ check() {
   python testing/rdiffbackupdeletetest.py --verbose --buffer
   python testing/errorsrecovertest.py --verbose --buffer
   python testing/rdb_arguments.py --verbose --buffer
+  python testing/pickler_test.py --verbose --buffer
 }
 
 package() {
