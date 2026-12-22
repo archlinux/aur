@@ -1,6 +1,6 @@
 pkgbase = packslip-bin
 	pkgdesc = A signed release manifest for vendor binaries
-	pkgver = 1.12.1
+	pkgver = 1.12.2
 	pkgrel = 1
 	url = https://github.com/jdx/packslip
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = packslip-bin
 	depends = gcc-libs
 	provides = packslip
 	conflicts = packslip
-	source = LICENSE-1.12.1::https://raw.githubusercontent.com/jdx/packslip/v1.12.1/LICENSE
-	source = README-1.12.1.md::https://raw.githubusercontent.com/jdx/packslip/v1.12.1/README.md
+	source = LICENSE-1.12.2::https://raw.githubusercontent.com/jdx/packslip/v1.12.2/LICENSE
+	source = README-1.12.2.md::https://raw.githubusercontent.com/jdx/packslip/v1.12.2/README.md
 	sha256sums = b88d66b6653e1c48856f66ad51b5a7c97e9496b85b9ae23fe7a1c9ec17fd02d8
 	sha256sums = 821abac2a5f69f55177241b3eeff61125a9f37e83b1d297639300ef8b93b0c73
-	source_x86_64 = packslip-x86_64-1.12.1.tar.xz::https://github.com/jdx/packslip/releases/download/v1.12.1/packslip-v1.12.1-linux-x64.tar.xz
-	sha256sums_x86_64 = bb65576da9aa5915cd465cefe7d8ef84416569377af82c0f5b1e92570699d903
-	source_aarch64 = packslip-aarch64-1.12.1.tar.xz::https://github.com/jdx/packslip/releases/download/v1.12.1/packslip-v1.12.1-linux-arm64.tar.xz
-	sha256sums_aarch64 = 75587b11ee7e7e87b75301aeae1f844362ab5f635ef19c59b5cd3c601258bfa8
+	source_x86_64 = packslip-x86_64-1.12.2.tar.xz::https://github.com/jdx/packslip/releases/download/v1.12.2/packslip-v1.12.2-linux-x64.tar.xz
+	sha256sums_x86_64 = 2d58b473985b55e119ffe945deb401aeb2ac12f986a268eb2fcbb21a175f38d7
+	source_aarch64 = packslip-aarch64-1.12.2.tar.xz::https://github.com/jdx/packslip/releases/download/v1.12.2/packslip-v1.12.2-linux-arm64.tar.xz
+	sha256sums_aarch64 = ab9210dacb041310270191dbd054157b7a1c5bf17c81728590f8812898a6982d
 
 pkgname = packslip-bin
