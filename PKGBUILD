@@ -2,7 +2,7 @@
 _appname=cherry-studio
 pkgname="${_appname}-electron-bin"
 _pkgname='Cherry Studio'
-pkgver=2.2.9
+pkgver=2.2.10
 _electronversion=45
 pkgrel=1
 pkgdesc="Chat with multiple models, work with agents, build knowledge bases, create images, and automate everyday tasks in one place."
@@ -45,8 +45,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('714f8e34448d417e46a88fd98dccbe5903ebf09f62b497a6e027a7e089652b82')
-sha256sums_x86_64=('379ef12585a36a806f7b5e628d58b79bb5c030e97abae072da265dc2b38193b5')
+sha256sums_aarch64=('7144adc0594ac091240adf0adc98c013f21516ef5bf92b7ff81a94351ae64480')
+sha256sums_x86_64=('a9c6724b9dfa6b6508825c4686457849d2f61588901efd92495f7dbc6c2d286b')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
