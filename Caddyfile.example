@@ -4,6 +4,8 @@ example.com {
 	@streaming path /api/v1/streaming/*
 	handle @streaming {
 		reverse_proxy 127.0.0.1:4000 {
+			# The backend trusts this header, so never pass on the visitor's own
+			header_up X-Client-IP {client_ip}
 			flush_interval -1
 			transport http {
 				read_timeout 0
@@ -11,12 +13,16 @@ example.com {
 		}
 	}
 
-	@api path /api/* /.well-known/* /nodeinfo/* /inbox /actor /users/* /actors/* /activities/* /posts/* /dm/* /oauth/* /media/* /proxy/* /robots.txt /sitemap.xml /sitemap/*
+	@api path /api/* /.well-known/* /nodeinfo/* /inbox /actor /actor/outbox /objects/* /users/* /actors/* /activities/* /posts/* /dm/* /oauth/* /media/* /uploads/* /proxy/* /robots.txt /sitemap.xml /sitemap/*
 	handle @api {
-		reverse_proxy 127.0.0.1:4000
+		reverse_proxy 127.0.0.1:4000 {
+			header_up X-Client-IP {client_ip}
+		}
 	}
 
 	handle {
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Client-IP {client_ip}
+		}
 	}
 }

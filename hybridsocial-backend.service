@@ -9,7 +9,9 @@ User=hybridsocial
 Group=hybridsocial
 WorkingDirectory=/var/lib/hybridsocial
 EnvironmentFile=/etc/hybridsocial/hybridsocial.env
-Environment=PHX_SERVER=true PORT=4000 HOME=/var/lib/hybridsocial RELEASE_TMP=/var/lib/hybridsocial/tmp UPLOADS_DIR=/var/lib/hybridsocial/uploads
+Environment=PHX_SERVER=true PORT=4000 HOME=/var/lib/hybridsocial RELEASE_TMP=/var/lib/hybridsocial/tmp UPLOADS_DIR=/var/lib/hybridsocial/uploads BACKUPS_DIR=/var/lib/hybridsocial/backups
+# exiftool is in vendor_perl
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/bin/vendor_perl
 ExecStartPre=/usr/lib/hybridsocial/backend/bin/hybridsocial eval "Hybridsocial.Release.migrate()"
 ExecStart=/usr/lib/hybridsocial/backend/bin/hybridsocial start
 ExecStop=/usr/lib/hybridsocial/backend/bin/hybridsocial stop

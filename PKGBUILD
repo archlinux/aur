@@ -1,8 +1,8 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=hybridsocial
-pkgver=2026.11.0
-pkgrel=2
+pkgver=2026.12.0
+pkgrel=1
 pkgdesc="Self-hosted social network federated over ActivityPub (server)"
 arch=('x86_64')
 url="https://github.com/qfiber/hybridsocial"
@@ -14,6 +14,7 @@ depends=('ffmpeg'
          'ncurses'
          'nodejs'
          'openssl'
+         'perl-image-exiftool'
          'zlib')
 makedepends=('elixir'
              'erlang'
@@ -26,6 +27,8 @@ optdepends=('postgresql: local database'
             'valkey: local cache'
 
             'nats-server: events between servers'
+
+            'postgresql-libs: database backups from the admin panel'
 
             'libvips: image optimization of uploads'
 
@@ -46,25 +49,21 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-frontend.service"
         "$pkgname.sh"
         "Caddyfile.example")
-sha256sums=('ad15fa344103361dfb778a66c5d5991b114377f36c7247d69364dbee63aa7eaf'
+sha256sums=('b664dd1df79b07a73c9b40b96a42d9cce1f16c92ad5951538315c16a67246f63'
             '7d3923ed9fd16d83a3736a53fbf96babb83f11fc471cca925e2acb9b52e20051'
-            'ce0478ccb8fbef7699fe88dc68cf3f81d1733a25d015c70c6b27e4d7f561dec4'
+            'abc4b7d6a2b4c34df4a3b751f8e1b7da8cce4ecea106213c64fb8c0fa3fb7453'
             '2a4d8671607b7a29db71b619077ef0186fba483216f1906eff56d41cd0bdc22b'
-            '071317aa6d46b86714cb4a8713be9bb1129e8e0b6cd27271c586a04963bb2dff'
-            'fd8d927095109020edf48989611ae9d053f969aaf70f2eb4ba6483642e43af32'
+            '64afb874857d78d111948f9b0c4ab0a6e10b2ee3a4fcdf2e6d8cc8f64c0d4ed2'
+            'a06dca5c058d93cbb73854162dae40414e6dac2ca95420cf993bdfec75da395e'
             '0cf8b5f6e154a8024390dd1ca0c60e4eadd9bfa7ee2726a1e78eafbfcdd0cad4'
-            'a5f5a1db0f46195b7ce3b5dbde2926480413fd8bd13cee07f08afd07681b4e23'
-            'b6a78eb74c64a460f8e8ee08ed00fb9245c513a77ceb016c70e4ef1fb631d87e')
+            '534ad1283ac18e5167b86711ab39f61e9f140e0f0adc4513213d006328bb2ecd'
+            '170347e740d40f7f6cfa204a02a489ce630e55b6a657fb76e44b9629edda972a')
 
 prepare() {
   cd "$pkgname-$pkgver"
   # Bind the API to loopback only: it is reached through the reverse proxy, as in upstream's compose file
   sed -i 's/ip: {0, 0, 0, 0, 0, 0, 0, 0}/ip: {127, 0, 0, 1}/' backend/config/runtime.exs
   cp frontend/svelte.config.node.js frontend/svelte.config.js
-  # The fixture's fixed publish date is now past the 24h edit window of remote posts: upstream's later fix (published now)
-  sed -i 's|"published" => "2026-11-13T10:00:00Z",|"published" => DateTime.utc_now() \|> DateTime.to_iso8601(),|' backend/test/hybridsocial/federation/remote_media_only_test.exs
-  # A raw unique_integer can push test handles past 20 characters: upstream's later fix (a base-36 suffix of at most 4 characters)
-  sed -i 's|uniq = :erlang.unique_integer(\[:positive\])$|uniq = :erlang.unique_integer([:positive]) \|> rem(36 ** 4) \|> Integer.to_string(36) \|> String.downcase()|' backend/test/hybridsocial_web/controllers/crawler_controller_test.exs
 }
 
 build() {
@@ -81,8 +80,10 @@ build() {
 }
 
 check() {
-  cd "$pkgname-$pkgver/backend"
-  export MIX_HOME="$srcdir"/mix HEX_HOME="$srcdir"/hex MIX_ENV=test
+  cd "$pkgname-$pkgver/frontend"
+  node --test scripts/user-stream.test.mjs scripts/theme-vars.test.mjs
+  cd ../backend
+  export MIX_HOME="$srcdir"/mix HEX_HOME="$srcdir"/hex MIX_ENV=test PATH="$PATH:/usr/bin/vendor_perl"
   mix deps.get
   initdb -D "$srcdir"/pgdata -U hybridsocial --auth=trust
   pg_ctl -D "$srcdir"/pgdata -o "-k $srcdir -c listen_addresses=localhost" -w start
@@ -96,7 +97,6 @@ package() {
   cd "$pkgname-$pkgver"
   install -d "$pkgdir"/usr/lib/$pkgname/frontend
   cp -a backend/_build/prod/rel/$pkgname "$pkgdir"/usr/lib/$pkgname/backend
-  # The build's cookie would be the same on every server: it is set in hybridsocial.env instead
   rm "$pkgdir"/usr/lib/$pkgname/backend/releases/COOKIE
   cp -a frontend/build frontend/node_modules frontend/package.json "$pkgdir"/usr/lib/$pkgname/frontend/
   install -Dm755 docker/generate-secrets.sh -t "$pkgdir"/usr/share/$pkgname/
