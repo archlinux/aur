@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt-desktop-ui
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Desktop Qt Quick UI and Omarchy shell bar widget for Nexus clusters'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('qt6-tools')
 optdepends=('nexus-virt: local Nexus daemon if managing localhost')
 install=nexus-virt-desktop-ui.install
 source=("${url}/archive/refs/tags/desktop-v${pkgver}.tar.gz")
-sha256sums=('cefafff9497442bc0672facfe874af60d02a8231624b1adf09eca95f2a658863')
+sha256sums=('2d13c9787a6321d8ae49fbf136bb9223a8e06abb643d03a3e6313ae852d81937')
 
 build() {
     cd "Nexus-desktop-v${pkgver}/desktop"
