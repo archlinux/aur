@@ -4,16 +4,15 @@
 # package, which holds the same files. It replaces rclone-manager-headless, the
 # RClone Manager Headless app (0.3.6 and older), whose settings it keeps using.
 pkgname=rclone-manager-server
-releasetag=0.3.8
-pkgver=0.3.8
+releasetag=0.3.9
+pkgver=0.3.9
 pkgrel=1
 pkgdesc="Manage Rclone from your browser, with a system tray or as a system service (no GUI libraries)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Zarestia-Dev/rclone-manager"
 license=('GPL-3.0-or-later')
 depends=('glibc' 'gcc-libs' 'dbus' 'hicolor-icon-theme')
-optdepends=('rclone: for cloud storage operations'
-            'fuse3: for mounting remote filesystems')
+optdepends=('fuse3: for mounting remote filesystems')
 provides=('rclone-manager-headless')
 conflicts=('rclone-manager-headless')
 replaces=('rclone-manager-headless')
@@ -24,8 +23,8 @@ install=rclone-manager-server.install
 # app ran from. makepkg unpacks it; its metadata files are left behind.
 source_x86_64=("${url}/releases/download/server-v${releasetag}/${pkgname}-${pkgver}-linux-x64.pkg.tar.zst")
 source_aarch64=("${url}/releases/download/server-v${releasetag}/${pkgname}-${pkgver}-linux-arm64.pkg.tar.zst")
-sha256sums_x86_64=('df753764e767cd886f16f72bd76f5082190e0173ed48596c37dd57e0f5b61528')
-sha256sums_aarch64=('2da108e41fa77e7ef1886593be8f3d5f118c8f3524234a659a97a07ac5d246c7')
+sha256sums_x86_64=('c30767e8263de0beebdccbdfb73df8b1e43d7afa96e87781806bfafa05b80a34')
+sha256sums_aarch64=('c2115625db9500dac78998f8dd0431878501b44d2d67c80292a266ebba1dae43')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
