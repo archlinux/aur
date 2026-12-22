@@ -1,6 +1,6 @@
 pkgbase = openshell
 	pkgdesc = The safe, private runtime for autonomous AI agents.
-	pkgver = 0.1.13
+	pkgver = 0.1.14
 	pkgrel = 1
 	url = https://github.com/ai-openshell/openshell
 	install = openshell.install
@@ -22,7 +22,7 @@ pkgbase = openshell
 	conflicts = openshell-bin
 	conflicts = openshell-git
 	options = !lto
-	source = openshell-0.1.13.tar.gz::https://github.com/ai-openshell/openshell/archive/refs/tags/v0.1.13.tar.gz
-	b2sums = a27d7f713b218a454ba644b355d9c204b281361cc6e1269dc1a723b9c28a5613ae4b2183c70034a92dfa166d381ccd3b5373a7c07bcad0dfb291ab38adacb0ac
+	source = openshell-0.1.14.tar.gz::https://github.com/ai-openshell/openshell/archive/refs/tags/v0.1.14.tar.gz
+	b2sums = c6a12146562868e2770006508b3e0d25ad3a50050ed5daf1a13a921b6bf227ea5c2584413070ceeac8ab39966d59f6243456b26a64e89776ce70d67223e105c4
 
 pkgname = openshell
