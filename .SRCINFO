@@ -1,6 +1,6 @@
 pkgbase = rediff-desktop-bin
 	pkgdesc = Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories
-	pkgver = 0.0.4
+	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/s3rius/rediff
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = rediff-desktop-bin
 	optdepends = vulkan-icd-loader: Vulkan loader for wgpu rendering
 	optdepends = mesa: OpenGL fallback driver for wgpu rendering
 	conflicts = rediff-desktop-git
-	source = https://github.com/s3rius/rediff/releases/download/0.0.4/rediff-desktop-0.0.4-x86_64.tar.gz
-	sha256sums = 9e4b399dcd6f22c017a9965d396d18b8f6d7de691f6f93783be72c06153c3f26
+	source = https://github.com/s3rius/rediff/releases/download/0.1.0/rediff-desktop-0.1.0-x86_64.tar.gz
+	sha256sums = c5b44d8d330e3b12430ae6973bd7978bd276f6bea1e1f176d4237133de6a2989
 
 pkgname = rediff-desktop-bin
