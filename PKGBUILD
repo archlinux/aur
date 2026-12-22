@@ -33,8 +33,6 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         radiance.env
         inkling2-format-security.patch
         qwenimageeditplus-format-security.patch
-        pr-1571-minimaxh3-buffer-liveness.patch
-        pr-1577-hip-kernel-arg-padding.patch
         pr-1589-glm-router-scope.patch
         pr-1596-rowtopk-shortlist-ids.patch
         pr-1597-muse-spaced-ascii-header.patch
@@ -45,8 +43,6 @@ sha256sums=('5fa84849d00f33098247e2f1b1edef4902e17a26856b9a0765fde7b6bcbd0d65'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951'
             '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022'
-            '43412630ca2a34bdfc2463466654e03ac0b11f99761cddca497f715f24511715'
-            'b39885c0a7bcecbff977d4763fcaa906d3b1d0b526d28a0e5ff5ce960f32cc81'
             'f44a263fcad37ecfe3c3e15f1261b74e7c0166368d7fb00e8ec0bad39a26f992'
             '18dd636311e8fce03a26ccc21e059cdcc1e339ce158cda313dc533c55b0f4a70'
             '2cce0b56fb341ec55b6e8f2cba95420f4145b3de59b26a4a891a5e5627cce005'
@@ -120,8 +116,6 @@ _detect_gpu_targets() {
 prepare() {
   patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
   patch -p1 -N -i "${srcdir}/qwenimageeditplus-format-security.patch"
-  patch -p1 -N -i "${srcdir}/pr-1571-minimaxh3-buffer-liveness.patch"
-  patch -p1 -N -i "${srcdir}/pr-1577-hip-kernel-arg-padding.patch"
   patch -p1 -N -i "${srcdir}/pr-1589-glm-router-scope.patch"
   patch -p1 -N -i "${srcdir}/pr-1596-rowtopk-shortlist-ids.patch"
   patch -p1 -N -i "${srcdir}/pr-1597-muse-spaced-ascii-header.patch"
