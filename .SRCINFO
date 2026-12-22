@@ -1,6 +1,6 @@
 pkgbase = san-bin
 	pkgdesc = Terminal agent runtime
-	pkgver = 1.26.1
+	pkgver = 1.26.2
 	pkgrel = 1
 	url = https://github.com/genai-io/san
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = san-bin
 	provides = san
 	conflicts = san
 	options = !debug
-	source = san-bin-1.26.1-LICENSE::https://raw.githubusercontent.com/genai-io/san/v1.26.1/LICENSE
+	source = san-bin-1.26.2-LICENSE::https://raw.githubusercontent.com/genai-io/san/v1.26.2/LICENSE
 	sha256sums = 8752fcd1c04252a936db90c4285ec655d790c45f790ec6e5766927d052c9912b
-	source_x86_64 = san-bin-1.26.1-x86_64.tar.gz::https://github.com/genai-io/san/releases/download/v1.26.1/san_linux_amd64.tar.gz
-	sha256sums_x86_64 = d91db2e4f6fab0268435cf7a51287816222662daa847584183e64e17944e711d
-	source_aarch64 = san-bin-1.26.1-aarch64.tar.gz::https://github.com/genai-io/san/releases/download/v1.26.1/san_linux_arm64.tar.gz
-	sha256sums_aarch64 = f81c14b3de8bbc47a8f0b5a43ee7701b2152db69b994f5610256bd44e1b2c232
+	source_x86_64 = san-bin-1.26.2-x86_64.tar.gz::https://github.com/genai-io/san/releases/download/v1.26.2/san_linux_amd64.tar.gz
+	sha256sums_x86_64 = bc0c0e0ab86da8166f6211042265e599142486cd7e8987d084aef70da154636e
+	source_aarch64 = san-bin-1.26.2-aarch64.tar.gz::https://github.com/genai-io/san/releases/download/v1.26.2/san_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4fd40e73351917c3cadb83ba3400cd97ddee82ae386d4f7e827ad6651711af75
 
 pkgname = san-bin
