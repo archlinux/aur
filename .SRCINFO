@@ -1,6 +1,6 @@
 pkgbase = noti-fi
 	pkgdesc = Notification daemon (notifd), command line (notify) and control panel for KDE Plasma and Hyprland on Wayland
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/noti-fi
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = noti-fi
 	optdepends = uq: the Notifications page in uQ Settings
 	conflicts = uq<0.3.41
 	options = !lto
-	source = noti-fi-0.31.0.tar.gz::https://github.com/asafelobotomy/noti-fi/releases/download/v0.31.0/noti-fi-0.31.0.tar.gz
-	sha256sums = dade2f03b95c01f8196cfbb1f62faff3328439cf2dab83b37b72a3a412837844
+	source = noti-fi-0.32.0.tar.gz::https://github.com/asafelobotomy/noti-fi/releases/download/v0.32.0/noti-fi-0.32.0.tar.gz
+	sha256sums = 9b91d2d31811c1a9cb724ae5d21b6091312b84746fd13058959c0aa7b25418e3
 
 pkgname = noti-fi
