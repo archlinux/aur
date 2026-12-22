@@ -1,0 +1,11 @@
+pkgbase = ttf-piczel
+	pkgdesc = Multilingual pixel font
+	pkgver = 1.001
+	pkgrel = 1
+	url = https://codeberg.org/SpeedyOrc-C/Piczel-Font
+	arch = any
+	license = LicenseRef-No-License-Stated
+	source = Piczel-1.001-Regular.ttf::https://codeberg.org/SpeedyOrc-C/Piczel-Font/releases/download/1.001/Piczel-Regular.ttf
+	sha256sums = 7360bbbaebb2c21203bb86e21b1916e67c369b0da173b8c538d5f139f03143b1
+
+pkgname = ttf-piczel
