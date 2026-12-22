@@ -1,0 +1,21 @@
+pkgbase = rewindvm-bin
+	pkgdesc = Deterministic Linux VMs you can scrub, rewind and fork (prebuilt)
+	pkgver = 0.20.0
+	pkgrel = 1
+	url = https://github.com/fzakaria/rewindvm
+	arch = x86_64
+	license = MIT AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later
+	makedepends = patchelf
+	depends = bash
+	depends = coreutils
+	optdepends = gdb: debug a recorded run at any step
+	optdepends = nix: run Nix builds in the VM
+	provides = rewindvm=0.20.0
+	conflicts = rewindvm
+	conflicts = rewind
+	options = !strip
+	options = !debug
+	source = rewindvm-bin-0.20.0.tar.gz::https://github.com/fzakaria/rewindvm/releases/download/v0.20.0/rewind-x86_64-linux.tar.gz
+	sha256sums = 1212c43c51c1c026083e48d9adcc357c9973802d814dbd914474eacd61842197
+
+pkgname = rewindvm-bin
