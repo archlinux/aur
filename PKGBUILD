@@ -1,16 +1,16 @@
 # Maintainer: 0byte
 pkgname=aurwarden
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
-pkgdesc="paru frontend: Claude reviews AUR and chaotic-aur packages for malware and checks the Arch news before upgrades"
+pkgdesc="paru frontend: Claude reviews AUR packages for malware and checks the Arch news before upgrades"
 arch=('any')
 url="https://github.com/refsada/aurwarden"
 license=('MIT')
-depends=('python' 'paru' 'git' 'pacman' 'zenity')
+depends=('python' 'paru' 'git' 'pacman')
 optdepends=('claude-code: Claude CLI used for the review (required unless installed another way)'
             'fzf: interactive selection for "aurwarden search"')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('580b8583435a9fe15eb8a21c4f0668500958eebbf47d6c306097bd47de15f796')
+sha256sums=('c20c222a44b5342f7190a798f92dec209b679b1dbf36161ff363ff5677cea21f')
 
 check() {
   cd "$pkgname-$pkgver"
