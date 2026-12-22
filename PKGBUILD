@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.112
+pkgver=0.3.113
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -53,6 +53,10 @@ optdepends=(
   'libcanberra: event sounds in GTK and other apps that follow the sound theme'
   'xorg-xrandr: tells X11 apps which display is the main one'
   'grim: screenshots (Print)'
+  'ddcutil: the brightness of desktop monitors (Settings, Displays)'
+  'hyprpicker: picking a colour from the screen'
+  'noise-suppression-for-voice: Clear voice, background noise out of the microphone (Settings, Sound)'
+  'tesseract: copy text from the screen (SUPER+SHIFT+T), with tesseract-data-eng or your language'
   'slurp: pick an area for a screenshot when the uQ shell is not running'
   'gpu-screen-recorder: screen recording (Shift+Print)'
   'wf-recorder: screen recording where gpu-screen-recorder is not installed'
@@ -70,7 +74,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('51b878cac1551d1d708a429106aae905b90a0b4883540ced93d19e6d0e206e97')
+sha256sums=('3c76f31815479f7680c01fddfa6dc732518076ec31af0ecd5fdbeb7b6802109e')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -128,6 +132,7 @@ package() {
   install -Dm644 config/hypr/base.lua "$pkgdir/usr/share/uq/hypr/base.lua"
   # Hyprland for start-hyprland: uQ's recovery in place of Hyprland's safe mode after a crash.
   install -Dm755 packaging/uq-hyprland "$pkgdir/usr/lib/uq/uq-hyprland"
+  install -Dm644 config/pipewire/clear-voice.conf "$pkgdir/usr/share/uq/pipewire/clear-voice.conf"
   install -Dm644 config/hypr/recovery.lua "$pkgdir/usr/share/uq/hypr/recovery.lua"
   install -dm755 "$pkgdir/usr/share/uq"
   cp -r --no-preserve=ownership themes templates "$pkgdir/usr/share/uq/"
@@ -216,6 +221,7 @@ package() {
   install -Dm644 packaging/uq-shell.service "$pkgdir/usr/lib/systemd/user/uq-shell.service"
   install -Dm644 packaging/uqlip.service "$pkgdir/usr/lib/systemd/user/uqlip.service"
   install -Dm644 packaging/uqpad.service "$pkgdir/usr/lib/systemd/user/uqpad.service"
+  install -Dm644 packaging/uq-clear-voice.service "$pkgdir/usr/lib/systemd/user/uq-clear-voice.service"
   install -Dm644 packaging/uq-lock.service "$pkgdir/usr/lib/systemd/user/uq-lock.service"
   install -Dm644 packaging/uq-lock-guard.service "$pkgdir/usr/lib/systemd/user/uq-lock-guard.service"
   install -Dm755 packaging/uq-lock-run "$pkgdir/usr/lib/uq/uq-lock-run"
