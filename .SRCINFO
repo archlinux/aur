@@ -1,0 +1,18 @@
+pkgbase = limitbatt-bin
+	pkgdesc = Set a battery charge limit on a laptop and keep it over boot, sleep and battery swaps (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/limitbatt
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = glibc
+	provides = limitbatt=0.1.0
+	conflicts = limitbatt
+	options = !debug
+	source_x86_64 = limitbatt-0.1.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/limitbatt/releases/download/0.1.0/limitbatt-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 07ebe3d3fc31fb736bfd4eb5a5dff2f0196fb05a062d4752a6815cbc428e1bff
+	source_aarch64 = limitbatt-0.1.0-linux-aarch64.tar.gz::https://github.com/TheElevatedOne/limitbatt/releases/download/0.1.0/limitbatt-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 76af66472a91d5596dffcf8d2a892959521e178de529fe4594be01a7c8ca1e9e
+
+pkgname = limitbatt-bin
