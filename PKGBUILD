@@ -4,7 +4,7 @@
 
 pkgname=github-backup
 _pkgname=python-github-backup
-pkgver=0.69.1
+pkgver=0.69.2
 pkgrel=1
 pkgdesc="Backup a github user or organization."
 arch=(any)
@@ -13,7 +13,7 @@ license=('MIT')
 depends=('python')
 makedepends=('python-setuptools')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/josegonzalez/${_pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('c97bc756150a88d41a4491ef0dd88e8bee9f878fe1231f73228835b442c39a033980c3c8a10c59869cf53392c22360c34264cdea10367f53166f6c929e45c93a')
+sha512sums=('248c432e11d3e01c37c212adb60e8a94bb6e3cb5c635b0447907f90cc590a818f26e5386349189805f9d27fc69cfe20dcedb478fec2cc513371a7f7c8f6ac3df')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
