@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="WhatsApp CLI"
 
-pkgver=0.29.0
+pkgver=0.30.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('0db1ea0f869b10d89c4b44cbebf077545c518799d42978c44c5ae75857540ee4')
-sha256sums_aarch64=('c2a217ddd48ff4bf5ff4b23abe42253450fcdfe089616ff41cae0d835f301b35')
+sha256sums_x86_64=('ed26391b6f7629e953e608c9243eff142f86c3fce0c2c5533afb673637cb60f3')
+sha256sums_aarch64=('9f97760b4b1774a4e71f288935a4ca9c273d3dfe4532d3061a9fa00abfa2d0c6')
 
 
 package() {
