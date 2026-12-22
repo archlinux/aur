@@ -1,7 +1,7 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=searxng-rama
 _pkgname=searxng
-pkgver=r9861.cccbc9e
+pkgver=r9957.3d7dbb6
 pkgrel=1
 pkgdesc="SearXNG with a modern theme, secure defaults and systemd service"
 arch=('any')

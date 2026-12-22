@@ -1,6 +1,6 @@
 pkgbase = searxng-rama
 	pkgdesc = SearXNG with a modern theme, secure defaults and systemd service
-	pkgver = r9861.cccbc9e
+	pkgver = r9957.3d7dbb6
 	pkgrel = 1
 	url = https://github.com/Nomadcxx/searxng-RAMA
 	install = searxng-rama.install
