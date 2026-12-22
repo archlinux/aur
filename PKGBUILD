@@ -1,18 +1,18 @@
-# Maintainer: cebtenzzre <cebtenzzre (AT) gmail (DOT) com>
+# Maintainer: Jared Van Bortel <cebtenzzre (AT) gmail (DOT) com>
 # Contributor: Konstantin Shalygin <k0ste@k0ste.ru>
 
 _pkgname=mstflint
 pkgname=${_pkgname}425
 _pkgver='4.25.0-1'
 pkgver=${_pkgver//-/.}
-pkgrel=3
+pkgrel=4
 pkgdesc='Open-source version of MFT (Mellanox Firmware Tools) - old version for ConnectX-3 Pro'
 arch=('x86_64' 'aarch64')
 url="https://github.com/Mellanox/${_pkgname}"
 license=('GPL-2.0-only OR Linux-OpenIB')
-depends=('python' 'iniparser' 'openssl' 'libxml2' 'libidn2' 'libpsl'
+depends=('python' 'iniparser' 'openssl-3' 'libxml2' 'libidn2' 'libpsl'
 	 'libunistring' 'zlib' 'xz' 'boost-libs' 'icu' 'keyutils' 'brotli'
-	 'jsoncpp' 'curl' 'libnghttp2' 'sqlite')
+	 'jsoncpp' 'curl' 'libnghttp2' 'sqlite' 'muparser')
 makedepends=('rdma-core' 'boost')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
@@ -31,6 +31,10 @@ prepare() {
 
   ./autogen.sh
   autoreconf -fvi
+}
+
+build() {
+  cd "${_pkgname}-${_pkgver}"
 
   ./configure \
     --prefix="/usr" \
@@ -40,11 +44,10 @@ prepare() {
     --localstatedir="/var/${_pkgname}" \
     --enable-fw-mgr \
     --enable-xml2 \
-    CFLAGS='-std=gnu17'  # gcc defaults to (GNU) C23 where bool is a keyword
-}
+    CPPFLAGS="${CPPFLAGS:+$CPPFLAGS }-I/usr/include/openssl-3" \
+    LDFLAGS="${LDFLAGS:+$LDFLAGS }-L/usr/lib/openssl-3" \
+    CFLAGS="${CFLAGS:+$CFLAGS }-std=gnu17"  # gcc defaults to (GNU) C23 where bool is a keyword
 
-build() {
-  cd "${_pkgname}-${_pkgver}"
   make
 }
 

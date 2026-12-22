@@ -1,7 +1,7 @@
 pkgbase = mstflint425
 	pkgdesc = Open-source version of MFT (Mellanox Firmware Tools) - old version for ConnectX-3 Pro
 	pkgver = 4.25.0.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Mellanox/mstflint
 	arch = x86_64
 	arch = aarch64
@@ -10,7 +10,7 @@ pkgbase = mstflint425
 	makedepends = boost
 	depends = python
 	depends = iniparser
-	depends = openssl
+	depends = openssl-3
 	depends = libxml2
 	depends = libidn2
 	depends = libpsl
@@ -25,6 +25,7 @@ pkgbase = mstflint425
 	depends = curl
 	depends = libnghttp2
 	depends = sqlite
+	depends = muparser
 	provides = mstflint=4.25.0.1
 	conflicts = mstflint
 	source = https://github.com/Mellanox/mstflint/archive/v4.25.0-1/mstflint-4.25.0-1.tar.gz
