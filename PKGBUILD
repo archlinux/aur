@@ -1,8 +1,8 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/codearts-agent-bin
 pkgname=codearts-agent-bin
-pkgver=26.12.100
-pkgrel=2
+pkgver=26.12.200
+pkgrel=1
 pkgdesc=AI-powered\ coding\ assistant\ and\ IDE\ by\ Huawei\ Cloud
 arch=(x86_64 aarch64 )
 url=https://codearts.huaweicloud.com/
@@ -18,10 +18,10 @@ validpgpkeys=()
 
 source=(LICENSE )
 sha256sums=('e106bf05e0a1abbbcaa65d1d8f9d67ab1c020ee623dfcab780ff05a8e91ba117')
-sha256sums_x86_64=('45f0e8d1d84ea818a4dcb48220174222bdf9d01e2b032cde123aa32026fa66bb')
-sha256sums_aarch64=('1ef1c9b37bb92f514f7c455808226530a7c8a2de7d897360be27566f89c2ff0f')
-source_x86_64=(codearts-agent-bin-26.12.100-x86_64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-x64-26.12.100-07c3528.deb )
-source_aarch64=(codearts-agent-bin-26.12.100-aarch64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-arm64-26.12.100-07c3528.deb )
+sha256sums_x86_64=('1a2f53b782c153899311fbb6a80df8a0ea8f908d242b57675f4111b1cb96cc10')
+sha256sums_aarch64=('16ff95bc3d0391eb77eb363e43ff2e84695e25863742e912788f2cdaef251f93')
+source_x86_64=(codearts-agent-bin-26.12.200-x86_64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-x64-26.12.200-4447d67.deb )
+source_aarch64=(codearts-agent-bin-26.12.200-aarch64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-arm64-26.12.200-4447d67.deb )
 
 _deb_relocate_usr_local=false
 _install_bin_path=/usr/bin/codearts-agent
@@ -36,8 +36,8 @@ _share_dirs=()
 prepare() {
     local _deb_source_file
     case "$CARCH" in
-        x86_64) _deb_source_file=codearts-agent-bin-26.12.100-x86_64.deb ;;
-        aarch64) _deb_source_file=codearts-agent-bin-26.12.100-aarch64.deb ;;
+        x86_64) _deb_source_file=codearts-agent-bin-26.12.200-x86_64.deb ;;
+        aarch64) _deb_source_file=codearts-agent-bin-26.12.200-aarch64.deb ;;
         *)
             echo "Unsupported architecture: $CARCH" >&2
             return 1
