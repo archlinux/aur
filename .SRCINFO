@@ -1,6 +1,6 @@
 pkgbase = pandora-box-bin
 	pkgdesc = A Simple Mihomo GUI. 一个简易的 Mihomo 桌面客户端
-	pkgver = 1.0.26
+	pkgver = 1.0.27
 	pkgrel = 1
 	url = https://github.com/snakem982/Pandora-Box
 	arch = aarch64
@@ -11,11 +11,11 @@ pkgbase = pandora-box-bin
 	conflicts = pandora-box
 	source = pandora-box.js
 	source = pandora-box.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
-	source_aarch64 = pandora-box-1.0.26-aarch64.pacman::https://github.com/snakem982/Pandora-Box/releases/download/v1.0.26/Pandora-Box-v1.0.26-linux-arm64.pacman
-	sha256sums_aarch64 = 39f7af73d2ca6295e6d9eb3b5df2318571799bbbf005dd868ad8c749d9e59582
-	source_x86_64 = pandora-box-1.0.26-x86_64.pacman::https://github.com/snakem982/Pandora-Box/releases/download/v1.0.26/Pandora-Box-v1.0.26-linux-amd64.pacman
-	sha256sums_x86_64 = cd2c74cd86ea95e5485c133644c9864ed87e1bd1932c012bb0e20db346e2b048
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = pandora-box-1.0.27-aarch64.pacman::https://github.com/snakem982/Pandora-Box/releases/download/v1.0.27/Pandora-Box-v1.0.27-linux-arm64.pacman
+	sha256sums_aarch64 = 36cd090dc7ca71c52498248c9aaf27c6aa701c64ad8512e45b4db84e11d65e36
+	source_x86_64 = pandora-box-1.0.27-x86_64.pacman::https://github.com/snakem982/Pandora-Box/releases/download/v1.0.27/Pandora-Box-v1.0.27-linux-amd64.pacman
+	sha256sums_x86_64 = af91703653ffcb9e4e1add1b3de46e1291155b44d4a3031cc680ab6d17a41607
 
 pkgname = pandora-box-bin
