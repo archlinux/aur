@@ -5,13 +5,13 @@
 
 pkgname=firefly-iii
 pkgver=6.7.23
-pkgrel=1
+pkgrel=2
 pkgdesc='PHP personal finances manager'
 arch=('any')
 url="https://github.com/${pkgname}/${pkgname}"
 license=('AGPL-3.0-only')
 options=('!strip' '!debug')
-depends=('php' 'php-intl' 'php-gd')
+depends=('php>=8.5' 'php-intl' 'php-gd')
 optdepends=('php-sqlite: SQLite database support'
             'php-pgsql: PostgreSQL database support'
             'mariadb: MySQL/MariaDB database'
