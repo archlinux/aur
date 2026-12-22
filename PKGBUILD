@@ -2,19 +2,19 @@
 
 pkgname=hearthsound
 pkgver=0.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Self-hostable music server that plays any song on demand"
 arch=('x86_64' 'aarch64')
 url='https://hearthsound.app'
 license=('AGPL-3.0-or-later')
-depends=('ffmpeg')
+depends=('ffmpeg' 'ca-certificates')
 makedepends=('cargo' 'git')
 provides=('hearthsound')
 conflicts=('hearthsound-bin')
 backup=('etc/hearthsound/hearthsound.toml')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hearthsound/hearthsound/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b8198f33ba85306b5aa23b9ae23a82f67c962ce81ce804094d7bd2f034f3cb9e')
+sha256sums=('77eb9164724524fc8c121d03941219d81c0686a1cf30906ada431cbf2ec2c526')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -36,5 +36,6 @@ package() {
   install -Dm755 "target/release/hearthsound" "$pkgdir/usr/bin/hearthsound"
   install -Dm644 "packaging/hearthsound.service" "$pkgdir/usr/lib/systemd/system/hearthsound.service"
   install -Dm644 "packaging/hearthsound.sysusers" "$pkgdir/usr/lib/sysusers.d/hearthsound.conf"
+  install -Dm644 "packaging/hearthsound.tmpfile" "$pkgdir/usr/lib/tmpfiles.d/hearthsound.conf"
   install -Dm644 "packaging/hearthsound.toml" "$pkgdir/etc/hearthsound/hearthsound.toml"
 }
