@@ -1,6 +1,6 @@
 pkgbase = kudari-bin
 	pkgdesc = A drop-down terminal for KDE Plasma on Wayland
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/MarcJose/kudari
 	arch = x86_64
@@ -33,11 +33,11 @@ pkgbase = kudari-bin
 	depends = kwidgetsaddons
 	depends = kwindowsystem
 	depends = kxmlgui
-	provides = kudari=0.9.0
+	provides = kudari=0.10.0
 	conflicts = kudari
 	options = !debug
-	source_x86_64 = https://github.com/MarcJose/kudari/releases/download/v0.9.0/kudari-0.9.0-x86_64-linux.tar.xz
-	sha256sums_x86_64 = e3108c8ca1d5bf1dc8324f6da388ab12d9455e949082e022da56b73d0cb1bfec
-	sha512sums_x86_64 = aabe40670f9bf31d5333b6aa5980259ae39bbc23699d842b006cd449e316f3869cf314b419028a66c7553d342b63f8a2fab81727c37a56d75e7a917881968041
+	source_x86_64 = https://github.com/MarcJose/kudari/releases/download/v0.10.0/kudari-0.10.0-x86_64-linux.tar.xz
+	sha256sums_x86_64 = a1c308ee873ebed6bfd25328de8692f799ec023bdb4e99469b611defbc62fe73
+	sha512sums_x86_64 = f32203fba3191fb413aa8151eec403acdc7fc35d18e7cb4c758eee0b6b908069e30e385d5d2573c9735ec19b9a46d0caf8ba9aa3c2ccf9f1b31de547b3da1efc
 
 pkgname = kudari-bin
