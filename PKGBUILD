@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp-bin
-pkgver=0.24.0
+pkgver=0.30.4
 pkgrel=1
 pkgdesc='Mount and forward local MCP services over HTTPS (official binaries)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,14 @@ conflicts=('ssmcp' 'ssmcp-git')
 options=('!strip' '!debug')
 source_x86_64=("ssmcp-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/ssmcp-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("ssmcp-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/ssmcp-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0cecabe02fb741187a9bb2ca09d1fc83284b34d28ce2b118a33f9efacfd979c3')
-sha256sums_aarch64=('36588fa26159a6eef980f1233171e4d15978125cd31ce8795a3598730adc44c1')
+sha256sums_x86_64=('aeffa58f183096033e1b5bd8cc3839b9bb9db74651a74b053674641e32d62f50')
+sha256sums_aarch64=('599a8acbb2d8d59f448e6cf519832145ec3d2ce2e7df4fb1c4aae2332fec0a48')
+
+# The tagged 0.30.1 editor referenced a removed completion table.
+if [[ $pkgver == 0.30.1 ]]; then
+  source+=("ConfigSyntax-$pkgver.js::https://raw.githubusercontent.com/LIghtJUNction/ssmcp/03dc6df17b7a83a33e8527cea71359d8584230a8/packaging/omarchy/ConfigSyntax.js")
+  sha256sums+=('bdf1b74bfa5abf00f34c22ecc1176840cfba4a60326af0aaf107203998a36848')
+fi
 
 package() {
   local scope template
@@ -33,6 +39,9 @@ package() {
     fi
   done
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy" "$srcdir"/packaging/omarchy/*.{qml,js,json}
+  if [[ $pkgver == 0.30.1 ]]; then
+    install -Dm644 "$srcdir/ConfigSyntax-$pkgver.js" "$pkgdir/usr/share/ssmcp/omarchy/ConfigSyntax.js"
+  fi
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy/i18n" "$srcdir"/packaging/omarchy/i18n/*.json
   install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/mcpfs" "$srcdir/vendor/mcpfs/LICENSE" "$srcdir/vendor/mcpfs/NOTICE" "$srcdir/vendor/mcpfs/README.ssmcp.md"
