@@ -1,13 +1,15 @@
 # Maintainer: Kewl <xrjy@nygb.rh.bet(rot13)>
 pkgname=genwallet-git
-pkgver=0.9.0.r79.9a9b6b1
+pkgver=0.10.0.r84.012dc3a
 pkgrel=1
-pkgdesc="Ethereum vanity wallet generator with pattern matching (CPU with AVX2)"
+pkgdesc="Ethereum vanity wallet generator with pattern matching (CPU with AVX2, OpenCL GPUs)"
 arch=('x86_64')
 url="https://github.com/kewlfft/genwallet"
 license=('GPL-3.0-only')
 depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
+optdepends=('ocl-icd: search on OpenCL GPUs'
+            'opencl-driver: search on OpenCL GPUs')
 provides=('genwallet')
 conflicts=('genwallet')
 options=('!debug')  # stripped release build: a -debug package would be empty
@@ -31,14 +33,14 @@ build() {
   export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
   # makepkg's RUSTFLAGS would override the project's target-cpu=native (.cargo/config.toml).
   unset RUSTFLAGS
-  cargo build --frozen --release
+  cargo build --frozen --release --features gpu
 }
 
 check() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
   unset RUSTFLAGS
-  cargo test --frozen --release
+  cargo test --frozen --release --features gpu
 }
 
 package() {

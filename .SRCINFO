@@ -1,6 +1,6 @@
 pkgbase = genwallet-git
-	pkgdesc = Ethereum vanity wallet generator with pattern matching (CPU with AVX2)
-	pkgver = 0.9.0.r79.9a9b6b1
+	pkgdesc = Ethereum vanity wallet generator with pattern matching (CPU with AVX2, OpenCL GPUs)
+	pkgver = 0.10.0.r84.012dc3a
 	pkgrel = 1
 	url = https://github.com/kewlfft/genwallet
 	arch = x86_64
@@ -9,6 +9,8 @@ pkgbase = genwallet-git
 	makedepends = git
 	depends = glibc
 	depends = libgcc
+	optdepends = ocl-icd: search on OpenCL GPUs
+	optdepends = opencl-driver: search on OpenCL GPUs
 	provides = genwallet
 	conflicts = genwallet
 	options = !debug
