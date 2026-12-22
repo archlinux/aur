@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python' 'python-dbus' 'python-gobject')
 optdepends=('niri: niri Wayland compositor' 'umbriel: Umbriel Wayland compositor')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed')
+sha256sums=('f3aefeb0b8a5a89006f93056187812ee871a1360e1741d3491fd6598f5c804e4')
 
 package() {
     cd "${pkgname}-${pkgver}"
