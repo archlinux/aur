@@ -1,0 +1,22 @@
+pkgbase = whatcable-plasmoid-git
+	pkgdesc = KDE Plasma 6 widget to inspect USB speeds, USB-C cables, and USB-PD charging
+	pkgver = r1.g53e9ef7
+	pkgrel = 1
+	url = https://github.com/Glucy-2/whatcable-plasmoid
+	arch = any
+	license = GPL-2.0-or-later
+	makedepends = git
+	depends = kirigami
+	depends = kirigami-addons
+	depends = libplasma
+	depends = plasma5support
+	depends = python
+	depends = qt6-declarative
+	depends = systemd
+	depends = whatcable-linux-cli
+	provides = whatcable-plasmoid
+	conflicts = whatcable-plasmoid
+	source = git+https://github.com/Glucy-2/whatcable-plasmoid.git
+	sha256sums = SKIP
+
+pkgname = whatcable-plasmoid-git
