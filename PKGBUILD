@@ -1,7 +1,7 @@
 # Maintainer: Mahan Nasseri <mahisokhary@gmail.com>
 
 pkgname=voidray
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Privacy-focused multi-protocol VPN desktop client supporting sing-box and Xray-core"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
 	"$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
 sha256sums=(
-	'95b751e3b10fd6410d1e9b9fa833bf0c78ad551478d8f185854b5131b9de77d3'
+	'c96ca3cb0dccc6506573690deda38235b524153d1df114f50cc2081c7d35995a'
 )
 
 build() {
