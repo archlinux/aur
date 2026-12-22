@@ -1,22 +1,22 @@
 # Maintainer: Lucas Schwiderski <lucas@lschwiderski.de>
 _pkgname=sesh
 pkgname=${_pkgname}-bin
-pkgver=2.38.0
+pkgver=2.39.0
 pkgrel=1
 pkgdesc="Smart session manager for the terminal"
 arch=("x86_64" "aarch64" "i686")
 url="https://github.com/joshmedeski/sesh"
 license=("MIT")
-depends=("zoxide" "tmux")
+depends=("tmux")
 provides=('sesh')
 conflicts=('sesh')
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
 source_i686=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
 source=("${_pkgname}.sh")
-sha256sums_x86_64=('a7f5b821501e726bef763f4f1d76b7e31440a6072cbe78e75d6d05433894bb26')
-sha256sums_aarch64=('2480ef91e248fb55d716f64dbde170a64c3b36b9a88555277fd5ce826969b554')
-sha256sums_i686=('d410364c79f07d4e28ef81cdf53d4332093c4f5470dd4a8fb133714b3e9a1b09')
+sha256sums_x86_64=('c51a043c4ab7dd06ec842e10fdd86933aecfc77231772e50b4a5a7705b65bae0')
+sha256sums_aarch64=('dc039ea71eadc1e971139a626813670ef12555c5995e45f70277635c283a485d')
+sha256sums_i686=('31232c4660bdd6344edc710289d3905b4628c0955b76cf7c33a0f85c39bba88d')
 sha256sums=('a489db7885d8d21cbe9940e8e3ee4a54176f508bd83a0a75eaa10a494a09695a')
 
 package() {
