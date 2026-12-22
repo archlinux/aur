@@ -1,7 +1,7 @@
 pkgbase = zellij-no-mouse-resize-bin
 	pkgdesc = Zellij with advanced_mouse_actions also gating pane mouse resize
 	pkgver = 0.46.1.r1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://zellij.dev
 	arch = x86_64
 	license = MIT
