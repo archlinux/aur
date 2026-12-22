@@ -1,7 +1,7 @@
 # Maintainer: Omansh Krishn omansh@duck.com
 
 pkgname=materialious-bin
-pkgver=1.19.14
+pkgver=1.19.16
 pkgrel=1
 pkgdesc='Modern material design for Invidious'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=(!debug)
 
 source_x86_64=("materialious-${pkgver}-x86_64.deb::${url}/releases/download/${pkgver}/Materialious-linux-amd64.deb")
 source_aarch64=("materialious-${pkgver}-aarch64.deb::${url}/releases/download/${pkgver}/Materialious-linux-arm64.deb")
-sha256sums_x86_64=('7752b48cdfc31479fb77281d2650a3945b71e31254f4eeeb9b4680d2f9e07a46')
-sha256sums_aarch64=('78157a630a74604daddd6cf941947ee57da90fbbc03f9eeb3437d9d1db02728b')
+sha256sums_x86_64=('8c8232f6fb7f156cc50fe06a771d3310401eb3e617497ea9adab004b545759f0')
+sha256sums_aarch64=('8930e4f91c657888d39c4b8968bbae7448ede3b6c23639619d0f82f607653795')
 
 package() {
 
