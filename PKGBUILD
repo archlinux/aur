@@ -1,9 +1,9 @@
 _name=webcord
 pkgname=${_name}-bin
-pkgver=4.14.0
+pkgver=5.0.3
 pkgrel=1
 pkgdesc='A Discord client implemented directly without Discord API (binary release)'
-arch=('x86_64' 'aarch64' 'armv7h')
+arch=('x86_64' 'aarch64')
 url="https://github.com/SpacingBat3/WebCord"
 license=('MIT')
 provides=("${_name}")
@@ -38,28 +38,19 @@ depends=(
 )
 
 _get_source() {
-    echo -n "${url}/releases/download/v${pkgver}/${_name}-${pkgver}-1.${1}.rpm"
+    echo -n "${url}/releases/download/v${pkgver}/${_name}_${pkgver}_${1}.deb"
 }
 
 source=('flags.sh')
-source_x86_64=("$(_get_source x86_64)")
+source_x86_64=("$(_get_source amd64)")
 source_aarch64=("$(_get_source arm64)")
-source_armv7h=("$(_get_source armv7hl)")
 
 sha256sums=('d83693ffd8034c21030262ac00ce529c8da7b0196ea4b4eb2168861fc2657a2a')
-sha256sums_x86_64=('e4e96656b3b0f5a6954022c47bbd4af48f49f0838f37ac290ff80ae4f76123ea')
-sha256sums_aarch64=('e6b81390131c2dfd515ead0dee0f67f1d1ed40134e74e67fc52475171f6ac1d6')
-sha256sums_armv7h=('939bdd8d000fbac87cdb8e9e7b2e993691057f12115782440a0b551384b7267b')
-
-noextract=(
-    "${source_x86_64[0]##*/}"
-    "${source_aarch64[0]##*/}"
-    "${source_armv7h[0]##*/}"
-)
+sha256sums_x86_64=('9a1f17557487574a1b53dc5a1a8af0be4f30db63f8e32143d99386a757aa5060')
+sha256sums_aarch64=('42839f3248bf6038c88e91c6b2004113c22290acb8e69bfa5926e8c35f8e78c8')
 
 package() {
-    local sname="source_${CARCH}"
-    bsdtar -xf "${!sname[0]##*/}" \
+    bsdtar -xf 'data.tar.xz' \
         -C "${pkgdir}" \
         --exclude="usr/lib/.build-id" \
         --exclude="usr/bin" \
