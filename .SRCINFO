@@ -19,7 +19,7 @@ pkgbase = saturn-dev-bin
 	depends = hicolor-icon-theme
 	provides = saturnmusic
 	conflicts = saturn-dev-git
-	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.4-dev.77/saturn-dev-4.0.4+77-linux-dev.77.deb
-	sha256sums = dd7254fe39743d9bd5a92686f9a7aa89542674e52fa481f4c85c8f420647b7fb
+	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.4-dev.83/saturn-dev-4.0.4+83-linux-dev.83.deb
+	sha256sums = c64e3f8533cf179d146719f6bfd1ee5b5a5acab16c6a48923c2da08a7f0fd4d4
 
 pkgname = saturn-dev-bin

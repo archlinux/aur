@@ -3,7 +3,7 @@
 _pkgname=saturn-dev
 pkgname=${_pkgname}-bin
 pkgver=4.0.4
-_dev_rel=77
+_dev_rel=83
 pkgrel=1
 pkgdesc="Cross-platform deezer, SoundCloud, YouTube Music & Neurokaraoke client made in Flutter - Dev Version"
 arch=('x86_64')
@@ -28,7 +28,7 @@ conflicts=('saturn-dev-git')
 
 source=( "${url}/releases/download/v${pkgver}-dev.${_dev_rel}/saturn-dev-${pkgver}+${_dev_rel}-linux-dev.${_dev_rel}.deb" )
 
-sha256sums=('dd7254fe39743d9bd5a92686f9a7aa89542674e52fa481f4c85c8f420647b7fb')
+sha256sums=('c64e3f8533cf179d146719f6bfd1ee5b5a5acab16c6a48923c2da08a7f0fd4d4')
 
 package() {
 	cd "${srcdir}"
