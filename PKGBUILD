@@ -8,7 +8,7 @@ arch=('x86_64')
 url='https://github.com/docker/mcp-gateway'
 license=('MIT')
 depends=('glibc')
-makedepends=('go>=2:1.24')
+makedepends=('go>=2:1.26.10')
 optdepends=('docker: for Docker Engine container operations')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/docker/mcp-gateway/archive/v${pkgver}.tar.gz")
 sha256sums=('75929fedab2ea821a0b87b34a67a8f79b280c6e6c527253a38fa6670305aaaa9')
