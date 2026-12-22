@@ -1,6 +1,6 @@
 pkgbase = reminal
 	pkgdesc = Access the windows, desktops and terminals of your machines from any browser
-	pkgver = 3.22.80
+	pkgver = 3.22.82
 	pkgrel = 1
 	url = https://github.com/harshalgajjar/Reminal
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = reminal
 	makedepends = go
 	depends = glibc
 	options = !debug
-	source = reminal-3.22.80.tar.gz::https://github.com/harshalgajjar/Reminal/archive/v3.22.80.tar.gz
-	sha256sums = 0759bf0649e7b459e5fbb3d85dd1d71c68fe9485ea91bc3ca1cf7c3efe47ddce
+	source = reminal-3.22.82.tar.gz::https://github.com/harshalgajjar/Reminal/archive/v3.22.82.tar.gz
+	sha256sums = a9ca9319afe2da377ac7be30874d3c0c212f1022a49c8cd0489c53910bd556c8
 
 pkgname = reminal
