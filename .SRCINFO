@@ -1,6 +1,6 @@
 pkgbase = hyperframes
 	pkgdesc = Render HTML, CSS and JavaScript to video with a local CLI and agent skills
-	pkgver = 0.10.58
+	pkgver = 0.10.60
 	pkgrel = 1
 	url = https://github.com/heygen-com/hyperframes
 	arch = x86_64
@@ -11,14 +11,14 @@ pkgbase = hyperframes
 	depends = chromium
 	depends = ffmpeg
 	optdepends = pi: load the bundled skills with pi install /usr/share/hyperframes
-	noextract = hyperframes-0.10.58.tgz
+	noextract = hyperframes-0.10.60.tgz
 	options = !strip
 	options = !debug
-	source = https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.58.tgz
-	source = hyperframes-agent-plugin-0.10.58.zip::https://github.com/heygen-com/hyperframes/releases/download/v0.10.58/hyperframes-agent-plugin.zip
+	source = https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.60.tgz
+	source = hyperframes-agent-plugin-0.10.60.zip::https://github.com/heygen-com/hyperframes/releases/download/v0.10.60/hyperframes-agent-plugin.zip
 	source = system-packages.patch
-	sha256sums = 1574a4feab74b21d2cfa7ce3c7438da2f6600aed198b21272d6af2e6df130be1
-	sha256sums = eb00cb5b0ce2e8fe9583a827172b03cf087729c864aaf665257436ec5e338326
+	sha256sums = 6b2399c7de811fdeafe165c2ed72613bc1bbeb04357b0df90c61da5da7811054
+	sha256sums = 51772379d9fa812fceb006181f83d01b051730d67ce1e6701ced9d729793c2e6
 	sha256sums = 0b060ab9a993a6532c5eae105e1ae1600293c3e75534f8b7f7b62fa1bd1c15a6
 
 pkgname = hyperframes
