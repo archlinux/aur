@@ -1,6 +1,6 @@
 # Maintainer: David Morais <david@davidmorais.com>
 pkgname=gitmoire-bin
-pkgver=1.1.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='Gitmoire desktop Git client (official Linux binary)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 source=('LICENSE'
         "https://github.com/davidsmorais/gitmoire/releases/download/v${pkgver}/gitmoire_${pkgver}_amd64.deb")
 sha256sums=('267ab8fadb162e0df4382eaa8880237b5cdbaaecec444239d0d7d1c34bf55a87'
-            'ed19c787cb0b3ddbbc6ce8eebb3f3729b4bc967780b92335d4d28b6835cf01e2')
+            'e5253141ec4de612c1f2d209f0c04e189c5d9b64b9fe1ce0909f84b9439d8147')
 package() {
   bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
   test -x "$pkgdir/usr/bin/gitmoire" || return 1
