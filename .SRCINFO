@@ -1,6 +1,6 @@
 pkgbase = miyu-agent-desktop
 	pkgdesc = An agent harness that's user-friendly, RAM-efficient, good-looking and extensible.
-	pkgver = 2026.12.4
+	pkgver = 2026.12.5
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = miyu-agent-desktop
 	depends = glib2
 	depends = glibc
 	depends = gcc-libs
-	provides = miyu-core=2026.12.4
-	provides = miyu-webui=2026.12.4
-	provides = miyu-applet=2026.12.4
+	provides = miyu-core=2026.12.5
+	provides = miyu-webui=2026.12.5
+	provides = miyu-applet=2026.12.5
 	provides = miyu-core=2026.11.0rc6
 	provides = miyu-core=2026.11.0rc7
 	provides = miyu-core=2026.11.0rc8
@@ -29,17 +29,17 @@ pkgbase = miyu-agent-desktop
 	replaces = miyu-applet
 	options = !strip
 	options = !debug
-	source_x86_64 = miyu-core-2026.12.4-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/miyu-core-2026.12.4-linux-x86_64.tar.gz
-	source_x86_64 = miyu-webui-2026.12.5-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/webui-2026.12.5-linux-x86_64.tar.gz
-	source_x86_64 = miyu-applet-2026.12.4-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/miyu-applet-2026.12.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 7d0ac4e965c90f93f27318ea35b05862f73521d92ad04e1ab2db26f86f7172ff
-	sha256sums_x86_64 = 799f5ef3c2942445180c96450b3d34c62b31139449ac3685f010d50e76cc91c9
-	sha256sums_x86_64 = 6864686192ec13e5854967a31faaa2c50a594f701b9db2519eaa6da2028606c0
-	source_aarch64 = miyu-core-2026.12.4-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/miyu-core-2026.12.4-linux-aarch64.tar.gz
-	source_aarch64 = miyu-webui-2026.12.5-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/webui-2026.12.5-linux-aarch64.tar.gz
-	source_aarch64 = miyu-applet-2026.12.4-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.4/miyu-applet-2026.12.4-linux-aarch64.tar.gz
-	sha256sums_aarch64 = d2442127894c157d233c61c6a11402db5ccfab8a99d9f893f1d89bcdfa0d5098
-	sha256sums_aarch64 = 4d1efb5a606f9c6da29a49df897de923737f3494c2a0d3b751ddd01056e74530
-	sha256sums_aarch64 = 06d2c2a6e12404e11bec9065839eb579fd08370c1ed871363acad6d5a866860b
+	source_x86_64 = miyu-core-2026.12.5-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/miyu-core-2026.12.5-linux-x86_64.tar.gz
+	source_x86_64 = miyu-webui-2026.12.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/webui-2026.12.6-linux-x86_64.tar.gz
+	source_x86_64 = miyu-applet-2026.12.5-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/miyu-applet-2026.12.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a2dbf1f1cd3d4a1d1ab949a27deef5e296cb10e568014673a4fa5aec78a3af57
+	sha256sums_x86_64 = c91bcf010b656c64182217fba74c7896d4c4210c57508626e0fa86d28bb33b73
+	sha256sums_x86_64 = 0f8ef780ef8ddaab662961a8c834feb004c9339f8b7730c9d5fcb17bfbba0fa3
+	source_aarch64 = miyu-core-2026.12.5-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/miyu-core-2026.12.5-linux-aarch64.tar.gz
+	source_aarch64 = miyu-webui-2026.12.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/webui-2026.12.6-linux-aarch64.tar.gz
+	source_aarch64 = miyu-applet-2026.12.5-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.5/miyu-applet-2026.12.5-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 72edb1c3e1662f9e78d66bec6b76dba2ed105038652f8d32849b4c3e26f3b8e4
+	sha256sums_aarch64 = ba11246df9614184a0b820e88ca638a6075613e16d512d908897f4576431565f
+	sha256sums_aarch64 = b95c1346974db845fac295cbb9c33985a5a8f7846934c050a444d938b4261356
 
 pkgname = miyu-agent-desktop
