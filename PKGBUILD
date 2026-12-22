@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=pi-env
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 pkgdesc="Remote execution environment daemon for Pi"
 arch=('x86_64' 'aarch64')
