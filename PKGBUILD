@@ -1,7 +1,7 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=marqueeplayer-bin
-pkgver=2026.12.20.1
-pkgrel=2
+pkgver=2026.12.22.1
+pkgrel=1
 pkgdesc="Music player for local libraries, Plex and Subsonic, with a focus on album art (prebuilt)"
 arch=('x86_64')
 url="https://github.com/OffbeatDX/MarqueePlayer"
@@ -19,9 +19,9 @@ _id=app.marqueeplayer.MarqueePlayer
 _image="MarqueePlayer-$pkgver-$CARCH.AppImage"
 source=("$url/releases/download/v$pkgver/$_image")
 noextract=("$_image")
-sha256sums=('a81471cccdddee2ef24f1255da9d7ccbb17cb00fd5992c597a25c4ae9d2591f4')
+sha256sums=('b4e0edddb03d75e1331b065e938043938071fc42d3fb249359e7fc5b9a1536c6')
 source+=("${source[0]}.asc")
-sha256sums+=('45d0c69c3fd7ec0fd9bf83f5e59d7cfa0d8b387ef8e2862ba9f7020fb5d9a7a5')
+sha256sums+=('bdf191d3e09e2a492f0705ab9c919f3c5039d7c4fb4532e46cab2910ecbecc3f')
 validpgpkeys=('48B1E7E2F80F65B91B57693907B235974CFD7C23')
 
 prepare() {

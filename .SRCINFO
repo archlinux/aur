@@ -1,7 +1,7 @@
 pkgbase = marqueeplayer-bin
 	pkgdesc = Music player for local libraries, Plex and Subsonic, with a focus on album art (prebuilt)
-	pkgver = 2026.12.20.1
-	pkgrel = 2
+	pkgver = 2026.12.22.1
+	pkgrel = 1
 	url = https://github.com/OffbeatDX/MarqueePlayer
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -27,15 +27,15 @@ pkgbase = marqueeplayer-bin
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
 	optdepends = pipewire-audio: PipeWire playback and device selection
 	optdepends = vulkan-icd-loader: Vulkan rendering when OpenGL is unavailable
-	provides = marqueeplayer=2026.12.20.1
+	provides = marqueeplayer=2026.12.22.1
 	conflicts = marqueeplayer
-	noextract = MarqueePlayer-2026.12.20.1-x86_64.AppImage
+	noextract = MarqueePlayer-2026.12.22.1-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/OffbeatDX/MarqueePlayer/releases/download/v2026.12.20.1/MarqueePlayer-2026.12.20.1-x86_64.AppImage
-	source = https://github.com/OffbeatDX/MarqueePlayer/releases/download/v2026.12.20.1/MarqueePlayer-2026.12.20.1-x86_64.AppImage.asc
+	source = https://github.com/OffbeatDX/MarqueePlayer/releases/download/v2026.12.22.1/MarqueePlayer-2026.12.22.1-x86_64.AppImage
+	source = https://github.com/OffbeatDX/MarqueePlayer/releases/download/v2026.12.22.1/MarqueePlayer-2026.12.22.1-x86_64.AppImage.asc
 	validpgpkeys = 48B1E7E2F80F65B91B57693907B235974CFD7C23
-	sha256sums = a81471cccdddee2ef24f1255da9d7ccbb17cb00fd5992c597a25c4ae9d2591f4
-	sha256sums = 45d0c69c3fd7ec0fd9bf83f5e59d7cfa0d8b387ef8e2862ba9f7020fb5d9a7a5
+	sha256sums = b4e0edddb03d75e1331b065e938043938071fc42d3fb249359e7fc5b9a1536c6
+	sha256sums = bdf191d3e09e2a492f0705ab9c919f3c5039d7c4fb4532e46cab2910ecbecc3f
 
 pkgname = marqueeplayer-bin
