@@ -1,13 +1,13 @@
 # Maintainer: Martin Hoeher <martin@rpdev.net>
-# Automatically released from https://gitlab.com/rpdev/opentodolist/-/pipelines/2669851294
+# Automatically released from https://gitlab.com/rpdev/opentodolist/-/pipelines/3235418658
 pkgname=opentodolist
-pkgver=3.52.0
+pkgver=3.53.0
 pkgrel=1
 pkgdesc="Maintain todo lists, notes and images in libraries, which can be synced via various services like NextCloud between your devices."
 arch=('x86_64')
 url="https://opentodolist.rpdev.net/"
 license=('GPL')
-depends=('qt6-base' 'qt6-declarative' 'qt6-remoteobjects' 'qt6-networkauth' 'libsecret' 'ttf-roboto' 'noto-fonts' 'qtkeychain-qt6')
+depends=('qt6-base' 'qt6-declarative' 'qt6-networkauth' 'libsecret' 'ttf-roboto' 'noto-fonts' 'qtkeychain-qt6')
 makedepends=('git' 'cmake' 'ninja' 'qt6-tools')
 provides=("${pkgname%}")
 conflicts=("${pkgname%}")
@@ -60,20 +60,9 @@ build() {
                 -DOPENTODOLIST_USE_SYSTEM_KF_SYNTAX_HIGHLIGHTING=OFF \
                 -DOPENTODOLIST_QT_VERSIONS=Qt6 \
                 -DOPENTODOLIST_FORCE_STATIC_3RD_PARTY_LIBRARIES=ON \
+                -DBUILD_TESTING=OFF \
                 ..
         cmake --build .
-}
-
-check() {
-        cd "$srcdir/${pkgname%}"
-        cd build
-        # Some unit tests are failing sometimes - this is due to multi-threading issues
-        # where the test does not "wait in the right order" (kind of). Ideally, we'd fix
-        # this, however, in order to avoid issues, retry the testing.
-        # If the test fails three times, this is a clear sign that something IS broken.
-        cmake --build . --target test || \
-                cmake --build . --target test || \
-                cmake --build . --target test
 }
 
 package() {

@@ -1,6 +1,6 @@
 pkgbase = opentodolist
 	pkgdesc = Maintain todo lists, notes and images in libraries, which can be synced via various services like NextCloud between your devices.
-	pkgver = 3.52.0
+	pkgver = 3.53.0
 	pkgrel = 1
 	url = https://opentodolist.rpdev.net/
 	arch = x86_64
@@ -11,7 +11,6 @@ pkgbase = opentodolist
 	makedepends = qt6-tools
 	depends = qt6-base
 	depends = qt6-declarative
-	depends = qt6-remoteobjects
 	depends = qt6-networkauth
 	depends = libsecret
 	depends = ttf-roboto
@@ -19,7 +18,7 @@ pkgbase = opentodolist
 	depends = qtkeychain-qt6
 	provides = opentodolist
 	conflicts = opentodolist
-	source = opentodolist::git+https://gitlab.com/rpdev/opentodolist.git#commit=4156e2ccbab47ae8d376be982710fe6974ea2af7
+	source = opentodolist::git+https://gitlab.com/rpdev/opentodolist.git#commit=01631553920c8f37886e77f406e3b78c9557d361
 	md5sums = SKIP
 
 pkgname = opentodolist
