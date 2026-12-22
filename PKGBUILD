@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=thorn-bin
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 pkgdesc='Package manager and build system with JavaScript recipes'
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=("thorn=${pkgver}")
 conflicts=('thorn')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/thorn-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('9d736bf4199cd9797a7e51a10bbac35b0ef353d3dc6c8fe8109d63ac897304a8')
+sha256sums_x86_64=('5ceeaced8a63bdb1a9b1993837beda331dd2a936660371c3a00e46ac7a8d21ee')
 
 package() {
 	install -Dm755 "${srcdir}/thorn-${pkgver}-linux-x64/thorn" "${pkgdir}/usr/bin/thorn"
