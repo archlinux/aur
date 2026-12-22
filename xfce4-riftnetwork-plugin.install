@@ -1,0 +1,14 @@
+_note() {
+  echo "=> Reload your Xfce panel to load the plugin:"
+  echo "     xfce4-panel -r"
+  echo "=> If you upgraded from xfce4-riftcombined-plugin, remove the old"
+  echo "   panel items and re-add 'Rift Wi-Fi' and 'Rift Bluetooth'."
+}
+
+post_install() {
+  _note
+}
+
+post_upgrade() {
+  _note
+}
