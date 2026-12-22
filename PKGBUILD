@@ -3,7 +3,7 @@
 _pkgauthor=benhoyt
 _pkgname=goawk
 pkgname=${_pkgname}-bin
-pkgver=1.33.0
+pkgver=1.34.0
 pkgrel=1
 pkgdesc="A POSIX-compliant AWK interpreter written in Go, with CSV support"
 arch=('x86_64' 'i686' 'aarch64')
@@ -18,9 +18,9 @@ conflicts=("${_pkgname}")
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_v${pkgver}_linux_${_barch[0]}.tar.gz")
 source_i686=("${url}/releases/download/v${pkgver}/${_pkgname}_v${pkgver}_linux_${_barch[1]}.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_v${pkgver}_linux_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('c45333fc9963aa8e954e459bc2ffd77d4efdbd4e60e037675727fc7ed5b53df8')
-sha256sums_i686=('d71b5594c390b33db63d35bd428ae615201634c71bef4460413ed1dcc889b485')
-sha256sums_aarch64=('16e82ef66061650036dc41b2048d3fb4a3d767fd7f7bb64ec1d13e2bb0902abb')
+sha256sums_x86_64=('ac428732d6abf42d4129829cd180e6b3d42ad8d42e8344571d04415c6a9fa2cf')
+sha256sums_i686=('8c5aba8fd7dc4cdb6567bed1f66da9b1d9c396e5ce676556c124f5d4fcf2489e')
+sha256sums_aarch64=('2239a62bed25b57c64f29b6884e9bb9d8a32627f665da6ed7e024769f7271743')
 
 
 package() {
