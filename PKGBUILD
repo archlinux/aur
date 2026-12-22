@@ -7,7 +7,7 @@
 
 pkgname=gutcheck-bin
 _appname=GutCheck
-pkgver=0.37.1
+pkgver=0.38.1
 pkgrel=1
 pkgdesc='Check the health of every git repo in a folder: CI, PRs, branches, uncommitted work and more'
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 source=("$_appname-$pkgver-x86_64.AppImage::$url/releases/download/v$pkgver/$_appname-$pkgver-x86_64.AppImage"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/asafelobotomy/gutcheck/v$pkgver/LICENSE")
 noextract=("$_appname-$pkgver-x86_64.AppImage")
-sha256sums=('4841052296a2cf4540d171eab16a17a77bdeaff6f2b2d35bb15f745c04225693'
+sha256sums=('b4ac6b1a93d485c984451ab3c0d482c6219d680bf8d90c6ee96a5da14993a7b0'
             'b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b')
 
 prepare() {
@@ -57,6 +57,10 @@ package() {
   # uQ Settings' GutCheck page (Apps > GutCheck), since 0.31.0.
   if [[ -d squashfs-root/resources/uq/pages/gutcheck ]]; then
     install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/gutcheck" squashfs-root/resources/uq/pages/gutcheck/*
+  fi
+  # What GutCheck's problem codes mean, for uQ's Settings > Problems.
+  if [[ -d squashfs-root/resources/uq/diag ]]; then
+    install -Dm644 -t "$pkgdir/usr/share/uq/diag" squashfs-root/resources/uq/diag/*.toml
   fi
   # Dolphin's right-click Git menu (fetch, pull, push), since 0.34.0. uQportal skips it.
   if [[ -f squashfs-root/resources/desktop/dolphin/gutcheck-git.desktop ]]; then
