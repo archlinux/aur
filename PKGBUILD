@@ -3,7 +3,7 @@
 # Contributor: syntheit <daniel@matv.io>
 
 pkgname=tagspaces
-pkgver=6.15.1
+pkgver=6.15.2
 pkgrel=1
 pkgdesc="Offline file organizer and browser with tagging support"
 arch=('any')
@@ -14,7 +14,7 @@ depends=('bash' "${_electron}")
 makedepends=('gendesk' 'git' 'libxcrypt-compat' 'npm')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tagspaces/tagspaces/archive/v${pkgver}.tar.gz"
         "${pkgname}.sh")
-sha256sums=('0e14967ae94f72c9ded902f5a0edc758bdd7681ac27ce14a595cde5607da7588'
+sha256sums=('5e67ff14cfc4f05d4fd65c0fbe5ffa81d06ee622146a8d188098a11b627148e3'
             '3ece307810a9e0acedb73bb422a58233b9d0933ebfd125db6064b5ea4723a60f')
 
 prepare() {
