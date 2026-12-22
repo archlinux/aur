@@ -2,7 +2,7 @@
 
 pkgname=audio-tagger-git
 _pkgname=audio-tagger
-pkgver=0.1.0_r0_g8f47eb5
+pkgver=0.1.0_r1_gd047e6e
 pkgrel=1
 pkgdesc='Tag editor for audio files in the style of Mp3tag, with a command line tool (git version)'
 arch=('x86_64' 'aarch64')
