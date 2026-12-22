@@ -3,7 +3,7 @@
 pkgname=framely
 # NOTE: o workflow do AUR (.github/workflows/aur.yml) define pkgver e sha256sums a partir da
 # tag da release; edite à mão só para um teste local.
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Captura, anotação e gravação de tela para X11 e Wayland (niri, GNOME, KDE, wlroots)"
 arch=('x86_64' 'aarch64')
@@ -20,12 +20,13 @@ optdepends=(
     'grim: captura de tela em compositores wlroots'
     'spectacle: captura de tela no KDE Plasma (Wayland)'
     'cups: impressão (lp, lpstat)'
+    'wf-recorder: gravação de tela no Wayland (niri, sway, Hyprland)'
     'libpulse: áudio do gravador de tela (parecord, pactl)'
     'libcanberra: som ao capturar'
     'xdg-utils: abrir pastas e links'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c58df7465dc9aa71696e52e3eb15126c7da9b34b64741edd9dec3bf486289017')
+sha256sums=('16a681e61124b793951cac52656aaf5c67f52ba84b4df1ea83e4d5718d0b80e1')
 
 prepare() {
     cd "$pkgname-$pkgver"
