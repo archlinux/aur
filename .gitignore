@@ -11,5 +11,4 @@
 !cuda.sh
 !cuda.install
 !cuda.conf
-!cuda-findgllib_mk.diff
 !*.pc
