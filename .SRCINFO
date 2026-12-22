@@ -1,11 +1,11 @@
 pkgbase = remya-launcher-bin
 	pkgdesc = Application launcher and clipboard history for Hyprland
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-launcher
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
-	depends = remya-core>=0.5.0
+	depends = remya-core>=0.6.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = fontconfig
@@ -27,11 +27,11 @@ pkgbase = remya-launcher-bin
 	optdepends = ttf-jetbrains-mono: default monospace font
 	optdepends = noto-fonts-emoji: default emoji font
 	optdepends = noto-fonts-cjk: default CJK fonts
-	provides = remya-launcher=0.3.0
+	provides = remya-launcher=0.4.0
 	conflicts = remya-launcher
 	conflicts = remya-launcher-git
 	options = !strip
-	source = remya_launcher-0.3.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-launcher/releases/download/v0.3.0/remya_launcher-0.3.0-linux-x86_64.tar.zst
-	sha256sums = 4d1c3764ff9280c63a2ad29d40dc1412db40e5011cd1bf998a3b579557edd953
+	source = remya_launcher-0.4.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-launcher/releases/download/v0.4.0/remya_launcher-0.4.0-linux-x86_64.tar.zst
+	sha256sums = 97b83de81d2e2017a76ff2271623a5e573608d5c6a12e472e4886e0fb04e5910
 
 pkgname = remya-launcher-bin
