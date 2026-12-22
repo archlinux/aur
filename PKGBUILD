@@ -2,19 +2,19 @@
 # Installs the prebuilt tailor binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tailor-bin
 _app=tailor
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hyprland' 'fontconfig' 'xdg-utils')
-optdepends=('hyprsunset: night light' 'qt6ct: Qt apps follow the Qt settings' 'kvantum: Kvantum themes for Qt apps' 'ddcutil: brightness of external screens')
+optdepends=('hyprsunset: night light' 'qt6ct: Qt apps follow the Qt settings' 'kvantum: Kvantum themes for Qt apps' 'ddcutil: brightness of external screens' 'networkmanager: IP addresses and DNS')
 provides=('soroi-tailor')
 conflicts=('soroi-tailor' 'tailor')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('41dbc1ad972e381bec8c2c24d9e086c55b2994825cc5d10b808942493324cd93')
+sha256sums_x86_64=('6acc4cf03105d2532847e6d405aa7f5887d6f90894f74f8a0b3789774772bd4e')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
