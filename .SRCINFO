@@ -1,6 +1,6 @@
 pkgbase = bioma-shell
 	pkgdesc = Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar
-	pkgver = 1.0.0beta105
+	pkgver = 1.0.0beta106
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Bioma
 	install = bioma-shell.install
@@ -9,7 +9,7 @@ pkgbase = bioma-shell
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = clang
-	depends = genoma>=0.1.45
+	depends = genoma>=0.1.46
 	depends = genoma<0.2.0
 	depends = python
 	depends = python-dateutil
@@ -61,6 +61,7 @@ pkgbase = bioma-shell
 	optdepends = stroma: the suite's own compositor (AUR; the greeter in it from 0.1.0-beta.2)
 	optdepends = rizoma: the suite's file manager, and every program's Open and Save dialog from the first login (AUR, 1.2.0 or later)
 	optdepends = floema: the suite's terminal (AUR)
+	optdepends = meristema: the suite's calculator, which a sum in the launcher goes on in (AUR)
 	optdepends = whisper-cpp: dictation, the engine
 	optdepends = ggml-vulkan: dictation on the GPU; without it, the CPU
 	optdepends = whisper.cpp-model-large-v3-turbo-q5_0: dictation, the model (AUR)
@@ -72,7 +73,7 @@ pkgbase = bioma-shell
 	optdepends = wl-screenrec: screen recording in the capture cell (AUR)
 	options = !lto
 	backup = etc/xdg/autostart/bioma.desktop
-	source = bioma-shell-1.0.0beta105.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.105.tar.gz
-	sha256sums = 95f8030b59cd262eecfe4d9a504c546cd7700e20706dbdc27871af78dd1819a0
+	source = bioma-shell-1.0.0beta106.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.106.tar.gz
+	sha256sums = 31e8b829e693d7cbd4a83c7ddf3f3d495392e1293c102067b257712c1d3b0399
 
 pkgname = bioma-shell
