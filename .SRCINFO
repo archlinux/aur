@@ -1,6 +1,6 @@
 pkgbase = bazel-diff-git
 	pkgdesc = Determine impacted Bazel targets between two revisions (git version)
-	pkgver = r769.e27d771
+	pkgver = r777.a3655a5
 	pkgrel = 1
 	url = https://github.com/Tinder/bazel-diff
 	arch = x86_64
