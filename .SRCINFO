@@ -1,7 +1,7 @@
 pkgbase = kyocera_universal
 	pkgdesc = Kyocera Printing Package for many Kyocera printers (stripped of kdialog10).
 	pkgver = 10.1.20260709
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.kyocera.com/
 	arch = x86_64
 	arch = i686
@@ -21,6 +21,7 @@ pkgbase = kyocera_universal
 	depends = zlib
 	provides = kyocera-cups
 	conflicts = kyocera-cups
+	options = !debug
 	source = https://dam.kyoceradocumentsolutions.com/content/dam/gdam_dc/dc_global/executables/web/KyoceraLinuxPackages-20260709.tar.gz
 	sha256sums = 14235a8e4dbe9f2fdff481252e2cc64431f59a7dcf2497ef54852fb30211568f
 

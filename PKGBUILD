@@ -9,7 +9,7 @@
 
 pkgname=kyocera_universal
 pkgver=10.1.20260709
-pkgrel=2
+pkgrel=3
 
 major=$(cut -d '.' -f 1 <<< $pkgver)
 minor=$(cut -d '.' -f 2 <<< $pkgver)
@@ -33,6 +33,10 @@ depends=('cups-filters'
     'zlib')
 
 makedepends=('unzip' 'wget')
+
+# we have no debug symbols
+options=('!debug')
+
 provides=('kyocera-cups')
 conflicts=('kyocera-cups')
 
@@ -101,7 +105,7 @@ package() {
     local _ppd_dir=usr/share/kyocera${major}.${minor}/ppd${major}.${minor}
 
     # model based PPD directory (like gutenprint and foomatic)
-    _model_ppd_dir=${pkgdir}/usr/share/cups/model/kyocera
+    local _model_ppd_dir=${pkgdir}/usr/share/cups/model/kyocera
     mkdir -p ${_model_ppd_dir}
 
     # globbing for all PPDs
