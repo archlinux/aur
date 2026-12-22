@@ -2,7 +2,7 @@
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/wlroots0.20-vmwgfx
 pkgname=wlroots0.20-vmwgfx
 pkgver=0.20.3
-pkgrel=1
+pkgrel=2
 pkgdesc=Modular\ Wayland\ compositor\ library\ with\ a\ vmwgfx\ compatibility\ patch
 arch=(x86_64 )
 url=https://gitlab.freedesktop.org/wlroots/wlroots
@@ -28,6 +28,7 @@ _meson_options=(-Dwerror=false )
 _check_args=()
 _doc_files=()
 _license_files=(LICENSE )
+_share_dirs=()
 
 
 prepare() {
@@ -82,5 +83,15 @@ package() {
         fi
 
         install -Dm644 "${license_source}" "${pkgdir}/usr/share/licenses/${pkgname}/$(basename "${license_file}")"
+    done
+
+    local share_spec share_src share_dest share_source_dir
+    for share_spec in "${_share_dirs[@]}"; do
+        share_src="${share_spec%%:*}"
+        share_dest="${share_spec#*:}"
+        share_source_dir="${srcdir}/${share_src}"
+        [ -d "${share_source_dir}" ] || { printf 'Expected directory for share entry: %s\n' "${share_src}" >&2; return 1; }
+        install -dm755 "${pkgdir}${share_dest}"
+        cp -a "${share_source_dir}/." "${pkgdir}${share_dest}/"
     done
 }
