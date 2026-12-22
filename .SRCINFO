@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-protobuf
 	pkgdesc = Protocol Buffers - Google's data interchange format (mingw-w64)
-	pkgver = 37.0
+	pkgver = 37.1
 	pkgrel = 1
 	url = https://developers.google.com/protocol-buffers/
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = mingw-w64-protobuf
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz
-	sha256sums = d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d
+	source = https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz
+	sha256sums = 860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61
 
 pkgname = mingw-w64-protobuf
