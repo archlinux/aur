@@ -29,6 +29,7 @@ checkdepends=(
 _commit="ea572fa755dbd49fb52339043409fbd50a625600"
 # PowerShell's test of its DSC resource for profiles, which needs dsc and so is run here instead of
 # in the powershell package
+# version: only for the tests
 _pwshver=7.6.9
 _pwshtests="https://raw.githubusercontent.com/PowerShell/PowerShell/v$_pwshver/test/powershell/dsc"
 source=("$pkgname::git+$url#commit=$_commit"
