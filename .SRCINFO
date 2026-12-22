@@ -1,6 +1,6 @@
 pkgbase = python-mineru-vl-utils
 	pkgdesc = Utilities for MinerU vision-language models
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/opendatalab/MinerU
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = python-mineru-vl-utils
 	optdepends = python-transformers: local transformers VLM engine
 	optdepends = python-vllm-rocm-arch-bundle: ROCm vLLM engine
 	optdepends = python-accelerate: local transformers VLM engine
-	source = mineru_vl_utils-2.1.0.tar.gz::https://files.pythonhosted.org/packages/source/m/mineru_vl_utils/mineru_vl_utils-2.1.0.tar.gz
-	sha512sums = ff17fb1dd5c0f8639887e537ca1d20e66faf31a1348b2840ba294be732154a01fdaa736d850eea1d86ca46e4e4c04247a80a7a2ad7f2204df1906c96d925cbe0
+	source = mineru_vl_utils-2.1.1.tar.gz::https://files.pythonhosted.org/packages/source/m/mineru_vl_utils/mineru_vl_utils-2.1.1.tar.gz
+	sha512sums = d5e8c72b21228c9ca40bb684d0a91ff71a9502b28de7ef6fe3ff9f1a6939791bce4cd53a6956b2738cedd329fc3b1376153ac580410261fd29fda50ea585ffc7
 
 pkgname = python-mineru-vl-utils
