@@ -2,7 +2,7 @@
 
 pkgname=('verovio' 'python-verovio')
 pkgbase=verovio
-pkgver=6.4.1
+pkgver=6.5.0
 pkgrel=1
 pkgdesc="A music notation engraving library"
 arch=(x86_64)
@@ -11,17 +11,14 @@ license=('LGPL-3.0-only')
 depends=('gcc-libs' 'glibc')
 makedepends=('cmake' 'python-build' 'python-installer' 'python-scikit-build-core' 'python-wheel' 'swig')
 source=("https://github.com/rism-digital/verovio/archive/version-$pkgver/$pkgname-$pkgver.tar.gz"
-  no-assert.patch
   resource-path.patch
   system-swig.patch)
-sha256sums=('401e555ab19825d6843f662c8d4e40a310f0f63f349461d24b685d6e32209fbc'
-            'd7f93d7f995541ebd94cae6a972bf13db92d43680aa56018ebe7270400f52677'
+sha256sums=('9a95980411f71cbf13e6a6f96bbd799768445819c4f17e33708158d16c19b52a'
             '9e753f91b2da85dc7fb6e1fe36d8d3de85957ed91d331a1e4b65af121415b50f'
             '8b547b9bdaa0f9c3903bd7cb419d44f49aebd40d715e5fbe45a850db6d381cd9')
 
 prepare() {
   cd "$pkgbase-version-$pkgver"
-  patch -p1 -i "$srcdir/no-assert.patch"
   patch -p1 -i "$srcdir/resource-path.patch"
   patch -p1 -i "$srcdir/system-swig.patch"
 }
