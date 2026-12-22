@@ -1,7 +1,7 @@
 pkgbase = wine-osu-spectator-wow64
 	pkgdesc = A compatibility layer for running Windows programs, but with osu! specific patches (doesn't conflict with other Wine installations) (WoW64 version)
-	pkgver = 12.0.rc3.w0.s7f2b027
-	pkgrel = 1
+	pkgver = 12.0.rc3.w20.s7f2b027
+	pkgrel = 2
 	url = http://www.winehq.com
 	install = wine-wow64.install
 	arch = x86_64
@@ -114,9 +114,9 @@ pkgbase = wine-osu-spectator-wow64
 	source = Makefile.single
 	source = makedep-fix.patch
 	source = buildiswow64
-	source = wine::git+https://gitlab.winehq.org/wine/wine.git#commit=c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32
+	source = wine::git+https://gitlab.winehq.org/wine/wine.git#commit=8233e7e4bd1561efabb57705300cf413f03c2f64
 	source = lto-fixup.patch
-	source = git+https://github.com/whrvt/wine-osu-patches.git#tag=12-21-2026-c8cb7286-7f2b0278
+	source = git+https://github.com/whrvt/wine-osu-patches.git#tag=12-22-2026-8233e7e4-7f2b0278
 	source = wine-staging::git+https://github.com/wine-staging/wine-staging.git#commit=7f2b0278e9a7cba850e7756c5fc1b6bfbce3b575
 	sha512sums = 05e6d1148841b7844155e9992ad16fe8cfe924db4092a9aeb707d47551c63df5b6ba3a8036f8b70d1320b07ca11458a8bf614baf9f82542c96e7b72c48de6a8f
 	sha512sums = 59920a54e9bd8d1f73c15675f7df29829680b59f4d1c4fc74fe710e4b596fd6a96f3b43994eb5da0fd1e50299b0ada933c6f3796e1d0698febb7870995f7f266

@@ -14,9 +14,9 @@ _debug=false
 _generic_release=false
 
 ## real pkgrel is the eval one
-pkgver=12.0.rc3.w0.s7f2b027
+pkgver=12.0.rc3.w20.s7f2b027
 pkgrel=1
-eval pkgrel=1
+eval pkgrel=2
 
 ################################################################################################################################
 ################################################################################################################################
@@ -37,7 +37,7 @@ _disabled_staging=(winedevice-Default_Drivers mountmgr-DosDevices)
                    # some patches are known to cause performance issues with path/directory traversal
 
 ## main AUR version control setting, wine/staging base will be taken from this if custompatches=false (default)
-_patchbase_tag="12-21-2026-c8cb7286-7f2b0278"
+_patchbase_tag="12-22-2026-8233e7e4-7f2b0278"
 
 ## to use this, set this to true, create a "custompatches" folder in the top-level PKGBUILD directory, and place your patches there.
 ## the patches from the wine-osu-patches git repo will no longer be applied, but you can copy them to the
@@ -48,7 +48,7 @@ _custompatches=false
 ## (custompatches=true) uses wine/staging master if empty, uses given commit or tag if set
 ##                     (if you want to update them to current master, just set them empty)
 ## (custompatches=false) ignored and overwritten by upstream commits from patchbase repo
-_desired_wine_commit=c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32
+_desired_wine_commit=8233e7e4bd1561efabb57705300cf413f03c2f64
 _desired_staging_commit=7f2b0278e9a7cba850e7756c5fc1b6bfbce3b575
 
 ## (custompatches=true) ignore the _desired_wine_commit above and take the wine commit from the "upstream-commit" file in the staging repo
@@ -258,8 +258,9 @@ build32dir="${_where}/src/wine-32-build"
 _set_vars() {
   if [ -z "${_cc}" ]; then # try to avoid redundant work
     _fake_gnuc_flag="-fgnuc-version=5.99.99"
+    # use -Xclang, since plain -mllvm is also passed to clang's assembler, which can't load the plugin and errors out on .S files
     [[ "$(dirname "$(command -v clang)")" =~ ^(/usr|/bin|/sbin).* ]] && \
-      _polly_flags="-fplugin=/usr/lib/LLVMPolly.so -mllvm=-polly -mllvm=-polly-parallel -mllvm=-polly-omp-backend=LLVM -mllvm=-polly-vectorizer=stripmine"
+      _polly_flags="-fplugin=/usr/lib/LLVMPolly.so -Xclang -mllvm -Xclang -polly -Xclang -mllvm -Xclang -polly-parallel -Xclang -mllvm -Xclang -polly-omp-backend=LLVM -Xclang -mllvm -Xclang -polly-vectorizer=stripmine"
     _ccache="$(command -v ccache)"
     _stripprog="$(command -v strip)"
 
@@ -335,7 +336,7 @@ _set_vars() {
 
       if [ "${_use_clang}" = "true" ]; then
         makedepends+=(polly lld)
-        _extra_native_flags+=" ${_polly_flags:-} -rtlib=compiler-rt -unwindlib=libgcc -static-libgcc"
+        _extra_native_flags+=" -rtlib=compiler-rt -unwindlib=libgcc -static-libgcc"
         _extra_ld_flags+=" -rtlib=compiler-rt -unwindlib=libgcc -static-libgcc"
       else
         _extra_native_flags+=" -static-libgcc"
@@ -379,7 +380,6 @@ _set_vars() {
       _extra_cross_flags+=" -fmsc-version=1933 -ffunction-sections -fdata-sections"
       _extra_crossld_flags+=" -Wl,/FILEALIGN:4096,/OPT:REF,/OPT:ICF,/HIGHENTROPYVA:NO"
       [ "${_debug}" = "true" ] && { _extra_crossld_flags+=" -Wl,/DEBUG:DWARF"; _extra_cppflags+=" -DNO_COMPILER_EXCEPTIONS"; }
-      if [ "${_use_mingw}" = "msvc" ]; then _extra_cross_flags+=" ${_polly_flags:-}"; fi
     elif [ "${_use_mingw}" = "nomingw" ]; then
       _cross64="$(command -v gcc)"
       _crossxx64="$(command -v g++)"
@@ -419,6 +419,10 @@ _set_vars() {
     _CROSS_FLAGS=$(echo "${_CROSS_FLAGS}" | tr ' ' '\n' | awk '!seen[$0]++' | tr '\n' ' ' | sed 's/ $//')
     _LD_FLAGS=$(echo "${_LD_FLAGS}" | tr ' ' '\n' | awk '!seen[$0]++' | tr '\n' ' ' | sed 's/ $//')
     _CROSS_LD_FLAGS=$(echo "${_CROSS_LD_FLAGS}" | tr ' ' '\n' | awk '!seen[$0]++' | tr '\n' ' ' | sed 's/ $//')
+
+    # needs to be after the deduplication, which would remove the repeated -Xclang and -mllvm
+    if [ "${_use_clang}" = "true" ]; then _GCC_FLAGS+=" ${_polly_flags:-}"; fi
+    if [ "${_use_mingw}" = "msvc" ]; then _CROSS_FLAGS+=" ${_polly_flags:-}"; fi
 
     _compilerhash="$(md5sum "${_cc}" | cut -d ' ' -f 1),$(md5sum "${_cross64}" | cut -d ' ' -f 1),$(md5sum "${_cross32}" | cut -d ' ' -f 1)"
 
