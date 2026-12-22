@@ -1,7 +1,7 @@
 # Maintainer: Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
 # Contributor: dadav <33197631+dadav@users.noreply.github.com>
 pkgname=go2rtc
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 pkgdesc="Ultimate camera streaming application with support RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MP4, MJPEG, HomeKit, FFmpeg, etc."
 arch=('x86_64')
@@ -12,7 +12,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "go2rtc.tmpfiles"
         "go2rtc.service"
         "go2rtc.config")
-sha512sums=('b76089bdea3b1be1f68957436b9bd0558b602f5659af6b63abd7ae04c4e4f46d79fe08d30c468f4b400166eff74f49d8bfb66c8b6000912abde88f82a2db9581'
+sha512sums=('77ed689e49b20ffd29b0b988787ab234b425b49760b1a8ae4ac8dfb89743a8c35b42254b05a5a6ca9e78e6faa4b80efa01f7d1410fd76496b54001d9b2e27a59'
             '8b5c6138cbb4e65395f0f97c7efa12f6811b3a5f9694f855380405c8d00d1e0379281a016fb0877ad15db8fcb9e593d9764ccba1005569d83fed7d343ffd05b3'
             '45f2adc4a17f6cb0252c9cb25adaa8a32d4f198a4d8bc143e00ba185e4a7afd8e45fbb3ce5dbb9238a2f3a84721e1067b641cc6eb2b3a10db72b2f748a1e875f'
             'e4cc0dd32052816fe0aca009c7c1f295c42485951df6af1964725c19ae09d3c78eac7092e20a68c21ec0bf595afdd4bc16321e977729028dc9994f52d28f9128'
