@@ -1,0 +1,22 @@
+pkgbase = opentmux-git
+	pkgver = v0.2.r10.063963ef
+	pkgrel = 1
+	url = https://codeberg.org/opentmux/opentmux
+	arch = x86_64
+	license = BSD-2-Clause
+	license = BSD-3-Clause
+	license = ISC
+	makedepends = git
+	makedepends = lowdown
+	depends = glibc
+	depends = ncurses
+	depends = libevent
+	depends = libutempter
+	depends = systemd-libs
+	depends = libsixel
+	provides = tmux=v0.2.r10.063963ef
+	conflicts = tmux
+	source = git+https://codeberg.org/opentmux/opentmux.git
+	sha256sums = SKIP
+
+pkgname = opentmux-git
