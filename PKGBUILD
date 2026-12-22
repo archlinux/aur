@@ -1,10 +1,10 @@
 # Maintainer: Jochem Kuipers <jochem@kuipers.cc>
-# Template: the Release workflow fills 2026.12.19 and 8ad85e0f90d78f16cdbda4d132abe9d5dc72d19d2e864c2ab0e4e43c6a4fd315 and pushes the result to
+# Template: the Release workflow fills 2026.12.22 and dc7ed56ddd179dd493264ee2055a3d7a587fa3cafdde66c4be195def2ae5fb08 and pushes the result to
 # https://aur.archlinux.org/packages/steamrip-desktop-bin. Repacks the released .deb, so there is one
 # binary for every distro.
 pkgname=steamrip-desktop-bin
 _pkgname=steamrip-desktop
-pkgver=2026.12.19
+pkgver=2026.12.22
 pkgrel=1
 pkgdesc="Tray app that keeps a steamrip.com game library synced, installed, launched (Proton via umu) and updated"
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip') # the .NET single-file bundle must stay byte-for-byte intact
 source=("$_pkgname-$pkgver.deb::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}-1_amd64.deb")
-sha256sums=('8ad85e0f90d78f16cdbda4d132abe9d5dc72d19d2e864c2ab0e4e43c6a4fd315')
+sha256sums=('dc7ed56ddd179dd493264ee2055a3d7a587fa3cafdde66c4be195def2ae5fb08')
 
 package() {
     bsdtar -xOf "$_pkgname-$pkgver.deb" 'data.tar.*' | bsdtar -xf - -C "$pkgdir"
