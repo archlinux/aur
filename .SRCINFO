@@ -1,6 +1,6 @@
 pkgbase = kettu-bin
 	pkgdesc = All your coding agents, side by side in one window that looks good and feels right.
-	pkgver = 0.1.88
+	pkgver = 0.1.93
 	pkgrel = 1
 	url = https://www.kettu.sh
 	arch = aarch64
@@ -12,15 +12,15 @@ pkgbase = kettu-bin
 	depends = python-gobject
 	depends = git
 	depends = github-cli
-	provides = kettu=0.1.88
+	provides = kettu=0.1.93
 	conflicts = kettu
 	source = kettu.js
 	source = kettu.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = kettu-0.1.88-aarch64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.88/Kettu-arm64.AppImage
-	sha256sums_aarch64 = 62cefb3ac4a4f05f93266378e8101ab7a2d7ec8e3283c5cf350086f5c7ac1bfd
-	source_x86_64 = kettu-0.1.88-x86_64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.88/Kettu-x86_64.AppImage
-	sha256sums_x86_64 = 74cd2a97fb98a7ed00a5d5bee46f1813f5f215c2a1f697a9bc41fd4c25c32e18
+	source_aarch64 = kettu-0.1.93-aarch64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.93/Kettu-arm64.AppImage
+	sha256sums_aarch64 = dd2477f95a0dd73b7edb668632864b3f2494cfa07b3fc635b706ebdf761205a2
+	source_x86_64 = kettu-0.1.93-x86_64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.93/Kettu-x86_64.AppImage
+	sha256sums_x86_64 = 351fa42a861f5f521f8e5af77422253e0dcb6776dee67bf8283002a26decdba7
 
 pkgname = kettu-bin
