@@ -1,6 +1,6 @@
 pkgbase = kaggle-api
 	pkgdesc = Kaggle API CLI
-	pkgver = 2.2.5
+	pkgver = 2.2.6
 	pkgrel = 1
 	url = https://github.com/Kaggle/kaggle-api
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = kaggle-api
 	depends = python-protobuf
 	depends = python-packaging
 	depends = python-kagglesdk
-	source = https://files.pythonhosted.org/packages/source/k/kaggle/kaggle-2.2.5.tar.gz
-	sha256sums = edb4298fbfddbdfcf020072a8971bd335e247191ebb4ab70ee4c6d30f6ecb9fa
+	source = https://files.pythonhosted.org/packages/source/k/kaggle/kaggle-2.2.6.tar.gz
+	sha256sums = b791a0b238e7fb542695ac303d84f7a72919bb8a5d5c95c0232e4bbefa73649d
 
 pkgname = kaggle-api
