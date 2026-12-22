@@ -1,6 +1,6 @@
 pkgbase = plasma6-applets-ai-usage
 	pkgdesc = tideSI (formerly AI Usage Widget) - KDE Plasma 6 panel widget tracking AI usage quotas across multiple providers
-	pkgver = 4.1.6
+	pkgver = 4.1.7
 	pkgrel = 1
 	url = https://github.com/Muddyblack/tidesi
 	install = plasma6-applets-ai-usage.install
@@ -16,7 +16,7 @@ pkgbase = plasma6-applets-ai-usage
 	optdepends = kiro: Kiro monthly credit tracking
 	optdepends = antigravity: Antigravity/Google AI Studio quota tracking
 	optdepends = nodejs: run the antigravity-usage CLI for richer Antigravity data
-	source = plasma6-applets-ai-usage-4.1.6.tar.gz::https://github.com/Muddyblack/tidesi/archive/refs/tags/v4.1.6.tar.gz
-	sha256sums = 55c4971f31baa2d5c9f20bbf0219cbbfd2990394a92ef172bab2bdc048823216
+	source = plasma6-applets-ai-usage-4.1.7.tar.gz::https://github.com/Muddyblack/tidesi/archive/refs/tags/v4.1.7.tar.gz
+	sha256sums = 845a1f13bb5c4a9f6021c4a21bfe14c557a536eddb9872e333a031b491ef93b8
 
 pkgname = plasma6-applets-ai-usage
