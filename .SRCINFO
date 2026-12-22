@@ -1,6 +1,6 @@
 pkgbase = rustlens-bin
 	pkgdesc = Blazing-fast Rust Code Inspector for the Terminal
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/yashksaini-coder/Rustlens
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = rustlens-bin
 	provides = rustlens
 	conflicts = rustlens
 	options = !strip
-	source = README-0.2.1.md::https://raw.githubusercontent.com/yashksaini-coder/Rustlens/v0.2.1/README.md
-	source = LICENSE-0.2.1::https://raw.githubusercontent.com/yashksaini-coder/Rustlens/v0.2.1/LICENSE
-	sha256sums = 9e57a83d1d0358f19aca36d8c1763130f498eeeae5a22001c68d200044ce7a95
+	source = README-0.3.0.md::https://raw.githubusercontent.com/yashksaini-coder/Rustlens/v0.3.0/README.md
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/yashksaini-coder/Rustlens/v0.3.0/LICENSE
+	sha256sums = 4cc84d849aac80213ddb9af4b50438f2a98fe1a2d75e9a25ca38afc1b3a9fa5e
 	sha256sums = 68113f0f6c0e957164f5dbc1b2ef96b75c60264cc75e4ffbc1847d3bb3cd6f9f
-	source_x86_64 = rustlens-x86_64-0.2.1.tgz::https://github.com/yashksaini-coder/Rustlens/releases/download/v0.2.1/rustlens-linux-x86_64.tar.gz
-	sha256sums_x86_64 = d7c4d0e852de2468d6445ccd10de95b988573b5bda22f8184575ccd9548ccd8b
+	source_x86_64 = rustlens-x86_64-0.3.0.tgz::https://github.com/yashksaini-coder/Rustlens/releases/download/v0.3.0/rustlens-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f0f8b5f2945fb1950b5509eb074a94a2513d569560c54588973e864734b08316
 
 pkgname = rustlens-bin
