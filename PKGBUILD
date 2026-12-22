@@ -2,7 +2,7 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ optdepends=(
   "mpv: watch the LG TV's screen (beam tv peek)"
   "openssh: read LG Developer Mode's token (beam devmode fetch)"
   'qrencode: a QR code for the phone remote (beam web)'
-  'soco-cli: beam sonos commands beyond volume, mute and playback'
+  'soco-cli: extended beam sonos commands'
 )
 makedepends=('go')
 # Native fixtures use these; the installed program does not.
@@ -28,13 +28,13 @@ checkdepends=('jq' 'iproute2' 'openssl' 'dbus' 'git' 'nodejs' 'fish' 'zsh' 'proc
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fe9b2c2a4bf94d37d72c89f05dad876aa1713dd1655faf6450da479537cea895')
+sha256sums=('a6cd08a8bf4e76e67c2cf9cb2889d122229b63f0ac8c8b3a8d18a58536519159')
 
 build() {
   cd "$pkgname-$pkgver/core"
   # Arch's Go packaging guidelines: the system's flags, a PIE, no network
   export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
-  export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+  export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=vendor -modcacherw"
   go build -ldflags="-linkmode=external -X github.com/eyadsibai/beam-tv/core/internal/version.release=v$pkgver" -o beam ./cmd/beam
 }
 
