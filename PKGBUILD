@@ -2,12 +2,16 @@
 # Maintainer: Caroline Snyder <hirpeng@gmail.com>
 pkgbase=shelly-bin
 pkgname=('shelly-bin' 'shelly-flatpak-backend-bin')
-pkgver=3.4.3
+pkgver=3.4.4
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/Seafoam-Labs/Shelly-ALPM"
 license=('GPL-3.0-only')
 makedepends=('go-md2man' 'binutils')
+
+# libpearl is built by the release pipeline and bundled in the release
+# tarball as the dynamic pearl-1 core the prebuilt UI links against.
+_libpearl_ver=0.1.4
 # Declare the expected release variant and verify it against the shipped CLI.
 _shelly_libalpm=${SHELLY_LIBALPM:-true}
 case $_shelly_libalpm in
@@ -30,25 +34,32 @@ source=(
     'com.shellyorg.shelly.policy'
 )
 
-sha256sums=('14141b4890fec5c453652d2a059a5e57ba334d51bf4e2f2e13d4001d4118c994'
-            '602993bd945de98a514ee1522c4a480d92baf0d02a20c84556648409277b1386'
+sha256sums=('01ca6ca5f57f77c1db8d313399d99a69289e4883f2f4394b2e5029be7a83d64b'
+            'a2b85e85a609a7e54308d5cc4b1e1142c72d73679bd7ac7c2be6d7f58e29134b'
             'cfec9274ece30407404b3c41187c465c68f1a6017394ac31c0be937d06f8a850'
             '27eb0cf269296254f45c68c88a27b0e43817bb6107db8e7edb87ea030730bf25'
             '14822fabf00c21937d4df2e634d95e1c2d1666ec211ab9d0531f688909208f56'
-            '06369918798920c1e4dc199c514bf4c6c57a7ff2479d7b11bbaa3bb3a1eaf6db'
+            '8bad08acc2a96864610fca6154fece5ebb0020d46f983384927cc33a6064c58b'
             'b4b14fd51f4bcaf0c21fcec7a1afbf08ebd36fbc309d13d02853456a39f04f0b'
             '8152640d49126120d93f2ad63c36df485a7edeb9d2c9b665cec7a7c98a157406'
             '17ce8b6518c7141c0ff4089756bffe72ba51071bcac8addcb56170c206dc570d')
 
+_install_libpearl() {
+  install -d "${pkgdir}/usr/lib" "${pkgdir}/usr/share"
+  cp -a "${srcdir}/lib/"libpearl-1.so* "${pkgdir}/usr/lib/"
+  cp -a "${srcdir}/share/libpearl" "${pkgdir}/usr/share/"
+}
+
 package_shelly-bin() {
   pkgdesc="Shelly: A Modern Arch Package Manager (prebuilt binary)"
-  provides=("shelly=${pkgver}" "shelly-tui=${pkgver}")
-  conflicts=('shelly' 'shelly-git' 'shelly-tui' 'shelly-tui-git')
+  provides=("shelly=${pkgver}" "shelly-tui=${pkgver}" "libpearl=${_libpearl_ver}")
+  conflicts=('shelly' 'shelly-git' 'shelly-tui' 'shelly-tui-git' 'libpearl')
   backup=('etc/shellybuild.conf')
   depends=(
       "${_shelly_native_depends[@]}"
       'gtk4'
       'glib2'
+      'libpng'
       'sudo'
       'tar'
       'bash'
@@ -89,6 +100,10 @@ package_shelly-bin() {
 
   # Install Shelly.Gtk binary
   install -Dm755 "$srcdir/shelly-ui" "$pkgdir/usr/bin/shelly-ui"
+
+  # The dynamic pearl-1 core bundled in the release tarball, which the
+  # prebuilt UI links against.
+  _install_libpearl
 
   # Install Shelly-Notifications binary
   install -Dm755 "$srcdir/shelly-notifications" "$pkgdir/usr/bin/shelly-notifications"
