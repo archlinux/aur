@@ -1,6 +1,6 @@
 # Maintainer: Ron Brand <ronb1964@gmail.com>
 pkgname=tuxtalk
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="Voice dictation for Linux: hold a key, talk, and your words are typed for you"
 arch=('any')
@@ -35,7 +35,7 @@ install=tuxtalk.install
 source=("tuxtalk-${pkgver}.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v${pkgver}.tar.gz")
 # Set from the tagged archive once the release's tag exists (makepkg -g);
 # the tag doesn't exist when pkgver is bumped.
-sha256sums=('bf67ebf2209aca964c6c8013eebd3ee027ea978ab3d80771e3dd538efbfc0717')
+sha256sums=('78c655effa52ed07db23a4f32cd24c67597b399d6bdcb55609c76202ed30e867')
 
 build() {
     cd "TuxTalk-${pkgver}"

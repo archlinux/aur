@@ -1,6 +1,6 @@
 pkgbase = tuxtalk
 	pkgdesc = Voice dictation for Linux: hold a key, talk, and your words are typed for you
-	pkgver = 0.28.0
+	pkgver = 0.29.0
 	pkgrel = 1
 	url = https://tuxtalk.app/
 	install = tuxtalk.install
@@ -37,7 +37,7 @@ pkgbase = tuxtalk
 	conflicts = tuxtalk-appimage
 	conflicts = talktype-appimage
 	conflicts = talktype
-	source = tuxtalk-0.28.0.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v0.28.0.tar.gz
-	sha256sums = bf67ebf2209aca964c6c8013eebd3ee027ea978ab3d80771e3dd538efbfc0717
+	source = tuxtalk-0.29.0.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v0.29.0.tar.gz
+	sha256sums = 78c655effa52ed07db23a4f32cd24c67597b399d6bdcb55609c76202ed30e867
 
 pkgname = tuxtalk
