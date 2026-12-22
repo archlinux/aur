@@ -1,20 +1,20 @@
 pkgbase = netron-bin
 	pkgdesc = Visualizer for neural network, deep learning and machine learning models.
-	pkgver = 9.4.0
+	pkgver = 9.4.1
 	pkgrel = 1
 	url = https://netron.app/
 	arch = x86_64
 	license = MIT
-	provides = netron=9.4.0
+	depends = electron45
+	provides = netron=9.4.1
 	conflicts = netron
-	source = LICENSE-9.4.0::https://raw.githubusercontent.com/lutzroeder/netron/v9.4.0/LICENSE
+	source = LICENSE-9.4.1::https://raw.githubusercontent.com/lutzroeder/netron/v9.4.1/LICENSE
 	source = netron.js
 	source = netron.sh
 	sha256sums = 535cb2c7c8990f967c106e3035e4df8d3e070144af1163b86c8bb58b65fe5e88
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_x86_64 = netron-9.4.0-x86_64.deb::https://github.com/lutzroeder/netron/releases/download/v9.4.0/Netron-9.4.0-amd64.deb
-	sha256sums_x86_64 = bb800f8434cf639581c14ddfdc91042a34d730b922a28b6b5fe755f841d2aaab
+	source_x86_64 = netron-9.4.1-x86_64.deb::https://github.com/lutzroeder/netron/releases/download/v9.4.1/Netron-9.4.1-amd64.deb
+	sha256sums_x86_64 = be62cdb841681704df4f20d5cbb81f915b7669bd289866a50bae1e5d3b0ba5fa
 
 pkgname = netron-bin
-	depends = electron
