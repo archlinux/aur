@@ -1,6 +1,6 @@
 pkgbase = pi-ext-usage
 	pkgdesc = Usage statistics dashboard for Pi sessions
-	pkgver = 0.10.2
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/tmustier/pi-extensions/tree/main/usage-extension
 	install = pi-ext.install
@@ -8,7 +8,7 @@ pkgbase = pi-ext-usage
 	license = MIT
 	optdepends = pi-coding-agent
 	optdepends = pi-coding-agent-git
-	source = pi-ext-usage-0.10.2.tar.gz::https://github.com/tmustier/pi-extensions/archive/refs/tags/usage-extension/v0.10.2.tar.gz
-	sha256sums = d3581fae188c4935083aa71975dbafa74557a18fdacc90eea9468eef40b903b6
+	source = pi-ext-usage-0.11.0.tar.gz::https://github.com/tmustier/pi-extensions/archive/refs/tags/usage-extension/v0.11.0.tar.gz
+	sha256sums = 7d751fae7ece25a2622704096648abe5174a69fe2c214333a775b3743aa4484f
 
 pkgname = pi-ext-usage

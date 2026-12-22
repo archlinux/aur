@@ -2,10 +2,10 @@
   "version": 2,
   "data": {
     "pi-ext-usage": {
-      "version": "0.10.2",
-      "gitref": "refs/tags/usage-extension/v0.10.2",
-      "revision": "361df88da684b052c5eff7020781c1b3ebf0eda3",
-      "url": "https://github.com/tmustier/pi-extensions/releases/tag/usage-extension/v0.10.2"
+      "version": "0.11.0",
+      "gitref": "refs/tags/usage-extension/v0.11.0",
+      "revision": "7598e3baeb385598eafd4f8567b499a7c8481f88",
+      "url": "https://github.com/tmustier/pi-extensions/releases/tag/usage-extension/v0.11.0"
     }
   }
 }

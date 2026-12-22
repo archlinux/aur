@@ -1,6 +1,6 @@
 # Maintainer: dougEfresh <dchimento@gmail.com>
 pkgname=pi-ext-usage
-pkgver=0.10.2
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Usage statistics dashboard for Pi sessions'
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/tmustier/pi-extensions/archive/refs/tags/usage-extension/v${pkgver}.tar.gz"
 )
-sha256sums=('d3581fae188c4935083aa71975dbafa74557a18fdacc90eea9468eef40b903b6')
+sha256sums=('7d751fae7ece25a2622704096648abe5174a69fe2c214333a775b3743aa4484f')
 install=pi-ext.install
 optdepends=('pi-coding-agent' 'pi-coding-agent-git')
 
