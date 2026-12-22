@@ -1,14 +1,17 @@
 pkgbase = genwallet-git
-	pkgdesc = Ethereum wallet generator with pattern matching
-	pkgver = 0.6.3.r40.0dd00ad
+	pkgdesc = Ethereum vanity wallet generator with pattern matching (CPU with AVX2)
+	pkgver = 0.8.11.r78.c0bb56e
 	pkgrel = 1
 	url = https://github.com/kewlfft/genwallet
 	arch = x86_64
-	arch = aarch64
-	license = GPL3
-	makedepends = rust
+	license = GPL-3.0-only
 	makedepends = cargo
 	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = genwallet
+	conflicts = genwallet
+	options = !debug
 	source = genwallet-git::git+https://github.com/kewlfft/genwallet.git
 	sha256sums = SKIP
 
