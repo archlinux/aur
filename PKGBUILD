@@ -7,11 +7,11 @@
 pkgname=podman-bcachefs-bin
 _pkgname=podman-bcachefs
 pkgver=6.1.2
-pkgrel=1
+pkgrel=2
 # pkgrel of the published artifact; independent of this package's pkgrel so an
 # AUR-only revision does not break the download URL.
 _binrel=1
-_reltag=v1.6.0
+_reltag=v1.6.1
 pkgdesc='A tool for managing OCI containers and pods, with the bcachefs graphdriver compiled in'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ticpu/bcachefs-storage-driver'
@@ -51,9 +51,9 @@ source_x86_64=("$_pkgname-$pkgver-$_binrel-$_reltag-x86_64.pkg.tar.zst::$_dl/$_p
                "$_pkgname-$pkgver-$_binrel-$_reltag-x86_64.pkg.tar.zst.asc::$_dl/$_pkgname-$pkgver-$_binrel-x86_64.pkg.tar.zst.asc")
 source_aarch64=("$_pkgname-$pkgver-$_binrel-$_reltag-aarch64.pkg.tar.zst::$_dl/$_pkgname-$pkgver-$_binrel-aarch64.pkg.tar.zst"
                 "$_pkgname-$pkgver-$_binrel-$_reltag-aarch64.pkg.tar.zst.asc::$_dl/$_pkgname-$pkgver-$_binrel-aarch64.pkg.tar.zst.asc")
-sha256sums_x86_64=('bcece0f339bf322ddf14d296ef02d6512d5b833bf7beee71ff3c47e901c37c6d'
+sha256sums_x86_64=('ab3d8e402a21c95bd674c330915d28bd4d48325433d86de9d1a8dc0b0b66697c'
                    'SKIP')
-sha256sums_aarch64=('274f4a17a36c911133f5baeec2bb37ff4b2727226e04e06b834da9ede638eaa1'
+sha256sums_aarch64=('725c68dd6ee7eaecddb8ea084bb062c37e44d1643df8cfe3669aa325c32cde28'
                     'SKIP')
 
 package() {
