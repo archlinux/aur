@@ -1,14 +1,15 @@
 pkgbase = baken-bin
 	pkgdesc = Bake'n Deck - Rekordbox to CDJ prep toolkit: loudness gain, Key+BPM playlist sort, and CDJ-safe MP3 transcode
 	pkgver = 4.20.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://baken.ravers.workers.dev/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	depends = ffmpeg
+	depends = lame
+	optdepends = ffmpeg: fallback for files baken does not decode itself
 	provides = baken
 	conflicts = baken
 	conflicts = headroom

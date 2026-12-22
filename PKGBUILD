@@ -7,7 +7,7 @@ pkgname=${_pkgname}-bin
 pkgdesc="Bake'n Deck - Rekordbox to CDJ prep toolkit: loudness gain, Key+BPM playlist sort, and CDJ-safe MP3 transcode"
 
 pkgver=4.20.0
-pkgrel=1
+pkgrel=2
 _pkgvername=v${pkgver}
 
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,8 @@ replaces=('headroom')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" 'headroom')
 
-depends=('glibc' 'libgcc' 'ffmpeg')
+depends=('glibc' 'libgcc' 'lame')
+optdepends=('ffmpeg: fallback for files baken does not decode itself')
 
 source=("LICENSE-${pkgver}::${_urlghraw}/LICENSE"
         "README-${pkgver}.md::${_urlghraw}/README.md")
