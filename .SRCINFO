@@ -1,6 +1,6 @@
 pkgbase = remote-desktop-manager
 	pkgdesc = Devolutions Remote Desktop Manager centralizes all remote connections on a single platform that is securely shared between users and across the entire team.
-	pkgver = 2027.1.1.2
+	pkgver = 2027.1.1.3
 	pkgrel = 1
 	url = https://remotedesktopmanager.com/
 	install = remote-desktop-manager.install
@@ -20,7 +20,7 @@ pkgbase = remote-desktop-manager
 	optdepends = openal
 	optdepends = libfido2
 	options = !strip
-	source = RemoteDesktopManager_2027.1.1.2_amd64.deb::https://cdn.devolutions.net/download/Linux/RDM/2027.1.1.2/RemoteDesktopManager_2027.1.1.2_amd64.deb
-	sha256sums = CDFEF78E41A23E8D50BA0F02EB52A92762CE0141F683AA6377287E18C491C38D
+	source = RemoteDesktopManager_2027.1.1.3_amd64.deb::https://cdn.devolutions.net/download/Linux/RDM/2027.1.1.3/RemoteDesktopManager_2027.1.1.3_amd64.deb
+	sha256sums = B5757AB2B05AC3C4A14CC4EF2FA0BAA68D7748BA740C261BABE774C7824D71FD
 
 pkgname = remote-desktop-manager
