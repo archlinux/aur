@@ -1,6 +1,6 @@
 # Maintainer: bnema <b at bnema dot dev>
 pkgname=dumber-browser-bin
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 pkgdesc="A minimal keyboard-driven browser for tiling WMs"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 provides=('dumber-browser' 'dumber')
 conflicts=('dumber-browser' 'dumber-browser-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://git.bnema.dev/dumber/releases/download/v${pkgver}/dumber_linux_x86_64.tar.gz")
-sha256sums=('bf5f7d28b3a3a5b56934e23aa52af06cb13aeeb5b0213c6c7354a13215d74d1f')
+sha256sums=('87c9f0782f79e064ee5915ce541acac6112f505952981d52f029b791f991dab8')
 
 package() {
     cd "${srcdir}/dumber_${pkgver}"
