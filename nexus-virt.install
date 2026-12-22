@@ -12,6 +12,7 @@ _nexus_helpers() {
 nexus-netns cap_sys_admin+ep
 nexus-cni-exec cap_net_admin,cap_net_raw,cap_sys_admin+ep
 nexus-quota cap_sys_admin+ep
+nexus-secrets cap_sys_admin,cap_chown+ep
 nexus-btrfs cap_sys_admin,cap_fowner+ep
 nexus-dns cap_net_bind_service+ep
 nexus-nft cap_net_admin+ep
