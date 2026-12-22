@@ -1,6 +1,6 @@
 # Maintainer: wansing <mail at wansing dot org>
 pkgname=ulist
-pkgver=0.14.11
+pkgver=0.14.13
 pkgrel=1
 pkgdesc="A mailing list service that keeps it simple."
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 )
 
 validpgpkeys=('F433936B030F7FB97F4084E4C7C21DFFE932EF9D')
-sha256sums=('0dbff6da2649487bb8e1cac7010de272a6305e286d538376d19c703174883888'
+sha256sums=('136b49635cbcecefdccc35ec9eeb94ad188c560413fedd33d86c93f78b9cf120'
             'efdf22898f12125f1ddfee0f0a55910d0d7372852e6275eec38c2f794f7a8e46'
             'c85d6579b401cc6ea144152b0bbd361247327864fddd105085b83eecaa0ff39e'
             '14a0dd24a0ee5425c2ae324045a0b31a3b030d75080e44b16ff78dee2cbdef10'
