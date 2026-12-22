@@ -1,11 +1,11 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=senpi
-pkgver=2026.12.22_2
+pkgver=2026.12.22_3
 pkgrel=1
 _npmver=${pkgver//_/-}
 # Source commit recorded in the npm provenance attestation.
-_commit=604ca8aff18ab55698d9b23c83b28a210db19486
+_commit=6e71df060b001ad7a215a76609ef0e2e442ed49f
 pkgdesc='Opinionated coding agent CLI based on pi'
 arch=('x86_64' 'aarch64')
 url='https://github.com/code-yeongyu/senpi'
@@ -25,7 +25,7 @@ source=(
   "$pkgname-$_npmver-LICENSE::https://raw.githubusercontent.com/code-yeongyu/senpi/$_commit/LICENSE"
 )
 noextract=("$pkgname-$_npmver.tgz")
-sha256sums=('85de04e44f4d86ca641cd66f071a2b412da61b5d2affe71afa0ec8652631c220'
+sha256sums=('8af1d5958a118e1bf77215e383a7ee921ed6fb91115f925d28e3007f6dc54a4b'
             'b572487f123bf259487f7dab25923af16fecd08ed7a2c50964f393282dba883c')
 
 build() {
