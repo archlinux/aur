@@ -59,7 +59,9 @@ build() {
 
 check() {
     cd "$srcdir/iroh-view" || return
-    cargo test --frozen
+    # Fast, self-contained core unit-test allowlist (no Xvfb/KWin/sshd/uinput/encoder deps).
+    cargo test --frozen --release --bin iroh-view -- \
+        protocol:: config:: connection:: hotkeys::
 }
 
 package() {
