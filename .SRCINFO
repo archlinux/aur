@@ -1,6 +1,6 @@
 pkgbase = purrr-client
-	pkgdesc = Native desktop client for purrr, a cozy self-hosted Discord alternative (built from source)
-	pkgver = 0.1.6
+	pkgdesc = Native desktop client for purrr, the cozy, independent chat that comes next (built from source)
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://purrr.chat
 	arch = x86_64
@@ -11,10 +11,13 @@ pkgbase = purrr-client
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	depends = libayatana-appindicator
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gst-libav
 	provides = purrr-client
 	conflicts = purrr-client-bin
 	conflicts = purrr-client-git
-	source = purrr-client-0.1.6::git+https://git.purrr.chat/ashley/purrr-client.git#tag=v0.1.6
+	source = purrr-client-0.1.15::git+https://git.purrr.chat/purrr.chat/purrr-client.git#tag=v0.1.15
 	sha256sums = SKIP
 
 pkgname = purrr-client

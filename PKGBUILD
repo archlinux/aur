@@ -1,17 +1,19 @@
 # Maintainer: Ashley Piller <ashley@purrr.chat>
 # Builds the stable purrr desktop client from source (tagged release).
 pkgname=purrr-client
-pkgver=0.1.6
+pkgver=0.1.15
 pkgrel=1
-pkgdesc="Native desktop client for purrr, a cozy self-hosted Discord alternative (built from source)"
+pkgdesc="Native desktop client for purrr, the cozy, independent chat that comes next (built from source)"
 arch=('x86_64')
 url="https://purrr.chat"
 license=('AGPL-3.0-or-later')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator')
+# WebKitGTK loads its audio/video plugins at runtime; without them the app
+# crashes as soon as a chat shows a video.
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'gst-plugins-base' 'gst-plugins-good' 'gst-libav')
 makedepends=('rust' 'cargo' 'git')
 provides=('purrr-client')
 conflicts=('purrr-client-bin' 'purrr-client-git')
-source=("${pkgname}-${pkgver}::git+https://git.purrr.chat/ashley/purrr-client.git#tag=v${pkgver}")
+source=("${pkgname}-${pkgver}::git+https://git.purrr.chat/purrr.chat/purrr-client.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 build() {
@@ -31,7 +33,7 @@ package() {
     install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/purrr.desktop" <<'EOF'
 [Desktop Entry]
 Name=purrr
-Comment=A cozy, self-hosted Discord alternative
+Comment=The cozy, independent chat that comes next
 Exec=purrr
 Icon=purrr
 Terminal=false
