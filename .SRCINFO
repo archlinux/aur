@@ -1,7 +1,7 @@
 pkgbase = dumate-bin
 	pkgdesc = Baidu DuMate desktop AI client
 	pkgver = 1.0.103
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.dumate.cn/
 	install = dumate-bin.install
 	arch = x86_64
