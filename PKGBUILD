@@ -16,7 +16,7 @@
 pkgname=vtium-terminfo
 _tag=v0.1.0-alpha.18
 pkgver=0.1.0alpha.18
-pkgrel=1
+pkgrel=2
 pkgdesc='The terminfo entry xterm-vtium, for sessions in vtium'
 arch=('any')
 url='https://github.com/vtium/vtium'
