@@ -1,15 +1,17 @@
 pkgbase = nbfc-tray
 	pkgdesc = Generic System Tray Applet for NBFC-Linux
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/nbfc-linux/nbfc-tray
 	arch = i686
 	arch = x86_64
-	license = GPL-3.0-only
+	license = GPL-3.0-or-later
 	makedepends = meson
 	makedepends = gtk3
 	depends = gtk3
-	source = nbfc-tray-1.1.0.tar.gz::https://github.com/nbfc-linux/nbfc-tray/archive/refs/tags/1.1.0.tar.gz
-	sha256sums = 53462764700bf3ec1aaf512232deab7ab64324e06a29275029774c64f42abcea
+	depends = glib2
+	depends = glibc
+	source = nbfc-tray-1.2.0.tar.gz::https://github.com/nbfc-linux/nbfc-tray/archive/refs/tags/1.2.0.tar.gz
+	sha256sums = 882f64ee53486b9b6547551868bde4145c9884c10d79fb83b3832f9edb68ebc6
 
 pkgname = nbfc-tray
