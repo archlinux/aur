@@ -1,18 +1,18 @@
 pkgbase = nkit-ui
 	pkgdesc = Graphical disc image tools. Convert/extract/verify/fix (NKit). Dedupe/mount (NKDS).
-	pkgver = 3.2.4
+	pkgver = 3.2.5
 	pkgrel = 1
 	url = https://github.com/Nanook/NKit
 	arch = x86_64
 	license = MIT
 	makedepends = dotnet-sdk-10.0
-	depends = nkit-common
+	depends = nkit-common>=3.2.5
 	optdepends = nkit: Command line interface version
 	options = !strip
 	options = !debug
-	source = nkit-3.2.4.tar.gz::https://github.com/Nanook/NKit/archive/v3.2.4.tar.gz
+	source = nkit-3.2.5.tar.gz::https://github.com/Nanook/NKit/archive/v3.2.5.tar.gz
 	source = grindcore-20261105-230.zip::https://github.com/Nanook/GrindCore/releases/download/GrindCore-20261105-230/grindcore.zip
-	b2sums = 63b0a3572ceed9421572b59ad7cf2437035692858c6769542a408aa49fc8d090ac98ae090ec409dc8a4102e8b517e7f7daa3625795fd9867fd898d42af16bbcb
+	b2sums = 7ea09e825fb1b97c71bc6ac411ce8ee397cfe955471c643cd400434ce9e45b9a0600a9cecfa6fb969e61ec0bde492a189119ffc1319dc4fc93d88611c70fcc04
 	b2sums = 82c907161dc3b3d0f9d3c2febae077de3f31a1b9817ac3d81501a0c17c37ef0b5b73d816000133240716493a4c8bc7289eefca5677bb416a8d8ad0ba9015d670
 
 pkgname = nkit-ui
