@@ -2,7 +2,7 @@
 
 _name=smithy-test
 pkgname=python-$_name
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Test-support helpers for generated Smithy clients.'
 arch=('any')
@@ -22,16 +22,17 @@ checkdepends=('python-pytest'
               'python-yarl'
               'python-smithy-cbor'
               'python-urllib3'
+              'python-smithy-aws-checksums'
               'python-smithy-aws-event-stream'
               'python-smithy-json')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('30772354cec34764207230472ea6b6d5fe765d6d6d18f35fb595b248fa217e06')
+sha256sums=('ead1d61c085ad06b61bff7464a5c18c6b3eb4b0efe47d89eac78069776f860aa')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
   python -m build --wheel --no-isolation
   python -m build --wheel --no-isolation ../../codegen-output/rest-json-1
-  python -m build --wheel --no-isolation ../../codegen-output/my-handwritten-model
+  python -m build --wheel --no-isolation ../../codegen-output/features
 }
 
 check() {
@@ -45,7 +46,7 @@ check() {
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
   test-env/bin/python -m installer ../../codegen-output/rest-json-1/dist/*.whl
-  test-env/bin/python -m installer ../../codegen-output/my-handwritten-model/dist/*.whl
+  test-env/bin/python -m installer ../../codegen-output/features/dist/*.whl
   test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
