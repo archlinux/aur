@@ -4,7 +4,7 @@
 pkgname=hillstone-scc-cli-bin
 _appname=hillstone-scc-cli
 # <Hillstone client version>_<CLI version>; a release of either one bumps pkgver.
-pkgver=5.7.1.12488_0.1.2
+pkgver=5.7.1.12488_0.1.3
 pkgrel=1
 _core_ver=${pkgver%_*}
 _cli_ver=${pkgver#*_}
@@ -34,7 +34,7 @@ source_x86_64=(
 noextract=("HillstoneSecureConnect-$_core_ver.run")
 sha256sums=('4958415fde9e937c3080c2260e6fb922612e88992e07232559801586fcd3b10e'
             '6618fdab42f77e44c3c7807e6bc51e3abbad5fa183d197ac64880b56b5422de9')
-sha256sums_x86_64=('5105a677f00183d9569c32379a0b41b923134ec504ccf6bf5d6ae7dd39480673'
+sha256sums_x86_64=('3846910da45af66e8d70a429d913c922b5cc65a9349436f9d471c1eecebb2fd5'
                    '08211634f204fed9ba94c033ad5a1334dc51773cbd4d52cf66d07cde7cbce0dc')
 
 prepare() {
