@@ -1,15 +1,15 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=vencord-installer
-pkgver=1.5.3
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="A cross platform gui/cli app for installing Vencord"
 arch=('x86_64')
 url="https://github.com/Vencord/Installer"
 license=('GPL-3.0-only')
-depends=('hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++' 'libglvnd')
-makedepends=('go' 'git' 'libxrandr' 'libxcursor' 'libxinerama' 'libxi')
+depends=('hicolor-icon-theme' 'glibc')
+makedepends=('go' 'git')
 source=("${pkgname}::git+$url.git#tag=v${pkgver}")
-sha256sums=('87bb63b7cd3278d535085b2ef70c8e8dbfba1c0ac796138b9ee375986d4287f7')
+sha256sums=('e926ef03cf783707f0d63e1affdf67b322306abd18a6d77b960033d1069774bf')
 
 prepare() {
 	cd "$srcdir/$pkgname"
@@ -34,7 +34,7 @@ package() {
 	install -Dm755 vencordinstallercli "$pkgdir/usr/bin/vencordinstallercli"
 	install -Dm755 vencordinstaller "$pkgdir/usr/bin/vencordinstaller"
 
-	install -Dm644 winres/icon.png "$pkgdir/usr/share/icons/hicolor/96x96/apps/vencordinstaller.png"
+	install -Dm644 gui/icon.png "$pkgdir/usr/share/icons/hicolor/96x96/apps/vencordinstaller.png"
 	mkdir -p "$pkgdir/usr/share/applications"
 	cat <<EOF >> "$pkgdir/usr/share/applications/vencordinstaller.desktop"
 [Desktop Entry]
