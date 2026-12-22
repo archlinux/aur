@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A simple, keyboard-driven TUI FTP, FTPS and SFTP client"
 
-pkgver=0.4.4
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('8bf90cbc8e2b84ccfb7f6031eb7109323e86ddf416ba3fcf2943553b06245d80')
-sha256sums_aarch64=('0d73555efb8071aaa77d234a7c824e2c603016aaceccab5c8e625998c611a917')
+sha256sums_x86_64=('85fab50baf23dfc571cee82573922d769a7d631654650ca8c1538734eb4c4100')
+sha256sums_aarch64=('0de67d946879cdf675f6ff07a98f2f1ed78fa5215039ab5aa59c4378f09e9efb')
 
 
 package() {
