@@ -1,6 +1,6 @@
 pkgbase = wispr-flow-bin
 	pkgdesc = Voice dictation and meeting notes from the official Wispr Flow Linux release
-	pkgver = 1.6.1898
+	pkgver = 1.6.1931
 	pkgrel = 1
 	url = https://wisprflow.ai
 	arch = x86_64
@@ -22,14 +22,14 @@ pkgbase = wispr-flow-bin
 	optdepends = xorg-xwayland: run Flow on Wayland
 	optdepends = wl-clipboard: paste on Wayland outside GNOME, KDE, Pantheon and Budgie
 	optdepends = wtype: paste on Wayland outside GNOME, KDE, Pantheon and Budgie
-	provides = wispr-flow=1.6.1898
+	provides = wispr-flow=1.6.1931
 	conflicts = wispr-flow
 	conflicts = wispr-flow-appimage
 	conflicts = wispr-flow-hyprland
-	noextract = WisprFlow-1.6.1898-x64.AppImage
+	noextract = WisprFlow-1.6.1931-x64.AppImage
 	options = !strip
 	options = !debug
-	source = https://dl.wisprflow.com/wispr-flow/linux/x64/WisprFlow-1.6.1898-x64.AppImage
-	sha256sums = b5992954e515978ae35075f84d4208e924377149441be9177e77a9fd877c2178
+	source = https://dl.wisprflow.com/wispr-flow/linux/x64/WisprFlow-1.6.1931-x64.AppImage
+	sha256sums = 5217795dd6e8229db4c5b020ef6df44810485bb42279b1de043ffc48d5a7ed01
 
 pkgname = wispr-flow-bin
