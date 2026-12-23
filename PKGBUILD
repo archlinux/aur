@@ -5,7 +5,7 @@
 #   rev-count 单调递增（0.1.0.r<N>.g<sha>），含字母段不能走字典序比较，包脚本
 #   用字符串相等判更新。sha256 锁构建时产物，source 直连 GitHub。
 pkgname=umbriel-git-v3-bin
-pkgver=1.1.0.r2041.ga40e6de
+pkgver=1.1.0.r2046.g1a37972
 pkgrel=1
 pkgdesc='A Wayland compositor built on wlroots（自用维护，CI 自编译 x86-64-v3 重打包版）'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=(
 provides=('umbriel')
 conflicts=('umbriel' 'umbriel-git')
 source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/umbriel-latest/umbriel-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('acb3fe5960a2d6450a314638439e919b8d9f1dc27f16e44868a9ee5106022f3f')
+sha256sums=('c28e9c3ac0fadc1a2cef331c22dafb7fcf4e884a336878f3f37861151df3dd27')
 
 package() {
   bsdtar -xf "$srcdir/${pkgname}-${pkgver}.pkg.tar.zst" \
