@@ -2,7 +2,7 @@
 
 pkgname=rebased-bin
 _pkgname=rebased
-pkgver=1.1.25
+pkgver=1.1.26
 pkgrel=1
 pkgdesc='Standalone JetBrains-based Git client (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/DetachHe
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/DetachHead/rebased/releases/download/${pkgver}/rebased-aarch64.tar.gz")
 sha256sums=('e152fc59d093764f826b990c04a64db48d43f1ee8708b265155c16888a9e54bf'
             'c9ca95ac0578c7ad1db358afce473475d9d82010676018e157bbdfaaeb256cae')
-sha256sums_x86_64=('f93250e017840c57be2e93a9ff394d67cbf46011f58bb6c1dde44eb7d2ed7e90')
-sha256sums_aarch64=('9f958f409692f977eccf85bedd17eb8a5d161e7818157df23b32c4c71620fbc0')
+sha256sums_x86_64=('29745fdba619b1b0e3f6e86c3318d7b3d16f668d1406673d5799332de34c92cf')
+sha256sums_aarch64=('b193bb6a81e6c240f15f1825980ad6631b66050cb29b8d50574ba70245d1eeb5')
 
 package() {
   local app_dir
