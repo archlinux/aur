@@ -1,6 +1,6 @@
 pkgbase = python-fireflyalgorithm
 	pkgdesc = Implementation of Firefly Algorithm in Python
-	pkgver = 0.4.7
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/firefly-cpp/FireflyAlgorithm
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-fireflyalgorithm
 	makedepends = python-installer
 	makedepends = python-poetry-core
 	depends = python-numpy
-	source = FireflyAlgorithm-0.4.7.tar.gz::https://github.com/firefly-cpp/FireflyAlgorithm/archive/0.4.7.tar.gz
-	sha512sums = 5391d5176265f335c666547bb0367d314720bb901ae3f1979f68864f43e2ac2db61d67798424e6aaf83cd8aeb879eee12f51fd1246fd2e7a890ad0b6ad9a05a4
+	source = FireflyAlgorithm-0.5.0.tar.gz::https://github.com/firefly-cpp/FireflyAlgorithm/archive/0.5.0.tar.gz
+	sha512sums = 0c7a194c574cab3c89925e30185dd940dc60bd0d85023c680eafed5ec2fb21d514c2565d2f54bc8df7e87b713a71d7c75d0befc5b6483d266cdf6448a4e40ff1
 
 pkgname = python-fireflyalgorithm
