@@ -1,12 +1,12 @@
 # Maintainer: Tobias Brox <t-arch@tobixen.no>
 pkgname=inventory-md
-pkgver=0.4.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="A flexible markdown-based inventory management system"
 url="https://github.com/tobixen/inventory-md"
 arch=('any')
 license=('GPL-3.0-or-later')
-depends=('python' 'python-pillow')
+depends=('python' 'python-pillow' 'python-markdown-it-py' 'python-argcomplete')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling' 'python-hatch-vcs')
 optdepends=(
     'python-fastapi: API server and chat functionality'
@@ -14,10 +14,15 @@ optdepends=(
     'python-anthropic: Claude AI chat integration'
     'python-pyzbar: Barcode scanning'
     'python-easyocr: OCR text extraction'
+    'python-multipart: photo upload in the API server'
+    'python-qrcode: label printing'
+    'python-reportlab: label printing'
+    'python-niquests: category lookups'
+    'python-yaml: YAML configuration'
 )
-backup=('etc/inventory-system/example.conf')
+backup=('etc/inventory-md/example.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tobixen/inventory-md/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('07fce006b1c690f6b8dd0bc014296a2eb7fa109c6f930001ae8c975b66d8a5d0')
+sha256sums=('6591661c6d9fea9f05479dfaec7247163dcad94cf29e5ffb1e7c8fcea6405225')
 
 build() {
     cd "${pkgname}-${pkgver}"
@@ -39,9 +44,9 @@ package() {
         "$pkgdir/usr/lib/systemd/system/inventory-web@.service"
 
     # Install example configuration
-    install -Dm644 /dev/stdin "$pkgdir/etc/inventory-system/example.conf" << 'CONF'
-# Inventory System Configuration
-# Copy this file to /etc/inventory-system/<instance>.conf
+    install -Dm644 /dev/stdin "$pkgdir/etc/inventory-md/example.conf" << 'CONF'
+# inventory-md configuration
+# Copy this file to /etc/inventory-md/<instance>.conf
 # and adjust the values for your instance.
 
 # Path to inventory directory (containing inventory.md/inventory.json)

@@ -1,12 +1,20 @@
 #!/bin/bash
 # Script to update the AUR package after a new release
-# Usage: ./update-aur.sh [version]
+# Usage: ./update-aur.sh [--prepare] [version]
 # If version is not provided, uses the latest git tag from the main repo
+# --prepare: update PKGBUILD and .SRCINFO only, to test with makepkg first
+# Dependencies and the rest of the packaging are edited in PKGBUILD itself.
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAIN_REPO="${SCRIPT_DIR}/../inventory-system"
+MAIN_REPO="${SCRIPT_DIR}/../inventory-md"
+
+PREPARE=
+if [ "$1" = --prepare ]; then
+    PREPARE=1
+    shift
+fi
 
 # Get version
 if [ -n "$1" ]; then
@@ -26,7 +34,7 @@ echo "Updating AUR package to version $VERSION"
 TARBALL_URL="https://github.com/tobixen/inventory-md/archive/refs/tags/v${VERSION}.tar.gz"
 echo "Downloading $TARBALL_URL ..."
 TMPFILE=$(mktemp)
-if ! curl -sL "$TARBALL_URL" -o "$TMPFILE"; then
+if ! curl -fsL "$TARBALL_URL" -o "$TMPFILE"; then
     echo "Error: Failed to download tarball. Is v${VERSION} tagged and pushed to GitHub?"
     rm -f "$TMPFILE"
     exit 1
@@ -46,76 +54,19 @@ echo "SHA256: $SHA256"
 # Update PKGBUILD
 cd "$SCRIPT_DIR"
 
-cat > PKGBUILD << EOF
-# Maintainer: Tobias Brox <t-arch@tobixen.no>
-pkgname=inventory-md
-pkgver=${VERSION}
-pkgrel=1
-pkgdesc="A flexible markdown-based inventory management system"
-url="https://github.com/tobixen/inventory-md"
-arch=('any')
-license=('GPL-3.0-or-later')
-depends=('python' 'python-pillow')
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling' 'python-hatch-vcs')
-optdepends=(
-    'python-fastapi: API server and chat functionality'
-    'python-uvicorn: API server'
-    'python-anthropic: Claude AI chat integration'
-    'python-pyzbar: Barcode scanning'
-    'python-easyocr: OCR text extraction'
-)
-backup=('etc/inventory-system/example.conf')
-source=("\${pkgname}-\${pkgver}.tar.gz::https://github.com/tobixen/inventory-md/archive/refs/tags/v\${pkgver}.tar.gz")
-sha256sums=('${SHA256}')
-
-build() {
-    cd "\${pkgname}-\${pkgver}"
-    export SETUPTOOLS_SCM_PRETEND_VERSION="\${pkgver}"
-    python -m build --wheel --no-isolation
-}
-
-package() {
-    cd "\${pkgname}-\${pkgver}"
-    python -m installer --destdir="\$pkgdir" dist/*.whl
-
-    # Install systemd service files
-    install -Dm644 systemd/inventory-api@.service "\$pkgdir/usr/lib/systemd/system/inventory-api@.service"
-    install -Dm644 systemd/inventory-web@.service "\$pkgdir/usr/lib/systemd/system/inventory-web@.service"
-
-    # Fix ExecStart path for system-wide installation
-    sed -i 's|/opt/inventory-md/venv/bin/inventory-md|/usr/bin/inventory-md|g' \\
-        "\$pkgdir/usr/lib/systemd/system/inventory-api@.service" \\
-        "\$pkgdir/usr/lib/systemd/system/inventory-web@.service"
-
-    # Install example configuration
-    install -Dm644 /dev/stdin "\$pkgdir/etc/inventory-system/example.conf" << 'CONF'
-# Inventory System Configuration
-# Copy this file to /etc/inventory-system/<instance>.conf
-# and adjust the values for your instance.
-
-# Path to inventory directory (containing inventory.md/inventory.json)
-INVENTORY_PATH=/var/lib/inventory/myinstance
-
-# API server port
-API_PORT=8765
-
-# API server host (use 0.0.0.0 to listen on all interfaces)
-API_HOST=127.0.0.1
-
-# Web server port (optional, for static file serving)
-WEB_PORT=8080
-
-# Anthropic API key for Claude chat (optional)
-#ANTHROPIC_API_KEY=sk-ant-...
-CONF
-}
-EOF
+sed -i -e "s/^pkgver=.*/pkgver=${VERSION}/" -e "s/^pkgrel=.*/pkgrel=1/" \
+    -e "s/^sha256sums=.*/sha256sums=('${SHA256}')/" PKGBUILD
 
 echo "PKGBUILD updated"
 
 # Regenerate .SRCINFO
 makepkg --printsrcinfo > .SRCINFO
 echo ".SRCINFO regenerated"
+
+if [ -n "$PREPARE" ]; then
+    echo "Not committed or pushed (--prepare)"
+    exit 0
+fi
 
 # Initialize git repo if needed
 if [ ! -d .git ]; then
