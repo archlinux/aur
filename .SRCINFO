@@ -1,6 +1,6 @@
 pkgbase = ravel-browser
-	pkgdesc = Standalone Linux web browser on the upstream Ladybird engine
-	pkgver = 0.1.0nightly.12
+	pkgdesc = Web browser composed for Linux, built on the independent Ladybird engine
+	pkgver = 0.1.0nightly.13
 	pkgrel = 1
 	url = https://ravelbrowser.com
 	arch = x86_64
@@ -55,8 +55,8 @@ pkgbase = ravel-browser
 	options = !lto
 	options = !debug
 	options = !strip
-	source = ravel::git+https://github.com/TheAirick/ravel.git#tag=v0.1.0-nightly.12
-	source = ladybird::git+https://github.com/LadybirdBrowser/ladybird.git#commit=a50b56e4906bcf6f58792a5197013daf13d59095
+	source = ravel::git+https://github.com/TheAirick/ravel.git#tag=v0.1.0-nightly.13
+	source = ladybird::git+https://github.com/LadybirdBrowser/ladybird.git#commit=c782d38f29d7943bede92d3d2aed36dff49ac18d
 	source = easylist-63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1.tar.gz::https://github.com/easylist/easylist/archive/63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1.tar.gz
 	sha256sums = SKIP
 	sha256sums = SKIP
