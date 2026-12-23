@@ -1,5 +1,5 @@
 pkgbase = awesome-stellar-git
-	pkgdesc = Highly configurable framework window manager (Bleeding edge / Unmerged PRs)
+	pkgdesc = DEPRECATED - Former Stellar alpha fork of Awesome. Use awesome-git instead.
 	pkgver = 4.3.1746.g27eb6132
 	pkgrel = 1
 	url = https://awesomewm.org/
@@ -29,7 +29,6 @@ pkgbase = awesome-stellar-git
 	optdepends = librsvg: for displaying SVG files without scaling artifacts
 	provides = notification-daemon
 	provides = awesome
-	provides = awesome-git
 	conflicts = awesome
 	conflicts = awesome-git
 	backup = etc/xdg/awesome/rc.lua

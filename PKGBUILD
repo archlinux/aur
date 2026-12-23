@@ -12,7 +12,7 @@ _pkgname=awesome
 pkgname=${_pkgname}-stellar-git
 pkgver=4.3.1746.g27eb6132
 pkgrel=1
-pkgdesc='Highly configurable framework window manager (Bleeding edge / Unmerged PRs)'
+pkgdesc="DEPRECATED - Former Stellar alpha fork of Awesome. Use awesome-git instead."
 arch=('i686' 'x86_64')
 url='https://awesomewm.org/'
 license=('GPL2')
@@ -26,7 +26,7 @@ optdepends=('rlwrap: readline support for awesome-client'
             'xcb-util-errors: for pretty-printing of X11 errors'
             'librsvg: for displaying SVG files without scaling artifacts'
 )
-provides=('notification-daemon' 'awesome' 'awesome-git')
+provides=('notification-daemon' 'awesome')
 conflicts=('awesome' 'awesome-git')
 backup=('etc/xdg/awesome/rc.lua')
 source=("${pkgname}::git+https://github.com/miranda/awesome.git#branch=awesome-stellar")
