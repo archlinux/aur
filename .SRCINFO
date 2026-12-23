@@ -1,0 +1,22 @@
+pkgbase = horb-studenten-app-git
+	pkgdesc = Horb Studenten App - Desktop application for students in Horb using Dualis
+	pkgver = 3.1.1
+	pkgrel = 1
+	url = https://github.com/Joinsider/dhbw
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = java-environment=21
+	makedepends = jdk21-openjdk
+	makedepends = git
+	depends = java-runtime>=21
+	depends = hicolor-icon-theme
+	depends = libsecret
+	optdepends = gnome-keyring: Secret Service backend for GNOME
+	optdepends = kwallet: Secret Service backend for KDE Plasma
+	provides = horb-studenten-app
+	conflicts = horb-studenten-app
+	source = horb-studenten-app::git+https://github.com/Joinsider/dhbw.git
+	sha256sums = SKIP
+
+pkgname = horb-studenten-app-git
