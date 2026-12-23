@@ -1,6 +1,6 @@
 pkgbase = platypus-db-bin
 	pkgdesc = Fast, lightweight SQL client for PostgreSQL, MySQL, SQL Server, SQLite, DuckDB and more, with an MCP server for AI agents
-	pkgver = 0.6.13
+	pkgver = 0.6.14
 	pkgrel = 1
 	url = https://github.com/platypus-labs/platypus-db
 	arch = x86_64
@@ -21,12 +21,12 @@ pkgbase = platypus-db-bin
 	provides = platypus-db
 	conflicts = platypus-db
 	conflicts = platypusdb-bin
-	noextract = PlatypusDB_0.6.13_amd64.deb
+	noextract = PlatypusDB_0.6.14_amd64.deb
 	options = !strip
 	options = !debug
-	source = LICENSE-0.6.13::https://raw.githubusercontent.com/platypus-labs/platypus-db/v0.6.13/LICENSE
+	source = LICENSE-0.6.14::https://raw.githubusercontent.com/platypus-labs/platypus-db/v0.6.14/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = PlatypusDB_0.6.13_amd64.deb::https://github.com/platypus-labs/platypus-db/releases/download/v0.6.13/PlatypusDB_0.6.13_amd64.deb
-	sha256sums_x86_64 = 81862e0e5bd38310775c91d036b560c660bcd6f832bdfd0bd0d1e48b2e407dc4
+	source_x86_64 = PlatypusDB_0.6.14_amd64.deb::https://github.com/platypus-labs/platypus-db/releases/download/v0.6.14/PlatypusDB_0.6.14_amd64.deb
+	sha256sums_x86_64 = c0d87a8b8e75f043a747b3b5e04c92d4a6fc13d348b2369eaac9cc5205d7623b
 
 pkgname = platypus-db-bin
