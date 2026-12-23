@@ -1,6 +1,6 @@
 # Maintainer: Bendik Aagaard Lynghaug <bendik.lynghaug@gmail.com>
 pkgname=gpupaper
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Wayland layer-surface wallpaper runner powered by GLSL/WGSL fragment shaders (wgpu)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ provides=('gpupaper')
 conflicts=('gpupaper-git' 'gpupaper-bin')
 source_x86_64=("gpupaper-v${pkgver}-x86_64.tar.gz::https://project.uhhm.no/bl/gpupaper/releases/download/v${pkgver}/gpupaper-v${pkgver}-x86_64.tar.gz")
 source_aarch64=("gpupaper-v${pkgver}-aarch64.tar.gz::https://project.uhhm.no/bl/gpupaper/releases/download/v${pkgver}/gpupaper-v${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('690e1f5d358ada451f688a4cf009f988a2edaee3fb4400537f699cdb8ce3d53f')
-sha256sums_aarch64=('28ccb4734cc795909c3c5c08e1406231de25409c32569590df0432f3bc7f60f4')
+sha256sums_x86_64=('f87694e8065bd38a756ebf1c9a3ce9a53d2cec4f45489c5ed59a551a1b12feeb')
+sha256sums_aarch64=('9d5be38f22d23b9993963ce5371593e08fa74265ab3d1327331b44cf4e640a10')
 
 package() {
     install -Dm755 gpupaper "$pkgdir/usr/bin/gpupaper"
