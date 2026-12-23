@@ -1,6 +1,6 @@
 pkgbase = soroi-pdf-bin
 	pkgdesc = PDF: read, mark up, fill in and rearrange PDFs on this computer, with optional Soroi sync (prebuilt binary)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = soroi-pdf-bin
 	conflicts = soroi-pdf
 	options = !debug
 	options = !strip
-	source_x86_64 = soroi-pdf-0.2.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-pdf-v0.2.1/soroi-pdf-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ff100d0b9d7f59b876bd6fa1f303fc17e83089d68c6447e376cddf9db5a901de
+	source_x86_64 = soroi-pdf-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-pdf-v0.3.0/soroi-pdf-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8f8485c07feb04e7411cf77a589f1636edd8646f1ed732ec343ac937dbd564e8
 
 pkgname = soroi-pdf-bin
