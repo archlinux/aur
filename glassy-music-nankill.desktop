@@ -1,9 +1,10 @@
 [Desktop Entry]
 Name=Glassy Music
-Exec=glassy-music-nankill
+Exec=glassy-music-nankill %U
 Terminal=false
 Type=Application
 Icon=glassy-music-nankill
 StartupWMClass=glassymusic.nankill
 Comment=Glassy Music is extension for music player 
 Categories=AudioVideo;
+MimeType=x-scheme-handler/glassymusic;

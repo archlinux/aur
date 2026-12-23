@@ -1,7 +1,7 @@
 pkgbase = glassy-music-nankill-git
 	pkgdesc = Glassy Music is extension for music player
 	pkgver = 4.0.0.r22.g0a4cc36
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/NanKillBro/glassy-music-nankill
 	arch = x86_64
 	license = GPL-3.0-or-later
