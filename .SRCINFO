@@ -1,6 +1,6 @@
 pkgbase = appflowy-bin
 	pkgdesc = AppFlowy is the open-source alternative to Notion. You are in charge of your data and customizations.
-	pkgver = 0.15.3
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://appflowy.com
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = appflowy-bin
 	optdepends = zenity: bash dialog boxes for file picker
 	provides = appflowy
 	conflicts = appflowy
-	source = https://github.com/AppFlowy-IO/AppFlowy/raw/0.15.3/LICENSE
-	source = https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-linux-x86_64.deb
+	source = https://github.com/AppFlowy-IO/AppFlowy/raw/0.16.0/LICENSE
+	source = https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-x86_64.deb
 	b2sums = 6fa2a6adf165a614637f4aae5b323c427b99c2d13f9ab55eefae012dc3dbeebe5957cd2e2497e4c38426088a41dac89f6ac6284af6cf6a4a67a6780f409e8237
-	b2sums = 0cb78b0172ecfe82eae27f3719e24ec9fef9972e752c3e773822a2460ed0f5ee45169fb45a150d0859f97b34dfdd756ccd3fa8f6464aebc1501e678ebac7e253
+	b2sums = d3e1ad46fbbae6eb403b62c94351dc270dfb1047a9fd4f8c07e93d2c038d8058599553553c8a84892046549b408c23991d36036b6283177565de89cde5a22035
 
 pkgname = appflowy-bin
