@@ -1,12 +1,12 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=stroma
-_tag=v0.1.0-beta.20
-pkgver=0.1.0beta20
+_tag=v0.1.0-beta.21
+pkgver=0.1.0beta21
 pkgrel=1
 # The Genoma tag Stroma is built against: its renderer is compiled in, from
 # the checkout beside Stroma's (Cargo.toml's `../Genoma` paths).
-_genoma=v0.1.46
+_genoma=v0.1.50
 pkgdesc="A Wayland compositor for gaming, streaming and content creation, the Bioma suite's (beta)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AkusenArcade/Stroma"
@@ -25,6 +25,8 @@ depends=(
     'systemd-libs'
     # Screen casts (the portal backend).
     'libpipewire'
+    # Pictures in HEIF and AVIF: genoma-picture, compiled in.
+    'libheif'
     'lua'
     # Everything is drawn through Genoma's renderer, on Vulkan alone.
     'vulkan-icd-loader'
@@ -44,8 +46,8 @@ makedepends=('cargo' 'clang' 'git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "genoma-${_genoma#v}.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/$_genoma.tar.gz")
-sha256sums=('3e89a485e6352ac0f85a88f7d00f32888d2f5e9c2f0dd3d057dd52ac88ee7d19'
-            '451aad96eb949aed4bb11a67fbd3bc5aefaf2d67e86929151a43e945d478c870')
+sha256sums=('30cd8a5c34a8c02ab216e97d025c7b58395507dbd7f9cc349b0f55da77333de7'
+            '139ba972e4f75dcf5904fe0dd5765d8e7dfb3afc5730253fc75ceb256b44299b')
 
 prepare() {
     # Stroma/ and Genoma/ side by side, as the paths in Cargo.toml expect.
