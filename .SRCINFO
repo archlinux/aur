@@ -1,6 +1,6 @@
 pkgbase = ppm-bin
-	pkgdesc = Pumpkin Minecraft plugin manager (nightly) - https://github.com/Pumpkin-MC/ppm
-	pkgver = 0.1.2.r15.g1fb296e
+	pkgdesc = Pumpkin Minecraft plugin manager - https://github.com/Pumpkin-MC/ppm
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Pumpkin-MC/ppm
 	arch = x86_64
@@ -8,15 +8,15 @@ pkgbase = ppm-bin
 	license = GPL-3.0-or-later
 	depends = glibc>=2.39
 	depends = libgcc
-	provides = ppm=0.1.2.r15.g1fb296e
+	provides = ppm=0.1.2
 	conflicts = ppm
 	options = !strip
 	options = !debug
-	source = LICENSE-0.1.2.r15.g1fb296e::https://raw.githubusercontent.com/Pumpkin-MC/ppm/1fb296e961ec8e26ac61848ab8b67b2c2d9c2377/LICENSE
+	source = LICENSE-0.1.2::https://raw.githubusercontent.com/Pumpkin-MC/ppm/1fb296e961ec8e26ac61848ab8b67b2c2d9c2377/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = ppm-0.1.2.r15.g1fb296e-x86_64::https://github.com/Pumpkin-MC/ppm/releases/download/nightly/ppm-X64-Linux
+	source_x86_64 = ppm-0.1.2-x86_64::https://github.com/Pumpkin-MC/ppm/releases/download/0.1.2/ppm-X64-Linux
 	sha256sums_x86_64 = 7c6ebcb1bbd6c3f92229466fdf6be5c31007e10073d97157f482002cd98f25ba
-	source_aarch64 = ppm-0.1.2.r15.g1fb296e-aarch64::https://github.com/Pumpkin-MC/ppm/releases/download/nightly/ppm-ARM64-Linux
+	source_aarch64 = ppm-0.1.2-aarch64::https://github.com/Pumpkin-MC/ppm/releases/download/0.1.2/ppm-ARM64-Linux
 	sha256sums_aarch64 = 5422274546a515c202fe32e4422575047ad5b17fc4fcd2a463057651c560f4fe
 
 pkgname = ppm-bin
