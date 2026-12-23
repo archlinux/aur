@@ -1,6 +1,6 @@
 pkgbase = kwing-git
 	pkgdesc = Kwi terminal fork with horizontal sidebar tabs and the Chocula theme
-	pkgver = 0.3.80.r339.g5fe97a3
+	pkgver = 0.3.80.r340.g7512282
 	pkgrel = 1
 	url = https://github.com/snapetech-org/kwiNG
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = kwing-git
 	depends = kirigami
 	depends = kirigami-addons
 	depends = kirigami-app-components
+	depends = kitemmodels
 	depends = knotifications
 	depends = kpty
 	depends = kwindowsystem
