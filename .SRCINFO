@@ -1,6 +1,6 @@
 pkgbase = geeratya-bin
 	pkgdesc = TUI client app for Jira
-	pkgver = 0.19.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/Aleksanderis/Geeratya
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = geeratya-bin
 	provides = geeratya
 	conflicts = geeratya
 	options = !strip
-	source_x86_64 = geeratya-x86_64-0.19.0.tgz::https://github.com/Aleksanderis/Geeratya/releases/download/v0.19.0/geeratya-0.19.0-linux-x64.tar.gz
-	sha256sums_x86_64 = fe003f02a6f43d378172235beebc2d79a3b164806bb3a6d0416d2622ebfa4d9e
-	source_aarch64 = geeratya-aarch64-0.19.0.tgz::https://github.com/Aleksanderis/Geeratya/releases/download/v0.19.0/geeratya-0.19.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = e7761bf9489bf98d8f231817d25414bc960bef32dd16db22219d17a129b6c66a
+	source_x86_64 = geeratya-x86_64-0.21.0.tgz::https://github.com/Aleksanderis/Geeratya/releases/download/v0.21.0/geeratya-0.21.0-linux-x64.tar.gz
+	sha256sums_x86_64 = b5f1ec276f9d2ab6dda262168566727083062cd75ef0a6b165048484042cfae3
+	source_aarch64 = geeratya-aarch64-0.21.0.tgz::https://github.com/Aleksanderis/Geeratya/releases/download/v0.21.0/geeratya-0.21.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5378eb413ec5871508f0edb0e94589ea146472b99d1c8481c2bda1287992ab7e
 
 pkgname = geeratya-bin
