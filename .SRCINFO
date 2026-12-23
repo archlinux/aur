@@ -1,6 +1,6 @@
 pkgbase = codexbar-cli
 	pkgdesc = AI coding provider usage tracker CLI
-	pkgver = 0.88.0
+	pkgver = 0.88.1
 	pkgrel = 1
 	url = https://github.com/steipete/CodexBar
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = codexbar-cli
 	conflicts = codexbar
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/steipete/CodexBar/v0.88.0/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/steipete/CodexBar/v0.88.1/LICENSE
 	sha256sums = 14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe
-	source_x86_64 = CodexBarCLI-v0.88.0-linux-x86_64.tar.gz::https://github.com/steipete/CodexBar/releases/download/v0.88.0/CodexBarCLI-v0.88.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 143b52909a182ad56a97f216b5a33fbf5b8510993bd3a1e94f4ba1485a0d9c8c
-	source_aarch64 = CodexBarCLI-v0.88.0-linux-aarch64.tar.gz::https://github.com/steipete/CodexBar/releases/download/v0.88.0/CodexBarCLI-v0.88.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = c80bed488da384321ce5ccd65ae7c69d7f953bf5b4debd6bda051e1a4951b7bd
+	source_x86_64 = CodexBarCLI-v0.88.1-linux-x86_64.tar.gz::https://github.com/steipete/CodexBar/releases/download/v0.88.1/CodexBarCLI-v0.88.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f6827bac8846e7a4559deefe583177135c5eeb64ef76ffacde92be92a2e8295e
+	source_aarch64 = CodexBarCLI-v0.88.1-linux-aarch64.tar.gz::https://github.com/steipete/CodexBar/releases/download/v0.88.1/CodexBarCLI-v0.88.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 233cd089c4aa56069327faa4bc0d29683b131f717452cf2284690f03f0462652
 
 pkgname = codexbar-cli
