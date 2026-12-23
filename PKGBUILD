@@ -3,7 +3,7 @@
 _pkgname=lalalai
 pkgname=${_pkgname}
 pkgdesc="Vocal remover and instrumental AI splitter"
-pkgver=2.22.0
+pkgver=2.22.1
 pkgrel=1
 arch=("x86_64")
 provides=("${_pkgname}")
