@@ -1,6 +1,6 @@
 pkgbase = basecamp-cli
 	pkgdesc = CLI for Basecamp project management
-	pkgver = 0.34.0
+	pkgver = 0.35.0
 	pkgrel = 1
 	url = https://github.com/basecamp/basecamp-cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = basecamp-cli
 	optdepends = bash-completion: for bash shell completions
 	optdepends = zsh: for zsh shell completions
 	optdepends = fish: for fish shell completions
-	source_x86_64 = https://github.com/basecamp/basecamp-cli/releases/download/v0.34.0/basecamp_0.34.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 34542186023274e02c2b745943074ce90ad3dffa27f4fcff230ad85a3aee856a
-	source_aarch64 = https://github.com/basecamp/basecamp-cli/releases/download/v0.34.0/basecamp_0.34.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6eed92572004a76cf0405cd39dccb044f22fcfaa9cba05ebc8832d8b6a929ccc
+	source_x86_64 = https://github.com/basecamp/basecamp-cli/releases/download/v0.35.0/basecamp_0.35.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 233898f9f1ee4f87d74bde16818ca0799c6b7744f078e4e5641010337aec4508
+	source_aarch64 = https://github.com/basecamp/basecamp-cli/releases/download/v0.35.0/basecamp_0.35.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1130707f80a4460bae27957eb83115d8affaff9c2996468bb88bb0a01f215b66
 
 pkgname = basecamp-cli
