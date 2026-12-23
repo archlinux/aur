@@ -1,0 +1,22 @@
+pkgbase = gridcraft-nightly-bin
+	pkgdesc = GridCraft spreadsheet editor - upstream nightly binary
+	pkgver = 0.20.0.nightly.20261222.51005742669.1.g0c0490b28ffa
+	pkgrel = 1
+	url = https://github.com/storytold/gridcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261222.51005742669.1.g0c0490b28ffa/gridcraft-0.20.0-nightly.20261222.51005742669.1.g0c0490b28ffa-linux-x86_64-nightly.tar.gz
+	sha256sums = 9a239cc2802c2cefef072dcccb4e7fecd8fc948021c0d5e6dec4f1f855d7ce45
+
+pkgname = gridcraft-nightly-bin
