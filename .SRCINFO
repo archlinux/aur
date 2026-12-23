@@ -1,7 +1,7 @@
 pkgbase = uuplugin-netns
 	pkgdesc = Run the UU accelerator and selected games in their own network namespace, leaving host routing (e.g. a Clash TUN) alone
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ParticleG/uuplugin-netns
 	install = uuplugin-netns.install
 	arch = any

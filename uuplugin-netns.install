@@ -16,12 +16,16 @@ EOF
 pre_remove() {
   [ -d /run/systemd/system ] || return 0
   echo 'Stopping UU and removing its network namespace...'
+  # Forget an earlier failed start, so that a failure below is from this stop.
+  systemctl reset-failed uuplugin-netns.service 2>/dev/null
   # UU and the DHCP client require this unit, so they are stopped first.
-  if ! systemctl stop uuplugin-netns.service; then
+  # systemctl stop succeeds even if ExecStop fails, hence the second check.
+  if ! systemctl stop uuplugin-netns.service ||
+    systemctl is-failed --quiet uuplugin-netns.service; then
     cat <<'EOF'
 Could not stop everything cleanly. To clean up by hand:
 
-  sudo systemctl stop uuplugin uuplugin-netns-dhcp
+  sudo systemctl stop uuplugin
   sudo ip -n uu link del uu0
   sudo ip netns del uu
 EOF
