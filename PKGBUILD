@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=fitocromo
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Image and video viewer for Linux, a Genoma app in Bioma's style"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('gst-libav: videos in H.264, H.265 and most other codecs'
             'gst-plugin-va: videos decoded on the GPU'
             'gst-plugins-bad: AV1 and other video codecs')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e28ee1965a838111204257e197f33f241b22a08077968ee977537b023f7a9c01')
+sha256sums=('f59282d1515e317ab48b4b4d789c312daecc6b05e2ca34e74616e71fadbc1abf')
 
 package() {
   cd "Fitocromo-$pkgver"
