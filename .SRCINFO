@@ -1,5 +1,5 @@
 pkgbase = astrojumps-git
-	pkgdesc = A keyboard-driven space platformer built with C and raylib
+	pkgdesc = A space platformer built with C and raylib
 	pkgver = r23.1044f5a
 	pkgrel = 1
 	url = https://github.com/braniik/astrojumps
