@@ -1,6 +1,6 @@
 pkgbase = sys-dashboard
 	pkgdesc = Native desktop system monitor written in Rust
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/Alejopek/Sys-Dashboard-
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = sys-dashboard
 	optdepends = curl: update check in About
 	optdepends = xdg-utils: open links in the browser
 	options = !lto
-	source = sys-dashboard-1.7.0.tar.gz::https://github.com/Alejopek/Sys-Dashboard-/archive/aa0a026987bb1ebbe80c36dfa5ca2c3ae87fafe5.tar.gz
-	sha256sums = 337c7348dc4215e4bba754360b45d9b37beac593fa41c083a47c7fe51b60dbd2
+	source = sys-dashboard-1.8.0.tar.gz::https://github.com/Alejopek/Sys-Dashboard-/archive/bbdd9bf0f28c62ba01159d90859ac2e917b5cc52.tar.gz
+	sha256sums = a53160ede62e0548f04b9bc5c6d285995bff74b1f129ac3539183e6fa92d3666
 
 pkgname = sys-dashboard
