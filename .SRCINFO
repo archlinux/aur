@@ -1,6 +1,6 @@
 pkgbase = zero
 	pkgdesc = Fast, multi-provider terminal coding agent
-	pkgver = 0.15.0
+	pkgver = 0.15.1
 	pkgrel = 1
 	url = https://github.com/Twigpine/zero
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = zero
 	optdepends = git: repository info, plugin and skill installs
 	optdepends = poppler: PDF text and rendering of image-only PDFs
 	optdepends = tuistory: terminal control
-	source = zero-0.15.0.tar.gz::https://github.com/Twigpine/zero/archive/refs/tags/v0.15.0.tar.gz
-	sha256sums = 00a56c2df0ad8000eb8bec06f3fee7d15ff2b447c83a63de5653984c51b9e88d
+	source = zero-0.15.1.tar.gz::https://github.com/Twigpine/zero/archive/refs/tags/v0.15.1.tar.gz
+	sha256sums = b5d373c11a7f6a122b8a975218e8b28bf81a11e8d273be6897b749bbd6f0f0c0
 
 pkgname = zero
