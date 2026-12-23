@@ -1,6 +1,6 @@
 pkgbase = nightcap-bin
 	pkgdesc = Android x86-64 Roblox compatibility runtime for Linux (prebuilt)
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap
 	arch = x86_64
@@ -38,10 +38,10 @@ pkgbase = nightcap-bin
 	conflicts = mocktail
 	conflicts = nightcap
 	conflicts = nightcap-git
-	noextract = nightcap-0.7.1-1-x86_64.pkg.tar.zst
+	noextract = nightcap-0.7.2-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
-	source = nightcap-0.7.1-1-x86_64.pkg.tar.zst::https://github.com/CoderDayton/nightcap/releases/download/v0.7.1/nightcap-0.7.1-1-x86_64.pkg.tar.zst
-	sha256sums = 68bbaeb342e530a4ad08c7dedc7ab4b0ad4698957cfc826dc19f870097dd8ca0
+	source = nightcap-0.7.2-1-x86_64.pkg.tar.zst::https://github.com/CoderDayton/nightcap/releases/download/v0.7.2/nightcap-0.7.2-1-x86_64.pkg.tar.zst
+	sha256sums = 1c3e294f7b274c50289e26fa966fc9eb80c8a372e273af0f7b794f09fec75098
 
 pkgname = nightcap-bin
