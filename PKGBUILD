@@ -2,7 +2,7 @@
 
 pkgname=venturi
 _pkgname=Venturi
-pkgver=0.8.1
+pkgver=0.8.9
 pkgrel=1
 pkgdesc="Linux-first, performance oriented minimal video editor"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,11 @@ license=('GPL-3.0-or-later' 'MIT')
 depends=('glibc' 'gcc-libs' 'ffmpeg' 'alsa-lib' 'libxkbcommon' 'libxkbcommon-x11'
          'wayland' 'libx11' 'vulkan-icd-loader' 'hicolor-icon-theme')
 makedepends=('cargo' 'clang' 'pkgconf')
+# makepkg's -flto=auto makes aws-lc-sys emit GCC LTO bytecode objects, which
+# rust-lld cannot read (undefined symbol: aws_lc_*).
+options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8cbfb1e0c78de40031dfc824670dd189dfbeaf510dcd0c743bf1e0b2043b1613')
+sha256sums=('813b4e74ac709cfd0e7f2b7171d9c88e4fa384763115dfd1357d4f203bbd1150')
 
 prepare() {
     cd "${_pkgname}-${pkgver}"
@@ -30,9 +33,10 @@ build() {
     cargo build -p vv-app --release --frozen
 }
 
-# No check(): the test suite needs a headless Vulkan adapter and the ffmpeg
-# binary writing to /tmp, and upstream itself pins it to a single thread
-# because of intermittent SIGSEGVs. Not suitable for a packaging build.
+# No check(): the graphics tests need a Vulkan adapter (upstream CI uses
+# lavapipe) and SIGSEGV intermittently when run in parallel, so upstream pins
+# the whole suite to a single thread (.cargo/config.toml). Too slow and
+# fragile for a packaging build.
 
 package() {
     cd "${_pkgname}-${pkgver}"
