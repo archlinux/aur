@@ -2,7 +2,7 @@
 
 pkgname=roonserver
 _pkgname=RoonServer
-pkgver=2.76.1734
+pkgver=2.76.1736
 pkgrel=1
 pkgdesc="The music player for music lovers"
 arch=('x86_64')
