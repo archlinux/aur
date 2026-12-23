@@ -6,7 +6,7 @@
 # checkout instead.
 
 pkgname=hauler
-pkgver=0.8.3
+pkgver=0.8.5
 pkgrel=1
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see
 # Rust links its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('92b3f12c42bc7d8d00213a3fd1ca6fb63e17080dd29c6c33dcdda88c46b5fb41')
+sha256sums=('59842695f8e057751f6b3868ba9212ffadae3bb147dbc2cf14675b0f9cea8418')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -43,12 +43,14 @@ package() {
   install -Dm755 -t "$pkgdir/usr/bin" \
     target/release/hauler target/release/haulerd target/release/hauler-desktop
   install -Dm644 dist/systemd/hauler.socket "$pkgdir/usr/lib/systemd/user/hauler.socket"
-  sed 's|@BINDIR@|/usr/bin|' dist/systemd/hauler.service |
-    install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/hauler.service"
+  local unit
+  for unit in hauler.service hauler-session.service; do
+    sed 's|@BINDIR@|/usr/bin|' "dist/systemd/$unit" | install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/$unit"
+  done
   install -Dm644 dist/hauler.desktop "$pkgdir/usr/share/applications/hauler.desktop"
   install -Dm644 -t "$pkgdir/usr/share/metainfo" dist/io.github.asafelobotomy.hauler.metainfo.xml
   # uQ integration (uq/README.md): inert without uQ; the D-Bus service file
-  # lets the session bus start haulerd through hauler.service.
+  # lets the session bus start haulerd through hauler-session.service.
   install -Dm644 -t "$pkgdir/usr/share/uq/shell/widgets/hauler" uq/widgets/hauler/widget.toml uq/widgets/hauler/Widget.qml
   install -Dm644 -t "$pkgdir/usr/share/uq/launcher" uq/launcher/hauler.provider
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/hauler" uq/pages/hauler/*
