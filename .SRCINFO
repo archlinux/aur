@@ -1,6 +1,6 @@
 pkgbase = kuraokami-git
 	pkgdesc = Tiny, fast, power-friendly, animation-focused GPU terminal emulator written in Odin
-	pkgver = r109.6f8fbd8
+	pkgver = r112.696b6e6
 	pkgrel = 1
 	url = https://github.com/TatsuyaM2667/kuraokami
 	arch = x86_64
