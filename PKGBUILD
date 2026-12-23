@@ -1,7 +1,7 @@
 # Maintainer: colegeming <collegeming@outlook.com>
 
 pkgname=solomd-arch-bin
-pkgver=5.6.7
+pkgver=5.6.8
 pkgrel=1
 pkgdesc='Lightweight Markdown and plain text editor (Tauri 2; upstream .deb repackaged for Arch and Arch Linux ARM)'
 arch=('x86_64' 'aarch64')
@@ -23,12 +23,12 @@ options=('!strip' '!debug')
 
 # The package payload is the upstream .deb; only the license text comes from
 # the repo at the release tag (see [extras.license] in metadata.toml).
-source=("LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/v5.6.7/LICENSE")
+source=("LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/v5.6.8/LICENSE")
 sha256sums=('abe8ac7178f2d3e51647e58039cda0bb74ca8661f126108acc2fa57bf9c76dce')
-source_x86_64=("SoloMD_${pkgver}_amd64.deb::https://github.com/zhitongblog/solomd/releases/download/v${pkgver}/SoloMD_5.6.7_amd64.deb")
-sha256sums_x86_64=('6bd74f040abac0d1dee46cd4c2e166d6dfd7f4070b42ba86f569a72d25ff0862')
-source_aarch64=("SoloMD_${pkgver}_arm64.deb::https://github.com/zhitongblog/solomd/releases/download/v${pkgver}/SoloMD_5.6.7_arm64.deb")
-sha256sums_aarch64=('e240663d5343ed9518f6db6a08543b6f9c0df60fda95f83ef3e2cc0d7748c3df')
+source_x86_64=("SoloMD_${pkgver}_amd64.deb::https://github.com/zhitongblog/solomd/releases/download/v${pkgver}/SoloMD_5.6.8_amd64.deb")
+sha256sums_x86_64=('0a19ff9bdc08c1001ac7851541c2e46b818e4bb61cffa5e9f779a18d5cce56e2')
+source_aarch64=("SoloMD_${pkgver}_arm64.deb::https://github.com/zhitongblog/solomd/releases/download/v${pkgver}/SoloMD_5.6.8_arm64.deb")
+sha256sums_aarch64=('dd6c5204d4e83ef73c708ea5c03f53bca5b615fc8734f8cc5e843df830b1d7cd')
 
 package() {
     local deb
