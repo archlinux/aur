@@ -8,7 +8,7 @@ pkgname=(
   mssqldef-bin
   psqldef-bin
 )
-pkgver=3.11.31
+pkgver=3.11.32
 pkgrel=1
 pkgdesc='Idempotent schema management for MySQL, PostgreSQL, SQLite, and SQL Server'
 arch=(x86_64 aarch64)
@@ -35,14 +35,14 @@ source_x86_64=(
 )
 
 sha256sums=('c31299e97dde871d8a3c717f73fbb812a5cc25f4a089e4abc4bcc490eb13cfb1')
-sha256sums_x86_64=('7fdbd748201632ad9e9cc75f701a294838cb01e9e8e2230d2fd905f9c26eac49'
-                   'f39551dda7ff64bcc4052a81871c54922e821198997f46eaf51531a788ada102'
-                   '7ea41f4b0aeb512bb7017215c22fa78038dc51a1620863544621df9312916be5'
-                   'a07782adec908cfebf2f70bb8651d95d9a8adb526faf69192c7edfedfedb0b05')
-sha256sums_aarch64=('0c1107ac5e3ce80f7d663045b8bd3b706974e57220d51fe19bc05208ea919c53'
-                    'e5c3c9f7eabda184d55fef0f3e3d91fc79baec0a8d4345f56994414df1499dbf'
-                    'fb122127fa969cb4a58031a0afc989dbe42cc034b2f4faea55d5a7885cfb592f'
-                    'e543286fe88ba8a195673394a89d1a7541c2b658cc77a5ddea2830c5f46082ba')
+sha256sums_x86_64=('4dff5780d463353935f4a5055879f28f2775aacba40dcd7a3513d56de3780279'
+                   'c5fde420501ee990dfdc1052661c46fb0693b0ed753defa31a8fa6693f74abef'
+                   '55e23b60d453f3239a99a15f4231af72cdef6818e65d1199dbbefa2ba76285b0'
+                   'dc4598ea4a7ad3eecac1f430b48e0a79cd775a17c53890e9fbc15406ba349ddd')
+sha256sums_aarch64=('0f24c2ce1d9aaf59e4337fcfad8fdfd652b02d6cd89664f76eb437dbe5fd7de1'
+                    'b4038fa1e8b36a3ada6d89d89894013a91d6f8a784a82131253ef334d66b2880'
+                    '3ce121582298e107ec3db5674a2b0cfe4466a385c60fa6ec58303cdc01549133'
+                    '4cc719edb8555a9d4b12317c1a5324f0f3a4cb866af2a7c9235a73cf2322a1dd')
 
 package_mysqldef-bin() {
   provides=("${pkgname%-bin}")
