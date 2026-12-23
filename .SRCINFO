@@ -1,6 +1,6 @@
 pkgbase = horizon-news-radar-git
 	pkgdesc = AI-powered news radar that builds daily briefings from RSS, Hacker News, Reddit and more
-	pkgver = r391.c139b50
+	pkgver = r442.3c489ac4
 	pkgrel = 1
 	url = https://github.com/Thysrael/Horizon
 	install = horizon-news-radar.install

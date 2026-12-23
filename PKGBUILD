@@ -2,7 +2,7 @@
 
 
 pkgname=horizon-news-radar-git
-pkgver=r391.c139b50
+pkgver=r442.3c489ac4
 pkgrel=1
 pkgdesc="AI-powered news radar that builds daily briefings from RSS, Hacker News, Reddit and more"
 arch=('x86_64' 'aarch64')
