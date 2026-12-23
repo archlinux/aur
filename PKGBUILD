@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=clash-of-rust-bin
 _pkgname=Clash-of-Rust
-pkgver=0.7.5
+pkgver=0.7.6
 pkgrel=1
 pkgdesc="Cross-platform client side based on Rust, Slint and mihomo."
 arch=(
@@ -19,21 +19,22 @@ depends=(
 	'fontconfig'
 	'mihomo'
 )
-makedepends=(
-	'imagemagick'
-)
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('5ba8f7b77d2415fa779b09940eef134e5276cbe085ad3c102ed3862d06a909c3')
-sha256sums_x86_64=('ac320d9678c0d1c629c632c6cddd7cb586c83b7f3371aa78b356314b59381252')
+sha256sums_aarch64=('cb6adbec3fa3cd4c9cd985c9a1e83c46a643928ca3444cd3119816d45f537ae0')
+sha256sums_x86_64=('105384c2d4ca96fc76ce082a5f514845859a102d39c837995f86e5ed3e5a9955')
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${srcdir}/usr/share/icons/hicolor/128x128/apps/${pkgname%-bin}.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+	_src="${srcdir}/usr/share/icons/hicolor/128x128/apps/${pkgname%-bin}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%w' "${_src}[0]") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 22 24 32 48 64 96 128 192 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "${_src}[0]" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
