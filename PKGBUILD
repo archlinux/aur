@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=nanobanana-mcp-server
 _name=${pkgname//-/_}
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="MCP server for AI image generation with Google Gemini models"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('python' 'python-fastmcp>=4.2' 'python-mcp' 'python-mcp-types' 'python-
 optdepends=('python-fastmcp-tasks: MCP tasks support (NANOBANANA_TASKS)')
 makedepends=('python-build' 'python-hatchling' 'python-installer' 'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${_name}-${pkgver}.tar.gz")
-sha256sums=('d3b6e890182040056639394ef8944b272df27008413805c3c7fbd7e45beac65f')
+sha256sums=('12b68bfa552ff446e58b3fbc3a7b8d778256633e1c3419c4812625769731fe46')
 
 latestver() {
   curl -fsSL "https://pypi.org/pypi/${pkgname}/json" |
