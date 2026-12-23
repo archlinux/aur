@@ -1,6 +1,6 @@
 pkgbase = app-adw-ding
 	pkgdesc = Desktop icons application for Wayland with GNOME Shell 50, 51 integration
-	pkgver = 100.34
+	pkgver = 100.35
 	pkgrel = 1
 	url = https://gitlab.com/smedius/desktop-icons-ng
 	install = adw-ding.install
@@ -20,6 +20,7 @@ pkgbase = app-adw-ding
 	depends = gsettings-desktop-schemas
 	depends = nautilus
 	depends = xdg-user-dirs
+	optdepends = python-gobject: optional Omarchy GTK theme synchronization
 	optdepends = file-roller: archive manager
 	optdepends = sushi: file previews
 	optdepends = webkitgtk-6.0: HTML desktop widgets
@@ -36,7 +37,7 @@ pkgbase = app-adw-ding
 	conflicts = gnome-shell-extension-desktop-icons
 	conflicts = gnome-shell-extension-gtk4-desktop-icons-ng
 	backup = etc/apparmor.d/adw-desktop-icons
-	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=4a340d1741a961f4973cacd13534790f220c8e44
+	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=b85a854740ebecaf23e9bcbc8bd02dfd24748349
 	sha256sums = SKIP
 
 pkgname = app-adw-ding
