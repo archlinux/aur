@@ -1,6 +1,6 @@
 pkgbase = r-enrichplot
 	pkgdesc = Visualization of Functional Enrichment Result
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://bioconductor.org/packages/enrichplot
 	arch = any
@@ -44,7 +44,7 @@ pkgbase = r-enrichplot
 	optdepends = r-scales
 	optdepends = r-tibble
 	optdepends = r-tidyr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/enrichplot_2.0.1.tar.gz
-	sha256sums = 269289063a8426af9f6ba2a44179a5a788d1e9e98fcdbe6750b63b57861fb766
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/enrichplot_2.0.2.tar.gz
+	sha256sums = 41c46075c65c1485d7314c1487a2abb8569a1c04c030d24817a851008abf8ab7
 
 pkgname = r-enrichplot
