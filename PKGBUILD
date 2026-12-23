@@ -1,6 +1,6 @@
 # Maintainer: Dwayne Bent <dbb@dbb.io>
 pkgname=systemd-cron
-pkgver=2.8.2
+pkgver=2.8.3
 pkgrel=1
 pkgdesc='systemd units to run cron scripts'
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
     'sysusers.conf'
     'tmpfiles.conf'
 )
-sha256sums=('4293c016fc5ed17834ef0b90fd1dc7baa05fdae13053992a5d594a99cb12f4c5'
+sha256sums=('ca72c948b96c9fdab11230ffdea3254d439105fb44f34120462ec2083f2aea23'
             'aaf583ef55bed1c7d8e133e99ef7d5af002b6de6da27cdbe2989edfb19d90c6d'
             'a908478a96f7361a7ed0c1ad3fd20ced55ff1de7754fd5a2555d14293d657fe5')
 

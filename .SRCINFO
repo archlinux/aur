@@ -1,6 +1,6 @@
 pkgbase = systemd-cron
 	pkgdesc = systemd units to run cron scripts
-	pkgver = 2.8.2
+	pkgver = 2.8.3
 	pkgrel = 1
 	url = https://github.com/systemd-cron/systemd-cron
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = systemd-cron
 	provides = cron
 	conflicts = cron
 	options = debug
-	source = systemd-cron-2.8.2.tar.gz::https://github.com/systemd-cron/systemd-cron/archive/refs/tags/v2.8.2.tar.gz
+	source = systemd-cron-2.8.3.tar.gz::https://github.com/systemd-cron/systemd-cron/archive/refs/tags/v2.8.3.tar.gz
 	source = sysusers.conf
 	source = tmpfiles.conf
-	sha256sums = 4293c016fc5ed17834ef0b90fd1dc7baa05fdae13053992a5d594a99cb12f4c5
+	sha256sums = ca72c948b96c9fdab11230ffdea3254d439105fb44f34120462ec2083f2aea23
 	sha256sums = aaf583ef55bed1c7d8e133e99ef7d5af002b6de6da27cdbe2989edfb19d90c6d
 	sha256sums = a908478a96f7361a7ed0c1ad3fd20ced55ff1de7754fd5a2555d14293d657fe5
 
