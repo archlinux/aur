@@ -3,7 +3,7 @@
 # The release workflow of https://github.com/crweul/make-your-choice publishes this file to the
 # AUR. It sets pkgver and adds to depends every library the binary links or loads at runtime.
 pkgname=make-your-choice
-pkgver=3.1.1
+pkgver=3.2
 pkgrel=1
 pkgdesc="Pick the Dead by Daylight server regions you want to play on"
 arch=('x86_64')
@@ -11,7 +11,7 @@ url="https://github.com/crweul/make-your-choice"
 license=('GPL-3.0-or-later')
 depends=('dbus' 'fontconfig' 'freetype2' 'glibc' 'libgcc' 'libglvnd' 'libstdc++' 'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11' 'libxrender' 'polkit' 'wayland')
 makedepends=('cargo' 'git')
-optdepends=('nftables: Strict mode, which adds firewall rules so the game can’t fall back to a region you didn’t pick')
+optdepends=('nftables: Enforced mode, which adds firewall rules so the game can’t fall back to a region you didn’t pick')
 options=('!lto')
 install=make-your-choice.install
 source=("git+https://github.com/crweul/make-your-choice.git#tag=v$pkgver")

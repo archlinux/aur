@@ -1,6 +1,6 @@
 pkgbase = make-your-choice
 	pkgdesc = Pick the Dead by Daylight server regions you want to play on
-	pkgver = 3.1.1
+	pkgver = 3.2
 	pkgrel = 1
 	url = https://github.com/crweul/make-your-choice
 	install = make-your-choice.install
@@ -24,9 +24,9 @@ pkgbase = make-your-choice
 	depends = libxrender
 	depends = polkit
 	depends = wayland
-	optdepends = nftables: Strict mode, which adds firewall rules so the game can’t fall back to a region you didn’t pick
+	optdepends = nftables: Enforced mode, which adds firewall rules so the game can’t fall back to a region you didn’t pick
 	options = !lto
-	source = git+https://github.com/crweul/make-your-choice.git#tag=v3.1.1
+	source = git+https://github.com/crweul/make-your-choice.git#tag=v3.2
 	sha256sums = SKIP
 
 pkgname = make-your-choice
