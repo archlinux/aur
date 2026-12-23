@@ -1,6 +1,6 @@
 pkgbase = snmpb-bin
 	pkgdesc = Desktop SNMP MIB browser, editor and trap receiver written in Qt 6
-	pkgver = 2.0.6
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://github.com/nt74-labs/snmpb
 	arch = x86_64
@@ -28,8 +28,8 @@ pkgbase = snmpb-bin
 	options = !debug
 	options = !emptydirs
 	source = snmpb.sh
-	source = SnmpB-2.0.6-x86_64.AppImage::https://github.com/nt74-labs/snmpb/releases/download/v2.0.6/SnmpB-2.0.6-x86_64.AppImage
+	source = SnmpB-2.0.7-x86_64.AppImage::https://github.com/nt74-labs/snmpb/releases/download/v2.0.7/SnmpB-2.0.7-x86_64.AppImage
 	sha256sums = 7aec75ec7e444c58f5f34cf659fb07d04bda4beec316b2d379cf547fb1f3c8d5
-	sha256sums = 5dd03ddaaf018365bdcbf15ea970e4b9d21aea6ce73f88b2a72284e4e9fde7dc
+	sha256sums = ffd390753a4df68228fb62b2b8dec589519de7440dbad1b927ea0546e8d30af6
 
 pkgname = snmpb-bin
