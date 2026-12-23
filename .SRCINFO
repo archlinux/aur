@@ -1,7 +1,7 @@
 pkgbase = crunchyroll
 	pkgdesc = Unnofficial CrunchyRoll desktop application
 	pkgver = 1.0.13
-	pkgrel = 2
+	pkgrel = 1
 	url = https://gitlab.com/linuxbombay/crunchyroll
 	arch = x86_64
 	license = GPL
