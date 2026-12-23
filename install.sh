@@ -38,6 +38,9 @@ say() { [ "$QUIET" = 1 ] || echo "$*"; }
 warn() { echo "warning: $*" >&2; }
 die() { echo "error: $*" >&2; exit 1; }
 
+case $DATA_HOME in /*) ;; *) die "XDG_DATA_HOME must be an absolute path" ;; esac
+case $BIN_HOME in /*) ;; *) die "XDG_BIN_HOME must be an absolute path" ;; esac
+
 TMP=
 cleanup() { [ -z "$TMP" ] || rm -rf "$TMP"; }
 trap cleanup EXIT
@@ -45,20 +48,23 @@ trap 'exit 130' INT TERM HUP
 
 # ---------------------------------------------------------------- uninstall
 if [ "$MODE" = uninstall ]; then
+  if [ "$PURGE" = 1 ]; then
+    echo "WARNING: --purge deletes ALL Flarial Linux data in $ROOT" >&2
+    echo "         (installed games, Wine prefix, saved logins). This cannot be undone." >&2
+    if [ "$YES" != 1 ]; then
+      ( : </dev/tty ) 2>/dev/null || die "purge requires a terminal or explicit --yes"
+      printf 'Type "yes" to continue: ' >&2
+      read -r ans </dev/tty || ans=
+      [ "$ans" = yes ] || die "purge cancelled"
+    fi
+  fi
   rm -rf "$LAUNCHER"
-  [ -L "$BIN_LINK" ] && rm -f "$BIN_LINK"
+  if [ -L "$BIN_LINK" ] && [ "$(readlink "$BIN_LINK")" = "$LAUNCHER/current/Flarial.Launcher" ]; then rm -f "$BIN_LINK"; fi
   rm -f "$DESKTOP_FILE" "$ICON_FILE"
   command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DATA_HOME/applications" >/dev/null 2>&1 || true
   command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$DATA_HOME/icons/hicolor" >/dev/null 2>&1 || true
   say "Removed launcher, symlink, desktop entry and icon."
   if [ "$PURGE" = 1 ]; then
-    echo "WARNING: --purge deletes ALL Flarial Linux data in $ROOT" >&2
-    echo "         (installed games, Wine prefix, saved logins). This cannot be undone." >&2
-    if [ "$YES" != 1 ] && ( : </dev/tty ) 2>/dev/null; then
-      printf 'Type "yes" to continue: ' >&2
-      read -r ans </dev/tty || ans=
-      [ "$ans" = yes ] || die "purge cancelled"
-    fi
     rm -rf "$ROOT"
     say "Purged $ROOT"
   else
@@ -107,6 +113,30 @@ need() {
   c=$1; shift
   command -v "$c" >/dev/null 2>&1 || add_missing "$c" "$@"
 }
+have_lib() { # $1 soname; best-effort loader lookup without loading it (only the ldconfig fallback checks the architecture)
+  old_ifs=$IFS; IFS=:
+  for d in ${LD_LIBRARY_PATH:-} /usr/lib64 /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /usr/lib /lib64 /lib /usr/local/lib64 /usr/local/lib; do
+    if [ -n "$d" ] && [ -e "$d/$1" ]; then IFS=$old_ifs; return 0; fi
+  done
+  IFS=$old_ifs
+  for l in /sbin/ldconfig /usr/sbin/ldconfig /usr/bin/ldconfig; do
+    if [ -x "$l" ]; then
+      "$l" -p 2>/dev/null | grep -F "$1 (" | grep -q x86-64 && return 0
+      return 1
+    fi
+  done
+  return 1
+}
+need_lib() { # $1 soname, $2 display name, then packages as for need
+  l=$1; shift
+  have_lib "$l" || add_missing "$@"
+}
+have_certs() {
+  for bundle in "${SSL_CERT_FILE:-}" /etc/ssl/cert.pem /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt /var/lib/ca-certificates/ca-bundle.pem; do
+    if [ -f "$bundle" ] && [ -s "$bundle" ]; then return 0; fi
+  done
+  [ -n "${SSL_CERT_DIR:-}" ] && [ -d "$SSL_CERT_DIR" ]
+}
 check_dependencies() {
   missing= packages=
   HAVE_CURL=0; command -v curl >/dev/null 2>&1 && HAVE_CURL=1
@@ -117,6 +147,12 @@ check_dependencies() {
   need gzip gzip gzip gzip gzip
   need zstd zstd zstd zstd zstd
   need openssl openssl openssl openssl openssl
+  case " ${ids:-} " in
+    *" fedora "*|*" nobara "*) need_lib libssl.so.3 "OpenSSL 3" openssl libssl3 openssl3-libs libopenssl3 ;;
+  esac
+  if ! have_certs; then
+    add_missing "CA certificates" ca-certificates ca-certificates ca-certificates ca-certificates
+  fi
   need python3 python python3 python3 python3
   need bash bash bash bash bash
   need script util-linux bsdutils "$script_pkg" util-linux
@@ -124,6 +160,8 @@ check_dependencies() {
   need stty coreutils coreutils coreutils coreutils
   need xdg-open xdg-utils xdg-utils xdg-utils xdg-utils
   need xprop xorg-xprop x11-utils xprop xprop
+  # xodus-cli (Microsoft sign-in, game startup) links WebKitGTK; KDE and other Qt desktops often lack it
+  need_lib libwebkit2gtk-4.1.so.0 "WebKitGTK 4.1" webkit2gtk-4.1 libwebkit2gtk-4.1-0 webkit2gtk4.1 libwebkit2gtk-4_1-0
 }
 script_pkg=util-linux setsid_pkg=util-linux
 case " ${ids:-} " in
@@ -186,7 +224,7 @@ TMP=$(mktemp -d "${TMPDIR:-/tmp}/flarial-install.XXXXXX")
 fetch() { # url out
   case $1 in
     file://*) cp "${1#file://}" "$2" ;;
-    *) if [ "$HAVE_CURL" = 1 ]; then curl -fsSL --retry 3 -o "$2" "$1"; else wget -q -O "$2" "$1"; fi ;;
+    *) if [ "$HAVE_CURL" = 1 ]; then curl -fsSL --connect-timeout 30 --speed-limit 1 --speed-time 60 --retry 3 -o "$2" "$1"; else wget -q --timeout=60 --tries=4 -O "$2" "$1"; fi ;;
   esac
 }
 
@@ -207,7 +245,7 @@ python3 - "$TMP/manifest.json" "$TMP" <<'PY' || die "invalid manifest"
 import json, sys, re
 m = json.load(open(sys.argv[1]))
 v = str(m["version"])
-if not re.fullmatch(r"[0-9A-Za-z._-]+", v) or v.startswith("."):
+if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", v):
     sys.exit("bad version")
 if not re.fullmatch(r"[0-9a-fA-F]{64}", m["sha256"]):
     sys.exit("bad sha256")
@@ -231,37 +269,47 @@ say "Checksum and signature OK."
 
 # ----------------------------------------------------------------- install
 mkdir -p "$LAUNCHER/versions" "$BIN_HOME" "$DATA_HOME/applications" "$ICON_DIR"
-STAGE=$LAUNCHER/versions/.stage.$$
-rm -rf "$STAGE"; mkdir "$STAGE"
+for link in "$LAUNCHER/current" "$LAUNCHER/previous" "$BIN_LINK"; do
+  [ ! -e "$link" ] || [ -L "$link" ] || die "cannot replace $link because it is not a symbolic link"
+done
+STAGE=$(mktemp -d "$LAUNCHER/versions/.stage.XXXXXX")
 if command -v zstd >/dev/null 2>&1; then
   zstd -dc "$TMP/$ARCHIVE" | tar -xf - -C "$STAGE" || { rm -rf "$STAGE"; die "extraction failed"; }
 else
   tar --zstd -xf "$TMP/$ARCHIVE" -C "$STAGE" || { rm -rf "$STAGE"; die "extraction failed"; }
 fi
 SRC=$STAGE/Flarial.Launcher
-[ -f "$SRC/Flarial.Launcher" ] || { rm -rf "$STAGE"; die "archive has unexpected layout"; }
+[ -s "$SRC/Flarial.Launcher" ] && [ -f "$SRC/Flarial.Launcher" ] || { rm -rf "$STAGE"; die "archive has unexpected layout"; }
+[ "$(tr -d '\r' < "$SRC/version.txt")" = "$VERSION" ] || { rm -rf "$STAGE"; die "archive version does not match manifest"; }
 chmod +x "$SRC/Flarial.Launcher"
 
 DEST=$LAUNCHER/versions/$VERSION
-rm -rf "$DEST"
-mv "$SRC" "$DEST"
-rm -rf "$STAGE"
+if [ -e "$DEST" ] || [ -L "$DEST" ]; then
+  [ ! -L "$DEST" ] && [ -f "$DEST/version.txt" ] && [ "$(tr -d '\r' < "$DEST/version.txt")" = "$VERSION" ] || { rm -rf "$STAGE"; die "unexpected directory at $DEST"; }
+  mv -T "$DEST" "$STAGE/old"
+fi
+if ! mv -T "$SRC" "$DEST"; then
+  if [ -d "$STAGE/old" ]; then mv -T "$STAGE/old" "$DEST"; fi
+  die "could not install launcher"
+fi
 
 old=
 [ -L "$LAUNCHER/current" ] && old=$(readlink "$LAUNCHER/current") || true
 if [ -n "$old" ] && [ "$old" != "versions/$VERSION" ]; then
-  ln -s "$old" "$LAUNCHER/previous.new"
-  mv -fT "$LAUNCHER/previous.new" "$LAUNCHER/previous"
+  ln -s "$old" "$STAGE/previous"
+  mv -fT "$STAGE/previous" "$LAUNCHER/previous"
 fi
-ln -s "versions/$VERSION" "$LAUNCHER/current.new"
-mv -fT "$LAUNCHER/current.new" "$LAUNCHER/current"
+ln -s "versions/$VERSION" "$STAGE/current"
+mv -fT "$STAGE/current" "$LAUNCHER/current"
+rm -rf "$STAGE"
 
 # keep only current + previous
 keep1=$VERSION keep2=
 [ -L "$LAUNCHER/previous" ] && keep2=$(basename "$(readlink "$LAUNCHER/previous")") || true
 for d in "$LAUNCHER"/versions/*; do
-  [ -d "$d" ] || continue
+  [ ! -L "$d" ] && [ -f "$d/Flarial.Launcher" ] && [ -f "$d/version.txt" ] || continue
   b=$(basename "$d")
+  [ "$(tr -d '\r' < "$d/version.txt")" = "$b" ] || continue
   [ "$b" = "$keep1" ] || [ "$b" = "$keep2" ] || rm -rf "$d"
 done
 
@@ -273,7 +321,7 @@ cat > "$DESKTOP_FILE" <<DESK
 Type=Application
 Name=Flarial Launcher
 Comment=Minecraft Bedrock client launcher
-Exec=$BIN_LINK
+Exec="$BIN_LINK"
 Icon=flarial-launcher
 Terminal=false
 Categories=Game;
