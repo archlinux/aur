@@ -1,6 +1,6 @@
 pkgbase = rustcraft-bin
 	pkgdesc = Minecraft game clone written in Rust
-	pkgver = 0.26
+	pkgver = 0.29
 	pkgrel = 1
 	url = https://github.com/c2i-junia/rustcraft
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = rustcraft-bin
 	depends = alsa-lib
 	provides = rustcraft
 	conflicts = rustcraft
-	source = rustcraft-bin-0.26.tar.gz::https://github.com/c2i-junia/rustcraft/releases/download/v0.26/rustcraft-v0.26-linux-x86_64.tar.gz
-	sha256sums = 5381555850eb54940bac9cd7d13a6675952040c6e1daee219260dd5452d35263
+	source = rustcraft-bin-0.29.tar.gz::https://github.com/c2i-junia/rustcraft/releases/download/v0.29/rustcraft-v0.29-linux-x86_64.tar.gz
+	sha256sums = 4a528855e780956491e7256cbbe970c0eac8c4caf455062727fec6d10e15e24f
 
 pkgname = rustcraft-bin
