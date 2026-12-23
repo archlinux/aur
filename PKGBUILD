@@ -3,7 +3,7 @@
 # Contributor: Angelo Verlain  <hey@vixalien.com>
 
 pkgname=supabase-bin
-pkgver=3.7.0
+pkgver=3.8.0
 pkgrel=1
 pkgdesc="CLI for Supabase, an open source Firebase alternative"
 arch=(aarch64 x86_64)
@@ -20,8 +20,8 @@ sha256sums=("81f7d60afa4316010b1c0df8eb8f0c80b27586a86b72f1bde85e129bfd10d52a")
 source_x86_64=("$_url/releases/download/v$pkgver/supabase_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$_url/releases/download/v$pkgver/supabase_${pkgver}_linux_arm64.tar.gz")
 
-sha256sums_x86_64=("d2e87eaf79f96dce47c3fbfb116e0e83afdd8d4bc8c5ef83261d4eb074e6b3c1")
-sha256sums_aarch64=("98d9d1c94236349feb9b160625249077d759d66ea79ecadcceec77a493b6b5f3")
+sha256sums_x86_64=("2400039a779e802bd6b347e153162b6bc22e9961d160e3fabe14d032a9dffc96")
+sha256sums_aarch64=("d2486d8b98861b051b54a68f6e8dfa79248d30eb3cf4902f6e980749324abe90")
 
 prepare() {
   cd "$srcdir"

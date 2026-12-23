@@ -1,6 +1,6 @@
 pkgbase = supabase-bin
 	pkgdesc = CLI for Supabase, an open source Firebase alternative
-	pkgver = 3.7.0
+	pkgver = 3.8.0
 	pkgrel = 1
 	url = https://supabase.com/docs/reference/cli/about
 	arch = aarch64
@@ -9,11 +9,11 @@ pkgbase = supabase-bin
 	provides = supabase
 	conflicts = supabase
 	options = !strip
-	source = LICENSE.3.7.0::https://raw.githubusercontent.com/supabase/cli/refs/tags/v3.7.0/LICENSE
+	source = LICENSE.3.8.0::https://raw.githubusercontent.com/supabase/cli/refs/tags/v3.8.0/LICENSE
 	sha256sums = 81f7d60afa4316010b1c0df8eb8f0c80b27586a86b72f1bde85e129bfd10d52a
-	source_aarch64 = https://github.com/supabase/cli/releases/download/v3.7.0/supabase_3.7.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 98d9d1c94236349feb9b160625249077d759d66ea79ecadcceec77a493b6b5f3
-	source_x86_64 = https://github.com/supabase/cli/releases/download/v3.7.0/supabase_3.7.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = d2e87eaf79f96dce47c3fbfb116e0e83afdd8d4bc8c5ef83261d4eb074e6b3c1
+	source_aarch64 = https://github.com/supabase/cli/releases/download/v3.8.0/supabase_3.8.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d2486d8b98861b051b54a68f6e8dfa79248d30eb3cf4902f6e980749324abe90
+	source_x86_64 = https://github.com/supabase/cli/releases/download/v3.8.0/supabase_3.8.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2400039a779e802bd6b347e153162b6bc22e9961d160e3fabe14d032a9dffc96
 
 pkgname = supabase-bin
