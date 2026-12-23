@@ -1,0 +1,33 @@
+pkgbase = nextcloud-share-goa
+	pkgdesc = Nextcloud Open With sharing via GNOME Online Accounts
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://aur.archlinux.org/packages/nextcloud-share-goa
+	install = nextcloud-share-goa.install
+	arch = any
+	license = 0BSD
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita>=1.7
+	depends = gnome-online-accounts
+	depends = gvfs
+	depends = gvfs-goa
+	depends = gvfs-dnssd
+	depends = glib-networking
+	depends = libnotify
+	depends = xdg-utils
+	optdepends = wl-clipboard: copy links on Wayland
+	optdepends = xclip: copy links on X11
+	optdepends = gtk4-layer-shell: floating overlay on supported Wayland compositors
+	conflicts = luciole-nextcloud-actions
+	source = nextcloud-share-window
+	source = nextcloud.py
+	source = local.NextcloudShare.desktop
+	source = LICENSE
+	sha256sums = 602db4005ea59e20800c4d72ed12a13e49742cfbb0b31a802cd77e0bcc462b85
+	sha256sums = fab13befa9726b38c3a26cf12cc2257feb80553fcb5ab84d0375fadcfb6bfe77
+	sha256sums = a612821846becf0343e97f46d40ccc41438560d9b7d19e3409bf1706674afb72
+	sha256sums = 0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9
+
+pkgname = nextcloud-share-goa

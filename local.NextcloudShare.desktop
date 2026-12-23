@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Share with Nextcloud
+Icon=folder-publicshare
+Exec=/usr/lib/nextcloud-share-goa/nextcloud-share-window %f
+MimeType=inode/directory;application/octet-stream;
+Terminal=false

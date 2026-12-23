@@ -1,0 +1,11 @@
+post_install() {
+    cat <<'MSG'
+
+==> To share from File Manager:
+  1. Add your Nextcloud under Settings > Online Accounts.
+  2. Open it from the File Manager sidebar.
+  3. Right-click an item > Open With > Share with Nextcloud.
+     Leave "Use as Default" off.
+
+MSG
+}

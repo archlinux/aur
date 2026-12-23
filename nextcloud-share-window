@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Share window for one Nextcloud item."""
+import ctypes
+import datetime
+import json
+import os
+import runpy
+import shutil
+import subprocess
+import sys
+import threading
+import urllib.parse
+
+import gi
+
+# Layer shell must be loaded before GTK connects to Wayland
+try:
+    ctypes.CDLL("libgtk4-layer-shell.so.0")
+    gi.require_version("Gtk4LayerShell", "1.0")
+    from gi.repository import Gtk4LayerShell as LayerShell
+except (OSError, ValueError, ImportError):
+    LayerShell = None
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+
+here = os.path.dirname(os.path.realpath(__file__))
+nc = runpy.run_path(os.path.join(here, "nextcloud.py"), run_name="nc")
+
+
+def copy(text):
+    if os.environ.get("WAYLAND_DISPLAY"):
+        cmd, package = ["wl-copy"], "wl-clipboard"
+    else:
+        cmd, package = ["xclip", "-selection", "clipboard"], "xclip"
+    if not shutil.which(cmd[0]):
+        raise RuntimeError(f"Install {package} to copy links")
+    subprocess.run(cmd, input=text, text=True, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+KINDS = {0: "User", 1: "Group", 4: "Email"}
+
+
+def icon_button(icon, tip, action):
+    button = Gtk.Button(icon_name=icon, tooltip_text=tip,
+                        valign=Gtk.Align.CENTER, css_classes=["flat"])
+    button.connect("clicked", lambda *_: action())
+    return button
+
+
+def vbox(*children, spacing=8, **props):
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing,
+                  **props)
+    for child in children:
+        box.append(child)
+    return box
+
+
+class Window(Adw.ApplicationWindow):
+    def __init__(self, app, path, remote, account):
+        super().__init__(application=app, title="Share", default_width=480,
+                         default_height=-1)
+        self.path, self.remote, self.account = path, remote, account
+        self.folder = False
+        self.chosen, self.access_rows = {}, []
+        self.timer, self.query, self.expiry = 0, 0, None
+        self.set_resizable(False)
+        if LayerShell and LayerShell.is_supported():
+            LayerShell.init_for_window(self)
+            LayerShell.set_namespace(self, "nextcloud-share")
+            LayerShell.set_layer(self, LayerShell.Layer.TOP)
+            LayerShell.set_keyboard_mode(self, LayerShell.KeyboardMode.ON_DEMAND)
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self.on_key)
+        self.add_controller(keys)
+
+        # people picker: bubbles, search field, permission
+        self.chips = Adw.WrapBox(child_spacing=6, line_spacing=6, visible=False)
+        self.entry = Gtk.Entry(hexpand=True,
+                               placeholder_text="Add a name, group, or email")
+        self.entry.connect("changed", lambda *_: self.typed())
+        self.access = Gtk.DropDown.new_from_strings(["Can view", "Can edit"])
+        line = Gtk.Box(spacing=6)
+        line.append(self.entry)
+        line.append(self.access)
+        self.matches = Gtk.ListBox(css_classes=["boxed-list"], visible=False)
+        self.matches.connect("row-activated", lambda _, row: self.pick(row.who))
+        self.message = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD,
+                                    top_margin=8, bottom_margin=8,
+                                    left_margin=8, right_margin=8)
+        note = Gtk.Frame(child=Gtk.ScrolledWindow(
+            child=self.message, min_content_height=70))
+        hint = Gtk.Label(label="Add a message (optional)", xalign=0,
+                         yalign=0, margin_start=10, margin_top=8,
+                         can_target=False, css_classes=["dim-label"])
+        self.message.get_buffer().connect(
+            "changed", lambda b: hint.set_visible(b.get_char_count() == 0))
+        note.set_child(None)
+        area = Gtk.Overlay(child=Gtk.ScrolledWindow(
+            child=self.message, min_content_height=72))
+        area.add_overlay(hint)
+        note.set_child(area)
+        note.add_css_class("note")
+        self.send = Gtk.Button(label="Send", halign=Gtk.Align.END,
+                               sensitive=False,
+                               css_classes=["suggested-action"])
+        self.send.connect("clicked", lambda *_: self.invite())
+
+        # copy link
+        self.summary = Gtk.Label(xalign=0, hexpand=True, wrap=True)
+        link_line = Gtk.Box(spacing=12, css_classes=["card", "linkrow"])
+        link_line.append(Gtk.Image(icon_name="web-browser-symbolic",
+                                   pixel_size=20))
+        link_line.append(self.summary)
+        link_line.append(icon_button("emblem-system-symbolic", "Link settings",
+                         self.open_settings))
+        copy_button = Gtk.Button(label="Copy link", valign=Gtk.Align.CENTER)
+        copy_button.connect("clicked", lambda *_: self.copy_link())
+        link_line.append(copy_button)
+
+        self.people = Adw.PreferencesGroup(title="Manage access")
+        compose = vbox(self.chips, line, self.matches, note, self.send)
+        copying = vbox(Gtk.Label(label="Copy link", xalign=0,
+                                 css_classes=["heading"]), link_line)
+        main = vbox(compose, Gtk.Separator(), copying, Gtk.Separator(),
+                    self.people, spacing=16)
+
+        # link settings
+        self.audience = Adw.ComboRow(
+            title="Link works for", model=Gtk.StringList.new(
+                ["Anyone with the link", "People with existing access"]))
+        self.edit = Adw.SwitchRow(title="Allow editing")
+        self.password = Adw.PasswordEntryRow(title="Set password")
+        calendar = Gtk.Calendar()
+        calendar.connect("day-selected", lambda c: self.set_expiry(c.get_date()))
+        date_button = Gtk.MenuButton(label="Pick date", valign=Gtk.Align.CENTER,
+                                     popover=Gtk.Popover(child=calendar))
+        self.date_row = Adw.ActionRow(title="Expiration date",
+                                      subtitle="Server default")
+        self.date_row.add_suffix(date_button)
+        self.date_row.add_suffix(icon_button(
+            "edit-clear-symbolic", "Clear date", lambda: self.set_expiry(None)))
+        group = Adw.PreferencesGroup(title="Link settings")
+        for row in (self.audience, self.edit, self.password, self.date_row):
+            group.add(row)
+        apply = Gtk.Button(label="Apply", halign=Gtk.Align.END,
+                           css_classes=["suggested-action"])
+        apply.connect("clicked", lambda *_: self.apply_settings())
+        cancel = Gtk.Button(label="Cancel")
+        cancel.connect("clicked", lambda *_: self.cancel_settings())
+        buttons = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        buttons.append(cancel)
+        buttons.append(apply)
+        settings = vbox(group, buttons, spacing=16)
+
+        self.stack = Gtk.Stack(vhomogeneous=False)
+        for name, child in (("main", main), ("settings", settings)):
+            child.set_margin_top(12)
+            child.set_margin_start(24)
+            child.set_margin_end(24)
+            child.set_margin_bottom(24)
+            self.stack.add_named(child, name)
+        self.page = Gtk.ScrolledWindow(child=self.stack, sensitive=False,
+                                       hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                       propagate_natural_height=True,
+                                       max_content_height=640)
+        overlay = Gtk.Overlay(child=self.page)
+        self.spinner = Gtk.Spinner(halign=Gtk.Align.CENTER,
+                                   valign=Gtk.Align.CENTER,
+                                   width_request=48, height_request=48)
+        overlay.add_overlay(self.spinner)
+        self.toasts = Adw.ToastOverlay(child=overlay)
+        view = Adw.ToolbarView(content=self.toasts)
+        header = Adw.HeaderBar()
+        header.set_show_title(False)
+        header.add_css_class("flat")
+        header.pack_start(Gtk.Label(
+            label=f"Share \u201c{os.path.basename(path)}\u201d",
+            margin_start=14, ellipsize=3, max_width_chars=32,
+            css_classes=["title-3"]))
+        header.pack_end(icon_button("web-browser-symbolic",
+                                    "Open in browser", self.open_browser))
+        view.add_top_bar(header)
+        view.add_css_class("panel")
+        view.set_overflow(Gtk.Overflow.HIDDEN)
+        self.add_css_class("share")
+        self.set_content(view)
+        self.apply_settings()
+        self.work(self.load, self.show_access)
+
+    def toast(self, message):
+        self.toasts.add_toast(Adw.Toast(title=message, use_markup=False))
+
+    def work(self, job, done):
+        """Run network calls off the UI thread."""
+        self.page.set_sensitive(False)
+        self.spinner.set_visible(True)
+        self.spinner.start()
+
+        def finish(result, error):
+            self.spinner.stop()
+            self.spinner.set_visible(False)
+            self.page.set_sensitive(self.account is not None)
+            if error:
+                self.toast(error)
+            else:
+                done(result)
+
+        def target():
+            try:
+                GLib.idle_add(finish, job(), None)
+            except Exception as e:
+                GLib.idle_add(finish, None, str(e))
+
+        threading.Thread(target=target, daemon=True).start()
+
+    def load(self):
+        self.folder = os.path.isdir(self.path)  # slow on WebDAV
+        return nc["ocs"](*self.account, path=self.remote)
+
+    def open_browser(self):
+        self.work(lambda: nc["internal_url"](self.account, self.remote),
+                  lambda url: subprocess.Popen(["xdg-open", url]))
+
+    def refresh(self):
+        self.work(self.load, self.show_access)
+
+    def show_access(self, shares):
+        for row in self.access_rows:
+            self.people.remove(row)
+        self.access_rows = []
+        for share in shares:
+            link = share.get("url")
+            title = ("Anyone with the link" if share["share_type"] == 3
+                     else share.get("share_with_displayname") or
+                     share.get("share_with") or "Shared")
+            detail = "Can edit" if share.get("permissions", 1) & 2 else "Can view"
+            if share.get("expiration"):
+                detail += ", expires " + share["expiration"][:10]
+            row = Adw.ActionRow(title=title, subtitle=detail, use_markup=False)
+            avatar = Adw.Avatar(size=32, text=title,
+                                show_initials=not link)
+            if link:
+                avatar.set_icon_name("web-browser-symbolic")
+            row.add_prefix(avatar)
+            if link:
+                row.add_suffix(icon_button(
+                    "edit-copy-symbolic", "Copy", lambda u=link: self.copied(u)))
+            row.add_suffix(icon_button(
+                "user-trash-symbolic", "Remove access",
+                lambda i=share["id"], t=title: self.ask_remove(i, t)))
+            self.people.add(row)
+            self.access_rows.append(row)
+        self.people.set_description(None if shares else "Not shared yet")
+
+    def permissions(self, edit):
+        return (15 if self.folder else 3) if edit else 1
+
+    # people search and bubbles
+    def clear_matches(self):
+        self.matches.remove_all()
+        self.matches.set_visible(False)
+
+    def typed(self):
+        text = self.entry.get_text().strip()
+        self.query += 1
+        if self.timer:
+            GLib.source_remove(self.timer)
+            self.timer = 0
+        self.clear_matches()
+        if len(text) >= 2 and self.account:
+            self.timer = GLib.timeout_add(300, self.search, text, self.query)
+
+    def search(self, text, query):
+        self.timer = 0
+        base, user, password = self.account
+        url = (base + "/ocs/v2.php/apps/files_sharing/api/v1/sharees?"
+               + urllib.parse.urlencode({
+                   "format": "json", "search": text, "shareType[]": list(KINDS),
+                   "itemType": "folder" if self.folder else "file",
+                   "perPage": 6}, doseq=True))
+
+        def target():
+            try:
+                reply = nc["send"](url, user, password,
+                                   headers={"OCS-APIRequest": "true"})
+                data = json.loads(reply)["ocs"]["data"]
+                found = [m for part in (data["exact"], data)
+                         for key in ("users", "groups", "emails")
+                         for m in part.get(key, [])]
+                GLib.idle_add(self.show_matches, found, text, query)
+            except Exception as e:
+                GLib.idle_add(self.toast, f"Search failed: {e}")
+
+        threading.Thread(target=target, daemon=True).start()
+        return False
+
+    def show_matches(self, found, text, query):
+        if query != self.query:
+            return
+        people = {(m["value"]["shareType"], m["value"]["shareWith"]): m["label"]
+                  for m in found}
+        if "@" in text and not any(k == 4 for k, _ in people):
+            people[(4, text)] = text
+        for (kind, uid), label in people.items():
+            if (kind, uid) in self.chosen:
+                continue
+            row = Adw.ActionRow(title=label, use_markup=False, activatable=True,
+                                subtitle=f"{KINDS.get(kind, '')} \u00b7 {uid}")
+            row.add_prefix(Adw.Avatar(size=32, text=label, show_initials=True))
+            row.who = (kind, uid, label)
+            self.matches.append(row)
+            self.matches.set_visible(True)
+
+    def pick(self, who):
+        kind, uid, label = who
+        chip = Gtk.Box(spacing=6, css_classes=["chip"])
+        chip.append(Adw.Avatar(size=22, text=label, show_initials=True))
+        chip.append(Gtk.Label(label=label))
+        chip.append(icon_button("window-close-symbolic", "Remove",
+                                lambda: self.drop((kind, uid))))
+        self.chosen[(kind, uid)] = chip
+        self.chips.append(chip)
+        self.chips.set_visible(True)
+        self.send.set_sensitive(True)
+        GLib.idle_add(self.entry.set_text, "")
+        self.entry.grab_focus()
+
+    def drop(self, key):
+        self.chips.remove(self.chosen.pop(key))
+        self.chips.set_visible(bool(self.chosen))
+        self.send.set_sensitive(bool(self.chosen))
+
+    def invite(self):
+        targets = list(self.chosen)
+        rights = self.permissions(self.access.get_selected() == 1)
+        buffer = self.message.get_buffer()
+        note = buffer.get_text(*buffer.get_bounds(), False).strip()
+
+        def job():
+            sent, errors = [], []
+            for kind, uid in targets:
+                try:
+                    nc["ocs"](*self.account, method="POST", data={
+                        "path": self.remote, "shareType": kind,
+                        "shareWith": uid, "permissions": rights,
+                        "note": note, "sendMail": "true"})
+                    sent.append((kind, uid))
+                except Exception as e:
+                    errors.append(f"{uid}: {e}")
+            return sent, errors
+
+        def done(result):
+            sent, errors = result
+            for key in sent:
+                if key in self.chosen:
+                    self.drop(key)
+            if not errors:
+                buffer.set_text("")
+            self.toast("; ".join(errors) or "Shared")
+            self.refresh()
+
+        self.work(job, done)
+
+    # links
+    def set_expiry(self, date):
+        self.expiry = date.format("%Y-%m-%d") if date else None
+        self.date_row.set_subtitle(self.expiry or "Server default")
+
+    def on_key(self, _, key, *args):
+        if key != Gdk.KEY_Escape:
+            return False
+        if self.stack.get_visible_child_name() == "settings":
+            self.cancel_settings()
+        else:
+            self.close()
+        return True
+
+    def open_settings(self):
+        self.saved = (self.audience.get_selected(), self.edit.get_active(),
+                      self.password.get_text(), self.expiry)
+        self.stack.set_visible_child_name("settings")
+
+    def cancel_settings(self):
+        audience, edit, password, expiry = self.saved
+        self.audience.set_selected(audience)
+        self.edit.set_active(edit)
+        self.password.set_text(password)
+        self.expiry = expiry
+        self.date_row.set_subtitle(expiry or "Server default")
+        self.stack.set_visible_child_name("main")
+
+    def apply_settings(self):
+        internal = self.audience.get_selected() == 1
+        text = ("People with existing access" if internal else
+                "Anyone with the link can "
+                + ("edit" if self.edit.get_active() else "view"))
+        self.summary.set_label(text)
+        self.stack.set_visible_child_name("main")
+
+    def copied(self, url):
+        try:
+            copy(url)
+        except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
+            self.toast(str(e))  # Manage access still lists public links
+            return
+        self.toast("Link copied")
+
+    def copy_link(self):
+        if self.audience.get_selected() == 1:
+            self.work(lambda: nc["internal_url"](self.account, self.remote),
+                      self.copied)
+            return
+        edit = self.edit.get_active()
+        secret, expiry = self.password.get_text(), self.expiry
+
+        def job():
+            rights = self.permissions(edit)
+            if not (edit or secret or expiry):
+                for link in nc["public_links"](self.account, self.remote):
+                    if link.get("permissions", 1) & 14 == 0:  # view only
+                        return link["url"]
+            data = {"path": self.remote, "shareType": 3, "permissions": rights}
+            if secret:
+                data["password"] = secret
+            if expiry:
+                data["expireDate"] = expiry
+            return nc["ocs"](*self.account, method="POST", data=data)["url"]
+
+        def done(url):
+            self.copied(url)
+            self.refresh()
+
+        self.work(job, done)
+
+    def ask_remove(self, share_id, name):
+        dialog = Adw.AlertDialog(heading="Remove access?", body=name)
+        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("remove", "Remove")
+        dialog.set_response_appearance("remove",
+                                       Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def answer(_, response):
+            if response == "remove":
+                self.work(lambda: nc["ocs"](
+                    *self.account, suffix=f"/{int(share_id)}",
+                    method="DELETE"), lambda _: self.refresh())
+
+        dialog.connect("response", answer)
+        dialog.present(self)
+
+
+CSS = b"""
+window.share, window.share.csd, window.share.solid-csd {
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    border: none;
+    padding: 0;
+    border-radius: 18px;
+}
+.panel {
+    background-color: @window_bg_color;
+    border: 1px solid alpha(currentColor, .2);
+    border-radius: 18px;
+}
+.panel headerbar { background: transparent; box-shadow: none; }
+.linkrow { padding: 10px 12px; }
+.note { border-radius: 9px; }
+.note textview, .note textview text { background: transparent; }
+.chip {
+    background-color: alpha(currentColor, .1);
+    border-radius: 99px;
+    padding: 2px 4px 2px 6px;
+}
+.chip button { min-width: 22px; min-height: 22px; padding: 0; }
+"""
+
+
+def startup(_app):
+    css = Gtk.CssProvider()
+    css.load_from_data(CSS, len(CSS))
+    Gtk.StyleContext.add_provider_for_display(
+        Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+
+
+def main():
+    # Every check happens before a window exists: notify and exit on failure
+    try:
+        if len(sys.argv) != 2:
+            raise nc["ShareError"]("Choose one file or folder to share.")
+        path = os.path.abspath(sys.argv[1])
+        base, remote, user, password = nc["find_account"](path)
+        if remote == "/":
+            raise nc["ShareError"]("Your whole Nextcloud can't be shared.")
+    except Exception as e:
+        nc["notify"](str(e), error=True)
+        return 1
+
+    app = Adw.Application(application_id="local.NextcloudShare",
+                          flags=Gio.ApplicationFlags.NON_UNIQUE)
+    app.connect("startup", startup)
+    app.connect("activate", lambda a: Window(
+        a, path, remote, (base, user, password)).present())
+    return app.run([])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
