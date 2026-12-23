@@ -1,8 +1,8 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-nightly-bin
 # pkgver cannot hold the tag's "-", so the release's own version rides in _version.
-_version=1.3.0-nightly.20261222.2
-pkgver=1.3.0_nightly.20261222.2
+_version=1.3.0-nightly.20261223
+pkgver=1.3.0_nightly.20261223
 pkgrel=1
 pkgdesc="A modern music player, built nightly from the latest development code (pre-built binary)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 )
 source=("kopuz-nightly-$pkgver-$pkgrel.deb::https://github.com/Kopuz-org/kopuz/releases/download/v$_version/kopuz-nightly_${_version}_amd64.deb")
 # Filled in at publish time from the release's kopuz-nightly_<version>_amd64.deb.sha256.
-sha256sums=('ccce1532a18827d79fc852874d829fda4f73458c851642e0c9d21a0459950e37')
+sha256sums=('a91fbf4e66996d17686202b3f8515853ced8ef94f0fa52120eda91ad5bb0369b')
 
 package() {
     bsdtar -xf data.tar.gz -C "$pkgdir"
