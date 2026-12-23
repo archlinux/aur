@@ -2,18 +2,18 @@
 # Place the reviewed vendor archive beside this recipe before building.
 pkgname=mtgpu-s30-dkms
 pkgver=3.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Moore Threads MTT S30 kernel module and firmware (Linux 7.x+ DKMS port)'
 arch=('x86_64')
 install='mtgpu-s30-dkms.install'
-url='https://github.com/cont1nu1ty/mtt-s30-arch'
+url='https://github.com/QuietCompass/mtt-s30-arch'
 license=('GPL-2.0-only' 'MIT' 'LicenseRef-MooreThreads')
 depends=('dkms')
 makedepends=('python' 'libarchive' 'patch')
 conflicts=('mtgpu-dkms')
 options=('!strip' '!debug')
 source=(
-    "musa_3.1.0-pc_x86.deb::https://github.com/cont1nu1ty/mtt-s30-arch/releases/download/v3.1.0/musa_3.1.0-pc_x86.deb"
+    "musa_3.1.0-pc_x86.deb::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/musa_3.1.0-pc_x86.deb"
     'linux-modern.patch'
     'prepare.py'
     '10-mtgpu-s30-dracut.conf'
@@ -26,8 +26,8 @@ source=(
 )
 noextract=("musa_3.1.0-pc_x86.deb")
 sha256sums=('04c286ba452fe0cfbea2c47465f0c48b0659c09b896f05f363feba680dd8efda'
-            'd7b92635763bf23f53ebfcfb35a52924ba11b90f45cacdf5131af1d537c2ee55'
-            '7ec612a122421c23c34f1efe7a25e16edf75298528b0a176a8d41e15329f9a9f'
+            '7789b7d085a44cc7d45a27893ea59067382f510a38cc30deb7f652bc4347c0dc'
+            '0547f7df55232f6c4fa8999408efbd304ecf6f2bc78d06a3d7648f8f709cf0d9'
             '9a8cdb9d8f7337ff929c751466fb60c0f1195230c826310f9fdda5e091858430'
             'da086117751aa39c9cff0fefb7f4e1c5348a25ead5b2ec4a8d3a328026b3ddc4'
             '440cf2a58b119c83394dfcaca9646227556d34bfbb74a07b1b530002f76a7698'

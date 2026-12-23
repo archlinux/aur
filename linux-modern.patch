@@ -2774,22 +2774,25 @@ diff -Nurp a/src/pvr/module_common.c b/src/pvr/module_common.c
  	{
  		return -ENOMEM;
 diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
---- a/src/pvr/osfunc.c	2025-05-16 13:04:56.000000000 +0800
-+++ b/src/pvr/osfunc.c	2026-11-10 16:56:53.776908507 +0800
+--- a/src/pvr/osfunc.c	2026-12-23 15:04:18.213490182 +0800
++++ b/src/pvr/osfunc.c	2026-12-23 15:04:18.218490116 +0800
 @@ -1,3 +1,4 @@
 +#include "iommu_compat.h"
  /*************************************************************************/ /*!
  @File
  @Title          Environment related functions
-@@ -75,6 +76,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE
+@@ -74,7 +75,10 @@
+ #include <linux/capability.h>
  #include <linux/uaccess.h>
  #include <linux/spinlock.h>
++#include <linux/hashtable.h>
++#include <linux/list.h>
  #include <linux/workqueue.h>
 +#include "workqueue_compat.h"
  #include <linux/dmaengine.h>
  #include <linux/kthread.h>
  #include <linux/utsname.h>
-@@ -104,7 +106,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE
+@@ -104,7 +108,7 @@
  
  #include <linux/dma-buf.h>
  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
@@ -2798,7 +2801,15 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  #include <linux/pfn.h>
  #endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0))
-@@ -708,8 +710,9 @@ static struct workqueue_struct *gpFenceS
+@@ -116,6 +120,7 @@
+ 
+ #include "log2.h"
+ #include "osfunc.h"
++#include "mtgpu_buffer_sync_v2.h"
+ #include "cache_km.h"
+ #include "img_defs.h"
+ #include "img_types.h"
+@@ -708,8 +713,9 @@
  static PVRSRV_ERROR _NativeSyncInit(void)
  {
  #if defined(PVRSRV_ENABLE_WORK_QUEUE_OPTIMIZATION)
@@ -2810,7 +2821,7 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  #else
  	gpFenceStatusWq = create_freezable_workqueue("musa_fence_status");
  #endif
-@@ -1080,15 +1083,15 @@ PVRSRV_ERROR OSInstallMISR(IMG_HANDLE *h
+@@ -1080,15 +1086,15 @@
  
  #if defined(PVRSRV_ENABLE_WORK_QUEUE_OPTIMIZATION)
  	if (pszMisrName)
@@ -2830,7 +2841,7 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  #else
  	if (pszMisrName)
  		psMISRData->psWorkQueue = create_singlethread_workqueue(pszMisrName);
-@@ -3489,7 +3492,9 @@ IMG_INT OSGetUserPages(IMG_INT64 ui64Sta
+@@ -3489,7 +3495,9 @@
  	IMG_UINT32 ui32GpuFlags = 0;
  	struct vm_area_struct *psVMA;
  
@@ -2840,7 +2851,7 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  	if (unlikely(!psVMA))
  		return 0;
  
-@@ -3587,7 +3592,7 @@ struct bus_type *OSGetDevBusType(struct
+@@ -3587,7 +3595,7 @@
  
  IMG_BOOL OSIsIOMMUOn(struct bus_type *psBusType)
  {
@@ -2849,7 +2860,326 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  }
  
  IMG_BOOL
-@@ -4523,7 +4528,7 @@ struct workqueue_struct *OSCreateSingleT
+@@ -4221,11 +4229,293 @@
+ 	return 0;
+ }
+ 
++/*
++ * Track live exported dma_buf instances created with sPVRDmaBufOps so that:
++ * 1. PMR->psDmaBuf is registered before dma_buf_fd() exposes the fd.
++ * 2. PVRDmaBufOpsReleaseWrapper() clears/updates PMR->psDmaBuf before
++ *    Linux frees struct dma_buf (fixing the upstream UAF in
++ *    PhysmemExportDmaBuf + PVRDmaBufOpsRelease).
++ * 3. mtgpu_s30_buffer_sync_create_syncobj() takes real file references on
++ *    live dma_bufs and gracefully skips PMRs whose exported fd was closed.
++ */
++struct mtgpu_s30_exp_dmabuf {
++	struct hlist_node pmr_node;
++	struct hlist_node db_node;
++	PMR *pmr;
++	struct dma_buf *dmabuf;
++};
++
++struct mtgpu_s30_sync_ctx {
++	struct list_head node;
++	struct task_struct *task;
++	PMR **pmrs;
++	struct dma_buf **dmabufs;
++	u32 count;
++	u32 idx;
++};
++
++static DEFINE_SPINLOCK(g_s30_dmabuf_lock);
++static DEFINE_HASHTABLE(g_s30_exp_by_pmr, 8);
++static DEFINE_HASHTABLE(g_s30_exp_by_dmabuf, 8);
++
++static DEFINE_SPINLOCK(g_s30_sync_ctx_lock);
++static LIST_HEAD(g_s30_sync_ctx_list);
++
++#define MTGPU_S30_INLINE_PMRS 16
++#define MTGPU_S30_SYNC_DATA_COUNT_OFF 0x08
++#define MTGPU_S30_SYNC_DATA_IS_PMR_OFF 0x38
++
++void mtgpu_s30_pmr_set_dmabuf_exported(PMR *psPMR, void *pvDmabuf);
++struct dma_buf *mtgpu_s30_physmem_get_dmabuf(PMR *psPMR);
++int mtgpu_s30_buffer_sync_create_syncobj(struct _PVRSRV_DEVICE_NODE_ *dev_node,
++					 struct mtgpu_buffer_sync_context_v2 *ctx,
++					 bool use_dmabuf_fd,
++					 void *buf_sync_handles,
++					 u32 *buf_sync_flags,
++					 u32 buf_sync_count,
++					 struct mtgpu_syncobj **check_syncobjs_out,
++					 u32 *check_syncobjs_count_out,
++					 struct mtgpu_syncobj **update_syncobj_out,
++					 struct mtgpu_buffer_sync_data **data_out);
++
++static bool mtgpu_s30_dmabuf_get_alive(struct dma_buf *psDmaBuf)
++{
++	struct file *f;
++
++	if (IS_ERR_OR_NULL(psDmaBuf) || !psDmaBuf->file || !psDmaBuf->resv)
++		return false;
++
++	f = psDmaBuf->file;
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0))
++	return file_ref_get(&f->f_ref);
++#else
++	return atomic_long_inc_not_zero(&f->f_count);
++#endif
++}
++
++static struct dma_buf *mtgpu_s30_get_pmr_dmabuf_ref(PMR *psPMR)
++{
++	struct mtgpu_s30_exp_dmabuf *cur;
++	struct dma_buf *psDmaBuf = NULL;
++	bool tracked = false;
++
++	if (!psPMR)
++		return NULL;
++
++	spin_lock(&g_s30_dmabuf_lock);
++	hash_for_each_possible(g_s30_exp_by_pmr, cur, pmr_node, (uintptr_t)psPMR) {
++		if (cur->pmr != psPMR)
++			continue;
++		tracked = true;
++		if (mtgpu_s30_dmabuf_get_alive(cur->dmabuf)) {
++			psDmaBuf = cur->dmabuf;
++			break;
++		}
++	}
++	if (!tracked) {
++		struct dma_buf *imported = PhysmemGetDmaBuf(psPMR);
++
++		if (mtgpu_s30_dmabuf_get_alive(imported))
++			psDmaBuf = imported;
++	}
++	spin_unlock(&g_s30_dmabuf_lock);
++
++	return psDmaBuf;
++}
++
++static void PVRDmaBufOpsReleaseWrapper(struct dma_buf *psDmaBuf)
++{
++	struct mtgpu_s30_exp_dmabuf *entry = NULL, *cur;
++	PMR *psPMR = NULL;
++	struct dma_buf *fallback = NULL;
++
++	if (psDmaBuf) {
++		spin_lock(&g_s30_dmabuf_lock);
++		hash_for_each_possible(g_s30_exp_by_dmabuf, cur, db_node, (uintptr_t)psDmaBuf) {
++			if (cur->dmabuf == psDmaBuf) {
++				entry = cur;
++				psPMR = cur->pmr;
++				hash_del(&cur->db_node);
++				hash_del(&cur->pmr_node);
++				break;
++			}
++		}
++		if (psPMR && PMRGetDmaBuf(psPMR) == psDmaBuf) {
++			hash_for_each_possible(g_s30_exp_by_pmr, cur, pmr_node, (uintptr_t)psPMR) {
++				if (cur->pmr == psPMR &&
++				    cur->dmabuf->file &&
++				    file_count(cur->dmabuf->file) > 0) {
++					fallback = cur->dmabuf;
++					break;
++				}
++			}
++			PMRSetDmaBuf(psPMR, fallback);
++		}
++		spin_unlock(&g_s30_dmabuf_lock);
++	}
++
++	kfree(entry);
++	PVRDmaBufOpsRelease(psDmaBuf);
++}
++
++/* Replaces the unlocked post-fd_install PMRSetDmaBuf() call in PhysmemExportDmaBuf(). */
++void mtgpu_s30_pmr_set_dmabuf_exported(PMR *psPMR, void *pvDmabuf)
++{
++	(void)psPMR;
++	(void)pvDmabuf;
++}
++
++struct dma_buf *mtgpu_s30_physmem_get_dmabuf(PMR *psPMR)
++{
++	struct mtgpu_s30_sync_ctx *sctx;
++	struct dma_buf *psDmaBuf = NULL;
++	bool matched = false;
++	u32 i;
++
++	spin_lock(&g_s30_sync_ctx_lock);
++	list_for_each_entry(sctx, &g_s30_sync_ctx_list, node) {
++		if (sctx->task != current)
++			continue;
++		if (sctx->idx < sctx->count && sctx->pmrs[sctx->idx] == psPMR) {
++			psDmaBuf = sctx->dmabufs[sctx->idx++];
++			matched = true;
++			break;
++		}
++		for (i = 0; i < sctx->count; i++) {
++			if (sctx->pmrs[i] == psPMR) {
++				psDmaBuf = sctx->dmabufs[i];
++				matched = true;
++				break;
++			}
++		}
++		break;
++	}
++	spin_unlock(&g_s30_sync_ctx_lock);
++
++	return matched ? psDmaBuf : PhysmemGetDmaBuf(psPMR);
++}
++
++int mtgpu_s30_buffer_sync_create_syncobj(struct _PVRSRV_DEVICE_NODE_ *dev_node,
++					 struct mtgpu_buffer_sync_context_v2 *ctx,
++					 bool use_dmabuf_fd,
++					 void *buf_sync_handles,
++					 u32 *buf_sync_flags,
++					 u32 buf_sync_count,
++					 struct mtgpu_syncobj **check_syncobjs_out,
++					 u32 *check_syncobjs_count_out,
++					 struct mtgpu_syncobj **update_syncobj_out,
++					 struct mtgpu_buffer_sync_data **data_out)
++{
++	PMR *pmrs_inline[MTGPU_S30_INLINE_PMRS];
++	u32 flags_inline[MTGPU_S30_INLINE_PMRS];
++	struct dma_buf *dbs_inline[MTGPU_S30_INLINE_PMRS];
++	PMR **pmrs_in;
++	PMR **live_pmrs = pmrs_inline;
++	u32 *live_flags = flags_inline;
++	struct dma_buf **live_dbs = dbs_inline;
++	struct mtgpu_s30_sync_ctx sctx;
++	u32 i, live_count = 0;
++	bool refs_transferred = false;
++	bool heap_alloc = false;
++	int ret;
++
++	if (use_dmabuf_fd || !buf_sync_count ||
++	    !dev_node || !ctx || !buf_sync_handles || !buf_sync_flags ||
++	    !check_syncobjs_out || !check_syncobjs_count_out ||
++	    !update_syncobj_out || !data_out) {
++		return mtgpu_buffer_sync_create_syncobj(dev_node, ctx, use_dmabuf_fd,
++							buf_sync_handles, buf_sync_flags,
++							buf_sync_count, check_syncobjs_out,
++							check_syncobjs_count_out,
++							update_syncobj_out, data_out);
++	}
++
++	pr_info_once("mtgpu-s30: dma_buf PMR release/refcount guard active\n");
++
++	if (buf_sync_count > MTGPU_S30_INLINE_PMRS) {
++		live_pmrs = kcalloc(buf_sync_count, sizeof(*live_pmrs), GFP_KERNEL);
++		live_flags = kcalloc(buf_sync_count, sizeof(*live_flags), GFP_KERNEL);
++		live_dbs = kcalloc(buf_sync_count, sizeof(*live_dbs), GFP_KERNEL);
++		if (!live_pmrs || !live_flags || !live_dbs) {
++			kfree(live_pmrs);
++			kfree(live_flags);
++			kfree(live_dbs);
++			return -ENOMEM;
++		}
++		heap_alloc = true;
++	}
++
++	pmrs_in = (PMR **)buf_sync_handles;
++	for (i = 0; i < buf_sync_count; i++) {
++		struct dma_buf *psDmaBuf = mtgpu_s30_get_pmr_dmabuf_ref(pmrs_in[i]);
++
++		if (!psDmaBuf)
++			continue;
++		live_pmrs[live_count] = pmrs_in[i];
++		live_flags[live_count] = buf_sync_flags[i];
++		live_dbs[live_count] = psDmaBuf;
++		live_count++;
++	}
++
++	if (!live_count) {
++		*check_syncobjs_count_out = 0;
++		*update_syncobj_out = NULL;
++		*data_out = NULL;
++		ret = 0;
++		goto out_free;
++	}
++
++	sctx.task = current;
++	sctx.pmrs = live_pmrs;
++	sctx.dmabufs = live_dbs;
++	sctx.count = live_count;
++	sctx.idx = 0;
++
++	spin_lock(&g_s30_sync_ctx_lock);
++	list_add(&sctx.node, &g_s30_sync_ctx_list);
++	spin_unlock(&g_s30_sync_ctx_lock);
++
++	ret = mtgpu_buffer_sync_create_syncobj(dev_node, ctx, false,
++					       live_pmrs, live_flags, live_count,
++					       check_syncobjs_out,
++					       check_syncobjs_count_out,
++					       update_syncobj_out, data_out);
++
++	spin_lock(&g_s30_sync_ctx_lock);
++	list_del(&sctx.node);
++	spin_unlock(&g_s30_sync_ctx_lock);
++
++	if (!ret) {
++		u8 *raw = (u8 *)(*data_out);
++
++		if (!WARN_ON_ONCE(!raw ||
++				  *(u32 *)(raw + MTGPU_S30_SYNC_DATA_COUNT_OFF) != live_count ||
++				  *(u8 *)(raw + MTGPU_S30_SYNC_DATA_IS_PMR_OFF) != 1)) {
++			/* Transfer dma_buf file refs to mtgpu_buffer_sync_submit_succeed/fail. */
++			*(u8 *)(raw + MTGPU_S30_SYNC_DATA_IS_PMR_OFF) = 0;
++			refs_transferred = true;
++		}
++	}
++
++	if (!refs_transferred) {
++		for (i = 0; i < live_count; i++)
++			dma_buf_put(live_dbs[i]);
++	}
++
++out_free:
++	if (heap_alloc) {
++		kfree(live_pmrs);
++		kfree(live_flags);
++		kfree(live_dbs);
++	}
++	return ret;
++}
++
+ static const struct dma_buf_ops sPVRDmaBufOps = {
+ 	.attach        = PVRDmaBufOpsAttach,
+ 	.map_dma_buf   = PVRDmaBufOpsMapWrapper,
+ 	.unmap_dma_buf = PVRDmaBufOpsUnmapWrapper,
+-	.release       = PVRDmaBufOpsRelease,
++	.release       = PVRDmaBufOpsReleaseWrapper,
+ #if defined(OS_STRUCT_DMA_BUF_OPS_HAS_MAP_ATOMIC)
+ 	.map_atomic    = PVRDmaBufOpsKMap,
+ #endif
+@@ -4487,6 +4777,23 @@
+ 
+ int OSGetDmaBufFd(struct dma_buf *psDmBuf)
+ {
++	if (!IS_ERR_OR_NULL(psDmBuf) && psDmBuf->ops == &sPVRDmaBufOps &&
++	    psDmBuf->priv) {
++		PMR *psPMR = psDmBuf->priv;
++		struct mtgpu_s30_exp_dmabuf *entry;
++
++		entry = kzalloc(sizeof(*entry), GFP_KERNEL);
++		if (entry) {
++			entry->pmr = psPMR;
++			entry->dmabuf = psDmBuf;
++			spin_lock(&g_s30_dmabuf_lock);
++			hash_add(g_s30_exp_by_pmr, &entry->pmr_node, (uintptr_t)psPMR);
++			hash_add(g_s30_exp_by_dmabuf, &entry->db_node, (uintptr_t)psDmBuf);
++			PMRSetDmaBuf(psPMR, psDmBuf);
++			spin_unlock(&g_s30_dmabuf_lock);
++		}
++	}
++
+ 	return dma_buf_fd(psDmBuf, O_RDWR);
+ }
+ 
+@@ -4523,7 +4830,7 @@
  
  struct workqueue_struct *OSAllocWorkqueue(const IMG_CHAR *pszFormat, unsigned int flags, int max_active)
  {
@@ -2858,7 +3188,7 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  }
  
  void OSFlushWorkqueue(struct workqueue_struct *psWorkQueue)
-@@ -4691,8 +4696,12 @@ IMG_UINT64 OSDmaFenceOpsInit(struct dma_
+@@ -4691,8 +4998,12 @@
  	dma_ops->signaled = mt_ops->signaled;
  	dma_ops->wait = mt_ops->wait;
  	dma_ops->release = mt_ops->release;
@@ -2871,7 +3201,7 @@ diff -Nurp a/src/pvr/osfunc.c b/src/pvr/osfunc.c
  
  	*ops = dma_ops;
  
-@@ -4805,7 +4814,11 @@ struct dma_fence_array *OSDmaFenceArrayC
+@@ -4805,7 +5116,11 @@
  {
  	return dma_fence_array_create(num_fences, fences,
  				      dma_fence_context_alloc(1),
