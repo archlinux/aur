@@ -1,6 +1,6 @@
 pkgbase = frontier-bin
 	pkgdesc = User management platform for identity, access and billing
-	pkgver = 0.125.0
+	pkgver = 0.125.1
 	pkgrel = 1
 	url = https://github.com/raystack/frontier
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = frontier-bin
 	provides = frontier
 	conflicts = frontier
 	options = !debug
-	source_x86_64 = frontier-bin-0.125.0-x86_64.tar.gz::https://github.com/raystack/frontier/releases/download/v0.125.0/frontier_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 4b2ac7c4774f1f9d2c4e5f0528b79c3d55bd7ab63cc226a7a0cf581483e98df0
-	source_aarch64 = frontier-bin-0.125.0-aarch64.tar.gz::https://github.com/raystack/frontier/releases/download/v0.125.0/frontier_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 9a61108e5c5cf7c0b9f4a4cd2b660065c37f0795e21142b3773fb0ee61c0d8d5
+	source_x86_64 = frontier-bin-0.125.1-x86_64.tar.gz::https://github.com/raystack/frontier/releases/download/v0.125.1/frontier_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 4000f884483520916d209b388a16ef9fa26af4befffaaac5059a98b66a77f8ba
+	source_aarch64 = frontier-bin-0.125.1-aarch64.tar.gz::https://github.com/raystack/frontier/releases/download/v0.125.1/frontier_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 3afbc9a394bcd6acae88389ae988b00478ac035d4cac975032c49f180b0e9089
 
 pkgname = frontier-bin
