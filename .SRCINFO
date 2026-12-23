@@ -14,6 +14,6 @@ pkgbase = raid-util-bin
 	options = !debug
 	options = !strip
 	source = https://github.com/mijocecr/raid-util/releases/download/raid-util_v3.0.7/RAID-Util.tar.gz
-	sha256sums = a35620724e2dc330124dd8d487af2491816e753a462d2999b82346a3fcf1a3c2
+	sha256sums = f7ca3685f1c2146235d60b1eda2748dc771666a093340b79aa5115995240f1d8
 
 pkgname = raid-util-bin
