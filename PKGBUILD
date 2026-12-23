@@ -2,7 +2,7 @@
 
 _pkgname=engram
 pkgname=engram-bin
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="Persistent memory system for AI coding agents - SQLite + FTS5 with MCP server, HTTP API, CLI, and TUI"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/Gentleman-Programmin
 source_x86_64=("$_pkgname-$pkgver-linux-amd64.tar.gz::https://github.com/Gentleman-Programming/$_pkgname/releases/download/v$pkgver/engram_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-arm64.tar.gz::https://github.com/Gentleman-Programming/$_pkgname/releases/download/v$pkgver/engram_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('09608597ddda4e5f9033ac407a0d401986d96376c47f6d46789ca38db672dc15')
-sha256sums_x86_64=('e2150199005ebb5b8177eae293497f5e9e798891b31e1a10d1ac5c68e0a57738')
-sha256sums_aarch64=('adb1ddc2d89e02d15df55618f40f44cc1d919614ce9b06f0db2194afbff6230a')
+sha256sums_x86_64=('aaea383d0c99e7c134718c79326c748891672d1387b6e42c1e429ed00aa3eb98')
+sha256sums_aarch64=('dd22b881e94f06285081b69ee9ea4d9f3a4655d23353b3879de614cbf1b2c68a')
 options=('!debug')
 
 package() {
