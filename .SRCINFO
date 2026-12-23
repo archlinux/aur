@@ -1,13 +1,13 @@
 pkgbase = erigon-bin
 	pkgdesc = Ethereum implementation on the efficiency frontier. Binary distribution
-	pkgver = 3.8.3
+	pkgver = 3.9.0
 	pkgrel = 1
 	url = https://github.com/erigontech/erigon
 	arch = x86_64
 	license = GPL3
 	provides = erigon
 	conflicts = erigon
-	source = https://github.com/erigontech/erigon/releases/download/v3.8.3/erigon_v3.8.3_linux_amd64.tar.gz
-	b2sums = 2908b9b27487304220a825307f4fbab5016c02a9775fb1df2b171e5f3e0bfaeb2e78d6a0423b00577a4fb9cb93fd2c7c818c33d345a5a3bc7c2f47843d89942f
+	source = https://github.com/erigontech/erigon/releases/download/v3.9.0/erigon_v3.9.0_linux_amd64.tar.gz
+	b2sums = 40f54a3ae6ce3c1a7f5bc7d51ee56cfd6fdba4e1167d1281a4739b8f5f1086678b445e36e508db3160ef53be247eaf5bd6eca56e5c9c0ccaed2791b85d1f1f4e
 
 pkgname = erigon-bin
