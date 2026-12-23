@@ -1,6 +1,6 @@
 pkgbase = curseforge-appimage
 	pkgdesc = CurseForge desktop client for Linux (AppImage)
-	pkgver = 1.341.0_45244
+	pkgver = 1.342.0_45837
 	pkgrel = 1
 	url = https://curseforge.com
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = curseforge-appimage
 	conflicts = curseforge
 	options = !strip
 	options = !debug
-	source = CurseForge-1.341.0-45244.AppImage::https://curseforge.overwolf.com/electron/linux/CurseForge-1.341.0-45244.AppImage
+	source = CurseForge-1.342.0-45837.AppImage::https://curseforge.overwolf.com/electron/linux/CurseForge-1.342.0-45837.AppImage
 	source = overwolf.license
-	sha256sums = 8987c6b0e077018fbc0d603cf2bd69cbad0ad99fddbfc748d50518e3d25f1a42
+	sha256sums = a463a95d78c1579cdb731a80eab08247ddfa885bc3cd5f987fb2b143f3059e88
 	sha256sums = 135c7ffeb81f4a7ee95a5879651b679e0d1ef9d13c7aa7c262386ad97b48d62f
 
 pkgname = curseforge-appimage
