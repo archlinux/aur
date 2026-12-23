@@ -11,7 +11,7 @@ optdepends=(
     'zenity: alternative plain-text dialog frontend'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/origin-v$pkgver.tar.gz")
-sha256sums=('97d26ae3f47143e6b417ea968ea909373e2bfaa0afc23f7ca9538bd41b2ac771')
+sha256sums=('7f9c506253316b5d6bf9ab573338a512b9c6cc2ce1361423d8214f178f4e2bb1')
 
 package() {
     cd "$srcdir/origin-v$pkgver"
