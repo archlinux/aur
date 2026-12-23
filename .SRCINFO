@@ -1,6 +1,6 @@
 pkgbase = q2
 	pkgdesc = Quarto 2 [experimental]
-	pkgver = 2.0.54
+	pkgver = 2.0.55
 	pkgrel = 1
 	url = https://github.com/quarto-dev/q2
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = q2
 	conflicts = q2-bin
 	options = !lto
 	options = !debug
-	source = q2-2.0.54.tar.gz::https://github.com/quarto-dev/q2/archive/v2.0.54.tar.gz
-	sha512sums = b96f622db2b09a6885dab753b5c27275efec78d8f3d732365f6e26f340fd87cfdeaa0d4557068f5dc94fe826dab5fb2d55a9d20511bbb13dcb0041c7116f8685
+	source = q2-2.0.55.tar.gz::https://github.com/quarto-dev/q2/archive/v2.0.55.tar.gz
+	sha512sums = 0919ab8da655e9b8046ee3ed602b9636f1c88287fb65187208dc7b9fd29525153bcf9f03793376ce10bdcb921d047bd29bc0ec0b886106d0566ff889c55de615
 
 pkgname = q2
