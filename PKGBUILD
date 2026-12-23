@@ -1,6 +1,6 @@
 _pkgname=influxdb-cxx
 pkgname="$_pkgname-git"
-pkgver=0.8.1.r38.g9416dde
+pkgver=0.8.1.r89.g110b0e7
 pkgrel=1
 pkgdesc="C++ client library for InfluxDB 1.x/2.x"
 url=https://github.com/offa/$_pkgname
@@ -9,7 +9,7 @@ arch=(x86_64)
 provides=($_pkgname=${pkgver} $_pkgname-debug=${pkgver})
 conflicts=($_pkgname $_pkgname-debug)
 
-depends=(curl boost-libs cpr)
+depends=(curl boost-libs cpr asio)
 makedepends=(git cmake boost)
 
 options=(staticlibs)

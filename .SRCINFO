@@ -1,6 +1,6 @@
 pkgbase = influxdb-cxx-git
 	pkgdesc = C++ client library for InfluxDB 1.x/2.x
-	pkgver = 0.8.1.r38.g9416dde
+	pkgver = 0.8.1.r89.g110b0e7
 	pkgrel = 1
 	url = https://github.com/offa/influxdb-cxx
 	arch = x86_64
@@ -10,8 +10,9 @@ pkgbase = influxdb-cxx-git
 	depends = curl
 	depends = boost-libs
 	depends = cpr
-	provides = influxdb-cxx=0.8.1.r38.g9416dde
-	provides = influxdb-cxx-debug=0.8.1.r38.g9416dde
+	depends = asio
+	provides = influxdb-cxx=0.8.1.r89.g110b0e7
+	provides = influxdb-cxx-debug=0.8.1.r89.g110b0e7
 	conflicts = influxdb-cxx
 	conflicts = influxdb-cxx-debug
 	options = staticlibs
