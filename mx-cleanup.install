@@ -15,3 +15,26 @@ post_remove() {
         fi
     done
 }
+
+post_upgrade() {
+    # Replace only the generated cache command, preserving age and account.
+    # Older scripts ran find directly, newer ones used runuser.
+    for script in /usr/bin/mx-cleanup-script /usr/bin/mx-cleanup-script.* \
+        /etc/cron.daily/mx-cleanup* /etc/cron.weekly/mx-cleanup* /etc/cron.monthly/mx-cleanup*; do
+        [ -f "$script" ] && [ ! -L "$script" ] || continue
+        grep -Fxq '# This file was created by MX Cleanup' "$script" || continue
+        grep -Fq '/.cache/thumbnails*' "$script" || continue
+        for prefix in "find ('?)/home/([^/']+)/" "runuser -u ('([^/']+)') -- find '/home/\\2/"; do
+            case "$prefix" in
+                find*) quote='\1' ;;
+                *) quote="'" ;;
+            esac
+            start="^${prefix}\.cache${quote} -mindepth 1 ! -path '/home/\2/\.cache/thumbnails\*'"
+            end='( -type f)? -delete( 2>/dev/null)?$'
+            new="'/usr/lib/mx-cleanup/helper' clean-cache delete '\2'"
+            grep -Eq "${start}( -atime \+([0-9]+) -mtime \+\4)?${end}" "$script" || continue
+            sed -Ei -e "s#${start}${end}#${new} 0#" \
+                    -e "s#${start} -atime \\+([0-9]+) -mtime \\+\\3${end}#${new} \\3#" "$script"
+        done
+    done
+}

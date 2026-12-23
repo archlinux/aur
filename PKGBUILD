@@ -2,17 +2,12 @@
 
 # PKGBUILD for building on the Open Build Service.
 #
-# OBS build VMs have no network, so every source has to be present in the
-# package's OBS sources before the build starts. This consumes the Debian
-# native tarball that release builds commit to debs/ - it carries the complete
-# source tree - instead of fetching a GitHub tarball the way aur/PKGBUILD does.
-#
-# Keep pkgver in step with debian/changelog: it names the tarball. It is
-# deliberately independent of aur/PKGBUILD's pkgver, which carries an "arch"
-# suffix and may run ahead of the Debian version.
+# OBS imports debs/*.tar.xz and arch/* before building offline. Shared
+# releases use the Debian source archive. Arch-only tags get a separate
+# archive with the same src/ layout and the tag as pkgver.
 
 pkgname=mx-cleanup
-pkgver=26.12
+pkgver=26.12.2arch
 pkgrel=1
 pkgdesc="GUI for system cleanup and maintenance"
 arch=('x86_64' 'i686')
@@ -25,28 +20,24 @@ makedepends=('cmake' 'ninja' 'qt6-tools')
 # so arch/mx-cleanup.install is a copy of the one in the repository root.
 install=mx-cleanup.install
 
-source=("https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.12.tar.gz")
-sha256sums=('12274b5d3b3f78268746ef760ef0e2bd31808966bff1ef02ab0d38ed280b3adc')
+source=("https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.12.2arch.tar.gz")
+sha256sums=('d573a363af326f4b5e5aed3394f78465ce56cc2a770255ea565e04719016a6f3')
 
-# dpkg-source packed this tarball from a directory called "src", so that - not
-# ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-cleanup-26.12"
+_srcdir="mx-cleanup-26.12.2arch"
 
 build() {
     cd "${srcdir}/${_srcdir}"
 
     rm -rf build
 
-    # CMake's project() VERSION only accepts numeric major.minor.patch.tweak.
-    # Unlike aur/PKGBUILD's tag-derived pkgver, this one comes straight from
-    # debian/changelog and is already numeric, so pass it through as-is.
+    # CMake requires a numeric version even for Arch-only tags.
     cmake -G Ninja \
         -B build \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DHELPER_INSTALL_DIR=/usr/lib/mx-cleanup \
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-        -DPROJECT_VERSION_OVERRIDE="${pkgver}"
+        -DPROJECT_VERSION_OVERRIDE="${pkgver%arch}"
 
     cmake --build build --parallel
 }

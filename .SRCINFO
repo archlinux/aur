@@ -1,6 +1,6 @@
 pkgbase = mx-cleanup
 	pkgdesc = GUI for system cleanup and maintenance
-	pkgver = 26.12
+	pkgver = 26.12.2arch
 	pkgrel = 1
 	url = https://github.com/mxlinux/mx-cleanup
 	install = mx-cleanup.install
@@ -12,7 +12,7 @@ pkgbase = mx-cleanup
 	makedepends = qt6-tools
 	depends = qt6-base
 	depends = polkit
-	source = https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.12.tar.gz
-	sha256sums = 12274b5d3b3f78268746ef760ef0e2bd31808966bff1ef02ab0d38ed280b3adc
+	source = https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.12.2arch.tar.gz
+	sha256sums = d573a363af326f4b5e5aed3394f78465ce56cc2a770255ea565e04719016a6f3
 
 pkgname = mx-cleanup
