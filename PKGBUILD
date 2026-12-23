@@ -5,7 +5,7 @@
 
 _pkgbase=nameparser
 pkgname=python-${_pkgbase}
-pkgver=3.1.0
+pkgver=3.2.2
 pkgrel=1
 pkgdesc="A simple Python module for parsing human names into their individual components"
 arch=(any)
@@ -17,7 +17,7 @@ checkdepends=(python-pytest python-pytest-xdist python-pytest-timeout python-hyp
 
 _pkgdir="${pkgname}-${pkgver}"
 source=("${_pkgdir}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha512sums=('4079b3ff99b0fb353dba5026d41b88543966215d36b203db9a7c825ca861a082dfd5a3de135a8abd0384b152c63846779e30f12471e842e59b974fa6eb53d199')
+sha512sums=('1792ef86b1404e7c9900a9ebd743a1040f57a4656d67f698891591ea3b8ccf75f1022b4f50e30557a2aa6be08f877c4a6cac26568fdb96c14b1f337a0c7db81b')
 
 build() {
     cd "${srcdir}/${_pkgdir}"
