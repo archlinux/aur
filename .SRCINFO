@@ -1,6 +1,6 @@
 pkgbase = cordial
 	pkgdesc = Run Roblox's official Android build natively (downloaded on first run)
-	pkgver = 0.36.2
+	pkgver = 0.37.0
 	pkgrel = 1
 	url = https://github.com/luohoa97/cordial
 	install = cordial.install
@@ -50,7 +50,7 @@ pkgbase = cordial
 	optdepends = org.freedesktop.secrets: keep sign-ins in a keyring instead of a file
 	optdepends = vkbasalt: sharpening and anti-aliasing
 	options = !lto
-	source = git+https://github.com/luohoa97/cordial.git#tag=v0.36.2
+	source = git+https://github.com/luohoa97/cordial.git#tag=v0.37.0
 	source = git+https://github.com/minecraft-linux/mcpelauncher-linker.git
 	source = git+https://github.com/minecraft-linux/android_bionic.git
 	source = git+https://github.com/minecraft-linux/android_core.git
@@ -62,7 +62,7 @@ pkgbase = cordial
 	source = dynarmic-xbyak::git+https://github.com/herumi/xbyak.git
 	source = dynarmic-zydis::git+https://github.com/zyantific/zydis.git
 	source = dynarmic-zycore::git+https://github.com/zyantific/zycore-c.git
-	sha256sums = cb0dc60cf2ffe04a25f2d944ede330891bce8fcdf8bb07147374dcac4c418143
+	sha256sums = 8fc657dfa3dbd3e3946a189df4a2aba640272d6d893dc9277ead95f71d9d0c5f
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
