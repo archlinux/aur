@@ -1,5 +1,5 @@
 pkgbase = videoharvest
-	pkgdesc = VideoHarvest: GTK3 GUI for yt-dlp to download video and audio from YouTube, Vimeo and many other websites
+	pkgdesc = Best video and audio quality from YouTube, Vimeo and many other websites. GTK3 GUI for yt-dlp, joins the best audio and video with ffmpeg
 	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/kanehekili/YoutubeDownloader
