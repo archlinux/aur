@@ -1,6 +1,6 @@
 pkgbase = python-numpy-groupies
 	pkgdesc = Optimised tools for group-indexing operations for python numpy
-	pkgver = 0.17.2
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/ml31415/numpy-groupies
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-numpy-groupies
 	depends = python-numpy
 	optdepends = python-numba: for numba backend
 	optdepends = python-pandas: for pandas backend
-	source = git+https://github.com/ml31415/numpy-groupies.git#tag=v0.17.2
-	sha256sums = 1be84b975a178ad4d6759fa721714aa4d1c11d48dd0088517ef89b2a727611cd
+	source = git+https://github.com/ml31415/numpy-groupies.git#tag=v0.18.0
+	sha256sums = f1673bee11b6e4c94293d3767bd6060eec4bfd4536f4bc48f97ca08ddfa02d5d
 
 pkgname = python-numpy-groupies
