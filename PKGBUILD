@@ -2,9 +2,9 @@
 pkgname=horizon-launcher-bin
 # Upstream reset 0.17.0 to 0.2.x with the launcher@ tag scheme.
 epoch=1
-pkgver=0.2.117
+pkgver=0.2.118
 pkgrel=1
-_tag=launcher@0.2.117
+_tag=launcher@0.2.118
 pkgdesc='Horizon is Minecraft Java Edition rewritten in Rust'
 arch=('x86_64')
 url='https://playhorizon.dev'
@@ -29,12 +29,12 @@ source=("horizon-launcher-${pkgver}-linux-x86_64.tar.gz::https://github.com/hori
         'OFL-Geist.txt'
         'LICENSE')
 sha256sums=(
-    '3f7082d01706bb1c05159f05c41ad088db09de3659d52215855463007294b9b4'
+    '4a1e3148829fb79e415fd9f867365a53d84643741822ae3ca62af69da2fa14a2'
     '7f92a543eba884aa862eca36639790437f2d1bc41ae2d24b0556dd6aa2cc3287'
     'fb11867fdefb560a12d0edd06555ded73c520e7e72cf6f3959a074a4a13d3c90'
     '2eb5834d6d0b1189bef3f3f73139ca2fee7f5c837a4aaeb0df744005303b6a54'
     '2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3'
-    'a491b0409de749041b92677686c180ce67a511896de999839ace73a6f9e7ccf0'
+    'e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118'
     'c683bfbcc7e087f5d37a54ef628f10387c451a83ddc459b151403a164ac46c90'
     'b773f1017df675b4ef0958601bcb4b800805bfb3ef4d6ba8366ae95bd57fdf57'
 )
