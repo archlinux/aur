@@ -1,8 +1,7 @@
-# Maintainer: carstene1ns <arch carsten-teibes de> - http://git.io/ctPKG
-# Contributor: Yamashiro <dev cosmicheron com>
+# Maintainer: CosmicHeron <dev cosmicheron com>
 
 pkgname='yamagi-quake2-ref_vk'
-pkgver='1.0.12'
+pkgver='1.0.13'
 pkgrel='1'
 arch=('i686' 'x86_64')
 pkgdesc='Vulkan renderer for yamagi-quake2'
@@ -11,15 +10,16 @@ license=('GPL-2.0-only' 'MIT' 'Unlicense')
 depends=('glibc' 'yamagi-quake2' 'sdl3')
 makedepends=('vulkan-headers')
 optdepends=('vulkan-validation-layers')
-source=("${pkgname##*-}-${pkgver}.tar.gz::https://github.com/yquake2/${pkgname##*-}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('307c48878d55bc36acda754bae4574ef0b42a3df8ff44576f01950fd785a592104fbb18bb972ce82f93516801af4879a55b1418fe456251ba1759142d056a605')
+_src="${pkgname##*-}-${pkgver}"
+source=("${_src}.tar.gz::https://github.com/yquake2/${pkgname##*-}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('f8eaf9db0e4611a8fe2fb7564a24fb018623d3bda9821b7e9989775c78ca3773b0cdf3f8846741e6b7841101942da2ec43b7ae125ecb2c11975dd0c663f0ee8a')
 
 build() {
-	make -C "${pkgname##*-}-${pkgver}"
+	make -C "$_src"
 }
 
 package() {
-	cd "${pkgname##*-}-${pkgver}"
+	cd "$_src"
 
 	# library
 	install -Dm644 'release/ref_vk.so' "${pkgdir}/usr/lib/yamagi-quake2/ref_vk.so"
