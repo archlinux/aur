@@ -1,0 +1,22 @@
+post_install() {
+  cat <<'EOF'
+
+==> douyin-spider-git installed. Quick start:
+==>   1. Edit /etc/douyin-spider/.env and fill in DY_COOKIES
+==>      (log in to www.douyin.com, copy the full cookie from any
+==>       /aweme/v1/web/ request — it must contain UIFID).
+==>   2. Run the crawler entry:        douyin-spider
+==>      Run the live-room monitor:    cd ~/douyin-live && douyin-spider-live <live_id>
+==>   3. Sources are read-only at /opt/douyin-spider-git.
+==>      downloaded media / exports land in the current working dir;
+==>      replay archives (.json/.tar.zstd/.user) next to your command.
+==>
+==> Optional deps: nodejs (some live/challenge signing), python-pillow,
+==> python-opencv, python-av, python-blackboxprotobuf (creator publishing
+==> and private-message conversation parsing only).
+EOF
+}
+
+post_upgrade() {
+  post_install
+}

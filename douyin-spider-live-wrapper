@@ -1,0 +1,8 @@
+#!/bin/bash
+# Wrapper for the DouYin_Spider live-room monitor entry (dy_live/server.py).
+# Recorded archives (.json / .tar.zstd / .user rocksdict db) are written under
+# the current working directory — run it from a scratch dir, e.g.
+#   cd ~/douyin-live && douyin-spider-live 123456789
+export PYTHONPATH="/opt/douyin-spider-git${PYTHONPATH:+:$PYTHONPATH}"
+export DOUYIN_SPIDER_HOME="/opt/douyin-spider-git"
+exec python -m dy_live.server "$@"

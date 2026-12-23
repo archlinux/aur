@@ -1,0 +1,42 @@
+pkgbase = douyin-spider-git
+	pkgdesc = Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing
+	pkgver = r147.024e4dc
+	pkgrel = 1
+	url = https://github.com/cv-cat/DouYin_Spider
+	arch = any
+	license = LicenseRef-Proprietary
+	makedepends = git
+	depends = python>=3.9
+	depends = python-curl_cffi
+	depends = python-loguru
+	depends = python-lxml
+	depends = python-protobuf>=5.27
+	depends = python-cryptography
+	depends = python-ecdsa
+	depends = python-dotenv
+	depends = python-openpyxl
+	depends = python-qrcode
+	depends = python-requests
+	depends = python-urllib3
+	depends = python-websocket-client
+	depends = python-websockets
+	depends = python-jsbeautifier=2.0.3
+	depends = python-rocksdict=0.3.29
+	depends = python-retry
+	optdepends = nodejs: optional node 18+ runtime for a few live-room / challenge sign scenarios (main signing path is pure Python)
+	optdepends = python-pillow: image handling in the creator-publish path
+	optdepends = python-opencv: video/image publishing helpers (lazy imports)
+	optdepends = python-av: video upload helpers for creator publishing (lazy import)
+	optdepends = python-blackboxprotobuf: decode the private-message conversation-info protobuf (lazy import, graceful degradation without it)
+	optdepends = python-zstandard: tar.zstd archive reading/writing for live-room replay (upstream imports the deprecated backports.zstd shim, which resolves on modern Pythons via this module)
+	backup = etc/douyin-spider/.env
+	source = douyin-spider::git+https://github.com/cv-cat/DouYin_Spider.git#commit=024e4dc9677dfb1329831c97513e215cd61ee33d
+	source = douyin-spider.install
+	source = douyin-spider-wrapper
+	source = douyin-spider-live-wrapper
+	sha512sums = SKIP
+	sha512sums = 7b15f068560498343133352e546970076cf249a0b2585843ab58054a0003e7b4eb2b507a1f040e15fedcff6b08faa26cbbac771c9d92d3799ed9c8f85ca2cf77
+	sha512sums = edea41bd2d70268da0c3c499cb81b476a425e766535fd06af34b1f97d38bb1f32e6040b1e19212e6ff7ae16736a778c469c1a5619e57565dc305f3038247eed8
+	sha512sums = 4d5c98a1ad20749819062561bdf87f4d95b32c4326e9cd7081bac165694eb553651bfb325aa4f974e19541737ec65d63be2710ea6da9777db58e05725c8d590f
+
+pkgname = douyin-spider-git

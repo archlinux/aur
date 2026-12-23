@@ -1,0 +1,8 @@
+#!/bin/bash
+# Wrapper for the DouYin_Spider main entry (main.py). Sources live in
+# /opt/douyin-spider-git; cookies/credentials are read from /etc/douyin-spider/.env
+# (override per session with DY_ENV_FILE=/path/to/.env python-style vars),
+# and downloaded media / exports are written under the current working dir.
+export PYTHONPATH="/opt/douyin-spider-git${PYTHONPATH:+:$PYTHONPATH}"
+export DOUYIN_SPIDER_HOME="/opt/douyin-spider-git"
+exec python -m main "$@"
