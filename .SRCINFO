@@ -1,6 +1,6 @@
 pkgbase = autoshade-bin
 	pkgdesc = AI-assisted RAW photo developer
-	pkgver = 1.19.3
+	pkgver = 1.19.4
 	pkgrel = 1
 	url = https://github.com/skymanbp/autoshade
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = autoshade-bin
 	provides = autoshade
 	conflicts = autoshade
 	options = !debug
-	source_x86_64 = autoshade-bin-1.19.3-x86_64.zip::https://github.com/skymanbp/autoshade/releases/download/v1.19.3/AutoShade-1.19.3-linux-x64.zip
-	sha256sums_x86_64 = 3ef434e117d315c238bd6659c278082e5d362f2f91941faa7cd903d8c583f21e
+	source_x86_64 = autoshade-bin-1.19.4-x86_64.zip::https://github.com/skymanbp/autoshade/releases/download/v1.19.4/AutoShade-1.19.4-linux-x64.zip
+	sha256sums_x86_64 = 85efd9ee0598a90f39b8b1be6a70b20c287bc7ebddc58b4c4ee745121f900343
 
 pkgname = autoshade-bin
