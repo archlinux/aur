@@ -1,5 +1,5 @@
 pkgbase = aurcache-worker-docker
-	pkgdesc = Legacy Docker build executor for AURCache (deprecated)
+	pkgdesc = Docker build worker for AURCache
 	pkgver = 0.6.0
 	pkgrel = 4
 	url = https://github.com/Lukas-Heiligenbrunner/AURCache
@@ -12,6 +12,7 @@ pkgbase = aurcache-worker-docker
 	depends = gcc-libs
 	optdepends = docker: to run builds against a local daemon
 	optdepends = podman: likewise, via its Docker-compatible socket
+	optdepends = openssh: to give builds the SSH key in WORKER_GIT_SSH_KEY
 	options = !strip
 	options = !lto
 	options = !debug

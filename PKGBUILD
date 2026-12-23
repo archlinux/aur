@@ -1,20 +1,19 @@
 # Maintainer: Alexandre Bury <alexandre.bury@gmail.com>
 #
-# The legacy Docker build executor, packaged separately from aurcache-worker
-# because it needs none of what that package needs: it delegates each build to
-# a container over the Docker socket, so there is no devtools, no chroot, no
-# patched makechrootpkg and no sudo. Kept in its own package for the same
-# reason it is kept in its own crate -- retiring this build strategy should be
-# a deletion, not a refactor.
-#
-# **Deprecated.** New deployments should use aurcache-worker, which builds in a
-# devtools chroot. This exists so the hybrid image can install what it runs
+# The Docker worker, packaged separately from aurcache-worker because it needs
+# none of what that package needs: it delegates each build to a container over
+# the Docker socket, so there is no devtools, no chroot, no patched
+# makechrootpkg and no sudo. The hybrid image installs this package too,
 # rather than copying a loose binary in.
+#
+# It ships the build agent, the statically linked program that it copies into
+# each build's container. _aurcache_cargo_build (packaging/common.sh) builds
+# the agent for this package.
 
 pkgname=aurcache-worker-docker
 pkgver=0.6.0
 pkgrel=4
-pkgdesc="Legacy Docker build executor for AURCache (deprecated)"
+pkgdesc="Docker build worker for AURCache"
 arch=(x86_64 aarch64 armv7h)
 url="https://github.com/Lukas-Heiligenbrunner/AURCache"
 license=(MIT)
@@ -22,7 +21,8 @@ license=(MIT)
 # the docker CLI nor a local daemon -- the socket may well be the host's.
 depends=(gcc-libs)
 optdepends=('docker: to run builds against a local daemon'
-            'podman: likewise, via its Docker-compatible socket')
+            'podman: likewise, via its Docker-compatible socket'
+            'openssh: to give builds the SSH key in WORKER_GIT_SSH_KEY')
 makedepends=(cargo git)
 # See the aurcache-worker PKGBUILD: !lto is load-bearing for the vendored C in
 # aws-lc-sys and ring, and !strip because cargo does the stripping.
