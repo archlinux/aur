@@ -1,7 +1,7 @@
 pkgname=10play
 _pkgname=10Play
 pkgver=1.0.5
-pkgrel=2
+pkgrel=1
 pkgdesc="Unofficial 10 Play desktop app."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/10play"
