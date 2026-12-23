@@ -2,7 +2,7 @@
 _base=platformdirs
 pkgname=pypy3-${_base}
 pkgdesc="A small Python package for determining appropriate platform-specific dirs"
-pkgver=4.15.1
+pkgver=4.16.0
 pkgrel=1
 arch=(any)
 url="https://github.com/tox-dev/${_base}"
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(pypy3)
 makedepends=(pypy3-build pypy3-installer pypy3-hatch-vcs)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('3736a19af6f4d6e5bb2be3a65fb7d6c0aa65df447cbccc0c0dc4b6ebe3630192a5c8f6dd49002feebc77040cdb5a87d51466190fd83f608e9e7999e5cb121899')
+sha512sums=('34f8a40959f4d71ced10cc77beee5d9a5cfb47f92b817f2a64151e5dccc1f7981dc28f45e7f21f1b54db6687d0878e784df12a5ce294cdcfb3ae5deb31e81fc3')
 
 build() {
   cd ${_base}-${pkgver}
