@@ -1,6 +1,6 @@
 pkgbase = lathe-bin
 	pkgdesc = Generate command-line tools from OpenAPI, Swagger and google.api.http protos
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/lathe-cli/lathe
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = lathe-bin
 	provides = lathe
 	conflicts = lathe
 	options = !debug
-	source_x86_64 = lathe-bin-0.9.0-x86_64.tar.gz::https://github.com/lathe-cli/lathe/releases/download/v0.9.0/lathe_0.9.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8b7d507b774686da246bb25d399cca661fc8c1abe573fdf5d4f2083afcf2c754
-	source_aarch64 = lathe-bin-0.9.0-aarch64.tar.gz::https://github.com/lathe-cli/lathe/releases/download/v0.9.0/lathe_0.9.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 432978986621349babc6e250ebd754dda73f959e971cc0345aa464ce0a2af1dc
+	source_x86_64 = lathe-bin-0.9.1-x86_64.tar.gz::https://github.com/lathe-cli/lathe/releases/download/v0.9.1/lathe_0.9.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 9a7bf5cd099b19602b7263cb8f542261705fac53ba24b9189b48675b3fc19952
+	source_aarch64 = lathe-bin-0.9.1-aarch64.tar.gz::https://github.com/lathe-cli/lathe/releases/download/v0.9.1/lathe_0.9.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 78cf4defebbb3a8574d37f9615015e321e8b25239a4833362e4f50f40c55c260
 
 pkgname = lathe-bin
