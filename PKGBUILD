@@ -1,7 +1,7 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium-server
 _pkgname=devinorium
-pkgver=0.127.0
+pkgver=0.128.0
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - server"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("devinorium-v$pkgver.tar.gz::https://github.com/justacalico/devinorium/r
         "devinorium.service"
         "devinorium.sysusers"
         "devinorium.env")
-sha256sums=('dd4fcdb0b9c4d352a0ae0617ef2b74b56b5ab3b551627cd1ad5aad447c2657d5'
+sha256sums=('3bb40b50a1f38f696b9bdf6d5125a0e6a9b772ba72df1762aa572c93adebea2b'
             'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230'
             'SKIP'
             'SKIP'
