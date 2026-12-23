@@ -1,6 +1,6 @@
 pkgbase = noodle-rest-bin
 	pkgdesc = REST client where the repository is the workspace
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/noodle-rest/noodle
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = noodle-rest-bin
 	conflicts = noodle-rest
 	conflicts = noodle-bin
 	options = !debug
-	source = noodle-rest-bin-1.1.1-LICENSE::https://raw.githubusercontent.com/noodle-rest/noodle/v1.1.1/LICENSE
+	source = noodle-rest-bin-1.1.2-LICENSE::https://raw.githubusercontent.com/noodle-rest/noodle/v1.1.2/LICENSE
 	sha256sums = fcf353912854f70ba3768b3755a934d16b8cbc98ed183cc1e8124639b179ef01
-	source_x86_64 = noodle-rest-bin-1.1.1-x86_64::https://github.com/noodle-rest/noodle/releases/download/v1.1.1/noodle-linux-x86_64
-	sha256sums_x86_64 = 74d58590496bbba5bd09117e6552ad6b23afc77c57ac0758d692a741cfcfbb5c
-	source_aarch64 = noodle-rest-bin-1.1.1-aarch64::https://github.com/noodle-rest/noodle/releases/download/v1.1.1/noodle-linux-arm64
-	sha256sums_aarch64 = bc4cbb5d9bece1d4746fbc5fb9823762184d8105ab4b52b9415b688cb491d636
+	source_x86_64 = noodle-rest-bin-1.1.2-x86_64::https://github.com/noodle-rest/noodle/releases/download/v1.1.2/noodle-linux-x86_64
+	sha256sums_x86_64 = 6067f64f01bd20bf0fed08840f907a4feab8f94aa8171d0375eae3c5b68f8268
+	source_aarch64 = noodle-rest-bin-1.1.2-aarch64::https://github.com/noodle-rest/noodle/releases/download/v1.1.2/noodle-linux-arm64
+	sha256sums_aarch64 = 5c6e9e3c1b2d165f4a64c8249938d64adcfe590100539a98f1985de64e0cd02d
 
 pkgname = noodle-rest-bin
