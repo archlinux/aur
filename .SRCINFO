@@ -1,6 +1,6 @@
 pkgbase = red-editor-bin
 	pkgdesc = Vim-like modal text editor
-	pkgver = 0.16.3
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/codersauce/red
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = red-editor-bin
 	conflicts = red-editor
 	conflicts = red
 	options = !debug
-	source_x86_64 = red-editor-bin-0.16.3-x86_64.tar.gz::https://github.com/codersauce/red/releases/download/v0.16.3/red-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = afc1648f75a8a25442135ba87588f9732617d48f1eac82f368670126ee981347
+	source_x86_64 = red-editor-bin-0.17.0-x86_64.tar.gz::https://github.com/codersauce/red/releases/download/v0.17.0/red-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 761ef0541b01c49d8d4f8875a0a22bd732f11bde973d6529458b893361f10853
 
 pkgname = red-editor-bin
