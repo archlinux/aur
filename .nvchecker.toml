@@ -1,0 +1,5 @@
+[redis-pane-bin]
+source = "github"
+github = "redis-pane/redis-pane"
+use_latest_release = true
+prefix = "v"
