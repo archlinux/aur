@@ -3,8 +3,8 @@
 
 pkgname=octoberctl-bin
 pkgver=1.4
-pkgrel=1
-sha256sums=('17044fe2d583dcc4162f8fd62c67ba7253c642e5f43808337c35c6853df6ae3e')
+pkgrel=2
+sha256sums=('c80e971d81218c190293f2ec20bf70d9b538e973c65caa95b0137e1f474f21ad')
 depends=(
     'git'
 )

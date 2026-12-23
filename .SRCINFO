@@ -1,12 +1,12 @@
 pkgbase = octoberctl-bin
 	pkgdesc = The official October Linux management utility
 	pkgver = 1.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/october-os/octoberctl
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = git
 	source = octoberctl::https://github.com/october-os/octoberctl/releases/download/1.4/octoberctl
-	sha256sums = 17044fe2d583dcc4162f8fd62c67ba7253c642e5f43808337c35c6853df6ae3e
+	sha256sums = c80e971d81218c190293f2ec20bf70d9b538e973c65caa95b0137e1f474f21ad
 
 pkgname = octoberctl-bin
