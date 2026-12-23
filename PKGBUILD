@@ -4,7 +4,7 @@
 # those beside the executable it was started as — a wrapper on PATH, the
 # desktop entry and the icon sizes. The binary imports only libc and libm.
 pkgname=sashfold-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="A web browser engine written from scratch, down to its own TLS client and Wayland window"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('vulkan-icd-loader: video decoded on the GPU (Vulkan Video)'
 provides=('sashfold')
 conflicts=('sashfold')
 source=("sashfold-${pkgver}-linux-x64.tar.gz::https://github.com/codingncaffeine/Sashfold/releases/download/v${pkgver}/sashfold-${pkgver}-linux-x64.tar.gz")
-sha256sums=('74931b5e27c0804e3abcbcab8ac4c7ecd82174a98c97edad646e3608c5899375')
+sha256sums=('58f4eecab749ea8ac137487382f89cfca1eff9c6e86525340ee52e614ff95376')
 
 package() {
     local staged="${srcdir}/sashfold-${pkgver}-linux-x64"

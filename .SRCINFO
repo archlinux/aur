@@ -1,6 +1,6 @@
 pkgbase = sashfold-bin
 	pkgdesc = A web browser engine written from scratch, down to its own TLS client and Wayland window
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://sashfold.com
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = sashfold-bin
 	optdepends = pipewire-pulse: sound (or pulseaudio)
 	provides = sashfold
 	conflicts = sashfold
-	source = sashfold-0.3.0-linux-x64.tar.gz::https://github.com/codingncaffeine/Sashfold/releases/download/v0.3.0/sashfold-0.3.0-linux-x64.tar.gz
-	sha256sums = 74931b5e27c0804e3abcbcab8ac4c7ecd82174a98c97edad646e3608c5899375
+	source = sashfold-0.3.1-linux-x64.tar.gz::https://github.com/codingncaffeine/Sashfold/releases/download/v0.3.1/sashfold-0.3.1-linux-x64.tar.gz
+	sha256sums = 58f4eecab749ea8ac137487382f89cfca1eff9c6e86525340ee52e614ff95376
 
 pkgname = sashfold-bin
