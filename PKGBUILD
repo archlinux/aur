@@ -1,12 +1,12 @@
 # Maintainer: robertfoster
 pkgname=rmpd-git
 pkgver=r249.dc9a30b
-pkgrel=1
+pkgrel=2
 pkgdesc="A flexible, powerful, server-side application for playing music"
 arch=('x86_64' 'aarch64')
 url="https://github.com/M0Rf30/rmpd"
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'alsa-lib' 'sqlite')
+depends=('alsa-lib' 'libgcc' 'sqlite')
 makedepends=('rust' 'cargo' 'git')
 optdepends=(
   'pulseaudio: PulseAudio output support'
