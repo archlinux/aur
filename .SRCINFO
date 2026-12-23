@@ -1,16 +1,16 @@
 pkgbase = yuzufox-git
-	pkgdesc = Hardened, zero-bloat Firefox for daily use.
-	pkgver = 155.0.r0.gc702c73
-	pkgrel = 2
+	pkgdesc = Fast, clean Firefox configuration with uBlock Origin and without ads, telemetry, and AI features
+	pkgver = 162.0.2.r2.ga657909
+	pkgrel = 1
 	url = https://github.com/KabosuNeko/YuzuFox
 	arch = any
 	license = MIT
 	depends = firefox
-	depends = xdg-desktop-portal-impl
 	provides = firefox-settings
 	conflicts = firefox-settings
 	replaces = firefox-settings
 	backup = etc/firefox/policies/policies.json
+	backup = etc/firefox/defaults/pref/yuzu.js
 	source = git+https://github.com/KabosuNeko/YuzuFox.git
 	sha256sums = SKIP
 
