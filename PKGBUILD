@@ -1,7 +1,7 @@
 # Maintainer: Thien An Dang Thanh <thienandangthanh at gmail dot com>
 pkgname=aicoworker-bin
 pkgver=2026.8.31
-pkgrel=1
+pkgrel=2
 pkgdesc='Graphical AI assistant powered by OpenClaw (official binary)'
 arch=('x86_64')
 url='https://github.com/Neurons-AI/aicoworker'
@@ -43,13 +43,20 @@ package() {
     done
   done
 
-  install -d "$pkgdir/usr/bin"
-  ln -s /opt/AICoworker/aicoworker "$pkgdir/usr/bin/aicoworker"
+  # Upstream can replace the application code with bundles downloaded at run time.
+  # Start it through a wrapper that keeps it on the packaged code.
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/aicoworker" <<'EOF'
+#!/bin/sh
+export AICOWORKER_NO_CODE_PACK=1
+exec /opt/AICoworker/aicoworker "$@"
+EOF
 
-  # Repair the upstream desktop file's unescaped multiline Comment value.
-  sed -i '/^Comment=/c\Comment=AI Assistant powered by OpenClaw' \
-    "$pkgdir/usr/share/applications/aicoworker.desktop"
-  sed -i '/^OpenClaw Gateway to provide intelligent automation and assistance$/d; /^across multiple messaging platforms\.$/d' \
+  # Upstream writes an unescaped multiline Comment. Whatever its wording, keep only
+  # blank lines, comments, group headers and key=value lines.
+  sed -i -E \
+    -e '/^($|#|\[|[A-Za-z0-9-]+(\[[^]]+\])?=)/!d' \
+    -e '/^Comment=/c\Comment=AI Assistant powered by OpenClaw' \
+    -e 's|^Exec=/opt/AICoworker/aicoworker|Exec=/usr/bin/aicoworker|' \
     "$pkgdir/usr/share/applications/aicoworker.desktop"
 
   # Chromium's setuid sandbox fallback requires a root-owned mode-4755 helper.

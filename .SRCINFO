@@ -1,7 +1,7 @@
 pkgbase = aicoworker-bin
 	pkgdesc = Graphical AI assistant powered by OpenClaw (official binary)
 	pkgver = 2026.8.31
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Neurons-AI/aicoworker
 	arch = x86_64
 	license = LicenseRef-PolyForm-Perimeter-1.0.0
