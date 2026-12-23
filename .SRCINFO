@@ -1,0 +1,13 @@
+pkgbase = wechat-mp-git
+	pkgdesc = Search, track and download WeChat Official Account articles through WeRead (read-only), with a local SQLite store
+	pkgver = r2.60649d0
+	pkgrel = 1
+	url = https://github.com/wangpfcn/wechat-mp
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = nodejs>=22.14
+	source = git+https://github.com/wangpfcn/wechat-mp.git#commit=60649d0a428c301acb6981c6ce220dd5d02284a7
+	sha256sums = SKIP
+
+pkgname = wechat-mp-git
