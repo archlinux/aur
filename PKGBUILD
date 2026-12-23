@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ISOcodes
-_pkgver=2026.03.28
+_pkgver=2026.12.23
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -13,8 +13,8 @@ depends=(
   r
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('56755f122c49f4b08937996662875dff')
-b2sums=('01ded0aa6830a7ee76be71f080f250fbadd1c8b42df566b0822423fb40bea402aa21c7bf2b6b9eac352c25cb65df6da680bedfce935a3b7ccf29c266e02efe50')
+md5sums=('69fd7edd28f7940b2c210f9429ee79ad')
+b2sums=('e27da33d4062568008d2191bb7d6f9cf008ae1a91dbcfe9b74d60dd21fc1bbb14b3687ca0a27863b48eca68bacad9543f4817d0d979cbc3faaaefce306bc8a19')
 
 build() {
   mkdir build
