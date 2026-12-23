@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=setdown-bin
-pkgver=1.2.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Convert Markdown to typographically high-quality PDFs with an embedded Typst'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('setdown')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/setdown-$pkgver-linux-amd64.zip")
 source_aarch64=("$url/releases/download/v$pkgver/setdown-$pkgver-linux-arm64.zip")
-sha256sums_x86_64=('ba8b53fd19a83be847ea5c2f7ac1826bf141342f9661d0992b617ed861ddb801')
-sha256sums_aarch64=('8f0a1d3988c8414e8553197cf46fac00f6c64c2d0439b76939a32daff9cf9cf0')
+sha256sums_x86_64=('8a0af64b7e26d6bc22fe53a3ed44e45f66b5e621ec412aca10bd7cb3b2882300')
+sha256sums_aarch64=('8b252f5fac92380a75d5e4d2c97e4209d5ecb905698f3ef2cfcf1fd97722f618')
 
 package() {
     cd "setdown-$pkgver"
