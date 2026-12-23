@@ -1,7 +1,7 @@
 # Maintainer: Michał Tomczyk <tomczykmk94 _at_ gmail _dot_ com>
 # Contributor: Sick Codes <info at sick dot codes>
 pkgname=doomtools-bin
-pkgver=2026.12.16.041828510
+pkgver=2026.12.23.171648703
 _pkgdate=${pkgver%%.?????????}
 pkgrel=1
 pkgdesc="Set of command-line utilities for building projects or for other things related to Doom Engine games."
@@ -17,7 +17,7 @@ source=(
 	"doomtools.desktop"
 )
 sha256sums=(
-	"fd00afd24eb8f9133db2e6a4d5efb119e376d7c5cbd28908421473637df6fb50"
+	"54bac09471c5534bc789579bcb1826085514e9704237f66742fc47b38959e14e"
 	"65ac67f9e70102e1079f4dcb4039c22e31d2e667d1d7a09a0c3b9bf226c68c07"
 	"fb72eabdddc4adf3575cda217d6eb6ffd49545c83fc51213ef61b3d16fa9d9ce"
 )
