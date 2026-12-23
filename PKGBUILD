@@ -1,6 +1,6 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=zen-koan
-pkgver=1.4
+pkgver=1.6
 pkgrel=1
 pkgdesc="Display and search Zen koans from The Gateless Gate"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('bash' 'fortune-mod' 'gawk' 'grep' 'sed' 'python' 'tk')
 optdepends=('zenity: alternative plain-text dialog frontend'
             'noto-fonts-cjk: CJK brush-serif rendering for 無門関 header')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha256sums=('d851edcb63aed8c6a35c6f538a48bead6fb89fd627a9bba94b13b237aa85b000')
+sha256sums=('344c7aec1891273da294aba359fac706dc3ccd6a508d5eecc7ee371240145f62')
 
 build() {
     cd "${srcdir}/${pkgname}-v${pkgver}"
