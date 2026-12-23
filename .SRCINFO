@@ -1,6 +1,6 @@
 pkgbase = justoneapi-python-git
 	pkgdesc = OpenAPI-driven Python SDK for JustOneAPI (git version)
-	pkgver = 3.0.147.r37.g9aef4540
+	pkgver = 3.0.147.r53.g626eba26
 	pkgrel = 1
 	url = https://github.com/justoneapi/justoneapi-python
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = justoneapi-python-git
 	depends = python-pydantic
 	provides = justoneapi-python
 	conflicts = justoneapi-python
-	source = justoneapi-python::git+https://github.com/justoneapi/justoneapi-python.git#commit=9aef454093f6c1903abb3a01ff74e3603893aa93
+	source = justoneapi-python::git+https://github.com/justoneapi/justoneapi-python.git#commit=626eba26a0e025601b7a63703cbe50f9ee2c0305
 	b2sums = SKIP
 
 pkgname = justoneapi-python-git
