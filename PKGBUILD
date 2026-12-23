@@ -2,7 +2,7 @@
 # Contributor: devins.page <devin@devins.page>
 
 pkgname=restray
-pkgver=0.35.0
+pkgver=0.36.0
 pkgrel=1
 pkgdesc='powerful but friendly backup program that runs in your tray, powered by restic'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('zenity: dialogs and download progress'
             'rustic: alternative backend to restic'
             'rclone: rclone repositories')
 source=("$pkgname-v$pkgver.tar.gz::https://tangled.org/devins.page/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('b652923aaff9b124bef704a6f8deab454232df4784c129df7423e76eedd8ff9897f3144eaee4e7669e50ed705af249daf54659a15c7b2b87f05164253e6c973e')
+b2sums=('8fb70044657f96913d68952f077eb2e60fc61475d4356dcfd8fbfb431752d9cd6c351bce3f8ac15d407bfebe0dfd36017af991f26d44219f3a2787879ae73a8f')
 
 prepare() {
   cd "${pkgname}-v${pkgver}"
