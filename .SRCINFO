@@ -1,6 +1,6 @@
 pkgbase = remotepc-bin
 	pkgdesc = Access your remote computer from any Windows, Mac, or Linux computer, iOS or Android device, or via the web
-	pkgver = 6.12.3
+	pkgver = 6.13.2
 	pkgrel = 1
 	url = https://www.remotepc.com
 	install = services.install
@@ -8,7 +8,7 @@ pkgbase = remotepc-bin
 	license = custom
 	provides = remotepc
 	options = !debug
-	source = remotepc-6.12.3.deb::https://static.remotepc.com/downloads/rpc/310320/remotepc.deb
-	sha1sums = 3a514f645168fd464b2a681c445009cbc62a326a
+	source = remotepc-6.13.2.deb::https://static.remotepc.com/downloads/rpc/310320/remotepc.deb
+	sha1sums = 78b779ff810bba7f380dcddeeec470966026b2c0
 
 pkgname = remotepc-bin
