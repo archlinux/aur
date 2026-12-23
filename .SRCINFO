@@ -1,6 +1,6 @@
 pkgbase = r-bigrquery
 	pkgdesc = An Interface to Google's 'BigQuery' 'API'
-	pkgver = 1.6.2
+	pkgver = 1.6.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=bigrquery
 	arch = x86_64
@@ -22,7 +22,6 @@ pkgbase = r-bigrquery
 	depends = r-httr
 	depends = r-jsonlite
 	depends = r-lifecycle
-	depends = r-nanoparquet
 	depends = r-prettyunits
 	depends = r-rlang
 	depends = r-tibble
@@ -32,13 +31,14 @@ pkgbase = r-bigrquery
 	optdepends = r-dbplyr
 	optdepends = r-dplyr
 	optdepends = r-hms
+	optdepends = r-nanoparquet
 	optdepends = r-readr
 	optdepends = r-sodium
 	optdepends = r-testthat
 	optdepends = r-withr
 	optdepends = r-wk
-	source = https://cran.r-project.org/src/contrib/bigrquery_1.6.2.tar.gz
-	md5sums = ce2336eaa24ba2b57141ab18d58a20f6
-	b2sums = 7a9519182c8c24a0ee37903fdfacece8ad7329d0697be42a1f03da044db14e3b2995a08cf3f8779c5a47bf2d8e6a7ef4fbaa32756c78d72b7f074c4755269c51
+	source = https://cran.r-project.org/src/contrib/bigrquery_1.6.3.tar.gz
+	md5sums = f6670ec504a62b22c8cb2e6c0beeaf3a
+	b2sums = 245b898c9dcff6507b4c75c20398b7b31cb097881cd668eff3590e61b8273cf96ae23616230c290ef3ecf7091d279fc37cd685549725484db745ccbdd0854443
 
 pkgname = r-bigrquery
