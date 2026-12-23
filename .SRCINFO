@@ -1,6 +1,6 @@
 pkgbase = 010editor
 	pkgdesc = Professional text and hex editing with Binary Templates technology
-	pkgver = 17.0
+	pkgver = 17.0.3
 	pkgrel = 1
 	url = https://www.sweetscape.com/010editor/
 	arch = i686
@@ -10,9 +10,9 @@ pkgbase = 010editor
 	options = !strip
 	source = 010editor.desktop
 	sha256sums = e3398b117934840828a96cd33534fc9b9242ec96089c2f283add137975499766
-	source_i686 = https://download.sweetscape.com/010EditorLinux32Installer17.0.tar.gz
-	sha256sums_i686 = 662a72be9fe27cd8670f497c2ee09af2b70d910b0c50397fd96f92adbeafc13d
-	source_x86_64 = https://download.sweetscape.com/010EditorLinux64Installer17.0.tar.gz
-	sha256sums_x86_64 = e53aca9d53612abb5dbf88e29a4bfc740f9c6b22e916a3cffe68604451443e2b
+	source_i686 = https://download.sweetscape.com/010EditorLinux32Installer17.0.3.tar.gz
+	sha256sums_i686 = 9d9cbe7ba482c7bfe669aab449a8e266e25f60745a5b0d02a2040873242e126a
+	source_x86_64 = https://download.sweetscape.com/010EditorLinux64Installer17.0.3.tar.gz
+	sha256sums_x86_64 = f4f44a811ce2c5e3100dc8113d15eb886ae64af8cd31ac0dab4313186f0fd33a
 
 pkgname = 010editor
