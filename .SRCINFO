@@ -1,6 +1,6 @@
 pkgbase = gamemaker-beta-bin
 	pkgdesc = Make a game with GameMaker, the best free video game engine. Perfect for beginners and professionals.
-	pkgver = 2026.200.0.1241
+	pkgver = 2026.200.0.1242
 	pkgrel = 1
 	url = https://gamemaker.io
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = gamemaker-beta-bin
 	provides = gamemaker-beta
 	conflicts = gamemaker-beta
 	options = !strip
-	source = https://gms.yoyogames.com/GameMaker-Beta-2026.200.0.1241.deb
+	source = https://gms.yoyogames.com/GameMaker-Beta-2026.200.0.1242.deb
 	source = LICENSE.txt
-	sha256sums = 04e2d1450d4d4ce0d601ff26b745c693baecdd43fcf3f119636596ef92a1ef9e
+	sha256sums = c696b18aff7803d5b41b747bdf9ed51186b4fe81a891a5e4e6ba53e1f37c79d4
 	sha256sums = 9ebe45546ac7bb43156c62f42947ccaf660f96cd4fcc684f42df49754aaeac51
 
 pkgname = gamemaker-beta-bin
