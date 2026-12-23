@@ -1,0 +1,8 @@
+*
+!PKGBUILD
+!.SRCINFO
+!.gitignore
+!mdzip-studio.sh
+!mdzip-studio.desktop
+!mdzip-studio.xml
+!system-package.patch

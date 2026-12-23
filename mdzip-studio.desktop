@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=MDZip Studio
+GenericName=Markdown Editor
+Comment=Create, edit, and validate MDZip (.mdz) archives
+Exec=mdzip-studio %U
+Terminal=false
+Type=Application
+Icon=mdzip-studio
+StartupWMClass=mdzip-studio
+MimeType=application/vnd.mdzip+zip;application/vnd.mdzip;
+Categories=Office;
+Keywords=markdown;mdz;mdzip;

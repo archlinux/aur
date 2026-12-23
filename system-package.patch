@@ -1,0 +1,115 @@
+diff --git a/electron/main.js b/electron/main.js
+index 00cb8d6..6bee703 100644
+--- a/electron/main.js
++++ b/electron/main.js
+@@ -86,6 +86,10 @@ const { buildMenuTemplate, buildPreviewMenuTemplate, buildDockMenuTemplate } = r
+ const { allowImageRequest, isValidViewSetting, loadSettings, saveSettings, viewSettingsOf } = require('./lib/remote-images');
+ const { fetchWebImage } = require('./lib/web-image-fetch');
+ 
++// Distribution package run by the system Electron, for which app.isPackaged is
++// false. Bundled resources sit next to app.asar, not in process.resourcesPath.
++const APP_IS_PACKAGED = true;
++
+ // The portable version (the .exe, or the .zip unzipped; see lib/portable.js)
+ // keeps its data (settings, recent files, window state) in a
+ // folder beside the .exe, so a copy on a USB stick carries its settings, and
+@@ -94,7 +98,7 @@ const { fetchWebImage } = require('./lib/web-image-fetch');
+ // copy), and installing updates. Set before anything reads userData,
+ // including the single-instance lock below.
+ const portableDir = portableDirFor({
+-  platform: process.platform, env: process.env, isPackaged: app.isPackaged, execPath: process.execPath, exists: existsSync,
++  platform: process.platform, env: process.env, isPackaged: APP_IS_PACKAGED, execPath: process.execPath, exists: existsSync,
+ });
+ const isPortable = Boolean(portableDir);
+ if (isPortable) {
+@@ -136,7 +140,7 @@ if (process.platform === 'darwin') {
+ // state shape: { documentPath, documentOpen, pendingOpenPath, startupAction, lastPackFolder }
+ const windows = new Map();
+ let lastFocusedWindow = null;
+-const isDev = !app.isPackaged;
++const isDev = !APP_IS_PACKAGED;
+ // Development: no HTTP cache. Vite serves dependencies as immutable URLs whose
+ // ?v= tag comes from the lockfile, so after node_modules changes without it (a
+ // local editor build copied in) a cached window kept running the old code.
+@@ -584,15 +588,14 @@ async function downloadMacUpdate(found, parent) {
+ function checkForUpdates(win) {
+   updateDialogParent = win ?? null;
+   updateCheckIsUserInitiated = true;
+-  if (!app.isPackaged) {
+-    showAppDialog(win, {
+-      type: 'info',
+-      title: 'Check for Updates',
+-      message: 'Updates are only available in an installed build.',
+-      detail: 'Run an installed copy of MDZip Studio to check for and download updates.',
+-    });
+-    return;
+-  }
++  // Distribution package: pacman owns these files, so never self-update.
++  showAppDialog(win, {
++    type: 'info',
++    title: 'Check for Updates',
++    message: `MDZip Studio ${app.getVersion()} was installed by your package manager.`,
++    detail: 'Update it with your package manager or AUR helper.',
++  });
++  return;
+   if (process.platform === 'darwin') {
+     void checkForUpdatesMac(true);
+     return;
+@@ -604,7 +607,7 @@ function checkForUpdates(win) {
+ }
+ 
+ function checkForUpdatesInBackground() {
+-  if (!app.isPackaged) return;
++  return; // updates come from the package manager
+   updateCheckIsUserInitiated = false;
+   updateDialogParent = anyWindow();
+   if (process.platform === 'darwin') {
+@@ -793,7 +796,7 @@ function toggleRemoteImages() {
+ }
+ 
+ app.on('ready', () => {
+-  if (!app.isPackaged) return;
++  if (!APP_IS_PACKAGED) return;
+   setTimeout(checkForUpdatesInBackground, UPDATE_CHECK_STARTUP_DELAY_MS).unref?.();
+   setInterval(checkForUpdatesInBackground, UPDATE_CHECK_INTERVAL_MS).unref?.();
+ });
+@@ -994,8 +997,8 @@ const resolveInsideUnpackFolder = resolveInsideFolder;
+ 
+ // The per-file-type .ico files ship via extraResources (packaged) and live under
+ // build/ in dev. These are the same icons the installer registers for .md/.mdz.
+-const FILE_ICONS_DIR = app.isPackaged
+-  ? path.join(process.resourcesPath, 'file-icons')
++const FILE_ICONS_DIR = APP_IS_PACKAGED
++  ? path.join(path.dirname(app.getAppPath()), 'file-icons')
+   : path.join(__dirname, '..', 'build', 'file-icons');
+ 
+ // Mirror the renderer's recent-files list into the Windows taskbar Jump List.
+@@ -1011,7 +1014,7 @@ function updateJumpList(recentPaths) {
+   try {
+     app.setJumpList(
+       buildJumpList(recentPaths, {
+-        isPackaged: app.isPackaged,
++        isPackaged: APP_IS_PACKAGED,
+         appPath: app.getAppPath(),
+         execPath: process.execPath,
+         fileIconsDir: FILE_ICONS_DIR,
+@@ -2605,8 +2608,8 @@ ipcMain.handle('mdzip:print-preview', async (_event, payload) => {
+ // mdzip-pandoc's mdz.lua, docx.lua and mdzip-core-lua: next to the app when
+ // installed (outside app.asar, so Pandoc can read them), vendor/ in development.
+ function mdzipPandocScripts() {
+-  return app.isPackaged
+-    ? path.join(process.resourcesPath, 'mdzip-pandoc')
++  return APP_IS_PACKAGED
++    ? path.join(path.dirname(app.getAppPath()), 'mdzip-pandoc')
+     : path.join(__dirname, '..', 'vendor', 'mdzip-pandoc');
+ }
+ 
+@@ -2646,7 +2649,7 @@ ipcMain.handle('mdzip:fetch-web-image', async (event, payload) => {
+   webImageDownloads.get(id).add(controller);
+   try {
+     // Development only: slow each download so Cancel can be tried by hand.
+-    const testDelay = app.isPackaged ? 0 : Number(process.env.MDZIP_WEB_IMAGE_DELAY_MS) || 0;
++    const testDelay = APP_IS_PACKAGED ? 0 : Number(process.env.MDZIP_WEB_IMAGE_DELAY_MS) || 0;
+     if (testDelay > 0) {
+       await new Promise((resolve) => {
+         const timer = setTimeout(resolve, testDelay);

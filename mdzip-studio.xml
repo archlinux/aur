@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/vnd.mdzip+zip">
+    <comment>MDZip Document</comment>
+    <sub-class-of type="application/zip"/>
+    <alias type="application/vnd.mdzip"/>
+    <glob pattern="*.mdz"/>
+    <icon name="application-vnd.mdzip+zip"/>
+  </mime-type>
+</mime-info>
