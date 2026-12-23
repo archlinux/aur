@@ -1,7 +1,7 @@
 pkgbase = xenia-edge-bin
 	pkgdesc = Fork of the Xenia emulator based on Xenia Canary, with aims for quicker iterations and improvements on Vulkan and Linux support.
-	pkgver = 20261222.1
-	pkgrel = 2
+	pkgver = 20261223.0
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/has207/xenia-edge/
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = xenia-edge-bin
 	provides = xenia
 	provides = xenia-edge
 	options = !strip
-	source = xenia-edge-20261222.1.AppImage::https://github.com/has207/xenia-edge/releases/download/20261222.1/xenia_edge_20261222.1_linux.AppImage
-	source = xenia-edge-license::https://raw.githubusercontent.com/has207/xenia-edge/20261222.1/LICENSE
-	sha256sums = ac73b372eef2479ce44249b28c43577d63c3cea0ecc8c0fbf2ee728a6648eee0
+	source = xenia-edge-20261223.0.AppImage::https://github.com/has207/xenia-edge/releases/download/20261223.0/xenia_edge_20261223.0_linux.AppImage
+	source = xenia-edge-license::https://raw.githubusercontent.com/has207/xenia-edge/20261223.0/LICENSE
+	sha256sums = 9a6b3465a1f9a65a938f78007525655cf577c63f8689290e8897a9b9034ea485
 	sha256sums = SKIP
 
 pkgname = xenia-edge-bin
