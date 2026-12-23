@@ -1,0 +1,19 @@
+pkgbase = linux-abiemu-git
+	pkgdesc = Kernel modules to run FreeBSD, NetBSD, OpenBSD, illumos and Plan 9 binaries on Linux (DKMS)
+	pkgver = r0
+	pkgrel = 1
+	url = https://github.com/staalmannen/linux-abiemu
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	depends = dkms
+	optdepends = linux-headers: to build the modules for the linux kernel
+	optdepends = python: scripts to fetch and convert foreign root trees
+	provides = linux-abiemu
+	provides = linux-abiemu-dkms
+	conflicts = linux-abiemu
+	conflicts = linux-abiemu-dkms
+	source = git+https://github.com/staalmannen/linux-abiemu.git
+	sha256sums = SKIP
+
+pkgname = linux-abiemu-git
