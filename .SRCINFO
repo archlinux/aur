@@ -1,6 +1,6 @@
 pkgbase = atomsk-shell-git
 	pkgdesc = Hyprland and Quickshell desktop environment with dynamic theming (development version)
-	pkgver = 0.7.1
+	pkgver = 0.7.1.r1.g85d3b59
 	pkgrel = 1
 	url = https://github.com/kristyancarvalho/atomsk
 	arch = any
@@ -64,7 +64,7 @@ pkgbase = atomsk-shell-git
 	optdepends = xdg-utils: default application integration
 	optdepends = zathura: generated document viewer theme
 	optdepends = zathura-pdf-mupdf: PDF support for Zathura
-	provides = atomsk-shell=0.7.1
+	provides = atomsk-shell=0.7.1.r1.g85d3b59
 	conflicts = atomsk-shell
 	conflicts = hyprism-shell
 	conflicts = hyprism-shell-git
