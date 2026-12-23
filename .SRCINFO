@@ -1,0 +1,24 @@
+pkgbase = nami
+	pkgdesc = Multi-connection download accelerator and two-stage TUI wrapper for paru on Arch Linux
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/lqsaf/nami
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = paru
+	depends = pacman
+	depends = sudo
+	depends = openssl
+	depends = gcc-libs
+	optdepends = wl-clipboard: clipboard copy support on Wayland
+	optdepends = xclip: clipboard copy support on X11
+	optdepends = xsel: clipboard copy support on X11
+	optdepends = ttf-fira-code: Fira Code progress bar and spinner glyphs
+	options = !lto
+	source = nami-0.2.0.tar.gz::https://github.com/lqsaf/nami/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = b4893063c91c82a0c580c480708bf999ec0b96e9744e7f9a3391135d63f5bab4
+
+pkgname = nami
