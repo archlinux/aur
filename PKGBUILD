@@ -2,21 +2,21 @@
 # Maintainer: Microck <microck at users dot noreply dot github dot com>
 
 pkgname='elevenlabs-web-cli-bin'
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Terminal CLI for ElevenLabs'
-url='https://github.com/Microck/elevenlabs-web-cli'
+url='https://github.com/Microck/elevenlabs-cli'
 arch=('aarch64' 'x86_64')
 license=('MIT')
 provides=('elevenlabs-web-cli')
 conflicts=('elevenlabs-web-cli')
 depends=('ca-certificates')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/elevenlabs-web-cli/releases/download/v${pkgver}/elevenlabs_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('3f2d0605d3115f535c7ef71749c45b2be5042b64705311813e0ac1c78a76b271')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/elevenlabs-cli/releases/download/v${pkgver}/elevenlabs_${pkgver}_linux_arm64.tar.gz")
+sha256sums_aarch64=('b04fd0c7e9bf3b7c4624344594732865080948aa0a57af01a8c26a33032e519d')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/elevenlabs-web-cli/releases/download/v${pkgver}/elevenlabs_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('c08a87d36e047855740341aaf8201b836116ee10ad207c62fbe42c2b09c34646')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/elevenlabs-cli/releases/download/v${pkgver}/elevenlabs_${pkgver}_linux_amd64.tar.gz")
+sha256sums_x86_64=('073f00fb81f2b473c7491ed3ea24704900c99bb724bfc1f87ec6185af8904830')
 
 package() {
   install -Dm755 "./elevenlabs" "${pkgdir}/usr/bin/elevenlabs"
