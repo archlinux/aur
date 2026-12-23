@@ -1,7 +1,7 @@
 # Maintainer: Gary Wang <wzc782970009@gmail.com>
 
 pkgname=pineapple-pictures
-pkgver=1.6.0
+pkgver=1.6.1
 pkgrel=1
 pkgdesc='Yet another lightweight image viewer'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=(
 source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/BLumia/pineapple-pictures/archive/${pkgver}.tar.gz"
 )
-sha256sums=('dff9b85318518d6316cbeeb224f3eeca935a494e5710d02fa9be6a23adfc18da')
+sha256sums=('91738c3ed0d93f97bd3717c0e698dc3893a1ee9ac9953397fc12d5908eeccf36')
 
 build () {
     cd ${srcdir}/${pkgname}-${pkgver}
