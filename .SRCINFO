@@ -1,11 +1,13 @@
 pkgbase = shorin-niri-git
 	pkgdesc = Shorin Niri Desktop Environment
-	pkgver = r248.76556a2
+	pkgver = r269.f483c6b
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-niri
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = GPL
 	makedepends = git
+	makedepends = thunar
 	depends = bash
 	depends = curl
 	depends = niri-shorin-fork-git
@@ -104,6 +106,7 @@ pkgbase = shorin-niri-git
 	optdepends = rime-ice-git: Rime dict
 	optdepends = rime-wubi: Rime wubi
 	optdepends = rime-llm-translator-git: Rime LLM translator
+	options = !debug
 	source = git+https://github.com/SHORiN-KiWATA/shorin-niri.git
 	sha256sums = SKIP
 

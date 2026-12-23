@@ -1,9 +1,9 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-niri-git
-pkgver=r248.76556a2
+pkgver=r269.f483c6b
 pkgrel=1
 pkgdesc="Shorin Niri Desktop Environment"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/SHORiN-KiWATA/shorin-niri"
 license=('GPL')
 
@@ -42,7 +42,8 @@ optdepends=(
     'fcitx5: Input method' 'rime-wanxiang-gram-zh-hans: better ime model' 'fcitx5-configtool: Fcitx5 config' 'fcitx5-gtk: Fcitx5 GTK' 'fcitx5-qt: Fcitx5 QT'
     'fcitx5-rime: Fcitx5 Rime' 'rime-ice-git: Rime dict' 'rime-wubi: Rime wubi' 'rime-llm-translator-git: Rime LLM translator'
 )
-makedepends=('git')
+makedepends=('git' 'thunar')
+options=('!debug')
 
 source=(
     "git+https://github.com/SHORiN-KiWATA/shorin-niri.git"
@@ -52,6 +53,11 @@ sha256sums=('SKIP')
 pkgver() {
     cd "$srcdir/shorin-niri"
     printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+# Thunar 右键菜单的插件
+build() {
+    make -C "$srcdir/shorin-niri/thunar-smart-actions"
 }
 
 package() {
@@ -76,6 +82,8 @@ package() {
     else
         echo "Warning: 'Wallpapers' directory not found in the git repository, skipping..."
     fi
+
+    make -C thunar-smart-actions DESTDIR="$pkgdir" install
 
     # 安装配套的 CLI 脚本
     if [[ -f "shorinniri" ]]; then
