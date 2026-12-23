@@ -3,8 +3,8 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
-_upstream_ver=1.27.8
-pkgver=1.27.8.1.r0.g4591539
+_upstream_ver=1.28.7
+pkgver=1.28.7.1.r0.gf83f27f
 pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (git version)'
 arch=('x86_64')
@@ -14,19 +14,21 @@ depends=('electron44' 'at-spi2-core' 'glib2' 'glibc' 'libgcc' 'bash' 'xdg-utils'
 makedepends=('7zip' 'asar' 'ast-grep' 'cargo' 'git' 'go' 'nodejs')
 optdepends=(
   'bubblewrap: sandboxed local command execution'
-  'xdg-desktop-portal: global shortcuts and screen sharing on Wayland'
-  'pipewire: screen sharing on Wayland'
+  'xdg-desktop-portal: global shortcuts, screen sharing, and Wayland computer control'
+  'pipewire: screen sharing and Wayland computer control'
+  'gstreamer: PipeWire screen capture for Wayland computer control'
+  'gst-plugins-good: JPEG encoding for Wayland computer control capture'
   'libappindicator: tray icon support'
 )
 provides=('gemini-desktop-linux' 'gemini-desktop')
 conflicts=('gemini-desktop-linux' 'gemini-desktop' 'gemini-desktop-bin')
 options=('!lto')
 source=(
-  "Gemini-${_upstream_ver}.crx3::https://dl.google.com/release2/Google%20DeepMind/i34oq7qf64m3rcwc4yzyvwy4g4_${_upstream_ver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${_upstream_ver}_all_cmibekepcjsvnrs6sf6ip4q5k4.crx3"
+  "Gemini-${_upstream_ver}.crx3::https://dl.google.com/release2/Google%20DeepMind/lufid2vjwvnatiu4kxkng4jzlu_${_upstream_ver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${_upstream_ver}_all_adfph33cte224sg7xikejoc2co2q.crx3"
   "${_pkgname}::git+https://github.com/xxnuo/gemini-desktop-linux.git"
 )
 noextract=("Gemini-${_upstream_ver}.crx3")
-sha256sums=('96fecd4db43e4403a8120536ad3ef87ade65a63364a7e63af4ffefabd39b7278'
+sha256sums=('deac3613ca25dd441b3bf1beae9d03f8a744c233c4cbca24c2805a0699d9f87f'
             'SKIP')
 
 pkgver() {
