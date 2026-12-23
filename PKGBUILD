@@ -1,7 +1,7 @@
 pkgname=snapchat
 _pkgname=Snapchat
 pkgver=1.0.7
-pkgrel=2
+pkgrel=1
 pkgdesc="Unofficial Snapchat desktop application."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/snapchatdesktop"
