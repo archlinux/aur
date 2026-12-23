@@ -1,6 +1,6 @@
 pkgbase = grayjay-git
 	pkgdesc = Grayjay Desktop - follow creators, not platforms (privacy- and freedom-respecting client for YouTube, Rumble, Twitch, Spotify etc)
-	pkgver = 25.r0.g84bd279
+	pkgver = 29.r1.gca357b7
 	pkgrel = 1
 	url = https://grayjay.app/desktop/
 	arch = x86_64
