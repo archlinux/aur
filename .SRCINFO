@@ -1,6 +1,6 @@
 pkgbase = draughts
 	pkgdesc = A comprehensive draughts (checkers) game for GNOME.
-	pkgver = 2.4.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/tobagin/Draughts
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = draughts
 	depends = cairo
 	depends = hicolor-icon-theme
 	depends = gstreamer
-	source = draughts-2.4.0.tar.gz::https://github.com/tobagin/Draughts/archive/refs/tags/v2.4.0.tar.gz
-	b2sums = 66d30a92af0b5d47bcabe09ea0fda7febddb987799c9dad2d7f1392861b9c93b2c8af822a3486a3058caac49e2aa89c578a1e58dd8ad36897e4f47ef3359ab26
+	source = draughts-2.4.1.tar.gz::https://github.com/tobagin/Draughts/archive/refs/tags/v2.4.1.tar.gz
+	b2sums = a7e7ada0811c7be0dfe203cad2aec0437ab42da1023769005964f1a0228f5089281076d5df5cc2f84a9762544bab345273ee3abe25d1331fa9974d2bb2b581d2
 
 pkgname = draughts

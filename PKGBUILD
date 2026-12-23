@@ -2,7 +2,7 @@
 # Contributor: torculus <20175597+torculus@users.noreply.github.com>
 
 pkgname=draughts
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 license=('GPL-3.0-or-later')
 pkgdesc='A comprehensive draughts (checkers) game for GNOME.'
@@ -30,7 +30,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('66d30a92af0b5d47bcabe09ea0fda7febddb987799c9dad2d7f1392861b9c93b2c8af822a3486a3058caac49e2aa89c578a1e58dd8ad36897e4f47ef3359ab26')
+b2sums=('a7e7ada0811c7be0dfe203cad2aec0437ab42da1023769005964f1a0228f5089281076d5df5cc2f84a9762544bab345273ee3abe25d1331fa9974d2bb2b581d2')
 
 prepare() {
     # delete glib-compile-schemas from install
