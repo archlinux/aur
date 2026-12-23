@@ -1,6 +1,6 @@
 pkgbase = uqword-bin
 	pkgdesc = uQ's text editor: notes, plain text and code in a Qt Quick window that follows the uQ theme (prebuilt)
-	pkgver = 0.3.6
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqword
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = uqword-bin
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Text editor page in uQ Settings, notes and recent files in the launcher
 	optdepends = polkit: edit system files as administrator
-	provides = uqword=0.3.6
+	provides = uqword=0.4.0
 	conflicts = uqword
 	conflicts = uq<0.3.41
-	noextract = uqword-0.3.6-1-x86_64.pkg.tar.zst
+	noextract = uqword-0.4.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqword-0.3.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.3.6/uqword-0.3.6-1-x86_64.pkg.tar.zst
-	sha256sums = b6f2a8bc98e8bdcb6d777c9f43c919662750a1fae9cb34f098573d7561c89ecf
+	source = uqword-0.4.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.4.0/uqword-0.4.0-1-x86_64.pkg.tar.zst
+	sha256sums = 25ef91a27a62da4f21c059cb989ba2bbfeadcf0863512eb0bf79cb8cac47edb8
 
 pkgname = uqword-bin
