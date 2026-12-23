@@ -1,6 +1,6 @@
 pkgbase = mqttx-appimage
 	pkgdesc = A Powerful and All-in-One MQTT 5.0 client toolbox for Desktop, CLI and WebSocket.
-	pkgver = 1.13.3
+	pkgver = 1.14.0
 	pkgrel = 1
 	url = https://github.com/emqx/MQTTX
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mqttx-appimage
 	conflicts = mqttx-bin
 	conflicts = mqttx-git
 	conflicts = mqttx-clean-bin
-	source_x86_64 = mqttx-appimage-1.13.3-x86_64.AppImage::https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3.AppImage
-	sha256sums_x86_64 = 72562eae4423e845b30a284b147652146f1bb3b0607ecfddbb9cce2d3fabf209
-	source_aarch64 = mqttx-appimage-1.13.3-aarch64.AppImage::https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3-arm64.AppImage
-	sha256sums_aarch64 = 6f56a0d9466dcb465880bf64daec044ff962c86a3131a75c09aee140bb8f1bcf
+	source_x86_64 = mqttx-appimage-1.14.0-x86_64.AppImage::https://github.com/emqx/MQTTX/releases/download/v1.14.0/MQTTX-1.14.0.AppImage
+	sha256sums_x86_64 = 683e05f33fc03e95153816cf448c7145805396cba01f0db17b3a12b2779e9272
+	source_aarch64 = mqttx-appimage-1.14.0-aarch64.AppImage::https://github.com/emqx/MQTTX/releases/download/v1.14.0/MQTTX-1.14.0-arm64.AppImage
+	sha256sums_aarch64 = 24fef1acab0d620e5fb08acbb9033a21bdae5c933a5245dcf300d2b40dffdd3c
 
 pkgname = mqttx-appimage

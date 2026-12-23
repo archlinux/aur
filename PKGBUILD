@@ -1,6 +1,6 @@
 # Maintainer: mapleafgo <mapleafgo@163.com>
 pkgname=mqttx-appimage
-pkgver=1.13.3
+pkgver=1.14.0
 pkgrel=1
 pkgdesc="A Powerful and All-in-One MQTT 5.0 client toolbox for Desktop, CLI and WebSocket."
 arch=('x86_64' 'aarch64')
@@ -26,5 +26,5 @@ package() {
 	install -Dm644 "${srcdir}/squashfs-root/usr/share/icons/hicolor/0x0/apps/mqttx.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/mqttx.png"
 	install -dm755 "${pkgdir}/usr/bin" && ln -sf "${_install_path}/AppRun" "${pkgdir}/usr/bin/mqttx"
 }
-sha256sums_x86_64=('72562eae4423e845b30a284b147652146f1bb3b0607ecfddbb9cce2d3fabf209')
-sha256sums_aarch64=('6f56a0d9466dcb465880bf64daec044ff962c86a3131a75c09aee140bb8f1bcf')
+sha256sums_x86_64=('683e05f33fc03e95153816cf448c7145805396cba01f0db17b3a12b2779e9272')
+sha256sums_aarch64=('24fef1acab0d620e5fb08acbb9033a21bdae5c933a5245dcf300d2b40dffdd3c')
