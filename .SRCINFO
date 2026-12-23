@@ -1,6 +1,6 @@
 pkgbase = bedrock-on-linux-bin
 	pkgdesc = Run Minecraft Bedrock for Windows on Linux with native Microsoft identity and multiplayer
-	pkgver = 3.0.3
+	pkgver = 3.0.4
 	pkgrel = 1
 	url = https://github.com/Wyze3306/BedrockOnLinux
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = bedrock-on-linux-bin
 	optdepends = xorg-xwayland: launcher and game support in Wayland sessions
 	provides = bedrock-on-linux
 	conflicts = bedrock-on-linux
-	noextract = BedrockOnLinux-3.0.3-x86_64.AppImage
+	noextract = BedrockOnLinux-3.0.4-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = BedrockOnLinux-3.0.3-x86_64.AppImage::https://github.com/Wyze3306/BedrockOnLinux/releases/download/v3.0.3/BedrockOnLinux-3.0.3-x86_64.AppImage
-	sha256sums = fa676584435597006128ecca82e104b6f47429ac25f24716dcbc34d7c3648bac
+	source = BedrockOnLinux-3.0.4-x86_64.AppImage::https://github.com/Wyze3306/BedrockOnLinux/releases/download/v3.0.4/BedrockOnLinux-3.0.4-x86_64.AppImage
+	sha256sums = 9afb8a28facff7137b355759146a3f77bd846f7a8d8acd3eb24b253b86389982
 
 pkgname = bedrock-on-linux-bin
