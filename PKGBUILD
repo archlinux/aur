@@ -1,7 +1,7 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=easytier-nightly-bin
-pkgver=2.7.1.r20261221.0fa443b
+pkgver=2.7.1.r20261222.2341542
 pkgrel=1
 pkgdesc="Mesh VPN with WireGuard support (nightly, prebuilt core/cli/web)"
 arch=('x86_64' 'aarch64' 'riscv64' 'loong64')
@@ -21,19 +21,19 @@ noextract=("${pkgname}-x86_64-${pkgver}-${pkgrel}.zip"
 # 资产文件名固定为上一个发布版，必须用 :: 别名加版本与 pkgrel 破除 SRCDEST 缓存；
 # URL 保持字面量（不含 shell 变量），updater 才能改写 source 字段。
 source=('LICENSE' 'easytier@.service' 'easytier.sysusers' 'easytier.tmpfiles' 'config.example.toml')
-source_x86_64=("${pkgname}-x86_64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.1.zip")
-source_aarch64=("${pkgname}-aarch64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.1.zip")
-source_riscv64=("${pkgname}-riscv64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.1.zip")
-source_loong64=("${pkgname}-loong64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.1.zip")
+source_x86_64=("${pkgname}-x86_64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.2.zip")
+source_aarch64=("${pkgname}-aarch64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.2.zip")
+source_riscv64=("${pkgname}-riscv64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.2.zip")
+source_loong64=("${pkgname}-loong64-${pkgver}-${pkgrel}.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.2.zip")
 b2sums=('4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8'
         'b356b72070939039a9915267453e6f60eef96ed686b75f707ccef4398e4c1254f10a9e8497003dd9f884af0b8d70581ddf54ae3ea468bb633e5e003ab62739d5'
         '58eb310898f44b6f9a46a0b2bea09ea0bc910decda35a7429bb237187981b9a97174e02f788b15c34fab49e26beba84f25c30e93b93a1531bc194fae696e6fd4'
         '5a8d815a9dfb7d4316349b34ed3e0074b9b5c93cae5bb1aa5f7e80e864c18bd1fe026909b514833714f0ecb0915d838c4858cc2f70fb25aa1484b72216ef13fd'
         '7d3fce3349bf8a007973c9102b47f628cc693b4323a955d60aa8a5b1d639abd1dc2cf6f565e7f16a1552c1e5f9a0a3755c722418a2fe83d3d70f5c7670aad37e')
-b2sums_x86_64=('469e6ee103161d3704938fb920de21372a00c8dc4dfce7c95f9b71b435ad9a5592f628e2d90dc3eaf71fd099f1790f8055acbeee30f4d35bd5cef9046f3bdb26')
-b2sums_aarch64=('1bc7f5c243aa85a8aa566b86cb06828963e93336f1c34b1bc3530780cc9129a6ac7d0f8bd3bcf129a7de191ac19a24d9bf012fbc1460081c9e2bb95e6d1037ad')
-b2sums_riscv64=('45de1a564ca8f41d7945607350cbd5548410fdcb44f31daee999e59bb1877ed7e22742e8083447e2b7afd616884e1794c7ec42963bb751ce42812c28b0f93ff6')
-b2sums_loong64=('9d5dd3572f6693e94c6f9495080e236b3be315a062c50f9c276d1bb60cf3ee74b1cfa80c446e75a5cf37efb85cbb10cce87cf6e8837868fe4e8ef8872f2e0e98')
+b2sums_x86_64=('98242fe1c1feafabb4ce0163d443ca1b313c6d404619f87a665590d49717f79fbdc98be5f627fcf91a84fc690a4635b458785265328dd42378872d9326cd80fd')
+b2sums_aarch64=('c6dab8b5bdbbe61e9e6f4ea670ce67327c9e6997cc02d8c21d293b112381ab9fe21bd3d40079c87dcf439e5e7692e6743eebd3a608ba1f93304dfa8c8bd2b830')
+b2sums_riscv64=('6d8d078025066047b27cdf45495b76769dbc18e189564da5c58d710a31f331b26532e234ed6367c5fe71b9fac6849b00892f380d15d289071b1f63c3a34c5107')
+b2sums_loong64=('d818d93bef548f267d9c33c689939e96e8c1d545c6b9aec5caf50224897662e5348792f98c90d54dbfdc3fe8d102482265415415ab7e770cff0bb16798cc1e23')
 case "${CARCH}" in
     loong64) _upstream_arch=loongarch64 ;;
     *) _upstream_arch="${CARCH}" ;;
