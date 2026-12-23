@@ -1,6 +1,6 @@
 # Maintainer: Matthias Schabhüttl <aur@mschabhuettl.dev>
 pkgname=openconnect-saml
-pkgver=0.29.0
+pkgver=0.29.1
 pkgrel=1
 pkgdesc='OpenConnect wrapper with Azure AD (SAML) SSO support for Cisco SSL-VPNs'
 arch=('any')
@@ -35,7 +35,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 source=("openconnect-saml-${pkgver}.tar.gz::https://github.com/mschabhuettl/openconnect-saml/archive/v${pkgver}.tar.gz")
-sha256sums=('f4b4bea562373d3b5046f5034f2f61c646c3695aa7fbb325f6156e167882335a')
+sha256sums=('28b46045ea78c247a24c34ec661be7ed3c8297bd6e371049557fef2e4f013baa')
 
 build() {
   cd "$pkgname-$pkgver"
