@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=jrp
-pkgver=1.4.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='JSON formatter that lays out a document by the shape of the data'
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url='https://github.com/patrickbergner/json-really-pretty-cli'
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8cebf59d008b33229e0beb99b6785f10c788e09e2ddeaa8b0f917f0fea5e87c1')
+sha256sums=('9e271edc3a32d5587e09f416a6d85c40ac8b0c495b1a1037489d27a9152422e7')
 
 # The module cache stays inside $srcdir, so the build leaves nothing in ~/go
 _goenv() {
@@ -32,7 +32,7 @@ build() {
     export CGO_LDFLAGS="$LDFLAGS"
     export GOFLAGS="$GOFLAGS -buildmode=pie -trimpath"
     # -ldflags given here replaces any in GOFLAGS, so -linkmode=external has to be repeated
-    go build -ldflags "-linkmode=external -X main.version=$pkgver" -o jrp .
+    go build -ldflags "-linkmode=external -X main.version=$pkgver" -o jrp ./cmd/jrp
 }
 
 check() {
@@ -45,5 +45,5 @@ package() {
     cd "json-really-pretty-cli-$pkgver"
     install -Dm755 jrp -t "$pkgdir/usr/bin"
     install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+    install -Dm644 LICENSE LICENSES-third-party.txt -t "$pkgdir/usr/share/licenses/$pkgname"
 }
