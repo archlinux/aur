@@ -1,6 +1,6 @@
 pkgbase = python-krpc
 	pkgdesc = Client library for kRPC, a Remote Procedure Call server for Kerbal Space Program
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/krpc/krpc
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = python-krpc
 	makedepends = python-installer
 	depends = python
 	depends = python-protobuf
-	noextract = krpc-0.8.0-py3-none-any.whl
-	source = https://github.com/krpc/krpc/releases/download/v0.8.0/krpc-0.8.0-py3-none-any.whl
-	sha256sums = b2bae6c1b032d3c17faf67564f097acc7477f30e7af85091c2caa6bbf6512bb6
+	noextract = krpc-0.9.0-py3-none-any.whl
+	source = https://github.com/krpc/krpc/releases/download/v0.9.0/krpc-0.9.0-py3-none-any.whl
+	sha256sums = 5d483287adae74df2dff7570b0ca885b256ab0a06ee7766cb0072a405e7d02cc
 
 pkgname = python-krpc
