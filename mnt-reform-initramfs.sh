@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-KVER="7.3.10-reform1"
+KVER="7.4.0-reform1"
 
 if [[ ! -d "/usr/lib/modules/$KVER" ]]; then
   echo "==> Kernel modules directory missing for $KVER, skipping initramfs"
