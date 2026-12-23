@@ -1,0 +1,6 @@
+[qhostty]
+source = "git"
+git = "https://github.com/dr460nf1r3/qhostty.git"
+include_regex = '\d+\.\d+\.\d+-qhostty\d+'
+from_pattern = '-'
+to_pattern = '_'
