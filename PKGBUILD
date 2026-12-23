@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=vacask
-pkgver=0.3.4
-pkgrel=2
+pkgver=0.4
+pkgrel=1
 pkgdesc="Verilog-A Circuit Analysis Kernel is an analog circuit simulator"
 arch=(
     'x86_64'
@@ -19,6 +19,7 @@ depends=(
     'libgomp'
     'openblas'
     'python'
+    'fftw'
 )
 makedepends=(
     'git'
@@ -29,6 +30,9 @@ makedepends=(
     'bison'
     'flex'
     'tomlplusplus'
+    # For CADNIP_PARSERS
+    'rust'
+    'corrosion'
 )
 checkdepends=(
     'python-numpy'
@@ -37,44 +41,51 @@ checkdepends=(
 )
 optdepends=(
     'python-scikit-rf: For converting from touchstone to VACASK'
+    'superlu_mt: Alternative backend'
 )
-options=()
+options=(!lto)
 source=(
     "${pkgname}::git+${url}#tag=_${pkgver}"
-    "0001-fix-cblas-header.patch"
+    "NetlistParsers::git+https://github.com/NyanCAD/NetlistParse.rs.git#commit=d565fd3e359893fbc4376bb9c7b5608ef786e6bb"
 )
-b2sums=('cbb6c166112655587d942af60032bb01efd89ef442487e3f241433f2acc99483f68200b3466de856d0e94392d864e4749e0a2af2b34caeb50786b1b2b4b3cda3'
-        'b4381c63751fc27dad25d139180f60cd03def51f81f8203791cd9b8e86da06bd4918a923924537b4b0b160532aacddabaad3a821c7a519553853c2913c82c42b')
-
-prepare() {
-    cd "${pkgname}"
-
-    # Currently cblas.h is not included, we need to patch it in:
-    patch -Np1 < "../0001-fix-cblas-header.patch"
-}
+b2sums=('de2f21ed0127877bce7fccff297bbf9240be367ca92fe94bbabacd141809fb69843d9df1a87bdee0e7e9715cd38cff3566e513f8de9c9891cb97bb678a5e2c18'
+        '1cbe8b3259e8d10d66bd14b314b7f7fdc8b927f9f6961b3ed77b148016e13f1b31f271bf45726858dd18da8f269106d0fa62d8c8c9c5bdf96db869fae0f84a24')
 
 build() {
+    # In case one uses march=native and have AVX2 support,
+    # it segfaults when trying to align with 256 bits
+    export CXXFLAGS="${CXXFLAGS} -mprefer-vector-width=128"
+
     local cmake_options=(
-        -B build
-        -S "${pkgname}"
         -W no-author
         -D CMAKE_BUILD_TYPE=None
         -D CMAKE_INSTALL_PREFIX=/usr
+        -D BLA_VENDOR="OpenBLAS"
     )
-    cmake "${cmake_options[@]}"
+
+    local vacask_options=(
+        # Cadnip parsers support: for alternative backends (Spice/Spectre)
+        -D CADNIP_PARSERS="ON"
+        -D CORROSION_USE_SYSTEM="ON"
+        -D NETLIST_RS_DIR="${srcdir}/NetlistParsers"
+        # SuperLU_mt backend support
+        -D SuperluMT_DIR="/usr"
+        -D SIM_SUPERLU_INCLUDE="/usr/include/superlu_mt/"
+    )
+
+    cmake \
+        "${cmake_options[@]}" \
+        "${vacask_options[@]}" \
+        -B build \
+        -S "${pkgname}"
+
     cmake --build build
 }
 
 check() {
     local excluded_tests=(
-    # This need IHP PDK, in most cases it's easier to just skip it:
-    "test_pssosc2.sim"
-        # TODO: The following tests are dependent on experimental
-        # OpenVAF build - Disable for now
-        "test_delay.sim"
-        "test_delayvar.sim"
-        "test_delayhb.sim"
-        "test_delayhbac.sim"
+        # Buggy test
+        "test_pnoise1.sim"
     )
     local ctest_flags=(
         --test-dir build
@@ -84,6 +95,8 @@ check() {
         --parallel $(nproc)
         # exclude tests
         --exclude-regex "$(IFS='|'; echo "${excluded_tests[*]}")"
+        # Exclude IHP PDK tests
+        --label-exclude "requires_ihp_pdk"
     )
     echo "${ctest_flags[@]}"
     ctest "${ctest_flags[@]}"

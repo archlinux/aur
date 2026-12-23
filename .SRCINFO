@@ -1,7 +1,7 @@
 pkgbase = vacask
 	pkgdesc = Verilog-A Circuit Analysis Kernel is an analog circuit simulator
-	pkgver = 0.3.4
-	pkgrel = 2
+	pkgver = 0.4
+	pkgrel = 1
 	url = https://codeberg.org/arpadbuermen/VACASK
 	arch = x86_64
 	arch = aarch64
@@ -17,6 +17,8 @@ pkgbase = vacask
 	makedepends = bison
 	makedepends = flex
 	makedepends = tomlplusplus
+	makedepends = rust
+	makedepends = corrosion
 	depends = openvaf-r
 	depends = suitesparse
 	depends = boost-libs
@@ -26,10 +28,13 @@ pkgbase = vacask
 	depends = libgomp
 	depends = openblas
 	depends = python
+	depends = fftw
 	optdepends = python-scikit-rf: For converting from touchstone to VACASK
-	source = vacask::git+https://codeberg.org/arpadbuermen/VACASK#tag=_0.3.4
-	source = 0001-fix-cblas-header.patch
-	b2sums = cbb6c166112655587d942af60032bb01efd89ef442487e3f241433f2acc99483f68200b3466de856d0e94392d864e4749e0a2af2b34caeb50786b1b2b4b3cda3
-	b2sums = b4381c63751fc27dad25d139180f60cd03def51f81f8203791cd9b8e86da06bd4918a923924537b4b0b160532aacddabaad3a821c7a519553853c2913c82c42b
+	optdepends = superlu_mt: Alternative backend
+	options = !lto
+	source = vacask::git+https://codeberg.org/arpadbuermen/VACASK#tag=_0.4
+	source = NetlistParsers::git+https://github.com/NyanCAD/NetlistParse.rs.git#commit=d565fd3e359893fbc4376bb9c7b5608ef786e6bb
+	b2sums = de2f21ed0127877bce7fccff297bbf9240be367ca92fe94bbabacd141809fb69843d9df1a87bdee0e7e9715cd38cff3566e513f8de9c9891cb97bb678a5e2c18
+	b2sums = 1cbe8b3259e8d10d66bd14b314b7f7fdc8b927f9f6961b3ed77b148016e13f1b31f271bf45726858dd18da8f269106d0fa62d8c8c9c5bdf96db869fae0f84a24
 
 pkgname = vacask
