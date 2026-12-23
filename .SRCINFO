@@ -1,6 +1,6 @@
 pkgbase = cranky-bin
 	pkgdesc = A minimalist, performant, and modular bar for Hyprland (pre-built binary)
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/cranky
 	arch = x86_64
@@ -11,13 +11,14 @@ pkgbase = cranky-bin
 	depends = fontconfig
 	depends = dbus
 	optdepends = uwsm: for systemd session management
-	provides = cranky=0.20.0
+	optdepends = pulse-native-provider: volume state for the audio signal
+	provides = cranky=0.21.0
 	conflicts = cranky
 	options = !debug
-	source = cranky-bin-0.20.0.tar.gz::https://github.com/jaoppb/cranky/releases/download/v0.20.0/cranky-v0.20.0-x86_64.tar.gz
-	source = cranky.service::https://github.com/jaoppb/cranky/raw/v0.20.0/contrib/systemd/cranky.service
-	source = cranky-uwsm.service::https://github.com/jaoppb/cranky/raw/v0.20.0/contrib/systemd/cranky-uwsm.service
-	sha256sums = 296abf06eb092270fce9b7c614a7d84e24aeae66c7d183885c2937de7ae2174e
+	source = cranky-bin-0.21.0.tar.gz::https://github.com/jaoppb/cranky/releases/download/v0.21.0/cranky-v0.21.0-x86_64.tar.gz
+	source = cranky.service::https://github.com/jaoppb/cranky/raw/v0.21.0/contrib/systemd/cranky.service
+	source = cranky-uwsm.service::https://github.com/jaoppb/cranky/raw/v0.21.0/contrib/systemd/cranky-uwsm.service
+	sha256sums = bda7b7499a3d36937895f0cdd8d1aa9e4d09a0bd700217e7e654ae083477ab93
 	sha256sums = e3a56c7a2b8475f6f0a0908e8d91c0b1bcc965f6e3fdf51834a9359d76d446d4
 	sha256sums = b763a0d9cdea72b009466e03fec984ae069dd3f373346c869ce4edd87f7c0382
 
