@@ -1,6 +1,6 @@
 pkgbase = framely
 	pkgdesc = Captura, anotação e gravação de tela para X11 e Wayland (niri, GNOME, KDE, wlroots)
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/leoberbert/framely
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = framely
 	optdepends = libpulse: áudio do gravador de tela (parecord, pactl)
 	optdepends = libcanberra: som ao capturar
 	optdepends = xdg-utils: abrir pastas e links
-	source = framely-0.3.1.tar.gz::https://github.com/leoberbert/framely/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = 16a681e61124b793951cac52656aaf5c67f52ba84b4df1ea83e4d5718d0b80e1
+	source = framely-0.3.2.tar.gz::https://github.com/leoberbert/framely/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = 8b2e76e7ea03d38384826f9de9db9477e4ad4bd017e14a13818b39972367876a
 
 pkgname = framely
