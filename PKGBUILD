@@ -2,7 +2,7 @@
 
 pkgname=homemesh-git
 _name=homemesh
-pkgver=0.16.0.r70.g7690f6d
+pkgver=0.17.0.r74.gdac5ac0
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code (development version)'
 arch=('any')
@@ -41,7 +41,7 @@ pkgver() {
 
 check() {
   cd "$_name"
-  # The full suite (make test: 318 tests, real sshd instances) runs before
+  # The full suite (make test: 331 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
