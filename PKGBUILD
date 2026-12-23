@@ -2,7 +2,7 @@
 # Maintainer: Microck <microck at users dot noreply dot github dot com>
 
 pkgname='vinted-cli-bin'
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Terminal CLI for Vinted'
 url='https://github.com/Microck/vinted-cli'
@@ -13,10 +13,10 @@ conflicts=('vinted-cli')
 depends=('ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v${pkgver}/vinted_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('5f0b28b11c51463c9fe7e91908e78d7323f4759a4c18a33f71c93b681c6df5d4')
+sha256sums_aarch64=('d1e0f9c70c3390a644e7dbe8503474a0e22a8b1091bca75d2fb22ffda9d37ab8')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v${pkgver}/vinted_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('f52e7447e4c7b8e0caef1ed6f47b4cdf8159ed214e2501c5d4b58cca6a79e51e')
+sha256sums_x86_64=('8e13c6e8f67b52d29e6dff6e46d90d4b8cae5ea49b18e7f588b6b643386961f7')
 
 package() {
   install -Dm755 "./vinted" "${pkgdir}/usr/bin/vinted"
