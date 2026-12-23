@@ -15,8 +15,8 @@
 # shadow with the same name is built by lilac for the clean chroot.
 pkgname=searxng-git-autotrack
 _pkgname=searxng
-_commit='3d7dbb6a3d56a70ee3126750a152168a9baca078'
-pkgver=r9957.3d7dbb6
+_commit='83df62b08fba75f8bc54de31e44a105291cbd125'
+pkgver=r9961.83df62b
 pkgrel=1
 pkgdesc='Privacy-respecting, hackable metasearch engine (master, lilac-tracked)'
 arch=('any')
