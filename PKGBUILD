@@ -2,9 +2,9 @@
 
 _name=tree-sitter-php
 pkgname=python-tree-sitter-php
-pkgver=0.25.3
+pkgver=0.26.0
 pkgrel=1
-_commit=35bfda7ac798f22fd89a5cd0f2607d303c615cfa
+_commit=5c10d02ee7baab9c3dc3b269707bf8376b332b12
 pkgdesc="Php grammar for tree-sitter"
 arch=('x86_64' 'aarch64')
 url="https://github.com/tree-sitter/tree-sitter-php"
@@ -13,11 +13,11 @@ depends=('python' 'python-tree-sitter')
 makedepends=(
     'python-build'
     'python-installer'
-    'python-wheel'
-    'python-setuptools'
+    'python-wheel>=0.48.0'
+    'python-setuptools>=1:84.2.1'
 )
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://github.com/tree-sitter/tree-sitter-php/archive/${_commit}.tar.gz")
-sha256sums=('3e3a847b23dcd4da2672a6b963124abee9539bbd1db5bdc6d8a0901623254b9f')
+sha256sums=('6292d81850d78fbb155ee56efc3798f853aa6b3925a11c47e8a057504681cbce')
 
 build() {
     cd "${_name}-${_commit}"
