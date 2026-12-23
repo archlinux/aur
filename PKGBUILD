@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=wscreensavers
-pkgver=1.2.3
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="Native Wayland version of XScreenSaver with 33 built-in WebGL/Canvas ports, XScreenSaver XML bridge, PAM lock screen, and live desktop wallpaper mode"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ makedepends=('go' 'nodejs' 'npm' 'pkgconf')
 provides=('wscreensavers')
 conflicts=('wscreensavers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chrisfair/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('01cf0c4a43ea2d345d891c29518eb7ea0ec5850f2c1a6cb0758a7c93a612062f')
+sha256sums=('f90a3b26986ac502a69fe458d16db5fd4e76d37164c50caba275f719069c1fef')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
