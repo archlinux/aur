@@ -2,11 +2,11 @@
 
 pkgname=openshell-vm-kernel
 pkgver=6.18.68 # renovate: datasource=custom.openshellKernel depName=ai-openshell/packages
-pkgrel=1
+pkgrel=2
 pkgdesc="Shared OpenShell guest kernel for desktop and Kubernetes microVMs"
 arch=('x86_64' 'aarch64')
 url='https://github.com/ai-openshell/sandbox-kernels'
-license=('GPL-2.0-only')
+license=('Apache-2.0' 'GPL-2.0-only')
 makedepends=('bc' 'libelf' 'pahole' 'perl' 'python' 'zlib')
 # TODO: move to release tags when available
 _kernels_rev=747c7f6fd5a53a612bd25f8892389ed33a2b1666 # renovate: currentValue=1797454354

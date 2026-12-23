@@ -1,10 +1,11 @@
 pkgbase = openshell-vm-kernel
 	pkgdesc = Shared OpenShell guest kernel for desktop and Kubernetes microVMs
 	pkgver = 6.18.68
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ai-openshell/sandbox-kernels
 	arch = x86_64
 	arch = aarch64
+	license = Apache-2.0
 	license = GPL-2.0-only
 	makedepends = bc
 	makedepends = libelf
