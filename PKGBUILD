@@ -2,9 +2,9 @@
 
 _pkgname=linear-cli
 pkgname=linear-cli-schpet
-pkgver=4.3.0
+pkgver=4.3.1
 pkgrel=1
-_commit=148bda8c399ca2dc52c6925a2f519241ecba14fe
+_commit=b9d37373f0b909bb062603955a1775d0034fb192
 pkgdesc="Linear without leaving the command line: list, start, and create PRs for linear issues. Agent friendly. (Built from source)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/schpet/linear-cli"
@@ -15,7 +15,7 @@ conflicts=('linear-cli' 'linear-cli-schpet-bin')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://github.com/schpet/linear-cli/archive/${_commit}.tar.gz")
-sha256sums=('01dcf6dc2d94334e1ab53c1757fad5e6df7216650f8de2d98f28596403698ae7')
+sha256sums=('5e0458527dee8be34ee1cb9fa272454cefb2adfbd87f3dbab9f32fd6d76851c5')
 
 prepare() {
   cd "${_pkgname}-${_commit}"
