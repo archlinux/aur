@@ -12,12 +12,12 @@ notebooks = {
     "02_english.ipynb": "english",
     "03_international.ipynb": "international",
     "04_indic_normalizer.ipynb": "indic",
-    "05_multilingual.ipynb": "multilingual",
-    "06_evaluation.ipynb": "evaluation",
+    "05_normalizer_api.ipynb": "multilingual",
+    "07_whisper_differences.ipynb": None,
 }
 for filename, module_name in notebooks.items():
-    module = importlib.import_module("whisper_normalizer." + module_name)
-    namespace = dict(vars(module))
+    module = importlib.import_module("whisper_normalizer." + module_name) if module_name else None
+    namespace = dict(vars(module)) if module else {}
     count = assertions = 0
     for index, cell in enumerate(json.loads((Path("nbs") / filename).read_text())["cells"]):
         if cell["cell_type"] != "code":

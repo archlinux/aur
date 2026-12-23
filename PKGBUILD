@@ -1,6 +1,6 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 pkgname=python-whisper-normalizer
-pkgver=1.0.1
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Multilingual text normalization for speech recognition and synthesis'
 arch=(any)
@@ -10,11 +10,11 @@ depends=('python>=3.11' python-more-itertools python-regex python-indic-numtowor
 makedepends=(python-build python-installer 'python-setuptools>=64' python-wheel)
 checkdepends=(python-num2words)
 optdepends=('python-num2words: spell out numbers in text-to-speech mode')
-_commit=7fb49b0d5d5a1beae01ea3561d318c157ba9ab1c
+_commit=a1543e3bda1061d49506602944869bec160ea5a1
 source=("whisper-normalizer-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
         check-notebooks.py)
-sha256sums=('dde552111e24b85376829bddf0865f6d19213fcd96f5aad46f2df585e78732eb'
-            'b9df1508f202a9316e0bcda8c80d137a355ebbab979e69f142af62d1654620a3')
+sha256sums=('b997514640c74f6689f76fb6c4d1f083f902b375436e3559cd061b25b2f87086'
+            'e4a8bf8a63712486d95083b533f8715ab166a3c26dfadcfbf4aa916bf7ac0c22')
 
 prepare() {
   cd "whisper_normalizer-$_commit"
