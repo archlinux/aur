@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=open-pdf-studio-bin
 _pkgname=Open.PDF.Studio
-pkgver=2026.52.1
+pkgver=2026.52.2
 pkgrel=1
 pkgdesc="a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware. "
 arch=('x86_64')
@@ -15,13 +15,11 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('d85b9ac038d5c01e9e6087853da2b04f3bafcdab308f3ccffab979e256e347c0')
+sha256sums=('802afd47854c6d77cd6eb7a1570ef881e5cb47b63d70ebc8095d8c23d4640581')
 _install_icons() {
-	_search_dir="${1:-$srcdir}"
-	_app_name="${pkgname%-bin}"
+	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
-		_icon_ext=${_icon##*.}
-		_icon_size=scalable
+		_icon_ext=${_icon##*.}; _icon_size=scalable
 		[[ $_icon_ext == png ]] && {
 			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
