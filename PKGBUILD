@@ -1,7 +1,7 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=gt4-specii-revisited-bin
-pkgver=1.1.0
-_tag=1.1.0
+pkgver=1.1.1
+_tag=1.1.1
 pkgrel=1
 pkgdesc='Native reimplementation of Gran Turismo 4 with Spec II mod support, using your own disc image'
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=('gt4-specii-revisited')
 conflicts=('gt4-specii-revisited')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${_tag}/gt4r-specii-linux-${arch[0]}.tar.gz")
-sha256sums=('204a2b8a9ad7cdf51c1384fe90cf70c7fdef5b8a91fb0166132ee44313dec869')
+sha256sums=('443cec08f38627a5c26b7a3efb13f15bed0303ab2ea6f647420dcc2f33d87951')
 
 package() {
   cd "${srcdir}/gt4-specii-v${_tag}-linux-${arch[0]}"
