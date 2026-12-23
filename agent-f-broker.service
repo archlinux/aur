@@ -1,0 +1,13 @@
+[Unit]
+Description=Agent F broker
+
+[Service]
+UMask=0077
+ExecStartPre=/usr/bin/python -c "from agent_f import config;\
+    config.config_path().exists() or config.save_config(config.Config());\
+    config.ensure_token()"
+ExecStart=/usr/bin/python -m agent_f.broker
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

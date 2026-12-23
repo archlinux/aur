@@ -1,0 +1,25 @@
+pkgbase = agent-f-git
+	pkgdesc = Let AI agents work in your running Firefox (git version)
+	pkgver = 0.5.7.r1.g0fd0d47
+	pkgrel = 1
+	url = https://github.com/drubino-mozilla/agent-f
+	arch = any
+	license = MPL-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = python
+	depends = python-mcp1
+	depends = uvicorn
+	optdepends = firefox: connect a local profile with the Agent F extension
+	provides = agent-f=0.5.7.r1.g0fd0d47
+	conflicts = agent-f
+	source = git+https://github.com/drubino-mozilla/agent-f.git#branch=main
+	source = agent_f.json
+	source = agent-f-broker.service
+	sha256sums = SKIP
+	sha256sums = f283d332c98271c1c780299f1f2488b14d34521b5dd5daa62db5bcb1fc8fb67c
+	sha256sums = 32d143b07dfd57ecb541820082feb936b7525fffd745571b11bc2758a484fb5b
+
+pkgname = agent-f-git
