@@ -1,6 +1,6 @@
 # Maintainer: storbake
 pkgname=plasmaspan
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Span one wallpaper across multiple monitors on KDE Plasma"
 url="https://github.com/kstorbakken/plasmaspan"
@@ -21,7 +21,7 @@ makedepends=('cmake' 'extra-cmake-modules' 'ninja')
 conflicts=('wallpaper_splitter')
 replaces=('wallpaper_splitter')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('443d5cecd64ca9d10a169d1b4aab102bc8acbf62deb95539e4fd5ecc8802725f')
+sha256sums=('987ee18388ff2d55dbbdcde340ba35995878418722cb90173e1eba18ed235e1d')
 
 build() {
   cmake -S "${pkgname}-${pkgver}" -B build -G Ninja \
