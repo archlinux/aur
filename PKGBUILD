@@ -1,19 +1,19 @@
 # Maintainer: Sameep Kathayat <sameepsk2@gmail.com>
 pkgname=dax-shell
-pkgver=1.0.0
+pkgver=2.0.1
 pkgrel=1
-pkgdesc="A custom Unix shell written in C++ with support for piping, redirection, history management, and built-in commands."
+pkgdesc="Customizable Unix shell with interactive features and Janet scripting"
 arch=('x86_64' 'i686' 'aarch64')
 url="https://github.com/sameepkat/Dax"
-license=('GPL3')
-depends=('readline')
+license=('GPL-3.0-or-later' 'MIT')
+depends=('ncurses')
 makedepends=('git' 'gcc' 'make')
 source=("git+https://github.com/sameepkat/Dax.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 build() {
     cd "$srcdir/Dax"
-    make
+    make VERSION="${pkgver}"
 }
 
 package() {
