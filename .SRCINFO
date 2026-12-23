@@ -1,6 +1,6 @@
 pkgbase = geetree-bin
 	pkgdesc = GPU-rendered Git client built for very large repositories
-	pkgver = 0.10.1
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://geetree.app
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = geetree-bin
 	depends = wayland
 	provides = geetree
 	conflicts = geetree
-	noextract = geetree-0.10.1-amd64.deb
+	noextract = geetree-0.11.0-amd64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = geetree-0.10.1-amd64.deb::https://github.com/cmzy/geetree/releases/download/v0.10.1/GeeTree_amd64.deb
-	sha256sums_x86_64 = f4c709a2b421538c7d962c58a27f716a22d2da10b39cd056335cdae35aee0c11
+	source_x86_64 = geetree-0.11.0-amd64.deb::https://github.com/cmzy/geetree/releases/download/v0.11.0/GeeTree_amd64.deb
+	sha256sums_x86_64 = 91954e3490a91efc3b4e40fb92c7e3ff1862518c5ed6a44d07b0f7e2172600f0
 
 pkgname = geetree-bin
