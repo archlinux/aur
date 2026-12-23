@@ -4,7 +4,7 @@
 # C++ math library (blaze-lib); extra/blaze is header-only and installs no executables, so
 # /usr/bin/blaze is free and this package neither provides nor conflicts with `blaze`.
 pkgname=blaze-bin
-pkgver=0.20261122.0
+pkgver=0.20261222.2
 pkgrel=1
 pkgdesc="Incremental Rust build engine that rebuilds only what an edit changed"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ options=('!debug')
 # the release's published SHA256SUMS, the only way to have it on an x86_64 build host
 source_x86_64=("blaze-${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/indexable-inc/blaze/releases/download/v${pkgver}/blaze-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("blaze-${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/indexable-inc/blaze/releases/download/v${pkgver}/blaze-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('45d5e42537f84a02146921f5dc8ad6ee0bea4db3cba610e597f8daef2ae0e1c9')
-sha256sums_aarch64=('f6be8678acd5d471c13a8d473f14cbb50daf978ad9e3a90845377d10797084de')
+sha256sums_x86_64=('b7014a6ecfdf7ab9bfc93412be0e13b27850bb3900fe1dc3818d1cba953f67f4')
+sha256sums_aarch64=('bcbb24d5f321532d2812377dd41e94626b4f2aaf7d32483c80a4b8fb9c8f61f2')
 
 # Releases are dated, 0.YYYYMMDD.N, and land on the canary channel first as GitHub
 # prereleases: /releases/latest is the newest one that passed the heavy tests
