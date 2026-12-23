@@ -2,8 +2,8 @@
 
 pkgname=gogcli
 _pkgbin=gog
-pkgver=0.49.0
-pkgrel=2
+pkgver=0.50.0
+pkgrel=1
 pkgdesc="Google Suite CLI: Gmail, GCal, GDrive, GContacts."
 arch=('x86_64' 'aarch64')
 url="https://github.com/openclaw/gogcli"
@@ -14,7 +14,7 @@ depends=('glibc')
 makedepends=('go' 'make')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('46da5aad07c534b3dd5b43a331e5cf18a52fb4ab2144fdf6a2c3e7b61ba35de7')
+sha256sums=('8e0f23d21cbf795a8b5d2967d6a6c1ca1884d6c149ca5f2ab6c1fe06b5e3af8f')
 
 build() {
   cd "$pkgname-$pkgver"
