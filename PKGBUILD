@@ -2,7 +2,7 @@
 
 pkgname=python-blacksheep
 _name=${pkgname#python-}
-pkgver=2.6.4
+pkgver=2.7.0
 pkgrel=1
 epoch=
 pkgdesc="Fast web framework for Python asyncio"
@@ -56,13 +56,12 @@ optdepends=()
 options=()
 source=("${_name}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('55c0a007f526afd7e1db74542e05445f234423d3cbe3dccdc9e843901cb248a2')
+sha256sums=('3c41c1f0bb0dd5fec4735c2f961a43dafdaa56feec486c72b6595efe199cb586')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
     
     cd ${srcdir}/${_name}
-    git cherry-pick -n 4c1395208bf3612ff2f03406dc2061b6fcf4d70b
     # 707 Fix messages.pyx
     git cherry-pick -n ac0ec67b770b7a8be5148b26ecb0e580b4bdb795
     git cherry-pick -n 6edc50b7c490cf455e0fb038b3b8908b94719a06

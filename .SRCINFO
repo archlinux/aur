@@ -1,6 +1,6 @@
 pkgbase = python-blacksheep
 	pkgdesc = Fast web framework for Python asyncio
-	pkgver = 2.6.4
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/Neoteroi/BlackSheep
 	arch = x86_64
@@ -42,7 +42,7 @@ pkgbase = python-blacksheep
 	provides = python-blacksheep
 	conflicts = blacksheep
 	conflicts = python-blacksheep
-	source = blacksheep::git+https://github.com/Neoteroi/BlackSheep.git#tag=v2.6.4
-	sha256sums = 55c0a007f526afd7e1db74542e05445f234423d3cbe3dccdc9e843901cb248a2
+	source = blacksheep::git+https://github.com/Neoteroi/BlackSheep.git#tag=v2.7.0
+	sha256sums = 3c41c1f0bb0dd5fec4735c2f961a43dafdaa56feec486c72b6595efe199cb586
 
 pkgname = python-blacksheep
