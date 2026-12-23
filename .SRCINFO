@@ -1,15 +1,15 @@
 pkgbase = mbtiles
 	pkgdesc = Examine, copy, validate vector tile sets
 	pkgver = 0.24.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://maplibre.org/martin/mbtiles.html
 	arch = x86_64
 	arch = i686
 	license = Apache-2.0 OR MIT
 	makedepends = cargo
 	makedepends = npm
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	options = !lto
 	source = mbtiles-0.24.3.tar.gz::https://github.com/maplibre/martin/archive/refs/tags/mbtiles-v0.24.3.tar.gz
 	source = mbtiles-0.24.3-LICENSE-APACHE::https://github.com/maplibre/martin/raw/refs/tags/mbtiles-v0.24.3/LICENSE-APACHE

@@ -8,7 +8,7 @@ pkgdesc="Examine, copy, validate vector tile sets"
 url="https://maplibre.org/martin/mbtiles.html"
 
 pkgver=0.24.3
-pkgrel=1
+pkgrel=2
 
 _pkgbase=martin
 _git_organisation=maplibre
@@ -18,8 +18,8 @@ arch=("x86_64" "i686")
 license=("Apache-2.0 OR MIT")
 
 depends=(
-    "gcc-libs"
     "glibc"
+    "libgcc"
 )
 makedepends=(
     "cargo"
