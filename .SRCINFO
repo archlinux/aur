@@ -1,6 +1,6 @@
 pkgbase = hqplayer-client
 	pkgdesc = The high-end upsampling multichannel software HD-audio player - client application
-	pkgver = 6.3.1
+	pkgver = 6.3.2
 	pkgrel = 1
 	url = http://www.signalyst.com/consumer.html
 	install = hqplayer-client.install
@@ -12,7 +12,7 @@ pkgbase = hqplayer-client
 	optdepends = hqplayer-embedded
 	optdepends = hqplayer-embedded-sse
 	options = !strip
-	source = https://www.signalyst.com/bins/resolute/hqplayer6desktop_6.3.1-9_amd64.deb
-	sha256sums = d328c835db9e7e6cc2c7dcf3cacad56789ced161ee6873060bd41314ff6d6a97
+	source = https://www.signalyst.com/bins/resolute/hqplayer6desktop_6.3.2-10_amd64.deb
+	sha256sums = c87c75e85e631637302237192c2ef7ddd22979d5cc16926aff8c60f72f791e80
 
 pkgname = hqplayer-client
