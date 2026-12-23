@@ -1,0 +1,18 @@
+pkgbase = gnome-shell-extension-symmetric-resize-git
+	pkgdesc = Resize GNOME windows from the center or with a fixed aspect ratio (git version)
+	pkgver = 1.1.0.r0.g1b6baae
+	pkgrel = 1
+	url = https://github.com/madmoh/gnome-shell-extension-symmetric-resize
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = gnome-shell
+	depends = gjs
+	depends = gtk4
+	depends = libadwaita
+	provides = gnome-shell-extension-symmetric-resize=1.1.0.r0.g1b6baae
+	conflicts = gnome-shell-extension-symmetric-resize
+	source = git+https://github.com/madmoh/gnome-shell-extension-symmetric-resize.git#branch=main
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-symmetric-resize-git
