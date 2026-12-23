@@ -1,6 +1,6 @@
 pkgbase = twg-cli-bin
 	pkgdesc = Atlassian Teamwork Graph CLI (baseline-compatible prebuilt binary)
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
 	url = https://developer.atlassian.com/cloud/twg-cli/
 	arch = x86_64
@@ -17,11 +17,11 @@ pkgbase = twg-cli-bin
 	source = twg-cli-LICENSE::https://raw.githubusercontent.com/atlassian/twg-cli/main/LICENSE
 	sha256sums = 3f655ca11770a6194f728f8fe52a37efb00c033a83863e0f76975518367f8545
 	sha256sums = 007879788b4d4a258cf924e4177a9f4f808b4aec5c2fd6ac65c09b526c07177f
-	source_x86_64 = twg-linux-x64-v1.6.1::https://teamwork-graph.atlassian.com/cli/twg-linux-x64-v1.6.1
+	source_x86_64 = twg-linux-x64-v1.6.2::https://teamwork-graph.atlassian.com/cli/twg-linux-x64-v1.6.2
 	source_x86_64 = bun-linux-x64-baseline-v1.4.4.zip::https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-baseline.zip
-	sha256sums_x86_64 = e6c9e6772762a11185ad2b6e02559b6dba703cf3fd6111ff9ec33ef51cd8f5d0
+	sha256sums_x86_64 = 9a7c0bae2fb1f650c2ef85332fdc9e2e17df4131446961845c31965dd005b08e
 	sha256sums_x86_64 = e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76
-	source_aarch64 = twg-linux-arm64-v1.6.1::https://teamwork-graph.atlassian.com/cli/twg-linux-arm64-v1.6.1
-	sha256sums_aarch64 = 085be47389c61293733f80a7dbf75899b81678042a22f2e2665527c817d5a28d
+	source_aarch64 = twg-linux-arm64-v1.6.2::https://teamwork-graph.atlassian.com/cli/twg-linux-arm64-v1.6.2
+	sha256sums_aarch64 = 23f9e22680d9bc66de5e21e86f7e68a631cb9ac1104ac075ee6058cf8a55783c
 
 pkgname = twg-cli-bin

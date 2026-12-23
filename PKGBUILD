@@ -1,7 +1,7 @@
 # Maintainer: Mike Boiko <mike@boiko.ca>
 
 pkgname=twg-cli-bin
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc='Atlassian Teamwork Graph CLI (baseline-compatible prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -27,10 +27,10 @@ sha256sums=(
 	'007879788b4d4a258cf924e4177a9f4f808b4aec5c2fd6ac65c09b526c07177f'
 )
 sha256sums_x86_64=(
-	'e6c9e6772762a11185ad2b6e02559b6dba703cf3fd6111ff9ec33ef51cd8f5d0'
+	'9a7c0bae2fb1f650c2ef85332fdc9e2e17df4131446961845c31965dd005b08e'
 	'e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76'
 )
-sha256sums_aarch64=('085be47389c61293733f80a7dbf75899b81678042a22f2e2665527c817d5a28d')
+sha256sums_aarch64=('23f9e22680d9bc66de5e21e86f7e68a631cb9ac1104ac075ee6058cf8a55783c')
 
 prepare() {
 	if [[ "$CARCH" == x86_64 ]]; then
