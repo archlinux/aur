@@ -12,7 +12,7 @@ _ver=37
 _ver_install=$_ver.$_minor.$_micro
 _displayversion=37
 pkgver=r37.0.0
-pkgrel=2
+pkgrel=3
 _sdk=android-sdk
 _android=android-37.0
 
@@ -20,7 +20,7 @@ pkgdesc='Build-Tools for Google Android SDK (aapt, aidl, dexdump, dx, llvm-rs-cc
 arch=('x86_64')
 url="https://developer.android.com/studio/releases/build-tools"
 license=('custom')
-depends=('gcc-libs' 'zlib' 'bash')
+depends=('libgcc' 'zlib' 'bash')
 optdepends=('lib32-gcc-libs' 'lib32-zlib' 'java-runtime'
             'ncurses5-compat-libs: necessary to run bcc_compat and llvm-rs-cc')
 conflicts=('zipalign')
