@@ -1,6 +1,6 @@
 pkgbase = kismet-git
 	pkgdesc = a sniffer, WIDS, and wardriving tool for Wi-Fi, Bluetooth, Zigbee, RF
-	pkgver = 2025_11_R0.r12232
+	pkgver = 2026_12_R0.r14533
 	pkgrel = 1
 	url = https://www.kismetwireless.net/
 	install = kismet-git.install
@@ -11,7 +11,8 @@ pkgbase = kismet-git
 	license = GPL-2.0-or-later
 	makedepends = git
 	depends = bluez-libs
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = libcap
 	depends = libelf

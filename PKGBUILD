@@ -3,14 +3,15 @@
 # Contributor: Alexander Paetzelt <techge+arch [ät] posteo [do] net>
 
 pkgname=kismet-git
-pkgver=2025_11_R0.r12232
+pkgver=2026_12_R0.r14533
 pkgrel=1
 pkgdesc="a sniffer, WIDS, and wardriving tool for Wi-Fi, Bluetooth, Zigbee, RF"
 url="https://www.kismetwireless.net/"
 arch=('x86_64' 'armv7h' 'aarch64' 'i686')
 license=('GPL-2.0-or-later')
 depends=('bluez-libs'
-        'gcc-libs'
+        'libgcc'
+        'libstdc++'
         'glibc'
         'libcap'
         'libelf'
