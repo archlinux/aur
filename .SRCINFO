@@ -1,7 +1,7 @@
 pkgbase = gmsh
 	pkgdesc = An automatic 3D finite element mesh generator with pre and post-processing facilities
 	pkgver = 5.0.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://gmsh.info
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -17,6 +17,7 @@ pkgbase = gmsh
 	makedepends = opencascade
 	makedepends = swig
 	makedepends = texlive-latex
+	makedepends = texlive-plaingeneric
 	makedepends = tinyxml2
 	makedepends = voro++
 	options = !emptydirs
