@@ -3,7 +3,7 @@
 pkgname=probex-host-tools-bin
 _tagname=0.2.5
 pkgver=${_tagname//-/_}
-pkgrel=2
+pkgrel=4
 pkgdesc="Rust host tools for ProbeX USB probes - Desktop, CLI, GDB server, MCP server and shared debug runtime"
 arch=(x86_64)
 url="https://github.com/probex-embedded/probex-host-tools"
@@ -16,6 +16,7 @@ depends=(
 makedepends=()
 optdepends=(
     "probex-insight: Embedded ELF Debugger Workbench (HPMicro RISC-V)"
+    "noto-fonts-cjk: Chinese UI font for ProbeX GUI tools (PROBEX_CJK_FONT fallback)"
 )
 backup=()
 options=(!debug !strip)
@@ -29,9 +30,46 @@ package() {
     cp -a "${srcdir}/${_pkgname}-x86_64/." "${pkgdir}/opt/probex-embedded/${pkgname%-bin}/"
 
     install -dm0755 "${pkgdir}/usr/bin"
-    for _bin in probex-cli probex-desktop probex-fpga-programmer \
-                probex-gdbserver probex-mcp probex-spi-programmer probexd; do
+    for _bin in probex-cli probex-gdbserver probex-mcp probexd; do
         ln -s "/opt/probex-embedded/${pkgname%-bin}/${_bin}" "${pkgdir}/usr/bin/${_bin}"
+    done
+
+    for _gui in probex-desktop probex-spi-programmer probex-fpga-programmer; do
+        install -Dm0755 /dev/stdin "${pkgdir}/usr/bin/${_gui}" <<EOF
+#!/bin/sh
+if [ -z "\${PROBEX_CJK_FONT}" ] && [ -f /usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc ]; then
+    export PROBEX_CJK_FONT=/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+fi
+exec "/opt/probex-embedded/${pkgname%-bin}/${_gui}" "\$@"
+EOF
+
+        case "${_gui}" in
+            probex-desktop)
+                _name="ProbeX Desktop"
+                _generic="ProbeX USB Probe Desktop Tool"
+                _comment="Desktop GUI for ProbeX USB V2.0 debug probes" ;;
+            probex-spi-programmer)
+                _name="ProbeX SPI NOR Programmer"
+                _generic="ProbeX SPI NOR Flash Programmer"
+                _comment="GUI for programming SPI NOR flash via ProbeX USB probes" ;;
+            probex-fpga-programmer)
+                _name="ProbeX FPGA Programmer"
+                _generic="ProbeX FPGA Configuration Tool"
+                _comment="GUI for configuring FPGA devices via ProbeX USB probes" ;;
+        esac
+        install -Dm0644 /dev/stdin "${pkgdir}/usr/share/applications/${_gui}.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=${_name}
+GenericName=${_generic}
+Comment=${_comment}
+Categories=Development;Electronics;
+Icon=probex-insight
+Exec=${_gui}
+Terminal=false
+StartupNotify=true
+EOF
     done
 
     install -dm0755 "${pkgdir}/usr/share/licenses/${pkgname}"

@@ -1,12 +1,13 @@
 pkgbase = probex-host-tools-bin
 	pkgdesc = Rust host tools for ProbeX USB probes - Desktop, CLI, GDB server, MCP server and shared debug runtime
 	pkgver = 0.2.5
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/probex-embedded/probex-host-tools
 	arch = x86_64
 	license = BSD-3-Clause
 	depends = zlib
 	optdepends = probex-insight: Embedded ELF Debugger Workbench (HPMicro RISC-V)
+	optdepends = noto-fonts-cjk: Chinese UI font for ProbeX GUI tools (PROBEX_CJK_FONT fallback)
 	provides = probex-host-tools
 	conflicts = probex-host-tools
 	options = !debug
