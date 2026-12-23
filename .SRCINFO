@@ -1,6 +1,6 @@
 pkgbase = coder-bin
 	pkgdesc = Remote development environments on your infrastructure provisioned with Terraform
-	pkgver = 2.40.2
+	pkgver = 2.40.3
 	pkgrel = 1
 	url = https://coder.com
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = coder-bin
 	conflicts = coder-client
 	conflicts = coder-oss
 	conflicts = coder-oss-client
-	source_x86_64 = https://github.com/coder/coder/releases/download/v2.40.2/coder_2.40.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 45cced9f3ee93111ebc88b3d38cf0a0d85b0e3bb83a66c1bea9fa8af55ceda6b
-	source_aarch64 = https://github.com/coder/coder/releases/download/v2.40.2/coder_2.40.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7d1c7c4e875de241e92e0b0b430e2120bc040e1d49e5ac7d9044d56897680df4
-	source_armv7h = https://github.com/coder/coder/releases/download/v2.40.2/coder_2.40.2_linux_armv7.tar.gz
-	sha256sums_armv7h = 7b220c04924fe2445f18a0cb4d61c99a76a05f402e182891c907cebee34724ba
+	source_x86_64 = https://github.com/coder/coder/releases/download/v2.40.3/coder_2.40.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 8eeac81e084bf686bbb6a49c520b75270d760cb23d8c80f095ba5c9600cf0f4e
+	source_aarch64 = https://github.com/coder/coder/releases/download/v2.40.3/coder_2.40.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2047f7d32c3f28a962434cb2a82cc1e07afe8861f32286c66b36c02f53eb3ff9
+	source_armv7h = https://github.com/coder/coder/releases/download/v2.40.3/coder_2.40.3_linux_armv7.tar.gz
+	sha256sums_armv7h = 5d19401cd85dc0404dd374cd69e7ea4f45744a6ae118290cb4a8d5a1ace245b0
 
 pkgname = coder-bin
