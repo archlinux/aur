@@ -1,10 +1,10 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
-arch=(x86_64)
+arch=(x86_64 aarch64)
 url='https://github.com/mschabhuettl/bentwire'
 license=('MIT OR Apache-2.0' 'LGPL-2.1-or-later')
 depends=(alsa-lib glibc libgcc libxkbcommon)
@@ -13,7 +13,9 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('66f6a3a8611535acecd1e72c7a233861de55b60ed913c7c813250e68954aa679')
+source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('17488bc87dea471f1a3fd35422b76328ab50691dbe58fbe23194eb51664d772e')
+sha256sums_aarch64=('6a601547591e82b334741e9fd1754c4224487f98eead020af920cb07ab59514a')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
