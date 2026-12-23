@@ -3,7 +3,7 @@
 
 _name=sphinxcontrib-spelling
 pkgname=python-$_name
-pkgver=8.1.0
+pkgver=9.1.0
 pkgrel=1
 pkgdesc="Spelling checker for Sphinx"
 arch=('any')
@@ -13,7 +13,7 @@ depends=('python-sphinx' 'python-pyenchant' 'python-requests')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel'
              'python-hatchling' 'python-hatch-vcs')
 source=("git+https://github.com/sphinx-contrib/spelling.git#tag=$pkgver")
-sha256sums=('9794ed5f03137d4cb63883023b5ef214a1c3d85f780c84e97f16f9f473ef974a')
+sha256sums=('3013e7e52f389e869e40b487a86582647be51364c07c4384783b6bc00fe5d6fb')
 
 build() {
   cd spelling
