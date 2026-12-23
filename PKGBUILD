@@ -2,7 +2,7 @@
 
 pkgbase=kh-ucanfd
 pkgname=(kh-ucanfd kh-ucanfd-dkms)
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 epoch=
 pkgdesc="KunHong UCANFD Linux driver"
@@ -29,19 +29,9 @@ install=
 _name=KH-UCANFD_Linux_SDK
 source=(
     "${_name}-${pkgver}.zip::${url}/releases/download/${pkgver}/${_name}.zip"
-    kcan-rps-tag-ptr-compat.patch
 )
-sha256sums=('67a88987038b8d512834c28acd9cd96c679327f7eb6440b884a2129075ee5f5e'
-            'eb608e4b443680762483e205a90d052d8f87713e084ee81a751787281f8c2dc2')
+sha256sums=('c238d24611d370c8f2ad8fac0d6f27597aec92692a09a32171e02c24219458cf')
 noextract=()
-
-prepare() {
-    cd ${srcdir}/${_name}-${pkgver}
-
-    # Linux 7.3 changed struct netdev_rx_queue::rps_flow_table from an RCU
-    # pointer to a tagged pointer. Use rps_tag_to_table() when available.
-    patch -Np1 -i "${srcdir}/kcan-rps-tag-ptr-compat.patch"
-}
 
 build() {
     cd ${srcdir}/${_name}-${pkgver}
