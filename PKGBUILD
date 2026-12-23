@@ -3,16 +3,14 @@
 pkgbase=python-soc-consistency
 pkgname=(python-soc-consistency meta-socc)
 _name=${pkgname#python-}
-pkgver=1.6.0
-pkgrel=7
+pkgver=1.9.0
+pkgrel=1
 pkgdesc="Static analysis tool that catches hardware-level bugs in Linux Device Tree Source (DTS) files"
 arch=('any')
 url="https://github.com/gahingwoo/SoC-Consistency"
 _pydeps=(
     click
-    dataclasses-json
     openpyxl
-    rich
     yaml
 # AUR
     pyvis
@@ -30,11 +28,13 @@ makedepends=(
     'python-wheel'
 )
 checkdepends=(
+    'dtc'
     'python-pytest'
+    'python-pytest-cov'
+    'python-pytest-mypy'
 )
 optdepends=(
     "clang: C language family frontend for LLVM"
-    "dtc: Device Tree Compiler"
     "kicad: Electronic schematic and printed circuit board (PCB) design tools"
     "python-dt-schema: Tooling for devicetree validation using YAML and jsonschema"
     "rkdeveloptool-gui: RKDevelopTool GUI is a graphical front-end for Rockchip's official rkdeveloptool"
@@ -44,7 +44,7 @@ source=(
     "${_name}::git+${url}.git#tag=v$pkgver"
     'meta-socc.install'
 )
-sha256sums=('74b5332e72f9d3be3c3c5c3912e4683b57bbf8eda2b8882ebf210a7cc1581df5'
+sha256sums=('834f2ce3651c47ed8b851723bb634adb5a8641a6aedf64fa47f2bc5cd5024a09'
             '8478b6fbd9c45fb93a3daaef53291f7116bc28999dc34e9f659e18f8f77e1a70')
 
 prepare() {
