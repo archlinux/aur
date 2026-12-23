@@ -1,6 +1,6 @@
 pkgbase = shiny-server-git
 	pkgdesc = Host Shiny applications over the web
-	pkgver = 1.5.25.1059.r2.g694c3fe
+	pkgver = 1.5.26.1063.r2.gb6cf58b
 	pkgrel = 1
 	epoch = 1
 	url = https://rstudio.com/shiny/server
@@ -16,6 +16,7 @@ pkgbase = shiny-server-git
 	optdepends = r-rmarkdown: convert R markdown docs to various formats
 	provides = shiny-server
 	conflicts = shiny-server
+	options = !debug
 	backup = etc/shiny-server/shiny-server.conf
 	source = git+https://github.com/rstudio/shiny-server
 	source = shiny-server.service

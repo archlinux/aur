@@ -3,7 +3,7 @@
 
 pkgname=shiny-server-git
 _pkgname=${pkgname%-git}
-pkgver=1.5.25.1059.r2.g694c3fe
+pkgver=1.5.26.1063.r2.gb6cf58b
 pkgrel=1
 epoch=1
 pkgdesc="Host Shiny applications over the web"
@@ -14,6 +14,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 depends=('r' 'python')
 makedepends=('git' 'cmake' 'wget' 'python-setuptools')
+options=(!debug)
 optdepends=(
     'r-shiny: build interactive web apps with R' # AUR
     'r-rmarkdown: convert R markdown docs to various formats' # AUR
