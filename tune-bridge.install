@@ -1,10 +1,10 @@
 post_install () {
 systemd-sysusers
-chown -R tune:tune /opt/tune-bridge
+chown -R tune-bridge:tune-bridge /var/lib/tune-bridge
 }
 
 post_upgrade() {
-chown -R tune:tune /opt/tune-bridge
+chown -R tune-bridge:tune-bridge /var/lib/tune-bridge
 }
 
 post_remove() {

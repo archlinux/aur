@@ -1,1 +1,1 @@
-d /var/lib/tune  0755 tune tune
+d /var/lib/tune-bridge  0755 tune-bridge tune-bridge
