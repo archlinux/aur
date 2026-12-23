@@ -4,7 +4,7 @@ pkgname="${_appname// /-}-bin"
 _pkgname=YouTube-Music-for-Desktop
 _shortname=ytmdesktop2
 _debname="net.venipa.${_shortname%2}"
-pkgver=1.11.0
+pkgver=1.12.1
 _electronversion=43
 pkgrel=1
 pkgdesc="Beautiful Youtube Music desktop app with customizations for users and developers."
@@ -31,8 +31,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/do
 sha256sums=('33c4de6d76721945c9346b3b1024fe56f2fbb6bebbb0e761656232520a6defa6'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('803c690a467180f357885f2aad3c8e2b8309505bfd80e4a25cf1e4cabcbfb6e3')
-sha256sums_x86_64=('d276b96d9661a818ed4913e84c41d6ac28747f121da5e57d0f5d2b2e56b7e595')
+sha256sums_aarch64=('ca1879206b96613d49b16d6d5832df526705fff2c5c15a77ee7fd0ed986b7df2')
+sha256sums_x86_64=('2bd67013d1a1ea10809a32a2af546d4a4fd26ae092d05874430db431c0225fad')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
