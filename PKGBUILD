@@ -2,7 +2,7 @@
 # BugHex built from source, run with the system's Java.
 
 pkgname=bughex
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Hexagonal bug strategy game for two, compatible with Hive: a port of the Mzinga engine and AI, with network play against phones and computers"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('jdk21-openjdk')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "bughex.sh"
         "bughex.desktop")
-sha256sums=('277179ba8ba89aa17d8ebd449b56ed39af5f148ba8e6372b14d79a7aaf99be53'
+sha256sums=('3556baefc2f3dfdaa559f439814a160dfff15c16d87df37031ee39c7414c6553'
             '8e8889282950e43069f86a69ace4fb3c0f1a604bb0f437d587d7b880e3735a27'
             '0e3912d301864ce83acfbc1ab8c32bb342e016467af9ebcc3722aade6e391d37')
 
@@ -32,7 +32,9 @@ build() {
 
 check() {
   cd "BugHex-$pkgver"
-  _gradle :engine:test :desktop:test
+  # The tests need no screen: without a display Java runs them headless. A DISPLAY that refuses
+  # the connection (as from some Wayland sessions) would fail every one of them instead.
+  (unset DISPLAY; _gradle :engine:test :desktop:test)
 }
 
 package() {

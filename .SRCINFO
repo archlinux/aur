@@ -1,6 +1,6 @@
 pkgbase = bughex
 	pkgdesc = Hexagonal bug strategy game for two, compatible with Hive: a port of the Mzinga engine and AI, with network play against phones and computers
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/sergiodavies/BugHex
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = bughex
 	depends = libxrender
 	depends = libxtst
 	depends = libxi
-	source = bughex-0.4.0.tar.gz::https://github.com/sergiodavies/BugHex/archive/refs/tags/v0.4.0.tar.gz
+	source = bughex-0.4.1.tar.gz::https://github.com/sergiodavies/BugHex/archive/refs/tags/v0.4.1.tar.gz
 	source = bughex.sh
 	source = bughex.desktop
-	sha256sums = 277179ba8ba89aa17d8ebd449b56ed39af5f148ba8e6372b14d79a7aaf99be53
+	sha256sums = 3556baefc2f3dfdaa559f439814a160dfff15c16d87df37031ee39c7414c6553
 	sha256sums = 8e8889282950e43069f86a69ace4fb3c0f1a604bb0f437d587d7b880e3735a27
 	sha256sums = 0e3912d301864ce83acfbc1ab8c32bb342e016467af9ebcc3722aade6e391d37
 
