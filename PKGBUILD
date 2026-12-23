@@ -1,13 +1,14 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jaoppb/cranky"
 license=('MIT')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'fontconfig' 'dbus')
-optdepends=('uwsm: for systemd session management')
+optdepends=('uwsm: for systemd session management'
+            'pulse-native-provider: volume state for the audio signal')
 makedepends=('cargo' 'pkgconf')
 # The text rendering unit tests need a font, which a clean chroot lacks.
 checkdepends=('ttf-dejavu')
@@ -15,7 +16,7 @@ checkdepends=('ttf-dejavu')
 # the Rust linker cannot read: the link fails on every lua_* symbol.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('4455ae7c8332d55bb346de7c8d2d7447750a6719d5a37d7da92637677cd8dfb8')
+sha256sums=('ea49ff0269e5fbd6e930e2fb5278bde44b1a8adb4f2292c7dbe83d03e9a24844')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
