@@ -1,13 +1,13 @@
 pkgbase = sourcetrail
 	pkgdesc = Interactive source explorer for C/C++ and Java
-	pkgver = 2026.10
+	pkgver = 2026.12
 	pkgrel = 1
 	url = https://github.com/petermost/Sourcetrail
 	arch = x86_64
 	license = GPL-3.0-only
-	makedepends = java-environment=21
-	makedepends = lld21
-	makedepends = llvm21
+	makedepends = java-environment=25
+	makedepends = lld22
+	makedepends = llvm22
 	makedepends = boost
 	makedepends = cmake
 	makedepends = git
@@ -15,8 +15,8 @@ pkgbase = sourcetrail
 	makedepends = ninja
 	makedepends = imagemagick
 	makedepends = patchelf
-	depends = clang21<22
-	depends = llvm21-libs<22
+	depends = clang22<23
+	depends = llvm22-libs<23
 	depends = hicolor-icon-theme
 	depends = libboost_filesystem.so
 	depends = libboost_locale.so
@@ -26,7 +26,7 @@ pkgbase = sourcetrail
 	depends = qt6-svg
 	depends = tinyxml
 	optdepends = java-runtime
-	source = petermost.sourcetrail::git+https://github.com/petermost/Sourcetrail.git#tag=2026.10
-	sha256sums = ce04e805adbfe54628223e0379948d3a198c65245a090e1c965f3735f0d7635e
+	source = petermost.sourcetrail::git+https://github.com/petermost/Sourcetrail.git#tag=2026.12
+	sha256sums = effb423223e6699cba2da9fc79f979d559abbdd9767bcb18dffc6dc2acc9f72c
 
 pkgname = sourcetrail
