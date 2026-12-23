@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.80 deb, resolved against core+extra 2026-12-21; license from payload copyright/metainfo (GPL-3.0-or-later)
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.83 deb, resolved against core+extra 2026-12-23; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
-pkgver=0.1.80
+pkgver=0.1.83
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -39,7 +39,8 @@ depends=('at-spi2-core'
          'zlib')
 provides=('nimbra')
 conflicts=('nimbra')
-optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+optdepends=('geoclue: org.freedesktop.GeoClue2 geolocation service for WebKit location requests'
+            'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'packagekit: org.freedesktop.PackageKit in-app system update checks'
             'power-profiles-daemon: org.freedesktop.UPower.PowerProfiles power-mode awareness'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
@@ -56,7 +57,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('8015c96fa467ee9ac89fa72bf74f64b23c96bbece256d436eca37dd98a0ae672')
+sha256sums=('c05825bae424c253877bae1354123506a65f9fcca0bf3fd2c5fe161bf4936a27')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"

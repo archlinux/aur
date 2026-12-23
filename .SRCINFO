@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.80
+	pkgver = 0.1.83
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -37,6 +37,7 @@ pkgbase = nimbra-bin
 	depends = xdg-dbus-proxy
 	depends = xz
 	depends = zlib
+	optdepends = geoclue: org.freedesktop.GeoClue2 geolocation service for WebKit location requests
 	optdepends = gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME
 	optdepends = packagekit: org.freedesktop.PackageKit in-app system update checks
 	optdepends = power-profiles-daemon: org.freedesktop.UPower.PowerProfiles power-mode awareness
@@ -53,7 +54,7 @@ pkgbase = nimbra-bin
 	optdepends = hunspell-en_us: English (US) dictionary for the WebKit enchant hunspell spellchecker
 	provides = nimbra
 	conflicts = nimbra
-	source = nimbra_0.1.80_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.80/nimbra_0.1.80_amd64.deb
-	sha256sums = 8015c96fa467ee9ac89fa72bf74f64b23c96bbece256d436eca37dd98a0ae672
+	source = nimbra_0.1.83_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.83/nimbra_0.1.83_amd64.deb
+	sha256sums = c05825bae424c253877bae1354123506a65f9fcca0bf3fd2c5fe161bf4936a27
 
 pkgname = nimbra-bin
