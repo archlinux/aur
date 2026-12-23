@@ -12,7 +12,7 @@ pkgbase = publii-git
 	makedepends = gendesk
 	makedepends = jq
 	makedepends = imagemagick
-	depends = electron43
+	depends = electron45
 	provides = publii=v.0.48.4.build.17606
 	conflicts = publii
 	source = publii.git::git+https://github.com/GetPublii/Publii.git

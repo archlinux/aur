@@ -2,7 +2,7 @@
 pkgname=publii-git
 _pkgname=Publii
 pkgver=v.0.48.4.build.17606.r0.g1300048
-_electronversion=43
+_electronversion=45
 _nodeversion=24
 pkgrel=1
 pkgdesc="The most intuitive Static Site CMS designed for SEO-optimized and privacy-focused websites."
