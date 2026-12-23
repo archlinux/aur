@@ -1,6 +1,6 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 pkgname=recursh-bin
-pkgver=0.0.3
+pkgver=0.0.4
 pkgrel=1
 pkgdesc='Local encrypted shell history with Indicis search (prebuilt binary)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('recursh' 'recursh-git')
 options=('!strip' '!debug')
 _archive="recursh-cli-${CARCH}-unknown-linux-gnu"
 source=("recursh-$pkgver-$CARCH.tar.xz::$url/releases/download/v$pkgver/$_archive.tar.xz")
-sha256sums=('5676ec1a960e424365b4a851eaee6996d195fded5331b145df240f187a727afe')
+sha256sums=('4fb597c7e27645e9de20ffffa4508d4dcd0c584076c4cad7242fc8ca16475bd2')
 
 package() {
     cd "$srcdir/$_archive"
