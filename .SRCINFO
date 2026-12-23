@@ -1,6 +1,6 @@
 pkgbase = xzram
 	pkgdesc = Cross-distro Linux swap management (zram, swap files, sysctl tuning)
-	pkgver = 0.7.16
+	pkgver = 0.7.17
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/XZram
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = xzram
 	makedepends = systemd
 	makedepends = util-linux
 	conflicts = uq<0.3.41
-	source = XZram-0.7.16.tar.gz::https://github.com/asafelobotomy/XZram/archive/refs/tags/v0.7.16.tar.gz
-	sha256sums = 54eb5f9029a36f507c2a3756b40c0a5656f23e7032d0d256b130b122bb2a35ba
+	source = XZram-0.7.17.tar.gz::https://github.com/asafelobotomy/XZram/archive/refs/tags/v0.7.17.tar.gz
+	sha256sums = d3f7c7082047a513b2b6a4b0c59adfa9af68e73f0f2e3dd4730873ae2cb8c01d
 
 pkgname = xzram
 	pkgdesc = CLI, helper, and D-Bus daemon for Linux swap management
@@ -30,6 +30,6 @@ pkgname = xzram
 
 pkgname = xzram-gui
 	pkgdesc = Qt6 GUI for XZram swap management
-	depends = xzram=0.7.16-1
+	depends = xzram=0.7.17-1
 	depends = qt6-base
 	depends = hicolor-icon-theme
