@@ -1,6 +1,6 @@
 pkgbase = sway-title-animator
 	pkgdesc = Animated Unicode titlebars for Sway
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://entire.com/et/marang/sway-title-animator
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sway-title-animator
 	makedepends = go>=1.26.10
 	depends = sway
 	options = !debug
-	source = sway-title-animator-0.11.1.tar.gz::https://get.izoone.com/sway-title-animator/v0.11.1/sway-title-animator-9df0f8d31ada4f365c69d2b79b137ab051a5b4a3.tar.gz
-	sha256sums = 4b35a192679fd53845a60295627482709eb70706f91a3c0601ca35979b2bdd96
+	source = sway-title-animator-0.12.0.tar.gz::https://get.izoone.com/sway-title-animator/v0.12.0/sway-title-animator-b96b18b498df0d340164a98b68b81dd665b20ffc.tar.gz
+	sha256sums = e88f6a01334b2031a64158c447a2a7cfc8fc5fb3aaef5c470f698e305f8ca203
 
 pkgname = sway-title-animator

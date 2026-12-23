@@ -3,7 +3,7 @@
 # pushed version tag, resets pkgrel to 1, verifies the resulting source, and
 # builds it before push.
 pkgname=sway-title-animator
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Animated Unicode titlebars for Sway"
 arch=('x86_64' 'aarch64')
@@ -12,14 +12,14 @@ license=('MIT')
 depends=('sway')
 makedepends=('go>=1.26.10')
 options=('!debug')
-source=("sway-title-animator-$pkgver.tar.gz::https://get.izoone.com/sway-title-animator/v$pkgver/sway-title-animator-9df0f8d31ada4f365c69d2b79b137ab051a5b4a3.tar.gz")
-sha256sums=('4b35a192679fd53845a60295627482709eb70706f91a3c0601ca35979b2bdd96')
+source=("sway-title-animator-$pkgver.tar.gz::https://get.izoone.com/sway-title-animator/v$pkgver/sway-title-animator-b96b18b498df0d340164a98b68b81dd665b20ffc.tar.gz")
+sha256sums=('e88f6a01334b2031a64158c447a2a7cfc8fc5fb3aaef5c470f698e305f8ca203')
 
 _go_build_flags=(-buildmode=pie -trimpath -buildvcs=false -mod=readonly -modcacherw)
 _go_ldflags=(-s -w -buildid=)
 
 build() {
-  cd "sway-title-animator-9df0f8d31ada4f365c69d2b79b137ab051a5b4a3"
+  cd "sway-title-animator-b96b18b498df0d340164a98b68b81dd665b20ffc"
   if [[ -d cmd/sway-session ]]; then
     printf '%s\n' 'This animator-only recipe requires split source (v0.10.0 or newer).' 'Use the released v0.9.3 recipe for the combined package, or wait for the v0.10.0 metadata sync.' >&2
     return 1
@@ -32,7 +32,7 @@ build() {
 }
 
 check() {
-  cd "sway-title-animator-9df0f8d31ada4f365c69d2b79b137ab051a5b4a3"
+  cd "sway-title-animator-b96b18b498df0d340164a98b68b81dd665b20ffc"
   export GOCACHE="$srcdir/go-build"
   export GOMODCACHE="$srcdir/go-mod"
   export GOTOOLCHAIN=local
@@ -41,7 +41,7 @@ check() {
 }
 
 package() {
-  cd "sway-title-animator-9df0f8d31ada4f365c69d2b79b137ab051a5b4a3"
+  cd "sway-title-animator-b96b18b498df0d340164a98b68b81dd665b20ffc"
   install -Dm755 sway-title-animator "$pkgdir/usr/bin/sway-title-animator"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
