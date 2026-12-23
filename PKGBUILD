@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-dux-niri-git
-pkgver=r147.abb38cb
+pkgver=r188.23b2513
 pkgrel=1
 pkgdesc="Shorin Dux Shell (DMS) Niri desktop environment (Core Configs & Installer)"
 arch=('any')
@@ -27,7 +27,7 @@ optdepends=(
     'file-roller: Archive manager' 'gnome-keyring: Keyring service' 'gst-plugins-base: GStreamer'
     'gst-plugins-good: GStreamer' 'gst-libav: GStreamer' 'nautilus: File manager'
     'xdg-desktop-portal-gtk: GTK portal' 'thunar: File manager' 'tumbler: Thumbnail service'
-    'poppler-glib: PDF rendering' 'thunar-archive-plugin: Thunar plugin' 'thunar-volman: Thunar volume manager'
+    'poppler-glib: PDF rendering' 'thunar-archive-plugin: Thunar plugin' 'thunar-smart-actions-git: Thunar context menu' 'thunar-volman: Thunar volume manager'
     'gvfs-mtp: MTP support' 'gvfs-gphoto2: PTP support' 'webp-pixbuf-loader: WebP support' 'libgsf: File format support'
     'kitty: Terminal emulator' 'xdg-terminal-exec: XDG terminal' 'bat: Cat clone' 'fuzzel: App launcher'
     'wf-recorder: Screen recorder' 'wl-screenrec-git: Screen recorder' 'ttf-jetbrains-maple-mono-nf-xx-xx: Custom font'
