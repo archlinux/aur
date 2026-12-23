@@ -1,12 +1,12 @@
 # Maintainer: robertfoster
 pkgname=rayfish
 pkgver=0.5.23 # renovate: datasource=github-releases depName=rayfish/rayfish
-pkgrel=1
+pkgrel=2
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rayfish/rayfish"
 license=('MPL-2.0')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('rust' 'cargo')
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
