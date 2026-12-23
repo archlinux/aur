@@ -1,14 +1,19 @@
 pkgbase = shadowtube
 	pkgdesc = A YouTube shadowban detection program.
-	pkgver = 1.1.4
+	pkgver = 1.1.5
 	pkgrel = 1
 	url = https://github.com/danehobrecht/shadowtube
 	arch = any
 	license = GPL
 	depends = python>=3.7.3 
-	depends = python-pip
+	depends = python-lxml
+	depends = python-stem
+	depends = python-pysocks
+	depends = python-requests
+	depends = python-cssselect
+	depends = yt-dlp
 	depends = torbrowser-launcher
-	source = https://github.com/danehobrecht/shadowtube/archive/refs/tags/1.1.4.tar.gz
-	sha256sums = fa95ecbbc677aa08865465fb7230e9686d100da3d3b0e7756aa18c895f116a27
+	source = https://github.com/danehobrecht/shadowtube/archive/refs/tags/1.1.5.tar.gz
+	sha256sums = 80dcfc172a3850f9270ff61e973671e97c0de4bcb3fd93455d72940fc7453d53
 
 pkgname = shadowtube
