@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=SPOTlight
-_pkgver=1.18.0
+_pkgver=1.18.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -53,8 +53,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d3d1fe775cd3233f7e1fe1232cb93ac6')
-b2sums=('b4b02c06a170c7fb384fa289d4b8831b75b37ee36390b3cfac6a082bb9053e0f439a65051c1911dd405895ae6c94f11d1cf4b6a6d415263b7b832a8ef6558563')
+md5sums=('7098dc7966d12aef96ffba7c242c7539')
+b2sums=('0f415f234f466aa7c296790eb91ac3eb13ce6979c6aeba44466f52bdb105fad570fd20afed43f0c851ba0ac83b45984320f8bac1e871e5984eef1f30cd3446bf')
 
 build() {
   mkdir build
