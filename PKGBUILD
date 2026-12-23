@@ -15,6 +15,9 @@ sha256sums=('ace8bae7830aabf8e9c78afd3e6b895851b0672d02b7f682981e0da1bdfc5fd0')
 
 prepare() {
   cd mediapy-1.2.7
+  # The generic h264 encoder may select Rockchip hardware in ffmpeg-full.
+  # Preserve explicitly named encoders, including hardware backends.
+  sed -i 's/^              self\.codec,$/              "libx264" if self.codec == "h264" else self.codec,/' mediapy/__init__.py
   # FFmpeg 9 replaced -vsync with per-output -fps_mode.
   sed -i "/'-vsync',/{s/-vsync/-fps_mode/;n;s/'0'/'passthrough'/;}" mediapy/__init__.py
   # Pass homogeneous 16-bit grayscale videos directly to FFmpeg. Expanding
