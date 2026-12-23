@@ -3,7 +3,7 @@
 
 _pkgname=camelot
 pkgname="python-${_pkgname}"
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='A Python library to extract tabular data from PDFs'
 arch=('any')
@@ -33,7 +33,7 @@ makedepends=(
 )
 
 source=("${_pkgname}-${pkgver}.tar.gz::$url/archive/v${pkgver}.tar.gz")
-sha512sums=('047d5723a76c018a7484ba9d763f803980e6fd530001920625a88f4148f6e2a31edbdd1d601df8f13010aabc4b28196a5fcb1ed2701188928f028efd6617dca3')
+sha512sums=('c0fcacd11f8be22ce872c3b7208cf0069a98ee8d5cf280c0196e1229a51fd8ea9669ce6bab9e023976bfa3cb6c2976f7e44f142b2a25981a529ee3630b56f01c')
 
 build() {
   cd "${_pkgname}-${pkgver}"
