@@ -1,6 +1,6 @@
 pkgbase = fortune-mod-origin
 	pkgdesc = Cosmological, philosophical, scientific, and literary dimensions of existence for fortune-mod
-	pkgver = 1.0.1
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://gitlab.com/bodhi.zazen/origin
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = fortune-mod-origin
 	depends = python
 	depends = tk
 	optdepends = zenity: alternative plain-text dialog frontend
-	source = fortune-mod-origin-1.0.1.tar.gz::https://gitlab.com/bodhi.zazen/origin/-/archive/v1.0.1/origin-v1.0.1.tar.gz
-	sha256sums = 430ecab78690e585556d09a3665d4f263b441a9a638f4eee128ddcb38e1fca23
+	source = fortune-mod-origin-1.0.3.tar.gz::https://gitlab.com/bodhi.zazen/origin/-/archive/v1.0.3/origin-v1.0.3.tar.gz
+	sha256sums = 97d26ae3f47143e6b417ea968ea909373e2bfaa0afc23f7ca9538bd41b2ac771
 
 pkgname = fortune-mod-origin
