@@ -6,8 +6,8 @@
 # images need.
 
 pkgname=aurcache-worker
-pkgver=0.6.0
-pkgrel=4
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="Remote build worker for AURCache"
 # armv7h is deliberately absent: its cross toolchain is not in Arch's official
 # repositories, only aarch64's is. Adding it means the AUR toolchain or an
@@ -49,10 +49,10 @@ install=aurcache-worker.install
 # with !strip it produces nothing but an empty /usr/src/debug the package would
 # then own for no reason.
 options=(!strip !lto !debug)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
+sha256sums=('41811e26cb0825a8a340b3fe8b136dd4ae3e95ec9380819481aadf03cfc39875')
 
-_srcdir="AURCache-$pkgver"
+_srcdir="AURCache-$pkgname-v$pkgver"
 
 prepare() {
     cd "$_srcdir/backend"

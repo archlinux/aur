@@ -1,7 +1,7 @@
 pkgbase = aurcache-worker
 	pkgdesc = Remote build worker for AURCache
-	pkgver = 0.6.0
-	pkgrel = 4
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/Lukas-Heiligenbrunner/AURCache
 	install = aurcache-worker.install
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = aurcache-worker
 	options = !debug
 	backup = etc/aurcache/worker.env
 	backup = etc/aurcache/sandbox-protected
-	source = aurcache-worker-0.6.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c
+	source = aurcache-worker-0.7.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/aurcache-worker-v0.7.0.tar.gz
+	sha256sums = 41811e26cb0825a8a340b3fe8b136dd4ae3e95ec9380819481aadf03cfc39875
 
 pkgname = aurcache-worker
