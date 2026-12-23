@@ -1,0 +1,22 @@
+pkgbase = chromium-extension-atria-rc
+	pkgdesc = Minimal new tab page for Chromium, Chrome and Brave with sandboxed plugins (pre-release)
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/Panahifarah/atria
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	makedepends = chromium
+	makedepends = nodejs
+	makedepends = npm
+	optdepends = chromium: browser to use the extension in
+	optdepends = google-chrome: browser to use the extension in
+	optdepends = brave: browser to use the extension in
+	provides = chromium-extension-atria=0.4.2
+	conflicts = chromium-extension-atria
+	source = chromium-extension-atria-rc-0.4.2.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.4.2.tar.gz
+	source = atria.pem
+	sha256sums = d6cd6b41abb936a24b51aeead73fded697ff335c71336e1913728d6eea4f5555
+	sha256sums = 52451bdc0d713cc97b5113af6fec0341d8ffee56d80bf86962c288395831b144
+
+pkgname = chromium-extension-atria-rc
