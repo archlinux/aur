@@ -1,6 +1,6 @@
 pkgbase = python-pyxel
 	pkgdesc = Retro game development environment
-	pkgver = 3.0.6
+	pkgver = 3.0.8
 	pkgrel = 1
 	url = https://github.com/kitao/pyxel
 	arch = i686
@@ -17,7 +17,7 @@ pkgbase = python-pyxel
 	depends = sdl2
 	optdepends = pyinstaller
 	options = !debug
-	source = pyxel-3.0.6.tar.gz::https://github.com/kitao/pyxel/archive/v3.0.6.tar.gz
-	sha256sums = 247ca2e5a7ea5cdab5f813d0a3dd7c32bf4c91ade404e915a33831cf932a9cbd
+	source = pyxel-3.0.8.tar.gz::https://github.com/kitao/pyxel/archive/v3.0.8.tar.gz
+	sha256sums = 66d8064542ec67efc8b16a09d8518d1c6c2b32dcd27446fa99b87930897597ba
 
 pkgname = python-pyxel
