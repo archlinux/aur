@@ -1,7 +1,7 @@
 # Maintainer: adityaphra <aditya.phra@gmail.com>
 
 pkgname="sing-box-bin"
-pkgver="1.14.10"
+pkgver="1.14.11"
 pkgrel="1"
 pkgdesc="The universal proxy platform (binary version)"
 provides=("sing-box")
@@ -17,9 +17,9 @@ _github_url="https://github.com/SagerNet/sing-box"
 source_x86_64=("sing-box_${pkgver}_linux_x86_64.pkg.tar.zst::$_github_url/releases/download/v$pkgver/sing-box_${pkgver}_linux_x86_64.pkg.tar.zst")
 source_armv7h=("sing-box_${pkgver}_linux_armv7h.pkg.tar.zst::$_github_url/releases/download/v$pkgver/sing-box_${pkgver}_linux_armv7hl.pkg.tar.zst")
 source_aarch64=("sing-box_${pkgver}_linux_aarch64.pkg.tar.zst::$_github_url/releases/download/v$pkgver/sing-box_${pkgver}_linux_aarch64.pkg.tar.zst")
-sha256sums_x86_64=('23cb6f5e4b32d6bb600dcfe68c245144c025d56f45bde7d764c8af14a0bb4269')
-sha256sums_armv7h=('9e4deab11c18c26b2a3811aab3892acfbdc5adc3f481fa1643cf47ac063c982f')
-sha256sums_aarch64=('9e73730208f3892dfbd014f93eb94417d2632284c42fd7f7b192151b3086e65c')
+sha256sums_x86_64=('0b9f31fcd99a52eef192f5ae19b96fef65cfb716907a589f4688618e0dae5ddb')
+sha256sums_armv7h=('7352370b24f6f9f699ccb32e5658bb35504c1ebc14308e9bb711f92e3d06f0e9')
+sha256sums_aarch64=('02daff546dee3f6e6e9d16cdb0a0a78376e6eefe348a6ec194ca3e949f4bfed4')
 noextract=("${source_x86_64[@]%%::*}" "${source_armv7h[@]%%::*}" "${source_aarch64[@]%%::*}")
 
 package() {
