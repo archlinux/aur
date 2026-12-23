@@ -1,14 +1,14 @@
 pkgbase = rice-proto
 	pkgdesc = Sans-IO implementation of the ICE (RFC8445) protocol, with a C API
 	pkgver = 0.4.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ystreet/librice
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0
 	makedepends = cargo-c
 	makedepends = rust
-	depends = gcc-libs
+	depends = libgcc
 	depends = openssl
 	options = !lto
 	source = https://static.crates.io/crates/rice-proto/rice-proto-0.4.3.crate

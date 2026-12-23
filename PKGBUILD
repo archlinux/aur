@@ -2,12 +2,12 @@
 
 pkgname=rice-proto
 pkgver=0.4.3 # renovate: datasource=crate depName=rice-proto
-pkgrel=1
+pkgrel=2
 pkgdesc="Sans-IO implementation of the ICE (RFC8445) protocol, with a C API"
 arch=('x86_64')
 url="https://github.com/ystreet/librice"
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'openssl')
+depends=('libgcc' 'openssl')
 makedepends=('cargo-c' 'rust')
 options=(!lto)
 source=(
