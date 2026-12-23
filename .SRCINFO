@@ -1,0 +1,14 @@
+pkgbase = ya-gt-git
+	pkgdesc = YA-GT: spotting of a callsign, LoTW, QLog, and UDP decodes on a layered map. By Costantino Cerrotta, IC8TEM. (precompiled)
+	pkgver = 1.4.1
+	pkgrel = 1
+	url = https://github.com/ic8tem/YA-GT
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = ya-gt
+	conflicts = ya-gt
+	options = !strip
+
+pkgname = ya-gt-git
