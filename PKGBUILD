@@ -1,6 +1,6 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.22.1
+pkgver=2026.12.24.1
 pkgrel=1
 pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('148ecd3853a1ad4f460074de468ba95f731bb615b77aa215b58148f31f409804')
+sha256sums=('a5f975f8d8658654d05becfa417d1b1f1e65a6e8488a6670b6109a079fcdc5d8')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
@@ -51,7 +51,7 @@ package() {
     install -Dm755 runtime/lib/libspice2tux-pcsc-filter.so "$root/runtime/lib/libspice2tux-pcsc-filter.so"
     install -Dm644 runtime/alsa.conf "$root/runtime/alsa.conf"
     local dll
-    for dll in SpicePipeWireASIO.dll dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll; do
+    for dll in SpicePipeWireASIO.dll dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll SpiceTouch.dll; do
         install -Dm755 "runtime/plugins/$dll" "$root/runtime/plugins/$dll"
     done
     install -Dm755 runtime/plugins/record/nvEncodeAPI64.dll \
@@ -71,7 +71,7 @@ Type=Application
 Name=Spice2Tux
 GenericName=spice2x Launcher
 Comment=Run spice2x arcade games on Linux
-Exec=/usr/bin/spice2tux --setup
+Exec=/usr/bin/spice2tux
 Icon=$_id
 Categories=Game;
 Keywords=spice2x;arcade;bemani;iidx;sdvx;popn;wine;pipewire;

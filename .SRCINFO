@@ -1,6 +1,6 @@
 pkgbase = spice2tux-bin
 	pkgdesc = Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)
-	pkgver = 2026.12.22.1
+	pkgver = 2026.12.24.1
 	pkgrel = 1
 	url = https://github.com/OffbeatDX/spice2tux
 	arch = x86_64
@@ -24,11 +24,11 @@ pkgbase = spice2tux-bin
 	optdepends = cabextract: DirectX June 2010 cabinet extraction
 	optdepends = kdialog: native KDE folder picker and error dialogs
 	optdepends = zenity: native GTK folder picker and error dialogs
-	provides = spice2tux=2026.12.22.1
+	provides = spice2tux=2026.12.24.1
 	conflicts = spice2tux
 	options = !strip
 	options = !debug
-	source = https://github.com/OffbeatDX/spice2tux/releases/download/v2026.12.22.1/spice2tux-2026.12.22.1-linux-x86_64.tar.gz
-	sha256sums = 148ecd3853a1ad4f460074de468ba95f731bb615b77aa215b58148f31f409804
+	source = https://github.com/OffbeatDX/spice2tux/releases/download/v2026.12.24.1/spice2tux-2026.12.24.1-linux-x86_64.tar.gz
+	sha256sums = a5f975f8d8658654d05becfa417d1b1f1e65a6e8488a6670b6109a079fcdc5d8
 
 pkgname = spice2tux-bin
