@@ -1,7 +1,7 @@
 pkgbase = compress-pdf-bin
 	pkgdesc = A simple tool that allows you to compress PDF files (prebuilt release)
 	pkgver = 3.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/itsfoss/compress-pdf
 	arch = any
 	license = GPL-3.0-only
@@ -13,6 +13,7 @@ pkgbase = compress-pdf-bin
 	depends = bash
 	depends = libadwaita
 	depends = hicolor-icon-theme
+	depends = ghostscript
 	conflicts = compress-pdf
 	conflicts = compress-pdf-git
 	source = https://github.com/itsfoss/compress-pdf/releases/download/v3.0.0/compress-pdf_3.0.0_all.deb
