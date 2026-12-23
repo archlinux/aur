@@ -62,6 +62,16 @@ ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true
 LockPersonality=true
+SystemCallArchitectures=native
+# The server needs sockets of four families, its own files and /proc/self. A call outside
+# the filter fails with EPERM instead of killing the process (the admin step's lchown).
+# The +-prefixed seal step runs outside the sandbox, as root.
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=true
+ProtectProc=invisible
 
 [Install]
 WantedBy=multi-user.target
