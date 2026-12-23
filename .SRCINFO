@@ -1,6 +1,6 @@
 pkgbase = sokuji-bin
 	pkgdesc = Real-time two-way speech translation for bilingual meetings — auto-detects the spoken language and translates both directions, cloud or fully offline on-device.
-	pkgver = 0.59.0
+	pkgver = 0.59.1
 	pkgrel = 1
 	url = https://sokuji.kizuna.ai/
 	arch = aarch64
@@ -9,15 +9,15 @@ pkgbase = sokuji-bin
 	makedepends = imagemagick
 	depends = electron44
 	depends = vulkan-icd-loader
-	provides = sokuji=0.59.0
+	provides = sokuji=0.59.1
 	conflicts = sokuji
 	source = sokuji.js
 	source = sokuji.sh
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
-	source_aarch64 = sokuji-0.59.0-aarch64.deb::https://github.com/kizuna-ai-lab/sokuji/releases/download/v0.59.0/sokuji_0.59.0_arm64.deb
-	sha256sums_aarch64 = b4e3d90445475241d32c08579f9aa0dbfcbe89c935075bcd8b086b8f73937599
-	source_x86_64 = sokuji-0.59.0-x86_64.deb::https://github.com/kizuna-ai-lab/sokuji/releases/download/v0.59.0/sokuji_0.59.0_amd64.deb
-	sha256sums_x86_64 = d9c1a62974853a59d1294332d04315364c68318b553a29ba583932fd46103f3a
+	source_aarch64 = sokuji-0.59.1-aarch64.deb::https://github.com/kizuna-ai-lab/sokuji/releases/download/v0.59.1/sokuji_0.59.1_arm64.deb
+	sha256sums_aarch64 = 78a75121a957f40463ed094cebe66650b37fa7efeed681040f65c4ebe9285e29
+	source_x86_64 = sokuji-0.59.1-x86_64.deb::https://github.com/kizuna-ai-lab/sokuji/releases/download/v0.59.1/sokuji_0.59.1_amd64.deb
+	sha256sums_x86_64 = 108787b48fca3824addd289a1ace8167d00f2f26093bc69193cf4e402b53446a
 
 pkgname = sokuji-bin
