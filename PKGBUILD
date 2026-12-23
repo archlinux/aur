@@ -1,6 +1,6 @@
 # Maintainer: Roy <roymedina@me.com>
 pkgname=observer-ai
-pkgver=3.3.5
+pkgver=3.4.2
 pkgrel=1
 pkgdesc="Observer - AI-powered application built with Tauri"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup' 'pango' 'webkit2gtk-4.1' 'openssl-3')
 makedepends=('git' 'openssl-3' 'libappindicator-gtk3' 'librsvg' 'cargo' 'pnpm' 'nodejs' 'cargo-tauri' 'clang')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Roy3838/Observer/archive/v$pkgver.tar.gz")
-sha256sums=('b7c9ac19c1f78445c3a7d72de0c794127cb42a2315610ca1485f2493a79caac1')
+sha256sums=('48e5579739cee4039c2f34365674924286e787a20a82cd24e736393b035b7934')
 
 prepare() {
     cd "$srcdir/Observer-$pkgver/app"
@@ -64,7 +64,7 @@ build() {
 package() {
     cd "$srcdir/Observer-$pkgver"
     # Install the binaries
-    install -Dm755 "app/desktop/target/release/app" "$pkgdir/usr/bin/observer-ai"
+    install -Dm755 "app/desktop/target/release/observer" "$pkgdir/usr/bin/observer-ai"
     install -Dm755 "cli/target/release/observe" "$pkgdir/usr/bin/observe"
     
     # Install the static files that Tauri expects

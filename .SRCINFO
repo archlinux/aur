@@ -1,6 +1,6 @@
 pkgbase = observer-ai
 	pkgdesc = Observer - AI-powered application built with Tauri
-	pkgver = 3.3.5
+	pkgver = 3.4.2
 	pkgrel = 1
 	url = https://github.com/Roy3838/Observer
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = observer-ai
 	depends = pango
 	depends = webkit2gtk-4.1
 	depends = openssl-3
-	source = observer-ai-3.3.5.tar.gz::https://github.com/Roy3838/Observer/archive/v3.3.5.tar.gz
-	sha256sums = b7c9ac19c1f78445c3a7d72de0c794127cb42a2315610ca1485f2493a79caac1
+	source = observer-ai-3.4.2.tar.gz::https://github.com/Roy3838/Observer/archive/v3.4.2.tar.gz
+	sha256sums = 48e5579739cee4039c2f34365674924286e787a20a82cd24e736393b035b7934
 
 pkgname = observer-ai
