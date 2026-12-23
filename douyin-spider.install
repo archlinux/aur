@@ -6,17 +6,22 @@ post_install() {
 ==>      (log in to www.douyin.com, copy the full cookie from any
 ==>       /aweme/v1/web/ request — it must contain UIFID).
 ==>
-==>   2. Interactive shell (auth preloaded, ready to call DouyinAPI):
-==>        douyin-spider
+==>   2. CLI usage:
+==>        douyin-spider --help
+==>        douyin-spider search-user "周杰伦" --num 10
+==>        douyin-spider search-work "美食" --num 20 --sort 1
+==>        douyin-spider user-info "https://www.douyin.com/user/xxx"
+==>        douyin-spider comments "https://www.douyin.com/video/xxx"
+==>        douyin-spider-live <直播间ID>
 ==>
-==>   3. Run your own script (with env preloaded):
-==>        douyin-spider -- my_script.py
-==>
-==>   4. Live-room monitor (writes archives to CWD):
-==>        cd ~/douyin-live && douyin-spider-live <live_id>
+==>   3. Output options:
+==>        --output json     print JSON to stdout (default)
+==>        --output excel    save to Excel in data dir
+==>        --output media    download media files
+==>        --output all      save Excel + download media
 ==>
 ==> Data directory: ~/.local/share/douyin-spider/ by default.
-==>   Override: DY_DATA_DIR=/path/to/dir douyin-spider
+==>   Override: --data-dir /path/to/dir or DY_DATA_DIR=/path/to/dir
 EOF
 }
 
