@@ -1,6 +1,6 @@
 pkgbase = wallapop-cli-bin
 	pkgdesc = Terminal CLI for Wallapop
-	pkgver = 0.6.1
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/Microck/wallapop-cli
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = wallapop-cli-bin
 	conflicts = wallapop-cli
 	provides = wallapop-cli
 	arch = aarch64
-	source_aarch64 = wallapop-cli-bin_0.6.1_aarch64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v0.6.1/wallapop_0.6.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6063edec05e27538481584bb6e545eb7e847df3c9b35a902d411e76733d14f52
+	source_aarch64 = wallapop-cli-bin_0.7.0_aarch64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v0.7.0/wallapop_0.7.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 136381ae71cfce0c4a6b853294515ae7bf5f9e05367fab59a9c2ac2bc0695b32
 	arch = x86_64
-	source_x86_64 = wallapop-cli-bin_0.6.1_x86_64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v0.6.1/wallapop_0.6.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0e67693f97d9a6d74a9ee031d2c07b3add6f49a2b1d6ff74f6331958bfccb932
+	source_x86_64 = wallapop-cli-bin_0.7.0_x86_64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v0.7.0/wallapop_0.7.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = b4bf669bef9596f2fdb82ad555da561da24c44af7d5203d51e870601ac7135de
 	
 pkgname = wallapop-cli-bin

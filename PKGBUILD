@@ -2,7 +2,7 @@
 # Maintainer: Microck <microck at users dot noreply dot github dot com>
 
 pkgname='wallapop-cli-bin'
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Terminal CLI for Wallapop'
 url='https://github.com/Microck/wallapop-cli'
@@ -13,10 +13,10 @@ conflicts=('wallapop-cli')
 depends=('ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v${pkgver}/wallapop_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('6063edec05e27538481584bb6e545eb7e847df3c9b35a902d411e76733d14f52')
+sha256sums_aarch64=('136381ae71cfce0c4a6b853294515ae7bf5f9e05367fab59a9c2ac2bc0695b32')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/wallapop-cli/releases/download/v${pkgver}/wallapop_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('0e67693f97d9a6d74a9ee031d2c07b3add6f49a2b1d6ff74f6331958bfccb932')
+sha256sums_x86_64=('b4bf669bef9596f2fdb82ad555da561da24c44af7d5203d51e870601ac7135de')
 
 package() {
   install -Dm755 "./wallapop" "${pkgdir}/usr/bin/wallapop"
