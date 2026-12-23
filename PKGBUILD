@@ -1,6 +1,6 @@
 # Maintainer: Igor Kalicinski <igorkalicinski@gmail.com>
 pkgname=twig-bin
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Lightweight Git GUI with native Wayland support — lighter than the rest"
 arch=('x86_64')
