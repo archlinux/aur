@@ -1,0 +1,18 @@
+pkgbase = thermite-bin
+	pkgdesc = Infrastructure as code for agents
+	pkgver = 0.0.7
+	pkgrel = 1
+	url = https://github.com/anomalyco/thermite
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = thermite
+	conflicts = thermite
+	options = !strip
+	options = !debug
+	source_x86_64 = thermite-0.0.7-linux-x64.tar.gz::https://anoma.ly/release/thermite/files/bf7acb442f743f5ea8040ac7525b4f660af12f13437eac268d9e4c0cc311e3ea/thermite-linux-x64.tar.gz
+	sha256sums_x86_64 = bf7acb442f743f5ea8040ac7525b4f660af12f13437eac268d9e4c0cc311e3ea
+	source_aarch64 = thermite-0.0.7-linux-arm64.tar.gz::https://anoma.ly/release/thermite/files/179e11edc7fb3a52c0ce998f90e09bf2a2dfbbbab8e293e291f7b854c3d7008e/thermite-linux-arm64.tar.gz
+	sha256sums_aarch64 = 179e11edc7fb3a52c0ce998f90e09bf2a2dfbbbab8e293e291f7b854c3d7008e
+
+pkgname = thermite-bin
