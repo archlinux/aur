@@ -2,7 +2,7 @@
 # Installs the prebuilt matinee binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-matinee-bin
 _app=matinee
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A video and audio player: every format mpv plays, resume, subtitles and keyboard control (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-matinee')
 conflicts=('soroi-matinee')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('cb33a43d1ad8d33fff999354d027fbf0667b4f1a4c67a068e9735a18c4ffb4dd')
+sha256sums_x86_64=('5ec0642e73cbea4ccb8f42578c692f94b88d9a83a314a59ef2d94535bcaa8758')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
