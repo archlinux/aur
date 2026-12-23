@@ -2,7 +2,7 @@
 
 pkgname=minimax-code
 _pkgname='@minimax-ai/code'
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 # upstream optionalDependencies pin
 _better_sqlite3_ver=12.11.1
