@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=deer-flow-git
-pkgver=2.0_m1_rc0.r2101.ba864112a
+pkgver=2.2.0_rc0.r5532.18113de7
 pkgrel=1
 pkgdesc="Deep Exploration and Efficient Research Flow — an open-source super agent harness by ByteDance"
 arch=('any')
