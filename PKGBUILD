@@ -3,7 +3,7 @@
 pkgname=python-torrent-tool
 _name=${pkgname#python-}
 _name=${_name//-/_}
-pkgver=0.0.4.3
+pkgver=0.0.5
 pkgrel=1
 epoch=
 pkgdesc="torrent tool."
@@ -25,7 +25,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('8d15c3495ff03cee6783bab38685088eae17b8a5c98527fb40aef38dca2852f1')
+sha256sums=('147358c1c7569d45c4c7fcf3c3c4feb3e1a74e3f10d91fbe45d4712ed0831acc')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
