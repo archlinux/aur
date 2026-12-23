@@ -1,0 +1,19 @@
+pkgbase = moth-os
+	pkgdesc = MOTH OS: bare-metal x86-64 OS in pure MOSS (Root kernel + Lichen OS + Spore 2.0 compositor + Canopy DE)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/mahoraga-language
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = python>=3.12
+	depends = bash
+	depends = moss-language>=0.5.0
+	optdepends = qemu-system-x86: boot MOTH OS Canopy DE live via moth-os-qemu
+	optdepends = grub: build bare-metal GPT and Live ISO images
+	optdepends = xorriso: build Live ISO images
+	options = !strip
+	options = !debug
+	source = https://gitlab.com/Bingusfan360/mahoraga-language/-/archive/v0.5.0/mahoraga-language-v0.5.0.tar.gz
+	sha256sums = 56af86d29e0e28bda025a0cdbbe9956f20990366982f0dd8d399a3ff0cb35aa5
+
+pkgname = moth-os
