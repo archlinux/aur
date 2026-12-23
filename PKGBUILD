@@ -1,7 +1,7 @@
 # Maintainer: Petrov Vlad <petrov.vlad@ya.ru>
 
 pkgname=fb2cng
-pkgver=2.1.2
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Unified converter of FB2 files to EPUB2/3, KEPUB, AZW3, AZW8/KFX, PDF, TXT/MD"
 arch=('x86_64' 'aarch64' 'i686')
@@ -14,7 +14,7 @@ conflicts=('fb2converter-bin')
 options=('!lto')
 
 source=("git+https://github.com/rupor-github/fb2cng.git#tag=v${pkgver}")
-sha256sums=('5fe1f8888855652609373d1da746093706015a9c4c82cc1bde111eecd525c676')
+sha256sums=('875a0b13f4d266ea1654dadbca1ff26c774bef389ca0f9b4b8520572128eaea6')
 
 prepare() {
  cd "$pkgname"
