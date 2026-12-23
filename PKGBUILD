@@ -7,7 +7,7 @@ _archive_preffix=matchmaker
 pkgname=${_pkgname}-bin
 pkgdesc="systemd TUI and CLI"
 
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -28,11 +28,11 @@ source=("COMPLETION-${pkgver}.zsh::${_urlraw}/assets/completions/_${_execname}"
 		"COMPLETION-${pkgver}.fish::${_urlraw}/assets/completions/${_execname}.fish")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_archive_preffix}-${_pkgname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_archive_preffix}-${_pkgname}-${_barch[1]}.tar.xz")
-sha256sums=('f8f294cf30ea006716b000c05808b555295a336addca36163630be349a6554e2'
+sha256sums=('4c4594db48c0730703b559d41f510d816a713235d3013a1a65ac7bf1ae1c0bb0'
             '8410f9c081b70b7a3b3d07ecef09b9561949dc3a67eb4d58089178c08e7abeeb'
-            'afd7ed2cce16880c53f49cc117c723db91d72ef04d09282c19920af9af9815d5')
-sha256sums_x86_64=('c1499bdc2ee0f5f9d90f429c5b8c2d0b7da22e142e84aff55e2887f2c284520a')
-sha256sums_aarch64=('498aa2552da06a4122e16baca1a249eef58388471856b0fde0c53d217cb927c2')
+            'd1bac92fa8db338880df5e9bf7e0b6d48c9d62601fac166874d91ed70efec5bc')
+sha256sums_x86_64=('27643ec36e9e3555a3d8d92368102695f410cd296cd60f72747846776a11ddba')
+sha256sums_aarch64=('c6415e47900db54c893df66cb9746ded06f1643e30a861fe9bc025f9f0c64a54')
 
 
 case ${CARCH} in
