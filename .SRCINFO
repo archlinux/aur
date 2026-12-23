@@ -1,0 +1,19 @@
+pkgbase = ctrlassist
+	pkgdesc = Combine or split controllers into one or more virtual ones.
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/CtrlAssist/CtrlAssist
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = rust
+	makedepends = cargo
+	makedepends = fontconfig
+	source = ctrlassist-0.5.1.tar.gz::https://github.com/CtrlAssist/CtrlAssist/archive/refs/tags/v0.5.1.tar.gz
+	b2sums = 4bdf108b2fb0e23bd1c9ad83052047d2e4fd9bfb29a5852efefd24105cae5e9c8bccc0a7dbe74c77d4ddc376022b8431cc56e896581c0bca0ff1053b040f14a3
+
+pkgname = ctrlassist
+	depends = systemd
+	depends = libglvnd
+	depends = wayland
+	depends = libxkbcommon
