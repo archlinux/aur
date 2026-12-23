@@ -1,6 +1,6 @@
 pkgbase = reminal-bin
 	pkgdesc = Access the windows, desktops and terminals of your machines from any browser
-	pkgver = 3.22.86
+	pkgver = 3.22.96
 	pkgrel = 1
 	url = https://github.com/harshalgajjar/Reminal
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = reminal-bin
 	provides = reminal
 	conflicts = reminal
 	options = !debug
-	source = reminal-bin-3.22.86-LICENSE::https://raw.githubusercontent.com/harshalgajjar/Reminal/v3.22.86/LICENSE
+	source = reminal-bin-3.22.96-LICENSE::https://raw.githubusercontent.com/harshalgajjar/Reminal/v3.22.96/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = reminal-bin-3.22.86-x86_64.tar.gz::https://github.com/harshalgajjar/Reminal/releases/download/v3.22.86/reminal_3.22.86_linux_amd64.tar.gz
-	sha256sums_x86_64 = 064ac042c8865e11d660d75496efab8c5df5f812dbab0a98f11ace0981913716
-	source_aarch64 = reminal-bin-3.22.86-aarch64.tar.gz::https://github.com/harshalgajjar/Reminal/releases/download/v3.22.86/reminal_3.22.86_linux_arm64.tar.gz
-	sha256sums_aarch64 = f59ecdb39cb03af8486b329fc1eb9d8a38e8402bdb44202c20c864f46449cbdb
+	source_x86_64 = reminal-bin-3.22.96-x86_64.tar.gz::https://github.com/harshalgajjar/Reminal/releases/download/v3.22.96/reminal_3.22.96_linux_amd64.tar.gz
+	sha256sums_x86_64 = b65ebbe715154d8695ecea561743f3a86c8701f3817bdd03306aed74cfd4c7b8
+	source_aarch64 = reminal-bin-3.22.96-aarch64.tar.gz::https://github.com/harshalgajjar/Reminal/releases/download/v3.22.96/reminal_3.22.96_linux_arm64.tar.gz
+	sha256sums_aarch64 = b1d7c7c0feb866d814cfaf358d60a32e98160a695148af69b58fb081e869d3e5
 
 pkgname = reminal-bin
