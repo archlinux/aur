@@ -3,13 +3,13 @@
 
 pkgname=awsm-bin
 pkgver=1.8.1
-pkgrel=1
+pkgrel=2
 source_x86_64=("https://github.com/AleG03/awsm/releases/download/v${pkgver}/awsm_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/AleG03/awsm/releases/download/v${pkgver}/awsm_${pkgver}_linux_arm64.tar.gz")
 pkgdesc='A fast command-line tool to manage your AWS profiles, sessions, and console access with ease'
 arch=('x86_64' 'aarch64')
 url="https://github.com/AleG03/awsm"
-license=('BSL-1.1')
+license=('Apache-2.0')
 provides=('awsm')
 conflicts=('awsm')
 

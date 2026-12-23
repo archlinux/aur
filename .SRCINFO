@@ -1,11 +1,11 @@
 pkgbase = awsm-bin
 	pkgdesc = A fast command-line tool to manage your AWS profiles, sessions, and console access with ease
 	pkgver = 1.8.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AleG03/awsm
 	arch = x86_64
 	arch = aarch64
-	license = BSL-1.1
+	license = Apache-2.0
 	provides = awsm
 	conflicts = awsm
 	source_x86_64 = https://github.com/AleG03/awsm/releases/download/v1.8.1/awsm_1.8.1_linux_amd64.tar.gz
