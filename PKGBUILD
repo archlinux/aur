@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=3x-ui-bin
-pkgver=3.12.0
+pkgver=3.13.0
 pkgrel=1
 pkgdesc="Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit"
 arch=(aarch64 armv7h i686 x86_64)
@@ -24,14 +24,14 @@ source_aarch64=($url/releases/download/v$pkgver/${pkgname:1:4}-linux-arm64.tar.g
 source_armv7h=( $url/releases/download/v$pkgver/${pkgname:1:4}-linux-armv7.tar.gz)
 source_i686=(   $url/releases/download/v$pkgver/${pkgname:1:4}-linux-386.tar.gz)
 source_x86_64=( $url/releases/download/v$pkgver/${pkgname:1:4}-linux-amd64.tar.gz)
-sha256sums_aarch64=('0c86dbb958849a92f0c80203267b74055cb1783066fba5570784ab30b82d10c3')
-sha256sums_armv7h=('28cc03adff57bdf3caa02f14e9ff95f7d164eea673cfeb325210b44e3e7f49dc')
-sha256sums_i686=('fa72e099d90cff70c4b4cd33b84b532341f5b6e3a8b6c620e985957fac574195')
-sha256sums_x86_64=('1ec662ba9339c97e827e8f6ddf6f3487421203dc95151bb587f68399416bafd2')
-b2sums_aarch64=('d3fdd112bf8d90c9e23d14507d7a1dad9561602b443c2abe2cc8d3ed7f2ec8d59630a284ac6c57310e307706a9802ab8d9867327c6023b412b7b726cf72d4de6')
-b2sums_armv7h=('11056c011fda01dc68b7ab7e653548f66b5bf9e1f20c012b4aed082a2100136288b577fdc63d13b5a46937beebda2837d5aa0451c0ef74773742a90691a2f035')
-b2sums_i686=('ab9dc3f6247220950d8bc7d95695579b7c4e9f38211b090c341696d60a7ed95bd4b2166e3b7980a9471c5a22ecb3313cab1efebb8f8bdad73470ff1a8d43378d')
-b2sums_x86_64=('3c9991fee81766499ba804e8304eb9b9ae8c6cb51038f4bacb8efe673e649eb4a96df22084898511acced2d5b07545a7c8cb260e4fff044c5205dbc88c690827')
+sha256sums_aarch64=('0ac5479484ec6256319cf88ffa5e640d941ee243075a4725e465fd17d805d701')
+sha256sums_armv7h=('b4280bdfd85c6e4ce77d30c8479b0e8a606421362a13bcbc30b309558e53009c')
+sha256sums_i686=('9091c90766008644cb3d7e8cb1d988a96a2436e1cb90ca5e0b5738f8af8e1537')
+sha256sums_x86_64=('7aa3b6126dc28e72605965e239cdb18fff87d065f555ac634694713b74ce3086')
+b2sums_aarch64=('1017f9229133b1c8d794f06562efb8e2beae6d35ab78877dbf217a2b6050f02717f0d0458c85ede85d3c2fc2e0af55becaa028754680da25ab8c74e061453d31')
+b2sums_armv7h=('4a2f6e8348c2b2e996f3246f11272d78ad48e5820c17d599c5ee7d35e174bc6e3865e8e27d87ad13e569c03cc7f3bba023260778719efab729a7b6b1bde3167e')
+b2sums_i686=('8a1264ecc686af0b4cdc401b0ab8b216e1bbfde1e9169b3bf595977cdbaf5bb11f717d9c28ff1b280413875d059a188fe09eaffbbe9aaf862cfffa9ced697135')
+b2sums_x86_64=('9197ce178fe6a7c0f45bbc49bcfd09c7fb6faa91853fe38ab3e6b9106c50d4ae162a2bfd514d63001bb2f5d5b80029772f9acfcf1c89b8f7cb501a5380020147')
 
 prepare() {
   cd ${pkgname:1:4}
@@ -51,6 +51,6 @@ package() {
   install -vDm 755 ${pkgname:1:4}                 -t "$pkgdir"/usr/lib/${pkgname:1:4}/
   install -vDm 755 bin/xray-linux-*               -t "$pkgdir"/usr/lib/${pkgname:1:4}/bin/
   install -vDm 755 bin/mtg-linux-*                -t "$pkgdir"/usr/lib/${pkgname:1:4}/bin/
-  install -vDm 644 bin/geo{ip,site}{,_IR,_RU}.dat -t "$pkgdir"/usr/lib/${pkgname:1:4}/bin/
+  install -vDm 644 bin/geo{ip,site}.dat           -t "$pkgdir"/usr/lib/${pkgname:1:4}/bin/
   install -vDm 644 ${pkgname:1:4}.service.arch       "$pkgdir"/usr/lib/systemd/system/${pkgname:1:4}.service
 }
