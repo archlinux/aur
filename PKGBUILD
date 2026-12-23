@@ -2,7 +2,7 @@
 
 pkgname=passenger-ide-bin
 _pkgname=passenger-ide
-pkgver=0.5.8
+pkgver=0.5.9
 pkgrel=1
 pkgdesc="Open-source IDE for C# and .NET, built with Avalonia"
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ source_aarch64=("Passenger-linux-arm64-${pkgver}.tar.gz::${_url_gh}/releases/dow
 source=("LICENSE::https://raw.githubusercontent.com/Zaneris/passenger/v${pkgver}/LICENSE")
 
 sha256sums=('c7951b1711cbf79cfbeac8982fcec30e9d3dffeec875f0432b719f49f2136613')
-sha256sums_x86_64=('c020014f8e1c684332acfad1936bb2dc884d2b189ab2fb13a4e7f810041770b2')
-sha256sums_aarch64=('1324855737e819f1be5e6a121395327b5d563eba6c73db17580af849eb7b6384')
+sha256sums_x86_64=('d29292cec6cf5133257dbf556e124cea184cf8a7b524b1bbe390c3f85e35b43c')
+sha256sums_aarch64=('3ba1b8b87da3d3d5c146c3aec012e5cc2dfc22d6d2be40984af0d130dfca1f38')
 
 package() {
   cd "${srcdir}/passenger"
