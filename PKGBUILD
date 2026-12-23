@@ -2,7 +2,7 @@
 
 pkgname=python-aerospike
 _name=${pkgname#python-}
-pkgver=19.3.0
+pkgver=20.0.0
 pkgrel=1
 pkgdesc="Aerospike Client Library for Python"
 provides=(${pkgname})
@@ -37,7 +37,7 @@ source=(
     "mod-lua::git+https://github.com/aerospike/aerospike-mod-lua.git"
     "lua::git+https://github.com/aerospike/lua.git"
 )
-sha256sums=('fc49f6b251a9248d7302ef391b6f8234030381090b4b48027b3fffd2aa5deeb6'
+sha256sums=('2cce41d14e07b369e61d13abfeb87e0b989d35eab567629ff46abe305b19fc91'
             'SKIP'
             'SKIP'
             'SKIP'

@@ -1,6 +1,6 @@
 pkgbase = python-aerospike
 	pkgdesc = Aerospike Client Library for Python
-	pkgver = 19.3.0
+	pkgver = 20.0.0
 	pkgrel = 1
 	url = https://github.com/aerospike/aerospike-client-python
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = python-aerospike
 	depends = python
 	provides = python-aerospike
 	conflicts = python-aerospike
-	source = aerospike::git+https://github.com/aerospike/aerospike-client-python.git#tag=19.3.0
+	source = aerospike::git+https://github.com/aerospike/aerospike-client-python.git#tag=20.0.0
 	source = aerospike-client-c::git+https://github.com/aerospike/aerospike-client-c.git
 	source = common::git+https://github.com/aerospike/aerospike-common.git
 	source = mod-lua::git+https://github.com/aerospike/aerospike-mod-lua.git
 	source = lua::git+https://github.com/aerospike/lua.git
-	sha256sums = fc49f6b251a9248d7302ef391b6f8234030381090b4b48027b3fffd2aa5deeb6
+	sha256sums = 2cce41d14e07b369e61d13abfeb87e0b989d35eab567629ff46abe305b19fc91
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
