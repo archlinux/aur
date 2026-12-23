@@ -1,7 +1,7 @@
 # Maintainer: Lev Levitsky <levlev@mail.ru>
 pkgbase='percolator-bin'
 pkgname='percolator'
-pkgver=4.00.02
+pkgver=4.00.03
 pkgrel=1
 pkgdesc="Software for postprocessing of shotgun proteomics data"
 arch=('x86_64')
