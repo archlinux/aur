@@ -1,6 +1,6 @@
 pkgbase = uqtasks-bin
 	pkgdesc = uQ's task manager: apps and processes grouped by app, with CPU, memory and GPU use, scdr priorities and End task (prebuilt)
-	pkgver = 0.2.10
+	pkgver = 0.2.11
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqtasks
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = uqtasks-bin
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Task manager page in uQ Settings
 	optdepends = scdr: see and set app priorities
-	provides = uqtasks=0.2.10
+	provides = uqtasks=0.2.11
 	conflicts = uqtasks
 	conflicts = uq<0.3.41
-	noextract = uqtasks-0.2.10-1-x86_64.pkg.tar.zst
+	noextract = uqtasks-0.2.11-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqtasks-0.2.10-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.10/uqtasks-0.2.10-1-x86_64.pkg.tar.zst
-	sha256sums = a6f6909f2adcade63dacec5346b89803bca39d572754303b71982c5a6e94f7d9
+	source = uqtasks-0.2.11-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.11/uqtasks-0.2.11-1-x86_64.pkg.tar.zst
+	sha256sums = c455e337510cc031cd23156d51b1b08d61ba5d133befd892aa0f89c299cf1ce1
 
 pkgname = uqtasks-bin
