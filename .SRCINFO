@@ -1,6 +1,6 @@
 pkgbase = dbe-timetrack-bin
 	pkgdesc = Simple, offline-first desktop application to track your time on different projects and tasks.
-	pkgver = 5.19.0
+	pkgver = 5.19.1
 	pkgrel = 1
 	url = https://github.com/dont-be-evil-company/timetrack
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = dbe-timetrack-bin
 	depends = libxtst
 	provides = timetrack
 	conflicts = timetrack
-	source = https://github.com/dont-be-evil-company/timetrack/releases/download/v5.19.0/timetrack_amd64.deb
-	sha256sums = fe31931e4f3740361652124225ca3629dd613ee2c789c83090bd8df576620da1
+	source = https://github.com/dont-be-evil-company/timetrack/releases/download/v5.19.1/timetrack_amd64.deb
+	sha256sums = d8828e0e23e9f901c095472d0f98f885bd06e43444ca7d767189a4604204e2aa
 
 pkgname = dbe-timetrack-bin

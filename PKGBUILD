@@ -6,7 +6,7 @@
 # The actual application is called "timetrack", and that's what the binary will be named.
 pkgname=dbe-timetrack-bin
 _pkgname=timetrack
-pkgver=5.19.0
+pkgver=5.19.1
 pkgrel=1
 pkgdesc="Simple, offline-first desktop application to track your time on different projects and tasks."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('nss' 'at-spi2-core' 'libxss' 'gtk3' 'alsa-lib' 'libxtst')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("https://github.com/dont-be-evil-company/timetrack/releases/download/v${pkgver}/timetrack_amd64.deb")
-sha256sums=('fe31931e4f3740361652124225ca3629dd613ee2c789c83090bd8df576620da1')
+sha256sums=('d8828e0e23e9f901c095472d0f98f885bd06e43444ca7d767189a4604204e2aa')
 
 package() {
   if [ -f "data.tar.xz" ]; then
