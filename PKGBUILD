@@ -1,9 +1,9 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-niri-git
-pkgver=r269.f483c6b
+pkgver=r305.cf7c412
 pkgrel=1
 pkgdesc="Shorin Niri Desktop Environment"
-arch=('x86_64' 'aarch64')
+arch=('any')
 url="https://github.com/SHORiN-KiWATA/shorin-niri"
 license=('GPL')
 
@@ -12,7 +12,8 @@ depends=(
     'bash' 'curl'
     'niri-shorin-fork-git' 'nirius' 'mako' 'polkit-gnome' 'xwayland-satellite' 'swayidle'
     'fuzzel' 'libnotify' 'brightnessctl' 'cava' 'cliphist' 'wl-clipboard' 
-    'grim' 'slurp' 'hyprlock' 'swayosd' 'awww' 'waybar' 'matugen' 'cliphist-tui-git'
+    'grim' 'slurp' 'hyprlock' 'swayosd' 'awww' 'waybar' 'matugen' 'cliphist-tui-git' 'adw-gtk-theme'
+    'thunar-smart-actions-git'
 )
 
 # 可选依赖：仅供 pacman 和网页展示参考，实际由 shorinniri 脚本全自动比对安装
@@ -42,7 +43,7 @@ optdepends=(
     'fcitx5: Input method' 'rime-wanxiang-gram-zh-hans: better ime model' 'fcitx5-configtool: Fcitx5 config' 'fcitx5-gtk: Fcitx5 GTK' 'fcitx5-qt: Fcitx5 QT'
     'fcitx5-rime: Fcitx5 Rime' 'rime-ice-git: Rime dict' 'rime-wubi: Rime wubi' 'rime-llm-translator-git: Rime LLM translator'
 )
-makedepends=('git' 'thunar')
+makedepends=('git')
 options=('!debug')
 
 source=(
@@ -53,11 +54,6 @@ sha256sums=('SKIP')
 pkgver() {
     cd "$srcdir/shorin-niri"
     printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-}
-
-# Thunar 右键菜单的插件
-build() {
-    make -C "$srcdir/shorin-niri/thunar-smart-actions"
 }
 
 package() {
@@ -82,8 +78,6 @@ package() {
     else
         echo "Warning: 'Wallpapers' directory not found in the git repository, skipping..."
     fi
-
-    make -C thunar-smart-actions DESTDIR="$pkgdir" install
 
     # 安装配套的 CLI 脚本
     if [[ -f "shorinniri" ]]; then
