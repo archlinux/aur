@@ -2,7 +2,7 @@
 # BugHex built from source, run with the system's Java.
 
 pkgname=bughex
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Hexagonal bug strategy game for two, compatible with Hive: a port of the Mzinga engine and AI, with network play against phones and computers"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('jdk21-openjdk')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "bughex.sh"
         "bughex.desktop")
-sha256sums=('ac33a8519ad0aa6db1cce192889d6648c9c950a011c43b2d8a12229faf0d2c3f'
+sha256sums=('277179ba8ba89aa17d8ebd449b56ed39af5f148ba8e6372b14d79a7aaf99be53'
             '8e8889282950e43069f86a69ace4fb3c0f1a604bb0f437d587d7b880e3735a27'
             '0e3912d301864ce83acfbc1ab8c32bb342e016467af9ebcc3722aade6e391d37')
 
