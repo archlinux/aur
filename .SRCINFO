@@ -1,6 +1,6 @@
 pkgbase = ai-memory
 	pkgdesc = Local-first long-term memory MCP server for AI coding agents
-	pkgver = 3.8.0
+	pkgver = 3.8.1
 	pkgrel = 1
 	url = https://aimemory.sh
 	install = ai-memory.install
@@ -17,7 +17,7 @@ pkgbase = ai-memory
 	options = !lto
 	backup = etc/ai-memory/config.toml
 	backup = etc/ai-memory/env
-	source = ai-memory-3.8.0.tar.gz::https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.8.0.tar.gz
-	sha256sums = 83f51711ebe64acab0bde274b785b2f94a4edc4bfeec1bed0e01a26de0abb3a1
+	source = ai-memory-3.8.1.tar.gz::https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.8.1.tar.gz
+	sha256sums = cfc347e601bc9a251fc5066e7c7e29f9d658f1884bc1334d6e29f32eecda6691
 
 pkgname = ai-memory
