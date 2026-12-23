@@ -1,0 +1,19 @@
+pkgbase = firefox-extension-atria-rc
+	pkgdesc = Minimal new tab page for Firefox with sandboxed plugins (pre-release)
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/Panahifarah/atria
+	arch = any
+	groups = firefox-addons
+	license = MIT
+	license = OFL-1.1
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = zip
+	depends = firefox
+	provides = firefox-extension-atria=0.4.2
+	conflicts = firefox-extension-atria
+	source = firefox-extension-atria-rc-0.4.2.tar.gz::https://github.com/Panahifarah/atria/archive/refs/tags/v0.4.2.tar.gz
+	sha256sums = d6cd6b41abb936a24b51aeead73fded697ff335c71336e1913728d6eea4f5555
+
+pkgname = firefox-extension-atria-rc
