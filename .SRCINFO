@@ -1,0 +1,31 @@
+pkgbase = revin-bin
+	pkgdesc = Native desktop app for coding agents, an unofficial Devin client (prebuilt binary)
+	pkgver = 0.2.8
+	pkgrel = 1
+	url = https://github.com/HaydernCenterpoint/Revin
+	arch = x86_64
+	license = LicenseRef-unknown
+	depends = alsa-lib
+	depends = curl
+	depends = git
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = openssl-3
+	depends = xdg-utils
+	optdepends = vulkan-driver: hardware-accelerated rendering
+	optdepends = vulkan-icd-loader: hardware-accelerated rendering
+	optdepends = libnotify: desktop notifications
+	optdepends = espeak-ng: text-to-speech
+	optdepends = speech-dispatcher: alternative text-to-speech
+	provides = revin=0.2.8
+	conflicts = revin
+	options = !strip
+	options = !debug
+	source = revin-0.2.8-linux-x86_64.tar.gz::https://github.com/HaydernCenterpoint/Revin/releases/download/v0.2.8/Revin-Linux.tar.gz
+	sha256sums = 74a0fbdee41e2e3a9304a84b2adaa84aa858e111067b5edc0ade521899bb74e4
+
+pkgname = revin-bin
