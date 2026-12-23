@@ -3,7 +3,7 @@
 
 _base=wheezy.captcha
 pkgname=python-${_base/./-}
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc="Lightweight CAPTCHA library"
 arch=(x86_64)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(python)
 makedepends=(python-build python-installer python-setuptools python-wheel cython)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('49b4d3a69baf6c0be06bcfa39d494fbb5f9fe174d59f9db9627ce2ff3021e436ca5e16ad0eedfda1536d9682fb386181b34f343bac908a02b5243ca4c94ae880')
+sha512sums=('da7844cc961d2d71ee59cfd04b88b9181d44a9e424ffef1fbcd77e80d7c51b5ccdce4db175457a112b88b519ba1e3571aaff8910011af0891f791f3bd8778e89')
 
 build() {
   cd ${_base}-${pkgver}
