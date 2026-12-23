@@ -1,7 +1,7 @@
 # Maintainer: vani-tty1 <giovannirafanan609@gmail.com>
 pkgname=bitrate
-pkgver=0.6.1
-pkgrel=2
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="A speedtest app for Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/vani-tty1/bitrate"
@@ -11,7 +11,6 @@ depends=(
   'glib2'
   'gtk4'
   'libadwaita'
-  'libepoxy'
   'libsoup3'
   'json-glib'
 )
@@ -21,7 +20,7 @@ makedepends=(
   'ninja'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0028cbdd66b578fc3bff33a5ebaf947e2267731913f5850234088cac339944c9')
+sha256sums=('e012a3566de6e5b52cfeba60ab45b7687465b658574ce8fc162d4197487b38ee')
 
 
 build() {
