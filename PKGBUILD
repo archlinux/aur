@@ -1,12 +1,12 @@
-# Maintainer: Richardn <rniu5 at jh dot edu>
+# Maintainer: hiruocha <hiruocha[at]outlook[dot]com>
+# Contributor: Richardn <rniu5 at jh dot edu>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 # Contributor: Łukasz Mariański <lmarianski at protonmail dot com>
 
-_pkgname=vscodium
 _electron=electron42
-_nodejs="24.18.0"
+# Important: Remember to check https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites for target node version
 
-pkgname=${_pkgname}-electron
+pkgname=codium
 pkgver=1.143.17232
 pkgrel=1
 pkgdesc="VS Code without MS branding/telemetry/licensing. - System-wide Electron edition"
@@ -19,31 +19,27 @@ optdepends=(
 	'gvfs: For move to trash functionality'
 	'libdbusmenu-glib: For KDE global menu'
 )
-makedepends=('git' 'python' 'nvm' 'jq' 'cargo')
+makedepends=('git' 'python' 'nodejs-lts-krypton' 'node-gyp' 'npm' 'jq' 'cargo')
 provides=(
-	'codium'
 	'vscodium'
 )
 conflicts=(
-	'codium'
 	'vscodium'
-	'vscodium-bin'
-	'vscodium-git'
 )
 source=(
-	"git+https://github.com/VSCodium/vscodium.git#tag=${pkgver}"
-	"vscodium-electron.patch"
-	"${_pkgname}.sh"
-	"${_pkgname}.js"
-	"${_pkgname}.desktop"
-	"${_pkgname}-uri-handler.desktop"
+	"${pkgname}::git+https://github.com/VSCodium/vscodium.git#tag=${pkgver}"
+	"codium-electron.patch"
+	"${pkgname}.sh"
+	"${pkgname}.js"
+	"${pkgname}.desktop"
+	"${pkgname}-uri-handler.desktop"
 )
 sha256sums=('5f6a3946857c2d851e85ae43baf70f771cf292211e0d4ab230b82c211ef73564'
             'fafa705e51ed4d3044ab8fa2d7970efec8d0046883ebef1b86ebcef3394fa22d'
-            '617591ac74e2ef1ab30425895a79be5580db3280e7e44cee56a7a809637d438f'
-            '28a271ba5b2e50b11259abd794ad2ab083612c78bee2d617bb5a8702932c8f44'
-            '3a5bc109974fcf408855c13965f6d6be0997655c5b359de0bfd19a678c00844e'
-            '6eef345b65bf2679c928c763529540435ab9c6e1836917319810a7a2d484ae1b')
+            '570f54492b900eada14c0686cfe5c2791a4468990147da202cc6423816a52193'
+            '9b1f31a2c5d5e7c4f9e564a14d9ae8dfed02ea272cf78eb2fab60986100ff4b1'
+            '4858ebf0ceb675ceebb6e4725dc8e6b8e992ee693d30eccf3e46077f08ab002f'
+            '98f00264d4ae6ddcc2c49c4b796e1c00afa1ed6c3f7fb290c1effd800facd977')
 
 # Even though we don't officially support other archs, let's
 # allow the user to use this PKGBUILD to compile the package
@@ -66,18 +62,6 @@ esac
 
 shopt -s extglob
 
-_ensure_local_nvm() {
-	# let's be sure we are starting clean
-	which nvm >/dev/null 2>&1 && nvm deactivate && nvm unload
-	# Use non-hidden nvm folder
-	export NVM_DIR="${srcdir}/nvm"
-
-	# The init script returns 3 if version specified
-	# in ./.nvrc is not (yet) installed in $NVM_DIR
-	# but nvm itself still gets loaded ok
-	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
-}
-
 prepare() {
 	# Abort early if the user does not have the selected electron version installed
 	if ! which $_electron; then
@@ -87,10 +71,10 @@ prepare() {
 
 	# Point to system electron in launcher scripts
 	# Do not use inplace sed so that user could change electron version in rebuilds
-	sed "s/@ELECTRON@/${_electron}/" "$srcdir/vscodium.sh" > "$srcdir/vscodium-electron.sh"
-	sed "s/@ELECTRON@/${_electron}/" "$srcdir/vscodium.js" > "$srcdir/vscodium-electron.js"
+	sed -i "s/@ELECTRON@/${_electron}/" "$srcdir/${pkgname}.sh"
+	sed -i "s/@ELECTRON@/${_electron}/" "$srcdir/${pkgname}.js"
 
-	cd "$srcdir/vscodium"
+	cd "$srcdir/codium"
 
 	# Remove old build
 	if [ -d vscode ]; then
@@ -98,7 +82,7 @@ prepare() {
 	fi
 
 	# Mangle original vscodium build script to build against system electron
-	patch -u build.sh -i $srcdir/vscodium-electron.patch
+	patch -u build.sh -i $srcdir/codium-electron.patch
 
 	sed -i '/^[[:space:]]*rustup/d' build_cli.sh
 }
@@ -113,12 +97,8 @@ build() {
 	export RELEASE_VERSION="${pkgver}"
 	export DISABLE_UPDATE="yes"
 	export HOME="${srcdir}"
-	_ensure_local_nvm
-	nvm install "${_nodejs}"
-	nvm use "${_nodejs}"
-	npm install --global node-gyp
 
-	cd "$srcdir/vscodium"
+	cd "$srcdir/codium"
 
 	# the app will be updated with pacman
 	export DISABLE_UPDATE="yes"
@@ -126,7 +106,7 @@ build() {
 	# https://github.com/nodejs/node/issues/51555
 	export DISABLE_V8_COMPILE_CACHE=1
 
-	export CARGO_TARGET_DIR=${srcdir}/${_pkgname}/vscode/cli/target
+	export CARGO_TARGET_DIR=${srcdir}/${pkgname}/vscode/cli/target
 
 	. dev/build.sh
 }
@@ -135,41 +115,40 @@ package() {
 	# Reference: https://aur.archlinux.org/packages/vscodium
 	install -d -m755 ${pkgdir}/usr/bin
 	install -d -m755 ${pkgdir}/usr/share/{applications,pixmaps}
-	install -d -m755 ${pkgdir}/usr/share/licenses/${_pkgname}
+	install -d -m755 ${pkgdir}/usr/share/licenses/${pkgname}
 
 	# vscodium-electron modification: put resource files and vscodium.js under /usr/lib/
-	install -dm755 "${pkgdir}/usr/lib/${_pkgname}"
+	install -dm755 "${pkgdir}/usr/lib/${pkgname}"
 
 	# vscodium-electron modification: Only install licenses, files and shell completions under resources/
-	install -Dm644 "${srcdir}/${_pkgname}/VSCode-linux-${_vscode_arch}/resources/app/LICENSE.txt" -t "${pkgdir}/usr/share/licenses/${_pkgname}/"
-	install -Dm644 "${srcdir}/${_pkgname}/VSCode-linux-${_vscode_arch}/resources/app/ThirdPartyNotices.txt" -t "${pkgdir}/usr/share/licenses/${_pkgname}/"
-	cp -r --no-preserve=ownership --preserve=mode "${srcdir}/${_pkgname}"/VSCode-linux-${_vscode_arch}/resources/app/!(LICENSE.txt|ThirdPartyNotices.txt) "$pkgdir/usr/lib/${_pkgname}/"
-	cp -r --no-preserve=ownership --preserve=mode "${srcdir}/${_pkgname}"/VSCode-linux-${_vscode_arch}/resources/completions "$pkgdir/usr/lib/${_pkgname}/"
+	install -Dm644 "${srcdir}/${pkgname}/VSCode-linux-${_vscode_arch}/resources/app/LICENSE.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+	install -Dm644 "${srcdir}/${pkgname}/VSCode-linux-${_vscode_arch}/resources/app/ThirdPartyNotices.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+	cp -r --no-preserve=ownership --preserve=mode "${srcdir}/${pkgname}"/VSCode-linux-${_vscode_arch}/resources/app/!(LICENSE.txt|ThirdPartyNotices.txt) "$pkgdir/usr/lib/${pkgname}/"
+	cp -r --no-preserve=ownership --preserve=mode "${srcdir}/${pkgname}"/VSCode-linux-${_vscode_arch}/resources/completions "$pkgdir/usr/lib/${pkgname}/"
 
 	# vscodium-electron modification: Use custom launcher scripts
-	install -Dm755 "${srcdir}/vscodium-electron.sh" "${pkgdir}/usr/bin/${_pkgname}"
-	install -Dm755 "${srcdir}/vscodium-electron.js" "${pkgdir}/usr/lib/${_pkgname}/vscodium.js"
-	ln -s "/usr/bin/${_pkgname}" "${pkgdir}/usr/bin/codium"
+	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname}.js" "${pkgdir}/usr/lib/${pkgname}/${pkgname}.js"
 
 	# vscodium-electron modification: We handle Wayland at vscodium.sh level
-	install -D -m644 ${_pkgname}.desktop ${pkgdir}/usr/share/applications/${_pkgname}.desktop
-	install -D -m644 ${_pkgname}-uri-handler.desktop ${pkgdir}/usr/share/applications/${_pkgname}-uri-handler.desktop
-	install -D -m644 "${srcdir}/${_pkgname}/VSCode-linux-${_vscode_arch}/resources/app/resources/linux/code.png" ${pkgdir}/usr/share/pixmaps/${_pkgname}.png
+	install -D -m644 ${pkgname}.desktop ${pkgdir}/usr/share/applications/${pkgname}.desktop
+	install -D -m644 ${pkgname}-uri-handler.desktop ${pkgdir}/usr/share/applications/${pkgname}-uri-handler.desktop
+	install -D -m644 "${srcdir}/${pkgname}/VSCode-linux-${_vscode_arch}/resources/app/resources/linux/code.png" ${pkgdir}/usr/share/pixmaps/${pkgname}.png
 
 	# Symlink shell completions
 	install -d -m755 ${pkgdir}/usr/share/zsh/site-functions
 	install -d -m755 ${pkgdir}/usr/share/bash-completion/completions
 	# vscodium-electrion modification: Shell completion files changed locations
-	ln -s /usr/lib/${_pkgname}/completions/zsh/_codium ${pkgdir}/usr/share/zsh/site-functions
-	ln -s /usr/lib/${_pkgname}/completions/bash/codium ${pkgdir}/usr/share/bash-completion/completions
+	ln -s /usr/lib/${pkgname}/completions/zsh/_codium ${pkgdir}/usr/share/zsh/site-functions
+	ln -s /usr/lib/${pkgname}/completions/bash/codium ${pkgdir}/usr/share/bash-completion/completions
 
 	# vscodium-electron modification: Replace bundled ripgrep with system ripgrep
-	ln -sf /usr/bin/rg ${pkgdir}/usr/lib/$_pkgname/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-${_vscode_arch}/rg
+	ln -sf /usr/bin/rg ${pkgdir}/usr/lib/${pkgname}/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-${_vscode_arch}/rg
 
 	# Install license
-	install -Dm644 "$srcdir/${_pkgname}/LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "$srcdir/${pkgname}/LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 
 	# Clean up sourcemaps
-	cd "$pkgdir/usr/lib/vscodium"
+	cd "$pkgdir/usr/lib/${pkgname}"
 	find . -type f -name *.map -exec rm {} \;
 }

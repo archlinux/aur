@@ -3,9 +3,9 @@
 !.SRCINFO
 !BUILDING
 !PKGBUILD
-!vscodium-uri-handler.desktop
-!vscodium-wayland.desktop
-!vscodium.desktop
-!vscodium.sh
-!vscodium.js
+!codium-uri-handler.desktop
+!codium.desktop
+!codium.sh
+!codium.js
+!codium-electron.patch
 !.nvchecker.toml

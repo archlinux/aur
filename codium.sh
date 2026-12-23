@@ -34,4 +34,4 @@ for line in "${lines[@]}"; do
     fi
 done
 
-ELECTRON_RUN_AS_NODE=1 exec /usr/lib/@ELECTRON@/electron /usr/lib/vscodium/out/cli.js "${electronflags[@]}" /usr/lib/vscodium/vscodium.js "${codeflags[@]}" "$@"
+ELECTRON_RUN_AS_NODE=1 exec /usr/lib/@ELECTRON@/electron /usr/lib/codium/out/cli.js "${electronflags[@]}" /usr/lib/codium/codium.js "${codeflags[@]}" "$@"

@@ -3,7 +3,7 @@ Name=VSCodium
 Comment=Code Editing. Redefined.
 GenericName=Text Editor
 Exec=/usr/bin/codium %F
-Icon=vscodium
+Icon=codium
 Type=Application
 StartupNotify=false
 StartupWMClass=VSCodium
@@ -15,4 +15,4 @@ Keywords=vscode;
 [Desktop Action new-empty-window]
 Name=New Empty Window
 Exec=/usr/bin/codium --new-window %F
-Icon=vscodium
+Icon=codium

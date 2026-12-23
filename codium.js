@@ -1,6 +1,6 @@
 #!/usr/bin/@ELECTRON@
 
-const name = 'vscodium';
+const name = 'codium';
 
 import { app } from 'electron/main';
 import * as path from 'node:path';
@@ -15,7 +15,7 @@ fs.closeSync(fd);
 // call chain: electron -> /usr/lib/vscodium/out/cli.js -> vscodium.js
 // this line removes all arguments passed to cli.js (including self, "vscodium.js") and keeps arguments that should be passed to self
 // currently --enable-features=UseOzonePlatform --ozone-platform=wayland are passed to cli.js for Wayland users
-process.argv.splice(0, process.argv.findIndex(arg => arg.endsWith('/vscodium.js')));
+process.argv.splice(0, process.argv.findIndex(arg => arg.endsWith('/codium.js')));
 
 // Set application paths.
 const appPath = import.meta.dirname;
