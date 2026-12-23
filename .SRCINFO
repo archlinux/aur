@@ -1,6 +1,6 @@
 pkgbase = mailbox-bin
 	pkgdesc = Desktop mail client with a ribbon, calendar peek and reading pane (POP3, IMAP, SMTP)
-	pkgver = 0.7.4
+	pkgver = 0.7.5
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/Mailbox
 	arch = x86_64
@@ -47,12 +47,12 @@ pkgbase = mailbox-bin
 	optdepends = xorg-xwayland: the send/receive progress window on Wayland, shown without taking the keyboard
 	provides = mailbox
 	conflicts = mailbox
-	noextract = Mailbox-0.7.4-linux-x64.tar.gz
-	noextract = Mailbox-0.7.4-linux-arm64.tar.gz
+	noextract = Mailbox-0.7.5-linux-x64.tar.gz
+	noextract = Mailbox-0.7.5-linux-arm64.tar.gz
 	options = !strip
-	source_x86_64 = https://github.com/codingncaffeine/Mailbox/releases/download/v0.7.4/Mailbox-0.7.4-linux-x64.tar.gz
-	sha256sums_x86_64 = ea0a28e230e1f6fdfb148568456379d2c7c1e57d788c2ca0b8d9b8109dfc7009
-	source_aarch64 = https://github.com/codingncaffeine/Mailbox/releases/download/v0.7.4/Mailbox-0.7.4-linux-arm64.tar.gz
+	source_x86_64 = https://github.com/codingncaffeine/Mailbox/releases/download/v0.7.5/Mailbox-0.7.5-linux-x64.tar.gz
+	sha256sums_x86_64 = a933164530e847fa80ca9b5680ef4a2a533923f8914d8ea7ca9f0418494c2828
+	source_aarch64 = https://github.com/codingncaffeine/Mailbox/releases/download/v0.7.5/Mailbox-0.7.5-linux-arm64.tar.gz
 	sha256sums_aarch64 = SKIP
 
 pkgname = mailbox-bin
