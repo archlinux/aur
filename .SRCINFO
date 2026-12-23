@@ -1,0 +1,24 @@
+pkgbase = python-pyfastnoiselite-ledfx
+	pkgdesc = Cython wrapper for Auburn's FastNoise Lite noise library (LedFx fork of pyfastnoiselite)
+	pkgver = 0.0.10
+	pkgrel = 1
+	url = https://github.com/LedFx/pyfastnoiselite-ledfx
+	arch = x86_64
+	license = MIT
+	makedepends = cython
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	depends = gcc-libs
+	depends = glibc
+	depends = python
+	depends = python-numpy
+	provides = python-pyfastnoiselite
+	conflicts = python-pyfastnoiselite
+	options = !debug
+	source = https://files.pythonhosted.org/packages/source/p/pyfastnoiselite-ledfx/pyfastnoiselite_ledfx-0.0.10.tar.gz
+	sha256sums = 3b280f4a7b1ba220ba05b14f06b634dd28dbbc18b7633f87827e314ee2cd0426
+
+pkgname = python-pyfastnoiselite-ledfx
