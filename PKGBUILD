@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=tidyHeatmap
-_pkgver=1.13.1
+_pkgver=1.13.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,6 +25,7 @@ depends=(
   r-viridis
 )
 checkdepends=(
+  r-forcats
   r-spelling
   r-testthat
   r-vdiffr
@@ -43,8 +44,8 @@ optdepends=(
   r-vdiffr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e333040e764b26d9bf0943b147a1d4a0')
-b2sums=('ef8249a0ae904631233e542f4b9d1fd74cd27a704093ee7bc400da6c0abc68638ef81862ee17ec80bdcd0adc4ff836c2d60d3ae5aaadace4c5ae9f1c7a327f1d')
+md5sums=('7c0818abb9855194595b817df827c339')
+b2sums=('d17818e147251a27db6edd60a6425660387c4fbe72a3d26026b28a52cc7320a0b5e56494933823e0df1e5190fa50fc50312f3b8c42d507770e79a0df5ff81f67')
 
 prepare() {
   # skip failing snapshot tests
