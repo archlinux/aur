@@ -3,15 +3,45 @@
 
 pkgname=openspace-git
 _pkgname=OpenSpace
-_vcpkg_commit='04a9d8e5212d01ee1dd9478eadd9caade4f8b0d4'
-pkgver=v0.20.0.1274.g471464b380
+_vcpkg_commit='20cea6e1fcc975e6c3cc4dc406b8030e12bcbe31'
+pkgver=v0.20.0.1276.gf2f1617818
 pkgrel=1
 pkgdesc="OpenSpace is an open source, non-commercial, and freely available interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos"
 arch=('x86_64')
 url="https://github.com/OpenSpace/OpenSpace"
 license=('MIT')
-makedepends=('cmake' 'git' 'sed' 'glm' 'websocketpp' 'vcpkg' 'autoconf' 'autoconf-archive' 'automake' 'libtool')
-depends=('gdal' 'mpv' 'vulkan-headers' 'libxinerama' 'libxi' 'qt6-base' 'nss' 'at-spi2-core' 'libxcomposite' 'libxdamage' 'python-pandas' 'alsa-lib')
+# Most third-party libraries are built statically by vcpkg.
+# Qt is supplied by the system (see build()).
+
+depends=(
+    'mpv'
+    'qt6-base'
+    'libglvnd'
+    'libxinerama'
+    'libxi'
+    'libxcomposite'
+    'libxdamage'
+    'nss'
+    'at-spi2-core'
+    'python-pandas'
+    'alsa-lib'
+)
+
+# base-devel is assumed to be installed in the build environment.
+makedepends=(
+    'cmake'
+    'git'
+    'vcpkg'
+    'ninja'
+    'curl'
+    'zip'
+    'unzip'
+    'autoconf-archive'
+    'python'
+    'vulkan-headers'
+    'wayland-protocols'
+    'glu'
+)
 conflicts=('openspace')
 source=("git+https://github.com/OpenSpace/OpenSpace.git#branch=master"
 	"vcpkg-${_vcpkg_commit}.tar.gz::https://github.com/microsoft/vcpkg/archive/${_vcpkg_commit}.tar.gz"
@@ -40,9 +70,6 @@ prepare() {
 
 	# Patch main configuration file to enable local user execution.
 	patch < "${srcdir}/update-cfg.patch"
-
-	# Patch globebrowsingmodule.cpp to compile against current GDAL versions.
-	patch -Np1 -i "${srcdir}/globebrowsingmodule.patch"
 
 	# Other existing patches...
     patch -Np1 -i "${srcdir}/fix-soloud-system-alsa.patch"
@@ -76,6 +103,8 @@ build() {
 		-DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc \
 		-DCMAKE_TOOLCHAIN_FILE:FILEPATH="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
 		-DVCPKG_TARGET_TRIPLET:STRING=x64-linux \
+		-DOPENSPACE_USE_SYSTEM_QT=ON \
+		-DOPENSPACE_HAVE_TESTS=OFF \
 		-DASSIMP_BUILD_MINIZIP=1
 
 	cmake --build "${_build_dir}" --parallel 16
