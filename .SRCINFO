@@ -1,6 +1,6 @@
 pkgbase = orca-ide-bin
 	pkgdesc = ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription.
-	pkgver = 1.4.320
+	pkgver = 1.4.321
 	pkgrel = 1
 	url = https://onorca.dev
 	arch = aarch64
@@ -16,21 +16,21 @@ pkgbase = orca-ide-bin
 	depends = xclip
 	depends = xdotool
 	depends = xorg-server-xvfb
-	provides = orca-ide=1.4.320
+	provides = orca-ide=1.4.321
 	conflicts = orca-ide
 	options = !emptydirs
 	options = !strip
 	options = !lto
 	options = !debug
-	source = LICENSE-1.4.320::https://raw.githubusercontent.com/stablyai/orca/v1.4.320/LICENSE
+	source = LICENSE-1.4.321::https://raw.githubusercontent.com/stablyai/orca/v1.4.321/LICENSE
 	source = orca-ide.js
 	source = orca-ide.sh
 	sha256sums = ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = orca-ide-1.4.320-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.320/orca-ide_1.4.320_arm64.deb
-	sha256sums_aarch64 = e0417b566c7b631c6249d30c9c4950103412bab42db0ca5b9086f025eeff53d9
-	source_x86_64 = orca-ide-1.4.320-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.320/orca-ide_1.4.320_amd64.deb
-	sha256sums_x86_64 = 3cc2b277b0edf9042e2686802f2de962ff7cd634b6e1036f01f1242d3aa92866
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
+	source_aarch64 = orca-ide-1.4.321-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.321/orca-ide_1.4.321_arm64.deb
+	sha256sums_aarch64 = 8a4f9a4fd937aba5d9d87ee22ca156d086798ff326d81b2e9631ee9b964b825f
+	source_x86_64 = orca-ide-1.4.321-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.321/orca-ide_1.4.321_amd64.deb
+	sha256sums_x86_64 = b593194dbf825a8d5a05c633ae0d8ce39599507bc417b6dc5c7b02e2452dd468
 
 pkgname = orca-ide-bin
