@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=axion-stream-bin
-pkgver=2.9.0
+pkgver=2.12.0
 pkgrel=1
 pkgdesc="Axion Stream, the Proton Stream build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ _archive="axion-stream-$pkgver-x86_64-unknown-linux-gnu"
 # The release tarball holds the binaries, the Axion icon and the license. It
 # has no desktop entry, so package() writes one.
 source=("$_archive.tar.gz::$_repo/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('5d808abff25ce854fbc31d56fddf1fce4bfb1d2173611f926cedab9fc9118c6d')
+sha256sums=('a6f7b08d66c0b9b0362c9b67ae2d2af0cecc89900b790ae87c86e251c2bff559')
 
 package() {
   cd "$srcdir/$_archive"
