@@ -1,10 +1,10 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 
 _pkgname=ggpattern
-_pkgver=1.3.1
+_pkgver=1.4.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="'ggplot2' Pattern Geoms"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -23,6 +23,8 @@ optdepends=(
   r-ambient
   r-dplyr
   r-gganimate
+  r-ggridges
+  r-hexbin
   r-knitr
   r-magick
   r-mapproj
@@ -35,10 +37,11 @@ optdepends=(
   r-svglite
   r-testthat
   r-vdiffr
+  r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d9a5ebdac57744572bf158bdb8d0d188')
-b2sums=('6085b9f370ecf8fbe848a246d995f74da5d56e2add056a5c229d63ba37be1c745492c24752694fdbded07caefcc9d2b2e69815c8daeee335122b69af1b872138')
+md5sums=('5553cbe569fa6da1698898b6465c2636')
+b2sums=('1077e02b3a35c6eaace9a53b655f8b0cee67184ada8c575cfeea287e7b24e08c255975dbfc3a6ec22defc985cc912cf99ce09a9a82035d5d9201c50e3884444e')
 
 build() {
   mkdir build

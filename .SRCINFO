@@ -1,7 +1,7 @@
 pkgbase = r-ggpattern
 	pkgdesc = 'ggplot2' Pattern Geoms
-	pkgver = 1.3.1
-	pkgrel = 2
+	pkgver = 1.4.1
+	pkgrel = 1
 	url = https://cran.r-project.org/package=ggpattern
 	arch = any
 	license = MIT
@@ -16,6 +16,8 @@ pkgbase = r-ggpattern
 	optdepends = r-ambient
 	optdepends = r-dplyr
 	optdepends = r-gganimate
+	optdepends = r-ggridges
+	optdepends = r-hexbin
 	optdepends = r-knitr
 	optdepends = r-magick
 	optdepends = r-mapproj
@@ -28,8 +30,9 @@ pkgbase = r-ggpattern
 	optdepends = r-svglite
 	optdepends = r-testthat
 	optdepends = r-vdiffr
-	source = https://cran.r-project.org/src/contrib/ggpattern_1.3.1.tar.gz
-	md5sums = d9a5ebdac57744572bf158bdb8d0d188
-	b2sums = 6085b9f370ecf8fbe848a246d995f74da5d56e2add056a5c229d63ba37be1c745492c24752694fdbded07caefcc9d2b2e69815c8daeee335122b69af1b872138
+	optdepends = r-withr
+	source = https://cran.r-project.org/src/contrib/ggpattern_1.4.1.tar.gz
+	md5sums = 5553cbe569fa6da1698898b6465c2636
+	b2sums = 1077e02b3a35c6eaace9a53b655f8b0cee67184ada8c575cfeea287e7b24e08c255975dbfc3a6ec22defc985cc912cf99ce09a9a82035d5d9201c50e3884444e
 
 pkgname = r-ggpattern
