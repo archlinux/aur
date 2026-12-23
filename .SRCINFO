@@ -1,6 +1,6 @@
 pkgbase = argonaut-git
 	pkgdesc = A GitOps CLI tool for managing ArgoCD applications (git version)
-	pkgver = 2.20.1.r19.g1c06e4d
+	pkgver = 2.20.1.r20.gffbb4b7
 	pkgrel = 1
 	url = https://github.com/darksworm/argonaut
 	arch = x86_64
