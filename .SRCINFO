@@ -1,14 +1,14 @@
 pkgbase = rmpd-bin
 	pkgdesc = A flexible, powerful, server-side application for playing music
 	pkgver = 0.22.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/M0Rf30/rmpd
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	license = Apache-2.0
-	depends = gcc-libs
 	depends = alsa-lib
+	depends = libgcc
 	depends = sqlite
 	optdepends = pulseaudio: PulseAudio output support
 	optdepends = pipewire: PipeWire output support

@@ -1,12 +1,12 @@
 # Maintainer: robertfoster
 pkgname=rmpd-bin
 pkgver=0.22.2 # renovate: datasource=github-releases depName=M0Rf30/rmpd
-pkgrel=1
+pkgrel=2
 pkgdesc="A flexible, powerful, server-side application for playing music"
 arch=('x86_64' 'aarch64')
 url="https://github.com/M0Rf30/rmpd"
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'alsa-lib' 'sqlite')
+depends=('alsa-lib' 'libgcc' 'sqlite')
 optdepends=(
   'pulseaudio: PulseAudio output support'
   'pipewire: PipeWire output support'
