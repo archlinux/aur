@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=genoma
-_tag=v0.1.49
-pkgver=0.1.49
+_tag=v0.1.50
+pkgver=0.1.50
 pkgrel=1
 pkgdesc="A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live"
 arch=('x86_64' 'aarch64')
@@ -49,7 +49,7 @@ makedepends=('cargo' 'clang')
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('f54fc144ddc969eb9ac40fbc37ec133ec0145b1f961656b1243aa474637c60d6')
+sha256sums=('139ba972e4f75dcf5904fe0dd5765d8e7dfb3afc5730253fc75ceb256b44299b')
 
 _srcdir() {
     printf '%s/Genoma-%s' "$srcdir" "${_tag#v}"

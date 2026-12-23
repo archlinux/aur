@@ -1,6 +1,6 @@
 pkgbase = genoma
 	pkgdesc = A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live
-	pkgver = 0.1.49
+	pkgver = 0.1.50
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Genoma
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = genoma
 	optdepends = gst-plugin-va: video decoded on the GPU (g.player)
 	optdepends = gst-plugins-bad: AV1 and other video codecs (g.player)
 	options = !lto
-	source = genoma-0.1.49.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.49.tar.gz
-	sha256sums = f54fc144ddc969eb9ac40fbc37ec133ec0145b1f961656b1243aa474637c60d6
+	source = genoma-0.1.50.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.50.tar.gz
+	sha256sums = 139ba972e4f75dcf5904fe0dd5765d8e7dfb3afc5730253fc75ceb256b44299b
 
 pkgname = genoma
