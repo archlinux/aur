@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=serein-bin
-pkgver=1.0.0pre.nightly.20261219.137
+pkgver=1.0.0pre.nightly.20261223.142
 # Upstream tags the same release without the pkgver prefix mangling.
 _upver="${pkgver/pre./-}"
 pkgrel=1
@@ -31,7 +31,7 @@ options=('!strip' '!debug')
 # Upstream ships a ready Arch package per nightly; repack it instead of rebuilding.
 _asset="serein-v${_upver}-Linux-arch-serein-${pkgver}-1-${CARCH}.pkg.tar.zst"
 source=("serein-${pkgver}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${_upver}/${_asset}")
-sha256sums=('6f681ae232c21d88a558323db555f63425f26f26ed80034ea9adb8932c6a1a3f')
+sha256sums=('a3a6c33ff9c8b4274fb22d123c6122d72760c33b8ff618e3919b5edcb5cc70f1')
 
 latestver() {
     gh api repos/ViceVerse-cz/Serein/releases?per_page=10 \
