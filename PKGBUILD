@@ -5,10 +5,10 @@ _pkgname=libsignal
 _libname=libsignal_jni
 _java_version=25
 pkgver=0.108.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Library for the Signal Protocol.'
 url="https://github.com/signalapp/${_pkgname}"
-depends=('gcc-libs' 'java-runtime')
+depends=('libgcc' 'libstdc++' 'java-runtime')
 checkdepends=('cargo')
 makedepends=('cargo' 'gradle' 'git' 'zip' 'protobuf' 'cmake' 'clang' "java-environment=${_java_version}" 'python')
 options=(!lto)

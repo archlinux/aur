@@ -1,7 +1,7 @@
 pkgbase = libsignal-client
 	pkgdesc = Library for the Signal Protocol.
 	pkgver = 0.108.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/signalapp/libsignal
 	arch = i686
 	arch = x86_64
@@ -19,7 +19,8 @@ pkgbase = libsignal-client
 	makedepends = clang
 	makedepends = java-environment=25
 	makedepends = python
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = java-runtime
 	options = !lto
 	source = libsignal-0.108.8.tar.gz::https://github.com/signalapp/libsignal/archive/refs/tags/v0.108.8.tar.gz
