@@ -1,6 +1,6 @@
 pkgbase = vercel
 	pkgdesc = The command line interface for Vercel
-	pkgver = 69.9.0
+	pkgver = 69.10.0
 	pkgrel = 1
 	url = https://github.com/vercel/vercel
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = vercel
 	makedepends = npm
 	makedepends = jq
 	depends = nodejs
-	noextract = vercel-69.9.0.tgz
+	noextract = vercel-69.10.0.tgz
 	options = !strip
 	options = !debug
-	source = http://registry.npmjs.org/vercel/-/vercel-69.9.0.tgz
-	sha256sums = ecedaa2ba89e03a4969f0a94bafef0d4c90fdeb600121ad6f8dd3492f4753447
+	source = http://registry.npmjs.org/vercel/-/vercel-69.10.0.tgz
+	sha256sums = c8a69356f0c207ed5d73ca4c8294861f9c2d8681a0066a5a048330a487f798c5
 
 pkgname = vercel
