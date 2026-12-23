@@ -1,7 +1,7 @@
 pkgname=7plus
 _pkgname=7Plus
 pkgver=1.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial 7Plus desktop application."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/7plus"
