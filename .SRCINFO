@@ -1,6 +1,6 @@
 pkgbase = soroi-headroom
 	pkgdesc = See what fills your disks: a sunburst of folders and files, like Filelight
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-headroom
 	optdepends = glib2: move files to the trash
 	optdepends = xdg-utils: open folders in the file manager
 	conflicts = headroom
-	source = soroi-headroom-0.5.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/headroom-v0.5.2.tar.gz
-	sha256sums = e728c98ad23ce345b644987338d72a7f6f64940102b873a0a60a3bf49442ab17
+	source = soroi-headroom-0.6.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/headroom-v0.6.0.tar.gz
+	sha256sums = d50a185bd2beac00e54ece36be3a229f4123ecb7bb485f9e11b4337df6f49329
 
 pkgname = soroi-headroom
