@@ -1,0 +1,26 @@
+pkgbase = cabin-browser
+	pkgdesc = Open-source, local-first fingerprint browser for isolated profiles and AI-assisted workflows
+	pkgver = 0.19.3
+	pkgrel = 1
+	url = https://github.com/OliverWalker1122/Cabin
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = nodejs
+	makedepends = npm
+	depends = electron44
+	depends = gtk3
+	depends = libnotify
+	depends = nss
+	depends = libxss
+	depends = libxtst
+	depends = xdg-utils
+	depends = at-spi2-core
+	depends = util-linux-libs
+	depends = libsecret
+	optdepends = libappindicator-gtk3: system tray icon support
+	conflicts = cabin-browser-bin
+	options = !strip
+	source = cabin-browser-0.19.3.tar.gz::https://github.com/OliverWalker1122/Cabin/archive/refs/tags/v0.19.3.tar.gz
+	sha256sums = 6e566a6fe076d78ba5781b15d6a528012b6e21f4ec835c9cfc5d2591b3adbc48
+
+pkgname = cabin-browser
