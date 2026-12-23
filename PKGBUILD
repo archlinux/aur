@@ -1,8 +1,8 @@
 _java_ver=17
 _jdkname="zulu-${_java_ver}"
-_zulu_build="${_java_ver}.70.113-ca"
+_zulu_build="${_java_ver}.70.201-ca"
 pkgname="${_jdkname}-bin"
-pkgver="${_java_ver}.0.21.0.3"
+pkgver="${_java_ver}.0.21.1"
 pkgrel=1
 pkgdesc='Azul Zulu builds of OpenJDK are open source, TCK-tested and certified builds of OpenJDK.'
 arch=('aarch64' 'i686' 'x86_64')
@@ -26,9 +26,9 @@ options=(!strip !debug)
 source_aarch64=("https://cdn.azul.com/zulu/bin/zulu${_zulu_build}-jdk${pkgver}-linux_aarch64.tar.gz")
 source_i686=("https://cdn.azul.com/zulu/bin/zulu${_zulu_build}-jdk${pkgver}-linux_i686.tar.gz")
 source_x86_64=("https://cdn.azul.com/zulu/bin/zulu${_zulu_build}-jdk${pkgver}-linux_x64.tar.gz")
-sha256sums_aarch64=('8a32c57a101b29fb2e31dd935709517d2a1117d4e696f13ff5035c665ac1d034')
-sha256sums_i686=('5fe7e9dab686d42cd0233a4ed00d6984f34369e75fe0c2ebac23adfcab620617')
-sha256sums_x86_64=('81946095839140100ebff36ff52007676e260bbe482675dbc04772595ed94390')
+sha256sums_aarch64=('bf8a41fb9d469e6d645cd64d9bd4726a35d496ff821e812c42046e6fe77b4587')
+sha256sums_i686=('edcfe356d63662cf6fcccd7381a1dae2efc1f627ee915719950f7d7d0e39f3c6')
+sha256sums_x86_64=('2837aee74267e02106ee6006809bb0de23ccfa43bf5005621517194b79975695')
 
 _jvmdir="/usr/lib/jvm/${_jdkname}"
 
