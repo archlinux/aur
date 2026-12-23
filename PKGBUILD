@@ -3,10 +3,10 @@
 _pkgname="discord-phoenix"
 pkgname="${_pkgname}-sunbird-prerelease-bin"
 pkgver=2.0.102043
-pkgrel=4
-_sunbird_ver="2026.12.22.1954-3b302f745-pre.1797969289"
-_sunbird_rev="3b302f7453b153f6c09f8a2223ecf631cc49bb5b"
-_sunbird_sha256="e5666f0369e5ef55329653e959609fd609d053732723b386f14e4e740a2223e9"
+pkgrel=5
+_sunbird_ver="2026.12.23.1730-8c0f8bf4c-pre.1798047049"
+_sunbird_rev="8c0f8bf4c0f4344cbe4790bcf64fe4f213938b2a"
+_sunbird_sha256="25e2b57b7b23eb83a340230dfd42a5838fb3b6be0d638248385654cf8a69f9d9"
 pkgdesc="Discord Phoenix (development channel) with the Sunbird pre-release runtime"
 arch=("x86_64")
 url="https://github.com/sunbird-tools/sunbird"
