@@ -2,9 +2,9 @@
 # Contributor: KVT ICT <hephaestus@noreply.kvt.nl> (maintainer of kvt version)
 
 pkgname=rusty-teams
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
-_commit=7e1ad6c0841b88401548415456709b45fc1c8ac4
+_commit=ce8c7e897dfea9b9b1c6b3e8fb5dd9d44e1d3d6b
 _webrtc_tag=webrtc-89d790b
 pkgdesc='A fast, native Microsoft Teams client written in Rust'
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
   "$pkgname::git+https://github.com/danieldaeschle/rusty-teams.git#tag=v${pkgver}"
   "webrtc-linux-x64-release-${_webrtc_tag}.zip::https://github.com/livekit/rust-sdks/releases/download/${_webrtc_tag}/webrtc-linux-x64-release.zip"
 )
-sha256sums=('76b82439240c3031c5fe625e8338ab46daf129b4eb451534d42ec135446ed61a'
+sha256sums=('4b5709fa0a5c408181fbc561e5b4d3262fd1f40c788720aa056a9bbf5203624c'
             'b167adad5291cea0e4d66a0454d9d52d2ad714e6b0ed70f4410317d3ebde70c5')
 
 prepare() {
