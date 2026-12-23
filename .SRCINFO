@@ -1,6 +1,6 @@
 pkgbase = kb-indicator-rs
 	pkgdesc = Keyboard layout indicator in the tray for Wayland (LXQt/labwc); индикатор раскладки клавиатуры в трее
-	pkgver = 0.1.10
+	pkgver = 0.1.11
 	pkgrel = 1
 	url = https://github.com/JageloR/kb-indicator-rs
 	install = kb-indicator-rs.install
@@ -12,7 +12,7 @@ pkgbase = kb-indicator-rs
 	depends = libxkbcommon
 	optdepends = ttf-dejavu: шрифт по умолчанию для иконки раскладки
 	optdepends = fontconfig: поиск шрифта по font.family через fc-match
-	source = kb-indicator-rs-0.1.10.tar.gz::https://github.com/JageloR/kb-indicator-rs/archive/refs/tags/0.1.10.tar.gz
-	sha256sums = 88034271ff3cb13c72947a79062aba4705a202d7edc8ac787f51782f7e2cb1d8
+	source = kb-indicator-rs-0.1.11.tar.gz::https://github.com/JageloR/kb-indicator-rs/archive/refs/tags/0.1.11.tar.gz
+	sha256sums = cd81780c037422f1f7f06cf6463b7c2c27cdb46887dd2b46a118527bd2ab9860
 
 pkgname = kb-indicator-rs
