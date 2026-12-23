@@ -1,5 +1,5 @@
 pkgname=multica-desktop-bin
-pkgver=0.17.1
+pkgver=0.17.2
 pkgrel=1
 pkgdesc="The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills - Desktop GUI"
 arch=(x86_64 aarch64)
@@ -12,11 +12,11 @@ conflicts=("multica-desktop")
 provides=(multica-desktop)
 
 _appimage_x86_64="multica-desktop-${pkgver}-linux-x86_64.AppImage"
-source_x86_64=("${_appimage_x86_64}::https://github.com/multica-ai/multica/releases/download/v0.17.1/multica-desktop-0.17.1-linux-x86_64.AppImage")
-sha256sums_x86_64=('7490f2da119d7b7885991340fbfe19197c4472ab0cf0c0c2818ee4407583d3b8')
+source_x86_64=("${_appimage_x86_64}::https://github.com/multica-ai/multica/releases/download/v0.17.2/multica-desktop-0.17.2-linux-x86_64.AppImage")
+sha256sums_x86_64=('a7727a323ce5338e30375674cc2e5539f8a5eb72934c2b0f726e2854f3ce9c06')
 _appimage_aarch64="multica-desktop-${pkgver}-linux-arm64.AppImage"
-source_aarch64=("${_appimage_aarch64}::https://github.com/multica-ai/multica/releases/download/v0.17.1/multica-desktop-0.17.1-linux-arm64.AppImage")
-sha256sums_aarch64=('40986c831884018b04b758f01ea34b8cc2894d445671d05b24e4c18e76b85502')
+source_aarch64=("${_appimage_aarch64}::https://github.com/multica-ai/multica/releases/download/v0.17.2/multica-desktop-0.17.2-linux-arm64.AppImage")
+sha256sums_aarch64=('5dbae1d56a5d030149f939193c263358c9688b6e6246fdac12112323a6d54d14')
 case "${CARCH}" in
     x86_64) _appimage="${_appimage_x86_64}" ;;
     aarch64) _appimage="${_appimage_aarch64}" ;;
