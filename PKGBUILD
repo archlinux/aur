@@ -5,7 +5,7 @@ _pkgname=mdterm
 pkgname=${_pkgname}-bin
 pkgdesc="A terminal-based Markdown viewer written in Rust"
 
-pkgver=2.0.0
+pkgver=2.5.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,10 +25,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
-sha256sums=('36adecff10b4ae4c6b5666a39b02e50b7b46befde5bef9a2f7bcab1ec6bf0d21'
+sha256sums=('0d5c154f760537722b8e2668b3909e5e6ec26061fc2a22380110d93089432411'
             'e2d8bb4e653bd3868b02a3265b104952401722d688adedac5e4c1d4d1f2794ec')
-sha256sums_x86_64=('5c35a335f0a75343602372f1c6170727d000d8840016df5a036cd6957698315d')
-sha256sums_aarch64=('a4856ba5e9a2ba17dd5f0b227cac20c78448e6b540ef03c903b4fa1abfa3787c')
+sha256sums_x86_64=('fedb6b21ba365e74e5c82e4d8463a9c23ff6ca14e646a8fccc02d61003b9803b')
+sha256sums_aarch64=('30855c1448853b81807de49348a264a8c8c1dae16b3ef7cef56110ccb2e5492b')
 
 
 package() {
