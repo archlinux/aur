@@ -1,6 +1,6 @@
 pkgbase = anicraft-nightly-bin
 	pkgdesc = AniCraft 2D animation editor - upstream nightly binary
-	pkgver = 0.3.0.nightly.20261222.50933432011.1.g1334d504592b
+	pkgver = 0.3.0.nightly.20261223.51206425283.1.gf6737c57e8c6
 	pkgrel = 1
 	url = https://github.com/storytold/anicraft
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = anicraft-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/anicraft/releases/download/v0.3.0-nightly.20261222.50933432011.1.g1334d504592b/anicraft-0.3.0-nightly.20261222.50933432011.1.g1334d504592b-linux-x86_64-nightly.tar.gz
-	sha256sums = 88c122d77afa09dc1999ce8b8171313662edccdabe9ea4cd3ba3809d7c7d1690
+	source = https://github.com/storytold/anicraft/releases/download/v0.3.0-nightly.20261223.51206425283.1.gf6737c57e8c6/anicraft-0.3.0-nightly.20261223.51206425283.1.gf6737c57e8c6-linux-x86_64-nightly.tar.gz
+	sha256sums = f487bb19a9ab2d0fd03d8b90290ba6e860297ae10c0d01b970acfb816fa52aa9
 
 pkgname = anicraft-nightly-bin
