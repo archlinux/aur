@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=krakend-bin
-pkgver=3.0.7
+pkgver=3.0.8
 pkgrel=1
 pkgdesc='High-performance, stateless, declarative API gateway (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -19,9 +19,9 @@ source_x86_64=("${_release}/krakend_${pkgver}_amd64_generic-linux.tar.gz"{,.asc}
 source_aarch64=("${_release}/krakend_${pkgver}_arm64_generic-linux.tar.gz"{,.asc})
 sha256sums=('17afd32db829065d7ca5a7ab2c729ba0f076a7d4b6465ee182f23c7869a310ca'
             '6710405313f2e37386f5299581058a0ba5e14bd800262a04759c0faa98e48c08')
-sha256sums_x86_64=('39c776d5ab96ac010df4bfa91241ea22e6c1039cbab8863013a3a1e9d273366d'
+sha256sums_x86_64=('61e5c6dea86099545d52f76b114f63f37ad07218d39c4d0277efa0a4094a2a28'
                    'SKIP')
-sha256sums_aarch64=('48a11333558263e125dbaf3610abf195d48e301440f4586a6282b06661a8c87b'
+sha256sums_aarch64=('615e1b74a0652df5da8712bdf3fd508df2f6fb1788f3c5c6d76b9a3eddf8a13c'
                     'SKIP')
 validpgpkeys=('5B270F2E01E375FD9D5635E25DE6FD698AD6FDD2') # Devops Faith Package Manager
 

@@ -1,6 +1,6 @@
 pkgbase = krakend-bin
 	pkgdesc = High-performance, stateless, declarative API gateway (prebuilt)
-	pkgver = 3.0.7
+	pkgver = 3.0.8
 	pkgrel = 1
 	url = https://github.com/krakend/krakend-ce
 	install = krakend.install
@@ -8,21 +8,21 @@ pkgbase = krakend-bin
 	arch = aarch64
 	license = Apache-2.0
 	depends = glibc
-	provides = krakend=3.0.7
+	provides = krakend=3.0.8
 	conflicts = krakend
 	backup = etc/krakend/krakend.json
-	source = krakend-3.0.7.service::https://raw.githubusercontent.com/krakend/krakend-ce/v3.0.7/builder/files/krakend.service
+	source = krakend-3.0.8.service::https://raw.githubusercontent.com/krakend/krakend-ce/v3.0.8/builder/files/krakend.service
 	source = krakend.sysusers
 	validpgpkeys = 5B270F2E01E375FD9D5635E25DE6FD698AD6FDD2
 	sha256sums = 17afd32db829065d7ca5a7ab2c729ba0f076a7d4b6465ee182f23c7869a310ca
 	sha256sums = 6710405313f2e37386f5299581058a0ba5e14bd800262a04759c0faa98e48c08
-	source_x86_64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.7/krakend_3.0.7_amd64_generic-linux.tar.gz
-	source_x86_64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.7/krakend_3.0.7_amd64_generic-linux.tar.gz.asc
-	sha256sums_x86_64 = 39c776d5ab96ac010df4bfa91241ea22e6c1039cbab8863013a3a1e9d273366d
+	source_x86_64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.8/krakend_3.0.8_amd64_generic-linux.tar.gz
+	source_x86_64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.8/krakend_3.0.8_amd64_generic-linux.tar.gz.asc
+	sha256sums_x86_64 = 61e5c6dea86099545d52f76b114f63f37ad07218d39c4d0277efa0a4094a2a28
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.7/krakend_3.0.7_arm64_generic-linux.tar.gz
-	source_aarch64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.7/krakend_3.0.7_arm64_generic-linux.tar.gz.asc
-	sha256sums_aarch64 = 48a11333558263e125dbaf3610abf195d48e301440f4586a6282b06661a8c87b
+	source_aarch64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.8/krakend_3.0.8_arm64_generic-linux.tar.gz
+	source_aarch64 = https://github.com/krakend/krakend-ce/releases/download/v3.0.8/krakend_3.0.8_arm64_generic-linux.tar.gz.asc
+	sha256sums_aarch64 = 615e1b74a0652df5da8712bdf3fd508df2f6fb1788f3c5c6d76b9a3eddf8a13c
 	sha256sums_aarch64 = SKIP
 
 pkgname = krakend-bin
