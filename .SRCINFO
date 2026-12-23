@@ -1,0 +1,19 @@
+pkgbase = ssh-commander
+	pkgdesc = CLI tool for executing commands over SSH on multiple servers
+	pkgver = 1.0.35
+	pkgrel = 1
+	url = https://github.com/AthenaNetworks/ssh_commander
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = git
+	depends = openssh
+	depends = python
+	depends = python-requests
+	source = git+https://github.com/AthenaNetworks/ssh_commander.git#tag=v1.0.35?signed
+	sha256sums = 54db9eef10011d75051abf2368461fc27f0f5bf2e7ec90815bc2c4421eb1891c
+
+pkgname = ssh-commander
