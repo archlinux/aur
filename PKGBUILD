@@ -2,7 +2,7 @@
 # https://github.com/hyperb1iss/hypercolor
 
 pkgname=hypercolor-bin
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Open-source RGB lighting orchestration engine for Linux'
 arch=('x86_64' 'aarch64')
@@ -21,6 +21,7 @@ depends=(
 optdepends=(
   'libusb: USB device support'
   'i2c-tools: SMBus/I2C RGB memory module support'
+  'ffmpeg: video and live stream media layers'
 )
 provides=('hypercolor')
 conflicts=('hypercolor')
@@ -32,8 +33,8 @@ source_x86_64=("${_base_url}/hypercolor-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_base_url}/hypercolor-${pkgver}-linux-arm64.tar.gz")
 
 # Template placeholders are replaced by the release workflow.
-sha256sums_x86_64=('0e8494bfe1c2ab19dfe95d461936c9f9cee75de64958a288461503aaf57e9633')
-sha256sums_aarch64=('564401f8d56ab7637259b830f44e50f3b4515e278dd726bbd0b48536fb1fcefd')
+sha256sums_x86_64=('73467e499150f321e44423620ed456d3840b45d401c86ea6c380a971e1b8a1b7')
+sha256sums_aarch64=('a94804b9344db5a6299c25dfbf5a0e34c3509756cd16235f993ddd712c6a290b')
 
 package() {
   local _srcdir
@@ -87,8 +88,8 @@ package() {
     "${pkgdir}/usr/lib/systemd/user/hypercolor.service"
 
   # udev rules
-  install -Dm644 lib/udev/rules.d/99-hypercolor.rules \
-    "${pkgdir}/usr/lib/udev/rules.d/99-hypercolor.rules"
+  install -Dm644 lib/udev/rules.d/70-hypercolor.rules \
+    "${pkgdir}/usr/lib/udev/rules.d/70-hypercolor.rules"
   install -Dm644 lib/udev/rules.d/70-hypercolor-input.rules \
     "${pkgdir}/usr/lib/udev/rules.d/70-hypercolor-input.rules"
 
