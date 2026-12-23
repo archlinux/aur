@@ -6,7 +6,7 @@
 pkgname=browseros-neo-bin
 _pkgname=browserclaw
 pkgver=0.52.0
-pkgrel=2
+pkgrel=3
 pkgdesc="BrowserOS neo — AI browser for agents (Chromium 151, binary from browserclaw/* tags, auto-rolling)"
 arch=('x86_64')
 url="https://github.com/browseros-ai/BrowserOS"
@@ -14,7 +14,9 @@ license=('AGPL-3.0-only')
 depends=('alsa-lib' 'at-spi2-core' 'atk' 'cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'gtk3'
          'libcups' 'libdrm' 'libxcomposite' 'libxdamage' 'libxrandr' 'libxkbcommon'
          'mesa' 'nspr' 'nss' 'pango' 'libx11' 'systemd-libs' 'expat' 'libxcb'
-         'sqlite3' 'binutils')
+         'sqlite3' 'binutils'
+         # shipped ops stack (units + helper scripts in neo-stack.tar.gz)
+         'curl' 'python' 'nodejs' 'sqlite' 'socat')
 makedepends=('curl' 'jq' 'git')
 optdepends=('xdg-utils: open links with xdg-open'
             'libnotify: desktop notifications'
@@ -23,8 +25,10 @@ provides=("browseros-neo=${pkgver}" "browserclaw=${pkgver}" "${_pkgname}=${pkgve
 conflicts=('browseros-neo' 'browserclaw' 'browseros-neo-git')
 options=('!strip' '!emptydirs')
 install=browseros-neo.install
-source=("browseros-neo::git+https://aur.archlinux.org/browseros-neo-bin.git")
-sha256sums=('SKIP')
+source=("browseros-neo::git+https://aur.archlinux.org/browseros-neo-bin.git"
+        "neo-stack.tar.gz")
+sha256sums=('SKIP'
+            '8e1f05b7662920b53365ceccdec7a0adb27083f1eaed243902c64f749628fff7')
 
 pkgver() {
   # Resolve the newest browserclaw/* release WITHOUT the GitHub API.
@@ -160,6 +164,10 @@ prepare() {
 
 package() {
   bsdtar -xf "$srcdir/data.tar.zst" -C "$pkgdir"
+
+  # Ops stack: systemd user units + helper scripts, so a cold install is
+  # `yay -S browseros-neo-bin` + one enable command (see browseros-neo.install).
+  bsdtar -xf "$srcdir/neo-stack.tar.gz" -C "$pkgdir"
   if [[ -f "$pkgdir/usr/lib/browserclaw/chrome_sandbox" ]]; then chmod 4755 "$pkgdir/usr/lib/browserclaw/chrome_sandbox"; fi
   install -dm755 "$pkgdir/usr/bin"
 
