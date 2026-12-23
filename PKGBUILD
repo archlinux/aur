@@ -1,15 +1,15 @@
 # Maintainer: robertfoster
 pkgname=cosmic-ext-quake-terminal
 pkgver=0.2.0 # renovate: datasource=github-tags depName=m0rf30/cosmic-ext-quake-terminal
-pkgrel=1
+pkgrel=2
 pkgdesc='Quake-style dropdown terminal for COSMIC Desktop'
 arch=(aarch64 x86_64)
 url=https://github.com/m0rf30/cosmic-ext-quake-terminal
 license=(GPL-3.0-only)
 depends=(
   cosmic-icon-theme
-  gcc-libs
   glibc
+  libgcc
   libxkbcommon
   wayland
 )
