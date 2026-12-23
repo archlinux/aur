@@ -2,7 +2,7 @@
 
 pkgname=artifact-keeper-bin
 _pkgname=artifact-keeper
-pkgver=1.13.3
+pkgver=1.13.4
 pkgrel=1
 pkgdesc="Self-hosted universal artifact registry, an alternative to Artifactory and Nexus"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/artifa
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/artifact-keeper-linux-amd64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/artifact-keeper-linux-arm64.tar.gz")
 sha256sums=('505c94f6ffb3543d93e5a33271566c22a8830664855e5ac0ac098a95b76020a2')
-sha256sums_x86_64=('ad45331eb3b38b1c061ab0524f84788982d3d9efeee97913e0b18a5a8db7b112')
-sha256sums_aarch64=('bc2f23176770c7df73b4de996f2b23cafff054d26cf828bc75134ce260d4629f')
+sha256sums_x86_64=('766491b4c09aee7283b0cc46721355827f1452fda8285e0b64ad4b1b7879a501')
+sha256sums_aarch64=('4234b615cafbbc80c1a9b75fc4b71c5d84e80cc9da02ff04dcc64a222086c303')
 
 package() {
   local _arch
