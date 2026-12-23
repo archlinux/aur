@@ -1,0 +1,20 @@
+pkgbase = moth-terminal
+	pkgdesc = MothTerm: pure-MOSS Kitty/Konsole-class TrueColor SDL2 graphical terminal emulator
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/moth-terminal
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = moss-language>=0.5.0
+	makedepends = gcc
+	depends = glibc
+	depends = bash
+	depends = sdl2
+	optdepends = ttf-jetbrains-mono-nerd: crisp Nerd Font rendering
+	optdepends = ttf-dejavu: monospace fallback font
+	optdepends = ttf-liberation: monospace fallback font
+	options = !debug
+	source = https://gitlab.com/Bingusfan360/moth-terminal/-/archive/v0.5.0/moth-terminal-v0.5.0.tar.gz
+	sha256sums = d5a3c4a7d5e3d1191c332de14c979f984ffcc7589c2e1a8018b9b0e0ce2f7e58
+
+pkgname = moth-terminal
