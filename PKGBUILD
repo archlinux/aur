@@ -1,7 +1,7 @@
 # Maintainer: Amog-us <ask at amogussugomus at proton dot me>
 
 pkgname=rats-search
-pkgver=2.3.6
+pkgver=2.3.8
 pkgrel=1
 pkgdesc="BitTorrent P2P search engine with an integrated torrent client"
 arch=('x86_64')
@@ -38,8 +38,8 @@ source=(
   "manticore-LICENSE::https://raw.githubusercontent.com/manticoresoftware/manticoresearch/$_manticore_license_commit/LICENSE"
   "0001-disable-startup-update-check.patch"
 )
-sha256sums=('SKIP'
-            'SKIP'
+sha256sums=('32622d61440f33eebd876245a5460fc72d0ab09f0277d35215f88e916b7d52e1'
+            '4346c1c686f12e9dbaf52eabef934165d234e46e5be55596329c74d7069bd01a'
             'a9e138c95e621442a2240f8af65ea230de260885d2b12a51ad280644e3041337'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '4f91f3e63ad7714206f96715601b7908b71fe8ff530cda021936495317dc5401')
