@@ -1,0 +1,17 @@
+pkgbase = gitmun-shell-gnome
+	pkgdesc = Gitmun context menu for Nautilus
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/cst8t/gitmun-shell
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cmake
+	depends = gitmun-shell-core=0.3.0
+	depends = nautilus
+	depends = nautilus-python
+	depends = python
+	depends = python-gobject
+	source = gitmun-shell-0.3.0.tar.gz::https://github.com/cst8t/gitmun-shell/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 3c758485cd5a9794a4b515b2e34c6982b622aca178ebcf40c01d8d861b334a98
+
+pkgname = gitmun-shell-gnome
