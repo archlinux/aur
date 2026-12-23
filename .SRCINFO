@@ -1,6 +1,6 @@
 pkgbase = patchy-image-editor-git
 	pkgdesc = Open-source image editor focused on PSD compatibility (git version)
-	pkgver = 1.57.r4957.g3b6e5ba
+	pkgver = 1.60.r5033.g2aaafbe
 	pkgrel = 1
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
@@ -9,10 +9,18 @@ pkgbase = patchy-image-editor-git
 	makedepends = git
 	makedepends = ninja
 	makedepends = qt6-tools
+	makedepends = qt6-translations
+	depends = glibc
+	depends = libgcc
+	depends = libglvnd
+	depends = libgomp
+	depends = libstdc++
+	depends = libxkbcommon
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
 	depends = qt6-svg
+	depends = qt6-webengine
 	optdepends = alsa-utils: sound effects through ALSA
 	optdepends = gegl: GEGL filters
 	optdepends = kimageformats: additional image formats, including HEIC/HEIF
@@ -21,7 +29,8 @@ pkgbase = patchy-image-editor-git
 	optdepends = libpulse: sound effects through PulseAudio or PipeWire
 	optdepends = pipewire: sound effects through PipeWire
 	optdepends = sane: import from scanners
-	provides = patchy-image-editor=1.57.r4957.g3b6e5ba
+	provides = patchy-image-editor=1.60.r5033.g2aaafbe
+	conflicts = patchy-image-editor
 	conflicts = patchy-image-editor-bin
 	options = !debug
 	source = git+https://github.com/SethRobinson/Patchy.git#branch=main
