@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 _pkgname=openvaf-reloaded
 pkgname=${_pkgname}-git
-pkgver=20260616.r31.g092d0a2
+pkgver=20261222.r0.g1b6858d
 pkgrel=1
 pkgdesc="Continuation of OpenVAF - A Next-generation VerilogA Compiler - OSDI >= 4 support"
 arch=(
@@ -38,9 +38,13 @@ options=(!lto)
 
 pkgver() {
   cd "${_pkgname}"
-  ( set -o pipefail
-      git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^_//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
-      printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  (
+      set -o pipefail
+      # use the tag date as reference
+      local _date=$(git for-each-ref --sort=-creatordate --format='%(creatordate:format:%Y%m%d)' --count=1 'refs/tags/*')
+      # grab the amount of revisions and hash
+      local _suffix=$(git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^[^-]*-//;s/^\([0-9]*\)-g/r\1.g/')
+      printf '%s.%s' "$_date" "$_suffix"
     )
 }
 
