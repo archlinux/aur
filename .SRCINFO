@@ -1,11 +1,11 @@
 pkgbase = please-bin
 	pkgdesc = A cross-language build system with an emphasis on high performance, extensibility and reproduceability
-	pkgver = 17.35.2
+	pkgver = 17.37.0
 	pkgrel = 1
 	url = https://please.build/
 	arch = x86_64
 	license = Apache
-	source_x86_64 = https://github.com/thought-machine/please/releases/download/v17.35.2/please_17.35.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7867613b9f3c505e1e647e1e33c3436bb560157160e6a1511720a7756da65cfb
+	source_x86_64 = https://github.com/thought-machine/please/releases/download/v17.37.0/please_17.37.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d96481cfee1d7dd25dd53f556c9fe3f486b94dd1c2a4f90abdca0ed4685ce0c1
 
 pkgname = please-bin
