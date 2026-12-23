@@ -1,6 +1,6 @@
 pkgbase = epixnet-git
 	pkgdesc = Decentralized peer-to-peer web platform (node, browser launcher, and EVX worker)
-	pkgver = 0.7.8.r0.g9937495
+	pkgver = 0.7.9.r2.g87d16ba
 	pkgrel = 1
 	url = https://github.com/EpixZone/EpixNet
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = epixnet-git
 	depends = systemd-libs
 	depends = zlib
 	optdepends = libayatana-appindicator: system tray icon support (dlopened at runtime)
-	provides = epixnet=0.7.8.r0.g9937495
+	provides = epixnet=0.7.9.r2.g87d16ba
 	conflicts = epixnet
 	conflicts = epixnet-bin
 	options = !lto
