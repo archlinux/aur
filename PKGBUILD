@@ -1,7 +1,7 @@
 # Maintainer: Ilyas Turki <turki.ilyass@gmail.com>
 pkgbase=universe
 pkgname=(universe universe-desktop)
-pkgver=0.0.21
+pkgver=0.0.22
 pkgrel=1
 pkgdesc='Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope'
 arch=('x86_64')
@@ -23,7 +23,7 @@ checkdepends=('tzdata' 'xorg-server-xvfb' 'pipewire' 'wireplumber')
 # makepkg's -flto C objects (aws-lc's) are GCC bitcode that rust-lld cannot link; Cargo.toml strips, so a debug package would be empty
 options=('!lto' '!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('06d36e4b7af6b766d519336dee38eacc2af25ff45eb8aab4a7f26ce178aa0bd2')
+sha256sums=('760896bbe4d96de3c91a67f11b3cd55f02a6ab8834df3436f4d3c0cb8f5c675d')
 
 prepare() {
   cd "$pkgbase-$pkgver"
@@ -78,6 +78,9 @@ package_universe() {
     'ludusavi: save backups; fetched on first use when missing'
     'butler: the itch.io source; fetched on first use when missing'
     'steam: the Steam source'
+    'pipewire-audio: voice questions to the assistant (pw-record, pw-dump)'
+    'libgomp: the speech engine voice questions download'
+    'libstdc++: the speech engine voice questions download'
     "gpu-screen-recorder: the capture module's recordings"
     "ffmpeg: the capture module's thumbnails and cuts"
     'trash-cli: recordings deleted to the trash'
