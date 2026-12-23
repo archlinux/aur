@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=3x-ui
-pkgver=3.12.0
+pkgver=3.13.0
 pkgrel=1
 pkgdesc="Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit"
 arch=(aarch64 armv7h i686 x86_64)
@@ -28,7 +28,7 @@ optdepends=(
 )
 options=(!debug)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('f23edbf6fe449d9b3bdb2a030342a75513b963cade0bc253728bc150f1b6d8c3ddb0d2c8a5a8de1215b782f9a53ef23a2bd8be7080ee55e020c235bfe3c67a01')
+b2sums=('1e4e008fc5178821f4c1e571038722e6115f9ec38735c4c9756ba74d82268ddf5be46549868463b412c1ffb470cd45e5abe9bfcf748acfc41b4b6608cdbdcd78')
 
 prepare() {
   cd $pkgname-$pkgver
@@ -43,14 +43,12 @@ prepare() {
   sed -i '/^ReadWritePaths=/s|$| -/usr/lib/x-ui|'                                            ${pkgname:1:4}.service.arch
 
   cd frontend
-  npm ci
+  HUSKY=0 npm ci --no-fund
   npm run build
 }
 
 build() {
   cd $pkgname-$pkgver
-  export GOCACHE="$srcdir"/go-build
-  export GOPATH="$srcdir"/go
   export TMPDIR="$srcdir"
   export CGO_CPPFLAGS=$CPPFLAGS
   export CGO_CFLAGS="$CFLAGS -D_LARGEFILE64_SOURCE"
@@ -58,7 +56,7 @@ build() {
   export CGO_LDFLAGS=$LDFLAGS
   export CGO_ENABLED=1
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build -o build/$pkgname main.go
+  go build -o build/$pkgname .
 }
 
 package() {
