@@ -3,13 +3,13 @@
 pkgname=bind-git
 _reponame=bind9
 pkgver=9.21.29.r123.g45b743f
-pkgrel=1
+pkgrel=2
 pkgdesc='A complete, highly portable implementation of the DNS protocol: development version'
 url='https://www.isc.org/software/bind/'
 license=('MPL-2.0')
 arch=('x86_64')
 options=('!emptydirs' 'debug')
-makedepends=('git' 'meson' 'ninja' 'python-sphinx')
+makedepends=('cmocka' 'git' 'meson' 'ninja' 'python-sphinx')
 depends=('fstrm' 'glibc' 'jemalloc' 'json-c' 'krb5' 'libcap' 'libedit'
     'libidn2' 'libmaxminddb' 'libnghttp2' 'liburcu' 'libuv' 'libxml2'
     'lmdb' 'openssl' 'protobuf-c' 'zlib')
@@ -50,8 +50,14 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${_reponame}"
-  meson setup build --buildtype debug --prefix=/usr --sbindir=bin -D{dnstap,doc,doh,geoip,gssapi,idn,jemalloc,leak-detection,line,stats-json,stats-xml,zlib}=enabled
-  ninja -C build
+  # workaround for https://gitlab.isc.org/isc-projects/bind9/-/work_items/6718
+  # _FORTIFY_SOURCE needs optimization; bind9 turns the glibc warning into error
+  if [[ " $CFLAGS " == *' -O0 '* ]]; then
+    CFLAGS+=' -Wp,-U_FORTIFY_SOURCE'
+  fi
+  # auto: bind9 rejects some cmocka releases, incl. 2.0.4
+  arch-meson build --wipe --auto-features auto -D{dnstap,doc,doh,geoip,gssapi,idn,jemalloc,leak-detection,line,stats-json,stats-xml,zlib}=enabled
+  meson compile -C build
 }
 
 package() {

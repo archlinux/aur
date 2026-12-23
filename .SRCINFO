@@ -1,10 +1,11 @@
 pkgbase = bind-git
 	pkgdesc = A complete, highly portable implementation of the DNS protocol: development version
 	pkgver = 9.21.29.r123.g45b743f
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.isc.org/software/bind/
 	arch = x86_64
 	license = MPL-2.0
+	makedepends = cmocka
 	makedepends = git
 	makedepends = meson
 	makedepends = ninja
