@@ -1,0 +1,26 @@
+pkgbase = salome-bin
+	pkgdesc = Open-source platform for numerical simulation (official prebuilt Linux Universal binary)
+	pkgver = 9.16.0
+	pkgrel = 2
+	url = https://www.salome-platform.org/
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	license = GPL-3.0-only
+	depends = bash
+	depends = gcc-libs
+	depends = glibc>=2.28
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = mesa
+	depends = net-tools
+	optdepends = xdg-utils: open module documentation via salome doc
+	provides = salome
+	conflicts = salome
+	options = !strip
+	options = !debug
+	options = !libtool
+	options = !staticlibs
+	source = https://files.salome-platform.org/Salome/Salome9.16.0/SALOME-9.16.0-el8-x86_64.tar.gz
+	sha256sums = 9f7a210daa5e1e6e712b419606e71a0c4d57641fed58cea6a6e346c117a31df3
+
+pkgname = salome-bin

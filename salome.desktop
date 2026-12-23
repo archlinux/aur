@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SALOME
+GenericName=Scientific CAD and Meshing Platform
+Comment=Open source platform for CAD, meshing and numerical simulation
+Exec=/usr/bin/salome
+Icon=salome
+Terminal=false
+Categories=Science;Engineering;
+Keywords=CAD;mesh;FEM;simulation;CAE;
+StartupNotify=true
