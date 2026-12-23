@@ -14,6 +14,6 @@ pkgbase = dbe-timetrack-bin
 	provides = timetrack
 	conflicts = timetrack
 	source = https://github.com/dont-be-evil-company/timetrack/releases/download/v5.19.0/timetrack_amd64.deb
-	sha256sums = d551efa3acb40b7b025ae1faa0121f0b318bb9f1569839fd6b4ab3b84696f160
+	sha256sums = fe31931e4f3740361652124225ca3629dd613ee2c789c83090bd8df576620da1
 
 pkgname = dbe-timetrack-bin

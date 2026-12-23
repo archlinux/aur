@@ -16,7 +16,7 @@ depends=('nss' 'at-spi2-core' 'libxss' 'gtk3' 'alsa-lib' 'libxtst')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("https://github.com/dont-be-evil-company/timetrack/releases/download/v${pkgver}/timetrack_amd64.deb")
-sha256sums=('d551efa3acb40b7b025ae1faa0121f0b318bb9f1569839fd6b4ab3b84696f160')
+sha256sums=('fe31931e4f3740361652124225ca3629dd613ee2c789c83090bd8df576620da1')
 
 package() {
   if [ -f "data.tar.xz" ]; then
