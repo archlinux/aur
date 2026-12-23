@@ -1,0 +1,17 @@
+pkgbase = python-cpace
+	pkgdesc = CPace balanced PAKE protocol implementation
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/arturpragacz/cpace-py
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-cryptography
+	source = https://files.pythonhosted.org/packages/source/c/cpace/cpace-0.1.0.tar.gz
+	sha256sums = 049d30b4389c965cb2d98551f2f7361382bfa342afc5d53b6dc16b84a5759ad2
+
+pkgname = python-cpace
