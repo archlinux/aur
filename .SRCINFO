@@ -1,6 +1,6 @@
 pkgbase = android-google-apis-playstore-ps16k-x86-64-system-image
 	pkgdesc = Android with Google APIs and Play Store x86_64 System Image with 16 KB page size, latest API
-	pkgver = 37.2_r07
+	pkgver = 37.2_r08
 	pkgrel = 1
 	url = https://developer.android.com/guide/practices/page-sizes
 	arch = any
@@ -9,10 +9,10 @@ pkgbase = android-google-apis-playstore-ps16k-x86-64-system-image
 	conflicts = android-google-apis-playstore-ps16k-x86-64-system-image-37.2
 	options = !strip
 	options = !debug
-	source = https://dl.google.com/android/repository/sys-img/google_apis_playstore/x86_64-playstore-ps16k-37.2_r07.zip
+	source = https://dl.google.com/android/repository/sys-img/google_apis_playstore/x86_64-playstore-ps16k-37.2_r08.zip
 	source = package.xml
-	sha256sums = ddcc2271a79c18eec4a74a38fb398f8980830641defdbeade920396a7e42bb1c
-	sha256sums = 4a15dca4d5670ab31ff8ccbdf084c737ab7f060b829a0e8d915c347ae7140523
+	sha256sums = 8bb8d4d1a94319c78456d2aa1671db30791e23f2d7f804b768aaf0ecabb526a3
+	sha256sums = 39742cbd8aa9a3243f82c96b298c465b0d40eedd778111b2b5653062e98732ab
 
 pkgname = android-google-apis-playstore-ps16k-x86-64-system-image
 	depends = android-platform

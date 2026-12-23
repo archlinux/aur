@@ -3,7 +3,7 @@
 _arch=x86_64
 _tag=google_apis_playstore_ps16k
 pkgname=android-google-apis-playstore-ps16k-x86-64-system-image
-pkgver=37.2_r07
+pkgver=37.2_r08
 pkgrel=1
 pkgdesc="Android with Google APIs and Play Store ${_arch} System Image with 16 KB page size, latest API"
 arch=('any')
@@ -14,8 +14,8 @@ conflicts=("${pkgname}-${pkgver/_*/}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/sys-img/google_apis_playstore/${_arch}-playstore-ps16k-${pkgver}.zip"
         "package.xml")
-sha256sums=('ddcc2271a79c18eec4a74a38fb398f8980830641defdbeade920396a7e42bb1c'
-            '4a15dca4d5670ab31ff8ccbdf084c737ab7f060b829a0e8d915c347ae7140523')
+sha256sums=('8bb8d4d1a94319c78456d2aa1671db30791e23f2d7f804b768aaf0ecabb526a3'
+            '39742cbd8aa9a3243f82c96b298c465b0d40eedd778111b2b5653062e98732ab')
 
 package() {
   depends=('android-platform')
