@@ -10,11 +10,13 @@ arch=('x86_64')
 url="https://github.com/emile-ross/wordle-solver"
 license=('GPL-2.0-only')
 depends=()
-makedepends=('make' 'gcc' 'git' 'rust')
+makedepends=('make' 'clang' 'git' 'rust')
 source=("git+https://github.com/emile-ross/wordle-solver.git")
 sha256sums=('SKIP')
 provides=("wordle-solver=$pkgver")
 conflicts=('wordle-solver')
+
+
 
 pkgver() {
 	cd "${srcdir}/wordle-solver"
@@ -26,7 +28,7 @@ pkgver() {
 
 build() {
 	cd "${srcdir}/wordle-solver" || exit 1
-	make wordle
+	CC=clang make wordle
 }
 
 package() {
