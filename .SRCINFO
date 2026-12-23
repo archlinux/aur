@@ -1,19 +1,19 @@
 pkgbase = pit-bin
 	pkgdesc = Work with a directory tree of several git repositories as if it were one
-	pkgver = 2.18.0
+	pkgver = 2.20.0
 	pkgrel = 1
 	url = https://github.com/patrickbergner/pit
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = git
-	provides = pit=2.18.0
+	provides = pit=2.20.0
 	conflicts = pit
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/patrickbergner/pit/releases/download/v2.18.0/pit-2.18.0-linux-amd64.zip
-	sha256sums_x86_64 = 7f94c191d12093afe4ccc818a8570443d405b45752efee4dc552b2b9664aade3
-	source_aarch64 = https://github.com/patrickbergner/pit/releases/download/v2.18.0/pit-2.18.0-linux-arm64.zip
-	sha256sums_aarch64 = 4188f098df2647d2c4e650de3eb697ce8dec09cefcb3d23634991139a00f154f
+	source_x86_64 = https://github.com/patrickbergner/pit/releases/download/v2.20.0/pit-2.20.0-linux-amd64.zip
+	sha256sums_x86_64 = 3d1c855fb44ba2fd01800c9bbb900e723c2b3ce3c7c23a2d6dd7a79b0c0274b0
+	source_aarch64 = https://github.com/patrickbergner/pit/releases/download/v2.20.0/pit-2.20.0-linux-arm64.zip
+	sha256sums_aarch64 = f5f2e580666ba2a27abf94c63c34bd44e3f95723c176cbe8ba08cf84c0279906
 
 pkgname = pit-bin
