@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=gitlab-ci-local
-pkgver=4.76.1
+pkgver=4.79.1
 pkgrel=1
 pkgdesc="Run gitlab pipelines locally as shell executor or docker executor"
 arch=(any)
@@ -17,7 +17,7 @@ makedepends=(
 )
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha256sums=('f7c8b38d02f0751b1b58d34dea471c95a87b1e30acfc227be4ab4d42a72e784f')
+sha256sums=('097679ff92c05a32f75c9981049ee722922c0eb375c8927d1434bddec42e3b97')
 
 package() {
   npm install --global \
