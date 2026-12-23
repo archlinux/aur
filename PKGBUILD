@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-stream-bin
-pkgver=2.11.4
+pkgver=2.11.5
 pkgrel=1
 pkgdesc="Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders (binaries)"
 arch=('x86_64')
@@ -22,9 +22,9 @@ _archive="proton-stream-$pkgver-x86_64-unknown-linux-gnu"
 source=("$_archive.tar.gz::$_repo/releases/download/$_tag/$_archive.tar.gz"
         "io.narl.proton-stream-$pkgver.desktop::https://raw.githubusercontent.com/narrrl/proton-stream/$_tag/packaging/io.narl.proton-stream.desktop"
         "io.narl.proton-stream-$pkgver.metainfo.xml::https://raw.githubusercontent.com/narrrl/proton-stream/$_tag/packaging/io.narl.proton-stream.metainfo.xml")
-sha256sums=('adec4b14d2797252448f0dda8a34ffb97ca729b7328103b574f1b2c0d8a09b6a'
+sha256sums=('5c37e83ec23497f19fdfe2d1208dc0f64d309be4ce178520ec9f216e56df6755'
             '5e0a6db50a728dbf3872fd022677d7a14683a20585e565c616d18bce3a3f0718'
-            'f9bcd16abdda614a7dc8e85e3ee030b854f957cc54761b62ef8925761d033325')
+            'a02d87bae87f2ee358056a3ecd196ea8d3854ee1fcc390716832689b899d76f9')
 
 package() {
   cd "$srcdir/$_archive"
