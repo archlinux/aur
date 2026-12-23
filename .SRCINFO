@@ -1,22 +1,23 @@
 pkgbase = mingo-bin
 	pkgdesc = A proprietary MongoDB GUI based on electron from developers for developers
-	pkgver = 2026.5.0
+	pkgver = 2027.1.0
 	pkgrel = 1
 	url = https://mingo.io
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = electron39
-	depends = libsecret
-	provides = mingo=2026.5.0
+	depends = electron45
+	provides = mingo=2027.1.0
 	conflicts = mingo
-	source = LICENSE-2026.5.0.html::https://mingo.io/eula
+	source = LICENSE-2027.1.0.html::https://mingo.io/eula
+	source = mingo.js
 	source = mingo.sh
-	sha256sums = 37b79fef99909ab6f39cac8ae6926dc5cbab886629b498efe123919a4d528511
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = mingo-2026.5.0-aarch64.deb::https://github.com/mingo-app/mingo/releases/download/v2026.5.0/mingo_2026.5.0_arm64.deb
-	sha256sums_aarch64 = f2c203aa8d3d1461e0c487f48351bacf5de3eac29967dc6bf07db25622a47aef
-	source_x86_64 = mingo-2026.5.0-x86_64.deb::https://github.com/mingo-app/mingo/releases/download/v2026.5.0/mingo_2026.5.0_amd64.deb
-	sha256sums_x86_64 = c4a7544eea2036c99ae7516be54790581ffd50f927c375b8b4585f513759b5cf
+	sha256sums = 69f9959c6a964a1856c8bb0760748efd9b89df604afa4e4613e1e512346f1e60
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = mingo-2027.1.0-aarch64.deb::https://github.com/mingo-app/mingo/releases/download/v2027.1.0/mingo_2027.1.0_arm64.deb
+	sha256sums_aarch64 = df85a7da35379b2a62816548ac206cd651732a9e24e085ca9e9db50a287a0d7f
+	source_x86_64 = mingo-2027.1.0-x86_64.deb::https://github.com/mingo-app/mingo/releases/download/v2027.1.0/mingo_2027.1.0_amd64.deb
+	sha256sums_x86_64 = 88541b42ddd72bb40af79d8b0eb435aa10a8bd94756791a6698b3efbc8f35e39
 
 pkgname = mingo-bin
