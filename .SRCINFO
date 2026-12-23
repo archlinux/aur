@@ -1,6 +1,6 @@
 pkgbase = sc-controller-git
 	pkgdesc = User-mode driver, mapper and GTK3 based GUI for Steam Controller, DS4 and similar controllers
-	pkgver = 1.0.0.r3.25c8209d
+	pkgver = 1.1.0.r13.b7bcb326
 	pkgrel = 1
 	url = https://github.com/C0rn3j/sc-controller
 	arch = x86_64

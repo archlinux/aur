@@ -2,7 +2,7 @@
 # Contributor: Parker Reed <parker.l.reed@gmail.com>
 
 pkgname=sc-controller-git
-pkgver=1.0.0.r3.25c8209d
+pkgver=1.1.0.r13.b7bcb326
 pkgrel=1
 pkgdesc='User-mode driver, mapper and GTK3 based GUI for Steam Controller, DS4 and similar controllers'
 arch=('x86_64' 'aarch64')
@@ -37,7 +37,7 @@ sha256sums=('SKIP')
 # so About mismatches pkgver, but it's good enough
 pkgver() {
 	cd "${srcdir}/${pkgname%-git}"
-	printf "%s" "$(git describe --tags --long | sed -e 's/\([^-]*-\)g/r\1/;s/-/./g' -e 's/^v//')"
+	printf "%s" "$(git describe --tags --long --exclude='Pre-release*' | sed -e 's/\([^-]*-\)g/r\1/;s/-/./g' -e 's/^v//')"
 }
 
 build() {
