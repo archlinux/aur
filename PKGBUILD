@@ -2,7 +2,7 @@
 # Maintainer: Elliott Fournier-Robert <elliott1447@gmail.com>
 
 pkgname=octoberctl-bin
-pkgver=1.3
+pkgver=1.4
 pkgrel=1
 sha256sums=('17044fe2d583dcc4162f8fd62c67ba7253c642e5f43808337c35c6853df6ae3e')
 depends=(
