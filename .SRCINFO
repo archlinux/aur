@@ -1,17 +1,17 @@
 pkgbase = dopamine-bin
 	pkgdesc = An elegant audio player which tries to make organizing and listening to music as simple and pretty as possible.
-	pkgver = 3.0.13
+	pkgver = 3.0.14
 	pkgrel = 1
 	url = https://digimezzo.github.io/site/
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = electron43-bin
-	provides = dopamine=3.0.13
+	provides = dopamine=3.0.14
 	conflicts = dopamine
-	source = dopamine-3.0.13.pacman::https://github.com/digimezzo/dopamine/releases/download/v3.0.13/Dopamine-3.0.13.pacman
+	source = dopamine-3.0.14.pacman::https://github.com/digimezzo/dopamine/releases/download/v3.0.14/Dopamine-3.0.14.pacman
 	source = dopamine.js
 	source = dopamine.sh
-	sha256sums = 73c9d4a0e31e1c485acdbe64e9fc7f7a93f178117d586804ab058b7616060854
+	sha256sums = 188137342b969d94aa8a88e35cb5f9056bc3c19638b9dcd3d61bb40fd46266e2
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
