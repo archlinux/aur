@@ -3,7 +3,7 @@
 
 pkgname=mtgpu-s30-userland
 pkgver=3.1.0
-pkgrel=7
+pkgrel=8
 pkgdesc='Moore Threads MTT S30 userland graphics and compute drivers (OpenGL, Vulkan, VA-API, MUSA)'
 arch=('x86_64')
 install='mtgpu-s30-userland.install'
@@ -63,7 +63,7 @@ sha256sums=('04c286ba452fe0cfbea2c47465f0c48b0659c09b896f05f363feba680dd8efda'
             '0435a924991e6e0a4e75f4fd9534195c5927026766bad3863de515bffdc05be8'
             '434c9f3309436f92abd3a8b02a4a128e13883ca8b12d146931db5925a91bb6d9'
             '11716f9be8035f185aa4a5ac8fac71bc3bc3fb6e2e13ab0986ec37a4a9c712cb'
-            '4483ca26f5f537deb55e74013fd5590ea76e06af722aa4e04166a97b3a42bf9a'
+            'e1a2c0602a56228ddd950ef1cbe1a7a2edde0c92abdc16f832ffc7d6ad38651b'
             'd75046f39628fbbe72df4763ef3b9f5a3bcba479a1e08c74561b7bf8d560611c'
             '8872d65ea147f6d9b684f3e814344460d832a6078c3424ad840c7a916b19ac41'
             'c25240c1a7946880d049f54eaf885182b5530281fec51b9f95eebdf802ded19a'
