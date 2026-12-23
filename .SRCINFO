@@ -1,6 +1,6 @@
 pkgbase = flaccy-bin
 	pkgdesc = Lossless music player with gapless playback and Last.fm scrobbling (GTK4/libadwaita)
-	pkgver = 2.4.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/guitaripod/flaccy
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = flaccy-bin
 	conflicts = flaccy
 	options = !strip
 	options = !debug
-	source = https://github.com/guitaripod/flaccy/releases/download/linux-v2.4.0/flaccy-linux-x86_64.tar.gz
-	sha256sums = 0542a0b5c4ff5ec1d7777c189aa88d8b14cb5b4b55059f6322d5cb4fc4666e07
+	source = https://github.com/guitaripod/flaccy/releases/download/linux-v2.4.1/flaccy-linux-x86_64.tar.gz
+	sha256sums = 445835a7eea75ccedfa057f4ced853dcff708dcab5d2003de302eb191c0ce74b
 
 pkgname = flaccy-bin
