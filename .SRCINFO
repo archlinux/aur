@@ -1,7 +1,7 @@
 pkgbase = binge
 	pkgdesc = Unnofficial Binge desktop application
 	pkgver = 1.0.8.aurpatch
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/linuxbombay/binge-desktop
 	arch = x86_64
 	license = GPL

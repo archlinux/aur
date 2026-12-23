@@ -1,7 +1,7 @@
 pkgname=binge
 _pkgname=Binge
 pkgver=1.0.8.aurpatch
-pkgrel=1
+pkgrel=2
 pkgdesc="Unnofficial Binge desktop application"
 arch=('x86_64')
 url="https://gitlab.com/linuxbombay/binge-desktop"
