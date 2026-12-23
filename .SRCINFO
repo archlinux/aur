@@ -1,6 +1,6 @@
 pkgbase = vkpost
-	pkgdesc = A Vulkan Post Processing Layer For Linux. Next Gen vkBasalt.
-	pkgver = 0.7.0
+	pkgdesc = A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/KowabungaOfficial/vkPost
 	install = vkpost.install
@@ -17,10 +17,11 @@ pkgbase = vkpost
 	depends = gcc-libs
 	depends = libx11
 	optdepends = reshade-shaders-git: collection of shaders to use with vkPost
+	optdepends = lib32-vkpost: 32-bit games
 	optdepends = wayland: key bindings in native Wayland games
 	optdepends = libxkbcommon: key bindings in native Wayland games
 	backup = etc/vkPost.conf
-	source = https://github.com/KowabungaOfficial/vkPost/releases/download/v0.7.0/vkPost-0.7.0.tar.gz
-	b2sums = 705df518548c6eb69c369a2b443813f584833b99aef352dabf38022517269dfc830eb78bb34894a8e6a34dd071a7bf9236d3381ffd6cb15c51d2bb566fd2e7a5
+	source = https://github.com/KowabungaOfficial/vkPost/releases/download/v0.8.0/vkPost-0.8.0.tar.gz
+	b2sums = 9a53d4da95bacb1f79254ddecf682690510678c527f0838f934e01a9d85a81337fee660984f5e3ce0e3c3ab36a4ddc04fe3fda1d167a85ae05d1c039488af6c3
 
 pkgname = vkpost

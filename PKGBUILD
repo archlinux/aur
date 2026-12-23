@@ -6,20 +6,21 @@
 # Contributor: rodrigo21
 
 pkgname='vkpost'
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
-pkgdesc='A Vulkan Post Processing Layer For Linux. Next Gen vkBasalt.'
+pkgdesc='A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.'
 arch=('x86_64')
 url='https://github.com/KowabungaOfficial/vkPost'
 license=('Zlib')
 depends=('glibc' 'gcc-libs' 'libx11')
 makedepends=('glslang' 'meson' 'ninja' 'spirv-headers' 'vulkan-headers' 'wayland' 'libxkbcommon')
 optdepends=('reshade-shaders-git: collection of shaders to use with vkPost'
+            'lib32-vkpost: 32-bit games'
             'wayland: key bindings in native Wayland games'
             'libxkbcommon: key bindings in native Wayland games')
 source=("${url}/releases/download/v${pkgver}/vkPost-${pkgver}.tar.gz")
 # updated with updpkgsums when releasing, the release workflow does it automatically
-b2sums=('705df518548c6eb69c369a2b443813f584833b99aef352dabf38022517269dfc830eb78bb34894a8e6a34dd071a7bf9236d3381ffd6cb15c51d2bb566fd2e7a5')
+b2sums=('9a53d4da95bacb1f79254ddecf682690510678c527f0838f934e01a9d85a81337fee660984f5e3ce0e3c3ab36a4ddc04fe3fda1d167a85ae05d1c039488af6c3')
 # the default config is read from /etc/vkPost.conf; pacman keeps local changes on upgrades (new defaults go to .pacnew)
 backup=('etc/vkPost.conf')
 install=vkpost.install
