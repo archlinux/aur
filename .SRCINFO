@@ -1,7 +1,7 @@
 pkgbase = probex-host-tools-bin
 	pkgdesc = Rust host tools for ProbeX USB probes - Desktop, CLI, GDB server, MCP server and shared debug runtime
 	pkgver = 0.2.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/probex-embedded/probex-host-tools
 	arch = x86_64
 	license = BSD-3-Clause
@@ -11,7 +11,7 @@ pkgbase = probex-host-tools-bin
 	conflicts = probex-host-tools
 	options = !debug
 	options = !strip
-	source = probex-host-tools-linux-x86_64.tar.gz::https://github.com/probex-embedded/probex-host-tools/releases/download/v0.2.5/probex-host-tools-linux-x86_64.tar.gz
+	source = probex-host-tools-linux-x86_64_0.2.5.tar.gz::https://github.com/probex-embedded/probex-host-tools/releases/download/v0.2.5/probex-host-tools-linux-x86_64.tar.gz
 	sha256sums = 1a45191be204fb86e6606f7a9b4fbafb3eb2d2eb4dd4a37a7d92458c3c5ea8f8
 
 pkgname = probex-host-tools-bin

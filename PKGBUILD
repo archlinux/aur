@@ -3,7 +3,7 @@
 pkgname=probex-host-tools-bin
 _tagname=0.2.5
 pkgver=${_tagname//-/_}
-pkgrel=1
+pkgrel=2
 pkgdesc="Rust host tools for ProbeX USB probes - Desktop, CLI, GDB server, MCP server and shared debug runtime"
 arch=(x86_64)
 url="https://github.com/probex-embedded/probex-host-tools"
@@ -21,7 +21,7 @@ backup=()
 options=(!debug !strip)
 install=
 _pkgname=probex-host-tools-linux
-source=("${_pkgname}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64.tar.gz")
+source=("${_pkgname}-x86_64_${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64.tar.gz")
 sha256sums=('1a45191be204fb86e6606f7a9b4fbafb3eb2d2eb4dd4a37a7d92458c3c5ea8f8')
 
 package() {
