@@ -1,0 +1,23 @@
+pkgbase = melodie-navidrome
+	pkgdesc = A Navidrome music player for Linux
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/KristenJestin/melodie
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = mpv
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = org.freedesktop.secrets: store the Navidrome login
+	provides = melodie
+	conflicts = melodie
+	source = melodie-navidrome-1.0.1.tar.gz::https://github.com/KristenJestin/melodie/archive/refs/tags/v1.0.1.tar.gz
+	b2sums = 2960201868f1e084e8ddee81807a8eaed091f3c78eef13ac3d332e9dd9c931ae34c0e851e7f9a589a60878bdb93af569b8bcad23b6e0107dac745b5743b0efa5
+
+pkgname = melodie-navidrome
