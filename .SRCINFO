@@ -1,6 +1,6 @@
 pkgbase = pkgx-bin
 	pkgdesc = Run Anything
-	pkgver = 2.11.1
+	pkgver = 2.11.2
 	pkgrel = 1
 	url = https://github.com/pkgxdev/pkgx
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = pkgx-bin
 	provides = pkgx
 	conflicts = pkgx
 	options = !strip
-	source = LICENSE-2.11.1::https://raw.githubusercontent.com/pkgxdev/pkgx/v2.11.1/LICENSE.txt
-	source = README-2.11.1.md::https://raw.githubusercontent.com/pkgxdev/pkgx/v2.11.1/README.md
+	source = LICENSE-2.11.2::https://raw.githubusercontent.com/pkgxdev/pkgx/v2.11.2/LICENSE.txt
+	source = README-2.11.2.md::https://raw.githubusercontent.com/pkgxdev/pkgx/v2.11.2/README.md
 	sha256sums = f9e73cf0b1182acbe4d2c623f9970c131c0be0d955bb0609cd98551eabf9f118
 	sha256sums = 1b429e0a14843b1d8377a04aa15180df320027c493baa9c625604cb5706c5ef6
-	source_x86_64 = https://github.com/pkgxdev/pkgx/releases/download/v2.11.1/pkgx-2.11.1+linux+x86-64.tar.xz
-	sha256sums_x86_64 = afa6d73db10c0a383fe4eb238cab3cf8b9434195b8bb782eae1a74496c2405da
-	source_aarch64 = https://github.com/pkgxdev/pkgx/releases/download/v2.11.1/pkgx-2.11.1+linux+aarch64.tar.xz
-	sha256sums_aarch64 = cde9a616cdaac57a56c89ef50cf2db0d3b2afe6ed01e37bcbda743306f2218f9
+	source_x86_64 = https://github.com/pkgxdev/pkgx/releases/download/v2.11.2/pkgx-2.11.2+linux+x86-64.tar.xz
+	sha256sums_x86_64 = f4431892a5290d9e84d1a0b0b3a79f6ad45ec7c2709cdfd598d8bd24a111fa09
+	source_aarch64 = https://github.com/pkgxdev/pkgx/releases/download/v2.11.2/pkgx-2.11.2+linux+aarch64.tar.xz
+	sha256sums_aarch64 = 524b09ae51e1708a1fbc69e1673b313a5f625c065c006d63f9512721b13a917f
 
 pkgname = pkgx-bin

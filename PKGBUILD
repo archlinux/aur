@@ -3,7 +3,7 @@
 _pkgauthor=pkgxdev
 _pkgname=pkgx
 pkgname=${_pkgname}-bin
-pkgver=2.11.1
+pkgver=2.11.2
 pkgrel=1
 pkgdesc='Run Anything'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -20,8 +20,8 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}+linux+
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}+linux+${arch[1]}.tar.xz")
 sha256sums=('f9e73cf0b1182acbe4d2c623f9970c131c0be0d955bb0609cd98551eabf9f118'
             '1b429e0a14843b1d8377a04aa15180df320027c493baa9c625604cb5706c5ef6')
-sha256sums_x86_64=('afa6d73db10c0a383fe4eb238cab3cf8b9434195b8bb782eae1a74496c2405da')
-sha256sums_aarch64=('cde9a616cdaac57a56c89ef50cf2db0d3b2afe6ed01e37bcbda743306f2218f9')
+sha256sums_x86_64=('f4431892a5290d9e84d1a0b0b3a79f6ad45ec7c2709cdfd598d8bd24a111fa09')
+sha256sums_aarch64=('524b09ae51e1708a1fbc69e1673b313a5f625c065c006d63f9512721b13a917f')
 
 package() {
   cd "${srcdir}/" || exit
