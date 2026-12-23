@@ -1,6 +1,6 @@
 pkgbase = linwood-butterfly-bin
 	pkgdesc = Powerful, minimalistic, cross-platform, opensource note-taking app.
-	pkgver = 2.6.4
+	pkgver = 2.6.5
 	pkgrel = 1
 	url = https://docs.butterfly.linwood.dev/
 	arch = aarch64
@@ -12,15 +12,15 @@ pkgbase = linwood-butterfly-bin
 	depends = gtk3
 	depends = at-spi2-core
 	depends = libsecret
-	provides = linwood-butterfly=2.6.4
+	provides = linwood-butterfly=2.6.5
 	conflicts = linwood-butterfly
-	source = LICENSE-2.6.4::https://raw.githubusercontent.com/LinwoodDev/Butterfly/v2.6.4/LICENSE
+	source = LICENSE-2.6.5::https://raw.githubusercontent.com/LinwoodDev/Butterfly/v2.6.5/LICENSE
 	source = linwood-butterfly.sh
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 	sha256sums = a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe
-	source_aarch64 = linwood-butterfly-2.6.4-aarch64.rpm::https://github.com/LinwoodDev/Butterfly/releases/download/v2.6.4/linwood-butterfly-linux-arm64.rpm
-	sha256sums_aarch64 = f0450e058d41e4a7f5e9add9f7190fc68da9d404467a5f921f168a67a725f1a6
-	source_x86_64 = linwood-butterfly-2.6.4-x86_64.rpm::https://github.com/LinwoodDev/Butterfly/releases/download/v2.6.4/linwood-butterfly-linux-x86_64.rpm
-	sha256sums_x86_64 = ba4925ceab0f193232e61c57123563a5f510cd986c692f00c53320b7323fce0b
+	source_aarch64 = linwood-butterfly-2.6.5-aarch64.deb::https://github.com/LinwoodDev/Butterfly/releases/download/v2.6.5/linwood-butterfly-linux-arm64.deb
+	sha256sums_aarch64 = c26a77935a08ecd623668c9341f72d8e252bb4aac737ca63f27f01c83f5a3d9a
+	source_x86_64 = linwood-butterfly-2.6.5-x86_64.deb::https://github.com/LinwoodDev/Butterfly/releases/download/v2.6.5/linwood-butterfly-linux-x86_64.deb
+	sha256sums_x86_64 = e1c510f84577f3f980a9693c204c545d69d2cd104e1969a325fd96274acfb819
 
 pkgname = linwood-butterfly-bin
