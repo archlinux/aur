@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 _base=rioxarray
 pkgname=python-${_base}
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 pkgdesc="geospatial xarray extension powered by rasterio"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python-packaging python-rasterio python-xarray python-pyproj)
 makedepends=(python-build python-installer python-setuptools python-wheel) # python-sphinx-click python-nbsphinx pandoc-cli
 checkdepends=(python-pytest python-dask)                                   # python-netcdf4 python-h5py-openmpi | python-gdal
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('4fb5e601dcee53be6312e8823c82c767441ef3072e91f71423c22ff6d2fd40803c5ae643891e51a6b3860a10d2a74ff2cd5a1443dde774af3582733c4ea267e9')
+sha512sums=('dfc7c13ed2514ee2a694989fd40788e735a12501a59af54d6656b61206881b31ff80f3f1f2fad88f8767d33cd8ff4f21bbc5fd1d5b416ec64392cb5b5f623589')
 
 build() {
   cd ${_base}-${pkgver}
