@@ -1,4 +1,4 @@
-# Maintainer: Gijs Vermeulen <gijsvrm@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: David Runge <dvzrv@archlinux.org>
 # Contributor: carstene1ns <arch.carsten@teibes.de>
@@ -8,7 +8,7 @@
 
 pkgname=lib32-fluidsynth
 _name=${pkgname#lib32-}
-pkgver=2.6.3
+pkgver=2.6.4
 pkgrel=1
 pkgdesc="A real-time software synthesizer based on the SoundFont 2 specifications (32-bit)"
 arch=(x86_64)
@@ -40,8 +40,8 @@ provides=(
 source=(
   $_name-$pkgver.tar.gz::$_url/archive/v$pkgver.tar.gz
 )
-sha512sums=('7c6bf266fdf0bb7b2be48a2a78430279fdbe72dac736eba4d428337da176ecaa50b0f81519ba8f8a6732dff13f68b299078f567d0a7acf2d9e9978015523302c')
-b2sums=('86e70a1fe0f46e619a6c220499c864b47370ef8cd758f9c1cb168cb215213f978f1cffacce8ce4f5ef36f6a06223742c217d14004245a01b76ed1d62970a1d09')
+sha512sums=('7e29c33ab09b388ab6f2e0180fe77f13b6eda7a8105e4a52593d75aad5ec9eff307ed352c39bfe1ffa9d36da55d094d5f59521e12ce6a14f3a4779759f10d917')
+b2sums=('4ee1ce1da43d8a63c10e0d64654e6a10b2686c8aec531a4c7eb0b5d905fb3c75fa287b619499ffc1d39405e896976d9305fe689c013de868ad7c04443194c188')
 
 build() {
   local cmake_options=(
