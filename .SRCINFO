@@ -1,6 +1,6 @@
 pkgbase = python-portalocker
 	pkgdesc = Easy, portable file locking API.
-	pkgver = 4.4.2
+	pkgver = 4.5.0
 	pkgrel = 1
 	url = https://github.com/WoLpH/portalocker
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-portalocker
 	makedepends = python-wheel
 	depends = python
 	optdepends = python-redis: redis lock support
-	source = https://files.pythonhosted.org/packages/source/p/portalocker/portalocker-4.4.2.tar.gz
-	sha256sums = 7ac85bb2aa3c7873bf2ac72586fc6154afa4671ac786994a16617a6b7ccb3e5e
+	source = https://files.pythonhosted.org/packages/source/p/portalocker/portalocker-4.5.0.tar.gz
+	sha256sums = 80a98b111507da89685729816248e2d52e29fa78fd2523ae1b64b55817690fce
 
 pkgname = python-portalocker
