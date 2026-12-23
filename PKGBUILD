@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Git-native cross-forge collaboration: posts, issues, PRs, releases, all in your repo"
 
-pkgver=0.32.0
+pkgver=0.33.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('cc474d019e6eefebaa91a47cae5dca9d36fd7f4cba34f049d62c4a3347190fbd')
-sha256sums_aarch64=('8cf11e2a01ef2187f3699e02e763c19fd3bb7bb3f153eedfebbb34a76d24613c')
+sha256sums_x86_64=('0eed23d5df23037021fe8088bdf18d7c700aaae27be0194d10a055681af14b15')
+sha256sums_aarch64=('c0bb4c92d149f67fb074ca7602c6d6f67570b3a5f7238fafe9604e85967c74e8')
 
 
 package() {
