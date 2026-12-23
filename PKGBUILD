@@ -3,24 +3,25 @@
 _pkgname=passless
 pkgname="${_pkgname}"
 pkgver=0.32.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
 url="https://github.com/pando85/passless"
 license=('GPL')
 install=passless.install
 depends=('gcc-libs'
-         'libgit2'
          'hidapi'
          'systemd-libs'
          'zlib')
 makedepends=('cargo'
              'hidapi'
-             'libgit2'
              'pkgconf'
              'git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
+# libgit2 is built from the sources bundled in the libgit2-sys crate, which needs a newer version than the one
+# in the repositories. rust-lld cannot link C objects built with GCC LTO.
+options=('!lto')
 source=("git+$url.git#tag=v${pkgver}?signed"
         "passless.install")
 validpgpkeys=('CD1DB60B2C8465FD50028EF6D381D73787B45B3E')
@@ -36,8 +37,6 @@ build() {
     cd "$srcdir/passless"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    export LIBGIT2_SYS_USE_PKG_CONFIG=1
-    export LIBGIT2_NO_VENDOR=1
     export HIDAPI_SYS_USE_PKG_CONFIG=1
     export HIDAPI_LIBRARIES=hidapi-hidraw
     export RUSTFLAGS="-C link-arg=-lhidapi-hidraw"
