@@ -1,0 +1,17 @@
+pkgbase = hyperledger-fabric-ca-git
+	pkgdesc = Certificate Authority for Hyperledger Fabric (git version)
+	pkgver = 1.5.24.r0.g35ba964
+	pkgrel = 1
+	url = https://github.com/hyperledger/fabric-ca
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = hyperledger-fabric-ca=1.5.24.r0.g35ba964
+	conflicts = hyperledger-fabric-ca
+	conflicts = hyperledger-fabric-ca-bin
+	source = git+https://github.com/hyperledger/fabric-ca.git#branch=main
+	sha256sums = SKIP
+
+pkgname = hyperledger-fabric-ca-git
