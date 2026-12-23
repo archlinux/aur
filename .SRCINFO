@@ -1,0 +1,14 @@
+pkgbase = yaec-git
+	pkgdesc = YAEC - Yet Another EME Calc: posizione della Luna, finestre di puntamento, bilancio del collegamento EME, rumore del cielo e del Sole. By Costantino IC8TEM. (precompiled)
+	pkgver = 1.9.20
+	pkgrel = 1
+	url = https://github.com/ic8tem/YAEC
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = yaec
+	conflicts = yaec
+	options = !strip
+
+pkgname = yaec-git
