@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Search, stream, and download anime, movies, TV shows & cartoons across 5+ providers with MPV/IINA/VLC/MX Player support, Trakt/AniList scrobbling, and auto-subtitles"
 
-pkgver=8.8.1
+pkgver=8.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,8 +33,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}")
 sha256sums=('d7336fceb65656fd8d7333ae7dd0de4ac25c50f2f16917a2442e28b9afdb9eb1'
             'cfe49cf99a0612a353aa74cfe9b6dbaa4b545c499ddac88f0319e639a1cfac51')
-sha256sums_x86_64=('8118539d397bbb2983387c9b359a6681bba2001414d7908fa6db942fd0503bbc')
-sha256sums_aarch64=('59fac2243cfefb88e27fc59d25a57e9e832f8d569948cde851edc6b4bcb41312')
+sha256sums_x86_64=('50e9ed6041c97a01920e947f6e994cbdf6cdad54377dce5886c39cb9ce14a1bb')
+sha256sums_aarch64=('43683cc8bfd38dea32b6820b8ee812f109efc2d2c19e5c65729bd4bbdbde71d7')
 
 
 package() {
