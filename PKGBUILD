@@ -4,7 +4,7 @@
 pkgname=opentubex
 _pkgname=OpenTubeX
 _ghurl="https://github.com/OpenTubeX/OpenTubeX"
-pkgver=0.39.0
+pkgver=0.39.1
 _pkgver="$pkgver-beta"
 pkgrel=1
 pkgdesc='A highly customizable, privacy-focused desktop YouTube client'
@@ -19,7 +19,7 @@ changelog=opentubex.changelog
 source=("$pkgname-$pkgver.tar.gz::${_ghurl}/archive/refs/tags/v${_pkgver}.tar.gz"
         opentubex.desktop
         opentubex.sh)
-sha256sums=('0ba66e22681fb017d814d384b61a90f71db759473d2ff2b47ad19d124a55244e'
+sha256sums=('b65820ddaec76ed815b4d9baaf0f47dd7081680d83320b7dd943e89f5e9348e8'
             '70ef7749ceb85a37945e69eef29933cc48114e420f795f682d0031e74455dba2'
             '3a2c93778e402fdebea5f9791514d2fca2656c2942a8530e0a18881b150db4bb')
 
