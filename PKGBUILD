@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=probe-go-git
-pkgver=r28.779d56b
+pkgver=r31.dc0592c
 pkgrel=1
 pkgdesc="A full-platform NAT type detection tool written in pure Go language"
 arch=($CARCH)
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 provides=(${pkgname%-git} ${pkgname%-go-git})
 conflicts=(${pkgname%-git} ${pkgname%-go-git})
 #replaces=(${pkgname})
-depends=(glibc)
+depends=()
 optdepends=()
 makedepends=(
     git
