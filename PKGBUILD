@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mtp-mount-git
-pkgver=r90.6214b07
+pkgver=r96.61e09ba
 pkgrel=1
 pkgdesc='Mount MTP devices as local filesystems via FUSE (git version)'
 arch=('x86_64' 'aarch64')
