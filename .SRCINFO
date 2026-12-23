@@ -1,6 +1,6 @@
 pkgbase = xfce4-fsguard-plugin-git
 	pkgdesc = File system usage monitor plugin for the Xfce4 panel
-	pkgver = 1.2.0.r24.g435232b
+	pkgver = 1.2.1.r1.gc4a4edd
 	pkgrel = 1
 	url = http://goodies.xfce.org/projects/panel-plugins/xfce4-fsguard-plugin
 	install = xfce4-fsguard-plugin.install
