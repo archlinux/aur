@@ -1,0 +1,79 @@
+Index: docs/libude-ipv6.3
+==================================================================
+--- docs/libude-ipv6.3	
++++ docs/libude-ipv6.3	
+@@ -910,12 +910,12 @@
+ 		return 1;
+ 	}
+ 	ude_mac_random(mac);
+ 	ip = ude_ipv6_new(c, mac);
+ 	ude_ipv6_up(ip, UDE_IPV6_F_HOST);	/* link-local, SLAAC */
+-	ude_ipv6_parse_prefix("2001:db8:1::9/64", &me, &len);
+-	if (ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) {
++	if (ude_ipv6_parse_prefix("2001:db8:1::9/64", &me, &len) != 0 ||
++	    ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) {
+ 		fprintf(stderr, "bad address\en");
+ 		return 1;
+ 	}
+ 	ude_ipv6_parse("2001:db8:1::1", &dst);
+ 	for (i = 0; i < 30; i++) {	/* duplicate address detection */
+
+Index: www/api/libude-dns.md
+==================================================================
+--- www/api/libude-dns.md	
++++ www/api/libude-dns.md	
+@@ -182,11 +182,12 @@
+     char text[UDE_DNS_NAME_TEXT];
+     ude_dns_name n;
+     ude_dns_wr w;
+     ude_dns_msg m;
+ 
+-    ude_dns_name_from_text("www.lab.example.", NULL, &n);
++    if (ude_dns_name_from_text("www.lab.example.", NULL, &n) != UDE_DNS_OK)
++        return 1;
+     ude_dns_wr_init(&w, buf, sizeof buf, sizeof buf);
+     ude_dns_wr_header(&w, 0x1234, UDE_DNS_F_RD);
+     ude_dns_wr_question(&w, &n, UDE_DNS_T_A, UDE_DNS_C_IN);
+     size_t len = ude_dns_wr_finish(&w);
+ 
+
+Index: www/api/libude-ipv6.md
+==================================================================
+--- www/api/libude-ipv6.md	
++++ www/api/libude-ipv6.md	
+@@ -58,12 +58,12 @@
+     ude_ipv6_set_icmp_cb(ip, on_icmp, NULL);
+     ude_ipv6_up(ip, UDE_IPV6_F_HOST);                  /* link-local, then SLAAC */
+ 
+     ude_ip6 me, dst, src;
+     unsigned len;
+-    ude_ipv6_parse_prefix("2001:db8:1::50/64", &me, &len);
+-    if (ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) { /* a refused address */
++    if (ude_ipv6_parse_prefix("2001:db8:1::50/64", &me, &len) != 0 ||
++        ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) { /* a refused address */
+         fprintf(stderr, "bad address\n");
+         return 1;
+     }
+     ude_ipv6_parse("2001:db8:1::1", &dst);
+     uint64_t end = ude_ipv6_now(ip) + 3000;           /* DAD takes about a second */
+
+Index: www/man/libude-ipv6.3.md
+==================================================================
+--- www/man/libude-ipv6.3.md	
++++ www/man/libude-ipv6.3.md	
+@@ -1031,12 +1031,12 @@
+ 			return 1;
+ 		}
+ 		ude_mac_random(mac);
+ 		ip = ude_ipv6_new(c, mac);
+ 		ude_ipv6_up(ip, UDE_IPV6_F_HOST);	/* link-local, SLAAC */
+-		ude_ipv6_parse_prefix("2001:db8:1::9/64", &me, &len);
+-		if (ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) {
++		if (ude_ipv6_parse_prefix("2001:db8:1::9/64", &me, &len) != 0 ||
++		    ude_ipv6_add_addr(ip, &me, len) != UDE_NET_OK) {
+ 			fprintf(stderr, "bad address\n");
+ 			return 1;
+ 		}
+ 		ude_ipv6_parse("2001:db8:1::1", &dst);
+ 		for (i = 0; i < 30; i++) {	/* duplicate address detection */
+
