@@ -1,6 +1,6 @@
 pkgbase = python-e2b
 	pkgdesc = E2B SDK that give agents cloud environments.
-	pkgver = 2.68.0
+	pkgver = 2.68.1
 	pkgrel = 1
 	url = https://github.com/e2b-dev/E2B/tree/main/packages/python-sdk
 	arch = any
@@ -14,20 +14,16 @@ pkgbase = python-e2b
 	makedepends = git
 	depends = python
 	depends = python-dateutil
-	depends = python-wcmatch
 	depends = python-protobuf-py
 	depends = python-httpx
 	depends = python-h2
 	depends = python-attrs
-	depends = python-packaging
 	depends = python-typing_extensions
 	depends = python-rich
 	depends = python-connectrpc
 	depends = python-pyqwest
 	depends = python-e2b-dockerfile-utils
-	source = e2b::git+https://github.com/e2b-dev/E2B.git#tag=@e2b/python-sdk@2.68.0
-	source = connectrpc-0.13.patch
-	sha256sums = be050a7ab82baae1e9a0e4ab92c7b7eee18c6a7baf1558a353d1c376de59305c
-	sha256sums = e13b76328dca0ec2367fa5d5a09b126064d45fb7b79839e3dad0afdbb120c7eb
+	source = e2b::git+https://github.com/e2b-dev/E2B.git#tag=@e2b/python-sdk@2.68.1
+	sha256sums = f8f4c25225f7b47df608bad0bad88133cd55028f8903a1f3a18a7a38c924a035
 
 pkgname = python-e2b

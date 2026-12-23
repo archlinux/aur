@@ -2,7 +2,7 @@
 
 _name=e2b
 pkgname=python-$_name
-pkgver=2.68.0
+pkgver=2.68.1
 pkgrel=1
 pkgdesc='E2B SDK that give agents cloud environments.'
 arch=('any')
@@ -11,12 +11,10 @@ url="$_repo/tree/main/packages/python-sdk"
 license=('MIT')
 depends=('python'
          'python-dateutil'
-         'python-wcmatch'
          'python-protobuf-py'
          'python-httpx'
          'python-h2'
          'python-attrs'
-         'python-packaging'
          'python-typing_extensions'
          'python-rich'
          'python-connectrpc'
@@ -29,17 +27,13 @@ makedepends=('python-uv-build'
 checkdepends=('python-pytest'
               'python-pytest-asyncio'
               'python-pytest-timeout')
-source=("$_name::git+$_repo.git#tag=@$_name/python-sdk@$pkgver"
-        'connectrpc-0.13.patch')
-sha256sums=('be050a7ab82baae1e9a0e4ab92c7b7eee18c6a7baf1558a353d1c376de59305c'
-            'e13b76328dca0ec2367fa5d5a09b126064d45fb7b79839e3dad0afdbb120c7eb')
+source=("$_name::git+$_repo.git#tag=@$_name/python-sdk@$pkgver")
+sha256sums=('f8f4c25225f7b47df608bad0bad88133cd55028f8903a1f3a18a7a38c924a035')
 
 prepare() {
   cd "$_name/packages/python-sdk"
   # Remove stale build artifacts
   git clean -dfx
-  # Add stream_type to the generated connect stubs for connectrpc 0.13
-  patch -Np1 -i ../../../connectrpc-0.13.patch
   # Use the uv_build version shipped by Arch
   sed -i '/^requires = /s/"uv_build[<>=!~][^"]*"/"uv_build"/' pyproject.toml
 }
