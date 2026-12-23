@@ -1,5 +1,5 @@
 pkgbase = shelly-git
-	pkgver = 3.4.4.r5845.g5ea38a5
+	pkgver = 3.4.4.r5856.gc282563
 	pkgrel = 1
 	url = https://github.com/Seafoam-Labs/Shelly-ALPM
 	arch = x86_64
@@ -13,6 +13,7 @@ pkgbase = shelly-git
 	makedepends = pkgconf
 	makedepends = gtk4
 	makedepends = libpng
+	makedepends = patchelf
 	makedepends = zig>=0.17.1
 	makedepends = gettext
 	makedepends = flatpak
@@ -61,20 +62,18 @@ pkgname = shelly-git
 	optdepends = fwupd: Firmware page for device firmware updates
 	optdepends = util-linux: isolate fresh-root provisioning for --isolated builds
 	optdepends = fuse2: run AppImages that require FUSE 2
-	provides = shelly=3.4.4.r5845.g5ea38a5
-	provides = shelly-tui=3.4.4.r5845.g5ea38a5
-	provides = libpearl=0.1.4
+	provides = shelly=3.4.4.r5856.gc282563
+	provides = shelly-tui=3.4.4.r5856.gc282563
 	conflicts = shelly
 	conflicts = shelly-bin
 	conflicts = shelly-tui
 	conflicts = shelly-tui-git
-	conflicts = libpearl
 	backup = etc/shellybuild.conf
 
 pkgname = shelly-flatpak-backend-git
 	pkgdesc = Optional native Flatpak backend for Shelly (git version)
-	depends = shelly-git=3.4.4.r5845.g5ea38a5-1
+	depends = shelly-git=3.4.4.r5856.gc282563-1
 	depends = flatpak
-	provides = shelly-flatpak-backend=3.4.4.r5845.g5ea38a5
+	provides = shelly-flatpak-backend=3.4.4.r5856.gc282563
 	conflicts = shelly-flatpak-backend
 	conflicts = shelly-flatpak-backend-bin
