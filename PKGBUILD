@@ -1,12 +1,12 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=axion-drive-linux-bin
-pkgver=4.3.1
+pkgver=4.4.3
 pkgrel=1
-pkgdesc="Axion build of Proton Drive for Linux, for self-hosted Axion servers (also signs in to Proton); not affiliated with Proton AG (binaries)"
+pkgdesc="Axion Drive for Linux: files-on-demand client for self-hosted Axion servers (also signs in to Proton); not affiliated with Proton AG (binaries)"
 arch=('x86_64')
-url="https://proton-drive.narl.io"
-_repo="https://github.com/narrrl/proton-drive-linux"
+url="https://github.com/narrrl/axion-drive-linux"
+_repo="https://github.com/narrrl/axion-drive-linux"
 license=('MIT')
 depends=('fuse3' 'polkit' 'gtk4' 'libadwaita' 'webkitgtk-6.0' 'dbus' 'gcc-libs' 'glibc'
          'hicolor-icon-theme')
@@ -31,7 +31,7 @@ _tag="v$pkgver"
 # (desktop files, icon, user service, translations, completions) in a /usr-like
 # tree under one directory.
 source=("axion-drive-linux-$pkgver-x86_64.tar.gz::$_repo/releases/download/$_tag/axion-drive-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('6c1b5e5d25e75fea7450b1a63b457c4a1b19a89576b683a07f6ec02ff7e482d0')
+sha256sums=('5e8419fa46d8d6cf4bdeb4ab85c4cb7426a2f10d21f9c4dd15d3ecd371e81d41')
 
 package() {
   cd "$srcdir/axion-drive-linux-$pkgver-x86_64"
