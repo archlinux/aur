@@ -1,0 +1,22 @@
+pkgbase = hyperledger-fabric-git
+	pkgdesc = Enterprise-grade permissioned distributed ledger framework (git version)
+	pkgver = 3.1.6.r0.ga064d2d
+	pkgrel = 1
+	url = https://github.com/hyperledger/fabric
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	optdepends = docker: run chaincode in containers
+	optdepends = go: package Go chaincode
+	provides = hyperledger-fabric=3.1.6.r0.ga064d2d
+	conflicts = hyperledger-fabric
+	conflicts = hyperledger-fabric-bin
+	conflicts = hyperledger-fabric2
+	conflicts = hyperledger-fabric2-git
+	conflicts = hyperledger-fabric2-bin
+	source = git+https://github.com/hyperledger/fabric.git#branch=main
+	sha256sums = SKIP
+
+pkgname = hyperledger-fabric-git
