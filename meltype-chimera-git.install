@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Meltype Contributors
+# shellcheck shell=bash
+#
+# PKGBUILD (meltype-chimera-git) の install。
+# IBus の一覧のシステムのキャッシュ (ibus write-cache --system) は作らない: Arch の ibus はシステムのキャッシュを持たず、
+# ibus-daemon が IBus の component のフォルダーの更新を見て、人ごとのキャッシュを作り直す。
+# 設定と学習データ (~/.local/share/Meltype-Chimera) は人ごとのものなので、外すときも消さない
+
+post_install() {
+  echo "Meltype-Chimera を入れました。ログアウトしてログインし直してから、入力ソース (IBus) か fcitx5 の設定で Meltype を追加してください。"
+}
+
+# 外す前・更新の前: 動いている IBus のエンジンを止める (IBus は次に使うときに新しいものを起動する)
+pre_upgrade() {
+  pkill -f /opt/meltype-chimera/ibus-engine-meltype-chimera > /dev/null 2>&1 || true
+}
+
+pre_remove() {
+  pre_upgrade
+}
