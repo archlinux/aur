@@ -1,6 +1,6 @@
 pkgbase = soroi-photos-bin
 	pkgdesc = Photos: backs up photo folders on this computer to Soroi Photos, from the tray or menu bar (prebuilt binary)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-photos-bin
 	provides = soroi-photos
 	conflicts = soroi-photos
 	options = !debug
-	source_x86_64 = soroi-photos-0.2.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-photos-v0.2.1/soroi-photos-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 622cb571ed30255cbddb1644156ad5882bf60a07bdb2a88e11537f00a224a45f
+	source_x86_64 = soroi-photos-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-photos-v0.3.0/soroi-photos-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 01268fde8db0029af570e12a79b63638c8354e699c8edac5f436cf346c41b7ba
 
 pkgname = soroi-photos-bin
