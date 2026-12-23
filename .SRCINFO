@@ -1,0 +1,20 @@
+pkgbase = c2patool-git
+	pkgdesc = Tool for displaying and creating C2PA manifests (git version)
+	pkgver = r564.bdb4903
+	pkgrel = 1
+	url = https://github.com/contentauth/c2patool
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = openssl
+	provides = c2patool
+	conflicts = c2patool
+	options = !lto
+	source = c2patool::git+https://github.com/contentauth/c2patool.git
+	sha256sums = SKIP
+
+pkgname = c2patool-git
