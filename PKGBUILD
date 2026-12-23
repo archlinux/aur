@@ -2,7 +2,7 @@
 # Contributor: Konsonanz <maximilian.lehmann@protonmail.com>
 pkgname=gpgfrontend
 _app_id="com.bktus.$pkgname"
-pkgver=2.2.6
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A modern OpenPGP tool with a unique dual-engine core"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
   'libsecret'
   'libsodium'
   'libstdc++'
-  'openssl-3'
+  'openssl'
   'qt6-base'
 )
 makedepends=(
@@ -31,6 +31,8 @@ makedepends=(
   'qt6-tools'
 )
 checkdepends=('appstream')
+provides=('gfpipe')
+conflicts=('gfpipe')
 source=("git+https://github.com/saturneric/GpgFrontend#tag=v$pkgver"
         'git+https://github.com/qt/qttranslations.git'
         'git+https://github.com/saturneric/GpgFrontend-Modules.git'
@@ -40,7 +42,7 @@ source=("git+https://github.com/saturneric/GpgFrontend#tag=v$pkgver"
         'git+https://github.com/corrosion-rs/corrosion.git'
         'git+https://github.com/lua/lua.git'
         'git+https://git.bktus.com/gpgfrontend/vmime.git')
-sha256sums=('5bdc60cf0aec830ba7917bdf8494df1db8db78efc58736e715abdbe612248d97'
+sha256sums=('7c69580fa41c0a0b265a3f943be1ef0ceaa3a83169961b86b79f63e0cfbaff9e'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -77,10 +79,8 @@ prepare() {
 }
 
 build() {
-  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+  # export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
   export RUSTUP_TOOLCHAIN=stable
-  export CARGO_PROFILE_RELEASE_LTO=true
-  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   local cmake_options=(
     -B build
     -S GpgFrontend

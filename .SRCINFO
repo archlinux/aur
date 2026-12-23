@@ -1,6 +1,6 @@
 pkgbase = gpgfrontend
 	pkgdesc = A modern OpenPGP tool with a unique dual-engine core
-	pkgver = 2.2.6
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://gpgfrontend.bktus.com
 	arch = x86_64
@@ -22,9 +22,11 @@ pkgbase = gpgfrontend
 	depends = libsecret
 	depends = libsodium
 	depends = libstdc++
-	depends = openssl-3
+	depends = openssl
 	depends = qt6-base
-	source = git+https://github.com/saturneric/GpgFrontend#tag=v2.2.6
+	provides = gfpipe
+	conflicts = gfpipe
+	source = git+https://github.com/saturneric/GpgFrontend#tag=v2.3.0
 	source = git+https://github.com/qt/qttranslations.git
 	source = git+https://github.com/saturneric/GpgFrontend-Modules.git
 	source = git+https://github.com/gpg/gpgme.git
@@ -33,7 +35,7 @@ pkgbase = gpgfrontend
 	source = git+https://github.com/corrosion-rs/corrosion.git
 	source = git+https://github.com/lua/lua.git
 	source = git+https://git.bktus.com/gpgfrontend/vmime.git
-	sha256sums = 5bdc60cf0aec830ba7917bdf8494df1db8db78efc58736e715abdbe612248d97
+	sha256sums = 7c69580fa41c0a0b265a3f943be1ef0ceaa3a83169961b86b79f63e0cfbaff9e
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
