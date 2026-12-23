@@ -17,6 +17,6 @@ pkgbase = samba-util-bin
 	options = !debug
 	options = !strip
 	source = https://github.com/mijocecr/samba-util/releases/download/samba-util_v4.6.6/SAMBA-Util.tar.gz
-	sha256sums = 313941ce1eff979208c28fb3ed7952ca414f756211a74c48e31f1ba0b599f00d
+	sha256sums = 3e15d5aba0123ffb930b9a8051313350283ab07367b1fce96f887a54d70b8e99
 
 pkgname = samba-util-bin
