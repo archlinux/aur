@@ -1,0 +1,51 @@
+# Name the widget that is actually present in this package. The old-layout
+# fallback is still useful while the app/plugin rename lands separately.
+package_widget_message() {
+  local manifest=$1 id
+  if [[ -f $manifest ]] && grep -Eq '"id"[[:space:]]*:[[:space:]]*"eyad\.rimokon"' "$manifest"; then
+    id=eyad.rimokon
+  elif [[ -f $manifest ]] && grep -Eq '"id"[[:space:]]*:[[:space:]]*"eyad\.beam"' "$manifest"; then
+    id=eyad.beam
+  else
+    printf '%s\n' '==> Omarchy bar remote:      Run rimokon setup and follow the widget prompt.'
+    return
+  fi
+  if [[ $id == eyad.rimokon ]]; then
+    # Enabling the new widget and removing the old one would lose the old one's place and settings
+    printf '%s\n' '==> Omarchy bar upgrade:     If the old eyad.beam widget is on your bar, run rimokon --widget-migrate instead of' \
+      '                             the next step. The new widget takes its place on the bar, with its settings.'
+  fi
+  printf '==> Omarchy bar remote:      To install the packaged widget yourself, create ~/.config/omarchy/plugins/%s,\n' "$id"
+  printf '%s\n' '                             copy /usr/share/rimokon/omarchy-plugin/. into it, and run'
+  printf '                             omarchy plugin enable %s.\n' "$id"
+}
+
+package_install_message() {
+  cat <<'MSG'
+==> Optional YouTube listing and web-link extraction: sudo pacman -S yt-dlp
+==> Set up your TV:          rimokon setup (on Omarchy it also offers to put the remote on the bar)
+==> Omarchy menu TV entries: rimokon menu install
+==> Remote and caster windows: rimokon remote --window, rimokon cast --window (needs quickshell; install ttf-jetbrains-mono-nerd for icons)
+==> Media keys without Omarchy: systemctl --user enable --now rimokon-mpris.service
+==> Example settings/scenes: /usr/share/rimokon/examples
+==> Skill for AI agents:     Copy /usr/share/rimokon/skills/rimokon/SKILL.md into your agent's
+                             skills/rimokon folder if it is not installed already.
+==> LG Developer Mode timer: save the token first (rimokon devmode fetch, or rimokon devmode set <token>),
+                             check rimokon devmode status, then:
+                             systemctl --user enable --now lgtv-devmode-renew.timer
+MSG
+  package_widget_message /usr/share/rimokon/omarchy-plugin/manifest.json
+}
+
+post_install() {
+  package_install_message
+}
+
+post_upgrade() {
+  package_install_message
+  cat <<'MSG'
+==> Omarchy menu upgrade: Keep jq installed until all affected users have refreshed their menus.
+                           Run rimokon menu install as your normal user.
+==> If rolling back to an older Rimokon, reinstall jq and run rimokon menu install as your normal user.
+MSG
+}

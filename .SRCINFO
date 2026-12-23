@@ -1,0 +1,37 @@
+pkgbase = rimokon
+	pkgdesc = Rimokon: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux
+	pkgver = 0.13.0
+	pkgrel = 1
+	url = https://github.com/eyadsibai/rimokon
+	install = rimokon.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	depends = ffmpeg
+	optdepends = yt-dlp: list YouTube search results and cast web links requiring extraction
+	optdepends = iproute2: fallback neighbour MAC lookup for Wake-on-LAN and discovery
+	optdepends = avahi: find LG TVs automatically (LGwebOSTV.local)
+	optdepends = sunshine: use the TV as a wireless Hyprland monitor (tv-screen)
+	optdepends = hyprland: wireless monitor (tv-screen)
+	optdepends = ufw: beam firewall
+	optdepends = libcec: control the TV this computer is plugged into, over HDMI-CEC
+	optdepends = mpv: watch the LG TV's screen (beam tv peek)
+	optdepends = openssh: read LG Developer Mode's token (beam devmode fetch)
+	optdepends = qrencode: a QR code for the phone remote (beam web)
+	optdepends = soco-cli: extended beam sonos commands
+	optdepends = quickshell: the remote and caster windows (rimokon remote --window, rimokon cast --window)
+	optdepends = ttf-jetbrains-mono-nerd: icon glyphs in the standalone remote and caster windows
+	provides = beam-tv=0.13.0
+	provides = beam-tv-bin=0.13.0
+	conflicts = rimokon-bin
+	conflicts = beam-tv-git
+	conflicts = beam-tv
+	conflicts = beam-tv-bin
+	replaces = beam-tv
+	replaces = beam-tv-bin
+	options = !debug
+	source = rimokon-0.13.0.tar.gz::https://github.com/eyadsibai/rimokon/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = d18e32865943857827d9fb3032f66998f6a122a575e92c65b38f5424388b4ba4
+
+pkgname = rimokon
