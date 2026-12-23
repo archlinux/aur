@@ -1,6 +1,6 @@
 pkgbase = sqeel-bin
 	pkgdesc = Vim-modal SQL client for the terminal with LSP-aware editing (binary release)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://www.kryptic.sh/projects/sqeel/
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = sqeel-bin
 	license = MIT
 	depends = libxcb
 	depends = gcc-libs
-	provides = sqeel=0.8.0
+	provides = sqeel=0.9.0
 	conflicts = sqeel
-	source_x86_64 = sqeel-v0.8.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v0.8.0/sqeel-v0.8.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0b7d00056b195f3acdc9de01beb0e71578ad68f7f9cd6f8c04f49b0c59175a48
-	source_aarch64 = sqeel-v0.8.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v0.8.0/sqeel-v0.8.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1e5798e9222a9f14d987267ff3c589cdb824c5e56334d6f2c7fd17782a3ee017
+	source_x86_64 = sqeel-v0.9.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v0.9.0/sqeel-v0.9.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 294179c831e8fbe0fb4d553b4de45306f1740c1a3fb1819fd643321c82089de1
+	source_aarch64 = sqeel-v0.9.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v0.9.0/sqeel-v0.9.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c67b5e1c0b7634506afedfacaf081f4994837d07d3301c926cabb2b6621a20a6
 
 pkgname = sqeel-bin
