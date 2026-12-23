@@ -1,6 +1,6 @@
 pkgbase = kisel
 	pkgdesc = Efficient launch of Windows programs
-	pkgver = 1.5.2
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/seinedkoda/kisel
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = kisel
 	optdepends = gamescope: SteamOS session compositing window manager
 	options = !debug
 	options = strip
-	source = kisel-1.5.2.tar.gz::https://github.com/seinedkoda/kisel/archive/v1.5.2.tar.gz
-	sha256sums = 1ac4ec22c04fbd09c42400c673eeee6c6f00b5f6f64b6c7d3afdd34ef1cec95e
+	source = kisel-1.6.0.tar.gz::https://github.com/seinedkoda/kisel/archive/v1.6.0.tar.gz
+	sha256sums = 7ac1fe9cecfb5182aac3bdce3ecd59115f28b97c91461a8c109d72877c08c25c
 
 pkgname = kisel

@@ -1,7 +1,7 @@
 # Maintainer: Seined Koda <seinedk@gmail.com>
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 pkgname=kisel
-pkgver=1.5.2
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Efficient launch of Windows programs"
 arch=('x86_64')
@@ -31,7 +31,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('1ac4ec22c04fbd09c42400c673eeee6c6f00b5f6f64b6c7d3afdd34ef1cec95e')
+sha256sums=('7ac1fe9cecfb5182aac3bdce3ecd59115f28b97c91461a8c109d72877c08c25c')
 
 build() {
   cmake -B "build-${pkgver}" -S "${pkgname}-${pkgver}" \
