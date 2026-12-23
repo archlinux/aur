@@ -1,6 +1,6 @@
 pkgbase = python-tomlrt
 	pkgdesc = A format-preserving TOML reader and writer for Python
-	pkgver = 2.3.7
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/dimbleby/tomlrt/
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-tomlrt
 	makedepends = python-installer
 	makedepends = python-flit-core>=4.1
 	depends = python
-	source = python-tomlrt-2.3.7.tar.gz::https://github.com/dimbleby/tomlrt/archive/refs/tags/v2.3.7.tar.gz
-	sha256sums = b48951a7f4913e9b45615e2947e61151edccd2c3f5c2878adecaf95a9f30ec12
+	source = python-tomlrt-2.4.0.tar.gz::https://github.com/dimbleby/tomlrt/archive/refs/tags/v2.4.0.tar.gz
+	sha256sums = 2b8d2638dd68b4db31f53eb55e33d34903fbd492f6e9582000d4369669353552
 
 pkgname = python-tomlrt
