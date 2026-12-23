@@ -1,0 +1,27 @@
+pkgbase = symphh-bin
+	pkgdesc = A Material-style music player for local folders, Navidrome/Subsonic and Jellyfin
+	pkgver = 0.0.6beta
+	pkgrel = 1
+	url = https://github.com/symphh-rs/symphh-player
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = alsa-lib
+	depends = fontconfig
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = org.freedesktop.secrets: keep server passwords in the system keychain
+	provides = symphh
+	conflicts = symphh
+	options = !strip
+	options = !debug
+	source = https://github.com/symphh-rs/symphh-player/releases/download/v0.0.6-beta/symphh-0.0.6-beta-linux-x86_64.tar.gz
+	sha256sums = 082a20320e41b33fd51782f444564ac592b4e808bd6d555cbd6f40873cb4a97a
+
+pkgname = symphh-bin
