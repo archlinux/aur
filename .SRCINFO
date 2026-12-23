@@ -1,0 +1,30 @@
+pkgbase = wayland-mcp-bin
+	pkgdesc = MCP server that lets AI agents see and operate a Linux Wayland desktop (binary release)
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/alex-oleshkevich/wayland-mcp
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libpipewire
+	depends = libxkbcommon
+	optdepends = xdg-desktop-portal: desktop capture and input on GNOME and KDE
+	optdepends = curl: download OCR models
+	optdepends = ffmpeg: screen recording
+	optdepends = dbus: private sandbox bus
+	optdepends = glib2: sandbox bus configuration
+	optdepends = at-spi2-core: accessibility in sandboxes
+	optdepends = sway: Sway sandbox
+	optdepends = labwc: labwc sandbox
+	optdepends = wlr-randr: labwc output sizing
+	optdepends = niri: niri sandbox and window control
+	optdepends = hyprland: Hyprland sandbox
+	optdepends = river-classic: river sandbox
+	provides = wayland-mcp=0.6.0
+	conflicts = wayland-mcp-git
+	conflicts = wayland-mcp
+	source = https://github.com/alex-oleshkevich/wayland-mcp/releases/download/v0.6.0/wayland-mcp-v0.6.0-linux-amd64.tar.gz
+	sha256sums = 268cd19d7b7c48dd49b1d3cd3f10a9358c9301625314791b94a8923dbd00306f
+
+pkgname = wayland-mcp-bin
