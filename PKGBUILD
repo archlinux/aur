@@ -2,7 +2,7 @@
 # The release workflow sets pkgver and publishes this file to the AUR on every
 # release tag, so the AUR version never falls behind the latest tag.
 pkgname=vev-git
-pkgver=0.12.0.r0.g5c69255
+pkgver=0.13.0.r0.g2bcf690
 pkgrel=1
 pkgdesc='Terminal multiplexer with a per-user daemon, server-side rendering, and minimal socket/SSH diffs (git version)'
 arch=('x86_64' 'aarch64')
