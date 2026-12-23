@@ -1,8 +1,8 @@
 # Maintainer: AudioLinux  <audiolinux AT fastmail DOT fm>
 
 pkgname=hqplayer6
-pkgver=6.3.1
-_debpkgver=6.3.1-9
+pkgver=6.3.2
+_debpkgver=6.3.2-10
 pkgrel=1
 pkgdesc="The high-end upsampling multichannel software HD-audio player"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'gcc-libs' 'libx11' 'libusb-compat' 'openmp' 'qt6-base' 'qt6-ch
 optdepends=('hqplayer-client' 'evince: hqplayer manual reading')
 conflicts=('hqplayer4' 'hqplayer5')
 source=("https://www.signalyst.com/bins/resolute/hqplayer6desktop_"$_debpkgver"_amd64.deb")
-sha256sums=('d328c835db9e7e6cc2c7dcf3cacad56789ced161ee6873060bd41314ff6d6a97')
+sha256sums=('c87c75e85e631637302237192c2ef7ddd22979d5cc16926aff8c60f72f791e80')
 options=(!strip)
 install=${pkgname}.install
 
