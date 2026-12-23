@@ -1,11 +1,11 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=mcp-gitee
-pkgver=1.0.0
-pkgrel=5
+pkgver=1.0.1
+pkgrel=1
 pkgdesc="Gitee MCP Server is a Model Context Protocol (MCP) server implementation for Gitee."
 arch=($CARCH)
-url="https://gitee.com/oschina/mcp-gitee"
+url="https://github.com/oschina/mcp-gitee"
 license=('MIT')
 provides=(${pkgname})
 conflicts=(${pkgname})
@@ -23,7 +23,7 @@ backup=()
 options=('!strip' '!debug')
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('8b83d90dbcbc3ff63f2b547111b8fce253b41e6aea0ff8c817e8af25219321fb')
+sha256sums=('6fd6a91782732d3ced41dd8124762ae871d5b95d22cb252d33cab6800c11e29d')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
