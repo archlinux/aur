@@ -1,0 +1,27 @@
+pkgbase = spotvoreny-bin
+	pkgdesc = Ukrainian desktop client for Spotify with Soloist and librespot
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/xxanqw/spotvoreny
+	arch = x86_64
+	license = LicenseRef-All-Rights-Reserved
+	license = Apache-2.0
+	license = OFL-1.1
+	depends = glibc
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon-x11
+	depends = fontconfig
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = xdg-utils
+	depends = ca-certificates
+	optdepends = noto-fonts-emoji: emoji in artist biographies
+	provides = spotvoreny=0.1.0
+	conflicts = spotvoreny
+	options = !strip
+	options = !debug
+	source = https://github.com/xxanqw/spotvoreny/releases/download/v0.1.0/spotvoreny-0.1.0-x86_64.tar.gz
+	sha256sums = ac9182708a1a52840bc957fa1195737ee1b4a7cf9804f5c2a7d4636e7ecacec6
+
+pkgname = spotvoreny-bin
