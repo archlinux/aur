@@ -2,7 +2,7 @@
 
 pkgname=xerahs-bin
 _pkgname=xerahs
-pkgver=0.35.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Cross-platform screen capture and sharing tool (stable release binaries)'
 arch=('x86_64' 'aarch64')
@@ -38,8 +38,8 @@ noextract=("$_pkgname-$pkgver-x86_64.tar.gz" "$_pkgname-$pkgver-aarch64.tar.gz")
 sha256sums=('58384ad8fc044828d2be88004990e77133b58a971b28012508f02b97bc884154'
             'c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271'
             'a353e325c68735317350165374da19152f246869ecf624f99c9a86d09aa6e311')
-sha256sums_x86_64=('4fd8f511f434f79c14c12e292405f4078bcf80c22c47155e93155a151068201e')
-sha256sums_aarch64=('b8d834764855db31418c01a58d21fca2bc0b77dc50aba2436d01aaef5ad82b16')
+sha256sums_x86_64=('bc0a706d88a220236db3216e87be24a6029bbb0a249eea2d304aaeceb6959c7b')
+sha256sums_aarch64=('2f6de8b4d6d648716a90feb6516f2ae5d29a9d49e5ce46a0a00822abb75c4caa')
 
 package() {
     local dest="$pkgdir/usr/lib/$_pkgname"
