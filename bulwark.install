@@ -1,0 +1,6 @@
+post_install() {
+  cat <<'MSG'
+==> For the 2.4 GHz dongle, start the service that is the controller's gamepad there:
+      systemctl enable --now bulwark-dongle-guard.service
+MSG
+}

@@ -1,0 +1,23 @@
+pkgbase = bulwark-bin
+	pkgdesc = Configuration tool for the GameSir G7 Pro controller, over its cable or 2.4 GHz dongle (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/bulwark
+	install = bulwark.install
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libusb
+	provides = bulwark=0.1.0
+	conflicts = bulwark
+	options = !debug
+	source = bulwark-0.1.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/bulwark/releases/download/0.1.0/bulwark-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 48e5f23207f4dac6e3915076061557c4ecd4fb06ac3c8e17852f44e365901bb8
+
+pkgname = bulwark-bin
