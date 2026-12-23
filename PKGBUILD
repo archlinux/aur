@@ -79,7 +79,6 @@ prepare() {
 }
 
 build() {
-  # export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
   export RUSTUP_TOOLCHAIN=stable
   local cmake_options=(
     -B build
