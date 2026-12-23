@@ -4,12 +4,12 @@
 
 pkgname=libghemical
 pkgver=3.0.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Library containing computational chemistry facility of ghemical'
 license=('GPL')
 arch=('x86_64' 'i686')
 url='https://bioinformatics.org/ghemical/libghemical/'
-depends=('gcc-libs')
+depends=('libstdc++')
 makedepends=('openbabel' 'intltool>=0.40.0')
 options=('!libtool')
 source=("https://smallperturbation.com/sites/default/files/$pkgname-$pkgver.tar.gz")

@@ -1,14 +1,14 @@
 pkgbase = libghemical
 	pkgdesc = Library containing computational chemistry facility of ghemical
 	pkgver = 3.0.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://bioinformatics.org/ghemical/libghemical/
 	arch = x86_64
 	arch = i686
 	license = GPL
 	makedepends = openbabel
 	makedepends = intltool>=0.40.0
-	depends = gcc-libs
+	depends = libstdc++
 	options = !libtool
 	source = https://smallperturbation.com/sites/default/files/libghemical-3.0.0.tar.gz
 	sha256sums = db8c3add0aa1f94c21016d60fa3f66fb194e56b8e9fceaa3860c603700efc3ac
