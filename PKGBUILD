@@ -6,9 +6,9 @@
 # with its .SRCINFO to the AUR; edit everything else here.
 
 pkgname=hydra-launcher-bin
-pkgver=5.0.3
+pkgver=5.0.4
 pkgrel=1
-_file=Hydra-Neo-5.0.3-7b6420b-amd64.deb
+_file=Hydra-Neo-5.0.4-b6b6f07-amd64.deb
 pkgdesc="A gaming platform to manage your whole game library, from PC games to the classics"
 arch=('x86_64')
 url="https://hydralauncher.gg"
@@ -44,7 +44,7 @@ optdepends=('python: run Windows games through UMU and Proton'
             'xdg-utils: open links and folders')
 options=('!strip' '!debug')
 source=("https://builds.hydralauncher.gg/neo/releases/${pkgver}/${_file}")
-sha256sums=('0ca898824d5a2c5bb4192f29607a79c9a5aafea3b4ae6c25bc2007b69507ce4c')
+sha256sums=('2f69865fafbb4d83527e23199dad9bd5bc21c6ff5275f796e7e213b8104ec9f0')
 
 package() {
     bsdtar -xf data.tar.xz -C "${pkgdir}" --no-same-permissions

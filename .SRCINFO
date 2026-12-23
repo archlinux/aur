@@ -1,6 +1,6 @@
 pkgbase = hydra-launcher-bin
 	pkgdesc = A gaming platform to manage your whole game library, from PC games to the classics
-	pkgver = 5.0.3
+	pkgver = 5.0.4
 	pkgrel = 1
 	url = https://hydralauncher.gg
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = hydra-launcher-bin
 	conflicts = hydra-launcher
 	options = !strip
 	options = !debug
-	source = https://builds.hydralauncher.gg/neo/releases/5.0.3/Hydra-Neo-5.0.3-7b6420b-amd64.deb
-	sha256sums = 0ca898824d5a2c5bb4192f29607a79c9a5aafea3b4ae6c25bc2007b69507ce4c
+	source = https://builds.hydralauncher.gg/neo/releases/5.0.4/Hydra-Neo-5.0.4-b6b6f07-amd64.deb
+	sha256sums = 2f69865fafbb4d83527e23199dad9bd5bc21c6ff5275f796e7e213b8104ec9f0
 
 pkgname = hydra-launcher-bin
