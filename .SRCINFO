@@ -1,6 +1,6 @@
 pkgbase = owlbox
 	pkgdesc = Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/SoleSoul/owlbox
 	arch = x86_64
@@ -51,7 +51,7 @@ pkgbase = owlbox
 	backup = etc/xdg/owlbox/menu.xml
 	backup = etc/xdg/owlbox/autostart
 	backup = etc/xdg/owlbox/environment
-	source = owlbox-0.12.0.tar.gz::https://github.com/SoleSoul/owlbox/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = 5862667a235c6e0561dc974a066c5439351f0b477b54d2ecc95f17cfbfba307b
+	source = owlbox-0.13.0.tar.gz::https://github.com/SoleSoul/owlbox/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 4deedd1c66793e8b3b7e0f21288e1828747944525cae468ccb1af19e6ae931f8
 
 pkgname = owlbox
