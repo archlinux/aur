@@ -8,7 +8,7 @@ license=(MIT)
 depends=("cuda" "python")
 makedepends=("git" "cmake" "ninja" "uv")
 optdepends=("ffmpeg: video input")
-conflicts=("basalt" "basalt-bin" "basalt-ada-inference" "basalt-inference" "basalt-inference-git")
+conflicts=("basalt-ada-inference" "basalt-inference" "basalt-inference-git")
 provides=("basalt" "basalt-bench" "basalt-vision" "basalt-device")
 
 source=("basalt-ada-inference-git::git+https://github.com/KurrynDev13/Basalt-Ada.git#branch=main")
