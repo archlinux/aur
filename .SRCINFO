@@ -1,6 +1,6 @@
 pkgbase = meron-bin
 	pkgdesc = Email client with chat and kanban views
-	pkgver = 0.6.8
+	pkgver = 0.6.9
 	pkgrel = 1
 	url = https://github.com/nonbili/meron
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = meron-bin
 	provides = meron
 	conflicts = meron
 	options = !debug
-	source = meron-bin-0.6.8-LICENSE::https://raw.githubusercontent.com/nonbili/meron/v0.6.8/LICENSE
+	source = meron-bin-0.6.9-LICENSE::https://raw.githubusercontent.com/nonbili/meron/v0.6.9/LICENSE
 	sha256sums = 2a090ec3daca676845095889878e14700186d7ed3c5930d6812e8a8bdfedcb98
-	source_x86_64 = meron-bin-0.6.8-x86_64.tar.gz::https://github.com/nonbili/meron/releases/download/v0.6.8/meron-linux-amd64.tar.gz
-	sha256sums_x86_64 = 776dbb0bf81cfe4413d91cd3f4545748f2556240214ff3ebe50d588db13c2a78
+	source_x86_64 = meron-bin-0.6.9-x86_64.tar.gz::https://github.com/nonbili/meron/releases/download/v0.6.9/meron-linux-amd64.tar.gz
+	sha256sums_x86_64 = a5c57a07e976ad8ab204493e6fa344225f61c4535fd853a01feffe83ef82dfbb
 
 pkgname = meron-bin
