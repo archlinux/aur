@@ -1,6 +1,6 @@
 pkgbase = r-chron
 	pkgdesc = Chronological Objects which Can Handle Dates and Times
-	pkgver = 2.3.63
+	pkgver = 2.3.64
 	pkgrel = 1
 	url = https://cran.r-project.org/package=chron
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = r-chron
 	depends = r
 	optdepends = r-ggplot2
 	optdepends = r-scales
-	source = https://cran.r-project.org/src/contrib/chron_2.3-63.tar.gz
-	md5sums = 7024d9acee42e3cd1c2fe8fe2a0fc855
-	b2sums = 05743b44a9befecbbcdd96e4c6368a22d7815e83c394015f96344998633ef588240608ddfeab34cd19693e7a5508f90d97cc4c77d094da97da502a40502e51b6
+	source = https://cran.r-project.org/src/contrib/chron_2.3-64.tar.gz
+	md5sums = fc286cd13edaa8aee6946755b8699a94
+	b2sums = 4dfd2b5e625bbd3cf143df1c1339a071844015d71c54784ec1b6d25db6fabc5c97c4fb3b3f6b7b85734c365481a018436fa26d6dec15e6e1f98dbbb3c4f6b92d
 
 pkgname = r-chron
