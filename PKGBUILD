@@ -1,7 +1,7 @@
 # Maintainer: Adam Mlady <adam.mlady@elevated.ovh> -> https://github.com/TheElevatedOne
 
 pkgname=ghost-dl-git
-pkgver=2.2.0_r6_gf76e1ca
+pkgver=2.2.0_r7_gbe159ca
 pkgrel=1
 pkgdesc="Kingdom Hearts Insider Game OST Archive Downloader CLI/TUI"
 arch=('x86_64' 'aarch64')
