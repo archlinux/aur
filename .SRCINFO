@@ -1,14 +1,15 @@
 pkgbase = assaultcube-reloaded-git
 	pkgdesc = AssaultCube Reloaded (Development)
 	pkgver = 760.6cffc51
-	pkgrel = 1
+	pkgrel = 2
 	url = http://acr.victorz.ca
 	arch = x86_64
 	license = Zlib
 	makedepends = git
 	depends = curl
-	depends = gcc-libs
+	depends = libgcc
 	depends = libgl
+	depends = libstdc++
 	depends = libvorbis
 	depends = libx11
 	depends = openal

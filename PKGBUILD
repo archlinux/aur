@@ -1,13 +1,13 @@
 # Maintainer: robertfoster
 
 pkgname=assaultcube-reloaded-git
-pkgver=.
-pkgrel=1
+pkgver=760.6cffc51
+pkgrel=2
 pkgdesc='AssaultCube Reloaded (Development)'
 arch=('x86_64')
 url='http://acr.victorz.ca'
 license=('Zlib')
-depends=('curl' 'gcc-libs' 'libgl' 'libvorbis' 'libx11' 'openal' 'sdl' 'sdl_image' 'zlib')
+depends=('curl' 'libgcc' 'libgl' 'libstdc++' 'libvorbis' 'libx11' 'openal' 'sdl' 'sdl_image' 'zlib')
 makedepends=('git')
 provides=('assaultcube-reloaded')
 conflicts=('assaultcube-reloaded')
