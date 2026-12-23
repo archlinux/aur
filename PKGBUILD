@@ -1,6 +1,6 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=fortune-mod-blue-cliff
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 pkgdesc="The Blue Cliff Record (Hekiganroku / Biyan Lu) kōans and commentary reader for fortune-mod"
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=(
     'noto-fonts-cjk: CJK brush-serif rendering for 碧巌録 header'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/blue-cliff-record-v$pkgver.tar.gz")
-sha256sums=('719aad7e19fe76537ba3ed5ef00d2475b9e64e7e434d8da7bb6323e916ced680')
+sha256sums=('de89b61cabd49cd0cdef126b4fcc63d937d4fe4960ddf1be923e88a724a6c1c4')
 
 package() {
     cd "$srcdir/blue-cliff-record-v$pkgver"
