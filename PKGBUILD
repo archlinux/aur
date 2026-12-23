@@ -1,6 +1,6 @@
 # Maintainer: faceless33
 pkgname=cranshot-bin
-pkgver=1.0.9
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Cut a part of the screen, keep it above your windows and translate its text'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('vulkan-driver: GPU rendering'
 provides=('cranshot')
 conflicts=('cranshot')
 source=("https://cranshot.dmitrysamoylenko.in/download/cranshot-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('64d509df2d899d4d63d8b11f0db1ebfa48699a195a3d1920c099bf6c01049317')
+sha256sums=('6668ccf7191fb1374745409aa083b82b1a8b467ed133da4ddc81cdcd558828a8')
 
 package() {
   cd "cranshot-$pkgver-x86_64-linux"
