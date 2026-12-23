@@ -1,6 +1,6 @@
 pkgbase = pear-music-bin
 	pkgdesc = Independent Apple Music client for Wayland with live radio, music videos and local playback
-	pkgver = 0.1+git141.dba4780
+	pkgver = 0.1+git142.36fbd1a
 	pkgrel = 1
 	url = https://github.com/novesce/pear-music
 	arch = x86_64
@@ -43,13 +43,13 @@ pkgbase = pear-music-bin
 	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = libthai: dictionary-based line breaks in Thai titles and lyrics
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = pear-music=0.1+git141.dba4780
+	provides = pear-music=0.1+git142.36fbd1a
 	conflicts = pear-music
-	noextract = pear-music_0.1+git141.dba4780_amd64.deb
+	noextract = pear-music_0.1+git142.36fbd1a_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-dba4780ac2b250cce20ffd913d75225339dfe9b2/pear-music_0.1+git141.dba4780_amd64.deb
-	sha256sums = 68a7b6c7cb7384fcdb9a466c019dfc847624d6856fba75200ea677fc01a595ac
+	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-36fbd1a5d2ccbbeacd1dbafa5a1789f85975bcbe/pear-music_0.1+git142.36fbd1a_amd64.deb
+	sha256sums = d22429944cdcb38e1f838173c58f0cb4a961b36b85daf2ddb7a0ba283be242c8
 
 pkgname = pear-music-bin
