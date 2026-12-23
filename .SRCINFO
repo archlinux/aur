@@ -6,10 +6,9 @@ pkgbase = sdl3trs
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = cmake
-	makedepends = git
 	depends = hicolor-icon-theme
 	depends = sdl3
-	source = git+https://gitlab.com/jengun/sdltrs.git#commit=fa5730feca2afbb3cf8b86243bcc6d049f73f7e6
+	source = sdl3trs-1.2.36.tar.gz::https://gitlab.com/api/v4/projects/jengun%2Fsdltrs/repository/archive?sha=fa5730feca2afbb3cf8b86243bcc6d049f73f7e6
 	b2sums = SKIP
 
 pkgname = sdl3trs
