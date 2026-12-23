@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=amane
-pkgver=0.33.2
+pkgver=0.33.3
 pkgrel=1
 pkgdesc="Private movie library in the AI era"
 arch=("any")
@@ -15,7 +15,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('4940ff83cbf6e21089d1e4b71ec9fdcb578e3eaac18abd063cf604c25ff3ccd8'
+sha256sums=('b18cf66d4dc8d58a2cdc1a98711adc2487118c7057e408d07b7a2415ce4602ef'
             '28d7520995c01cb46bbb95288dc56e7aa82eb0be5e3dc59a942c2bd78ae922e6'
             '4358f021ce89f5e529066064c30f2d68216a85d2811cbeb6473f1e2c95599b05'
             'adb7d8daeb017f193bf010dfa77e0ff2c8b875eeab3221bf44c44e5cb0e14e18'
