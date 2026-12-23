@@ -3,7 +3,7 @@
 # strata-manager-git: development version, tracks upstream HEAD
 
 pkgname=strata-manager-git
-pkgver=0.2.70.r0.g14ed3cd747
+pkgver=0.2.72.r0.g2e484d5876
 pkgrel=1
 pkgdesc="Desktop manager for the official Strata runtime (Tauri v2 app, development version)"
 arch=('x86_64')
