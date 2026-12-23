@@ -101,7 +101,7 @@ package_libmpcdec-git() {
   done
 
   install -d "$pkgdir/usr/include/mpc"
-  cp -r include/mpc/* libmpcpsy/libmpcpsy.h "$pkgdir/usr/include/mpc/"
+  cp -r include/mpc/* libmpcpsy/libmpcpsy.h libmpcenc/libmpcenc.h "$pkgdir/usr/include/mpc/"
 }
 
 package_musepack-tools-git() {
