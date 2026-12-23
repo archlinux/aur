@@ -2,7 +2,7 @@
 # Contributor: level666 <lev3l666@gmail.com>
 
 pkgname=zeppossimulator
-pkgver=2.1.2
+pkgver=2.1.3
 pkgrel=1
 pkgdesc="Simulator for developing Zepp OS mini programs and watchfaces"
 arch=('x86_64')
@@ -36,11 +36,11 @@ optdepends=('libappindicator: tray icon support')
 # https://docs.zepp.com/docs/guides/tools/simulator/download/ ; the machine
 # readable copy is docs/guides/tools/simulator/download.md in
 # https://github.com/zepp-health/zeppos-docs
-_date=20260717
+_date=20261203
 _deb="simulator_${pkgver}_linux_amd64.deb"
 source=("https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/${_date}/${_deb}")
 noextract=("$_deb")
-sha256sums=('ab9b35c04ae5b016965fe7d051507b5b5a2eb7b5c0f85059294c1004d2be9aa0')
+sha256sums=('b91bc465ab76456a18eda4fb63a78f6d28966a140327012bd5dc1c774a334c9d')
 
 # Every fixup in package() rests on an assumption about upstream's layout, and
 # `rm -f` on a path that moved is how a silently broken package ships. 2.1.2
