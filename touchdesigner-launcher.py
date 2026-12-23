@@ -24,7 +24,7 @@ BACKUP_DIR = os.path.join(BASE_DIR, "backups")
 WINE_PREFIX = os.path.join(BASE_DIR, "prefix")
 DOSDEVICES = os.path.join(WINE_PREFIX, "dosdevices")
 INIT_FLAG = os.path.join(WINE_PREFIX, ".td_initialized")
-# Persisted UI-scaling choice, written by 'td-install --dpi'. When present it
+# Persisted UI-scaling choice, written by 'touchdesigner dpi'. When present it
 # takes precedence over the first-launch auto-detection.
 DPI_PIN = os.path.join(WINE_PREFIX, ".td_dpi")
 
@@ -35,6 +35,9 @@ LUCIDA_FONTS = os.path.join(WINE_PREFIX, "drive_c", "windows", "Fonts")
 LUCIDA_REG = (
     "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts"
 )
+
+# td-install must not see the Wine settings below
+ORIG_ENV = dict(os.environ)
 
 os.environ["WINEDLLOVERRIDES"] = "mscoree="
 os.environ["WINEDEBUG"] = "fixme-all,warn-all"
@@ -279,7 +282,7 @@ def apply_font_dpi(is_first_launch):
     Precedence:
 
     - ``TD_DPI`` environment variable (session override)
-    - a value pinned by ``td-install --dpi`` (persisted, survives updates)
+    - a value pinned by ``touchdesigner dpi`` (persisted, survives updates)
     - auto-detect from Xft.dpi on the first launch only
 
     ``is_first_launch`` comes from the caller: by the time this runs,
@@ -310,7 +313,7 @@ def apply_font_dpi(is_first_launch):
         except (OSError, ValueError):
             print(f"  Ignoring malformed {DPI_PIN}")
             return
-        source = "pinned by td-install --dpi"
+        source = "pinned by touchdesigner dpi"
         from_pin = True
     elif is_first_launch:
         dpi_val = _detect_logical_dpi()
@@ -341,7 +344,7 @@ def apply_font_dpi(is_first_launch):
 
     print(f"  UI scaling: LogPixels={dpi_val} ({source})")
     if is_first_launch and not dpi_env and not from_pin:
-        print("  Change it with: td-install --dpi <96|120|144|192>")
+        print("  Change it with: touchdesigner dpi <96|120|144|192>")
 
 
 def ensure_dxvk():
@@ -749,14 +752,47 @@ def parse_args(argv):
     return exe, project
 
 
+def run_command(argv):
+    """``touchdesigner <command>``: hand it to td-install. Returns if it is not a command."""
+    command = argv[0] if argv else ""
+    if command in ("install", "update", "uninstall"):
+        # pacman owns this install
+        hint = {
+            "install": "TouchDesigner is already installed, by the touchdesigner-linux package.",
+            "update": "Update it with your AUR helper, e.g. paru -Syu",
+            "uninstall": "Remove it with: sudo pacman -Rns touchdesigner-linux",
+        }[command]
+        print(hint)
+        sys.exit(0 if command == "install" else 1)
+    if command in ("doctor", "selftest", "dpi", "pip", "codemeter"):
+        exe = shutil.which("td-install", path=ORIG_ENV.get("PATH")) or "/usr/bin/td-install"
+        try:
+            env = {**ORIG_ENV, "TD_PROG": "touchdesigner"}
+            if command == "selftest":
+                env["TD_SELFTEST_LAUNCHER"] = "/usr/bin/touchdesigner"
+            os.execve(exe, [exe, *argv], env)
+        except OSError as e:
+            print(f"touchdesigner: cannot run {exe}: {e}", file=sys.stderr)
+            sys.exit(1)
+
+
 def main():
+    run_command(sys.argv[1:])
     if "--help" in sys.argv or "-h" in sys.argv or "--h" in sys.argv:
         print("Usage: touchdesigner [--exe <path>] [.toe file]")
+        print("       touchdesigner <command> [...]")
         print()
         print("Launch TouchDesigner (Wine) on Linux.")
         print()
         print("Positional:")
         print("  .toe file        Open a project file")
+        print()
+        print("Commands:")
+        print("  doctor           Check the system and the install")
+        print("  selftest         Test rendering inside TD (--quick, --full, --json)")
+        print("  dpi [value]      UI scaling: 96, 120, 144, 192 or 'auto'")
+        print("  pip <args>       pip for TouchDesigner's Python (pip install numpy)")
+        print("  codemeter <args> License dongles and network licenses")
         print()
         print("Options:")
         print("  --exe <path>     Use a specific TouchDesigner.exe")
@@ -764,8 +800,6 @@ def main():
         print()
         print("Environment:")
         print("  TD_DPI=<dpi>     UI scaling override: 96, 120, 144, 192 or 'auto'")
-        print()
-        print("Run 'td-install --dpi' to change the persistent UI scaling.")
         sys.exit(0)
 
     exe_override, project = parse_args(sys.argv[1:])
@@ -788,9 +822,12 @@ def main():
 
     prune_backups()
     input_path = resolve_path(project)
-    auto_patch_toe_files()
+    testing = os.environ.get("TD_SELFTEST_PROJECT") == input_path and bool(input_path)
+    if not testing:
+        auto_patch_toe_files()
     if (
-        input_path
+        not testing
+        and input_path
         and os.path.isfile(input_path)
         and input_path.lower().endswith(".toe")
     ):
