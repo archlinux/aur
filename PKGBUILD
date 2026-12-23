@@ -1,6 +1,6 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=zen-stories
-pkgver=1.2
+pkgver=1.3
 pkgrel=1
 pkgdesc="Display and search classic Zen teaching stories and parables"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT' 'LicenseRef-scancode-public-domain')
 depends=('bash' 'fortune-mod' 'gawk' 'python' 'tk')
 optdepends=('zenity: alternative plain-text dialog frontend')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha256sums=('4ad7a7b842d985f64a559db6e8ae667bec5bb0d23ff85566bad60c75b57f2e63')
+sha256sums=('12cbed1767bfc9e75bbb77ac8d74187900b55f9c792dcc94c7dcf27516b6b215')
 
 build() {
   cd "${srcdir}/${pkgname}-v${pkgver}"
