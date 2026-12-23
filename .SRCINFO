@@ -1,7 +1,7 @@
 pkgbase = bluesky
 	pkgdesc = Unofficial bluesky desktop application
 	pkgver = 1.0.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/linuxbombay/bluesky
 	arch = x86_64
 	arch = aarch64

@@ -1,7 +1,7 @@
 pkgname=bluesky
 _pkgname=Bluesky
 pkgver=1.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial bluesky desktop application"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/bluesky"
