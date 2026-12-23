@@ -1,7 +1,7 @@
 pkgbase = hqplayer-embedded
 	pkgdesc = Signalyst HQPlayer Embedded HQPlayer - the high-end upsampling multichannel software HD-audio player
-	pkgver = 6.3.1
-	pkgrel = 2
+	pkgver = 6.3.2
+	pkgrel = 1
 	url = http://www.signalyst.com/custom.html
 	install = hqplayer-embedded.install
 	arch = x86_64
@@ -23,12 +23,10 @@ pkgbase = hqplayer-embedded
 	optdepends = hqplayer-client
 	backup = etc/hqplayer/hqplayerd.xml
 	source = hqplayerd.service
-	source = hqplayerd_user.service
 	sha256sums = 15b8150b86441b92ac0192f21fe80ca220b74af97c1b423125c1cbf60b23f069
-	sha256sums = e40b296cea92dcbb68660f80796b9b41ef55230cfb0755724cd2ca484ab24fd7
-	source_x86_64 = https://www.signalyst.com/bins/hqplayerd/resolute/hqplayerd_6.3.1-9_amd64.deb
-	sha256sums_x86_64 = fc0c90b8576ae9d40a63808b9930953f89e6dd406c37d76e52c459b16ca8917a
-	source_aarch64 = https://www.signalyst.com/bins/hqplayerd/fc44/hqplayerd-6.3.1-9.fc44.aarch64.rpm
-	sha256sums_aarch64 = 281c200442e354ac13e99803cbc0b4008d75b199a22916d87baa67e0735a0e0a
+	source_x86_64 = https://www.signalyst.com/bins/hqplayerd/resolute/hqplayerd_6.3.2-10_amd64.deb
+	sha256sums_x86_64 = 4736fce2c7c04d5c8813e08a2c3755a46424e356620bc5bc295988c7a0731b54
+	source_aarch64 = https://www.signalyst.com/bins/hqplayerd/fc44/hqplayerd-6.3.2-10.fc44.aarch64.rpm
+	sha256sums_aarch64 = a7451cce67a9cfc34a117905ec4722600e46b214a4e75d31766b5d3fbdef4cce
 
 pkgname = hqplayer-embedded
