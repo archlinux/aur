@@ -3,7 +3,7 @@
 _pkgname=ClassiClient
 pkgname=classiclient
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A fully free and open source Minecraft Classic-compatible CPE client made in C, with an emphasis on community and freedom."
 arch=('x86_64')
 url="https://classiclient.hs.vc/"
@@ -11,7 +11,8 @@ license=('BSD-3-Clause') # Main ClassiCube license
 license+=('CC0-1.0') # Some function licenses (these are actually ambiguous public domain)
 license+=('FTL') # Bundled FreeType license
 license+=('MIT') # bundled BearSSL license
-depends=('bash' 'libglvnd' 'openal' 'sdl3')
+depends=('glibc' 'libx11' 'libxi' 'libglvnd' 'curl' 'openal')
+makedepends=('git')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/Hayden1204/${_pkgname}/archive/${pkgver}.tar.gz"
         ClassiClientLauncher)
 sha256sums=('ef45bc86e5e94ecb4d99763e9326fa11e848c8fd13b1a67891d82c5913132652'
