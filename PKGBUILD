@@ -1,7 +1,7 @@
 # Maintainer: Ilyas Turki <turki.ilyass@gmail.com>
 pkgbase=universe
 pkgname=(universe universe-desktop)
-pkgver=0.0.22
+pkgver=0.0.23
 pkgrel=1
 pkgdesc='Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope'
 arch=('x86_64')
@@ -23,7 +23,7 @@ checkdepends=('tzdata' 'xorg-server-xvfb' 'pipewire' 'wireplumber')
 # makepkg's -flto C objects (aws-lc's) are GCC bitcode that rust-lld cannot link; Cargo.toml strips, so a debug package would be empty
 options=('!lto' '!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('760896bbe4d96de3c91a67f11b3cd55f02a6ab8834df3436f4d3c0cb8f5c675d')
+sha256sums=('d2334ba26ef40f09576f50c2cc68dec56e343b6f723ecaa46978296916ff54a0')
 
 prepare() {
   cd "$pkgbase-$pkgver"
