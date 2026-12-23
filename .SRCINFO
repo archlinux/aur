@@ -1,6 +1,6 @@
 pkgbase = harmony-bin
 	pkgdesc = A desktop music library manager for old-school DJs. It organizes a local collection of tracks, folders and playlists, with import, metadata editing, audio analysis/playback and Traktor NML support.
-	pkgver = 1.8.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://jvegaf.github.io/harmony
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = harmony-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = alsa-lib
-	provides = harmony=1.8.0
+	provides = harmony=2.0.0
 	conflicts = harmony
-	source = harmony-1.8.0.deb::https://github.com/jvegaf/harmony/releases/download/v1.8.0/harmony_1.8.0_amd64.deb
-	sha256sums = 1320df6a9bfd492538cb9bf90c31b994743ea634d5bca50b44107a3e8f63455c
+	source = harmony-2.0.0.deb::https://github.com/jvegaf/harmony/releases/download/v2.0.0/harmony_2.0.0_amd64.deb
+	sha256sums = 0022212d3881034bedfc0e44a5faf0b03b425207877d245774334c336545b0c7
 
 pkgname = harmony-bin
