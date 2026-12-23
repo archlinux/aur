@@ -1,5 +1,5 @@
 pkgname=qbittorrent-remote
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Native Qt desktop client for remote qBittorrent servers'
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'qtkeychain-qt6' 'qt6-multimedia' 'ca-certificates' 'xdg-utils')
 makedepends=('cmake' 'ninja')
 source=("${url}/releases/download/v${pkgver}/qbittorrent-remote_${pkgver}.orig.tar.xz")
-sha256sums=('c0630caeb4e385c2138d55026670b41f404e238c80e5819f8148f3d92b57855d')
+sha256sums=('d6cf7f1dd26c2f83b4561c0e88323566d7ff2554573b4c519917dc397fb98459')
 options=(!debug)
 conflicts=('qbittorrent-remote-git')
 
