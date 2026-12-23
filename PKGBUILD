@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=0.3.1alpha.r13.g59e2c49
+pkgver=0.3.2alpha.r1.gf077c55
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
@@ -126,7 +126,8 @@ package_hyprseat-compositor-git() {
 	install -Dm644 "$srcdir/$_src/packaging/arch/hyprland-hyprseat.desktop" \
 		"$pkgdir/usr/share/wayland-sessions/hyprland-hyprseat.desktop"
 	# the session's start: the system's Hyprland when this one cannot start
-	install -Dm755 "$srcdir/$_src/packaging/arch/hyprseat-session" "$pkgdir/opt/hyprseat/bin/hyprseat-session"
+	install -Dm755 "$srcdir/$_src/packaging/arch/hyprseat-start-hyprland" \
+		"$pkgdir/opt/hyprseat/bin/hyprseat-start-hyprland"
 	install -Dm644 "$srcdir/hyprland-source/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.Hyprland"
 	install -Dm644 "$srcdir/aquamarine-$_aquamarine/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.aquamarine"
 }

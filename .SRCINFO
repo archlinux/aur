@@ -1,5 +1,5 @@
 pkgbase = hyprseat-git
-	pkgver = 0.3.1alpha.r13.g59e2c49
+	pkgver = 0.3.2alpha.r1.gf077c55
 	pkgrel = 1
 	url = https://github.com/hyprseat/hyprseat
 	arch = x86_64
@@ -65,7 +65,7 @@ pkgbase = hyprseat-git
 pkgname = hyprseat-git
 	pkgdesc = Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user (main branch)
 	install = hyprseat.install
-	depends = hyprseat-compositor-git=0.3.1alpha.r13.g59e2c49
+	depends = hyprseat-compositor-git=0.3.2alpha.r1.gf077c55
 	depends = cairo
 	depends = glib2
 	depends = glibc
@@ -86,7 +86,7 @@ pkgname = hyprseat-git
 	optdepends = cryptsetup: unlock encrypted sticks
 	optdepends = exfatprogs: format a stick as exFAT
 	optdepends = dosfstools: format a stick as FAT32
-	provides = hyprseat=0.3.1alpha
+	provides = hyprseat=0.3.2alpha
 	conflicts = hyprseat
 	backup = etc/hyprseat/policy.conf
 	backup = etc/pam.d/hyprseat
@@ -147,5 +147,5 @@ pkgname = hyprseat-compositor-git
 	depends = libre2.so
 	depends = libseat.so
 	optdepends = uwsm: the "Hyprland (Hyprseat)" session starts through it
-	provides = hyprseat-compositor=0.3.1alpha
+	provides = hyprseat-compositor=0.3.2alpha
 	conflicts = hyprseat-compositor
