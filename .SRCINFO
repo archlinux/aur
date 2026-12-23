@@ -1,6 +1,6 @@
 pkgbase = kvt-rusty-teams-bin
 	pkgdesc = Native Microsoft Teams client in Rust (KVT build)
-	pkgver = 0.11.0.kvt.2
+	pkgver = 0.11.0.kvt.3
 	pkgrel = 1
 	url = https://git.kvt.nl/ict/rusty-teams
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = kvt-rusty-teams-bin
 	conflicts = rusty-teams-git
 	options = !strip
 	options = !debug
-	source = rusty-teams-0.11.0-kvt.2-linux-x86_64.tar.gz::https://git.kvt.nl/api/v1/projects/ict/rusty-teams/releases/v0.11.0-kvt.2/assets/rusty-teams-0.11.0-kvt.2-linux-x86_64.tar.gz
-	sha256sums = 01c1dcae9db12b11a20a4dfcb4e4b07935cb2b5309ecc734c3a82250b93c2bad
+	source = rusty-teams-0.11.0-kvt.3-linux-x86_64.tar.gz::https://git.kvt.nl/api/v1/projects/ict/rusty-teams/releases/v0.11.0-kvt.3/assets/rusty-teams-0.11.0-kvt.3-linux-x86_64.tar.gz
+	sha256sums = 22fe8ba034b8dce6483bef36f1b8b937b74cdcbe800ed640e7d32fcf8835e45c
 
 pkgname = kvt-rusty-teams-bin
