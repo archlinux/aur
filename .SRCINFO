@@ -14,11 +14,11 @@ pkgbase = pocket-casts-desktop-bin
 	options = !emptydirs
 	source = LICENSE-0.15.0::https://raw.githubusercontent.com/felicianotech/pocket-casts-desktop-app/v0.15.0/LICENSE
 	source = pocket-casts-desktop.sh
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 	source_aarch64 = pocket-casts-desktop-0.15.0-aarch64.deb::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.15.0/pocket-casts_0.15.0_arm64.deb
-	sha256sums_aarch64 = 5371c6fbd56ced0ec734f1f0c30b6afd4ffeba52e58e107d1f23521f4d69f729
+	sha256sums_aarch64 = 4ef94cd0730b14429d796abaab0730be837265db85757b2fd0998311758a6fe1
 	source_x86_64 = pocket-casts-desktop-0.15.0-x86_64.deb::https://github.com/felicianotech/pocket-casts-desktop-app/releases/download/v0.15.0/pocket-casts_0.15.0_x86_64.deb
-	sha256sums_x86_64 = 687e9a670086b2e26c6882ce5bdcec190ed8c97251064186a834bf90a1613c39
+	sha256sums_x86_64 = 8ac98e69f7845468581a21c6d7a1be792d70bb0ade7986fe75dc0813b3f0cbf4
 
 pkgname = pocket-casts-desktop-bin
