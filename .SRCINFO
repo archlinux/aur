@@ -1,6 +1,6 @@
 pkgbase = ldap-user-manager
 	pkgdesc = A PHP web-based interface for LDAP user account management and self-service password change
-	pkgver = 2.3.2
+	pkgver = 2.3.3
 	pkgrel = 1
 	url = https://github.com/wheelybird/ldap-user-manager
 	arch = any
@@ -10,9 +10,9 @@ pkgbase = ldap-user-manager
 	optdepends = openldap: LDAP server
 	options = !strip
 	backup = etc/webapps/ldap-user-manager/config.env.php
-	source = ldap-user-manager-2.3.2.tar.gz::https://github.com/wheelybird/luminary/archive/refs/tags/v2.3.2.tar.gz
+	source = ldap-user-manager-2.3.3.tar.gz::https://github.com/wheelybird/luminary/archive/refs/tags/v2.3.3.tar.gz
 	source = config.env.php
-	sha256sums = e1a287add05f80d618116f93d8ff0133d89bd9213de510827fcb51856f90f1da
+	sha256sums = 92fcc61dd068d504c8181a18892de379311ed8583c3c54ed44942f85481ba355
 	sha256sums = f38f5fb62435791422dadca7bf683dc12fe2d482f9594a13a6d33df00b72cf28
 
 pkgname = ldap-user-manager

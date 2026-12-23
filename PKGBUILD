@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="ldap-user-manager"
-pkgver=2.3.2
+pkgver=2.3.3
 # upstream renamed the project to luminary in 2.0
 _srcname=luminary
 pkgrel=1
@@ -14,7 +14,7 @@ makedepends=("composer")
 optdepends=("openldap: LDAP server")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/wheelybird/$_srcname/archive/refs/tags/v$pkgver.tar.gz"
         "config.env.php")
-sha256sums=('e1a287add05f80d618116f93d8ff0133d89bd9213de510827fcb51856f90f1da'
+sha256sums=('92fcc61dd068d504c8181a18892de379311ed8583c3c54ed44942f85481ba355'
             'f38f5fb62435791422dadca7bf683dc12fe2d482f9594a13a6d33df00b72cf28')
 backup=("etc/webapps/ldap-user-manager/config.env.php")
 options=("!strip")
