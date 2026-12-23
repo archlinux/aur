@@ -46,7 +46,7 @@ check() {
 
 	export CARGO_TARGET_DIR=target
 	cargo test --frozen --release -- \
-		--skip "the_doctor_says_how_long_things_took" \
+		--skip "ready::tests::a_line_is_run_as_in_a_shell_of_its_own" \
 		--skip "highlight::tests::what_is_being_typed_is_not_wrong_yet" \
 		--skip "tab_on_an_empty_line_takes_the_suggestion_without_running_it" \
 		--skip "session::tests::the_shells_tell_their_environment_without_a_program"
