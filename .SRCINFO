@@ -1,0 +1,22 @@
+pkgbase = elan-haptic-control-bin
+	pkgdesc = Adjust ELAN touchpad haptics, click pressure and TrackPoint buttons on ThinkPad Z13 Gen 1
+	pkgver = 0.1.10
+	pkgrel = 1
+	url = https://github.com/buffmio/elan-haptic-control
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = gcc-libs
+	depends = glib2
+	depends = gtk4
+	depends = libadwaita
+	depends = polkit
+	depends = systemd
+	provides = elan-haptic-control=0.1.10
+	conflicts = elan-haptic-control
+	options = !strip
+	options = !debug
+	source = https://github.com/buffmio/elan-haptic-control/releases/download/v0.1.10-2/elan-haptic-control-0.1.10-2-x86_64.pkg.tar.zst
+	sha256sums = ee5589a5e02002a2855619df69dd8da77eb1c75891199c8b633031aec5afbfe5
+
+pkgname = elan-haptic-control-bin
