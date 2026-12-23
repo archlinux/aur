@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com
 
 pkgname=perplexityai-bumblebee
-pkgver=0.1.1
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Read-only inventory collector for package, extension, and developer-tool metadata on developer endpoints, built for fast supply-chain exposure checks"
 arch=(x86_64 aarch64)
@@ -10,7 +10,7 @@ license=(Apache-2.0)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('559a5fa9ca48128fb113644e7800048b0b6c2ff3a33bc56fe5236582ba1686b0')
+sha256sums=('c1ff867255c686497b4432a7b74c9be126d35a6c0daf0984b2d9da66423e611f')
 
 build() {
   cd "bumblebee-$pkgver"
