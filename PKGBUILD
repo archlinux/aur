@@ -1,14 +1,14 @@
 # Maintainer: Remi Gacogne <rgacogne at archlinux dot org>
 pkgname=bgpq3
-pkgver=0.1.38
+pkgver=0.1.39
 pkgrel=1
 pkgdesc="bgp filtering automation for Cisco and Juniper routers"
 arch=('x86_64')
 url="https://github.com/snar/bgpq3"
-license=('BSD')
+license=('BSD-2-Clause')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/snar/$pkgname/archive/v$pkgver.tar.gz"
         "bgpq3_install_destdir_cppflags.patch")
-sha512sums=('c10542db95fc13b21d418aacc3eefed54082e6bf46a658c873f04f7798f1088c1da7cee746415f79ed57e9765747ffcb1bb8816852ad9deee8161f85e8a065d8'
+sha512sums=('c23718563177ed2a7f17067378d220e0a049bc41bfabaffae727c2f752b1a224638d8eae10aecdd243f5c6376ef0e3abb6c556be2fe8fc63e129f35c0bde8c9e'
             '64b68d520bb2e9668c76d44e073368bb74b26d1b40e1e50849215a721cf9a17179c58a774a082d2c1c2ae7d3e3ee1a8ae4e83e1befcad2c07828a68e2afbd44d')
 depends=('glibc')
 
