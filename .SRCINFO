@@ -1,7 +1,7 @@
 pkgbase = openai-codex-reasoning
 	pkgdesc = OpenAI Codex CLI with raw reasoning traces enabled by default
 	pkgver = 0.180.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/openai/codex
 	arch = x86_64
 	arch = aarch64

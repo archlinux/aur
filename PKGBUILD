@@ -2,7 +2,7 @@
 
 pkgname=openai-codex-reasoning
 pkgver=0.180.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenAI Codex CLI with raw reasoning traces enabled by default"
 arch=('x86_64' 'aarch64')
 url="https://github.com/openai/codex"
@@ -52,8 +52,6 @@ prepare() {
 
   export RUSTUP_TOOLCHAIN=stable
 
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
-
   python3 - "${srcdir}/${_source_dir}/codex-rs/Cargo.toml" "${pkgver}" <<'PY'
 from pathlib import Path
 import sys
@@ -81,6 +79,8 @@ if not updated:
 
 manifest_path.write_text("\n".join(lines) + "\n")
 PY
+
+  cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
