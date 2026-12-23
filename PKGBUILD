@@ -12,7 +12,7 @@ _prefix=/usr/lib/basalt
 
 pkgname=basalt-inference
 pkgver=0.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Local inference engine optimized for NVIDIA Blackwell (sm_120)'
 arch=(x86_64)
 url='https://github.com/jesdga95/basalt'
@@ -54,7 +54,7 @@ package() {
 	cd "basalt-$pkgver"
 	# upstream has no install() rules, the binaries land in the source tree's bin/
 	install -d "$pkgdir/usr/bin"
-	for b in basalt basalt-bench basalt-vision; do
+	for b in basalt basalt-bench basalt-device basalt-vision; do
 		install -Dm755 "bin/$b" "$pkgdir$_prefix/bin/$b"
 		ln -sfn "$_prefix/bin/$b" "$pkgdir/usr/bin/basalt-inference${b#basalt}"
 	done
