@@ -1,6 +1,6 @@
 pkgbase = tokless-bin
 	pkgdesc = Set up coding agents with tools and unified instructions quickly
-	pkgver = 1.0.26
+	pkgver = 1.0.27
 	pkgrel = 1
 	url = https://github.com/HoangP8/tokless
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = tokless-bin
 	provides = tokless
 	conflicts = tokless
 	options = !debug
-	source = tokless-bin-1.0.26-LICENSE::https://raw.githubusercontent.com/HoangP8/tokless/v1.0.26/LICENSE
+	source = tokless-bin-1.0.27-LICENSE::https://raw.githubusercontent.com/HoangP8/tokless/v1.0.27/LICENSE
 	sha256sums = fc3da431c0e6225cc9f28425fa7b6f22b0f1e0a4a14821d2e600469643928a83
-	source_x86_64 = tokless-bin-1.0.26-x86_64::https://github.com/HoangP8/tokless/releases/download/v1.0.26/tokless-linux-x64
-	sha256sums_x86_64 = b39d0ab9b7b31289eaf914be00315424cdc98d3a19d152c0167db6d233ef3684
-	source_aarch64 = tokless-bin-1.0.26-aarch64::https://github.com/HoangP8/tokless/releases/download/v1.0.26/tokless-linux-arm64
-	sha256sums_aarch64 = c4a4ee685aef1aed4f4a3046ab44bb260d722f512f739b638d2b58c9e94ae379
+	source_x86_64 = tokless-bin-1.0.27-x86_64::https://github.com/HoangP8/tokless/releases/download/v1.0.27/tokless-linux-x64
+	sha256sums_x86_64 = d21b3c33d22206e5a2ea0373a3449d606503827b27e73219aef7b8821bc08c82
+	source_aarch64 = tokless-bin-1.0.27-aarch64::https://github.com/HoangP8/tokless/releases/download/v1.0.27/tokless-linux-arm64
+	sha256sums_aarch64 = 59dbdc56a4d8eec0dc33d8c61163ed3995b25d4f1393b0c383850d0de6d5095f
 
 pkgname = tokless-bin
