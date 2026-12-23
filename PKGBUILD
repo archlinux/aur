@@ -4,7 +4,7 @@
 _pkgname="rapidyaml"
 pkgbase="$_pkgname-git"
 pkgname=("$pkgbase" "python-$pkgbase")
-pkgver=0.11.1.r32.g3a2bbd9
+pkgver=0.16.0.r300.g08a4ad9
 pkgrel=1
 url="https://github.com/biojppm/rapidyaml"
 arch=('x86_64')
@@ -30,8 +30,11 @@ pkgver() {
 }
 
 prepare() {
-  git -C "$_pkgsrc" submodule update --init --depth=1
-  git -C "$_pkgsrc/ext/c4core" submodule update --init --depth=1
+  cd "$_pkgsrc"
+  git submodule update --init --recursive --depth=1
+
+  # fix symbol name
+  sed -e 's&_TYMASK&TYMASK_&g' -i api/ryml.i
 }
 
 build() {
@@ -46,7 +49,7 @@ build() {
     -DCMAKE_BUILD_TYPE=None
     -DCMAKE_INSTALL_PREFIX='/usr'
     -DBUILD_SHARED_LIBS=ON
-    -Wno-dev
+    -Wno-author
 
     -DRYML_BUILD_API=ON
     -DRYML_DEFAULT_CALLBACKS=ON
@@ -80,14 +83,9 @@ package_python-rapidyaml-git() {
   _pyver=$(python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
   _pydir="${pkgdir}/usr/lib/python${_pyver}/site-packages/rapidyaml"
 
-  if [[ -f "${srcdir}/_ryml.so" && -f "${srcdir}/ryml.py" ]]; then
-    install -Dm644 "${srcdir}/_ryml.so" -t "${_pydir}/"
-    install -Dm644 "${srcdir}/ryml.py" -t "${_pydir}/"
-    touch "${_pydir}/__init__.py"
-  else
-    echo "ERROR: Could not find Python binding files in temporary location."
-    return 1
-  fi
+  install -Dm644 "${srcdir}/_ryml.so" -t "${_pydir}/"
+  install -Dm644 "${srcdir}/ryml.py" -t "${_pydir}/"
+  touch "${_pydir}/__init__.py"
 
   install -Dm644 "$_pkgsrc/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

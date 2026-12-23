@@ -1,5 +1,5 @@
 pkgbase = rapidyaml-git
-	pkgver = 0.11.1.r32.g3a2bbd9
+	pkgver = 0.16.0.r300.g08a4ad9
 	pkgrel = 1
 	url = https://github.com/biojppm/rapidyaml
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = rapidyaml-git
 
 pkgname = rapidyaml-git
 	pkgdesc = A fast YAML parser and emitter for C++
-	provides = rapidyaml=0.11.1.r32
+	provides = rapidyaml=0.16.0.r300
 	provides = libryml.so
 	conflicts = rapidyaml
 
@@ -23,5 +23,5 @@ pkgname = python-rapidyaml-git
 	pkgdesc = Python bindings for rapidyaml (via SWIG)
 	depends = python
 	depends = rapidyaml
-	provides = python-rapidyaml=0.11.1.r32
+	provides = python-rapidyaml=0.16.0.r300
 	conflicts = python-rapidyaml
