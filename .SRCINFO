@@ -1,6 +1,6 @@
 pkgbase = librsvg-noglycin
 	pkgdesc = SVG rendering library, compatible with gdk-pixbuf2-noglycin
-	pkgver = 2.63.4
+	pkgver = 2.63.5
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/librsvg
 	arch = x86_64
@@ -26,8 +26,8 @@ pkgbase = librsvg-noglycin
 	depends = libgcc
 	depends = libxml2
 	depends = pango
-	source = git+https://gitlab.gnome.org/GNOME/librsvg.git#tag=2.63.4
-	b2sums = 9c55c6161eee4cc5762c3a19c229b27da9169d599e57fc3ec72012fe0825038b37f6355ffd422e15613f9aa5548e1a6c7a11106eb2acdf34d0f6623487303cd1
+	source = git+https://gitlab.gnome.org/GNOME/librsvg.git#tag=2.63.5
+	b2sums = 9411adabb0a0d62ac9e310340c2d55470233fbab03aa6f188f6c80795d8d0982a55f7cc702e003d2e0fcab0bae7338c67a6839b6910391019f5fd6b18a1075f7
 
 pkgname = librsvg-noglycin
 	install = librsvg-noglycin.install
