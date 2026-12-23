@@ -1,6 +1,6 @@
 pkgbase = mcp-1panel-bin
 	pkgdesc = MCP server for 1Panel
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/1Panel-dev/mcp-1panel
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = mcp-1panel-bin
 	provides = mcp-1panel
 	conflicts = mcp-1panel
 	options = !debug
-	source = mcp-1panel-bin-2.0.1-LICENSE::https://raw.githubusercontent.com/1Panel-dev/mcp-1panel/v2.0.1/LICENSE
+	source = mcp-1panel-bin-2.0.2-LICENSE::https://raw.githubusercontent.com/1Panel-dev/mcp-1panel/v2.0.2/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = mcp-1panel-bin-2.0.1-x86_64::https://github.com/1Panel-dev/mcp-1panel/releases/download/v2.0.1/mcp-1panel-linux-amd64
-	sha256sums_x86_64 = f410c4d2fded1d3254e7679cb7421f5f382d9a97ec251fd2f9e77cf58d369a06
-	source_aarch64 = mcp-1panel-bin-2.0.1-aarch64::https://github.com/1Panel-dev/mcp-1panel/releases/download/v2.0.1/mcp-1panel-linux-arm64
-	sha256sums_aarch64 = 2e732dc32d78250d0c99cf9f84f0a2dffced73da4efecb188fb2d94193201ff8
+	source_x86_64 = mcp-1panel-bin-2.0.2-x86_64::https://github.com/1Panel-dev/mcp-1panel/releases/download/v2.0.2/mcp-1panel-linux-amd64
+	sha256sums_x86_64 = 1d603a644fa1b6c7d8509c10dd045915acb6570a7b929babacc2f27fe3cba4a4
+	source_aarch64 = mcp-1panel-bin-2.0.2-aarch64::https://github.com/1Panel-dev/mcp-1panel/releases/download/v2.0.2/mcp-1panel-linux-arm64
+	sha256sums_aarch64 = c70f600c33e741f51168430c557d896822d4b110717f0975cc29095688157263
 
 pkgname = mcp-1panel-bin
