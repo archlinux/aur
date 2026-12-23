@@ -1,6 +1,6 @@
 pkgbase = opensky-bin
 	pkgdesc = Control your desktop by voice or text.
-	pkgver = 0.9.9
+	pkgver = 0.9.10
 	pkgrel = 1
 	url = https://saadkamal.github.io/opensky
 	arch = x86_64
@@ -11,14 +11,14 @@ pkgbase = opensky-bin
 	depends = python-gobject
 	depends = gstreamer
 	depends = gst-plugins-base-libs
-	provides = opensky=0.9.9
+	provides = opensky=0.9.10
 	conflicts = opensky
 	options = !emptydirs
-	source = opensky-0.9.9-x86_64.AppImage::https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-linux-x64.AppImage
-	source = LICENSE-0.9.9::https://raw.githubusercontent.com/saadkamal/opensky/v0.9.9/LICENSE
+	source = opensky-0.9.10-x86_64.AppImage::https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage
+	source = LICENSE-0.9.10::https://raw.githubusercontent.com/saadkamal/opensky/v0.9.10/LICENSE
 	source = opensky.js
 	source = opensky.sh
-	sha256sums = 48e8a9dc3e5dca0513f1a96303581af683876ef8bf3e2adb2d950913867ee3d5
+	sha256sums = c04f01cf42c4b0f4abc35e8467f0a20ca6bcb698e0ff8ffd2f796434e86a059b
 	sha256sums = 0e9f947fde9cfce1a29b679842c7ae8d57f905a95d367957209f173ef9a37814
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
