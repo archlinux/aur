@@ -10,15 +10,15 @@ pkgbase = gdevelop-bin
 	provides = gdevelop=5.7.290
 	conflicts = gdevelop
 	options = !strip
-	source = LICENSE-5.7.290.md::https://raw.githubusercontent.com/4ian/GDevelop/v.5.7.290/LICENSE.md
+	source = LICENSE-5.7.290.md::https://raw.githubusercontent.com/4ian/GDevelop/v5.7.290/LICENSE.md
 	source = gdevelop.js
 	source = gdevelop.sh
 	sha256sums = 0620d885ddbc88e952f99090d767de08671b6a81e5c10900ef5b949531460b92
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = gdevelop-5.7.290-aarch64.AppImage::https://github.com/4ian/GDevelop/releases/download/v.5.7.290/GDevelop-5-5.7.290-arm64.AppImage
+	source_aarch64 = gdevelop-5.7.290-aarch64.AppImage::https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290-arm64.AppImage
 	sha256sums_aarch64 = b5bcd4c19522671d4288e46fd4a392dde0d62b2008fd97b360588bcf2ce0a965
-	source_x86_64 = gdevelop-5.7.290-x86_64.AppImage::https://github.com/4ian/GDevelop/releases/download/v.5.7.290/GDevelop-5-5.7.290.AppImage
+	source_x86_64 = gdevelop-5.7.290-x86_64.AppImage::https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290.AppImage
 	sha256sums_x86_64 = 7169172017f9183e8895336086ac4fdfab9f73f40283ac4b22f0cf79568011b5
 
 pkgname = gdevelop-bin
