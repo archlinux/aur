@@ -1,7 +1,7 @@
 # Maintainer: colegeming <collegeming@outlook.com>
 
 pkgname=kimi-code-desktop-bin
-pkgver=1.7.2
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Kimi Code Desktop - GUI client for the Kimi Code agent (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -17,14 +17,14 @@ options=('!strip')
 # x86_64 forwards the vendor's own .deb straight from its update feed. aarch64
 # is built by this repository (see [build] in metadata.toml): the same app
 # payload with the official Electron arm64 runtime and a rebuilt node-pty.
-source_x86_64=("KimiCode-${pkgver}-linux-amd64.deb::https://code.kimi.com/kimi-code/desktop/binaries/1.7.2/KimiCode-1.7.2-linux-amd64.deb")
-sha512sums_x86_64=('272031c31d76b82f727e9fc9fa1a33f9801da8ad4bceca09b4d27ef6e87dcb62a8ce4de485f397da888e27cb885304a5358e544dd9c08661b45bce912f7fc8ed')
+source_x86_64=("KimiCode-${pkgver}-linux-amd64.deb::https://code.kimi.com/kimi-code/desktop/binaries/1.8.0/KimiCode-1.8.0-linux-amd64.deb")
+sha512sums_x86_64=('c40ed16c7418286f0746bce279dd163dc019ce6e60df8858740c8e3b365aac8cf49d340bf1ac2c6ac5c0f1fe5b54be802a419ee825c42ea0b26ac4027b90297f')
 # Keep makepkg from unpacking the .deb itself (bsdtar would scatter its ar
 # members across $srcdir); package() unpacks data.tar deliberately.
 noextract=("KimiCode-${pkgver}-linux-amd64.deb")
 
-source_aarch64=("kimi-code-desktop-bin-${pkgver}-1-aarch64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/kimi-code-desktop-bin-1.7.2-1-aarch64.pkg.tar.zst")
-sha256sums_aarch64=('1f42d077adb5d6166edc97d9c2a075ab34b6aca39767cf93165426559949f944')
+source_aarch64=("kimi-code-desktop-bin-${pkgver}-1-aarch64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/kimi-code-desktop-bin-1.8.0-1-aarch64.pkg.tar.zst")
+sha256sums_aarch64=('31265bfedfb6e0c46737d10d3eac51c134e846e3bd9b591ac458ef80f3846aab')
 
 package() {
     if [ "${CARCH}" = "x86_64" ]; then
