@@ -1,0 +1,17 @@
+pkgbase = mdzip-cli
+	pkgdesc = Create, extract, validate, diff and merge MDZip (.mdz) archives from the command line (mdz)
+	pkgver = 2.4.0
+	pkgrel = 1
+	url = https://github.com/mdzip-project/mdzip-cli
+	arch = any
+	license = Apache-2.0
+	makedepends = dotnet-sdk-10.0
+	depends = dotnet-runtime-10.0
+	optdepends = git: textconv and merge drivers for .mdz files
+	optdepends = github-cli: sign in for mdz post
+	source = mdzip-cli-2.4.0.tar.gz::https://github.com/mdzip-project/mdzip-cli/archive/refs/tags/v2.4.0.tar.gz
+	source = mdz.sh
+	sha256sums = d95a11857856e9b542819c249353e22accad4d35c591635a6696a2301c0f96b9
+	sha256sums = d062b7d4bd981effec2625229f64c0850f142e2c9827a4cfbda8a00de7d5a299
+
+pkgname = mdzip-cli
