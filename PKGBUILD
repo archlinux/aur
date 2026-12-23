@@ -1,7 +1,7 @@
 # Maintainer: BarbUk <julien.virey@gmail.com>
 
 pkgname=cleanuparr-bin
-pkgver=2.11.4
+pkgver=2.11.5
 pkgrel=1
 pkgdesc='Tool for automating the cleanup of unwanted or blocked files in Sonarr, Radarr, and supported download clients like qBittorrent, Deluge and Transmission.'
 arch=(x86_64 aarch64)
@@ -28,8 +28,8 @@ sha256sums=('e64633347d71185ef886314a74881f81ea70cbb896f285547dfd7739ecbe0188'
             '4606d163398bbfa37f8f6b8967c0bee7c950823f766983699194828f0f8b008e'
             '9a16872bfaeb80898641efc70a92a559c49f3893b792b2ce9be9a4cf7143dbe4'
             '19f295bd0b4d3bb046a4e1bef2808277cdf033297aace97b9e719eec4d2c045e')
-sha256sums_x86_64=('e4a91efd170eb095dc95110d792880bcd46a533d40718a3fcd385690e0018a79')
-sha256sums_aarch64=('a9f0244ed0f98e7311a81860500adc2f670650e4a1c521e742442a6ca69d1f5c')
+sha256sums_x86_64=('d200a32c3ca71a6d19515ba124bfa231acd758864af822b829d3922d2599af23')
+sha256sums_aarch64=('a871edd5899cdc650f34c59257dac0fc77cf6df6d458cde05e42256c96e8c0e4')
 
 package() {
   install -dm755 "${pkgdir}/usr/lib/cleanuparr"
