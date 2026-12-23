@@ -3,7 +3,7 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux-bin
 _pkgname=gemini-desktop-linux
-pkgver=1.27.8
+pkgver=1.28.7
 pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)'
 arch=('x86_64')
@@ -12,8 +12,10 @@ license=('LicenseRef-proprietary' 'MIT')
 depends=('electron44' 'at-spi2-core' 'glib2' 'glibc' 'libgcc' 'bash' 'xdg-utils' 'hicolor-icon-theme')
 optdepends=(
   'bubblewrap: sandboxed local command execution'
-  'xdg-desktop-portal: global shortcuts and screen sharing on Wayland'
-  'pipewire: screen sharing on Wayland'
+  'xdg-desktop-portal: global shortcuts, screen sharing, and Wayland computer control'
+  'pipewire: screen sharing and Wayland computer control'
+  'gstreamer: PipeWire screen capture for Wayland computer control'
+  'gst-plugins-good: JPEG encoding for Wayland computer control capture'
   'libappindicator: tray icon support'
 )
 provides=('gemini-desktop-linux' 'gemini-desktop')
@@ -23,7 +25,7 @@ source=(
   "${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst"
 )
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('75f9119c2cd9cc83897b2fcbb325954248905e0d777ff5d7c0bbc761159d4507')
+sha256sums=('44a01050c2744bfff5391e171a4b9dde4fb6e06cfe3ec771b2e61b927206431c')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}" usr
