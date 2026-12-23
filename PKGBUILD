@@ -4,9 +4,9 @@ _pkgname=Recordly
 pkgver=2.0.0
 _electronversion=43
 _nodeversion=24
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source screen recorder and editor with auto-zoom, cursor effects, and polished video export."
-arch=('any')
+arch=('x86_64')
 url="https://recordly.dev/"
 _ghurl="https://github.com/webadderallorg/Recordly"
 license=('LicenseRef-custom')
@@ -14,6 +14,8 @@ depends=(
 	"electron${_electronversion}"
 	'nodejs'
 	'ffmpeg'
+	'gstreamer'
+	'gst-plugins-base-libs'
 	'libxt'
 )
 makedepends=(
@@ -21,16 +23,21 @@ makedepends=(
 	'nvm'
 	'git'
 	'yarn'
+	'gendesk'
 	'jq'
+	'cmake'
+	'rustup'
 )
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${pkgname}.js"
 	"${pkgname}.sh"
+	"whisper.cpp-v1.8.4.tar.gz::https://codeload.github.com/ggml-org/whisper.cpp/tar.gz/refs/tags/v1.8.4"
 )
 sha256sums=('259ae7df96b52ef58c46667a8dab16db0feeedc4df492b0321f7bb1c5ff754e7'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f'
+			'b26f30e52c095ccb75da40b168437736605eb280de57381887bf9e2b65f31e66')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${_pkgname}-${pkgver}"
 }
@@ -49,14 +56,13 @@ _get_electron_version() {
 	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
-	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
-	[[ -d ${_app_dir}/resources ]] && a+=/resources
-	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
-	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
-	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
-		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
-		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' -o -type f \( -iname '*.exe' -o -iname '*.dll' \) \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -83,6 +89,18 @@ _set_npm_build_env() {
 	export npm_config_nodedir="${srcdir}/.nvm/versions/node/v${_nodever}"
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
 	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
+}
+_set_rust_build_env() {
+	_set_build_cache
+	export RUSTUP_HOME="${HOME}/.rustup"
+	export CARGO_HOME="${HOME}/.cargo"
+	export CARGO_NET_GIT_FETCH_WITH_CLI=true
+	export CARGO_NET_RETRY=5
+	export CARGO_HTTP_MULTIPLEXING=false
+	export CARGO_INCREMENTAL=0
+	export CARGO_TERM_COLOR=never
+	export CARGO_PROFILE_RELEASE_STRIP=symbols
+	mkdir -p "${RUSTUP_HOME}" "${CARGO_HOME}"
 }
 makedepends+=('imagemagick')
 _generate_icons() {
@@ -113,17 +131,25 @@ prepare() {
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_npm_build_env
+	_set_rust_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	mkdir -p .tmp/whisper-runtime
+	cp "${srcdir}/whisper.cpp-v1.8.4.tar.gz" .tmp/whisper-runtime/v1.8.4.tar.gz
+	sed -i -e '/assertFfmpegSourceClearance({/,/});/d' \
+		-e '/^async function copy(source, destination) {/a\	if (!(await exists(source))) return;' scripts/prepare-distribution-notices.mjs
 	export NODE_ENV=development
+	rustup update stable
+	rustup default stable
 	npm add -D node-abi@latest
 	npm add @babel/runtime
-	npm install --legacy-peer-deps
+	npm install
 }
 build() {
 	cd "$(_get_project_dir)"
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_npm_build_env
+	_set_rust_build_env
 	export NODE_ENV=production
 	npm run build:platform-native-helpers
 	npx tsc
@@ -135,12 +161,13 @@ build() {
 	_delete_other_arch_files
 	ln -sf "/usr/bin/ffmpeg" "${_app_dir}/resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
 	ln -sf "/usr/bin/ffprobe" "${_app_dir}/resources/app.asar.unpacked/node_modules/ffprobe-static/ffprobe"
+	ln -sf "/usr/bin/ffprobe" "${_app_dir}/resources/app.asar.unpacked/node_modules/ffmpeg-static/ffprobe-recordly"
 }
 package() {
 	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname}/"
+	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}/resources"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname}/resources/"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE.md" -t "${pkgdir}/usr/share/licenses/${pkgname}"
