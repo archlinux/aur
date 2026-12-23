@@ -1,6 +1,6 @@
 pkgbase = 9router-go
 	pkgdesc = Lightweight Go AI API proxy gateway and token saver (drop-in 9Router replacement)
-	pkgver = 1.9.19
+	pkgver = 1.9.20
 	pkgrel = 1
 	url = https://github.com/luqman-v1/9router-go
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = 9router-go
 	options = !strip
 	options = !debug
 	backup = etc/default/9router-go
-	source = 9router-go-1.9.19.tar.gz::https://github.com/luqman-v1/9router-go/archive/refs/tags/v1.9.19.tar.gz
+	source = 9router-go-1.9.20.tar.gz::https://github.com/luqman-v1/9router-go/archive/refs/tags/v1.9.20.tar.gz
 	source = 9router-go.service
 	source = 9router-go.default
-	sha256sums = 12377210fade005589b927f5e8b5f02c742f8f60d2677f61866f59936289502e
+	sha256sums = b027b41d4355cefbf0ecea5d73877e2a1f61fce7ecc9df11e0335a5ab28f482b
 	sha256sums = d61f944269d4a7ad648aceee02419d0608d7e219457d33c2015aa1b0b8222b6f
 	sha256sums = 817775a4396e1587a551d21f36e02c1738150d1592c8ac1bc48eb643dfa9462e
 

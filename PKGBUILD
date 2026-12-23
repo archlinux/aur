@@ -1,6 +1,6 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 pkgname=9router-go
-pkgver=1.9.19
+pkgver=1.9.20
 pkgrel=1
 pkgdesc="Lightweight Go AI API proxy gateway and token saver (drop-in 9Router replacement)"
 arch=('x86_64' 'armv7h')
@@ -12,7 +12,7 @@ backup=('etc/default/9router-go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/luqman-v1/9router-go/archive/refs/tags/v${pkgver}.tar.gz"
         "9router-go.service"
         "9router-go.default")
-sha256sums=('12377210fade005589b927f5e8b5f02c742f8f60d2677f61866f59936289502e'
+sha256sums=('b027b41d4355cefbf0ecea5d73877e2a1f61fce7ecc9df11e0335a5ab28f482b'
             'd61f944269d4a7ad648aceee02419d0608d7e219457d33c2015aa1b0b8222b6f'
             '817775a4396e1587a551d21f36e02c1738150d1592c8ac1bc48eb643dfa9462e')
 
