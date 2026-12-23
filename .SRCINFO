@@ -1,0 +1,19 @@
+pkgbase = roughenough-git
+	pkgdesc = Roughtime (RFC 10049) server and client (git version)
+	pkgver = r659.0e7ee82
+	pkgrel = 1
+	url = https://github.com/int08h/roughenough
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0 OR MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = roughenough
+	conflicts = roughenough
+	options = !lto
+	source = roughenough::git+https://github.com/int08h/roughenough.git
+	sha256sums = SKIP
+
+pkgname = roughenough-git
