@@ -1,0 +1,19 @@
+pkgbase = swapmaid-bin
+	pkgdesc = Move swap back into RAM, by hand or with a service once memory use has settled (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/SwapMaid
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = glibc
+	provides = swapmaid=0.1.0
+	conflicts = swapmaid
+	options = !debug
+	backup = etc/swapmaid.conf
+	source_x86_64 = swapmaid-0.1.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/SwapMaid/releases/download/0.1.0/swapmaid-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = be5c96a359466b96c17f07462fb48dec26a0ff193b7428b4371b4db8bac4b3b6
+	source_aarch64 = swapmaid-0.1.0-linux-aarch64.tar.gz::https://github.com/TheElevatedOne/SwapMaid/releases/download/0.1.0/swapmaid-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 5634b73cc44351bd49e9f00e0ecfecbb021395bbf6c9e2c76e5eb3103e3e6024
+
+pkgname = swapmaid-bin
