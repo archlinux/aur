@@ -84,6 +84,9 @@ package_universe-git() {
     'ludusavi: save backups; fetched on first use when missing'
     'butler: the itch.io source; fetched on first use when missing'
     'steam: the Steam source'
+    'pipewire-audio: voice questions to the assistant (pw-record, pw-dump)'
+    'libgomp: the speech engine voice questions download'
+    'libstdc++: the speech engine voice questions download'
     "gpu-screen-recorder: the capture module's recordings"
     "ffmpeg: the capture module's thumbnails and cuts"
     'trash-cli: recordings deleted to the trash'
