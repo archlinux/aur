@@ -50,7 +50,7 @@ depends=(
   'python-blackboxprotobuf'
 )
 makedepends=('git')
-backup=('etc/douyin-spider/.env')
+backup=('etc/douyin-spider/env')
 source=(
   "douyin-spider::git+https://github.com/cv-cat/DouYin_Spider.git#commit=$_commit"
   'douyin-spider.install'
@@ -58,9 +58,9 @@ source=(
   'douyin-spider-live-wrapper'
 )
 sha512sums=('b411912e469c31353479ce4d5996a62fb2c87f05ae975e7fad4d23473811eb2a27bae9e0f4c3420f8e73269fd8f9b90feb3869d3c44f02331c1f4f5dab66a211'
-            'eefdc99337795a98f2b28201d063dcf7dc72651df04e9d009c9e9fcbe1cfa4e75ee374c0c16a780fa4e4b4d3a9f4db6270fa2484c43c48ff9bfea5f281467d3d'
-            'edea41bd2d70268da0c3c499cb81b476a425e766535fd06af34b1f97d38bb1f32e6040b1e19212e6ff7ae16736a778c469c1a5619e57565dc305f3038247eed8'
-            '4d5c98a1ad20749819062561bdf87f4d95b32c4326e9cd7081bac165694eb553651bfb325aa4f974e19541737ec65d63be2710ea6da9777db58e05725c8d590f')
+            '4ae0339e6b1a93aa7f4c0f58d76b2095fe2fbb9bad1950887a41595d883564d97477d9f506ff6784147a07b22b80c47d7a6174184491243047e796b17efc59d2'
+            '5d22a705e91269016421aecb61ed61cf31656e654b1e5f743b1e35c33660c9410923a97615931ece1a6cfe7b694eef9be89877d354815317cda0217c954966d4'
+            '3fb78dd0b3b0ad251250421abafa751dedfcd759b8cd2f8c1522a686114d325e861c3638db5a644099dc36b711f1fb513289d3f8a9281fc0e8bb3cd36cdd8544')
 
 pkgver() {
   cd douyin-spider
@@ -84,7 +84,7 @@ package() {
   for _f in main.py private_history.py quick_publish.py README.md; do
     install -m644 "$_f" "$pkgdir/opt/$pkgname/$_f"
   done
-  install -Dm644 .env.example "$pkgdir/etc/douyin-spider/.env"
+  install -Dm644 .env.example "$pkgdir/etc/douyin-spider/env"
   install -dm755 "$pkgdir/var/lib/douyin-spider"
   install -Dm755 "$srcdir/douyin-spider-wrapper" \
     "$pkgdir/usr/bin/douyin-spider"

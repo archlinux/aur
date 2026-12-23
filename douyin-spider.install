@@ -2,7 +2,7 @@ post_install() {
   cat <<'EOF'
 
 ==> douyin-spider-git installed. Quick start:
-==>   1. Edit /etc/douyin-spider/.env and fill in DY_COOKIES
+==>   1. Edit /etc/douyin-spider/env and fill in DY_COOKIES
 ==>      (log in to www.douyin.com, copy the full cookie from any
 ==>       /aweme/v1/web/ request — it must contain UIFID).
 ==>   2. Run the crawler entry:        douyin-spider

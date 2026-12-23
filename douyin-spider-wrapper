@@ -1,8 +1,18 @@
 #!/bin/bash
 # Wrapper for the DouYin_Spider main entry (main.py). Sources live in
-# /opt/douyin-spider-git; cookies/credentials are read from /etc/douyin-spider/.env
-# (override per session with DY_ENV_FILE=/path/to/.env python-style vars),
-# and downloaded media / exports are written under the current working dir.
+# /opt/douyin-spider-git; cookies/credentials are read from
+# /etc/douyin-spider/env, and downloaded media / exports are written under
+# the current working dir.
 export PYTHONPATH="/opt/douyin-spider-git${PYTHONPATH:+:$PYTHONPATH}"
 export DOUYIN_SPIDER_HOME="/opt/douyin-spider-git"
-exec python -m main "$@"
+# Preload the system env file before upstream modules import; upstream's
+# load_env() only looks for .env in the CWD and does not read DY_ENV_FILE.
+exec python -c "
+import os, sys
+from dotenv import load_dotenv
+_env = os.environ.get('DY_ENV_FILE', '/etc/douyin-spider/env')
+load_dotenv(dotenv_path=_env, override=False)
+sys.argv[0] = 'main'
+import runpy
+runpy.run_module('main', run_name='__main__', alter_sys=True)
+" "$@"
