@@ -1,6 +1,6 @@
 pkgbase = cockpit-tools
 	pkgdesc = Universal AI IDE account manager for Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy
-	pkgver = 1.6.6
+	pkgver = 1.6.8
 	pkgrel = 1
 	url = https://github.com/jlcodes99/cockpit-tools
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = cockpit-tools
 	depends = libsoup3
 	depends = gdk-pixbuf2
 	depends = hicolor-icon-theme
-	source = cockpit-tools::git+https://github.com/jlcodes99/cockpit-tools.git#tag=v1.6.6
-	sha256sums = 6b7eeec6fd410d9bc714c8438738a0df21ef110b0d9437f5aea5c7d92837ff02
+	source = cockpit-tools::git+https://github.com/jlcodes99/cockpit-tools.git#tag=v1.6.8
+	sha256sums = 5e8bc167786d3af0a2fc6b88cf93c6cf9d80e8a407f7004d522622d1c50047cc
 
 pkgname = cockpit-tools
