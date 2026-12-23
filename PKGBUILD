@@ -1,7 +1,7 @@
 # Maintainer: Brуan Childs <godeater[at]𝚐mail[dot]com>
 # Co-Maintainer: Marat Bakeev <hawara[at]gmail[dot]com>
 pkgname=atmos-bin
-pkgver=1.235.1
+pkgver=1.236.0
 pkgrel=1
 pkgdesc='Automated Terraform Management & Orchestration Software (ATMOS)'
 arch=(x86_64 aarch64)
@@ -11,8 +11,8 @@ optdepends=('terraform'
             'opentofu')
 source_x86_64=("${pkgname/-bin/}_${pkgver}_linux_amd64::${url}/releases/download/v${pkgver}/${pkgname/-bin/}_${pkgver}_linux_amd64")
 source_aarch64=("${pkgname/-bin/}_${pkgver}_linux_arm64::${url}/releases/download/v${pkgver}/${pkgname/-bin/}_${pkgver}_linux_arm64")
-sha256sums_x86_64=('6471a5d3e3d7e11871efa8cad19a7b61f384887cebfd4b8893b397be0d4de491')
-sha256sums_aarch64=('964a507b0d99b55cfd0e211839c8b267cd9db4b66ee5d49b6b35dc79024d9f25')
+sha256sums_x86_64=('ad788f43974922f1d7a1f6597c2b56dda417759b244b1715bb4994265d755354')
+sha256sums_aarch64=('785f2d6faeb81977b2486f56dc52d9ecde86e8d9a2ec1bdebf634bdc49a3234b')
 
 package() {
   local _srcarch='amd64'
