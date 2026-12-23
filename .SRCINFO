@@ -1,19 +1,19 @@
 pkgbase = crcbl-bin
-	pkgdesc = Crucible engine's headless control CLI (binary release)
-	pkgver = 0.22.0
+	pkgdesc = Headless control CLI for the Crucible game engine (binary release)
+	pkgver = 0.23.0
 	pkgrel = 1
-	url = https://github.com/kryptic-sh/crcbl
+	url = https://www.kryptic.sh/projects/crcbl/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = alsa-lib
 	depends = gcc-libs
 	depends = glibc
-	provides = crcbl=0.22.0
+	provides = crcbl=0.23.0
 	conflicts = crcbl
-	source_x86_64 = crcbl-v0.22.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/crcbl/releases/download/v0.22.0/crcbl-v0.22.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = c5c850013175f5744bc8268099f480ff0bca6936dd43d8b330f2479b0f3b4269
-	source_aarch64 = crcbl-v0.22.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/crcbl/releases/download/v0.22.0/crcbl-v0.22.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 091e18b681f78fff71b67a7af4b9dff00bf17bedc6120c85e6c0183f445c40c4
+	source_x86_64 = crcbl-v0.23.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/crcbl/releases/download/v0.23.0/crcbl-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d51398ad819578853932415f588b44c8f59c4c5aebc899c7aa42b0057677154b
+	source_aarch64 = crcbl-v0.23.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/crcbl/releases/download/v0.23.0/crcbl-v0.23.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 80a9445528bc78e4b59a2d452bfe073bdae10401a3ac6ba3d959b8e1a7b25d62
 
 pkgname = crcbl-bin
