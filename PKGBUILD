@@ -19,7 +19,7 @@ optdepends=(
 	'gvfs: For move to trash functionality'
 	'libdbusmenu-glib: For KDE global menu'
 )
-makedepends=('git' 'python' 'nvm' 'jq' 'cargo-nightly')
+makedepends=('git' 'python' 'nvm' 'jq' 'cargo')
 provides=(
 	'codium'
 	'vscodium'
@@ -99,6 +99,8 @@ prepare() {
 
 	# Mangle original vscodium build script to build against system electron
 	patch -u build.sh -i $srcdir/vscodium-electron.patch
+
+	sed -i '/^[[:space:]]*rustup/d' build_cli.sh
 }
 
 build() {
@@ -124,7 +126,6 @@ build() {
 	# https://github.com/nodejs/node/issues/51555
 	export DISABLE_V8_COMPILE_CACHE=1
 
-	rustup default stable
 	export CARGO_TARGET_DIR=${srcdir}/${_pkgname}/vscode/cli/target
 
 	. dev/build.sh
