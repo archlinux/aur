@@ -1,6 +1,6 @@
 pkgbase = x50ng
 	pkgdesc = HP 50g hardware level emulator
-	pkgver = 2.7.1
+	pkgver = 2.7.3
 	pkgrel = 1
 	url = https://codeberg.org/gwh/x50ng
 	install = x50ng.install
@@ -13,9 +13,9 @@ pkgbase = x50ng
 	depends = sdl3
 	options = !lto
 	options = !debug
-	source = https://codeberg.org/gwh/x50ng/archive/2.7.1.tar.gz
-	source = https://codeberg.org/gwh/ui4x/archive/1.1.1.tar.gz
-	sha256sums = dae5c2f66479ff7d12aede06f0a03f6f7c53732b3fa67dbbbcfb081d35c040c3
-	sha256sums = 2e1522a5e498c10313dfa3ef53d2f51e63a66fe8ac5723b2d49b6c0244296f94
+	source = https://codeberg.org/gwh/x50ng/archive/2.7.3.tar.gz
+	source = https://codeberg.org/gwh/ui4x/archive/1.1.2.tar.gz
+	sha256sums = e20ae6d592ec8777f6e83c420c9081c7836c554ba4824cc71345343b30df7b90
+	sha256sums = 701e089c9737c3fb12b73c95edb99242558b7271199062035ebe3f704b5d8d50
 
 pkgname = x50ng

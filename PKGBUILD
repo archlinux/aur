@@ -3,12 +3,12 @@
 _reposite=codeberg.org
 _repouser=gwh
 _repoproj=x50ng
-_pkgtagname=2.7.1
+_pkgtagname=2.7.3
 _repourl=https://${_reposite}/${_repouser}/${_repoproj}
 _repoarchive=${_pkgtagname}.tar.gz
 _repourlarchive=${_repourl}/archive/${_repoarchive}
 _sub1name=ui4x
-_sub1tagname=1.1.1
+_sub1tagname=1.1.2
 _sub1url=https://${_reposite}/${_repouser}/${_sub1name}
 _sub1archive=${_sub1tagname}.tar.gz
 _sub1urlarchive=${_sub1url}/archive/${_sub1archive}
@@ -29,8 +29,8 @@ source=("${_repourlarchive}"
         "${_sub1urlarchive}"
         #"${_patch1}"
         )
-sha256sums=('dae5c2f66479ff7d12aede06f0a03f6f7c53732b3fa67dbbbcfb081d35c040c3'
-            '2e1522a5e498c10313dfa3ef53d2f51e63a66fe8ac5723b2d49b6c0244296f94')
+sha256sums=('e20ae6d592ec8777f6e83c420c9081c7836c554ba4824cc71345343b30df7b90'
+            '701e089c9737c3fb12b73c95edb99242558b7271199062035ebe3f704b5d8d50')
 
 prepare() {
     #patch -d "${_repoproj}" -Np1 -i ../"${_patch1}"
