@@ -2,7 +2,7 @@
 # Contributor: <Kubenka's name> <brutovskyjakub.web at gmail dot com>
 
 pkgname=astrojumps-git
-pkgver=r19.94760aa
+pkgver=r23.1044f5a
 pkgrel=1
 pkgdesc="A keyboard-driven space platformer built with C and raylib"
 arch=('x86_64')
