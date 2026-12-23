@@ -1,8 +1,8 @@
 # Maintainer: Aethar <elliott.ashby88@gmail.com>
 
 pkgname=onon
-pkgver=0.14.20
-pkgrel=4
+pkgver=0.15.1
+pkgrel=1
 pkgdesc="A quiet reader for the keyboard, built on MuPDF and configured with Lua"
 arch=('x86_64')
 url="https://github.com/Aethar01/onon"
@@ -11,7 +11,7 @@ depends=('sdl3' 'libmupdf' 'gtk3' 'glslang')
 makedepends=('go' 'pkgconf')
 conflicts=('onon-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('c999264ba5f4834466900fcefccead63d0cb54ccc96b7963d590251496fd8728')
+sha256sums=('3128ac423e6ada0a2dd0ea06b10549966935fb4f7ddc8d26cb07ff5183b101bb')
 
 prepare() {
 	cd "$pkgname-$pkgver"
