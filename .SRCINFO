@@ -1,9 +1,10 @@
 pkgbase = ardia-nightly-bin
 	pkgdesc = Chromium browser with Arc's sidebar and Dia's polish (nightly, unofficial package)
-	pkgver = 0.2.51nightly.5
+	pkgver = 0.2.53nightly.7
 	pkgrel = 1
 	url = https://ardia.dev
 	arch = x86_64
+	arch = aarch64
 	license = GPL-3.0-only
 	depends = alsa-lib
 	depends = at-spi2-core
@@ -19,8 +20,10 @@ pkgbase = ardia-nightly-bin
 	depends = glibc
 	depends = gtk3
 	depends = hicolor-icon-theme
+	depends = libcrypto.so=3-64
 	depends = libcups
 	depends = libgcc
+	depends = libssl.so=3-64
 	depends = libx11
 	depends = libxcb
 	depends = libxcomposite
@@ -53,13 +56,15 @@ pkgbase = ardia-nightly-bin
 	optdepends = qt6-base: Qt 6 theme integration
 	optdepends = speech-dispatcher: text-to-speech
 	optdepends = xorg-xwayland: needed to run on Wayland sessions
-	provides = ardia=0.2.51nightly.5
+	provides = ardia=0.2.53nightly.7
 	conflicts = ardia
 	conflicts = ardia-bin
 	conflicts = unofficial-ardia-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/ardia-browser/ardia/releases/download/v0.2.51-nightly.5/Ardia-0.2.51-nightly.5-linux-x64.tar.xz
-	sha256sums = dbc33d0b1df3aaf2b3615b2dd5b07bf4d1a751081b4390e01d9591a4828a32e0
+	source_x86_64 = https://github.com/ardia-browser/ardia/releases/download/v0.2.53-nightly.7/Ardia-0.2.53-nightly.7-linux-x64.tar.xz
+	sha256sums_x86_64 = a7b8cd01dff340e34a0f59bfb66f17d758f73987ce1384246cdaa3fd87ec77e5
+	source_aarch64 = https://github.com/ardia-browser/ardia/releases/download/v0.2.53-nightly.7/Ardia-0.2.53-nightly.7-linux-arm64.tar.xz
+	sha256sums_aarch64 = 01092a127241d4bded343ae0632c4594fdbef4f4a0cf778561a9c8429aff30af
 
 pkgname = ardia-nightly-bin

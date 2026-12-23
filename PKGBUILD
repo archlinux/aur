@@ -3,10 +3,11 @@
 
 pkgname=ardia-nightly-bin
 # Upstream's hyphen is dropped, not turned into "_", so nightlies sort before the stable release
-pkgver=0.2.51nightly.5
+pkgver=0.2.53nightly.7
 pkgrel=1
 pkgdesc="Chromium browser with Arc's sidebar and Dia's polish (nightly, unofficial package)"
-arch=('x86_64')
+# aarch64 is untested
+arch=('x86_64' 'aarch64')
 url="https://ardia.dev"
 license=('GPL-3.0-only')
 depends=(
@@ -24,8 +25,10 @@ depends=(
   'glibc'
   'gtk3'
   'hicolor-icon-theme'
+  'libcrypto.so=3-64'
   'libcups'
   'libgcc'
+  'libssl.so=3-64'
   'libx11'
   'libxcb'
   'libxcomposite'
@@ -65,8 +68,10 @@ provides=("ardia=$pkgver")
 conflicts=('ardia' 'ardia-bin' 'unofficial-ardia-bin')
 options=('!strip' '!debug')
 _tag="${pkgver/nightly/-nightly}"
-source=("https://github.com/ardia-browser/ardia/releases/download/v$_tag/Ardia-$_tag-linux-x64.tar.xz")
-sha256sums=('dbc33d0b1df3aaf2b3615b2dd5b07bf4d1a751081b4390e01d9591a4828a32e0')
+source_x86_64=("https://github.com/ardia-browser/ardia/releases/download/v$_tag/Ardia-$_tag-linux-x64.tar.xz")
+source_aarch64=("https://github.com/ardia-browser/ardia/releases/download/v$_tag/Ardia-$_tag-linux-arm64.tar.xz")
+sha256sums_x86_64=('a7b8cd01dff340e34a0f59bfb66f17d758f73987ce1384246cdaa3fd87ec77e5')
+sha256sums_aarch64=('01092a127241d4bded343ae0632c4594fdbef4f4a0cf778561a9c8429aff30af')
 
 package() {
   ardia/install.sh --prefix /usr --destdir "$pkgdir"
