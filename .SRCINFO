@@ -1,6 +1,6 @@
 pkgbase = codex-acp
 	pkgdesc = ACP adapter for OpenAI Codex
-	pkgver = 2.16.1
+	pkgver = 2.17.0
 	pkgrel = 1
 	url = https://github.com/agentclientprotocol/codex-acp
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = codex-acp
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = codex-acp-2.16.1.tgz
+	noextract = codex-acp-2.17.0.tgz
 	options = !debug
-	source = https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.16.1.tgz
-	sha256sums = 47decb2b1871bac53a3605c386e38a056850c010656f56a19e7668ee87f0eb81
+	source = https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.17.0.tgz
+	sha256sums = 5a9d27215ff2f001ff88cb0c09fe1c6cf8a783d42dca21d1cdebb1ab030ed092
 
 pkgname = codex-acp

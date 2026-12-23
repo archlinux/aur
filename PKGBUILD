@@ -2,7 +2,7 @@
 pkgname=codex-acp
 _npmname=codex-acp
 _npmscope=agentclientprotocol
-pkgver=2.16.1
+pkgver=2.17.0
 pkgrel=1
 pkgdesc="ACP adapter for OpenAI Codex"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('npm')
 options=('!debug')
 source=("https://registry.npmjs.org/@${_npmscope}/${_npmname}/-/${_npmname}-${pkgver}.tgz")
 noextract=("${_npmname}-${pkgver}.tgz")
-sha256sums=('47decb2b1871bac53a3605c386e38a056850c010656f56a19e7668ee87f0eb81')
+sha256sums=('5a9d27215ff2f001ff88cb0c09fe1c6cf8a783d42dca21d1cdebb1ab030ed092')
 
 package() {
   npm install \
