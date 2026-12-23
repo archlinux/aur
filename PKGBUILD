@@ -1,6 +1,6 @@
 # Maintainer: kuchen <70746714+Kuucheen@users.noreply.github.com>
 pkgname=pixelkit
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Native Linux color picker and screen ruler'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
   'xdg-desktop-portal-gnome: portal backend for GNOME'
 )
 source=("${pkgname}-${pkgver}-vendor.tar.xz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-vendor.tar.xz")
-sha256sums=('dd3470f22b43737445c968f9ffbedd6e8e5c2890c55b2c1715d9343f8912ca4f')
+sha256sums=('650bdf5d1a52e48d5f841196922cd1d391516839ab7bfe69662fc7fc612f037a')
 
 build() {
   cd "$pkgname-$pkgver"
