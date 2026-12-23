@@ -1,0 +1,18 @@
+#!/bin/sh
+# Start WeCom. Under Wayland, preload the screen-share shim; under X11 the stock launcher is enough.
+run=/opt/apps/com.qq.weixin.work.deepin/files/run.sh
+[ "$XDG_SESSION_TYPE" = wayland ] || exec "$run" -f "$@"
+
+# With WeCom closed, restart the helper so it always matches the installed shim after an upgrade.
+verb=restart
+for p in $(pgrep -u "$(id -u)" -f '^[cC]:.*WXWork\.exe'); do
+    if ! tr '\0' '\n' < "/proc/$p/environ" | grep -q '^LD_PRELOAD=.*libwecomshare'; then
+        notify-send -a WeCom 'WeCom is already running without screen-share support' \
+            'Quit it from the tray first, then start it again.'
+        exit 1
+    fi
+    verb=start
+done
+systemctl --user "$verb" wecom-share.service
+export LD_PRELOAD="/usr/lib/wecom-share/libwecomshare.so${LD_PRELOAD:+:$LD_PRELOAD}"
+exec "$run" -f "$@"

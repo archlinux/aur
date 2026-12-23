@@ -1,0 +1,3 @@
+# Keep the wineserver sockets of long-running Wine apps. The default 10-day /tmp cleanup deletes them,
+# after which new wine commands start a second server on the same prefix instead of reaching the running one.
+x /tmp/.wine-*

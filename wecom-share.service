@@ -1,0 +1,6 @@
+[Unit]
+Description=Screen frames for WeCom (Wine) under Wayland
+
+[Service]
+ExecStart=/usr/lib/wecom-share/wecom-share-helper
+Restart=on-failure
