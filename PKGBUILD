@@ -4,15 +4,15 @@
 
 pkgname=animeko-appimage-beta
 _pkgname=animeko
-pkgver="6.4.0beta02"
+pkgver="6.5.0beta01"
 _pkgver=$(sed -E 's/(alpha|beta)/-\1/g; s/-{2,}/-/g' <<<"$pkgver")
 pkgrel=1
 pkgdesc='集找番、追番、看番的一站式弹幕追番平台（Beta 版）'
 arch=('x86_64')
 url='https://github.com/open-ani/animeko/'
 license=('AGPL-3.0-or-later')
-source_x86_64=("https://github.com/open-ani/animeko/releases/download/v6.4.0-beta02/ani-6.4.0-beta02-linux-x86_64.appimage")
-sha512sums_x86_64=('fa8ec11e32d9ae479f857f37e6e8393f7ac81de7766143ff1041c7ca57a42cf4d33e8e1a963e1f8ee1dce11a4adec33d2a666dc0279e6bfe89e03a04d6220569')
+source_x86_64=("https://github.com/open-ani/animeko/releases/download/v6.5.0-beta01/ani-6.5.0-beta01-linux-x86_64.appimage")
+sha512sums_x86_64=('4ea9a2abf80e5aefa55d958d282d2e2886d41f75b5deda629215ae2d6f1b4397cb27c4533a0a292f1ada32ab3a47062b28eb1d6739e2adf5de045278f8e4865d')
 depends=('vlc-plugin-ffmpeg' 'vlc-plugin-dvb' 'vlc-plugin-pulse' 'gvfs' 'fuse2')
 conflicts=('animeko')
 provides=('animeko')
