@@ -1,8 +1,8 @@
 pkgbase = nebu-bin
 	pkgdesc = Model storage, inference runtime management, and API gateway
-	pkgver = 1.5.3
+	pkgver = 1.5.4
 	pkgrel = 1
-	url = https://github.com/nickheyer/nebu
+	url = https://github.com/lotekrelay/nebu
 	license = MIT
 	optdepends = git: git model sources
 	optdepends = cmake: building llama.cpp and stable-diffusion.cpp
@@ -18,10 +18,10 @@ pkgbase = nebu-bin
 	conflicts = nebu
 	provides = nebu
 	arch = aarch64
-	source_aarch64 = https://github.com/nickheyer/nebu/releases/download/v1.5.3/nebu_1.5.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = 36f741594066a84cc4b86750f131cd455de78b8599b599374a8838a563dbb373
+	source_aarch64 = https://github.com/lotekrelay/nebu/releases/download/v1.5.4/nebu_1.5.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = c3c8520215e8111cb2492facb3a0ffff147900dc5b64883225c1e577b906b64f
 	arch = x86_64
-	source_x86_64 = https://github.com/nickheyer/nebu/releases/download/v1.5.3/nebu_1.5.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = aa21fd8e0aefc5d3de0222c092e2ff8da44d81829af6449e40645fc8400de48a
+	source_x86_64 = https://github.com/lotekrelay/nebu/releases/download/v1.5.4/nebu_1.5.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = fdcbfcf70ee191a6b857da7db44b36a4e19c9379231ada0e75fcc7aeda4c423f
 	
 pkgname = nebu-bin
