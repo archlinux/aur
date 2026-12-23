@@ -1,8 +1,8 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=kubectl-find
 # renovate: datasource=github-releases depName=alikhil/kubectl-find
-pkgver=0.19.4
-pkgrel=2
+pkgver=0.19.5
+pkgrel=1
 pkgdesc='plugin for kubectl that gives you a UNIX find-like experience'
 arch=('x86_64' 'aarch64')
 url='https://github.com/alikhil/kubectl-find'
@@ -11,8 +11,8 @@ depends=('kubectl' 'glibc' 'bash')
 makedepends=('go')
 groups=('kubectl-plugins')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('53617cfc37b35d06a982f994bdc7c638a5e3237a0de1e4f3d0b0ca15d4114fd8f256546ab314f652fc6353221aefbc0574605caa9d56b5785a5e787230069306')
-b2sums=('b6dab75a8fb917941bd7b1ffc181dfd079ad611c58a6c441e0127a1dfd1ea6803c2d88eb4eaa3300e69f9c933f000854c48f9cd76d9b4aaa3e4dbd6d861373c9')
+sha512sums=('3483236e8a2dbd0a81ea5af2056202650a0df4d70bd039d03a94f1870170fcd07d5f7fc7dd7c3c039eed9ac7adc02e50ea63fab3082854cf989392df4d8d926d')
+b2sums=('331e2b78b6370c4a1a57111970032e98d53e3351eaea4fd6271166b1c501b43b653fe32eb23db8c9ecc8e0253d1a2a7e5fff6f6a48841cd961283b6a17db384c')
 
 build() {
   local _x _commit
