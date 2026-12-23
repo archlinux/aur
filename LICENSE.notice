@@ -17,22 +17,23 @@ are licensed under the MIT License. See LICENSE.helper-MIT in this
 directory for the full MIT text.
 
 The MIT grant covers the packaging recipe and the conversion scripts
-ONLY. It does NOT extend to the bundled Tencent CodeBuddy IDE binaries.
+ONLY. It does NOT extend to the bundled Tencent WorkBuddy Code IDE
+(formerly CodeBuddy IDE) binaries.
 
 
 2. The bundled software
 -----------------------
 
-The Tencent CodeBuddy IDE binaries installed under /opt/codebuddy-ide-cn
-are obtained at install time directly from Tencent's official CDN by
-the end user's machine, using the upstream URL referenced in the
-PKGBUILD's source=() field.
+The Tencent WorkBuddy Code IDE (formerly CodeBuddy IDE) binaries
+installed under /opt/codebuddy-ide-cn are obtained at install time
+directly from Tencent's official CDN by the end user's machine, using
+the upstream URL referenced in the PKGBUILD's source=() field.
 
-These binaries remain subject to Tencent's proprietary CodeBuddy
-service license. By using this software you accept the upstream license
-terms published by Tencent at:
+These binaries remain subject to Tencent's proprietary WorkBuddy Code /
+CodeBuddy service license. By using this software you accept the
+upstream license terms published by Tencent at:
 
-    https://copilot.tencent.com/
+    https://www.codebuddy.cn/
 
 
 3. Distribution stance
