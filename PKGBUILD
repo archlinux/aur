@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.83 deb, resolved against core+extra 2026-12-23; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
 pkgver=0.1.83
-pkgrel=1
+pkgrel=2
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
 url="https://nimbra.me"
@@ -43,6 +43,7 @@ optdepends=('geoclue: org.freedesktop.GeoClue2 geolocation service for WebKit lo
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'packagekit: org.freedesktop.PackageKit in-app system update checks'
             'power-profiles-daemon: org.freedesktop.UPower.PowerProfiles power-mode awareness'
+            'rtkit: org.freedesktop.RealtimeKit1 real-time thread priority service for WebKit'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'gnome-keyring: org.freedesktop.secrets credential storage'
