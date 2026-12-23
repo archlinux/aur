@@ -15,18 +15,6 @@ pkgver() {
   git describe --tags --long --always | sed -E 's/^v//; s/([^-]*-g)/r\1/; s/-/./g'
 }
 
-prepare() {
-  cd "$srcdir/musepack"
-
-  #patch -p1 < "$srcdir/musepack-fixes.patch"
-
-  #sed -i 's/m->SCF_Index_L/(const int (*)[3]) m->SCF_Index_L/' libmpcpsy/ans.c
-  #sed -i 's/m->SCF_Index_R/(const int (*)[3]) m->SCF_Index_R/' libmpcpsy/ans.c
-
-  #sed -i 's/target_link_libraries(mpcdec_cmd mpcdec)/target_link_libraries(mpcdec_cmd mpcdec_shared)/' mpcdec/CMakeLists.txt
-  #sed -i 's/target_link_libraries(mpccut mpcdec)/target_link_libraries(mpccut mpcdec_shared)/' mpccut/CMakeLists.txt
-}
-
 build() {
   cd "$srcdir/musepack"
 
