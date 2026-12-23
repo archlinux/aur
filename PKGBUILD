@@ -2,7 +2,7 @@
 # WARNING: This package uses a lot of memory to build (16+ GB)
 
 pkgname=symbolicator
-pkgver=26.12.0
+pkgver=26.12.2
 pkgrel=1
 pkgdesc="A sentry symbolication service for native stacktraces"
 arch=(x86_64)
@@ -20,7 +20,7 @@ options=(!lto !debug)
 source=(
     "$pkgname::git+$url#tag=$pkgver"
     "symbolicator.service")
-sha256sums=('b7b73114b7e70b8c52a7dfe0fdea8e935fcf1022ff65645b4f5b048b877199c9'
+sha256sums=('77724eb1c8fc76759cb266716a88bd71ae56ac9a31efcbbe4e1a3d674cefca65'
             '1e249394e2f17aba6c8c4d44bf6ad473669d020f2a1627085f82c8cc0cc96f47')
 
 prepare() {
