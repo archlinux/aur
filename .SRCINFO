@@ -1,6 +1,6 @@
 pkgbase = clawd-on-desk-bin
 	pkgdesc = A pixel desktop pet that watches Claude Code, Codex, Cursor & other AI coding agents — so you don't have to.
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://clawdondesk.com/
 	arch = x86_64
@@ -8,15 +8,15 @@ pkgbase = clawd-on-desk-bin
 	depends = electron41
 	depends = python
 	depends = nodejs
-	provides = clawd-on-desk=1.8.0
+	provides = clawd-on-desk=1.8.1
 	conflicts = clawd-on-desk
 	options = !emptydirs
 	options = !strip
-	source = clawd-on-desk-1.8.0.deb::https://github.com/rullerzhou-afk/clawd-on-desk/releases/download/v1.8.0/Clawd-on-Desk-1.8.0-amd64.deb
+	source = clawd-on-desk-1.8.1.deb::https://github.com/rullerzhou-afk/clawd-on-desk/releases/download/v1.8.1/Clawd-on-Desk-1.8.1-amd64.deb
 	source = clawd-on-desk.js
 	source = clawd-on-desk.sh
-	sha256sums = 235d88a67a7d105fba16737b9c2ee34fb3176bb5cd415104a58965058b7bbcd5
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = aac0af7b66a94ccf45b5da52bc124a2c2978fb871d0f636ce45308e6cef8db39
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = clawd-on-desk-bin
