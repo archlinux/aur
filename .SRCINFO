@@ -1,6 +1,6 @@
 pkgbase = languagetool-snapshot
 	pkgdesc = Grammar and style checker (daily snapshot)
-	pkgver = 6.9.20261222
+	pkgver = 6.9.20261223
 	pkgrel = 1
 	url = https://github.com/languagetool-org/languagetool
 	arch = any
@@ -10,13 +10,13 @@ pkgbase = languagetool-snapshot
 	optdepends = java-runtime>=17: GUI support
 	optdepends = libxtst: GUI support
 	optdepends = gtk3: GTK style for the GUI
-	provides = languagetool=6.9.20261222
+	provides = languagetool=6.9.20261223
 	conflicts = languagetool
-	noextract = LanguageTool-20261222-snapshot.zip
-	source = https://languagetool.org/download/snapshots/LanguageTool-20261222-snapshot.zip
+	noextract = LanguageTool-20261223-snapshot.zip
+	source = https://languagetool.org/download/snapshots/LanguageTool-20261223-snapshot.zip
 	source = languagetool.sh
 	source = languagetool.service
-	b2sums = 9676dcfb8ecf12b63d387a32fed10e93faf4d5cf216e2fb626f6c7a9c5d580486b48556519134d5599ba610d26698adb6d880d691ff8d614927b7d8e96a64f8f
+	b2sums = 09dc0fa4e9901a3c87761cf4603d1728e802713c9b15354e982921488ed333e14b09776532760dfdd2197f841fbfb4177ad771cf35aa06038caa6d17c8d0f97a
 	b2sums = 3f8367e3e6e2c95741824804f061d1ce5a8267567576db4005c7e2538ccd793c79e5ea70b4e74cfb34f1fca7a175eb5de264542431ac4cc91f5f5a33bc9d4aa3
 	b2sums = 78d16d615b5af43eb50f49e91dfc4089432a6af6f9892c1e623ca596e27aa12a2375c705351750f89f99477e6478d5fa39e92b33c9e8dac1c86ab37a616a98da
 
