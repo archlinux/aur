@@ -8,6 +8,6 @@ pkgbase = fzd-bin
 	depends = fzf
 	depends = xdg-utils
 	source = https://github.com/danehobrecht/fzd/archive/refs/tags/1.0.7.tar.gz
-	sha256sums = fee505ecbc1b322ccdf9d372a02b17c1fd94759977f412e931590656be754917
+	sha256sums = 368ddfdcba00e38bcf10ac581c47c585bd12ea1f85fb978e895a695cf6f75886
 
 pkgname = fzd-bin
