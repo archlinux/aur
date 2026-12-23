@@ -1,7 +1,7 @@
 # Maintainer: Ilyas Turki <turki.ilyass@gmail.com>
 pkgbase=universe-bin
 pkgname=(universe-bin universe-desktop-bin)
-pkgver=0.0.21
+pkgver=0.0.22
 pkgrel=1
 pkgdesc='Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope (prebuilt release)'
 arch=('x86_64')
@@ -16,9 +16,9 @@ source=(
   "metadata-$pkgver.json::$url/raw/v$pkgver/extension/metadata.json"
   "extension-$pkgver.js::$url/raw/v$pkgver/extension/extension.js"
 )
-sha256sums=('98c641af8e827ac81bdf4f695eb139b0d2d205bb8f7f567244544bf4263302bf'
+sha256sums=('3c2ab8291a1fb66cc6d1bd266a949b16aa9ca838d619d594dbd67e5caa9d4725'
             '9553a252999bd38451c6d7a3601eec64ea295c5f1761426106fc92d3add7fcb1'
-            'bd002bbb46df0ce972907934d2f96dbb57d132fce86743dde00c2ce0aec11808')
+            '0a816e72334c2668401b2ddf538a185c3568efa8e7f291ec29dd42ac0a0bce75')
 _id=io.github.ilyasturki.UniverseDesktop
 _desktop=(
   "applications/$_id.desktop"
@@ -58,6 +58,9 @@ package_universe-bin() {
     'ludusavi: save backups; fetched on first use when missing'
     'butler: the itch.io source; fetched on first use when missing'
     'steam: the Steam source'
+    'pipewire-audio: voice questions to the assistant (pw-record, pw-dump)'
+    'libgomp: the speech engine voice questions download'
+    'libstdc++: the speech engine voice questions download'
     "gpu-screen-recorder: the capture module's recordings"
     "ffmpeg: the capture module's thumbnails and cuts"
     'trash-cli: recordings deleted to the trash'
