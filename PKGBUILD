@@ -1,7 +1,7 @@
 # Maintainer: Atmosphera App <atmosphera-app@proton.me>
 
 pkgname=atmosphera
-pkgver=0.15.7
+pkgver=0.15.8
 pkgrel=1
 _gitname="$pkgname-$pkgver"
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell"
@@ -26,6 +26,7 @@ depends=(
   'wl-clipboard'
   'glib2'
   'udisks2'
+  'fuse-overlayfs'
   'git'
 )
 optdepends=(
@@ -46,13 +47,12 @@ optdepends=(
   'python-dateutil: recurring monthly/yearly calendar events'
   'qt6-webengine: PDF previews in the file chooser'
   'syntax-highlighting: syntax colors in the QML Playground editor'
-  'fuse-overlayfs: Developer Mode copy-on-write shell overrides'
 )
 provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera-git')
 install=atmosphera.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ec18a5d3be00ff412c98ecd9e22ac9bd4856c7b95897c0575bf73719490e6cf0')
+sha256sums=('32c194a7f804f756216c62f81489272a947829165b12b851dc013d7e272824e8')
 
 package() {
   cd "$srcdir/$_gitname"
