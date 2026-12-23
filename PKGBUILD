@@ -2,8 +2,8 @@
 
 pkgname="pengvin-git"
 _pkgname="pengvin"
-pkgver="0.3.0.r25.gbd66bed"
-pkgrel="3"
+pkgver="0.3.1.r26.g2aba0df"
+pkgrel="1"
 pkgdesc="Run an Xbox Series title natively on Linux"
 arch=("x86_64")
 url="https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b"
@@ -14,21 +14,28 @@ depends=("gcc-libs" "glibc"
          # windowing
          "libxcb" "libx11" "libxrender" "wayland" "libxcursor" "libxi" "libxss" "libxkbcommon-x11" "fontconfig" "dbus"
          # audio
-         "libpipewire" "alsa-lib" "libpulse"
+         "alsa-lib" "libpulse"
          # mod browser
          "git" "unzip"
          # `pengvin setup mesa` builds the patched RADV the title runs on
          "python" "gcc" "pkgconf" "ninja" "glslang" "make" "flex" "bison" "libxshmfence" "libxrandr")
 makedepends=("radicle" "cargo")
-# tools of the optional `pengvin setup` steps, each step checks for its own
-optdepends=("curl: setup downloads (fsr4, xess, ray-regeneration, dlss, dlssg)"
+# each optional `pengvin setup` step and mod build checks for its own tools
+optdepends=(# setup and mod builds
+            "curl: setup downloads (fsr4, xess, ray-regeneration, dlss, dlssg), build mods"
+            "rust: setup dlssg, build mods"
+            # setup
             "patch: setup ray-regeneration, dlssg"
             "vulkan-headers: setup fsr-mfg, dlss, dlssg"
             "cmake: setup ray-regeneration"
             "spirv-tools: setup fsr-mfg"
             "mingw-w64-gcc: setup fsr-mfg"
             "7zip: setup dlss"
-            "rust: setup dlssg"
+            "python-numpy: setup dlss"
+            # mod builds
+            "libpipewire: build mods"
+            "openssl: build mods"
+            # mods
             "libsndfile: audio files in mods")
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -43,7 +50,7 @@ b2sums=("SKIP"
 # pinned like in install.sh: repository, release signer, first accepted main release
 _rid="z2K8fticzSEZb5PF9YDFk2GHY3V3b"
 _delegate="z6MkkqggdCL9gzKmDcrEYVjT4NW5TbB8E6jmkrnW34sj9oih"
-_stable_base="bf8b867d61cf02a8379d2eae67941a0b53b10f5e"
+_stable_base="bd66bedcb0c35edd55cee7e90a3a0a9e207dce47"
 
 pkgver() {
   cd "${_pkgname}"
