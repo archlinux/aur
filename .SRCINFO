@@ -1,6 +1,6 @@
 pkgbase = notcrawl-bin
 	pkgdesc = Local-first Notion crawler into SQLite and Markdown
-	pkgver = 0.7.0
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/openclaw/notcrawl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = notcrawl-bin
 	provides = notcrawl
 	conflicts = notcrawl
 	options = !debug
-	source_x86_64 = notcrawl-bin-0.7.0-x86_64.tar.gz::https://github.com/openclaw/notcrawl/releases/download/v0.7.0/notcrawl_0.7.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 90bb26923a25cead4ca5efa2954e208463002bed89969e53478decf1b6ef0100
-	source_aarch64 = notcrawl-bin-0.7.0-aarch64.tar.gz::https://github.com/openclaw/notcrawl/releases/download/v0.7.0/notcrawl_0.7.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = c302af045d74de75d3eddffdff1a30089dbc32fa3b3d37ba95755c350d92e3ac
+	source_x86_64 = notcrawl-bin-0.7.2-x86_64.tar.gz::https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3fa50997f584fce428f8c2fe18c6ca8c649970ad9d7dae15ec1fea463bc39fd8
+	source_aarch64 = notcrawl-bin-0.7.2-aarch64.tar.gz::https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 957f08160a293db246ffae7e64582bf798f01a4e914217365fc5effb270a877b
 
 pkgname = notcrawl-bin
