@@ -1,0 +1,17 @@
+pkgbase = llama-cpp-tools
+	pkgdesc = C++ llama.cpp function calling tool registry
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/lambroulabs/llama-cpp-tools
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = make
+	makedepends = gcc
+	depends = glibc
+	depends = gcc-libs
+	depends = nlohmann-json
+	source = llama-cpp-tools-0.2.0.tar.gz::https://github.com/lambroulabs/llama-cpp-tools/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = a67dce63d7a18497bd42c5430919f9a446e8b35a37ae7f9e1975cba66f375829
+
+pkgname = llama-cpp-tools
