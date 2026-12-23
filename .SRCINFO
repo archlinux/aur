@@ -1,0 +1,27 @@
+pkgbase = noca-git
+	pkgdesc = Run computer-use AI agents in sandboxes against desktops, browsers and terminals (git version)
+	pkgver = r139.0807956
+	pkgrel = 1
+	url = https://github.com/NVIDIA/NOCA
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = python
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	optdepends = aws-cli-v2: download controller packages from S3
+	optdepends = canonical-multipass: create virtual machines
+	optdepends = cosign: verify the signature of the agent image
+	optdepends = docker: run agent sandboxes
+	optdepends = github-cli: authenticate downloads of controller packages
+	optdepends = lsof: find the running model router
+	optdepends = openssh: relay MCP servers to sandboxes
+	optdepends = org.freedesktop.secrets: store credentials in a keyring
+	optdepends = xdg-utils: open MCP login pages in a browser
+	provides = noca
+	conflicts = noca
+	source = noca::git+https://github.com/NVIDIA/NOCA.git
+	sha256sums = SKIP
+
+pkgname = noca-git
