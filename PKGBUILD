@@ -1,7 +1,7 @@
 # Maintainer: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=stump
-pkgver=0.1.12
+pkgver=0.1.16
 pkgrel=1
 pkgdesc='A free and open source comics, manga and digital book server with OPDS support'
 arch=(x86_64)
@@ -14,8 +14,9 @@ depends=(
 )
 makedepends=(
   cargo
+  corepack
   npm
-  yarn
+  unzip
 )
 checkdepends=()
 optdepends=()
@@ -27,7 +28,7 @@ source=(
   "${pkgname}.sysusers"
   "${pkgname}.tmpfiles"
 )
-sha256sums=('0866f01d5dc8df43c002bf67da053ce59c70fd28d37a3bc1ef2ccffeeb729a94'
+sha256sums=('09634964b5bc29b69444bcb4bc26096ce7516f6175f48f70c712e1c03de67672'
             '0acbaeaeec495b4ae9e55401edb4d1f395fb3b2edc68d8c41f0d9fffe925f0ea'
             'da29676564e82d6b642b433156e679055d776c790f61356b64a0a5d65be476ef'
             '366d457de40ce59aa50fe860a21b8db2db84a8fd48fc2a68f38b0eff2ec73dcc')
@@ -35,7 +36,10 @@ sha256sums=('0866f01d5dc8df43c002bf67da053ce59c70fd28d37a3bc1ef2ccffeeb729a94'
 prepare() {
   cd "${pkgname}-${pkgver}"
 
-  yarn install --frozen-lockfile
+  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+  corepack enable --install-directory .
+  ./yarn install --immutable --inline-builds
 
   cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
@@ -44,12 +48,12 @@ build() {
   cd "${pkgname}-${pkgver}"
 
   export CARGO_TARGET_DIR=target
-  export GIT_REV=681b131
+  export GIT_REV=5e0d290
 
-  yarn web build
+  pushd apps/web
+  ../../yarn exec vite build
+  popd
 
-  # cargo build --package prisma-cli --bin prisma-cli --frozen --release
-  # target/release/prisma-cli generate --schema=./core/prisma/schema.prisma
   cargo build --package stump_server --bin stump_server --frozen --release
 }
 
