@@ -1,7 +1,7 @@
 # Maintainer: xmengnet <my@liyp.cc>
 
 pkgname=bowel
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc='Desktop client for the mihomo proxy core, for non-commercial use'
 arch=('x86_64' 'aarch64')
@@ -23,10 +23,10 @@ makedepends=('go>=1.27.3')
 # update deltas are made against the executable mygo build produced.
 options=('!strip' '!debug')
 
-_mihomo_ver=1.19.34
+_mihomo_ver=1.19.35
 # The geo data upstream bundles, at the meta-rules-dat commit that release
 # shipped: mihomo refreshes it from its own URL once a day.
-_geo_commit=1e3306cd6e737c7c35c48d8c8297f9cb79d1fb8c
+_geo_commit=bf58fc37f5e7356cbf35ab8c8c1eb7f243070420
 
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/21stware/bowel/archive/v$pkgver.tar.gz"
@@ -41,14 +41,14 @@ source_aarch64=("mihomo-$_mihomo_ver.gz::https://github.com/MetaCubeX/mihomo/rel
 # makepkg would gunzip the core into a file named like the source tarball's
 # top directory; prepare() writes it into the resources instead.
 noextract=("mihomo-$_mihomo_ver.gz")
-sha256sums=('71ca9148ca357d80b392481243644b4bc820c234fa477ae899359c2d06819e1a'
+sha256sums=('7563c9994ca95e27ef152774e28db5e0f3ad075c1dadd71d461f88287e152fed'
             '29674d8efb4bb229267c3036e3c11aa17857f167a34b8723450bb767c7284c3e'
             'fdd6b28f92ddd5735bd495bfa45629aa8e34692ca0ec7e8d0764998ae49d3494'
-            'e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028'
-            '9a8ec164b9b9f15636d2f8c10ebb3340d39e9d54dd2a541e368aa55fd76b12ca'
+            'e12ba99db5c0d551c32d1701e86e06827942c2e87e675570cdcffacc08fa5647'
+            '6734dce0c57972222548ed53ecb2b7bbec0d65041a55ac57e743afe8798031a0'
             '0b2d80b71c59dd821f2ade2353cc1d88757692dcdd64c418619037cc526a0604')
-sha256sums_x86_64=('223fab877e5795ce780ba39902e5f0b1113c1256ae244a7160f1165e017e9ccc')
-sha256sums_aarch64=('daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f')
+sha256sums_x86_64=('1230ba33f77f9da3a79583a4ebaacf12c4fb61884a4e9f178e96ced3f685f72a')
+sha256sums_aarch64=('c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94')
 
 if [[ $CARCH == x86_64 ]]; then
   _goarch=amd64
