@@ -1,0 +1,22 @@
+pkgbase = materialcraft-nightly-bin
+	pkgdesc = MaterialCraft procedural material editor - upstream nightly binary
+	pkgver = 0.5.0.nightly.20261213.49067619405.1.g98c6be8ff8aa
+	pkgrel = 1
+	url = https://github.com/storytold/materialcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/materialcraft/releases/download/v0.5.0-nightly.20261213.49067619405.1.g98c6be8ff8aa/materialcraft-0.5.0-nightly.20261213.49067619405.1.g98c6be8ff8aa-linux-x86_64-nightly.tar.gz
+	sha256sums = ca52ffcfb092ef1d0c11c130ee26bd0c2db8e117aa0c9d7ba43e2fdb2c7b8c4e
+
+pkgname = materialcraft-nightly-bin
