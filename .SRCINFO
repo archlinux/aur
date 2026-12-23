@@ -1,6 +1,6 @@
 pkgbase = omnigent-desktop
 	pkgdesc = Desktop client for collaborating with AI agents
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/omnigent-ai/omnigent
 	arch = x86_64
@@ -40,10 +40,10 @@ pkgbase = omnigent-desktop
 	replaces = omnigent<=0.17.0-2
 	options = !strip
 	options = !debug
-	source = omnigent-0.26.0.tar.gz::https://github.com/omnigent-ai/omnigent/archive/refs/tags/v0.26.0.tar.gz
+	source = omnigent-0.27.0.tar.gz::https://github.com/omnigent-ai/omnigent/archive/refs/tags/v0.27.0.tar.gz
 	source = omnigent-desktop
 	source = omnigent-desktop.desktop
-	sha256sums = 4e2325bb6d0a96b6344816d0351b6bfa43d17dfd58341ae028b0f1475023c4f7
+	sha256sums = 0b27df83428efa986ecc68db1329ac6831f0128a0c5f41ef10b14913d5ac4f3f
 	sha256sums = 8393e46f4aac97b93894ca4ef7068fd78ad6f809b3339576171abda089d24654
 	sha256sums = c6eac7eefe6ab74a06f452e1ab106e25e8780c7044dfc337a742b35d9ed354fe
 
