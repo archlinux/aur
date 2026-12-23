@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=krypt-bin
 _pkgname=krypt
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Cross-platform, config-driven dotfiles manager (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ depends=('glibc')
 
 source_x86_64=("krypt-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/krypt/releases/download/v${pkgver}/krypt-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("krypt-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/krypt/releases/download/v${pkgver}/krypt-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bb780d817a7af76989af1c3dc23984b56a935b7785c88c22645bb4d78c959bde')
-sha256sums_aarch64=('17dfda96c8aa4754567f81d49741f2992ecd8bdaa5395565ee40ef598fd3bf57')
+sha256sums_x86_64=('7cbcf78ba315ebbf2f9e28a64d33fad96aa7951a3a0b4239bfa91be21eeeec26')
+sha256sums_aarch64=('add13dc37afd3a69471119ed2f2e3350d096cbb4b5ba8eba613a1353f154b575')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
