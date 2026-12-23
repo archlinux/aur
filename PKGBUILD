@@ -1,7 +1,7 @@
 # Maintainer: Ben Alex <ben.alex@acegi.com.au>
 _pkgbase=openhab5
 pkgname=${_pkgbase}-addons
-pkgver=5.2.5
+pkgver=5.3.0
 pkgrel=1
 pkgdesc="addons for openhab5 open source home automation software"
 arch=("any")
@@ -12,7 +12,7 @@ depends=("openhab5")
 conflicts=("openhab5-snapshot-addons")
 
 source=("openhab-addons-${pkgver}.kar::https://openhab.jfrog.io/artifactory/libs-release/org/openhab/distro/openhab-addons/${pkgver}/openhab-addons-${pkgver}.kar")
-sha256sums=('ac53e84a380f8c96c8b6d00ebb885fc234f8a1c1e7effc49ba7199df10f5a417')
+sha256sums=('10152e48c87e3ecb83e3534ca4ae631cc4a8049c7945b7119d16299c6dc5a847')
 
 package() {
   mkdir -p "${pkgdir}/usr/share/${_pkgbase}/addons"
