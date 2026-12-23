@@ -1,14 +1,14 @@
 pkgbase = gaze-cinnamon-extension-bin
-	pkgdesc = Cinnamon Spices extension for Gaze
-	pkgver = 0.6.2
+	pkgdesc = Cinnamon lock screen and polkit integration for Gaze
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://gaze.gundulabs.com
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = cinnamon
-	provides = gaze-cinnamon-extension=0.6.2-1
+	provides = gaze-cinnamon-extension=0.7.0-1
 	conflicts = gaze-cinnamon-extension
-	source = gaze-cinnamon-extension-0.6.2-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-cinnamon-extension-0.6.2-1-x86_64.pkg.tar.zst
-	sha256sums = 37b46dae3909dbe0db314c4ad1ef563aa86dc8c5f7d724fc51079777a06fcf13
+	source = gaze-cinnamon-extension-0.7.0-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-cinnamon-extension-0.7.0-1-x86_64.pkg.tar.zst
+	sha256sums = 795f98eed6ed79e14a926f955468adf05e53250b0a82714497a472f68aa27e13
 
 pkgname = gaze-cinnamon-extension-bin
