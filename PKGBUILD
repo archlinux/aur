@@ -1,5 +1,5 @@
 pkgname=hyperledger-fabric-bin
-pkgver=3.1.5
+pkgver=3.1.6
 pkgrel=1
 pkgdesc="Enterprise-grade permissioned distributed ledger framework (binary release)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=("hyperledger-fabric=${pkgver}")
 conflicts=('hyperledger-fabric' 'hyperledger-fabric2-bin')
 options=('!strip')
 source=("https://github.com/hyperledger/fabric/releases/download/v${pkgver}/hyperledger-fabric-linux-amd64-${pkgver}.tar.gz")
-sha256sums=('b9c31fd490991e76f8acb1835dee09fc19fee5428cb13e190ee6e0bdd2c37858')
+sha256sums=('dc584e8fad0d0ca0697a27f693b54dde75e7cef5c493e16572f83b3979495837')
 
 package() {
   local _bins=(
