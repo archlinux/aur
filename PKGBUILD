@@ -9,17 +9,18 @@ pkgdesc="View, cut and export Insta360 .insv 360° video"
 url="https://github.com/dimkouv/insv-studio/"
 
 pkgver=0.0.4
-pkgrel=1
+pkgrel=2
 
 arch=("x86_64" "i686")
 license=("GPL-3.0-only")
 
 depends=(
     "alsa-lib"
-    "clang-libs"
     "ffmpeg"
-    "gcc-libs"
     "glibc"
+    "hicolor-icon-theme"
+    "libgcc"
+    "libva"
 )
 makedepends=(
     "cargo"
@@ -52,6 +53,15 @@ check() {
 }
 
 package_insv-studio() {
+    depends=(
+        "alsa-lib"
+        "ffmpeg"
+        "glibc"
+        "hicolor-icon-theme"
+        "libgcc"
+        "libva"
+    )
+
     cd "${srcdir}/${pkgbase}-${pkgver}/"
     install -Dm 0755 \
         "target/release/insv-studio" \
@@ -78,6 +88,13 @@ package_insv-studio() {
 }
 
 package_insv() {
+    depends=(
+        "ffmpeg"
+        "glibc"
+        "libgcc"
+        "libva"
+    )
+
     cd "${srcdir}/${pkgbase}-${pkgver}/"
     install -Dm 0755 \
         "target/release/insv" \
