@@ -1,0 +1,5 @@
+[gdg]
+source = "github"
+github = "esnet/gdg"
+prefix = "v"
+use_latest_release = true
