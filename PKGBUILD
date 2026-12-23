@@ -1,15 +1,9 @@
 # Maintainer: gaou-piou <i dot am dot piou at gmail dot com>
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
-pkgbase=colloid-gtk-theme-fixed-git
-pkgname=('colloid-gtk-theme-fixed-git'
-        'colloid-catppuccin-gtk-theme-fixed-git'
-        'colloid-dracula-gtk-theme-fixed-git'
-        'colloid-everforest-gtk-theme-fixed-git'
-        'colloid-gruvbox-gtk-theme-fixed-git'
-        'colloid-nord-gtk-theme-fixed-git')
+pkgname=colloid-gtk-theme-fixed-git
 _name=colloid-gtk-theme
 _fixes=colloid
-pkgver=2026.08.08.r3.gfe11342.f24.0eefd00
+pkgver=2026.08.08.r3.gfe11342.f42.934e5b2
 pkgrel=1
 pkgdesc="Colloid GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
@@ -95,52 +89,75 @@ prepare() {
   done
 }
 
-# floating panels, no window border, macOS-style window buttons (upstream default)
-_colloid() {
-  cd "${_name}"
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -d "${pkgdir}/usr/share/themes"
-  # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -t all --tweaks "$@" float rimless -d "${pkgdir}/usr/share/themes"
+# Color schemes: each is a set of themes of its own (Colloid-Dark, Colloid-Dark-Nord, ...), so one
+# package holds whichever are chosen. colloid_colors="default nord" (or "all") makepkg decides
+# without asking; otherwise makepkg asks on the terminal, and builds the default colors alone on
+# Enter or when there is no terminal.
+_schemes=(default catppuccin dracula everforest gruvbox nord)
+
+# prints the chosen schemes, one per line, from names or the numbers of the prompt
+_choose_schemes() {
+  local answer=${colloid_colors:-} word i menu=
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!_schemes[@]}"; do menu+=" $((i + 1))) ${_schemes[i]}"; done
+    printf 'Colloid colors:%s\n' "$menu" >/dev/tty
+    read -r -p "Which to build? numbers or names, or 'all' [1] " answer </dev/tty 2>/dev/tty || true
+  fi
+  local -a words chosen=()
+  read -r -a words <<< "${answer//,/ }"
+  for word in "${words[@]:-default}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${_schemes[@]}")
+    elif [[ $word =~ ^[1-9]$ ]] && ((word <= ${#_schemes[@]})); then
+      chosen+=("${_schemes[word - 1]}")
+    elif [[ " ${_schemes[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "unknown Colloid color '$word' (one of: ${_schemes[*]}, all)"
+      return 1
+    fi
+  done
+  printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
 }
 
-package_colloid-gtk-theme-fixed-git() {
+# the names a color's own package goes by. Outside package(): makepkg --printsrcinfo reads the
+# provides/conflicts lines there without running them, and would list an empty color
+_claim_scheme() {
+  provides+=("colloid-$1-gtk-theme")
+  conflicts+=("colloid-$1-gtk-theme" "colloid-$1-gtk-theme-git")
+}
+
+# floating panels, no window border.
+# Window buttons: macOS-style (red/yellow/green circles, a darker dot on hover) or Colloid's "normal"
+# glyph buttons; the fixes take both from the theme's $window_button, so the same package serves
+# either and the theme names do not change. mac_buttons=true|false makepkg decides without asking;
+# otherwise makepkg asks on the terminal (default: normal), and builds normal when there is no
+# terminal (chroot, CI, AUR helpers that detach it).
+package() {
+  cd "${_name}"
+  local list scheme answer=
+  list=$(_choose_schemes) || return 1
+  if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
+    read -r -p "Colloid window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
+    [[ ${answer,,} == m* ]] && mac_buttons=true
+  fi
+  local buttons=()
+  [[ ${mac_buttons:-} == true ]] || buttons=(normal)
+
   provides=('colloid-gtk-theme')
   conflicts=('colloid-gtk-theme' 'colloid-gtk-theme-git')
-  _colloid
-}
-
-package_colloid-catppuccin-gtk-theme-fixed-git() {
-  pkgdesc="Colloid GTK theme, Catppuccin colors, with GTK 3/4 geometry fixes"
-  provides=('colloid-catppuccin-gtk-theme')
-  conflicts=('colloid-catppuccin-gtk-theme' 'colloid-catppuccin-gtk-theme-git')
-  _colloid catppuccin
-}
-
-package_colloid-dracula-gtk-theme-fixed-git() {
-  pkgdesc="Colloid GTK theme, Dracula colors, with GTK 3/4 geometry fixes"
-  provides=('colloid-dracula-gtk-theme')
-  conflicts=('colloid-dracula-gtk-theme' 'colloid-dracula-gtk-theme-git')
-  _colloid dracula
-}
-
-package_colloid-everforest-gtk-theme-fixed-git() {
-  pkgdesc="Colloid GTK theme, Everforest colors, with GTK 3/4 geometry fixes"
-  provides=('colloid-everforest-gtk-theme')
-  conflicts=('colloid-everforest-gtk-theme' 'colloid-everforest-gtk-theme-git')
-  _colloid everforest
-}
-
-package_colloid-gruvbox-gtk-theme-fixed-git() {
-  pkgdesc="Colloid GTK theme, Gruvbox colors, with GTK 3/4 geometry fixes"
-  provides=('colloid-gruvbox-gtk-theme')
-  conflicts=('colloid-gruvbox-gtk-theme' 'colloid-gruvbox-gtk-theme-git')
-  _colloid gruvbox
-}
-
-package_colloid-nord-gtk-theme-fixed-git() {
-  pkgdesc="Colloid GTK theme, Nord colors, with GTK 3/4 geometry fixes"
-  provides=('colloid-nord-gtk-theme')
-  conflicts=('colloid-nord-gtk-theme' 'colloid-nord-gtk-theme-git')
-  _colloid nord
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -d "${pkgdir}/usr/share/themes"
+  local tweaks
+  for scheme in $list; do
+    tweaks=()
+    if [[ $scheme != default ]]; then
+      tweaks=("$scheme")
+      _claim_scheme "$scheme"
+    fi
+    # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
+    TERM=${TERM:-dumb} ./install.sh -t all --tweaks "${tweaks[@]}" "${buttons[@]}" float rimless \
+      -d "${pkgdir}/usr/share/themes"
+  done
 }
