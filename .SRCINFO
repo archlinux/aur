@@ -1,0 +1,23 @@
+pkgbase = bobby-git
+	pkgdesc = View SQLite databases (git version)
+	pkgver = 51.0.2.r15.gdc95f81
+	pkgrel = 1
+	url = https://github.com/hbons/Bobby
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cargo
+	makedepends = meson
+	makedepends = ninja
+	depends = gcc-libs
+	depends = glibc
+	depends = gtk4
+	depends = libadwaita
+	depends = sqlite
+	provides = bobby=51.0.2.r15.gdc95f81
+	conflicts = bobby
+	conflicts = bobby-bin
+	source = git+https://github.com/hbons/Bobby.git#branch=main
+	sha256sums = SKIP
+
+pkgname = bobby-git
