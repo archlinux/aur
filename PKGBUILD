@@ -27,9 +27,9 @@ validpgpkeys=('E915CDC402AFAF8E745680978E6974F15334285D')
 sha256sums=('e695ce6a4f1171f46efcc4824e2dffff3c1fbf33eb8dbfd0cbe05abb35dfd6fe'
             'a54e6c954b22aa2529cd54abc21c7e3fc0675257e5e2ee50fa784c5fc2ca4115'
             'abc6f48872ecbc10205fe61b4b6abc59ab22d4ba484478ec3fbd2f0b95669af9')
-sha256sums_x86_64=('62ca67a9d239ae4353836e70ad12efa8ec0b86563a01fc14ad74d2f376a8ac2b'
+sha256sums_x86_64=('3a82cb8015c5cc84b4ae2705e3a469fa6bd12f2d3e8743e5ff8b2c393f00913c'
                    'SKIP')
-sha256sums_aarch64=('98e36d81fcc0d86ad11aaddeded62f36a4873756a0195fcd8b109854e4c0ba72'
+sha256sums_aarch64=('2f328cbfd66eaa500b891033cc40abdfdc0cde09609917c5a15befda8350a1e1'
                     'SKIP')
 
 package() {
