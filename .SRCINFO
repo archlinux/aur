@@ -1,20 +1,26 @@
 pkgbase = context-git
 	pkgdesc = Standalone CLI and MCP server for deterministic repository context (git version)
-	pkgver = 1.2.2.r724.g6484500
+	pkgver = 1.2.2.r735.g5a039cf
 	pkgrel = 2
 	url = https://github.com/timmo001/context
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = git
-	makedepends = bun
+	makedepends = clang>=16
 	depends = glibc
 	depends = git
 	provides = context
 	conflicts = context
 	conflicts = context-bin
-	options = !strip
+	noextract = blood-0.0.19-linux-x86_64.tar.gz
+	noextract = blood-0.0.19-linux-arm64.tar.gz
+	options = !debug
 	source = context-git::git+https://github.com/timmo001/context.git
-	md5sums = SKIP
+	sha256sums = SKIP
+	source_x86_64 = https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8
+	source_aarch64 = https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-arm64.tar.gz
+	sha256sums_aarch64 = 248d179c4d42c238a05ab8508b5de2c9ee32782290532274e8056393e46d1e90
 
 pkgname = context-git
