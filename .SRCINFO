@@ -1,0 +1,23 @@
+pkgbase = python-mediapy
+	pkgdesc = Read, write and display images and videos in Python notebooks
+	pkgver = 1.2.7
+	pkgrel = 1
+	url = https://github.com/google/mediapy
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-absl
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-flit-core
+	depends = python
+	depends = ipython
+	depends = python-matplotlib
+	depends = python-numpy
+	depends = python-pillow
+	depends = ffmpeg
+	source = python-mediapy-1.2.7.tar.gz::https://github.com/google/mediapy/archive/refs/tags/v1.2.7.tar.gz
+	sha256sums = ace8bae7830aabf8e9c78afd3e6b895851b0672d02b7f682981e0da1bdfc5fd0
+
+pkgname = python-mediapy
