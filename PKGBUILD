@@ -1,7 +1,7 @@
 pkgname=netflix
 _pkgname=Netflix
 pkgver=1.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Unnofficial Netflix desktop application"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/netflix-desktop"
