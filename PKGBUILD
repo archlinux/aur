@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Kevin Maris <aur@kmaris.net>
 pkgname=devbox-bin
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 pkgdesc="A command-line tool that lets you easily create isolated shells for development."
 arch=(
@@ -23,10 +23,10 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${_ghurl}/releases/do
 source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_armv7l.tar.gz")
 source_i686=("${pkgname%-bin}-${pkgver}-i686.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_386.tar.gz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_amd64.tar.gz")
-sha256sums_aarch64=('6700ebc1a050cd8fd9c86cb8cb4230f805abf468dba8d68ce9ee88bd93dfc6fb')
-sha256sums_armv7h=('66686f86bf4ee419c9f076ce6e9f7865e4f4a8097824ba0662809845e7a59aae')
-sha256sums_i686=('7ea7af4585fc2eae91405ced03a7554c9f533772ebe0fe45fac210d4e8a0dd12')
-sha256sums_x86_64=('f0b065baf8f49ab06ff6cd169777353fbc577d5eaa6e3150782512f13be996a7')
+sha256sums_aarch64=('d9f8674323346cbdf23e93cc91da93fe778816b216bd74e1113b956accf45b13')
+sha256sums_armv7h=('e336adb9dd82aa235dde1fd1c4ac0a039d73b5dabb6911ab980c9d7a08bf0f16')
+sha256sums_i686=('62ef2aafa8fd3f0ab1b798f1a777fcdcf1aad4e26b06b1425e8add2c92cef4e1')
+sha256sums_x86_64=('79ad11e308b71f2fc454892771f2288fe40638c683fa3cd20a46be75669ca03a')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	for _shell in bash fish zsh; do

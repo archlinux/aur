@@ -1,6 +1,6 @@
 pkgbase = devbox-bin
 	pkgdesc = A command-line tool that lets you easily create isolated shells for development.
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://www.jetify.com/devbox/
 	arch = aarch64
@@ -10,15 +10,15 @@ pkgbase = devbox-bin
 	license = Apache-2.0
 	depends = docker
 	depends = nix
-	provides = devbox=0.23.1
+	provides = devbox=0.23.2
 	conflicts = devbox
-	source_aarch64 = devbox-0.23.1-aarch64.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.1/devbox_0.23.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6700ebc1a050cd8fd9c86cb8cb4230f805abf468dba8d68ce9ee88bd93dfc6fb
-	source_armv7h = devbox-0.23.1-armv7h.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.1/devbox_0.23.1_linux_armv7l.tar.gz
-	sha256sums_armv7h = 66686f86bf4ee419c9f076ce6e9f7865e4f4a8097824ba0662809845e7a59aae
-	source_i686 = devbox-0.23.1-i686.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.1/devbox_0.23.1_linux_386.tar.gz
-	sha256sums_i686 = 7ea7af4585fc2eae91405ced03a7554c9f533772ebe0fe45fac210d4e8a0dd12
-	source_x86_64 = devbox-0.23.1-x86_64.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.1/devbox_0.23.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = f0b065baf8f49ab06ff6cd169777353fbc577d5eaa6e3150782512f13be996a7
+	source_aarch64 = devbox-0.23.2-aarch64.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.2/devbox_0.23.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = d9f8674323346cbdf23e93cc91da93fe778816b216bd74e1113b956accf45b13
+	source_armv7h = devbox-0.23.2-armv7h.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.2/devbox_0.23.2_linux_armv7l.tar.gz
+	sha256sums_armv7h = e336adb9dd82aa235dde1fd1c4ac0a039d73b5dabb6911ab980c9d7a08bf0f16
+	source_i686 = devbox-0.23.2-i686.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.2/devbox_0.23.2_linux_386.tar.gz
+	sha256sums_i686 = 62ef2aafa8fd3f0ab1b798f1a777fcdcf1aad4e26b06b1425e8add2c92cef4e1
+	source_x86_64 = devbox-0.23.2-x86_64.tar.gz::https://github.com/jetify-com/devbox/releases/download/0.23.2/devbox_0.23.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 79ad11e308b71f2fc454892771f2288fe40638c683fa3cd20a46be75669ca03a
 
 pkgname = devbox-bin
