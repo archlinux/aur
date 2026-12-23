@@ -1,0 +1,20 @@
+pkgbase = thunar-smart-actions-git
+	pkgdesc = Thunar plugin that adds your own scripts to the context menu and only shows them when they are useful
+	pkgver = r12.ef9b9d3
+	pkgrel = 1
+	url = https://github.com/SHORiN-KiWATA/thunar-smart-actions
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = thunar
+	depends = gtk3
+	depends = glib2
+	depends = glibc
+	provides = thunar-smart-actions
+	conflicts = thunar-smart-actions
+	options = !debug
+	source = git+https://github.com/SHORiN-KiWATA/thunar-smart-actions.git
+	sha256sums = SKIP
+
+pkgname = thunar-smart-actions-git
