@@ -1,17 +1,19 @@
 pkgbase = pdf-inspector
-	pkgdesc = Native CLI tools for PDF classification and Markdown extraction
+	pkgdesc = Fast PDF inspection, classification and text extraction
 	pkgver = 1.27.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/firecrawl/pdf-inspector
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	license = BSD-3-Clause
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
+	conflicts = pdf-inspector-git
+	conflicts = pdf-inspector-ocr
+	conflicts = pdf-inspector-ocr-git
 	options = !debug
-	source = pdf-inspector-1.27.0.tar.gz::https://github.com/firecrawl/pdf-inspector/archive/refs/tags/v1.27.0.tar.gz
+	source = https://github.com/firecrawl/pdf-inspector/archive/refs/tags/v1.27.0.tar.gz
 	sha256sums = ceb081c16094c462257676a63c6b7631c60b90e5aba691250ff117eda9fdbb06
 
 pkgname = pdf-inspector
