@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=OrganismDbi
-_pkgver=1.55.1
+_pkgver=1.56.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -26,7 +26,6 @@ depends=(
 optdepends=(
   r-annotationhub
   r-biocstyle
-  r-biomart
   r-bsgenome.hsapiens.ucsc.hg19
   r-fdb.ucsc.trnas
   r-genomeinfodbdata
@@ -39,8 +38,8 @@ optdepends=(
   r-txdbmaker
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e353c1408a62eca651e38297856761b3')
-b2sums=('3576ee84241f403d91002fe68dcf8c70035ee1ee65c8f932ffaa5425143343f415805da7344ff54b501705cc204773fe8ead5d167eb616c052614d6fe35925bf')
+md5sums=('12b6c7c3f36dc99cc73565c296d3eb4f')
+b2sums=('036a84c1f008fd9ee45cb2dddd8e5a1b3e982022636d6a9168820462a584d0eb4816266ac364731ddcbef5ecc7960badb6016bf7c58a3328d55a4b6fbecf16c0')
 
 build() {
   mkdir build
