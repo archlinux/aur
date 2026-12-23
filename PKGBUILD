@@ -25,7 +25,7 @@ provides=('ardia')
 conflicts=('ardia')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.xz::https://github.com/ardia-browser/ardia/releases/download/v${pkgver}/Ardia-${pkgver}-linux-x64.tar.xz")
-sha256sums=('fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48')
+sha256sums=('e0cd7236df2c0fb97c758a1a8fb88cbef0be6418cd801cb9b13492346a9b4414')
 
 package() {
 	"$srcdir/ardia/install.sh" --prefix /usr --destdir "$pkgdir"
