@@ -8,8 +8,8 @@
 #      copies, which core/CMakeLists.txt's CONFIGURE_DEPENDS globs then archive twice.
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.12.1
-pkgrel=2
+pkgver=2.13.0
+pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://codeberg.org/StillDeadcode/radiance"
@@ -32,21 +32,13 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         radiance.yaml
         radiance.env
         inkling2-format-security.patch
-        qwenimageeditplus-format-security.patch
-        pr-1589-glm-router-scope.patch
-        pr-1596-rowtopk-shortlist-ids.patch
-        pr-1597-muse-spaced-ascii-header.patch
-        pr-1599-kandinsky6sr-multiwindow.patch)
-sha256sums=('aebd205cc74efd02c435cf1715daf39f28b0c310c4bcce9d95addb7c2de6a100'
+        qwenimageeditplus-format-security.patch)
+sha256sums=('289d409553bedca0c21c0c440eef745c888c3575f42ceb19ed0da0d5d933a1d6'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'b26321f7a3e6fba250626d37379b93a4735a363259c29915b4ea3d1ede1fea1a'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951'
-            '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022'
-            'f44a263fcad37ecfe3c3e15f1261b74e7c0166368d7fb00e8ec0bad39a26f992'
-            '18dd636311e8fce03a26ccc21e059cdcc1e339ce158cda313dc533c55b0f4a70'
-            '2cce0b56fb341ec55b6e8f2cba95420f4145b3de59b26a4a891a5e5627cce005'
-            'cc8be0c047d7f85474035d2cd55f4652d81baf2427aadf5ea424dd4dcc9ffd84')
+            '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022')
 # Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
 # -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
 
@@ -116,10 +108,6 @@ _detect_gpu_targets() {
 prepare() {
   patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
   patch -p1 -N -i "${srcdir}/qwenimageeditplus-format-security.patch"
-  patch -p1 -N -i "${srcdir}/pr-1589-glm-router-scope.patch"
-  patch -p1 -N -i "${srcdir}/pr-1596-rowtopk-shortlist-ids.patch"
-  patch -p1 -N -i "${srcdir}/pr-1597-muse-spaced-ascii-header.patch"
-  patch -p1 -N -i "${srcdir}/pr-1599-kandinsky6sr-multiwindow.patch"
 }
 
 build() {

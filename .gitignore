@@ -4,10 +4,6 @@
 !.SRCINFO
 !inkling2-format-security.patch
 !qwenimageeditplus-format-security.patch
-!pr-1589-glm-router-scope.patch
-!pr-1596-rowtopk-shortlist-ids.patch
-!pr-1597-muse-spaced-ascii-header.patch
-!pr-1599-kandinsky6sr-multiwindow.patch
 !radiance-inference.install
 !radiance.env
 !radiance.service
