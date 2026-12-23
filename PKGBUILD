@@ -2,7 +2,7 @@
 
 pkgname=dsh-bin
 _pkgname=dsh
-pkgver=0.3.0_rc.4
+pkgver=0.3.0_rc.5
 pkgrel=1
 pkgdesc='DeepSeek-Harness: an open-source agent harness developed by DeepSeek AI'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ options=('!strip')
 provides=("deepseek-harness")
 conflicts=("${_pkgname}" "${_pkgname}-git" "deepseek-harness" "deepseek-harness-bin" "deepseek-harness-git")
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${pkgver//_/-}.tgz")
-sha256sums=('b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382')
+sha256sums=('ddae093cb441714092e8c32693771e16dbaafdf4a736d9c63be2389371b247d7')
 
 package() {
   npm i -g \
