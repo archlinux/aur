@@ -1,19 +1,20 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=display-dhammapada
-pkgver=2.2
+pkgver=2.4
 pkgrel=1
 pkgdesc="Augments fortune-dhammapada adding additional options, translation notes, and optional Zenity GUI"
 arch=('any')
 license=('GPL-3.0-or-later')
 url="https://gitlab.com"
 depends=('fortune-mod-dhammapada' 'bash' 'gawk' 'zenity')
-source=("dhammapada.about" "dhammapada.m.about" "dhammapada.de.about" "dhammapada.pl.about" "display-dhammapada" "display-dhammapada.1.gz" "display-dhammapada.desktop")
+source=("dhammapada.about" "dhammapada.m.about" "dhammapada.de.about" "dhammapada.pl.about" "display-dhammapada" "display-dhammapada.1.gz" "display-dhammapada.desktop" "display-dhammapada.svg")
 
 package() {
     install -d "${pkgdir}/usr/share/display-dhammapada/"
     install -d "${pkgdir}/usr/bin/"
     install -d "${pkgdir}/usr/share/man/man1/"
     install -d "${pkgdir}/usr/share/applications/"
+    install -d "${pkgdir}/usr/share/icons/hicolor/scalable/apps/"
 
     install -m 644 "${srcdir}/dhammapada.about" "${pkgdir}/usr/share/display-dhammapada/dhammapada.about"
     install -m 644 "${srcdir}/dhammapada.m.about" "${pkgdir}/usr/share/display-dhammapada/dhammapada.m.about"
@@ -22,6 +23,7 @@ package() {
     install -m 755 "${srcdir}/display-dhammapada" "${pkgdir}/usr/bin/display-dhammapada"
     install -m 644 "${srcdir}/display-dhammapada.1.gz" "${pkgdir}/usr/share/man/man1/display-dhammapada.1.gz"
     install -m 644 "${srcdir}/display-dhammapada.desktop" "${pkgdir}/usr/share/applications/display-dhammapada.desktop"
+    install -m 644 "${srcdir}/display-dhammapada.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/display-dhammapada.svg"
 }
 sha256sums=('55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
             '2a67fe3c801483f5885342f34ed843fd7dd11100285a8eb38015187eab4e5245'
@@ -29,4 +31,5 @@ sha256sums=('55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
             '0aec40c21d9be7c384f8250e371b39b025a00dde62d8a7b3b5fce5f35156112c'
             '1802e0cb8c1bd77a5ab2efffda1e12c71c79e3aadcc7d9f5eb0dd5547375bcbb'
             'c8d6cdb5001e4f3127931aca16e65e7efa1e4b834d725b31f5dd2d1434901b49'
-            '14a63dd708c1904bf1acc81f11d4d87659eea565fb9895b724f18a4eb766be8e')
+            'e16c1fb0e7579264aa25b733b23e9c2108b535696aa67f6d60c856b4f0ba6a77'
+            '65ab1a9995ae9e1b21631872f7920d62c831ce4e0c213e7d85ca72c86098e2c9')
