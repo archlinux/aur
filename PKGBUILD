@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=chainloop-cli
-pkgver=1.142.4
+pkgver=1.143.0
 pkgrel=1
 pkgdesc='CLI for signed, policy-checked records of AI coding agents and CI/CD pipelines'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 install=chainloop-cli.install
 source=("chainloop-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e23ef9c4ac57fa5004e217dfd0051c525fcbf00a5646a9bdc943fe77a329b57d')
+sha256sums=('5e185af9bb334aaf8ddeeeedd46a66d6150380c8a4a4b2057d5e5da382de2658')
 
 _go_env() {
   export HOME="${srcdir}/home"
