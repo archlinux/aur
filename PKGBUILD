@@ -4,7 +4,7 @@
 # checksums, then pushes this file to aur.archlinux.org/tcode-bin.git.
 
 pkgname=tcode-bin
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc="A native desktop app for the coding agents you already use."
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ optdepends=(
 )
 source_x86_64=("tcode-${pkgver}-linux-x64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v${pkgver}/tcode-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("tcode-${pkgver}-linux-arm64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v${pkgver}/tcode-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('ffdb579d5a86c455f14240506983ebb42e31cd41164188db34225dd355e7aa9e')
-sha256sums_aarch64=('49aa7108b8fa75193fa0e0ad630771e0af14e6c33951e0e4d9cf7f424d160262')
+sha256sums_x86_64=('c4248cd3ae1d30d4ff708dad6e871bb3f828f5cc485c5c8e9921d1efe97ec13c')
+sha256sums_aarch64=('659c80a71af05a08e60060bd57283ad439a311ed92f365632d2d4ac651ab3c09')
 
 package() {
   local _archdir
