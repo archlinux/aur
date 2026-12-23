@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=zapfast-bin
-pkgver=0.22.1
+pkgver=0.22.2
 pkgrel=1
 pkgdesc="Fast native WhatsApp client built with Rust and egui"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=('!debug' '!strip')
 _repo="https://github.com/crmne/zapfast"
 source_x86_64=("${_repo}/releases/download/v${pkgver}/zapfast-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_repo}/releases/download/v${pkgver}/zapfast-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e6558c913dd27ed021f257cb77a24ff3e2bf604cb420e60c02498926dae3009c')
-sha256sums_aarch64=('5f4304ebadc8e02bce9354c1cee08a9587339187659c03770fcf9f6fa8108bbc')
+sha256sums_x86_64=('183b5caadbf78bb883ef1d04383a4365fb991dcf29748a6b37cffd3c98fef740')
+sha256sums_aarch64=('e16cb4d2263a9bbfe9b6e3d3b1396e233d80d814a70b9c65b3568044dbed4347')
 
 package() {
   local target
