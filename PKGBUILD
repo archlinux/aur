@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-docs binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-docs-bin
 _app=soroi-docs
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('soroi-docs')
 conflicts=('soroi-docs')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('009e801c80801590f22beedc011edb6f31a955f98f215233be66a40e987aea94')
+sha256sums_x86_64=('7af73af69c253dad3421a33b9644ab03bfb55c6d31748db1d084f5e178ef7e33')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
