@@ -4,13 +4,13 @@
 
 pkgname='compress-pdf-bin'
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple tool that allows you to compress PDF files (prebuilt release)"
 url='https://github.com/itsfoss/compress-pdf'
 license=('GPL-3.0-only')
 
 arch=('any')
-depends=('glib2' 'gtk4' 'dconf' 'python' 'python-gobject' 'bash' 'libadwaita' 'hicolor-icon-theme')
+depends=('glib2' 'gtk4' 'dconf' 'python' 'python-gobject' 'bash' 'libadwaita' 'hicolor-icon-theme' 'ghostscript')
 
 conflicts=('compress-pdf' 'compress-pdf-git')
 
