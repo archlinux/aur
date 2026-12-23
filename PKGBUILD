@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tmuxwatch-bin
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 pkgdesc="TUI to watch tmux sessions"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tmuxwatch_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tmuxwatch_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7350f6e67e646ff68e0bb9d498d7198c7737888ba46b408ae4e609f42977f7e8')
-sha256sums_aarch64=('757ca0a42037823613009eeb17e84bcc3a5dbdc4ff96cd9ddcc281e53a828255')
+sha256sums_x86_64=('5f41fe345beb3a07fa56207d97a61769cc19749fc50fc02c6b7f83c9fa158e94')
+sha256sums_aarch64=('63d4e609d0eecb534919f88a44253bbf7c4eadf4e2760dfc949f86c3fc300c45')
 
 package() {
   install -Dm755 "./tmuxwatch" "${pkgdir}/usr/bin/tmuxwatch"
