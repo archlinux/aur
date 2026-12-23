@@ -17,6 +17,9 @@ if (( CURRENT == 2 )); then
 fi
 
 local command=${words[2]}
+# _arguments counts from the command's own name
+shift words
+(( CURRENT-- ))
 case $command in
   git)
     _arguments -S \
@@ -34,40 +37,34 @@ case $command in
       '--diff[Append full unstaged and staged diffs for changed files]' \
       '--branch-diff[Append the merge-base diff vs the default branch]' \
       '--since[Show recent commits since this date or relative duration]:date:' \
-      '{-h,--help}[Show this help message]' \
-      '*::arg:->args'
+      '(-h --help)'{-h,--help}'[Show this help message]'
     ;;
   stack)
     _arguments -S \
       '--json[Emit the structured payload instead of text]' \
       '--plain[Disable ANSI styling in text output]' \
-      '{-h,--help}[Show this help message]' \
-      '1:Directory to scan (default: current working directory):_files' \
-      '*::arg:->args'
+      '(-h --help)'{-h,--help}'[Show this help message]' \
+      '1:Directory to scan (default\: current working directory):_files'
     ;;
   mcp)
     _arguments -S \
-      '{-h,--help}[Show this help message]' \
-      '*::arg:->args'
+      '(-h --help)'{-h,--help}'[Show this help message]'
     ;;
   agent)
     _arguments -S \
       '--json[Print JSON (the only format)]' \
-      '{-h,--help}[Show this help message]' \
+      '(-h --help)'{-h,--help}'[Show this help message]' \
       '1:tools to list the tools, or call to run one:(tools call)' \
-      '2:The tool to run, from context agent tools:(git stack)' \
-      '*::arg:->args'
+      '2:The tool to run, from context agent tools:(git stack)'
     ;;
   completions)
     _arguments -S \
-      '{-h,--help}[Show this help message]' \
-      '1:shell:(bash fish zsh)' \
-      '*::arg:->args'
+      '(-h --help)'{-h,--help}'[Show this help message]' \
+      '1:shell:(bash fish zsh)'
     ;;
   help)
     _arguments -S \
-      '{-h,--help}[Show this help message]' \
-      '1:Optional command to show help for:(git stack mcp agent completions)' \
-      '*::arg:->args'
+      '(-h --help)'{-h,--help}'[Show this help message]' \
+      '1:Optional command to show help for:(git stack mcp agent completions)'
     ;;
 esac
