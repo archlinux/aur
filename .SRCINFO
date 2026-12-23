@@ -1,20 +1,22 @@
 pkgbase = via-desktop-bin
 	pkgdesc = An Electron application designed to provide an offline experience for VIA.
 	pkgver = 2026.12.15
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cebby2420/via-desktop
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = imagemagick
+	makedepends = asar
 	depends = electron45
 	provides = via-desktop=2026.12.15
 	conflicts = via-desktop
 	options = !emptydirs
+	options = !strip
 	source = via-desktop-2026.12.15.deb::https://github.com/cebby2420/via-desktop/releases/download/v2026.12.15/via-desktop_2026.12.15_amd64.deb
 	source = via-desktop.js
 	source = via-desktop.sh
 	sha256sums = 751a7ba8aa16b5824e7369d0da52c168835c37c429e78907ce399969fbf5099c
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = via-desktop-bin
