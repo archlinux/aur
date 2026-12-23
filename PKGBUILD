@@ -2,7 +2,7 @@
 # Builds lineup from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-lineup
 _app=lineup
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A clean display manager for Linux and macOS: arrange screens, set modes and see what is plugged in"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('ddcutil: brightness of external screens' 'kscreen: KDE Plasma' 'wlr-randr: labwc, Wayfire, river and other wlroots desktops' 'xorg-xrandr: X11 desktops')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('a6d938453ff393f7995af07420799bff00140d1ec21699e3ad297bfdfbbe23e1')
+sha256sums=('7d0e9ba368982757b9410c8728fecd32aacddc34d83fb1e331ccb117201630ea')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
