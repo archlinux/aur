@@ -4,7 +4,7 @@
 # Uses the published, Ed25519-signed GitHub Release archives for x86_64 and aarch64.
 
 pkgname=melba-bin
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Native Linux Apple Music client — Hi-Res Lossless, bit-perfect ALSA, GUI & TUI"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("$url/releases/download/v$pkgver/melba-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/melba-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('432a01d8568a4e2ffa658d6bbb9eb65a0d8f6f116d16342f85920a37dd63a10e')
-sha256sums_aarch64=('f4c0490989163397a6e0668005dff9592d9df864e91ce9ee9992180c7e244847')
+sha256sums_x86_64=('9f55e65139d2da5ff1903030ff5a15f683243aec20ead176c5eaf8be89e6354e')
+sha256sums_aarch64=('2e2f0eb863aab4d74635211e8614201423a09e2569b9ed7e6e6546c4772ac825')
 
 package() {
     local _dir="$srcdir/melba-v$pkgver-$CARCH-unknown-linux-gnu"

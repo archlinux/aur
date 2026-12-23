@@ -1,6 +1,6 @@
 pkgbase = melba-bin
 	pkgdesc = Native Linux Apple Music client — Hi-Res Lossless, bit-perfect ALSA, GUI & TUI
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/nekomario28/melba
 	arch = x86_64
@@ -41,9 +41,9 @@ pkgbase = melba-bin
 	conflicts = melba-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/nekomario28/melba/releases/download/v0.5.1/melba-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 432a01d8568a4e2ffa658d6bbb9eb65a0d8f6f116d16342f85920a37dd63a10e
-	source_aarch64 = https://github.com/nekomario28/melba/releases/download/v0.5.1/melba-v0.5.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f4c0490989163397a6e0668005dff9592d9df864e91ce9ee9992180c7e244847
+	source_x86_64 = https://github.com/nekomario28/melba/releases/download/v0.5.2/melba-v0.5.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9f55e65139d2da5ff1903030ff5a15f683243aec20ead176c5eaf8be89e6354e
+	source_aarch64 = https://github.com/nekomario28/melba/releases/download/v0.5.2/melba-v0.5.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2e2f0eb863aab4d74635211e8614201423a09e2569b9ed7e6e6546c4772ac825
 
 pkgname = melba-bin
