@@ -1,0 +1,114 @@
+_ossec_conf="/var/ossec/etc/ossec.conf"
+_ossec_conf_bak="/var/ossec/etc/ossec.conf.bak"
+_enrollment_token="/var/ossec/etc/enrollment_token"
+
+post_install() {
+  echo "Creating wazuh user and group..."
+  # Crear grupo de sistema (-r) si no existe
+  getent group wazuh &>/dev/null || groupadd -r wazuh
+  # Crear usuario de sistema (-r) sin home (-M), shell nologin, para que no aparezca en login
+  getent passwd wazuh &>/dev/null || useradd -r -g wazuh -M -d /var/ossec -s /usr/sbin/nologin -c "Wazuh Agent" wazuh
+  chown -R wazuh:wazuh /var/ossec
+
+  # El %post del RPM crea este fichero. Sin el, wazuh-logcollector arranca
+  # escupiendo "ERROR: (1103): Could not open file
+  # '/var/ossec/logs/active-responses.log'" en cada instalacion limpia.
+  touch /var/ossec/logs/active-responses.log
+  chown wazuh:wazuh /var/ossec/logs/active-responses.log
+  chmod 0660 /var/ossec/logs/active-responses.log
+
+  # Permisos de la configuración por defecto (root:wazuh, legible por el agente)
+  if [ -f "$_ossec_conf" ]; then
+    chown root:wazuh "$_ossec_conf"
+    chmod 640 "$_ossec_conf"
+  fi
+
+  echo "Done!"
+  echo ""
+  echo "Wazuh 5.0 agent installed. To connect it to your manager:"
+  echo ""
+  echo "  1. Edit $_ossec_conf and set the manager endpoint:"
+  echo "       <endpoint>MANAGER_IP</endpoint>   (port 1517/HTTPS by default)"
+  echo "  2. Mint an enrollment token on the manager:"
+  echo "       wazuh-manager-authd --create-enrollment-token --address <manager>"
+  echo "  3. On this agent, before the first start:"
+  echo "       echo '<token>' > $_enrollment_token"
+  echo "       chmod 600 $_enrollment_token && chown root:root $_enrollment_token"
+  echo "  4. Start the agent:"
+  echo "       systemctl daemon-reload"
+  echo "       systemctl enable --now wazuh-agent"
+  echo ""
+  echo "The agent consumes the token during bootstrap (it obtains its key and"
+  echo "the manager CA at etc/certs/root-ca.pem)."
+  echo ""
+  echo "Visit https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-linux.html"
+}
+
+pre_upgrade() {
+  # Respaldar configuración actual antes de la actualización
+  if [ -f "$_ossec_conf" ]; then
+    echo "Backing up current ossec.conf..."
+    cp -f "$_ossec_conf" "$_ossec_conf_bak"
+  fi
+
+  # Nettoyer la politique SCA locale livrée par le paquet 4.x : en 5.0 les
+  # politiques SCA sont poussées par le manager, plus livrées en local.
+  local _sca_dir="/var/ossec/ruleset/sca"
+  if [ -d "$_sca_dir" ]; then
+    rm -f "$_sca_dir/cis_arch_linux.yml"
+  fi
+}
+
+post_upgrade() {
+  # Asegurarse de que el usuario y grupo existan después de una actualización
+  getent group wazuh &>/dev/null || groupadd -r wazuh
+  getent passwd wazuh &>/dev/null || useradd -r -g wazuh -M -d /var/ossec -s /usr/sbin/nologin -c "Wazuh Agent" wazuh
+
+  # Restaurar configuración respaldada si existe (una configuración 4.x es
+  # seguida leyendo por el agente 5.0: <address>/<port> están deprecados pero
+  # siguen funcionando; migrar a <agent><manager><endpoint> cuando se pueda)
+  if [ -f "$_ossec_conf_bak" ]; then
+    echo "Restoring previous ossec.conf configuration..."
+    cp -f "$_ossec_conf_bak" "$_ossec_conf"
+    echo "Your previous configuration has been restored."
+    if grep -q "<client>" "$_ossec_conf" 2>/dev/null; then
+      echo "NOTE: this is a 4.x-format configuration (<client><server>)."
+      echo "Wazuh 5.0 still reads it, but prefer migrating to:"
+      echo "  <agent><manager><endpoint>MANAGER_IP:1517</endpoint></manager></agent>"
+    fi
+  fi
+
+  # Restaurar permisos correctos después de una actualización
+  chown -R wazuh:wazuh /var/ossec
+
+  # Red de seguridad para quien venga de una version que no lo creaba: sin este
+  # fichero wazuh-logcollector arranca con "ERROR: (1103): Could not open file".
+  touch /var/ossec/logs/active-responses.log
+  chown wazuh:wazuh /var/ossec/logs/active-responses.log
+  chmod 0660 /var/ossec/logs/active-responses.log
+
+  # Asegurarse de que los archivos de configuración tengan los permisos correctos
+  if [ -f "$_ossec_conf" ]; then
+    chmod 640 "$_ossec_conf"
+    chown root:wazuh "$_ossec_conf"
+  fi
+
+  if [ -f "/var/ossec/etc/local_internal_options.conf" ]; then
+    chmod 640 /var/ossec/etc/local_internal_options.conf
+  fi
+
+  if [ -f "/var/ossec/etc/client.keys" ]; then
+    chmod 640 /var/ossec/etc/client.keys
+  fi
+}
+
+pre_remove() {
+  echo "Stopping wazuh-agent service..."
+  systemctl stop wazuh-agent 2>/dev/null || true
+  systemctl disable wazuh-agent 2>/dev/null || true
+}
+
+post_remove() {
+  echo "Note: Configuration files in /var/ossec/etc/ have been preserved."
+  echo "Remove /var/ossec manually if you want to delete all data."
+}

@@ -1,0 +1,9 @@
+*.rpm
+*.pkg.tar.zst
+*.pkg.tar.zst.sig
+*.pkg.tar.xz
+cis_arch_linux.yml
+
+# Directorios de trabajo de makepkg
+pkg/
+src/
