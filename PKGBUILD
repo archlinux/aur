@@ -3,7 +3,7 @@
 
 _pkgname=fvm
 pkgname=${_pkgname}-sourcebuild
-pkgver=4.3.3
+pkgver=4.4.0
 pkgrel=1
 provides=(${_pkgname})
 conflicts=(${_pkgname})
@@ -17,7 +17,7 @@ options=('!strip')
 source=(
 	"$_pkgname-$pkgver.tar.gz::https://github.com/leoafarias/fvm/archive/refs/tags/v$pkgver.tar.gz"
 	"${pkgname}-wrapper")
-sha256sums=('1329a9920ed1fefebf36d5a3ff4d1de2ebf26b7021c6dec2ba455a8f7c55a57d'
+sha256sums=('979d9267fc83abe5417f96707af81c13193db44b4b84596d5ee347e846ebf421'
             '568eddfb7c8fc5809aec12d27ba0537ab2e9136238591376d59feaeb3f3d59a0')
 
 prepare() {
