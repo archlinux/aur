@@ -1,24 +1,25 @@
 pkgbase = srware-iron-bin
 	pkgdesc = SRWare Iron Browser is a light-weight browser,based on Chromium.
-	pkgver = 154.0.8100
+	pkgver = 159.0.8350
 	pkgrel = 1
 	url = https://www.srware.net
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-Freeware
-	depends = gtk2
+	makedepends = imagemagick
+	depends = gtk3
 	depends = alsa-lib
 	depends = qt5-base
 	depends = nss
 	depends = nspr
-	provides = iron=154.0.8100
+	provides = iron=159.0.8350
 	conflicts = srware-iron
 	conflicts = iron
 	source = LICENSE.txt
 	sha256sums = 554e3955aa5a106e3e39e8bb0d47a32c117b581d425522365f69cf86a9e357bd
-	source_aarch64 = srware-iron-154.0.8100-aarch64.deb::https://www.srware.net/downloads/ironarm64.deb
+	source_aarch64 = srware-iron-159.0.8350-aarch64.deb::https://www.srware.net/downloads/ironarm64.deb
 	sha256sums_aarch64 = SKIP
-	source_x86_64 = srware-iron-154.0.8100-x86_64.deb::https://www.srware.net/downloads/iron64.deb
+	source_x86_64 = srware-iron-159.0.8350-x86_64.deb::https://www.srware.net/downloads/iron64.deb
 	sha256sums_x86_64 = SKIP
 
 pkgname = srware-iron-bin
