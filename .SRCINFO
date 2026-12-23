@@ -1,6 +1,6 @@
 pkgbase = rsv-ng
 	pkgdesc = A runit service manager with smart completions, scaffolding, and more
-	pkgver = 156
+	pkgver = 157
 	pkgrel = 1
 	url = https://gitlab.com/runit-rsv/rsv-main
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = rsv-ng
 	optdepends = voix: privilege escalation
 	provides = rsv-ng
 	conflicts = rsv
-	source = rsv-ng-260df0e334601a60776345b6b47b6591ee98ec8e.tar.gz::https://gitlab.com/runit-rsv/rsv-main/-/archive/260df0e334601a60776345b6b47b6591ee98ec8e/rsv-main-260df0e334601a60776345b6b47b6591ee98ec8e.tar.gz
-	sha256sums = 63d42e8516c2653a47e436765b1f92cdb5852ea4a8b897201991f8ac283311b3
+	source = rsv-ng-15737ddc763da560e0386e815080ac37a8303d28.tar.gz::https://gitlab.com/runit-rsv/rsv-main/-/archive/15737ddc763da560e0386e815080ac37a8303d28/rsv-main-15737ddc763da560e0386e815080ac37a8303d28.tar.gz
+	sha256sums = 8e4c18b6ecf3f8228a1c8603736d799911bd82559bce8a3caeb2f63d101cdc16
 
 pkgname = rsv-ng
