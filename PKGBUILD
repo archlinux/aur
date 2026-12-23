@@ -4,7 +4,7 @@ pkgname=orf-bin
 _pkgname=orf
 _appid=io.github.m0rf30.orf
 # renovate: datasource=github-releases depName=M0Rf30/orf
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="A Soulseek client: desktop app, command line and the orfd daemon with a slskd-compatible API (binary release)"
 arch=(x86_64 aarch64)
@@ -32,8 +32,8 @@ options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/orf-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/orf-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 # 0.1.2 is the first release whose tarball ships resources/ (desktop file, icons, systemd units).
-sha256sums_x86_64=('c27bf626dec668bb93c1af2c3f063c437e95d801124462216d27c3a99488f4d5')
-sha256sums_aarch64=('465b87aa2269ece74c188b795105e7f6d3209a70088255cf5b1a43125ccbe5ef')
+sha256sums_x86_64=('3c68ada2cd0d8cf8a644a337dfa6a49dfad760be130f9eb2a64ea0a0e6270af1')
+sha256sums_aarch64=('3ef76a49e84d8754f76ee702c54ccfe4f12761ddd4486cd801d7aabe2326a039')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
