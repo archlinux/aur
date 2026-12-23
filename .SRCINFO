@@ -1,7 +1,7 @@
 pkgbase = pyinfra
 	pkgdesc = Automate infrastructure super fast at massive scale
 	pkgver = 3.11.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pyinfra-dev/pyinfra
 	arch = any
 	license = MIT
@@ -10,7 +10,7 @@ pkgbase = pyinfra
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	depends = python-click
+	depends = python-cyclopts
 	depends = python-dateutil
 	depends = python-distro
 	depends = python-gevent

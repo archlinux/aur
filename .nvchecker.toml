@@ -1,4 +1,5 @@
 [pyinfra]
 source = "git"
 git = "https://github.com/pyinfra-dev/pyinfra.git"
+include_regex = 'v[\d.]+'
 prefix = "v"

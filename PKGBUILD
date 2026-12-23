@@ -4,7 +4,7 @@
 _pkgname="pyinfra"
 pkgname="$_pkgname"
 pkgver=3.11.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Automate infrastructure super fast at massive scale"
 url="https://github.com/pyinfra-dev/pyinfra"
 license=('MIT')
@@ -12,7 +12,7 @@ arch=('any')
 
 depends=(
   'python'
-  'python-click'
+  'python-cyclopts'
   'python-dateutil'
   'python-distro'
   'python-gevent'
