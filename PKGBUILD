@@ -1,7 +1,7 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=bond
-pkgver=2.4.0
-pkgrel=2
+pkgver=2.6.0
+pkgrel=1
 pkgdesc='Encrypted, quantum-safe and repairable backups for storage you have no reason to trust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/patrickbergner/bond'
@@ -13,7 +13,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 source_x86_64=('https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz')
 source_aarch64=('https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-arm64.tar.xz')
 noextract=('7z2606-linux-x64.tar.xz' '7z2606-linux-arm64.tar.xz')
-sha256sums=('5caed1581b7ea0dbcea41541c68221fb2910f0a1c79061dfaad10616fe2d5f8c')
+sha256sums=('8a276da5bd0cd7f947f94b2ed3c878ffe0fc6d38bee7621f5f2abad2d37bc9d3')
 sha256sums_x86_64=('2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e')
 sha256sums_aarch64=('edcc408aacce77da5223728f2eceb5e9f6dc713b8a9df934ad21e2a7f7560627')
 
@@ -62,9 +62,7 @@ build() {
 check() {
     cd "$pkgname-$pkgver"
     _goenv
-    # -short leaves out the memory measurements: in 2.4.0 their limit is tighter than the garbage collector's timing
-    # allows, so they fail at random although nothing is wrong with the build
-    go test -short ./...
+    go test ./...
     # Unpacks the embedded 7-Zip and round-trips an archive through it: what no test of the source tree can show
     ./bond selftest
 }
