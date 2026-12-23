@@ -3,7 +3,7 @@
 # Original Co-Maintainer: Kaleb Elwert <belak@coded.io>
 
 pkgname=picotron
-pkgver=0.3.0d2
+pkgver=0.3.0e
 pkgrel=1
 pkgdesc="A fantasy workstation for making pixelart games, animations, music, demos and other curiosities."
 arch=("x86_64" "aarch64")
@@ -20,8 +20,8 @@ source_aarch64=("file://${pkgname}_${pkgver}_raspi.zip")
 
 sha256sums=("04862c5d2f4ec10f4979ec316c4e14b01e073806d90bc23290e8420e142f710a"
             "45525e5ff68d3380492e188e626cf2208491ba0df79cc246aa8560e05f5b3100")
-sha256sums_x86_64=("75e191be4249a08b4bee82d3d0e02127aedd31e3d93d04fe30b5536d8fcf0846")
-sha256sums_aarch64=("ba84788f0b043d75cf4be53a8df80f2c192f3a847e4d1023acbeb82124cbae75")
+sha256sums_x86_64=("42283a7692b9bb7b7585d72a9a5204539b0498010efc1a38af3dd21a64b3a05c")
+sha256sums_aarch64=("f25bd5a7b80145ca70cc18ffdf64b1606d313f6c565db255c21630e175e3f836")
 
 package() {
   # Desktop entry
@@ -34,19 +34,14 @@ package() {
 
   # Binaries
   install -Dm644 "picotron/picotron.dat" "${pkgdir}/opt/${pkgname}/picotron.dat"
-  install -Dm755 "picotron/picotron_dyn" "${pkgdir}/opt/${pkgname}/picotron_dyn"
+  install -Dm755 "picotron/picotron" "${pkgdir}/opt/${pkgname}/picotron"
   install -Dm644 "picotron/picotron_manual.txt" "${pkgdir}/opt/${pkgname}/picotron_manual.txt"
 
-  local _target="picotron_dyn"
-
-  # picotron is the stripped binary and is only available on some platforms, so
-  # we only install (and prefer) it if it exists.
-  if [[ -f "picotron/picotron" ]]; then
-    install -Dm755 "picotron/picotron" "${pkgdir}/opt/${pkgname}/picotron"
-    _target="picotron"
+  # Pi archive doesn't have the other binary
+  if [[ -f "picotron/picotron_dyn" ]]; then
+    install -Dm755 "picotron/picotron_dyn" "${pkgdir}/opt/${pkgname}/picotron_dyn"
   fi
 
-  # Link the preferred binary to /usr/bin
   install -d "${pkgdir}/usr/bin"
-  ln -s "/opt/${pkgname}/${_target}" "${pkgdir}/usr/bin/picotron"
+  ln -s "/opt/${pkgname}/picotron" "${pkgdir}/usr/bin/picotron"
 }
