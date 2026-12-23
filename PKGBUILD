@@ -5,7 +5,7 @@
 # Contributor: Moritz Lipp <mlq@pwmt.org>
 
 pkgname=zathura-epub-mupdf
-pkgver=2026.07.18
+pkgver=2026.12.22
 pkgrel=1
 pkgdesc="EPUB support for Zathura (MuPDF backend) (Supports ePub, and OpenXPS)"
 url="https://pwmt.org/projects/zathura-pdf-mupdf/"
@@ -15,7 +15,7 @@ depends=('cairo' 'girara' 'glib2' 'libmupdf' 'zathura')
 makedepends=('meson' 'ninja')
 conflicts=('zathura-pdf-mupdf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pwmt/zathura-pdf-mupdf/archive/${pkgver}.tar.gz")
-sha512sums=('cec5771582475d2379507e91ea571b203a8fbd4861d86754108746603e4ec58a441442e0b5e6c9c707c8c8f45a05571b0535acc0bc2023631c8955e1112dda0d')
+sha512sums=('5fbcdf53bf6aee800f3e6ddd794870bb5f9e9bce0a787dfd0189d9a51b670f453b217e7e4fe88e7232b57fd62f105af33c1ea17c055dfb255b6bfd3ca7cfddb0')
 
 build() {
         cd "${pkgname/epub/pdf}-${pkgver}"
