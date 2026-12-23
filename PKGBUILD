@@ -2,7 +2,7 @@
 
 pkgname=python-ed2k
 _name=${pkgname#python-}
-pkgver=0.0.2.2
+pkgver=0.0.3
 pkgrel=1
 epoch=
 pkgdesc="Python ed2k hash module."
@@ -28,7 +28,7 @@ makedepends=(
 options=('!strip')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('af3ff59fc7e71572b095f7246242ddc34d86da0582f081dafa87b3232be5a13a')
+sha256sums=('243c82d72a792005ad89f9c3055e927c70ddb1e8ea2f8318ca790fd93296454c')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
