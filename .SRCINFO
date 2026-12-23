@@ -1,6 +1,6 @@
 pkgbase = cherry-studio-electron-bin
 	pkgdesc = Chat with multiple models, work with agents, build knowledge bases, create images, and automate everyday tasks in one place.
-	pkgver = 2.2.10
+	pkgver = 2.2.11
 	pkgrel = 1
 	url = https://cherryai.com
 	arch = aarch64
@@ -17,18 +17,18 @@ pkgbase = cherry-studio-electron-bin
 	depends = uv
 	depends = mise
 	optdepends = ollama: Use your local LLM
-	provides = cherry-studio=2.2.10
+	provides = cherry-studio=2.2.11
 	conflicts = cherry-studio
 	options = !emptydirs
-	source = LICENSE-2.2.10::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.10/LICENSE
+	source = LICENSE-2.2.11::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.11/LICENSE
 	source = cherry-studio-electron.js
 	source = cherry-studio-electron.sh
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = cherry-studio-electron-2.2.10-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-linux-arm64.deb
-	sha256sums_aarch64 = 7144adc0594ac091240adf0adc98c013f21516ef5bf92b7ff81a94351ae64480
-	source_x86_64 = cherry-studio-electron-2.2.10-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-linux-x64.deb
-	sha256sums_x86_64 = a9c6724b9dfa6b6508825c4686457849d2f61588901efd92495f7dbc6c2d286b
+	source_aarch64 = cherry-studio-electron-2.2.11-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-linux-arm64.deb
+	sha256sums_aarch64 = d5378666678a6552c69413b9e98af1764d06734a97728033e16c6d1b7b716b5c
+	source_x86_64 = cherry-studio-electron-2.2.11-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-linux-x64.deb
+	sha256sums_x86_64 = d7ef5a1dc2b65adcfbaf905026f233ef2c70ea43a2ea07775f8e98079756cc05
 
 pkgname = cherry-studio-electron-bin
