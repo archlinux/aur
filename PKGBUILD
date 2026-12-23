@@ -1,8 +1,8 @@
 # Maintainer: Kppqju77 <ju.adde-gmail-com>
 
 _sdkint=4
-_rev=1
-_build=2
+_rev=4
+_build=5
 _fullrev="${_sdkint}.${_rev}.${_build}"
 pkgname="android-sdk-cmake-4"
 pkgver="${_fullrev}"
@@ -17,8 +17,8 @@ conflicts=("android-sdk-cmake-${_fullrev}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/cmake-${_fullrev}-linux.zip"
         "package.xml")
-sha256sums=('46bda18f0f3c28a55f88da4ba05fec21abe3d9bca0a78a8b18d444987b3dc817'
-            'fb672f32aeea6cbe6653119ffd8956779b19fbc8a663cbaec8bd87cf8329dbde')
+sha256sums=('c18fde67bf408fe2c2e8f83f12d00c6936d4319d5a3bdde27f3c72152e3d0c90'
+            '32429dc9d233b7b570818f5413fe75ef423c7ce22fd6855a1dd1031166d4c725')
 
 package() {
     # Install files

@@ -146,14 +146,14 @@ This is the Android Software Development Kit License Agreement
 
 January 16, 2019
 </license>
-  <localPackage path="cmake;4.1.2" obsolete="false">
+  <localPackage path="cmake;4.4.5" obsolete="false">
     <type-details xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns5:genericDetailsType" />
     <revision>
       <major>4</major>
-      <minor>1</minor>
-      <micro>2</micro>
+      <minor>4</minor>
+      <micro>5</micro>
     </revision>
-    <display-name>CMake 4.1.2</display-name>
+    <display-name>CMake 4.4.5</display-name>
     <uses-license ref="android-sdk-license" />
   </localPackage>
 </ns2:repository>
