@@ -1,0 +1,15 @@
+pkgbase = gnome-shell-extension-super-key-git
+	pkgdesc = Binds the Super key to a chosen command (git version)
+	pkgver = 11.r2.g80f92c1
+	pkgrel = 1
+	url = https://github.com/Tommimon/super-key
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	depends = gnome-shell
+	provides = gnome-shell-extension-super-key=11.r2.g80f92c1
+	conflicts = gnome-shell-extension-super-key
+	source = git+https://github.com/Tommimon/super-key.git#branch=main
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-super-key-git
