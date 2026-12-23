@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=gnome-shell-extension-rounded-window-corners-native
-pkgver=51.3
+pkgver=51.4
 pkgrel=1
 pkgdesc="GNOME Shell extension that rounds every window to match libadwaita, using your live GTK theme."
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
 provides=('gnome-shell-extension-rounded-window-corners')
 conflicts=('gnome-shell-extension-rounded-window-corners')
 source=("git+https://github.com/ztrahmet/rounded-window-corners.git#tag=v$pkgver")
-sha256sums=('98f1d122d04adaa9c8aaf4cb31057447be89dca2855067b53f4bb4cd879ebbb1')
+sha256sums=('5292e8b0b55cc4777bad1d29cac3d556ab99d379b048dc837730d9257b5951f9')
 
 build() {
   cd rounded-window-corners
