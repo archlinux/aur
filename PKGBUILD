@@ -2,7 +2,7 @@
 
 _pkgname=git-changelog
 pkgname=python-git-changelog
-pkgver=2.13.0
+pkgver=2.13.1
 pkgrel=1
 pkgdesc="Automatic changelog generator using Jinja2 templates"
 arch=('any')
@@ -35,7 +35,7 @@ checkdepends=(
     'python-tomli-w>=1.2'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pawamoy/git-changelog/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('885d165cde6a574ce0700bb122cfbc72e1342d7b144fdcdc7bb960deca3035c9')
+sha256sums=('842421e9f43787ec610a24746fc0ef0f9de503ebc71a71a7b749cf5e55d15d13')
 
 build() {
     cd "$_pkgname-$pkgver"
