@@ -1,0 +1,18 @@
+pkgbase = neo4j-mcp-git
+	pkgdesc = Neo4j official MCP server (git version)
+	pkgver = r1438.a036f9f
+	pkgrel = 1
+	url = https://github.com/neo4j/mcp
+	install = neo4j-mcp.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = neo4j-mcp
+	conflicts = neo4j-mcp
+	source = neo4j-mcp::git+https://github.com/neo4j/mcp.git
+	sha256sums = SKIP
+
+pkgname = neo4j-mcp-git
