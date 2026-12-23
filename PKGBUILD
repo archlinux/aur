@@ -2,7 +2,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname='darkubectl'
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='kubectl-like access to the Hamravesh Darkube platform'
 url='https://github.com/rahacloud/darkubectl'
@@ -13,7 +13,7 @@ conflicts=('darkubectl-bin' 'darkubectl-git')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/rahacloud/darkubectl/releases/download/v${pkgver}/darkubectl-${pkgver}.tar.gz")
-sha256sums=('687937aa67c70a401e32a803cec3b191cf2bd9df9c9eea5c363988ea40ea4e75')
+sha256sums=('092e0ee054a9ecad888b1e2d78677b040dc77f83452a96d8c593b545664c663a')
 prepare() {
   export GOFLAGS="-mod=readonly -modcacherw"
   go mod download
