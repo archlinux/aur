@@ -2,83 +2,86 @@
 # Contributor: Bart De Vries <bart at mogwai dot be>
 
 pkgname=snapcast-git
-_pkgname_snapos=snapos-git
-pkgver=v0.27.0.r65.g86cd4b2b
-pkgrel=3
+_pkgname=snapcast
+_snapweb_version=0.9.3
+pkgver=0.35.0.r35.g8425cd33
+pkgrel=1
 pkgdesc="Synchronous multi-room audio player"
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
-url="https://github.com/badaix/snapcast"
-license=('GPL')
-depends=(alsa-lib avahi libvorbis flac opus expat libsoxr libpulse)
-makedepends=(cmake alsa-utils boost)
-provides=("snapcast")
+url="https://github.com/snapcast/snapcast"
+license=('GPL-3.0-or-later')
+depends=(alsa-lib avahi libvorbis libogg flac opus expat libsoxr libpulse libpipewire openssl
+         glibc libgcc libstdc++)
+makedepends=(git cmake boost)
+optdepends=("python-websocket-client: stream plugin script"
+            "python-mpd2: stream plugin script"
+            "python-musicbrainzngs: stream plugin script"
+            "python-requests: stream plugin script"
+            "python-gobject: mpd plugin support"
+            "python-dbus: mpd plugin support"
+            "python-plexapi: plex plugin support")
+provides=("snapcast=${pkgver}")
 conflicts=("snapcast")
 install="snapcast.install"
 backup=('etc/default/snapserver' 'etc/default/snapclient' 'etc/snapserver.conf')
-source=("${pkgname}::git+$url.git#branch=develop"
-        "${_pkgname_snapos}::git+https://github.com/badaix/snapos.git#branch=develop"
+source=("${_pkgname}::git+${url}.git#branch=develop"
+        "snapweb-${_snapweb_version}.zip::https://github.com/snapcast/snapweb/releases/download/v${_snapweb_version}/snapweb.zip"
         "snapcast.sysusers"
         "snapcast.tmpfiles"
         "snapcast.install")
-
-optdepends=("python-websocket-client: stream plugin script"
-            "python-mpd2: stream plugin script"
-            "python-musicbrainzngs: stream plugin script")
-
+noextract=("snapweb-${_snapweb_version}.zip")
 sha256sums=('SKIP'
-            'SKIP'
+            'cc258df98b8c474ea19048bc84c0c2e2c5fbc3b0856aef03a838f3a4489fa4c7'
             '9fe6e9e07adb77f555a617b772e6d01e098e1dfaad1e8075e03a7d7ba76141de'
             'e8c3441c4ca646a9b66d61355e90862fd3481562ae3b4e0a4bc1c978464ae2c7'
-            '87945989ce215c3720e12e9d53642d7b1112f8276cd02d999fd7e27517aea126')
+            '23a0390774279f8c5d02d3307cfb67f2e9360f42704bb4f13d8c43e091fe997f')
 
 pkgver() {
-    cd "${pkgname}"
-    git describe --long | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+    cd "${_pkgname}"
+    git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+    # the snapcast repository only ships a placeholder page for snapweb
+    mkdir -p snapweb
+    bsdtar -xf "snapweb-${_snapweb_version}.zip" -C snapweb
 }
 
 build() {
-    cd "${pkgname}"
-    cmake -B build -S . \
+    # keep build paths out of the binaries (assertions and logging use __FILE__)
+    CXXFLAGS+=" -ffile-prefix-map=${srcdir}/="
+
+    cmake -B build -S "${_pkgname}" \
           -DCMAKE_BUILD_TYPE=None \
           -DCMAKE_INSTALL_PREFIX=/usr \
+          -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+          -DBUILD_WITH_PULSE=ON \
+          -DBUILD_WITH_PIPEWIRE=ON \
+          -DSNAPWEB_DIR="${srcdir}/snapweb" \
           -Wno-dev
-    make -C build
+    cmake --build build
 }
 
 package() {
-    cd "${pkgname}"
+    DESTDIR="${pkgdir}" cmake --install build
 
-    install -Dm755 bin/snapserver "${pkgdir}/usr/bin/snapserver"
-    install -Dm644 server/snapserver.1 "${pkgdir}/usr/share/man/man1/snapserver.1"
-    install -Dm644 server/etc/snapserver.conf "${pkgdir}/etc/snapserver.conf"
-    # install snapweb
-    for file in server/etc/snapweb/*\.*; 
-        do install -Dm 644 ${file} -t "${pkgdir}/usr/share/snapserver/snapweb/"; 
+    cd "${_pkgname}"
+
+    # plug-ins (cmake installs only some of them)
+    install -Dm755 server/etc/plug-ins/*.py -t "${pkgdir}/usr/share/snapserver/plug-ins/"
+
+    # systemd units and their environment files
+    local _name
+    for _name in snapserver snapclient; do
+        install -Dm644 "extras/package/debian/${_name}.service" "${pkgdir}/usr/lib/systemd/system/${_name}.service"
+        install -Dm644 "extras/package/debian/${_name}.default" "${pkgdir}/etc/default/${_name}"
     done
-    # install plug-ins
-    for file in server/etc/plug-ins/*\.*;
-        do install -Dm 755 ${file} -t "${pkgdir}/usr/share/snapserver/plug-ins/";
-    done
-
-    install -Dm755 bin/snapclient "${pkgdir}/usr/bin/snapclient"
-    install -Dm644 client/snapclient.1 "${pkgdir}/usr/share/man/man1/snapclient.1"
-
-    install -Dm644 "${srcdir}/${_pkgname_snapos}/debian/snapserver.service" "${pkgdir}/usr/lib/systemd/system/snapserver.service"
-    install -Dm644 "${srcdir}/${_pkgname_snapos}/debian/snapserver.default" "${pkgdir}/etc/default/snapserver"
-    install -Dm644 "${srcdir}/${_pkgname_snapos}/debian/snapclient.service" "${pkgdir}/usr/lib/systemd/system/snapclient.service"
-    install -Dm644 "${srcdir}/${_pkgname_snapos}/debian/snapclient.default" "${pkgdir}/etc/default/snapclient"
 
     install -Dm644 "${srcdir}/snapcast.sysusers" "${pkgdir}/usr/lib/sysusers.d/snapclient.conf"
     install -Dm644 "${srcdir}/snapcast.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/snapclient.conf"
 
-    # install documentation
+    # documentation and example control scripts
     install -d "${pkgdir}/usr/share/doc/${pkgname}/control"
-    cp -R doc/* "${pkgdir}/usr/share/doc/${pkgname}/"
-    install -Dm644 "changelog.md" "${pkgdir}/usr/share/doc/${pkgname}"
-
-    find "${pkgdir}"/usr/share/doc/${pkgname} -type f -exec chmod 0644 {} \;
-    find "${pkgdir}"/usr/share/doc/${pkgname} -type d -exec chmod 0755 {} \;
-
-    # example control scripts
+    cp -R doc/* changelog.md "${pkgdir}/usr/share/doc/${pkgname}/"
     cp -R control/* "${pkgdir}/usr/share/doc/${pkgname}/control/"
 }

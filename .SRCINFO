@@ -1,42 +1,53 @@
 pkgbase = snapcast-git
 	pkgdesc = Synchronous multi-room audio player
-	pkgver = v0.27.0.r65.g86cd4b2b
-	pkgrel = 3
-	url = https://github.com/badaix/snapcast
+	pkgver = 0.35.0.r35.g8425cd33
+	pkgrel = 1
+	url = https://github.com/snapcast/snapcast
 	install = snapcast.install
 	arch = x86_64
 	arch = armv6h
 	arch = armv7h
 	arch = aarch64
-	license = GPL
+	license = GPL-3.0-or-later
+	makedepends = git
 	makedepends = cmake
-	makedepends = alsa-utils
 	makedepends = boost
 	depends = alsa-lib
 	depends = avahi
 	depends = libvorbis
+	depends = libogg
 	depends = flac
 	depends = opus
 	depends = expat
 	depends = libsoxr
 	depends = libpulse
+	depends = libpipewire
+	depends = openssl
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	optdepends = python-websocket-client: stream plugin script
 	optdepends = python-mpd2: stream plugin script
 	optdepends = python-musicbrainzngs: stream plugin script
-	provides = snapcast
+	optdepends = python-requests: stream plugin script
+	optdepends = python-gobject: mpd plugin support
+	optdepends = python-dbus: mpd plugin support
+	optdepends = python-plexapi: plex plugin support
+	provides = snapcast=0.35.0.r35.g8425cd33
 	conflicts = snapcast
+	noextract = snapweb-0.9.3.zip
 	backup = etc/default/snapserver
 	backup = etc/default/snapclient
 	backup = etc/snapserver.conf
-	source = snapcast-git::git+https://github.com/badaix/snapcast.git#branch=develop
-	source = snapos-git::git+https://github.com/badaix/snapos.git#branch=develop
+	source = snapcast::git+https://github.com/snapcast/snapcast.git#branch=develop
+	source = snapweb-0.9.3.zip::https://github.com/snapcast/snapweb/releases/download/v0.9.3/snapweb.zip
 	source = snapcast.sysusers
 	source = snapcast.tmpfiles
 	source = snapcast.install
 	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = cc258df98b8c474ea19048bc84c0c2e2c5fbc3b0856aef03a838f3a4489fa4c7
 	sha256sums = 9fe6e9e07adb77f555a617b772e6d01e098e1dfaad1e8075e03a7d7ba76141de
 	sha256sums = e8c3441c4ca646a9b66d61355e90862fd3481562ae3b4e0a4bc1c978464ae2c7
-	sha256sums = 87945989ce215c3720e12e9d53642d7b1112f8276cd02d999fd7e27517aea126
+	sha256sums = 23a0390774279f8c5d02d3307cfb67f2e9360f42704bb4f13d8c43e091fe997f
 
 pkgname = snapcast-git
