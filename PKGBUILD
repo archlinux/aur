@@ -1,7 +1,7 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=easytier-gui-nightly-bin
-pkgver=2.7.1.r20261221.0fa443b
+pkgver=2.7.1.r20261222.2341542
 pkgrel=1
 pkgdesc="Mesh VPN with WireGuard support (nightly, prebuilt GUI)"
 arch=('x86_64' 'aarch64')
@@ -23,11 +23,11 @@ options=('!strip' '!debug')
 # 资产文件名固定为上一个发布版，必须用 :: 别名加版本与 pkgrel 破除 SRCDEST 缓存；
 # URL 保持字面量（不含 shell 变量），updater 才能改写 source 字段。
 source=('LICENSE')
-source_x86_64=("${pkgname}-x86_64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_amd64.deb")
-source_aarch64=("${pkgname}-aarch64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_arm64.deb")
+source_x86_64=("${pkgname}-x86_64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_amd64.deb")
+source_aarch64=("${pkgname}-aarch64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_arm64.deb")
 b2sums=('4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8')
-b2sums_x86_64=('b6d459009af3d681bd95669555f96e5878cbfbd98bca31820e7100e47408ade4394c9c9ecc062e82c217eade7fbba68b393ff68de943bb3d110c5128feacef45')
-b2sums_aarch64=('24c69ca00c6e275339afa97c6a7b8bc0eda82637dc86920f9b47c3e3b42ac51be57d21a860ed9ca1d57b60e848d84c907d0585e334927b841a914acd6881d923')
+b2sums_x86_64=('4d95eba8bb8293dbf25d4cd9e89a65d5eafa39fa0be23e2252b9fb60bfee21e93e9964f403cc21c76ae13deeab0eb66f740f4aa6304f4d1dc329ff2b44b48638')
+b2sums_aarch64=('9c186934b7949d169d8ada21d4eb28fbdc5dbce0576d0acf28f0fdb4fcc1430172fc036cb3fbfc4626021e048b18083dc533d01cd102bb8d110a2cc6d5844bab')
 package() {
     # makepkg 已把 deb 的 control/data 归档解到 srcdir
     bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}/"
