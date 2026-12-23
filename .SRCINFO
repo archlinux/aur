@@ -1,0 +1,28 @@
+pkgbase = python-pdf-inspector-git
+	pkgdesc = Python bindings for fast PDF inspection, classification and text extraction (git version)
+	pkgver = 1.27.0.r10.gfb599f2
+	pkgrel = 1
+	url = https://github.com/firecrawl/pdf-inspector
+	arch = x86_64
+	license = MIT
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cargo
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-maturin
+	depends = ca-certificates
+	depends = gcc-libs
+	depends = glibc
+	depends = python
+	optdepends = libpdfium: PDF page rendering for OCR
+	optdepends = onnxruntime>=1.27.0: CPU OCR inference
+	provides = python-pdf-inspector=1.27.0.r10.gfb599f2
+	conflicts = python-pdf-inspector
+	conflicts = python-pdf-inspector-bin
+	options = !debug
+	options = !lto
+	source = git+https://github.com/firecrawl/pdf-inspector.git#branch=main
+	sha256sums = SKIP
+
+pkgname = python-pdf-inspector-git
