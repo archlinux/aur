@@ -1,0 +1,22 @@
+pkgbase = wordcraft-nightly-bin
+	pkgdesc = WordCraft word processor - upstream nightly binary
+	pkgver = 0.21.0.nightly.20261222.50995977910.1.gaaae1ea34204
+	pkgrel = 1
+	url = https://github.com/storytold/wordcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/wordcraft/releases/download/v0.21.0-nightly.20261222.50995977910.1.gaaae1ea34204/wordcraft-0.21.0-nightly.20261222.50995977910.1.gaaae1ea34204-linux-x86_64-nightly.tar.gz
+	sha256sums = dfc75db8abfd33715c0da45fa0093cc40e4c821e1e299787aedfe348e794a749
+
+pkgname = wordcraft-nightly-bin
