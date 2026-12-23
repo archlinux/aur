@@ -1,6 +1,6 @@
 pkgname=basalt-ada-inference-git
 pkgver=r349ca9f
-pkgrel=2
+pkgrel=3
 pkgdesc="Local inference engine optimized for NVIDIA Ada Lovelace (sm_89)"
 arch=(x86_64)
 url="https://github.com/KurrynDev13/Basalt-Ada"
@@ -9,7 +9,7 @@ depends=("cuda" "python")
 makedepends=("git" "cmake" "ninja" "uv")
 optdepends=("ffmpeg: video input")
 conflicts=("basalt" "basalt-bin" "basalt-ada-inference" "basalt-inference" "basalt-inference-git")
-provides=("basalt")
+provides=("basalt" "basalt-bench" "basalt-vision" "basalt-device")
 
 source=("basalt-ada-inference-git::git+https://github.com/KurrynDev13/Basalt-Ada.git#branch=main")
 sha256sums=('SKIP')
