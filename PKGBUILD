@@ -4,30 +4,28 @@
 pkgname=kryoflux
 pkgdesc="USB Floppy Controller for Software Preservation"
 pkgver=3.5
-pkgrel=2
+_build=r4
+pkgrel=3
 arch=('x86_64' 'aarch64')
 url="http://www.kryoflux.com"
 license=('custom')
 provides=('capsimage')
 conflicts=('capsimage')
-depends=('libusb')
+depends=('glibc' 'libusb')
 install=kryoflux.install
 makedepends=('gendesk' 'imagemagick')
 optdepends=('java-runtime: for the Kryoflux GUI')
-source=("https://www.kryoflux.com/download/kryoflux_${pkgver}0_linux.tar.gz"
-        'https://kryoflux.com/kryoflux-ui.jar'
+source=("https://www.kryoflux.com/download/kryoflux_${pkgver}0_linux_${_build}.tar.gz"
         '80-kryoflux.rules'
-        'kryoflux.conf'
         'kryoflux.sh')
-md5sums=('aa1a74bc681e2092278506ef4a2126f9'
-         '44a067aa8d40dd0c8c53d6ff3ad8109c'
-         '43ec7eb49fbdab703cafe146145fe0de'
-         'ede10c48b2b1edc5c346e8814f07bcdb'
-         '6811dc57633d7046a540b65e763aa338')
+sha256sums=('f203caf7cd2f883ad67379d8ed86ad55a18fa8f726bd43fd6f6f38b2ae8aa3a9'
+            '97ad62cebf82a811a452ceab896be4669c2c086e87522f95f1941c573f485b8d'
+            '439cb2ea75aa8f8f150bb1ae1e7f0085f7e039dc41c448b0b39456f79571d936')
 
 prepare() {
   cd "${srcdir}"
   gendesk -f -n --pkgname "${pkgname}" --pkgdesc "Control program for KryoFlux" --exec "kryoflux" --categories "Utility;Archiving"
+  bsdtar -xf "Linux_Release${pkgver}0/dtc/kryoflux-ui.jar" images/logo.png
   magick images/logo.png -background None -gravity center -extent 186x186 kryoflux.png
 }
 
@@ -36,8 +34,7 @@ package() {
   #pkgroot=${pkgdir}/usr/local
 
   cd "$srcdir"
-  install -D 80-kryoflux.rules ${pkgdir}/etc/udev/rules.d/80-kryoflux.rules
-  install -D kryoflux.conf ${pkgdir}/etc/modprobe.d/kryoflux.conf
+  install -Dm644 80-kryoflux.rules ${pkgdir}/etc/udev/rules.d/80-kryoflux.rules
 
   cd "$srcdir/Linux_Release${pkgver}0"
   install -d ${pkgroot}/{bin,lib}
@@ -52,13 +49,13 @@ package() {
   mv ${pkgdir}/usr/bin/dtc ${pkgdir}/usr/bin/kdtc
   # we'll also copy dtc under original name to /usr/share/java/kryoflux
   install -Dm755 ${pkgdir}/usr/bin/kdtc ${pkgroot}/share/java/kryoflux/dtc
-  install -Dm644 ${srcdir}/kryoflux-ui.jar ${pkgroot}/share/java/kryoflux/kryoflux-ui.jar
+  install -Dm644 dtc/kryoflux-ui.jar ${pkgroot}/share/java/kryoflux/kryoflux-ui.jar
 
   # Documents
   install -d ${pkgdir}/usr/share/{licenses,doc}/kryoflux
   install -Dm644 LICENCE.txt ${pkgdir}/usr/share/licenses/kryoflux/LICENCE
-  install docs/* ${pkgdir}/usr/share/doc/kryoflux
-  install dtc/*README* ${pkgdir}/usr/share/doc/kryoflux
+  install -m644 docs/* ${pkgdir}/usr/share/doc/kryoflux
+  install -m644 dtc/*README* ${pkgdir}/usr/share/doc/kryoflux
   cp -a schematics ${pkgdir}/usr/share/doc/kryoflux
 
   # Shell wrapper
@@ -67,10 +64,6 @@ package() {
   # Desktop file
   install -Dm644 "${srcdir}/${pkgname}.desktop" "${pkgroot}/share/applications/${pkgname}.desktop"
   install -Dm644 "${srcdir}/${pkgname}.png" "${pkgroot}/share/pixmaps/${pkgname}.png"
-
-  # resolve conflict with filesystem package
-  mv ${pkgdir}/usr/lib64/libcapsimage.so ${pkgdir}/usr/lib/libcapsimage.so
-  rmdir ${pkgdir}/usr/lib64
 }
 
 # vim: ft=sh syn=sh et
