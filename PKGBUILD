@@ -2,7 +2,7 @@
 # Installs the prebuilt bough binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-bough-bin
 _app=bough
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A git graph: branches, commits with their diffs, staging and the everyday git actions, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-bough')
 conflicts=('soroi-bough')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('40a495e38185549a775b3ae35c10666253472eca132232d0ad1886f9e6e19670')
+sha256sums_x86_64=('f9a9d9f366dfd4d7a84937e7d5b6682959412a556e5a14bc057856ff5ad17bea')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
