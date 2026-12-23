@@ -1,7 +1,7 @@
 pkgbase = easytier-gui-nightly-bin
 	pkgdesc = Mesh VPN with WireGuard support (nightly, prebuilt GUI)
 	pkgver = 2.7.1.r20261222.2341542
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/EasyTier/EasyTier
 	arch = x86_64
 	arch = aarch64
@@ -26,9 +26,9 @@ pkgbase = easytier-gui-nightly-bin
 	options = !debug
 	source = LICENSE
 	b2sums = 4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8
-	source_x86_64 = easytier-gui-nightly-bin-x86_64-2.7.1.r20261222.2341542-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_amd64.deb
-	b2sums_x86_64 = 4d95eba8bb8293dbf25d4cd9e89a65d5eafa39fa0be23e2252b9fb60bfee21e93e9964f403cc21c76ae13deeab0eb66f740f4aa6304f4d1dc329ff2b44b48638
-	source_aarch64 = easytier-gui-nightly-bin-aarch64-2.7.1.r20261222.2341542-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_arm64.deb
-	b2sums_aarch64 = 9c186934b7949d169d8ada21d4eb28fbdc5dbce0576d0acf28f0fdb4fcc1430172fc036cb3fbfc4626021e048b18083dc533d01cd102bb8d110a2cc6d5844bab
+	source_x86_64 = easytier-gui-nightly-bin-x86_64-2.7.1.r20261222.2341542-2.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_amd64.deb
+	b2sums_x86_64 = 8d582bc43ce1e102ed5ab205630930e16b9e053bb674e07bea077580f49ddfbfc8d64b58ec5d81df445fe1f658b0f52416ba8be8dcfe43582a8c9e761d7f6afb
+	source_aarch64 = easytier-gui-nightly-bin-aarch64-2.7.1.r20261222.2341542-2.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.2_arm64.deb
+	b2sums_aarch64 = eabd4e98c56a7fbdf9ff016b3ca5753309965bfae97c285fc7782f12fad31312808788122f2f52dfcc2aa1acf387a490026e56fda6c97ae9d19ed290ce2482cd
 
 pkgname = easytier-gui-nightly-bin
