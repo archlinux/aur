@@ -1,6 +1,6 @@
 pkgbase = charles
 	pkgdesc = Web debugging proxy application
-	pkgver = 5.2.3
+	pkgver = 5.2.4
 	pkgrel = 1
 	url = http://www.charlesproxy.com
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = charles
 	depends = hicolor-icon-theme
 	provides = charles
 	conflicts = charles-bin
-	source = http://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3_x86_64.tar.gz
-	md5sums = 79749b38d6be56000917f4c342bbde79
+	source = http://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4_x86_64.tar.gz
+	md5sums = ae5439f7f7c68682ecc69976dc2abb6c
 
 pkgname = charles
