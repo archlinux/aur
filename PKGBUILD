@@ -7,7 +7,7 @@
 # After editing, regenerate .SRCINFO: makepkg --printsrcinfo > .SRCINFO
 
 pkgname=romforge
-pkgver=0.32.1
+pkgver=0.33.0
 pkgrel=1
 pkgdesc="Identify, tidy and play your ROM collection"
 arch=('x86_64')
@@ -29,7 +29,7 @@ conflicts=('romforge-bin')
 # Rust does its own LTO; makepkg's C flags for it break the bundled C code.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('129cdd9fdd4571f0cabb36a175f002dc64849a5a0b3b2fcc2269f12a79b4d87b')
+sha256sums=('f36ae45df486f2d59702ee787545c720e2d85338fa02a08e17d6b86287fb5bbf')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.86')  # uq-compat: from uQ's compat/family.toml
 
