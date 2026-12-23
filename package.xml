@@ -168,7 +168,7 @@ January 16, 2019
       <translatedAbis>arm64-v8a</translatedAbis>
     </type-details>
     <revision>
-      <major>7</major>
+      <major>8</major>
     </revision>
     <display-name>16 KB Page Size Google APIs Intel x86_64 Atom System Image</display-name>
     <uses-license ref="android-sdk-license" />
