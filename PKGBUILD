@@ -1,7 +1,7 @@
 # Maintainer: gambarim <gambarim@pm.me>
 
 pkgname=buzz-bin
-pkgver=1.0.6
+pkgver=1.0.22
 pkgrel=1
 pkgdesc='Self-hostable workspace where humans and AI agents build together, on a relay you own'
 arch=('x86_64')
@@ -25,7 +25,7 @@ depends=(
 options=('!strip' '!debug')
 conflicts=('buzz-appimage')
 source=("${url}/releases/download/v${pkgver}/Buzz_${pkgver}_amd64.deb")
-sha256sums=('762ff07136e3ca138cd0647f8f15c5275a29428779972b15fe1411196c79b327')
+sha256sums=('2d405816b175b51071e2e5437c070c214d04798b4d38670dd1c3a61afd5752b0')
 
 package() {
   cd "${srcdir}"
