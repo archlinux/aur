@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=miteiru
 _pkgname=Miteiru
-pkgver=8.10.0
+pkgver=8.11.1
 _nodeversion=24
 pkgrel=1
 pkgdesc="Free video player for learning Japanese, Mandarin, Cantonese and Vietnamese from what you watch. Click any subtitle word for its reading and offline dictionary meaning. Plays local files and YouTube, with dual subtitles, karaoke lyrics and Anki export."
@@ -36,7 +36,7 @@ optdepends=(
 	'gst-libav'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3409b5701f13a58bcd2772be535dcf52dbaf0e1607a9faa6a89c71e1a8bf63b8')
+sha256sums=('67c06efa6bd60a783b470a279777edd159870b618b6b35e50b027c8f3d575c77')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
