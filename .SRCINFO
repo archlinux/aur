@@ -1,6 +1,6 @@
 pkgbase = rust-blender-mcp-bin
 	pkgdesc = MCP server for Blender, with 26 typed tools over a native in-Blender bridge
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/EL4CTEO/rust-blender-mcp
 	install = rust-blender-mcp-bin.install
@@ -13,9 +13,9 @@ pkgbase = rust-blender-mcp-bin
 	conflicts = rust-blender-mcp
 	options = !strip
 	options = !debug
-	source_x86_64 = rust-blender-mcp-0.6.0-x86_64.tar.gz::https://github.com/EL4CTEO/rust-blender-mcp/releases/download/v0.6.0/rust-blender-mcp-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 42a92511781cf3ebae108f28e84054ea595ef1fb7a4c5cf1e37ae91d9663d7ef
-	source_aarch64 = rust-blender-mcp-0.6.0-aarch64.tar.gz::https://github.com/EL4CTEO/rust-blender-mcp/releases/download/v0.6.0/rust-blender-mcp-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 290a9ef328f7c38f0db862e1558f5f136057638b71918a2af27caaa7427a7347
+	source_x86_64 = rust-blender-mcp-0.7.0-x86_64.tar.gz::https://github.com/EL4CTEO/rust-blender-mcp/releases/download/v0.7.0/rust-blender-mcp-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6de5d4a755732b48e2a61dd2c39462d6a73026dac655fb9cd5e0815de21128a5
+	source_aarch64 = rust-blender-mcp-0.7.0-aarch64.tar.gz::https://github.com/EL4CTEO/rust-blender-mcp/releases/download/v0.7.0/rust-blender-mcp-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = cb4e957ca0af19cb1db26488beadb5f3feac0867766eed6659b3481fc0f0925c
 
 pkgname = rust-blender-mcp-bin
