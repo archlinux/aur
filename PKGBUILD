@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=levelrail-cli-bin
-pkgver=1.8.2
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Command line client for Levelrail, a self-hosted deployment platform (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -21,10 +21,10 @@ source=("levelrail-${pkgver}-README.md::${_raw}/README.md"
         "levelrail-${pkgver}-NOTICE::${_raw}/NOTICE")
 source_x86_64=("levelrail-cli-${pkgver}-linux-amd64.deb::${_release}/levelrail-cli-linux-amd64.deb")
 source_aarch64=("levelrail-cli-${pkgver}-linux-arm64.deb::${_release}/levelrail-cli-linux-arm64.deb")
-sha256sums=('bf7f27a2a1781ef64c2d035ecee78be06d5f3a8764a553fccdce664a25fc2767'
+sha256sums=('db50e7a9504733455e0f6b8fee22d2801d3e49e5a3002b72a82af1e71658ffd9'
             '76b708263f17bc2b2e2d51cd4da650187ae855577e1ea3c012de34f7746c9071')
-sha256sums_x86_64=('badb827753271cf85bcf6df8b0fc219437150824cdc831174df05495e7f08a80')
-sha256sums_aarch64=('583359b3bef15e219371e1e1df3c1faa7f095e366454fefde1ec94d47ac2b50c')
+sha256sums_x86_64=('b5eb9a387e0287ec16e3a960daf67d30036255d480d8f23abf814fc2b7cb65ec')
+sha256sums_aarch64=('875cf9c1b33a79d5c29eb683d68205b448f649604d84b11a3fb84c4f895a6fd3')
 
 package() {
   bsdtar -xf data.tar.gz -C "${pkgdir}"
