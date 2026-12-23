@@ -1,6 +1,6 @@
 # Maintainer: Taxin <https://github.com/taxin-404>
 pkgname=odysseus-ai
-pkgver=2026.07.23.cf4e240
+pkgver=2026.12.22.a529df63
 pkgrel=1
 pkgdesc="A self-hosted AI workspace with chat, agents, deep research, calendar, notes and more"
 arch=('any')
@@ -10,10 +10,10 @@ depends=(
     'python>=3.11'
     'tmux'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/odysseus-dev/odysseus/archive/cf4e240ad1622da6a904f496b19d656a2b9c6393.tar.gz"
+source=("$pkgname-$pkgver.tar.gz::https://github.com/odysseus-dev/odysseus/archive/a529df63045b273d92e1d3450ad2dcb6955bdec8.tar.gz"
         "odysseus-ai.desktop"
         "odysseus-ai.svg")
-sha256sums=('5fc6a9038610926cdc62c2b21b1315f5bc083bf4e5afc320a6fe09a3518994ed'
+sha256sums=('4d1cd2cf11b2cfd21b6d9c11f5e18aa633244a623c25828ac250d7fc12069951'
             'f21605f96ec6067504d15c788fe009890d07364f14e78da6e071cb8b922e43df'
             '9d909012e4daf1a8bf4bec2bf4912ce546da8ce7828ec2cea6ca55886e94f916')
 install="$pkgname.install"
@@ -23,12 +23,12 @@ backup=(
 )
 
 prepare() {
-    cd "$srcdir/odysseus-cf4e240ad1622da6a904f496b19d656a2b9c6393"
+    cd "$srcdir/odysseus-a529df63045b273d92e1d3450ad2dcb6955bdec8"
     grep -v -E '^(pytest|pytest-asyncio)' requirements.txt > requirements.filtered.txt
 }
 
 package() {
-    cd "$srcdir/odysseus-cf4e240ad1622da6a904f496b19d656a2b9c6393"
+    cd "$srcdir/odysseus-a529df63045b273d92e1d3450ad2dcb6955bdec8"
 
     install -dm755 "$pkgdir/usr/lib/$pkgname"
     cp -r \
