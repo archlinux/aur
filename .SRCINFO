@@ -1,6 +1,6 @@
 pkgbase = gostman-bin
 	pkgdesc = An API client for REST, GraphQL, gRPC and WebSocket that you, your CI pipeline and your coding agent share. Desktop app, web app and command line, no account.
-	pkgver = 1.34.0
+	pkgver = 1.35.0
 	pkgrel = 1
 	url = https://github.com/kunalgoesbyken/gostman
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = gostman-bin
 	options = !strip
 	options = !emptydirs
 	options = !debug
-	source_x86_64 = gostman-1.34.0.deb::https://github.com/kunalgoesbyken/gostman/releases/download/v1.34.0/Gostman-linux-amd64.deb
-	b2sums_x86_64 = 536a0c1cdbc2ce4fb13aa663fa5075e9f1d34bf4a668cd67c3a724f90253b5c3a027fa1201830bb696f73487bcc3213524a2ee65bfba19be9bdfa774c6e7492e
+	source_x86_64 = gostman-1.35.0.deb::https://github.com/kunalgoesbyken/gostman/releases/download/v1.35.0/Gostman-linux-amd64.deb
+	b2sums_x86_64 = 0c6efce84a0486d009ae0855848ed22bd2b8e10739ce652c7695a013a3a9cd4ecf917bf0487cd4f1940c0a574ee885c45ddb99c8a23e9b6cc5c10dba0c7c488e
 
 pkgname = gostman-bin
