@@ -1,17 +1,17 @@
 pkgbase = masscode-bin
 	pkgdesc = A free, open-source developer workspace. Snippets, notes, HTTP requests, calculations, and dev tools in one local-first app.
-	pkgver = 6.5.0
+	pkgver = 6.5.1
 	pkgrel = 1
 	url = https://masscode.io/
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = electron34
-	provides = masscode=6.5.0
+	provides = masscode=6.5.1
 	conflicts = masscode
-	source = masscode-6.5.0-x86_64.AppImage::https://github.com/massCodeIO/massCode/releases/download/v6.5.0/massCode-6.5.0.AppImage
+	source = masscode-6.5.1-x86_64.AppImage::https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1.AppImage
 	source = masscode.js
 	source = masscode.sh
-	sha256sums = c4544518b69cc3eac5e9f99bce4745351a477f7036dd293daea3a72dfba7cc81
+	sha256sums = 005e23247048b91b0f5a9a3ece2b637213103c510d5154b1b44fda1e07b1a856
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
