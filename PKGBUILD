@@ -26,7 +26,7 @@ depends=(
 options=('!debug' '!strip')
 
 source=("https://github.com/mijocecr/iscsi-util/releases/download/iscsi-util_v5.2.4/ISCSI-Util.tar.gz")
-sha256sums=('7846441258885fd4d905c74cc176babc2c742199547732d8f4af99c0ea7f06d2')
+sha256sums=('a01c2918a9038909c270451ac0332b1e141221fc40bc9afdafc23eea285b8bfa')
 
 package() {
   install -d "$pkgdir/usr/lib/iscsi-util"
