@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Interactive ls built with rust"
 
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -33,7 +33,7 @@ optdepends=(
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('114678e7a39482796be252579f774ef7050dc527a47cbbdc80eaadf52818846d')
+sha256sums=('32d85f223c5e86751c9755be94f94b26f3f42450caa31b5d787bfec48afed47b')
 
 
 prepare() {
@@ -66,6 +66,18 @@ package() {
 	install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
 
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	cp -rfa "docs/src/content/docs/guides" "${pkgdir}/usr/share/doc/${pkgname}/"
+	cp -rfa "docs/src/content/docs/reference" "${pkgdir}/usr/share/doc/${pkgname}/"
+
+	find "${pkgdir}/usr/share/doc/${pkgname}/" -type f -name "*.md" -exec bash -c '
+		for filepath; do
+			dir=$(dirname "$filepath")
+			base=$(basename "$filepath" .md)
+			newpath="$dir/${base^^}.md"
+			if [[ "$filepath" != "$newpath" ]]; then
+			mv -v "$filepath" "$newpath"
+			fi
+		done' _ {} +
 
 	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

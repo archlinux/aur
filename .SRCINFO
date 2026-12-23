@@ -1,6 +1,6 @@
 pkgbase = lsi
 	pkgdesc = Interactive ls built with rust
-	pkgver = 1.9.2
+	pkgver = 1.9.3
 	pkgrel = 1
 	url = https://github.com/aissasell/lsi
 	arch = x86_64
@@ -9,10 +9,15 @@ pkgbase = lsi
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
+	optdepends = ffmpegthumbnailer: fast video thumbnail extraction in preview pane
+	optdepends = ffmpeg: fallback video thumbnail extraction and ffprobe metadata
+	optdepends = wl-clipboard: copy file paths to clipboard on Wayland
+	optdepends = xclip: copy file paths to clipboard on X11
+	optdepends = xsel: alternative clipboard backend for copying file paths on X11
 	provides = lsi
 	options = !lto
 	options = !strip
-	source = lsi-1.9.2.tgz::https://github.com/aissasell/lsi/archive/1.9.2.tar.gz
-	sha256sums = 114678e7a39482796be252579f774ef7050dc527a47cbbdc80eaadf52818846d
+	source = lsi-1.9.3.tgz::https://github.com/aissasell/lsi/archive/1.9.3.tar.gz
+	sha256sums = 32d85f223c5e86751c9755be94f94b26f3f42450caa31b5d787bfec48afed47b
 
 pkgname = lsi
