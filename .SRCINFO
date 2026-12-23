@@ -1,0 +1,27 @@
+pkgbase = python-markitdown-mdzip
+	pkgdesc = MarkItDown plugin for MDZip (.mdz), with the markitdown-mdz document converter
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/mdzip-project/mdzip-markitdown
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-markitdown
+	depends = python-mdzip-core
+	optdepends = python-mammoth: read Word files (.docx)
+	optdepends = python-lxml: read Word files (.docx)
+	optdepends = python-pptx: read PowerPoint files (.pptx)
+	optdepends = python-pandas: read Excel files (.xlsx, .xls)
+	optdepends = python-openpyxl: read Excel files (.xlsx)
+	optdepends = python-xlrd: read old Excel files (.xls)
+	optdepends = python-pdfminer: read PDF files
+	optdepends = python-pdfplumber: read tables in PDF files
+	provides = markitdown-mdz=0.1.2
+	source = mdzip-markitdown-0.1.2.tar.gz::https://github.com/mdzip-project/mdzip-markitdown/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 686a0b7e2665a6aa8a0204b25f02166cb445ab841bf1378d3d2b1f66384e5b42
+
+pkgname = python-markitdown-mdzip
