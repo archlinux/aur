@@ -17,7 +17,7 @@ depends=('glibc' 'gcc-libs' 'cblas' 'blas' 'opus' 'opusfile' 'opencore-amr'
          'libfdk-aac' 'lame' 'sentencepiece' 'abseil-cpp' 'vulkan-icd-loader')
 makedepends=('cmake' 'shaderc' 'glslang' 'spirv-headers' 'vulkan-headers')
 optdepends=('espeak-ng: phonemizer for the kokoro/piper TTS backends (loaded via dlopen)')
-options=('!lto')
+options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "ggml-$_ggml_commit.tar.gz::https://github.com/CrispStrobe/ggml/archive/$_ggml_commit.tar.gz"
         "c2pa-audio-$_c2pa_commit.tar.gz::https://github.com/CrispStrobe/c2pa-audio/archive/$_c2pa_commit.tar.gz")
