@@ -1,6 +1,6 @@
 pkgbase = khi-bin
 	pkgdesc = Kubernetes History Inspector, a log viewer for Kubernetes troubleshooting
-	pkgver = 0.62.1
+	pkgver = 0.63.0
 	pkgrel = 1
 	url = https://github.com/googlecloudplatform/khi
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = khi-bin
 	conflicts = khi
 	options = !strip
 	options = !debug
-	source = khi-0.62.1-LICENSE::https://raw.githubusercontent.com/googlecloudplatform/khi/v0.62.1/LICENSE
+	source = khi-0.63.0-LICENSE::https://raw.githubusercontent.com/googlecloudplatform/khi/v0.63.0/LICENSE
 	sha256sums = 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
-	source_x86_64 = khi-0.62.1-x86_64::https://github.com/googlecloudplatform/khi/releases/download/v0.62.1/khi-linux-amd64
-	sha256sums_x86_64 = 552cf3872a07611869d3b197a8b39a2c86518100c804639769c04e8670094a18
+	source_x86_64 = khi-0.63.0-x86_64::https://github.com/googlecloudplatform/khi/releases/download/v0.63.0/khi-linux-amd64
+	sha256sums_x86_64 = 1e77830574eadcc585d522de3cd4d6c414c4991b37d4cf5c002a2469dfef118a
 
 pkgname = khi-bin
