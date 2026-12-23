@@ -2,7 +2,7 @@
 
 pkgname=python-numpyro
 _pkgname=numpyro
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Probabilistic programming with NumPy powered by JAX for autograd and JIT compilation to GPU/TPU/CPU"
 arch=('any')
@@ -28,7 +28,7 @@ checkdepends=(
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
         "jax-batched-triangular-solve.patch")
-sha256sums=('13441d320aad3b3a4219a2bb333d491855a1da8bafb4ac50cd9290cb21b66285'
+sha256sums=('1d2e8381ab54a852459d95e0137b4c82e71fe0f0fef0960f8b6212ffb5d65877'
             '2f87d5703bc99b2832ed16763a7f6ead9fc1e62f5feb2dc238e356acd1a31440')
 
 prepare() {
