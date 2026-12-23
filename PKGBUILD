@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=docmd
-pkgver=0.10.3
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Documentation generator that builds a website, search and AI context from Markdown'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('git: page history and edit dates'
             'npm: install plugins with docmd add'
             'python: Python engine')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('44d7d038289814539871d91ba6c7f7eecbc36092f789a85531f05b3d85436a9b')
+sha256sums=('5f12b76c8364751e4e802801d90841f8902500f59020918f043c7043a6819e40')
 
 _pnpm_env() {
   export HOME="${srcdir}/home"
