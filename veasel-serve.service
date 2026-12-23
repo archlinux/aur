@@ -5,6 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+Environment="PATH=%h/.local/bin:%h/.cargo/bin:%h/.bun/bin:%h/go/bin:/usr/local/bin:/usr/bin"
 ExecStart=/usr/bin/veasel serve
 Restart=on-failure
 RestartSec=3
