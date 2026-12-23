@@ -1,6 +1,6 @@
 pkgbase = devo-bin
 	pkgdesc = Open-source, provider-agnostic coding agent that lives in your terminal
-	pkgver = 0.2.25
+	pkgver = 0.2.26
 	pkgrel = 1
 	url = https://github.com/7df-lab/devo
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = devo-bin
 	provides = devo
 	conflicts = devo
 	options = !strip
-	source_x86_64 = devo-bin-0.2.25-x86_64.tar.gz::https://github.com/7df-lab/devo/releases/download/v0.2.25/devo-tui-v0.2.25-x86_64-linux-musl.tar.gz
-	sha256sums_x86_64 = 4b2f6b5009afa8124af1d35093e760086e378f27313d5347383cb358b1400e44
-	source_aarch64 = devo-bin-0.2.25-aarch64.tar.gz::https://github.com/7df-lab/devo/releases/download/v0.2.25/devo-tui-v0.2.25-aarch64-linux-musl.tar.gz
-	sha256sums_aarch64 = 94c895c714ea50938b5ee4b281af62011e2842a7a00b10af09a0811313d3225e
+	source_x86_64 = devo-bin-0.2.26-x86_64.tar.gz::https://github.com/7df-lab/devo/releases/download/v0.2.26/devo-tui-v0.2.26-x86_64-linux-musl.tar.gz
+	sha256sums_x86_64 = 7be3a711bc900b19e92387b170cda10bc2a367bbdd4da17bcb166b16d454c610
+	source_aarch64 = devo-bin-0.2.26-aarch64.tar.gz::https://github.com/7df-lab/devo/releases/download/v0.2.26/devo-tui-v0.2.26-aarch64-linux-musl.tar.gz
+	sha256sums_aarch64 = 401cf7a658634941ebcdd5521fb43905ef79ebfbe3e90ff5307f26d8526fc20b
 
 pkgname = devo-bin
