@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-my
 	pkgdesc = Burmese language pack for Firefox Nightly
-	pkgver = 164.0a1.20261222.095517
+	pkgver = 164.0a1.20261223.093633
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-my
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-my-164.0a1.20261222.095517.xpi
-	source = firefox-nightly-i18n-my-164.0a1.20261222.095517.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.my.langpack.xpi
-	sha256sums = 31bcfbcda46707e4e257ba74016d77249918049bbb20423488c7bec3f34c4259
+	noextract = firefox-nightly-i18n-my-164.0a1.20261223.093633.xpi
+	source = firefox-nightly-i18n-my-164.0a1.20261223.093633.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.my.langpack.xpi
+	sha256sums = a3d250244c64b8241e769f1a6ebb7103e8f611c8ba6f6d9a48f29dd7a9754daf
 
 pkgname = firefox-nightly-i18n-my
