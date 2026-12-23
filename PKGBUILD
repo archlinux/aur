@@ -1,14 +1,15 @@
 # Maintainer: Wojciech Kucjas <wojciech.kucjas@gmail.com>
 # Maintainer: Michał Walenciak <michalwalenciak@gmail.com>
 pkgname=rdhm-agent
-pkgver=0.2.0
-pkgrel=2
+pkgver=0.3.0
+pkgrel=1
 pkgdesc='Remote Disc Health Monitor - Agent daemon'
 arch=('x86_64')
 license=('GPL-3.0-or-later')
 url='https://github.com/Kicer86/RemoteDiskHealthMonitor'
 depends=('smartmontools' 'util-linux')
 makedepends=('cmake' 'gcc' 'git')
+backup=('etc/rdhm/agent.conf')
 install=rdhm-agent.install
 _pkgsrc="RemoteDiskHealthMonitor-$pkgver"
 _cpp_httplib_commit='68fa9bce0f1abb27fc7507c372c6ac0b75f8a878'
@@ -22,7 +23,7 @@ source=(
     "mdns::git+https://github.com/mjansson/mdns.git#commit=${_mdns_commit}"
     "nlohmann-json::git+https://github.com/nlohmann/json.git#commit=${_nlohmann_json_commit}"
 )
-sha256sums=('0bd0bc318485f9f2ceab1f0ef4f5f786ae22694a099752e1bb785543ba24f022'
+sha256sums=('39010629e5653f7a5210f41935a91dbb5cd30640251ac642daf4f79e2b33c2da'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -36,16 +37,12 @@ prepare() {
     cp -a "$srcdir/googletest" external/googletest
     cp -a "$srcdir/mdns" external/mdns
     cp -a "$srcdir/nlohmann-json" external/nlohmann-json
-
-    sed -i 's#/usr/sbin/rdhm-agent#/usr/bin/rdhm-agent#' \
-        packaging/systemd/rdhm-agent.service
 }
 
 build() {
     cmake -B build -S "$srcdir/$_pkgsrc" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
-        -DCMAKE_INSTALL_SBINDIR=bin \
         -DBUILD_MONITOR=OFF \
         -DBUILD_AGENT=ON
     cmake --build build --target agent
