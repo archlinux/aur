@@ -1,6 +1,6 @@
 pkgbase = gryt-chat-bin
 	pkgdesc = Gryt Chat — real-time voice chat desktop client
-	pkgver = 1.16.10
+	pkgver = 1.16.11
 	pkgrel = 1
 	url = https://gryt.chat
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = gryt-chat-bin
 	conflicts = gryt-chat
 	options = !strip
 	options = !debug
-	source = https://github.com/Gryt-chat/gryt/releases/download/v1.16.10/Gryt-Chat-1.16.10-linux-amd64.deb
-	sha256sums = e490a093d7d758c9c602633034922ac1f3c8dccac5fe37c8ba357281dcb2f654
+	source = https://github.com/Gryt-chat/gryt/releases/download/v1.16.11/Gryt-Chat-1.16.11-linux-amd64.deb
+	sha256sums = 0f389bf37368fa23a2135ef5d64556c4c3f76600531e27aab0bd51ce148c9cd5
 
 pkgname = gryt-chat-bin
