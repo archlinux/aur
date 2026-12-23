@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=openkermit
-pkgver=11.1.524
+pkgver=11.1.525
 pkgrel=1
 pkgdesc='Portable network and serial communication and automation software'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -11,7 +11,7 @@ depends=('glibc' 'ncurses' 'openssl' 'pam')
 checkdepends=('check')
 conflicts=('ckermit')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('77dcfa24227c65210fced11c42697285148507c59402b34580dbbad2db5b9cc1')
+sha256sums=('d1606ce7be9fb6da8304840831561c9fcde4123e557f41f3eaabd465ee78668d')
 
 build() {
   cd "ckermit-${pkgver}"
