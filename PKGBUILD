@@ -2,7 +2,7 @@
 _base=torchquad
 pkgname=python-${_base}
 pkgdesc="Package providing torch-based numerical integration methods"
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 arch=(any)
 url="https://github.com/esa/${_base}"
@@ -10,7 +10,7 @@ license=(GPL-3.0-or-later)
 depends=(python-loguru python-scipy python-autoray)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('22fc04f1dff11151da18bdd22549320e28256eec001c32441a39a69e0506b55745ed9f5d0d08de85b3b923658c68685c6ff1f23f1a38b29a423c0c874b4ba74c')
+sha512sums=('da10f7b9f6100c98909dc1c62040e93bf9e91e74eb567839fbebdca42b65a5078330d8ff973af437bd47a6cb4ec4421e5215b571f79111695d88b46e6b80938e')
 
 build() {
   cd ${_base}-${pkgver}

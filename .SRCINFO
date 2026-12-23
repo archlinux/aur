@@ -1,6 +1,6 @@
 pkgbase = python-torchquad
 	pkgdesc = Package providing torch-based numerical integration methods
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/esa/torchquad
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-torchquad
 	depends = python-loguru
 	depends = python-scipy
 	depends = python-autoray
-	source = torchquad-0.7.0.tar.gz::https://github.com/esa/torchquad/archive/v0.7.0.tar.gz
-	sha512sums = 22fc04f1dff11151da18bdd22549320e28256eec001c32441a39a69e0506b55745ed9f5d0d08de85b3b923658c68685c6ff1f23f1a38b29a423c0c874b4ba74c
+	source = torchquad-0.7.1.tar.gz::https://github.com/esa/torchquad/archive/v0.7.1.tar.gz
+	sha512sums = da10f7b9f6100c98909dc1c62040e93bf9e91e74eb567839fbebdca42b65a5078330d8ff973af437bd47a6cb4ec4421e5215b571f79111695d88b46e6b80938e
 
 pkgname = python-torchquad
