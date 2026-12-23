@@ -1,6 +1,6 @@
 pkgbase = wheelwizard
 	pkgdesc = Mario Kart Mod Manager & Retro Rewind Auto Updater
-	pkgver = 2.6.15
+	pkgver = 2.6.16
 	pkgrel = 1
 	url = https://github.com/TeamWheelWizard/WheelWizard
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = wheelwizard
 	provides = wheelwizard
 	conflicts = wheelwizard
 	options = !strip
-	source = WheelWizard-2.6.15-1.tar.gz::https://github.com/TeamWheelWizard/WheelWizard/archive/refs/tags/v2.6.15.tar.gz
-	b2sums = 3a689da510a385d22938776333183bbaacc0ba5671dadf8e729023d160a1ea40b985ac8ef6c1f9e004f9bfea603f80efffd4cbf36a4dcb03e45509314c02b75f
+	source = WheelWizard-2.6.16-1.tar.gz::https://github.com/TeamWheelWizard/WheelWizard/archive/refs/tags/v2.6.16.tar.gz
+	b2sums = 50f6199e40368c286a208fdb7ddcbc86e9d18400bb878d1e53915671c007d05a8a167747c2fd4513a54beb87280d029818a805ea74d5d42b5441f2a4ae32abda
 
 pkgname = wheelwizard
