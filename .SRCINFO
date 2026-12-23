@@ -1,13 +1,12 @@
 pkgbase = morgan-bin
-	pkgdesc = Shell de escritorio para Hyprland: barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)
-	pkgver = 0.3.7
+	pkgdesc = Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/ImJustDoingMyPart/morgan
 	install = morgan.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = MIT
-	depends = hyprland>=0.56
 	depends = libpulse
 	depends = libpipewire
 	depends = glib2
@@ -19,6 +18,8 @@ pkgbase = morgan-bin
 	depends = systemd
 	depends = curl
 	depends = wl-clipboard
+	optdepends = umbriel: el compositor con el que se desarrolla y se prueba morgan (hace falta uno de los dos)
+	optdepends = hyprland>=0.56: el otro compositor posible; su soporte no tiene mantenimiento activo
 	optdepends = matugen: temas (también los curados: las plantillas pasan por matugen)
 	optdepends = awww: fondos de pantalla
 	optdepends = libvips: miniaturas de la banda de fondos
@@ -39,14 +40,14 @@ pkgbase = morgan-bin
 	optdepends = greetd: morgan-greet, la pantalla de inicio de sesión
 	optdepends = xdg-desktop-portal-gtk: que navegadores y apps de Electron sigan el modo claro u oscuro
 	optdepends = jq: capturas, morgan-cuota (cuotas de Claude Code y Antigravity) y umbriel-ciclar (atajos que ciclan apps en Umbriel)
-	provides = morgan=0.3.7
+	provides = morgan=0.4.0
 	provides = notification-daemon
 	conflicts = morgan
 	conflicts = morgan-git
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/morgan-lock
-	source = morgan-0.3.7-x86_64.tar.gz::https://github.com/ImJustDoingMyPart/morgan/releases/download/v0.3.7/morgan-0.3.7-x86_64.tar.gz
-	sha256sums = 5a01fc2cc98d3ce4caa39fda3862d4e944b91157e0dca5e35b846197a11dac7e
+	source = morgan-0.4.0-x86_64.tar.gz::https://github.com/ImJustDoingMyPart/morgan/releases/download/v0.4.0/morgan-0.4.0-x86_64.tar.gz
+	sha256sums = 9e1301c2cd8b220e59352b8a80d3ad2fe950b2c1fd7c17bc6bbbdaa7d756a9a7
 
 pkgname = morgan-bin

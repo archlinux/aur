@@ -9,15 +9,14 @@
 
 pkgname=morgan-bin
 _nombre=morgan
-pkgver=0.3.7
+pkgver=0.4.0
 pkgrel=1
-pkgdesc='Shell de escritorio para Hyprland: barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)'
+pkgdesc='Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)'
 arch=('x86_64')
 url='https://github.com/ImJustDoingMyPart/morgan'
 # El código, GPL; el tema y las plantillas de /usr/share/morgan, MIT (con sus créditos).
 license=('GPL-3.0-or-later' 'MIT')
 depends=(
-    'hyprland>=0.56'
     'libpulse'
     'libpipewire'
     'glib2'
@@ -33,6 +32,8 @@ depends=(
     'wl-clipboard'
 )
 optdepends=(
+    'umbriel: el compositor con el que se desarrolla y se prueba morgan (hace falta uno de los dos)'
+    'hyprland>=0.56: el otro compositor posible; su soporte no tiene mantenimiento activo'
     'matugen: temas (también los curados: las plantillas pasan por matugen)'
     'awww: fondos de pantalla'
     'libvips: miniaturas de la banda de fondos'
@@ -60,7 +61,7 @@ backup=('etc/pam.d/morgan-lock')
 options=('!strip' '!debug')
 install=morgan.install
 source=("$_nombre-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_nombre-$pkgver-x86_64.tar.gz")
-sha256sums=('5a01fc2cc98d3ce4caa39fda3862d4e944b91157e0dca5e35b846197a11dac7e')
+sha256sums=('9e1301c2cd8b220e59352b8a80d3ad2fe950b2c1fd7c17bc6bbbdaa7d756a9a7')
 
 package() {
     cp -a --no-preserve=ownership "$_nombre-$pkgver-x86_64"/. "$pkgdir/"
