@@ -1,10 +1,10 @@
 pkgbase = lib32-nss-mdns
 	pkgdesc = glibc plugin providing host name resolution via mDNS
 	pkgver = 0.15.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lathiat/nss-mdns
 	arch = x86_64
-	license = LGPL
+	license = LGPL-2.1-or-later
 	makedepends = lib32-gcc-libs
 	depends = lib32-glibc
 	source = https://github.com/lathiat/nss-mdns/releases/download/v0.15.1/nss-mdns-0.15.1.tar.gz

@@ -4,11 +4,11 @@
 _pkgname=nss-mdns
 pkgname=lib32-nss-mdns
 pkgver=0.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc="glibc plugin providing host name resolution via mDNS"
 arch=('x86_64')
 url="https://github.com/lathiat/nss-mdns"
-license=('LGPL')
+license=('LGPL-2.1-or-later')
 depends=('lib32-glibc')
 makedepends=('lib32-gcc-libs')
 source=("https://github.com/lathiat/nss-mdns/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
@@ -25,7 +25,6 @@ build() {
         --sysconfdir=/etc \
         --localstatedir=/var \
         --libdir=/usr/lib32 \
-        --disable-lynx
     make
 }
 
