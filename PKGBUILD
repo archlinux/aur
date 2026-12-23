@@ -1,6 +1,6 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 pkgname=plombir
-pkgver=1.0.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='A ridiculously fast static site generator for Crystal.'
 arch=(x86_64 aarch64)
@@ -9,7 +9,7 @@ license=(MPL-2.0)
 depends=(gc glibc libgcc libxml2 libyaml openssl pcre2 zlib)
 makedepends=('crystal>=1.21.0' shards)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/the-cry-labs/plombir/archive/v$pkgver.tar.gz")
-sha256sums=('87311d903cd34a6be12698ab4f8ef2d98bbf65608e3266d49aa6cd7c42230265')
+sha256sums=('99a70cd587c79c87ae0b31b03713edbff4f105a5042be2acd6d7d68d469d03e2')
 
 build() {
 	cd "$pkgname-$pkgver"

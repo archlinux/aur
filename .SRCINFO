@@ -1,6 +1,6 @@
 pkgbase = plombir
 	pkgdesc = A ridiculously fast static site generator for Crystal.
-	pkgver = 1.0.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/the-cry-labs/plombir
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = plombir
 	depends = openssl
 	depends = pcre2
 	depends = zlib
-	source = plombir-1.0.0.tar.gz::https://github.com/the-cry-labs/plombir/archive/v1.0.0.tar.gz
-	sha256sums = 87311d903cd34a6be12698ab4f8ef2d98bbf65608e3266d49aa6cd7c42230265
+	source = plombir-1.2.0.tar.gz::https://github.com/the-cry-labs/plombir/archive/v1.2.0.tar.gz
+	sha256sums = 99a70cd587c79c87ae0b31b03713edbff4f105a5042be2acd6d7d68d469d03e2
 
 pkgname = plombir
