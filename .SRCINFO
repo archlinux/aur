@@ -1,0 +1,29 @@
+pkgbase = python-aiosendspin9.1
+	pkgdesc = Async Python implementation of the Sendspin Protocol (9.1 series, as required by LedFx 2.2)
+	pkgver = 9.1.1
+	pkgrel = 1
+	url = https://pypi.org/project/aiosendspin/
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-aiohttp
+	depends = python-cpace
+	depends = python-cryptography
+	depends = python-mashumaro
+	depends = python-noiseprotocol
+	depends = python-orjson
+	depends = python-zeroconf
+	optdepends = python-av: server, source and asrc features
+	optdepends = python-numpy: server, source and asrc features
+	optdepends = python-pillow: server feature
+	optdepends = python-soxr: asrc feature
+	provides = python-aiosendspin=9.1.1
+	conflicts = python-aiosendspin
+	source = https://files.pythonhosted.org/packages/source/a/aiosendspin/aiosendspin-9.1.1.tar.gz
+	sha256sums = 1e9a33ec5b6dcbc16b4f03c07586195beaa80eb2e5ba4254b97979ae0e0ec4b7
+
+pkgname = python-aiosendspin9.1
