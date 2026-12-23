@@ -3,10 +3,10 @@
 # Debian 13 and verified on Arch Linux by the release workflow).
 pkgname=bitter-browser-bin
 _pkgname=bitter-browser
-pkgver=0.9.3
+pkgver=0.9.5
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop (prebuilt binary)'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://browser.bebitterbebetter.com.br/'
 license=('MPL-2.0')
 depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0' 'gstreamer' 'gst-plugins-base-libs')
@@ -24,7 +24,9 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" 'bitter-browser-git')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.xz")
-sha256sums_x86_64=('243182d566efd8fbab4785479dea59ce47c197187e3e28a70248af1eecc7880a')
+sha256sums_x86_64=('b4b9fc798803b25fa3e21e1fd256c1d78bce9b56fd47ce3036e753f8d93379fd')
+source_aarch64=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.xz")
+sha256sums_aarch64=('05f3e473aef4ae0d83b55d2de04fd5df2ee5394a00ce03d1254b7195b217601a')
 
 package() {
     cd "$_pkgname-$pkgver-linux-$CARCH"

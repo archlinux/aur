@@ -1,9 +1,10 @@
 pkgbase = bitter-browser-bin
 	pkgdesc = Focused, native web browser for the Linux desktop (prebuilt binary)
-	pkgver = 0.9.3
+	pkgver = 0.9.5
 	pkgrel = 1
 	url = https://browser.bebitterbebetter.com.br/
 	arch = x86_64
+	arch = aarch64
 	license = MPL-2.0
 	depends = dconf
 	depends = glib2
@@ -27,12 +28,14 @@ pkgbase = bitter-browser-bin
 	optdepends = xdg-utils: make Bitter Browser the default browser on every desktop
 	optdepends = geoclue: location for sites you allow
 	optdepends = hunspell-en_us: spell checking dictionary (install the ones for your languages)
-	provides = bitter-browser=0.9.3
+	provides = bitter-browser=0.9.5
 	conflicts = bitter-browser
 	conflicts = bitter-browser-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/bernardopg/bitter-browser/releases/download/v0.9.3/bitter-browser-0.9.3-linux-x86_64.tar.xz
-	sha256sums_x86_64 = 243182d566efd8fbab4785479dea59ce47c197187e3e28a70248af1eecc7880a
+	source_x86_64 = https://github.com/bernardopg/bitter-browser/releases/download/v0.9.5/bitter-browser-0.9.5-linux-x86_64.tar.xz
+	sha256sums_x86_64 = b4b9fc798803b25fa3e21e1fd256c1d78bce9b56fd47ce3036e753f8d93379fd
+	source_aarch64 = https://github.com/bernardopg/bitter-browser/releases/download/v0.9.5/bitter-browser-0.9.5-linux-aarch64.tar.xz
+	sha256sums_aarch64 = 05f3e473aef4ae0d83b55d2de04fd5df2ee5394a00ce03d1254b7195b217601a
 
 pkgname = bitter-browser-bin
