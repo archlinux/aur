@@ -1,6 +1,6 @@
 # Maintainer: Norbert Preining <norbert@preining.info>
 pkgname=immurok
-pkgver=0.9.4
+pkgver=0.9.6
 pkgrel=1
 pkgdesc='Wireless fingerprint key companion: BLE daemon, PAM module, CLI/TUI, GTK settings app'
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ options=('!lto')
 backup=('etc/xdg/autostart/com.immurok.Settings.desktop')
 install=immurok.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('58864e8b3c0f57e68472bf0801d281fb478fb5f503ddf8a88b24071e80394228')
+sha256sums=('38a4665eca470e2af5365a6f356900017b77d5e1338ee1889137195b6aac5379')
 
 prepare() {
   cd app-linux-rs-$pkgver
