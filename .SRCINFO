@@ -13,6 +13,6 @@ pkgbase = fortune-mod-blue-cliff
 	optdepends = zenity: alternative plain-text dialog frontend
 	optdepends = noto-fonts-cjk: CJK brush-serif rendering for 碧巌録 header
 	source = fortune-mod-blue-cliff-1.0.9.tar.gz::https://gitlab.com/bodhi.zazen/blue-cliff-record/-/archive/v1.0.9/blue-cliff-record-v1.0.9.tar.gz
-	sha256sums = c01c923b7e6fe63051bd05409cae38aa399992da91c0553f57689d2d7d9da248
+	sha256sums = 719aad7e19fe76537ba3ed5ef00d2475b9e64e7e434d8da7bb6323e916ced680
 
 pkgname = fortune-mod-blue-cliff
