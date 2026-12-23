@@ -1,6 +1,6 @@
 pkgbase = pob-redux-bin
 	pkgdesc = Path of Building for Path of Exile 1 and 2, rebuilt
-	pkgver = 0.9.47
+	pkgver = 0.9.48
 	pkgrel = 1
 	url = https://pobredux.com
 	arch = x86_64
@@ -26,11 +26,11 @@ pkgbase = pob-redux-bin
 	conflicts = pob-redux
 	options = !strip
 	options = !debug
-	source = LICENSE-0.9.47::https://raw.githubusercontent.com/pobredux/pob-redux/v0.9.47/LICENSE
+	source = LICENSE-0.9.48::https://raw.githubusercontent.com/pobredux/pob-redux/v0.9.48/LICENSE
 	sha256sums = 1724147fdca0d7d5be9f05217865af65e595ff3d17c8bcbd58683fe23e8909f7
-	source_x86_64 = pob-redux-0.9.47-x86_64.deb::https://github.com/pobredux/pob-redux/releases/download/v0.9.47/PoB.Redux_0.9.47_amd64.deb
-	sha256sums_x86_64 = 05cdb290ee20354a9102d00328221295c308afc0e8735ebb36f84d66c51c7420
-	source_aarch64 = pob-redux-0.9.47-aarch64.deb::https://github.com/pobredux/pob-redux/releases/download/v0.9.47/PoB.Redux_0.9.47_arm64.deb
-	sha256sums_aarch64 = be6fa0191430c6a2b8ddfa1eaedac3b3995152f9c2529174e75e316e1356aa0e
+	source_x86_64 = pob-redux-0.9.48-x86_64.deb::https://github.com/pobredux/pob-redux/releases/download/v0.9.48/PoB.Redux_0.9.48_amd64.deb
+	sha256sums_x86_64 = f2a16f1824010873a385327895b922c1c629f638bafba50c94a09a6e05642dde
+	source_aarch64 = pob-redux-0.9.48-aarch64.deb::https://github.com/pobredux/pob-redux/releases/download/v0.9.48/PoB.Redux_0.9.48_arm64.deb
+	sha256sums_aarch64 = 91d8fe58729166a1d25d940614c0e116bb5f3e7c2d17492eb696604a8a91dab7
 
 pkgname = pob-redux-bin
