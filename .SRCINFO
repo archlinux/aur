@@ -1,6 +1,6 @@
 pkgbase = gifgrep-bin
 	pkgdesc = Search for GIFs from the terminal
-	pkgver = 0.4.7
+	pkgver = 0.4.8
 	pkgrel = 1
 	url = https://github.com/steipete/gifgrep
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gifgrep-bin
 	provides = gifgrep
 	conflicts = gifgrep
 	options = !debug
-	source_x86_64 = gifgrep-bin-0.4.7-x86_64.tar.gz::https://github.com/steipete/gifgrep/releases/download/v0.4.7/gifgrep_0.4.7_linux_amd64.tar.gz
-	sha256sums_x86_64 = 07d4a8cbeac125ba340a6d5e131e7f9b60629d7983507dea80ef39445c781f29
-	source_aarch64 = gifgrep-bin-0.4.7-aarch64.tar.gz::https://github.com/steipete/gifgrep/releases/download/v0.4.7/gifgrep_0.4.7_linux_arm64.tar.gz
-	sha256sums_aarch64 = 241510b29f65e16b0270ec6419fd730682fb1e2102965b6abf72345b7e513be4
+	source_x86_64 = gifgrep-bin-0.4.8-x86_64.tar.gz::https://github.com/steipete/gifgrep/releases/download/v0.4.8/gifgrep_0.4.8_linux_amd64.tar.gz
+	sha256sums_x86_64 = 855086ca8f3ffed9124679bd918b194849a9e99b3c3a9da8be12b7ee3d2087a2
+	source_aarch64 = gifgrep-bin-0.4.8-aarch64.tar.gz::https://github.com/steipete/gifgrep/releases/download/v0.4.8/gifgrep_0.4.8_linux_arm64.tar.gz
+	sha256sums_aarch64 = a315d307fffdc92746b86c750f083d8f98b21906c8ebf201b6bf588d4697725e
 
 pkgname = gifgrep-bin
