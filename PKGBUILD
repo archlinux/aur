@@ -1,6 +1,6 @@
 pkgname=basalt-ada-inference-git
 pkgver=r349ca9f
-pkgrel=1
+pkgrel=2
 pkgdesc="Local inference engine optimized for NVIDIA Ada Lovelace (sm_89)"
 arch=(x86_64)
 url="https://github.com/KurrynDev13/Basalt-Ada"
@@ -8,7 +8,8 @@ license=(MIT)
 depends=("cuda" "python")
 makedepends=("git" "cmake" "ninja" "uv")
 optdepends=("ffmpeg: video input")
-conflicts=("basalt-ada-inference" "basalt-inference" "basalt-inference-git")
+conflicts=("basalt" "basalt-bin" "basalt-ada-inference" "basalt-inference" "basalt-inference-git")
+provides=("basalt")
 
 source=("basalt-ada-inference-git::git+https://github.com/KurrynDev13/Basalt-Ada.git#branch=main")
 sha256sums=('SKIP')
@@ -53,7 +54,7 @@ cd "$srcdir/basalt-ada-inference-git"
 install -d "$pkgdir/usr/bin"
 for b in basalt basalt-bench basalt-vision basalt-device; do
   install -Dm755 "bin/$b" "$pkgdir/usr/lib/basalt-ada/bin/$b"
-  ln -sfn "/usr/lib/basalt-ada/bin/$b" "$pkgdir/usr/bin/basalt-ada-inference${b#basalt}"
+  ln -sfn "/usr/lib/basalt-ada/bin/$b" "$pkgdir/usr/bin/basalt${b#basalt}"
 done
 
 # serve/ (the Python server), tools/ (on its sys.path), data/ (profiles, draft vocab, bench fixtures)
@@ -87,7 +88,7 @@ Documentation=https://github.com/KurrynDev13/Basalt-Ada
 
 [Service]
 Type=exec
-ExecStart=/usr/bin/basalt-ada-inference serve --config %h/.config/basalt-ada/basalt_config.json
+ExecStart=/usr/bin/basalt serve --config %h/.config/basalt-ada/basalt_config.json
 WorkingDirectory=%h
 
 # serve replaces itself with .venv/bin/python running the server, which forks the engine
