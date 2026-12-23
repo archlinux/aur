@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=oxideterm-bin
 _pkgname=OxideTerm
-pkgver=2.5.6
+pkgver=2.5.7
 pkgrel=1
 pkgdesc="AI-native workspace for local shells and remote machines.Zero Webview, zero OpenSSL, zero telemetry, and no app subscription."
 arch=(
@@ -26,8 +26,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_x64.deb")
-sha256sums_aarch64=('6f97173aa856899adc94267e2f8fa7dacf46a33f9f9999a713460e090223a6b3')
-sha256sums_x86_64=('da40adb4d3fc4efded43c8075b21eab3aeb66b25631be5287e66d6a2034d42de')
+sha256sums_aarch64=('d7fc670795c9b1624cc6867caef932c1e49d3e3496bf62922d1f948e312ba42f')
+sha256sums_x86_64=('b6d0863d50e25fc8880496e7ad8e59271835d3f986ca0818f06d5eb2845a63b4')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
