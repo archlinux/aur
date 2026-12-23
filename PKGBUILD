@@ -2,19 +2,20 @@
 
 pkgname=herdr-app
 pkgver=0.1.21 # renovate: datasource=github-tags depName=herdrdev/herdr-app
-pkgrel=1
+pkgrel=2
 pkgdesc="Native desktop workspace for terminals and coding agents that keep running"
 arch=('x86_64' 'aarch64')
 url="https://github.com/herdrdev/herdr-app"
 license=('Apache-2.0')
 depends=(
+	'glibc'
+	'hicolor-icon-theme'
 	'libgcc'
 	'libxcb'
-	'libxkbcommon'
 	'libxkbcommon-x11'
-	'wayland'
+	'libxkbcommon'
 	'vulkan-icd-loader'
-	'hicolor-icon-theme'
+	'wayland'
 	'zstd'
 )
 makedepends=(
