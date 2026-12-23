@@ -2,7 +2,7 @@
 pkgname=rayburst-bin
 _pkgname=Rayburst
 pkgver=4.1.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Redefining the open-source download manager."
 arch=(
 	'aarch64'
@@ -36,8 +36,8 @@ _install_icons() {
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
 		}
 		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
-	done < <(find "$_search_dir" $ -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' $ \
-		-type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*

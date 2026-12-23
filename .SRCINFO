@@ -1,7 +1,7 @@
 pkgbase = rayburst-bin
 	pkgdesc = Redefining the open-source download manager.
 	pkgver = 4.1.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://rayburst.pages.dev/
 	arch = aarch64
 	arch = x86_64
