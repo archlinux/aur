@@ -1,15 +1,15 @@
 pkgbase = netlify
 	pkgdesc = Create, deploy, and delete new sites hosted on Netlify straight from your terminal
-	pkgver = 27.29.0
+	pkgver = 27.33.0
 	pkgrel = 1
 	url = https://www.netlify.com/docs/cli/
 	arch = any
 	license = MIT
 	depends = nodejs
 	depends = npm
-	noextract = netlify-cli-27.29.0.tgz
+	noextract = netlify-cli-27.33.0.tgz
 	options = !strip
-	source = https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.29.0.tgz
-	sha256sums = c2ff781ef44d56033161e46fe79906763900e549402d72abfe00fa468d8ab65f
+	source = https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.33.0.tgz
+	sha256sums = ce206d92c0d462320caa9d56108dae3cf2624832e3f87c37cfc41f10a7b5319a
 
 pkgname = netlify
