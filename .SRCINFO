@@ -1,6 +1,6 @@
 pkgbase = rkn-block-checker
 	pkgdesc = Diagnose RKN/TSPU internet blocks layer by layer (DNS, TCP, TLS, HTTP)
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/MayersScott/rkn-block-checker
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = rkn-block-checker
 	makedepends = python-wheel
 	depends = python>=3.10
 	depends = python-requests
-	source = https://github.com/MayersScott/rkn-block-checker/releases/download/v0.5.1/rkn_block_checker-0.5.1.tar.gz
-	sha256sums = 3826fe21aff90945707800f7cdc9bc43dacbe762be6491eece78f11d91ea43e0
-	b2sums = e2699d6dde3de10142d250bb31951b8b6850d7381be4a2e6c634d95a2f49dda3651a9d0f788453cb04444e407e883edfe599a425fb0230e080907fab162e60bb
+	source = https://github.com/MayersScott/rkn-block-checker/releases/download/v0.6.0/rkn_block_checker-0.6.0.tar.gz
+	sha256sums = 22686d203fd7b32ab16b678496c1642472fe891bc8092f97bd3e36cf3a6b739c
+	b2sums = d189f2bcda62ca613ae5b23de9beb475fdc08cf3e21e1a16d9b2fceae329ab5d1c82ca9457fccdb14a346927baf9ab099ef31de7950f48582c56584d4341cdf0
 
 pkgname = rkn-block-checker
