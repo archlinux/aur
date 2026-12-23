@@ -2,7 +2,7 @@
 # Updated by .github/workflows/release.yml: pkgver and sha256sums are filled in per release.
 # depends/makedepends are also what CI installs, so keep them complete.
 pkgname=aronnax
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="Nemo fork that doubles as the system file chooser (xdg-desktop-portal FileChooser backend)"
 arch=('x86_64')
@@ -55,7 +55,7 @@ optdepends=(
   'poppler: search helpers support for PDF files'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('9c7ea3e83111c3882f4e103b3bb4154449165a27a72f34187eb151fbcdf640bd')
+sha256sums=('435869b65f7520054773d6c2877badf443ebd0548eb81f978e085a8b48cd9133')
 
 build() {
   arch-meson "${pkgname}-${pkgver}" build -D gtk_layer_shell=true
