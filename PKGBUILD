@@ -14,7 +14,7 @@ optdepends=(
 )
 source=(
 	"tcl-profiling::git+https://github.com/dautor/tcl-profiling.git#branch=master"
-    "tracy::git+https://github.com/wolfpld/tracy.git#tag=v0.15.0"
+	"tracy::git+https://github.com/wolfpld/tracy.git#tag=v0.15.1"
 )
 sha256sums=('SKIP' 'SKIP')
 
@@ -25,7 +25,7 @@ pkgver() {
 
 build() {
 	cd "$srcdir/tcl-profiling"
-    TRACY_DIR="$srcdir/tracy" ./build.sh
+	TRACY_DIR="$srcdir/tracy" ./build.sh
 }
 
 package() {
