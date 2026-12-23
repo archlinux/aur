@@ -2,7 +2,7 @@
 # Builds moorings from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-moorings
 _app=moorings
-pkgver=0.4.3
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Every dev server that runs on this computer: project, port, page title and state, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('docker: published ports of containers' 'xdg-utils: open pages and folders')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('964074bea55233bb33b2f9fe89603f5e152a97b56f2fce37f9e2c9f84824a909')
+sha256sums=('b8c53386f4fc672c61dccb291ae69fc80186d2eeb21a4488b5646cc235f6502e')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
