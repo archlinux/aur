@@ -4,7 +4,7 @@
 # .github/aur/PKGBUILD.in upstream instead of this file.
 
 pkgname=ppm-bin
-pkgver=0.1.2.r13.gdcf23ee
+pkgver=0.1.2.r15.g1fb296e
 pkgrel=1
 pkgdesc="Pumpkin Minecraft plugin manager (nightly) - https://github.com/Pumpkin-MC/ppm"
 arch=('x86_64' 'aarch64')
@@ -14,12 +14,12 @@ depends=('glibc>=2.39' 'libgcc')
 provides=("ppm=$pkgver")
 conflicts=('ppm')
 options=('!strip' '!debug')
-source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/Pumpkin-MC/ppm/dcf23ee36343868d577ac28b18363162354bf1f5/LICENSE")
+source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/Pumpkin-MC/ppm/1fb296e961ec8e26ac61848ab8b67b2c2d9c2377/LICENSE")
 source_x86_64=("ppm-${pkgver}-x86_64::https://github.com/Pumpkin-MC/ppm/releases/download/nightly/ppm-X64-Linux")
 source_aarch64=("ppm-${pkgver}-aarch64::https://github.com/Pumpkin-MC/ppm/releases/download/nightly/ppm-ARM64-Linux")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('31c62070ce4a18d562dbc1bfd1fe8d37ebd228208373497252425143ec4595e6')
-sha256sums_aarch64=('cdd80e2d83fee0b1274d01c643ae7d5c8feb89c7a4899de5ec903b5e54e07d47')
+sha256sums_x86_64=('7c6ebcb1bbd6c3f92229466fdf6be5c31007e10073d97157f482002cd98f25ba')
+sha256sums_aarch64=('5422274546a515c202fe32e4422575047ad5b17fc4fcd2a463057651c560f4fe')
 
 package() {
   install -Dm755 "ppm-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/ppm"
