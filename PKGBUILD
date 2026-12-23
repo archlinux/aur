@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=lib32-opencl-icd-loader
-pkgver=2026.05.29
+pkgver=2026.12.21
 pkgrel=1
 pkgdesc="The OpenCL ICD Loader project. (32-bit)"
 arch=('x86_64')
@@ -13,10 +13,10 @@ makedepends=(
   'opencl-headers'
 )
 optdepends=('lib32-opencl-driver: packaged opencl driver')
-provides=('libOpenCL.so=1' 'lib32-ocl-icd')
+provides=('libOpenCL.so' 'lib32-ocl-icd')
 conflicts=('lib32-ocl-icd')
 source=("OpenCL-ICD-Loader-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939')
+sha256sums=('0fa722b38637df38b38bb7298bdc3b23c24c78adcf7d0db2112f77d1675c84c1')
 
 build() {
   export CC="gcc -m32"

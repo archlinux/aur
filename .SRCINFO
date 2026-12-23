@@ -1,6 +1,6 @@
 pkgbase = lib32-opencl-icd-loader
 	pkgdesc = The OpenCL ICD Loader project. (32-bit)
-	pkgver = 2026.05.29
+	pkgver = 2026.12.21
 	pkgrel = 1
 	url = https://github.com/KhronosGroup/OpenCL-ICD-Loader
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = lib32-opencl-icd-loader
 	makedepends = opencl-headers
 	depends = lib32-glibc
 	optdepends = lib32-opencl-driver: packaged opencl driver
-	provides = libOpenCL.so=1
+	provides = libOpenCL.so
 	provides = lib32-ocl-icd
 	conflicts = lib32-ocl-icd
-	source = OpenCL-ICD-Loader-2026.05.29.tar.gz::https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.05.29.tar.gz
-	sha256sums = 48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939
+	source = OpenCL-ICD-Loader-2026.12.21.tar.gz::https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.12.21.tar.gz
+	sha256sums = 0fa722b38637df38b38bb7298bdc3b23c24c78adcf7d0db2112f77d1675c84c1
 
 pkgname = lib32-opencl-icd-loader
