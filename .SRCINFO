@@ -1,6 +1,6 @@
 pkgbase = rdhm-monitor
 	pkgdesc = Remote Disc Health Monitor - Monitor GUI
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Kicer86/RemoteDiskHealthMonitor
 	arch = x86_64
@@ -12,16 +12,18 @@ pkgbase = rdhm-monitor
 	makedepends = qt6-declarative
 	makedepends = avahi
 	depends = qt6-declarative
+	depends = qt6-svg
 	depends = avahi
-	source = RemoteDiskHealthMonitor-0.2.0.tar.gz::https://github.com/Kicer86/RemoteDiskHealthMonitor/archive/refs/tags/v0.2.0.tar.gz
+	depends = hicolor-icon-theme
+	source = RemoteDiskHealthMonitor-0.3.0.tar.gz::https://github.com/Kicer86/RemoteDiskHealthMonitor/archive/refs/tags/v0.3.0.tar.gz
 	source = cpp_restapi::git+https://github.com/Kicer86/cpp_restapi.git#commit=d440c5ac83b4dda821a2679e4f6c4330cc4875d9
 	source = googletest::git+https://github.com/google/googletest.git#commit=52eb8108c5bdec04579160ae17225d66034bd723
 	source = nlohmann-json::git+https://github.com/nlohmann/json.git#commit=f534f4f75e12893716ea688679aeb768bff426c4
 	source = QtZeroConf::git+https://github.com/jbagg/QtZeroConf.git#commit=81701d6a92d09a9ae091e755a55079f647f5f46c
-	sha256sums = 0bd0bc318485f9f2ceab1f0ef4f5f786ae22694a099752e1bb785543ba24f022
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 39010629e5653f7a5210f41935a91dbb5cd30640251ac642daf4f79e2b33c2da
+	sha256sums = c9f2c912819ef3a22ccfecd2f0baf810c8d3d1ee9d058e6e53d2ae090b4b26c4
+	sha256sums = 3a8fea2f310f73e090dbf10dc16260ab959cccf77bc5482f453d1f4bc3af4bcb
+	sha256sums = b54f5726cfffd9d23e2552cd6a492bce24a443508233e9f6d041a59a35701e81
+	sha256sums = f7dd339be75651d453f2c9c1064e875a9389f064834e4b372e51561a077fb59a
 
 pkgname = rdhm-monitor

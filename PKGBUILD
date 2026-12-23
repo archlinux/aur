@@ -1,13 +1,13 @@
-# Maintainer: Wojciech Kucjas <wojciech.kucjas@gmail.com>
 # Maintainer: Michał Walenciak <michalwalenciak@gmail.com>
+# Maintainer: Wojciech Kucjas <wojciech.kucjas@gmail.com>
 pkgname=rdhm-monitor
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Remote Disc Health Monitor - Monitor GUI'
 arch=('x86_64')
 license=('GPL-3.0-or-later')
 url='https://github.com/Kicer86/RemoteDiskHealthMonitor'
-depends=('qt6-declarative' 'avahi')
+depends=('qt6-declarative' 'qt6-svg' 'avahi' 'hicolor-icon-theme')
 makedepends=('cmake' 'gcc' 'git' 'qt6-base' 'qt6-declarative' 'avahi')
 _pkgsrc="RemoteDiskHealthMonitor-$pkgver"
 _cpp_restapi_commit='d440c5ac83b4dda821a2679e4f6c4330cc4875d9'
@@ -21,11 +21,11 @@ source=(
     "nlohmann-json::git+https://github.com/nlohmann/json.git#commit=${_nlohmann_json_commit}"
     "QtZeroConf::git+https://github.com/jbagg/QtZeroConf.git#commit=${_qtzeroconf_commit}"
 )
-sha256sums=('0bd0bc318485f9f2ceab1f0ef4f5f786ae22694a099752e1bb785543ba24f022'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP')
+sha256sums=('39010629e5653f7a5210f41935a91dbb5cd30640251ac642daf4f79e2b33c2da'
+            'c9f2c912819ef3a22ccfecd2f0baf810c8d3d1ee9d058e6e53d2ae090b4b26c4'
+            '3a8fea2f310f73e090dbf10dc16260ab959cccf77bc5482f453d1f4bc3af4bcb'
+            'b54f5726cfffd9d23e2552cd6a492bce24a443508233e9f6d041a59a35701e81'
+            'f7dd339be75651d453f2c9c1064e875a9389f064834e4b372e51561a077fb59a')
 
 prepare() {
     cd "$srcdir/$_pkgsrc"
