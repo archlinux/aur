@@ -1,7 +1,7 @@
 pkgbase = animeko-appimage
 	pkgdesc = 集找番、追番、看番的一站式弹幕追番平台
 	pkgver = 6.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/open-ani/animeko
 	arch = x86_64
 	license = AGPL-3.0-or-later

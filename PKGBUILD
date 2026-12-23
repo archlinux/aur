@@ -1,7 +1,7 @@
 _pkgname=animeko
 pkgname=${_pkgname}-appimage
 pkgver="6.4.1"
-pkgrel=1
+pkgrel=2
 pkgdesc='集找番、追番、看番的一站式弹幕追番平台'
 arch=('x86_64')
 url='https://github.com/open-ani/animeko'
@@ -21,6 +21,8 @@ prepare() {
     rm -rf squashfs-root
     "./${_appimage}" --appimage-extract >/dev/null
     sed -i -E "s|Icon=icon|Icon=${_pkgname}|g" "squashfs-root/${_pkgname}.desktop"
+    sed -i '/^app\.classpath=/d; /^\[Application\]$/a app.classpath=$APPDIR/*' \
+        squashfs-root/usr/lib/app/Ani.cfg
     # Fix permissions; .AppImage permissions are 700 for all directories
     chmod -R a+rX squashfs-root/usr
 }
