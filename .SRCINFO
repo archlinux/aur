@@ -1,10 +1,11 @@
 pkgbase = moekoemusic-bin
 	pkgdesc = An open-source, concise, and aesthetically pleasing third-party client for KuGou.一款开源简洁高颜值的酷狗第三方客户端
 	pkgver = 1.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://music.moekoe.cn/
 	arch = x86_64
 	license = MIT
+	depends = electron42
 	provides = moekoemusic=1.7.3
 	conflicts = moekoemusic
 	options = !strip
@@ -19,4 +20,3 @@ pkgbase = moekoemusic-bin
 	sha256sums_x86_64 = f6891f7dc8b83a23db682bb22ebbf30fd8c546dcb52470ccf0ada9b41009eaaf
 
 pkgname = moekoemusic-bin
-	depends = electron
