@@ -1,6 +1,6 @@
 pkgbase = python-sigfig
 	pkgdesc = Python library for rounding numbers (with expected results)
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/drakegroup/sigfig
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-sigfig
 	depends = python-sortedcontainers
 	provides = python-sigfig
 	conflicts = python-sigfig
-	source = sigfig-1.4.1.tar.gz::https://files.pythonhosted.org/packages/source/s/sigfig/sigfig-1.4.1.tar.gz
-	sha256sums = 073e5cb9d23c3504e022b337d8a018cffb34f2bf451a123de66c34df9d200d20
+	source = sigfig-1.4.2.tar.gz::https://files.pythonhosted.org/packages/source/s/sigfig/sigfig-1.4.2.tar.gz
+	sha256sums = 81562be6c21b86c60140e1bb34b01c4786fefe2485430274e96198293311d93a
 
 pkgname = python-sigfig
