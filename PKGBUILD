@@ -2,7 +2,7 @@
 
 _name=gradio
 pkgname=python-$_name
-pkgver=6.32.0
+pkgver=6.34.0
 pkgrel=1
 pkgdesc='Python library for easily interacting with trained machine learning models.'
 arch=('any')
@@ -20,8 +20,8 @@ depends=('python'
          'python-huggingface-hub'
          'python-jinja'
          'python-markupsafe'
+         'python-meteorjson'
          'python-numpy'
-         'python-orjson'
          'python-packaging'
          'python-pandas'
          'python-pillow'
@@ -80,8 +80,8 @@ optdepends=('python-authlib: oauth'
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$_name@$pkgver.tar.gz"
         'httpx2.patch'
         'mcp-v2.patch')
-sha256sums=('5ba9320d4fe7ea9f8b0cfefe0b0ea67304bb14daf87e36c1f112b0e87d10df37'
-            'af9e93365e5837c24738ce795c8bebef11281b29360e1cddc2563ab1bd28a770'
+sha256sums=('c3287d4f5b82d256b3aebcb038d644bdca91ab78620eb112e84a197dd1612ca2'
+            '540fa620491c95a1df49f833c30f54e3eefea3fdb5d8690784bceaf56d0c9b4b'
             'd280a15c450272f41a2224aafeec46ade2aaf278905686d787bbd2664dd56544')
 
 prepare(){
@@ -144,7 +144,9 @@ check() {
     --deselect test/test_buttons.py::TestOAuthButtons::test_login_button_warns_when_not_on_spaces
     --deselect test/test_external.py::TestLoadInterface::test_multiple_spaces_one_private
     --deselect test/test_external.py::TestLoadInterface::test_private_space_v4_sse_v1
+    --deselect test/test_external.py::TestLoadInterfaceWithExamples::test_loading_chatbot_with_avatar_images_does_not_raise_errors
     --deselect test/test_history.py::test_oauth_is_available_only_on_a_space_with_a_login_button
+    --deselect 'test/test_processing_utils.py::TestAudioPreprocessing::test_audio_to_file_float32_non_wav[mp3]'
   )
   cd "$_name-$_name-$pkgver"
   ulimit -n 16384

@@ -23,7 +23,7 @@ index 70df024..56809ff 100644
              warnings.warn(
                  f"IMPORTANT: You are using gradio version {current_pkg_version}, "
 diff --git a/gradio/blocks.py b/gradio/blocks.py
-index 392f0db..8c15c41 100644
+index a3e0737..3384b30 100644
 --- a/gradio/blocks.py
 +++ b/gradio/blocks.py
 @@ -27,7 +27,7 @@ from urllib.parse import urlparse, urlunparse
@@ -53,7 +53,7 @@ index 392f0db..8c15c41 100644
                  proxy_urls.add(block_proxy_url)
              if (
                  _selectable := block_config["props"].pop("_selectable", None)
-@@ -3558,7 +3558,7 @@ Received inputs:
+@@ -3563,7 +3563,7 @@ Received inputs:
                      s = "* Running on local URL:  {}://{}:{}"
                      print(s.format(self.protocol, self.server_name, self.server_port))
  
@@ -329,7 +329,7 @@ index 7b97b71..22d1f63 100644
          return False
      return False
 diff --git a/gradio/processing_utils.py b/gradio/processing_utils.py
-index 5fff005..7daed51 100644
+index c63b60b..3f38c4d 100644
 --- a/gradio/processing_utils.py
 +++ b/gradio/processing_utils.py
 @@ -20,7 +20,7 @@ from pathlib import Path
@@ -363,19 +363,19 @@ index 5fff005..7daed51 100644
          return None
      if (
          parsed_original_url.scheme,
-@@ -356,9 +356,9 @@ def lru_cache_async(maxsize: int = 128):
- MAX_REDIRECTS = 20
+@@ -358,9 +358,9 @@ MAX_REDIRECTS = 20
  
- 
--async def async_ssrf_protected_get(url: str) -> httpx.Response:
-+async def async_ssrf_protected_get(url: str) -> httpx2.Response:
+ async def async_ssrf_protected_get(
+     url: str, max_bytes: int | None = None
+-) -> httpx.Response:
++) -> httpx2.Response:
      """SSRF-protected GET: routes through `safehttpx` with the public hostname
 -    allow-list and re-validates each redirect. Returns the `httpx.Response`
 +    allow-list and re-validates each redirect. Returns the `httpx2.Response`
-     without raising on non-2xx status (callers decide how to handle that)."""
-     response = await sh.get(
-         url, domain_whitelist=PUBLIC_HOSTNAME_WHITELIST, _transport=async_transport
-@@ -554,7 +554,7 @@ def move_files_to_cache(
+     without raising on non-2xx status (callers decide how to handle that).
+     If `max_bytes` is set, a ValueError is raised when the decoded body is
+     larger, without reading or decompressing the rest of it."""
+@@ -564,7 +564,7 @@ def move_files_to_cache(
          if (
              block.proxy_url
              and client_utils.is_http_url_like(payload.path)
@@ -384,7 +384,7 @@ index 5fff005..7daed51 100644
          ):
              url = f"{API_PREFIX}/proxy={payload.path}"
          elif block.proxy_url and not client_utils.is_http_url_like(payload.path):
-@@ -696,7 +696,7 @@ async def async_move_files_to_cache(
+@@ -706,7 +706,7 @@ async def async_move_files_to_cache(
          if (
              block.proxy_url
              and client_utils.is_http_url_like(payload.path)
@@ -394,10 +394,10 @@ index 5fff005..7daed51 100644
              url = f"{API_PREFIX}/proxy={payload.path}"
          elif block.proxy_url and not client_utils.is_http_url_like(payload.path):
 diff --git a/gradio/route_utils.py b/gradio/route_utils.py
-index 246f9be..35ac92a 100644
+index 7152537..fb90154 100644
 --- a/gradio/route_utils.py
 +++ b/gradio/route_utils.py
-@@ -39,7 +39,7 @@ from urllib.parse import quote, urlparse
+@@ -40,7 +40,7 @@ from urllib.parse import quote, urlparse
  import anyio
  import fastapi
  import gradio_client.utils as client_utils
@@ -406,7 +406,7 @@ index 246f9be..35ac92a 100644
  import safehttpx
  from gradio_client.documentation import document
  from python_multipart.exceptions import MultipartParseError
-@@ -571,13 +571,13 @@ def get_first_header_value(request: fastapi.Request, header_name: str):
+@@ -590,13 +590,13 @@ def get_first_header_value(request: fastapi.Request, header_name: str):
      return None
  
  
@@ -422,7 +422,7 @@ index 246f9be..35ac92a 100644
      """
  
      x_forwarded_host = get_first_header_value(request, "x-forwarded-host")
-@@ -587,7 +587,7 @@ def get_request_origin(request: fastapi.Request, route_path: str) -> httpx.URL:
+@@ -606,7 +606,7 @@ def get_request_origin(request: fastapi.Request, route_path: str) -> httpx.URL:
          if x_forwarded_host
          else str(x_gradio_server or request.url)
      )
@@ -431,7 +431,7 @@ index 246f9be..35ac92a 100644
      root_url = root_url.copy_with(query=None)
      root_url = str(root_url).rstrip("/")
  
-@@ -600,7 +600,7 @@ def get_request_origin(request: fastapi.Request, route_path: str) -> httpx.URL:
+@@ -619,7 +619,7 @@ def get_request_origin(request: fastapi.Request, route_path: str) -> httpx.URL:
          root_url = root_url[: -len(route_path)]
  
      root_url = root_url.rstrip("/")
@@ -440,7 +440,7 @@ index 246f9be..35ac92a 100644
  
      return root_url
  
-@@ -1493,7 +1493,7 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
+@@ -1764,7 +1764,7 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
      redirects = 0
      while True:
          try:
@@ -449,7 +449,7 @@ index 246f9be..35ac92a 100644
          except Exception as e:
              raise HTTPException(403, f"File not allowed: {url}.") from e
          if parsed.scheme not in ("http", "https") or not parsed.host:
-@@ -1504,8 +1504,8 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
+@@ -1775,8 +1775,8 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
              raise HTTPException(403, f"File not allowed: {url}.") from e
  
          transport = safehttpx.AsyncSecureTransport(verified_ip)
@@ -460,7 +460,7 @@ index 246f9be..35ac92a 100644
          )
          try:
              req = client.build_request(
-@@ -1523,7 +1523,7 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
+@@ -1794,7 +1794,7 @@ async def secure_url_stream_response(url: str, request: StarletteRequest):
              redirects += 1
              if redirects > _FILE_STREAM_MAX_REDIRECTS or not location:
                  raise HTTPException(502, f"Could not fetch file: {url}.")
@@ -470,7 +470,7 @@ index 246f9be..35ac92a 100644
  
          upstream_mime = upstream.headers.get("content-type", "").split(";")[0].strip()
 diff --git a/gradio/routes.py b/gradio/routes.py
-index c6f3ad7..e24ceac 100644
+index 9ed38fa..258f429 100644
 --- a/gradio/routes.py
 +++ b/gradio/routes.py
 @@ -32,7 +32,7 @@ from urllib.parse import urlencode
@@ -480,9 +480,9 @@ index c6f3ad7..e24ceac 100644
 -import httpx
 +import httpx2
  import markupsafe
- import orjson
+ import meteorjson
  from fastapi import (
-@@ -217,12 +217,12 @@ templates = Jinja2Templates(directory=STATIC_TEMPLATE_LIB)
+@@ -218,12 +218,12 @@ templates = Jinja2Templates(directory=STATIC_TEMPLATE_LIB)
  templates.env.filters["toorjson"] = toorjson
  
  # Shared transport keeps the connection pool warm without sharing an
@@ -498,7 +498,7 @@ index c6f3ad7..e24ceac 100644
          max_connections=100,
          max_keepalive_connections=20,
      ),
-@@ -321,12 +321,12 @@ class App(FastAPI):
+@@ -322,12 +322,12 @@ class App(FastAPI):
          return await self.get_current_user(request) is not None
  
      def build_proxy_request(self, url_path):
@@ -513,7 +513,7 @@ index c6f3ad7..e24ceac 100644
          )
          if not is_safe_url:
              raise PermissionError("This URL cannot be proxied.")
-@@ -338,7 +338,7 @@ class App(FastAPI):
+@@ -339,7 +339,7 @@ class App(FastAPI):
          if Context.token is not None:
              headers["Authorization"] = f"Bearer {Context.token}"
          # Build a plain request rather than `client.build_request` so that
@@ -522,7 +522,7 @@ index c6f3ad7..e24ceac 100644
          # across calls (see GHSA-2mr9-9r47-px2g).
          return url, headers
  
-@@ -1331,9 +1331,9 @@ class App(FastAPI):
+@@ -1334,9 +1334,9 @@ class App(FastAPI):
          async def reverse_proxy(url_path: str):
              # Adapted from: https://github.com/tiangolo/fastapi/issues/1788
              try:
@@ -534,7 +534,7 @@ index c6f3ad7..e24ceac 100644
                  )
                  url, headers = app.build_proxy_request(url_path)
                  rp_req = proxy_client.build_request("GET", url, headers=headers)
-@@ -2788,7 +2788,7 @@ demo.launch()
+@@ -2801,7 +2801,7 @@ demo.launch()
  
          """
      try:
@@ -563,10 +563,10 @@ index f5ba5b1..00d72eb 100644
                          break
                  except Exception:
 diff --git a/gradio/tunneling.py b/gradio/tunneling.py
-index f0ea969..25c3e81 100644
+index 228f037..f322dea 100644
 --- a/gradio/tunneling.py
 +++ b/gradio/tunneling.py
-@@ -9,7 +9,7 @@ import sys
+@@ -10,7 +10,7 @@ import threading
  import time
  from pathlib import Path
  
@@ -575,7 +575,7 @@ index f0ea969..25c3e81 100644
  from huggingface_hub.constants import HF_HOME
  
  from gradio.exceptions import ChecksumMismatchError
-@@ -83,7 +83,7 @@ class Tunnel:
+@@ -84,7 +84,7 @@ class Tunnel:
      def download_binary():
          if not Path(BINARY_PATH).exists():
              Path(BINARY_FOLDER).mkdir(parents=True, exist_ok=True)
@@ -585,7 +585,7 @@ index f0ea969..25c3e81 100644
              if resp.status_code == 403:
                  raise OSError(
 diff --git a/gradio/utils.py b/gradio/utils.py
-index bd123b2..2cddfc4 100644
+index d15eb00..f4625e6 100644
 --- a/gradio/utils.py
 +++ b/gradio/utils.py
 @@ -54,7 +54,7 @@ from typing import (
@@ -594,7 +594,7 @@ index bd123b2..2cddfc4 100644
  import gradio_client.utils as client_utils
 -import httpx
 +import httpx2
- import orjson
+ import meteorjson
  from gradio_client.documentation import document
  from gradio_client.exceptions import AppError
 @@ -636,10 +636,10 @@ def download_if_url(article: str) -> str:
@@ -625,7 +625,7 @@ index bd123b2..2cddfc4 100644
              ).is_success
          return head_request.is_success
 diff --git a/gradio/workflow.py b/gradio/workflow.py
-index ec6f059..aa2f3cd 100644
+index ed7da5b..947b784 100644
 --- a/gradio/workflow.py
 +++ b/gradio/workflow.py
 @@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
@@ -637,7 +637,7 @@ index ec6f059..aa2f3cd 100644
  from gradio_client import Client, handle_file
  from gradio_client import utils as client_utils
  from huggingface_hub import HfApi
-@@ -49,11 +49,11 @@ from gradio.workflow_provider_shims import call_with_recovery
+@@ -50,11 +50,11 @@ from gradio.workflow_provider_shims import call_with_recovery
  if TYPE_CHECKING:
      from gradio.workflow_api import WorkflowEndpointManager
  
@@ -651,7 +651,7 @@ index ec6f059..aa2f3cd 100644
  )
  _SEARCH_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="hf-search")
  
-@@ -1272,7 +1272,7 @@ def call_model(
+@@ -1326,7 +1326,7 @@ def call_model(
          a1_missing = a1 is None or a1 == ""
          payload = _resolve(a0) if a1_missing else [_resolve(a0), _resolve(a1)]
          headers = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
@@ -661,7 +661,7 @@ index ec6f059..aa2f3cd 100644
              headers=headers,
              json={"inputs": payload},
 diff --git a/requirements.txt b/requirements.txt
-index 773e704..f07ae81 100644
+index 3fd581a..9a391ef 100644
 --- a/requirements.txt
 +++ b/requirements.txt
 @@ -5,7 +5,7 @@ fastapi>=0.115.2,<1.0
@@ -677,7 +677,7 @@ index 773e704..f07ae81 100644
  python-multipart>=0.0.18,<1.0 # required for fastapi forms.
  pydub<1.0
  pyyaml>=5.0,<7.0
--safehttpx>=0.1.7,<0.2.0
+-safehttpx>=0.1.9,<0.2.0
 +safehttpx>=0.2.0,<0.3.0
  semantic_version~=2.0
  starlette>=1.0.1,<2.0
@@ -755,7 +755,7 @@ index 67b5383..37f3d7c 100644
          mock_response.status_code = 200
          mock_response.json.return_value = {"result": "success"}
 diff --git a/test/test_history.py b/test/test_history.py
-index 76908bb..90ecbd0 100644
+index a501fad..616e050 100644
 --- a/test/test_history.py
 +++ b/test/test_history.py
 @@ -17,7 +17,7 @@ from contextlib import contextmanager
@@ -767,7 +767,7 @@ index 76908bb..90ecbd0 100644
  import pytest
  from fastapi.testclient import TestClient
  
-@@ -485,7 +485,7 @@ class TestServerSideRecording:
+@@ -516,7 +516,7 @@ class TestServerSideRecording:
              with (
                  patch("gradio.history.resolve_token", return_value="tok"),
                  patch("gradio.history.HfApi", return_value=hub),
@@ -776,7 +776,7 @@ index 76908bb..90ecbd0 100644
              ):
                  with open("test/test_files/audio_sample.wav", "rb") as f:
                      (path,) = client.post(
-@@ -606,7 +606,7 @@ class TestServerSideRecording:
+@@ -637,7 +637,7 @@ class TestServerSideRecording:
          ):
              _, local_url, _ = demo.launch(prevent_thread_lock=True)
              try:
@@ -785,7 +785,7 @@ index 76908bb..90ecbd0 100644
  
                      def join(text, session_hash, headers=None):
                          body = {
-@@ -674,7 +674,7 @@ class TestServerSideRecording:
+@@ -705,7 +705,7 @@ class TestServerSideRecording:
          ):
              _, local_url, _ = demo.launch(prevent_thread_lock=True)
              try:
@@ -866,7 +866,7 @@ index 2542dfb..c8d11d8 100644
              assert (
                  await call_tool_over_http(client, mcp_url, "greet", {"greeting": "Hi"})
 diff --git a/test/test_node_proxy.py b/test/test_node_proxy.py
-index 3e17f15..0eab1ea 100644
+index 75b5b5c..542bf5e 100644
 --- a/test/test_node_proxy.py
 +++ b/test/test_node_proxy.py
 @@ -4,7 +4,7 @@ import shutil
@@ -896,7 +896,7 @@ index 3e17f15..0eab1ea 100644
                      f"http://127.0.0.1:{port}/gradio_api/upload",
                      files={"files": ("test.txt", b"hello", "text/plain")},
                      timeout=5,
-@@ -314,7 +314,7 @@ class TestNodeProxyStartupOrdering:
+@@ -315,7 +315,7 @@ class TestNodeProxyStartupOrdering:
                          ("127.0.0.1", node_port), timeout=0.1
                      ):
                          try:
@@ -905,7 +905,7 @@ index 3e17f15..0eab1ea 100644
                                  f"http://127.0.0.1:{node_port}/config",
                                  timeout=0.5,
                              )
-@@ -327,7 +327,7 @@ class TestNodeProxyStartupOrdering:
+@@ -328,7 +328,7 @@ class TestNodeProxyStartupOrdering:
                                      py_started.is_set()
                                  )
                                  return
@@ -915,7 +915,7 @@ index 3e17f15..0eab1ea 100644
                  except OSError:
                      pass
 diff --git a/test/test_processing_utils.py b/test/test_processing_utils.py
-index 520ce60..383888f 100644
+index 6ee6e97..e84897b 100644
 --- a/test/test_processing_utils.py
 +++ b/test/test_processing_utils.py
 @@ -10,7 +10,7 @@ from contextlib import contextmanager
@@ -938,6 +938,32 @@ index 520ce60..383888f 100644
      )
  
      async def mock_get(*args, **kwargs):
+@@ -1229,21 +1229,21 @@ async def test_async_get_max_bytes_bounds_a_compressed_body(monkeypatch):
+ 
+     body = bytes(20 * 1024 * 1024)
+ 
+-    class _Stream(httpx.AsyncByteStream):
++    class _Stream(httpx2.AsyncByteStream):
+         def __init__(self, data: bytes):
+             self.data = data
+ 
+         async def __aiter__(self):
+             yield self.data
+ 
+-    def host(request: httpx.Request) -> httpx.Response:
+-        return httpx.Response(
++    def host(request: httpx2.Request) -> httpx2.Response:
++        return httpx2.Response(
+             200,
+             headers={"content-encoding": "gzip"},
+             stream=_Stream(gzip.compress(body)),
+         )
+ 
+-    monkeypatch.setattr(processing_utils, "async_transport", httpx.MockTransport(host))
++    monkeypatch.setattr(processing_utils, "async_transport", httpx2.MockTransport(host))
+ 
+     with pytest.raises(ValueError, match="larger than the limit"):
+         await processing_utils.async_ssrf_protected_get(
 diff --git a/test/test_queueing.py b/test/test_queueing.py
 index c871397..9f1d443 100644
 --- a/test/test_queueing.py
@@ -961,7 +987,7 @@ index c871397..9f1d443 100644
          r = client.post(
              "/queue/join",
 diff --git a/test/test_routes.py b/test/test_routes.py
-index 6c5e692..e0e8e23 100644
+index ca394a6..d0fec3d 100644
 --- a/test/test_routes.py
 +++ b/test/test_routes.py
 @@ -20,7 +20,7 @@ from urllib.parse import parse_qs, unquote, urlparse
@@ -973,7 +999,7 @@ index 6c5e692..e0e8e23 100644
  import numpy as np
  import pandas as pd
  import pytest
-@@ -943,8 +943,8 @@ class TestRoutes:
+@@ -956,8 +956,8 @@ class TestRoutes:
          gr.set_static_paths(paths=[path])
          with gr.Blocks() as demo:
              pass
@@ -984,7 +1010,7 @@ index 6c5e692..e0e8e23 100644
          ) as client:
              response = await asyncio.wait_for(
                  client.get(
-@@ -975,8 +975,8 @@ class TestRoutes:
+@@ -988,8 +988,8 @@ class TestRoutes:
          gr.set_static_paths(paths=[path])
          with gr.Blocks() as demo:
              pass
@@ -995,7 +1021,7 @@ index 6c5e692..e0e8e23 100644
          ) as client:
              response = await asyncio.wait_for(
                  client.get(
-@@ -1675,7 +1675,7 @@ class TestRoutes:
+@@ -1737,7 +1737,7 @@ class TestRoutes:
  
          _, local_url, _ = demo.launch(prevent_thread_lock=True)
          try:
@@ -1004,7 +1030,7 @@ index 6c5e692..e0e8e23 100644
                  join = client.post(
                      f"{API_PREFIX}/queue/join",
                      json={"data": [], "fn_index": 0, "session_hash": "s"},
-@@ -1717,7 +1717,7 @@ class TestRoutes:
+@@ -1779,7 +1779,7 @@ class TestRoutes:
  
          _, local_url, _ = demo.launch(prevent_thread_lock=True)
          try:
@@ -1013,7 +1039,7 @@ index 6c5e692..e0e8e23 100644
                  join = client.post(
                      f"{API_PREFIX}/queue/join",
                      json={"data": [], "fn_index": 0, "session_hash": "s"},
-@@ -3139,12 +3139,12 @@ def test_attacker_cannot_change_root_in_config(
+@@ -3201,12 +3201,12 @@ def test_attacker_cannot_change_root_in_config(
      def attacker(url):
          """Simulates the attacker sending a request with a malicious header."""
          for _ in range(max_attempts):
@@ -1028,7 +1054,7 @@ index 6c5e692..e0e8e23 100644
              config = json.loads(
                  res.text.split("window.gradio_config =", 1)[1].split(";</script>", 1)[0]
              )
-@@ -3341,19 +3341,19 @@ def test_get_api_call_path_generic_call(server, path, expected):
+@@ -3403,19 +3403,19 @@ def test_get_api_call_path_generic_call(server, path, expected):
              {},
              ("localhost", 7860),
              "/gradio_api/predict",
@@ -1051,7 +1077,7 @@ index 6c5e692..e0e8e23 100644
          ),
          (
              {
-@@ -3362,7 +3362,7 @@ def test_get_api_call_path_generic_call(server, path, expected):
+@@ -3424,7 +3424,7 @@ def test_get_api_call_path_generic_call(server, path, expected):
              },
              ("localhost", 7860),
              "/gradio_api/predict",
@@ -1083,10 +1109,18 @@ index 6373aae..9b4020e 100644
          gr.themes.Monochrome().push_to_hub(repo_name="does_not_exist")
          repo_call_args = mock_1.HfApi().create_commit.call_args_list[0][1]
 diff --git a/test/test_workflow.py b/test/test_workflow.py
-index d31fb1e..0b026dd 100644
+index becaa71..977bf3f 100644
 --- a/test/test_workflow.py
 +++ b/test/test_workflow.py
-@@ -737,7 +737,7 @@ class TestCallModel:
+@@ -7,6 +7,7 @@ from types import SimpleNamespace
+ from unittest.mock import MagicMock, patch
+ 
+ import httpx
++import httpx2
+ import pytest
+ from gradio_client import utils as client_utils
+ from huggingface_hub.errors import BadRequestError
+@@ -780,7 +781,7 @@ class TestCallModel:
  
          with (
              patch("huggingface_hub.InferenceClient"),
@@ -1095,3 +1129,29 @@ index d31fb1e..0b026dd 100644
          ):
              call_model(
                  [
+@@ -1301,21 +1302,21 @@ def test_fetch_media_bytes_enforces_cap_on_decoded_body(monkeypatch):
+ 
+     body = bytes(1024 * 1024)
+ 
+-    class _Stream(httpx.AsyncByteStream):
++    class _Stream(httpx2.AsyncByteStream):
+         def __init__(self, data: bytes):
+             self.data = data
+ 
+         async def __aiter__(self):
+             yield self.data
+ 
+-    def host(request: httpx.Request) -> httpx.Response:
+-        return httpx.Response(
++    def host(request: httpx2.Request) -> httpx2.Response:
++        return httpx2.Response(
+             200,
+             headers={"content-type": "video/mp4", "content-encoding": "gzip"},
+             stream=_Stream(gzip.compress(body)),
+         )
+ 
+-    monkeypatch.setattr(processing_utils, "async_transport", httpx.MockTransport(host))
++    monkeypatch.setattr(processing_utils, "async_transport", httpx2.MockTransport(host))
+ 
+     url = "https://example.com/out.mp4"
+     assert workflow_provider_shims._fetch_media_bytes(url) == body
