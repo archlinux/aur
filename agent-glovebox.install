@@ -5,7 +5,7 @@ function post_install() {
 set -e
 # The upgrade's preinstall made this marker, which refuses new sessions. Each call removes it,
 # so an upgrade that dpkg aborts after that preinstall admits sessions again too.
-rm -f /run/glovebox-upgrade
+rm --force /run/glovebox-upgrade
 # dpkg's configure or rpm's count. dpkg also calls with abort-upgrade, abort-remove or
 # abort-deconfigure after a refused step. No file changed, and a restart would reach the runtime.
 case "$1" in configure | [0-9]*) ;; *) exit 0 ;; esac
@@ -17,7 +17,7 @@ systemd-tmpfiles --create glovebox.conf
 # package; the failed step prints its error.
 ! systemctl is-enabled --quiet glovebox.target || {
   systemctl restart glovebox.target &&
-    SUDO_UID=$(stat -c %u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
+    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
 } || echo "glovebox: the upgrade did not restart glovebox. Correct the fault, then run: glovebox setup" >&2
 
 }
@@ -30,7 +30,7 @@ function post_remove() {
 set -e
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
 case "$1" in # case-default-ok: an upgrade or a plain removal keeps the store
-purge | 0) rm -rf /var/lib/gb-runtime-pool /var/lib/gb-runtime-containerd /var/lib/glovebox/k3s \
+purge | 0) rm --recursive --force /var/lib/gb-runtime-pool /var/lib/gb-runtime-containerd /var/lib/glovebox/k3s \
   /etc/glovebox/admin.kubeconfig /etc/glovebox/launcher.token /etc/glovebox/launcher-ca.crt /etc/glovebox/cni ;;
 esac
 
@@ -43,7 +43,7 @@ function post_upgrade() {
 set -e
 # The upgrade's preinstall made this marker, which refuses new sessions. Each call removes it,
 # so an upgrade that dpkg aborts after that preinstall admits sessions again too.
-rm -f /run/glovebox-upgrade
+rm --force /run/glovebox-upgrade
 # dpkg's configure or rpm's count. dpkg also calls with abort-upgrade, abort-remove or
 # abort-deconfigure after a refused step. No file changed, and a restart would reach the runtime.
 case "$1" in configure | [0-9]*) ;; *) exit 0 ;; esac
@@ -55,7 +55,7 @@ systemd-tmpfiles --create glovebox.conf
 # package; the failed step prints its error.
 ! systemctl is-enabled --quiet glovebox.target || {
   systemctl restart glovebox.target &&
-    SUDO_UID=$(stat -c %u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
+    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
 } || echo "glovebox: the upgrade did not restart glovebox. Correct the fault, then run: glovebox setup" >&2
 
 }
@@ -72,7 +72,7 @@ touch /run/glovebox-upgrade
 # A query that fails proves no host idle, so it refuses too.
 active="$(systemctl list-units --no-legend --state=active,activating,reloading,deactivating 'gb-*@*')" &&
   [ "$active" = "" ] && exit 0
-rm -f /run/glovebox-upgrade
+rm --force /run/glovebox-upgrade
 echo "glovebox: close all sessions before upgrading" >&2
 exit 1
 
