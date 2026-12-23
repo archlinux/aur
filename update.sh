@@ -13,27 +13,33 @@ VERSION=${VERSION_RAW:1}
 echo "$VERSION"
 
 if [ "$PKGBUILD_VERSION" != "$VERSION" ]; then
-	echo "Newer version found, starting download"
-	# curl -O https://downloads.metabase.com/latest/metabase.jar
-	# curl -O https://downloads.metabase.com/v$VERSION.x/metabase.jar
-	curl -O https://downloads.metabase.com/$VERSION_RAW/metabase.jar
+	read -n 1 -p "Newer version found, start download?" dl
 
-	sed -i "s/^pkgver=.*/pkgver=$VERSION/" PKGBUILD
-	CHKSUM="$(b2sum metabase.jar | cut -d' ' -f1)"
-	echo "$CHKSUM"
+	if [[ "$dl" == "" ]]
+	then
+	#case $yn in
+	#	[Yy]* )
 
-	echo "Press enter to continue, copy the b2sum and paste in PKGBUILD"
-	read
+			# curl -O https://downloads.metabase.com/v$VERSION.x/metabase.jar
+			curl -O https://downloads.metabase.com/$VERSION_RAW/metabase.jar
 
-	vim PKGBUILD
-	makepkg --printsrcinfo > .SRCINFO
+			sed -i "s/^pkgver=.*/pkgver=$VERSION/" PKGBUILD
+			CHKSUM="$(b2sum metabase.jar | cut -d' ' -f1)"
+			echo "$CHKSUM"
 
-	echo "Ready to commit?"
-	read
+			read -p "Press a key to continue, copy the b2sum and paste in PKGBUILD"
 
-	git add .SRCINFO PKGBUILD
-	git commit -m "Updated to $VERSION"
-	git push
+			vim PKGBUILD
+			makepkg --printsrcinfo > .SRCINFO
+
+			read -p "Ready to commit?"
+
+			git add .SRCINFO PKGBUILD
+			git commit -m "Updated to $VERSION"
+			git push
+			#;;
+	#esac
+	fi
 
 	echo "Cleanup"
 	rm metabase.jar
