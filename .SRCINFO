@@ -1,0 +1,22 @@
+pkgbase = vectorcraft-nightly-bin
+	pkgdesc = VectorCraft vector illustration editor - upstream nightly binary
+	pkgver = 0.25.3.nightly.20261210.48490319672.1.gf6f77a6eaf75
+	pkgrel = 1
+	url = https://github.com/storytold/vectorcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/vectorcraft/releases/download/v0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75/vectorcraft-0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75-linux-x86_64-nightly.tar.gz
+	sha256sums = dc0fd6fc428f1e583aa57e805a632abed3e23842af323d0ac514a854c5d9cc0a
+
+pkgname = vectorcraft-nightly-bin
