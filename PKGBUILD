@@ -1,6 +1,7 @@
 pkgbase="musepack-git"
 pkgname=('libmpcdec-git' 'musepack-tools-git')
 pkgver=47f5abd
+epoch=1
 pkgrel=1
 pkgdesc="Musepack SV8 encoder/decoder(git version)"
 arch=('x86_64')
