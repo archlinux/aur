@@ -1,9 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-tritonclient
-pkgver=2.75.0
+pkgver=2.76.0
 pkgrel=1
-_commit=feccfa70b64828a2478199439afba7ea02741f5e
+_commit=ec5d1ff6da452577c66bc6346c1bfaaba5898b7f
 pkgdesc='Python client libraries for NVIDIA Triton Inference Server (HTTP/gRPC)'
 arch=('any')
 url='https://github.com/triton-inference-server/client'
@@ -36,7 +36,7 @@ optdepends=(
   'python-aiohttp: asynchronous HTTP client (upstream supports versions below 4)'
   'python-geventhttpclient: synchronous HTTP client (version 2.3.3 or newer)'
   'python-greenlet: synchronous HTTP client'
-  'python-grpcio: gRPC client (version 1.81.1 or newer)'
+  'python-grpcio: gRPC client (version 1.85.4 or newer)'
   'python-protobuf: gRPC client'
   'python-packaging: gRPC client'
   'python-cuda: CUDA shared-memory utilities'
@@ -61,7 +61,9 @@ prepare() {
   # latter specifically guards the teardown regression behind the greenlet pin.
   sed -i 's/ml_dtypes<=0.5.4/ml_dtypes<0.8/' requirements/requirements.txt
   sed -i 's/greenlet<3.4.0/greenlet<3.6/' requirements/requirements_http.txt
-  sed -i 's/protobuf>=6.30.0,<7.0/protobuf>=6.30.0,<8.0/' requirements/requirements_grpc.txt
+  # Arch generates the service stubs with its matching gRPC compiler.
+  # Exercise both ends of the RPC with the packaged runtime.
+  sed -i 's/^grpcio>=1\.86\.0$/grpcio>=1.85.4/' requirements/requirements_grpc.txt
   # The gRPC stubs aren't shipped in the repo (Triton's cmake generates them from
   # the common-repo protos). Generate them here from the bundled protos, naming
   # grpc_service.proto -> service_pb2 as the package expects.

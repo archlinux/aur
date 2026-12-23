@@ -1,6 +1,6 @@
 pkgbase = python-tritonclient
 	pkgdesc = Python client libraries for NVIDIA Triton Inference Server (HTTP/gRPC)
-	pkgver = 2.75.0
+	pkgver = 2.76.0
 	pkgrel = 1
 	url = https://github.com/triton-inference-server/client
 	arch = any
@@ -26,12 +26,12 @@ pkgbase = python-tritonclient
 	optdepends = python-aiohttp: asynchronous HTTP client (upstream supports versions below 4)
 	optdepends = python-geventhttpclient: synchronous HTTP client (version 2.3.3 or newer)
 	optdepends = python-greenlet: synchronous HTTP client
-	optdepends = python-grpcio: gRPC client (version 1.81.1 or newer)
+	optdepends = python-grpcio: gRPC client (version 1.85.4 or newer)
 	optdepends = python-protobuf: gRPC client
 	optdepends = python-packaging: gRPC client
 	optdepends = python-cuda: CUDA shared-memory utilities
 	optdepends = python-setuptools: CUDA shared-memory utilities
-	source = git+https://github.com/triton-inference-server/client.git#commit=feccfa70b64828a2478199439afba7ea02741f5e
+	source = git+https://github.com/triton-inference-server/client.git#commit=ec5d1ff6da452577c66bc6346c1bfaaba5898b7f
 	source = tritonclient-workflow.py
 	sha256sums = SKIP
 	sha256sums = d3fa1c1c07c8319ed87d4fc5cb95d33f351244e40f0dfa3227b75102efd55ad1
