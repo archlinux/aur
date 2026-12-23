@@ -2,7 +2,7 @@
 
 pkgname=recordbox
 pkgver=0.11.0 # renovate: datasource=git-tags depName=https://codeberg.org/edestcroix/Recordbox
-pkgrel=3
+pkgrel=4
 pkgdesc='A music player and library browser designed primarily to be as simple as possible, and tailored specifically to browsing and playing albums, rather than tracks or playlists.'
 arch=(x86_64)
 url="https://codeberg.org/edestcroix/Recordbox"
@@ -10,7 +10,6 @@ license=(GPL-3.0-only)
 options=(!debug)
 depends=(
   dconf
-  gcc-libs
   gdk-pixbuf2
   glib2
   glibc
@@ -23,6 +22,7 @@ depends=(
   gtk4
   hicolor-icon-theme
   libadwaita
+  libgcc
   pango
 )
 makedepends=(
