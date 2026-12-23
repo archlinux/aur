@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-stream-git
-pkgver=2.11.5.r0.g0e029f7
+pkgver=2.12.0.r0.g7ac90df
 pkgrel=1
 pkgdesc="Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders (git main)"
 arch=('x86_64')
