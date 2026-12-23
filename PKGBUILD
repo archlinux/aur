@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqtasks
-pkgver=0.2.10
+pkgver=0.2.11
 pkgrel=1
 pkgdesc="uQ's task manager: apps and processes grouped by app, with CPU, memory and GPU use, scdr priorities and End task"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Task manager page in uQ Settings'
             'scdr: see and set app priorities')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f9dfcdbf20d314d50a1f1c5caa362119d9b54ae707db8218740dc668d1b37a03')
+sha256sums=('d0c8830d438e026c4697a059adf138b1f290d5cfbb017af877a8183291996c54')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
