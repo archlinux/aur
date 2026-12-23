@@ -1,6 +1,6 @@
 pkgbase = ttl-bin
 	pkgdesc = Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo lookup, ECMP detection, and MPLS label parsing
-	pkgver = 0.27.2
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/lance0/ttl
 	install = ttl-bin.install
@@ -10,9 +10,9 @@ pkgbase = ttl-bin
 	license = MIT
 	provides = ttl
 	conflicts = ttl
-	source_x86_64 = ttl-bin-0.27.2-x86_64.tar.gz::https://github.com/lance0/ttl/releases/download/v0.27.2/ttl-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 72dc5538adf92582b7dc5aadfd2a34f823918530aff1fda9f33c8002e8c8ea64
-	source_aarch64 = ttl-bin-0.27.2-aarch64.tar.gz::https://github.com/lance0/ttl/releases/download/v0.27.2/ttl-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c360322b6cc98b8cb3581fec0e2f43e03777ab90a270ca93fb92ecf045331383
+	source_x86_64 = ttl-bin-0.28.0-x86_64.tar.gz::https://github.com/lance0/ttl/releases/download/v0.28.0/ttl-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 537c66e613e42acca54bfddc1291ffbe734038293e241a46e91a04f580baafb0
+	source_aarch64 = ttl-bin-0.28.0-aarch64.tar.gz::https://github.com/lance0/ttl/releases/download/v0.28.0/ttl-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 8f6cfd2c44f24bed0d8efcde0ce9cd05637e3c8610da5cb2709988564b6f8cbc
 
 pkgname = ttl-bin

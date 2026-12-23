@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=ttl-bin
-pkgver=0.27.2
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo lookup, ECMP detection, and MPLS label parsing"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('ttl')
 install=ttl-bin.install
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/lance0/ttl/releases/download/v${pkgver}/ttl-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/lance0/ttl/releases/download/v${pkgver}/ttl-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('72dc5538adf92582b7dc5aadfd2a34f823918530aff1fda9f33c8002e8c8ea64')
-sha256sums_aarch64=('c360322b6cc98b8cb3581fec0e2f43e03777ab90a270ca93fb92ecf045331383')
+sha256sums_x86_64=('537c66e613e42acca54bfddc1291ffbe734038293e241a46e91a04f580baafb0')
+sha256sums_aarch64=('8f6cfd2c44f24bed0d8efcde0ce9cd05637e3c8610da5cb2709988564b6f8cbc')
 
 package() {
     install -Dm755 "${srcdir}/ttl" "${pkgdir}/usr/bin/ttl"
