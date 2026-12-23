@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal video editor for everyday ffmpeg tasks"
 
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('b67e0147c7c6a4c4fef7f8b2b649f3cb91d466cd40937970d8d3b4b83dc651a6')
-sha256sums_aarch64=('8cfbc58bf72f817ef9696c2e06f031c323ab44550229544923181d6904b45966')
+sha256sums_x86_64=('355492e43458ee1d0e80da87da9116fc4c15bb2b7037933a6fc4f146361b06c5')
+sha256sums_aarch64=('72d97f9e5b6d51fcb406ba1577405adedac036b6b7902aa750b04d215066eada')
 
 
 package() {
