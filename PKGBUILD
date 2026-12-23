@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=homebutler-bin
-pkgver=1.16.0
+pkgver=1.17.0
 pkgrel=1
 pkgdesc="Tells you what changed on your server, only what is worth telling"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/homebutler_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/homebutler_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('43194fbea2ccce331693d6fe03636b6815131164903f377b0864f921c115efb9')
-sha256sums_aarch64=('36d185bfaaed62061573e8c85efa351897314d4a7ab111df2fd8b34252f59b58')
+sha256sums_x86_64=('e1f9218e9fdee52a0c5b41eda550f19b25ebb2f30bfae8495f88b914e62eab62')
+sha256sums_aarch64=('fe3696a1a3273cc903b6d51f518e705e717e970abd08242443be926e4d0dab19')
 
 package() {
   install -Dm755 "homebutler" "${pkgdir}/usr/bin/homebutler"
