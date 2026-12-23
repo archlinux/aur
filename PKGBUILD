@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.11.2 amd64 deb, resolved against core+extra 2026-12-23
 pkgname=openchamber-desktop-bin
 pkgver=2.11.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -54,6 +54,7 @@ optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without on
             'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'speech-dispatcher: speech synthesis daemon for read-aloud text-to-speech (libspeechd)'
+            'upower: org.freedesktop.UPower battery status and power-save state'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'wireplumber: PipeWire session and policy manager for voice and audio devices'
             'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
