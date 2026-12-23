@@ -1,14 +1,15 @@
 pkgbase = meshcore-open-bin
 	pkgdesc = Open-source Flutter client for MeshCore LoRa mesh networking devices
 	pkgver = 99.0.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/zjs81/meshcore-open
 	arch = x86_64
 	license = MIT
 	makedepends = patchelf
-	depends = gcc-libs
 	depends = glibc
 	depends = gtk3
+	depends = libgcc
+	depends = libstdc++
 	depends = xdg-user-dirs
 	depends = zlib
 	optdepends = vulkan-icd-loader: GPU acceleration for on-device message translation

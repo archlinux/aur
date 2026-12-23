@@ -3,12 +3,12 @@ pkgname=meshcore-open-bin
 _pkgname="${pkgname%-bin}"
 pkgver=99.0.5 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
 _build=31 # pubspec.yaml build number, part of the asset name; bump it with pkgver
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source Flutter client for MeshCore LoRa mesh networking devices"
 arch=('x86_64')
 url="https://github.com/zjs81/meshcore-open"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'gtk3' 'xdg-user-dirs' 'zlib')
+depends=('glibc' 'gtk3' 'libgcc' 'libstdc++' 'xdg-user-dirs' 'zlib')
 makedepends=('patchelf')
 optdepends=('vulkan-icd-loader: GPU acceleration for on-device message translation')
 provides=("${_pkgname}")
