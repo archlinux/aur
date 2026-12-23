@@ -1,6 +1,6 @@
 pkgbase = sshpilot-bin
 	pkgdesc = SSH connection manager with integrated terminal, tunneling, tabbed interface and scp upload support.
-	pkgver = 6.6.7
+	pkgver = 6.6.8
 	pkgrel = 1
 	url = https://github.com/mfat/sshpilot
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = sshpilot-bin
 	provides = sshpilot
 	conflicts = sshpilot
 	options = !strip
-	source_x86_64 = sshpilot-bin-6.6.7-1-x86_64.deb::https://github.com/mfat/sshpilot/releases/download/v6.6.7/sshpilot_6.6.7-1_amd64.deb
-	sha256sums_x86_64 = 02a1f5c11219da5b9cb572f6791e86bd72ee5723f985eda91249117831e6864d
-	source_aarch64 = sshpilot-bin-6.6.7-1-aarch64.deb::https://github.com/mfat/sshpilot/releases/download/v6.6.7/sshpilot_6.6.7-1_arm64.deb
-	sha256sums_aarch64 = a9cf286d6c9e6058dc72f2da0171ffcd3c03f736824bceb01d628d60f973c4cc
+	source_x86_64 = sshpilot-bin-6.6.8-1-x86_64.deb::https://github.com/mfat/sshpilot/releases/download/v6.6.8/sshpilot_6.6.8-1_amd64.deb
+	sha256sums_x86_64 = 242a2f0999c249f8e4211caedb2d803dbf48ddd731a724157309758e23de1555
+	source_aarch64 = sshpilot-bin-6.6.8-1-aarch64.deb::https://github.com/mfat/sshpilot/releases/download/v6.6.8/sshpilot_6.6.8-1_arm64.deb
+	sha256sums_aarch64 = 3bb59018a2eb8363932d82ce4a9e7424918b760a9a893ab1191e7a1819ceb629
 
 pkgname = sshpilot-bin
 	depends = gtk4
