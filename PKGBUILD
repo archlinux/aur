@@ -6,7 +6,7 @@
 _basename=rex
 _channel=preview
 pkgname=rex-preview-bin
-pkgver=1.1.0preview2
+pkgver=1.1.0preview3
 pkgrel=1
 # Release number of Superlogical's own Arch package, which this repackages.
 _upstream_rel=1
@@ -35,8 +35,8 @@ source_x86_64=("${_pkg}-x86_64.pkg.tar.zst::${_repo}/x86_64/${_pkg}-x86_64.pkg.t
 source_aarch64=("${_pkg}-aarch64.pkg.tar.zst::${_repo}/aarch64/${_pkg}-aarch64.pkg.tar.zst")
 noextract=("${_pkg}-x86_64.pkg.tar.zst" "${_pkg}-aarch64.pkg.tar.zst")
 
-sha256sums_x86_64=('d1d72d513fb60c2af3008d827b353155f646b596169cc600b3d3ff3ed7783a33')
-sha256sums_aarch64=('6cc09b4722fb334992c6c8594cf4c9bb6c49609425949e0b6d20cfe533d30d66')
+sha256sums_x86_64=('4812e4e3815b8ff0e9f15d7f3b69fb63df642150c1a48358f9063f495556463e')
+sha256sums_aarch64=('136f5e2b3213f1ffbbe277490f5bc2d9192b12dec727df65f0cd606d344c9f77')
 
 package() {
   bsdtar -xf "$srcdir/${_pkg}-${CARCH}.pkg.tar.zst" -C "$pkgdir" \
