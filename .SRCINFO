@@ -1,6 +1,6 @@
 pkgbase = artcraft-wordcraft-bin
 	pkgdesc = Open-source native word processor, Word alternative (prebuilt binary)
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/storytold/wordcraft
 	arch = x86_64
@@ -12,15 +12,15 @@ pkgbase = artcraft-wordcraft-bin
 	depends = hicolor-icon-theme
 	depends = libxkbcommon
 	optdepends = vulkan-icd-loader: GPU-accelerated rendering
-	provides = wordcraft=0.21.0
+	provides = wordcraft=0.22.0
 	conflicts = wordcraft
 	conflicts = wordcraft-bin
 	conflicts = wordcraft-git
 	conflicts = ai.storyteller.wordcraft
 	options = !strip
-	source_x86_64 = wordcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7
-	source_aarch64 = wordcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = ccc5fe7b0b705c13dd7ab136f16a62689f58a7abbd85f3f98da9735488b3b0be
+	source_x86_64 = wordcraft-0.22.0-linux-x86_64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293
+	source_aarch64 = wordcraft-0.22.0-linux-aarch64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = dd4889b9b2feeea6515319d38c1a5137030a5fa758e5cd7c9fed003fed7353da
 
 pkgname = artcraft-wordcraft-bin
