@@ -19,6 +19,7 @@ optdepends=('dmidecode: memory module details'
 	'libvdpau: video benchmark hardware decoding'
 	'ocl-icd: OpenCL benchmarks'
 	'pciutils: GPU details fallback')
+options=('!strip' '!debug') 
 source=("$pkgname-$pkgver.deb::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.deb"
 	'passmark-performancetest.sh'
 	'passmark-performancetest.tmpfiles'
