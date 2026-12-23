@@ -69,6 +69,7 @@ makedepends=(
   glib2-devel
   gobject-introspection
   meson
+  python-docutils
   sysprof
   wayland-protocols
 )
