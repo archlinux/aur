@@ -2,8 +2,8 @@
 # Contributor: pusi77-robot <pusineriandrea+gmail+com>
 
 pkgname=awsm-bin
-pkgver=1.8.1
-pkgrel=2
+pkgver=1.8.2
+pkgrel=1
 source_x86_64=("https://github.com/AleG03/awsm/releases/download/v${pkgver}/awsm_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/AleG03/awsm/releases/download/v${pkgver}/awsm_${pkgver}_linux_arm64.tar.gz")
 pkgdesc='A fast command-line tool to manage your AWS profiles, sessions, and console access with ease'
@@ -17,5 +17,5 @@ package() {
   install -Dm755 ${pkgname%-bin} "$pkgdir"/usr/bin/${pkgname%-bin}
   install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/${pkgname%-bin}/LICENSE"
 }
-sha256sums_x86_64=('23b7e3f8ed4bfe95291950c9db21f618bfa8d56c6e277cc633b3313096f0eb22')
-sha256sums_aarch64=('b9ec6e2f759b59dc7d7297bb78703953d457967ba99886a05e6f94cea85b6ef0')
+sha256sums_x86_64=('b3d8b552d47b40f5571ed4af72090417505f8224d93a5913fea52b7908f72bd9')
+sha256sums_aarch64=('40357f6ac3cc0a0cc722ee38fd19d688f3831e45ab5af2835f167eb9d0f54da4')
