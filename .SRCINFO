@@ -1,19 +1,19 @@
 pkgbase = rehex-git
 	pkgdesc = A cross-platform (Windows, Linux, macOS) hex editor for reverse engineering, and everything else (git version)
-	pkgver = r1794.32e959d
+	pkgver = 0.65.0.r3.gf3fc4d9
 	pkgrel = 1
 	url = https://github.com/solemnwarning/rehex
 	arch = x86_64
 	license = GPL-2.0-only
-	makedepends = git
-	makedepends = zip
-	makedepends = perl-template-toolkit
 	makedepends = busted
-	depends = jansson
-	depends = capstone
-	depends = wxwidgets-gtk3
-	depends = lua>=5.3
+	makedepends = git
+	makedepends = perl-template-toolkit
+	makedepends = zip
 	depends = botan
+	depends = capstone
+	depends = jansson
+	depends = lua>=5.3
+	depends = wxwidgets-gtk3
 	conflicts = rehex
 	source = git+https://github.com/solemnwarning/rehex.git
 	sha256sums = SKIP
