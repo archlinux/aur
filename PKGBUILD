@@ -1,6 +1,6 @@
 # Maintainer: Ishaan Jindal <ishaanjindal2006@gmail.com>
 pkgname=btree
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A tree(1) rewrite in pure Blood"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/ishaan-jindal/btree"
 license=('MIT')
 makedepends=('blood-lang-bin' 'clang')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8371a6b9fb273993402bab1d9074faae2809346d8bbc12bf2323b7c994c3c916')
+sha256sums=('877854dcf59805fd75ab2b52bf5e0d7e5961548bd558491e4dc5ad2530c3e67c')
 
 build() {
     cd "$pkgname-$pkgver"
