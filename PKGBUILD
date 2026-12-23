@@ -3,8 +3,8 @@
 
 _arch=x86_64
 pkgname=android-google-apis-${_arch/_/-}-system-image
-pkgver=37.0_r08
-pkgrel=2
+pkgver=37.2_r08
+pkgrel=1
 pkgdesc="Android with Google APIs ${_arch} Atom System Image, latest API"
 arch=('any')
 url='https://software.intel.com/en-us/android/tools'
@@ -14,8 +14,8 @@ conflicts=("${pkgname}-${pkgver/_*/}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/sys-img/google_apis/${_arch}-${pkgver}.zip"
         "package.xml")
-sha256sums=('75ed072b88f9bb7edde0e3d22427deddbdad8be168b058a79269b55de40f6f25'
-            'eaa32c775da3293e3c995bb98819b9bddaad7787ff3c3708911cea745ea72724')
+sha256sums=('a32a005a723d11a22994b3593650eae23d3faaa6040a6ae57d037b523a2f725a'
+            '2964ed9d1974c0826c0f36abbef1aef8643c8282fda15d5dbe17809911d8544f')
 
 package() {
   depends=('android-platform')

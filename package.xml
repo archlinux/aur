@@ -146,10 +146,10 @@ This is the Android Software Development Kit License Agreement
 
 January 16, 2019
 </license>
-  <localPackage path="system-images;android-37.0;google_apis;x86_64" obsolete="false">
+  <localPackage path="system-images;android-37.2;google_apis;x86_64" obsolete="false">
     <type-details xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns14:sysImgDetailsType">
-      <api-level>37.0</api-level>
-      <extension-level>22</extension-level>
+      <api-level>37.2</api-level>
+      <extension-level>24</extension-level>
       <base-extension>true</base-extension>
       <tag>
         <id>google_apis</id>
@@ -171,8 +171,8 @@ January 16, 2019
     <dependencies>
       <dependency path="emulator">
         <min-revision>
-          <major>37</major>
-          <minor>2</minor>
+          <major>36</major>
+          <minor>5</minor>
           <micro>11</micro>
         </min-revision>
       </dependency>
