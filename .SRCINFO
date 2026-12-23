@@ -1,6 +1,6 @@
 pkgbase = krema
 	pkgdesc = A lightweight dock for KDE Plasma 6 — spiritual successor to Latte Dock
-	pkgver = 0.13.1
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://krema.bhyoo.com/
 	arch = x86_64
@@ -36,8 +36,8 @@ pkgbase = krema
 	depends = kpipewire
 	depends = pipewire
 	depends = wayland>=1.22
-	source = krema-0.13.1.tar.gz::https://github.com/isac322/krema/releases/download/v0.13.1/krema-0.13.1.tar.gz
-	sha256sums = f87b541eac72bc567712f4cbdd731768f4634c7b466e0661bbedf9c55f3b0727
+	source = krema-0.14.0.tar.gz::https://github.com/isac322/krema/releases/download/v0.14.0/krema-0.14.0.tar.gz
+	sha256sums = 8f80cd611cf045ae84003eb6fe80d12831aba6f6a0f7d9dba0f4a893f99a7f63
 
 pkgname = krema
 	depends = qt6-declarative>=6.8
