@@ -1,6 +1,6 @@
 pkgbase = ftr
 	pkgdesc = Generates a directory tree from the current folder and can copy the result to the clipboard
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 2
 	url = https://github.com/Neuwj-00/Foldertree
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = ftr
 	depends = xclip
 	depends = wl-clipboard
 	depends = gcc-libs
-	source = Foldertree-2.0.0.tar.gz::https://github.com/Neuwj-00/Foldertree/archive/refs/tags/2.0.0.tar.gz
-	sha256sums = c946b7311513ebbabfc8b8e4de62989beb0c31ac34e926049b3389c7a416d8de
+	source = Foldertree-2.0.1.tar.gz::https://github.com/Neuwj-00/Foldertree/archive/refs/tags/2.0.1.tar.gz
+	sha256sums = 05812e4f9c434a4daa5de5d66cd8ba4e9bd28d5f78b3aa4065ec347b0f006c0f
 
 pkgname = ftr
