@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""Nextcloud actions for Luciole.
-
-Server and credentials come from GNOME Online Accounts at run time.
-"""
+"""Shared Nextcloud code. Credentials come from GNOME Online Accounts."""
 import base64
-import datetime
 import json
 import os
-import shutil
 import subprocess
 import sys
 import urllib.error
@@ -139,95 +134,3 @@ def internal_url(account, remote):
     if node is None or not node.text:
         raise ShareError("The server returned no file ID.")
     return f"{base}/index.php/f/{node.text}"
-
-
-def run(action, file_path):
-    """Do one action. Return a link to copy, or None."""
-    base, remote, user, password = find_account(file_path)
-    account = (base, user, password)
-
-    if action == "internal":
-        return internal_url(account, remote)
-    if action == "open":
-        subprocess.run(["xdg-open", internal_url(account, remote)], check=True)
-        return None
-    if remote == "/":
-        raise ShareError("Refusing to change sharing on your entire Nextcloud.")
-    if action == "unshare":
-        links = public_links(account, remote)
-        for link in links:
-            ocs(*account, suffix=f"/{int(link['id'])}", method="DELETE")
-        notify(f"Removed {len(links)} public link(s) from {remote}")
-        return None
-
-    data = {"path": remote, "shareType": 3}
-    if action == "expiring":  # always a new link, so old ones keep their terms
-        day = datetime.date.today() + datetime.timedelta(days=7)
-        data["expireDate"] = day.isoformat()
-    elif existing := public_links(account, remote):
-        return existing[0]["url"]
-    return ocs(*account, method="POST", data=data)["url"]
-
-
-def confirm(paths):
-    """Ask before removing links. Anything but a clear yes means no."""
-    names = "\n".join(os.path.basename(p) for p in paths)
-    text = "Remove all your public links for these items?\n\n" + names
-    for cmd in (
-        ["zenity", "--question", "--no-markup", "--title", TITLE, "--text", text],
-        ["kdialog", "--title", TITLE, "--yesno", text],
-    ):
-        if shutil.which(cmd[0]):
-            return subprocess.run(cmd).returncode == 0
-
-    # No dialog tool: use a notification button
-    try:
-        reply = subprocess.run(
-            ["notify-send", "-a", TITLE, "-u", "critical",
-             "-A", "remove=Remove links", "-A", "cancel=Cancel", TITLE, text],
-            capture_output=True, text=True, timeout=120,
-        )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        return False
-    return reply.stdout.strip() == "remove"
-
-
-def main():
-    actions = ("public", "expiring", "internal", "open", "unshare")
-    if len(sys.argv) < 2 or sys.argv[1] not in actions:
-        print("usage: nextcloud-action " + "|".join(actions) + " PATH...",
-              file=sys.stderr)
-        return 2
-    action = sys.argv[1]
-    paths = [os.path.realpath(p) for p in sys.argv[2:]]
-    if not paths:
-        notify("Select a file or folder first.", error=True)
-        return 1
-    if action == "unshare" and not confirm(paths):
-        return 0
-
-    links, errors = [], []
-    for path in paths:
-        try:
-            link = run(action, path)
-            if link:
-                links.append(link)
-        except Exception as e:  # report everything: there is no terminal
-            errors.append(f"{os.path.basename(path)}: {e}")
-
-    if links:
-        text = "\n".join(links)
-        try:
-            subprocess.run(["wl-copy"], input=text, text=True, check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            notify("Copied to clipboard:\n" + text)
-        except (FileNotFoundError, subprocess.CalledProcessError):
-            errors.append("wl-copy failed. Link:\n" + text)
-
-    if errors:
-        notify("\n".join(errors), error=True)
-    return 1 if errors else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

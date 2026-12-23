@@ -25,7 +25,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 here = os.path.dirname(os.path.realpath(__file__))
-nc = runpy.run_path(os.path.join(here, "nextcloud-action"), run_name="nc")
+nc = runpy.run_path(os.path.join(here, "nextcloud.py"), run_name="nc")
 
 
 def copy(text):
@@ -52,10 +52,11 @@ def vbox(*children, spacing=8, **props):
 
 
 class Window(Adw.ApplicationWindow):
-    def __init__(self, app, path):
+    def __init__(self, app, path, remote, account):
         super().__init__(application=app, title="Share", default_width=480,
                          default_height=-1)
-        self.path, self.account, self.folder = path, None, False
+        self.path, self.remote, self.account = path, remote, account
+        self.folder = False
         self.chosen, self.access_rows = {}, []
         self.timer, self.query, self.expiry = 0, 0, None
         self.set_resizable(False)
@@ -172,6 +173,8 @@ class Window(Adw.ApplicationWindow):
             label=f"Share \u201c{os.path.basename(path)}\u201d",
             margin_start=14, ellipsize=3, max_width_chars=32,
             css_classes=["title-3"]))
+        header.pack_end(icon_button("web-browser-symbolic",
+                                    "Open in browser", self.open_browser))
         view.add_top_bar(header)
         view.add_css_class("panel")
         view.set_overflow(Gtk.Overflow.HIDDEN)
@@ -207,14 +210,12 @@ class Window(Adw.ApplicationWindow):
         threading.Thread(target=target, daemon=True).start()
 
     def load(self):
-        if not self.account:
-            self.path = os.path.realpath(self.path)
-            self.folder = os.path.isdir(self.path)
-            base, self.remote, user, password = nc["find_account"](self.path)
-            if self.remote == "/":
-                raise nc["ShareError"]("Your whole Nextcloud can't be shared.")
-            self.account = (base, user, password)
+        self.folder = os.path.isdir(self.path)  # slow on WebDAV
         return nc["ocs"](*self.account, path=self.remote)
+
+    def open_browser(self):
+        self.work(lambda: nc["internal_url"](self.account, self.remote),
+                  lambda url: subprocess.Popen(["xdg-open", url]))
 
     def refresh(self):
         self.work(self.load, self.show_access)
@@ -475,14 +476,23 @@ def startup(_app):
 
 
 def main():
-    if len(sys.argv) < 2:
-        nc["notify"]("Select a file or folder first.", error=True)
+    # Every check happens before a window exists: notify and exit on failure
+    try:
+        if len(sys.argv) != 2:
+            raise nc["ShareError"]("Choose one file or folder to share.")
+        path = os.path.abspath(sys.argv[1])
+        base, remote, user, password = nc["find_account"](path)
+        if remote == "/":
+            raise nc["ShareError"]("Your whole Nextcloud can't be shared.")
+    except Exception as e:
+        nc["notify"](str(e), error=True)
         return 1
-    path = os.path.abspath(sys.argv[1])  # no disk access
+
     app = Adw.Application(application_id="local.NextcloudShare",
                           flags=Gio.ApplicationFlags.NON_UNIQUE)
     app.connect("startup", startup)
-    app.connect("activate", lambda a: Window(a, path).present())
+    app.connect("activate", lambda a: Window(
+        a, path, remote, (base, user, password)).present())
     return app.run([])
 
 
