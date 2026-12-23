@@ -10,7 +10,7 @@ depends=('bash' 'fortune-mod' 'gawk' 'grep' 'sed' 'python' 'tk')
 optdepends=('zenity: alternative plain-text dialog frontend'
             'noto-fonts-cjk: CJK brush-serif rendering for 無門関 header')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha256sums=('344c7aec1891273da294aba359fac706dc3ccd6a508d5eecc7ee371240145f62')
+sha256sums=('eee9c87c8aaa864011f956a0884d41e0bda292eed88e6bf14f79fd9c68a09438')
 
 build() {
     cd "${srcdir}/${pkgname}-v${pkgver}"
