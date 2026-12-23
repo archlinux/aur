@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)
-	pkgver = 0.33.0
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -10,6 +10,7 @@ pkgbase = uqportal-bin
 	depends = qt6-base>=6.9
 	depends = qt6-declarative>=6.9
 	depends = qt6-svg
+	depends = qt6-multimedia
 	depends = glibc
 	depends = gcc-libs
 	depends = hicolor-icon-theme
@@ -24,6 +25,8 @@ pkgbase = uqportal-bin
 	optdepends = papirus-icon-theme: the icons uQ uses
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = bubblewrap: run thumbnailers in a sandbox
+	optdepends = ffmpeg: length and details of films and songs in Properties
+	optdepends = poppler: PDF pages in Quick look, PDF details in Properties
 	optdepends = papers: thumbnails of PDFs (evince works too)
 	optdepends = udisks2: mount, unlock, eject, format and rename drives from the side list
 	optdepends = ntfsprogs: format, rename and check Windows (NTFS) drives
@@ -35,13 +38,13 @@ pkgbase = uqportal-bin
 	optdepends = uqexec: Windows programs and Wine prefixes on the right-click menu (0.1.7 or later)
 	optdepends = gutcheck: a Git submenu on folders (gutcheck-bin 0.32.0 or later)
 	optdepends = uq: Files page in uQ Settings
-	provides = uqportal=0.33.0
+	provides = uqportal=0.34.0
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.33.0-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.34.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.33.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.33.0/uqportal-0.33.0-1-x86_64.pkg.tar.zst
-	sha256sums = e321724178bd5e433315a168fe140b0da31c70073d01d0fd8e1c3345cc21362c
+	source = uqportal-0.34.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.34.0/uqportal-0.34.0-1-x86_64.pkg.tar.zst
+	sha256sums = 22ff03721d6edda191ef85cf111e03b2ec272adc2540617338d165fabb445298
 
 pkgname = uqportal-bin
