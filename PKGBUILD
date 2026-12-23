@@ -7,7 +7,7 @@
 
 pkgname=evince-no-gnome
 _pkgname=evince
-pkgver=48.6
+pkgver=48.7
 pkgrel=1
 pkgdesc="Document viewer, no gnome dependencies"
 url="https://gitlab.gnome.org/GNOME/evince"
@@ -60,7 +60,7 @@ options=('!emptydirs')
 source=(
   "git+https://gitlab.gnome.org/GNOME/evince.git?signed#tag=${pkgver/[a-z]/.&}"
 )
-b2sums=('e747f64300dd6527c1fd89724a98802d218450ce3b8ee355ab549c138af0bf4bdeb654066776ec7e9ebcf00a3f477a15ac1033809ba6cb73217453771182a129')
+b2sums=('79a648a7cbb303dcd04c83e780e50494ef8dc240503d27bc2d9b4e037fb70b50451098a3e48b65a567ac8b9ebb4263818be4babf2dd1502d632ff848d1663b78')
 validpgpkeys=(
   3289FDCF12AC2321BB41E9EF342B349ED9FE78F0 # Germán Poo-Caamaño <gpoo@gnome.org>
 )
