@@ -5,7 +5,7 @@ _gitname=atmosphera
 pkgname=atmosphera-git
 _release_ver=0.12.0.r0
 pkgver=0.6.0.r0.g0000000
-pkgrel=19
+pkgrel=20
 install=atmosphera-git.install
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell (git version)"
 arch=('any')
@@ -29,6 +29,7 @@ depends=(
   'wl-clipboard'
   'glib2'
   'udisks2'
+  'fuse-overlayfs'
   'git'
 )
 optdepends=(
@@ -49,7 +50,6 @@ optdepends=(
   'python-dateutil: recurring monthly/yearly calendar events'
   'qt6-webengine: PDF previews in the file chooser'
   'syntax-highlighting: syntax colors in the QML Playground editor'
-  'fuse-overlayfs: Developer Mode copy-on-write shell overrides'
 )
 provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera')
