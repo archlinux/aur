@@ -1,7 +1,7 @@
 # Maintainer: a821
 
 pkgname=shiny-server
-pkgver=1.5.25.1059
+pkgver=1.5.26.1063
 pkgrel=1
 pkgdesc="Host Shiny applications over the web"
 arch=('x86_64')
@@ -9,6 +9,7 @@ url="https://rstudio.com/shiny/server"
 license=('AGPL-3.0-only')
 depends=('r' 'python')
 makedepends=('git' 'cmake' 'wget' 'python-setuptools')
+options=(!debug)
 optdepends=(
     'r-shiny: build interactive web apps with R' # AUR
     'r-rmarkdown: convert R markdown docs to various formats' # AUR
@@ -17,7 +18,7 @@ source=("git+https://github.com/rstudio/shiny-server#commit=v$pkgver"
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('7f8b4bea3124965f408b129085210f42e307fcf0e589079454fe5fab2dec9e27'
+sha256sums=('6bf72885e9d770dba486b0db357d83a2c921f8ae77e5a83162e09f258bc0ccec'
             '1dc3401a3d87ef27ae026dc45bc374c2763b2819384ef8f326b4b7a12201ef42'
             'e56bfe2b7bf85fdc72d1080ab2d08a54c52928a0dc25cdbeff1302981aa18e30'
             '27538c6961fdb70f168be6d7c5754c474dd221dff0dcf639181d5803d6646a54')
