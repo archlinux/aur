@@ -1,7 +1,7 @@
 # Maintainer: Shadowbee <shadowbee.contact@proton.me>
 # Maintainer: Eldred Habert <arch@(my first name).fr>
 pkgname=nogon-bin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Web history on steroids - blazing fast, content-based search for visited websites"
 arch=('x86_64' 'aarch64')
@@ -20,12 +20,12 @@ source=(nogon.override.service
     "LICENSE-$pkgver::https://raw.githubusercontent.com/asciimoo/nogon/refs/tags/v$pkgver/LICENSE"
     "nogon-$pkgver.service::https://raw.githubusercontent.com/asciimoo/nogon/refs/tags/v$pkgver/contrib/systemd/hister.service")
 sha256sums=('56b7667ad2585bd9354991cf6d30a994b9e10d80d74747a4cbc13dc58b02d924'
-    '94aa280a09217e1d554b4fe799ebf9174e04dee594fb21f039d95b1d044821a7'
-    'e4d388c70dfb03232a5861c0371e7f9baf719fb3827e5daf8debcae451468fd6'
-    '57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6'
-    'cd623e88f5391ede1d8a498c71c05799f94746ee0c8b960e3a8552d6e05820a2')
-sha256sums_x86_64=('e358b54b5e80e144e63ae600584953cbdaa52096812c896d94ac91078e7aad41')
-sha256sums_aarch64=('e358b54b5e80e144e63ae600584953cbdaa52096812c896d94ac91078e7aad41')
+            '94aa280a09217e1d554b4fe799ebf9174e04dee594fb21f039d95b1d044821a7'
+            'e4d388c70dfb03232a5861c0371e7f9baf719fb3827e5daf8debcae451468fd6'
+            '57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6'
+            'cd623e88f5391ede1d8a498c71c05799f94746ee0c8b960e3a8552d6e05820a2')
+sha256sums_x86_64=('2137b25de66629bf77e7700c23917be7ae167b43572c834452cfba295c7c6eea')
+sha256sums_aarch64=('2137b25de66629bf77e7700c23917be7ae167b43572c834452cfba295c7c6eea')
 source_x86_64=("$pkgname-$pkgver::$url/releases/download/v$pkgver/nogon_${pkgver}_linux_amd64")
 source_aarch64=("$pkgname-$pkgver::$url/releases/download/v$pkgver/nogon_${pkgver}_linux_arm64")
 backup=(etc/hister/{hister.env,config.yml})
