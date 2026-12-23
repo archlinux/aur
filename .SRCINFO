@@ -1,7 +1,7 @@
 pkgbase = wl-find-cursor-git
 	pkgdesc = highlight and print out global mouse position in wayland
 	pkgver = 0.0.0.r52.ce1a125
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cjacker/wl-find-cursor
 	arch = x86_64
 	arch = aarch64
@@ -9,6 +9,8 @@ pkgbase = wl-find-cursor-git
 	makedepends = git
 	makedepends = wayland-protocols
 	depends = wayland
+	provides = wl-find-cursor
+	conflicts = wl-find-cursor
 	source = wl-find-cursor::git+https://github.com/cjacker/wl-find-cursor.git
 	sha256sums = SKIP
 

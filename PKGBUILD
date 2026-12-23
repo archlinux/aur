@@ -3,14 +3,16 @@
 _pkgname=wl-find-cursor
 pkgname=${_pkgname}-git
 pkgver=0.0.0.r52.ce1a125 # makepkg 時に自動更新されます
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="highlight and print out global mouse position in wayland"
 arch=('x86_64' 'aarch64')
 url="https://github.com/cjacker/wl-find-cursor"
 license=('MIT')
-depends=('wayland') 
-makedepends=('git' 'wayland-protocols') 
+depends=('wayland')
+makedepends=('git' 'wayland-protocols')
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
 source=("${_pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
