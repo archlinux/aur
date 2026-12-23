@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="libcoraza"
-pkgver=1.8.2
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="OWASP Coraza C connector"
 arch=("x86_64" "aarch64")
@@ -10,7 +10,7 @@ license=("Apache-2.0")
 depends=("glibc")
 makedepends=("go")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0475f04653b13d9edc430d3704ada412988ad32fffbe01ec3452bcd27689f22c')
+sha256sums=('dab7a3e46349ce82f688b3cea032d7c2a1efdbf7681edfa4f01988600af567b3')
 
 build(){
  cd "$pkgname-$pkgver"
