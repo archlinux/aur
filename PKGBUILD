@@ -1,6 +1,6 @@
 # Maintainer: mrtoadie <mrtoadie at github>
 pkgname=kubediff
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Capture Kubernetes resource snapshots and diff them - see what changed in your cluster"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 provides=('kubediff')
 conflicts=('kubediff')
 source=("kubediff-${pkgver}::https://github.com/mrtoadie/go-kubediff/releases/download/v${pkgver}/kubediff-linux-amd64")
-sha256sums=('98314c3325bae5c3333d8cd6dfa8bb2bb0ac917b86cf5aac9fbc3e50cdce60ae')
+sha256sums=('1cb1132f67a21526ce6409c8c422844deeeaf0b865bb7fbcaf640f12741993fa')
 options=('!strip')
 
 package() {
