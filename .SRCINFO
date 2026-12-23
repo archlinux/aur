@@ -3,13 +3,14 @@ pkgbase = zulip-desktop-git
 	pkgver = 5.14.3.r0.g4a5471e
 	pkgrel = 1
 	url = https://zulip.com/apps
-	arch = any
+	arch = x86_64
 	license = Apache-2.0
 	makedepends = pnpm
 	makedepends = git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron45
 	provides = zulip-desktop=5.14.3
 	conflicts = zulip-desktop
@@ -17,7 +18,7 @@ pkgbase = zulip-desktop-git
 	source = zulip-desktop.js
 	source = zulip-desktop.sh
 	sha256sums = SKIP
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = zulip-desktop-git
