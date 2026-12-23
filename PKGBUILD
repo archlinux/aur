@@ -2,7 +2,7 @@
 
 pkgname=claudecodeui
 _pkgname=claudecodeui
-pkgver=1.32.0
+pkgver=1.37.14
 pkgrel=1
 pkgdesc="Web-based UI for Claude Code, Cursor CLI, Codex, and Gemini CLI (CloudCLI)"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ optdepends=(
 provides=('cloudcli')
 conflicts=('cloudcli-bin')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/siteboon/$_pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('90c3c6f61afb7c7ae5c944910cee1279ecbc1fb664122a3c229741ffc04d7cdb')
+sha256sums=('1f1dfc6ee6967c55c4e7fd1f3b370b4de30a513d787203fe83bc4330f24845e8')
 
 build() {
   cd "$_pkgname-$pkgver"
