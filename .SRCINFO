@@ -1,6 +1,6 @@
 pkgbase = loom-niri-git
 	pkgdesc = Loom: a connected desktop ecosystem built around niri
-	pkgver = r4817.gc364ce2
+	pkgver = r4858.gea0b299
 	pkgrel = 1
 	url = https://github.com/fram446742/loom-niri
 	arch = x86_64
