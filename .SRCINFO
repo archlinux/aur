@@ -1,6 +1,6 @@
 pkgbase = pi-ext-lens
 	pkgdesc = Real-time code feedback for the Pi coding agent: language servers, linters, formatters
-	pkgver = 4.7.0
+	pkgver = 4.8.0
 	pkgrel = 1
 	url = https://github.com/apmantza/pi-lens
 	install = pi-ext-lens.install
@@ -9,7 +9,7 @@ pkgbase = pi-ext-lens
 	makedepends = npm
 	depends = ast-grep
 	options = !debug
-	source = pi-lens-4.7.0.tgz::https://registry.npmjs.org/pi-lens/-/pi-lens-4.7.0.tgz
-	sha256sums = e126a1af05c2a94c29bed163ef498548e9f76875668ae33f06a1f5b662da52e7
+	source = pi-lens-4.8.0.tgz::https://registry.npmjs.org/pi-lens/-/pi-lens-4.8.0.tgz
+	sha256sums = 17500c4fba6f19941d8adde048bd56fb732358f917c335d1e63a1411f5f02f95
 
 pkgname = pi-ext-lens
