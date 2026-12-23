@@ -5,22 +5,30 @@
 # gravado pelo workflow depois que o tarball existe (antes do
 # primeiro lançamento com binário ele fica SKIP de propósito: não
 # inventamos checksum do que ainda não existe).
+# O motor é o PDFium (libpdfium.so, ~8,0 MB, BSD-3-Clause),
+# embutido no tarball em lib/bigpdfeditor/ porque não há pacote
+# dele nos repositórios oficiais do Arch — instalado, o conjunto
+# fica em ~11 MB. Por isso poppler-glib saiu do depends: a
+# migração pro PDFium aposentou o Poppler.
 pkgname=bigpdfeditor
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
-pkgdesc="Editor de PDF enxuto para Linux: preencher formulários, reescrever parágrafos e salvar cópia (GTK4/libadwaita/Poppler) — binário pronto, sem compilar"
+pkgdesc="Editor de PDF enxuto para Linux: preencher formulários, reescrever parágrafos e salvar cópia (GTK4/libadwaita/PDFium embutido) — binário pronto, sem compilar"
 arch=('x86_64')
 url="https://github.com/eltonfabricio10/bigpdfeditor"
-license=('GPL-2.0-or-later')
-depends=('gtk4' 'libadwaita' 'poppler-glib')
+license=('GPL-2.0-or-later' 'BSD-3-Clause')
+depends=('gtk4' 'libadwaita')
 # Binário já stripado no lançamento; makepkg não mexe nele.
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eltonfabricio10/bigpdfeditor/releases/download/v$pkgver/bigpdfeditor-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('b72fcf228fbfd89dfb01e9575a8f79c6c28c1fdb9c447af6596482468f16653a')
+sha256sums=('8423925ee31633008cc17b3fac2e2719863b50d77973ad8ed355c34e4b78df25')
 
 package() {
   cd "bigpdfeditor-$pkgver-linux-x86_64"
   install -Dm755 bin/bigpdfeditor "$pkgdir/usr/bin/bigpdfeditor"
+  # Motor PDFium embutido: o app procura /usr/lib/bigpdfeditor/.
+  install -Dm755 lib/bigpdfeditor/libpdfium.so \
+    "$pkgdir/usr/lib/bigpdfeditor/libpdfium.so"
   install -Dm644 share/applications/br.bigpdfeditor.Editor.desktop \
     "$pkgdir/usr/share/applications/br.bigpdfeditor.Editor.desktop"
   for _size in 16 24 32 48 64 128 256 512; do
@@ -35,6 +43,14 @@ package() {
   done
   install -Dm644 share/licenses/bigpdfeditor/LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 share/licenses/bigpdfeditor/THIRD-PARTY-LICENSES.md \
+    "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-LICENSES.md"
+  install -Dm644 share/licenses/bigpdfeditor/pdfium/LICENSE \
+    "$pkgdir/usr/share/licenses/$pkgname/pdfium/LICENSE"
+  for _aviso in share/licenses/bigpdfeditor/pdfium/licenses/*; do
+    install -Dm644 "$_aviso" \
+      "$pkgdir/usr/share/licenses/$pkgname/pdfium/licenses/$(basename "$_aviso")"
+  done
   install -Dm644 share/doc/bigpdfeditor/README.md \
     "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
