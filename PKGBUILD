@@ -2,9 +2,9 @@
 # Maintainer: liblaf <30631553+liblaf@users.noreply.github.com>
 
 pkgname=mihomo-smart-bin
-pkgver=1.19.35.alpha.smart.r4870.g1348c4d
+pkgver=1.19.36.alpha.smart.r4920.g15d3fbb
 pkgrel=1
-_commit=1348c4d
+_commit=15d3fbb
 pkgdesc='Mihomo proxy kernel with the Smart policy group and the large LightGBM model (x86-64-v3)'
 arch=('x86_64')
 url='https://github.com/vernesong/mihomo'
@@ -18,7 +18,7 @@ source=(
   "Model-large-${pkgver}-${pkgrel}.bin::https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model-large.bin"
 )
 noextract=("mihomo-${_commit}.pkg.tar.zst")
-sha256sums=('064cf0ea30331bb0d2eaa9df8675b2a7e6c054100727b85a79b7a4e54c33f662'
+sha256sums=('e951b25b7782392ba1bdaf0c1e7ff17e768b40e1eba53bbc132153d0dcecc2db'
             '832920df1290454710dd04aa4c7d4b5324edfd7816a7c9ad2272708b5d5a13a8')
 
 package() {
