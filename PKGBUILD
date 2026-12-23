@@ -1,17 +1,40 @@
 pkgbase=rust-dos
 pkgname=('rust-dos' 'libretro-rust-dos')
 pkgver=1.11.0
-pkgrel=1
+pkgrel=2
 arch=('x86_64' 'aarch64')
 url="https://github.com/dividebysandwich/rust-dos"
 license=('GPL-2.0-or-later')
 makedepends=('cargo')
 # makepkg's LTO makes GCC bitcode of the C code in ring (RetroAchievements'
 # HTTPS), which Rust's linker can't link; cargo does its own LTO.
-options=('!lto')
+# makepkg's debug package adds -C debuginfo=2, which doubles the memory of
+# each link: the libretro core's single-threaded LTO link took 16 GB.
+options=('!lto' '!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Update with updpkgsums once v$pkgver is tagged.
 sha256sums=('a9dbf37a488f138af0fbc38cd9def167dc45f4bbd93cb6a2fe6babdffa53614c')
+
+# Cargo's environment for build() and check(). The job count follows the
+# memory free when the build starts, about 2 GB a job, for a machine with
+# many cores and little memory; set CARGO_BUILD_JOBS to choose it yourself.
+# Whatever the job count, build() takes up to about 8 GB and check() about
+# 13 GB, for compiling the emulator's crate with its tests: build with
+# --nocheck on a machine with less. Without the debug package, makepkg
+# doesn't map $srcdir out of the paths in the programs' panic messages, so
+# this does.
+_cargo_env() {
+    export RUSTUP_TOOLCHAIN=stable
+    export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/$pkgbase"
+    if [[ -z ${CARGO_BUILD_JOBS:-} ]]; then
+        local avail_kb jobs
+        avail_kb=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
+        jobs=$(( avail_kb / (2 * 1024 * 1024) ))
+        (( jobs < 1 )) && jobs=1
+        (( jobs > $(nproc) )) && jobs=$(nproc)
+        export CARGO_BUILD_JOBS=$jobs
+    fi
+}
 
 prepare() {
     cd "$pkgbase-$pkgver"
@@ -24,7 +47,7 @@ prepare() {
 
 build() {
     cd "$pkgbase-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
+    _cargo_env
     # rust-dos-relay is the LAN relay for servers, which needs neither a
     # display nor SDL or a sound library.
     CARGO_TARGET_DIR=target cargo build --frozen --release --bin "$pkgbase" --bin "$pkgbase-relay"
@@ -34,9 +57,11 @@ build() {
 
 check() {
     cd "$pkgbase-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
-    CARGO_TARGET_DIR=target cargo test --frozen --release
-    CARGO_TARGET_DIR=target-libretro cargo test --frozen --release --manifest-path libretro/Cargo.toml
+    _cargo_env
+    # The test profile, as upstream's CI runs them: with --release each of
+    # the core's test programs got its own LTO link of the whole emulator.
+    CARGO_TARGET_DIR=target cargo test --frozen
+    CARGO_TARGET_DIR=target-libretro cargo test --frozen --manifest-path libretro/Cargo.toml
 }
 
 package_rust-dos() {

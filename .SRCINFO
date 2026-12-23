@@ -1,12 +1,13 @@
 pkgbase = rust-dos
 	pkgver = 1.11.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/dividebysandwich/rust-dos
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-or-later
 	makedepends = cargo
 	options = !lto
+	options = !debug
 	source = rust-dos-1.11.0.tar.gz::https://github.com/dividebysandwich/rust-dos/archive/refs/tags/v1.11.0.tar.gz
 	sha256sums = a9dbf37a488f138af0fbc38cd9def167dc45f4bbd93cb6a2fe6babdffa53614c
 
