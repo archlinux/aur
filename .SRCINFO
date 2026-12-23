@@ -1,5 +1,5 @@
 pkgbase = bcache-tools-colyli-git
-	pkgdesc = Userspace tools for bcache, tracking Coly Li's upstream master (Git version)
+	pkgdesc = Userspace tools for bcache, tracking Coly Li's upstream master
 	pkgver = 1.1.r38.g506da7a
 	pkgrel = 1
 	url = https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools
