@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=webdav-git
-pkgver=r372.c986f72
+pkgver=r374.a57c3e0
 pkgrel=1
 pkgdesc='Standalone WebDAV server (git version)'
 arch=('x86_64' 'aarch64')
