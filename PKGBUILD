@@ -9,7 +9,7 @@ arch=(
 	'aarch64'
 	'x86_64'
 )
-url="https://github.com/felicianotech/pocket-casts-desktop-app"
+url="https://github.com/FelicianoTech/pocket-casts-desktop-app"
 license=('MIT')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${pkgname%-bin}" "${_pkgname}")
