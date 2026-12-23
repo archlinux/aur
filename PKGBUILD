@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=skillspector
-pkgver=2.13.1
+pkgver=2.14.0
 pkgrel=1
 pkgdesc="Security scanner for AI agent skills (Claude Code, Cursor, and similar)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ install=skillspector.install
 depends=('python')
 options=('!strip' '!emptydirs')
 source=("skillspector-${pkgver}.tar.gz::https://github.com/NVIDIA/SkillSpector/releases/download/v${pkgver}/skillspector-${pkgver}.tar.gz")
-sha256sums=('328c3b8f8ffe259488c1ca32f96885b66cf4eb5bd7954a261271a9e162efe897')
+sha256sums=('5485cd90f3ffac49a696134611a3e7b031e6af78dde01ac54fd226b5f7a482b8')
 
 _appdir=/usr/lib/skillspector
 
