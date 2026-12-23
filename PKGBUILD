@@ -8,8 +8,8 @@
 
 _pkgname=haveno-reto
 pkgname=retoswap
-pkgver=1.14.0
-_versuffix=-reto-release
+pkgver=1.15.0
+_versuffix=-reto
 pkgrel=1
 pkgdesc='Decentralised P2P exchange built on Monero and Tor - unofficial Reto network'
 arch=('any')
@@ -21,7 +21,7 @@ conflicts=('haveno' "$_pkgname")
 replaces=("$_pkgname")
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver$_versuffix.tar.gz"
 	"$pkgname.desktop")
-sha512sums=('9e547eeb6d54758c2a72fd8d9a1006b753f0598cb91a21e11b9ec153fa09c9de7e0e586af8ab35df7206746ee7e845070435f98af18090993ce24d0521827571'
+sha512sums=('38926694541c394fb83d27509a27b9400f9d483b4cb4a9a6fcc5f97fc2512d76648a15a643af1e6f636b372dca1dc2fc6a810787d0f12349a643aab16baa1970'
             'c6115853745acdb9c4bcf8dbf1e8479aa01131bc05641123cf45bf3fc6029e4edb0ce3930a3c372389e02a51874d686b6cc45166de1d9bba631e6e60c070ecd7')
 install="$pkgname.install"
 
