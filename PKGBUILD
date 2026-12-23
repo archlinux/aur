@@ -1,6 +1,6 @@
 # Maintainer: Edward Quintero (edwrdq)
 pkgname=thundergopher
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Keyboard-driven desktop email client (native Gio UI) with a draft-only MCP server'
 arch=('x86_64' 'aarch64')
@@ -43,7 +43,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/edwrdq/thundergopher/archiv
 # SKIP (tarball only) is a placeholder until the v0.1.0 tag exists. After tagging, run
 # `updpkgsums` in this directory (the .desktop hash is already set) (see README.md) and regenerate .SRCINFO.
 # Do not submit to the AUR with SKIP for the tarball.
-sha256sums=('c3cd4b8b2bcbb575016671532750a33975c2d4f8631f6ff17b62b6955db7dc05'
+sha256sums=('448e587c54a14d4d9dff6ffad62ddae55ff0dd540fd734a2fcd083e5d35f6c96'
             'f74baf1739225a8afd9046ed74e350e1d590a92c6f83b7051ce2e0c5bd0c18f8')
 
 prepare() {
