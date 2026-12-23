@@ -1,16 +1,16 @@
 pkgbase = scry-bin
 	pkgdesc = A terminal email client with a browser viewer
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/siliconwitch/scry
 	license = MIT
 	conflicts = scry
 	provides = scry
 	arch = aarch64
-	source_aarch64 = scry-bin_0.4.0_aarch64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v0.4.0/scry_0.4.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = ff1593d8e3c0662f081dbb9206ae47684ceaebc3cfe9baedec6f1a4733effde4
+	source_aarch64 = scry-bin_0.4.1_aarch64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v0.4.1/scry_0.4.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5e9f5215b46a0cc5064d85869f27ca179abcacd2d2ee483b00c9aaec751fb9a7
 	arch = x86_64
-	source_x86_64 = scry-bin_0.4.0_x86_64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v0.4.0/scry_0.4.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6d782fd75ad7b19bdf488823b1da3d179c5fd64d5f17f4fce3a9a723b294c3f5
+	source_x86_64 = scry-bin_0.4.1_x86_64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v0.4.1/scry_0.4.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 59b813ef8c2c6649182275966096ae5a41f58db5aa6f9a1adc736d6be5a66c56
 	
 pkgname = scry-bin
