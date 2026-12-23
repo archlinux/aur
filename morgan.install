@@ -1,8 +1,9 @@
 post_install() {
     cat <<'FIN'
-==> Para usar morgan, cada usuario corre una vez, desde Hyprland (con la config en Lua):
+==> Para usar morgan, cada usuario corre una vez, desde Umbriel o desde Hyprland (con la config en Lua):
         morgan setup
-    Agrega la línea de morgan a ~/.config/hypr/hyprland.lua, habilita la unidad, ofrece parar
+    En Umbriel prepara ~/.config/umbriel/config.toml; en Hyprland agrega la línea de morgan a
+    ~/.config/hypr/hyprland.lua. En los dos habilita la unidad, ofrece parar
     la otra barra, OSD o servidor de notificaciones e instalar lo recomendado, y lo arranca.
     Antes de quitar el paquete: morgan setup --deshacer.
 FIN

@@ -1,5 +1,5 @@
 pkgbase = morgan-git
-	pkgdesc = Shell de escritorio para Hyprland: barra, centro de control, notificaciones, launcher, OSD y bloqueo
+	pkgdesc = Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo
 	pkgver = 0.3.3.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/ImJustDoingMyPart/morgan
@@ -12,7 +12,6 @@ pkgbase = morgan-git
 	makedepends = git
 	makedepends = hyprland-protocols
 	makedepends = clang
-	depends = hyprland>=0.56
 	depends = libpulse
 	depends = libpipewire
 	depends = glib2
@@ -24,6 +23,8 @@ pkgbase = morgan-git
 	depends = systemd
 	depends = curl
 	depends = wl-clipboard
+	optdepends = umbriel: el compositor con el que se desarrolla y se prueba morgan (hace falta uno de los dos)
+	optdepends = hyprland>=0.56: el otro compositor posible; su soporte no tiene mantenimiento activo
 	optdepends = matugen: temas (también los curados: las plantillas pasan por matugen)
 	optdepends = awww: fondos de pantalla
 	optdepends = libvips: miniaturas de la banda de fondos

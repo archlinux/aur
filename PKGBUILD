@@ -12,13 +12,12 @@ pkgname=morgan-git
 _nombre=morgan
 pkgver=0.3.3.r0.g0000000
 pkgrel=1
-pkgdesc='Shell de escritorio para Hyprland: barra, centro de control, notificaciones, launcher, OSD y bloqueo'
+pkgdesc='Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ImJustDoingMyPart/morgan'
 # El código, GPL; el tema y las plantillas de /usr/share/morgan, MIT (con sus créditos).
 license=('GPL-3.0-or-later' 'MIT')
 depends=(
-    'hyprland>=0.56'
     'libpulse'
     'libpipewire'
     'glib2'
@@ -35,6 +34,8 @@ depends=(
 )
 makedepends=('cargo' 'git' 'hyprland-protocols' 'clang')
 optdepends=(
+    'umbriel: el compositor con el que se desarrolla y se prueba morgan (hace falta uno de los dos)'
+    'hyprland>=0.56: el otro compositor posible; su soporte no tiene mantenimiento activo'
     'matugen: temas (también los curados: las plantillas pasan por matugen)'
     'awww: fondos de pantalla'
     'libvips: miniaturas de la banda de fondos'
