@@ -2,7 +2,7 @@
 # The current aur/PKGBUILD continues to describe its published binary release.
 # Maintainer: Markus Maiwald <markus@maiwald.work>
 pkgname=sober-bin
-_upstream_version=2026.12.3
+_upstream_version=2026.12.4
 pkgver="${_upstream_version//-/_}"
 pkgrel=1
 pkgdesc='Local-first repository governance and code review with native core grammars'
@@ -21,9 +21,9 @@ source=(
 # Validate paths and types before extracting the archive ourselves.
 noextract=("sober-grammars_v${_upstream_version}_linux_amd64.tar.gz")
 sha256sums=(
-  'de441e90bfdc49dd1ee81dfdd8edd02ae12b71f77205358169f5d34bea01aa48'
+  'd185fc84dc43a694523d1d78c1fa9b01777742975f795ba3ad92e38fd3c793ab'
   'SKIP'
-  '4cc4d4bb004dc374defa21a1f097f6ebb62acf22fff2d283946b6e30517f9978'
+  '40efd3719d03cf928691da9d94554abd72ab9e236c51783123fac5f96f7738c4'
 )
 
 prepare() {
