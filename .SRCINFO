@@ -1,6 +1,6 @@
 pkgbase = rn-launcher
 	pkgdesc = A small launcher for sway and other wlroots compositors
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/dborovcanin/rn
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = rn-launcher
 	conflicts = rn-bin
 	options = !lto
 	options = !debug
-	source = rn-launcher-0.5.0.tar.gz::https://github.com/dborovcanin/rn/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = 7a7264188e5c6c99f23fb317da51d0aab3c7f436193c549fa504e8f290a98bd2
+	source = rn-launcher-0.6.0.tar.gz::https://github.com/dborovcanin/rn/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 90638bb25d25302a1b82b6ea22601b20d61a5af11a1d3a3b971676776ae59cd3
 
 pkgname = rn-launcher
