@@ -1,7 +1,7 @@
 # Maintainer: Joy Jasper <0x73757375@gmail.com>
 # Contributor: Ahmed Saad
 pkgname=g502-hub
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
 arch=('any')
