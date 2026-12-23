@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=termlens
-pkgver=0.11.15
+pkgver=0.11.16
 pkgrel=1
 _srcdir="termlens-${pkgver}"
 pkgdesc="End-to-end testing for CLI and TUI apps with real PTYs and screen snapshots"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('699cfa913aaf86c0590c4bdf103526c07a3cc07a0bd947d00484059d99c7053c')
+sha256sums=('ac21600129db51ab39808255148f035bf3b263119e8aa566d7cb681cb3a98931')
 
 prepare() {
   cd "${_srcdir}"
