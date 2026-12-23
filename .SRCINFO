@@ -1,6 +1,6 @@
 pkgbase = eglantine-daily-pgo-bin
 	pkgdesc = Nintendo Switch 2 emulator binary (daily PGO build).
-	pkgver = 20261221
+	pkgver = 20261222
 	pkgrel = 1
 	url = https://github.com/Eglantine-Community/Eglantine
 	arch = x86_64
@@ -30,10 +30,10 @@ pkgbase = eglantine-daily-pgo-bin
 	conflicts = eglantine-pgo-bin
 	options = !strip
 	options = !debug
-	source = eglantine_daily-20261221_linux-x86_64-pgo.tar.gz::https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261221/eglantine_daily-20261221_linux-x86_64-pgo.tar.gz
+	source = eglantine_daily-20261222_linux-x86_64-pgo.tar.gz::https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261222/eglantine_daily-20261222_linux-x86_64-pgo.tar.gz
 	source = dev.eglantine.eglantine.desktop::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eglantine.eglantine.desktop
 	source = dev.eden_emu.eden.svg::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eden_emu.eden.svg
-	sha256sums = 8310c2a2dbfea102589fb03f9744b1c720683a940ee31d55b1ddd3ea5da0828b
+	sha256sums = 72045e586382d4aa010b155df9b8be267d3283a61ace86bfe874f1369aba16b9
 	sha256sums = fc112e7ab1d405045c72ea8ea748c781ab570c82016a733fbd9ccaebf43214b7
 	sha256sums = cfb13fb470acc7b45bc8708ff2839c9ff85dbf711166b3009d1c3d716b3f8c5a
 
