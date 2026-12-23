@@ -1,6 +1,6 @@
 pkgbase = fritzcallindicator
 	pkgdesc = Show taskbar notifications for incoming calls from the Fritz!Box.
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/ElTh0r0/fritzcallindicator/
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = fritzcallindicator
 	depends = qt6-base
 	depends = qt6-multimedia
 	depends = hicolor-icon-theme
-	source = fritzcallindicator-0.10.0.tar.gz::https://github.com/ElTh0r0/fritzcallindicator/archive/v0.10.0.tar.gz
-	sha256sums = 618530b8444ebafbc8f6abec39ac35cd06b99af44a6f91c1bfdcce9ffa7ba77f
+	source = fritzcallindicator-0.11.0.tar.gz::https://github.com/ElTh0r0/fritzcallindicator/archive/v0.11.0.tar.gz
+	sha256sums = 7e8d6b546f4f5ba2ab0a7d893089564df973e24ef55b39c99f70d395c707d005
 
 pkgname = fritzcallindicator
