@@ -3,8 +3,8 @@
 # AUR page: https://aur.archlinux.org/packages/rowq
 
 pkgname=rowq
-pkgver=1.0.5
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="Query rows in tables, documents and databases from the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/denisotree/rowq"
@@ -15,7 +15,7 @@ makedepends=('rust' 'cargo')
 # (lld) cannot read: every symbol of theirs ends up undefined.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c4eeda27bd286d664e2f9db1e60f402cbca5b7d19f95c907800e0f8ad9939685')
+sha256sums=('5597dd9e42697584a84630a3399f83fc01f37596be18f1d1aa5699ed713006e6')
 
 prepare() {
     cd "$pkgname-$pkgver"
