@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=maltrail
-pkgver=1.4
+pkgver=3.7
 pkgrel=1
 pkgdesc="Malicious traffic detection system utilizing publicly available blacklists"
 arch=('any')
@@ -13,7 +13,7 @@ makedepends=()
 backup=('etc/maltrail/maltrail.conf')
 install=maltrail.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/stamparm/maltrail/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('35792823c190e52197e1cfe0ec6328d19001d7da1b3d7d0423e8dbc71d201069')
+sha256sums=('a8e50f65480a7247621c23b7a70088c3a884848a1ddc71325ce81201c8aefe1e')
 
 package() {
   cd "$pkgname-$pkgver"
