@@ -1,6 +1,6 @@
 pkgbase = relvi
 	pkgdesc = A focused launcher for Wayland
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/so1ve/relvi
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = relvi
 	depends = gtk4-layer-shell
 	depends = libadwaita
 	depends = pango
-	source = relvi-0.1.3.tar.gz::https://github.com/so1ve/relvi/archive/refs/tags/relvi-v0.1.3.tar.gz
-	sha256sums = 1ec8705062197a0cd0bd35be355e9e41d3ef269ce16a1a3db8cd65c2bd12e199
+	source = relvi-0.1.4.tar.gz::https://github.com/so1ve/relvi/archive/refs/tags/relvi-v0.1.4.tar.gz
+	sha256sums = d7b020e017ecc87665417b996e38d71944cd04f52534397c24aea5fa554af427
 
 pkgname = relvi

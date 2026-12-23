@@ -1,7 +1,7 @@
 # Maintainer: mzwing <mzwing@mzwing.eu.org>
 
 pkgname=relvi
-_pkgver=0.1.3
+_pkgver=0.1.4
 pkgver=${_pkgver//-/_}
 pkgrel=1
 pkgdesc='A focused launcher for Wayland'
@@ -11,7 +11,7 @@ license=('MIT' 'Unicode-3.0')
 makedepends=('cargo')
 depends=('gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk4' 'gtk4-layer-shell' 'libadwaita' 'pango')
 source=("$pkgname-$_pkgver.tar.gz::$url/archive/refs/tags/$pkgname-v$_pkgver.tar.gz")
-sha256sums=('1ec8705062197a0cd0bd35be355e9e41d3ef269ce16a1a3db8cd65c2bd12e199')
+sha256sums=('d7b020e017ecc87665417b996e38d71944cd04f52534397c24aea5fa554af427')
 
 prepare() {
     cd "$pkgname-$pkgname-v$_pkgver"
