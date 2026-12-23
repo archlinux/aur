@@ -1,7 +1,7 @@
 # Maintainer: MikolajQ
 
 pkgname=homemesh
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code'
 arch=('any')
@@ -23,11 +23,11 @@ optdepends=('gvfs: open the computers in Nautilus, Nemo, Thunar and Caja'
 options=('!strip' '!debug')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('15196c79d48db48cb4292074ee0bc39f2bf5c4fca372fc17d79bb50e9f3e4f4a')
+sha256sums=('f43f6a36f5ca5f5c979fdea7f06a44bd0e6f50bf9dd55757c40ae2b6f4ecb264')
 
 check() {
   cd "$pkgname-$pkgver"
-  # The full suite (make test: 318 tests, real sshd instances) runs before
+  # The full suite (make test: 331 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
