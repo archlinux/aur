@@ -2,9 +2,9 @@
 # AUR recipe: the release recipe (packaging/PKGBUILD), built from the tagged GitHub
 # archive instead of a release export.
 pkgname=omarchy-himmelblau
-pkgver=0.7.5
+pkgver=0.8.0
 pkgrel=1
-_commit=2b8b5d850c9315c10e10e365a2f9972d39d1219b
+_commit=64aad523d8a6776234c02e44f77e42326f871235
 pkgdesc='Experimental explicit Omarchy companion for an existing Himmelblau installation'
 arch=('x86_64')
 url='https://github.com/9spokes-oss/omarchy-himmelblau'
@@ -15,7 +15,7 @@ license=('MIT')
 depends=('himmelblau>=4.0.8' 'python' 'patch' 'pam')
 makedepends=('make' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8407c498b60b9977214f65bcd1fadf564c808f3fff8ad13cb7fbdf3bc7c2523f')
+sha256sums=('bd8deebe4f8658ed727054f4d81b5a4bc05bb9a93d7f60f1ec4979a3a3985ff6')
 
 prepare() {
   # The tag must still point at the commit this recipe was reviewed against.
