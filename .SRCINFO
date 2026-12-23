@@ -1,6 +1,6 @@
 pkgbase = fluux-messenger
 	pkgdesc = A fast, modern, cross-platform XMPP client for communities and organizations.
-	pkgver = 0.19.2
+	pkgver = 0.19.3
 	pkgrel = 1
 	url = https://www.process-one.net/fluux-messenger/
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = fluux-messenger
 	depends = openssl
 	depends = webkit2gtk-4.1
 	options = !buildflags
-	source = fluux-messenger-0.19.2.tar.gz::https://github.com/processone/fluux-messenger/releases/download/v0.19.2/Fluux-Messenger_0.19.2_source.tar.gz
-	sha512sums = 8fe7ed1c723950c5d4313ab5a0f6181f2e0d209a25537246c5dd798c7c1a76a13ccf88bd745a7f3834ea99e5ddee83a6025d3b774f7860a6d05fac7135acadd6
+	source = fluux-messenger-0.19.3.tar.gz::https://github.com/processone/fluux-messenger/releases/download/v0.19.3/Fluux-Messenger_0.19.3_source.tar.gz
+	sha512sums = dd92cfef336507f9f1949a1dc9e2750f4214f62a69179a1f32afce2d65d613186fc1609736069d3a14c3dc50ceb6115bee0121f458f2efc16f4ce08dc8acccf2
 
 pkgname = fluux-messenger
