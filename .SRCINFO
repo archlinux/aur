@@ -1,6 +1,6 @@
 pkgbase = veasel-desktop-bin
 	pkgdesc = Veasel Code Desktop application (Focus and World)
-	pkgver = 0.165.0.next.0
+	pkgver = 0.165.2.next.0
 	pkgrel = 1
 	url = https://veasel.dev
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = veasel-desktop-bin
 	noextract = veasel-desktop-linux-x86_64.deb
 	options = !debug
 	options = !strip
-	source = veasel-desktop-linux-x86_64.deb::https://github.com/veasel-labs/veasel/releases/download/v0.165.0-next.0/veasel-desktop-0.165.0-next.0-linux-x86_64.deb
-	source = LICENSE::https://raw.githubusercontent.com/veasel-labs/veasel/v0.165.0-next.0/LICENSE
-	sha256sums = a91ec9a40e72f11f8dab185d2521fbae61360375ab74dc0bcdb70598aabbb7f2
+	source = veasel-desktop-linux-x86_64.deb::https://github.com/veasel-labs/veasel/releases/download/v0.165.2-next.0/veasel-desktop-0.165.2-next.0-linux-x86_64.deb
+	source = LICENSE::https://raw.githubusercontent.com/veasel-labs/veasel/v0.165.2-next.0/LICENSE
+	sha256sums = 9c76a6d32ca68624525718b4324ce67558c2f6632d2cc1d6a2f808e7be31685a
 	sha256sums = e150ff1e9cd21b388ec966f3d77ed4731e86e4731b17f127e879f72ff5b2e3d5
 
 pkgname = veasel-desktop-bin
