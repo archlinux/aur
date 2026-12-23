@@ -10,7 +10,7 @@
 pkgname=zen-browser-bin
 _pkgname=zen-browser
 _desktopname=zen
-pkgver=1.27.1b
+pkgver=1.28b
 pkgrel=1
 pkgdesc="Official package for Zen, a privacy-focused, feature packed Firefox-based web browser"
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ source=("$_pkgname.sh"
 sha256sums=('642bcde5b15fddb712d10ed53299781108a265432237ab27a96c5c5c489718db'
             'bfb347f0e0f6baccaf3b7b51b19a25e5b745d836734cec38611b32af842897f6'
             'fd9572d178ea1a5edf427ca85bad3fb2d83be2e250e62bad13951d70d977bd0f')
-sha256sums_x86_64=('5191e6107b8bd476addcc1e0997a35f4eb9092a106761578c32f75b9f58a25a9')
-sha256sums_aarch64=('59dff27c93866288beced9a6eaa8d54acc6ec7729db13f4dfbdd1777f98686b7')
+sha256sums_x86_64=('40c8bf8ca5027dec36fdaaacf455b773d1957685e8b5c620f2f5c3e15c596da4')
+sha256sums_aarch64=('0282a73d9cc1d98a2caedfa7761d0925d90fa86607f414a04480a06fa124fb5c')
 
 
 package() {
