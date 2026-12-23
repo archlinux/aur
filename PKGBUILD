@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat
 pkgname=(hyprseat hyprseat-compositor)
-_tag=0.3.3-alpha
+_tag=1.0.0-beta.1
 pkgver=${_tag//-/}
 pkgrel=1
 _hyprland=0.57.2
@@ -26,7 +26,7 @@ options=(!lto)
 source=("$pkgbase-$_tag.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz"
         "aquamarine-$_aquamarine.tar.gz::https://github.com/hyprwm/aquamarine/archive/v$_aquamarine/aquamarine-$_aquamarine.tar.gz"
         "hyprland-$_hyprland.tar.gz::https://github.com/hyprwm/Hyprland/releases/download/v$_hyprland/source-v$_hyprland.tar.gz")
-sha256sums=('9db7b51fd147f012a5714be4ba366e9d0c250190f6711b840ea5e8105bb215d0'
+sha256sums=('0b6f6dfd779dba78c539706481d6849c09b0cc96bca4be080d907a52861ce70c'
             '42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c'
             '34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d')
 

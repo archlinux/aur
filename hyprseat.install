@@ -10,7 +10,8 @@ MSG
 }
 
 post_upgrade() {
-	echo '==> Hyprseat: restart the service when no seat runs: sudo systemctl restart hyprseatd'
+	echo '==> Hyprseat: restart the service to run the new version: sudo systemctl restart hyprseatd'
+	echo '    (the seats keep running: their sessions are taken over by the new one)'
 }
 
 pre_remove() {
@@ -24,5 +25,10 @@ pre_remove() {
 	# the polkit rule hyprseatd writes from its policy: without Hyprseat, nobody is a seat user
 	if head -1 /etc/polkit-1/rules.d/50-hyprseat.rules 2>/dev/null | grep -q '^// Written by hyprseatd'; then
 		rm -f /etc/polkit-1/rules.d/50-hyprseat.rules
+	fi
+	# and the bus policy that keeps them off BlueZ (no package owns it: no hook reloads the bus)
+	if head -1 /etc/dbus-1/system.d/hyprseat.conf 2>/dev/null | grep -q '^<!-- Written by hyprseatd'; then
+		rm -f /etc/dbus-1/system.d/hyprseat.conf
+		busctl call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
 	fi
 }
