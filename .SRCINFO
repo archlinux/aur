@@ -1,0 +1,18 @@
+pkgbase = gitmun-shell-core
+	pkgdesc = Shared menu library and launcher for Gitmun file manager extensions
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/cst8t/gitmun-shell
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = git
+	makedepends = cargo
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	optdepends = gitmun: desktop application, also available as an AppImage
+	source = gitmun-shell-0.3.0.tar.gz::https://github.com/cst8t/gitmun-shell/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 3c758485cd5a9794a4b515b2e34c6982b622aca178ebcf40c01d8d861b334a98
+
+pkgname = gitmun-shell-core
