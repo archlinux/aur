@@ -1,0 +1,29 @@
+pkgbase = noca-bin
+	pkgdesc = Run computer-use AI agents in sandboxes against desktops, browsers and terminals (prebuilt)
+	pkgver = 0.0.2
+	pkgrel = 1
+	url = https://github.com/NVIDIA/NOCA
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	optdepends = aws-cli-v2: download controller packages from S3
+	optdepends = canonical-multipass: create virtual machines
+	optdepends = cosign: verify the signature of the agent image
+	optdepends = docker: run agent sandboxes
+	optdepends = github-cli: authenticate downloads of controller packages
+	optdepends = lsof: find the running model router
+	optdepends = openssh: relay MCP servers to sandboxes
+	optdepends = org.freedesktop.secrets: store credentials in a keyring
+	optdepends = xdg-utils: open MCP login pages in a browser
+	provides = noca=0.0.2
+	conflicts = noca
+	source = noca-0.0.2-README.md::https://raw.githubusercontent.com/NVIDIA/NOCA/v0.0.2/README.md
+	source = noca-0.0.2-cli.md::https://raw.githubusercontent.com/NVIDIA/NOCA/v0.0.2/docs/cli/README.md
+	sha256sums = 54de50b2ac6f99d74ea81736ddf4ea29ec033ec0270bfee628dd0b7198f1400d
+	sha256sums = 5a57572b8523864160b0d7f6ef96057f49598d7929db8c098f355b019080663c
+	source_x86_64 = https://github.com/NVIDIA/NOCA/releases/download/v0.0.2/noca_0.0.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 593e9d3dfa4c9d3c1f976e3b3a9a36d9a1ef6e3cfcab230bf9c1de643f5cbe1a
+	source_aarch64 = https://github.com/NVIDIA/NOCA/releases/download/v0.0.2/noca_0.0.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = d507606cff7dffd4f946d352367e3601ecb70ae1fca7e0a510a566c887e0f83d
+
+pkgname = noca-bin
