@@ -1,6 +1,6 @@
 pkgbase = discrawl-bin
 	pkgdesc = Discord command-line client with a SQLite backend
-	pkgver = 0.25.0
+	pkgver = 0.25.2
 	pkgrel = 1
 	url = https://github.com/openclaw/discrawl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = discrawl-bin
 	provides = discrawl
 	conflicts = discrawl
 	options = !debug
-	source_x86_64 = discrawl-bin-0.25.0-x86_64.tar.gz::https://github.com/openclaw/discrawl/releases/download/v0.25.0/discrawl_0.25.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = bb97168c00a3272dbe39e59d9177ff41392cb6bb42c5c5205c25f36c48bfba28
-	source_aarch64 = discrawl-bin-0.25.0-aarch64.tar.gz::https://github.com/openclaw/discrawl/releases/download/v0.25.0/discrawl_0.25.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e0e5d9e14090f10f118eedf74cf78972523ec653204b80620d513deb377fd71c
+	source_x86_64 = discrawl-bin-0.25.2-x86_64.tar.gz::https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2eb7785fc57bc43c7a91af8d7cab26665beb15690400630ed00a7483f3d19b06
+	source_aarch64 = discrawl-bin-0.25.2-aarch64.tar.gz::https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 026ca46e35a4f8aaf7504b0c5c54c5e47b33ffd6739eb4c71a37a0eea6a9f710
 
 pkgname = discrawl-bin
