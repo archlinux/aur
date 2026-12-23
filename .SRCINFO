@@ -1,6 +1,6 @@
 pkgbase = gutcheck-bin
 	pkgdesc = Check the health of every git repo in a folder: CI, PRs, branches, uncommitted work and more
-	pkgver = 0.38.2
+	pkgver = 0.38.3
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/gutcheck
 	arch = x86_64
@@ -14,12 +14,12 @@ pkgbase = gutcheck-bin
 	optdepends = libnotify: notifications when a scheduled scan finds something new
 	provides = gutcheck
 	conflicts = gutcheck
-	noextract = GutCheck-0.38.2-x86_64.AppImage
+	noextract = GutCheck-0.38.3-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = GutCheck-0.38.2-x86_64.AppImage::https://github.com/asafelobotomy/gutcheck/releases/download/v0.38.2/GutCheck-0.38.2-x86_64.AppImage
-	source = LICENSE-0.38.2::https://raw.githubusercontent.com/asafelobotomy/gutcheck/v0.38.2/LICENSE
-	sha256sums = 403ce43371eb836cd0071ba16a534a12d5022d0917be17a5f7937254cf61a445
+	source = GutCheck-0.38.3-x86_64.AppImage::https://github.com/asafelobotomy/gutcheck/releases/download/v0.38.3/GutCheck-0.38.3-x86_64.AppImage
+	source = LICENSE-0.38.3::https://raw.githubusercontent.com/asafelobotomy/gutcheck/v0.38.3/LICENSE
+	sha256sums = 0aa71016f3f5f1275e8d6add14223856c69ef6105ba1d4d43cee1d624ec11f0d
 	sha256sums = b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b
 
 pkgname = gutcheck-bin

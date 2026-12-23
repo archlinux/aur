@@ -7,7 +7,7 @@
 
 pkgname=gutcheck-bin
 _appname=GutCheck
-pkgver=0.38.2
+pkgver=0.38.3
 pkgrel=1
 pkgdesc='Check the health of every git repo in a folder: CI, PRs, branches, uncommitted work and more'
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 source=("$_appname-$pkgver-x86_64.AppImage::$url/releases/download/v$pkgver/$_appname-$pkgver-x86_64.AppImage"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/asafelobotomy/gutcheck/v$pkgver/LICENSE")
 noextract=("$_appname-$pkgver-x86_64.AppImage")
-sha256sums=('403ce43371eb836cd0071ba16a534a12d5022d0917be17a5f7937254cf61a445'
+sha256sums=('0aa71016f3f5f1275e8d6add14223856c69ef6105ba1d4d43cee1d624ec11f0d'
             'b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b')
 
 prepare() {
