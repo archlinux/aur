@@ -1,6 +1,6 @@
 pkgname=multica-bin
-pkgver=0.17.1
-pkgrel=2
+pkgver=0.17.2
+pkgrel=1
 pkgdesc="The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills"
 arch=(x86_64 aarch64)
 url="https://github.com/multica-ai/multica"
@@ -11,8 +11,8 @@ options=(!strip !debug)
 conflicts=("multica")
 provides=(multica)
 
-source=("https://github.com/multica-ai/multica/releases/download/v0.17.1/multica-cli-0.17.1-linux-amd64.tar.gz")
-sha256sums=('13aafe7a919acb345e6c03a81b3103b1c5b797a476aaa87b47b6561d0d54efdb')
+source=("https://github.com/multica-ai/multica/releases/download/v0.17.2/multica-cli-0.17.2-linux-amd64.tar.gz")
+sha256sums=('0206957f9cee78fb0747952fc8db7b194dd296ebb7abc6f4ce409c90fdf0ab8b')
 
 prepare() {
     tar -xf "${srcdir}/$(basename "${source}")"
