@@ -6,7 +6,7 @@
 pkgname=browseros-neo-bin
 _pkgname=browserclaw
 pkgver=0.52.0
-pkgrel=3
+pkgrel=4
 pkgdesc="BrowserOS neo — AI browser for agents (Chromium 151, binary from browserclaw/* tags, auto-rolling)"
 arch=('x86_64')
 url="https://github.com/browseros-ai/BrowserOS"
@@ -28,7 +28,7 @@ install=browseros-neo.install
 source=("browseros-neo::git+https://aur.archlinux.org/browseros-neo-bin.git"
         "neo-stack.tar.gz")
 sha256sums=('SKIP'
-            '8e1f05b7662920b53365ceccdec7a0adb27083f1eaed243902c64f749628fff7')
+            '99e518de90e4fcb4be12400678b887c5c865c2556e80c7df1c9ecda277e46546')
 
 pkgver() {
   # Resolve the newest browserclaw/* release WITHOUT the GitHub API.
