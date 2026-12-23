@@ -1,7 +1,7 @@
 # Maintainer: zlicdt <xkicdt1@gmail.com>
 
 pkgname=open-orpheus
-pkgver=0.20.0
+pkgver=0.22.3
 pkgrel=1
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
 arch=('x86_64')
@@ -41,27 +41,27 @@ depends=(
 # Thanks @Misaka19465
 # optdepends=('kde-cli-tools: move deleted files to the KDE trash')
 makedepends=(
-    'cargo-zigbuild'
     'nodejs>=24'
     'pnpm'
     'rust'
     'rust-wasm'
 )
-# Zig cannot use makepkg's default -flto=auto flag.
-options=('!debug' '!strip' '!lto')
+options=('!debug' '!strip')
 _wasm_bindgen_ver=0.2.130
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
     "wasm-bindgen-$_wasm_bindgen_ver.tar.gz::https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$_wasm_bindgen_ver/wasm-bindgen-$_wasm_bindgen_ver-x86_64-unknown-linux-musl.tar.gz"
     "$pkgname.desktop"
 )
-sha256sums=('4d57ac2f5122e3e9a0b200c84f0b4e046d27dbb2a1a7addedc121c0884e73bc7'
+sha256sums=('ad8d3816a13459b13da262e13717c65798a841063d872568fcef7bd3ae5374aa'
             '9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f'
             '259b39667fe1dce5d6ce45d4464b7499989c0b0d527c9b9d3597d519dd744e76')
 
 prepare() {
     cd "$pkgname-$pkgver"
 
+    # The release archive leaves an empty directory that plugin discovery rejects.
+    rmdir packages/plugin-builtin-example-plugin
     pnpm install --frozen-lockfile
 }
 
@@ -69,11 +69,10 @@ build() {
     cd "$pkgname-$pkgver"
 
     export PATH="$srcdir/wasm-bindgen-$_wasm_bindgen_ver-x86_64-unknown-linux-musl:$PATH"
-    # Zig treats generic tuning as an unsupported x86_64 CPU model.
-    export CFLAGS="${CFLAGS//-mtune=generic/}"
-    export CXXFLAGS="${CXXFLAGS//-mtune=generic/}"
 
-    pnpm build:modules
+    # Use Arch's native compiler so SQLite accepts makepkg's hardening flags.
+    SKIP_PLATFORM_VARIANT=1 pnpm build:modules
+    pnpm build:plugin-api
     pnpm package
 }
 
