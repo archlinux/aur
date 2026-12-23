@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=0.3.1alpha.r0.g0000000
+pkgver=0.3.1alpha.r13.g59e2c49
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
@@ -81,7 +81,10 @@ package_hyprseat-git() {
 	depends=("hyprseat-compositor-git=$pkgver" cairo glib2 glibc hicolor-icon-theme libgcc pam pango pipewire polkit quickshell
 	         sddm systemd ttf-material-symbols-variable wayland wireplumber)
 	optdepends=('uwsm: starts the user services with your Hyprland session'
-	            'hyprlock: hyprseat lock at a seat')
+	            'hyprlock: hyprseat lock at a seat'
+	            'cryptsetup: unlock encrypted sticks'
+	            'exfatprogs: format a stick as exFAT'
+	            'dosfstools: format a stick as FAT32')
 	backup=(etc/hyprseat/policy.conf etc/pam.d/hyprseat etc/pam.d/hyprseat-login)
 	install=hyprseat.install
 	cd "$srcdir/$_src"
@@ -99,6 +102,11 @@ package_hyprseat-compositor-git() {
 	         pixman re2 sdbus-cpp seatd systemd-libs tomlplusplus util-linux-libs wayland
 	         xcb-util xcb-util-errors xcb-util-image xcb-util-keysyms xcb-util-renderutil
 	         xcb-util-wm xorg-xwayland)
+	# and the libraries by soname, which makepkg versions as built (libdisplay-info.so=3-64): pacman
+	# then refuses an upgrade that would take one from under this build, instead of leaving a
+	# compositor, and with it the login screen, that cannot start. Rebuild this package then.
+	depends+=(libcanberra.so libdisplay-info.so libeis.so libhyprcursor.so libhyprgraphics.so
+	          libhyprutils.so libinput.so liblcms2.so libre2.so libseat.so)
 	optdepends=('uwsm: the "Hyprland (Hyprseat)" session starts through it')
 	cp -a "$srcdir/stage/." "$pkgdir/"
 	DESTDIR="$pkgdir" cmake --install "$srcdir/hyprland-build"
@@ -117,6 +125,8 @@ package_hyprseat-compositor-git() {
 		install -Dm644 /dev/stdin "$pkgdir/opt/hyprseat/share/hyprseat/versions"
 	install -Dm644 "$srcdir/$_src/packaging/arch/hyprland-hyprseat.desktop" \
 		"$pkgdir/usr/share/wayland-sessions/hyprland-hyprseat.desktop"
+	# the session's start: the system's Hyprland when this one cannot start
+	install -Dm755 "$srcdir/$_src/packaging/arch/hyprseat-session" "$pkgdir/opt/hyprseat/bin/hyprseat-session"
 	install -Dm644 "$srcdir/hyprland-source/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.Hyprland"
 	install -Dm644 "$srcdir/aquamarine-$_aquamarine/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.aquamarine"
 }

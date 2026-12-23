@@ -21,4 +21,8 @@ pre_remove() {
 	fi
 	systemctl disable --now hyprseatd.service >/dev/null 2>&1 || true
 	systemctl --global disable hyprseat-provide.service hyprseat-panel.service >/dev/null 2>&1 || true
+	# the polkit rule hyprseatd writes from its policy: without Hyprseat, nobody is a seat user
+	if head -1 /etc/polkit-1/rules.d/50-hyprseat.rules 2>/dev/null | grep -q '^// Written by hyprseatd'; then
+		rm -f /etc/polkit-1/rules.d/50-hyprseat.rules
+	fi
 }
