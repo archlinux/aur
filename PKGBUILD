@@ -1,7 +1,7 @@
 pkgname=twitch
 _pkgname=Twitch
 pkgver=1.0.9
-pkgrel=2
+pkgrel=1
 pkgdesc="Unofficial Twitch desktop application."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/twitch-application"

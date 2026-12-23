@@ -1,7 +1,7 @@
 pkgbase = twitch
 	pkgdesc = Unofficial Twitch desktop application.
 	pkgver = 1.0.9
-	pkgrel = 2
+	pkgrel = 1
 	url = https://gitlab.com/linuxbombay/twitch-application
 	arch = x86_64
 	arch = aarch64
