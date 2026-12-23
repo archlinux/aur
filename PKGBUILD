@@ -1,6 +1,6 @@
 # Maintainer: buzz <buzz@users.noreply.github.com>
 pkgname=volctl
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Per-application volume control for GNU/Linux desktops"
 arch=("x86_64" "aarch64")
@@ -12,7 +12,7 @@ optdepends=("pavucontrol: mixer support"
             "statusnotifier-introspection-dbus-menu: SNI support")
 options=(!emptydirs)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/buzz/volctl/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=("0059c330de313750fa4a828ae80ecbb12f895c68b3965520d886b201c1e4fef853a60ad2edfe5416ff1c21a66670a25103afbf757b67e142612167dbf13962e8")
+b2sums=("bd06aefa32f3163727f5b429ddb99c0d4edf42fb72eaf6097b2ef77765b44d882d9cfbc0551579c64dcd121c6d8bd5d132bccf042f41c43edf2acb90dda4696b")
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
