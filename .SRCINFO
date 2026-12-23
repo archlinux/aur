@@ -1,6 +1,6 @@
 pkgbase = mqttx-git
 	pkgdesc = An open-source, cross-platform MQTT 5.0 client toolbox from EMQ for developing, testing, and troubleshooting IoT applications.
-	pkgver = 1.13.3.r2.g3636e3b
+	pkgver = 1.14.0.r0.g81acfbf
 	pkgrel = 1
 	url = https://mqttx.app/
 	arch = aarch64
@@ -13,12 +13,13 @@ pkgbase = mqttx-git
 	makedepends = yarn
 	makedepends = python
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron39
 	source = mqttx.git::git+https://github.com/emqx/MQTTX.git
 	source = mqttx.js
 	source = mqttx.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mqttx-git
