@@ -2,7 +2,7 @@
 
 pkgname=bettbox-lite-pre-bin
 _pkgname=Bettbox
-pkgver=1.20.6pre1
+pkgver=1.20.6pre2
 pkgrel=1
 _pkgver="${pkgver/pre/-pre}"
 pkgdesc="A cross-platform network traffic routing and DNS debugging tool, deeply built on the powerful Mihomo core. (Lite build: no EasyTier/Tailscale/ZeroTier/fake-TCP/gVisor)"
@@ -42,8 +42,8 @@ source_aarch64=(
 )
 sha256sums=('03d4aadb32c7a3876ac3dbafeb3d2ecd38b0fc87d19ff57d5dc46d452fd026a2'
             'bc69e6a26d08eb2337aa2ebaff3812d622a4b431052d719b77ecbf7d443ae3f3')
-sha256sums_x86_64=('e7df85a74f9850c2b39ae263442e5b03d7609cc61c96f28257964c35f1537413')
-sha256sums_aarch64=('873b62be78a52b7e117a295699c1dbc8f8989ec0ca5406ce317065755f47762a')
+sha256sums_x86_64=('474a0f2157496c1db749e8d09571beb2522bd270526289bb34310f8b22cc8715')
+sha256sums_aarch64=('48da324f3d99e9b1450580705df608b307ccb221aae907c85c1705b9e0eca319')
 install=bettbox.install
 
 prepare() {
