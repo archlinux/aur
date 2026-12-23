@@ -1,6 +1,6 @@
 # Maintainer: Fovty <38868829+Fovty@users.noreply.github.com>
 pkgname=hushmic
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Real-time microphone noise suppression as a virtual mic (DPDFNet via PipeWire)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('pipewire' 'pipewire-pulse' 'wireplumber' 'onnxruntime' 'opus')
 optdepends=('ffmpeg: Save in the original format')
 makedepends=('rust' 'cargo' 'python' 'curl')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Fovty/hushmic/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e663e9d02bf4bfd9bcf3d74300438becde55c5301ce6dfdae4be5a4605dfec39')
+sha256sums=('b7c92279cd0f2e6d41819820824fde4f427bba7c3617d8b37d113be5ab9b8cf1')
 # GitHub archive dirs use the CANONICAL repo name (Fovty/HushMic), so the
 # tarball extracts to HushMic-<ver>/ regardless of the URL's casing.
 _srcname="HushMic-$pkgver"
