@@ -1,7 +1,7 @@
 pkgbase = python-wreq
 	pkgdesc = An ergonomic, privacy-aware Python HTTP Client
 	pkgver = 0.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/0x676e67/wreq-python
 	arch = x86_64
 	license = Apache-2.0
@@ -12,7 +12,7 @@ pkgbase = python-wreq
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-maturin
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = python
 	options = !lto
