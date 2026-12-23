@@ -2,7 +2,7 @@
 # Builds tidings from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-tidings
 _app=tidings
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Notifications for Wayland: popups, lasting history, do not disturb and per-app rules, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 provides=('notification-daemon')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e30b303d52447d79d98d74f55bbd672ea8605a3c0105bcb99fc8e6d7eb92a456')
+sha256sums=('7e333e160f3ad90ab162ba2d63ebb5a8f9d4e5ceb2ccf9818d7e32c372c11b47')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
