@@ -1,16 +1,16 @@
 pkgbase = gatr-bin
-	pkgdesc = Machine-wide readers/writer lock between heavy agent work and performance measurements (binary release)
-	pkgver = 0.1.2
+	pkgdesc = Machine-wide lock that keeps heavy agent work out of performance runs (binary release)
+	pkgver = 0.2.0
 	pkgrel = 1
-	url = https://github.com/kryptic-sh/gatr
+	url = https://www.kryptic.sh/projects/gatr/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = gatr=0.1.2
+	provides = gatr=0.2.0
 	conflicts = gatr
-	source_x86_64 = gatr-v0.1.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 1988b8508171e99f6ca163e8ae4381bb29c60608e966021af6dac5b157e145ed
-	source_aarch64 = gatr-v0.1.2-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 022af0dce2d04b181786ad3f96f61eb17f850e7a8bb26d1c478ca94232683da4
+	source_x86_64 = gatr-v0.2.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.2.0/gatr-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d9b0d1630c8fdd3d4910e3ad3593f5b3add59e80baad4145b021e2e0f1f602b0
+	source_aarch64 = gatr-v0.2.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.2.0/gatr-v0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 37e5793aed11befa40abd4abd067c88c38de011bd03ad44fc4e7c2c35a0e7b2b
 
 pkgname = gatr-bin
