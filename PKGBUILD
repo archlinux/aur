@@ -4,14 +4,14 @@
 _pkgfont=Rustcraft
 _pkgfont_regular=RustCraftRegular
 pkgname=rustcraft
-pkgver=0.26
+pkgver=0.30
 pkgrel=1
 pkgdesc='Minecraft game clone written in Rust'
 arch=('x86_64')
 url="https://github.com/c2i-junia/$pkgname"
 license=('MIT' 'CC BY-SA-4.0')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('2ec33c3a13cd524452e568391fc8b5dc981cf6e447978a0cc150aae5b38e7cca')
+sha256sums=('f2eb240baa3f066f5aa1b3ba9929318ca26bc3a1e2089327ddf30e6b88ad97ad')
 depends=('gcc-libs' 'vulkan-driver' 'vulkan-icd-loader' 'alsa-lib')
 makedepends=('rustup' 'just' 'git' 'bash' 'mold' 'clang' 'vulkan-tools')
 
