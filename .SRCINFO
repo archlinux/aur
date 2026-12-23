@@ -1,0 +1,18 @@
+pkgbase = povly-stream-v4-bin
+	pkgdesc = Мультичат стримов (вариант x86-64-v4: AVX-512, CachyOS-стиль)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/povly/povlyStream
+	arch = x86_64
+	license = GPL3
+	depends = libx11
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = openssl
+	provides = povly-stream
+	conflicts = povly-stream-bin
+	source = povly-stream-v4-bin-0.2.0.tar.gz::https://github.com/povly/povlyStream/releases/download/v0.2.0/povly-stream-linux-amd64-v4.tar.gz
+	sha256sums = d3f1b93e52500b333a9a153ef5d089000c8196a5e416675886444b828cb16fee
+
+pkgname = povly-stream-v4-bin
