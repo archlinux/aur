@@ -2,7 +2,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname='darkubectl-bin'
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='kubectl-like access to the Hamravesh Darkube platform'
 url='https://github.com/rahacloud/darkubectl'
@@ -12,10 +12,10 @@ provides=('darkubectl')
 conflicts=('darkubectl')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/rahacloud/darkubectl/releases/download/v${pkgver}/darkubectl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('a5ddfc14cd084202fe4238d5228c1c2d8f82e0fa1366f99a907603ba798eede7')
+sha256sums_aarch64=('9b1db1dc49ab37524af6d6bd2cfc55c039f0f11696e7337056df9247d9bad93a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/rahacloud/darkubectl/releases/download/v${pkgver}/darkubectl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e598f870b5d30848c0ecc0816054ca03e1fe3f3e6e92da4d965c4d7b63c21e81')
+sha256sums_x86_64=('bc1edf5e6754f7a61edebe29b2ba71253cf8aee53f370e5dfc261e3b8bc4adb6')
 
 package() {
   install -Dm755 "./darkubectl" "${pkgdir}/usr/bin/darkubectl"
