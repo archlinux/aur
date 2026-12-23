@@ -1,6 +1,6 @@
 pkgbase = krakend
 	pkgdesc = High-performance, stateless, declarative API gateway
-	pkgver = 3.0.7
+	pkgver = 3.0.8
 	pkgrel = 1
 	url = https://github.com/krakend/krakend-ce
 	install = krakend.install
@@ -10,9 +10,9 @@ pkgbase = krakend
 	makedepends = go
 	depends = glibc
 	backup = etc/krakend/krakend.json
-	source = krakend-3.0.7.tar.gz::https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.7.tar.gz
+	source = krakend-3.0.8.tar.gz::https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.8.tar.gz
 	source = krakend.sysusers
-	sha256sums = 6050d17af00c2c11207eeb7ab8bc430e9c82366144d055ee590b69327b11b3a4
+	sha256sums = 705094755b0715039b8b459e771377cd9c2c05656d432dbf32b902d1cfc69e95
 	sha256sums = 6710405313f2e37386f5299581058a0ba5e14bd800262a04759c0faa98e48c08
 
 pkgname = krakend
