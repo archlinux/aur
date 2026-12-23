@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=waypointer-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A tiny hand on a stick that points at things on your screen (upstream binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=('!debug')
 _tarball="waypointer-${pkgver}-arch-${CARCH}.tar.zst"
 source=("${_tarball}::${url}/releases/download/v${pkgver}/${_tarball}")
 noextract=("${_tarball}")
-sha256sums=('9b9355b8e7fc3688a24a047f80867b7b0a3ea0501a05fd1ee8a5a19cb5e41b99')
+sha256sums=('642641d14633d2853ba74a84e505a6bed6ebfae3a36ee596143378e55e000b29')
 
 package() {
   # extracted here and not by makepkg, so the files keep the root owner
