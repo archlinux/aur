@@ -1,6 +1,6 @@
 pkgbase = wacrawl-bin
 	pkgdesc = Archive and search your WhatsApp history locally
-	pkgver = 0.5.4
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/openclaw/wacrawl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = wacrawl-bin
 	provides = wacrawl
 	conflicts = wacrawl
 	options = !debug
-	source_x86_64 = wacrawl-bin-0.5.4-x86_64.tar.gz::https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = d98957c5ad79655d805cccc1908415f21390fb6adceade06b11437d3447b4fb4
-	source_aarch64 = wacrawl-bin-0.5.4-aarch64.tar.gz::https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9f7b6d3be76b64bbb57da0460814b86ee181e8fe1015ab8c8ad0cda65834a6ba
+	source_x86_64 = wacrawl-bin-0.6.0-x86_64.tar.gz::https://github.com/openclaw/wacrawl/releases/download/v0.6.0/wacrawl_0.6.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = a2ff9d1c76a2186234ad8a335cce6dacbfd38bc31baf3f0d633ae2cf59803d26
+	source_aarch64 = wacrawl-bin-0.6.0-aarch64.tar.gz::https://github.com/openclaw/wacrawl/releases/download/v0.6.0/wacrawl_0.6.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0d08b75c720a3ecfb77c8718790982aabc9f4d9362bfb8ba034f2025e2d57a77
 
 pkgname = wacrawl-bin
