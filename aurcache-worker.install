@@ -19,6 +19,19 @@ MSG
 
 post_upgrade() {
     /usr/lib/aurcache/aurcache-patch-makechrootpkg
+    # The sandbox reads the protected-path list as the build user, and builds
+    # without its protection when that user cannot read it. A link is left
+    # alone: what it points to is the administrator's.
+    local protected=/etc/aurcache/sandbox-protected
+    if [ -f "$protected" ] && [ ! -L "$protected" ]; then
+        chmod a+r "$protected"
+    fi
+    # The worker that runs now cannot use the new aurcache-build, so each of its
+    # builds would fail. systemd's pacman hook restarts the units marked here
+    # when the transaction ends.
+    if systemctl is-active --quiet aurcache-worker.service 2>/dev/null; then
+        systemctl --runtime set-property aurcache-worker.service Markers=needs-restart
+    fi
 }
 
 post_remove() {

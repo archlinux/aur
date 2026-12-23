@@ -18,16 +18,19 @@ license=(MIT)
 
 # devtools is what the worker shells out to, and it already brings fakeroot,
 # sudo, git, openssh, binutils and the VCS tools. python runs the patch that
-# confines the two places a PKGBUILD executes outside the chroot. iptables
-# lets the worker firewall the build user off the worker-protocol port, which
-# a crafted PKGBUILD could otherwise use to submit a rogue registration.
+# confines the two places a PKGBUILD executes outside the chroot, and
+# aurcache-sandbox is what that patch and the worker confine them with. The
+# worker uses its `offline` and `container` profiles and `--capabilities`,
+# which 0.7.0 is the first to have.
+# nftables puts the network policy on every build, which keeps a crafted
+# PKGBUILD from the server and the local network.
 # btrfs-progs manages the storage pool every chroot and build lives in, whose
 # quotas are what bound a build's disk use while it runs.
 #
 # Deliberately not base-devel: the compiler toolchain is installed inside each
 # build's chroot by `mkarchroot ... base-devel`, never on the host. The host
 # only downloads and verifies sources, which devtools covers.
-depends=(gcc-libs devtools python aurcache-sandbox iptables btrfs-progs)
+depends=(gcc-libs devtools python 'aurcache-sandbox>=0.7.0' nftables btrfs-progs)
 makedepends=(cargo git)
 # Cross-compiling to aarch64 additionally needs aarch64-linux-gnu-gcc; build()
 # says so if it is missing. It is not in makedepends because it is only needed

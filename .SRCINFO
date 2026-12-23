@@ -13,8 +13,8 @@ pkgbase = aurcache-worker
 	depends = gcc-libs
 	depends = devtools
 	depends = python
-	depends = aurcache-sandbox
-	depends = iptables
+	depends = aurcache-sandbox>=0.7.0
+	depends = nftables
 	depends = btrfs-progs
 	optdepends = openssh: git+ssh sources
 	options = !strip
