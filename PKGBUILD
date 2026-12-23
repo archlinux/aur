@@ -1,6 +1,6 @@
 # Maintainer: Ridho Aulia' Rahman <edoaurahman@gmail.com>
 pkgname=dbrust
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite)"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('vulkan-icd-loader: GPU rendering via Vulkan'
             'zenity: file picker for SQLite databases'
             'kdialog: file picker for SQLite databases (KDE)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1d59ff47a8f4557437515a75ef88c5782a63d04f7ec638feef7832b41b5185e6')
+sha256sums=('d3766984fa46196f87e6a902f4edb795c7c13a82bdb4254ee4daae83498098ff')
 
 prepare() {
   cd "DbRust-$pkgver"
