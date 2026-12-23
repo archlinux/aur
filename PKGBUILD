@@ -1,7 +1,7 @@
 # Maintainer: Fovty <38868829+Fovty@users.noreply.github.com>
 pkgname=hushmic-bin
 _srcname=hushmic
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Real-time microphone noise suppression as a virtual mic (DPDFNet via PipeWire) — prebuilt binary"
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('hushmic')
 # bundled ONNX Runtime, and debug extraction has no sources to point at.
 options=('!strip' '!debug')
 source=("https://github.com/Fovty/hushmic/releases/download/v$pkgver/hushmic-$pkgver-x86_64.tar.gz")
-sha256sums=('f32aa84449f21eacdfea9d1a86a6546b5a9171a924e1cc9a8310440511ed86b8')
+sha256sums=('40d0e5787bc27a75e11bbe6c4b4da8102c22a9c84504bbc6ab88bcf518831579')
 
 package() {
   cd "$srcdir/hushmic-$pkgver-x86_64"
