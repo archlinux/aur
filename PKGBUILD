@@ -2,7 +2,7 @@
 # Contributor: Alvaro Parker <AlvaroParker at users dot noreply dot github dot com>
 
 pkgname=ardia-nightly-bin
-# Upstream's hyphen is dropped, not turned into "_", so nightlies sort before the stable release
+# Upstream's hyphen is dropped instead of converted to "_" so nightlies sort before stable
 pkgver=0.2.53nightly.7
 pkgrel=1
 pkgdesc="Chromium browser with Arc's sidebar and Dia's polish (nightly, unofficial package)"
