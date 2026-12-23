@@ -1,6 +1,6 @@
 pkgbase = lyr-bin
-	pkgdesc = A desktop status bar for Wayland, Windows and macOS (binary release)
-	pkgver = 0.7.1
+	pkgdesc = Desktop status bar for Linux (Wayland), Windows and macOS (binary release)
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/kryptic-sh/lyr
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = lyr-bin
 	depends = vulkan-icd-loader
 	depends = libxkbcommon
 	depends = fontconfig
-	provides = lyr=0.7.1
+	provides = lyr=0.8.0
 	conflicts = lyr
-	source_x86_64 = lyr-v0.7.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v0.7.1/lyr-v0.7.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ba24a2884f88019b07ede1a180559ebdda96c0f2396fd4646205ad244056e589
-	source_aarch64 = lyr-v0.7.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v0.7.1/lyr-v0.7.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = db64c8f99cc97719c75d4587881d32f9b2a2fa1eab73348c45a6b8fc77c3c0e0
+	source_x86_64 = lyr-v0.8.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v0.8.0/lyr-v0.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8c275972d922ed344863adb34230b9cd6fffe935ddcdc40f090245cd1c2a611c
+	source_aarch64 = lyr-v0.8.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v0.8.0/lyr-v0.8.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0bc5de8b1328c3546dfa07662d41fc14407b0b811f6d2b5d193be80fcc6c68e4
 
 pkgname = lyr-bin
