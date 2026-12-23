@@ -1,15 +1,11 @@
 # Maintainer: bash000000 <m2588953@outlook.com>
 
 pkgname=tsrs
-# Upstream package version is 7.1.0 (it bundles TypeScript 7.1.2).
-# pkgver cannot contain '-', so a prerelease tag's hyphen becomes '_' while
-# _upver and the source URL keep the real tag. _tsver is the TypeScript
-# version stamped into the binary and npm metadata.
-_upver=7.1.0
+# Upstream 7.1.0 bundles TypeScript 7.1.2.
+# _tsver is the TypeScript version stamped into the binary and npm metadata.
 _tsver=7.1.2
 pkgver=7.1.0
 pkgrel=1
-_srcname="${pkgname}-${_upver}"
 pkgdesc='TypeScript compiler and language server written in Rust, with the Node.js API'
 arch=(x86_64 aarch64)
 url='https://github.com/oxc-project/tsrs'
@@ -17,7 +13,7 @@ license=(Apache-2.0)
 depends=(nodejs glibc gcc-libs)
 makedepends=(rust pnpm)
 optdepends=('oxlint: type-aware linting through tsrs-lint')
-source=("${_srcname}.tar.gz::${url}/archive/refs/tags/v${_upver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('0af12acc0eef1c48799b087c0f168be6222dd1e952a06981838033156e5f8c77')
 # profile.release already uses fat LTO; do not add makepkg's C LTO on top.
 options=(!lto)
@@ -44,7 +40,7 @@ _platform() {
 }
 
 prepare() {
-  cd "$_srcname"
+  cd "${pkgname}-${pkgver}"
   cargo fetch --locked
 
   # Only the JS API build tooling in npm/ (tsc and @types/node); do not pull the
@@ -54,7 +50,7 @@ prepare() {
 }
 
 build() {
-  cd "$_srcname"
+  cd "${pkgname}-${pkgver}"
   export TSRS_TS_VERSION="$_tsver"
 
   # npm layout: the binary reads lib.*.d.ts from its own directory, and the
@@ -67,7 +63,7 @@ build() {
 }
 
 package() {
-  cd "$_srcname"
+  cd "${pkgname}-${pkgver}"
 
   # Keep the platform package inside the main package: Node resolves
   # @tsrs/<platform> through tsrs/node_modules, so the whole install lives
