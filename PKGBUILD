@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=0.3.2alpha.r1.gf077c55
+pkgver=1.0.0beta.1.r1.gdff7893
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
@@ -33,7 +33,7 @@ _src=hyprseat
 
 pkgver() {
 	cd "$srcdir/$_src"
-	git describe --long --tags --abbrev=7 | sed 's/^v//; s/-alpha/alpha/; s/\([^-]*-g\)/r\1/; s/-/./g'
+	git describe --long --tags --abbrev=7 | sed 's/^v//; s/-\(alpha\|beta\|rc\)/\1/; s/\([^-]*-g\)/r\1/; s/-/./g'
 }
 
 prepare() {
