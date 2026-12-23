@@ -1,0 +1,15 @@
+pkgbase = fa617nsr-linux-fn-brightness-fix
+	pkgdesc = Make the Fn+F7/F8 screen brightness keys work on the ASUS TUF Gaming A16 (FA617NSR)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/syrupderg/fa617nsr-linux-fn-brightness-fix
+	install = fa617nsr-linux-fn-brightness-fix.install
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = acpica
+	depends = mkinitcpio
+	backup = etc/mkinitcpio.conf.d/fa617nsr-fnkeys.conf
+	source = fa617nsr-linux-fn-brightness-fix-1.0.0.tar.gz::https://github.com/syrupderg/fa617nsr-linux-fn-brightness-fix/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 71afa77d6c563fa66660efd7fec6dc4ec47ce67aa8152b94606cabf5e8983ec6
+
+pkgname = fa617nsr-linux-fn-brightness-fix

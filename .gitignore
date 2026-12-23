@@ -1,0 +1,5 @@
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!fa617nsr-linux-fn-brightness-fix.install

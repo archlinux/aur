@@ -1,0 +1,23 @@
+post_install() {
+  if [ "$(cat /sys/class/dmi/id/board_name 2>/dev/null)" != FA617NSR ]; then
+    echo ":: WARNING: this fix is made for the ASUS FA617NSR and does nothing useful on other models."
+  fi
+  case "$(cat /sys/kernel/security/lockdown 2>/dev/null)" in
+    *'[integrity]'*|*'[confidentiality]'*)
+      echo ":: WARNING: the kernel is locked down (usually by Secure Boot) and will ignore the fix." ;;
+  esac
+  # mkinitcpio skips /etc/mkinitcpio.conf.d for presets that name their own config.
+  local presets
+  presets=$(grep -lE '^[[:space:]]*([A-Za-z0-9_]+_config=|[A-Za-z0-9_]+_options=.*(-c|--config)[[:space:]=])' \
+    /etc/mkinitcpio.d/*.preset 2>/dev/null)
+  if [ -n "$presets" ]; then
+    echo ":: WARNING: these presets use their own config file, so the fix is left out of their images:"
+    echo "$presets"
+    echo "   Add acpi_override to HOOKS in that config file, then run: mkinitcpio -P"
+  fi
+  echo ":: Reboot to activate Fn+F7/F8."
+}
+
+post_remove() {
+  echo ":: Reboot to finish removing the Fn+F7/F8 fix."
+}
