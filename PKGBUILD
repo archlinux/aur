@@ -1,7 +1,7 @@
 # Maintainer: DBeidachazi
 
 pkgname=liblhdcv5
-pkgver=0.2
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="LHDC v5 Bluetooth encoder library"
 url="https://github.com/DBeidachazi/liblhdcv5"
@@ -11,7 +11,7 @@ depends=(glibc libgcc)
 makedepends=(git rust)
 provides=(liblhdcv5.so)
 source=("git+$url#tag=v$pkgver")
-b2sums=('e463ecbffbcfdf90a0b6ed5eb76aeff197fd23369bb9ca04fa1b9d39909c10c0a026db3ee7f140eed19b8a8a52f0354fd51ac76014048f4c6a3fc286b777103e')
+b2sums=('5a4061d0d5fb36f1e395cc94bf4f806017d43fbfaafb1903f99c7af49236b6b3d57267fc5b3a1f7328a7f888cf92c7411a6b4dcbb33bf48dabab1c931e7dd8e2')
 
 prepare() {
   cd "$pkgname"
