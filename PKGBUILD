@@ -1,6 +1,6 @@
 # Maintainer: Ivan Malison <IvanMalison@gmail.com>
 pkgname=freefall-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Native Linux WebRTC client and click-through ink overlay for OpenAI Skydive'
 arch=('x86_64')
@@ -27,11 +27,11 @@ optdepends=(
   'espeak-ng: optional local speech readback (--speak-labels)'
 )
 options=('!debug')
-source=("${url}/releases/download/v0.15.0/freefall-v0.15.0-linux-${CARCH}.tar.gz")
-sha256sums=('6bb34544681d927129531c4d8e92d59425579dd823635f8459e17e90e0831745')
+source=("${url}/releases/download/v0.16.0/freefall-v0.16.0-linux-${CARCH}.tar.gz")
+sha256sums=('d730339910f4d504d970c7bdfab6762ffb78fef8474982843563cbd941eb51d1')
 
 package() {
-  cd "${srcdir}/freefall-v0.15.0-linux-${CARCH}"
+  cd "${srcdir}/freefall-v0.16.0-linux-${CARCH}"
   install -Dm755 freefall "${pkgdir}/usr/bin/freefall"
   install -Dm755 freefall-rtc "${pkgdir}/usr/bin/freefall-rtc"
   install -Dm755 freefall-wayland "${pkgdir}/usr/bin/freefall-wayland"
@@ -42,4 +42,5 @@ package() {
     "${pkgdir}/usr/share/metainfo/io.github.colonelpanic8.freefall.appdata.xml"
   install -Dm644 README.md "${pkgdir}/usr/share/doc/freefall/README.md"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 Inter-LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/Inter-LICENSE.txt"
 }
