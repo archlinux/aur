@@ -1,13 +1,13 @@
 pkgbase = opkssh-bin
 	pkgdesc = opkssh (OpenPubkey SSH)
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/openpubkey/opkssh
 	arch = x86_64
 	license = Apache-2.0
 	provides = opkssh
 	conflicts = opkssh
-	source = opkssh-0.20.0-linux-x86_64::https://github.com/openpubkey/opkssh/releases/download/v0.20.0/opkssh-linux-amd64
-	sha256sums = 1744460367ec1c79f78bde7398737b44556d167957134666107133d6ccadc846
+	source = opkssh-0.21.0-linux-x86_64::https://github.com/openpubkey/opkssh/releases/download/v0.21.0/opkssh-linux-amd64
+	sha256sums = bd85939607e5ce5be1fa9cd9e59d63ac3e4d86a6a8238beb4778d2e04f9e4d3e
 
 pkgname = opkssh-bin
