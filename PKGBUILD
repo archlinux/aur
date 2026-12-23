@@ -4,7 +4,7 @@
 
 pkgname=ripmime
 _pkgname=ripMIME
-pkgver=1.4.1.0
+pkgver=1.4.1.1
 pkgrel=1
 epoch=1
 pkgdesc='Email attachment extractor'
@@ -13,7 +13,7 @@ url='https://github.com/inflex/ripMIME'
 license=('BSD-3-Clause')
 conflicts=('ripmime-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/inflex/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('6d551d6b65b4da6c6b8dfd05be8141026cc760ca1fb8a707b7bf96c199c9f52d')
+sha256sums=('720b87e0f09e6e1fe34932bf26f61bc1cf5808b8f5cf13ac5d4d2501a54f2c93')
 
 build() {
   cd "$_pkgname-$pkgver"

@@ -1,13 +1,13 @@
 pkgbase = ripmime
 	pkgdesc = Email attachment extractor
-	pkgver = 1.4.1.0
+	pkgver = 1.4.1.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/inflex/ripMIME
 	arch = any
 	license = BSD-3-Clause
 	conflicts = ripmime-git
-	source = ripmime-1.4.1.0.tar.gz::https://github.com/inflex/ripmime/archive/1.4.1.0.tar.gz
-	sha256sums = 6d551d6b65b4da6c6b8dfd05be8141026cc760ca1fb8a707b7bf96c199c9f52d
+	source = ripmime-1.4.1.1.tar.gz::https://github.com/inflex/ripmime/archive/1.4.1.1.tar.gz
+	sha256sums = 720b87e0f09e6e1fe34932bf26f61bc1cf5808b8f5cf13ac5d4d2501a54f2c93
 
 pkgname = ripmime
