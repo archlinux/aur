@@ -7,7 +7,7 @@ _shellextension='gnome-shell-extension'
 _uuid='gtk4-ding@smedius.gitlab.com'
 
 pkgname="${_shellextension}-${_extname}"
-pkgver=100.34
+pkgver=100.35
 pkgrel=1
 _pkgver="Gtk4-${pkgver}"
 pkgdesc="GTK4 desktop icons extension fork for GNOME Shell 50, 51, with Desktop Widget support"
@@ -28,10 +28,12 @@ provides=("${_shellextension}-${_basename}" "${_shellextension}-${_basename}-git
 
 if [ "$_package_mode" = app ]; then
   pkgname=app-adw-ding
+  url="https://gitlab.com/smedius/desktop-icons-ng"
   pkgdesc="Desktop icons application for Wayland with GNOME Shell 50, 51 integration"
   depends=('gjs' 'gtk4' 'libadwaita' 'gnome-desktop-4' 'gtk4-layer-shell'
            'gnome-autoar' 'gsettings-desktop-schemas' 'nautilus' 'xdg-user-dirs')
   optdepends=(
+    'python-gobject: optional Omarchy GTK theme synchronization'
     'file-roller: archive manager'
     'sushi: file previews'
     'webkitgtk-6.0: HTML desktop widgets'
@@ -46,7 +48,7 @@ else
   conflicts+=('app-adw-ding')
 fi
 
-_commit=4a340d1741a961f4973cacd13534790f220c8e44 # tags/100.34
+_commit=b85a854740ebecaf23e9bcbc8bd02dfd24748349 # tags/100.35
 source=("git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=$_commit")
 sha256sums=('SKIP')
 
