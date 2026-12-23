@@ -3,7 +3,7 @@
 
 pkgname=astrojs-language-server
 _pkgname=${pkgname#astrojs-}
-pkgver=2.17.4
+pkgver=2.17.5
 pkgrel=1
 pkgdesc="The Astro language server, powered by Volar"
 url="https://github.com/withastro/astro/tree/main/packages/language-tools/language-server#readme"
@@ -13,7 +13,7 @@ depends=("nodejs")
 makedepends=("npm")
 source=("https://registry.npmjs.org/@astrojs/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('f1dce0802f97c27cb102647bfb05bdf7fab7d58dea662c0bceb20b8eae096d42')
+sha256sums=('356f640dd4e35f4d965cf9f340a92a7bf1e0380e8404ceac06d73d0046b15b25')
 
 prepare() {
   tar xf "${_pkgname}-${pkgver}.tgz"
