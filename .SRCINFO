@@ -1,6 +1,6 @@
 pkgbase = rbitcoin-git
 	pkgdesc = Bitcoin full node with a relational archive, pure-Rust consensus and Electrum (git version)
-	pkgver = r9924.63e688f
+	pkgver = r9941.6dff665
 	pkgrel = 1
 	url = https://github.com/rbitcoin-org/rbitcoin
 	arch = x86_64
