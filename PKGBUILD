@@ -2,7 +2,7 @@
 # Co-Maintainer: NyaKang <CoderKang@hotmail.com>
 
 pkgname=nyaterm-bin
-pkgver=2.1.7
+pkgver=2.1.8
 pkgrel=1
 pkgdesc="Native GPUI terminal workspace with SSH, SFTP, RDP and VNC"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("nyaterm-$pkgver-LICENSE::https://raw.githubusercontent.com/nyakang/nyat
 source_x86_64=("$pkgname-$pkgver-x86_64.deb::$url/releases/download/v$pkgver/NyaTerm_${pkgver}_linux_x64.deb")
 source_aarch64=("$pkgname-$pkgver-aarch64.deb::$url/releases/download/v$pkgver/NyaTerm_${pkgver}_linux_arm64.deb")
 sha256sums=('2b2c292eb1999d49a2b57dfd026a557525e3447c003618ab890711f9d21304f2')
-sha256sums_x86_64=('973fcf0cabdeeb16de167656a1cda6bb17ac459a1cba3f2abb010ef01e23bbd0')
-sha256sums_aarch64=('08f9645f59fe0fed295ffb882d3b372c5251659fae7b487ea30b208639b0e4c1')
+sha256sums_x86_64=('83ea57b2d0378bde76255c220690a5e71a8bd4b9c633a4b50723fa02aae866f1')
+sha256sums_aarch64=('ac7bf1c99aa7f96200c4bc3c26ab8f5024f17884fa6eafa562e1c56f17187ccf')
 
 package() {
   local deb="$srcdir/$pkgname-$pkgver-$CARCH.deb"
