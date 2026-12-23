@@ -1,6 +1,6 @@
 pkgbase = python-trame-rca
 	pkgdesc = Remote Controlled Area widget for trame
-	pkgver = 2.12.0
+	pkgver = 2.12.2
 	pkgrel = 1
 	url = https://github.com/Kitware/trame-rca
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-trame-rca
 	depends = python-wslink
 	depends = python-pillow
 	depends = python-numpy
-	source = trame-rca-2.12.0.tar.gz::https://github.com/Kitware/trame-rca/archive/v2.12.0.tar.gz
-	sha512sums = 56d2046bcbe44fce30af729209456b883c0dddb9555655d751bbbd9f0f57ac4db10786b8e32949d702eab75b93a760ebc6dcb0eb49c02e3b8ce4eca94e6b7d58
+	source = trame-rca-2.12.2.tar.gz::https://github.com/Kitware/trame-rca/archive/v2.12.2.tar.gz
+	sha512sums = a38e7826958c7aaa129b4778887405c9cdcf5048ff9b44bf772abef1f19d1dbdeb7c17f080263ada18e48e0b4f4ec39b32d290b4f9a22e53dd9232c461bf3cab
 
 pkgname = python-trame-rca
