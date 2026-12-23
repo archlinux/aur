@@ -1,0 +1,9 @@
+post_install() {
+  echo 'Load it at login by adding to ~/.config/hypr/hyprland.lua:'
+  echo '  hl.plugin.load("/usr/lib/sidepanel/sidepanel-stealth.so")'
+  echo 'Rebuild this package after every Hyprland update.'
+}
+
+post_upgrade() {
+  post_install
+}

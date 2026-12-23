@@ -1,0 +1,24 @@
+pkgbase = sidepanel-hyprland-stealth-git
+	pkgdesc = Hyprland plugin that leaves sidepanel windows out of screen sharing
+	pkgver = r442.15c586d
+	pkgrel = 1
+	url = https://github.com/paranoica/live-meeting-assistant
+	install = sidepanel-hyprland-stealth.install
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	makedepends = gcc
+	makedepends = pkgconf
+	makedepends = pixman
+	makedepends = libdrm
+	makedepends = libinput
+	makedepends = systemd-libs
+	makedepends = wayland
+	makedepends = libxkbcommon
+	depends = hyprland
+	provides = sidepanel-hyprland-stealth
+	conflicts = sidepanel-hyprland-stealth
+	source = live-meeting-assistant::git+https://github.com/paranoica/live-meeting-assistant.git
+	sha256sums = SKIP
+
+pkgname = sidepanel-hyprland-stealth-git
