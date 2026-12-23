@@ -12,6 +12,6 @@ pkgbase = arch-run-cat
 	depends = xfconf
 	depends = gdk-pixbuf2
 	source = arch-run-cat-0.4.3.tar.gz::https://github.com/nellowint/arch-run-cat/archive/refs/tags/v0.4.3.tar.gz
-	sha256sums = SKIP
+	sha256sums = ce01730d503e7ee37347ae3d9907b354217877fc14a776fcd7c4ff11f38fc4ad
 
 pkgname = arch-run-cat

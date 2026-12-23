@@ -9,7 +9,7 @@ license=('MIT')
 depends=('xfce4-panel>=4.18' 'gtk3' 'xfconf' 'gdk-pixbuf2')
 makedepends=('meson' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nellowint/arch-run-cat/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('ce01730d503e7ee37347ae3d9907b354217877fc14a776fcd7c4ff11f38fc4ad')
 
 build() {
   arch-meson "$pkgname-$pkgver" build
