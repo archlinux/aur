@@ -6,7 +6,7 @@ _execname=fs
 pkgname=${_pkgname}-bin
 pkgdesc="A fast and intuitive search tool for the filesystem"
 
-pkgver=0.0.12
+pkgver=0.0.13
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,8 +24,8 @@ depends=('glibc' 'libgcc')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.txz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('da4c1d7614f9093e679c4946deef650df50a72931f0d2817dd8f20f2c8330925')
-sha256sums_aarch64=('9bbf0239795b3f67d4e39a72f217aef6eba44313f71614d08a0e0505da62412a')
+sha256sums_x86_64=('0c7eca86d3b6bba08c3a9bbea46e08adb63db0ee5c6b49d342c103dcebfa9601')
+sha256sums_aarch64=('60b69d2b596696ee7bb9eb671f1c0eb8b397a7dfea407361e879ff7256b56341')
 
 
 case ${CARCH} in
