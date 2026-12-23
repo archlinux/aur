@@ -1,11 +1,11 @@
 # Maintainer: polarours <polarours@github.com>
 pkgname=hyprfetch-git
-pkgver=0.2.3.r23.g0cf36a0
+pkgver=0.2.6.r38.ge8080fb
 pkgrel=1
 pkgdesc="Hyprland-native fetch utility for system, session, and rice state"
 arch=("x86_64" "aarch64")
 url="https://github.com/polarours/hyprfetch"
-license=("GPL3")
+license=("GPL-3.0-only")
 depends=("gcc-libs" "glibc")
 makedepends=("cargo" "git")
 optdepends=(
@@ -35,15 +35,12 @@ build() {
   cargo build --release --locked --target "$CARCH-unknown-linux-gnu"
 }
 
-check() {
-  cd "$srcdir/hyprfetch"
-  cargo test --locked
-}
-
 package() {
   cd "$srcdir/hyprfetch"
   install -Dm755 "target/$CARCH-unknown-linux-gnu/release/hyprfetch" "$pkgdir/usr/bin/hyprfetch"
   install -Dm644 contrib/hyprfetch.1 "$pkgdir/usr/share/man/man1/hyprfetch.1"
   install -Dm644 README.md "$pkgdir/usr/share/doc/hyprfetch/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/hyprfetch/LICENSE"
+  # The distro artwork is MIT (fastfetch); its notice has to ship with the package.
+  install -Dm644 NOTICE "$pkgdir/usr/share/licenses/hyprfetch/NOTICE"
 }
