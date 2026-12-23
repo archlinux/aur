@@ -1,6 +1,6 @@
 pkgbase = pear-music-bin
 	pkgdesc = Independent Apple Music client for Wayland with live radio, music videos and local playback
-	pkgver = 0.1+git129.6cd6dd3
+	pkgver = 0.1+git130.7802552
 	pkgrel = 1
 	url = https://github.com/novesce/pear-music
 	arch = x86_64
@@ -13,6 +13,7 @@ pkgbase = pear-music-bin
 	depends = curl
 	depends = dbus
 	depends = ffmpeg
+	depends = firefox
 	depends = fontconfig
 	depends = freetype2
 	depends = fribidi
@@ -31,7 +32,6 @@ pkgbase = pear-music-bin
 	depends = xz
 	depends = zlib
 	optdepends = vulkan-driver: render the interface on your GPU (Vulkan 1.4 with VK_EXT_descriptor_heap)
-	optdepends = firefox: use a system browser instead of installing the private runtime
 	optdepends = pipewire: Auto Mix, stereo spatial effects and live meters
 	optdepends = pipewire-pulse: route audio through Auto Mix and spatial effects
 	optdepends = pipewire-zeroconf: discover compatible AirPlay speakers
@@ -41,13 +41,13 @@ pkgbase = pear-music-bin
 	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = libthai: dictionary-based line breaks in Thai titles and lyrics
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = pear-music=0.1+git129.6cd6dd3
+	provides = pear-music=0.1+git130.7802552
 	conflicts = pear-music
-	noextract = pear-music_0.1+git129.6cd6dd3_amd64.deb
+	noextract = pear-music_0.1+git130.7802552_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-6cd6dd31ce727bc5be5510c0f7257a36ae69329b/pear-music_0.1+git129.6cd6dd3_amd64.deb
-	sha256sums = 95d841d5e249d3ea4af3222d37f0d8292dcf5c43cc6bb339189b840b9b537d9f
+	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-7802552e0afb232656b40aa26ec0b928d41f4c87/pear-music_0.1+git130.7802552_amd64.deb
+	sha256sums = 9267fa044e7d29b6d7c4593e4f0635ada9bfbe961c02c045757a09c4316e2166
 
 pkgname = pear-music-bin
