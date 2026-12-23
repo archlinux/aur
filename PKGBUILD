@@ -1,7 +1,7 @@
 pkgname=paramountplus
 _pkgname=ParamountPlus
 pkgver=1.0.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Unnofficial ParamountPlus desktop application"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/paramountplus"
