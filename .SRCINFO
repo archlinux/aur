@@ -1,6 +1,6 @@
 pkgbase = kprint
 	pkgdesc = Pluggable and configurable code formatter, forked from dprint (kjanat)
-	pkgver = 0.71.0
+	pkgver = 0.72.0
 	pkgrel = 1
 	url = https://dprint.kjanat.dev
 	arch = x86_64
@@ -12,14 +12,14 @@ pkgbase = kprint
 	depends = gcc-libs
 	depends = glibc
 	depends = xz
-	provides = kprint=0.71.0
-	provides = dprint=0.71.0
+	provides = kprint=0.72.0
+	provides = dprint=0.72.0
 	conflicts = dprint
 	conflicts = dprint-git
 	conflicts = kprint-bin
 	conflicts = kprint-git
 	options = !lto
-	source = kprint-0.71.0.tar.gz::https://github.com/kjanat/kprint/archive/refs/tags/0.71.0.tar.gz
-	sha256sums = 5c2a9633c2a6e9cd26ecdd95f3cd637ff98e21749eb4713bbe30218928a7daf4
+	source = kprint-0.72.0.tar.gz::https://github.com/kjanat/kprint/archive/refs/tags/0.72.0.tar.gz
+	sha256sums = 110f64e6953b8f7507d19ec6fa604ebbfd2db4749ce04bcea340982c935e6a24
 
 pkgname = kprint
