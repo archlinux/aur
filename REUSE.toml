@@ -20,6 +20,7 @@ path = [
   "*.timer",
   "*.desktop",
   "*.hook",
+  "modsecurity-crs-reload.sh",
   ".editorconfig",
   ".pre-commit-config.yaml",
   ".typos.toml",

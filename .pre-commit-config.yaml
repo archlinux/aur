@@ -31,18 +31,36 @@ repos:
         entry: shfmt --write
         files: (^|/)PKGBUILD$|\.install$
         exclude: ^overrides/
+      - id: shfmt
+        name: shfmt (shfmt)
+        language: system
+        entry: shfmt --write
+        types: [shell]
+        exclude: ^overrides/|(^|/)PKGBUILD$
       - id: shellcheck-pacman
         name: shellcheck, PKGBUILD and .install (shellcheck)
         language: system
         entry: shellcheck --shell=bash
         files: (^|/)PKGBUILD$|\.install$
         exclude: ^overrides/
+      - id: shellcheck
+        name: shellcheck (shellcheck)
+        language: system
+        entry: shellcheck
+        types: [shell]
+        exclude: ^overrides/|(^|/)PKGBUILD$
       - id: shellharden-pacman
         name: shellharden, PKGBUILD and .install (shellharden)
         language: system
         entry: shellharden --check
         files: (^|/)PKGBUILD$|\.install$
         exclude: ^overrides/
+      - id: shellharden
+        name: shellharden (shellharden)
+        language: system
+        entry: shellharden --check
+        types: [shell]
+        exclude: ^overrides/|(^|/)PKGBUILD$
       # termux-language-server exits with 0 on findings and has false positives so far, so it only runs on
       # request: pre-commit run --hook-stage manual termux-language-server
       - id: termux-language-server

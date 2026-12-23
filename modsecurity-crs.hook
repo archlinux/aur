@@ -1,0 +1,12 @@
+# The rules are read when a web server starts or reloads: without this, it would keep the old ones
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/modsecurity/crs/*
+
+[Action]
+Description = Reloading the web servers that use ModSecurity...
+When = PostTransaction
+Depends = systemd
+Exec = /usr/share/libalpm/scripts/modsecurity-crs-reload
