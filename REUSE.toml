@@ -23,9 +23,3 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
-
-# Upstream's release-signing public key, shipped verbatim.
-[[annotations]]
-path = "minisign.pub"
-SPDX-FileCopyrightText = "2026 Samuel Bachmann <samuel.bachmann@gmail.com>"
-SPDX-License-Identifier = "MIT"
