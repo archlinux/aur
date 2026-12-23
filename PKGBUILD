@@ -1,6 +1,6 @@
 # Maintainer: Râu Cao <raucao@kosmos.org>
 pkgname=scruple
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Minimalist, post-quantum (SQIsign + RandomX) UTXO cryptocurrency node and desktop wallet'
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!lto')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/scruple-money/scruple/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('b2d3322f49501c74583a0450306b8e3b35ac2169ce2cac0ec8c77730d052a119')
+sha256sums=('f19c36a7883d6998174d53bc5fd54db5dca232097d75151f4692b7750099ba43')
 
 prepare() {
   cd "$pkgname-$pkgver"
