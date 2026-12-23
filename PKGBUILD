@@ -1,22 +1,21 @@
 # Maintainer: Andrea Cattaneo <aur@runme.sh>
 pkgname=i3altlayout
-pkgver=1.1.2
+pkgver=1.1.5
 pkgrel=1
-epoch=0
 pkgdesc="i3wm efficient screen real estate"
 arch=('any')
 url="https://github.com/deadc0de6/i3altlayout"
-license=("GPL-3.0")
+license=("GPL-3.0-only")
 depends=("python-i3ipc" "python-docopt")
-makedepends=("python-setuptools" "tar")
+makedepends=("python-build" "python-installer" "python-setuptools" "python-wheel")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/deadc0de6/i3altlayout/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=("54f695a0502452df482cf8aa8f69ddea1d4cd0420a60044d4e8eb233bc76ae73")
+sha256sums=("ba6900858283fd7d71146bd315f9c3422cc46acdd04095dc08bf1ebb641b6475")
 
 build() {
     cd "${pkgname}-${pkgver}"
-    python setup.py build
+    python -m build --wheel --no-isolation
 }
-package() { 
+package() {
     cd "${pkgname}-${pkgver}"
-    python setup.py install --root="$pkgdir" --optimize=1 --skip-build
+    python -m installer --destdir="$pkgdir" dist/*.whl
 }
