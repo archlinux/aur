@@ -8,14 +8,14 @@ _ggml_commit=b2c04a757044b418009c9ec7b36485429f0b714e
 _c2pa_commit=e40329b83f16f67bb5ddc7bb13ae18de0a9376fc
 pkgname=crispasr
 pkgver=0.8.61
-pkgrel=1
+pkgrel=2
 pkgdesc="Text-to-speech engine with a bundled ggml backend that has many ASR and TTS backends"
 arch=('x86_64')
 url="https://github.com/CrispStrobe/CrispASR"
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'cblas' 'blas' 'opus' 'opusfile' 'opencore-amr'
          'libfdk-aac' 'lame' 'sentencepiece' 'abseil-cpp' 'vulkan-icd-loader')
-makedepends=('cmake' 'shaderc' 'glslang' 'vulkan-headers')
+makedepends=('cmake' 'shaderc' 'glslang' 'spirv-headers' 'vulkan-headers')
 optdepends=('espeak-ng: phonemizer for the kokoro/piper TTS backends (loaded via dlopen)')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"

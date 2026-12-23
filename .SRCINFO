@@ -1,13 +1,14 @@
 pkgbase = crispasr
 	pkgdesc = Text-to-speech engine with a bundled ggml backend that has many ASR and TTS backends
 	pkgver = 0.8.61
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/CrispStrobe/CrispASR
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = shaderc
 	makedepends = glslang
+	makedepends = spirv-headers
 	makedepends = vulkan-headers
 	depends = glibc
 	depends = gcc-libs
