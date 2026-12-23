@@ -1,6 +1,6 @@
 # Maintainer: Yast <yastcher@gmail.com>
 pkgname=tapeback
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Local meeting recorder with transcription and speaker diarization for Obsidian"
 arch=('any')
@@ -20,7 +20,7 @@ makedepends=('python-pip')
 # package was built next to the real one.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/yastcher/tapeback/archive/v$pkgver.tar.gz")
-sha256sums=('33d4aa41f43ddae7625a1e5a93b043bc1ac63a6d813c8931f6210a1ffeb33fcf')
+sha256sums=('fdd70a48d4fcfefb82ebef83b19595536a358a9c8387ce263a60c9afa949550c')
 
 build() {
     cd "$pkgname-$pkgver"
