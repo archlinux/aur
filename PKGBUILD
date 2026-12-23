@@ -15,8 +15,8 @@
 # _dataver in both PKGBUILDs only when that format changes incompatibly.
 
 pkgname=networkmanager-vpn-plugin-xray
-pkgver=0.1.2
-pkgrel=2
+pkgver=0.1.3
+pkgrel=1
 _dataver=1
 pkgdesc="NetworkManager VPN plugin for Xray-core (VLESS/Reality/XTLS, Trojan) using Xray's native TUN"
 arch=('x86_64')
