@@ -1,0 +1,23 @@
+post_install() {
+  cat <<'EOF'
+
+懒猫隐私输入法：系统组件已安装。
+
+每个用户还需在自己的桌面会话中执行一次用户级设置，该步骤会把独立的
+Rime 词库（雾凇拼音，约 120 MB）下载到 ~/.local/share/lazycat-ime：
+
+    lazycat-ime-setup
+
+设置完成后：
+  - Ctrl + Space      激活 / 切换输入法
+  - 单按左 / 右 Shift 切换中英文
+  - F2                打开语音输入悬浮条（Esc 取消）
+  - 设置界面          应用菜单里的「懒猫隐私输入法设置」
+
+注意：本包只提供 x86_64 的预编译组件，上游没有 aarch64 版本。
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
