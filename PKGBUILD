@@ -5,7 +5,7 @@
 _pkgname=qdrant-client
 _pipname="${_pkgname//-/_}"
 pkgname="python-${_pkgname}"
-pkgver=1.20.1
+pkgver=1.21.0
 pkgrel=1
 pkgdesc="Client library for the Qdrant vector search engine"
 arch=('any')
@@ -43,7 +43,7 @@ _archive="${_pkgname}-${pkgver}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'posix-file-locking.patch'
         'test-posix-locking.py')
-sha256sums=('be01c64c27a869d504e05b4b2d9db35874352edfaff6b1c6858fb3f36455b951'
+sha256sums=('543195c806ec325c3efd13054b0911369f0d5a7ae69e8bb86d6261901ea25f97'
             'e8869a82eef0a3f86582269d20e10b0baf4659efaaf905c3c779dc02f62fb1be'
             '91215605d593a304cd1637ac18c9100d99377c056ccb5cbdad00cf6fb29d2d61')
 
@@ -124,7 +124,7 @@ import tempfile
 
 from qdrant_client import QdrantClient, models
 
-assert importlib.metadata.version("qdrant-client") == "1.20.1"
+assert importlib.metadata.version("qdrant-client") == "1.21.0"
 with tempfile.TemporaryDirectory() as path:
     client = QdrantClient(path=path)
     client.create_collection(
