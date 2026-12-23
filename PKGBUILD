@@ -2,7 +2,7 @@
 # Maintainer: William Petit <will.arcanadelirium@gmail.com>
 
 pkgname=teskatl-bin
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="Follow and drive a terminal coding agent from an Android phone"
 arch=('x86_64' 'aarch64')
@@ -12,12 +12,12 @@ provides=("teskatl=$pkgver")
 conflicts=('teskatl')
 options=('!strip' '!debug')
 install=teskatl-bin.install
-source=("https://github.com/Bornholm/teskatl/releases/download/v0.1.3/teskatl-pi_0.1.3.tar.gz")
-sha256sums=('e4f90cd28fe0530ca907d5e421daded7a1d48f0f2c80f5b940a7fc000c3379e0')
-source_x86_64=("https://github.com/Bornholm/teskatl/releases/download/v0.1.3/teskatl_0.1.3_linux_amd64.tar.gz")
-sha256sums_x86_64=('aed01529ef60605417911f0974ed26ac452f434cd635f50fd35e21f1f076b169')
-source_aarch64=("https://github.com/Bornholm/teskatl/releases/download/v0.1.3/teskatl_0.1.3_linux_arm64.tar.gz")
-sha256sums_aarch64=('e8689aa8ffa5604efafe4137d33436b332fe5f71c51b7d00f55597fbed13928b')
+source=("https://github.com/Bornholm/teskatl/releases/download/v0.1.4/teskatl-pi_0.1.4.tar.gz")
+sha256sums=('8f10068d301df31ec8a35e8934d09f01b966b4d03fb12287e2453b15838a2067')
+source_x86_64=("https://github.com/Bornholm/teskatl/releases/download/v0.1.4/teskatl_0.1.4_linux_amd64.tar.gz")
+sha256sums_x86_64=('7b3680191a9a3dee9937f5064f6596125b0d285f6c70cbb319ba0888a7d783d9')
+source_aarch64=("https://github.com/Bornholm/teskatl/releases/download/v0.1.4/teskatl_0.1.4_linux_arm64.tar.gz")
+sha256sums_aarch64=('3d37595d556eb68a8b93b378bc727382b6187fc95b3c545b55998f0be971b7d2')
 
 package() {
 	local goarch=amd64
@@ -25,11 +25,11 @@ package() {
 		goarch=arm64
 	fi
 
-	cd "$srcdir/teskatl-pi_0.1.3"
+	cd "$srcdir/teskatl-pi_0.1.4"
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/pi" index.ts package.json package-lock.json tsconfig.json
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/pi/src" src/*.ts
 
-	cd "$srcdir/teskatl_0.1.3_linux_$goarch"
+	cd "$srcdir/teskatl_0.1.4_linux_$goarch"
 	install -Dm755 teskatl "$pkgdir/usr/bin/teskatl"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/teskatl/README.md"
 	install -Dm644 -t "$pkgdir/usr/share/doc/teskatl/docs" docs/*.md
