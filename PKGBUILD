@@ -3,17 +3,17 @@
 pkgname=pitorrent-bin
 _pkgname=piTorrent
 pkgver=0.4.0 # renovate: datasource=github-releases depName=rtyt3000/piTorrent
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop BitTorrent client in Rust (iced + librqbit) with JS search plugins (binary release)"
 arch=(x86_64)
 url="https://github.com/rtyt3000/piTorrent"
 license=(MIT Apache-2.0)
 depends=(
-  gcc-libs
   gdk-pixbuf2
   glib2
   glibc
   gtk3
+  libgcc
   libx11
   libxcursor
   libxkbcommon
