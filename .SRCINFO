@@ -1,0 +1,22 @@
+pkgbase = lightcraft-nightly-bin
+	pkgdesc = LightCraft photo manager and RAW editor - upstream nightly binary
+	pkgver = 0.23.0.nightly.20261217.49973865393.1.g2a3e7b9714f3
+	pkgrel = 1
+	url = https://github.com/storytold/lightcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/lightcraft/releases/download/v0.23.0-nightly.20261217.49973865393.1.g2a3e7b9714f3/lightcraft-0.23.0-nightly.20261217.49973865393.1.g2a3e7b9714f3-linux-x86_64-nightly.tar.gz
+	sha256sums = 52bed41f6ee497c6a766bcd300b76c8c56d4726685931c8a7b52c151230128eb
+
+pkgname = lightcraft-nightly-bin
