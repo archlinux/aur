@@ -1,5 +1,5 @@
 pkgbase = shelly-cli
-	pkgver = 3.4.4.r5845.g5ea38a5
+	pkgver = 3.4.4.r5856.gc282563
 	pkgrel = 1
 	url = https://github.com/Seafoam-Labs/Shelly-ALPM
 	arch = x86_64
@@ -48,10 +48,10 @@ pkgname = shelly-cli
 
 pkgname = shelly-cli-flatpak-backend
 	pkgdesc = Optional native Flatpak backend for the Shelly CLI beta
-	depends = shelly-cli=3.4.4.r5845.g5ea38a5-1
+	depends = shelly-cli=3.4.4.r5856.gc282563-1
 	depends = flatpak
 	optdepends = 
-	provides = shelly-flatpak-backend=3.4.4.r5845.g5ea38a5
+	provides = shelly-flatpak-backend=3.4.4.r5856.gc282563
 	conflicts = shelly-flatpak-backend
 	conflicts = shelly-flatpak-backend-git
 	conflicts = shelly-flatpak-backend-bin
