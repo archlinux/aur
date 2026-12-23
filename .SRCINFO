@@ -1,0 +1,22 @@
+pkgbase = zero-git
+	pkgdesc = Fast, multi-provider terminal coding agent (git version)
+	pkgver = r873.cda89f2
+	pkgrel = 1
+	url = https://github.com/Twigpine/zero
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	optdepends = agent-browser: browser control
+	optdepends = bubblewrap: sandbox for shell commands
+	optdepends = git: repository info, plugin and skill installs
+	optdepends = poppler: PDF text and rendering of image-only PDFs
+	optdepends = tuistory: terminal control
+	provides = zero
+	conflicts = zero
+	source = zero::git+https://github.com/Twigpine/zero.git
+	sha256sums = SKIP
+
+pkgname = zero-git
