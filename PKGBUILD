@@ -1,7 +1,7 @@
 pkgname=foxtelgo
 _pkgname=FoxtelGo
 pkgver=1.1.2
-pkgrel=2
+pkgrel=1
 pkgdesc="Unnofficial FoxtelGo desktop application"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/foxtelgo"
