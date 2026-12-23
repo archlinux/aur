@@ -2,13 +2,13 @@
 
 pkgname=medit-full
 pkgver=1.2.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Medit with the python bindings restored"
 arch=('i686' 'x86_64')
 url="http://mooedit.sourceforge.net"
 options=('!emptydirs')
 license=('GPL')
-depends=('pygtk' 'libxml2' 'pcre' 'libsm' 'python2' 'gtk2' 'gcc-libs')
+depends=('pygtk' 'libxml2' 'pcre' 'libsm' 'python2' 'gtk2' 'libgcc')
 optdepends=('ctags' 'vte: terminal emulator')
 makedepends=('pkg-config' 'perl-xml-parser' 'intltool' 'glib2-devel' 'python')
 conflicts=('medit')

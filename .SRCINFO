@@ -1,7 +1,7 @@
 pkgbase = medit-full
 	pkgdesc = Medit with the python bindings restored
 	pkgver = 1.2.0
-	pkgrel = 4
+	pkgrel = 5
 	url = http://mooedit.sourceforge.net
 	install = medit.install
 	arch = i686
@@ -18,7 +18,7 @@ pkgbase = medit-full
 	depends = libsm
 	depends = python2
 	depends = gtk2
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = ctags
 	optdepends = vte: terminal emulator
 	provides = medit
