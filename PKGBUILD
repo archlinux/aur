@@ -2,7 +2,7 @@
 # Maintainer: Microck <microck at users dot noreply dot github dot com>
 
 pkgname='xianyu-cli-bin'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Terminal CLI for Xianyu (Goofish)'
 url='https://github.com/Microck/xianyu-cli'
@@ -13,10 +13,10 @@ conflicts=('xianyu-cli')
 depends=('ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v${pkgver}/xianyu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('4e33e4d724908d327671ee6b9aef3ea3b7fc9e804c0a808d30457522b46bda04')
+sha256sums_aarch64=('e9c31ed293a59f06d0b41b56d41c7d275001f746873d7d69bd71b6cfbf7b1fed')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v${pkgver}/xianyu_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('1e19a4c813bdb6ae1bcc3720695c78e84a8c6d45ca0ee026b668c5c3ff7c8708')
+sha256sums_x86_64=('79c12c3aba505f988afdb9049d01af8e725555239dc8197d4673e8d0d97797e7')
 
 package() {
   install -Dm755 "./xianyu" "${pkgdir}/usr/bin/xianyu"
