@@ -4,7 +4,7 @@
 complete -c context -f
 complete -c context -s h -l help -d 'Show help message'
 complete -c context -n '__fish_use_subcommand' -a 'git' -d 'Show branch context for the current repository'
-complete -c context -l json -d 'Emit the structured plugin payload instead of text' -n '__fish_seen_subcommand_from git'
+complete -c context -l json -d 'Emit the structured payload instead of text' -n '__fish_seen_subcommand_from git'
 complete -c context -l comments -d 'Include pull request conversation comments' -n '__fish_seen_subcommand_from git'
 complete -c context -l reviews -d 'Include individual pull request reviews' -n '__fish_seen_subcommand_from git'
 complete -c context -l labels -d 'Include pull request labels' -n '__fish_seen_subcommand_from git'
@@ -20,7 +20,7 @@ complete -c context -l branch-diff -d 'Append the merge-base diff vs the default
 complete -c context -l since -d 'Show recent commits since this date or relative duration' -r -n '__fish_seen_subcommand_from git'
 complete -c context -s h -l help -d 'Show this help message' -n '__fish_seen_subcommand_from git'
 complete -c context -n '__fish_use_subcommand' -a 'stack' -d 'Detect the tech stack of a directory for agents'
-complete -c context -l json -d 'Emit the structured plugin payload instead of text' -n '__fish_seen_subcommand_from stack'
+complete -c context -l json -d 'Emit the structured payload instead of text' -n '__fish_seen_subcommand_from stack'
 complete -c context -l plain -d 'Disable ANSI styling in text output' -n '__fish_seen_subcommand_from stack'
 complete -c context -s h -l help -d 'Show this help message' -n '__fish_seen_subcommand_from stack'
 complete -c context -n '__fish_use_subcommand' -a 'mcp' -d 'Run the context MCP server over stdio'

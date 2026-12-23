@@ -20,7 +20,7 @@ local command=${words[2]}
 case $command in
   git)
     _arguments -S \
-      '--json[Emit the structured plugin payload instead of text]' \
+      '--json[Emit the structured payload instead of text]' \
       '--comments[Include pull request conversation comments]' \
       '--reviews[Include individual pull request reviews]' \
       '--labels[Include pull request labels]' \
@@ -39,7 +39,7 @@ case $command in
     ;;
   stack)
     _arguments -S \
-      '--json[Emit the structured plugin payload instead of text]' \
+      '--json[Emit the structured payload instead of text]' \
       '--plain[Disable ANSI styling in text output]' \
       '{-h,--help}[Show this help message]' \
       '1:Directory to scan (default: current working directory):_files' \

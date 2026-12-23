@@ -1,6 +1,6 @@
 pkgbase = context-bin
 	pkgdesc = Standalone CLI and MCP server for deterministic repository context (prebuilt binary)
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/timmo001/context
@@ -21,9 +21,9 @@ pkgbase = context-bin
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_x86_64 = context-1.2.1-linux-x86_64.tar.gz::https://github.com/timmo001/context/releases/download/1.2.1/context-1.2.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 991cb7b021c061f837ac6fe0cca472d51c6604245acc32a5e063c9e56d29a4ff
-	source_aarch64 = context-1.2.1-linux-x86_64.tar.gz::https://github.com/timmo001/context/releases/download/1.2.1/context-1.2.1-linux-x86_64.tar.gz
-	sha256sums_aarch64 = 07f73816977787e59883e2f46b96beb72141a3947d5f59cdbb062049a0711294
+	source_x86_64 = context-1.2.2-linux-x86_64.tar.gz::https://github.com/timmo001/context/releases/download/1.2.2/context-1.2.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 20dbbd46018cce40745831848604d777ebcea503641ff703beefa5b92520512d
+	source_aarch64 = context-1.2.2-linux-x86_64.tar.gz::https://github.com/timmo001/context/releases/download/1.2.2/context-1.2.2-linux-x86_64.tar.gz
+	sha256sums_aarch64 = 5a534662a69ecb5d4a6df62b6033b450f7223d016884985a7c98677945e9345c
 
 pkgname = context-bin
