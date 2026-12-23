@@ -1,6 +1,6 @@
 pkgbase = plover
 	pkgdesc = Free and open source real-time stenography engine
-	pkgver = 5.4.2
+	pkgver = 5.4.3
 	pkgrel = 1
 	url = https://www.openstenoproject.org/plover/
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = plover
 	depends = python-xkbcommon
 	depends = python-xlib
 	depends = qt6-svg
-	source = plover-5.4.2.tar.gz::https://github.com/openstenoproject/plover/archive/refs/tags/v5.4.2.tar.gz
-	b2sums = 754bce3b77e147c1e241bd147cfaa0e37391403cdd2beb87247c440613cf09053325aa43c19141135e98a1edb05faee2e99897438135a042396b06780ed64e24
+	source = plover-5.4.3.tar.gz::https://github.com/openstenoproject/plover/archive/refs/tags/v5.4.3.tar.gz
+	b2sums = 03038f7c1051bef9349b7f17f26c729a9141109bee0e28422a32cd52210f9cb3672867c1ae4ee18d7351a7b1dd311b06e6c8ae6284ba214d37bdfb766dc744a6
 
 pkgname = plover

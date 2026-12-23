@@ -5,8 +5,8 @@
 
 pkgname=plover
 pkgdesc="Free and open source real-time stenography engine"
-pkgver=5.4.2
-_pkgver=5.4.2
+pkgver=5.4.3
+_pkgver=5.4.3
 pkgrel=1
 arch=(any)
 url="https://www.openstenoproject.org/plover/"
@@ -42,7 +42,7 @@ makedepends=(
 source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/openstenoproject/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
 )
-b2sums=('754bce3b77e147c1e241bd147cfaa0e37391403cdd2beb87247c440613cf09053325aa43c19141135e98a1edb05faee2e99897438135a042396b06780ed64e24')
+b2sums=('03038f7c1051bef9349b7f17f26c729a9141109bee0e28422a32cd52210f9cb3672867c1ae4ee18d7351a7b1dd311b06e6c8ae6284ba214d37bdfb766dc744a6')
 
 prepare() {
 	# Create shims that call Qt6 host tools with Python generators.
