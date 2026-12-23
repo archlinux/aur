@@ -2,7 +2,7 @@
 
 pkgname=forgecode
 pkgver=2.14.0 # renovate: datasource=github-releases depName=antinomyhq/forgecode
-pkgrel=1
+pkgrel=2
 pkgdesc="An AI-powered code assistant CLI tool"
 arch=('x86_64' 'aarch64')
 url="https://github.com/antinomyhq/forgecode"
@@ -10,15 +10,15 @@ license=('Apache-2.0')
 provides=('forge')
 conflicts=('forge')
 depends=(
-	'fzf'
-	'bat'
-	'fd'
+	'glibc'
+	'libgcc'
 )
+optdepends=('bat')
 makedepends=(
 	'cargo'
-	'protobuf'
-	'cmake'
 	'clang'
+	'cmake'
+	'protobuf'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('36e046e26235372d55fd90c1ab1154a65c592fa196907d446841c3b1b2df5a75339f72e869339dbc8f7273aee5137b71c71913d2809e147b421a1fb5307fcce2')
