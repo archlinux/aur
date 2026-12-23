@@ -1,0 +1,20 @@
+pkgbase = classiclient
+	pkgdesc = A fully free and open source Minecraft Classic-compatible CPE client made in C, with an emphasis on community and freedom.
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://classiclient.hs.vc/
+	arch = x86_64
+	license = BSD-3-Clause
+	license = CC0-1.0
+	license = FTL
+	license = MIT
+	depends = bash
+	depends = libglvnd
+	depends = openal
+	depends = sdl3
+	source = ClassiClient-1.1.1.tar.gz::https://github.com/Hayden1204/ClassiClient/archive/1.1.1.tar.gz
+	source = ClassiClientLauncher
+	sha256sums = ef45bc86e5e94ecb4d99763e9326fa11e848c8fd13b1a67891d82c5913132652
+	sha256sums = 3d7cea573a859a422df8c5b77c279acc2d61a303b782043c75717ce8be80f973
+
+pkgname = classiclient

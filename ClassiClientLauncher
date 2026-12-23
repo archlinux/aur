@@ -1,0 +1,9 @@
+#!/bin/bash
+
+set -eu
+
+_xdg_data="${XDG_DATA_HOME:-${HOME}/.local/share}"
+mkdir -p "${_xdg_data}/ClassiClient"
+cd "${_xdg_data}/ClassiClient"
+
+exec ClassiClient "$@"
