@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp-git
-pkgver=0.30.8.r2463.gda23d35b
+pkgver=0.30.9.r2477.g31b0ee1a
 pkgrel=1
 pkgdesc='Publish local MCP servers, CLI tools, skills, and files over HTTPS'
 arch=('x86_64' 'aarch64')
