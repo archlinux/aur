@@ -1,6 +1,6 @@
 pkgbase = r-tximeta
 	pkgdesc = Transcript Quantification Import with Automatic Metadata
-	pkgver = 1.32.0
+	pkgver = 1.32.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/tximeta
 	arch = any
@@ -31,8 +31,8 @@ pkgbase = r-tximeta
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-tximportdata
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/tximeta_1.32.0.tar.gz
-	md5sums = 425da4c8dab26ffc4961cba249db63fb
-	b2sums = 750f815002fec422e40935f5a717a53fa94f4c234c1a392f6358839e4e1006466f858ce34817178a5fdb54991eab782a147936739d9e5752612a7112435192d6
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/tximeta_1.32.1.tar.gz
+	md5sums = 0e4d48d20fa14f486de488104d62a843
+	b2sums = af8b4dea0e6446bb5f143ff1c7d6b0a9d52788bd54544a3929b98bebfff6dec2cd65c5300e49eb0959851d58d45c5a711b811d2a219c09f2c6ba76ec9e3dc327
 
 pkgname = r-tximeta
