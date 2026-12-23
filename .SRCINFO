@@ -1,0 +1,22 @@
+pkgbase = compress-pdf
+	pkgdesc = A simple tool that allows you to compress PDF files
+	pkgver = 3.0.0
+	pkgrel = 1
+	url = https://github.com/itsfoss/compress-pdf
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = meson
+	makedepends = blueprint-compiler
+	depends = glib2
+	depends = gtk4
+	depends = python
+	depends = python-gobject
+	depends = libadwaita
+	depends = hicolor-icon-theme
+	depends = ghostscript
+	conflicts = compress-pdf-bin
+	conflicts = compress-pdf-git
+	source = compress-pdf-3.0.0.tar.gz::https://github.com/itsfoss/compress-pdf/archive/refs/tags/v3.0.0.tar.gz
+	sha256sums = 76cde8c3002a09f84f8829ea42f08871d06f5cbac2d620bc2d107be9f44a59b2
+
+pkgname = compress-pdf
