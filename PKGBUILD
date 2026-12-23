@@ -4,7 +4,7 @@
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 pkgname=git-cola
 pkgver=4.20.1
-pkgrel=1
+pkgrel=2
 pkgdesc="The highly caffeinated Git GUI"
 arch=('any')
 url="https://git-cola.gitlab.io"
@@ -66,6 +66,7 @@ prepare() {
 
 build() {
   cd "$pkgname"
+  export SETUPTOOLS_SCM_PRETEND_VERSION="$pkgver"
   python -m build --wheel --no-isolation
 
   # Limit to 1 job to avoid build failure
