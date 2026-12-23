@@ -1,0 +1,45 @@
+post_install() {
+  echo 'Run "sudo orangebox init" to finish setup.'
+  echo 'To record Codex, Gemini CLI and OpenCode as well: sudo orangebox harness install'
+}
+
+# The hooks orangebox added to the system-wide files of Codex, Gemini CLI
+# and OpenCode are no files of this package. Left behind, they would run a program
+# that is gone on every event.
+pre_remove() {
+  /usr/bin/orangebox harness remove || true
+}
+
+post_upgrade() {
+  cat <<'MSG'
+pacman restarts no units. The running orangeboxd is still the old one
+until you restart it:
+  sudo systemctl daemon-reload
+  sudo systemctl restart orangeboxd.service
+and, in each desktop session that runs the notifier:
+  systemctl --user daemon-reload
+  systemctl --user restart orangebox-notify.service
+If Codex, Gemini CLI or OpenCode are recorded, bring what orangebox wrote
+for them up to date:
+  sudo orangebox harness install
+MSG
+}
+
+post_remove() {
+  cat <<'MSG'
+pacman stops and disables no units. If orangeboxd ran, stop it and remove
+the links that enabled it:
+  sudo systemctl stop orangeboxd.service orangeboxd.socket orangeboxd-alerts.socket
+  sudo systemctl disable orangeboxd.service orangeboxd.socket orangeboxd-alerts.socket
+disable reports the units as missing and removes their links all the same.
+In each desktop session that ran the notifier:
+  systemctl --user stop orangebox-notify.service
+  systemctl --user disable orangebox-notify.service
+Left in place:
+  /var/lib/orangebox, which holds the log and its key
+  /etc/orangebox/config.toml.pacsave if the configuration was changed, and
+  any rules in /etc/orangebox/rules.d
+  the orangebox user and group: sudo userdel orangebox, then
+  sudo groupdel orangebox if the group remains
+MSG
+}

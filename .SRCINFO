@@ -1,0 +1,19 @@
+pkgbase = orangebox
+	pkgdesc = Tamper-evident audit trail for AI coding agents
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/segfaultpw/orangebox
+	install = orangebox.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = systemd
+	optdepends = notification-daemon: desktop notifications of findings; any other notification server serves as well, such as the desktop environment's, dunst or mako
+	options = !debug
+	backup = etc/orangebox/config.toml
+	source = git+https://github.com/segfaultpw/orangebox.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = orangebox
