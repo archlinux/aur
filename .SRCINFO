@@ -1,0 +1,28 @@
+pkgbase = folio-git
+	pkgdesc = Beautiful Markdown note-taking app for GNOME (git version)
+	pkgver = 26.01.r9.g7b7f612
+	pkgrel = 1
+	url = https://github.com/toolstack/Folio
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = blueprint-compiler
+	makedepends = gettext
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = meson
+	makedepends = vala
+	depends = dconf
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = gtksourceview5
+	depends = libadwaita
+	depends = libgee
+	depends = pango
+	provides = folio=26.01.r9.g7b7f612
+	conflicts = folio
+	conflicts = folio-bin
+	source = git+https://github.com/toolstack/Folio.git#branch=main
+	sha256sums = SKIP
+
+pkgname = folio-git
