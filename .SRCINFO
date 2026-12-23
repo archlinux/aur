@@ -1,6 +1,6 @@
 pkgbase = f1multiviewer-bin
 	pkgdesc = Unofficial motorsports desktop client
-	pkgver = 2.18.0
+	pkgver = 2.18.1
 	pkgrel = 1
 	url = https://multiviewer.app
 	install = f1multiviewer-bin.install
@@ -14,9 +14,9 @@ pkgbase = f1multiviewer-bin
 	depends = xdg-utils
 	provides = f1multiviewer
 	conflicts = f1multiviewer
-	source = https://releases.multiviewer.app/v/2.18.0/1/vvG6K-ckictuugX-pvhsAyuahlOGW1f_/MultiViewer-linux-x64-2.18.0.zip
+	source = https://releases.multiviewer.app/v/2.18.1/1/FGV27mvxPLQbbQiqu34FeQFa4YugFOBP/MultiViewer-linux-x64-2.18.1.zip
 	source = f1multiviewer.desktop
-	sha256sums = 72312ad6207c6b1df07a85c7d777da2e517211572cd9bea83f8a9d7b818c3b6d
+	sha256sums = 6dcbd8e7afa2904988a9be876d414a45d739fbf7c8c402ef492d5c4a81c4165b
 	sha256sums = 00dd9ca8d94a729b80125f6f9ee2287ccd3f86975338c5ce1d12575130d73a6a
 
 pkgname = f1multiviewer-bin
