@@ -1,0 +1,22 @@
+pkgbase = soundcraft-nightly-bin
+	pkgdesc = SoundCraft audio editor - upstream nightly binary
+	pkgver = 0.21.0.nightly.20261222.50981874780.1.gf3897b1ebe4e
+	pkgrel = 1
+	url = https://github.com/storytold/soundcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/soundcraft/releases/download/v0.21.0-nightly.20261222.50981874780.1.gf3897b1ebe4e/soundcraft-0.21.0-nightly.20261222.50981874780.1.gf3897b1ebe4e-linux-x86_64-nightly.tar.gz
+	sha256sums = 9ab565989e5ff2cc8f64e0f8b74229fd246ac103129a7703bb86aed9235b5e35
+
+pkgname = soundcraft-nightly-bin
