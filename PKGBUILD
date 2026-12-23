@@ -1,13 +1,13 @@
 # Maintainer: bash000000 <m2588953@outlook.com>
 
 pkgname=tsrs
-# Upstream package version is 7.1.0-rc.1 (it bundles TypeScript 7.1.1-rc).
-# pkgver cannot contain '-', so the tag's hyphen becomes '_' while the source
-# URL keeps the real tag. _tsver is the TypeScript version stamped into the
-# binary and npm metadata.
-_upver=7.1.0-rc.1
-_tsver=7.1.1-rc
-pkgver=7.1.0_rc.1
+# Upstream package version is 7.1.0 (it bundles TypeScript 7.1.2).
+# pkgver cannot contain '-', so a prerelease tag's hyphen becomes '_' while
+# _upver and the source URL keep the real tag. _tsver is the TypeScript
+# version stamped into the binary and npm metadata.
+_upver=7.1.0
+_tsver=7.1.2
+pkgver=7.1.0
 pkgrel=1
 _srcname="${pkgname}-${_upver}"
 pkgdesc='TypeScript compiler and language server written in Rust, with the Node.js API'
@@ -18,7 +18,7 @@ depends=(nodejs glibc gcc-libs)
 makedepends=(rust pnpm)
 optdepends=('oxlint: type-aware linting through tsrs-lint')
 source=("${_srcname}.tar.gz::${url}/archive/refs/tags/v${_upver}.tar.gz")
-sha256sums=('dc3b33ce8390e2ef0a5bf2f47ce587c732c8aa886c0debe1148082b862d1c63c')
+sha256sums=('0af12acc0eef1c48799b087c0f168be6222dd1e952a06981838033156e5f8c77')
 # profile.release already uses fat LTO; do not add makepkg's C LTO on top.
 options=(!lto)
 
