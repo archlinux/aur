@@ -1,0 +1,22 @@
+pkgbase = deckcraft-nightly-bin
+	pkgdesc = DeckCraft presentation editor - upstream nightly binary
+	pkgver = 0.20.0.nightly.20261222.50941015367.1.g54bbcbda07f9
+	pkgrel = 1
+	url = https://github.com/storytold/deckcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261222.50941015367.1.g54bbcbda07f9/deckcraft-0.20.0-nightly.20261222.50941015367.1.g54bbcbda07f9-linux-x86_64-nightly.tar.gz
+	sha256sums = 57f70105c663f6be13e079827de36f8acc65fb8a9a93ad8f2c568c0e5ce84eac
+
+pkgname = deckcraft-nightly-bin
