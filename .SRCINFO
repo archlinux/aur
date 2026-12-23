@@ -1,6 +1,6 @@
 pkgbase = chirpity-bin
 	pkgdesc = AI powered audio analyser for bird call visualisation, detection and cataloguing.
-	pkgver = 6.4.2
+	pkgver = 6.4.3
 	pkgrel = 1
 	url = https://chirpity.mattkirkland.co.uk/
 	arch = x86_64
@@ -9,15 +9,15 @@ pkgbase = chirpity-bin
 	depends = ffmpeg
 	depends = libsecret
 	depends = nodejs
-	provides = chirpity=6.4.2
+	provides = chirpity=6.4.3
 	conflicts = chirpity
-	source = chirpity-6.4.2-x86_64.AppImage::https://github.com/Mattk70/Chirpity-Electron/releases/download/v6.4.2/Chirpity-x86_64.AppImage
-	source = LICENSE-6.4.2.txt::https://raw.githubusercontent.com/Mattk70/Chirpity-Electron/v6.4.2/license.txt
+	source = chirpity-6.4.3-x86_64.AppImage::https://github.com/Mattk70/Chirpity-Electron/releases/download/v6.4.3/Chirpity-x86_64.AppImage
+	source = LICENSE-6.4.3.txt::https://raw.githubusercontent.com/Mattk70/Chirpity-Electron/v6.4.3/license.txt
 	source = chirpity.js
 	source = chirpity.sh
-	sha256sums = c8f60071cc546d8012eb89a7c3bd8fab7f74653c8acff21dfbe684acc7e96d48
+	sha256sums = 3844ec23952e8ea32ce8b42e850488b17a65434c4db56096351a49dd05a00126
 	sha256sums = 04d5c28567bb68b3c647742455c90091e2ea2b6708da27679889e1f80dd838ed
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = chirpity-bin
