@@ -1,0 +1,53 @@
+diff --git a/src/core/window.c b/src/core/window.c
+index 91326ee..5b8fa1e 100644
+--- a/src/core/window.c
++++ b/src/core/window.c
+@@ -5481,6 +5481,12 @@ should_be_on_all_workspaces_for_monitor (MetaWindow *window)
+ static gboolean
+ should_be_on_all_workspaces (MetaWindow *window)
+ {
++  /* LMA: the overlay must stay visible on every workspace. Forcing it here (not
++   * via on_all_workspaces_requested) also means a drag to another workspace can
++   * never unstick it, since every recompute lands back on TRUE. */
++  if (window->res_class && strstr (window->res_class, "io.github.sidepanel"))
++    return TRUE;
++
+   if (window->always_sticky)
+     return TRUE;
+ 
+@@ -7852,6 +7858,24 @@ meta_window_set_title (MetaWindow *window,
+     }
+ }
+ 
++/* LMA: a Wayland window learns its app id after it is already managed and placed
++ * on a single workspace, so recompute its sticky state once the id is known.
++ * Deferred to idle so it never runs inside the wm-class notification. */
++static gboolean
++lma_overlay_stick_idle (gpointer user_data)
++{
++  MetaWindow *window = user_data;
++
++  if (!META_IS_WINDOW (window) || window->unmanaging)
++    return G_SOURCE_REMOVE;
++
++  if (window->res_class && strstr (window->res_class, "io.github.sidepanel") &&
++      !window->on_all_workspaces)
++    meta_window_on_all_workspaces_changed (window);
++
++  return G_SOURCE_REMOVE;
++}
++
+ void
+ meta_window_set_wm_class (MetaWindow *window,
+                           const char *wm_class,
+@@ -7864,6 +7888,10 @@ meta_window_set_wm_class (MetaWindow *window,
+     {
+       window->hide_from_screencast = TRUE;
+       window->skip_from_window_list = TRUE;
++      g_idle_add_full (G_PRIORITY_DEFAULT,
++                       lma_overlay_stick_idle,
++                       g_object_ref (window),
++                       g_object_unref);
+     }
+ }
+ 

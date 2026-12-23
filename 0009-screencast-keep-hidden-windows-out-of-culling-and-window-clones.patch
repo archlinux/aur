@@ -1,0 +1,1404 @@
+diff --git a/clutter/clutter/clutter-actor.c b/clutter/clutter/clutter-actor.c
+index 538e3a1dc2..7f6b2da08e 100644
+--- a/clutter/clutter/clutter-actor.c
++++ b/clutter/clutter/clutter-actor.c
+@@ -750,6 +750,7 @@ struct _ClutterActorPrivate
+   guint needs_redraw : 1;
+   guint needs_finish_layout : 1;
+   guint stage_relative_modelview_valid : 1;
++  guint hidden_from_screencast : 1;
+ };
+ 
+ enum
+@@ -3553,6 +3554,12 @@ clutter_actor_paint (ClutterActor        *self,
+     return;
+ 
+   priv = self->priv;
++
++  if (priv->hidden_from_screencast &&
++      (clutter_paint_context_get_paint_flags (paint_context) &
++       CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST))
++    return;
++
+   priv->propagated_one_redraw = FALSE;
+ 
+   /* It's an important optimization that we consider painting of
+@@ -18434,6 +18441,20 @@ clutter_actor_invalidate_paint_cache (ClutterActor *self)
+   clutter_actor_invalidate_paint_cache_internal (self);
+ }
+ 
++void
++clutter_actor_set_hidden_from_screencast (ClutterActor *self,
++                                          gboolean      hidden)
++{
++  g_return_if_fail (CLUTTER_IS_ACTOR (self));
++
++  if (self->priv->hidden_from_screencast == !!hidden)
++    return;
++
++  self->priv->hidden_from_screencast = !!hidden;
++
++  clutter_actor_queue_redraw (self);
++}
++
+ static void
+ push_in_paint_unmapped_branch (ClutterActor *self,
+                                guint         count)
+diff --git a/clutter/clutter/clutter-mutter.h b/clutter/clutter/clutter-mutter.h
+index f61ac9a816..77e9985a68 100644
+--- a/clutter/clutter/clutter-mutter.h
++++ b/clutter/clutter/clutter-mutter.h
+@@ -92,6 +92,16 @@ void clutter_actor_foreach_mapped_clone (ClutterActor          *self,
+ CLUTTER_EXPORT
+ void clutter_actor_invalidate_paint_cache (ClutterActor *self);
+ 
++/**
++ * clutter_actor_set_hidden_from_screencast: (skip)
++ * @self: a #ClutterActor
++ * @hidden: whether to leave @self out of paints with
++ *   %CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST
++ */
++CLUTTER_EXPORT
++void clutter_actor_set_hidden_from_screencast (ClutterActor *self,
++                                               gboolean      hidden);
++
+ /**
+  * clutter_clone_get_source_transform: (skip)
+  * @clone: a #ClutterClone
+diff --git a/src/backends/meta-stream-source.c b/src/backends/meta-stream-source.c
+index f3944a67db..5f3e863d2f 100644
+--- a/src/backends/meta-stream-source.c
++++ b/src/backends/meta-stream-source.c
+@@ -644,6 +644,9 @@ is_window_actor_hidden_in_area (MetaWindowActor       *window_actor,
+   if (!window || !window->hide_from_screencast)
+     return FALSE;
+ 
++  if (clutter_actor_has_mapped_clones (actor))
++    return TRUE;
++
+   if (!clutter_actor_is_mapped (actor))
+     return FALSE;
+ 
+diff --git a/src/compositor/meta-cullable.c b/src/compositor/meta-cullable.c
+index 6e55809ec6..1e1c9424b5 100644
+--- a/src/compositor/meta-cullable.c
++++ b/src/compositor/meta-cullable.c
+@@ -26,6 +26,8 @@
+ #include "clutter/clutter-mutter.h"
+ #include "compositor/clutter-utils.h"
+ #include "compositor/meta-cullable.h"
++#include "compositor/meta-window-actor-private.h"
++#include "core/window-private.h"
+ 
+ G_DEFINE_INTERFACE (MetaCullable, meta_cullable, CLUTTER_TYPE_ACTOR);
+ 
+@@ -45,6 +47,19 @@ has_active_effects (ClutterActor *actor)
+   return FALSE;
+ }
+ 
++static gboolean
++is_hidden_from_screencast (ClutterActor *actor)
++{
++  MetaWindow *window;
++
++  if (!META_IS_WINDOW_ACTOR (actor))
++    return FALSE;
++
++  window = meta_window_actor_get_meta_window (META_WINDOW_ACTOR (actor));
++
++  return window && window->hide_from_screencast;
++}
++
+ static MtkRegion *
+ region_apply_transform_expand_maybe_ref (MtkRegion         *region,
+                                          graphene_matrix_t *transform)
+@@ -122,14 +137,23 @@ cull_out_children_common (MetaCullable    *cullable,
+         {
+           g_autoptr (MtkRegion) actor_region = NULL;
+           g_autoptr (MtkRegion) reduced_region = NULL;
++          g_autoptr (MtkRegion) own_region = NULL;
++          MtkRegion *child_region = region;
+           graphene_matrix_t actor_transform, inverted_actor_transform;
+ 
++          if (method == meta_cullable_cull_unobscured &&
++              is_hidden_from_screencast (child))
++            {
++              own_region = mtk_region_copy (region);
++              child_region = own_region;
++            }
++
+           clutter_actor_get_transform (child, &actor_transform);
+ 
+           if (graphene_matrix_is_identity (&actor_transform))
+             {
+               /* No transformation needed, simply pass through to child */
+-              method (META_CULLABLE (child), region);
++              method (META_CULLABLE (child), child_region);
+               continue;
+             }
+ 
+@@ -142,7 +166,7 @@ cull_out_children_common (MetaCullable    *cullable,
+             }
+ 
+           actor_region =
+-            region_apply_transform_expand_maybe_ref (region,
++            region_apply_transform_expand_maybe_ref (child_region,
+                                                      &inverted_actor_transform);
+ 
+           g_assert (actor_region);
+@@ -155,7 +179,7 @@ cull_out_children_common (MetaCullable    *cullable,
+ 
+           g_assert (reduced_region);
+ 
+-          mtk_region_intersect (region, reduced_region);
++          mtk_region_intersect (child_region, reduced_region);
+         }
+       else
+         {
+diff --git a/src/compositor/meta-window-actor-private.h b/src/compositor/meta-window-actor-private.h
+index 89c8e71070..cf5330b28b 100644
+--- a/src/compositor/meta-window-actor-private.h
++++ b/src/compositor/meta-window-actor-private.h
+@@ -96,6 +96,8 @@ MetaWindowActor *meta_window_actor_from_window (MetaWindow *window);
+ META_EXPORT_TEST
+ MetaWindowActor *meta_window_actor_from_actor (ClutterActor *actor);
+ 
++void meta_window_actor_sync_hidden_from_screencast (MetaWindowActor *self);
++
+ void meta_window_actor_set_geometry_scale (MetaWindowActor *window_actor,
+                                            int              geometry_scale);
+ 
+diff --git a/src/compositor/meta-window-actor.c b/src/compositor/meta-window-actor.c
+index ee1ac466c1..442733fbd6 100644
+--- a/src/compositor/meta-window-actor.c
++++ b/src/compositor/meta-window-actor.c
+@@ -191,6 +191,17 @@ meta_window_actor_unmap (ClutterActor *actor)
+   update_is_effectively_visible (window_actor);
+ }
+ 
++void
++meta_window_actor_sync_hidden_from_screencast (MetaWindowActor *self)
++{
++  MetaWindowActorPrivate *priv =
++    meta_window_actor_get_instance_private (self);
++
++  clutter_actor_set_hidden_from_screencast (CLUTTER_ACTOR (self),
++                                            priv->window &&
++                                            priv->window->hide_from_screencast);
++}
++
+ static void
+ meta_window_actor_class_init (MetaWindowActorClass *klass)
+ {
+@@ -646,6 +657,8 @@ meta_window_actor_constructed (GObject *object)
+ 
+   meta_window_actor_update_opacity (self);
+ 
++  meta_window_actor_sync_hidden_from_screencast (self);
++
+   meta_window_actor_sync_updates_frozen (self);
+ 
+   if (meta_window_actor_is_frozen (self))
+diff --git a/src/core/window.c b/src/core/window.c
+index d09a522714..47c47011ca 100644
+--- a/src/core/window.c
++++ b/src/core/window.c
+@@ -7761,8 +7761,15 @@ meta_window_set_wm_class (MetaWindow *window,
+ 
+   if (wm_class && strstr (wm_class, "io.github.sidepanel"))
+     {
++      MetaWindowActor *window_actor;
++
+       window->hide_from_screencast = TRUE;
+       window->skip_from_window_list = TRUE;
++
++      window_actor = meta_window_actor_from_window (window);
++      if (window_actor)
++        meta_window_actor_sync_hidden_from_screencast (window_actor);
++
+       g_idle_add_full (G_PRIORITY_DEFAULT,
+                        lma_overlay_stick_idle,
+                        g_object_ref (window),
+diff --git a/src/tests/meson.build b/src/tests/meson.build
+index 0ece7eded6..59d1e83012 100644
+--- a/src/tests/meson.build
++++ b/src/tests/meson.build
+@@ -637,6 +637,23 @@ cursor_screen_cast_client = executable('mutter-cursor-tests-screen-cast-client',
+   install_rpath: pkglibdir,
+ )
+ 
++screencast_hidden_screen_cast_client = executable('mutter-screencast-hidden-screen-cast-client',
++  sources: [
++    'screencast-hidden-screen-cast-client.c',
++    remote_desktop_utils,
++  ],
++  include_directories: tests_includes,
++  c_args: [
++    tests_c_args,
++    '-DG_LOG_DOMAIN="mutter-screencast-hidden-screen-cast-client"',
++  ],
++  dependencies: [
++    remote_desktop_utils_deps,
++  ],
++  install: have_installed_tests,
++  install_dir: mutter_installed_tests_libexecdir,
++)
++
+ remote_desktop_tests_client = executable('mutter-remote-desktop-tests-client',
+   sources: [
+     'remote-desktop-tests-client.c',
+@@ -746,6 +763,18 @@ test_cases += [
+       cursor_screen_cast_client,
+     ]
+   },
++  {
++    'name': 'screencast-hidden-tests',
++    'suite': 'backends/native',
++    'sources': [
++      'screencast-hidden-tests.c',
++      wayland_test_utils,
++    ],
++    'depends': [
++      test_client_executables.get('screencast-hidden-client'),
++      screencast_hidden_screen_cast_client,
++    ]
++  },
+   {
+     'name': 'surface-scale-tests',
+     'suite': 'backends/native',
+diff --git a/src/tests/remote-desktop-utils.c b/src/tests/remote-desktop-utils.c
+index bcd0071994..c875bf9749 100644
+--- a/src/tests/remote-desktop-utils.c
++++ b/src/tests/remote-desktop-utils.c
+@@ -885,6 +885,40 @@ session_record_monitor (Session    *session,
+   return stream;
+ }
+ 
++Stream *
++session_record_area (Session    *session,
++                     int         x,
++                     int         y,
++                     int         width,
++                     int         height,
++                     CursorMode  cursor_mode)
++{
++  GVariantBuilder properties_builder;
++  GVariant *properties_variant;
++  GError *error = NULL;
++  g_autofree char *stream_path = NULL;
++  Stream *stream;
++
++  g_variant_builder_init (&properties_builder, G_VARIANT_TYPE ("a{sv}"));
++  g_variant_builder_add (&properties_builder, "{sv}",
++                         "cursor-mode",
++                         g_variant_new_uint32 (cursor_mode));
++  properties_variant = g_variant_builder_end (&properties_builder);
++
++  if (!meta_dbus_screen_cast_session_call_record_area_sync (
++        session->screen_cast_session_proxy,
++        x, y, width, height,
++        properties_variant,
++        &stream_path,
++        NULL,
++        &error))
++    g_error ("Failed to create session: %s", error->message);
++
++  stream = stream_new_monitor (stream_path, cursor_mode);
++  g_assert_nonnull (stream);
++  return stream;
++}
++
+ const char *
+ session_get_id (Session *session)
+ {
+diff --git a/src/tests/remote-desktop-utils.h b/src/tests/remote-desktop-utils.h
+index 8c45abe545..daee05b7eb 100644
+--- a/src/tests/remote-desktop-utils.h
++++ b/src/tests/remote-desktop-utils.h
+@@ -148,6 +148,13 @@ Stream * session_record_monitor (Session    *session,
+                                  const char *connector,
+                                  CursorMode  cursor_mode);
+ 
++Stream * session_record_area (Session    *session,
++                              int         x,
++                              int         y,
++                              int         width,
++                              int         height,
++                              CursorMode  cursor_mode);
++
+ const char * session_get_id (Session *session);
+ 
+ Session * session_new (MetaDBusRemoteDesktopSession *remote_desktop_session_proxy,
+diff --git a/src/tests/wayland-test-clients/meson.build b/src/tests/wayland-test-clients/meson.build
+index 9c92663def..135cba8acf 100644
+--- a/src/tests/wayland-test-clients/meson.build
++++ b/src/tests/wayland-test-clients/meson.build
+@@ -156,6 +156,9 @@ wayland_test_clients = [
+       libmutter_mtk_dep,
+     ],
+   },
++  {
++    'name': 'screencast-hidden-client',
++  },
+   {
+     'name': 'surface-scale-client',
+     'extra_deps': [
+diff --git a/src/x11/window-props.c b/src/x11/window-props.c
+index 9232e66de6..65ef9b7ff5 100644
+--- a/src/x11/window-props.c
++++ b/src/x11/window-props.c
+@@ -1616,7 +1616,10 @@ reload_lma_hide_from_screencast (MetaWindow    *window,
+ 
+   window_actor = meta_window_actor_from_window (window);
+   if (window_actor)
+-    clutter_actor_queue_redraw (CLUTTER_ACTOR (window_actor));
++    {
++      meta_window_actor_sync_hidden_from_screencast (window_actor);
++      clutter_actor_queue_redraw (CLUTTER_ACTOR (window_actor));
++    }
+ }
+ 
+ static void
+diff --git a/src/tests/screencast-hidden-screen-cast-client.c b/src/tests/screencast-hidden-screen-cast-client.c
+new file mode 100644
+index 0000000000..59ba803973
+--- /dev/null
++++ b/src/tests/screencast-hidden-screen-cast-client.c
+@@ -0,0 +1,197 @@
++/*
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License as
++ * published by the Free Software Foundation; either version 2 of the
++ * License, or (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, see <http://www.gnu.org/licenses/>.
++ */
++
++/*
++ * Usage: mutter-screencast-hidden-screen-cast-client [area=X,Y,W,H] X,Y,RRGGBB...
++ *
++ * Records the primary monitor, or the given stage area (pixel coordinates are
++ * then relative to the area), prints "ready" after the first frame, then
++ * succeeds as soon as a frame has every listed pixel at the listed colour.
++ * Fails if no such frame arrives within the timeout.
++ */
++
++#include "config.h"
++
++#include <stdio.h>
++
++#include "tests/remote-desktop-utils.h"
++
++#define TIMEOUT_S 10
++#define TOLERANCE 3
++
++typedef struct
++{
++  int x;
++  int y;
++  uint32_t rgb;
++  uint32_t seen;
++} PixelCheck;
++
++static gboolean
++on_timeout (gpointer user_data)
++{
++  gboolean *timed_out = user_data;
++
++  *timed_out = TRUE;
++  return G_SOURCE_REMOVE;
++}
++
++static gboolean
++channel_matches (uint32_t a,
++                 uint32_t b,
++                 int      shift)
++{
++  int ca = (a >> shift) & 0xff;
++  int cb = (b >> shift) & 0xff;
++
++  return ABS (ca - cb) <= TOLERANCE;
++}
++
++static gboolean
++frame_matches (Stream     *stream,
++               PixelCheck *checks,
++               int         n_checks)
++{
++  struct spa_buffer *spa_buffer;
++  uint8_t *data;
++  int stride;
++  gboolean all_match = TRUE;
++  int i;
++
++  if (!stream->buffer)
++    return FALSE;
++
++  spa_buffer = stream->buffer->buffer;
++  data = spa_buffer->datas[0].data;
++  stride = spa_buffer->datas[0].chunk->stride;
++  g_assert_nonnull (data);
++
++  for (i = 0; i < n_checks; i++)
++    {
++      PixelCheck *check = &checks[i];
++      uint32_t pixel;
++
++      g_assert_cmpint (check->x, <, stream->spa_format.size.width);
++      g_assert_cmpint (check->y, <, stream->spa_format.size.height);
++
++      memcpy (&pixel, data + check->y * stride + check->x * 4, 4);
++      check->seen = pixel & 0xffffff;
++
++      if (!channel_matches (check->seen, check->rgb, 16) ||
++          !channel_matches (check->seen, check->rgb, 8) ||
++          !channel_matches (check->seen, check->rgb, 0))
++        all_match = FALSE;
++    }
++
++  return all_match;
++}
++
++int
++main (int    argc,
++      char **argv)
++{
++  ScreenCast *screen_cast;
++  Session *session;
++  Stream *stream;
++  g_autofree PixelCheck *checks = NULL;
++  int area[4];
++  gboolean record_area = FALSE;
++  int first_check = 1;
++  int n_checks;
++  gboolean timed_out = FALSE;
++  gboolean matched;
++  int seen_buffer_count;
++  int i;
++
++  g_test_init (&argc, &argv, NULL);
++
++  g_assert_cmpint (argc, >=, 2);
++
++  if (g_str_has_prefix (argv[1], "area="))
++    {
++      g_assert_cmpint (sscanf (argv[1], "area=%d,%d,%d,%d",
++                               &area[0], &area[1], &area[2], &area[3]),
++                       ==, 4);
++      record_area = TRUE;
++      first_check = 2;
++    }
++
++  n_checks = argc - first_check;
++  g_assert_cmpint (n_checks, >, 0);
++  checks = g_new0 (PixelCheck, n_checks);
++  for (i = 0; i < n_checks; i++)
++    {
++      g_assert_cmpint (sscanf (argv[i + first_check], "%d,%d,%x",
++                               &checks[i].x, &checks[i].y, &checks[i].rgb),
++                       ==, 3);
++    }
++
++  init_pipewire ();
++
++  screen_cast = screen_cast_new ();
++  session = screen_cast_create_session (NULL, screen_cast);
++  if (record_area)
++    {
++      stream = session_record_area (session,
++                                    area[0], area[1], area[2], area[3],
++                                    CURSOR_MODE_HIDDEN);
++    }
++  else
++    {
++      stream = session_record_monitor (session, NULL, CURSOR_MODE_HIDDEN);
++    }
++
++  session_start (session);
++
++  stream_wait_for_render (stream);
++
++  printf ("ready\n");
++  fflush (stdout);
++
++  g_timeout_add_seconds (TIMEOUT_S, on_timeout, &timed_out);
++
++  seen_buffer_count = stream->buffer_count;
++  matched = frame_matches (stream, checks, n_checks);
++  while (!matched && !timed_out)
++    {
++      g_main_context_iteration (NULL, TRUE);
++
++      if (stream->buffer_count != seen_buffer_count)
++        {
++          seen_buffer_count = stream->buffer_count;
++          matched = frame_matches (stream, checks, n_checks);
++        }
++    }
++
++  if (!matched)
++    {
++      for (i = 0; i < n_checks; i++)
++        {
++          g_printerr ("pixel %d,%d: expected %06x, last frame had %06x\n",
++                      checks[i].x, checks[i].y, checks[i].rgb, checks[i].seen);
++        }
++      g_printerr ("no matching frame within %d s (%d frames)\n",
++                  TIMEOUT_S, stream->buffer_count);
++    }
++
++  session_stop (session);
++  stream_free (stream);
++  session_free (session);
++  screen_cast_free (screen_cast);
++
++  release_pipewire ();
++
++  return matched ? EXIT_SUCCESS : EXIT_FAILURE;
++}
+diff --git a/src/tests/screencast-hidden-tests.c b/src/tests/screencast-hidden-tests.c
+new file mode 100644
+index 0000000000..d18c811786
+--- /dev/null
++++ b/src/tests/screencast-hidden-tests.c
+@@ -0,0 +1,730 @@
++/*
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License as
++ * published by the Free Software Foundation; either version 2 of the
++ * License, or (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include "config.h"
++
++#include "backends/meta-backend-private.h"
++#include "compositor/meta-surface-actor.h"
++#include "compositor/meta-window-actor-private.h"
++#include "core/window-private.h"
++#include "meta/meta-wayland-compositor.h"
++#include "tests/meta-test/meta-context-test.h"
++#include "tests/meta-test-utils.h"
++#include "tests/meta-wayland-test-driver.h"
++#include "tests/meta-wayland-test-utils.h"
++
++#define HIDDEN_APP_ID "io.github.sidepanel.test"
++#define VISIBLE_APP_ID "org.example.visible"
++
++#define BACKGROUND_RGB 0x0000ff
++#define LOWER_RGB 0x00ff00
++#define LOWER_NEW_RGB 0xffff00
++#define COVER_RGB 0xff0000
++
++#define TOLERANCE 3
++
++static MetaContext *test_context;
++static MetaWaylandTestDriver *test_driver;
++
++struct _TestOffscreenEffect
++{
++  ClutterOffscreenEffect parent;
++};
++
++G_DECLARE_FINAL_TYPE (TestOffscreenEffect, test_offscreen_effect,
++                      TEST, OFFSCREEN_EFFECT, ClutterOffscreenEffect)
++G_DEFINE_TYPE (TestOffscreenEffect, test_offscreen_effect,
++               CLUTTER_TYPE_OFFSCREEN_EFFECT)
++
++static void
++test_offscreen_effect_class_init (TestOffscreenEffectClass *klass)
++{
++}
++
++static void
++test_offscreen_effect_init (TestOffscreenEffect *effect)
++{
++}
++
++typedef struct
++{
++  int width;
++  int height;
++  int stride;
++  uint8_t *data;
++} StagePixels;
++
++static ClutterActor *
++get_stage (void)
++{
++  return meta_backend_get_stage (meta_context_get_backend (test_context));
++}
++
++static void
++wait_for_stage_paint (void)
++{
++  ClutterActor *stage = get_stage ();
++
++  clutter_actor_queue_redraw (stage);
++  meta_wait_for_paint (CLUTTER_STAGE (stage));
++}
++
++static void
++wait_for_no_windows (void)
++{
++  MetaDisplay *display = meta_context_get_display (test_context);
++
++  while (TRUE)
++    {
++      g_autoptr (GList) windows = NULL;
++
++      windows = meta_display_list_all_windows (display);
++      if (!windows)
++        return;
++
++      g_main_context_iteration (NULL, TRUE);
++    }
++}
++
++static MetaWaylandTestClient *
++launch_window (const char  *title,
++               const char  *app_id,
++               const char  *argb,
++               const char  *size,
++               const char  *new_argb,
++               MetaWindow **out_window)
++{
++  MetaWaylandTestClient *test_client;
++  MetaWindow *window;
++
++  test_client =
++    meta_wayland_test_client_new_with_args (test_context,
++                                            "screencast-hidden-client",
++                                            title, app_id, argb, size,
++                                            new_argb,
++                                            NULL);
++  meta_wayland_test_driver_wait_for_sync_point (test_driver, 0);
++
++  window = meta_find_window_from_title (test_context, title);
++  g_assert_nonnull (window);
++  meta_wait_for_window_shown (window);
++
++  *out_window = window;
++  return test_client;
++}
++
++static void
++finish_clients (MetaWaylandTestClient **clients,
++                int                     n_clients,
++                gboolean                sync_event0_sent)
++{
++  int i;
++
++  if (!sync_event0_sent)
++    meta_wayland_test_driver_emit_sync_event (test_driver, 0);
++  meta_wayland_test_driver_emit_sync_event (test_driver, 1);
++
++  for (i = 0; i < n_clients; i++)
++    meta_wayland_test_client_finish (clients[i]);
++
++  wait_for_no_windows ();
++}
++
++static StagePixels
++paint_stage (gboolean for_screencast)
++{
++  MetaBackend *backend = meta_context_get_backend (test_context);
++  ClutterBackend *clutter_backend = meta_backend_get_clutter_backend (backend);
++  CoglContext *cogl_context = clutter_backend_get_cogl_context (clutter_backend);
++  ClutterActor *stage = get_stage ();
++  g_autoptr (GError) error = NULL;
++  g_autoptr (CoglTexture) texture = NULL;
++  g_autoptr (CoglOffscreen) offscreen = NULL;
++  ClutterPaintFlag paint_flags = CLUTTER_PAINT_FLAG_CLEAR;
++  StagePixels pixels;
++  MtkRectangle rect;
++  float width, height;
++
++  clutter_actor_get_size (stage, &width, &height);
++  rect = MTK_RECTANGLE_INIT (0, 0, (int) width, (int) height);
++
++  texture = cogl_texture_2d_new_with_size (cogl_context,
++                                           rect.width, rect.height);
++  g_assert_nonnull (texture);
++  offscreen = cogl_offscreen_new_with_texture (texture);
++  g_assert_true (cogl_framebuffer_allocate (COGL_FRAMEBUFFER (offscreen),
++                                            &error));
++  g_assert_no_error (error);
++
++  if (for_screencast)
++    paint_flags |= CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST;
++
++  clutter_stage_paint_to_framebuffer (CLUTTER_STAGE (stage),
++                                      COGL_FRAMEBUFFER (offscreen),
++                                      &rect, 1.0f, NULL,
++                                      paint_flags);
++
++  pixels.width = rect.width;
++  pixels.height = rect.height;
++  pixels.stride = rect.width * 4;
++  pixels.data = g_malloc0 (pixels.stride * pixels.height);
++  g_assert_true (cogl_framebuffer_read_pixels (COGL_FRAMEBUFFER (offscreen),
++                                               0, 0,
++                                               pixels.width, pixels.height,
++                                               COGL_PIXEL_FORMAT_RGBA_8888_PRE,
++                                               pixels.data));
++
++  return pixels;
++}
++
++static void
++assert_pixel (StagePixels *pixels,
++              int          x,
++              int          y,
++              uint32_t     expected_rgb)
++{
++  const uint8_t *p;
++  int expected[3];
++  int i;
++
++  g_assert_cmpint (x, >=, 0);
++  g_assert_cmpint (y, >=, 0);
++  g_assert_cmpint (x, <, pixels->width);
++  g_assert_cmpint (y, <, pixels->height);
++
++  expected[0] = (expected_rgb >> 16) & 0xff;
++  expected[1] = (expected_rgb >> 8) & 0xff;
++  expected[2] = expected_rgb & 0xff;
++
++  p = pixels->data + y * pixels->stride + x * 4;
++  for (i = 0; i < 3; i++)
++    {
++      if (ABS (p[i] - expected[i]) > TOLERANCE)
++        {
++          g_error ("Pixel %d,%d is %02x%02x%02x, expected %06x",
++                   x, y, p[0], p[1], p[2], expected_rgb);
++        }
++    }
++}
++
++static void
++get_center (MetaWindow *window,
++            int        *x,
++            int        *y)
++{
++  MtkRectangle rect;
++
++  meta_window_get_frame_rect (window, &rect);
++  *x = rect.x + rect.width / 2;
++  *y = rect.y + rect.height / 2;
++}
++
++static void
++get_point_outside (MetaWindow *window,
++                   int        *x,
++                   int        *y)
++{
++  MtkRectangle rect;
++  float width, height;
++
++  meta_window_get_frame_rect (window, &rect);
++  clutter_actor_get_size (get_stage (), &width, &height);
++
++  *x = 5;
++  *y = 5;
++  if (mtk_rectangle_contains_point (&rect, *x, *y))
++    {
++      *x = (int) width - 5;
++      *y = (int) height - 5;
++    }
++  g_assert_false (mtk_rectangle_contains_point (&rect, *x, *y));
++}
++
++static gboolean
++is_obscured (MetaWindow *window)
++{
++  MetaWindowActor *window_actor = meta_window_actor_from_window (window);
++  MetaSurfaceActor *surface_actor;
++  gboolean obscured;
++
++  g_assert_nonnull (window_actor);
++  surface_actor = meta_window_actor_get_surface (window_actor);
++  g_assert_nonnull (surface_actor);
++
++  g_object_get (surface_actor, "is-obscured", &obscured, NULL);
++  return obscured;
++}
++
++typedef struct
++{
++  gboolean done;
++  char *line;
++} ReadLineData;
++
++static void
++on_line_read (GObject      *source_object,
++              GAsyncResult *result,
++              gpointer      user_data)
++{
++  ReadLineData *data = user_data;
++  g_autoptr (GError) error = NULL;
++
++  data->line =
++    g_data_input_stream_read_line_finish (G_DATA_INPUT_STREAM (source_object),
++                                          result, NULL, &error);
++  g_assert_no_error (error);
++  data->done = TRUE;
++}
++
++static void
++wait_for_screen_cast_ready (GSubprocess *subprocess)
++{
++  g_autoptr (GDataInputStream) data_stream = NULL;
++
++  data_stream =
++    g_data_input_stream_new (g_subprocess_get_stdout_pipe (subprocess));
++  g_filter_input_stream_set_close_base_stream (G_FILTER_INPUT_STREAM (data_stream),
++                                               FALSE);
++
++  while (TRUE)
++    {
++      ReadLineData data = { 0 };
++      gboolean ready;
++
++      g_data_input_stream_read_line_async (data_stream, G_PRIORITY_DEFAULT,
++                                           NULL, on_line_read, &data);
++      while (!data.done)
++        g_main_context_iteration (NULL, TRUE);
++
++      g_assert_nonnull (data.line);
++      ready = g_strcmp0 (data.line, "ready") == 0;
++      g_free (data.line);
++      if (ready)
++        return;
++    }
++}
++
++static GSubprocess *
++launch_screen_cast_check (GSubprocessFlags flags,
++                          int              x1,
++                          int              y1,
++                          uint32_t         rgb1,
++                          int              x2,
++                          int              y2,
++                          uint32_t         rgb2)
++{
++  g_autofree char *check1 = NULL;
++  g_autofree char *check2 = NULL;
++
++  check1 = g_strdup_printf ("%d,%d,%06x", x1, y1, rgb1);
++  check2 = g_strdup_printf ("%d,%d,%06x", x2, y2, rgb2);
++
++  return meta_launch_test_executable (flags,
++                                      "mutter-screencast-hidden-screen-cast-client",
++                                      check1, check2,
++                                      NULL);
++}
++
++static void
++meta_test_screencast_hidden_window_below (void)
++{
++  MetaWaylandTestClient *clients[2];
++  g_autoptr (GSubprocess) subprocess = NULL;
++  g_autofree uint8_t *screencast_data = NULL;
++  g_autofree uint8_t *onscreen_data = NULL;
++  StagePixels screencast_pixels;
++  StagePixels onscreen_pixels;
++  MetaWindow *lower;
++  MetaWindow *cover;
++  int lower_x, lower_y;
++  int outside_x, outside_y;
++
++  wait_for_no_windows ();
++
++  clients[0] = launch_window ("lower", VISIBLE_APP_ID, "ff00ff00", "100x100",
++                              "ffffff00", &lower);
++  clients[1] = launch_window ("cover", HIDDEN_APP_ID, "ffff0000",
++                              "fullscreen", NULL, &cover);
++  g_assert_false (lower->hide_from_screencast);
++  g_assert_true (cover->hide_from_screencast);
++
++  wait_for_stage_paint ();
++
++  get_center (lower, &lower_x, &lower_y);
++  get_point_outside (lower, &outside_x, &outside_y);
++
++  g_assert_false (is_obscured (lower));
++
++  screencast_pixels = paint_stage (TRUE);
++  screencast_data = screencast_pixels.data;
++  assert_pixel (&screencast_pixels, lower_x, lower_y, LOWER_RGB);
++  assert_pixel (&screencast_pixels, outside_x, outside_y, BACKGROUND_RGB);
++
++  onscreen_pixels = paint_stage (FALSE);
++  onscreen_data = onscreen_pixels.data;
++  assert_pixel (&onscreen_pixels, lower_x, lower_y, COVER_RGB);
++  assert_pixel (&onscreen_pixels, outside_x, outside_y, COVER_RGB);
++
++  subprocess = launch_screen_cast_check (G_SUBPROCESS_FLAGS_STDOUT_PIPE,
++                                         lower_x, lower_y, LOWER_NEW_RGB,
++                                         outside_x, outside_y, BACKGROUND_RGB);
++  wait_for_screen_cast_ready (subprocess);
++
++  meta_wayland_test_driver_emit_sync_event (test_driver, 0);
++  meta_wayland_test_driver_wait_for_sync_point (test_driver, 1);
++
++  meta_wait_test_process (subprocess);
++
++  finish_clients (clients, G_N_ELEMENTS (clients), TRUE);
++}
++
++static void
++meta_test_screencast_visible_window_below (void)
++{
++  MetaWaylandTestClient *clients[2];
++  g_autoptr (GSubprocess) subprocess = NULL;
++  g_autofree uint8_t *screencast_data = NULL;
++  StagePixels screencast_pixels;
++  MetaWindow *lower;
++  MetaWindow *cover;
++  int lower_x, lower_y;
++  int outside_x, outside_y;
++
++  wait_for_no_windows ();
++
++  clients[0] = launch_window ("lower", VISIBLE_APP_ID, "ff00ff00", "100x100",
++                              NULL, &lower);
++  clients[1] = launch_window ("cover", VISIBLE_APP_ID, "ffff0000",
++                              "fullscreen", NULL, &cover);
++  g_assert_false (cover->hide_from_screencast);
++
++  wait_for_stage_paint ();
++
++  get_center (lower, &lower_x, &lower_y);
++  get_point_outside (lower, &outside_x, &outside_y);
++
++  g_assert_true (is_obscured (lower));
++
++  screencast_pixels = paint_stage (TRUE);
++  screencast_data = screencast_pixels.data;
++  assert_pixel (&screencast_pixels, lower_x, lower_y, COVER_RGB);
++  assert_pixel (&screencast_pixels, outside_x, outside_y, COVER_RGB);
++
++  subprocess = launch_screen_cast_check (G_SUBPROCESS_FLAGS_NONE,
++                                         lower_x, lower_y, COVER_RGB,
++                                         outside_x, outside_y, COVER_RGB);
++  meta_wait_test_process (subprocess);
++
++  finish_clients (clients, G_N_ELEMENTS (clients), FALSE);
++}
++
++static ClutterActor *
++add_clone (MetaWindow *window,
++           float       x,
++           float       y)
++{
++  MetaWindowActor *window_actor = meta_window_actor_from_window (window);
++  ClutterActor *clone;
++
++  g_assert_nonnull (window_actor);
++
++  clone = clutter_clone_new (CLUTTER_ACTOR (window_actor));
++  clutter_actor_set_position (clone, x, y);
++  clutter_actor_add_child (get_stage (), clone);
++  clutter_actor_show (clone);
++
++  return clone;
++}
++
++static void
++meta_test_screencast_hidden_window_clone (void)
++{
++  MetaWaylandTestClient *clients[2];
++  g_autoptr (GSubprocess) subprocess = NULL;
++  g_autofree uint8_t *screencast_data = NULL;
++  g_autofree uint8_t *onscreen_data = NULL;
++  StagePixels screencast_pixels;
++  StagePixels onscreen_pixels;
++  MetaWindow *hidden;
++  MetaWindow *visible;
++  ClutterActor *hidden_actor;
++  ClutterActor *visible_actor;
++  ClutterActor *hidden_clone;
++  ClutterActor *visible_clone;
++  float stage_width, stage_height;
++  int hidden_x, hidden_y;
++  int visible_x, visible_y;
++
++  wait_for_no_windows ();
++
++  clients[0] = launch_window ("hidden", HIDDEN_APP_ID, "ffff0000", "100x100",
++                              NULL, &hidden);
++  clients[1] = launch_window ("visible", VISIBLE_APP_ID, "ff00ff00",
++                              "100x100", NULL, &visible);
++  g_assert_true (hidden->hide_from_screencast);
++  g_assert_false (visible->hide_from_screencast);
++
++  clutter_actor_get_size (get_stage (), &stage_width, &stage_height);
++
++  hidden_clone = add_clone (hidden, 0.0f, stage_height - 100.0f);
++  visible_clone = add_clone (visible,
++                             stage_width - 100.0f, stage_height - 100.0f);
++  hidden_x = 50;
++  hidden_y = (int) stage_height - 50;
++  visible_x = (int) stage_width - 50;
++  visible_y = (int) stage_height - 50;
++
++  hidden_actor = CLUTTER_ACTOR (meta_window_actor_from_window (hidden));
++  visible_actor = CLUTTER_ACTOR (meta_window_actor_from_window (visible));
++  clutter_actor_hide (hidden_actor);
++  clutter_actor_hide (visible_actor);
++  g_assert_false (clutter_actor_is_mapped (hidden_actor));
++  g_assert_true (clutter_actor_has_mapped_clones (hidden_actor));
++
++  wait_for_stage_paint ();
++
++  screencast_pixels = paint_stage (TRUE);
++  screencast_data = screencast_pixels.data;
++  assert_pixel (&screencast_pixels, hidden_x, hidden_y, BACKGROUND_RGB);
++  assert_pixel (&screencast_pixels, visible_x, visible_y, LOWER_RGB);
++
++  onscreen_pixels = paint_stage (FALSE);
++  onscreen_data = onscreen_pixels.data;
++  assert_pixel (&onscreen_pixels, hidden_x, hidden_y, COVER_RGB);
++  assert_pixel (&onscreen_pixels, visible_x, visible_y, LOWER_RGB);
++
++  subprocess = launch_screen_cast_check (G_SUBPROCESS_FLAGS_NONE,
++                                         hidden_x, hidden_y, BACKGROUND_RGB,
++                                         visible_x, visible_y, LOWER_RGB);
++  meta_wait_test_process (subprocess);
++
++  clutter_actor_destroy (hidden_clone);
++  clutter_actor_destroy (visible_clone);
++  clutter_actor_show (hidden_actor);
++  clutter_actor_show (visible_actor);
++
++  finish_clients (clients, G_N_ELEMENTS (clients), FALSE);
++}
++
++static void
++meta_test_screencast_hidden_window_clone_offscreen_effect (void)
++{
++  MetaWaylandTestClient *clients[2];
++  g_autoptr (GSubprocess) subprocess = NULL;
++  StagePixels pixels;
++  MetaWindow *hidden;
++  MetaWindow *visible;
++  ClutterActor *hidden_actor;
++  ClutterActor *visible_actor;
++  ClutterActor *hidden_clone;
++  ClutterActor *visible_clone;
++  float stage_width, stage_height;
++  int hidden_x, hidden_y;
++  int visible_x, visible_y;
++
++  wait_for_no_windows ();
++
++  clients[0] = launch_window ("hidden", HIDDEN_APP_ID, "ffff0000", "100x100",
++                              NULL, &hidden);
++  clients[1] = launch_window ("visible", VISIBLE_APP_ID, "ff00ff00",
++                              "100x100", NULL, &visible);
++  g_assert_true (hidden->hide_from_screencast);
++
++  hidden_actor = CLUTTER_ACTOR (meta_window_actor_from_window (hidden));
++  visible_actor = CLUTTER_ACTOR (meta_window_actor_from_window (visible));
++  clutter_actor_add_effect (hidden_actor,
++                            g_object_new (test_offscreen_effect_get_type (),
++                                          NULL));
++  clutter_actor_add_effect (visible_actor,
++                            g_object_new (test_offscreen_effect_get_type (),
++                                          NULL));
++
++  clutter_actor_get_size (get_stage (), &stage_width, &stage_height);
++
++  hidden_clone = add_clone (hidden, 0.0f, stage_height - 100.0f);
++  visible_clone = add_clone (visible,
++                             stage_width - 100.0f, stage_height - 100.0f);
++  hidden_x = 50;
++  hidden_y = (int) stage_height - 50;
++  visible_x = (int) stage_width - 50;
++  visible_y = (int) stage_height - 50;
++
++  clutter_actor_hide (hidden_actor);
++  clutter_actor_hide (visible_actor);
++  g_assert_true (clutter_actor_has_mapped_clones (hidden_actor));
++
++  wait_for_stage_paint ();
++
++  pixels = paint_stage (FALSE);
++  assert_pixel (&pixels, hidden_x, hidden_y, COVER_RGB);
++  assert_pixel (&pixels, visible_x, visible_y, LOWER_RGB);
++  g_free (pixels.data);
++
++  pixels = paint_stage (TRUE);
++  assert_pixel (&pixels, hidden_x, hidden_y, BACKGROUND_RGB);
++  assert_pixel (&pixels, visible_x, visible_y, LOWER_RGB);
++  g_free (pixels.data);
++
++  clutter_actor_invalidate_paint_cache (hidden_actor);
++  clutter_actor_invalidate_paint_cache (visible_actor);
++
++  pixels = paint_stage (TRUE);
++  assert_pixel (&pixels, hidden_x, hidden_y, BACKGROUND_RGB);
++  assert_pixel (&pixels, visible_x, visible_y, LOWER_RGB);
++  g_free (pixels.data);
++
++  pixels = paint_stage (FALSE);
++  assert_pixel (&pixels, hidden_x, hidden_y, COVER_RGB);
++  assert_pixel (&pixels, visible_x, visible_y, LOWER_RGB);
++  g_free (pixels.data);
++
++  subprocess = launch_screen_cast_check (G_SUBPROCESS_FLAGS_NONE,
++                                         hidden_x, hidden_y, BACKGROUND_RGB,
++                                         visible_x, visible_y, LOWER_RGB);
++  meta_wait_test_process (subprocess);
++
++  clutter_actor_destroy (hidden_clone);
++  clutter_actor_destroy (visible_clone);
++  clutter_actor_clear_effects (hidden_actor);
++  clutter_actor_clear_effects (visible_actor);
++  clutter_actor_show (hidden_actor);
++  clutter_actor_show (visible_actor);
++
++  finish_clients (clients, G_N_ELEMENTS (clients), FALSE);
++}
++
++static void
++check_area_stream (int      x,
++                   int      y,
++                   uint32_t rgb)
++{
++  g_autoptr (GSubprocess) subprocess = NULL;
++  g_autofree char *area = NULL;
++  g_autofree char *check1 = NULL;
++  g_autofree char *check2 = NULL;
++
++  area = g_strdup_printf ("area=%d,%d,100,100", x, y);
++  check1 = g_strdup_printf ("50,50,%06x", rgb);
++  check2 = g_strdup_printf ("10,90,%06x", rgb);
++
++  subprocess =
++    meta_launch_test_executable (G_SUBPROCESS_FLAGS_NONE,
++                                 "mutter-screencast-hidden-screen-cast-client",
++                                 area, check1, check2,
++                                 NULL);
++  meta_wait_test_process (subprocess);
++}
++
++static void
++meta_test_screencast_mapped_hidden_window_clone (void)
++{
++  MetaWaylandTestClient *clients[2];
++  MetaWindow *hidden;
++  MetaWindow *visible;
++  ClutterActor *hidden_clone;
++  ClutterActor *visible_clone;
++  MtkRectangle clone_rect;
++  MtkRectangle rect;
++  float stage_width, stage_height;
++  int clone_y;
++
++  wait_for_no_windows ();
++
++  clients[0] = launch_window ("hidden", HIDDEN_APP_ID, "ffff0000", "100x100",
++                              NULL, &hidden);
++  clients[1] = launch_window ("visible", VISIBLE_APP_ID, "ff00ff00",
++                              "100x100", NULL, &visible);
++  g_assert_true (hidden->hide_from_screencast);
++
++  clutter_actor_get_size (get_stage (), &stage_width, &stage_height);
++  clone_y = (int) stage_height - 100;
++
++  hidden_clone = add_clone (hidden, 0.0f, (float) clone_y);
++  visible_clone = add_clone (visible, stage_width - 100.0f, (float) clone_y);
++
++  g_assert_true (clutter_actor_is_mapped (CLUTTER_ACTOR (meta_window_actor_from_window (hidden))));
++  clone_rect = MTK_RECTANGLE_INIT (0, clone_y, 100, 100);
++  meta_window_get_frame_rect (hidden, &rect);
++  g_assert_false (mtk_rectangle_overlap (&rect, &clone_rect));
++  meta_window_get_frame_rect (visible, &rect);
++  g_assert_false (mtk_rectangle_overlap (&rect, &clone_rect));
++
++  wait_for_stage_paint ();
++
++  check_area_stream (0, clone_y, BACKGROUND_RGB);
++  check_area_stream ((int) stage_width - 100, clone_y, LOWER_RGB);
++
++  clutter_actor_destroy (hidden_clone);
++  clutter_actor_destroy (visible_clone);
++
++  finish_clients (clients, G_N_ELEMENTS (clients), FALSE);
++}
++
++static void
++init_tests (void)
++{
++  g_test_add_func ("/backends/native/screencast-hidden/window-below",
++                   meta_test_screencast_hidden_window_below);
++  g_test_add_func ("/backends/native/screencast-hidden/window-below-visible-cover",
++                   meta_test_screencast_visible_window_below);
++  g_test_add_func ("/backends/native/screencast-hidden/clone",
++                   meta_test_screencast_hidden_window_clone);
++  g_test_add_func ("/backends/native/screencast-hidden/clone-offscreen-effect",
++                   meta_test_screencast_hidden_window_clone_offscreen_effect);
++  g_test_add_func ("/backends/native/screencast-hidden/clone-of-mapped-window",
++                   meta_test_screencast_mapped_hidden_window_clone);
++}
++
++static void
++on_before_tests (void)
++{
++  MetaWaylandCompositor *compositor =
++    meta_context_get_wayland_compositor (test_context);
++
++  test_driver = meta_wayland_test_driver_new (compositor);
++}
++
++static void
++on_after_tests (void)
++{
++  g_clear_object (&test_driver);
++}
++
++int
++main (int    argc,
++      char **argv)
++{
++  g_autoptr (MetaContext) context = NULL;
++
++  context = meta_create_test_context (META_CONTEXT_TEST_TYPE_TEST,
++                                      (META_CONTEXT_TEST_FLAG_NO_X11 |
++                                       META_CONTEXT_TEST_FLAG_TEST_CLIENT |
++                                       META_CONTEXT_TEST_FLAG_NO_ANIMATIONS));
++  g_assert_true (meta_context_configure (context, &argc, &argv, NULL));
++  meta_context_test_set_background_color (META_CONTEXT_TEST (context),
++                                          COGL_COLOR_INIT (0, 0, 255, 255));
++
++  test_context = context;
++
++  init_tests ();
++
++  g_signal_connect (context, "before-tests",
++                    G_CALLBACK (on_before_tests), NULL);
++  g_signal_connect (context, "after-tests",
++                    G_CALLBACK (on_after_tests), NULL);
++
++  return meta_context_test_run_tests (META_CONTEXT_TEST (context),
++                                      META_TEST_RUN_FLAG_NONE);
++}
+diff --git a/src/tests/wayland-test-clients/screencast-hidden-client.c b/src/tests/wayland-test-clients/screencast-hidden-client.c
+new file mode 100644
+index 0000000000..8f9a965856
+--- /dev/null
++++ b/src/tests/wayland-test-clients/screencast-hidden-client.c
+@@ -0,0 +1,98 @@
++/*
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License as
++ * published by the Free Software Foundation; either version 2 of the
++ * License, or (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, see <http://www.gnu.org/licenses/>.
++ */
++
++/*
++ * Usage: screencast-hidden-client TITLE APP_ID COLOR SIZE [COLOR2]
++ *
++ * COLOR and COLOR2 are hex ARGB values, SIZE is "fullscreen" or WIDTHxHEIGHT.
++ * Fullscreen is requested only after the window is mapped. Emits sync point 0
++ * once the opaque buffer is committed at its final size. On sync
++ * event 0 it repaints with COLOR2 (if given), emits sync point 1 and waits for
++ * sync event 1; otherwise it exits.
++ */
++
++#include "config.h"
++
++#include <glib.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <wayland-client.h>
++
++#include "wayland-test-client-utils.h"
++
++static uint32_t
++parse_color (const char *string)
++{
++  return (uint32_t) g_ascii_strtoull (string, NULL, 16);
++}
++
++int
++main (int    argc,
++      char **argv)
++{
++  g_autoptr (WaylandDisplay) display = NULL;
++  g_autoptr (WaylandSurface) surface = NULL;
++  const char *title;
++  const char *app_id;
++  uint32_t color;
++  gboolean fullscreen;
++  int width = 100;
++  int height = 100;
++
++  g_assert_cmpint (argc, >=, 5);
++
++  title = argv[1];
++  app_id = argv[2];
++  color = parse_color (argv[3]);
++  fullscreen = g_strcmp0 (argv[4], "fullscreen") == 0;
++  if (!fullscreen)
++    g_assert_cmpint (sscanf (argv[4], "%dx%d", &width, &height), ==, 2);
++
++  display = wayland_display_new (WAYLAND_DISPLAY_CAPABILITY_TEST_DRIVER);
++  surface = wayland_surface_new (display, title, width, height, color);
++  xdg_toplevel_set_app_id (surface->xdg_toplevel, app_id);
++  if (!fullscreen)
++    wayland_surface_fixate_size (surface);
++  wl_surface_commit (surface->wl_surface);
++
++  wait_for_window_configured (display, surface);
++
++  if (fullscreen)
++    {
++      xdg_toplevel_set_fullscreen (surface->xdg_toplevel, NULL);
++      while (!wayland_surface_has_state (surface,
++                                         XDG_TOPLEVEL_STATE_FULLSCREEN))
++        wayland_display_dispatch (display);
++    }
++  g_assert_cmpint (wl_display_roundtrip (display->display), !=, -1);
++  test_driver_sync_point (display->test_driver, 0, NULL);
++
++  wait_for_sync_event (display, 0);
++
++  if (argc > 5)
++    {
++      surface->color = parse_color (argv[5]);
++      draw_surface (display, surface->wl_surface,
++                    surface->width, surface->height,
++                    surface->color);
++      wl_surface_commit (surface->wl_surface);
++      g_assert_cmpint (wl_display_roundtrip (display->display), !=, -1);
++      test_driver_sync_point (display->test_driver, 1, NULL);
++
++      wait_for_sync_event (display, 1);
++    }
++
++  return EXIT_SUCCESS;
++}

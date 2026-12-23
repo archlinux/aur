@@ -1,0 +1,97 @@
+diff --git a/src/wayland/meta-wayland-actor-surface.c b/src/wayland/meta-wayland-actor-surface.c
+index fc59c39567..939854f2e0 100644
+--- a/src/wayland/meta-wayland-actor-surface.c
++++ b/src/wayland/meta-wayland-actor-surface.c
+@@ -19,13 +19,19 @@
+ 
+ #include "config.h"
+ 
++#include <string.h>
++
+ #include "wayland/meta-wayland-actor-surface.h"
+ 
+ #include "backends/meta-backend-private.h"
+ #include "backends/meta-logical-monitor-private.h"
+ #include "compositor/meta-surface-actor-wayland.h"
++#include "meta/display.h"
+ #include "compositor/meta-window-actor-wayland.h"
+ #include "wayland/meta-wayland-buffer.h"
++#include "wayland/meta-wayland-private.h"
++#include "wayland/meta-wayland-pointer.h"
++#include "wayland/meta-wayland-seat.h"
+ #include "wayland/meta-wayland-surface-private.h"
+ #include "wayland/meta-wayland-transaction.h"
+ #include "wayland/meta-window-wayland.h"
+@@ -243,7 +249,71 @@ meta_wayland_actor_surface_real_sync_actor_state (MetaWaylandActorSurface *actor
+   if (!META_IS_XWAYLAND_SURFACE (surface_role))
+ #endif
+   {
+-    if (surface->input_region)
++    MetaWaylandSurface *toplevel = meta_wayland_surface_get_toplevel (surface);
++    MetaWindow *toplevel_window =
++      toplevel ? meta_wayland_surface_get_window (toplevel) : NULL;
++    const char *wm_class =
++      toplevel_window ? meta_window_get_wm_class (toplevel_window) : NULL;
++
++    if (wm_class && strstr (wm_class, "io.github.sidepanel") &&
++        toplevel && toplevel->input_region)
++      {
++        g_autoptr (MtkRegion) input_region = NULL;
++        MtkRegion *prev_region;
++
++        input_region = mtk_region_copy (toplevel->input_region);
++        mtk_region_intersect_rectangle (input_region, &surface_rect);
++        meta_surface_actor_set_input_region (surface_actor, input_region);
++
++        /* this runs on every actor-state sync (every streamed frame), but the region
++           only changes on a focus toggle or a resize, so only react when it differs. */
++        prev_region = g_object_get_data (G_OBJECT (surface), "lma-input-region");
++        if (!prev_region || !mtk_region_equal (prev_region, input_region))
++          {
++            g_object_set_data_full (G_OBJECT (surface), "lma-input-region",
++                                    mtk_region_copy (input_region),
++                                    (GDestroyNotify) mtk_region_unref);
++
++            if (surface->compositor && surface->compositor->seat &&
++                surface->compositor->seat->pointer)
++              meta_wayland_pointer_invalidate_focus (surface->compositor->seat->pointer);
++
++            /* when the overlay turns fully click-through (focus off or the ask-pill
++               closed) while it still holds the keyboard, hand focus back to the window
++               that actually had it before: the most-recently-used window other than the
++               overlay that is still showing. meta_workspace_focus_default_window picks by
++               monitor/pointer, not MRU, and a single active workspace leaves out windows
++               on another monitor's workspace (independent-workspaces), so walk the global
++               MRU and skip hidden ones instead. */
++            if (mtk_region_is_empty (input_region))
++              {
++                MetaDisplay *display = meta_window_get_display (toplevel_window);
++
++                if (meta_display_get_focus_window (display) == toplevel_window)
++                  {
++                    GList *mru =
++                      meta_display_get_tab_list (display, META_TAB_LIST_NORMAL, NULL);
++                    GList *l;
++
++                    for (l = mru; l; l = l->next)
++                      {
++                        MetaWindow *candidate = l->data;
++
++                        if (candidate == toplevel_window ||
++                            meta_window_is_hidden (candidate))
++                          continue;
++
++                        meta_window_focus (candidate,
++                                           meta_display_get_current_time (display));
++                        break;
++                      }
++
++                    g_list_free (mru);
++                  }
++              }
++          }
++      }
++    else if (surface->input_region)
+       {
+         g_autoptr (MtkRegion) input_region = NULL;
+ 

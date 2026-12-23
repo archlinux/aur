@@ -1,0 +1,67 @@
+diff --git a/clutter/clutter/clutter-stage-private.h b/clutter/clutter/clutter-stage-private.h
+index bb9141ccf7..a9a45df5cf 100644
+--- a/clutter/clutter/clutter-stage-private.h
++++ b/clutter/clutter/clutter-stage-private.h
+@@ -147,6 +147,7 @@ GPtrArray * clutter_stage_get_active_gestures_array (ClutterStage *self);
+ void clutter_stage_update_device_for_event (ClutterStage *stage,
+                                             ClutterEvent *event);
+ 
++CLUTTER_EXPORT
+ void clutter_stage_update_devices_in_view (ClutterStage     *stage,
+                                            ClutterStageView *view);
+ 
+diff --git a/src/wayland/meta-wayland-pointer.c b/src/wayland/meta-wayland-pointer.c
+index 409d31157e..1f83a8f625 100644
+--- a/src/wayland/meta-wayland-pointer.c
++++ b/src/wayland/meta-wayland-pointer.c
+@@ -52,6 +52,8 @@
+ #include "backends/meta-cursor-tracker-private.h"
+ #include "backends/meta-cursor-xcursor.h"
+ #include "clutter/clutter.h"
++#include "clutter/clutter-mutter.h"
++#include "clutter/clutter-stage-private.h"
+ #include "cogl/cogl.h"
+ #include "compositor/meta-surface-actor-wayland.h"
+ #include "meta/meta-cursor-tracker.h"
+@@ -352,6 +354,28 @@ sync_focus_surface (MetaWaylandPointer *pointer)
+   meta_wayland_input_invalidate_focus (input, CLUTTER_FOCUS (pointer->sprite));
+ }
+ 
++void
++meta_wayland_pointer_invalidate_focus (MetaWaylandPointer *pointer)
++{
++  MetaBackend *backend;
++  ClutterStage *stage;
++  GList *l;
++
++  if (!pointer)
++    return;
++
++  sync_focus_surface (pointer);
++
++  /* sync_focus_surface re-sends focus to whatever the cached pick holds, so with
++     a stationary cursor a just-changed input region is not noticed until the next
++     motion. force an immediate pick that ignores the cache, at the current
++     position, so the overlay becomes hoverable the moment it turns interactive. */
++  backend = backend_from_pointer (pointer);
++  stage = CLUTTER_STAGE (meta_backend_get_stage (backend));
++  for (l = clutter_stage_peek_stage_views (stage); l; l = l->next)
++    clutter_stage_update_devices_in_view (stage, l->data);
++}
++
+ static void
+ meta_wayland_pointer_send_frame (MetaWaylandPointer *pointer,
+ 				 struct wl_resource *resource)
+diff --git a/src/wayland/meta-wayland-pointer.h b/src/wayland/meta-wayland-pointer.h
+index 0c9ed1c1c8..25d17510c0 100644
+--- a/src/wayland/meta-wayland-pointer.h
++++ b/src/wayland/meta-wayland-pointer.h
+@@ -102,6 +102,8 @@ MetaWaylandSurface * meta_wayland_pointer_get_focus_surface (MetaWaylandPointer
+ void meta_wayland_pointer_focus_surface (MetaWaylandPointer *pointer,
+                                          MetaWaylandSurface *surface);
+ 
++void meta_wayland_pointer_invalidate_focus (MetaWaylandPointer *pointer);
++
+ MetaWaylandSurface * meta_wayland_pointer_get_implicit_grab_surface (MetaWaylandPointer *pointer);
+ 
+ MetaWaylandPointerClient * meta_wayland_pointer_get_focus_client (MetaWaylandPointer *pointer);

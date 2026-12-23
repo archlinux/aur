@@ -1,0 +1,479 @@
+diff --git a/clutter/clutter/clutter-paint-context.h b/clutter/clutter/clutter-paint-context.h
+index 321c86ee47..ae1fdbbd59 100644
+--- a/clutter/clutter/clutter-paint-context.h
++++ b/clutter/clutter/clutter-paint-context.h
+@@ -34,6 +34,7 @@ typedef enum _ClutterPaintFlag
+   CLUTTER_PAINT_FLAG_NO_CURSORS = 1 << 0,
+   CLUTTER_PAINT_FLAG_FORCE_CURSORS = 1 << 1,
+   CLUTTER_PAINT_FLAG_CLEAR = 1 << 2,
++  CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST = 1 << 3,
+ } ClutterPaintFlag;
+ 
+ #define CLUTTER_TYPE_PAINT_CONTEXT (clutter_paint_context_get_type ())
+diff --git a/src/backends/meta-stream-source-area.c b/src/backends/meta-stream-source-area.c
+index e44c4cc2cb..e2a9ef6f24 100644
+--- a/src/backends/meta-stream-source-area.c
++++ b/src/backends/meta-stream-source-area.c
+@@ -255,11 +255,16 @@ before_stage_painted (MetaStage        *stage,
+   MetaStreamSourceArea *source_area =
+     META_STREAM_SOURCE_AREA (user_data);
+   MetaStreamSource *source = META_STREAM_SOURCE (source_area);
++  MetaStream *stream = meta_stream_source_get_stream (source);
++  MtkRectangle area;
+ 
+   meta_stream_source_accumulate_damage (source,
+                                         META_STREAM_RECORD_FLAG_NONE,
+                                         redraw_clip);
+ 
++  meta_stream_area_get_area (META_STREAM_AREA (stream), &area);
++  meta_stream_source_sync_hidden_windows (source, &area);
++
+   if (source_area->maybe_record_idle_id)
+     return;
+ 
+@@ -470,10 +475,20 @@ meta_stream_source_area_record_to_buffer (MetaStreamSource      *source,
+   MetaStreamArea *area_stream = META_STREAM_AREA (stream);
+   MtkRectangle area;
+   float scale;
++  gboolean hide_windows;
++  g_autoptr (MtkRegion) full_damage = NULL;
+ 
+   meta_stream_area_get_area (area_stream, &area);
+   scale = meta_stream_area_get_scale (area_stream);
+ 
++  hide_windows = meta_stream_source_has_hidden_windows (source, &area);
++  if (hide_windows)
++    {
++      full_damage =
++        mtk_region_create_rectangle (&MTK_RECTANGLE_INIT (0, 0, width, height));
++      damage = full_damage;
++    }
++
+   return meta_stream_source_paint_to_buffer (source,
+                                              NULL, NULL,
+                                              &area, scale,
+@@ -481,6 +496,9 @@ meta_stream_source_area_record_to_buffer (MetaStreamSource      *source,
+                                              data,
+                                              COGL_PIXEL_FORMAT_ARGB32_NATIVE,
+                                              damage,
++                                             hide_windows ?
++                                             CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST :
++                                             CLUTTER_PAINT_FLAG_NONE,
+                                              error);
+ 
+ }
+@@ -497,10 +515,23 @@ meta_stream_source_area_record_to_framebuffer (MetaStreamSource      *source,
+   MtkRectangle area;
+   float scale;
+   ClutterPaintFlag paint_flags = CLUTTER_PAINT_FLAG_NONE;
++  g_autoptr (MtkRegion) full_damage = NULL;
+ 
+   meta_stream_area_get_area (area_stream, &area);
+   scale = meta_stream_area_get_scale (area_stream);
+ 
++  if (meta_stream_source_has_hidden_windows (source, &area))
++    {
++      MtkRectangle full_rect =
++        MTK_RECTANGLE_INIT (0, 0,
++                            cogl_framebuffer_get_width (framebuffer),
++                            cogl_framebuffer_get_height (framebuffer));
++
++      full_damage = mtk_region_create_rectangle (&full_rect);
++      damage = full_damage;
++      paint_flags |= CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST;
++    }
++
+   switch (meta_stream_get_cursor_mode (stream))
+     {
+     case META_STREAM_CURSOR_MODE_METADATA:
+diff --git a/src/backends/meta-stream-source-monitor.c b/src/backends/meta-stream-source-monitor.c
+index 63f4d82c9b..ee853da65e 100644
+--- a/src/backends/meta-stream-source-monitor.c
++++ b/src/backends/meta-stream-source-monitor.c
+@@ -201,9 +201,14 @@ before_stage_painted (MetaStage        *stage,
+   MetaStreamRecordResult record_result =
+     META_STREAM_RECORD_RESULT_RECORDED_NOTHING;
+   int64_t presentation_time_us;
++  MetaLogicalMonitor *logical_monitor;
+ 
+   meta_stream_source_accumulate_damage (source, flags, redraw_clip);
+ 
++  logical_monitor =
++    meta_monitor_get_logical_monitor (get_monitor (source_monitor));
++  meta_stream_source_sync_hidden_windows (source, &logical_monitor->rect);
++
+   if (source_monitor->maybe_record_idle_id)
+     return;
+ 
+@@ -566,6 +571,8 @@ meta_stream_source_monitor_record_to_buffer (MetaStreamSource      *source,
+   GList *outputs;
+   float scale;
+   ClutterColorState *color_state;
++  gboolean hide_windows;
++  g_autoptr (MtkRegion) full_damage = NULL;
+ 
+   monitor = get_monitor (source_monitor);
+   outputs = meta_monitor_get_outputs (monitor);
+@@ -576,7 +583,17 @@ meta_stream_source_monitor_record_to_buffer (MetaStreamSource      *source,
+   else
+     scale = 1.0;
+ 
+-  if (!outputs->next &&
++  hide_windows = meta_stream_source_has_hidden_windows (source,
++                                                        &logical_monitor->rect);
++  if (hide_windows)
++    {
++      full_damage =
++        mtk_region_create_rectangle (&MTK_RECTANGLE_INIT (0, 0, width, height));
++      damage = full_damage;
++    }
++
++  if (!hide_windows &&
++      !outputs->next &&
+       (paint_phase != META_STREAM_PAINT_PHASE_DETACHED ||
+        flags == META_STREAM_RECORD_FLAG_CURSOR_ONLY))
+     {
+@@ -600,6 +617,9 @@ meta_stream_source_monitor_record_to_buffer (MetaStreamSource      *source,
+                                              width, height, stride, data,
+                                              COGL_PIXEL_FORMAT_ARGB32_NATIVE,
+                                              damage,
++                                             hide_windows ?
++                                             CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST :
++                                             CLUTTER_PAINT_FLAG_NONE,
+                                              error);
+ }
+ 
+@@ -699,6 +719,8 @@ meta_stream_source_monitor_record_to_framebuffer (MetaStreamSource      *source,
+     meta_stream_source_get_color_state (source);
+   ClutterColorState *view_color_state;
+   ClutterColorState *output_color_state;
++  gboolean hide_windows;
++  g_autoptr (MtkRegion) full_damage = NULL;
+ 
+   monitor = get_monitor (source_monitor);
+   logical_monitor = meta_monitor_get_logical_monitor (monitor);
+@@ -709,6 +731,20 @@ meta_stream_source_monitor_record_to_framebuffer (MetaStreamSource      *source,
+   else
+     view_scale = 1.0;
+ 
++  hide_windows = meta_stream_source_has_hidden_windows (source,
++                                                        &logical_monitor_layout);
++  if (hide_windows)
++    {
++      MtkRectangle full_rect =
++        MTK_RECTANGLE_INIT (0, 0,
++                            cogl_framebuffer_get_width (framebuffer),
++                            cogl_framebuffer_get_height (framebuffer));
++
++      full_damage = mtk_region_create_rectangle (&full_rect);
++      damage = full_damage;
++      goto stage_paint;
++    }
++
+   if (paint_phase == META_STREAM_PAINT_PHASE_DETACHED)
+     goto stage_paint;
+ 
+@@ -808,6 +844,9 @@ stage_paint:
+       g_autoptr (ClutterColorState) blending_color_state = NULL;
+       gboolean force_linear;
+ 
++      if (hide_windows)
++        paint_flags |= CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST;
++
+       switch (meta_stream_get_cursor_mode (stream))
+         {
+         case META_STREAM_CURSOR_MODE_METADATA:
+diff --git a/src/backends/meta-stream-source-virtual.c b/src/backends/meta-stream-source-virtual.c
+index d97213362e..6a0f5424ac 100644
+--- a/src/backends/meta-stream-source-virtual.c
++++ b/src/backends/meta-stream-source-virtual.c
+@@ -410,6 +410,7 @@ meta_stream_source_virtual_record_to_buffer (MetaStreamSource      *source,
+                                              width, height, stride, data,
+                                              COGL_PIXEL_FORMAT_ARGB32_NATIVE,
+                                              damage,
++                                             CLUTTER_PAINT_FLAG_NONE,
+                                              error);
+ }
+ 
+diff --git a/src/backends/meta-stream-source.c b/src/backends/meta-stream-source.c
+index 263a05d4e3..bfe364a0c0 100644
+--- a/src/backends/meta-stream-source.c
++++ b/src/backends/meta-stream-source.c
+@@ -42,7 +42,12 @@
+ #include <drm_fourcc.h>
+ 
+ #include "backends/meta-stream.h"
++#include "compositor/meta-window-actor-private.h"
+ #include "core/meta-fraction.h"
++#include "core/window-private.h"
++#include "meta/compositor.h"
++#include "meta/display.h"
++#include "meta/meta-context.h"
+ 
+ #include "backends/native/meta-device-pool.h"
+ #include "backends/native/meta-drm-buffer.h"
+@@ -138,6 +143,8 @@ typedef struct _MetaStreamSourcePrivate
+   gboolean uses_dma_bufs;
+   GHashTable *dmabuf_handles;
+ 
++  gboolean had_hidden_windows;
++
+   /* Keys: File descriptors
+    * Values: MetaDrmTimeline object pointers
+    *
+@@ -541,6 +548,7 @@ meta_stream_source_paint_to_buffer (MetaStreamSource   *source,
+                                     uint8_t            *data,
+                                     CoglPixelFormat     format,
+                                     MtkRegion          *damage,
++                                    ClutterPaintFlag    extra_paint_flags,
+                                     GError            **error)
+ {
+   MetaStream *stream = meta_stream_source_get_stream (source);
+@@ -556,7 +564,7 @@ meta_stream_source_paint_to_buffer (MetaStreamSource   *source,
+   MtkRectangle extents;
+   int bpp;
+ 
+-  paint_flags = CLUTTER_PAINT_FLAG_NONE;
++  paint_flags = extra_paint_flags;
+   switch (meta_stream_get_cursor_mode (stream))
+     {
+     case META_STREAM_CURSOR_MODE_METADATA:
+@@ -612,6 +620,77 @@ meta_stream_source_paint_to_buffer (MetaStreamSource   *source,
+   return TRUE;
+ }
+ 
++static gboolean
++is_window_actor_hidden_in_area (MetaWindowActor       *window_actor,
++                                const graphene_rect_t *area_rect)
++{
++  ClutterActor *actor = CLUTTER_ACTOR (window_actor);
++  MetaWindow *window = meta_window_actor_get_meta_window (window_actor);
++  graphene_rect_t extents;
++
++  if (!window || !window->hide_from_screencast)
++    return FALSE;
++
++  if (!clutter_actor_is_mapped (actor))
++    return FALSE;
++
++  clutter_actor_get_transformed_extents (actor, &extents);
++
++  return graphene_rect_intersection (&extents, area_rect, NULL);
++}
++
++gboolean
++meta_stream_source_has_hidden_windows (MetaStreamSource   *source,
++                                       const MtkRectangle *area)
++{
++  MetaStream *stream = meta_stream_source_get_stream (source);
++  MetaBackend *backend = meta_stream_get_backend (stream);
++  MetaContext *context = meta_backend_get_context (backend);
++  MetaDisplay *display = meta_context_get_display (context);
++  MetaCompositor *compositor;
++  graphene_rect_t area_rect;
++  GList *l;
++
++  if (!display)
++    return FALSE;
++
++  compositor = meta_display_get_compositor (display);
++  if (!compositor)
++    return FALSE;
++
++  area_rect = mtk_rectangle_to_graphene_rect (area);
++
++  for (l = meta_compositor_get_window_actors (compositor); l; l = l->next)
++    {
++      if (is_window_actor_hidden_in_area (l->data, &area_rect))
++        return TRUE;
++    }
++
++  return FALSE;
++}
++
++gboolean
++meta_stream_source_sync_hidden_windows (MetaStreamSource   *source,
++                                        const MtkRectangle *area)
++{
++  MetaStreamSourcePrivate *priv =
++    meta_stream_source_get_instance_private (source);
++  gboolean has_hidden_windows;
++
++  has_hidden_windows = meta_stream_source_has_hidden_windows (source, area);
++
++  if (has_hidden_windows || priv->had_hidden_windows)
++    {
++      meta_stream_source_accumulate_damage (source,
++                                            META_STREAM_RECORD_FLAG_NONE,
++                                            NULL);
++    }
++
++  priv->had_hidden_windows = has_hidden_windows;
++
++  return has_hidden_windows;
++}
++
+ static gboolean
+ meta_stream_source_record_to_buffer (MetaStreamSource      *source,
+                                      MetaStreamRecordFlag   flags,
+diff --git a/src/backends/meta-stream-source.h b/src/backends/meta-stream-source.h
+index dc1dc40039..924b85c673 100644
+--- a/src/backends/meta-stream-source.h
++++ b/src/backends/meta-stream-source.h
+@@ -169,8 +169,15 @@ gboolean meta_stream_source_paint_to_buffer (MetaStreamSource   *source,
+                                              uint8_t            *data,
+                                              CoglPixelFormat     format,
+                                              MtkRegion          *damage,
++                                             ClutterPaintFlag    extra_paint_flags,
+                                              GError            **error);
+ 
++gboolean meta_stream_source_has_hidden_windows (MetaStreamSource   *source,
++                                                const MtkRectangle *area);
++
++gboolean meta_stream_source_sync_hidden_windows (MetaStreamSource   *source,
++                                                 const MtkRectangle *area);
++
+ gboolean meta_stream_source_draw_cursor_into (MetaStreamSource         *source,
+                                               CoglTexture              *cursor_texture,
+                                               int                       width,
+diff --git a/src/compositor/meta-window-group.c b/src/compositor/meta-window-group.c
+index baa4d9a23e..2d07a8eb0f 100644
+--- a/src/compositor/meta-window-group.c
++++ b/src/compositor/meta-window-group.c
+@@ -6,7 +6,9 @@
+ 
+ #include "clutter/clutter-mutter.h"
+ #include "compositor/meta-cullable.h"
++#include "compositor/meta-window-actor-private.h"
+ #include "compositor/meta-window-group-private.h"
++#include "core/window-private.h"
+ 
+ struct _MetaWindowGroupClass
+ {
+@@ -46,6 +48,36 @@ cullable_iface_init (MetaCullableInterface *iface)
+   iface->cull_redraw_clip = meta_window_group_cull_redraw_clip;
+ }
+ 
++static gboolean
++is_hidden_from_screencast (ClutterActor *child)
++{
++  MetaWindow *window;
++
++  if (!META_IS_WINDOW_ACTOR (child))
++    return FALSE;
++
++  window = meta_window_actor_get_meta_window (META_WINDOW_ACTOR (child));
++
++  return window && window->hide_from_screencast;
++}
++
++static void
++paint_children_for_screencast (ClutterActor        *actor,
++                               ClutterPaintContext *paint_context)
++{
++  ClutterActorIter iter;
++  ClutterActor *child;
++
++  clutter_actor_iter_init (&iter, actor);
++  while (clutter_actor_iter_next (&iter, &child))
++    {
++      if (is_hidden_from_screencast (child))
++        continue;
++
++      clutter_actor_paint (child, paint_context);
++    }
++}
++
+ static void
+ meta_window_group_paint (ClutterActor        *actor,
+                          ClutterPaintContext *paint_context)
+@@ -58,6 +90,13 @@ meta_window_group_paint (ClutterActor        *actor,
+   g_autoptr (MtkRegion) clip_region = NULL;
+   graphene_matrix_t stage_to_actor;
+ 
++  if (clutter_paint_context_get_paint_flags (paint_context) &
++      CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST)
++    {
++      paint_children_for_screencast (actor, paint_context);
++      return;
++    }
++
+   redraw_clip = clutter_paint_context_get_redraw_clip (paint_context);
+   if (!redraw_clip)
+     goto fail;
+diff --git a/src/core/window-private.h b/src/core/window-private.h
+index 00abadac7f..a3fc2ec9c3 100644
+--- a/src/core/window-private.h
++++ b/src/core/window-private.h
+@@ -508,6 +508,8 @@ struct _MetaWindow
+   guint skip_pager : 1;
+   guint skip_from_window_list : 1;
+ 
++  guint hide_from_screencast : 1;
++
+   /* TRUE if client set these */
+   guint wm_state_above : 1;
+   guint wm_state_below : 1;
+diff --git a/src/x11/atomnames.h b/src/x11/atomnames.h
+index ef41f1cbcd..cdf493d406 100644
+--- a/src/x11/atomnames.h
++++ b/src/x11/atomnames.h
+@@ -181,6 +181,7 @@ item(_NET_WM_FRAME_TIMINGS)
+ item(_NET_WM_WINDOW_OPACITY)
+ item(_NET_WM_WINDOW_TAG)
+ item(_NET_RESTACK_WINDOW)
++item(_LMA_HIDE_FROM_SCREENCAST)
+ 
+ /* eof atomnames.h */
+ 
+diff --git a/src/x11/window-props.c b/src/x11/window-props.c
+index 5cefc0dd17..9232e66de6 100644
+--- a/src/x11/window-props.c
++++ b/src/x11/window-props.c
+@@ -44,6 +44,7 @@
+ #include <string.h>
+ 
+ #include "compositor/compositor-private.h"
++#include "compositor/meta-window-actor-private.h"
+ #include "core/meta-window-config-private.h"
+ #include "core/meta-workspace-manager-private.h"
+ #include "core/util-private.h"
+@@ -1594,6 +1595,30 @@ reload_window_opacity (MetaWindow    *window,
+   meta_window_set_opacity (window, opacity);
+ }
+ 
++static void
++reload_lma_hide_from_screencast (MetaWindow    *window,
++                                 MetaPropValue *value,
++                                 gboolean       initial)
++{
++  MetaWindowActor *window_actor;
++  gboolean hide = FALSE;
++
++  if (value->type != META_PROP_VALUE_INVALID)
++    hide = value->v.cardinal != 0;
++
++  if (window->hide_from_screencast == hide)
++    return;
++
++  window->hide_from_screencast = hide;
++
++  meta_topic (META_DEBUG_X11, "Window %s is %s from screencasts",
++              window->desc, hide ? "hidden" : "no longer hidden");
++
++  window_actor = meta_window_actor_from_window (window);
++  if (window_actor)
++    clutter_actor_queue_redraw (CLUTTER_ACTOR (window_actor));
++}
++
+ static void
+ reload_fullscreen_monitors (MetaWindow    *window,
+                             MetaPropValue *value,
+@@ -1731,6 +1756,7 @@ meta_x11_display_init_window_prop_hooks (MetaX11Display *x11_display)
+     { x11_display->atom__NET_WM_WINDOW_OPACITY, META_PROP_VALUE_CARDINAL, reload_window_opacity, LOAD_INIT | INCLUDE_OR },
+     { x11_display->atom__NET_WM_WINDOW_TAG,    META_PROP_VALUE_STRING, reload_toplevel_tag, LOAD_INIT },
+     { x11_display->atom__NET_WM_FULLSCREEN_MONITORS, META_PROP_VALUE_CARDINAL_LIST, reload_fullscreen_monitors, LOAD_INIT | INIT_ONLY },
++    { x11_display->atom__LMA_HIDE_FROM_SCREENCAST, META_PROP_VALUE_CARDINAL, reload_lma_hide_from_screencast, LOAD_INIT | INCLUDE_OR },
+     { 0 },
+   };
+   MetaWindowPropHooks *table;

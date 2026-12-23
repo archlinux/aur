@@ -1,0 +1,24 @@
+diff --git a/clutter/clutter/clutter-stage.c b/clutter/clutter/clutter-stage.c
+index 055d02ef9e..2ac482e161 100644
+--- a/clutter/clutter/clutter-stage.c
++++ b/clutter/clutter/clutter-stage.c
+@@ -2788,7 +2788,8 @@ clutter_stage_paint_to_buffer (ClutterStage        *stage,
+   clutter_stage_paint_to_framebuffer (stage, framebuffer,
+                                       rect, scale,
+                                       color_state,
+-                                      paint_flags);
++                                      paint_flags |
++                                      CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST);
+ 
+   bitmap = cogl_bitmap_new_for_data (cogl_context,
+                                      texture_width, texture_height,
+@@ -2862,7 +2863,8 @@ clutter_stage_paint_to_content (ClutterStage        *stage,
+   clutter_stage_paint_to_framebuffer (stage, framebuffer,
+                                       rect, scale,
+                                       color_state,
+-                                      paint_flags);
++                                      paint_flags |
++                                      CLUTTER_PAINT_FLAG_NO_HIDDEN_FROM_SCREENCAST);
+ 
+   return clutter_texture_content_new_from_texture (cogl_offscreen_get_texture (offscreen),
+                                                    NULL);

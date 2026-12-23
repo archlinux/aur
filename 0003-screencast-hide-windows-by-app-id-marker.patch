@@ -1,0 +1,27 @@
+diff --git a/src/core/window.c b/src/core/window.c
+index fb2e011c13..9abe34b4a2 100644
+--- a/src/core/window.c
++++ b/src/core/window.c
+@@ -6564,6 +6564,9 @@ meta_window_begin_grab_op (MetaWindow       *window,
+ MetaStackLayer
+ meta_window_get_default_layer (MetaWindow *window)
+ {
++  if (window->res_class && strstr (window->res_class, "io.github.sidepanel"))
++    return META_LAYER_TOP;
++
+   if (window->wm_state_below)
+     return META_LAYER_BOTTOM;
+   else if (window->wm_state_above && !meta_window_is_maximized (window))
+@@ -7664,6 +7667,12 @@ meta_window_set_wm_class (MetaWindow *window,
+ 
+   if (class_changed || name_changed)
+     g_object_notify_by_pspec (G_OBJECT (window), obj_props[PROP_WM_CLASS]);
++
++  if (wm_class && strstr (wm_class, "io.github.sidepanel"))
++    {
++      window->hide_from_screencast = TRUE;
++      window->skip_from_window_list = TRUE;
++    }
+ }
+ 
+ void
