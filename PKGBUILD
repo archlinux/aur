@@ -1,8 +1,8 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/zellij-no-mouse-resize-bin
 pkgname=zellij-no-mouse-resize-bin
-pkgver=0.46.1.r1
-pkgrel=2
+pkgver=0.46.2.r1
+pkgrel=1
 pkgdesc=Zellij\ with\ advanced_mouse_actions\ also\ gating\ pane\ mouse\ resize
 arch=(x86_64 )
 url=https://zellij.dev
@@ -17,8 +17,8 @@ conflicts=(zellij zellij-bin zellij-git zellij-no-mouse-resize )
 validpgpkeys=()
 
 source=()
-sha256sums_x86_64=('956117e652c99a2f81d9d4f44b8b3ab260a4abdc61046a93d8969c2cdabd34ba')
-source_x86_64=(zellij-no-mouse-resize-bin-0.46.1.r1-x86_64.tar.gz::https://github.com/theorangeguo/aur-packages/releases/download/zellij-no-mouse-resize-bin-v0.46.1.r1/zellij-no-mouse-resize-bin-0.46.1.r1-x86_64-unknown-linux-gnu.tar.gz )
+sha256sums_x86_64=('b250d69a7fd0c2b34d97364179f1c4a09981fe82c283d218fba8ca42e3a585fd')
+source_x86_64=(zellij-no-mouse-resize-bin-0.46.2.r1-x86_64.tar.gz::https://github.com/theorangeguo/aur-packages/releases/download/zellij-no-mouse-resize-bin-v0.46.2.r1/zellij-no-mouse-resize-bin-0.46.2.r1-x86_64-unknown-linux-gnu.tar.gz )
 
 _binary_source_path=zellij
 _install_bin_path=/usr/bin/zellij
