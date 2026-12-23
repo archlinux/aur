@@ -2,7 +2,7 @@
 # pkgver is rewritten from the git tag by .github/workflows/release.yml.
 
 pkgname=archtoys
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="PowerToys-style tools for Linux: color picker, text extractor, screen ruler"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('tesseract: Text Extractor (Archtoys can also install it when you tu
             'tesseract-data-osd: lets Text Extractor find the writing system by itself')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Mujtaba1i/Archtoys/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0d1ea4b52a1d219c2cc637d310ead27f49e617d3e0f7bfcea9e4d351c0549f2c')
+sha256sums=('02073d9f1832476423ff3bf170e3938ccab276d5a6f797080ebbbdee9f6026cc')
 
 prepare() {
   cd "Archtoys-${pkgver}"
@@ -27,6 +27,9 @@ build() {
   cd "Archtoys-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  # No unwind tables: panic = "abort" never unwinds, 1.3 MB smaller
+  # (30.03 MB -> 28.72 MB, see Cargo.toml)
+  export RUSTFLAGS="${RUSTFLAGS:-} -C force-unwind-tables=no"
   cargo build --frozen --release
 }
 
