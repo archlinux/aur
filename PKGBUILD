@@ -1,6 +1,6 @@
 # Maintainer: Wyrd Company <support@wyrd.company>
 pkgname='wyrwood-bin'
-pkgver='0.7.1'
+pkgver='0.7.2'
 pkgrel=1
 pkgdesc='Filtered SSH-agent endpoints for containers'
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ provides=('wyrwood')
 conflicts=('wyrwood')
 options=('!strip')
 install='wyrwood-bin.install'
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://repo.wyrd.foo/artifacts/wyrwood/0.7.1/wyrwood_0.7.1_linux_x86_64.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://repo.wyrd.foo/artifacts/wyrwood/0.7.1/wyrwood_0.7.1_linux_aarch64.tar.gz")
-sha256sums_x86_64=('9b2d7f7c883f93eeeaf03ad7d2905e51d599df38f6571b77f6b556e9ab5ea735')
-sha256sums_aarch64=('4d9360d24215221d57967bc57bc0756d610c75ddbedb070b67e10d5776655e91')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://repo.wyrd.foo/artifacts/wyrwood/0.7.2/wyrwood_0.7.2_linux_x86_64.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://repo.wyrd.foo/artifacts/wyrwood/0.7.2/wyrwood_0.7.2_linux_aarch64.tar.gz")
+sha256sums_x86_64=('347f9f100b45a8f7ddbd85215eccb98ad915e561f2bb5c757e48f4a741b3a00c')
+sha256sums_aarch64=('22643cb5c62e7e33fc6f7be6749c4b404b3e07bb31ac68973cd97daa36a3fd2c')
 
 package() {
   install -Dm755 "${srcdir}/wyrwood" "${pkgdir}/usr/bin/wyrwood"
