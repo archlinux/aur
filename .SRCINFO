@@ -1,6 +1,6 @@
 pkgbase = crown-nightly-bin
 	pkgdesc = A complete and cross-platform game engine designed for flexibility, performance, and fast-iterations.
-	pkgver = 0.66.0.r10165.gf68e88252
+	pkgver = 0.66.0.r10167.gfed418e62
 	pkgrel = 1
 	url = https://www.crownengine.org
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = crown-nightly-bin
 	depends = libx11
 	depends = libxrandr
 	options = !strip
-	source = crown-0.66.0-master-f68e88252-linux-x64.tar.gz::https://drive.usercontent.google.com/download?id=1WAWxGdjk5vCytAZrXdaWJtD5c0XSD9_Y&export=download&confirm=t
+	source = crown-0.66.0-master-fed418e62-linux-x64.tar.gz::https://drive.usercontent.google.com/download?id=1s07H_Vf4w6MpunSyCu30y_rfeE3cb7V4&export=download&confirm=t
 	source = crown.sh
-	sha256sums = a786d6192a9134f0d036eb0c592654111ecf239f3ccfe02e6e0b2de794a79737
+	sha256sums = 0c3bbc461f1988a77c250953466a08f85b9d356d978c7522370f46ccd56478ec
 	sha256sums = 514892dfc9ccfb0d83c847d459642186f532a527af9f46bdb1402218820f7062
 
 pkgname = crown-nightly-bin
