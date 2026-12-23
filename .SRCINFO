@@ -1,6 +1,6 @@
 pkgbase = python-mathparse
 	pkgdesc = A Python library for evaluating natural language mathematical equations.
-	pkgver = 0.2.9
+	pkgver = 0.2.12
 	pkgrel = 1
 	url = https://github.com/gunthercox/mathparse
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-mathparse
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	source = python-mathparse-0.2.9.tar.gz::https://github.com/gunthercox/mathparse/archive/refs/tags/0.2.9.tar.gz
-	sha512sums = 9b1073c505cb0cb8320612fede2a6e232681e8ecb76e89fed4eaa93807d3b0c0732f5e3ac130577fca2d3b3a00f7b6838295ab49c59e426516b3dae5d80dd15b
+	source = python-mathparse-0.2.12.tar.gz::https://github.com/gunthercox/mathparse/archive/refs/tags/0.2.12.tar.gz
+	sha512sums = b62371a1875548a181ae9fe9949c80b393cf9e49ebde27519def785d3e65ffb4b4e5978c283557206903c8e5d37930ee74d3498037fb6176fa0a765b5980e799
 
 pkgname = python-mathparse

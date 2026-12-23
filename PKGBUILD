@@ -3,7 +3,7 @@
 
 _name=mathparse
 pkgname=python-${_name}
-pkgver=0.2.9
+pkgver=0.2.12
 pkgrel=1
 pkgdesc="A Python library for evaluating natural language mathematical equations."
 arch=('any')
@@ -13,7 +13,7 @@ depends=('python')
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel')
 
 source=("$pkgname-$pkgver.tar.gz"::${url}/archive/refs/tags/${pkgver}.tar.gz)
-sha512sums=('9b1073c505cb0cb8320612fede2a6e232681e8ecb76e89fed4eaa93807d3b0c0732f5e3ac130577fca2d3b3a00f7b6838295ab49c59e426516b3dae5d80dd15b')
+sha512sums=('b62371a1875548a181ae9fe9949c80b393cf9e49ebde27519def785d3e65ffb4b4e5978c283557206903c8e5d37930ee74d3498037fb6176fa0a765b5980e799')
 
 build() {
   cd "${_name}-${pkgver}"
