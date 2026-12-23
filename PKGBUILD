@@ -2,12 +2,12 @@
 
 pkgname=herdr-core
 pkgver=0.1.23 # renovate: datasource=github-tags depName=herdrdev/herdr-core
-pkgrel=1
+pkgrel=2
 pkgdesc="Run programs and coding agents in terminals that stay alive after you leave"
 arch=('x86_64' 'aarch64')
 url='https://github.com/herdrdev/herdr-core'
 license=('Apache-2.0')
-depends=('libgcc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'zig')
 conflicts=('herbstluftwm' "$pkgname-bin" "$pkgname-git")
 
