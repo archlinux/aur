@@ -1,13 +1,13 @@
 pkgbase = inbx-bin
-	pkgdesc = inbx — modal-vim email client (binary release)
-	pkgver = 0.5.0
+	pkgdesc = Vim-modal, local-first email client for the terminal (binary release)
+	pkgver = 0.8.0
 	pkgrel = 1
-	url = https://inbx.kryptic.sh/
+	url = https://www.kryptic.sh/projects/inbx/
 	arch = x86_64
 	license = MIT
-	provides = inbx=0.5.0
+	provides = inbx=0.8.0
 	conflicts = inbx
-	source_x86_64 = inbx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/inbx/releases/download/v0.5.0/inbx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 21f63c40ffd214f2b425b82f427486b503241093a9f296a1aa279edabdd05d8a
+	source_x86_64 = inbx-v0.8.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/inbx/releases/download/v0.8.0/inbx-v0.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d9956448c8eedac4893147903d5e11194c7a58749caed0e2628eba10e64b639e
 
 pkgname = inbx-bin
