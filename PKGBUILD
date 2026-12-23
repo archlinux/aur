@@ -5,7 +5,10 @@
 
 pkgname=claude-desktop-extra
 pkgver=19.56994.1
-pkgrel=2
+pkgrel=3
+# Number of the GitHub release (the -N in its tag and tarball name). Separate
+# from pkgrel so a packaging-only pkgrel bump does not change the source URL.
+_upstreamrel=3
 pkgdesc="Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickjaja/claude-desktop-extra"
@@ -58,10 +61,14 @@ install="$pkgname.install"
 # claude-desktop/ (Electron runtime + resources/app.asar already patched + our CU
 # bridges under resources/), plus launcher/, icons/, and copyright. No separate
 # Electron zip source.
-source_x86_64=("claude-desktop-${pkgver}-${pkgrel}-linux.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.56994.1-2/claude-desktop-19.56994.1-2-linux.tar.gz")
-sha256sums_x86_64=('04657bef5a49175e1bfb1736b765a21ca57c65d0e52ef3ea420486b9fc0a0fec')
-source_aarch64=("claude-desktop-${pkgver}-${pkgrel}-linux-aarch64.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.56994.1-2/claude-desktop-19.56994.1-2-linux-aarch64.tar.gz")
-sha256sums_aarch64=('ca1530bd62dbe870b3da9fb0ac46af9cf8270e6ddfefc353e03e4ac5103f3695')
+# The release tag is v<pkgver> for the first release of a version and
+# v<pkgver>-<_upstreamrel> for a re-release; the tarball name always has the number.
+_tag="v${pkgver}"
+[[ $_upstreamrel == 1 ]] || _tag+="-${_upstreamrel}"
+source_x86_64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux.tar.gz")
+sha256sums_x86_64=('8929cfefd80c3da65cbd1bd769131cdfba0e6c321cba8fb52d9be8a08fd02e2e')
+source_aarch64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux-aarch64.tar.gz")
+sha256sums_aarch64=('d68afde9e16f13916ceba61410533e4a8615f1f0c473a90090d65f656ca8aeea')
 options=('!strip' '!emptydirs')
 
 package() {
@@ -89,16 +96,14 @@ package() {
     fi
 
     # Release stamp for the in-app update check: the release tag this package
-    # was built from (v<pkgver>, or v<pkgver>-<pkgrel> for a re-release, the tag
-    # scheme of our GitHub releases) and the package format, which picks the
+    # was built from (v<pkgver>, or v<pkgver>-<_upstreamrel> for a re-release, the
+    # tag scheme of our GitHub releases) and the package format, which picks the
     # README install section the "Update available" button opens. It sits in the
     # exe-adjacent resources/, next to app.asar (process.resourcesPath).
-    if [[ ! $pkgver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! $pkgrel =~ ^[1-9][0-9]*$ ]]; then
-        echo "ERROR: pkgver '$pkgver' / pkgrel '$pkgrel' not in X.Y.Z / N form - cannot write the release stamp" >&2
+    if [[ ! $pkgver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! $_upstreamrel =~ ^[1-9][0-9]*$ ]]; then
+        echo "ERROR: pkgver '$pkgver' / _upstreamrel '$_upstreamrel' not in X.Y.Z / N form - cannot write the release stamp" >&2
         return 1
     fi
-    local _tag="v$pkgver"
-    [ "$pkgrel" = 1 ] || _tag="v$pkgver-$pkgrel"
     printf '{"tag":"%s","format":"pacman"}\n' "$_tag" \
         > "$pkgdir/usr/lib/claude-desktop/resources/cdb-release.json"
     chmod 644 "$pkgdir/usr/lib/claude-desktop/resources/cdb-release.json"
