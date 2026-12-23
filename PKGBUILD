@@ -1,6 +1,6 @@
 # Maintainer: Neuwj <neuwj@linuxmail.org>
 pkgname=ftr
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=2
 pkgdesc="Generates a directory tree from the current folder and can copy the result to the clipboard"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL3')
 depends=('xclip' 'wl-clipboard' 'gcc-libs')
 makedepends=('cargo')
 source=("Foldertree-$pkgver.tar.gz::https://github.com/Neuwj-00/Foldertree/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('05812e4f9c434a4daa5de5d66cd8ba4e9bd28d5f78b3aa4065ec347b0f006c0f')
+sha256sums=('47be9c672a7a3e13051e0e4feca9cebe08607105403862ac77c1473023d5803e')
 
 build() {
   cd "Foldertree-$pkgver"
