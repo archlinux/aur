@@ -1,6 +1,6 @@
 pkgbase = opentubex-bin
 	pkgdesc = A highly customizable, privacy-focused desktop YouTube client
-	pkgver = 0.39.0
+	pkgver = 0.39.1
 	pkgrel = 1
 	url = https://opentubex.org
 	changelog = opentubex.changelog
@@ -23,9 +23,9 @@ pkgbase = opentubex-bin
 	provides = opentubex
 	conflicts = opentubex
 	options = !strip
-	source_x86_64 = opentubex-bin-0.39.0-amd64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.0-beta/opentubex_0.39.0_beta_amd64.deb
-	sha256sums_x86_64 = b3e7782b790b478ea2c4981af0e642c6e4dd8f4bdec645bcb43365ac2a5b68dc
-	source_aarch64 = opentubex-bin-0.39.0-arm64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.0-beta/opentubex_0.39.0_beta_arm64.deb
-	sha256sums_aarch64 = 7b64cbf7a68b0e7a45a8212622910dbe440a0518d7d48ec7d9810f3c9af4d532
+	source_x86_64 = opentubex-bin-0.39.1-amd64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex_0.39.1_beta_amd64.deb
+	sha256sums_x86_64 = 93f1636b7beba3e056ee897b511cc314cb218fb13ebca62d25f862b29efe258c
+	source_aarch64 = opentubex-bin-0.39.1-arm64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex_0.39.1_beta_arm64.deb
+	sha256sums_aarch64 = b43823693cb3befb68ef8f63d3738cc720e989b6322099355ee9640b65127d6c
 
 pkgname = opentubex-bin
