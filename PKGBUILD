@@ -2,9 +2,9 @@
 
 pkgname=3x-ui-xray-core
 pkgver=26.12.22
-pkgrel=1
+pkgrel=2
 pkgdesc="Xray, Penetrates Everything. Also the best v2ray-core (for *x-ui)"
-arch=(aarch64 armv7h i686 x86_64)
+arch=(aarch64 x86_64)
 url="https://github.com/XTLS/Xray-core"
 license=(MPL-2.0)
 depends=(glibc)
@@ -14,7 +14,6 @@ conflicts=(x-ui-xray-core)
 options=(!debug)
 install=$pkgname.install
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-sha256sums=('afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f')
 b2sums=('eeaa2aec3bc937ef8277b46ba0c776fe37a414b70aad0827221f3a7bd1b621d79048b5f60bd05f3dbfc67819f113fc5a97bd09d79cfb1fa2bfde2d72a76a1396')
 
 build() {
@@ -27,7 +26,7 @@ build() {
   export CGO_LDFLAGS=$LDFLAGS
   export CGO_ENABLED=1
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw -buildvcs=false"
-  go build -v -o build/$pkgname -ldflags="-linkmode=external -s -w -buildid= -extldflags=-Wl,-z,relro,-z,now" ./main
+  go build -v -o build/$pkgname -ldflags="-linkmode=external -s -w -buildid=" ./main
 }
 
 package() {
