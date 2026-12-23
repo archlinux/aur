@@ -17,6 +17,9 @@ makedepends=(
   'git'
   'nvm'
   'pnpm'
+  'rust'
+  'rust-wasm'
+  'wasm-pack'
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
@@ -59,6 +62,8 @@ build() {
   cd "${pkgname%-git}"
   export PNPM_HOME="$srcdir/pnpm-home"
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+  # Host makepkg RUSTFLAGS (e.g. -C target-cpu=native) strip wasm32 default features like reference-types
+  unset RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
   electronDist="/usr/lib/electron${_electronversion}"
   electronVer="$(sed s/^v// /usr/lib/electron${_electronversion}/version)"
   
