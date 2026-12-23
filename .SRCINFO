@@ -1,6 +1,6 @@
 pkgbase = python-pybase64
 	pkgdesc = Fast Base64 encoding/decoding in Python
-	pkgver = 1.5.3
+	pkgver = 1.5.4
 	pkgrel = 1
 	url = https://github.com/mayeut/pybase64
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = python-pybase64
 	provides = pybase64
 	options = !strip
 	options = !debug
-	source = pybase64-1.5.3::git+https://github.com/mayeut/pybase64.git#tag=v1.5.3
+	source = pybase64-1.5.4::git+https://github.com/mayeut/pybase64.git#tag=v1.5.4
 	source = git+https://github.com/aklomp/base64.git#commit=4de10e03ab451f7ff25ee4554e3e7c262e68e22e
 	sha256sums = SKIP
 	sha256sums = SKIP
