@@ -9,8 +9,8 @@
 # to parse it, and makechrootpkg runs two hooks outside the chroot.
 
 pkgname=aurcache-sandbox
-pkgver=0.6.0
-pkgrel=4
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="Landlock sandbox used by AURCache to confine PKGBUILD execution"
 arch=(x86_64 aarch64 armv7h)
 url="https://github.com/Lukas-Heiligenbrunner/AURCache"
@@ -20,10 +20,10 @@ makedepends=(cargo git)
 # See the aurcache-worker PKGBUILD: !lto is load-bearing for the vendored C in
 # aws-lc-sys and ring, and !strip because cargo does the stripping.
 options=(!strip !lto !debug)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
+sha256sums=('c1b0b75645bb03bd10ee35e10e14706e420bca7e15a1626b1e678870365e7f4d')
 
-_srcdir="AURCache-$pkgver"
+_srcdir="AURCache-$pkgname-v$pkgver"
 
 prepare() {
     cd "$_srcdir/backend"

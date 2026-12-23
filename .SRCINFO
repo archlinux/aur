@@ -1,7 +1,7 @@
 pkgbase = aurcache-sandbox
 	pkgdesc = Landlock sandbox used by AURCache to confine PKGBUILD execution
-	pkgver = 0.6.0
-	pkgrel = 4
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/Lukas-Heiligenbrunner/AURCache
 	arch = x86_64
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = aurcache-sandbox
 	options = !strip
 	options = !lto
 	options = !debug
-	source = aurcache-sandbox-0.6.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c
+	source = aurcache-sandbox-0.7.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/aurcache-sandbox-v0.7.0.tar.gz
+	sha256sums = c1b0b75645bb03bd10ee35e10e14706e420bca7e15a1626b1e678870365e7f4d
 
 pkgname = aurcache-sandbox
