@@ -1,7 +1,7 @@
 # Maintainer: lumexren <lumexren@gmail.com>
 
 pkgname=plasma-minimal-osd
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A clean, minimal, and bottom-aligned OSD replacement for KDE Plasma 6"
 arch=('x86_64' 'aarch64')
@@ -43,7 +43,7 @@ package() {
     install -Dm755 libplasmashell_osd.so "${qml_dest}/libplasmashell_osd.so"
 
     install -Dm644 /dev/stdin "${pkgdir}/usr/lib/environment.d/10-plasma-minimal-osd.conf" << 'ENVEOF'
-QML2_IMPORT_PATH=/usr/lib/plasma-minimal-osd/qt6/qml:${QML2_IMPORT_PATH}
+QML2_IMPORT_PATH=/usr/lib/plasma-minimal-osd/qt6/qml${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}
 ENVEOF
 
     install -Dm755 /dev/stdin "${pkgdir}/etc/profile.d/plasma-minimal-osd.sh" << 'SHREOF'

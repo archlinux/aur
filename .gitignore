@@ -1,4 +1,12 @@
+# Build artifacts
+*.o
+moc_*.cpp
+*.moc
+build/
 *.pkg.tar*
-src/
 pkg/
-plasma-minimal-osd/
+
+# Editor / OS files
+.DS_Store
+*~
+*.swp
