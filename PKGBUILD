@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=xtool
-pkgver=1.24.0
+pkgver=1.25.1
 pkgrel=1
 pkgdesc="Cross-platform Xcode replacement."
 arch=('x86_64')
@@ -21,54 +21,14 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/xtool-org/$pkgname/archive/refs/tags/$pkgver.tar.gz"
 )
-b2sums=('c9544ed07d204671f46df64cfa777d26a8d3e6f1fd5b7cbd32c55b954c5ae47cbbb6765493166bd5848582ffab5239a106d539b0888ba5e1b4fc437b84e87078')
+b2sums=('c6d72120906b922510b974a998b9acd1dbf10062913af882f7e446fcd021e481c2505ee8c87e1545d2708f0acfae4a29c51c4a78bebf8b6155047d551553991d')
 
 build() {
   cd "$pkgname-$pkgver"
 
-  # Find the compiler through PATH; swift-bin's installation layout may vary.
-  local swift_cmd swiftc_cmd
-  swift_cmd="$(command -v swift)"
-  swiftc_cmd="$(command -v swiftc)"
-  [[ -x "$swift_cmd" && -x "$swiftc_cmd" ]] || {
-    error "swift/swiftc are not available in PATH"
-  }
-  export SWIFT_EXEC="$swiftc_cmd"
-  export SWIFT_DRIVER_SWIFT_EXEC="$swiftc_cmd"
-
-  # swift-bin installs resources below the toolchain's runtime resource path;
-  # derive it so this works across swift-bin layout changes and architectures.
-  local swift_runtime_path
-  swift_runtime_path="$("$swiftc_cmd" -print-target-info | sed -n 's/.*"runtimeResourcePath"[[:space:]]*:[[:space:]]*"\([^\"]*\)".*/\1/p')"
-  [[ -n "$swift_runtime_path" ]] || {
-    error "could not determine Swift runtime resource path"
-  }
-  local swift_macros="$swift_runtime_path/host/plugins/libSwiftMacros.so"
-  [[ -f "$swift_macros" ]] || {
-    error "SwiftMacros plugin is missing: $swift_macros"
-  }
-  local swift_plugin_server="$swift_runtime_path/host/libSwiftInProcPluginServer.so"
-  [[ -f "$swift_plugin_server" ]] || {
-    error "Swift in-process plugin server is missing: $swift_plugin_server"
-  }
-
-  # Populate .build/checkouts before building.
-  "$swift_cmd" package resolve
-
-  # SwiftPM appends its own (unrelocated) plugin paths after -Xswiftc flags.
-  # Swift's driver appends this environment variable last, allowing the
-  # swift-bin paths to take precedence.
-  export ADDITIONAL_SWIFT_DRIVER_FLAGS="-in-process-plugin-server-path $swift_plugin_server -plugin-path $swift_runtime_path/host/plugins"
-
-  "$swift_cmd" build -c release --product xtool \
-    -Xswiftc -plugin-path \
-    -Xswiftc "$swift_runtime_path/host/plugins" \
-    -Xswiftc -load-plugin-library \
-    -Xswiftc "$swift_macros" \
-    -Xswiftc -in-process-plugin-server-path \
-    -Xswiftc "$swift_plugin_server" \
-    -Xswiftc -package-name \
-    -Xswiftc xtool
+  # Swift Build cannot locate swift-bin's relocated macro plugins reliably.
+  # Use SwiftPM's native engine, which discovers the installed toolchain paths.
+  XTOOL_VERSION="$pkgver" swift build --build-system native -c release --product xtool
 }
 
 package() {
