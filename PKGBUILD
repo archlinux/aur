@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 _pkgname=vacask
 pkgname="${_pkgname}-git"
-pkgver=0.3.4.r221.gcd714aa
+pkgver=0.4.r0.gbcba8f4
 pkgrel=1
 pkgdesc="Verilog-A Circuit Analysis Kernel is an analog circuit simulator"
 arch=(
@@ -94,39 +94,7 @@ check() {
     # For more information
     # Here we check whether that is the case, if not we skip the test
     local excluded_tests=(
-        # TODO: The following tests are dependent on experimental
-        # vacask build - Disable for now
-        "test_delay.sim"
-        "test_delayvar.sim"
-        "test_delayhb.sim"
-        "test_delayhbac.sim"
-        "test_behav.sim"
-        "test_behavexpr.sim"
-        "test_vacount.sim"
-        "test_varandom.sim"
-        "test_vadistunif.sim"
-        "test_vadistnormal.sim"
-        "test_vadistexp.sim"
-        "test_vadistpoisson.sim"
-        "test_vadistchi2.sim"
-        "test_vadistt.sim"
-        "test_vadisterlang.sim"
-        "test_vardistunif.sim"
-        "test_vardistnormal.sim"
-        "test_vardistexp.sim"
-        "test_vardistpoisson.sim"
-        "test_vardistchi2.sim"
-        "test_vardistt.sim"
-        "test_vardisterlang.sim"
-        "test_vaslew.sim"
-        "test_valastcross.sim"
-        "test_vatransition.sim"
-        "test_vaglobevt.sim"
-        "test_vasweepfin.sim"
-        "test_vadisc.sim"
-        "test_vanatures.sim"
         # TODO: Buggy test
-        "test_pac1.sim"
         "test_pnoise1.sim"
     )
 
