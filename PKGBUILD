@@ -1,13 +1,13 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=pear-music-bin
-pkgver=0.1+git130.7802552
+pkgver=0.1+git131.e860f09
 pkgrel=1
 pkgdesc='Independent Apple Music client for Wayland with live radio, music videos and local playback'
 arch=('x86_64')
 url='https://github.com/novesce/pear-music'
 license=('GPL-3.0-only' 'MIT' 'OFL-1.1' 'IJG' 'Zlib')
-depends=('ca-certificates' 'curl' 'dbus' 'ffmpeg' 'firefox' 'fontconfig' 'freetype2' 'fribidi'
-         'glibc' 'gnupg' 'harfbuzz' 'jansson' 'libpng'
+depends=('alsa-lib' 'ca-certificates' 'curl' 'dbus' 'ffmpeg' 'fontconfig' 'freetype2' 'fribidi'
+         'glibc' 'gnupg' 'gtk3' 'harfbuzz' 'jansson' 'libpng' 'libxtst'
          'libpulse' 'libxkbcommon' 'mpv' 'openssl-3' 'tar' 'vulkan-icd-loader' 'wayland' 'xz' 'zlib')
 optdepends=('vulkan-driver: render the interface on your GPU (Vulkan 1.4 with VK_EXT_descriptor_heap)'
             'pipewire: Auto Mix, stereo spatial effects and live meters'
@@ -23,15 +23,15 @@ provides=("pear-music=$pkgver")
 conflicts=('pear-music')
 options=('!strip' '!debug' 'docs')
 _deb="pear-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-7802552e0afb232656b40aa26ec0b928d41f4c87/$_deb")
-sha256sums=('9267fa044e7d29b6d7c4593e4f0635ada9bfbe961c02c045757a09c4316e2166')
+source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-e860f092b94b2429db083aad2e9ecb67c1eb9e04/$_deb")
+sha256sums=('20a6bad11fd1aa14bad08c1b9e9ea8751ec357d06c2905532214f06bc5ed2e9a')
 noextract=("$_deb")
 
 package() {
     set -o pipefail
     bsdtar -xOf "$srcdir/$_deb" data.tar.xz |
         bsdtar --no-same-owner --no-acls --no-xattrs --no-fflags -xf - -C "$pkgdir" \
-            ./usr/bin/pear-music ./usr/bin/pear-native ./usr/lib/pear-music ./usr/share/doc/pear-music \
+            ./usr/bin/pear-music ./usr/bin/pear-native ./usr/lib/pear-music ./usr/lib/systemd/user ./usr/share/doc/pear-music \
             ./usr/share/applications/pear-music.desktop ./usr/share/icons/hicolor || return 1
     local app="$pkgdir/usr/lib/pear-music" docs="$pkgdir/usr/share/doc/pear-music" binary
     for binary in pear-native pear-cider-worker pear-studio-worker pear-atmos; do
