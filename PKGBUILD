@@ -1,4 +1,4 @@
-# Maintainer: Dane Hobrecht <76x5l22l@anonaddy.me>
+# Maintainer: Dane Hobrecht <dhobrech@uci.edu>
 
 pkgname=shadowtube
 pkgver=1.1.5
