@@ -1,0 +1,19 @@
+pkgbase = gnome-shell-extension-universal-emoji-chooser-git
+	pkgdesc = Open the native GNOME emoji chooser in any application (git version)
+	pkgver = 1.0.1.r0.gb960c90
+	pkgrel = 1
+	url = https://github.com/madmoh/gnome-shell-extension-universal-emoji-chooser
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = gnome-shell
+	depends = gjs
+	depends = gtk4
+	depends = libadwaita
+	depends = at-spi2-core
+	provides = gnome-shell-extension-universal-emoji-chooser=1.0.1.r0.gb960c90
+	conflicts = gnome-shell-extension-universal-emoji-chooser
+	source = git+https://github.com/madmoh/gnome-shell-extension-universal-emoji-chooser.git#branch=main
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-universal-emoji-chooser-git
