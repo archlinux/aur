@@ -1,7 +1,7 @@
 # Maintainer: NickeyGod <niklass.schaeffer@gmail.com>
 
 pkgname=dockerman-ce-bin
-pkgver=6.4.3
+pkgver=6.4.4
 pkgrel=1
 pkgdesc="Lightweight Docker management UI built with Tauri and React"
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('dockerman')
 conflicts=('dockerman')
 options=('!strip')
 source=("Dockerman_${pkgver}_amd64.deb::https://github.com/ZingerLittleBee/dockerman.app/releases/download/app-v${pkgver}/Dockerman_${pkgver}_amd64.deb")
-sha256sums=('04861dadc087a7f1c799d41ffdccf7d60d482d99bda4f7ca60437b9b2269048f')
+sha256sums=('2d6826e2702d652a23285cc9499060b289466b6f616e12e0c6c48067f6e0717e')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
