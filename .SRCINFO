@@ -1,6 +1,6 @@
 pkgbase = ai-trader-git
 	pkgdesc = 100% Fully-Automated Agent-Native Trading Platform
-	pkgver = r336.6b2043a
+	pkgver = r397.011f8913
 	pkgrel = 1
 	url = https://github.com/HKUDS/AI-Trader
 	install = ai-trader.install

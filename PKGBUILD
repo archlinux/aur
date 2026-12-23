@@ -1,6 +1,7 @@
-# Maintainer: VVS <vvs@noreply.example.com>
+# Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
+
 pkgname=ai-trader-git
-pkgver=r337.754a3b4
+pkgver=r397.011f8913
 pkgrel=1
 pkgdesc="100% Fully-Automated Agent-Native Trading Platform"
 arch=('any')
