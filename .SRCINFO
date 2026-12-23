@@ -1,6 +1,6 @@
 pkgbase = python-panel
 	pkgdesc = The powerful data exploration & web app framework for Python
-	pkgver = 1.11.2
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://panel.holoviz.org
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = python-panel
 	depends = python-bleach
 	depends = python-packaging
 	depends = python-tqdm
-	source = panel-1.11.2.tar.gz::https://github.com/holoviz/panel/archive/v1.11.2.tar.gz
-	sha512sums = 17c9d3b202b33a98a6513694f1fe08280540501687475a8c817eb3fbe0986a7b4e56587a0b563a06ef2f1344fd9932943fb30210cca2ea47088cf1071fd9e52e
+	source = panel-1.12.0.tar.gz::https://github.com/holoviz/panel/archive/v1.12.0.tar.gz
+	sha512sums = 46db9e5e0613afddd30e738d3cb0667b2f8483c8cd7689bdb87e9b7c0d2fe8fca30d47eaa10b74fcb288d795ff86ef83a672ee9cf78200bc4c9c2f4b866d53a6
 
 pkgname = python-panel
