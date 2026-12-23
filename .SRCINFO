@@ -1,0 +1,14 @@
+pkgbase = ya-prop-git
+	pkgdesc = HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM (precompiled)
+	pkgver = 1.2.4
+	pkgrel = 1
+	url = https://github.com/ic8tem/YA-PROP
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = ya-prop
+	conflicts = ya-prop
+	options = !strip
+
+pkgname = ya-prop-git
