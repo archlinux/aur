@@ -1,0 +1,19 @@
+pkgbase = bobby-bin
+	pkgdesc = View SQLite databases (binary release)
+	pkgver = 51.0.2
+	pkgrel = 1
+	url = https://github.com/hbons/Bobby
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = ostree
+	depends = gcc-libs
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = libadwaita
+	depends = pango
+	provides = bobby=51.0.2
+	conflicts = bobby
+	conflicts = bobby-git
+
+pkgname = bobby-bin
