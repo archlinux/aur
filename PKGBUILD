@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=pear-music-bin
-pkgver=0.1+git132.0ae411e
+pkgver=0.1+git133.c6a74e8
 pkgrel=1
 pkgdesc='Independent Apple Music client for Wayland with live radio, music videos and local playback'
 arch=('x86_64')
@@ -23,8 +23,8 @@ provides=("pear-music=$pkgver")
 conflicts=('pear-music')
 options=('!strip' '!debug' 'docs')
 _deb="pear-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-0ae411e42030522628d2fbc9e73a8d849dd5aaf1/$_deb")
-sha256sums=('788900937cb8fded674b9da829cf45b109bad223fa85e6782b61dc0352afaa2a')
+source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-c6a74e8328239b9b15a55ef6d9d3292242b8a92d/$_deb")
+sha256sums=('eb7beb2f53424060b6d7f2b1e68343dfdb6d20bfaae76f41f7b993175c06042f')
 noextract=("$_deb")
 
 package() {
