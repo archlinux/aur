@@ -1,6 +1,6 @@
 pkgbase = axolotl-launcher-bin
 	pkgdesc = A free, cross-platform Minecraft launcher built on the Modrinth ecosystem
-	pkgver = 1.11.4
+	pkgver = 1.11.6
 	pkgrel = 1
 	url = https://github.com/Axolotl-Launcher/Axolotl
 	arch = x86_64
@@ -12,16 +12,16 @@ pkgbase = axolotl-launcher-bin
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
 	depends = gtk3
-	provides = axolotl-launcher=1.11.4
+	provides = axolotl-launcher=1.11.6
 	conflicts = axolotl-launcher
 	options = !strip
 	source = red.ghs.axolotl.xml
 	source = axolotl-launcher.desktop
 	sha256sums = a3c7ac4b8489dff5a8e558780765648dccc99c8a65b13e6dd11777de8352da7f
 	sha256sums = 9a98c15cb4f1a3cec9a893be5950600b1e6fa3b6029df3a2cae88b150636520b
-	source_x86_64 = https://github.com/Axolotl-Launcher/Axolotl/releases/download/v1.11.4/Axolotl.Launcher_1.11.4_amd64.deb
-	sha256sums_x86_64 = 7da58857e7e61580d6f0eb5b2ba6986f9a8fb7d90645d1c27f269216779ffc60
-	source_aarch64 = https://github.com/Axolotl-Launcher/Axolotl/releases/download/v1.11.4/Axolotl.Launcher_1.11.4_arm64.deb
-	sha256sums_aarch64 = 07e978b6119ef4b589dfcebb09e8774b77736fa040acc533b791b4206268e725
+	source_x86_64 = https://github.com/Axolotl-Launcher/Axolotl/releases/download/v1.11.6/Axolotl.Launcher_1.11.6_amd64.deb
+	sha256sums_x86_64 = e72b073ac98436c8c56525ceea233e94f298d873111161fa03826a600fc16cc5
+	source_aarch64 = https://github.com/Axolotl-Launcher/Axolotl/releases/download/v1.11.6/Axolotl.Launcher_1.11.6_arm64.deb
+	sha256sums_aarch64 = deeaf9ea08479e042ed18c94f95088c5d4595f4bc1ba4ff682e9779a279bb1da
 
 pkgname = axolotl-launcher-bin
