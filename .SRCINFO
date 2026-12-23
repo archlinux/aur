@@ -1,0 +1,13 @@
+pkgbase = btree
+	pkgdesc = A tree(1) rewrite in pure Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ishaan-jindal/btree
+	arch = x86_64
+	license = MIT
+	makedepends = blood-lang-bin
+	makedepends = clang
+	source = btree-0.1.0.tar.gz::https://github.com/ishaan-jindal/btree/archive/v0.1.0.tar.gz
+	sha256sums = 8371a6b9fb273993402bab1d9074faae2809346d8bbc12bf2323b7c994c3c916
+
+pkgname = btree
