@@ -3,7 +3,7 @@ _appname=proxy-pin
 pkgname="${_appname//-/}-bin"
 _pkgname=ProxyPin
 pkgver=1.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Open source free packet capture tool."
 arch=('x86_64')
 url="https://github.com/wanghongenpin/network_proxy_flutter"
@@ -21,7 +21,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-Linux.deb"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('dfc8964b4b9ef0d98888f1292f7e730f94d281ecfc32dfff4aac1ac5b6c55479'
+sha256sums=('65ff30706632ceec12ab17421b430294d55387be5587cd0d7af2ceac387a54d0'
             '4b46d4c46f133f057b7859149b9e45689638ad849c4f0a8efabf2aacd6bf9142')
 makedepends+=('imagemagick')
 _generate_icons() {

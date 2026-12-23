@@ -1,7 +1,7 @@
 pkgbase = proxypin-bin
 	pkgdesc = Open source free packet capture tool.
 	pkgver = 1.4.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wanghongenpin/network_proxy_flutter
 	arch = x86_64
 	license = Apache-2.0
@@ -14,7 +14,7 @@ pkgbase = proxypin-bin
 	conflicts = proxypin
 	source = proxypin-1.4.2.deb::https://github.com/wanghongenpin/network_proxy_flutter/releases/download/v1.4.2/ProxyPin-Linux.deb
 	source = proxypin.sh
-	sha256sums = dfc8964b4b9ef0d98888f1292f7e730f94d281ecfc32dfff4aac1ac5b6c55479
+	sha256sums = 65ff30706632ceec12ab17421b430294d55387be5587cd0d7af2ceac387a54d0
 	sha256sums = 4b46d4c46f133f057b7859149b9e45689638ad849c4f0a8efabf2aacd6bf9142
 
 pkgname = proxypin-bin
