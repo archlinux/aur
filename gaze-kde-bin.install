@@ -11,6 +11,11 @@ else
 	gaze_kde_status=1
 fi
 
+# After an explicit disable, enable only reports that face unlock stays off.
+if [ "$gaze_kde_status" -eq 0 ] && [ -e /etc/gaze/lock-disabled ]; then
+	exit 0
+fi
+
 if [ "$gaze_kde_status" -eq 0 ]; then
 	cat <<'EOF'
 
@@ -57,7 +62,7 @@ case "${1:-}" in
 1 | 2 | upgrade | failed-upgrade | abort-upgrade | abort-install) exit 0 ;;
 esac
 
-rm -f /etc/gaze/lock-disabled /etc/gaze/login-enabled
+rm -f /etc/gaze/lock-disabled /etc/gaze/face-method /etc/gaze/login-enabled
 
 }
 
@@ -72,6 +77,11 @@ if [ -x /usr/bin/gaze-kde-pam ]; then
 	/usr/bin/gaze-kde-pam enable || gaze_kde_status=$?
 else
 	gaze_kde_status=1
+fi
+
+# After an explicit disable, enable only reports that face unlock stays off.
+if [ "$gaze_kde_status" -eq 0 ] && [ -e /etc/gaze/lock-disabled ]; then
+	exit 0
 fi
 
 if [ "$gaze_kde_status" -eq 0 ]; then

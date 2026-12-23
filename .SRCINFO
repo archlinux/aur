@@ -1,6 +1,6 @@
 pkgbase = gaze-kde-bin
 	pkgdesc = KDE Plasma lock screen and System Settings integration for Gaze
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://gaze.gundulabs.com
 	install = gaze-kde-bin.install
@@ -9,9 +9,9 @@ pkgbase = gaze-kde-bin
 	depends = kcmutils
 	depends = kirigami
 	optdepends = gaze-bin
-	provides = gaze-kde=0.6.2-1
+	provides = gaze-kde=0.7.0-1
 	conflicts = gaze-kde
-	source = gaze-kde-0.6.2-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-kde-0.6.2-1-x86_64.pkg.tar.zst
-	sha256sums = 202baa29fa098908d4848f4ff8b571d29b94ed6ef968cd2988aa5f3bad37d093
+	source = gaze-kde-0.7.0-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-kde-0.7.0-1-x86_64.pkg.tar.zst
+	sha256sums = 3e9c67a4d804274bdeb1e9c9c91614bcf5c7c0c2cc61a3a4c89a2a3856929f92
 
 pkgname = gaze-kde-bin
