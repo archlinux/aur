@@ -16,7 +16,7 @@ provides=('cudatext')
 conflicts=('cudatext')
 options=('!strip')
 source=("https://sourceforge.net/projects/cudatext/files/release/${pkgver}/cudatext-linux-qt5-amd64-${pkgver}.tar.xz")
-sha256sums=('67efdeae0cd2c5f938df66b697fa78876f4b167aeefab4f7e8ef1508c6b7c82f')
+sha256sums=('cf4828b36bda6206d45f422e89430cb822e7b2ac1eccb4ad33cb34002201c791')
 
 prepare() {
 	echo "Creating desktop file"
