@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=astrlink-bin
-pkgver=0.3.21
+pkgver=0.3.23
 pkgrel=1
 pkgdesc="A local privacy gateway for AI agents"
 arch=('x86_64')
@@ -20,7 +20,7 @@ _deb_prefix="astrlink_"
 _deb="${_deb_prefix}${pkgver}_amd64.deb"
 
 source_x86_64=("${_deb}::https://github.com/Calcium-Ion/AstrLink/releases/download/v${pkgver}/${_deb}")
-sha256sums_x86_64=('35ebf0e7518a2a65ccf5390a6d62d6fb8fe1997a1b2ab164c948e93ec52dda05')
+sha256sums_x86_64=('48c3bcd2a0654bae0e455a12122ca9da5baaf7c1214f9d25c2dc6f85d8233ed1')
 noextract=("${_deb}")
 
 package() {
