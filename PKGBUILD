@@ -1,6 +1,6 @@
 pkgname=xfce4-diskperf-plugin-git
 _pkgname=${pkgname%-git}
-pkgver=2.8.0.r207.g432cc3e
+pkgver=2.8.1.r1.gb0a98d6
 pkgrel=1
 pkgdesc='Plugin for the Xfce4 panel displaying instant disk/partition performance'
 arch=('i686' 'x86_64')
