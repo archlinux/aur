@@ -1,37 +1,34 @@
 # Maintainer: Bingusfan360 <bingusfan360@proton.me>
 #
-# MOSS language (compiler + runtime + adaptation system) for Arch.
-# Companion package to the `moss` application package: this one installs the
-# `moss-lang` console script and the `compiler`/`runtime` import packages
-# plus runnable `.moss` examples under /usr/share/moss-language/examples.
-# The bare `moss` command belongs to the application (BIN-949/BIN-950).
-#
-# BIN-1711: AUR publication was approved by the board (approval
-# 5f810f99-4954-4611-bc68-cfcbd55c0a54). sha256sums is the real hash of the
-# public v0.3.1 archive. License declared AGPL-3.0-or-later by the board
-# (BIN-1711 distribution decision, 2026-10-19); the LICENSE file is shipped
-# alongside the package until the next upstream tag includes it.
+# MOSS language (compiler + runtime + adaptation system + stdlib +
+# native C99 self-hosted compiler) for Arch Linux / CachyOS.
+# Companion package to the `moss` application package: installs `moss-lang`
+# (never bare `/usr/bin/moss`).
+
 pkgname=moss-language
-pkgver=0.3.1
-pkgrel=2
-pkgdesc="The MOSS language: compiler, runtime, and adaptation system (standard-library-only). Companion to the moss application."
-arch=('any')
+pkgver=0.5.0
+pkgrel=1
+pkgdesc="The MOSS language: native-first compiler, runtime, symbolic law verifier, and stdlib (zero third-party deps)."
+arch=('x86_64')
 url="https://gitlab.com/Bingusfan360/mahoraga-language"
 license=('AGPL-3.0-or-later')
-depends=('python')
+depends=('python>=3.12' 'gcc')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-source=("$url/-/archive/v0.3.1/mahoraga-language-v0.3.1.tar.gz"
-        "LICENSE")
-sha256sums=('5a8f15202c262b6ba1d2829b355d11db08fd5b9a566de5a2909d9cc6d5ea96d1'
-            'SKIP')
+options=('!debug')
+source=("$url/-/archive/v${pkgver}/mahoraga-language-v${pkgver}.tar.gz")
+sha256sums=('56af86d29e0e28bda025a0cdbbe9956f20990366982f0dd8d399a3ff0cb35aa5')
 
 build() {
-  cd "mahoraga-language-v0.3.1"
-  python -m build --wheel
+  cd "mahoraga-language-v${pkgver}"
+  python -m build --wheel --no-isolation
+  MOSS_USE_PYTHON=1 bash bootstrap/build.sh >/dev/null
 }
 
 package() {
-  cd "mahoraga-language-v0.3.1"
+  cd "mahoraga-language-v${pkgver}"
   python -m installer --destdir="$pkgdir" dist/*.whl
-  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm755 bootstrap/out/moss-bootstrap "$pkgdir/usr/lib/moss-language/moss-bootstrap"
+  install -d "$pkgdir/usr/share/moss-language/std"
+  cp -a std/*.moss "$pkgdir/usr/share/moss-language/std/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

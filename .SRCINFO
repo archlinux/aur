@@ -1,18 +1,18 @@
 pkgbase = moss-language
-	pkgdesc = The MOSS language: compiler, runtime, and adaptation system (standard-library-only). Companion to the moss application.
-	pkgver = 0.3.1
-	pkgrel = 2
+	pkgdesc = The MOSS language: native-first compiler, runtime, symbolic law verifier, and stdlib (zero third-party deps).
+	pkgver = 0.5.0
+	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/mahoraga-language
-	arch = any
+	arch = x86_64
 	license = AGPL-3.0-or-later
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = python
-	source = https://gitlab.com/Bingusfan360/mahoraga-language/-/archive/v0.3.1/mahoraga-language-v0.3.1.tar.gz
-	source = LICENSE
-	sha256sums = 5a8f15202c262b6ba1d2829b355d11db08fd5b9a566de5a2909d9cc6d5ea96d1
-	sha256sums = SKIP
+	depends = python>=3.12
+	depends = gcc
+	options = !debug
+	source = https://gitlab.com/Bingusfan360/mahoraga-language/-/archive/v0.5.0/mahoraga-language-v0.5.0.tar.gz
+	sha256sums = 56af86d29e0e28bda025a0cdbbe9956f20990366982f0dd8d399a3ff0cb35aa5
 
 pkgname = moss-language
