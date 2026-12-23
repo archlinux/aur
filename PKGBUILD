@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=nvx-bin
-pkgver=0.1.0dev20261222071326+7cc75ff7579a
+pkgver=0.1.0dev20261223011124+e5d6ef54c000
 pkgrel=1
 pkgdesc='Cross-platform micro-VM sandbox for agentic workloads (prebuilt)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("nvx=${pkgver}")
 conflicts=('nvx')
 options=('!strip' '!debug')
 source_x86_64=("nvx-${pkgver}-linux-kvm.tar.gz::${url}/releases/download/v${pkgver%%dev*}-dev.${pkgver##*+}/nvx-${pkgver%%dev*}-linux-kvm.tar.gz")
-sha256sums_x86_64=('5dd239eb1675613b0f31039134e84862712fce13c7bbbb7738dec196091f3f57')
+sha256sums_x86_64=('c78bfa3bf2def058e90fbd9a7d35643d844e4bd07fc68e322a54ffdaceb6a030')
 
 package() {
   cd "nvx-${pkgver%%dev*}-linux-kvm"

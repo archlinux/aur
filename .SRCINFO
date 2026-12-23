@@ -1,6 +1,6 @@
 pkgbase = nvx-bin
 	pkgdesc = Cross-platform micro-VM sandbox for agentic workloads (prebuilt)
-	pkgver = 0.1.0dev20261222071326+7cc75ff7579a
+	pkgver = 0.1.0dev20261223011124+e5d6ef54c000
 	pkgrel = 1
 	url = https://github.com/microsoft/nvx
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = nvx-bin
 	depends = glibc
 	depends = libgcc
 	depends = openssl-3
-	provides = nvx=0.1.0dev20261222071326+7cc75ff7579a
+	provides = nvx=0.1.0dev20261223011124+e5d6ef54c000
 	conflicts = nvx
 	options = !strip
 	options = !debug
-	source_x86_64 = nvx-0.1.0dev20261222071326+7cc75ff7579a-linux-kvm.tar.gz::https://github.com/microsoft/nvx/releases/download/v0.1.0-dev.7cc75ff7579a/nvx-0.1.0-linux-kvm.tar.gz
-	sha256sums_x86_64 = 5dd239eb1675613b0f31039134e84862712fce13c7bbbb7738dec196091f3f57
+	source_x86_64 = nvx-0.1.0dev20261223011124+e5d6ef54c000-linux-kvm.tar.gz::https://github.com/microsoft/nvx/releases/download/v0.1.0-dev.e5d6ef54c000/nvx-0.1.0-linux-kvm.tar.gz
+	sha256sums_x86_64 = c78bfa3bf2def058e90fbd9a7d35643d844e4bd07fc68e322a54ffdaceb6a030
 
 pkgname = nvx-bin
