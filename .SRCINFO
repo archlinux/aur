@@ -1,6 +1,6 @@
 pkgbase = vev-bin
 	pkgdesc = Terminal multiplexer with a per-user daemon, server-side rendering, and minimal socket/SSH diffs
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://git.bnema.dev/vev
 	arch = aarch64
@@ -9,9 +9,9 @@ pkgbase = vev-bin
 	provides = vev
 	conflicts = vev
 	conflicts = vev-git
-	source_aarch64 = vev-bin_0.12.0_aarch64.tar.gz::https://git.bnema.dev/vev/releases/download/v0.12.0/vev_linux_arm64.tar.gz
-	sha256sums_aarch64 = 45cb47c4d7c9e5a434f1970870d93e294493c59408aebce57c5c61a202cb4f84
-	source_x86_64 = vev-bin_0.12.0_x86_64.tar.gz::https://git.bnema.dev/vev/releases/download/v0.12.0/vev_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 76e9a6fac9e47c3e84a144505a78a9e6cac44e355d764ffb0a0395457f09cad4
+	source_aarch64 = vev-bin_0.13.0_aarch64.tar.gz::https://git.bnema.dev/vev/releases/download/v0.13.0/vev_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5a2190993d287c653f7730f5a3c27e5f260cc71d365c91c8e4945f13aae0153e
+	source_x86_64 = vev-bin_0.13.0_x86_64.tar.gz::https://git.bnema.dev/vev/releases/download/v0.13.0/vev_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 6e092960dae9e50d22e491651d2d854d7a23bec26b9d68aee114c9ded99c7720
 
 pkgname = vev-bin
