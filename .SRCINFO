@@ -1,7 +1,7 @@
 pkgbase = gengine
 	pkgdesc = Open-source engine reimplementation for Sierra's Gabriel Knight 3 (requires original game data)
 	pkgver = 0.5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kromenak/gengine
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -9,10 +9,11 @@ pkgbase = gengine
 	makedepends = cmake
 	makedepends = git
 	makedepends = patchelf
-	depends = gcc-libs
 	depends = glibc
-	depends = libgl
 	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libgl
+	depends = libstdc++
 	options = !strip
 	source = gengine::git+https://github.com/kromenak/gengine#tag=v0.5.1
 	source = gengine.sh

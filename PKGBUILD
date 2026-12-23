@@ -1,12 +1,12 @@
 # Maintainer: robertfoster
 pkgname=gengine
 pkgver=0.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source engine reimplementation for Sierra's Gabriel Knight 3 (requires original game data)"
 arch=('x86_64')
 url="https://github.com/kromenak/gengine"
 license=('GPL-3.0-or-later' 'LicenseRef-FMOD')
-depends=('gcc-libs' 'glibc' 'libgl' 'hicolor-icon-theme')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libgl' 'libstdc++')
 makedepends=('cmake' 'git' 'patchelf')
 options=('!strip')
 source=("${pkgname}::git+${url}#tag=v${pkgver}"
