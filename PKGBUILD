@@ -8,7 +8,7 @@
 
 pkgname=rn-launcher-bin
 _pkgname=rn
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A small launcher for sway and other wlroots compositors (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ provides=("rn-launcher=$pkgver")
 conflicts=('rn-launcher' 'rn' 'rn-bin')
 source_x86_64=("$url/releases/download/v$pkgver/rn-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/rn-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('f22ce5100bda279cf0793156de9dda8b8e8a8cc46d3ad4244dc8a6c99ad23fd7')
-sha256sums_aarch64=('097eaad2c408b2ec26c88b8241f8ea9396f3b2905fda6ec611d71673906df217')
+sha256sums_x86_64=('b55cb60c9b88bc432b573af6a1199d466dbce8a937086dd304b619b443eef52d')
+sha256sums_aarch64=('a68b294d03584f2807b5e350b6ea4a74b3ba17693650ab72ddc3753bf7eac04e')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
