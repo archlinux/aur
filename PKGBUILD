@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=darkline-bin
-pkgver=1.5.5
+pkgver=1.5.6
 pkgrel=1
 pkgdesc='Native PDF reader, editor, and CLI built in Rust'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ conflicts=('darkline')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/darkline-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/darkline-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('3d87cd9355f5add88ca501d255e0bbbe7af0a9f4d78f56a956728e92c12cbdc3')
-sha256sums_aarch64=('72dec6ad6c5b0ff85a43fbb84c7b07dffb068b8a6380db8d08f88f29a5d2de60')
+sha256sums_x86_64=('ebab33b0b0d1a1e6f0a9cd889e130a24342e500e7227447fee86d39ff0c195fe')
+sha256sums_aarch64=('dcf71de82b4335b054845494c9fc16915c0f8c4de1989eec1f4ecab92c87481e')
 
 package() {
 	install -Dm755 "${srcdir}/darkline" "${pkgdir}/usr/bin/darkline"
