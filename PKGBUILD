@@ -5,7 +5,7 @@
 # Contributor: Frederik “Freso” S. Olesen <freso.dk@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 pkgname=lutris-git
-pkgver=0.5.23.r313.gafcae90
+pkgver=0.5.23.r336.g2ba9d86
 pkgrel=1
 pkgdesc="Open Gaming Platform"
 arch=('any')
@@ -48,6 +48,7 @@ makedepends=(
 checkdepends=(
   'appstream-glib'
   'desktop-file-utils'
+  # 'innoextract'
   # 'pciutils'
   # 'python-nose2'
   # 'procps-ng'
@@ -60,13 +61,13 @@ optdepends=(
   'gamescope: Draw the game window isolated from your desktop'
   'gvfs: GVFS backend'
   'innoextract: Extract Inno Setup installers'
-  'lib32-gamemode: Allows games to request a temporary set of optimisations'
+  'lib32-gamemode: Allows games to request a temporary set of optimisations (32-bit)'
   'lib32-glibc: for 32bit games support'
   'lib32-gnutls: Required to login to some game platforms (e.g. Ubisoft Connect, EA Origin and GOG)'
-  "lib32-mangohud: Display the games' FPS + other information"
-  'lib32-mesa-libgl: OpenGL support'
-  'lib32-vkd3d: DirectX 12 support'
-  'lib32-vulkan-icd-loader: Vulkan support'
+  "lib32-mangohud: Display the games' FPS + other information (32-bit)"
+  'lib32-mesa-libgl: OpenGL support (32-bit)'
+  'lib32-vkd3d: DirectX 12 support (32-bit)'
+  'lib32-vulkan-icd-loader: Vulkan support (32-bit)'
   'libayatana-appindicator: Tray icon support'
   "mangohud: Display the games' FPS + other information"
   'python-evdev: Controller support'
@@ -97,12 +98,12 @@ build() {
 check() {
   meson test -C build --no-rebuild --print-errorlogs
 
-  # Tests attempt to download various archives, touch files in user diretory
-  # and needs the 'D3D Extras' runtime component installed from Lutris
+  # Nose tests require network access, Lutris runtimes & touch files in user diretory
   # cd "${pkgname%-git}"
+  # export HOME="$srcdir/${pkgname%-git}/test-env/home"
   # export LIBGL_ALWAYS_SOFTWARE=1
   # python -m venv --clear --without-pip --system-site-packages test-env
-  # xvfb-run test-env/bin/python -I -m nose2 --exclude-ci
+  # dbus-run-session xvfb-run test-env/bin/python -I -m nose2 --exclude-ci
 }
 
 package() {
