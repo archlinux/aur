@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=setdown
-pkgver=1.2.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Convert Markdown to typographically high-quality PDFs with an embedded Typst'
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ noextract=('typst-x86_64-unknown-linux-musl.tar.xz'
           'JetBrainsMono-2.304.zip'
           'NotoEmoji%5Bwght%5D.ttf'
           'cmarker-0.1.10.tar.gz')
-sha256sums=('23bb913008c39fa4966abb513cb37fdfa956def14f59104c736c44f8180bad14'
+sha256sums=('71c50af1064e92a59733c5132fec56ac4547abf18c1ed0f92e5cebffe8bf266f'
             '549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425'
             '75784a295293a8992f5a8d99210566e0064a012e6dab6731305e3787f15896c7'
             'a4ebbdea20b08ccbd7bf3665a9462454eefdd01d9a6307129d3b3d4672981074'
@@ -98,9 +98,10 @@ check() {
     cd "$pkgname-$pkgver"
     _goenv
     go test ./...
-    # Runs the embedded Typst from the binary that gets installed, not from a test binary
+    # Runs the embedded Typst from the binary that gets installed, not from a test binary, and without the defaults of the
+    # user who builds, whose config file may name files that are gone
     printf '# setdown %s\n\nA check of the *package*.\n' "$pkgver" >"$srcdir/check.md"
-    ./setdown "$srcdir/check.md"
+    SETDOWN_CONFIG= SETDOWN_OPTIONS= ./setdown "$srcdir/check.md"
 }
 
 package() {
