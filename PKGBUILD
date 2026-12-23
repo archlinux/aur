@@ -50,6 +50,8 @@ validpgpkeys=()
 package() {
 	cd "${srcdir}/linux-roaming-profiles-${pkgver}"
 	cp -pR "${srcdir}/linux-roaming-profiles-${pkgver}/src"/* "${pkgdir}/"
+	chmod 755 "${pkgdir}/usr/bin/roaming-profiles"
+	chmod 755 "${pkgdir}/usr/share/roaming-profiles"/*.sh
 }
 
 # pkgver() {
