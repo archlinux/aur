@@ -1,8 +1,8 @@
 # Maintainer: Elmar Athmer <elmar+aur at athmer dot org>
 pkgname=reg2
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
-_commit=93de89380ab372ef86ff086cc6ae9b1dad0c88ed
+_commit=486d1a4e873ebf49690ac65ba759cf874f39b658
 _appid=io.github.reG2_project.reG2
 pkgdesc='Native source port of Grand Theft Auto 2 (requires the original game data)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('openal: 3D positional sound')
 options=('!lto')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('875716b2691c7b8e80e393c0a0f71442fcfa4a3f462d61fdab13c7306265c789')
+sha256sums=('21012776756bfe29ec34edb2cd5901ad34790955c7326fcaf80c3071b9820c23')
 
 build() {
   cd "reG2-$pkgver"
