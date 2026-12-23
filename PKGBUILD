@@ -12,9 +12,9 @@
 # UNSLOTH_AUDIO_CPP_PATH.
 
 pkgname=unsloth-audio.cpp-rocm-git
-pkgver=v0.9.6.unsloth.1
-_commit='v0.9.6-unsloth.1'
-pkgrel=8
+pkgver=v0.9.9.unsloth.1
+_commit='v0.9.9-unsloth.1'
+pkgrel=1
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -37,7 +37,7 @@ makedepends=(
   'hipblaslt' 'espeak-ng' 'patchelf'
 )
 source=("audio.cpp-$_commit.tar.gz::https://github.com/unslothai/audio.cpp/archive/refs/tags/$_commit.tar.gz")
-sha256sums=('14f7ec30b0dc5f554038b78b59c362124df198ef222ad3973ba5cc622889fe08')
+sha256sums=('8b420a44b42674003c4abc01452da12c5a0a3b53054578e39e9a3d5e65a52903')
 
 build() {
   cd "$srcdir/audio.cpp-${_commit#v}"
