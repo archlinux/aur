@@ -2,7 +2,7 @@
 # Contributor: zerfithel <hazetlab@proton.me>
 
 pkgname=wordle-solver-git
-pkgver=1.4.53
+pkgver=1.5.1
 pkgrel=1
 
 pkgdesc="A fast wordle solver written in C99"
@@ -50,5 +50,5 @@ package() {
 
 
 	install -d "$pkgdir/usr/share/wordle-solver/word_list_files"
-	install -m644 word_list_files/*.txt "$pkgdir/usr/share/wordle-solver/word_list_files/"
+	install -m644 lists/*.txt "$pkgdir/usr/share/wordle-solver/word_list_files/"
 }
