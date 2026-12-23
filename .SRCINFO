@@ -1,6 +1,6 @@
 pkgbase = franko-bin
 	pkgdesc = Lean, fast IMAP mail client (prebuilt)
-	pkgver = 0.10.2
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://franko-mail.org/
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = franko-bin
 	conflicts = franko
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/rellit/franko/releases/download/v0.10.2/franko-0.10.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 785b8d2fe677f577c696fb6d29d2c21cae5ba375daae7e30cbbbb43141850d6d
-	source_aarch64 = https://github.com/rellit/franko/releases/download/v0.10.2/franko-0.10.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 5a6a66ee0168acadacff75f46a43f1fb621de09ee8bcea4beda5e462be0be837
+	source_x86_64 = https://github.com/rellit/franko/releases/download/v0.11.0/franko-0.11.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 72724fb8ae43ab242c09a2196c6ae058b180d64cebb820499e036cedabde4603
+	source_aarch64 = https://github.com/rellit/franko/releases/download/v0.11.0/franko-0.11.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = e26ed7ccbdc66b47bc61f4ad453ef14bcaf2412fa5e08aad357ab412b347eca4
 
 pkgname = franko-bin
