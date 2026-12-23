@@ -1,6 +1,6 @@
 # Maintainer: YOUNES-2-wq <YOUNES-2-wq@users.noreply.github.com>
 pkgname=cachymonitor
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc="Gaming-oriented system monitor: FPS, 1% low, frametime, CPU/GPU/RAM/VRAM, disks, network via MangoHud"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=('mangohud: in-game stats (FPS, 1% low, frametime)'
             'yay: in-app updates (or paru)'
             'polkit: password prompt for in-app updates')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7b1bb720065337cc232f2a2a1544c45606014a737aaf529b12c5f087c9ebc353')
+sha256sums=('881d08d6e7c435b728459641870971df0ac6a3f40fb08cafdba4a5789b48fcc0')
 
 package() {
     cd "$srcdir/$pkgname-linux-$pkgver"
