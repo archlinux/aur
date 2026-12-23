@@ -1,16 +1,16 @@
 pkgbase = hodl-bin
-	pkgdesc = Light crypto wallet for the terminal — multi-chain TUI built on ratatui. (binary release)
-	pkgver = 0.7.1
+	pkgdesc = Light crypto wallet for the terminal (binary release)
+	pkgver = 0.8.0
 	pkgrel = 1
-	url = https://hodl.kryptic.sh/
+	url = https://www.kryptic.sh/projects/hodl/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = hodl=0.7.1
+	provides = hodl=0.8.0
 	conflicts = hodl
-	source_x86_64 = hodl-v0.7.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v0.7.1/hodl-v0.7.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 10a24e6ce9f38d5b47f25eb6ddbb30055b43be7d65b4ceea71a69cfcef102ce1
-	source_aarch64 = hodl-v0.7.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v0.7.1/hodl-v0.7.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1d6fe65fb65dee38589d90ecd6345de742f263bebe6b36c426d0e97ebf3b0801
+	source_x86_64 = hodl-v0.8.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v0.8.0/hodl-v0.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8ab4e1d8927e4d2d7944a84692d358a021f5bc44a8139e701819ba0f05ecef31
+	source_aarch64 = hodl-v0.8.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v0.8.0/hodl-v0.8.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f3d892d4a8f4c472d4ead0290d8efa6d7a0492bea723a97ac2cf5b082f6ea073
 
 pkgname = hodl-bin
