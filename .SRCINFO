@@ -1,0 +1,21 @@
+pkgbase = mermaidjs-desktop-client-git
+	pkgdesc = Desktop editor for Mermaid diagrams with real-time preview, syntax highlighting, and SVG/PNG export
+	pkgver = 4.2.0.r37.g3263a92
+	pkgrel = 1
+	url = https://github.com/skydiver/mermaidjs-desktop-client
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	makedepends = nodejs
+	makedepends = pnpm
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = hicolor-icon-theme
+	provides = mermaidjs-desktop-client
+	conflicts = mermaidjs-desktop-client
+	options = !lto
+	source = git+https://github.com/skydiver/mermaidjs-desktop-client.git
+	sha256sums = SKIP
+
+pkgname = mermaidjs-desktop-client-git
