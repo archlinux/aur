@@ -2,10 +2,10 @@
 
 pkgname=moth-os
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="MOTH OS: bare-metal x86-64 OS in pure MOSS (Root kernel + Lichen OS + Spore 2.0 compositor + Canopy DE)"
 arch=('x86_64')
-url="https://gitlab.com/Bingusfan360/mahoraga-language"
+url="https://gitlab.com/Bingusfan360/moth-os"
 license=('AGPL-3.0-or-later')
 depends=('python>=3.12' 'bash' 'moss-language>=0.5.0')
 optdepends=(
@@ -14,11 +14,11 @@ optdepends=(
   'xorriso: build Live ISO images'
 )
 options=('!strip' '!debug')
-source=("$url/-/archive/v${pkgver}/mahoraga-language-v${pkgver}.tar.gz")
-sha256sums=('56af86d29e0e28bda025a0cdbbe9956f20990366982f0dd8d399a3ff0cb35aa5')
+source=("$url/-/archive/v${pkgver}/moth-os-v${pkgver}.tar.gz")
+sha256sums=('cd69189008d1f36c2f4a246fb42f9650fc00d054f423eb2840e98d3bed269d51')
 
 build() {
-  cd "mahoraga-language-v${pkgver}"
+  cd "moth-os-v${pkgver}"
   python3 os/moth_image.py build --out-dir dist/os --os-version "${pkgver}"
   python3 os/moth_image.py pack-update \
     --os "dist/os/lichen-os-${pkgver}.bin" \
@@ -27,7 +27,7 @@ build() {
 }
 
 package() {
-  cd "mahoraga-language-v${pkgver}"
+  cd "moth-os-v${pkgver}"
   install -Dm644 "dist/os/root-kernel-${pkgver}.elf" "$pkgdir/usr/lib/moth-os/root-kernel.elf"
   install -Dm644 "dist/os/lichen-os-${pkgver}.bin" "$pkgdir/usr/share/moth-os/lichen-os-${pkgver}.bin"
   install -Dm644 "dist/os/moth-disk.img" "$pkgdir/usr/share/moth-os/moth-disk.img"
