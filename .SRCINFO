@@ -1,0 +1,20 @@
+pkgbase = videoharvest
+	pkgdesc = VideoHarvest: GTK3 GUI for yt-dlp to download video and audio from YouTube, Vimeo and many other websites
+	pkgver = 1.7.0
+	pkgrel = 1
+	url = https://github.com/kanehekili/YoutubeDownloader
+	arch = any
+	license = GPL2
+	license = MIT
+	depends = python
+	depends = python-gobject
+	depends = ffmpeg
+	depends = yt-dlp
+	depends = deno
+	provides = ytdownloader=1.7.0
+	conflicts = ytdownloader
+	replaces = ytdownloader
+	source = https://github.com/kanehekili/YoutubeDownloader/releases/download/1.7.0/videoharvest1.7.0.tar
+	sha256sums = da9e4f3ae21a77edf1b1e210ea5d64db5c1bd11f180d88c7695265b01ab57df1
+
+pkgname = videoharvest
