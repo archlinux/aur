@@ -1,6 +1,6 @@
 pkgbase = mull
 	pkgdesc = Practical mutation testing and fault injection for C and C++
-	pkgver = 0.39.2
+	pkgver = 0.40.0
 	pkgrel = 1
 	url = https://mull-project.com
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = mull
 	depends = libgcc
 	depends = libLLVM.so
 	options = !debug
-	source = mull-0.39.2.tar.gz::https://github.com/mull-project/mull/archive/refs/tags/0.39.2.tar.gz
+	source = mull-0.40.0.tar.gz::https://github.com/mull-project/mull/archive/refs/tags/0.40.0.tar.gz
 	source = arch-linux-support.patch
 	source = valid_age.c
-	sha256sums = 8648f387fa21299463c2787393640f27ba199ff9728715b36757d182696711d9
+	sha256sums = 41a8d47c4603be1ae78235d57c49b8cdb7cefdac7a1459ee57e3d5fe8da045d3
 	sha256sums = c8374d6dfc3de8467b228d93d47c5826cb1297b60d404ca7f9ac1ded99177957
 	sha256sums = d96b721f8a1cb83721163ca88e8da592c9d6f5a837cd971218e3fb7c6405b470
 
