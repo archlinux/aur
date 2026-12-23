@@ -1,25 +1,25 @@
 pkgbase = znote-bin
 	pkgdesc = Write a note. Press play. The AI reads your files, runs your code, and writes the result inline.Plain .md files on your disk — yours forever.
-	pkgver = 4.17.0
+	pkgver = 4.18.0
 	pkgrel = 1
 	url = https://znote.io
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = electron36
+	depends = electron36-bin
 	depends = hicolor-icon-theme
 	depends = nodejs
-	provides = znote=4.17.0
+	provides = znote=4.18.0
 	conflicts = znote
-	source = LICENSE-4.17.0.html::https://znote.io/cgu.html
+	source = LICENSE-4.18.0.html::https://znote.io/cgu.html
 	source = znote.js
 	source = znote.sh
 	sha256sums = 65dff9c234613d5ca892f8a52b54de23fcf3b9f996d51651bc611aca239ef606
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = znote-4.17.0-aarch64.AppImage::https://github.com/alagrede/znote-app/releases/download/v4.17.0/znote-4.17.0-arm64.AppImage
-	sha256sums_aarch64 = 4d7449e05975386e0aca250f511e3a32d891bb81a094a5a9f34caceafa0e1604
-	source_x86_64 = znote-4.17.0-x86_64.AppImage::https://github.com/alagrede/znote-app/releases/download/v4.17.0/znote-4.17.0.AppImage
-	sha256sums_x86_64 = 7d0a597cc4bcddfe7f56188c2dfb72dc761db63377f34696e9244c5544483819
+	source_aarch64 = znote-4.18.0-aarch64.AppImage::https://github.com/alagrede/znote-app/releases/download/v4.18.0/znote-4.18.0-arm64.AppImage
+	sha256sums_aarch64 = 6c5ed2118af6a7edfb7d2846d2ef6bbf7f30ee7be1ea23addc288b482defee2b
+	source_x86_64 = znote-4.18.0-x86_64.AppImage::https://github.com/alagrede/znote-app/releases/download/v4.18.0/znote-4.18.0.AppImage
+	sha256sums_x86_64 = 60e69bc5b5781e4d61a28bc675e33ddbe67972bd2e86a7bf2756c5d29b7934bc
 
 pkgname = znote-bin
