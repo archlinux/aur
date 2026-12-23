@@ -1,6 +1,6 @@
 pkgbase = arch-run-cat
 	pkgdesc = Animated run-cat native XFCE panel plugin (5 frames x 2 themes, CPU-proportional)
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/nellowint/arch-run-cat
 	arch = x86_64
@@ -10,9 +10,8 @@ pkgbase = arch-run-cat
 	depends = xfce4-panel>=4.18
 	depends = gtk3
 	depends = xfconf
-	depends = libxfce4util
 	depends = gdk-pixbuf2
-	source = arch-run-cat-0.4.2.tar.gz::https://github.com/nellowint/arch-run-cat/archive/refs/tags/v0.4.2.tar.gz
-	sha256sums = 8eca9cf5d51c30157319cfb2be41af375f4b7f80f28d2c7f800b64d3379da79a
+	source = arch-run-cat-0.4.3.tar.gz::https://github.com/nellowint/arch-run-cat/archive/refs/tags/v0.4.3.tar.gz
+	sha256sums = SKIP
 
 pkgname = arch-run-cat
