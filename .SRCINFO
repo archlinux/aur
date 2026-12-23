@@ -1,6 +1,6 @@
 pkgbase = python-vt-py
 	pkgdesc = Official Python client library for VirusTotal's REST API
-	pkgver = 0.22.0
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/virustotal/vt-py
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-vt-py
 	depends = python-aiofiles
 	provides = python-virustotal
 	replaces = python-virustotal-api
-	source = python-vt-py-0.22.0.tar.gz::https://github.com/virustotal/vt-py/archive/0.22.0.tar.gz
-	sha512sums = f80863a82feb82d8e52ee56c994b856aedd31a1ff220f3fc7933a3db10a91aebadb9eaec565c85c2f9e185b9f45ae0080cddab144283f53b3023876e0daa73ce
+	source = python-vt-py-0.23.0.tar.gz::https://github.com/virustotal/vt-py/archive/0.23.0.tar.gz
+	sha512sums = b6ce64f26aa577a8a5510ee7a894e1a9f1dd43ce0fbc5da85eca9f4fd617f460caffa95f3d444ff82d948937e287fe311fb58a5631c50a64c222a16e41f65680
 
 pkgname = python-vt-py

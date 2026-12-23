@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 _base=vt-py
 pkgname=python-${_base}
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Official Python client library for VirusTotal's REST API"
 arch=(any)
@@ -14,7 +14,7 @@ checkdepends=(python-pytest-asyncio python-pytest-httpserver)
 provides=(python-virustotal)
 replaces=(python-virustotal-api)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('f80863a82feb82d8e52ee56c994b856aedd31a1ff220f3fc7933a3db10a91aebadb9eaec565c85c2f9e185b9f45ae0080cddab144283f53b3023876e0daa73ce')
+sha512sums=('b6ce64f26aa577a8a5510ee7a894e1a9f1dd43ce0fbc5da85eca9f4fd617f460caffa95f3d444ff82d948937e287fe311fb58a5631c50a64c222a16e41f65680')
 
 prepare() {
   sed -i '/setup_requires/d' ${_base}-${pkgver}/setup.py
