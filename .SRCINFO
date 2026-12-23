@@ -1,6 +1,6 @@
 pkgbase = slick-mod-bundled
 	pkgdesc = The most powerful and versatile Slack client mod (bundled Electron version)
-	pkgver = 2.0.177
+	pkgver = 2.0.178
 	pkgrel = 1
 	url = https://github.com/3kh0/slick
 	install = slick-mod-bundled.install
@@ -14,10 +14,10 @@ pkgbase = slick-mod-bundled
 	provides = slick-mod
 	conflicts = slick-mod
 	options = !debug
-	source = slick-v177.tar.gz::https://github.com/3kh0/slick/archive/refs/tags/v177.tar.gz
+	source = slick-v178.tar.gz::https://github.com/3kh0/slick/archive/refs/tags/v178.tar.gz
 	source = slick-mod-bundled.install
 	source = dev.slick.byoe.desktop
-	sha256sums = 1f74b7e73a4902836a8d5090e24034dda5b3a40fc5dafbacc9e6bfb08a9cf6b0
+	sha256sums = d618a44c5b6d2453ff68a6caa808bb47be00685656ebf891f1697a3ea2c4bcd3
 	sha256sums = f2ec4e5998de279b20d7dff0003d10e49d05e56f4b8e9a22cf5f9b1818b0666a
 	sha256sums = 2473a343df0139faaeaa66a2bb1ca2ee77997499c40e3954944fba2c57313a9e
 
