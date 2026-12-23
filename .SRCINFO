@@ -1,6 +1,6 @@
 pkgbase = python-xvfbwrapper
 	pkgdesc = Manage headless displays with Xvfb (X virtual framebuffer)
-	pkgver = 0.2.38
+	pkgver = 0.2.39
 	pkgrel = 1
 	url = https://github.com/cgoldberg/xvfbwrapper
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-xvfbwrapper
 	depends = python-psutil
 	depends = xorg-server-xvfb
 	options = !debug
-	source = python-xvfbwrapper-0.2.38.tar.gz::https://github.com/cgoldberg/xvfbwrapper/archive/refs/tags/0.2.38.tar.gz
-	sha256sums = f1dae4d1fc30bb3b8b1476b656ac6ec021aa1629eda1efe4e1f9dc4becca68c8
+	source = python-xvfbwrapper-0.2.39.tar.gz::https://github.com/cgoldberg/xvfbwrapper/archive/refs/tags/0.2.39.tar.gz
+	sha256sums = ea4a6396555ada3a6257fe230a6890e852b43736e1759ed9a2e648173a8afd33
 
 pkgname = python-xvfbwrapper

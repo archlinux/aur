@@ -4,7 +4,7 @@
 
 pkgname=python-xvfbwrapper
 _pkgname="${pkgname#python-}"
-pkgver=0.2.38
+pkgver=0.2.39
 pkgrel=1
 pkgdesc='Manage headless displays with Xvfb (X virtual framebuffer)'
 arch=(any)
@@ -24,7 +24,7 @@ makedepends=(
 checkdepends=(python-pytest)
 options=(!debug)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f1dae4d1fc30bb3b8b1476b656ac6ec021aa1629eda1efe4e1f9dc4becca68c8')
+sha256sums=('ea4a6396555ada3a6257fe230a6890e852b43736e1759ed9a2e648173a8afd33')
 
 build() {
   cd "${_pkgname}-${pkgver}"
