@@ -8,14 +8,14 @@ pkgdesc="Create spritesheets from SVGs"
 url="https://github.com/flother/spreet"
 
 pkgver=0.14.0
-pkgrel=2
+pkgrel=3
 
 arch=("x86_64" "i686")
 license=("MIT")
 
 depends=(
-    "gcc-libs"
     "glibc"
+    "libgcc"
 )
 makedepends=(
     "cargo"

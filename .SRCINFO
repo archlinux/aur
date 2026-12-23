@@ -1,15 +1,15 @@
 pkgbase = spreet
 	pkgdesc = Create spritesheets from SVGs
 	pkgver = 0.14.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/flother/spreet
 	arch = x86_64
 	arch = i686
 	license = MIT
 	checkdepends = ttf-dejavu
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	options = !lto
 	source = spreet-0.14.0.tar.gz::https://static.crates.io/crates/spreet/spreet-0.14.0.crate
 	source = spreet-0.14.0-LICENSE::https://raw.githubusercontent.com/flother/spreet/refs/heads/master/LICENCE
