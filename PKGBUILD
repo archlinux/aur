@@ -1,6 +1,6 @@
 # Maintainer: DBeidachazi <a269502169@gmail.com>
 pkgname=apifox-appimage
-pkgver=2.8.58
+pkgver=2.8.59
 pkgrel=1
 pkgdesc="Apifox - API documentation, debugging, mocking, and testing tool (AppImage in Zip) API 文档、API 调试、API Mock、API 自动化测试"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!strip')
 # 使用自动校验并镜像到 GitHub Release 的版本固定安装包
 source_x86_64=("apifox-${pkgver}-linux.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v${pkgver}/Apifox-linux-${pkgver}.zip")
 source_aarch64=("apifox-${pkgver}-linux-arm64.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v${pkgver}/Apifox-linux-${pkgver}-arm64.zip")
-sha256sums_x86_64=('43d5b16dac1b4242da4e39c6d7adf1fb6717da7baf8e6885007f10451868410f')
-sha256sums_aarch64=('e5668b2475b6fcb9d3eba3c970fb7e62e15ccede94304de43f8254e1cc36796d')
+sha256sums_x86_64=('3085518a3689f41d1ff28c4cd8cf0e9d5b0d54c5c77bb839f8327e1ddd719a1c')
+sha256sums_aarch64=('da2bccffab6dfbe8193e29f85febc8c7e3ed9fe502979c8734f5324e0aa7ec99')
 
 prepare() {
     # 1. 自动解压后，我们需要找到那个 AppImage 文件

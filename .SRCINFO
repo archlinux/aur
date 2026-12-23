@@ -1,6 +1,6 @@
 pkgbase = apifox-appimage
 	pkgdesc = Apifox - API documentation, debugging, mocking, and testing tool (AppImage in Zip) API 文档、API 调试、API Mock、API 自动化测试
-	pkgver = 2.8.58
+	pkgver = 2.8.59
 	pkgrel = 1
 	url = https://apifox.com
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = apifox-appimage
 	conflicts = apifox-bin
 	conflicts = apifox-appimage
 	options = !strip
-	source_x86_64 = apifox-2.8.58-linux.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v2.8.58/Apifox-linux-2.8.58.zip
-	sha256sums_x86_64 = 43d5b16dac1b4242da4e39c6d7adf1fb6717da7baf8e6885007f10451868410f
-	source_aarch64 = apifox-2.8.58-linux-arm64.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v2.8.58/Apifox-linux-2.8.58-arm64.zip
-	sha256sums_aarch64 = e5668b2475b6fcb9d3eba3c970fb7e62e15ccede94304de43f8254e1cc36796d
+	source_x86_64 = apifox-2.8.59-linux.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v2.8.59/Apifox-linux-2.8.59.zip
+	sha256sums_x86_64 = 3085518a3689f41d1ff28c4cd8cf0e9d5b0d54c5c77bb839f8327e1ddd719a1c
+	source_aarch64 = apifox-2.8.59-linux-arm64.zip::https://github.com/DBeidachazi/apifox-appimage/releases/download/v2.8.59/Apifox-linux-2.8.59-arm64.zip
+	sha256sums_aarch64 = da2bccffab6dfbe8193e29f85febc8c7e3ed9fe502979c8734f5324e0aa7ec99
 
 pkgname = apifox-appimage
