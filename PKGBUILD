@@ -17,7 +17,7 @@ optdepends=(
     'adwaita-fonts: Adwaita Sans SSD title bars matching GTK apps'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('9421abd92b1d3814498de4d7543031535b42ddd02e18f4d87f153da4e77f3136')
 
 build() {
     cd "$pkgname-$pkgver"

@@ -21,6 +21,6 @@ pkgbase = driftwm
 	optdepends = slurp: region selection for screenshots
 	optdepends = adwaita-fonts: Adwaita Sans SSD title bars matching GTK apps
 	source = driftwm-0.24.0.tar.gz::https://github.com/malbiruk/driftwm/archive/refs/tags/v0.24.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = 9421abd92b1d3814498de4d7543031535b42ddd02e18f4d87f153da4e77f3136
 
 pkgname = driftwm
