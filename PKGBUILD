@@ -3,15 +3,15 @@
 
 pkgname=upd72020x-fw
 pkgver=1.1.0
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc="Renesas uPD720201 / uPD720202 USB 3.0 chipsets firmware"
 arch=('any')
-url="https://git.disroot.org/glektarssza/aur-upd72020x-fw"
+url="https://forgejo.glektarssza.com/glektarssza/aur-upd72020x-fw"
 license=('custom')
 _tarballver=1.0.0
 source=(
-    "uPD72020x-Firmware-$_tarballver.tar.gz::https://git.disroot.org/glektarssza/aur-upd72020x-fw/releases/download/v1.0.0-3/uPD72020x-Firmware-$_tarballver.tar.gz"
+    "uPD72020x-Firmware-$_tarballver.tar.gz::https://forgejo.glektarssza.com/glektarssza/aur-upd72020x-fw/releases/download/v1.0.0-3/uPD72020x-Firmware-$_tarballver.tar.gz"
     "remove.hook"
 )
 sha512sums=(
