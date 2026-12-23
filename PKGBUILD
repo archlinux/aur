@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=dffy-bin
-pkgver=0.9.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Fast terminal diff viewer for git, built for large repositories: file tree and split or unified view, syntax-aware diff, watch mode, JSON output and an MCP server for coding agents"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_aarch64=("${_tar_aarch64}::https://github.com/amalucelli/dffy/releases/do
 # Both archives hold a file called dffy, so they are unpacked by arch below
 # instead of into the same source directory.
 noextract=("${_tar_x86_64}" "${_tar_aarch64}")
-sha256sums_x86_64=('ca2421a9eb4223bf3e49810f1fbfdd9071e228fad022e2350bc04fffff6a7c89')
-sha256sums_aarch64=('858de12faeae5dcebd12d37e03b49f043d35428986e91f8e23678867565e6141')
+sha256sums_x86_64=('18938b8f1a6e846fe7b8b87b932119818514e35bebc6749fa03ce256911e8575')
+sha256sums_aarch64=('8826639c1feb2178f555020be875ae5ff669ad603c534ac002e396ea08e66c65')
 
 package() {
   local tar_var="_tar_${CARCH}"
