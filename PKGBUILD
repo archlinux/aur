@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=texturecraft-nightly-bin
-pkgver=0.7.4.nightly.20261220.50589231628.1.g3102cd13e182
+pkgver=0.7.4.nightly.20261223.51262414933.1.ga05b554834ba
 pkgrel=1
 pkgdesc="TextureCraft 3D texture painting editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/texturecraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/texturecraft/releases/download/v0.7.4-nightly.20261220.50589231628.1.g3102cd13e182/texturecraft-0.7.4-nightly.20261220.50589231628.1.g3102cd13e182-linux-x86_64-nightly.tar.gz")
-sha256sums=('2626a70f3075f65954312241fe4a7387394b09c0bcf8f8fd6bf23c444c1d7b3b')
+source=("https://github.com/storytold/texturecraft/releases/download/v0.7.4-nightly.20261223.51262414933.1.ga05b554834ba/texturecraft-0.7.4-nightly.20261223.51262414933.1.ga05b554834ba-linux-x86_64-nightly.tar.gz")
+sha256sums=('475b22c7886dd76c169f93092bbefef2410e5539291756b0c25d7c1ed807281c')
 
 package() {
     install -Dm755 "texturecraft" "$pkgdir/usr/bin/texturecraft-nightly"
