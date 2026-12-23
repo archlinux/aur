@@ -1,7 +1,7 @@
 # Maintainer: Ilyas Turki <turki.ilyass@gmail.com>
 pkgbase=universe-bin
 pkgname=(universe-bin universe-desktop-bin)
-pkgver=0.0.22
+pkgver=0.0.23
 pkgrel=1
 pkgdesc='Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope (prebuilt release)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
   "metadata-$pkgver.json::$url/raw/v$pkgver/extension/metadata.json"
   "extension-$pkgver.js::$url/raw/v$pkgver/extension/extension.js"
 )
-sha256sums=('3c2ab8291a1fb66cc6d1bd266a949b16aa9ca838d619d594dbd67e5caa9d4725'
+sha256sums=('486ca87ef3d70368fd3784c74d56e6cb1553a4a60699307e04106657f27dfd01'
             '9553a252999bd38451c6d7a3601eec64ea295c5f1761426106fc92d3add7fcb1'
             '0a816e72334c2668401b2ddf538a185c3568efa8e7f291ec29dd42ac0a0bce75')
 _id=io.github.ilyasturki.UniverseDesktop

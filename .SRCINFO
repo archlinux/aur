@@ -1,6 +1,6 @@
 pkgbase = universe-bin
 	pkgdesc = Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope (prebuilt release)
-	pkgver = 0.0.22
+	pkgver = 0.0.23
 	pkgrel = 1
 	url = https://github.com/ilyasturki/universe
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = universe-bin
 	makedepends = python-installer
 	options = !debug
 	options = !strip
-	source = universe-bin-0.0.22.tar.gz::https://github.com/ilyasturki/universe/releases/download/v0.0.22/universe-x86_64-linux.tar.gz
-	source = metadata-0.0.22.json::https://github.com/ilyasturki/universe/raw/v0.0.22/extension/metadata.json
-	source = extension-0.0.22.js::https://github.com/ilyasturki/universe/raw/v0.0.22/extension/extension.js
-	sha256sums = 3c2ab8291a1fb66cc6d1bd266a949b16aa9ca838d619d594dbd67e5caa9d4725
+	source = universe-bin-0.0.23.tar.gz::https://github.com/ilyasturki/universe/releases/download/v0.0.23/universe-x86_64-linux.tar.gz
+	source = metadata-0.0.23.json::https://github.com/ilyasturki/universe/raw/v0.0.23/extension/metadata.json
+	source = extension-0.0.23.js::https://github.com/ilyasturki/universe/raw/v0.0.23/extension/extension.js
+	sha256sums = 486ca87ef3d70368fd3784c74d56e6cb1553a4a60699307e04106657f27dfd01
 	sha256sums = 9553a252999bd38451c6d7a3601eec64ea295c5f1761426106fc92d3add7fcb1
 	sha256sums = 0a816e72334c2668401b2ddf538a185c3568efa8e7f291ec29dd42ac0a0bce75
 
@@ -50,7 +50,7 @@ pkgname = universe-bin
 	optdepends = grim: screenshots on sway, hyprland and niri
 	optdepends = spectacle: screenshots on KDE Plasma
 	optdepends = universe-desktop-bin: the library in a GTK app for mouse and keyboard
-	provides = universe=0.0.22
+	provides = universe=0.0.23
 	conflicts = universe
 
 pkgname = universe-desktop-bin
@@ -62,8 +62,8 @@ pkgname = universe-desktop-bin
 	depends = gtk4>=1:4.22
 	depends = hicolor-icon-theme
 	depends = libadwaita>=1:1.9
-	depends = universe=0.0.22
+	depends = universe=0.0.23
 	optdepends = gst-libav: recordings played in the app (H.264, HEVC)
 	optdepends = gst-plugins-bad: recordings played in the app (AV1, VA-API)
-	provides = universe-desktop=0.0.22
+	provides = universe-desktop=0.0.23
 	conflicts = universe-desktop
