@@ -1,0 +1,17 @@
+pkgbase = python-feetech-servo-sdk
+	pkgdesc = Serial protocol and synchronized control for Feetech servos
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Adam-Software/FEETECH-Servo-Python-SDK
+	arch = any
+	license = Unlicense
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-pyserial
+	source = python-feetech-servo-sdk-1.0.0.tar.gz::https://github.com/Adam-Software/FEETECH-Servo-Python-SDK/archive/refs/tags/v.1.0.0.tar.gz
+	sha256sums = 70399bd0770c9f90ae6592cda6ee61930f3ef78966a081c6f60a35b1ff1b8e8e
+
+pkgname = python-feetech-servo-sdk
