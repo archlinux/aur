@@ -3,8 +3,8 @@
 
 pkgbase=btcd
 pkgname=('btcd' 'btcwallet')
-pkgver=0.27.0
-_pkgver_btcd=v0.27.0
+pkgver=0.28.0
+_pkgver_btcd=v0.28.0
 _pkgver_btcwallet=v0.18.0
 pkgrel=1
 pkgdesc="btcd an alternative full node Bitcoin implementation written in Go and btcwallet a secure Bitcoin wallet daemon written in Go "
@@ -18,7 +18,7 @@ provides=('btcd' 'btcwallet')
 conflicts=('btcd')
 source=(git+https://github.com/btcsuite/btcd#tag=$_pkgver_btcd
         git+https://github.com/btcsuite/btcwallet#tag=$_pkgver_btcwallet)
-sha256sums=('c94b07bd4d25cff09f8334288f1f069e0201b31e3803a88552859f83b094ddad'
+sha256sums=('487c2871a740f86683b332e8a4d0d606199827d2c371e7caf15509048d7522d5'
             '04ef29c47ce0d249effab1089c06b248c231ac925e384b5c95739088cf0033be')
 
 prepare() {
