@@ -1,6 +1,6 @@
 pkgbase = python-ema-pytorch
 	pkgdesc = Exponential moving averages for PyTorch models and tensor trees
-	pkgver = 0.8.3
+	pkgver = 0.8.5
 	pkgrel = 1
 	url = https://github.com/lucidrains/ema-pytorch
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-ema-pytorch
 	depends = python
 	depends = python-numpy
 	depends = python-pytorch>=2.0
-	source = python-ema-pytorch-0.8.3.tar.gz::https://github.com/lucidrains/ema-pytorch/archive/762c471c221c50b770c3ba10274e6b5b08d15a7b.tar.gz
-	sha256sums = c9135990a6e7c3312497b1849731cb3b068fecde088e08b83f3f53d16bf924a4
+	source = python-ema-pytorch-0.8.5.tar.gz::https://github.com/lucidrains/ema-pytorch/archive/ce891bb682a693f57a08cdd83315075100121c7e.tar.gz
+	sha256sums = fd8787bee2d44242835d00cf607bc71bcb01f5c0db63020eeace96a0a8eb5531
 
 pkgname = python-ema-pytorch
