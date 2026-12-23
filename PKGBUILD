@@ -1,10 +1,10 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Development package: builds the latest commit of the main branch.
 pkgname=bitter-browser-git
-pkgver=0.9.3.r0.g330aaaa
+pkgver=0.9.5.r0.g137381a
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://browser.bebitterbebetter.com.br/'
 license=('MPL-2.0')
 depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0' 'gstreamer' 'gst-plugins-base-libs')
