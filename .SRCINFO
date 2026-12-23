@@ -1,0 +1,22 @@
+pkgbase = ppm-bin
+	pkgdesc = Pumpkin Package Manager for Minecraft server plugins (prebuilt)
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/Pumpkin-MC/ppm
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = glibc>=2.39
+	depends = libgcc
+	provides = ppm=0.1.2
+	conflicts = ppm
+	options = !strip
+	options = !debug
+	source = ppm-0.1.2-LICENSE::https://github.com/Q2297045667/ppm/releases/download/0.1.2/LICENSE
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = ppm-0.1.2-x86_64::https://github.com/Q2297045667/ppm/releases/download/0.1.2/ppm-X64-Linux
+	sha256sums_x86_64 = 3c024942710f6b6487d30af4c3f5d374faac7cb81ee30df13898c5a72eca4fe6
+	source_aarch64 = ppm-0.1.2-aarch64::https://github.com/Q2297045667/ppm/releases/download/0.1.2/ppm-ARM64-Linux
+	sha256sums_aarch64 = 600a069c56b1320394eee56e439fd2edc1bce465aca528fe49433cb4c8ec910e
+
+pkgname = ppm-bin
