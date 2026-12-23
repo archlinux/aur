@@ -1,6 +1,6 @@
 # Maintainer: Sam M <contact@s-mc.io>
 pkgname=nuvio-desktop
-pkgver=0.1.44_beta
+pkgver=0.1.45_beta
 pkgrel=1
 pkgdesc="A modern media hub desktop application (AppImge)"
 
@@ -21,7 +21,7 @@ _appimge="Nuvio-Linux-${CARCH}-${_pkgver}.AppImage"
 options=('!strip' '!debug') # prebuilt binaries: don't strip, don't emit a debug package
 source=("${_appimge}::${url}/releases/download/${_pkgver}/$_appimge")
 noextract=("nuvio-${_pkgver}.AppImage")
-sha256sums=('42d391f08e76a0c58fa7078a5cfafe39e06e0e40030df111155eeba31a690809')
+sha256sums=('fcedd6864af6fba643771acb8cc1587f9039f8bf780b54cd9c6269148d4b1260')
 
 package() {
 	cd "${srcdir}"

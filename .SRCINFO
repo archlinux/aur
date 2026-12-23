@@ -1,6 +1,6 @@
 pkgbase = nuvio-desktop
 	pkgdesc = A modern media hub desktop application (AppImge)
-	pkgver = 0.1.44_beta
+	pkgver = 0.1.45_beta
 	pkgrel = 1
 	url = https://github.com/NuvioMedia/NuvioDesktop
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = nuvio-desktop
 	conflicts = nuvio-desktop-bin
 	conflicts = nuvio
 	conflicts = nuvio-desktop-git
-	noextract = nuvio-0.1.44-beta.AppImage
+	noextract = nuvio-0.1.45-beta.AppImage
 	options = !strip
 	options = !debug
-	source = Nuvio-Linux-x86_64-0.1.44-beta.AppImage::https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.44-beta/Nuvio-Linux-x86_64-0.1.44-beta.AppImage
-	sha256sums = 42d391f08e76a0c58fa7078a5cfafe39e06e0e40030df111155eeba31a690809
+	source = Nuvio-Linux-x86_64-0.1.45-beta.AppImage::https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.45-beta/Nuvio-Linux-x86_64-0.1.45-beta.AppImage
+	sha256sums = fcedd6864af6fba643771acb8cc1587f9039f8bf780b54cd9c6269148d4b1260
 
 pkgname = nuvio-desktop
