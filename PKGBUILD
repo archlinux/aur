@@ -2,7 +2,18 @@
 ##If you spot any issues, please don't hesitate to email me.
 ##Email: pony at just-a-pony dot net
 pkgname=yukigram-desktop
-pkgver=7.4.7.1
+pkgver=7.5.4.0
+
+#they must gone mad
+_td_commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+_tg_owt_commit=b0f60203a4348eb4062346a18276170a499f9234
+_tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+_wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+_tinyasr_commit=bd8e59900de75a18ce1dc0041d6afb703a53c117
+_tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+_tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
+_tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
+
 pkgrel=1
 pkgdesc='A patch-based Telegram Desktop fork, minus the bullshit, plus the features'
 arch=('x86_64')
@@ -20,6 +31,7 @@ depends=(
   'kcoreaddons'
   'libavif'
   'libdispatch'
+  'libdrm'
   'libfido2'
   'libgcc'
   'libheif'
@@ -53,29 +65,29 @@ depends=(
   'qt6-svg'
   'qt6-wayland'
   'rnnoise'
-  'tlottie'
   'ttf-opensans'
   'xxhash'
   'zlib'
     )
 makedepends=(
   'boost'
-  'boost-libs'
   'cargo'
   'cmake'
   'git'
   'glib2-devel'
   'gobject-introspection'
-  'just'
-  'qt6-shadertools'
   'gperf'
-  'libtg_owt'
+  'libepoxy'
+  'libva'
   'microsoft-gsl'
   'ninja'
+  'protobuf'
   'python'
+  'qt6-shadertools'
   'range-v3'
   'tl-expected'
   'vulkan-headers'
+  'yasm'
 )
 optdepends=(
   'geoclue: geoinformation support'
@@ -86,67 +98,129 @@ optdepends=(
   'xdg-desktop-portal: desktop integration'
 )
 
-_td_commit=e7ac61dd69409c31b3c8c7367b33b07eecce701f
-_wallet_engine_patch_commit=8a28b8433af70771c3d101c776ad837a94bd47ec
-_wallet_engine_ver=0.0.7
 source=(
   "https://github.com/telegramdesktop/tdesktop/releases/download/v${pkgver%.*}/tdesktop-${pkgver%.*}-full.tar.gz"
   "git+https://github.com/tdlib/td.git#commit=${_td_commit}"
-  wallet-engine-${_wallet_engine_ver}.tar.gz::https://github.com/i582/wallet-engine/archive/refs/tags/v${_wallet_engine_ver}.tar.gz
   "https://github.com/yukigram/yukigram/archive/refs/tags/v${pkgver}.tar.gz"
-  wallet-engine-${_wallet_engine_patch_commit}.patch::https://github.com/desktop-app/patches/raw/${_wallet_engine_patch_commit}/wallet-engine.patch
   "0000-Fix-Pony-fix-lang-res-file-loc.patch"
+  
+  "git+https://github.com/desktop-app/tg_owt.git#commit=${_tg_owt_commit}"
+  "git+https://gitlab.com/chromiumsrc/libyuv.git"
+  "git+https://github.com/cisco/sframe.git"
+  "git+https://github.com/dkaraush/tlottie.git#commit=${_tlottie_commit}"
+  "git+https://github.com/i582/wallet-engine.git#commit=${_wallet_engine_commit}"
+  "git+https://github.com/dkaraush/tinyasr.git#commit=${_tinyasr_commit}"
+  "git+https://github.com/dkaraush/tinylid.git#commit=${_tinylid_commit}"
+  "git+https://github.com/desktop-app/tmath.git#commit=${_tmath_commit}"
+  "git+https://github.com/desktop-app/tmarkdown.git#commit=${_tmarkdown_commit}"
+  "tdesktop-rust.lib.rs"
+
 )
 
-sha512sums=('63e1649120de004530961b9fae6a3a0cb015af8ad24d2aba60bf2187e442a7a2cad02a876682a3b1bd8e6526de0c8b1457890caad6be0f18d935a3e832fe3702'
-            'b77517cefa298b6420890a060fc917fb0d95ebf7b2c2a60fc491203859da3296fe33229ea03f53032642ed0eb14ef118916f9099ed0f0ba7c643dcb684d1d891'
-            'f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6'
-            'd13862c513e67e08a14099d464e6b2465f81f5e9d9f30f0f6f1d467b2a000bd8f5090c9a8d9b500b252e451d0b4656636f66ab6752d318102722ca0d52c976a3'
-            '02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d'
-            '392c4ca2a7b6dc276a49f5281949ec4f96707c881113441c1c717e5fd6cc689a85634a49bbd6f55150d09340be298cb25bf2b5d54b1a2fe87b5baa87f1c0ea72')
+sha512sums=('41befaf4f4edbc3130387837f327fd2b95ddae4e9eb7a62cb6c256779c46506a0cff9189af63607a9728d7142d68111122a3062e59bf03f458198779e934f44e'
+            'b224a8488ce904af4c9aa03384878811af2fb779aee2bd7daa76acbd3adfd5e0688340e4eea619f069c324397dc0422002526b2f9445c9f3bc0344c767fbbd54'
+            '779dba447876888724c15fb97aba52abdc461576625f867732dc61168b41ff2ba2bcc54281e9383511ff4bbbfbb39fedf35f0d1233be594d0c361ce506ed63ae'
+            '392c4ca2a7b6dc276a49f5281949ec4f96707c881113441c1c717e5fd6cc689a85634a49bbd6f55150d09340be298cb25bf2b5d54b1a2fe87b5baa87f1c0ea72'
+            'a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e'
+            'SKIP'
+            'SKIP'
+            'a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1'
+            '65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41'
+            '953299d85152a59e2f95dc86cb37f4140f79baee3ad04ae676ae01fd23ea970c6ae10a0cbb6427748cf47e2ef98a6dfa53f74955118fe17261d1f7903582be73'
+            'd1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e'
+            '2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c'
+            '2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567'
+            'd495686b7993dbc3f92de5e0198d06d5248d987c4580f9814bb784a6593cd2ec1447e735472ed0ef80371a25f405ca4aa6fa8825721ffb89472fec704b1ad05b')
 
 
 prepare() {
+  local _patches="$srcdir/tdesktop-${pkgver%.*}-full/Telegram/ThirdParty/patches"
+
+  cd "$srcdir/tg_owt"
+  git rm src/third_party/{abseil-cpp,libsrtp}
+
+  git submodule init
+  git submodule set-url src/third_party/libyuv "$srcdir/libyuv"
+  git submodule set-url src/third_party/sframe/src "$srcdir/sframe"
+  git -c protocol.file.allow=always submodule update
+
+  patch -d "$srcdir/wallet-engine" -Np1 -i "$_patches/wallet-engine.patch"
+  cargo fetch --locked --manifest-path "$srcdir/wallet-engine/bindgen/cpp/bindgen/Cargo.toml" --target host-tuple
+
+  install -Dm644 "$_patches"/tdesktop_rust/Cargo.{toml,lock} -t "$srcdir/tdesktop_rust/"
+  install -Dm644 "$srcdir/tdesktop-rust.lib.rs" "$srcdir/tdesktop_rust/src/lib.rs"
+
+  cd "$srcdir/tdesktop_rust"
+  cargo fetch --locked --target host-tuple
+  cargo fetch --locked --manifest-path "$srcdir/tdesktop-${pkgver%.*}-full/Telegram/ThirdParty/twidget/rust/Cargo.toml" --target host-tuple
+
   cd "$srcdir"/tdesktop-${pkgver%.*}-full/
   for p in "$srcdir"/yukigram-${pkgver}/tdesktop/cur/*.patch;do
     patch -Np1 <"$p"
   done
   patch -Np1 < "$srcdir"/0000-Fix-Pony-fix-lang-res-file-loc.patch
-  
-  cd "$srcdir"/wallet-engine-${_wallet_engine_ver}
-  patch -Np1 -i "$srcdir"/wallet-engine-${_wallet_engine_patch_commit}.patch
+}
+
+_build_tdesktop_rust() {
+  cd "$srcdir/tdesktop_rust"
+  export CARGO_PROFILE_RELEASE_LTO=true
+  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+  cargo rustc --frozen --lib --release --crate-type staticlib,cdylib
+  install -Dm644 target/release/libtdesktop_rust.a -t install/lib/
+  install -Dm644 ../tlottie/include/tlottie.h -t install/include/tlottie/
+  install -Dm644 ../tinyasr/include/tinyasr.h -t install/include/tinyasr/
+  install -Dm644 ../tinylid/include/tinylid.h -t install/include/tinylid/
+  install -Dm644 ../tmath/include/tmath.h -t install/include/tmath/
+  cp -r ../tmath/replay/. install/include/tmath/
+  install -Dm644 ../tmarkdown/include/tmarkdown.h -t install/include/tmarkdown/
+  install -d install/include/wallet_engine
+  cargo run --frozen --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- \
+    --library --out-dir install/include/wallet_engine \
+    target/release/libtdesktop_rust.so
+}
+
+_build_td() {
+  cmake -S "$srcdir/td" -B "$srcdir/td/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX="$srcdir/td/install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -Wno-dev \
+    -DTD_E2E_ONLY=ON
+  cmake --build "$srcdir/td/build"
+  cmake --install "$srcdir/td/build"
+}
+_build_tg_owt() {
+  # Upstream stated that only static builds are really supported so that's what we'll do.
+  # https://github.com/desktop-app/tg_owt/issues/75#issuecomment-992061171
+  cmake -S "$srcdir/tg_owt" -B "$srcdir/tg_owt/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX="$srcdir/tg_owt/install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_SHARED_LIBS=OFF
+  cmake --build "$srcdir/tg_owt/build"
+  cmake --install "$srcdir/tg_owt/build"
 }
 
 build() {
   export CMAKE_BUILD_PARALLEL_LEVEL=${MAKEFLAGS#-j}
+  _build_tdesktop_rust
+  _build_td
+  _build_tg_owt
+
+
   
-  cd wallet-engine-${_wallet_engine_ver}
-  just build
-  just bindings-cpp
-  install -Dm644 target/release/libwallet_engine.a -t install/lib/
-  install -Dm644 bindings/cpp-experimental/* -t install/include/wallet_engine/
-  cd ..
-
-  cmake -S td -B td/build \
-    -DCMAKE_BUILD_TYPE=None \
-    -DCMAKE_INSTALL_PREFIX="$PWD/td/install" \
-    -Wno-dev \
-    -DTD_E2E_ONLY=ON
-  cmake --build td/build
-  cmake --install td/build
-
-
-  cmake -B build -S tdesktop-${pkgver%.*}-full -G Ninja \
+  cmake -S "$srcdir/tdesktop-${pkgver%.*}-full" -B "$srcdir/build" -G Ninja \
     -DCMAKE_VERBOSE_MAKEFILE=ON \
-    -DCMAKE_INSTALL_PREFIX="/usr" \
+    -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \
-    -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
-    -DCMAKE_PREFIX_PATH="$PWD/wallet-engine-${_wallet_engine_ver}/install" \
-    -DCMAKE_BUILD_TYPE=Release \
+    -Dtde2e_DIR="$srcdir/td/install/lib/cmake/tde2e" \
+    -Dtg_owt_DIR="$srcdir/tg_owt/install/lib/cmake/tg_owt" \
+    -DCMAKE_PREFIX_PATH="$srcdir/tdesktop_rust/install" \
+    -DCMAKE_BUILD_TYPE=None \
     -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
     -DTDESKTOP_API_ID=611335 \
     -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c
-  cmake --build build
+  cmake --build "$srcdir/build"
 }
 
 package() {
