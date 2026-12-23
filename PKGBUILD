@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system curl HTTPS trust from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=freebuff-desktop-bin
 pkgver=0.0.212
-pkgrel=5
+pkgrel=6
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -53,6 +53,7 @@ optdepends=('bubblewrap: /usr/bin/bwrap sandbox for sponsored agent tasks on Lin
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
+            'upower: org.freedesktop.UPower battery status and power-save state'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'wireplumber: PipeWire session and policy manager for voice and audio devices'
             'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
