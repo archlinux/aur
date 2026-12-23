@@ -1,6 +1,6 @@
 pkgbase = sone-git
 	pkgdesc = Native Linux TIDAL client — lossless streaming with bit-perfect ALSA output (git)
-	pkgver = 0.24.0.r10.g9e1c747
+	pkgver = 0.24.0.r11.g88d6f02
 	pkgrel = 1
 	url = https://github.com/lullabyX/sone
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = sone-git
 	optdepends = gst-libav: FFmpeg AAC decoder for lossy quality tiers (faad from gst-plugins-bad is used otherwise)
 	optdepends = gst-plugin-pipewire: PipeWire audio support
 	optdepends = alsa-plugins: exclusive ALSA output (bit-perfect mode)
-	provides = sone=0.24.0.r10.g9e1c747
+	provides = sone=0.24.0.r11.g88d6f02
 	conflicts = sone
 	conflicts = sone-bin
 	source = sone::git+https://github.com/lullabyX/sone.git#branch=master
