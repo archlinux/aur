@@ -1,0 +1,7 @@
+{
+  "name": "agent_f",
+  "description": "Agent F helper",
+  "path": "/usr/lib/agent-f/agent_f_host.py",
+  "type": "stdio",
+  "allowed_extensions": ["agent-f@drubino-mozilla.github.io"]
+}
