@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=zero-breach-toolkit
-pkgver=2.0.4
+pkgver=3.0.4
 pkgrel=1
 pkgdesc="Offline spyware-triage scanner: checks local device traces against published mercenary-spyware IOC feeds"
 arch=('any')
