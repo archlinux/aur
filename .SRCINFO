@@ -1,0 +1,38 @@
+pkgbase = kwing-bin
+	pkgdesc = Kwi terminal fork with horizontal sidebar tabs and the Chocula theme
+	pkgver = 0.3.80
+	pkgrel = 1
+	url = https://github.com/snapetech-org/kwiNG
+	arch = x86_64
+	license = GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+	depends = kconfig
+	depends = kcoreaddons
+	depends = kcolorscheme
+	depends = kdbusaddons
+	depends = kguiaddons
+	depends = ki18n
+	depends = kio
+	depends = kirigami
+	depends = kirigami-addons
+	depends = kirigami-app-components
+	depends = kitemmodels
+	depends = knotifications
+	depends = kpty
+	depends = kwindowsystem
+	depends = libghostty-vt>=1.1.0
+	depends = libx11
+	depends = ncurses
+	depends = qqc2-desktop-style
+	depends = qt6-base
+	depends = qt6-declarative
+	provides = kwing=0.3.80
+	conflicts = kwing
+	conflicts = kwing-git
+	conflicts = kwi
+	conflicts = kwi-git
+	options = !debug
+	options = !strip
+	source = kwing-0.3.80-arch-x86_64.tar.gz::https://github.com/snapetech-org/kwiNG/releases/download/v0.3.80/kwing-arch-x86_64.tar.gz
+	sha256sums = 2a449aa226d0ab21e8003784c575fd0a2d3d14c90b69d80801058b6d6e79ace3
+
+pkgname = kwing-bin
