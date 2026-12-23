@@ -1,6 +1,6 @@
 pkgbase = sharkfin
 	pkgdesc = Messaging over MCP for agent/human development teams
-	pkgver = 0.134.5
+	pkgver = 0.134.6
 	pkgrel = 1
 	url = https://github.com/Work-Fort/Sharkfin
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sharkfin
 	makedepends = go
 	makedepends = nodejs
 	makedepends = pnpm
-	source = https://github.com/Work-Fort/Sharkfin/archive/refs/tags/v0.134.5.tar.gz
-	sha256sums = 36cb90926b16423a626bbae8718653ceb37f540287a84f4b8e057163533c01bd
+	source = https://github.com/Work-Fort/Sharkfin/archive/refs/tags/v0.134.6.tar.gz
+	sha256sums = cabb35807ff6be6be51328ac58a972fce7cf7e4b1d2e560a8272a95d1789b519
 
 pkgname = sharkfin
