@@ -1,6 +1,6 @@
 pkgbase = awsm-bin
 	pkgdesc = A fast command-line tool to manage your AWS profiles, sessions, and console access with ease
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://github.com/AleG03/awsm
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = awsm-bin
 	license = BSL-1.1
 	provides = awsm
 	conflicts = awsm
-	source_x86_64 = https://github.com/AleG03/awsm/releases/download/v1.8.0/awsm_1.8.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 646e218509c87d6a21efe9ed6341ee3f3b74e4dc5fdec018eada3a76d0483201
-	source_aarch64 = https://github.com/AleG03/awsm/releases/download/v1.8.0/awsm_1.8.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 32c4a5b66b64783c1b9052c9f1798d9a4f49966e41aea5bafd8edd4dee29bd21
+	source_x86_64 = https://github.com/AleG03/awsm/releases/download/v1.8.1/awsm_1.8.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 23b7e3f8ed4bfe95291950c9db21f618bfa8d56c6e277cc633b3313096f0eb22
+	source_aarch64 = https://github.com/AleG03/awsm/releases/download/v1.8.1/awsm_1.8.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = b9ec6e2f759b59dc7d7297bb78703953d457967ba99886a05e6f94cea85b6ef0
 
 pkgname = awsm-bin
