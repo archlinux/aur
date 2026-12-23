@@ -1,6 +1,6 @@
 pkgbase = nebula-desktop-bin
 	pkgdesc = Desktop companion app for nebula.gg
-	pkgver = 0.2.112
+	pkgver = 0.2.113
 	pkgrel = 1
 	url = https://github.com/agent-labs-dev/nebula-desktop/tree/main/apps/desktop
 	install = nebula-desktop-bin.install
@@ -33,11 +33,11 @@ pkgbase = nebula-desktop-bin
 	depends = pango
 	depends = systemd-libs
 	depends = libayatana-appindicator
-	provides = nebula-desktop=0.2.112
+	provides = nebula-desktop=0.2.113
 	conflicts = nebula-desktop
-	noextract = Nebula-0.2.112-x64.pacman
+	noextract = Nebula-0.2.113-x64.pacman
 	options = !strip
-	source = Nebula-0.2.112-x64.pacman::https://app-assets.nebula.gg/desktop/stable/0.2.112/Nebula-x64.pacman
-	sha256sums = 3b488688850f6583ee14becfdbe9f95985cbe85fe1c59d9e18f5583bcded0753
+	source = Nebula-0.2.113-x64.pacman::https://app-assets.nebula.gg/desktop/stable/0.2.113/Nebula-x64.pacman
+	sha256sums = 139de57fb21a7b892ce301519cc32fe5fec4e79212415abc081a6f35c93bb695
 
 pkgname = nebula-desktop-bin
