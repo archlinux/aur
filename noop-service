@@ -1,0 +1,43 @@
+#!/bin/bash
+# Usage: noop-service primary|worker
+# Runs the Noop daemon for noop-primary.service / noop-worker.service. `noop init` decides which role a machine has
+# and `noop run` follows it, so this only refuses to start under the wrong service name.
+# Exit status 78 means "needs the user": the units do not restart on it.
+want=$1
+case $want in
+    primary) setup='noop init --primary https://<your Worker> --token <HUB_TOKEN>' ;;
+    worker)  setup='noop init https://<your Worker>' ;;
+    *) echo "usage: noop-service primary|worker" >&2; exit 78 ;;
+esac
+
+# user-installed agent CLIs, after the system's
+PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.bun/bin:$HOME/.local/share/mise/shims"
+export PATH
+
+home=${NOOP_HOME:-$HOME/.noop}
+[[ -z $NOOP_HOME && ! -d $home && -d $HOME/.agent-hub ]] && home=$HOME/.agent-hub
+if [[ ! -e ${HUB_CONF:-$home/noop.toml} ]]; then
+    echo "this machine is not set up yet; run: $setup" >&2
+    exit 78
+fi
+
+# the first line of `noop status` is "noop · <host> (primary)" or "(worker)"
+IFS= read -r line < <(NO_COLOR=1 timeout 30 noop status 2>/dev/null)
+kill $! 2>/dev/null; wait $! 2>/dev/null  # the rest of the status is not needed
+case $line in
+    *"(primary)") role=primary ;;
+    *"(worker)")  role=worker ;;
+    *) echo "could not read this machine's role from 'noop status'" >&2; exit 1 ;;
+esac
+if [[ $role != "$want" ]]; then
+    echo "this machine is the fleet's $role, not a $want; use: systemctl --user enable --now noop-$role" >&2
+    exit 78
+fi
+
+# one daemon per user: the lock is held by the daemon itself, through the inherited descriptor
+exec 9>"${XDG_RUNTIME_DIR:?}/noop-daemon.lock"
+if ! flock -n 9; then
+    echo "another Noop service is still running (it may be finishing its tasks)" >&2
+    exit 78
+fi
+exec noop run

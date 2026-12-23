@@ -1,0 +1,18 @@
+[Unit]
+Description=Noop daemon (worker)
+Documentation=https://github.com/jinzhongjia/noop/blob/main/docs/deploy.md
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/noop-jin/noop-service worker
+Restart=always
+RestartSec=10
+# not set up, or set up for the other role
+RestartPreventExitStatus=78
+# SIGTERM goes to the daemon only, which lets running agents finish (up to 60 minutes each)
+KillMode=mixed
+TimeoutStopSec=5400
+Nice=5
+
+[Install]
+WantedBy=default.target

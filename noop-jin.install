@@ -1,0 +1,20 @@
+post_install() {
+    cat <<'MSG'
+==> Noop runs as a systemd user service, under the account your agent CLIs are signed in to.
+    Primary (one per fleet):
+      noop init --primary https://<your Worker> --token <HUB_TOKEN>
+      noop 2fa setup
+      systemctl --user enable --now noop-primary
+    Worker:
+      noop init https://<your Worker>
+      systemctl --user enable --now noop-worker
+    To keep it running while logged out: loginctl enable-linger
+MSG
+}
+
+post_upgrade() {
+    cat <<'MSG'
+==> Restart Noop to load the new version (it waits for running tasks):
+      systemctl --user try-restart --no-block noop-primary noop-worker
+MSG
+}
