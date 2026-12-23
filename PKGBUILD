@@ -1,6 +1,6 @@
 # Maintainer: lucas <lucaszhou007@163.com>
 pkgname=deepseek-harness-bin-autotrack
-pkgver=0.3.0~rc.4
+pkgver=0.4.0~alpha.1
 pkgrel=1
 pkgdesc='DeepSeek Harness CLI and agent harness (auto-tracked npm releases)'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=('dsh' 'dsh-bin' 'deepseek-harness' 'deepseek-harness-bin'
 # (0.2.2~rc.4 < 0.2.2); the registry tarball name uses "-", map it back.
 source=("dsh-${pkgver//\~/-}.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${pkgver//\~/-}.tgz"
         dsh-web.service)
-sha256sums=('b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382'
+sha256sums=('06372b167de673d8a4a28b18168275a61d23a960167a6596e9952b206b4315c7'
             '69613f7934e1062261bb47eda8db29fd54e0d6246ebb552dd3c75b31bbe6da27')
 
 prepare() {
