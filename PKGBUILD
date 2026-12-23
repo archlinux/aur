@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A TUI manual viewer for every command-line tool you have"
 
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9330bf66f90b74ab2151c38e3a0d258f751d7878b27232b49e4ea3ab9e1ea2df')
-sha256sums_aarch64=('7209d9e91f7fe8e2a11b059a6054d5a1138a505150a9b836c806e6507ef62d1e')
+sha256sums_x86_64=('712acfd476fe94b375dc55ba0af032b3a76e7bc7426fa0960dfa71a1b2eb45aa')
+sha256sums_aarch64=('19e406e13feea5d78568cfd48dd3604bb4e4c8ee37d6a7b815101d3270bb3dbd')
 
 
 case ${CARCH} in

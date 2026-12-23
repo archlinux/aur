@@ -1,6 +1,6 @@
 pkgbase = mandible-bin
 	pkgdesc = A TUI manual viewer for every command-line tool you have
-	pkgver = 0.9.2
+	pkgver = 0.9.3
 	pkgrel = 1
 	url = https://github.com/AS-FOSS/mandible
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = mandible-bin
 	provides = mandible
 	conflicts = mandible
 	options = !strip
-	source_x86_64 = mandible-x86_64-0.9.2.tgz::https://github.com/AS-FOSS/mandible/releases/download/v0.9.2/mandible-v0.9.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9330bf66f90b74ab2151c38e3a0d258f751d7878b27232b49e4ea3ab9e1ea2df
-	source_aarch64 = mandible-aarch64-0.9.2.tgz::https://github.com/AS-FOSS/mandible/releases/download/v0.9.2/mandible-v0.9.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 7209d9e91f7fe8e2a11b059a6054d5a1138a505150a9b836c806e6507ef62d1e
+	source_x86_64 = mandible-x86_64-0.9.3.tgz::https://github.com/AS-FOSS/mandible/releases/download/v0.9.3/mandible-v0.9.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 712acfd476fe94b375dc55ba0af032b3a76e7bc7426fa0960dfa71a1b2eb45aa
+	source_aarch64 = mandible-aarch64-0.9.3.tgz::https://github.com/AS-FOSS/mandible/releases/download/v0.9.3/mandible-v0.9.3-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 19e406e13feea5d78568cfd48dd3604bb4e4c8ee37d6a7b815101d3270bb3dbd
 
 pkgname = mandible-bin
