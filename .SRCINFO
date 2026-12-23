@@ -1,6 +1,6 @@
 pkgbase = vibepanel
 	pkgdesc = A GTK4 panel for Wayland with notifications, OSD, and quick settings
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/prankstr/vibepanel
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = vibepanel
 	conflicts = vibepanel-git
 	options = !lto
 	options = !debug
-	source = vibepanel-0.18.0.tar.gz::https://github.com/prankstr/vibepanel/archive/refs/tags/v0.18.0.tar.gz
-	sha256sums = cfed06702174c9346be12c9d640f1a8fd65b8c2947f83f2696462a1e6fb9d579
+	source = vibepanel-0.19.0.tar.gz::https://github.com/prankstr/vibepanel/archive/refs/tags/v0.19.0.tar.gz
+	sha256sums = 3718f82c8d5f93949a568b267596da190308f64bf8cab7d9435ac459272cb56d
 
 pkgname = vibepanel
