@@ -1,6 +1,6 @@
 pkgbase = hauler-bin
 	pkgdesc = Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app (prebuilt)
-	pkgver = 0.8.3
+	pkgver = 0.8.5
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/hauler
 	install = hauler-bin.install
@@ -19,14 +19,14 @@ pkgbase = hauler-bin
 	optdepends = uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings
 	optdepends = libsecret: remember site logins in the keyring (secret-tool)
 	optdepends = polkit: add the browser extension when "From the browser" is switched on
-	provides = hauler=0.8.3
+	provides = hauler=0.8.5
 	conflicts = hauler
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
-	noextract = hauler-0.8.3-1-x86_64.pkg.tar.zst
+	noextract = hauler-0.8.5-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = hauler-0.8.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/hauler/releases/download/v0.8.3/hauler-0.8.3-1-x86_64.pkg.tar.zst
-	sha256sums = 065546f73bdb35c920f76413c451ba86bea49161c9eeca598973c34be9e788e8
+	source = hauler-0.8.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/hauler/releases/download/v0.8.5/hauler-0.8.5-1-x86_64.pkg.tar.zst
+	sha256sums = 2eb7da9fdc602cc293c6a18857b756efeb81e2659f2a5432fe54dfeffa3aead8
 
 pkgname = hauler-bin
