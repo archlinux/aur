@@ -10,83 +10,53 @@ _gitname=$_pkgname-ui
 pkgbase=$_pkgname-git
 pkgname=(
   sfizz-git
-  sfizz-{lib,lv2,standalone,vst3}-git
+  sfizz-{lv2,vst3}-git
   pd-sfizz-git
 )
-pkgver=1.2.3.r12.g5e0be2e
-pkgrel=2
+pkgver=1.2.3.r26.g91e952e
+pkgrel=1
 pkgdesc="SFZ based sampler (git version)"
 url="https://sfz.tools/sfizz"
 arch=(x86_64)
-license=(BSD)
+license=(BSD-2-Clause)
 makedepends=(
-  abseil-cpp
   cairo
   cmake
   cxxopts
-  gcc-libs
+  fontconfig
+  freetype2
   ghc-filesystem
   git
+  glib2
   glibc
+  harfbuzz
   jack
-  freetype2
+  libgcc
+  libice
+  libsm
+  libstdc++
   libx11
+  libxcb
+  libxext
   libxkbcommon
   libxkbcommon-x11
   lv2
+  ninja
   pango
   pugixml
   simde
-# vst3sdk FIXME: READ COMMENT BELOW
+  wavpack
   xcb-util
   xcb-util-cursor
   xcb-util-keysyms
 )
 checkdepends=(
   lv2lint
-# catch2 FIXME: This is too recent for current tests
 )
 source=(
   $_gitname::git+https://github.com/sfztools/sfizz-ui
-  library::git+https://github.com/sfztools/sfizz
-  git+https://github.com/steinbergmedia/vst3_base
-  git+https://github.com/steinbergmedia/vst3_pluginterfaces
-  git+https://github.com/steinbergmedia/vst3_public_sdk
-  git+https://github.com/sfztools/vstgui
-  git+https://github.com/mackron/dr_libs
-  git+https://github.com/sfztools/libaiff
-  wavpack::git+https://github.com/dbry/WavPack.git
-  filesystem::git+https://github.com/gulrak/filesystem.git
-  simde::git+https://github.com/simd-everywhere/simde.git
-  invoke.hpp::git+https://github.com/BlackMATov/invoke.hpp.git
-  sfizz-ui-include-algorithm.patch
 )
-sha512sums=('SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            '72b77a0e950a809d0b521ff996083f6f09c6d0b95defe52a4c85faf682c4a0973662493d43b24629564a1aea14565bd6228efb14a9b710efc4d6812270266580')
-b2sums=('SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        'SKIP'
-        '1fff06b5878ee52a0f14fd7e3fb1d6f485dcdcd17fa0c10f4cde339d7802961996d6629cfa25f3894a63031a8e91edd7edf35447b6f1a82f190b7b7f4660264f')
+sha512sums=('SKIP')
 
 _plugin_uris=(
   "http://sfztools.github.io/sfizz"
@@ -111,77 +81,31 @@ pkgver() {
   )
 }
 
+
 prepare() {
-  cd $_gitname
-
-  patch -p1 -N -r - -i "$srcdir"/sfizz-ui-include-algorithm.patch
-
-  git submodule init
-  git config submodule.library.url "$srcdir"/library
-  git -c protocol.file.allow=always submodule update ./library
-  # Please, don't sync with latest library: sometimes can happen that it has features
-  # not yet/differently implemented in the UI due separated works/timings;
-  # we try to keep them in sync upstream anyway, expecially when tagging releases:
-  #
-  # git -c protocol.file.allow=always submodule update --remote --merge ./library
-
-  # VST3SDK FIXME:
-  # currently incompatible VSTGUI API and we need also a patched version to make it work also with Ardour,
-  # so please don't use the system version.
-  for module in base pluginterfaces public.sdk; do
-    vst3_name=vst3_${module/./_}
-    git config submodule.plugins.vst.external.VST_SDK.VST3_SDK.$module.url "$srcdir"/$vst3_name
-    git -c protocol.file.allow=always submodule update ./plugins/vst/external/VST_SDK/VST3_SDK/$module
-  done
-
-  git config submodule.plugins.editor.external.vstgui4.url "$srcdir"/vstgui
-  git -c protocol.file.allow=always submodule update ./plugins/editor/external/vstgui4
-
-  cd library
-  git submodule init
-
-  for module in filesystem invoke.hpp simde; do
-    git submodule set-url external/$module "$srcdir"/$module
-    git -c protocol.file.allow=always submodule update ./external/$module
-  done
-
-  for module in dr_libs libaiff wavpack; do
-    git submodule set-url external/st_audiofile/thirdparty/$module "$srcdir"/$module
-    git -c protocol.file.allow=always submodule update ./external/st_audiofile/thirdparty/$module
-  done
-  cd ../../
-
-  # symlink tests data to top-level location so that tests can get to them (we build out of tree)
-  ln -svf "$srcdir"/library/tests "$srcdir"
+  export CPM_SOURCE_CACHE="$srcdir/cpm-cache"
+  local cmake_options=(
+    -G "Ninja Multi-Config"
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D SFIZZ_USE_SYSTEM_DEPS=ON
+    -D PLUGIN_LV2=ON
+    -D PLUGIN_LV2_UI=ON
+    -D PLUGIN_VST3=ON
+    -D PLUGIN_PUREDATA=ON
+    -D SFIZZ_USE_SYSTEM_LV2=ON
+    -S $_gitname
+    -B $_pkgname-build
+    -W no-author
+  )
+  cmake "${cmake_options[@]}"
 }
 
 build() {
-  local cmake_options=(
-    -B $_pkgname-build
-    -D CMAKE_INSTALL_PREFIX=/usr
-    -D CMAKE_BUILD_TYPE=None
-    -D CMAKE_CXX_STANDARD=17
-    -D PLUGIN_PUREDATA=ON
-    -D SFIZZ_GIT_SUBMODULE_CHECK=OFF
-    -D SFIZZ_TESTS=ON
-    -D SFIZZ_USE_SYSTEM_ABSEIL=ON
-    -D SFIZZ_USE_SYSTEM_CATCH=OFF   # TODO
-    -D SFIZZ_USE_SYSTEM_CXXOPTS=ON
-    -D SFIZZ_USE_SYSTEM_GHC_FS=ON
-    -D SFIZZ_USE_SYSTEM_LV2=ON
-    -D SFIZZ_USE_SYSTEM_PUGIXML=ON
-    -D SFIZZ_USE_SYSTEM_SIMDE=ON
-    -D SFIZZ_USE_SYSTEM_VST3SDK=OFF # TODO
-    -S $_gitname
-    -W no-dev
-  )
-  cmake "${cmake_options[@]}"
-  cmake --build $_pkgname-build --verbose
+  export CPM_SOURCE_CACHE="$srcdir/cpm-cache"
+  cmake --build $_pkgname-build --config Release --parallel
 }
 
 check() {
-  # Currently mayn unit test failures due to flawed float value comparisons
-  #ctest --test-dir build/library --output-on-failure
   cd $_pkgname-build
 
   local lv2specs=(
@@ -204,7 +128,7 @@ check() {
 
 package_sfizz-git() {
   depends=(
-    $_pkgname-{lib,lv2,standalone,vst3}-git
+    $_pkgname-{lv2,vst3}-git
     pd-$_pkgname-git
   )
   provides=($_pkgname)
@@ -214,20 +138,13 @@ package_sfizz-git() {
 
   (
     cd "$pkgdir"
-
-    _pick $_pkgname-lib-git usr/include
-    _pick $_pkgname-lib-git usr/lib/lib$_pkgname.so*
-    _pick $_pkgname-lib-git usr/lib/pkgconfig/$_pkgname.pc
-
     _pick $_pkgname-lv2-git usr/lib/lv2
-
-    _pick $_pkgname-standalone-git usr/bin
-    _pick $_pkgname-standalone-git usr/share/man/man1
-
     _pick $_pkgname-vst3-git usr/lib/vst3
-
     _pick pd-$_pkgname-git usr/lib/pd
   )
+
+  install -vDm 644 $_gitname/LICENSE \
+    -t "$pkgdir"/usr/share/licenses/$pkgname
 }
 
 package_pd-sfizz-git() {
@@ -237,11 +154,11 @@ package_pd-sfizz-git() {
     pro-audio
   )
   depends=(
-    abseil-cpp
-    gcc-libs
+    libgcc
+    libstdc++
     glibc
-    pd
     pugixml
+    wavpack
   )
   provides=(pd-$_pkgname)
   conflicts=(pd-$_pkgname)
@@ -253,23 +170,6 @@ package_pd-sfizz-git() {
     -t "$pkgdir"/usr/share/doc/$pkgname
 }
 
-package_sfizz-lib-git() {
-  pkgdesc+=" - library"
-  depends=(
-    abseil-cpp
-    gcc-libs
-    glibc
-    pugixml
-  )
-  provides=($_pkgname-lib lib$_pkgname.so)
-  conflicts=($_pkgname-lib)
-
-  mv -v $pkgname/* "$pkgdir"
-  install -vDm 644 $_gitname/LICENSE \
-    -t "$pkgdir"/usr/share/licenses/$pkgname
-  install -vDm 644 $_gitname/{AUTHORS,CONTRIBUTING,GOVERNANCE,README}.md \
-    -t "$pkgdir"/usr/share/doc/$pkgname
-}
 
 package_sfizz-lv2-git() {
   pkgdesc+=" - LV2 plugin"
@@ -278,21 +178,29 @@ package_sfizz-lv2-git() {
     pro-audio
   )
   depends=(
-    abseil-cpp
     cairo
     fontconfig
-    gcc-libs
     glib2
     glibc
+    freetype2
+    harfbuzz
+    libgcc
+    libice
+    libsm
+    libstdc++
+    libx11
     libxcb
+    libxext
     libxkbcommon
     libxkbcommon-x11
     lv2-host
     pango
     pugixml
     ttf-roboto
+    wavpack
     xcb-util
     xcb-util-cursor
+    xcb-util-keysyms
     zenity
   )
   provides=($_pkgname-lv2)
@@ -308,30 +216,6 @@ package_sfizz-lv2-git() {
     -t "$pkgdir"/usr/share/doc/$pkgname
 }
 
-package_sfizz-standalone-git() {
-  pkgdesc+=" - standalone"
-  groups=(
-    pro-audio
-  )
-  depends=(
-    abseil-cpp
-    gcc-libs
-    glibc
-    pugixml
-  )
-  optdepends=(
-    'jack: for sfizz_jack'
-  )
-  provides=($_pkgname-standalone)
-  conflicts=($_pkgname-standalone)
-
-  mv -v $pkgname/* "$pkgdir"
-  install -vDm 644 $_gitname/LICENSE \
-    -t "$pkgdir"/usr/share/licenses/$pkgname
-  install -vDm 644 $_gitname/{AUTHORS,CONTRIBUTING,GOVERNANCE,README}.md \
-    -t "$pkgdir"/usr/share/doc/$pkgname
-}
-
 package_sfizz-vst3-git() {
   pkgdesc+=" - VST3 plugin"
   groups=(
@@ -339,21 +223,29 @@ package_sfizz-vst3-git() {
     vst3-plugins
   )
   depends=(
-    abseil-cpp
     cairo
     fontconfig
-    gcc-libs
     glib2
     glibc
+    freetype2
+    harfbuzz
+    libgcc
+    libice
+    libsm
+    libstdc++
+    libx11
     libxcb
+    libxext
     libxkbcommon
     libxkbcommon-x11
     pango
     pugixml
     ttf-roboto
+    wavpack
     vst3-host
     xcb-util
     xcb-util-cursor
+    xcb-util-keysyms
     zenity
   )
   provides=($_pkgname-vst3)
@@ -368,3 +260,4 @@ package_sfizz-vst3-git() {
   install -vDm 644 $_gitname/{AUTHORS,CONTRIBUTING,GOVERNANCE,README}.md \
     -t "$pkgdir"/usr/share/doc/$pkgname/
 }
+
