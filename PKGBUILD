@@ -8,7 +8,7 @@
 # tarball checksum below.
 
 pkgname=tuxmix
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Open-source TotalMix replacement for RME audio interfaces on Linux"
 arch=('x86_64')
@@ -34,7 +34,7 @@ options=('!lto')
 # GitHub names the archive after the repo's real casing (TuxMix-*),
 # not the lowercase pkgname — build()/package() cd into that below.
 source=("${url}/archive/v${pkgver}/TuxMix-${pkgver}.tar.gz")
-sha256sums=('8e0f3dc26e225d1f593c619c59d0a0f07e6058f610e0bc0de7cbff7282c6d361')
+sha256sums=('2d85c6a301a737dcaa6c86035c3b088e748e3fd4cef44a96dbf3f5c84c0ade22')
 
 build() {
     cd "${srcdir}/TuxMix-${pkgver}"
@@ -53,6 +53,11 @@ package() {
         "${pkgdir}/usr/share/applications/tuxmix.desktop"
     install -Dm644 "tuxmix-gui/assets/tuxmix.svg" \
         "${pkgdir}/usr/share/icons/hicolor/scalable/apps/tuxmix.svg"
+    # The 0.4.0 source archive predates the symbolic tray icon.
+    if [[ -f tuxmix-gui/assets/tuxmix-tray-symbolic.svg ]]; then
+        install -Dm644 tuxmix-gui/assets/tuxmix-tray-symbolic.svg \
+            "${pkgdir}/usr/share/icons/hicolor/scalable/status/tuxmix-tray-symbolic.svg"
+    fi
     install -Dm644 "tuxmix-gui/assets/tuxmix-128.png" \
         "${pkgdir}/usr/share/icons/hicolor/128x128/apps/tuxmix.png"
     install -Dm644 "tuxmix-gui/assets/tuxmix-256.png" \
