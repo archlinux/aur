@@ -3,7 +3,7 @@
 _pkgauthor=marcosnils
 _pkgname=bin
 pkgname=${_pkgname}-bin
-pkgver=0.30.0
+pkgver=0.30.1
 pkgrel=1
 pkgdesc=" Effortless binary manager"
 arch=('x86_64' 'aarch64')
@@ -20,9 +20,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${pkgver}-${arch[0]}::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_${_barch[0]}")
 source_aarch64=("${_pkgname}-${pkgver}-${arch[1]}::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_${_barch[1]}")
 sha256sums=('73624cfa33d3785e80ae8d5402f9857396c0cb3e9d945615a603b50eb0d04a99'
-            '45dfa8b77bcb01dd1b3310ab6eb43488932d84b115a6b76624a67439570e82a3')
-sha256sums_x86_64=('5fb80bf9741d7b7c01f3ac6768494c13067ccb215c6d5cdf2d0173b8ca111411')
-sha256sums_aarch64=('0b1529988f5fcaa1c0bacc1c9f422afed59dff28fbc9e0ef670d9fc22f2a57c1')
+            'b5a1e108d0c4604112535a7a0f27b0cdd333b24a9e7dc2d893011f844a4242c6')
+sha256sums_x86_64=('672efb0a9c6981abe5e780ad41d7683248ad59b93408b9938624aa1e8cceaec9')
+sha256sums_aarch64=('3104a2ac42a402e47fc57d5fb18dcb96dbd93e523cc24e0bd0362163a7efd643')
 
 
 package() {
