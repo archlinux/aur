@@ -1,7 +1,7 @@
 pkgbase = rasdaemon
 	pkgdesc = Rasdaemon is a RAS (Reliability, Availability and Serviceability) logging tool.
-	pkgver = 1.0.0
-	pkgrel = 4
+	pkgver = 1.0.1
+	pkgrel = 1
 	url = https://github.com/mchehab/rasdaemon
 	arch = i686
 	arch = x86_64
@@ -20,9 +20,7 @@ pkgbase = rasdaemon
 	backup = etc/rsyslog.d/rasdaemon.conf
 	backup = etc/sysconfig/rasdaemon
 	backup = etc/syslog-ng/conf.d/rasdaemon.conf
-	source = https://github.com/mchehab/rasdaemon/archive/refs/tags/v1.0.0.tar.gz
-	source = rmc-service.patch
-	sha256sums = 3a1d70bef371e42c1b8f779791ee0a3492070ba4ba7d48450167e075570d5f4e
-	sha256sums = f948006ea3713989992d59a9f23a68683c8d0dfc8c62ae4c5e72e12c356a061c
+	source = https://github.com/mchehab/rasdaemon/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 5c6c0c5439e4273f16493dd8c9bda67393735a353a45faa402fc28f7f3dc5081
 
 pkgname = rasdaemon

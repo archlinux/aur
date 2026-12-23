@@ -1,8 +1,8 @@
 # Maintainer: Ashley Bone <ashley DOT bone AT pm DOT me>
 # Orginally Packaged By: Mantas Mikulėnas <grawity@gmail.com>
 pkgname=rasdaemon
-pkgver=1.0.0
-pkgrel=4
+pkgver=1.0.1
+pkgrel=1
 pkgdesc="Rasdaemon is a RAS (Reliability, Availability and Serviceability) logging tool."
 arch=(i686 x86_64)
 url="https://github.com/mchehab/rasdaemon"
@@ -17,10 +17,8 @@ backup=("etc/logrotate.d/$pkgname"
         "etc/rsyslog.d/$pkgname.conf"
         "etc/sysconfig/$pkgname"
         "etc/syslog-ng/conf.d/$pkgname.conf")
-source=("$url/archive/refs/tags/v$pkgver.tar.gz"
-        "rmc-service.patch")
-sha256sums=('3a1d70bef371e42c1b8f779791ee0a3492070ba4ba7d48450167e075570d5f4e'
-            'f948006ea3713989992d59a9f23a68683c8d0dfc8c62ae4c5e72e12c356a061c')
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('5c6c0c5439e4273f16493dd8c9bda67393735a353a45faa402fc28f7f3dc5081')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
@@ -28,15 +26,9 @@ build() {
           -Dcxl=disabled \
           -Dreri=disabled
     make
-
-    # fix ras-mc-ctl service file
-    patch -p1 < "${srcdir}/rmc-service.patch"
 }
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
     make DESTDIR="$pkgdir" install
-
-    # remove spurious build file
-    rm "$pkgdir/etc/ras/dimm_labels.d/meson.build"
 }
