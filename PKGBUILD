@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=tinyice
-pkgver=2.12.3
+pkgver=2.14.0
 pkgrel=1
 pkgdesc='Icecast-compatible streaming server for audio and video'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ install=tinyice.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'tinyice.sysusers'
         'tinyice.tmpfiles')
-sha256sums=('f9e25cd1169f5a8351aa4da7d2f12dee293eff5e785be460990c7d1a654f28a1'
+sha256sums=('08fbac6f2018072137f63f765ce655aab9ab69b4fa2108f558ed5507c4f7b1cb'
             '03ccb8a881692e4b49498999087a717b647620c3ce754ed8168376de2194663d'
             'ce5c426ecc09f9c877320a2293a4b60b1bca0b84ee8242f527ab8f9abb85ab0b')
 
