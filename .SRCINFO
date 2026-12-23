@@ -1,6 +1,6 @@
 pkgbase = codenomad-bin
 	pkgdesc = The AI Coding Cockpit for OpenCode (native Rust desktop app)
-	pkgver = 2.0.6
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://github.com/NeuralNomadsAI/CodeNomad
 	arch = x86_64
@@ -24,20 +24,20 @@ pkgbase = codenomad-bin
 	optdepends = alsa-lib: local voice capture via ALSA
 	optdepends = libpulse: local voice capture via PulseAudio/PipeWire
 	optdepends = ffmpeg: speech playback via ffplay
-	provides = codenomad=2.0.6
+	provides = codenomad=2.0.7
 	conflicts = codenomad
 	conflicts = codenomad-git
 	conflicts = codenomad-tauri-bin
-	noextract = CodeNomad-linux-x64-2.0.6.AppImage
+	noextract = CodeNomad-linux-x64-2.0.7.AppImage
 	options = !strip
 	options = !debug
 	source = codenomad.desktop
-	source = codenomad-bin.LICENSE::https://github.com/NeuralNomadsAI/CodeNomad/raw/v2.0.6/LICENSE
-	source = codenomad-bin.THIRD_PARTY_NOTICES::https://github.com/NeuralNomadsAI/CodeNomad/raw/v2.0.6/THIRD_PARTY_NOTICES.md
-	source = CodeNomad-linux-x64-2.0.6.AppImage::https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.0.6/CodeNomad-linux-x64-2.0.6.AppImage
+	source = codenomad-bin.LICENSE::https://github.com/NeuralNomadsAI/CodeNomad/raw/v2.0.7/LICENSE
+	source = codenomad-bin.THIRD_PARTY_NOTICES::https://github.com/NeuralNomadsAI/CodeNomad/raw/v2.0.7/THIRD_PARTY_NOTICES.md
+	source = CodeNomad-linux-x64-2.0.7.AppImage::https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.0.7/CodeNomad-linux-x64-2.0.7.AppImage
 	b2sums = eddf23500d3c7e9f3cb20f58b8347c38a565bff35a525d9003f72eb488834b971489ca92fc79ad576b159c01f51fbd3c23f6a9afc01a26ee7c85b71532539686
 	b2sums = 1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920
 	b2sums = e71c08180aac5be52ecac89e4fa155032f0d6988ae81d520f0b2bee22d3f183445c2f9e48d9b9d65682005ff2ac5090ec512d526a123e5ac0214e15760e4fb20
-	b2sums = b9b8bf6e4584cd3e3a6696f992c7dcebc5579fa4c997bff9857a19ea4fed05810978d346eda8fa9f51230bb1e7f6704ebb0bf738a6b709efdca25f355e51ed1e
+	b2sums = 6ea862ed19b6b362276c45c69867951cae66695ab17c2bf08b0973a1fad4f8bcf0d1ce1d4235b55f635ec7871d13150a9818e797d750e400201a721f810cfc83
 
 pkgname = codenomad-bin
