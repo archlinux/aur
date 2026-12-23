@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=slacrawl-bin
-pkgver=0.12.1
+pkgver=0.13.2
 pkgrel=1
 pkgdesc="Slack command-line client with a SQLite backend"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/opencla
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/slacrawl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/slacrawl_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('021abf1cacb291c2b0be92ab078d6c336f859f1bec9a3a3afbc039362971e31e')
-sha256sums_x86_64=('14f89b55f1a54f76cffbc0981193b90b9af9c6beed58ba933affccae90dfa4db')
-sha256sums_aarch64=('9f339809d5eae9b73e04a3dbb6dbbb09f7e3c0761fb6edcbd2ae80c0973e048a')
+sha256sums_x86_64=('f73c5815b108fb6f5984040f86ce5d0dffa26eaa19ea1e8aece37169f6503ff3')
+sha256sums_aarch64=('9560f5316b16612cc9cea849d67160afc03022d2ad47599398e58671b04181bb')
 
 package() {
   install -Dm755 "./slacrawl" "${pkgdir}/usr/bin/slacrawl"
