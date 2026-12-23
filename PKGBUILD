@@ -1,4 +1,4 @@
-# Maintainer: Dane Hobrecht <76x5l22l@anonaddy.me>
+# Maintainer: Dane Hobrecht <dhobrech@uci.edu>
 
 pkgname=fzd-bin
 pkgver=1.0.7
