@@ -1,6 +1,6 @@
 pkgbase = cadmpeg-bin
 	pkgdesc = Convert between CAD formats
-	pkgver = 0.7.12
+	pkgver = 0.7.13
 	pkgrel = 1
 	url = https://github.com/cadmpeg/cadmpeg
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = cadmpeg-bin
 	provides = cadmpeg
 	conflicts = cadmpeg
 	options = !debug
-	source_x86_64 = cadmpeg-bin-0.7.12-x86_64.tar.xz::https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.12/cadmpeg-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 1ab3e529f02161066b0e8d27022bb9d768c640ae2a4800f5a186c3e02aa752f0
-	source_aarch64 = cadmpeg-bin-0.7.12-aarch64.tar.xz::https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.12/cadmpeg-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 7b23ae89a206b5c27f696050a3d9711aa129a3f5b50f6f37fc462189024b2270
+	source_x86_64 = cadmpeg-bin-0.7.13-x86_64.tar.xz::https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.13/cadmpeg-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 071c702a7d84800e2c1d041a6d7a2cb6f57d062d602d7ccc81766113a9e37b74
+	source_aarch64 = cadmpeg-bin-0.7.13-aarch64.tar.xz::https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.13/cadmpeg-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 557a0f85cb7d72a9b63f7d580de20142295a80dbf1653412c544c989939984cd
 
 pkgname = cadmpeg-bin
