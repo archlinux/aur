@@ -1,6 +1,6 @@
 pkgbase = foxglove-bin
 	pkgdesc = An integrated visualization and diagnosis tool for robotics
-	pkgver = 3.8.0
+	pkgver = 3.8.1
 	pkgrel = 1
 	url = https://docs.foxglove.dev/changelog
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = foxglove-bin
 	provides = foxglove-studio
 	conflicts = foxglove-studio
 	replaces = foxglove-studio-bin
-	source_x86_64 = foxglove-bin-3.8.0-x86_64.deb::https://get.foxglove.dev/desktop/v3.8.0/foxglove-studio-3.8.0-linux-amd64.deb
-	sha256sums_x86_64 = 659ed0fb9cc24fde4ca892f697d3934547f1d065c33942cf3c7a2478848154f5
-	source_aarch64 = foxglove-bin-3.8.0-aarch64.deb::https://get.foxglove.dev/desktop/v3.8.0/foxglove-studio-3.8.0-linux-arm64.deb
-	sha256sums_aarch64 = b7264a17374e4ea9f3426716e341d1c156de877abb95a6b0b444136fb9894f81
+	source_x86_64 = foxglove-bin-3.8.1-x86_64.deb::https://get.foxglove.dev/desktop/v3.8.1/foxglove-studio-3.8.1-linux-amd64.deb
+	sha256sums_x86_64 = 7772dbf14d19be96ac73f9fe8149aa0c82811348942bd7f426f326695ff5bbda
+	source_aarch64 = foxglove-bin-3.8.1-aarch64.deb::https://get.foxglove.dev/desktop/v3.8.1/foxglove-studio-3.8.1-linux-arm64.deb
+	sha256sums_aarch64 = e348e0cc04e6f01a64956b1fb94c0c398e02ea0519c47789a5029340f1cd08b1
 
 pkgname = foxglove-bin
