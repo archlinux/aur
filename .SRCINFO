@@ -1,6 +1,6 @@
 pkgbase = synara
 	pkgdesc = Minimal desktop GUI for coding agents (Codex, Claude, Cursor, and more)
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://trysynara.com
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = synara
 	conflicts = synara-bin
 	options = !strip
 	options = !debug
-	source = Synara-2.6.0-x86_64.AppImage::https://github.com/Emanuele-web04/synara/releases/download/v2.6.0/Synara-2.6.0-x86_64.AppImage
+	source = Synara-2.7.0-x86_64.AppImage::https://github.com/Emanuele-web04/synara/releases/download/v2.7.0/Synara-2.7.0-x86_64.AppImage
 	source = synara.desktop
-	source = LICENSE::https://raw.githubusercontent.com/Emanuele-web04/synara/v2.6.0/LICENSE
-	sha256sums = e67c6cd0127f3bfc3b42fdb6d63d2dc38bb1dcd88d1a0b59914b84abbb4ffd3f
+	source = LICENSE::https://raw.githubusercontent.com/Emanuele-web04/synara/v2.7.0/LICENSE
+	sha256sums = b843cc73fd9a1f566960106cf10f1867ff644f09ddf16b5eadfd11f49b6ccc2f
 	sha256sums = d89fa8f91daac926ee4d51a1ff5bb9d96d19059ca1a0e01147c786ea157f5b5b
 	sha256sums = 305724dd050ca7ded99c662de813d755bc4ec3887c4543a37159c6662ca36d1b
 
