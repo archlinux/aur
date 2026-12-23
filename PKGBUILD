@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=pdfcraft-nightly-bin
-pkgver=0.23.2.nightly.20261214.49241633321.1.gcf6d7a863c60
+pkgver=0.23.2.nightly.20261223.51282902020.1.g49dcfc2a199c
 pkgrel=1
 pkgdesc="PdfCraft PDF editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/pdfcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60/pdfcraft-0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60-linux-x86_64-nightly.tar.gz")
-sha256sums=('700e7031352a61585824b1f5072f9c246de411fed29454755b798ca2f4b94439')
+source=("https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261223.51282902020.1.g49dcfc2a199c/pdfcraft-0.23.2-nightly.20261223.51282902020.1.g49dcfc2a199c-linux-x86_64-nightly.tar.gz")
+sha256sums=('fd9294aa696f7e1d51838dd6f95f81be69c1697690a5d1bb10c03e7daee783ba')
 
 package() {
     install -Dm755 "pdfcraft" "$pkgdir/usr/bin/pdfcraft-nightly"
