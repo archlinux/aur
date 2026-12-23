@@ -18,6 +18,6 @@ pkgbase = rdesk-util-bin
 	options = !debug
 	options = !strip
 	source = https://github.com/mijocecr/rdesk-util/releases/download/rdesk-util_v1.2.2/RDESK-Util.tar.gz
-	sha256sums = 7de58c5fe58faf68c8581ed5433701140e6b89a23edbf059a63aeba528259d23
+	sha256sums = 19cfd89c3c987f57651826fbf1bf7dbcb3438a7c344c33d7b58eafe1759fba19
 
 pkgname = rdesk-util-bin
