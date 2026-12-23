@@ -4,7 +4,7 @@
 # https://github.com/LumaryLabsLLC/muxin from each release.
 
 pkgname=muxin-bin
-pkgver=0.20.5
+pkgver=0.20.6
 pkgrel=1
 pkgdesc="All your machines in one app, for you and your AI agents"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('muxin')
 options=('!strip' '!debug')
 source_x86_64=("Muxin-${pkgver}-linux-x86_64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v${pkgver}/Muxin-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("Muxin-${pkgver}-linux-aarch64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v${pkgver}/Muxin-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('0463e4fc81c2720261c6f97efcb01d096fa2f3a1d4a7dd3f1ba289c8518165ba')
-sha256sums_aarch64=('90f1905c75f0b8873d3935cb96af7900722a95f6654d50b7512248497bfcddf0')
+sha256sums_x86_64=('7a54ef5033be53f42163da3f200c476a6c5f7d12c0cc19273b02c836e4c19278')
+sha256sums_aarch64=('85f7c4c0ddcbec0b54b99fbc2adda8e7b3c57d10b51105df0896aae1782ac6f7')
 
 package() {
   cd "${srcdir}/Muxin"
