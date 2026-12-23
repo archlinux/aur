@@ -3,7 +3,7 @@
 
 _pkgname=xfce4-cpugraph-plugin
 pkgname=${_pkgname}-devel
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="CPU graph plugin for the Xfce4 panel"
 arch=('i686' 'x86_64')
@@ -15,7 +15,7 @@ makedepends=('intltool')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source=("https://archive.xfce.org/src/panel-plugins/${_pkgname}/1.3/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('c3305edea13ae785ea8b7ce8efbb40b5d5cac69a6f8bf790e4f2efaa780ca097')
+sha256sums=('d5f466b4e6aa61fdfc4d6edaf535cc5c7e02ff6df69119266f2c7bf606ddd614')
 
 build() {
   # 修正：指向正確的 xfce4-cpugraph-plugin-1.3.0 目錄
