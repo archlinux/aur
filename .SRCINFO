@@ -1,6 +1,6 @@
 pkgbase = 8bitdo-ultimate2-linux-rs-bin
 	pkgdesc = Native Linux desktop configurator for 8BitDo Ultimate 2 controllers (Rust + GPUI Kit)
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/oguzkaganeren/8bitdo-ultimate2-linux-rs
 	install = 8bitdo-ultimate2-linux-rs-bin.install
@@ -17,7 +17,7 @@ pkgbase = 8bitdo-ultimate2-linux-rs-bin
 	provides = ultimate2-gpui
 	conflicts = 8bitdo-ultimate2-linux-rs
 	conflicts = ultimate2-gpui
-	source = https://github.com/oguzkaganeren/8bitdo-ultimate2-linux-rs/releases/download/v0.1.1/8bitdo-ultimate2-linux-rs-v0.1.1-linux-x86_64.tar.gz
-	sha256sums = 765ef59335c2b90a7b43eacd0942588b70135f65e9ac65c09dfca0ef0edcbcab
+	source = https://github.com/oguzkaganeren/8bitdo-ultimate2-linux-rs/releases/download/v0.2.0/8bitdo-ultimate2-linux-rs-v0.2.0-linux-x86_64.tar.gz
+	sha256sums = 5c2cab171246e3c9f2dd8b44d9c499f4029b5252cb0ce2d3efb3d623b3a9d28e
 
 pkgname = 8bitdo-ultimate2-linux-rs-bin

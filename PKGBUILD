@@ -1,7 +1,7 @@
 # Maintainer: Oguz Kagan Eren <oguzkaganeren@gmail.com>
 
 pkgname=8bitdo-ultimate2-linux-rs-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Native Linux desktop configurator for 8BitDo Ultimate 2 controllers (Rust + GPUI Kit)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ depends=(
 )
 install=${pkgname}.install
 source=("https://github.com/oguzkaganeren/8bitdo-ultimate2-linux-rs/releases/download/v${pkgver}/8bitdo-ultimate2-linux-rs-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('765ef59335c2b90a7b43eacd0942588b70135f65e9ac65c09dfca0ef0edcbcab')
+sha256sums=('5c2cab171246e3c9f2dd8b44d9c499f4029b5252cb0ce2d3efb3d623b3a9d28e')
 
 package() {
   install -Dm755 "${srcdir}/ultimate2-gpui" \
