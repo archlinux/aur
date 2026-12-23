@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 _base=evtx
 pkgname=python-py${_base}
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Python bindings for ${_base}"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(python)
 makedepends=(python-installer maturin)
 checkdepends=(python-pytest)
 source=(py${_base}-rs-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('5cc63c9a009432596f30fe33283f12cb0d60ad27dd57553ea0f209d4371829bdde31f45c70b5de91dab1060074354b50af987040d0c099a0226bfb273dbde737')
+sha512sums=('4687af1d036f437c1f00d8cccea415a6193ae4a3d0bf73f9e67d4238a1369ce33ffcd695554d2044a3d49f222fafa3d3fba622bbb45f6964502031a021b01c96')
 
 prepare() {
   cd py${_base}-rs-${pkgver}
