@@ -1,7 +1,7 @@
 # Maintainer: Campbell Barton <ideasman42@gmail.com>
 _pkgname=ionwl
 _version=git
-pkgver=0.1.0.r818.ge8c9d3c
+pkgver=0.1.0.r3219.g40ac7ca5
 pkgname=${_pkgname}-${_version}
 pkgrel=1
 pkgdesc="Manual tiling Wayland compositor."
@@ -48,7 +48,7 @@ build() {
   export CARGO_HOME="$srcdir/cargo-home"
   make build
   # Run doc targets sequentially: doc-html needs RST sources from doc-gen.
-  make -j1 doc doc-stubs
+  make -j1 doc doc_stubs
 }
 
 package() {
