@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=webgal-terre-bin
 _appname=WebGAL_Terre
-pkgver=4.7.0
+pkgver=4.7.1
 _electronversion=29
 pkgrel=1
 pkgdesc="Galgame Editing. Redefined / 视觉小说编辑，再进化"
@@ -37,8 +37,8 @@ source=(
 )
 sha256sums=('1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
 			'26f4ffbf3e43a801d26becc3603f02b8c3630da29b538990f3c7838f3c7be80b')
-sha256sums_aarch64=('b4a6369b19e97d4fd7365fdbe16c591b2b284459b1d4a775be31bd82192cb150')
-sha256sums_x86_64=('3398fadd7e42f8d5d0ea8786f7442618defd6a70b9aa73c6fcbb02611460275d')
+sha256sums_aarch64=('f80df87079decf91f336fb224f405ed1d7a2b15cc6b3ba192f6f8319d483c56c')
+sha256sums_x86_64=('d07aabdd5b00c40737234fe4d72985530b45f5bd6ac747e1e3dfac1a4af2fbb1')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
