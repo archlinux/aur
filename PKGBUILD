@@ -1,15 +1,16 @@
 pkgname=antiduplx-git
 _pkgver=1.0.1
-pkgver=1.0.1.r31.d597451
+pkgver=1.0.1.r37.808737d
 pkgrel=1
 pkgdesc="Command line tool to find and remove similar pictures"
 arch=('x86_64')
 url="https://github.com/ermig1979/AntiDuplX"
 license=(MIT)
 depends=(
-  gcc-libs
   glibc
+  libgcc
   libjpeg-turbo
+  libstdc++
 )
 makedepends=(
   cmake
