@@ -1,7 +1,7 @@
 # Maintainer: hotline1337 <denuvo at tuta dot io>
 
 pkgname=openbot-bin
-pkgver=0.94.0
+pkgver=0.95.0
 pkgrel=1
 pkgdesc="Local-first desktop workspace for persistent AI teammates"
 arch=("x86_64" "aarch64")
@@ -90,8 +90,8 @@ noextract=(
 )
 b2sums=('be7e2f7213f7ff6da53ad0557d9b4cd8028a85295f79efeec460e9a0d373612f241bf9cdfa3084181e4c40f36cbcf77a4ffd6241d454f5f20cf3c2446036f2bf'
         'b06d06b2ba837a4d169d19c6d28e15493f1f040402ce0694beb8156a94e64709f113e909ad57ad808831874aed2a225f97b7b65d5719b5b2df6d56fa0c60a0a0')
-b2sums_x86_64=('5cc41bef5242b403f6f8bc6b652c29f41772bc8b04f7e08f93669798b9a958babaa4b7ac9b93531f0a2eb2297dd76fb1202f076c14f094aa5f530d44fc7e4fae')
-b2sums_aarch64=('fc6f38848241a45dd7d8ca3b671f74edbc6ae0435d8f09ed8e4faf7294bf9254fccb0555cdacd59d92096aceb21d06ea20ca2b9ecd64f3986aa6f31e05fe04af')
+b2sums_x86_64=('015af6a5b759c4588d9bca157a6651d933d46f507839e4e9eb909bfcc38d0bc06fb4e5df2905160263946524367491a19455c896f1328ebed60f4186fc46f7fe')
+b2sums_aarch64=('1e91f0dc4d03b432ca26feb1a21df065c9328bf659d861289e339884d1c48683ef3480770d5ff72299a8b8ffae741ae0e9900e2110701557a0c90fc518266c30')
 
 prepare() {
   local -A _arch_map=([x86_64]="x86_64" [aarch64]="arm64")
