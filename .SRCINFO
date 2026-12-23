@@ -1,10 +1,12 @@
 pkgbase = atrust-bin
 	pkgdesc = Sangfor ssl sdp client.
 	pkgver = 2.5.16.41
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.sangfor.com/
 	arch = x86_64
 	license = LicenseRef-unknown
+	makedepends = patchelf
+	makedepends = imagemagick
 	depends = libxss
 	depends = qt5-base
 	depends = java-runtime
@@ -25,6 +27,6 @@ pkgbase = atrust-bin
 	source = atrust.sh
 	sha256sums = 360c78dd8be33fc9030a039ad3bf735d0812132071c05b280115642d4be146f5
 	sha256sums = ac3ce1d29ee40bec9b5c1814a1972cd81373b1c2cce4cf3d3c66a0544186bd5d
-	sha256sums = 973355123ef18bd13920f67914737ec99890869a9d49862041e514908f03ae02
+	sha256sums = bfdb94bebbda8a7c1251632751bda8efabe6c882a2fbb77bc8e0a2375ea9d249
 
 pkgname = atrust-bin

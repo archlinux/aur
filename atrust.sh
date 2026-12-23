@@ -18,6 +18,7 @@ _APPDIR="/usr/share/@appname@/@runpath@"
 _RUNNAME="${_APPDIR}/@runname@"
 export PATH="${_APPDIR}${PATH:+:$PATH}"
 export LD_LIBRARY_PATH="${_APPDIR}/uem/bin:${_APPDIR}/uem/lib:${_APPDIR}/resources/bin:${_APPDIR}/resources/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_PRELOAD="${_APPDIR}/resources/bin/libsqlite3.so${LD_PRELOAD:+:${LD_PRELOAD}}"
 export ELECTRON_IS_DEV=0
 export ELECTRON_FORCE_IS_PACKAGED=true
 export NODE_ENV=production
