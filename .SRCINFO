@@ -1,6 +1,6 @@
 pkgbase = cindy-bin
 	pkgdesc = Open-source AI agent that works out of the box (global edition)
-	pkgver = 0.1.200
+	pkgver = 0.1.202
 	pkgrel = 1
 	url = https://github.com/makecindy/cindy
 	arch = x86_64
@@ -35,13 +35,13 @@ pkgbase = cindy-bin
 	depends = systemd-libs
 	depends = xdg-utils
 	optdepends = libsecret: desktop credential storage
-	provides = cindy=0.1.200
+	provides = cindy=0.1.202
 	conflicts = cindy
 	conflicts = cindy-cn-bin
-	noextract = cindy-0.1.200-linux-x64-global.deb
+	noextract = cindy-0.1.202-linux-x64-global.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = cindy-0.1.200-linux-x64-global.deb::https://github.com/makecindy/cindy/releases/download/v0.1.200/cindy-0.1.200-linux-x64-global.deb
-	sha256sums_x86_64 = 6011efc775c22dd0f4537098e96b81bfd2a7b85c3ff22e84b5405bf4a9107b0a
+	source_x86_64 = cindy-0.1.202-linux-x64-global.deb::https://github.com/makecindy/cindy/releases/download/v0.1.202/cindy-0.1.202-linux-x64-global.deb
+	sha256sums_x86_64 = 9cb2eae1b07776ee92fe36b16034ec8e22bef10cef81f1b18068da77a2d98f52
 
 pkgname = cindy-bin
