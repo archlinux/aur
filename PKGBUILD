@@ -4,7 +4,7 @@
 pkgname=sc-controller-git
 pkgver=1.1.0.r13.b7bcb326
 pkgrel=1
-pkgdesc='User-mode driver, mapper and GTK3 based GUI for Steam Controller, DS4 and similar controllers'
+pkgdesc='User-mode driver, mapper, and GTK 4 based GUI for game controllers, including but not limited to Steam Controller (2015 & 2026)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/C0rn3j/sc-controller'
 license=('GPL-2.0-only')
