@@ -1,7 +1,7 @@
 pkgname=sbsondemand
 _pkgname=SBSonDemand
 pkgver=1.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial SBS on Demand desktop app."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/linuxbombay/sbsondemand/"
