@@ -1,0 +1,17 @@
+pkgbase = keep-sorted-git
+	pkgdesc = Language-agnostic formatter that sorts lines between two markers in a larger file (git version)
+	pkgver = r112.2073fa4
+	pkgrel = 1
+	url = https://github.com/google/keep-sorted
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = keep-sorted
+	conflicts = keep-sorted
+	source = keep-sorted::git+https://github.com/google/keep-sorted.git
+	sha256sums = SKIP
+
+pkgname = keep-sorted-git
