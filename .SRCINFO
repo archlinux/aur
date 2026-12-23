@@ -1,0 +1,20 @@
+pkgbase = pam_konami-git
+	pkgdesc = PAM module that logs you in with a button code on a game controller
+	pkgver = r0.0000000
+	pkgrel = 1
+	url = https://github.com/Miroaja/pam_konami
+	install = pam_konami.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = pam
+	depends = libevdev
+	depends = systemd-libs
+	depends = argon2
+	provides = pam_konami
+	conflicts = pam_konami
+	source = pam_konami-git::git+https://github.com/Miroaja/pam_konami.git
+	sha256sums = SKIP
+
+pkgname = pam_konami-git

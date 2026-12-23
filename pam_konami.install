@@ -1,0 +1,5 @@
+post_install() {
+  echo "pam_konami is installed, but no PAM service uses it yet."
+  echo "See /usr/share/doc/pam_konami/README.md to set it up."
+  echo "Keep a root shell open while you test."
+}
