@@ -1,4 +1,4 @@
-# Maintainer:  Levinit <levinit at outlook dot com> 
+# Maintainer: levinit <levinit@outlook.com>
 # Contributor: Jeremy Gust <jeremy AT plasticsoup DOT net>
 # Contributor: Angel de Vicente <angel.de.vicente at iac dot es>
 # Contributor: Hyacinthe Cartiaux <hyacinthe.cartiaux at free.fr>
@@ -7,7 +7,7 @@
 # Contributor: maleadt <tim dot besard at gmail dot com>
 pkgname="turbovnc"
 pkgdesc="A derivative of Virtual Network Computing that is tuned to provide peak performance for 3D and video workloads"
-pkgver=3.3.2
+pkgver=3.3.3
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://www.turbovnc.org/"
@@ -47,7 +47,7 @@ conflicts=('tigervnc' 'tigervnc-git' 'tightvnc' 'tightvnc-git')
 backup=(etc/turbovnc/turbovncserver.conf
         etc/turbovnc/turbovncserver-security.conf)
 source=("https://github.com/TurboVNC/turbovnc/releases/download/$pkgver/$pkgname-$pkgver.tar.gz"{,.sig})
-sha256sums=('cd251497fc962aae4480574930d03db722078d79fbc414ed5d2fcbe4d6f0dbdf'
+sha256sums=('a2e8c7a6e3b5efdbcc8d91d236ca372773cc0d8cc0e7bd69b035afb9fbd75c72'
             'SKIP')
 validpgpkeys=('AE1A7BA4EFFF9A9987E1474C4BACCAB36E7FE9A1') # The VirtualGL Project <information@VirtualGL.org>
 
