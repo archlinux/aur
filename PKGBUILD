@@ -1,6 +1,6 @@
 # Maintainer: Isaac Angello <isaac.angello@gmail.com>
 pkgname=waydroid-binds
-pkgver=1.6.0
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="GUI and scripts for Waydroid shared folders and firewall"
 arch=('any')
@@ -9,7 +9,7 @@ license=('GPL3')
 depends=('python' 'pyside6')
 makedepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/isaacangello/WaydroidBinds/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9d51218289bfa53ae075be5d18dbe2f52df38e376358ace06cde784def782881')
+sha256sums=('404b33a7356491b1ee5d5691601a2ee6c2ee10421c05ba010f25fc011b8a722c')
 
 _srcdir="WaydroidBinds-${pkgver}"
 
