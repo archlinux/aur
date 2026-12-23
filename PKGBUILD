@@ -3,7 +3,7 @@
 
 pkgname=recyclarr-bin
 _pkgname="${pkgname%-bin}"
-pkgver=9.1.0
+pkgver=9.2.0
 pkgrel=1
 pkgdesc='Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances'
 arch=(x86_64 aarch64 armv7h)
@@ -41,9 +41,9 @@ sha256sums=('0dde0ee4db0e535bad3b4f20a2a30736c4656f8987f2d5dc70e53fbee4c34c41'
             'e8a2959e079a6a77c3eefaf77defd69e76944c2a1378257dcaf0286abde002a6'
             '5b662aeeee6dc04e4604fc5e4c5c7dfc48d97487ce4eb4c2f02da618c1f95ace'
             '8ce9c98d785980e930d39ab9bc24131736c42b6cc69eb2217810fd0652f2c0e6')
-sha256sums_x86_64=('4c9b1b5443f1e1555f527f8a336855cb4375d84becb700c417072ff4c48e6fa4')
-sha256sums_aarch64=('50b40ed98f4bc69d635a0f9a087b9db17404214071554cb9937066a53e755fe4')
-sha256sums_armv7h=('65c64c095417046057879c8d2dc4cc1c00af664903d60fdda92242f6a41c9600')
+sha256sums_x86_64=('1a585442909a55e48a6afa16f59a332e3b3f11e385aa64451e61170fe34cba28')
+sha256sums_aarch64=('e3528dd52c029bc6d9d7dd8974e04156b288fbb1d9923238c315c67761dd89b4')
+sha256sums_armv7h=('b56e6c66c04a0bea6944c84f58630b8e62e2f286ed566b5152db0e35df349ff9')
 
 package() {
   install -Dm644 recyclarr.license "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
