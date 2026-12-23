@@ -1,6 +1,6 @@
 pkgbase = soroi-secrets-bin
 	pkgdesc = Secrets: end-to-end encrypted password manager with fill on request and secret:// for commands (prebuilt binary)
-	pkgver = 0.4.2
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-secrets-bin
 	provides = soroi-secrets
 	conflicts = soroi-secrets
 	options = !debug
-	source_x86_64 = soroi-secrets-0.4.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-secrets-v0.4.2/soroi-secrets-v0.4.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 90ac19822135db0886fd546f82a0f7a50aeb1e6c4c5560751e35c1a5c00d6b3a
+	source_x86_64 = soroi-secrets-0.5.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-secrets-v0.5.0/soroi-secrets-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = aa49c0eb7f2ea6ed5149558207c0e27e335da94a784b18e854f6a5bfda7f22f2
 
 pkgname = soroi-secrets-bin
