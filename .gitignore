@@ -1,0 +1,6 @@
+*.pkg.tar.*
+/pkg/
+/src/
+/open-remote-linux-x64-*.deb
+/LICENSE
+/NOTICE
