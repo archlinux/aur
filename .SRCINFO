@@ -1,6 +1,6 @@
 pkgbase = easytv-bin
 	pkgdesc = A lightweight IPTV player, supports all platforms and Android TV big screens. Welcome to download and experience!(Prebuilt version)一款轻量级IPTV播放器
-	pkgver = 3.0.1
+	pkgver = 3.0.2
 	pkgrel = 1
 	url = https://github.com/aiyakuaile/easy_tv_live
 	arch = aarch64
@@ -11,15 +11,15 @@ pkgbase = easytv-bin
 	depends = gtk3
 	depends = alsa-lib
 	depends = libpulse
-	provides = easytv=3.0.1
+	provides = easytv=3.0.2
 	conflicts = easytv
-	source = LICENSE-3.0.1::https://raw.githubusercontent.com/aiyakuaile/easy_tv_live/3.0.1/LICENSE
+	source = LICENSE-3.0.2::https://raw.githubusercontent.com/aiyakuaile/easy_tv_live/3.0.2/LICENSE
 	source = easytv.sh
 	sha256sums = ed29e69fccc7077eb337382e4b22599586eadb471e18198e59ad0c8219752be8
 	sha256sums = d7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c
-	source_aarch64 = easytv-3.0.1-aarch64.deb::https://github.com/aiyakuaile/easy_tv_live/releases/download/3.0.1/easyTV-3.0.1-linux-arm64.deb
-	sha256sums_aarch64 = 795befaa410ae7a274be6c0933820a0a0c7e167ea323cd29e7ed7d261dabc3b7
-	source_x86_64 = easytv-3.0.1-x86_64.deb::https://github.com/aiyakuaile/easy_tv_live/releases/download/3.0.1/easyTV-3.0.1-linux-amd64.deb
-	sha256sums_x86_64 = 2d255a1ef40b93a4bafb29777592c9f42af27c065047318682238aed36d0aae5
+	source_aarch64 = easytv-3.0.2-aarch64.deb::https://github.com/aiyakuaile/easy_tv_live/releases/download/3.0.2/easyTV-3.0.2-linux-arm64.deb
+	sha256sums_aarch64 = 221c11dad20059da913fbd520b98176cba25d7580e0b9099ddf414f8dc16d2a1
+	source_x86_64 = easytv-3.0.2-x86_64.deb::https://github.com/aiyakuaile/easy_tv_live/releases/download/3.0.2/easyTV-3.0.2-linux-amd64.deb
+	sha256sums_x86_64 = 9ea12e1ece346f1f9a016794732086beda08b7f36e22542bf64ad519c7433e1d
 
 pkgname = easytv-bin
