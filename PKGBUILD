@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tm
-_pkgver=0.7-20
+_pkgver=0.7-21
 pkgname=r-${_pkgname,,}
-pkgver=0.7.20
+pkgver=0.7.21
 pkgrel=1
 pkgdesc='Text Mining Package'
 arch=('x86_64')
@@ -31,7 +31,7 @@ optdepends=(
   r-tm.lexicon.generalinquirer
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e271aed140f67ad0df85ca387acb1c71cb5f9573d5bfe9f681e421f3a139a3d7')
+sha256sums=('80080bf48e3400a98394fedf57e7b711fbcaef262061ddde5d05bb1e18c1ab26')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
