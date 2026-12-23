@@ -36,14 +36,18 @@ depends=(
   # shadow package in this umbrella repo (PyPI `retry`; not in official
   # repos, do not confuse with AUR python-retryrequests)
   'python-retry'
-)
-optdepends=(
-  'nodejs: optional node 18+ runtime for a few live-room / challenge sign scenarios (main signing path is pure Python)'
-  'python-pillow: image handling in the creator-publish path'
-  'python-opencv: video/image publishing helpers (lazy imports)'
-  'python-av: video upload helpers for creator publishing (lazy import)'
-  'python-blackboxprotobuf: decode the private-message conversation-info protobuf (lazy import, graceful degradation without it)'
-  'python-zstandard: tar.zstd archive reading/writing for live-room replay (upstream imports the deprecated backports.zstd shim, which resolves on modern Pythons via this module)'
+  # All runtime deps are hard deps — the upstream project has no optional
+  # feature set, and every module above is imported (lazily or at module
+  # level) on some code path the project advertises. Splitting them into
+  # optdepends made the package look "installed" while failing at runtime.
+  'nodejs'
+  'python-pillow'
+  'python-opencv'
+  'python-av'
+  'python-zstandard'
+  # shadow package in this umbrella repo (PyPI `blackboxprotobuf`, absent
+  # from official repos and AUR) — decodes the private-message protobuf.
+  'python-blackboxprotobuf'
 )
 makedepends=('git')
 backup=('etc/douyin-spider/.env')
@@ -53,8 +57,8 @@ source=(
   'douyin-spider-wrapper'
   'douyin-spider-live-wrapper'
 )
-sha512sums=('SKIP'
-            '7b15f068560498343133352e546970076cf249a0b2585843ab58054a0003e7b4eb2b507a1f040e15fedcff6b08faa26cbbac771c9d92d3799ed9c8f85ca2cf77'
+sha512sums=('b411912e469c31353479ce4d5996a62fb2c87f05ae975e7fad4d23473811eb2a27bae9e0f4c3420f8e73269fd8f9b90feb3869d3c44f02331c1f4f5dab66a211'
+            'eefdc99337795a98f2b28201d063dcf7dc72651df04e9d009c9e9fcbe1cfa4e75ee374c0c16a780fa4e4b4d3a9f4db6270fa2484c43c48ff9bfea5f281467d3d'
             'edea41bd2d70268da0c3c499cb81b476a425e766535fd06af34b1f97d38bb1f32e6040b1e19212e6ff7ae16736a778c469c1a5619e57565dc305f3038247eed8'
             '4d5c98a1ad20749819062561bdf87f4d95b32c4326e9cd7081bac165694eb553651bfb325aa4f974e19541737ec65d63be2710ea6da9777db58e05725c8d590f')
 

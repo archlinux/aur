@@ -10,10 +10,6 @@ post_install() {
 ==>   3. Sources are read-only at /opt/douyin-spider-git.
 ==>      downloaded media / exports land in the current working dir;
 ==>      replay archives (.json/.tar.zstd/.user) next to your command.
-==>
-==> Optional deps: nodejs (some live/challenge signing), python-pillow,
-==> python-opencv, python-av, python-blackboxprotobuf (creator publishing
-==> and private-message conversation parsing only).
 EOF
 }
 
