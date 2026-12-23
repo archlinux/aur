@@ -1,6 +1,6 @@
 pkgbase = fontcraft-bin
 	pkgdesc = Open-source native font manager: activate, preview and install fonts (binary release)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/storytold/fontcraft
 	arch = x86_64
@@ -40,16 +40,16 @@ pkgbase = fontcraft-bin
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = xdg-utils: open links, and folders when no file manager answers
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = fontcraft=0.1.0
+	provides = fontcraft=0.2.0
 	conflicts = fontcraft
 	options = !strip
 	options = !debug
-	source = fontcraft-0.1.0-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/craft-libs/bf56f932479bd4f43c76b433dac8c8c67c772bde/crates/ui-contract/icons/lucide/LICENSE
-	source = fontcraft-0.1.0-LICENSE-phosphor.txt::https://raw.githubusercontent.com/storytold/craft-libs/bf56f932479bd4f43c76b433dac8c8c67c772bde/crates/ui-contract/icons/phosphor/LICENSE
-	source = fontcraft-0.1.0-LICENSE-carbon.txt::https://raw.githubusercontent.com/storytold/craft-libs/bf56f932479bd4f43c76b433dac8c8c67c772bde/crates/ui-contract/icons/carbon/LICENSE
-	source = fontcraft-0.1.0-LICENSE-tabler.txt::https://raw.githubusercontent.com/storytold/craft-libs/bf56f932479bd4f43c76b433dac8c8c67c772bde/crates/ui-contract/icons/tabler/LICENSE
-	source = fontcraft-0.1.0-COPYING-HarfBuzz.txt::https://raw.githubusercontent.com/storytold/harfbuzz/f32ed1e548eaa8852bff47e49a90629a013a2faa/COPYING
-	source = fontcraft-0.1.0-COPYING-HarfBuzz-ms-use.txt::https://raw.githubusercontent.com/storytold/harfbuzz/f32ed1e548eaa8852bff47e49a90629a013a2faa/src/ms-use/COPYING
+	source = fontcraft-0.2.0-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/craft-libs/f21fef9a1a3df17c14f97e7b4e21c2407636824b/crates/ui-contract/icons/lucide/LICENSE
+	source = fontcraft-0.2.0-LICENSE-phosphor.txt::https://raw.githubusercontent.com/storytold/craft-libs/f21fef9a1a3df17c14f97e7b4e21c2407636824b/crates/ui-contract/icons/phosphor/LICENSE
+	source = fontcraft-0.2.0-LICENSE-carbon.txt::https://raw.githubusercontent.com/storytold/craft-libs/f21fef9a1a3df17c14f97e7b4e21c2407636824b/crates/ui-contract/icons/carbon/LICENSE
+	source = fontcraft-0.2.0-LICENSE-tabler.txt::https://raw.githubusercontent.com/storytold/craft-libs/f21fef9a1a3df17c14f97e7b4e21c2407636824b/crates/ui-contract/icons/tabler/LICENSE
+	source = fontcraft-0.2.0-COPYING-HarfBuzz.txt::https://raw.githubusercontent.com/storytold/harfbuzz/cc507829e86aaddaefaf7087a6399dfe76204e77/COPYING
+	source = fontcraft-0.2.0-COPYING-HarfBuzz-ms-use.txt::https://raw.githubusercontent.com/storytold/harfbuzz/cc507829e86aaddaefaf7087a6399dfe76204e77/src/ms-use/COPYING
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	source = webpki-roots-1.0.11.tar.gz::https://static.crates.io/crates/webpki-roots/webpki-roots-1.0.11.crate
 	sha256sums = b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57
@@ -60,9 +60,9 @@ pkgbase = fontcraft-bin
 	sha256sums = c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
 	sha256sums = f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171
-	source_x86_64 = https://github.com/storytold/fontcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 066ab1cae8db9739f794928ad45d2b02cb03cdc276ea3ae2123661d1ecce282c
-	source_aarch64 = https://github.com/storytold/fontcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 25362870553366a99baf7eb851e225d146bf3b8c26d9ac6e6703ede409d08aa5
+	source_x86_64 = https://github.com/storytold/fontcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 820c902b9871452b1be17a6a06d1e2d3583a92e8f73bd497683cd37bc7cac2f4
+	source_aarch64 = https://github.com/storytold/fontcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 50adf5c00989d4f4b0b8be805c2085125568f8434a19db5110e36dd391ab78ee
 
 pkgname = fontcraft-bin

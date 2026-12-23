@@ -2,7 +2,7 @@
 
 pkgname=fontcraft-bin
 _pkgname=fontcraft
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Open-source native font manager: activate, preview and install fonts (binary release)'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,9 @@ url='https://github.com/storytold/fontcraft'
 # (CDLA-Permissive-2.0, ureq's platform verifier, not built), zlib-rs
 # (locked, but flate2 runs miniz_oxide), slotmap (glow, web builds
 # only), option-ext (MPL-2.0, in dirs-sys code that FontCraft does not
-# call), craft-update and its signature crates, and xcap (not enabled).
+# call), craft-update and its ed25519 crates, and xcap (not enabled).
+# Nor does the binary hold craft-cms's FOGRA51 and FOGRA52 measurements,
+# which have terms of their own.
 # Embedded fonts: Inter Regular and SemiBold (craft-libs), sixteen Noto
 # Sans faces from craft-fonts (Arabic, Hebrew, Thai, Lao, Georgian, nine
 # Indic scripts, Symbols and Symbols 2), egui's Ubuntu Light and Hack,
@@ -36,7 +38,8 @@ license=(
   # yeslogic-fontconfig-sys, the Wayland crates), or Apache-2.0 only
   # (accesskit_winit, codespan-reporting, unicode-general-category);
   # the Phosphor and Tabler icons (MIT); the IBM Carbon icons, and the
-  # Google Fonts and Noto indexes of craft-font-store (Apache-2.0);
+  # Google Fonts, Noto and Craft Fonts indexes of craft-font-store
+  # (Apache-2.0);
   # Microsoft's USE tables in HarfBuzz (MIT)
   'MIT'
   'Apache-2.0'
@@ -62,6 +65,7 @@ license=(
   # The Unicode character names of unicode_names2 (Glyphs tab)
   'Unicode-DFS-2016'
   # notify (watched folders); the ICC profiles of krilla (PDF specimens)
+  # and of craft-cms (colour picker)
   'CC0-1.0'
   # Mozilla's root certificates, through webpki-roots (ureq)
   'CDLA-Permissive-2.0'
@@ -76,7 +80,7 @@ license=(
 # D-Bus and fontconfig libraries are dlopen'd, which namcap cannot see:
 # this list follows the library names found in the binary (same on
 # x86_64 and aarch64). No libXrandr among them, unlike upstream's
-# nfpm.yaml. HTTPS (Google Fonts and Noto) trusts the bundled Mozilla
+# nfpm.yaml. HTTPS (the online fonts) trusts the bundled Mozilla
 # roots, not the system store.
 depends=(
   'dbus'  # file dialogs (portal), Show in Folder (dbus-send)
@@ -117,8 +121,8 @@ options=('!strip' '!debug')
 # the tarball lacks: craft-libs (the icon sets), storytold's HarfBuzz
 # fork, egui's fonts (byte for byte those of epaint_default_fonts
 # 0.37.0 on crates.io), and the CDLA of the root certificates
-_craft_libs=bf56f932479bd4f43c76b433dac8c8c67c772bde
-_harfbuzz=f32ed1e548eaa8852bff47e49a90629a013a2faa
+_craft_libs=f21fef9a1a3df17c14f97e7b4e21c2407636824b
+_harfbuzz=cc507829e86aaddaefaf7087a6399dfe76204e77
 _epaint_fonts=0.37.0
 _webpki_roots=1.0.11
 _raw='https://raw.githubusercontent.com/storytold'
@@ -145,8 +149,8 @@ sha256sums=('b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57'
             'c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             'f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171')
-sha256sums_x86_64=('066ab1cae8db9739f794928ad45d2b02cb03cdc276ea3ae2123661d1ecce282c')
-sha256sums_aarch64=('25362870553366a99baf7eb851e225d146bf3b8c26d9ac6e6703ede409d08aa5')
+sha256sums_x86_64=('820c902b9871452b1be17a6a06d1e2d3583a92e8f73bd497683cd37bc7cac2f4')
+sha256sums_aarch64=('50adf5c00989d4f4b0b8be805c2085125568f8434a19db5110e36dd391ab78ee')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
