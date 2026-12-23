@@ -1,10 +1,11 @@
 pkgbase = repowise
 	pkgdesc = Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents
-	pkgver = 0.64.1
+	pkgver = 0.65.0
 	pkgrel = 1
 	url = https://github.com/repowise-dev/repowise
 	arch = x86_64
 	license = AGPL-3.0-or-later
+	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
@@ -17,15 +18,18 @@ pkgbase = repowise
 	depends = nodejs>=20
 	depends = glibc
 	depends = gcc-libs
+	noextract = repowise_grammars-0.1.0-py3-none-manylinux_2_17_x86_64.whl
 	options = !strip
 	options = !debug
-	source = repowise-0.64.1.tar.gz::https://github.com/repowise-dev/repowise/archive/refs/tags/v0.64.1.tar.gz
-	source = system-install.patch
+	source = repowise-0.65.0.tar.gz::https://github.com/repowise-dev/repowise/archive/refs/tags/v0.65.0.tar.gz
+	source = repowise-launcher
 	source = numpy-override.txt
 	source = collect-web-licenses.py
-	sha256sums = ce23faedde3ff41d8782a47858a8090c9d0b5c3da7ea745608cd14373ed07312
-	sha256sums = 9eacf6e9fe3f868fe1c481944956f2a0ecf7b450a09cccd39c433a3dd21d6779
+	source = https://files.pythonhosted.org/packages/11/98/d32c3ed2ad58cc7113a5085a79fcbe65947ac4b4d12f87bff6bb0d07d44b/repowise_grammars-0.1.0-py3-none-manylinux_2_17_x86_64.whl
+	sha256sums = 5701e51b8333aab5b3b2ebaadeaf3ebd8b9b1dc2c04461430ad4d0101e0132ba
+	sha256sums = 1c6316c1cd1dce80446e855da07199c472cf975d2cf89b8eef8cc23a592bf01c
 	sha256sums = 38d150a56e1f1c4d011b91f167656e2093e872123d1dbb44ce6795bd985f2f74
 	sha256sums = b8eb4bfabc15976ccac077c97a7d3be8b03edc52ff7636c8c6fd13d10d03deda
+	sha256sums = 92ce16a1d2f4bc52519ad3504739408be1683edde3b0a0f9f17dfc691d261371
 
 pkgname = repowise

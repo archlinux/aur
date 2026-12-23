@@ -1,0 +1,3 @@
+#!/bin/sh
+export REPOWISE_WEB_BUNDLE=/usr/lib/repowise/repowise-web.tar.gz
+exec /usr/lib/repowise/bin/repowise "$@"
