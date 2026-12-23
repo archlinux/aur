@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-tl
 	pkgdesc = Tagalog language pack for Firefox Nightly
-	pkgver = 164.0a1.20261222.095517
+	pkgver = 164.0a1.20261223.093633
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-tl
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-tl-164.0a1.20261222.095517.xpi
-	source = firefox-nightly-i18n-tl-164.0a1.20261222.095517.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.tl.langpack.xpi
-	sha256sums = ae84fdf82cec96a060c7b53c202b95bccd06742ee21f617d22475af374c643de
+	noextract = firefox-nightly-i18n-tl-164.0a1.20261223.093633.xpi
+	source = firefox-nightly-i18n-tl-164.0a1.20261223.093633.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.tl.langpack.xpi
+	sha256sums = ba3bcadef3666ff5c2d916853800931a454c7e54f724c71e34a7431dd8faf2af
 
 pkgname = firefox-nightly-i18n-tl
