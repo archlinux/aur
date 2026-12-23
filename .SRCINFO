@@ -1,8 +1,8 @@
 pkgbase = beam-tv-bin
-	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux (prebuilt)
-	pkgver = 0.12.0
+	pkgdesc = Rimokon under its old name, Beam: the same program as rimokon-bin, updated with it
+	pkgver = 0.13.0
 	pkgrel = 1
-	url = https://github.com/eyadsibai/beam-tv
+	url = https://github.com/eyadsibai/rimokon
 	install = beam-tv.install
 	arch = x86_64
 	arch = aarch64
@@ -19,15 +19,20 @@ pkgbase = beam-tv-bin
 	optdepends = openssh: read LG Developer Mode's token (beam devmode fetch)
 	optdepends = qrencode: a QR code for the phone remote (beam web)
 	optdepends = soco-cli: extended beam sonos commands
-	provides = beam-tv=0.12.0
+	optdepends = quickshell: the remote and caster windows (rimokon remote --window, rimokon cast --window)
+	optdepends = ttf-jetbrains-mono-nerd: icon glyphs in the standalone remote and caster windows
+	provides = beam-tv=0.13.0
 	conflicts = beam-tv
 	conflicts = beam-tv-git
+	conflicts = rimokon
+	conflicts = rimokon-bin
 	options = !debug
-	source = beam-tv-0.12.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = 64bfc7afbfd26b64e3e31c592e40dd29854c478e25a644c972cd46d2efd81a55
-	source_x86_64 = beam-0.12.0-x86_64::https://github.com/eyadsibai/beam-tv/releases/download/v0.12.0/beam-linux-amd64
-	sha256sums_x86_64 = 19247e0049d5fdc54895a129da51ea13a985df11d6ca9266fc7d2805d3d8b34c
-	source_aarch64 = beam-0.12.0-aarch64::https://github.com/eyadsibai/beam-tv/releases/download/v0.12.0/beam-linux-arm64
-	sha256sums_aarch64 = f3a690ed3c62a234a07e3bb66c67540f37fd0af46e70af6f9f427efeb4de664b
+	options = !strip
+	source = rimokon-0.13.0.tar.gz::https://github.com/eyadsibai/rimokon/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = d18e32865943857827d9fb3032f66998f6a122a575e92c65b38f5424388b4ba4
+	source_x86_64 = rimokon-0.13.0-x86_64::https://github.com/eyadsibai/rimokon/releases/download/v0.13.0/rimokon-linux-amd64
+	sha256sums_x86_64 = 4ec88a41abb878087c893e9d7dfec1efa6f131480b663e22585bf5df91d101f5
+	source_aarch64 = rimokon-0.13.0-aarch64::https://github.com/eyadsibai/rimokon/releases/download/v0.13.0/rimokon-linux-arm64
+	sha256sums_aarch64 = 692e1d9dccf0146df17bf773e11043f2691a6aebe13b83c76d72662ca7e19acf
 
 pkgname = beam-tv-bin
