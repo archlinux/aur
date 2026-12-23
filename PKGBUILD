@@ -2,7 +2,7 @@
 # Contributor: Sam L. Yes <samlukeyes123 at gmail dot com>
 _name=bce-python-sdk
 pkgname=python-baidubce
-pkgver=0.9.84
+pkgver=0.9.87
 pkgrel=1
 pkgdesc="BCE SDK for python"
 url="https://pypi.org/project/${_name}"
@@ -11,7 +11,7 @@ makedepends=(python-build python-installer python-setuptools python-wheel)
 license=(Apache-2.0)
 arch=(any)
 source=(https://pypi.org/packages/source/${_name::1}/${_name}/${_name//-/_}-${pkgver}.tar.gz)
-sha512sums=('ba9a8bffa42650692e2a9acda89c4a35b8706c3612039177d798b64e90f07b99d5612889b803da717e4be49dec71110609420c1c87c7bfd6f5c061ad914f3c36')
+sha512sums=('2b178b348d46808ecf44f7800e530797be2bada8c9f4d9025a13a639126d79a68e610c7890d371b6e11dde4d7dc6f672118adcc27a39d6fd5fa69e0fd904cac1')
 
 build() {
   cd ${_name//-/_}-${pkgver}
