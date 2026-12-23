@@ -1,6 +1,6 @@
 pkgbase = mapache-bin
 	pkgdesc = A desktop OpenStreetMap editor (prebuilt binary, includes mapache-cli)
-	pkgver = 2026.12.21a
+	pkgver = 2026.12.22a
 	pkgrel = 1
 	url = https://github.com/oxcar/mapache
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = mapache-bin
 	options = !debug
 	source = mapache_logo_round.png
 	sha256sums = c229b50fe9fa552f13de1bf0bacf64826e123d29d0974de2e1b0453347920974
-	source_x86_64 = mapache-2026.12.21a-x86_64.tar.gz::https://github.com/oxcar/mapache/releases/download/v2026.12.21a/mapache-linux-x86_64.tar.gz
-	sha256sums_x86_64 = b2b282beb0dc4646b064fd941a5d954247174d579c7c0454c483787d7c4af2f9
-	source_aarch64 = mapache-2026.12.21a-aarch64.tar.gz::https://github.com/oxcar/mapache/releases/download/v2026.12.21a/mapache-linux-arm64.tar.gz
-	sha256sums_aarch64 = 1d5b29f40467c2089e858f06456cfadb395b0f5fb9c5525bd0e2792b64c609d1
+	source_x86_64 = mapache-2026.12.22a-x86_64.tar.gz::https://github.com/oxcar/mapache/releases/download/v2026.12.22a/mapache-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1c7eed0c6f972018fec2dc99f4f6f63ed894ce8f4613f5f97e0c480154c8b441
+	source_aarch64 = mapache-2026.12.22a-aarch64.tar.gz::https://github.com/oxcar/mapache/releases/download/v2026.12.22a/mapache-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5678e2d29beaf815b270b2b0d79910f291e28f8fc892e27741386f5dd25147fa
 
 pkgname = mapache-bin
