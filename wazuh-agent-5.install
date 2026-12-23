@@ -2,6 +2,54 @@ _ossec_conf="/var/ossec/etc/ossec.conf"
 _ossec_conf_bak="/var/ossec/etc/ossec.conf.bak"
 _enrollment_token="/var/ossec/etc/enrollment_token"
 
+# Migration depuis wazuh-agent 4.x (remplacé par conflit lors de l'installation
+# de wazuh-agent-5). pacman sauvegarde alors les fichiers de backup() de l'ancien
+# paquet en .pacsave AVANT d'exécuter ce post_install : on en profite pour
+# restaurer l'identité de l'agent et réinjecter l'adresse du manager.
+# Arguments optionnels (utilisés par les tests) : répertoire etc, fichier de conf.
+migrate_from_4x() {
+  local _etc="${1:-/var/ossec/etc}"
+  local _conf="${2:-$_ossec_conf}"
+
+  # 1. Identité de l'agent : une clé 4.x reste acceptée par un manager 5.0 issu
+  #    d'une migration (constaté en conditions réelles). On ne restaure que si
+  #    le nouveau client.keys est vide, pour ne jamais écraser une clé existante.
+  if [ -s "$_etc/client.keys.pacsave" ] && [ ! -s "$_etc/client.keys" ]; then
+    cp -a "$_etc/client.keys.pacsave" "$_etc/client.keys"
+    chown wazuh:wazuh "$_etc/client.keys" 2>/dev/null || true
+    chmod 640 "$_etc/client.keys"
+    echo "Migration 4.x -> 5.0 : clé d'agent restaurée depuis client.keys.pacsave."
+    echo "  L'ancien fichier est conservé en .pacsave. Pour repartir d'une nouvelle"
+    echo "  identité : supprimez client.keys et enrôlez avec un token."
+  fi
+
+  # 2. Adresse du manager : extraite de l'ancienne config 4.x (<client><server>
+  #    <address>) et injectée dans le nouvel <endpoint> si celui-ci est encore
+  #    au placeholder. Port 1517/HTTPS, défaut 5.0.
+  if [ -f "$_etc/ossec.conf.pacsave" ] && grep -q '<endpoint>MANAGER_IP</endpoint>' "$_conf" 2>/dev/null; then
+    local _old_addr
+    _old_addr=$(sed -n 's|.*<address>\(.*\)</address>.*|\1|p' "$_etc/ossec.conf.pacsave" | head -1)
+    if [ -n "$_old_addr" ]; then
+      # Une littérale IPv6 nue doit être entre crochets dans <endpoint>
+      case "$_old_addr" in
+        *:*)
+          case "$_old_addr" in
+            \[*\]) ;;
+            *) _old_addr="[$_old_addr]" ;;
+          esac
+          ;;
+      esac
+      sed -i "s|<endpoint>MANAGER_IP</endpoint>|<endpoint>${_old_addr}:1517</endpoint>|" "$_conf"
+      echo "Migration 4.x -> 5.0 : endpoint manager injecté (${_old_addr}:1517)."
+      echo "  Vérifiez que le manager 5.0 écoute sur ce port et que l'adresse figure"
+      echo "  dans les SAN de son certificat, sinon l'agent refusera la connexion TLS."
+    fi
+    echo "Migration 4.x -> 5.0 : ancienne config conservée dans ossec.conf.pacsave."
+    echo "  Elle est au format 4.x (déprécié) : migrez vos localfiles, rootcheck et"
+    echo "  personnalisations vers le nouveau format si vous les utilisez."
+  fi
+}
+
 post_install() {
   echo "Creating wazuh user and group..."
   # Crear grupo de sistema (-r) si no existe
@@ -22,6 +70,9 @@ post_install() {
     chown root:wazuh "$_ossec_conf"
     chmod 640 "$_ossec_conf"
   fi
+
+  # Récupérer l'identité et l'adresse du manager si ce poste migre de 4.x
+  migrate_from_4x
 
   echo "Done!"
   echo ""

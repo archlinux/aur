@@ -1,7 +1,7 @@
 pkgbase = wazuh-agent-5
 	pkgdesc = Wazuh Agent actively protects Arch Linux systems with advanced threat prevention, detection, and response capabilities.
 	pkgver = 5.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://wazuh.com/
 	install = wazuh-agent-5.install
 	arch = x86_64

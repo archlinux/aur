@@ -3,7 +3,7 @@
 # Contributor: Kevin Muñoz (MrHacker) <kmunoz@condorbs.net>
 pkgname=wazuh-agent-5
 pkgver=5.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Wazuh Agent actively protects Arch Linux systems with advanced threat prevention, detection, and response capabilities."
 arch=('x86_64' 'aarch64')
 url="https://wazuh.com/"
