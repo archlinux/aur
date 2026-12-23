@@ -1,6 +1,6 @@
 pkgbase = openspec-bin
 	pkgdesc = Spec-driven development (SDD) for AI coding assistants.
-	pkgver = 2.4.1
+	pkgver = 2.4.2
 	pkgrel = 1
 	url = https://github.com/Fission-AI/OpenSpec
 	arch = aarch64
@@ -11,9 +11,9 @@ pkgbase = openspec-bin
 	conflicts = openspec
 	conflicts = openspec-git
 	options = !strip
-	source_aarch64 = openspec-2.4.1-arm64.tgz::https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-arm64.tar.gz
-	sha256sums_aarch64 = a1a46c75e9eb611b405b4479a0dad0ec2d44cf0d25cbc8a490b0e98d9155f52e
-	source_x86_64 = openspec-2.4.1-x64.tgz::https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-x64.tar.gz
-	sha256sums_x86_64 = 2eda46e7945b2cd046012e51077884f9f70d769ffc11caba5b29b408c2e2a1c0
+	source_aarch64 = openspec-2.4.2-arm64.tgz::https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8d04d0023eff65b2b32990877161db9156c5767bd1ca12c0b616a87625c42ea1
+	source_x86_64 = openspec-2.4.2-x64.tgz::https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-x64.tar.gz
+	sha256sums_x86_64 = 4443afb24a83aa30750f7ea4c3baff4c9bf0873babc6f4548560003cd776e875
 
 pkgname = openspec-bin
