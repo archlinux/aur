@@ -1,13 +1,16 @@
 pkgbase = rust_ledger
 	pkgdesc = Rust implementation of ledger, the command line accounting tool
 	pkgver = 0.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ebcrowder/rust_ledger
 	arch = x86_64
 	license = GPL3
 	makedepends = cargo
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	source = https://github.com/ebcrowder/rust_ledger/archive/v0.8.0/rust_ledger-0.8.0.tar.gz
+	source = prettytable-0.10.patch
 	b2sums = b6b42bb52f289736d7d791bff8b41bb83062505a8d1a04b0fc099359f6edcd621de266279bf4cc8ab623641500c3b71cec32c0ba618eed326780e898adf36d42
+	b2sums = 7ecc7fb0c7d93ce0fcdaccc9b2ded0563d9c82f9ae8b9f872d056890f522746acc16c4314616fb81a55f7ef5a0f219e754d3cff5b7deb95a2b5a4306835e56dc
 
 pkgname = rust_ledger
