@@ -13,6 +13,6 @@ pkgbase = zen-stories
 	depends = tk
 	optdepends = zenity: alternative plain-text dialog frontend
 	source = zen-stories-1.3.tar.gz::https://gitlab.com/bodhi.zazen/zen-stories/-/archive/v1.3/zen-stories-v1.3.tar.gz
-	sha256sums = 12cbed1767bfc9e75bbb77ac8d74187900b55f9c792dcc94c7dcf27516b6b215
+	sha256sums = f19bfa34433322a7cd1f3be3b0c3917c01b95174526b698604e3d89fe1eaf7f3
 
 pkgname = zen-stories

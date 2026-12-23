@@ -9,7 +9,7 @@ license=('MIT' 'LicenseRef-scancode-public-domain')
 depends=('bash' 'fortune-mod' 'gawk' 'python' 'tk')
 optdepends=('zenity: alternative plain-text dialog frontend')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha256sums=('12cbed1767bfc9e75bbb77ac8d74187900b55f9c792dcc94c7dcf27516b6b215')
+sha256sums=('f19bfa34433322a7cd1f3be3b0c3917c01b95174526b698604e3d89fe1eaf7f3')
 
 build() {
   cd "${srcdir}/${pkgname}-v${pkgver}"
