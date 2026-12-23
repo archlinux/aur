@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=camsnap-bin
-pkgver=0.6.4
+pkgver=0.6.6
 pkgrel=1
 pkgdesc="Capture snapshots and clips and run motion detection on RTSP/ONVIF cameras"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/camsnap_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/camsnap_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('a35d10b3e0c8c12b94fc5652449f48782ef3fcee1625cb929983cf5e0a4e2ea3')
-sha256sums_aarch64=('7cc874d4477f34ea697c72ac2c54db64470030e5f55bbd1e519e11aef0ebe925')
+sha256sums_x86_64=('79403eefefba2c8e90e15e02e374520c6dc9373ab392fd1a100ff4b28c470906')
+sha256sums_aarch64=('1fb49c4adc5497a6fe7896e6aa0ecb661659b5aa2ebaf498739a63dc1ba8bbff')
 
 package() {
   install -Dm755 "camsnap" "${pkgdir}/usr/bin/camsnap"

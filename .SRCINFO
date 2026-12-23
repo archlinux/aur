@@ -1,6 +1,6 @@
 pkgbase = camsnap-bin
 	pkgdesc = Capture snapshots and clips and run motion detection on RTSP/ONVIF cameras
-	pkgver = 0.6.4
+	pkgver = 0.6.6
 	pkgrel = 1
 	url = https://github.com/steipete/camsnap
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = camsnap-bin
 	provides = camsnap
 	conflicts = camsnap
 	options = !debug
-	source_x86_64 = camsnap-bin-0.6.4-x86_64.tar.gz::https://github.com/steipete/camsnap/releases/download/v0.6.4/camsnap_0.6.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = a35d10b3e0c8c12b94fc5652449f48782ef3fcee1625cb929983cf5e0a4e2ea3
-	source_aarch64 = camsnap-bin-0.6.4-aarch64.tar.gz::https://github.com/steipete/camsnap/releases/download/v0.6.4/camsnap_0.6.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7cc874d4477f34ea697c72ac2c54db64470030e5f55bbd1e519e11aef0ebe925
+	source_x86_64 = camsnap-bin-0.6.6-x86_64.tar.gz::https://github.com/steipete/camsnap/releases/download/v0.6.6/camsnap_0.6.6_linux_amd64.tar.gz
+	sha256sums_x86_64 = 79403eefefba2c8e90e15e02e374520c6dc9373ab392fd1a100ff4b28c470906
+	source_aarch64 = camsnap-bin-0.6.6-aarch64.tar.gz::https://github.com/steipete/camsnap/releases/download/v0.6.6/camsnap_0.6.6_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1fb49c4adc5497a6fe7896e6aa0ecb661659b5aa2ebaf498739a63dc1ba8bbff
 
 pkgname = camsnap-bin
