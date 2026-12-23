@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=bindaru-bin
-pkgver=0.1.31
+pkgver=0.1.33
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/bindaru'
@@ -11,15 +11,15 @@ pkgdesc='pacman and AUR package store for uQ, with a visible AUR review gate (pr
 license=('GPL-3.0-or-later')
 depends=('pacman' 'polkit' 'git' 'base-devel' 'curl' 'libarchive' 'qt6-declarative' 'kirigami')
 optdepends=('uq: the Software page in uQ Settings' 'distrobox: run .deb and .rpm apps that have no Arch version in a container' 'podman: the container engine distrobox uses' 'rpm-tools: read .rpm files' 'flatpak: install Flathub equivalents of .deb and .rpm apps')
-provides=('bindaru=0.1.31')
+provides=('bindaru=0.1.33')
 conflicts=('bindaru' 'bindle<0.1.47' 'oysterav<0.5.0' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('bindaru-0.1.31-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.31/bindaru-0.1.31-1-x86_64.pkg.tar.zst')
-noextract=('bindaru-0.1.31-1-x86_64.pkg.tar.zst')
-sha256sums=('95b1f8f1adcb4d1f5afef77e769ccc3642dbfa68e2c778a3021dbc83d40201f6')
+source=('bindaru-0.1.33-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.33/bindaru-0.1.33-1-x86_64.pkg.tar.zst')
+noextract=('bindaru-0.1.33-1-x86_64.pkg.tar.zst')
+sha256sums=('4ec2bc1204d81c7be80bcf8f375e8dacb26828717908f9a23e0250b9434ed919')
 
 package() {
-    bsdtar -xpf "$srcdir/bindaru-0.1.31-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/bindaru-0.1.33-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/bindaru" ] || mv "$pkgdir/usr/share/licenses/bindaru" "$pkgdir/usr/share/licenses/bindaru-bin"
 }
