@@ -2,12 +2,12 @@
 pkgname=tubeglass-bin
 _pkgname="${pkgname%-bin}"
 pkgver=0.3.0 # renovate: datasource=github-releases depName=flawlesscode254/TubeGlass
-pkgrel=1
+pkgrel=2
 pkgdesc="YouTube, YouTube Music and podcast desktop client, no account or API key needed"
 arch=('x86_64' 'aarch64')
 url="https://github.com/flawlesscode254/TubeGlass"
 license=('MIT')
-depends=('alsa-lib' 'ffmpeg' 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'libglvnd' 'libxkbcommon')
+depends=('alsa-lib' 'ffmpeg' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libxkbcommon')
 optdepends=('libx11: X11 support'
   'wayland: Wayland support'
   'xdg-desktop-portal: native file dialogs')
