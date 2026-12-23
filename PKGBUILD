@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.34.0
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -18,6 +18,9 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'bubblewrap: run thumbnailers in a sandbox'
             'ffmpeg: length and details of films and songs in Properties'
             'poppler: PDF pages in Quick look, PDF details in Properties'
+            'tailscale: send files to your other devices (Send to)'
+            'bindaru: Find an app for a kind of file'
+            'gvfs-dnssd: computers found on the network in the Network window'
             'papers: thumbnails of PDFs (evince works too)'
             'udisks2: mount, unlock, eject, format and rename drives from the side list'
             'ntfsprogs: format, rename and check Windows (NTFS) drives'
@@ -31,7 +34,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Files page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('820d6acf02ac6725658e7eb1ec3d335a6f53d26548e394f4dd4b8ee3cd647f2d')
+sha256sums=('4978b3685bcf89b6855f076e5ce635e66fa55d2a34e2ff4e35eaf13d6d978638')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
