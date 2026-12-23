@@ -1,7 +1,7 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 
 pkgname=noodle
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="A delicious REST client for your terminal"
 arch=(x86_64 aarch64)
@@ -11,7 +11,7 @@ depends=(glibc icu)
 makedepends=(bun)
 options=(!strip !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('903cdfb577b6138699d8136b8cc9ab3279df80b219aa20b08263738af53cb878')
+sha256sums=('a4bd963d607254c8fb2c629e947a9cf79b2ef524e646d9b1c6f59fe357f0bb18')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -22,6 +22,7 @@ prepare() {
 build() {
     cd "$pkgname-$pkgver"
     export BUN_INSTALL_CACHE_DIR="$srcdir/bun-cache"
+    bun scripts/build-schema-validator.ts
     bun run build:bin
 }
 

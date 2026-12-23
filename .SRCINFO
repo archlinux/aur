@@ -1,6 +1,6 @@
 pkgbase = noodle
 	pkgdesc = A delicious REST client for your terminal
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/wilfredinni/noodle
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = noodle
 	depends = icu
 	options = !strip
 	options = !debug
-	source = noodle-1.1.1.tar.gz::https://github.com/wilfredinni/noodle/archive/v1.1.1.tar.gz
-	sha256sums = 903cdfb577b6138699d8136b8cc9ab3279df80b219aa20b08263738af53cb878
+	source = noodle-1.1.2.tar.gz::https://github.com/wilfredinni/noodle/archive/v1.1.2.tar.gz
+	sha256sums = a4bd963d607254c8fb2c629e947a9cf79b2ef524e646d9b1c6f59fe357f0bb18
 
 pkgname = noodle
