@@ -1,6 +1,6 @@
 pkgbase = pysentry-bin
 	pkgdesc = Scan Python dependencies for known vulnerabilities
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/nyudenkov/pysentry
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = pysentry-bin
 	provides = pysentry
 	conflicts = pysentry
 	options = !debug
-	source_x86_64 = pysentry-bin-0.5.0-x86_64.tar.gz::https://github.com/nyudenkov/pysentry/releases/download/v0.5.0/pysentry-linux-x64.tar.gz
-	sha256sums_x86_64 = bd4b00d01cfda1475a9f1806d539fbdfff697af25ba2b53ffc5de587fffced0f
-	source_aarch64 = pysentry-bin-0.5.0-aarch64.tar.gz::https://github.com/nyudenkov/pysentry/releases/download/v0.5.0/pysentry-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9fbaff0d5a7ea7edff13cea73fd25e3b36b83e9a36e388b306c8cf3578c4a183
+	source_x86_64 = pysentry-bin-0.5.1-x86_64.tar.gz::https://github.com/nyudenkov/pysentry/releases/download/v0.5.1/pysentry-linux-x64.tar.gz
+	sha256sums_x86_64 = ffc9bace0ff0c4b265588d428b2c326b37c5aea65323439fa6feebcf2c141b81
+	source_aarch64 = pysentry-bin-0.5.1-aarch64.tar.gz::https://github.com/nyudenkov/pysentry/releases/download/v0.5.1/pysentry-linux-arm64.tar.gz
+	sha256sums_aarch64 = ac67c904814b02ad2604314c0be412db7b49690047295323d776bee1f519ed86
 
 pkgname = pysentry-bin
