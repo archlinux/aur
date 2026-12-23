@@ -1,7 +1,7 @@
 # Maintainer: Deon Spengler <deon@spengler.co.za>
 
 pkgname=ledfx
-pkgver=2.1.9
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Network based LED effect controller"
 arch=(any)
@@ -12,7 +12,9 @@ depends=(
     'python-numpy'
     'python-cffi'
     'python-aiohttp'
-    'python-aiohttp-cors'
+    # LedFx 2.2.x only works with the aiosendspin 9.1 client API
+    'python-aiosendspin>=9.1.1'
+    'python-aiosendspin<9.2.0'
     'python-aubio-ledfx'
     'python-certifi'
     'python-multidict'
@@ -37,7 +39,7 @@ depends=(
     'python-mss'
     'python-stupidartnet'
     'python-dotenv'
-    'python-pyfastnoiselite'
+    'python-pyfastnoiselite-ledfx'
     'python-netifaces2'
     'python-packaging'
     'python-xled'
@@ -47,8 +49,12 @@ depends=(
     'python-dbus-fast'
 )
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-pdm-backend')
+optdepends=(
+    'python-pyflac: FLAC audio from Sendspin servers'
+    'python-rpi-ws281x: WS281x LED strips on a Raspberry Pi'
+)
 source=("https://github.com/LedFx/LedFx/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d380bd204c47ad15331da237241544ebe4ef75feddae96c97016d5db7c14f7cf')
+sha256sums=('12f8da60173d1051b33f6cafbb9ab1e7e6deb90cda97f22d6eb0ff665e3cfaba')
 
 build() {
     cd "LedFx-${pkgver}"
