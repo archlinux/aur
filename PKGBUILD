@@ -1,7 +1,7 @@
 # Maintainer: Alexandre Bury <alexandre.bury@gmail.com>
 
 pkgname=nestbolt
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='2D nesting for fixed sheets (laser, CNC, plasma), built on sparrow and jagua-rs: CLI and MCP server'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 # The release's source archive (0.6 MB) rather than the tag archive, which includes the 5.5 GB of
 # benchmark data.
 source=("${url}/releases/download/v${pkgver}/${pkgname}-v${pkgver}-source.tar.gz")
-sha256sums=('3182f9a6aaf0e547d3943162525db76303602022c5f2d299c230def4b92793b6')
+sha256sums=('e7545b7f251382636009fe6628681622f310310ab8cbb5a0808b0c54ab8c6217')
 _srcdir="${pkgname}-v${pkgver}-source"
 
 prepare() {

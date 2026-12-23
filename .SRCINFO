@@ -1,6 +1,6 @@
 pkgbase = nestbolt
 	pkgdesc = 2D nesting for fixed sheets (laser, CNC, plasma), built on sparrow and jagua-rs: CLI and MCP server
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/skulitom/Nestbolt
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = nestbolt
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/skulitom/Nestbolt/releases/download/v0.4.0/nestbolt-v0.4.0-source.tar.gz
-	sha256sums = 3182f9a6aaf0e547d3943162525db76303602022c5f2d299c230def4b92793b6
+	source = https://github.com/skulitom/Nestbolt/releases/download/v0.5.0/nestbolt-v0.5.0-source.tar.gz
+	sha256sums = e7545b7f251382636009fe6628681622f310310ab8cbb5a0808b0c54ab8c6217
 
 pkgname = nestbolt
