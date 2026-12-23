@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com>
 
 pkgname=ghf-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Counts a repository's code, tests, comments and docs, and finds its useless tests"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('ghf')
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/ghf-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/ghf-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('012d57ea636e76ed9d8e61114ac9e37c59edb5c424efff4aa52074d2a3771389')
-sha256sums_aarch64=('0ab77f60c0a93465845b2b7106f27f9207a2bc0c487f426963ffa8dfc012028a')
+sha256sums_x86_64=('72813a853d8175a43ab7faf625a7af02f07e3c6d9a5fc25ec954f50eb6d45cb2')
+sha256sums_aarch64=('00d902d04faf0f089290b7c6b317335bf63be26141b4f2878b9c01538412b7bd')
 
 package() {
   cd "ghf-$pkgver-$CARCH-unknown-linux-gnu"
