@@ -3,7 +3,7 @@
 # The release workflow of https://github.com/crweul/make-your-choice publishes this file to the
 # AUR. It sets pkgver and adds to depends every library the binary links or loads at runtime.
 pkgname=make-your-choice
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc="Pick the Dead by Daylight server regions you want to play on"
 arch=('x86_64')
