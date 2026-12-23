@@ -1,6 +1,6 @@
 # Maintainer: PandaDEV <contact@pandadev.net>
 pkgname=twitch-drops-miner-bin
-pkgver=20261028.230155
+pkgver=20261223.224324
 pkgrel=1
 pkgdesc="An app that allows you to AFK mine timed Twitch drops, with automatic drop claiming and channel switching."
 arch=(x86_64 aarch64)
@@ -13,8 +13,8 @@ provides=(twitch-drops-miner)
 conflicts=(twitch-drops-miner)
 source_x86_64=("Twitch.Drops.Miner.Linux.AppImage-x86_64.zip::https://github.com/DevilXD/TwitchDropsMiner/releases/download/dev-build/Twitch.Drops.Miner.Linux.AppImage-x86_64.zip")
 source_aarch64=("Twitch.Drops.Miner.Linux.AppImage-aarch64.zip::https://github.com/DevilXD/TwitchDropsMiner/releases/download/dev-build/Twitch.Drops.Miner.Linux.AppImage-aarch64.zip")
-sha256sums_x86_64=('b2bf7f9f22eb8df723514f8033d1e5aabb86b1554ab9bcbf8acf17d88b567f6d')
-sha256sums_aarch64=('fc299096effe9334147d18bf382d234ff919cccb5c4e4a555738ff695080545f')
+sha256sums_x86_64=('5cdaf539c95c3412180d75b43dc1932fa8fd1ac7b9ba9717aabfc5e4bea7bcf9')
+sha256sums_aarch64=('b47e1ba8eda0f06d861baf74af193d3c7cd9b20ad8b0718398ce8d18fd49f478')
 
 prepare() {
     cd "$srcdir"
