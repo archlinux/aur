@@ -1,0 +1,22 @@
+pkgbase = all-smi-git
+	pkgdesc = Command-line utility for monitoring GPU hardware (git version)
+	pkgver = r685.688cf15
+	pkgrel = 1
+	url = https://github.com/lablup/all-smi
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	makedepends = protobuf
+	depends = glibc
+	depends = libdrm
+	depends = libgcc
+	provides = all-smi
+	conflicts = all-smi
+	options = !lto
+	backup = etc/default/all-smi
+	source = all-smi::git+https://github.com/lablup/all-smi.git
+	sha256sums = SKIP
+
+pkgname = all-smi-git
