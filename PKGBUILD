@@ -2,7 +2,7 @@
 
 pkgname=meltype-chimera-git
 pkgver=r6153.cd2f0a2c
-pkgrel=1
+pkgrel=2
 pkgdesc='A Japanese input method forked from Meltype'
 arch=('x86_64' 'aarch64')
 url='https://github.com/akku1139/Meltype-Chimera'

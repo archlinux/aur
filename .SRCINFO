@@ -1,7 +1,7 @@
 pkgbase = meltype-chimera-git
 	pkgdesc = A Japanese input method forked from Meltype
 	pkgver = r6153.cd2f0a2c
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/akku1139/Meltype-Chimera
 	install = meltype-chimera-git.install
 	arch = x86_64
