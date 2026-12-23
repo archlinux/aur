@@ -3,7 +3,7 @@
 
 _name=cbconvert
 pkgname="${_name}-gtk3-bin"
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="CBconvert is a Comic Book converter (GTK3 version)"
 url="https://github.com/gen2brain/${_name}"
@@ -17,8 +17,8 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_name}-${pkgver}-linux-x86
 source_aarch64=("${url}/releases/download/v${pkgver}/${_name}-${pkgver}-linux-aarch64-gtk3.tar.gz")
 
 sha256sums=('1e7bbaf6fca37f865f59d1f870386c63faab91a57a2d9ce60fa800ffcf4bea15')
-sha256sums_x86_64=('d3599f5f384e0dbabf7ebd8727f4c84bce78ca69dc3075e403e24c495f6056e8')
-sha256sums_aarch64=('d6aea3d6d0c252f7a20008df9b7f12c415b8b5454d6bf25247a6553fe037213b')
+sha256sums_x86_64=('548b18a3faff64faa5b603b034e982dcd67e94a74c264e53613066ef87209f66')
+sha256sums_aarch64=('c521b59b6ab6ab28f52d3263a4fea04fc16f7f22f6833426081ea51399d6ee91')
 
 package() {
     cd "${srcdir}/${_name}-${pkgver}"
