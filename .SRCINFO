@@ -1,6 +1,6 @@
 pkgbase = pinky-bin
 	pkgdesc = Let AI agents use an Android phone or iPhone, with you approving the risky steps: drives the phone over MCP, records every run, and brings its own adb
-	pkgver = 2026.1222.9
+	pkgver = 2026.1223.7
 	pkgrel = 1
 	url = https://github.com/DIYgod/pinky
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = pinky-bin
 	provides = pinky
 	conflicts = pinky
 	conflicts = pinky-git
-	noextract = pinky_2026.1222.9_amd64.deb
+	noextract = pinky_2026.1223.7_amd64.deb
 	options = !strip
 	options = !debug
-	source = pinky_2026.1222.9_amd64.deb::https://github.com/DIYgod/pinky/releases/download/v2026.1222.9/pinky_2026.1222.9_amd64.deb
-	source = pinky-LICENSE::https://raw.githubusercontent.com/DIYgod/pinky/v2026.1222.9/LICENSE
-	sha256sums = 8931c77d901c7e39a64bfdcc0e2bbfbec49ffda61bb4a25a6b046a6e7fc5ad50
+	source = pinky_2026.1223.7_amd64.deb::https://github.com/DIYgod/pinky/releases/download/v2026.1223.7/pinky_2026.1223.7_amd64.deb
+	source = pinky-LICENSE::https://raw.githubusercontent.com/DIYgod/pinky/v2026.1223.7/LICENSE
+	sha256sums = 82e8af259ecae9c2596c14761b91a5c057e06f786f1ca0a7f3830ad5e632a82d
 	sha256sums = c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c
 
 pkgname = pinky-bin
