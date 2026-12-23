@@ -3,7 +3,7 @@
 pkgname=mux-media-bin
 provides=("mux-media")
 conflicts=("mux-media")
-pkgver=0.21.10
+pkgver=0.21.11
 pkgrel=1
 pkgdesc="CLI utility to mux (merge) video, audio, and subtitles"
 arch=("x86_64" "i686")
@@ -14,8 +14,8 @@ options=("!debug")
 source_x86_64=("$url/releases/download/v$pkgver/mux-media-Linux-x64.zip")
 source_i686=("$url/releases/download/v$pkgver/mux-media-Linux-x32.zip")
 
-sha256sums_x86_64=('1fa76ff0c027123cad24285688d180a99c2db9b709765722c032fffe64da430e')
-sha256sums_i686=('f7e9210ec5e678c50a0761b0029ef2f47e213b57a147bc58517e0c6fd9340988')
+sha256sums_x86_64=('48520e3905f3dfe2cf477352fd64cc2fd737e2ad76f7c8b0916f7e6c6746dbe8')
+sha256sums_i686=('e2e8807e91d57ed34a45fb2f6651c49e6cf9afcfbafa13dcf94f738a51b5fd19')
 
 package() {
     install -Dm755 "$srcdir/mux-media" "$pkgdir/usr/bin/mux-media"
