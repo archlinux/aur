@@ -1,7 +1,7 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=arch-gtk
-pkgver=1.0.1
-pkgrel=2
+pkgver=1.0.2
+pkgrel=1
 pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux."
 arch=('any')
 url="https://github.com/marleylinux/arch-gtk"
@@ -19,11 +19,11 @@ optdepends=(
   'pacman-contrib: Safe update checks (checkupdates) and cache cleaning (paccache) on the Arch Updates tab'
   'reflector: Optional mirrorlist refresh button on the Arch Updates tab'
 )
-source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('6403913a6c8658e4496d4c5f28b15acd736859634f75220867f1afeb3db5faa2')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('544b2a160ecfb72d23003957821446a2ad800a7e30ff053df0a872cc1ea810bf')
 
 package() {
-  cd "$srcdir/$pkgname-$pkgver-$pkgrel"
+  cd "$srcdir/$pkgname-$pkgver"
 
   # copy python files to the system share folder
   install -d "$pkgdir/usr/share/arch-gtk"
