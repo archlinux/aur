@@ -6,7 +6,7 @@ _appname=archman
 pkgname=${_appname}-bin
 pkgdesc="All available pacman options combined into one interactive script"
 
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,9 +30,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}")
-sha256sums=('a2daf3efdea5bdd740c49bfd7c5569759ffe70155c0b42412db428fa28f5b0da'
+sha256sums=('f1b7eb0263952b07e302013f8ce1236a89af4943ba599690bd8b542e569e38d2'
             '8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
-sha256sums_x86_64=('14ad9cd8631ea36cc58b7162e26d74c128d5e13152623cc57d175ba78918a4ef')
+sha256sums_x86_64=('2cf6f2a4f235089c209a182a60a840b0aae0764ef316e1648d04f50ecb6b51fe')
 
 
 package() {
