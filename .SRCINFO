@@ -1,6 +1,6 @@
 pkgbase = uqportal
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme
-	pkgver = 0.33.0
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal.install
@@ -14,6 +14,7 @@ pkgbase = uqportal
 	depends = qt6-base>=6.9
 	depends = qt6-declarative>=6.9
 	depends = qt6-svg
+	depends = qt6-multimedia
 	depends = glibc
 	depends = gcc-libs
 	depends = hicolor-icon-theme
@@ -28,6 +29,8 @@ pkgbase = uqportal
 	optdepends = papirus-icon-theme: the icons uQ uses
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = bubblewrap: run thumbnailers in a sandbox
+	optdepends = ffmpeg: length and details of films and songs in Properties
+	optdepends = poppler: PDF pages in Quick look, PDF details in Properties
 	optdepends = papers: thumbnails of PDFs (evince works too)
 	optdepends = udisks2: mount, unlock, eject, format and rename drives from the side list
 	optdepends = ntfsprogs: format, rename and check Windows (NTFS) drives
@@ -40,7 +43,7 @@ pkgbase = uqportal
 	optdepends = gutcheck: a Git submenu on folders (gutcheck-bin 0.32.0 or later)
 	optdepends = uq: Files page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqportal-0.33.0.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.33.0.tar.gz
-	sha256sums = d9ef0b898c41fb3f669509f10244f56773ade64423ef64d6a3203158067e00ee
+	source = uqportal-0.34.0.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.34.0.tar.gz
+	sha256sums = 820d6acf02ac6725658e7eb1ec3d335a6f53d26548e394f4dd4b8ee3cd647f2d
 
 pkgname = uqportal

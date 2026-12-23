@@ -4,18 +4,20 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.33.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
 url='https://github.com/asafelobotomy/uqportal'
 license=('GPL-3.0-or-later')
-depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive' 'glib2' 'libcups' 'gvfs' 'gvfs-mtp' 'polkit')
+depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'qt6-multimedia' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive' 'glib2' 'libcups' 'gvfs' 'gvfs-mtp' 'polkit')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('qt6-wayland: run natively on Wayland'
             'papirus-icon-theme: the icons uQ uses'
             'ffmpegthumbnailer: thumbnails of videos'
             'bubblewrap: run thumbnailers in a sandbox'
+            'ffmpeg: length and details of films and songs in Properties'
+            'poppler: PDF pages in Quick look, PDF details in Properties'
             'papers: thumbnails of PDFs (evince works too)'
             'udisks2: mount, unlock, eject, format and rename drives from the side list'
             'ntfsprogs: format, rename and check Windows (NTFS) drives'
@@ -29,7 +31,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Files page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d9ef0b898c41fb3f669509f10244f56773ade64423ef64d6a3203158067e00ee')
+sha256sums=('820d6acf02ac6725658e7eb1ec3d335a6f53d26548e394f4dd4b8ee3cd647f2d')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
