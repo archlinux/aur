@@ -31,7 +31,7 @@ optdepends=(
 options=('!debug' '!strip')
 
 source=("https://github.com/mijocecr/clean-util/releases/download/clean-util_v0.1.2/CLEAN-Util.tar.gz")
-sha256sums=('ef953a36a9a06dbd649c3059fac43f5eefa0e67f72f4d3ae27eae2fe02c948ea')
+sha256sums=('ac7468e6355e21cb4c03e420159752039d56a10c9eb4869a665d874682c60d26')
 
 package() {
   install -d "$pkgdir/usr/lib/clean-util"
