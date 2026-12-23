@@ -1,0 +1,21 @@
+pkgbase = pdf-inspector-git
+	pkgdesc = Fast PDF inspection, classification and text extraction (git version)
+	pkgver = 1.27.0.r10.gfb599f2
+	pkgrel = 1
+	url = https://github.com/firecrawl/pdf-inspector
+	arch = x86_64
+	license = MIT
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	provides = pdf-inspector=1.27.0.r10.gfb599f2
+	conflicts = pdf-inspector
+	conflicts = pdf-inspector-ocr
+	conflicts = pdf-inspector-ocr-git
+	options = !debug
+	source = git+https://github.com/firecrawl/pdf-inspector.git#branch=main
+	sha256sums = SKIP
+
+pkgname = pdf-inspector-git
