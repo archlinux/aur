@@ -1,6 +1,6 @@
 pkgbase = soroi-sheets-bin
 	pkgdesc = Sheets: spreadsheets with formulas and tabs on this computer, with optional Soroi sync (prebuilt binary)
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-sheets-bin
 	provides = soroi-sheets
 	conflicts = soroi-sheets
 	options = !debug
-	source_x86_64 = soroi-sheets-0.6.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-sheets-v0.6.2/soroi-sheets-v0.6.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 8a17b33cb50168644eaa25fb2f00fc4dd2dae627f2b3e957eee5c4b62b0d18a1
+	source_x86_64 = soroi-sheets-0.7.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-sheets-v0.7.0/soroi-sheets-v0.7.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c6a37be47a941bae2a659f7d3a438e174d5640ed9dc4df6e52f038535fcef29f
 
 pkgname = soroi-sheets-bin
