@@ -1,6 +1,6 @@
 pkgbase = abb-agent-bin
 	pkgdesc = Replacement for the Synology Active Backup for Business Linux agent: any distro and kernel, first-class btrfs, bare-metal restore (https://github.com/rylos/abb-agent)
-	pkgver = 0.2.24
+	pkgver = 0.2.25
 	pkgrel = 1
 	url = https://github.com/rylos/abb-agent
 	install = abb-agent.install
@@ -8,14 +8,14 @@ pkgbase = abb-agent-bin
 	license = GPL-3.0-or-later
 	depends = glibc
 	depends = libgcc
-	provides = abb-agent=0.2.24
+	provides = abb-agent=0.2.25
 	conflicts = abb-agent
 	conflicts = abb-agent-git
 	backup = etc/abb-agent.toml
 	validpgpkeys = B903BF2CD82C9EA45C9FB35DE2E8944F09676A61
-	source_x86_64 = abb-agent-0.2.24-x86_64.tar.gz::https://github.com/rylos/abb-agent/releases/download/v0.2.24/abb-agent-0.2.24-x86_64.tar.gz
-	source_x86_64 = abb-agent-0.2.24-x86_64.tar.gz.asc::https://github.com/rylos/abb-agent/releases/download/v0.2.24/abb-agent-0.2.24-x86_64.tar.gz.asc
-	sha256sums_x86_64 = 2b07b544de8f29ab20c816835927ce2df5fca1b454bff614b25a212fec76993f
+	source_x86_64 = abb-agent-0.2.25-x86_64.tar.gz::https://github.com/rylos/abb-agent/releases/download/v0.2.25/abb-agent-0.2.25-x86_64.tar.gz
+	source_x86_64 = abb-agent-0.2.25-x86_64.tar.gz.asc::https://github.com/rylos/abb-agent/releases/download/v0.2.25/abb-agent-0.2.25-x86_64.tar.gz.asc
+	sha256sums_x86_64 = 4d8a5cc262f7e44498977e91ca4e1d9428ff7693924c9fc2f841523b2f3e92e1
 	sha256sums_x86_64 = SKIP
 
 pkgname = abb-agent-bin
