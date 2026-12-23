@@ -6,7 +6,7 @@ _appname=archman
 pkgname=${_appname}
 pkgdesc="All available pacman options combined into one interactive script"
 
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ makedepends=('cargo')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('eb2a90cb3bfcbb81acc7b73494356d13860a76940c6bd54a893fc77f4664496c')
+sha256sums=('1dc14e3076fa89121a575aa609b55aef32105cb95387b4b8a2343706d56d2e1d')
 
 
 prepare() {
