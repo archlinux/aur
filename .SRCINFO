@@ -1,6 +1,6 @@
 pkgbase = ropy-prerelease-bin
 	pkgdesc = A clipboard manager built with Rust and GPUI (prerelease channel)
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/weihyo/ropy
 	arch = x86_64
@@ -13,15 +13,15 @@ pkgbase = ropy-prerelease-bin
 	depends = libglvnd
 	depends = wayland
 	optdepends = xdg-desktop-portal: desktop-approved global shortcuts (requires a compatible backend)
-	provides = ropy=0.8.0
+	provides = ropy=0.8.1
 	conflicts = ropy
 	options = !strip
 	options = !debug
-	source = ropy-0.8.0.svg::https://github.com/weihyo/ropy/raw/refs/tags/0.8.0/assets/logo.svg
+	source = ropy-0.8.1.svg::https://github.com/weihyo/ropy/raw/refs/tags/v0.8.1/assets/logo.svg
 	source = ropy.desktop
 	sha256sums = 755f4243b270ccc1447984c4f24b8e8d675c7dcb068df47b6e4aefbac84eefa0
 	sha256sums = 4246519d23a0b2b6399674d56690ed6b703f5f03671b31463441ebe63caa27ec
-	source_x86_64 = ropy-0.8.0-x86_64.tar.xz::https://github.com/weihyo/ropy/releases/download/0.8.0/ropy-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 4942281d9a5a024d539a02ec0fbf030039d770d43902dda79d988bb8215ff469
+	source_x86_64 = ropy-0.8.1-x86_64.tar.xz::https://github.com/weihyo/ropy/releases/download/v0.8.1/ropy-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = e57b1fb4fb78aaf9abe692fff73dea15aa797ff1e3acb440a6369cd9fd291302
 
 pkgname = ropy-prerelease-bin
