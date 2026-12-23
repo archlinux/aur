@@ -7,7 +7,7 @@
 # Its updater does nothing here (no Velopack install context, and the package marker
 # /opt/hyperbox/package.json): pacman updates it.
 pkgname=hyperbox-bin
-pkgver=0.1.77
+pkgver=0.1.78
 pkgrel=1
 pkgdesc='Hyper fast email client for the modern human, written in Rust'
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ options=('!debug' '!strip')
 _release="https://github.com/daedlock/hyperbox/releases/download/v${pkgver}"
 source_x86_64=("${_release}/hyperbox-${pkgver}-x86_64.tar.gz")
 source_aarch64=("${_release}/hyperbox-${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('7db2255514c34c2374292a124d3d6be1a8bde3d26b896b91f42184a0d6e5237c')
-sha256sums_aarch64=('cb1555140c0ca75b283b42b60ddf8792b070c9f1052faf2e86578ef064b2e9d5')
+sha256sums_x86_64=('a18765db2b9766302c3bc69f5e613a9cab0d53edcba693513803f54b284bfe2e')
+sha256sums_aarch64=('6f79fe08639f845abc25a766e77679835986024446f8ecc17c9898237a1b55d0')
 
 package() {
   local app=opt/hyperbox share="${srcdir}/opt/hyperbox/usr/share"
