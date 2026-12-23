@@ -1,14 +1,14 @@
 # Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
-# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>     # upstream dev of dropshade
+# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com> (upstream developer)
 pkgname=dropshade
-pkgver=0.16.1 # x-release-please-version
-pkgrel=3
+pkgver=0.17.0 # x-release-please-version
+pkgrel=1
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
 url="https://github.com/samuelba/dropshade"
 license=('MIT' 'GPL-2.0-or-later')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
-makedepends=('cargo' 'git')
+makedepends=('cargo')
 checkdepends=('ttf-dejavu')
 optdepends=(
     'vulkan-icd-loader: GPU rendering instead of the CPU fallback'
@@ -19,33 +19,38 @@ optdepends=(
     'libxrandr: X11 sessions'
 )
 options=('!debug' '!lto')
-# Git tag source: git object hashes pin the content, so a regenerated GitHub
-# the tag can only move if upstream moves it.
-source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('e9f7d112dfb04e719688de561ae10a9de15fd000b02c0140a221acb7ba8fdff9')
+# Upstream source tarball + PGP signature, verified natively by makepkg
+# against validpgpkeys. Import the key once:
+#   gpg --keyserver keyserver.ubuntu.com --recv-keys D8EEAF75CF91C1CE7DCD8375D437AC798AE737C2
+# (or import packaging/repo/dropshade.asc from the upstream source tree).
+validpgpkeys=('D8EEAF75CF91C1CE7DCD8375D437AC798AE737C2')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
+        "$pkgname-$pkgver.tar.gz.sig::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.sig")
+sha256sums=('5f2a9c98c6980d1291cbabb208145df7fe71bae0f0bb196db934ad4180efdc04'
+            'SKIP')
 
 prepare() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release -p dropshade
 }
 
 check() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo test --frozen --workspace
 }
 
 package() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     local app_id=dev.samuelba.Dropshade
     local extension="$pkgdir/usr/share/gnome-shell/extensions/dropshade@samuelba.dev"
 
