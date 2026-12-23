@@ -15,6 +15,22 @@ pkgver() {
   git describe --tags --long --always | sed -E 's/^v//; s/([^-]*-g)/r\1/; s/-/./g'
 }
 
+prepare() {
+  cd "$srcdir/musepack"
+
+  # build static libraries
+  sed -i '/add_library(mpcenc_static STATIC /a\
+    add_library(mpcenc_shared SHARED analy_filter.c bitstream.c encode_sv7.c huffsv7.c quant.c ${libmpc_SOURCE_DIR}/common/crc32.c)\
+    set_target_properties(mpcenc_shared PROPERTIES OUTPUT_NAME mpcenc POSITION_INDEPENDENT_CODE ON)
+    ' libmpcenc/CMakeLists.txt
+
+  # Add shared psychoacoustics library
+  sed -i '/add_library(mpcpsy_static STATIC /a\
+    add_library(mpcpsy_shared SHARED ans.c cvd.c fft4g.c fft_routines.c profile.c psy.c psy_tab.c ${libmpc_SOURCE_DIR}/common/fastmath.c)\
+    set_target_properties(mpcpsy_shared PROPERTIES OUTPUT_NAME mpcpsy POSITION_INDEPENDENT_CODE ON)
+    ' libmpcpsy/CMakeLists.txt
+}
+
 build() {
   cd "$srcdir/musepack"
 
@@ -76,10 +92,16 @@ package_libmpcdec-git() {
 
   cd "$srcdir/musepack"
 
-  find . -type f -name "libmpcdec.so*" -exec install -Dm755 {} "$pkgdir/usr/lib/{}" \;
+  for lib in mpcdec mpcenc mpcpsy; do
+      install -Dm755 "$srcdir/musepack/lib$lib/lib$lib.so" \
+          "$pkgdir/usr/lib/lib$lib.so.7.0.1"
+
+      ln -sf "lib$lib.so.7.0.1" "$pkgdir/usr/lib/lib$lib.so.7"
+      ln -sf "lib$lib.so.7" "$pkgdir/usr/lib/lib$lib.so"
+  done
 
   install -d "$pkgdir/usr/include/mpc"
-  cp -r include/mpc/* "$pkgdir/usr/include/mpc/"
+  cp -r include/mpc/* libmpcpsy/libmpcpsy.h "$pkgdir/usr/include/mpc/"
 }
 
 package_musepack-tools-git() {
@@ -93,5 +115,8 @@ package_musepack-tools-git() {
   install -Dm755 mpcenc/mpcenc "$pkgdir/usr/bin/mpcenc"
   install -Dm755 mpcdec/mpcdec "$pkgdir/usr/bin/mpcdec"
   install -Dm755 mpccut/mpccut "$pkgdir/usr/bin/mpccut"
+  install -Dm755 mpcchap/mpcchap "$pkgdir/usr/bin/mpcchap"
+  install -Dm755 mpc2sv8/mpc2sv8 "$pkgdir/usr/bin/mpc2sv8"
+  install -Dm755 mpcgain/mpcgain "$pkgdir/usr/bin/mpcgain"
   install -Dm755 wavcmp/wavcmp "$pkgdir/usr/bin/wavcmp"
 }
