@@ -6,7 +6,7 @@
 # Change the package here, not on the AUR.
 
 pkgname=strax
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Lean text editor that starts in under 150 ms'
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ optdepends=(
 # reach the C code the build compiles.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('12dab3601ffa4f7e3af89fe9e7f1baf381a2222c28026ccd06d53d035ab82c22')
+sha256sums=('3562473a78151d068348bb1eb9571aa3cad82177983934bea7de6e3d483c054b')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -57,6 +57,8 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   export CARGO_NET_OFFLINE=true
+  # The archive has no git history; the About dialog names the tag.
+  export STRAX_COMMIT="v$pkgver"
   cargo build --frozen --release -p strax-app
   cargo xtask build-grammars --out target/grammars
   cargo xtask build-extensions --out target/extensions
