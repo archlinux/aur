@@ -1,41 +1,36 @@
 # Maintainer:  WorMzy Tykashi <wormzy.tykashi@gmail.com>
 pkgname=freeserf-git
-pkgver=0.3_58_g0f1a94f
+pkgver=0.5_38_g9abc80b
 pkgrel=1
 pkgdesc="Opensource Settlers 1 clone (requires original game file)"
 arch=('i686' 'x86_64')
 url="http://jonls.dk/freeserf/"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'sdl2' 'sdl2_mixer' 'sdl2_image')
-makedepends=('git' 'cmake' 'libxmp')
+depends=('glibc' 'libgcc' 'libstdc++' 'sdl3')
+makedepends=('cmake' 'git' 'libxmp')
 optdepends=('libxmp: Amiga audio playback')
 conflicts=('freeserf')
 provides=('freeserf')
 install=freeserf.install
-source=(git+"https://github.com/freeserf/freeserf.git"
-        "stdint.patch")
-md5sums=('SKIP'
-         'c1f38720166aaaae40f3b016096c2498')
+source=(git+"https://github.com/freeserf/freeserf.git")
+md5sums=('SKIP')
 
 pkgver() {
   cd freeserf
   git describe --tags | sed -e 's:^v::' -e 's:-:_:g'
 }
 
-prepare() {
-  cd freeserf
-  # Fix build failures relating to lack of stdint header include
-  patch -p1 -i "${srcdir}/stdint.patch"
+build() {
+  cmake -S freeserf -B build -DCMAKE_BUILD_TYPE="None" -DCMAKE_INSTALL_PREFIX="/usr/share/freeserf"
+  cmake --build build --parallel
 }
 
-build() {
-  cmake -B build -DCMAKE_BUILD_TYPE="None" -DCMAKE_INSTALL_PREFIX="/usr" freeserf
-  cd build
-  make
+check() {
+  ctest --test-dir build --output-on-failure --parallel
 }
 
 package() {
-  cd build
-  # CMake install is currently broken (as of 0.2_rc1_318_g6f61d1e) install manually...
-  install -Dm755 src/FreeSerf "${pkgdir}/usr/bin/freeserf"
+  DESTDIR="${pkgdir}" cmake --install build
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -s /usr/share/freeserf/FreeSerf "${pkgdir}/usr/bin/freeserf"
 }
