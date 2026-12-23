@@ -11,7 +11,7 @@ url="https://gitlab.com/jengun/sdltrs"
 license=('BSD-2-Clause')
 depends=('hicolor-icon-theme' 'sdl2')
 makedepends=('cmake')
-source=("https://gitlab.com/api/v4/projects/jengun%2Fsdltrs/repository/archive?sha=${_commit}")
+source=("$pkgname-$pkgver.tar.gz::https://gitlab.com/api/v4/projects/jengun%2Fsdltrs/repository/archive?sha=${_commit}")
 b2sums=('SKIP')
 
 build() {
