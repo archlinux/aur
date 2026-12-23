@@ -1,6 +1,6 @@
 pkgbase = ordo-bin
 	pkgdesc = Terminal-first, single-user project planning tool
-	pkgver = 0.19.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/ilyasturki/ordo
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = ordo-bin
 	provides = ordo
 	conflicts = ordo
 	options = !strip
-	source = LICENSE-0.19.0::https://github.com/ilyasturki/ordo/raw/v0.19.0/LICENSE
+	source = LICENSE-0.20.0::https://github.com/ilyasturki/ordo/raw/v0.20.0/LICENSE
 	sha256sums = SKIP
-	source_x86_64 = ordo-bin-0.19.0-x86_64::https://github.com/ilyasturki/ordo/releases/download/v0.19.0/ordo-linux-x64
-	sha256sums_x86_64 = a0eb4fe6f89f2f3b7397ba7efc2fc95ba3ef732de37849ad988112207513e0ce
-	source_aarch64 = ordo-bin-0.19.0-aarch64::https://github.com/ilyasturki/ordo/releases/download/v0.19.0/ordo-linux-arm64
-	sha256sums_aarch64 = a19c64f7679a274db1c54d16aa06cc5ffdf8c117e5fe170a723dd01b5fd64c34
+	source_x86_64 = ordo-bin-0.20.0-x86_64::https://github.com/ilyasturki/ordo/releases/download/v0.20.0/ordo-linux-x64
+	sha256sums_x86_64 = 1fce8768a7517a0dba1b678a634b7cc4b43b19c969b8dd19427632ec19376f79
+	source_aarch64 = ordo-bin-0.20.0-aarch64::https://github.com/ilyasturki/ordo/releases/download/v0.20.0/ordo-linux-arm64
+	sha256sums_aarch64 = 1393f32a71a8519adb224ff575206a5fb3b3804d375eb585884e9ba1259402a4
 
 pkgname = ordo-bin
