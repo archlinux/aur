@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=meristema
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Calculator for Linux, a Genoma app in Bioma's style: sums, units and currencies on a tape"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 # genoma draws the window; qalc (libqalculate) works the sums out.
 depends=('genoma>=0.1.48' 'libqalculate' 'hicolor-icon-theme')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ee9837e1f6d48db50ed062dc8040fb056f42ffd46feb476cd631e03453f4db8c')
+sha256sums=('b01ed43562e300270bcf28a66605b05c8d9de718050eaeaf3aab4494f95bd111')
 
 package() {
   cd "Meristema-$pkgver"
