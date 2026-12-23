@@ -1,12 +1,13 @@
 pkgbase = beautysolar-icon-theme
 	pkgdesc = Solar-look icon theme based on BeautyLine
-	pkgver = 20261224
+	pkgver = 20261225
 	pkgrel = 1
 	url = https://github.com/musqz/beautysolar-icon-theme
 	arch = any
 	license = GPL-3.0-only
+	license = MIT
 	depends = hicolor-icon-theme
-	source = beautysolar-icon-theme-20261224.tar.gz::https://github.com/musqz/beautysolar-icon-theme/archive/refs/tags/v20261224.tar.gz
-	sha256sums = 4e6c4a4a6f96361b2ec0a37866707c965ae210bffc349342c5eb56d13caa26b6
+	source = beautysolar-icon-theme-20261225.tar.gz::https://github.com/musqz/beautysolar-icon-theme/archive/refs/tags/v20261225.tar.gz
+	sha256sums = 2a8480e0a69caddc5d1a3365ad13990914e596e8bd0def7e32585be66652f86d
 
 pkgname = beautysolar-icon-theme
