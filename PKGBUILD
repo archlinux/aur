@@ -1,7 +1,7 @@
 # Maintainer: Snoopey <thomas at wrightconsulting dot uk>
 pkgname=omnigent-cli
-pkgver=0.26.0
-pkgrel=2
+pkgver=0.27.0
+pkgrel=1
 pkgdesc='Omnigent CLI, server, and agent host with isolated Python dependencies'
 arch=('x86_64')
 url='https://github.com/omnigent-ai/omnigent'
@@ -14,9 +14,9 @@ optdepends=('openai-codex: native Codex agent'
             'systemd: manage the host service')
 options=('!strip' '!debug')
 # BEGIN GENERATED SOURCES
-source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/900a64ee21309ad5e614133b11d63d8319c3eea8ae55e031e6738857b52a/omnigent-0.26.0.tar.gz
-        omnigent_client-0.26.0.tar.gz::https://files.pythonhosted.org/packages/45/e0/e4d80402e1fcbab034b9c195a3cd371c7bb942ef01515f5de9504c781722/omnigent_client-0.26.0.tar.gz
-        omnigent_ui_sdk-0.26.0.tar.gz::https://files.pythonhosted.org/packages/2f/dc/def75f7006e9c42c78d84f28630d2fd93cc5ca0e6733e864ebe5f9a2c183/omnigent_ui_sdk-0.26.0.tar.gz
+source=(omnigent-0.27.0.tar.gz::https://files.pythonhosted.org/packages/1e/c7/3f0c466c49badc65a814a1e759425f91640e7f569851a94add3b81b14290/omnigent-0.27.0.tar.gz
+        omnigent_client-0.27.0.tar.gz::https://files.pythonhosted.org/packages/e1/72/b14c05425dea6609e770d438dd96292c1761fb954b582e919c815647d315/omnigent_client-0.27.0.tar.gz
+        omnigent_ui_sdk-0.27.0.tar.gz::https://files.pythonhosted.org/packages/dc/3e/ac9501745017f7b3699da3bd4f0b6cba69b6b1647e8b7291452638bab49d/omnigent_ui_sdk-0.27.0.tar.gz
         alembic-1.20.1-py3-none-any.whl::https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl
         annotated_doc-0.0.7-py3-none-any.whl::https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl
         annotated_types-0.8.0-py3-none-any.whl::https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
@@ -29,12 +29,12 @@ source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/90
         certifi-2026.11.20-py3-none-any.whl::https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
         cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/e9/02/4e7d553a7ac4b4238b38b3c1b80d486e9d4436f8d2acbf87a0997fe3f402/cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
         charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl::https://files.pythonhosted.org/packages/aa/a8/0fed9cde3b8197c99b0981bc53ee7f84cc38a3805a4c5f1c1003cda50588/charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
-        claude_agent_sdk-0.2.193-py3-none-manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/6f/48/7864030daae951604e51d4aad2304c7d8ac9898e4562a73728f4fcc872d5/claude_agent_sdk-0.2.193-py3-none-manylinux_2_17_x86_64.whl
+        claude_agent_sdk-0.2.195-py3-none-manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/58/1a/d3739fbe78b3c34d867db3d3b7ab4f4f3b80e07f48137cc6d42d0f9f605e/claude_agent_sdk-0.2.195-py3-none-manylinux_2_17_x86_64.whl
         click-8.5.1-py3-none-any.whl::https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
         cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/80/8f/a699c0a3342b6768ea37952b741634fc60bf541ded9da81ab92daba1f41a/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
         distro-1.9.0-py3-none-any.whl::https://files.pythonhosted.org/packages/12/b3/231ffd4ab1fc9d679809f356cebee130ac7daa00d6d6f3206dd4fd137e9e/distro-1.9.0-py3-none-any.whl
-        fastapi-0.168.0-py3-none-any.whl::https://files.pythonhosted.org/packages/cb/0a/9fed16b3e438813648fab616ec85298f2b2293c6dc2fd489a3d31c7186b4/fastapi-0.168.0-py3-none-any.whl
-        filelock-4.5.3-py3-none-any.whl::https://files.pythonhosted.org/packages/f5/f4/a6fdaf33401c9dd6de542823fa4855d0d8ec4379c4da841974cbe5264061/filelock-4.5.3-py3-none-any.whl
+        fastapi-0.168.1-py3-none-any.whl::https://files.pythonhosted.org/packages/f9/3a/6a75da06cb28e7e59588d6b856e5456b08a7cebf0e6009a7283b52e8e04d/fastapi-0.168.1-py3-none-any.whl
+        filelock-4.6.1-py3-none-any.whl::https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
         frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/45/e1/5d2345348ecdb8b8eddfa0ddac79370e349b6c5ecb658e58938dc01e9113/frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
         ftfy-6.3.1-py3-none-any.whl::https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl
         google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/ec/73/1b76d28914b911f55a576f0c73d4662f1278a31e63d1884e361a7d9f03b9/google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -83,7 +83,7 @@ source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/90
         python_dateutil-2.9.0.post0-py2.py3-none-any.whl::https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
         python_dotenv-1.2.4-py3-none-any.whl::https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl
         python_multipart-0.0.34-py3-none-any.whl::https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl
-        pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/ef/1b/54ce11b40c8fa1883f14eef46525c3c329509dcc268164074fbe60add8ed/pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+        pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/6c/03/9f47ac82e023f7ef6f9372acb80e7213f8b3493769530bd09ec0dba1b2ac/pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
         referencing-0.37.0-py3-none-any.whl::https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl
         regex-2026.12.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/23/e2/6d589664696c0a2535476c9a7555bf2e91109d912ad6ff5c16366f739f3f/regex-2026.12.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
         requests-2.34.2-py3-none-any.whl::https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
@@ -93,17 +93,17 @@ source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/90
         six-1.17.0-py2.py3-none-any.whl::https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl
         sniffio-1.3.1-py3-none-any.whl::https://files.pythonhosted.org/packages/e9/44/75a9c9421471a6c4805dbf2356f7c181a29c1879239abab1ea2cc8f38b40/sniffio-1.3.1-py3-none-any.whl
         sqlalchemy-2.1.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/16/d1/8e2fe304f5391b208dddc8b48911b2e14b96ed91d4b20b36e861412dd853/sqlalchemy-2.1.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
-        sse_starlette-3.8.0-py3-none-any.whl::https://files.pythonhosted.org/packages/45/9a/449458319e8dd1277178a39faae3d853395b372f74fdc39b858068cf3649/sse_starlette-3.8.0-py3-none-any.whl
+        sse_starlette-4.0.1-py3-none-any.whl::https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl
         starlette-1.10.0-py3-none-any.whl::https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
         tiktoken-0.14.0-cp314-cp314-manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/5b/7d/144af98dc5ad68108451a82e2f5a17f80e2663f5115058b8dfd215c1ad02/tiktoken-0.14.0-cp314-cp314-manylinux_2_28_x86_64.whl
         tomlkit-0.15.3-py3-none-any.whl::https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl
-        tqdm-4.70.1-py3-none-any.whl::https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl
+        tqdm-4.70.2-py3-none-any.whl::https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl
         types_requests-2.33.0.20261030-py3-none-any.whl::https://files.pythonhosted.org/packages/95/35/77ed86be430bd179d34905d62cdb5ba6747c635737092088fcf03c753c61/types_requests-2.33.0.20261030-py3-none-any.whl
         typing_extensions-4.16.0-py3-none-any.whl::https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
         typing_inspection-0.4.5-py3-none-any.whl::https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl
         tzdata-2026.6-py2.py3-none-any.whl::https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
-        urllib3-2.8.0-py3-none-any.whl::https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
-        uvicorn-0.56.0-py3-none-any.whl::https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl
+        urllib3-2.8.1-py3-none-any.whl::https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
+        uvicorn-0.57.0-py3-none-any.whl::https://files.pythonhosted.org/packages/52/10/be7ba43079ce8f0d73c4b33a084dcec26e8d99b1ca898158ccbf033e70fd/uvicorn-0.57.0-py3-none-any.whl
         uvloop-0.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/29/a6/fb9f44d7090c379b1c8af7861969f26e84a14c5b4752f3012157b95c0009/uvloop-0.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
         watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/8a/cf/e3ad894ed5909a7c44b0707e89bc25d19a3d78b3a7aec846119443b6ae56/watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
         wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/b8/5e/bdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492/wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
@@ -114,9 +114,9 @@ source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/90
         omnigent
         smoke-test.py
         LicenseRef-bundled-dependencies)
-sha256sums=(422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4
-            393f67e61d3ad9334cf28a24d1baadc686593529cff1b67939dd18883b06fd6e
-            2fb2f69bd01b70f4be00dc104755eb68b09ae7f72bc5448bb7ec4daa6caa5ee4
+sha256sums=(3e1550cbcc41fb76acec36846ce1cb56785f52956f29353f564f07b7f67a86d9
+            5e18c5160f49344302b2f3877fde73825592777e136f2aa15b12f3c2c74e5880
+            ef2a71697c97f700e666d9c63abbf4b1b1f35ad0d9ea564b880877cf9b2ed3be
             9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
             6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
             f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
@@ -129,12 +129,12 @@ sha256sums=(422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4
             7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
             b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96
             ee9de080e8d6221bbe4ba2667367b1cee0f47a53f60ffc5e431b698cd2f2b214
-            2cc9d420f0f2bab7534cffc02125370c58cd8c5b3e24cf8704915a752a011242
+            38174519f7538dcf3318a7637652a1110eda48d14a64005ad238436916b4421a
             8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37
             da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4
             7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2
-            9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98
-            06886998a31a109eba424856c325ba935bc3a3d4c78e902b64a0179780f33ea9
+            8d1c9698383b146ec270dbe27d117371d899e0976f703e2b4c404eadc0308e3e
+            0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
             133e329efa57912434c4de0f935158ea69b6c02a2157d5d772b3f8bb45cead76
             7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083
             5d39f5ff0361d36d4143cb3a6d4068f34197719090f664d236fe4c414ceadab4
@@ -183,7 +183,7 @@ sha256sums=(422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4
             a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
             42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc
             ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91
-            c604dc2613c417130479cdd6e55c2faa691b6365aa82b3dafddfcecc2eaf1ac7
+            33a42822785818bfb7622680a044ac602ff6552c4fd42b126d6ffeee0829e041
             381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
             a8343c877f150cca57609fd3801fbeee0760d9b879512581794cfa13bdffd181
             2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
@@ -193,24 +193,24 @@ sha256sums=(422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4
             4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
             2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2
             26beedca7a67ecaac3fd3337e407c1af653a384e46584e00474d37a7548170c9
-            c368af8b8ce94ec2d61fd4ac0fb9203c4278ca963db27f1d084906dea9b771f0
+            6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5
             478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4
             e3442bbb2f0c588cec876061e37ae67b455b9df9978b003c8fe30e45f2ef5b42
             a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1
-            c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73
+            5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e
             06cfc2e92399bf46eda78a65cd0e2203d29ebbeede78b4ab0a5922f749ce1492
             481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
             bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
             0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
-            0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
-            978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d
+            12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
+            b43db6f4fd31710c256e4f026f06c04a3a299e41941894a5ceba3b96c137e374
             ea484467bd3b82397cc68434064740ce432823c8520b2e75608a968c5543a4bb
             b5768b49e426fd5b550b012c866db347cdf15c398ef98dc557b6e6b72fa74cd1
             d71521ccee1bf117a6cc7d1fed8c8d926e908e5b8cda9bc6f84fef386be7233b
             7a6ceec4ea84469f15cf15807a747e9efe57e369c384fa86e022b3bea679b79b
             a09cc4fdc5551e8bd28a560f74f294ec484b42c2d26de9dd14c9ae5782ab207c
             aac80bec8b6fe35e8480f1c335be8910fa210a0e6f735a139be205dadcacb544
-            82180979bafc81644b7944ad30adc0a74c0e927f79513599778471af63a9c81c
+            da78b59454ce24e2ca61070e7188ad3f8207a5f009a535487b3725a2211c59a2
             a0bd60054eae7ce2f8fedb9c295d8137f269fedbf08220a54dde1a0d09f0e9a4
             edd22b3947e18e681e397590651edf2551024be4d53bea5fa55efc428a2acb07
             e9e49acfc1599bb114332a40479d99275e3668b34bd66a6ae2143ba93ec76315)
@@ -226,12 +226,12 @@ noextract=(alembic-1.20.1-py3-none-any.whl
            certifi-2026.11.20-py3-none-any.whl
            cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
            charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
-           claude_agent_sdk-0.2.193-py3-none-manylinux_2_17_x86_64.whl
+           claude_agent_sdk-0.2.195-py3-none-manylinux_2_17_x86_64.whl
            click-8.5.1-py3-none-any.whl
            cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
            distro-1.9.0-py3-none-any.whl
-           fastapi-0.168.0-py3-none-any.whl
-           filelock-4.5.3-py3-none-any.whl
+           fastapi-0.168.1-py3-none-any.whl
+           filelock-4.6.1-py3-none-any.whl
            frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
            ftfy-6.3.1-py3-none-any.whl
            google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -280,7 +280,7 @@ noextract=(alembic-1.20.1-py3-none-any.whl
            python_dateutil-2.9.0.post0-py2.py3-none-any.whl
            python_dotenv-1.2.4-py3-none-any.whl
            python_multipart-0.0.34-py3-none-any.whl
-           pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+           pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
            referencing-0.37.0-py3-none-any.whl
            regex-2026.12.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
            requests-2.34.2-py3-none-any.whl
@@ -290,17 +290,17 @@ noextract=(alembic-1.20.1-py3-none-any.whl
            six-1.17.0-py2.py3-none-any.whl
            sniffio-1.3.1-py3-none-any.whl
            sqlalchemy-2.1.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
-           sse_starlette-3.8.0-py3-none-any.whl
+           sse_starlette-4.0.1-py3-none-any.whl
            starlette-1.10.0-py3-none-any.whl
            tiktoken-0.14.0-cp314-cp314-manylinux_2_28_x86_64.whl
            tomlkit-0.15.3-py3-none-any.whl
-           tqdm-4.70.1-py3-none-any.whl
+           tqdm-4.70.2-py3-none-any.whl
            types_requests-2.33.0.20261030-py3-none-any.whl
            typing_extensions-4.16.0-py3-none-any.whl
            typing_inspection-0.4.5-py3-none-any.whl
            tzdata-2026.6-py2.py3-none-any.whl
-           urllib3-2.8.0-py3-none-any.whl
-           uvicorn-0.56.0-py3-none-any.whl
+           urllib3-2.8.1-py3-none-any.whl
+           uvicorn-0.57.0-py3-none-any.whl
            uvloop-0.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
            watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
            wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
