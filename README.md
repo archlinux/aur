@@ -46,6 +46,25 @@ To stop, quit Steam first, then:
 sudo systemctl stop uuplugin uuplugin-netns
 ```
 
+To start UU at boot, enable only `uuplugin`; it brings up the namespace itself:
+
+```bash
+sudo systemctl enable uuplugin
+```
+
+## Uninstallation
+
+Quit Steam and anything else started with `uu-run`, then:
+
+```bash
+sudo systemctl disable uuplugin
+sudo pacman -R uuplugin-netns
+```
+
+Removing the package stops UU and deletes the namespace, but does not disable
+`uuplugin`. If you keep UU installed and leave it enabled, it will start in the
+host's network at the next boot, without any isolation.
+
 ## Configuration
 
 `/etc/uuplugin-netns.conf`:

@@ -11,3 +11,31 @@ A wired interface is required; override it in /etc/uuplugin-netns.conf.
 If uuplugin is already running, restart it to apply the isolation.
 EOF
 }
+
+# Must run before the files go away: stopping the namespace needs its helper script.
+pre_remove() {
+  [ -d /run/systemd/system ] || return 0
+  echo 'Stopping UU and removing its network namespace...'
+  # UU and the DHCP client require this unit, so they are stopped first.
+  if ! systemctl stop uuplugin-netns.service; then
+    cat <<'EOF'
+Could not stop everything cleanly. To clean up by hand:
+
+  sudo systemctl stop uuplugin uuplugin-netns-dhcp
+  sudo ip -n uu link del uu0
+  sudo ip netns del uu
+EOF
+  fi
+}
+
+post_remove() {
+  if systemctl is-enabled --quiet uuplugin.service 2>/dev/null; then
+    cat <<'EOF'
+WARNING: uuplugin.service is still enabled. Without this package it will start
+in the host's network at the next boot and may override your proxy's routing.
+To prevent that:
+
+  sudo systemctl disable uuplugin
+EOF
+  fi
+}
