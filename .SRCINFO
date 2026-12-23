@@ -1,7 +1,7 @@
 pkgbase = mtop-memory
-	pkgdesc = Interactive, lightweight Linux process memory monitor using PSS accounting. Inspired by ps_mem.
+	pkgdesc = Display accurate memory usage using /proc/<pid>/smaps_rollup in a top-like interface.
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/oschonrock/mtop
 	arch = x86_64
 	license = MIT
