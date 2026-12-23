@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=thinkrail
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Lightweight IDE for vibe coding with the pi agent (desktop app and browser-based CLI)"
 arch=('x86_64')
@@ -18,10 +18,10 @@ conflicts=('thinkrail-bin')
 # bun --compile appends the app to the runtime executable; strip would drop it.
 # The desktop shell is upstream's prebuilt Electrobun and Bun runtime.
 options=('!strip' '!debug')
-_commit=0880a5563c41650f4f9e011f0a61a974c0a0e930
+_commit=5a8cedb47ec26d665df43c509a8d2812b6c5711f
 # Keep in sync with apps/desktop/package.json and electrobun.config.ts. Hutch
 # fetches these itself; build() fails unless what it used matches these files.
-_electrobun=2.0.5
+_electrobun=2.0.8
 _bun=1.4.4
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'pacman-managed.patch'
@@ -30,11 +30,11 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 source_x86_64=("electrobun-core-$_electrobun-x64.tar.gz::https://github.com/blackboardsh/electrobun/releases/download/v$_electrobun/electrobun-core-linux-x64.tar.gz"
                "bun-$_bun-x64.zip::https://github.com/oven-sh/bun/releases/download/bun-v$_bun/bun-linux-x64.zip")
 noextract=("electrobun-core-$_electrobun-x64.tar.gz")
-sha256sums=('18dd2642d7d9b00f08eceb3c538ba3f89dfeae80fd1f59fad55da8e88140cb33'
+sha256sums=('e896c979cc2fd31f40fa3b833f21c8294cc240f54ac2dc4c3d9f368c6ea98e40'
             '2836733fdb5683f8f1392e6871806aee1696d97444ac8bfe9249f433e6db6527'
             '2ce0adca5eb6d555e04f373cae485b106aefffbe4afa879e2a02021039d24cca'
             '76914be37000accd42d9702442cedd5a3b2a75ecca0dc1e1cc65c2e373577d2a')
-sha256sums_x86_64=('29deec8eb7f8a017f786f95816bccccd91f514e57ea14868e4b97bd409268e88'
+sha256sums_x86_64=('0bc2f96c92f7018fb60159317300d598620857d8f214616368147c5fb010f1d5'
                    'bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c')
 
 prepare() {
