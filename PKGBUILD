@@ -2,12 +2,12 @@
 
 pkgname=python-wreq
 pkgver=0.13.0
-pkgrel=2
+pkgrel=3
 pkgdesc="An ergonomic, privacy-aware Python HTTP Client"
 arch=('x86_64')
 url="https://github.com/0x676e67/wreq-python"
 license=('Apache-2.0')
-depends=('libgcc' 'glibc' 'python')
+depends=('libgcc' 'libstdc++' 'glibc' 'python')
 makedepends=(
   'cargo'
   'clang'
