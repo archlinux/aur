@@ -1,6 +1,6 @@
 pkgbase = datasette
 	pkgdesc = An open source multi-tool for exploring and publishing data
-	pkgver = 0.65.6
+	pkgver = 0.65.7
 	pkgrel = 1
 	url = https://datasette.io
 	arch = any
@@ -28,13 +28,15 @@ pkgbase = datasette
 	depends = python-importlib-metadata
 	depends = python
 	depends = python-babel
+	depends = python-numpy
 	depends = python-flexparser
+	depends = python-matplotlib
 	depends = python-platformdirs
 	depends = python-flexcache
 	depends = python-markupsafe
 	depends = python-typing_extensions
 	conflicts = datasette-git
-	source = datasette-0.65.6.tar.gz::https://github.com/simonw/datasette/archive/refs/tags/0.65.6.tar.gz
-	sha256sums = eaf4f0be261f9221dfb6b54249d98b7463e0fe74ebd691becfe65d5105e24d68
+	source = datasette-0.65.7.tar.gz::https://github.com/simonw/datasette/archive/refs/tags/0.65.7.tar.gz
+	sha256sums = 81b1b52b729e70b97cfb6f10ecce5895ea204e4f87d87e70a420bcdb07dbdc6c
 
 pkgname = datasette
