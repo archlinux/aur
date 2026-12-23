@@ -8,7 +8,7 @@ pkgname=(
   mssqldef
   psqldef
 )
-pkgver=3.11.31
+pkgver=3.11.32
 pkgrel=1
 pkgdesc='Idempotent schema management for MySQL, PostgreSQL, SQLite, and SQL Server'
 arch=(x86_64 aarch64)
@@ -19,7 +19,7 @@ depends=(glibc)
 makedepends=('go')
 options=(!lto)
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e91ab104c2e4abce847cc9b536ca7534449b0355e314fba4112422014cf1b771')
+sha256sums=('7dd654d00889476c3dc79bb99530234ddbff9247870005915c7512534984afc0')
 
 prepare() {
   cd "$pkgbase-$pkgver"
