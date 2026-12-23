@@ -1,6 +1,6 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 pkgname=pgx-bm25
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Native BM25 ranked full-text index access method for PostgreSQL (bm25_native)'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('PostgreSQL')
 depends=('postgresql')
 makedepends=('make' 'gcc' 'clang' 'llvm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5def26398e065d08da14c37c79c0cfc91c158a389bd3027e13dea46e125293c7')
+sha256sums=('28c30a6535ecf7d6e09b1e6e7af66bba2af4b86ee9eae4ec33eb57586087add5')
 
 build() {
   cd "$pkgname-$pkgver"
