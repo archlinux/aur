@@ -1,20 +1,20 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 604e323..a29453b 100644
+index e3fb3babf..53a9c9332 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1281,6 +1281,7 @@ install(FILES
+@@ -1544,6 +1544,7 @@ install(FILES
    ${PROJECT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/PaRSECConfig.cmake
-   ${PROJECT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/ParsecConfigVersion.cmake
+   ${PROJECT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/PaRSECConfigVersion.cmake
    ${PROJECT_SOURCE_DIR}/cmake_modules/FindPAPI.cmake
 +  ${PROJECT_SOURCE_DIR}/cmake_modules/FindSDE.cmake
    ${PROJECT_SOURCE_DIR}/cmake_modules/FindOTF2.cmake
    ${PROJECT_SOURCE_DIR}/cmake_modules/FindHWLOC.cmake
    ${PROJECT_SOURCE_DIR}/cmake_modules/ParsecCompilePTG.cmake
 diff --git a/cmake_modules/PaRSECConfig.cmake.in b/cmake_modules/PaRSECConfig.cmake.in
-index 5d7827b..57c98c6 100644
+index 5af6f840f..d25d5c742 100644
 --- a/cmake_modules/PaRSECConfig.cmake.in
 +++ b/cmake_modules/PaRSECConfig.cmake.in
-@@ -48,6 +48,10 @@ if(@PARSEC_HAVE_PAPI@)
+@@ -52,6 +52,10 @@ if(@PARSEC_HAVE_PAPI@)
    find_package(PAPI REQUIRED MODULE)
  endif(@PARSEC_HAVE_PAPI@)
  
