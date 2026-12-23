@@ -5,7 +5,7 @@ post_install() {
 
     lobo -v
 
-    A release build prints "lobo/0.1.6 (built with wolf <v>, pin <sha>)".
+    A release build prints "lobo/0.1.7 (built with wolf <v>, pin <sha>)".
     A "+dev" suffix means the binary was not built at its release tag.
     Like nginx, lobo writes -v to STDERR -- redirect if you pipe it.
 
@@ -67,6 +67,16 @@ EOF
     Run `lobo -t -c conf/lobo.conf` with the new binary, then stop and
     restart the server. Reload alone leaves the old binary running.
     See /usr/share/doc/lobo-bin/CHANGELOG.md, "Upgrading from 0.1.5".
+
+EOF
+    fi
+    if [ "$(vercmp "$1" 0.1.7)" -ge 0 ] && [ "$(vercmp "$2" 0.1.7)" -lt 0 ]; then
+        cat <<'EOF'
+==> From 0.1.7, a later server block's own `client_max_body_size` and
+    `large_client_header_buffers` apply. Requests that 0.1.6 served can
+    now return 413, 400 or 414. Run `lobo -t -c conf/lobo.conf` with the
+    new binary before restarting. Reload alone leaves the old binary running.
+    See /usr/share/doc/lobo-bin/CHANGELOG.md, "Upgrading from 0.1.6".
 
 EOF
     fi

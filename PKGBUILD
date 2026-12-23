@@ -2,7 +2,7 @@
 
 pkgname=lobo-bin
 _pkgname=lobo
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)'
 # x86_64 ONLY, and that is a named refusal rather than an omission.
@@ -18,8 +18,8 @@ url='https://github.com/wolffe-lang/lobo'
 license=('GPL-3.0-or-later')
 # One static-ish binary: the wolf runtime is linked in, so unlike `wolf`
 # itself (which hunts libwolf_rt.a beside current_exe) nothing has to sit
-# next to it. The Linux archive needs glibc 2.39 or newer.
-depends=('gcc-libs' 'glibc>=2.39')
+# next to it. The Linux archive needs glibc 2.34 or newer.
+depends=('gcc-libs' 'glibc>=2.34')
 optdepends=(
     'curl: to fetch a page from the server you just started'
     'nginx: lobo is differentially tested against it; the configs are interchangeable'
@@ -44,7 +44,7 @@ options=('!strip' '!debug')
 # The archive is built FROM THE PIN by lobo's own release workflow, not
 # from whatever wolf the runner had, so `lobo -v` inside it is honest.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lobo-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('ce6eabecf8bac7926ebf58207edf076399716fd468141717daa055ae8437c043')
+sha256sums_x86_64=('93ea29238ce2ec5564c578ab23238c435f59ccc4932b58a8c1dd5e9220523a1c')
 
 package() {
     cd "lobo-$pkgver-x86_64-unknown-linux-gnu"
