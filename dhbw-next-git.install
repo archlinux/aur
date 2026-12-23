@@ -1,0 +1,20 @@
+_renamed() {
+    cat <<'EOF'
+==> dhbw-next-git is now called horb-studenten-app-git, which has just been installed.
+==> Start the app as "Horb Studenten App" or with: horb-studenten-app
+==> This package is empty. To remove it and keep the app:
+      sudo pacman -D --asexplicit horb-studenten-app-git
+      sudo pacman -R dhbw-next-git
+EOF
+}
+
+post_install() {
+    _renamed
+}
+
+post_upgrade() {
+    # Only once, when coming from a version that still contained the app.
+    if [ "$(vercmp "$2" 3.1.1)" -lt 0 ]; then
+        _renamed
+    fi
+}
