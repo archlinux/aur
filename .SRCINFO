@@ -1,16 +1,16 @@
 pkgbase = cli-adventure-sheet-bin
 	pkgdesc = Terminal character sheets for fifth edition games (client for a self-hosted server)
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/webstriiix/cli_adventure_sheet
 	arch = x86_64
 	license = LicenseRef-custom
 	depends = glibc
 	depends = libgcc
-	provides = cli-adventure-sheet=0.8.0
+	provides = cli-adventure-sheet=0.8.1
 	conflicts = cli-adventure-sheet
 	options = !debug
-	source = https://github.com/webstriiix/cli_adventure_sheet/releases/download/v0.8.0/cli_adventure_sheet-0.8.0-x86_64-linux.tar.gz
-	sha256sums = bf434e483a11a7dc0d203b2fe62c7b9e56f6ba36ed7fc28000896e534479182a
+	source = https://github.com/webstriiix/cli_adventure_sheet/releases/download/v0.8.1/cli_adventure_sheet-0.8.1-x86_64-linux.tar.gz
+	sha256sums = 2a7e0126b1e7b32e7a00ea072f94c41637af264fb3b0726db62fffdd80d49502
 
 pkgname = cli-adventure-sheet-bin
