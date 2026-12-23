@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=open-alert-viewer-bin
-pkgver=1.3.4
+pkgver=1.3.5
 pkgrel=1
 pkgdesc="Display server and network alerts from Prometheus, Nagios, Icinga or Zabbix"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('open-alert-viewer')
 options=('!strip' '!debug')
 source_x86_64=("open-alert-viewer-${pkgver}.deb::https://codeberg.org/leaf-node/open_alert_viewer/releases/download/v${pkgver}/open-alert-viewer-x86_64_${pkgver}-1ubuntu-noble.deb")
 source_aarch64=("open-alert-viewer-${pkgver}.deb::https://codeberg.org/leaf-node/open_alert_viewer/releases/download/v${pkgver}/open-alert-viewer-aarch64_${pkgver}-1ubuntu-noble.deb")
-sha256sums_x86_64=('fae8583259d8d7db603c3297836ba87d528f34aa27b21e3217b2493fa8866f2b')
-sha256sums_aarch64=('b9314c34c34851b152d3ac5ba703f68f460f14d88249811679ac97f877e90636')
+sha256sums_x86_64=('8c10ad35fa2acb29a696f3a345fc2aa0ff3d94320917613a13872df9fcd5e849')
+sha256sums_aarch64=('ea146cd1c9b5f0fb2069a35075f131e33d44e16e8487b93dda12e5d69d5176b9')
 
 prepare() {
     cd "${srcdir}"
