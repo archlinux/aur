@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=pit
-pkgver=2.18.0
+pkgver=2.20.0
 pkgrel=1
 pkgdesc='Work with a directory tree of several git repositories as if it were one'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('git')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4878340d30f55bccc171005758a1361f14396adab7690da5a97e15d983971171')
+sha256sums=('6ebcec0d015af65e58a75eb083ffa2d8bf3f191db3e0375ca02bbd9ed2640f06')
 
 build() {
     cd "$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = pit
 	pkgdesc = Work with a directory tree of several git repositories as if it were one
-	pkgver = 2.18.0
+	pkgver = 2.20.0
 	pkgrel = 1
 	url = https://github.com/patrickbergner/pit
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = pit
 	license = MIT
 	makedepends = go
 	depends = git
-	source = pit-2.18.0.tar.gz::https://github.com/patrickbergner/pit/archive/refs/tags/v2.18.0.tar.gz
-	sha256sums = 4878340d30f55bccc171005758a1361f14396adab7690da5a97e15d983971171
+	source = pit-2.20.0.tar.gz::https://github.com/patrickbergner/pit/archive/refs/tags/v2.20.0.tar.gz
+	sha256sums = 6ebcec0d015af65e58a75eb083ffa2d8bf3f191db3e0375ca02bbd9ed2640f06
 
 pkgname = pit
