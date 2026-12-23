@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=stigma
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Screenshot editor for Linux, a Genoma app in Bioma's style: arrows, steps, text, blur, redaction, crop"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 # copied picture once the window is closed.
 depends=('genoma>=0.1.50' 'wl-clipboard' 'hicolor-icon-theme')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('70ea66a8da7c26b17c0ee6015d86eea2e2b6907928136e75129a764fd528aa1d')
+sha256sums=('9f0a5c4fe143340807025d4d3746ea48dbe6d3313d06714ccbdacf4ac6e697fc')
 
 package() {
   cd "Stigma-$pkgver"
