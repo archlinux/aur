@@ -1,6 +1,6 @@
 pkgbase = tephro-client-bin
 	pkgdesc = Self-hosted group chat client: text, voice, video and screen sharing (release build)
-	pkgver = 0.28.0
+	pkgver = 0.29.0
 	pkgrel = 1
 	url = https://tephro.chat
 	install = tephro-client.install
@@ -32,7 +32,7 @@ pkgbase = tephro-client-bin
 	conflicts = tephro-client
 	options = !strip
 	options = !debug
-	source = tephro-client_0.28.0_amd64.deb::https://gitlab.com/encenillo/tephro/-/releases/client%2Fv0.28.0/downloads/tephro-client_0.28.0_amd64.deb
-	sha256sums = d5924fd1273f52abc07525eb9a9cb649c51b1869b07adec4f522f0d18c880deb
+	source = tephro-client_0.29.0_amd64.deb::https://gitlab.com/encenillo/tephro/-/releases/client%2Fv0.29.0/downloads/tephro-client_0.29.0_amd64.deb
+	sha256sums = f7218e7878c2d05cb26fd87b716bacec3f9021e4b12f22da4390dad449ef2349
 
 pkgname = tephro-client-bin

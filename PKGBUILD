@@ -8,7 +8,7 @@
 # install. The hash comes from the release's SHA256SUMS after its OpenPGP
 # signature verified.
 pkgname=tephro-client-bin
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="Self-hosted group chat client: text, voice, video and screen sharing (release build)"
 arch=('x86_64')
@@ -41,7 +41,7 @@ conflicts=('tephro-client')
 options=('!strip' '!debug')
 install=tephro-client.install
 source=("tephro-client_${pkgver}_amd64.deb::https://gitlab.com/encenillo/tephro/-/releases/client%2Fv${pkgver}/downloads/tephro-client_${pkgver}_amd64.deb")
-sha256sums=('d5924fd1273f52abc07525eb9a9cb649c51b1869b07adec4f522f0d18c880deb')
+sha256sums=('f7218e7878c2d05cb26fd87b716bacec3f9021e4b12f22da4390dad449ef2349')
 
 package() {
   bsdtar --no-same-owner -xf data.tar.gz -C "$pkgdir" ./usr/bin ./usr/share/applications ./usr/share/icons
