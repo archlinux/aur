@@ -1,0 +1,13 @@
+pkgbase = ttf-firple
+	pkgdesc = Monospaced Japanese programming font combining Fira Code and IBM Plex Sans JP
+	pkgver = 6.500
+	pkgrel = 1
+	url = https://github.com/negset/Firple
+	arch = any
+	license = OFL-1.1
+	source = ttf-firple-6.500.zip::https://github.com/negset/Firple/releases/download/6.500/Firple.zip
+	source = ttf-firple-6.500-LICENSE::https://github.com/negset/Firple/raw/6.500/LICENSE
+	sha256sums = cf54226408455938f477a7c4c35f66b564531ad00bc2021d9e3036deebc6b937
+	sha256sums = 4f32b5af8929c42e55f5241af8f52cf66f7b59953005d561d02c25e0a2427b7f
+
+pkgname = ttf-firple
