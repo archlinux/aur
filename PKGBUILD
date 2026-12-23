@@ -2,7 +2,7 @@
 
 _pkgname=libddcci
 pkgname=libddcci-git
-pkgver=0.5.0.r0.g2260f91
+pkgver=0.5.0.r4.g923ce70
 pkgrel=1
 pkgdesc='DDC/CI (VESA MCCS) C Library'
 arch=('x86_64')

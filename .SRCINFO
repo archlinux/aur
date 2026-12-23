@@ -1,6 +1,6 @@
 pkgbase = libddcci-git
 	pkgdesc = DDC/CI (VESA MCCS) C Library
-	pkgver = 0.5.0.r0.g2260f91
+	pkgver = 0.5.0.r4.g923ce70
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/libddcci
 	arch = x86_64
