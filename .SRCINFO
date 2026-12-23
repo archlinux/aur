@@ -1,19 +1,20 @@
 pkgbase = stoat-desktop-bin
 	pkgdesc = Stoat for Desktop.
 	pkgver = 1.7.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://stoat.chat/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
+	makedepends = imagemagick
 	depends = electron44
 	provides = stoat-desktop=1.7.0
 	conflicts = stoat-desktop
 	options = !emptydirs
 	source = stoat-desktop.js
 	source = stoat-desktop.sh
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 	source_aarch64 = stoat-desktop-1.7.0-aarch64.AppImage::https://github.com/stoatchat/for-desktop/releases/download/v1.7.0/Stoat-1.7.0-anylinux-aarch64.AppImage
 	sha256sums_aarch64 = 6766e3c95bf00edb9cda99de0854f8d2f01cab285cb225353273d2606f0ca6c7
 	source_x86_64 = stoat-desktop-1.7.0-x86_64.AppImage::https://github.com/stoatchat/for-desktop/releases/download/v1.7.0/Stoat-1.7.0-anylinux-x86_64.AppImage
