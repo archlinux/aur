@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=rustmius-bin
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Fast, native, open-source SSH client and host manager for Linux (precompiled binary)"
 url="https://github.com/Cleboost/Rustmius"
@@ -13,10 +13,10 @@ conflicts=("rustmius")
 license=("AGPL-3.0-or-later")
 
 source=("org.rustmius.Rustmius.desktop::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/packages/org.rustmius.Rustmius.desktop" "rustmius.png::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/packages/rustmius.png" "LICENSE::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/LICENSE" "rustmius-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/rustmius-x86_64")
-sha256sums=('1498673b59f13bdd2a5beb43d72fc8e9330599324f9a4d70bd52e1d303ad9959'
-            'c8c9adc6e26cc54f2b8d8ce41a093b71b5e9e4338d6e278803d87d2a6e94422d'
+sha256sums=('33eb9fe84b05c2112db196c6d1b4ac62fc9ae770bc29271e2917daf91005b126'
+            '6a1f903c3ee1229e57774dfe6bf0e41015f8d1e3498b621aa7c05c62253839f0'
             '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef'
-            '5c592c1343ad5432b2dc7848b6619287666a566eec6a861ddf7e74807704f5f3')
+            '2cb2fdc77562eddfc66de91a47f8e19912331e697162ec13aea5336856644a04')
 
 package() {
   install -Dm755 "rustmius-${pkgver}-x86_64" "${pkgdir}/usr/bin/rustmius"
