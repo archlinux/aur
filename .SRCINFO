@@ -1,6 +1,6 @@
 pkgbase = hearthsound
 	pkgdesc = Self-hostable music server that plays any song on demand
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://hearthsound.app
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = hearthsound
 	conflicts = hearthsound-bin
 	options = !lto
 	backup = etc/hearthsound/hearthsound.toml
-	source = hearthsound-0.3.0.tar.gz::https://github.com/hearthsound/hearthsound/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = eb42f560bb4618f2944d84dcd142812dbfab89f8dccfedd4803a1063abdeb134
+	source = hearthsound-0.3.1.tar.gz::https://github.com/hearthsound/hearthsound/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = b3ed97d3bf4097d5ab69b67d44081ff2a3210e98564db0b1f65933de43e9262b
 
 pkgname = hearthsound
