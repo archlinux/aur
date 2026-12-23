@@ -1,5 +1,5 @@
 pkgname=lazyspotify-bin
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Terminal Spotify client bundled with a patched go-librespot daemon"
 arch=('x86_64')
@@ -14,8 +14,8 @@ optdepends=(
   'xclip: clipboard integration on X11'
   'xsel: clipboard integration on X11'
 )
-source=("lazyspotify-v${pkgver}-arch-amd64.tar.gz::https://github.com/dubeyKartikay/lazyspotify/releases/download/v0.6.1/lazyspotify-v0.6.1-arch-amd64.tar.gz")
-sha256sums=('c074ff179144b6d9af86ab56bd2892e3da5cb15345ff8c1344a3cf6554a5d2e4')
+source=("lazyspotify-v${pkgver}-arch-amd64.tar.gz::https://github.com/dubeyKartikay/lazyspotify/releases/download/v0.7.0/lazyspotify-v0.7.0-arch-amd64.tar.gz")
+sha256sums=('82ad53fad6b0ee32d77edd6cefb2ad5a28c3088a070125a8320e3b2a7d1df701')
 
 package() {
   install -Dm755 "${srcdir}/lazyspotify-v${pkgver}-arch-amd64/lazyspotify" "${pkgdir}/usr/bin/lazyspotify"
