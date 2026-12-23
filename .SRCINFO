@@ -1,6 +1,6 @@
 pkgbase = recyclarr
 	pkgdesc = Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances.
-	pkgver = 9.1.0
+	pkgver = 9.2.0
 	pkgrel = 1
 	url = https://recyclarr.dev
 	arch = x86_64
@@ -8,6 +8,7 @@ pkgbase = recyclarr
 	arch = armv7h
 	license = MIT
 	makedepends = bun
+	makedepends = aspnet-targeting-pack-11.0
 	makedepends = dotnet-sdk-11.0
 	depends = aspnet-runtime-11.0
 	depends = gcc-libs
@@ -17,13 +18,13 @@ pkgbase = recyclarr
 	optdepends = sonarr: Smart PVR for newsgroup and torrent users.
 	optdepends = radarr: Movie organizer/manager for usenet and torrent users.
 	backup = etc/recyclarr/recyclarr.yml
-	source = git+https://github.com/recyclarr/recyclarr.git#tag=v9.1.0
+	source = git+https://github.com/recyclarr/recyclarr.git#tag=v9.2.0
 	source = recyclarr.service
 	source = recyclarr.sysusers
 	source = recyclarr.timer
 	source = recyclarr.tmpfiles
 	source = recyclarr.yml
-	sha256sums = 0dce7f4ddb7c1ff5d2cdfe5c43e74d96fb26cbddf5b349f1efc006965af91a26
+	sha256sums = 60d510a968a9aba7b7dde971be3852d14a2ff103cf6b3c07ec04f9eb5e6b68e2
 	sha256sums = 208eb341bb383fdf8418dd0ee8b334712d1fd5139b6d8e2ec38e4417a6f30e2c
 	sha256sums = 7822b03a6394ab7ebaf964d6e72c582aae4084a5d0a57186f622777df4bfb933
 	sha256sums = e8a2959e079a6a77c3eefaf77defd69e76944c2a1378257dcaf0286abde002a6

@@ -3,7 +3,7 @@
 
 pkgname=recyclarr
 _pkgname=Recyclarr
-pkgver=9.1.0
+pkgver=9.2.0
 pkgrel=1
 pkgdesc='Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances.'
 arch=(x86_64 aarch64 armv7h)
@@ -18,6 +18,7 @@ depends=(
 )
 makedepends=(
   bun
+  aspnet-targeting-pack-11.0
   dotnet-sdk-11.0
 )
 optdepends=(
@@ -33,7 +34,7 @@ source=(
   recyclarr.tmpfiles
   recyclarr.yml
 )
-sha256sums=('0dce7f4ddb7c1ff5d2cdfe5c43e74d96fb26cbddf5b349f1efc006965af91a26'
+sha256sums=('60d510a968a9aba7b7dde971be3852d14a2ff103cf6b3c07ec04f9eb5e6b68e2'
             '208eb341bb383fdf8418dd0ee8b334712d1fd5139b6d8e2ec38e4417a6f30e2c'
             '7822b03a6394ab7ebaf964d6e72c582aae4084a5d0a57186f622777df4bfb933'
             'e8a2959e079a6a77c3eefaf77defd69e76944c2a1378257dcaf0286abde002a6'
@@ -54,8 +55,18 @@ prepare() {
   cd "${pkgname}"
 
   # Prepare frontend
-  cd web
+  pushd web
   bun install --frozen-lockfile
+  popd
+
+  # Prepare backend
+  for project in src/Recyclarr.Cli src/Recyclarr.Server; do
+    dotnet restore "${project}" \
+      -p:NuGetAudit=false \
+      --runtime "${_runtime}" \
+      --locked-mode
+  done
+
 }
 
 build() {
@@ -75,6 +86,7 @@ build() {
       --output ${_artifacts} \
       --framework ${_framework} \
       --no-self-contained \
+      --no-restore \
       --configuration Release \
       --runtime ${_runtime} \
       -p:AssemblyVersion=${pkgver} \
