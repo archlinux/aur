@@ -1,13 +1,15 @@
 pkgbase = kune-icon-theme
 	pkgdesc = Custom Tela icon theme with Papirus apps and Breeze cursors
-	pkgver = 1.1.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/Akr4ta/kune-icon-theme
 	arch = any
 	license = GPL3
 	makedepends = git
 	depends = papirus-icon-theme
-	source = kune-icon-theme-1.1.1.tar.gz::https://github.com/Akr4ta/kune-icon-theme/archive/refs/tags/v1.1.1.tar.gz
-	sha256sums = d977ade229db64f422a16f34568749e783d4c6eafa8629266bad1a4433626e6b
+	options = !strip
+	options = !debug
+	source = kune-icon-theme-2.0.0.tar.gz::https://github.com/Akr4ta/kune-icon-theme/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 61ff661c617ed3e58697cd5999306b1b9771bed42d635f01a9ae494daa29f0c4
 
 pkgname = kune-icon-theme
