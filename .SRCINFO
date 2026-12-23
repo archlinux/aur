@@ -1,6 +1,6 @@
 pkgbase = swapmaid-git
 	pkgdesc = Move swap back into RAM, by hand or with a service once memory use has settled (git version)
-	pkgver = 0.1.0_r1_g8efba65
+	pkgver = 0.1.0_r2_g344676e
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/SwapMaid
 	arch = x86_64
