@@ -2,7 +2,7 @@
 _base=scipy-stubs
 pkgname=python-${_base}
 pkgdesc="Type annotations for SciPy"
-pkgver=1.18.1.1
+pkgver=1.18.1.2
 pkgrel=1
 arch=(x86_64)
 url="https://github.com/scipy/${_base}"
@@ -11,7 +11,7 @@ depends=(python-optype python-numpy)
 makedepends=(python-build python-installer python-uv-build)
 optdepends=('python-scipy: for SciPy support')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('c7f35ba1ba488bd853f1a8b94cf9eac68d0e8fe1ab1620ac615c17ba97f6a7d6b8b41f2f001f1a11b9eb1de470e456d27c77621e6288ead3432b3b61fe074baa')
+sha512sums=('b80955cef1aac5ab48cfcd027653d31649379fdc83c4a2f7793523856f05f77701d03a3cf2b491671ee5a8f74975330366522151498660a5dc74c02c01599556')
 
 build() {
   cd ${_base}-${pkgver}
