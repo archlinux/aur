@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=privacynotes-appimage
-pkgver=0.847.1
+pkgver=0.992.0
 pkgrel=1
 pkgdesc='End-to-end encrypted notes, tasks, files, passwords and journal (official AppImage)'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ _image_aarch64="PrivacyNotes_${pkgver}_aarch64.AppImage"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_image_x86_64}")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_image_aarch64}")
 noextract=("${_image_x86_64}" "${_image_aarch64}")
-sha256sums_x86_64=('c9e9d2ad932c122a3da7f6b11a846d3b49568a62cf15ce31945365ba7c786881')
-sha256sums_aarch64=('7a42f2e3aa290c446b5ee9622306dff97696a09751bd96fd01d88d27448c8dc1')
+sha256sums_x86_64=('9fdbb4fbd131e5f97ffb7b6d6064c07f439866d54b6fdb491bdef1ecee9bc7e0')
+sha256sums_aarch64=('dca7a278678ad2b9b5b735c996de48a5b35e6e4c29a2f66dec59cd25276010d9')
 
 package() {
   local image offset

@@ -1,6 +1,6 @@
 pkgbase = privacynotes-appimage
 	pkgdesc = End-to-end encrypted notes, tasks, files, passwords and journal (official AppImage)
-	pkgver = 0.847.1
+	pkgver = 0.992.0
 	pkgrel = 1
 	url = https://github.com/LifetimeLabsHQ/PrivacyNotes.app
 	arch = x86_64
@@ -12,16 +12,16 @@ pkgbase = privacynotes-appimage
 	depends = hicolor-icon-theme
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
-	provides = privacynotes=0.847.1
+	provides = privacynotes=0.992.0
 	conflicts = privacynotes
 	conflicts = privacynotes-bin
-	noextract = PrivacyNotes_0.847.1_amd64.AppImage
-	noextract = PrivacyNotes_0.847.1_aarch64.AppImage
+	noextract = PrivacyNotes_0.992.0_amd64.AppImage
+	noextract = PrivacyNotes_0.992.0_aarch64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases/download/v0.847.1/PrivacyNotes_0.847.1_amd64.AppImage
-	sha256sums_x86_64 = c9e9d2ad932c122a3da7f6b11a846d3b49568a62cf15ce31945365ba7c786881
-	source_aarch64 = https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases/download/v0.847.1/PrivacyNotes_0.847.1_aarch64.AppImage
-	sha256sums_aarch64 = 7a42f2e3aa290c446b5ee9622306dff97696a09751bd96fd01d88d27448c8dc1
+	source_x86_64 = https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases/download/v0.992.0/PrivacyNotes_0.992.0_amd64.AppImage
+	sha256sums_x86_64 = 9fdbb4fbd131e5f97ffb7b6d6064c07f439866d54b6fdb491bdef1ecee9bc7e0
+	source_aarch64 = https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases/download/v0.992.0/PrivacyNotes_0.992.0_aarch64.AppImage
+	sha256sums_aarch64 = dca7a278678ad2b9b5b735c996de48a5b35e6e4c29a2f66dec59cd25276010d9
 
 pkgname = privacynotes-appimage
