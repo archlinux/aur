@@ -1,3 +1,4 @@
+# Maintainer: Akari Tsuyukusa <akkun11.open@gmail.com>
 # Maintainer: 371tti <109227273+371tti@users.noreply.github.com>
 # SPDX-License-Identifier: 0BSD
 
