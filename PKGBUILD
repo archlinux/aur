@@ -2,13 +2,13 @@
 pkgname=mesh-client-bin
 _pkgname="${pkgname%-bin}"
 pkgver=6.18.0 # renovate: datasource=github-releases depName=Colorado-Mesh/mesh-client
-pkgrel=1
+pkgrel=2
 pkgdesc="Electron desktop client for Meshtastic, MeshCore and Reticulum with BLE, USB serial, TCP and MQTT transports"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Colorado-Mesh/mesh-client"
 license=('GPL-3.0-or-later')
-depends=('at-spi2-core' 'gcc-libs' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libnotify'
-  'libsecret' 'libxss' 'libxtst' 'nss' 'util-linux-libs' 'xdg-utils')
+depends=('at-spi2-core' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libgcc' 'libnotify'
+  'libsecret' 'libstdc++' 'libxss' 'libxtst' 'nss' 'util-linux-libs' 'xdg-utils')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip')
