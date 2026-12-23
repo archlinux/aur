@@ -5,15 +5,32 @@
 pkgbase=openxcom-git
 pkgname=('openxcom-git' 'openxcom-docs-git')
 _gitname=OpenXcom
-pkgver=1.0_r3144_g31c72c887
+pkgver=1.0_r3195_g4a4bae5fa
 pkgrel=1
 pkgdesc="An open-source reimplementation of the famous X-COM game (git-version)"
 arch=('i686' 'x86_64')
 url="https://openxcom.org/"
 license=('GPL-3.0-or-later')
-makedepends=('boost' 'cmake' 'docbook-xml' 'docbook-xsl' 'doxygen' 'gcc-libs' 'git'
-             'glu' 'hicolor-icon-theme' 'libgl' 'sdl' 'sdl_gfx' 'sdl_image' 'sdl_mixer'
-             'xmlto' 'xorgproto' 'yaml-cpp')
+makedepends=(
+  'boost'
+  'cmake'
+  'docbook-xml'
+  'docbook-xsl'
+  'doxygen'
+  'git'
+  'glu'
+  'hicolor-icon-theme'
+  'libgcc'
+  'libgl'
+  'libstdc++'
+  'sdl'
+  'sdl_gfx'
+  'sdl_image'
+  'sdl_mixer'
+  'xmlto'
+  'xorgproto'
+  'yaml-cpp'
+)
 source=(git+"https://github.com/SupSuper/${_gitname}.git")
 sha256sums=('SKIP')
 
@@ -41,8 +58,18 @@ build() {
 
 package_openxcom-git() {
   pkgdesc="An open-source reimplementation of the famous X-COM game (git-version)"
-  depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libgl' 'sdl' 'sdl_gfx'
-           'sdl_image' 'sdl_mixer' 'yaml-cpp')
+  depends=(
+    'glibc'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libgl'
+    'libstdc++'
+    'sdl'
+    'sdl_gfx'
+    'sdl_image'
+    'sdl_mixer'
+    'yaml-cpp'
+  )
   optdepends=('openxcom-data-steam: pacman-tracked X-COM data files from Steam'
               'openxcom-tftd-data-steam: pacman-tracked Terror From The Deep data files from Steam')
   provides=('openxcom')
