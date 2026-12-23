@@ -2,9 +2,9 @@
 
 pkgname=archon-appimage
 _pkgapp=archon
-_pkgbuild_commit=ec43a36
-pkgver=9.7.90
-pkgrel=32
+_pkgbuild_commit=5c7af1c
+pkgver=9.7.121
+pkgrel=1
 pkgdesc="Desktop uploader app for Archon packaged as the upstream AppImage"
 arch=('x86_64')
 url='https://www.archon.gg/download'
@@ -18,7 +18,7 @@ source=(
   "${_pkgapp}-v${pkgver}.AppImage::https://github.com/RPGLogs/Uploaders-archon/releases/download/v${pkgver}/archon-v${pkgver}.AppImage"
 )
 sha256sums=(
-  '6b16b2eec319e42d455b52c9a3c6d80fae5028373f6b46fb155b6d1a923c4fdb'
+  'aafdcddc5ff63327e944dd9c597201b7181ea2f93eebaa97ad67aa3b769a651e'
 )
 options=(!strip)
 
