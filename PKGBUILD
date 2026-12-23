@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 _appname=p2p.kiwi
 pkgname="${_appname//./-}-bin"
-pkgver=4.3.0
+pkgver=4.4.1
 _electronversion=45
 pkgrel=1
 pkgdesc="A simple and easy-to-use screen sharing tool."
@@ -27,8 +27,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('24423e39863b72a85358f85dae872b061b540716a06ee120aab322cb657eec2f'
 			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('45d4dfbf28f60004264ed7dfc8fb9c2ce74fb870c4563f94e622c9f022af390c')
-sha256sums_x86_64=('bee2552b49c75f90ac61840c475d6e0c5a00c0cbfbb088b9313fbb834df37e0e')
+sha256sums_aarch64=('0acfbcd724480acddc84ff14614b5471d0772e1c444bad70743e81cf822be66c')
+sha256sums_x86_64=('4eabc6cb3dd613e0d53708cc4900a298efd164a29afce90fba5cc412842e684d')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
