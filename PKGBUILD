@@ -7,7 +7,7 @@ pkgver=3.0.0
 pkgrel=1
 pkgdesc="A simple tool that allows you to compress PDF files"
 url='https://github.com/itsfoss/compress-pdf'
-license=('GPL-3.0-only')
+license=('GPL-3.0-or-later')
 
 arch=('x86_64')
 makedepends=('meson' 'blueprint-compiler')
