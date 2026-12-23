@@ -1,6 +1,6 @@
 pkgbase = dpi-checkers-bin
 	pkgdesc = Checkers to test your internet provider for censorship
-	pkgver = 0.13.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/hyperion-cs/dpi-checkers
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dpi-checkers-bin
 	provides = dpi-checkers
 	conflicts = dpi-checkers
 	options = !strip
-	source_x86_64 = https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v0.13.0/dpich-v0.13.0-linux-amd64.zip
-	sha256sums_x86_64 = 797e27a10f871b8b7c9b6a06d614481f82cbc6757143353bd4355427fbcf977b
-	source_aarch64 = https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v0.13.0/dpich-v0.13.0-linux-arm64.zip
-	sha256sums_aarch64 = 3ececd1538e336bde577b4cc672436dbe3047a771dbc7f190d763cf07e00652c
+	source_x86_64 = https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v0.15.0/dpich-v0.15.0-linux-amd64.zip
+	sha256sums_x86_64 = 37aaed7d49e24a980f87f16b27f4fcedd73dbcfc0bee1f335cc30c93597dea0e
+	source_aarch64 = https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v0.15.0/dpich-v0.15.0-linux-arm64.zip
+	sha256sums_aarch64 = d0f918c59ba7653edcc8b97e3abcd755348ec99dff862f5698749b76a25e114e
 
 pkgname = dpi-checkers-bin

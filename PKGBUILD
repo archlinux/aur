@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=dpi-checkers-bin
-pkgver=0.13.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Checkers to test your internet provider for censorship"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip')
 source_x86_64=("https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v${pkgver}/dpich-v${pkgver}-linux-amd64.zip")
 source_aarch64=("https://github.com/hyperion-cs/dpi-checkers/releases/download/dpich-v${pkgver}/dpich-v${pkgver}-linux-arm64.zip")
 
-sha256sums_x86_64=('797e27a10f871b8b7c9b6a06d614481f82cbc6757143353bd4355427fbcf977b')
-sha256sums_aarch64=('3ececd1538e336bde577b4cc672436dbe3047a771dbc7f190d763cf07e00652c')
+sha256sums_x86_64=('37aaed7d49e24a980f87f16b27f4fcedd73dbcfc0bee1f335cc30c93597dea0e')
+sha256sums_aarch64=('d0f918c59ba7653edcc8b97e3abcd755348ec99dff862f5698749b76a25e114e')
 
 package() {
     install -Dm755 "${srcdir}/dpich" "${pkgdir}/usr/bin/dpich"
