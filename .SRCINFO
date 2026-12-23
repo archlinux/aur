@@ -1,6 +1,6 @@
 pkgbase = senpi
 	pkgdesc = Opinionated coding agent CLI based on pi
-	pkgver = 2026.12.23_5
+	pkgver = 2026.12.23_6
 	pkgrel = 1
 	url = https://github.com/code-yeongyu/senpi
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = senpi
 	optdepends = python: Python eval kernel support
 	conflicts = senpi-bin
 	conflicts = senpi-git
-	noextract = senpi-2026.12.23-5.tgz
+	noextract = senpi-2026.12.23-6.tgz
 	options = !strip
 	options = !debug
-	source = senpi-2026.12.23-5.tgz::https://registry.npmjs.org/@code-yeongyu/senpi/-/senpi-2026.12.23-5.tgz
-	source = senpi-2026.12.23-5-LICENSE::https://raw.githubusercontent.com/code-yeongyu/senpi/bed08499d276a864a882e43172fada350841a942/LICENSE
-	sha256sums = 4e05e96c19e90daf958fa6ac0ddb6c433dd8d4fbfbb091b676d2b6dd51043c99
+	source = senpi-2026.12.23-6.tgz::https://registry.npmjs.org/@code-yeongyu/senpi/-/senpi-2026.12.23-6.tgz
+	source = senpi-2026.12.23-6-LICENSE::https://raw.githubusercontent.com/code-yeongyu/senpi/d36736ab9b1e1e4ec2d02e895054f28affebdc64/LICENSE
+	sha256sums = f26816bbfb26dd370b9e73547dd18099296ec46af8645046060fecd2c66f4bff
 	sha256sums = b572487f123bf259487f7dab25923af16fecd08ed7a2c50964f393282dba883c
 
 pkgname = senpi
