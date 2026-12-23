@@ -1,0 +1,22 @@
+pkgbase = figcraft-nightly-bin
+	pkgdesc = FigCraft interface design editor - upstream nightly binary
+	pkgver = 0.20.0.nightly.20261214.49200257984.1.gd805e400d97a
+	pkgrel = 1
+	url = https://github.com/storytold/figcraft
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libxkbcommon
+	depends = wayland
+	depends = alsa-lib
+	source = https://github.com/storytold/figcraft/releases/download/v0.20.0-nightly.20261214.49200257984.1.gd805e400d97a/figcraft-0.20.0-nightly.20261214.49200257984.1.gd805e400d97a-linux-x86_64-nightly.tar.gz
+	sha256sums = ac0decb87d30f0f58c21f638710665d52a259ee4cd3a0912b065ab593d4e2ed7
+
+pkgname = figcraft-nightly-bin
