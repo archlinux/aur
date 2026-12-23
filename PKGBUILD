@@ -3,7 +3,7 @@
 
 _name=varname
 pkgname=python-varname
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A Python library to retrieve variable names from functions or classes"
 arch=('any')
@@ -15,7 +15,7 @@ checkdepends=('python-pytest' 'python-pytest-cov' 'python-pure-eval' 'python-ast
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-poetry')
 
 source=("$pkgname-$pkgver.tar.gz"::${url}/archive/refs/tags/${pkgver}.tar.gz)
-b2sums=('6eed0898e2d3c8733376ec9ad137ba08851077cb81cd82e8f24235959c6b1c2f961e8c6179ad612d7850e9820e0aa24165c5f79a5637449e449d073f3e5a0813')
+b2sums=('adf2d193d302b1f1df51420cd54796656615c28d2d41f868ac685de69b4a863491ef9937c0038044b30556e1013bf2789e73e7dee8e51b063fc9e5896e6d8a45')
 
 build() {
   cd "${pkgname}-${pkgver}"
