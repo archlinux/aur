@@ -1,6 +1,6 @@
 pkgbase = omikuji-bin
 	pkgdesc = Qt/QML based wine apps launcher for Linux
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/omikuji-launcher/omikuji
 	arch = x86_64
@@ -11,6 +11,8 @@ pkgbase = omikuji-bin
 	depends = qt6-declarative<6.13
 	depends = qt6-svg
 	depends = qt6-wayland
+	depends = qt6-imageformats
+	depends = qt6-multimedia
 	depends = openssl
 	depends = xz
 	depends = systemd-libs
@@ -19,10 +21,10 @@ pkgbase = omikuji-bin
 	depends = hicolor-icon-theme
 	optdepends = plasma-integration: KDE Plasma theme integration
 	optdepends = vulkan-icd-loader: GPU selection and dxvk/vkd3d layers
-	provides = omikuji=0.24.0
+	provides = omikuji=0.25.0
 	conflicts = omikuji
 	options = !strip
-	source = https://github.com/omikuji-launcher/omikuji/releases/download/v0.24.0/omikuji-0.24.0-x86_64.tar.zst
-	sha256sums = ce75c7361826c80f48b4479a70ef2e924ed4b5657b822f2ff08ba9359bc7022e
+	source = https://github.com/omikuji-launcher/omikuji/releases/download/v0.25.0/omikuji-0.25.0-x86_64.tar.zst
+	sha256sums = d01be0c1df0d4f2cec9d8e0c39e0d91b61fef58652137b12674a984edf5a218e
 
 pkgname = omikuji-bin
