@@ -1,7 +1,7 @@
 # Maintainer: blazebsc <blakeisfruity at proton dot me>
 # Maintainer: ofatrii <pub@oftr.me>
 pkgname=froststrap
-_tag='v2.0.11'
+_tag='v2.0.12'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
 pkgrel=1
