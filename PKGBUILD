@@ -2,7 +2,7 @@
 
 pkgname=aws-cli-bin
 # https://github.com/aws/aws-cli/raw/v2/CHANGELOG.rst
-pkgver=2.44.6
+pkgver=2.44.7
 pkgrel=1
 epoch=1
 pkgdesc='Unified command line interface for Amazon Web Services (Amazon provided v2 binary release)'
@@ -28,8 +28,8 @@ sha256sums=('451a681062516a0473c8764a6593b0a65b6e558bf6128899b1d5e19b258f679e'
 source_x86_64=(${pkgname}-${pkgver}-x86_64.zip::https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${pkgver}.zip)
 source_aarch64=(${pkgname}-${pkgver}-aarch64.zip::https://awscli.amazonaws.com/awscli-exe-linux-aarch64-${pkgver}.zip)
 
-sha256sums_x86_64=('b708499fae77c88d3ba061ca06ac1b0391f2a743b5f23f1f727a78dff33b5b42')
-sha256sums_aarch64=('3bcfe314760883f68a7791f9bdb1db6adc6f389f7f3c7fb5c2f0320e383983e6')
+sha256sums_x86_64=('814ff4b326b77832924082ce5b23a562795d56972db977a6fe0a64ff683c7129')
+sha256sums_aarch64=('82cba68b676b33949cc3e5ba864e3f0f0aaf46609e18a267cbb0ee4dc641b6be')
 validpgpkeys=(
   'FB5DB77FD5C118B80511ADA8A6310ACC4672475C'  # the key mentioned on https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
 )
