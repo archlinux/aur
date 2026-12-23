@@ -49,6 +49,7 @@ DEPENDENCY_MAP = {
     "libgcrypt20": "libgcrypt",
     "libgdk-pixbuf-2.0-0": "gdk-pixbuf2",
     "libgl1": "libglvnd",
+    "libgles2": "libglvnd",
     "libgnutls30": "gnutls",
     "libgpg-error0": "libgpg-error",
     "libgssapi-krb5-2": "krb5",

@@ -1,7 +1,7 @@
 # Maintainer: Doridian <archlinux at doridian dot net>
 
 pkgname=polymath-stage
-pkgver=1.5.0.5
+pkgver=1.5.1.3
 pkgrel=1
 pkgdesc='Advanced keyboard layout customization tool for Flux keyboards (dev build)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=(
   'alsa-lib' 'at-spi2-core' 'cairo' 'desktop-file-utils' 'fontconfig'
   'freetype2' 'fribidi' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
   'harfbuzz' 'libayatana-appindicator' 'libayatana-indicator'
-  'libdbusmenu-glib' 'libdrm' 'libepoxy' 'libglvnd' 'libgles2'
+  'libdbusmenu-glib' 'libdrm' 'libepoxy' 'libglvnd'
   'libpulse' 'libsecret' 'libusb' 'libva' 'libx11' 'libxcb'
   'mesa' 'pango' 'systemd-libs' 'wayland' 'xz' 'zlib'
 )
