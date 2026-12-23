@@ -3,7 +3,7 @@
 
 pkgname=paperling
 pkgdesc="A minimal, distraction-free markdown editor"
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 arch=(x86_64)
 url="https://github.com/Razee4315/Paperling"
@@ -12,7 +12,7 @@ depends=(glibc libgcc gtk3 dbus libsoup3 cairo gdk-pixbuf2 webkit2gtk-4.1 hicolo
 makedepends=(bun cargo cargo-tauri nodejs)
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1700ee4da4e120dfdbd136d5fb99487d00e2a78dee05812cc74df3fb6fd9bb1f')
+sha256sums=('6d82615b582a4fea9c6b5c31f5cb643db9f870795e787036c55e92e5062d4908')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
