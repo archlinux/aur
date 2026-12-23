@@ -1,6 +1,6 @@
 pkgbase = isocast-bin
 	pkgdesc = OBS alternative that records every source as its own file (prebuilt binary)
-	pkgver = 0.0.11
+	pkgver = 0.0.15
 	pkgrel = 1
 	url = https://github.com/anomalyco/isocast
 	arch = x86_64
@@ -34,11 +34,11 @@ pkgbase = isocast-bin
 	optdepends = libpipewire>=1.0.5: PipeWire capture and sound playback
 	optdepends = pipewire: desktop audio and video capture
 	optdepends = xdg-desktop-portal: interactive screen selection
-	provides = isocast=0.0.11
+	provides = isocast=0.0.15
 	conflicts = isocast
 	options = !strip
 	options = !debug
-	source = isocast-0.0.11-linux-x86_64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.11/isocast-linux-x86_64.tar.gz
-	sha256sums = dc40fc23b19b5b523c3bb551704b7bbeacc8de61c734d9080aa87a1ca6e6ea11
+	source = isocast-0.0.15-linux-x86_64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.15/isocast-linux-x86_64.tar.gz
+	sha256sums = a11e6e16abab037a82898820b10ca7e7e27a62a95c6fa916468c5e3046fd9873
 
 pkgname = isocast-bin

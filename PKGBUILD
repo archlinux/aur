@@ -1,7 +1,7 @@
 # Maintainer: sankity <rifkisani dot rs at gmail dot com>
 
 pkgname=isocast-bin
-pkgver=0.0.11
+pkgver=0.0.15
 pkgrel=1
 pkgdesc='OBS alternative that records every source as its own file (prebuilt binary)'
 arch=(x86_64)
@@ -43,7 +43,7 @@ provides=("isocast=$pkgver")
 conflicts=(isocast)
 options=(!strip !debug)
 source=("isocast-$pkgver-linux-x86_64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v$pkgver/isocast-linux-x86_64.tar.gz")
-sha256sums=('dc40fc23b19b5b523c3bb551704b7bbeacc8de61c734d9080aa87a1ca6e6ea11')
+sha256sums=('a11e6e16abab037a82898820b10ca7e7e27a62a95c6fa916468c5e3046fd9873')
 
 package() {
   cd isocast-linux-x86_64
