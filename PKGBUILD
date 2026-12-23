@@ -1,17 +1,17 @@
 # Maintainer: Tércio Martins <echo dGVyY2lvd2VuZGVsQGdtYWlsLmNvbQo= | base64 -d>
 
 pkgname=sdl2trs
-_pkgname=sdltrs
 pkgver=1.2.36
 _commit=2f2f48a5031ffb235c89a7560478ebcbc262a4a3
+_pkgname="sdltrs-$_commit-$_commit"
 pkgrel=1
 arch=('x86_64')
 pkgdesc="TRS-80 Model I/III/4/4P emulator (SDL2 version, with hardware rendering)"
 url="https://gitlab.com/jengun/sdltrs"
 license=('BSD-2-Clause')
 depends=('hicolor-icon-theme' 'sdl2')
-makedepends=('cmake' 'git')
-source=("git+${url}.git#commit=${_commit}")
+makedepends=('cmake')
+source=("https://gitlab.com/api/v4/projects/jengun%2Fsdltrs/repository/archive?sha=${_commit}")
 b2sums=('SKIP')
 
 build() {

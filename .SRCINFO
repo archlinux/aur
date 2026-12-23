@@ -6,10 +6,9 @@ pkgbase = sdl2trs
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = cmake
-	makedepends = git
 	depends = hicolor-icon-theme
 	depends = sdl2
-	source = git+https://gitlab.com/jengun/sdltrs.git#commit=2f2f48a5031ffb235c89a7560478ebcbc262a4a3
+	source = https://gitlab.com/api/v4/projects/jengun%2Fsdltrs/repository/archive?sha=2f2f48a5031ffb235c89a7560478ebcbc262a4a3
 	b2sums = SKIP
 
 pkgname = sdl2trs
