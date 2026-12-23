@@ -1,19 +1,21 @@
 # Maintainer: xxanqw <70416831+xxanqw@users.noreply.github.com>
 pkgname=spotvoreny-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Ukrainian desktop client for Spotify with Soloist and librespot'
 arch=('x86_64')
 url='https://github.com/xxanqw/spotvoreny'
 license=('LicenseRef-All-Rights-Reserved' 'Apache-2.0' 'OFL-1.1')
 depends=('glibc' 'libgcc' 'libxcb' 'libxkbcommon-x11' 'fontconfig' 'wayland'
-         'vulkan-icd-loader' 'xdg-utils' 'ca-certificates')
-optdepends=('noto-fonts-emoji: emoji in artist biographies')
+         'vulkan-icd-loader' 'xdg-utils' 'ca-certificates' 'wl-clipboard')
+optdepends=('noto-fonts-emoji: emoji in artist biographies'
+            'ffmpeg: Spotify Canvas video loops in Now Playing'
+            'pipewire-audio: live Soloist visualizer in the player bar')
 provides=("spotvoreny=$pkgver")
 conflicts=('spotvoreny')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/spotvoreny-$pkgver-x86_64.tar.gz")
-sha256sums=('ac9182708a1a52840bc957fa1195737ee1b4a7cf9804f5c2a7d4636e7ecacec6')
+sha256sums=('7e461cd5d4ee4557159dd92392735af997f66c81851ac56a38f38ac43189929d')
 
 package() {
     cp -r "spotvoreny-$pkgver-x86_64/usr" "$pkgdir/"
