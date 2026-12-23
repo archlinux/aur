@@ -3,7 +3,7 @@
 pkgname='opencoarrays-mpich'
 _name="OpenCoarrays"
 pkgver=2.11.0
-pkgrel=2
+pkgrel=3
 pkgdesc="A transport layer for coarray Fortran compilers, compiled with MPICH."
 arch=('x86_64')
 url="https://github.com/sourceryinstitute/${_name}"
@@ -21,8 +21,8 @@ options=()
 install=
 changelog=
 noextract=()
-source=("${_name}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2444f2083df3654675cc5563d0391885969b03db94c5b6cb522c85918a48f878')
+source=("${_name}-${pkgver}.tar.gz::${url}/releases/download/${pkgver}/${_name}-${pkgver}.tar.gz")
+sha256sums=('854d2968fdc4a890c63a44bac075699f66918ddd8c76ab7ab7023ff84511f391')
 
 build() {
 
