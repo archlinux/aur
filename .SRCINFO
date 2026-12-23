@@ -1,6 +1,6 @@
 pkgbase = lfk-bin
 	pkgdesc = Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters
-	pkgver = 0.19.29
+	pkgver = 0.19.30
 	pkgrel = 1
 	url = https://github.com/janosmiko/lfk
 	license = Apache-2.0
@@ -10,10 +10,10 @@ pkgbase = lfk-bin
 	conflicts = lfk
 	provides = lfk
 	arch = aarch64
-	source_aarch64 = lfk-bin_0.19.29_aarch64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v0.19.29/lfk_0.19.29_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7d6e3049881fa1aed8b8ca18b6d5040d9d337fbb8fb463361bf336dce27e0212
+	source_aarch64 = lfk-bin_0.19.30_aarch64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v0.19.30/lfk_0.19.30_linux_arm64.tar.gz
+	sha256sums_aarch64 = 795d2825853cc5e0a3f697532019503065cbdd1a9baa504d058890830b832ee5
 	arch = x86_64
-	source_x86_64 = lfk-bin_0.19.29_x86_64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v0.19.29/lfk_0.19.29_linux_amd64.tar.gz
-	sha256sums_x86_64 = 701949095575b6d58211c9513ef3c8feac57cd658cb7109638c45031e47ab8dd
+	source_x86_64 = lfk-bin_0.19.30_x86_64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v0.19.30/lfk_0.19.30_linux_amd64.tar.gz
+	sha256sums_x86_64 = a89d90e670c7cef4d6e82b6795d6ed122b0585b56fdb386dbc184ee0c4f5916d
 	
 pkgname = lfk-bin
