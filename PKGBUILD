@@ -2,7 +2,7 @@
 
 pkgname=clawx-bin
 _pkgname=${pkgname%-bin}
-pkgver="0.7.1"
+pkgver="0.7.3"
 pkgrel=1
 pkgdesc="Desktop interface for OpenClaw AI agents"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ license=('MIT')
 depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-source_x86_64=("ClawX-0.7.1-linux-amd64.deb::https://github.com/ValueCell-ai/ClawX/releases/download/v0.7.1/ClawX-0.7.1-linux-amd64.deb")
-sha512sums_x86_64=('43ff677b57b05e139758be4b8b5987c833593e2da79e226d002cf6fca694b020b61510e72149a423c91c7cc0a1827c86df89c5f9e675d9d517960d2c4f85b9fc')
-source_aarch64=("ClawX-0.7.1-linux-arm64.deb::https://github.com/ValueCell-ai/ClawX/releases/download/v0.7.1/ClawX-0.7.1-linux-arm64.deb")
-sha512sums_aarch64=('a594b873baa39abf56b86c6f3541f5d9d54e72353c2203bcd3fcf5fbf564d8d57ae812e342b371fa5264fa9b7782ebd424f0bb6bd903632685f44b2c95b47513')
+source_x86_64=("ClawX-0.7.3-linux-amd64.deb::https://github.com/ValueCell-ai/ClawX/releases/download/v0.7.3/ClawX-0.7.3-linux-amd64.deb")
+sha512sums_x86_64=('5b1730fb5da87bf8660373314df39db8359642535cf94b5873bea4f9b161fcfd19c4cfa61bc2b869321916d68a73cf0bc5f61698752e868bc985573a3254231e')
+source_aarch64=("ClawX-0.7.3-linux-arm64.deb::https://github.com/ValueCell-ai/ClawX/releases/download/v0.7.3/ClawX-0.7.3-linux-arm64.deb")
+sha512sums_aarch64=('38781f20bd38a82ad2c8499d1e99b47e7c769272400ba2c43ba3fecebed892ad16e01689173189a4f7f2095b527b01e4a964cb471a6d4ea459e8f7510235bc5f')
 
 package() {
     local _debdir="${srcdir}/deb-extract"
