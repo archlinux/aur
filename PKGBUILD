@@ -21,13 +21,15 @@ options=(
 	'!emptydirs'
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
-source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_x86_64.deb")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 source=(
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/felicianotech/pocket-casts-desktop-app/v${pkgver}/LICENSE"
+	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums=('5478e5a98666c41de828fb7f50c3ea53b05755b7bda7d11211c6b1406d3046ba'
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 sha256sums_aarch64=('4ef94cd0730b14429d796abaab0730be837265db85757b2fd0998311758a6fe1')
 sha256sums_x86_64=('8ac98e69f7845468581a21c6d7a1be792d70bb0ade7986fe75dc0813b3f0cbf4')
 _get_app_dir() {
@@ -75,6 +77,7 @@ prepare() {
 		s/^Icon=.*/Icon=${pkgname%-bin}/g
 	" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
 	_delete_other_arch_files
+	find "${_app_dir}/resources" -type f -name "*.snap" -exec rm -rf {} +
 }
 package() {
 	_app_dir="$(_get_app_dir)"
