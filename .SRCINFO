@@ -1,6 +1,6 @@
 pkgbase = proton-sift-git
 	pkgdesc = Unofficial app that shows what fills your Proton Drive and cleans it up (git main)
-	pkgver = 0.1.0.r0.g4b9709a
+	pkgver = 0.1.1.r0.g88cdb96
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-sift
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = proton-sift-git
 	depends = glibc
 	optdepends = gnome-keyring: keep the sign-in over the Secret Service API
 	optdepends = kwallet: keep the sign-in over the Secret Service API
-	provides = proton-sift=0.1.0.r0.g4b9709a
+	provides = proton-sift=0.1.1.r0.g88cdb96
 	conflicts = proton-sift
 	conflicts = proton-sift-bin
 	options = !lto

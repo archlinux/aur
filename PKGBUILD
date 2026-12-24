@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-sift-git
-pkgver=0.1.0.r0.g4b9709a
+pkgver=0.1.1.r0.g88cdb96
 pkgrel=1
 pkgdesc="Unofficial app that shows what fills your Proton Drive and cleans it up (git main)"
 arch=('x86_64')
