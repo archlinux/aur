@@ -1,13 +1,13 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=uxplay-git
 _gitname=UxPlay
-pkgver=r1568.dcbeb07
+pkgver=r1586.026f9ba
 pkgrel=1
 pkgdesc="AirPlay Unix mirroring server"
 arch=('x86_64' 'aarch64')
 url="https://github.com/FDH2/$_gitname"
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT')
-depends=('glibc' 'gcc-libs' 'glib2' 'openssl' 'libplist' 'avahi' 'libx11' 'dbus' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs'
+depends=('glibc' 'libgcc' 'libstdc++' 'glib2' 'openssl' 'libplist' 'avahi' 'libx11' 'dbus' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs'
          'gst-plugins-good' 'gst-plugins-bad' 'gst-libav')
 optdepends=('gst-plugin-va: VA-API hardware video decoding'
             'python-gobject: Bluetooth LE beacon (uxplay-beacon.py)'

@@ -1,6 +1,6 @@
 pkgbase = uxplay-git
 	pkgdesc = AirPlay Unix mirroring server
-	pkgver = r1568.dcbeb07
+	pkgver = r1586.026f9ba
 	pkgrel = 1
 	url = https://github.com/FDH2/UxPlay
 	install = uxplay.install
@@ -12,7 +12,8 @@ pkgbase = uxplay-git
 	makedepends = cmake
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = openssl
 	depends = libplist
