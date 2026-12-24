@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp-bin
-pkgver=0.30.12
+pkgver=0.30.13
 pkgrel=1
 pkgdesc='Mount and forward local MCP services over HTTPS (official binaries)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('ssmcp' 'ssmcp-git')
 options=('!strip' '!debug')
 source_x86_64=("ssmcp-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/ssmcp-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("ssmcp-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/ssmcp-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e5fd41feb88395a578f4b707ed56b940d90ab7b646a4097077c33915ce754dc8')
-sha256sums_aarch64=('761ac6b3310b0ffc180eff8b309575cbea46ca771e558d09cd815fe9a0929cd8')
+sha256sums_x86_64=('5a91d79bb4c412ee09839b8f0e0edf740f3984cb7a25fdff5618c1aa8b3c1402')
+sha256sums_aarch64=('66e553d1eca69b555f39931844a2385584d723aa2f45999364d220ff7a9ffcdc')
 
 # The tagged 0.30.1 editor referenced a removed completion table.
 if [[ $pkgver == 0.30.1 ]]; then
