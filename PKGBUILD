@@ -5,7 +5,7 @@
 # Original: Daniel Bermond <dbermond@archlinux.org> https://aur.archlinux.org/packages/mpv-full-git
 
 pkgname=mpv-amd-full-git
-pkgver=0.42.0.r269.gafd386480c
+pkgver=0.42.0.r303.gaf4a2cd749
 pkgrel=1
 pkgdesc='A free, open source, and cross-platform media player (git version with all possible libs except Nvidia)'
 arch=('x86_64')
@@ -14,7 +14,6 @@ url='https://mpv.io/'
 depends=(
     'alsa-lib'
     'ffmpeg'
-    'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
     'jack'
@@ -30,7 +29,7 @@ depends=(
     'libdvdnav'
     'libdvdread'
     'libgl'
-    'libjpeg.so'
+    'libjpeg-turbo'
     'libpipewire'
     'libplacebo'
     'libpulse'
@@ -49,9 +48,9 @@ depends=(
     'mujs'
     'openal'
     'rubberband'
+    'sdl2'
     'sh'
     'sndio'
-    'sdl2'
     'uchardet'
     'vapoursynth'
     'vulkan-icd-loader'
@@ -65,7 +64,7 @@ makedepends=(
     'python-docutils'
     'vulkan-headers'
     'wayland-protocols'
-    # for satisfying pkgcheck:
+    # for satisfying namcap:
     'python-pyqt6'
     'python-pyqtgraph')
 optdepends=(
