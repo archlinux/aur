@@ -10,13 +10,13 @@
 pkgname=counter-strike-2d
 pkgver=1.0.1.6
 _ver=${pkgver//./}
-pkgrel=4
+pkgrel=5
 pkgdesc="More than just a freeware clone of the well known game Counter-Strike"
 arch=('i686' 'x86_64')
 url="https://www.unrealsoftware.de"
 license=('custom')
 install=cs2d.install
-depends=('freetype2' 'libx11' 'libxxf86vm' 'libglvnd' 'gcc-libs' 'glibc')
+depends=('freetype2' 'libx11' 'libxxf86vm' 'libglvnd' 'libgcc' 'libstdc++' 'glibc')
 optdepends=('openal: audio output'
             'libpulse: audio output'
             'alsa-lib: audio output'
