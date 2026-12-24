@@ -1,6 +1,6 @@
 pkgbase = python-underthesea-core
 	pkgdesc = Underthesea Core
-	pkgver = 3.3.2
+	pkgver = 3.3.3
 	pkgrel = 1
 	url = https://pypi.org/project/underthesea-core
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = python-underthesea-core
 	conflicts = python-underthesea-core
 	options = !strip
 	options = !debug
-	source = underthesea_core-3.3.2.tar.gz::https://files.pythonhosted.org/packages/source/u/underthesea_core/underthesea_core-3.3.2.tar.gz
-	sha256sums = 7019f8f6d13f14556c032c63a9e5f77e107426654edce5e92d6513bb8ee8141a
+	source = underthesea_core-3.3.3.tar.gz::https://files.pythonhosted.org/packages/source/u/underthesea_core/underthesea_core-3.3.3.tar.gz
+	sha256sums = c6a8539f85fe39e9a38d302ae398355f3bbad5f657865adc87303e2b198bbb03
 
 pkgname = python-underthesea-core

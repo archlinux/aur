@@ -2,7 +2,7 @@
 
 pkgname=python-underthesea-core
 _name=${pkgname#python-}
-pkgver=3.3.2
+pkgver=3.3.3
 pkgrel=1
 epoch=
 pkgdesc="Underthesea Core"
@@ -29,7 +29,7 @@ optdepends=()
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('7019f8f6d13f14556c032c63a9e5f77e107426654edce5e92d6513bb8ee8141a')
+sha256sums=('c6a8539f85fe39e9a38d302ae398355f3bbad5f657865adc87303e2b198bbb03')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
