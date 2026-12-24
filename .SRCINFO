@@ -1,6 +1,6 @@
 pkgbase = dropshade-bin
 	pkgdesc = A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering.
-	pkgver = 0.17.0
+	pkgver = 0.17.2
 	pkgrel = 1
 	url = https://github.com/samuelba/dropshade
 	arch = x86_64
@@ -23,13 +23,13 @@ pkgbase = dropshade-bin
 	options = !debug
 	options = !strip
 	validpgpkeys = D8EEAF75CF91C1CE7DCD8375D437AC798AE737C2
-	source_x86_64 = https://github.com/samuelba/dropshade/releases/download/v0.17.0/dropshade-0.17.0-x86_64-linux.tar.gz
-	source_x86_64 = https://github.com/samuelba/dropshade/releases/download/v0.17.0/dropshade-0.17.0-x86_64-linux.tar.gz.sig
-	sha256sums_x86_64 = e3109c102a82a852ce0595f94a85c6cc5b538d88b0220441867a0f1073673856
+	source_x86_64 = https://github.com/samuelba/dropshade/releases/download/v0.17.2/dropshade-0.17.2-x86_64-linux.tar.gz
+	source_x86_64 = https://github.com/samuelba/dropshade/releases/download/v0.17.2/dropshade-0.17.2-x86_64-linux.tar.gz.sig
+	sha256sums_x86_64 = 2ce3ed09c4162136fa1cee383c75d626354870209e9595f832f218a11838f51d
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/samuelba/dropshade/releases/download/v0.17.0/dropshade-0.17.0-aarch64-linux.tar.gz
-	source_aarch64 = https://github.com/samuelba/dropshade/releases/download/v0.17.0/dropshade-0.17.0-aarch64-linux.tar.gz.sig
-	sha256sums_aarch64 = a28aea4cfecdb28c8b7dea16d62d7a44c2a3edf9f21464869aa8b3d272a55392
+	source_aarch64 = https://github.com/samuelba/dropshade/releases/download/v0.17.2/dropshade-0.17.2-aarch64-linux.tar.gz
+	source_aarch64 = https://github.com/samuelba/dropshade/releases/download/v0.17.2/dropshade-0.17.2-aarch64-linux.tar.gz.sig
+	sha256sums_aarch64 = d57fda1b2c170279819ea68043b362193ba6222eead820eba4d02306026090bf
 	sha256sums_aarch64 = SKIP
 
 pkgname = dropshade-bin
