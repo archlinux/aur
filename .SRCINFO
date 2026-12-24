@@ -1,0 +1,17 @@
+pkgbase = go-ios
+	pkgdesc = Operating system independent implementation of iOS device features
+	pkgver = 1.3.2
+	pkgrel = 1
+	url = https://github.com/danielpaulus/go-ios
+	arch = x86_64
+	license = MIT
+	makedepends = go
+	depends = glibc
+	depends = usbmuxd
+	optdepends = lldb: debug apps on a device
+	conflicts = go-ios-git
+	conflicts = go-ios-bin
+	source = https://github.com/danielpaulus/go-ios/archive/refs/tags/v1.3.2.tar.gz
+	sha256sums = ee5283359650cd7040f785d0eb8c6376b09bca3255cb20bcbfc4e8769f4a25bb
+
+pkgname = go-ios
