@@ -1,6 +1,6 @@
 # Maintainer: Renan Biegelmeyer <renan.biegel@gmail.com>
 pkgname=pacman-notifier
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Pacman update notifier for the system tray (StatusNotifierItem)"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('rustup')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('33d670fc1535c1edd0fb11421bac47a4b702a7b8e0875f8c8616ded069a7ff87')
+sha256sums=('d1cf7f4ae82921eb9d47bdb8eedf8dba9db2a86d6dc89f00254c97b65f404fba')
 
 prepare() {
   cd "$pkgname-$pkgver"
