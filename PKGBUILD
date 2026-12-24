@@ -1,8 +1,8 @@
 # Maintainer: Glucy2 <glucy-2@outlook.com>
 
 pkgname=opencl-vanity-gpg
-pkgver="1.0.1"
-pkgrel="2"
+pkgver="1.0.2"
+pkgrel="1"
 pkgdesc="Rusty GPU/OpenCL-powered vanity PGP keys generator"
 arch=(
     "x86_64"
@@ -24,11 +24,12 @@ license=('AGPL-3.0')
 
 source=("https://github.com/TransparentLC/opencl_vanity_gpg/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('1156a1e11862bcd2f07db4b2815a53e8c53fa5b1560b48c6d57e8c25fdd3b7f3')
+sha256sums=('5e54b4798494e6c6db5d7dc6224ac8b9d89874ee87cd77702d5a15a8f2c9b68a')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
     cd "${srcdir}/opencl_vanity_gpg-${pkgver}"
+    cargo update -w
     cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
