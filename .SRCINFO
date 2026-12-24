@@ -1,7 +1,7 @@
 pkgbase = pipewire-bluez5-lhdc-git
 	pkgdesc = PipeWire bluez5 SPA plugin overlay with upstream LHDC v5 codec support
 	pkgver = 1.7.0.r15692.g6972f21d6a96
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 1
 	url = https://gitlab.freedesktop.org/pipewire/pipewire
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = pipewire-bluez5-lhdc-git
 	depends = dbus
 	depends = glib2
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = libusb
 	depends = sbc
 	depends = libfdk-aac

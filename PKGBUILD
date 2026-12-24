@@ -1,14 +1,14 @@
 # Maintainer: DBeidachazi
 pkgname=pipewire-bluez5-lhdc-git
 pkgver=1.7.0.r15692.g6972f21d6a96
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc="PipeWire bluez5 SPA plugin overlay with upstream LHDC v5 codec support"
 arch=('x86_64')
 url="https://gitlab.freedesktop.org/pipewire/pipewire"
 license=('MIT')
 depends=(
-  'pipewire-audio' 'liblhdcv5' 'bluez-libs' 'dbus' 'glib2' 'glibc' 'gcc-libs' 'libusb'
+  'pipewire-audio' 'liblhdcv5' 'bluez-libs' 'dbus' 'glib2' 'glibc' 'libgcc' 'libusb'
   'sbc' 'libfdk-aac' 'libfreeaptx' 'libldac' 'opus' 'liblc3'
 )
 makedepends=('git' 'meson' 'ninja' 'glib2-devel')
