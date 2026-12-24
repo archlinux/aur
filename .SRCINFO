@@ -1,7 +1,7 @@
 pkgbase = aurcache-worker-docker
 	pkgdesc = Docker build worker for AURCache
-	pkgver = 0.6.0
-	pkgrel = 4
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/Lukas-Heiligenbrunner/AURCache
 	arch = x86_64
 	arch = aarch64
@@ -16,7 +16,7 @@ pkgbase = aurcache-worker-docker
 	options = !strip
 	options = !lto
 	options = !debug
-	source = aurcache-worker-docker-0.6.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c
+	source = aurcache-worker-docker-0.7.0.tar.gz::https://github.com/Lukas-Heiligenbrunner/AURCache/archive/refs/tags/aurcache-worker-docker-v0.7.0.tar.gz
+	sha256sums = 85111449b00a4b17233edf12ba8d1439d29ba052348440b18e03e894486b71a0
 
 pkgname = aurcache-worker-docker
