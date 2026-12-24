@@ -7,8 +7,8 @@
 # because its install closure is one binary plus gcc-libs.
 
 pkgname=aurcache-cli
-pkgver=0.6.0
-pkgrel=4
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="Typed CLI for the AURCache API"
 arch=(x86_64 aarch64 armv7h)
 url="https://github.com/Lukas-Heiligenbrunner/AURCache"
@@ -29,10 +29,10 @@ makedepends=(cargo git)
 # with !strip it produces nothing but an empty /usr/src/debug the package would
 # then own for no reason.
 options=(!strip !lto !debug)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
+sha256sums=('bf52e90b22676d2f6f7a3d5f6a778eb4e821e6b63321dea6f6360a215bc385b2')
 
-_srcdir="AURCache-$pkgver"
+_srcdir="AURCache-$pkgname-v$pkgver"
 
 prepare() {
     cd "$_srcdir/backend"
