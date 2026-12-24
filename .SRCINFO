@@ -1,0 +1,22 @@
+pkgbase = python-fast-bss-eval
+	pkgdesc = Blind audio source separation metrics for NumPy and PyTorch
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://github.com/fakufaku/fast_bss_eval
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-mir-eval
+	checkdepends = python-pytorch
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	optdepends = python-pytorch: tensor and gradient support
+	source = python-fast-bss-eval-0.1.4.tar.gz::https://github.com/fakufaku/fast_bss_eval/archive/refs/tags/v0.1.4.tar.gz
+	sha256sums = 1e0cc954be21ffd044cbf63a7035035af7a07bf7b6496328a0ad1ea8ce7bba41
+
+pkgname = python-fast-bss-eval
