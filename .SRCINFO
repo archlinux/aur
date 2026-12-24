@@ -1,0 +1,23 @@
+pkgbase = diurnal-bin
+	pkgdesc = A simple terminal RSS reader for macOS and Linux with illustrated headlines, a clean article view and a local reading list
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/AlexAvilov/diurnal
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = diurnal
+	conflicts = diurnal
+	options = !strip
+	source = README-0.2.0.md::https://raw.githubusercontent.com/AlexAvilov/diurnal/v0.2.0/README.md
+	source = LICENSE-0.2.0::https://raw.githubusercontent.com/AlexAvilov/diurnal/v0.2.0/LICENSE
+	sha256sums = 411484a87bd693a0cfb6f8535899175df3d4173556a012a8968ef9712c213a1d
+	sha256sums = a0fe8cd1b867b13cc3e87978025c86e1cf91e7cf04907092982d21674b9f0d32
+	source_x86_64 = diurnal-x86_64-0.2.0::https://github.com/AlexAvilov/diurnal/releases/download/v0.2.0/diurnal-linux-x86_64
+	sha256sums_x86_64 = fb8e4bddcbbfb944c8b819b6c5440a5c2c12f456512099ec2f1b6ad9247d51e8
+	source_aarch64 = diurnal-aarch64-0.2.0::https://github.com/AlexAvilov/diurnal/releases/download/v0.2.0/diurnal-linux-arm64
+	sha256sums_aarch64 = 078a5ac10e251185c8d1b439b261d51ae69013a32a3e0bc316c120727434a909
+
+pkgname = diurnal-bin

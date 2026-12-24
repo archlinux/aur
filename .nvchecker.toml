@@ -1,0 +1,5 @@
+[diurnal-bin]
+source = "github"
+github = "AlexAvilov/diurnal"
+use_latest_release = true
+prefix = "v"
