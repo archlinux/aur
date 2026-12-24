@@ -1,5 +1,5 @@
 pkgname=niceclaw
-pkgver=0.9.711
+pkgver=0.9.712
 pkgrel=1
 pkgdesc="Desktop AI agent for OpenClaw with bundled gateway runtime"
 arch=('x86_64' 'aarch64')
@@ -25,10 +25,10 @@ source_aarch64=(
   "niceclaw-${pkgver}-aarch64.deb::https://gitcode.com/icepie/niceclaw-releases/releases/download/v${pkgver}/NiceClaw-${pkgver}-arm64-linux.deb"
 )
 sha256sums_x86_64=(
-  'aa47c9a892cfdf92b638c1da7783d4c421065418f5910ba922b682a5288a46f7'
+  '7075eb1e95f378317dd66078c6c2598807bdb4ae6c81a05ddf7f7e74253a2aad'
 )
 sha256sums_aarch64=(
-  'e378a53c6e77e15b8ec0c1d30206febe1bdebfa51a39f1258fa5a8d95c7b699f'
+  'b80712bbf1658c5b81e80d5f908d6fb686320ec33fdb54928d9262e55791e15e'
 )
 
 package() {
