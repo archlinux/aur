@@ -1,6 +1,6 @@
 pkgbase = pomodoro-timer-web
 	pkgdesc = Fully client-side Pomodoro web app: focus/break timer, tasks, streaks, daily challenge, music player, statistics, settings and shortcuts
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/vlaktaks/pomodoro-timer
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = pomodoro-timer-web
 	makedepends = nodejs
 	makedepends = npm
 	depends = python
-	source = pomodoro-timer-web-0.2.0.tar.gz::https://github.com/vlaktaks/pomodoro-timer/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 9440bd6da4eedffa702d1d09f34fc234f4c7c4c848ab124e6c4789463eea8dc0
+	source = pomodoro-timer-web-0.2.1.tar.gz::https://github.com/vlaktaks/pomodoro-timer/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = b356ae16e48e795419a56a6881703f9bfa2f4fbe002fea26697f2f0dc282c7ad
 
 pkgname = pomodoro-timer-web
