@@ -1,6 +1,6 @@
 pkgbase = tuxlava
 	pkgdesc = Python library and command line tool for generating LAVA jobs
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://tuxlava.org/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = tuxlava
 	depends = python-jinja
 	depends = python-requests
 	depends = python-yaml
-	source = https://files.pythonhosted.org/packages/source/t/tuxlava/tuxlava-0.31.0.tar.gz
-	sha256sums = 952602ae742281611fded77eef7bd4d130c8f241d5fb3e5bd10a223ea14de7f6
+	source = https://files.pythonhosted.org/packages/source/t/tuxlava/tuxlava-0.32.0.tar.gz
+	sha256sums = dd0512dbdd58846094406c570703618f29b58c79044553040cdc193eb977922f
 
 pkgname = tuxlava
