@@ -1,7 +1,7 @@
 # Maintainer: nagar
 
 pkgname=rusty-teams-bin
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=('rusty-teams' 'rusty-teams-git' 'teams')
 options=('!strip' '!debug')
 
 source_x86_64=("rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('f001331bdb2db677dbbbda3f49a44cc5c26b50a9bb80dfb50a00b9e1e0da2038')
+sha256sums_x86_64=('8fb5592138d64ba328b971eed6fb30ee7d78120c935f34ba93891d3ba13b092d')
 
 package() {
     cp -a --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"

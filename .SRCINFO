@@ -1,6 +1,6 @@
 pkgbase = rusty-teams-bin
 	pkgdesc = A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/danieldaeschle/rusty-teams
 	arch = x86_64
@@ -27,13 +27,13 @@ pkgbase = rusty-teams-bin
 	optdepends = libxext: X11 extensions
 	optdepends = libxfixes: X11 cursor and region capture
 	optdepends = libxrandr: X11 multi-monitor support
-	provides = rusty-teams=0.11.0
+	provides = rusty-teams=0.12.0
 	conflicts = rusty-teams
 	conflicts = rusty-teams-git
 	conflicts = teams
 	options = !strip
 	options = !debug
-	source_x86_64 = rusty-teams-0.11.0-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.11.0/rusty-teams-0.11.0-linux-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = f001331bdb2db677dbbbda3f49a44cc5c26b50a9bb80dfb50a00b9e1e0da2038
+	source_x86_64 = rusty-teams-0.12.0-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.12.0/rusty-teams-0.12.0-linux-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 8fb5592138d64ba328b971eed6fb30ee7d78120c935f34ba93891d3ba13b092d
 
 pkgname = rusty-teams-bin
