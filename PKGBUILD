@@ -1,5 +1,5 @@
 pkgname=zam-web
-pkgver=1.69.11
+pkgver=1.69.13
 pkgrel=1
 pkgdesc="Zam Matrix Client for Web."
 arch=(any)
@@ -7,7 +7,7 @@ url=https://matrix.crafty.moe/
 license=(GPL-3.0-only)
 makedepends=(npm)
 source=("Zam-$pkgver.tar.gz::https://github.com/az4521/Zam/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('11b7480c15abf3cc38346dbb9d2c5d3556688b7cb3224296ee25efd6e4374be6')
+sha256sums=('88ff8e0761dbe1b0ea4dcc453f6edcaadcdab1ead7720e8601b4e32c04023170')
 
 prepare() {
     cd "Zam-$pkgver"
