@@ -1,10 +1,10 @@
 # Maintainer: mahirsn <mahirsuna72@gmail.com>
 #
-# Built from source with ./install.sh before? Run ./install.sh --uninstall in that checkout
-# first: its login sessions are in the way of this package's.
+# Installed from source before? Uninstall that first (docs/install.md): its login sessions are
+# in the way of this package's.
 
 pkgname=digit-git
-pkgver=r298.29b963c
+pkgver=r486.c1b4e3f
 pkgrel=1
 pkgdesc='A calm GTK4 desktop for Hyprland and niri'
 arch=(x86_64)
@@ -33,6 +33,7 @@ optdepends=(
   'scrcpy: mirroring a phone screen'
   'android-tools: mirroring a phone over USB'
   'bubblewrap: thumbnails from other apps in Digit Files'
+  '7zip: 7z, RAR and password-protected archives in Digit Files'
   'libjxl: JPEG XL app icons in Digit Store'
   'flatpak: apps from Flathub in Digit Store'
   'archlinux-appstream-data: system apps in Digit Store'
@@ -43,6 +44,7 @@ optdepends=(
   'gst-plugins-good: video and audio previews in Digit Files'
   'gst-libav: more video formats in Digit Files'
   'gpu-screen-recorder: screen recording'
+  'openrgb: device lighting in Settings'
   'cava: the audio visualizer'
   'squashfs-tools: opening AppImages in Digit Store'
   'fuse2: running AppImages'
@@ -56,8 +58,6 @@ backup=(etc/pam.d/digit)
 install=digit.install
 source=("digit::git+$url.git")
 sha256sums=(SKIP)
-
-_bins=(digit digitctl digit-settings digit-store digit-files digit-snap)
 
 pkgver() {
   cd digit
@@ -73,19 +73,12 @@ prepare() {
 build() {
   cd digit
   export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p digit-shell -p digitctl -p digit-settings -p digit-store -p digit-files -p digit-snap
+  make build CARGO_FLAGS=--frozen
 }
 
 package() {
   cd digit
-  local b
-  for b in "${_bins[@]}"; do
-    install -Dm755 "target/release/$b" "$pkgdir/usr/bin/$b"
-  done
-  install -Dm755 data/session/digit-session "$pkgdir/usr/bin/digit-session"
-  install -Dm644 -t "$pkgdir/usr/share/wayland-sessions" data/session/*.desktop
-  install -Dm644 -t "$pkgdir/usr/share/applications" data/applications/*.desktop
-  install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" data/icons/hicolor/scalable/apps/*.svg
-  install -Dm644 data/pam/digit "$pkgdir/etc/pam.d/digit"
+  # The fonts are packages of their own here.
+  make install DESTDIR="$pkgdir" PREFIX=/usr FONTS=
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
