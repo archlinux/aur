@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 pkgname=sdat-bin
-pkgver=2.10.0
+pkgver=2.11.0
 pkgrel=1
 pkgdesc='Unofficial native GTK4 / Adwaita music streaming client for TIDAL'
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("sdat-desktop=$pkgver")
 conflicts=('sdat-desktop' 'tonearm')
 options=('!strip' '!debug')
 source=("$url/releases/download/desktop-v$pkgver/sdat-desktop-$pkgver-arch-x86_64.tar.zst")
-sha256sums=('4ddd7bafe344a040d5c3450275e6f6e79c114fad819e2f1e88bd5c56336d1e88')
+sha256sums=('63b7c86bbc86bb12c079c9f1b6055da5f8d319667cbf453587120c38a93448ae')
 
 package() {
     cp -a -- "$srcdir/usr" "$pkgdir/"
