@@ -1,9 +1,6 @@
-# 由 packaging/aur/publish-aur.sh 填好推到 AUR：bennu-bin（正式版）和 bennu-preview-bin（测试版，
-# 出了正式版也跟上）用同一份。
 pkgname=bennu-preview-bin
-pkgver=0.6.2rc7
-# GitHub 上的版本号：测试版是 0.6.2-rc.1，pkgver 里不能有横线，写成 0.6.2rc1。
-_tag=0.6.2-rc.7
+pkgver=0.6.2
+_tag=0.6.2
 pkgrel=1
 pkgdesc='Bennu — Linux desktop file manager written in Rust and Iced (preview releases)'
 arch=('x86_64')
@@ -39,14 +36,11 @@ optdepends=(
     'poppler: PDF and Office document preview'
     'udisks2: storage device discovery and management'
 )
-# 两个包都提供 file-manager 又和它冲突：bennu-bin、bennu-preview-bin 装一个就会让 pacman 换掉另一个。
 provides=('file-manager')
 conflicts=('file-manager')
-# The release build already strips symbols, so makepkg's strip/debug pass has
-# nothing to work on and gdb-add-index fails on every binary.
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${_tag}/bennu-${_tag}-x86_64.tar.xz")
-sha256sums_x86_64=('9294c5c97cc27b6ae06f3dd4ba61acfe25ef1b0776e7f384a0905dd479f6580b')
+sha256sums_x86_64=('117cd4c1fb2b2abe1e885a49f42baede6c4a8ea02004ef9e8d8c2b21810b831b')
 
 package() {
     cp -a "${srcdir}/bennu-${_tag}-x86_64/usr" "${pkgdir}/"
