@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=norte
-pkgver=1.0.0beta.1
+pkgver=1.0.0beta.2
 pkgrel=1
 _tag="v1.0.0-beta.1"
 _srcdir="norte-${_tag#v}"
