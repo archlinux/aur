@@ -1,7 +1,7 @@
 pkgbase = clean-util-bin
 	pkgdesc = GUI and CLI to scan and clean caches, snapshots and containers on Linux.
-	pkgver = 0.1.2
-	pkgrel = 2
+	pkgver = 0.1.3
+	pkgrel = 1
 	url = https://github.com/mijocecr/clean-util
 	arch = x86_64
 	license = MIT
@@ -22,7 +22,7 @@ pkgbase = clean-util-bin
 	conflicts = clean-util
 	options = !debug
 	options = !strip
-	source = https://github.com/mijocecr/clean-util/releases/download/clean-util_v0.1.2/CLEAN-Util.tar.gz
-	sha256sums = ac7468e6355e21cb4c03e420159752039d56a10c9eb4869a665d874682c60d26
+	source = https://github.com/mijocecr/clean-util/releases/download/clean-util_v0.1.3/CLEAN-Util.tar.gz
+	sha256sums = d737c859ed5b01f30593b70d61daf333fc42cdeea85f321a16ffc737fc22061e
 
 pkgname = clean-util-bin
