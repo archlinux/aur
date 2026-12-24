@@ -1,0 +1,24 @@
+pkgbase = cloudy-bin
+	pkgdesc = Third-party NetEase Cloud Music desktop client
+	pkgver = 1.5.2
+	pkgrel = 1
+	url = https://github.com/nya-owo/cloudy
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = alsa-lib
+	depends = glib2
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = webkit2gtk-4.1
+	optdepends = libayatana-appindicator: system tray icon support
+	provides = cloudy
+	conflicts = cloudy
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/nya-owo/cloudy/releases/download/v1.5.2/cloudy-1.5.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 2e8aa56ff182283c9f0a32a592ed40beff6bcc6181b707f9f601d43d8044cab0
+	source_aarch64 = https://github.com/nya-owo/cloudy/releases/download/v1.5.2/cloudy-1.5.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = e05e8e7de0e8593aac0a04b85f572bf695b324e7e5ac9f0299800891e50c0a27
+
+pkgname = cloudy-bin
