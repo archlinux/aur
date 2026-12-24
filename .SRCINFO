@@ -1,11 +1,14 @@
 pkgbase = rsgain
 	pkgdesc = ReplayGain 2.0 loudness normalizer
 	pkgver = 3.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/complexlogic/rsgain
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = cmake
+	depends = libstdc++
+	depends = glibc
+	depends = zlib
 	depends = libebur128
 	depends = libavcodec.so
 	depends = libavformat.so

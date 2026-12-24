@@ -3,12 +3,15 @@
 
 pkgname=rsgain
 pkgver=3.8
-pkgrel=1
+pkgrel=2
 pkgdesc="ReplayGain 2.0 loudness normalizer"
 arch=('x86_64')
 url="https://github.com/complexlogic/rsgain"
 license=('BSD-2-Clause')
 depends=(
+  'libstdc++'
+  'glibc'
+  'zlib'
   'libebur128'
   'libavcodec.so'
   'libavformat.so'
