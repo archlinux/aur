@@ -1,6 +1,6 @@
 
 pkgname=teamspeak-server
-pkgver=6.0.0_beta15
+pkgver=6.0.0_beta15.1
 pkgrel=1
 pkgdesc='TeamSpeak 6 dedicated voice server'
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   'server.env'
   'tsserver.yaml'
 )
-sha256sums=('2416a78e4e81f39c77bd359c2b0f9447f7d61799cf6b4e12e92355c7fb49a69b'
+sha256sums=('b1f879f2f9c0b7c83e3bdac37ba0ba504349312cac994d5ced1dc3d93fbdd5bc'
             '94f3e493e86dff93617eb3a7f5c1022511a0bcfa4709056dd23459846a63e0da'
             'a2e17ab22d4012e4fe6fd511c3dad01fd8d6453976dee11740f996e5abc28019'
             'fa71718a9a1d66da15870f7b9766d759aace4d72aa3b014403ab9a38b52e0a5e'
