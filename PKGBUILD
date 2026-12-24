@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=yaec-git
-pkgver=1.9.20
+pkgver=1.9.21
 pkgrel=1
 pkgdesc="YAEC - Yet Another EME Calc: posizione della Luna, finestre di puntamento, bilancio del collegamento EME, rumore del cielo e del Sole. By Costantino IC8TEM. (precompiled)"
 arch=('x86_64' 'aarch64')
