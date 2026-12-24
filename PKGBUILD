@@ -1,7 +1,7 @@
 # Maintainer: Rankyn Bass <rankyn@proton.me>
 pkgname=xivlauncher-rb
 pkgver=1.4.0.13
-pkgrel=2
+pkgrel=3
 epoch=2
 pkgdesc="Custom launcher for Final Fantasy XIV Online with RB Patches!"
 arch=('x86_64')
@@ -23,7 +23,8 @@ depends=(
     'freetype2'
     'glu'
     'libsm'
-    'gcc-libs'
+    'libstdc++'
+    'libgcc'
     'libpcap'
     'desktop-file-utils'
 )
@@ -42,7 +43,8 @@ optdepends=(
     'lib32-freetype2'
     'lib32-glu'
     'lib32-libsm'
-    'lib32-gcc-libs'
+    'lib32-libstdc++'
+    'lib32-libgcc'
     'lib32-libpcap'
     'faudio'
     'lib32-faudio'
