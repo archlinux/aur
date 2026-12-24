@@ -1,5 +1,5 @@
 pkgname=openmodelica-omc
-pkgver=1.27.2
+pkgver=1.28.0
 pkgrel=1
 pkgdesc="The Open Source Modelica Suite - OpenModelica Compiler"
 arch=('x86_64')
@@ -8,16 +8,14 @@ license=('OSMC-PL')
 _giturl="https://github.com/OpenModelica/OpenModelica.git"
 groups=(openmodelica)
 conflicts=(openmodelica)
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'boost-libs' 'libffi')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'boost-libs' 'libffi' 'zip' 'unzip' 'hdf5')
 makedepends=('gcc-fortran' 'cmake' 'boost' 'java-environment')
 options=('!lto')
 source=("https://github.com/OpenModelica/OpenModelica/releases/download/v${pkgver}/OpenModelica-v${pkgver}-src-with-submodules.zip")
-sha256sums=('b724e7deba511d888c29f7e150abb2865522cdf9bb39d2ed84c653cbdffd20e6')
+sha256sums=('9e9246f23cfd45f5085c290a71bee6974183d7b00aa5a9c2dbc0567e59d65647')
 
 prepare() {
   cd "$srcdir/OpenModelica-v${pkgver}"
-  curl -L https://github.com/OpenModelica/OpenModelica/pull/15916.patch | patch -p1
-  curl -L https://github.com/OpenModelica/OpenModelica/pull/15991.patch | patch -p1
 }
 
 build() {
@@ -29,7 +27,6 @@ build() {
 package() {
   cd "$srcdir/OpenModelica-v${pkgver}"
   DESTDIR="${pkgdir}" cmake --build build --target install
-  rm "${pkgdir}"/usr/include/omc/omsicpp/Core/Modelica.h.gch
   rm -r "${pkgdir}"/usr/share/zmq
   rm -r "${pkgdir}"/usr/share/cminpack
   rm -r "${pkgdir}"/usr/include/cminpack-1
