@@ -1,6 +1,6 @@
 pkgbase = r-hicontacts
 	pkgdesc = Analysing cool files in R with HiContacts
-	pkgver = 1.15.3
+	pkgver = 1.16.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/HiContacts
 	arch = any
@@ -42,8 +42,8 @@ pkgbase = r-hicontacts
 	optdepends = r-terra
 	optdepends = r-testthat
 	optdepends = r-wgcna
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/HiContacts_1.15.3.tar.gz
-	md5sums = 957e76c8d6572e860236d326e7c52528
-	b2sums = fb984716968215d69be4fef02406457862389ea9fd3e82f721f11b56aeaad8d619e44b86e1398d24d9815f7477bca68cedb8d691f9b0f23b64dab679bd640cfb
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/HiContacts_1.16.0.tar.gz
+	md5sums = d10dd01ccba4976cc958f777065ed517
+	b2sums = 74eae739ecd19b5bb15660a4c02c07f5d316386a5c039aa47b93ab1018977a0c162950cc094cf87647068cee8cd61bc9567796b11e045aa04b2deb067e4fccc0
 
 pkgname = r-hicontacts
