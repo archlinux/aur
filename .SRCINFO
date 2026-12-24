@@ -1,0 +1,37 @@
+pkgbase = proton-sift-git
+	pkgdesc = Unofficial app that shows what fills your Proton Drive and cleans it up (git main)
+	pkgver = 0.1.0.r0.g4b9709a
+	pkgrel = 1
+	url = https://github.com/narrrl/proton-sift
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	makedepends = git
+	depends = dbus
+	depends = polkit
+	depends = fontconfig
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = wayland
+	depends = libglvnd
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	depends = xdg-utils
+	depends = ca-certificates
+	depends = gcc-libs
+	depends = glibc
+	optdepends = gnome-keyring: keep the sign-in over the Secret Service API
+	optdepends = kwallet: keep the sign-in over the Secret Service API
+	provides = proton-sift=0.1.0.r0.g4b9709a
+	conflicts = proton-sift
+	conflicts = proton-sift-bin
+	options = !lto
+	source = proton-sift-git::git+https://github.com/narrrl/proton-sift.git
+	sha256sums = SKIP
+
+pkgname = proton-sift-git
