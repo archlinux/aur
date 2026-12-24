@@ -1,0 +1,15 @@
+pkgbase = thorn-cli-bin
+	pkgdesc = Package manager and build system with JavaScript recipes
+	pkgver = 0.3.14
+	pkgrel = 1
+	url = https://github.com/anomalyco/thorn
+	arch = x86_64
+	license = LicenseRef-proprietary
+	provides = thorn=0.3.14
+	conflicts = thorn
+	options = !strip
+	options = !debug
+	source = https://github.com/anomalyco/thorn/releases/download/v0.3.14/thorn-0.3.14-linux-x64.tar.gz
+	sha256sums = 94f187fe878322de539ce9f6b3345e7c5134b647170033585c8d47e0166295ed
+
+pkgname = thorn-cli-bin
