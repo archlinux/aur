@@ -1,6 +1,6 @@
 pkgbase = proton-sift-bin
 	pkgdesc = Unofficial app that shows what fills your Proton Drive and cleans it up (binaries)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-sift
 	arch = x86_64
@@ -24,12 +24,12 @@ pkgbase = proton-sift-bin
 	depends = glibc
 	optdepends = gnome-keyring: keep the sign-in over the Secret Service API
 	optdepends = kwallet: keep the sign-in over the Secret Service API
-	provides = proton-sift=0.1.1
+	provides = proton-sift=0.1.2
 	conflicts = proton-sift
 	conflicts = proton-sift-git
 	options = !strip
 	options = !debug
-	source = proton-sift_0.1.1-1_amd64.deb::https://github.com/narrrl/proton-sift/releases/download/v0.1.1/proton-sift_0.1.1-1_amd64.deb
-	sha256sums = c01375610dd9d4553c37c5b8fbe70fd615da2faacec53722a871fc6083efa2d9
+	source = proton-sift_0.1.2-1_amd64.deb::https://github.com/narrrl/proton-sift/releases/download/v0.1.2/proton-sift_0.1.2-1_amd64.deb
+	sha256sums = 758bf97658ea72da665d98c16b11375aa17214f744478ed28389adafc37a5a2a
 
 pkgname = proton-sift-bin

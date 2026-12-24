@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-sift-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Unofficial app that shows what fills your Proton Drive and cleans it up (binaries)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('proton-sift' 'proton-sift-git')
 options=('!strip' '!debug')
 # The Debian package holds the whole installed tree.
 source=("proton-sift_$pkgver-1_amd64.deb::$_repo/releases/download/v$pkgver/proton-sift_$pkgver-1_amd64.deb")
-sha256sums=('c01375610dd9d4553c37c5b8fbe70fd615da2faacec53722a871fc6083efa2d9')
+sha256sums=('758bf97658ea72da665d98c16b11375aa17214f744478ed28389adafc37a5a2a')
 
 package() {
   bsdtar -xf "$srcdir/data.tar.zst" -C "$pkgdir"
