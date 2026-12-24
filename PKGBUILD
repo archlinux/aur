@@ -1,13 +1,13 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=scrcpy-mask-bin
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Control Android devices via customizable mouse/keyboard mappings using scrcpy protocol'
 arch=('x86_64')
 url='https://github.com/AkiChase/scrcpy-mask'
 # Apache-2.0 was present through v0.6.0; dropped during v0.7.0 rewrite (reported upstream #117)
 license=('Apache-2.0')
-depends=('android-tools' 'alsa-lib' 'gcc-libs' 'glibc' 'hicolor-icon-theme'
+depends=('android-tools' 'alsa-lib' 'libgcc' 'glibc' 'hicolor-icon-theme'
          'libdrm' 'libva' 'libvdpau' 'libx11' 'libxcb' 'libxext' 'libxfixes'
          'systemd-libs')
 provides=("${pkgname%-bin}")
