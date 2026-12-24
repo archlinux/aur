@@ -1,6 +1,6 @@
 # Maintainer: mp0rta <contact@mp0rta.dev>
 pkgname=mqvpn-bin
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Multipath VPN using MASQUE CONNECT-IP (RFC 9484) and Multipath QUIC (prebuilt binary)"
 arch=(x86_64 aarch64)
@@ -12,8 +12,8 @@ conflicts=(mqvpn)
 options=(!strip !debug)
 source_x86_64=("https://github.com/mqvpn/mqvpn/releases/download/v${pkgver}/mqvpn_${pkgver}_amd64.tar.gz")
 source_aarch64=("https://github.com/mqvpn/mqvpn/releases/download/v${pkgver}/mqvpn_${pkgver}_arm64.tar.gz")
-sha256sums_x86_64=('e79d15f4391981c69ad0f766aa15d31c1b66ed5b310b6c578a67cad47d1930d0')
-sha256sums_aarch64=('e8922695c56e62fbe3a2307ae68e2def24b1f1898ecd45046d15fbc5a00b85a6')
+sha256sums_x86_64=('ba4126af6fb4fdeacc162b3b5cb89fbcec0bfa3fb501c278c9912a4002618a58')
+sha256sums_aarch64=('adfa2d5f8b688543f05378f31447047f8ee61db799401c0b157ed24ef811a1a0')
 
 package() {
   install -Dm755 bin/mqvpn "${pkgdir}/usr/bin/mqvpn"
