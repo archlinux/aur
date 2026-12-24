@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=open-markdown-lane-bin
-pkgver=0.26.3
+pkgver=0.26.4
 pkgrel=1
 pkgdesc="Local-first Markdown editor with live rendering and lossless source editing"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source_x86_64=(
   "${_deb}::${url}/releases/download/v${pkgver}/${_deb}"
   "LICENSE::${url}/raw/v${pkgver}/LICENSE"
 )
-sha256sums_x86_64=('e7c2c10dcabdbc7425e7994cd9a0b1a0ca7c909322954ab73042ecf428461109'
+sha256sums_x86_64=('86834adccf9b106f274192a223c898ae9e0b15dab8b3c4660c04c09bf7c693e0'
                    '5d79448c87c049aae26920a462955ca3c67118b70f596fb907b987d7d892316e')
 noextract=("${_deb}")
 
