@@ -7,7 +7,7 @@
 pkgname=scale_tail
 # For a release, CI's `aur` job (scripts/aur-files.sh) fills in pkgver and the tarball's sha256
 # and writes .SRCINFO; copy that artifact to the AUR repository, and back here.
-pkgver=0.8.3
+pkgver=0.8.4
 pkgrel=1
 pkgdesc='System-tray control centre for the Tailscale CLI'
 arch=(x86_64 aarch64)
@@ -26,7 +26,7 @@ optdepends=('libnotify: notifications (notify-send)'
 options=(!lto !debug)
 install=scale_tail.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('17165fbca13fc76c5a7b6bffd71d30bf72d43feb1c5674c56df40fd613016dfa')
+sha256sums=('a53ba40e1e9367ec3de3907e38cf4cec27a2c8ffe28aac5d5feb77f1daa5adef')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
