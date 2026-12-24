@@ -1,6 +1,6 @@
 pkgbase = proton-gallery-bin
 	pkgdesc = Unofficial Proton Photos and Drive gallery with a native photo and video viewer (binaries)
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-gallery
 	arch = x86_64
@@ -32,12 +32,12 @@ pkgbase = proton-gallery-bin
 	optdepends = ttf-dejavu: fallback fonts for the desktop interface
 	optdepends = gst-plugin-va: hardware video decoding
 	optdepends = gst-plugins-ugly: older video formats
-	provides = proton-gallery=0.11.0
+	provides = proton-gallery=0.11.1
 	conflicts = proton-gallery
 	conflicts = proton-gallery-git
 	options = !strip
 	options = !debug
-	source = proton-gallery_0.11.0-1_amd64.deb::https://github.com/narrrl/proton-gallery/releases/download/v0.11.0/proton-gallery_0.11.0-1_amd64.deb
-	sha256sums = fac0b70b1aae175f4a3ca1305f8b756b40636e4ed08cfe80f8bc1fc631606686
+	source = proton-gallery_0.11.1-1_amd64.deb::https://github.com/narrrl/proton-gallery/releases/download/v0.11.1/proton-gallery_0.11.1-1_amd64.deb
+	sha256sums = 56a740ff93fb73369f99ffd100239daf3ebc98704b2c27599df46fd0b045219c
 
 pkgname = proton-gallery-bin
