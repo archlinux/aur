@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=nemo-speech-cuda-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Native speech recognition, synthesis, and translation with CUDA support'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ conflicts=('nemo-speech')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/nemo-speech-${pkgver}-linux-x86_64-cuda.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/nemo-speech-${pkgver}-linux-aarch64-cuda12.tar.gz")
-sha256sums_x86_64=('b9e5e436bb0e1b1958f1a1ddaacf99f68631f0dde7cfb11ecba33464b4f6396a')
-sha256sums_aarch64=('d4b4c4af04e58ccad2cd1c6aa5077051469b48a33ea8a6bc75e6739f8998a2ae')
+sha256sums_x86_64=('09197f337c7b9c93fc1c107f558e2cf49a0828ddd233aac4d26389fd1e0bd399')
+sha256sums_aarch64=('fa81919cd44d61cf861b44273048d67e0b0a73c1617a39655f586f87b057784a')
 
 package() {
 	# Keep the upstream layout and private libraries together for relative RPATHs.
