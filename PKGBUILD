@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=paastacode-bin
-pkgver=0.3.0beta.1
+pkgver=0.3.0beta.4
 _pkgver=${pkgver/beta/-beta}
 pkgrel=1
 pkgdesc="Persian coding agent for the terminal and the browser, based on OpenCode"
@@ -16,8 +16,8 @@ conflicts=('paastacode')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${_pkgver}/PaastaCode-${_pkgver}-linux-x64.tar.gz")
 source_aarch64=("${url}/releases/download/v${_pkgver}/PaastaCode-${_pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('3ec2f34756d3da55e3a757770460e8a5e0bd3ea0e4b7d2ee7c26e8bdd6f0de89')
-sha256sums_aarch64=('8fc9308259e675814bbc72e5e29a074d7771639791e8f9f5887f655cd4e6f556')
+sha256sums_x86_64=('99c37fe3111a2caab55491a346d639cd75cee3ec185374b9b7f4449b3ec1e294')
+sha256sums_aarch64=('6770c17faf53ed3492892bcac718766e21d3cae113ced4af813c9a9a2473e056')
 
 package() {
   local _src="PaastaCode-${_pkgver}-linux-x64"
