@@ -17,7 +17,7 @@ url="https://www.mozilla.org/${_lang}/${_name}/${_channel}"
 # Apparently there is an alternate URL - https://archive.mozilla.org/pub/
 _base_url="https://ftp.mozilla.org/pub/${_name}/${_channel}"
 _version=164.0a1
-_build_id_raw=20261224093746
+_build_id_raw=20261224190353
 declare -A _build_id
 _build_id=(
   [year]="${_build_id_raw:0:4}"
@@ -30,7 +30,7 @@ _build_id=(
   [time]="${_build_id_raw:8:6}"
 )
 
-pkgver=164.0a1.20261224.093746
+pkgver=164.0a1.20261224.190353
 
 pkgrel=1
 
@@ -78,9 +78,9 @@ source_aarch64=(
 
 sha512sums=('320659477fc3319db4b73492aa6ce39c3a5dbc4ab8adc27440cb1e7ab69dad2cea83a57d7cd77eebfe833fb8a48c7e021bdca851f1be4840fae292afdba96664'
             '5ed67bde39175d4d10d50ba5b12063961e725e94948eadb354c0588b30d3f97d2178b66c1af466a6e7bd208ab694227a1391c4141f88d3da1a1178454eba5308')
-sha512sums_x86_64=('b0d007fe389aff5ee2f6648ab05369d1ac213001c6df212d81ea18566eed4b26c1bb8bc86c5f7a6aebe5d977a3e98141d09584946baaf390e19e2df03cab2f85'
+sha512sums_x86_64=('1a43f4d4a2b184b7cc55a32a27c3fa04c764de5f673c3efb35ec0ff4afdc8d1f71f2819299fd4c1cb6c5869e50801d578cbd02003a02c0e638d1c160b2d0efd0'
                    'SKIP')
-sha512sums_aarch64=('72d9d11c6fef910ad107ff2476cac29406eb7586a7570adf40a561d6c3aa4d4ca1c87fd73b7a97f2d4e444cac85ad2cc7e0d35c7cf2b4672800c34c3d66f3d7a'
+sha512sums_aarch64=('320cd01ca39aeb8c1a6c7f11c2ac20813da52c0bda178b3c18d576829cf2cd5e1bd06987d85568ef957c49255db0f17a55c78757116aedf56570b126dca01121'
                     'SKIP')
 
 validpgpkeys=('14F26682D0916CDD81E37B6D61B7B526D98F0353') # Mozilla’s GnuPG release key
