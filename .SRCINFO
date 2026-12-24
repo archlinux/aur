@@ -28,6 +28,6 @@ pkgbase = zapret-zen-beta-bin
 	options = !strip
 	options = !debug
 	source = zapret-zen-beta-bin-3.1b14.tar.gz::https://github.com/peshk0v/Zapret-Zen/releases/download/3.1b14/zapret-zen-v3.1b14-linux-x86_64.tar.gz
-	sha256sums = 788b5c2020cbc940e9ee79d7788eedbad606ca238a732d053939d084e5a302ee
+	sha256sums = fa00e33ab99210827be9d95271e42003ac6f3f540d88b6fcaa196e42b8d59876
 
 pkgname = zapret-zen-beta-bin
