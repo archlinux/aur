@@ -1,0 +1,4 @@
+post_install() {
+  echo 'For Omarchy, install grim, wtype, wlrctl and xorg-xwayland.'
+  echo 'Review /usr/share/doc/opensky/omarchy/opensky.lua for shortcuts and window rules.'
+}
