@@ -1,6 +1,6 @@
 pkgname=buzz-appimage
 pkgver=0.5.30
-pkgrel=3
+pkgrel=4
 pkgdesc="Self-hostable workspace where humans and AI agents build together, on a relay you own"
 arch=(x86_64)
 url="https://github.com/block/buzz"
@@ -11,7 +11,7 @@ options=(!strip !debug)
 conflicts=("buzz-bin" "buzz-git" "buzz-desktop-git")
 
 _appimage="Buzz_${pkgver}_amd64.AppImage"
-source=("${_appimage}::https://github.com/block/buzz/releases/download/desktop-v0.5.30/Buzz_0.5.30_amd64.AppImage")
+source=("${url}/releases/download/desktop-v${pkgver}/${_appimage}")
 sha256sums=('00065cd75d1340f0ee7066a680e5208a6957c389a3aaecc182f4f073aa16cd9a')
 noextract=("${_appimage}")
 
