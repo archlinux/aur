@@ -2,7 +2,7 @@
 
 pkgname=mailcraft-bin
 _pkgname=mailcraft
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc='Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -85,6 +85,10 @@ depends=(
 # Printing runs CUPS's lp and lpstat, which come with cups, not with
 # libcups; Save as PDF needs neither. GNOME Online Accounts is asked
 # over D-Bus, with no GNOME library.
+# The keys of the encrypted mailbox (File > Info > Encryption, off by
+# default) and of the private part of the settings are kept in the
+# Secret Service: without one, MailCraft refuses to encrypt the mailbox
+# and leaves the settings in plain text.
 # The scripts the bundled fonts lack come from system fonts that
 # MailCraft looks up by file name, without fontconfig (FALLBACK_FACES
 # in crates/engine/src/system_fonts.rs), on screen and in print: any
@@ -100,7 +104,7 @@ optdepends=(
   'noto-fonts: Hebrew and Georgian interface, Arabic, Thai and Devanagari text'
   'noto-fonts-cjk: Japanese interface, Chinese, Japanese and Korean text'
   'opensc: S/MIME keys on smart cards and USB tokens (PKCS#11)'
-  'org.freedesktop.secrets: remember sign-ins between sessions (e.g. gnome-keyring)'
+  'org.freedesktop.secrets: remember sign-ins, encrypt the mailbox and private settings (e.g. gnome-keyring)'
   'pdfcraft: preview PDF attachments (off by default)'
   'photocraft: preview image attachments (off by default)'
   'shared-mime-info: tell attachment kinds apart, needed to open them'
@@ -130,8 +134,8 @@ sha256sums=('262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             '4df00358549b17eddf9297178ab3ec1475f62da3cf11b0fb1fd400203c7f0e17'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('d2330f50b41c6a86dd2c4fad7f422b3bc2dd233a89122213e8735b27c33e0a70')
-sha256sums_aarch64=('96486382aef08d1749c753c3205d249101b8fd94059f947ffb95b12c382c9133')
+sha256sums_x86_64=('8f6bfa75e051297578236c586096dfd519d4f5f26c5ac35829190635119fce5e')
+sha256sums_aarch64=('936070b46e5078e203862186d089c5a16298d671d73209ed9a5debfd7f3def97')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
