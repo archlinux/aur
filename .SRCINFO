@@ -1,6 +1,6 @@
 pkgbase = zfontmanager
 	pkgdesc = Cross-platform font manager: live previews, activation toggles, tags and one-click install
-	pkgver = 0.21.1
+	pkgver = 0.21.2
 	pkgrel = 1
 	url = https://github.com/TheHolyOneZ/ZFontManager
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = zfontmanager
 	depends = libgcc
 	depends = webkit2gtk-4.1
 	options = !debug
-	source = zfontmanager-0.21.1.tar.gz::https://github.com/TheHolyOneZ/ZFontManager/archive/refs/tags/v0.21.1.tar.gz
-	sha256sums = e6f1e918c0b269a37db1738fc55ebcfbe4af2392c3919ea8ff61919d2e563b88
+	source = zfontmanager-0.21.2.tar.gz::https://github.com/TheHolyOneZ/ZFontManager/archive/refs/tags/v0.21.2.tar.gz
+	sha256sums = 8a2ed1b31b1b11e1ec34dbdcde7d11bff120e5788098f9244f2e901ad44d733c
 
 pkgname = zfontmanager

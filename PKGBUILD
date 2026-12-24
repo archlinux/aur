@@ -1,7 +1,7 @@
 # Maintainer: Umar Alfarouk <medrivia@gmail.com>
 
 pkgname=zfontmanager
-pkgver=0.21.1
+pkgver=0.21.2
 pkgrel=1
 pkgdesc='Cross-platform font manager: live previews, activation toggles, tags and one-click install'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('alsa-lib' 'dbus' 'gtk3' 'libayatana-appindicator' 'libgcc' 'webkit2gtk
 makedepends=('cargo' 'nodejs' 'pnpm')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/TheHolyOneZ/ZFontManager/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e6f1e918c0b269a37db1738fc55ebcfbe4af2392c3919ea8ff61919d2e563b88')
+sha256sums=('8a2ed1b31b1b11e1ec34dbdcde7d11bff120e5788098f9244f2e901ad44d733c')
 
 _srcname="ZFontManager-$pkgver"
 
