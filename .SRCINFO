@@ -1,6 +1,6 @@
 pkgbase = silkprint-bin
 	pkgdesc = Read Markdown, PDFs, books, and more in your terminal, or typeset them as PDFs
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/hyperb1iss/silkprint
 	arch = x86_64
@@ -10,9 +10,10 @@ pkgbase = silkprint-bin
 	depends = glibc>=2.28
 	provides = silkprint
 	conflicts = silkprint
-	source_x86_64 = silkprint-bin-0.1.0-x86_64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.0/silkprint-linux-amd64.tar.gz
-	sha256sums_x86_64 = 2c7730bdb69c773499376396c3db82708274d43fd74ac887431edae942989b5e
-	source_aarch64 = silkprint-bin-0.1.0-aarch64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.0/silkprint-linux-arm64.tar.gz
-	sha256sums_aarch64 = 3d0566a4af4c23efa80fe6c1ff58e867c69cf4b64c7f0beb310df3dedcd6b6d5
+	options = !debug
+	source_x86_64 = silkprint-bin-0.1.1-x86_64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.1/silkprint-linux-amd64.tar.gz
+	sha256sums_x86_64 = 0ee16e1da9e20b25e1aa5ca495838f53fdc35049917558ee8f712ee3be676d99
+	source_aarch64 = silkprint-bin-0.1.1-aarch64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.1/silkprint-linux-arm64.tar.gz
+	sha256sums_aarch64 = d07478be0e39b7535c3a94b4d330bf610349f0b133bdc7e40263a190e18801c6
 
 pkgname = silkprint-bin
