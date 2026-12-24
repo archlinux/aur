@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=droast-bin
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='Dockerfile linter that actually has opinions (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -20,11 +20,11 @@ source=("droast-${pkgver}-README.md::${_raw}/README.md"
         "droast-${pkgver}-LICENSE::${_raw}/LICENSE")
 source_x86_64=("droast-${pkgver}-linux-x86_64::${_release}/droast-linux-x86_64")
 source_aarch64=("droast-${pkgver}-linux-aarch64::${_release}/droast-linux-arm64")
-sha256sums=('118b8275166ffa66596d2c1d44c564f2503c44aed14f8d2a8f4d8b91f13f15f2'
-            '34c0eb70037eeb70d6c972e2fdc47be563d0fa1324f736fe6660d3080c332d69'
+sha256sums=('16fa0ce692fb0cb7804f71e786cf00bb2086b570c44083d896d52e97766682e0'
+            '46ea73e83d136e6400dfb26f48c7de0cd84e36c0c5c0b7da5455e49baa0654a7'
             '08484cbe91feba3ffef6b5c8948a03dabaeb98f9f8d2beeefc0482e128af6fdf')
-sha256sums_x86_64=('0bc75a11d1b26a6fcd6848546b390ef2ae30efa49ee47a30702c27da529bd130')
-sha256sums_aarch64=('3faf6695f5f9f3923290b98ff114ab0f1ad274e58ea3136dde59451cc159be41')
+sha256sums_x86_64=('57a5756718423fe3346e4db7aaf324291e4e336819a2f221070b4936b011a4de')
+sha256sums_aarch64=('cc360b29e43cb0de046cfa3230b6ebb4f5234b62e0d21acc853896cb5d9991cf')
 
 build() {
   install -m755 "droast-${pkgver}-linux-${CARCH}" droast
