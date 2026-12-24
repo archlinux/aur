@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="usbguard-gui"
-pkgver=0.2.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Desktop interface for USBGuard: see and control which USB devices may connect"
 
@@ -32,7 +32,7 @@ optdepends=('polkit: authorization prompts for changes')
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tgz::${_url_github}/archive/${_git_version}.tar.gz")
-sha256sums=('80225441e45924f39a7570566af3e590f605dd4746fc5581b401b85fb215fa18')
+sha256sums=('48d81239a2f1a2f44020fb18904fd0378a86c33908a0ac0a9a36cf327307be7b')
 
 prepare() {
 	cd "${_git_name}-${_git_version#v}" || exit
