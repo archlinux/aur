@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=waypointer
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A tiny hand on a stick that points at things on your screen"
 arch=('x86_64' 'aarch64')
@@ -17,17 +17,19 @@ optdepends=('kwin: shortcuts, Alt and Shift, and panels that stay usable on KDE 
             'xdg-desktop-portal: picking the picture for your own hand')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('278cdfb56fa5bf718aa6cc7aac81df519e22544fa674e380f74ca70943b52328')
+sha256sums=('d354420768d3aa984f013b95fe8741366101a4d6c67450854d84dd03a1eaf41d')
+# GitHub names the folder after the repo, which is spelled Waypointer
+_srcname="Waypointer-${pkgver}"
 
 prepare() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
@@ -35,7 +37,7 @@ build() {
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   # Upstream's Makefile: the binary, the hands and sounds, the icons, the
   # desktop file, the README and the license.
