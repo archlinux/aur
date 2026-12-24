@@ -1,7 +1,7 @@
 # Maintainer: Nico Jensch <root at dr460nf1r3 dot org>
 
 pkgname=qhostty
-pkgver=1.4.0_qhostty2
+pkgver=1.4.0_qhostty3
 pkgrel=1
 pkgdesc='Native Qt 6 frontend for the Ghostty terminal core'
 arch=(x86_64 aarch64)
@@ -45,7 +45,7 @@ optdepends=('kio-extras: image previews'
 provides=(ghostty-terminfo ghostty-shell-integration)
 conflicts=(qhostty-git ghostty ghostty-terminfo ghostty-shell-integration)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/${pkgver/_/-}.tar.gz")
-sha256sums=('301cfc6b089c7b9a81dabc226d3e67e8b2044946f46ce798ca64a794aa6e8bff')
+sha256sums=('222f07251c6d39e6504139b97b57c1892dd1b88ef5962e59e17cc50fa89c4520')
 
 _pkgsrc="$pkgname-${pkgver/_/-}"
 
