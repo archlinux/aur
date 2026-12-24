@@ -1,14 +1,14 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=sem-bin
 pkgver=0.30.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Semantic version control CLI — entity-level diff, blame, graph, and impact analysis via tree-sitter'
 arch=('x86_64')
 url='https://ataraxy-labs.github.io/sem/'
 license=('Apache-2.0' 'MIT')
 provides=('sem')
 conflicts=('sem')
-depends=('gcc-libs' 'glibc' 'openssl' 'zlib')
+depends=('libgcc' 'glibc' 'openssl' 'zlib')
 options=('!debug')
 source_x86_64=("sem-${pkgver}-x86_64.tar.gz::https://github.com/Ataraxy-Labs/sem/releases/download/v${pkgver}/sem-linux-x86_64.tar.gz"
                "LICENSE-APACHE-${pkgver}::https://raw.githubusercontent.com/Ataraxy-Labs/sem/v${pkgver}/LICENSE-APACHE"
