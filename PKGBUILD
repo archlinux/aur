@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=shutr-git
-pkgver=r7.g946239b
+pkgver=0.1.0.r0.g946239b
 pkgrel=1
 pkgdesc='Fast screenshot tool for Hyprland'
 arch=('x86_64')
