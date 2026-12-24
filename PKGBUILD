@@ -16,7 +16,7 @@
 
 pkgname=xpcog
 pkgver=5.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Audio player for the formats other players do not open"
 arch=('x86_64')
 url="https://cog.losno.co/xpcog"
@@ -35,7 +35,7 @@ license=('GPL-3.0-or-later')
 # substituted, vcpkg builds them static, and they end up inside the executable
 # rather than beside it.
 depends=(
-  'gtk4' 'libadwaita' 'libsecret' 'glib2' 'gcc-libs'
+  'gtk4' 'libadwaita' 'libsecret' 'glib2' 'libgcc' 'libgomp' 'libstdc++'
   'ffmpeg' 'taglib' 'sqlite' 'libopenmpt' 'libgme' 'libarchive'
   'curl' 'opusfile' 'wavpack' 'libsoxr' 'rubberband' 'libmpcdec'
   'libsidplayfp' 'hicolor-icon-theme'
