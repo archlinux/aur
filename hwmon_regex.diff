@@ -1,0 +1,11 @@
+--- a/amdgpu_fan/lib/amdgpu.py	2026-05-28 16:58:43.000000000 +0200
++++ b/amdgpu_fan/lib/amdgpu.py	2026-12-24 14:55:43.226929629 +0100
+@@ -8,7 +8,7 @@
+ 
+ 
+ class Card:
+-    HWMON_REGEX = r'^hwmon\d$'
++    HWMON_REGEX = r'^hwmon\d+$'
+ 
+     def __init__(self, card_identifier):
+         self._identifier = card_identifier

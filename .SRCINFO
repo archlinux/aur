@@ -1,7 +1,7 @@
 pkgbase = amdgpu-fan
 	pkgdesc = Fan controller for AMD graphics cards running the amdgpu driver
 	pkgver = 0.0.24.r2.4dda773eb8
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/chestm007/amdgpu-fan
 	arch = any
@@ -14,6 +14,8 @@ pkgbase = amdgpu-fan
 	depends = python-numpy
 	depends = python-yaml
 	source = https://github.com/chestm007/amdgpu-fan/archive/4dda773eb8aba10f853a8706a9009bda434b56e9.tar.gz
+	source = hwmon_regex.diff
 	sha256sums = 961316cb3e19dd76b68d34379eb558cf332b9677a8d27630570c950d2c84d52e
+	sha256sums = ad5ee95fb4347065e711233a290543c5dded4eb3ca48c997343c727b7d4fbaa4
 
 pkgname = amdgpu-fan
