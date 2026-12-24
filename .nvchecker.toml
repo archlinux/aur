@@ -1,0 +1,5 @@
+[cajonera-bin]
+source = "github"
+github = "javicordero/cajonera"
+use_latest_release = true
+prefix = "v"

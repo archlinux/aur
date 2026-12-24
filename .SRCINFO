@@ -1,0 +1,25 @@
+pkgbase = cajonera-bin
+	pkgdesc = My file explorer: fast, lightweight and modern
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/javicordero/cajonera
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = glib2
+	depends = gstreamer
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	depends = xdg-desktop-portal
+	depends = hicolor-icon-theme
+	provides = cajonera
+	conflicts = cajonera
+	options = !strip
+	source = README-0.5.1.md::https://raw.githubusercontent.com/javicordero/cajonera/v0.5.1/README.md
+	sha256sums = 2822d44be644d126bf6a5101c54eb0cbbab9435be202461eb7c6c582fcda05c5
+	source_x86_64 = cajonera-x86_64-0.5.1.tgz::https://github.com/javicordero/cajonera/releases/download/v0.5.1/Cajonera-0.5.1-x86_64.tar.gz
+	sha256sums_x86_64 = 4f33c04341f74014d40d40965cd9a1df837fb0254e4c2c80ceeaa8331469bf58
+
+pkgname = cajonera-bin
