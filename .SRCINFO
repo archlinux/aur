@@ -1,0 +1,20 @@
+pkgbase = lendle-bin
+	pkgdesc = Borrow checker for C (prebuilt)
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://lendle.cgull.org
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = patchelf
+	depends = glibc
+	provides = lendle
+	conflicts = lendle
+	options = !strip
+	options = !debug
+	source_x86_64 = lendle-0.1.5-linux-amd64.tar.gz::https://github.com/matthewp/lendle/releases/download/v0.1.5/lendle-linux-amd64.tar.gz
+	sha256sums_x86_64 = dc07830f39cd469df888510e537e38185dde38c1117a078d88a1cb11c557010d
+	source_aarch64 = lendle-0.1.5-linux-arm64.tar.gz::https://github.com/matthewp/lendle/releases/download/v0.1.5/lendle-linux-arm64.tar.gz
+	sha256sums_aarch64 = efbe35cb24d2a50f33f432adb87dd7dc68e66080720b0954301605b93ddee217
+
+pkgname = lendle-bin
