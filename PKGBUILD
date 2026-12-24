@@ -9,7 +9,7 @@
 # (macOS), let's follow suit
 pkgname=git-pkgs-forge
 _cmdname=forge
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='CLI for working with git forges (GitHub, GitLab, Gitea/Forgejo, Bitbucket Cloud, Gerrit, Tangled)'
 arch=(x86_64)
@@ -18,7 +18,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('eb3b7ba99ed4e459aa10df347bb95f782106062816833a157a3c2f62a96a4d20')
+sha256sums=('f2e11aa71109423b132be2b3a3bc51a63b3364db6e62640a365c27e5785b9136')
 
 build() {
   cd "$_cmdname-$pkgver"
