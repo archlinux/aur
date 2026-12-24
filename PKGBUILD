@@ -2,7 +2,7 @@
 
 pkgname=screen-relay
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Stream a desktop to a browser, and drive it from a CLI, an HTTP API, or a Node SDK"
 arch=('x86_64')
 url="https://screen-relay.dev"
@@ -11,7 +11,7 @@ url="https://screen-relay.dev"
 license=('Apache-2.0' 'GPL-3.0-only')
 # xorg-server-xvfb and xorg-xauth are run, not linked: they give a session its display.
 depends=('nodejs' 'x264' 'libwebsockets' 'wayland' 'libxkbcommon'
-         'libx11' 'libxext' 'libxdamage' 'libxfixes' 'libxtst' 'zlib' 'gcc-libs'
+         'libx11' 'libxext' 'libxdamage' 'libxfixes' 'libxtst' 'zlib' 'libgcc' 'libstdc++'
          'xorg-server-xvfb' 'xorg-xauth')
 makedepends=('npm')
 optdepends=('xprop: inspect the desktop windows a session starts'
