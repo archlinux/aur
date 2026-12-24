@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=hodl-bin
 _pkgname=hodl
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Light crypto wallet for the terminal (binary release)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("hodl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v${pkgver}/hodl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hodl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hodl/releases/download/v${pkgver}/hodl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('8ab4e1d8927e4d2d7944a84692d358a021f5bc44a8139e701819ba0f05ecef31')
-sha256sums_aarch64=('f3d892d4a8f4c472d4ead0290d8efa6d7a0492bea723a97ac2cf5b082f6ea073')
+sha256sums_x86_64=('061a020395f5f420f32a92463d41cd626c19b3b6ef0740ab117a2cba20531a26')
+sha256sums_aarch64=('91186b3f1ed4529841f929f3b6987596edf6466225cebafde1ef71a226bacb7b')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
