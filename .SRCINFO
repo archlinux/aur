@@ -1,8 +1,8 @@
 pkgbase = gazan
 	pkgdesc = Browse, upload, download and manage cloud files with a GTK4 interface
 	pkgver = 0.6.0
-	pkgrel = 1
-	url = https://codeberg.org/subhangadirli/gazan
+	pkgrel = 2
+	url = https://github.com/subhangadirli/gazan
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = python-build
@@ -14,7 +14,7 @@ pkgbase = gazan
 	depends = libadwaita
 	depends = rsync
 	depends = python-gobject
-	source = gazan-0.6.0.tar.gz::https://codeberg.org/subhangadirli/gazan/archive/v0.6.0.tar.gz
-	sha256sums = 174f708dc83a1f3f563d3850fd75b018ea5a14a3eca70b5f93cde7b4f02e72fa
+	source = gazan-0.6.0.tar.gz::https://github.com/subhangadirli/gazan/archive/v0.6.0.tar.gz
+	sha256sums = fcd1b5f3dddf052154b82cd639459e6a69f7d3a91023d9860fde240245e4f7e4
 
 pkgname = gazan

@@ -1,4 +1,4 @@
 [gazan]
 source="git"
-git="https://codeberg.org/subhangadirli/gazan"
+git="https://github.com/subhangadirli/gazan"
 prefix="v"
