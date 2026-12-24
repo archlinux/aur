@@ -1,6 +1,6 @@
 # Maintainer: israrkhan-cys 7israr.work@gmail.com
 pkgname=radiq
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A weapon-select-wheel-style radial application launcher for Hyprland"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'layer-shell-qt' 'hyprland')
 makedepends=('cmake' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/israrkhan-cys/radiq/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e471fc2cd5df4851cb329f4d0ff56a1b5025a183447cadc8e68acffb89ec9a2d')
+sha256sums=('4034df08574257ae4273f152d7465b0088c8f8bc23f25755c400a5d98d042808')
 
 build() {
   cd "$pkgname-$pkgver"
