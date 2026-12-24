@@ -7,7 +7,7 @@
 ## GPG key: https://github.com/jsirois.gpg
 
 pkgname=python-pex
-pkgver=2.109.4
+pkgver=2.109.5
 pkgrel=1
 arch=(any)
 pkgdesc='Generates executable Python environments'
@@ -21,7 +21,7 @@ provides=(pex)
 replaces=(pex)
 source=("$pkgname::git+https://github.com/pex-tool/pex#tag=v$pkgver?signed")
 validpgpkeys=(A1FE765B15233EAD18FA6ABB93E55CB567B5C626)
-sha256sums=('5f8ac859b755bb6b4e0bc4f731933f02f307ee459c0e088e4ff8041741f87b04')
+sha256sums=('574f4de7928a2509c579dab7f807e8d921c457526ccfd26af0f0ebcf063ea4b5')
 
 build() {
     cd "$pkgname"
