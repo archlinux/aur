@@ -3,7 +3,7 @@
 # `markview` builds the same program from source. Both install the same files,
 # so they conflict with each other.
 pkgname=markview-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='A fast, native Markdown reader with publication-quality typography.'
 arch=('x86_64' 'aarch64')
@@ -49,11 +49,11 @@ source_aarch64=(
 	"$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/markview-aarch64-unknown-linux-gnu.tar.gz"
 )
 sha256sums=(
-	'dd4dabfb9c68fc1b4ac0a2c6e78bd4b86ad953ff3aa86e7841868d3524bf7152'
+	'dd08af719161bb1ab8938768106060979381c2ad218e1dfd56ee12d50823367c'
 	'c2b54efc155e407495127927cabafb92b369a4ead7e1a04d8246f9939bf280b0'
 )
-sha256sums_x86_64=('a78170b81840b31e7ee6b602105e68909b66c91518c5e254c9db88d3782a95cb')
-sha256sums_aarch64=('d53b972e709ab03db3b2431599932a77db905f15285075fe4249d9d79606b5e8')
+sha256sums_x86_64=('7a7a09844fe79a247fa19bf69c7d6fa0777695e27fc9f72e1700f3ad12b5d78f')
+sha256sums_aarch64=('8170c9e6d244ab6e831884b12753bfb3547f5860ce40adf70f177bca2564f1c6')
 
 prepare() {
 	local src="$srcdir/markview-$pkgver"
