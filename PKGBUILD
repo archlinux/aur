@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=biomcp-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Biomedical data access for AI agents over MCP"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/genomon
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/biomcp-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/biomcp-linux-arm64.tar.gz")
 sha256sums=('43e30dabe7cb514a503d355d31ad1afc15f4326035fd227d200d84e3cc507404')
-sha256sums_x86_64=('a8fec36971fed3715ef7ad864d9cf1006422231121e74e79dc8b925678eaf976')
-sha256sums_aarch64=('828906cb4eb5dae53b0116a4027837fa82fd69779bf7eabcfa42675c62b7de34')
+sha256sums_x86_64=('5cd41ea37b9461db3dcc334560c484c8dd17dd893fb6dc251afa8b0baec93414')
+sha256sums_aarch64=('2ace0d0f63435f33353db65de69d5fb2b618e33b9a4bec2c771c3985c12cf726')
 
 package() {
   install -Dm755 "biomcp" "${pkgdir}/usr/bin/biomcp"
