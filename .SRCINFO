@@ -1,6 +1,6 @@
 pkgbase = noon-commander
 	pkgdesc = Two-panel terminal file manager where SFTP hosts work just like the local disk
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/noon-commander/noon-commander
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = noon-commander
 	optdepends = zoxide: jump to frequent directories (g z)
 	options = !debug
 	options = !lto
-	source = noon-commander-0.4.0.tar.gz::https://github.com/noon-commander/noon-commander/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = d87e3655abde2465bbadbec5e4273e0e6d40cbd1070a29d0a2caee6d747645bb
+	source = noon-commander-0.5.0.tar.gz::https://github.com/noon-commander/noon-commander/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 3edc56bb0b2be44f671c1a0474d585a7665749318ecb5820117a53ff35285e37
 
 pkgname = noon-commander

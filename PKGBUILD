@@ -4,7 +4,7 @@
 # PKGBUILD in the AUR.
 
 pkgname=noon-commander
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Two-panel terminal file manager where SFTP hosts work just like the local disk'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=(
 # the Rust code alone, since Cargo.toml asks rustc for LTO itself.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d87e3655abde2465bbadbec5e4273e0e6d40cbd1070a29d0a2caee6d747645bb')
+sha256sums=('3edc56bb0b2be44f671c1a0474d585a7665749318ecb5820117a53ff35285e37')
 
 prepare() {
   cd "$pkgname-$pkgver"
