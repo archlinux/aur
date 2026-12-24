@@ -1,14 +1,14 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=telemt-bin
 pkgver=3.5.17
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='MTProxy for Telegram on Rust + Tokio'
 arch=('x86_64' 'aarch64')
 url='https://github.com/telemt/telemt'
 license=('LicenseRef-TELEMT-Public-License-3')
 install=telemt-bin.install
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 optdepends=(
     'nginx: when using nginx as reverse proxy'
     'caddy: when using caddy as reverse proxy'
