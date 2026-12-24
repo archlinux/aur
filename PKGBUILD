@@ -1,6 +1,6 @@
 # Maintainer: Stefanie Jane <stef@hyperbliss.tech>
 pkgname=silkprint-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Read Markdown, PDFs, books, and more in your terminal, or typeset them as PDFs"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/silkprint-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/silkprint-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('0ee16e1da9e20b25e1aa5ca495838f53fdc35049917558ee8f712ee3be676d99')
-sha256sums_aarch64=('d07478be0e39b7535c3a94b4d330bf610349f0b133bdc7e40263a190e18801c6')
+sha256sums_x86_64=('0b488cae694370f0b23ed4faf8ea87f4415255c3b0a09f6344c8b83dfca29f5d')
+sha256sums_aarch64=('f06092f2fe1a5474a31593ec7ace6dc64367ae53508280e7e1e0ca05322a67f6')
 
 package() {
     cd silkprint-linux-*/
