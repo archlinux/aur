@@ -1,6 +1,6 @@
 pkgbase = soroi-lookout
 	pkgdesc = A fast, good-looking system monitor with Rosé Pine themes, an htop replacement with a GUI
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-lookout
 	depends = libxrandr
 	conflicts = lookout
 	replaces = lookout
-	source = soroi-lookout-0.7.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lookout-v0.7.0.tar.gz
-	sha256sums = 36902b564598a57b07452de04b9a2e6efa24f80ca4c81c46d1fa8f1499eec443
+	source = soroi-lookout-0.8.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lookout-v0.8.0.tar.gz
+	sha256sums = 14f7ec8f7010e0905d3760ddbd46f286662393855dcb3d7d385fc72bc615a642
 
 pkgname = soroi-lookout
