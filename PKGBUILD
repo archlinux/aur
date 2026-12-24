@@ -21,7 +21,7 @@
 #   ADB and the Android emulator are not bundled; the app defaults to ~/Library/Android/sdk/platform-tools and lets you change the path in Settings. Install android-tools for adb.
 #   The upstream deb registers its desktop entry per user with xdg-desktop-menu; this package installs it system-wide in /usr/share/applications instead.
 pkgname='adbugger-bin'
-pkgver='1.3.0'
+pkgver='1.3.1'
 pkgrel=1
 pkgdesc='Cross-platform toolkit for debugging and QA on Android devices and emulators'
 arch=('x86_64')
@@ -35,9 +35,9 @@ conflicts=('adbugger')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('ADBugger-1.3.0.deb::https://github.com/Pulimet/ADBugger/releases/download/v1.3.0/ADBugger-1.3.0.deb')
-sha256sums=('989446adac74844367ec0811963950ba73d1d1388400d239c97bf2e3741048d2')
-noextract=('ADBugger-1.3.0.deb')
+source=('ADBugger-1.3.1.deb::https://github.com/Pulimet/ADBugger/releases/download/v1.3.1/ADBugger-1.3.1.deb')
+sha256sums=('06865d27f03327888a27486f560338e09300d976148e0a7d7f9a9fe0b2a21b05')
+noextract=('ADBugger-1.3.1.deb')
 
 prepare() {
 cd "$srcdir"

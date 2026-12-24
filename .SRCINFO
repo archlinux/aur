@@ -1,6 +1,6 @@
 pkgbase = adbugger-bin
 	pkgdesc = Cross-platform toolkit for debugging and QA on Android devices and emulators
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/Pulimet/ADBugger
 	arch = x86_64
@@ -29,10 +29,10 @@ pkgbase = adbugger-bin
 	optdepends = android-tools: adb for connecting to devices and emulators
 	provides = adbugger
 	conflicts = adbugger
-	noextract = ADBugger-1.3.0.deb
+	noextract = ADBugger-1.3.1.deb
 	options = !strip
 	options = !debug
-	source = ADBugger-1.3.0.deb::https://github.com/Pulimet/ADBugger/releases/download/v1.3.0/ADBugger-1.3.0.deb
-	sha256sums = 989446adac74844367ec0811963950ba73d1d1388400d239c97bf2e3741048d2
+	source = ADBugger-1.3.1.deb::https://github.com/Pulimet/ADBugger/releases/download/v1.3.1/ADBugger-1.3.1.deb
+	sha256sums = 06865d27f03327888a27486f560338e09300d976148e0a7d7f9a9fe0b2a21b05
 
 pkgname = adbugger-bin
