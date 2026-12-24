@@ -1,6 +1,6 @@
 pkgbase = updo-bin
 	pkgdesc = Uptime monitoring CLI tool with alerting and advanced settings
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Owloops/updo
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = updo-bin
 	depends = glibc
 	provides = updo
 	conflicts = updo
-	source = LICENSE-0.6.2::https://raw.githubusercontent.com/Owloops/updo/v0.6.2/LICENSE
-	source = README-0.6.2.md::https://raw.githubusercontent.com/Owloops/updo/v0.6.2/README.md
+	source = LICENSE-0.6.3::https://raw.githubusercontent.com/Owloops/updo/v0.6.3/LICENSE
+	source = README-0.6.3.md::https://raw.githubusercontent.com/Owloops/updo/v0.6.3/README.md
 	sha256sums = c4bb03bd6f1bc39a9a068700598796514a826d115a8a10c5d3fb9593ccbda18e
 	sha256sums = d52b25cc87dbb57b076c41de45b2119a827ac6f66f30e6df7049371aafbdc205
-	source_x86_64 = updo-x86_64-0.6.2::https://github.com/Owloops/updo/releases/download/v0.6.2/updo_Linux_x86_64
-	sha256sums_x86_64 = 2111ef934972585d833a3ab4ace9abd8549c5625cc6377b5fb5e2d8c53bfc5fb
-	source_aarch64 = updo-aarch64-0.6.2::https://github.com/Owloops/updo/releases/download/v0.6.2/updo_Linux_arm64
-	sha256sums_aarch64 = b08872a4c4cc3bae6cc90b96a6bd213b4c48192cd1e1bde1e88d1bcb1c3949d6
+	source_x86_64 = updo-x86_64-0.6.3::https://github.com/Owloops/updo/releases/download/v0.6.3/updo_Linux_x86_64
+	sha256sums_x86_64 = fc6ebfb27aa6b003ac2040f0289d0f2c587e10cf7fab251ea129d67787980a76
+	source_aarch64 = updo-aarch64-0.6.3::https://github.com/Owloops/updo/releases/download/v0.6.3/updo_Linux_arm64
+	sha256sums_aarch64 = 687fd011c058b6611267c1a568e0345bbe2aa2e4f6e414baf22f0c71bf2d2241
 
 pkgname = updo-bin
