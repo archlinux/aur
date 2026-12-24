@@ -1,0 +1,22 @@
+pkgbase = python-torch-linear-assignment
+	pkgdesc = Batched linear assignment for PyTorch using SciPy and Triton
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ivan-chai/torch-linear-assignment
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-tqdm
+	checkdepends = python-pandas
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-pytorch
+	depends = python-scipy
+	depends = python-triton
+	source = python-torch-linear-assignment-0.1.0.tar.gz::https://github.com/ivan-chai/torch-linear-assignment/archive/refs/tags/0.1.0.tar.gz
+	sha256sums = e4a4806cdc091e9f9fee8651206e5dafad815990402b0f0d0ef80e7ea4fdaa42
+
+pkgname = python-torch-linear-assignment
