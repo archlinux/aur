@@ -18,7 +18,7 @@ pkgrel=1
 # }
 # _pkgver="$(pkgver)"
 
-pkgver=3.8.0
+pkgver=3.9.0
 
 url="https://github.com/SteamClientHomebrew/Millennium"
 arch=('x86_64')
