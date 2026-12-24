@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=qrcode-barcode-scanner-bin
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=1
 pkgdesc='Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ _archive="qrcode-barcode-scanner-cli-$pkgver-$CARCH-unknown-linux-gnu"
 _release="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$pkgver"
 source_x86_64=("$_release/qrcode-barcode-scanner-cli-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_release/qrcode-barcode-scanner-cli-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d462930655c196faaa218048f84ede3a805adab49bc434e77b199f50d775e875')
-sha256sums_aarch64=('eef1c4304606d514175b78db99c20181ca45a90af8eb480956e52cf50f3b52d4')
+sha256sums_x86_64=('e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6')
+sha256sums_aarch64=('9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7')
 
 package() {
   cd "$srcdir/$_archive" || return

@@ -1,6 +1,6 @@
 pkgbase = qrcode-barcode-scanner-bin
 	pkgdesc = Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)
-	pkgver = 0.14.1
+	pkgver = 0.14.2
 	pkgrel = 1
 	url = https://qrcode-ai.com/en-US/qr-code-scanner/cli
 	arch = x86_64
@@ -8,14 +8,14 @@ pkgbase = qrcode-barcode-scanner-bin
 	license = MIT AND Apache-2.0
 	depends = glibc
 	optdepends = jq: pick the text of each code from the JSON report
-	provides = qrcode-barcode-scanner=0.14.1
+	provides = qrcode-barcode-scanner=0.14.2
 	conflicts = qrcode-barcode-scanner
 	conflicts = qrscan
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d462930655c196faaa218048f84ede3a805adab49bc434e77b199f50d775e875
-	source_aarch64 = https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = eef1c4304606d514175b78db99c20181ca45a90af8eb480956e52cf50f3b52d4
+	source_x86_64 = https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6
+	source_aarch64 = https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7
 
 pkgname = qrcode-barcode-scanner-bin
