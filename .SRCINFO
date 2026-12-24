@@ -1,6 +1,6 @@
 pkgbase = claude-code
 	pkgdesc = An agentic coding tool that lives in your terminal
-	pkgver = 2.1.357
+	pkgver = 2.1.358
 	pkgrel = 1
 	url = https://github.com/anthropics/claude-code
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = claude-code
 	options = !strip
 	source = cc-legal::https://code.claude.com/docs/en/legal-and-compliance.md
 	sha256sums = SKIP
-	source_x86_64 = claude-2.1.357-x86_64::https://downloads.claude.ai/claude-code-releases/2.1.357/linux-x64/claude
-	sha256sums_x86_64 = 13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62
-	source_aarch64 = claude-2.1.357-aarch64::https://downloads.claude.ai/claude-code-releases/2.1.357/linux-arm64/claude
-	sha256sums_aarch64 = 24c6673a7169401174a57bda888e38ed27fa0d8823b6214db9c90d907b285754
+	source_x86_64 = claude-2.1.358-x86_64::https://downloads.claude.ai/claude-code-releases/2.1.358/linux-x64/claude
+	sha256sums_x86_64 = b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5
+	source_aarch64 = claude-2.1.358-aarch64::https://downloads.claude.ai/claude-code-releases/2.1.358/linux-arm64/claude
+	sha256sums_aarch64 = 8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401
 
 pkgname = claude-code
