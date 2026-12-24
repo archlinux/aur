@@ -1,6 +1,6 @@
 pkgbase = easytier-gui-bin
 	pkgdesc = A simple, decentralized mesh VPN with WireGuard support.
-	pkgver = 2.6.4
+	pkgver = 2.7.2
 	pkgrel = 1
 	url = https://github.com/EasyTier/EasyTier
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = easytier-gui-bin
 	license = LGPL-3.0-only
 	depends = webkit2gtk-4.1
 	depends = gtk3
-	depends = libappindicator
+	depends = polkit
 	options = !strip
-	source_x86_64 = https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-gui_2.6.4_amd64.deb
-	sha256sums_x86_64 = 0d916a68420adbd4e1cce9c516bbf287c6594b549304d28effdd1eb43632dee5
-	source_aarch64 = https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-gui_2.6.4_arm64.deb
-	sha256sums_aarch64 = 4fcbe014cabb95ae40c0f894e1c0ba7245906f67643b1d4ce51da02738ce4af5
+	source_x86_64 = https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-gui_2.7.2_amd64.deb
+	sha256sums_x86_64 = cf200f33d3ac2f0a03b0f660ba1dbc42aae8ba7a114cc2729099b7ff45db9847
+	source_aarch64 = https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-gui_2.7.2_arm64.deb
+	sha256sums_aarch64 = 7a72dad07ac37460fb2d92a67f993675f2f47cd5d9c429494ca12295f8cb3e2f
 
 pkgname = easytier-gui-bin
