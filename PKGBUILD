@@ -5,7 +5,8 @@
 #      （企业微信 5.0.13.8035-8~rc12，内置私有 Wine 11.20）
 #   2) 修复版 Wine 11.20 模块（已编译好的私有 Wine，直接覆盖 deb 内同名文件）
 #      - winex11.so：C 版进程内取屏（Portal ScreenCast + PipeWire 编入 so）、
-#        最小化到状态栏单击还原/缩小、拒绝授权 1 秒快速重试、托盘 XEmbed/SNI 双后端
+#        最小化到状态栏单击还原/缩小、拒绝授权 1 秒快速重试、托盘 XEmbed/SNI 双后端、
+#        托盘唤回窗口置顶（WM_STATE 恢复 NormalState 时补发 _NET_ACTIVE_WINDOW）
 #      - win32u.so：托盘回调 cursor scope / menu_owner 焦点链路
 #      - explorer.exe（x86_64 / i386）：托盘右键走 WM_WINE_NOTIFYICON，托盘窗口 NOACTIVATE
 #      - combase.dll（x86_64 / i386）：STA 在同步 SendMessage 回调中延迟释放跨进程代理，
@@ -68,7 +69,7 @@ source_x86_64=(
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  '081a3b7dc6886355d91066ad1eda81a040bc7fe1f1c2872cbb58b19acc1f0c5e'
+  '39915622c2571dae183b4dd64c6c5b548d15581dfc4717c66bcf6237f28cc611'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
   '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
