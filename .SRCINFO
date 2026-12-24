@@ -1,0 +1,22 @@
+pkgbase = plasma6-applets-scrivener-targets
+	pkgdesc = Plasma 6 widget showing the targets and writing history of a Scrivener project
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/yaoyaozijing/Plasma-Scrivener
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = kpackage
+	depends = kcmutils
+	depends = ki18n
+	depends = kirigami
+	depends = libplasma
+	depends = qt6-base
+	depends = qt6-declarative
+	optdepends = krunner-scrivener: use its settings to list favorite and recent projects
+	source = Plasma-Scrivener-0.1.0.tar.gz::https://github.com/yaoyaozijing/Plasma-Scrivener/archive/refs/tags/0.1.0.tar.gz
+	sha256sums = 295f076bd9043bf0bb84f0aaa902a63ee120b06abb700f831a174791824536c6
+
+pkgname = plasma6-applets-scrivener-targets
