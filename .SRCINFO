@@ -1,0 +1,27 @@
+pkgbase = mywhisper-bin
+	pkgdesc = Voice dictation with on-device transcription
+	pkgver = 0.9.5
+	pkgrel = 1
+	url = https://github.com/aaronroquefonseca/MyWhisper
+	install = mywhisper.install
+	arch = x86_64
+	license = MIT
+	depends = gtk4>=4.22
+	depends = libadwaita>=1.5
+	depends = gtk4-layer-shell
+	depends = alsa-lib
+	depends = hicolor-icon-theme
+	depends = wl-clipboard
+	depends = wtype
+	depends = libpulse
+	depends = ca-certificates
+	optdepends = gnome-keyring: Secret Service for encrypted settings
+	optdepends = ydotool: optional paste backend (requires ydotoold)
+	optdepends = xclip: optional X11 copy backend
+	optdepends = xdotool: optional X11 paste backend
+	provides = mywhisper
+	conflicts = mywhisper
+	source = https://github.com/aaronroquefonseca/MyWhisper/releases/download/v0.9.5/mywhisper-v0.9.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = e817380f9aa1800d4b4a7b0e0566c9e0a676449e7594f668e069b90c620474fa
+
+pkgname = mywhisper-bin

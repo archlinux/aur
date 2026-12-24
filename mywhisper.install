@@ -1,0 +1,4 @@
+post_install() {
+  echo 'Start dictation now and at every login:'
+  echo '  systemctl --user enable --now mywhisper.service'
+}
