@@ -1,7 +1,7 @@
 # Maintainer: Vaspyyy <lolbautz2 at gmail dot com>
 pkgname=punypdf-bin
 _name=punypdf
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="A fast, quiet PDF, EPUB and Markdown reader (official Linux binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("$_name")
 conflicts=("$_name")
 options=('!strip' '!debug')
 source=("${_name}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_name}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('7bea96c40b0b3fb4d081088a3c12447ae9a8d17925e85e77364695d4c6a56d15')
+sha256sums=('82d80052620516d5b9888a2b7451604bb50af51d4f9e8ed1c05aa1f89a05e14e')
 
 package() {
     local _dir="${srcdir}/${_name}-v${pkgver}-x86_64-unknown-linux-gnu"
