@@ -1,6 +1,6 @@
 pkgbase = nex-bin
 	pkgdesc = Terminal emulator with persistent sessions, tabs, and splits
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/huacnlee/nex
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = nex-bin
 	conflicts = nex-git
 	options = !strip
 	options = !debug
-	source_x86_64 = nex-bin-0.3.1-x86_64.tar.gz::https://github.com/huacnlee/nex/releases/download/v0.3.1/nex-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1a04f83905d0cc0d2d6f77f814a3bdff5407526c2870e32a538046b2a45ff195
+	source_x86_64 = nex-bin-0.4.0-x86_64.tar.gz::https://github.com/huacnlee/nex/releases/download/v0.4.0/nex-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f7d89653c4dce5005624a01c03133b6fed07f601f1dbab86ff8529e499894f1c
 
 pkgname = nex-bin
