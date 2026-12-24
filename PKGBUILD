@@ -2,7 +2,7 @@
 
 pkgname=codex-plus-plus-bin
 _pkgname=codex-plus-plus
-pkgver=2.9.17
+pkgver=2.9.19
 pkgrel=1
 pkgdesc='Codex++ unified desktop manager and local gateway for AI coding agents (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ noextract=(
   "CodexPlusPlus-${pkgver}-linux-x86_64.pkg.tar.zst"
   "CodexPlusPlus-${pkgver}-linux-arm64.deb"
 )
-sha256sums_x86_64=('b10341ea6c1f6fe9bf4393b95345c1bc1377566a66ed4d6ac0ff8ae3615dc40c')
-sha256sums_aarch64=('0da157948a8e912f590c2882bbc96e1530a02eea32c6499d61b2e7d984c28b36')
+sha256sums_x86_64=('8064d02296523f2a140093d1fb39c01e1dc0702e8e8dde6a8f147f29c81c5f2c')
+sha256sums_aarch64=('c78128d6b89d39af6c119d876142fcdff07c53b44f5d7897925b39a07d8ec789')
 
 package() {
   case "${CARCH}" in
