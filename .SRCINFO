@@ -1,0 +1,19 @@
+pkgbase = rustchrome-bin
+	pkgdesc = Small, privacy-first browser in Rust using GTK3 and WebKitGTK (precompiled binary)
+	pkgver = 0.2.5
+	pkgrel = 1
+	url = https://github.com/RustChrome/RustChrome
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	provides = rustchrome
+	conflicts = rustchrome
+	options = !strip
+	options = !debug
+	source = rustchrome-0.2.5-x86_64-linux.tar.gz::https://github.com/RustChrome/RustChrome/releases/download/v0.2.5/rustchrome-0.2.5-x86_64-linux.tar.gz
+	sha256sums = 2eb3520dc68c5b5654c608e4940b362d9c0909833b273acd5fbf6c425c92e0c8
+
+pkgname = rustchrome-bin
