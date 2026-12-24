@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support'
 arch=('x86_64')
@@ -15,8 +15,12 @@ optdepends=('ttf-font: text in SVG images'
             'libheif: AVIF and HEIC images')
 # The AUR package "glint" is another program that also installs /usr/bin/glint.
 conflicts=('glint')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7273209ed4b8ee3f57c306a4d4ea5c10bcad25d1f8d80ada6345359e4b03eb4d')
+# framr has the code shared with markr. Cargo expects it next to glint.
+_framrver=0.1.0
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
+        "framr-$_framrver.tar.gz::${url%/*}/framr/archive/v$_framrver.tar.gz")
+sha256sums=('41491f598af0d77dcade2a615b6c25470209c80f5a2b28547059ba8e32e91a98'
+            '8f88ae7bd2c0695675ce130aca77c883d0c1c71fe629bd68ca4b85c3375adf98')
 
 prepare() {
   cd glint
