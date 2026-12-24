@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 #
 # The package of the AUR for ahk.
 #
@@ -7,19 +7,19 @@
 # https://github.com/danalec/ahk, and the archive is the one the CI builds
 # and smokes.
 pkgname=ahk
-pkgver=0.9.15
+pkgver=0.9.16
 pkgrel=1
 pkgdesc="An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
 arch=('x86_64')
 url="https://github.com/danalec/ahk"
-license=('Apache-2.0')
+license=('AGPL-3.0-only' 'LicenseRef-Commercial')
 depends=('glibc')
 optdepends=('python: the program that draws the windows and the tray of a script' 'python-gobject: the bindings of Python for GTK, for the windows of a script' 'gtk3: the toolkit the windows of a script are drawn with')
 provides=('ahk')
 conflicts=('ahk-git')
 options=('!strip')
 source=("$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v$pkgver/$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz")
-sha256sums=('7fbd89a41d5160147a1bd70c9fd3edc82911828091c678c9dba1168d69cb69b2')
+sha256sums=('1ac0f58039bbb2e59fe5aa6bf8340be99e2a933b766e694d18e87f5ea799475a')
 
 package() {
   cd "$pkgname-v$pkgver-x86_64-linux-gnu"
@@ -35,6 +35,9 @@ package() {
   ln -s ../lib/ahk/ahk "$pkgdir/usr/bin/ahk"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  if [ -f LICENSE-COMMERCIAL ]; then
+    install -Dm644 LICENSE-COMMERCIAL "$pkgdir/usr/share/licenses/$pkgname/LICENSE-COMMERCIAL"
+  fi
   # The icons of the theme: the archive of 0.3.2 has none, and the ones
   # after it carry the set of PNGs that the theme of the desktop takes
   # (`share/icons/hicolor/<size>x<size>/apps/ahk.png`).
