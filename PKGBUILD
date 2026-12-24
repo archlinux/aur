@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=shutr
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Fast screenshot tool for Hyprland'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'hyprland' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('66008224be6be9627d9d3320ddace2f145cce909c0f69d310e6395b77bdfaa3b')
+sha256sums=('5f288157e63a74837e53c13426c8cf797bf22949fa1986aaca94635a16512388')
 
 prepare() {
   cd shutr
