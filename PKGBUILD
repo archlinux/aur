@@ -2,7 +2,7 @@
 # Source-build package. CI (update-packaging.yml) rewrites pkgver/sha256sums.
 
 pkgname=bongo-cat-todo
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Tauri 2 desktop pet cat with a todo list and mail notifier (fork of BongoCat, source build)"
 arch=(x86_64 aarch64)
@@ -29,7 +29,7 @@ conflicts=(bongo-cat-todo-bin bongo-cat-todo-git)
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # sha256sums rewritten by CI at release time.
-sha256sums=('f73808bc65ff09b71bcd34125e8a8a4d75b612e7f3bef6df4163ade7bf5fc672')
+sha256sums=('a2c82ba46a0c9a26f53db0426c8022f9e012c0e7ae64bd7468b09c42b153d481')
 
 prepare() {
   cd "$srcdir/bongocat-todo-$pkgver"
@@ -60,12 +60,8 @@ build() {
 package() {
   cd "$srcdir/bongocat-todo-$pkgver"
 
-  # Release binary (Tauri bin name = "bongo-cat", from Cargo.toml [package].name).
-  # The repo has a workspace Cargo.toml at the root, so cargo emits the release
-  # binary into the workspace-root target/ (NOT src-tauri/target/). This matches
-  # release.yml's rust-cache `workspaces: target` setting.
-  install -Dm755 "target/release/bongo-cat" \
-    "$pkgdir/usr/bin/bongo-cat-todo"
+  # Tauri applies the Linux mainBinaryName even with --no-bundle.
+  install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
   # .desktop
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/bongo-cat-todo.desktop" <<'EOF'
@@ -76,7 +72,7 @@ Exec=bongo-cat-todo
 Icon=bongo-cat-todo
 Categories=Entertainment;Utility;
 Comment=Tauri 2 desktop pet cat with a todo list and mail notifier
-StartupWMClass=BongoCat Todo
+StartupWMClass=bongo-cat-todo
 Terminal=false
 EOF
 
