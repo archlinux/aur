@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=howdy-next-git
-pkgver=3.5.1.r0.gf5eefcb
+pkgver=3.5.1.r1.gb000dd3
 pkgrel=1
 pkgdesc="Modern C++ reimplementation of Howdy facial authentication on Linux"
 arch=('x86_64' 'aarch64')
