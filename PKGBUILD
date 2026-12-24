@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agenvoy-bin
-pkgver=1.6.17
+pkgver=1.6.18
 pkgrel=1
 pkgdesc="Local AI agent harness that runs continuously with auto-built tools, MCP and Ollama"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pardnch
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agen-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agen-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('c0812640ad72afdf560e00c5039c13c9f7ebcc07f697fb67154db231163c569a')
-sha256sums_x86_64=('911d4e2370db34ff7ba30632551b1d180a1928fd11a2154fde60c9bbbb8f6e8f')
-sha256sums_aarch64=('87bfc5e5c9eaedb471a0f41e76707afa9809c0c890d4fc5e10febbdddf1ef58b')
+sha256sums_x86_64=('715c6a07bebde4ffa196410c56e4a47defe453dffec5d2f6e09cd029ba0b4110')
+sha256sums_aarch64=('a8f3d3e521f82288374471899fe763ea3f6d3e7eb7192b182929bcb4b448f71b')
 
 package() {
   install -Dm755 "agen" "${pkgdir}/usr/bin/agen"
