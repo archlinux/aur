@@ -1,10 +1,10 @@
 # Maintainer: markusressel <mail+archlinuxaur@markusressel.de>
 #
 # This file is maintained in https://github.com/markusressel/xtouch-daemon/tree/main/packaging/aur/xtouch-daemon-gui-bin
-# and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
+# and published to the AUR with releasekit (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=xtouch-daemon-gui-bin
 _pkgname=xtouch-daemon-gui
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="The GUI of xtouch-daemon: edit the configuration of the X-Touch Extender with a live view of the device, and the mixer xtouch-mixer"
 arch=('any')
@@ -17,7 +17,7 @@ depends=("xtouch-daemon-bin>=${pkgver}" 'python>=3.14' 'python<3.15' 'python-pyq
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source=("${_pkgname}-${pkgver}-any.tar.gz::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-any.tar.gz")
-sha256sums=('f86716d5e055d2c3be5de77079abc781a24bb8df5bcf9f0dc9868d146c5896b7')
+sha256sums=('d7bb59ad5a0813fb1d20df64d1163e507712290a39b887da36b1bc403b6b99d8')
 
 package() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-any"
