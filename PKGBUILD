@@ -1,6 +1,6 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic-bin
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage (AppImage)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
   "wasmtime-LICENSE::https://raw.githubusercontent.com/bytecodealliance/wasmtime/v28.0.0/LICENSE"
 )
 sha256sums=(
-  'c2f0cebab62df40aa04328434c977bc6fd381e1e656ee5496b23a3a1422b67a9'
+  '1e9acf3134428876d1f1dc67bd9e79ccbbe69482340871049baf697e50ae1b24'
   '268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5'
 )
 
@@ -45,8 +45,6 @@ package() {
     "${pkgdir}/usr/share/icons/hicolor/scalable/apps/appattic.svg"
   install -Dm644 squashfs-root/usr/share/icons/hicolor/128x128/apps/appattic.png \
     "${pkgdir}/usr/share/icons/hicolor/128x128/apps/appattic.png"
-  install -Dm644 squashfs-root/usr/share/appattic/licenses/Michroma-OFL.txt \
-    "${pkgdir}/usr/share/licenses/${pkgname}/Michroma-OFL.txt"
   install -Dm644 wasmtime-LICENSE \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-wasmtime"
 }
