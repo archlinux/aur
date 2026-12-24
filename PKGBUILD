@@ -2,14 +2,13 @@
 
 _pkgname=kde-thumbnail-bloom
 pkgname=kwin-effects-thumbnail-bloom-git
-pkgver=r42.727e5df
+pkgver=r82.262c7ed
 pkgrel=1
 pkgdesc="KWin effect that turns obscured windows into interactive thumbnails"
 arch=(x86_64)
 url="https://github.com/LMauricius/$_pkgname"
 license=(GPL-2.0-or-later)
 depends=(
-  gcc-libs
   glibc
   kcmutils
   kcolorscheme
@@ -19,6 +18,7 @@ depends=(
   ki18n
   kwin
   libepoxy
+  libstdc++
   qt6-base
 )
 makedepends=(
