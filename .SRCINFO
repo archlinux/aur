@@ -1,6 +1,6 @@
 pkgbase = rakazo-desktop-bin
 	pkgdesc = Rakazo — open-source self-hosted AI agent app (desktop client)
-	pkgver = 0.41.0
+	pkgver = 0.42.0
 	pkgrel = 1
 	url = https://github.com/elie222/rakazo
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = rakazo-desktop-bin
 	conflicts = rakazo-bin
 	conflicts = rakazo-git
 	options = !strip
-	source = Rakazo-0.41.0.AppImage::https://github.com/elie222/rakazo/releases/download/v0.41.0/Rakazo-0.41.0.AppImage
-	source = LICENSE::https://raw.githubusercontent.com/elie222/rakazo/v0.41.0/LICENSE
-	sha256sums = a48ba6e0c947108b97e47873eb38892c9c0f385b3d0aad0fb18b93b815772f94
+	source = Rakazo-0.42.0.AppImage::https://github.com/elie222/rakazo/releases/download/v0.42.0/Rakazo-0.42.0.AppImage
+	source = LICENSE::https://raw.githubusercontent.com/elie222/rakazo/v0.42.0/LICENSE
+	sha256sums = 36dcde52da2c979616d225822e93cda05e2d83d5be746eb548ce6a2c3d0959c6
 	sha256sums = b9738182c46747cb7cd36cad62d55c8922ca8d0029df280d3d73bb3c95d34935
 
 pkgname = rakazo-desktop-bin
