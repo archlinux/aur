@@ -1,13 +1,12 @@
 pkgbase = ibus-ngosen
 	pkgdesc = Ngó Sen, a Vietnamese input method for IBus
-	pkgver = 1.11.1
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/ngosen/ibus-ngosen
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = LGPL-2.1-or-later
 	license = MIT
-	license = GPL-2.0-or-later
 	license = CC-BY-SA-4.0
 	license = ODC-By-1.0
 	license = CC0-1.0
@@ -26,7 +25,7 @@ pkgbase = ibus-ngosen
 	depends = wayland
 	conflicts = fcitx5-ngosen
 	options = !debug
-	source = ibus-ngosen-1.11.1-1.tar.gz::https://github.com/ngosen/ibus-ngosen/releases/download/ibus-ngosen-1.11.1-1/ibus-ngosen-1.11.1.tar.gz
-	sha256sums = 66248fb46694d797b49e01b2b12696fd948fb2bcda1ed8899044a3c131c97f94
+	source = ibus-ngosen-1.12.0-1.tar.gz::https://github.com/ngosen/ibus-ngosen/releases/download/ibus-ngosen-1.12.0-1/ibus-ngosen-1.12.0.tar.gz
+	sha256sums = a3f06330a19cb48cce93f2cc14b209b6de62aaa89f6e4422cc2a75e832625a76
 
 pkgname = ibus-ngosen

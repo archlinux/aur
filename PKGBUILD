@@ -4,12 +4,12 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen
-pkgver=1.11.1
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus"
 arch=('x86_64')
 url="https://github.com/ngosen/ibus-ngosen"
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'GPL-2.0-or-later' 'CC-BY-SA-4.0' 'ODC-By-1.0' 'CC0-1.0')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'CC-BY-SA-4.0' 'ODC-By-1.0' 'CC0-1.0')
 depends=('ibus' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'hicolor-icon-theme'
          'glibc' 'gcc-libs' 'libxcb' 'wayland')
 makedepends=('cmake' 'ninja' 'rust')
@@ -18,7 +18,7 @@ conflicts=('fcitx5-ngosen')
 options=('!debug')
 # The release tarball, unlike the tag archive, carries the ngosen submodule.
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$pkgname-$pkgver-$pkgrel/$pkgname-$pkgver.tar.gz")
-sha256sums=('66248fb46694d797b49e01b2b12696fd948fb2bcda1ed8899044a3c131c97f94')
+sha256sums=('a3f06330a19cb48cce93f2cc14b209b6de62aaa89f6e4422cc2a75e832625a76')
 
 build() {
     # makepkg keeps the folder of an earlier version, which may use another generator.
