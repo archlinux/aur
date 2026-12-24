@@ -7,7 +7,7 @@ _obs_studio=obs-studio
 pkgbase=obs-rust-git
 _pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-git" "$_obs_studio-rust-plugin-browser-git")
-pkgver=1.1.0.r40.g1909a41
+pkgver=1.1.1.r0.g15594df
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -106,6 +106,7 @@ build() {
 
 package_obs-studio-rust-git() {
   provides=("$_obs_studio-rust=${pkgver%%.g*}" "obs-studio=$_obs_ver")
+  conflicts=("$_obs_studio-rust")
   optdepends=('libfdk-aac: FDK AAC codec support'
               'libva-intel-driver: hardware encoding for older Intel GPUs'
               'intel-media-driver: hardware encoding for recent Intel GPUs'
