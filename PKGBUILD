@@ -2,7 +2,7 @@
 
 pkgname=python-kicad-mcp-pro
 _name=${pkgname#python-}
-pkgver=4.11.0
+pkgver=4.37.1
 pkgrel=1
 pkgdesc="A Model Context Protocol server for KiCad EDA workflows"
 provides=(${pkgname})
@@ -11,33 +11,40 @@ arch=('any')
 url="https://github.com/oaslananka/kicad-mcp-pro"
 _pydeps=(
     anyio
-    cairosvg
+    authlib
     click
     cryptography
+    defusedxml
     dotenv
     httpx
+    httpx2
+    idna
+    jsonschema
+    mcp
     opentelemetry-api
     opentelemetry-exporter-otlp
     opentelemetry-sdk
     packaging
     pillow
+    protobuf
     pydantic
     pydantic-settings
+    pyjwt
     pystray
+    resvg_py
     rich
     sexpdata
     starlette
     structlog
-    urllib3
     typer
+    urllib3
     watchfiles
     websockets
     yaml
-    
+
     # AUR
-    kicad
+    kicad            # provides kicad-python
     kicad-sch-api
-    mcp
 )
 depends=(
     'python'
@@ -53,15 +60,14 @@ makedepends=(
     'python-wheel'
 )
 optdepends=(
-    'kicad'
     'python-numpy: simulation'
     'python-gitpython: vcs'
     'docker: freerouting'
     'freerouting'
 )
-license=('MIT')
-source=("${_name}::git+${url}.git#tag=kicad-mcp-gui-v$pkgver")
-sha256sums=('5a28680182da458d15dfac146308ee375c52aaa825fae783a16740a8bd212260')
+license=('AGPL-3.0-only')
+source=("${_name}::git+${url}.git#tag=mcp-server-v$pkgver")
+sha256sums=('38d242538ab0a827fdd8fbd2abbd6f641cebf2c238b3c8c639ae0440d623563e')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
