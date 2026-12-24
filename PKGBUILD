@@ -40,9 +40,12 @@ optdepends=(
 provides=(gravecord)
 conflicts=(gravecord gravecord-nightly-bin)
 options=(!strip !debug)
-source=("$url/releases/download/v$pkgver/gravecord-$pkgver-1-x86_64.pkg.tar.zst")
+_archive="gravecord-$pkgver-1-x86_64.pkg.tar.zst"
+source=("$_archive::$url/releases/download/v$pkgver/$_archive")
+noextract=("$_archive")
 sha256sums=('04f22058cee1b9fbd923da2d7f9fba60efc7bd099988806876197bb0642aeb94')
 
 package() {
-  cp -a usr "$pkgdir/"
+  bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
+  mv "$pkgdir/usr/share/licenses/gravecord" "$pkgdir/usr/share/licenses/$pkgname"
 }

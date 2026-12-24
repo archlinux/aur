@@ -34,9 +34,10 @@ pkgbase = gravecord-bin
 	provides = gravecord
 	conflicts = gravecord
 	conflicts = gravecord-nightly-bin
+	noextract = gravecord-0.6.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/LoreanXavier/gravecord/releases/download/v0.6.1/gravecord-0.6.1-1-x86_64.pkg.tar.zst
+	source = gravecord-0.6.1-1-x86_64.pkg.tar.zst::https://github.com/LoreanXavier/gravecord/releases/download/v0.6.1/gravecord-0.6.1-1-x86_64.pkg.tar.zst
 	sha256sums = 04f22058cee1b9fbd923da2d7f9fba60efc7bd099988806876197bb0642aeb94
 
 pkgname = gravecord-bin
