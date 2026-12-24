@@ -16,7 +16,7 @@
 # ipk packages), so only x86_64 is packaged.
 
 pkgname=vproxy-bin
-pkgver=1.17.8
+pkgver=1.17.21
 pkgrel=1
 pkgdesc='Cross-platform proxy workstation: subscription collection, node probing and multi-core driving (Mihomo/sing-box/VP-Core/Xray)'
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=('vproxy' 'vpn-parser')
 options=('!strip' '!debug')
 source=("vproxy_${pkgver}-1_amd64.deb::${url}/releases/download/v${pkgver}/vproxy_${pkgver}-1_amd64.deb")
 noextract=("vproxy_${pkgver}-1_amd64.deb")
-sha256sums=('78628f7c631afc739000eefb8200893e1853ea43f1d9ae22cee49eca185a6853')
+sha256sums=('ef062b64df4c1ed8fde75d796416d2ac8b6cf29315f3b9ea6bc1e519e1b2576e')
 
 build() {
   rm -rf "${srcdir}/extract"
