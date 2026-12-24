@@ -1,0 +1,21 @@
+pkgbase = imvr-git
+	pkgdesc = Image viewer for Wayland
+	pkgver = r249.95157b8
+	pkgrel = 1
+	url = https://github.com/cmvanb/imvr
+	arch = x86_64
+	license = MIT
+	checkdepends = ttf-font
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libheif
+	depends = libxkbcommon
+	optdepends = fontconfig: faster overlay font lookup
+	provides = imvr
+	conflicts = imvr
+	source = imvr::git+https://github.com/cmvanb/imvr.git
+	sha256sums = SKIP
+
+pkgname = imvr-git
