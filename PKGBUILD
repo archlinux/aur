@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=livetropovhf-git
-pkgver=1.7.5
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="Live VHF/UHF tropospheric propagation for radio amateurs — by IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
