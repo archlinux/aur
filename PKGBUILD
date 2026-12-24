@@ -26,10 +26,7 @@ optdepends=(
 	'linux-enable-ir-emitter: Enables infrared cameras that are not directly enabled out-of-the-box'
 )
 provides=('howdy')
-conflicts=(
-	'howdy'
-	'howdy-next-git'
-)
+conflicts=('howdy')
 backup=('etc/howdy/config.ini')
 install=howdy-next.install
 

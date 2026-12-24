@@ -22,7 +22,6 @@ pkgbase = howdy-next
 	optdepends = linux-enable-ir-emitter: Enables infrared cameras that are not directly enabled out-of-the-box
 	provides = howdy
 	conflicts = howdy
-	conflicts = howdy-next-git
 	backup = etc/howdy/config.ini
 	source = howdy-next-3.5.1.tar.gz::https://github.com/nathawatc/howdy-next/archive/refs/tags/v3.5.1.tar.gz
 	source = polkit-agent-helper-howdy.conf
