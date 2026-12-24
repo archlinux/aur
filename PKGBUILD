@@ -31,5 +31,6 @@ package() {
   rm -r "${pkgdir}"/usr/share/cminpack
   rm -r "${pkgdir}"/usr/include/cminpack-1
   rm -r "${pkgdir}"/usr/share/cmake
+  rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
 }
