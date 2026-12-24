@@ -1,0 +1,10 @@
+post_install() {
+  echo ""
+  echo "==> LiTunes GUI requires litunes-bin (>= 0.3.3) and usbmuxd/rusbmux for iOS access."
+  echo "==> Launch from your application menu (LiTunes) or run: litunes-gui"
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}

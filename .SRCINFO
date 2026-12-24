@@ -1,0 +1,28 @@
+pkgbase = litunes-gui-bin
+	pkgdesc = Native Linux desktop GUI for LiTunes (iOS manager, e-book reader, media, backups & iCloud)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/molnari811023/LiTunes-GUI
+	install = litunes-gui.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = litunes-bin>=0.3.3
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libsoup3
+	depends = glib2
+	depends = glibc
+	depends = gcc-libs
+	depends = mpv
+	depends = ffmpeg
+	depends = unzip
+	depends = curl
+	optdepends = mpv-mpris: MPRIS2 desktop media controls for mpv video playback
+	provides = litunes-gui
+	conflicts = litunes-gui
+	conflicts = litunes-gui-git
+	options = !strip
+	source = litunes-gui-v0.1.0-x86_64-linux.tar.gz::https://github.com/molnari811023/LiTunes-GUI/releases/download/v0.1.0/litunes-gui-v0.1.0-x86_64-linux.tar.gz
+	sha256sums = 5c05f811cd09d03355e2b464f12eb586c106836bcffbe55d6961966039e03299
+
+pkgname = litunes-gui-bin
