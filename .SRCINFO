@@ -1,6 +1,6 @@
 pkgbase = bladebro-bin
 	pkgdesc = Agentic browser driver for AI: five MCP tools over a real Chromium session
-	pkgver = 4.10.1
+	pkgver = 4.11.0
 	pkgrel = 1
 	url = https://github.com/dondai44423/bladebro
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = bladebro-bin
 	conflicts = bladebro
 	options = !strip
 	options = !debug
-	source = LICENSE-4.10.1::https://github.com/dondai44423/bladebro/raw/v4.10.1/LICENSE
+	source = LICENSE-4.11.0::https://github.com/dondai44423/bladebro/raw/v4.11.0/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = bladebro-4.10.1-x86_64::https://github.com/dondai44423/bladebro/releases/download/v4.10.1/bladebro-linux-x86_64
-	sha256sums_x86_64 = f345bce036582109bc7760e63f4c5295db289f0d9858dd6b91ab3f41ecd5e173
-	source_aarch64 = bladebro-4.10.1-aarch64::https://github.com/dondai44423/bladebro/releases/download/v4.10.1/bladebro-linux-aarch64
-	sha256sums_aarch64 = 6506f9db2de8cb8bb9a2bec453cb64104b404f3efa93ae9f027403a69276427c
+	source_x86_64 = bladebro-4.11.0-x86_64::https://github.com/dondai44423/bladebro/releases/download/v4.11.0/bladebro-linux-x86_64
+	sha256sums_x86_64 = 73f9479f3137a8a47dc78ad071f918ffbeac8817499da513afeb4b7023691767
+	source_aarch64 = bladebro-4.11.0-aarch64::https://github.com/dondai44423/bladebro/releases/download/v4.11.0/bladebro-linux-aarch64
+	sha256sums_aarch64 = 44559afb6b633cdaef57ffc27afeac0989a9840449ab75a00e33a7e415483b5e
 
 pkgname = bladebro-bin
