@@ -1,0 +1,26 @@
+pkgbase = brother-j470
+	pkgdesc = Printer application for the Brother MFC-J470DW: native printing, eSCL scanning and scan buttons
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/WunderWungiel/brother-j470-printer-app
+	install = brother-j470.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	checkdepends = curl
+	makedepends = meson
+	makedepends = python
+	depends = glibc
+	depends = pappl
+	depends = cups
+	depends = pam
+	depends = avahi
+	depends = libjpeg-turbo
+	depends = libpng
+	depends = libxml2
+	optdepends = nss-mdns: resolve the printer's .local name (needed in practice)
+	optdepends = sane-airscan: scan from desktop apps
+	optdepends = simple-scan: desktop scanning app
+	source = https://github.com/WunderWungiel/brother-j470-printer-app/releases/download/v0.2.1/brother-j470-0.2.1.tar.gz
+	sha256sums = 25aab9da7f4338bc3043ab796143cae87644f980ae25c1cca3d35d1827fbfc47
+
+pkgname = brother-j470

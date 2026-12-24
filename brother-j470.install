@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+post_install() {
+  cat <<'MSG'
+==> brother-j470 runs as a per-user service. As your user (not root):
+      systemctl --user daemon-reload
+      systemctl --user edit brother-j470
+        [Service]
+        Environment=BRJ_DEVICE_HOST=BRWxxxxxxxxxxxx.local
+      systemctl --user enable --now brother-j470
+    Then add the print queue:
+      lpadmin -p MFC-J470DW -E \
+        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere
+    Guide: /usr/share/doc/brother-j470/usage.md
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> brother-j470 upgraded. As each user running it:
+      systemctl --user daemon-reload
+      systemctl --user restart brother-j470
+    Then delete and re-add the print queue so CUPS sees any new options:
+      lpadmin -x MFC-J470DW
+      lpadmin -p MFC-J470DW -E \
+        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere
+MSG
+}
+
+post_remove() {
+  cat <<'MSG'
+==> brother-j470 removed. As each user who ran it:
+      systemctl --user disable --now brother-j470
+      lpadmin -x MFC-J470DW
+MSG
+}
