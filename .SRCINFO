@@ -1,6 +1,6 @@
 pkgbase = unhush-bin
 	pkgdesc = Opens sites blocked by DPI with one button; finds the zapret2 method that works (ready-made binary)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/canersin/unhush
 	install = unhush.install
@@ -30,9 +30,9 @@ pkgbase = unhush-bin
 	source = unhush.desktop
 	sha256sums = 1c2fa58028895e6b1935531e23aad807cf98ae44618bde8c25bfe7c97095051b
 	sha256sums = f66761beb82c4eea5491673e8c15c180a9a6dbc294dcd31c6854b41318f2b609
-	source_x86_64 = unhush-bin-0.1.1-x86_64.tar.gz::https://github.com/canersin/unhush/releases/download/v0.1.1/unhush-linux-x86_64.tar.gz
-	sha256sums_x86_64 = ba6ceb559acf583eba51022021d41373a1ae08da96e11a2bb8d53a1a6b9ac7e2
-	source_aarch64 = unhush-bin-0.1.1-aarch64.tar.gz::https://github.com/canersin/unhush/releases/download/v0.1.1/unhush-linux-arm64.tar.gz
-	sha256sums_aarch64 = 321c292cf007026d146ff4eb5417d504379b60b7c73a91052a0329ad840f3a82
+	source_x86_64 = unhush-bin-0.1.2-x86_64.tar.gz::https://github.com/canersin/unhush/releases/download/v0.1.2/unhush-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1e4576e203cde90568688a68f17a869aa479ff7f7f1c6ecf2e507e79ebc2ad76
+	source_aarch64 = unhush-bin-0.1.2-aarch64.tar.gz::https://github.com/canersin/unhush/releases/download/v0.1.2/unhush-linux-arm64.tar.gz
+	sha256sums_aarch64 = 61145428a3ff5c6aa6d3d4cf0bfcae72408ffc124661cf0597edc7eef2bd7c30
 
 pkgname = unhush-bin
