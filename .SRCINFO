@@ -1,6 +1,6 @@
 pkgbase = kagent-bin
 	pkgdesc = Cloud Native Agentic AI | Discord: https://bit.ly/kagentdiscord
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/kagent-dev/kagent
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = kagent-bin
 	provides = kagent
 	conflicts = kagent
 	options = !debug
-	source = kagent-bin-1.1.0-LICENSE::https://raw.githubusercontent.com/kagent-dev/kagent/v1.1.0/LICENSE
+	source = kagent-bin-1.1.1-LICENSE::https://raw.githubusercontent.com/kagent-dev/kagent/v1.1.1/LICENSE
 	sha256sums = 3b1ee5b1e14fda40515c18ec2f0796d632e65a20b2aca8f017c654bc26ca77bd
-	source_x86_64 = kagent-bin-1.1.0-x86_64::https://github.com/kagent-dev/kagent/releases/download/v1.1.0/kagent-linux-amd64
-	sha256sums_x86_64 = 72f0a3554eab349298ea7214b6910767fcc9f94fcf9450168bd02697cf7ec036
-	source_aarch64 = kagent-bin-1.1.0-aarch64::https://github.com/kagent-dev/kagent/releases/download/v1.1.0/kagent-linux-arm64
-	sha256sums_aarch64 = a509191fa43f3ddf7f3174829f4af7be2206685bb1594e20267e3b4f5f5dcec6
+	source_x86_64 = kagent-bin-1.1.1-x86_64::https://github.com/kagent-dev/kagent/releases/download/v1.1.1/kagent-linux-amd64
+	sha256sums_x86_64 = 62390a7f92d5bcb7ac4f803dfe2fa71753a27879702845c1b37b09757d7e5829
+	source_aarch64 = kagent-bin-1.1.1-aarch64::https://github.com/kagent-dev/kagent/releases/download/v1.1.1/kagent-linux-arm64
+	sha256sums_aarch64 = b79e22070963a4d802422e72c3cac191682e389ab446a5582d3906e626cb7415
 
 pkgname = kagent-bin
