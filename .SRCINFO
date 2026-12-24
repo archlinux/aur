@@ -1,6 +1,6 @@
 pkgbase = claude-swap
 	pkgdesc = Switch between Claude Code accounts with rate-limit rotation and a usage dashboard
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/realiti4/claude-swap
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = claude-swap
 	depends = python
 	depends = python-textual
 	depends = python-truststore
-	source = https://files.pythonhosted.org/packages/source/c/claude_swap/claude_swap-1.7.0.tar.gz
-	sha256sums = b5a5593cb82f684ed8a997432dbe17d696f16d5f4e15236301e5e1e86949b12c
+	source = https://files.pythonhosted.org/packages/source/c/claude_swap/claude_swap-1.8.0.tar.gz
+	sha256sums = b9fb71a5755d48370dae3a164aeb898e81f6d3cb091ca5563814c0cc185a226f
 
 pkgname = claude-swap
