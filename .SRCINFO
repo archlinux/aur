@@ -1,6 +1,6 @@
 pkgbase = server-box-bin
 	pkgdesc = ServerBox - A flutter app that helps you connect to your server.
-	pkgver = 1.0.2205
+	pkgver = 1.0.2209
 	pkgrel = 1
 	url = https://github.com/lollipopkit/ServerBox
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = server-box-bin
 	provides = server-box
 	conflicts = server-box
 	options = !strip
-	source = ServerBox_v1.0.2205_amd64.AppImage::https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2205/ServerBox_v1.0.2205_amd64.AppImage
-	sha256sums = 633e1e2c0a80f67ae6c3ce009aceddd23be5c27a30d0a1443835cd271bd06a2c
+	source = ServerBox_v1.0.2209_amd64.AppImage::https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2209/ServerBox_v1.0.2209_amd64.AppImage
+	sha256sums = 629b9944faf1060017375f55fb2479a6bb4a60d2c2fd22e1616aab4245160730
 
 pkgname = server-box-bin
