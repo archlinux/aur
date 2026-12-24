@@ -2,7 +2,7 @@
 # Maintainer: G-grbz <gkhn.gurbuz@hotmail.com>
 
 pkgname=lurviko
-pkgver=1.7.3
+pkgver=1.7.4
 pkgrel=1
 pkgdesc='Qt Quick file manager with media libraries, cloud storage and an encrypted vault'
 arch=('x86_64')
@@ -52,8 +52,8 @@ optdepends=(
 )
 install=lurviko.install
 source=("Lurviko-${pkgver}-${pkgrel}.tar::${url}/releases/download/v${pkgver}/Lurviko-${pkgver}.tar")
-# SHA-256 of the reproducible v1.7.3 source archive.
-sha256sums=('51faac3040d3077eb0ab83e504f99a1446213a53c7930b9331986fde459125be')
+# SHA-256 of the reproducible v1.7.4 source archive.
+sha256sums=('ff105a584f8bf191a258fb70dc16f47099eb4c54f95cfcd10a218a766543cc8d')
 
 prepare() {
   # Installed workers are found in /usr/share/Lurviko. Do not embed the
