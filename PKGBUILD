@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A minimal, distraction-free markdown editor"
 
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('bca23a413f5d671182e41a3b194f471713a94ab27a2eca5b297efb241d23b43a'
+sha256sums=('923c6f0f2b0345fa109d792eece5ff8948dc0c36c769ea0d5f41d6cd66c1e8e0'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('a5202169651071c6994aea1001d6f909f0ae08d019f643a9dedd003535ab604d')
+sha256sums_x86_64=('d75759ed178aae1e01a16ef4b4284d517cc52468b3d7ac58af85a27cef54d9c7')
 
 
 package() {
