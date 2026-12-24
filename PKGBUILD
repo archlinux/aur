@@ -1,133 +1,72 @@
-# Maintainer: AzPepoze <azpepoze@gmail.com>
+# Maintainer: AzPepoze
 
 pkgname=linux-wallpaperengine-gui-git
 _pkgname=linux-wallpaperengine-gui
-pkgver=r1.0000000
+pkgver=0.7.0.r0.g0000000
 pkgrel=1
-pkgdesc="GUI for linux-wallpaperengine using Go(Backend) and Electron(Frontend)"
+pkgdesc="Manage animated wallpapers with linux-wallpaperengine (latest git)"
 arch=('x86_64')
 url="https://github.com/AzPepoze/linux-wallpaperengine-gui"
 license=('GPL-3.0-only')
-
 depends=(
-    'linux-wallpaperengine'
-    'gtk3'
-    'nss'
-    'libxss'
-    'alsa-lib'
-	'libayatana-appindicator'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-svg'
+  'qt6-wayland'
+  'libayatana-appindicator'
+  'gtk3'
+  'xorg-xrandr'
 )
-
+optdepends=(
+  'linux-wallpaperengine: draws the wallpapers (AUR)'
+  'xorg-xprop: pause the wallpaper when a full-screen app is open'
+  'libnotify: desktop notifications'
+  'psmisc: clean up stuck wallpaper processes (killall)'
+  'zenity: pop-up questions'
+  'kdialog: pop-up questions (KDE)'
+  'xdg-utils: open the config file in your editor'
+)
 makedepends=(
-    'git'
-    'bun'
-    'go'
-    'python'
+  'clang'
+  'lld'
+  'git'
+  'go'
+  'xmake'
+  'qt6-base'
+  'qt6-declarative'
+  'gtk3'
+  'libayatana-appindicator'
+  'pkgconf'
 )
-
-provides=("$_pkgname")
-conflicts=("$_pkgname" "${_pkgname}-bin")
-
-source=("git+${url}.git")
+provides=('linux-wallpaperengine-gui')
+conflicts=('linux-wallpaperengine-gui' 'linux-wallpaperengine-gui-bin')
+options=('!strip' '!debug')
+source=("${_pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
-
-_setup_go_env() {
-    local _golang_workspace_path="$srcdir/go"
-    local _golang_module_cache_path="$srcdir/go/pkg/mod"
-    local _golang_build_cache_path="$srcdir/go-build"
-
-    mkdir -p \
-        "$_golang_workspace_path/bin" \
-        "$_golang_module_cache_path" \
-        "$_golang_build_cache_path"
-
-    export GOPATH="$_golang_workspace_path"
-    export GOMODCACHE="$_golang_module_cache_path"
-    export GOCACHE="$_golang_build_cache_path"
-
-    if [[ " ${GOFLAGS:-} " != *" -modcacherw "* ]]; then
-        export GOFLAGS="${GOFLAGS:+${GOFLAGS} }-modcacherw"
-    fi
-
-    export PATH="${GOPATH}/bin:${PATH}"
-}
-
-
+# ============================
+# Version
+# ============================
 pkgver() {
-    cd "$srcdir/$_pkgname"
-
-    printf "r%s.%s" \
-        "$(git rev-list --count HEAD)" \
-        "$(git rev-parse --short HEAD)"
-}
-
-
-prepare() {
-    cd "$srcdir/$_pkgname"
-
-    mkdir -p \
-        "$srcdir/electron-cache" \
-        "$srcdir/bun-cache" \
-        "$srcdir/bun-install"
-
-    _setup_go_env
-
-    if [[ -d "src/backend" ]]; then
-        msg2 "Entering src/backend to download Go modules..."
-
-        pushd "src/backend"
-        go mod download -x
-        popd
+    cd "${srcdir}/${_pkgname}"
+    local described
+    if described="$(git describe --long --tags --match 'v[0-9]*' --abbrev=7 2>/dev/null)"; then
+        sed -E -e 's/^v//' -e 's/-([0-9]+)-g/.r\1.g/' <<< "${described}"
+    else
+        printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
     fi
 }
 
-
+# ============================
+# Build
+# ============================
 build() {
-    cd "$srcdir/$_pkgname"
-
-    export ELECTRON_CACHE="$srcdir/electron-cache"
-    export ELECTRON_BUILDER_CACHE="$srcdir/electron-cache"
-
-    export BUN_CACHE="$srcdir/bun-cache"
-    export BUN_INSTALL="$srcdir/bun-install"
-
-    _setup_go_env
-
-    bun install
-    bun run build
+    bash "${srcdir}/${_pkgname}/packaging/arch/steps.sh" build "${srcdir}/${_pkgname}"
 }
 
-
+# ============================
+# Package
+# ============================
 package() {
-    cd "$srcdir/$_pkgname"
-
-    local _dist_dir="dist/linux-unpacked"
-
-    install -d "$pkgdir/opt/$_pkgname"
-    cp -r "$_dist_dir/"* "$pkgdir/opt/$_pkgname/"
-
-    install -d "$pkgdir/usr/bin"
-    ln -s \
-        "/opt/$_pkgname/$_pkgname" \
-        "$pkgdir/usr/bin/$_pkgname"
-
-    install -d "$pkgdir/usr/share/applications"
-
-    cat <<EOF > "$pkgdir/usr/share/applications/$_pkgname.desktop"
-[Desktop Entry]
-Name=Linux Wallpaper Engine GUI
-Comment=Manage wallpapers for linux-wallpaperengine
-Exec=/usr/bin/$_pkgname
-Icon=$_pkgname
-Terminal=false
-Type=Application
-Categories=Utility;
-EOF
-
-    if [[ -f "$_dist_dir/resources/icon.png" ]]; then
-        install -Dm644 \
-            "$_dist_dir/resources/icon.png" \
-            "$pkgdir/usr/share/pixmaps/$_pkgname.png"
-    fi
+    bash "${srcdir}/${_pkgname}/packaging/arch/steps.sh" package "${srcdir}/${_pkgname}" "${pkgdir}"
 }
