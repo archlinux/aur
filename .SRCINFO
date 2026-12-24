@@ -1,6 +1,6 @@
 pkgbase = linux-cleaner
 	pkgdesc = Safe, configuration-driven cleaner for caches and temporary files
-	pkgver = 1.11.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/eserlxl/cleaner
 	install = linux-cleaner.install
@@ -10,13 +10,16 @@ pkgbase = linux-cleaner
 	depends = coreutils
 	depends = findutils
 	depends = gawk
-	depends = grep
+	depends = procps-ng
+	depends = python
 	depends = sed
+	depends = sudo
+	depends = util-linux
 	optdepends = pacman-contrib: paccache-based package-cache actions
 	optdepends = libnotify: desktop notifications for --notify
 	optdepends = git: skip cleanup targets that hold git-tracked files
 	backup = etc/linux-cleaner/cleaner.conf
-	source = linux-cleaner-1.11.0.tar.gz::https://github.com/eserlxl/cleaner/archive/refs/tags/v1.11.0.tar.gz
-	b2sums = 6008a18333969baa70527f56a9d31935223a2f3855f01e9df32d1511654f6e15af7c610b4568a40f51d32617cf0444b4a2f55f876e0da611676dd23559f03cd7
+	source = linux-cleaner-1.12.0.tar.gz::https://github.com/eserlxl/cleaner/archive/refs/tags/v1.12.0.tar.gz
+	b2sums = 0f7a1b6c49ab537c9a4324d375c2c7b86503fde5f35d32367a4bf7dca775fad2fab82fcc5df97df33053f732312e69c82b0f9a60c53fc352e5ecb12e0563f762
 
 pkgname = linux-cleaner
