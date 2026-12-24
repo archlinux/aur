@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=droast
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='Dockerfile linter that actually has opinions'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('cosign: verify the signatures of base images'
             'trivy: scan base images for vulnerabilities')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('824bc37ee1792e40db5fc524a56440c5e65975fdc62870f2f0e59a5126fe18dc')
+sha256sums=('78e6128f029542e5609796d1539f1a451f9ccf39fb8a5023ccc0990f91407d79')
 
 prepare() {
   cd "dockerfile-roast-${pkgver}"
