@@ -11,7 +11,7 @@ makedepends=('git' 'cargo' 'clang')
 provides=('chwd' 'chwd-db')
 conflicts=('chwd' 'chwd-db')
 # lld, the default linker of rust, cannot read the LTO objects that gcc makes from wrapper.c
-options=(!lto)
+options=(!debug !lto)
 source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 

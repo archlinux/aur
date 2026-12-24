@@ -18,6 +18,7 @@ pkgbase = chwd-arch-git
 	provides = chwd-db
 	conflicts = chwd
 	conflicts = chwd-db
+	options = !debug
 	options = !lto
 	source = chwd-arch-git::git+https://github.com/SHORiN-KiWATA/chwd.git
 	sha256sums = SKIP
