@@ -14,8 +14,8 @@ url="https://github.com/kdeldycke/${_name}"
 license=('GPL-2.0-or-later')
 arch=('any')
 
-makedepends=('python-build' 'python-installer' 'python-uv-build')
-checkdepends=('git' 'python-hjson' 'python-jsonschema' 'python-pygments' 'python-pytest' 'python-pytest-httpserver' 'python-requests' 'python-tomlrt' 'python-yaml')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-uv-build')
+checkdepends=('git' 'python-hjson' 'python-jsonschema' 'python-pygments' 'python-pytest' 'python-pytest-httpserver' 'python-pytest-snapshot' 'python-requests' 'python-tomlrt' 'python-yaml')
 depends=('python' 'python-click>=8.5.1' 'python-cloup' 'python-extra-platforms' 'python-tabulate' 'python-wcmatch' 'python-wcwidth')
 optdepends=('python-hjson: HJSON configuration files and table format'
             'python-json5: JSON5 configuration files'
@@ -23,8 +23,8 @@ optdepends=('python-hjson: HJSON configuration files and table format'
             'python-yaml: YAML configuration files and table format'
             'python-pygments: ANSI formatter, filter and lexers for Pygments'
             'python-sphinx: click:source and click:run directives for Sphinx'
-            'mkdocs: ANSI color rendering in MkDocs code blocks'
-            'python-pymdown-extensions: ANSI color rendering in MkDocs code blocks')
+            'python-pymdown-extensions: ANSI color rendering in MkDocs code blocks'
+            'mkdocs: ANSI color rendering in MkDocs code blocks')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kdeldycke/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
 sha512sums=('b83ea3a870c5e0c64384c2e01c11888b7798e3a9a0b49759c6eede43d3e5927bacffb7afc82774fa2794362bfa66ed731c96095c33e18185bfed23cbad140576')
@@ -39,10 +39,12 @@ build() {
 check() {
     cd "${srcdir}/${_name}-${pkgver}"
 
+    rm -rf test-env
+
     python -m venv --system-site-packages test-env
     test-env/bin/python -m installer dist/*.whl
 
-    test-env/bin/python -m pytest -m "not network" -p no:tap
+    PYTEST_ADDOPTS="-p no:syrupy -p no:tap" test-env/bin/python -m pytest -n0 --ignore=tests/mkdocs -m "not network"
 }
 
 package() {

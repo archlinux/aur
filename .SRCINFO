@@ -11,11 +11,13 @@ pkgbase = python-click-extra
 	checkdepends = python-pygments
 	checkdepends = python-pytest
 	checkdepends = python-pytest-httpserver
+	checkdepends = python-pytest-snapshot
 	checkdepends = python-requests
 	checkdepends = python-tomlrt
 	checkdepends = python-yaml
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-wheel
 	makedepends = python-uv-build
 	depends = python
 	depends = python-click>=8.5.1
