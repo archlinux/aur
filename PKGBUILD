@@ -1,6 +1,6 @@
 pkgname=basalt-ada-inference
-pkgver=0.10.0.ada.2
-pkgrel=4
+pkgver=0.11.0.ada.1
+pkgrel=1
 pkgdesc="Local inference engine optimized for NVIDIA Ada Lovelace (sm_89)"
 arch=(x86_64)
 url="https://github.com/KurrynDev13/Basalt-Ada"
@@ -11,15 +11,15 @@ optdepends=("ffmpeg: video input")
 conflicts=("basalt-ada-inference-git" "basalt-inference" "basalt-inference-git")
 provides=("basalt" "basalt-bench" "basalt-vision" "basalt-device")
 
-source=("basalt-ada-inference-0.10.0.ada.2.tar.gz::${url}/archive/refs/tags/v0.10.0-ada.2.tar.gz")
-noextract=("basalt-ada-inference-0.10.0.ada.2.tar.gz")
-sha256sums=('63ef5fe1dab2fd799a67972b14537b71c3187b3e67abb587fb064adcaafdff4b')
+source=("basalt-ada-inference-0.11.0.ada.1.tar.gz::${url}/archive/refs/tags/v0.11.0-ada.1.tar.gz")
+noextract=("basalt-ada-inference-0.11.0.ada.1.tar.gz")
+sha256sums=('4c72f87c10ff87705e26116db7248bea3da3c879e929f09f8373d406c9d055b3')
 
 prepare() {
 # Fetch source archive
 rm -rf "$srcdir/basalt-ada-inference"
 mkdir -p "$srcdir/basalt-ada-inference"
-tar -xf "$srcdir/basalt-ada-inference-0.10.0.ada.2.tar.gz" -C "$srcdir/basalt-ada-inference" --strip-components=1
+tar -xf "$srcdir/basalt-ada-inference-0.11.0.ada.1.tar.gz" -C "$srcdir/basalt-ada-inference" --strip-components=1
 }
 
 build() {
