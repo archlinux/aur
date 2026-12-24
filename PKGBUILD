@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=mago
-pkgver=1.68.0
+pkgver=1.69.0
 pkgrel=1
 pkgdesc="An extremely fast PHP linter, formatter, and static analyzer, written in Rust."
 url="https://mago.carthage.software/"
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('libgcc' 'glibc')
 makedepends=('git' 'cargo' 'openssl')
 source=("git+https://github.com/carthage-software/mago.git#tag=${pkgver}")
-b2sums=('7762d55b5f947c6f8df3571db75417d14c913ffeef8938f41aa3c5537a7aa9b3be1d35990940a3de6c59d238881f5c94e9caaf9f1184087cb8237e201676bf31')
+b2sums=('717a6a898649c15629cc381781d77bbb234b02e7360aa9ffb4f3b6f9225586eb506312e5bb59b79e6543df36aaa1dbc8cb0a795fd08298932734ed46dac321d9')
 
 prepare() {
   cd "${srcdir}/${pkgname}"
