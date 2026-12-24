@@ -1,6 +1,6 @@
 pkgbase = aegis
 	pkgdesc = GitOps for Docker Compose stacks: the CLI, the host agent and the controller
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/aegis
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = aegis
 	makedepends = nodejs
 	makedepends = pnpm
 	options = !lto
-	source = aegis-0.4.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.4.0.tar.gz
-	sha256sums = 43cf744286549a91fdd831b43f2af4ee8af2c978ef764f5a988234e46805cc56
+	source = aegis-0.5.0.tar.gz::https://github.com/jaoppb/aegis/archive/v0.5.0.tar.gz
+	sha256sums = 950f7563831e86822109de5564c35822ccb5a9c07c380721bf7b58b76349c8b5
 
 pkgname = aegis
 	pkgdesc = Command line to validate, diff, sync and install GitOps stacks
@@ -22,7 +22,6 @@ pkgname = aegis-agent
 	depends = git
 	depends = docker
 	depends = docker-compose
-	depends = sops
 	depends = tailscale
 
 pkgname = aegis-controller
