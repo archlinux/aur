@@ -1,26 +1,21 @@
 pkgbase = pi-coding-agent
-	pkgdesc = Coding agent CLI with read, bash, edit, write tools and session management
-	pkgver = 0.85.1
-	pkgrel = 1
+	pkgdesc = AI coding agent for the terminal — minimal, extensible and optimized for tool use
+	pkgver = 1.11.0
+	pkgrel = 2
 	url = https://github.com/earendil-works/pi
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = bun
-	makedepends = nodejs
 	makedepends = npm
-	depends = fd
-	depends = ripgrep
-	depends = glibc
-	depends = gcc-libs
-	optdepends = git: repository-aware workflows and session integration
-	provides = pi=0.85.1
+	depends = nodejs>=22
+	optdepends = npm: for installing and managing npm-based Pi packages
+	optdepends = tmux: for background bash capabilities
+	optdepends = fd: system-provided backend for the find tool
+	optdepends = ripgrep: system-provided backend for the grep tool
 	conflicts = pi
-	conflicts = pi-coding-agent-bin
-	conflicts = pi-coding-agent-git
 	options = !strip
 	options = !debug
-	source = pi-0.85.1-source.tar.gz::https://github.com/earendil-works/pi/releases/download/v0.85.1/pi-0.85.1-source.tar.gz
-	sha256sums = f7ec92ed4f7b75369198398a3421732eae405183971450bc74cb8544f42d02ca
+	source = https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-1.11.0-source.tar.gz
+	sha256sums = 74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374
 
 pkgname = pi-coding-agent

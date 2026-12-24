@@ -1,65 +1,69 @@
-# Maintainer: imjiaoyuan <imjiaoyuan@gmail.com>
-# Co-Maintainer: Deon Spengler <deon@spengler.co.za>
+# Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
+_pkgname=pi
 pkgname=pi-coding-agent
-pkgver=0.85.1
-pkgrel=1
-pkgdesc='Coding agent CLI with read, bash, edit, write tools and session management'
+pkgver=1.11.0
+pkgrel=2
+pkgdesc="AI coding agent for the terminal — minimal, extensible and optimized for tool use"
 arch=('x86_64' 'aarch64')
-url='https://github.com/earendil-works/pi'
+url="https://github.com/earendil-works/pi"
 license=('MIT')
-depends=('fd' 'ripgrep' 'glibc' 'gcc-libs')
-makedepends=('bun' 'nodejs' 'npm')
+depends=('nodejs>=22')
+makedepends=('npm')
 optdepends=(
-    'git: repository-aware workflows and session integration'
+  'npm: for installing and managing npm-based Pi packages'
+  'tmux: for background bash capabilities'
+  'fd: system-provided backend for the find tool'
+  'ripgrep: system-provided backend for the grep tool'
 )
-provides=("pi=$pkgver")
-conflicts=('pi' 'pi-coding-agent-bin' 'pi-coding-agent-git')
 options=('!strip' '!debug')
-source=("pi-${pkgver}-source.tar.gz::${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
-sha256sums=('f7ec92ed4f7b75369198398a3421732eae405183971450bc74cb8544f42d02ca')
+conflicts=('pi')
 
-prepare() {
-  cd "pi-$pkgver"
-  # Network access happens here per Arch packaging guidelines
-  npm ci --ignore-scripts
-}
+source=("${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
+sha256sums=('74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374')
 
 build() {
-  cd "pi-$pkgver"
-  case "$CARCH" in
-    x86_64)  platform=linux-x64 ;;
-    aarch64) platform=linux-arm64 ;;
-  esac
-  # Official recipe handles both x86_64 and aarch64
-  ./scripts/build-binaries.sh --platform "$platform" --skip-deps --offline-model-data --out "$srcdir/build"
+  cd "${_pkgname}-${pkgver}"
+
+  npm ci --cache "${srcdir}/npm-cache" --ignore-scripts --no-audit --no-fund
+
+  npm run build:offline
+
+  # Keep only the coding agent and its runtime dependencies
+  npm pkg set --json 'workspaces=["packages/{ai,agent,tui,telemetry,coding-agent,codemode,mcp,schema}"]'
+  npm prune --omit=dev --ignore-scripts --no-audit --no-fund --cache "${srcdir}/npm-cache"
 }
 
 package() {
-  # makepkg re-sources the PKGBUILD for the package() step, so recompute the platform
-  case "$CARCH" in
-    x86_64)  platform=linux-x64 ;;
-    aarch64) platform=linux-arm64 ;;
-  esac
-  cd "$srcdir/build/$platform"
+  cd "${_pkgname}-${pkgver}"
 
-  # Private app files belong in /usr/lib per Arch packaging standards
-  local _instdir="$pkgdir/usr/lib/$pkgname"
+  local mod_dir="/usr/lib/node_modules/$pkgname"
 
-  # Ship the bundle as-is: the binary resolves sibling assets relative to its real path
-  install -dm755 "$_instdir"
-  cp -a --no-preserve=ownership . "$_instdir/"
+  install -dm755 "$pkgdir/$mod_dir/node_modules" \
+                 "$pkgdir/usr/bin" \
+                 "$pkgdir/usr/share/doc/$pkgname"
 
-  # Install docs
-  # Monorepo: CHANGELOG.md lives under packages/coding-agent/, not the repo root
-  install -dm755 "$pkgdir/usr/share/doc/$pkgname"
-  install -m644 "$srcdir/pi-$pkgver/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -m644 "$srcdir/pi-$pkgver/packages/coding-agent/CHANGELOG.md" "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+  cp -a node_modules/. "$pkgdir/$mod_dir/node_modules/"
 
-  # Install license
-  install -Dm644 "$srcdir/pi-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  local _pkg
+  for _pkg in ai agent tui telemetry coding-agent codemode mcp schema; do
+    install -dm755 "$pkgdir/$mod_dir/packages/$_pkg"
+    cp -a "packages/$_pkg/dist" "packages/$_pkg/package.json" "packages/$_pkg/README.md" \
+      "$pkgdir/$mod_dir/packages/$_pkg/"
+    if [[ -d "packages/$_pkg/node_modules" ]]; then
+      cp -a "packages/$_pkg/node_modules" "$pkgdir/$mod_dir/packages/$_pkg/"
+    fi
+  done
 
-  # Expose the CLI via /usr/bin/pi
-  install -dm755 "$pkgdir/usr/bin"
-  ln -s "../lib/$pkgname/pi" "$pkgdir/usr/bin/pi"
+  # Copy the additional files for coding-agent
+  cp -a packages/coding-agent/{docs,examples,CHANGELOG.md} \
+    "$pkgdir/$mod_dir/packages/coding-agent/"
+
+  ln -s "$mod_dir/packages/coding-agent/dist/bundle/cli.js" "$pkgdir/usr/bin/${pkgname}"
+
+  # Copy coding-agent docs and README and CHANGELOG into /usr/share/doc/pi-coding-agent to align it with Arch packages
+  cp -r packages/coding-agent/docs/* packages/coding-agent/examples "$pkgdir/usr/share/doc/$pkgname/"
+  install -m644 packages/coding-agent/{README,CHANGELOG}.md "$pkgdir/usr/share/doc/$pkgname/"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
