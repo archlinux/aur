@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=lichtfeld-studio
-pkgver=0.5.4.3
+pkgver=0.5.5
 pkgrel=1
 pkgdesc="Real-time 3D Gaussian Splatting studio for point cloud visualization and editing"
 arch=('x86_64')
@@ -70,7 +70,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/MrNeRF/LichtFeld-Studio
         "libvterm-${_libvtermcommit}.tar.gz::https://github.com/neovim/libvterm/archive/${_libvtermcommit}.tar.gz"
         "nanobind-${_nanobind_ver}.tar.gz::https://github.com/wjakob/nanobind/archive/refs/tags/v${_nanobind_ver}.tar.gz"
         'lichtfeld-studio.desktop')
-sha256sums=('f517fb8c4fb60c48d838ce44a03e80170fe1079611ce0482284fdf25fc4a7e24'
+sha256sums=('badaa38959c8fb50d81b52bea1667977542e5b0f7da208b52dd8aea266d38bcf'
             'SKIP'
             'f09525eb2a02679be0eb50bc1c294569e8cbaa4b59fb867d606236de2830045f'
             '01f1f0cd0398743c18f33d07ae36ad410bd7f4a1e90683b508504de897d6e629'
@@ -173,6 +173,7 @@ keep = {
     'glslang',            # visualizer FORCE-pins glslang_DIR to the vcpkg dir
     'xxhash',             # Arch ships only libxxhash.pc, no CMake config for find_package(xxHash CONFIG)
     'apriltag',           # geometry module needs apriltag::apriltag; no Arch package ships its CMake config
+    'eigen3',             # upstream pins 3.4.1; Arch ships 5.x, whose Eigen3Config rejects find_package(Eigen3 3.3) (slam module)
 }
 
 cfg['dependencies'] = [
