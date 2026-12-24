@@ -5,7 +5,7 @@
 
 pkgname=noon-commander-bin
 _pkgname=noon-commander
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Two-panel terminal file manager where SFTP hosts work just like the local disk (static binary of the release)'
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ conflicts=("$_pkgname")
 options=('!debug' '!strip')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('f3378b99bf0d9cb3b3ad5647bb0c14bcacff7060eb02061d3d6139b1d34315fb')
-sha256sums_aarch64=('add72ccb298b5a394a838ef5c3721b19fac89d21cd5ddac81a1a6c2ed7ec9f1f')
+sha256sums_x86_64=('c06d6bdfd54e222c751e7de6d04ea515d41576a915c37b35be6013fdab1af86e')
+sha256sums_aarch64=('9e8fe2da4fa3bdfd3194f0e4ffb2d9099340ef1e0cf9a31c0b98f93eeb0ff11c')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
