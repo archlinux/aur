@@ -2,7 +2,7 @@
 
 pkgname=fast-anything-bin
 _npmname=@el4cteo/fast-anything
-pkgver=3.5.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="Find what is slow in a command, test fixes in private copies and produce a verified patch"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/fast-anything-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('f053328359a88d103dad74bc38f1a973c383411eff4ac6b7d398a2ee458a66c4')
+sha256sums=('872c19bcc41b190e322395f5617708cceeae536ea0e05220252b1ef071d4fc2f')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
