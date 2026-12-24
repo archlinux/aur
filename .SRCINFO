@@ -1,11 +1,11 @@
 pkgbase = hermes-decomp-bin
 	pkgdesc = A powerful decompiler that lets you reverse-engineer React Native mobile apps by converting their compiled Hermes bytecode (.hbc) files back into readable JavaScript
 	pkgver = 0.2.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SymbioticSec/hermes-decomp
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = hermes-decomp
 	conflicts = hermes-decomp
