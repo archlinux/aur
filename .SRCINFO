@@ -1,6 +1,6 @@
 pkgbase = fileview-bin
 	pkgdesc = A terminal file browser with image previews, Git status, search, and an MCP server
-	pkgver = 3.2.1
+	pkgver = 3.2.2
 	pkgrel = 1
 	url = https://github.com/Hiro-Chiba/fileview
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = fileview-bin
 	provides = fileview
 	conflicts = fileview
 	options = !debug
-	source = fileview-bin-3.2.1-LICENSE::https://raw.githubusercontent.com/Hiro-Chiba/fileview/v3.2.1/LICENSE
+	source = fileview-bin-3.2.2-LICENSE::https://raw.githubusercontent.com/Hiro-Chiba/fileview/v3.2.2/LICENSE
 	sha256sums = 0a40b4c2cd3ffb7a03c37af716fe0caa6ddfe62ac07f3005f9c4443906ceb40c
-	source_x86_64 = fileview-bin-3.2.1-x86_64.tar.gz::https://github.com/Hiro-Chiba/fileview/releases/download/v3.2.1/fileview-v3.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 2e49c3c4ab6e9299189e50b784f8919f144ab55485b4f6a877e57b24d40679cf
+	source_x86_64 = fileview-bin-3.2.2-x86_64.tar.gz::https://github.com/Hiro-Chiba/fileview/releases/download/v3.2.2/fileview-v3.2.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 3e7bb664e9a08d430871f2cc6b541bcb5d3a724a7037ab2e79c8be5fc641eef2
 
 pkgname = fileview-bin
