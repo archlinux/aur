@@ -1,0 +1,26 @@
+pkgbase = aurora-media-player
+	pkgdesc = Modern media player for GNOME, built with GTK4, libadwaita and mpv
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/daniacosta-dev/auroramediaplayer
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = glib2-devel
+	makedepends = libplacebo
+	depends = cairo
+	depends = curl
+	depends = ffmpeg
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = libgcc
+	depends = mpv
+	depends = pango
+	optdepends = yt-dlp: play YouTube, Twitch and other online media URLs
+	source = aurora-media-player-0.4.1.tar.gz::https://github.com/daniacosta-dev/auroramediaplayer/archive/0eab5ab58c59fd05ba2c9d2b6824350b0e2d914b.tar.gz
+	sha256sums = eba5e960201768c3efa820311e76a3420af3d4dfd3026c95a0d1aef7d61ca8e9
+
+pkgname = aurora-media-player
