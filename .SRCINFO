@@ -1,6 +1,6 @@
 pkgbase = cargo-leptos
 	pkgdesc = Build tool for the Rust framework Leptos
-	pkgver = 0.3.11
+	pkgver = 0.3.14
 	pkgrel = 1
 	url = https://github.com/leptos-rs/cargo-leptos
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = cargo-leptos
 	optdepends = dart-sass: sass support
 	optdepends = tailwindcss: tailwind support
 	options = !lto
-	source = cargo-leptos-0.3.11.tar.gz::https://github.com/leptos-rs/cargo-leptos/archive/v0.3.11.tar.gz
-	sha256sums = 30f1652c60221286defc8a805126d846d5ceab3fb80577915894388959797ea3
+	source = cargo-leptos-0.3.14.tar.gz::https://github.com/leptos-rs/cargo-leptos/archive/v0.3.14.tar.gz
+	sha256sums = 680d35a9c85d1cdb11ba361e69330659020cbb351a4ab88c78c87ed8bd702687
 
 pkgname = cargo-leptos

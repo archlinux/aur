@@ -3,7 +3,7 @@
 # Contributor: Grafcube <grafcube at disroot dot org>
 
 pkgname=cargo-leptos
-pkgver=0.3.11
+pkgver=0.3.14
 pkgrel=1
 pkgdesc="Build tool for the Rust framework Leptos"
 url='https://github.com/leptos-rs/cargo-leptos'
@@ -15,7 +15,7 @@ optdepends=('dart-sass: sass support'
             'tailwindcss: tailwind support')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('30f1652c60221286defc8a805126d846d5ceab3fb80577915894388959797ea3')
+sha256sums=('680d35a9c85d1cdb11ba361e69330659020cbb351a4ab88c78c87ed8bd702687')
 
 latestver() {
   gh api repos/leptos-rs/cargo-leptos/releases/latest --jq '.tag_name' | sed 's/^v//'
