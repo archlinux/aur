@@ -11,7 +11,7 @@
 # 不一致；这是滚动 tag + SKIP 的已知取舍。
 pkgname=cam4u-nightly-bin
 _pkgname=cam4u
-pkgver=0.2.8.nightly.20261219.50466190205
+pkgver=0.2.8.nightly.20261224.51524432838
 pkgrel=1
 pkgdesc="Multi-camera USB preview app built with Rust and GPUI (nightly)"
 arch=('x86_64')
