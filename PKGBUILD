@@ -1,13 +1,13 @@
 # Maintainer: k1f0 <archlinux at k1f0.mozmail.com>
 
 pkgname=signalbackup-tools-git
-pkgver=20241106.1.r0.g242c983
+pkgver=20261224.r0.g9563d57
 pkgrel=1
 pkgdesc="Tool to work with Signal Backup files"
 arch=('x86_64')
 url="https://github.com/bepaald/signalbackup-tools"
 license=('GPL3')
-depends=('openssl' 'sqlite' 'dbus')
+depends=('openssl' 'sqlite' 'dbus' 'zlib')
 makedepends=('git' 'pkgconfig' 'cmake')
 provides=("signalbackup-tools")
 conflicts=()
