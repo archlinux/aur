@@ -1,6 +1,6 @@
 pkgbase = river-git-bin
 	pkgdesc = Non-monolithic Wayland compositor with ext-workspace support (unofficial River development binary)
-	pkgver = 0.6.0dev.r1821.g2ea74a2d8263
+	pkgver = 0.6.0dev.r1823.ge133fed0f340
 	pkgrel = 1
 	url = https://codeberg.org/river/river
 	arch = x86_64
@@ -16,14 +16,14 @@ pkgbase = river-git-bin
 	depends = wayland
 	depends = wlroots0.20
 	depends = xorg-xwayland
-	provides = river=0.6.0dev.r1821.g2ea74a2d8263
+	provides = river=0.6.0dev.r1823.ge133fed0f340
 	provides = wayland-compositor
 	conflicts = river
 	conflicts = river-git
 	conflicts = river-classic
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/xifan2333/river-builds/releases/download/v0.6.0dev.r1821.g2ea74a2d8263/river-0.6.0dev.r1821.g2ea74a2d8263-x86_64.tar.zst
-	sha256sums_x86_64 = 93ad320d76564dc4479df751d81bfd49bb7f8987f0fdf68939a1b4ae4f4a724c
+	source_x86_64 = https://github.com/xifan2333/river-builds/releases/download/v0.6.0dev.r1823.ge133fed0f340/river-0.6.0dev.r1823.ge133fed0f340-x86_64.tar.zst
+	sha256sums_x86_64 = ae80201a19fd1970b8c4df0ef982f488003e8173be5811c70d980c2debd4c1b6
 
 pkgname = river-git-bin
