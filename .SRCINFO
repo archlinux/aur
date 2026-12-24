@@ -1,6 +1,6 @@
 pkgbase = soroi-mailroom
 	pkgdesc = Catches the mail your local apps send over SMTP, like Mailpit, so you can read it instead of sending it, with Rosé Pine themes
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-mailroom
 	depends = libxrandr
 	depends = fontconfig
 	optdepends = xdg-utils: open mail and attachments in the browser
-	source = soroi-mailroom-0.6.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/mailroom-v0.6.0.tar.gz
-	sha256sums = fff56c4cb01a19ab27a4cb34cdbcf89d84ff3171c402f34535a8be736d6abe4b
+	source = soroi-mailroom-0.7.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/mailroom-v0.7.0.tar.gz
+	sha256sums = 8f77961fa1f1e06caf8d30524b0efb027c3b66af7e501e3402a8eed85edb6d1a
 
 pkgname = soroi-mailroom
