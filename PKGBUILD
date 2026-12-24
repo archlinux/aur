@@ -15,8 +15,8 @@ pkgname=(
 	'xlibre-xserver-xvfb'
 	'xlibre-xserver-devel' # devel last due to some checks there
 )
-pkgver=25.1.11
-pkgrel=3
+pkgver=25.1.12
+pkgrel=1
 arch=('x86_64')
 license=(
 	'BSD-3-Clause'
@@ -75,24 +75,18 @@ makedepends=(
 	'elogind: login1 session management'
 )
 
+_srcver=${pkgver/rc/-rc}
+_S=xserver-${pkgbase}-${_srcver}
+
 source=(
-	https://github.com/X11Libre/xserver/archive/refs/tags/${pkgbase}-"${pkgver}".tar.gz
+	https://github.com/X11Libre/xserver/archive/refs/tags/${pkgbase}-"${_srcver}".tar.gz
 	xvfb-run # with updates from FC master
 	xvfb-run.1
-	xlibre-xserver-gh-4080-revert-link-libxserver_glx.patch
-	xlibre-xserver-gh-4084-damage-fix-abi.patch
 )
-sha512sums=('cc36ff54f915532abb364c1845be98136d1ebbab63f3004d0330af56dd3e7c079466059add113f408d942dc736b539e24b244b2941d3ad19b1fa7823499e791d'
+sha512sums=('29b856aa834cc67fbc11fcb1b503819925a16c90f51c50214791271bb9953e75c971529cabf79dff1a28f9d73fd73bb477330ea6ff4585ff51245ac3d9f97824'
             '672375cb5028ba9cda286e317d17bd8c9a9039483e7f79c21f223fd08ba07655729e9f59a082f4b8f5d8de45a77a9e9affce1002fb8c6657e26ef1a490654e49'
-            'de5e2cb3c6825e6cf1f07ca0d52423e17f34d70ec7935e9dd24be5fb9883bf1e03b50ff584931bd3b41095c510ab2aa44d2573fd5feaebdcb59363b65607ff22'
-            'f892af8f8de171a96cecab61a990bd58841ea8b89b970a59c823cfd5689d372d78aaa6d812d149663895846fb7feb34031c7eb9838530f473c361936673d1e4c'
-            'cbfa8876a8ac94aab16b84e674e179cfb541d334c01ef0f49da6d915ac595821c323ed95d4e93150d473b128fa0b92891faf01a7b95fd818a76d1e16383a5e71')
+            'de5e2cb3c6825e6cf1f07ca0d52423e17f34d70ec7935e9dd24be5fb9883bf1e03b50ff584931bd3b41095c510ab2aa44d2573fd5feaebdcb59363b65607ff22')
 
-prepare() {
-	cd "xserver-${pkgbase}-${pkgver}"
-	patch -Np1 < "$srcdir/xlibre-xserver-gh-4080-revert-link-libxserver_glx.patch"
-	patch -Np1 < "$srcdir/xlibre-xserver-gh-4084-damage-fix-abi.patch"
-}
 
 build() {
 	# Since pacman 5.0.2-2, hardened flags are now enabled in makepkg.conf
@@ -105,7 +99,7 @@ build() {
 	local systemd_notify=false
 	((USE_SYSTEMD)) && systemd_notify=true
 
-	arch-meson "xserver-${pkgbase}-${pkgver}" build \
+	arch-meson "$_S" build \
 		-D ipv6=true \
 		-D xvfb=true \
 		-D xnest=true \
@@ -132,19 +126,18 @@ build() {
 	meson configure build
 	ninja -C build
 
-	# fake installation to be seperated into packages
-	DESTDIR="${srcdir}/fakeinstall" ninja -C build install
+	# fake installation to be separated into packages
+	DESTDIR="${srcdir}/_" ninja -C build install
 }
 
 _install() {
-	local src f dir
+	local src dest
+
 	for src; do
-		f="${src#fakeinstall/}"
-		dir="${pkgdir}/${f%/*}"
-		install -m755 -d "${dir}"
-		# use copy so a new file is created and fakeroot can track properties such as setuid
-		cp -av "${src}" "${dir}/"
-		rm -rf "${src}"
+		dest=${src#_/}
+		install -d "$pkgdir/${dest%/*}"
+		cp -av "$src" "$pkgdir/$dest" || return
+		rm -rf "$src" || return
 	done
 }
 
@@ -162,12 +155,11 @@ package_xlibre-xserver-common() {
 		'xorg-server-common'
 	)
 
-	_install fakeinstall/usr/lib/xorg/protocol.txt
-	_install fakeinstall/usr/share/man/man1/Xserver.1
+	_install _/usr/lib/xorg/protocol.txt
+	_install _/usr/share/man/man1/Xserver.1
 
-	install -m644 -Dt "${pkgdir}/var/lib/xkb/" "xserver-${pkgbase}-${pkgver}"/xkb/README.compiled
-	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 -Dt "${pkgdir}/var/lib/xkb/" "$_S"/xkb/README.compiled
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 }
 
 package_xlibre-xserver() {
@@ -215,19 +207,33 @@ package_xlibre-xserver() {
 		'xf86-video-modesetting'
 	)
 
-	_install fakeinstall/usr/bin/{X,Xorg,gtf,Xfbdev}
-	_install fakeinstall/usr/lib/Xorg{,.wrap}
-	_install fakeinstall/usr/lib/xorg/modules/*
-	_install fakeinstall/usr/share/X11/xorg.conf.d/10-{nvidia,nvidia-modules,quirks}.conf
-	_install fakeinstall/usr/share/man/man1/{Xorg,Xorg.wrap,gtf,Xfbdev}.1
-	_install fakeinstall/usr/share/man/man4/{exa,fbdevhw,inputtestdrv,modesetting}.4
-	_install fakeinstall/usr/share/man/man5/{Xwrapper.config,xorg.conf,xorg.conf.d}.5
+	_install _/usr/bin/gtf
+	_install _/usr/bin/X
+	_install _/usr/bin/Xfbdev
+	_install _/usr/bin/Xorg
+	_install _/usr/lib/Xorg
+	_install _/usr/lib/Xorg.wrap
+	_install _/usr/lib/xorg/modules/*
+	_install _/usr/share/X11/xorg.conf.d/10-nvidia.conf
+	_install _/usr/share/X11/xorg.conf.d/10-nvidia-modules.conf
+	_install _/usr/share/X11/xorg.conf.d/10-quirks.conf
+	_install _/usr/share/man/man1/gtf.1
+	_install _/usr/share/man/man1/Xfbdev.1
+	_install _/usr/share/man/man1/Xkdrive.1
+	_install _/usr/share/man/man1/Xorg.1
+	_install _/usr/share/man/man1/Xorg.wrap.1
+	_install _/usr/share/man/man4/exa.4
+	_install _/usr/share/man/man4/fbdevhw.4
+	_install _/usr/share/man/man4/inputtestdrv.4
+	_install _/usr/share/man/man4/modesetting.4
+	_install _/usr/share/man/man5/Xwrapper.config.5
+	_install _/usr/share/man/man5/xorg.conf.5
+	_install _/usr/share/man/man5/xorg.conf.d.5
 
 	# distro specific files must be installed in /usr/share/X11/xorg.conf.d
 	install -m755 -d "${pkgdir}/etc/X11/xorg.conf.d"
 
-	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 }
 
 package_xlibre-xserver-xephyr() {
@@ -260,11 +266,10 @@ package_xlibre-xserver-xephyr() {
 		'xorg-server-xephyr'
 	)
 
-	_install fakeinstall/usr/bin/Xephyr
-	_install fakeinstall/usr/share/man/man1/Xephyr.1
+	_install _/usr/bin/Xephyr
+	_install _/usr/share/man/man1/Xephyr.1
 
-	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 }
 
 package_xlibre-xserver-xvfb() {
@@ -295,14 +300,12 @@ package_xlibre-xserver-xvfb() {
 		'xorg-server-xvfb'
 	)
 
-	_install fakeinstall/usr/bin/Xvfb
-	_install fakeinstall/usr/share/man/man1/Xvfb.1
+	_install _/usr/bin/Xvfb
+	_install _/usr/share/man/man1/Xvfb.1
 
 	install -m755 "${srcdir}/xvfb-run" "${pkgdir}/usr/bin/"
-	install -m644 "${srcdir}/xvfb-run.1" "${pkgdir}/usr/share/man/man1/" # outda
-
-	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 "${srcdir}/xvfb-run.1" "${pkgdir}/usr/share/man/man1/"
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 }
 
 package_xlibre-xserver-xnest() {
@@ -327,11 +330,10 @@ package_xlibre-xserver-xnest() {
 		'xorg-server-xnest'
 	)
 
-	_install fakeinstall/usr/bin/Xnest
-	_install fakeinstall/usr/share/man/man1/Xnest.1
+	_install _/usr/bin/Xnest
+	_install _/usr/share/man/man1/Xnest.1
 
-	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 }
 
 package_xlibre-xserver-devel() {
@@ -351,17 +353,16 @@ package_xlibre-xserver-devel() {
 		'xorg-server-devel'
 	)
 
-	rm fakeinstall/etc/X11/xorg.conf.d/10-nvidia-modules.conf.debian
-	rm fakeinstall/etc/X11/xorg.conf.d/10-nvidia.conf.debian
-
-	_install fakeinstall/usr/include/xorg/*
-	_install fakeinstall/usr/lib/pkgconfig/xlibre-server.pc
-	_install fakeinstall/usr/lib/pkgconfig/xorg-server.pc
-	_install fakeinstall/usr/share/aclocal/xorg-server.m4
+	_install _/usr/include/xorg/*
+	_install _/usr/lib/pkgconfig/*
+	_install _/usr/share/aclocal/*
+	_install _/usr/share/xorg-server/abi/*
 
 	# license
-	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "xserver-${pkgbase}-${pkgver}"/COPYING
+	install -m644 -Dt "${pkgdir}/usr/share/licenses/${pkgname}" "$_S"/COPYING
 
 	# make sure there are no files left to install
-	find fakeinstall -depth -print0 | xargs -0 rmdir
+	rm _/etc/X11/xorg.conf.d/10-nvidia-modules.conf.debian
+	rm _/etc/X11/xorg.conf.d/10-nvidia.conf.debian
+	find _ -depth -print0 | xargs -0 rmdir
 }
