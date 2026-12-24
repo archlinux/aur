@@ -4,7 +4,7 @@
 # релизах подставляет packaging/aur/publish.sh; первая подача — вручную.
 
 pkgname=povly-stream-v4-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Мультичат стримов (вариант x86-64-v4: AVX-512, CachyOS-стиль)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('povly-stream-bin')
 provides=('povly-stream')
 depends=('libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'openssl')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/povly-stream-linux-amd64-v4.tar.gz")
-sha256sums=('d3f1b93e52500b333a9a153ef5d089000c8196a5e416675886444b828cb16fee')
+sha256sums=('c1052c3b54e3be5054aa406a71cfdd94d28ee9a0c233bb3e66d0cd16b435fed4')
 
 package() {
 	install -Dm755 povly-stream-linux-amd64/povly-stream \
