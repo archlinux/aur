@@ -1,3 +1,18 @@
+post_upgrade() {
+    # clean up the legacy standalone service if upgrading from an older version
+    if [ -f /usr/lib/systemd/system/cpupower-gtk-apply.service ]; then
+        echo "  -> Removing legacy cpupower-gtk-apply.service..."
+        systemctl disable --now cpupower-gtk-apply.service >/dev/null 2>&1 || true
+        rm -f /usr/lib/systemd/system/cpupower-gtk-apply.service
+    fi
+
+    # clean up the legacy passwordless sudoers drop-in if present
+    if [ -f /etc/sudoers.d/cpupower-gtk ]; then
+        echo "  -> Removing legacy sudoers drop-in..."
+        rm -f /etc/sudoers.d/cpupower-gtk
+    fi
+}
+
 pre_remove() {
     # clean up the old standalone service if it's still running
     if systemctl is-enabled cpupower-gtk-apply.service >/dev/null 2>&1; then
@@ -7,13 +22,6 @@ pre_remove() {
 }
 
 post_remove() {
-    # remove the systemd drop-in for cpupower
-    if [ -f /usr/lib/systemd/system/cpupower.service.d/cpupower-gtk.conf ]; then
-        echo "  -> Removing cpupower service drop-in..."
-        rm -f /usr/lib/systemd/system/cpupower.service.d/cpupower-gtk.conf
-        rmdir /usr/lib/systemd/system/cpupower.service.d 2>/dev/null || true
-    fi
-
     # clean up the old passwordless sudo file if it exists
     if [ -f /etc/sudoers.d/cpupower-gtk ]; then
         echo "  -> Removing legacy sudoers drop-in..."
