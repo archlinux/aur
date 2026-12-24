@@ -4,7 +4,7 @@ pkgname=(
   'piko-gui'
 )
 pkgbase=piko
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -19,24 +19,26 @@ depends=(
   'zstd'
 )
 makedepends=(
+  'cargo'
   'git'
   'gtk4'
   'just'
   'libadwaita'
-  'rust'
 )
 checkdepends=('desktop-file-utils')
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
-sha256sums=('c126caec490efab7ee08be18c2909d87d6440d54207096a696db9fdc000fe2b4')
+sha256sums=('563ca5b24f22345b2db529a5d8ec2ad4895b307669091bd10e162254930c258a')
 
 prepare() {
   cd "$pkgbase"
+  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
 }
 
 build() {
   cd "$pkgbase"
   CFLAGS+=" -ffat-lto-objects"
+  export RUSTUP_TOOLCHAIN=stable
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export CARGO_TARGET_DIR=target
   just build --frozen

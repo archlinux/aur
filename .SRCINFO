@@ -1,24 +1,24 @@
 pkgbase = piko
 	pkgdesc = A simple, secure ALPM package manager
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/guinux/piko
 	arch = x86_64
 	license = Apache-2.0 OR MIT
 	checkdepends = desktop-file-utils
+	makedepends = cargo
 	makedepends = git
 	makedepends = gtk4
 	makedepends = just
 	makedepends = libadwaita
-	makedepends = rust
 	depends = glibc
 	depends = gpgme
 	depends = libgcc
 	depends = libgpg-error
 	depends = libseccomp
 	depends = zstd
-	source = git+https://github.com/guinux/piko.git#tag=v1.2.0
-	sha256sums = c126caec490efab7ee08be18c2909d87d6440d54207096a696db9fdc000fe2b4
+	source = git+https://github.com/guinux/piko.git#tag=v1.2.1
+	sha256sums = 563ca5b24f22345b2db529a5d8ec2ad4895b307669091bd10e162254930c258a
 
 pkgname = piko
 	pkgdesc = A simple, secure ALPM package manager (CLI)
