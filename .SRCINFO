@@ -1,6 +1,6 @@
 pkgbase = lexe-bin
 	pkgdesc = Node.js-compatible runtime built on QuickJS
-	pkgver = 0.1.15
+	pkgver = 0.1.18
 	pkgrel = 1
 	url = https://github.com/Ray-D-Song/lexe
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = lexe-bin
 	provides = lexe
 	conflicts = lexe
 	options = !debug
-	source = lexe-bin-0.1.15-LICENSE::https://raw.githubusercontent.com/Ray-D-Song/lexe/v0.1.15/LICENSE
+	source = lexe-bin-0.1.18-LICENSE::https://raw.githubusercontent.com/Ray-D-Song/lexe/v0.1.18/LICENSE
 	sha256sums = 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
-	source_x86_64 = lexe-bin-0.1.15-x86_64::https://github.com/Ray-D-Song/lexe/releases/download/v0.1.15/lexe-linux-x64-musl
-	sha256sums_x86_64 = 7edbf8d1355272502e0c412f014703ac86acc74e817a087ccadb6e36aeb1d62f
-	source_aarch64 = lexe-bin-0.1.15-aarch64::https://github.com/Ray-D-Song/lexe/releases/download/v0.1.15/lexe-linux-arm64-musl
-	sha256sums_aarch64 = 05c288822419833c6bee4fbeb163c52098c8bb7877bc27611e36fc88e16e6a0a
+	source_x86_64 = lexe-bin-0.1.18-x86_64::https://github.com/Ray-D-Song/lexe/releases/download/v0.1.18/lexe-linux-x64-musl
+	sha256sums_x86_64 = 83aea3d46b45de1bed0452a435315743e02d395ab04f4e5f601c15a7bfbb2b10
+	source_aarch64 = lexe-bin-0.1.18-aarch64::https://github.com/Ray-D-Song/lexe/releases/download/v0.1.18/lexe-linux-arm64-musl
+	sha256sums_aarch64 = 3c7a9c58d75b210b3f400b1108c017097e5e5b38da07bd2f55c66862e283ee85
 
 pkgname = lexe-bin
