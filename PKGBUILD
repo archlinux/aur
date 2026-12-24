@@ -40,7 +40,7 @@ backup=('etc/howdy/config.ini')
 install=howdy-next.install
 
 source=(
-	"howdy-next::git+${url}.git"
+	"git+${url}.git"
 	"polkit-agent-helper-howdy.conf"
 )
 b2sums=(
