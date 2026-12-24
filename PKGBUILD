@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Eaisly execute SQL against CSV/TSV/LTSV/JSON and Microsoft Excel™ with shell"
 
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${url}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('c7868ada3f700ce24b388fec8c8e9d643d30089ff8db66f81895fa2088014bca')
-sha256sums_x86_64=('94d92dfbeb2ada6ad17cf046ef0912458b9e53357580626dd9ea14f51c8e7c93')
-sha256sums_aarch64=('f573b5261becd4a9eacdb77f9a48674a850450cbaff13efd099b8e9d7db2e5a1')
+sha256sums=('c6805e1ccfe3503733d1395e1fc82bedefaa6385dd287168c11fa171c8d39b94')
+sha256sums_x86_64=('856f0cb7b281f65493813103ea010866e5e3779b7e45f9425131198bbcc605e8')
+sha256sums_aarch64=('4f49835fcd4d5b9eda62282ba813cfb70a416496f09059ed3a818c378a067dcf')
 
 
 verify() {

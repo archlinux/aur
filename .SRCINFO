@@ -1,6 +1,6 @@
 pkgbase = sqly-bin
 	pkgdesc = Eaisly execute SQL against CSV/TSV/LTSV/JSON and Microsoft Excel™ with shell
-	pkgver = 1.8.1
+	pkgver = 1.8.2
 	pkgrel = 1
 	url = https://github.com/nao1215/sqly
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = sqly-bin
 	provides = sqly
 	conflicts = sqly
 	options = !strip
-	source = sqly-1.8.1-checksums.txt::https://github.com/nao1215/sqly/releases/download/v1.8.1/checksums.txt
-	sha256sums = c7868ada3f700ce24b388fec8c8e9d643d30089ff8db66f81895fa2088014bca
-	source_x86_64 = sqly-1.8.1-x86_64.tgz::https://github.com/nao1215/sqly/releases/download/v1.8.1/sqly_1.8.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 94d92dfbeb2ada6ad17cf046ef0912458b9e53357580626dd9ea14f51c8e7c93
-	source_aarch64 = sqly-1.8.1-aarch64.tgz::https://github.com/nao1215/sqly/releases/download/v1.8.1/sqly_1.8.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = f573b5261becd4a9eacdb77f9a48674a850450cbaff13efd099b8e9d7db2e5a1
+	source = sqly-1.8.2-checksums.txt::https://github.com/nao1215/sqly/releases/download/v1.8.2/checksums.txt
+	sha256sums = c6805e1ccfe3503733d1395e1fc82bedefaa6385dd287168c11fa171c8d39b94
+	source_x86_64 = sqly-1.8.2-x86_64.tgz::https://github.com/nao1215/sqly/releases/download/v1.8.2/sqly_1.8.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 856f0cb7b281f65493813103ea010866e5e3779b7e45f9425131198bbcc605e8
+	source_aarch64 = sqly-1.8.2-aarch64.tgz::https://github.com/nao1215/sqly/releases/download/v1.8.2/sqly_1.8.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4f49835fcd4d5b9eda62282ba813cfb70a416496f09059ed3a818c378a067dcf
 
 pkgname = sqly-bin
