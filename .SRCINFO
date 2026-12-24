@@ -1,6 +1,6 @@
 pkgbase = cadcraft-nightly-bin
 	pkgdesc = CADCraft CAD editor - upstream nightly binary
-	pkgver = 0.22.1.nightly.20261223.51211051624.1.gff7f6073f2e2
+	pkgver = 0.22.1.nightly.20261224.51475478105.1.g3f4eefcbc55d
 	pkgrel = 1
 	url = https://github.com/storytold/cadcraft
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = cadcraft-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/cadcraft/releases/download/v0.22.1-nightly.20261223.51211051624.1.gff7f6073f2e2/cadcraft-0.22.1-nightly.20261223.51211051624.1.gff7f6073f2e2-linux-x86_64-nightly.tar.gz
-	sha256sums = dc2d5eca2479c81bef7e91254c4ddf1bc01f2ac806c28936199222ba74533fd8
+	source = https://github.com/storytold/cadcraft/releases/download/v0.22.1-nightly.20261224.51475478105.1.g3f4eefcbc55d/cadcraft-0.22.1-nightly.20261224.51475478105.1.g3f4eefcbc55d-linux-x86_64-nightly.tar.gz
+	sha256sums = d3e3f661b97db75f4d01076331dec5bd438bdc9a4f7a2f472104c054423cb1ba
 
 pkgname = cadcraft-nightly-bin
