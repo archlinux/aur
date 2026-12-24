@@ -1,6 +1,6 @@
 pkgbase = aether-sddm-git
 	pkgdesc = Aether Shell login theme for SDDM
-	pkgver = r5.g9ea63b3
+	pkgver = r11.g194f112
 	pkgrel = 1
 	url = https://github.com/clague/aether-sddm
 	install = aether-sddm.install

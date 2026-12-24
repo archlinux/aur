@@ -1,7 +1,7 @@
 # Maintainer: clague <clague@users.noreply.github.com>
 pkgname=aether-sddm-git
 _pkgname=aether-sddm
-pkgver=r9.g17ee129
+pkgver=r11.g194f112
 pkgrel=1
 pkgdesc='Aether Shell login theme for SDDM'
 arch=('any')
