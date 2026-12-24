@@ -1,8 +1,8 @@
 # Maintainer: Morgenstern <charles [at] charlesbwise [dot] com> 
 
 pkgname=puddletag
-pkgver=2.5.0
-pkgrel=2
+pkgver=3.0.0
+pkgrel=1
 pkgdesc='An audio tag editor for GNU/Linux'
 url="https://docs.${pkgname}.net/"
 license=('GPL-3.0-or-later')
@@ -11,9 +11,10 @@ depends=('python-configobj'
          'python-distro'
          'python-mutagen'
          'python-pyparsing'
-         'python-pyqt5'
+         'python-pyqt6'
+         'python-send2trash'
          'python-unidecode'
-         'qt5-svg')
+         'qt6-svg')
 makedepends=('python-build'
              'python-installer'
              'python-setuptools'
@@ -23,7 +24,7 @@ optdepends=('chromaprint: AcoustID support'
             'python-lxml: additional tag sources' 
             'quodlibet: QuodLibet library support')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/${pkgname}/${pkgname}/archive/${pkgver}.tar.gz")
-sha512sums=('05190c3c03d25bde1c247929fa76036a1975565ca22484cfff195a0921310bcb1bbcbf254f69d96811866e900e81193040cd2a853c5301acbb8d0fe783f9e6ba')
+sha512sums=('dc4abc475884a955f200ef073def4cdda5e428bd311c1a4aed1f680d87d657c538a7c7e87336c1c4c1381b9702cc3a441c800b385f761acb30f3e03b2d2435a1')
 
 build() {
   cd "${pkgname}-${pkgver}"
