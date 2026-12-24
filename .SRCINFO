@@ -1,12 +1,13 @@
 pkgbase = fim
-	pkgdesc = FIM (Fbi IMproved) is a highly customizable and scriptable image viewer.
+	pkgdesc = A highly customizable and scriptable image viewer.
 	pkgver = 0.8.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.nongnu.org/fbi-improved/
 	arch = i686
 	arch = x86_64
 	license = GPL-2.0-or-later
 	depends = jasper
+	depends = libarchive
 	depends = libexif
 	depends = poppler
 	depends = terminus-font

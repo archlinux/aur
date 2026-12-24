@@ -6,12 +6,12 @@
 
 pkgname=fim
 pkgver=0.8.0
-pkgrel=4
-pkgdesc='FIM (Fbi IMproved) is a highly customizable and scriptable image viewer.'
+pkgrel=5
+pkgdesc='A highly customizable and scriptable image viewer.'
 arch=('i686' 'x86_64')
 url='https://www.nongnu.org/fbi-improved/'
 license=('GPL-2.0-or-later')
-depends=('jasper' 'libexif' 'poppler' 'terminus-font')
+depends=('jasper' 'libarchive' 'libexif' 'poppler' 'terminus-font')
 optdepends=('aalib: ASCII art support'
             'djvulibre: djvu support'
             'giflib: GIF support'
@@ -34,7 +34,7 @@ sha256sums=('2c6b33c834ca41f7a6d6b2020eb4ff5c1facbab40b7c511c8ff93c74492bdd9d'
             '032267341ad5bcf5907a32f8239e52c84ecad1f3ad86b6473deea5cd7c339fe6')
 
 prepare() {
-  patch -p0 -i ../${pkgname}.patch
+  patch -p0 -i "${srcdir}/${pkgname}.patch"
 }
 
 build() {
