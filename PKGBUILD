@@ -2,7 +2,7 @@
 
 pkgname=litunes-bin
 _pkgname=litunes
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="iOS/iPhone/iPad manager (iTunes/iMazing alternative): USB/Wi-Fi, AirPlay, iCloud"
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('litunes' 'litunes-tui')
 conflicts=('litunes' 'litunes-git')
 options=('!strip')
 source=("${_pkgname}-v${pkgver}-x86_64-linux.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-linux.tar.gz")
-sha256sums=('2ff66e92b236097e0b84d0df896e2ea315c6033edfa542e7fd6463ba2b5e8f29')
+sha256sums=('fcc0d6ae8051cbc386e613c21b8b97507ac4f545cd4dad00c2847ff9a14b835c')
 
 package() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
