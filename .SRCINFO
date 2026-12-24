@@ -1,6 +1,6 @@
 pkgbase = tubetui-bin
 	pkgdesc = YouTube — and your own videos and music — in the terminal
-	pkgver = 0.13.25
+	pkgver = 0.13.26
 	pkgrel = 1
 	url = https://github.com/polblancoo/tubetui
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tubetui-bin
 	provides = tubetui
 	conflicts = tubetui
 	options = !strip
-	source = LICENSE-0.13.25::https://raw.githubusercontent.com/polblancoo/tubetui/v0.13.25/LICENSE
+	source = LICENSE-0.13.26::https://raw.githubusercontent.com/polblancoo/tubetui/v0.13.26/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = tubetui-x86_64-0.13.25.tgz::https://github.com/polblancoo/tubetui/releases/download/v0.13.25/tubetui-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 50674e748b0293f08f9d593a605de4c2c90e94d910c6109d9dceb1c35706a251
+	source_x86_64 = tubetui-x86_64-0.13.26.tgz::https://github.com/polblancoo/tubetui/releases/download/v0.13.26/tubetui-x86_64-linux.tar.gz
+	sha256sums_x86_64 = f8e3714095b50c729cef3355229fb0513ed719a212fd0e0b15b0241de0a5ddef
 
 pkgname = tubetui-bin
