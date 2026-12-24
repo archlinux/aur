@@ -1,6 +1,6 @@
 pkgbase = linkerd-edge-bin
 	pkgdesc = Ultralight, security-first service mesh for Kubernetes
-	pkgver = 26.12.4
+	pkgver = 26.12.5
 	pkgrel = 1
 	url = https://linkerd.io/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = linkerd-edge-bin
 	conflicts = linkerd-edge-recommended-bin
 	options = !debug
 	options = !strip
-	source_x86_64 = linkerd-26.12.4-x86_64::https://github.com/linkerd/linkerd2/releases/download/edge-26.12.4/linkerd2-cli-edge-26.12.4-linux-amd64
-	sha256sums_x86_64 = 24a89a45fee2e5fd043e2c1fb4c4f0f5b82641452227035da71697aceac0ff1c
-	source_aarch64 = linkerd-26.12.4-aarch64::https://github.com/linkerd/linkerd2/releases/download/edge-26.12.4/linkerd2-cli-edge-26.12.4-linux-arm64
-	sha256sums_aarch64 = 92a4d6d7f41e2022103cc99008c60f6cc0c30feb5259a0411b462ababa2f6705
+	source_x86_64 = linkerd-26.12.5-x86_64::https://github.com/linkerd/linkerd2/releases/download/edge-26.12.5/linkerd2-cli-edge-26.12.5-linux-amd64
+	sha256sums_x86_64 = c140f9b376790810f72402cbdfdd36a1a4d44eebcb99ff05daf2477a62359838
+	source_aarch64 = linkerd-26.12.5-aarch64::https://github.com/linkerd/linkerd2/releases/download/edge-26.12.5/linkerd2-cli-edge-26.12.5-linux-arm64
+	sha256sums_aarch64 = fa6d175f8e9ac83a228868f72de4b48b172a0be98f3d3ebf47706543bd4cbdc4
 
 pkgname = linkerd-edge-bin
