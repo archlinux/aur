@@ -1,7 +1,7 @@
 # Maintainer: Shanoa Ice <fuyutsuki98_r@outlook.com>
 
 pkgname=skills-manager-bin
-pkgver=1.48.0
+pkgver=1.49.0
 pkgrel=1
 epoch=
 pkgdesc="A lightweight desktop app to manage, sync, and organize AI agent skills across 15+ coding tools — Cursor, Claude Code, Codex, Copilot, and more."
@@ -17,7 +17,7 @@ provides=('skills-manager')
 conflicts=('skills-manager')
 replaces=()
 source_x86_64=("https://github.com/xingkongliang/skills-manager/releases/download/v$pkgver/skills-manager-${pkgver}-1.x86_64.rpm")
-b2sums_x86_64=('d30da70e505c0934668072b98a1011f445b80ca5c0a34dd3f525ff709195f3f06cd0a1d679bd703d013272c2bf122c5a214ac385b45b7367d770dd355915ee2a')
+b2sums_x86_64=('0a7551e30db3b14ae4e796e36c1d53448f681bfc56ab2abfe79505f914c093673325f65ccb9dde7fb68b3c8baded59f25bc74bb8c348fa1e9d06f1d0ade29bb9')
 noextract=('skills-manager-${pkgver}-1.x86_64.rpm')
 
 package() {
