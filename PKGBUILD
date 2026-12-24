@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=system-monitoring-center
-pkgver=3.5.0
+pkgver=3.6.0
 pkgrel=1
 pkgdesc="Multi-featured system monitor"
 arch=('any')
@@ -22,8 +22,7 @@ depends=(
 )
 makedepends=('meson')
 checkdepends=(
-  'appstream'
-  # 'appstream-glib'  ## test commented out in data/meson.build
+  'appstream-glib'
   'desktop-file-utils'
 )
 optdepends=(
@@ -32,7 +31,7 @@ optdepends=(
   'xorg-xrandr: for more accurate screen resolution and refresh rate detection'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5f81f1b8f0a6b12a4e7179b7545d1f7a164923f480263d72091fecde3d7e90d4')
+sha256sums=('2cf233ff6c640a8684ecd2d64ed68ac1ea7faa86c8da24245aa91c819b25200c')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -48,8 +47,6 @@ build() {
 
 check() {
   meson test -C build --no-rebuild --print-errorlogs
-
-  appstreamcli validate --no-net build/data/*.appdata.xml
 }
 
 package() {
