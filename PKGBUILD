@@ -11,7 +11,7 @@
 # Von dort wird gepusht — nicht von hier.
 
 pkgname=yakuda-connect
-pkgver=1.6.2
+pkgver=1.6.3
 pkgrel=1
 pkgdesc="WiVRn VR management software with gaming optimization and OpenXR/OpenVR fixes"
 arch=('any')
@@ -40,7 +40,7 @@ conflicts=('yakuda-connect-git')
 # Tag-Format im Repo ist v<version> -> v1.1.2
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Wird von 'updpkgsums' im AUR-Ordner gesetzt — NICHT von Hand eintragen.
-sha256sums=('c40a1b24cc252728d9f66685315d0914a877756ec4dfd0eff705f371633ab0bb')
+sha256sums=('26969c0f28a9d64d16dba93d7df867902234fc7eaa51c809bc309adfc30fa381')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
