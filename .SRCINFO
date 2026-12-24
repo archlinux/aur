@@ -1,0 +1,22 @@
+pkgbase = cam4u-nightly-bin
+	pkgdesc = Multi-camera USB preview app built with Rust and GPUI (nightly)
+	pkgver = 0.2.8.nightly.20261219.50466190205
+	pkgrel = 1
+	url = https://github.com/bookshiyi/cam4u
+	arch = x86_64
+	license = Apache-2.0
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libstdc++
+	depends = vulkan-icd-loader
+	optdepends = ffmpeg: 录制视频
+	provides = cam4u=0.2.8.nightly.20261219.50466190205
+	conflicts = cam4u
+	conflicts = cam4u-bin
+	options = !strip
+	options = !debug
+	source = cam4u-0.2.8.nightly.20261219.50466190205-x86_64.tar.gz::https://github.com/bookshiyi/cam4u/releases/download/nightly/cam4u-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = SKIP
+
+pkgname = cam4u-nightly-bin
