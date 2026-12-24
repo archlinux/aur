@@ -1,0 +1,239 @@
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -118,4 +118,2 @@
+ allowBuilds:
+-  '@azure/msal-node-extensions@5.3.2': true
+-  '@azure/msal-node-runtime@0.20.1': true
+   '@parcel/watcher@2.5.6': true
+@@ -162,3 +160,2 @@
+   '@vscode/web-editors@0.0.2-41>@vscode/hubrpc': 0.0.2-15
+-  '@azure/msal-node-extensions@5.3.2>keytar': file:extensions/microsoft-authentication/packageMocks/keytar
+   # pdf.js needs a native canvas only in Node.js; the PDF preview runs it in a webview
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -12382,5 +12382,4 @@
+       '@azure/msal-common': 16.11.1
+       '@azure/msal-node-runtime': 0.20.1
+-      keytar: file:extensions/microsoft-authentication/packageMocks/keytar
+ 
+   '@azure/msal-node-runtime@0.20.1': {}
+--- a/extensions/microsoft-authentication/package.json
++++ b/extensions/microsoft-authentication/package.json
+@@ -109,23 +109,2 @@
+         }
+-      },
+-      {
+-        "title": "Microsoft",
+-        "properties": {
+-          "microsoft-authentication.implementation": {
+-            "type": "string",
+-            "default": "msal",
+-            "enum": [
+-              "msal",
+-              "msal-no-broker"
+-            ],
+-            "enumDescriptions": [
+-              "%microsoft-authentication.implementation.enumDescriptions.msal%",
+-              "%microsoft-authentication.implementation.enumDescriptions.msal-no-broker%"
+-            ],
+-            "markdownDescription": "%microsoft-authentication.implementation.description%",
+-            "tags": [
+-              "onExP"
+-            ]
+-          }
+-        }
+       }
+@@ -149,4 +128,2 @@
+     "@azure/msal-node": "~5.4.3",
+-    "@azure/msal-node-extensions": "~5.3.2",
+-    "@azure/msal-node-runtime": "^0.20.0",
+     "@vscode/extension-telemetry": "^0.9.8",
+--- a/extensions/microsoft-authentication/package.nls.json
++++ b/extensions/microsoft-authentication/package.nls.json
+@@ -5,5 +5,2 @@
+ 	"signOut": "Sign Out",
+-	"microsoft-authentication.implementation.description": "The authentication implementation to use for signing in with a Microsoft account.",
+-	"microsoft-authentication.implementation.enumDescriptions.msal": "Use the Microsoft Authentication Library (MSAL) to sign in with a Microsoft account.",
+-	"microsoft-authentication.implementation.enumDescriptions.msal-no-broker": "Use the Microsoft Authentication Library (MSAL) to sign in with a Microsoft account using a browser. This is useful if you are having issues with the native broker.",
+ 	"microsoft-sovereign-cloud.environment.description": {
+--- a/extensions/microsoft-authentication/esbuild.mts
++++ b/extensions/microsoft-authentication/esbuild.mts
+@@ -4,5 +4,3 @@
+  *--------------------------------------------------------------------------------------------*/
+-import * as fs from 'node:fs';
+ import * as path from 'node:path';
+-import { resolvePackageDirectory } from '../esbuild-common.mts';
+ import { run } from '../esbuild-extension-common.mts';
+@@ -12,44 +10,2 @@
+ 
+-const isWindows = process.platform === 'win32';
+-const isMacOS = process.platform === 'darwin';
+-const isLinux = !isWindows && !isMacOS;
+-
+-const windowsArches = ['x64'];
+-const linuxArches = ['x64'];
+-
+-let platformFolder: string;
+-switch (process.platform) {
+-	case 'win32': platformFolder = 'windows'; break;
+-	case 'darwin': platformFolder = 'macos'; break;
+-	case 'linux': platformFolder = 'linux'; break;
+-	default: throw new Error(`Unsupported platform: ${process.platform}`);
+-}
+-
+-const arch = process.env.VSCODE_ARCH || process.arch;
+-
+-/**
+- * Copy native MSAL runtime binaries to the output directory.
+- */
+-async function copyNativeMsalFiles(outDir: string): Promise<void> {
+-	if (
+-		!(isWindows && windowsArches.includes(arch)) &&
+-		!isMacOS &&
+-		!(isLinux && linuxArches.includes(arch))
+-	) {
+-		return;
+-	}
+-
+-	const msalRuntimeDir = path.join(resolvePackageDirectory(import.meta.dirname, '@azure/msal-node-runtime'), 'dist', platformFolder, arch);
+-	try {
+-		const files = await fs.promises.readdir(msalRuntimeDir);
+-		for (const file of files) {
+-			if (/^(lib)?msal.*\.(node|dll|dylib|so)$/.test(file)) {
+-				await fs.promises.copyFile(path.join(msalRuntimeDir, file), path.join(outDir, file));
+-			}
+-		}
+-	} catch {
+-		// Skip if directory doesn't exist (unsupported platform/arch)
+-	}
+-}
+-
+ run({
+@@ -62,7 +18,4 @@
+ 	additionalOptions: {
+-		external: ['vscode', 'electron', './msal-node-runtime'],
+-		alias: {
+-			'keytar': path.resolve(import.meta.dirname, 'packageMocks', 'keytar', 'index.js'),
+-		},
++		external: ['vscode', 'electron'],
+ 	},
+-}, process.argv, copyNativeMsalFiles);
++}, process.argv);
+--- a/extensions/microsoft-authentication/src/extension.ts
++++ b/extensions/microsoft-authentication/src/extension.ts
+@@ -13,5 +13,2 @@
+ 
+-let implementation: 'msal' | 'msal-no-broker' = 'msal';
+-const getImplementation = () => workspace.getConfiguration('microsoft-authentication').get<'msal' | 'msal-no-broker'>('implementation') ?? 'msal';
+-
+ export async function initMicrosoftSovereignCloudAuthProvider(
+@@ -84,38 +81,2 @@
+ 	const mainTelemetryReporter = new MicrosoftAuthenticationTelemetryReporter(context.extension.packageJSON.aiKey);
+-	implementation = getImplementation();
+-	context.subscriptions.push(workspace.onDidChangeConfiguration(async e => {
+-		if (!e.affectsConfiguration('microsoft-authentication')) {
+-			return;
+-		}
+-		if (implementation === getImplementation()) {
+-			return;
+-		}
+-
+-		// Allow for the migration to be re-attempted if the user switches back to the MSAL implementation
+-		context.globalState.update('msalMigration', undefined);
+-
+-		const reload = l10n.t('Reload');
+-		const result = await window.showInformationMessage(
+-			'Reload required',
+-			{
+-				modal: true,
+-				detail: l10n.t('Microsoft Account configuration has been changed.'),
+-			},
+-			reload
+-		);
+-
+-		if (result === reload) {
+-			commands.executeCommand('workbench.action.reloadWindow');
+-		}
+-	}));
+-
+-	switch (implementation) {
+-		case 'msal-no-broker':
+-			mainTelemetryReporter.sendActivatedWithMsalNoBrokerEvent();
+-			break;
+-		case 'msal':
+-		default:
+-			break;
+-	}
+-
+ 	const uriHandler = new UriEventHandler();
+--- a/extensions/microsoft-authentication/src/node/cachedPublicClientApplication.ts
++++ b/extensions/microsoft-authentication/src/node/cachedPublicClientApplication.ts
+@@ -5,5 +5,4 @@
+ 
+-import { PublicClientApplication, AccountInfo, SilentFlowRequest, AuthenticationResult, InteractiveRequest, LogLevel, RefreshTokenRequest, BrokerOptions, DeviceCodeRequest } from '@azure/msal-node';
+-import { NativeBrokerPlugin } from '@azure/msal-node-extensions';
+-import { Disposable, SecretStorage, LogOutputChannel, window, ProgressLocation, l10n, EventEmitter, workspace, env, Uri, UIKind } from 'vscode';
++import { PublicClientApplication, AccountInfo, SilentFlowRequest, AuthenticationResult, InteractiveRequest, LogLevel, RefreshTokenRequest, DeviceCodeRequest } from '@azure/msal-node';
++import { Disposable, SecretStorage, LogOutputChannel, window, ProgressLocation, l10n, EventEmitter, env, Uri } from 'vscode';
+ import { DeferredPromise, raceCancellationAndTimeoutError } from '../common/async';
+@@ -15,17 +14,2 @@
+ 
+-/** The native broker, when this environment has one and the user has not turned it off. */
+-export function getNativeBrokerOptions(clientId: string, logger: LogOutputChannel): BrokerOptions | undefined {
+-	if (env.uiKind === UIKind.Web) {
+-		logger.info(`[${clientId}] Native Broker is not available in web UI`);
+-		return undefined;
+-	}
+-	if (workspace.getConfiguration('microsoft-authentication').get<'msal' | 'msal-no-broker'>('implementation') === 'msal-no-broker') {
+-		logger.info(`[${clientId}] Native Broker disabled via settings`);
+-		return undefined;
+-	}
+-	const nativeBrokerPlugin = new NativeBrokerPlugin();
+-	logger.info(`[${clientId}] Native Broker enabled: ${nativeBrokerPlugin.isBrokerAvailable}`);
+-	return nativeBrokerPlugin.isBrokerAvailable ? { nativeBrokerPlugin } : undefined;
+-}
+-
+ export class CachedPublicClientApplication implements ICachedPublicClientApplication {
+@@ -67,4 +51,2 @@
+ 		const loggerOptions = new MsalLoggerOptions(_logger, telemetryReporter);
+-		const broker = getNativeBrokerOptions(_clientId, _logger);
+-		this.isBrokerAvailable = !!broker;
+ 		this._pca = new PublicClientApplication({
+@@ -80,3 +62,2 @@
+ 			},
+-			broker,
+ 			cache: { cachePlugin: this._secretStorageCachePlugin }
+--- a/extensions/microsoft-authentication/src/node/authProvider.ts
++++ b/extensions/microsoft-authentication/src/node/authProvider.ts
+@@ -4,3 +4,3 @@
+  *--------------------------------------------------------------------------------------------*/
+-import { AccountInfo, AuthenticationResult, AuthError, ClientAuthError, ClientAuthErrorCodes, PublicClientApplication, ServerError } from '@azure/msal-node';
++import { AccountInfo, AuthenticationResult, AuthError, ClientAuthError, ClientAuthErrorCodes, ServerError } from '@azure/msal-node';
+ import { AuthenticationChallenge, AuthenticationConstraint, AuthenticationGetSessionOptions, AuthenticationProvider, AuthenticationProviderAuthenticationSessionsChangeEvent, AuthenticationProviderSessionOptions, AuthenticationSession, AuthenticationSessionAccountInformation, CancellationError, env, EventEmitter, ExtensionContext, ExtensionKind, l10n, LogOutputChannel, Uri, window } from 'vscode';
+@@ -8,3 +8,2 @@
+ import { CachedPublicClientApplicationManager } from './publicClientCache';
+-import { getNativeBrokerOptions } from './cachedPublicClientApplication';
+ import { UriEventHandler } from '../UriEventHandler';
+@@ -565,13 +564,6 @@
+ 	 * {@link WORKBENCH_INCLUDE_UNAPPROVED_ACCOUNTS}.
+-	 *
+-	 * With the native broker, a separate in-memory client lists every account the broker knows,
+-	 * approved or not, so nothing is approved, cached, persisted or announced, and the provider's own
+-	 * clients are not held up. Without the broker, the only accounts to ask about are the ones already
+-	 * approved here. Either way, the sessions returned carry no id token.
++	 * Only accounts already approved for the client are available without a broker.
+ 	 */
+ 	private async getSessionsIncludingUnapprovedAccounts(scopeData: ScopeData): Promise<AuthenticationSession[]> {
+-		const broker = getNativeBrokerOptions(scopeData.clientId, this._logger);
+-		const client = broker
+-			? new PublicClientApplication({ auth: { clientId: scopeData.clientId }, broker })
+-			: this.approvedAccountsClient(scopeData.clientId);
++		const client = this.approvedAccountsClient(scopeData.clientId);
+ 		if (!client) {
+@@ -582,5 +574,3 @@
+ 			authority: new URL(scopeData.tenant, this._env.activeDirectoryEndpointUrl).toString(),
+-			scopes: scopeData.scopesToSend,
+-			// The macOS broker requires the redirect URI; MSAL rejects it when the broker is not in use.
+-			redirectUri: broker && process.platform === 'darwin' ? Config.macOSBrokerRedirectUri : undefined
++			scopes: scopeData.scopesToSend
+ 		});

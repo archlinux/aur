@@ -1,0 +1,129 @@
+From 24eb4d0ee2ef46f2dd4918b8e0596801e5296396 Mon Sep 17 00:00:00 2001
+From: Robo <hop2deep@gmail.com>
+Date: Fri, 13 Nov 2026 23:02:29 +0000
+Subject: [PATCH] fix: trim leading whitespace on canvas font assignments for
+ webgl terminal (#348269)
+
+* fix: trim leading whitespace on canvas font assignments for webgl terminal
+
+Workaround for Chromium CSSParser::ParseFont missing ConsumeWhitespace()
+which causes xterm webgl font strings with leading whitespace to fall
+back to 10px sans-serif.
+
+* fix(terminal): apply the canvas font workaround to the main window
+
+xterm creates its WebGL canvases in the main window realm, so patching the
+terminal's own window has no effect for terminals in auxiliary windows.
+Probing there also throws, because auxiliary windows disallow
+document.createElement.
+
+---------
+
+Co-authored-by: Anthony Kim <anthonykim@microsoft.com>
+---
+ .../terminal/browser/terminalTabbedView.ts    |  2 +-
+ .../browser/xterm/terminalFontRendering.ts    | 45 +++++++++++++++++++
+ .../terminal/browser/xterm/xtermTerminal.ts   |  4 +-
+ 3 files changed, 49 insertions(+), 2 deletions(-)
+
+diff --git a/src/vs/workbench/contrib/terminal/browser/terminalTabbedView.ts b/src/vs/workbench/contrib/terminal/browser/terminalTabbedView.ts
+index 7a3dd584458..3788c1cf761 100644
+--- a/src/vs/workbench/contrib/terminal/browser/terminalTabbedView.ts
++++ b/src/vs/workbench/contrib/terminal/browser/terminalTabbedView.ts
+@@ -235,7 +235,7 @@ export class TerminalTabbedView extends Disposable {
+ 		const ctx = offscreenCanvas.getContext('2d');
+ 		if (ctx) {
+ 			const style = dom.getWindow(this._tabListElement).getComputedStyle(this._tabListElement);
+-			ctx.font = `${style.fontStyle} ${style.fontSize} ${style.fontFamily}`;
++			ctx.font = `${style.fontStyle} ${style.fontSize} ${style.fontFamily}`.trimStart();
+ 			const maxInstanceWidth = this._terminalGroupService.instances.reduce((p, c) => {
+ 				return Math.max(p, ctx.measureText(c.title + (c.description || '')).width + this._getAdditionalWidth(c));
+ 			}, 0);
+diff --git a/src/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.ts b/src/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.ts
+index 2697b22f5aa..025262d6eaa 100644
+--- a/src/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.ts
++++ b/src/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.ts
+@@ -12,6 +12,51 @@ const enum CssClasses {
+ 	Grayscale = 'terminal-font-rendering-grayscale'
+ }
+ 
++const leadingCssWhitespace = /^[ \t\r\n\f]+/;
++const patchedCanvasRealms = new WeakSet<Window>();
++let needsCanvasFontTrim: boolean | undefined;
++
++/**
++ * TODO(deepak1556): Remove once runtime fix is in place.
++ */
++export function ensureCanvasFontLeadingWhitespaceFix(targetWindow: Window): void {
++	if (needsCanvasFontTrim === undefined) {
++		const ctx = targetWindow.document.createElement('canvas').getContext('2d');
++		if (ctx) {
++			ctx.font = ' 24px monospace';
++			needsCanvasFontTrim = ctx.font === '10px sans-serif';
++		} else {
++			needsCanvasFontTrim = false;
++		}
++	}
++	if (!needsCanvasFontTrim || patchedCanvasRealms.has(targetWindow)) {
++		return;
++	}
++	patchedCanvasRealms.add(targetWindow);
++
++	const windowWithCtors = targetWindow as Window & typeof globalThis;
++	for (const ctor of [windowWithCtors.CanvasRenderingContext2D, windowWithCtors.OffscreenCanvasRenderingContext2D]) {
++		const proto = ctor?.prototype;
++		const descriptor = proto && Object.getOwnPropertyDescriptor(proto, 'font');
++		if (!descriptor?.set) {
++			continue;
++		}
++		const originalSet = descriptor.set;
++		Object.defineProperty(proto, 'font', {
++			...descriptor,
++			set(value: string) {
++				if (typeof value === 'string' && value.length > 0) {
++					const firstChar = value.charCodeAt(0);
++					if (firstChar === 32 /* ' ' */ || firstChar === 9 /* '\t' */ || firstChar === 10 /* '\n' */ || firstChar === 12 /* '\f' */ || firstChar === 13 /* '\r' */) {
++						value = value.replace(leadingCssWhitespace, '');
++					}
++				}
++				originalSet.call(this, value);
++			}
++		});
++	}
++}
++
+ export function updateTerminalFontRendering(terminal: Terminal, fontRendering: ITerminalConfiguration['fontRendering']): void {
+ 	const element = terminal.element;
+ 	if (!element) {
+diff --git a/src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.ts b/src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.ts
+index 5c94f925b4f..e42c8d7b087 100644
+--- a/src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.ts
++++ b/src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.ts
+@@ -12,6 +12,7 @@ import type { SerializeAddon as SerializeAddonType } from '@xterm/addon-serializ
+ import type { ImageAddon as ImageAddonType } from '@xterm/addon-image';
+ import type { ClipboardAddon as ClipboardAddonType } from '@xterm/addon-clipboard';
+ import * as dom from '../../../../../base/browser/dom.js';
++import { mainWindow } from '../../../../../base/browser/window.js';
+ import { IXtermCore } from '../xterm-private.js';
+ import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
+ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '../../../../../base/common/lifecycle.js';
+@@ -50,7 +51,7 @@ import { isNumber } from '../../../../../base/common/types.js';
+ import { clamp } from '../../../../../base/common/numbers.js';
+ import { LayoutSettings } from '../../../../services/layout/browser/layoutService.js';
+ import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
+-import { updateTerminalFontRendering } from './terminalFontRendering.js';
++import { ensureCanvasFontLeadingWhitespaceFix, updateTerminalFontRendering } from './terminalFontRendering.js';
+ 
+ const enum RenderConstants {
+ 	SmoothScrollDuration = 125
+@@ -981,6 +982,7 @@ export class XtermTerminal extends Disposable implements IXtermTerminal, IDetach
+ 			customGlyphs
+ 		});
+ 		this._webglWindow = dom.getWindow(this.raw.element);
++		ensureCanvasFontLeadingWhitespaceFix(mainWindow);
+ 		try {
+ 			this.raw.loadAddon(this._webglAddon);
+ 			this._logService.trace('Webgl was loaded');
+-- 
+2.56.1
+

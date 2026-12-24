@@ -27,6 +27,10 @@ SPDX-License-Identifier = "0BSD"
 [[annotations]]
 path = [
     "clipath.patch",
+    "fix-webgl-terminal-font.patch",
+    "remove-copilot.patch",
+    "remove-msal-broker.patch",
+    "remove-vsce-sign.patch",
 ]
 SPDX-FileCopyrightText = "code contributors"
 SPDX-License-Identifier = "MIT"

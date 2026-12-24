@@ -1,0 +1,194 @@
+--- a/package.json
++++ b/package.json
+@@ -118,5 +118,4 @@
+     "@microsoft/1ds-core-js": "^3.2.13",
+     "@microsoft/1ds-post-js": "^3.2.13",
+-    "@microsoft/copilot-sdk": "2.0.12-unstable.49385676310.g5d55d6d",
+     "@microsoft/dev-tunnels-connections": "^1.3.61",
+     "@microsoft/dev-tunnels-contracts": "^1.3.61",
+@@ -127,5 +126,4 @@
+     "@parcel/watcher": "^2.5.6",
+     "@vscode/codicons": "^0.0.46-54",
+-    "@vscode/copilot-api": "^0.5.2",
+     "@vscode/deviceid": "^0.1.1",
+     "@vscode/diff": "0.0.2-176",
+@@ -279,5 +277,4 @@
+   "optionalDependencies": {
+     "windows-foreground-love": "0.6.1"
+-  },
+-  "copilotRuntimeVersion": "1.0.125-1.unstable.r49385676310.g5d55d6d"
++  }
+ }
+--- a/remote/package.json
++++ b/remote/package.json
+@@ -17,7 +17,5 @@
+     "@microsoft/1ds-core-js": "^3.2.13",
+     "@microsoft/1ds-post-js": "^3.2.13",
+-    "@microsoft/copilot-sdk": "2.0.12-unstable.49385676310.g5d55d6d",
+     "@parcel/watcher": "^2.5.6",
+-    "@vscode/copilot-api": "^0.5.2",
+     "@vscode/deviceid": "^0.1.1",
+     "@vscode/diff": "0.0.2-176",
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -6,6 +6,4 @@
+   - extensions
+   - extensions/configuration-editing
+-  - extensions/copilot
+-  - extensions/copilot/chat-lib
+   - extensions/css-language-features
+   - extensions/css-language-features/server
+--- a/build/npm/dirs.ts
++++ b/build/npm/dirs.ts
+@@ -22,6 +22,4 @@
+ 	'extensions',
+ 	'extensions/configuration-editing',
+-	'extensions/copilot',
+-	'extensions/copilot/chat-lib',
+ 	'extensions/css-language-features',
+ 	'extensions/css-language-features/server',
+@@ -85,5 +83,4 @@
+ export const layoutRoots = [
+ 	'extensions',
+-	'extensions/copilot',
+ ];
+ 
+--- a/build/gulpfile.vscode.ts
++++ b/build/gulpfile.vscode.ts
+@@ -26,8 +26,7 @@
+ import { createAsar } from './lib/asar.ts';
+ import minimist from 'minimist';
+-import { compileNonNativeExtensionsBuildTask, compileNativeExtensionsBuildTask, compileAllExtensionsBuildTask, compileExtensionMediaBuildTask, cleanExtensionsBuildTask, compileCopilotExtensionBuildTask } from './gulpfile.extensions.ts';
++import { compileNonNativeExtensionsBuildTask, compileNativeExtensionsBuildTask, compileAllExtensionsBuildTask, compileExtensionMediaBuildTask, cleanExtensionsBuildTask } from './gulpfile.extensions.ts';
+ import { checkApiProposalNamesTask, copyCodiconsTask } from './lib/compilation.ts';
+-import { ensureCopilotPlatformPackage, getCopilotExcludeFilter, getCopilotRuntimePrebuildFiles, getCopilotRuntimeVersion, getCopilotTgrepExcludeFilter, getRipgrepExcludeFilter, renderCopilotShimLauncher } from './lib/copilot.ts';
+-import { getLockedVersion } from './lib/pnpmLock.ts';
++import { getRipgrepExcludeFilter, renderCopilotShimLauncher } from './lib/copilot.ts';
+ import { ensureOSProxyResolverPlatformPackage, getOSProxyResolverExcludeFilter, getOSProxyResolverPlatformFiles } from './lib/osProxyResolver.ts';
+ import { readAgentSdkResults } from './agent-sdk/common.ts';
+@@ -45,17 +44,4 @@
+ const root = path.dirname(import.meta.dirname);
+ const commit = getVersion(root);
+-const copilotRuntimeVersion = getCopilotRuntimeVersion(path.join(root, 'node_modules'));
+-if (packageJson.copilotRuntimeVersion !== copilotRuntimeVersion) {
+-	throw new Error(`package.json declares Copilot runtime ${packageJson.copilotRuntimeVersion}, but @microsoft/copilot-sdk bundles ${copilotRuntimeVersion}.`);
+-}
+-
+-function getLockedPackageVersion(packageName: string): string {
+-	const version = getLockedVersion('', packageName, root);
+-	if (!version) {
+-		throw new Error(`Package ${packageName} is missing a version in pnpm-lock.yaml.`);
+-	}
+-
+-	return version;
+-}
+ 
+ const sourceMappingURLBase = `https://main.vscode-cdn.net/sourcemaps/${commit}`;
+@@ -206,8 +192,4 @@
+ 				json.checksums = checksums;
+ 				json.version = version;
+-				json.copilotVersions = {
+-					runtime: copilotRuntimeVersion,
+-					sdk: getLockedPackageVersion('@microsoft/copilot-sdk'),
+-				};
+ 				// Stamp agentSdks from the per-platform results file produced
+ 				// by `build/agent-sdk/produce.ts` (an earlier pipeline step).
+@@ -253,12 +235,7 @@
+ 			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, '.moduleignore')))
+ 			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, `.moduleignore.${process.platform}`)));
+-		ensureCopilotPlatformPackage(platform, arch);
+-		const copilotRuntimePrebuilds = gulp.src(getCopilotRuntimePrebuildFiles(platform, arch), { base: '.', dot: true, allowEmpty: true });
+ 		ensureOSProxyResolverPlatformPackage(platform, arch);
+ 		const osProxyResolverPlatformPackage = gulp.src(getOSProxyResolverPlatformFiles(platform, arch), { base: '.', dot: true, allowEmpty: true });
+-		// `cleanedDeps` has already dropped dot files; keep those of the platform packages, such as SDK plugin manifests.
+-		const deps = merge(cleanedDeps, copilotRuntimePrebuilds, osProxyResolverPlatformPackage)
+-			.pipe(filter(getCopilotExcludeFilter(platform, arch), { dot: true }))
+-			.pipe(filter(getCopilotTgrepExcludeFilter(platform, arch), { dot: true }))
++		const deps = merge(cleanedDeps, osProxyResolverPlatformPackage)
+ 			.pipe(filter(getRipgrepExcludeFilter(platform, arch), { dot: true }))
+ 			.pipe(filter(getFoundryLocalExcludeFilter(), { dot: true }))
+@@ -270,6 +247,4 @@
+ 				'**/*.node',
+ 				'**/@vscode/ripgrep-universal/bin/**',
+-				// The SDK runtime wrapper and native module must remain adjacent on disk.
+-				'**/@microsoft/copilot-sdk-{darwin,linux,linuxmusl,win32}-*/**',
+ 				// The Dev Container CLI is spawned as an external Node process,
+ 				// so its bundled entrypoint must be available outside the ASAR.
+@@ -617,5 +592,4 @@
+ 			cleanExtensionsBuildTask,
+ 			compileNonNativeExtensionsBuildTask,
+-			compileCopilotExtensionBuildTask,
+ 			compileExtensionMediaBuildTask,
+ 			writeISODate('out-build'),
+--- a/build/next/index.ts
++++ b/build/next/index.ts
+@@ -113,6 +113,4 @@
+ 	'vs/platform/agentHost/node/diffWorkerMain',
+ 	'vs/platform/agentHost/node/containerWrapper/containerWrapperMain',
+-	'vs/platform/agentHost/node/copilot/extensionHost/agentHostExtensionBootstrap',
+-	'vs/platform/agentHost/node/copilot/extensionHost/agentHostExtensionApi',
+ 	'vs/workbench/api/node/extensionHostProcess',
+ ];
+--- a/src/vs/platform/agentHost/node/agentHostMain.ts
++++ b/src/vs/platform/agentHost/node/agentHostMain.ts
+@@ -29,5 +29,4 @@
+ import { IAgentHostCompletions } from './agentHostCompletions.js';
+ import { IAgentHostClientConnectionService } from './agentHostClientConnectionService.js';
+-import { CopilotAgent } from './copilot/copilotAgent.js';
+ import { ClaudeAgent } from './claude/claudeAgent.js';
+ import { ClaudeSdkPackage } from './claude/claudeAgentSdkService.js';
+@@ -198,6 +197,4 @@
+ 			byok: { kind: 'renderer', bridgeRegistry: byokLmBridgeRegistry },
+ 			clientCommandsRegistry,
+-			// On-device models run only in this local utility-process host, never in agentHostServerMain.
+-			localModel: { kind: 'localUtilityProcess' },
+ 			onStartupPhase: markStartupPhase,
+ 		});
+@@ -247,5 +244,4 @@
+ 		}
+ 		markStartupPhase('providers');
+-		providerService.registerProvider(instantiationService.createInstance(CopilotAgent, hostLaunchKind === AgentHostLaunchKind.VSCodeMainProcess));
+ 		// Claude and Codex providers are gated on two things:
+ 		//  1. The user-facing enable toggle (`chat.agentHost.<x>Agent.enabled`,
+--- a/src/vs/platform/agentHost/node/agentHostServices.ts
++++ b/src/vs/platform/agentHost/node/agentHostServices.ts
+@@ -33,5 +33,5 @@
+ import { IAgentHostReviewService } from '../common/agentHostReviewService.js';
+ import { IAgentHostSubscriptionService } from '../common/agentHostSubscriptionService.js';
+-import { CopilotApiService, ICopilotApiService } from './shared/copilotApiService.js';
++import { ICopilotApiService } from './shared/copilotApiService.js';
+ import { CopilotAccountService, ICopilotAccountService } from './copilot/copilotAccountService.js';
+ import { AgentHostUtilityModelService, IAgentHostUtilityModelService } from './agentHostUtilityModelService.js';
+@@ -44,5 +44,5 @@
+ import { ClaudeProxyService, IClaudeProxyService } from './claude/claudeProxyService.js';
+ import { ByokLmProxyService, IByokLmProxyService, NullByokLmProxyService } from './copilot/byokLmProxyService.js';
+-import { ILocalModelSetupService, LocalModelSetupService, NullLocalModelSetupService } from './copilot/localModelBridge/localModelSetupService.js';
++import { ILocalModelSetupService, NullLocalModelSetupService } from './copilot/localModelBridge/localModelSetupService.js';
+ import { CodexProxyService, ICodexProxyService } from './codex/codexProxyService.js';
+ import { NodeWorkerDiffComputeService } from './diffComputeService.js';
+@@ -123,5 +123,15 @@
+ 	services.set(IAgentHostStorageService, new SyncDescriptor(AgentHostStorageService, [inputs.storageResource]));
+ 	services.set(IAgentHostGitHubService, new SyncDescriptor(AgentHostGitHubService, [inputs.gitHubServiceOptions]));
+-	services.set(ICopilotApiService, inputs.copilotApiService ?? new SyncDescriptor(CopilotApiService, [inputs.fetchFn]));
++	// AgentHostUtilityModelService requires ICopilotApiService at startup even without Copilot.
++	const unavailable = (): never => { throw new Error('Copilot API is unavailable in this build.'); };
++	services.set(ICopilotApiService, inputs.copilotApiService ?? {
++		_serviceBrand: undefined,
++		messages: unavailable,
++		countTokens: unavailable,
++		responses: unavailable,
++		models: async () => [],
++		resolveApiEndpoint: async () => undefined,
++		resolveRestrictedTelemetryContext: async () => ({ restrictedTelemetryEnabled: false, trackingId: undefined, telemetryEndpoint: undefined }),
++	});
+ 	services.set(IAgentHostCustomizationEnablementService, new SyncDescriptor(AgentHostCustomizationEnablementService));
+ 	services.set(IAgentHostSessionStateStore, new SyncDescriptor(AgentHostSessionStateStore, [SESSION_STATE_MIRROR_FLUSH_DELAY]));
+@@ -188,7 +198,4 @@
+ 		inputs.byok.kind === 'renderer' ? new SyncDescriptor(ByokLmProxyService) : new NullByokLmProxyService(),
+ 	);
+-	services.set(
+-		ILocalModelSetupService,
+-		inputs.localModel?.kind === 'localUtilityProcess' ? new SyncDescriptor(LocalModelSetupService) : new NullLocalModelSetupService(),
+-	);
++	services.set(ILocalModelSetupService, new NullLocalModelSetupService());
+ }

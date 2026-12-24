@@ -1,39 +1,54 @@
-pkgbase = code
+pkgbase = code-oss
 	pkgdesc = The Open Source build of Visual Studio Code (vscode) editor
-	pkgver = 1.138.0
-	pkgrel = 2
+	pkgver = 1.151.1
+	pkgrel = 1
 	url = https://github.com/microsoft/vscode
 	arch = x86_64
 	license = MIT
-	makedepends = git
-	makedepends = nodejs-lts-krypton
-	makedepends = npm
-	makedepends = python
 	makedepends = desktop-file-utils
-	makedepends = zip
+	makedepends = git
 	makedepends = jq
-	depends = electron42
+	makedepends = krb5
+	makedepends = node-gyp
+	makedepends = nodejs-lts-krypton>=24.22.3
+	makedepends = pnpm>=12.26.0
+	makedepends = python
+	depends = electron43
+	depends = hicolor-icon-theme
 	depends = libsecret
 	depends = libx11
 	depends = libxkbfile
 	depends = ripgrep
 	optdepends = bash-completion: Bash completions
-	optdepends = zsh-completions: ZSH completitons
-	optdepends = x11-ssh-askpass: SSH authentication
-	provides = vscode
+	optdepends = zsh: Zsh completions
+	optdepends = git: built-in Git integration
+	optdepends = krb5: Kerberos proxy authentication
+	optdepends = bubblewrap: agent terminal sandboxing
+	optdepends = socat: agent terminal sandboxing
+	provides = code=1.151.1
+	provides = vscode=1.151.1
+	conflicts = code
 	options = !strip
 	options = !debug
-	source = vscode::git+https://github.com/microsoft/vscode.git#tag=1.138.0
+	source = vscode::git+https://github.com/microsoft/vscode.git#tag=1.151.1
 	source = code.mjs
 	source = code.sh
 	source = product_json.diff
 	source = clipath.patch
+	source = remove-copilot.patch
+	source = remove-msal-broker.patch
+	source = remove-vsce-sign.patch
+	source = fix-webgl-terminal-font.patch
 	source = 0009-openvsx-extension-signature.patch
-	sha512sums = c8d6e750a58c21751f5f6addaaa7e37bc437aefc64c592e03280bd2ce12944d5d2069854280fe33b23b17fb9651eadec1a992bf281d70d45776212b6b7a19bf5
+	sha512sums = 67107e353c1344394790d8b26f38148af089b5deaaf75de0f9d5208cc3ed1b243c62a6e892c17859280ac53c29456db7cd4ee08ed4c071027ca5d7639ad402de
 	sha512sums = 793f9ff6306e3992ac89802d98110cba288ea1181a901467333293b7d76182ef9792c2a39ff49d9347a18a174b1f42bc58862091dff583f4146c2704eea28033
 	sha512sums = 937299c6cb6be2f8d25f7dbc95cf77423875c5f8353b8bd6cd7cc8e5603cbf8405b14dbf8bd615db2e3b36ed680fc8e1909410815f7f8587b7267a699e00ab37
 	sha512sums = b1aa0d7c5b3e3e8ba1172822d75ea38e90efc431b270e0b4ca9e45bf9c0be0f60922c8618969ef071b5b6dbd9ac9f030294f1bf49bcc28c187b46d113dca63a7
 	sha512sums = e570b30cd470190aa56596913478d5fb8ba265a0f8c9d1408ea2118612cc69a360cc55e4523c3dc9c65f73e3dea53fc6620c97f6592fb9f86c3aca51ad3d9744
+	sha512sums = 9d00c5f6bdb13d1193407a2095b5bd02487e97866d732967bc2451dc75354cbe3020d9104c91ef8ae0d54eb872c2632bf3daee4c519f75ccc710b2a71011badf
+	sha512sums = 5996d5ce43c2b7a1ac16fd97e4eb69cc13b0ec08134f21bb18b38e472c1d76e37125a198947cd40c896ecbd69580070d60a998769c801df06100a1332629fe7d
+	sha512sums = 91aecc4eb0b32892a70e19dc8216bb810133f5730191e48f19fc03398d9efd464b5664f883fdf58df81264a8852ad35fb1a287578c36c5ef08c1685664835a95
+	sha512sums = 3439530090f5b59b56793d0d7c2f039e51f5b9a0df6ff67b4862f9dac68136338f3ca2a38485720e9736019f80f58a0f38b7def8f80a656358b83b1ede7ef2b5
 	sha512sums = bfd1a1feb9e6250e086c5a8513f325a2623e6724c094f2125f0c6fb36b88d8416745bd5f5e21a7f6e82bc45104d8ea0050210a7ba46befcb99f39052bf7ece13
 
-pkgname = code
+pkgname = code-oss

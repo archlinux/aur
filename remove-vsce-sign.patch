@@ -1,0 +1,47 @@
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -149,4 +149,6 @@
+   windows-foreground-love@0.6.1: true
+ overrides:
++  '@vscode/vsce>@vscode/vsce-sign': '-'
++  '@vscode/vsce>keytar': '-'
+   node-gyp-build: 4.8.1
+   kerberos@2.1.1>node-addon-api: 7.1.0
+--- a/build/pnpm-workspace.yaml
++++ b/build/pnpm-workspace.yaml
+@@ -30,7 +30,7 @@
+   dirs: []
+ allowBuilds:
+-  '@vscode/vsce-sign@2.1.1': true
+   esbuild@0.27.2: true
+   fsevents@2.3.3: true
+ overrides:
++  '@vscode/vsce>@vscode/vsce-sign': file:npm/packageMocks/vsce-sign
+   yauzl: ^3.3.1
+--- /dev/null
++++ b/build/npm/packageMocks/vsce-sign/package.json
+@@ -0,0 +1,5 @@
++{
++  "name": "@vscode/vsce-sign",
++  "version": "2.1.1",
++  "main": "index.js"
++}
+--- /dev/null
++++ b/build/npm/packageMocks/vsce-sign/index.js
+@@ -0,0 +1,8 @@
++const unavailable = () => {
++	throw new Error('@vscode/vsce-sign is unavailable in this build.');
++};
++
++exports.generateManifest = unavailable;
++exports.verify = unavailable;
++exports.zip = unavailable;
++exports.ExtensionSignatureVerificationCode = {};
+--- a/build/gulpfile.vscode.ts
++++ b/build/gulpfile.vscode.ts
+@@ -263,5 +263,4 @@
+ 				'**/node-pty/package.json',
+ 				'**/*.wasm',
+-				'**/@vscode/vsce-sign/bin/*',
+ 			], [
+ 				'**/*.mk',
