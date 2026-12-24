@@ -1,4 +1,4 @@
-# Maintainer: Sam Stuewe <halosghost at archlinux dot info>
+# Maintainer: airkoala <airkoala (at) airkoala (dot) lol>
 pkgname=libsixel-git
 pkgver=r3472.a786a6ffd
 pkgrel=1
