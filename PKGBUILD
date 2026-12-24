@@ -1,7 +1,7 @@
 # Maintainer: Rodney Annand <annand.rodney at gmail dot com>
 
 pkgname=putmpv-bin
-pkgver=1.0.15
+pkgver=1.0.16
 pkgrel=1
 pkgdesc="Desktop app for browsing Put.io media and handing playback off to MPV"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("PutMPV-${pkgver}::https://github.com/X0RA/Slint_PutMPV/releases/downloa
         "LICENSE::https://raw.githubusercontent.com/X0RA/Slint_PutMPV/main/LICENSE"
         "putmpv.png"
         "putmpv.desktop")
-sha256sums=('c06516b8251a20ecb9841b375ce097f93cb948d232a86b1e71aa9a1fc1cd86cf'
+sha256sums=('7bb91bcc07e7983a88c877b9050b3aa8d1c3627f715014c07782d8508bcde8b4'
             'f1792d4b05b3c2e0f3aeeebf3e0b218e28c6e86bdc26914e3ad21371c588c841'
             'fb051655d5ffe59407b6693dc793f7a65b56d0826c52b98d372b18efbac95aa5'
             'ba6cacfa9c71477dd822865a2dac8360fb26a858c22be7f81e0322a0547b3111')
