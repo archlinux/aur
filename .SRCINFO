@@ -1,6 +1,6 @@
 pkgbase = tokscale-git
 	pkgdesc = CLI tool and TUI for tracking token usage and costs from AI coding agents (development branch)
-	pkgver = 4.7.0.r1851.g22b9dbd5
+	pkgver = 4.27.2.r2597.gdc0f16eb
 	pkgrel = 1
 	url = https://github.com/junhoyeo/tokscale
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = tokscale-git
 	makedepends = git
 	makedepends = cargo
 	makedepends = rust
-	makedepends = openssl
+	makedepends = perl
 	makedepends = pkg-config
 	depends = glibc
 	depends = gcc-libs

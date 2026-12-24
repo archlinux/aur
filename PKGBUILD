@@ -1,14 +1,14 @@
 # Maintainer: Ricky Morabito <codericcardo@gmail.com>
 
 pkgname=tokscale-git
-pkgver=4.7.0.r1851.g22b9dbd5
+pkgver=4.27.2.r2597.gdc0f16eb
 pkgrel=1
 pkgdesc='CLI tool and TUI for tracking token usage and costs from AI coding agents (development branch)'
 arch=('x86_64')
 url='https://github.com/junhoyeo/tokscale'
 license=('MIT')
 depends=('glibc' 'gcc-libs')
-makedepends=('git' 'cargo' 'rust' 'openssl' 'pkg-config')
+makedepends=('git' 'cargo' 'rust' 'perl' 'pkg-config')
 provides=('tokscale')
 conflicts=('tokscale' 'tokscale-bin')
 source=("$pkgname::git+https://github.com/junhoyeo/tokscale.git#branch=main")
@@ -21,11 +21,6 @@ pkgver() {
         "$(git describe --tags --abbrev=0 | sed 's/^v//')" \
         "$(git rev-list --count HEAD)" \
         "$(git rev-parse --short HEAD)"
-}
-
-prepare() {
-    cd "$srcdir/$pkgname"
-    sed -i 's/native-tls-vendored/native-tls/g' Cargo.toml crates/*/Cargo.toml
 }
 
 build() {
