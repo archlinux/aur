@@ -1,7 +1,7 @@
 pkgbase = ryzenadj-gtk
 	pkgdesc = A modern, polished GTK4/Libadwaita graphical wrapper for ryzenadj (AMD power management adjustment tool).
-	pkgver = 1.9.1
-	pkgrel = 3
+	pkgver = 1.9.2
+	pkgrel = 1
 	url = https://github.com/marleylinux/Ryzenadj-gtk
 	install = ryzenadj-gtk.install
 	arch = any
@@ -11,8 +11,9 @@ pkgbase = ryzenadj-gtk
 	depends = gtk4>=4.16
 	depends = libadwaita>=1.6
 	depends = ryzenadj
+	depends = sudo
 	optdepends = ryzen_smu-dkms-git: enhanced hardware monitoring and control
-	source = ryzenadj-gtk-1.9.1-3.tar.gz::https://github.com/marleylinux/Ryzenadj-gtk/archive/refs/tags/v1.9.1-3.tar.gz
-	sha256sums = 9eb35b19c49b90563149336bab79a028e12945e385ed6eeaf9ed3591c0d4b124
+	source = ryzenadj-gtk-1.9.2-1.tar.gz::https://github.com/marleylinux/Ryzenadj-gtk/archive/refs/tags/v1.9.2-1.tar.gz
+	sha256sums = 6bd36447c9997701dae5b240af19656907c51e0556b4410e55dc026934c032e6
 
 pkgname = ryzenadj-gtk
