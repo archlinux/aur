@@ -5,12 +5,12 @@
 pkgname=anytype-alpha-bin
 _pkgname=anytype
 pkgver=0.57.12_alpha
-pkgrel=1
+pkgrel=2
 pkgdesc="Operating environment for the new internet (Anytype)"
 arch=('x86_64')
 url="https://anytype.io"
 license=('LicenseRef-ASAL-1.0')
-depends=('alsa-lib' 'glibc' 'gcc-libs' 'glib2' 'hicolor-icon-theme' 'libsecret' 'nspr' 'nss')
+depends=('alsa-lib' 'glibc' 'libgcc' 'libstdc++' 'glib2' 'hicolor-icon-theme' 'libsecret' 'nspr' 'nss')
 
 optdepends=('org.freedesktop.secrets: for not having to sign in each time')
 provides=('anytype')
