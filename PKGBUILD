@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=hledger-lsp
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc='Language Server Protocol (LSP) implementation for hledger journal files'
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(glibc)
 makedepends=(go)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('80aa6ba184d036cbf264d5bbc3dd009403ab60c74972eacaa1e104150e06b1c4')
+sha256sums=('bf295d20564a1a7d16fec140f593ec390c2a851adaa6a2c6b59efb94a9187b29')
 
 build() {
 	cd "$_archive"
