@@ -3,7 +3,7 @@
 # https://github.com/BlackCatDevel0per
 
 pkgname=scalingo-bin
-pkgver=1.54.0
+pkgver=1.55.0
 pkgrel=1
 pkgdesc="Command Line client for Scalingo PaaS"
 arch=("x86_64" "aarch64")
@@ -16,8 +16,8 @@ options=(!strip !debug)
 source_x86_64=("https://github.com/Scalingo/cli/releases/download/${pkgver}/scalingo_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/Scalingo/cli/releases/download/${pkgver}/scalingo_${pkgver}_linux_arm64.tar.gz")
 
-sha256sums_x86_64=("abccc1ec41af83d1a265c5b96aff1edf7b84bab1e1e4a41c67e9d41b7ddae9e9")
-sha256sums_aarch64=("73e4901e443709a881684f4731423ec0918cfd99035d2ccc295efabf40c0195c")
+sha256sums_x86_64=("e9b934de93ceddd5d7f4aea3833181e58dded2ddd16eaeb7632f7ccb734a5243")
+sha256sums_aarch64=("1b58ef5d5e360a5b0a5ad05f3e66da3ecd57d3ac7c490f92baaa1bee5110792e")
 
 package() {
 	cd ${srcdir}/scalingo_${pkgver}_linux_*64
