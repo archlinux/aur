@@ -2,7 +2,7 @@
 # Installs the prebuilt headroom binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-headroom-bin
 _app=headroom
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="See what fills your disks: a sunburst of folders and files, like Filelight (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-headroom')
 conflicts=('soroi-headroom' 'headroom')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('231b990c284be6933d5e4dfc646c9f6f42be0c7e73ab43cf36754df2e115d131')
+sha256sums_x86_64=('f3bdc31173ad7ecd577c787c8a3bf8c0c041994865588ee7dde842335c4939db')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
