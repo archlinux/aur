@@ -4,7 +4,7 @@
 # The nightly channel (docs/architecture/adr/0037-nightly-channel.md): builds main.
 pkgbase=irlume-git
 pkgname=(irlume-git irlume-kcm-git)
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Face authentication for Linux: IR cameras, consent-gated, photo-spoofing resistant, TPM-sealed, password always works (nightly: builds main)"
 arch=('x86_64')
@@ -32,18 +32,18 @@ fi
 # on main are GitHub's squash merges, signed by GitHub's web-flow key, not
 # by the release key the release recipe checks tags with (ADR-0037).
 # The ONNX model weights are NOT in the
-# tag; they are hosted as release assets on the version-independent `models-v1`
+# tag; they are hosted as release assets on the version-independent `models-v2`
 # release (kept out of Git LFS so builds do not consume the account's LFS
 # bandwidth quota). makepkg downloads and checksum-verifies them as extra
 # sources here, and prepare() stages them into the build tree.
 source=("irlume::git+https://github.com/archledger/irlume.git#branch=main"
-        "glintr100.onnx::https://github.com/archledger/irlume/releases/download/models-v1/glintr100.onnx"
-        "face_detection_yunet_2023mar.onnx::https://github.com/archledger/irlume/releases/download/models-v1/face_detection_yunet_2023mar.onnx"
-        "face_landmark.onnx::https://github.com/archledger/irlume/releases/download/models-v1/face_landmark.onnx"
-        "blaze_face_short_range.onnx::https://github.com/archledger/irlume/releases/download/models-v1/blaze_face_short_range.onnx"
-        "face_landmarks_detector.tflite::https://github.com/archledger/irlume/releases/download/models-v1/face_landmarks_detector.tflite"
-        "liveness_vit.onnx::https://github.com/archledger/irlume/releases/download/models-v1/liveness_vit.onnx"
-        "flir.onnx::https://github.com/archledger/irlume/releases/download/models-v1/flir.onnx"
+        "glintr100.onnx::https://github.com/archledger/irlume/releases/download/models-v2/glintr100.onnx"
+        "face_detection_yunet_2023mar.onnx::https://github.com/archledger/irlume/releases/download/models-v2/face_detection_yunet_2023mar.onnx"
+        "face_landmark.onnx::https://github.com/archledger/irlume/releases/download/models-v2/face_landmark.onnx"
+        "blaze_face_short_range.onnx::https://github.com/archledger/irlume/releases/download/models-v2/blaze_face_short_range.onnx"
+        "face_landmarks_detector.tflite::https://github.com/archledger/irlume/releases/download/models-v2/face_landmarks_detector.tflite"
+        "liveness_vit.onnx::https://github.com/archledger/irlume/releases/download/models-v2/liveness_vit.onnx"
+        "flir.onnx::https://github.com/archledger/irlume/releases/download/models-v2/flir.onnx"
         # TFLite C runtime (#295): no current Arch/AUR system package exists
         # (AUR libtensorflow-lite is 2.4-era), so the pinned irlume-built
         # artifact bundles at the daemon resolver's first probed path.
@@ -54,7 +54,7 @@ sha256sums=('SKIP'
             '821683be088447839638f79d64268bd501bdb72e5d9e262ec981c7e252956caf'
             'c5453678015f6289c1d77bda88a8ba9c87574f01de1a05ba1909b9a7e08b237b'
             'c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5'
-            'c7f8a6f3054b11f9719f5e24d37ec227721608fff8b90373c6c3e7659864161c'
+            'bd97ec01fc990f22b825f51005c883a5f073cdd6c78bcd2a688b3493cf261cbd'
             'df80cea7228b92562692e56aac965d35766c77399159798c552fb3c77b410c72'
             'dd3abcdbc0f35a9466a682358955ac3826a9a81590cd6b8abcf98548e17bd311')
 
