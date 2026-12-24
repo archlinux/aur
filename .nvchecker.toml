@@ -1,5 +1,5 @@
-[pnpm]
+[runpm]
 source = "git"
-git = "https://github.com/pnpm/pnpm.git"
+git = "https://github.com/vibevm/runpm.git"
 prefix = "v"
-exclude_regex = '.*(alpha|beta|dev|rc).*'
+include_regex = '.*-runpm\.\d+'

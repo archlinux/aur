@@ -1,26 +1,31 @@
-# Maintainer: Daniel M. Capella <polyzen@archlinux.org>
+# Maintainer: Sergey Shatunov <me@aur.rocks>
+# Contributor: Daniel M. Capella <polyzen@archlinux.org>
 # Contributor: Severen Redwood <me@severen.dev>
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
-pkgname=pnpm
-pkgver=12.29.0
+pkgname=runpm
+pkgver=12.29.0-runpm.1
+_tag=${pkgver}
+_pnpm_ver=${pkgver%%-*}
+pkgver=${pkgver/-runpm/}
 pkgrel=1
-pkgdesc='Fast, disk space efficient package manager'
+pkgdesc='A package manager based on pnpm. No politics.'
 arch=(x86_64)
-url=https://pnpm.io
+url=https://vibevm.org/runpm
 license=(MIT)
 depends=(sh glibc libgcc sqlite zstd)
 depends_aarch64=(libatomic)
 makedepends=(cargo git mold npm)
+confilcts=(pnpm)
+provides=("pnpm=${_pnpm_ver}")
 source=(
-  "git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed"
+  "git+https://github.com/vibevm/runpm.git#tag=v$_tag"
   pnpm.sh
   pnpm.fish
 )
-b2sums=('08f323825eada8ea53aaf375796f7621bd42fbe29eae289fde773ef957c0b2c929aeca93f313230f9d2cc269b5c5ea9182337ee69c42754a01ac9daee4222cb9'
+b2sums=('b952db0a51bc130f5396783683454437f52a9189103461b0a65c169498ce65f1ee3e8c3d5528aec06cbcaafb599f359d779a737fa9783789444ce258dad8b4c7'
         'f0b7eb8016921175423dc33b7bf2f47a0f79d64fa5870630ed6b423576b3ea16d5021d153f125592e36d3b179d2a6105388dcb741a0503fb7d93c50a795262e8'
         '40bf9fbad001022f2930ae4fdd9946eb3230954a011d1e7bcf86ca7efb839c001204cd342a380c9b965a9f6800d6c1fa4fdbcd116a1d9a251ea6cd1ce7c988b3')
-validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
   cd "$pkgname"
@@ -48,7 +53,7 @@ build() {
 package() {
   cd "$pkgname"
 
-  install -Dm0755 -t "${pkgdir}/usr/bin/" "target/release/${pkgname}"
+  install -Dm0755 "target/release/pnpm" "${pkgdir}/usr/bin/runpm"
   install -Dm0644 -t "${pkgdir}/usr/share/licenses/${pkgname}" LICENSE
 
   install -Dm0644 <(target/release/pnpm completion bash) "${pkgdir}/usr/share/bash-completion/completions/${pkgname}"
@@ -57,12 +62,14 @@ package() {
 
   (
     cd "${pkgdir}/usr/bin"
-    install -Dm0755 <(echo -e '#!/bin/sh\nexec /usr/bin/pnpm dlx "$@"') pnpx
-    ln -s pnpm pn
-    ln -s pnpx pnx
+    ln -s runpm pnpm
+    ln -s runpm pn
+    ln -s runpm pnx
+    ln -s runpm pnpx
+    ln -s runpm runpx
   )
 
-  install -Dm0644 "${srcdir}/pnpm.sh" "${pkgdir}/etc/profile.d/pnpm.sh"
+  install -Dm0644 "${srcdir}/pnpm.sh" "${pkgdir}/etc/profile.d/${pkgname}.sh"
   install -Dm0644 "${srcdir}/pnpm.fish" \
-    "${pkgdir}/usr/share/fish/vendor_conf.d/pnpm.fish"
+    "${pkgdir}/usr/share/fish/vendor_conf.d/${pkgname}.fish"
 }
