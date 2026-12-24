@@ -1,19 +1,19 @@
 pkgbase = lazy-tmux
 	pkgdesc = Fast tmux session manager
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 2
 	url = https://github.com/alchemmist/lazy-tmux
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	source_x86_64 = lazy-tmux_0.3.8_linux_amd64.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.8/lazy-tmux_linux_amd64.tar.gz
-	source_x86_64 = lazy-tmux_0.3.8_linux_amd64_fzf.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.8/lazy-tmux_linux_amd64_fzf.tar.gz
-	sha256sums_x86_64 = 644ec945b91c660e0a8ab119598af83c0ff454b99f5274313b679d46bc2969e2
-	sha256sums_x86_64 = c0808fc0d5b5804e1ee284f47c1d9a3ee6d8c0a72d91352a86053fe602b620b4
-	source_aarch64 = lazy-tmux_0.3.8_linux_arm64.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.8/lazy-tmux_linux_arm64.tar.gz
-	source_aarch64 = lazy-tmux_0.3.8_linux_arm64_fzf.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.8/lazy-tmux_linux_arm64_fzf.tar.gz
-	sha256sums_aarch64 = bfcb7fbac36396557da5977cd7e3126222daf93623e769526d2804b5220ec755
-	sha256sums_aarch64 = 2c5095db3a02793d5febb20cbcbc4116f2fe63011a1cbe94dfb6f53157d5705b
+	source_x86_64 = lazy-tmux_0.3.9_linux_amd64.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.9/lazy-tmux_linux_amd64.tar.gz
+	source_x86_64 = lazy-tmux_0.3.9_linux_amd64_fzf.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.9/lazy-tmux_linux_amd64_fzf.tar.gz
+	sha256sums_x86_64 = fc144d2d5a094c1d4b49970dafee181e0ba84a718d81330f4597dc2aaf5b5b0c
+	sha256sums_x86_64 = 775159d156194989d7b48ca6ce87738a6e6876670422554c5adc949c5b5414a4
+	source_aarch64 = lazy-tmux_0.3.9_linux_arm64.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.9/lazy-tmux_linux_arm64.tar.gz
+	source_aarch64 = lazy-tmux_0.3.9_linux_arm64_fzf.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v0.3.9/lazy-tmux_linux_arm64_fzf.tar.gz
+	sha256sums_aarch64 = b800c7874d2e0d90b9a024fbd6d875d383935ed933bb5848f7e5ce6a8b080ee3
+	sha256sums_aarch64 = b012da15c806ae9363e948023da7bfdd514e0244edba2bfed2cacedd4252694f
 
 pkgname = lazy-tmux
 
