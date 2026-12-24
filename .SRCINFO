@@ -21,7 +21,6 @@ pkgbase = openmodelica
 	depends = blas
 	depends = lapack
 	depends = util-linux-libs
-	depends = boost-libs
 	depends = libffi
 	depends = libglvnd
 	depends = icu
