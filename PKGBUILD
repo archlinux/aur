@@ -1,4 +1,4 @@
-# Maintainer: Xyqra <xyqra@xyqra.ch>
+# Contributor: Xyqra <xyqra@xyqra.ch>
 pkgname=moltorino-bin
 pkgver=7.5.5
 pkgrel=1
