@@ -1,6 +1,6 @@
 # Maintainer: kvunoff <kvunoff@proton.me>
 pkgname=whoisthat
-pkgver=0.21.0
+pkgver=0.21.1
 pkgrel=1
 pkgdesc="Modern terminal-based VPN client with Xray-core backend"
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ install=whoisthat.install
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kvunoff/whoisthat/archive/refs/tags/v${pkgver}.tar.gz")
 # The release workflow pins the real released-tag digest.
-sha256sums=('7279cb49c5bb7d3c84ae598fc8b00795902360fa4363616200ab61de68b74054')
+sha256sums=('6efe155267cc64128a7348f04a94ea413c420a87770509a1c0b776b7e89989f2')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
