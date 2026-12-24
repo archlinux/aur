@@ -1,14 +1,14 @@
 pkgbase = avocado-cli
 	pkgdesc = Command line interface for Avocado Linux
 	pkgver = 1.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/avocado-linux/avocado-cli
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = rust
 	makedepends = cmake
 	makedepends = clang
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = avocado
 	options = !lto

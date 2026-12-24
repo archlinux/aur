@@ -2,12 +2,12 @@
 _pkgauthor=avocado-linux
 pkgname=avocado-cli
 pkgver=1.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Command line interface for Avocado Linux'
 arch=('x86_64')
 url="https://github.com/${_pkgauthor}/${pkgname}"
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('rust' 'cmake' 'clang')
 provides=('avocado')
 # makepkg's LTO appends -flto to CFLAGS; aws-lc-sys then compiles its bundled
