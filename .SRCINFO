@@ -1,6 +1,6 @@
 pkgbase = indexer-bin
 	pkgdesc = Algorand blockchain indexer
-	pkgver = 3.11.2
+	pkgver = 3.12.0
 	pkgrel = 1
 	url = https://github.com/algorand/indexer
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = indexer-bin
 	provides = indexer
 	conflicts = indexer
 	options = !debug
-	source_x86_64 = indexer-bin-3.11.2-x86_64.tar.gz::https://github.com/algorand/indexer/releases/download/v3.11.2/indexer_Linux_x86_64_3.11.2.tar.gz
-	sha256sums_x86_64 = 92ca7271b6da39f69a6deac1a011f9a096cb8e0295a6db023a3753444c751202
+	source_x86_64 = indexer-bin-3.12.0-x86_64.tar.gz::https://github.com/algorand/indexer/releases/download/v3.12.0/indexer_Linux_x86_64_3.12.0.tar.gz
+	sha256sums_x86_64 = 24ad54c04a5a122916fe14631629e5712384301ea6386e65a82af328e3b4b8bd
 
 pkgname = indexer-bin

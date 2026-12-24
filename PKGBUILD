@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=indexer-bin
-pkgver=3.11.2
+pkgver=3.12.0
 pkgrel=1
 pkgdesc="Algorand blockchain indexer"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/indexer_Linux_x86_64_${pkgver}.tar.gz")
-sha256sums_x86_64=('92ca7271b6da39f69a6deac1a011f9a096cb8e0295a6db023a3753444c751202')
+sha256sums_x86_64=('24ad54c04a5a122916fe14631629e5712384301ea6386e65a82af328e3b4b8bd')
 
 package() {
   install -Dm755 "algorand-indexer" "${pkgdir}/usr/bin/algorand-indexer"
