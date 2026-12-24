@@ -1,6 +1,6 @@
 pkgbase = wait4it-bin
 	pkgdesc = Wait until a port or service is ready
-	pkgver = 17.1.4
+	pkgver = 17.1.5
 	pkgrel = 1
 	url = https://github.com/ph4r5h4d/wait4it
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = wait4it-bin
 	provides = wait4it
 	conflicts = wait4it
 	options = !debug
-	source_x86_64 = wait4it-bin-17.1.4-x86_64.tar.gz::https://github.com/ph4r5h4d/wait4it/releases/download/v17.1.4/wait4it-v17.1.4-linux-amd64.tar.gz
-	sha256sums_x86_64 = a965057bac21b37a233fc7e635f1938d77acaf4ceffb7a2fad1a1b044bb437d7
-	source_aarch64 = wait4it-bin-17.1.4-aarch64.tar.gz::https://github.com/ph4r5h4d/wait4it/releases/download/v17.1.4/wait4it-v17.1.4-linux-arm64.tar.gz
-	sha256sums_aarch64 = 4c587305c15c849220770e3ea7dc9093016fefd5bd46a34034862c3ff6706628
+	source_x86_64 = wait4it-bin-17.1.5-x86_64.tar.gz::https://github.com/ph4r5h4d/wait4it/releases/download/v17.1.5/wait4it-v17.1.5-linux-amd64.tar.gz
+	sha256sums_x86_64 = 00456b203c81ae27c14971cf25c704164f70133ecd1d02473aeb14fb892c4a2b
+	source_aarch64 = wait4it-bin-17.1.5-aarch64.tar.gz::https://github.com/ph4r5h4d/wait4it/releases/download/v17.1.5/wait4it-v17.1.5-linux-arm64.tar.gz
+	sha256sums_aarch64 = d9076fb578b281049d584b528ab67e4eae04b5778d2a3a7ba467f71e846b1ac5
 
 pkgname = wait4it-bin
