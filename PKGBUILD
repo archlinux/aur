@@ -1,6 +1,6 @@
 # Maintainer: JohnChiao75 <johnchiao@outlook.com>
 pkgname=l.o.v.e
-pkgver=1.0.0
+pkgver=1.0
 pkgrel=1
 pkgdesc="Lightweight virtual environment"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python' 'python-yaml')
 makedepends=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')   # 首次打包请运行 updpkgsums 生成真实校验和
+sha256sums=('e75524071f95bdf59b2e8d52fdd688b92ee5417088c628374e36eb29c73ef6f3')
 
 package() {
   # 安装可执行文件；若希望命令名为 tfvm，把 venv-tool 改成 tfvm

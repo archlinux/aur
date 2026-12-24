@@ -1,13 +1,13 @@
 pkgbase = l.o.v.e
 	pkgdesc = Lightweight virtual environment
-	pkgver = 1.0.0
+	pkgver = 1.0
 	pkgrel = 1
 	url = https://github.com/AstraKit-AI/L.O.V.E
 	arch = any
 	license = MIT
 	depends = python
 	depends = python-yaml
-	source = l.o.v.e-1.0.0.tar.gz::https://github.com/AstraKit-AI/L.O.V.E/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = SKIP
+	source = l.o.v.e-1.0.tar.gz::https://github.com/AstraKit-AI/L.O.V.E/archive/refs/tags/v1.0.tar.gz
+	sha256sums = e75524071f95bdf59b2e8d52fdd688b92ee5417088c628374e36eb29c73ef6f3
 
 pkgname = l.o.v.e
