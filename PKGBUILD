@@ -2,7 +2,7 @@
 # Contributor: Kyle Keen <keenerd@gmail.com>
 # Contributor: Jared Casper <jaredcasper@gmail.com>
 pkgname=magic
-pkgver=8.3.719
+pkgver=8.3.720
 pkgrel=1
 pkgdesc="A VLSI layout system"
 _git_url="https://github.com/RTimothyEdwards/magic"
@@ -37,7 +37,7 @@ source=(
    "0001-pass-LDFLAGS.patch"
 )
 
-b2sums=('be9623dd72b12468f0c5ce9c55a45cf747bb3e4d55aacd6d47472d1185d9c548803fbce38519f4f9617dad8b672f6db7809290a3122e7f78b3fdaad2e054e36b'
+b2sums=('8b4d8026bc8edb066b1179f58e6b37cf5db1ff41d91d4843ed4c1dbd848c44475d376d54002e8bdb7779d5f102413d52b59ac4e656004e3e9710939784689731'
         '702bca8c771c100b050379970a40f141edfd93a16e9f321aa50c2815de5b9c3204f2141af071ed90696d8b317691893027950aa74661927643d02cbb7615ef88')
 
 options=()
