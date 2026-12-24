@@ -3,12 +3,12 @@
 _pkgname=spflashtool
 pkgname="${_pkgname}-bin"
 pkgver="6.2228"
-pkgrel=2
+pkgrel=3
 pkgdesc="SP Flash Tool is an application to flash your MediaTek (MTK) SmartPhone."
 arch=('x86_64')
 url="http://spflashtools.com/category/linux"
 license=('unknown')
-depends=('gcc-libs' 'qt5-serialport' 'qt5-xmlpatterns')
+depends=('libgcc' 'qt5-serialport' 'qt5-xmlpatterns')
 makedepends=('gendesk')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
