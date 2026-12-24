@@ -1,0 +1,14 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index fc9eec2..7679c06 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -123,6 +123,9 @@ fn menus() -> Vec<MenuItem<App>> {
+ 
+ #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen(start))]
+ pub fn start() {
++    // Match tables.desktop, so Linux desktops find the name and icon of the window.
++    #[cfg(target_os = "linux")]
++    rune::set_app_id("tables");
+     let app = build(App::launch);
+     #[cfg(not(target_arch = "wasm32"))]
+     let app = {

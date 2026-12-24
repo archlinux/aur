@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tables
+GenericName=Spreadsheet
+Comment=A native, minimal spreadsheet app
+Exec=tables
+Icon=tables
+Terminal=false
+Categories=Office;Spreadsheet;
+Keywords=table;csv;cells;
