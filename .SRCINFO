@@ -1,7 +1,8 @@
 pkgbase = twilightmc-star-bin
 	pkgdesc = TwilightMC launcher (Star beta)
-	pkgver = 0.8.0~pre2
+	pkgver = 0.1.0~pre2
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -17,7 +18,7 @@ pkgbase = twilightmc-star-bin
 	provides = twilightmc-bin
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
-	source = twilight-v0.8.0pre2-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.8.0pre2/twilight-v0.8.0pre2-linux-gcc-x86_64.tar.zst
+	source = twilight-v0.8.0pre2-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.1.0pre2/twilight-v0.8.0pre2-linux-gcc-x86_64.tar.zst
 	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
 	sha256sums = 6f4406820d3e58845c22a81a3ad33e99ec43cfb0772c414389d61981bd51b937
 	sha256sums = SKIP
