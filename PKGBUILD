@@ -61,7 +61,7 @@ pkgver() {
 }
 
 build() {
-	cmake \
+	cmake --fresh \
 		-S "$srcdir/howdy-next" \
 		-B "$srcdir/build" \
 		-DCMAKE_BUILD_TYPE=None \
