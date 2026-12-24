@@ -1,4 +1,5 @@
 # Maintainer: Patrick Goetz <pgoetz at mail dot utexas dot edu>
+# Contributor: Toria <ninetailedtori at uwu dot gal>
 # Contributor: Doug Newgard <scimmia at archlinux dot org>
 # Contributor: Jiachen Yang <farseerfc@gmail.com>
 # Contributor: Miguel Revilla <yo@miguelrevilla.com>
