@@ -2,7 +2,7 @@
 
 pkgname=cronopete-bin
 pkgver=5.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A graphical backup utility based on Apple Time Machine idea."
 arch=('x86_64')
 url="https://www.rastersoft.com/programas/cronopete.html"
@@ -12,8 +12,7 @@ conflicts=('cronopete')
 # rsync and udisks2 are core runtime requirements, not optional extras.
 # sshpass is spawned to feed the ssh password to rsync, so no link-time analysis
 # of the binary reports it.
-# gcc-libs is kept intentionally because the upstream binary links libgcc_s/libstdc++.
-depends=('dconf' 'gcc-libs' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libgee' 'libnotify' 'rsync' 'sshpass' 'udisks2')
+depends=('dconf' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libgee' 'libnotify' 'rsync' 'sshpass' 'udisks2')
 options=('!strip' '!debug')
 source=("cronopete-${pkgver}-1-x86_64.pkg.tar.zst::https://www.rastersoft.com/descargas/cronopete/cronopete-${pkgver}-1-x86_64.pkg.tar.zst")
 sha256sums=('40d4a2df1913413a9a04d593e1d758306658cbbbaf12985fa477a9717f352c70')
