@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=waymore
-pkgver=8.9
+pkgver=9.1
 pkgrel=1
 pkgdesc="Find way more from the Wayback Machine, Common Crawl, Alien Vault OTX, URLScan, VirusTotal, GhostArchive & Intelligence X!"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python' 'python-requests' 'python-yaml' 'python-termcolor' 'python-psutil' 'python-tldextract')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/xnl-h4ck3r/waymore/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cd36d7a1f8df76c598f4ca239bb3eb06840005fbf3f71169d58f079de1696fb0')
+sha256sums=('f500d32bf20df5ffb31d0a753387ffa68425f8cffd9ca23283961905db926c9c')
 
 latestver() {
     curl -fsSL "https://api.github.com/repos/xnl-h4ck3r/waymore/releases/latest" |

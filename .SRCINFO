@@ -1,6 +1,6 @@
 pkgbase = waymore
 	pkgdesc = Find way more from the Wayback Machine, Common Crawl, Alien Vault OTX, URLScan, VirusTotal, GhostArchive & Intelligence X!
-	pkgver = 8.9
+	pkgver = 9.1
 	pkgrel = 1
 	url = https://github.com/xnl-h4ck3r/waymore
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = waymore
 	depends = python-termcolor
 	depends = python-psutil
 	depends = python-tldextract
-	source = waymore-8.9.tar.gz::https://github.com/xnl-h4ck3r/waymore/archive/refs/tags/v8.9.tar.gz
-	sha256sums = cd36d7a1f8df76c598f4ca239bb3eb06840005fbf3f71169d58f079de1696fb0
+	source = waymore-9.1.tar.gz::https://github.com/xnl-h4ck3r/waymore/archive/refs/tags/v9.1.tar.gz
+	sha256sums = f500d32bf20df5ffb31d0a753387ffa68425f8cffd9ca23283961905db926c9c
 
 pkgname = waymore
