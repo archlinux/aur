@@ -1,25 +1,27 @@
 pkgbase = python-mpi4jax
 	pkgdesc = Zero-copy MPI communication of JAX arrays
-	pkgver = 0.7.1
+	pkgver = 0.9.1.post3
 	pkgrel = 1
 	url = https://github.com/mpi4jax/mpi4jax
 	arch = x86_64
-	groups = jax
-	license = Apache-2.0
-	makedepends = cython
-	makedepends = intel-oneapi-dpcpp-cpp
+	groups = jax-ml
+	license = MIT
+	makedepends = cuda
+	makedepends = intel-oneapi-compiler-dpcpp-cpp-runtime
+	makedepends = intel-oneapi-compiler-dpcpp-cpp-runtime-libs
+	makedepends = nanobind>=2.0.0
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	makedepends = rsync
+	depends = openmpi
 	depends = python-jax
 	depends = python-numpy
-	depends = python-mpi4py
-	source = python-mpi4jax-0.7.1.tar.gz::https://github.com/mpi4jax/mpi4jax/archive/refs/tags/v0.7.1.tar.gz
-	source = mpi4jax.diff
-	sha256sums = 3d66b84072065b5ef811ca132354d5e6f6302117236569afa96ce8be7ac6f2bc
-	sha256sums = SKIP
+	depends = python-mpi4py>=3.0.1
+	source = python-mpi4jax-0.9.1.post3.tar.gz::https://github.com/mpi4jax/mpi4jax/archive/refs/tags/v0.9.1.post3.tar.gz
+	source = variant_test.py
+	sha256sums = 42d3be2c797feca23319dc524ea1a0021456a19080936a69561590a3e5e23e24
+	sha256sums = 099e69744d8101c9eb4abd91e2cb29645d95ffb7d502c2a247f50530566a1a10
 
 pkgname = python-mpi4jax
 	pkgdesc = Zero-copy MPI communication of JAX arrays
@@ -28,18 +30,20 @@ pkgname = python-mpi4jax
 
 pkgname = python-mpi4jax-cuda
 	pkgdesc = Zero-copy MPI communication of JAX arrays (with CUDA)
+	depends = openmpi
 	depends = python-jax
 	depends = python-numpy
-	depends = python-mpi4py
+	depends = python-mpi4py>=3.0.1
 	depends = cuda
 	provides = python-mpi4jax
 	conflicts = python-mpi4jax
 
 pkgname = python-mpi4jax-sycl
 	pkgdesc = Zero-copy MPI communication of JAX arrays (with SYCL)
+	depends = openmpi
 	depends = python-jax
 	depends = python-numpy
-	depends = python-mpi4py
+	depends = python-mpi4py>=3.0.1
 	depends = intel-oneapi-compiler-dpcpp-cpp-runtime-libs
 	provides = python-mpi4jax
 	conflicts = python-mpi4jax
