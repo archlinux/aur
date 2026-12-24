@@ -1,34 +1,30 @@
 # Maintainer: Deon Spengler <deon@spengler.co.za>
 
 pkgname=python-samplerate-ledfx
-pkgver='0.2.6'
+_name=samplerate_ledfx
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Monolithic python wrapper for libsamplerate based on pybind11 and NumPy"
-url="https://pypi.org/project/samplerate/#description"
-depends=('python' 'libsndfile')
-makedepends=('cmake' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools-scm')
-license=('MIT')
+url="https://github.com/LedFx/samplerate-ledfx"
 arch=('x86_64')
-provides=(python-samplerate)
-source=("https://github.com/LedFx/python-samplerate-ledfx/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f2dee36138801ebe88515f853f0aab3a12aa59e97c7af8c5b3b5e5902f685956')
-
-prepare() {
-    cd "python-samplerate-ledfx-${pkgver}"
-
-    # Remove cmake from build dependencies - we use system cmake
-    sed -i 's/, "cmake"//' pyproject.toml
-
-    # Fix numpy resize error with referenced arrays
-    sed -i 's/output\.resize(out_shape);/output.resize(out_shape, false);/g' src/samplerate.cpp
-}
+license=('MIT')
+depends=('python' 'python-numpy')
+makedepends=('cmake' 'git' 'pybind11' 'python-build' 'python-installer' 'python-setuptools')
+options=('!debug')
+provides=('python-samplerate')
+conflicts=('python-samplerate')
+source=("https://files.pythonhosted.org/packages/source/s/samplerate-ledfx/$_name-$pkgver.tar.gz")
+sha256sums=('c15296c0222993fdd94702d4c56573f7bfa32a8e8e6e585369322cc16af1a43f')
 
 build() {
-    cd python-samplerate-ledfx-${pkgver}
-    SETUPTOOLS_SCM_PRETEND_VERSION="${pkgver}" python -m build --wheel --no-isolation
+    cd "$_name-$pkgver"
+
+    python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 package() {
-    cd python-samplerate-ledfx-${pkgver}
-    python -m installer --destdir="${pkgdir}" dist/*.whl
+    cd "$_name-$pkgver"
+
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 LICENSE.rst "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rst"
 }
