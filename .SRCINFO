@@ -1,6 +1,6 @@
 pkgbase = renux
 	pkgdesc = A terminal-based bulk file renamer with a TUI
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/andrianllmm/renux
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = renux
 	depends = python-typer
 	provides = renux
 	conflicts = python-renux
-	source = renux-0.4.1.tar.gz::https://github.com/andrianllmm/renux/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = 2aa574af87c159622717908a170e29fa6cda16f4d3889dec9c867312070c41bd
+	source = renux-0.4.2.tar.gz::https://github.com/andrianllmm/renux/archive/refs/tags/v0.4.2.tar.gz
+	sha256sums = 4a783ab0537621f29357a0fd6662a8f8e9c2317be518538c835a0c49e63a0fb6
 
 pkgname = renux

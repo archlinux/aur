@@ -2,7 +2,7 @@
 
 pkgauthor="andrianllmm"
 pkgname="renux"
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A terminal-based bulk file renamer with a TUI"
 
@@ -24,7 +24,7 @@ depends=('bash' 'python' 'python-pillow' 'python-rich' 'python-textual' 'python-
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2aa574af87c159622717908a170e29fa6cda16f4d3889dec9c867312070c41bd')
+sha256sums=('4a783ab0537621f29357a0fd6662a8f8e9c2317be518538c835a0c49e63a0fb6')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
