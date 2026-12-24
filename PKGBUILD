@@ -6,7 +6,7 @@
 pkgname=metrolist-desktop-nightly-bin
 epoch=1
 pkgver=14.2.0.r248.g73aa21a
-pkgrel=1
+pkgrel=2
 pkgdesc="YouTube Music client for desktop (Nightly)"
 arch=('x86_64')
 url="https://github.com/MetrolistGroup/Metrolist"
@@ -47,7 +47,12 @@ prepare() {
     -e 's/^Name=.*/Name=Metrolist (nightly)/' \
     -e 's/^Exec=.*/Exec=metrolist-nightly %u/' \
     -e 's/^Icon=.*/Icon=metrolist-nightly/' \
+    -e 's/^StartupWMClass=.*/StartupWMClass=com.metrolist.desktop.nightly/' \
     squashfs-root/usr/share/applications/com.metrolist.desktop.desktop
+
+  # GTK uses the executable name as the Wayland app ID, which must match the desktop file name
+  mv squashfs-root/lib/native/{Metrolist,com.metrolist.desktop.nightly}
+  sed -i 's|/lib/native/Metrolist"|/lib/native/com.metrolist.desktop.nightly"|g' squashfs-root/bin/Metrolist
 
   chmod -R u+rwX,go+rX squashfs-root
   rm -f squashfs-root/{AppRun,.DirIcon,resources}

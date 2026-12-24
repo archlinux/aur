@@ -1,7 +1,7 @@
 pkgbase = metrolist-desktop-nightly-bin
 	pkgdesc = YouTube Music client for desktop (Nightly)
 	pkgver = 14.2.0.r248.g73aa21a
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/MetrolistGroup/Metrolist
 	arch = x86_64
