@@ -2,7 +2,7 @@
 # Upstream publishes only a Debian package for Linux; this repacks it.
 
 pkgname=openremote-bin
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Open-source cross-platform remote desktop with LAN pairing and self-hosting'
 arch=('x86_64')
@@ -41,14 +41,14 @@ conflicts=('openremote')
 options=('!strip' '!debug')
 
 # Build commit for this release asset, as listed in SOURCE_COMMIT.txt.
-_commit=6d92ee87f8343761c2e5e95278fe226210cbc954
+_commit=f8627e49e481f0941f773edb46fbe2826b21c7a9
 _deb="open-remote-linux-x64-${pkgver}.deb"
 source=(
   "${_deb}::https://github.com/pepedd864/open-remote-releases/releases/download/v${pkgver}/open-remote-linux-x64.deb"
   "LICENSE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/LICENSE"
   "NOTICE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/NOTICE"
 )
-sha256sums=('39807acb110dc89318db1203b9d1d260aa0f47ca4576839db8ba42b2290aa9bc'
+sha256sums=('5b6d9e1b73fd8bcb2a272d04ead2bb26f67bc0915ea77bf35949129fed1e0b1b'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '3495c97febfd2dadcf5a5365836e75feeb42d692c599d60a89540800aa937665')
 noextract=("${_deb}")
