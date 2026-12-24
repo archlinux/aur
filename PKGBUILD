@@ -11,7 +11,7 @@ _appname=leafsmith
 _product=Leafsmith
 _worker=leafsmith-worker
 pkgver=0.1.0rc3
-pkgrel=1
+pkgrel=2
 pkgdesc='Local-first PDF, document, image and media tools (prebuilt AppImage contents)'
 arch=('x86_64')
 url='https://github.com/ClawPick2026/leafsmith'
@@ -24,8 +24,8 @@ license=('MIT' 'LicenseRef-Leafsmith-third-party-notices')
 # host libraries it leaves out (glibc, graphics, X11/Wayland, fonts) and the
 # shell that runs AppRun.
 depends=('bash' 'e2fsprogs' 'expat' 'fontconfig' 'freetype2' 'fribidi' 'glibc'
-         'gmp' 'harfbuzz' 'hicolor-icon-theme' 'libdrm' 'libglvnd' 'libgpg-error'
-         'libx11' 'libxcb' 'mesa' 'ttf-font' 'wayland')
+         'gmp' 'harfbuzz' 'hicolor-icon-theme' 'libdrm' 'libgcc' 'libglvnd' 'libgpg-error'
+         'libstdc++' 'libx11' 'libxcb' 'mesa' 'ttf-font' 'wayland')
 provides=("$_appname=$pkgver")
 conflicts=("$_appname")
 # Install the bundle as released: stripping would corrupt the frozen worker, and
