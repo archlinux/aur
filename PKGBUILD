@@ -12,17 +12,16 @@ depends=(
 	'curl>=7.85.0'
 	'glibc>=2.36'
 	'libevdev'
+	'libgcc'
 	'libinih>=59'
+	'libstdc++'
 	'openssl'
 	'opencv>=5.0.0'
 	'pam'
 	'qt6-base'
 	'yyjson>=0.12.0'
 )
-makedepends=(
-	'cmake>=3.31'
-	'gettext'
-)
+makedepends=('cmake>=3.31')
 optdepends=(
 	'linux-enable-ir-emitter: Enables infrared cameras that are not directly enabled out-of-the-box'
 )

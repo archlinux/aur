@@ -8,11 +8,12 @@ pkgbase = howdy-next
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cmake>=3.31
-	makedepends = gettext
 	depends = curl>=7.85.0
 	depends = glibc>=2.36
 	depends = libevdev
+	depends = libgcc
 	depends = libinih>=59
+	depends = libstdc++
 	depends = openssl
 	depends = opencv>=5.0.0
 	depends = pam
