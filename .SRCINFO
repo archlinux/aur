@@ -1,8 +1,8 @@
 pkgbase = stucanvas-bin
 	pkgdesc = C++23 creative coding, CAD/CGAL/OpenVDB modeling, physics, and Vulkan/Vortex rendering SDK (no proprietary NVIDIA SDK bundled)
 	pkgver = 0.1.0
-	pkgrel = 1
-	url = https://github.com/Friendships6666/StuCanvas
+	pkgrel = 2
+	url = https://stucanvas.org
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = clang

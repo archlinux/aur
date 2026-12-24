@@ -1,10 +1,10 @@
 # Maintainer: Friendships6666 <tianfs6x6@gmail.com>
 pkgname=stucanvas-bin
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="C++23 creative coding, CAD/CGAL/OpenVDB modeling, physics, and Vulkan/Vortex rendering SDK (no proprietary NVIDIA SDK bundled)"
 arch=('x86_64')
-url="https://github.com/Friendships6666/StuCanvas"
+url="https://stucanvas.org"
 license=('GPL-3.0-or-later')
 provides=('stucanvas')
 conflicts=('stucanvas')
