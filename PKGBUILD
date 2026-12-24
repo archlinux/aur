@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-niri-git
-pkgver=r305.cf7c412
+pkgver=r311.ab0de67
 pkgrel=1
 pkgdesc="Shorin Niri Desktop Environment"
 arch=('any')
