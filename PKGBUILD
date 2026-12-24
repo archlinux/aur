@@ -2,7 +2,7 @@
 
 _basename=adbyss
 pkgname=${_basename}-bin
-pkgver=0.24.8
+pkgver=0.24.9
 pkgrel=1
 pkgdesc="DNS blocklist manager"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('tar')
 depends=('glibc' 'gcc-libs')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_basename}_${pkgver}-${pkgrel}_amd64.deb")
-sha256sums_x86_64=('5d2823fa6fe9ca2e9dcfc8232066f56f8d60aee6c47abd4c7a06ebced2f18326')
+sha256sums_x86_64=('a9455519a6a48d02b0ed754b8843576711d726b8916c29154e59e264239c4e4a')
 
 package() {
     cd "${pkgdir}"
