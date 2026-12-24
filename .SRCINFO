@@ -1,13 +1,15 @@
 pkgbase = jerc
 	pkgdesc = Keyboard-driven terminal email client written in Rust
 	pkgver = 0.6.78
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/HiFiveJazz/jerc
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cargo
 	makedepends = rust
 	depends = ca-certificates
+	optdepends = gnupg: OpenPGP encryption, decryption, and digital signatures
+	optdepends = libsecret: system keyring integration via Secret Service
 	optdepends = poppler: render PDF attachment previews with pdftoppm
 	optdepends = xdg-utils: open links in the default browser
 	conflicts = jerc-bin
