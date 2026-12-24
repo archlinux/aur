@@ -1,6 +1,6 @@
 pkgbase = flate-bin
 	pkgdesc = Inflate, validate and diff Flux resources
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/home-operations/flate
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = flate-bin
 	provides = flate
 	conflicts = flate
 	options = !debug
-	source_x86_64 = flate-bin-0.8.2-x86_64.tar.gz::https://github.com/home-operations/flate/releases/download/v0.8.2/flate_0.8.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 04ace7eae3a7f4ed3b3636ce08aeb5f5146866476501005c820efbde0656f2a1
-	source_aarch64 = flate-bin-0.8.2-aarch64.tar.gz::https://github.com/home-operations/flate/releases/download/v0.8.2/flate_0.8.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = f7397ec4f0bc5dd490619497338c04b0771a59814c875be104def7dc3c26e741
+	source_x86_64 = flate-bin-0.8.3-x86_64.tar.gz::https://github.com/home-operations/flate/releases/download/v0.8.3/flate_0.8.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = b014584efef9ce2f6525f0c08ba5aaba6ee17310721b94ffe38d6c8bc44ef322
+	source_aarch64 = flate-bin-0.8.3-aarch64.tar.gz::https://github.com/home-operations/flate/releases/download/v0.8.3/flate_0.8.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = da3ac2c90d18eda82d9c7277dac2e5e9ee5ebee07a5f6fad77dcd89e4d9ef8a9
 
 pkgname = flate-bin
