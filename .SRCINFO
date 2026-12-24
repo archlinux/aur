@@ -1,6 +1,6 @@
 pkgbase = gopodder
 	pkgdesc = gPodder-compatible podcast synchronization server
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/cbrgm/gopodder
 	install = gopodder.install
@@ -9,9 +9,9 @@ pkgbase = gopodder
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = gopodder-1.5.0.tar.gz::https://github.com/cbrgm/gopodder/archive/refs/tags/v1.5.0.tar.gz
+	source = gopodder-1.5.1.tar.gz::https://github.com/cbrgm/gopodder/archive/refs/tags/v1.5.1.tar.gz
 	source = gopodder.service
-	sha256sums = e671071e0abb6715a1413440f4831c1350d80d7f3239e03e4aad0e10cd730638
+	sha256sums = dd3028a12067268a1a9f3ff8c813314f85c1554629935f728b964c3f4843e54d
 	sha256sums = 510a4591d5688bf07ef4f491175413e2ce381cee63a43e6b02ffbb2b1e194ece
 
 pkgname = gopodder
