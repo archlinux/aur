@@ -1,7 +1,7 @@
 # Maintainer: l42 <i at tfwno dot gf>
 pkgname=stretchly-bin
 _pkgname=Stretchly
-pkgver=1.22.1 # renovate: datasource=github-tags depName=hovancik/stretchly
+pkgver=1.23.0 # renovate: datasource=github-tags depName=hovancik/stretchly
 pkgrel=2
 _rlsver=v$pkgver
 pkgdesc="The break time reminder app"
@@ -22,8 +22,8 @@ source_x86_64=("https://github.com/hovancik/stretchly/releases/download/$_rlsver
 source_aarch64=("https://github.com/hovancik/stretchly/releases/download/$_rlsver/$_pkgname-$pkgver-aarch64.pacman")
 
 sha256sums=('1cda17a79c97f5103711cc8f96470e6dce93cf7b15b22d1a5985e33be0d8f593')
-sha256sums_x86_64=('ec7950577aff722bee412b70c82b48f96665651e5133f368fb8657813d27e881')
-sha256sums_aarch64=('f29a31ed9d7890884f4860b29fd6d9797893ea01dda713eb8ccb51d3cb4d5ba1')
+sha256sums_x86_64=('a1d661f854219bc78358a18301c390ec43c779138e7a199fd0c302eab4397e14')
+sha256sums_aarch64=('00fb1c9496554fdc9aebc51b05bdd9f0b0cc3611434cf05dc438362274bac6cc')
 
 package() {
 	# copy binaries to fakeroot
