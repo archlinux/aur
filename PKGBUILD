@@ -1,9 +1,9 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=android-messages-desktop-bin
-pkgver=7.2.0
+pkgver=7.3.0
 pkgrel=1
 pkgdesc="Android Messages as a cross-platform desktop app"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/OrangeDrangon/android-messages-desktop"
 license=('MIT')
 depends=(
@@ -13,10 +13,12 @@ depends=(
 )
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
-source=("$url/releases/download/v$pkgver/Android-Messages-v$pkgver-linux-x64.pacman"
-        "LICENSE-upstream::$url/raw/v$pkgver/LICENSE")
-sha256sums=('f24fe2ab62f0bdec8b928f4d77efe458fa2910627dd3ed857e114dc0b3229dfa'
-            '3ad8e115711a8eca0050f768179efdca0f978b195a9c4f856a9d805628d3886c')
+source=("LICENSE-upstream::$url/raw/v$pkgver/LICENSE")
+source_x86_64=("$url/releases/download/v$pkgver/Android-Messages-v$pkgver-linux-x64.pacman")
+source_aarch64=("$url/releases/download/v$pkgver/Android-Messages-v$pkgver-linux-aarch64.pacman")
+sha256sums=('3ad8e115711a8eca0050f768179efdca0f978b195a9c4f856a9d805628d3886c')
+sha256sums_x86_64=('f908a9857752f71ad3eef87e4f13714d5e96512a4fc812a79e547b1f8f821e4e')
+sha256sums_aarch64=('f801433bc33d2b5461a1fe65f846922ce3846cc95390dfa28d75133ce3129e9b')
 
 package() {
   install -d "$pkgdir/opt/"
