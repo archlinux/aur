@@ -1,6 +1,6 @@
 pkgbase = fallow
 	pkgdesc = Codebase intelligence for TypeScript and JavaScript
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/fallow-rs/fallow
 	install = fallow.install
@@ -11,7 +11,7 @@ pkgbase = fallow
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = fallow-4.0.0.tar.gz::https://github.com/fallow-rs/fallow/archive/refs/tags/v4.0.0.tar.gz
-	sha256sums = ca204507d3e955893a0f861d3c72cc73f8a65417795cd947e79f8c4f12cb2f4a
+	source = fallow-4.0.1.tar.gz::https://github.com/fallow-rs/fallow/archive/refs/tags/v4.0.1.tar.gz
+	sha256sums = ba2f126d78aea6fd586eaa247d6e0b27ecafd950012e20874891dcb265ac469c
 
 pkgname = fallow
