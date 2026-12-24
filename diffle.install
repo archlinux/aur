@@ -1,0 +1,5 @@
+post_install() {
+  echo "  diffle fetches the JSON schema catalog of www.schemastore.org once a"
+  echo "  day for the JSON, YAML and TOML language servers it starts."
+  echo "  Disable it with --no-lsp."
+}

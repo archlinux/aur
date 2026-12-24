@@ -1,0 +1,22 @@
+pkgbase = diffle-bin
+	pkgdesc = Keyboard-first diff viewer with LSP support and GitHub integration (prebuilt)
+	pkgver = 0.5.7
+	pkgrel = 1
+	url = https://github.com/moritzwilksch/diffle
+	install = diffle.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = patchelf
+	depends = glibc
+	depends = libgcc
+	optdepends = github-cli: use the token of gh auth for pull requests
+	optdepends = xdg-utils: open the review in the browser
+	provides = diffle=0.5.7
+	conflicts = diffle
+	source_x86_64 = diffle-0.5.7-x86_64.tar.gz::https://github.com/moritzwilksch/diffle/releases/download/v0.5.7/diffle-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6e762501bce07c30ef000e8d51c613bde1403e6eab670d4d5985381f2a0bad73
+	source_aarch64 = diffle-0.5.7-aarch64.tar.gz::https://github.com/moritzwilksch/diffle/releases/download/v0.5.7/diffle-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e2c8d960def9b85fe6efcca822f8499ed88d1e814cf6c111575c4618979b7c67
+
+pkgname = diffle-bin
