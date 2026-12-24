@@ -1,13 +1,13 @@
 pkgbase = pitlane-mcp-bin
 	pkgdesc = Token-efficient code intelligence MCP server using tree-sitter AST parsing and BM25 search
 	pkgver = 0.18.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/eresende/pitlane-mcp
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = pitlane-mcp
 	conflicts = pitlane-mcp

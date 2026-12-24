@@ -2,14 +2,14 @@
 
 pkgname=pitlane-mcp-bin
 pkgver=0.18.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Token-efficient code intelligence MCP server using tree-sitter AST parsing and BM25 search'
 arch=('x86_64' 'aarch64')
 url='https://github.com/eresende/pitlane-mcp'
 license=('MIT' 'Apache-2.0')
 provides=('pitlane-mcp')
 conflicts=('pitlane-mcp')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 options=('!debug')
 
 _base_url="${url}/releases/download/v${pkgver}/pitlane-mcp-linux"
