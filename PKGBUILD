@@ -5,7 +5,7 @@ conflicts=('signal-desktop')
 provides=('signal-desktop')
 _parent_pkgname=signal-desktop
 _pkgname=Signal-Desktop
-pkgver=8.36.0
+pkgver=8.39.3
 pkgrel=1
 pkgdesc="Signal Private Messenger for Linux (uses system Electron)"
 license=('AGPL-3.0-only')
@@ -47,9 +47,9 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/signalapp/${_pkgname}/archive/v${pkgver}.tar.gz"
   "${_parent_pkgname}.desktop"
 )
-sha256sums=('fbbf2866af48691eebe2be14e6c4e8549f01f79d42a721137961aac51f88771c'
+sha256sums=('9b0fca8795c8e282a0d90034b23ddd9ef5d5a6d6912b2e4fbebf7955befc7e45'
             'bf388df4b5bbcab5559ebbf220ed4748ed21b057f24b5ff46684e3fe6e88ccce')
-b2sums=('cf0def12064a2c2dde3aa873ac2e5fb2f675f1b176b13a50caf52127f51bb700e737cc4cb326e4c67be957e05c041fa08cf9905774bf396d3d058a21546b7fa3'
+b2sums=('dbea39775eaa81a4c05eb5bc343745c0e1e95d2471b38ce41eee99f05f4876e68dcc8a5d23fdf80e636ceb3eb6f8d596dcd3482a5cd9cbbe197110f008c76d62'
         'ffb8f7bab4fd84aacf13e7b6d2835daf449b6650b4b3fa723456792ba7fb6cae352928fea11cb030510d558ce30036ff5a1513444f067b94c7fff0158b4f2265')
 
 prepare() {
@@ -70,7 +70,7 @@ prepare() {
     "aarch64") electron_arch="arm64" ;;
     *) electron_arch="x64" ;;
   esac
-  node scripts/prepare_linux_build.mjs deb "${electron_arch}"
+  node scripts/prepare_linux_build.mts deb "${electron_arch}"
 
   # Install dependencies for signal-desktop
   pnpm install --frozen-lockfile
