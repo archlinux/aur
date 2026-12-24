@@ -35,6 +35,8 @@ build() {
 
   export CARGO_TARGET_DIR="$PWD/target"
 
+  # AUR helpers keep target/. Without this, package() may find the completions of an old version.
+  cargo clean --release --frozen -p chwd
   cargo build --release --frozen
 
   cd scripts/chwd-kernel
