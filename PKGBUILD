@@ -1,6 +1,6 @@
 # Maintainer: mp0rta <contact@mp0rta.dev>
 pkgname=mqvpn
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Multipath VPN using MASQUE CONNECT-IP (RFC 9484) and Multipath QUIC"
 arch=(x86_64 aarch64)
