@@ -1,6 +1,6 @@
 pkgbase = bennu-bin
 	pkgdesc = Bennu — Linux desktop file manager written in Rust and Iced
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/nsjsv/Bennu
 	arch = x86_64
@@ -16,7 +16,6 @@ pkgbase = bennu-bin
 	depends = libnotify
 	depends = libxkbcommon
 	depends = wayland
-	depends = wl-clipboard
 	depends = xdg-utils
 	optdepends = 7zip: zip, 7z and rar preview and extraction, plus zip and 7z creation
 	optdepends = ffmpeg: audio and video preview and metadata support
@@ -38,7 +37,7 @@ pkgbase = bennu-bin
 	conflicts = file-manager
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.6.1/bennu-0.6.1-x86_64.tar.xz
-	sha256sums_x86_64 = a0bfd1b5ce8915c1f640c05b728b2103e8e1a41cbefb98bb3fe15f31632d7441
+	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.6.2/bennu-0.6.2-x86_64.tar.xz
+	sha256sums_x86_64 = 117cd4c1fb2b2abe1e885a49f42baede6c4a8ea02004ef9e8d8c2b21810b831b
 
 pkgname = bennu-bin

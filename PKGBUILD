@@ -1,5 +1,6 @@
 pkgname=bennu-bin
-pkgver=0.6.1
+pkgver=0.6.2
+_tag=0.6.2
 pkgrel=1
 pkgdesc='Bennu — Linux desktop file manager written in Rust and Iced'
 arch=('x86_64')
@@ -15,7 +16,6 @@ depends=(
     'libnotify'
     'libxkbcommon'
     'wayland'
-    'wl-clipboard'
     'xdg-utils'
 )
 optdepends=(
@@ -38,12 +38,10 @@ optdepends=(
 )
 provides=('file-manager')
 conflicts=('file-manager')
-# The release build already strips symbols, so makepkg's strip/debug pass has
-# nothing to work on and gdb-add-index fails on every binary.
 options=('!strip' '!debug')
-source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${pkgver}/bennu-${pkgver}-x86_64.tar.xz")
-sha256sums_x86_64=('a0bfd1b5ce8915c1f640c05b728b2103e8e1a41cbefb98bb3fe15f31632d7441')
+source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${_tag}/bennu-${_tag}-x86_64.tar.xz")
+sha256sums_x86_64=('117cd4c1fb2b2abe1e885a49f42baede6c4a8ea02004ef9e8d8c2b21810b831b')
 
 package() {
-    cp -a "${srcdir}/bennu-${pkgver}-x86_64/usr" "${pkgdir}/"
+    cp -a "${srcdir}/bennu-${_tag}-x86_64/usr" "${pkgdir}/"
 }
