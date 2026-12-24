@@ -45,7 +45,7 @@ b2sums=(
 )
 
 build() {
-	cmake \
+	cmake --fresh \
 		-S "$srcdir/$pkgname-$pkgver" \
 		-B "$srcdir/build" \
 		-DCMAKE_BUILD_TYPE=None \
