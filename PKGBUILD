@@ -2,7 +2,7 @@
 
 pkgname=gravecord-nightly-bin
 _pkgname=gravecord
-pkgver=0.6.1.nightly.202612211121
+pkgver=0.7.0.nightly.202612241011
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (nightly binary release)'
 arch=(x86_64)
@@ -41,22 +41,10 @@ optdepends=(
 provides=(gravecord)
 conflicts=(gravecord gravecord-bin)
 options=(!strip !debug)
-source=("$_pkgname-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/nightly/${_pkgname}-${pkgver//-nightly./.nightly.}-1-x86_64.pkg.tar.zst")
-sha256sums=('b1bb4c5798b1d7c0b7e441efab984f6b172490e451775eb9383a884ffc7f6fc3')
-
-pkgver() {
-  local release asset version
-  release=$(curl -fsSL "https://api.github.com/repos/LoreanXavier/gravecord/releases/tags/nightly" | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
-  if [[ -n $release ]]; then
-    printf '%s\n' "${release//-nightly./.nightly.}"
-    return
-  fi
-
-  asset=$(curl -fsSL "https://api.github.com/repos/LoreanXavier/gravecord/releases/tags/nightly" | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\(gravecord-[^"]*-1-x86_64\.pkg\.tar\.zst\)".*/\1/p' | sort | tail -n1)
-  version=${asset#gravecord-}
-  version=${version%-1-x86_64.pkg.tar.zst}
-  printf '%s\n' "$version"
-}
+# Upstream keeps only the last three nightly builds; this file is kept in sync
+# with the current nightly release by the automated update script.
+source=("$_pkgname-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/nightly/$_pkgname-$pkgver-1-x86_64.pkg.tar.zst")
+sha256sums=('a904b8d099df47a3cafa7fcc70d2ce52baf9119ce26868365990033a4cad9560')
 
 package() {
   cp -a usr "$pkgdir/"
