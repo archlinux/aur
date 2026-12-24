@@ -72,7 +72,7 @@ if (( USE_GUI == 1 )); then
   if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && command -v zenity >/dev/null 2>&1; then
     while true; do
       text="$("$0" "${ARGS[@]}" | sed 's/\x1b\[[0-9;]*m//g')"
-      action="$(printf '\n\n%s\n\n' \"\$text\" | zenity --text-info \
+      action="$(printf '\n\n%s\n\n' "$text" | zenity --text-info \
         --title="Dhammapada" \
         --font="Monospace 10" \
         --width=660 \
