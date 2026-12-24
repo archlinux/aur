@@ -1,6 +1,6 @@
 pkgbase = python-claude-agent-sdk
 	pkgdesc = Python SDK for Claude Code
-	pkgver = 0.2.204
+	pkgver = 0.2.205
 	pkgrel = 1
 	url = https://github.com/anthropics/claude-agent-sdk-python
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-claude-agent-sdk
 	depends = python-sniffio
 	optdepends = python-trio: Trio async backend support
 	optdepends = python-opentelemetry-api: OpenTelemetry propagation support
-	source = https://files.pythonhosted.org/packages/source/c/claude_agent_sdk/claude_agent_sdk-0.2.204.tar.gz
-	sha256sums = 7f8eaf21b4f642a9cda431c7a081f17fcd9dd46e4bded9c89ff64d8479671674
+	source = https://files.pythonhosted.org/packages/source/c/claude_agent_sdk/claude_agent_sdk-0.2.205.tar.gz
+	sha256sums = 6dd393ba1486fdaf1570f74bff1e582f03502d6466f4503899c8249633f7dbb6
 
 pkgname = python-claude-agent-sdk
