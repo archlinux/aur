@@ -2,7 +2,7 @@
 # The release workflow sets pkgver and publishes this file to the AUR on every
 # release tag, so the AUR version never falls behind the latest tag.
 pkgname=nefervox-git
-pkgver=0.2.1.r0.gdadc03b
+pkgver=0.3.0.r0.g3664c58
 pkgrel=1
 pkgdesc='Push-to-talk dictation for Wayland: speak, then the transcript is typed into the focused window (git version)'
 arch=('x86_64' 'aarch64')
@@ -50,4 +50,5 @@ package() {
 	install -Dm755 nefervox "$pkgdir/usr/bin/nefervox"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/nefervox/README.md"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 THIRD_PARTY_NOTICES "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES"
 }
