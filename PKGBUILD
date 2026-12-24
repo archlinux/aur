@@ -2,7 +2,7 @@
 
 _pkgname=sentry-relay
 pkgname=sentry-relay-git
-pkgver=r6036.1841aafc17
+pkgver=r6963.2fade7c982
 pkgrel=1
 pkgdesc="Sentry relay"
 url="https://github.com/getsentry/relay"

@@ -1,6 +1,6 @@
 pkgbase = sentry-relay-git
 	pkgdesc = Sentry relay
-	pkgver = r6036.1841aafc17
+	pkgver = r6963.2fade7c982
 	pkgrel = 1
 	url = https://github.com/getsentry/relay
 	arch = x86_64
