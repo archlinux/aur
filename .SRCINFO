@@ -1,6 +1,6 @@
 pkgbase = nano-lean
 	pkgdesc = Small parallel Lean 4 type checker based on unbound de Bruijn indices
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/sdiehl/nano-lean
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = nano-lean
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = nano-lean-0.5.2.tar.gz::https://github.com/sdiehl/nano-lean/archive/refs/tags/v0.5.2.tar.gz
-	b2sums = f48988c85b610fb00b16440827620423dabcb76c53d32258810dda16d84b44bf2efb7f1949750ce4c62a228edb12b983b2246ce678ba5144d6353345b439d2b9
+	source = nano-lean-0.5.3.tar.gz::https://github.com/sdiehl/nano-lean/archive/refs/tags/v0.5.3.tar.gz
+	b2sums = ae15d58277309ac257377254444b571ccddd4025ea3960708d99c94894e782e712b3e39f70ab25f034a112e9ba976be853863e874f092fd6c27365454a519abe
 
 pkgname = nano-lean
