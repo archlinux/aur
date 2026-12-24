@@ -2,7 +2,7 @@
 
 pkgname=python-jsonrpcclient
 _name=jsonrpcclient
-pkgver=4.2.1
+pkgver=5.0.0rc1
 pkgrel=1
 pkgdesc="Send JSON-RPC requests in Python."
 arch=('any')
@@ -13,7 +13,7 @@ url="https://github.com/explodinglabs/jsonrpcclient"
 license=('MIT')
 options=('!emptydirs')
 source=($pkgname-$pkgver.tar.gz::https://github.com/bensynapse/$_name/releases/download/v$pkgver/$_name-$pkgver.tar.gz)
-sha256sums=('3a9af03722a86706a7e6f9878b5a1627a18d9b06b5b3d523a921afcde29e0b73')
+sha256sums=('68079108781e4e665d3f027189c0621b86afc15eeb63c38cd251c5b2ebea8d1e')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
