@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=larql-bin
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Run, serve, query and edit AI models in the inspectable VINDEX format"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/chrishayuk/larql/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/larql-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums=('ac16f5b441ceda45ca7a8a5d2dc02f49794bd3f506dbb081cee3e917f0a9f4af')
-sha256sums_x86_64=('957a0d76e599d8f85198ba545947cdf214e3750fb98ca024c6349d538e487def')
+sha256sums_x86_64=('fc68d1f3481fa49ef52edd6ca37496d13326e51566e4ec661edb729d8c40d6f4')
 
 package() {
   install -Dm755 "larql-x86_64-unknown-linux-gnu/larql-server" "${pkgdir}/usr/bin/larql-server"
