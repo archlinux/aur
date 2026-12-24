@@ -1,13 +1,13 @@
 pkgbase = tunnelto-bin
 	pkgdesc = Expose your local web server to the internet with a public URL
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tunnelto.dev/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = tunnelto=0.2.1
 	conflicts = tunnelto
 	source_x86_64 = tunnelto-0.2.1-x86_64.tar.gz::https://github.com/tunneltodev/tunnelto/releases/download/0.2.1/Linux-x86_64.tar.gz

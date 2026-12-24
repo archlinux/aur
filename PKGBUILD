@@ -2,12 +2,12 @@
 pkgname=tunnelto-bin
 _pkgname=${pkgname%-bin}
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Expose your local web server to the internet with a public URL"
 arch=('x86_64' 'aarch64')
 url="https://tunnelto.dev/"
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 _url="https://github.com/tunneltodev/$_pkgname/releases/download/$pkgver"
