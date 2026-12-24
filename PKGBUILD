@@ -11,7 +11,7 @@
 # Upstream has no public license text: treat it as proprietary.
 
 pkgname=croli-bin
-pkgver=0.0.24
+pkgver=0.0.26
 pkgrel=1
 pkgdesc='Croli — multi-agent AI coding workspace (official Linux build)'
 arch=('x86_64' 'aarch64')
@@ -53,8 +53,8 @@ sha256sums=(
   '6a9432fe506c953c98d139e7879c89139f77b0ad5fb9ec962d4cb66c229d414f'
   '57a612252295d664aabf0ff1a367b77f0fb27ce0b51dff78df0e668878c7a444'
 )
-sha256sums_x86_64=('02b97b4cb90928f669e0ff4cff0c2fbf2d20c0388629e6d80201c68cc9719b13')
-sha256sums_aarch64=('c9b7d07bb04c25d9fd33e53eb57cdc6b196835d00c979ffe6dc8d92bfd147534')
+sha256sums_x86_64=('4b1615f39de58f9ed262480ca543c49d0a7fce6d172d6bef95f9df3ae5da6c7d')
+sha256sums_aarch64=('95d786e40acb36915c399c310310ed21478080ae5e18a56a14f547f7fa958245')
 
 build() {
   local deb
