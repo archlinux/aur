@@ -1,14 +1,14 @@
 pkgbase = apkeep-bin
 	pkgdesc = CLI tool from EFF for downloading APK files from various sources
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/EFForg/apkeep
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
 	arch = i686
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = openssl
 	provides = apkeep

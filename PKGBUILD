@@ -2,12 +2,12 @@
 
 pkgname=apkeep-bin
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI tool from EFF for downloading APK files from various sources'
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
 url='https://github.com/EFForg/apkeep'
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'openssl')
+depends=('libgcc' 'glibc' 'openssl')
 provides=('apkeep')
 conflicts=('apkeep')
 options=('!debug')
