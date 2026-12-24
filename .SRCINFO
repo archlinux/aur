@@ -1,12 +1,12 @@
 pkgbase = retoc-bin
 	pkgdesc = Convert Unreal Engine IoStore (.utoc/.ucas) containers to/from legacy .pak format
 	pkgver = 0.1.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/trumank/retoc
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	provides = retoc
 	conflicts = retoc

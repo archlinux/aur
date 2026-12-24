@@ -2,12 +2,12 @@
 
 pkgname=retoc-bin
 pkgver=0.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Convert Unreal Engine IoStore (.utoc/.ucas) containers to/from legacy .pak format"
 arch=('x86_64' 'aarch64')
 url="https://github.com/trumank/retoc"
 license=('MIT')
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 provides=('retoc')
 conflicts=('retoc')
 # Upstream ships this binary with full DWARF and symbol tables — 92 MB of the 95 MB
