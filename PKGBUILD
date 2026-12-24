@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=file.d-bin
-pkgver=0.91.0
+pkgver=0.93.0
 pkgrel=1
 pkgdesc="Fast tool for building data pipelines that read, process and output events"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/file.d_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/file.d_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('75767e3333bfb7a598456ecde8ea4610f12d9fbcb12c30694898e2274cfb2b77')
-sha256sums_aarch64=('693546b83039b94f5518f69aa2ad23e47b907ce7c02560ae61f4aec83614ef83')
+sha256sums_x86_64=('db3f54cb973f2bf040e6219acb97ddbd9501f9d6cfe729d260a1a61cddc1ca2a')
+sha256sums_aarch64=('96adbf71eac9cdd275631244a3ffa03755f1452dbd6f9a4f68f03969d05ae641')
 
 package() {
   install -Dm755 "file.d" "${pkgdir}/usr/bin/file.d"
