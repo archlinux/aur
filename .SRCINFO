@@ -1,5 +1,5 @@
 pkgbase = povly-stream-v4-bin
-	pkgdesc = Мультичат стримов (вариант x86-64-v4: AVX-512, CachyOS-стиль)
+	pkgdesc = Multichat for streamers (x86-64-v4: AVX-512, CachyOS-style prebuilt binary)
 	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/povly/povlyStream
@@ -13,6 +13,6 @@ pkgbase = povly-stream-v4-bin
 	provides = povly-stream
 	conflicts = povly-stream-bin
 	source = povly-stream-v4-bin-0.3.0.tar.gz::https://github.com/povly/povlyStream/releases/download/v0.3.0/povly-stream-linux-amd64-v4.tar.gz
-	sha256sums = c1052c3b54e3be5054aa406a71cfdd94d28ee9a0c233bb3e66d0cd16b435fed4
+	sha256sums = d361eed6f0b853b3b96c3cc0c7b08232d329461801daccd0ba0a16b879c4630e
 
 pkgname = povly-stream-v4-bin
