@@ -1,6 +1,6 @@
 # Maintainer: Christopher Brown <cjbrown102@gmail.com>
 pkgname=pelagos
-pkgver=0.65.125
+pkgver=0.65.126
 pkgrel=1
 pkgdesc="Fast Linux container runtime — OCI-compatible, namespaces, cgroups v2, seccomp, networking, image management"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
 makedepends=('rust' 'cargo')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pelagos-containers/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3ed865fa87941eb87b8815db9cce715582e4ec2cdb787a0cc66404f3a16a8877')
+sha256sums=('e4d4f29c062ff601bf9f39e38b1beddf76d0ba7a7f63ea3e4d77f29b240b30cd')
 
 prepare() {
     cd "$pkgname-$pkgver"

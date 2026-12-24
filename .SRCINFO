@@ -1,6 +1,6 @@
 pkgbase = pelagos
 	pkgdesc = Fast Linux container runtime — OCI-compatible, namespaces, cgroups v2, seccomp, networking, image management
-	pkgver = 0.65.125
+	pkgver = 0.65.126
 	pkgrel = 1
 	url = https://github.com/pelagos-containers/pelagos
 	install = pelagos.install
@@ -14,7 +14,7 @@ pkgbase = pelagos
 	optdepends = passt: rootless networking (pelagos run without sudo)
 	optdepends = fuse-overlayfs: rootless overlay filesystem on kernels < 5.11
 	optdepends = dnsmasq: production-grade DNS backend for container name resolution
-	source = pelagos-0.65.125.tar.gz::https://github.com/pelagos-containers/pelagos/archive/refs/tags/v0.65.125.tar.gz
-	sha256sums = 3ed865fa87941eb87b8815db9cce715582e4ec2cdb787a0cc66404f3a16a8877
+	source = pelagos-0.65.126.tar.gz::https://github.com/pelagos-containers/pelagos/archive/refs/tags/v0.65.126.tar.gz
+	sha256sums = e4d4f29c062ff601bf9f39e38b1beddf76d0ba7a7f63ea3e4d77f29b240b30cd
 
 pkgname = pelagos
