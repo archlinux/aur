@@ -5,7 +5,7 @@
 
 pkgname=arsu-bin
 _pkgname=arsu
-pkgver=1.2.4
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Offline TOTP/HOTP authenticator with an encrypted local vault (prebuilt)'
 arch=('x86_64')
@@ -46,9 +46,9 @@ source=(
   "$pkgname-$pkgver-512.png::$_tree/src-tauri/icons/icon.png"
   'Arsu.desktop'
 )
-sha256sums=('01e6f13e9c1c98dab909ae20ba966a048c7760ff5c20b3bab3048486b0c144df'
-            '087ba9c7bd79c013deaccc53a9837706eb824f1da686ec64843e869c6d6d12bf'
-            'SKIP'
+sha256sums=('020f63a35a9f11c9c11f1f9faf3ef0d09bbbf8b45ae3a4962a6550ba648504bf'
+            'a1bd974d0db0dbee724565322c022cf6006e1f7d57c7d27437b76da4be77ecd9'
+            'bedded50b78563e4f4ae7d21041f8f59de9ebb2bb2567e0663a0155300671e73'
             '083d1f47386dfb5ff3ced55505021ebb00dca5ee7438308ef7b898629c97b59c'
             '1e124c7ced39b868698ac8841ff5f577120c3ffa6812ddd629c7665f1bb7a3f9'
             'f1095a50dca1d94f8d9621fbfac032170e6c060c74092f1e371eaa71fbee4dfc'
