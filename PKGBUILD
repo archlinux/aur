@@ -2,7 +2,7 @@
 # Builds soroi-docs from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-docs
 _app=soroi-docs
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('xdg-utils: open the Soroi sign-in in the browser'
             'ttf-liberation: look-alikes for Arial, Times New Roman and Courier New')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('d61402b7ee4d21056564a5e3268130c90e59627a4a9b54160622aa6647c4f0cc')
+sha256sums=('b4de74c9627b46e21281648f069353d3bdd7498a29148510fd42e3ef0ceb34e0')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
