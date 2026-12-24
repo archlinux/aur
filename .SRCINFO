@@ -1,0 +1,21 @@
+pkgbase = jsign-git
+	pkgdesc = Code signing for Windows executables, Microsoft Installers and scripts (git version)
+	pkgver = r1162.da6e998
+	pkgrel = 1
+	url = https://github.com/ebourg/jsign
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	makedepends = java-environment=25
+	makedepends = maven
+	depends = bash
+	depends = java-runtime-headless>=8
+	optdepends = opensc: OPENSC and NITROKEY keystores
+	optdepends = pcsclite: PIV, OPENPGP and CRYPTOCERTUM smart cards
+	optdepends = yubico-piv-tool: YUBIKEY keystore
+	provides = jsign
+	conflicts = jsign
+	source = jsign::git+https://github.com/ebourg/jsign.git
+	sha256sums = SKIP
+
+pkgname = jsign-git
