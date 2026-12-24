@@ -1,6 +1,6 @@
 pkgbase = pdfcraft-nightly
 	pkgdesc = An open-source PDF reader and editor written from scratch in pure Rust
-	pkgver = 0.23.2_nightly.20261223.51282902020.1.g49dcfc2a199c
+	pkgver = 0.23.2_nightly.20261224.51542198874.1.gbc286df3bfd4
 	pkgrel = 1
 	url = https://github.com/storytold/pdfcraft
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = pdfcraft-nightly
 	conflicts = pdfcraft-git
 	conflicts = pdfcraft-private-bin
 	options = !strip
-	source = pdfcraft-0.23.2_nightly.20261223.51282902020.1.g49dcfc2a199c.tar.gz::https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261223.51282902020.1.g49dcfc2a199c/pdfcraft-0.23.2-nightly.20261223.51282902020.1.g49dcfc2a199c-linux-x86_64-nightly.tar.gz
+	source = pdfcraft-0.23.2_nightly.20261224.51542198874.1.gbc286df3bfd4.tar.gz::https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261224.51542198874.1.gbc286df3bfd4/pdfcraft-0.23.2-nightly.20261224.51542198874.1.gbc286df3bfd4-linux-x86_64-nightly.tar.gz
 	source = ai.storyteller.pdfcraft.desktop::https://raw.githubusercontent.com/storytold/pdfcraft/main/packaging/linux/ai.storyteller.pdfcraft.desktop
-	sha256sums = fd9294aa696f7e1d51838dd6f95f81be69c1697690a5d1bb10c03e7daee783ba
+	sha256sums = 86a06ab96ef2f9726491ca973eaf9a271652706ee60a9bac8eab8beaf828821f
 	sha256sums = 467d7ada3228b439c16d012d82c2ecd1b52c133cf7cbde9a14a9ac91e01f4677
 
 pkgname = pdfcraft-nightly
