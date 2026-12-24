@@ -1,17 +1,36 @@
 pkgbase = rgy-search-bin
-	pkgdesc = Whole-filesystem name search and content search in one stack (binary release)
-	pkgver = 0.6.0
+	pkgdesc = Whole-filesystem name search and content search in one stack (portable binary release)
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/danalec/rgy
 	install = rgy-search-bin.install
 	arch = x86_64
-	license = Apache-2.0
+	arch = aarch64
+	license = AGPL-3.0-only
 	depends = glibc
 	depends = gcc-libs
+	optdepends = freetype2: crisp FreeType font rendering in rgxy (otherwise 8x8 bitmap fallback)
+	optdepends = libxkbcommon: native Wayland keyboard layout and modifier support in rgxy
+	optdepends = wl-clipboard: clipboard copy/paste support in rgxy on Wayland
+	optdepends = libx11: X11 / XWayland fallback backend for rgxy
+	optdepends = zenity: native Save/Open file dialogs in the CAS pane
+	optdepends = kdialog: alternative Save/Open file dialogs on KDE
+	optdepends = xdg-utils: open and reveal files with xdg-open
+	optdepends = fontconfig: system font discovery for the CAS font picker
+	optdepends = libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)
+	optdepends = mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)
+	optdepends = glib2: provides gdbus for Wayland GlobalShortcuts portal support
+	optdepends = xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)
+	provides = rgy-search
+	conflicts = rgy-search
 	conflicts = rgy-search-avx2-bin
 	conflicts = rgy-search-znver4-bin
+	conflicts = rgy-search-git
 	options = !strip
-	source = rgy-v0.6.0-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.6.0/rgy-v0.6.0-x86_64-linux.tar.gz
-	sha256sums = 22484ed02caec6db4edc6fccf4cbd599657908bea85d3afeb782841f3209d20d
+	options = !debug
+	source_x86_64 = rgy-v0.9.0-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.0/rgy-v0.9.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 3b27c46fdef98eab081e480b8a26b0b76f598c144f777835346305890f0cdc37
+	source_aarch64 = rgy-v0.9.0-aarch64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.0/rgy-v0.9.0-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 28eaa2bf4d6e797f79e455a4746112a65dfd6bb891eb890e34a8e8e560095a4f
 
 pkgname = rgy-search-bin
