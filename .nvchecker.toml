@@ -1,0 +1,5 @@
+[capturador-bin]
+source = "github"
+github = "javicordero/capturador"
+use_latest_release = true
+prefix = "v"

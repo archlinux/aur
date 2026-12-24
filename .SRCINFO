@@ -1,0 +1,25 @@
+pkgbase = capturador-bin
+	pkgdesc = Screenshot app: in-session screenshots, with scrolling and much more
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/javicordero/capturador
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = glib2
+	depends = gstreamer
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	depends = xdg-desktop-portal
+	depends = hicolor-icon-theme
+	provides = capturador
+	conflicts = capturador
+	options = !strip
+	source = README-1.0.3.md::https://raw.githubusercontent.com/javicordero/capturador/v1.0.3/README.md
+	sha256sums = 9030941d9b29f8e92f3271949629bf107421624c09f31a44f2cc9d55990c2d4d
+	source_x86_64 = capturador-x86_64-1.0.3.tgz::https://github.com/javicordero/capturador/releases/download/v1.0.3/Capturador-1.0.3-x86_64.tar.gz
+	sha256sums_x86_64 = 2859fca942cd1b06e90ce39255f18be3aba72842583de9bb29a8a7576b5149f5
+
+pkgname = capturador-bin
