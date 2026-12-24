@@ -1,6 +1,6 @@
 # Maintainer: Snoopey
 pkgname=wispr-flow-bin
-pkgver=1.6.1957
+pkgver=1.6.1959
 pkgrel=1
 pkgdesc='Voice dictation and meeting notes from the official Wispr Flow Linux release'
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 _image="WisprFlow-$pkgver-x64.AppImage"
 source=("https://dl.wisprflow.com/wispr-flow/linux/x64/$_image")
 noextract=("$_image")
-sha256sums=('3897759b043383e33f3f182bc6c6fc45234dfa104e839f0fad5379358e60311b')
+sha256sums=('91afdc34c6ae3698a7c1fb7d36cb901380109e36a2575efb5faf6220bd983978')
 
 prepare() {
   7z e -y "$_image" ai.wispr.Flow.desktop usr/share/icons/hicolor/512x512/apps/wispr-flow.png
