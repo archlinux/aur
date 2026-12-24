@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=anicraft-nightly-bin
-pkgver=0.3.0.nightly.20261223.51206425283.1.gf6737c57e8c6
+pkgver=0.3.0.nightly.20261224.51471457727.1.gb7c4984d8405
 pkgrel=1
 pkgdesc="AniCraft 2D animation editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/anicraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/anicraft/releases/download/v0.3.0-nightly.20261223.51206425283.1.gf6737c57e8c6/anicraft-0.3.0-nightly.20261223.51206425283.1.gf6737c57e8c6-linux-x86_64-nightly.tar.gz")
-sha256sums=('f487bb19a9ab2d0fd03d8b90290ba6e860297ae10c0d01b970acfb816fa52aa9')
+source=("https://github.com/storytold/anicraft/releases/download/v0.3.0-nightly.20261224.51471457727.1.gb7c4984d8405/anicraft-0.3.0-nightly.20261224.51471457727.1.gb7c4984d8405-linux-x86_64-nightly.tar.gz")
+sha256sums=('62cfcbfac216d9f3511fd1d8750cb7d8eab16ebe2e075d3fbbd08be8b713f0ba')
 
 package() {
     install -Dm755 "anicraft" "$pkgdir/usr/bin/anicraft-nightly"
