@@ -1,6 +1,6 @@
 pkgbase = patchy-image-editor
 	pkgdesc = Open-source image editor focused on PSD compatibility
-	pkgver = 1.60
+	pkgver = 1.61
 	pkgrel = 1
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = patchy-image-editor
 	conflicts = patchy-image-editor-git
 	conflicts = patchy-image-editor-bin
 	options = !debug
-	source = https://github.com/SethRobinson/Patchy/archive/refs/tags/v1.60.tar.gz
-	sha256sums = 34797f1675fde37e82f4f6e11370b16693426e0c006f173120794784ff567e01
+	source = https://github.com/SethRobinson/Patchy/archive/refs/tags/v1.61.tar.gz
+	sha256sums = 77c4b0adfcd9a0c9c833270b6bf80dfb43b04241521d7bbcd8ae2c5ec716389d
 
 pkgname = patchy-image-editor
