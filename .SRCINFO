@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-cy
 	pkgdesc = Welsh language pack for Firefox Nightly
-	pkgver = 164.0a1.20261223.093633
+	pkgver = 164.0a1.20261224.093746
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-cy
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-cy-164.0a1.20261223.093633.xpi
-	source = firefox-nightly-i18n-cy-164.0a1.20261223.093633.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cy.langpack.xpi
-	sha256sums = 7805d3580fec28e6b8ef487102fb4b38e9c4b0607ab8c7869a4eee5c8db15ed5
+	noextract = firefox-nightly-i18n-cy-164.0a1.20261224.093746.xpi
+	source = firefox-nightly-i18n-cy-164.0a1.20261224.093746.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cy.langpack.xpi
+	sha256sums = b0548c9e38bb3f576adbef15ec82ba333fedbd19980da631749b1e293c13696f
 
 pkgname = firefox-nightly-i18n-cy
