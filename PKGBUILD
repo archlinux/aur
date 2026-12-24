@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=materialious
 _app_id=us.materialio.Materialious
-pkgver=1.19.16
+pkgver=1.19.19
 pkgrel=1
 _nodeversion=26
 _electronversion=45
@@ -12,13 +12,14 @@ license=('AGPL-3.0-or-later')
 depends=("electron${_electronversion}")
 makedepends=(
   'desktop-file-utils'
+  'libatomic'
   'nvm'
   'python'
 )
 checkdepends=('appstream')
 source=("Materialious-$pkgver.tar.gz::https://github.com/Materialious/Materialious/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.sh")
-sha256sums=('a619b8feecfc4e2af5ed7c7d599c9a924198e241791cb3dfbdc228202b6418c1'
+sha256sums=('b59d26f17c1a73c267563a654f12b04d167e6bb7536a7f4b27e12a4a3aa0681b'
             'ae23af6865ab1638d46df5158fa09d41357f57068f1676af86e1a0e6e00459ed')
 
 _ensure_local_nvm() {
