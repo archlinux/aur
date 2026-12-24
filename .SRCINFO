@@ -1,6 +1,6 @@
 pkgbase = neocmakelsp
 	pkgdesc = CMake LSP implementation based on Tower and Tree-sitter
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1.0
 	url = https://github.com/neocmakelsp/neocmakelsp
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = neocmakelsp
 	makedepends = python
 	depends = cmake
 	options = !lto
-	source = neocmakelsp-v0.12.0.tar.gz::https://github.com/neocmakelsp/neocmakelsp/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = 4852cb598c984e920c9e3a36dd23804c2515b778c14ebdfc9b8a85407402e569
+	source = neocmakelsp-v0.12.1.tar.gz::https://github.com/neocmakelsp/neocmakelsp/archive/refs/tags/v0.12.1.tar.gz
+	sha256sums = 165b1891e330ef17d6e31d1c03c445ff087ad781da49f97d2e669b220e51d760
 
 pkgname = neocmakelsp

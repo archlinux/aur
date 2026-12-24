@@ -1,5 +1,5 @@
 pkgname=neocmakelsp
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1.0
 pkgdesc='CMake LSP implementation based on Tower and Tree-sitter'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ source=(
 )
 options+=(!lto)
 sha256sums=(
-   '4852cb598c984e920c9e3a36dd23804c2515b778c14ebdfc9b8a85407402e569'
+   '165b1891e330ef17d6e31d1c03c445ff087ad781da49f97d2e669b220e51d760'
 )
 
 build() {
