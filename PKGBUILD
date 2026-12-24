@@ -40,7 +40,7 @@ build() {
 check() {
 	cd "${srcdir}/${_appname}-${pkgver}/"
 
-	make check
+	PYTEST_ADDOPTS="-p no:syrupy" make test test-python
 }
 
 package() {
