@@ -69,7 +69,7 @@ azur-promilia --fix-x         # 启动「秒退」时清理 Xwayland 泄漏的 X
 
 ## 依赖
 
-- `dwproton-bin` + `dwproton-azur-patch`：Proton 兼容层与窗口管理补丁
+- `dwproton-bin`：Proton 兼容层
 - `python` + `python-pyqt6`：原生登录窗口
 - 构建期需要 `mingw-w64-gcc`
 - 可选：`libnotify`（桌面通知）、`xdg-utils`（`--install` 打开官网）、`lsof`（X11 预检）
