@@ -1,6 +1,6 @@
 # Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=backplane
-pkgver=0.17.2
+pkgver=0.17.3
 pkgrel=1
 pkgdesc="Agentic hardware development workspace with live KiCad viewers"
 arch=('x86_64' 'aarch64')
@@ -55,7 +55,7 @@ optdepends=(
 )
 options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9eeeab2101ee2588c96a9f9943e7fe9e09a772d483b51663ef1418db704f7423')
+sha256sums=('7c9fd9892c28482484c55b84e66797547649aeac4ac314b9f249b57226597330')
 
 prepare() {
   cd "$srcdir/Backplane-$pkgver"
