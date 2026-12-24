@@ -1,7 +1,7 @@
 pkgbase = pomodoro-timer-web
 	pkgdesc = Fully client-side Pomodoro web app: focus/break timer, tasks, streaks, daily challenge, music player, statistics, settings and shortcuts
 	pkgver = 0.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/vlaktaks/pomodoro-timer
 	arch = any
 	license = MIT

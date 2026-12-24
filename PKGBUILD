@@ -10,7 +10,7 @@
 
 pkgname=pomodoro-timer-web
 pkgver=0.1.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Fully client-side Pomodoro web app: focus/break timer, tasks, streaks, daily challenge, music player, statistics, settings and shortcuts"
 url="https://github.com/vlaktaks/pomodoro-timer"
 license=('MIT')
@@ -60,6 +60,12 @@ set -euo pipefail
 APP_DIR="/usr/share/pomodoro-timer-web"
 PORT="${POMODORO_PORT:-4173}"
 URL="http://127.0.0.1:${PORT}/"
+VERSION="0.1.2"
+
+if [[ "${1:-}" == "--version" || "${1:-}" == "-v" || "${1:-}" == "version" ]]; then
+  echo "pomodoro-timer-web ${VERSION}"
+  exit 0
+fi
 
 # Start a local static server if it is not already running.
 if ! curl -sf -o /dev/null "${URL}"; then
