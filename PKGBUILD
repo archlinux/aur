@@ -1,6 +1,6 @@
 # Maintainer: ooxxcc <chinazp1@gmail.com>
 pkgname=alma-server-bin
-pkgver=0.4.3015
+pkgver=0.4.3016
 pkgrel=1
 pkgdesc="Headless Alma server: the full Alma agent backend without the desktop window, used from phone, browser or terminal, repackaged from the official Linux release"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ sha256sums=('cfe6ac2e4224992c2b00e884acbf53212b1e1b5c7d487ae38a652439a847463d'
 source_x86_64=("alma-server-${pkgver}-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("alma-server-${pkgver}-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('6b9c6680a388e3579d8c3459fd9e46943c9343f344ae9c822c84cb9f5693e5e5')
-sha256sums_aarch64=('18bd7d4254bf07f86689001f8cbfe5a90fc2d0c5e78d7263e5565b456070f247')
+sha256sums_x86_64=('b92ad4ea5089fffb7805edaa274d081c79316a13716141cba4d61c3823a2a9e9')
+sha256sums_aarch64=('a118770e3e33abd8583b75e0eeeffeeed46a4a2cbafd86a5c2ec7113557b3620')
 
 package() {
     local _suffix
