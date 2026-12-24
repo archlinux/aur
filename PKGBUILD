@@ -17,12 +17,21 @@ _ghurl="https://github.com/${_gitauthor}/${_gitname}"
 _ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
 url=${_ghurl}
 
-license=('MIT')
+license=('Apache-2.0')
 
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 
-depends=('ffmpeg' 'mpv' 'yt-dlp' 'wl-clipboard' 'ueberzugpp')
+depends=('ffmpeg' 'mpv' 'yt-dlp')
+optdepends=(
+	'wl-clipboard: copiar links no Wayland'
+	'xclip: copiar links no X11'
+	'xsel: alternativa ao xclip'
+	'ueberzugpp: miniaturas como imagens'
+	'libnotify: notificações de vídeos novos'
+	'wmctrl: mover a janela do mpv no X11'
+	'xdg-utils: abrir links no navegador'
+)
 
 options=('!strip')
 
