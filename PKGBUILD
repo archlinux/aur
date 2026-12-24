@@ -13,12 +13,12 @@
 pkgbase=mesa-nollvm-git
 pkgname=(mesa-nollvm-git)
 pkgdesc="an open-source implementation of the OpenGL specification, git version that doesn't use llvm"
-pkgver=26.3.0_devel.231132.5bd05bf4371
+pkgver=27.0.0_devel.237041.37685b9c3e3
 pkgrel=1
 arch=('x86_64')
 makedepends=(git meson ninja libglvnd python-packaging python-mako xorgproto libxml2 libx11  libva elfutils libxrandr
-                            wayland-protocols glslang libdrm systemd-libs
-                            python-ply libunwind libxdamage vulkan-icd-loader xcb-util-keysyms python-pyaml libdisplay-info libpng)
+                libunwind wayland-protocols glslang libdrm systemd-libs
+                python-ply vulkan-icd-loader xcb-util-keysyms python-pyaml libdisplay-info libpng)
 optdepends=('opengl-man-pages: for the OpenGL API man pages')
 provides=(mesa vulkan-radeon vulkan-mesa-layers libva-mesa-driver vulkan-virtio vulkan-driver opengl-driver vulkan-mesa-implicit-layers)
 conflicts=(mesa vulkan-intel vulkan-radeon vulkan-mesa-layers libva-mesa-driver vulkan-swrast mesa-vdpau vulkan-virtio
@@ -87,10 +87,10 @@ build() {
 }
 
 package_mesa-nollvm-git() {
-    depends=(libdrm libxxf86vm libxdamage libxshmfence libelf
-                        libunwind libglvnd wayland lm_sensors vulkan-icd-loader
+    depends=(libdrm libxxf86vm libxshmfence libelf
+                        libglvnd wayland lm_sensors vulkan-icd-loader
                         zstd zlib expat libxext libxcb systemd-libs
-                        glibc libx11 libxfixes gcc-libs spirv-tools
+                        glibc libx11 libstdc++ libgcc spirv-tools
                         xcb-util-keysyms libdisplay-info libpng
     )
     optdepends=('python: for some commands')
