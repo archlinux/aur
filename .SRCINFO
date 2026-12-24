@@ -1,7 +1,7 @@
 pkgbase = php-parle-git
 	pkgdesc = Parser and lexer for PHP
 	pkgver = 0.8.5.r3.gc6343f5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/weltling/parle
 	arch = aarch64
 	arch = armv7h
@@ -11,7 +11,8 @@ pkgbase = php-parle-git
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = git
-	depends = gcc-libs
+	makedepends = libgcc
+	makedepends = libstdc++
 	depends = glibc
 	depends = php>=7.4
 	provides = php-parle=0.8.5.r3.gc6343f5
@@ -23,3 +24,7 @@ pkgbase = php-parle-git
 	b2sums = c2f9d3f7c65d4be167dce25b68c2aab31fec6e1e4c830253c18502f49b51cf397d8aff43ff44890d66012968499c6b0dd4e75fd3007d4d7574bcb82862978e2f
 
 pkgname = php-parle-git
+	depends = glibc
+	depends = php>=7.4
+	depends = libgcc_s.so
+	depends = libstdc++.so

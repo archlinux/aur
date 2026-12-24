@@ -3,13 +3,13 @@ _extname=parle
 _pkgname=php-$_extname
 pkgname=$_pkgname-git
 pkgver=0.8.5.r3.gc6343f5
-pkgrel=1
+pkgrel=2
 pkgdesc="Parser and lexer for PHP"
 arch=('aarch64' 'armv7h' 'i486' 'i686' 'pentium4' 'x86_64')
 url="https://github.com/weltling/parle"
 license=('BSD-2-Clause')
-depends=('gcc-libs' 'glibc' 'php>=7.4')
-makedepends=('git')
+depends=('glibc' 'php>=7.4')
+makedepends=('git' 'libgcc' 'libstdc++')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 backup=("etc/php/conf.d/$_extname.ini")
@@ -49,6 +49,11 @@ check() {
 }
 
 package() {
+	depends+=(
+		'libgcc_s.so'
+		'libstdc++.so'
+	)
+
 	cd $_pkgname
 	# shellcheck disable=SC2154
 	make INSTALL_ROOT="$pkgdir" install
