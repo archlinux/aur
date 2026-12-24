@@ -1,6 +1,6 @@
 pkgbase = axion-stream-bin
 	pkgdesc = Axion Stream, the Proton Stream build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)
-	pkgver = 2.12.0
+	pkgver = 2.13.0
 	pkgrel = 1
 	url = https://github.com/narrrl/axion-stream
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = axion-stream-bin
 	depends = glibc
 	optdepends = gnome-keyring: credential storage over the Secret Service API
 	optdepends = kwallet: credential storage over the Secret Service API
-	provides = axion-stream=2.12.0
+	provides = axion-stream=2.13.0
 	provides = pstr
 	conflicts = axion-stream
 	conflicts = proton-stream
@@ -31,7 +31,7 @@ pkgbase = axion-stream-bin
 	conflicts = proton-stream-bin
 	options = !strip
 	options = !debug
-	source = axion-stream-2.12.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/narrrl/axion-stream/releases/download/v2.12.0/axion-stream-2.12.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = a6f7b08d66c0b9b0362c9b67ae2d2af0cecc89900b790ae87c86e251c2bff559
+	source = axion-stream-2.13.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/narrrl/axion-stream/releases/download/v2.13.0/axion-stream-2.13.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 7068acda2af31ef23c492cd2607e95d4ce83e50ab5512e55d01045fc9281f607
 
 pkgname = axion-stream-bin
