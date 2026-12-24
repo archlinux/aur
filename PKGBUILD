@@ -1,6 +1,6 @@
 # Maintainer: alejopek alejopek62@gmail.com
 pkgname=sys-dashboard-bin
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="Native desktop system monitor written in Rust (prebuilt)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=(
   'curl: update check'
 )
 source=("${url}/releases/download/v${pkgver}/sys-dashboard-${pkgver}-${CARCH}.tar.gz")
-sha256sums=('681d60cbff03c784532802fb025d9828f11933eb9a176ac1748e3f1b5521254d')
+sha256sums=('5100a3f224563683cdcc9a3443cdf2a7ebd9cceed00f4df4d7fee71819183ec9')
 
 package() {
   install -Dm755 usr/bin/sys-dashboard "$pkgdir/usr/bin/sys-dashboard"

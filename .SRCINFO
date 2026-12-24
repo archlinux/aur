@@ -1,6 +1,6 @@
 pkgbase = sys-dashboard-bin
 	pkgdesc = Native desktop system monitor written in Rust (prebuilt)
-	pkgver = 1.9.1
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://github.com/Alejopek/Sys-Dashboard-
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = sys-dashboard-bin
 	optdepends = polkit: allow reading CPU and GPU power
 	optdepends = xdg-utils: open links
 	optdepends = curl: update check
-	provides = sys-dashboard=1.9.1
+	provides = sys-dashboard=1.9.2
 	conflicts = sys-dashboard
 	options = !strip
 	options = !debug
-	source = https://github.com/Alejopek/Sys-Dashboard-/releases/download/v1.9.1/sys-dashboard-1.9.1-x86_64.tar.gz
-	sha256sums = 681d60cbff03c784532802fb025d9828f11933eb9a176ac1748e3f1b5521254d
+	source = https://github.com/Alejopek/Sys-Dashboard-/releases/download/v1.9.2/sys-dashboard-1.9.2-x86_64.tar.gz
+	sha256sums = 5100a3f224563683cdcc9a3443cdf2a7ebd9cceed00f4df4d7fee71819183ec9
 
 pkgname = sys-dashboard-bin
