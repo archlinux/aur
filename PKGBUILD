@@ -4,7 +4,7 @@
 # Contributor: Franco Iacomella <yaco@gnu.org>
 
 pkgname=synfig-dev
-pkgver=1.5.3
+pkgver=1.5.5
 pkgrel=1
 pkgdesc="Professional vector animation program (CLI renderer only)"
 arch=(x86_64 armv7h aarch64 riscv32 riscv64)
@@ -18,7 +18,7 @@ optdepends=('openexr' 'libsigc++')
 conflicts=('synfig')
 provides=('synfig-dev')
 source=("https://github.com/synfig/synfig/archive/v$pkgver.tar.gz")
-sha512sums=('799d5c6de004acc553c0242598b23dcafc31f1c176e7b45d1f38cf79aa4d57de474e993805b240440b707ebf9aed53634e74798d35f962f7e13d5a7c5a41b86f')
+sha512sums=('afb4c946935795deb85dedb1d722ad1c316051748bb34fedb1ded09633fc42b1f6d1053d2fef91dc6b6d5667b80190563ba1ba247c7671b52bd270fd8c3c2d3b')
 
 prepare() {
   cd synfig-$pkgver/synfig-core
