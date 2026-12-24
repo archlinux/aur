@@ -1,6 +1,6 @@
 pkgbase = macondo-bin
 	pkgdesc = Crossword board game AI
-	pkgver = 1.0.8
+	pkgver = 1.0.10
 	pkgrel = 1
 	url = https://github.com/domino14/macondo
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = macondo-bin
 	provides = macondo
 	conflicts = macondo
 	options = !debug
-	source = macondo-bin-1.0.8-LICENSE::https://raw.githubusercontent.com/domino14/macondo/v1.0.8/LICENSE.md
+	source = macondo-bin-1.0.10-LICENSE::https://raw.githubusercontent.com/domino14/macondo/v1.0.10/LICENSE.md
 	sha256sums = e1c0ad728983d8a57335e52cf1064f1affd1d454173d8cebd3ed8b4a72b48704
-	source_x86_64 = macondo-bin-1.0.8-x86_64.zip::https://github.com/domino14/macondo/releases/download/v1.0.8/macondo-v1.0.8-linux-x86_64.zip
-	sha256sums_x86_64 = 8c1f9cf97ec9a8a6aeee7fa9ede7fe29d658fa038afb802f283f172d2789de13
+	source_x86_64 = macondo-bin-1.0.10-x86_64.zip::https://github.com/domino14/macondo/releases/download/v1.0.10/macondo-v1.0.10-linux-x86_64.zip
+	sha256sums_x86_64 = 6d55801bf1a6038c0f69e92117fec121aababcd2f3bcfdc4e3b33fd649dae5be
 
 pkgname = macondo-bin
