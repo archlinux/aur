@@ -54,7 +54,10 @@ The shell itself writes only ~/.config/aether/. It never edits
 
 For a more consistent desktop, optionally install:
     aether-sddm-git              matching SDDM login theme
-    Firefox UI (aetherfox):      https://github.com/clague/aetherfox
+    Firefox UI (aetherfox):      aether aetherfox install
+                                 (lists files it replaces and backs them up;
+                                  `aether aetherfox uninstall` restores them)
+                                 https://github.com/clague/aetherfox
 
 Optional extras:
     hyprmoncfg                   saved monitor layouts (Display page)
