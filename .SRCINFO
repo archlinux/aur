@@ -1,6 +1,6 @@
 pkgbase = tide-island-new
 	pkgdesc = Dynamic island for Wayland
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/enhaoswen/Tide-Island-New
 	arch = x86_64
@@ -21,8 +21,10 @@ pkgbase = tide-island-new
 	depends = curl
 	depends = libutf8proc
 	optdepends = upower: battery state over D-Bus
+	optdepends = python: tide-island-new-spotify-setup
+	optdepends = spicetify-cli: like Spotify songs from the island
 	options = !debug
-	source = tide-island-new-0.1.1.tar.gz::https://github.com/enhaoswen/Tide-Island-New/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 2053525381e04de31e54869f56c239501a54fe8752f250afe03d853ad86a3cf2
+	source = tide-island-new-0.2.0.tar.gz::https://github.com/enhaoswen/Tide-Island-New/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = c9b86fff9d289b22c4fb9b248280d89ba6c4bbc9bb1668145fd0774f7c072055
 
 pkgname = tide-island-new
