@@ -3,7 +3,7 @@
 _pkgauthor=dlvhdr
 _pkgname=gh-dash
 pkgname=${_pkgname}-bin
-pkgver=4.28.0
+pkgver=4.28.1
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A beautiful CLI dashboard extension for GitHub to display pull requests and issues with filters you care about"
@@ -21,11 +21,11 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_linux-${_barch[0]}")
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_linux-${_barch[1]}")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_linux-${_barch[2]}")
-sha256sums=('bdda08ff33dfa997e9bddf399046831f6eddb7010c971756cf89abf2a697e45e'
+sha256sums=('015a1c3d17e029f4b12e4c2c63c5c9ef139f958752a8f0f949a39c147c1881eb'
             '04451e7f458d16694db2292c0da48139f2787fb68e0784a1021a462e7a2cc342')
-sha256sums_x86_64=('f1910ec07ec81ad778c5ce7ea71da2a4453220d7cfea253d18382e16ecf4019c')
-sha256sums_i686=('807ce675640d7bc322ed5125f0bd6707325258c11280ef8089ae7635f67950aa')
-sha256sums_aarch64=('40b92fd3f86b1b9ed88ca77f32e2e0e706ff281a756926a5777c4183d89c0409')
+sha256sums_x86_64=('d50e5e50b1af0732c8958760fab5c7d61cfc23c65cf7ef4d580f719c6a47d432')
+sha256sums_i686=('1846fe7248e5e8e9fc537c9fd99f1607c56f6b736ab7f5696af71fed828230a6')
+sha256sums_aarch64=('be3ebb8e76f7ac6b5091e3d3e8c82c8bfa1c62e240b72b4b94338c0ce46fb9e9')
 
 
 package() {
