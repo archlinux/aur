@@ -11,11 +11,11 @@
 # Published AUR build defaults to https://github.com/TheAirick/ravel.git at tag=v${_release_ver}.
 
 pkgname=ravel-browser
-_release_ver=0.1.0-nightly.13
-pkgver=0.1.0nightly.13
+_release_ver=0.1.0-nightly.14
+pkgver=0.1.0nightly.14
 pkgrel=1
 # Must equal "rev" in pins/ladybird.json and pins/content-blocker-lists.json for this Ravel release.
-_ladybird_rev=c782d38f29d7943bede92d3d2aed36dff49ac18d
+_ladybird_rev=ef58971aa5f22669abfd178a22b1c19b9b104ce8
 _easylist_rev=63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1
 _ravel_git="${RAVEL_GIT_URL:-https://github.com/TheAirick/ravel.git}"
 _ravel_git_ref="${RAVEL_GIT_REF:-tag=v${_release_ver}}"
