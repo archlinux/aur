@@ -1,7 +1,7 @@
 # Maintainer: Kevin McNamara (github.com/kjmcnamara1)
 pkgname=neo-bin
 _name=neo
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Helix-style modal terminal editor built like tmux (prebuilt binary)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("$_name=$pkgver")
 conflicts=("$_name")
 _archive="$_name-v$pkgver-x86_64-unknown-linux-gnu"
 source=("$_archive.tar.gz::$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('fbd9f9254524ed9390efa5be800685b5606c98a1da85a0aa9f72de091fc81268')
+sha256sums=('8fdfb37facb7c0504ee11f2e34ed705fbc6e422d607fc8dc56bbf6341ca0f77a')
 
 package() {
   cd "$_archive"

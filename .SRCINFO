@@ -1,6 +1,6 @@
 pkgbase = neo-bin
 	pkgdesc = Helix-style modal terminal editor built like tmux (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/kjmcnamara1/neo
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = neo-bin
 	optdepends = git: install tree-sitter grammars
 	optdepends = tree-sitter-cli: build tree-sitter grammars
 	optdepends = sudo: open and save root-owned files
-	provides = neo=0.3.0
+	provides = neo=0.4.0
 	conflicts = neo
-	source = neo-v0.3.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kjmcnamara1/neo/releases/download/v0.3.0/neo-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = fbd9f9254524ed9390efa5be800685b5606c98a1da85a0aa9f72de091fc81268
+	source = neo-v0.4.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kjmcnamara1/neo/releases/download/v0.4.0/neo-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 8fdfb37facb7c0504ee11f2e34ed705fbc6e422d607fc8dc56bbf6341ca0f77a
 
 pkgname = neo-bin
