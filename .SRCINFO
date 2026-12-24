@@ -1,0 +1,16 @@
+pkgbase = rapl-power-limit
+	pkgdesc = Set Intel CPU power limits to match the active power profile
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/takase1121/rapl-power-limit
+	install = rapl-power-limit.install
+	arch = any
+	license = MIT
+	depends = bash
+	depends = systemd
+	optdepends = power-profiles-daemon: switch power profiles from the desktop
+	backup = etc/rapl-power-limit.conf
+	source = rapl-power-limit-1.0.0.tar.gz::https://github.com/takase1121/rapl-power-limit/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = cda2fbbdcc60141098bd3d59270b9a9591df1bb7b68a0406dabda346c5dde7d1
+
+pkgname = rapl-power-limit

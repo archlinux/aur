@@ -1,0 +1,4 @@
+post_install() {
+  echo "Check the limits in /etc/rapl-power-limit.conf suit your CPU and cooling, then run:"
+  echo "  systemctl enable --now rapl-power-limit.path rapl-power-limit.service"
+}
