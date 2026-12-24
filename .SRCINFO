@@ -1,0 +1,20 @@
+pkgbase = nothingctl
+	pkgdesc = Control Nothing and CMF audio devices over Bluetooth
+	pkgver = 0.2.0
+	pkgrel = 2
+	url = https://github.com/FormalSnake/nothingctl
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	makedepends = pkgconf
+	depends = bluez
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	source = git+https://github.com/FormalSnake/nothingctl.git#tag=v0.2.0
+	source = fast-pair-and-spatial.patch
+	sha256sums = 354822bb00707187362e18562c8863b268e084dcf3fd0f6c16cb941ef82e57a2
+	sha256sums = a74a074529708532c9eab29e891298c507fc81fbe596cd161788d24b22ee9d1b
+
+pkgname = nothingctl

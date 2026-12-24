@@ -1,0 +1,100 @@
+diff --git a/src/protocol/state.rs b/src/protocol/state.rs
+index e58780b..4e69e03 100644
+--- a/src/protocol/state.rs
++++ b/src/protocol/state.rs
+@@ -120,8 +120,9 @@ impl State {
+                 }
+             }
+             SPATIAL_REPLY if !model.spatial.is_empty() => {
+-                if let (Some(mode), Some(head)) = (f.byte(8), f.byte(9)) {
+-                    self.spatial = Some([mode, head]);
++                // Models without head tracking may send the mode alone.
++                if let Some(mode) = f.byte(8) {
++                    self.spatial = Some([mode, f.byte(9).unwrap_or(0)]);
+                 }
+             }
+             ADVANCED_EQ_REPLY => {
+diff --git a/src/transport/linux.rs b/src/transport/linux.rs
+index f83676a..4331d85 100644
+--- a/src/transport/linux.rs
++++ b/src/transport/linux.rs
+@@ -91,13 +91,30 @@ async fn connect_service(session: &Session, device: &Device, service: Uuid) -> a
+     }
+ }
+ 
+-/// ear-web's model query: read the Fast Pair channel until a chunk of
+-/// exactly 7 bytes arrives and take bytes 4..6 as the model id. Nothing is
+-/// written to this channel.
++/// Takes whole Fast Pair messages (group, code, big-endian length, data) off
++/// the front of `pending` until one is the model id: group 3, code 1, 3 bytes.
++/// RFCOMM keeps no message boundaries, and the battery message is as long as
++/// the model id one, so neither chunks nor lengths can tell them apart.
++fn take_model_id(pending: &mut Vec<u8>) -> Option<[u8; 3]> {
++    while let [group, code, hi, lo, rest @ ..] = pending.as_slice() {
++        let len = usize::from(u16::from_be_bytes([*hi, *lo]));
++        let data = rest.get(..len)?;
++        let id = if (*group, *code) == (0x03, 0x01) { data.try_into().ok() } else { None };
++        pending.drain(..4 + len);
++        if id.is_some() {
++            return id;
++        }
++    }
++    None
++}
++
++/// Reads the Fast Pair message stream until the model id message arrives.
++/// Nothing is written to this channel.
+ async fn read_model_id(session: &Session, device: &Device) -> anyhow::Result<String> {
+     let (stream, handle) = connect_service(session, device, uuid(FAST_PAIR_UUID)).await?;
+     let (mut reader, _unused_writer) = tokio::io::split(stream);
+     let mut buf = [0u8; 256];
++    let mut pending = Vec::new();
+     let id = tokio::time::timeout(MODEL_ID_TIMEOUT, async {
+         loop {
+             let n = reader.read(&mut buf).await?;
+@@ -105,8 +122,9 @@ async fn read_model_id(session: &Session, device: &Device) -> anyhow::Result<Str
+                 bail!("the Fast Pair channel closed before the model id arrived");
+             }
+             crate::debug!("fast pair rx {}", hex(&buf[..n]));
+-            if n == 7 {
+-                return Ok(hex(&buf[4..7]).to_uppercase());
++            pending.extend_from_slice(&buf[..n]);
++            if let Some(id) = take_model_id(&mut pending) {
++                return Ok(hex(&id).to_uppercase());
+             }
+         }
+     })
+@@ -139,3 +157,33 @@ pub async fn open(address: Option<&str>) -> anyhow::Result<Connection> {
+     let (stream, handle) = connect_service(&session, &device, uuid(CONTROL_UUID)).await?;
+     Ok(Connection { device: chosen, model, model_id, stream: Box::new(stream), _guard: Box::new((handle, session)) })
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::take_model_id;
++
++    // As sent by CMF Buds 2 (B197), with the address made up.
++    const MODEL: &[u8] = &[0x03, 0x01, 0x00, 0x03, 0x3b, 0x13, 0x20];
++    const ADDRESS: &[u8] = &[0x03, 0x02, 0x00, 0x06, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66];
++    const BATTERY: &[u8] = &[0x03, 0x03, 0x00, 0x03, 0x64, 0x64, 0x7f];
++
++    #[test]
++    fn model_id_in_any_chunking() {
++        let id = Some([0x3b, 0x13, 0x20]);
++        assert_eq!(take_model_id(&mut MODEL.to_vec()), id);
++        assert_eq!(take_model_id(&mut [MODEL, ADDRESS].concat()), id);
++        assert_eq!(take_model_id(&mut [BATTERY, ADDRESS, MODEL].concat()), id);
++
++        let mut pending = Vec::new();
++        let found: Vec<_> = [BATTERY, MODEL].concat().iter().filter_map(|b| {
++            pending.push(*b);
++            take_model_id(&mut pending)
++        }).collect();
++        assert_eq!(found, [[0x3b, 0x13, 0x20]]);
++    }
++
++    #[test]
++    fn battery_is_not_a_model_id() {
++        assert_eq!(take_model_id(&mut BATTERY.to_vec()), None);
++    }
++}
