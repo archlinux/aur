@@ -1,12 +1,13 @@
 # Maintainer: Sam Stuewe <halosghost at archlinux dot info>
 pkgname=libsixel-git
-pkgver=r2708.e5a06ee
-pkgrel=2
+pkgver=r3472.a786a6ffd
+pkgrel=1
 pkgdesc='A lightweight, fast implementation of DEC SIXEL graphics codec'
 arch=('x86_64' 'i686')
 url='https://github.com/saitoha/libsixel'
 license=('MIT')
-makedepends=('git')
+makedepends=('git' 'python')
+optdepends=('python')
 depends=('curl' 'libjpeg-turbo' 'libpng')
 provides=('libsixel')
 conflicts=('libsixel')
@@ -21,7 +22,7 @@ pkgver() {
 
 build() {
   cd "libsixel"
-  ./configure --prefix=/usr
+  ./configure --prefix=/usr --enable-python
   make
 }
 
