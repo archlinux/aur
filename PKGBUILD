@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=geetree-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="GPU-rendered Git client built for very large repositories"
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!strip' '!debug')
 _deb="geetree-${pkgver}-amd64.deb"
 source_x86_64=("${_deb}::https://github.com/cmzy/geetree/releases/download/v${pkgver}/GeeTree_amd64.deb")
 noextract=("${_deb}")
-sha256sums_x86_64=('91954e3490a91efc3b4e40fb92c7e3ff1862518c5ed6a44d07b0f7e2172600f0')
+sha256sums_x86_64=('713d9459921c542053e615f02c176bb716c83331c1abc4bb0213c1853b1870ed')
 
 package() {
     local _data_member
