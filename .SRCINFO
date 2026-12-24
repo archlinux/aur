@@ -1,0 +1,19 @@
+pkgbase = bliggity-bin
+	pkgdesc = Terminal UI for Git that reads repositories in-process, written in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Den1zzDev/bliggity
+	arch = x86_64
+	license = GPL-2.0-only
+	license = MIT
+	license = LGPL-2.1-or-later
+	license = Unicode-3.0
+	depends = git
+	provides = bliggity
+	conflicts = bliggity
+	options = !strip
+	options = !debug
+	source_x86_64 = bliggity-bin-0.1.0-x86_64.tar.gz::https://github.com/Den1zzDev/bliggity/releases/download/v0.1.0/bliggity-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 41edaf01820fcb9ab324a263f63d0406dfc49d8920750e7d3dde2ad3f4ab5b3d
+
+pkgname = bliggity-bin
