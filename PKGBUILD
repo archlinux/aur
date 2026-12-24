@@ -2,17 +2,18 @@
 
 _name=pymodbus
 pkgname=python-${_name}
-pkgver=3.16.3
+pkgver=3.17.0
 pkgrel=1
 pkgdesc="A fully featured modbus protocol stack in python"
 arch=("any")
 url="https://github.com/pymodbus-dev/${_name}"
-license=("LicenseRef-Custom")
+license=("BSD-3-Clause")
 depends=("python")
 makedepends=(python-build python-installer python-wheel python-setuptools)
-optdepends=("python-pygments" "python-pyserial" "python-prompt_toolkit" "python-click" "python-aiohttp" "python-typer")
+optdepends=("python-pyserial: serial client and server support"
+            "python-aiohttp: pymodbus.simulator web server")
 source=("v${pkgver}.tar.gz::https://github.com/pymodbus-dev/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('762725df4daecfe1ee9f27bf35f7b65bd62e52d9d96af34d814958b6e74a331b')
+sha256sums=('f75eeedf78c69ecaf49d698c5f7d1c1f7d06d826de89363e05ad62614fa25f84')
 
 build() {
 	cd "${_name}-${pkgver}"
