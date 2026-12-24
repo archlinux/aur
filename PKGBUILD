@@ -1,7 +1,7 @@
 # Maintainer: Adiker <https://github.com/Adiker>
 # SPDX-License-Identifier: GPL-3.0-only
 pkgname=lumalink-git
-pkgver=0.1.1.r0.g7dc4c5cf66
+pkgver=0.2.0.r0.g2c736096d0
 pkgrel=1
 pkgdesc='Desktop controller for Bluetooth Low Energy lights (development version)'
 arch=('x86_64')
