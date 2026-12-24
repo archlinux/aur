@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=ame-browser-git
-pkgver=r1.65cb234
+pkgver=r9.ca95fbd
 pkgrel=1
 pkgdesc="Terminal web browser with a light reading mode and a Chromium-backed mode, images and video"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,8 @@ _env() {
 prepare() {
 	cd ame-browser
 	_env
-	cargo fetch --locked --manifest-path media/Cargo.toml
+	# Only what this machine needs: the lock file also names libraries for other systems.
+	cargo fetch --locked --target "$(rustc --print host-tuple)" --manifest-path media/Cargo.toml
 }
 
 build() {

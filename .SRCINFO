@@ -1,6 +1,6 @@
 pkgbase = ame-browser-git
 	pkgdesc = Terminal web browser with a light reading mode and a Chromium-backed mode, images and video
-	pkgver = r1.65cb234
+	pkgver = r9.ca95fbd
 	pkgrel = 1
 	url = https://github.com/TatsuyaM2667/ame-browser
 	arch = x86_64
