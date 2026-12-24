@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=seoritsu-git
-pkgver=r16.b2a6fb4
+pkgver=r18.30c59ff
 pkgrel=1
 pkgdesc="Translucent code editor in pure Odin on Wayland: uses Zed's settings, extensions and language servers"
 arch=('x86_64' 'aarch64')
@@ -14,6 +14,9 @@ optdepends=('zed: language servers, extensions and themes to use'
             'git: change marks, git panel, blame'
             'kuraokami-git: default terminal'
             'librsvg: SVG preview'
+            'python: debugging Python programs'
+            'gdb: debugging C, C++, Rust, Zig and Odin programs'
+            'lldb: debugging them without gdb'
             'github-cli: GitHub login, creating and cloning repositories'
             'nodejs: GitHub Copilot, Prettier, language servers written in JavaScript'
             'npm: installing them from the editor'
