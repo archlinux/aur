@@ -2,8 +2,8 @@
 
 pkgname=shorin-pac-git
 _pkgname=shorin-pac
-pkgver=r59.2e11e40
-pkgrel=2
+pkgver=r62.399255a
+pkgrel=1
 pkgdesc="Simple fzf-based TUI to install/remove pacman, AUR and Flatpak packages on Arch, with AI-assisted AUR review and leftover cleanup"
 arch=('any')
 url="https://github.com/SHORiN-KiWATA/shorin-pac"
