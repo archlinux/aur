@@ -1,6 +1,6 @@
 pkgbase = xibe-bin
 	pkgdesc = Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code.
-	pkgver = 0.9.83
+	pkgver = 0.9.84
 	pkgrel = 1
 	url = https://github.com/xibe-ai/xibe
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = xibe-bin
 	conflicts = agentty
 	conflicts = agentty-bin
 	replaces = agentty-bin
-	source_x86_64 = xibe-0.9.83-x86_64::https://github.com/xibe-ai/xibe/releases/download/v0.9.83/xibe-linux-x86_64
-	sha256sums_x86_64 = 3d16e274fa55566e03d94721efa0aab63567c3998450955c5af812d1ff99e88d
-	source_aarch64 = xibe-0.9.83-aarch64::https://github.com/xibe-ai/xibe/releases/download/v0.9.83/xibe-linux-aarch64
-	sha256sums_aarch64 = 63dbcbda828e6514dab02874cb600ac96e8774116b59fcac2eb3c101b5105ff4
+	source_x86_64 = xibe-0.9.84-x86_64::https://github.com/xibe-ai/xibe/releases/download/v0.9.84/xibe-linux-x86_64
+	sha256sums_x86_64 = 2ac61780751d98cddba5734efb96b496de64114161ac08d66157037dbeaa8614
+	source_aarch64 = xibe-0.9.84-aarch64::https://github.com/xibe-ai/xibe/releases/download/v0.9.84/xibe-linux-aarch64
+	sha256sums_aarch64 = 5c48f826a1c370e952a5ca49fbd400c16da1b5741b1311b05433cde56311a67c
 
 pkgname = xibe-bin
