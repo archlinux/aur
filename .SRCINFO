@@ -1,6 +1,6 @@
 pkgbase = popcornbox
 	pkgdesc = GTK4 media client for Stremio-compatible addons and Nuvio plugins, with an integrated mpv player
-	pkgver = 5.2
+	pkgver = 5.3
 	pkgrel = 1
 	url = https://github.com/fastrizwaan/PopcornBox
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = popcornbox
 	optdepends = yt-dlp: play trailers
 	optdepends = yt-dlp-ejs: solve YouTube JS challenges for trailers (needs deno)
 	optdepends = python-cryptography: for custom Python plugins that need it
-	source = popcornbox-5.2.tar.gz::https://github.com/fastrizwaan/PopcornBox/archive/refs/tags/5.2.tar.gz
-	sha256sums = 9f92433deeebceae18d247d618aface6379c53cda542837b768239f7e9569dba
+	source = popcornbox-5.3.tar.gz::https://github.com/fastrizwaan/PopcornBox/archive/refs/tags/5.3.tar.gz
+	sha256sums = cc6f040b47343cfbec8b8cb54bb36c8b0c81cfa68a1fadc9bc99f3117a204fcc
 
 pkgname = popcornbox

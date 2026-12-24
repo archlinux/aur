@@ -2,7 +2,7 @@
 
 pkgname=popcornbox
 _srcname=PopcornBox
-pkgver=5.2
+pkgver=5.3
 pkgrel=1
 pkgdesc='GTK4 media client for Stremio-compatible addons and Nuvio plugins, with an integrated mpv player'
 arch=('any')
@@ -33,7 +33,7 @@ optdepends=(
   'python-cryptography: for custom Python plugins that need it'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('9f92433deeebceae18d247d618aface6379c53cda542837b768239f7e9569dba')
+sha256sums=('cc6f040b47343cfbec8b8cb54bb36c8b0c81cfa68a1fadc9bc99f3117a204fcc')
 
 build() {
   arch-meson "$_srcname-$pkgver" build
