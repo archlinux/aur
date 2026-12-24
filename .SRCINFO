@@ -1,6 +1,6 @@
 pkgbase = magpie-cli-bin
 	pkgdesc = Terminal build of magpie: pick every AI coding agent's model without GUI dependencies
-	pkgver = 0.1.7288
+	pkgver = 0.1.7359
 	pkgrel = 1
 	url = https://usemagpie.ai
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = magpie-cli-bin
 	conflicts = magpie-cli
 	options = !strip
 	options = !debug
-	source = magpie-0.1.7288-LICENSE::https://raw.githubusercontent.com/yetone/magpie/v0.1.7288/LICENSE
+	source = magpie-0.1.7359-LICENSE::https://raw.githubusercontent.com/yetone/magpie/v0.1.7359/LICENSE
 	sha256sums = 79d2c8444715d4bc453ec4f8a0aaf2051a4c1ee5ac08f5bd2e5848aef87c7572
-	source_x86_64 = magpie-cli-0.1.7288-amd64::https://github.com/yetone/magpie-releases/releases/download/v0.1.7288/magpie-cli-linux-amd64
-	sha256sums_x86_64 = e04a21c6947ad6688b52e527546e4f0b14c4eb0bca1955436b8b5d4c461ec96a
-	source_aarch64 = magpie-cli-0.1.7288-arm64::https://github.com/yetone/magpie-releases/releases/download/v0.1.7288/magpie-cli-linux-arm64
-	sha256sums_aarch64 = 57d8e16b9c0e3e6802e50e6f777c83d6bd1cc32fe14f88374e445395333f008d
+	source_x86_64 = magpie-cli-0.1.7359-amd64::https://github.com/yetone/magpie-releases/releases/download/v0.1.7359/magpie-cli-linux-amd64
+	sha256sums_x86_64 = 6d6681dc070a603e95f93d3ce5216fc935be409934cb3b94bca5d2c3c93807e5
+	source_aarch64 = magpie-cli-0.1.7359-arm64::https://github.com/yetone/magpie-releases/releases/download/v0.1.7359/magpie-cli-linux-arm64
+	sha256sums_aarch64 = 4fd690c8bda16b10f77b9c36926d84923fd61f227e73fc08caa480059da101de
 
 pkgname = magpie-cli-bin
