@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=retoc
 pkgver=0.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Convert Unreal Engine IoStore (.utoc/.ucas) containers to/from legacy .pak format"
 arch=('x86_64')
 url="https://github.com/trumank/retoc"
 license=('MIT')
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 makedepends=('cargo' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/trumank/retoc/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('77db43389db898a5dbc0046fa266bcf1a318a45958a774a36060ea854f9141f3')
