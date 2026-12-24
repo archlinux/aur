@@ -1,7 +1,7 @@
 pkgbase = qoderwake-cn-bin
 	pkgdesc = QoderWake 国内版 local CLI and daemon (official prebuilt Linux runtime)
-	pkgver = 1.3.4_cn
-	pkgrel = 2
+	pkgver = 1.3.6_cn
+	pkgrel = 1
 	url = https://qoder.cn/
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = qoderwake-cn-bin
 	depends = glibc
 	depends = python
 	optdepends = xdg-utils: open the QoderWake console in the default browser
-	provides = qoderwake-cn=1.3.4_cn
+	provides = qoderwake-cn=1.3.6_cn
 	conflicts = qoderwake-cn
 	options = !strip
 	options = !debug
@@ -31,9 +31,9 @@ pkgbase = qoderwake-cn-bin
 	sha256sums = 3c3e294d15880cb49e4ddbe03f3651578f58ace4f1c4d77a29d07d08d9f5c584
 	sha256sums = 6f63081dded0fd8a32e70f521bf44492f8bc6d9f8da58bfddbbc56cb35f92e07
 	sha256sums = 379dc2d72e1a8f2a3a332b206aadc393b567ebd50730f523e0ebca477ce16bb6
-	source_x86_64 = qoderwake-cn-1.3.4-cn-linux-amd64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/1.3.4-cn/qoderwake-cn_1.3.4-cn_linux_amd64.tar.gz
-	sha256sums_x86_64 = 47a0281c55c731d3604f48172f2b9806653f709388ad0606776df33876afab3e
-	source_aarch64 = qoderwake-cn-1.3.4-cn-linux-arm64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/1.3.4-cn/qoderwake-cn_1.3.4-cn_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0c95eb6305938da32d1acec372104aa0da476e2bfc5b6412cd18032d7a4032e8
+	source_x86_64 = qoderwake-cn-1.3.6-cn-linux-amd64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/1.3.6-cn/qoderwake-cn_1.3.6-cn_linux_amd64.tar.gz
+	sha256sums_x86_64 = ab2db1910e15d12242439305a098c637240b761fb399987bd3fef8ff85a2fc51
+	source_aarch64 = qoderwake-cn-1.3.6-cn-linux-arm64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/1.3.6-cn/qoderwake-cn_1.3.6-cn_linux_arm64.tar.gz
+	sha256sums_aarch64 = b93bad2fdef5ffb84fc806cf1b7a6f72bc5ee0d1f7483f46a336dc8bf4d2264d
 
 pkgname = qoderwake-cn-bin
