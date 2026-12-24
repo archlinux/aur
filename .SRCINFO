@@ -1,6 +1,6 @@
 pkgbase = cranky-git
 	pkgdesc = A minimalist, performant, and modular bar for Hyprland (git version)
-	pkgver = 0.20.0.r29.g6d118a6
+	pkgver = 0.21.0.r27.g89d77bd
 	pkgrel = 1
 	url = https://github.com/jaoppb/cranky
 	arch = x86_64
@@ -15,9 +15,10 @@ pkgbase = cranky-git
 	depends = libxkbcommon
 	depends = fontconfig
 	depends = dbus
+	depends = ttf-firacode-nerd
 	optdepends = uwsm: for systemd session management
 	optdepends = pulse-native-provider: volume state for the audio signal
-	provides = cranky=0.20.0.r29.g6d118a6
+	provides = cranky=0.21.0.r27.g89d77bd
 	conflicts = cranky
 	options = !lto
 	source = cranky-git::git+https://github.com/jaoppb/cranky.git
