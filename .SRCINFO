@@ -1,0 +1,22 @@
+pkgbase = bananav
+	pkgdesc = A free and open-source video editor for Windows, macOS and Linux, written in Rust.
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://bananav-editor.github.io/
+	arch = i686
+	arch = x86_64
+	arch = armv7h
+	arch = aarch64
+	license = GPL-3.0
+	makedepends = git
+	makedepends = cargo
+	depends = alsa-lib
+	depends = pkgconf
+	depends = clang
+	depends = ffmpeg
+	source = bananav-0.4.0::git+https://github.com/acasoq-web/BananaV.git#tag=v0.4.0
+	source = update_ffmpeg_to_9.1.patch
+	sha256sums = SKIP
+	sha256sums = 3fbd381dea4b5f9a7f128567baa9f4f2f2b3d2c81bc52298fb0afeee2a8c08e5
+
+pkgname = bananav

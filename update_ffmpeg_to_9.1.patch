@@ -1,0 +1,23 @@
+--- a/crates/mf/Cargo.toml	2026-12-24 14:53:58.438262113 +0300
++++ b/crates/mf/Cargo.toml	2026-12-24 14:54:20.653118273 +0300
+@@ -41,7 +41,7 @@
+ # command-line tools). `--cfg bv_no_ffmpeg` builds without them (no media
+ # there): for checking the code from a computer without them.
+ [target.'cfg(all(any(target_os = "linux", target_os = "macos"), not(bv_no_ffmpeg)))'.dependencies]
+-ffmpeg-sys-next = { version = "9", default-features = false, features = [
++ffmpeg-sys-next = { version = "9.1", default-features = false, features = [
+     "avcodec",
+     "avformat",
+     "swscale",
+
+--- a/crates/mf/src/ff/mod.rs	2026-12-24 15:05:23.144534944 +0300
++++ b/crates/mf/src/ff/mod.rs	2026-12-24 15:06:06.196075902 +0300
+@@ -403,7 +403,7 @@
+                     w as c_int,
+                     h as c_int,
+                     to,
+-                    ff::SWS_BILINEAR | ff::SWS_ACCURATE_RND | ff::SWS_FULL_CHR_H_INT,
++                    ff::SwsFlags::SWS_BILINEAR as i32 | ff::SwsFlags::SWS_ACCURATE_RND as i32 | ff::SwsFlags::SWS_FULL_CHR_H_INT as i32,
+                     ptr::null_mut(),
+                     ptr::null_mut(),
+                     ptr::null(),
