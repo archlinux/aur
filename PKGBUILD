@@ -2,7 +2,7 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='neferbar-bin'
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='One-cell-high, terminal-style status bar for Wayland, driven by scripts'
 url='https://git.bnema.dev/neferbar'
@@ -14,10 +14,10 @@ depends=('glibc' 'fontconfig' 'libxkbcommon' 'vulkan-icd-loader' 'vulkan-driver'
 optdepends=('ttf-jetbrains-mono-nerd: default font, with the icons modules print')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v${pkgver}/neferbar_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8b58009c7d655d14698ee7b11046d59a3daab5230642e4fd1f81b5444bf9798c')
+sha256sums_aarch64=('ba4b1703c0617c8c5e9359132afe1f18f44fe9af1b03abcaaffcd4659fa84482')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v${pkgver}/neferbar_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('f63a522ac7aa4e9e58f624ac462539459fc07392350e55dc35790886f8714802')
+sha256sums_x86_64=('f501339a3f749e515a4927f221d922f320b89ae29446799a56ecb68cc30e2c86')
 
 package() {
   install -Dm755 ./neferbar "${pkgdir}/usr/bin/neferbar"

@@ -1,6 +1,6 @@
 pkgbase = neferbar-bin
 	pkgdesc = One-cell-high, terminal-style status bar for Wayland, driven by scripts
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://git.bnema.dev/neferbar
 	arch = aarch64
@@ -15,9 +15,9 @@ pkgbase = neferbar-bin
 	provides = neferbar
 	conflicts = neferbar
 	conflicts = neferbar-git
-	source_aarch64 = neferbar-bin_0.3.1_aarch64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v0.3.1/neferbar_0.3.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 8b58009c7d655d14698ee7b11046d59a3daab5230642e4fd1f81b5444bf9798c
-	source_x86_64 = neferbar-bin_0.3.1_x86_64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v0.3.1/neferbar_0.3.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = f63a522ac7aa4e9e58f624ac462539459fc07392350e55dc35790886f8714802
+	source_aarch64 = neferbar-bin_0.3.2_aarch64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v0.3.2/neferbar_0.3.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = ba4b1703c0617c8c5e9359132afe1f18f44fe9af1b03abcaaffcd4659fa84482
+	source_x86_64 = neferbar-bin_0.3.2_x86_64.tar.gz::https://git.bnema.dev/neferbar/releases/download/v0.3.2/neferbar_0.3.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = f501339a3f749e515a4927f221d922f320b89ae29446799a56ecb68cc30e2c86
 
 pkgname = neferbar-bin
