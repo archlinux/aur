@@ -1,6 +1,6 @@
 pkgbase = ya-ms-git
 	pkgdesc = YA-MS calculates, both in real time and as a forecast, the efficiency of meteor showers for amateur radio meteor scatter links (50–432 MHz). By Costantino Cerrotta, IC8TEM (precompiled)
-	pkgver = 1.8.36
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://github.com/ic8tem/YA-MS
 	arch = x86_64

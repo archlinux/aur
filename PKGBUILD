@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-ms-git
-pkgver=1.8.36
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="YA-MS calculates, both in real time and as a forecast, the efficiency of meteor showers for amateur radio meteor scatter links (50–432 MHz). By Costantino Cerrotta, IC8TEM (precompiled)"
 arch=('x86_64')
