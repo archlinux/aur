@@ -1,4 +1,7 @@
 z /etc/webapps/cryptpad 0750 root cryptpad
+# nginx serves customize/ itself where its configuration has the static files (upstream's "advanced"
+# example), and without access falls back to customize.dist/, without a word: no login salt then
+a+ /etc/webapps/cryptpad - - - - group:http:--x
 d %S/cryptpad 0750 cryptpad cryptpad
 d %S/cryptpad/data 0750 cryptpad cryptpad
 d %L/cryptpad 0750 cryptpad cryptpad

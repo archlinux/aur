@@ -6,7 +6,7 @@
 
 pkgname=cryptpad
 pkgver=2026.10.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Realtime collaborative visual editor with zero knowledge server"
 arch=(x86_64 aarch64)
 url="https://github.com/$pkgname/$pkgname"
@@ -48,7 +48,7 @@ sha512sums=('1815ce670e61a4d29238a0aa48f2deca81b49bd753b80ab32d333bed392077ed283
   'ed0579097a0269877d6622b28b1e2718e1f9f4e8ac99301f5f13f5f052b3db24db789deab8c654044db588be103c139be74f83a0ca066dee1789522241c1af6e'
   '4df3fd9d41cda7a5f8c485f84835593fab5e52709a44a48ed03138542d9575585e10a7e2c09dcc0ce71d714e75b29d31b7a5e46760ec8a7c88cb68d8747bb80b'
   'cf7151157eb09f91ec01aa5bb638e427302d5f51d0cf41cd4aabcedd87bf5acb359f9d1491bb05d228c4fde8f8ee91b6e0bd1cb9ca901ecb285da0ac84519c49'
-  'a99fc213cf580fee67dd0eac66d34cffc4abd0ce5971beb078f1edf40d31e942b4fcf0003c26e0e8439319f77131e875742037047f24dece1996dc45414fd97a'
+  'a0c425d0486de30fe2a159184384ccea99755467b603425d7e951e8b794b4d0adf16b6d4d212758024cdb21736799f0fc854b53fb601c21ddfbea4067abc370d'
   '7023d99f190a677305fca653daf9561073bf51cb48b4100a18e971d39f62dd0cfd8b23a5bea2bcd6f1939e456ae3b49c4ded4dfcb018ad1a0e46c182bc93f2a6'
   '08434764cff49edf85a0e477f6dcd9a0cfba02bc28c0eed29c41ec0a9615a2a82ae5f767e1d34b448dee74449db2d81bfd6eea495955bb1a7c67dbb1229a9485'
   '972ef0393e826d37c0f75724c788f55ea3a4634882991405668c5c9798e9e8bec74a2372d9d4a495b7cebbf7470be25fd2dab26fa5a7e0b8b34f469e9595f176')
@@ -57,7 +57,7 @@ b2sums=('8d96f1c10897444293b6668f6dcc853a12c5fb6b71984c4eef1d21edea52292c9e97c72
   '942445e0a0e0807b2c047851f4c80d069f7c5a6bd16d00187767b3a4e58ae0218c1732a0d294b64736d7a4626999a40d9d5c26d1279cd239dbaf5c7702f9ec74'
   'd47e504e0d5031a367ae201c46c9070c0a3555652e3d3d143cc84ee053db7ce3ffc5ac522c40c12cb6e27c8ce225a3604905d03253efd24d3eb4a6fa3b2e58fd'
   'd7f3bf88683288759ab6b0fc12c26d74563779b3fcc073c6e91f5e12ab6ce1167d1d5c5645956ba1f534445b67ef9eaa758e56b6fb3fa8206c61725f4507392e'
-  '0e6916de61f4c7a932aa0491770c1e785af2fba5a83d4e11811c4a65ebc3644852b21cf24714fe5eb7655a7bad24a03d2f72b63ecf925e0cc1db98b40aed71c2'
+  'b4abf447f2aa83cbaeb2f44d47f786be49a46be727d5d2b16ded42ec80565ab1baa0e0fd7f28195e529b5cfaa74cddba4b1e3fba9878cf3fec4b3ea4ca41151e'
   'dbe7ac2e3ae6533965ecf71bb0020fe3172cfe9e79ee94fc1abd8c89924243da094516787294ccbb2151a3f7abd5e727813b029fe1d9ae3b19bad441a62d9f91'
   '3e3bc77da9261a5b6384d7c23c687c775bdebea1cae5aa1813ea321be617fe038f5a6f483be634bcf327a8569438e2a7ba001d2081a639d3689c45b8ccad3529'
   '2324f41ad7160fdc47a23160b8fad2da3afcaf937cf37b59e454379ecd874bc2382cf3c8869f4248a2890401cd29a4d3be49e77f1014c178d80bbaec604807d4')
@@ -159,7 +159,9 @@ package() {
   install -Dm 644 customize.dist/application_config.js -t "$pkgdir/etc/webapps/$pkgname/customize"
   ln -s /etc/webapps/"$pkgname"/customize "$pkgdir/usr/share/webapps/$pkgname/customize"
 
-  # The configuration folder the server loads config.js and infra.js from
+  # The configuration folder the server loads config.js and infra.js from, closed to others from the
+  # start: systemd-tmpfiles gives CryptPad and nginx access, and warns about nginx's on an open one
+  chmod 750 "$pkgdir/etc/webapps/$pkgname"
   ln -s /etc/webapps/"$pkgname" "$pkgdir/usr/share/webapps/$pkgname/config"
   # The data in /var/lib/cryptpad, whose folders systemd-tmpfiles creates: some of the server's stores
   # use paths relative to its working directory (./data), others fall back to them
