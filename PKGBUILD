@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agent-lsp-bin
-pkgver=0.30.0
+pkgver=0.30.1
 pkgrel=1
 pkgdesc="MCP server that orchestrates language servers for AI agents"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/blackwe
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agent-lsp_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agent-lsp_linux_arm64.tar.gz")
 sha256sums=('a0a5e156f85c30d7b1dbf2427dc376b2bc84052d5aa3e95e6d6b0e7f42cf379a')
-sha256sums_x86_64=('0f7b6816b42064d9d7fc206b662b824177d62543461cfe708829c0774e381fe6')
-sha256sums_aarch64=('82bf34aefb68d17af844698b55269e2a4d44c6c74615eb0c321ae8b8d97ae684')
+sha256sums_x86_64=('f70164e39fd3cb6460ccc4e092167d1f660862c602bf9e9cc05317d8da830b59')
+sha256sums_aarch64=('15621b8ad00ac94254b0e5992b142f560e0260fb96c2fdc6bf897c52f40ff86e')
 
 package() {
   install -Dm755 "agent-lsp" "${pkgdir}/usr/bin/agent-lsp"
