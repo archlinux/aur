@@ -1,0 +1,5 @@
+[mango-editor-bin]
+source = "github"
+github = "MarkVarga/mango-editor"
+use_latest_release = true
+prefix = "v"
