@@ -1,14 +1,15 @@
 pkgbase = tilt-bin
 	pkgdesc = Local Kubernetes development with no stress
 	pkgver = 0.38.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tilt.dev
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
 	license = Apache-2.0
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = tilt
 	conflicts = tilt
 	source_x86_64 = https://github.com/tilt-dev/tilt/releases/download/v0.38.0/tilt.0.38.0.linux.x86_64.tar.gz
