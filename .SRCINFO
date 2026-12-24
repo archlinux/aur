@@ -1,6 +1,6 @@
 pkgbase = tomeshelf-bin
 	pkgdesc = Audiobookshelf client for audiobooks and podcasts, with terminal and desktop apps
-	pkgver = 2.73
+	pkgver = 2.77
 	pkgrel = 1
 	url = https://github.com/Tuareg0xFFFF/TomeShelf-PUB-
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = tomeshelf-bin
 	provides = tomeshelf
 	conflicts = tomeshelf
 	options = !debug
-	source_x86_64 = tomeshelf-bin-2.73-x86_64.tar.gz::https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/releases/download/v2.73/tomeshelf-2.73-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 925507f1ad9216496828e23da09536a46276b648844a8ebccc5ad9158728e2ce
-	source_aarch64 = tomeshelf-bin-2.73-aarch64.tar.gz::https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/releases/download/v2.73/tomeshelf-2.73-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3e6d91e9ec2708f3ddf2cbd7621b974b4fb0099883555239ce5ae0fedc6034bf
+	source_x86_64 = tomeshelf-bin-2.77-x86_64.tar.gz::https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/releases/download/v2.77/tomeshelf-2.77-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7d7a87b2a6f37ef19c898bc6ca50b5f76461092b734ad5530e54b927c431890d
+	source_aarch64 = tomeshelf-bin-2.77-aarch64.tar.gz::https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/releases/download/v2.77/tomeshelf-2.77-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f06b6441feabf17e71efc242f541a872b7f1057a18e33fc9ffbf72435b705697
 
 pkgname = tomeshelf-bin
