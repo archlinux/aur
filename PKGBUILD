@@ -1,7 +1,7 @@
 # Maintainer: Velocifyer <velocifyer at] velocifyer.com> (obfuscated)
 pkgname=mosh-rs
 pkgver=0.1.5
-pkgrel=3
+pkgrel=4
 provides=('mosh')
 pkgdesc='A rust based reimplementation of mosh with scrollback support'
 url="https://github.com/Arunjay4213/mosh-rs"
@@ -16,10 +16,10 @@ b2sums=('5f80b93c4b13423dd45e0058ff0969711bcc4ca2db154097749f708e36bc73e7e2679c7
         '91ae8b30e25e98ed35aa06aca9fbc228e52965cdb3145c7af8e0754c9165701c43bf8d0b83dcb41d5867050241b875310ed1b2e4070c3320c80efcf1ad075a10')
 conflicts=('mosh')
 optdepends=('openssh: Use SSH to bootstrap a connection')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 
 verify () {
-	rsop verify \
+	rsopv verify \
 		"${SRCDEST:-.}/mosh-rs-${pkgver}.tar.gz.signature" \
 		mosh-rs-v6.KEY \
 		< "${SRCDEST:-.}/mosh-rs-${pkgver}-3.tar.gz"
