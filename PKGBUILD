@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=docktail-bin
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 pkgdesc="Label-based Tailscale Services for Docker containers"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/docktail_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/docktail_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('72437a7a3e912988b945cda9d2b47eea1b539a4d6dd6480d0ccce8f3fa1181cd')
-sha256sums_aarch64=('8dfc8e90a65d49e6454cbc874ebbc82fc2b1c779c955fee1508417587a20af19')
+sha256sums_x86_64=('a9ccc74a06e1ae9ab3474209dc4d9d59b2f6774e69c3cecd3c04d9ab087568a0')
+sha256sums_aarch64=('2441ddf8365d7fa9efe1c7149569ecb7bf9cb6cf0ea31399409cf2d49fd30078')
 
 package() {
   install -Dm755 "docktail" "${pkgdir}/usr/bin/docktail"

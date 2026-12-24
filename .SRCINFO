@@ -1,6 +1,6 @@
 pkgbase = docktail-bin
 	pkgdesc = Label-based Tailscale Services for Docker containers
-	pkgver = 1.9.3
+	pkgver = 1.9.4
 	pkgrel = 1
 	url = https://github.com/marvinvr/docktail
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = docktail-bin
 	provides = docktail
 	conflicts = docktail
 	options = !debug
-	source_x86_64 = docktail-bin-1.9.3-x86_64.tar.gz::https://github.com/marvinvr/docktail/releases/download/1.9.3/docktail_1.9.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = 72437a7a3e912988b945cda9d2b47eea1b539a4d6dd6480d0ccce8f3fa1181cd
-	source_aarch64 = docktail-bin-1.9.3-aarch64.tar.gz::https://github.com/marvinvr/docktail/releases/download/1.9.3/docktail_1.9.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = 8dfc8e90a65d49e6454cbc874ebbc82fc2b1c779c955fee1508417587a20af19
+	source_x86_64 = docktail-bin-1.9.4-x86_64.tar.gz::https://github.com/marvinvr/docktail/releases/download/1.9.4/docktail_1.9.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = a9ccc74a06e1ae9ab3474209dc4d9d59b2f6774e69c3cecd3c04d9ab087568a0
+	source_aarch64 = docktail-bin-1.9.4-aarch64.tar.gz::https://github.com/marvinvr/docktail/releases/download/1.9.4/docktail_1.9.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2441ddf8365d7fa9efe1c7149569ecb7bf9cb6cf0ea31399409cf2d49fd30078
 
 pkgname = docktail-bin
