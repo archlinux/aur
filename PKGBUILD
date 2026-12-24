@@ -1,15 +1,15 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=filloma
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="PDF viewer for Linux, a Genoma app in Bioma's style: read, find, reorder pages, merge documents"
 arch=('any')
 url="https://github.com/AkusenArcade/Filloma"
 license=('MIT')
 # genoma draws and reads the documents (g.pdf); qpdf writes the new ones.
-depends=('genoma>=0.1.52' 'qpdf' 'xdg-utils' 'hicolor-icon-theme')
+depends=('genoma>=0.1.53' 'qpdf' 'xdg-utils' 'hicolor-icon-theme')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4713e62d2f1d6b0fa69b651f6d11cd48be495d516dd85ee51ecafa8596ed20fa')
+sha256sums=('2bce00c8fe3da917393c698b1ee791dee478a9096664b43e7814fec5eba79670')
 
 package() {
   cd "Filloma-$pkgver"
