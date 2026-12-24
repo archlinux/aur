@@ -27,11 +27,11 @@ sudo apt install -y git libglx-dev $webkit_dev # makedeb could fail to install t
 
 if ! command -v zig; then # Download zig, as it is not available in the debian repositories
     zigver=$(grep -oP "zig=\\K[^']+" PKGBUILD)
-    # download zig if the directory does not exist
-    zigname=zig-linux-$(arch)-$zigver
+    # download zig if the directory does not exist (tarball naming: zig-<arch>-linux-<ver> since 0.14.1)
+    zigname=zig-$(arch)-linux-$zigver
     if [ ! -f $zigname ]; then
         # download zig archive if it does not exist
-        [ -f $zigname.tar.xz ] || wget -O $zigname.tar.xz https://ziglang.org/download/0.13.0/$zigname.tar.xz
+        [ -f $zigname.tar.xz ] || wget -O $zigname.tar.xz https://ziglang.org/download/$zigver/$zigname.tar.xz
         tar -xf $zigname.tar.xz
     fi
     export PATH=$PWD/$zigname:$PATH

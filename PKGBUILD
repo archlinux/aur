@@ -1,6 +1,6 @@
 # Maintainer: o.s.dv.f@seznam.cz
 pkgname=deshader-git
-pkgver=rb5aee41
+pkgver=r3ad3f88
 pkgrel=1
 pkgdesc="Shader debugging via GLSL code instrumentation. This is preliminary package, does not coply with all package guidelines."
 arch=(armv7h
@@ -11,7 +11,7 @@ url="https://github.com/OSDVF/deshader"
 depends=('gtk3'
          'webkit2gtk')
 makedepends=('git'
-             'zig=0.14.0'
+             'zig=0.17.1'
              'binutils'
              'unzip'
              'curl'
