@@ -1,7 +1,7 @@
 # Maintainer: bolikcraft <bolikcraft@gmail.com>
 
 pkgname=vantah-bin
-pkgver=0.7.4
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Unofficial GUI and tray front-end for the AdGuard VPN CLI (adguardvpn-cli)"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/vantah-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/vantah-$pkgver-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('070c4e8340d70eec95eadf7bf7b25999eca84e51f1ee4ca4404cff83410624e5')
-sha256sums_aarch64=('6bc45e76e2ec38308b635444806a77a1b586e37031bf1a535f548c6decee3b4d')
+sha256sums_x86_64=('ec2f5f97a8c0a3d54695ed06d60b4d6d5dfc6a50c8daf2be43bc817938a4d6ae')
+sha256sums_aarch64=('26ed597e823025876f63ecad86338c3d2f772bdbec3d48df5f02656332217e8e')
 
 package() {
   # Каталог внутри архива повторяет имя ассета, т.е. RID, а не $CARCH.
