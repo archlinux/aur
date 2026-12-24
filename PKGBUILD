@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=red-table
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 _srcdir="red-table-${pkgver}"
 pkgdesc="A keyboard-driven terminal image browser for inspecting, comparing, and selecting photos"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('21f7054c50f3e9a951b9143468717a498bfbe8c1d726fd14d95c0dfd86676c1c')
+sha256sums=('4dc2369152698a078cd055448ddb00db9fdfac8c37e43d35b12393164dc4f22a')
 
 prepare() {
   cd "${_srcdir}"

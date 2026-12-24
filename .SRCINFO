@@ -1,6 +1,6 @@
 pkgbase = red-table
 	pkgdesc = A keyboard-driven terminal image browser for inspecting, comparing, and selecting photos
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/volker-schukai/red-table
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = red-table
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = red-table-0.10.0.tar.gz::https://github.com/volker-schukai/red-table/archive/refs/tags/0.10.0.tar.gz
-	sha256sums = 21f7054c50f3e9a951b9143468717a498bfbe8c1d726fd14d95c0dfd86676c1c
+	source = red-table-0.11.0.tar.gz::https://github.com/volker-schukai/red-table/archive/refs/tags/0.11.0.tar.gz
+	sha256sums = 4dc2369152698a078cd055448ddb00db9fdfac8c37e43d35b12393164dc4f22a
 
 pkgname = red-table
