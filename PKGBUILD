@@ -1,22 +1,25 @@
-# Maintainer: YOUR NAME <you@example.com>
+# Maintainer: yaoyaozijing <https://github.com/yaoyaozijing>
 pkgname=krunner-scrivener
 _reponame=Krunner-Scrivener
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='KRunner plugin to search Scrivener favorite and recent projects (Plasma 6)'
+pkgdesc='KRunner plugin and Plasma 6 widget to search and open Scrivener projects'
 arch=('x86_64' 'aarch64')
 url="https://github.com/yaoyaozijing/${_reponame}"
 license=('MIT')
-depends=('qt6-base' 'kcoreaddons' 'ki18n' 'krunner' 'kcmutils')
+depends=('kcmutils' 'kcoreaddons' 'ki18n' 'kio' 'kirigami' 'krunner' 'libplasma'
+         'qt6-base' 'qt6-declarative')
 makedepends=('cmake' 'extra-cmake-modules')
-optdepends=('baloo: search .scrivx files outside favorites/recent via the file index')
+optdepends=('baloo: list .scrivx projects outside favorites/recent via the file index'
+            'wine: open projects with Scrivener for Windows')
 source=("${_reponame}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a9184098042ba256a98f809e99fbf207d8a264455341cba0229e8edfac3e8f98')
+sha256sums=('b91e18736123c454868acf6fb078e1e803a8480e1f6650ea0a8988353cbaaffc')
 
 build() {
   cmake -B build -S "${_reponame}-${pkgver}" \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF \
     -Wno-dev
   cmake --build build
 }
