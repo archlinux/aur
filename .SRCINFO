@@ -1,6 +1,6 @@
 pkgbase = immortal-barons
 	pkgdesc = Persistent multiplayer BBS door game inspired by Barren Realms Elite
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/andy5995/immortal-barons
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = immortal-barons
 	makedepends = libxkbcommon-x11
 	makedepends = vulkan-headers
 	makedepends = wayland
-	source = https://github.com/andy5995/immortal-barons/releases/download/v0.3.0/immortal-barons-v0.3.0-vendored-source.tar.gz
-	sha256sums = 67c095b3e03f84240dc7e406516992444f9c5c764a2e487b413ba21f407647b7
+	source = https://github.com/andy5995/immortal-barons/releases/download/v0.3.1/immortal-barons-v0.3.1-vendored-source.tar.gz
+	sha256sums = 038d5bf3484b1060e0262f02e7c538873c0086daa506d3e01cf6f22d86bec343
 
 pkgname = immortal-barons
 	depends = glibc
@@ -23,7 +23,7 @@ pkgname = immortal-barons
 pkgname = immortal-barons-sysop
 	pkgdesc = Desktop sysop panel for Immortal Barons
 	depends = glibc
-	depends = immortal-barons=0.3.0-1
+	depends = immortal-barons=0.3.1-1
 	depends = libglvnd
 	depends = libx11
 	depends = libxcursor

@@ -2,7 +2,7 @@
 
 pkgbase=immortal-barons
 pkgname=('immortal-barons' 'immortal-barons-sysop')
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Persistent multiplayer BBS door game inspired by Barren Realms Elite'
 arch=('x86_64')
@@ -22,7 +22,7 @@ makedepends=(
 # The vendored-source asset, not the tag archive: the repo does not commit
 # vendor/, so this is the one that builds without downloading modules.
 source=("${url}/releases/download/v${pkgver}/${pkgbase}-v${pkgver}-vendored-source.tar.gz")
-sha256sums=('67c095b3e03f84240dc7e406516992444f9c5c764a2e487b413ba21f407647b7')
+sha256sums=('038d5bf3484b1060e0262f02e7c538873c0086daa506d3e01cf6f22d86bec343')
 
 build() {
   cd "${pkgbase}-v${pkgver}"
