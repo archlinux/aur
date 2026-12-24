@@ -1,6 +1,6 @@
 pkgbase = wake-agent-bin
 	pkgdesc = Browse, search and resume your coding agent sessions
-	pkgver = 0.11.1
+	pkgver = 0.11.4
 	pkgrel = 1
 	url = https://github.com/iAmCorey/Wake
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = wake-agent-bin
 	depends = libxcb
 	depends = libxkbcommon
 	conflicts = wake
-	source = wake-agent-bin-0.11.1.tar.gz::https://github.com/iAmCorey/Wake/releases/download/v0.11.1/wake-0.11.1-linux-amd64.tar.gz
-	source = wake-agent-bin-LICENSE::https://raw.githubusercontent.com/iAmCorey/Wake/v0.11.1/LICENSE
-	sha256sums = b2121a96c8fe165351ca5a6dfe3f0f421163df3231e1141b15277d70da57244e
+	source = wake-agent-bin-0.11.4.tar.gz::https://github.com/iAmCorey/Wake/releases/download/v0.11.4/wake-0.11.4-linux-amd64.tar.gz
+	source = wake-agent-bin-LICENSE::https://raw.githubusercontent.com/iAmCorey/Wake/v0.11.4/LICENSE
+	sha256sums = 62ea3e91e93accfbf2409a5c1674febc9a11cda4bed0908d449d32397b73086c
 	sha256sums = f55cdc249d70963038f7c17973d0a16c58a490912da7404274f0dfaddbdc7cf2
 
 pkgname = wake-agent-bin
