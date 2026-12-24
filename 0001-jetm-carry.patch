@@ -86,10 +86,10 @@ index 1664e016..b552a2fb 100644
 +        language: system
 +        stages: [pre-push]
 diff --git a/Cargo.lock b/Cargo.lock
-index 3c0dea00..bb433288 100644
+index e0ea366b..6db3b5ee 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -3373,6 +3373,7 @@ version = "0.22.0"
+@@ -3373,6 +3373,7 @@ version = "0.23.0"
  dependencies = [
   "anyhow",
   "ar",
@@ -97,7 +97,7 @@ index 3c0dea00..bb433288 100644
   "assert_cmd",
   "async-trait",
   "backon",
-@@ -4995,27 +4996,27 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+@@ -4996,27 +4997,27 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
  
  [[package]]
  name = "zstd"
@@ -132,7 +132,7 @@ index 3c0dea00..bb433288 100644
   "cc",
   "pkg-config",
 diff --git a/Cargo.toml b/Cargo.toml
-index b6f86bde..adce93b1 100644
+index ba70742a..6db90c74 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -47,6 +47,7 @@ strip = true
@@ -143,7 +143,7 @@ index b6f86bde..adce93b1 100644
  async-trait = "0.1"
  backon = { version = "1", default-features = false, features = [
    "std-blocking-sleep",
-@@ -130,7 +131,7 @@ walkdir = "2"
+@@ -131,7 +132,7 @@ walkdir = "2"
  webpki-root-certs = { version = "1.0.11", optional = true }
  which = "8"
  zip = { version = "9", default-features = false }
@@ -153,7 +153,7 @@ index b6f86bde..adce93b1 100644
  # dist-server only
  nix = { version = "0.30.0", optional = true, features = [
 diff --git a/docs/Configuration.md b/docs/Configuration.md
-index fd617e3f..a37b29ff 100644
+index ac45dcdc..0a675d08 100644
 --- a/docs/Configuration.md
 +++ b/docs/Configuration.md
 @@ -53,6 +53,18 @@ scheduler_url = "http://1.2.3.4:10600"
@@ -1102,11 +1102,11 @@ index 00000000..18dd83d1
 +if __name__ == "__main__":
 +    main()
 diff --git a/src/bin/sccache-dist/build.rs b/src/bin/sccache-dist/build.rs
-index fe80a338..9f6ff744 100644
+index 5410e7c1..8a25ee26 100644
 --- a/src/bin/sccache-dist/build.rs
 +++ b/src/bin/sccache-dist/build.rs
-@@ -26,7 +26,7 @@ use std::io;
- use std::iter;
+@@ -28,7 +28,7 @@ use std::os::unix::fs::chown;
+ use std::os::unix::process::CommandExt as _;
  use std::path::{self, Path, PathBuf};
  use std::process::{ChildStdin, Command, Output, Stdio};
 -use std::sync::Mutex;
@@ -1114,7 +1114,7 @@ index fe80a338..9f6ff744 100644
  use std::time::Instant;
  use version_compare::Version;
  
-@@ -125,6 +125,71 @@ pub struct OverlayBuilder {
+@@ -259,6 +259,71 @@ pub struct OverlayBuilder {
      bubblewrap: PathBuf,
      dir: PathBuf,
      toolchain_dir_map: Mutex<HashMap<Toolchain, DeflatedToolchain>>,
@@ -1186,15 +1186,15 @@ index fe80a338..9f6ff744 100644
  }
  
  impl OverlayBuilder {
-@@ -172,6 +237,7 @@ impl OverlayBuilder {
+@@ -306,6 +371,7 @@ impl OverlayBuilder {
              bubblewrap,
              dir,
              toolchain_dir_map: Mutex::new(HashMap::new()),
 +            toolchain_prepare_locks: Mutex::new(HashMap::new()),
          };
          ret.cleanup()?;
-         fs::create_dir(&ret.dir).context("Failed to create base directory for builder")?;
-@@ -194,79 +260,197 @@ impl OverlayBuilder {
+         create_builder_dirs(&ret.dir)?;
+@@ -341,84 +407,203 @@ impl OverlayBuilder {
          tc: &Toolchain,
          tccache: &Mutex<TcCache>,
      ) -> Result<OverlaySpec> {
@@ -1215,13 +1215,14 @@ index fe80a338..9f6ff744 100644
 -                entry.build_count += 1;
 -                entry.clone()
 -            } else {
--                trace!("Creating toolchain directory for {}", tc.archive_id);
--                fs::create_dir(&toolchain_dir)?;
-+        let toolchain_dir = self.dir.join("toolchains").join(&tc.archive_id);
- 
+-                // Before creating the directory: a toolchain whose upload was rejected or cut
+-                // short is not in the cache, and an empty directory left behind would make
+-                // every later job for it fail.
 -                let mut tccache = tccache.lock().expect("tccache lock poisoned");
 -                let toolchain_rdr = match tccache.get(tc) {
 -                    Ok(rdr) => rdr,
++        let toolchain_dir = self.dir.join("toolchains").join(&tc.archive_id);
++
 +        // Fast path: an already-prepared toolchain just bumps its build
 +        // counter. The global map lock is held only for this lookup.
 +        if let Some(entry) = self.bump_prepared_toolchain(tc, &toolchain_dir) {
@@ -1240,18 +1241,11 @@ index fe80a338..9f6ff744 100644
 +            return self.make_overlay_spec(tc, entry);
 +        }
 +
-+        trace!("Creating toolchain directory for {}", tc.archive_id);
-+        // We hold this toolchain's prepare lock and it is absent from the map, so
-+        // any directory on disk is a stale leftover (an interrupted preparation,
-+        // or an eviction that pruned the map entry before deleting the dir). Clear
-+        // it so create_dir does not fail with AlreadyExists.
-+        if toolchain_dir.exists() {
-+            fs::remove_dir_all(&toolchain_dir)
-+                .context("Failed to remove stale toolchain directory")?;
-+        }
-+        fs::create_dir(&toolchain_dir)?;
-+
 +        {
++            // Look the archive up before creating the directory: a toolchain whose
++            // upload was rejected or cut short is not in the cache, and an empty
++            // directory left behind would make every later job for it fail.
++            //
 +            // Take an owned handle to the cached archive under the lock, then
 +            // release the tccache mutex before untarring. The archive reader used
 +            // to borrow the cache guard, which serialized every toolchain's untar
@@ -1268,6 +1262,11 @@ index fe80a338..9f6ff744 100644
                          return Err(Error::from(e).context("failed to get toolchain from cache"));
                      }
 -                };
+-
+-                trace!("Creating toolchain directory for {}", tc.archive_id);
+-                fs::create_dir(&toolchain_dir)?;
+-                chown(&toolchain_dir, Some(BUILD_UID), Some(BUILD_GID))
+-                    .context("Failed to change owner of toolchain directory")?;
 -
 -                run_in_root(&toolchain_dir, || {
 -                    tar::Archive::new(GzDecoder::new(toolchain_rdr))
@@ -1308,8 +1307,20 @@ index fe80a338..9f6ff744 100644
 -                    }
                  }
 -                entry
--            }
 +            };
++
++            trace!("Creating toolchain directory for {}", tc.archive_id);
++            // We hold this toolchain's prepare lock and it is absent from the map, so
++            // any directory on disk is a stale leftover (an interrupted preparation,
++            // or an eviction that pruned the map entry before deleting the dir). Clear
++            // it so create_dir does not fail with AlreadyExists.
++            if toolchain_dir.exists() {
++                fs::remove_dir_all(&toolchain_dir)
++                    .context("Failed to remove stale toolchain directory")?;
+             }
++            fs::create_dir(&toolchain_dir)?;
++            chown(&toolchain_dir, Some(BUILD_UID), Some(BUILD_GID))
++                .context("Failed to change owner of toolchain directory")?;
 +
 +            run_in_root(&toolchain_dir, || {
 +                tar::Archive::new(GzDecoder::new(toolchain_file))
@@ -1455,26 +1466,27 @@ index fe80a338..9f6ff744 100644
          trace!("Creating build directory for {}-{}", tc.archive_id, id);
          let build_dir = self
              .dir
-@@ -921,6 +1105,7 @@ mod tests {
-     use flate2::write::GzEncoder;
+@@ -1101,6 +1286,7 @@ mod tests {
      use sccache::util::Digest;
      use std::io::Write;
+     use std::os::unix::fs::MetadataExt;
 +    use std::time::Duration;
  
-     // A toolchain with an absolute symlink, followed by a file below that symlink,
-     // must end up entirely inside the toolchain directory
-@@ -941,6 +1126,7 @@ mod tests {
+     fn sandbox_bwrap() -> Option<Command> {
+         let bwrap = which::which("bwrap").ok()?;
+@@ -1172,6 +1358,7 @@ mod tests {
              bubblewrap: PathBuf::new(),
              dir,
              toolchain_dir_map: Mutex::new(HashMap::new()),
 +            toolchain_prepare_locks: Mutex::new(HashMap::new()),
          };
          let tccache = Mutex::new(TcCache::new(&tempdir.path().join("tc"), u64::MAX).unwrap());
- 
-@@ -979,4 +1165,309 @@ mod tests {
-         assert!(tc_dir.join("through_link").exists());
-         assert_eq!(fs::read_dir(&host_dir).unwrap().count(), 0);
+         (tempdir, builder, tccache)
+@@ -1264,4 +1451,310 @@ mod tests {
+         let ids = String::from_utf8(output.stdout).unwrap();
+         assert_eq!(ids, format!("{BUILD_UID}\n{BUILD_GID}\n{BUILD_GID}\n"));
      }
++
 +    fn tc(id: &str) -> Toolchain {
 +        Toolchain {
 +            archive_id: id.to_owned(),
@@ -1808,7 +1820,7 @@ index 77aa93a0..de5f5f5d 100644
                  bail!("Could not load config")
              }
 diff --git a/src/bin/sccache-dist/main.rs b/src/bin/sccache-dist/main.rs
-index a166d998..7cc85934 100644
+index c7c435d7..e0aeb854 100644
 --- a/src/bin/sccache-dist/main.rs
 +++ b/src/bin/sccache-dist/main.rs
 @@ -8,20 +8,22 @@ use sccache::config::{
@@ -1833,7 +1845,7 @@ index a166d998..7cc85934 100644
  use std::env;
  use std::io;
 +use std::net::{IpAddr, ToSocketAddrs};
- use std::path::Path;
+ use std::path::{Path, PathBuf};
  use std::sync::atomic::{AtomicUsize, Ordering};
 -use std::sync::{Mutex, MutexGuard};
 +use std::sync::{Arc, Mutex, MutexGuard};
@@ -1865,10 +1877,10 @@ index a166d998..7cc85934 100644
 +                num_cpus: advertised_num_cpus,
 +                colocated_reserve_fraction,
 +            } = *config;
+             let cache_dir = private_cache_dir(&cache_dir)?;
              let builder: Box<dyn dist::BuilderIncoming> = match builder {
                  #[cfg(not(target_os = "freebsd"))]
-                 server_config::BuilderType::Docker => {
-@@ -294,11 +299,19 @@ fn run(command: Command) -> Result<i32> {
+@@ -295,11 +300,19 @@ fn run(command: Command) -> Result<i32> {
  
              let server = Server::new(builder, &cache_dir, toolchain_cache_size)
                  .context("Failed to create sccache server instance")?;
@@ -1888,7 +1900,7 @@ index a166d998..7cc85934 100644
                  server,
              )
              .context("Failed to create sccache HTTP server instance")?;
-@@ -326,13 +339,78 @@ fn init_logging() {
+@@ -327,13 +340,78 @@ fn init_logging() {
  // Maximum number of jobs per core - only occurs for one core, usually less, see load_weight()
  const MAX_PER_CORE_LOAD: f64 = 2f64;
  const SERVER_REMEMBER_ERROR_TIMEOUT: Duration = Duration::from_secs(300);
@@ -1967,7 +1979,7 @@ index a166d998..7cc85934 100644
  }
  
  // To avoid deadlicking, make sure to do all locking at once (i.e. no further locking in a downward scope),
-@@ -348,6 +426,20 @@ pub struct Scheduler {
+@@ -349,6 +427,20 @@ pub struct Scheduler {
      jobs: Mutex<BTreeMap<JobId, JobDetail>>,
  
      servers: Mutex<HashMap<ServerId, ServerDetails>>,
@@ -1988,7 +2000,7 @@ index a166d998..7cc85934 100644
  }
  
  struct ServerDetails {
-@@ -355,6 +447,11 @@ struct ServerDetails {
+@@ -356,6 +448,11 @@ struct ServerDetails {
      // Jobs assigned that haven't seen a state change. Can only be pending
      // or ready.
      jobs_unclaimed: HashMap<JobId, Instant>,
@@ -2000,7 +2012,7 @@ index a166d998..7cc85934 100644
      last_seen: Instant,
      last_error: Option<Instant>,
      num_cpus: usize,
-@@ -373,6 +470,11 @@ impl Scheduler {
+@@ -374,6 +471,11 @@ impl Scheduler {
              job_count: AtomicUsize::new(0),
              jobs: Mutex::new(BTreeMap::new()),
              servers: Mutex::new(HashMap::new()),
@@ -2012,7 +2024,7 @@ index a166d998..7cc85934 100644
          }
      }
  
-@@ -404,6 +506,8 @@ impl Scheduler {
+@@ -405,6 +507,8 @@ impl Scheduler {
              let server_details = servers
                  .remove(&server_id)
                  .expect("server went missing from map");
@@ -2021,7 +2033,7 @@ index a166d998..7cc85934 100644
              for job_id in server_details.jobs_assigned {
                  warn!(
                      "Non-terminated job {} was cleaned up in server pruning",
-@@ -428,20 +532,148 @@ impl Default for Scheduler {
+@@ -429,20 +533,148 @@ impl Default for Scheduler {
      }
  }
  
@@ -2173,7 +2185,7 @@ index a166d998..7cc85934 100644
  impl SchedulerIncoming for Scheduler {
      fn handle_alloc_job(
          &self,
-@@ -452,13 +684,35 @@ impl SchedulerIncoming for Scheduler {
+@@ -453,13 +685,35 @@ impl SchedulerIncoming for Scheduler {
              // LOCKS
              let mut servers = self.servers.lock().expect("servers lock poisoned");
  
@@ -2209,7 +2221,7 @@ index a166d998..7cc85934 100644
  
                      if let Some(last_error) = details.last_error {
                          if load < MAX_PER_CORE_LOAD {
-@@ -480,6 +734,9 @@ impl SchedulerIncoming for Scheduler {
+@@ -481,6 +735,9 @@ impl SchedulerIncoming for Scheduler {
                                              now - last_error
                                          );
                                          best_err = Some((server_id, details));
@@ -2219,7 +2231,7 @@ index a166d998..7cc85934 100644
                                      }
                                  }
                                  _ => {
-@@ -489,21 +746,53 @@ impl SchedulerIncoming for Scheduler {
+@@ -490,21 +747,53 @@ impl SchedulerIncoming for Scheduler {
                                          now - last_error
                                      );
                                      best_err = Some((server_id, details));
@@ -2281,7 +2293,7 @@ index a166d998..7cc85934 100644
                      let job_id = self.next_job_id();
                      assert!(server_details.jobs_assigned.insert(job_id));
                      assert!(
-@@ -517,6 +806,15 @@ impl SchedulerIncoming for Scheduler {
+@@ -518,6 +807,15 @@ impl SchedulerIncoming for Scheduler {
                          "Job {} created and will be assigned to server {:?}",
                          job_id, server_id
                      );
@@ -2297,7 +2309,7 @@ index a166d998..7cc85934 100644
                      let auth = server_details
                          .job_authorizer
                          .generate_token(job_id)
-@@ -534,6 +832,7 @@ impl SchedulerIncoming for Scheduler {
+@@ -535,6 +833,7 @@ impl SchedulerIncoming for Scheduler {
                      "Insufficient capacity across {} available servers",
                      servers.len()
                  );
@@ -2305,7 +2317,7 @@ index a166d998..7cc85934 100644
                  return Ok(AllocJobResult::Fail { msg });
              }
          };
-@@ -579,8 +878,16 @@ impl SchedulerIncoming for Scheduler {
+@@ -580,8 +879,16 @@ impl SchedulerIncoming for Scheduler {
                  job_id, state
              );
              assert!(
@@ -2324,7 +2336,7 @@ index a166d998..7cc85934 100644
              );
          }
          let job_alloc = JobAlloc {
-@@ -600,6 +907,7 @@ impl SchedulerIncoming for Scheduler {
+@@ -601,6 +908,7 @@ impl SchedulerIncoming for Scheduler {
          server_nonce: ServerNonce,
          num_cpus: usize,
          job_authorizer: Box<dyn JobAuthorizer>,
@@ -2332,7 +2344,7 @@ index a166d998..7cc85934 100644
      ) -> Result<HeartbeatServerResult> {
          if num_cpus == 0 {
              bail!("Invalid number of CPUs (0) specified in heartbeat")
-@@ -646,6 +954,8 @@ impl SchedulerIncoming for Scheduler {
+@@ -647,6 +955,8 @@ impl SchedulerIncoming for Scheduler {
                          "The following stale jobs will be de-allocated: {:?}",
                          stale_jobs
                      );
@@ -2341,7 +2353,7 @@ index a166d998..7cc85934 100644
  
                      for job_id in stale_jobs {
                          if !details.jobs_assigned.remove(&job_id) {
-@@ -672,6 +982,111 @@ impl SchedulerIncoming for Scheduler {
+@@ -673,6 +983,111 @@ impl SchedulerIncoming for Scheduler {
                      }
                  }
  
@@ -2453,7 +2465,7 @@ index a166d998..7cc85934 100644
                  return Ok(HeartbeatServerResult { is_new: false });
              }
              Some(ref mut details) if details.server_nonce != server_nonce => {
-@@ -688,6 +1103,12 @@ impl SchedulerIncoming for Scheduler {
+@@ -689,6 +1104,12 @@ impl SchedulerIncoming for Scheduler {
              _ => (),
          }
          info!("Registered new server {:?}", server_id);
@@ -2466,7 +2478,7 @@ index a166d998..7cc85934 100644
          servers.insert(
              server_id,
              ServerDetails {
-@@ -695,6 +1116,7 @@ impl SchedulerIncoming for Scheduler {
+@@ -696,6 +1117,7 @@ impl SchedulerIncoming for Scheduler {
                  last_error: None,
                  jobs_assigned: HashSet::new(),
                  jobs_unclaimed: HashMap::new(),
@@ -2474,7 +2486,7 @@ index a166d998..7cc85934 100644
                  num_cpus,
                  server_nonce,
                  job_authorizer,
-@@ -703,6 +1125,28 @@ impl SchedulerIncoming for Scheduler {
+@@ -704,6 +1126,28 @@ impl SchedulerIncoming for Scheduler {
          Ok(HeartbeatServerResult { is_new: true })
      }
  
@@ -2503,7 +2515,7 @@ index a166d998..7cc85934 100644
      fn handle_update_job_state(
          &self,
          job_id: JobId,
-@@ -730,14 +1174,30 @@ impl SchedulerIncoming for Scheduler {
+@@ -731,14 +1175,30 @@ impl SchedulerIncoming for Scheduler {
              }
  
              match (job_detail.state, job_state) {
@@ -2536,7 +2548,7 @@ index a166d998..7cc85934 100644
                  }
                  (JobState::Started, JobState::Complete) => {
                      let (job_id, _) = entry.remove_entry();
-@@ -746,12 +1206,29 @@ impl SchedulerIncoming for Scheduler {
+@@ -747,12 +1207,29 @@ impl SchedulerIncoming for Scheduler {
                      } else {
                          bail!("Job was marked as finished, but server is not known to scheduler")
                      }
@@ -2567,7 +2579,7 @@ index a166d998..7cc85934 100644
          }
          Ok(UpdateJobStateResult::Success)
      }
-@@ -763,10 +1240,30 @@ impl SchedulerIncoming for Scheduler {
+@@ -764,10 +1241,30 @@ impl SchedulerIncoming for Scheduler {
  
          self.prune_servers(&mut servers, &mut jobs);
  
@@ -2598,7 +2610,7 @@ index a166d998..7cc85934 100644
          })
      }
  }
-@@ -774,7 +1271,12 @@ impl SchedulerIncoming for Scheduler {
+@@ -775,7 +1272,12 @@ impl SchedulerIncoming for Scheduler {
  pub struct Server {
      builder: Box<dyn BuilderIncoming>,
      cache: Mutex<TcCache>,
@@ -2612,7 +2624,7 @@ index a166d998..7cc85934 100644
  }
  
  impl Server {
-@@ -789,24 +1291,127 @@ impl Server {
+@@ -790,24 +1292,127 @@ impl Server {
              builder,
              cache: Mutex::new(cache),
              job_toolchains: Mutex::new(HashMap::new()),
@@ -2752,7 +2764,7 @@ index a166d998..7cc85934 100644
          let state = if need_toolchain {
              JobState::Pending
          } else {
-@@ -832,24 +1437,19 @@ impl ServerIncoming for Server {
+@@ -833,24 +1438,19 @@ impl ServerIncoming for Server {
          let tc = match self
              .job_toolchains
              .lock()
@@ -2785,7 +2797,7 @@ index a166d998..7cc85934 100644
      }
      fn handle_run_job(
          &self,
-@@ -859,14 +1459,25 @@ impl ServerIncoming for Server {
+@@ -860,14 +1460,25 @@ impl ServerIncoming for Server {
          outputs: Vec<String>,
          inputs_rdr: InputsReader,
      ) -> Result<RunJobResult> {
@@ -2813,7 +2825,7 @@ index a166d998..7cc85934 100644
          let res = match tc {
              None => Ok(RunJobResult::JobNotFound),
              Some(tc) => {
-@@ -882,16 +1493,64 @@ impl ServerIncoming for Server {
+@@ -883,11 +1494,58 @@ impl ServerIncoming for Server {
                  }
              }
          };
@@ -2874,6 +2886,8 @@ index a166d998..7cc85934 100644
 +    }
  }
  
+ // The server runs as root and follows paths inside cache_dir and build_dir, so
+@@ -1008,6 +1666,7 @@ fn private_cache_dir(dir: &Path) -> Result<PathBuf> {
  #[cfg(test)]
  mod scheduler_tests {
      use super::*;
@@ -2881,7 +2895,7 @@ index a166d998..7cc85934 100644
  
      #[test]
      fn scheduler_instances_namespace_job_ids() {
-@@ -949,6 +1608,7 @@ mod scheduler_tests {
+@@ -1065,6 +1724,7 @@ mod scheduler_tests {
                  self.server_nonce.clone(),
                  1,
                  Box::new(TestJobAuthorizer),
@@ -2889,7 +2903,7 @@ index a166d998..7cc85934 100644
              )?;
              assert!(!heartbeat.is_new);
  
-@@ -971,6 +1631,7 @@ mod scheduler_tests {
+@@ -1087,6 +1747,7 @@ mod scheduler_tests {
                  server_nonce.clone(),
                  1,
                  Box::new(TestJobAuthorizer),
@@ -2897,7 +2911,7 @@ index a166d998..7cc85934 100644
              )
              .unwrap();
  
-@@ -996,6 +1657,1248 @@ mod scheduler_tests {
+@@ -1112,6 +1773,1248 @@ mod scheduler_tests {
          assert!(details.jobs_assigned.is_empty());
          assert!(details.jobs_unclaimed.is_empty());
      }
@@ -4265,7 +4279,7 @@ index 50c46475..713765d4 100644
 +    }
  }
 diff --git a/src/compiler/c.rs b/src/compiler/c.rs
-index 943de5b4..adf94ba1 100644
+index ddc12ca7..f33e600e 100644
 --- a/src/compiler/c.rs
 +++ b/src/compiler/c.rs
 @@ -30,13 +30,13 @@ use crate::dist::pkg;
@@ -4328,9 +4342,9 @@ index 943de5b4..adf94ba1 100644
          })
      }
      fn parse_arguments(
-@@ -426,7 +447,28 @@ where
-     ) -> Result<HashResult<T>> {
+@@ -427,7 +448,28 @@ where
          let start_of_compilation = std::time::SystemTime::now();
+         let out_pretty: &str = &self.parsed_args.output_pretty();
  
 -        let extra_hashes = hash_all(&self.parsed_args.extra_hash_files, &pool.clone()).await?;
 +        // An argument may name a file whose contents the compiler reads directly,
@@ -4358,10 +4372,10 @@ index 943de5b4..adf94ba1 100644
          // The assembler that turns the compiler's output into the object file is
          // as much a part of the result as the compiler itself.
          let assembler_digest = if self.parsed_args.uses_external_assembler {
-@@ -464,9 +506,13 @@ where
-         let needs_preprocessing = self.parsed_args.language.needs_c_preprocessing();
- 
-         let use_preprocessor_cache_mode = if needs_preprocessing {
+@@ -465,9 +507,13 @@ where
+             if !preprocessor_cache_mode_config.use_preprocessor_cache_mode {
+                 debug!("[{out_pretty}]: Preprocessor cache mode is off in the configuration");
+             }
 +            // Preprocessor cache mode maps include files to a hash key computed
 +            // elsewhere, so it must not record one for a compilation whose key we
 +            // already know is untrustworthy.
@@ -4373,7 +4387,7 @@ index 943de5b4..adf94ba1 100644
  
              let mut use_preprocessor_cache_mode = can_use_preprocessor_cache_mode;
  
-@@ -542,6 +588,8 @@ where
+@@ -547,6 +593,8 @@ where
          } else {
              tree_root.clone()
          };
@@ -4382,7 +4396,7 @@ index 943de5b4..adf94ba1 100644
  
          let (preprocessor_output, preprocessor_stderr, include_files) = if needs_preprocessing {
              if let Some(preprocessor_key) = &preprocessor_key
-@@ -562,19 +610,21 @@ where
+@@ -567,19 +615,21 @@ where
                      // the toolchain will not contain the correct path
                      // to invoke the compiler! Add the compiler
                      // executable path to try and prevent this
@@ -4409,8 +4423,8 @@ index 943de5b4..adf94ba1 100644
                              executable: self.executable.clone(),
                              compiler: self.compiler.to_owned(),
                              cwd: cwd.clone(),
-@@ -589,6 +639,10 @@ where
-                 }
+@@ -604,6 +654,10 @@ where
+                 );
              }
  
 +            #[cfg(feature = "dist-client")]
@@ -4420,7 +4434,7 @@ index 943de5b4..adf94ba1 100644
              let result = self
                  .compiler
                  .preprocess(
-@@ -602,6 +656,17 @@ where
+@@ -617,6 +671,17 @@ where
                      use_preprocessor_cache_mode,
                  )
                  .await;
@@ -4435,10 +4449,10 @@ index 943de5b4..adf94ba1 100644
 +                    preproc_concurrency
 +                );
 +            }
-             let out_pretty = self.parsed_args.output_pretty().into_owned();
              let result = result.map_err(|e| {
                  debug!("[{}]: preprocessor failed: {:?}", out_pretty, e);
-@@ -685,6 +750,76 @@ where
+                 e
+@@ -699,6 +764,76 @@ where
              )
          };
  
@@ -4515,7 +4529,7 @@ index 943de5b4..adf94ba1 100644
          // Create an argument vector containing both common and arch args, to
          // use in creating a hash key
          let mut common_and_arch_args = self.parsed_args.common_args.clone();
-@@ -736,19 +871,19 @@ where
+@@ -750,19 +885,19 @@ where
          // A compiler binary may be a symlink to another and so has the same digest, but that means
          // the toolchain will not contain the correct path to invoke the compiler! Add the compiler
          // executable path to try and prevent this
@@ -4540,7 +4554,7 @@ index 943de5b4..adf94ba1 100644
                  executable: self.executable.clone(),
                  compiler: self.compiler.clone(),
                  cwd,
-@@ -807,6 +942,220 @@ fn read_preprocessor_cache_entry(
+@@ -822,6 +957,220 @@ fn read_preprocessor_cache_entry(
      }
  }
  
@@ -4761,7 +4775,7 @@ index 943de5b4..adf94ba1 100644
  /// Remember the include files in the preprocessor output if it can be cached.
  /// Returns `false` if preprocessor cache mode should be disabled.
  fn process_preprocessed_file(
-@@ -888,18 +1237,14 @@ fn process_preprocessed_file(
+@@ -903,18 +1252,14 @@ fn process_preprocessed_file(
                      continue;
                  }
              }
@@ -4788,7 +4802,7 @@ index 943de5b4..adf94ba1 100644
              return Ok(false);
          } else if slice.starts_with(b"___________") && (start == 0 || bytes[start - 1] == b'\n') {
              // Unfortunately the distcc-pump wrapper outputs standard output lines:
-@@ -1330,6 +1675,7 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
+@@ -1345,6 +1690,7 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
              preprocessed_input,
              executable,
              compiler,
@@ -4796,7 +4810,7 @@ index 943de5b4..adf94ba1 100644
              ..
          } = *self;
          trace!("Dist inputs: {:?}", parsed_args.input);
-@@ -1345,6 +1691,7 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
+@@ -1360,6 +1706,7 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
          let toolchain_packager = Box::new(CToolchainPackager {
              executable,
              kind: compiler.kind(),
@@ -4804,7 +4818,7 @@ index 943de5b4..adf94ba1 100644
          });
          let outputs_rewriter = Box::new(NoopOutputsRewriter);
          Ok((inputs_packager, toolchain_packager, outputs_rewriter))
-@@ -1354,6 +1701,11 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
+@@ -1369,6 +1716,11 @@ impl<T: CommandCreatorSync, I: CCompilerImpl> Compilation<T> for CCompilation<I>
          self.is_locally_preprocessed
      }
  
@@ -4816,7 +4830,7 @@ index 943de5b4..adf94ba1 100644
      fn depfile_root(&self) -> Option<&Path> {
          self.tree_root.as_deref()
      }
-@@ -1408,10 +1760,14 @@ impl pkg::InputsPackager for CInputsPackager {
+@@ -1423,10 +1775,14 @@ impl pkg::InputsPackager for CInputsPackager {
                  format!("unable to transform input path {}", input_path.display())
              })?;
  
@@ -4834,7 +4848,7 @@ index 943de5b4..adf94ba1 100644
          }
  
          for input_path in extra_hash_files.iter().chain(extra_dist_files.iter()) {
-@@ -1436,10 +1792,9 @@ impl pkg::InputsPackager for CInputsPackager {
+@@ -1451,10 +1807,9 @@ impl pkg::InputsPackager for CInputsPackager {
              let mut output = vec![];
              io::copy(&mut file, &mut output)?;
  
@@ -4847,7 +4861,7 @@ index 943de5b4..adf94ba1 100644
          }
  
          // Finish archive
-@@ -1448,11 +1803,103 @@ impl pkg::InputsPackager for CInputsPackager {
+@@ -1463,11 +1818,103 @@ impl pkg::InputsPackager for CInputsPackager {
      }
  }
  
@@ -4951,7 +4965,7 @@ index 943de5b4..adf94ba1 100644
  }
  
  #[cfg(feature = "dist-client")]
-@@ -1462,45 +1909,28 @@ struct CToolchainPackager {
+@@ -1477,45 +1924,28 @@ struct CToolchainPackager {
  ))]
  impl pkg::ToolchainPackager for CToolchainPackager {
      fn write_pkg(self: Box<Self>, f: fs::File) -> Result<()> {
@@ -5011,7 +5025,7 @@ index 943de5b4..adf94ba1 100644
          };
  
          // Helper to add a named file/program by to the package.
-@@ -1609,6 +2039,11 @@ static CACHED_ENV_VARS: LazyLock<HashSet<&'static OsStr>> = LazyLock::new(|| {
+@@ -1624,6 +2054,11 @@ static CACHED_ENV_VARS: LazyLock<HashSet<&'static OsStr>> = LazyLock::new(|| {
          "SDKROOT",
          "CCC_OVERRIDE_OPTIONS",
          crate::dtlto::INPUTS_DIGEST_VAR,
@@ -5023,7 +5037,7 @@ index 943de5b4..adf94ba1 100644
      ]
      .iter()
      .map(OsStr::new)
-@@ -1781,6 +2216,159 @@ mod test {
+@@ -1796,6 +2231,159 @@ mod test {
  
      use super::*;
  
@@ -5183,7 +5197,7 @@ index 943de5b4..adf94ba1 100644
      #[test]
      fn test_same_content() {
          let args = ovec!["a", "b", "c"];
-@@ -2194,6 +2782,297 @@ mod test {
+@@ -2210,6 +2798,297 @@ mod test {
          assert!(included_files.is_empty());
      }
  
@@ -5482,10 +5496,10 @@ index 943de5b4..adf94ba1 100644
      fn test_process_preprocessed_file() {
          env_logger::builder()
 diff --git a/src/compiler/clang.rs b/src/compiler/clang.rs
-index d45705d7..a9bc766a 100644
+index c490d6e4..a24486de 100644
 --- a/src/compiler/clang.rs
 +++ b/src/compiler/clang.rs
-@@ -281,6 +281,8 @@ counted_array!(pub static ARGS: [ArgInfo<gcc::ArgData>; _] = [
+@@ -285,6 +285,8 @@ counted_array!(pub static ARGS: [ArgInfo<gcc::ArgData>; _] = [
      take_arg!("-fprofile-sample-use", PathBuf, Concatenated(b'='), ExtraHashFile),
      // Note: this overrides the -fprofile-use option in gcc.rs.
      take_arg!("-fprofile-use", PathBuf, Concatenated(b'='), ClangProfileUse),
@@ -5494,7 +5508,7 @@ index d45705d7..a9bc766a 100644
      take_arg!("-frandomize-layout-seed-file", PathBuf, Concatenated(b'='), ExtraHashFile),
      take_arg!("-fsanitize-blacklist", PathBuf, Concatenated(b'='), ExtraHashFile),
      take_arg!("-fsanitize-ignorelist", PathBuf, Concatenated(b'='), ExtraHashFile),
-@@ -1257,6 +1259,42 @@ mod test {
+@@ -1280,6 +1282,42 @@ mod test {
          );
      }
  
@@ -5538,7 +5552,7 @@ index d45705d7..a9bc766a 100644
      fn test_parse_fsanitize_blacklist() {
          let a = parses!(
 diff --git a/src/compiler/compiler.rs b/src/compiler/compiler.rs
-index b86dfdf2..fb2ef6b2 100644
+index f2fafbd1..01a35cf2 100644
 --- a/src/compiler/compiler.rs
 +++ b/src/compiler/compiler.rs
 @@ -618,7 +618,8 @@ where
@@ -5580,7 +5594,7 @@ index b86dfdf2..fb2ef6b2 100644
                  Ok(Cache::None)
              } else if cache_control == CacheControl::ForceRecache {
                  Ok(Cache::Recache)
-@@ -818,6 +829,18 @@ where
+@@ -822,6 +833,18 @@ where
                          compiler_result,
                      ));
                  }
@@ -5599,7 +5613,7 @@ index b86dfdf2..fb2ef6b2 100644
                  if miss_type == MissType::ForcedNoCache {
                      // Do not cache
                      debug!(
-@@ -928,6 +951,35 @@ where
+@@ -932,6 +955,35 @@ where
          .map(move |o| (cacheable, DistType::NoDist, o))
  }
  
@@ -5635,7 +5649,7 @@ index b86dfdf2..fb2ef6b2 100644
  #[cfg(feature = "dist-client")]
  async fn dist_or_local_compile<T>(
      service: &server::SccacheService<T>,
-@@ -955,7 +1007,10 @@ where
+@@ -959,7 +1011,10 @@ where
      let dist_client = match dist_compile_cmd.clone().and(dist_client) {
          Some(dc) => dc,
          None => {
@@ -5647,7 +5661,7 @@ index b86dfdf2..fb2ef6b2 100644
              return compile_cmd
                  .execute(service, &creator)
                  .await
-@@ -963,13 +1018,24 @@ where
+@@ -967,13 +1022,24 @@ where
          }
      };
  
@@ -5673,7 +5687,7 @@ index b86dfdf2..fb2ef6b2 100644
          let mut dist_compile_cmd =
              dist_compile_cmd.context("Could not create distributed compile command")?;
          debug!("[{}]: Creating distributed compile request", out_pretty);
-@@ -978,6 +1044,28 @@ where
+@@ -986,6 +1052,28 @@ where
              .map(|output| path_transformer.as_dist_abs(&cwd.join(output.path)))
              .collect::<Option<_>>()
              .context("Failed to adapt an output path for distributed compile")?;
@@ -5699,10 +5713,10 @@ index b86dfdf2..fb2ef6b2 100644
 +            })
 +            .collect::<Option<_>>()
 +            .context("Failed to adapt an output path for distributed compile")?;
+         let requested_outputs: std::collections::HashSet<String> =
+             dist_output_paths.iter().cloned().collect();
          let (inputs_packager, toolchain_packager, outputs_rewriter) =
-             compilation.into_dist_packagers(path_transformer)?;
- 
-@@ -985,9 +1073,11 @@ where
+@@ -995,9 +1083,11 @@ where
              "[{}]: Identifying dist toolchain for {:?}",
              out_pretty, local_executable
          );
@@ -5714,7 +5728,7 @@ index b86dfdf2..fb2ef6b2 100644
          let mut tc_archive = None;
          if let Some((dist_compile_executable, archive_path)) = maybe_dist_compile_executable {
              dist_compile_cmd.executable = dist_compile_executable;
-@@ -995,7 +1085,10 @@ where
+@@ -1005,7 +1095,10 @@ where
          }
  
          debug!("[{}]: Requesting allocation", out_pretty);
@@ -5725,7 +5739,7 @@ index b86dfdf2..fb2ef6b2 100644
          let job_alloc = match jares {
              dist::AllocJobResult::Success {
                  job_alloc,
-@@ -1006,11 +1099,13 @@ where
+@@ -1016,11 +1109,13 @@ where
                      out_pretty, dist_toolchain.archive_id, job_alloc.job_id
                  );
  
@@ -5742,7 +5756,7 @@ index b86dfdf2..fb2ef6b2 100644
                      dist::SubmitToolchainResult::Success => Ok(job_alloc),
                      dist::SubmitToolchainResult::JobNotFound => {
                          bail!("Job {} not found on server", job_alloc.job_id)
-@@ -1032,6 +1127,7 @@ where
+@@ -1042,6 +1137,7 @@ where
          let job_id = job_alloc.job_id;
          let server_id = job_alloc.server_id;
          debug!("[{}]: Running job", out_pretty);
@@ -5750,16 +5764,16 @@ index b86dfdf2..fb2ef6b2 100644
          let ((job_id, server_id), (jres, path_transformer)) = dist_client
              .do_run_job(
                  job_alloc,
-@@ -1080,6 +1176,8 @@ where
+@@ -1090,6 +1186,8 @@ where
              }};
          }
  
 +        let returned_outputs: std::collections::HashSet<String> =
 +            jc.outputs.iter().map(|(p, _)| p.clone()).collect();
          for (path, output_data) in jc.outputs {
-             let len = output_data.lens().actual;
-             let local_path = try_or_cleanup!(
-@@ -1113,7 +1211,78 @@ where
+             try_or_cleanup!(if requested_outputs.contains(&path) {
+                 Ok(())
+@@ -1131,7 +1229,78 @@ where
                  .with_context(|| "failed to rewrite outputs from compile")
          );
  
@@ -5838,7 +5852,7 @@ index b86dfdf2..fb2ef6b2 100644
              // Add server info to help diagnose host-specific failures, e.g. due to flaky hardware.
              // Failed builds are not cached so this tampering should not cause too much trouble.
              let server_info = format!("sccache: Job failed on server {}:\n", server_id.addr());
-@@ -1122,14 +1291,32 @@ where
+@@ -1140,14 +1309,32 @@ where
                  .splice(0..0, server_info.as_bytes().to_vec());
          }
  
@@ -5871,7 +5885,7 @@ index b86dfdf2..fb2ef6b2 100644
              } else if let Some(lru_disk_cache::Error::FileTooLarge) =
                  e.downcast_ref::<lru_disk_cache::Error>()
              {
-@@ -1201,6 +1388,17 @@ where
+@@ -1219,6 +1406,17 @@ where
          stdout
      }
  
@@ -5889,7 +5903,7 @@ index b86dfdf2..fb2ef6b2 100644
      /// Returns an iterator over the results of this compilation.
      ///
      /// Each item is a descriptive (and unique) name of the output paired with
-@@ -1313,6 +1511,11 @@ where
+@@ -1331,6 +1529,11 @@ where
  {
      /// The hash key of the inputs.
      pub key: String,
@@ -5901,7 +5915,7 @@ index b86dfdf2..fb2ef6b2 100644
      /// An object to use for the actual compilation, if necessary.
      pub compilation: Box<dyn Compilation<T> + 'static>,
      /// A weak key that may be used to identify the toolchain
-@@ -2300,6 +2503,23 @@ mod test {
+@@ -2328,6 +2531,23 @@ mod test {
          }
      }
  
@@ -5925,7 +5939,7 @@ index b86dfdf2..fb2ef6b2 100644
      fn depfile_output(path: PathBuf, optional: bool) -> FileObjectSource {
          FileObjectSource {
              key: DEPFILE_KEY.to_string(),
-@@ -4071,7 +4291,9 @@ LLVM version: 6.0",
+@@ -4152,7 +4372,9 @@ LLVM version: 6.0",
              Ok(MockChild::new(exit_status(0), "preprocessor output", "")),
          );
          const COMPILER_STDERR: &[u8] = b"foo.c:1: error: expected ';'";
@@ -5933,11 +5947,11 @@ index b86dfdf2..fb2ef6b2 100644
 +        // Release behaviour: the remote result reaches the client, no local recompile.
 +        let dist_client =
 +            test_dist::OneshotClient::with_fallback(1, vec![], COMPILER_STDERR.to_owned(), false);
-         let service = server::SccacheService::mock_with_dist_client(
-             dist_client.clone(),
-             storage.clone(),
-@@ -4112,6 +4334,530 @@ LLVM version: 6.0",
-         assert!(res.stderr.ends_with(COMPILER_STDERR));
+         let (cached, res) = t.compile(dist_client, ovec!["-c", "foo.c", "-o", "foo.o"]);
+         match cached {
+             CompileResult::CompileFailed(DistType::Ok(_), _) => {}
+@@ -4216,6 +4438,530 @@ LLVM version: 6.0",
+         );
      }
  
 +    /// Runs one distributed compile whose remote result is exit 1 and returns
@@ -6467,7 +6481,7 @@ index b86dfdf2..fb2ef6b2 100644
      #[test_case(true ; "with preprocessor cache")]
      #[test_case(false ; "without preprocessor cache")]
      #[cfg(feature = "dist-client")]
-@@ -4127,6 +4873,7 @@ LLVM version: 6.0",
+@@ -4231,6 +4977,7 @@ LLVM version: 6.0",
              test_dist::ErrorAllocJobClient::new(),
              test_dist::ErrorSubmitToolchainClient::new(),
              test_dist::ErrorRunJobClient::new(),
@@ -6475,7 +6489,7 @@ index b86dfdf2..fb2ef6b2 100644
          ];
          // Write a dummy input file so the preprocessor cache mode can work
          std::fs::write(f.tempdir.path().join("foo.c"), "whatever").unwrap();
-@@ -4276,6 +5023,39 @@ mod test_dist {
+@@ -4380,6 +5127,39 @@ mod test_dist {
  
      use crate::errors::*;
  
@@ -6515,7 +6529,7 @@ index b86dfdf2..fb2ef6b2 100644
      pub struct ErrorPutToolchainClient;
      impl ErrorPutToolchainClient {
          #[allow(clippy::new_ret_no_self)]
-@@ -4511,13 +5291,7 @@ mod test_dist {
+@@ -4615,13 +5395,7 @@ mod test_dist {
              _: String,
              _: Box<dyn pkg::ToolchainPackager>,
          ) -> Result<(Toolchain, Option<(String, PathBuf)>)> {
@@ -6530,17 +6544,18 @@ index b86dfdf2..fb2ef6b2 100644
          }
          fn rewrite_includes_only(&self) -> bool {
              false
-@@ -4531,17 +5305,28 @@ mod test_dist {
-         has_started: AtomicBool,
-         tc: Toolchain,
-         output: ProcessOutput,
+@@ -4638,16 +5412,26 @@ mod test_dist {
+         // Returned on top of the requested outputs, like a malicious build server would.
+         extra_output: Option<String>,
+         pub requested_outputs: Mutex<Vec<String>>,
 +        fallback: bool,
      }
  
      impl OneshotClient {
          #[allow(clippy::new_ret_no_self)]
          pub fn new(code: i32, stdout: Vec<u8>, stderr: Vec<u8>) -> Arc<dyn dist::Client> {
-+            Self::with_fallback(code, stdout, stderr, true)
+-            Self::build(code, stdout, stderr, None)
++            Self::build(code, stdout, stderr, None, true)
 +        }
 +
 +        pub fn with_fallback(
@@ -6549,28 +6564,41 @@ index b86dfdf2..fb2ef6b2 100644
 +            stderr: Vec<u8>,
 +            fallback: bool,
 +        ) -> Arc<dyn dist::Client> {
++            Self::build(code, stdout, stderr, None, fallback)
+         }
+ 
+         pub fn with_extra_output(extra_output: String) -> Arc<Self> {
+-            Self::build(0, vec![], vec![], Some(extra_output))
++            Self::build(0, vec![], vec![], Some(extra_output), true)
+         }
+ 
+         fn build(
+@@ -4655,6 +5439,7 @@ mod test_dist {
+             stdout: Vec<u8>,
+             stderr: Vec<u8>,
+             extra_output: Option<String>,
++            fallback: bool,
+         ) -> Arc<Self> {
              Arc::new(Self {
                  has_started: AtomicBool::default(),
-                 tc: Toolchain {
-                     archive_id: "somearchiveid".to_owned(),
-                 },
+@@ -4664,6 +5449,7 @@ mod test_dist {
                  output: ProcessOutput::fake_output(code, stdout, stderr),
+                 extra_output,
+                 requested_outputs: Mutex::default(),
 +                fallback,
              })
          }
      }
-@@ -4590,19 +5375,7 @@ mod test_dist {
- 
-             let mut inputs = vec![];
-             let path_transformer = inputs_packager.write_inputs(&mut inputs).unwrap();
--            let outputs = outputs
--                .into_iter()
+@@ -4719,17 +5505,8 @@ mod test_dist {
+             let outputs = outputs
+                 .into_iter()
+                 .chain(self.extra_output.clone())
 -                .map(|name| {
 -                    let data = format!("some data in {}", name);
 -                    let data = OutputData::try_from_reader(data.as_bytes()).unwrap();
 -                    (name, data)
 -                })
--                .collect();
+                 .collect();
 -            let result = RunJobResult::Complete(JobComplete {
 -                output: self.output.clone(),
 -                outputs,
@@ -6580,7 +6608,7 @@ index b86dfdf2..fb2ef6b2 100644
          }
          async fn put_toolchain(
              &self,
-@@ -4610,13 +5383,154 @@ mod test_dist {
+@@ -4737,13 +5514,154 @@ mod test_dist {
              _: String,
              _: Box<dyn pkg::ToolchainPackager>,
          ) -> Result<(Toolchain, Option<(String, PathBuf)>)> {
@@ -6743,7 +6771,7 @@ index b86dfdf2..fb2ef6b2 100644
          fn rewrite_includes_only(&self) -> bool {
              false
 diff --git a/src/compiler/gcc.rs b/src/compiler/gcc.rs
-index e99fb95c..b0ca846b 100644
+index fcb1295f..d505ec16 100644
 --- a/src/compiler/gcc.rs
 +++ b/src/compiler/gcc.rs
 @@ -173,6 +173,11 @@ ArgData! { pub
@@ -6789,7 +6817,7 @@ index e99fb95c..b0ca846b 100644
      take_arg!("-std", OsString, Concatenated(b'='), Standard),
      take_arg!("-stdlib", OsString, Concatenated(b'='), PreprocessorArgument),
      flag!("-trigraphs", PreprocessorArgumentFlag),
-@@ -449,6 +462,7 @@ where
+@@ -502,6 +515,7 @@ where
              }
              Some(ThinLtoIndex(_)) => thinlto_index = true,
              Some(ExtraHashFile(_))
@@ -6797,7 +6825,7 @@ index e99fb95c..b0ca846b 100644
              | Some(ExtraHashFileClangModuleFile(_))
              | Some(PassThroughFlag)
              | Some(PreprocessorArgumentFlag)
-@@ -542,6 +556,19 @@ where
+@@ -595,6 +609,19 @@ where
                  extra_hash_files.push(cwd.join(path));
                  &mut unhashed_args
              }
@@ -6817,7 +6845,7 @@ index e99fb95c..b0ca846b 100644
              Some(ExtraHashFileClangModuleFile(val)) => {
                  extra_hash_files.push(cwd.join(module_file_path(val)));
                  &mut common_args
-@@ -608,6 +635,7 @@ where
+@@ -661,6 +688,7 @@ where
              | Some(IntegratedAs)
              | Some(NoIntegratedAs)
              | Some(ThinLtoIndex(_))
@@ -6825,7 +6853,7 @@ index e99fb95c..b0ca846b 100644
              | Some(TooHard(_)) => cannot_cache!(
                  arg.flag_str()
                      .unwrap_or("Can't handle complex arguments through clang",)
-@@ -698,6 +726,15 @@ where
+@@ -755,6 +783,15 @@ where
          (Some(Language::LlvmIr), true) | (_, false) => language,
          (_, true) => cannot_cache!("-fthinlto-index with a non-IR input"),
      };
@@ -6841,7 +6869,7 @@ index e99fb95c..b0ca846b 100644
      let language = match language {
          None => {
              let mut lang = Language::from_file_name(Path::new(&input));
-@@ -1058,6 +1095,37 @@ fn without_output_files(args: &[OsString]) -> Vec<OsString> {
+@@ -1143,6 +1180,37 @@ fn without_output_files(args: &[OsString]) -> Vec<OsString> {
      kept
  }
  
@@ -6879,7 +6907,7 @@ index e99fb95c..b0ca846b 100644
  #[allow(clippy::too_many_arguments)]
  pub fn generate_compile_commands<F>(
      path_transformer: &mut dist::PathTransformer,
-@@ -1151,10 +1219,24 @@ where
+@@ -1236,10 +1304,24 @@ where
      //    compilation would come back with a single-arch object.
      // 4. A ThinLTO backend reads the modules it imports from by the paths in
      //    its index, and those are not shipped.
@@ -6904,7 +6932,7 @@ index e99fb95c..b0ca846b 100644
      {
          None
      } else {
-@@ -1170,7 +1252,7 @@ where
+@@ -1255,7 +1337,7 @@ where
              let rewrite_includes_only = rewrite_includes_only
                  && !(kind == CCompilerKind::Gcc
                      && parsed_args.language == Language::AssemblerToPreprocess);
@@ -6913,7 +6941,7 @@ index e99fb95c..b0ca846b 100644
              } else if let Some(processed_lang) = parsed_args.language.to_c_preprocessed_language() {
                  language = Some(language_to_arg(processed_lang)?.into());
              } else if parsed_args.language.needs_c_preprocessing() {
-@@ -1184,7 +1266,14 @@ where
+@@ -1269,7 +1351,14 @@ where
              }
              arguments.extend(vec![
                  parsed_args.compilation_flag.clone().into_string().ok()?,
@@ -6929,7 +6957,7 @@ index e99fb95c..b0ca846b 100644
                  "-o".into(),
                  path_transformer.as_dist(out_file)?,
              ]);
-@@ -1737,6 +1826,29 @@ mod test {
+@@ -1849,6 +1938,29 @@ mod test {
          assert!(preprocessor_args.is_empty());
      }
  
@@ -6959,7 +6987,7 @@ index e99fb95c..b0ca846b 100644
      #[test]
      fn test_parse_arguments_depfile_for_preprocessed_c_clang() {
          let args = stringvec!["-c", "foo.i", "-o", "foo.o", "-MD", "-MF", "foo.d"];
-@@ -2036,6 +2148,72 @@ mod test {
+@@ -2148,6 +2260,72 @@ mod test {
          );
      }
  
@@ -7032,7 +7060,7 @@ index e99fb95c..b0ca846b 100644
      #[test]
      fn test_parse_arguments_too_hard() {
          let too_hard_flags = stringvec![
-@@ -2747,14 +2925,14 @@ mod test {
+@@ -2946,14 +3124,14 @@ mod test {
      #[test]
      fn test_parse_arguments_fplugin() {
          assert_eq!(
@@ -7049,7 +7077,7 @@ index e99fb95c..b0ca846b 100644
              parse_arguments_(
                  stringvec!["-c", "foo.c", "-fplugin=libcc1plugin", "-o", "foo.o"],
                  false
-@@ -3109,6 +3287,68 @@ mod test {
+@@ -3346,6 +3524,68 @@ mod test {
          assert_eq!(0, creator.lock().unwrap().children.len());
      }
  
@@ -7118,7 +7146,7 @@ index e99fb95c..b0ca846b 100644
      #[test]
      fn test_compile_simple_verbose_short() {
          let creator = new_creator();
-@@ -3361,6 +3601,163 @@ mod test {
+@@ -3598,6 +3838,163 @@ mod test {
          assert_eq!(0, creator.lock().unwrap().children.len());
      }
  
@@ -7283,10 +7311,10 @@ index e99fb95c..b0ca846b 100644
      fn test_compile_double_dash_input() {
          let args = stringvec!["-c", "-o", "foo.o", "--", "foo.c"];
 diff --git a/src/compiler/msvc.rs b/src/compiler/msvc.rs
-index 15695565..e9ad2e09 100644
+index ce4af871..1c68460a 100644
 --- a/src/compiler/msvc.rs
 +++ b/src/compiler/msvc.rs
-@@ -885,6 +885,7 @@ pub fn parse_arguments(
+@@ -909,6 +909,7 @@ pub fn parse_arguments(
                  | Some(IntegratedAs)
                  | Some(NoIntegratedAs)
                  | Some(ThinLtoIndex(_))
@@ -7308,10 +7336,10 @@ index 40f77a53..fe859a2e 100644
                                  .to_string()
                          })
 diff --git a/src/compiler/rust.rs b/src/compiler/rust.rs
-index 0561ec38..c7718dbb 100644
+index 1259c4b9..377085db 100644
 --- a/src/compiler/rust.rs
 +++ b/src/compiler/rust.rs
-@@ -1431,6 +1431,28 @@ impl FromArg for ArgTarget {
+@@ -1481,6 +1481,28 @@ impl FromArg for ArgTarget {
          ))
      }
  }
@@ -7340,7 +7368,7 @@ index 0561ec38..c7718dbb 100644
  impl IntoArg for ArgTarget {
      fn into_arg_os_string(self) -> OsString {
          match self {
-@@ -1834,7 +1856,15 @@ fn parse_arguments(
+@@ -1884,7 +1906,15 @@ fn parse_arguments(
              Some(Target(target)) => match target {
                  ArgTarget::Path(json_path) => target_json = Some(json_path.to_owned()),
                  ArgTarget::Unsure(_) => cannot_cache!("target unsure"),
@@ -7357,7 +7385,7 @@ index 0561ec38..c7718dbb 100644
              },
              None => {
                  match arg {
-@@ -2270,8 +2300,16 @@ where
+@@ -2338,8 +2368,16 @@ where
                  })
                  // We also exclude `--target` if it specifies a path to a .json file. The file content
                  // is used as hash input below.
@@ -7376,7 +7404,7 @@ index 0561ec38..c7718dbb 100644
                  // A few argument types were not passed in a deterministic order
                  // by older versions of cargo: --extern, -L, --cfg. We'll filter the rest of those
                  // out, sort them, and append them to the rest of the arguments.
-@@ -2523,10 +2561,14 @@ where
+@@ -2592,10 +2630,14 @@ where
              .into_iter()
              .chain(abs_externs)
              .chain(abs_staticlibs)
@@ -7391,7 +7419,7 @@ index 0561ec38..c7718dbb 100644
              compilation: Box::new(RustCompilation {
                  executable: self.executable.clone(),
                  host: self.host.clone(),
-@@ -2691,6 +2733,18 @@ impl<T: CommandCreatorSync> Compilation<T> for RustCompilation {
+@@ -2760,6 +2802,18 @@ impl<T: CommandCreatorSync> Compilation<T> for RustCompilation {
                      "CARGO" | "CARGO_MANIFEST_DIR" => {
                          *v = path_transformer.as_dist(Path::new(v))?;
                      }
@@ -7410,7 +7438,7 @@ index 0561ec38..c7718dbb 100644
                      _ => (),
                  }
              }
-@@ -2834,6 +2888,208 @@ fn has_link_artifact_sibling(rlib: &Path) -> bool {
+@@ -2903,6 +2957,208 @@ fn has_link_artifact_sibling(rlib: &Path) -> bool {
      })
  }
  
@@ -7619,7 +7647,7 @@ index 0561ec38..c7718dbb 100644
  #[test]
  #[cfg(feature = "dist-client")]
  fn test_can_trim_this() {
-@@ -2988,6 +3244,24 @@ fn test_maybe_add_cargo_toml() {
+@@ -3057,6 +3313,24 @@ fn test_maybe_add_cargo_toml() {
      assert!(maybe_add_cargo_toml(&wgpu_lib, true).is_none());
  }
  
@@ -7644,7 +7672,7 @@ index 0561ec38..c7718dbb 100644
  #[cfg(feature = "dist-client")]
  impl pkg::InputsPackager for RustInputsPackager {
      #[allow(clippy::cognitive_complexity)] // TODO simplify this method.
-@@ -3070,6 +3344,9 @@ impl pkg::InputsPackager for RustInputsPackager {
+@@ -3139,6 +3413,9 @@ impl pkg::InputsPackager for RustInputsPackager {
          for crate_link_path in crate_link_paths {
              let crate_link_path =
                  pkg::simplify_path_and_dirs(&crate_link_path, &mut traversed_dirs)?;
@@ -7654,7 +7682,7 @@ index 0561ec38..c7718dbb 100644
              let dir_entries = match fs::read_dir(crate_link_path) {
                  Ok(iter) => iter,
                  Err(e) if e.kind() == io::ErrorKind::NotFound => continue,
-@@ -3091,12 +3368,14 @@ impl pkg::InputsPackager for RustInputsPackager {
+@@ -3160,12 +3437,14 @@ impl pkg::InputsPackager for RustInputsPackager {
                      };
                      // Without rustc dependency names, a hashless native library such as
                      // libz.so is indistinguishable from a hashless Rust artifact.
@@ -7672,7 +7700,7 @@ index 0561ec38..c7718dbb 100644
                              continue;
                          }
                      }
-@@ -3150,30 +3429,26 @@ impl pkg::InputsPackager for RustInputsPackager {
+@@ -3219,30 +3498,26 @@ impl pkg::InputsPackager for RustInputsPackager {
          }
  
          for (input_path, dist_input_path) in all_tar_inputs.iter() {
@@ -7722,7 +7750,7 @@ index 0561ec38..c7718dbb 100644
              }
          }
  
-@@ -5634,6 +5909,49 @@ foo.rs:
+@@ -5771,6 +6046,49 @@ foo.rs:
          }
      }
  
@@ -7772,7 +7800,7 @@ index 0561ec38..c7718dbb 100644
      #[test_case(true ; "with preprocessor cache")]
      #[test_case(false ; "without preprocessor cache")]
      fn test_equal_hashes_externs(preprocessor_cache_mode: bool) {
-@@ -6352,4 +6670,209 @@ foo.rs:
+@@ -6522,4 +6840,209 @@ foo.rs:
              "pub struct Mutex;\n"
          );
      }
@@ -7983,7 +8011,7 @@ index 0561ec38..c7718dbb 100644
 +    }
  }
 diff --git a/src/config.rs b/src/config.rs
-index dde5c661..0ca444d6 100644
+index d41012c6..6ee0791d 100644
 --- a/src/config.rs
 +++ b/src/config.rs
 @@ -121,6 +121,12 @@ fn default_disk_cache_size() -> u64 {
@@ -7999,7 +8027,7 @@ index dde5c661..0ca444d6 100644
  
  struct StringOrU64Visitor;
  
-@@ -846,6 +852,10 @@ pub struct DistConfig {
+@@ -850,6 +856,10 @@ pub struct DistConfig {
      #[serde(deserialize_with = "deserialize_size_from_str")]
      pub toolchain_cache_size: u64,
      pub rewrite_includes_only: bool,
@@ -8010,7 +8038,7 @@ index dde5c661..0ca444d6 100644
  }
  
  impl Default for DistConfig {
-@@ -857,6 +867,9 @@ impl Default for DistConfig {
+@@ -861,6 +871,9 @@ impl Default for DistConfig {
              toolchains: Default::default(),
              toolchain_cache_size: default_toolchain_cache_size(),
              rewrite_includes_only: false,
@@ -8020,7 +8048,7 @@ index dde5c661..0ca444d6 100644
          }
      }
  }
-@@ -1795,6 +1808,22 @@ pub mod server {
+@@ -1793,6 +1806,22 @@ pub mod server {
          pub scheduler_auth: SchedulerAuth,
          #[serde(default = "default_toolchain_cache_size")]
          pub toolchain_cache_size: u64,
@@ -8043,7 +8071,7 @@ index dde5c661..0ca444d6 100644
      }
  
      pub fn from_path(conf_path: &Path) -> Result<Option<Config>> {
-@@ -3285,6 +3314,9 @@ key_prefix = "cosprefix"
+@@ -3283,6 +3312,9 @@ key_prefix = "cosprefix"
                  toolchains: vec![],
                  toolchain_cache_size: 5368709120,
                  rewrite_includes_only: false,
@@ -8053,7 +8081,7 @@ index dde5c661..0ca444d6 100644
              },
              server_startup_timeout_ms: Some(10000),
              error_log_max_size: Some(10 * 1024 * 1024),
-@@ -3352,6 +3384,8 @@ fn server_toml_parse() {
+@@ -3350,6 +3382,8 @@ fn server_toml_parse() {
                  token: "my server's token".to_owned()
              },
              toolchain_cache_size: 10737418240,
@@ -8062,7 +8090,7 @@ index dde5c661..0ca444d6 100644
          }
      );
  }
-@@ -3386,6 +3420,16 @@ size = "7g"
+@@ -3384,6 +3418,16 @@ size = "7g"
      );
  }
  
@@ -8080,11 +8108,11 @@ index dde5c661..0ca444d6 100644
  #[serial(config_from_env)]
  fn test_dist_client_cache_dir_env_overrides_file_config() {
 diff --git a/src/dist/cache.rs b/src/dist/cache.rs
-index 28fd13b3..23b43d22 100644
+index cbec151f..148125d6 100644
 --- a/src/dist/cache.rs
 +++ b/src/dist/cache.rs
-@@ -585,6 +585,33 @@ impl TcCache {
-         }
+@@ -590,6 +590,33 @@ impl TcCache {
+         Ok(())
      }
  
 +    /// Insert an already-materialized toolchain file into the cache by moving it
@@ -8117,7 +8145,7 @@ index 28fd13b3..23b43d22 100644
      pub fn get_file(&mut self, tc: &Toolchain) -> LruResult<fs::File> {
          self.inner.get_file(make_lru_key_path(&tc.archive_id))
      }
-@@ -593,6 +620,15 @@ impl TcCache {
+@@ -598,6 +625,15 @@ impl TcCache {
          self.inner.get(make_lru_key_path(&tc.archive_id))
      }
  
@@ -8134,7 +8162,7 @@ index 28fd13b3..23b43d22 100644
          self.inner.len()
      }
 diff --git a/src/dist/http.rs b/src/dist/http.rs
-index 0933f6d2..9c552928 100644
+index 83bce28b..3c25add4 100644
 --- a/src/dist/http.rs
 +++ b/src/dist/http.rs
 @@ -65,13 +65,15 @@ mod common {
@@ -8216,7 +8244,7 @@ index 0933f6d2..9c552928 100644
  
      pub fn server_assign_job(server_id: ServerId, job_id: JobId) -> reqwest::Url {
          let url = format!(
-@@ -249,7 +280,7 @@ mod server {
+@@ -250,7 +281,7 @@ mod server {
      use std::net::SocketAddr;
      use std::result::Result as StdResult;
      use std::sync::atomic;
@@ -8225,7 +8253,7 @@ index 0933f6d2..9c552928 100644
      use std::thread;
      use std::time::Duration;
  
-@@ -259,9 +290,10 @@ mod server {
+@@ -260,9 +291,10 @@ mod server {
      };
      use super::urls;
      use crate::dist::{
@@ -8239,7 +8267,7 @@ index 0933f6d2..9c552928 100644
      };
      use crate::errors::*;
  
-@@ -272,9 +304,12 @@ mod server {
+@@ -309,9 +341,12 @@ mod server {
      pub fn bincode_req<T: serde::de::DeserializeOwned + 'static>(
          req: reqwest::blocking::RequestBuilder,
      ) -> Result<T> {
@@ -8255,7 +8283,7 @@ index 0933f6d2..9c552928 100644
          let status = res.status();
          let mut body = vec![];
          res.copy_to(&mut body)
-@@ -401,6 +436,7 @@ mod server {
+@@ -438,6 +473,7 @@ mod server {
      pub enum RouilleBincodeError {
          BodyAlreadyExtracted,
          WrongContentType,
@@ -8263,7 +8291,7 @@ index 0933f6d2..9c552928 100644
          ParseError(bincode::Error),
      }
      impl From<bincode::Error> for RouilleBincodeError {
-@@ -431,22 +467,25 @@ mod server {
+@@ -468,22 +504,25 @@ mod server {
                      RouilleBincodeError::WrongContentType => {
                          "the request didn't have a binary content type"
                      }
@@ -8295,8 +8323,8 @@ index 0933f6d2..9c552928 100644
 +        check_octet_stream(request)?;
  
          if let Some(mut b) = request.data() {
-             bincode::deserialize_from::<_, O>(&mut b).map_err(From::from)
-@@ -455,6 +494,84 @@ mod server {
+             bincode_deserialize_from(&mut b).map_err(From::from)
+@@ -492,6 +531,84 @@ mod server {
          }
      }
  
@@ -8381,7 +8409,7 @@ index 0933f6d2..9c552928 100644
      // Based on try_or_400 in rouille, but with logging
      #[derive(Serialize)]
      pub struct ErrJson {
-@@ -752,9 +869,11 @@ mod server {
+@@ -789,9 +906,11 @@ mod server {
                  }
                  // Finish the client
                  let new_client = client_builder
@@ -8396,7 +8424,7 @@ index 0933f6d2..9c552928 100644
                      .build()
                      .context("failed to create a HTTP client")?;
                  // Use the updated certificates
-@@ -809,10 +928,10 @@ mod server {
+@@ -846,10 +965,10 @@ mod server {
                      },
                      (POST) (/api/v1/scheduler/heartbeat_server) => {
                          let server_id = check_server_auth_or_err!(request);
@@ -8410,7 +8438,7 @@ index 0933f6d2..9c552928 100644
                          try_or_500_log!(req_id, maybe_update_certs(
                              &mut requester.client.lock().expect("client lock poisoned"),
                              &mut server_certificates.lock().expect("server certificates lock poisoned"),
-@@ -822,7 +941,8 @@ mod server {
+@@ -859,7 +978,8 @@ mod server {
                          let res: HeartbeatServerResult = try_or_500_log!(req_id, handler.handle_heartbeat_server(
                              server_id, server_nonce,
                              num_cpus,
@@ -8420,7 +8448,7 @@ index 0933f6d2..9c552928 100644
                          ));
                          prepare_response(request, &res)
                      },
-@@ -838,6 +958,19 @@ mod server {
+@@ -875,6 +995,19 @@ mod server {
                      },
                      (GET) (/api/v1/scheduler/status) => {
                          let res: SchedulerStatusResult = try_or_500_log!(req_id, handler.handle_status());
@@ -8440,7 +8468,7 @@ index 0933f6d2..9c552928 100644
                          prepare_response(request, &res)
                      },
                      _ => {
-@@ -879,6 +1012,24 @@ mod server {
+@@ -916,6 +1049,24 @@ mod server {
          }
      }
  
@@ -8465,7 +8493,7 @@ index 0933f6d2..9c552928 100644
      pub struct Server<S> {
          bind_address: SocketAddr,
          scheduler_url: reqwest::Url,
-@@ -891,6 +1042,11 @@ mod server {
+@@ -928,6 +1079,11 @@ mod server {
          jwt_key: Vec<u8>,
          // Randomly generated nonce to allow the scheduler to detect server restarts
          server_nonce: ServerNonce,
@@ -8477,7 +8505,7 @@ index 0933f6d2..9c552928 100644
          handler: S,
      }
  
-@@ -900,6 +1056,7 @@ mod server {
+@@ -937,6 +1093,7 @@ mod server {
              bind_address: Option<SocketAddr>,
              scheduler_url: reqwest::Url,
              scheduler_auth: String,
@@ -8485,7 +8513,7 @@ index 0933f6d2..9c552928 100644
              handler: S,
          ) -> Result<Self> {
              let (cert_digest, cert_pem, privkey_pem) =
-@@ -918,6 +1075,7 @@ mod server {
+@@ -955,6 +1112,7 @@ mod server {
                  privkey_pem,
                  jwt_key,
                  server_nonce,
@@ -8493,7 +8521,7 @@ index 0933f6d2..9c552928 100644
                  handler,
              })
          }
-@@ -932,15 +1090,52 @@ mod server {
+@@ -969,15 +1127,52 @@ mod server {
                  privkey_pem,
                  jwt_key,
                  server_nonce,
@@ -8553,7 +8581,7 @@ index 0933f6d2..9c552928 100644
              let job_authorizer = JWTJobAuthorizer::new(jwt_key);
              let heartbeat_url = urls::scheduler_heartbeat_server(&scheduler_url);
              let requester = ServerRequester {
-@@ -956,6 +1151,19 @@ mod server {
+@@ -993,6 +1188,19 @@ mod server {
              thread::spawn(move || {
                  loop {
                      trace!(target: "sccache_heartbeat", "Performing heartbeat");
@@ -8573,7 +8601,7 @@ index 0933f6d2..9c552928 100644
                      match bincode_req(
                          heartbeat_client
                              .post(heartbeat_url.clone())
-@@ -1063,6 +1271,254 @@ mod server {
+@@ -1100,6 +1308,254 @@ mod server {
              .context("POST to scheduler job_state failed")
          }
      }
@@ -8828,7 +8856,7 @@ index 0933f6d2..9c552928 100644
  }
  
  #[cfg(feature = "dist-client")]
-@@ -1075,6 +1531,7 @@ mod client {
+@@ -1112,6 +1568,7 @@ mod client {
          SchedulerStatusResult, SubmitToolchainResult, Toolchain,
      };
  
@@ -8836,7 +8864,7 @@ index 0933f6d2..9c552928 100644
      use async_trait::async_trait;
      use byteorder::{BigEndian, WriteBytesExt};
      use flate2::Compression;
-@@ -1089,7 +1546,7 @@ mod client {
+@@ -1126,7 +1583,7 @@ mod client {
  
      use super::common::{
          AllocJobHttpResponse, ReqwestRequestBuilderExt, RunJobHttpRequest,
@@ -8845,7 +8873,7 @@ index 0933f6d2..9c552928 100644
      };
      use super::urls;
      use crate::errors::*;
-@@ -1098,18 +1555,32 @@ mod client {
+@@ -1135,18 +1592,32 @@ mod client {
      const REQUEST_TIMEOUT_SECS: u64 = 1200;
      const CONNECT_TIMEOUT_SECS: u64 = 5;
  
@@ -8879,7 +8907,7 @@ index 0933f6d2..9c552928 100644
          pub fn new(
              pool: &tokio::runtime::Handle,
              scheduler_url: reqwest::Url,
-@@ -1118,15 +1589,19 @@ mod client {
+@@ -1155,15 +1626,19 @@ mod client {
              toolchain_configs: &[config::DistToolchainConfig],
              auth_token: String,
              rewrite_includes_only: bool,
@@ -8902,7 +8930,7 @@ index 0933f6d2..9c552928 100644
                  .build()
                  .context("failed to create an async HTTP client")?;
              let client_toolchains =
-@@ -1136,15 +1611,24 @@ mod client {
+@@ -1173,15 +1648,24 @@ mod client {
                  auth_token,
                  scheduler_url,
                  server_certs: Default::default(),
@@ -8929,7 +8957,7 @@ index 0933f6d2..9c552928 100644
              certs: &mut HashMap<Vec<u8>, Vec<u8>>,
              cert_digest: Vec<u8>,
              cert_pem: Vec<u8>,
-@@ -1164,12 +1648,15 @@ mod client {
+@@ -1201,12 +1685,15 @@ mod client {
              let timeout = Duration::new(REQUEST_TIMEOUT_SECS, 0);
              let new_client_async = client_async_builder
                  .timeout(timeout)
@@ -8949,7 +8977,7 @@ index 0933f6d2..9c552928 100644
              certs.insert(cert_digest, cert_pem);
              Ok(())
          }
-@@ -1180,13 +1667,13 @@ mod client {
+@@ -1217,13 +1704,13 @@ mod client {
          async fn do_alloc_job(&self, tc: Toolchain) -> Result<AllocJobResult> {
              let scheduler_url = self.scheduler_url.clone();
              let url = urls::scheduler_alloc_job(&scheduler_url);
@@ -8965,7 +8993,7 @@ index 0933f6d2..9c552928 100644
                  AllocJobHttpResponse::Success {
                      job_alloc,
                      need_toolchain,
-@@ -1209,10 +1696,11 @@ mod client {
+@@ -1246,10 +1733,11 @@ mod client {
                          server_id.addr()
                      );
                      let url = urls::scheduler_server_certificate(&scheduler_url, server_id);
@@ -8981,7 +9009,7 @@ index 0933f6d2..9c552928 100644
  
                      // TODO: Move to asynchronous reqwest client only.
                      // This function internally builds a blocking reqwest client;
-@@ -1225,8 +1713,8 @@ mod client {
+@@ -1262,8 +1750,8 @@ mod client {
                          .pool
                          .spawn_blocking(move || {
                              Self::update_certs(
@@ -8992,7 +9020,7 @@ index 0933f6d2..9c552928 100644
                                  res.cert_digest,
                                  res.cert_pem,
                              )
-@@ -1244,8 +1732,13 @@ mod client {
+@@ -1281,8 +1769,13 @@ mod client {
          async fn do_get_status(&self) -> Result<SchedulerStatusResult> {
              let scheduler_url = self.scheduler_url.clone();
              let url = urls::scheduler_status(&scheduler_url);
@@ -9008,7 +9036,7 @@ index 0933f6d2..9c552928 100644
          }
  
          async fn do_submit_toolchain(
-@@ -1256,12 +1749,22 @@ mod client {
+@@ -1293,12 +1786,22 @@ mod client {
              match self.tc_cache.get_toolchain(&tc) {
                  Ok(Some(toolchain_file)) => {
                      let url = urls::server_submit_toolchain(job_alloc.server_id, job_alloc.job_id);
@@ -9034,7 +9062,7 @@ index 0933f6d2..9c552928 100644
                  }
                  Ok(None) => Err(anyhow!("couldn't find toolchain locally")),
                  Err(e) => Err(e),
-@@ -1276,6 +1779,7 @@ mod client {
+@@ -1313,6 +1816,7 @@ mod client {
              inputs_packager: Box<dyn InputsPackager>,
          ) -> Result<(RunJobResult, PathTransformer)> {
              let url = urls::server_run_job(job_alloc.server_id, job_alloc.job_id);
@@ -9042,7 +9070,7 @@ index 0933f6d2..9c552928 100644
  
              let (body, path_transformer) = self
                  .pool
-@@ -1291,7 +1795,7 @@ mod client {
+@@ -1328,7 +1832,7 @@ mod client {
                          .expect("Infallible write of bincode body to vec failed");
                      let path_transformer;
                      {
@@ -9051,7 +9079,7 @@ index 0933f6d2..9c552928 100644
                          path_transformer = inputs_packager
                              .write_inputs(&mut compressor)
                              .context("Could not write inputs for compilation")?;
-@@ -1307,9 +1811,9 @@ mod client {
+@@ -1344,9 +1848,9 @@ mod client {
                      Ok((body, path_transformer))
                  })
                  .await??;
@@ -9063,7 +9091,7 @@ index 0933f6d2..9c552928 100644
                  .map_ok(|res| (res, path_transformer))
                  .await
          }
-@@ -1334,6 +1838,9 @@ mod client {
+@@ -1371,6 +1875,9 @@ mod client {
          fn rewrite_includes_only(&self) -> bool {
              self.rewrite_includes_only
          }
@@ -9742,10 +9770,10 @@ index 991bf856..5a4d255c 100644
      fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
          write!(f, "{}", String::from_utf8_lossy(&self.0.stderr))
 diff --git a/src/lru_disk_cache/mod.rs b/src/lru_disk_cache/mod.rs
-index 48009827..688f8a01 100644
+index 71e9f198..efac31c8 100644
 --- a/src/lru_disk_cache/mod.rs
 +++ b/src/lru_disk_cache/mod.rs
-@@ -212,6 +212,15 @@ impl LruDiskCache {
+@@ -245,6 +245,15 @@ impl LruDiskCache {
          self.root.as_path()
      }
  
@@ -9762,7 +9790,7 @@ index 48009827..688f8a01 100644
      fn rel_to_abs_path<K: AsRef<Path>>(&self, rel_path: K) -> PathBuf {
          self.root.join(rel_path)
 diff --git a/src/server.rs b/src/server.rs
-index 06e537e5..55c4064b 100644
+index c74773f2..9c15bf5f 100644
 --- a/src/server.rs
 +++ b/src/server.rs
 @@ -199,13 +199,20 @@ fn notify_server_startup(name: Option<&OsString>, status: ServerStartup) -> Resu
@@ -9832,7 +9860,7 @@ index 06e537e5..55c4064b 100644
                  }),
                  dist_client,
              ))),
-@@ -1763,7 +1782,7 @@ where
+@@ -1769,7 +1788,7 @@ where
  
                      match status.code() {
                          Some(code) => res.retcode = Some(code),
@@ -9841,7 +9869,7 @@ index 06e537e5..55c4064b 100644
                      }
  
                      res.stdout = stdout;
-@@ -1779,7 +1798,7 @@ where
+@@ -1785,7 +1804,7 @@ where
  
                              match output.status.code() {
                                  Some(code) => res.retcode = Some(code),
@@ -9850,7 +9878,7 @@ index 06e537e5..55c4064b 100644
                              }
                              res.stdout = output.stdout;
                              res.stderr = output.stderr;
-@@ -1795,6 +1814,18 @@ where
+@@ -1801,6 +1820,18 @@ where
                                  res.retcode = Some(1);
                                  res.stderr = errmsg.as_bytes().to_vec();
                              }
@@ -9869,7 +9897,7 @@ index 06e537e5..55c4064b 100644
                              Err(err) => {
                                  stats.cache_errors.increment(&kind, &lang);
                                  // Make sure the write guard has been dropped ASAP.
-@@ -2645,6 +2676,26 @@ mod tests {
+@@ -2651,6 +2682,26 @@ mod tests {
      use crate::mock_command::{MockChild, MockCommandCreator, exit_status};
      use crate::test::utils::{TestFixture, next_command, next_command_calls};
  
@@ -9896,7 +9924,7 @@ index 06e537e5..55c4064b 100644
      struct StringWriter {
          buffer: String,
      }
-@@ -2781,6 +2832,9 @@ mod tests {
+@@ -2787,6 +2838,9 @@ mod tests {
              toolchain_cache_size: 0,
              toolchains: vec![],
              rewrite_includes_only: false,
@@ -9932,7 +9960,7 @@ index 45aadd82..5df4b7cb 100644
  
  #[test]
 diff --git a/tests/harness/mod.rs b/tests/harness/mod.rs
-index 2c3f04c7..e93e13b7 100644
+index 067778ad..ad225a9a 100644
 --- a/tests/harness/mod.rs
 +++ b/tests/harness/mod.rs
 @@ -226,6 +226,8 @@ fn sccache_server_cfg(
@@ -9954,7 +9982,7 @@ index 2c3f04c7..e93e13b7 100644
                      }
                  ) {
                      Ok(())
-@@ -467,6 +470,7 @@ impl DistSystem {
+@@ -466,6 +469,7 @@ impl DistSystem {
              Some(SocketAddr::from(([0, 0, 0, 0], server_addr.port()))),
              self.scheduler_url().to_url(),
              token,
@@ -9962,7 +9990,7 @@ index 2c3f04c7..e93e13b7 100644
              handler,
          )
          .unwrap();
-@@ -547,7 +551,8 @@ impl DistSystem {
+@@ -546,7 +550,8 @@ impl DistSystem {
                      SchedulerStatusResult {
                          num_servers: 1,
                          num_cpus: _,
@@ -9972,7 +10000,7 @@ index 2c3f04c7..e93e13b7 100644
                      }
                  ) {
                      Ok(())
-@@ -642,29 +647,34 @@ impl Drop for DistSystem {
+@@ -641,29 +646,34 @@ impl Drop for DistSystem {
          }
          for &pid in self.server_pids.iter() {
              droperr!(nix::sys::signal::kill(pid, Signal::SIGINT));
@@ -10036,10 +10064,25 @@ index 00bcd74d..ddd97211 100644
          },
          ..Default::default()
 diff --git a/tests/system.rs b/tests/system.rs
-index 11eb0a8e..fc554bfe 100644
+index 9a7f83d9..10c27d54 100644
 --- a/tests/system.rs
 +++ b/tests/system.rs
-@@ -638,6 +638,282 @@ int main(int argc, char** argv) {
+@@ -131,6 +131,14 @@ fn compile_args(compiler: &str, input: &str, output: &str) -> Vec<OsString> {
+     }
+ }
+ 
++// The compile command with the compiler executable in front, for the tests that
++// run sccache without a `Compiler` to build the command from.
++fn compile_cmdline(compiler: &str, exe: &OsStr, input: &str, output: &str) -> Vec<OsString> {
++    let mut args = vec![exe.to_owned()];
++    args.extend(compile_args(compiler, input, output));
++    args
++}
++
+ fn compile_cuda_args(
+     compiler: &str,
+     compile_flag: &str,
+@@ -533,6 +541,282 @@ int main(int argc, char** argv) {
      });
  }
  
@@ -10069,7 +10112,7 @@ index 11eb0a8e..fc554bfe 100644
 +    );
 +    write_source(tempdir, BLOB, "embedded contents, take one");
 +
-+    let args = compile_cmdline(name, exe, SRC, OUTPUT, Vec::new());
++    let args = compile_cmdline(name, &exe, SRC, OUTPUT);
 +    let compile = |env_vars: Vec<(OsString, OsString)>| {
 +        sccache_command()
 +            .args(&args)
@@ -10155,7 +10198,7 @@ index 11eb0a8e..fc554bfe 100644
 +    }
 +    zero_stats();
 +
-+    let mut args = compile_cmdline(name, exe, SRC, OUTPUT, Vec::new());
++    let mut args = compile_cmdline(name, &exe, SRC, OUTPUT);
 +    args.push(format!("-frandomize-layout-seed-file={}", SEED).into());
 +
 +    let compile = |env_vars: Vec<(OsString, OsString)>| {
@@ -10222,7 +10265,7 @@ index 11eb0a8e..fc554bfe 100644
 +    write_source(tempdir, INNER, "\t.incbin \"nested_blob.bin\"\n");
 +    write_source(tempdir, BLOB, "nested contents, take one");
 +
-+    let args = compile_cmdline(name, exe, SRC, OUTPUT, Vec::new());
++    let args = compile_cmdline(name, &exe, SRC, OUTPUT);
 +    let compile = |env_vars: Vec<(OsString, OsString)>| {
 +        sccache_command()
 +            .args(&args)
@@ -10303,7 +10346,7 @@ index 11eb0a8e..fc554bfe 100644
 +    );
 +    write_source(tempdir, BLOB, "embedded contents");
 +
-+    let args = compile_cmdline(name, exe, SRC, OUTPUT, Vec::new());
++    let args = compile_cmdline(name, &exe, SRC, OUTPUT);
 +    for _ in 0..2 {
 +        sccache_command()
 +            .args(&args)
@@ -10322,7 +10365,7 @@ index 11eb0a8e..fc554bfe 100644
  /* test case like this:
      echo "int test(){}" > test.cc
      mkdir o1 o2
-@@ -833,6 +1109,12 @@ fn run_sccache_command_tests(compiler: Compiler, tempdir: &Path, preprocessor_ca
+@@ -659,6 +943,12 @@ fn run_sccache_command_tests(compiler: Compiler, tempdir: &Path, preprocessor_ca
          test_gcc_clang_no_warnings_from_macro_expansion(compiler.clone(), tempdir);
          test_split_dwarf_object_generate_output_dir_changes(compiler.clone(), tempdir);
          test_gcc_clang_depfile(compiler.clone(), tempdir);
