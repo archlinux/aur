@@ -1,0 +1,23 @@
+pkgbase = python-qwen-vl-utils
+	pkgdesc = Image and video preprocessing for Qwen vision-language models
+	pkgver = 0.0.14
+	pkgrel = 1
+	url = https://github.com/QwenLM/Qwen2-VL
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-hatchling
+	depends = python
+	depends = python-requests
+	depends = python-pillow
+	depends = python-av
+	depends = python-packaging
+	depends = python-numpy
+	depends = python-pytorch
+	depends = python-torchvision
+	source = python-qwen-vl-utils-96588727e44c78b25ba03ea03b8e12f7e64fd0da.tar.gz::https://github.com/QwenLM/Qwen2-VL/archive/96588727e44c78b25ba03ea03b8e12f7e64fd0da.tar.gz
+	sha256sums = 2d900139a41d5ba00871ab1be6ee0b473efc2a952354a9e7a619f988ce78caee
+
+pkgname = python-qwen-vl-utils
