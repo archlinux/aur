@@ -1,7 +1,7 @@
 # Maintainer: Juraci de Lima Vieira Neto <juraci.vieira@gmail.com>
 pkgname=flowstate-bin
 _appname=flowstate
-pkgver=0.16.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Desktop focus and note-taking app (Electron + Vue)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip' '!debug')
 install="$pkgname.install"
 source=("$_appname-$pkgver.pacman::$url/releases/download/v$pkgver/$_appname-$pkgver.pacman")
 noextract=("$_appname-$pkgver.pacman")
-sha256sums=('e688edba53ae52552ddf3da896eda18826e54345c55ade9b18e24a19555c3c97')
+sha256sums=('527305995006331423c17d793e8e1f848b33953b630c19fc6dea743cb382daf8')
 
 package() {
     # The upstream release artifact is itself a pacman package; unpack its

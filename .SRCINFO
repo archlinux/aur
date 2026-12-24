@@ -1,6 +1,6 @@
 pkgbase = flowstate-bin
 	pkgdesc = Desktop focus and note-taking app (Electron + Vue)
-	pkgver = 0.16.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Juraci/flowstate-releases
 	install = flowstate-bin.install
@@ -20,12 +20,12 @@ pkgbase = flowstate-bin
 	depends = snappy
 	depends = libnotify
 	depends = libappindicator-gtk3
-	provides = flowstate=0.16.0
+	provides = flowstate=1.0.0
 	conflicts = flowstate
-	noextract = flowstate-0.16.0.pacman
+	noextract = flowstate-1.0.0.pacman
 	options = !strip
 	options = !debug
-	source = flowstate-0.16.0.pacman::https://github.com/Juraci/flowstate-releases/releases/download/v0.16.0/flowstate-0.16.0.pacman
-	sha256sums = e688edba53ae52552ddf3da896eda18826e54345c55ade9b18e24a19555c3c97
+	source = flowstate-1.0.0.pacman::https://github.com/Juraci/flowstate-releases/releases/download/v1.0.0/flowstate-1.0.0.pacman
+	sha256sums = 527305995006331423c17d793e8e1f848b33953b630c19fc6dea743cb382daf8
 
 pkgname = flowstate-bin
