@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=noodle-rest-bin
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="REST client where the repository is the workspace"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/noodle-
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/noodle-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/noodle-linux-arm64")
 sha256sums=('fcf353912854f70ba3768b3755a934d16b8cbc98ed183cc1e8124639b179ef01')
-sha256sums_x86_64=('6067f64f01bd20bf0fed08840f907a4feab8f94aa8171d0375eae3c5b68f8268')
-sha256sums_aarch64=('5c6e9e3c1b2d165f4a64c8249938d64adcfe590100539a98f1985de64e0cd02d')
+sha256sums_x86_64=('4f6334c2a05973991cd3ce8152c8889e819d9a3a4ac559a97ad162708d9f0bc2')
+sha256sums_aarch64=('b09107d5882ef8397774c2e3c28311eb8586429b2af9b55520bac3ccff40edb6')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/noodle"
