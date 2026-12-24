@@ -2,7 +2,7 @@
 
 pkgname=trae-cn-ide
 pkgver=2.3.124243
-pkgrel=1
+pkgrel=2
 pkgdesc="AI-powered IDE by ByteDance (Chinese Domestic Version)"
 arch=('x86_64' 'aarch64')
 url="https://www.trae.cn/"
@@ -31,7 +31,7 @@ source=(
 source_x86_64=("Trae_CN-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/${pkgver}/linux/TRAE_CN-linux-x64.tar.gz")
 source_aarch64=("Trae_CN-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/${pkgver}/linux/TRAE_CN-linux-arm64.tar.gz")
 b2sums=(
-  'b16bf7b4e9a60d3f2d04fda6b7c6f2ca224009daffeae4e2b82a2b0f2f95d8821ebb45a6a2c394357b6a55b25c801181a3200f25a373202adb0c2637b7b9d5b0'
+  '4249cfa68220fd9182dd3566c61ee87c4bcbe908640d0bb97b7a62c4075ab34d81f4de776a01322e589070bbeb4aa6bf61609522a9cf4a821e6868d83ecb7b19'
   '9e0d6934891325eeea1e83c4d79db3f80cc91a2507302601c10763f08cfd55dfbcb456d3b64540e44229b821786d445cfc2d7a5424446c2a233a742c69e55450'
   '48bf253825def47676ae4fff6d6a642ccd43d9d09aba61adc921671c6751b7432f73faa2c401ef705821556d2f4e720ceb50b441fbf01979c21d52d7ddb3cf07'
   'f9181a76bf8fdb78c62b1f04a412828828c57d006991b2c25182de67e9fbbb052c1257325a366f120f4bbb978750d752cb35b460c33168d55c873d37ad37c28e'
