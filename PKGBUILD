@@ -3,9 +3,9 @@
 
 _pkgname=fcitx5
 pkgname=${_pkgname}-shorin-patched-git
-pkgver=5.1.22
+pkgver=5.1.25
 _dictver=20121020
-pkgrel=2
+pkgrel=1
 pkgdesc="Next generation of fcitx (official build + XIM CJK character leak fix)"
 arch=('x86_64')
 url="https://github.com/fcitx/fcitx5"
@@ -20,7 +20,7 @@ source=("git+https://github.com/fcitx/fcitx5.git#tag=$pkgver?signed"
         "https://download.fcitx-im.org/data/en_dict-$_dictver.tar.gz"
         "0001-fix-xim-cjk-leak.patch")
 noextract=("en_dict-$_dictver.tar.gz")
-sha512sums=('aeb0d44fe37289f9a6b99142c5a8453ebfbd7cced79bb5d7dcbd8159de433de6027872d5eb7c6c6e74d33d1e34caef0cfa188c6b2c633cc0b265b01a0491c8a0'
+sha512sums=('fc206e9890f87bc3a9809d92b2ffacdd205a2cf4406d4704f6425e1134cbfdfd8878e2dee8eba4c1f175c54c4efd7e8d2645e067a380d6fc0ae1fd2e2e8784c6'
             '8418bd02492bfd786c0fab93be4400ef027ec8e9fac02220cc1f653f5eb67f54573a6a84a15baba19bb34ab892745c87df16499d6304ea75009131e2ab3b97f2'
             '9033006db6b8530bce9b0ac4be296e691c5d7804aad4df2a297f5d56f6a2bd0502e735e509736da33b935d657fe0d7d926decf7e09ebe3b02419c41d78e2119d')
 validpgpkeys=('2CC8A0609AD2A479C65B6D5C8E8B898CBF2412F9') # Weng Xuetian <wengxt@gmail.com>
