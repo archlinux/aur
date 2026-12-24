@@ -1,6 +1,6 @@
 pkgbase = supercov-bin
 	pkgdesc = Code coverage for AI coding agents
-	pkgver = 5.2.10
+	pkgver = 5.2.11
 	pkgrel = 1
 	url = https://github.com/supercorp-ai/supercov
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = supercov-bin
 	provides = supercov
 	conflicts = supercov
 	options = !debug
-	source_x86_64 = supercov-bin-5.2.10-x86_64.tgz::https://github.com/supercorp-ai/supercov/releases/download/v5.2.10/supercov-cli-linux-x64-gnu-5.2.10.tgz
-	sha256sums_x86_64 = 6d1ceb99d62099b772d697808a3bf27da496fbbf596e65e19042b75d18ec72cd
-	source_aarch64 = supercov-bin-5.2.10-aarch64.tgz::https://github.com/supercorp-ai/supercov/releases/download/v5.2.10/supercov-cli-linux-arm64-gnu-5.2.10.tgz
-	sha256sums_aarch64 = 6971f6790f58bd851a72f5d04084d90784a943eb44758793026c15330bf57e09
+	source_x86_64 = supercov-bin-5.2.11-x86_64.tgz::https://github.com/supercorp-ai/supercov/releases/download/v5.2.11/supercov-cli-linux-x64-gnu-5.2.11.tgz
+	sha256sums_x86_64 = c916ffc75fe37577d029145bbf36ddab5de4f17d6ec38c47586b658062d2d5ae
+	source_aarch64 = supercov-bin-5.2.11-aarch64.tgz::https://github.com/supercorp-ai/supercov/releases/download/v5.2.11/supercov-cli-linux-arm64-gnu-5.2.11.tgz
+	sha256sums_aarch64 = 26ac78e4fbea3e9a504140186e00aefbeffaab208725b2220429a104c6f35af3
 
 pkgname = supercov-bin
