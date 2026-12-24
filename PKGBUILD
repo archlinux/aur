@@ -42,6 +42,8 @@ build() {
 check() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  # The tarball has no .git, so cargo-husky would find the AUR clone's and fail.
+  export CARGO_HUSKY_DONT_INSTALL_HOOKS=1
   # The IPC round-trip test spawns the built binary; no network.
   cargo test --frozen --profile dist
 }
