@@ -7,7 +7,7 @@ _obs_studio=obs-studio
 pkgbase=obs-rust-nightly
 _pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-nightly" "$_obs_studio-rust-plugin-browser-nightly")
-pkgver=1.1.0.nightly.20261220
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -19,14 +19,14 @@ depends=('ffmpeg' 'jansson' 'libxinerama' 'libxkbcommon-x11' 'mbedtls3' 'rnnoise
 makedepends=('cef' 'cmake' 'libfdk-aac' 'x264' 'swig' 'sndio' 'nlohmann-json'
              'ffnvcodec-headers' 'websocketpp' 'asio' 'extra-cmake-modules'
              'git' 'rust')
-_tag="$_obs_studio-rust-v${pkgver/.nightly/-beta}"
+_tag="$_obs_studio-rust-v${pkgver/beta/-beta}"
 source=(
   "$_pkgbase::git+$url/$_obs_studio.git#tag=$_tag"
   "$_pkgbase-libdshowcapture::git+$url/libdshowcapture.git"
   "$_pkgbase-obs-browser::git+$url/obs-browser.git"
   "$_pkgbase-obs-websocket::git+$url/obs-websocket.git"
 )
-sha256sums=('1dde8596a29aa11956b5cce2c94d0b7866f7349f774d03066787a96f26cbaeae'
+sha256sums=('82725d38eadd56b1400a5fe82a8c7916af08d224edb45b7ec386720caf5eeb2c'
             'SKIP'
             'SKIP'
             'SKIP')
@@ -101,6 +101,7 @@ build() {
 
 package_obs-studio-rust-nightly() {
   provides=("$_obs_studio-rust=$pkgver" "obs-studio=$_obs_ver")
+  conflicts=("$_obs_studio-rust")
   optdepends=('libfdk-aac: FDK AAC codec support'
               'libva-intel-driver: hardware encoding for older Intel GPUs'
               'intel-media-driver: hardware encoding for recent Intel GPUs'
