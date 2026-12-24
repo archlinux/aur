@@ -1,6 +1,6 @@
 pkgbase = conclave-bin
 	pkgdesc = Multi-agent pull request review with local coding agents
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/bornholm/conclave
 	license = MIT
@@ -8,13 +8,13 @@ pkgbase = conclave-bin
 	conflicts = conclave
 	provides = conclave
 	arch = aarch64
-	source_aarch64 = conclave-bin_0.23.0_aarch64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.23.0/conclave_0.23.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 57c0669a0bfab662e610346b7521743ba04ed6cc6cb70e160fd277b89109d656
+	source_aarch64 = conclave-bin_0.24.0_aarch64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.24.0/conclave_0.24.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3babc3ed32aa54103fea92969ab14aecccd70c267363295a4b762ba5e0727b36
 	arch = i686
-	source_i686 = conclave-bin_0.23.0_i686.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.23.0/conclave_0.23.0_linux_386.tar.gz
-	sha256sums_i686 = 98f7c6bbd33d1526de00889fac9aa874d0392cf5c67becc1c4df1f3a3f9c3f89
+	source_i686 = conclave-bin_0.24.0_i686.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.24.0/conclave_0.24.0_linux_386.tar.gz
+	sha256sums_i686 = dcbc5b30dc23963f0a3a1fd6384845138dab6da5834f036fabc582b01ee424c5
 	arch = x86_64
-	source_x86_64 = conclave-bin_0.23.0_x86_64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.23.0/conclave_0.23.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3f184894785771f7ec920b97769e9376f7c587f6783e983d118749e6908d1ec7
+	source_x86_64 = conclave-bin_0.24.0_x86_64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v0.24.0/conclave_0.24.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ac5ef2cbc8f38ae7f780013a4afd52a2fda286a3948f57288966961db0047ab0
 	
 pkgname = conclave-bin
