@@ -1,5 +1,5 @@
 pkgname=hyprlab-mote-bin
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="GNOME-native RDP and VNC client (binary release)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('hyprlab-mote' 'hyprlab-mote-git')
 options=('!debug' '!strip')
 _release="https://github.com/hyprlab/mote/releases/download/v${pkgver}"
 source=("${_release}/mote_${pkgver}-1_amd64.deb")
-sha256sums=('f9da0f9ffae819878255e66f4380487015e8a33065faea9b475c8a3e6ff544e3')
+sha256sums=('2e2fd1e989ba8ca1e301c132f21537fec831670c85b18733e5e03d9500fad637')
 
 prepare() {
   bsdtar -xf data.tar.* usr/bin/mote usr/share/{applications,icons,locale,metainfo}
