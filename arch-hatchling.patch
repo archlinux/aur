@@ -1,0 +1,13 @@
+Allow the current distribution Hatchling; the resulting wheel and upstream regressions are validated.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -28,7 +28,7 @@
+ onnxslim = "onnxslim.cli:main"
+ 
+ [build-system]
+-requires = ["hatchling>=1.20.0,<1.30.0"]
++requires = ["hatchling>=1.20.0"]
+ build-backend = "hatchling.build"
+ 
+ [tool.ruff]

@@ -1,0 +1,36 @@
+pkgbase = python-onnxslim
+	pkgdesc = Optimize and simplify ONNX models
+	pkgver = 0.1.101
+	pkgrel = 1
+	url = https://github.com/inisis/OnnxSlim
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-xdist
+	checkdepends = python-onnxruntime
+	checkdepends = python-pytorch
+	checkdepends = python-onnxscript
+	checkdepends = python-parameterized
+	checkdepends = python-torchvision
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-numpy
+	depends = python-onnx
+	depends = python-sympy>=1.13.3
+	depends = python-mpmath
+	depends = python-packaging
+	depends = python-colorama
+	depends = python-ml-dtypes
+	optdepends = python-onnxruntime: model validation, constant folding and FP16 conversion
+	optdepends = python-colored: colored GraphSurgeon logs
+	optdepends = python-wcwidth: wide-character table formatting
+	source = python-onnxslim-v0.1.101.tar.gz::https://github.com/inisis/OnnxSlim/archive/refs/tags/v0.1.101.tar.gz
+	source = arch-hatchling.patch
+	source = packaged-cli-tests.patch
+	sha256sums = ecd77859f2cf24fcda8eb3e1c7c30ffdd6d4d118c071d6da18a7bbd9249f668e
+	sha256sums = 5b087d920198347d197fa81a449d9a641cb214b0f93e8ab421c84ca5d377d041
+	sha256sums = 158c14bd4cccb2de8e8078e8243c2b2b4e1a18fca1e70528ca99c0795324f465
+
+pkgname = python-onnxslim
