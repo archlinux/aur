@@ -2,7 +2,7 @@
 # Rendered and pushed automatically by .github/workflows/publish.yml;
 # @PLACEHOLDERS@ are substituted from the release tag and SHA256SUMS.
 pkgname=keyroost-bin
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="CLI + GUI for programming Token2 Molto2 TOTP tokens and managing FIDO2/OATH/OpenPGP/PIV security keys (prebuilt)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("keyroost-v$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/
         "io.github.framefilter.keyroost-$pkgver.desktop::https://raw.githubusercontent.com/framefilter/keyroost/v$pkgver/packaging/flatpak/io.github.framefilter.keyroost.desktop"
         "io.github.framefilter.keyroost-$pkgver.svg::https://raw.githubusercontent.com/framefilter/keyroost/v$pkgver/packaging/icons/hicolor/scalable/apps/io.github.framefilter.keyroost.svg"
         "io.github.framefilter.keyroost-$pkgver.png::https://raw.githubusercontent.com/framefilter/keyroost/v$pkgver/packaging/icons/hicolor/256x256/apps/io.github.framefilter.keyroost.png")
-sha256sums=('de82f658c90e7d46d5b3fba6855a8699e34b78a3c56a976bb2ca5a8766e6fb35'
+sha256sums=('2a26abb22c363c734ef299607a43eb1272f58798ab3e0c6b2c7925a430d762b8'
             '4e718383909598c88e140c86d56cbf7ebdc87ef0f3bb55aaaaa1ae238db91287'
             'c89aa16a272421406c4c653218cdd7352ebcfb451cc57645e9bc8d1f6ba27178'
             '432f19506418378e949d8c477b258f7d004eb0eca18ca6ca8129e95bb4f1fffc'
