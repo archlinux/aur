@@ -1,6 +1,6 @@
 pkgbase = latinwords
 	pkgdesc = Go Whitaker's WORDS with plain-English grammar, full declensions/conjugations, paragraph translator, CLI, and Wails GUI
-	pkgver = 1.0.4
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/chrisfair/latinwords
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = latinwords
 	makedepends = pkgconf
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	source = latinwords-1.0.4.tar.gz::https://github.com/chrisfair/latinwords/archive/refs/tags/v1.0.4.tar.gz
-	sha256sums = 86054e16329d3ffe7fe2da0daf9af29187c9cc7f43c3b254d095a4183b84f38c
+	source = latinwords-1.1.0.tar.gz::https://github.com/chrisfair/latinwords/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 03f115f15cbdc400b999ca4f9beab197ccd1dc4085cd68b6f0900ace16575873
 
 pkgname = latinwords
