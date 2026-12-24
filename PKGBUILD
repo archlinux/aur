@@ -2,13 +2,14 @@
 # Source tarball is fetched from the matching GitHub release tag (CI keeps pkgver, pkgrel and sha256 in sync).
 pkgname=hyprland-plugin-window-ignore-alpha
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Hyprland plugin adding a window-level ignore_alpha rule for blur'
 arch=('x86_64')
 url='https://github.com/clague/hyprland-window-ignore-alpha'
 license=('MIT')
 depends=('hyprland')
 makedepends=('git' 'pkgconf')
+install="$pkgname.install"
 provides=('hyprland-window-ignore-alpha')
 conflicts=('hyprland-window-ignore-alpha')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/clague/hyprland-window-ignore-alpha/archive/refs/tags/v$pkgver.tar.gz")

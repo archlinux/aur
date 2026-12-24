@@ -1,0 +1,14 @@
+post_install() {
+    cat <<'MSG'
+==> Enable window-ignore-alpha by adding this line to your Hyprland Lua config:
+      hl.plugin.load("/usr/lib/hyprland/plugins/window-ignore-alpha.so")
+    Put it before any window rule that uses ignore_alpha.
+==> Do not load it together with the hyprpm version (hyprpm enable window-ignore-alpha).
+==> Rebuild this package after every Hyprland update, e.g.:
+      yay -S --rebuild hyprland-plugin-window-ignore-alpha
+MSG
+}
+
+post_upgrade() {
+    post_install
+}

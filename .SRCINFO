@@ -1,8 +1,9 @@
 pkgbase = hyprland-plugin-window-ignore-alpha
 	pkgdesc = Hyprland plugin adding a window-level ignore_alpha rule for blur
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/clague/hyprland-window-ignore-alpha
+	install = hyprland-plugin-window-ignore-alpha.install
 	arch = x86_64
 	license = MIT
 	makedepends = git
