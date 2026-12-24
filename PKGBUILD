@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal text editor"
 
-pkgver=0.23.1
+pkgver=0.24.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('0565ac86e75b6d4e08ecb00cb34692bf7e0269751393abaac8242c2cba188f6b'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('844c26619b197f0fe0eb9c6cc829c550ae865a8437fd113d7173a469f1699142')
-sha256sums_aarch64=('1f7b7b3fe5b5df1651f8298f05b3a14bfe6d221e234e9a5913b42a74391d6b9d')
+sha256sums_x86_64=('1e94e8d91b1bf8643e3c9cdf07b64fa36409d6d6003ed70a9073d9506034c8ed')
+sha256sums_aarch64=('8fe9ba9d82bc739cc248ddae25ed7ac98b8ce169c59bb3ddee8383385b5ff41a')
 
 
 package() {
