@@ -1,6 +1,6 @@
 pkgbase = wacli-bin
 	pkgdesc = WhatsApp CLI
-	pkgver = 0.30.2
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/openclaw/wacli
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = wacli-bin
 	provides = wacli
 	conflicts = wacli
 	options = !strip
-	source_x86_64 = wacli-x86_64-0.30.2.tgz::https://github.com/openclaw/wacli/releases/download/v0.30.2/wacli_0.30.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = ed26391b6f7629e953e608c9243eff142f86c3fce0c2c5533afb673637cb60f3
-	source_aarch64 = wacli-aarch64-0.30.2.tgz::https://github.com/openclaw/wacli/releases/download/v0.30.2/wacli_0.30.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9f97760b4b1774a4e71f288935a4ca9c273d3dfe4532d3061a9fa00abfa2d0c6
+	source_x86_64 = wacli-x86_64-0.31.0.tgz::https://github.com/openclaw/wacli/releases/download/v0.31.0/wacli_0.31.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = fc6cda6e09caa11512effd121388ea5395c5d54a748c0798a4dbe4704a83260d
+	source_aarch64 = wacli-aarch64-0.31.0.tgz::https://github.com/openclaw/wacli/releases/download/v0.31.0/wacli_0.31.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0ab1108db10bb32c0e4e2d92766e4914b99958c634c2baa0276531f1aad4ec23
 
 pkgname = wacli-bin
