@@ -1,18 +1,18 @@
 pkgbase = evernote2md-bin
 	pkgdesc = Convert Evernote .enex export files to Markdown (prebuilt)
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://github.com/wormi4ok/evernote2md
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = evernote2md=0.23.1
+	provides = evernote2md=0.23.2
 	conflicts = evernote2md
-	source = evernote2md-0.23.1-LICENCE::https://raw.githubusercontent.com/wormi4ok/evernote2md/v0.23.1/LICENCE
+	source = evernote2md-0.23.2-LICENCE::https://raw.githubusercontent.com/wormi4ok/evernote2md/v0.23.2/LICENCE
 	sha256sums = a32aff4094dbc9bc1eb15452b5312032f28490e3a0ed1310f199583b80ebfbc0
-	source_x86_64 = https://github.com/wormi4ok/evernote2md/releases/download/v0.23.1/evernote2md_0.23.1_Linux_amd64.tar.gz
-	sha256sums_x86_64 = 2bb02c4df5d6911ffd728e001fbdc8049e0093c8ffe4478e159bd1bce248328f
-	source_aarch64 = https://github.com/wormi4ok/evernote2md/releases/download/v0.23.1/evernote2md_0.23.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = f030700f76603da153f21fd9510085f1181de2f0ac69862b51e15c3810e1d908
+	source_x86_64 = https://github.com/wormi4ok/evernote2md/releases/download/v0.23.2/evernote2md_0.23.2_Linux_amd64.tar.gz
+	sha256sums_x86_64 = a9a0f8f0f9936a9eed123830b7bfe7ce36d7698e62ba7365025d8143e0288b1e
+	source_aarch64 = https://github.com/wormi4ok/evernote2md/releases/download/v0.23.2/evernote2md_0.23.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 2d276b20baf59592c3bc9001775b999c03fc90de07a9ba1f8b88e19286874ac1
 
 pkgname = evernote2md-bin
