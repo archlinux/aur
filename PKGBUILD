@@ -1,8 +1,8 @@
 # Maintainer: Arnob90 <arnob8066@gmail.com>
 pkgname=youtube-subtitle-extractor
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Download YouTube subtitles (json3) and print them as plaintext."
+pkgdesc="Download YouTube subtitles"
 arch=("any")
 url="https://github.com/Arnob90/youtube-subtitle-extractor"
 license=("MIT")
