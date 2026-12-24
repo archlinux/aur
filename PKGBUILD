@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kubectl-cost-bin
-pkgver=0.6.7
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="kubectl plugin that shows the cost of Kubernetes workloads"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kubectl-cost-linux-amd64.tar.gz")
-sha256sums_x86_64=('a2163ae18fcea5c4fc29e6b45350f62dd1818a2f3e9aa88c7ac3549516ab6e36')
+sha256sums_x86_64=('4d608b38b2e43a5b17c114972ec622ad9746931623e7cef3e50355eba40a1b73')
 
 package() {
   install -Dm755 "kubectl-cost" "${pkgdir}/usr/bin/kubectl-cost"
