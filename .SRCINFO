@@ -1,6 +1,6 @@
 pkgbase = r-spicyr
 	pkgdesc = Test Changes in the Co-Localisation of Cell Types Between Groups of Patients
-	pkgver = 2.0.3
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://bioconductor.org/packages/spicyR
 	arch = x86_64
@@ -33,8 +33,8 @@ pkgbase = r-spicyr
 	optdepends = r-spatstat.geom
 	optdepends = r-summarizedexperiment
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/spicyR_2.0.3.tar.gz
-	md5sums = 390cb7d25f693969b797d5efbc8227fe
-	b2sums = 5abde6ed884fbe032c607dd336de56c716f63b00f944ce2fd7d9b9893c2bccfe853b937e998ae3cac509d784729fc989fc810fed6b696a6f82be1ec0c5e0a23c
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/spicyR_2.0.7.tar.gz
+	md5sums = a79e5d53823daa38f928404866dbff1d
+	b2sums = 1bdc170a88a3a027309c6218e2c7d9b07dea644bbac83ba87967ea6e09e4654d3f7da9c831ff0174e7a5ae840fb8b272cf3295170294952f30b67c16c2da05d2
 
 pkgname = r-spicyr
