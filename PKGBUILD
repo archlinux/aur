@@ -1,7 +1,7 @@
 # Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
 # Contributor: Samuel Bachmann <samuel.bachmann@gmail.com> (upstream developer)
 pkgname=dropshade
-pkgver=0.17.0 # x-release-please-version
+pkgver=0.17.2
 pkgrel=1
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ options=('!debug' '!lto')
 validpgpkeys=('D8EEAF75CF91C1CE7DCD8375D437AC798AE737C2')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.sig::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.sig")
-sha256sums=('5f2a9c98c6980d1291cbabb208145df7fe71bae0f0bb196db934ad4180efdc04'
+sha256sums=('dc7ca2b3b93341484a329ac61f22e3a02c2ee54a66d01844e50832b6dc96f4f2'
             'SKIP')
 
 prepare() {
