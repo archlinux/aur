@@ -1,6 +1,6 @@
 pkgbase = plainva
 	pkgdesc = Obsidian-compatible, local-first editor for plain Markdown vaults
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://plainva.com
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = plainva
 	depends = libjavascriptcoregtk-4.1.so
 	depends = libwebkit2gtk-4.1.so
 	options = !lto
-	source = https://github.com/plainva/plainva/archive/refs/tags/v0.9.3/plainva-0.9.3.tar.gz
-	sha256sums = a814bd942ebe9ea8373dd999c956c54c8c5d872b5b9b20d58dd309dfabaca25c
+	source = https://github.com/plainva/plainva/archive/refs/tags/v0.9.4/plainva-0.9.4.tar.gz
+	sha256sums = 84201f9fdbf115221fce101a2fa241365e3e3bb3a9bb6ae8c793b479ec34b3e6
 
 pkgname = plainva
