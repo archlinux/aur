@@ -1,12 +1,14 @@
 pkgbase = acestep.cpp-bin
 	pkgdesc = Portable C++17 music generation using GGML (ACE-Step 1.5). Text + lyrics in, stereo 48kHz audio out
 	pkgver = 0.0.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ServeurpersoCom/acestep.cpp
 	arch = x86_64
 	license = MIT
 	makedepends = patchelf
-	depends = gcc-libs
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
 	depends = glibc
 	optdepends = cuda: NVIDIA GPU acceleration
 	optdepends = nvidia-utils: NVIDIA GPU acceleration

@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=acestep.cpp-bin
 pkgver=0.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Portable C++17 music generation using GGML (ACE-Step 1.5). Text + lyrics in, stereo 48kHz audio out'
 arch=('x86_64')
 url='https://github.com/ServeurpersoCom/acestep.cpp'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libgomp' 'libstdc++' 'glibc')
 optdepends=(
     'cuda: NVIDIA GPU acceleration'
     'nvidia-utils: NVIDIA GPU acceleration'
