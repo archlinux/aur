@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=karing-bin
-pkgver=1.2.29.3211
+pkgver=1.2.29.3212
 pkgrel=1
 pkgdesc="Simple & Powerful proxy utility, Support routing rules for clash/sing-box"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
 provides=('karing')
 conflicts=('karing' 'karing-git')
 source=("${pkgname}-${pkgver}.deb::https://github.com/KaringX/karing/releases/download/v${pkgver}/karing_${pkgver}_linux_amd64.deb")
-sha256sums=('7460c484c6a0077a018090bb2c317552d8ee503aa383897ed15baf3206ea6f5a')
+sha256sums=('4400da91ccd2f0b4d6e59a57fa717c60117780207344b40c711704e7c81cc21f')
 noextract=("${pkgname}-${pkgver}.deb")
 
 package() {
