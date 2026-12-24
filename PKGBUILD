@@ -2,7 +2,7 @@
 
 pkgbase=ncmdump
 pkgname=("${pkgbase}-cli" "${pkgbase}-gui")
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Convert Netease Cloud Music ncm files to mp3/flac files."
 arch=("x86_64" "aarch64")
@@ -11,7 +11,7 @@ license=("MIT")
 makedepends=("cmake" "cxxopts" "ninja" "nlohmann-json" "pango" "taglib")
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgbase}.desktop")
-sha256sums=('300eafe4a420ed0fb8ac4a4a9416ee3d595459b106871834230b919202a834a6'
+sha256sums=('67edd1183eafec96ca84ddbfebbbf91e3687052b0697fdca4ec86627bb5e9b0d'
             '4d9455ad06b645822a9ab892d94299b365292a9c7207d208efdc85d190f33aff')
 
 prepare() {
