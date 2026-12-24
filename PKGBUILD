@@ -2,7 +2,7 @@
 # Contributor: jkdhn <aur@jkdhn.me>
 
 pkgname=weasis-bin
-pkgver=4.8.1
+pkgver=4.8.2
 pkgrel=1
 pkgdesc="Weasis is a free medical DICOM viewer used in healthcare by hospitals, health networks, multicenter research trials, and patients."
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=('!strip' '!emptydirs')
 # source=("https://github.com/nroduit/Weasis/releases/download/v${pkgver}/weasis_${pkgver}-1_amd64.deb")
 source_x86_64=("https://github.com/nroduit/Weasis/releases/download/v${pkgver}/weasis_${pkgver}-1_amd64.deb")
 source_aarch64=("https://github.com/nroduit/Weasis/releases/download/v${pkgver}/weasis_${pkgver}-1_arm64.deb")
-sha512sums_x86_64=('e4a5570c35b4387aa335b9f54bed595d02cac3f8f1300d75e3124619424580df599e09cd6d73d61794615530239c774f38128e9c87feaf59060f498a7486837e')
-sha512sums_aarch64=('aa32334c591fcff13e111d577cca161dbbe4241a4afadf9dc6bdad2ce0dbc05c72ded55da103bb1475f0fbe50c5fbdbcc183e0b0d46ef7d34e101f5a912bbbdb')
+sha512sums_x86_64=('4af8e78d47c53ae3730ca0752afa4be4a231653b6a7ecfb45bf2276bb969f37ece2cbde0c335223bd4bfb56b23fd7e7bb13075773c985e2a28defd128b17117e')
+sha512sums_aarch64=('66ba461e3d2614027e8ce357bf5f4d4219be0c61903a6d7b3ab366239516cfe9f4d827ba26606a79fa1bc071d83bfe6d825f333005a8a48efdab31b5a1dd8bb4')
 
 package(){
         tar --zstd -xC "${pkgdir}" -f data.tar.zst
