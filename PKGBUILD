@@ -4,8 +4,8 @@
 # 应用整体安装在独立 /opt 前缀，命令名 kimi-code，与国内版可并存。
 
 pkgname=kimi-code-intl-bin
-pkgver=1.7.1
-pkgrel=2
+pkgver=1.8.0
+pkgrel=1
 _appname='Kimi Code'
 _prefix='/opt/kimi-code-intl'
 pkgdesc='Kimi Code Desktop, international build pinned to the global API'
@@ -45,7 +45,7 @@ source=(
 )
 noextract=("KimiCode-${pkgver}-linux-amd64.deb")
 sha256sums=(
-  '2e2ee281cecc46fd0728c9e14afca49008fac783761742f39c11e5d36a307bf2'
+  'f003a236b22a119b0f0c1516701390fb02c6a903526842a55d18fe00e50169f9'
   '69695bbab1689b0afe5e277e7007fc234a357df833917dbceeb50cc29f2290e3'
   'c33b7ade90a82ea460cecc733cbdfedd8fd59e5ddc8cb01474a4c69f2a99d2c2'
   'c2ce2c7e3267701aa192cae428bf9aebb356402c5bb04131c1d89a361d5f1457'
