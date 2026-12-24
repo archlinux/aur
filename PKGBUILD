@@ -14,7 +14,7 @@
 : ${_sccache:=}
 
 pkgname=niri-git
-pkgver=26.04.r43.g7f26c3e
+pkgver=26.04.r395.g7ad955d
 pkgrel=2
 pkgdesc="Scrollable-tiling Wayland compositor"
 arch=(x86_64 aarch64)
@@ -33,7 +33,7 @@ optdepends=('fuzzel: application launcher similar to rofi drun mode'
             'xdg-desktop-portal-gnome: screencasting support'
             'gnome-keyring: implements the secret portal, for certain apps to work'
             'polkit-gnome: when apps need to ask for root permissions')
-provides=("${pkgname%-git}=${pkgver}")
+provides=("${pkgname%-git}=${pkgver}" wayland-compositor)
 conflicts=("${pkgname%-git}-bin" "${pkgname%-git}")
 options=(!debug !lto !strip)
 source=("${pkgname%-git}::git+$url.git")
