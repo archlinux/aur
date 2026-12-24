@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=韵声
+Name[zh_CN]=韵声
+Name[en]=Yunn
+GenericName=Music Player
+GenericName[zh_CN]=音乐播放器
+Comment=韵声 Yunn 自托管音乐系统的桌面客户端
+Comment[en]=Desktop client for the self-hosted Yunn music system
+Exec=yunn-desktop %U
+Icon=tech.yunn.desktop
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=tech.yunn.desktop
