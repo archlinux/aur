@@ -1,7 +1,7 @@
 pkgbase = cryptpad
 	pkgdesc = Realtime collaborative visual editor with zero knowledge server
 	pkgver = 2026.10.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cryptpad/cryptpad
 	install = cryptpad.install
 	arch = x86_64

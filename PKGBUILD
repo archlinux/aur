@@ -6,7 +6,7 @@
 
 pkgname=cryptpad
 pkgver=2026.10.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Realtime collaborative visual editor with zero knowledge server"
 arch=(x86_64 aarch64)
 url="https://github.com/$pkgname/$pkgname"
@@ -123,11 +123,13 @@ package() {
   cp -Rt "$pkgdir/usr/share/webapps/$pkgname" customize.dist lib node_modules scripts src www
 
   # The configuration in /etc/webapps/cryptpad. config.js is upstream's example with the data in
-  # /var/lib/cryptpad, the log files in /var/log/cryptpad and the log in the journal as well. The seds
-  # here write into the package, so the sources stay upstream's when package() runs again.
+  # /var/lib/cryptpad, the log files in /var/log/cryptpad, the log in the journal as well, and the
+  # package as the installMethod, which the server's telemetry names to upstream. The seds here write
+  # into the package, so the sources stay upstream's when package() runs again.
   sed -e "s|\(Path: '\)\./|\1/var/lib/cryptpad/|" \
     -e "s|'/var/lib/cryptpad/data/logs'|'/var/log/$pkgname'|" \
     -e "s|logToStdout: false|logToStdout: true|" \
+    -e "s|installMethod: 'unspecified'|installMethod: 'archlinux-aur'|" \
     config/config.example.js | install -Dm 644 /dev/stdin "${pkgdir}/etc/webapps/$pkgname/config.js"
   # infra.js has the addresses, ports and nodes of the server, split from config.js in 2026.10.0.
   # Without it, CryptPad would load infra.example.js from the configuration folder, which isn't there.
