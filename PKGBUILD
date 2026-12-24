@@ -55,6 +55,8 @@ package() {
 
   install -Dm755 "target/release/chwd" "$pkgdir/usr/bin/chwd"
   install -Dm755 scripts/chwd "$pkgdir"/var/lib/chwd/scripts/chwd
+  install -Dm644 scripts/95-chwd-nvidia.hook "$pkgdir/usr/share/libalpm/hooks/95-chwd-nvidia.hook"
+  install -Dm755 scripts/chwd-nvidia "$pkgdir/usr/share/libalpm/scripts/chwd-nvidia"
 
   local out_dir
   out_dir=$(dirname "$(find target/release/build -path '*/chwd*/out/chwd.bash' -print -quit)")
