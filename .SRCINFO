@@ -1,6 +1,6 @@
 pkgbase = rqlite-bin
 	pkgdesc = A lightweight, distributed relational database, which uses SQLite as its storage engine
-	pkgver = 10.10.2
+	pkgver = 10.11.0
 	pkgrel = 1
 	url = https://github.com/rqlite/rqlite
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = rqlite-bin
 	provides = rqlited
 	conflicts = rqlite
 	conflicts = rqlite-git
-	source = LICENSE-10.10.2::https://raw.githubusercontent.com/rqlite/rqlite/v10.10.2/LICENSE
-	source = README-10.10.2.md::https://raw.githubusercontent.com/rqlite/rqlite/v10.10.2/README.md
+	source = LICENSE-10.11.0::https://raw.githubusercontent.com/rqlite/rqlite/v10.11.0/LICENSE
+	source = README-10.11.0.md::https://raw.githubusercontent.com/rqlite/rqlite/v10.11.0/README.md
 	sha256sums = eebaac1ed2a0deece5e8ea39c679bd2c8813aa8da3ec95cdda953b95ce349629
 	sha256sums = dc7b0efea3e1a97f5ffdf1e6a0f6acdf46dfa59d8943bb3a1120e92263a0b901
-	source_x86_64 = https://github.com/rqlite/rqlite/releases/download/v10.10.2/rqlite-v10.10.2-linux-amd64.tar.gz
-	sha256sums_x86_64 = c7b8611d14214054c95f444ab7ea3abf645ade0283b7a4a49824e3ff9a4e8ece
+	source_x86_64 = https://github.com/rqlite/rqlite/releases/download/v10.11.0/rqlite-v10.11.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 07bf56fb47df115e3489be58e1d3e56ca05c2e70d2f7d336ea36a42ab4ebe132
 
 pkgname = rqlite-bin
