@@ -1,7 +1,7 @@
 pkgbase = irori-bin
 	pkgdesc = Every game you own, around one fire - native game launcher
 	pkgver = 1.6.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://irori.app
 	arch = x86_64
 	arch = aarch64
@@ -25,9 +25,9 @@ pkgbase = irori-bin
 	noextract = Irori-1.6.8-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = Irori-1.6.8-x86_64.AppImage::https://github.com/irori-app/irori/releases/download/v1.6.8/Irori-1.6.8-x86_64.AppImage
+	source_x86_64 = https://github.com/irori-app/irori/releases/download/v1.6.8/Irori-1.6.8-x86_64.AppImage
 	sha256sums_x86_64 = ac24b1e9b82a4b4ad8f5498eb76b0ceca00b0e3ba8fa19d2584d3880574317f3
-	source_aarch64 = Irori-1.6.8-aarch64.AppImage::https://github.com/irori-app/irori/releases/download/v1.6.8/Irori-1.6.8-aarch64.AppImage
+	source_aarch64 = https://github.com/irori-app/irori/releases/download/v1.6.8/Irori-1.6.8-aarch64.AppImage
 	sha256sums_aarch64 = efc2688b8b802278e4bed41b2697a0b7b230e26a8b0d0768b4a63ef6d27d89ce
 
 pkgname = irori-bin
