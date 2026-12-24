@@ -1,23 +1,33 @@
 # Maintainer: le0nxx <le0nxx@users.noreply.github.com>
+# Maintainer: AlphaJack <alphajack at tuta dot io>
+
 pkgname=larpcity-bin
 _pkgbase=larpcity
-pkgver=1.3.1rc4
-pkgrel=2
+pkgver=1.4rc3
+pkgrel=1
 pkgdesc='Xbox Series compatibility layer that runs the title through Wine/Proton (LarpCity, Linux/Proton build)'
 arch=('x86_64')
 url='https://larpcity.xyz'
 license=('GPL-3.0-or-later')
-depends=('bash' 'hicolor-icon-theme' 'umu-launcher' 'winetricks' 'cabextract')
-optdepends=('mangohud: FPS/CPU/GPU overlay, enabled with MANGOHUD=1')
+depends=('bash' 'hicolor-icon-theme' 'umu-launcher' 'vulkan-driver' 'winetricks' 'cabextract' 'python' 'python-pyqt6')
+optdepends=(
+  'proton-ge-custom-bin>=1:GE_Proton11_16: Proton runtime (alternatively Proton Experimental from Steam)'
+  'mangohud: FPS/CPU/GPU overlay, enabled with MANGOHUD=1'
+  'xdg-utils: open folders from larpcity-config'
+)
 provides=("$_pkgbase")
 conflicts=("$_pkgbase" "$_pkgbase-git")
 options=(!strip !debug)
 
-_tag='v1.3.1-linux-rc.4'
-_zip="larp-${_tag}-linux-FULL.zip"
+# pkgver 1.4rc3 -> tag v1.4-rc.3, asset larp-v1.4-linux-rc.3-linux-FULL.zip
+_ver=${pkgver%%rc*}
+_rc=${pkgver#"$_ver"}
+_rc=${_rc:+-rc.${_rc#rc}}
+_tag="v${_ver}${_rc}"
+_zip="larp-v${_ver}-linux${_rc}-linux-FULL.zip"
 
 source=(
-  "$_zip::https://github.com/larpcity/larp/releases/download/$_tag/$_zip"
+  "$_zip::https://git.larpcity.xyz/larpcity/larp/releases/download/$_tag/$_zip"
   'larpcity.sh'
   'larpcity-config.py'
   'larpcity.desktop'
@@ -26,7 +36,7 @@ source=(
   'larpcity-256.png'
 )
 sha256sums=(
-  '563c92d63fa9481085730c0edcd50ebd93394a82161132ee13f04791655cb1ef'
+  '64575c5360f0e36368c69114643c394faf5f88088a3dbe25aa0573cc6a3f3bec'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -39,6 +49,8 @@ package() {
   install -dm755 "$pkgdir/opt/$_pkgbase"
   bsdtar -xf "$srcdir/$_zip" -C "$pkgdir/opt/$_pkgbase" --strip-components=1
 
+  # the zip ships group-writable files
+  chmod -R go-w "$pkgdir/opt/$_pkgbase"
   chmod 755 "$pkgdir/opt/$_pkgbase/linux/"*.sh
   chmod 644 "$pkgdir/opt/$_pkgbase/linux/config.example.env"
 
