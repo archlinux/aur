@@ -16,13 +16,16 @@
 # versioned, owned by pacman, and reproducible from a fixed source.
 pkgname=odytty
 pkgver=0.17.6
-pkgrel=1
+pkgrel=2
 pkgdesc="GPU-rendered Rust terminal emulator with an Odyssey visual identity"
 arch=('x86_64')
 url="https://github.com/ghreprimand/odytty"
 license=('GPL-3.0-only')
 depends=('fontconfig' 'freetype2' 'vulkan-icd-loader' 'libxkbcommon' 'libxkbcommon-x11' 'hicolor-icon-theme')
 makedepends=('cargo')
+# makepkg's default lto option adds -flto=auto to CFLAGS, compiling ring's C
+# objects as GCC LTO bytecode that Rust's linker cannot resolve.
+options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ghreprimand/odytty/releases/download/v$pkgver/odytty-$pkgver.tar.gz")
 # Replaced with the real checksum by `updpkgsums` before each AUR publish.
 sha256sums=('770120e62bd8744134e975c3143f32a6843ef404e7c3cf77bfaec9a174240a6c')
