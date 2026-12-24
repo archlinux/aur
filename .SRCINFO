@@ -1,7 +1,7 @@
 pkgbase = crypt-desktop-bin
 	pkgdesc = Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI
 	pkgver = 0.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://anoma.ly/crypt/
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = crypt-desktop-bin
 	depends = dbus
 	depends = fontconfig
 	depends = freetype2
-	depends = gcc-libs
+	depends = libgcc
 	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libglvnd

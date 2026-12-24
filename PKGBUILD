@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=crypt-desktop-bin
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI"
 arch=('x86_64' 'aarch64')
 url="https://anoma.ly/crypt/"
@@ -11,7 +11,7 @@ license=('unknown')
 # Arch's `openssl` is OpenSSL 4; the client links libssl.so.3/libcrypto.so.3, which `openssl-3` provides.
 # libvulkan and libglvnd are dlopened by wgpu: Vulkan first, OpenGL/EGL as fallback. libx11 is dlopened
 # by the window backend; without it the X11 path fails to open a window.
-depends=('dbus' 'fontconfig' 'freetype2' 'gcc-libs' 'harfbuzz' 'hicolor-icon-theme' 'libglvnd'
+depends=('dbus' 'fontconfig' 'freetype2' 'libgcc' 'harfbuzz' 'hicolor-icon-theme' 'libglvnd'
          'libx11' 'libxcb' 'libxkbcommon' 'openssl-3' 'sqlite' 'vulkan-icd-loader' 'wayland'
          'xdg-utils')
 optdepends=('mesa: OpenGL fallback and software rendering'
