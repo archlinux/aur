@@ -1,7 +1,7 @@
 pkgbase = capsimage-git
 	pkgdesc = SPS Decoder Library
 	pkgver = 5.1.r8.g502015b
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.kryoflux.com/
 	arch = aarch64
 	arch = armv7h
@@ -9,10 +9,11 @@ pkgbase = capsimage-git
 	arch = i686
 	arch = pentium4
 	arch = x86_64
-	license = custom
+	license = LicenseRef-MAME
 	makedepends = cmake
 	makedepends = git
-	depends = gcc-libs
+	makedepends = libgcc
+	makedepends = libstdc++
 	depends = glibc
 	provides = capsimage=5.1.r8.g502015b
 	provides = libcapsimage.so
@@ -21,3 +22,6 @@ pkgbase = capsimage-git
 	b2sums = SKIP
 
 pkgname = capsimage-git
+	depends = glibc
+	depends = libgcc_s.so
+	depends = libstdc++.so
