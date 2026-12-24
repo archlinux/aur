@@ -1,0 +1,6 @@
+*
+!.gitignore
+!meshctld-system.service
+!meshctld-user.service
+!PKGBUILD
+!.SRCINFO

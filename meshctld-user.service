@@ -1,0 +1,15 @@
+[Unit]
+Description=meshctl, a lean control panel for your mesh radios
+Documentation=https://meshctl.ogarcia.me
+
+[Service]
+Type=simple
+# What it knows, in ~/.local/state/meshctl.
+Environment=MESHCTL_DATA=%S/meshctl
+ExecStart=/usr/bin/meshctld
+Restart=on-failure
+StateDirectory=meshctl
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

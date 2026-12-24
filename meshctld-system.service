@@ -1,0 +1,31 @@
+[Unit]
+Description=meshctl, a lean control panel for your mesh radios
+Documentation=https://meshctl.ogarcia.me
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=MESHCTL_DATA=/var/lib/meshctl
+ExecStart=/usr/bin/meshctld
+Restart=on-failure
+
+# A user of its own, made as it starts, in uucp for a radio on USB.
+DynamicUser=yes
+SupplementaryGroups=uucp
+StateDirectory=meshctl
+WorkingDirectory=/var/lib/meshctl
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

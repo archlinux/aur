@@ -1,0 +1,38 @@
+pkgbase = meshctl
+	pkgdesc = A lean control panel for your mesh radios
+	pkgver = 0.25.0
+	pkgrel = 1
+	url = https://meshctl.ogarcia.me
+	arch = aarch64
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = binaryen
+	makedepends = cargo
+	makedepends = git
+	makedepends = rust-wasm
+	makedepends = trunk
+	makedepends = wasm-bindgen
+	depends = gcc-libs
+	depends = glibc
+	options = !lto
+	options = !debug
+	source = git+https://github.com/ogarcia/meshctl.git#tag=0.25.0
+	source = meshctld-system.service
+	source = meshctld-user.service
+	b2sums = 6d8f8587bb3c8107cdec42df300e6607d2b44ca2665f4751c1e553f6b902d9501e7767fa52fbacc9ecfac81f9c19f9919bea98ff3785cc9b35364a3e0009b0ca
+	b2sums = 1daa7b67fa3eaf27c361ca0930627cd08a26211872310672977c4749fdad36035c75bd2d0ac31babe37ed50a5f223054121158b03336d58f930d53f08a1da467
+	b2sums = 787786f5c377b8291eec8172dc64fe9ab542eda6dced233a0a37cbd6afa5f516d455e1503cd59c44208be04194eb314c0ef9528e3b191a9be62f296fcaa31595
+
+pkgname = meshctl
+	pkgdesc = Command line for meshctl, through the API of its daemon
+	optdepends = meshctld: the daemon, on this machine
+
+pkgname = meshctld
+	pkgdesc = A lean control panel for your mesh radios: the daemon, with its panel
+	optdepends = meshctl: its command line
+
+pkgname = meshctl-fake-meshtastic
+	pkgdesc = A pretend Meshtastic radio, to work on meshctl without one
+
+pkgname = meshctl-fake-meshcore
+	pkgdesc = A pretend MeshCore companion radio, to work on meshctl without one
