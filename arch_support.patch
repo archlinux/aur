@@ -1,0 +1,42 @@
+--- a/sail-core/src/main/java/ai/singlr/sail/engine/SailPaths.java
++++ b/sail-core/src/main/java/ai/singlr/sail/engine/SailPaths.java
+@@ -429,7 +429,7 @@ public final class SailPaths {
+   }
+ 
+   /** Where {@code install.sh} puts sail and {@code sail upgrade} replaces it. */
+-  public static final Path INSTALLED_BINARY = Path.of("/usr/local/bin/sail");
++  public static final Path INSTALLED_BINARY = Path.of("/usr/bin/sail");
+ 
+   /**
+    * The installed sail binary, resolved as {@link #binaryPath()} is: the one path host state — the
+--- a/sail-infra/src/main/java/ai/singlr/sail/engine/AuthorizedKeysRenderer.java
++++ b/sail-infra/src/main/java/ai/singlr/sail/engine/AuthorizedKeysRenderer.java
+@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
+  * must then fail, not open the door for whoever holds the name.
+  *
+  * <pre>{@code
+- * command="/usr/local/bin/sail _gateway --fde-id fde_01J...",restrict ssh-ed25519 AAAA... uday@laptop
++ * command="/usr/bin/sail _gateway --fde-id fde_01J...",restrict ssh-ed25519 AAAA... uday@laptop
+  * }</pre>
+  *
+  * <p>The id is interpolated inside the {@code command="..."} quotes, so one containing a quote or
+--- a/sail-infra/src/main/java/ai/singlr/sail/engine/HostDetector.java
++++ b/sail-infra/src/main/java/ai/singlr/sail/engine/HostDetector.java
+@@ -21,6 +21,7 @@ import java.util.Map;
+ public final class HostDetector {
+ 
+   private static final String SUPPORTED_OS = "ubuntu";
++  private static final String SUPPORTED_ALTERNATIVE_OS = "arch";
+   private static final double MIN_VERSION = 24.04;
+ 
+   private final Path osReleasePath;
+@@ -113,6 +114,9 @@ public final class HostDetector {
+   }
+ 
+   static boolean isSupported(String osId, String versionId) {
++    if (SUPPORTED_ALTERNATIVE_OS.equals(osId)) {
++      return true;
++    }
+     if (!SUPPORTED_OS.equals(osId)) {
+       return false;
+     }
