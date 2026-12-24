@@ -1,6 +1,6 @@
 pkgbase = gufo
 	pkgdesc = Fast inference engine for AMD Strix Halo (gfx1151)
-	pkgver = 0.44.0
+	pkgver = 0.45.0
 	pkgrel = 1
 	url = https://github.com/gufo-org/gufo
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = gufo
 	optdepends = xrt-plugin-amdxdna: AMD XDNA NPU offload
 	options = !lto
 	options = !debug
-	source = gufo-0.44.0.tar.gz::https://github.com/gufo-org/gufo/archive/refs/tags/v0.44.0.tar.gz
-	sha256sums = 481c840fff58ec814f7945fbdbb8bdf2705229c3795901bb4a43b41fd0fab5db
+	source = gufo-0.45.0.tar.gz::https://github.com/gufo-org/gufo/archive/refs/tags/v0.45.0.tar.gz
+	sha256sums = e9d217aa4b54591a51d6ae8fec9d43e48b168c85e8dee15d2044ab78f88a55e8
 
 pkgname = gufo
