@@ -1,6 +1,6 @@
 pkgbase = zestkeys
 	pkgdesc = Physically modelled piano, organ, guitar, bass, strings, winds, drums, pad, scat singer, synth and SID instruments (CLAP, VST3, standalone)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestkeys
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = zestkeys
 	optdepends = vst3-host: host for the VST3 plugins
 	options = !lto
 	options = !debug
-	source = zestkeys-0.1.0.tar.gz::https://github.com/lemonxah/zestkeys/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = cda0ab0e999ce2cf053e0441efe1a9217c5741d3e651f69fa6580622c8dc3f56
+	source = zestkeys-0.1.1.tar.gz::https://github.com/lemonxah/zestkeys/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = e37a83ac45624a795dc643c4b0a55ba9ec077c238e5a4988093168183149143c
 
 pkgname = zestkeys

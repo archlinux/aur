@@ -1,6 +1,6 @@
 pkgname=zestkeys
-pkgver=0.1.0
-_tag=v0.1.0
+pkgver=0.1.1
+_tag=v0.1.1
 pkgrel=1
 pkgdesc="Physically modelled piano, organ, guitar, bass, strings, winds, drums, pad, scat singer, synth and SID instruments (CLAP, VST3, standalone)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ optdepends=(
 )
 makedepends=('cargo' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('cda0ab0e999ce2cf053e0441efe1a9217c5741d3e651f69fa6580622c8dc3f56')
+sha256sums=('e37a83ac45624a795dc643c4b0a55ba9ec077c238e5a4988093168183149143c')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
