@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-bin
 _pkgname=gemini-desktop-linux
 pkgver=1.28.7
-pkgrel=2
+pkgrel=3
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -14,8 +14,12 @@ optdepends=(
   'bubblewrap: sandboxed local command execution'
   'xdg-desktop-portal: global shortcuts, screen sharing, and Wayland computer control'
   'pipewire: screen sharing and Wayland computer control'
-  'gstreamer: PipeWire screen capture for Wayland computer control'
-  'gst-plugins-good: JPEG encoding for Wayland computer control capture'
+  'gstreamer: Wayland screen sharing and computer control'
+  'python: Wayland screen sharing and Tasks Python tool'
+  'python-gobject: Wayland screen sharing'
+  'gst-plugin-pipewire: Wayland screen sharing'
+  'gst-plugins-base: Wayland screen sharing'
+  'gst-plugins-good: PNG/JPEG encoding for Wayland screen sharing and computer control'
   'libappindicator: tray icon support'
 )
 provides=('gemini-desktop-linux' 'gemini-desktop')
@@ -25,7 +29,7 @@ source=(
   "${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst"
 )
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('bb4f116db79f68f824e09349e360ce439c18292953eee27b9d0af7af9738d891')
+sha256sums=('68bfdf3ab8c0ea313812d46be8b8c09bfa510921106b0449025d18c1b6e79153')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}" usr
