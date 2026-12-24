@@ -1,6 +1,6 @@
 pkgbase = shorin-dux-niri-git
 	pkgdesc = Shorin Dux Shell (DMS) Niri desktop environment (Core Configs & Installer)
-	pkgver = r194.81db471
+	pkgver = r197.7f7a078
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-dux-niri
 	arch = any
