@@ -1,6 +1,6 @@
 pkgbase = xgrep-sast
 	pkgdesc = Fast SAST, secrets, and SCA scanner with Semgrep-compatible rules
-	pkgver = 0.151.0
+	pkgver = 0.152.0
 	pkgrel = 1
 	url = https://mondoo.com/xgrep
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = xgrep-sast
 	license = LicenseRef-Mondoo-Proprietary
 	depends = glibc
 	options = !debug
-	source_x86_64 = xgrep-sast-0.151.0-amd64.tar.gz::https://releases.mondoo.com/xgrep/0.151.0/xgrep_0.151.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7ede07a63b002a5f13f0be15f336ef1910a3eeff7e49ec274fd8a232ef6906bc
-	source_aarch64 = xgrep-sast-0.151.0-arm64.tar.gz::https://releases.mondoo.com/xgrep/0.151.0/xgrep_0.151.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = a9ab2182dfb745bf673cb4c7df0d88d742dec9faf82c9372299ec8d0a7b1c5c8
+	source_x86_64 = xgrep-sast-0.152.0-amd64.tar.gz::https://releases.mondoo.com/xgrep/0.152.0/xgrep_0.152.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = f653d32ae1ea6809e3ce503d5a84384d596dd187e0d939ff73e46922c817702d
+	source_aarch64 = xgrep-sast-0.152.0-arm64.tar.gz::https://releases.mondoo.com/xgrep/0.152.0/xgrep_0.152.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 025b864a8c92f7c7b1dfe3ac58c1f60d3462a5a3718fefd54d546c696a2574aa
 
 pkgname = xgrep-sast
