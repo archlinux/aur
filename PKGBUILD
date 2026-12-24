@@ -3,12 +3,13 @@
 
 pkgname=corplink-rs-git
 _pkgbase=corplink-rs
-pkgver=5.4.r8.g08106b0
+pkgver=5.7.r0.gb8c18bd
 pkgrel=1
 pkgdesc='Corplink client written in Rust'
 arch=('i686' 'x86_64')
 url='https://github.com/PinkD/corplink-rs'
 license=('GPL-2.0-only')
+depends=('openssl')
 makedepends=('cargo' 'go' 'clang' 'git')
 conflicts=('corplink-rs')
 source=(
