@@ -12,7 +12,7 @@
 # 构建时向 package.json 写入 allowScripts 放行这两个包，避免得到缺 .node 的包。
 
 pkgname=tarobird
-pkgver=1.11.6
+pkgver=1.14.1
 pkgrel=1
 pkgdesc='TaroBird — self-hosted agentic development environment with a chat-style web client (headless host)'
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ source=(
   'tarobird-launch.sh'
 )
 sha256sums=(
-  '619367dade003323b7c8158f5f1b72cf669f08ea3e32d4b680175b69147ac2cb'
+  '88f3df1a652445f5fe921edd3d5a06234d101e6ed84a1239100c46dd53900e44'
   620f935031473c76e624301157227c2c5c8bd9151ceb5cc61058e8854fe82fa4
   be2c5296fc7e405c34ccf62e1adb505ef693d7fbc851acd8eab26e745781bc69
   ada7c65d27fed5cfab459ca85bdf342e1c21b182792d5a738db62239354b6700
