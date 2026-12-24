@@ -1,6 +1,6 @@
 pkgbase = qoder-cn
 	pkgdesc = Qoder CN desktop app, an agentic coding workbench from Alibaba
-	pkgver = 0.6.11
+	pkgver = 0.6.12
 	pkgrel = 1
 	url = https://qoder.cn/
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = qoder-cn
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray icon support
 	conflicts = qoder-cn-bin
-	noextract = Qoder-CN-linux-0.6.11-amd64.deb
-	noextract = Qoder-CN-linux-0.6.11-arm64.deb
+	noextract = Qoder-CN-linux-0.6.12-amd64.deb
+	noextract = Qoder-CN-linux-0.6.12-arm64.deb
 	options = !strip
-	source_x86_64 = Qoder-CN-linux-0.6.11-amd64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/0.6.11/Qoder-CN-linux-amd64.deb
-	sha256sums_x86_64 = d35041f7a641e5938dd3c38078b352aed9079206fe3046a094ee924f89499aa9
-	source_aarch64 = Qoder-CN-linux-0.6.11-arm64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/0.6.11/Qoder-CN-linux-arm64.deb
-	sha256sums_aarch64 = 603b47d247f883c7e416e5bc9eff73bafb41f75419b32c0d43973c5c0461c440
+	source_x86_64 = Qoder-CN-linux-0.6.12-amd64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/0.6.12/Qoder-CN-linux-amd64.deb
+	sha256sums_x86_64 = c9d4ce29fca3af5f2df94b83ef149b479254a8654fa7801004334e0b6da1668f
+	source_aarch64 = Qoder-CN-linux-0.6.12-arm64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/0.6.12/Qoder-CN-linux-arm64.deb
+	sha256sums_aarch64 = 42efe9d5a4319913d3952fbd2eab0c76905399543bc6bb42814bbd5d78e463a6
 
 pkgname = qoder-cn
