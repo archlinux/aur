@@ -1,0 +1,89 @@
+--- a/package.json
++++ b/package.json
+@@ -156,5 +156,4 @@
+     "chrome-remote-interface": "^0.33.0",
+     "detect-libc": "^2.1.2",
+-    "foundry-local-sdk": "2.2.1",
+     "http-proxy-agent": "^7.0.0",
+     "https-proxy-agent": "^7.0.2",
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -135,5 +135,4 @@
+   esbuild@0.27.2: true
+   esbuild@0.28.1: true
+-  foundry-local-sdk@2.2.1: true
+   fsevents@1.2.13: true
+   fsevents@2.3.2: true
+@@ -167,5 +166,3 @@
+   '@vscode/extension-telemetry':
+     dependencies:
+       '@microsoft/applicationinsights-common': ^3.3.4
+-patchedDependencies:
+-  foundry-local-sdk: build/npm/patches/foundry-local-sdk.patch
+--- a/build/gulpfile.vscode.ts
++++ b/build/gulpfile.vscode.ts
+@@ -31,5 +31,4 @@
+ import { ensureOSProxyResolverPlatformPackage, getOSProxyResolverExcludeFilter, getOSProxyResolverPlatformFiles } from './lib/osProxyResolver.ts';
+ import { readAgentSdkResults } from './agent-sdk/common.ts';
+-import { readDictationRuntimeResults } from './dictation-runtime/common.ts';
+ import { promisify } from 'util';
+ import globCallback from 'glob';
+@@ -110,14 +109,4 @@
+ }
+ 
+-// foundry-local-sdk (on-device chat dictation) loads its N-API addons and shared
+-// libraries from the per-user runtime cache. Exclude the package's native files,
+-// which may require a newer glibc than VS Code's supported maximum.
+-function getFoundryLocalExcludeFilter(): string[] {
+-	return [
+-		'**',
+-		'!**/foundry-local-sdk/prebuilds/**',
+-	];
+-}
+-
+ function packageTask(platform: string, arch: string, sourceFolderName: string, destinationFolderName: string, _opts?: { stats?: boolean }) {
+ 	const destination = path.join(path.dirname(root), destinationFolderName);
+@@ -199,11 +188,4 @@
+ 					json.agentSdks = agentSdks;
+ 				}
+-				// Stamp dictationRuntime from the per-platform results file
+-				// produced by `build/dictation-runtime/produce.ts`. Local dev /
+-				// unsupported target: file absent → undefined → not stamped.
+-				const dictationRuntime = readDictationRuntimeResults();
+-				if (dictationRuntime) {
+-					json.dictationRuntime = dictationRuntime;
+-				}
+ 				return json;
+ 			}))
+@@ -239,5 +221,4 @@
+ 		const deps = merge(cleanedDeps, osProxyResolverPlatformPackage)
+ 			.pipe(filter(getRipgrepExcludeFilter(platform, arch), { dot: true }))
+-			.pipe(filter(getFoundryLocalExcludeFilter(), { dot: true }))
+ 			.pipe(filter(getOSProxyResolverExcludeFilter(platform, arch), { dot: true }))
+ 			.pipe(jsFilter)
+--- a/build/next/index.ts
++++ b/build/next/index.ts
+@@ -108,5 +108,4 @@
+ 	'vs/workbench/contrib/debug/node/telemetryApp',
+ 	'vs/platform/files/node/watcher/watcherMain',
+-	'vs/platform/localTranscription/node/localTranscriptionMain',
+ 	'vs/platform/terminal/node/ptyHostMain',
+ 	'vs/platform/agentHost/node/agentHostMain',
+--- a/src/vs/workbench/workbench.desktop.main.ts
++++ b/src/vs/workbench/workbench.desktop.main.ts
+@@ -62,5 +62,5 @@
+ import './services/encryption/electron-browser/encryptionService.js';
+ import './services/imageResize/electron-browser/imageResizeService.js';
+-import './services/localTranscription/electron-browser/localTranscriptionService.js';
++import './services/localTranscription/browser/localTranscriptionService.js';
+ import './services/secrets/electron-browser/secretStorageService.js';
+ import './services/localization/electron-browser/languagePackService.js';
+--- a/src/vs/sessions/sessions.desktop.main.ts
++++ b/src/vs/sessions/sessions.desktop.main.ts
+@@ -110,5 +110,5 @@
+ import '../workbench/services/process/electron-browser/processService.js';
+ import '../workbench/services/power/electron-browser/powerService.js';
+-import '../workbench/services/localTranscription/electron-browser/localTranscriptionService.js';
++import '../workbench/services/localTranscription/browser/localTranscriptionService.js';
+ 
+ import { ILocalGitService } from '../platform/git/common/localGitService.js';

@@ -29,6 +29,7 @@ path = [
     "clipath.patch",
     "fix-webgl-terminal-font.patch",
     "remove-copilot.patch",
+    "remove-foundry-local.patch",
     "remove-msal-broker.patch",
     "remove-vsce-sign.patch",
 ]

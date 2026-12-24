@@ -10,7 +10,7 @@ pkgdesc='The Open Source build of Visual Studio Code (vscode) editor'
 # Important: Remember to check https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites for target node version
 _electron=electron43
 pkgver=1.151.1
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url='https://github.com/microsoft/vscode'
 license=('MIT')
@@ -46,6 +46,7 @@ source=(vscode::"git+https://github.com/microsoft/vscode.git#tag=$pkgver"
         'product_json.diff'
         'clipath.patch'
         'remove-copilot.patch'
+        'remove-foundry-local.patch'
         'remove-msal-broker.patch'
         'remove-vsce-sign.patch'
         # REMOVE IT once Arch updates electron43 to >= 43.8.13.
@@ -58,6 +59,7 @@ sha512sums=('67107e353c1344394790d8b26f38148af089b5deaaf75de0f9d5208cc3ed1b243c6
             'b1aa0d7c5b3e3e8ba1172822d75ea38e90efc431b270e0b4ca9e45bf9c0be0f60922c8618969ef071b5b6dbd9ac9f030294f1bf49bcc28c187b46d113dca63a7'
             'e570b30cd470190aa56596913478d5fb8ba265a0f8c9d1408ea2118612cc69a360cc55e4523c3dc9c65f73e3dea53fc6620c97f6592fb9f86c3aca51ad3d9744'
             '9d00c5f6bdb13d1193407a2095b5bd02487e97866d732967bc2451dc75354cbe3020d9104c91ef8ae0d54eb872c2632bf3daee4c519f75ccc710b2a71011badf'
+            '70bdbdf9c3754178a68fa2315a8c676aab65301210a55477e76497009b4702fcfd7a8765b7d26700f814b9f02fc64bbfbd1c8653149b418f133bbc37cf33298c'
             '5996d5ce43c2b7a1ac16fd97e4eb69cc13b0ec08134f21bb18b38e472c1d76e37125a198947cd40c896ecbd69580070d60a998769c801df06100a1332629fe7d'
             '91aecc4eb0b32892a70e19dc8216bb810133f5730191e48f19fc03398d9efd464b5664f883fdf58df81264a8852ad35fb1a287578c36c5ef08c1685664835a95'
             '3439530090f5b59b56793d0d7c2f039e51f5b9a0df6ff67b4862f9dac68136338f3ca2a38485720e9736019f80f58a0f38b7def8f80a656358b83b1ede7ef2b5'
@@ -127,6 +129,9 @@ prepare() {
   patch -p1 -i "$srcdir/remove-msal-broker.patch"
   rm -f extensions/microsoft-authentication/dist/{libmsalruntime.so,msal-node-runtime.node}
 
+  # On-device dictation requires the Foundry Local native runtime published only to Microsoft's CDN.
+  patch -p1 -i "$srcdir/remove-foundry-local.patch"
+
   # The desktop build doesn't ship the Claude or Codex CLIs (loaded at runtime via product.agentSdks).
   sed -i '/"@anthropic-ai\/claude-agent-sdk":/d; /"@openai\/codex":/d' package.json
 
@@ -186,7 +191,6 @@ prepare() {
 build() {
   cd vscode
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-  export FOUNDRY_LOCAL_SKIP_INSTALL=1
   export npm_config_node_gyp=/usr/lib/node_modules/node-gyp/bin/node-gyp.js
   export pnpm_config_frozen_lockfile=false
   export pnpm_config_pm_on_fail=ignore
