@@ -4,12 +4,12 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen-bin
-pkgver=1.11.1
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus (prebuilt)"
 arch=('x86_64')
 url="https://github.com/ngosen/ibus-ngosen"
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'GPL-2.0-or-later' 'CC-BY-SA-4.0' 'ODC-By-1.0' 'CC0-1.0')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'CC-BY-SA-4.0' 'ODC-By-1.0' 'CC0-1.0')
 depends=('ibus' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'hicolor-icon-theme'
          'glibc' 'gcc-libs' 'libxcb' 'wayland')
 provides=("ibus-ngosen=$pkgver-$pkgrel")
@@ -20,7 +20,7 @@ options=('!debug' '!strip')
 source=("$url/releases/download/ibus-ngosen-$pkgver-$pkgrel/ibus-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 # Unpacked in package(), so nothing from an earlier version in $srcdir gets in.
 noextract=("ibus-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('63cdc6bbecaa4836d2134bfb585b5e975d48079ca536649ad030e6ac50a2fe7c')
+sha256sums=('0f27bc3737adb410d1c00dd4d2f8aee643125fdd6612392c04e8ba3cb076500e')
 
 package() {
     bsdtar -xf "${noextract[0]}" -C "$pkgdir" --exclude .BUILDINFO --exclude .INSTALL --exclude .MTREE --exclude .PKGINFO
