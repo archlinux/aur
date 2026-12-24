@@ -1,6 +1,6 @@
 pkgbase = strax
 	pkgdesc = Lean text editor that starts in under 150 ms
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/rellit/strax
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = strax
 	optdepends = xdg-desktop-portal: open and save dialogs
 	options = !debug
 	options = !lto
-	source = strax-0.5.0.tar.gz::https://github.com/rellit/strax/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = 3562473a78151d068348bb1eb9571aa3cad82177983934bea7de6e3d483c054b
+	source = strax-0.6.0.tar.gz::https://github.com/rellit/strax/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = d81322f0b09a7fe9267a10aa411fe522adf43425691d89df192b064cedad8eb6
 
 pkgname = strax
