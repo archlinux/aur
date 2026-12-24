@@ -2,7 +2,7 @@
 # Contributor: Code Liger <codeliger@protonmail.com>
 
 pkgname=video-compare
-pkgver=20261123
+pkgver=20261224
 pkgrel=1
 pkgdesc="Split screen video comparison tool using FFmpeg and SDL2"
 arch=('x86_64')
@@ -10,7 +10,7 @@ url="https://github.com/pixop/video-compare"
 license=('GPL-2.0-only')
 depends=('ffmpeg' 'sdl2' 'sdl2_ttf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pixop/video-compare/archive/${pkgver}.tar.gz")
-sha256sums=('4318bc4778697ab8d6aaafbee234f537eeec897bccc583297435200efa00a027')
+sha256sums=('106e94cd92d75a5c205914a7a0004eeca733a4909902738867b322ee8041a4b8')
 
 build() {
 	cd "${pkgname}-${pkgver}"
