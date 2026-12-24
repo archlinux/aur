@@ -1,6 +1,6 @@
 pkgbase = recursh-bin
 	pkgdesc = Local encrypted shell history with Indicis search (prebuilt binary)
-	pkgver = 0.0.4
+	pkgver = 0.0.5
 	pkgrel = 1
 	url = https://github.com/jmylchreest/recursh
 	arch = x86_64
@@ -10,12 +10,12 @@ pkgbase = recursh-bin
 	optdepends = zsh: interactive history integration
 	optdepends = keyutils: passphrase session cache
 	optdepends = org.freedesktop.secrets: automatic key storage
-	provides = recursh=0.0.4
+	provides = recursh=0.0.5
 	conflicts = recursh
 	conflicts = recursh-git
 	options = !strip
 	options = !debug
-	source = recursh-0.0.4-x86_64.tar.xz::https://github.com/jmylchreest/recursh/releases/download/v0.0.4/recursh-cli-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums = 4fb597c7e27645e9de20ffffa4508d4dcd0c584076c4cad7242fc8ca16475bd2
+	source = recursh-0.0.5-x86_64.tar.xz::https://github.com/jmylchreest/recursh/releases/download/v0.0.5/recursh-cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums = 77e546fa3b1aef98af7ba2499557a5c9cfb5ab65cccd3b2190930dde59910eca
 
 pkgname = recursh-bin
