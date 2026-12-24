@@ -12,8 +12,8 @@
 # hence the conflicts list.
 
 pkgname=strata-terminal-bin
-_relver=0.2.40
-pkgver=0.1.92
+_relver=0.2.41
+pkgver=0.1.93
 pkgrel=1
 pkgdesc='Strata Terminal: run big AI models locally with an OpenAI/Anthropic-compatible API (prebuilt)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
 )
 noextract=("strata-terminal-${pkgver}-linux-x86_64.tar.gz")
 sha256sums=('949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0'
-            'bf4d707dd44727da0789d29b1146a1c6cbb96d2cb8ae969b940d916c6e0277c5')
+            'eb37a1659b203476f105cb4e023d47969affa92e31d10fe1b9c85b37beecaf59')
 
 package() {
   install -dm755 "${pkgdir}/opt/strata-terminal"
