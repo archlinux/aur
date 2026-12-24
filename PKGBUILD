@@ -1,23 +1,20 @@
 # Maintainer: Surya Vamsi <25237999+suryavamsi6@users.noreply.github.com>
 # AUR recipe: fetches the tagged source archive from GitHub by checksum.
 pkgname=bluet
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Native Bluetooth device manager using the system BlueZ service'
 arch=('x86_64')
-url='https://github.com/suryavamsi6/bluet'
+url='https://github.com/Cog-Works/bluet'
 license=('MIT OR Apache-2.0')
 depends=('bluez' 'dbus' 'fontconfig' 'freetype2' 'gcc-libs' 'glibc' 'libxcb'
          'libxkbcommon' 'libxkbcommon-x11' 'libglvnd' 'libpulse' 'vulkan-icd-loader'
          'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 makedepends=('cargo' 'rust' 'pkg-config' 'desktop-file-utils')
 optdepends=('vulkan-driver: a Vulkan driver for your graphics hardware')
-# Let makepkg strip: the Rust binary carries about 10 MB of symbols it does not
-# need at runtime. The Bun build this replaced needed !strip because its payload
-# lived inside the executable, which no longer applies.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('36327571d239804295fecc1b3ccc2439380c3c95dd677e60aea05e292c4a3a12')
+sha256sums=('b3e1343cbdc0d9edc2b9aa373ca0c659701762e0060d1d252c4496164271b4be')
 
 prepare() {
   cd "$pkgname-$pkgver"

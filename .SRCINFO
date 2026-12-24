@@ -1,8 +1,8 @@
 pkgbase = bluet
 	pkgdesc = Native Bluetooth device manager using the system BlueZ service
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
-	url = https://github.com/suryavamsi6/bluet
+	url = https://github.com/Cog-Works/bluet
 	arch = x86_64
 	license = MIT OR Apache-2.0
 	makedepends = cargo
@@ -28,7 +28,7 @@ pkgbase = bluet
 	depends = libxrandr
 	optdepends = vulkan-driver: a Vulkan driver for your graphics hardware
 	options = !debug
-	source = bluet-1.1.1.tar.gz::https://github.com/suryavamsi6/bluet/archive/v1.1.1.tar.gz
-	sha256sums = 36327571d239804295fecc1b3ccc2439380c3c95dd677e60aea05e292c4a3a12
+	source = bluet-1.1.2.tar.gz::https://github.com/Cog-Works/bluet/archive/v1.1.2.tar.gz
+	sha256sums = b3e1343cbdc0d9edc2b9aa373ca0c659701762e0060d1d252c4496164271b4be
 
 pkgname = bluet
