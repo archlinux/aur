@@ -1,0 +1,14 @@
+pkgbase = pacman-notifier
+	pkgdesc = Pacman update notifier for the system tray (StatusNotifierItem)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/renanbs/pacman-notifier
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	source = pacman-notifier-0.3.0.tar.gz::https://github.com/renanbs/pacman-notifier/archive/v0.3.0.tar.gz
+	sha256sums = d1cf7f4ae82921eb9d47bdb8eedf8dba9db2a86d6dc89f00254c97b65f404fba
+
+pkgname = pacman-notifier
