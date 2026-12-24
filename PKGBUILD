@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=nbmodes-ic8tem-git
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="Modi digitali, by Costantino IC8TEM (precompiled)"
 arch=('x86_64')
