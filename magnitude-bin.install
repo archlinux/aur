@@ -1,0 +1,6 @@
+post_install() {
+  echo "  By default magnitude serve downloads every new release, but cannot install"
+  echo "  it due to permissions. Updates come through the AUR, so it is recommended to"
+  echo "  disable these downloads and save traffic: set \"autoDownloadUpdates\": false"
+  echo "  in ~/.magnitude/config.json."
+}
