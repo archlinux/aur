@@ -3,8 +3,8 @@ function post_install() {
 # The package manager placed every file. These steps load them into the running system, as
 # packaging helpers do where a distribution has them.
 set -e
-# The upgrade's preinstall made this marker, which refuses new sessions. Each call removes it,
-# so an upgrade that dpkg aborts after that preinstall admits sessions again too.
+# The check before an upgrade or a removal made this marker, which refuses new sessions. Each call
+# removes it, also after a step that dpkg aborts.
 rm --force /run/glovebox-upgrade
 # dpkg's configure or rpm's count. dpkg also calls with abort-upgrade, abort-remove or
 # abort-deconfigure after a refused step. No file changed, and a restart would reach the runtime.
@@ -15,10 +15,11 @@ systemd-tmpfiles --create glovebox.conf
 /usr/lib/systemd/systemd-sysctl gb-vmm.conf
 # A set-up host restarts; setup applies the manifests as the token's owner. A fault keeps the
 # package; the failed step prints its error.
-! systemctl is-enabled --quiet glovebox.target || {
+if systemctl is-enabled --quiet glovebox.target; then
   systemctl restart glovebox.target &&
-    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
-} || echo "glovebox: the upgrade did not restart glovebox. Correct the fault, then run: glovebox setup" >&2
+    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup ||
+    echo "glovebox: the new version is installed, but its restart or setup failed: see the error above. To finish, run: glovebox setup" >&2
+fi
 
 }
 
@@ -41,8 +42,8 @@ function post_upgrade() {
 # The package manager placed every file. These steps load them into the running system, as
 # packaging helpers do where a distribution has them.
 set -e
-# The upgrade's preinstall made this marker, which refuses new sessions. Each call removes it,
-# so an upgrade that dpkg aborts after that preinstall admits sessions again too.
+# The check before an upgrade or a removal made this marker, which refuses new sessions. Each call
+# removes it, also after a step that dpkg aborts.
 rm --force /run/glovebox-upgrade
 # dpkg's configure or rpm's count. dpkg also calls with abort-upgrade, abort-remove or
 # abort-deconfigure after a refused step. No file changed, and a restart would reach the runtime.
@@ -53,42 +54,58 @@ systemd-tmpfiles --create glovebox.conf
 /usr/lib/systemd/systemd-sysctl gb-vmm.conf
 # A set-up host restarts; setup applies the manifests as the token's owner. A fault keeps the
 # package; the failed step prints its error.
-! systemctl is-enabled --quiet glovebox.target || {
+if systemctl is-enabled --quiet glovebox.target; then
   systemctl restart glovebox.target &&
-    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup
-} || echo "glovebox: the upgrade did not restart glovebox. Correct the fault, then run: glovebox setup" >&2
+    SUDO_UID=$(stat --format=%u /etc/glovebox/launcher.token 2>/dev/null) /usr/bin/glovebox setup ||
+    echo "glovebox: the new version is installed, but its restart or setup failed: see the error above. To finish, run: glovebox setup" >&2
+fi
 
 }
 
 function pre_install() {
 #!/bin/sh
-# An upgrade replaces the units and the runtime under every session, so it needs none running.
-# gb-rundir@, which each session starts first, refuses to start while the marker below exists,
-# so no session starts while this checks. postinstall.sh and `glovebox setup` remove the marker.
+# An upgrade or a removal takes the units and runtime from under every session, and nothing then
+# ends its workload VM. So each needs no session running. preremove.sh runs this too.
+# gb-rundir@, which each session starts first, refuses to start while the marker below exists.
+# postinstall.sh removes the marker
+# after an upgrade, preremove.sh after a removal, and `glovebox setup` after any other failure.
 # A host without a running systemd, such as a chroot, has no session.
 set -e
 [ -d /run/systemd/system ] || exit 0
 touch /run/glovebox-upgrade
 # A query that fails proves no host idle, so it refuses too.
-active="$(systemctl list-units --no-legend --state=active,activating,reloading,deactivating 'gb-*@*')" &&
-  [ "$active" = "" ] && exit 0
+active="$(systemctl list-units --no-legend --state=active,activating,reloading,deactivating 'gb-*@*')" ||
+  active="unknown: systemctl could not list them"
+[ "$active" != "" ] || exit 0
 rm --force /run/glovebox-upgrade
-echo "glovebox: close all sessions before upgrading" >&2
+# allow-inline-program: a message to a person
+echo "glovebox: close all sessions before upgrading or removing glovebox. Exit each one, or run:
+  kubectl --kubeconfig /usr/lib/glovebox/launcher/launcher.kubeconfig delete pod NAME
+If its units stay, reboot. With dnf, use: dnf remove --noautoremove agent-glovebox
+Still running:
+$active" >&2
 exit 1
 
 }
 
 function pre_remove() {
 #!/bin/sh
-# A removal ends every session and stops the runtime. Every other call keeps both: dpkg passes
-# `remove` for a removal and rpm passes 0. pacman calls this only for a removal, with the old
-# version, which alone holds a dot.
+# A removal is refused while a session runs, and otherwise stops the runtime. Every other call keeps
+# the runtime: dpkg passes `remove` for a removal and rpm passes 0. pacman calls this only for a
+# removal, with the old version, which alone holds a dot.
 set -e
 case "$1" in remove | 0 | *.*) ;; *) exit 0 ;; esac
-systemctl disable glovebox.target
-[ -d /run/systemd/system ] || exit 0
-systemctl stop 'gb-*'
-systemctl stop glovebox.target
+# Sessions must start again after a failure. After a success, no runtime is left to start one.
+trap 'rm --force /run/glovebox-upgrade' EXIT
+# A failure here keeps the package under dpkg and rpm. pacman ignores it, so glovebox.hook refuses.
+sh /usr/lib/glovebox/preinstall.sh
+# A failed stop leaves both units enabled.
+[ ! -d /run/systemd/system ] || systemctl stop 'gb-*' glovebox.target
+# `glovebox setup` enabled both units and made the link. Another kubectl stays.
+systemctl disable glovebox.target glovebox-k3s.service
+if [ "$(readlink /usr/local/bin/kubectl)" = /usr/lib/glovebox-runtime/bin/kubectl ]; then
+  rm /usr/local/bin/kubectl
+fi
 
 }
 
