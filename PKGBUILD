@@ -1,8 +1,8 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-histo-git
-pkgver=0.4.0
-pkgrel=3
+pkgver=0.5.2
+pkgrel=1
 pkgdesc="QSO counter and statistics from ADIF files (WSJT-X), by Costantino IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ic8tem/YA-HISTO"
