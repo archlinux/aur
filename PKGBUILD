@@ -7,8 +7,8 @@
 #   Override source_x86_64 with file:///abs/path/to/<asset> (keeping the sha256) and run makepkg -si.
 
 pkgname=ravel-browser-bin
-_release_ver=0.1.0-nightly.13
-pkgver=0.1.0nightly.13
+_release_ver=0.1.0-nightly.14
+pkgver=0.1.0nightly.14
 pkgrel=1
 pkgdesc="Web browser composed for Linux, built on the independent Ladybird engine (prebuilt)"
 arch=('x86_64')
@@ -44,11 +44,11 @@ optdepends=(
   'mpv: "Play in mpv" page action'
 )
 options=('!strip' '!debug')
-_asset="ravel-browser-bin-0.1.0-nightly.13-x86_64.pkg.tar.zst"
+_asset="ravel-browser-bin-0.1.0-nightly.14-x86_64.pkg.tar.zst"
 source_x86_64=("${_asset}::https://github.com/TheAirick/ravel/releases/download/v${_release_ver}/${_asset}")
 noextract=("${_asset}")
 # Updated for each published GitHub Release via scripts/aur-update.sh.
-sha256sums_x86_64=('a88a2961263f5e97cfcc1f7d8df8306636cc713b767f49399fa6da0b0c64ca66')
+sha256sums_x86_64=('ba40b8122238103cf6c24b09528bdea8a8656e009a98a95ad81643916007e737')
 
 package() {
   bsdtar -xf "${srcdir}/${_asset}" -C "${pkgdir}" usr
