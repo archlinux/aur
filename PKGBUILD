@@ -1,7 +1,7 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium-server
 _pkgname=devinorium
-pkgver=0.129.0
+pkgver=0.130.0
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - server"
 arch=('x86_64')
@@ -11,16 +11,13 @@ options=('!lto')
 depends=('glibc' 'gcc-libs' 'git')
 makedepends=('cargo' 'git' 'unzip' 'zip' 'curl')
 optdepends=('openssh: clone repositories over SSH')
-backup=('etc/devinorium/devinorium.env')
 _flutterver=3.47.7
 source=("devinorium-v$pkgver.tar.gz::https://github.com/justacalico/devinorium/releases/download/v$pkgver/devinorium-v$pkgver-source.tar.gz"
         "flutter_linux_${_flutterver}-stable.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutterver}-stable.tar.xz"
         "devinorium.service"
-        "devinorium.sysusers"
-        "devinorium.env")
-sha256sums=('00f5fb557a1dbe141d5673a1c14ff5d9132a763167e458507fdbd0fa156f22c1'
+        "devinorium.sysusers")
+sha256sums=('c04c77a2d2ac0d00cf706e028beb80582fd3344a51237d6a4e0b239bfdd7b664'
             'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230'
-            'SKIP'
             'SKIP'
             'SKIP')
 
@@ -49,6 +46,5 @@ package() {
   install -Dm755 target/release/devinorium "$pkgdir/usr/bin/devinorium-server"
   install -Dm644 "$srcdir/devinorium.service" "$pkgdir/usr/lib/systemd/system/devinorium.service"
   install -Dm644 "$srcdir/devinorium.sysusers" "$pkgdir/usr/lib/sysusers.d/devinorium.conf"
-  install -Dm600 "$srcdir/devinorium.env" "$pkgdir/etc/devinorium/devinorium.env"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
