@@ -1,6 +1,6 @@
 pkgbase = nginx-ui
 	pkgdesc = Yet another WebUI for Nginx
-	pkgver = 3.3.0
+	pkgver = 3.4.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/0xJacky/nginx-ui
@@ -16,8 +16,8 @@ pkgbase = nginx-ui
 	makedepends = bun
 	makedepends = go
 	backup = etc/nginx-ui/config.ini
-	source = nginx-ui-3.3.0.tar.gz::https://github.com/0xJacky/nginx-ui/archive/refs/tags/v3.3.0.tar.gz
-	sha256sums = 1ff64abaa89e75a0878f9db83e93857af89f203d577958e5a5637a5cbfecfd96
+	source = nginx-ui-3.4.0.tar.gz::https://github.com/0xJacky/nginx-ui/archive/refs/tags/v3.4.0.tar.gz
+	sha256sums = 28f39cf2102ad4b78339ddf06038bd89c75e389907ae64ac1d83a0bc2974d221
 
 pkgname = nginx-ui
 	depends = nginx
