@@ -1,12 +1,13 @@
 pkgbase = liteparse-bin
 	pkgdesc = Fast local document parser for PDF, DOCX, XLSX, PPTX, and images with built-in OCR
 	pkgver = 2.26.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://developers.llamaindex.ai/liteparse/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	optdepends = tesseract-data-eng: English OCR language data
 	optdepends = libreoffice-fresh: DOCX, XLSX, and PPTX document conversion

@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=liteparse-bin
 pkgver=2.26.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast local document parser for PDF, DOCX, XLSX, PPTX, and images with built-in OCR'
 arch=('x86_64' 'aarch64')
 url='https://developers.llamaindex.ai/liteparse/'
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libstdc++' 'glibc')
 optdepends=(
     'tesseract-data-eng: English OCR language data'
     'libreoffice-fresh: DOCX, XLSX, and PPTX document conversion'
