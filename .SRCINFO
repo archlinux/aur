@@ -1,6 +1,6 @@
 pkgbase = python-ansibug
 	pkgdesc = Debug Adapter Protocol for Ansible
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/jborean93/ansibug
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-ansibug
 	depends = ansible-core
 	depends = python-debugpy
 	depends = python-argcomplete
-	source = https://files.pythonhosted.org/packages/source/a/ansibug/ansibug-0.4.0.tar.gz
-	sha256sums = 5b8cb4ca23dbcba2ae120bd6e9156d5e1109e589920f3f99a3fbd6a15deb1925
+	source = https://files.pythonhosted.org/packages/source/a/ansibug/ansibug-0.5.0.tar.gz
+	sha256sums = 2a9d9c0e791f493f4b99fb4061418a3c4dec968465071f367dcc7a93c49080e1
 
 pkgname = python-ansibug
