@@ -1,5 +1,5 @@
 pkgname=dam
-pkgver=0.6.2
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Developer CLI for tracking, snapshotting, and restoring project state"
 arch=('x86_64')
@@ -8,8 +8,8 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('cargo')
 
-source=("$pkgname-$pkgver.tar.gz::https://github.com/OneAM-Labs/dam/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('41544c6c3f0d074088364989f9fb39ab4ef15ce111f9202d284b95d2a3ba00fd')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/OneAM-Labs/dam/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('4126fca3798f5a185b4e961e3bfd2523dd8cfa7d911d2876588887c0aff22c0c')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
