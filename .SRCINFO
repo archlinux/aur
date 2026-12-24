@@ -1,14 +1,15 @@
 pkgbase = clonehero
 	pkgdesc = Clone Hero is a free rhythm game, which can be played with any 5 or 6 button guitar controller, game controllers, or just your standard computer keyboard.
 	pkgver = 1.1.0.6169_final
-	pkgrel = 1
+	pkgrel = 2
 	url = https://clonehero.net/
 	install = clonehero.install
 	arch = x86_64
 	license = LicenseRef-freeware-proprietary
 	depends = alsa-lib
-	depends = gcc-libs
 	depends = gtk3
+	depends = libgcc
+	depends = libstdc++.so
 	optdepends = pulseaudio-alsa: ALSA audio routing for PulseAudio users
 	optdepends = pipewire-alsa: ALSA audio routing for PipeWire users
 	options = !strip
