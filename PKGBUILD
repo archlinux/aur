@@ -1,5 +1,5 @@
 pkgname=pica-desktop-bin
-pkgver=0.2.25
+pkgver=0.2.26
 pkgrel=1
 pkgdesc='Native Magpie and local agent configuration desktop client'
 arch=('x86_64')
@@ -10,7 +10,7 @@ optdepends=('pica: terminal interface')
 provides=('pica-desktop')
 conflicts=('pica-desktop')
 source=("pica-desktop-$pkgver.tar.gz::$url/releases/download/desktop-v$pkgver/pica-desktop-linux-x86_64.tar.gz")
-sha256sums=('ef6750a59efe5fcaa2eb4dd4eaf3ea5ad4a770ecdd9c1085a9785d5d7229f5ae')
+sha256sums=('925df31addfe568a3199969c20fd5e89e31894aeb39a6593bf063de72d442baf')
 
 package() {
     install -Dm755 pica-desktop "$pkgdir/usr/bin/pica-desktop"
