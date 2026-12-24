@@ -1,7 +1,8 @@
 # Maintainer: TwilightMC OSS <https://github.com/BlackCatOfficialytb/TwilightMC-OSS>
 pkgname=twilightmc-bolide-bin
-pkgver=0.7.1~alpha
+pkgver=0.1.0~a8
 pkgrel=1
+epoch=1
 pkgdesc="TwilightMC launcher (Bolide alpha)"
 arch=('x86_64')
 url="https://github.com/BlackCatOfficialytb/TwilightMC-OSS"
@@ -10,7 +11,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'alsa-lib' 'dbus')
 provides=('twilightmc' 'twilightmc-bin')
 conflicts=('twilightmc' 'twilightmc-bin')
 options=('!strip' '!debug')
-source=('twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/alpha-v0.7.1/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst'
+source=('twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.1.0a8/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst'
         'logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true')
 sha256sums=('48ab0b74c24ea481188a2d36081e12ab2cb289a84e2f7f4325b68e7329eab494'
             '4be2d2796ba5d85713db617bd22a9330ad76b0ee40a66bb06395c4615a3fdc5a')
