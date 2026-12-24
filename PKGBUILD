@@ -1,14 +1,15 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=anydesk-bin
 pkgver=8.1.1
-pkgrel=2
+pkgrel=3
 pkgdesc="The Fast Remote Desktop Application"
 arch=('x86_64' 'aarch64')
 url="https://anydesk.com"
 license=('LicenseRef-AnyDesk')
-depends=('at-spi2-core' 'cairo' 'dbus' 'fontconfig' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'libepoxy'
-         'libevdev' 'libglvnd' 'libx11' 'libxcb' 'libxdamage' 'libxext' 'libxfixes' 'libxi' 'libxkbfile'
+depends=('at-spi2-core' 'cairo' 'dbus' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'libepoxy' 'libevdev'
+         'libgcc' 'libglvnd' 'libstdc++' 'libx11' 'libxcb' 'libxdamage' 'libxext' 'libxfixes' 'libxi' 'libxkbfile'
          'libxrandr' 'libxrender' 'libxtst' 'lsb-release' 'pango' 'polkit' 'systemd-libs' 'wayland' 'zlib')
+depends_aarch64=('libxkbcommon')
 optdepends=('libpulse: audio support' 'gnome-themes-extra: adwaita theme')
 conflicts=('anydesk')
 provides=('anydesk')
