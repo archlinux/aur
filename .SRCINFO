@@ -1,6 +1,6 @@
 pkgbase = ssmcp
 	pkgdesc = Mount and forward local MCP services over HTTPS
-	pkgver = 0.30.12
+	pkgver = 0.30.13
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/ssmcp
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = ssmcp
 	optdepends = bash: MCP filesystem tool wrappers
 	options = !debug
 	options = !lto
-	source = https://github.com/LIghtJUNction/ssmcp/releases/download/v0.30.12/ssmcp-0.30.12-source.tar.gz
-	sha256sums = cd282dca0a4f8f4fe11deca6280f0414fac2c7ff5c3c05565f49bc53df55e05d
+	source = https://github.com/LIghtJUNction/ssmcp/releases/download/v0.30.13/ssmcp-0.30.13-source.tar.gz
+	sha256sums = adb8c999b92f0ba0d25493673f81147a77b1c4f3239b5216374a723e2a1d1507
 
 pkgname = ssmcp
