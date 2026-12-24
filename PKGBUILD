@@ -2,13 +2,13 @@
 
 _pkgname=libhdr10plus-rs
 pkgname=${_pkgname}-git
-pkgver=2.1.5.r3.g2ab405a
+pkgver=2.1.5.r9.g1fd9936
 pkgrel=1
 pkgdesc='Library to read and write HDR10+ metadata (C-API) - git version'
 arch=('x86_64')
 url='https://github.com/quietvoid/hdr10plus_tool/hdr10plus'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo' 'cargo-c')
 conflicts=('libhdr10plus-rs')
 provides=('libhdr10plus-rs' 'libhdr10plus-rs.so')

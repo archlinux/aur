@@ -1,6 +1,6 @@
 pkgbase = libhdr10plus-rs-git
 	pkgdesc = Library to read and write HDR10+ metadata (C-API) - git version
-	pkgver = 2.1.5.r3.g2ab405a
+	pkgver = 2.1.5.r9.g1fd9936
 	pkgrel = 1
 	url = https://github.com/quietvoid/hdr10plus_tool/hdr10plus
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = libhdr10plus-rs-git
 	makedepends = git
 	makedepends = cargo
 	makedepends = cargo-c
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = libhdr10plus-rs
 	provides = libhdr10plus-rs.so
 	conflicts = libhdr10plus-rs
