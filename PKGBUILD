@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=wordcraft
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -16,7 +16,7 @@ makedepends=(cargo
              lld)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('6d7a035b9cee94366cb95ff28b22de73c1cd53304bbfa6a3d65da93f8d378ec8')
+sha256sums=('6563f30aaec6217a75fa24cd7bfc0acd34342e018314669985aa91a6d03b8d98')
 
 _srcenv() {
 	cd "$_archive"
