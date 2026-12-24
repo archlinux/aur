@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Tool to scan onion services"
 
-pkgver=0.2.7
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${_ghurl}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('d7bee98dc2de5916ce9ec904c43eca1826c4746854be2f87aa3b6cbe39c9f0bf')
-sha256sums_x86_64=('d9e8a27b1c8b519a8b094527d6f8c28db545bd24cd75168bf6edf161ddcf7409')
-sha256sums_aarch64=('6fbb7cbd70ca8158f92e078a272970b267ade80e4998046334710f806e998d24')
+sha256sums=('fb68e3c9eac03e32dc3b9101ab3a484201acfa515fca13faac153247fdbddc30')
+sha256sums_x86_64=('e5560c3521a1f465346e4d7c0df4e80555b7a685e6e162cfec87dc34b1ba9f26')
+sha256sums_aarch64=('741fd9354e4e80f484bbb40537706eed8bc84934a2ccff90b0c775a47385106a')
 
 
 verify() {
