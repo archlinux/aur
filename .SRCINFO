@@ -1,19 +1,19 @@
 pkgbase = firefox-extension-adguard
 	pkgdesc = AdGuard browser extension.
-	pkgver = 5.6.3
+	pkgver = 5.6.4
 	pkgrel = 1
 	url = https://adguard.com/adguard-browser-extension/overview.html
 	arch = any
 	groups = firefox-addons
 	license = GPL-3.0-only
-	makedepends = corepack
+	makedepends = pnpm
 	makedepends = git
 	makedepends = jq
 	makedepends = nodejs-lts-jod
 	noextract = dnr-rulesets-7.0.0.tar.gz
-	source = AdguardBrowserExtension-5.6.3.tar.gz::https://github.com/AdguardTeam/AdguardBrowserExtension/archive/refs/tags/v5.6.3.tar.gz
+	source = AdguardBrowserExtension-5.6.4.tar.gz::https://github.com/AdguardTeam/AdguardBrowserExtension/archive/refs/tags/v5.6.4.tar.gz
 	source = dnr-rulesets-7.0.0.tar.gz::https://github.com/AdguardTeam/tsurlfilter/releases/download/dnr-rulesets-v7.0.0/dnr-rulesets.tgz
-	sha256sums = cbbfdb7a54d0228cfed83aff58bfc994fffaa630e3acd74ee4729f6d3474c89f
+	sha256sums = 2500c3a2037e05b9afb2a3acbc67f14c7ba56754e3d657933ae4866b2a28cc1b
 	sha256sums = 476f3a0af1077b870256160ca85d8d6702d62e79316ae12272a309bbc3004903
 
 pkgname = firefox-extension-adguard
