@@ -1,13 +1,14 @@
 pkgbase = hyprland-simple-setup-git
 	pkgdesc = Setup Hyprland the simple way (TUI).
-	pkgver = 0.7.0.r0.g610a18b
-	pkgrel = 1
+	pkgver = 0.7.0.r43.g8c39d94
+	pkgrel = 2
 	url = https://github.com/Firstp1ck/Hyprland-Simple-Setup.git
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = rust
 	depends = bash
+	depends = libgcc
 	depends = sudo
 	depends = xdg-user-dirs
 	provides = hyprland-simple-setup

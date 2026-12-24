@@ -1,8 +1,8 @@
 # Maintainer: Firstp1ck <al.leuzi@hotmail.com>
 # Contributor: Firstp1ck <al.leuzi@hotmail.com>
 pkgname="hyprland-simple-setup-git"
-pkgver=0.7.0.r0.g610a18b
-pkgrel=1
+pkgver=0.7.0.r43.g8c39d94
+pkgrel=2
 pkgdesc="Setup Hyprland the simple way (TUI)."
 arch=('x86_64')
 url="https://github.com/Firstp1ck/Hyprland-Simple-Setup.git"
@@ -11,6 +11,7 @@ provides=('hyprland-simple-setup')
 conflicts=('hyprland-simple-setup')
 makedepends=('git' 'rust')
 depends=('bash'
+'libgcc'
 'sudo'
 'xdg-user-dirs')
 source=("$pkgname::git+https://github.com/Firstp1ck/Hyprland-Simple-Setup.git")
@@ -52,6 +53,7 @@ package() {
     cp -a dotfiles "$pkgdir/usr/share/$pkgname/"
     cp -a Wallpaper "$pkgdir/usr/share/$pkgname/"
     cp -a system_files "$pkgdir/usr/share/$pkgname/"
+    cp -a scripts "$pkgdir/usr/share/$pkgname/"
     cp -a packages.json "$pkgdir/usr/share/$pkgname/"
     install -Dm755 setup.sh "$pkgdir/usr/share/$pkgname/setup.sh"
 
