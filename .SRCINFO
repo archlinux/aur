@@ -1,6 +1,6 @@
 pkgbase = remarshal
 	pkgdesc = Convert between CBOR, JSON, MessagePack, TOML, and YAML
-	pkgver = 2.1.4
+	pkgver = 2.1.5
 	pkgrel = 1
 	url = https://github.com/remarshal-project/remarshal
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = remarshal
 	depends = python-ruamel-yaml
 	conflicts = haskell-yaml
 	options = !emptydirs
-	source = https://github.com/remarshal-project/remarshal/archive/refs/tags/v2.1.4/remarshal-2.1.4.tar.gz
-	sha256sums = 25f1e27f2198efbb395771f30acdc863123fe97d26ecfb07cb46c82046cd0391
+	source = https://github.com/remarshal-project/remarshal/archive/refs/tags/v2.1.5/remarshal-2.1.5.tar.gz
+	sha256sums = 0343e496f622dd845758cd814ec4f47d92df2d181fc87bddcd65da60fca43c0d
 
 pkgname = remarshal
