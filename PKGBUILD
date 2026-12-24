@@ -2,7 +2,7 @@
 # Contributor: Cedric Girard <cgirard [dot] archlinux [at] valinor [dot] fr>
 
 pkgname=freshrss
-pkgver=1.31.0
+pkgver=1.31.1
 pkgrel=1
 pkgdesc='A free, self-hostable aggregator…'
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('apache: Web server to run FreshRSS'
             'php-sqlite-interpreter: import/export and database')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/FreshRSS/FreshRSS/archive/$pkgver.tar.gz")
-b2sums=('d5cddaaec187782d9f4df9cbb93d79937618ee89301526b39305688f2ab134ac52be0312554a25a80500282d3c9bbf1920bbe2ec5edbb06579aebd5e3ca40c3e')
+b2sums=('b18e4cdfb4a1b2de0fe975e284aa729a86167166d9bac6f22b67e4adef052c6f13261cd7137e3add89df5b67e5a292391a5e82e0986658ea60b8815b179e74c9')
 
 prepare() {
   cd "${srcdir}/FreshRSS-$pkgver"
