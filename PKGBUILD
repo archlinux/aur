@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=arch-gtk
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux."
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=(
   'reflector: Optional mirrorlist refresh button on the Arch Updates tab'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('544b2a160ecfb72d23003957821446a2ad800a7e30ff053df0a872cc1ea810bf')
+sha256sums=('ced557fa66792b837cd7e9dcbccf74c7794baca113afc08698572b61eca221a6')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
