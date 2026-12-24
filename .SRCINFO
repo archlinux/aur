@@ -1,6 +1,6 @@
 pkgbase = xsystem35-sdl2
 	pkgdesc = This is a multi-platform port of xsystem35, a free implementation of AliceSoft's System 3.x game engine.
-	pkgver = 2.20.0
+	pkgver = 2.21.0
 	pkgrel = 1
 	url = https://github.com/kichikuou/xsystem35-sdl2
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = xsystem35-sdl2
 	depends = portmidi
 	depends = cjson
 	depends = freetype2
-	provides = xsystem35=2.20.0
+	provides = xsystem35=2.21.0
 	conflicts = xsystem35
-	source = xsystem35-sdl2-2.20.0::https://github.com/kichikuou/xsystem35-sdl2/archive/refs/tags/v2.20.0.zip
-	sha256sums = 9d81c972dd75d30e98b9ffb5832ee0b5a99cb0edd6bdb26b6e0acd7ea12d55d9
+	source = xsystem35-sdl2-2.21.0.zip::https://github.com/kichikuou/xsystem35-sdl2/archive/refs/tags/v2.21.0.zip
+	sha256sums = 4522808d95d20efab61664e2744be8c3470f14713a916cfa5f32ad0b0f86d5e0
 
 pkgname = xsystem35-sdl2
