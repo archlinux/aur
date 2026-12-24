@@ -1,7 +1,7 @@
 # Maintainer: Juwan Hwang <juwan.hwang at proton dot me>
 pkgname=zephyr-clash-bin
 _pkgname=zephyr
-pkgver=2.6.4
+pkgver=2.6.5
 pkgrel=1
 pkgdesc="A modern Mihomo GUI client"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('zephyr-clash')
 options=('!strip' '!debug')
 install=${pkgname}.install
 source_x86_64=("${pkgname}-${pkgver}-${pkgrel}.deb::https://github.com/Juwan-Hwang/Zephyr/releases/download/v${pkgver}/Zephyr_${pkgver}_linux-x86_64-full.deb")
-sha256sums_x86_64=('3083a63c35f17857d01210af883c9fe7f022f97ac2a2a9db4b9ab5f3459faba4')
+sha256sums_x86_64=('02a214c8cc382a5b6a5b0d10eb4eedb38f64f89a5c91f752bce7a0f33cbbc710')
 
 package() {
     bsdtar -xf data.tar.gz -C "$pkgdir/"
