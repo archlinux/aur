@@ -1,6 +1,6 @@
 # Maintainer: Thomas L <zobi8225 at gmail dot com>
 pkgname=orgamnesia
-pkgver=2.7.1
+pkgver=2.7.2
 pkgrel=1
 pkgdesc="Lightweight Obsidian: second brain and personal wiki in Rust. Markdown and/or Emacs Org-mode notes."
 arch=('x86_64' 'aarch64')
