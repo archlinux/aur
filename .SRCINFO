@@ -1,16 +1,16 @@
 pkgbase = ddwarf
 	pkgdesc = Digger Dwarf is a console-based Gopher client
 	pkgver = 0.83
-	pkgrel = 4
-	url = http://mateusz.viste.fr/software/ddwarf
+	pkgrel = 5
+	url = https://mateusz.viste.fr/software/ddwarf
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = freebasic
-	depends = bind-tools
-	source = http://mateusz.viste.fr/software/ddwarf/ddwarf083-src.zip
+	depends = ncurses
+	source = https://mateusz.viste.fr/software/ddwarf/ddwarf083-src.zip
 	source = ddwarf.patch
 	sha256sums = 03b6acdd16bcc44bf36e38ba8aab5fa21509703422c0c0b9c8cd466dadcee5a5
-	sha256sums = 27b084e6e873f730148774cf6813e7f0483f390c49b3d2332d5d3e14a360fec6
+	sha256sums = 4ee68f17b46fa6d31d7d7f525a9f7635267bd7e1f837b5962a955b0e44dae313
 
 pkgname = ddwarf
