@@ -2,19 +2,19 @@
 # Maintainer: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=python-pyqt5-networkauth
-pkgver=5.15.6
-pkgrel=5
+pkgver=5.15.7
+pkgrel=1
 pkgdesc="Python bindings for QtNetworkAuth"
 arch=(x86_64)
 url="https://www.riverbankcomputing.com/software/pyqtnetworkauth/intro"
 license=(GPL3)
 depends=(qt5-networkauth python-pyqt5)
 makedepends=(sip pyqt-builder)
-source=("https://pypi.python.org/packages/source/P/PyQtNetworkAuth/PyQtNetworkAuth-$pkgver.tar.gz")
-sha256sums=('85ada0c82b9787ffd614abff93bd6d9314d6528265f5f1d23a1922ef0cbeecb9')
+source=("https://pypi.python.org/packages/source/P/PyQtNetworkAuth/pyqtnetworkauth-$pkgver.tar.gz")
+sha256sums=('9520d5341be02f8d09da99260ea5f88222564c7f3d50409b92ca613a317a2a7e')
 
 build() {
-  cd PyQtNetworkAuth-$pkgver
+  cd pyqtnetworkauth-$pkgver
   sip-build \
     --no-make \
     --api-dir /usr/share/qt/qsci/api/python
@@ -23,6 +23,6 @@ build() {
 }
 
 package_python-pyqt5-networkauth(){
-  cd PyQtNetworkAuth-$pkgver/build
+  cd pyqtnetworkauth-$pkgver/build
   make INSTALL_ROOT="$pkgdir" install
 }
