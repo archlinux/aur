@@ -7,7 +7,7 @@
 # sets the version and the checksums after each release.
 
 pkgname=kudari-gnome-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='A drop-down terminal for the GNOME desktop'
 arch=('x86_64')
@@ -22,8 +22,8 @@ conflicts=('kudari-gnome')
 # The program of the release comes stripped: there is no debug information to split off.
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/kudari-gnome-$pkgver-$CARCH-linux.tar.xz")
-sha256sums_x86_64=('5b0b0b9dcb20e714eeba7566c84ccd7da7004ca052bd9a3c4363bd489644f5ad')
-sha512sums_x86_64=('c0ae4ebe7f1325d2cb673434a2a8a04675a80b5fc9e74c71175ac04c7976b15fd4d24d063bf4f069d7a84130eb011834a3c78a01bb67a96d3edfd794b250f2a8')
+sha256sums_x86_64=('d25ab5bb7a6b7002e6efe3f9e53491790cdcc757ba08e423d98c11df0272d54d')
+sha512sums_x86_64=('2078a4a4601318332043952512564be0bb75550f69d2867ab1f9f195a03cc912a1a3cc9f719d240aa2caa41c658b268eff50e7519ad45f0194fe2385cb0e6e08')
 
 package() {
   cp -a usr "$pkgdir/"
