@@ -1,6 +1,6 @@
 pkgbase = neferbar-git
 	pkgdesc = One-cell-high, terminal-style status bar for Wayland, driven by scripts (git version)
-	pkgver = 0.3.1.r0.g7a3b92c
+	pkgver = 0.3.2.r0.gff46cc4
 	pkgrel = 1
 	url = https://git.bnema.dev/neferbar
 	arch = x86_64

@@ -2,7 +2,7 @@
 # The release workflow sets pkgver and publishes this file to the AUR on every
 # release tag, so the AUR version never falls behind the latest tag.
 pkgname=neferbar-git
-pkgver=0.3.1.r0.g7a3b92c
+pkgver=0.3.2.r0.gff46cc4
 pkgrel=1
 pkgdesc='One-cell-high, terminal-style status bar for Wayland, driven by scripts (git version)'
 arch=('x86_64' 'aarch64')
