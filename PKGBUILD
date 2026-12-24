@@ -15,7 +15,7 @@
 # `git archive` tarball the Release workflow attaches), so the package is
 # versioned, owned by pacman, and reproducible from a fixed source.
 pkgname=odytty
-pkgver=0.17.5
+pkgver=0.17.6
 pkgrel=1
 pkgdesc="GPU-rendered Rust terminal emulator with an Odyssey visual identity"
 arch=('x86_64')
@@ -25,7 +25,7 @@ depends=('fontconfig' 'freetype2' 'vulkan-icd-loader' 'libxkbcommon' 'libxkbcomm
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ghreprimand/odytty/releases/download/v$pkgver/odytty-$pkgver.tar.gz")
 # Replaced with the real checksum by `updpkgsums` before each AUR publish.
-sha256sums=('c13ef33876840051e76a0a8e42e98bfca4e026369cbb6fe3401af1fe5cc8dbee')
+sha256sums=('770120e62bd8744134e975c3143f32a6843ef404e7c3cf77bfaec9a174240a6c')
 
 prepare() {
     cd "$pkgname-$pkgver"
