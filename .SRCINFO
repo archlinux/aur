@@ -6,6 +6,7 @@ pkgbase = mqttx-appimage
 	arch = x86_64
 	arch = aarch64
 	license = Apache 2.0
+	depends = electron39
 	conflicts = mqttx-bin
 	conflicts = mqttx-git
 	conflicts = mqttx-clean-bin
