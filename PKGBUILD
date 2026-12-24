@@ -1,7 +1,7 @@
 # Maintainer: NorseHorse <NorseHorse@norsehor.se>
 # pkgver must match a release tag whose assets include the RelayPony-linux-*.tar.gz builds.
 pkgname=relaypony-bin
-pkgver=5.0.1
+pkgver=5.0.2
 pkgrel=1
 pkgdesc="Encrypted, direct device-to-device file transfer - desktop app (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/norsehorse-de
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/norsehorse-dev/RelayPonyDesktop/releases/download/v$pkgver/RelayPony-linux-aarch64.tar.gz")
 sha256sums=('16787da2f5519724ec1a4852d4f0d097ddbeaeecd07d1c6ee1578f95b70b55b0'
             '2c8c079a0c414667c138c3d4b3af8568b24f54a03e26f2b61bb31fa2747a122f')
-sha256sums_x86_64=('84dbf8f55594ff8cb36a6e4423717f0f157a7ea8929ca02464059ab567a3a851')
-sha256sums_aarch64=('13de0566f6faad1b224b597c5235622b8bae25ee45b58667d29139917cafd328')
+sha256sums_x86_64=('45322b4d8cf060d7017fb6950825f1a5a8494db7e3ac8fbd6359e51cc7bf2893')
+sha256sums_aarch64=('b2242681d705ab4c7f72f103511907e3c3add8caf0ca84b4b5ca12f80d56a3db')
 
 package() {
   install -dm755 "$pkgdir/opt/relaypony"
