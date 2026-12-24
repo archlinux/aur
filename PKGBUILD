@@ -3,7 +3,7 @@
 pkgbase=videoduplicatefinder-git
 pkgname=("videoduplicatefinder-git" "videoduplicatefinder-cli-git" "videoduplicatefinder-webui-git")
 pkgver=4.1.1.r21.ge2e163e
-pkgrel=1
+pkgrel=2
 _pkgdesc="Video Duplicate Finder is a cross-platform software to find duplicated video (and image) files on hard disk based on similiarity"
 arch=('x86_64')
 url="https://github.com/0x90d/videoduplicatefinder"
@@ -70,11 +70,11 @@ package_videoduplicatefinder-git() {
 }
 
 package_videoduplicatefinder-cli-git() {
-    cd "videoduplicatefinder/outputCLI"
-
     pkgdesc="${_pkgdesc} (CLI)"
     provides=("videoduplicatefinder-cli")
     conflicts=("videoduplicatefinder-cli")
+
+    cd "videoduplicatefinder/outputCLI"
 
     find . -type d -exec install -d -m 755 {} "${pkgdir}/opt/videoduplicatefinder-cli/{}" \;
     find . -type f -exec install -m 644 {} "${pkgdir}/opt/videoduplicatefinder-cli/{}" \;
@@ -87,8 +87,6 @@ package_videoduplicatefinder-cli-git() {
 }
 
 package_videoduplicatefinder-webui-git() {
-    cd "videoduplicatefinder/outputWeb"
-
     pkgdesc="${_pkgdesc} (WebUI)"
     provides=("videoduplicatefinder-webui")
     conflicts=("videoduplicatefinder-webui")
@@ -98,19 +96,12 @@ package_videoduplicatefinder-webui-git() {
         "aspnet-runtime=${_dotnetver}"
     )
 
+    cd "videoduplicatefinder/outputWeb"
+
     find . -type d -exec install -d -m 755 {} "${pkgdir}/opt/videoduplicatefinder-webui/{}" \;
     find . -type f -exec install -m 644 {} "${pkgdir}/opt/videoduplicatefinder-webui/{}" \;
 
     chmod +x "${pkgdir}/opt/videoduplicatefinder-webui/VDF.Web"
 
-    install -d -m 755 "${pkgdir}/usr/bin"
-
-    # Need to cd to /opt/videoduplicatefinder-webui, won't run otherwise.
-    cat << EOF > "${pkgdir}/usr/bin/VDF.Web"
-#!/bin/sh
-cd /opt/videoduplicatefinder-webui
-exec ./VDF.Web
-EOF
-
-    chmod +x "${pkgdir}/usr/bin/VDF.Web"
+    install -Dm 755 "$srcdir/VDF.Web" "${pkgdir}/usr/bin/VDF.Web"
 }
