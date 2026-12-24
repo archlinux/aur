@@ -1,6 +1,6 @@
 pkgbase = videorc-bin
 	pkgdesc = Multistream studio and screen recorder with scenes, camera and simulcast (prebuilt)
-	pkgver = 0.39.15
+	pkgver = 0.39.16
 	pkgrel = 1
 	url = https://github.com/TheOrcDev/videorc
 	arch = x86_64
@@ -36,14 +36,14 @@ pkgbase = videorc-bin
 	optdepends = v4l2loopback-dkms: virtual camera output
 	optdepends = polkit: load the virtual camera module from the app
 	optdepends = libjpeg-turbo: faster MJPEG camera decoding
-	provides = videorc=0.39.15
+	provides = videorc=0.39.16
 	conflicts = videorc
-	noextract = videorc-0.39.15-linux-x64.AppImage
+	noextract = videorc-0.39.16-linux-x64.AppImage
 	options = !strip
 	options = !debug
-	source = videorc-0.39.15-linux-x64.AppImage::https://github.com/TheOrcDev/videorc/releases/download/v0.39.15/Videorc-0.39.15-linux-x64.AppImage
-	source = videorc-0.39.15-THIRD_PARTY_NOTICES.md::https://raw.githubusercontent.com/TheOrcDev/videorc/v0.39.15/THIRD_PARTY_NOTICES.md
-	sha256sums = 97597d335e77008ac0f80c785527b719120788c329f7f50a4c543c72ea0d9f04
+	source = videorc-0.39.16-linux-x64.AppImage::https://github.com/TheOrcDev/videorc/releases/download/v0.39.16/Videorc-0.39.16-linux-x64.AppImage
+	source = videorc-0.39.16-THIRD_PARTY_NOTICES.md::https://raw.githubusercontent.com/TheOrcDev/videorc/v0.39.16/THIRD_PARTY_NOTICES.md
+	sha256sums = 2a94f7aa452f5b64ea066d85aeb845258d178a3a33518d97e68d5e29f7dfb260
 	sha256sums = 0ebed5a067c645f51c587d594a0e987de0edd752eaa8da070795c01d3428de08
 
 pkgname = videorc-bin
