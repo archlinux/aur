@@ -1,7 +1,7 @@
 pkgbase = geelark-bin
 	pkgdesc = Desktop client for GeeLark cloud phones and antidetect browser profiles
-	pkgver = 4.5.7
-	pkgrel = 2
+	pkgver = 4.5.8
+	pkgrel = 1
 	url = https://www.geelark.com
 	arch = x86_64
 	license = LicenseRef-GeeLark
@@ -35,13 +35,13 @@ pkgbase = geelark-bin
 	optdepends = libsecret: store credentials in the system keyring
 	provides = geelark
 	conflicts = geelark
-	noextract = GeeLark_x64_4.5.7.deb
+	noextract = GeeLark_x64_4.5.8.deb
 	options = !strip
 	options = !debug
-	source = https://appdownload1.geelark.com/app/release/linux/GeeLark_x64_4.5.7.deb
+	source = https://appdownload1.geelark.com/app/release/linux/GeeLark_x64_4.5.8.deb
 	source = LICENSE
 	source = geelark.sh
-	sha256sums = bf633bdf3138a4f5f8b88249b3cf85fef973782281c182254538ab37eca1743c
+	sha256sums = e28ffca63e729086cc49d1183a48a0b9bf2c11c2b14acfa6a59b114ac562898b
 	sha256sums = 658a423224047fb431619796254b77ca7ff06b5ef0fd5fb4b8cf7864cf62ee32
 	sha256sums = 3fff37dc27ee039d6ce660d97138cc06146f42332fe82c3c391867a95a359ebf
 
