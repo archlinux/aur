@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal UI for your Obsidian vault: live-preview notes, backlinks, images, a force-directed graph and an assistant"
 
-pkgver=0.10.2
+pkgver=0.10.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('de7d149b8284509617411c614a83ba7f54ee6d80ef5e346b5247580231dad576')
-sha256sums_aarch64=('0ae157573722adfb5fd13578d7c5b101bb6acad22f53849460858f04b8ac35ef')
+sha256sums_x86_64=('d20e87683a2dc26a092e1c771135f1187b6a8902a85c912476ae4c91f6976f8f')
+sha256sums_aarch64=('30044ff4bbf43273d90247030721c3b4fe81935acff265375cbf1e766ef28caa')
 
 
 case ${CARCH} in
