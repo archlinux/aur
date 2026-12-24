@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=deja-vu
-pkgver=0.26.2
+pkgver=0.26.3
 pkgrel=1
 pkgdesc='Shared local memory, cross-agent handoff and code recovery for coding agents'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('deja')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bbbfe1445f3eb0b80eb14d52a21dbd6f56768eb408456f4869020944851f3013')
+sha256sums=('727a102d8a20006d72204dd783d15b01f599579cfe9b6bb5db4f61a9350696b4')
 
 _deja_env() {
   export HOME="${srcdir}/home"

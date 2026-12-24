@@ -1,6 +1,6 @@
 pkgbase = deja-vu
 	pkgdesc = Shared local memory, cross-agent handoff and code recovery for coding agents
-	pkgver = 0.26.2
+	pkgver = 0.26.3
 	pkgrel = 1
 	url = https://github.com/vshulcz/deja-vu
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = deja-vu
 	makedepends = go
 	depends = glibc
 	conflicts = deja
-	source = deja-vu-0.26.2.tar.gz::https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.26.2.tar.gz
-	sha256sums = bbbfe1445f3eb0b80eb14d52a21dbd6f56768eb408456f4869020944851f3013
+	source = deja-vu-0.26.3.tar.gz::https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.26.3.tar.gz
+	sha256sums = 727a102d8a20006d72204dd783d15b01f599579cfe9b6bb5db4f61a9350696b4
 
 pkgname = deja-vu
