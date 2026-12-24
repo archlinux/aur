@@ -1,19 +1,19 @@
 # Maintainer: cagedbird043 <cagedbird043@gmail.com>
 
 pkgname=nvrm-vaapi-driver
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
 pkgdesc='VA-API driver for NVIDIA GPUs (NVDEC/NVENC via open kernel module ioctls, no CUDA)'
 arch=('x86_64')
 url='https://github.com/cagedbird043/nvidia-vaapi-driver'
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'NVIDIA-MODULE' 'nvrm-abi-data>=20261214')
+depends=('gcc-libs' 'glibc' 'NVIDIA-MODULE' 'nvrm-abi-data>=20261224')
 makedepends=('cargo' 'clang' 'libva')
 provides=('libva-nvidia-driver')
 conflicts=('libva-nvidia-driver' 'libva-nvidia-driver-cagedbird<0.1.0')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8f8b2da74cb8b0a15dde305528668d7dfe09352fc2621a4f7d8386743b827484')
+sha256sums=('867877861deebdb0ebc41982f83c28f50807e709445982282a9349c74fabe2b7')
 
 prepare() {
   cd "nvidia-vaapi-driver-$pkgver"
