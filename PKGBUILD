@@ -2,7 +2,7 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='nefervox-bin'
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Push-to-talk dictation for Wayland: speak, then the transcript is typed into the focused window'
 url='https://git.bnema.dev/nefervox'
@@ -14,13 +14,14 @@ depends=('glibc' 'vulkan-icd-loader' 'vulkan-driver' 'pipewire-audio' 'ttf-dejav
 optdepends=('wl-clipboard: clipboard output and fallback when typing fails' 'xdg-utils: open the browser for nefervox login chatgpt')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v${pkgver}/nefervox_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('3ccfbe4419870109e102f5fdbbe3c5b3bf9899e510154ad2e7776478af4ad5c5')
+sha256sums_aarch64=('6ad93136b1cbd725391aa9a9dd6da7987ddd053628746e4b7920c8adb2b9bd38')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v${pkgver}/nefervox_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('54f0886ad6c336e082d66f141db711dc4bfb04330cd7b9b1a33c7478cd3fadf5')
+sha256sums_x86_64=('01b31020a35d226baa7197790ed0afe8070ece16509ea05b5dd2739628e87efc')
 
 package() {
   install -Dm755 ./nefervox "${pkgdir}/usr/bin/nefervox"
   install -Dm644 ./README.md "${pkgdir}/usr/share/doc/nefervox/README.md"
   install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 ./THIRD_PARTY_NOTICES "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES"
 }
