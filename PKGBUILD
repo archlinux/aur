@@ -2,8 +2,8 @@
 # Maintainer: Sergey Shatunov <me@aur.rocks>
 
 pkgname=cockpit-sensors
-pkgver=2.4.0
-pkgrel=2
+pkgver=2.4.1
+pkgrel=1
 pkgdesc='Module for Cockpit that displays all data reported by lm-sensors'
 url="https://github.com/ocristopfer/cockpit-sensors"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('GPL-2.0' 'LGPL-2.1')
 depends=('cockpit' 'lm_sensors')
 makedepends=('nodejs' 'npm' 'gettext' 'git')
 source=("git+https://github.com/ocristopfer/cockpit-sensors.git#tag=$pkgver")
-b2sums=('d8074700d020e786eb789f4efea4d61b6104131634568f26344f8d9ce4754ccd90c29c249594e24de7b26ee3c97b123a8c013f698c2277740e086bb20aedd567')
+b2sums=('b49097c150e88eca1a2b847e6dbdb4276cdc17a9767e9e6e9f7f329cca514a5f19e4be53acd4db04600379f660f86b710efcd5d5b2bcfffbf1088261d93c47a3')
 
 _make() {
 	make VERSION="$pkgver" PREFIX=/usr "$@"
