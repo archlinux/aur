@@ -1,0 +1,18 @@
+pkgbase = silkprint-bin
+	pkgdesc = Read Markdown, PDFs, books, and more in your terminal, or typeset them as PDFs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/hyperb1iss/silkprint
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = OFL-1.1
+	depends = glibc>=2.28
+	provides = silkprint
+	conflicts = silkprint
+	source_x86_64 = silkprint-bin-0.1.0-x86_64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.0/silkprint-linux-amd64.tar.gz
+	sha256sums_x86_64 = 2c7730bdb69c773499376396c3db82708274d43fd74ac887431edae942989b5e
+	source_aarch64 = silkprint-bin-0.1.0-aarch64.tar.gz::https://github.com/hyperb1iss/silkprint/releases/download/v0.1.0/silkprint-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3d0566a4af4c23efa80fe6c1ff58e867c69cf4b64c7f0beb310df3dedcd6b6d5
+
+pkgname = silkprint-bin
