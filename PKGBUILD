@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=gbe_fork-bin
 pkgver=2026_09_27
-pkgrel=1
+pkgrel=2
 pkgdesc="Goldberg Steam Emulator fork — drop-in Steam API replacement for LAN multiplayer without Steam"
 arch=('x86_64')
 url="https://github.com/Detanup01/gbe_fork"
 license=('LGPL-3.0-only')
-depends=('glibc' 'bash' 'gcc-libs')
+depends=('glibc' 'bash' 'libgcc' 'libstdc++')
 optdepends=(
     'lib32-gcc-libs: 32-bit native Linux game support'
     'lib32-glibc: 32-bit native Linux game support'
