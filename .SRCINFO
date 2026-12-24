@@ -1,6 +1,6 @@
 pkgbase = proton-sift
 	pkgdesc = Unofficial app that shows what fills your Proton Drive and cleans it up
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-sift
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = proton-sift
 	conflicts = proton-sift-bin
 	conflicts = proton-sift-git
 	options = !lto
-	source = proton-sift-0.1.0.tar.gz::https://github.com/narrrl/proton-sift/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 3d5aa5d9b5abc2bb36886a80e0dcbfb480cd52c7b416168d9a92ce715caf0517
+	source = proton-sift-0.1.1.tar.gz::https://github.com/narrrl/proton-sift/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = a092a13c3388fed74eb5bd98ff37fe7e061b8c9cd4b85b119f79bdf736e7433b
 
 pkgname = proton-sift
