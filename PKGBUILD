@@ -30,9 +30,8 @@ conflicts=('howdy')
 backup=('etc/howdy/config.ini')
 install=howdy-next.install
 
-_tag="v${pkgver}"
 source=(
-	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
+	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 	"polkit-agent-helper-howdy.conf"
 )
 b2sums=(
