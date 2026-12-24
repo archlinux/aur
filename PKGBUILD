@@ -12,7 +12,7 @@ fi
 ## basic info
 _pkgname="ryujinx"
 pkgname="$_pkgname-git"
-pkgver=r4886.12f681afd
+pkgver=r4902.a33bbeead
 pkgrel=1
 pkgdesc="Experimental Nintendo Switch Emulator written in C#"
 url="https://ryujinx.app"
@@ -20,7 +20,8 @@ license=('MIT')
 arch=('x86_64')
 
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'zlib'
   'dotnet-runtime'
 )
