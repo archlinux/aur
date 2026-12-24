@@ -1,7 +1,7 @@
 pkgbase = steamtokendumper-bin
 	pkgdesc = Steam token dumper for SteamDB
 	pkgver = 2026.12.02
-	pkgrel = 1
+	pkgrel = 2
 	url = https://steamdb.info/tokendumper/
 	arch = x86_64
 	arch = x86_64_v3
@@ -19,8 +19,8 @@ pkgbase = steamtokendumper-bin
 	sha256sums_x86_64_v3 = 90f0771e600d7689d5736eab1cf3598e4b054d94ce2869bedcf60870b8aac1e7
 
 pkgname = steamtokendumper-bin
-	depends = libz.so=1-64
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc_s.so=1-64
+	depends = libstdc++.so=6-64
 	depends = sh
 	optdepends = unionfs-fuse: mounting user writable settings etc. directory

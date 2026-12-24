@@ -4,7 +4,7 @@
 _pkgname=SteamTokenDumper
 pkgname=${_pkgname,,}-bin
 pkgver=2026.12.02
-pkgrel=1
+pkgrel=2
 pkgdesc='Steam token dumper for SteamDB'
 arch=('x86_64' 'x86_64_v3')
 url='https://steamdb.info/tokendumper/'
@@ -22,7 +22,12 @@ sha256sums_x86_64=('90f0771e600d7689d5736eab1cf3598e4b054d94ce2869bedcf60870b8aa
 sha256sums_x86_64_v3=('90f0771e600d7689d5736eab1cf3598e4b054d94ce2869bedcf60870b8aac1e7')
 
 package(){
-  depends=('libz.so=1-64' 'glibc' 'gcc-libs' 'sh')  # TODO: Depend on .so files instead of packages
+  depends=(
+    'glibc'
+    'libgcc_s.so=1-64'
+    'libstdc++.so=6-64'
+    'sh'
+  )
   optdepends=('unionfs-fuse: mounting user writable settings etc. directory')
 
   install -Dm755 SteamTokenDumper "$pkgdir"/opt/${pkgname%-bin}/SteamTokenDumper
