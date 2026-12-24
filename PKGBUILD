@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-nec-git
-pkgver=1.11.3
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Yet Another NEC hamradio antennas calculator, by Costantino IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
