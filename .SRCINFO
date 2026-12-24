@@ -1,6 +1,6 @@
 pkgbase = basedpyright
 	pkgdesc = pyright fork with various improvements and pylance features
-	pkgver = 1.40.2
+	pkgver = 1.40.3
 	pkgrel = 1
 	url = https://docs.basedpyright.com/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = basedpyright
 	makedepends = python
 	makedepends = tk
 	depends = nodejs
-	source = basedpyright-1.40.2.tar.gz::https://github.com/DetachHead/basedpyright/archive/refs/tags/v1.40.2.tar.gz
-	sha256sums = 6ba1c1fae9c8cf1e302e304d958b83e97a3cd43208bfbc6aa5f94381933bc379
+	source = basedpyright-1.40.3.tar.gz::https://github.com/DetachHead/basedpyright/archive/refs/tags/v1.40.3.tar.gz
+	sha256sums = 4e89ef721c9f520c2ae0be9fee3d08f29cadcf0f6672409a445cee227c15ac3f
 
 pkgname = basedpyright

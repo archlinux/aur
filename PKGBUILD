@@ -1,5 +1,5 @@
 pkgname=basedpyright
-pkgver=1.40.2
+pkgver=1.40.3
 pkgrel=1
 pkgdesc="pyright fork with various improvements and pylance features"
 arch=("any")
@@ -12,7 +12,7 @@ makedepends=(pnpm
              python
              tk)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/DetachHead/basedpyright/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6ba1c1fae9c8cf1e302e304d958b83e97a3cd43208bfbc6aa5f94381933bc379')
+sha256sums=('4e89ef721c9f520c2ae0be9fee3d08f29cadcf0f6672409a445cee227c15ac3f')
 
 prepare() {
     cd "$pkgname-$pkgver"
