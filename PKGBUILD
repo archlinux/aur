@@ -2,7 +2,7 @@
 # Contributor: Douglas Chimento <dchimento@gmail.com>
 
 _npmname=balanceofsatoshis
-_npmver=27.0.0
+_npmver=27.0.1
 pkgname="balance-of-satoshis"
 pkgver=${_npmver}
 pkgrel=1
@@ -15,7 +15,7 @@ makedepends=("npm")
 optdepends=('lnd')
 source=("https://registry.npmjs.org/$_npmname/-/$_npmname-$_npmver.tgz")
 noextract=("$_npmname-$_npmver.tgz")
-sha256sums=('a88d2e6f792e7cb0e629d6f4cb64fb69463cfa9d0378d62c8f332f54a4d1842e')
+sha256sums=('3f98e550535f8a2bd4210de132096c4121d80044aa8cc85df8841c90e5fecca1')
 options=('!strip')
 
 package() {

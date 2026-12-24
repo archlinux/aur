@@ -1,6 +1,6 @@
 pkgbase = balance-of-satoshis
 	pkgdesc = Commands for working with LND balances.
-	pkgver = 27.0.0
+	pkgver = 27.0.1
 	pkgrel = 1
 	url = https://github.com/alexbosworth/balanceofsatoshis
 	arch = any
@@ -8,9 +8,9 @@ pkgbase = balance-of-satoshis
 	makedepends = npm
 	depends = nodejs>=10
 	optdepends = lnd
-	noextract = balanceofsatoshis-27.0.0.tgz
+	noextract = balanceofsatoshis-27.0.1.tgz
 	options = !strip
-	source = https://registry.npmjs.org/balanceofsatoshis/-/balanceofsatoshis-27.0.0.tgz
-	sha256sums = a88d2e6f792e7cb0e629d6f4cb64fb69463cfa9d0378d62c8f332f54a4d1842e
+	source = https://registry.npmjs.org/balanceofsatoshis/-/balanceofsatoshis-27.0.1.tgz
+	sha256sums = 3f98e550535f8a2bd4210de132096c4121d80044aa8cc85df8841c90e5fecca1
 
 pkgname = balance-of-satoshis
