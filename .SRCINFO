@@ -1,6 +1,6 @@
 pkgbase = plasma-applet-claude-usage-git
 	pkgdesc = A KDE Plasma 6 system tray widget that displays AI coding assistant usage statistics (Claude, GLM, Codex, Antigravity, Vercel Token Pass)
-	pkgver = r40.d21e94c
+	pkgver = r41.6f9d514
 	pkgrel = 1
 	url = https://github.com/asermax/plasma-applet-claude-usage
 	arch = any
@@ -12,6 +12,7 @@ pkgbase = plasma-applet-claude-usage-git
 	optdepends = claude-code: Claude usage tracking
 	optdepends = openai-codex: Codex usage tracking
 	optdepends = antigravity-cli: Antigravity quota tracking
+	optdepends = vercel: Vercel Token Pass monthly allowance
 	provides = plasma-applet-claude-usage
 	conflicts = plasma-applet-claude-usage
 	source = git+https://github.com/asermax/plasma-applet-claude-usage.git
