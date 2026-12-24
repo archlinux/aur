@@ -1,6 +1,6 @@
 pkgbase = wealthfolio-bin
 	pkgdesc = A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.
-	pkgver = 3.13.1
+	pkgver = 3.14.1
 	pkgrel = 1
 	url = https://wealthfolio.app/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = wealthfolio-bin
 	depends = webkit2gtk-4.1
 	provides = wealthfolio-bin
 	conflicts = wealthfolio-bin
-	source_x86_64 = Wealthfolio_3.13.1_x86_64.deb::https://github.com/wealthfolio/wealthfolio/releases/download/v3.13.1/Wealthfolio_3.13.1_amd64.deb
-	sha256sums_x86_64 = a788724c67ee97375f39ce35bced7ef91aa5883c9d607806af9d2445757a7858
-	source_aarch64 = Wealthfolio_3.13.1_aarch64.deb::https://github.com/wealthfolio/wealthfolio/releases/download/v3.13.1/Wealthfolio_3.13.1_arm64.deb
-	sha256sums_aarch64 = bc41e3b1bbab018e051756b0d649378cecfc6cd2277f80c4f162e06be810c866
+	source_x86_64 = Wealthfolio_3.14.1_x86_64.deb::https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.deb
+	sha256sums_x86_64 = 0e147c1f97032533fb19945d03b5e45760142cf3a7fd0ac9abd5c1ad5124ee06
+	source_aarch64 = Wealthfolio_3.14.1_aarch64.deb::https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64.deb
+	sha256sums_aarch64 = 30630ac6f0bcf18018ecd87c6bc13d0bf4e5dd827f35ef892c967d2388d0d120
 
 pkgname = wealthfolio-bin
