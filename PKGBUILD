@@ -1,6 +1,6 @@
 # Maintainer: zhullyb <zhullyb [at] outlook [dot] com>
 pkgname=wechat-devtools-bin
-pkgver=2.02.2608080_1
+pkgver=2.02.2612010_1
 pkgrel=1
 epoch=2
 pkgdesc="WeChat Devtools For Linux."
@@ -16,7 +16,7 @@ source=(
     "wechat-devtools.desktop"
     "wechat-devtools.svg"
 )
-md5sums=('bb18bf8ed7a3cd4da66386f7f596968d'
+md5sums=('53296f9e66ea2be8b71676ce284a7cbe'
          '08b27001217b9732289cd0e33f8f8d58'
          '945fac0a68c298b66f3808f2f1694c98')
 
