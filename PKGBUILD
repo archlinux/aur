@@ -2,12 +2,12 @@
 
 pkgname=viper4linux-re
 pkgver=1.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='ViPERDSP audio effects for PipeWire with a Qt6 interface'
 arch=('x86_64')
 url='https://github.com/username227/viper4linux-re'
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'qt6-base' 'pipewire' 'ladspa' 'python' 'libx11')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'pipewire' 'ladspa' 'python' 'libx11')
 makedepends=('cmake' 'pkgconf' 'git')
 conflicts=('viper4linux-re-git' 'viper4linux' 'viper4linux-git')
 options=('!debug')
