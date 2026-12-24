@@ -64,6 +64,7 @@ build() {
 	cmake --fresh \
 		-S "$srcdir/howdy-next" \
 		-B "$srcdir/build" \
+		-DBUILD_TESTING="${CHECKFUNC:-1}" \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -79,7 +80,8 @@ check() {
 
 	ctest \
 		--preset release \
-		--test-dir "$srcdir/build"
+		--test-dir "$srcdir/build" \
+		--no-tests=error
 }
 
 package() {
