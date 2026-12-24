@@ -1,6 +1,6 @@
 pkgbase = python-openrgb
 	pkgdesc = Python client for the OpenRGB SDK
-	pkgver = 0.3.6
+	pkgver = 0.3.8
 	pkgrel = 1
 	arch = any
 	license = GPL-3.0-only
@@ -8,7 +8,7 @@ pkgbase = python-openrgb
 	makedepends = python-setuptools
 	depends = openrgb
 	depends = python
-	source = https://github.com/jath03/openrgb-python/archive/refs/tags/v0.3.6.tar.gz
-	sha256sums = 685e577593c606f130b592fb4ddaad7fe9941aa306f93b052e2b86824bafe7fd
+	source = https://github.com/jath03/openrgb-python/archive/refs/tags/v0.3.8.tar.gz
+	sha256sums = 08006a1ceb7a6e5e6bb1b8c039b9e7b2527f8003aae08aa06c45f40b79da2fe3
 
 pkgname = python-openrgb
