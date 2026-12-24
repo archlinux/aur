@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=sculta-bin
-pkgver=0.4.7
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Pure-Rust headless 3D polyhedral modeling engine for AI agents - CLI and MCP server (static binaries)"
 arch=('x86_64' 'aarch64')
@@ -17,10 +17,10 @@ options=('!strip' '!debug')
 _repo=wrong-nebula/sculta
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/${_repo}/releases/download/v${pkgver}/sculta-linux-x86_64-musl.tar.gz")
-sha256sums_x86_64=('6372c368ff2fd2c5525d400ef1746ea8765617c0c0f701809933027d6d107f29')
+sha256sums_x86_64=('376e6c287dc23b3622499f3f01a407b3445799592fa677d11553ae0c3d2674bc')
+sha256sums_aarch64=('84f00e71c540e85e70bd62a43b7e379c7b5beed4e9ff9d07208023f65012f8c4')
 
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/${_repo}/releases/download/v${pkgver}/sculta-linux-aarch64-musl.tar.gz")
-sha256sums_aarch64=('214a9b47ebfdcca1d7e2f16b012c8f73300663c81f85b783384d12f1ae4e532d')
 
 latestver() {
     gh api "repos/${_repo}/releases/latest" --jq '.tag_name' | sed -E 's/^v//'
