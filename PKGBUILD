@@ -1,6 +1,6 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage (command line)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=(
   "https://download.swift.org/swift-5.10.1-release/ubuntu2204/swift-5.10.1-RELEASE/swift-5.10.1-RELEASE-ubuntu22.04.tar.gz"
 )
 sha256sums=(
-  'b83c8da2a57ca4c0b71f85cb222adc24b354a2acaea0d95108e8b8109c5c6278'
+  'bb93667f071050115b1fe448959e3a66aa968c2cce45871a40ed6ab4b5b29846'
   'cab1bfffd33b79ebd49f4b7475bef6c7eb2d60cf3948cbc693d61afabd23c282'
 )
 
