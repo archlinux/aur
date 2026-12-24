@@ -1,3 +1,11 @@
+slimbook-service 1.0.17-1
+  - Update to upstream commit 147b566 (the 1.0.17 Debian release without
+    debian/).
+  - Keep power-profiles-daemon and the EC in sync, also on AC changes.
+  - Fix the Preferences menu item staying disabled after closing the dialog.
+  - Skip virtual pointers when looking for the keyd keyboard.
+  - Read the log level from SLIMBOOK_LOG_LEVEL.
+
 slimbook-service 1.0.16-2
   - Update optdepends: qc71-laptop-slimbook-dkms was renamed to
     slimbook-qc71-dkms.

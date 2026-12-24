@@ -1,9 +1,9 @@
 # Maintainer: Vladimir Tsanev <tsachev at gmail dot com>
 # Slimbook service: performance-mode notifications, ppd/EC profile sync, touchpad lock.
-# Source: upstream commit 2f6a2f6 (Debian release branch debian/resolute, 1.0.16, adds only debian/*). Upstream has no tags.
+# Source: upstream commit 147b566 (Debian release branch debian/resolute, 1.0.17, adds only debian/*). 1.0.17 is not tagged upstream.
 pkgname=slimbook-service
-pkgver=1.0.16
-pkgrel=2
+pkgver=1.0.17
+pkgrel=1
 pkgdesc="Slimbook service: performance-mode notifications, ppd/EC profile sync, touchpad lock"
 arch=('any')
 url="https://github.com/Slimbook-Team/slimbook_service"
@@ -14,7 +14,7 @@ depends=('python' 'python-slimbook' 'libslimbook' 'python-gobject' 'python-dbus'
          'gtk4' 'libadwaita' 'libnotify' 'adwaita-icon-theme' 'power-profiles-daemon')
 optdepends=('slimbook-qc71-dkms: EC performance mode, fans and fn-lock on QC71 models (e.g. EVO15)')
 makedepends=('git' 'gettext')
-source=("$pkgname::git+$url.git#commit=2f6a2f67a40eb46962a3b1646059446f5a840ef6")
+source=("$pkgname::git+$url.git#commit=147b56644be5f69cb4696da829b6b3b3dbff58ae")
 sha256sums=('SKIP')
 
 build() {
