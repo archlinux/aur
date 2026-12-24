@@ -1,0 +1,17 @@
+pkgbase = mommaur
+	pkgdesc = Animated Lua TUI for searching and managing AUR packages
+	pkgver = 1.1.2
+	pkgrel = 1
+	url = https://github.com/sakezinhaa/mommaur
+	arch = any
+	license = MIT
+	depends = lua>=5.4
+	depends = curl
+	depends = git
+	depends = base-devel
+	depends = coreutils
+	depends = tar
+	source = mommaur-1.1.2.tar.gz::https://github.com/sakezinhaa/mommaur/archive/2216fd8a830688017c04c439007d23166f7199b7.tar.gz
+	sha256sums = 37ed1242f5660892cca0e8851cf61905b36e424404b5692ace6131f8d76449bc
+
+pkgname = mommaur
