@@ -4,15 +4,14 @@
 # @...@ fields from the published release, test-builds it and pushes the
 # result with its .SRCINFO.
 #
-# Repacks the release archive joy-cli-<target>.tar.xz: joy, the forge
-# connector joy-forge beside it, and the pinned ssh host keys, which joy
-# reads from <prefix>/share/joy/host-keys.json. The -bin suffix is the AUR
+# Repacks the release archive joy-cli-<target>.tar.xz: joy and the forge
+# connector joy-forge beside it. The -bin suffix is the AUR
 # rule for prebuilt binaries. The AUR package `joy`, a programming language,
 # installs a /usr/bin/joy of its own: the two conflict, and this package
 # does not claim to provide `joy`.
 
 pkgname=joyint-joy-bin
-pkgver=0.24.2
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='Joy, product management that lives in your Git repository (CLI)'
 arch=('x86_64' 'aarch64')
@@ -21,16 +20,14 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'zlib')
 conflicts=('joy')
 options=('!strip' '!debug')
-source_x86_64=("joy-cli-x86_64-0.24.2.tar.xz::https://github.com/joyint/joy/releases/download/v0.24.2/joy-cli-x86_64-unknown-linux-gnu.tar.xz")
-source_aarch64=("joy-cli-aarch64-0.24.2.tar.xz::https://github.com/joyint/joy/releases/download/v0.24.2/joy-cli-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('b1e70e735303692083fe07f7d2eaaf2047a76af4de9ca91de11c123295d6e3a8')
-sha256sums_aarch64=('2d285eec11e642c9fd29ce1e2e47ae830b325d7328895a12ed99df56bd7813f4')
+source_x86_64=("joy-cli-x86_64-0.25.0.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.0/joy-cli-x86_64-unknown-linux-gnu.tar.xz")
+source_aarch64=("joy-cli-aarch64-0.25.0.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.0/joy-cli-aarch64-unknown-linux-gnu.tar.xz")
+sha256sums_x86_64=('c3f68df40b39b4aae27475fe7990695a0a1e9cd1d84aad6fbe527caeb6995a89')
+sha256sums_aarch64=('735be4f1e34110fa47f4e3df9af0725a0c4f57678d3e100594322b1e31670817')
 
 package() {
   cd "joy-cli-${CARCH}-unknown-linux-gnu"
   install -Dm755 joy "$pkgdir/usr/bin/joy"
   install -Dm755 joy-forge "$pkgdir/usr/bin/joy-forge"
-  install -Dm644 host-keys.json "$pkgdir/usr/share/joy/host-keys.json"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
