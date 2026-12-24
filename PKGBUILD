@@ -5,41 +5,40 @@
 # Contributor: dos1
 
 pkgname=performous-git
-pkgver=1.3.1.r284.gcf4006f2c
+pkgver=1.3.1.r583.g1e3f68207
 pkgrel=1
 pkgdesc='A free game like "Singstar", "Rockband" or "Stepmania" (version from git)'
 arch=('i686' 'x86_64')
 url="http://performous.org"
-license=('GPL')
-depends=('aubio' 'boost-libs' 'cairo' 'ffmpeg' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'glibmm' 'icu' 'libepoxy' 'libjpeg-turbo' 'libpng' 'librsvg' 'libxml++2.6' 'opencv' 'pango' 'portaudio' 'portmidi' 'sdl2')
-optdepends=('portmidi: MIDI drum support' 'opencv: webcam support' 'ttf-ms-fonts: Microsoft core fonts')
-makedepends=('cmake' 'boost' 'git' 'help2man' 'glm' 'cpprestsdk' 'aubio')
+license=('GPL-2.0-or-later')
+depends=('aubio' 'boost-libs' 'cairo' 'ffmpeg' 'fmt' 'fontconfig' 'glib2' 'glibc' 'glibmm' 'icu' 'libepoxy' 'libgcc' 'libjpeg-turbo' 'libpng' 'librsvg' 'libstdc++' 'libwebp' 'libxml++2.6' 'openblas' 'opencv' 'pango' 'portaudio' 'portmidi' 'sdl2')
+optdepends=('ttf-ms-fonts: Microsoft core fonts')
+makedepends=('boost' 'cmake' 'cpp-httplib' 'git' 'glm' 'help2man' 'nlohmann-json' 'qrcodegen-cmake' 'spdlog')
+checkdepends=('gtest')
 provides=(performous)
 conflicts=(performous)
 source=($pkgname::"git+https://github.com/performous/performous.git"
-        "git+https://github.com/performous/compact_enc_det.git"
-        "git+https://github.com/performous/aubio.git"
-        boost-1.90.patch)
+        "git+https://github.com/performous/compact_enc_det.git")
 md5sums=('SKIP'
-         'SKIP'
-         'SKIP'
-         '780f04205829f5b11008ebbd5bdce96c')
+         'SKIP')
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
   git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
-prepare() {
-  cd $pkgname
-  sed -e '/-Werror/d' -i */CMakeLists.txt
-  patch -p2 -i ../boost-1.90.patch
-}
-
 build() {
-  local cmake_options=(-B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=None -S $pkgname -W no-dev)
+  local cmake_options=(-B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=None -S $pkgname -W no-dev
+    -D PERFORMOUS_WERROR=OFF -D BUILD_TESTS=ON
+    # use the system libraries and the ced checkout from source=(), do not download anything
+    -D SELF_BUILT_AUBIO=NEVER -D SELF_BUILT_JSON=NEVER -D SELF_BUILT_SPDLOG=NEVER -D SELF_BUILT_HTTPLIB=NEVER
+    -D FETCHCONTENT_SOURCE_DIR_CED="$srcdir/compact_enc_det")
   cmake "${cmake_options[@]}"
   cmake --build build --verbose
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
 }
 
 package() {
