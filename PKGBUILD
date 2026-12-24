@@ -2,7 +2,7 @@
 # Builds soroi-pdf from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-pdf
 _app=soroi-pdf
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="PDF: read, mark up, fill in and rearrange PDFs on this computer, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ _pdfium="https://github.com/bblanchon/pdfium-binaries/releases/download/chromium
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
 source_x86_64=("pdfium-linux-x64-8179.tgz::$_pdfium/pdfium-linux-x64.tgz")
 source_aarch64=("pdfium-linux-arm64-8179.tgz::$_pdfium/pdfium-linux-arm64.tgz")
-sha256sums=('3a5ea26e547a07b3059942d4bab8267d4dc538c8ae73ba04fc4ffdd57f4326b3')
+sha256sums=('577c88ae1ea141add203a941300ed483ad13dd52f0e47ede1170f27c63f05431')
 sha256sums_x86_64=('b4766a6bf2856efbcc6c3cc7d6ae9022bdc6bb36ddc1acdd92d1f1873f773f4b')
 sha256sums_aarch64=('18bb6d568257b28d14f6c3b8bfb48caf73d4615b319ca4d43b424c2a03431d9f')
 
