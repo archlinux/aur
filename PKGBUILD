@@ -1,6 +1,6 @@
 pkgname=terax-ai-bin
 pkgver=0.9.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Modern AI terminal powered by Tauri"
 arch=(x86_64)
 url="https://github.com/crynta/terax-ai"
