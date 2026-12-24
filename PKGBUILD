@@ -2,26 +2,29 @@
 
 pkgname=comicrd-bin
 _pkgname=comicrd
-pkgver=2.11.2
+pkgver=3.0.0
 pkgrel=1
-pkgdesc="ComicRD desktop comic reader built with Flutter and Rust"
+pkgdesc="ComicRD desktop comic reader built with Rust"
 arch=('x86_64')
 url="https://github.com/andrizan/comicRD"
 license=('MIT')
 depends=(
+  'dav1d'
+  'fontconfig'
   'gcc-libs'
-  'glib2'
   'glibc'
-  'gtk3'
   'hicolor-icon-theme'
-  'libepoxy'
-  'libx11'
-  'libxi'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'vulkan-icd-loader'
+  'wayland'
 )
+optdepends=('xdg-desktop-portal: choosing folders and files')
 provides=('comicrd')
 conflicts=('comicrd')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/andrizan/comicRD/releases/download/v${pkgver}/comicrd-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('e6f9948afdfabed048b117e98b0c2ad47df8297a7426207a607b55787d571813')
+sha256sums=('7d627bff33986d722209f85ed16c1a93f422cedef7214d1b76b4f2a6161d0ea5')
 
 package() {
   cp -R --no-preserve=ownership "${srcdir}/comicrd-${pkgver}-linux-x86_64/opt" "${pkgdir}/"
