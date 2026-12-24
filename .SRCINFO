@@ -1,6 +1,6 @@
 pkgbase = relic-secrets-bin
 	pkgdesc = End-to-end encrypted secrets for developers and AI agents
-	pkgver = 0.14.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/heycupola/relic
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = relic-secrets-bin
 	conflicts = relic
 	options = !debug
 	options = !strip
-	source = relic-secrets-bin-0.14.0-LICENSE::https://raw.githubusercontent.com/heycupola/relic/v0.14.0/LICENSE
+	source = relic-secrets-bin-0.16.0-LICENSE::https://raw.githubusercontent.com/heycupola/relic/v0.16.0/LICENSE
 	sha256sums = c5a392b040aa7f06cfd78c6e19bb0a4fc2801d19585a46a036f9793bd908e53a
-	source_x86_64 = relic-secrets-bin-0.14.0-x86_64.tar.gz::https://github.com/heycupola/relic/releases/download/v0.14.0/relic-linux-x64.tar.gz
-	sha256sums_x86_64 = c63a27477242e28e2be4866e71f59a62ec4542fb1222f8299c63271c2b5072cd
+	source_x86_64 = relic-secrets-bin-0.16.0-x86_64.tar.gz::https://github.com/heycupola/relic/releases/download/v0.16.0/relic-linux-x64.tar.gz
+	sha256sums_x86_64 = 1710696a1121978ff69200a0a2816a9a485a822c94311b1ff70ca18a6c231fea
 
 pkgname = relic-secrets-bin
