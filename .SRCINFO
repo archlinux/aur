@@ -1,6 +1,6 @@
 pkgbase = atomsk-shell
 	pkgdesc = Hyprland and Quickshell desktop environment with dynamic theming
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/kristyancarvalho/atomsk
 	arch = any
@@ -67,7 +67,7 @@ pkgbase = atomsk-shell
 	conflicts = hyprism-shell-git
 	replaces = hyprism-shell
 	backup = etc/pam.d/atomsk-lock
-	source = atomsk-shell-0.7.1.tar.gz::https://github.com/kristyancarvalho/atomsk/archive/refs/tags/v0.7.1.tar.gz
-	sha256sums = ad1d75f64490d4b4f2850cbf71dd5fe00e0b1f87773d0931f10ed11bac9435f5
+	source = atomsk-shell-0.7.2.tar.gz::https://github.com/kristyancarvalho/atomsk/archive/refs/tags/v0.7.2.tar.gz
+	sha256sums = 91787d064c280d658d6c2d2f551f500c3b9b0c89f790702d288a5da6bacd721c
 
 pkgname = atomsk-shell
