@@ -2,6 +2,7 @@
 pkgname=twilightmc-snapshot-bin
 pkgver=0.8.0~snapshot.20261222.bcfb2e7
 pkgrel=1
+epoch=1
 pkgdesc="TwilightMC launcher (snapshot)"
 arch=('x86_64')
 url="https://github.com/BlackCatOfficialytb/TwilightMC-OSS"
