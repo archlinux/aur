@@ -2,7 +2,7 @@
 # Maintainer: codested <https://github.com/codested>
 
 pkgname='chagg-bin'
-pkgver=0.16.3
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='A modern release-note workflow tool'
 url='https://chagg.dev'
@@ -12,10 +12,10 @@ provides=('chagg')
 conflicts=('chagg')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.binary::https://github.com/codested/chagg/releases/download/${pkgver}/chagg-linux-arm64")
-sha256sums_aarch64=('b8b2476899b1f5a194de67302e36dfd157ce48cfca2fb34798b4d37fdf917fcd')
+sha256sums_aarch64=('db6de1f79a47d03727f4b04f1fe044aee02c1796d039acdbb88813fbfcfa51b3')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.binary::https://github.com/codested/chagg/releases/download/${pkgver}/chagg-linux-amd64")
-sha256sums_x86_64=('eeeb2a5a2fad674419a3358715212c11eb2c2bbfd172842d4a8304961e31b0eb')
+sha256sums_x86_64=('e2c350cb271109aaa73b7c4cc2f0d38e5605f15e8b4a9207359d4ff536392ee9')
 
 package() {
   install -Dm755 "./chagg" "${pkgdir}/usr/bin/chagg"
