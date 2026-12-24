@@ -1,6 +1,6 @@
 pkgbase = apifox-appimage-bin
 	pkgdesc = Apifox = Postman + Swagger + Mock + JMeter. API design, debugging, mocking and testing client (official Linux build)
-	pkgver = 2.8.58
+	pkgver = 2.8.59
 	pkgrel = 1
 	url = https://apifox.com/
 	arch = x86_64
@@ -39,15 +39,15 @@ pkgbase = apifox-appimage-bin
 	optdepends = java-runtime: run Java-based test scripts and plugins
 	optdepends = nodejs: run Node.js-based test scripts and plugins
 	optdepends = libappindicator-gtk3: tray icon support
-	provides = apifox=2.8.58
+	provides = apifox=2.8.59
 	conflicts = apifox
-	noextract = apifox-2.8.58-x86_64.zip
-	noextract = apifox-2.8.58-aarch64.zip
+	noextract = apifox-2.8.59-x86_64.zip
+	noextract = apifox-2.8.59-aarch64.zip
 	options = !strip
 	options = !debug
-	source_x86_64 = apifox-2.8.58-x86_64.zip::https://file-assets.apifox.com/download/Apifox-linux-latest.zip
-	sha256sums_x86_64 = 43d5b16dac1b4242da4e39c6d7adf1fb6717da7baf8e6885007f10451868410f
-	source_aarch64 = apifox-2.8.58-aarch64.zip::https://file-assets.apifox.com/download/Apifox-linux-arm64-latest.zip
-	sha256sums_aarch64 = e5668b2475b6fcb9d3eba3c970fb7e62e15ccede94304de43f8254e1cc36796d
+	source_x86_64 = apifox-2.8.59-x86_64.zip::https://file-assets.apifox.com/download/Apifox-linux-latest.zip
+	sha256sums_x86_64 = 3085518a3689f41d1ff28c4cd8cf0e9d5b0d54c5c77bb839f8327e1ddd719a1c
+	source_aarch64 = apifox-2.8.59-aarch64.zip::https://file-assets.apifox.com/download/Apifox-linux-arm64-latest.zip
+	sha256sums_aarch64 = da2bccffab6dfbe8193e29f85febc8c7e3ed9fe502979c8734f5324e0aa7ec99
 
 pkgname = apifox-appimage-bin
