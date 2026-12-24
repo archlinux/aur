@@ -1,6 +1,6 @@
 pkgbase = anihot-app
 	pkgdesc = Linux client for AniHot anime streaming app
-	pkgver = 7.0.1
+	pkgver = 7.0.4
 	pkgrel = 1
 	url = https://github.com/MrGlany/AniHotAppPC
 	install = anihot-app.install
@@ -15,7 +15,7 @@ pkgbase = anihot-app
 	depends = libsecret
 	depends = desktop-file-utils
 	options = !debug
-	source = anihot-7.0.1.zip::https://github.com/MrGlany/AniHotAppPC/releases/download/7.0.1r/7.0.1-linux.zip
-	sha256sums = f4796904321a588166174a83cf3dcb1db3817745d1c7502bfb9916f2137686a4
+	source = anihot-7.0.4.zip::https://github.com/MrGlany/AniHotAppPC/releases/download/7.0.4r/7.0.4-linux.zip
+	sha256sums = a1bb361fc556c88590bae0c1f9364a4bf994e0ccab5edf01663f08349cd5dbae
 
 pkgname = anihot-app

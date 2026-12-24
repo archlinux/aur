@@ -1,7 +1,7 @@
 # Maintainer: RimuruTemp1421 <daser1421official@gmail.com>
 
 pkgname=anihot-app
-pkgver=7.0.1
+pkgver=7.0.4
 pkgrel=1
 pkgdesc="Linux client for AniHot anime streaming app"
 arch=('x86_64')
@@ -27,8 +27,7 @@ source=(
     "anihot-${pkgver}.zip::https://github.com/MrGlany/AniHotAppPC/releases/download/${pkgver}r/${pkgver}-linux.zip"
 )
 
-# Replace with the actual SHA-256 of the 7.0.1 archive.
-sha256sums=('f4796904321a588166174a83cf3dcb1db3817745d1c7502bfb9916f2137686a4')
+sha256sums=('a1bb361fc556c88590bae0c1f9364a4bf994e0ccab5edf01663f08349cd5dbae')
 
 package() {
     cd "$srcdir"
@@ -44,6 +43,7 @@ package() {
     install -dm755 "$pkgdir/usr/lib/$pkgname/lib"
     cp -a lib/*.so "$pkgdir/usr/lib/$pkgname/lib/"
 
+    # Do not install anihot_updater: updates are managed by pacman.
     # Application binaries
     install -Dm755 "AniHot App" \
         "$pkgdir/usr/lib/$pkgname/anihot-app"
