@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=alter-zero-bin
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Memory-efficient terminal agent harness for coding and automation"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/alter-zero-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/alter-zero-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('637eb49b8aaab0b79df1d4e1bb06c302ff6ac3411476897b2fca9bb8757ec7e4')
-sha256sums_aarch64=('159b25770550ca90792330a97a5c30bd15119d85d099d0897850fdd700a3f1ad')
+sha256sums_x86_64=('2c80cb9412129d74aedf0edd9f9dbc43db272336bb60f953f5556742541395a0')
+sha256sums_aarch64=('f6101d4d99f33f5812d98c5909507093c1882f4b670eb77ad189ab9e2328b3a0')
 
 package() {
   local _dir
