@@ -1,8 +1,8 @@
 pkgbase = riff-client
 	pkgdesc = Native Spotify client for the GNOME desktop
-	pkgver = 26.10
+	pkgver = 26.12
 	pkgrel = 1
-	url = https://github.com/Diegovsky/riff
+	url = https://github.com/Riff-Developers/riff/
 	arch = x86_64
 	arch = armv7h
 	arch = aarch64
@@ -19,7 +19,7 @@ pkgbase = riff-client
 	depends = alsa-lib
 	depends = libpulse
 	options = !lto
-	source = riff-client::git+https://github.com/Diegovsky/riff.git#commit=8eb94626b7ba4cb814d034adc2a28e304a3d8b59
+	source = riff-client::git+https://github.com/Riff-Developers/riff.git#commit=dde1b84e1cfc22cfeba831d01bea09fb53a450e1
 	sha256sums = SKIP
 
 pkgname = riff-client

@@ -1,17 +1,17 @@
 # Maintainer: Park Frazer <park@porkfreezer.com>
 
 pkgname=riff-client
-pkgver=26.10
+pkgver=26.12
 pkgrel=1
 pkgdesc="Native Spotify client for the GNOME desktop"
 arch=('x86_64' 'armv7h' 'aarch64')
-url="https://github.com/Diegovsky/riff"
+url="https://github.com/Riff-Developers/riff/"
 license=('MIT')
 depends=(gtk4 libadwaita alsa-lib libpulse)
 makedepends=(meson ninja cmake blueprint-compiler rust git 'java-runtime-headless>=11')
 options=(!lto)
 
-source=("$pkgname::git+https://github.com/Diegovsky/riff.git#commit=8eb94626b7ba4cb814d034adc2a28e304a3d8b59")
+source=("$pkgname::git+https://github.com/Riff-Developers/riff.git#commit=dde1b84e1cfc22cfeba831d01bea09fb53a450e1")
 noextract=()
 sha256sums=("SKIP")
 validpgpkeys=()
