@@ -4,7 +4,7 @@
 # Contributor: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 pkgname=postman-bin
-pkgver=12.42.1
+pkgver=12.42.3
 pkgrel=1
 pkgdesc="Build, test, and document your APIs faster"
 provides=('postman')
@@ -20,8 +20,8 @@ source_x86_64=("postman-${pkgver}-linux-${arch[0]}.tar.gz::https://dl.pstmn.io/d
 source_aarch64=("postman-${pkgver}-linux-${arch[1]}.tar.gz::https://dl.pstmn.io/download/version/${pkgver}/linux_arm64")
 
 sha256sums=('d87542ac18455ff341da7c5efd01db96a01f659b1bf546840aa4ac8bd085802d')
-sha256sums_x86_64=('01c40d389e0062b57b5695c87c8cc902d1dd62a0906aeeaca866129ef6dcc342')
-sha256sums_aarch64=('75feba1305f4c6ad54c85065145f8bed32699a1235e16456fa5e7f815a2878a4')
+sha256sums_x86_64=('3bd63d88a725eef8aa7a9ffde339da18a3af4905ae675eed4eb34deb20d94534')
+sha256sums_aarch64=('8c2baf68c5ef5fb23ded6d5156af22bb3ec586b984637d7e539b780cfb9431de')
 
 package() {
   install -dm755 "${pkgdir}/opt/"
