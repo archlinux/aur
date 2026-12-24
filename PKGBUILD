@@ -37,13 +37,13 @@ pkgname=sccache-jetm
 _upstream=sccache
 _target=x86_64-unknown-linux-gnu
 pkgver=0.23.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Shared compilation cache - build with distributed-compile fixes'
 arch=(x86_64)
 url=https://github.com/mozilla/sccache
 license=(Apache-2.0)
 depends=(
-  gcc-libs
+  libgcc
   glibc
   openssl
 )
