@@ -1,0 +1,9 @@
+
+[Desktop Entry]
+Type=Application
+Name=DvDoc GUI
+Comment=A documentation viewing program
+Icon=dvdoc
+Exec=dvdoc-gui %U
+Terminal=false
+Categories=Development;Documentation;
