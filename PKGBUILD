@@ -9,12 +9,14 @@
 # this branch rather than from a hardcoded mainline release tag.
 # lilac advances _commit on new rocm-branch commits (see lilac.yaml);
 # pkgver() then picks up the new describe output automatically.
-# pkgrel=4: lilac clean-chroot validation of the new describe-based pkgver
+# pkgrel=5: also package the Python `ftllm` CLI (libfastllm_tools.so +
+# tools/fastllm_pytools) so the documented `ftllm run/server/...` entry point
+# exists; previously only the legacy C++ `fastllm` binary was installed.
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
 pkgver=0.1.8.2.r16.gb712619
-pkgrel=4
-pkgdesc='FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build'
+pkgrel=5
+pkgdesc='FastLLM inference engine (ftllm CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
 license=('Apache-2.0')
@@ -23,6 +25,32 @@ depends=(
   'numactl'
   'gcc-libs'
   'glibc'
+  # `ftllm` is a Python frontend around ctypes-loaded libfastllm_tools.so.
+  'python'
+  'python-numpy'
+  'python-pillow'
+  'python-requests'
+  'python-transformers'
+  'python-jinja'
+  'python-sentencepiece'
+  # OpenAI-compatible API server / launcher / WebUI.
+  'python-fastapi'
+  'uvicorn'
+  'python-pydantic'
+  'python-openai'
+  'python-shortuuid'
+  'python-partial-json-parser'
+)
+optdepends=(
+  'python-modelscope-git: ModelScope 模型下载与启动器集成'
+  'aria2: ftllm download 的默认 aria2c 下载后端'
+  'python-imageio: 多模态视频输入解码'
+  'python-imageio-ffmpeg: imageio 的 FFmpeg 视频后端'
+  'python-pptx: WebUI 生成 PPTX 演示文稿'
+  'python-pypdf: WebUI 知识库 PDF 解析'
+  'python-pandas: WebUI 数据分析智能体'
+  'python-openpyxl: WebUI 读取 XLSX 文件'
+  'python-xlsxwriter: WebUI 导出 Excel 报表'
 )
 makedepends=('git' 'cmake' 'ninja' 'python' 'gcc' 'patchelf')
 # LTO across the HIP + C++ objects produces unresolved symbols with ROCm clang.
@@ -67,7 +95,10 @@ build() {
     -DCMAKE_PREFIX_PATH=/opt/rocm \
     -DCMAKE_CXX_COMPILER=/usr/bin/g++ \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++
-  cmake --build build --target main quant --parallel "$(nproc)"
+  # fastllm_tools is the shared library loaded by the upstream Python CLI
+  # (`ftllm`); its POST_BUILD step also stages the ftllm package in
+  # build/tools/ftllm together with build_info.json.
+  cmake --build build --target main quant fastllm_tools --parallel "$(nproc)"
 }
 
 package() {
@@ -77,7 +108,47 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 
+  # Upstream's primary CLI is the Python `ftllm` package in
+  # tools/fastllm_pytools (imported as `ftllm`). CMake copies it plus
+  # libfastllm_tools.so and build_info.json into build/tools/ftllm.
+  local _site
+  _site="$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+  install -d "$pkgdir/$_site/ftllm"
+  cp -r build/tools/ftllm/. "$pkgdir/$_site/ftllm/"
+
+  # Console entry point (upstream setup*.py: ftllm = ftllm.cli:main).
+  install -d "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/ftllm" <<'EOF'
+#!/usr/bin/python
+import sys
+
+from ftllm.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())
+EOF
+  chmod 755 "$pkgdir/usr/bin/ftllm"
+
+  # Minimal dist-info so ftllm.__init__ / `ftllm --version` can resolve the
+  # version through importlib.metadata without pip being involved.
+  local _dist="$pkgdir/$_site/ftllm-$pkgver.dist-info"
+  install -d "$_dist"
+  cat > "$_dist/METADATA" <<EOF
+Metadata-Version: 2.1
+Name: ftllm
+Version: $pkgver
+Summary: FastLLM inference engine CLI (ROCm gfx90a build)
+License: Apache-2.0
+EOF
+  cat > "$_dist/entry_points.txt" <<'EOF'
+[console_scripts]
+ftllm = ftllm.cli:main
+EOF
+
   # ROCm clang bakes its resource-dir into RUNPATH; libraries resolve from
   # /opt/rocm/lib (ld.so.conf.d), so drop it to satisfy namcap.
-  patchelf --remove-rpath "$pkgdir/usr/bin/fastllm" "$pkgdir/usr/bin/fastllm-quant"
+  patchelf --remove-rpath \
+    "$pkgdir/usr/bin/fastllm" \
+    "$pkgdir/usr/bin/fastllm-quant" \
+    "$pkgdir/$_site/ftllm/libfastllm_tools.so"
 }
