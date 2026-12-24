@@ -1,4 +1,4 @@
-# Maintainer: Xyqra <xyqra@xyqra.ch>
+# Contributor: Xyqra <xyqra@xyqra.ch>
 pkgname=moltorino-git
 pkgver=r6041.810bba4b0
 pkgrel=1
@@ -19,6 +19,7 @@ depends=(
     'webkit2gtk-4.1'
     'json-glib'
     'ffmpeg'
+    'libwebm'
 )
 makedepends=(
     'git'
@@ -27,7 +28,6 @@ makedepends=(
     'qt6-tools'
     'pkgconf'
     'rapidjson'
-    'libwebm'
 )
 optdepends=('qt6-wayland: Wayland support')
 provides=('moltorino')
