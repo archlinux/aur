@@ -13,7 +13,7 @@ arch=('x86_64' 'aarch64')
 url="https://www.getpostman.com"
 options=(!strip)
 license=('custom')
-depends=('libcups' 'systemd-libs' 'libxfixes' 'libx11' 'cairo' 'nspr' 'hicolor-icon-theme' 'bash' 'at-spi2-core' 'expat' 'libxkbcommon' 'glib2' 'pango' 'libxcomposite' 'mesa' 'nss' 'gcc-libs' 'gtk3' 'libxrandr' 'libdrm' 'libxcb' 'libxext' 'alsa-lib' 'libxdamage' 'dbus' 'libsecret' 'glibc')
+depends=('glibc' 'libgcc' 'bash' 'libcups' 'systemd-libs' 'libxfixes' 'libx11' 'libxcb' 'libxext' 'libxdamage' 'cairo' 'nspr' 'at-spi2-core' 'expat' 'libxkbcommon' 'glib2' 'pango' 'libxcomposite' 'mesa' 'nss' 'gtk3' 'libxrandr' 'libdrm' 'alsa-lib' 'dbus' 'libsecret' 'hicolor-icon-theme')
 
 source=("postman.desktop")
 source_x86_64=("postman-${pkgver}-linux-${arch[0]}.tar.gz::https://dl.pstmn.io/download/version/${pkgver}/linux64")
