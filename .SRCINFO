@@ -1,6 +1,6 @@
 pkgbase = faro-bin
 	pkgdesc = Terminal client for Signal, built for people who live in tmux (prebuilt binary)
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://getfaro.dev
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = faro-bin
 	conflicts = faro
 	options = !strip
 	options = !debug
-	source_x86_64 = faro-x86_64-unknown-linux-gnu-0.2.2.tar.xz::https://github.com/harababurel/faro/releases/download/v0.2.2/faro-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 1ef957bf74a816693997ea51139198701f11718ffa2f87b78bad666769080031
-	source_aarch64 = faro-aarch64-unknown-linux-gnu-0.2.2.tar.xz::https://github.com/harababurel/faro/releases/download/v0.2.2/faro-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 2e9d3007fe4e91d33424a35c919bf3c0a29bf4e9694b5b8ac23e20e21f2a6a03
+	source_x86_64 = faro-x86_64-unknown-linux-gnu-0.2.3.tar.xz::https://github.com/harababurel/faro/releases/download/v0.2.3/faro-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 9b2bcfc2eae4b9f91f158fb2a8498f14e93f0f31c27d22ee27bf193a89975b8f
+	source_aarch64 = faro-aarch64-unknown-linux-gnu-0.2.3.tar.xz::https://github.com/harababurel/faro/releases/download/v0.2.3/faro-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = a26d21dd6b3b54e7557f07b15187c1334b29e5e3453440e8865cccc787d990f4
 
 pkgname = faro-bin
