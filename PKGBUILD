@@ -28,9 +28,9 @@
 # different versions. Bump pkgrel when only _kahawai changes.
 
 pkgname=kahawai-gstreamer
-pkgver=1.28.9
-pkgrel=3
-_kahawai=0.0.28-rc.1
+pkgver=1.28.10
+pkgrel=1
+_kahawai=0.0.30-rc.1
 _prefix=/opt/kahawai-gstreamer
 pkgdesc="GStreamer with Kahawai's patches, isolated in /opt/kahawai-gstreamer"
 arch=(x86_64 aarch64)
@@ -82,13 +82,11 @@ source=(
   "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-$pkgver/gst-plugins-rs-gstreamer-$pkgver.tar.bz2"
   "https://github.com/iksteen/kahawai/releases/download/v$_kahawai/kahawai-$_kahawai-source.tar.gz"
   kahawai-isolate.patch
-  "https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/raw/1.28.9-3/0002-spandsp-Build-with-spandsp-3.patch"
 )
-sha256sums=('6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7'
-            'e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1'
-            '739f1a56bb6f73351fd83bd245f87582f531e226d1f6475584c13aec81216a4d'
-            'ae3fa961395406d8309f7d493a28c084e6350e639b009203d8bee59ef02f2086'
-            '03e0c90ec30da621709fd3a645c3de1cfe528780fb4773686e15dcd3067422ae')
+sha256sums=('f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2'
+            '117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833'
+            'e419ac897ea80ff1b19f446a3ff3b061ab92b8505294cede43f9eb90c9b657e2'
+            'ae3fa961395406d8309f7d493a28c084e6350e639b009203d8bee59ef02f2086')
 
 die() { error "$*"; exit 1; }
 
@@ -102,7 +100,7 @@ prepare() {
   # A patch that stops applying must FAIL the build, as in kahawai's Dockerfile:
   # skipping it ships a GStreamer that looks right and is missing a fix.
   for p in "$srcdir/kahawai-$_kahawai"/patches/gstreamer/*.patch \
-           "$srcdir"/0002-spandsp-Build-with-spandsp-3.patch "$srcdir"/kahawai-isolate.patch; do
+           "$srcdir"/kahawai-isolate.patch; do
     echo "  -> applying ${p##*/}"
     git apply "$p" || die "FAILED to apply ${p##*/}"
   done
