@@ -1,6 +1,6 @@
 pkgbase = econumo-bin
 	pkgdesc = Personal and family budgeting app with multi-currency support
-	pkgver = 1.9.0
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/econumo/econumo
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = econumo-bin
 	provides = econumo
 	conflicts = econumo
 	options = !debug
-	source = econumo-bin-1.9.0-LICENSE::https://raw.githubusercontent.com/econumo/econumo/v1.9.0/LICENSE
+	source = econumo-bin-1.10.0-LICENSE::https://raw.githubusercontent.com/econumo/econumo/v1.10.0/LICENSE
 	sha256sums = 4b2b4190ca6c35ffeab5904b22dce04805237196e9d381a365bc3c510c01d402
-	source_x86_64 = econumo-bin-1.9.0-x86_64::https://github.com/econumo/econumo/releases/download/v1.9.0/econumo-linux-amd64
-	sha256sums_x86_64 = dd2d74367179b6c7f967ce8cf732541db7f29dda9e1c0d3db28fe77332c3ff95
-	source_aarch64 = econumo-bin-1.9.0-aarch64::https://github.com/econumo/econumo/releases/download/v1.9.0/econumo-linux-arm64
-	sha256sums_aarch64 = 2953709a23047a635f9cac165379e5b704b27dbdf8d7dfe38e62919d8202f78b
+	source_x86_64 = econumo-bin-1.10.0-x86_64::https://github.com/econumo/econumo/releases/download/v1.10.0/econumo-linux-amd64
+	sha256sums_x86_64 = a5e718d8efe638bb1ce589b2cf564690eff090d6f0643eb94fedff439b8535c6
+	source_aarch64 = econumo-bin-1.10.0-aarch64::https://github.com/econumo/econumo/releases/download/v1.10.0/econumo-linux-arm64
+	sha256sums_aarch64 = b97bff33198f4756890f4d0b3227f02dcbef5fd134634e86fdefc45dcb93642b
 
 pkgname = econumo-bin
