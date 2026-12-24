@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-test-bin'
-pkgver=1.110.2
+pkgver=1.110.3
 pkgrel=1
 pkgdesc='DDEV: a local web development environment'
 url='https://github.com/ddev/ddev'
@@ -11,14 +11,14 @@ arch=('aarch64' 'x86_64')
 license=('Apache-2.0')
 provides=('ddev')
 conflicts=('ddev')
-depends=('docker' 'docker-buildx' 'mkcert')
+depends=('docker' 'docker-buildx' 'ddev-mkcert-bin')
 optdepends=('bash-completion: subcommand completion support' 'cloudflared: ddev share --provider=cloudflared' 'ngrok: ddev share with the default provider' 'nss: Firefox trust for mkcert certificates' 'sudo: add hostnames to /etc/hosts' 'xdg-utils: ddev launch and opening URLs')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-arm64.v${pkgver}.tar.gz")
-sha256sums_aarch64=('707097b5a7eac86a6b8883c2dbab999e530e3936c53731646dd52cb854337270')
+sha256sums_aarch64=('8e88b848ee622c561a623ed4213b5a493e576109656cae400616765a8b64b6b4')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-amd64.v${pkgver}.tar.gz")
-sha256sums_x86_64=('88899377db672dd5b291f2abb420d548aa245472c6d478ee4de5cc8696ecc457')
+sha256sums_x86_64=('4e1a24f3fc1be6717cf6dd68448639b7786542ad0cb1e63af37df71e9e448798')
 
 package() {
   # bin
