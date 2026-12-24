@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agentic-orchestrator-bin
-pkgver=0.163.0
+pkgver=0.164.0
 pkgrel=1
 pkgdesc="Turn a goal into a supervised AI agent run"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agentic-orchestrator_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agentic-orchestrator_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('b8b02148057a7b472069db6d4503845c648b5ba5cc4fe5e4e8b1af6df9da3202')
-sha256sums_aarch64=('f77cb4260d78dc4f9f13ce49a9d3a0d758bda3fbe7b440116d431064dafe9e88')
+sha256sums_x86_64=('a0dff132aad5d2ea4645faad48078ff2fb6db1d754e2a9fd234de785b6ab419c')
+sha256sums_aarch64=('11cc0e1541a4a51881f7658c3389cc23ab364cf0b431f690865492d27363052d')
 
 package() {
   install -Dm755 "agentico" "${pkgdir}/usr/bin/agentico"
