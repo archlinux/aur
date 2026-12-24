@@ -1,7 +1,7 @@
 pkgbase = welink-wine
-	pkgdesc = 华为云 WeLink 数字化办公平台（官方 Windows 客户端 + wine，已修复输入框打字、对接 Linux 原生文件对话框并启用 GPU 加速）
+	pkgdesc = 华为云 WeLink 数字化办公平台（官方 Windows 客户端 + wine，已修复输入框打字、对接 Linux 原生文件对话框与桌面通知并启用 GPU 加速）
 	pkgver = 7.63.2
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.huaweicloud.com/product/welink.html
 	install = welink-wine.install
 	arch = x86_64

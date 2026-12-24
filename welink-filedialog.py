@@ -8,6 +8,8 @@
 org.freedesktop.FileManager1)，在 KDE Plasma / GNOME 等桌面下弹出系统原生文件对话框
 （与 Linux 原生微信体验一致）；若 portal 不可用则回退到 zenity。
 """
+import base64
+import html
 import json
 import os
 import random
@@ -20,6 +22,10 @@ import urllib.parse
 
 DATA_DIR = os.path.join(
     os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
+    "welink-wine",
+)
+CACHE_DIR = os.path.join(
+    os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
     "welink-wine",
 )
 PREFIX_DIR = os.path.realpath(
@@ -363,12 +369,119 @@ def show_item_in_folder(raw_path):
     return {"ok": False}
 
 
+def save_notify_icon(icon_png_b64):
+    if not icon_png_b64 or not isinstance(icon_png_b64, str):
+        return ""
+    try:
+        raw = base64.b64decode(icon_png_b64, validate=True)
+        if not raw or len(raw) > 2 * 1024 * 1024:
+            return ""
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        slot = os.getpid() % 8
+        p = os.path.join(CACHE_DIR, f"notify_icon_{slot}.png")
+        tmp = p + ".tmp"
+        with open(tmp, "wb") as f:
+            f.write(raw)
+        os.replace(tmp, p)
+        return p
+    except Exception:
+        return ""
+
+
+def notify_desktop(req):
+    title = str(req.get("title") or "").strip() or "WeLink"
+    body = str(req.get("body") or "").strip()
+    silent = bool(req.get("silent", False))
+    urgency_str = str(req.get("urgency") or "normal").lower()
+    urgency = 0 if urgency_str == "low" else (2 if urgency_str == "critical" else 1)
+
+    image_path = save_notify_icon(req.get("iconPngBase64"))
+    if not image_path and req.get("iconPath"):
+        lp = win_to_linux(req.get("iconPath"))
+        if lp and os.path.isfile(lp):
+            image_path = os.path.realpath(lp)
+
+    try:
+        from gi.repository import Gio, GLib
+
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        hints = {
+            "desktop-entry": GLib.Variant("s", "welink-wine"),
+            "urgency": GLib.Variant("y", urgency),
+        }
+        if silent:
+            hints["suppress-sound"] = GLib.Variant("b", True)
+        if image_path:
+            hints["image-path"] = GLib.Variant("s", image_path)
+
+        safe_body = html.escape(body, quote=False)
+        ret = bus.call_sync(
+            "org.freedesktop.Notifications",
+            "/org/freedesktop/Notifications",
+            "org.freedesktop.Notifications",
+            "Notify",
+            GLib.Variant(
+                "(susssasa{sv}i)",
+                ("WeLink", 0, "welink-wine", title, safe_body, [], hints, -1),
+            ),
+            GLib.VariantType("(u)"),
+            Gio.DBusCallFlags.NONE,
+            2000,
+            None,
+        )
+        return {"ok": True, "id": int(ret.unpack()[0])}
+    except Exception:
+        if shutil.which("notify-send"):
+            try:
+                cmd = ["notify-send", "-a", "WeLink", "-i", image_path or "welink-wine", title]
+                if body:
+                    cmd.append(body)
+                subprocess.Popen(
+                    cmd,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                return {"ok": True, "id": 0}
+            except Exception:
+                pass
+    return {"ok": False, "id": 0}
+
+
+def close_notification(req):
+    nid = int(req.get("id") or 0)
+    if nid <= 0:
+        return {"ok": True}
+    try:
+        from gi.repository import Gio, GLib
+
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        bus.call_sync(
+            "org.freedesktop.Notifications",
+            "/org/freedesktop/Notifications",
+            "org.freedesktop.Notifications",
+            "CloseNotification",
+            GLib.Variant("(u)", (nid,)),
+            None,
+            Gio.DBusCallFlags.NONE,
+            2000,
+            None,
+        )
+        return {"ok": True}
+    except Exception:
+        return {"ok": False}
+
+
 def handle_request(req):
     action = req.get("action", "dialog")
     if action == "ping":
         return {"ok": True, "paths": [load_last_dir()]}
     if action == "showItemInFolder":
         return show_item_in_folder(req.get("path", ""))
+    if action == "notify":
+        return notify_desktop(req)
+    if action == "closeNotification":
+        return close_notification(req)
 
     try:
         return portal_file_chooser(req)

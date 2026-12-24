@@ -112,6 +112,7 @@ case "$1" in
         echo "用法: welink-wine [-r|--redeploy] [-h|--help] [-- WeLink 参数]"
         echo "  -r  强制重新部署应用文件（不清除登录数据）"
         echo "  环境变量 WELINK_NATIVE_DIALOG=0 禁用 Linux 原生文件对话框（回退到 wine 对话框）"
+        echo "  环境变量 WELINK_NATIVE_NOTIFY=0 禁用 Linux 原生桌面通知（仍拦截崩溃的 WinRT Toast）"
         echo "  环境变量 WELINK_DISABLE_GPU=1   禁用 GPU 硬件加速（回退到软件渲染）"
         echo "  环境变量 WELINK_LANG=zh         保持中文 locale 运行（会导致输入框无法打字）"
         exit 0 ;;
