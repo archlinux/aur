@@ -1,15 +1,17 @@
 pkgbase = freeclaw
 	pkgdesc = Community fork of OpenClaw with local inference improvements
-	pkgver = 39
+	pkgver = 40
 	pkgrel = 1
 	url = https://codeberg.org/LuminaNAO/freeclaw
 	arch = x86_64
 	license = MIT
 	depends = nodejs
 	depends = npm
+	optdepends = pipewire-audio: local Talk audio and WebRTC echo cancellation
+	optdepends = wireplumber: default audio device routing for Talk
 	options = !strip
 	options = !debug
-	source = git+https://codeberg.org/LuminaNAO/freeclaw.git#tag=v39
+	source = git+https://codeberg.org/LuminaNAO/freeclaw.git#tag=v40
 	sha256sums = SKIP
 
 pkgname = freeclaw

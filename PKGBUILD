@@ -4,13 +4,15 @@
 # refs, missing deps, and missing options three times. Verify after publish:
 # llama-launcher/utils/check-aur-sync.sh must report OK for all packages.
 pkgname=freeclaw
-pkgver=39
+pkgver=40
 pkgrel=1
 pkgdesc="Community fork of OpenClaw with local inference improvements"
 arch=(x86_64)
 url="https://codeberg.org/LuminaNAO/freeclaw"
 license=(MIT)
 depends=(nodejs npm)
+optdepends=('pipewire-audio: local Talk audio and WebRTC echo cancellation'
+            'wireplumber: default audio device routing for Talk')
 # node_modules ships ~2 GB with dozens of prebuilt .node/Go/Rust binaries;
 # strip/debugedit over that tree takes many minutes and can corrupt prebuilt
 # binaries. Nothing here benefits from stripping.
