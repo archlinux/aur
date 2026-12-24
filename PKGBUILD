@@ -9,7 +9,7 @@
 # the version or resubmit without explicit user instruction.
 
 pkgname=pomodoro-timer-web
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fully client-side Pomodoro web app: focus/break timer, tasks, streaks, daily challenge, music player, statistics, settings and shortcuts"
 url="https://github.com/vlaktaks/pomodoro-timer"
@@ -18,7 +18,7 @@ arch=('any')
 makedepends=('nodejs' 'npm')
 depends=('python')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/vlaktaks/pomodoro-timer/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8f3706b9630325d8ac19e7598e1e5881e4bdfb80a379764943c0f1dda1df2564')
+sha256sums=('9440bd6da4eedffa702d1d09f34fc234f4c7c4c848ab124e6c4789463eea8dc0')
 
 build() {
   cd "${srcdir}/pomodoro-timer-${pkgver}"
@@ -60,7 +60,7 @@ set -euo pipefail
 APP_DIR="/usr/share/pomodoro-timer-web"
 PORT="${POMODORO_PORT:-4173}"
 URL="http://127.0.0.1:${PORT}/"
-VERSION="0.1.3"
+VERSION="0.2.0"
 
 if [[ "${1:-}" == "--version" || "${1:-}" == "-v" || "${1:-}" == "version" ]]; then
   echo "pomodoro-timer-web ${VERSION}"
