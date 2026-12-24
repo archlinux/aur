@@ -43,9 +43,12 @@ conflicts=(gravecord gravecord-bin)
 options=(!strip !debug)
 # Upstream keeps only the last three nightly builds; this file is kept in sync
 # with the current nightly release by the automated update script.
-source=("$_pkgname-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/nightly/$_pkgname-$pkgver-1-x86_64.pkg.tar.zst")
+_archive="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
+source=("$_archive::$url/releases/download/nightly/$_archive")
+noextract=("$_archive")
 sha256sums=('a904b8d099df47a3cafa7fcc70d2ce52baf9119ce26868365990033a4cad9560')
 
 package() {
-  cp -a usr "$pkgdir/"
+  bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
+  mv "$pkgdir/usr/share/licenses/$_pkgname" "$pkgdir/usr/share/licenses/$pkgname"
 }

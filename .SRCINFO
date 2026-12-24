@@ -34,6 +34,7 @@ pkgbase = gravecord-nightly-bin
 	provides = gravecord
 	conflicts = gravecord
 	conflicts = gravecord-bin
+	noextract = gravecord-0.7.0.nightly.202612241011-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = gravecord-0.7.0.nightly.202612241011-1-x86_64.pkg.tar.zst::https://github.com/LoreanXavier/gravecord/releases/download/nightly/gravecord-0.7.0.nightly.202612241011-1-x86_64.pkg.tar.zst
