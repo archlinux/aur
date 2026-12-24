@@ -1,5 +1,5 @@
 pkgname=patchy-image-editor-bin
-pkgver=1.60
+pkgver=1.61
 pkgrel=1
 pkgdesc="Open-source image editor focused on PSD compatibility (binary release)"
 arch=('x86_64')
@@ -25,13 +25,13 @@ optdepends=(
   'sane: import from scanners'
 )
 provides=("patchy-image-editor=${pkgver}")
-conflicts=('patchy-image-editor-git')
+conflicts=('patchy-image-editor' 'patchy-image-editor-git')
 options=('!debug' '!strip')
 source=(
   "https://github.com/SethRobinson/Patchy/releases/download/v${pkgver}/PatchyLinux.flatpak"
   'LICENSE'
 )
-sha256sums=('275435d73595257e79874cff6e04b778c1bed78f9a8b78e3dbda435a31f6ce77'
+sha256sums=('bcda692df18cfcbd45adbfe37eb7db97591d594a8b32bff5e6cd3f2d5d8cc5a1'
             'bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d')
 
 prepare() {
