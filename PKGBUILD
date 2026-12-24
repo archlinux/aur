@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=herdr-bar-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Fuzzy tab jumping and automatic tab titles for herdr"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/jeffare
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/herdr-bar-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/herdr-bar-linux-aarch64")
 sha256sums=('419fe6a868a6b8cbbf364023506960dd97dcc28b288d53d9d28f9be5e6630fad')
-sha256sums_x86_64=('7f05aada8fe064cae004322a0a40d44a48a962cb4ca50b2d89aacc3ba50845b0')
-sha256sums_aarch64=('0514b3a399dbddc04016aa4e6664a835cdda34e830356e5ae5eefbdc0042a38c')
+sha256sums_x86_64=('569d02fe6993d38a787f791e0fbd38560f63a71884c4b313f131dc27060dff74')
+sha256sums_aarch64=('b2f9c021c14d76ecb178158cfd883138e2c6c2b1c1e10a493ac9556845b9386b')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/herdr-bar"
