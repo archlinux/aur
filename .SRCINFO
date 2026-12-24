@@ -1,6 +1,6 @@
 pkgbase = runecord-git
 	pkgdesc = Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)
-	pkgver = 0.3.1.r87.gbc849ff
+	pkgver = 0.3.2.r90.g0742121
 	pkgrel = 1
 	url = https://github.com/chess10kp/runecord
 	arch = x86_64
@@ -16,6 +16,9 @@ pkgbase = runecord-git
 	optdepends = gnome-keyring: store the login token in the system keyring
 	optdepends = kwallet: store the login token in the system keyring
 	optdepends = xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)
+	optdepends = gst-plugins-good: play video and audio link previews
+	optdepends = gst-plugins-base: play Ogg audio previews
+	optdepends = gst-libav: play H.264 video and AAC audio previews
 	provides = runecord
 	conflicts = runecord
 	source = runecord::git+https://github.com/chess10kp/runecord.git

@@ -1,7 +1,7 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-git
 _pkgname=runecord
-pkgver=0.3.1.r87.gbc849ff
+pkgver=0.3.2.r90.g0742121
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
@@ -11,7 +11,10 @@ depends=('dbus' 'systemd-libs' 'vulkan-icd-loader' 'libxkbcommon' 'wayland' 'hic
 makedepends=('cargo' 'git')
 optdepends=('gnome-keyring: store the login token in the system keyring'
             'kwallet: store the login token in the system keyring'
-            'xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)')
+            'xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)'
+            'gst-plugins-good: play video and audio link previews'
+            'gst-plugins-base: play Ogg audio previews'
+            'gst-libav: play H.264 video and AAC audio previews')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("$_pkgname::git+$url.git" 'runecord.desktop' 'runecord.svg')
