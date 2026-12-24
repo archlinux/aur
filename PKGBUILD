@@ -2,12 +2,12 @@
 
 pkgname="ploopy-headphones-toolbox-bin"
 pkgver=0.0.9
-pkgrel=1
+pkgrel=2
 pkgdesc="UI for configuring the Ploopy Headphones"
 arch=('x86_64')
 url="https://github.com/george-norton/headphones-toolbox"
 license=('GPL-3.0-only')
-depends=(webkit2gtk-4.1 gtk3 gdk-pixbuf2 pango cairo gdk-pixbuf2 libsoup3 glib2 gcc-libs glibc pango hicolor-icon-theme)
+depends=(webkit2gtk-4.1 gtk3 gdk-pixbuf2 pango cairo gdk-pixbuf2 libsoup3 glib2 libgcc libstdc++ libatomic glibc pango hicolor-icon-theme)
 
 _name="Ploopy Headphones Toolbox"
 _nameSource="Ploopy.Headphones.Toolbox"
