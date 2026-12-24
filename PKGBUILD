@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=lichii-bin
-pkgver=731
+pkgver=753
 pkgrel=1
 pkgdesc="Experimental Nintendo Switch and Switch 2 emulator, fork of Eden (upstream AppImage)"
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ _appimage_aarch64="${pkgname}-${pkgver}-aarch64${_flavor_aarch64}.AppImage"
 source_x86_64=("${_appimage_x86_64}::${url}/releases/download/build-${pkgver}/lichii-linux-x86_64${_flavor_x86_64}.AppImage")
 source_aarch64=("${_appimage_aarch64}::${url}/releases/download/build-${pkgver}/lichii-linux-aarch64${_flavor_aarch64}.AppImage")
 noextract=("$_appimage_x86_64" "$_appimage_aarch64")
-sha256sums_x86_64=('6e001f3c631486909941598bc70608923d9e45ca70cb633ccf806b02ba3e758b')
-sha256sums_aarch64=('c12572cbe4893fe9babc2750d5aec6b31ec833853fa9c0b2907aa51203ef712b')
+sha256sums_x86_64=('5925e9d9607456a6f65ce07e4f8edf1774343d999c7ad7a160cff65aef9ee5b0')
+sha256sums_aarch64=('5a072f00249f2315962c3d8f6c8a0831f9b791b076b4d1f4c52cb1521b18f97e')
 
 prepare() {
   local _appimage="_appimage_$CARCH"
