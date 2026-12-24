@@ -1,0 +1,18 @@
+pkgbase = jsign
+	pkgdesc = Code signing for Windows executables, Microsoft Installers and scripts
+	pkgver = 7.7
+	pkgrel = 1
+	url = https://github.com/ebourg/jsign
+	arch = any
+	license = Apache-2.0
+	makedepends = java-environment=25
+	makedepends = maven
+	depends = bash
+	depends = java-runtime-headless>=8
+	optdepends = opensc: OPENSC and NITROKEY keystores
+	optdepends = pcsclite: PIV, OPENPGP and CRYPTOCERTUM smart cards
+	optdepends = yubico-piv-tool: YUBIKEY keystore
+	source = jsign-7.7.tar.gz::https://github.com/ebourg/jsign/archive/refs/tags/7.7.tar.gz
+	sha256sums = dcab1bde37d95490a3fa46bdc5f237c072edf15c5b10550fbd7077a22830ed3a
+
+pkgname = jsign
