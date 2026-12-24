@@ -1,6 +1,6 @@
 pkgbase = mimixbox-bin
 	pkgdesc = BusyBox-inspired toolbox for Linux with additional original commands
-	pkgver = 0.42.7
+	pkgver = 0.42.8
 	pkgrel = 1
 	url = https://github.com/nao1215/mimixbox
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = mimixbox-bin
 	provides = mimixbox
 	conflicts = mimixbox
 	options = !strip
-	source = mimixbox-0.42.7-checksums.txt::https://github.com/nao1215/mimixbox/releases/download/v0.42.7/checksums.txt
-	sha256sums = 21d5f6b8437c11d78469979a6d101a2f8d9635d72d5214f0ff64f4f7f4105aac
-	source_x86_64 = mimixbox-0.42.7-x86_64.tgz::https://github.com/nao1215/mimixbox/releases/download/v0.42.7/mimixbox_0.42.7_linux_amd64.tar.gz
-	sha256sums_x86_64 = c6aa6deae2cafe29f0bbf148e3cb542f7c6afe33bc04cad531c638d9f40b2e44
-	source_aarch64 = mimixbox-0.42.7-aarch64.tgz::https://github.com/nao1215/mimixbox/releases/download/v0.42.7/mimixbox_0.42.7_linux_arm64.tar.gz
-	sha256sums_aarch64 = c0f4105d47b5d65eccc058d152f6c235d5ca5707dedb137fb47a3bb5733544f5
+	source = mimixbox-0.42.8-checksums.txt::https://github.com/nao1215/mimixbox/releases/download/v0.42.8/checksums.txt
+	sha256sums = 08f30958154094ba78aca231732493f0aa141ad605b190516c26983de84f4e0a
+	source_x86_64 = mimixbox-0.42.8-x86_64.tgz::https://github.com/nao1215/mimixbox/releases/download/v0.42.8/mimixbox_0.42.8_linux_amd64.tar.gz
+	sha256sums_x86_64 = a8b4a46183bc4d42eabc9506b6e042fae0bd3879d77bb2fffd0fcde559edc6eb
+	source_aarch64 = mimixbox-0.42.8-aarch64.tgz::https://github.com/nao1215/mimixbox/releases/download/v0.42.8/mimixbox_0.42.8_linux_arm64.tar.gz
+	sha256sums_aarch64 = 113184d70adc340cf940500ac2e5c0669f0486fe2a85865f42a3b24e9a46933b
 
 pkgname = mimixbox-bin
