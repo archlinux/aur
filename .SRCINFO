@@ -27,6 +27,7 @@ pkgbase = openmodelica-omc
 	depends = unzip
 	depends = hdf5
 	depends = minizip
+	depends = expat
 	conflicts = openmodelica
 	options = !lto
 	source = https://github.com/OpenModelica/OpenModelica/releases/download/v1.28.0/OpenModelica-v1.28.0-src-with-submodules.zip
