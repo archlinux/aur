@@ -18,7 +18,21 @@ if (!appDir) {
   process.exit(2);
 }
 
-const file = path.join(appDir, 'main', 'daemon-bootstrap.js');
+// 5.13.2 把工厂从 daemon-bootstrap.js 移到 daemon-wb-net-routing.js，
+// 且后续还可能继续搬文件，这里按「哪个 main/*.js 定义了该工厂」定位。
+const mainDir = path.join(appDir, 'main');
+const factoryFile = fs
+  .readdirSync(mainDir)
+  .filter((name) => name.endsWith('.js'))
+  .map((name) => path.join(mainDir, name))
+  .find((candidate) =>
+    fs.readFileSync(candidate, 'utf8').includes('function createDesktopImChannelsBackend('),
+  );
+if (!factoryFile) {
+  console.error('patch: createDesktopImChannelsBackend not found under main/');
+  process.exit(1);
+}
+const file = factoryFile;
 let source = fs.readFileSync(file, 'utf8');
 
 // function createDesktopImChannelsBackend(...){if(<cond>)return createHeadlessImChannelsBackend();
@@ -28,8 +42,7 @@ const anchor =
 // A previously patched build is recognized by the Linux branch inside the
 // backend factory itself. Checking the whole file for the condition string
 // would also match unrelated code in a future upstream build.
-const patched =
-  /function createDesktopImChannelsBackend\([^)]*\)\{if\(process\.platform===`linux`\|\|/;
+const patched = /function createDesktopImChannelsBackend\([^)]*\)\{if\(process\.platform===`linux`\|\|/;
 
 if (patched.test(source)) {
   console.log('patch: already applied');

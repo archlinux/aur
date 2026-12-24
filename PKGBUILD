@@ -18,17 +18,17 @@
 # See DISCLAIMER and port.sh for the conversion steps.
 
 pkgname=workbuddy-intl-agent
-_pkgver=5.12.5.46571376
-_build=fa32a818
+_pkgver=5.13.4.47406245
+_build=82cc282b
 _hostver=5.11.8.45417984
 _hostbuild=2cb2a2cb
 _electron=37.10.3
-_sandbox=5.14.5
+_sandbox=5.14.9
 _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=2
+pkgrel=1
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -81,7 +81,7 @@ noextract=(
 sha256sums=(
   '819b2312393fbbe04f3bb696a68613a31952b7007ba13dd091c7f12cb7b04e5f'  # port.sh
   '2948b43b0d7e3a57e848455cd1720b8a2b986c476f7c53c67cd8a969c4b1fd92'  # asar.cjs
-  '065911947ca45e73adc1405b14d80c8fe07ae6657b29f0c876c13e89d40d0cb2'  # patch.cjs
+  '688250ef22c2703dece788d9684362c462a0fe05e0e43efd996614ba9778fef8'  # patch.cjs
   '41c68cc72516123b85d7476c86dbd3ff8d7baecd0c1235be6be06549fa2efbac'  # verify-native.cjs
   '1aa43daf2f30f51bfdc46cc467c8d2145d9a59347b4f9caf4b42957a85c98bdf'  # start.sh
   '502c66ec4df55111144b4efadf34e876d8f040bb35a9b7ce08de6faa97cab507'  # desktop
@@ -89,16 +89,16 @@ sha256sums=(
   '57d01c547f248e072b3824355de9a1566d0b28b99c47e36d7b467d4e945e3436'  # DISCLAIMER
 )
 sha256sums_x86_64=(
-  'c761395802140b5f37b2936208ad9f1079ec29e521f3386d81fc6bc63f34fd29'
+  '67859b6db2180db0fcf7150e576860a0ef92b190d90cf8277ca22ce0348823ed'
   '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
-  '37e535a450ebb8a1ebc45cb2b86b2fc2f6e127e6cd41187e8e5a1750714212a2'
+  '0648bc32c074a3b0ea864654d664085bab50df98e951f8c3bf2688bf55be01bd'
   '834fe6f1a07cecc42ffbd8ef263cc9a1eb08c515457ab1ca0121917cbb88ebe9'
   '1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce'
 )
 sha256sums_aarch64=(
-  'c761395802140b5f37b2936208ad9f1079ec29e521f3386d81fc6bc63f34fd29'
+  '67859b6db2180db0fcf7150e576860a0ef92b190d90cf8277ca22ce0348823ed'
   '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a'
-  '3f031662d1315edd26fdd0429f5511a48200842683044b831f5e1419862a15a1'
+  'a1e24e90c97ef72c2c64023e234f8476f8967245f3a8364386971c35580877cc'
   '6651fa80faac30d822a9ee3e44f342db26f381110c5da5ef3b931eb8c7d4e704'
   '6287aa46b6c375d816e63ae66d024fbbfd70404825aabdfdf898a970871d2f4b'
 )
