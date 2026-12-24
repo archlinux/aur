@@ -21,7 +21,6 @@ pkgbase = openmodelica-omc
 	depends = blas
 	depends = lapack
 	depends = util-linux-libs
-	depends = boost-libs
 	depends = libffi
 	depends = zip
 	depends = unzip
