@@ -4,7 +4,7 @@ _upstream_url=https://github.com/ardia-browser/ardia
 _distname=Ardia
 _linux_arch_x86_64=x64
 _asset_ext=tar.xz
-pkgver=0.2.52
+pkgver=0.2.53
 pkgrel=1
 pkgdesc="A Chromium-based browser with Arc's sidebar and Dia's polish (prebuilt binary)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ provides=('ardia')
 conflicts=('ardia')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.xz::https://github.com/ardia-browser/ardia/releases/download/v${pkgver}/Ardia-${pkgver}-linux-x64.tar.xz")
-sha256sums=('e0cd7236df2c0fb97c758a1a8fb88cbef0be6418cd801cb9b13492346a9b4414')
+sha256sums=('d7de386dd2307b7b50ec9f72070c76d72b86705d5d9f0065143a89f1efb2ebd9')
 
 package() {
 	"$srcdir/ardia/install.sh" --prefix /usr --destdir "$pkgdir"
