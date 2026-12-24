@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Opensky
+Comment=Control your desktop by voice or text
+Exec=opensky
+Icon=opensky
+Terminal=false
+Categories=Utility;
+StartupWMClass=opensky

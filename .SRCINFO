@@ -1,0 +1,33 @@
+pkgbase = opensky-git
+	pkgdesc = Control your desktop by voice or text
+	pkgver = 0.9.13.r1.gcd7a42f
+	pkgrel = 1
+	url = https://github.com/saadkamal/opensky
+	install = opensky.install
+	arch = x86_64
+	license = MIT
+	makedepends = asar
+	makedepends = git
+	makedepends = npm
+	depends = electron
+	depends = python
+	optdepends = grim: screen capture on Hyprland, niri and Sway
+	optdepends = wtype: typing on Hyprland
+	optdepends = wlrctl: clicks and scrolling on Hyprland, scrolling on niri and Sway
+	optdepends = xorg-xwayland: overlays on Hyprland and GNOME Wayland
+	optdepends = wl-clipboard: screenshots on niri and Sway
+	optdepends = xdotool: desktop control on X11
+	optdepends = python-dbus: accessible controls on X11
+	optdepends = python-xlib: window detection on X11
+	optdepends = python-gobject: GNOME portal helper
+	optdepends = xdg-desktop-portal-gnome: screen sharing and remote input on GNOME
+	provides = opensky=0.9.13.r1.gcd7a42f
+	conflicts = opensky
+	source = opensky::git+https://github.com/saadkamal/opensky.git
+	source = opensky.sh
+	source = opensky.desktop
+	sha256sums = SKIP
+	sha256sums = cc35924ffff235885606b549d5e89b08909b6689ef227f3324b6ef660fe68317
+	sha256sums = 132d10240d2727f89b246bbc09f68b5cd92bd2e5e9fe63909a38350c7965b5d5
+
+pkgname = opensky-git
