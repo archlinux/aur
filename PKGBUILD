@@ -7,7 +7,7 @@
 # sets the version and the checksums after each release.
 
 pkgname=kudari-cosmic-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='A drop-down terminal for the COSMIC desktop'
 arch=('x86_64')
@@ -26,8 +26,8 @@ conflicts=('kudari-cosmic')
 # The program of the release comes stripped: there is no debug information to split off.
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/kudari-cosmic-$pkgver-$CARCH-linux.tar.xz")
-sha256sums_x86_64=('e477b848e01e7efb8bd7006ec191729dc2079ce8929d4bdffe821df61da43a77')
-sha512sums_x86_64=('de2cf702e79d94048283bffebe5ef74e288a2eb8fc018e89147fff8968d9db59ad9bd6431ed4238208a2ee3a0dbcf0c3e4a84e2cd08af7f5070ca41c79373a03')
+sha256sums_x86_64=('a5758422fad5444af02794159e69ed230735fa84aca1021a0f5dcf28ca4f7cec')
+sha512sums_x86_64=('462947af3916335a6000df03c64b3a10eaa1c40d141d33e6d3e978aad61ecfd753db1151b516fff1e70e66a4b09bb8de9ac2075768022071389707c429d3da81')
 
 package() {
   cp -a usr "$pkgdir/"
