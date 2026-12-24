@@ -6,7 +6,7 @@
 
 _name=click-extra
 pkgname=python-${_name}
-pkgver=10.6.0
+pkgver=10.6.1
 pkgrel=1
 pkgdesc='Drop-in replacement for Click to make user-friendly and colorful CLI.'
 
@@ -27,7 +27,7 @@ optdepends=('python-hjson: HJSON configuration files and table format'
             'python-pymdown-extensions: ANSI color rendering in MkDocs code blocks')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kdeldycke/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('61b28ccb83084d5ea5f1d2dfab3c274eb511d61e21c7903c7c99b25d945d7c77c7963da8e5e91472adb13e1f8fa250faa1dc1951c548051858b1c2f3a1b88144')
+sha512sums=('b83ea3a870c5e0c64384c2e01c11888b7798e3a9a0b49759c6eede43d3e5927bacffb7afc82774fa2794362bfa66ed731c96095c33e18185bfed23cbad140576')
 
 
 build() {
