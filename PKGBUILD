@@ -10,7 +10,7 @@ arch=('any')
 url="https://github.com/JuniorJPDJ/piped-html-proxy"
 license=('MIT')
 groups=('piped-git')
-depends=('npm')
+depends=('git' 'npm')
 backup=("etc/webapps/piped/${_componentnameshort}.env")
 source=("git+${url}"
 		'unix-socket.patch'
@@ -25,7 +25,7 @@ sha256sums=('SKIP'
             '98ead0813c5fe2b0f97490eb979f34741bc35ebf5745801f63b5676c81bda7e3'
             'eb122e1cf5149be5e89a2ebfb158f29f305427cb8b2061d6728c53ad1d1b89d4'
             '881a3ce33e4327919721e61f707bb1097a77077125c8c68766b2145ee0eadc58'
-            'bb8105e1d76da20c138ad22c37e9e1be93a078ef9fbd9eedf10664399328b80b')
+            'cf5ecc3604889f1fb065fa5d3e2439fed4a82d5e78de4cceaca2624f9805d2ba')
 _dest="/usr/share/webapps/piped/${_componentnameshort}"
 
 pkgver() {

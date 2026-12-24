@@ -33,6 +33,7 @@ ProcSubset=pid
 SystemCallFilter=~@swap @resources @reboot @raw-io @privileged @obsolete @mount @module @debug @cpu-emulation @clock
 IPAddressDeny=link-local multicast
 UMask=0777
+ReadWritePaths=/run/piped
 
 [Install]
 WantedBy=multi-user.target
