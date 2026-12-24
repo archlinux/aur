@@ -1,0 +1,48 @@
+post_install() {
+    cat <<'EOF'
+rgy is ready to use immediately — NO daemon, NO systemd, and NO root required:
+  rgy --root ~ "invoice ext:pdf"          # instant CLI search (builds/reuses local snapshot)
+  rgxy                                    # graphical launcher & offline CAS
+
+What is `searchd`? (100% OPTIONAL)
+  `searchd` is NOT part of systemd. It is an optional, offline, user-only
+  filename cache (~20-30 MB RAM, no root, RestrictAddressFamilies=AF_UNIX,
+  Nice=15, IO idle, pruned inotify capped at 25%) that makes `rgxy` answer
+  in < 2 ms with live updates instead of re-walking disk.
+
+Optional user-session setup (run as your regular user, NOT root):
+
+  1. Choose your cache mode (or skip for zero background processes):
+       # On-demand (0 MB RAM at boot; wakes on first query, hibernates after 15m):
+       systemctl --user enable --now rgy-searchd.socket
+       # OR always-warm at login (< 2 ms immediately):
+       systemctl --user enable --now rgy-searchd.service
+       # OR any init system (dinit, OpenRC, runit, SysV, XDG):
+       rgy-autostart install --on-demand   # (or: rgy-autostart install)
+
+  2. Global shortcut (toggle rgxy from anywhere):
+       Run `rgxy --doctor` to see the exact snippet for your detected DE/WM
+       (28 DEs/WMs: COSMIC, Hyprland, Sway, Niri, River, Labwc, Wayfire, dwl,
+        MangoWC, gamescope, KDE, GNOME, XFCE, Cinnamon, MATE, LXQt, Budgie,
+        Pantheon, Deepin, Enlightenment, i3, bspwm/sxhkd, Awesome, Openbox,
+        Qtile, Fluxbox, XMonad, dwm).
+       - COSMIC (no portal):      rgxy --register-shortcut alt+space
+       - KDE / GNOME / Hyprland:  glib2 + xdg-desktop-portal (+ DE backend) for GlobalShortcuts
+       - Sway / Niri / Labwc / gamescope: bind `rgxy --toggle` in your compositor config
+
+  3. Inspect stores, shortcut, Wayland, and inotify limits anytime:
+       rgxy --doctor   |   man searchd
+
+Manual snapshot without any daemon:
+  rgy --root ~ --reindex --count '*'
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+rgy upgraded. Reload running background processes to pick up the new binaries:
+  systemctl --user try-restart rgy-searchd.service 2>/dev/null || true
+  pkill -x rgxy 2>/dev/null || true
+Run `rgxy --doctor` to verify stores, shortcut, and Wayland/clipboard status.
+EOF
+}
