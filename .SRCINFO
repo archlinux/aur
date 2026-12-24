@@ -1,0 +1,19 @@
+pkgbase = python-meteorjson-orjson
+	pkgdesc = Use MeteorJSON for orjson imports throughout the system Python environment
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/trailofbits/meteorjson
+	arch = any
+	license = MPL-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-uv-build>=0.13.13
+	makedepends = python-uv-build<0.15
+	depends = python
+	depends = python-meteorjson>=3.12
+	depends = python-meteorjson<4
+	conflicts = python-orjson
+	source = python-meteorjson-orjson-3.13.0.tar.gz::https://github.com/trailofbits/meteorjson/archive/refs/tags/v3.13.0.tar.gz
+	sha256sums = d46e8bd3d6bb33c6d120ef81ec481dd39072247b07fcf70c27ff517943ba28f4
+
+pkgname = python-meteorjson-orjson
