@@ -1,4 +1,6 @@
+# The 2 GiB data limit makes catwalk abort instead of exhausting memory when a
+# model sends the CAD kernel into unbounded allocation; real models need < 1 GiB.
 [Thumbnailer Entry]
 TryExec=catwalk
-Exec=timeout 30 catwalk --size %s --transparent --output %o %i
+Exec=prlimit --data=2147483648 timeout 30 catwalk --size %s --transparent --output %o %i
 MimeType=model/stl;model/x.stl-ascii;model/x.stl-binary;application/sla;model/3mf;model/step;

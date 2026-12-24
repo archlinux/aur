@@ -1,0 +1,243 @@
+diff --git a/src/formats/step.rs b/src/formats/step.rs
+index 80aabee..a8d885e 100644
+--- a/src/formats/step.rs
++++ b/src/formats/step.rs
+@@ -576,6 +576,49 @@ fn named_record<'a>(
+         .find(|record| record.name.as_str() == name))
+ }
+ 
++/// Find the closed shells that only bound voids of `BREP_WITH_VOIDS` solids.
++///
++/// A solid's outer shell encloses its voids, so an opaque render never shows them: they are
++/// left out, and the solid is drawn from its outer shell. A shell that other entities also
++/// reference, such as a solid filling the void, is kept.
++///
++/// # Errors
++///
++/// A void is not an `ORIENTED_CLOSED_SHELL` of a `CLOSED_SHELL`, or a reference is invalid.
++fn void_shells(
++    entities: &HashMap<u64, &EntityInstance>,
++    graph: &HashMap<u64, Vec<u64>>,
++) -> Result<HashSet<u64>> {
++    let mut oriented_shells = HashSet::new();
++    let mut shells = HashSet::new();
++    for entity in entities.values() {
++        let EntityInstance::Simple { record, .. } = entity else {
++            continue;
++        };
++        if record.name != "BREP_WITH_VOIDS" {
++            continue;
++        }
++        for void in list(field(record, 2)?)? {
++            let id = reference(void)?;
++            let oriented = named_record(entities, id, "ORIENTED_CLOSED_SHELL")?
++                .ok_or_else(|| format!("STEP void #{id} is not an ORIENTED_CLOSED_SHELL"))?;
++            let shell = reference(field(oriented, 2)?)?;
++            named_record(entities, shell, "CLOSED_SHELL")?
++                .ok_or_else(|| format!("STEP void #{id} does not orient a CLOSED_SHELL"))?;
++            oriented_shells.insert(id);
++            shells.insert(shell);
++        }
++    }
++    for (id, references) in graph {
++        if !oriented_shells.contains(id) {
++            for reference in references {
++                shells.remove(reference);
++            }
++        }
++    }
++    Ok(shells)
++}
++
+ /// Read a finite integer or real STEP parameter.
+ ///
+ /// # Errors
+@@ -1345,8 +1388,12 @@ impl<'a> Assembly<'a> {
+                 if let Some(shell) = step_faceted::solid_outer(self.entities[&item])? {
+                     exact_items.insert((item, representation.scale.to_bits()));
+                     exact_items.insert((shell, representation.scale.to_bits()));
+-                } else if let Some(record) =
+-                    named_record(self.entities, item, "MANIFOLD_SOLID_BREP")?
++                } else if let Some(record) = named_record(
++                    self.entities,
++                    item,
++                    "MANIFOLD_SOLID_BREP",
++                )?
++                .or(named_record(self.entities, item, "BREP_WITH_VOIDS")?)
+                 {
+                     exact_items.insert((item, representation.scale.to_bits()));
+                     exact_items.insert((
+@@ -1463,7 +1510,7 @@ impl<'a> Assembly<'a> {
+         let record = simple_record(self.entities, id)?;
+         match record.name.as_str() {
+             "AXIS2_PLACEMENT_3D" | "MAPPED_ITEM" => {}
+-            "MANIFOLD_SOLID_BREP" => self.append_item(
++            "MANIFOLD_SOLID_BREP" | "BREP_WITH_VOIDS" => self.append_item(
+                 reference(field(record, 1)?)?,
+                 transform,
+                 depth + 1,
+@@ -1735,10 +1782,11 @@ fn parse_output<O: GeometryOutput>(text: &str) -> Result<O> {
+         return Err("STEP file exceeds face limit".into());
+     }
+     budget.faces(table.face_surface.len())?;
++    let voids = void_shells(&entities, &graph)?;
+     let mut shells: Vec<_> = table
+         .shell
+         .iter()
+-        .filter(|(id, _)| !owned_shells.contains(id))
++        .filter(|(id, _)| !owned_shells.contains(id) && !voids.contains(id))
+         .collect();
+     shells.sort_unstable_by_key(|&(id, _)| *id);
+     let mut meshes = HashMap::new();
+@@ -1910,16 +1958,42 @@ fn parse_output<O: GeometryOutput>(text: &str) -> Result<O> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use truck_modeling::{Point3, Vector3, builder};
++    use truck_modeling::{Point3, Solid, Vector3, builder};
+     use truck_stepio::out::{CompleteStepDisplay, StepHeaderDescriptor, StepModel};
+ 
++    fn cuboid(origin: Point3, size: Vector3) -> Solid {
++        let vertex = builder::vertex(origin);
++        let edge = builder::tsweep(&vertex, Vector3::new(size.x, 0.0, 0.0));
++        let face = builder::tsweep(&edge, Vector3::new(0.0, size.y, 0.0));
++        builder::tsweep(&face, Vector3::new(0.0, 0.0, size.z))
++    }
++
++    fn step(solid: &Solid) -> String {
++        CompleteStepDisplay::new(
++            StepModel::from(&solid.compress()),
++            StepHeaderDescriptor::default(),
++        )
++        .to_string()
++    }
++
+     fn cube_step() -> String {
+-        let origin = builder::vertex(Point3::new(2.0, 3.0, 4.0));
+-        let edge = builder::tsweep(&origin, Vector3::new(2.0, 0.0, 0.0));
+-        let face = builder::tsweep(&edge, Vector3::new(0.0, 3.0, 0.0));
+-        let cube = builder::tsweep(&face, Vector3::new(0.0, 0.0, 4.0)).compress();
+-        CompleteStepDisplay::new(StepModel::from(&cube), StepHeaderDescriptor::default())
+-            .to_string()
++        step(&cuboid(
++            Point3::new(2.0, 3.0, 4.0),
++            Vector3::new(2.0, 3.0, 4.0),
++        ))
++    }
++
++    fn area(scene: &Scene) -> f64 {
++        scene
++            .triangles
++            .iter()
++            .map(|t| {
++                (t.vertices[1] - t.vertices[0])
++                    .cross(t.vertices[2] - t.vertices[0])
++                    .length()
++                    * 0.5
++            })
++            .sum()
+     }
+ 
+     #[test]
+@@ -1937,17 +2011,7 @@ mod tests {
+             assert!((min - expected.0).abs() < 1e-8);
+             assert!((max - expected.1).abs() < 1e-8);
+         }
+-        let area: f64 = scene
+-            .triangles
+-            .iter()
+-            .map(|t| {
+-                (t.vertices[1] - t.vertices[0])
+-                    .cross(t.vertices[2] - t.vertices[0])
+-                    .length()
+-                    * 0.5
+-            })
+-            .sum();
+-        assert!((area - 52.0).abs() < 1e-7);
++        assert!((area(&scene) - 52.0).abs() < 1e-7);
+         let thumbnail = crate::render::render(
+             &scene,
+             &crate::render::RenderOptions {
+@@ -1960,6 +2024,82 @@ mod tests {
+         assert!(thumbnail.pixels().filter(|pixel| pixel[3] > 0).count() > 100);
+     }
+ 
++    /// A 4 mm cube with a 2 mm cubic void, its outer surface area being 96 mm².
++    fn void_step() -> String {
++        let outer = cuboid(Point3::new(0.0, 0.0, 0.0), Vector3::new(4.0, 4.0, 4.0));
++        let void = cuboid(Point3::new(1.0, 1.0, 1.0), Vector3::new(2.0, 2.0, 2.0));
++        step(&Solid::new(vec![
++            outer.boundaries()[0].clone(),
++            void.boundaries()[0].inverse().into(),
++        ]))
++    }
++
++    /// The `#id` of the first entity named `name`, and its parameters.
++    fn entity<'a>(text: &'a str, name: &str) -> (&'a str, &'a str) {
++        text.lines()
++            .find_map(|line| {
++                let (id, rest) = line.split_once(" = ")?;
++                Some((id, rest.strip_prefix(name)?.strip_prefix('(')?))
++            })
++            .unwrap()
++    }
++
++    /// The `#id` of the void's oriented shell and of its closed shell.
++    fn void_ids(text: &str) -> (String, String) {
++        let (oriented, parameters) = entity(text, "ORIENTED_CLOSED_SHELL");
++        let shell = parameters.split(", ").nth(2).unwrap();
++        (oriented.to_string(), shell.to_string())
++    }
++
++    fn append_entity(text: &str, entity: &str) -> String {
++        text.replace("ENDSEC;\nEND-ISO", &format!("{entity}\nENDSEC;\nEND-ISO"))
++    }
++
++    #[test]
++    fn solid_with_a_void_is_drawn_from_its_outer_shell() {
++        let text = void_step();
++        let scene = parse(&text).unwrap();
++        assert!((area(&scene) - 96.0).abs() < 1e-7);
++        assert!(scene.positions().all(|position| {
++            [position.x, position.y, position.z]
++                .iter()
++                .any(|&coordinate| coordinate.abs() < 1e-9 || (coordinate - 4.0).abs() < 1e-9)
++        }));
++        let (representation, _) = entity(&text, "ADVANCED_BREP_SHAPE_REPRESENTATION");
++        let bare = text
++            .lines()
++            .filter(|line| {
++                !line.starts_with(&format!("{representation} ="))
++                    && !line.contains("SHAPE_DEFINITION_REPRESENTATION")
++            })
++            .collect::<Vec<_>>()
++            .join("\n");
++        assert!((area(&parse(&bare).unwrap()) - 96.0).abs() < 1e-7);
++    }
++
++    #[test]
++    fn void_shell_shared_with_another_solid_is_drawn_for_it() {
++        let text = void_step();
++        let (solid, _) = entity(&text, "BREP_WITH_VOIDS");
++        let (_, shell) = void_ids(&text);
++        let text = append_entity(
++            &text,
++            &format!("#999999 = MANIFOLD_SOLID_BREP('', {shell});"),
++        )
++        .replace(&format!("({solid})"), &format!("({solid}, #999999)"));
++        assert!((area(&parse(&text).unwrap()) - 120.0).abs() < 1e-7);
++    }
++
++    #[test]
++    fn invalid_voids_fail() {
++        let text = void_step();
++        let (oriented, shell) = void_ids(&text);
++        let dangling = text.replace(&format!("*, {shell},"), "*, #999999,");
++        assert!(parse(&dangling).is_err());
++        let unoriented = text.replace(&format!("({oriented})"), &format!("({shell})"));
++        assert!(parse(&unoriented).is_err());
++    }
++
+     #[test]
+     fn malformed_reference_and_assembly_inputs_fail() {
+         let valid = cube_step();

@@ -3,3 +3,7 @@
 !PKGBUILD
 !.SRCINFO
 !catwalk3d.thumbnailer
+!truck-stepio-*-fixes.patch
+!truck-meshalgo-*-fixes.patch
+!truck-geometry-*-fixes.patch
+!catwalk3d-*.patch
