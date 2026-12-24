@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=ente-cli
-pkgver=0.4.9
+pkgver=0.4.10
 pkgrel=1
 pkgdesc="A Command Line Utility for exporting data from Ente."
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("https://github.com/ente/ente/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
-sha256sums=('1df18f126dffe133044830a4f3549e0b7ba822f5a3b573b258c08a1355427abe')
+sha256sums=('7be01e713a2f7fae4359653f4803ca0af13616c5940aac5b84001cfcb63aab7e')
 
 prepare(){
   cd "ente-$pkgname-v$pkgver"
