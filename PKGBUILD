@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=superharness-bin
 pkgver=0.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Autonomous multi-agent orchestrator for AI coding agents via tmux"
 arch=('x86_64' 'aarch64')
 url="https://superharness.dev"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'tmux')
+depends=('libgcc' 'glibc' 'tmux')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
