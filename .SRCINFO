@@ -1,6 +1,6 @@
 pkgbase = hyprlab-mote-bin
 	pkgdesc = GNOME-native RDP and VNC client (binary release)
-	pkgver = 1.8.1
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/hyprlab/mote
 	arch = x86_64
@@ -18,12 +18,12 @@ pkgbase = hyprlab-mote-bin
 	optdepends = openssl-3: anonymous TLS for VNC
 	optdepends = opus: Opus audio decoding
 	optdepends = org.freedesktop.secrets: password storage
-	provides = hyprlab-mote=1.8.1
+	provides = hyprlab-mote=1.9.0
 	conflicts = hyprlab-mote
 	conflicts = hyprlab-mote-git
 	options = !debug
 	options = !strip
-	source = https://github.com/hyprlab/mote/releases/download/v1.8.1/mote_1.8.1-1_amd64.deb
-	sha256sums = 2e2fd1e989ba8ca1e301c132f21537fec831670c85b18733e5e03d9500fad637
+	source = https://github.com/hyprlab/mote/releases/download/v1.9.0/mote_1.9.0-1_amd64.deb
+	sha256sums = 1d50e61cc2295744a23f9e053bae496928a851581640a6d0afa8555849cf400e
 
 pkgname = hyprlab-mote-bin
