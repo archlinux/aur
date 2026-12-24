@@ -1,6 +1,6 @@
 pkgbase = python-djlint
 	pkgdesc = HTML Template Linter and Formatter
-	pkgver = 1.54.13
+	pkgver = 1.54.14
 	pkgrel = 1
 	url = https://github.com/djlint/djLint
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-djlint
 	depends = python-pathspec
 	depends = python-regex
 	depends = python-yaml
-	source = https://files.pythonhosted.org/packages/source/d/djlint/djlint-1.54.13.tar.gz
-	sha256sums = 0d760bd9c947495905b03baa87b424b8452ad309338b8791243a74e84d95d16b
+	source = https://files.pythonhosted.org/packages/source/d/djlint/djlint-1.54.14.tar.gz
+	sha256sums = 1034fed4b2d13925e9311570c86f55f9b29275b3e1d5b7a80ad7b80c876f8ac2
 
 pkgname = python-djlint
