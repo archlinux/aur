@@ -1,6 +1,6 @@
 pkgbase = giga-grabber-bin
 	pkgdesc = Fast Mega downloader
-	pkgver = 1.4.4
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/chanderlud/giga-grabber
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = giga-grabber-bin
 	provides = giga-grabber
 	conflicts = giga-grabber
 	options = !debug
-	source = giga-grabber-bin-1.4.4-LICENSE::https://raw.githubusercontent.com/chanderlud/giga-grabber/v1.4.4/LICENSE
+	source = giga-grabber-bin-1.5.0-LICENSE::https://raw.githubusercontent.com/chanderlud/giga-grabber/v1.5.0/LICENSE
 	sha256sums = 11da3e56f183654bf4add0932b07b33afa854b5d1d479bb794ff4dc878fa11ad
-	source_x86_64 = giga-grabber-bin-1.4.4-x86_64::https://github.com/chanderlud/giga-grabber/releases/download/v1.4.4/giga-grabber-1.4.4-ubuntu-22.04-standalone-x86_64
-	sha256sums_x86_64 = 010e539d6282fd4fdf0573684f760a2b00ef3b4c288297129bd6e6f89f696fcb
+	source_x86_64 = giga-grabber-bin-1.5.0-x86_64::https://github.com/chanderlud/giga-grabber/releases/download/v1.5.0/giga-grabber-1.5.0-ubuntu-22.04-standalone-x86_64
+	sha256sums_x86_64 = 24393a5b7db7efe3ca9aa9e4a35009fdd528043b4e7534a790314b925be579a7
 
 pkgname = giga-grabber-bin
