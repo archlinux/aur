@@ -1,3 +1,4 @@
 #!/bin/sh
+# Won't run otherwise.
 cd /opt/videoduplicatefinder-webui
 exec ./VDF.Web

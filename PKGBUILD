@@ -3,7 +3,7 @@
 pkgbase=videoduplicatefinder
 pkgname=("videoduplicatefinder" "videoduplicatefinder-cli" "videoduplicatefinder-webui")
 pkgver=4.1.1
-pkgrel=1
+pkgrel=2
 _pkgdesc="Video Duplicate Finder is a cross-platform software to find duplicated video (and image) files on hard disk based on similiarity"
 arch=('x86_64')
 url="https://github.com/0x90d/videoduplicatefinder"
@@ -23,7 +23,7 @@ makedepends=(
 source=("videoduplicatefinder-${pkgver}.tar.gz::https://github.com/0x90d/videoduplicatefinder/archive/refs/tags/v${pkgver}.tar.gz"
         'VDF.Web')
 sha256sums=('726e139ff7befcc4d7d276a3b751de28924412d396e3fa4b38bba5643779c3c7'
-            '01d2a2104970b78bda5833eb96a98beab574eb1e01730611c642f097e9ec7fb8')
+            'b66801179ec70db611de81f2ec11f5d7273c5a11ada0e2cf3ea082dc1a4a631f')
 
 build() {
     cd "videoduplicatefinder-${pkgver}"
@@ -62,9 +62,9 @@ package_videoduplicatefinder() {
 }
 
 package_videoduplicatefinder-cli() {
-    cd "videoduplicatefinder-${pkgver}/outputCLI"
-
     pkgdesc="${_pkgdesc} (CLI)"
+
+    cd "videoduplicatefinder-${pkgver}/outputCLI"
 
     find . -type d -exec install -d -m 755 {} "${pkgdir}/opt/videoduplicatefinder-cli/{}" \;
     find . -type f -exec install -m 644 {} "${pkgdir}/opt/videoduplicatefinder-cli/{}" \;
@@ -77,8 +77,6 @@ package_videoduplicatefinder-cli() {
 }
 
 package_videoduplicatefinder-webui() {
-    cd "videoduplicatefinder-${pkgver}/outputWeb"
-
     pkgdesc="${_pkgdesc} (WebUI)"
 
     depends=(
@@ -86,19 +84,12 @@ package_videoduplicatefinder-webui() {
         "aspnet-runtime=${_dotnetver}"
     )
 
+    cd "videoduplicatefinder-${pkgver}/outputWeb"
+
     find . -type d -exec install -d -m 755 {} "${pkgdir}/opt/videoduplicatefinder-webui/{}" \;
     find . -type f -exec install -m 644 {} "${pkgdir}/opt/videoduplicatefinder-webui/{}" \;
 
     chmod +x "${pkgdir}/opt/videoduplicatefinder-webui/VDF.Web"
 
-    install -d -m 755 "${pkgdir}/usr/bin"
-
-    # Need to cd to /opt/videoduplicatefinder-webui, won't run otherwise.
-    cat << EOF > "${pkgdir}/usr/bin/VDF.Web"
-#!/bin/sh
-cd /opt/videoduplicatefinder-webui
-exec ./VDF.Web
-EOF
-
-    chmod +x "${pkgdir}/usr/bin/VDF.Web"
+    install -Dm 755 "$srcdir/VDF.Web" "${pkgdir}/usr/bin/VDF.Web"
 }

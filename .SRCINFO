@@ -1,6 +1,6 @@
 pkgbase = videoduplicatefinder
 	pkgver = 4.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/0x90d/videoduplicatefinder
 	arch = x86_64
 	license = AGPL-3.0-or-later
