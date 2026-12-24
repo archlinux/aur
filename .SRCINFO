@@ -1,6 +1,6 @@
 pkgbase = seoritsu-git
 	pkgdesc = Translucent code editor in pure Odin on Wayland: uses Zed's settings, extensions and language servers
-	pkgver = r18.30c59ff
+	pkgver = r20.87f4300
 	pkgrel = 1
 	url = https://github.com/TatsuyaM2667/seoritsu
 	arch = x86_64

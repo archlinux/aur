@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=seoritsu-git
-pkgver=r18.30c59ff
+pkgver=r20.87f4300
 pkgrel=1
 pkgdesc="Translucent code editor in pure Odin on Wayland: uses Zed's settings, extensions and language servers"
 arch=('x86_64' 'aarch64')
