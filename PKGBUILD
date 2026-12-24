@@ -1,13 +1,13 @@
 # Maintainer: Antoni Boucher <bouanto@zoho.com>
 
 pkgname=ordex-git
-pkgver=r458.21efe55
+pkgver=r921.e20450f
 pkgrel=1
 pkgdesc='A TUI text editor written in Rust with vim-style keybindings'
 arch=('x86_64')
 url='https://github.com/ordex-editor/ordex'
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git' 'rust')
 provides=('ordex')
 conflicts=('ordex')
