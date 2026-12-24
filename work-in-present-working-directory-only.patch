@@ -1,0 +1,72 @@
+diff -ruN a/cleanup.sh b/cleanup.sh
+--- a/cleanup.sh
++++ b/cleanup.sh
+@@ -20,11 +20,9 @@
+ 
+ case $1 in
+   --local) shift;;
+-  *) cd "$aik";;
++  *) ;;
+ esac;
+ 
+-chmod -R 755 "$bin" "$aik"/*.sh;
+-chmod 644 "$bin/magic" "$bin/androidbootimg.magic" "$bin/androidsign.magic" "$bin/boot_signer.jar" "$bin/avb/"* "$bin/chromeos/"*;
+ 
+ if [ -d ramdisk ] && [ "$(stat $statarg ramdisk | head -n 1)" = "root" -o ! "$(find ramdisk 2>&1 | cpio -o >/dev/null 2>&1; echo $?)" -eq "0" ]; then
+   sudo=sudo;
+diff -ruN a/repackimg.sh b/repackimg.sh
+--- a/repackimg.sh
++++ b/repackimg.sh
+@@ -20,7 +20,7 @@
+ aik="${BASH_SOURCE:-$0}";
+ aik="$(dirname "$(readlink -f "$aik")")";
+ bin="$aik/bin";
+-cur="$(readlink -f "$PWD")";
++cur="$PWD";
+ 
+ case $plat in
+   macos)
+@@ -47,10 +47,8 @@
+ 
+ case $1 in
+   --local) shift;;
+-  *) cd "$aik";;
++  *) ;;
+ esac;
+-chmod -R 755 "$bin" "$aik"/*.sh;
+-chmod 644 "$bin/magic" "$bin/androidbootimg.magic" "$bin/androidsign.magic" "$bin/boot_signer.jar" "$bin/avb/"* "$bin/chromeos/"*;
+ 
+ if [ -z "$(ls split_img/* 2>/dev/null)" -o ! -e ramdisk ]; then
+   echo "No files found to be packed/built.";
+diff -ruN a/unpackimg.sh b/unpackimg.sh
+--- a/unpackimg.sh
++++ b/unpackimg.sh
+@@ -9,6 +9,7 @@
+   --help) echo "usage: unpackimg.sh [--local] [--nosudo] <file>"; exit 1;;
+   --local) local="--local"; shift;;
+ esac;
++local="--local";
+ case $1 in
+   --nosudo) nosudo=1; shift;;
+   --sudo) shift;;
+@@ -29,7 +30,7 @@
+ aik="${BASH_SOURCE:-$0}";
+ aik="$(dirname "$(readlink -f "$aik")")";
+ bin="$aik/bin";
+-cur="$(readlink -f "$PWD")";
++cur="$PWD";
+ 
+ case $plat in
+   macos)
+@@ -50,11 +51,6 @@
+   ;;
+ esac;
+ 
+-if [ ! "$local" ]; then
+-  cd "$aik";
+-fi;
+-chmod -R 755 "$bin" "$aik"/*.sh;
+-chmod 644 "$bin/magic" "$bin/androidbootimg.magic" "$bin/androidsign.magic" "$bin/boot_signer.jar" "$bin/avb/"* "$bin/chromeos/"*;
+ 
+ img="$1";
+ [ -f "$cur/$1" ] && img="$cur/$1";
