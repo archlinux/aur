@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bibavpn
 pkgver=1.7.8
-pkgrel=1
+pkgrel=2
 pkgdesc="DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket (server, client, invite minter)"
 arch=('x86_64')
 url="https://github.com/Eljaja/BibaVPN"
@@ -9,7 +9,7 @@ license=('MIT')
 # ring ships prebuilt asm/C objects; makepkg LTO turns them into bitcode that
 # lld cannot resolve against the Rust crate -> undefined ring_core_* symbols.
 options=('!lto')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('d5aa8e1ccfb4da3fd1978ebdc9d9dc632f561976ecd8ea85cc8fb403e3b89789')
