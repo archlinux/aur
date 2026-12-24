@@ -3,7 +3,7 @@
 pkgname=noctalia-greeter-git
 _pkgname=noctalia-greeter
 pkgver=1.0.0.r32.g34599488c
-pkgrel=7
+pkgrel=8
 pkgdesc="Minimal greetd greeter matching the look and feel of Noctalia Shell"
 arch=('x86_64' 'aarch64')
 url="https://github.com/noctalia-dev/noctalia-greeter"
@@ -14,14 +14,15 @@ depends=(
   'dbus'
   'fontconfig'
   'freetype2'
-  'gcc-libs'
   'glib2'
   'glibc'
   'greetd'
+  'libgcc'
   'libglvnd'
   'libinput'
   'libjxl'
   'librsvg'
+  'libstdc++'
   'libwebp'
   'libxkbcommon'
   'libxml2'
