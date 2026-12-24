@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=meow-rs-bin
-pkgver=0.33.1
+pkgver=0.33.3
 pkgrel=1
 pkgdesc="Rust implementation of the mihomo (Clash Meta) proxy kernel"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/meow-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/meow-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4546c3459dd3fdde380b63b0d86720e1a871a57263769a55f449acad58300357')
-sha256sums_aarch64=('89c9d5284687b62a341343c51c00b8356bf0d759be8086aa81d777bfd96930aa')
+sha256sums_x86_64=('bbe45f351c6bef15d1c6314c45f811fbeaeb0c78864e706072dac9bbf3e65351')
+sha256sums_aarch64=('7f995d22d2c938ed85a719851d4a8b8416851bd405902fe5c6af535191edc10a')
 
 package() {
   local _dir
