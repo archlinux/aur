@@ -20,7 +20,6 @@ pkgbase = emojilla
 	optdepends = emojilla-fcitx5: Wayland direct insertion through Fcitx5 (KDE, Xfce, Chromium/Electron); not needed on X11
 	optdepends = emojilla-ibus: Wayland direct insertion through IBus (GNOME, Ubuntu; experimental); not needed on X11
 	optdepends = libnotify: desktop notifications (notify-send)
-	options = !lto
 	source = emojilla-0.9.0.tar.gz::https://gitlab.com/artemp841/emojilla/-/archive/v0.9.0/emojilla-v0.9.0.tar.gz
 	source = twemoji-17.0.3.tar.gz::https://github.com/jdecked/twemoji/archive/refs/tags/v17.0.3.tar.gz
 	sha256sums = fad88136f15b55eea1c5c914d035746784d70b0599810f984eb1087e8ba287b7

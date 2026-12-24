@@ -8,8 +8,6 @@ pkgrel=1
 _twemoji_ver=17.0.3
 pkgdesc='Fast GTK4 emoji picker for Linux'
 arch=('x86_64' 'aarch64')
-# Arch's default -flto CFLAGS make zstd-sys's C objects unlinkable by Rust's lld.
-options=('!lto')
 url='https://gitlab.com/artemp841/emojilla'
 license=('MIT' 'CC-BY-4.0')
 depends=('gtk4' 'zstd' 'libxi' 'xdotool')
@@ -40,6 +38,8 @@ build() {
   cd "${srcdir}/${pkgbase}-v${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIRECTORY=target
+  # Link the system libzstd (the `zstd` dependency) instead of zstd-sys's bundled copy.
+  export ZSTD_SYS_USE_PKG_CONFIG=1
   # Keep the builder's home and build directories out of the binaries (panic messages embed paths).
   RUSTFLAGS+=" --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=${srcdir}=/src"
   export RUSTFLAGS
@@ -55,6 +55,7 @@ build() {
 check() {
   cd "${srcdir}/${pkgbase}-v${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
+  export ZSTD_SYS_USE_PKG_CONFIG=1
   cargo test --frozen -p emojilla-core -p emojilla -p emojilla-ibus --bins
 }
 
