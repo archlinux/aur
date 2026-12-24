@@ -1,6 +1,6 @@
 pkgbase = headset-tui-git
 	pkgdesc = Waybar integration for HeadsetControl with an interactive TUI (git version)
-	pkgver = 1.0.0.r209.gf4c0ada
+	pkgver = 1.0.0.r225.g86a85e7
 	pkgrel = 1
 	url = https://github.com/Henriklmao/headset-tui
 	install = headset-tui.install
