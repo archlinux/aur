@@ -1,7 +1,7 @@
 # Maintainer: Vaspyyy <lolbautz2 at gmail dot com>
 pkgname=punypdf-git
 _name=punypdf
-pkgver=1.0.0.r34.gff00944
+pkgver=1.0.1.r36.g74fff74
 pkgrel=1
 pkgdesc="A fast, quiet PDF, EPUB and Markdown reader"
 arch=('x86_64' 'aarch64')

@@ -1,6 +1,6 @@
 pkgbase = punypdf-git
 	pkgdesc = A fast, quiet PDF, EPUB and Markdown reader
-	pkgver = 1.0.0.r34.gff00944
+	pkgver = 1.0.1.r36.g74fff74
 	pkgrel = 1
 	url = https://github.com/Vaspyyy/punypdf
 	arch = x86_64
