@@ -1,9 +1,7 @@
 # Maintainer: Audiolinux  audiolinux@fastmail.fm
 
 pkgname=tune-server
-pkgver=1.0.0.rc21
-_pkgver=1.0.0
-rc=21
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="self-hosted multi-room music server in Rust: local library (FLAC/DSD) + Qobuz/Tidal/Deezer to DLNA/UPnP, Chromecast, AirPlay"
 arch=('x86_64' 'aarch64')
@@ -12,11 +10,11 @@ license=('custom')
 depends=('libstdc++' 'python'  'alsa-lib' 'ffmpeg' 'portaudio' 'avahi')
 optdepends=('avahi')
 source=('tune-server.conf' 'copyright' 'tune-server.service' 'sysusers.d' 'tmpfiles.d')
-source_x86_64=("https://download.tune.audio/$_pkgver-rc"$rc"/tune-server-v$_pkgver-rc"$rc"-linux-x86_64.tar.gz")
-source_aarch64=("https://download.tune.audio/$_pkgver-rc"$rc"/tune-server-v$_pkgver-rc"$rc"-linux-aarch64.tar.gz")
+source_x86_64=("https://download.tune.audio/$pkgver/tune-server-v$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("https://download.tune.audio/$pkgver/tune-server-v$pkgver-linux-aarch64.tar.gz")
 sha256sums=('f92ca919fe6465e8f2141625c34657e3b4e3cba412c34714d232d11ec3d987a0' '3f27ad7c1afcdfa518a936a4817a4cfaaac9fbdc055f09b1e06772858188d2b6' '57cc779089fdd19aae126c1bf6d3257af48d34c4bf6f4f16ae0f77a532f61a60' 'ea2a97dca78b25341876c1d62b66a9561a7fd40197137b0e104c565b25d59cf4' '6e7a92685d8020446dd929c6da56a69f5d2e82d40d90cf82c43607b559943396')
-sha256sums_x86_64=('53bfc739a78bc3fc160c15a43f270c4550b2e3e987752ff6c86257df1710778e')
-sha256sums_aarch64=('d28b9c78bd1e6f11493973009f1927651b0a37d1403234f384d741bad2712e0e')
+sha256sums_x86_64=('7c46d9f3a35554158d1d754e06763089bd0a2e8fca13e9611c31ca45a83d01ea')
+sha256sums_aarch64=('109d57f2fd1ab140224855dea2bf454bf9970ae94e807e8c9e303375770e82bc')
 install=$pkgname.install
 backup=(etc/default/tune-server)
 
