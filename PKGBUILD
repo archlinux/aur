@@ -1,6 +1,6 @@
 # Maintainer: canersin <139127503+canersin@users.noreply.github.com>
 pkgname=unhush-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='Opens sites blocked by DPI with one button; finds the zapret2 method that works (ready-made binary)'
 arch=(x86_64 aarch64)
@@ -35,8 +35,8 @@ source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/unhush-linux-arm64.tar.gz")
 sha256sums=('1c2fa58028895e6b1935531e23aad807cf98ae44618bde8c25bfe7c97095051b'
             'ea263bf5d35fd92974bb4274216be8832fe3eb4367cbe5e3cb5ae7943348c540')
-sha256sums_x86_64=('4100592f653021fb4abeda94d038f5f88042ee4e36da1b410582fa0d249f32d5')
-sha256sums_aarch64=('903a100a2632cae34ff0558b57cbf41a31805ca91ed8038b419ecb669da3556a')
+sha256sums_x86_64=('57f017a2ab664df6dd7d9c05c8b273954431e8f0e6b2b1c932c34d7d11b2ebb2')
+sha256sums_aarch64=('91a37099738f147e9e316040849a7836c9fef34a45767a400c1be45fc09558f6')
 
 package() {
     local files; files=$(echo unhush-linux-*/files)
