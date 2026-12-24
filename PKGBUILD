@@ -7,7 +7,7 @@ _archive_preffix=matchmaker
 pkgname=${_pkgname}-bin
 pkgdesc="systemd TUI and CLI"
 
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -31,8 +31,8 @@ source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.txz::${url}/releases/download/
 sha256sums=('4c4594db48c0730703b559d41f510d816a713235d3013a1a65ac7bf1ae1c0bb0'
             '8410f9c081b70b7a3b3d07ecef09b9561949dc3a67eb4d58089178c08e7abeeb'
             'd1bac92fa8db338880df5e9bf7e0b6d48c9d62601fac166874d91ed70efec5bc')
-sha256sums_x86_64=('27643ec36e9e3555a3d8d92368102695f410cd296cd60f72747846776a11ddba')
-sha256sums_aarch64=('c6415e47900db54c893df66cb9746ded06f1643e30a861fe9bc025f9f0c64a54')
+sha256sums_x86_64=('79c952899befc0f4d755fdff704fc6d0e0d7f25f1bf01f5f278225ac04c28d9d')
+sha256sums_aarch64=('72abddd53d46b9769964cf33290ac09e2f0c5cd822d18a86b5004264558cc959')
 
 
 case ${CARCH} in
