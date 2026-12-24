@@ -1,0 +1,5 @@
+[termigator-bin]
+source = "github"
+github = "Ernold11/Termigator"
+use_latest_release = true
+prefix = "v"
