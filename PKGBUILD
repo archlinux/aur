@@ -2,7 +2,7 @@
 
 _pkgname="rustatio"
 pkgname="$_pkgname-bin"
-pkgver=2.19.3
+pkgver=2.20.1
 pkgrel=1
 pkgdesc="Modern cross-platform BitTorrent ratio management tool that emulates popular torrent clients (prebuilt)"
 url="https://github.com/takitsu21/rustatio"
@@ -24,7 +24,7 @@ source=(
 )
 sha256sums=('f6788a3a6fc81be8fd0afb7a279245ab7c9931aea951f26b27ffcf0b8118ee70'
             'dc64e0264fbaf1e95054cd6bce050fbefc630f5e9db6e73bcdb7d03240c36d65')
-sha256sums_x86_64=('89ee25bae35be74ac75c99405cf9bc38a5798da54d721c177cb29a922445a3e6')
+sha256sums_x86_64=('8f21eb51b0716f93d88623686457edb4b0e92dcae7cd55b2c64eecec620415b5')
 
 source_x86_64=("${pkgname}-${pkgver}.deb::https://github.com/takitsu21/rustatio/releases/download/v${pkgver}/Rustatio_${pkgver}_amd64.deb")
 
