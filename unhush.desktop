@@ -9,3 +9,5 @@ Icon=unhush
 Terminal=false
 Categories=Network;
 Keywords=dpi;zapret;discord;
+X-Purism-FormFactor=Workstation;Mobile;
+X-KDE-FormFactors=desktop;tablet;handset;
