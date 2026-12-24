@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=matrix-rat-bin
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="End-to-end encrypted Matrix client with mouse support"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/matrix-rat-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/matrix-rat-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('61f096cc620b5068157ffb57958d3d811dd574e727e92ec6b2b4977a839dc9a4')
-sha256sums_aarch64=('d8854a737ae3b4e89e20c134cd8181e432e4463cedd5b4e01b72f4cc21f05718')
+sha256sums_x86_64=('3f123006c1ec9ba270c767f5d532caf985f5623cf4c506f7337b6ab156b02a63')
+sha256sums_aarch64=('b78e41b7881d41ee4555e2940ee5c1e4dcdc2146614977b492d09b07e22dd95d')
 
 package() {
   cd "matrix-rat-${pkgver}-${CARCH}-unknown-linux-gnu"
