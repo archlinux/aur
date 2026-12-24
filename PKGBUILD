@@ -9,7 +9,7 @@ license=('MIT')
 provides=('kubediff')
 conflicts=('kubediff')
 source=("kubediff-${pkgver}::https://github.com/mrtoadie/go-kubediff/releases/download/v${pkgver}/kubediff-linux-amd64")
-sha256sums=('1cb1132f67a21526ce6409c8c422844deeeaf0b865bb7fbcaf640f12741993fa')
+sha256sums=('d44332554d8059c86b9bd69c498bccb7d7a554f5c5450c0c37b4408210ac3695')
 options=('!strip')
 
 package() {
