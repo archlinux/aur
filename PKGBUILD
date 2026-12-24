@@ -2,7 +2,7 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.21.0.r27.g89d77bd
+pkgver=0.21.0.r41.g52b0c12
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
@@ -20,6 +20,9 @@ conflicts=('cranky')
 # makepkg's default lto compiles the vendored Lua to GCC LTO bytecode, which
 # the Rust linker cannot read: the link fails on every lua_* symbol.
 options=('!lto')
+# makepkg clones from a local mirror, which holds no Git LFS objects. Only the
+# golden test images are in LFS, and no step here reads them.
+export GIT_LFS_SKIP_SMUDGE=1
 source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
