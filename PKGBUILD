@@ -2,8 +2,8 @@
 # Maintainer: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=python-pyqt5-chart
-pkgver=5.15.7
-pkgrel=5
+pkgver=5.15.8
+pkgrel=1
 pkgdesc='Python bindings for QtCharts'
 arch=(x86_64)
 url='https://www.riverbankcomputing.com/software/pyqtchart/intro'
@@ -13,11 +13,11 @@ makedepends=(sip pyqt-builder)
 conflicts=(python-pyqtchart)
 provides=(python-pyqtchart)
 replaces=(python-pyqtchart)
-source=(https://pypi.python.org/packages/source/P/PyQtChart/PyQtChart-$pkgver.tar.gz)
-sha256sums=('bc9f1d26c725e820b0fff8db6e906e8b286128a14b3a98c59a0cd0c3d9924095')
+source=(https://pypi.python.org/packages/source/P/PyQtChart/pyqtchart-$pkgver.tar.gz)
+sha256sums=('921f0facf94e85af1193757b968a537e69c3ce91197355674817eb27ec7a066d')
 
 build() {
-  cd PyQtChart-$pkgver
+  cd pyqtchart-$pkgver
   sip-build \
     --no-make \
     --api-dir /usr/share/qt/qsci/api/python
@@ -26,6 +26,6 @@ build() {
 }
 
 package_python-pyqt5-chart(){
-  cd PyQtChart-$pkgver/build
+  cd pyqtchart-$pkgver/build
   make INSTALL_ROOT="$pkgdir" install
 }
