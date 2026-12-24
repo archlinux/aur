@@ -2,12 +2,12 @@
 
 pkgname=justify-git
 pkgver=r17.5ad543a
-pkgrel=1
+pkgrel=2
 pkgdesc="Simple text alignment tool that supports left/right/center/fill justify alignment"
 arch=('x86_64')
 url="https://tildegit.org/jns/justify/"
 license=('GPL3')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('git')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
