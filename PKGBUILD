@@ -3,7 +3,7 @@
 
 _pkgname=frida
 pkgname=python-$_pkgname-bin
-pkgver=17.32.2
+pkgver=17.32.3
 pkgrel=1
 
 pkgdesc='Inject JavaScript to explore native apps on Windows, Mac, Linux, iOS and Android. Python 3 binary version from PyPi'
@@ -21,10 +21,10 @@ conflicts=('python-frida' 'python2-frida')
 
 # Hashes updated by updpkgsums
 sha256sums=('5ea1544b51a28bc823b03159190d4108f9fb4f4ef912389f5137c6d295e175b2')
-sha256sums_i686=('9c215b00106cabd8ad72e8e9812c102a5299795b946bc7711411c3a854fa0fa1')
-sha256sums_x86_64=('767ee45ca77e2176461cb63a64503291ebb9a99478d39b07a1d797fa60139e78')
-sha256sums_armv7l=('67b40079f6ea2f52bf5c8284ea7b09e010113e0cab6f816a9df37d75854b3e5b')
-sha256sums_aarch64=('27fdf7c490f7d90d5d910a8740087b724b0e7f961244d7ca13810902cc7791f9')
+sha256sums_i686=('0b6ef499bb1734cc99ebe964e0af2d12924ef09ec83bee396891d5d44cec267a')
+sha256sums_x86_64=('3225ee095fd0465d0c0876b08c2f1b0635adae9ea571c1508daf14bf0c34e3ac')
+sha256sums_armv7l=('2c5ef11b9216c70fada3eec99b8bd6df10ab95a73de919c870bc25ac5ec996df')
+sha256sums_aarch64=('be16b6bee892518af618204b1488fd24e191d9b96eca05cc7ecc4b4921384f69')
 
 # Built distributions taken from https://pypi.org/project/frida/#files
 _py=cp37
