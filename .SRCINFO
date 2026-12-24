@@ -1,6 +1,6 @@
 pkgbase = chwd-arch-git
 	pkgdesc = CachyOS Hardware Detection Tool Forked for standard Arch Linux
-	pkgver = 1.25.0.r68.g2722df9
+	pkgver = 1.25.0.r75.ge1d6d3b
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/chwd
 	arch = x86_64
