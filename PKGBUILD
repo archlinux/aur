@@ -8,7 +8,7 @@
 # and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f013bd727a70df34caa1a3a35a170969ca24086730b21c91ddd8f1c9436d8551')
+sha256sums=('d9a0c11886ac7fb3dfde318d9d5c5cc64c3662b4dee077ff4f0da85450d94295')
 
 prepare() {
   cd "$pkgname-$pkgver"
