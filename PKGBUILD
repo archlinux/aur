@@ -5,13 +5,13 @@
 
 pkgname=pos80-driver 
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Driver for the POS80 thermal printer'
 arch=('x86_64' 'i686')
 url='http://www.zijiang.com/'
 license=('custom')
 makedepends=( cups unzip) 
-depends=()
+depends=('cups')
 source=("linux-driver.zip::http://www.zjiang.com/asset/upload/14920711742402.zip")
 sha256sums=('8faed310839377a479b62c1285ab3d9601270428e0b362ecd2e7cced02c24d92')
 
