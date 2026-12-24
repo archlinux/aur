@@ -1,7 +1,7 @@
 pkgbase = waydroid-helper-git
 	pkgdesc = GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping
-	pkgver = r317.bb1d16c
-	pkgrel = 2
+	pkgver = r365.ced4f33
+	pkgrel = 1
 	url = https://github.com/waydroid-helper/waydroid-helper
 	arch = x86_64
 	arch = aarch64
@@ -58,10 +58,6 @@ pkgbase = waydroid-helper-git
 	provides = waydroid-helper
 	conflicts = waydroid-helper
 	source = waydroid-helper-git::git+https://github.com/waydroid-helper/waydroid-helper.git
-	source = waydroid-helper-casilda::git+https://github.com/waydroid-helper/casilda.git
-	source = waydroid-helper-libmanette::git+https://github.com/waydroid-helper/libmanette.git
-	sha256sums = SKIP
-	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = waydroid-helper-git

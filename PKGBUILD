@@ -1,8 +1,8 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 _pkgname=waydroid-helper
 pkgname=${_pkgname}-git
-pkgver=r317.bb1d16c
-pkgrel=2
+pkgver=r365.ced4f33
+pkgrel=1
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 # Casilda and libmanette are built as native shared libraries for the target architecture.
 arch=('x86_64' 'aarch64')
@@ -24,12 +24,8 @@ makedepends=(
 optdepends=('bindfs: shared folders support')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-source=(
-  "$pkgname::git+$url.git"
-  "$_pkgname-casilda::git+$_upstream/casilda.git"
-  "$_pkgname-libmanette::git+$_upstream/libmanette.git"
-)
-sha256sums=('SKIP' 'SKIP' 'SKIP')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/$pkgname"
@@ -38,18 +34,9 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/$pkgname"
-  local project subdir revision
-
-  # The main repository pins both forks in its Meson wraps. Fetch those commits
-  # from makepkg's local working copies so rebuilds follow changes to the pins
-  # and Meson can configure both subprojects without network access.
-  for project in casilda libmanette; do
-    subdir="subprojects/$project"
-    revision=$(git config --file "$subdir.wrap" --get wrap-git.revision)
-    git init --quiet "$subdir"
-    git -C "$subdir" fetch --quiet "$srcdir/$_pkgname-$project" "$revision"
-    git -C "$subdir" checkout --quiet --detach FETCH_HEAD
-  done
+  # Let Meson resolve the commit-specific directories and verify the archive
+  # hashes from this checkout before arch-meson disables network downloads.
+  meson subprojects download casilda libmanette
 }
 
 build() {
@@ -67,7 +54,7 @@ package() {
   sh packaging/obs/install-private-casilda.sh "$pkgdir" /usr/lib
   local project
   for project in casilda libmanette; do
-    install -Dm644 "subprojects/$project/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
+    sh packaging/obs/install-subproject-license.sh "$project" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
   done
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
   install -Dm644 data/gamepads/NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/gamepads-NOTICE.txt"
