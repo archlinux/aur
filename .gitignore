@@ -2,3 +2,5 @@ pkg/
 src/
 vodka-linux-*.tar.gz
 *.pkg.tar.zst
+*.tar*
+*.cab

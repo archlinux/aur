@@ -1,5 +1,5 @@
 post_install() {
   echo "VODKA is installed. Run 'vodka-launcher' (or the menu entry) to select"
-  echo "the game folder and check the setup. If the shader compiler is missing,"
-  echo "run: sudo /opt/vodka/linux/setup.sh --install-compiler"
+  echo "the game folder and check the setup. Updates come through pacman:"
+  echo "the launcher's self-update cannot write to /opt/vodka."
 }
