@@ -39,7 +39,7 @@ prepare() {
 build() {
   cd "${srcdir}/${pkgbase}-v${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIRECTORY=target
+  export CARGO_TARGET_DIR=target
   # Link the system libzstd (the `zstd` dependency) instead of zstd-sys's bundled copy.
   export ZSTD_SYS_USE_PKG_CONFIG=1
   # Keep the builder's home and build directories out of the binaries (panic messages embed paths).
@@ -57,6 +57,7 @@ build() {
 check() {
   cd "${srcdir}/${pkgbase}-v${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
   export ZSTD_SYS_USE_PKG_CONFIG=1
   cargo test --frozen -p emojilla-core -p emojilla -p emojilla-ibus --bins
 }
