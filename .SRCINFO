@@ -1,0 +1,39 @@
+pkgbase = fcitx5-ngosen-git
+	pkgdesc = Ngó Sen, a Vietnamese input method for fcitx5 (development version)
+	pkgver = 1.21.0.1.r5.gadb8d5cf
+	pkgrel = 1
+	epoch = 1
+	url = https://github.com/ngosen/ngosen
+	install = fcitx5-ngosen.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = CC-BY-SA-4.0
+	license = ODC-By-1.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = extra-cmake-modules
+	makedepends = rust
+	makedepends = librsvg
+	depends = fcitx5
+	depends = fcitx5-gtk
+	depends = fcitx5-qt
+	depends = hicolor-icon-theme
+	depends = glibc
+	depends = libstdc++
+	depends = libgcc
+	depends = libxcb
+	depends = python-dbus
+	optdepends = python-qtpy: settings window in Qt
+	optdepends = python-pyqt6: settings window in Qt
+	optdepends = qt6-svg: settings window in Qt
+	optdepends = python-gobject: settings window in GTK, opened on GNOME, Cinnamon and Xfce
+	optdepends = libadwaita: settings window in GTK, opened on GNOME, Cinnamon and Xfce
+	optdepends = fcitx5-configtool: adding Ngó Sen to the fcitx5 input methods
+	provides = fcitx5-ngosen=1:1.21.0.1.r5.gadb8d5cf
+	conflicts = fcitx5-ngosen
+	options = !debug
+	source = git+https://github.com/ngosen/ngosen.git#branch=next
+	sha256sums = SKIP
+
+pkgname = fcitx5-ngosen-git
