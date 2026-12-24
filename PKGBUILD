@@ -4,7 +4,7 @@
 # Maintainer: Miguel Revilla Rodríguez <yo at miguelrevilla.com>
 
 pkgname=scribus-svn
-pkgver=27926
+pkgver=28096
 pkgrel=1
 pkgdesc="A desktop publishing program - Version from SVN"
 arch=('x86_64')
@@ -60,7 +60,7 @@ conflicts=('scribus')
 provides=('scribus')
 source=('scribus::svn://scribus.net/trunk' 'system-qtads.patch')
 sha256sums=('SKIP'
-            'eb38c4a94787588be0bbd9b33386041994134089c20a2364d8d0b1a2b85c3330')
+            '2c07b06631c9121070bd760f2933b8e3b9724ad3a2ed2dbfd4bc57c7b3a81280')
 _svnmod='scribus'
 
 pkgver() {

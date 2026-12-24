@@ -1,6 +1,6 @@
 --- a/scribus/CMakeLists.txt
 +++ b/scribus/CMakeLists.txt
-@@ -291,7 +291,7 @@
+@@ -292,7 +292,7 @@
  )
  
  #if(WANT_QTADS)
@@ -21,10 +21,10 @@
  if(HAVE_OSG)
 --- a/scribus/scribus.cpp
 +++ b/scribus/scribus.cpp
-@@ -275,10 +275,10 @@
- #include "util.h"
+@@ -278,10 +278,10 @@
  #include "util_file.h"
  #include "util_formats.h"
+ #include "util_gui.h"
 -#include "third_party/Qt-Advanced-Docking-System/src/ads_globals.h"
 -#include "third_party/Qt-Advanced-Docking-System/src/DockAreaWidget.h"
 -#include "third_party/Qt-Advanced-Docking-System/src/DockManager.h"
