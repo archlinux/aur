@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=paseo-bin
-pkgver=0.22.3
+pkgver=0.22.4
 pkgrel=1
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (Electron desktop app)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ source=(
     'paseo.service'
     'paseo-daemon-session.sh'
 )
-sha256sums=('6b2fd9fdc2766f1d86933fade0248343ac1f02c08da61a1215dcba757fcb058b'
+sha256sums=('f39eb1b319fe3b7f80d27c60b959563c74ab0c778d3f77fef2b019a2524e4570'
             '79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3'
             '2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8'
             '635acff5ec0bcce1b9dd5aa373cb1d043b29022bb6918325f8db7304c8828af9'
