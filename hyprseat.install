@@ -1,4 +1,17 @@
 post_install() {
+	# a policy of before: another Hyprseat was removed, or this one takes its place (hyprseat and
+	# hyprseat-git), and what that had turned on is off (pre_remove)
+	if [ -e /etc/hyprseat/policy.conf.pacsave ]; then
+		cat <<'MSG'
+==> Hyprseat: to have it as it was, your admins and seat users too
+    sudo mv /etc/hyprseat/policy.conf.pacsave /etc/hyprseat/policy.conf
+    sudo systemctl enable --now hyprseatd
+    sudo systemctl --global enable hyprseat-provide hyprseat-panel
+    sudo hyprseat login-screen on             # only if the login screen lent the screens
+    Then sign out and in again; `hyprseat doctor` says what is missing.
+MSG
+		return
+	fi
 	cat <<'MSG'
 ==> Hyprseat: to finish
     sudo systemctl enable --now hyprseatd
@@ -36,4 +49,6 @@ pre_remove() {
 		rm -f /etc/dbus-1/system.d/hyprseat.conf
 		busctl call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
 	fi
+	# the directory hyprseatd made for it, unless something else is in it
+	rmdir /etc/dbus-1/system.d /etc/dbus-1 2>/dev/null || true
 }

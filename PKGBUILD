@@ -6,14 +6,14 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=1.0.0beta.1.r1.gdff7893
+pkgver=1.0.0beta.1.r13.gcb347fb
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
 arch=(x86_64)
 url='https://github.com/hyprseat/hyprseat'
 license=(BSD-3-Clause)
-makedepends=(cargo cmake git glaze hyprland-protocols hyprwayland-scanner meson ninja
+makedepends=(cargo clang cmake git glaze hyprland-protocols hyprwayland-scanner libbpf meson ninja
              wayland-protocols xorgproto
              # what Hyprland and Aquamarine link to, to build them
              cairo glib2 glslang hyprcursor hyprgraphics hyprlang hyprutils hyprwire lcms2
@@ -21,7 +21,9 @@ makedepends=(cargo cmake git glaze hyprland-protocols hyprwayland-scanner meson 
              libxcomposite libxcursor libxfixes libxkbcommon libxrender lua mesa muparser pango
              pixman re2 sdbus-cpp seatd tomlplusplus util-linux-libs wayland xcb-proto xcb-util
              xcb-util-errors xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm)
-options=(!lto)
+# no debug package: yay would install it too, eight times this one, and hyprseat's and
+# hyprseat-git's own the same files, so that neither could take the other's place
+options=(!lto !debug)
 source=("hyprseat::git+$url.git"
         "aquamarine-$_aquamarine.tar.gz::https://github.com/hyprwm/aquamarine/archive/v$_aquamarine/aquamarine-$_aquamarine.tar.gz"
         "hyprland-$_hyprland.tar.gz::https://github.com/hyprwm/Hyprland/releases/download/v$_hyprland/source-v$_hyprland.tar.gz")
@@ -78,10 +80,9 @@ package_hyprseat-git() {
 	pkgdesc='Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user (main branch)'
 	provides=("hyprseat=${pkgver%%.r*}")
 	conflicts=(hyprseat)
-	depends=("hyprseat-compositor-git=$pkgver" cairo glib2 glibc hicolor-icon-theme libgcc pam pango pipewire polkit quickshell
+	depends=("hyprseat-compositor-git=$pkgver" cairo glib2 glibc hicolor-icon-theme libbpf libbpf.so libgcc libnotify pam pango pipewire pipewire-pulse polkit quickshell
 	         sddm systemd ttf-material-symbols-variable wayland wireplumber)
-	optdepends=('uwsm: starts the user services with your Hyprland session'
-	            'hyprlock: hyprseat lock at a seat'
+	optdepends=('hyprlock: hyprseat lock at a seat'
 	            'cryptsetup: unlock encrypted sticks'
 	            'exfatprogs: format a stick as exFAT'
 	            'dosfstools: format a stick as FAT32')
@@ -101,13 +102,16 @@ package_hyprseat-compositor-git() {
 	         libxcursor libxfixes libxkbcommon libxrender lua mesa muparser opengl-driver pango
 	         pixman re2 sdbus-cpp seatd systemd-libs tomlplusplus util-linux-libs wayland
 	         xcb-util xcb-util-errors xcb-util-image xcb-util-keysyms xcb-util-renderutil
-	         xcb-util-wm xorg-xwayland)
+	         xcb-util-wm xorg-xwayland
+	         # the "Hyprland (Hyprseat)" session starts through it
+	         uwsm)
 	# and the libraries by soname, which makepkg versions as built (libdisplay-info.so=3-64): pacman
 	# then refuses an upgrade that would take one from under this build, instead of leaving a
-	# compositor, and with it the login screen, that cannot start. Rebuild this package then.
+	# compositor, and with it the login screen, that cannot start. A rebuild comes after the
+	# upgrade, not before: the site's Troubleshooting has the two commands.
 	depends+=(libcanberra.so libdisplay-info.so libeis.so libhyprcursor.so libhyprgraphics.so
-	          libhyprutils.so libinput.so liblcms2.so libre2.so libseat.so)
-	optdepends=('uwsm: the "Hyprland (Hyprseat)" session starts through it')
+	          libhyprutils.so libhyprwire.so libinput.so liblcms2.so libre2.so libreadline.so
+	          libseat.so)
 	cp -a "$srcdir/stage/." "$pkgdir/"
 	DESTDIR="$pkgdir" cmake --install "$srcdir/hyprland-build"
 	# hyprpm and the plugin headers belong to the system's Hyprland
