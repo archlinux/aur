@@ -1,16 +1,17 @@
 pkgbase = python-tempren
 	pkgdesc = Powerful file renaming utility using flexible template expressions
-	pkgver = 1.4.0
-	pkgrel = 2
+	pkgver = 1.5.0
+	pkgrel = 1
 	url = https://github.com/idle-code/tempren
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
+	makedepends = python-poetry-core
 	depends = python
 	depends = python-astunparse
-	source = tempren-1.4.0.tar.gz::https://codeload.github.com/idle-code/tempren/tar.gz/refs/tags/v1.4.0
-	sha256sums = 46dcc7a0efe311eedf8f47d07dc9264d71213c848bfc2751fee02fa5bb638ea7
+	source = tempren-1.5.0.tar.gz::https://codeload.github.com/idle-code/tempren/tar.gz/refs/tags/v1.5.0
+	sha256sums = 04a021c9fd1893ffbf3c3b836a139b28e5d72148003cd46dcc9684a2a9317625
 
 pkgname = python-tempren
