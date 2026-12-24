@@ -1,0 +1,18 @@
+pkgbase = python-yuvio
+	pkgdesc = Read and write uncompressed YUV frames and videos
+	pkgver = 1.6
+	pkgrel = 1
+	url = https://github.com/labradon/yuvio
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-psutil
+	source = python-yuvio-1.6.tar.gz::https://github.com/labradon/yuvio/archive/refs/tags/v1.6.tar.gz
+	sha256sums = a18fc432c2d9dfb431a4150a57282617cfb0caafdcd515de38a1438b7f95323c
+
+pkgname = python-yuvio
