@@ -1,6 +1,6 @@
 pkgbase = mobius-bin
 	pkgdesc = Hotline server
-	pkgver = 0.24.2
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/jhalter/mobius
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mobius-bin
 	provides = mobius
 	conflicts = mobius
 	options = !debug
-	source_x86_64 = mobius-bin-0.24.2-x86_64.tar.gz::https://github.com/jhalter/mobius/releases/download/v0.24.2/mobius_server_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 82974321a5fd066d658339a8b75919ca5410cfcfc31b85c442837dd4adc9ecf2
-	source_aarch64 = mobius-bin-0.24.2-aarch64.tar.gz::https://github.com/jhalter/mobius/releases/download/v0.24.2/mobius_server_Linux_arm64.tar.gz
-	sha256sums_aarch64 = a3669d12535265f2a53d62de05e16487d971932cb08c4509492fc66545e1aefc
+	source_x86_64 = mobius-bin-0.25.0-x86_64.tar.gz::https://github.com/jhalter/mobius/releases/download/v0.25.0/mobius_server_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 13baf9c74b2721ba785801626ab6e30b8cce2b54d7f926420c178d1598e48754
+	source_aarch64 = mobius-bin-0.25.0-aarch64.tar.gz::https://github.com/jhalter/mobius/releases/download/v0.25.0/mobius_server_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 5d141fb80fc382564aa59530bc141cf35431771f951ab205998644798cc2318b
 
 pkgname = mobius-bin
