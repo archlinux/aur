@@ -1,7 +1,7 @@
 # Maintainer: Clemens Brunner <clemens.brunner@gmail.com>
 
 pkgname=kymo-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Viewer for large EEG and MEG recordings (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 # ${pkgver} with braces: the updater then bumps pkgver= and leaves the URLs as they are.
 source_x86_64=("https://github.com/cbrnr/kymo/releases/download/v${pkgver}/kymo-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/cbrnr/kymo/releases/download/v${pkgver}/kymo-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('f6b63a2b7d9a35668b98de83f4de9bc7f4a88dbd43c94a1c3a7792edb2f7876e')
-sha256sums_aarch64=('239252575c10a0c1a06e136bd8d922adcfdba7340bd826841e4592d885e4aaf5')
+sha256sums_x86_64=('9c033362dfbcdfb6cd58e1e8bbcdef4b93d4b1af13ef5ce0e65c35b125b66aa9')
+sha256sums_aarch64=('ff9c91e322a92399f0cb1a655955aa310328f76396aff258317e8ea561da08c4')
 
 package() {
     # The release names arm64 what Arch names aarch64.
