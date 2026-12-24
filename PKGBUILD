@@ -234,11 +234,6 @@ _is_lto_kernel() {
     return $?
 }
 
-_is_ci_build() {
-    [[ -n "$CI" || -n "$GITHUB_RUN_ID" ]]
-    return $?
-}
-
 # Local override for the package-name suffix, so a personally-patched kernel can
 # live alongside the distro one permanently.
 #
@@ -276,7 +271,7 @@ _minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
-_tagrel=1
+_tagrel=3
 # Pinned to match the distro package's pkgrel (linux-cachyos 7.1.5-1) rather
 # than tracking upstream's PKGBUILD pkgrel. This fork exists to be compared
 # against the stock kernel, so the version string should differ ONLY by the
@@ -308,7 +303,7 @@ _tagrel=1
 # the same kernel version, so every build has its own `uname -r` and installs as a
 # visible upgrade. That is all it does: it does not protect the running kernel's
 # module tree, see the HAZARD above.
-pkgrel=2
+pkgrel=3
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 # Kept short: the split packages append their own suffixes to this string
 # ("... kernel and modules", "Non-stripped vmlinux file for the ..."), so a long
@@ -413,7 +408,8 @@ fi
 if [ "$_build_nvidia_open" = "yes" ]; then
     source+=("https://download.nvidia.com/XFree86/${_nv_open_pkg%"-$_nv_ver"}/${_nv_open_pkg}.tar.xz"
              "${_patchsource}/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch"
-             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch")
+             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch"
+             "${_patchsource}/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch")
 fi
 
 # Use generated AutoFDO Profile
@@ -871,17 +867,6 @@ prepare() {
     scripts/config -m NFT_FIB_INET
     scripts/config -m NETFILTER_XT_MATCH_COMMENT
 
-    ### CI-only stuff
-    if _is_ci_build; then
-        echo "Detected build inside CI"
-
-        scripts/config \
-            -d CC_OPTIMIZE_FOR_PERFORMANCE_O3 \
-            -e CC_OPTIMIZE_FOR_SIZE \
-            -d DEBUG_KERNEL \
-            -e DEBUG_INFO_REDUCED
-    fi
-
     ### Enable bbr3
     if [ "$_tcp_bbr3" = "yes" ]; then
         echo "Disabling TCP_CONG_CUBIC..."
@@ -1041,13 +1026,11 @@ build() {
     make "${BUILD_FLAGS[@]}" -j"${_jobs}" all
     [ "${_launcher_effective}" != sccache ] || sccache --show-stats || true
 
-    if ! _is_ci_build; then
-        # With makepkg's CFLAGS exported (-Werror=format-security among them) this
-        # step printed "cc1: error: -Wformat-security ignored without -Wformat" in
-        # the 7.3.3-2 build log. The kernel's tools build brings its own flags, the
-        # same way the nvidia step below clears them.
-        CFLAGS= CXXFLAGS= LDFLAGS= make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
-    fi
+    # With makepkg's CFLAGS exported (-Werror=format-security among them) this
+    # step printed "cc1: error: -Wformat-security ignored without -Wformat" in
+    # the 7.3.3-2 build log. The kernel's tools build brings its own flags, the
+    # same way the nvidia step below clears them.
+    CFLAGS= CXXFLAGS= LDFLAGS= make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
 
     local MODULE_FLAGS=(
        KERNEL_UNAME="${_kernuname}"
@@ -1146,12 +1129,7 @@ _package-headers() {
 
     echo "Installing build files..."
     install -Dt "$builddir" -m644 .config Makefile Module.symvers System.map \
-        localversion.* version vmlinux
-
-    if ! _is_ci_build; then
-        install -Dt "$builddir" -m644 tools/bpf/bpftool/vmlinux.h
-    fi
-
+        localversion.* version vmlinux tools/bpf/bpftool/vmlinux.h
     install -Dt "$builddir/kernel" -m644 kernel/Makefile
     install -Dt "$builddir/arch/x86" -m644 arch/x86/Makefile
     cp -t "$builddir" -a scripts
@@ -1327,7 +1305,7 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('e8d03173e177b8312c00eb676f970031a40613b9fa3ba6142573b6e7b244ced3f8af4bc9521f274c99c90d68c3e7db9c4f2c2997ba2703fd27c828582341001a'
+b2sums=('1c1fd757e0d0167a1e81e61e70db7164afa653f4cf965f9c1f379c4b06312659bdd95b1d85e0643b5dc67b72607025f640d62d5191245490b1fe1f5eb5bef188'
         'SKIP'
         '79074e40adf8aefac5a56f92a21b7f3431e2daecb35f68c06a97540b9d413a349db225ca297fa6529d4f6ffed036ee384a0324078129b33759e254e62498c2fd'
         '4103183a51f761fcc79e38dd6c48560a1bc7e7bd952bdaa5c2fbe0bf5e1ed593f896c00cfa2ce031ce720654c2078ecdb37d6c586417c75db7356569f44cb850'
