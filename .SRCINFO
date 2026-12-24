@@ -1,10 +1,10 @@
 pkgbase = python-pyqt5-chart
 	pkgdesc = Python bindings for QtCharts
 	pkgver = 5.15.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.riverbankcomputing.com/software/pyqtchart/intro
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-only
 	makedepends = sip
 	makedepends = pyqt-builder
 	depends = qt5-charts
