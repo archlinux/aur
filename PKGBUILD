@@ -43,6 +43,13 @@ build() {
   cargo build --release --frozen
 }
 
+check() {
+  cd "$srcdir/$pkgname"
+
+  export CARGO_TARGET_DIR="$PWD/target"
+  cargo test --release --frozen
+}
+
 package() {
   cd "$srcdir/$pkgname"
 
