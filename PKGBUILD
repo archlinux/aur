@@ -1,9 +1,9 @@
 pkgname=niceclaw
-pkgver=0.9.610
+pkgver=0.9.711
 pkgrel=1
 pkgdesc="Desktop AI agent for OpenClaw with bundled gateway runtime"
 arch=('x86_64' 'aarch64')
-url="https://claw.nicerouter.com/"
+url="https://niceclaw.app/"
 license=('AGPL-3.0-or-later')
 depends=(
   'at-spi2-core'
@@ -19,16 +19,16 @@ depends=(
 optdepends=('libappindicator-gtk3: tray indicator support on some desktop environments')
 options=('!strip')
 source_x86_64=(
-  "niceclaw-${pkgver}-x86_64.deb::https://pan.feidu.fit/d/%E5%BC%80%E5%8F%91/tmp/NiceClaw-${pkgver}-amd64-linux.deb"
+  "niceclaw-${pkgver}-x86_64.deb::https://gitcode.com/icepie/niceclaw-releases/releases/download/v${pkgver}/NiceClaw-${pkgver}-amd64-linux.deb"
 )
 source_aarch64=(
-  "niceclaw-${pkgver}-aarch64.deb::https://pan.feidu.fit/d/%E5%BC%80%E5%8F%91/tmp/NiceClaw-${pkgver}-arm64-linux.deb"
+  "niceclaw-${pkgver}-aarch64.deb::https://gitcode.com/icepie/niceclaw-releases/releases/download/v${pkgver}/NiceClaw-${pkgver}-arm64-linux.deb"
 )
-sha512sums_x86_64=(
-  '0c2fc2537d0ee82fde1fea2f29c447756cd7c7fab84c3fe3e331c90c51a94f04ac5806755a07ed27f75383399694b4f045f4afc5382416ec6d563b475a366111'
+sha256sums_x86_64=(
+  'aa47c9a892cfdf92b638c1da7783d4c421065418f5910ba922b682a5288a46f7'
 )
-sha512sums_aarch64=(
-  'ee81c163d4fed46e8a1a2b77a4e14ddbb35afb5615290f6f3ec1c2d3ba61dee483305bbc1e1ceac687eed1b287aae652f442ed7e0e5e769bdd179ce9f362f675'
+sha256sums_aarch64=(
+  'e378a53c6e77e15b8ec0c1d30206febe1bdebfa51a39f1258fa5a8d95c7b699f'
 )
 
 package() {
