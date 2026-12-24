@@ -1,13 +1,15 @@
 # Maintainer: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
 pkgname=jerc-bin
 pkgver=0.6.78
-pkgrel=1
+pkgrel=2
 pkgdesc='Keyboard-driven terminal email client written in Rust (prebuilt static binary)'
 arch=('x86_64')
 url='https://github.com/HiFiveJazz/jerc'
 license=('GPL-3.0-only')
 depends=('ca-certificates')
 optdepends=(
+  'gnupg: OpenPGP encryption, decryption, and digital signatures'
+  'libsecret: system keyring integration via Secret Service'
   'poppler: render PDF attachment previews with pdftoppm'
   'xdg-utils: open links in the default browser'
 )
