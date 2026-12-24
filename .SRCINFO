@@ -1,17 +1,20 @@
 pkgbase = gitfetch-python
 	pkgdesc = A neofetch-style CLI tool for GitHub statistics
-	pkgver = 1.3.2
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://github.com/Matars/gitfetch
 	arch = any
 	license = GPL-2.0
-	makedepends = python-requests
-	makedepends = python-readchar
-	makedepends = python-pip
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
 	depends = python-requests
 	depends = python-readchar
+	depends = python-webcolors
 	provides = gitfetch
-	source = gitfetch-python-1.3.2.tar.gz::https://github.com/Matars/gitfetch/archive/refs/tags/v1.3.2.tar.gz
-	sha256sums = 8f3ec7969798dbc929f07665d980b51d4b27d420240a249989edd2b1bda4b4c4
+	source = gitfetch-python-1.4.1.tar.gz::https://github.com/Matars/gitfetch/archive/refs/tags/v1.4.1.tar.gz
+	sha256sums = a31cfe96836f9636bd8945eea8796895691a7cc8f84a3a0476861b574101fca5
 
 pkgname = gitfetch-python
