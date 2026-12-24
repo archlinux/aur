@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-sift
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Unofficial app that shows what fills your Proton Drive and cleans it up"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('gnome-keyring: keep the sign-in over the Secret Service API'
 conflicts=('proton-sift-bin' 'proton-sift-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a092a13c3388fed74eb5bd98ff37fe7e061b8c9cd4b85b119f79bdf736e7433b')
+sha256sums=('56fa6b33f2570982634218be93d5f8d6c39c9226b2a7988c3985e52c9f1176a4')
 _srcname="proton-sift-$pkgver"
 
 prepare() {
