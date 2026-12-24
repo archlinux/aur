@@ -6,7 +6,7 @@
 # Its bundled installer is reused only for per-user setup (independent Rime
 # workspace, Fcitx5 profile/theme, systemd user unit), never during makepkg.
 pkgname=lazycat-ime-bin
-pkgver=0.7.11
+pkgver=0.7.13
 pkgrel=1
 pkgdesc='懒猫隐私输入法：Fcitx5 输入法插件与 Qt6 语音伴侣，自带雾凇拼音、双拼、五笔等方案'
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 _archive="lzc-ime-v${pkgver}.tar.gz"
 _bundle="lzc-input-method-v${pkgver}-linux-x86_64"
 source=("${_archive}::https://dl.lazycatmicroserver.com/client/lzc-input-method/linux-x86_64/${_archive}")
-sha256sums=('8696dd1ed2f111ed3a98d860ecde7713b2badc5cc887b4a4dfafc7414878e07a')
+sha256sums=('e23d47563b08b84fcd2304c0f96bbfd892cf76fee01557fcaaea6df111af02f9')
 
 package() {
     # Prebuilt payload: /usr/bin/{lazycat-ime-installer,lazycat-ime-companion},
