@@ -1,6 +1,6 @@
 # Maintainer: canersin <139127503+canersin@users.noreply.github.com>
 pkgname=unhush-git
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Opens sites blocked by DPI with one button; finds the zapret2 method that works (latest source)'
 arch=(x86_64 aarch64)
@@ -74,7 +74,7 @@ package() {
     install -Dm644 packaging/linux/unhush.desktop -t "$pkgdir/usr/share/applications/"
     # Tray icon at login; it does not start the service
     install -d "$pkgdir/etc/xdg/autostart"
-    sed 's/^Exec=.*/& --tray/; $a NoDisplay=true' packaging/linux/unhush.desktop > "$pkgdir/etc/xdg/autostart/unhush-tray.desktop"
+    sed 's/^Exec=.*/& --login/; $a NoDisplay=true' packaging/linux/unhush.desktop > "$pkgdir/etc/xdg/autostart/unhush-tray.desktop"
     install -Dm644 desktop/assets/icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/unhush.png"
     install -Dm644 desktop/assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/unhush.svg"
     install -Dm644 LICENSE THIRD-PARTY.md -t "$pkgdir/usr/share/licenses/$pkgname/"
