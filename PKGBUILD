@@ -3,7 +3,7 @@
 _pkgname=sfp
 pkgname="${_pkgname}-ui-bin"
 pkgver=0.0.72
-pkgrel=1
+pkgrel=2
 pkgdesc="This utility is designed to allow you to apply skins to the modern Steam client"
 arch=("x86_64")
 url="https://github.com/PhantomGamers/${_pkgname}"
@@ -11,7 +11,7 @@ license=("MIT")
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=("!strip" "!debug") # Upstream ships a stripped single-file binary.
-depends=("gcc-libs" "glibc" "ttf-ms-fonts")
+depends=('libgcc' 'libstdc++' 'glibc' 'ttf-ms-fonts')
 _asset="SFP_UI-linux-x64-SelfContained.tar.gz"
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/${pkgver}/${_asset}"

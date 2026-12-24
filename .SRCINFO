@@ -1,11 +1,12 @@
 pkgbase = sfp-ui-bin
 	pkgdesc = This utility is designed to allow you to apply skins to the modern Steam client
 	pkgver = 0.0.72
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/PhantomGamers/sfp
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = ttf-ms-fonts
 	provides = sfp-ui
