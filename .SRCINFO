@@ -1,7 +1,7 @@
 pkgbase = runpm
 	pkgdesc = A package manager based on pnpm. No politics.
 	pkgver = 12.29.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://vibevm.org/runpm
 	arch = x86_64
 	license = MIT
@@ -15,6 +15,7 @@ pkgbase = runpm
 	depends = sqlite
 	depends = zstd
 	provides = pnpm=12.29.0
+	conflicts = pnpm
 	source = git+https://github.com/vibevm/runpm.git#tag=v12.29.0-runpm.1
 	source = pnpm.sh
 	source = pnpm.fish

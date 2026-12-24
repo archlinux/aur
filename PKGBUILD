@@ -8,7 +8,7 @@ pkgver=12.29.0-runpm.1
 _tag=${pkgver}
 _pnpm_ver=${pkgver%%-*}
 pkgver=${pkgver/-runpm/}
-pkgrel=1
+pkgrel=2
 pkgdesc='A package manager based on pnpm. No politics.'
 arch=(x86_64)
 url=https://vibevm.org/runpm
@@ -16,7 +16,7 @@ license=(MIT)
 depends=(sh glibc libgcc sqlite zstd)
 depends_aarch64=(libatomic)
 makedepends=(cargo git mold npm)
-confilcts=(pnpm)
+conflicts=(pnpm)
 provides=("pnpm=${_pnpm_ver}")
 source=(
   "git+https://github.com/vibevm/runpm.git#tag=v$_tag"
