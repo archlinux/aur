@@ -7,7 +7,7 @@ pkgdesc="Linux voice remote daemon, PipeWire virtual microphone, CLI and GUI"
 arch=('x86_64')
 url="https://github.com/vinput-universe/vremote"
 license=('GPL-3.0-or-later')
-depends=('bluez' 'dbus' 'pipewire' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libxcb' 'fontconfig')
+depends=('bluez' 'dbus' 'pipewire' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libxcb' 'fontconfig' 'freetype2')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=(!strip)

@@ -13,6 +13,7 @@ pkgbase = vremote-bin
 	depends = wayland
 	depends = libxcb
 	depends = fontconfig
+	depends = freetype2
 	provides = vremote=0.3.0
 	conflicts = vremote
 	options = !strip
