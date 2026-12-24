@@ -1,6 +1,6 @@
 pkgbase = viper4linux-re-git
 	pkgdesc = Reverse-engineered ViPERDSP effects for PipeWire with a Qt6 interface (development VCS build)
-	pkgver = 1.2.1.r0.g6af27be
+	pkgver = 1.2.3.r2.g50684b1
 	pkgrel = 1
 	url = https://github.com/username227/viper4linux-re
 	arch = x86_64
@@ -10,7 +10,8 @@ pkgbase = viper4linux-re-git
 	makedepends = cmake
 	makedepends = pkgconf
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
 	depends = libx11
 	depends = pipewire

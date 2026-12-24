@@ -2,14 +2,14 @@
 # Maintainer: username227 {gfrank227 [at] gmail [dot] com}
 
 pkgname=viper4linux-re-git
-pkgver=1.2.1.r0.g6af27be
+pkgver=1.2.3.r2.g50684b1
 pkgrel=1
 pkgdesc='Reverse-engineered ViPERDSP effects for PipeWire with a Qt6 interface (development VCS build)'
 arch=('x86_64')
 url='https://github.com/username227/viper4linux-re'
 license=('GPL-3.0-only' 'LicenseRef-ViPERDSP')
 
-depends=('glibc' 'gcc-libs' 'qt6-base' 'libx11' 'pipewire' 'ladspa' 'python')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'libx11' 'pipewire' 'ladspa' 'python')
 makedepends=('git' 'cmake' 'pkgconf')
 
 conflicts=('viper4linux-re' 'viper4linux' 'viper4linux-git')
