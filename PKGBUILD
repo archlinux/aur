@@ -1,7 +1,7 @@
 # Maintainer: spaciousejar <thedarkspacian@proton.me>
 
 pkgname=vicine
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Search, stream, and download movies, series and anime from the terminal"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('yt-dlp: downloads'
 makedepends=('cargo')
 source=("${url}/archive/v${pkgver}.tar.gz")
 # TODO: replace SKIP with the `makepkg -g` output once the Rust release tag exists.
-sha256sums=('96cc3042e6311832464e77c890c117e68f7704ecd37675e862170c44f244adee')
+sha256sums=('6c8f5d79fabedfe5989b295dcd79d5f88296776ebe6d29b6c059ca351e3d7bf5')
 
 prepare() {
     cd "${pkgname}-cli-${pkgver}"
