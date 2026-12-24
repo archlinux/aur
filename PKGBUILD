@@ -6,7 +6,7 @@
 # The package is published on AUR as panasonic-posture-manager.
 
 pkgname=panasonic-posture-manager
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc='Posture management and screen orientation for convertible Linux 2-in-1 laptops'
 arch=('x86_64')
@@ -40,7 +40,7 @@ install="${pkgname}.install"
 
 # This is a VCS source, so SKIP is the correct checksum entry. The version tag
 # pins normal builds; release exports substitute the verified build commit.
-source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=16c15b3a9f41f2fe13f133fbba0758edacc8a214")
+source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=7b4d5a33ef98d6f83e6da0f25f916650be9919e9")
 sha256sums=('SKIP')
 
 build() {
