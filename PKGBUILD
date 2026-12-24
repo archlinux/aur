@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=agx
 pkgver=0.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal step-through debugger for AI agent traces (Claude Code, Codex, Gemini, LangChain, Vercel AI SDK, OpenTelemetry GenAI)"
 arch=('x86_64')
 url="https://github.com/brevity1swos/agx"
@@ -10,7 +10,7 @@ url="https://github.com/brevity1swos/agx"
 # license whose full text the `licenses` package provides — no file needed,
 # and no MIT copyright notice to fabricate.
 license=('Apache-2.0')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 # The user-facing binary is `agx`, but upstream tags the TUI crate as
 # `agx-tui-vX.Y.Z` (the `agx` crate name was squatted on crates.io).
