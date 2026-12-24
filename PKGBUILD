@@ -12,26 +12,24 @@
 # helper does not offer this package as an upgrade of the image viewer.
 pkgbase=vv
 pkgname=('vv' 'vv-gui')
-pkgver=1.39.0
+pkgver=1.40.0
 pkgrel=1
 pkgdesc="Universal data/genomic file viewer (Parquet, Arrow, HDF5, BAM, VCF, BED, …)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/balwierz/vv"
 license=('MIT')
-# expat + minizip + xlsxio are linked directly (.ods/.xlsx + NPZ/zip); xlsxio is
-# from the AUR. zlib is also linked directly (pulled transitively by arrow /
-# htslib / sqlite, but kept explicit for the build).
-# `htslib` and `xlsxio` are AUR packages (an AUR helper
-# builds them first). DuckDB support is off (-DVV_WITH_DUCKDB=OFF): .duckdb
+# expat + minizip are linked directly (.ods/.xlsx + NPZ/zip). zlib is also linked
+# directly (pulled transitively by arrow / htslib / sqlite, but kept explicit for
+# the build). `htslib` is an AUR package (an AUR helper builds it first). DuckDB support is off (-DVV_WITH_DUCKDB=OFF): .duckdb
 # files are refused, as in the static binary.
 makedepends=('cmake' 'arrow' 'htslib' 'ncurses' 'hdf5' 'sqlite' 'xz' 'bzip2' 'blosc'
-             'expat' 'minizip' 'xlsxio' 'zlib'
+             'expat' 'minizip' 'zlib'
              'qt6-base' 'extra-cmake-modules' 'kio' 'kcoreaddons' 'kfilemetadata' 'kparts')
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/balwierz/$pkgbase/archive/refs/tags/v$pkgver.tar.gz")
 # Regenerate after every pkgver bump — `updpkgsums` (from pacman-contrib)
 # rewrites this line in place. Do NOT use SKIP: this is a network-fetched
 # release tarball, and the checksum is the only thing pinning it.
-sha256sums=('1d99afc0bb66dadc74a2e97af761684e6c4e547d8aa3b1967d4afb09745a6b45')
+sha256sums=('cec5df6bf736c6d6c875d04139c0598834f62311bbf3828572c0933fe9a4ecf5')
 
 build() {
     cmake -S "$pkgbase-$pkgver" -B build \
@@ -45,7 +43,7 @@ build() {
 package_vv() {
     pkgdesc="Universal data/genomic file viewer — CLI + ncurses TUI"
     depends=('arrow' 'htslib' 'ncurses' 'hdf5' 'sqlite' 'xz' 'bzip2' 'blosc'
-             'expat' 'minizip' 'xlsxio' 'zlib')
+             'expat' 'minizip' 'zlib')
     install=vv.install
     cd "$pkgbase-$pkgver"
     install -Dm755 ../build/vv "$pkgdir/usr/bin/vv"
@@ -62,7 +60,7 @@ package_vv-gui() {
     # vvg and the plugins link the reader core themselves; `vv` is for the
     # command lines vvg copies (Copy as vv Command).
     depends=('vv' 'qt6-base' 'arrow' 'htslib' 'hdf5' 'sqlite' 'xz' 'bzip2' 'blosc'
-             'expat' 'minizip' 'xlsxio' 'zlib' 'kio' 'kcoreaddons' 'kfilemetadata'
+             'expat' 'minizip' 'zlib' 'kio' 'kcoreaddons' 'kfilemetadata'
              'kparts' 'hicolor-icon-theme')
     cd "$pkgbase-$pkgver"
     install -Dm755 ../build/gui/vvg "$pkgdir/usr/bin/vvg"
