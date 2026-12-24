@@ -3,7 +3,7 @@
 # Submit by pushing this and the generated .SRCINFO (makepkg --printsrcinfo > .SRCINFO) to
 #   ssh://aur@aur.archlinux.org/wicked-ide-bin.git
 pkgname=wicked-ide-bin
-pkgver=0.0.6
+pkgver=0.0.7
 pkgrel=1
 pkgdesc="Code editor that runs AI models on your own machine"
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=('fontconfig' 'freetype2' 'libglvnd' 'libx11' 'libxi' 'libxcursor' 'libx
 optdepends=('vulkan-icd-loader: run models on the GPU through the Vulkan engine')
 options=('!strip')   # a self-contained .NET bundle: stripping breaks it
 source=("$url/releases/download/v$pkgver/WickedIDE-$pkgver-linux-x64.tar.gz")
-sha256sums=('7c10ce999c572be42e943f60781b4a4b87bc940db057079c0b95608dca47d491')
+sha256sums=('d18646842a266b42e889e1991e487407dd94ae11ac3d0101ac5b9d54bcc984f9')
 # The tarball unpacks flat ("./"); stage it in its own folder so package() copies the payload wholesale.
 noextract=("WickedIDE-$pkgver-linux-x64.tar.gz")
 
