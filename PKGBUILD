@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=wiiudownloader-bin
-pkgver=3.4
+pkgver=3.5
 pkgrel=1
 pkgdesc="Download encrypted Wii U files from Nintendo's official servers (upstream AppImage)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('wiiudownloader')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/WiiUDownloader-Linux-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('847d9cbf2414bdc68eb78ad24bb41e3f4533171e6b6e31260f2e70005d554a7c')
+sha256sums=('1b37948bff663992179213c1593578a81879ee17211470cc06fc589ac1bd69f1')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"

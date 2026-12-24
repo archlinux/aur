@@ -1,6 +1,6 @@
 pkgbase = wiiudownloader-bin
 	pkgdesc = Download encrypted Wii U files from Nintendo's official servers (upstream AppImage)
-	pkgver = 3.4
+	pkgver = 3.5
 	pkgrel = 1
 	url = https://github.com/Xpl0itU/WiiUDownloader
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = wiiudownloader-bin
 	depends = sh
 	provides = wiiudownloader
 	conflicts = wiiudownloader
-	noextract = wiiudownloader-bin-3.4.AppImage
+	noextract = wiiudownloader-bin-3.5.AppImage
 	options = !strip
 	options = !debug
-	source = wiiudownloader-bin-3.4.AppImage::https://github.com/Xpl0itU/WiiUDownloader/releases/download/v3.4/WiiUDownloader-Linux-x86_64.AppImage
-	sha256sums = 847d9cbf2414bdc68eb78ad24bb41e3f4533171e6b6e31260f2e70005d554a7c
+	source = wiiudownloader-bin-3.5.AppImage::https://github.com/Xpl0itU/WiiUDownloader/releases/download/v3.5/WiiUDownloader-Linux-x86_64.AppImage
+	sha256sums = 1b37948bff663992179213c1593578a81879ee17211470cc06fc589ac1bd69f1
 
 pkgname = wiiudownloader-bin
