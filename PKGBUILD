@@ -2,12 +2,12 @@
 
 pkgname=misa77
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast LZ77 codec with high decompression throughput"
 arch=('x86_64' 'aarch64')
 url="https://github.com/welcome-to-the-sunny-side/misa77"
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libstdc++' 'glibc')
 makedepends=('cmake')
 options=('!lto' 'staticlibs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/welcome-to-the-sunny-side/misa77/archive/refs/tags/v${pkgver}.tar.gz")

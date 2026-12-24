@@ -1,13 +1,14 @@
 pkgbase = misa77
 	pkgdesc = Fast LZ77 codec with high decompression throughput
 	pkgver = 0.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/welcome-to-the-sunny-side/misa77
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	options = !lto
 	options = staticlibs
