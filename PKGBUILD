@@ -2,13 +2,12 @@
 
 pkgname=stencilcraft-bin
 _pkgname=stencilcraft
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Open-source cutting preparation app for laser, vinyl and blade cutters (binary release)'
 arch=('x86_64' 'aarch64')
-# No getartcraft.com page yet; the metainfo points to the repository
-url='https://github.com/storytold/stencilcraft'
-_repo="$url"
+url='https://getartcraft.com/apps/stencilcraft'
+_repo='https://github.com/storytold/stencilcraft'
 # The upstream binaries are Rust programs: every crate is linked
 # statically. Inventory: the crates whose source paths the binaries
 # embed, with their crates.io licenses, completed from Cargo.lock for
@@ -90,11 +89,18 @@ depends=(
   'vulkan-icd-loader'
   'wayland'
 )
+# The interface draws the scripts that Inter and egui's fonts lack with
+# installed fonts, not with the craft-fonts faces: CJK through fc-match,
+# then known paths; the others by file name, Noto first (craft-libs,
+# crates/ui-contract/src/fonts/on_demand). File > Show in Folder asks
+# the file manager with dbus-send (dbus), then runs xdg-open.
 optdepends=(
   'bluez: connect to cutters over Bluetooth LE'
+  'noto-fonts: Arabic, Hebrew, Georgian, Thai and Indic scripts in the interface'
+  'noto-fonts-cjk: Chinese, Japanese and Korean in the interface'
   'vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)'
   'xdg-desktop-portal: native open and save dialogs'
-  'xdg-utils: open links with xdg-open'
+  'xdg-utils: open links, and folders when no file manager answers'
   'zenity: open and save dialogs without a desktop portal'
 )
 provides=("$_pkgname=$pkgver")
@@ -158,8 +164,8 @@ sha256sums=('cf640c4f8ce1d48e2bc4bc447f794514c05ecc91061398bcec69d537ad6597e8'
             'd5af8fc171f6f600c0ab4e7597dca398dda80dbe6821ce01cef78e859e7a00f8'
             '494aefdabf86acce06bd63001ad8aedad4ee38da23509d3f917d95aa3368b9a6'
             'e3f5d0d772cda0f4f67405696f15a0f335460a2b3944eff40f00675aadacb31b')
-sha256sums_x86_64=('8085f94ecf6d4a619b85b78e9c5e2e2704b90db130cac37986c2d79f2fa3c24e')
-sha256sums_aarch64=('e8b57a63359f4e84ff732ef87eb6900ad8be25a03dca2284135bb0b734adadd8')
+sha256sums_x86_64=('4aa994f8d767f2621b50035d128fad9d424b00945b1591e2132136441d604d36')
+sha256sums_aarch64=('a01a0be9dd29f9b82982a186c5dbdfe7697b0898d2951d37c31c969497fa04ba')
 
 build() {
   # The udev rule that upstream's packaging/linux/grant-cutter-access.sh

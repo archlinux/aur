@@ -1,8 +1,8 @@
 pkgbase = stencilcraft-bin
 	pkgdesc = Open-source cutting preparation app for laser, vinyl and blade cutters (binary release)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
-	url = https://github.com/storytold/stencilcraft
+	url = https://getartcraft.com/apps/stencilcraft
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
@@ -35,15 +35,17 @@ pkgbase = stencilcraft-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = bluez: connect to cutters over Bluetooth LE
+	optdepends = noto-fonts: Arabic, Hebrew, Georgian, Thai and Indic scripts in the interface
+	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean in the interface
 	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)
 	optdepends = xdg-desktop-portal: native open and save dialogs
-	optdepends = xdg-utils: open links with xdg-open
+	optdepends = xdg-utils: open links, and folders when no file manager answers
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = stencilcraft=0.1.0
+	provides = stencilcraft=0.1.1
 	conflicts = stencilcraft
 	options = !strip
 	options = !debug
-	source = stencilcraft-0.1.0-machines.toml::https://raw.githubusercontent.com/storytold/stencilcraft/v0.1.0/crates/machine/machines.toml
+	source = stencilcraft-0.1.1-machines.toml::https://raw.githubusercontent.com/storytold/stencilcraft/v0.1.1/crates/machine/machines.toml
 	source = egui-3825167ffcd80f99c1c72993f084d7cd86c50ba9-UFL.txt::https://raw.githubusercontent.com/storytold/egui/3825167ffcd80f99c1c72993f084d7cd86c50ba9/crates/epaint_default_fonts/fonts/UFL.txt
 	source = egui-3825167ffcd80f99c1c72993f084d7cd86c50ba9-Hack-Regular.txt::https://raw.githubusercontent.com/storytold/egui/3825167ffcd80f99c1c72993f084d7cd86c50ba9/crates/epaint_default_fonts/fonts/Hack-Regular.txt
 	source = egui-3825167ffcd80f99c1c72993f084d7cd86c50ba9-emoji-icon-font-mit-license.txt::https://raw.githubusercontent.com/storytold/egui/3825167ffcd80f99c1c72993f084d7cd86c50ba9/crates/epaint_default_fonts/fonts/emoji-icon-font-mit-license.txt
@@ -81,9 +83,9 @@ pkgbase = stencilcraft-bin
 	sha256sums = d5af8fc171f6f600c0ab4e7597dca398dda80dbe6821ce01cef78e859e7a00f8
 	sha256sums = 494aefdabf86acce06bd63001ad8aedad4ee38da23509d3f917d95aa3368b9a6
 	sha256sums = e3f5d0d772cda0f4f67405696f15a0f335460a2b3944eff40f00675aadacb31b
-	source_x86_64 = https://github.com/storytold/stencilcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8085f94ecf6d4a619b85b78e9c5e2e2704b90db130cac37986c2d79f2fa3c24e
-	source_aarch64 = https://github.com/storytold/stencilcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e8b57a63359f4e84ff732ef87eb6900ad8be25a03dca2284135bb0b734adadd8
+	source_x86_64 = https://github.com/storytold/stencilcraft/releases/download/v0.1.1/stencilcraft-0.1.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4aa994f8d767f2621b50035d128fad9d424b00945b1591e2132136441d604d36
+	source_aarch64 = https://github.com/storytold/stencilcraft/releases/download/v0.1.1/stencilcraft-0.1.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a01a0be9dd29f9b82982a186c5dbdfe7697b0898d2951d37c31c969497fa04ba
 
 pkgname = stencilcraft-bin
