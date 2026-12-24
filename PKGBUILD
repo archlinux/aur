@@ -1,6 +1,6 @@
 pkgname=crane-gps-watch-git
 _pkgname=crane_gps_watch
-pkgver=20261222
+pkgver=20261225
 pkgrel=1
 pkgdesc="Linux client for Crane gps watch (from Aldi or Hofer). It reads from the watch and writes to '.tcx', Garmin Training Center file."
 arch=('any')
@@ -15,8 +15,8 @@ options=('!emptydirs')
 
 pkgver() {
   cd "$srcdir/$_pkgname"
-#  git log -1 --pretty=format:%cd --date=short | sed 's/-//g'
- echo $pkgver
+  git log -1 --pretty=format:%cd --date=short | sed 's/-//g'
+# echo $pkgver
 }
 
 prepare() {
