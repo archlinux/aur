@@ -1,6 +1,6 @@
 pkgbase = restate
 	pkgdesc = Record what makes a machine different from a fresh install
-	pkgver = 5.6.0.14
+	pkgver = 6.0.0.3
 	pkgrel = 1
 	url = https://github.com/bceverly/restate
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = restate
 	license = Apache-2.0
 	makedepends = perl
 	options = !debug
-	source = restate-5.6.0.14.tar.gz::https://github.com/bceverly/restate/releases/download/v5.6.0.14/restate-5.6.0.14.tar.gz
-	sha256sums = 5c43899c3da072685f280567256949d70eaadacb7f095444397103e87fb2c556
+	source = restate-6.0.0.3.tar.gz::https://github.com/bceverly/restate/releases/download/v6.0.0.3/restate-6.0.0.3.tar.gz
+	sha256sums = 0031ea6b189aea3aef3b42c7b053fdde816c0493932501803823a26687b7d81e
 
 pkgname = restate
 	depends = glibc
