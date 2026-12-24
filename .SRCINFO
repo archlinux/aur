@@ -1,7 +1,7 @@
 pkgbase = linux-cachyos-jetm
 	pkgdesc = CachyOS kernel tuned for Yocto/OE development on a desktop workstation rather than gaming
 	pkgver = 7.4.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/CachyOS/linux-cachyos
 	arch = x86_64
 	license = GPL-2.0-only
@@ -83,5 +83,4 @@ pkgname = linux-cachyos-jetm-headers
 	depends = clang
 	depends = llvm
 	depends = lld
-	depends = pahole>=1:1.32-2
 	provides = LINUX-HEADERS

@@ -185,11 +185,6 @@
 # If you use ZFS, refrain from building the RT kernel
 : "${_build_zfs:=no}"
 
-# Builds the open nvidia module and package it into a own base
-# This does replace the requirement of nvidia-open-dkms
-# Use this only if you have Turing+ GPU
-: "${_build_nvidia_open:=no}"
-
 # Builds the r8125 module and package it into its own package
 # Replaces requirement for r8125-dkms
 : "${_build_r8125:=no}"
@@ -303,7 +298,7 @@ _tagrel=3
 # the same kernel version, so every build has its own `uname -r` and installs as a
 # visible upgrade. That is all it does: it does not protect the running kernel's
 # module tree, see the HAZARD above.
-pkgrel=3
+pkgrel=4
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 # Kept short: the split packages append their own suffixes to this string
 # ("... kernel and modules", "Non-stripped vmlinux file for the ..."), so a long
@@ -347,9 +342,6 @@ makedepends=(
 # downloads them fresh. The dkms-clang and scheduler patches are also saved as
 # <name>-${_major}.patch (the name::url form) to keep the series in the file name.
 _patchsource="https://raw.githubusercontent.com/cachyos/kernel-patches/master/${_major}"
-_nv_ver=620.85.02
-_nv_pkg="NVIDIA-Linux-x86_64-${_nv_ver}"
-_nv_open_pkg="NVIDIA-kernel-module-source-${_nv_ver}"
 source=(
     "https://github.com/CachyOS/linux/releases/download/${_srcname}/${_srcname}.tar.gz"{,.asc}
     "config"
@@ -404,13 +396,6 @@ if [ "$_build_zfs" = "yes" ]; then
     source+=("git+https://github.com/cachyos/zfs.git#commit=ee9e4c47d2e1693b5c74ddceda8b528be3870b73")
 fi
 
-
-if [ "$_build_nvidia_open" = "yes" ]; then
-    source+=("https://download.nvidia.com/XFree86/${_nv_open_pkg%"-$_nv_ver"}/${_nv_open_pkg}.tar.xz"
-             "${_patchsource}/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch"
-             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch"
-             "${_patchsource}/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch")
-fi
 
 # Use generated AutoFDO Profile
 if [ "$_autofdo" = "yes" ] && [ -n "$_autofdo_profile_name" ]; then
@@ -627,11 +612,7 @@ prepare() {
         src="${src%.zst}"
         [[ $src = *.patch ]] || continue
         echo "Applying patch $src..."
-        if [[ "$patch" == "${_patchsource}"/misc/nvidia/* ]]; then
-            patch -Np1 < "../$src" -d "${srcdir}/${_nv_open_pkg}"
-        else
-            patch -Np1 < "../$src"
-        fi
+        patch -Np1 < "../$src"
     done
 
     echo "Setting config..."
@@ -1028,22 +1009,8 @@ build() {
 
     # With makepkg's CFLAGS exported (-Werror=format-security among them) this
     # step printed "cc1: error: -Wformat-security ignored without -Wformat" in
-    # the 7.3.3-2 build log. The kernel's tools build brings its own flags, the
-    # same way the nvidia step below clears them.
+    # the 7.3.3-2 build log. The kernel's tools build brings its own flags.
     CFLAGS= CXXFLAGS= LDFLAGS= make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
-
-    local MODULE_FLAGS=(
-       KERNEL_UNAME="${_kernuname}"
-       IGNORE_PREEMPT_RT_PRESENCE=1
-       SYSSRC="${srcdir}/${_srcname}"
-       SYSOUT="${srcdir}/${_srcname}"
-    )
-
-    if [ "$_build_nvidia_open" = "yes" ]; then
-        cd "${srcdir}/${_nv_open_pkg}"
-        MODULE_FLAGS+=(IGNORE_CC_MISMATCH=yes)
-        CFLAGS= CXXFLAGS= LDFLAGS= make "${BUILD_FLAGS[@]}" "${MODULE_FLAGS[@]}" -j"$(nproc)" modules
-    fi
 
     if [ "$_build_zfs" = "yes" ]; then
         cd ${srcdir}/"zfs"
@@ -1117,11 +1084,7 @@ _package-headers() {
     provides=(LINUX-HEADERS)
 
     if _is_lto_kernel; then
-        # The 1.32-2 floor mirrors upstream CachyOS. The 7.3 source itself needs
-        # pahole 1.22 for BTF (lib/Kconfig.debug) and 1.31 for the layout feature
-        # (scripts/Makefile.btf); why upstream pins the exact build is not
-        # recorded here. DKMS builds against these headers run pahole per module.
-        depends+=(clang llvm lld 'pahole>=1:1.32-2')
+        depends+=(clang llvm lld)
     fi
 
     cd "${_srcname}"
@@ -1253,25 +1216,6 @@ _package-zfs(){
     #  sed -i -e "s/EXTRAMODULES='.*'/EXTRAMODULES='${pkgver}-${pkgbase}'/" "$startdir/zfs.install"
 }
 
-_package-nvidia-open(){
-    pkgdesc="nvidia open modules of ${_nv_ver} driver for the ${pkgbase} kernel"
-    depends=("$pkgbase=$_kernver" "nvidia-utils=${_nv_ver}" "libglvnd")
-    provides=('NVIDIA-MODULE')
-    conflicts=("$pkgbase-nvidia")
-    license=('MIT AND GPL-2.0-only')
-
-    cd "$_srcname"
-    local modulesdir="$pkgdir/usr/lib/modules/$(<version)/extramodules"
-
-    cd "${srcdir}/${_nv_open_pkg}"
-    install -dm755 "${modulesdir}"
-    install -m644 kernel-open/*.ko "${modulesdir}"
-    install -Dt "$pkgdir/usr/share/licenses/${pkgname}" -m644 COPYING
-
-    _sign_modules "${modulesdir}"
-    find "$pkgdir" -name '*.ko' -exec zstd --rm -19 -T0 {} +
-}
-
 _package-r8125() {
     pkgdesc="r8125 modules for the $pkgbase kernel"
     depends=("$pkgbase=$_kernver")
@@ -1296,7 +1240,6 @@ pkgname=("$pkgbase")
 [ "$_build_debug" = "yes" ] && pkgname+=("$pkgbase-dbg")
 pkgname+=("$pkgbase-headers")
 [ "$_build_zfs" = "yes" ] && pkgname+=("$pkgbase-zfs")
-[ "$_build_nvidia_open" = "yes" ] && pkgname+=("$pkgbase-nvidia-open")
 [ "$_build_r8125" = "yes" ] && pkgname+=("$pkgbase-r8125")
 for _p in "${pkgname[@]}"; do
     eval "package_$_p() {
