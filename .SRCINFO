@@ -12,9 +12,9 @@ pkgbase = python-zev
 	depends = python-questionary
 	depends = python-rich
 	optdepends = python-azure-identity: Azure OpenAI authentication
-	optdepends = xclip: portapapeles en X11
-	optdepends = xsel: portapapeles en X11 (alternativa)
-	optdepends = wl-clipboard: portapapeles en Wayland
+	optdepends = xclip: X11 clipboard
+	optdepends = xsel: X11 clipboard (alternative)
+	optdepends = wl-clipboard: Wayland clipboard
 	source = zev-0.12.1.tar.gz::https://codeload.github.com/dtnewman/zev/tar.gz/refs/tags/v0.12.1
 	sha256sums = 1ee28d8a31cb5bb77db2e4738c6d55d8c453636baa5a0c1c4947022cf8a1587c
 

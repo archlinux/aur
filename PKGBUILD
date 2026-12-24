@@ -10,7 +10,12 @@ arch=('any')
 url="https://github.com/dtnewman/zev"
 license=('MIT')
 depends=('python>=3.10' 'python-questionary' 'python-rich')
-optdepends=('python-azure-identity: Azure OpenAI authentication' 'xclip: portapapeles en X11' 'xsel: portapapeles en X11 (alternativa)' 'wl-clipboard: portapapeles en Wayland')
+optdepends=(
+	'python-azure-identity: Azure OpenAI authentication'
+	'xclip: X11 clipboard'
+	'xsel: X11 clipboard (alternative)'
+	'wl-clipboard: Wayland clipboard'
+)
 makedepends=('python-build' 'python-installer' 'python-wheel')
 _tag="v${pkgver}"
 _srcdir="zev-${pkgver}"
