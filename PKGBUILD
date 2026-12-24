@@ -4,42 +4,50 @@
 # Contributor: Tetsumaki <http://goo.gl/YMBdA>
 
 pkgname=flamerobin-git
-pkgver=0.9.3.12.r2.g5b8232f5
-pkgrel=2
+pkgver=26.12.19.r0.g4149cdcd
+pkgrel=1
 pkgdesc='A tool to handle Firebird database management'
 arch=('i686' 'x86_64')
 url="http://www.flamerobin.org/"
 license=('MIT')
-depends=('wxgtk3' 'libfbclient' 'boost')
-makedepends=('git' 'cmake')
+depends=('wxwidgets-gtk3' 'libfbclient' 'boost-libs' 'curl')
+makedepends=('git' 'cmake' 'boost' 'nlohmann-json')
 provides=('flamerobin')
 conflicts=('flamerobin')
-source=("$pkgname"::'git+https://github.com/mariuz/flamerobin.git')
-md5sums=('SKIP')
+source=("$pkgname"::'git+https://github.com/mariuz/flamerobin.git'
+        'fb-cpp::git+https://github.com/asfernandes/fb-cpp.git')
+md5sums=('SKIP' 'SKIP')
 
 pkgver() {
   cd "$srcdir/$pkgname"
-  git describe --long --tags | sed -r 's/([^-]*-g)/r\1/;s/-/./g'
+  git describe --long --tags | sed -r 's/^v//;s/([^-]*-g)/r\1/;s/-/./g'
+}
+
+prepare() {
+  cd "$srcdir/$pkgname"
+  git submodule init src/fb-cpp
+  git config submodule.src/fb-cpp.url "$srcdir/fb-cpp"
+  git -c protocol.file.allow=always submodule update src/fb-cpp
+  git -C src/fb-cpp apply ../../ports/fb-cpp/fb-cpp-flamerobin.patch
 }
 
 build() {
-  cd "$srcdir/$pkgname"
-  
-  # Dirty hack to work around the fact that the build scripts invoke
-  # wx-config which may not exist anymore since wxgtk3
-  OLDPATH="$PATH"
-  export PATH="$(pwd):$PATH"
-  ln -s /usr/bin/wx-config-gtk3 ./wx-config
-  
-  ./configure --prefix=/usr --with-wx-config=wx-config
-  cmake -B build -S "./" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX='/usr' -Wno-dev
-  cmake --build build
-  
-  rm ./wx-config
-  export PATH="$OLDPATH"
+  local upstream="$srcdir/$pkgname"
+  cmake -S "$upstream/src/fb-cpp" -B "$srcdir/fb-cpp-build" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$srcdir/fb-cpp-install" \
+    -DCMAKE_TOOLCHAIN_FILE= -Dfirebird_DIR="$upstream/cmake" \
+    -DBUILD_TESTING=OFF -DBUILD_SHARED_LIBS=OFF
+  cmake --build "$srcdir/fb-cpp-build"
+  cmake --install "$srcdir/fb-cpp-build"
+
+  cmake -S "$upstream" -B "$srcdir/flamerobin-build" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+    -DENABLE_VCPKG=OFF -DBUILD_TESTING=OFF \
+    -Dfirebird_DIR="$upstream/cmake" \
+    -Dfb-cpp_DIR="$srcdir/fb-cpp-install/fb-cpp/cmake/fb-cpp"
+  cmake --build "$srcdir/flamerobin-build" --target flamerobin
 }
 
 package() {
-  cd "$srcdir/$pkgname"
-  DESTDIR="$pkgdir" cmake --install build
+  DESTDIR="$pkgdir" cmake --install "$srcdir/flamerobin-build"
 }
