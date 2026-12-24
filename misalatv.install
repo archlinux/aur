@@ -1,0 +1,31 @@
+# MiSalaTV runs as a user service: started at every sign-in for every user,
+# and now for whoever installs it with sudo (yay and paru do).
+_restart() {
+  local user="${SUDO_USER:-}"
+  if [ -n "$user" ] && [ "$user" != root ]; then
+    systemctl --user -M "$user@" daemon-reload >/dev/null 2>&1 || true
+    systemctl --user -M "$user@" restart misalatv.service >/dev/null 2>&1 || true
+  fi
+}
+
+post_install() {
+  systemctl --global enable misalatv.service >/dev/null 2>&1 || true
+  _restart
+  echo
+  echo "MiSalaTV is installed. It starts on its own each time you sign in."
+  echo "To start it now:   systemctl --user enable --now misalatv"
+  echo "Then open:         http://127.0.0.1:7791   (or MiSalaTV in your app menu)"
+  echo
+}
+
+post_upgrade() {
+  _restart
+}
+
+pre_remove() {
+  systemctl --global disable misalatv.service >/dev/null 2>&1 || true
+  local user="${SUDO_USER:-}"
+  if [ -n "$user" ] && [ "$user" != root ]; then
+    systemctl --user -M "$user@" stop misalatv.service >/dev/null 2>&1 || true
+  fi
+}

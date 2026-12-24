@@ -1,0 +1,23 @@
+pkgbase = misalatv-bin
+	pkgdesc = Your TV watch history, kept by itself: follows your TVs and sends what you watch to Trakt and Simkl
+	pkgver = 0.1.0beta.9
+	pkgrel = 1
+	url = https://github.com/ALi3naTEd0/misalatv
+	install = misalatv.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = sh
+	depends = hicolor-icon-theme
+	optdepends = xdg-utils: open the dashboard from the app menu
+	optdepends = chromium: sign in to Netflix and Prime Video (or Chrome, Edge, Brave)
+	provides = misalatv
+	conflicts = misalatv
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/ALi3naTEd0/misalatv/releases/download/v0.1.0-beta.9/misalatv_0.1.0-beta.9_linux_amd64.tar.gz
+	sha256sums_x86_64 = b76b6cf4fd2ff96a5992ee77223ed812e096824289a2079c5edf5d7da3a7b19d
+	source_aarch64 = https://github.com/ALi3naTEd0/misalatv/releases/download/v0.1.0-beta.9/misalatv_0.1.0-beta.9_linux_arm64.tar.gz
+	sha256sums_aarch64 = 13b1f3842d3707f87714b9f8ab0b48b466fcd717b80508b8f74ccf509a6ae77c
+
+pkgname = misalatv-bin
