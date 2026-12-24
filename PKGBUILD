@@ -2,7 +2,7 @@
 # Contributor: Sapphire <imsapphire0 at gmail dot com>
 pkgname=wivrn-server-only
 pkgver='26.11'
-pkgrel=1
+pkgrel=2
 pkgdesc="A wireless Monado-based OpenXR runtime for standalone headsets. For those who only wants to compile the server"
 arch=(x86_64)
 url="https://github.com/WiVRn/WiVRn"

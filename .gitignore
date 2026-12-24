@@ -2,7 +2,7 @@
 # rsync filter breaks on negated patterns
 /pkg/*
 /src/*
-/*.pkg.tar.*
+/*.tar.*
 /*.part
 .BUILDINFO
 .MTREE
