@@ -1,7 +1,7 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 pkgname=waydroid-helper
 pkgver=0.3.5
-pkgrel=1
+pkgrel=2
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 arch=('x86_64' 'aarch64')
 _upstream=https://github.com/waydroid-helper
@@ -35,11 +35,23 @@ sha256sums=(
   '909afc1a9d6a7ebfda13fd9ded30ddaebdd494433859ac1e6504b42433294384'
 )
 
+# Release archives are pinned by makepkg. Meson chooses their destination
+# from the wrap, which may include the revision in newer releases.
+_subproject_dir() {
+  local directory
+  directory=$(sed -n 's/^directory[[:space:]]*=[[:space:]]*//p' "subprojects/$1.wrap")
+  [[ $directory == "$1" || $directory == "$1-$2" ]] || return 1
+  printf 'subprojects/%s\n' "$directory"
+}
+
 prepare() {
-  # Populate the wrap directories before arch-meson configures the build offline.
-  cd "$srcdir/$pkgname-$pkgver/subprojects"
-  cp -aT "$srcdir/casilda-$_casilda" casilda
-  cp -aT "$srcdir/libmanette-$_libmanette" libmanette
+  cd "$srcdir/$pkgname-$pkgver"
+  local project revision destination
+  for project in casilda libmanette; do
+    revision="_$project"
+    destination=$(_subproject_dir "$project" "${!revision}") || return 1
+    cp -aT "$srcdir/$project-${!revision}" "$destination"
+  done
 }
 
 build() {
@@ -55,9 +67,11 @@ package() {
   # The launcher loads Casilda from its private directory. Relocate the fork's
   # library and typelib together so the system Casilda can coexist with it.
   sh packaging/obs/install-private-casilda.sh "$pkgdir" /usr/lib
-  local project
+  local project revision destination
   for project in casilda libmanette; do
-    install -Dm644 "subprojects/$project/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
+    revision="_$project"
+    destination=$(_subproject_dir "$project" "${!revision}") || return 1
+    install -Dm644 "$destination/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
   done
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
   install -Dm644 data/gamepads/NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/gamepads-NOTICE.txt"

@@ -1,7 +1,7 @@
 pkgbase = waydroid-helper
 	pkgdesc = GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping
 	pkgver = 0.3.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/waydroid-helper/waydroid-helper
 	arch = x86_64
 	arch = aarch64
