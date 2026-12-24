@@ -69,7 +69,7 @@ index 0000000000..8d774f5ca1
 +  }
 +}
 diff --git a/apps/desktop/scripts/package-target.ts b/apps/desktop/scripts/package-target.ts
-index 0142f9d745..b9e86d8c36 100644
+index 730022c49a..e7f104f961 100644
 --- a/apps/desktop/scripts/package-target.ts
 +++ b/apps/desktop/scripts/package-target.ts
 @@ -12,6 +12,7 @@ import { desktopArtifactOutput, desktopTargetBuildPaths, type DesktopBuildTarget
@@ -80,7 +80,7 @@ index 0142f9d745..b9e86d8c36 100644
  import { withWindowsSigningStage } from './windows-signing-stage.mjs'
  import { prepareWindowsSignatureCacheDirectory, resolveWindowsSignatureCacheDirectory } from './windows-signature-cache-directory.mjs'
  import { withMacOSSigningKeychain } from './macos-signing-keychain.mjs'
-@@ -299,13 +300,11 @@ function runPnpm(
+@@ -306,13 +307,11 @@ function runPnpm(
    cwd: string = APP_ROOT,
    run?: ReturnType<typeof createPackagingRun>,
  ): Promise<void> {
@@ -99,18 +99,18 @@ index 0142f9d745..b9e86d8c36 100644
        env,
        stdio: 'inherit',
 diff --git a/apps/desktop/scripts/prepare-dsh.ts b/apps/desktop/scripts/prepare-dsh.ts
-index f1acddb8a8..d0e5926462 100644
+index ab38e47aa3..2ed8cfab77 100644
 --- a/apps/desktop/scripts/prepare-dsh.ts
 +++ b/apps/desktop/scripts/prepare-dsh.ts
-@@ -39,6 +39,7 @@ import { buildCuaAnimator } from './build-cua-animator.ts'
- import { verifyWindowsCuaHelper } from './verify-windows-cua-helper.ts'
+@@ -41,6 +41,7 @@ import { verifyWindowsCuaHelper } from './verify-windows-cua-helper.ts'
+ import { readCuaApplication } from '../../../scripts/cua-helper/payload.ts'
  import { downloadRuntimeNpmPackage } from '../../../scripts/primary-runtime/prepare.ts'
  import { selectOfficeEngine } from '../../../scripts/libreoffice-packages.mjs'
 +import { fixLibreOfficeEngineFallback } from './linux-runtime-adjustments.ts'
  
  const APP_ROOT = resolve(import.meta.dirname, '..')
  const BUILD_PATHS = resolveDesktopTargetBuildPaths()
-@@ -160,6 +161,9 @@ async function main(): Promise<void> {
+@@ -168,6 +169,9 @@ async function main(): Promise<void> {
            url: 'https://registry.npmjs.org/@janhapke/sharp-electron/-/sharp-electron-0.35.4-electron.1.tgz',
            integrity: 'sha512-a8G1T2Cs+SND8Be61gJspHNoUXXVQujbfnHr1+a6IxsPgDNSId58LjiL+HMPg0pCxyMY7aC8U/INRWRp7G7RXQ==',
          }, join(DSH_OUTPUT_ROOT, 'node_modules', 'sharp'), BUILD_PATHS.downloads)
@@ -120,66 +120,3 @@ index f1acddb8a8..d0e5926462 100644
        }
      })
      writeFileSync(join(DSH_OUTPUT_ROOT, 'package.json'), `${JSON.stringify({
-diff --git a/apps/desktop/src/main.ts b/apps/desktop/src/main.ts
-index ede9ee2cb1..ea03cc3306 100644
---- a/apps/desktop/src/main.ts
-+++ b/apps/desktop/src/main.ts
-@@ -265,6 +265,16 @@ function platformLoginUrl(authorizeUrl: string): string {
-   return url.href
- }
- 
-+/**
-+ * Resolve the icon file this process draws: the packaged resource beside the
-+ * application, or the development artwork from the checkout.
-+ * @returns absolute path of the icon PNG.
-+ */
-+function applicationIconPath(): string {
-+  return app.isPackaged ? join(process.resourcesPath, 'icon.png')
-+    : join(app.getAppPath(), 'resources', 'icon-windows.png')
-+}
-+
- function createWindow(preload: string, show = false, primary = false): BrowserWindow {
-   const window = new BrowserWindow({
-     width: 1280,
-@@ -292,6 +302,10 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
-       // both activates the window and performs the clicked action.
-       acceptFirstMouse: true,
-     } : {}),
-+    // X11 window managers read the icon from the window itself, so the taskbar and the
-+    // window switcher need it here. Wayland associates the window through its application
-+    // id, and macOS and Windows take the icon from the bundle and the executable.
-+    ...(process.platform === 'linux' ? { icon: applicationIconPath() } : {}),
-     webPreferences: {
-       preload,
-       nodeIntegration: false,
-@@ -1241,15 +1255,13 @@ async function main(): Promise<void> {
-     updates.dispose()
-   })
- 
--  const applicationIconPath = development ? join(app.getAppPath(), 'resources', 'icon-windows.png')
--    : join(process.resourcesPath, 'icon.png')
-   app.setAboutPanelOptions({
-     applicationName: 'DeepSeek Harness',
-     applicationVersion: app.getVersion(),
-     // The release has no separate build number; omit Electron's bundle version.
-     version: '',
-     copyright: '',
--    iconPath: applicationIconPath,
-+    iconPath: applicationIconPath(),
-   })
-   // A custom application menu replaces Electron's default menu, so macOS needs
-   // its standard menus and application hide commands declared explicitly.
-@@ -1329,8 +1341,11 @@ async function main(): Promise<void> {
-     tray?.relabel()
-   }
-   refreshApplicationMenu()
--  const trayIconPath = development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
--  if (process.platform === 'win32') {
-+  // Linux has no packaged tray bitmap, and its status area takes the application icon as a PNG;
-+  // the ICO artwork is a Windows format.
-+  const trayIconPath = process.platform === 'linux' ? applicationIconPath()
-+    : development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
-+  if (process.platform === 'win32' || process.platform === 'linux') {
-     // The tray is the way back to a hidden window; without it, relaunching the application still focuses it.
-     try {
-       tray = new DesktopTray({ iconPath: trayIconPath, locale: currentDesktopLocale,

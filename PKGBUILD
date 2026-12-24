@@ -3,8 +3,9 @@
 # Builds the DeepSeek Harness *desktop* application from the upstream repository.
 # Upstream ships a Linux packaging target since 0.3.0 (linux-x64, packaged as an
 # AppImage); this package keeps only what is still missing on Linux, in
-# linux-desktop.patch: a tray icon and window icon, and the LibreOfficeKit ASAR
-# probe fix that lets conversion fall back to the bundled WASM engine. The installed
+# linux-desktop.patch: the LibreOfficeKit ASAR probe fix that lets conversion fall
+# back to the bundled WASM engine, and pnpm invoked without assuming it is a
+# JavaScript entry. The installed
 # result is the Electron shell plus a complete dsh runtime, with Node.js, pnpm, CPython
 # and the Office libraries bundled, so nothing is required from the system at runtime
 # beyond the shared libraries listed below.
@@ -22,8 +23,8 @@
 # them at runtime -- the application locates every file relative to its own directory.
 
 pkgname=deepseek-harness-desktop
-_tag=dsh-v0.3.0-rc.4
-pkgver=0.3.0rc.4
+_tag=dsh-v0.4.0-alpha.1
+pkgver=0.4.0alpha.1
 pkgrel=1
 pkgdesc='DeepSeek Harness desktop application (Electron shell and bundled dsh runtime)'
 arch=('x86_64')
@@ -47,7 +48,7 @@ source=(
 )
 sha256sums=(
   'SKIP'
-  '0270b69505cb2c520bf4d585931cbad1daf678168d57035e9497145687f2d1a0'
+  'c38580ba1238d399984c8f5b0ed57ee70a174f3245b5491c91467b07a9eee47c'
 )
 
 prepare() {
@@ -59,7 +60,7 @@ prepare() {
   git checkout -- .
   rm -f apps/desktop/scripts/linux-runtime-adjustments.ts
 
-  # Tray and window icons on Linux, and the LibreOfficeKit ASAR probe fix.
+  # The LibreOfficeKit ASAR probe fix and pnpm invocation fix.
   patch -Np1 --no-backup-if-mismatch -i "$srcdir/linux-desktop.patch"
 }
 
