@@ -2,7 +2,7 @@
 # Contributor: Francesco Minnocci <ascoli dot minnocci at gmail dot com>
 
 pkgname=nbfc-linux
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Lightweight C port of NoteBook FanControl (no Mono required)"
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ provides=('nbfc')
 depends=('curl' 'openssl' 'acpica' 'acpi_call' 'libxml2' 'lua' 'stress-ng')
 makedepends=('curl' 'openssl' 'libxml2' 'lua')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nbfc-linux/nbfc-linux/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('9501f4c04bfbcd01a1e453791199a0bf5bde4ddf286993b5abbd14c9d4c52cdb')
+sha256sums=('dbf3d86df80563d29b2413eca1763e27a7dd76b3f414800606cdb947fb9fdfae')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
