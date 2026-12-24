@@ -2,7 +2,7 @@
 
 pkgname=muximux-bin
 _pkgname=muximux
-pkgver=3.7.6
+pkgver=3.7.7
 pkgrel=1
 pkgdesc="Self-hosted homelab dashboard with an optional built-in reverse proxy"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/mescon
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${_dl}/muximux-linux-amd64")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${_dl}/muximux-linux-arm64")
 sha256sums=('6790724a5d2683040c658c4db4bd5e2be5005c4c569e258093450610a2c15f35')
-sha256sums_x86_64=('277d343131845f4c0d473e9b6d18a4fe8ff79d8beae653e74819ba0749b65a92')
-sha256sums_aarch64=('ad48cd01c350cf063f6739515af67d9422e24d49d0bf2d392250e1d1bccd12be')
+sha256sums_x86_64=('0e9c80adc1dda7ec6da5213f44f14671fd01d53469472cabbcdeddb20b42f566')
+sha256sums_aarch64=('43424c4bca14dde3d5308981521b6e943071075685f1f247b5b283b3fd961a76')
 
 package() {
   install -Dm755 "${_pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/muximux"
