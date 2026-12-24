@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-pdf binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-pdf-bin
 _app=soroi-pdf
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="PDF: read, mark up, fill in and rearrange PDFs on this computer, with optional Soroi sync (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('soroi-pdf')
 conflicts=('soroi-pdf')
 options=('!debug' '!strip')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('8f8485c07feb04e7411cf77a589f1636edd8646f1ed732ec343ac937dbd564e8')
+sha256sums_x86_64=('ef621092587e8d544fb5fe97a43c5cd868a4b6cd9f882352dab48f6dcfbca275')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
