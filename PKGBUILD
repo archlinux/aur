@@ -10,7 +10,7 @@
 # end-user application. arch=('any') — pure Python, no compiled extension.
 
 pkgname=jellytoast
-pkgver=0.2.5
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Audio-first native Jellyfin / Subsonic desktop music client with bit-perfect mpv playback'
 arch=('any')
@@ -60,7 +60,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools
 # cut). The value below matches the $pkgver tag archive, so a direct
 # `makepkg` of this checkout works.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a1899fc2941639802750e09b0f97e8714561abf3d51499bbc461b2aef592efbf')
+sha256sums=('292c1e21096e530ce40dacab647f5d4df6a404d4ade6a3521d04974008f8ac3a')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
