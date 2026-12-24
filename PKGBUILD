@@ -48,6 +48,7 @@ build() {
 	cmake --fresh \
 		-S "$srcdir/$pkgname-$pkgver" \
 		-B "$srcdir/build" \
+		-DBUILD_TESTING="${CHECKFUNC:-1}" \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -59,9 +60,7 @@ build() {
 }
 
 check() {
-	ctest \
-		--test-dir "$srcdir/build" \
-		--output-on-failure
+	ctest --test-dir "$srcdir/build" --output-on-failure --no-tests=error
 }
 
 package() {
