@@ -2,17 +2,17 @@
 
 _name=audio-hotplug
 pkgname=python-audio-hotplug
-pkgver=0.1.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Cross-platform audio device hotplug detection with debouncing"
 arch=('any')
 url="https://github.com/LedFx/audio-hotplug"
 license=('MIT')
-depends=('python' 'python-pyudev')
+depends=('python' 'python-pyudev' 'python-typing_extensions')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-uv-build')
 checkdepends=('python-pytest' 'python-pytest-asyncio')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('005f00f98162a59e7a9ac496da098cb2bfeeebe6e8175973385b5860470be2ab')
+sha256sums=('c6c97bf207e3070ef9f085a8743c89a50448acd3d3e93255972e0d012b397f3e')
 
 prepare() {
   cd "$_name-$pkgver"
