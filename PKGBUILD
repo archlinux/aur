@@ -4,7 +4,7 @@ pkgdesc="The MistServer media server toolkit, unstable development branch"
 pkgver=3.13.1
 pkgver() {
   cd "${srcdir}/${pkgname}"
-  git describe
+  git describe --tags | sed 's/-/+/; s/-/./g'
 }
 pkgrel=1
 license=('Unlicense')
