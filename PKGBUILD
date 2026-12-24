@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=b4-bin
-pkgver=1.95.3
-pkgrel=2
+pkgver=1.96.0
+pkgrel=1
 pkgdesc="Network packet processor with a friendly UI for circumventing Deep Packet Inspection (DPI) systems"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64' 'loong64' 'ppc64' 'ppc64le' 's390x')
 url="https://github.com/DanielLavrushin/b4"
@@ -28,14 +28,14 @@ source_ppc64=("${pkgname}-${pkgver}-ppc64.tar.gz::${_baseurl}/b4-linux-ppc64.tar
 source_ppc64le=("${pkgname}-${pkgver}-ppc64le.tar.gz::${_baseurl}/b4-linux-ppc64le.tar.gz")
 source_s390x=("${pkgname}-${pkgver}-s390x.tar.gz::${_baseurl}/b4-linux-s390x.tar.gz")
 
-sha256sums_x86_64=('24cb478358a7db4a9db2688b389c3f1680c3bb752d7f6f8199c8d6d0a694d946')
-sha256sums_i686=('7d61f83d0c953d4c8eb5225bee6e6cbaac932973154c43a5ccdbc4b675b5949c')
-sha256sums_aarch64=('1cdb60cc5b69a6f907d8b71519b6f0a7224f8d198539c4dffa4f39fb384d2a33')
-sha256sums_riscv64=('c6c3817ea7afec9f0e6158e2d28aec97ccb02b85810f2fdd3dcfe0a6ead23834')
-sha256sums_loong64=('ce9b1c42c4d1f3615a05c0338fce189c781ca92c8c765a30e494b5b278b9556e')
-sha256sums_ppc64=('19ce122f9b77337bc9d4ab81eb1ad19dbaf9b81b97dc70f8dae12e96e82d2eb5')
-sha256sums_ppc64le=('2324a2fd8a4a5b788051f9203f21b1b7a4d384a1af029af3aee9c9ba8781cbcb')
-sha256sums_s390x=('54b799eb2cd5eb19ee4a818f24f4ebe4aa48d0b3e55155c8e3d1c3f9f042675c')
+sha256sums_x86_64=('802a09aceb1d12cec267aad4f4e0dc20cdb4e6d7ae61125c39597e25864ed1f0')
+sha256sums_i686=('f7722dc2d5000296af789596cbed5f604483a931ceb5e3988eac13b37bed8b1f')
+sha256sums_aarch64=('507f78945a82efdb1c19f309219cf2d924524b0d12bcb2786e64d3a13638cf52')
+sha256sums_riscv64=('890fe4e8a6e86d6a63306500b1b593aff6238ccb0521125eb887880d0f61b401')
+sha256sums_loong64=('83cf90932383faa56fdb316c9771257ae0952c9f336175cdc0c018e3b681b83d')
+sha256sums_ppc64=('dcdaaf89eb0b0dcd8a40a0eef41a4f9910b6496bb97dab350dcea7a4dc2b0ab3')
+sha256sums_ppc64le=('d1e2562dde5e28e2985fde839dbb51729e5ecb0c7adaeff1f08205ab4d800559')
+sha256sums_s390x=('d0bd7d2d436f0d0aa62332d6883c462e8ef2cca7f443e5458be06cf311a6c796')
 
 package() {
     case "$CARCH" in
