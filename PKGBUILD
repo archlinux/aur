@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=caspian-bin
-pkgver=0.2.14
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Anti-DPI Wi-Fi gateway"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Iman/ca
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/caspian-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/caspian-linux-arm64")
 sha256sums=('06b332e1fa559c005a0fc8099741d88beb63d2433548c23931d2c396ca41aa72')
-sha256sums_x86_64=('ec8510706b91b061d14a3d8af19076b8adb92c02b8702f36f7e6ddb124473201')
-sha256sums_aarch64=('f2219ce31406bfd6246ba3bce385f6be7f3d38775bdaa0ef1b2c9e93b31e0a08')
+sha256sums_x86_64=('c922ebc32d434ad40b2ada9903d2c6bf178e6b17f964b5e19b7f1785a5f8c1ad')
+sha256sums_aarch64=('44250bc2195ca1e7f63e189b1c0978339626793f50e92e48d09b78605115eb38')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/caspian"
