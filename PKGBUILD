@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=android-messages-desktop
-pkgver=7.2.0
+pkgver=7.3.0
 pkgrel=1
 _nodeversion=24
 _electronversion=45
@@ -17,7 +17,7 @@ makedepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname.sh"
         "$pkgname.desktop")
-sha256sums=('9a324f03df635286d3cf86f937e95fd506d016498d6fdc9e39c74a5daa1f5aa5'
+sha256sums=('aa10cd3cbef0db40a4fcacf8a5b011225e1643dd41323a5f069ca097b38c7faf'
             'e8b021832cbf8a6759f7808f5e667c91dbb6d8d1f973ea0bc6578c2c52674bcb'
             '5424bdbff21eae2161c072707ef2d5adb54a040c0aad9df13fb3576a74f02217')
 
