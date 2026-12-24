@@ -3,7 +3,7 @@
 # workflow (apps/cli/scripts/publish/render-aur.mjs). Direct edits are
 # overwritten on the next prod release.
 pkgname=nebula-ai-bin
-pkgver=0.1.58
+pkgver=0.1.59
 pkgrel=1
 pkgdesc="CLI/TUI for the nebula.gg AI task orchestration platform"
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ provides=("nebula-ai=$pkgver")
 conflicts=('nebula-ai')
 options=('!strip')
 
-source_x86_64=("nebula-ai-v0.1.58-linux-x64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.58/linux-x64/nebula-ai-v0.1.58-linux-x64.tar.gz")
-sha256sums_x86_64=('dd82ba418212ca0f04be5980313799ad9f8fc0243d7eda2de7de546ac36bd84f')
-source_aarch64=("nebula-ai-v0.1.58-linux-arm64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.58/linux-arm64/nebula-ai-v0.1.58-linux-arm64.tar.gz")
-sha256sums_aarch64=('a88f029b57cd88efb99f325be8e09d79855d73a4eea5492f3744cad96de2b93d')
+source_x86_64=("nebula-ai-v0.1.59-linux-x64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.59/linux-x64/nebula-ai-v0.1.59-linux-x64.tar.gz")
+sha256sums_x86_64=('fe3c7f40e8dda7a45fbfa960e7f22c0ed0d422927a72b83b42cf521bd36e2153')
+source_aarch64=("nebula-ai-v0.1.59-linux-arm64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.59/linux-arm64/nebula-ai-v0.1.59-linux-arm64.tar.gz")
+sha256sums_aarch64=('53069c9d0856df1d646b6ad3e12f34f21cb399d37f03065c816e42a4936c6952')
 
 package() {
   install -Dm755 "${srcdir}/nebula-ai" "${pkgdir}/usr/bin/nebula-ai"
