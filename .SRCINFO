@@ -1,0 +1,17 @@
+pkgbase = xhci-own-dkms
+	pkgdesc = DKMS module asserting xHCI OS ownership on AMD 1022:43f7 (fixes S3 resume USBSTS 0x401)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/clague/xhci-own
+	arch = any
+	license = GPL-2.0-only
+	makedepends = git
+	depends = dkms
+	optdepends = clang: build module for clang-built kernels
+	optdepends = lld: build module for clang-built kernels
+	provides = xhci-own-dkms
+	conflicts = xhci-own-dkms-git
+	source = git+https://github.com/clague/xhci-own.git#tag=v1.0.0
+	sha256sums = SKIP
+
+pkgname = xhci-own-dkms
