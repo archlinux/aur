@@ -1,6 +1,6 @@
 pkgbase = notion-cli
 	pkgdesc = Official Notion CLI (beta) — access your Notion workspace from any terminal
-	pkgver = 0.23.11
+	pkgver = 0.23.38
 	pkgrel = 1
 	url = https://developers.notion.com
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = notion-cli
 	license = MIT
 	provides = ntn
 	options = !debug
-	source = https://registry.npmjs.org/ntn/-/ntn-0.23.11.tgz
-	sha256sums = 25a5c2eb9f1afc62b1f1164883c4f98cc9ceb12894ee1f2cc81d31604cac8e1a
+	source = https://registry.npmjs.org/ntn/-/ntn-0.23.38.tgz
+	sha256sums = 85a337d9640f9dcef20e21ada90f6651764238ccdb69619c9b1e893ce205bc4f
 
 pkgname = notion-cli

@@ -1,6 +1,6 @@
 # Maintainer: phylliade
 pkgname=notion-cli
-pkgver=0.23.11
+pkgver=0.23.38
 pkgrel=1
 pkgdesc="Official Notion CLI (beta) — access your Notion workspace from any terminal"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ options=('!debug')
 # Upstream distributes via npm, but the tarball ships self-contained static
 # binaries per platform — no Node.js needed at runtime.
 source=("https://registry.npmjs.org/ntn/-/ntn-${pkgver}.tgz")
-sha256sums=('25a5c2eb9f1afc62b1f1164883c4f98cc9ceb12894ee1f2cc81d31604cac8e1a')
+sha256sums=('85a337d9640f9dcef20e21ada90f6651764238ccdb69619c9b1e893ce205bc4f')
 
 _target() {
   case "$CARCH" in
