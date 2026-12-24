@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A light terminal emulator"
 
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,7 +29,7 @@ options=('!strip')
 source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('a7c5c534e41ff3f67b1f0d3f7e99152baabdfc238776744e967fa15ddda6d745')
+sha256sums_x86_64=('bd5f77e923d547d5fc938252600690eae58ba17c3b8dee4f8f94cc4c893ae1a8')
 
 
 case ${CARCH} in
