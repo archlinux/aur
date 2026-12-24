@@ -3,12 +3,13 @@
 pkgname=linux-wallpaperengine-gui-git
 _pkgname=linux-wallpaperengine-gui
 pkgver=0.7.0.r0.g0000000
-pkgrel=1
-pkgdesc="Manage animated wallpapers with linux-wallpaperengine (latest git)"
+pkgrel=2
+pkgdesc="Manage animated wallpapers with linux-wallpaperengine, latest git (pls pick the azpepoze one 🥺)"
 arch=('x86_64')
 url="https://github.com/AzPepoze/linux-wallpaperengine-gui"
 license=('GPL-3.0-only')
 depends=(
+  'linux-wallpaperengine'
   'qt6-base'
   'qt6-declarative'
   'qt6-svg'
@@ -18,7 +19,6 @@ depends=(
   'xorg-xrandr'
 )
 optdepends=(
-  'linux-wallpaperengine: draws the wallpapers (AUR)'
   'xorg-xprop: pause the wallpaper when a full-screen app is open'
   'libnotify: desktop notifications'
   'psmisc: clean up stuck wallpaper processes (killall)'
@@ -41,6 +41,7 @@ makedepends=(
 provides=('linux-wallpaperengine-gui')
 conflicts=('linux-wallpaperengine-gui' 'linux-wallpaperengine-gui-bin')
 options=('!strip' '!debug')
+install=engine-hint.install
 source=("${_pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
