@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer-git
-pkgver=1.2.0.r2.g6128875
+pkgver=1.2.1.r0.g007aa19
 pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support'
 arch=('x86_64')

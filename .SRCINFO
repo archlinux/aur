@@ -1,6 +1,6 @@
 pkgbase = glint-viewer-git
 	pkgdesc = Minimal, fast image viewer with SVG support
-	pkgver = 1.2.0.r2.g6128875
+	pkgver = 1.2.1.r0.g007aa19
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/glint
 	arch = x86_64
