@@ -1,6 +1,6 @@
 pkgbase = all-smi
 	pkgdesc = Command-line utility for monitoring GPU hardware
-	pkgver = 0.30.0
+	pkgver = 0.31.1
 	pkgrel = 1
 	url = https://github.com/lablup/all-smi
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = all-smi
 	depends = libgcc
 	options = !lto
 	backup = etc/default/all-smi
-	source = all-smi-0.30.0.tar.gz::https://github.com/lablup/all-smi/archive/refs/tags/v0.30.0.tar.gz
-	sha256sums = 16a495e7e79c675b5813a655effd2d9315963d09a2ce31ceee99dfa1aad65d16
+	source = all-smi-0.31.1.tar.gz::https://github.com/lablup/all-smi/archive/refs/tags/v0.31.1.tar.gz
+	sha256sums = d9149c774e9b3e6598d35dc3c6b2c3e231f651f710f1344bde00b6266fe4c42f
 
 pkgname = all-smi
