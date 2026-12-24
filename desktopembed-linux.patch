@@ -1,0 +1,30 @@
+--- a/Services/Windows/DesktopEmbed.cs	2026-12-24 09:53:30.972307703 +0800
++++ b/Services/Windows/DesktopEmbed.cs	2026-12-24 09:53:30.977485600 +0800
+@@ -926,6 +926,27 @@
+     /// <summary>虚拟桌面矩形（多屏按逻辑坐标拼接）。</summary>
+     public static (int X, int Y, int Width, int Height) VirtualScreen()
+     {
++        // Linux：使用 Avalonia 屏幕信息计算虚拟桌面
++        if (OperatingSystem.IsLinux())
++        {
++            var lifetime = Avalonia.Application.Current?.ApplicationLifetime
++                as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime;
++            var screens = lifetime?.Windows.FirstOrDefault()?.Screens?.All;
++            if (screens is null || screens.Count == 0) return (0, 0, 1, 1);
++            
++            int minX = int.MaxValue, minY = int.MaxValue;
++            int maxX = int.MinValue, maxY = int.MinValue;
++            foreach (var screen in screens)
++            {
++                var bounds = screen.Bounds;
++                minX = Math.Min(minX, bounds.X);
++                minY = Math.Min(minY, bounds.Y);
++                maxX = Math.Max(maxX, bounds.X + bounds.Width);
++                maxY = Math.Max(maxY, bounds.Y + bounds.Height);
++            }
++            
++            return (minX, minY, Math.Max(1, maxX - minX), Math.Max(1, maxY - minY));
++        }
+         // macOS：没有 GetSystemMetrics，用 MacOsDisplay.All() 的各屏 Bounds 求并集
+         // （MacOsDisplay 按 CGDisplay 的全局坐标给 Bounds，和 Avalonia 的屏幕坐标系一致）
+         if (OperatingSystem.IsMacOS())

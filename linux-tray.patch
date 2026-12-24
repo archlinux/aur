@@ -1,0 +1,96 @@
+--- a/Services/TrayIconHost.cs
++++ b/Services/TrayIconHost.cs
+@@ -73,6 +73,10 @@
+             {
+                 backend = new WindowsTrayIconBackend(owner, tooltip);
+             }
++            else if (OperatingSystem.IsLinux())
++            {
++                backend = new LinuxTrayIcon(tooltip);
++            }
+             else if (OperatingSystem.IsMacOS())
+             {
+                 backend = new MacOsTrayIcon(tooltip);
+--- /dev/null
++++ b/Services/LinuxTrayIcon.cs
+@@ -0,0 +1,80 @@
++// Copyright (C) 2026 Feiyu
++// SPDX-License-Identifier: GPL-3.0-only
++
++using System;
++using System.IO;
++using Avalonia;
++using Avalonia.Controls;
++using Avalonia.Platform;
++using Avalonia.Threading;
++
++namespace MiHomeHub.Services;
++
++/// <summary>
++/// Linux 状态栏图标：用 Avalonia 的 TrayIcon（底层走 StatusNotifier / AppIndicator）。
++/// 点击事件统一从 Clicked 拿，左右键都映射到 LeftClicked。
++/// </summary>
++internal sealed class LinuxTrayIcon : ITrayIconBackend
++{
++    private const string IconUri = "avares://MiHomeHub/Assets/logo-macos-1024.png";
++
++    private readonly TrayIcon _trayIcon;
++    private bool _disposed;
++
++    public event Action? LeftClicked;
++    public event Action? RightClicked;
++    public event Action? BalloonClicked;
++    public event Action? Hovered;
++
++    public LinuxTrayIcon(string tooltip)
++    {
++        _trayIcon = new TrayIcon
++        {
++            ToolTipText = tooltip,
++            Icon = LoadIcon(),
++            IsVisible = true
++        };
++        _trayIcon.Clicked += OnClicked;
++    }
++
++    private static WindowIcon? LoadIcon()
++    {
++        try
++        {
++            using var stream = AssetLoader.Open(new Uri(IconUri));
++            return new WindowIcon(stream);
++        }
++        catch (Exception ex)
++        {
++            DesktopLog.Write($"Linux tray icon load failed: {ex.GetType().Name}: {ex.Message}");
++            return null;
++        }
++    }
++
++    private void OnClicked(object? sender, EventArgs e)
++    {
++        LeftClicked?.Invoke();
++    }
++
++    public void Notify(string title, string text)
++    {
++        DesktopLog.Write($"[tray notify] {title}: {text}");
++    }
++
++    public void SetAlertDot(bool on)
++    {
++    }
++
++    public PixelRect? IconRect()
++    {
++        return null;
++    }
++
++    public void Dispose()
++    {
++        if (_disposed) return;
++        _disposed = true;
++        _trayIcon.Clicked -= OnClicked;
++        _trayIcon.Dispose();
++    }
++}

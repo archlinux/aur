@@ -1,0 +1,66 @@
+--- a/Services/CameraMedia/CameraGo2Rtc.cs
++++ b/Services/CameraMedia/CameraGo2Rtc.cs
+@@ -46,8 +46,8 @@
+         }
+     }
+ 
+-    /// <summary>释放到数据目录的文件名：Windows 要 .exe 后缀，macOS 不能带后缀才能直接执行。</summary>
+-    private static string ExeName => OperatingSystem.IsMacOS() ? "go2rtc" : "go2rtc.exe";
++    /// <summary>释放到数据目录的文件名：Windows 要 .exe 后缀，macOS / Linux 不能带后缀才能直接执行。</summary>
++    private static string ExeName => OperatingSystem.IsMacOS() || OperatingSystem.IsLinux() ? "go2rtc" : "go2rtc.exe";
+ 
+     // 只连本机画面源。系统 HTTP 代理不应参与流的登记、替换与健康检查。
+     private static readonly HttpClient Http = new(new HttpClientHandler { UseProxy = false })
+@@ -337,7 +337,11 @@
+         ? "1.9.15-x6a-audio2-talk3-cloud12-zoom1-v6lan1-ptzaim1-hub1"
+         : "1.9.15-x6a-audio1-ptz1-talk3-sd4-cloud15-zoom1-v6lan1-ptzaim1-hub1";
+ 
+-    private static string VersionStamp => Version;
++    private static string VersionStamp => OperatingSystem.IsLinux()
++        ? "system:" + (File.Exists("/usr/bin/go2rtc")
++            ? new FileInfo("/usr/bin/go2rtc").LastWriteTimeUtc.Ticks + ":" + new FileInfo("/usr/bin/go2rtc").Length
++            : "missing")
++        : Version;
+ 
+     /// <summary>两个平台的内置构建都带「主动开麦」补丁。</summary>
+     private static bool AudioStartSupported => true;
+@@ -1030,6 +1034,20 @@
+         // 旧的是另一个平台的可执行文件（比如仓库里带着 Windows 那份），先删掉再写
+         try { if (File.Exists(exe)) File.Delete(exe); } catch { }
+ 
++        // Linux：复用系统安装的 go2rtc-bin（/usr/bin/go2rtc，官方原版，无米家增强补丁），
++        // 复制到可写的数据目录运行，避免把 go2rtc.yaml / pid 写进 /usr/bin。
++        // 系统包升级后文件时间戳或大小变化，stamp 跟着变，会自动重新复制。
++        if (OperatingSystem.IsLinux())
++        {
++            const string systemGo2rtc = "/usr/bin/go2rtc";
++            if (!File.Exists(systemGo2rtc))
++                throw new InvalidOperationException("系统未安装 go2rtc-bin，请安装后重试");
++            File.Copy(systemGo2rtc, exe, overwrite: true);
++            EnsureExecutable(exe);
++            File.WriteAllText(stamp, VersionStamp);
++            return exe;
++        }
++
+         var asm = typeof(CameraGo2Rtc).Assembly;
+         using var stream = asm.GetManifestResourceStream(ResourceName)
+                            ?? throw new InvalidOperationException("程序里没有内置的画面源资源");
+@@ -1826,8 +1844,8 @@
+         }
+ 
+         // 进程被强杀时 ProcessExit 不会执行，用 Job Object 兜住：句柄一关，子进程跟着结束。
+-        // macOS 没有 Job Object，靠进程组 + 退出时 Stop() 兜底。
+-        if (!OperatingSystem.IsMacOS())
++        // 只有 Windows 有 Job Object；macOS / Linux 靠退出时 Stop() 兜底。
++        if (OperatingSystem.IsWindows())
+         {
+             try
+             {
+@@ -1943,6 +1961,7 @@
+     /// <summary>配置里带着会话令牌，只给当前账户读写。</summary>
+     private static void TryRestrict(string path)
+     {
++        if (!OperatingSystem.IsWindows()) return;
+         try
+         {
+             var user = WindowsIdentity.GetCurrent().User;

@@ -1,0 +1,68 @@
+--- a/Services/SecretStore.cs	2026-12-21 21:04:29.000000000 +0800
++++ b/Services/SecretStore.cs	2026-12-24 10:37:02.472244447 +0800
+@@ -33,9 +33,7 @@
+     {
+         if (string.IsNullOrEmpty(text)) return false;
+         if (OperatingSystem.IsWindows()) return DpapiStore.IsProtected(text);
+-        if (OperatingSystem.IsMacOS())
+-            return MacSecretFile.IsEncrypted(text) || IsLegacyKeychain(text);
+-        return false;
++        return MacSecretFile.IsEncrypted(text) || IsLegacyKeychain(text);
+     }
+ 
+     /// <summary>
+@@ -55,7 +53,6 @@
+     public static string? Protect(string plain)
+     {
+         if (OperatingSystem.IsWindows()) return DpapiStore.Protect(plain);
+-        if (!OperatingSystem.IsMacOS()) return null;
+         if (plain is null) return null;
+         try
+         {
+@@ -72,7 +69,6 @@
+     {
+         if (string.IsNullOrEmpty(text)) return null;
+         if (OperatingSystem.IsWindows()) return DpapiStore.Unprotect(text);
+-        if (!OperatingSystem.IsMacOS()) return null;
+         if (IsLegacyKeychain(text)) return null;   // 不再访问钥匙串
+         try
+         {
+--- a/Services/MacOS/MacPlatformIdentity.cs	2026-12-21 21:04:29.000000000 +0800
++++ b/Services/MacOS/MacPlatformIdentity.cs	2026-12-24 10:31:16.527596942 +0800
+@@ -45,6 +45,13 @@
+         {
+             if (_material is not null) return _material;
+ 
++            var linuxId = TryReadLinuxMachineId();
++            if (!string.IsNullOrEmpty(linuxId))
++            {
++                _material = Encoding.UTF8.GetBytes("mihomehub-machine-id:" + linuxId);
++                return _material;
++            }
++
+             var uuid = TryReadPlatformUuid();
+             if (!string.IsNullOrEmpty(uuid))
+             {
+@@ -57,6 +64,22 @@
+         }
+     }
+ 
++
++    /// <summary>Linux：读 /etc/machine-id 作为本机标识（D-Bus 与 systemd 都会写）。</summary>
++    private static string? TryReadLinuxMachineId()
++    {
++        if (!OperatingSystem.IsLinux()) return null;
++        try
++        {
++            var text = File.ReadAllText("/etc/machine-id").Trim();
++            return text.Length == 0 ? null : text;
++        }
++        catch
++        {
++            return null;
++        }
++    }
++
+     /// <summary>问 IOKit 要 IOPlatformUUID；任何一步失败都返回 null，交给密钥文件兜底。</summary>
+     private static string? TryReadPlatformUuid()
+     {
