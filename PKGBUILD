@@ -3,11 +3,11 @@
 
 pkgname=python-pyqt5-3d
 pkgver=5.15.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Python bindings for Qt3D'
 arch=(x86_64)
 url='https://www.riverbankcomputing.com/software/pyqt3d/intro'
-license=(GPL3)
+license=('GPL-3.0-only')
 depends=(qt5-3d python-pyqt5)
 makedepends=(sip pyqt-builder)
 conflicts=(python-pyqt3d)
