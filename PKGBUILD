@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=buggregator-bin
-pkgver=2.22.0
+pkgver=2.23.0
 pkgrel=1
 pkgdesc="Local debugging server that collects errors, dumps, emails, logs and profiles in one binary"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/buggreg
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/buggregator-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/buggregator-linux-arm64")
 sha256sums=('33ea533d6f7b831edfe84224e307e4760a84d2f0b133c9e8eee994af0c79c9c2')
-sha256sums_x86_64=('302b83fbf86d95ef538a3402aa51815db9b5490dfc0ea9c9dfd5d77f7456c38a')
-sha256sums_aarch64=('f2d35b7437473db38bd982659ecfb696e3b3faf263dcd542c6e9afaf601a08d9')
+sha256sums_x86_64=('207f086577f43b187e891f1449f473e4449d39cafaffc77017cb18fbe5cc2a2a')
+sha256sums_aarch64=('ed48c5380742aebef277d7ba87377ca44ed43eb567e61f6b1d6eb8c6f4e4a1c9')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/buggregator"
