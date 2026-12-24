@@ -8,18 +8,18 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=linux-tmpcleaner
-pkgver=1.4.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Systemd timer that deletes old /tmp entries while protecting files in use'
 arch=('any')
 url='https://github.com/eserlxl/tmpCleaner'
 license=('GPL-3.0-or-later')
-depends=('systemd>=256' 'bash' 'coreutils' 'findutils' 'gawk' 'grep' 'sed')
+depends=('systemd>=256' 'coreutils>=8.32' 'findutils' 'gawk' 'grep' 'sed' 'util-linux' 'bash')
 conflicts=('tmpcleaner')
 backup=('etc/tmpcleaner/tmpcleaner.conf')
 install='linux-tmpcleaner.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('4ca94054bf0543da72d56df458b61dea70e467fcb7cb31e3071626a52b97429f4cc2461435bff4971e456cd5def97a994b7040acd709eeab8c3efc982d09c6c9')
+b2sums=('ff68e3dd1d5b72c936a657b58736ea9a32ea62d3bed277fc2fff18bf65794e35db6e0377d7e8869683cca2f0bb66d72acdebfe95230d7614c500be85827676de')
 
 build() {
     cd "$srcdir/tmpCleaner-$pkgver"
@@ -33,10 +33,21 @@ check() {
 }
 
 package() {
-    cd "$srcdir/tmpCleaner-$pkgver"
+    [[ -n "${srcdir:-}" ]] || return 1
+    cd "$srcdir/tmpCleaner-$pkgver" || return 1
+    local project_root src_root
+    IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
+        printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
+        return 1
+    fi
     # Install license file
     for name in LICENSE LICENSE.txt LICENSE.md LICENCE COPYING COPYING.md; do
-        [[ -f "$name" ]] && install -Dm644 "$name" "$pkgdir/usr/share/licenses/$pkgname/LICENSE" && break
+        if [[ -f "$name" ]]; then
+            install -Dm644 "$name" "$pkgdir/usr/share/licenses/$pkgname/LICENSE" || return 1
+            break
+        fi
     done
     # Install Make build artifacts
     make install DESTDIR="$pkgdir" PREFIX=/usr UNITDIR=/usr/lib/systemd/system
