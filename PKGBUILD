@@ -7,7 +7,7 @@ pkgname=dingtalk-bin
 _pkgname=dingtalk
 _pkgname2=com.alibabainc.dingtalk
 # https://dtapp-pub.dingtalk.com/dingtalk-desktop/xc_dingtalk_update/linux_deb/Update/other/amd64/linux_dingtalk_update_package_gray.json
-pkgver=9.0.0.261105002
+pkgver=9.0.0.261201001
 pkgrel=1
 pkgdesc="钉钉"
 arch=("x86_64" 'aarch64')
@@ -37,8 +37,8 @@ sha512sums=('997fe19e8a056c84a65b3f4c438c0b3e97d1a6acd6f3d17c54846216afb70a757cb
             'c8570ec4cd978e26ac622a83db053a0555324752f5000dc5b3cd680d782138e8ef856f09ec9b7850e04e1faa1e39de94dabeb16fbfbe0fd44af43247b30e8b2f'
             'b2493e7bddc2d701204899bcd82930f97779eec23485870c64665c525b9faca382a3c0e9e9c1bd18f8fa8157ea408943e542de56dc3410388e78f30732511f5c'
             '5f05f90704526fbd16371f6f9deaa171a3cac25a103b21daba72a3028ab7cdf9b566a3ac7842c6ce88d30cc29fe0c8b989c77aa36daab73793a827a1a0d6c775')
-sha512sums_x86_64=('d695e207740d4139948c865a995fed30a9b95c5e87efd2cda9ed50319e8b48577e83b54d21a0f2ce65d55464132759902282f3c1b46988d9823c506e302adaf4')
-sha512sums_aarch64=('538eb9bb10d812ec238a8bf98d5e1da42a3323e6d41d0c868b523f97ec5af157ca673de8b9209dee2ab40524b86daef547d5dc1efe84c67ed1c15493a2051b83')
+sha512sums_x86_64=('5b439d21477548f3fa5ca66f1fd763c13f6b2b3745acc7f19a0849edfb7f029d722f05cf851228721a0b738a9f6048e291e56cb7f13cebff4b5f93330730cbdb')
+sha512sums_aarch64=('23557a5a98882922924e3a571327caadaab9b621d981beac8dbb5ab8e62ce4ab1964c3d5fcafbe4ed1fdf0d7a7e94705b147d6e1a92b37c7d9da9e139dc768cc')
 
 prepare() {
     tar -Jxf data.tar.xz -C "${srcdir}"
