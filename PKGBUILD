@@ -1,6 +1,6 @@
 # Maintainer: vMohammad <vmohammad@vmohammad.dev>
 pkgname=framr-bin
-pkgver=0.17.4
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Wayland screenshot, annotation and screen recording tool with ShareX-compatible uploads (pre-compiled binary)"
 arch=('x86_64')
@@ -9,11 +9,11 @@ license=('AGPL3')
 provides=('framr')
 conflicts=('framr')
 options=('!lto')
-depends=('wayland' 'libxkbcommon' 'dbus' 'cairo' 'libxcursor' 'alsa-lib' 'ffmpeg' 'pipewire' 'libdrm' 'mesa')
+depends=('glibc>=2.36' 'wayland' 'libxkbcommon' 'dbus' 'cairo' 'libxcursor' 'alsa-lib' 'ffmpeg' 'pipewire' 'libdrm' 'libva' 'mesa')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/framr-v$pkgver-x86_64-linux.tar.gz"
     "framr-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c9fefd927ba0e5381198f23e3df7923e68cafaf439166d7584766b29fb6bf702'
-            'f61c3ce0f4515448d288cb63409e183891de73c56fe1277d24841bbfede3ea6e')
+sha256sums=('e06ad39e57f5a236697a1be3718b99e35bf9fc9b652d30e7533e6f68a0fa4476'
+            'eafdb7295f12edf13c7fc35657cd963bd0aa338407469ab664b1bf0ef6a477af')
 
 package() {
     install -Dm755 "$srcdir/framr" "$pkgdir/usr/bin/framr"

@@ -1,10 +1,11 @@
 pkgbase = framr-bin
 	pkgdesc = Wayland screenshot, annotation and screen recording tool with ShareX-compatible uploads (pre-compiled binary)
-	pkgver = 0.17.4
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/vMohammad24/framr
 	arch = x86_64
 	license = AGPL3
+	depends = glibc>=2.36
 	depends = wayland
 	depends = libxkbcommon
 	depends = dbus
@@ -14,13 +15,14 @@ pkgbase = framr-bin
 	depends = ffmpeg
 	depends = pipewire
 	depends = libdrm
+	depends = libva
 	depends = mesa
 	provides = framr
 	conflicts = framr
 	options = !lto
-	source = framr-bin-0.17.4.tar.gz::https://github.com/vMohammad24/framr/releases/download/v0.17.4/framr-v0.17.4-x86_64-linux.tar.gz
-	source = framr-0.17.4.tar.gz::https://github.com/vMohammad24/framr/archive/refs/tags/v0.17.4.tar.gz
-	sha256sums = c9fefd927ba0e5381198f23e3df7923e68cafaf439166d7584766b29fb6bf702
-	sha256sums = f61c3ce0f4515448d288cb63409e183891de73c56fe1277d24841bbfede3ea6e
+	source = framr-bin-0.18.0.tar.gz::https://github.com/vMohammad24/framr/releases/download/v0.18.0/framr-v0.18.0-x86_64-linux.tar.gz
+	source = framr-0.18.0.tar.gz::https://github.com/vMohammad24/framr/archive/refs/tags/v0.18.0.tar.gz
+	sha256sums = e06ad39e57f5a236697a1be3718b99e35bf9fc9b652d30e7533e6f68a0fa4476
+	sha256sums = eafdb7295f12edf13c7fc35657cd963bd0aa338407469ab664b1bf0ef6a477af
 
 pkgname = framr-bin
