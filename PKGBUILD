@@ -8,15 +8,15 @@
 # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kahawai-gstreamer
 
 pkgname=kahawai
-_tag=0.0.28-rc.1
+_tag=0.0.30-rc.1
 # The stamped commit the release was built from, which `kahawai --version`
 # and a satellite's hello report. From the release notes.
-_commit=ec1ce1e2be818f51cf8f1aab80d1a96b43578f19
+_commit=7696e6b4bed161c258a5256957fb9b48842fc90f
 pkgver=${_tag/-rc./rc}
 pkgrel=1
 # The GStreamer this release's patch set was built for. Exact: kahawai and
 # the plugins it loads must agree on one GStreamer.
-_gst=1.28.9
+_gst=1.28.10
 _gst_prefix=/opt/kahawai-gstreamer
 pkgdesc="Self-hosted media streaming: hub, mediahost and transcoder in one binary"
 arch=(x86_64 aarch64)
@@ -43,7 +43,7 @@ source=("https://github.com/iksteen/kahawai/releases/download/v$_tag/kahawai-$_t
         kahawai-hub.service
         kahawai-mediahost.service
         kahawai-transcoder.service)
-sha256sums=('739f1a56bb6f73351fd83bd245f87582f531e226d1f6475584c13aec81216a4d'
+sha256sums=('e419ac897ea80ff1b19f446a3ff3b061ab92b8505294cede43f9eb90c9b657e2'
             'd865db520499a83a564a1dd7ff586db8944de0d4015056f69e224359c0b190db'
             'defd1b5741b7bc13ad1c66c368daf1e93075a8e940cd7810bc642aa0e385ff23'
             '73baebedb951be68563bf9ccfd8ec3c7203caf5080cead15069d8ebc6bbc76e6'
