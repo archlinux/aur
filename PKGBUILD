@@ -1,11 +1,11 @@
 # Maintainer: Chris Billington <chrisjbillington@gmail.com>
 _pkgname=linux-zen
-_pkgver=7.3.9.zen1
-_kernver=7.3.9
+_pkgver=7.3.10.zen1
+_kernver=7.3.10
 _zenver=zen1
 _pkgrel=1
 pkgbase="${_pkgname}-versioned-bin"
-_KERNNAME=7.3.9-zen1-1-zen
+_KERNNAME=7.3.10-zen1-1-zen
 _versioned_pkgname="linux${_pkgver}-${_pkgrel}-zen"
 pkgname=("${_pkgname}-versioned-bin"
          "${_pkgname}-versioned-headers-bin"
@@ -21,9 +21,9 @@ arch=(x86_64)
 license=(GPL2)
 options=('!strip')
 
-_kernpkg=linux-zen-7.3.9.zen1-1-x86_64.pkg.tar.zst
-_headerspkg=linux-zen-headers-7.3.9.zen1-1-x86_64.pkg.tar.zst
-_docspkg=linux-zen-docs-7.3.9.zen1-1-x86_64.pkg.tar.zst
+_kernpkg=linux-zen-7.3.10.zen1-1-x86_64.pkg.tar.zst
+_headerspkg=linux-zen-headers-7.3.10.zen1-1-x86_64.pkg.tar.zst
+_docspkg=linux-zen-docs-7.3.10.zen1-1-x86_64.pkg.tar.zst
 
 source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
         "https://archive.archlinux.org/packages/.all/${_headerspkg}"
@@ -31,9 +31,9 @@ source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
 
 noextract=("${source[@]##*/}")
 
-sha256sums=('db36b26f553237ec15e2fdb186ac0bb3037da0fe7a0a3b9d8453ecf783ccf081'
-            'c0e329653b6f25a20c02a53f9518c89f653f1e8ad09355a0fc0528b8c0da6006'
-            'cab42fb69fd1597d15573ecb1a89f50ebd8ec7df460f8352ea7c03358260d73f')
+sha256sums=('09fd87b8a8c7b9dfd229719a8407a0242d10adfb50ad377ffcebde6e55dd1d9a'
+            '697acc3ed0f21f5f70a2424a38199a86870ddc6f552db4a4c2900c89b09cf02e'
+            '1beb8e9fb57deb9a1ad5277def65da1c7954a3a93bd3ab3861198280b40a1582')
 
 package_linux-zen-versioned-bin() {
   pkgdesc="Metapackage depending on ${_versioned_pkgname}-bin"  
@@ -51,7 +51,7 @@ package_linux-zen-versioned-docs-bin() {
   depends=("${_versioned_pkgname}-docs-bin")
 }
 
-package_linux7.3.9.zen1-1-zen-bin() {
+package_linux7.3.10.zen1-1-zen-bin() {
   pkgdesc="The Linux ZEN kernel and modules, version ${_KERNNAME}"
   depends=(coreutils
            initramfs
@@ -71,7 +71,7 @@ package_linux7.3.9.zen1-1-zen-bin() {
   sed -ic "s/${_pkgname}/${_KERNNAME}/" "${pkgdir}/usr/lib/modules/${_KERNNAME}/pkgbase"
 }
 
-package_linux7.3.9.zen1-1-zen-headers-bin() {
+package_linux7.3.10.zen1-1-zen-headers-bin() {
   pkgdesc="Headers and scripts for building modules for the Linux ZEN kernel ${_KERNNAME}"
   depends=(binutils
            glibc
@@ -89,7 +89,7 @@ package_linux7.3.9.zen1-1-zen-headers-bin() {
   mv "${pkgdir}/usr/src/"{"${_pkgname}","${_versioned_pkgname}"}
 }
 
-package_linux7.3.9.zen1-1-zen-docs-bin() {
+package_linux7.3.10.zen1-1-zen-docs-bin() {
   pkgdesc="Documentation for the Linux ZEN kernel ${_KERNNAME}"
   conflicts=("${_pkgname}-docs")
   tar -xf "${_docspkg}" -C "${pkgdir}"
