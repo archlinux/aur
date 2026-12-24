@@ -1,6 +1,6 @@
 # Maintainer: alejopek alejopek62@gmail.com
 pkgname=sys-dashboard
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="Native desktop system monitor written in Rust"
 arch=('x86_64' 'aarch64')
@@ -19,10 +19,10 @@ optdepends=(
   'curl: update check in About'
   'xdg-utils: open links in the browser'
 )
-_commit=5a8bad789970d1f2294ac81075bbae643e599296
+_commit=0127925b789956b058730dee0fee5e6ef0d08a09
 _srcname="Sys-Dashboard--${_commit}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${_commit}.tar.gz")
-sha256sums=('f952b6241d4e81af29890930a2ac99debfb39ec613f405f74b4f46801d280acc')
+sha256sums=('6675d9d1a9e53762cf940562a0096e347ead25fc8c9500fb3098ecabb1c75ffb')
 
 build() {
   cd "${_srcname}"
