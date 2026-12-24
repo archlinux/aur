@@ -2,18 +2,18 @@
 
 _pkgname=libdovi
 pkgname=${_pkgname}-git
-pkgver=3.3.2.r14.g25c397e
+pkgver=3.5.0.r2.g9c1340c
 pkgrel=1
 pkgdesc='Library to read and write Dolby Vision metadata (C-API) - git version'
 arch=('x86_64')
 url='https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo' 'cargo-c')
 conflicts=('libdovi')
 provides=('libdovi' 'libdovi.so')
 source=(git+https://github.com/quietvoid/dovi_tool.git)
-sha256sums=(SKIP)
+sha256sums=('SKIP')
 _libdovidir="dovi_tool/dolby_vision"
 
 pkgver() {
