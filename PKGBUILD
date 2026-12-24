@@ -1,25 +1,26 @@
 # Maintainer: Hans Gaiser <hansg91@email.com>
 
 pkgname=moonshine
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
-_ferriscope_ver=0.5.1
+_ferriscope_ver=0.6.3
 pkgdesc="Streaming server for Moonlight clients, written in Rust."
 arch=('x86_64')
 url="https://github.com/hgaiser/moonshine"
 license=('BSD-2-Clause')
-makedepends=(clang cmake git jq libc++ rust)
+makedepends=(clang cmake git jq rust)
 depends=(
 	bash
 	bubblewrap
 	glibc
-	libevdev
 	libgcc
-	libstdc++
+	libpipewire
 	libxkbcommon
 	mesa
 	opus
+	pipewire
 	wayland
+	wireplumber
 	xorg-xwayland
 )
 provides=(moonshine)
@@ -30,8 +31,8 @@ source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/hgaiser/moonshine/archive/refs/tags/v$pkgver.tar.gz"
 	"ferriscope-$_ferriscope_ver.tar.gz::https://github.com/hgaiser/ferriscope/archive/refs/tags/v$_ferriscope_ver.tar.gz"
 )
-sha256sums=('b3b065451214dbb69e7febc7edc9712a93a79cc31cf6dcbd6e84b1e741f3b570'
-            'ddc6cb52573664b2bb87139010532e4d8fdc974b58a59c7c652d3f9abfbadf1b')
+sha256sums=('ac6f1995c70b66fae5d079e1553b36e58ccad157cc6f9617ed68f4a9fb918934'
+            '13bf0b6d92aece8b5a6e22e46ee07bc8b488b0640a02f905b58d7119392aef8d')
 
 build() {
 	cd "$srcdir/moonshine-$pkgver"
@@ -57,6 +58,7 @@ package() {
 	install -Dm644 dist/72-moonshine-isolation.rules "$pkgdir/usr/lib/udev/rules.d/72-moonshine-isolation.rules"
 	install -Dm644 dist/moonshine-modules.conf "$pkgdir/usr/lib/modules-load.d/moonshine.conf"
 	install -Dm644 dist/50-moonshine-inhibit-sleep.rules "$pkgdir/usr/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
+	install -Dm644 dist/51-moonshine-power.rules "$pkgdir/usr/share/polkit-1/rules.d/51-moonshine-power.rules"
 	install -Dm644 dist/moonshine-sysusers.conf "$pkgdir/usr/lib/sysusers.d/moonshine.conf"
 	cp -a "$srcdir/wsi/usr" "$pkgdir/"
 }
