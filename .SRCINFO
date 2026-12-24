@@ -1,6 +1,6 @@
 pkgbase = vite-plus
 	pkgdesc = The Unified Toolchain for the Web
-	pkgver = 1.11.1
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/voidzero-dev/vite-plus
 	install = vite-plus.install
@@ -19,9 +19,9 @@ pkgbase = vite-plus
 	conflicts = vite-plus-git
 	options = !debug
 	options = !lto
-	source = vite-plus-1.11.1.tar.gz::https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz
-	source = vite-plus-js-1.11.1.tgz::https://registry.npmjs.org/vite-plus/-/vite-plus-1.11.1.tgz
-	sha256sums = 45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8
-	sha256sums = ac99dc0804fb279567d2ae29ce1fd4efbfcd0914666197cd5e073157b5cc6d55
+	source = vite-plus-1.12.0.tar.gz::https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.12.0.tar.gz
+	source = vite-plus-js-1.12.0.tgz::https://registry.npmjs.org/vite-plus/-/vite-plus-1.12.0.tgz
+	sha256sums = 1917e31c00add4918a56d9c502c29f36d9af2aa67edfeafce91fbfee7cf8dbc8
+	sha256sums = 424a19b571a65dbf61b541fdc7035d6f4c08991ebcc58f88e5e6c102a6bb0d03
 
 pkgname = vite-plus
