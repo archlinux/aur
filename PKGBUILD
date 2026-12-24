@@ -1,11 +1,10 @@
 pkgname=caesium-image-compressor-git
-pkgver=1.4.0.r4.g47e7085
+pkgver=1.5.0.r2.g8b18716
 pkgrel=1
 pkgdesc="High-performance image compressor CLI written in Rust"
 arch=('x86_64')
 url="https://github.com/Lymphatus/caesium-clt"
 license=('Apache')
-depends=('gcc-libs')
 makedepends=('git' 'rust' 'cargo')
 provides=('caesiumclt')
 conflicts=('caesiumclt')
@@ -20,25 +19,29 @@ pkgver() {
 build() {
   cd caesium-clt
 
-  local ld_flag=""
-  if command -v mold >/dev/null 2>&1; then
-    ld_flag="-fuse-ld=mold"
-  elif command -v ld.lld >/dev/null 2>&1; then
-    ld_flag="-fuse-ld=lld"
-  fi
+  cargo update
 
-  # Aggressive x86_64 Optimizations
+  export CC=clang
+  export CXX=clang++
+  export AR=llvm-ar
+  export RANLIB=llvm-ranlib
   export RUSTFLAGS="\
-    -C opt-level=3 \
-    -C target-cpu=native \
-    -C codegen-units=1 \
-    -C embed-bitcode=yes \
-    -C strip=symbols \
-    -C relocation-model=pic \
-    -C link-arg=-Wl,-O2 \
-    -C link-arg=-fno-plt \
-    -C link-arg=$ld_flag \
-    -C llvm-args=--inline-threshold=1000 \
+      -C opt-level=3 \
+      -C target-cpu=native \
+      -C embed-bitcode=yes \
+      -C codegen-units=1 \
+      -C strip=symbols \
+      -C relocation-model=pic \
+      -C link-arg=-fuse-ld=lld \
+      -C link-arg=-Wl,--icf=safe \
+      -C link-arg=-Wl,--gc-sections \
+      -C link-arg=-Wl,--as-needed \
+      -C link-arg=-Wl,-O3 \
+      -C link-arg=-fno-plt \
+      -C link-arg=-Wl,-z,relro \
+      -C link-arg=-Wl,-z,now \
+      -C link-arg=-Wl,-z,noexecstack \
+      -C link-arg=-Wl,-z,separate-code \
   "
 
   cargo build --release
