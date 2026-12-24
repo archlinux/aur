@@ -6,7 +6,7 @@ _appname=mdd
 pkgname=${_gitname}-bin
 pkgdesc="Real Markdown, right in your terminal"
 
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
 sha256sums=('217f08209ff0452f2b5a64c27601c8d4010c47a5d66a37b889cb633457d88606'
             '30c5c6791b321d00ab79f1acc16cf45e970f19ca47df93e90ac83dd09b5052bd')
-sha256sums_x86_64=('a510b1951b3e9e4840aeb36c26ebfdc062853977a579695319c26d7eb13c3c1e')
-sha256sums_aarch64=('d1756ecc0ffe9e2ba3614c762e0c97b0b0b0e74f09981166eda10d0fc23ad8c6')
+sha256sums_x86_64=('9ec12d92c8401dc7b92779f8b2c08d365943c9610e5088f77b980e6dd14a2f60')
+sha256sums_aarch64=('76eb9445fd98c3bf13ad952c24ddeef38f6ce6ae579b739b8a0c4f7d77173e60')
 
 
 package() {
