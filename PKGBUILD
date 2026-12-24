@@ -1,6 +1,6 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="A modern music player, with the kopuzd daemon it runs on"
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 options=('!lto')
 source=("kopuz-$pkgver.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$pkgver/kopuz-$pkgver-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('1013121bd79e83b67b8ace79150c396ba3e9393f56bcf2ea7e86b8ca948108bf')
+sha256sums=('e3b2ca4fc62d3dd7f435f17b9c25a670ac6dc68b75795d1480bf24e5e2c48b16')
 
 prepare() {
     cd "kopuz-$pkgver"
