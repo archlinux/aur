@@ -1,6 +1,6 @@
 pkgbase = agentrq-bin
 	pkgdesc = Human-in-the-loop realtime task manager for AI agents
-	pkgver = 0.28.1
+	pkgver = 0.28.3
 	pkgrel = 1
 	url = https://github.com/agentrq/agentrq
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = agentrq-bin
 	provides = agentrq
 	conflicts = agentrq
 	options = !debug
-	source_x86_64 = agentrq-bin-0.28.1-x86_64.tar.gz::https://github.com/agentrq/agentrq/releases/download/v0.28.1/agentrq_0.28.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = f18f77f25e3a24d6f7930b9024ff696ca65a7f01ddac2084da0caf453ab861df
-	source_aarch64 = agentrq-bin-0.28.1-aarch64.tar.gz::https://github.com/agentrq/agentrq/releases/download/v0.28.1/agentrq_0.28.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = b146a4432081a274442940c55eaadeaa57c81246f2162760e4016b4eb9fce216
+	source_x86_64 = agentrq-bin-0.28.3-x86_64.tar.gz::https://github.com/agentrq/agentrq/releases/download/v0.28.3/agentrq_0.28.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = ab927e250619cb629547e4e581b0b6f16bdaa86a4868f305abb42d46246ba6fe
+	source_aarch64 = agentrq-bin-0.28.3-aarch64.tar.gz::https://github.com/agentrq/agentrq/releases/download/v0.28.3/agentrq_0.28.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 35bba26d27aa263dd0d0418b0c9a24a35521782345be532435af9c67d73c4e67
 
 pkgname = agentrq-bin
