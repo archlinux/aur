@@ -10,7 +10,7 @@
 # only for trying the package out locally - see packaging/aur/README.md.
 
 pkgname=kramer-vs44-remote-control
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Control a Kramer VS-44HN HDMI matrix switcher over TCP/IP or RS-232"
 arch=('any')
@@ -38,7 +38,7 @@ optdepends=('python-pyserial: RS-232 support, for a serial cable instead of the 
 #   - 'python3' and 'sh' as uninstalled dependencies. They come from python and
 #     from bash, which is in base; Arch does not list base members explicitly.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('179605550d346941fe834a80a4dd7972ab09cf5223b25e42e531efa8147cb730')
+sha256sums=('a49e71937cfc7e51180aacef6ee7d7933d4f6998fa38fdb0bde33b9aab8fd242')
 
 _appid=io.github.piero_93.KramerVS44
 _libdir=usr/lib/kramer-vs44
