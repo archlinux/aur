@@ -12,10 +12,13 @@
 # pkgrel=5: also package the Python `ftllm` CLI (libfastllm_tools.so +
 # tools/fastllm_pytools) so the documented `ftllm run/server/...` entry point
 # exists; previously only the legacy C++ `fastllm` binary was installed.
+# pkgrel=6: promote every ftllm feature dependency (ModelScope download,
+# video/image/PPTX/PDF/data agents) from optdepends to depends, matching
+# upstream's all_require so an installed package has all CLI features working.
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
 pkgver=0.1.8.2.r16.gb712619
-pkgrel=5
+pkgrel=6
 pkgdesc='FastLLM inference engine (ftllm CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
@@ -40,17 +43,18 @@ depends=(
   'python-openai'
   'python-shortuuid'
   'python-partial-json-parser'
-)
-optdepends=(
-  'python-modelscope-git: ModelScope 模型下载与启动器集成'
-  'aria2: ftllm download 的默认 aria2c 下载后端'
-  'python-imageio: 多模态视频输入解码'
-  'python-imageio-ffmpeg: imageio 的 FFmpeg 视频后端'
-  'python-pptx: WebUI 生成 PPTX 演示文稿'
-  'python-pypdf: WebUI 知识库 PDF 解析'
-  'python-pandas: WebUI 数据分析智能体'
-  'python-openpyxl: WebUI 读取 XLSX 文件'
-  'python-xlsxwriter: WebUI 导出 Excel 报表'
+  # Feature dependencies kept as hard depends (upstream all_require) so the
+  # installed CLI never silently lacks ModelScope download, aria2c, video
+  # decoding, PPTX/PDF reading or spreadsheet generation.
+  'python-modelscope'
+  'aria2'
+  'python-imageio'
+  'python-imageio-ffmpeg'
+  'python-pptx'
+  'python-pypdf'
+  'python-pandas'
+  'python-openpyxl'
+  'python-xlsxwriter'
 )
 makedepends=('git' 'cmake' 'ninja' 'python' 'gcc' 'patchelf')
 # LTO across the HIP + C++ objects produces unresolved symbols with ROCm clang.
