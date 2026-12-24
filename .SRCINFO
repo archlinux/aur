@@ -1,6 +1,6 @@
 pkgbase = pool-bin
 	pkgdesc = Lightning Pool: a non-custodial batched uniform clearing-price auction for Lightning Channel Leases (LCL). An LCL packages up inbound channel liquidity (ability to receive funds) as a fixed income asset with a maturity date expressed in blocks.
-	pkgver = 0.6.4_beta
+	pkgver = 0.7.4_beta
 	pkgrel = 1
 	url = https://github.com/lightninglabs/pool
 	arch = any
@@ -8,12 +8,14 @@ pkgbase = pool-bin
 	depends = lnd
 	provides = pool
 	provides = poold
-	source = https://github.com/lightninglabs/pool/releases/download/v0.6.4-beta/pool-linux-amd64-v0.6.4-beta.tar.gz
-	source = manifest-v0.6.4-beta.txt.sig::https://github.com/lightninglabs/pool/releases/download/v0.6.4-beta/manifest-v0.6.4-beta.sig
-	source = https://github.com/lightninglabs/pool/releases/download/v0.6.4-beta/manifest-v0.6.4-beta.txt
+	source = https://github.com/lightninglabs/pool/releases/download/v0.7.4-beta/pool-linux-amd64-v0.7.4-beta.tar.gz
+	source = manifest-v0.7.4-beta.txt.sig::https://github.com/lightninglabs/pool/releases/download/v0.7.4-beta/manifest-v0.7.4-beta.sig
+	source = https://github.com/lightninglabs/pool/releases/download/v0.7.4-beta/manifest-v0.7.4-beta.txt
 	validpgpkeys = F4FC70F07310028424EFC20A8E4256593F177720
-	sha256sums = ced3f23b6904ac8f4805afc20ac7c859912ae3ffca3c65f7280215b083da7af2
+	validpgpkeys = 511B7BDA931A770F
+	validpgpkeys = B1216AF49F6F0DBA1357F8AF511B7BDA931A770F
+	sha256sums = 4c32f4874e9e72e3367d87be851c2ce5656b308da9c8faf883347e757313ce4b
 	sha256sums = SKIP
-	sha256sums = ffd4cdf803eb26be20aa9ebb4312e2c49c449902bd5f48626dfa0c2adda0e406
+	sha256sums = b30183008e9e2ecfced08f13a77a01c78bfbc797c511a397c5321c0a47f6fe92
 
 pkgname = pool-bin

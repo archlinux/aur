@@ -3,7 +3,7 @@
 
 _pkgname=pool
 pkgname=${_pkgname}-bin
-pkgver=0.6.4_beta
+pkgver=0.7.4_beta
 _pkgver="${pkgver//_/-}"
 pkgrel=1
 pkgdesc="Lightning Pool: a non-custodial batched uniform clearing-price auction for Lightning Channel Leases (LCL). An LCL packages up inbound channel liquidity (ability to receive funds) as a fixed income asset with a maturity date expressed in blocks."
@@ -20,11 +20,11 @@ manifest-v${_pkgver}.txt.sig::"${url}/releases/download/v${_pkgver}/manifest-v${
 "${url}/releases/download/v${_pkgver}/manifest-v${_pkgver}.txt"
 )
 
-sha256sums=('ced3f23b6904ac8f4805afc20ac7c859912ae3ffca3c65f7280215b083da7af2'
+sha256sums=('4c32f4874e9e72e3367d87be851c2ce5656b308da9c8faf883347e757313ce4b'
             'SKIP'
-            'ffd4cdf803eb26be20aa9ebb4312e2c49c449902bd5f48626dfa0c2adda0e406')
+            'b30183008e9e2ecfced08f13a77a01c78bfbc797c511a397c5321c0a47f6fe92')
 
-validpgpkeys=('F4FC70F07310028424EFC20A8E4256593F177720')
+validpgpkeys=('F4FC70F07310028424EFC20A8E4256593F177720' '511B7BDA931A770F' 'B1216AF49F6F0DBA1357F8AF511B7BDA931A770F')
 
 package() {
     install -Dm 755 "${srcdir}/${_pkgname}-${_arch}-v${_pkgver}/${_pkgname}" -t "${pkgdir}/usr/bin";
