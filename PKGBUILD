@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=codex-manager-bin
-pkgver=0.7.7
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Codex cli Codex cli"
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/qxcnm/Codex-Manager/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/CodexManager-web-linux-x86_64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/CodexManager-web-linux-arm64.zip")
-sha256sums=('b3cd584756c0b14c97fd0aa66b1e28225788d122508707c68bca73b183d3733d')
-sha256sums_x86_64=('8c6c181e7c883776433a88ae1de3ebe022f775f4330144b0a5748067b8708c77')
-sha256sums_aarch64=('53efc7107818947552ac4b57124cce3883209f0a1a8f929fe851f67ff0c44654')
+sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
+sha256sums_x86_64=('6194050df5ec8e506ea91f2ea70eeef7e63adb7794e56af56ed99a6a04f5fe2c')
+sha256sums_aarch64=('ffdbe339e0e635c18a634b5d59b3bced936e41311385ff557588c91d25636301')
 
 package() {
   local _dir
