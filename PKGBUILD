@@ -1,8 +1,8 @@
 # Maintainer: mensylisir <710080675@qq.com>
 
 pkgname=minimax-code-intl-bin
-pkgver=3.1.27
-pkgrel=2
+pkgver=3.1.30
+pkgrel=1
 _electron=42.11.16
 pkgdesc='MiniMax Code 桌面应用（国际版），非官方 Linux 移植'
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
   'minimax-code-intl-512.png'
 )
 sha256sums=(
-  '4fe1851d3208f1d1fb5bc68eb9f2a7dfaf8d412302c2e8b53d4de166b37da390'
+  'bceef0943625921df90ece9fafdc7bd608afe5ad331691523957bb45bec14410'
   'e27e9ec78d12edc83c817a1454b706530c000eedd217f65aed2a5d9657ec1be0'
   '4cad5a9290c681202d92bd9e991dc1708b69df4c9c3bdcfd67a9ba1e0bdb2646'
   'c7517f19083ddcb05f276904680eb2b11a6b5ecab778b8e4e5685a6d645b3f60'
