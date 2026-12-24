@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=markr
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland'
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('zenity: choose files'
 _framrver=0.1.0
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "framr-$_framrver.tar.gz::${url%/*}/framr/archive/v$_framrver.tar.gz")
-sha256sums=('808e030a34140344ad898b7f0d14d78e73c02aa81c450d314f8d4f3d01fad481'
+sha256sums=('e13a05c8cd9df146cda212d511ef0487a75c25a61f38f922bd377e3f0fbc1ee7'
             '8f88ae7bd2c0695675ce130aca77c883d0c1c71fe629bd68ca4b85c3375adf98')
 
 prepare() {
