@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=rustgrid-bin
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
 pkgdesc="Native database GUI for SQL and Redis, built in Rust without WebView"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("RustGrid-${pkgver}-linux-x64.tar.gz::https://github.com/yisier/r
 source_aarch64=("RustGrid-${pkgver}-linux-arm64.tar.gz::https://github.com/yisier/rustgrid/releases/download/v${pkgver}/RustGrid-${pkgver}-linux-arm64.tar.gz")
 source=("rustgrid-icon.png::https://raw.githubusercontent.com/yisier/rustgrid/v0.1.6/crates/rustgrid-app/assets/logo.png")
 sha256sums=('e8c73449133ba38031be6d0b6c56b18f7333293794f9853000fba295eda67d34')
-sha256sums_x86_64=('e5f55f534b0d1683ae44087d1566f5a5243957ebf32a1371ce4cb6986089ec23')
-sha256sums_aarch64=('613a60d7dd5c26adcb216e05e24dc2059691ae8848fd551563b17edc15300077')
+sha256sums_x86_64=('0f73c1e0cff2d4b4f62f1fef456c2b538ee3cfbfbcdcb92179a8e2fb3eb280b7')
+sha256sums_aarch64=('bc98ebc35c1f8ecee6aacf187e5ceda4f6a56ebd3f92d4a6953a5c313e36f7d5')
 
 package() {
     local _arch="x86_64"
