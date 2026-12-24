@@ -4,7 +4,7 @@
 pkgname=duckypad-profile-autoswitcher-git
 _pkgname=duckyPad-profile-autoswitcher
 _sname=duckyPad-autoswitcher
-pkgver=r76.7beb498
+pkgver=r179.4908a1c
 pkgrel=1
 pkgdesc="App allowing duckyPad to switch profiles automatically based on active window (git)"
 arch=('any')
@@ -12,7 +12,7 @@ url="https://github.com/dekuNukem/duckyPad-profile-autoswitcher"
 license=('MIT')
 provides=('duckypad-profile-autoswitcher')
 conflicts=('duckypad-profile-autoswitcher')
-depends=('duckypad' 'python-ewmh' 'python-psutil')
+depends=('duckypad' 'python-certifi' 'python-ewmh' 'python-hidapi' 'python-platformdirs' 'python-psutil' 'tk')
 makedepends=('git' 'imagemagick' 'gendesk')
 source=("$pkgname"::"git+https://github.com/dekuNukem/${_pkgname}" duckypad_autoswitcher.sh)
 sha256sums=('SKIP'
@@ -20,7 +20,7 @@ sha256sums=('SKIP'
 
 prepare() {
   cd "${srcdir}/${pkgname}"
-  convert 'src/icon.ico[0]' ${_sname}.png
+  magick 'src/_icon.ico[0]' ${_sname}.png
   gendesk -f -n --pkgname "duckyPad autoswitcher" --pkgdesc "${pkgdesc}" --exec "${_sname}" \
                 --categories "Utility;Accessibility" --icon "${_sname}"
 }
@@ -32,7 +32,7 @@ pkgver() {
 
 package() {
   cd "${srcdir}/${pkgname}"
-  for i in check_update duckypad_autoprofile get_window hid_rw
+  for i in check_update duckypad_autoprofile get_window hid_common
   do
     install -Dm755 src/$i.py "${pkgdir}/usr/share/duckypad_autoswitcher/$i.py"
   done
