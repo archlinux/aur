@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=tree-sitter-php
-pkgver=0.25.3
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="PHP grammar for tree-sitter"
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ makedepends=('nodejs' 'tree-sitter-cli')
 provides=('libtree-sitter-php.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/tree-sitter/tree-sitter-php/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c714157bdb1159b087d9bba23fd439defaf31a2bd57b18a7f50546a73fd584c9')
+sha256sums=('f3693c50874f812db72597ad3706d78c779d65b9670bbd3fca888235492db598')
 
 
 build() {
