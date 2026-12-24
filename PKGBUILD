@@ -1,7 +1,7 @@
 # Maintainer: Brendan Szymanski <hello@bscubed.dev>
 
 pkgname=hearthsound-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Self-hostable music server that plays any song on demand"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ sha256sums=('5a1860349d7b1286a60c96697085c490ccde190fa440c34b560eebae24b990b8'
             'e064bd3bfa7eaf7fc5ad7a177e8e31a2679acb2d1e1cf4e10f2fad9b01168fa2'
             'dee146530fa6620d565511aa93c18a5c9121ae52d6afd71d7afeb86de07b21f0'
             '38040c2ccd5a01bccd07e16549a5cf8be87ca54920eca3c1ec3ae66219061c64')
-sha256sums_x86_64=('11bda1d4e5c80263f18903af725aa59699cc0f6b672af10faa91dde5ab33e22a')
-sha256sums_aarch64=('7fcbef16f9cb8a40de0f28e78b73eea47cd66c95daf105b9b4a1f8f1e38dc877')
+sha256sums_x86_64=('96a77b3abe6a010ba9a18d2440dc1f0b8284dc62302b9e2cb79d945cabe4c505')
+sha256sums_aarch64=('fb95fa19851cbec326fcfac9c4a86803f03e6655e3d179705f637350514c648a')
 
 package() {
   install -Dm755 "$srcdir/hearthsound-$CARCH-unknown-linux-musl/hearthsound" "$pkgdir/usr/bin/hearthsound"
