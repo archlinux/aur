@@ -1,6 +1,6 @@
 pkgbase = millennium
 	pkgdesc = Millennium is an open-source low-code modding framework to create, manage and use themes/plugins for the desktop Steam Client without any low-level internal interaction or overhead.
-	pkgver = 3.9.0beta.1
+	pkgver = 3.9.0
 	pkgrel = 1
 	url = https://github.com/SteamClientHomebrew/Millennium
 	install = millennium.install
@@ -28,8 +28,8 @@ pkgbase = millennium
 	makedepends = libxi
 	makedepends = libxtst
 	depends = steam
-	provides = millennium=3.9.0beta.1
-	source = git+https://github.com/SteamClientHomebrew/Millennium.git#commit=105b367bd5d1402548a420200b51757e06f763e6
+	provides = millennium=3.9.0
+	source = git+https://github.com/SteamClientHomebrew/Millennium.git#commit=c93e52a3b1ded231c7ba41c631d4bbebeb70e222
 	sha256sums = SKIP
 
 pkgname = millennium
@@ -38,5 +38,5 @@ pkgname = millennium
 pkgname = millennium-x86
 	install = millennium-x86.install
 	depends = steam
-	depends = millennium=3.9.0beta.1
+	depends = millennium=3.9.0
 	provides = 
