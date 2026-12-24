@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=sculta
-pkgver=0.4.7
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Pure-Rust headless 3D polyhedral modeling engine, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
@@ -11,12 +11,8 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('sculta-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8b3203c224b78244b2f187aadd5a64976e1b52c4aa4d6d46992a47549f78a6d3')
+sha256sums=('cd57ac85deb91381113547d3b8eccd363d8d291232551ded31489f39e6aefe1d')
 
-# The project was named Forma until after the v0.4.6 tag, so this release builds
-# `forma` and `forma-mcp` while the project and its commands are Sculta. Both names
-# are accepted here so the release that completes the rename needs only a version
-# bump.
 _repo=wrong-nebula/sculta
 
 latestver() {
@@ -48,8 +44,8 @@ build() {
 check() {
     cd "${pkgname}-${pkgver}"
     local cli mcp
-    cli=$(_cargo_bin sculta forma) || exit 1
-    mcp=$(_cargo_bin sculta-mcp forma-mcp) || exit 1
+    cli=$(_cargo_bin sculta) || exit 1
+    mcp=$(_cargo_bin sculta-mcp) || exit 1
 
     printf 'flange = box(4, 2, 0.4)\n  | cut(cyl(0.5, 1))\n' >"${srcdir}/smoke.sculta"
     "${cli}" eval --strict \
@@ -71,12 +67,12 @@ check() {
 package() {
     cd "${pkgname}-${pkgver}"
     local cli mcp
-    cli=$(_cargo_bin sculta forma) || exit 1
-    mcp=$(_cargo_bin sculta-mcp forma-mcp) || exit 1
+    cli=$(_cargo_bin sculta) || exit 1
+    mcp=$(_cargo_bin sculta-mcp) || exit 1
 
     install -Dm755 "${cli}" "${pkgdir}/usr/bin/sculta"
     install -Dm755 "${mcp}" "${pkgdir}/usr/bin/sculta-mcp"
-    install -Dm644 SKILL.md "${pkgdir}/usr/share/sculta/SKILL.md"
+    install -Dm644 skills/sculta/SKILL.md "${pkgdir}/usr/share/sculta/SKILL.md"
     install -Dm644 llms.txt "${pkgdir}/usr/share/sculta/llms.txt"
     install -d "${pkgdir}/usr/share/sculta/grammar"
     install -m644 grammar/*.gbnf "${pkgdir}/usr/share/sculta/grammar/"
