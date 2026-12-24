@@ -5,7 +5,7 @@
 # rerun packaging/linux/scripts/generate-aur-bin.sh instead.
 
 pkgname=panasonic-posture-manager-bin
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc='Prebuilt posture management and screen orientation for convertible Linux 2-in-1 laptops'
 arch=('x86_64')
@@ -36,7 +36,7 @@ install="${pkgname}.install"
 
 _archive="panasonic-posture-manager-${pkgver}-1-x86_64.pkg.tar.zst"
 source=("${_archive}::https://github.com/adogecheems/panasonic-posture-manager/releases/download/v${pkgver}/${_archive}")
-sha256sums=('0d60e35b3dfea5efdf85df3205bd97af30416e8fe186fa3df791743270508f7a')
+sha256sums=('46ad37c80d7ad5466d948b077f34f2aff0cc52357109fd6752da92c82dfddd79')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_archive}" -C "${pkgdir}" usr
