@@ -1,6 +1,6 @@
 # Maintainer: Steve <steveast@github>
 pkgname=torflash-bin
-pkgver=1.11.1
+pkgver=1.11.2
 pkgrel=1
 pkgdesc="Search torrents, download and auto-copy to USB flash drive with FAT32 splitting"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=("TorFlash-${pkgver}::https://github.com/steveast/torflash/releases/downl
 # после сборки): взять из ассета TorFlash.sha256 или `makepkg -g`. raw-источники
 # привязаны к тегу v${pkgver} (неизменяемы), их хеши меняются только при правке
 # самих файлов. Значения ниже — для v1.10.0.
-sha256sums=('4838f8fc6954cc00dc8e0736bc93af93aae90eb8c50bbce877fc0047c096a6d9'
+sha256sums=('7e4c4f3237116e07a3b07155a2468cb719a2a292f0a11b54b896952547a40a1f'
             'a3663cd5165fe247e931278c4410e35fcfe8d2779a58c2888232a8c25cf3e19f'
             '8d43ee77ca723a2affb26bfd555a9f63f0c08e4d2b33bc35ea126dcd8261dd34'
             'e7ea7a293f421f2200bd96df58fa1834b070465378bcaca780a18633606e012c')
