@@ -1,29 +1,30 @@
 # Maintainer: Renan Biegelmeyer <renan.biegel@gmail.com>
 pkgname=pacman-notifier
-pkgver=0.3.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Pacman update notifier for the system tray (StatusNotifierItem)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/renanbs/pacman-notifier"
 license=('MIT')
 depends=('gcc-libs')
-makedepends=('cargo')
+makedepends=('rustup')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d1cf7f4ae82921eb9d47bdb8eedf8dba9db2a86d6dc89f00254c97b65f404fba')
+sha256sums=('33d670fc1535c1edd0fb11421bac47a4b702a7b8e0875f8c8616ded069a7ff87')
 
 prepare() {
   cd "$pkgname-$pkgver"
-  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+  rustup toolchain install 1.99.1 --profile minimal --component cargo 2>/dev/null || true
+  rustup run 1.99.1 cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "$pkgname-$pkgver"
-  cargo build --frozen --release
+  rustup run 1.99.1 cargo build --frozen --release
 }
 
 check() {
   cd "$pkgname-$pkgver"
-  cargo test --frozen --release
+  rustup run 1.99.1 cargo test --frozen --release
 }
 
 package() {
