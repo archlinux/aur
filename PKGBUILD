@@ -7,9 +7,11 @@ arch=(x86_64)
 url="https://github.com/SHORiN-KiWATA/chwd"
 license=(GPL-3.0-or-later)
 depends=('glibc' 'libgcc' 'pciutils' 'lua' 'pacman' 'libusb')
-makedepends=('git' 'cargo' 'lld' 'clang' 'llvm')
+makedepends=('git' 'cargo' 'clang')
 provides=('chwd' 'chwd-db')
 conflicts=('chwd' 'chwd-db')
+# lld, the default linker of rust, cannot read the LTO objects that gcc makes from wrapper.c
+options=(!lto)
 source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
@@ -30,15 +32,6 @@ prepare() {
 
 build() {
   cd "$srcdir/$pkgname"
-
-  # Compile with clang
-  export AR=llvm-ar
-  export CC=clang
-  export CXX=clang++
-  export NM=llvm-nm
-  export RANLIB=llvm-ranlib
-
-  export RUSTFLAGS="-Cembed-bitcode -C opt-level=3 -Ccodegen-units=1 -Clinker=clang -C link-arg=-flto -Clink-arg=-fuse-ld=/usr/bin/ld.lld"
 
   cd scripts/chwd-kernel
   cargo build --release --frozen

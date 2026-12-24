@@ -7,9 +7,7 @@ pkgbase = chwd-arch-git
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cargo
-	makedepends = lld
 	makedepends = clang
-	makedepends = llvm
 	depends = glibc
 	depends = libgcc
 	depends = pciutils
@@ -20,6 +18,7 @@ pkgbase = chwd-arch-git
 	provides = chwd-db
 	conflicts = chwd
 	conflicts = chwd-db
+	options = !lto
 	source = chwd-arch-git::git+https://github.com/SHORiN-KiWATA/chwd.git
 	sha256sums = SKIP
 
