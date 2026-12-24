@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=crypt-desktop-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI"
 arch=('x86_64' 'aarch64')
@@ -25,13 +25,13 @@ options=('!strip' '!debug')
 # Upstream serves the artifact from a content-addressed path, so the sha256 is the URL component:
 # _update_metadata() rewrites it from the release manifest on a version bump, updpkgsums re-derives
 # the checksum arrays from the payload, and prepare() rejects a payload whose version disagrees.
-_sha_x86_64=a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf
-_sha_aarch64=4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38
+_sha_x86_64=e511e3a23235f49c662185e90010396f155bcc816b795a837504cefd1bdd083d
+_sha_aarch64=4ba07f9cf01d220249f94b829fb7f5fb36feaf870b91963b6a422546ccb412c4
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://anoma.ly/release/crypt/files/${_sha_x86_64}/Crypt-linux-x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://anoma.ly/release/crypt/files/${_sha_aarch64}/Crypt-linux-arm64.deb")
-sha256sums_x86_64=('a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf')
-sha256sums_aarch64=('4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38')
+sha256sums_x86_64=('e511e3a23235f49c662185e90010396f155bcc816b795a837504cefd1bdd083d')
+sha256sums_aarch64=('4ba07f9cf01d220249f94b829fb7f5fb36feaf870b91963b6a422546ccb412c4')
 
 latestver() {
     curl -fsSL "https://anoma.ly/release/crypt/desktop/stable.json" | jq -r '.release.version'

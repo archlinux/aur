@@ -1,6 +1,6 @@
 pkgbase = crypt-desktop-bin
 	pkgdesc = Local-first desktop mail client for Gmail and IMAP, with a local mail server and web UI
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://anoma.ly/crypt/
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = crypt-desktop-bin
 	optdepends = vulkan-radeon: Vulkan driver for AMD GPUs
 	options = !strip
 	options = !debug
-	source_x86_64 = crypt-desktop-bin-0.3.1-x86_64.deb::https://anoma.ly/release/crypt/files/a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf/Crypt-linux-x64.deb
-	sha256sums_x86_64 = a3a5c820e4b96d64f42fd781f0b825e29f920c4d7913ace98cc7250936b58abf
-	source_aarch64 = crypt-desktop-bin-0.3.1-aarch64.deb::https://anoma.ly/release/crypt/files/4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38/Crypt-linux-arm64.deb
-	sha256sums_aarch64 = 4c7edb71f503ecb0b82596077284454e310e3fc069ff2a7a00e14484848fce38
+	source_x86_64 = crypt-desktop-bin-0.3.2-x86_64.deb::https://anoma.ly/release/crypt/files/e511e3a23235f49c662185e90010396f155bcc816b795a837504cefd1bdd083d/Crypt-linux-x64.deb
+	sha256sums_x86_64 = e511e3a23235f49c662185e90010396f155bcc816b795a837504cefd1bdd083d
+	source_aarch64 = crypt-desktop-bin-0.3.2-aarch64.deb::https://anoma.ly/release/crypt/files/4ba07f9cf01d220249f94b829fb7f5fb36feaf870b91963b6a422546ccb412c4/Crypt-linux-arm64.deb
+	sha256sums_aarch64 = 4ba07f9cf01d220249f94b829fb7f5fb36feaf870b91963b6a422546ccb412c4
 
 pkgname = crypt-desktop-bin
