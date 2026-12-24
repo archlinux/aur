@@ -1,6 +1,6 @@
 pkgbase = prettygit
 	pkgdesc = Lightweight, read-only Git TUI with interactive commit history, status and syntax-highlighted diffs
-	pkgver = 1.2.2
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/jonathanobino/prettygit
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = prettygit
 	provides = prettygit
 	options = !lto
 	options = !strip
-	source = prettygit-1.2.2.tgz::https://github.com/jonathanobino/prettygit/archive/v1.2.2.tar.gz
-	sha256sums = 4661a65d5f072a74cc70d6f3a117396663b6ded4766aed2e347da2c040afa15e
+	source = prettygit-1.3.0.tgz::https://github.com/jonathanobino/prettygit/archive/v1.3.0.tar.gz
+	sha256sums = c346b18dd6a79f1da8ab67b1939d0be66af427fd71f00e839f3e9f6e307b175b
 
 pkgname = prettygit
