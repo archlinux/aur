@@ -1,6 +1,6 @@
 pkgbase = optimize-images
 	pkgdesc = A command-line interface (CLI) utility written in pure Python to help you reduce the file size of images
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/victordomingos/optimize-images
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = optimize-images
 	optdepends = optimize-images-x
 	provides = optimize-images
 	conflicts = python-optimize-images
-	source = https://files.pythonhosted.org/packages/source/o/optimize_images/optimize_images-2.2.0.tar.gz
-	sha256sums = 8959acf36af7a425d010c5c5aaa354323ff4277a340bce33e5573e383578a20d
+	source = https://files.pythonhosted.org/packages/source/o/optimize_images/optimize_images-2.3.0.tar.gz
+	sha256sums = 11e9ebe8d07526bddfc5279b487707ad983d6a8d229ad614189cd6ee8e09e976
 
 pkgname = optimize-images
