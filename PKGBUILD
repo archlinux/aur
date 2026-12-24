@@ -7,7 +7,7 @@
 # https://github.com/danalec/ahk, and the archive is the one the CI builds
 # and smokes.
 pkgname=ahk
-pkgver=0.9.16
+pkgver=0.9.17
 pkgrel=1
 pkgdesc="An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('ahk')
 conflicts=('ahk-git')
 options=('!strip')
 source=("$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v$pkgver/$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz")
-sha256sums=('1ac0f58039bbb2e59fe5aa6bf8340be99e2a933b766e694d18e87f5ea799475a')
+sha256sums=('9dc1a50ae1059306a0be0be81f9c8c944ff33db93d049fb7fd8d6b0391a4481c')
 
 package() {
   cd "$pkgname-v$pkgver-x86_64-linux-gnu"
