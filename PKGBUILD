@@ -9,7 +9,7 @@ url="https://github.com/danehobrecht/shadowtube"
 license=('GPL')
 depends=("python>=3.7.3" "python-lxml" "python-stem" "python-pysocks" "python-requests" "python-cssselect" "yt-dlp" "torbrowser-launcher")
 source=("https://github.com/danehobrecht/shadowtube/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('80dcfc172a3850f9270ff61e973671e97c0de4bcb3fd93455d72940fc7453d53')
+sha256sums=('09974d5a150751879dedd8b239f719bf4d4d73d374db0e9f8bf22e6093da1dc7')
 
 package() {
 	cd "$srcdir/$pkgname-$pkgver"
