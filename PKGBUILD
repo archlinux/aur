@@ -1,8 +1,8 @@
 # openchamber-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.11.2 amd64 deb, resolved against core+extra 2026-12-23
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.12.0 amd64 deb, resolved against core+extra 2026-12-24
 pkgname=openchamber-desktop-bin
-pkgver=2.11.2
-pkgrel=2
+pkgver=2.12.0
+pkgrel=1
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -68,7 +68,7 @@ makedepends=('patchelf'
              'zstd')
 source=("OpenChamber-${pkgver}-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-${pkgver}-linux-amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v${pkgver}/LICENSE")
-sha256sums=('c8ccb681f4e1fa43eb616adbf4477824140c15d09cf6e7b1053cae69a95049a5'
+sha256sums=('f69fdbd949b9c8c688108133936e08f53e3b0ce6594f39b0c6fbd0a02065cfa8'
             '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
 prepare() {
     local deb="${srcdir}/OpenChamber-${pkgver}-linux-amd64.deb"
