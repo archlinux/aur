@@ -1,6 +1,6 @@
 pkgbase = caesium-image-compressor-git
 	pkgdesc = High-performance image compressor CLI written in Rust
-	pkgver = 1.4.0.r4.g47e7085
+	pkgver = 1.5.0.r2.g8b18716
 	pkgrel = 1
 	url = https://github.com/Lymphatus/caesium-clt
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = caesium-image-compressor-git
 	makedepends = git
 	makedepends = rust
 	makedepends = cargo
-	depends = gcc-libs
 	provides = caesiumclt
 	conflicts = caesiumclt
 	source = git+https://github.com/Lymphatus/caesium-clt.git
