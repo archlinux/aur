@@ -2,7 +2,7 @@
 
 _pkgname=passless
 pkgname="${_pkgname}"
-pkgver=0.33.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
@@ -49,9 +49,12 @@ check() {
     # Package checks run on the user's build host. Do not execute integration
     # targets or host-sensitive validation that can spawn external processes,
     # use DBus/system users, or interact with TPM/emulator state. Keep this in
-    # sync with the safe subset in tools/agent-validation/test-deterministic.sh.
+    # sync with the safe subset in tools/agent-validation/test-deterministic.sh, which also runs the
+    # tests that need swtpm.
     cargo test --frozen --workspace --all-features --lib --bins -- \
         --skip agent::prompt::dbus_tests \
+        --skip authenticator::pin_state_tests::a_blocked_tpm_pin_can_be_removed \
+        --skip authenticator::pin_state_tests::the_tpm_state_is_followed_and_reset \
         --skip tpm_portable_missing_parent_errors \
         --skip agent::browser::tests::test_cdp_pipes_drop_closes_fds \
         --skip agent::browser::tests::test_child_in_separate_process_group \
