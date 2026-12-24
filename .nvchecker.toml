@@ -1,0 +1,7 @@
+# Only vX.Y.Z releases count as program versions.
+["silkroad-linux-runtime-bin"]
+source = "github"
+github = "leylabuyuk/silkroad-linux-runtime"
+use_max_release = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
