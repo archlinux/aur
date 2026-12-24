@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=supercov-bin
-pkgver=5.2.11
+pkgver=5.2.12
 pkgrel=1
 pkgdesc="Code coverage for AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/supercov-cli-linux-x64-gnu-${pkgver}.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::${_dl}/supercov-cli-linux-arm64-gnu-${pkgver}.tgz")
-sha256sums_x86_64=('c916ffc75fe37577d029145bbf36ddab5de4f17d6ec38c47586b658062d2d5ae')
-sha256sums_aarch64=('26ac78e4fbea3e9a504140186e00aefbeffaab208725b2220429a104c6f35af3')
+sha256sums_x86_64=('9f313a20724ddbbf124162ac22ffb701441ecd767e480b3e5c1dacb49442dc5c')
+sha256sums_aarch64=('83403f1a61695573df3c78f3d42b3a339350f5ea48b92b3abd24cc6d5af9e968')
 
 package() {
   install -Dm755 "package/bin/supercov" "${pkgdir}/usr/bin/supercov"
