@@ -1,7 +1,7 @@
 pkgbase = wivrn-server-only
 	pkgdesc = A wireless Monado-based OpenXR runtime for standalone headsets. For those who only wants to compile the server
 	pkgver = 26.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/WiVRn/WiVRn
 	install = wivrn-server-only.install
 	arch = x86_64
