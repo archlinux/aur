@@ -1,0 +1,3 @@
+slimbook-hardware-quirks 1.2-1
+  - Initial release, built from upstream commit 38d06c3. Upstream has no tags.
+  - Split packages: slimbook-quirk-i8042-reset and slimbook-quirk-i8042-wakeup.

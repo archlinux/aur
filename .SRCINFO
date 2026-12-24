@@ -1,0 +1,21 @@
+pkgbase = slimbook-hardware-quirks
+	pkgdesc = Slimbook hardware quirks for the i8042 keyboard
+	pkgver = 1.2
+	pkgrel = 1
+	url = https://github.com/Slimbook-Team/slimbook-hardware-quirks
+	arch = any
+	license = GPL-2.0-or-later
+	makedepends = git
+	source = slimbook-hardware-quirks::git+https://github.com/Slimbook-Team/slimbook-hardware-quirks.git#commit=38d06c36c771b5e8ab3c197ce4b81790dfbb4650
+	sha256sums = SKIP
+
+pkgname = slimbook-quirk-i8042-reset
+	pkgdesc = Slimbook quirk: re-attach the keyboard after s2idle, fixes a stuck keyboard on resume
+	changelog = CHANGELOG
+	depends = sh
+	depends = systemd
+
+pkgname = slimbook-quirk-i8042-wakeup
+	pkgdesc = Slimbook quirk: do not let the keyboard wake the laptop, fixes spurious wake-ups
+	changelog = CHANGELOG
+	depends = systemd
