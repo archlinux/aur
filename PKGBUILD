@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-gt-git
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="YA-GT: spotting of a callsign, LoTW, QLog, and UDP decodes on a layered map. By Costantino Cerrotta, IC8TEM. (precompiled)"
 arch=('x86_64' 'aarch64')
