@@ -1,6 +1,6 @@
 pkgbase = python-tflite-runtime
 	pkgdesc = TensorFlow Lite Python bindings
-	pkgver = 2.22.0
+	pkgver = 2.22.1
 	pkgrel = 1
 	url = https://www.tensorflow.org/lite/
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = python-tflite-runtime
 	depends = libstdc++
 	depends = python
 	depends = python-numpy
-	source = tensorflow-2.22.0.tar.gz::https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.0.tar.gz
+	source = tensorflow-2.22.1.tar.gz::https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.1.tar.gz
 	source = __init__.py.in
 	source = test_tflite_runtime.py
-	sha256sums = 9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91
+	sha256sums = bab727610c4ba0b825d5d6d6b8c316fe18614dcaef3244394322f3a63968d607
 	sha256sums = 5b457e53d14aacc11589449f81fdb4f5c8e7b247e337600c790a91cc2752fd32
 	sha256sums = d0881a277480637bbb143b8ae1bb18bdffa3cb6667ef744c8e6cb121aa7e331a
 

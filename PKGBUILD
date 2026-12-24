@@ -4,7 +4,7 @@
 
 _pkgname=tflite-runtime
 pkgname=python-$_pkgname
-pkgver=2.22.0
+pkgver=2.22.1
 pkgrel=1
 pkgdesc='TensorFlow Lite Python bindings'
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=('cmake' 'ninja' 'pybind11' 'python-build' 'python-installer'
 source=("tensorflow-$pkgver.tar.gz::https://github.com/tensorflow/tensorflow/archive/refs/tags/v$pkgver.tar.gz"
         '__init__.py.in'
         'test_tflite_runtime.py')
-sha256sums=('9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91'
+sha256sums=('bab727610c4ba0b825d5d6d6b8c316fe18614dcaef3244394322f3a63968d607'
             '5b457e53d14aacc11589449f81fdb4f5c8e7b247e337600c790a91cc2752fd32'
             'd0881a277480637bbb143b8ae1bb18bdffa3cb6667ef744c8e6cb121aa7e331a')
 
