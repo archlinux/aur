@@ -19,12 +19,11 @@ prepare() {
     rm -rf _build
   fi
   mkdir _build
-  cd _build
-  cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX:PATH=/usr ..
 }
 
 build() {
   cd "$srcdir/$pkgname-$pkgver/_build"
+  cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX:PATH=/usr ..
   make
 }
 
