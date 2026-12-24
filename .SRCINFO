@@ -1,6 +1,6 @@
 pkgbase = solidcraft
 	pkgdesc = vibe coded clean-room reimplementation of Autodesk Fusion
-	pkgver = 0.69.0
+	pkgver = 0.71.0
 	pkgrel = 1
 	url = https://solidcraft.io
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = solidcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/tangency-labs/solidcraft/archive/refs/tags/v0.69.0/solidcraft-0.69.0.tar.gz
-	sha256sums = f22459aabf9d4ccb17652c289570e6954b9e69370555d820e1cfbacfbe157e41
+	source = https://github.com/tangency-labs/solidcraft/archive/refs/tags/v0.71.0/solidcraft-0.71.0.tar.gz
+	sha256sums = c141865c8b339cfceefccd7b58cdf4c24719c3638df46713f1f78b013f72a2a2
 
 pkgname = solidcraft
 	depends = glibc
