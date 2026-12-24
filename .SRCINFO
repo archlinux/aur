@@ -1,6 +1,6 @@
 pkgbase = mcpp-bin
 	pkgdesc = Modern C++ build & package management tool (prebuilt binary)
-	pkgver = 2026.12.22.3
+	pkgver = 2026.12.24.1
 	pkgrel = 1
 	url = https://github.com/mcpp-community/mcpp
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = mcpp-bin
 	conflicts = mcpp-m
 	conflicts = mcpp
 	options = !strip
-	source = mcpp-2026.12.22.3-openkal-bundle.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.22.3/mcpp-2026.12.22.3-openkal-bundle.tar.gz
+	source = mcpp-2026.12.24.1-openkal-bundle.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.24.1/mcpp-2026.12.24.1-openkal-bundle.tar.gz
 	source = mcpp.sh
-	sha256sums = 6f33aee6f8b2f0fcfcf155358bdfd9534cded9bbba485cf295db9182d56d16c3
+	sha256sums = 49051546d227ba4050ea210d83e9ce161c30fcccfe95d95abaebd46a32f2fa52
 	sha256sums = SKIP
 
 pkgname = mcpp-bin
