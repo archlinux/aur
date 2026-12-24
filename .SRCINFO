@@ -1,6 +1,6 @@
 pkgbase = 3utools-desktop-bin
 	pkgdesc = Apple Device Management Tool
-	pkgver = 9.05.007
+	pkgver = 9.06.009
 	pkgrel = 1
 	url = https://www.3u.com/
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = 3utools-desktop-bin
 	replaces = 3utools-bin
 	options = !debug
 	options = !strip
-	source = 3utools-desktop-bin-9.05.007.deb::https://dl.3u.com/update/v900/dl/linux/x64/com.3u.3utools_9.05.007_amd64.deb
-	sha256sums = fdd0e4cb6b9c1e30357dde7e058f8ccf620f8192a0795aa2abf94416958d7844
+	source = 3utools-desktop-bin-9.06.009.deb::https://dl.3u.com/update/v900/dl/linux/x64/com.3u.3utools_9.06.009_amd64.deb
+	sha256sums = 1eb4f61dcb0d74773218fa299d7a4794302fda7651a148b04cc2d601a90d6089
 
 pkgname = 3utools-desktop-bin

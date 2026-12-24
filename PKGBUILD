@@ -1,7 +1,7 @@
 # Maintainer: Ian Vidricksen <luftwafflez09 at gmail dot com>
 
 pkgname=3utools-desktop-bin
-pkgver=9.05.007
+pkgver=9.06.009
 pkgrel=1
 pkgdesc="Apple Device Management Tool"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!debug' '!strip')
 provides=("3utools")
 replaces=("3utools-bin")
 source=("${pkgname}-${pkgver}.deb::https://dl.3u.com/update/v900/dl/linux/x64/com.3u.3utools_${pkgver}_amd64.deb")
-sha256sums=("fdd0e4cb6b9c1e30357dde7e058f8ccf620f8192a0795aa2abf94416958d7844")
+sha256sums=("1eb4f61dcb0d74773218fa299d7a4794302fda7651a148b04cc2d601a90d6089")
 
 package() {
   # The .deb is automatically unpacked by makepkg, yielding data.tar.xz
