@@ -1,9 +1,9 @@
 # Maintainer: snowballons <snowballons@protonmail.com>
 pkgname=aurbreak-bin
 _pkgname=aurbreak
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
-pkgdesc="A very fast lightweight offline-first app for for browsing, searching, and inspecting packages from the Arch User Repository (AUR)"
+pkgdesc="A very fast lightweight offline-first app for browsing, searching, and inspecting packages from the Arch User Repository (AUR)"
 arch=('x86_64')
 url="https://github.com/snowballons/AURbreak"
 license=('GPL-3.0-or-later')
@@ -16,7 +16,7 @@ optdepends=(
 provides=('aurbreak' 'browse-arch')
 conflicts=('aurbreak')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('ccd65b7e258efb0d7ee64e700eb572bb75292eb9adbbbbf88937591d2282b5de')
+sha256sums=('9bea87c2aaa2a6bfa667422095929ac48a4706e3f25cb961a4d8ad2b3caa665f')
 
 package() {
     cd "${srcdir}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu"

@@ -1,6 +1,6 @@
 pkgbase = aurbreak-bin
-	pkgdesc = A very fast lightweight offline-first app for for browsing, searching, and inspecting packages from the Arch User Repository (AUR)
-	pkgver = 0.1.4
+	pkgdesc = A very fast lightweight offline-first app for browsing, searching, and inspecting packages from the Arch User Repository (AUR)
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/snowballons/AURbreak
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = aurbreak-bin
 	provides = aurbreak
 	provides = browse-arch
 	conflicts = aurbreak
-	source = aurbreak-0.1.4-x86_64.tar.gz::https://github.com/snowballons/AURbreak/releases/download/v0.1.4/aurbreak-v0.1.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = ccd65b7e258efb0d7ee64e700eb572bb75292eb9adbbbbf88937591d2282b5de
+	source = aurbreak-0.1.5-x86_64.tar.gz::https://github.com/snowballons/AURbreak/releases/download/v0.1.5/aurbreak-v0.1.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 9bea87c2aaa2a6bfa667422095929ac48a4706e3f25cb961a4d8ad2b3caa665f
 
 pkgname = aurbreak-bin
