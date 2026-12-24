@@ -1,6 +1,6 @@
 pkgbase = trae-cn-ide
 	pkgdesc = AI-powered IDE by ByteDance (Chinese Domestic Version)
-	pkgver = 2.3.119685
+	pkgver = 2.3.124243
 	pkgrel = 1
 	url = https://www.trae.cn/
 	install = trae-cn-ide.install
@@ -44,9 +44,9 @@ pkgbase = trae-cn-ide
 	b2sums = 76f6c7314b54df40d7677113f44f4fc68d3037b50d43bedfa2b99d56d5729abdf3203b1b157e31608d41aa186e6aeadaa73584c15272da84e217af529414f0cb
 	b2sums = ca29c96db36b0a49dd29fb935ec277da4953e049fd654fd02b657f87e6f895475943812b97c8b1db78f1dd1566d0dd74a27f52bb65a39f00b40197ec8b80a5b5
 	b2sums = e525aa5b5ea1e517be23444879caa2acb93cb00451c5876b6c5b612975fe748733a62266a6fcd5fba8a2c0ee073496b398dc17aeaa9b51ff6cca737cb9ab09f0
-	source_x86_64 = Trae_CN-linux-x64-2.3.119685-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.119685/linux/TRAE_CN-linux-x64.tar.gz
-	b2sums_x86_64 = f034da7b077e332afaaea534918b5dcf8bb443e0a4b4d1a9fd234c112229a5fa1b0e1ef205e482b4944578c89e4d83c953f77a84d86688e8124a01cef023512e
-	source_aarch64 = Trae_CN-linux-arm64-2.3.119685-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.119685/linux/TRAE_CN-linux-arm64.tar.gz
-	b2sums_aarch64 = 456583669e659af9dd7447c66392f5c9d62c33e91dbc3fb03beeb1b914e2f6b9f133c3ba444eab8ea0928116f40fbd682ee1d2689f6a64d60c4be898c8a2c037
+	source_x86_64 = Trae_CN-linux-x64-2.3.124243-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.124243/linux/TRAE_CN-linux-x64.tar.gz
+	b2sums_x86_64 = 581d2cd9b746edab4c0560ea8531f843e4ad67f33447a9f777fbb108ce171eab65209792a4756190c53617ceffc91f944af210342ad45a537f6abf1c4e46f90e
+	source_aarch64 = Trae_CN-linux-arm64-2.3.124243-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.124243/linux/TRAE_CN-linux-arm64.tar.gz
+	b2sums_aarch64 = dd71014fa074bccddba909b9504e6c1d5633d9154bd30c10d9406afece824d845dced3362a01814c9e5d7d2434607723e09ac18169da122ac6a916b9afa7acaa
 
 pkgname = trae-cn-ide
