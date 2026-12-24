@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wado-bin
-pkgver=0.0.56
+pkgver=0.0.57
 pkgrel=1
 pkgdesc="Wado programming language"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wado-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wado-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a32eaa5ef5f4f0f7bbb7065bd932fc4fd290d0945e7f6bc358cb9a55f5d6fb18')
-sha256sums_aarch64=('f6006d12270c27040e221e9fa973cefa0fc5f80695b35097b2f58ea7654d732f')
+sha256sums_x86_64=('496cc9446e5893471118a1e22522052c65e2061b30db145bb79189e526b8a624')
+sha256sums_aarch64=('761783783b597ef83e980005c4e0482edef17608e32e5ce9aa04d22e309d78da')
 
 package() {
   local _dir
