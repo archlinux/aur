@@ -3,7 +3,7 @@
 # Contributor: Steven Terwindt <git@sbbh.cloud>
 
 pkgname='statemate-bin'
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Declarative system configuration management'
 url='https://github.com/subbeh/statemate'
@@ -13,10 +13,10 @@ provides=('statemate')
 conflicts=('statemate')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/subbeh/statemate/releases/download/v${pkgver}/statemate_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('b26f7c17ab59a2319f38bdc59180396ae655effeeca533abcd1809478e04603f')
+sha256sums_aarch64=('ab95acb79bb2e18203cbc27423e4878b8857e6dc7818b41c1c9221d29522ee89')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/subbeh/statemate/releases/download/v${pkgver}/statemate_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e58c701e6feccb76dd1c20d0efbcfb68602d09cac2f685009e29838d17718eb9')
+sha256sums_x86_64=('16318b76936c91bebbb6216f481a008a3004c2e35db3245a169120bb70b446dc')
 
 package() {
   install -Dm755 mate "${pkgdir}/usr/bin/mate"
