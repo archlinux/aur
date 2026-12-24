@@ -1,7 +1,7 @@
 # Maintainer: "Amhairghin" Oscar Garcia Amor (https://ogarcia.me)
 
 pkgname=pigoune
-pkgver=3.6.4
+pkgver=4.1.0
 pkgrel=1
 pkgdesc='All your graphic assets, organized and within reach'
 arch=('aarch64' 'x86_64')
@@ -11,7 +11,7 @@ depends=('libadwaita' 'gtksourceview5')
 makedepends=('blueprint-compiler' 'git' 'meson' 'rust')
 options=('!lto')
 source=("${pkgname}::git+https://github.com/Gor3pig/${pkgname}.git#tag=v${pkgver}")
-b2sums=('626d3bfbd715a0b126a7a78aef6ba4fe6b24d4e06ca6aa40392db1e9966bf9a310aa57383e5597eba6eaf86a27ac7734eec2395e3d0c75e214f93a015842d218')
+b2sums=('a17732bc313f498b2151d7a4d82c4778ad474c11cee984080ede78385ed6942f4bfb02f2629c1460bd817b8b103799798ed3c149a97cf92c21bd0cf5e99ffd23')
 
 build() {
   arch-meson "${pkgname}" build
