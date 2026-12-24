@@ -3,7 +3,7 @@
 _basename=bashman
 _prefix=cargo
 pkgname=${_basename}-bin
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 pkgdesc="Cargo plugin that helps you generate BASH completions and/or MAN pages for your Rust apps using metadata from your projects' Cargo.toml manifests"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('tar')
 depends=('glibc' 'gcc-libs')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_prefix}-${_basename}_${pkgver}-${pkgrel}_amd64.deb")
-sha256sums_x86_64=('929d56677992d964d63d3571890f17b7f0cfd27a8e895c9b41ba5965ec1c5f02')
+sha256sums_x86_64=('55a6323cc5b1c97c28ff060041b8e183d6821160a889c0c5c0deee34f7ed7e6b')
 
 package() {
     cd "${pkgdir}"

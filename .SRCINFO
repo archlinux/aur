@@ -1,6 +1,6 @@
 pkgbase = bashman-bin
 	pkgdesc = Cargo plugin that helps you generate BASH completions and/or MAN pages for your Rust apps using metadata from your projects' Cargo.toml manifests
-	pkgver = 0.10.3
+	pkgver = 0.10.4
 	pkgrel = 1
 	url = https://github.com/Blobfolio/bashman
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = bashman-bin
 	depends = gcc-libs
 	provides = cargo-bashman
 	conflicts = bashman
-	source_x86_64 = https://github.com/Blobfolio/bashman/releases/download/v0.10.3/cargo-bashman_0.10.3-1_amd64.deb
-	sha256sums_x86_64 = 929d56677992d964d63d3571890f17b7f0cfd27a8e895c9b41ba5965ec1c5f02
+	source_x86_64 = https://github.com/Blobfolio/bashman/releases/download/v0.10.4/cargo-bashman_0.10.4-1_amd64.deb
+	sha256sums_x86_64 = 55a6323cc5b1c97c28ff060041b8e183d6821160a889c0c5c0deee34f7ed7e6b
 
 pkgname = bashman-bin
