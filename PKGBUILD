@@ -2,7 +2,7 @@
 
 pkgname=python-kicad-mcp-pro
 _name=${pkgname#python-}
-pkgver=4.37.1
+pkgver=4.38.0
 pkgrel=1
 pkgdesc="A Model Context Protocol server for KiCad EDA workflows"
 provides=(${pkgname})
@@ -67,7 +67,7 @@ optdepends=(
 )
 license=('AGPL-3.0-only')
 source=("${_name}::git+${url}.git#tag=mcp-server-v$pkgver")
-sha256sums=('38d242538ab0a827fdd8fbd2abbd6f641cebf2c238b3c8c639ae0440d623563e')
+sha256sums=('4308ca24eceb1b0728c54f02cffa374bd1dd16ad83b19489f48b7410f5b2ae91')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
