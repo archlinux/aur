@@ -2,7 +2,7 @@
 
 _name=pyfamsa
 pkgname=python-${_name}
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Cython bindings and Python interface to FAMSA, an algorithm for ultra-scale multiple sequence alignments"
 url="https://github.com/althonos/pyfamsa"
@@ -12,7 +12,7 @@ groups=()
 depends=('python' 'python-scoring-matrices')
 makedepends=('cython' 'python-build' 'python-installer' 'cmake' 'ninja' 'python-scikit-build-core')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=(5b1f3b60a319d5a5c92911cccec7ad7d506799aecac0926fecba4da370cf9b3d)
+sha256sums=(ce002636701171117837fdce25377dcbc12b64eee6bf8c4b0609a5537ddf5731)
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
