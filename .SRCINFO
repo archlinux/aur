@@ -1,0 +1,25 @@
+pkgbase = python-faster-coco-eval
+	pkgdesc = C++ implementation of COCO detection and segmentation metrics
+	pkgver = 1.8.1
+	pkgrel = 1
+	url = https://github.com/MiXaiLL76/faster_coco_eval
+	arch = x86_64
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-parameterized
+	checkdepends = python-pytest-cov
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = cython
+	makedepends = pybind11
+	makedepends = python-numpy
+	depends = python
+	depends = python-numpy
+	depends = libstdc++
+	depends = glibc
+	source = python-faster-coco-eval-a6b49d9e4d46a28110b05f7cb99f057f28a6d7d2.tar.gz::https://github.com/MiXaiLL76/faster_coco_eval/archive/a6b49d9e4d46a28110b05f7cb99f057f28a6d7d2.tar.gz
+	sha256sums = a334b50e3892f97beaf5982d437ec21729c3753eba0a11840da098d5692fa8e9
+
+pkgname = python-faster-coco-eval
