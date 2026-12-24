@@ -7,7 +7,7 @@ pkgname=("${pkgbase}"
          "obs-plugin-${pkgbase}")
 epoch=2
 pkgver=B7
-pkgrel=8
+pkgrel=9
 pkgdesc="An extremely low latency KVMFR (KVM FrameRelay) implementation for guests with VGA PCI Passthrough"
 url="https://looking-glass.io/"
 arch=('x86_64')
@@ -50,7 +50,7 @@ build() {
 
 package_looking-glass() {
 	pkgdesc="A client application for accessing the LookingGlass IVSHMEM device of a VM"
-	depends=('binutils' 'fontconfig' 'gcc-libs' 'glibc' 'gmp' 'hicolor-icon-theme'
+	depends=('binutils' 'fontconfig' 'glibc' 'gmp' 'hicolor-icon-theme' 'libgcc'
 	         'libegl' 'libgl' 'libpipewire' 'libpulse' 'libsamplerate' 'libx11'
 	         'libxcursor' 'libxfixes' 'libxi' 'libxinerama' 'libxkbcommon' 'libxpresent'
 	         'libxss' 'nettle' 'wayland' 'zlib' 'zstd')
@@ -72,7 +72,7 @@ package_looking-glass-module-dkms() {
 
 #package_looking-glass-host() {
 #	pkgdesc="Linux host application for pushing frame data to the LookingGlass IVSHMEM device"
-#	depends=('binutils' 'gcc-libs' 'glib2' 'glibc'
+#	depends=('binutils' 'glib2' 'glibc' 'libgcc'
 #	         'libpipewire' 'libxcb' 'zlib' 'zstd')
 #	install="host.install"
 #
