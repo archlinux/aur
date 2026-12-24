@@ -41,7 +41,7 @@ pkgbase = ego-lite-bin
 	options = !debug
 	options = !lto
 	options = !emptydirs
-	source = ego-lite-stable-0.6.6.20-1.x86_64.rpm
+	source = ego-lite-stable-0.6.6.20-1.x86_64.rpm::https://drive.usercontent.google.com/download?id=1pPHaSjE_oBheY9brM7azxIC8boeFbkje&export=download&confirm=t
 	sha256sums = 46adf7eccbb155c718f5c4da1ea2d66913ed413011565139af7601af5d79d0b0
 
 pkgname = ego-lite-bin

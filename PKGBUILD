@@ -44,7 +44,8 @@ optdepends=(
   'qt5-base: Qt5 file dialog shim'
 )
 options=('!strip' '!debug' '!lto' '!emptydirs')
-source=("ego-lite-stable-${pkgver}-1.${CARCH}.rpm")
+_drive_id=1pPHaSjE_oBheY9brM7azxIC8boeFbkje
+source=("ego-lite-stable-${pkgver}-1.${CARCH}.rpm::https://drive.usercontent.google.com/download?id=${_drive_id}&export=download&confirm=t")
 sha256sums=('46adf7eccbb155c718f5c4da1ea2d66913ed413011565139af7601af5d79d0b0')
 
 package() {
