@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=nemo-speech-cpu-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Native speech recognition, synthesis, and translation with CPU support'
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ conflicts=('nemo-speech')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/nemo-speech-${pkgver}-linux-x86_64-cpu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/nemo-speech-${pkgver}-linux-aarch64-cpu.tar.gz")
-sha256sums_x86_64=('3613e32436ed8a760b6faafdb70121c53fe2a39341df33182fd946685d712e68')
-sha256sums_aarch64=('8d419001d733b0bda8611b38be3f4db13df2efe01d7f56c9be75f140877afdb5')
+sha256sums_x86_64=('1cb7836283671914dc3148dba30ddf56a213a02309db26441856643fa4e82739')
+sha256sums_aarch64=('e8d6b3bf345ff29b2d635429782db5dc1fd47ff54161ec0b1014f9ec26ff7996')
 
 package() {
 	# Keep the upstream layout and private libraries together for relative RPATHs.
