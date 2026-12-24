@@ -5,7 +5,7 @@ _pkgname=numr
 pkgname=${_pkgname}-bin
 pkgdesc="A text calculator for natural language expressions with a vim-style TUI"
 
-pkgver=0.11.1
+pkgver=0.11.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -33,8 +33,8 @@ sha256sums=('7851847b55641a91669dd13de53acadab3c574d7ae2161247942ca0a2ed84044'
             '3c7df587f68df2d1d9a4731f5f6d7081395c4c2299db62db2311f75628ead20a'
             'b482cc658077327484af6eda7d096e79614371f2015210d57f808c8a42b97a2f'
             'd606ed9e171d1b6c0fc38573e5509c4b70d9df40c8a736c78455382c7559ea2b')
-sha256sums_x86_64=('8c0157df7087b9403f6f0f0710be6f7c799ae5b888b6d1ffe7f481d2ca6d0142')
-sha256sums_aarch64=('086da8cd1bb30bb0bfb561551687c3cd86cece07fc652ffd4fed9048c43bd655')
+sha256sums_x86_64=('56fcb9e6f59fab203ab084eeeee346e13c400fa47e74ffcd7c23f49cc3886182')
+sha256sums_aarch64=('ccff749d1f5dcd66e9ed70ab0e873d2af3dc261ee59064987ee0adcd8b8de4f2')
 
 
 package() {
