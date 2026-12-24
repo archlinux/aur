@@ -2,7 +2,7 @@
 
 _pkgname=iventoy
 pkgname="${_pkgname}-bin"
-pkgver=1.0.52
+pkgver=1.0.53
 pkgrel=1
 pkgdesc="An enhanced version of the PXE server"
 arch=("x86_64" "aarch64")
@@ -19,8 +19,8 @@ source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/ventoy
 sha256sums=('ef27beecddc5a9650194e8b033ae0b3172f29a9bf352cfff079a61ece86a3263'
             '7d0c73aa37f35ec8b8ab2b32ba415b3efed0e1f1a677f64f64349f102d173562'
             '4f2180dc7afdeebf062bc6cbf8186c652394196cd264608a314a196c4ece809c')
-sha256sums_x86_64=('871c32c51c7bd885cd43b73f3649a878d143d93766f5e7debb2f237c3609c03b')
-sha256sums_aarch64=('1c71743cbd358429b16aca16129c093f675bb3bf86ddc771d98116a1bdf670b4')
+sha256sums_x86_64=('e1b7c8d71116ced2ece32769d08e2c11174ca266056c99e5c274622bf4f47f68')
+sha256sums_aarch64=('27d3818607a50630e65f0287124213f68c82af97606d86a9ebaf295dbe5e9750')
 options=(!strip)
 
 prepare() {
