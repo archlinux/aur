@@ -3,15 +3,19 @@
 _pkgname=BB_Launcher
 pkgname=${_pkgname,,}
 pkgver=16.13
-pkgrel=1
+pkgrel=2
 pkgdesc='Dedicated launcher/mod manager combo app for Bloodborne on shadPS4'
 url="https://github.com/rainmakerv3/$_pkgname"
 license=(GPL-3.0-or-later)
 arch=(x86_64)
-depends=(crypto++
-         gcc-libs
+depends=(bzip2
+         crypto++
+         fmt
          glibc
          hicolor-icon-theme
+         libgcc
+         libstdc++
+         lz4
          pugixml
          qt6-base
          qt6-webengine
@@ -20,7 +24,6 @@ depends=(crypto++
          zlib)
 makedepends=(git
              cmake
-             fmt
              qt6-webview
              toml11
              vulkan-headers
