@@ -1,6 +1,6 @@
 pkgbase = glint-viewer-git
 	pkgdesc = Minimal, fast image viewer with SVG support
-	pkgver = 1.2.0.r0.g1c008e2
+	pkgver = 1.2.0.r2.g6128875
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/glint
 	arch = x86_64
@@ -24,6 +24,8 @@ pkgbase = glint-viewer-git
 	conflicts = glint-viewer
 	conflicts = glint
 	source = glint::git+https://git.arch-box.net/LukasVH/glint.git
+	source = framr::git+https://git.arch-box.net/LukasVH/framr.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = glint-viewer-git
