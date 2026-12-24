@@ -1,0 +1,31 @@
+pkgbase = unipack-git
+	pkgdesc = Unified terminal UI for pip, npm, bun, cargo, brew, apt, pacman, AUR, rpm, flatpak, and snap (git version)
+	pkgver = 0.1.5.r0.gf14f7c5
+	pkgrel = 1
+	url = https://github.com/firstp1ck/unipack
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = python: pip support
+	optdepends = python-pip: pip packages
+	optdepends = nodejs: npm packages
+	optdepends = bun: Bun package manager
+	optdepends = rust: cargo / rustup-installed crates
+	optdepends = pacman: Arch official packages
+	optdepends = yay: AUR packages
+	optdepends = paru: AUR packages
+	optdepends = flatpak: Flatpak applications
+	optdepends = snapd: snap packages
+	optdepends = dpkg: Debian/Ubuntu style packages (apt)
+	optdepends = rpm: RPM-based distributions
+	provides = unipack
+	conflicts = unipack
+	conflicts = unipack-bin
+	source = unipack::git+https://github.com/firstp1ck/unipack.git#branch=main
+	sha256sums = SKIP
+
+pkgname = unipack-git
