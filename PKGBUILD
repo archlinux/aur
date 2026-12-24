@@ -9,7 +9,7 @@ pkgver=1.2.4
 pkgrel=1
 pkgdesc='Offline TOTP/HOTP authenticator with an encrypted local vault (prebuilt)'
 arch=('x86_64')
-url='https://arsu.amad3v.workers.dev'
+url='https://amad3v.github.io/arsu/'
 # The sources: the signed tags and the release downloads.
 _repo='https://github.com/amad3v/arsu'
 license=('MIT')
