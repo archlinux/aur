@@ -50,6 +50,12 @@ dialog everywhere.
 The shell itself writes only ~/.config/aether/. It never edits
 ~/.config/hypr; `aether hypr install` is the one command that does.
 
+== Optional: matching Aether companions ==
+
+For a more consistent desktop, optionally install:
+    aether-sddm-git              matching SDDM login theme
+    Firefox UI (aetherfox):      https://github.com/clague/aetherfox
+
 Optional extras:
     hyprmoncfg                   saved monitor layouts (Display page)
     bluez                        Bluetooth and the pairing agent

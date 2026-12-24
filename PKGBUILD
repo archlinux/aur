@@ -1,4 +1,4 @@
-# Maintainer: Aether <https://github.com/clague/aether-shell/issues>
+# Maintainer: clague <93119153+clague@users.noreply.github.com>
 
 pkgname=aether-shell-git
 _pkgname=aether-shell
@@ -25,7 +25,6 @@ depends=(
     'ffmpeg'
     'grim'
     'slurp'
-    'swappy'
     'wl-clipboard'
     'gpu-screen-recorder'
     'dart-sass'
@@ -78,6 +77,11 @@ optdepends=(
     'xdg-desktop-portal-hyprland: screen sharing and file pickers'
     'python-playwright: web search/read tools in the AI assistant (then run playwright install chromium)'
     'ttf-rubik-vf: alternative UI font for older configs'
+    'swappy: fallback editor when the shell is not running'
+    'tesseract: text recognition in the screenshot editor'
+    'tesseract-data-eng: English text recognition'
+    'tesseract-data-chi_sim: Simplified Chinese text recognition'
+    'aether-sddm-git: optional matching SDDM login theme'
 )
 makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools')
 provides=('aether-shell')
