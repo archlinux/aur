@@ -1,6 +1,6 @@
 pkgbase = agildodock
 	pkgdesc = Liquid Glass dock and integrated macOS-style top bar for Wayland (KDE Plasma / Hyprland)
-	pkgver = 2.3.3
+	pkgver = 2.3.4
 	pkgrel = 1
 	url = https://github.com/juglesbass/AgildoDockCpp_Wayland
 	install = agildodock.install
@@ -35,7 +35,7 @@ pkgbase = agildodock
 	optdepends = kde-cli-tools: optional fallback for Terminal=true .desktop entries
 	optdepends = agildomonitor: quick-launch full system monitor from the top bar hardware popup
 	optdepends = agildowin: Hyprland Game Mode, Zen Mode, and unified LIFO minimization sync
-	source = AgildoDockCpp_Wayland-2.3.3.tar.gz::https://github.com/juglesbass/AgildoDockCpp_Wayland/archive/refs/tags/v2.3.3.tar.gz
-	sha256sums = d878708c696721f341d58bf57552ec69cf050fea77dc2e917979300d05038d4c
+	source = AgildoDockCpp_Wayland-2.3.4.tar.gz::https://github.com/juglesbass/AgildoDockCpp_Wayland/archive/refs/tags/v2.3.4.tar.gz
+	sha256sums = ca716ed4fdc2b539ae3f29f40ac203e2eb145339a16726f6fa1503291927ea9d
 
 pkgname = agildodock
