@@ -1,0 +1,16 @@
+pkgbase = python-blackboxprotobuf
+	pkgdesc = Decode arbitrary protobuf messages without a .proto definition
+	pkgver = 1.0.1
+	pkgrel = 2
+	url = https://github.com/ydkhatri/blackboxprotobuf
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	depends = python-protobuf
+	source = blackboxprotobuf-1.0.1.tar.gz::https://files.pythonhosted.org/packages/a5/39/d6a88c629f525113072625a6f8a15b4c5d17c17b47da3a208c6b1a1b23ce/blackboxprotobuf-1.0.1.tar.gz
+	sha512sums = 2ae4a20d394cc220b57d42389cb561f30698cfaa5a49f9baaa8cca32acebf56dc06b4688114886077ac62dfc25bd2f84a0c8f4e8148e0b48238dd735dccf98bc
+
+pkgname = python-blackboxprotobuf
