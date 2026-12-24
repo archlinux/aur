@@ -1,6 +1,6 @@
 pkgbase = fyi-bin
 	pkgdesc = A dead-simple CLI status message printer for use in BASH scripts, etc
-	pkgver = 2.8.0
+	pkgver = 2.8.1
 	pkgrel = 1
 	url = https://github.com/Blobfolio/fyi
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = fyi-bin
 	depends = gcc-libs
 	provides = fyi
 	conflicts = fyi
-	source_x86_64 = https://github.com/Blobfolio/fyi/releases/download/v2.8.0/fyi_2.8.0-1_amd64.deb
-	sha256sums_x86_64 = 6dfe483f3dc9181d337f2992e90dfa9ba9fc395b63c04720cd4f3e31b1dfa082
+	source_x86_64 = https://github.com/Blobfolio/fyi/releases/download/v2.8.1/fyi_2.8.1-1_amd64.deb
+	sha256sums_x86_64 = e5401bd4bf160d5a5ba82f5f8ffc056669fabc7357570aa4498850e781d9ef36
 
 pkgname = fyi-bin
