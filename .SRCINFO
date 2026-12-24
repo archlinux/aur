@@ -1,13 +1,13 @@
 pkgbase = customasm
 	pkgdesc = An assembler for custom, user-defined instruction sets
 	pkgver = 0.14.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/hlorenzi/customasm
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	source = customasm-0.14.2.tar.gz::https://static.crates.io/crates/customasm/customasm-0.14.2.crate
 	sha256sums = 45c0b354ec4af9c136ad37bdb122ecde26c04bf14ecc3956555692428f46a83d
 
