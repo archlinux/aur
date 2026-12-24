@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=anime-games-launcher
-pkgver=2.3.1
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="Universal linux launcher for anime games"
 arch=('x86_64')
@@ -14,8 +14,8 @@ optdepends=(
 	 'mangohud: FPS Overlay'
 	 'gamescope: Micro-Compositor'
 	 'gamemode: CPU Scaling Control')
-source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('935bd260849e8faab653e8e5557ff4ca97e6369edb317ae52ef9ae98df797f47')
+source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('440a59d879a78ea51e1b55658a96865c03d22f46e2203d5a2c51cbdbd633184e')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = anime-games-launcher
 	pkgdesc = Universal linux launcher for anime games
-	pkgver = 2.3.1
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/an-anime-team/anime-games-launcher
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = anime-games-launcher
 	optdepends = mangohud: FPS Overlay
 	optdepends = gamescope: Micro-Compositor
 	optdepends = gamemode: CPU Scaling Control
-	source = https://github.com/an-anime-team/anime-games-launcher/archive/refs/tags/v2.3.1.tar.gz
-	sha256sums = 935bd260849e8faab653e8e5557ff4ca97e6369edb317ae52ef9ae98df797f47
+	source = anime-games-launcher-2.4.0.tar.gz::https://github.com/an-anime-team/anime-games-launcher/archive/refs/tags/v2.4.0.tar.gz
+	sha256sums = 440a59d879a78ea51e1b55658a96865c03d22f46e2203d5a2c51cbdbd633184e
 
 pkgname = anime-games-launcher
