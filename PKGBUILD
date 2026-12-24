@@ -2,7 +2,7 @@
 # Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=telegram-drive
-pkgver=4.7.0
+pkgver=4.7.2
 pkgrel=1
 pkgdesc="Turn your Telegram account into an unlimited, secure cloud storage drive"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ conflicts=('telegram-drive-appimage')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/caamer20/Telegram-Drive/archive/refs/tags/v${pkgver}.tar.gz")
 # codeload распаковывает архив в каталог с именем репозитория
 _src="Telegram-Drive-${pkgver}" 
-sha256sums=('65355ccbb3d71edec30134f7269b96807e3fcd9d894d25b5efa3965a4d64c7c2')
+sha256sums=('b1831ecb42990ba8914f5faf4e153d3433ddfe0984fb131f55e505f6dddd2f6c')
 
 build() {
     cd "${srcdir}/${_src}/app"
