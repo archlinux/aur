@@ -1,6 +1,6 @@
 pkgbase = craft-anything-nightly-bin
 	pkgdesc = Craft Anything creative suite tool - upstream nightly binary
-	pkgver = 0.7.0.nightly.20261223.51277066909.1.g1b08a293b855
+	pkgver = 0.7.0.nightly.20261224.51536957789.1.g0d5728734dd4
 	pkgrel = 1
 	url = https://github.com/storytold/craft-anything
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = craft-anything-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/craft-anything/releases/download/v0.7.0-nightly.20261223.51277066909.1.g1b08a293b855/craft-anything-0.7.0-nightly.20261223.51277066909.1.g1b08a293b855-linux-x86_64-nightly.tar.gz
-	sha256sums = 16a18cfd2720494f0b5391e9447885de9ff2335978ecf20c14dd61563c42092d
+	source = https://github.com/storytold/craft-anything/releases/download/v0.7.0-nightly.20261224.51536957789.1.g0d5728734dd4/craft-anything-0.7.0-nightly.20261224.51536957789.1.g0d5728734dd4-linux-x86_64-nightly.tar.gz
+	sha256sums = d65891df1d8c25eabbda88f9d0990bcd81b88358283ac46c4fd910d436a8d210
 
 pkgname = craft-anything-nightly-bin
