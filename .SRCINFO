@@ -1,13 +1,14 @@
 pkgbase = ima2-gen
 	pkgdesc = Local OAuth image generation studio for GPT Image 2 workflows
 	pkgver = 3.26.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://lidge-jun.github.io/ima2-gen/
 	arch = x86_64
 	license = MIT
 	makedepends = npm
 	depends = nodejs>=20
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = ncurses
 	optdepends = python: ComfyUI bridge support

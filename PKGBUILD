@@ -2,12 +2,12 @@
 
 pkgname=ima2-gen
 pkgver=3.26.10
-pkgrel=1
+pkgrel=2
 pkgdesc='Local OAuth image generation studio for GPT Image 2 workflows'
 arch=('x86_64')
 url='https://lidge-jun.github.io/ima2-gen/'
 license=('MIT')
-depends=('nodejs>=20' 'gcc-libs' 'glibc' 'ncurses')
+depends=('nodejs>=20' 'libgcc' 'libstdc++' 'glibc' 'ncurses')
 makedepends=('npm')
 optdepends=(
   'python: ComfyUI bridge support'
