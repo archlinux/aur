@@ -1,7 +1,7 @@
 # Maintainer: Laurent Carlier <lcarlier@archlinux.org>
 
 pkgname=jnext
-pkgver=1.5.19
+pkgver=1.5.46
 pkgrel=1
 pkgdesc="A ZX Spectrum Next emulator using VHDL sources as a reference"
 arch=('x86_64')
@@ -12,7 +12,7 @@ url="https://github.com/jorgegv/jnext"
 license=('GPL-3.0-only')
 options=()
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('28d621b85a56ef5b01551937a9250971512676265000ff86ac222a8956855714')
+sha256sums=('c87a02413d7c4c356a7dd6ccf7d2aca803336d529b65b9e5266efc128795b966')
 
 prepare() {
   cd $pkgname-$pkgver/third_party/
