@@ -1,7 +1,7 @@
 # Maintainer: Renan Biegelmeyer <renan.biegel@gmail.com>
 pkgname=pacman-notifier
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Pacman update notifier for the system tray (StatusNotifierItem)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/renanbs/pacman-notifier"
