@@ -1,0 +1,22 @@
+post_install() {
+  cat <<'EOF'
+Aether SDDM theme installed to /usr/share/sddm/themes/aether.
+
+Pick one way to select it:
+  1. KDE System Settings -> Login Screen (SDDM) -> Aether SDDM.
+     Then run: aether-sddm-setup --no-sddm-config
+  2. Run as your desktop user: aether-sddm-setup
+     This writes /etc/sddm.conf.d/zz-aether.conf, configures Aether's theme/wallpaper
+     postHooks, and runs the first scheme/wallpaper/avatar sync.
+
+Either way the postHook + sync are done by aether-sddm-setup.
+
+WARNING: zz-aether.conf takes precedence over KDE's login screen config. If you select
+the theme in KDE and later change it there, the change may appear to have no effect
+while zz-aether.conf exists (delete that file to let KDE manage the selection).
+EOF
+}
+
+post_upgrade() {
+  post_install
+}

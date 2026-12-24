@@ -1,7 +1,7 @@
 # Maintainer: clague <clague@users.noreply.github.com>
 pkgname=aether-sddm-git
 _pkgname=aether-sddm
-pkgver=r7.g089066c
+pkgver=r9.g17ee129
 pkgrel=1
 pkgdesc='Aether Shell login theme for SDDM'
 arch=('any')
@@ -19,6 +19,7 @@ depends=(
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
+install=aether-sddm.install
 options=(!strip)
 source=("$_pkgname::git+$url.git")
 sha256sums=('SKIP')
@@ -35,6 +36,7 @@ package() {
   install -m644 "$_pkgname"/{Main.qml,metadata.desktop,aether-sddm.qmlproject,theme.conf,theme.conf.template} "$theme/"
   cp -r "$_pkgname/components" "$_pkgname/singletons" "$theme/"
   install -m755 "$_pkgname/scripts/sync.sh" "$theme/scripts/sync.sh"
+  install -Dm755 "$_pkgname/scripts/setup.sh" "$pkgdir/usr/bin/aether-sddm-setup"
   install -m644 \
     "$_pkgname/assets/google-sans-flex/GoogleSansFlex.ttf" \
     "$_pkgname/assets/google-sans-flex/LICENSE" \

@@ -3,6 +3,7 @@ pkgbase = aether-sddm-git
 	pkgver = r5.g9ea63b3
 	pkgrel = 1
 	url = https://github.com/clague/aether-sddm
+	install = aether-sddm.install
 	arch = any
 	license = GPL-3.0-only
 	depends = sddm
