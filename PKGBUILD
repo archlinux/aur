@@ -2,7 +2,7 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='neferafk-bin'
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc='Idle daemon for Wayland: fade, session lock, screens off and suspend'
 url='https://git.bnema.dev/neferafk'
@@ -15,10 +15,10 @@ optdepends=('pass: PIN source for auth.mode = pin')
 backup=('etc/pam.d/neferafk')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v${pkgver}/neferafk_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('a68fbad98bdaf967a788c1273a6bd2bcee8727eb101817f922e838610dcb874e')
+sha256sums_aarch64=('fc244e49beda8d07ab4f7d0a97d5211c5a8cbf3496eb224a67580118ea234353')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v${pkgver}/neferafk_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('0f638f89fa283caa0e2f8a682ecc4b76025cef75205ee6edae43e8e63d098e6d')
+sha256sums_x86_64=('6d3bf2a05fcc410da104bcc5d2f2c21c40669fd6fdad8260568acf01b64095c4')
 
 package() {
   install -Dm755 ./neferafk "${pkgdir}/usr/bin/neferafk"
