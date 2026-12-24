@@ -1,12 +1,12 @@
 # Maintainer: firstpick <you@example.com>
 pkgname=usrgrp-manager-git
-pkgver=0.3.0.r0.g87d06de
-pkgrel=1
+pkgver=0.3.0.r92.ge07e01a
+pkgrel=2
 pkgdesc="Keyboard-driven TUI to view and manage UNIX users and groups (git version)"
 arch=('x86_64')
 url="https://github.com/Firstp1ck/UsrGrp-Manager-TUI"
 license=('MIT')
-depends=('glibc' 'shadow')
+depends=('glibc' 'libgcc' 'shadow')
 makedepends=('git' 'cargo')
 provides=("usrgrp-manager=${pkgver}")
 conflicts=('usrgrp-manager' 'usrgrp-manager-bin')
