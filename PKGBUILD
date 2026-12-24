@@ -31,7 +31,7 @@
 #   Cover caches and saved videos are kept under $XDG_CACHE_HOME/Douyin (typically $HOME/.cache/Douyin). Downloads are written to $HOME/Downloads, which the app hardcodes instead of reading user-dirs.dirs.
 #   Native media playback uses GStreamer; install gst-plugins-good, gst-plugins-bad and gst-libav for the common codecs.
 pkgname='mydouyin-bin'
-pkgver='0.3.33'
+pkgver='0.3.34'
 pkgrel=1
 pkgdesc='Native Douyin and Hongguo short-drama desktop client (prebuilt Debian binary)'
 arch=('x86_64')
@@ -45,9 +45,9 @@ conflicts=()
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('mydouyin_0.3.33_amd64.deb::https://github.com/margbug01/MyDouyin/releases/download/v0.3.33/mydouyin_0.3.33_amd64.deb')
-sha256sums=('534744a9b3f25d20770bc2dd9f529c7cba3f9f671c9ae0e8e55b879aa8eb7954')
-noextract=('mydouyin_0.3.33_amd64.deb')
+source=('mydouyin_0.3.34_amd64.deb::https://github.com/margbug01/MyDouyin/releases/download/v0.3.34/mydouyin_0.3.34_amd64.deb')
+sha256sums=('714e1658417576e4b49a1151a43add7e855645f1f6fef77d0334a70bbc9fa110')
+noextract=('mydouyin_0.3.34_amd64.deb')
 
 prepare() {
 cd "$srcdir"
