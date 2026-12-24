@@ -1,0 +1,36 @@
+pkgbase = ibus-ngosen-git
+	pkgdesc = Ngó Sen, a Vietnamese input method for IBus (development version)
+	pkgver = 1.12.0.1.r1.g51ac7e7
+	pkgrel = 1
+	url = https://github.com/ngosen/ibus-ngosen
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = LGPL-2.1-or-later
+	license = MIT
+	license = CC-BY-SA-4.0
+	license = ODC-By-1.0
+	license = CC0-1.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = rust
+	depends = ibus
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = hicolor-icon-theme
+	depends = glibc
+	depends = gcc-libs
+	depends = libxcb
+	depends = wayland
+	provides = ibus-ngosen=1.12.0.1.r1.g51ac7e7
+	conflicts = ibus-ngosen
+	conflicts = fcitx5-ngosen
+	options = !debug
+	source = git+https://github.com/ngosen/ibus-ngosen.git#branch=next
+	source = git+https://github.com/ngosen/ngosen.git
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = ibus-ngosen-git
