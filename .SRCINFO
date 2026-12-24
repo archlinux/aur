@@ -1,6 +1,6 @@
 pkgbase = chromium-dearrow-bin
 	pkgdesc = Crowdsourcing better titles and thumbnails on YouTube
-	pkgver = 2.3.12
+	pkgver = 2.3.13
 	pkgrel = 1
 	url = https://github.com/ajayyy/DeArrow
 	install = chromium-dearrow.install
@@ -13,7 +13,7 @@ pkgbase = chromium-dearrow-bin
 	optdepends = opera
 	optdepends = brave
 	provides = chromium-dearrow
-	source = chromium-dearrow-bin-2.3.12.zip::https://github.com/ajayyy/DeArrow/releases/download/2.3.12/ChromeExtension.zip
-	sha256sums = 306637b7400220da9ab3b3be1c4f4c3327b8b37b95023411ec77dd299c939762
+	source = chromium-dearrow-bin-2.3.13.zip::https://github.com/ajayyy/DeArrow/releases/download/2.3.13/ChromeExtension.zip
+	sha256sums = 760444ac7a2ce83cf58f4d157f6d572f22ea44e035d92b3f33e54e4319193b71
 
 pkgname = chromium-dearrow-bin

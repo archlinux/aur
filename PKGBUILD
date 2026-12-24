@@ -1,7 +1,7 @@
 # Maintainer: justbispo <aur.fyxy0@slmail.me>
 
 pkgname=chromium-dearrow-bin
-pkgver=2.3.12
+pkgver=2.3.13
 pkgrel=1
 pkgdesc='Crowdsourcing better titles and thumbnails on YouTube'
 arch=(any)
@@ -12,7 +12,7 @@ optdepends=(chromium vivaldi google-chrome opera brave)
 provides=(chromium-dearrow)
 install=chromium-dearrow.install
 source=("$pkgname-$pkgver.zip::$url/releases/download/$pkgver/ChromeExtension.zip")
-sha256sums=('306637b7400220da9ab3b3be1c4f4c3327b8b37b95023411ec77dd299c939762')
+sha256sums=('760444ac7a2ce83cf58f4d157f6d572f22ea44e035d92b3f33e54e4319193b71')
 
 build() {
     cd "$srcdir"/"$_dirname"
