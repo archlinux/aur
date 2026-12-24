@@ -4,7 +4,7 @@
 # from beta tags (X.YbN). The release workflow picks this package when the
 # tag ends with bN and uploads it here instead of zapret-zen-bin.
 pkgname=zapret-zen-beta-bin
-pkgver=3.1b16
+pkgver=3.1b17
 pkgrel=1
 pkgdesc="Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle, beta channel)"
 arch=('x86_64')
@@ -36,12 +36,12 @@ install="$pkgname.install"
 # Тег релиза может быть как `3.0`, так и `v3.0`: pkgver всегда без `v`,
 # а `_tag` хранит точное имя тега. Job publish-aur обновляет обе переменные
 # и подставляет sha256sums из SHA256SUMS.txt релиза.
-_tag=3.1b16
+_tag=3.1b17
 _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('da8ba90ea67b23cb3afe7a1f353a7776f15b1527c11e2aec693024c45ae1224f')
+sha256sums=('f8ba771856d0a96c6443ffa3ffa9eb095f3fce8392999e80e152f5e4b4b22fa5')
 
 package() {
   cd "$srcdir"
