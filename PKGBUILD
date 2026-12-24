@@ -3,7 +3,7 @@
 # Contributor: is1 <is1@sdf.org>
 
 pkgname=python-yappi
-pkgver=1.7.7
+pkgver=1.7.8
 pkgrel=1
 pkgdesc='A tracing profiler that is multithreading, asyncio and gevent aware.'
 url='https://github.com/sumerc/yappi'
@@ -17,7 +17,7 @@ checkdepends=(python-installer python-pytest python-gevent)
 
 source=("$pkgname-$pkgver.tar.gz"::"https://github.com/sumerc/yappi/archive/refs/tags/v$pkgver.tar.gz"
         "pyproject.toml.add-console-script.patch")
-sha256sums=('84df70c7de26861ed624e7d321ec2d5ac26dae04d4f75ecc3e76b5c85248336e'
+sha256sums=('9f2cb19c7c69c9071680d0fe1ed09ea802c1afe86bc479d308c26e5093126275'
             'afd256f3d0bf9651739e26fb5003572beea9b0029cd4d1cadf5cd0523440ae46')
 
 prepare() {
