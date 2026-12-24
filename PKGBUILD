@@ -11,19 +11,19 @@
 # shellcheck disable=SC2034,SC2128,SC2154
 pkgbase=tessera-tiling-bin
 pkgname=(tessera-tiling-bin tessera-tiling-ui-gtk-bin tessera-tiling-ui-qt-bin)
-pkgver=1.0.0beta.1
+pkgver=1.0.0beta.3
 pkgrel=1
 pkgdesc='Tiling application for Linux desktops, prebuilt binaries'
 arch=('x86_64' 'aarch64')
 url='https://tesseratiling.app/'
-license=('GPL-3.0-or-later')
+license=('LicenseRef-Tessera-EULA')
 # The binaries are already stripped and carry no debug package.
 options=('!strip' '!debug')
 # _tag is the exact GitHub release tag; pkgver drops its hyphen because pacman
 # forbids hyphens there. The hyphen is dropped (not underscored) on purpose:
 # vercmp orders 0.1.0alpha.1 < 0.1.0, so an alpha install upgrades to stable,
 # while 0.1.0_alpha.1 > 0.1.0 would block that upgrade.
-_tag=1.0.0-beta.1
+_tag=1.0.0-beta.3
 _release="https://github.com/tessera-tiling/tessera-tiling/releases/download/$_tag"
 # `tessera.service` is the unit of the release the tarball leaves out (its ExecStart names
 # /usr/bin/tessera, which no portable layout has); it sits next to this file in the AUR.
@@ -31,17 +31,17 @@ source=('tessera.service')
 source_x86_64=("tessera-$_tag-linux-x86_64.tar.gz::$_release/tessera-$_tag-linux-x86_64.tar.gz")
 source_aarch64=("tessera-$_tag-linux-aarch64.tar.gz::$_release/tessera-$_tag-linux-aarch64.tar.gz")
 sha256sums=('cc099d337e2fd2443547c07a77acfcff3f619172d38a9f9edafccc954d16c360') # template marker: the release workflow writes the real checksum
-sha256sums_x86_64=('a869b1f521d912e60a7bb23addb21f8071c0ba1c069b3624aab7a918960859e2') # template marker
-sha256sums_aarch64=('062e6042932d1d739c78cb76588fc03f56b820272d0146c0cbdb12e4315fcb4a') # template marker
+sha256sums_x86_64=('e25af8563d8019264587d87804cd7b9934850f40d1b4569a8917f0c603a88761') # template marker
+sha256sums_aarch64=('d1d48d218dd29a5e98f76b466cbcd3eac8f39ab7815fc25f953f164af1b43318') # template marker
 
 _payload() {
     cd "$srcdir/tessera-$_tag-linux-$CARCH" || return
 }
 
 _license() {
-    install -Dm644 usr/share/licenses/tessera/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 usr/share/licenses/tessera/THIRD_PARTY_LICENSES.txt \
-        "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_LICENSES.txt"
+    # The portable payload already contains the complete set for this edition.
+    mkdir -p "$pkgdir/usr/share/licenses/$pkgname" || return
+    cp usr/share/licenses/tessera/* "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 package_tessera-tiling-bin() {
