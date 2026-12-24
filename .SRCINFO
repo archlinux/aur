@@ -1,6 +1,6 @@
 pkgbase = soroi-bough
 	pkgdesc = A git graph: branches, commits with their diffs, staging and the everyday git actions, with Rosé Pine themes
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-bough
 	depends = libxi
 	depends = libxrandr
 	optdepends = zenity: pick a folder with a dialog
-	source = soroi-bough-0.3.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/bough-v0.3.0.tar.gz
-	sha256sums = b3f1f8fd29b5632420adf0bfa2eaf3e439d3a387445942b36ac8e44297530206
+	source = soroi-bough-0.3.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/bough-v0.3.1.tar.gz
+	sha256sums = 66ed356c6178827cf400247c3172dce7a062b954e0095fab9cd5a02191308849
 
 pkgname = soroi-bough
