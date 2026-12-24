@@ -1,6 +1,6 @@
 pkgbase = netpulse-bin
 	pkgdesc = Real-time dashboard for monitoring OpenWrt and GL.iNet home networks
-	pkgver = 2.60.0
+	pkgver = 2.61.0
 	pkgrel = 1
 	url = https://github.com/gnacho/netpulse
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = netpulse-bin
 	provides = netpulse
 	conflicts = netpulse
 	options = !debug
-	source_x86_64 = netpulse-bin-2.60.0-x86_64.tar.gz::https://github.com/gnacho/netpulse/releases/download/v2.60.0/netpulse_2.60.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9601e5e1a07aa60fa3f663e59687813d4028fa115b002e195ea9119ac048bb4a
-	source_aarch64 = netpulse-bin-2.60.0-aarch64.tar.gz::https://github.com/gnacho/netpulse/releases/download/v2.60.0/netpulse_2.60.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = dd4d1aba83ba1296667893b7a0fc6c606e75c4fd845528137637bfa0a001e14e
+	source_x86_64 = netpulse-bin-2.61.0-x86_64.tar.gz::https://github.com/gnacho/netpulse/releases/download/v2.61.0/netpulse_2.61.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7071f26250360ab8c540e53047a939eeace149f7940f36a3a58ca196d85650e7
+	source_aarch64 = netpulse-bin-2.61.0-aarch64.tar.gz::https://github.com/gnacho/netpulse/releases/download/v2.61.0/netpulse_2.61.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 59813741e7ce0697adfec10c1b21866e5aa55134dee564dbb7a4a3ed67fc7037
 
 pkgname = netpulse-bin
