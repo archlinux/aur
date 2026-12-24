@@ -6,7 +6,7 @@ appname=${gitname,,}
 pkgname=${appname}
 pkgdesc="A no-clutter terminal Markdown editor with modal editing"
 
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 gitver=v${pkgver}
 
@@ -22,7 +22,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${gitver}.tar.gz")
-sha256sums=('db32dce2d9b0525fcd40734aa157d626fcf50a3783153072903e0e2886ade568')
+sha256sums=('49cb1ea86420da68db57a9f2592bf226b36e030ff501b8e148c6cb0ade1d28d6')
 
 prepare() {
 	cd "${gitname}-${gitver//v/}" || exit
