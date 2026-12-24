@@ -7,7 +7,7 @@ pkgname=("${_pkgname}-git"
          "${_pkgname}-host-git"
          "obs-plugin-${_pkgname}-git")
 epoch=2
-pkgver=B7.r829.gcdba29f2
+pkgver=B8rc1.r0.g1b485305
 pkgrel=1
 pkgdesc="An extremely low latency KVMFR (KVM FrameRelay) implementation for guests with VGA PCI Passthrough"
 url="https://looking-glass.io/"
@@ -84,7 +84,7 @@ build() {
 
 package_looking-glass-git() {
 	pkgdesc="A client application for accessing the LookingGlass IVSHMEM device of a VM"
-	depends=('binutils' 'fontconfig' 'fuse3' 'gcc-libs' 'glibc' 'gmp' 'hicolor-icon-theme'
+	depends=('binutils' 'fontconfig' 'fuse3' 'glibc' 'gmp' 'hicolor-icon-theme' 'libgcc'
 	         'libegl' 'libgl' 'libpipewire' 'libpulse' 'libsamplerate' 'libunwind' 'libx11'
 	         'libxcursor' 'libxfixes' 'libxi' 'libxinerama' 'libxkbcommon' 'libxpresent'
 	         'libxss' 'nettle' 'usbredir' 'wayland' 'zlib' 'zstd')
@@ -122,7 +122,7 @@ package_looking-glass-module-dkms-git() {
 
 package_looking-glass-host-git() {
 	pkgdesc="Linux host application for pushing frame data to the LookingGlass IVSHMEM device"
-	depends=('binutils' 'gcc-libs' 'glib2' 'glibc' 'libpipewire'
+	depends=('binutils' 'glib2' 'glibc' 'libgcc' 'libpipewire'
 	         'libunwind' 'libxcb' 'zlib' 'zstd')
 	provides=("${_pkgname}-host")
 	conflicts=("${_pkgname}-host")
