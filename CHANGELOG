@@ -1,0 +1,4 @@
+slimbook-qc71-dkms 1.3.3-1
+  - Renamed from qc71-laptop-slimbook-dkms to match the package name used by
+    Slimbook and Manjaro. Provides and conflicts with the old name.
+  - No change to the driver sources or dkms.conf.
