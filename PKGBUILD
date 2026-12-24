@@ -3,7 +3,7 @@
 
 pkgname=howdy-next
 pkgver=3.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Modern C++ reimplementation of Howdy facial authentication on Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nathawatc/howdy-next"

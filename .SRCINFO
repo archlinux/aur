@@ -1,7 +1,7 @@
 pkgbase = howdy-next
 	pkgdesc = Modern C++ reimplementation of Howdy facial authentication on Linux
 	pkgver = 3.5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nathawatc/howdy-next
 	install = howdy-next.install
 	arch = x86_64
