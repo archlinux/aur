@@ -2,8 +2,8 @@
 # Maintainer: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=python-pyqt5-purchasing
-pkgver=5.15.6
-pkgrel=4
+pkgver=5.15.7
+pkgrel=1
 pkgdesc='Python bindings for QtPurchasing'
 arch=(x86_64)
 url='https://www.riverbankcomputing.com/software/pyqtpurchasing/intro'
@@ -13,11 +13,11 @@ makedepends=(sip pyqt-builder)
 conflicts=(python-pyqtpurchasing)
 provides=(python-pyqtpurchasing)
 replaces=(python-pyqtpurchasing)
-source=(https://pypi.python.org/packages/source/P/PyQtPurchasing/PyQtPurchasing-$pkgver.tar.gz)
-sha256sums=('304b1ea3bfb6555202751220700d9a98d1de9eab464515dfccca96f306ddf00e')
+source=(https://pypi.python.org/packages/source/P/PyQtPurchasing/pyqtpurchasing-$pkgver.tar.gz)
+sha256sums=('de102ad7ebdef4335ee4550e524de2bef776ccef6345fd24f219407766f9b2cc')
 
 build() {
-  cd PyQtPurchasing-$pkgver
+  cd pyqtpurchasing-$pkgver
   sip-build \
     --no-make \
     --api-dir /usr/share/qt/qsci/api/python
@@ -26,6 +26,6 @@ build() {
 }
 
 package_python-pyqt5-purchasing() {
-  cd PyQtPurchasing-$pkgver/build
+  cd pyqtpurchasing-$pkgver/build
   make INSTALL_ROOT="$pkgdir" install
 }
