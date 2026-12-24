@@ -1,7 +1,7 @@
 # Maintainer: Evan Edwards <evan@ejedev.com>
 
 pkgname=gdsdecomp-bin
-pkgver=2.6.4
+pkgver=2.7.4
 pkgrel=1
 pkgdesc="Godot reverse engineering tools"
 arch=(x86_64)
@@ -12,7 +12,7 @@ options=('!strip')
 source=("https://github.com/GDRETools/gdsdecomp/releases/download/v$pkgver/GDRE_tools-v$pkgver-linux.zip"
         "https://raw.githubusercontent.com/GDRETools/gdsdecomp/refs/tags/v$pkgver/LICENSE"
         "https://raw.githubusercontent.com/GDRETools/gdsdecomp/f42ffbae16a21606aefeec94d123dc566104b6a7/icons/RELogo.svg")
-sha256sums=('eda8cb09e64a060728fa371aa80ae148d3c5584a7de2f553699936daa84e7b4e'
+sha256sums=('3dc4f1244dda62e41e0c952ac00a69e60e07f3b0d5a211164806bf9d41a54758'
             '6181b7004272970cff8063ac38dffa7a673328b1eb26647770448e46e20412f4'
             'de40d5447df5ace1f909464ca76ea9d4d203a6e221ad55416f2658980181c28f')
 
