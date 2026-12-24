@@ -1,6 +1,6 @@
 pkgbase = rediff-desktop-git
 	pkgdesc = Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories
-	pkgver = r115.g77a3382
+	pkgver = r116.gc5914d8
 	pkgrel = 1
 	url = https://github.com/s3rius/rediff
 	arch = x86_64
