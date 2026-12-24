@@ -1,7 +1,7 @@
 pkgbase = python-imagecodecs
 	pkgdesc = Image transformation, compression, and decompression codecs
 	pkgver = 2026.11.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cgohlke/imagecodecs
 	arch = x86_64
 	license = BSD-3-Clause
@@ -45,6 +45,8 @@ pkgbase = python-imagecodecs
 	depends = zopfli
 	depends = zstd
 	source = imagecodecs-2026.11.11.tar.gz::https://github.com/cgohlke/imagecodecs/archive/v2026.11.11.tar.gz
+	source = imagecodecs_distributor_setup.py
 	sha256sums = c6eac78c57aa1952bf4e73fd4927c162e863e0e7b6f3675e61adbd0e59a90bb2
+	sha256sums = 4b3777ca76f8f200843591d7698dd5a77a747d53b6a84fb8aa10071df65c793b
 
 pkgname = python-imagecodecs
