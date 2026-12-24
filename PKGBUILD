@@ -1,8 +1,8 @@
 # Maintainer: Peter Jackson <pete@peteonrails.com>
 # Contributor: Carmine Paolino <carmine@paolino.me>
 pkgname=voxtype
-pkgver=1.3.2
-pkgrel=2
+pkgver=1.4.0
+pkgrel=1
 pkgdesc="Push-to-talk voice-to-text for Linux (optimized for Wayland, works on X11)"
 arch=('x86_64' 'aarch64')
 url="https://voxtype.io"
@@ -73,7 +73,7 @@ source=(
     "$pkgname-$pkgver.tar.gz.asc::https://github.com/peteonrails/voxtype/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
 )
 sha256sums=(
-    'c98cd433872e30de57c3b48756ec1177404f07ebd7f65a4bd9116d7310240841'
+    'a10aaf2259bf36078c45c90ef0ca6bfec7f59a7e4ee9c4c2e8215bccd0526f90'
     'SKIP'
 )
 
