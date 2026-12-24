@@ -1,6 +1,6 @@
 pkgbase = cmdchamp
 	pkgdesc = learn the shell, C and the big CLI tools by typing real commands
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://github.com/mellen9999/cmdchamp
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = cmdchamp
 	optdepends = gcc: the c track
 	optdepends = vi: the editor the c track teaches
 	optdepends = python: the tools track lab
-	source = cmdchamp-2.0.5.tar.gz::https://github.com/mellen9999/cmdchamp/archive/v2.0.5.tar.gz
-	sha256sums = 8419da13af76ccccaf85b387d48dc3744fec83c67da81c50902174d577e29eb1
+	source = cmdchamp-2.0.6.tar.gz::https://github.com/mellen9999/cmdchamp/archive/v2.0.6.tar.gz
+	sha256sums = 7b4fa66918f38b64d27fad083af6ccda7367f2f8ab9a5b2e4b3d6b4377eb6b7c
 
 pkgname = cmdchamp
