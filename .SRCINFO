@@ -1,6 +1,6 @@
 pkgbase = 3d-new-era-ai-bin
 	pkgdesc = Home design and floor plan editor with a built-in MCP server for AI agents
-	pkgver = 3.13.1
+	pkgver = 3.13.2
 	pkgrel = 1
 	url = https://github.com/leandrodaf/3d-new-era-ai
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = 3d-new-era-ai-bin
 	provides = 3d-new-era-ai
 	conflicts = 3d-new-era-ai
 	options = !debug
-	source_x86_64 = 3d-new-era-ai-bin-3.13.1-x86_64.tar.gz::https://github.com/leandrodaf/3d-new-era-ai/releases/download/v3.13.1/newera-linux-x64.tar.gz
-	sha256sums_x86_64 = dd2caa0e5176d53f72977d8e105bc08655ec337efcb4bd4c14de43cfb95908d8
+	source_x86_64 = 3d-new-era-ai-bin-3.13.2-x86_64.tar.gz::https://github.com/leandrodaf/3d-new-era-ai/releases/download/v3.13.2/newera-linux-x64.tar.gz
+	sha256sums_x86_64 = 038f7aa0ca8f3c9caac80072fe916abd6a99ca5b8c3dc98d78a33a14efed6b10
 
 pkgname = 3d-new-era-ai-bin
