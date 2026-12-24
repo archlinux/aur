@@ -1,0 +1,27 @@
+pkgbase = dmrun-client-bin
+	pkgdesc = Modern, fast, cross-platform desktop client for Space Station 13 / DreamMaker / BYOND.
+	pkgver = 0.1.69
+	pkgrel = 1
+	url = https://dmrun.spacestation14cn.com/
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = bash
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = dmrun-client
+	conflicts = dmrun-client
+	options = !strip
+	options = !debug
+	source = dmrun-client-0.1.69-linux-x86_64.tar.gz::https://dmrun.spacestation14cn.com/releases/v0.1.69/dmrun-client-linux-x86_64.tar.gz
+	source = dmrun-client-bin-LICENSE::https://raw.githubusercontent.com/sernseek/dmrun/refs/tags/v0.1.69/LICENSE
+	b2sums = c1735fed8c8d90946195ed09941a6d9413335f075b475304aae4e137ee4a84a9b22dfb68ab5d63d4f2abd19fff8447938b4b78bf62a533e996a1ee3696f4d79f
+	b2sums = 1333f3eae7948e6c8d919b28302d7de814a70f640bafaa9210f54c7ed29abbcc57a4b6b3689ae3202d7095bc873c9c3ed8c19b5be7a7e6efd911b108765d2248
+
+pkgname = dmrun-client-bin
