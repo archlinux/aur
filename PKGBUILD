@@ -7,8 +7,7 @@ pkgdesc="Industrial Grade Minecraft Bedrock Edition Launcher for Windows & Linux
 arch=('x86_64')
 url="https://github.com/Round-Studio/BedrockBoot"
 license=('GPL-3.0-only')
-depends=('dotnet-runtime-10.0'
-         'fontconfig'
+depends=('fontconfig'
          'freetype2'
          'zlib'
          'bzip2'
@@ -61,7 +60,7 @@ build() {
     dotnet publish src/BedrockBoot/BedrockBoot.csproj \
         -c Release \
         -r linux-x64 \
-        --self-contained false \
+        --self-contained true \
         -p:Version="${pkgver}" \
         -p:DebugType=none \
         -p:BuildType=Release \
@@ -80,7 +79,7 @@ package() {
     install -dm755 "$pkgdir/usr/bin"
     cat > "$pkgdir/usr/bin/$pkgname" << 'EOF'
 #!/bin/sh
-exec dotnet /opt/bedrockboot/BedrockBoot.dll "$@"
+exec /opt/bedrockboot/BedrockBoot "$@"
 EOF
     chmod 755 "$pkgdir/usr/bin/$pkgname"
 

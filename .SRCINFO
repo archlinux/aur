@@ -7,7 +7,6 @@ pkgbase = bedrockboot
 	license = GPL-3.0-only
 	makedepends = dotnet-sdk-10.0
 	makedepends = git
-	depends = dotnet-runtime-10.0
 	depends = fontconfig
 	depends = freetype2
 	depends = zlib
