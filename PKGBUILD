@@ -1,6 +1,6 @@
 # Maintainer: Satisfactorcraft <178649955+Satisfactorcraft@users.noreply.github.com>
 pkgname=crabdrop-rs
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Send files to a device nearby or to anyone with a code"
 arch=(x86_64)
@@ -13,7 +13,7 @@ conflicts=(crabdrop)
 # The flags for link-time optimization break the bundled crypto library.
 options=(!debug !lto)
 source=("crabdrop-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4af326c3bfc0a33d18b1a0933bfbba8991eecf6e0296c2fddc47ed5d02eda27c')
+sha256sums=('bbd2e2a6740e6fc316ff77967b01363ca0f4b74637a3f70d6f66361542562d1d')
 
 prepare() {
     cd "crabdrop-$pkgver"
