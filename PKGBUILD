@@ -5,8 +5,8 @@
 # together and share the `aurcache` user.
 
 pkgname=aurcache-server
-pkgver=0.6.0
-pkgrel=7
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="Build server and pacman repository for Arch Linux packages from the AUR"
 arch=(x86_64 aarch64 armv7h)
 url="https://github.com/Lukas-Heiligenbrunner/AURCache"
@@ -37,10 +37,10 @@ backup=(etc/aurcache/server.env)
 # with !strip it produces nothing but an empty /usr/src/debug the package would
 # then own for no reason.
 options=(!strip !lto !debug)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a9acb44acf00bfbb98dabec4d99355e7af6e4851c1b5cfbd9cecc0b890e8bd8c')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
+sha256sums=('97f5ddf4ec72372abd74e5aa32795ff641af8cc7cc0c8b6544a9b9c5b688a3b7')
 
-_srcdir="AURCache-$pkgver"
+_srcdir="AURCache-$pkgname-v$pkgver"
 
 prepare() {
     cd "$_srcdir/backend"
