@@ -1,6 +1,6 @@
 # Maintainer: Huipeng <cheng.huipeng@outlook.com>
 pkgname=qodercli-bin
-pkgver=1.2.4
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="Qoder Agentic CLI - Advanced AI coding agent from Alibaba"
 arch=('x86_64' 'aarch64')
@@ -23,10 +23,10 @@ source=(
 # https://download.qoder.com/qodercli/channels/manifest.json
 # LICENSE contains the English terms extracted from https://qoder.com/product-service
 source_x86_64=(
-  "qodercli_1.2.4_linux_amd64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.4/qodercli-linux-x64.tar.gz"
+  "qodercli_1.2.5_linux_amd64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.5/qodercli-linux-x64.tar.gz"
 )
 source_aarch64=(
-  "qodercli_1.2.4_linux_arm64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.4/qodercli-linux-arm64.tar.gz"
+  "qodercli_1.2.5_linux_arm64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.5/qodercli-linux-arm64.tar.gz"
 )
 
 # Both release archives contain their own LICENSE at the archive root.
@@ -36,8 +36,8 @@ sha256sums=('2fc59a5c9be4074cb665ea28ce8a5c860e993d2be7ce481e69e53f6d6b21d715'
              '84273d7b4d35337179bced14a7568f9dfdf26f67e35811f02f05bc73d2d583d6'
              'd6eaa7a447ceea91fab304fc40e138f92958267a65f07f2c3b4b5577f5545f55'
              '7f4906d05c0ca8f9698002e992e4b9040ea322e738aa3501ded469bb2c9562d6')
-sha256sums_x86_64=('f8cc297a1a1f3ff15e62342939933c76eccb8d62fd8346ce6c786b20519799ed')
-sha256sums_aarch64=('7cdf277d4db91eacbe7c83f6d4f5f3d5a6dd63ddb114b561616df922cff80986')
+sha256sums_x86_64=('9bad09992359d2f7503aec7119e6a0149f5c67ea8db08af09dee2fff7fece30e')
+sha256sums_aarch64=('b82439142ec015016d3b255e36037ca2414268329e37ed377ae19b745837bebd')
 
 prepare() {
   local -n release="source_${CARCH}"
