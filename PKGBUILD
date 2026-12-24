@@ -1,7 +1,7 @@
 # Maintainer: hosua <joshortiga777@gmail.com>
 pkgname=terraprism-bin
 _pkgname=terraprism
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Terminal UI for viewing Terraform and OpenTofu plans (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,9 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/CaptShanks/terrapris
 source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/$_pkgname-linux-amd64")
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/$_pkgname-linux-arm64")
 sha256sums=('483c367582e27b72d71f8e73efe26a2aaca5932435a94e651be4d541ffdf4d75'
-            'd7318027df7d7f2622ca37ddde1195657969c645af7d728d495b367e757f1228')
-sha256sums_x86_64=('a9815b1a20c14603d4e6eac9464d92490666b2cb7bb8d0921e93e57023c0761c')
-sha256sums_aarch64=('6abd2ef1ca54a3c6b992bb3a548013d9db9509c321a414a6eecffbe458dfeb1b')
+            '832a75e5740bd5090287e0e67c35a0983fc15c19d963fe5a94908250577460c5')
+sha256sums_x86_64=('9944b95eb382ca126b07646d999e64270fa152772223c4675692aefa211925fd')
+sha256sums_aarch64=('712c182d0e739bbb8e60a50e56c3ef305383dc28554d1b6b99f820b4ffbc7788')
 options=('!strip' '!debug')
 
 package() {
