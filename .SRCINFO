@@ -1,12 +1,13 @@
 pkgbase = libosi-bin
 	pkgdesc = Operating-system introspection library for PANDA
 	pkgver = 0.1.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/panda-re/libosi
 	arch = x86_64
 	license = BSD-3-Clause
 	depends = glib2
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	provides = libosi=0.1.12
 	conflicts = libosi

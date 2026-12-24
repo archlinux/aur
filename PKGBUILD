@@ -2,12 +2,12 @@
 
 pkgname=libosi-bin
 pkgver=0.1.12
-pkgrel=1
+pkgrel=2
 pkgdesc='Operating-system introspection library for PANDA'
 arch=('x86_64')
 url='https://github.com/panda-re/libosi'
 license=('BSD-3-Clause')
-depends=('glib2' 'gcc-libs' 'glibc')
+depends=('glib2' 'libgcc' 'libstdc++' 'glibc')
 provides=("libosi=$pkgver")
 conflicts=('libosi')
 # Keep upstream's shared libraries byte-identical; their profile path is embedded.
