@@ -1,0 +1,15 @@
+pkgbase = mango-editor
+	pkgdesc = Mango (mg) — a fast, LSP-powered terminal code editor
+	pkgver = 0.13.2
+	pkgrel = 1
+	url = https://github.com/MarkVarga/mango-editor
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	provides = mg
+	options = !strip
+	source = mango-editor-0.13.2.tgz::https://github.com/MarkVarga/mango-editor/archive/v0.13.2.tar.gz
+	sha256sums = 0669142a6cc99abd95d34a4e2446ec4fde95d57b1cc20695b7017a199c1a041e
+
+pkgname = mango-editor
