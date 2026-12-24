@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=demongrep
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, local semantic code search powered by Rust"
 arch=('x86_64')
 url="https://github.com/yxanul/demongrep"
 license=('Apache-2.0')
-depends=('gcc-libs' 'openssl')
+depends=('libgcc' 'libstdc++' 'openssl')
 makedepends=('cargo' 'rust' 'openssl' 'pkg-config')
 # rust-lld cannot read the GCC LTO objects that cc produces for the bundled C sources
 # (oniguruma, lmdb, tree-sitter), so the final link reports them as undefined symbols.
