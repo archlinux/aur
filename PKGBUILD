@@ -1,4 +1,4 @@
-# Maintainer: Vibex <maintainers@vibex.dev>
+# Maintainer: Vibex <maintainers@vibex-ai.dev>
 #
 # Prebuilt package: this PKGBUILD installs the reviewed Linux .deb that the
 # tagged GitHub Release publishes. It never builds Vibex from source, so the
@@ -12,13 +12,14 @@
 # package, so an RC or preview build would downgrade every Arch user.
 
 pkgname=vibex-bin
-pkgver=0.1.17
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Local-first AI coding workbench: Agent sessions, Git, terminals, and previews'
 arch=('x86_64' 'aarch64')
-url='https://github.com/vibex-ai/vibex'
+url='https://vibex-ai.dev'
 license=('AGPL-3.0-or-later')
 depends=(
+  'alsa-lib'
   'dbus'
   'fontconfig'
   'gcc-libs'
@@ -55,11 +56,11 @@ source_aarch64=(
   "vibex-${pkgver}-LICENSE::https://raw.githubusercontent.com/vibex-ai/vibex/v${pkgver}/LICENSE"
 )
 sha256sums_x86_64=(
-  'e7a7834f4f2673b1412cb482e7aa58e71e05539587c0bdd9c7ff70a93478299b'
+  '7ea0887afb628b7a16c70d544645dcc60e1a5d819206d78d1bde5634d3c833f8'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 sha256sums_aarch64=(
-  '01be29c9e5f1905c269d75b547ccdf31fc21ecec4fb965bfd640229d7edfe112'
+  'd1dcc709e035f447bf71096a3646e8066e07ab57aad1bb1eb272c16a7544e173'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 
