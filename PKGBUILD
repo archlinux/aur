@@ -1,6 +1,6 @@
 pkgname=kangentic-bin
 _pkgname=kangentic
-pkgver=0.74.0
+pkgver=0.75.0
 pkgrel=1
 pkgdesc="Desktop Kanban board for orchestrating AI coding agents"
 arch=('x86_64')
@@ -11,8 +11,8 @@ optdepends=('libappindicator-gtk3: tray/status indicator support')
 provides=('kangentic')
 conflicts=('kangentic')
 source=("https://github.com/Kangentic/kangentic/releases/download/v${pkgver}/kangentic_${pkgver}_amd64.deb")
-sha256sums=('33f8b0baa6f9d0dc70b87ebb37fb4f2e4191d5e082a6c800d63b05c07bd4e268')
-noextract=("kangentic_0.74.0_amd64.deb")
+sha256sums=('9f1d71396344fc1397a8a472216894989cbbe9e7eee5a203142c49e734ebb3e4')
+noextract=("kangentic_0.75.0_amd64.deb")
 
 package() {
   bsdtar -xOf "${srcdir}/kangentic_${pkgver}_amd64.deb" data.tar.xz | bsdtar -xJf - -C "${pkgdir}"
