@@ -1,6 +1,6 @@
 pkgbase = pvz-portable
 	pkgdesc = A cross-platform community-driven reimplementation of Plants vs. Zombies: Game of the Year Edition, aiming to bring the 100% authentic PvZ experience to every platform.
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/wszqkzqk/pvz-portable
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = pvz-portable
 	depends = sdl3
 	depends = sdl3_mixer
 	depends = zlib
-	source = pvz-portable::git+https://github.com/wszqkzqk/pvz-portable.git#tag=0.3.2
+	source = pvz-portable::git+https://github.com/wszqkzqk/pvz-portable.git#tag=0.3.3
 	source = file://Plants_vs._Zombies_1.2.0.1073_EN.zip
-	sha256sums = c9aecd16295eb48e6ab47610c0e9c40c0a1003bd188da311225b42363ab22bf8
+	sha256sums = f74d75f4446292cde2f8836d6cbb721aa2f19b3af32e9e28a45c8b5b56cb5358
 	sha256sums = SKIP
 
 pkgname = pvz-portable

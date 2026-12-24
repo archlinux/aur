@@ -1,7 +1,7 @@
 # Maintainer: wszqkzqk <wszqkzqk@qq.com>
 
 pkgname=pvz-portable
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="A cross-platform community-driven reimplementation of Plants vs. Zombies: Game of the Year Edition, aiming to bring the 100% authentic PvZ experience to every platform."
 url="https://github.com/wszqkzqk/${pkgname}"
@@ -29,7 +29,7 @@ source=(
     # See archlinux/README.md in the source tree for instructions.
     "file://Plants_vs._Zombies_1.2.0.1073_EN.zip"
 )
-sha256sums=('c9aecd16295eb48e6ab47610c0e9c40c0a1003bd188da311225b42363ab22bf8'
+sha256sums=('f74d75f4446292cde2f8836d6cbb721aa2f19b3af32e9e28a45c8b5b56cb5358'
             'SKIP')
 
 pkgver() {
