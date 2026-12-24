@@ -1,13 +1,13 @@
 pkgbase = mmark
 	pkgdesc = A powerful markdown processor in Go geared towards the IETF
-	pkgver = 2.2.52
+	pkgver = 2.2.53
 	pkgrel = 1
 	url = https://github.com/mmarkdown/mmark
 	arch = x86_64
 	license = BSD
 	makedepends = go
 	makedepends = git
-	source = https://github.com/mmarkdown/mmark/archive/v2.2.52.tar.gz
-	sha256sums = 1426ebd52fb93af3837db9ed699c550366b69d60642b13e03d9edb96db21856f
+	source = https://github.com/mmarkdown/mmark/archive/v2.2.53.tar.gz
+	sha256sums = c963436ee332bf8d4f5a1563ea287a8222b5bb3727ecb6e53372540edfd4637c
 
 pkgname = mmark
