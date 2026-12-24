@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wakaru-bin
-pkgver=1.18.0
+pkgver=1.19.0
 pkgrel=1
 pkgdesc="JavaScript decompiler for modern frontend bundles"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pionxzh
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wakaru-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wakaru-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('b18d7215a6a7a67a5905507a7d930e393b0c3ad38f3e0a5f43e8ec647cec0b28')
-sha256sums_aarch64=('b7a793bd7d873f775a7e7e2be56fee3fe75a20d942c0271a6a725c7d38cd5fa3')
+sha256sums_x86_64=('023da90ef8ee72fc131e56350e65a04b01f42b0bf0bb7c91b82a083d6d5911e0')
+sha256sums_aarch64=('2f208ac91fc453f10f6e25a4e63676716cc941376815bc64fdb236f246a4848b')
 
 package() {
   install -Dm755 "wakaru" "${pkgdir}/usr/bin/wakaru"
