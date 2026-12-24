@@ -1,6 +1,6 @@
 pkgbase = pinstar-bin
 	pkgdesc = Canvas file editor compatible with Obsidian .canvas files
-	pkgver = 1.1.6
+	pkgver = 1.1.7
 	pkgrel = 1
 	url = https://github.com/reekta92/pinstar
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = pinstar-bin
 	provides = pinstar
 	conflicts = pinstar
 	options = !strip
-	source_x86_64 = pinstar-x86_64-1.1.6.txz::https://github.com/reekta92/pinstar/releases/download/v1.1.6/pinstar-1.1.6-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 1dd33257224fc95d6a3ab2547addd5fcee4a30516e338fef749c1d961611a077
-	source_aarch64 = pinstar-aarch64-1.1.6.txz::https://github.com/reekta92/pinstar/releases/download/v1.1.6/pinstar-1.1.6-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 4eb7acc679f911b3988e0c720dcdcf2b210ce0c4c21770549809805a3b1c0288
+	source_x86_64 = pinstar-x86_64-1.1.7.txz::https://github.com/reekta92/pinstar/releases/download/v1.1.7/pinstar-1.1.7-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 66c9c499b09f6811c58b8a2fcce07b56bc13877586899119aaff7992091b3196
+	source_aarch64 = pinstar-aarch64-1.1.7.txz::https://github.com/reekta92/pinstar/releases/download/v1.1.7/pinstar-1.1.7-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = fbb344dae7d79abea43350058f60941fa14c5da204b41775cadf56749a3288b4
 
 pkgname = pinstar-bin
