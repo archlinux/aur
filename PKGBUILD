@@ -2,14 +2,15 @@
 
 pkgname=iptvnator
 pkgver=0.26.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform IPTV player application with multiple features, such as support of m3u and m3u8 playlists, favorites, TV guide, TV archive/catchup and more'
 arch=('x86_64')
 url='https://github.com/4gray/iptvnator'
 license=('MIT')
 depends=(
   'cairo'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
