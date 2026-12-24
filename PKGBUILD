@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Canvas file editor compatible with Obsidian .canvas files"
 
-pkgver=1.1.7
+pkgver=1.1.8
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${pkgver}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('66c9c499b09f6811c58b8a2fcce07b56bc13877586899119aaff7992091b3196')
-sha256sums_aarch64=('fbb344dae7d79abea43350058f60941fa14c5da204b41775cadf56749a3288b4')
+sha256sums_x86_64=('ed140fe38ea8060e731b1f859eb46ffa9a1af333263563ac9e5b3db46879e380')
+sha256sums_aarch64=('a2c391f3b83741455718e4d3580abe15b0172786a73247945db54c1bd5486b49')
 
 
 package() {
