@@ -1,11 +1,11 @@
 pkgname=bennu-preview-bin
-pkgver=0.6.2
-_tag=0.6.2
+pkgver=0.7.0rc1
+_tag=0.7.0-rc.1
 pkgrel=1
-pkgdesc='Bennu — Linux desktop file manager written in Rust and Iced (preview releases)'
+pkgdesc='Bennu — Linux desktop file manager written in Rust (preview releases)'
 arch=('x86_64')
 url='https://github.com/nsjsv/Bennu'
-license=('GPL-3.0-or-later' 'MIT' 'ISC')
+license=('GPL-3.0-or-later' 'MIT' 'ISC' 'Apache-2.0')
 depends=(
     'acl'
     'alsa-lib'
@@ -14,7 +14,9 @@ depends=(
     'glib2'
     'libjpeg-turbo'
     'libnotify'
+    'libxcb'
     'libxkbcommon'
+    'libxkbcommon-x11'
     'wayland'
     'xdg-utils'
 )
@@ -40,7 +42,7 @@ provides=('file-manager')
 conflicts=('file-manager')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${_tag}/bennu-${_tag}-x86_64.tar.xz")
-sha256sums_x86_64=('117cd4c1fb2b2abe1e885a49f42baede6c4a8ea02004ef9e8d8c2b21810b831b')
+sha256sums_x86_64=('690937a8651f265b958dc79a3eb2109773d1eb1dc0a5b4a0d99fe5ad3de2fd8d')
 
 package() {
     cp -a "${srcdir}/bennu-${_tag}-x86_64/usr" "${pkgdir}/"
