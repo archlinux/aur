@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SynExtend
-_pkgver=1.24.0
+_pkgver=1.26.1
 pkgname=r-${_pkgname,,}
-pkgver=1.24.0
+pkgver=1.26.1
 pkgrel=1
 pkgdesc='Tools for Working With Synteny Objects'
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e84b02bd29e0b3a0af3a330e5e73cf4159eb58a6074552c15aa4c958ec239cf1')
+sha256sums=('b2e27d325a5eb6b8d51c1c8cf02b5c77c254c440a4901e1110ffcadf45f29de1')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
