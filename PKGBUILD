@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=yggdrasil-ng-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 _debrel=1
 pkgdesc="End-to-end encrypted IPv6 mesh networking daemon, a from-scratch Rust rewrite of Yggdrasil (prebuilt static binary)"
@@ -18,9 +18,9 @@ source_armv7h=("${pkgname}-${pkgver}-armv7h.deb::${_relurl}/yggdrasil-ng_${pkgve
 noextract=("${pkgname}-${pkgver}-x86_64.deb"
            "${pkgname}-${pkgver}-aarch64.deb"
            "${pkgname}-${pkgver}-armv7h.deb")
-sha256sums_x86_64=('1d0d757ce69e0ea1409cc441d086d019fb944a4ccf0bc8d615b5d8526d7c82ea')
-sha256sums_aarch64=('a8f096b6ee084f6cf57239f01583a0984c5c81df3f58de4cbf76eac7a107c657')
-sha256sums_armv7h=('798251895551bd8428aac949707266ff6889d45c926cf1eab0582648849eabb5')
+sha256sums_x86_64=('9987027f89e8e9b14634377fa328c9f02a2b17dbebf1adb81eabdfdab45b6342')
+sha256sums_aarch64=('9d46bf11a290fd372bca84054170291397e61317f914bcac92b2fcf45ad0fc60')
+sha256sums_armv7h=('d1b4ae0d94be3fbf8c47dd43a71a2af8bd0388e5f5e90913fb4650dc83b8c797')
 
 latestver() {
     gh api --paginate repos/Revertron/Yggdrasil-ng/releases --jq \
