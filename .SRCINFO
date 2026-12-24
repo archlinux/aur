@@ -1,6 +1,6 @@
 pkgbase = embargo-bin
 	pkgdesc = Mask secrets and personal data in Go logs, JSON and text
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 1
 	url = https://github.com/nao1215/embargo
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = embargo-bin
 	provides = embargo
 	conflicts = embargo
 	options = !strip
-	source = embargo-0.23.0-checksums.txt::https://github.com/nao1215/embargo/releases/download/v0.23.0/checksums.txt
-	sha256sums = 734e941783805e02dfb3abfaa1ce563ee59be142ad3ed797de5faa9bda6a80c6
-	source_x86_64 = embargo-0.23.0-x86_64.tgz::https://github.com/nao1215/embargo/releases/download/v0.23.0/embargo_0.23.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = d82ccff490ca6ada1cc210f67f91cf781b8f67471dad1202a7bd9f2368dd2e84
-	source_aarch64 = embargo-0.23.0-aarch64.tgz::https://github.com/nao1215/embargo/releases/download/v0.23.0/embargo_0.23.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 943afcdd6452b3836845013fba3150ed4a30e3ffe26904de025bdd36e3b7db9f
+	source = embargo-0.23.1-checksums.txt::https://github.com/nao1215/embargo/releases/download/v0.23.1/checksums.txt
+	sha256sums = 7927d443174873fdbe2a1e9e7a32d33b6e2997a9de8d50ba5dd63bfc8a12898e
+	source_x86_64 = embargo-0.23.1-x86_64.tgz::https://github.com/nao1215/embargo/releases/download/v0.23.1/embargo_0.23.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2ef9485b2e35ba383ba09b1bbf5b75098bc1d5ee3a59cc93392a202c292c9c37
+	source_aarch64 = embargo-0.23.1-aarch64.tgz::https://github.com/nao1215/embargo/releases/download/v0.23.1/embargo_0.23.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = a382471aa5c17516126b747afbbf71641a2103fcea37a8481fa6d78b08164198
 
 pkgname = embargo-bin
