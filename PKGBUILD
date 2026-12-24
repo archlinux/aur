@@ -1,4 +1,5 @@
 # Maintainer: clague <93119153+clague@users.noreply.github.com>
+# Source tarball is fetched from the matching GitHub release tag (CI keeps pkgver and sha256 in sync).
 pkgname=hyprland-window-ignore-alpha
 pkgver=1.0.0
 pkgrel=1
