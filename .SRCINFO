@@ -1,19 +1,21 @@
 pkgbase = colorsmith
-	pkgdesc = ColorSmith - Modern Color Picker for Linux and Windows Desktop
-	pkgver = 1.1.0
+	pkgdesc = Color picker, palette maker, CSS gradient generator and contrast checker
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://ktechpit.com/USS/public/product.php?slug=colorsmith
 	arch = x86_64
-	license = GPL-3.0+
-	makedepends = squashfs-tools
-	makedepends = curl
-	makedepends = jq
+	license = GPL-3.0-or-later
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = libxcb
 	depends = qt6-base
-	options = !strip
-	options = !debug
-	source = colorsmith-1.1.0.snap::snap://api.snapcraft.io/v2/snaps/info/colorsmith
-	source = snap-dlagent.sh
-	sha256sums = SKIP
-	sha256sums = c880bdde94b5d41416f14303e50380442404e21596223516de32c32d3cc96357
+	depends = qt6-svg
+	source = colorsmith-1.2.0.tar.gz::https://github.com/keshavbhatt/ColorSmith/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = 30d2187c63946123d86eb2c9159f3d9d2384335f5b9c8bd73d164705c5234484
 
 pkgname = colorsmith
