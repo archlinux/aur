@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=fish-fzf
-pkgver=11.0
+pkgver=11.1
 pkgrel=1
 pkgdesc='fzf plugin for Fish'
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=(
 )
 makedepends=('git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1b2bb64f18ad41905178804437f4087db0424dd8a063b4b728dc33f2689a2b66')
+sha256sums=('f5679bd414d448ea1adf46783f2ed462ac1930b75c0a643ad60345c4c862228f')
 
 package() {
   cd "fzf.fish-$pkgver/"
