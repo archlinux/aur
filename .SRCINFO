@@ -1,6 +1,6 @@
 pkgbase = brygge
 	pkgdesc = Carries version-control history between systems: decodes Git, Mercurial, Subversion and CVS into a verifiable IR (built from source)
-	pkgver = 0.14.0
+	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://github.com/prikk-vcs/brygge
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = brygge
 	depends = glibc
 	depends = gcc-libs
 	optdepends = subversion: decode a local SVN repository (dump files need nothing)
-	source = brygge-0.14.0.tar.gz::https://github.com/prikk-vcs/brygge/archive/refs/tags/0.14.0.tar.gz
-	sha256sums = a60bad88fb90c919fabe8cba9eb41caf54c7176d7634a96e7112fdb7a727be00
+	source = brygge-0.14.1.tar.gz::https://github.com/prikk-vcs/brygge/archive/refs/tags/0.14.1.tar.gz
+	sha256sums = fd3edcc63c0ce5156e3474d43285ab0f35500298bcd8de64153e0f074fce92d4
 
 pkgname = brygge
