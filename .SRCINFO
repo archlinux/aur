@@ -1,6 +1,6 @@
 pkgbase = plannotator-bin
 	pkgdesc = Interactive review and annotation tool for AI coding agent plans with visual interface
-	pkgver = 0.29.52
+	pkgver = 0.29.53
 	pkgrel = 1
 	url = https://github.com/backnotprop/plannotator
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = plannotator-bin
 	conflicts = plannotator
 	conflicts = plannotator-git
 	options = !strip
-	source_x86_64 = plannotator-linux-x64-v0.29.52::https://github.com/backnotprop/plannotator/releases/download/v0.29.52/plannotator-linux-x64
-	sha256sums_x86_64 = 29af2b3dd5e0aaeee90fc68204c6fff7516b9a91a3ca3cb51f185569106aa5af
+	source_x86_64 = plannotator-linux-x64-v0.29.53::https://github.com/backnotprop/plannotator/releases/download/v0.29.53/plannotator-linux-x64
+	sha256sums_x86_64 = 92d235476e416f5a7f1f79c60f65e5d873e82d3f020df32762d4e124091a1a26
 
 pkgname = plannotator-bin
