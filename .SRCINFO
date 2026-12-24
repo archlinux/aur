@@ -1,6 +1,6 @@
 pkgbase = miabi-bin
 	pkgdesc = Self-hosted platform-as-a-service with GitOps, registry and monitoring
-	pkgver = 1.10.37
+	pkgver = 1.10.38
 	pkgrel = 1
 	url = https://github.com/miabi-io/miabi
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = miabi-bin
 	provides = miabi
 	conflicts = miabi
 	options = !debug
-	source_x86_64 = miabi-bin-1.10.37-x86_64.tar.gz::https://github.com/miabi-io/miabi/releases/download/v1.10.37/miabi_1.10.37_linux_amd64.tar.gz
-	sha256sums_x86_64 = 179f01bb8d6861bdfcc3268051639e6ba9c559c739fa21a5243f9dc769956490
-	source_aarch64 = miabi-bin-1.10.37-aarch64.tar.gz::https://github.com/miabi-io/miabi/releases/download/v1.10.37/miabi_1.10.37_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4de37578fce9ff398b6d11cc6fc8b0e815138b172154057ad973428934b78051
+	source_x86_64 = miabi-bin-1.10.38-x86_64.tar.gz::https://github.com/miabi-io/miabi/releases/download/v1.10.38/miabi_1.10.38_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3771df6f1c2f19f4df7966c48e2bea0be0b44207fe59168ddd787f6715e378d9
+	source_aarch64 = miabi-bin-1.10.38-aarch64.tar.gz::https://github.com/miabi-io/miabi/releases/download/v1.10.38/miabi_1.10.38_linux_arm64.tar.gz
+	sha256sums_aarch64 = 50ee5acb90797ba3fdbf44c1c529ad166b6b73b14545a9985b4b32154df22969
 
 pkgname = miabi-bin
