@@ -2,8 +2,8 @@
 # Contributor: Konstantin Rannev <konstantin d0t rannev at gmail d0t com>
 
 pkgname=lsfg-vk-bin
-pkgver=2.0.0
-pkgrel=2
+pkgver=2.1.0
+pkgrel=1
 pkgdesc="Lossless Scaling Frame Generation on Linux"
 arch=("x86_64")
 url="https://lsfg-vk.dev/"
@@ -19,7 +19,7 @@ provides=("${pkgname%-bin}=$pkgver")
 conflicts=("${pkgname%-bin}")
 source=("https://builds.lsfg-vk.dev/lsfg-vk-${pkgver}.tar.xz"
         "LICENSE")
-sha256sums=('d8378b45d378150ea9aba803a0ba855d8ce91ad9b3366ee0eb2036b06b08380c'
+sha256sums=('b406baedd07fe75ef63afea49bf884346a0c85cde3ccd87fedc5da5a91f19cba'
             '38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea')
 install=lsfg-vk.install
 noextract=("lsfg-vk-${pkgver}.tar.xz")
