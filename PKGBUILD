@@ -1,7 +1,7 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium-server-git
 _pkgname=devinorium
-pkgver=0.128.0.r4.g70d3e526
+pkgver=0.129.0.r5.g60080f2b
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - server (git build)"
 arch=('x86_64')
@@ -13,16 +13,13 @@ makedepends=('cargo' 'git' 'unzip' 'zip' 'curl')
 optdepends=('openssh: clone repositories over SSH')
 provides=('devinorium-server')
 conflicts=('devinorium-server')
-backup=('etc/devinorium/devinorium.env')
 _flutterver=3.47.7
 source=("git+https://gitlab.com/HttpAnimations/devinorium.git"
         "flutter_linux_${_flutterver}-stable.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutterver}-stable.tar.xz"
         "devinorium.service"
-        "devinorium.sysusers"
-        "devinorium.env")
+        "devinorium.sysusers")
 sha256sums=('SKIP'
             'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230'
-            'SKIP'
             'SKIP'
             'SKIP')
 
@@ -62,6 +59,5 @@ package() {
   install -Dm755 target/release/devinorium "$pkgdir/usr/bin/devinorium-server"
   install -Dm644 "$srcdir/devinorium.service" "$pkgdir/usr/lib/systemd/system/devinorium.service"
   install -Dm644 "$srcdir/devinorium.sysusers" "$pkgdir/usr/lib/sysusers.d/devinorium.conf"
-  install -Dm600 "$srcdir/devinorium.env" "$pkgdir/etc/devinorium/devinorium.env"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

@@ -1,6 +1,6 @@
 pkgbase = devinorium-server-git
 	pkgdesc = Self-hosted web UI for AI coding agents - server (git build)
-	pkgver = 0.128.0.r4.g70d3e526
+	pkgver = 0.129.0.r5.g60080f2b
 	pkgrel = 1
 	url = https://gitlab.com/HttpAnimations/devinorium
 	arch = x86_64
@@ -17,15 +17,12 @@ pkgbase = devinorium-server-git
 	provides = devinorium-server
 	conflicts = devinorium-server
 	options = !lto
-	backup = etc/devinorium/devinorium.env
 	source = git+https://gitlab.com/HttpAnimations/devinorium.git
 	source = flutter_linux_3.47.7-stable.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.7-stable.tar.xz
 	source = devinorium.service
 	source = devinorium.sysusers
-	source = devinorium.env
 	sha256sums = SKIP
 	sha256sums = af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230
-	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 

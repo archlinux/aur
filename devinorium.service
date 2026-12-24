@@ -9,8 +9,7 @@ User=devinorium
 Group=devinorium
 StateDirectory=devinorium devinorium/data
 WorkingDirectory=/var/lib/devinorium
-EnvironmentFile=-/etc/devinorium/devinorium.env
-ExecStart=/usr/bin/devinorium-server
+ExecStart=/usr/bin/devinorium-server --data-dir /var/lib/devinorium/data
 Restart=on-failure
 RestartSec=5
 
