@@ -4,10 +4,10 @@
 
 pkgname=claude-desktop-extra
 pkgver=19.56994.1
-pkgrel=5
+pkgrel=1
 # Number of the GitHub release (the -N in its tag and tarball name). Separate
 # from pkgrel so a packaging-only pkgrel bump does not change the source URL.
-_upstreamrel=5
+_upstreamrel=1
 pkgdesc="Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickjaja/claude-desktop-extra"
