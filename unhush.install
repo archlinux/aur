@@ -1,0 +1,21 @@
+post_install() {
+    cat <<'EOF'
+Nothing is running yet. To let your user control Unhush and start its service:
+    unhush setup
+Then open Unhush, or run: unhush find
+Do not enable zapret2.service at the same time; Unhush only uses its files.
+EOF
+}
+
+# Restarts the service with the new version, only if it was set up before
+post_upgrade() {
+    /usr/lib/unhush/unhush-service refresh || true
+}
+
+# Stops the service and takes back the firewall rules and DNS settings
+pre_remove() {
+    if [ -d /run/systemd/system ]; then
+        systemctl disable --now unhush.service 2>/dev/null || true
+    fi
+    /usr/lib/unhush/unhush-service uninstall || true
+}

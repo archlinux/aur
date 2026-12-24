@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Unhush
+Comment=Opens blocked sites
+Comment[tr]=Engelli siteleri açar
+TryExec=unhush-app
+Exec=unhush-app
+Icon=unhush
+Terminal=false
+Categories=Network;
+Keywords=dpi;zapret;discord;

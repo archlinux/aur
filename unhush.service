@@ -1,0 +1,11 @@
+[Unit]
+Description=Unhush background service
+After=network.target
+
+[Service]
+ExecStart=/usr/lib/unhush/unhush-service run
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
