@@ -2,7 +2,7 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=whyd
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Diagnose why your Linux system froze, crashed or shut down"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/vmaltarello/whyd/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('95b05bc7895f626473b9807c4e39ba789bec9a36b649b7a4981615875816cfb1')
+sha256sums=('f49b1045e2bb506e94751b3ebcbaf236618d4c64ac4ba495953e1c1d727372b4')
 
 build() {
 	cd "$pkgname-$pkgver"
@@ -20,7 +20,9 @@ build() {
 
 check() {
 	cd "$pkgname-$pkgver"
-	go test ./internal/...
+	# Upstream's UI tests assume the recorded sessions (Oct 2026) are less than
+	# 30 days old; they fail once the fixtures age past that window.
+	go test ./internal/... -skip '^(TestArrowsOnly|TestSessionLoading|TestOnlyBadWhileLoading|TestKernelChanged)$'
 }
 
 package() {
