@@ -127,8 +127,8 @@ prepare() {
   patch -p1 -i "$srcdir/remove-msal-broker.patch"
   rm -f extensions/microsoft-authentication/dist/{libmsalruntime.so,msal-node-runtime.node}
 
-  # The desktop build uses the checked-in protocol files and doesn't need the Codex CLI.
-  sed -i '/"@openai\/codex":/d' package.json
+  # The desktop build doesn't ship the Claude or Codex CLIs (loaded at runtime via product.agentSdks).
+  sed -i '/"@anthropic-ai\/claude-agent-sdk":/d; /"@openai\/codex":/d' package.json
 
   # see https://gitlab.archlinux.org/archlinux/packaging/packages/code/-/issues/42
   sed -r "s/\bsourcemap:\s*[\"'](inline|linked)[\"']/sourcemap: 'external'/" -i \
