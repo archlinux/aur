@@ -3,7 +3,7 @@
 
 pkgname='notifiarr-bin'
 appname='notifiarr'
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Official Client for Notifiarr.com'
 url='https://notifiarr.com'
@@ -14,20 +14,20 @@ makedepends=('go' 'gzip')
 options=('!strip')
 backup=('etc/notifiarr/notifiarr.conf')
 install=notifiarr.install
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Notifiarr/notifiarr/archive/refs/tags/v0.10.1.tar.gz")
-sha256sums=('7aabd51c61cf79d728412f2c326409f63b7adedeb293dfd28c74ffd741ce585f')
-source_x86_64=("${pkgname}-${pkgver}.x86_64.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.amd64.linux.gz")
-source_armhf=("${pkgname}-${pkgver}.armhf.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.arm.linux.gz")
-source_armv7h=("${pkgname}-${pkgver}.armv7h.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.arm.linux.gz")
-source_aarch64=("${pkgname}-${pkgver}.aarch64.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.arm64.linux.gz")
-source_i686=("${pkgname}-${pkgver}.i686.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.386.linux.gz")
-source_pentium4=("${pkgname}-${pkgver}.pentium4.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.10.1/notifiarr.386.linux.gz")
-sha256sums_x86_64=('24e5911468703c5946a7b11b770c31d27fe2832776d33d4ccc62b0f71c45b59a')
-sha256sums_armhf=('314f5f04deb53559692a62d716be085f96ad3d0d35f627c1ed5355b9ea455814')
-sha256sums_armv7h=('314f5f04deb53559692a62d716be085f96ad3d0d35f627c1ed5355b9ea455814')
-sha256sums_aarch64=('dce35023927de7a7b8bf10cd855a0b729dabd77636e5eb27ff5355ec45eec7e0')
-sha256sums_i686=('b2d4027d8b69ddbc9fb6383b47de636b310c376cad51a25c357f0d846b180aa4')
-sha256sums_pentium4=('b2d4027d8b69ddbc9fb6383b47de636b310c376cad51a25c357f0d846b180aa4')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Notifiarr/notifiarr/archive/refs/tags/v0.11.0.tar.gz")
+sha256sums=('0d0f096e99092c6319fe60299059ad60cfb9fba5aebd487ed7a0ada50874b2cc')
+source_x86_64=("${pkgname}-${pkgver}.x86_64.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.amd64.linux.gz")
+source_armhf=("${pkgname}-${pkgver}.armhf.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.arm.linux.gz")
+source_armv7h=("${pkgname}-${pkgver}.armv7h.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.arm.linux.gz")
+source_aarch64=("${pkgname}-${pkgver}.aarch64.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.arm64.linux.gz")
+source_i686=("${pkgname}-${pkgver}.i686.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.386.linux.gz")
+source_pentium4=("${pkgname}-${pkgver}.pentium4.gz::https://github.com/Notifiarr/notifiarr/releases/download/v0.11.0/notifiarr.386.linux.gz")
+sha256sums_x86_64=('a391ab99c2cf80c1e87447b0b2c4fb1e8101344b56dc242e66c98e141f015166')
+sha256sums_armhf=('ff9481b958da89db41a051247d941029dde1bb8acd46432be966d482bd7d0276')
+sha256sums_armv7h=('ff9481b958da89db41a051247d941029dde1bb8acd46432be966d482bd7d0276')
+sha256sums_aarch64=('d7ba76fd4299e41da3473a53e9cf1a9ca506e2deb5abe6568ea842df88180238')
+sha256sums_i686=('b60db9d70985721ab338687c6277dc1f565304fc992c91ec5dfc38dba36d1097')
+sha256sums_pentium4=('b60db9d70985721ab338687c6277dc1f565304fc992c91ec5dfc38dba36d1097')
 
 build() {
   cd "${appname}-${pkgver}"
