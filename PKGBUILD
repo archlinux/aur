@@ -1,7 +1,7 @@
 # Maintainer: goodroot <hyprwhspr@goodroot.ca>
 
 pkgname=hyprwhspr
-pkgver=1.60.0
+pkgver=1.61.0
 pkgrel=1
 pkgdesc="System-wide speech-to-text for Linux desktops"
 arch=('x86_64')
@@ -38,7 +38,7 @@ optdepends=(
 
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/goodroot/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bbe8bfcdf9394c85c5cd9025b91c342bb285a588f0c3f19edc7b6c42af66b5f9')
+sha256sums=('d325e524f233128d2a8b47476cf21bb92df624df97f71766cc0bb8a121e38c55')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
