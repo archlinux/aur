@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=markr-bin
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland (prebuilt)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('markr')
 options=('!strip' '!debug')
 _dir="markr-$pkgver-x86_64-linux"
 source=("$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('d411a1d6076a81f814215112880d1d3fee16ec811c9f895e321e008b240d4a04')
+sha256sums=('85205661aeea1b2a2289d6fc9e3458e0519ff78aebdba0fbb0e596d5cfbf2f85')
 
 package() {
   cd "$_dir"

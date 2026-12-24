@@ -1,6 +1,6 @@
 pkgbase = markr-bin
 	pkgdesc = Fast screenshot annotation tool for Wayland (prebuilt)
-	pkgver = 0.1.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/markr
 	arch = x86_64
@@ -18,11 +18,11 @@ pkgbase = markr-bin
 	depends = wayland
 	optdepends = zenity: choose files
 	optdepends = kdialog: choose files, instead of zenity
-	provides = markr=0.1.0
+	provides = markr=1.0.0
 	conflicts = markr
 	options = !strip
 	options = !debug
-	source = https://git.arch-box.net/LukasVH/markr/releases/download/v0.1.0/markr-0.1.0-x86_64-linux.tar.gz
-	sha256sums = d411a1d6076a81f814215112880d1d3fee16ec811c9f895e321e008b240d4a04
+	source = https://git.arch-box.net/LukasVH/markr/releases/download/v1.0.0/markr-1.0.0-x86_64-linux.tar.gz
+	sha256sums = 85205661aeea1b2a2289d6fc9e3458e0519ff78aebdba0fbb0e596d5cfbf2f85
 
 pkgname = markr-bin
