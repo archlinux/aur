@@ -1,4 +1,5 @@
-# Maintainer: Konstantin Gizdov <arch at kge dot pw>
+# Maintainer: Glucy2 <glucy-2@outlook.com>
+# Contributor: Konstantin Gizdov <arch at kge dot pw>
 # Contributor: Eric Berquist <eric dot berquist at gmail dot com>
 # Contributor: Siôn le Roux <sinisterstuf@gmail.com>
 
