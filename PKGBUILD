@@ -3,12 +3,12 @@
 
 pkgname=qtwebkit
 pkgver=2.3.4
-pkgrel=10
+pkgrel=11
 arch=('i686' 'x86_64')
 url='http://trac.webkit.org/wiki/QtWebKit'
 pkgdesc='An open source web browser engine (Qt port)'
 license=('LGPL-2.1-or-later' 'GPL-3.0-or-later')
-depends=('fontconfig' 'gcc-libs' 'glib2' 'glibc' 'gst-plugins-base-libs' 'gstreamer'
+depends=('fontconfig' 'glib2' 'glibc' 'gst-plugins-base-libs' 'gstreamer' 'libgcc'
          'libglvnd' 'libjpeg-turbo' 'libpng' 'libx11' 'libxrender' 'qt4' 'sqlite'
          'systemd-libs' 'zlib')
 makedepends=('git' 'gperf' 'python' 'ruby')
