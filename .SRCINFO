@@ -1,6 +1,6 @@
 pkgbase = biomcp-bin
 	pkgdesc = Biomedical data access for AI agents over MCP
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/genomoncology/biomcp
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = biomcp-bin
 	provides = biomcp
 	conflicts = biomcp
 	options = !debug
-	source = biomcp-bin-1.0.1-LICENSE::https://raw.githubusercontent.com/genomoncology/biomcp/v1.0.1/LICENSE
+	source = biomcp-bin-1.0.2-LICENSE::https://raw.githubusercontent.com/genomoncology/biomcp/v1.0.2/LICENSE
 	sha256sums = 43e30dabe7cb514a503d355d31ad1afc15f4326035fd227d200d84e3cc507404
-	source_x86_64 = biomcp-bin-1.0.1-x86_64.tar.gz::https://github.com/genomoncology/biomcp/releases/download/v1.0.1/biomcp-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 5cd41ea37b9461db3dcc334560c484c8dd17dd893fb6dc251afa8b0baec93414
-	source_aarch64 = biomcp-bin-1.0.1-aarch64.tar.gz::https://github.com/genomoncology/biomcp/releases/download/v1.0.1/biomcp-linux-arm64.tar.gz
-	sha256sums_aarch64 = 2ace0d0f63435f33353db65de69d5fb2b618e33b9a4bec2c771c3985c12cf726
+	source_x86_64 = biomcp-bin-1.0.2-x86_64.tar.gz::https://github.com/genomoncology/biomcp/releases/download/v1.0.2/biomcp-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 30730f88b18ae0142218e9a375ee5121d84cd642b7e58f2a3763e918540ce733
+	source_aarch64 = biomcp-bin-1.0.2-aarch64.tar.gz::https://github.com/genomoncology/biomcp/releases/download/v1.0.2/biomcp-linux-arm64.tar.gz
+	sha256sums_aarch64 = 0346a80b1873754ecce18ca6caca3c502374c2f7cdd43bb5702f6766ed64c8be
 
 pkgname = biomcp-bin
