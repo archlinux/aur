@@ -3,7 +3,7 @@
 pkgname='piped-proxy-git'
 _componentname="${pkgname%'-git'}"
 _componentnameshort="${_componentname#'piped-'}"
-pkgver=r556.f48bbdd
+pkgver=r603.108a6d8
 pkgrel=1
 pkgdesc='A proxy for Piped written in Rust, meant to superseed http3-ytproxy'
 arch=('x86_64')
@@ -23,7 +23,7 @@ sha256sums=('SKIP'
             '770849963cdb08afbd105257a31705f0ed2f672ab0db505a3e1e92ea6b5703e1'
             '901b0498701f09476fd41b1601eb6ef4e5933ddf131308c1dcda4c7afcbb99b5'
             'eb122e1cf5149be5e89a2ebfb158f29f305427cb8b2061d6728c53ad1d1b89d4'
-            'c344a5c826e047808511f17a789bb7dd4252a7a2bde7c16a14c87d47a2fd0501'
+            '33ae8ed1f1c5756fd802da2056aa33bd1cc388934dbcc2e445f7526d05abe548'
             'cebf88d702e304ff5b154002a6896b55b03c94ac4b3f0fe531beee84c9b7e884'
             '3d0431299afffa91a242a49b4fe0ce868b027312fb6a5d6ef170d40405cce9f9')
 
