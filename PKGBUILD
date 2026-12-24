@@ -1,6 +1,6 @@
 # Maintainer: westlaw
 pkgname=nvforever-bin
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc='Clean-room Fallout: New Vegas engine (official prebuilt release; requires game data)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=('nvforever')
 # Preserve upstream's line tables for crash reports; do not modify prebuilt binaries.
 options=('!strip' '!debug')
 _archive="NVForever-v${pkgver}-x86_64-unknown-linux-gnu"
-_archive_sha256='6b6b1ee6ddd7844970b95ab0a629b4feac9df612b783ce7bfb9c342ada2bf1ad'
+_archive_sha256='7cd2e062d4144723e2e7e3af00aa6a7b7285a0aae70c023c2ee66390a285c94e'
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz" 'nvforever.desktop')
 sha256sums=("$_archive_sha256" '1927e63790d5216c4f01c1fc18142551446e685184943bc91e57a0d31a10e6e0')
 
