@@ -7,7 +7,7 @@
 pkgbase=solana
 pkgname=(solana-cli agave-validator solana-dev solana)
 epoch=1
-pkgver=4.5.0
+pkgver=4.5.2
 pkgrel=1
 # Latest spl-token CLI. Ignore pinned version
 _splTokenCliVersion=6.0.0
@@ -25,7 +25,7 @@ source=("git+https://github.com/anza-xyz/agave.git#tag=v${pkgver}"
         "https://github.com/anza-xyz/platform-tools/releases/download/v${_platformToolsVersion}/platform-tools-linux-x86_64.tar.bz2"
         $pkgbase-sbf_sdk-path.patch)
 noextract=(platform-tools-linux-x86_64.tar.bz2)
-sha256sums=('91d663130412bf01bdce76dc71891824b505d1207300f7aa175dc97c25d7e99e'
+sha256sums=('73e94193e089f17eb856750df0a63057e925e085eacfe36b4013874f1c16defb'
             '3a2e9c5d741e86353f6cc31044e79fee87ad37ae0a5230293c0e09ac88342519'
             'c750e9374a42d1dd8e1004ca8d8ceab5811b14aa8739979a0fa123e9e53d88b6'
             '7b82eb420b5aebd1e5590db0ae25c523eca06724d4238ae02139690535636c37'
