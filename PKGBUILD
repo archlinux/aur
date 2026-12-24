@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-gallery-bin
-pkgver=0.11.1
+pkgver=0.11.2
 pkgrel=1
 pkgdesc="Unofficial Proton Photos and Drive gallery with a native photo and video viewer (binaries)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ conflicts=('proton-gallery' 'proton-gallery-git')
 options=('!strip' '!debug')
 # The Debian package holds the whole installed tree, basemap included.
 source=("proton-gallery_$pkgver-1_amd64.deb::$_repo/releases/download/v$pkgver/proton-gallery_$pkgver-1_amd64.deb")
-sha256sums=('56a740ff93fb73369f99ffd100239daf3ebc98704b2c27599df46fd0b045219c')
+sha256sums=('41d3aa467f883ac5e5a5fbe558d1eb4b0a5d37582d56076a0500367bd167e71e')
 
 package() {
   bsdtar -xf "$srcdir/data.tar.zst" -C "$pkgdir"
