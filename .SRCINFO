@@ -1,0 +1,23 @@
+pkgbase = fxsound-linux-bin
+	pkgdesc = Audio enhancer with a 10-band equalizer and effects for Linux
+	pkgver = 1.6.0
+	pkgrel = 1
+	url = https://github.com/Raul909/FXSound_For_Linux
+	arch = x86_64
+	license = MIT
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libpulse
+	depends = pulse-native-provider
+	depends = libayatana-appindicator
+	provides = fxsound-linux=1.6.0
+	conflicts = fxsound-linux
+	noextract = fxsound-linux_1.6.0_amd64.deb
+	options = !strip
+	options = !debug
+	source = https://github.com/Raul909/FXSound_For_Linux/releases/download/v1.6.0/fxsound-linux_1.6.0_amd64.deb
+	source = LICENSE
+	sha256sums = 99e8f41a80d3ba85ca45c60a7e0997a99d1351f4bf21437032880af3236db430
+	sha256sums = 8121ad1532df9c3313662d471ba96d12bc86ba9a8bb8089b54e95558ac46908d
+
+pkgname = fxsound-linux-bin
