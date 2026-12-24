@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A delicious REST client for your terminal"
 
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('9edf00db6c6b348a555b43cc43cbd2e0dc68d16e14c68d56ccdf0ad768ac6152'
+sha256sums=('ee73073af5c7b49e577ee8612e3fa3567405af85ed64e255f5d400eb0b9c5e02'
             'fcf353912854f70ba3768b3755a934d16b8cbc98ed183cc1e8124639b179ef01')
-sha256sums_x86_64=('6067f64f01bd20bf0fed08840f907a4feab8f94aa8171d0375eae3c5b68f8268')
-sha256sums_aarch64=('5c6e9e3c1b2d165f4a64c8249938d64adcfe590100539a98f1985de64e0cd02d')
+sha256sums_x86_64=('4f6334c2a05973991cd3ce8152c8889e819d9a3a4ac559a97ad162708d9f0bc2')
+sha256sums_aarch64=('b09107d5882ef8397774c2e3c28311eb8586429b2af9b55520bac3ccff40edb6')
 
 
 package() {
