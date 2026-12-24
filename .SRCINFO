@@ -1,12 +1,12 @@
 pkgbase = atp-bin
 	pkgdesc = Fountain-coded file transfer (RaptorQ over UDP/QUIC) that outruns tuned rsync on real networks
 	pkgver = 0.3.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Dicklesworthstone/atp
 	arch = x86_64
 	arch = aarch64
 	license = LicenseRef-MIT-with-OpenAI-Anthropic-Rider
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = atp
 	conflicts = atp

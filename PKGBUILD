@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=atp-bin
 pkgver=0.3.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Fountain-coded file transfer (RaptorQ over UDP/QUIC) that outruns tuned rsync on real networks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Dicklesworthstone/atp'
 license=('LicenseRef-MIT-with-OpenAI-Anthropic-Rider')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
