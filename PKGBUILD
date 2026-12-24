@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=reformed-agent-bin
-pkgver=0.25.3
+pkgver=0.25.7
 pkgrel=1
 pkgdesc="Autonomous AI agent with a terminal UI and a gateway for chat platforms"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/reformed-agent-linux-
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/reformed-agent-linux-aarch64.tar.gz")
 sha256sums=('cd6a67b7275f41ecad5814556c791075938caa0e460f9351457aa4e7ba0a068f'
             '613240459d4bd3d0440f7170558deabb0689d1d09367d2edaa2e94566fe38f4b')
-sha256sums_x86_64=('d18f6b40d85e93671fd081e42d394323543ed872caa05d8752e6b4dbdcb208e6')
-sha256sums_aarch64=('0e0d4b0421d83d8f652b46639bc89e06df2785ff1f9e2932d1046f022eedbc5f')
+sha256sums_x86_64=('eca8b762730af099a89903ef2a63b9ce32884746de0e216ca6c2e39eb1a58870')
+sha256sums_aarch64=('63a47cf35c477cb115ac4a2393ae12a1ac0d7f6c281d302b19a1c5ce1786a133')
 
 package() {
   install -Dm755 "reformed" -t "${pkgdir}/usr/bin"

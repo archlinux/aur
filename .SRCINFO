@@ -1,6 +1,6 @@
 pkgbase = reformed-agent-bin
 	pkgdesc = Autonomous AI agent with a terminal UI and a gateway for chat platforms
-	pkgver = 0.25.3
+	pkgver = 0.25.7
 	pkgrel = 1
 	url = https://github.com/yungSNAT/reformed-agent
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = reformed-agent-bin
 	provides = reformed-agent
 	conflicts = reformed-agent
 	options = !debug
-	source = reformed-agent-bin-0.25.3-LICENSE::https://raw.githubusercontent.com/yungSNAT/reformed-agent/v0.25.3/LICENSE
-	source = reformed-agent-bin-0.25.3-NOTICE::https://raw.githubusercontent.com/yungSNAT/reformed-agent/v0.25.3/NOTICE
+	source = reformed-agent-bin-0.25.7-LICENSE::https://raw.githubusercontent.com/yungSNAT/reformed-agent/v0.25.7/LICENSE
+	source = reformed-agent-bin-0.25.7-NOTICE::https://raw.githubusercontent.com/yungSNAT/reformed-agent/v0.25.7/NOTICE
 	sha256sums = cd6a67b7275f41ecad5814556c791075938caa0e460f9351457aa4e7ba0a068f
 	sha256sums = 613240459d4bd3d0440f7170558deabb0689d1d09367d2edaa2e94566fe38f4b
-	source_x86_64 = reformed-agent-bin-0.25.3-x86_64.tar.gz::https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.3/reformed-agent-linux-x86_64.tar.gz
-	sha256sums_x86_64 = d18f6b40d85e93671fd081e42d394323543ed872caa05d8752e6b4dbdcb208e6
-	source_aarch64 = reformed-agent-bin-0.25.3-aarch64.tar.gz::https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.3/reformed-agent-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0e0d4b0421d83d8f652b46639bc89e06df2785ff1f9e2932d1046f022eedbc5f
+	source_x86_64 = reformed-agent-bin-0.25.7-x86_64.tar.gz::https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.7/reformed-agent-linux-x86_64.tar.gz
+	sha256sums_x86_64 = eca8b762730af099a89903ef2a63b9ce32884746de0e216ca6c2e39eb1a58870
+	source_aarch64 = reformed-agent-bin-0.25.7-aarch64.tar.gz::https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.7/reformed-agent-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 63a47cf35c477cb115ac4a2393ae12a1ac0d7f6c281d302b19a1c5ce1786a133
 
 pkgname = reformed-agent-bin
