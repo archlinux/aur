@@ -1,13 +1,14 @@
 pkgbase = cudnn-pascal
 	pkgdesc = NVIDIA cuDNN library for Pascal GPUs (CUDA 12.x; pinned to latest Pascal-supported cuDNN)
 	pkgver = 9.10.2.21
-	pkgrel = 2
+	pkgrel = 3
 	url = https://developer.nvidia.com/cuDNN
 	arch = x86_64
 	license = LicenseRef-NVIDIA-cuDNN
 	depends = cuda-pascal
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	depends = libz.so
 	provides = cudnn

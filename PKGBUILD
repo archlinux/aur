@@ -3,7 +3,7 @@
 pkgname=cudnn-pascal
 pkgver=9.10.2.21
 _cudaver=12
-pkgrel=2
+pkgrel=3
 # Pascal boundary: cuDNN 9.11.0 removed Maxwell/Pascal/Volta support (9.11.0
 # release notes; its support matrix starts at Turing). Anything below 9.11 is
 # Pascal-capable, so track the newest pre-9.11 redist line and read the full
@@ -25,7 +25,8 @@ license=(LicenseRef-NVIDIA-cuDNN)
 depends=(
   cuda-pascal
   glibc
-  gcc-libs
+  libgcc
+  libstdc++
   zlib
   'libz.so'
 )
