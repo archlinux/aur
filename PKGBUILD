@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r86.g410d2ee
+pkgver=r87.g47813b1
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -59,12 +59,12 @@ optdepends=(
   'tesseract: copy text tool (with a tesseract-data package per language)'
   'wf-recorder: record tool'
   'onnxruntime-cpu: local Parakeet dictation on CPU'
-  'wtype: pasting from the clipboard history'
+  'wtype: pasting from the clipboard history, and dictations with line breaks'
   'zbar: scan code tool'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r86.g410d2ee/speshell-r86.g410d2ee-x86_64.tar.zst')
-sha256sums=('14dda6abe54ee36b1c246cd9fd16736f2ef2ab6c7e6631e5afdd2b63c8a3f5fa')
+source=('https://github.com/vcoscrato/speshell/releases/download/r87.g47813b1/speshell-r87.g47813b1-x86_64.tar.zst')
+sha256sums=('3bc94db6de79c712141971a41b5fa6b01559036a42afd3aa90bcd0cc68eeaa00')
 
 package() {
   cp -a usr "$pkgdir/"
