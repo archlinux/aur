@@ -1,13 +1,13 @@
 pkgbase = hledger-lsp
 	pkgdesc = Language Server Protocol (LSP) implementation for hledger journal files
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/juev/hledger-lsp
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = https://github.com/juev/hledger-lsp/archive/v0.4.3/hledger-lsp-0.4.3.tar.gz
-	sha256sums = 25e9cbdab9ce22dbdba00a05b5444743bd91176ec61c2c1804932f2d1abe8bd5
+	source = https://github.com/juev/hledger-lsp/archive/v0.4.4/hledger-lsp-0.4.4.tar.gz
+	sha256sums = 80aa6ba184d036cbf264d5bbc3dd009403ab60c74972eacaa1e104150e06b1c4
 
 pkgname = hledger-lsp
