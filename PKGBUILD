@@ -18,8 +18,8 @@
 # rocm-llvm supplies llvm-objdump/llvm-mc at build time. No GPU is needed
 # to build -- make verify-* only assembles, statically verifies and links.
 pkgname=plasm-rocm-git
-_commit=5d03c8568afb178afca2e845f06ac877f015432c
-pkgver=r174.g5d03c85
+_commit=de744f4b87ecb05652469c3514d5b45bf6d09489
+pkgver=r189.gde744f4
 pkgrel=1
 pkgdesc='Plasm (pl.asm) native-assembly AI inference engines for AMD CDNA GPUs'
 arch=('x86_64')
@@ -116,7 +116,26 @@ build() {
 check() {
   cd "$srcdir/plasm"
   # CPU-only reference tests (no GPU, no model weights needed).
-  make -j"$(nproc)" test-cpu
+  #
+  # Upstream r188 turned `make test-cpu` into a superset that also runs the
+  # toolchain-internal suites (toolchain/verify/tests/test_amdgpu_verify.py
+  # and test_kbundle.py, hotswap/tests/test_hotswap_core.py and the hotswap
+  # make targets). Those are written against AMD's internal LLVM: e.g.
+  # test_amdgpu_verify.py expects a gfx1250 tensor_load_to_lds stream with
+  # register-group operands to decode cleanly, while every objdump that
+  # exists as a package (Arch llvm 23, Arch rocm-llvm 10.2, the AMD ROCm
+  # 10.2.0 bundle) prints that opcode as raw data -- the internal suites
+  # cannot pass here. Run the toolchain-supported subset instead; build()
+  # still verifies the produced gfx90a kernels through the same verifier.
+  make -j"$(nproc)" -C serving test || return 1
+  make -j"$(nproc)" -C baremetal test-gpuvm || return 1
+  python3 -I toolchain/verify/tests/test_x86_call_clobber.py || return 1
+  ( cd arch/gfx1151/tests/qwen4ctx && \
+      for _t in test_*_cpu.py; do python3 -I "$_t" || exit 1; done ) || return 1
+  ( cd arch/gfx1100/tests/qwen4ctx && \
+      for _t in test_*_cpu.py; do python3 -I "$_t" || exit 1; done ) || return 1
+  bash arch/gfx1100/engines/qwen4ctx/pf_gemm/tests/run_cpu_checks.sh quick \
+    || return 1
 }
 
 package() {
