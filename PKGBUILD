@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=flectar-mail
-pkgver=0.1.0beta.1
+pkgver=0.1.0beta.2
 pkgrel=1
 url="https://${pkgname%-*}.com"
 _url="https://github.com/${pkgname/-//}"
@@ -29,7 +29,7 @@ _tag=${pkgver/alpha/-alpha}
 _tag=${_tag/beta/-beta}
 _archive="${pkgname#*-}-$_tag"
 source=("$_url/archive/refs/tags/v$_tag/$_archive.tar.gz")
-sha256sums=('bb4e9288b32e3309814527229896886893d71d5de97677d77921be31dd9be960')
+sha256sums=('fe32e9bca63c1382e1c1aa18d425a20496832d0e195e77806e0cc1c75d1ed34f')
 
 _srcenv() {
 	cd "$_archive"

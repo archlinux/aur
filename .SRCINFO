@@ -1,6 +1,6 @@
 pkgbase = flectar-mail
 	pkgdesc = a lightweight, native client for email, calendars, and contacts
-	pkgver = 0.1.0beta.1
+	pkgver = 0.1.0beta.2
 	pkgrel = 1
 	url = https://flectar.com
 	arch = x86_64
@@ -17,8 +17,8 @@ pkgbase = flectar-mail
 	optdepends = gnupg: OpenPGP signing and encryption
 	optdepends = org.freedesktop.secrets: secret service provider for storing account credentials
 	optdepends = xdg-desktop-portal: OAuth sign-in
-	source = https://github.com/flectar/mail/archive/refs/tags/v0.1.0-beta.1/mail-0.1.0-beta.1.tar.gz
-	sha256sums = bb4e9288b32e3309814527229896886893d71d5de97677d77921be31dd9be960
+	source = https://github.com/flectar/mail/archive/refs/tags/v0.1.0-beta.2/mail-0.1.0-beta.2.tar.gz
+	sha256sums = fe32e9bca63c1382e1c1aa18d425a20496832d0e195e77806e0cc1c75d1ed34f
 
 pkgname = flectar-mail
 	depends = dbus
