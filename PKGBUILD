@@ -4,7 +4,7 @@ pkgauthor=haris-rancevas
 pkgname=tie
 pkgdesc="A fast, mouse-friendly code editor for your terminal"
 
-pkgver=1.3.5
+pkgver=1.3.6
 pkgrel=1
 pkgvername=v${pkgver}
 
@@ -21,7 +21,7 @@ makedepends=('go')
 provides=("${pkgname}")
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${pkgvername}.tar.gz")
-sha256sums=('1d159693a42de002a1a0be636f6e5ea7546bbad2cbaf863a631cfb3c27bf346e')
+sha256sums=('9f9bf0a61f3454534b8196723a95900b27f9fc5ea1a169452f5dfbfb0425a478')
 
 
 prepare() {
