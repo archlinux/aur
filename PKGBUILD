@@ -1,18 +1,33 @@
 # Maintainer: danalec
+# Portable builds only in rgy-search-bin; never detect builder CPU in package().
 pkgname=rgy-search-znver4-bin
 install='rgy-search-znver4-bin.install'
-pkgver=0.4.0
+pkgver=0.9.0
 pkgrel=1
-pkgdesc="Whole-filesystem name search and content search in one stack (AMD Zen 4 optimized binary release)"
+pkgdesc="Whole-filesystem name search and content search in one stack (AMD Zen 4/5 binary release)"
 arch=('x86_64')
 url="https://github.com/danalec/rgy"
-license=('Apache-2.0')
+license=('AGPL-3.0-only')
 depends=('glibc' 'gcc-libs')
-provides=('rgy-search-bin')
-conflicts=('rgy-search-bin' 'rgy-search-avx2-bin')
-source=("rgy-v${pkgver}-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v${pkgver}/rgy-v${pkgver}-znver4-linux.tar.gz")
-sha256sums=('d587fd15e63e271f4acb2f11344a65469fc46927d47ba46da5c37da7da6fdac9')
-options=('!strip')
+optdepends=(
+    'freetype2: crisp FreeType font rendering in rgxy (otherwise 8x8 bitmap fallback)'
+    'libxkbcommon: native Wayland keyboard layout and modifier support in rgxy'
+    'wl-clipboard: clipboard copy/paste support in rgxy on Wayland'
+    'libx11: X11 / XWayland fallback backend for rgxy'
+    'zenity: native Save/Open file dialogs in the CAS pane'
+    'kdialog: alternative Save/Open file dialogs on KDE'
+    'xdg-utils: open and reveal files with xdg-open'
+    'fontconfig: system font discovery for the CAS font picker'
+    'libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)'
+    'mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)'
+    'glib2: provides gdbus for Wayland GlobalShortcuts portal support'
+    'xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)'
+)
+provides=('rgy-search' 'rgy-search-bin')
+conflicts=('rgy-search' 'rgy-search-bin' 'rgy-search-avx2-bin' 'rgy-search-git')
+options=('!strip' '!debug')
+source=('rgy-v0.9.0-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.0/rgy-v0.9.0-znver4-linux.tar.gz')
+sha256sums=('14e170af16869d611f7c16b2b2dd944c05d3832276fcf71fbeb2d036112fbaa4')
 
 package() {
     cd "${srcdir}"
@@ -24,9 +39,25 @@ package() {
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
     install -Dm644 MANUAL.md "${pkgdir}/usr/share/doc/${pkgname}/MANUAL.md"
     install -Dm644 FORMATS.md "${pkgdir}/usr/share/doc/${pkgname}/FORMATS.md"
+    if [[ -d docs ]]; then
+        install -d "${pkgdir}/usr/share/doc/${pkgname}/docs"
+        cp -a docs/. "${pkgdir}/usr/share/doc/${pkgname}/docs/"
+    fi
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -Dm644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
-    install -Dm644 LICENSE-MIT "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
+    install -Dm644 LICENSE-COMMERCIAL "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-COMMERCIAL"
     install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
     install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
+    install -Dm644 packaging/linux/rgxy.desktop "${pkgdir}/usr/share/applications/rgxy.desktop"
+    install -Dm644 packaging/linux/rgxy.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/rgxy.png"
+    install -Dm644 packaging/linux/rgy-tabfilter.xml "${pkgdir}/usr/share/mime/packages/rgy-tabfilter.xml"
+    install -Dm644 packaging/linux/rgy-tabfilter.svg "${pkgdir}/usr/share/icons/hicolor/scalable/mimetypes/application-x-rgy-tabfilter.svg"
+    install -Dm644 packaging/linux/rgy-searchd.service "${pkgdir}/usr/lib/systemd/user/rgy-searchd.service"
+    install -Dm644 packaging/linux/rgy-searchd.socket "${pkgdir}/usr/lib/systemd/user/rgy-searchd.socket"
+    install -Dm644 packaging/linux/man/rgy.1 "${pkgdir}/usr/share/man/man1/rgy.1"
+    install -Dm644 packaging/linux/man/searchd.1 "${pkgdir}/usr/share/man/man1/searchd.1"
+    install -Dm644 packaging/linux/man/rgxy.1 "${pkgdir}/usr/share/man/man1/rgxy.1"
+    install -Dm644 packaging/linux/man/rgy-autostart.1 "${pkgdir}/usr/share/man/man1/rgy-autostart.1"
+    install -Dm644 packaging/linux/completions/rgy.bash "${pkgdir}/usr/share/bash-completion/completions/rgy"
+    install -Dm644 packaging/linux/completions/_rgy "${pkgdir}/usr/share/zsh/site-functions/_rgy"
+    install -Dm644 packaging/linux/completions/rgy.fish "${pkgdir}/usr/share/fish/vendor_completions.d/rgy.fish"
 }

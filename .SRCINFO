@@ -1,18 +1,34 @@
 pkgbase = rgy-search-znver4-bin
-	pkgdesc = Whole-filesystem name search and content search in one stack (AMD Zen 4 optimized binary release)
-	pkgver = 0.4.0
+	pkgdesc = Whole-filesystem name search and content search in one stack (AMD Zen 4/5 binary release)
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/danalec/rgy
 	install = rgy-search-znver4-bin.install
 	arch = x86_64
-	license = Apache-2.0
+	license = AGPL-3.0-only
 	depends = glibc
 	depends = gcc-libs
+	optdepends = freetype2: crisp FreeType font rendering in rgxy (otherwise 8x8 bitmap fallback)
+	optdepends = libxkbcommon: native Wayland keyboard layout and modifier support in rgxy
+	optdepends = wl-clipboard: clipboard copy/paste support in rgxy on Wayland
+	optdepends = libx11: X11 / XWayland fallback backend for rgxy
+	optdepends = zenity: native Save/Open file dialogs in the CAS pane
+	optdepends = kdialog: alternative Save/Open file dialogs on KDE
+	optdepends = xdg-utils: open and reveal files with xdg-open
+	optdepends = fontconfig: system font discovery for the CAS font picker
+	optdepends = libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)
+	optdepends = mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)
+	optdepends = glib2: provides gdbus for Wayland GlobalShortcuts portal support
+	optdepends = xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)
+	provides = rgy-search
 	provides = rgy-search-bin
+	conflicts = rgy-search
 	conflicts = rgy-search-bin
 	conflicts = rgy-search-avx2-bin
+	conflicts = rgy-search-git
 	options = !strip
-	source = rgy-v0.4.0-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.4.0/rgy-v0.4.0-znver4-linux.tar.gz
-	sha256sums = d587fd15e63e271f4acb2f11344a65469fc46927d47ba46da5c37da7da6fdac9
+	options = !debug
+	source = rgy-v0.9.0-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.0/rgy-v0.9.0-znver4-linux.tar.gz
+	sha256sums = 14e170af16869d611f7c16b2b2dd944c05d3832276fcf71fbeb2d036112fbaa4
 
 pkgname = rgy-search-znver4-bin
