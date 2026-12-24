@@ -1,7 +1,7 @@
 pkgbase = litunes-bin
 	pkgdesc = iOS/iPhone/iPad manager (iTunes/iMazing alternative): USB/Wi-Fi, AirPlay, iCloud
 	pkgver = 0.3.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/molnari811023/LiTunes
 	install = litunes.install
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = litunes-bin
 	depends = gst-plugins-bad-libs
 	depends = avahi
 	depends = icloud-rs-bin
+	optdepends = litunes-gui-bin: Desktop GUI frontend (Tauri v2 + React)
 	provides = litunes
 	provides = litunes-tui
 	conflicts = litunes
