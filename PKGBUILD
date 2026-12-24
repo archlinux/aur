@@ -2,7 +2,7 @@
 # Installs the prebuilt earshot binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-earshot-bin
 _app=earshot
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A clean volume control for PipeWire and PulseAudio, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-earshot')
 conflicts=('soroi-earshot' 'earshot')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9d8515da66a9cc2c6ea98188601c228e9f8aea424f7d1b42d464e0d1ab3d7374')
+sha256sums_x86_64=('e29de57c0c65c3045e5f54823c6079208b9b1749316125ac3f34c8ef59702aeb')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
