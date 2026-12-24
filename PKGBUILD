@@ -3,7 +3,7 @@
 # Helpful URL: https://prowlarr.servarr.com/v1/update/nightly?version=0.0.0.0&os=linux&runtime=netcore&arch=x64&includeMajorVersion=true
 
 pkgname=prowlarr-nightly-bin
-pkgver=3.3.0.5894
+pkgver=3.3.0.5896
 pkgrel=1
 pkgdesc='Indexer manager/proxy for usenet and torrent users (nightly builds)'
 arch=(x86_64 aarch64 armv7h)
@@ -57,9 +57,9 @@ sha256sums=('5cb90253a2c8c42a98ad8b7573d6905ad478b877dffbe50b9f7667f28cdbd806'
             '0c9d7cda701395a8ddb708c111de58437543485702de23e23a0164a162a53bbc'
             'ee61f5621eae6ab932fb093a4f75a0ab11bf9e3ca829f0d34c25014f68aeff7d'
             '75591d19518bafc60862c60848ecad84f92c7f2b47b2b4eeafcbbbd650a43043')
-sha256sums_x86_64=('b2c9af35a92f44e39efb8d68a05a226ef6707542c30c2e46442c27fc6973c399')
-sha256sums_aarch64=('0b573a2ad83cfdb82031182cda26dc300d5e420f62955110654a8d147444a249')
-sha256sums_armv7h=('bb15838f88ff5ff91784b1e0ad66fea396848d83438c7f61dab3d51f9041e1ea')
+sha256sums_x86_64=('3257e3f7b9314d44988020550799cee87e6e8239beed7739dc193ceceeb3c9a3')
+sha256sums_aarch64=('d489dd4fb11afa1be56a15e731c32ed0e37a208e5c712057fb75903f38c76fe0')
+sha256sums_armv7h=('ad0b77791ce4ede844f65bbd3e4b7a96ba5f9f16b1d50e9dc2094acadd47defb')
 
 package() {
   install -dm755 "${pkgdir}/usr/lib/prowlarr/bin"
