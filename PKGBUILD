@@ -6,13 +6,13 @@
 pkgname=povly-stream-bin
 pkgver=0.3.0
 pkgrel=1
-pkgdesc="Мультичат стримов: Twitch, YouTube, Kick, VK Video (готовый бинарник)"
+pkgdesc="Multichat for streamers: Twitch, YouTube, Kick and VK Video Live (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/povly/povlyStream"
 license=('GPL3')
 depends=('libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'openssl')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/povly-stream-linux-amd64.tar.gz")
-sha256sums=('fcf207006358d0e0373bf7016daf90a3e5ba08682bc88bcf2e3ef4b458954ee5')
+sha256sums=('8b7c3fcbe0bd66ce59bba672c8fa120723da858bb922529bbf0b295076eba2a5')
 
 package() {
 	install -Dm755 povly-stream-linux-amd64/povly-stream \
