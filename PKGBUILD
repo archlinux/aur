@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=tgrep-bin
-pkgver=1.3.3
+pkgver=1.3.4
 pkgrel=1
 pkgdesc="Trigram-indexed grep with a client/server architecture for fast local regex search in large codebases"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("tgrep-${pkgver}-LICENSE::https://raw.githubusercontent.com/microsoft/tg
 source_x86_64=("${_archive_x86_64}::${url}/releases/download/v${pkgver}/${_archive_x86_64}")
 source_aarch64=("${_archive_aarch64}::${url}/releases/download/v${pkgver}/${_archive_aarch64}")
 sha256sums=('5baa259ffd1a975780869d7d2925212224c92206cefb96fb2bf0b146650e5029')
-sha256sums_x86_64=('5c858a0c795134515e7fd25a2b945afeffe50a580ea10e485ffa4cc8e9fae1ab')
-sha256sums_aarch64=('90a04a8d4f594adb8a7986e66a14e3b87a3b88e159172e578cc027cf9dce1393')
+sha256sums_x86_64=('ff43165d8922ea9263660a9793b138efc8918e33bbf52ab473471437b4ac6823')
+sha256sums_aarch64=('5e6a5ff1c51d3b1ef8630263888a1ad92255548d6d6ee099a6eed87bf7185c6a')
 noextract=("${_archive_x86_64}" "${_archive_aarch64}")
 
 package() {
