@@ -1,6 +1,6 @@
 pkgbase = txtop-bin
 	pkgdesc = Terminal display of the transaction mempool of a Cardano node
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/blinklabs-io/txtop
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = txtop-bin
 	conflicts = txtop
 	options = !strip
 	options = !debug
-	source = txtop-0.17.0-LICENSE::https://raw.githubusercontent.com/blinklabs-io/txtop/v0.17.0/LICENSE
+	source = txtop-0.17.1-LICENSE::https://raw.githubusercontent.com/blinklabs-io/txtop/v0.17.1/LICENSE
 	sha256sums = 73a1e2677d35c4a758ad552fa8bfc59079f583118d657342d7499e363fe23fd0
-	source_x86_64 = txtop-0.17.0-x86_64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.0/txtop-v0.17.0-linux-amd64
-	sha256sums_x86_64 = 98540fd237f3d5efbd5fb7ce2316b033d7c9a600f1c4824d9958eff4b1065c14
-	source_aarch64 = txtop-0.17.0-aarch64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.0/txtop-v0.17.0-linux-arm64
-	sha256sums_aarch64 = c1527400ea4abdd9c8770e26ea2d80043bc865dd61f2e74c8338098f53f6ac53
+	source_x86_64 = txtop-0.17.1-x86_64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.1/txtop-v0.17.1-linux-amd64
+	sha256sums_x86_64 = 4a939f2bfa77963cce05a0776b716343957db0642a697ed4ee7f55f70fff67cb
+	source_aarch64 = txtop-0.17.1-aarch64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.1/txtop-v0.17.1-linux-arm64
+	sha256sums_aarch64 = 7454114cdafb15a8dd86a16e9eb7130552e0baba56d40ee37fb5dc832b4471ec
 
 pkgname = txtop-bin
