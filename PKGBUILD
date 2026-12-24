@@ -2,7 +2,7 @@
 
 pkgname=confluence-cli
 _npmname=confluence-cli
-pkgver=2.31.6
+pkgver=2.31.7
 pkgrel=1
 pkgdesc="Command-line interface for Atlassian Confluence"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/confluence-cli-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('25c8cf90ff95cd115cb7ae2011b74bec4a26e139192b971e90a6bfd56810eddf')
+sha256sums=('2ca97994b0e48d4a51a4f65ac07545f8e4e5501be60cb8e2617c93a1e89ffa2b')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
