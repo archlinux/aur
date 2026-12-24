@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=klayout-pex
 _pkgname=kpex
-pkgver=0.16.3
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Parasitic Extraction (PEX) tool for KLayout"
 arch=("any")
@@ -43,7 +43,7 @@ optdepends=(
 )
 options=()
 source=("${pkgname}-${pkgver}.tar.gz::${_git_url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('fdbcb707ce9cc799c7d89bc156adefa785d6a490fc4c13ab78c85960edf3d0b641da86ddc5748d42bb8c6c696146e136f0fab31f3e705e9d70fcdb450ebf7f30')
+b2sums=('a495bbdd4a4a418ef350c19a3ba5452ca2b042c17bf0ef23d431bed7163cbbf8b58898bff2f7152d920d28f11b6eb3a907c9e53baa329a940c96310a5200c590')
 
 build() {
 	cd ${_pkgname}-${pkgver}
