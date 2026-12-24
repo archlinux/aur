@@ -1,13 +1,13 @@
 pkgbase = eilmeldung-bin
 	pkgdesc = a TUI RSS reader based on the news-flash library
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/christo-auer/eilmeldung
 	arch = x86_64
 	license = GPL-3.0-or-later
 	conflicts = eilmeldung
 	conflicts = eilmeldung-git
-	source = eilmeldung-bin-2.0.0.tar.gz::https://github.com/christo-auer/eilmeldung/releases/download/2.0.0/eilmeldung-x86_64-unknown-linux-musl-2.0.0.tar.gz
-	sha256sums = ad2aa12b72d2b726a8112cded509ac3a61e1e60731066bb10144ec0b5ad1e94f
+	source = eilmeldung-bin-2.0.1.tar.gz::https://github.com/christo-auer/eilmeldung/releases/download/2.0.1/eilmeldung-x86_64-unknown-linux-musl-2.0.1.tar.gz
+	sha256sums = 680782da264b673ca3e10e5375aee60446cf7f78bef460f82a5e9d52b75fa009
 
 pkgname = eilmeldung-bin
