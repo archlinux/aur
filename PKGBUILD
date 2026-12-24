@@ -4,7 +4,7 @@
 # релизах подставляет packaging/aur/publish.sh; первая подача — вручную.
 
 pkgname=povly-stream-bin
-pkgver=0.1.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Мультичат стримов: Twitch, YouTube, Kick, VK Video (готовый бинарник)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ url="https://github.com/povly/povlyStream"
 license=('GPL3')
 depends=('libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'openssl')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/povly-stream-linux-amd64.tar.gz")
-sha256sums=('d169ff3f836d821e7e4de86dc869e643f4b509c211fa139316a26d1c307904d1')
+sha256sums=('fcf207006358d0e0373bf7016daf90a3e5ba08682bc88bcf2e3ef4b458954ee5')
 
 package() {
 	install -Dm755 povly-stream-linux-amd64/povly-stream \

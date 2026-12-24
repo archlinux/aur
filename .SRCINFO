@@ -1,6 +1,6 @@
 pkgbase = povly-stream-bin
 	pkgdesc = Мультичат стримов: Twitch, YouTube, Kick, VK Video (готовый бинарник)
-	pkgver = 0.1.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/povly/povlyStream
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = povly-stream-bin
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = openssl
-	source = povly-stream-bin-0.1.1.tar.gz::https://github.com/povly/povlyStream/releases/download/v0.1.1/povly-stream-linux-amd64.tar.gz
-	sha256sums = d169ff3f836d821e7e4de86dc869e643f4b509c211fa139316a26d1c307904d1
+	source = povly-stream-bin-0.3.0.tar.gz::https://github.com/povly/povlyStream/releases/download/v0.3.0/povly-stream-linux-amd64.tar.gz
+	sha256sums = fcf207006358d0e0373bf7016daf90a3e5ba08682bc88bcf2e3ef4b458954ee5
 
 pkgname = povly-stream-bin
