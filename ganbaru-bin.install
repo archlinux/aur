@@ -1,0 +1,6 @@
+# Removes the device sync firewall rules the app added. Upgrades keep them.
+pre_remove() {
+  if [ -x /usr/lib/ganbaru/ganbaru-sync-firewall ]; then
+    /usr/lib/ganbaru/ganbaru-sync-firewall --manage-sync-firewall revoke-all || true
+  fi
+}
