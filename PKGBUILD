@@ -4,7 +4,7 @@
 # for glibc 2.34 and newer). release.yml's `aur` job sets pkgver and the
 # checksums from the release, regenerates .SRCINFO and pushes.
 pkgname=enclave-messenger-bin
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc='Private messages without a phone number, through Tor and the Nym mixnet'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=('!strip' '!debug')
 _v=${pkgver//_/-}
 source_x86_64=("https://github.com/0xnullsect0r/enclave-messenger/releases/download/v${_v}/enclave-${_v}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/0xnullsect0r/enclave-messenger/releases/download/v${_v}/enclave-${_v}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d228361cdc05db86eac0627a7f748a7a464807b66c92ce125ca6e9b2d85f5980')
-sha256sums_aarch64=('21d05324cd362d4011aa4dca4213d6343c42842f4bfdbe4c0d0105382848a263')
+sha256sums_x86_64=('61eec20b0c049e8cd912832f5b7e4f3a188f01ad9710ae4cf5592ec4240a07ff')
+sha256sums_aarch64=('f8f358141b8365776b8f3265ebea4bda43475a4ead7eaa19591a00cec0b0a76d')
 
 package() {
   cd "enclave-${_v}-${CARCH}-unknown-linux-gnu"

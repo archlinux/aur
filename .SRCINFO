@@ -1,6 +1,6 @@
 pkgbase = enclave-messenger-bin
 	pkgdesc = Private messages without a phone number, through Tor and the Nym mixnet
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/0xnullsect0r/enclave-messenger
 	arch = x86_64
@@ -29,9 +29,9 @@ pkgbase = enclave-messenger-bin
 	conflicts = enclave-messenger
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/0xnullsect0r/enclave-messenger/releases/download/v0.2.6/enclave-0.2.6-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d228361cdc05db86eac0627a7f748a7a464807b66c92ce125ca6e9b2d85f5980
-	source_aarch64 = https://github.com/0xnullsect0r/enclave-messenger/releases/download/v0.2.6/enclave-0.2.6-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 21d05324cd362d4011aa4dca4213d6343c42842f4bfdbe4c0d0105382848a263
+	source_x86_64 = https://github.com/0xnullsect0r/enclave-messenger/releases/download/v0.2.7/enclave-0.2.7-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 61eec20b0c049e8cd912832f5b7e4f3a188f01ad9710ae4cf5592ec4240a07ff
+	source_aarch64 = https://github.com/0xnullsect0r/enclave-messenger/releases/download/v0.2.7/enclave-0.2.7-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f8f358141b8365776b8f3265ebea4bda43475a4ead7eaa19591a00cec0b0a76d
 
 pkgname = enclave-messenger-bin
