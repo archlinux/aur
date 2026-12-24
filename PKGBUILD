@@ -2,13 +2,12 @@
 
 _gitname=VVCSoftware_VTM
 pkgname=vvc-vtm-git
-pkgver=8484
+pkgver=8508
 pkgrel=1
 pkgdesc="VVC Test Model (VTM) reference encoder/decoder - git version"
 arch=('x86_64')
 url="https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM"
 license=('BSD')
-depends=('gcc-libs')
 makedepends=('git' 'cmake' 'make')
 source=("git+https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM.git")
 sha256sums=('SKIP')
@@ -22,27 +21,36 @@ build() {
     cd "$_gitname"
 
     BASE_CFLAGS="-O3 -march=native -mtune=native \
-        -falign-functions=32 -falign-loops=32 \
-        -fno-math-errno -fno-trapping-math \
-        -fno-semantic-interposition \
-        -fomit-frame-pointer -fno-plt \
-        -pipe -flto -Wall -Wno-unused \
-        -fstrict-aliasing \
-        -fmerge-all-constants -ffunction-sections \
-        -fdata-sections"
+    -falign-functions=32 -falign-loops=32 \
+    -fno-math-errno -fno-trapping-math \
+    -fno-semantic-interposition \
+    -fomit-frame-pointer -fno-plt \
+    -pipe -flto -Wall -Wno-unused \
+    -fstrict-aliasing \
+    -fmerge-all-constants -ffunction-sections \
+    -fdata-sections -fvisibility=hidden \
+    -ftrivial-auto-var-init=zero \
+    -fstack-protector-strong -fstack-clash-protection -fcf-protection \
+    -fstrict-flex-arrays=3 \
+    -Wp,-D_FORTIFY_SOURCE=3"
 
+    # C++ flags
     BASE_CXXFLAGS="$BASE_CFLAGS"
-    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -flto -fno-plt"
+
+    # Complete linker hardening
+    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,-z,separate-code -flto -fno-plt"
 
     # Clang-only flags
     CLANG_EXTRA_CFLAGS="-fstrict-vtable-pointers -fno-asynchronous-unwind-tables"
-    CLANG_EXTRA_CXXFLAGS="$CLANG_EXTRA_CFLAGS"
+    CLANG_EXTRA_CXXFLAGS="-fstrict-vtable-pointers"
     CLANG_EXTRA_LDFLAGS="-fuse-ld=lld"
 
     # Detect compiler
     if command -v clang >/dev/null 2>&1; then
         export CC=clang
         export CXX=clang++
+        export AR=llvm-ar
+        export RANLIB=llvm-ranlib
         export CFLAGS="$BASE_CFLAGS $CLANG_EXTRA_CFLAGS"
         export CXXFLAGS="$BASE_CXXFLAGS $CLANG_EXTRA_CXXFLAGS"
         export LDFLAGS="$BASE_LDFLAGS $CLANG_EXTRA_LDFLAGS"

@@ -1,6 +1,6 @@
 pkgbase = vvc-vtm-git
 	pkgdesc = VVC Test Model (VTM) reference encoder/decoder - git version
-	pkgver = 8484
+	pkgver = 8508
 	pkgrel = 1
 	url = https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = vvc-vtm-git
 	makedepends = git
 	makedepends = cmake
 	makedepends = make
-	depends = gcc-libs
 	source = git+https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM.git
 	sha256sums = SKIP
 
