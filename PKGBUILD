@@ -52,6 +52,7 @@ build() {
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DCMAKE_INSTALL_LIBEXECDIR=lib \
+		-DHOWDY_USE_CCACHE=OFF \
 		-DHOWDY_LICENSES_INSTALL_DIR="share/licenses/$pkgname"
 
 	cmake --build "$srcdir/build"
