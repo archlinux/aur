@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-prop-git
-pkgver=1.2.4
+pkgver=1.2.6
 pkgrel=1
 pkgdesc="HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
