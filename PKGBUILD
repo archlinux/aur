@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=emaki-bin
-pkgver=0.8.2 # renovate: datasource=github-releases depName=alkaline-software/emaki
+pkgver=0.8.3 # renovate: datasource=github-releases depName=alkaline-software/emaki
 pkgrel=1
 pkgdesc="An agentic development environment"
 arch=('x86_64' 'aarch64')
@@ -33,5 +33,5 @@ package() {
 }
 
 sha256sums=('7c7aa1f981bbd6e9285dc04212226c84ea31caec4e01fbce6ebcc9f035d95324')
-sha256sums_x86_64=('79d6fbcde453a5bc74c0b544f013b2655fbe160a730c10fc9655ceb584f16376')
-sha256sums_aarch64=('9f0b4d7cdad0c53926e12e2383e7ba4b68f3f6e6cd5567863822f6041d339e38')
+sha256sums_x86_64=('707a95a878a27a8417b7d5d2411c66cc98765cd984bd7836513c73a571366f0d')
+sha256sums_aarch64=('906bc9c07897d9e6a80dcb2a68432e1ebff44f9e65dc0be22098d33865ef204c')
