@@ -1,6 +1,6 @@
 pkgbase = ytwatch-bin
 	pkgdesc = A calm way to find and watch YouTube from your terminal
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/geovannewashington/ytwatch
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = ytwatch-bin
 	provides = ytwatch
 	conflicts = ytwatch
 	options = !strip
-	source_x86_64 = ytwatch-x86_64-0.8.0.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.8.0/ytwatch_0.8.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 15242eb11c3846b469bac37ab118d6cde72ff924c98c968c3f3d2b3d3363b4e5
-	source_aarch64 = ytwatch-aarch64-0.8.0.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.8.0/ytwatch_0.8.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = bf48fb64e6934d029d25a7b65e6c882468bdadbd12996192f416aef5b3d00c97
+	source_x86_64 = ytwatch-x86_64-0.9.0.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.9.0/ytwatch_0.9.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7a8a6ffe75eeaf3ea2ce1aa8099347621116406e164557d5beb058c9e97c228c
+	source_aarch64 = ytwatch-aarch64-0.9.0.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.9.0/ytwatch_0.9.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d1ac6b14d590dc5e650deec267e53ffd6e824bf59637fb03f33679a4cf43ceb8
 
 pkgname = ytwatch-bin
