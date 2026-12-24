@@ -1,6 +1,6 @@
 # Maintainer: Henrik Bernhardt <57109108+Henriklmao@users.noreply.github.com>
 pkgname=headset-tui
-pkgver=1.1.0
+pkgver=1.1.0_2
 pkgrel=1
 pkgdesc='Waybar integration for HeadsetControl with an interactive TUI'
 arch=('x86_64')
@@ -9,17 +9,17 @@ license=('GPL3')
 depends=('headsetcontrol')
 makedepends=('git' 'rust')
 conflicts=('headset-tui-bin' 'headset-tui-git')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Henriklmao/headset-tui/archive/refs/tags/v1.1.0.tar.gz")
-sha256sums=('9d04e439264f2f93de35c65f79da28fbe951d8d56c124b4c4df08df035c67479')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Henriklmao/headset-tui/archive/refs/tags/v1.1.0-2.tar.gz")
+sha256sums=('85aa595e5f258ddd3c5ac5d612446acb0664298d75082ff651c436e829310c32')
 
 build() {
-    cd "$srcdir/headset-tui-1.1.0"
+    cd "$srcdir/headset-tui-1.1.0-2"
     export CARGO_TARGET_DIR="$srcdir/target"
     cargo build --release --locked
 }
 
 package() {
-    cd "$srcdir/headset-tui-1.1.0"
+    cd "$srcdir/headset-tui-1.1.0-2"
     install -Dm755 "$srcdir/target/release/headset-tui" "$pkgdir/usr/bin/headset-tui"
     install -Dm755 "install-waybar-config.sh" "$pkgdir/usr/share/headset-tui/install-waybar-config.sh"
     install -Dm644 "headset-tui.desktop" "$pkgdir/usr/share/applications/headset-tui.desktop"
