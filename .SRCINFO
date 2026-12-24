@@ -1,0 +1,22 @@
+pkgbase = python-mct-quantizers
+	pkgdesc = Quantizers for neural network compression with PyTorch and Keras
+	pkgver = 1.7.0
+	pkgrel = 1
+	url = https://github.com/sony/mct_quantizers
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytorch
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-packaging
+	optdepends = python-pytorch: PyTorch quantizers
+	optdepends = python-tensorflow: TensorFlow quantizers
+	source = python-mct-quantizers-1.7.0.tar.gz::https://github.com/sony/mct_quantizers/archive/refs/tags/v1.7.0.tar.gz
+	sha256sums = 8d57c84f3a4deb49426b0e0f3e97600ea1cff38527222e5dcc30ce0f4d250e42
+
+pkgname = python-mct-quantizers
