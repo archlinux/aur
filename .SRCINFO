@@ -1,6 +1,6 @@
 pkgbase = passless-bin
 	pkgdesc = Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy.
-	pkgver = 0.33.0
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://github.com/pando85/passless
 	install = passless.install
@@ -10,13 +10,15 @@ pkgbase = passless-bin
 	depends = gcc-libs
 	provides = passless
 	conflicts = passless
-	source = https://github.com/pando85/passless/releases/download/v0.33.0/passless-0.33.0-x86_64-unknown-linux-gnu.tar.gz
-	source = passless-0.33.0.tar.gz::https://github.com/pando85/passless/archive/refs/tags/v0.33.0.tar.gz
-	source = https://github.com/pando85/passless/releases/download/v0.33.0/passless-completions-0.33.0.tar.gz
+	source = passless-0.34.0.tar.gz::https://github.com/pando85/passless/archive/refs/tags/v0.34.0.tar.gz
+	source = https://github.com/pando85/passless/releases/download/v0.34.0/passless-completions-0.34.0.tar.gz
 	source = passless.install
-	sha256sums = 0630791a04fa4c944ae39c595697195c585ebe38f9c13a3cf6fa706c17705d07
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
+	source_x86_64 = https://github.com/pando85/passless/releases/download/v0.34.0/passless-0.34.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 364c252d37fda54e2d46b867d55c25deb1dd169f94acc8fb3ef48d952b12aa14
+	source_aarch64 = https://github.com/pando85/passless/releases/download/v0.34.0/passless-0.34.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f4ab561418c9c8ae9d81c0ff01756cb0050e1939b3c49017ee2f884f86676522
 
 pkgname = passless-bin
