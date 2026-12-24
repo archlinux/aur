@@ -11,7 +11,14 @@ url="https://github.com/paulrobello/parllama"
 license=('MIT')
 depends=('python' 'python-httpx' 'python-pillow' 'python-pydantic' 'python-dotenv' 'python-pytz' 'python-requests' 'python-rich' 'python-textual' 'python-orjson' 'python-pypdf' 'python-keyring')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
-optdepends=('python-litellm: soporte de proveedor LiteLLM' 'python-openai: proveedor OpenAI' 'python-anthropic: proveedor Anthropic' 'python-google-generativeai: proveedor Google/Gemini' 'python-langchain-openai: integración LangChain OpenAI' 'python-cryptography: cifrado del secrets vault')
+optdepends=(
+	'python-litellm: LiteLLM provider support'
+	'python-openai: OpenAI provider'
+	'python-anthropic: Anthropic provider'
+	'python-google-generativeai: Google/Gemini provider'
+	'python-langchain-openai: LangChain OpenAI integration'
+	'python-cryptography: encryption of the secrets vault'
+)
 _tag="v${pkgver}"
 _srcdir="parllama-${pkgver}"
 source=("$_pkgname-$pkgver.tar.gz::https://codeload.github.com/paulrobello/parllama/tar.gz/refs/tags/$_tag")
