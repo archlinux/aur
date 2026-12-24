@@ -2,15 +2,15 @@
 
 _pkgname=tipctl
 pkgname=tipctl-bin
-pkgver=6.35.0
+pkgver=6.37.1
 pkgrel=1
 pkgdesc="The command line interface for the TransIP API"
 arch=('any')
 url="https://www.transip.nl/developers/"
 license=('Apache-2.0')
 depends=('php')
-source=("${_pkgname}-${pkgver}.phar::https://github.com/transip/${_pkgname}/releases/download/${pkgver}/${_pkgname}.phar")
-sha512sums=('d57891a16f8a4edee4fc75bbb9ef27f15681ae8006c44e2ad355bd44cbf89e622a25cb89c43a224428e92a773d56b2ef55742e43d92dd53974fcc0291488a37b')
+source=("${_pkgname}-${pkgver}.phar::https://github.com/transip/${_pkgname}/releases/download/v${pkgver}/${_pkgname}.phar")
+sha512sums=('00e16219b24b2d3f64cb08aa4a631f58ddfa8262d541d81f7bbea0b1e4e98f07ffb517dba30987fba400e1f72d508e8fb1eaafa0c7875a4e83595468ad570c46')
 
 package() {
 	install -Dm755 "${_pkgname}-${pkgver}.phar" "${pkgdir}/usr/bin/${_pkgname}"
