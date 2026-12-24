@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=donsetch-bin
 pkgver=5.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Web fetch, search, crawl and screenshot for AI agents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/dondai44423/donsetch"
 license=('AGPL-3.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libstdc++' 'glibc')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 optdepends=('bladebro: tier-2 browser for walled pages' 'chromium: screenshot and browser-backed commands')
