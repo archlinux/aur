@@ -1,6 +1,6 @@
 pkgbase = soroi-standby
 	pkgdesc = Power and idle settings for Hyprland laptops: power profiles, charge limit, idle timers and lid
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-standby
 	depends = hypridle
 	depends = tlp
 	depends = polkit
-	source = soroi-standby-0.6.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/standby-v0.6.0.tar.gz
-	sha256sums = 27bbabe20f48c7b01eba58dcd7f5555c1bc4d457df0bd224ea2ac2ca12cd05e1
+	source = soroi-standby-0.7.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/standby-v0.7.0.tar.gz
+	sha256sums = e580c73cec1861a3da62e76ebd93ca19df5191332c25e919f8239f19473f7ab8
 
 pkgname = soroi-standby
