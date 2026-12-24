@@ -2,7 +2,7 @@
 
 pkgname=fy1sync-bin
 _pkgname=fy1sync
-pkgver=0.9.2
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Electron desktop app for aligned esports video, commentary and danmaku"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source_aarch64=("Fy1Sync-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/
 sha256sums=('79aa060fe6e4137b3fd6bffd300ccd33190093b1eee41ffc81bc2f5ca285b0d3'
             'dca65c26256c7e898554a354051c8cfca6d2bd68b16232ae5b8af67c3c30a252'
             'ce1d302b990742bbadb451b0f0050eeee659bdfa883d40a65188a88da4d7be2a')
-sha256sums_x86_64=('25149901e60d83db008aa6213e2644c3a81e558c6facaa77fb59125e4f5f0462')
-sha256sums_aarch64=('d42e981bf2d4baae44b766e55885422c96e5a6999149c7f197ad1931aeb95ee4')
+sha256sums_x86_64=('6a09b432dc9ec79a39b35da48d0af5cea665a2bfdefaca29cc817b05bd78110e')
+sha256sums_aarch64=('ee15ed7c3a4e7382be9082cff9361da97e6426886c2137c8060470f7bd555f81')
 
 package() {
   local _arch
