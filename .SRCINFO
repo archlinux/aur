@@ -1,6 +1,6 @@
 pkgbase = neonctl
 	pkgdesc = Neon CLI: manage Neon serverless Postgres from the terminal (provides neon and neonctl)
-	pkgver = 9.22.5
+	pkgver = 9.23.0
 	pkgrel = 1
 	url = https://github.com/neondatabase/neon-pkgs
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = neonctl
 	depends = nodejs>=20.19
 	optdepends = postgresql: native psql client for the --psql flag (an embedded fallback is used otherwise)
 	optdepends = libsecret: system keyring access for stored credentials
-	noextract = neonctl-9.22.5.tgz
-	source = https://registry.npmjs.org/neonctl/-/neonctl-9.22.5.tgz
-	sha256sums = 1dcab1655879ee0a630db4af33a80b66874c4603be4f8a33e58388cd3d886713
+	noextract = neonctl-9.23.0.tgz
+	source = https://registry.npmjs.org/neonctl/-/neonctl-9.23.0.tgz
+	sha256sums = d78ffc3047c74381945700ada7191a738a2cad3120dc6acc3008f5b97977eb4b
 
 pkgname = neonctl
