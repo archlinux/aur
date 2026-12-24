@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=ryl-bin
-pkgver=0.30.1
+pkgver=0.31.0
 pkgrel=1
 pkgdesc='Fast YAML linter and formatter (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv7h' 'powerpc64le')
@@ -15,10 +15,10 @@ source_x86_64=("ryl-${pkgver}-x86_64.tar.gz::${_release}/ryl-x86_64-unknown-linu
 source_aarch64=("ryl-${pkgver}-aarch64.tar.gz::${_release}/ryl-aarch64-unknown-linux-gnu.tar.gz")
 source_armv7h=("ryl-${pkgver}-armv7h.tar.gz::${_release}/ryl-armv7-unknown-linux-gnueabihf.tar.gz")
 source_powerpc64le=("ryl-${pkgver}-powerpc64le.tar.gz::${_release}/ryl-powerpc64le-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3dc46787e1b1374d7429541c198b61445ae40d5e1e730f86a07672ede28d6bce')
-sha256sums_aarch64=('00411a1b11f04e26a6e2e4c8bfbd241a56f1ed414d08d548f72f19d7ab35accc')
-sha256sums_armv7h=('27143f4e7d4f67d8058830d369f6bb80737388cdff72c72112d54d8bdc430d0a')
-sha256sums_powerpc64le=('5b40f82ca9c26900519270717145256aadd47f39ef24a4cdc750631ab31c0bec')
+sha256sums_x86_64=('0f6e5cb32b8845d705c2da50daee3a635d4ca4229c647ca885dfb13239e92565')
+sha256sums_aarch64=('60b46271bda6eb040bdaccf09932810d31cf057e305dd71e2a6c5f9122aa55f8')
+sha256sums_armv7h=('30de1513e35999f75aa6d68932365ecaa02ca607c6792a2e2b2a289a52784b92')
+sha256sums_powerpc64le=('f8fec95ce27d735021166e1eae93a6c86f4d3d6c1d667aacf6412d56eebece14')
 
 build() {
   for shell in bash fish zsh; do
