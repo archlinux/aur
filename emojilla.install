@@ -1,0 +1,26 @@
+post_install() {
+  cat <<'MSG'
+emojilla: next steps
+  X11:     start 'emojilla --daemon' from your WM/session autostart (i3: exec --no-startup-id
+           emojilla --daemon). It grabs Super+. itself: do not bind that key in the WM.
+           (emojilla.service only autostarts where graphical-session.target is active:
+           GNOME, KDE, sway/Hyprland with systemd integration; not under a bare i3/awesome.)
+  Wayland: bind Super+. in your compositor to 'emojilla toggle'.
+  Typing into every app: install emojilla-fcitx5 (Fcitx5: KDE, Xfce, wlroots) or
+  emojilla-ibus (IBus: GNOME, Ubuntu). Without a shim, wlroots compositors use 'wtype';
+  elsewhere the emoji is copied and a notification says so.
+  Check it works: emojilla status.   Docs: man emojilla, /usr/share/doc/emojilla
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+emojilla: a running daemon keeps the old version until it restarts. Restart it the way it is started:
+  systemd user service (GNOME, KDE, sway/Hyprland with systemd integration):
+      systemctl --user restart emojilla.service
+  WM/compositor autostart (i3, awesome, Openbox, labwc, Xfce...), any shell:
+      pkill -f 'emojilla --daemon'; setsid -f emojilla --daemon >/dev/null 2>&1
+  or log out and back in.
+  Input-method shims load separately: emojilla-fcitx5 needs 'fcitx5 -r -d', emojilla-ibus a restart of itself.
+MSG
+}

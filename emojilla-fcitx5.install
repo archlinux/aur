@@ -1,0 +1,7 @@
+post_install() {
+  echo "emojilla-fcitx5: restart Fcitx5 to load the addon: fcitx5 -r -d   (fcitx5-remote -r only reloads config)"
+}
+
+post_upgrade() {
+  post_install
+}

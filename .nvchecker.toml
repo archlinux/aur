@@ -1,0 +1,4 @@
+[emojilla]
+source = "git"
+git = "https://gitlab.com/artemp841/emojilla.git"
+prefix = "v"

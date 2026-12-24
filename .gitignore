@@ -1,0 +1,9 @@
+*
+
+!.gitignore
+!.SRCINFO
+!.nvchecker.toml
+!PKGBUILD
+!emojilla-fcitx5.install
+!emojilla-ibus.install
+!emojilla.install
