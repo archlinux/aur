@@ -1,6 +1,6 @@
 pkgname=python-pymobiledevice3-git
 pkgver=11.83.2.r0.g9a42d13
-pkgrel=1
+pkgrel=2
 pkgdesc='Pure python3 implementation for working with iDevices (iPhone, etc...) (git version)'
 arch=('x86_64')
 url='https://github.com/doronz88/pymobiledevice3'
@@ -97,15 +97,40 @@ build() {
   mv vendor/usr/lib/python*/site-packages "$site/pymobiledevice3/_vendor"
 
   # Qualify private imports without changing sys.path for other Python programs.
-  modules='apple_symbols|asn1|developer_disk_image|ipsw_parser|itanium_demangler|lzss|opack2|pmd_net_addr|pmd_net_proto|pmd_pytcp|pycrashreport|pyimg4|pykdebugparser|qh3|symbolicator_server'
+  modules=$(find "$site/pymobiledevice3/_vendor" -mindepth 1 -maxdepth 1 \
+    ! -name '*.dist-info' -printf '%f\n' | cut -d. -f1 | sort -u | paste -sd '|')
   find "$site/pymobiledevice3" -name '*.py' -exec sed -Ei \
     -e "s/^([[:space:]]*)from ($modules)\\b/\\1from pymobiledevice3._vendor.\\2/" \
     -e "s/^([[:space:]]*)import ($modules)\\./\\1import pymobiledevice3._vendor.\\2./" \
     -e "s/^([[:space:]]*)import ($modules)\\b/\\1from pymobiledevice3._vendor import \\2/" {} +
   sed -i "s/version(__package__)/'$(sed -n 's/^Version: //p' pyimg4-*/PKG-INFO)'/" \
     "$site/pymobiledevice3/_vendor/pyimg4/__init__.py"
-  sed -Ei "/^Requires-Dist: ($modules|apple-symbols|pmd-net-addr|pmd-pytcp)\\b/d" \
-    "$site"/pymobiledevice3-*.dist-info/METADATA
+
+  # Check upstream constraints before removing requirements satisfied privately.
+  python - "$site" <<'PY'
+import sys
+from importlib.metadata import distributions
+from pathlib import Path
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+
+site = Path(sys.argv[1])
+private = {canonicalize_name(d.name): d.version
+           for d in distributions(path=[str(site / "pymobiledevice3/_vendor")])}
+metadata = next(site.glob("pymobiledevice3-*.dist-info/METADATA"))
+lines = metadata.read_text().splitlines(keepends=True)
+for index, line in enumerate(lines):
+    if not line.strip():
+        break
+    if line.startswith("Requires-Dist: "):
+        req = Requirement(line.removeprefix("Requires-Dist: ").strip())
+        version = private.get(canonicalize_name(req.name))
+        if version and (not req.marker or req.marker.evaluate()):
+            if version not in req.specifier:
+                sys.exit(f"Update the bundled source for {req.name}. Found {version}, need {req}.")
+            lines[index] = ""
+metadata.write_text("".join(lines))
+PY
 }
 
 check() {
@@ -117,8 +142,13 @@ check() {
   stage/usr/bin/pymobiledevice3 remote --help >/dev/null
   stage/usr/bin/pymobiledevice3 restore --help >/dev/null
   python -c '
+from importlib import import_module
+from pymobiledevice3.__main__ import CLI_GROUPS
 from pymobiledevice3.remote import tunnel_service, userspace_tunnel
 from pymobiledevice3._vendor.pyimg4 import IM4P
+
+for module in CLI_GROUPS.values():
+    import_module(f"pymobiledevice3.cli.{module}")
 
 image = IM4P(fourcc="krnl", description="test", payload=b"payload")
 assert IM4P(image.output()).fourcc == "krnl"
