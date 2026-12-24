@@ -2,14 +2,14 @@
 pkgname=ccr-resume
 _pkgname=ccr
 pkgver=0.2.12
-pkgrel=1
+pkgrel=2
 # AUR base "ccr" is the unrelated netCDF Community Codec Repository (ships no
 # /usr/bin/ccr), hence this pkgname; the binary keeps upstream's name.
 pkgdesc="CLI Code Resume - TUI session picker across Claude Code, Codex, and Gemini CLI"
 arch=('x86_64')
 url="https://github.com/brevity1swos/ccr"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 # rusqlite builds sqlite3.c through the cc crate; with makepkg's stock lto
 # option CFLAGS gains -flto and that object holds only .gnu.lto_* sections,
