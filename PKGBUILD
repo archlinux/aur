@@ -1,57 +1,68 @@
 # Maintainer: Pranav Kannepalli <pranav.kannepalli@gmail.com>
 pkgname=archductor
-pkgver=0.18.12
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Archductor parallel coding-agent workflow tool built around Git worktrees"
 arch=('x86_64')
 url="https://github.com/perceo-ai/conductor-arch"
 license=('Apache-2.0')
-# Runtime shell-outs (git/gh/ssh), the sqlite lib the sidecars link, plus the
-# shared libraries Electron's bundled Chromium needs at runtime.
+# Runtime shell-outs (git/gh/ssh), the sqlite lib the sidecars link, and what
+# the Rune desktop app opens at runtime: Wayland or X11, the keyboard library,
+# and the system libssl its updater checks signatures with.
 depends=('git' 'github-cli' 'openssh' 'sqlite'
-         'gtk3' 'nss' 'alsa-lib' 'libxkbcommon' 'libnotify' 'libsecret')
-# rust/cargo build the sidecars; nodejs/pnpm build + bundle the Electron GUI.
-makedepends=('rust' 'cargo' 'pkgconf' 'nodejs' 'pnpm')
+         'wayland' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'openssl')
+# The sidecars and the desktop app are both Rust. `git` is here as well as
+# above because cargo fetches the app's Rune crates from a git repository.
+makedepends=('rust' 'cargo' 'pkgconf' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9cc5e4a14e9c925969407464b28c09b62c9138b4d3ed9e568e66d5c8cb3cf69f')
+sha256sums=('0e986dea934c361552a91c9bf732d011bf9204ff3bcdcd4303a3302e36b2bf88')
 
 build() {
     cd "conductor-arch-$pkgver"
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    # The repository pins its compilers with rust-toolchain.toml and denies
+    # some lints. Arch builds with its own, newer rustc, which does not read
+    # the pin and may know lints the pinned one does not: a new warning must
+    # not fail a package build.
+    export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 
-    # Rust sidecars: the `archductor` CLI and the `archcar` daemon. The Electron
-    # bundle embeds these under resources/bin via electron-builder extraResources.
-    cargo build --release --locked --workspace
+    # Rust sidecars: the `archductor` CLI and the `archcar` daemon.
+    cargo build --release --locked --bin archcar --bin archductor
 
-    # Electron desktop GUI. `dist:dir` runs `vite build && electron-builder --dir`,
-    # producing a self-contained app tree under desktop/release/linux-unpacked
-    # (bundles its own Chromium + Node, matching the deb/rpm/AppImage output).
-    export ELECTRON_CACHE="$srcdir/.cache/electron"
-    export ELECTRON_BUILDER_CACHE="$srcdir/.cache/electron-builder"
-    pnpm -C desktop install --frozen-lockfile
-    pnpm -C desktop run dist:dir
+    # The desktop app, on Rune. It is a Cargo workspace of its own with its
+    # own lock file, so it is built from its directory and its output lands
+    # in crates/rune-desktop/target.
+    #
+    # Crate versions are not bumped per release, so the app is told which one
+    # it is: what it answers `--version` with and compares against the update
+    # feed. The sidecars are left without it, as before: with it they count
+    # as a release build and start checking for updates to files pacman owns.
+    (cd crates/rune-desktop &&
+        ARCHDUCTOR_RELEASE_VERSION="$pkgver" \
+            cargo build --release --locked --bin archductor-rune)
 }
 
 package() {
     cd "conductor-arch-$pkgver"
 
-    # Bundled Electron app tree lives in /opt (self-contained, like the deb/rpm).
-    install -d "$pkgdir/opt/$pkgname"
-    cp -a desktop/release/linux-unpacked/. "$pkgdir/opt/$pkgname/"
-    # Electron's setuid sandbox helper must be root-owned and setuid to launch
-    # without --no-sandbox.
-    chmod 4755 "$pkgdir/opt/$pkgname/chrome-sandbox"
-
-    # GUI launcher on PATH. executableName=archductor-desktop keeps it distinct
-    # from the `archductor` CLI (see desktop/electron-builder.yml).
-    install -d "$pkgdir/usr/bin"
-    ln -s "/opt/$pkgname/archductor-desktop" "$pkgdir/usr/bin/archductor-desktop"
-    # Backwards-compatible alias from the GTK era; also matches `archductor gtk`.
-    ln -s "/opt/$pkgname/archductor-desktop" "$pkgdir/usr/bin/archductor-gtk"
-
-    # CLI + daemon on PATH (the GUI also carries its own copies under resources/bin).
+    # CLI + daemon on PATH.
     install -Dm755 target/release/archductor "$pkgdir/usr/bin/archductor"
     install -Dm755 target/release/archcar "$pkgdir/usr/bin/archcar"
+
+    # The desktop app lives in /opt, laid out as the AppImage and the deb lay
+    # it out: the app looks for its sidecars in ../share/archductor-desktop/bin
+    # from its own folder (crates/rune-desktop/src/daemon/sidecar.rs). They
+    # are the two programs above, so link them, not copy them.
+    install -Dm755 crates/rune-desktop/target/release/archductor-rune \
+        "$pkgdir/opt/$pkgname/bin/archductor-desktop"
+    install -d "$pkgdir/opt/$pkgname/share/archductor-desktop/bin"
+    ln -s /usr/bin/archcar "$pkgdir/opt/$pkgname/share/archductor-desktop/bin/archcar"
+    ln -s /usr/bin/archductor "$pkgdir/opt/$pkgname/share/archductor-desktop/bin/archductor"
+
+    # GUI launcher on PATH, under the name every other package uses for it.
+    ln -s "/opt/$pkgname/bin/archductor-desktop" "$pkgdir/usr/bin/archductor-desktop"
+    # Backwards-compatible alias from the GTK era; also matches `archductor gtk`.
+    ln -s "/opt/$pkgname/bin/archductor-desktop" "$pkgdir/usr/bin/archductor-gtk"
 
     # Desktop entry + icon so the GUI shows up in application launchers.
     install -Dm644 packaging/archductor.desktop \
