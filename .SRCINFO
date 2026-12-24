@@ -1,6 +1,6 @@
 pkgbase = hypercolor-bin
 	pkgdesc = Open-source RGB lighting orchestration engine for Linux
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/hyperb1iss/hypercolor
 	install = hypercolor.install
@@ -20,9 +20,9 @@ pkgbase = hypercolor-bin
 	optdepends = ffmpeg: video and live stream media layers
 	provides = hypercolor
 	conflicts = hypercolor
-	source_x86_64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.12.0/hypercolor-0.12.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 73467e499150f321e44423620ed456d3840b45d401c86ea6c380a971e1b8a1b7
-	source_aarch64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.12.0/hypercolor-0.12.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = a94804b9344db5a6299c25dfbf5a0e34c3509756cd16235f993ddd712c6a290b
+	source_x86_64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.12.1/hypercolor-0.12.1-linux-amd64.tar.gz
+	sha256sums_x86_64 = c98fa2cd3f375720886ee421dd47ad23fa9b2da64e3f6520b5995cf9a85a3449
+	source_aarch64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.12.1/hypercolor-0.12.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7212aa659276c73096514629fcf44e8a45489e6264c91057f1c772e6feabee75
 
 pkgname = hypercolor-bin

@@ -3,6 +3,8 @@ post_install() {
   udevadm control --reload-rules 2>/dev/null || true
   udevadm trigger --action=add --subsystem-match=hidraw 2>/dev/null || true
   udevadm trigger --action=add --subsystem-match=usb 2>/dev/null || true
+  udevadm trigger --action=add --subsystem-match=tty 2>/dev/null || true
+  udevadm trigger --action=add --subsystem-match=i2c-dev 2>/dev/null || true
 
   echo ":: Loading i2c-dev kernel module..."
   modprobe i2c-dev 2>/dev/null || true

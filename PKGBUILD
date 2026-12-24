@@ -2,7 +2,7 @@
 # https://github.com/hyperb1iss/hypercolor
 
 pkgname=hypercolor-bin
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc='Open-source RGB lighting orchestration engine for Linux'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ source_x86_64=("${_base_url}/hypercolor-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_base_url}/hypercolor-${pkgver}-linux-arm64.tar.gz")
 
 # Template placeholders are replaced by the release workflow.
-sha256sums_x86_64=('73467e499150f321e44423620ed456d3840b45d401c86ea6c380a971e1b8a1b7')
-sha256sums_aarch64=('a94804b9344db5a6299c25dfbf5a0e34c3509756cd16235f993ddd712c6a290b')
+sha256sums_x86_64=('c98fa2cd3f375720886ee421dd47ad23fa9b2da64e3f6520b5995cf9a85a3449')
+sha256sums_aarch64=('7212aa659276c73096514629fcf44e8a45489e6264c91057f1c772e6feabee75')
 
 package() {
   local _srcdir
