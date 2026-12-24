@@ -1,16 +1,16 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
-pkgdesc="A customizable shell for Hyprland"
+pkgdesc="A customizable shell for Wayland"
 license=('GPL-3.0-only')
 arch=('x86_64')
 url="https://github.com/JohnOberhauser/OkShell"
 depends=(
+    'accountsservice'
     'bluez'
     'gtk4'
     'gtk4-layer-shell'
-    'hyprland'
     'hyprpicker'
     'libnotify'
     'libpipewire'
@@ -23,6 +23,11 @@ depends=(
     'udisks2'
     'upower'
     'wf-recorder'
+    'wl-clipboard'
+)
+optdepends=(
+    'hyprland: supported compositor'
+    'niri: supported compositor'
 )
 makedepends=(
     'clang'
@@ -30,7 +35,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f49730b3d6b79088c91af6f3e9026aab5c5e62652cf3fbf356a90e0c1acabb76')
+sha256sums=('f9bf960bb91b3684983aaf23ac641e2c16a2d7dc700923205fd9cf3f7e68e496')
 
 build() {
     cd "OkShell-$pkgver"
