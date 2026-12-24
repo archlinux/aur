@@ -1,0 +1,5 @@
+[vimsapp-bin]
+source = "github"
+github = "ls30378/vimsapp"
+use_latest_release = true
+prefix = "v"

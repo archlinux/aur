@@ -1,0 +1,17 @@
+pkgbase = vimsapp-bin
+	pkgdesc = Unofficial WhatsApp client for the terminal, with vim keys
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/ls30378/vimsapp
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0
+	provides = vimsapp
+	conflicts = vimsapp
+	options = !strip
+	source_x86_64 = vimsapp-x86_64-0.5.0.tgz::https://github.com/ls30378/vimsapp/releases/download/v0.5.0/vimsapp_0.5.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = e963f13fb42d2237e6acf11552999534cd6d0832c47adb8fe71e2553b109248a
+	source_aarch64 = vimsapp-aarch64-0.5.0.tgz::https://github.com/ls30378/vimsapp/releases/download/v0.5.0/vimsapp_0.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 13546c13ee8ede5438f8a27f3d6a56b183d43aba1ed3d3ece91a67c3e412298e
+
+pkgname = vimsapp-bin
