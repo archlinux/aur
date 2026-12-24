@@ -2,7 +2,7 @@
 # Upstream: https://github.com/elboletaire/manga-downloader
 
 pkgname=manga-downloader-bin
-pkgver=29.0.0
+pkgver=30.0.1
 pkgrel=1
 pkgdesc="CLI tool to download manga and comics from 595+ websites"
 arch=('x86_64' 'aarch64' 'i686')
@@ -33,7 +33,7 @@ source_i686=(
 # The manifest is pinned; individual archive hashes are verified in prepare().
 sha256sums=(
   'SKIP'
-  'd71bf2e1899df73a09326d3c50179f3e03ee6cbf9f7787b8cb10f3ab891817f5'
+  'b25b1fc30605e0a824fbe5d3d1ef8e7cfafaeca1dee0710e49b98f9d191a9214'
 )
 
 sha256sums_x86_64=('SKIP')
