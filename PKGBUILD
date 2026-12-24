@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ip-trx-ctrl-git
-pkgver=0.5.4
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="IP-TRX-CTRL the remote-controlled radio over the internet: audio, CAT, PTT, keyer, and CW, end-to-end encrypted.
 By Costantino IC8TEM (precompiled)"
