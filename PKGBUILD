@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-ping-git
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="YA-PING - meteor scatter MSK144, FSK441, JTMS, ISCAT, JT6M con le previsioni di YA-MS. A cura di Costantino IC8TEM. (precompiled)"
 arch=('x86_64')

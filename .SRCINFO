@@ -1,6 +1,6 @@
 pkgbase = ya-ping-git
 	pkgdesc = YA-PING - meteor scatter MSK144, FSK441, JTMS, ISCAT, JT6M con le previsioni di YA-MS. A cura di Costantino IC8TEM. (precompiled)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/ic8tem/YA-PING
 	arch = x86_64
