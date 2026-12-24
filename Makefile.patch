@@ -1,14 +1,14 @@
-diff --color --unified --recursive --text a/fatrace-0.19.1/Makefile b/fatrace-0.19.1/Makefile
---- a/fatrace-0.19.1/Makefile	2025-08-26 03:50:19.000000000 -0500
-+++ b/fatrace-0.19.1/Makefile	2025-12-19 17:37:28.224819974 -0500
+diff --color --unified --recursive --text a/fatrace-0.20.0/Makefile b/fatrace-0.20.0/Makefile
+--- a/fatrace-0.20.0/Makefile	2025-08-26 03:50:19.000000000 -0500
++++ b/fatrace-0.20.0/Makefile	2025-12-19 17:37:28.224819974 -0500
 @@ -1,5 +1,5 @@
  CFLAGS ?= -O2 -g -Wall -Wextra -Werror
 -PREFIX ?= /usr/local
 +PREFIX ?= /usr
  
- all: fatrace tests/slow-exit.so tests/simple-touch
+ all: fatrace tests/slow-exit.so tests/simple-touch tests/test-event
  
-@@ -12,10 +12,8 @@
+@@ -14,10 +14,8 @@
  distclean: clean
  
  install: fatrace
@@ -21,12 +21,12 @@ diff --color --unified --recursive --text a/fatrace-0.19.1/Makefile b/fatrace-0.
  
  tests/slow-exit.so: tests/slow-exit.c
  	$(CC) -shared -fPIC -o $@ $< -ldl
-@@ -24,9 +22,7 @@
- 	$(CC) $(CFLAGS) -o $@ $<
+@@ -32,9 +30,7 @@
+ 	tests/test-event
  
  lint:
--	ruff check power-usage-report
- 	ruff check tests
+-	ruff check --extend-select E501 --line-length 118 power-usage-report
+ 	ruff check --extend-select E501 --line-length 118 tests
 -	mypy power-usage-report
  	mypy tests
  

@@ -5,7 +5,7 @@
 
 _pkgname=fatrace
 pkgname=${_pkgname}-minimal
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Reports file access events from running processes. Without powertop and python dependency; i.e. without the 'power-usage-report' script."
 arch=('x86_64' 'aarch64' 'armv6l')
@@ -16,8 +16,8 @@ provides=($_pkgname)
 conflicts=($_pkgname)
 source=(fatrace.tar.gz::https://github.com/martinpitt/fatrace/archive/${pkgver}.tar.gz
         Makefile.patch)
-sha256sums=('fd8f143f4e162d36c8ae29c51b32d315415447829c81091e3bb86b326051c77c'
-            'e651f2a3edc6e782c1a474de1a4116653fe0b086b3da016c76332c8cacf303ac')
+sha256sums=('242d17dbb7695b1011d97bd856f0756043e6ad73470d38aa0ae69a1df7a490eb'
+            'db00a3ff25d4a01c0fa2dd00deac97ed715728c48e84728582e886c6093f8076')
 
 prepare() {
     patch --directory="$_pkgname-$pkgver" --forward --strip=2 --input="${srcdir}/Makefile.patch"
