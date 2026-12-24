@@ -2,7 +2,7 @@
 
 pkgname=thyra-bin
 _pkgname=thyra
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Browser and PWA door into your Herdr terminals and agents, with first-class mobile support"
 arch=('x86_64' 'aarch64')
@@ -41,7 +41,7 @@ source=(
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.xz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x64.tar.xz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.xz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-arm64.tar.xz")
 sha256sums=('f0366103e89c5b21afe3f414c1f708dfa2e6d261e54cd2ea1b893cb2188ea61e'
-            'cf3aa9dac95832e9eb86ee7834ee52b30789ed642031800840fefe4e5961bb00'
+            'ee1c75611befdd373426d2b0d31ab72885a7d2e83546a93d69a52d836a563a56'
             'add9d7531d1b21646317a8958e38fc727506fa39d24bdecb44154d943c82753a'
             '15006f5caa12d350e1d4ba9e33f9c61c30a87fea96f6f4a6d46f18f9d50f990c'
             'a288de4db829f0a0b0cd028b0020bc2daef1de9f3d6b4a82790fd4ae898f26a1'
@@ -55,8 +55,8 @@ sha256sums=('f0366103e89c5b21afe3f414c1f708dfa2e6d261e54cd2ea1b893cb2188ea61e'
             '5b254c6df910a4347975080a85f64faeb2824768094bb293b6ddbee313bec376'
             '0e31760f5aa03e410af905c3d9ee852d8fb54c5889b8baf609c3c35a70bdfeba'
             'd6cd4a014074753669705195719930dd55ed8483a180dfd16318508a65f41b0c')
-sha256sums_x86_64=('18177f0438fbacc6b96639402624843b72955780c545be204f84fa8be693f7c1')
-sha256sums_aarch64=('37812e211aa7c90961f216bf5637cac8780f877910d9b4fd9e1c43a2a569dd56')
+sha256sums_x86_64=('8bf6bdedc53fb2bcc54a1f71145e9374df0e350a3d5cc46dee8c3d09201fc79e')
+sha256sums_aarch64=('dc7a052d2e3cb7f51fa369cfda2d448d0f9d537b7e7cff9f37d062194b7ff74e')
 
 prepare() {
   # Point upstream's user unit at the packaged binary and turn off the in-app
