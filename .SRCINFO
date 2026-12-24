@@ -1,6 +1,6 @@
 pkgbase = ingit
 	pkgdesc = A Modern Git UI - fresh take on ungit
-	pkgver = 0.6.10
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/capaj/ingit
 	arch = x86_64
@@ -11,14 +11,14 @@ pkgbase = ingit
 	depends = nodejs
 	depends = bun
 	provides = ingit
-	noextract = ingit-0.6.10.tgz
+	noextract = ingit-0.7.1.tgz
 	options = !strip
 	options = emptydirs
 	options = staticlibs
 	options = zipman
-	source = ingit-0.6.10.tgz::https://registry.npmjs.org/@ingit/cli/-/cli-0.6.10.tgz
+	source = ingit-0.7.1.tgz::https://registry.npmjs.org/@ingit/cli/-/cli-0.7.1.tgz
 	source = fix_cli.patch
-	b2sums = 85932b071548bfa31254785af9e01bc47b50ed30c1f125fd72cc5ec0a660b9215c9a5d0048f2c8786ac96765313090d44d53f82ec1c36e16fc575de4777cc7e6
+	b2sums = 3d550537f4c83f62b310c36e485e7b89046bc7f5ef4dcd32e5fb19c8bdebf1f6e8b09d105b29bf277b3c7d994fdd76619a055a4a8971165bfb6a600a613e1011
 	b2sums = 25f8bbab5fa5bce10156660436a8f2044eea593403d53483fdf082244792394c5993ff82060109541732d129acc6da7931239950b895dd7a1bb4453f8c5f919b
 
 pkgname = ingit
