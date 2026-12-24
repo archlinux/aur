@@ -51,13 +51,13 @@ b2sums=(
 pkgver() {
 	cd "$srcdir/howdy-next"
 
-	local description
-	if description=$(git describe --long --tags --abbrev=7 2> /dev/null); then
-		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' <<< "$description"
+	local description count
+	description=$(git describe --long --tags --match 'v[0-9]*' --abbrev=7 --always) || return
+	if [[ $description == v* ]]; then
+		sed -E 's/^v//;s/-([0-9]+)-g([0-9a-f]+)$/.r\1.g\2/;s/-/./g' <<< "$description"
 	else
-		printf 'r%s.%s' \
-			"$(git rev-list --count HEAD)" \
-			"$(git rev-parse --short=7 HEAD)"
+		count=$(git rev-list --count HEAD) || return
+		printf 'r%s.%s\n' "$count" "$description"
 	fi
 }
 
