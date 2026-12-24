@@ -2,7 +2,7 @@
 
 pkgname=gravecord-nightly-bin
 _pkgname=gravecord
-pkgver=0.7.0.nightly.202612241011
+pkgver=0.6.1.nightly.202612211121
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (nightly binary release)'
 arch=(x86_64)
@@ -46,7 +46,7 @@ options=(!strip !debug)
 _archive="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
 source=("$_archive::$url/releases/download/nightly/$_archive")
 noextract=("$_archive")
-sha256sums=('a904b8d099df47a3cafa7fcc70d2ce52baf9119ce26868365990033a4cad9560')
+sha256sums=('b1bb4c5798b1d7c0b7e441efab984f6b172490e451775eb9383a884ffc7f6fc3')
 
 package() {
   bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
