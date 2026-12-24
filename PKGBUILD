@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=prevail-bin
-pkgver=0.2.6
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="eBPF verifier based on abstract interpretation"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/prevail-Linux-X64.tar.gz")
-sha256sums_x86_64=('fbdce7faa7cf1af1ac5fea606de4bb315fb8c4495fb6673ab01ef7d08c517ef5')
+sha256sums_x86_64=('6b57bad2bb4a2a4a689eb3c844969c75f222a7f52caf8a96c68e49cd1f86451c')
 
 package() {
   install -Dm755 "prevail" "${pkgdir}/usr/bin/prevail"
