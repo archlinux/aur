@@ -2,7 +2,7 @@
 # Installs the prebuilt uplink binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-uplink-bin
 _app=uplink
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A clean network manager: Wi-Fi, wired and VPN connections on one screen, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-uplink')
 conflicts=('soroi-uplink' 'uplink')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b2e30dca8364bd43016698c1edcdfa1bbf631813382215a6cbafa8ad6edcb7c6')
+sha256sums_x86_64=('b00eb6fab41229636eaefed71a6319a06b649626ad7382d135aad0f96547b4a0')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
