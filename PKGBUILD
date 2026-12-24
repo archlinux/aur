@@ -1,13 +1,13 @@
 # Maintainer: le0nxx <le0nxx@users.noreply.github.com>
 pkgname=vodka-bin
 _pkgbase=vodka
-pkgver=0.9.0
+pkgver=0.9.2
 pkgrel=1
 pkgdesc='High-performance Xbox Series compatibility layer and desktop launcher (Linux build)'
 arch=('x86_64')
-url='https://github.com/skuza-oss/vodka'
+url='https://git.gtahub.st/skuza/vodka/releases'
 license=('GPL-3.0-or-later')
-depends=('bash' 'coreutils' 'curl' 'cabextract' 'umu-launcher' 'gtk3' 'webkit2gtk-4.1' 'hicolor-icon-theme')
+depends=('bash' 'coreutils' 'curl' 'cabextract' 'umu-launcher' 'gtk3' 'webkit2gtk-4.1' 'hicolor-icon-theme' 'xdg-utils')
 optdepends=(
   'proton-ge-custom-bin: GE-Proton runtime (or Proton Experimental via Steam)'
   'nvidia-utils: Vulkan and ray tracing on NVIDIA GPUs'
@@ -19,14 +19,14 @@ options=(!strip !debug)
 
 install='vodka-bin.install'
 source=(
-  "vodka-linux-${pkgver}.tar.gz::https://github.com/skuza-oss/vodka/releases/download/v${pkgver}/vodka-linux-x86_64.tar.gz"
+  "vodka-linux-${pkgver}.tar.gz::https://git.gtahub.st/skuza/vodka/releases/download/v${pkgver}/vodka-linux-x86_64.tar.gz"
   'vodka-launcher.sh'
   'vodka.sh'
   'vodka.desktop'
   'vodka.png'
 )
 sha256sums=(
-  'eda3f33d04eb7b6f9958e79f3506164c8d3b6e3cfeaef044d84f57b8b198d5cf'
+  '5b596f2f89f71d0484621c9241eb1c0679089f4ed9fe825c3e7cc9c7d041fe1f'
   'SKIP'
   'SKIP'
   'SKIP'
