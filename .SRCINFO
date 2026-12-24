@@ -1,6 +1,6 @@
 pkgbase = freeclaw
 	pkgdesc = Community fork of OpenClaw with local inference improvements
-	pkgver = 40
+	pkgver = 41
 	pkgrel = 1
 	url = https://codeberg.org/LuminaNAO/freeclaw
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = freeclaw
 	optdepends = wireplumber: default audio device routing for Talk
 	options = !strip
 	options = !debug
-	source = git+https://codeberg.org/LuminaNAO/freeclaw.git#tag=v40
+	source = git+https://codeberg.org/LuminaNAO/freeclaw.git#tag=v41
 	sha256sums = SKIP
 
 pkgname = freeclaw
