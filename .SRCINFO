@@ -1,0 +1,18 @@
+pkgbase = shutr-git
+	pkgdesc = Fast screenshot tool for Hyprland
+	pkgver = r7.g946239b
+	pkgrel = 1
+	url = https://git.arch-box.net/LukasVH/shutr
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = hyprland
+	depends = libgcc
+	provides = shutr
+	conflicts = shutr
+	source = shutr::git+https://git.arch-box.net/LukasVH/shutr.git
+	sha256sums = SKIP
+
+pkgname = shutr-git
