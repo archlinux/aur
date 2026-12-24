@@ -2,7 +2,7 @@
 
 _pkgname=joplin
 pkgname=${_pkgname}-beta-bin
-pkgver=3.8.4
+pkgver=3.8.6
 pkgrel=1
 pkgdesc="A note taking and to-do application with synchronization capabilities (beta binary version)"
 arch=('x86_64')
@@ -25,5 +25,5 @@ package() {
     ln -s "/opt/Joplin/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('ccd68fd494330ba12a041b800c7fc85ce03ed07ee0b6b3ad588e082c10657c18')
+sha256sums_x86_64=('49ed305b9f2cadc7535eb6e8a102890fb40ecd7e2af9b57282878bc8a2253c32')
 
