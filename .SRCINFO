@@ -1,0 +1,26 @@
+pkgbase = linux-wallpaperengine-gui-bin
+	pkgdesc = Manage animated wallpapers with linux-wallpaperengine
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/AzPepoze/linux-wallpaperengine-gui
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = libayatana-appindicator
+	depends = gtk3
+	depends = xorg-xrandr
+	optdepends = linux-wallpaperengine: draws the wallpapers (AUR)
+	optdepends = xorg-xprop: pause the wallpaper when a full-screen app is open
+	optdepends = libnotify: desktop notifications
+	optdepends = psmisc: clean up stuck wallpaper processes (killall)
+	optdepends = zenity: pop-up questions
+	optdepends = kdialog: pop-up questions (KDE)
+	optdepends = xdg-utils: open the config file in your editor
+	provides = linux-wallpaperengine-gui
+	conflicts = linux-wallpaperengine-gui
+	conflicts = linux-wallpaperengine-gui-git
+	options = !strip
+	options = !debug
+	source = linux-wallpaperengine-gui-0.7.0-x86_64.tar.gz::https://github.com/AzPepoze/linux-wallpaperengine-gui/releases/download/v0.7.0/linux-wallpaperengine-gui-x86_64.tar.gz
+	sha256sums = ca4d8834015c55820bc3f0a8c5c78144f6f4cab0be882fe57ddf36fe0d5bd211
+
+pkgname = linux-wallpaperengine-gui-bin
