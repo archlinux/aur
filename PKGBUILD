@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer-bin
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support (prebuilt)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('glint-viewer' 'glint')
 options=('!strip' '!debug')
 _dir="glint-$pkgver-x86_64-linux"
 source=("$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('8cfed97abaec15b6794d98ebee09a0a1a82271d87b7016e5979252db14760aa9')
+sha256sums=('c814cd5258c20d0ac693aa927d46c5d8da1cc23729ca51855ae906b8b15b7519')
 
 package() {
   cd "$_dir"
