@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=vectorcraft-nightly-bin
-pkgver=0.25.3.nightly.20261210.48490319672.1.gf6f77a6eaf75
+pkgver=0.27.0.nightly.20261223.51386875022.1.g4fb9c3339196
 pkgrel=1
 pkgdesc="VectorCraft vector illustration editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/vectorcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/vectorcraft/releases/download/v0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75/vectorcraft-0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75-linux-x86_64-nightly.tar.gz")
-sha256sums=('dc0fd6fc428f1e583aa57e805a632abed3e23842af323d0ac514a854c5d9cc0a')
+source=("https://github.com/storytold/vectorcraft/releases/download/v0.27.0-nightly.20261223.51386875022.1.g4fb9c3339196/vectorcraft-0.27.0-nightly.20261223.51386875022.1.g4fb9c3339196-linux-x86_64-nightly.tar.gz")
+sha256sums=('77c9553bd7ed24c268a268b3a49f221b4e1b0d02044dc45930ecf717bbd9547d')
 
 package() {
     install -Dm755 "vectorcraft" "$pkgdir/usr/bin/vectorcraft-nightly"
