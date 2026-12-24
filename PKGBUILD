@@ -2,7 +2,7 @@
 # Builds gangway from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-gangway
 _app=gangway
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Your SSH hosts in one window: find one, see if it answers, and connect, with a built-in SSH client and Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('openssh: connect with ssh instead of the built-in client' 'tailscale: list Tailscale peers' 'avahi: list SSH servers on the local network')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('fdc0c60c536a7c478dee21acb535e15ab54464172e56a95dcdfb15765340ca44')
+sha256sums=('85621efeb3fcab1002a0508365dda317a1d85c05cc45f812b62ca81a4e41b2ee')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
