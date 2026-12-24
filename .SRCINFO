@@ -1,0 +1,28 @@
+pkgbase = lumalink-git
+	pkgdesc = Desktop controller for Bluetooth Low Energy lights (development version)
+	pkgver = 0.1.1.r0.g7dc4c5cf66
+	pkgrel = 1
+	url = https://github.com/Adiker/LumaLink
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = cargo
+	makedepends = python
+	makedepends = pkgconf
+	depends = glibc
+	depends = gcc-libs
+	depends = dbus
+	depends = bluez
+	depends = fontconfig
+	depends = libxkbcommon-x11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = wayland
+	depends = ttf-dejavu
+	provides = lumalink=0.1.1.r0.g7dc4c5cf66
+	conflicts = lumalink
+	source = lumalink::git+https://github.com/Adiker/LumaLink.git#branch=main
+	sha256sums = SKIP
+
+pkgname = lumalink-git
