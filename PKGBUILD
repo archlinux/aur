@@ -33,11 +33,11 @@ prepare() {
 build() {
   cd "$srcdir/$pkgname"
 
-  cd scripts/chwd-kernel
+  export CARGO_TARGET_DIR="$PWD/target"
+
   cargo build --release --frozen
 
-  cd ../../
-
+  cd scripts/chwd-kernel
   cargo build --release --frozen
 }
 
@@ -62,7 +62,6 @@ package() {
   cp -r profiles/pci "$pkgdir"/var/lib/chwd/db/
   cp -r profiles/usb "$pkgdir"/var/lib/chwd/db/
 
-  cd scripts/chwd-kernel
   install -Dm755 "target/release/chwd-kernel" "$pkgdir/usr/bin/chwd-kernel"
 }
 
