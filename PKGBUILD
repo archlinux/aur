@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=dm-appimage
-pkgver=0.10.7
+pkgver=0.10.8
 pkgrel=1
 pkgdesc="Download manager with many connections, resume, and a queue (AppImage)"
 url="https://github.com/pranavo72bex/Easy-Download-Manager"
@@ -16,10 +16,10 @@ license=("GPL-3.0-or-later")
 
 source_x86_64=("dm-appimage-${pkgver}-x86_64.AppImage::${url}/releases/download/desktop-v${pkgver}/edm_${pkgver}_x86_64.AppImage" "EDM.png::https://raw.githubusercontent.com/pranavo72bex/Easy-Download-Manager/main/assets/app-icons/128x128.png" "EDM.desktop::https://raw.githubusercontent.com/pranavo72bex/Easy-Download-Manager/main/packaging/EDM.desktop")
 source_aarch64=("dm-appimage-${pkgver}-aarch64.AppImage::${url}/releases/download/desktop-v${pkgver}/edm_${pkgver}_aarch64.AppImage" "EDM.png::https://raw.githubusercontent.com/pranavo72bex/Easy-Download-Manager/main/assets/app-icons/128x128.png" "EDM.desktop::https://raw.githubusercontent.com/pranavo72bex/Easy-Download-Manager/main/packaging/EDM.desktop")
-sha256sums_x86_64=('53d21726a081a8a727ba4e3389a3a57fe70d6eacf82c21a6eca80efb6cced26a'
+sha256sums_x86_64=('c2d972e0deb69a51e85ab5feaa2e38c8aaddedda4a3c6507cd25a15a9f593aca'
                    'de7db9f067039e208e48e1490a208cd993f89ab7bd560d3b94d903ecb92651c6'
                    'd96b011cf7648bf171c04381a524e527fa9ed62e9f36054848c9113b443bcb8d')
-sha256sums_aarch64=('c5d9556e22624159f7cf39a2e2baf9c4c56abd20d186f62db0d649b5488df184'
+sha256sums_aarch64=('244890989d7afa65d2ad588c7fdc7070e5debc456ff8a6404345a7bd49628c8e'
                     'de7db9f067039e208e48e1490a208cd993f89ab7bd560d3b94d903ecb92651c6'
                     'd96b011cf7648bf171c04381a524e527fa9ed62e9f36054848c9113b443bcb8d')
 
