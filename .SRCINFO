@@ -2,6 +2,7 @@ pkgbase = twilightmc-git
 	pkgdesc = TwilightMC launcher (git)
 	pkgver = r0.0.0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
 	arch = x86_64
 	license = AGPL-3.0-or-later

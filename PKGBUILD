@@ -2,6 +2,7 @@
 pkgname=twilightmc-git
 pkgver=r0.0.0
 pkgrel=1
+epoch=1
 pkgdesc="TwilightMC launcher (git)"
 arch=('x86_64')
 url="https://github.com/BlackCatOfficialytb/TwilightMC-OSS"
