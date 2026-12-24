@@ -1,0 +1,18 @@
+pkgbase = gq-bin
+	pkgdesc = A small GPU job queue for Linux hosts without Slurm. No daemon, no root, no setup.
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/TeddyHuang-00/gq
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	optdepends = nvidia-utils: nvidia-smi, which gq reads the cards from
+	provides = gq
+	conflicts = gq
+	options = !debug
+	source_x86_64 = gq-bin-x86_64-0.4.0.tar.xz::https://github.com/TeddyHuang-00/gq/releases/download/v0.4.0/gq-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = 2e388ce22531ff4c2ea8a190dbb6e86001ef67522b13ddf16a514815220bfc7a
+	source_aarch64 = gq-bin-aarch64-0.4.0.tar.xz::https://github.com/TeddyHuang-00/gq/releases/download/v0.4.0/gq-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 2a48c78e38c32d0f736e8e7856c5c0af90b7bf7523388a966ee1d14ecc0cfb65
+
+pkgname = gq-bin
