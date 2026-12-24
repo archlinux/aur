@@ -1,8 +1,8 @@
 # Maintainer: Vladimir Tsanev <tsachev at gmail dot com>
-# libslimbook + slimbookctl, built from upstream tag 1.28.1.
+# libslimbook + slimbookctl, built from upstream tag 1.29.0.
 pkgname=libslimbook
-pkgver=1.28.1
-pkgrel=3
+pkgver=1.29.0
+pkgrel=1
 pkgdesc="Slimbook core library, slimbookctl CLI and settings load/store service"
 arch=('x86_64')
 url="https://github.com/Slimbook-Team/libslimbook"

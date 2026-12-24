@@ -1,3 +1,9 @@
+libslimbook 1.29.0-1
+  - Update to upstream tag 1.29.0.
+  - Recognise the EVO14-AI9-GRP, EVO15-AI9-GRP and BLAZER15-C3 models.
+  - Save and restore keyboard backlight effects on ITE8291R3 keyboards (Titan
+    and Creative 15 AI9 RTX5).
+
 libslimbook 1.28.1-3
   - Install slimbookctl setuid root again, as upstream does. Without it,
     slimbookctl run by a normal user (for example by slimbookindicator)

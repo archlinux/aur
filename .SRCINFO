@@ -1,7 +1,7 @@
 pkgbase = libslimbook
 	pkgdesc = Slimbook core library, slimbookctl CLI and settings load/store service
-	pkgver = 1.28.1
-	pkgrel = 3
+	pkgver = 1.29.0
+	pkgrel = 1
 	url = https://github.com/Slimbook-Team/libslimbook
 	changelog = CHANGELOG
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = libslimbook
 	optdepends = pciutils: PCI devices in slimbookctl report
 	optdepends = flatpak: installed Flatpak apps in slimbookctl report
 	optdepends = networkmanager: Wi-Fi networks in slimbookctl report-full
-	source = libslimbook::git+https://github.com/Slimbook-Team/libslimbook.git#tag=1.28.1
+	source = libslimbook::git+https://github.com/Slimbook-Team/libslimbook.git#tag=1.29.0
 	sha256sums = SKIP
 
 pkgname = libslimbook
