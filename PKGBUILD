@@ -2,7 +2,7 @@
 
 pkgname=ingit
 pkgauthor=capaj
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 
 _npmname=cli
@@ -23,7 +23,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmauthor}/${_npmname}/-/${_npmname}-${_npmver}.tgz" "fix_cli.patch")
-b2sums=('47097ca82f7a30ca36570f2e845fbf1617dff11bb184d32154d455f54bfbddf12e64097fc7e8fb10b5dde50453074bc70d2a45164982c4405b1a0c4af9be5733'
+b2sums=('85932b071548bfa31254785af9e01bc47b50ed30c1f125fd72cc5ec0a660b9215c9a5d0048f2c8786ac96765313090d44d53f82ec1c36e16fc575de4777cc7e6'
         '25f8bbab5fa5bce10156660436a8f2044eea593403d53483fdf082244792394c5993ff82060109541732d129acc6da7931239950b895dd7a1bb4453f8c5f919b')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
