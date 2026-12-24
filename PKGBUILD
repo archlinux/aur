@@ -4,8 +4,10 @@
 # aur.archlinux.org/ttymap.git.
 #
 # Don't bump pkgver or sha256sums by hand: on each release
-# .github/workflows/aur.yml sets them from the tag, pushes this file
-# and a fresh .SRCINFO to the AUR, and commits it back to main.
+# .github/workflows/aur.yml sets them from the tag, builds and installs
+# the package from a git clone as an AUR helper would, pushes this file
+# and a fresh .SRCINFO to the AUR only if that worked, and commits it
+# back to main.
 
 pkgname=ttymap
 pkgver=0.16.0
