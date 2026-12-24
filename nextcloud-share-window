@@ -155,8 +155,21 @@ class Window(Adw.ApplicationWindow):
         buttons.append(apply)
         settings = vbox(group, buttons, spacing=16)
 
+        self.remove_name = Gtk.Label(wrap=True)
+        keep = Gtk.Button(label="Cancel")
+        keep.connect("clicked", lambda *_: self.answer_remove(False))
+        remove = Gtk.Button(label="Remove", css_classes=["destructive-action"])
+        remove.connect("clicked", lambda *_: self.answer_remove(True))
+        choices = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
+        choices.append(keep)
+        choices.append(remove)
+        confirm = vbox(Gtk.Label(label="Remove access?",
+                                 css_classes=["title-2"]),
+                       self.remove_name, choices, spacing=16)
+
         self.stack = Gtk.Stack(vhomogeneous=False)
-        for name, child in (("main", main), ("settings", settings)):
+        for name, child in (("main", main), ("settings", settings),
+                            ("confirm", confirm)):
             child.set_margin_top(12)
             child.set_margin_start(24)
             child.set_margin_end(24)
@@ -374,6 +387,8 @@ class Window(Adw.ApplicationWindow):
             return False
         if self.stack.get_visible_child_name() == "settings":
             self.cancel_settings()
+        elif self.stack.get_visible_child_name() == "confirm":
+            self.answer_remove(False)
         else:
             self.close()
         return True
@@ -435,21 +450,19 @@ class Window(Adw.ApplicationWindow):
 
         self.work(job, done)
 
+    # Confirmed on a page of this window: a separate dialog window would
+    # open behind the layer-shell overlay and block it.
     def ask_remove(self, share_id, name):
-        dialog = Adw.AlertDialog(heading="Remove access?", body=name)
-        dialog.add_response("cancel", "Cancel")
-        dialog.add_response("remove", "Remove")
-        dialog.set_response_appearance("remove",
-                                       Adw.ResponseAppearance.DESTRUCTIVE)
+        self.removing = share_id
+        self.remove_name.set_label(name)
+        self.stack.set_visible_child_name("confirm")
 
-        def answer(_, response):
-            if response == "remove":
-                self.work(lambda: nc["ocs"](
-                    *self.account, suffix=f"/{int(share_id)}",
-                    method="DELETE"), lambda _: self.refresh())
-
-        dialog.connect("response", answer)
-        dialog.present(self)
+    def answer_remove(self, confirmed):
+        self.stack.set_visible_child_name("main")
+        if confirmed:
+            self.work(lambda: nc["ocs"](
+                *self.account, suffix=f"/{int(self.removing)}",
+                method="DELETE"), lambda _: self.refresh())
 
 
 CSS = b"""

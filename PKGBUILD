@@ -1,6 +1,6 @@
 # Maintainer: Eslam Allam <eslamallam73@gmail.com>
 pkgname=nextcloud-share-goa
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Nextcloud Open With sharing via GNOME Online Accounts'
 arch=('any')
@@ -32,7 +32,7 @@ source=(
     'local.NextcloudShare.desktop'
     'LICENSE'
 )
-sha256sums=('602db4005ea59e20800c4d72ed12a13e49742cfbb0b31a802cd77e0bcc462b85'
+sha256sums=('3ebb6e116b523e77ccb9f3404a04454153234a78f26d3cd4fdb110bb3d98f731'
             'fab13befa9726b38c3a26cf12cc2257feb80553fcb5ab84d0375fadcfb6bfe77'
             'a612821846becf0343e97f46d40ccc41438560d9b7d19e3409bf1706674afb72'
             '0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9')
