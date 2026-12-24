@@ -4,7 +4,7 @@
 # Contributor:  Jan de Groot <jan@archlinux.org>
 
 pkgname=cinnamon-desktop-git
-pkgver=6.8.4.r0.g7f9c45e
+pkgver=6.8.4.r1.gb950fef
 pkgrel=1
 pkgdesc="Library with common API for various Cinnamon modules"
 arch=('i686' 'x86_64')
