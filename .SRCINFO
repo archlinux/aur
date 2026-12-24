@@ -1,0 +1,23 @@
+pkgbase = iphone-control-bin
+	pkgdesc = Controls iPhones and iPads over USB or Wi-Fi (binary release)
+	pkgver = 0.5.5
+	pkgrel = 1
+	url = https://github.com/Derrors/iphone-control
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = usbmuxd
+	optdepends = claude-code: run Claude Code tasks from the web viewer
+	optdepends = ffmpeg: encode the live screen as H.264
+	optdepends = openai-codex: run Codex tasks from the web viewer
+	optdepends = systemd: run the daemon as a user service
+	provides = iphone-control=0.5.5
+	conflicts = iphone-control
+	conflicts = iphone-control-git
+	options = !strip
+	options = !debug
+	source = https://github.com/Derrors/iphone-control/releases/download/v0.5.5/iphone-control-v0.5.5-linux-x86_64.tar.gz
+	sha256sums = 476db1bf134616e80d96aa9aa5a0434f69a02eea0d11961bd39f0c1e3095413d
+
+pkgname = iphone-control-bin
