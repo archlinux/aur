@@ -2,7 +2,7 @@
 
 _appname=openide
 pkgname="$_appname-bin"
-pkgver=262.10968.63.2
+pkgver=263.7307.200.5
 pkgrel=1
 pkgdesc="OpenIDE is an open source software development tool for Java, Python, and other programming languages. It was created by the Astra Group, Haulmont, and Axiom JDK companies. It is fork of IntelliJ IDEA CE."
 arch=(x86_64)
@@ -23,7 +23,7 @@ source_x86_64=("https://download.openide.ru/${pkgver}/openIDE-${pkgver}.tar.gz")
 options=(!strip)
 sha256sums=('aa3e4f48f311c7b9368c878c05ff6b93672ab6da56bd60aba1109c118e7cbed5'
             '5df2ba94996f8e7bdcde97c9b60aef128c65f5308775b02ea7df41395523c88f')
-sha256sums_x86_64=('e81f58e2ff260b7b9a7784a6eb17a53b68c5e75bd2fd68e5ad9f500e5f09f894')
+sha256sums_x86_64=('a0beb170d708a5e1ac0d534fd8fb4596bc2ce9c51ad6599b864ddeb60bafc2df')
 
 package() {
   cd ""openIDE-${pkgver}""
