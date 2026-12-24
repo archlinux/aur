@@ -21,7 +21,7 @@
 # Publication target: aur.archlinux.org/packages/nextcloud-office-nextcloudoffice-bin
 
 pkgname=nextcloud-office-nextcloudoffice-bin
-pkgver=9.3.8
+pkgver=9.3.10
 pkgrel=1
 pkgdesc="Nextcloud Office desktop editors for documents, spreadsheets, presentations and PDFs (Euro-Office based)"
 arch=('x86_64' 'aarch64')
@@ -42,6 +42,8 @@ depends=('alsa-lib' 'at-spi2-core' 'brotli' 'bzip2' 'cairo' 'curl' 'dbus'
          'ttf-carlito' 'ttf-dejavu' 'ttf-liberation' 'wayland' 'xcb-util'
          'xcb-util-cursor' 'xcb-util-image' 'xcb-util-keysyms'
          'xcb-util-renderutil' 'xcb-util-wm' 'xdg-utils' 'zlib' 'zstd')
+# Only the arm64 build's Qt xcb plugin links to these
+depends_aarch64=('libice' 'libsm')
 optdepends=(
   'xdg-user-dirs: --new-document-templates option'
   'ttf-ms-fonts: better compatibility with Microsoft Office documents'
@@ -54,8 +56,8 @@ _dl="$url/releases/download/v$pkgver"
 source_x86_64=("$pkgname-$pkgver-x86_64.deb::$_dl/${pkgname%-bin}_$pkgver-0_amd64.deb")
 source_aarch64=("$pkgname-$pkgver-aarch64.deb::$_dl/${pkgname%-bin}_$pkgver-0_arm64.deb")
 noextract=("$pkgname-$pkgver-x86_64.deb" "$pkgname-$pkgver-aarch64.deb")
-sha256sums_x86_64=('4d24d9772260757a50266385d760deefe804a915a94b3a79987ae390fca37a51')
-sha256sums_aarch64=('45eafab9ea2b79d798fe461ddbf0824639f2f38ec09ae737bebf0f668affef62')
+sha256sums_x86_64=('4e680b04089e74843ffdd3ab62faa7be98178a011eff8178ddb75757682ae2fb')
+sha256sums_aarch64=('bf401e018f8df7da5836e7c6f29c944ba539537a666d6e7b7baa36add817d4e8')
 
 package() {
   # the app in /opt plus the launcher, desktop entry, icons, docs and
