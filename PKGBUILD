@@ -1,6 +1,6 @@
 # Maintainer: guitaripod
 pkgname=crucible-plex
-pkgver=2.16.0
+pkgver=2.28.0
 pkgrel=1
 pkgdesc="Plex client in the Apple TV design, with Liquid Glass and HDR video (Wayland, Vulkan)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=('git' 'meson' 'ninja' 'patchelf' 'imagemagick' 'vulkan-headers' 'sw
 conflicts=('crucible-plex-git' 'crucible')
 options=('!lto' '!debug' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/linux-$pkgver.tar.gz")
-sha256sums=('7302bbaf803bd28cfdacc8645aa395392a80c20088ffe73bc560909a3c510d2e')
+sha256sums=('5b220b3d86c90bfbbf2fd4a502b28ded475b892351035bae4b641dd9707b2ad6')
 
 prepare() {
     local swift

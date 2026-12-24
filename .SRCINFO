@@ -1,6 +1,6 @@
 pkgbase = crucible-plex
 	pkgdesc = Plex client in the Apple TV design, with Liquid Glass and HDR video (Wayland, Vulkan)
-	pkgver = 2.16.0
+	pkgver = 2.28.0
 	pkgrel = 1
 	url = https://github.com/guitaripod/Crucible
 	arch = x86_64
@@ -50,7 +50,7 @@ pkgbase = crucible-plex
 	options = !lto
 	options = !debug
 	options = !strip
-	source = crucible-plex-2.16.0.tar.gz::https://github.com/guitaripod/Crucible/archive/refs/tags/linux-2.16.0.tar.gz
-	sha256sums = 7302bbaf803bd28cfdacc8645aa395392a80c20088ffe73bc560909a3c510d2e
+	source = crucible-plex-2.28.0.tar.gz::https://github.com/guitaripod/Crucible/archive/refs/tags/linux-2.28.0.tar.gz
+	sha256sums = 5b220b3d86c90bfbbf2fd4a502b28ded475b892351035bae4b641dd9707b2ad6
 
 pkgname = crucible-plex
