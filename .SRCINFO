@@ -1,6 +1,6 @@
 pkgbase = clash-verge-rev-autobuild-bin
 	pkgdesc = Continuation of Clash Verge | A Clash Meta GUI based on Tauri
-	pkgver = 2.6.1+autobuild.1223.2678f12b
+	pkgver = 2.6.1+autobuild.1224.903451e6
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/clash-verge-rev/clash-verge-rev
@@ -19,7 +19,7 @@ pkgbase = clash-verge-rev-autobuild-bin
 	conflicts = clash-verge-bin
 	conflicts = clash-verge-rev-bin
 	options = !strip
-	source_x86_64 = Clash.Verge_2.6.1+autobuild.1223.2678f12b_amd64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/autobuild/Clash.Verge_2.6.1+autobuild.1223.2678f12b_amd64.deb
-	sha256sums_x86_64 = ad0ece2ae00723185d3d5244e9fadec45b0823312c66452db6930c17e447bf2f
+	source_x86_64 = Clash.Verge_2.6.1+autobuild.1224.903451e6_amd64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/autobuild/Clash.Verge_2.6.1+autobuild.1224.903451e6_amd64.deb
+	sha256sums_x86_64 = ac3b1decc255878ccf43b98543e035b3f1345fb525985054f222b53bc267168e
 
 pkgname = clash-verge-rev-autobuild-bin
