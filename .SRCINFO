@@ -1,14 +1,15 @@
 pkgbase = llvm-mingw-w64-toolchain-msvcrt-bin
 	pkgdesc = LLVM/Clang/LLD based mingw-w64 toolchain (MSVCRT) targeting i686, x86-64, armv7, and aarch64
 	pkgver = 20261215
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mstorsjo/llvm-mingw
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
 	license = ISC
 	makedepends = patchelf
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = python
 	depends = python-yaml
 	depends = sh

@@ -8,13 +8,13 @@ _distro=ubuntu-22.04
 
 pkgname=llvm-mingw-w64-toolchain-${_crt}-bin
 pkgver=20261215
-pkgrel=1
+pkgrel=2
 pkgdesc="LLVM/Clang/LLD based mingw-w64 toolchain (MSVCRT) targeting i686, x86-64, armv7, and aarch64"
 arch=('x86_64')
 url="https://github.com/mstorsjo/llvm-mingw"
 license=('Apache-2.0 WITH LLVM-exception') # The toolchain itself
 license+=('ISC') # Wrapper scripts
-depends=('gcc-libs' 'glibc' 'python' 'python-yaml' 'sh' 'xz' 'zlib' 'zstd')
+depends=('glibc' 'libgcc' 'libstdc++' 'python' 'python-yaml' 'sh' 'xz' 'zlib' 'zstd')
 makedepends=('patchelf')
 provides=('llvm-mingw-w64-toolchain')
 source=("https://github.com/mstorsjo/llvm-mingw/releases/download/${pkgver}/llvm-mingw-${pkgver}-${_crt}-${_distro}-x86_64.tar.xz")
