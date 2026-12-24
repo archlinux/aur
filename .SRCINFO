@@ -1,6 +1,6 @@
 pkgbase = milvus-backup-bin
 	pkgdesc = Backup and restore tool for Milvus
-	pkgver = 0.6.3
+	pkgver = 0.6.4
 	pkgrel = 1
 	url = https://github.com/zilliztech/milvus-backup
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = milvus-backup-bin
 	provides = milvus-backup
 	conflicts = milvus-backup
 	options = !debug
-	source_x86_64 = milvus-backup-bin-0.6.3-x86_64.tar.gz::https://github.com/zilliztech/milvus-backup/releases/download/v0.6.3/milvus-backup_0.6.3_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 606693aca93d9628c78a3629e1c716114a1b255bc5c6d72885691864c0a87539
-	source_aarch64 = milvus-backup-bin-0.6.3-aarch64.tar.gz::https://github.com/zilliztech/milvus-backup/releases/download/v0.6.3/milvus-backup_0.6.3_Linux_arm64.tar.gz
-	sha256sums_aarch64 = b028b68d0d8aaa1c9f089ed71ed68f19be9643d98f9c54c8fec14f874d98532f
+	source_x86_64 = milvus-backup-bin-0.6.4-x86_64.tar.gz::https://github.com/zilliztech/milvus-backup/releases/download/v0.6.4/milvus-backup_0.6.4_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = dd4c2a6181aba2b9c65b34d29f7cb9d23d425c6c60c9a0e1105377a68b972a1b
+	source_aarch64 = milvus-backup-bin-0.6.4-aarch64.tar.gz::https://github.com/zilliztech/milvus-backup/releases/download/v0.6.4/milvus-backup_0.6.4_Linux_arm64.tar.gz
+	sha256sums_aarch64 = f40da61862c2469efe0e2a6bb1d17166e157500b35a714cb1650b344764c0dfc
 
 pkgname = milvus-backup-bin
