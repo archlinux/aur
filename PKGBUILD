@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=e-layer-analyzer-git
-pkgver=0.8.2
+pkgver=0.9.4
 pkgrel=1
 pkgdesc="E-LAYER ANALYZER analisi dei modi di propagazione dello strato E (E-sporadico, F.A.I., meteor scatter con YA-MS, aurora).A cura di Costantino IC8TEM. (precompiled)"
 arch=('x86_64')
