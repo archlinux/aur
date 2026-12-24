@@ -9,7 +9,8 @@ arch=('x86_64')
 url='https://github.com/aarnt/qt-sudo.git'
 license=('LGPL2.1')
 depends=(
-  'gcc-libs' # libgcc_s.so libstdc++.so
+  'libgcc' # libgcc_s.so
+  'libstdc++' # libstdc++.so
   'glibc' # libc.so
   'qt6-base' # libQt6Core.so libQt6Gui.so libQt6Widgets.so
   'sudo'
