@@ -1,6 +1,6 @@
 # Maintainer: canersin <139127503+canersin@users.noreply.github.com>
 pkgname=unhush-git
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Opens sites blocked by DPI with one button; finds the zapret2 method that works (latest source)'
 arch=(x86_64 aarch64)
