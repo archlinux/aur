@@ -2,7 +2,7 @@
 
 pkgname='rusty-path-of-building'
 pkgver=0.3.7
-pkgrel=1
+pkgrel=2
 pkgdesc="An offline build planner for Path of Exile 1 and 2 using the cross-platform 'rusty-path-of-building' runtime"
 url='https://github.com/meehl/rusty-path-of-building'
 license=('MIT')
@@ -34,6 +34,11 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     export RUSTFLAGS="-C target-cpu=native"
+
+    # Prevent linking against a system-installed libcrypto-awslc
+    export AWS_LC_SYS_USE_SYSTEM=0
+    export AWS_LC_SYS_STATIC=1
+
     cargo build --frozen --release
 }
 
