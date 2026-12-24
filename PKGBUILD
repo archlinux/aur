@@ -11,7 +11,7 @@
 # tarball checksum below.
 
 pkgname=snd-usb-babyface-pro-dkms
-pkgver=0.2.13
+pkgver=0.2.14
 pkgrel=1
 pkgdesc="DKMS driver for the RME Babyface Pro FS (proprietary USB mode)"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
     'linux-headers: build against the stock kernel'
 )
 source=("${url}/archive/v${pkgver}/babyface-pro-linux-${pkgver}.tar.gz")
-sha256sums=('2cfd745a51ea2bb70574f971bfdccee8f579075b795ec2021ef175fe91325ec7')
+sha256sums=('08024bd863d8d3a9bcdb13bde2843ad9ef48fd05e9d37c8774b4285ea7a5258a')
 
 package() {
     cd "${srcdir}/babyface-pro-linux-${pkgver}"
@@ -43,6 +43,10 @@ package() {
     # README. Users opt in by overriding in /etc/modprobe.d/.
     install -Dm644 tools/kernel/snd-usb-babyface-pro.conf \
         "${pkgdir}/usr/lib/modprobe.d/snd-usb-babyface-pro.conf"
+
+    # PipeWire port names, default latency and rates.
+    install -Dm644 tools/wireplumber/51-rme-babyface-pro.conf \
+        "${pkgdir}/usr/share/wireplumber/wireplumber.conf.d/51-rme-babyface-pro.conf"
 
     install -Dm644 LICENSE \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
