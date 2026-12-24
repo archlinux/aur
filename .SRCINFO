@@ -1,6 +1,6 @@
 pkgbase = seoritsu-git
 	pkgdesc = Translucent code editor in pure Odin on Wayland: uses Zed's settings, extensions and language servers
-	pkgver = r12.1c14240
+	pkgver = r14.ce56c00
 	pkgrel = 1
 	url = https://github.com/TatsuyaM2667/seoritsu
 	arch = x86_64
@@ -21,6 +21,9 @@ pkgbase = seoritsu-git
 	optdepends = ripgrep: search and replace in the whole project
 	optdepends = git: change marks, git panel, blame
 	optdepends = kuraokami-git: default terminal
+	optdepends = github-cli: GitHub login, creating and cloning repositories
+	optdepends = nodejs: GitHub Copilot, Prettier, language servers written in JavaScript
+	optdepends = npm: installing them from the editor
 	optdepends = claude-code: AI panel
 	optdepends = opencode: AI panel
 	optdepends = adwaita-fonts: interface font
