@@ -1,9 +1,9 @@
 # Maintainer: Hans Gaiser <hansg91@email.com>
 
 pkgname=moonshine-bin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
-_ferriscope_ver=0.5.1
+_ferriscope_ver=0.6.3
 pkgdesc="Streaming server for Moonlight clients, written in Rust."
 arch=('x86_64')
 url="https://github.com/hgaiser/moonshine"
@@ -11,17 +11,15 @@ license=('BSD-2-Clause')
 depends=(
 	bash
 	bubblewrap
-	expat
 	glibc
-	libdrm
-	libevdev
-	libffi
 	libgcc
-	libstdc++
+	libpipewire
 	libxkbcommon
 	mesa
 	opus
+	pipewire
 	wayland
+	wireplumber
 	xorg-xwayland
 )
 provides=(moonshine)
@@ -32,8 +30,8 @@ source=(
 	# Only for the ferriscope license texts; the layer itself is prebuilt.
 	"ferriscope-$_ferriscope_ver.tar.gz::https://github.com/hgaiser/ferriscope/archive/refs/tags/v$_ferriscope_ver.tar.gz"
 )
-sha256sums=('6e51687b0cdfe49d140b37710433712303a43581eb3a130aabdfd197194b8099'
-            'ddc6cb52573664b2bb87139010532e4d8fdc974b58a59c7c652d3f9abfbadf1b')
+sha256sums=('7e677136f3ef0504cca73f8ad066985dd518d37c6bfe5ed66ef9b07534539391'
+            '13bf0b6d92aece8b5a6e22e46ee07bc8b488b0640a02f905b58d7119392aef8d')
 
 package() {
 	cd "$srcdir/moonshine"
@@ -55,5 +53,6 @@ package() {
 	install -Dm644 share/moonshine/moonshine-modules.conf "$pkgdir/usr/lib/modules-load.d/moonshine.conf"
 
 	install -Dm644 share/moonshine/50-moonshine-inhibit-sleep.rules "$pkgdir/usr/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
+	install -Dm644 share/moonshine/51-moonshine-power.rules "$pkgdir/usr/share/polkit-1/rules.d/51-moonshine-power.rules"
 	install -Dm644 share/moonshine/moonshine-sysusers.conf "$pkgdir/usr/lib/sysusers.d/moonshine.conf"
 }
