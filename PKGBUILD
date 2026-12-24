@@ -3,7 +3,7 @@
 # Five upstream release archives, no Composer network traffic during build.
 pkgbase=bacularis
 pkgname=('bacularis-common' 'bacularis-web' 'bacularis-api' 'bacularis')
-pkgver=7.2.0
+pkgver=7.2.1
 pkgrel=1
 pkgdesc='Web interface and REST API for Bacula backup management'
 arch=('any')
@@ -25,11 +25,11 @@ source=(
 )
 # Initial template: CI replaces all five SKIP values with verified SHA-256 sums.
 # Before manual AUR publication: makepkg -o && updpkgsums && makepkg -s.
-sha256sums=('625eb71d332453291f3849e745509ca1d8f9dda0e54912710f6e6e2d4085499a'
-            '7bb9ad92e13a45d6551200f0e382f54fe723d111ac6e55e99c74affef8e800d2'
-            '6867861fd23e7a5a650292e221d70f4d7ef4dcc5a45f89d8f7872c063d6cc4c1'
-            'dc0f8ee99c5ac2ebbfedb8df5528a09d00ae264b877015c22b8470fd790fc5a0'
-            '7749b120d1ed555af28f2647018ea421e43cd01ddd5477d5a8036d93fc69a413'
+sha256sums=('fd497b5f2442bd2745504a96434018859b7380d3b891b1db08a481be20e67daf'
+            'daa4c0b6f8b72280196679a45d32e682a07f51d22b3fdd8f2aa85c13b6fe6fb9'
+            'ec417eaf5d5bada8f0fce79ba7538e11c7121aeecc874f2db6c1942d8ade65f8'
+            'a5679695843e9a116f04fddf098558a3b55cca5a44c27c2969d0ea2f0b0a4cbd'
+            '9bab00e087c34d9b5b2ec0d252eb263f2431e9c3e4001c11ba66af922a849971'
             '7786e7fd29240aa58f81cc9e68d3ce4013a45138e3237cb403d898368b524113'
             '38ba0ddfc9d152ba0acb01ae1bee69e93b64d34da1bf500082f8be9722b5898c'
             'b98385e7d167d2136ea6da405873f9ff48bbb697b9cfbff8349f28b233a12537'
