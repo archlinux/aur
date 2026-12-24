@@ -1,43 +1,58 @@
 # Maintainer: Richard Fleming <rfleming@acqusys.com>
+# The release workflow fills in pkgver and both checksums from the promoted packages.
 pkgname=taskeract
-pkgver=2.3.14
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Desktop app for orchestrating AI coding agents"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://f001.backblazeb2.com/file/taskeract-pub/releases"
 license=('LicenseRef-Taskeract_EULA')
 depends=(
-  'webkit2gtk-4.1'
-  'openssl'
-  'libayatana-appindicator'
-  'librsvg'
+  'gtk3'
+  'nss'
+  'alsa-lib'
+  'libxss'
+  'libxtst'
+  'xdg-utils'
+  'libsecret'
 )
 install=taskeract.install
 options=('!strip')
-source=(
-  "${pkgname}-${pkgver}.deb::${url}/v${pkgver}/Taskeract_${pkgver}_amd64.deb"
+source_x86_64=(
+  "${pkgname}-${pkgver}-x86_64.deb::${url}/v${pkgver}/Taskeract_${pkgver}_amd64.deb"
 )
-sha256sums=('59a23115054fdc242205b9f00e27a7b7d05233fc43dd38c8c24e970b9a6a6427')
+source_aarch64=(
+  "${pkgname}-${pkgver}-aarch64.deb::${url}/v${pkgver}/Taskeract_${pkgver}_arm64.deb"
+)
+sha256sums_x86_64=('498828f24513b4c5de7a083303d30e48471ad2779c4c6a36547e70810180ce53')
+sha256sums_aarch64=('ada1e98bf65e4d2ef319c246ae6423565ce67f48d3d1e3d52745523cd87e616d')
 
 prepare() {
   cd "${srcdir}"
-  bsdtar -xf "${pkgname}-${pkgver}.deb"
+  bsdtar -xf "${pkgname}-${pkgver}-${CARCH}.deb"
   bsdtar -xf data.tar.*
 }
 
 package() {
-  # Binaries
-  for bin in "${srcdir}"/usr/bin/taskeract*; do
-    [ -f "$bin" ] || continue
-    install -Dm755 "$bin" "${pkgdir}/usr/bin/$(basename "$bin")"
-  done
+  # The app: the whole install folder of the deb
+  install -dm755 "${pkgdir}/opt"
+  cp -a "${srcdir}/opt/Taskeract" "${pkgdir}/opt/"
 
-  # Desktop entry (add MimeType for taskeract:// URI scheme if not present)
-  local _desktop="${srcdir}/usr/share/applications/Taskeract.desktop"
-  if ! grep -q "MimeType=" "$_desktop"; then
-    echo "MimeType=x-scheme-handler/taskeract;" >> "$_desktop"
-  fi
-  install -Dm644 "$_desktop" "${pkgdir}/usr/share/applications/taskeract.desktop"
+  # The package type the app reads to tell the user to update through pacman (the deb's own file says deb)
+  printf 'pacman\n' > "${pkgdir}/opt/Taskeract/resources/package-type"
+
+  # The window command and the documented service command (the install script grants the capability to the real
+  # file, which the service command links to)
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -sf /opt/Taskeract/taskeract "${pkgdir}/usr/bin/taskeract"
+  ln -sf /opt/Taskeract/resources/bin/taskeract-node "${pkgdir}/usr/bin/taskeract-service"
+
+  # Desktop entry
+  install -Dm644 "${srcdir}/usr/share/applications/taskeract.desktop" "${pkgdir}/usr/share/applications/taskeract.desktop"
+
+  # The open-source software lists (desktop and service)
+  install -Dm644 "${srcdir}/usr/share/doc/taskeract/third-party-notices-desktop.json" "${pkgdir}/usr/share/doc/taskeract/third-party-notices-desktop.json"
+  install -Dm644 "${srcdir}/usr/share/doc/taskeract/third-party-notices-service.json" "${pkgdir}/usr/share/doc/taskeract/third-party-notices-service.json"
 
   # Icons
   for icon in "${srcdir}"/usr/share/icons/hicolor/*/apps/taskeract.png; do

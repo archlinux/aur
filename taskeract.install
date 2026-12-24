@@ -32,14 +32,60 @@ DNSEOF
 post_install() {
   _migrate_taskeract_linux_dns
 
-  # Grant CAP_NET_BIND_SERVICE so Taskeract can bind to port 443 for .tact domains.
+  # The window's own AppArmor profile (Ubuntu 24+), installed and loaded as
+  # packaging/linux/after-install.sh does for the deb and rpm: only where this
+  # version of AppArmor supports the bundled profile.
+  if apparmor_status --enabled > /dev/null 2>&1; then
+    if apparmor_parser --skip-kernel-load --debug /opt/Taskeract/resources/apparmor-profile > /dev/null 2>&1; then
+      cp -f /opt/Taskeract/resources/apparmor-profile /etc/apparmor.d/taskeract
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && hash apparmor_parser 2>/dev/null; then
+        apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/taskeract
+      fi
+    else
+      echo "Skipping the installation of the AppArmor profile as this version of AppArmor does not seem to support the bundled profile"
+    fi
+  fi
+
+  # The AppArmor profile of the service program, which makes a user namespace
+  # for each sandboxed agent: installed and loaded the same way, as
+  # packaging/linux/after-install.sh does for the deb and rpm.
+  if apparmor_status --enabled > /dev/null 2>&1; then
+    if apparmor_parser --skip-kernel-load --debug /opt/Taskeract/resources/apparmor-taskeract-node > /dev/null 2>&1; then
+      cp -f /opt/Taskeract/resources/apparmor-taskeract-node /etc/apparmor.d/taskeract-node
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && hash apparmor_parser 2>/dev/null; then
+        apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/taskeract-node
+      fi
+    else
+      echo "Skipping the installation of the service program's AppArmor profile as this version of AppArmor does not seem to support it"
+    fi
+  fi
+
+  # The window's sandbox helper: setuid only where the kernel has no user
+  # namespaces. Mirrors packaging/linux/after-install.sh.
+  if ! { [[ -L /proc/self/ns/user ]] && unshare --user true; }; then
+    chmod 4755 /opt/Taskeract/chrome-sandbox || true
+  else
+    chmod 0755 /opt/Taskeract/chrome-sandbox || true
+  fi
+
+  # Grant CAP_NET_BIND_SERVICE so Taskeract can bind to port 443 for .tact
+  # domains. The binary that BINDS is the background service daemon, which this
+  # package installs as /opt/Taskeract/resources/bin/taskeract-node, with
+  # /usr/bin/taskeract-service linking to it; on a packaged install the app
+  # points its managed path at that link instead of copying the daemon, and file
+  # capabilities apply to the executed target, so the grant goes on the real
+  # file. Mirrors packaging/linux/after-install.sh, which does the same for the
+  # deb and rpm.
   if command -v setcap >/dev/null 2>&1; then
-    setcap cap_net_bind_service=+ep /usr/bin/taskeract || true
+    setcap cap_net_bind_service=+ep /opt/Taskeract/resources/bin/taskeract-node || true
   fi
 
   # Register taskeract:// URI scheme
   if command -v xdg-mime >/dev/null 2>&1; then
     xdg-mime default taskeract.desktop x-scheme-handler/taskeract || true
+  fi
+  if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime || true
   fi
   if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database /usr/share/applications || true
@@ -48,4 +94,27 @@ post_install() {
 
 post_upgrade() {
   post_install
+}
+
+post_remove() {
+  # pacman removes the command links. A stopped service's user unit checks
+  # the links and the transaction lock on its next start, as its own user.
+  # The AppArmor profiles post_install loaded, unloaded and removed: the
+  # window's own, then the service program's.
+  if [ -f /etc/apparmor.d/taskeract ]; then
+    if apparmor_status --enabled > /dev/null 2>&1; then
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && hash apparmor_parser 2>/dev/null; then
+        apparmor_parser --remove /etc/apparmor.d/taskeract || true
+      fi
+    fi
+    rm -f /etc/apparmor.d/taskeract
+  fi
+  if [ -f /etc/apparmor.d/taskeract-node ]; then
+    if apparmor_status --enabled > /dev/null 2>&1; then
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && hash apparmor_parser 2>/dev/null; then
+        apparmor_parser --remove /etc/apparmor.d/taskeract-node || true
+      fi
+    fi
+    rm -f /etc/apparmor.d/taskeract-node
+  fi
 }
