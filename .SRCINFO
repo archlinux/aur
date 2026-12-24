@@ -1,6 +1,6 @@
 pkgbase = plasma-fusion
 	pkgdesc = Plasma Fusion desktop for KDE Plasma 6
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/archledger/plasma-fusion
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = plasma-fusion
 	makedepends = librsvg
 	makedepends = libxml2
 	makedepends = desktop-file-utils
+	makedepends = gcc-libs
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = extra-cmake-modules
@@ -51,7 +52,7 @@ pkgbase = plasma-fusion
 	makedepends = layer-shell-qt
 	makedepends = tesseract
 	makedepends = zxing-cpp
-	source = plasma-fusion::git+https://github.com/archledger/plasma-fusion.git#tag=v0.12.0?signed
+	source = plasma-fusion::git+https://github.com/archledger/plasma-fusion.git#tag=v0.13.0?signed
 	validpgpkeys = F35053398E3C80FE20891B82C10B8492BD7F30C6
 	sha256sums = SKIP
 
@@ -109,7 +110,7 @@ pkgname = plasma-fusion
 pkgname = plasma-fusion-decoration
 	pkgdesc = Plasma Fusion window decoration (KDecoration3 plugin)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = kdecoration
 	depends = kcoreaddons
 	depends = kconfig
@@ -122,7 +123,7 @@ pkgname = plasma-fusion-settings
 	pkgdesc = Plasma Fusion settings page for System Settings
 	license = GPL-2.0-or-later
 	license = CC-BY-SA-4.0
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = systemsettings
 	depends = plasma-workspace
 	depends = kirigami
@@ -139,7 +140,7 @@ pkgname = plasma-fusion-navigation
 	pkgdesc = Plasma Fusion tablet navigation gestures (KWin effect; rebuild after every kwin update)
 	license = GPL-2.0-or-later
 	license = LGPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = kwin
 	depends = plasma-activities
 	depends = kconfigwidgets
@@ -154,7 +155,7 @@ pkgname = plasma-fusion-navigation
 pkgname = plasma-fusion-quicklook
 	pkgdesc = Plasma Fusion Quick Look: preview files without opening them (Space in Dolphin)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = kio
 	depends = kdbusaddons
 	depends = kservice
@@ -180,7 +181,7 @@ pkgname = plasma-fusion-quicklook
 pkgname = plasma-fusion-copytext
 	pkgdesc = Plasma Fusion copy text: its own selection overlay (OCR, pin, color picker, QR)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = layer-shell-qt
 	depends = kconfig
 	depends = ki18n
@@ -194,7 +195,7 @@ pkgname = plasma-fusion-copytext
 pkgname = plasma-fusion-style
 	pkgdesc = Plasma Fusion Qt 6 widget style plugin (PlasmaFusion)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = breeze
 	depends = kconfig
 	depends = kcolorscheme
@@ -206,7 +207,7 @@ pkgname = plasma-fusion-style
 pkgname = plasma-fusion-launcherentry
 	pkgdesc = Plasma Fusion Unity LauncherEntry QML module for live dock badges and progress
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.12.0
+	depends = plasma-fusion=0.13.0
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = gcc-libs

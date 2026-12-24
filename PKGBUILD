@@ -17,14 +17,14 @@
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
          plasma-fusion-copytext plasma-fusion-style plasma-fusion-launcherentry)
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
 url="https://github.com/archledger/plasma-fusion"
 license=('GPL-2.0-or-later' 'LGPL-2.0-or-later' 'CC-BY-SA-4.0' 'CC0-1.0' 'OFL-1.1')
 makedepends=(git python python-pillow python-numpy pyside6 qt6-shadertools qt6-tools gettext librsvg libxml2
-             desktop-file-utils cmake ninja extra-cmake-modules qt6-base qt6-declarative kwin
+             desktop-file-utils gcc-libs cmake ninja extra-cmake-modules qt6-base qt6-declarative kwin
              kdecoration plasma-activities kcoreaddons kconfig kconfigwidgets kglobalaccel ki18n
              kwindowsystem kpackage kcolorscheme kcmutils kio kdbusaddons kservice libarchive vulkan-headers libepoxy libdrm
              plasma-workspace plasma-desktop plasma5support systemsettings layer-shell-qt tesseract zxing-cpp)
