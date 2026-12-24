@@ -1,5 +1,5 @@
 pkgname=desktop-migu
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Interactive 3D desktop pet"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
 provides=('migu')
 conflicts=('migu')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9af023e80500c8cdcaaab3c6c65b8668894703b216b8e2b7cfa685e272781a87')
+sha256sums=('168f7db9b6d7723ce46df103aa3bb24d016a43b6b4532ef88ff4c635d9e4b319')
 
 build() {
   cd "$pkgname-$pkgver"
