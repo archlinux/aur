@@ -1,6 +1,6 @@
 pkgbase = ddev-test-edge-bin
 	pkgdesc = DDEV: a local web development environment (edge)
-	pkgver = 1.110.3_alpha1
+	pkgver = 1.110.3
 	pkgrel = 1
 	url = https://github.com/ddev/ddev
 	license = Apache-2.0
@@ -12,14 +12,14 @@ pkgbase = ddev-test-edge-bin
 	optdepends = xdg-utils: ddev launch and opening URLs
 	depends = docker
 	depends = docker-buildx
-	depends = mkcert
+	depends = ddev-mkcert-bin
 	conflicts = ddev
 	provides = ddev
 	arch = aarch64
-	source_aarch64 = ddev-test-edge-bin_1.110.3_alpha1_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_linux-arm64.v1.110.3-alpha1.tar.gz
-	sha256sums_aarch64 = 8382c03b8f04dd536c87c246952bf9023e6d4e39f14e2f63487f5790436a25d2
+	source_aarch64 = ddev-test-edge-bin_1.110.3_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_linux-arm64.v1.110.3.tar.gz
+	sha256sums_aarch64 = 8e88b848ee622c561a623ed4213b5a493e576109656cae400616765a8b64b6b4
 	arch = x86_64
-	source_x86_64 = ddev-test-edge-bin_1.110.3_alpha1_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_linux-amd64.v1.110.3-alpha1.tar.gz
-	sha256sums_x86_64 = 914dac211df889cb45094d92612b0d40b51423171f27c10b1054878d4789ad07
+	source_x86_64 = ddev-test-edge-bin_1.110.3_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_linux-amd64.v1.110.3.tar.gz
+	sha256sums_x86_64 = 4e1a24f3fc1be6717cf6dd68448639b7786542ad0cb1e63af37df71e9e448798
 	
 pkgname = ddev-test-edge-bin
