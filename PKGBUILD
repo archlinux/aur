@@ -2,7 +2,7 @@
 # Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=telegram-drive-appimage
-pkgver=4.7.0
+pkgver=4.7.2
 pkgrel=1
 pkgdesc="Turn your Telegram account into an unlimited, secure cloud storage drive (from AppImage)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/caamer20/Telegram-Drive/releases/download/v${pkgver}/Telegram.Drive_${pkgver}_amd64.AppImage"
         "LICENSE::https://raw.githubusercontent.com/caamer20/Telegram-Drive/v${pkgver}/packaging/arch/UPSTREAM-LICENSE-NOTICE")
-sha256sums=('787477f9542bd76d052d40f1bff455cc6ba7d434db074f8d67847ace809a2a47'
+sha256sums=('11b0ac573ff2b3a578635d5c8e85ca722311b6ee988880e5adda799980fa968d'
             '85303149f56d33ff4bdd4d2701d6aa6715335b558099afe380ddca8a7b64e4c7')
 
 prepare() {
