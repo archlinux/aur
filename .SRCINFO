@@ -1,11 +1,11 @@
 pkgbase = turbotap-bin
 	pkgdesc = Fast CLI for driving a physical iPhone over Wi-Fi from a terminal or AI agent (prebuilt binary)
 	pkgver = 1.6.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Maxteabag/turbotap
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	optdepends = tesseract: local OCR via libtesseract
 	optdepends = tesseract-data-eng: English OCR training data

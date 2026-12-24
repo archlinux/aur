@@ -2,12 +2,12 @@
 pkgname=turbotap-bin
 _name=turbotap
 pkgver=1.6.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast CLI for driving a physical iPhone over Wi-Fi from a terminal or AI agent (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/Maxteabag/turbotap'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 optdepends=('tesseract: local OCR via libtesseract'
             'tesseract-data-eng: English OCR training data')
 provides=("${_name}")
