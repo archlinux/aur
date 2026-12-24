@@ -5,7 +5,7 @@
 # GTK 4 and libadwaita, runs on Arch's own (the AppImage's bundled libraries are not used). The
 # AppImage is unpacked with unsquashfs, never run. Updated with `update-version.sh <X.Y.Z>`.
 pkgname=myle-desktop-bin
-pkgver=0.1.14
+pkgver=0.1.17
 pkgrel=1
 pkgdesc="Myle Desktop : dossiers liés au Drive, discussions et MyleAI de Myle, même hors ligne"
 arch=('x86_64')
@@ -32,7 +32,7 @@ source=('LICENSE')
 sha256sums=('bf08b524925911a1e5e5ab335048e4159382fbd8e8d5ebd2c44a00b876f2999e')
 source_x86_64=("https://myle-desktop.cellar-c2.services.clever-cloud.com/linux/stable/Myle_Desktop-${pkgver}-x86_64.AppImage")
 noextract=("Myle_Desktop-${pkgver}-x86_64.AppImage")
-sha256sums_x86_64=('5315cc7adb2a5efae880efbefd6c5c6898276bc70b8859bf70a28d699e23f2dc')
+sha256sums_x86_64=('eca2d4e2ec3ef41a19bed5391ccc9ec5ca9f1323009611a50deaec5c128731f9')
 
 prepare() {
   # An AppImage is an ELF runtime followed by a squashfs: the squashfs starts where the ELF's

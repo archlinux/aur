@@ -1,6 +1,6 @@
 pkgbase = myle-desktop-bin
 	pkgdesc = Myle Desktop : dossiers liés au Drive, discussions et MyleAI de Myle, même hors ligne
-	pkgver = 0.1.14
+	pkgver = 0.1.17
 	pkgrel = 1
 	url = https://myleapp.fr
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = myle-desktop-bin
 	optdepends = xdg-desktop-portal: sélecteur de dossier et ouverture des liens du bureau (sinon ceux de GTK)
 	provides = myle-desktop
 	conflicts = myle-desktop
-	noextract = Myle_Desktop-0.1.14-x86_64.AppImage
+	noextract = Myle_Desktop-0.1.17-x86_64.AppImage
 	options = !strip
 	options = !debug
 	source = LICENSE
 	sha256sums = bf08b524925911a1e5e5ab335048e4159382fbd8e8d5ebd2c44a00b876f2999e
-	source_x86_64 = https://myle-desktop.cellar-c2.services.clever-cloud.com/linux/stable/Myle_Desktop-0.1.14-x86_64.AppImage
-	sha256sums_x86_64 = 5315cc7adb2a5efae880efbefd6c5c6898276bc70b8859bf70a28d699e23f2dc
+	source_x86_64 = https://myle-desktop.cellar-c2.services.clever-cloud.com/linux/stable/Myle_Desktop-0.1.17-x86_64.AppImage
+	sha256sums_x86_64 = eca2d4e2ec3ef41a19bed5391ccc9ec5ca9f1323009611a50deaec5c128731f9
 
 pkgname = myle-desktop-bin
