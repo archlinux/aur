@@ -5,8 +5,8 @@
 
 pkgname=xlibre-video-amdgpu
 _pkgname=xf86-video-amdgpu
-pkgver=25.1.1
-pkgrel=51
+pkgver=25.1.3
+pkgrel=1
 pkgdesc="XLibre amdgpu video driver"
 arch=('x86_64')
 url='https://github.com/X11Libre/xf86-video-amdgpu'
@@ -30,8 +30,12 @@ conflicts=(
 	'xf86-video-amdgpu'
 )
 groups=('xlibre-drivers')
-source=("${url}/archive/refs/tags/xlibre-${_pkgname}-${pkgver}.tar.gz")
-sha512sums=('40fca3a2f1a41aeedcefaff5fbc6f9556ee94b35844115cf595f99e98f83f33ec8184ebc95f811aabaf5cb798d229fb12dac7592dba66a112bf1f875972f7b07')
+
+_srcver=${pkgver/rc/-rc}
+_S=$_pkgname-xlibre-$_pkgname-$_srcver
+
+source=("${url}/archive/refs/tags/xlibre-${_pkgname}-${_srcver}.tar.gz")
+sha512sums=('65286cb51b86181cdbf3a745e65876d314be1c0634f5ed7cef53675f69fb244361c37c182de3b2f92d7cb0004dd91ecce53165b9f9be7687190ff0caa744c75b')
 
 build() {
 	# Since pacman 5.0.2-2, hardened flags are now enabled in makepkg.conf
@@ -41,7 +45,7 @@ build() {
 	export CXXFLAGS=${CXXFLAGS/-fno-plt}
 	export LDFLAGS=${LDFLAGS/-Wl,-z,now}
 
-	arch-meson $_pkgname-xlibre-$_pkgname-$pkgver build \
+	arch-meson "$_S" build \
 		-D glamor=enabled
 
 	# Print config
@@ -56,6 +60,5 @@ check() {
 
 package() {
 	meson install -C build --destdir "$pkgdir"
-	install -Dvm644 $_pkgname-xlibre-$_pkgname-$pkgver/COPYING \
-		"$pkgdir/usr/share/licenses/$pkgname/COPYING"
+	install -Dvm644 "$_S"/COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 }
