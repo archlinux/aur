@@ -1,6 +1,6 @@
 pkgbase = pg_search
 	pkgdesc = ParadeDB full-text search and BM25 ranking extension for PostgreSQL, powered by Tantivy
-	pkgver = 0.28.3
+	pkgver = 0.28.4
 	pkgrel = 1
 	url = https://github.com/paradedb/paradedb
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = pg_search
 	depends = glibc
 	options = !lto
 	options = !debug
-	source = paradedb-0.28.3.tar.gz::https://github.com/paradedb/paradedb/archive/refs/tags/v0.28.3.tar.gz
+	source = paradedb-0.28.4.tar.gz::https://github.com/paradedb/paradedb/archive/refs/tags/v0.28.4.tar.gz
 	source = cargo-pgrx-0.20.1.crate::https://static.crates.io/crates/cargo-pgrx/cargo-pgrx-0.20.1.crate
-	sha256sums = 483bc7dd23155bac60a4df3e9f69e9873d415ba15e79024486714d6fa7201ba5
+	sha256sums = 36141bd7f9fb4e1390578b49bf98d5975fde65a386ab084c7272951bd62291f9
 	sha256sums = 7824ce76094cd2dbc015e15b87d50c319c703e924a88ee3575dc963f41c53016
 
 pkgname = pg_search
