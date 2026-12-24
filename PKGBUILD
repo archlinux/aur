@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=eqy-nightly
-pkgver=20261223_v0.72
+pkgver=20261224_v0.72
 pkgrel=1
 epoch=1
 pkgdesc="Equivalence Checking with Yosys"
