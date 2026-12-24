@@ -1,6 +1,6 @@
 pkgbase = ripencli
 	pkgdesc = Update npm, pnpm, yarn, and bun dependencies interactively from your terminal.
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://ripencli.vercel.app/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = ripencli
 	depends = nodejs
 	provides = nodejs-ripencli
 	conflicts = nodejs-ripencli
-	source = ripencli-1.5.1.tgz::https://registry.npmjs.org/ripencli/-/ripencli-1.5.1.tgz
-	sha256sums = 5cb631f3ad286d6018352996dd74d7d55d8e4285395b84ec1c5b52e8ee213139
+	source = ripencli-1.6.0.tgz::https://registry.npmjs.org/ripencli/-/ripencli-1.6.0.tgz
+	sha256sums = 93a898db1f893b2aa9d9d1e026765b1e421fb6c6ec270b25dd9710d033d2aa0f
 
 pkgname = ripencli
