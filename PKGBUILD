@@ -3,11 +3,11 @@
 
 pkgname=python-pyqt5-purchasing
 pkgver=5.15.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Python bindings for QtPurchasing'
 arch=(x86_64)
 url='https://www.riverbankcomputing.com/software/pyqtpurchasing/intro'
-license=(GPL3)
+license=('GPL-3.0-only')
 depends=(qt5-purchasing python-pyqt5)
 makedepends=(sip pyqt-builder)
 conflicts=(python-pyqtpurchasing)
