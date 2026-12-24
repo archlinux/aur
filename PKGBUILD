@@ -1,25 +1,25 @@
 # shellcheck shell=bash
 # -*- mode: sh -*-
 
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # Contributor: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
 
 pkgname=yarr
 pkgdesc='Yet Another RSS Reader: Self-hosted, web-based feed aggregator'
-pkgver=2.9
+pkgver=3.0
 pkgrel=1
 url='https://github.com/nkanaev/yarr'
-arch=(aarch64 x86_64)
+arch=(x86_64 armv7h aarch64)
 license=(MIT)
 depends=(glibc)
 makedepends=(git go npm)
 changelog="$pkgname.changelog"
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         001-makefile.patch)
-sha256sums=('f6e667ec25e836add55b468fa478b089c14b71fea76131e07b429a171c1984e8'
-            '0e931187a66b67cdad54aadbc454078ed5a9f7d47db6e9db1a4d80c68d60599c')
+sha256sums=('096d96ec003606bf58dd21ce3b36505d9abedbd9f1d27ab0f2e425f900eaafb4'
+            'cd9d153a2888f2e7a68785f2c19bb0246e92077f2bfab3f268309bb86be28de2')
 
-_githash=4600a53
+_githash=1fe1afe
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -32,7 +32,6 @@ prepare() {
 build(){
   cd "$pkgname-$pkgver"
 
-  export CGO_ENABLED=1
   export CGO_CPPFLAGS="$CPPFLAGS"
   export CGO_CFLAGS="$CFLAGS"
   export CGO_CXXFLAGS="$CXXFLAGS"
