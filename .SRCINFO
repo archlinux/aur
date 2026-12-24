@@ -1,0 +1,20 @@
+pkgbase = python-vmaf-torch
+	pkgdesc = Video quality assessment using VMAF in PyTorch
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/alvitrioliks/VMAF-torch
+	arch = any
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-pandas
+	depends = python-pytorch
+	depends = python-yuvio
+	source = python-vmaf-torch-a14135ec6b35912990e1c834d8998bd5d2e234c3.tar.gz::https://github.com/alvitrioliks/VMAF-torch/archive/a14135ec6b35912990e1c834d8998bd5d2e234c3.tar.gz
+	sha256sums = b77ae7f9dddeaf846283a07311b9fb2b12f5064c97aa6324ddda1d89827e25b1
+
+pkgname = python-vmaf-torch
