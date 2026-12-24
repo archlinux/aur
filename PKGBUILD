@@ -2,11 +2,11 @@
 
 pkgname=lunduke-term
 pkgver=1.1.0
-pkgrel=4
+pkgrel=5
 # upstream tags a Debian-style packaging revision on top of the 1.1.0 release
-_rev=4
+_rev=5
 # VT engine, statically linked -- pinned by third_party/ghostty-vt.pins
-_ghosttyver=1.0.1
+_ghosttyver=1.1.0
 pkgdesc="Retro CRT-style terminal emulator for the Lunduke Computer Operating System (LCOS)"
 arch=('x86_64')
 url="https://github.com/BryanLunduke/Lunduke-Term"
@@ -21,9 +21,9 @@ source=("$pkgname-$pkgver-$_rev.tar.gz::$url/archive/refs/tags/v$pkgver-$_rev.ta
         "$pkgname-system-zig.patch")
 # the helper script wants these as tarballs in third_party/cache, not unpacked
 noextract=("libghostty-vt-$_ghosttyver.tar.gz" "libghostty-vt-$_ghosttyver-deps.tar.gz")
-sha256sums=('cb21ce0a72d7b7a11cb53562107ccf502020ac4f7a3d5e7eb072f2421cb612b1'
-            '333dfce97641ef9b536bb9e08907ad86abaaada50e8f7417b70d9284adef37aa'
-            '91a4e10960a52bf5bf4b15aa2a2cddaff8a89d6cd903d3055bda4fd17de3356d'
+sha256sums=('daa3989c66060d653cb317455c72e8ed9be248282ff223c25c08268c92791e0c'
+            'e6bc7f1299b57c74c61fbf8d8a05cc102974d0a848731dae568bb7a362eee570'
+            'a4165a3ad16193a0740eb77d1b1379d43cfd90f42d42a89bf74ce21794eb5ac8'
             'a5bc91a3215d5bb9293db4acf39cbdcacaf4e472431f0263850bfc32188c0c85')
 
 prepare() {
