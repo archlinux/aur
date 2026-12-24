@@ -1,6 +1,6 @@
 pkgbase = ip-desk-ctrl-git
 	pkgdesc = Encrypted, multi-platform remote desktop. Each PC acts as both a host (it can be accessed and controlled) and a viewer (it can access and control others). By IC8TEM Costantino (precompiled)
-	pkgver = 0.6.7
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/ic8tem/IP-DESK-CTRL
 	arch = x86_64

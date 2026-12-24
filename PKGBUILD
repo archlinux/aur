@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ip-desk-ctrl-git
-pkgver=0.6.7
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Encrypted, multi-platform remote desktop. Each PC acts as both a host (it can be accessed and controlled) and a viewer (it can access and control others). By IC8TEM Costantino (precompiled)"
 arch=('x86_64' 'aarch64')
