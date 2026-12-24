@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=skykeep
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Native iCloud apps: Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync"
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=('org.freedesktop.secrets: stay signed in'
 # bitcode that links to nothing. !debug: the release profile strips symbols.
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('baa72d0c74feae61dd2bf246a39e98b22f5ac66f95657d4af385b5f0791432e5')
+sha256sums=('b2d8485efb35cf5cc707e7082383dfbab723347aa1dcf853f5bc567a8f6ce3ad')
 
 prepare() {
   cd "Skykeep-${pkgver}"
