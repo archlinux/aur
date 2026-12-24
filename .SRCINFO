@@ -1,0 +1,24 @@
+pkgbase = blood-lang
+	pkgdesc = Stupidly fast language for building anything
+	pkgver = 0.0.22
+	pkgrel = 1
+	url = https://github.com/anomalyco/blood
+	arch = x86_64
+	license = MIT
+	depends = clang
+	depends = glibc
+	optdepends = git: Git package dependencies
+	optdepends = lld: WebAssembly builds and link-time optimization
+	optdepends = perf: profiling with blood profile
+	optdepends = samply: profiling with blood profile
+	conflicts = blood-lang-git
+	conflicts = blood-lang-bin
+	conflicts = blood-bin
+	options = !strip
+	options = !debug
+	source = https://github.com/anomalyco/blood/archive/refs/tags/v0.0.22.tar.gz
+	source = https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-x86_64.tar.gz
+	sha256sums = ea5e116076cce0174282de8d9c7b2ba24ef6f4e2511085ef8c5291ae9c4f0fcb
+	sha256sums = d04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c
+
+pkgname = blood-lang
