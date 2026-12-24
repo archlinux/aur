@@ -1,6 +1,6 @@
 pkgbase = dingtalk-workspace-cli-bin
 	pkgdesc = DingTalk Workspace is an officially open-sourced cross-platform CLI tool from DingTalk
-	pkgver = 1.0.73
+	pkgver = 1.0.74
 	pkgrel = 1
 	url = https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = dingtalk-workspace-cli-bin
 	provides = dingtalk-workspace-cli
 	conflicts = dingtalk-workspace-cli
 	options = !debug
-	source_x86_64 = dingtalk-workspace-cli-bin-1.0.73-x86_64.tar.gz::https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/download/v1.0.73/dws-linux-amd64.tar.gz
-	sha256sums_x86_64 = 6234addaf2f46f077b3e7b1f25ec488cc0de6efa440164c72d4133b9353ec325
-	source_aarch64 = dingtalk-workspace-cli-bin-1.0.73-aarch64.tar.gz::https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/download/v1.0.73/dws-linux-arm64.tar.gz
-	sha256sums_aarch64 = 246735f0301f440e7f0539ec37f5a36da8d552a96a51bf340abf779b035b4874
+	source_x86_64 = dingtalk-workspace-cli-bin-1.0.74-x86_64.tar.gz::https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/download/v1.0.74/dws-linux-amd64.tar.gz
+	sha256sums_x86_64 = bb763cf81661c0d3e32120846bfdea4fc53de3ad2ce7ba455da28be01e9c0934
+	source_aarch64 = dingtalk-workspace-cli-bin-1.0.74-aarch64.tar.gz::https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/download/v1.0.74/dws-linux-arm64.tar.gz
+	sha256sums_aarch64 = c0266a6384775d3512b114407a1238a7eb64f33bf52e9fc692dac0952df40579
 
 pkgname = dingtalk-workspace-cli-bin
