@@ -8,13 +8,13 @@ _build=00261
 
 pkgname=ccpkip11
 pkgver="$_version.$_build"
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc="PKCS #11 driver for CryptoTech smart cards"
 arch=('x86_64')
 url="https://www.cryptotech.com.pl/en/technical-support/smart-card-software"
 license=('LicenseRef-CryptoTech')
-depends=('gcc-libs' 'glibc' 'pcsclite')
+depends=('glibc' 'libgcc' 'libstdc++' 'pcsclite')
 makedepends=('patchelf')
 source=("ccs_$_version-$_build.amd64.zip::https://download.cryptotech.com.pl/?key=standardlinuxccs64&mode=2"
         'LICENSE.html' # https://www.cryptotech.com.pl/?__wpdmlo=9803
@@ -24,7 +24,7 @@ sha256sums=('97c8efb035d3214e3951157213a9ee6007c747ebc57c1fb00f52bff58f5eef77'
             '40d59f898853a0389b75f22701278d39e116acb8ee0d7d95380cec201640b268')
 
 # Hack for the broken download server
-DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -k --pinnedpubkey 'sha256//GFKF9BImq3QA0PZR+FzLlZ7ghSfkRXx4S/xwuloH4yQ=' -o %o %u')
+DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -k -o %o %u')
 
 prepare() {
   cd Linuxx64

@@ -1,14 +1,15 @@
 pkgbase = ccpkip11
 	pkgdesc = PKCS #11 driver for CryptoTech smart cards
 	pkgver = 2.00.00261
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://www.cryptotech.com.pl/en/technical-support/smart-card-software
 	arch = x86_64
 	license = LicenseRef-CryptoTech
 	makedepends = patchelf
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = pcsclite
 	source = ccs_2.00-00261.amd64.zip::https://download.cryptotech.com.pl/?key=standardlinuxccs64&mode=2
 	source = LICENSE.html
