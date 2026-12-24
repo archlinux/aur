@@ -1,0 +1,16 @@
+pkgbase = audio-tui
+	pkgdesc = TUI audio mixer & control panel for PipeWire
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/adelmonte/audio-tui
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = clang
+	depends = pipewire
+	depends = libgcc
+	options = !lto
+	source = audio-tui-0.3.1.tar.gz::https://github.com/adelmonte/audio-tui/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = 8a1da3c6ae90d07aabcd942a38000732893eb54979605aafe5fe80f15c298ce8
+
+pkgname = audio-tui
