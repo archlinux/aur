@@ -2,7 +2,7 @@
 
 pkgname=g0v0-bin
 _pkgname=${pkgname%-bin}
-pkgver=2026.1205.0
+pkgver=2026.1224.1
 _pkgtag=v${pkgver}-g0v0
 pkgrel=1
 pkgdesc="g0v0! -- free and open rhythm experience!"
@@ -37,8 +37,8 @@ sha256sums=('c93f6981c6c528e717d5215eeed775cf4926fe61476d95163b3ecd5770f40dda'
             'b1d3d8ad2b05ff2f461d15ff8fd73ce6ffbb75568dae2bd123b0599292259c53'
             'dfbe774cb090a23f4000859dd9bb6c79717e20d091737893b915a55db5b4965a'
             'ad8ea338fc18ee17415ffef151b4a28fb223e12bee2ae836c263e9cfcfe33370')
-sha256sums_x86_64=('2e62187b5b1919e5f66806a8819a1c78749624c5eb1e8d54553e93d692174e06')
-sha256sums_aarch64=('2ec202a8da2624c2ea9b6f1e01e79130ece6ed3fc8eaac355ee4d5314a195630')
+sha256sums_x86_64=('c48468879836bc57b54ecd80e921a57263b1011c5e082a49b4a80d498ef6e23a')
+sha256sums_aarch64=('d7f0f843118a6d96024229900e0754a13ded6b6fd9c9a8ea61f3c31b6f20506b')
 
 package() {
   cd "$srcdir"
