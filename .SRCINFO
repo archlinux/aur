@@ -1,7 +1,7 @@
 pkgbase = gemini-desktop-linux
 	pkgdesc = Unofficial Linux port of the official Google Gemini desktop app
 	pkgver = 1.28.7
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/xxnuo/gemini-desktop-linux
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -24,8 +24,12 @@ pkgbase = gemini-desktop-linux
 	optdepends = bubblewrap: sandboxed local command execution
 	optdepends = xdg-desktop-portal: global shortcuts, screen sharing, and Wayland computer control
 	optdepends = pipewire: screen sharing and Wayland computer control
-	optdepends = gstreamer: PipeWire screen capture for Wayland computer control
-	optdepends = gst-plugins-good: JPEG encoding for Wayland computer control capture
+	optdepends = gstreamer: Wayland screen sharing and computer control
+	optdepends = python: Wayland screen sharing and Tasks Python tool
+	optdepends = python-gobject: Wayland screen sharing
+	optdepends = gst-plugin-pipewire: Wayland screen sharing
+	optdepends = gst-plugins-base: Wayland screen sharing
+	optdepends = gst-plugins-good: PNG/JPEG encoding for Wayland screen sharing and computer control
 	optdepends = libappindicator: tray icon support
 	provides = gemini-desktop
 	conflicts = gemini-desktop
@@ -33,7 +37,7 @@ pkgbase = gemini-desktop-linux
 	noextract = Gemini-1.28.7.crx3
 	options = !lto
 	source = Gemini-1.28.7.crx3::https://dl.google.com/release2/Google%20DeepMind/lufid2vjwvnatiu4kxkng4jzlu_1.28.7/-533dd80c-942a-4464-b6a9-2e59428d784e-_1.28.7_all_adfph33cte224sg7xikejoc2co2q.crx3
-	source = gemini-desktop-linux::git+https://github.com/xxnuo/gemini-desktop-linux.git#tag=v1.28.7-2
+	source = gemini-desktop-linux::git+https://github.com/xxnuo/gemini-desktop-linux.git#tag=v1.28.7-3
 	sha256sums = deac3613ca25dd441b3bf1beae9d03f8a744c233c4cbca24c2805a0699d9f87f
 	sha256sums = SKIP
 

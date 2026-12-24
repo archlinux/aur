@@ -3,7 +3,7 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.28.7
-pkgrel=2
+pkgrel=3
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -14,8 +14,12 @@ optdepends=(
   'bubblewrap: sandboxed local command execution'
   'xdg-desktop-portal: global shortcuts, screen sharing, and Wayland computer control'
   'pipewire: screen sharing and Wayland computer control'
-  'gstreamer: PipeWire screen capture for Wayland computer control'
-  'gst-plugins-good: JPEG encoding for Wayland computer control capture'
+  'gstreamer: Wayland screen sharing and computer control'
+  'python: Wayland screen sharing and Tasks Python tool'
+  'python-gobject: Wayland screen sharing'
+  'gst-plugin-pipewire: Wayland screen sharing'
+  'gst-plugins-base: Wayland screen sharing'
+  'gst-plugins-good: PNG/JPEG encoding for Wayland screen sharing and computer control'
   'libappindicator: tray icon support'
 )
 provides=('gemini-desktop')
@@ -41,6 +45,8 @@ prepare() {
 
   GEMINI_PKGVER="${pkgver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
   install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
+  install -Dm644 "${_src}/linux-capture.cjs" "${srcdir}/app/src/linux-capture.cjs"
+  install -Dm644 "${_src}/linux-capture.py" "${srcdir}/app/src/linux-capture.py"
   install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
   install -Dm644 "${_src}/linux-userscripts.cjs" "${srcdir}/app/src/linux-userscripts.cjs"
   install -Dm644 "${_src}/linux-settings-userscripts.js" "${srcdir}/app/src/settings/linux-settings-userscripts.js"
@@ -85,6 +91,7 @@ check() {
 
   node --check "${srcdir}/app/src/main.js"
   node --check "${srcdir}/app/src/linux.cjs"
+  node --check "${srcdir}/app/src/linux-capture.cjs"
   node --check "${srcdir}/app/src/linux-auth.cjs"
   node --check "${srcdir}/app/src/linux-userscripts.cjs"
   node --check "${srcdir}/app/src/settings/linux-settings-userscripts.js"
