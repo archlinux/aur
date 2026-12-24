@@ -1,15 +1,15 @@
 [Desktop Entry]
 Type=Application
-Name=Nova
+Name=Nova Client
 GenericName=Proxy Client
 GenericName[fa]=کلاینت پراکسی
 Comment=Nova proxy and VPN client
 Comment[fa]=کلاینت پراکسی و VPN نوا
 Exec=nova-client %u
-Icon=nova-client
+Icon=online.novaproxy.nova_client
 Terminal=false
 StartupNotify=true
-Categories=Network;
+Categories=Network;Utility;
 Keywords=proxy;vpn;vless;sing-box;xray;
 Keywords[fa]=پراکسی;فیلترشکن;وی‌پی‌ان;
 StartupWMClass=online.novaproxy.nova_client
