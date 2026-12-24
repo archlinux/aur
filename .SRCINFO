@@ -1,6 +1,6 @@
 pkgbase = karing-bin
 	pkgdesc = Simple & Powerful proxy utility, Support routing rules for clash/sing-box
-	pkgver = 1.2.29.3210
+	pkgver = 1.2.29.3211
 	pkgrel = 1
 	url = https://github.com/KaringX/karing
 	arch = x86_64
@@ -17,8 +17,8 @@ pkgbase = karing-bin
 	provides = karing
 	conflicts = karing
 	conflicts = karing-git
-	noextract = karing-bin-1.2.29.3210.deb
-	source = karing-bin-1.2.29.3210.deb::https://github.com/KaringX/karing/releases/download/v1.2.29.3210/karing_1.2.29.3210_linux_amd64.deb
-	sha256sums = 1e73f96f5defdad9cdb00f19f1feebe8744778ffef3fd885e84adb5db75e8edf
+	noextract = karing-bin-1.2.29.3211.deb
+	source = karing-bin-1.2.29.3211.deb::https://github.com/KaringX/karing/releases/download/v1.2.29.3211/karing_1.2.29.3211_linux_amd64.deb
+	sha256sums = 7460c484c6a0077a018090bb2c317552d8ee503aa383897ed15baf3206ea6f5a
 
 pkgname = karing-bin
