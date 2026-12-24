@@ -1,6 +1,6 @@
 pkgbase = open-suite-bin
 	pkgdesc = Intercepting proxy and web app security testing suite
-	pkgver = 20261223.104309
+	pkgver = 20261223.134413
 	pkgrel = 1
 	url = https://github.com/open-web-security/open-suite
 	arch = x86_64
@@ -36,18 +36,18 @@ pkgbase = open-suite-bin
 	depends = systemd-libs
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
-	provides = open-suite=20261223.104309
+	provides = open-suite=20261223.134413
 	conflicts = open-suite
-	noextract = open-suite-bin-20261223.104309-x86_64.AppImage
-	noextract = open-suite-bin-20261223.104309-aarch64.AppImage
+	noextract = open-suite-bin-20261223.134413-x86_64.AppImage
+	noextract = open-suite-bin-20261223.134413-aarch64.AppImage
 	options = !strip
 	options = !debug
 	source = open-suite.desktop
 	sha256sums = 7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d
-	source_x86_64 = open-suite-bin-20261223.104309-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261223-104309/opensuite-linux-x64.appimage
-	sha256sums_x86_64 = 7df02be3db9349d18c3220f477ff54b1ef2be46201c1eed67fbdf1c35470b14c
-	source_aarch64 = open-suite-bin-20261223.104309-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261223-104309/opensuite-linux-arm64.appimage
+	source_x86_64 = open-suite-bin-20261223.134413-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261223-134413/opensuite-linux-x64.appimage
+	sha256sums_x86_64 = b94cdb4daf35ea2246c99191d5ea850280c039751243aa3e421b9ae5565bdbb0
+	source_aarch64 = open-suite-bin-20261223.134413-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261223-134413/opensuite-linux-arm64.appimage
 	depends_aarch64 = chromium
-	sha256sums_aarch64 = 2a9b8c21e50cb7336122bce25c83742238f08de9f078c9a7ee673ecbb7f7ce47
+	sha256sums_aarch64 = 634b0ff649632304f55e467f543f83002f298f1df0a123f9d11719aba7741225
 
 pkgname = open-suite-bin
