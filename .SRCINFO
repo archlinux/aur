@@ -1,14 +1,14 @@
 pkgbase = eosctl
 	pkgdesc = Software for managing eos cloud.
-	pkgver = 0.16.0
+	pkgver = 0.23.4
 	pkgrel = 1
-	url = https://dl.eoscloud.io/eosctl
+	url = https://github.com/eoscloud/cli
 	arch = x86_64
 	arch = aarch64
 	depends = bash-completion
 	options = !debug
 	options = !lto
-	source = eosctl-0.16.0::https://dl.eoscloud.io/eosctl/archives/v0.16.0/eosctl_0.16.0_linux_amd64.pacman
-	sha256sums = 82c0281a66f2ef3cd74beaaceb6a01ebb906d942841ed54d70520195dafa8103
+	source = eosctl-0.23.4::https://github.com/eoscloud/cli/releases/download/v0.23.4/eosctl_Linux_x86_64.tar.gz
+	sha256sums = 582a330cd8b014676be8d31d02b9ed1310a7016461fc8e158813181192bb54b7
 
 pkgname = eosctl
