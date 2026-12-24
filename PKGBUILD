@@ -2,13 +2,12 @@
 _pkgname="leetcode"
 pkgname="${_pkgname}-cli"
 pkgver=0.5.6
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="A command line tool to manage LeetCode challenges"
 url="https://github.com/clearloop/leetcode-cli"
 arch=('any')
 license=('MIT')
-depends=('gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
 sha512sums=('2a4d00a57a6512adf6fc5f86ce9c7b357dd09f5e50248c4a54a6964f7dac204b6e3426a5e35c8234bf5304fad04c3a4b4355598a29b56af1eb1b0fc9c14c6545')
