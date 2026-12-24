@@ -10,6 +10,7 @@ pkgbase = openmodelica-omc
 	makedepends = cmake
 	makedepends = boost
 	makedepends = java-environment
+	makedepends = rust
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
