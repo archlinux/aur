@@ -1,6 +1,6 @@
 # Maintainer: PandaDEV <contact@pandadev.net>
 pkgname=senden-bin
-pkgver=0.1.168
+pkgver=0.1.170
 pkgrel=1
 pkgdesc='Desktop client for Senden, the chat platform'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 noextract=("senden-${pkgver}-x86_64.zip" "senden-${pkgver}-aarch64.zip")
 source_x86_64=("senden-${pkgver}-x86_64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-${pkgver}.zip")
 source_aarch64=("senden-${pkgver}-aarch64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-${pkgver}-arm64.zip")
-sha256sums_x86_64=('47f3f77fd46d4e1bb7e07d35275ee269d539bc1c29cc2ce7befa604d5936e963')
-sha256sums_aarch64=('3a76450602f2130c4ae2597d5078b5d6bdc95b19c5248afbc7f8305bb872f708')
+sha256sums_x86_64=('48f8073a157d32d344e7d5e78a93ab0bb88af3645e4800e52b05109a64ee4cc7')
+sha256sums_aarch64=('512285c2ff02feac9f49692a9ea583dd2eb6ff9ccff0b95d8ba4636b70ab136e')
 
 package() {
     install -dm755 "${pkgdir}/opt/senden"
