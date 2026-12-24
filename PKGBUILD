@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=noumena-code-git
 pkgver=0.1.0.r14.g20343de6
-pkgrel=1
+pkgrel=2
 pkgdesc="Noumena Code (ncode) - open-source terminal AI coding agent, optimized for Noumena's inference stack"
 arch=('x86_64')
 url="https://github.com/noumena-network/code"
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'icu' 'openssl')
+depends=('glibc' 'icu' 'openssl')
 makedepends=('git' 'bun' 'rust' 'openssl')
 provides=('noumena-code')
 conflicts=('noumena-code')
