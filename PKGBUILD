@@ -1,6 +1,6 @@
 # Maintainer: FrogSnot
 pkgname=sunder
-pkgver=1.4.18
+pkgver=1.4.19
 pkgrel=1
 pkgdesc="A desktop YouTube music client that doesn't spy on you"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('AGPL-3.0-only')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'librsvg' 'sqlite' 'yt-dlp' 'ffmpeg')
 makedepends=('npm' 'rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('141d8bfaa12003a7e2d61a28964eb384dd1a6dd4c7ed952742705b3af23e20ff')
+sha256sums=('ed153e02beee8a3404bf4f6ad0cdd42ea329784d44b0805b6ae576bc51da8940')
 
 build() {
     cd "$srcdir/Sunder-$pkgver"
