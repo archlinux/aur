@@ -1,13 +1,13 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
 # Contributor: Dokja620 <revanamike620@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 # Based on upstream packaging/aur/PKGBUILD.
 # One build, three packages, as Transmission splits its apps: linksy-common (the service and
 # tools), linksy (the GTK app) and linksy-qt (the Qt app, for KDE Plasma).
 pkgbase=linksy
 pkgname=(linksy-common linksy linksy-qt)
-pkgver=0.19.1
-pkgrel=2
+pkgver=0.20.1
+pkgrel=1
 pkgdesc='Your phone and your Linux computer, working as one: files, clipboard, screens, webcam'
 arch=('x86_64')
 url='https://github.com/LinkSy-mg/linksy-desktop'
@@ -17,7 +17,7 @@ license=('AGPL-3.0-or-later')
 options=(!debug !lto)
 makedepends=('cargo' 'lld' 'gtk4' 'libadwaita' 'gstreamer' 'gst-plugins-base' 'qt6-base' 'qt6-declarative')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('986d1cfdbdcbb1de4cb6e3748803a068e355356b62fd1e5c0734b164654b37ce')
+sha256sums=('3ae1de28ca17b973e92cfb2056d81e183494a73c38a13fbc9650d4f92172cf11')
 
 prepare() {
   cd linksy-desktop-$pkgver
