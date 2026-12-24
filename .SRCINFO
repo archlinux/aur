@@ -1,0 +1,25 @@
+pkgbase = python-teleop
+	pkgdesc = WebXR teleoperation of robot arms using a phone
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/SpesRobotics/teleop
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = openssl
+	depends = python-fastapi
+	depends = uvicorn
+	depends = python-websockets
+	depends = python-numpy
+	depends = python-transforms3d
+	depends = python-requests
+	depends = python-websocket-client
+	depends = python-pytest
+	source = python-teleop-0.1.5.tar.gz::https://github.com/SpesRobotics/teleop/archive/refs/tags/0.1.5.tar.gz
+	sha256sums = 7290fb5f3dcb4566ea37aeada20586ed7cb6db7487c41a20d4529de8ea5abeac
+
+pkgname = python-teleop
