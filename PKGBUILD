@@ -1,12 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=qeli-bin
 pkgver=0.8.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Self-hosted obfuscated VPN with anti-DPI masking and post-quantum crypto'
 arch=('x86_64')
 url='https://qeli.ru'
 license=('AGPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'iproute2' 'iptables')
+depends=('glibc' 'iproute2' 'iptables')
 optdepends=('systemd: systemd service, resolvectl DNS integration')
 provides=('qeli')
 conflicts=('qeli')

@@ -1,11 +1,10 @@
 pkgbase = qeli-bin
 	pkgdesc = Self-hosted obfuscated VPN with anti-DPI masking and post-quantum crypto
 	pkgver = 0.8.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://qeli.ru
 	arch = x86_64
 	license = AGPL-3.0-only
-	depends = gcc-libs
 	depends = glibc
 	depends = iproute2
 	depends = iptables
