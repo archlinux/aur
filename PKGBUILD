@@ -1,6 +1,6 @@
 # Maintainer: Polyfrost <contact@atmofrost.org>
 pkgname=oneclient
-pkgver=2.16.0
+pkgver=2.16.1
 pkgrel=1
 pkgdesc="Next-generation open source Minecraft launcher (built from source)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=(
   '!debug'
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/oneclient-${pkgver}.tar.gz")
-sha256sums=('fe4fefd45851e48fe22bcb3cbdd53865bd182e86c0b56c336f54d1dd03f316a5')
+sha256sums=('928c6b34dafcad5f946f563adad56b1050753e46482aec5f6091332f34ec668a')
 
 _srcdir="OneLauncher-oneclient-${pkgver}"
 
