@@ -1,7 +1,7 @@
 # Maintainer: Siiire <siiire@pm.me>
 pkgname=jellium-desktop-bin
 pkgver=0.r1282.1e89573
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="An unofficial desktop client for Jellyfin"
 arch=('x86_64')
@@ -11,24 +11,30 @@ depends=('glibc' 'gcc-libs' 'libglvnd' 'mesa' 'vulkan-icd-loader' 'libpulse' 'hi
 provides=('jellyfin-desktop' 'jellium-desktop')
 conflicts=('jellyfin-desktop' 'jellyfin-media-player' 'jellium-desktop')
 options=('!strip')
-source=("${pkgname}-${pkgver}-${CARCH}.zip::https://nightly.link/andrewrabert/jellium-desktop/workflows/build-linux-appimage/main/linux-appimage-${CARCH}.zip")
-sha256sums=('SKIP')
+# Unmodified upstream CI builds, re-hosted because upstream has no releases and
+# its CI artifacts expire and need a login (or nightly.link) to download.
+_mirror="Siiire/jellium-desktop-mirror"
+_appimage="jellium-desktop-${pkgver}-x86_64.AppImage"
+source=("https://github.com/${_mirror}/releases/download/${pkgver}/${_appimage}")
+sha256sums=('ba49fdabdb4ce6d88ef41c03f374a47d39c50c006de5a78d082dbe1cd2cdf197')
 
 prepare() {
     cd "$srcdir"
     rm -rf squashfs-root
-    chmod +x *.AppImage
-    ./*.AppImage --appimage-extract
+    chmod +x "$_appimage"
+    "./$_appimage" --appimage-extract >/dev/null
 
     # Normalize broken 700 directory permissions from upstream AppImage
-    chmod -R u+rwX,go+rX,go-w "${srcdir}/squashfs-root"
+    chmod -R u+rwX,go+rX,go-w squashfs-root
 
-    # Use Arch's native dynamic linker and system libraries first so host GPU/EGL/Vulkan drivers work
-    sed -i 's|ln -sf "${HERE}/usr/lib/${LD_SONAME}"|ln -sf "/usr/lib/${LD_SONAME}"|' "${srcdir}/squashfs-root/AppRun"
-    sed -i 's|export LD_LIBRARY_PATH="|export LD_LIBRARY_PATH="/usr/lib:/usr/lib/pulseaudio:|' "${srcdir}/squashfs-root/AppRun"
+    # Fail loudly if upstream changes the line patched below
+    grep -q '^export LD_LIBRARY_PATH="' squashfs-root/AppRun
+
+    # Use system libraries first so host GPU/EGL/Vulkan drivers work
+    sed -i 's|^export LD_LIBRARY_PATH="|&/usr/lib:/usr/lib/pulseaudio:|' squashfs-root/AppRun
 
     # Work around CEF 156 compressed CCS dmabuf modifier failure on Intel GPUs under Wayland
-    sed -i '/^export LD_LIBRARY_PATH=/a export INTEL_DEBUG="${INTEL_DEBUG:+${INTEL_DEBUG},}noccs"' "${srcdir}/squashfs-root/AppRun"
+    sed -i '/^export LD_LIBRARY_PATH=/a export INTEL_DEBUG="${INTEL_DEBUG:+${INTEL_DEBUG},}noccs"' squashfs-root/AppRun
 }
 
 package() {
