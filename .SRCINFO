@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-vi
 	pkgdesc = Vietnamese language pack for Firefox Nightly
-	pkgver = 164.0a1.20261223.093633
+	pkgver = 164.0a1.20261224.093746
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-vi
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-vi-164.0a1.20261223.093633.xpi
-	source = firefox-nightly-i18n-vi-164.0a1.20261223.093633.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.vi.langpack.xpi
-	sha256sums = bd67376908dea673486293a753a70253d191012b936d6f74f26994c483ef4d1e
+	noextract = firefox-nightly-i18n-vi-164.0a1.20261224.093746.xpi
+	source = firefox-nightly-i18n-vi-164.0a1.20261224.093746.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.vi.langpack.xpi
+	sha256sums = e2d0bb5d47f6d5cef6076d41d4b1e41167c001a13ca48b5d3d4cf5646574039a
 
 pkgname = firefox-nightly-i18n-vi
