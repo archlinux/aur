@@ -1,18 +1,17 @@
 pkgbase = dircmp
 	pkgdesc = Terminal TUI for comparing two directories side by side
-	pkgver = 1.5.2
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/ilyasturki/dircmp
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = npm
-	depends = nodejs
-	depends = dbus
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
 	optdepends = rclone: remote directory support
 	conflicts = dircmp-bin
-	noextract = dircmp-1.5.2.tgz
-	source = https://registry.npmjs.org/@ilyasturki/dircmp/-/dircmp-1.5.2.tgz
-	sha256sums = 009ce03ee9a79506ef59e60104876849f7552cda1c63253bba5a07622b9578bf
+	source = dircmp-1.6.0.tar.gz::https://github.com/ilyasturki/dircmp/archive/v1.6.0.tar.gz
+	sha256sums = b3d8c2d8fa78cc2a9cd3d87d0642f073f397e995020457fda09d750ffe0ce815
 
 pkgname = dircmp
