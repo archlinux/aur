@@ -3,7 +3,7 @@
 _reponame=Stirling-PDF
 _pkgname="${_reponame,,}"
 pkgname="${_pkgname}-bin"
-pkgver=3.6.2
+pkgver=3.6.3
 pkgrel=1
 pkgdesc="Locally hosted web application that allows you to perform various operations on PDF files"
 arch=("any")
@@ -53,8 +53,8 @@ source=("${_pkgname}-${pkgver}.jar::${url}/releases/download/v${pkgver}/${_repon
         "${_pkgname}.sh"
         "${_pkgname}.sysusers"
         "${_pkgname}.tmpfiles")
-sha256sums=('a09a3c47c9b269d46f31e4c2033c572821844defd4250fc363febec28b1657a8'
-            'aa197426e67228887bbc18b5b2122630ea1aec5c52b5b2a7390d688185d8992d'
+sha256sums=('21d0e82fc95c59ca00cbd64df11e9685e1df9c10daf0ed519ff86af486350101'
+            '71695fceadf55d579d6405aa416b2dc261d4b6a2f6b3240b7a9a9da284de3689'
             '6f49111e3ea7d62dfbbad1f61edfd0e4b6aeb4acac51e512e4722e408869eaff'
             '55b2be2b11c1c2f1f2b50c7ac0190ef30d3b684c39689d236d25b119906d64a1'
             '67654b2198898e23d0cf35829e83cc0585b7335b8bd7fcd9da0e4a2ce90082d6'
