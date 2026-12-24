@@ -2,13 +2,13 @@
 # Contributor: Dan Liew <dan at su-root dot co dot uk>
 pkgname=simple-mtpfs
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A FUSE filesystem that supports reading/writing from MTP devices"
 arch=('i686' 'x86_64')
 url="https://github.com/phatina/simple-mtpfs/"
 license=('GPL-2.0-or-later')
 makedepends=('autoconf-archive')
-depends=('libmtp' 'fuse' 'gcc-libs')
+depends=('libmtp' 'fuse' 'libgcc')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/phatina/$pkgname/archive/v$pkgver.tar.gz")
 
 build() {

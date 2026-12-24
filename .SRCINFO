@@ -1,7 +1,7 @@
 pkgbase = simple-mtpfs
 	pkgdesc = A FUSE filesystem that supports reading/writing from MTP devices
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/phatina/simple-mtpfs/
 	arch = i686
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = simple-mtpfs
 	makedepends = autoconf-archive
 	depends = libmtp
 	depends = fuse
-	depends = gcc-libs
+	depends = libgcc
 	source = simple-mtpfs-0.4.0.tar.gz::https://github.com/phatina/simple-mtpfs/archive/v0.4.0.tar.gz
 	sha256sums = 1d011df3fa09ad0a5c09d48d84c03e6cddf86390af9eb4e0c178193f32f0e2fc
 
