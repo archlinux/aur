@@ -24,7 +24,6 @@ pkgbase = openmodelica-git
 	depends = blas
 	depends = lapack
 	depends = util-linux-libs
-	depends = boost-libs
 	depends = libglvnd
 	depends = icu
 	depends = zip
