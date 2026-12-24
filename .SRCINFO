@@ -1,6 +1,6 @@
 pkgbase = nightcap
 	pkgdesc = Android x86-64 Roblox compatibility runtime for Linux
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap
 	arch = x86_64
@@ -45,7 +45,7 @@ pkgbase = nightcap
 	conflicts = nightcap-git
 	options = !debug
 	options = !lto
-	source = nightcap::git+https://github.com/CoderDayton/nightcap.git#tag=v0.7.2
+	source = nightcap::git+https://github.com/CoderDayton/nightcap.git#tag=v0.7.3
 	source = smaa-AreaTex-71c806a838bdd7d517df19192a20f0c61b3ca29d.h::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/Textures/AreaTex.h
 	source = smaa-SearchTex-71c806a838bdd7d517df19192a20f0c61b3ca29d.h::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/Textures/SearchTex.h
 	source = smaa-LICENSE-71c806a838bdd7d517df19192a20f0c61b3ca29d.txt::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/LICENSE.txt
