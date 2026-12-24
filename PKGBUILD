@@ -2,7 +2,7 @@
 
 pkgname=xdg-desktop-portal-umbriel-git
 pkgver=0.1.0.r0.0
-pkgrel=6
+pkgrel=7
 pkgdesc='xdg-desktop-portal backend for the Umbriel compositor'
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/xdg-desktop-portal-umbriel'
@@ -11,13 +11,14 @@ depends=(
   'cairo'
   'fontconfig'
   'freetype2'
-  'gcc-libs'
   'glib2'
   'glibc'
   'harfbuzz'
   'libdrm'
+  'libgcc'
   'libglvnd'
   'libpipewire'
+  'libstdc++'
   'libxkbcommon'
   'mesa'
   'pango'
