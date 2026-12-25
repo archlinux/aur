@@ -1,7 +1,7 @@
 pkgbase = modustoolbox-progtools
 	pkgdesc = Provides a cross-platform installation of several utilities that allow you to program flash on Infineon MCU and Kit devices.
 	pkgver = 2.0.0.2521
-	pkgrel = 1
+	pkgrel = 2
 	url = https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxprogtools
 	install = modustoolbox-progtools.install
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = modustoolbox-progtools
 	optdepends = jlink-software-and-documentation: J-Link probe support
 	options = !strip
 	options = !debug
-	source = file://ModusToolboxProgtools_2.0.0.2521.deb
+	source = ModusToolboxProgtools_2.0.0.2521.deb::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.modustoolboxprogtools/versions/2.0.0.2521/artifacts/ModusToolboxProgtools_2.0.0.2521.deb/download
 	sha256sums = f8f35e3c01d55faad438d4b721a420ead75c5a5268ab8b3f43837f8561932468
 
 pkgname = modustoolbox-progtools

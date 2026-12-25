@@ -1,17 +1,13 @@
 # Maintainer: KafCoppelia <k740677208@gmail.com>
 
-# BUILD INSTRUCTIONS:
-#
-# 1. Go to https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxprogtools and login with your Infineon account.
-# 2. Click on "Download" and download the current version
-# 3. Download the .deb package and place it in the same directory as the PKGBUILD
-# 4. Build
+# makepkg downloads the Linux x64 installer from Infineon. To reuse an
+# existing copy of the .deb, place it next to this PKGBUILD.
 
 _pkgname=ModusToolboxProgtools
 pkgname=modustoolbox-progtools
 _pkgver=2.0
 pkgver=${_pkgver}.0.2521
-pkgrel=1
+pkgrel=2
 pkgdesc="Provides a cross-platform installation of several utilities that allow you to program flash on Infineon MCU and Kit devices."
 arch=('x86_64')
 license=("LicenseRef-${pkgname}")
@@ -19,7 +15,8 @@ depends=('at-spi2-core' 'bash' 'cairo' 'coreutils' 'dbus' 'fontconfig' 'freetype
 makedepends=('patchelf')
 optdepends=('jlink-software-and-documentation: J-Link probe support')
 url="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxprogtools"
-source=("file://${_pkgname}_${pkgver}.deb")
+_source="${_pkgname}_${pkgver}.deb"
+source=("${_source}::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.modustoolboxprogtools/versions/${pkgver}/artifacts/${_source}/download")
 sha256sums=('f8f35e3c01d55faad438d4b721a420ead75c5a5268ab8b3f43837f8561932468')
 options=('!strip' '!debug')
 install="${pkgname}.install"
