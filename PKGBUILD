@@ -4,14 +4,13 @@ pkgname=sdrconnect
 pkgver=1.0.12
 build=136f71c1e
 build_rigcontrol=67e0f84
-pkgrel=1
+pkgrel=2
 pkgdesc="SDR receiver for SDRplay devices"
 arch=('aarch64' 'x86_64')
 url="http://www.sdrplay.com/sdrconnect/"
 license=('custom:EULA')
-depends=('libusb>=1.0' 'glibc' 'gcc-libs' 'fontconfig' 'freetype2' 'brotli' 'expat'
-	 'bzip2' 'libpng' 'harfbuzz' 'graphite' 'pcre2' 'alsa-lib' 'util-linux-libs'
-	 'lame' 'hamlib')
+depends=('libusb>=1.0' 'glibc' 'fontconfig' 'freetype2' 'alsa-lib' 'lame'
+         'hamlib' 'libgcc' 'dbus')
 # disable stripping symbols and debug package
 options=(!strip !debug)
 source_x86_64=("https://www.sdrplay.com/software/sdrconnect_linux-x64_${build}.tar.gz"
