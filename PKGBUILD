@@ -2,7 +2,7 @@
 # Builds matinee from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-matinee
 _app=matinee
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A video and audio player: every format mpv plays, resume, subtitles and keyboard control"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('ffmpeg: previews on the seek bar' 'zenity: the open file dialog')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('61236f63514f5f4044a3a8371fcbbfdf223c856bac9e5ecf0c311a0d20081668')
+sha256sums=('cecd15a1b0bdcab6670946c0f4c50bd105f059e876b22d901c99f3396409b6aa')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
