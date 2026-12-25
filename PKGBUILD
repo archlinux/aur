@@ -1,7 +1,7 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
 
 pkgname=sshyard-bin
-pkgver=1.17.0
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="A native desktop SSH / SFTP client with terminals, file management and AI assistance"
 arch=('x86_64' 'aarch64')
@@ -31,5 +31,5 @@ package() {
 }
 
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('1232febbf8d455d5e60a1817706124a54b5726878924cd48e3121541ae1d0c18')
-sha256sums_aarch64=('6c2b42c825c0154078c0948facec18c94a32800768b788a1a6492b9fb4669b17')
+sha256sums_x86_64=('a23f6b5d79b32a79e257f19c803f72e93ef15390d5a3ca95ac9f819151ba466b')
+sha256sums_aarch64=('f3574e4e9335a4c4efe5ef75b5a92120a3d22450a9b32d34706a87eba57f183e')
