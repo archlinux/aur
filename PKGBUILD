@@ -1,13 +1,15 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=cs-libguarded-git
-pkgver=1.4.2.r0.g543c255
+pkgver=2.0.1.r0.gc438f3f
 pkgrel=1
 pkgdesc='Header only library for multithreaded programming (git version)'
 arch=('any')
 url='https://www.copperspice.com/'
 license=('BSD-2-Clause')
-makedepends=('git' 'cmake')
+makedepends=(
+    'cmake'
+    'git')
 provides=('cs-libguarded')
 conflicts=('cs-libguarded')
 source=('git+https://github.com/copperspice/cs_libguarded.git')
@@ -22,7 +24,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DBUILD_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
