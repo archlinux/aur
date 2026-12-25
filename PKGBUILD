@@ -1,11 +1,11 @@
 pkgname="cuppajoe"
 pkgver="0.9.3"
-pkgrel="4"
+pkgrel="5"
 pkgdesc="A hot cuppa joe"
 url="https://github.com/Miroaja/cuppa"
 arch=("x86_64" "aarch64" "armv7h")
 license=("GPL-3.0-or-later")
-depends=("ncurses" "gcc-libs")
+depends=("ncurses" "libgcc" "libstdc++" "libgomp")
 makedepends=("cmake" "gcc" "git")
 source=("$pkgname::git+$url.git")
 sha512sums=("SKIP")

@@ -1,7 +1,7 @@
 pkgbase = cuppajoe
 	pkgdesc = A hot cuppa joe
 	pkgver = 0.9.3
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/Miroaja/cuppa
 	arch = x86_64
 	arch = aarch64
@@ -11,7 +11,9 @@ pkgbase = cuppajoe
 	makedepends = gcc
 	makedepends = git
 	depends = ncurses
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
 	source = cuppajoe::git+https://github.com/Miroaja/cuppa.git
 	sha512sums = SKIP
 
