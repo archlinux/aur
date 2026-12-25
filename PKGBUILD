@@ -50,4 +50,5 @@ package() {
 
   install -Dm644 README.txt "$pkgdir/usr/share/doc/$pkgname/README.txt"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 licenses/THIRD-PARTY.txt "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.txt"
 }
