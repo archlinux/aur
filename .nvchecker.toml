@@ -1,4 +1,5 @@
 [xone-dkms]
 source = "git"
 git = "https://github.com/dlundqvist/xone.git"
+include_regex = 'v[\d.]+'
 prefix = "v"

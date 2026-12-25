@@ -1,4 +1,4 @@
-# Maintainer: xiota
+# Maintainer: aur.chaotic.cx
 # Contributor: Michał Kopeć <michal (at) nozomi.space>
 # Contributor: Tomasz Pakuła <tomasz.pakula.oficjalny (at) gmail.com>
 
@@ -7,8 +7,8 @@
 
 _pkgname="xone"
 pkgname="xone-dkms"
-pkgver=0.5.8
-pkgrel=2
+pkgver=0.6.1
+pkgrel=1
 pkgdesc='Modern Linux driver for Xbox One and Xbox Series X|S controllers'
 url="https://github.com/dlundqvist/xone"
 license=('GPL-2.0-or-later')
@@ -24,7 +24,7 @@ makedepends=(
 
 _pkgsrc="dlundqvist.xone"
 source=("$_pkgsrc"::"git+$url.git#tag=v$pkgver")
-sha256sums=('7ba61ccf2ddb508d6adb30906d3d57dc0ce1bc64a6d1a41796eb94a8584ea63b')
+sha256sums=('fcaa6da76094f4b6060d97de03760063659a6d7a66f75a4c4e7815c470b41957')
 
 package() {
   # set module version
