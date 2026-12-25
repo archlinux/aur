@@ -1,6 +1,6 @@
 pkgbase = imagecompare
 	pkgdesc = Image Compare is a desktop image comparison and visual diff tool.
-	pkgver = 1.4.3
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/gimletlove/imagecompare
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = imagecompare
 	optdepends = qt6-svg: SVG image support
 	optdepends = qt6-imageformats: WebP and TIFF image support
 	optdepends = kimageformats: AVIF, JPEG XL, HEIC/HEIF, and more
-	source = imagecompare-1.4.3-source.tar.gz::https://github.com/gimletlove/imagecompare/releases/download/v1.4.3/imagecompare-1.4.3-source.tar.gz
-	sha256sums = 3241e54d46da25c483ad601e5c8e170047a46bd47a5a1210721c23aae062beae
+	source = imagecompare-1.5.0-source.tar.gz::https://github.com/gimletlove/imagecompare/releases/download/v1.5.0/imagecompare-1.5.0-source.tar.gz
+	sha256sums = 635853e2dd6a32d7a468f6ec44530076b1d5a96920cd6927cb15c03efbed4456
 
 pkgname = imagecompare

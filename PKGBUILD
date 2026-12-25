@@ -1,7 +1,7 @@
 # Maintainer: gimletlove
 
 pkgname=imagecompare
-pkgver=1.4.3
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Image Compare is a desktop image comparison and visual diff tool.'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
   'kimageformats: AVIF, JPEG XL, HEIC/HEIF, and more'
 )
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('3241e54d46da25c483ad601e5c8e170047a46bd47a5a1210721c23aae062beae')
+sha256sums=('635853e2dd6a32d7a468f6ec44530076b1d5a96920cd6927cb15c03efbed4456')
 
 build() {
   cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/$pkgname-$pkgver/build" \
