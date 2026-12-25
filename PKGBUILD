@@ -2,8 +2,8 @@
 _name=qiskit-addon-slc
 pkgname=python-$_name
 pkgver=0.2.1
-pkgrel=1
-pkgdesc="Reducing PEC sampling overhead with shaded lightcones"
+pkgrel=2
+pkgdesc="Reducing PEC sampling overhead with shaded lightcones (DEPRECATED)"
 arch=(any)
 url=https://github.com/Qiskit/qiskit-addon-slc
 license=(Apache-2.0)
