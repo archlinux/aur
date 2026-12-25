@@ -1,7 +1,7 @@
 # Maintainer: Euroysx <86921629+Euroysx@users.noreply.github.com>
 
 pkgname=asciiwm
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager'
 arch=(x86_64 aarch64)
@@ -9,13 +9,14 @@ url='https://github.com/Euroysx/asciiwm'
 license=(GPL-3.0-or-later)
 depends=(
   bash cairo dbus fontconfig foot fuzzel gcc-libs glibc grim gtk4 gtk4-layer-shell json-c
-  libdisplay-info libinput libnotify libxkbcommon mesa pam python python-cairo python-gobject
+  libdisplay-info libinput libnotify libxkbcommon mesa pam pango python python-cairo python-gobject
   seatd systemd-libs ttf-dejavu util-linux wayland wl-clipboard xwayland-satellite
 )
 makedepends=(libglvnd pkgconf rust wayland-protocols)
 optdepends=(
   'swayidle: lock or sleep screen when idle'
   'greetd: the login screen (awm login on)'
+  'noto-fonts-cjk: AsciiWm in Chinese or Japanese'
   'ffmpeg: record the canvas'
   'wireplumber: volume keys as the window manager'
   'brightnessctl: brightness keys as the window manager'
@@ -28,7 +29,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/libraries-1/asciiwm-vendor.tar.xz")
 install=$pkgname.install
 noextract=(asciiwm-vendor.tar.xz)
-sha256sums=('e63aab487d522f85fa2183e27548455de8deda9d9ceb4a03c28bc8610b2c928e'
+sha256sums=('85773cf0d5d9c279e855ec66d0150164ea08802c52c7bd21e66c03597081e675'
             '0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1')
 
 prepare() {
