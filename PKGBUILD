@@ -1,13 +1,13 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="loago-bin"
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Track how long ago you last did a task"
 arch=("x86_64")
 url="https://github.com/Axlefublr/loago"
 license=("MIT")
-depends=(gcc-libs)
+depends=(libgcc)
 makedepends=()
 checkdepends=()
 optdepends=()
