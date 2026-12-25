@@ -1,14 +1,14 @@
 pkgbase = fselect
 	pkgdesc = Find files with SQL-like queries
 	pkgver = 0.10.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/jhspetersson/fselect
 	arch = i686
 	arch = x86_64
 	license = MIT
 	makedepends = rust
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libgcc
 	provides = fselect
 	conflicts = fselect-git
 	options = !lto
