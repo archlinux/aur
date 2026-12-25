@@ -1,6 +1,6 @@
 # Maintainer: Gilbert Gilb's <gilbsgilbert@gmail.com>
 pkgname=riscv64-gnu-toolchain-musl-bin
-pkgver=2026.12.24
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="GNU toolchain for riscv64 MUSL, including GCC."
 arch=('x86_64')
@@ -14,10 +14,10 @@ optdepends=()
 makedepends=()
 options=(!strip)
 source=(
-  "riscv64-gnu-toolchain-musl-bin-2026.12.24-riscv64-musl-ubuntu-24.04-gcc.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.12.24/riscv64-musl-ubuntu-24.04-gcc.tar.xz"
+  "riscv64-gnu-toolchain-musl-bin-2026.12.25-riscv64-musl-ubuntu-24.04-gcc.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.12.25/riscv64-musl-ubuntu-24.04-gcc.tar.xz"
 )
 sha512sums=(
-  "8d1952e6fe39690c13e9fb790451d24eb47e5cbdaf05a16109e0afc824348ca10de0e9f46314268f8784de790125449f1df03efc5898d7fd3c15ecea38bc163a"
+  "f730cdbaed1b327226288616b0f5c45aae43260f27a446ba38481cd9eb9b26731b01e37198df60b157980fec1fd003e5d052a1235047a8f8f6f8b2a23a1e145c"
 )
 
 package() {
