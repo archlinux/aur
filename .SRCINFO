@@ -1,6 +1,6 @@
 pkgbase = mx-service-manager
 	pkgdesc = GUI service management tool
-	pkgver = 26.11
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://github.com/mx-linux/mx-service-manager
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = mx-service-manager
 	depends = qt6-base
 	depends = polkit
 	depends = systemd
-	source = https://github.com/mx-linux/mx-service-manager/archive/refs/tags/26.11.tar.gz
-	sha256sums = 2d4e3171be4c9874dc2db17b0a0f0cc6ec354406ef639b965661781d43c2137c
+	source = https://github.com/mx-linux/mx-service-manager/archive/refs/tags/26.12.tar.gz
+	sha256sums = 7dda7e5583cc653a13e9ebd2dc4bda8cb102b61914e91009b40ab2c7d6c77e93
 
 pkgname = mx-service-manager

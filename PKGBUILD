@@ -10,7 +10,7 @@
 # Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=mx-service-manager
-pkgver=26.11
+pkgver=26.12
 pkgrel=1
 pkgdesc="GUI service management tool"
 arch=('x86_64' 'i686')
@@ -18,12 +18,12 @@ url="https://github.com/mx-linux/mx-service-manager"
 license=('GPL3')
 depends=('qt6-base' 'polkit' 'systemd')
 makedepends=('cmake' 'ninja' 'qt6-tools')
-source=("https://github.com/mx-linux/mx-service-manager/archive/refs/tags/26.11.tar.gz")
-sha256sums=('2d4e3171be4c9874dc2db17b0a0f0cc6ec354406ef639b965661781d43c2137c')
+source=("https://github.com/mx-linux/mx-service-manager/archive/refs/tags/26.12.tar.gz")
+sha256sums=('7dda7e5583cc653a13e9ebd2dc4bda8cb102b61914e91009b40ab2c7d6c77e93')
 
 # dpkg-source packed this tarball from a directory called "src", so that - not
 # ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-service-manager-26.11"
+_srcdir="mx-service-manager-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
