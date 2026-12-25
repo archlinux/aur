@@ -7,7 +7,7 @@ pkgdesc="A conformant OpenGL ES implementation for Windows, Mac, Linux, iOS and 
 arch=('x86_64')
 url="https://chromium.googlesource.com/angle/angle"
 license=('BSD-3-Clause')
-depends=('zlib' 'libglvnd' 'freetype2' 'expat' 'libpng' 'libjpeg-turbo' 'fontconfig' 'harfbuzz' 'gcc-libs' 'libwebp' 'glibc')
+depends=('zlib' 'libglvnd' 'freetype2' 'expat' 'libpng' 'libjpeg-turbo' 'fontconfig' 'harfbuzz' 'libgcc' 'libstdc++' 'libwebp' 'glibc')
 makedepends=('git' 'python' 'procps-ng' 'ninja' 'gn' 'patchelf' 'pciutils')
 provides=(angle)
 conflicts=(angle)
@@ -139,8 +139,6 @@ package() {
     find include -type f -and -name "*.h" -exec install -v -D -m644 {} "$pkgdir/opt/angle/usr/"{} \; -print
 
     install -D -m644 "$srcdir/angle.pc" "$pkgdir/usr/lib/pkgconfig/angle.pc"
-
-    git reset --hard origin/main
 }
 
 
