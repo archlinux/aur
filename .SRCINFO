@@ -1,7 +1,7 @@
 pkgbase = oclgrind
 	pkgdesc = OpenCL device simulator and debugger
 	pkgver = 26.03.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jrprice/Oclgrind
 	arch = x86_64
 	license = BSD-3-Clause
@@ -9,11 +9,14 @@ pkgbase = oclgrind
 	makedepends = llvm
 	depends = clang
 	depends = llvm-libs
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = readline
 	optdepends = ocl-icd: OpenCL ICD loader support
 	conflicts = oclgrind-git
 	source = oclgrind-26.03.1.tar.gz::https://github.com/jrprice/Oclgrind/archive/v26.03.1.tar.gz
+	source = llvm-23.patch
 	sha256sums = d21a705a2b71491b1505f34a50e14f9666516d1654c0e6745983408bb300e4c2
+	sha256sums = b748208dc55323db7b387a13859eca4b032a836895fbf0a402c65cc5a35b29d9
 
 pkgname = oclgrind

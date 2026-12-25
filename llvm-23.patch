@@ -1,0 +1,81 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -76,7 +76,7 @@
+ 
+ # https://bugs.llvm.org/show_bug.cgi?id=44870
+ list(FIND LLVM_AVAILABLE_LIBS Polly _POLLY_INDEX)
+-if (${_POLLY_INDEX} GREATER -1)
++if (${_POLLY_INDEX} GREATER -1 AND NOT LLVM_LINK_LLVM_DYLIB)
+   list(APPEND LLVM_LIBS Polly)
+ endif()
+ 
+--- a/src/core/Program.cpp
++++ b/src/core/Program.cpp
+@@ -990,7 +990,12 @@
+     }
+ 
+     auto* gepResultType = gep->getResultElementType();
+-    if (gepResultType->isIntegerTy(8))
++    // An i8 result type steps in bytes, whether scalar or an [N x i8] array;
++    // scale the element index by the scalar store's width so it walks elements.
++    bool byteIndexed = gepResultType->isIntegerTy(8) ||
++      (gepResultType->isArrayTy() &&
++       gepResultType->getArrayElementType()->isIntegerTy(8));
++    if (byteIndexed)
+     {
+       auto byteOffset =
+         getTypeSize(store->getValueOperand()->getType()->getScalarType());
+--- a/src/core/WorkItem.cpp
++++ b/src/core/WorkItem.cpp
+@@ -150,7 +150,12 @@
+   case llvm::Instruction::BitCast:
+     bitcast(instruction, result);
+     break;
++#if LLVM_VERSION >= 230
++  case llvm::Instruction::UncondBr:
++  case llvm::Instruction::CondBr:
++#else
+   case llvm::Instruction::Br:
++#endif
+     br(instruction, result);
+     break;
+   case llvm::Instruction::Call:
+@@ -826,18 +831,18 @@
+ 
+ INSTRUCTION(br)
+ {
+-  if (instruction->getNumOperands() == 1)
++  if (instruction->getNumSuccessors() == 1)
+   {
+     // Unconditional branch
+-    m_position->nextBlock = (const llvm::BasicBlock*)instruction->getOperand(0);
++    m_position->nextBlock = instruction->getSuccessor(0);
+   }
+   else
+   {
+     // Conditional branch
+     bool pred = getOperand(instruction->getOperand(0)).getUInt();
+-    const llvm::Value* iftrue = instruction->getOperand(2);
+-    const llvm::Value* iffalse = instruction->getOperand(1);
+-    m_position->nextBlock = (const llvm::BasicBlock*)(pred ? iftrue : iffalse);
++    const llvm::BasicBlock* iftrue = instruction->getSuccessor(0);
++    const llvm::BasicBlock* iffalse = instruction->getSuccessor(1);
++    m_position->nextBlock = pred ? iftrue : iffalse;
+   }
+ }
+ 
+--- a/src/plugins/Uninitialized.cpp
++++ b/src/plugins/Uninitialized.cpp
+@@ -1095,7 +1095,12 @@
+     shadowValues->setValue(instruction, newShadow);
+     break;
+   }
++#if LLVM_VERSION >= 230
++  case llvm::Instruction::UncondBr:
++  case llvm::Instruction::CondBr:
++#else
+   case llvm::Instruction::Br:
++#endif
+   {
+     checkAllOperandsDefined(workItem, instruction);
+ #ifdef DUMP_SHADOW
