@@ -1,4 +1,4 @@
-*.tar.zst
+*.tar.*
 LICENSE-*
 iso2god-rs-bin-*
 pkg/
