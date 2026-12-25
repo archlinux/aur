@@ -1,7 +1,7 @@
 # Maintainer: Dustin Pilgrim <dustin.pilgrim1997@gmail.com>
 
 pkgname=halley
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Spatial Wayland compositor built around infinite workspace navigation"
 arch=('x86_64')
@@ -13,7 +13,6 @@ depends=(
   'libinput'
   'seatd'
   'mesa'
-  'libdisplay-info'
   'libdrm'
 )
 makedepends=(
@@ -22,11 +21,10 @@ makedepends=(
   'pkgconf'
 )
 optdepends=(
-  'halley-lift: native search and action launcher'
   'xdg-desktop-portal-halley: native ScreenCast/Screenshot portal backend'
   'xorg-xwayland: X11 application support'
   'xdg-desktop-portal-gtk: fallback backend for common file/dialog portals'
-  'fuzzel: alternative launcher'
+  'fuzzel: the default launcher'
   'ghostty: terminal for the default-terminal binding'
   'kitty: terminal for the default-terminal binding'
   'foot: terminal for the default-terminal binding'
@@ -36,7 +34,7 @@ optdepends=(
 )
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('48c789f9ce725b5b81809081b1b0abbf5b1448a56e3d7527c4c6100267a8f87f')
+sha256sums=('9a3f39f7ca6ed99e63481a214c7f32ab9c68639ba4d7b014a6db607e0fc31489')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
