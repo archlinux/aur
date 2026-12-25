@@ -7,7 +7,7 @@ After=network-online.target
 Type=simple
 User=mediawarp
 WorkingDirectory=/usr/share/mediawarp
-ExecStart=/usr/bin/mediawarp
+ExecStart=/usr/bin/mediawarp --config /etc/mediawarp/config.yaml
 Restart=on-failure
 
 [Install]
