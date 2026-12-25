@@ -2,7 +2,7 @@
 pkgname=7zip-zstd-bin
 pkgver=26.05
 _pkgver=1.5.7-R1
-pkgrel=1
+pkgrel=2
 pkgdesc="File archiver for extremely high compression (With Zstandard support)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/mcmilk/7-Zip-zstd"
