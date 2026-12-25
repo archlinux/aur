@@ -1,7 +1,7 @@
 pkgbase = modustoolbox-machine-learning-pack
 	pkgdesc = Enables you to use ModusToolbox Machine Learning tools and assets for all model deployment and validation within the ModusToolbox environment.
 	pkgver = 3.3.0.2864
-	pkgrel = 1
+	pkgrel = 2
 	url = https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxpackmachinelearning
 	arch = x86_64
 	license = LicenseRef-modustoolbox-machine-learning-pack
@@ -44,7 +44,7 @@ pkgbase = modustoolbox-machine-learning-pack
 	depends = python-pillow
 	depends = python-psutil
 	depends = python-importlib-metadata
-	source = file://modustoolboxpackmachinelearning_3.3.0.2864_Linux_x64.deb
+	source = modustoolboxpackmachinelearning_3.3.0.2864_Linux_x64.deb::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.modustoolboxpackmachinelearning/versions/3.3.0.2864/artifacts/modustoolboxpackmachinelearning_3.3.0.2864_Linux_x64.deb/download
 	sha256sums = c263b792f1d75a1db174b7371e587152ce817938deb11ba7751eae5a90dd5353
 
 pkgname = modustoolbox-machine-learning-pack

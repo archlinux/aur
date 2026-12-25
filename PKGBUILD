@@ -1,17 +1,13 @@
 # Maintainer: KafCoppelia <k740677208@gmail.com>
 
-# BUILD INSTRUCTIONS:
-#
-# 1. Go to https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxpackmachinelearning and login with your Infineon account.
-# 2. Click on "Download" and download the current version
-# 3. Download the .deb package and place it in the same directory as the PKGBUILD
-# 4. Build
+# makepkg downloads the Linux x64 .deb from Infineon. To use a manually
+# downloaded copy, place the exact .deb next to this PKGBUILD before building.
 
 _pkgname=ModusToolbox
 pkgname=modustoolbox-machine-learning-pack
 _pkgver=3.3.0
 pkgver=${_pkgver}.2864
-pkgrel=1
+pkgrel=2
 pkgdesc="Enables you to use ModusToolbox Machine Learning tools and assets for all model deployment and validation within the ModusToolbox environment."
 arch=('x86_64')
 license=("LicenseRef-${pkgname}")
@@ -25,7 +21,7 @@ depends=('dbus' 'glib2' 'glibc' 'gtk3' 'krb5' 'libcups' 'libdrm' 'libglvnd' 'lib
 _url_package_name="modustoolboxpackmachinelearning"
 url="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.${_url_package_name}"
 _source="${_url_package_name}_${pkgver}_Linux_x64.deb"
-source=("file://${_source}")
+source=("${_source}::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.${_url_package_name}/versions/${pkgver}/artifacts/${_source}/download")
 sha256sums=('c263b792f1d75a1db174b7371e587152ce817938deb11ba7751eae5a90dd5353')
 
 
