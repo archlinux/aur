@@ -1,4 +1,6 @@
-# Maintainer: mrtoadie <mrtoadie at github>
+# Maintainer: MrToadie <toadie.linux@proton.me>
+# Upstream: https://github.com/mrtoadie/go-kubediff
+
 pkgname=kubediff
 pkgver=0.6.0
 pkgrel=1
@@ -6,6 +8,8 @@ pkgdesc="Capture Kubernetes resource snapshots and diff them - see what changed 
 arch=('x86_64')
 url="https://github.com/mrtoadie/go-kubediff"
 license=('MIT')
+groups=('kube-tools')
+keywords=('cli' 'diff' 'golang' 'kubernetes' 'snapshot')
 provides=('kubediff')
 conflicts=('kubediff')
 source=("kubediff-${pkgver}::https://github.com/mrtoadie/go-kubediff/releases/download/v${pkgver}/kubediff-linux-amd64")
