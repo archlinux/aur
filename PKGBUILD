@@ -16,7 +16,7 @@ provides=('power-profiles-daemon')
 conflicts=('power-profiles-daemon' 'tuned-ppd' 'tlp-pd')
 backup=('etc/ppd-rs.conf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b57572e23c395ccfbaacb8852863f572a7eb3cf0f4f4c1396cdf0f3352f2af7a')
+sha256sums=('1caa741dfba0041c9e7ee6d9f817cf19e454f4b1cf8ad70297ee808b8b258744')
 
 prepare() {
   cd "$pkgname-$pkgver"
