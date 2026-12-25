@@ -1,11 +1,11 @@
 pkgname=jetdb-cli-bin
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Command-line tool for reading Microsoft Access databases (.mdb/.accdb) (binary release)"
 arch=('x86_64')
 url="https://github.com/dominion525/jetdb"
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 provides=("jetdb-cli=${pkgver}")
 conflicts=('jetdb-cli' 'jetdb-cli-git')
 source=("${url}/releases/download/v${pkgver}/jetdb-x86_64-unknown-linux-gnu.tar.gz")
