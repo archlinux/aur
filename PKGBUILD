@@ -3,8 +3,8 @@
 # Contributor: Thomas Eizinger <thomas@eizinger.io>
 
 pkgname=photoprism
-pkgver=261007
-_commit=65faaae5d
+pkgver=261223
+_commit=0b3d1d45a
 _pkgver="${pkgver}-${_commit}"
 pkgrel=1
 pkgdesc="AI-Powered Photos App for the Decentralized Web"
@@ -20,7 +20,8 @@ optdepends=("darktable: for RAW to JPEG conversion"
 	"libheif: for HEIC/HEIF image conversion"
 	"mariadb: for MySQL database driver"
 	"perl-image-exiftool: for extracting metadata"
-	"rawtherapee: for RAW to JPEG conversion")
+	"rawtherapee: for RAW to JPEG conversion"
+	"postgresql: for PostgreSQL database backend")
 source=("${pkgname}-${_pkgver}.tar.gz::${url}/archive/refs/tags/${_pkgver}.tar.gz"
 	"https://dl.${pkgname}.app/onnx/models/face_detection_yunet_2026may.onnx"
 	"https://dl.${pkgname}.app/onnx/models/face_recognition_sface_2021dec.onnx"
@@ -32,7 +33,7 @@ source=("${pkgname}-${_pkgver}.tar.gz::${url}/archive/refs/tags/${_pkgver}.tar.g
 	"defaults.yml"
 	"01-internal-config-config_go.patch")
 backup=("etc/${pkgname}/defaults.yml")
-b2sums=('7a4c7f5a3a1cb251aede3cb1104d8972a6316c2172ef7ec817d1276f571cc4d2faf33c89bdc8830ff7744e4c2e67849041403186e81081067da2d93654722cd5'
+b2sums=('314a032243e60514969d87ab6ac2bd3be1db75f8ede589fced8459fb8474b50388b98de8d981940ba8a5971dd185f8414708a0df43aa8db16d679243469280da'
         '14dc17a3321d41a557a5dc4dc75b69687d89a912b372004b750ce239bef6b3554c74022ddfcd8d737ba10b197f8a5767114edc209ae69f99c38120f1a4707ea5'
         'c52ac4bf680272a9a532249f9d0f26abf9056f88187de829fd85be7010e188c2566cd6ba621a1f7daedc37c1ffca0059fe3b9e58fb570cf7e54836a882371ac1'
         '39a72642ac680f32e85ee99dd9072f6d4c046eb2b84af6ae5381dc25072e8611165174425b0540933dce42497800a591223dd8e655949005f9e0c7dd4d7a35a9'
