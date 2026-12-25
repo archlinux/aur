@@ -1,8 +1,8 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=pi
-pkgver=1.11.0
-pkgrel=2
+pkgver=1.12.0
+pkgrel=1
 pkgdesc="AI coding agent for the terminal — minimal, extensible and optimized for tool use"
 arch=('x86_64' 'aarch64')
 url="https://github.com/earendil-works/pi"
@@ -18,7 +18,7 @@ optdepends=(
 options=('!strip' '!debug')
 
 source=("${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
-sha256sums=('74f2987a961c9ae631f22d1d739eecad8f3091da66e6aee44eb96e3c8ce09374')
+sha256sums=('fd11c78280adc9c2c06e4c013e7639c598d4cc8e9a260c25160c294e7b64689d')
 
 build() {
   cd "${pkgname}-${pkgver}"
