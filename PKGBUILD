@@ -7,13 +7,14 @@
 pkgname=advancecomp
 pkgdesc="Recompression utilities for .zip .png .mng and .gz files using the 7-zip algorithm"
 pkgver=2.6
-pkgrel=2
+pkgrel=3
 arch=(x86_64 aarch64)
 url="https://github.com/amadvance/${pkgname}"
 license=('GPL-3.0-or-later')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
+  'libstdc++'
   'zlib'
 )
 source=("${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
