@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-mail
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Mail client for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-mail'
@@ -11,9 +11,9 @@ options=('!lto')
 depends=(
   'ca-certificates'
   'fontconfig'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
   'openssl'
   'zlib'
