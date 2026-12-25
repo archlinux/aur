@@ -1,6 +1,6 @@
 pkgbase = glint-viewer
 	pkgdesc = Minimal, fast image viewer with SVG support
-	pkgver = 1.2.1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/glint
 	arch = x86_64
@@ -20,9 +20,11 @@ pkgbase = glint-viewer
 	optdepends = ttf-font: text in SVG images
 	optdepends = libheif: AVIF and HEIC images
 	conflicts = glint
-	source = glint-viewer-1.2.1.tar.gz::https://git.arch-box.net/LukasVH/glint/archive/v1.2.1.tar.gz
-	source = framr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/framr/archive/v0.1.0.tar.gz
-	sha256sums = 41491f598af0d77dcade2a615b6c25470209c80f5a2b28547059ba8e32e91a98
-	sha256sums = 8f88ae7bd2c0695675ce130aca77c883d0c1c71fe629bd68ca4b85c3375adf98
+	source = glint-viewer-1.3.0.tar.gz::https://git.arch-box.net/LukasVH/glint/archive/v1.3.0.tar.gz
+	source = framr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/framr/archive/v0.2.0.tar.gz
+	source = confr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/confr/archive/v0.1.0.tar.gz
+	sha256sums = 384ed327a5618268ef43100a57d627ab8b2ab563ddef6c201f36c6d31904bccc
+	sha256sums = 6498ac86fe0ddd65efae34b05f1ac39e36db6b37adb5b5e81530ae60e10218c8
+	sha256sums = 44c9aa5c1803fc9658b4e289839532a93507bffbccab87c1401ceb6c212c147d
 
 pkgname = glint-viewer
