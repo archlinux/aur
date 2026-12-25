@@ -1,6 +1,6 @@
 # Maintainer: adriadam10 <adriadam10 at gmail dot com>
 pkgname=matty-bin
-_pkgver=1.3.0
+_pkgver=1.3.1
 pkgver=${_pkgver//-/}
 pkgrel=1
 pkgdesc='Fast native Mattermost client written in Rust with GPUI (prebuilt)'
@@ -15,7 +15,7 @@ provides=('matty')
 conflicts=('matty')
 options=('!strip' '!debug')
 source=("https://github.com/karyalabs/matty/releases/download/v${_pkgver}/Matty-${_pkgver}-linux-x86_64.tar.gz")
-sha256sums=('7a742497b7181e2d6615d2f0c84ce2175822b2c0d58df3508d8ea6caf66207c3')
+sha256sums=('89c94e5ce78d176447e1c384fa4b9d7dcf62c190a6e06daed4e84f1374c7f660')
 
 package() {
   cp -a usr "$pkgdir/"
