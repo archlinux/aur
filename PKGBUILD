@@ -1,7 +1,7 @@
 # Maintainer: xiryuu <farrel2008ganteng@protonmail.com>
 pkgname=limusic-bin
 _pkgname=limusic
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Feature rich, native desktop, YouTube Music client. Tauri + Rust + SvelteKit, ad-free playback through libmpv, Last.fm scrobbling and Discord Rich Presence, no Electron."
 arch=("x86_64")
@@ -13,7 +13,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source=("https://github.com/SimoHypers/limusic/releases/download/v${pkgver}/limusic_${pkgver}_amd64.deb")
-sha256sums=('a4627e5b3eafcdcea89349590d28bc61a65fb3215f3a782cfab4d8997b31d4ed')
+sha256sums=('5c01a855976a57e4512557a81574fe5011d99d4dd022cc620836dd6eab3a47c5')
 
 prepare() {
   tar -xf data.tar.*
