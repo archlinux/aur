@@ -3,14 +3,14 @@ pkgname=tone3000-plugin-bin
 pkgver=0.0.14
 _tar_sha='a498c699f5ad49574c9edd3654f91543d3735cdee40ffb05b201b00abb0adfae'
 _license_sha='88d4908d7343898f682e47e70f4288728006ed650dbf79e8940c709d55b76326'
-pkgrel=3
+pkgrel=4
 # Publish targets: aur + Arch release + Debian release (opt-in per format).
 _publish_targets="aur github-arch github-deb"
 # Debian runtime deps for the fpm conversion, translated from depends and
 # cross-checked against `readelf -d` on the shipped ELF payload:
 #   gtk3->libgtk-3-0t64, alsa-lib->libasound2t64, freetype2->libfreetype6,
 #   curl->libcurl4t64, hicolor-icon-theme->hicolor-icon-theme,
-#   glibc->libc6, gcc-libs->libgcc-s1 + libstdc++6, plus the libs JUCE links
+#   glibc->libc6, libgcc->libgcc-s1, libstdc++->libstdc++6, plus the libs JUCE links
 #   directly (libfontconfig1, libx11-6). t64 is what Debian 13 and Ubuntu
 #   24.04 ship. jack stays an optional Arch optdepend; the standalone loads
 #   without it.
@@ -20,7 +20,7 @@ arch=('x86_64')
 url="https://github.com/tone-3000/tone3000-plugin"
 _github_url="https://github.com/tone-3000/tone3000-plugin"
 license=('MIT')
-depends=('gtk3' 'alsa-lib' 'freetype2' 'curl' 'hicolor-icon-theme' 'glibc' 'gcc-libs')
+depends=('gtk3' 'alsa-lib' 'freetype2' 'curl' 'hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++')
 optdepends=('jack: JACK audio backend for standalone')
 provides=('tone3000-plugin')
 conflicts=('tone3000-plugin')
