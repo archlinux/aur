@@ -1,14 +1,14 @@
 pkgbase = desksaw
 	pkgdesc = An interactive Desktop Pet from Casualties:Unknown
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 4
 	url = https://github.com/dee-dee-catorce/desksaw
 	arch = x86_64
 	license = MIT
-	source = https://github.com/dee-dee-catorce/desksaw/releases/download/v0.3.0/deskSaw030LINUX.zip
+	source = https://github.com/dee-dee-catorce/desksaw/releases/download/0.4.0/deskSaw_v040_Linux.zip
 	source = desksaw.desktop
 	source = newlogo.png
-	sha256sums = 4a46273ddbe4900b96f7f3d9cddeae65fb6685f09640d9d886dd6d53a922c4d2
+	sha256sums = 3494952383f5f1798b3b263a6139f0d805922758117c8c2f83365c42e9671dcd
 	sha256sums = SKIP
 	sha256sums = SKIP
 
