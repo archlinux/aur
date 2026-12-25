@@ -1,0 +1,16 @@
+pkgbase = tinyasr-git
+	pkgdesc = Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size
+	pkgver = 39021c5
+	pkgrel = 1
+	url = https://huggingface.co/TelegramMessenger/TinyASR
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0
+	makedepends = cargo
+	makedepends = git
+	makedepends = clang
+	provides = tinyasr
+	source = git+https://github.com/dkaraush/tinyasr.git
+	b2sums = SKIP
+
+pkgname = tinyasr-git
