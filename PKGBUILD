@@ -1,7 +1,7 @@
 # Maintainer: Vyacheslav Konovalov <🦀vk@protonmail.com>
 
 pkgname=zotp
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Zero-dependency RFC 6238 TOTP authenticator CLI written in Zig'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
     'xsel: copy TOTP codes to clipboard on X11'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('a6df39101cb20b0342a535a49cde9556e90f0ed6416523ef0737f7b57272614c7006ff93f9fb78afadce44e1cd3aff6d64175f8b948e2d60d280ae185cf7cf91')
+b2sums=('3d6b888effae540fcfb1ab5434684a3c7a5daefb554bd80a92cd737a0c88ae7d7dd3cad3c30888af91f80ec3139249e32b755451d45c018ba516dc66326fa927')
 
 build() {
     cd "$pkgname-$pkgver"
