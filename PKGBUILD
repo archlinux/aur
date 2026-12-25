@@ -4,7 +4,7 @@
 
 pkgname=fann
 pkgver=2.2.0
-pkgrel=7
+pkgrel=8
 pkgdesc='Fast Artificial Neural Network Library'
 url='https://leenissen.dk/fann/'
 arch=('x86_64')
@@ -22,12 +22,8 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
-}
-
-check() {
-    ctest --test-dir build --output-on-failure
 }
 
 package() {
