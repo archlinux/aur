@@ -1,7 +1,8 @@
-# Maintainer: nathawat <nathawat[at]noreply[dot]codeberg[dot]org>
+# Maintainer: Scott <158021536+nathawatc@users.noreply.github.com>
+# shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=picoforge
-pkgver=0.9.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Desktop tool for configuring and managing Pico FIDO security keys"
 arch=('x86_64')
@@ -13,12 +14,12 @@ makedepends=('cargo' 'xcb-util-keysyms')
 _tag=v${pkgver}
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-b2sums=('b9d2a4df9db5c8be1232486e6c329a40d639320ea5d0610425ec6e11f3f1f3820782000483d6b72f94ebec7c0edd50d6ee152c80cf1623a8ef8e93f331622b58')
+b2sums=('9a7c0f00ca70abe4c199d1e6b9ad8774dcc241e2a15314b2c7ba2893945bcc3b5f4bc952f408b711ce980d6dd619a1b505fa6dfe2d4157385256802b48162acc')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
 
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's|host: ||p')"
+	cargo fetch --locked
 }
 
 build() {
