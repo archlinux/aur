@@ -1,7 +1,7 @@
 # Maintainer: Euroysx <86921629+Euroysx@users.noreply.github.com>
 
 pkgname=asciiwm
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager'
 arch=(x86_64 aarch64)
@@ -14,7 +14,8 @@ depends=(
 )
 makedepends=(libglvnd pkgconf rust wayland-protocols)
 optdepends=(
-  'swayidle: lock the screen when idle'
+  'swayidle: lock or sleep screen when idle'
+  'greetd: the login screen (awm login on)'
   'ffmpeg: record the canvas'
   'wireplumber: volume keys as the window manager'
   'brightnessctl: brightness keys as the window manager'
@@ -27,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/libraries-1/asciiwm-vendor.tar.xz")
 install=$pkgname.install
 noextract=(asciiwm-vendor.tar.xz)
-sha256sums=('1eef82e84df849976d8a3fcd0c077928069ad3a135893c7c42bd6fda5e39b814'
+sha256sums=('316a1c97ba1585e44ce48daae3b2f77cf19be59573b6d59a921a7fd73849a962'
             '0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1')
 
 prepare() {
