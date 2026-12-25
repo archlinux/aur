@@ -1,6 +1,6 @@
 # Maintainer: Lemuel De Los Santos <aur@lemueldls.dev>
 pkgname=typbase
-pkgver=0.6.1
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Local-first knowledge base made for Typst and the Atmosphere."
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 makedepends=('cargo' 'nodejs' 'pnpm' 'git' 'file' 'appmenu-gtk-module' 'libappindicator-gtk3' 'librsvg' 'base-devel' 'curl' 'wget' 'rustup' 'wasm-pack')
 options=('!strip' '!emptydirs')
 source=("typbase-v$pkgver.tar.gz::https://github.com/lemueldls/typbase/archive/refs/tags/typbase-v$pkgver.tar.gz")
-sha256sums=('8ef078099239da1dbd0c4747f153bbbc78813f420acbbb2baab95059638ae4fd')
+sha256sums=('811d0b465cdd5f526efedb9e4472d480d0cd64c6c8efcdf91d91af31a04fb8a6')
 _builddir="$pkgname-typbase-v$pkgver"
 
 prepare() {
@@ -26,7 +26,7 @@ build() {
     cd "$srcdir/$_builddir" || exit 1
     export RUSTUP_TOOLCHAIN=stable
     # LTO flags from makepkg.conf break linking for some native deps. Clear them.
-    export CFLAGS="${CFLAGS//-flto=auto//}"
+    export CFLAGS="${CFLAGS//-flto=auto/}"
     export NUXT_PUBLIC_APP_URL="https://typbase.at"
     cd apps/native || exit 1
     # tauri.package.conf.json points beforeBuildCommand at
