@@ -1,5 +1,5 @@
 pkgname=v2ray-rs
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Linux desktop GUI for v2ray/xray/sing-box proxy management"
 arch=('x86_64')
@@ -7,8 +7,8 @@ url="https://github.com/victorzhuk/v2ray-rs"
 license=('Apache-2.0')
 # ring's pregenerated C objects fail to link under GCC LTO.
 options=('!lto')
-depends=('gtk4' 'libadwaita' 'dbus' 'libcap')
-makedepends=('rust' 'cargo' 'protobuf')
+depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'fontconfig' 'ttf-dejavu' 'dbus' 'libcap')
+makedepends=('rust' 'cargo' 'protobuf' 'gettext')
 optdepends=(
     'v2ray: V2Ray proxy backend'
     'xray: Xray proxy backend'
@@ -17,17 +17,17 @@ optdepends=(
 )
 install=v2ray-rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('de9333b001c986212ecfd776274644cb976c8771201e4295edb7ba452e6987a0')
+sha256sums=('3850d5b1064c6e324d5804464e811382f4e73c1dd2b4bf08733e8b1386ede4e5')
 
 prepare() {
     cd "$pkgname-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
+    export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
     cd "$pkgname-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
+    export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release -p v2ray-rs-ui -p v2ray-rs-netctl -p v2ray-rs-run -p v2ray-rs-antidpi
 }
@@ -59,8 +59,11 @@ package() {
         "$pkgdir/usr/share/applications/com.github.v2ray-rs.desktop"
     local lang
     for lang in en_US ru_RU; do
-        install -Dm644 "locale/$lang/LC_MESSAGES/v2ray-rs.mo" \
-            "$pkgdir/usr/share/locale/$lang/LC_MESSAGES/v2ray-rs.mo"
+        # Compile from the tracked .po files: a stale committed .mo must never
+        # ship.
+        install -d "$pkgdir/usr/share/locale/$lang/LC_MESSAGES"
+        msgfmt "locale/$lang/LC_MESSAGES/v2ray-rs.po" \
+            -o "$pkgdir/usr/share/locale/$lang/LC_MESSAGES/v2ray-rs.mo"
     done
     install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
