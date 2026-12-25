@@ -3,7 +3,7 @@
 pkgname=cb-git
 _pkgname=cb
 pkgver=0.1.0.r3.gb68417d
-pkgrel=1
+pkgrel=2
 arch=('i686' 'x86_64')
 url="https://github.com/yaa110/cb"
 license=("MIT")
@@ -13,7 +13,7 @@ pkgdesc='Command line interface to manage clipboard'
 source=("$_pkgname::git+https://github.com/yaa110/cb.git")
 sha512sums=('SKIP')
 makedepends=('rust' 'python3')
-depends=('gcc-libs' 'libxcb')
+depends=('libgcc' 'libxcb')
 conflicts=('cb' 'cb-bin')
 provides=('cb')
 
