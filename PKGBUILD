@@ -1,7 +1,7 @@
 # Maintainer: DoTheEvo
 pkgbase=angrysearch-bin
 pkgname=(angry-bin angrysearch-bin)
-pkgver=2.0.0beta1
+pkgver=2.0.0beta2
 pkgrel=1
 arch=(x86_64)
 url='https://github.com/DoTheEvo/ANGRYsearch'
@@ -10,8 +10,8 @@ options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/angry-$pkgver-1-x86_64.pkg.tar.zst"
         "$url/releases/download/v$pkgver/angrysearch-$pkgver-1-x86_64.pkg.tar.zst")
 noextract=("${source[@]##*/}")
-sha256sums=(eb48df4fb863262f9ba02bbf348a9a3b61588ec43ea17853b61bd579a1fd65bf
-            b94eeac005ecfbfa59e162767568e8ac1853a2b14be9541f1d09f75586a0e1b8)
+sha256sums=(19edce869b26169f1a2a5c3c58558555e5b5cf14ea79769dbed7a346c09fb2a1
+            acfdd42d76708d30c32f4cf2c2aade451946dd5d7c9893d46c948ec59473243e)
 
 package_angry-bin() {
   pkgdesc='Instant file search as you type, terminal version'
