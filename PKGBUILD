@@ -1,6 +1,6 @@
 # Maintainer: Arnob90 <arnob8066@gmail.com>
 pkgname=youtube-subtitle-extractor
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Download YouTube subtitles"
 arch=("any")
