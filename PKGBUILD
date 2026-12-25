@@ -4,7 +4,7 @@
 
 _pkgname=flet
 pkgname=python-${_pkgname}
-pkgver=1.1.5
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Easily build realtime web, mobile and desktop apps in your favorite language and securely share them with your team.'
 url="https://${_pkgname}.dev/"
@@ -13,7 +13,8 @@ depends=(
 	'gtk3'
 	'gstreamer'
 	'gst-plugins-base-libs'
-	'mpv')
+	'mpv'
+	'webkit2gtk-4.1')
 makedepends=(
 	'goreleaser'
 	'python-build'
@@ -31,7 +32,7 @@ arch=('x86_64')
 source=(
 	"${_pkgname}-${pkgver}.tar.gz::https://github.com/${_pkgname}-dev/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
 	'flet-linux.patch')
-sha256sums=('3fd8b3a7e7ee46c4bfb2ca7c9d9f5de1f2f55efd4f9f5ee575def60d6b0518a0'
+sha256sums=('3761213470e245efa81ab1f8fb850b049c6d10ea3d3fe2b8788c83be7114c0d2'
             'e252e4eec325886d76dfc54c90604ea81ec0d6791b7e22bb93f63cec6378c50c')
 
 _srcdir="${_pkgname}-${pkgver}"
