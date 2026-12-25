@@ -2,12 +2,12 @@
 
 pkgname="aoc-cli-git"
 pkgver="r111.8192ad5"
-pkgrel=1
+pkgrel=2
 pkgdesc="Advent of Code command-line tool"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/scarvalhojr/${pkgname%-git}"
 license=('MIT')
-depends=('gcc-libs' 'openssl' 'glibc')
+depends=('libgcc' 'openssl-3' 'glibc')
 makedepends=('git' 'cargo')
 source=("$pkgname::git+$url")
 md5sums=('SKIP')
@@ -27,16 +27,20 @@ build(){
         cd "$pkgname"
         export RUSTUP_TOOLCHAIN=stable
         export CARGO_TARGET_DIR=target
+        # the locked openssl-sys does not support OpenSSL 4
+        export PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig
         cargo build --frozen --release --all-features
 }
 
 check(){
         cd "$pkgname"
         export RUSTUP_TOOLCHAIN=stable
+        export PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig
         cargo test --frozen --all-features
 }
 
 package(){
         cd "$pkgname"
         install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/${pkgname%-cli-git}"
+        install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
 }
