@@ -6,7 +6,7 @@
 # tag into the XDG data directory and hands over to the repository installer.
 set -euo pipefail
 
-VERSION=0.1.34
+VERSION=0.1.35
 DEFAULT_URL='https://github.com/GFardad/my-perfect-zsh.git'
 
 usage() {
