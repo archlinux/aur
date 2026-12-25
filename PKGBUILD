@@ -1,0 +1,36 @@
+# Maintainer: openxlings <https://github.com/openxlings/xlings>
+#
+# Deployment S (SubOS design part 2 §5): /usr/bin/xlings belongs to pacman.
+# Each user still has a home of their own (~/.xlings); the first command that
+# writes one links its entry to this binary, so `pacman -Syu` upgrades every
+# user and `xlings self update` points at pacman instead of replacing it.
+#
+# Nothing is installed but the entry (the release's host door) and the image it
+# loads (design 2026-12-17 D159): a user's home is created by xlings on first
+# use, and it is user data -- removing this package never touches it.
+#
+# A template: .github/workflows/aur-publish.yml writes pkgver and the checksum
+# when it publishes the package.
+pkgname=xlings-bin
+pkgver=2026.12.25.1
+pkgrel=1
+pkgdesc="Universal package infrastructure with OS-like SubOS isolation (release binaries)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/openxlings/xlings"
+license=('Apache-2.0')
+depends=()
+optdepends=('bubblewrap: kernel-enforced SubOS sandboxes'
+            'passt: private networks (net=nat) for SubOS sandboxes')
+provides=("xlings=$pkgver")
+conflicts=('xlings')
+# The image is an ok image whose notes describe its own segments; stripped, it no longer loads.
+# Both files are installed as released.
+options=('!strip' '!debug')
+source=("https://github.com/openxlings/xlings/releases/download/v${pkgver}/xlings-${pkgver}-openkal-bundle.tar.gz")
+sha256sums=('c74437b8f9df951fa5544c0694b87f9f47540971e82a936c83dfa272e36de490')
+
+package() {
+  local bundle="$srcdir/xlings-${pkgver}-openkal-bundle"
+  install -Dm755 "$bundle/libexec/xlings/linux-$CARCH/xlings-door" "$pkgdir/usr/bin/xlings"
+  install -Dm644 "$bundle/lib/$CARCH/xlings.oke" "$pkgdir/usr/lib/xlings/$CARCH/xlings.oke"
+}
