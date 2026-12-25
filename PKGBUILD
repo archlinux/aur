@@ -4,11 +4,11 @@
 pkgname=phonon-qt5
 pkgdesc='The multimedia framework by KDE'
 pkgver=4.12.0
-pkgrel=8
+pkgrel=9
 arch=(x86_64)
 url='https://community.kde.org/Phonon'
 license=(LGPL)
-depends=(gcc-libs
+depends=(libstdc++
          glibc
          libpulse
          qt5-base)

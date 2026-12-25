@@ -1,13 +1,13 @@
 pkgbase = phonon-qt5
 	pkgdesc = The multimedia framework by KDE
 	pkgver = 4.12.0
-	pkgrel = 8
+	pkgrel = 9
 	url = https://community.kde.org/Phonon
 	arch = x86_64
 	license = LGPL
 	makedepends = extra-cmake-modules
 	makedepends = qt5-tools
-	depends = gcc-libs
+	depends = libstdc++
 	depends = glibc
 	depends = libpulse
 	depends = qt5-base
