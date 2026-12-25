@@ -29,7 +29,7 @@ package() {
 	echo 'if [ ! -f "$USER_DIR/settings.json" ] && [ -f "/opt/TLEscope/settings.json" ]; then cp "/opt/TLEscope/settings.json" "$USER_DIR/settings.json"; fi' >> "$pkgdir/usr/local/bin/TLEscope"
 	echo 'if [ ! -f "$USER_DIR/data.tle" ] && [ -f "/opt/TLEscope/data.tle" ]; then cp "/opt/TLEscope/data.tle" "$USER_DIR/data.tle"; fi' >> "$pkgdir/usr/local/bin/TLEscope"
 	echo 'cd "$USER_DIR" && exec "/opt/TLEscope/TLEscope" "$@"' >> "$pkgdir/usr/local/bin/TLEscope"
-	chmod 755 "$pkgdir/usr/local/bin/TLEscope"
+    chmod 755 "$pkgdir/usr/local/bin/TLEscope"
 	install -d "$pkgdir/usr/share/applications"
 	echo '[Desktop Entry]' > "$pkgdir/usr/share/applications/TLEscope.desktop"
 	echo 'Type=Application' >> "$pkgdir/usr/share/applications/TLEscope.desktop"
