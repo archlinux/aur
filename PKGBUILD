@@ -2,7 +2,7 @@
 # Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>
 pkgname=dropshade-bin
 _name=dropshade
-pkgver=0.17.2
+pkgver=0.17.3 # x-release-please-version
 pkgrel=1
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
@@ -29,9 +29,9 @@ source_x86_64=("$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.
                "$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.gz.sig")
 source_aarch64=("$url/releases/download/v$pkgver/$_name-$pkgver-aarch64-linux.tar.gz"
                 "$url/releases/download/v$pkgver/$_name-$pkgver-aarch64-linux.tar.gz.sig")
-sha256sums_x86_64=('2ce3ed09c4162136fa1cee383c75d626354870209e9595f832f218a11838f51d'
+sha256sums_x86_64=('ff029e29f3819093c01c7fb44badc352595c15c37ce00fd5c94ee6e975b4945c'
                    'SKIP')
-sha256sums_aarch64=('d57fda1b2c170279819ea68043b362193ba6222eead820eba4d02306026090bf'
+sha256sums_aarch64=('82df448c759cb035934741f931e15385f6e9e46f71da3d1e4b62f88e9919a199'
                     'SKIP')
 
 package() {
