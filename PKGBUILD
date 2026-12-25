@@ -3,12 +3,12 @@
 pkgname=('verovio' 'python-verovio')
 pkgbase=verovio
 pkgver=6.5.0
-pkgrel=2
+pkgrel=3
 pkgdesc="A music notation engraving library"
 arch=(x86_64)
 url="https://www.verovio.org"
 license=('LGPL-3.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'python-build' 'python-installer' 'python-scikit-build-core' 'python-wheel' 'swig')
 source=("https://github.com/rism-digital/verovio/archive/version-$pkgver/$pkgname-$pkgver.tar.gz"
   resource-path.patch
@@ -67,7 +67,7 @@ package_verovio() {
 
 package_python-verovio() {
   pkgdesc="A music notation engraving library (Python bindings)"
-  depends=('verovio' 'gcc-libs' 'glibc' 'python')
+  depends=('verovio' 'glibc' 'libgcc' 'libstdc++' 'python')
   cd "$pkgbase-version-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
 
