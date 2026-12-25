@@ -4,7 +4,7 @@
 # Contributor: Adrian Perez de Castro <aperez@igalia.com>
 # Contributor: Antonin Décimo <antonin dot decimo at gmail dot com>
 pkgname=wlroots0.20-hidpi-xprop
-pkgver=0.20.2
+pkgver=0.20.3
 pkgrel=1
 license=(MIT)
 pkgdesc='Modular Wayland compositor library (stable, with patches)'
@@ -46,7 +46,7 @@ source=("${pkgname}::git+${url}#tag=${pkgver}"
         0001-xwayland-support-HiDPI-scale.patch
         0002-Fix-configure_notify-event.patch
         0003-Fix-size-hints-under-Xwayland-scaling.patch)
-sha512sums=('23901f66eb49a7fbc0dd41dafe54756c534249ddcca4e9d9563d9f711674d0d56a6ecc2ce86c192bcddc474876bf02cd3824d30f1d6a36db83f99eec660e59ad'
+sha512sums=('70d0b9a1fe5caddffdc3e5c08cd3356295736274fc9ef416033e9da81a72345f650ec8344d9874fca79c7cd7a960b462440c66b43db9b79159da49fef12ed9d4'
             'b055e51be19d3921811871dd6cbeb75d697a3b806c92c422017d96c6de4a23c477caa3d82e500ff1f6f75dfa6f28a4a3b522eff10c956742c2a8e59d686bc0c9'
             '423784601afa4266faf3bce669a9cd98aec6ef726595a71611408b8f698942b1738e40639b7ade9bc918485ee53152c2665e7b3928984e454b3130aadd7f6623'
             '4c98b79ee474464cfa6fd03020d6b41464945ebb65e55ac06485876b6cbff19496af9acd7ac399578699c55052728fbad89f6491b6af58b4b7d05966adee6099'
