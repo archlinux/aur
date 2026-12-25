@@ -2,12 +2,12 @@
 
 pkgname=zsign-bin
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast cross-platform iOS code signing tool — codesign alternative without Xcode/macOS"
 arch=('x86_64')
 url="https://github.com/zhlynn/zsign"
 license=('MIT')
-depends=('openssl' 'gcc-libs')
+depends=('openssl' 'libgcc' 'libstdc++')
 options=('!debug')
 provides=('zsign')
 conflicts=('zsign')
