@@ -1,6 +1,6 @@
 pkgbase = xfwl4-devel
 	pkgdesc = Wayland compositor for xfce4 (development snapshot)
-	pkgver = 4.21.3
+	pkgver = 4.21.4
 	pkgrel = 1
 	url = https://gitlab.xfce.org/xfce/xfwl4
 	arch = x86_64
@@ -28,9 +28,9 @@ pkgbase = xfwl4-devel
 	depends = xfce4-settings>=4.21.3
 	depends = xfdesktop>=4.21.0
 	depends = libxfce4windowing>=4.20.7
-	provides = xfwl4=4.21.3
+	provides = xfwl4=4.21.4
 	conflicts = xfwl4
-	source = https://archive.xfce.org/src/xfce/xfwl4/4.21/xfwl4-4.21.3.tar.xz
-	sha256sums = 96e204c421c7491978e3c2481677337d0476d7c35a7b218bbb536764d43a554a
+	source = https://archive.xfce.org/src/xfce/xfwl4/4.21/xfwl4-4.21.4.tar.xz
+	sha256sums = 5eff2e290bdc64cc3f657dc332bd7acf37a1cb2b5fccc98456653847b8532149
 
 pkgname = xfwl4-devel

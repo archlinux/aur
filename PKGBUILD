@@ -2,7 +2,7 @@
 
 _pkgname=xfwl4
 pkgname=${_pkgname}-devel
-pkgver=4.21.3
+pkgver=4.21.4
 pkgrel=1
 pkgdesc="Wayland compositor for xfce4 (development snapshot)"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -17,7 +17,7 @@ depends=('gtk3' 'xfconf>=4.21.2' 'libxfce4ui>=4.21.4' 'libdisplay-info' 'libdrm'
 depends+=('xfwm4' 'xfce4-settings>=4.21.3' 'xfdesktop>=4.21.0' 'libxfce4windowing>=4.20.7')
 makedepends=('cargo' 'rust' 'meson' 'gettext')
 source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('96e204c421c7491978e3c2481677337d0476d7c35a7b218bbb536764d43a554a')
+sha256sums=('5eff2e290bdc64cc3f657dc332bd7acf37a1cb2b5fccc98456653847b8532149')
 
 build() {
   local meson_options=(
