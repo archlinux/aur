@@ -1,6 +1,6 @@
 # Maintainer: Romain Bertrand <romaintb@noreply.codeberg.org>
 pkgname=fgj
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A command-line tool for working with Forgejo instances (including Codeberg.org)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://codeberg.org/romaintb/fgj/archive/v${pkgver}.tar.gz")
-sha256sums=('1033add9e8ce34c4545d7d9ceecee1cf0363ec108d6bbd76cee31d07e8429b58')
+sha256sums=('16767db25b739c3cf6c48e682e1e9e8c259ef779165ab4cacc96636b7f5eead0')
 
 prepare() {
   cd "${pkgname}"
