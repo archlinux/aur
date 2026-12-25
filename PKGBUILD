@@ -1,5 +1,5 @@
 pkgname=pass-gen
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Password generator written in rust."
 arch=('x86_64')
