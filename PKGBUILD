@@ -5,7 +5,7 @@
 # package installs the prebuilt binaries from the GitHub release tarball.
 
 pkgname=netkeep-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Linux desktop network flow authorization (daemon, CLI, GPUI tray) — prebuilt'
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=('netkeep')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/mohamadkhani/netkeep/releases/download/v${pkgver}/netkeep-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 # Checksum is injected by CI from the built tarball (real b2sum, not SKIP).
-b2sums_x86_64=('99ab422c896c08d3eccd6e7f52938f8c0628e1789af95394d6f9721d259d272bb04401cf077743195c0f2df8ad9cf4f2458f0c2345ed7115c383ab28a306a3ab')
+b2sums_x86_64=('db8ba3602a1a009b6a53f652744de9d57ad2e782cb6d35caeee6b475e437bef573687e802c34795573cdcc4a7e84fcd508a69578f973521a9c6c9b11bac63a1e')
 
 package() {
   install -Dm755 "$srcdir/netkeepd"     "$pkgdir/usr/bin/netkeepd"
