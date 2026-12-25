@@ -1,22 +1,27 @@
 pkgbase = quadrant-bin
-	pkgdesc = An easy way to manage your Minecraft modpacks, written in React and Rust. (Prebuilt version)
-	pkgver = 26.12.0
+	pkgdesc = An easy way to manage your Minecraft mods and modpacks. (Prebuilt version)
+	pkgver = 27.1.0
 	pkgrel = 1
 	url = https://usequadrant.dev/
 	arch = aarch64
 	arch = x86_64
 	license = MPL-2.0
-	depends = gtk3
-	depends = gdk-pixbuf2
-	depends = webkit2gtk-4.1
-	depends = libappindicator
-	depends = libsecret
-	provides = quadrant=26.12.0
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	depends = xdg-utils
+	optdepends = org.freedesktop.secrets: stay signed in to Quadrant ID
+	provides = quadrant=27.1.0
 	conflicts = quadrant
 	options = !strip
-	source_aarch64 = quadrant-26.12.0-aarch64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v26.12.0-stable/Quadrant-26.12.0-stable-1.aarch64.rpm
-	sha256sums_aarch64 = fc4688b75d9ff129c588bfb6f0679564bffe9a579c6d137c2e5a5e4896b32ee6
-	source_x86_64 = quadrant-26.12.0-x86_64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v26.12.0-stable/Quadrant-26.12.0-stable-1.x86_64.rpm
-	sha256sums_x86_64 = 5881ab4505dbb5e0a9fe8cd61807ecc21478010a0134006cfe550f3e3a379d67
+	options = !debug
+	source_aarch64 = quadrant-27.1.0-aarch64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.0-stable/Quadrant-27.1.0-stable-1.aarch64.rpm
+	sha256sums_aarch64 = 962b18838d515dd3efe64af8e606e66c72bedbbc4623d9e6a745ad8549d838c1
+	source_x86_64 = quadrant-27.1.0-x86_64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.0-stable/Quadrant-27.1.0-stable-1.x86_64.rpm
+	sha256sums_x86_64 = fab22793ce93568f7e1292aee0694e54ad1ae20757bc4267e80d240cec7f43ec
 
 pkgname = quadrant-bin
