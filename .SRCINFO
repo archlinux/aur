@@ -1,6 +1,6 @@
 pkgbase = streamworks-bin
 	pkgdesc = Streaming Hub local-first para desktop, web e operações
-	pkgver = 1.26.1
+	pkgver = 1.27.0
 	pkgrel = 1
 	url = https://github.com/bernardopg/streamworks
 	arch = x86_64
@@ -16,14 +16,14 @@ pkgbase = streamworks-bin
 	optdepends = ffmpeg: transcode e compatibilidade de codecs
 	optdepends = mpv: reprodução externa e fallback de diagnóstico
 	optdepends = tor: validação de listas por proxy Tor
-	provides = streamworks=1.26.1
-	provides = streamworks-hub=1.26.1
+	provides = streamworks=1.27.0
+	provides = streamworks-hub=1.27.0
 	conflicts = streamworks
 	conflicts = streamworks-hub
 	options = !strip
 	options = !debug
-	source = streamworks-1.26.1.AppImage::https://github.com/bernardopg/streamworks/releases/download/v1.26.1/StreamWorks-Hub-1.26.1-x86_64.AppImage
-	source = streamworks-1.26.1.AppImage.asc::https://github.com/bernardopg/streamworks/releases/download/v1.26.1/StreamWorks-Hub-1.26.1-x86_64.AppImage.asc
+	source = streamworks-1.27.0.AppImage::https://github.com/bernardopg/streamworks/releases/download/v1.27.0/StreamWorks-Hub-1.27.0-x86_64.AppImage
+	source = streamworks-1.27.0.AppImage.asc::https://github.com/bernardopg/streamworks/releases/download/v1.27.0/StreamWorks-Hub-1.27.0-x86_64.AppImage.asc
 	source = streamworks.desktop
 	source = LICENSE
 	source = streamworks-16.png
@@ -39,7 +39,7 @@ pkgbase = streamworks-bin
 	source = streamworks-256.png
 	source = streamworks-512.png
 	validpgpkeys = BAA02ADB0110F341143B612200142FAC7F3B52D9
-	sha256sums = 30bb8a2f1b06b9755951a02aebab54740a9940bc156e9858f4f3ad2750c72e0b
+	sha256sums = 594fbd5a42530aa199de4ee145a289ca31e06f9f2d066eca5dd472078b38c1bd
 	sha256sums = SKIP
 	sha256sums = 2d270b0d62a6e16c659dac39f80ac711d533a58ecc4261f54ec34fb3ddea0cd7
 	sha256sums = adb5560313a4503a634ac61dc73d397be6b3fa39603bc51ed0151dc36fdad943
