@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=glint-viewer-git
-pkgver=1.2.1.r0.g007aa19
+pkgver=1.3.0.r0.g9a24b87
 pkgrel=1
 pkgdesc='Minimal, fast image viewer with SVG support'
 arch=('x86_64')
@@ -16,10 +16,13 @@ optdepends=('ttf-font: text in SVG images'
 provides=('glint-viewer')
 # The AUR package "glint" is another program that also installs /usr/bin/glint.
 conflicts=('glint-viewer' 'glint')
-# framr has the code shared with markr. Cargo expects it next to glint.
+# framr has the code shared with markr, and confr the code for the config files.
+# Cargo expects both next to glint.
 source=("glint::git+$url.git"
-        "framr::git+${url%/*}/framr.git")
+        "framr::git+${url%/*}/framr.git"
+        "confr::git+${url%/*}/confr.git")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
