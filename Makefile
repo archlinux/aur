@@ -76,7 +76,7 @@ pre:
 
 # commit with version bump message
 commit:
-	$(eval VERSION := $(shell read -p "enter version (pkgver=$(VERSION)): " enter ; echo $${enter}))
+	$(eval VERSION := $(shell read -p "enter version (pkgver=$(VERSION)): " enter ; echo $${enter:-$(VERSION)}))
 	@echo "commit message: \"updating to v$(VERSION)\""
 
 	@echo -n "Are you sure? [Y/n] " && read ans && if [ $${ans:-'Y'} = 'Y' ]; then \
