@@ -5,7 +5,7 @@
 # dependency (see optdepends) - install only the ones you use. Many of those
 # live in the BlackArch or AUR repositories rather than the official ones.
 pkgname=raven-nest-mcp
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="MCP server exposing 22 security tools + Metasploit behind a safety-hardened interface"
 arch=('x86_64')
@@ -43,7 +43,7 @@ optdepends=(
   'metasploit: exploitation framework, powers the msf_* tools (off by default)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('399507604365efafc99b1003758c4b95ff1f8507320a95904efd2c0ceb014147')
+sha256sums=('b8966b3d88ca10e13aa300f7174b4513a9f8c00d15cc2ee317a6cf78d9aac663')
 
 prepare() {
   cd "$pkgname-$pkgver"
