@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 pkgname=leggio
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc="Sheet music viewer built for use at arm's length"
 arch=('any')
@@ -25,7 +25,7 @@ makedepends=()
 # auto-generated archive: the workflow publishes the checksum of this exact
 # file, so there is no ambiguity about which tarball the sum belongs to.
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('85f43bd4e34546f6460ad60e9c253c193a3f95bae053f5a9eed272d215d463fd')
+sha256sums=('e0caead65b1d6434d0b1ca7984e2798a20341c34e354ed130a934414b8023f75')
 
 package() {
   cd "$pkgname-$pkgver"
