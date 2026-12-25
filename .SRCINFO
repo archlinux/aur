@@ -1,6 +1,6 @@
 pkgbase = taxi-prijs
 	pkgdesc = Nederlandse taxi-prijscalculator met OpenStreetMap-routeplanner en Google Agenda-afspraakfunctie
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/vlaktaks/taxi-prijs
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = taxi-prijs
 	depends = libsoup3
 	depends = pango
 	depends = webkit2gtk-4.1
-	source = taxi-prijs-0.1.1.tar.gz::https://github.com/vlaktaks/taxi-prijs/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 119dd56020f9a6594f3431f80030fb782dc8bc84988d13b312bb7c3ae809a297
+	source = taxi-prijs-0.1.2.tar.gz::https://github.com/vlaktaks/taxi-prijs/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 6fd485bb5094d14636f6d2264f02a9494f8f16352e5f372686b07ad71e272a16
 
 pkgname = taxi-prijs
