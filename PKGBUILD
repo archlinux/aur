@@ -23,13 +23,13 @@ prepare() {
 build() {
 	cd "${pkgname}-${pkgver}"
 
-	cargo build --frozen --release
+	cargo build --frozen --release --target-dir target
 }
 
 check() {
 	cd "${pkgname}-${pkgver}"
 
-	cargo test --frozen --release
+	cargo test --frozen --release --target-dir target
 }
 
 package() {
