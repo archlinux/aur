@@ -2,13 +2,14 @@
 
 pkgname=brother-mfc-l3740cdw
 pkgver=3.5.1_1
-pkgrel=1
+pkgrel=2
 pkgdesc="LPR and CUPS driver for the Brother MFC-L3740CDW"
 arch=('x86_64')
 url="https://support.brother.com/g/b/producttop.aspx?c=eu_ot&lang=en&prod=mfcl3740cdw_eu"
 license=('LicenseRef-brother')
-depends=('cups' 'ghostscript' 'perl' 'glibc' 'gcc-libs' 'bash')
+depends=('cups' 'ghostscript' 'perl' 'glibc' 'libgcc' 'libstdc++' 'bash')
 optdepends=('brscan4: scanner support')
+options=('!debug')
 _pkgfilename="mfcl3740cdwpdrv-${pkgver/_/-}.i386.deb"
 source=("https://download.brother.com/welcome/dlf105760/${_pkgfilename}")
 sha256sums=('df07a84388c927d8767c89b42c2c96f7263c76fb86112236ebf8ac7668730596')
