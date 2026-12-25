@@ -5,12 +5,12 @@ _upstream_url=https://github.com/storytold/artcraft
 _distname=artcraft
 _tag_prefix=artcraft-v
 pkgver=0.41.1
-pkgrel=1
+pkgrel=2
 pkgdesc="ArtCraft Studio: IDE for interactive AI image and video creation (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url=https://github.com/storytold/artcraft
 license=('Apache-2.0' 'MIT')
-depends=('glibc' 'gcc-libs' 'hicolor-icon-theme' 'libxkbcommon' 'libxkbcommon-x11'
+depends=('glibc' 'libgcc' 'hicolor-icon-theme' 'libxkbcommon' 'libxkbcommon-x11'
          'vulkan-icd-loader' 'webkit2gtk-4.1' 'gtk3' 'openssl')
 optdepends=('alsa-lib: sound support'
             'pipewire-alsa: audio playback and recording via PipeWire'

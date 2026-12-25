@@ -1,14 +1,14 @@
 pkgbase = artcraft-bin
 	pkgdesc = ArtCraft Studio: IDE for interactive AI image and video creation (prebuilt binary)
 	pkgver = 0.41.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/storytold/artcraft
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = hicolor-icon-theme
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
