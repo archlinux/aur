@@ -1,6 +1,6 @@
 pkgbase = shuvarie-bin
 	pkgdesc = Blazingly fast AI coding TUI for chivalrous people (Binary)
-	pkgver = 0.6.7
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/shuvarie/shuvarie
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = shuvarie-bin
 	depends = glibc
 	provides = shuvarie
 	conflicts = shuvarie
-	source_x86_64 = shuvarie-x86_64-v0.6.7.tar.gz::https://github.com/shuvarie/shuvarie/releases/download/v0.6.7/shuvarie-0.6.7-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9ad0e09107796221a93c4072ff87e505e3ec317eda6c97647fd763d45ef2b69d
-	source_aarch64 = shuvarie-aarch64-v0.6.7.tar.gz::https://github.com/shuvarie/shuvarie/releases/download/v0.6.7/shuvarie-0.6.7-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d1651c22be8b7bbfe23f0418f37dc3eb8e6d0b07ab454747ce5eb5f4855c8f26
+	source_x86_64 = shuvarie-x86_64-v0.7.0.tar.gz::https://github.com/shuvarie/shuvarie/releases/download/v0.7.0/shuvarie-0.7.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 92e7dd77f4a57e822caad6d2534a8a0f973c93e4997cb6326daa77dd29273638
+	source_aarch64 = shuvarie-aarch64-v0.7.0.tar.gz::https://github.com/shuvarie/shuvarie/releases/download/v0.7.0/shuvarie-0.7.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d3a4a734fcda874383c1fd23fc6c793fff8db951f744c5604622e228be549a23
 
 pkgname = shuvarie-bin

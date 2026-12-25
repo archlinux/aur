@@ -1,7 +1,7 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=shuvarie-bin
-pkgver=0.6.7
+pkgver=0.7.0
 pkgrel=1
 epoch=
 pkgdesc="Blazingly fast AI coding TUI for chivalrous people (Binary)"
@@ -28,8 +28,8 @@ source_aarch64=(
     "shuvarie-aarch64-v${pkgver}.tar.gz::${_repourl}/releases/download/v${pkgver}/shuvarie-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 noextract=()
-sha256sums_x86_64=('9ad0e09107796221a93c4072ff87e505e3ec317eda6c97647fd763d45ef2b69d')
-sha256sums_aarch64=('d1651c22be8b7bbfe23f0418f37dc3eb8e6d0b07ab454747ce5eb5f4855c8f26')
+sha256sums_x86_64=('92e7dd77f4a57e822caad6d2534a8a0f973c93e4997cb6326daa77dd29273638')
+sha256sums_aarch64=('d3a4a734fcda874383c1fd23fc6c793fff8db951f744c5604622e228be549a23')
 validpgpkeys=()
 
 _dirname="shuvarie-$pkgver"
