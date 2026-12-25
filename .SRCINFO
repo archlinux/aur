@@ -1,27 +1,27 @@
 pkgbase = cuda-12.5
 	pkgdesc = NVIDIA's GPU programming toolkit
 	pkgver = 12.5.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://developer.nvidia.com/cuda-zone
 	install = cuda.install
 	arch = x86_64
 	license = custom:NVIDIA
 	depends = gcc-libs
-	depends = gcc
-	depends = opencl-nvidia
-	depends = nvidia-utils
+	depends = gcc13
+	depends = opencl-nvidia>=555.42
+	depends = nvidia-utils>=555.42
 	optdepends = gdb: for cuda-gdb
 	optdepends = java-runtime=8: for nsight and nvvp
 	provides = cuda-toolkit
 	provides = cuda-sdk
 	provides = cuda=12.5
 	conflicts = cuda
-	conflicts = cudnn
+	conflicts = cuda-13.0
 	replaces = cuda-toolkit
 	replaces = cuda-sdk
 	options = !strip
 	options = staticlibs
-	source = http://developer.download.nvidia.com/compute/cuda/12.5.0/local_installers/cuda_12.5.0_555.42.02_linux.run
+	source = https://developer.download.nvidia.com/compute/cuda/12.5.0/local_installers/cuda_12.5.0_555.42.02_linux.run
 	source = cuda.sh
 	source = cuda.conf
 	source = accinj64.pc

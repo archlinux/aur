@@ -1,24 +1,33 @@
 # Maintainer: Stephan Düsterhaupt <me at stephanduesterhaupt dot de>
 # Maintainer: Ivo Noack <ivo at insonic dot de>
+#
+# CUDA Toolkit 12.5 (side-by-side package, installs to /opt/cuda).
+# Local changes against the Arch "cuda" package:
+#   - host compiler pinned to gcc13 (NVCC_CCBIN in cuda.sh, bin/gcc and bin/g++ links)
+#   - noexcept(true) patch for sinpi/cospi/rsqrt (and float variants): current glibc
+#     declares these C23 math functions as non-throwing, CUDA 12.5 does not
+#   - pkg-config files installed with mode 0644
+#   - /usr/local/cuda link created via tmpfiles.d instead of the package payload
+# Build needs ~4 GB for the runfile plus a few GB extraction space in $srcdir.
 
 pkgname=cuda-12.5
 pkgver=12.5.0
 _driverver=555.42.02
 _reqdriverver=555.42
-pkgrel=4
+pkgrel=5
 pkgdesc="NVIDIA's GPU programming toolkit"
 arch=('x86_64')
 url="https://developer.nvidia.com/cuda-zone"
 license=('custom:NVIDIA')
-depends=('gcc-libs'  'gcc' 'opencl-nvidia' 'nvidia-utils')
-conflicts=('cuda' 'cudnn')
+depends=('gcc-libs' 'gcc13' "opencl-nvidia>=${_reqdriverver}" "nvidia-utils>=${_reqdriverver}")
+conflicts=('cuda' 'cuda-13.0')
 replaces=('cuda-toolkit' 'cuda-sdk')
 provides=('cuda-toolkit' 'cuda-sdk' 'cuda=12.5')
 optdepends=('gdb: for cuda-gdb'
             'java-runtime=8: for nsight and nvvp')
 options=(!strip staticlibs)
 install=cuda.install
-source=(http://developer.download.nvidia.com/compute/cuda/${pkgver}/local_installers/cuda_${pkgver}_${_driverver}_linux.run
+source=(https://developer.download.nvidia.com/compute/cuda/${pkgver}/local_installers/cuda_${pkgver}_${_driverver}_linux.run
         cuda.sh
         cuda.conf
         *.pc)
@@ -53,57 +62,66 @@ sha512sums=('84fa3ad278217a0fbea97d2d880f625e7e7074a12e98d50d664daaf8298d7d8dd7b
 
 prepare() {
   sh cuda_${pkgver}_${_driverver}_linux.run --target "${srcdir}" --noexec
+
+  # Match current glibc: it declares sinpi/cospi/rsqrt (and the float variants) with
+  # noexcept(true); CUDA 12.5 declares them without an exception specification.
+  # Patch every copy of math_functions.h in the extracted tree and fail if a function
+  # is not patched (the build must not produce a package that breaks nvcc).
+  _funcs='sinpi cospi sinpif cospif rsqrt rsqrtf'
+  _patched=0
+  for _mf in $(find "${srcdir}/builds" -type f -path '*/crt/math_functions.h'); do
+    sed -i -E 's/(__device_builtin__[[:space:]]+(double|float)[[:space:]]+(sinpi|cospi|sinpif|cospif|rsqrt|rsqrtf)\((double|float) x\));/\1 noexcept (true);/' "${_mf}"
+    for _f in ${_funcs}; do
+      grep -qE "[[:space:]]${_f}\((double|float) x\) noexcept \(true\);" "${_mf}"
+    done
+    _patched=$((_patched + 1))
+  done
+  [ "${_patched}" -ge 1 ]
 }
 
 package() {
   cd "${srcdir}/builds"
 
-  rm -r NVIDIA*.run bin
+  rm -rf NVIDIA*.run bin
   mkdir -p "${pkgdir}/opt/cuda/extras"
-  #mv cuda_samples "${pkgdir}/opt/cuda/samples"
   mv integration nsight_compute nsight_systems EULA.txt "${pkgdir}/opt/cuda"
-  # mv cuda_sanitizer_api/compute-sanitizer "${pkgdir}/opt/cuda/extras/compute-sanitizer"
-  # rmdir cuda_sanitizer_api
   for lib in *; do
     if [ -d "$lib" ]; then
       cp -r $lib/* "${pkgdir}/opt/cuda/"
     fi
   done
 
-  # Define compilers for CUDA to use.
-  # This allows us to use older versions of GCC if we have to.
-  ln -s /usr/bin/gcc "${pkgdir}/opt/cuda/bin/gcc"
-  ln -s /usr/bin/g++ "${pkgdir}/opt/cuda/bin/g++"
+  # Host compiler: CUDA 12.5 supports GCC 6.x - 13.2. nvcc picks these up from its
+  # own bin directory; NVCC_CCBIN (appended to cuda.sh below) points to the same compiler.
+  ln -s /usr/bin/gcc-13 "${pkgdir}/opt/cuda/bin/gcc"
+  ln -s /usr/bin/g++-13 "${pkgdir}/opt/cuda/bin/g++"
 
   # Install profile and ld.so.config files
   install -Dm755 "${srcdir}/cuda.sh" "${pkgdir}/etc/profile.d/cuda.sh"
+  printf '\nexport NVCC_CCBIN=/usr/bin/g++-13\n' >> "${pkgdir}/etc/profile.d/cuda.sh"
   install -Dm644 "${srcdir}/cuda.conf" "${pkgdir}/etc/ld.so.conf.d/cuda.conf"
 
-  # Install pkgconfig files
-  mkdir -p "$pkgdir"/usr/lib/pkgconfig
-  cp "${srcdir}"/*.pc "${pkgdir}"/usr/lib/pkgconfig
+  # Install pkgconfig files (explicit mode: sources may be 0640 due to umask)
+  install -dm755 "${pkgdir}/usr/lib/pkgconfig"
+  install -m644 "${srcdir}"/*.pc "${pkgdir}/usr/lib/pkgconfig/"
 
   mkdir -p "${pkgdir}/usr/share/licenses/${pkgname}"
   ln -s /opt/cuda/doc/pdf/EULA.pdf "${pkgdir}/usr/share/licenses/${pkgname}/EULA.pdf"
-
-  # Allow newer compilers to work. This is not officially supported in the Arch package but
-  # if users want to try, let them try.
-  # See https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#system-requirements
-  # for official requirements
-  sed -i "/.*unsupported GNU version.*/d" "${pkgdir}"/opt/cuda/targets/x86_64-linux/include/crt/host_config.h
-  sed -i "/.*unsupported clang version.*/d" "${pkgdir}"/opt/cuda/targets/x86_64-linux/include/crt/host_config.h
 
   # Fix Makefile paths to CUDA
   for f in $(find "$pkgdir"/opt/cuda -name Makefile); do
     sed -i "s|/usr/local/cuda|/opt/cuda|g" "$f"
   done
 
-  # As this was ported from the cuda arch package version 11.1 I'm not sure what to do with it
-  # didn't had any issues so far on my experiments
+  # pacman handles removal; the runfile uninstaller is of no use in the package
+  rm -f "${pkgdir}/opt/cuda/bin/cuda-uninstaller" "${pkgdir}/opt/cuda/bin/.uninstall_manifest_do_not_delete.txt"
 
-  # NVIDIA has trouble with counting and numbering 
-  # as well as the elusive concept of a SONAME so...
-  # ln -s /opt/cuda/targets/x86_64-linux/lib/libcudart.so.11.1.74 "${pkgdir}/opt/cuda/targets/x86_64-linux/lib/libcudart.so.11.1"
+  # Create /usr/local/cuda via systemd-tmpfiles instead of shipping it in the package:
+  # /usr/local is reserved for local admin use, and 'L' never overwrites an existing
+  # path, so pre-existing links or directories cause no file conflict.
+  install -dm755 "${pkgdir}/usr/lib/tmpfiles.d"
+  printf '%s\n' 'L /usr/local/cuda - - - - /opt/cuda' \
+    > "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
 }
 
 # vim:set ts=2 sw=2 et:
