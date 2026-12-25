@@ -1,6 +1,6 @@
 pkgbase = whichllm
 	pkgdesc = Auto-detect your hardware and rank local LLMs by what actually fits and performs best
-	pkgver = 0.6.10
+	pkgver = 0.6.11
 	pkgrel = 1
 	url = https://github.com/Andyyyy64/whichllm
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = whichllm
 	depends = python-dbgpu
 	optdepends = python-nvidia-ml-py: NVIDIA GPU detection via NVML (pulls in nvidia-utils)
 	conflicts = whichllm-git
-	source = whichllm-0.6.10.tar.gz::https://github.com/Andyyyy64/whichllm/archive/refs/tags/v0.6.10.tar.gz
-	sha256sums = c84645cfbf164abc6e1cd7f3ed062ad3e7340660b4ab381470c058c726517e23
+	source = whichllm-0.6.11.tar.gz::https://github.com/Andyyyy64/whichllm/archive/refs/tags/v0.6.11.tar.gz
+	sha256sums = f2ff7451faee1e05b7b7cc997bb3760fe84bbe0a68ff4922ad21ce355e865944
 
 pkgname = whichllm
