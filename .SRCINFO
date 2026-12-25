@@ -1,6 +1,6 @@
 pkgbase = cfait-git
 	pkgdesc = Powerful, fast and elegant task / TODO manager. (GUI & TUI, CalDAV & local, git version)
-	pkgver = 2592.8ca2655b.1.2.1
+	pkgver = 2718.39e4540b.1.2.3
 	pkgrel = 1
 	url = https://github.com/trougnouf/cfait
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = cfait-git
 	makedepends = cargo
 	makedepends = pkgconf
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = fontconfig
 	depends = libxkbcommon

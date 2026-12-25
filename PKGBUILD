@@ -1,14 +1,14 @@
 # Maintainer: Benoit Brummer (Trougnouf) <trougnouf@gmail.com>
 pkgname=cfait-git
 _pkgname=cfait
-pkgver=2592.8ca2655b.1.2.1
+pkgver=2718.39e4540b.1.2.3
 pkgrel=1
 pkgdesc="Powerful, fast and elegant task / TODO manager. (GUI & TUI, CalDAV & local, git version)"
 arch=('x86_64')
 url="https://github.com/trougnouf/cfait"
 license=('GPL-3.0-or-later')
 depends=(
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'fontconfig'        # Required by the GUI for system font discovery
     'libxkbcommon'      # Required by the GUI for keyboard handling (especially on Wayland)
