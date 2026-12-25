@@ -3,14 +3,14 @@
 _name=smithy-aws-checksums
 pkgname=python-$_name
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Checksum algorithms for Smithy tooling, with native acceleration.'
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/smithy-lang/smithy-python'
 url="$_repo/tree/develop/packages/$_name"
 license=('Apache-2.0')
 depends=('python'
-         'gcc-libs'
+         'libgcc'
          'glibc')
 makedepends=('python-maturin'
              'python-build'
