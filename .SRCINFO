@@ -1,6 +1,6 @@
 pkgbase = lactea
 	pkgdesc = MilkDrop 2 / 3 and projectM-compatible music visualizer on wgpu, with C library
-	pkgver = 0.3.8
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/M0Rf30/lactea
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = lactea
 	optdepends = pipewire-pulse: capture of the default sink monitor ("what you hear")
 	conflicts = lactea-bin
 	options = !lto
-	source = lactea-0.3.8.tar.gz::https://github.com/M0Rf30/lactea/archive/refs/tags/v0.3.8.tar.gz
-	sha256sums = 65e1b92201bc29102c5416b0905e0aeabaae5a153c10d2c8ca3c544825454050
+	source = lactea-0.4.0.tar.gz::https://github.com/M0Rf30/lactea/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 7c5e18173f8555310bc03d05ebe3167db7ad88537c9b3d62a8d88c1963a46ebf
 
 pkgname = lactea
