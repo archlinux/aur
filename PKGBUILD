@@ -2,14 +2,15 @@
 # Maintainer: LimesKey <arch@limeskey.com>
 # Contributor: luohoa97 <luohoa97@users.noreply.github.com>
 #
-# Builds a tagged release. cordial-git builds the tip of main, and everything
-# not about which commit gets built should stay identical between the two.
+# Builds a tagged release. cordial-git builds the tip of main; its header lists
+# what differs on purpose, and everything else not about which commit gets built
+# should stay identical between the two.
 #
 # .github/workflows/release.yml runs makepkg on this file for every tag and
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.37.2
+pkgver=0.37.3
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -95,7 +96,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('a1ccbeba317262e7b97a240b346ea131af5ac7038c8c2eef139a60915b33bb21'
+sha256sums=('002b453b86716124876537a45190438d694eb6862b5d10d0047982cdd8ea3e4b'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
@@ -138,6 +139,9 @@ build() {
   export CARGO_TARGET_DIR=target
   export CC=clang CXX=clang++
   cargo build --frozen --release --features "$_features"
+  # package() ships these copies: check() builds into the same target/release
+  # and can relink the binaries there.
+  install -Dm755 -t "$srcdir/bin" target/release/cordial-{shell,run,rosemary,session}
 }
 
 check() {
@@ -145,13 +149,13 @@ check() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   export CC=clang CXX=clang++
-  # Not --release: that relinks target/release/cordial-*, which package() then
-  # ships in place of what build() made.
+  # The config makes the tests reuse the dependencies and the C++ build()
+  # compiled. Plain --release and the debug profile both cost far more.
   #
   # The skipped tests depend on the builder's session, not on the package. The
   # two secrets tests write to the login keyring of whoever runs makepkg, and
   # the deep_link one needs gvfs and a session bus.
-  cargo test --frozen --workspace --features "$_features" -- \
+  cargo --config packaging/check.toml test --frozen --release --workspace --features "$_features" -- \
     --skip secrets::tests::a_session_survives_the_round_trip_through_the_service \
     --skip secrets::tests::a_plaintext_store_is_adopted_and_destroyed \
     --skip deep_link::tests::gio_reshapes_a_roblox_link
@@ -162,13 +166,13 @@ package() {
 
   # Without the webview features the build still succeeds, and account settings
   # silently do nothing.
-  readelf -d target/release/cordial-run | grep -q webkit || {
+  readelf -d "$srcdir/bin/cordial-run" | grep -q webkit || {
     echo "cordial-run is not linked to WebKitGTK" >&2
     return 1
   }
 
   # The shell looks for the other three beside itself.
-  install -Dm755 -t "$pkgdir/usr/bin" target/release/cordial-{shell,run,rosemary,session}
+  install -Dm755 -t "$pkgdir/usr/bin" "$srcdir"/bin/cordial-{shell,run,rosemary,session}
   ln -s cordial-shell "$pkgdir/usr/bin/cordial"
 
   local manifest plugin

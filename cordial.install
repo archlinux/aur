@@ -2,7 +2,7 @@ post_install() {
   cat <<'MSG'
 Cordial ships no Roblox build. On first run it offers to download Roblox's
 Android build from a third-party mirror, and installs it only if Roblox's own
-certificate signed it. Settings > Roblox can use an APK you already have.
+certificate signed it. Settings > Version can use an APK you already have.
 
 Start it with `cordial`, or from your application list.
 Known problems: https://github.com/luohoa97/cordial#status
