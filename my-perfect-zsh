@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Bootstrap installer for My Perfect ZSH.
+#
+# A package cannot own a self-updating, user-writable Zsh checkout, so the
+# distro packages install this launcher instead. It clones the matching release
+# tag into the XDG data directory and hands over to the repository installer.
+set -euo pipefail
+
+VERSION=0.1.23
+DEFAULT_URL='https://github.com/GFardad/my-perfect-zsh.git'
+
+usage() {
+  cat <<'EOF'
+Usage: my-perfect-zsh [install] [installer options]
+
+Clone the tagged release into ${XDG_DATA_HOME:-~/.local/share}/my-perfect-zsh
+and run its installer. Installer options such as --dry-run, --yes,
+--migration keep, or --no-system-deps pass through unchanged.
+
+Environment:
+  MY_PERFECT_ZSH_DIR      checkout location (default: the XDG data directory)
+  MY_PERFECT_ZSH_URL      clone URL (default: the GitHub repository)
+  MY_PERFECT_ZSH_VERSION  release tag to install (default: this package)
+
+Options:
+  -h, --help      show this help
+  --version       print the packaged version
+EOF
+}
+
+die() {
+  printf 'my-perfect-zsh: %s\n' "$*" >&2
+  exit 1
+}
+
+warn() {
+  printf 'my-perfect-zsh: warning: %s\n' "$*" >&2
+}
+
+command=${1:-install}
+case "$command" in
+  -h|--help|help)
+    usage
+    exit 0
+    ;;
+  --version|-V)
+    printf '%s\n' "$VERSION"
+    exit 0
+    ;;
+  install)
+    if (($#)); then
+      shift
+    fi
+    ;;
+  -*)
+    : # A leading installer option; pass every argument through unchanged.
+    ;;
+  *)
+    die "unknown command: $command (try --help)"
+    ;;
+esac
+
+url=${MY_PERFECT_ZSH_URL:-$DEFAULT_URL}
+version=${MY_PERFECT_ZSH_VERSION:-$VERSION}
+data_home=${XDG_DATA_HOME:-}
+[[ "$data_home" == /* ]] || data_home=${HOME:?HOME is not set}/.local/share
+destination=${MY_PERFECT_ZSH_DIR:-$data_home/my-perfect-zsh}
+
+if [[ -d "$destination/.git" ]]; then
+  current=$(git -C "$destination" rev-parse --verify 'HEAD^{commit}' 2>/dev/null) ||
+    die "$destination is not a usable git checkout"
+  target=$(git -C "$destination" rev-parse --verify "refs/tags/v$version^{commit}" 2>/dev/null || true)
+  if [[ -z "$target" ]]; then
+    if git -C "$destination" fetch --quiet --depth 1 origin \
+      "refs/tags/v$version:refs/tags/v$version" 2>/dev/null; then
+      target=$(git -C "$destination" rev-parse --verify "refs/tags/v$version^{commit}" 2>/dev/null || true)
+    fi
+  fi
+  if [[ -z "$target" ]]; then
+    warn "tag v$version is unavailable; keeping the existing checkout"
+  elif [[ "$current" != "$target" ]]; then
+    if [[ -n "$(git -C "$destination" status --porcelain --untracked-files=no)" ]]; then
+      warn "$destination has local changes; not switching to v$version"
+    elif ! git -C "$destination" checkout --quiet --detach "refs/tags/v$version"; then
+      warn "could not switch $destination to v$version"
+    fi
+  fi
+elif [[ -e "$destination" || -L "$destination" ]]; then
+  die "$destination exists but is not a git checkout"
+else
+  parent=$(dirname -- "$destination")
+  mkdir -p -- "$parent"
+  staging=$(mktemp -d "$parent/.my-perfect-zsh.clone.XXXXXX") ||
+    die "cannot create a staging directory in $parent"
+  if ! git clone --quiet --depth 1 --branch "v$version" "$url" "$staging"; then
+    rm -rf -- "$staging"
+    die "cannot clone v$version from $url"
+  fi
+  # The destination may have appeared while cloning; never merge into it.
+  if [[ -e "$destination" || -L "$destination" ]]; then
+    rm -rf -- "$staging"
+    die "$destination exists but is not a git checkout"
+  fi
+  if ! mv -T -- "$staging" "$destination"; then
+    rm -rf -- "$staging"
+    die "cannot move the checkout to $destination"
+  fi
+fi
+
+exec "$destination/scripts/installer" "$@"
