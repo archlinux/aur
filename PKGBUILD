@@ -1,8 +1,8 @@
 # Maintainer: Antony Kellermann <antony@aokellermann.dev>
 
 pkgname=sway-scratch
-pkgver=0.2.1
-pkgrel=3
+pkgver=0.2.2
+pkgrel=1
 pkgdesc='Automatically starting named scratchpads for sway'
 arch=('x86_64')
 url='https://github.com/aokellermann/sway-scratch'
@@ -12,7 +12,7 @@ makedepends=(cargo)
 optdepends=('sway: sway support'
             'i3-wm: i3 support')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('b20c7530f9b885141054fcdaf195d61013748597d7f3f5aeae0be8aac62a9d51f9c6f9efd1dbd2bef95319530314b1083cc90ac7d70fd02f8ac7cc9b09fef989')
+b2sums=('c5587ba74d5edf9651ad8548f1325672f0ee2d1a7caef521d508f594dcd81571dd250e937d0e829b234fad51380f0c1e5816924f751e42ed32067cf69a1d9943')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
