@@ -1,11 +1,12 @@
 pkgbase = aiksaurus
 	pkgdesc = A cross-platform, open-source thesaurus
 	pkgver = 1.2.1
-	pkgrel = 10
+	pkgrel = 11
 	url = http://aiksaurus.sourceforge.net/
 	arch = x86_64
 	license = GPL
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	source = https://downloads.sourceforge.net/aiksaurus/aiksaurus-1.2.1.tar.gz
 	source = aiksaurus-gcc44.patch
 	source = format-security.patch
