@@ -1,26 +1,39 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 pkgname=ripencli
-pkgver=1.6.0
+pkgver=2.1.3
 pkgrel=1
-pkgdesc="Update npm, pnpm, yarn, and bun dependencies interactively from your terminal."
-arch=('any')
+pkgdesc="Interactive dependency updater for npm, pnpm, yarn, and bun"
+arch=('x86_64' 'aarch64')
 url="https://ripencli.vercel.app/"
 license=('LGPL-2.1-or-later')
-depends=(nodejs)
-makedepends=(npm jq)
-conflicts=('nodejs-ripencli')
-provides=('nodejs-ripencli')
-source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('93a898db1f893b2aa9d9d1e026765b1e421fb6c6ec270b25dd9710d033d2aa0f')
+depends=('glibc' 'libgcc')
+makedepends=(cargo)
+provides=('ripen')
+conflicts=('ripen')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.crate::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
+sha256sums=('66b7cc71213b26a11705393823648b3aeea4ee77bc5774cc01de247398685074')
+
+prepare() {
+	cd "$pkgname-$pkgver"
+
+	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+	cd "$pkgname-$pkgver"
+
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	export CARGO_PROFILE_RELEASE_LTO=false
+
+	cargo build --frozen --release --all-features
+}
 
 package() {
-    npm install -g --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
+	cd "$pkgname-$pkgver"
 
-    find "$pkgdir" -type f -name package.json -print0 | xargs -0 sed -i "/_where/d"
-
-    local pkgjson="$pkgdir/usr/lib/node_modules/$pkgname/package.json"
-    local tmppackage="$(mktemp)"
-    jq '.|=with_entries(select(.key|test("_.+")|not))' "$pkgjson" > "$tmppackage"
-    mv "$tmppackage" "$pkgjson"
-    chmod 644 "$pkgjson"
+	install -Dm755 "target/release/ripen" -t "$pkgdir/usr/bin/"
+	install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
