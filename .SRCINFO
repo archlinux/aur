@@ -1,6 +1,6 @@
 pkgbase = concurtui-bin
 	pkgdesc = Run several commands in parallel and switch between their output in a TUI
-	pkgver = 1.0.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/protibimbok/concurtui
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = concurtui-bin
 	license = MIT
 	provides = concurtui
 	conflicts = concurtui
-	source_x86_64 = concurtui_linux_amd64-1.0.0.tar.gz::https://github.com/protibimbok/concurtui/releases/download/v1.0.0/concurtui_linux_amd64.tar.gz
-	sha256sums_x86_64 = 1bac2fec7811f7cc133e15dc1185dcc683e581821618eda573085b9c95ba0b88
-	source_aarch64 = concurtui_linux_arm64-1.0.0.tar.gz::https://github.com/protibimbok/concurtui/releases/download/v1.0.0/concurtui_linux_arm64.tar.gz
-	sha256sums_aarch64 = 420023c0f681e158638f4e413f55904594c7cf0ca6e9c5a1f8d300a79a2d2f48
+	source_x86_64 = concurtui_linux_amd64-2.0.0.tar.gz::https://github.com/protibimbok/concurtui/releases/download/v2.0.0/concurtui_linux_amd64.tar.gz
+	sha256sums_x86_64 = 285aa821b006650621d75c4f626601eb6fcc54efd818cfb885f3128b075e5da2
+	source_aarch64 = concurtui_linux_arm64-2.0.0.tar.gz::https://github.com/protibimbok/concurtui/releases/download/v2.0.0/concurtui_linux_arm64.tar.gz
+	sha256sums_aarch64 = a80a61fcc33b22c0a8ce90ee99966b658e211f270233b8526f8915c11e3540d4
 
 pkgname = concurtui-bin
