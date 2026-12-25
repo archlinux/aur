@@ -1,7 +1,7 @@
 # Maintainer: Maxr1998 <aur@maxr1998.de>
 _pkgname=finamp
 pkgname=finamp-bin
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="An open source Jellyfin music player"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ depends=('gtk3' 'pango' 'libmpv.so')
 provides=('finamp')
 conflicts=('finamp')
 source_x86_64=("$url/releases/download/${pkgver//_/-}/finamp-${pkgver//_/-}-linux-x64.tar.gz")
-sha256sums_x86_64=('de9e5fc0e80ca0dc7d8688b4ca96a42b801d242d0a1ab8ad142dd1fb68166f43')
-sha256sums_aarch64=('05f488d204125a7423c1a1549eafb04523898e54b8ef203c2c01816e1779ad0e')
+sha256sums_x86_64=('4dfbb96f5ecc748c76ca0c84a83d2fef3e64f3635663269d86bf62334216e0e3')
+sha256sums_aarch64=('2d0da6d8861c85c8f74959d4084d2f16dc35db6c1c680f93af87abe73a3a90dc')
 source_aarch64=("$url/releases/download/${pkgver//_/-}/finamp-${pkgver//_/-}-linux-arm64.tar.gz")
 
 package() {
