@@ -83,7 +83,7 @@ mkdir -p "$data"
 chmod 700 "$data"
 exec 8> "$data/session.lock" 9> "$data/setup.lock"
 flock 9  # one start at a time
-command=("$wine" 'C:\Program Files (x86)\WXWork\WXWork.exe' --disable-features=TSFImeSupport "$@")
+command=("$wine" 'C:\Program Files (x86)\WXWork\WXWork.exe' "$@")
 
 if ! flock -n 8; then
   # Already running: the second instance hands over to the first one.

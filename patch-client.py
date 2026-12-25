@@ -16,7 +16,7 @@ def only(matches, what):
     return matches[0]
 
 
-def cef(image):
+def cef_pages(image):
     """Accept copy-on-write pages.
 
     V8 makes a page read-only and insists that it was PAGE_READWRITE (4) before. When Wine shares one copy of libcef.dll
@@ -33,6 +33,28 @@ def cef(image):
     match = only(filter(aborts, re.finditer(rb'\x83\xbd(....)\x04\x0f\x85(....)', image, re.S)), 'libcef.dll')
     # test byte [ebp+x],12; je abort -- the same length, so the jump distance stays the same
     image[match.start():match.end()] = b'\xf6\x85' + match[1] + b'\x0c\x0f\x84' + match[2]
+
+
+def cef_input(image):
+    """Let Chromium talk to input methods through IMM32 instead of the Text Services Framework (TSF).
+
+    Wine's TSF does not pass on where the caret is, so the candidate window stayed in the corner of the window. The option
+    --disable-features=TSFImeSupport does not reach the web pages: WXWorkWeb.exe replaces it with a list of its own.
+    """
+    name = only(re.finditer(rb'\0TSFImeSupport\0', image), 'libcef.dll, TSF').start() + 1
+    pe, = struct.unpack_from('<I', image, 0x3c)
+    count, = struct.unpack_from('<H', image, pe + 6)
+    base, = struct.unpack_from('<I', image, pe + 52)
+    first = pe + 24 + struct.unpack_from('<H', image, pe + 20)[0]
+    for header in range(first, first + 40 * count, 40):
+        _, address, raw_size, raw = struct.unpack_from('<IIII', image, header + 8)
+        if raw <= name < raw + raw_size:
+            break
+    else:
+        sys.exit('libcef.dll: TSFImeSupport is outside of all sections')
+    # base::Feature: name, default state (1 = enabled), cached value
+    feature = struct.pack('<III', base + address + name - raw, 1, 0)
+    image[only(re.finditer(re.escape(feature), image), 'libcef.dll, TSF').start() + 4] = 0
 
 
 def wemail(image):
@@ -66,10 +88,11 @@ def qwindows(image):
 if __name__ == '__main__':
     client = Path(sys.argv[1])
     results = {}
-    for name, change in (('compatible_web/libcef.dll', cef), ('wemail/WeMail.exe', wemail),
-                         ('wemail/platforms/qwindows.dll', qwindows)):
+    for name, changes in (('compatible_web/libcef.dll', (cef_pages, cef_input)), ('wemail/WeMail.exe', (wemail,)),
+                          ('wemail/platforms/qwindows.dll', (qwindows,))):
         results[client / name] = image = bytearray((client / name).read_bytes())
-        change(image)
+        for change in changes:
+            change(image)
     for path, image in results.items():
         path.write_bytes(image)
         print('patched', path.name)
