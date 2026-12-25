@@ -5,12 +5,12 @@
 
 pkgname=grantlee
 pkgver=5.3.1
-pkgrel=4
+pkgrel=5
 pkgdesc='A string template engine based on the Django template system and written in Qt'
 arch=(x86_64)
 url='https://github.com/steveire/grantlee'
 license=(LGPL-2.1-or-later)
-depends=(gcc-libs
+depends=(libgcc libstdc++
          glibc
          qt5-base
          qt5-declarative)
