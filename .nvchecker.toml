@@ -1,0 +1,6 @@
+[openocd-esp32]
+source = "git"
+git = "https://github.com/espressif/openocd-esp32.git"
+include_regex = 'v[0-9.]+-esp32-[0-9]+'
+from_pattern = '-'
+to_pattern = '_'

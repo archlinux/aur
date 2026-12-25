@@ -11,7 +11,7 @@
 # Contributor: Samuel Tardieu <sam@rfc1149.net>
 
 pkgname=openocd-esp32
-_pkgver=v0.12.0-esp32-20260831
+_pkgver=v0.12.0-esp32-20261216
 pkgver="${_pkgver//-/_}"
 pkgrel=1
 pkgdesc='Fork of OpenOCD that has ESP32 support'
@@ -22,7 +22,7 @@ depends=('libftdi' 'libftdi-compat' 'libusb' 'libusb-compat' 'hidapi' 'jimtcl')
 makedepends=('git' 'automake>=1.11' 'autoconf' 'libtool' 'tcl')
 options=(!strip)
 source=("$pkgname-$pkgver::git+https://github.com/espressif/openocd-esp32.git#tag=${pkgver//_/-}")
-sha256sums=('db8e8ceebcbd0295fce9a6821c53af17f8df59ae2a7c6f99487904c932e59598')
+sha256sums=('cf64337002a06fc433bebab44bf5f6f80fbc9feda2aefb2899f9c9b3bc277ef4')
 
 pkgver() {
   cd "$srcdir/$pkgname-$pkgver"

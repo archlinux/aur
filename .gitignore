@@ -1,4 +1,6 @@
-src
-pkg
-*.log
-openocd-esp32-v*
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!PKGBUILD
