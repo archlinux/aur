@@ -22,7 +22,7 @@ pkgrel=1
 # pkgrel of the upstream release asset - part of its file name, and it moves
 # independently of this package's own pkgrel.
 _pkgrel=1
-pkgdesc='Capture, annotate, record and share your screen on Linux Wayland (binary release)'
+pkgdesc='Screenshot tool and screen recorder with annotations, OCR and uploads, for Wayland and X11 (binary release)'
 arch=('x86_64')
 url='https://github.com/unisic/unisic'
 license=('GPL-3.0-or-later' 'CC-BY-4.0' 'Unicode-3.0' 'Apache-2.0')
