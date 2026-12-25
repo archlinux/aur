@@ -2,8 +2,8 @@
 # Warn when a system library update has left KeeperFX unable to start.
 #
 # Most of the engine's libraries are declared in the PKGBUILD as sonames, so
-# pacman refuses an ABI-breaking upgrade before it can happen. Six of them --
-# sdl3, sdl3_mixer, sdl3_image, luajit, minizip, libnatpmp -- publish no soname
+# pacman refuses an ABI-breaking upgrade before it can happen. Five of them --
+# sdl3, sdl3_image, luajit, minizip, libnatpmp -- publish no soname
 # in provides= at all, and the launcher's Qt and OpenSSL are named the same
 # way, so for those there is nothing for pacman to compare and nothing to
 # refuse.

@@ -21,7 +21,6 @@
 Operation = Upgrade
 Type = Package
 Target = sdl3
-Target = sdl3_mixer
 Target = sdl3_image
 Target = luajit
 Target = minizip

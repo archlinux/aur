@@ -9,18 +9,12 @@
 #
 # _tag and pkgver are bumped by .github/workflows/publish-aur.yml when a release
 # is published. pkgver is the tag without the leading "v" and the "-alpha" suffix.
-_tag=v1.4.0.6109
+_tag=v1.4.0.6331
 # The launcher is a separate repository with no tags, so it is pinned by commit.
-_launcher_commit=fe26dac2ba8490602cb303e1c852307d37cbe82a
+_launcher_commit=2a267fede2a50bfabcdcaac4ad65272ddaad87c2
 pkgbase=keeperfx-tux
 pkgname=('keeperfx-tux' 'keeperfx-tux-data' 'keeperfx-tux-launcher')
-pkgver=1.4.0.6109
-# rel 2 (1.4.0.6103): build against Arch's own libcurl. Arch moved to OpenSSL 4
-# on 2026-11-10, and the prebuilt static libcurl linux.mk fetches calls the ENGINE
-# API that OpenSSL 4 removed, so the engine stopped linking and the package
-# stopped building. keeperfx-tux-system-curl.patch gives this tag's linux.mk the
-# SYSTEM_CURL switch later tags carry; the game itself is unchanged.
-#
+pkgver=1.4.0.6331
 # rel 4: ship the pacman hook that reports a library break the soname
 # dependencies below cannot catch, and pick up the launcher fix that stops a
 # crash report carrying a log the failing run never wrote.
@@ -50,7 +44,7 @@ license=('GPL-2.0-or-later')
 # left in the tree are comments.
 makedepends=('git' 'python' 'curl' 'p7zip'
              # engine
-             'sdl3' 'sdl3_mixer' 'sdl3_image'
+             'sdl3' 'sdl3_image'
              'ffmpeg' 'openal' 'luajit' 'libspng' 'minizip' 'zlib'
              # libcurl comes from 'curl' above: the engine links the system's
              # (SYSTEM_CURL=1 below), which also brings the OpenSSL it uses
@@ -76,23 +70,21 @@ source=(
   'keeperfx-tux-stash.hook'
   'keeperfx-tux-unstash.hook'
   'keeperfx-tux-previous.sh'
-  'keeperfx-tux-system-curl.patch'
 )
 noextract=("keeperfx-tux-${pkgver}-full.7z")
 sha256sums=(
   'SKIP'
-  '7e55af2bf160c43b9ab6b15c2bb3c57943d3145fac5fed7a846dcbab0cedb8d8'
+  '3197973fc2beeb7e21c44dea9a208b9ac5cba4799552267a022c3eb4662a7b2d'
   'SKIP'
   '57f83c03c54dbc76535e22cc051811875bd572fdbc6e0457e9b63df92afe1de3'
   '72d72a8e7c1221208eed0622a6e323399ba8cb139ab8840d620ef2697623a1b4'
   '504b74bdcd4fe3085bcd9f74e43e4cf67c562325d8f7c37fc1e5a04da745f960'
-  'ee2fc0f5b3d81dd55efe7d2aef6c4d67d18baff794114e3d6e334171842601eb'
-  '37e0fcb5b46aa0b178380ea8f36aa62485b75b5425c1932c7ada7f4101efc870'
+  '58029ff86cc9a7ca16a5f822c11d32b0e466ad372cb0f3792eacfe7eaf4a712d'
+  'bf48c7c6d42b6d273cad1e0015ec60f44c6cd896372fc9e97a64773ae14c44de'
   '8ec4213ccaf290f309ac6a4a0c9036531256b1db6239cb0f571062a1a2cf51e6'
   'fa54e53295a854ef148ef34b9f369c44caeaa6d2c72ce45c7111668ae79fc3d8'
   '34594e360bcf608a99cce2b531df11f41ec6d0e650c91bd637b9ce73034fa6dc'
   'a300b1debacad0a8ddf92fc4c0ad6b297c4d7d1f82f3f0b8e9a65ec78f0d6af3'
-  '6a7b0789188562bdcb33ec9c473cbfa721592741668a27bead56c4cb6c7b48f9'
 )
 
 # Data trees taken from the release archive. It also contains the engine binary,
@@ -102,11 +94,6 @@ _data_trees=(data sound ldata campgns levels lang fxdata creatrs mods music mult
 
 prepare() {
   cd "${srcdir}/${pkgbase}"
-  # The SYSTEM_CURL switch (see build()), which this tag's linux.mk predates.
-  # Guarded so a second prepare() over the same tree (makepkg -e) does not fail.
-  if ! grep -q 'SYSTEM_CURL' linux.mk; then
-    patch -Np1 -i "${srcdir}/keeperfx-tux-system-curl.patch"
-  fi
   # These three deps are fetched by the makefile rather than vendored. Doing it in
   # prepare() keeps the network access out of build(), which is where makepkg
   # expects an already-populated source tree. libcurl is not one of them: see
@@ -235,11 +222,11 @@ package_keeperfx-tux() {
     'libavformat.so' 'libavcodec.so' 'libswresample.so' 'libswscale.so'
     'libavutil.so' 'libopenal.so' 'libspng.so' 'libz.so'
     'libminiupnpc.so' 'libcurl.so'
-    # These four ship no soname in provides= at all, so they can only be named
+    # These five ship no soname in provides= at all, so they can only be named
     # directly and stay exposed to the same failure. SDL3 holds its ABI at
-    # .so.0 by project policy and the other three are low-churn, which is why
+    # .so.0 by project policy and the others are low-churn, which is why
     # ffmpeg is the one that actually bit.
-    'sdl3' 'sdl3_mixer' 'sdl3_image' 'luajit' 'minizip' 'libnatpmp'
+    'sdl3' 'sdl3_image' 'luajit' 'minizip' 'libnatpmp'
     # Implicit but real: the engine links these, the wrapper is a bash script,
     # and the icons need the hicolor theme hierarchy to exist.
     'glibc' 'gcc-libs' 'bash' 'hicolor-icon-theme'
