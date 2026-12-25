@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="peel" cx="190" cy="220" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fece08" />
+      <stop offset="0.49" stop-color="#fcb31f" />
+      <stop offset="1" stop-color="#fcaf17" />
+    </radialGradient>
+  </defs>
+  <!-- orange -->
+  <ellipse cx="256" cy="278" rx="226" ry="212" fill="url(#peel)" stroke="#c66a00" stroke-width="16" />
+  <!-- stem (the avatar's) -->
+  <path transform="translate(256 74) scale(1.35) translate(-238 -32)" d="M196 14c26 4 10 6 74-1.6-6 12.5-4 19.2 14.5 38.3-41.4-12.9-87.5-7.3-92.8-17.4 14.5 1.6 24.5 0 4.3-19.3z" fill="#000" />
+  <!-- 辞 (24-unit grid, scaled) -->
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 290) scale(14.5) translate(-12.25 -12)">
+    <!-- 舌 -->
+    <path d="M9.5 2.5c-1.5.8-3.5 1.4-6 1.8" />
+    <path d="M2.5 8h8" />
+    <path d="M6.5 4.5V14" />
+    <path d="M3.5 14v7" />
+    <path d="M3.5 14h6v7" />
+    <path d="M3.5 20.5h6" />
+    <!-- 辛 -->
+    <path d="M17.25 2v2" />
+    <path d="M13 5.5h8.5" />
+    <path d="m15 8.5.8 2" />
+    <path d="m19.5 8.5-.8 2" />
+    <path d="M13.5 13h7.5" />
+    <path d="M12.5 16.5h9.5" />
+    <path d="M17.25 13v9" />
+  </g>
+</svg>

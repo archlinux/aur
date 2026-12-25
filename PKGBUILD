@@ -12,9 +12,8 @@ provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 options=('!strip' '!debug')
 _tag="desktop-v$pkgver"
-_raw="$url/raw/$_tag/frontends/iced/packaging/archlinux"
-source=("$_pkgname.desktop::$_raw/$_pkgname.desktop"
-        "$_pkgname.svg::$_raw/$_pkgname.svg"
+source=("$_pkgname.desktop"
+        "$_pkgname.svg"
         "LICENSE-$pkgver::$url/raw/$_tag/LICENSE")
 source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/$_tag/$_pkgname-linux-x86_64")
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/$_tag/$_pkgname-linux-aarch64")
