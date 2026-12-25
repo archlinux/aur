@@ -1,6 +1,6 @@
 pkgbase = kaeru-mcp
 	pkgdesc = Cross-agent cognitive engine for LLM agents
-	pkgver = 0.8.3
+	pkgver = 0.8.4
 	pkgrel = 1
 	url = https://github.com/LamantinAI/kaeru
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = kaeru-mcp
 	makedepends = git
 	depends = glibc
 	depends = gcc-libs
-	source = kaeru-mcp::git+https://github.com/LamantinAI/kaeru.git#tag=v0.8.3
+	source = kaeru-mcp::git+https://github.com/LamantinAI/kaeru.git#tag=v0.8.4
 	source = kaeru-mcp.service
-	sha256sums = a6c787aa7f678406e0b61d84c5f5e568e13b0f395fadae6be918b5134b863d25
+	sha256sums = af97d9dc208734cfa8cc8686bf20a06917a57b81c4c560cfe8bda125cd239741
 	sha256sums = 7903bf86742dee200aaf362888a9446282aecd113dbbbb29768fd8ef5044c1ad
 
 pkgname = kaeru-mcp
