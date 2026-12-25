@@ -1,7 +1,7 @@
 pkgbase = dijeweled
 	pkgdesc = A fan-made Bejeweled game.
 	pkgver = 1.18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LDinos/Dijeweled
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -13,10 +13,11 @@ pkgbase = dijeweled
 	source = dijeweled-1.18.tar.gz::https://github.com/LDinos/Dijeweled/archive/refs/tags/v1.18.tar.gz
 	sha256sums = d10cd913a8b52c3f0f276b14f66e4afb1ed96284259a9d2114e8e99a56dcaa9f
 	source_x86_64 = igor-x86_64.zip::https://gms.yoyogames.com/igor_linux-x64.zip
-	sha256sums_x86_64 = cb4ba26356e89b7d95ea3a2d4910ba6d4d795e60147ae350eafadb74390f6895
+	sha256sums_x86_64 = ffebba4bfc90de0a6fe23f9767179bdd4336d10358555a7e3e649d6aeb91ddc0
 
 pkgname = dijeweled
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = glu
 	depends = hicolor-icon-theme

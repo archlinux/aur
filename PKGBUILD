@@ -4,7 +4,7 @@
 
 pkgname=dijeweled
 pkgver=1.18
-pkgrel=1
+pkgrel=2
 pkgdesc="A fan-made Bejeweled game."
 arch=(x86_64)
 url=https://github.com/LDinos/Dijeweled
@@ -15,7 +15,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/LDinos/Dijeweled/archive/re
 # A bootstrapper used for downloading full runtime.
 source_x86_64=("igor-x86_64.zip::https://gms.yoyogames.com/igor_linux-x64.zip")
 sha256sums=('d10cd913a8b52c3f0f276b14f66e4afb1ed96284259a9d2114e8e99a56dcaa9f')
-sha256sums_x86_64=('cb4ba26356e89b7d95ea3a2d4910ba6d4d795e60147ae350eafadb74390f6895')
+sha256sums_x86_64=('ffebba4bfc90de0a6fe23f9767179bdd4336d10358555a7e3e649d6aeb91ddc0')
 
 _runtime=2024.13.1.242 # nearest to 2024.13.1.193
 _igor=linux/x64/Igor
@@ -56,12 +56,11 @@ build() {
         -lf="$srcdir/license.plist" \
         -rp="$srcdir/runtimes/runtime-$_runtime" \
         -project="$srcdir/Dijeweled-$pkgver/bej_temp_remaster.yyp" \
-        -runtime="YYC" \
         -tf="Dijeweled-$pkgver.zip"
 }
 
 package() {
-    depends=(gcc-libs glibc glu hicolor-icon-theme libcurl-gnutls libglvnd libpulse libx11
+    depends=(libgcc libstdc++ glibc glu hicolor-icon-theme libcurl-gnutls libglvnd libpulse libx11
              libxext libxfixes libxrandr libxxf86vm openal openssl-1.0 zlib)
 
     cd "$srcdir/Dijeweled-$pkgver"
