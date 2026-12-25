@@ -1,20 +1,23 @@
 post_install() {
     cat <<'AURGEN_MESSAGES'
 lightXDM is installed, but nothing is set up yet. As your regular user, run: lightxdm-install
-It asks for sudo, installs the packages of your desktop and sets up the TTY1 login (lightxdm-install --help).
+The first install on a clean machine records your account as the TTY1 login owner. Preview with lightxdm-install --de <id> --dry-run.
 AURGEN_MESSAGES
 }
 
 post_upgrade() {
     cat <<'AURGEN_MESSAGES'
-lightXDM was updated. To apply the new version, each user who set it up runs: lightxdm-update
-It leaves home files you edited alone and puts the new template beside them as *.lightxdm-new; lightxdm-update --dry-run shows what it would change.
+Security: lightXDM 1.1.0 and older wrote a keyring line to /etc/pam.d/login that can accept a wrong password when no other rule there decides. The stock Arch login file is not affected. Updating the package does not replace the line: run lightxdm-update in a terminal as the account that set lightXDM up, and answer y when it asks whether that account is the owner. lightxdm-install --doctor tells whether the line is still there.
+The update asks only while there is no owner record (/etc/lightxdm/owner-uid). Until there is one, it leaves PAM unchanged and sudo lightxdm-uninstall stops. sudo lightxdm-install --set-owner <user> records the owner without an update.
+Each configured user can run lightxdm-update to refresh their home files. Only the machine login owner updates shared login settings.
+lightxdm-update --dry-run shows the current owner and planned changes. When an owner is already recorded, skip --set-owner during routine upgrades; use it only to deliberately transfer ownership to another account.
 AURGEN_MESSAGES
 }
 
 pre_remove() {
     cat <<'AURGEN_MESSAGES'
-Removing this package does not undo the lightXDM setup: run sudo lightxdm-uninstall before removing it.
+If an older installation has no owner record, first run sudo lightxdm-install --set-owner <user> for the account that set up lightXDM.
+Before removing the package, run sudo lightxdm-uninstall as the owner to restore shared login settings. Other users can run lightxdm-uninstall to clean up their home files.
 If the package is already removed, reinstall it to get lightxdm-uninstall back.
 AURGEN_MESSAGES
 }
