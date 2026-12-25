@@ -2,7 +2,7 @@
 
 pkgname=xur-git
 _pkgname=xur
-pkgver=0.1.16.r3.gf1a4c66
+pkgver=0.2.0.r0.g68ce7aa
 pkgrel=1
 pkgdesc='The Xur programming language, plus xur-stub for injecting .xur scripts into processes (git version)'
 arch=('x86_64')
