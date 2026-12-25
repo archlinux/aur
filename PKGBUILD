@@ -1,12 +1,29 @@
 # Maintainer: Seraphim Pardee <me at srp dot life>
 pkgname=rlshim-bin
 pkgver=1.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A lightweight, native Linux launcher for RuneLite. (binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/RdrSeraphim/rlshim"
 license=('BSD-2-Clause')
-depends=('libsecret' 'gcc-libs' 'glibc' 'java-runtime>=11')
+depends=(
+    'glib2'
+    'glibc'
+    'java-runtime>=11'
+    'libgcc'
+    'libglvnd'
+    'libsecret'
+    'libstdc++'
+    'libx11'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'wayland'
+)
+optdepends=(
+    'org.freedesktop.secrets: store Jagex credentials in system keyring'
+    'xdg-utils: open Jagex login URLs in browser'
+)
 provides=('rlshim')
 conflicts=('rlshim')
 source_x86_64=("https://github.com/RdrSeraphim/rlshim/releases/download/v$pkgver/rlshim-$pkgver-x86_64-gnu.tar.gz")
