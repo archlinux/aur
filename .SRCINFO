@@ -1,19 +1,15 @@
 pkgbase = wltile
 	pkgdesc = A CLI tool that manages outputs/displays for wlroots based compositors
-	pkgver = 1.4.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/kdehairy/wltile
-	arch = i686
 	arch = x86_64
-	arch = arm
-	arch = armv7h
-	arch = armv6h
 	arch = aarch64
-	license = GPL3
-	makedepends = git
+	license = GPL-3.0-or-later
 	makedepends = cargo
-	provides = wltile
-	source = v1.4.0.tar.gz::https://github.com/kdehairy/wltile/archive/v1.4.0.tar.gz
-	sha256sums = 417a4af9629cdaa6939fb80ccc9cf8ad4fa7703725ca77d5229115b3cb4d9ae9
+	depends = gcc-libs
+	depends = glibc
+	source = wltile-1.7.0.tar.gz::https://github.com/kdehairy/wltile/archive/v1.7.0.tar.gz
+	sha256sums = af034faccc7db9477e2db3cd0aa83859f65c27b9032b0563debfe331665084f3
 
 pkgname = wltile
