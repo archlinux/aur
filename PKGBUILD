@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=terax
-pkgver=0.9.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Lightweight AI-native terminal emulator (ADE) built with Tauri 2 and React"
 arch=('x86_64')
@@ -24,6 +24,7 @@ makedepends=(
     'nodejs'
     'pnpm'
     'pkgconf'
+    'zig'
 )
 optdepends=(
     'mesa: hardware-accelerated rendering'
@@ -33,8 +34,12 @@ provides=('terax')
 conflicts=('terax-bin')
 options=('!lto' '!debug' '!strip')
 
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('90b6fd0c4bcd9b7d0bc1e7883f4b80a20b3f50e1601ca5f21be3d0675323e8c6')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+        "libghostty-vt-1.1.0.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0.tar.gz"
+        "libghostty-vt-1.1.0-deps.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0-deps.tar.gz")
+sha256sums=('b128c3e1cff11b47c9feb76d19a6de5220886bf090b41a9e5c8a7ed186f1a9c2'
+            'e6bc7f1299b57c74c61fbf8d8a05cc102974d0a848731dae568bb7a362eee570'
+            'a4165a3ad16193a0740eb77d1b1379d43cfd90f42d42a89bf74ce21794eb5ac8')
 
 prepare() {
     cd "${srcdir}/terax-ai-${pkgver}"
@@ -65,6 +70,9 @@ prepare() {
 build() {
     cd "${srcdir}/terax-ai-${pkgver}"
     export npm_config_cache="${srcdir}/.npm-cache"
+    # Native VT crate builds against the pinned libghostty-vt inputs from source.
+    export TERAX_GHOSTTY_SRC="${srcdir}/libghostty-vt-1.1.0"
+    export TERAX_GHOSTTY_DEPS="${srcdir}/libghostty-vt-1.1.0-deps"
     # Keep cargo state in $srcdir rather than the builder's ~/.cargo, and strip
     # the crate-registry, rustc-sysroot and source paths that panic messages
     # would otherwise embed in the binary.
@@ -78,6 +86,11 @@ package() {
 
     install -Dm755 "src-tauri/target/release/terax" \
         "${pkgdir}/usr/bin/terax"
+
+    local _triple
+    _triple=$(rustc -vV | sed -n 's/^host: //p')
+    install -Dm755 "src-tauri/binaries/terax-cli-${_triple}" \
+        "${pkgdir}/usr/bin/terax-cli"
 
     local _icondir="${pkgdir}/usr/share/icons/hicolor"
     install -Dm644 "src-tauri/icons/32x32.png"      "${_icondir}/32x32/apps/terax.png"
