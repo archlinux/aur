@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-hy-am
 	pkgdesc = Armenian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261224.190353
+	pkgver = 164.0a1.20261225.093654
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-hy-am
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-hy-AM-164.0a1.20261224.190353.xpi
-	source = firefox-nightly-i18n-hy-AM-164.0a1.20261224.190353.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hy-AM.langpack.xpi
-	sha256sums = ac24b6938ca0c415d7e44faef77c5699f1eed6468b36944593838fca247b0bef
+	noextract = firefox-nightly-i18n-hy-AM-164.0a1.20261225.093654.xpi
+	source = firefox-nightly-i18n-hy-AM-164.0a1.20261225.093654.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hy-AM.langpack.xpi
+	sha256sums = cea05f7736b2687435ebe57906d6d615702375e0e3259c6d31f31289f751069b
 
 pkgname = firefox-nightly-i18n-hy-am
