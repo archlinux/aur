@@ -1,0 +1,29 @@
+diff --git a/server/deps/llama.cpp/ggml/src/ggml-cuda/ds4-indexer.cu b/server/deps/llama.cpp/ggml/src/ggml-cuda/ds4-indexer.cu
+index 99114d065..332a5801f 100644
+--- a/server/deps/llama.cpp/ggml/src/ggml-cuda/ds4-indexer.cu
++++ b/server/deps/llama.cpp/ggml/src/ggml-cuda/ds4-indexer.cu
+@@ -18,8 +18,23 @@ namespace ds4_wmma = rocwmma;
+ #    endif
+ #elif !defined(GGML_USE_MUSA)
+ #    include <mma.h>
++// mma.h declares nvcuda::wmma for the host pass and for device code at
++// __CUDA_ARCH__ >= 700. Guard per pass: the host pass decides from the
++// compiled arch list (so a multi-arch build still emits the launch), while
++// each device pass below SM 7.0 drops the kernels and takes the scalar path.
++#    if defined(__CUDA_ARCH__)
++#        if __CUDA_ARCH__ >= 700
+ namespace ds4_wmma = nvcuda::wmma;
+-#    define DS4_INDEXER_WMMA_AVAILABLE 1
++#            define DS4_INDEXER_WMMA_AVAILABLE 1
++#        else
++#            define DS4_INDEXER_WMMA_AVAILABLE 0
++#        endif
++#    elif defined(__CUDA_ARCH_LIST__) && __CUDA_ARCH_LIST__ >= 700
++namespace ds4_wmma = nvcuda::wmma;
++#        define DS4_INDEXER_WMMA_AVAILABLE 1
++#    else
++#        define DS4_INDEXER_WMMA_AVAILABLE 0
++#    endif
+ #else
+ #    define DS4_INDEXER_WMMA_AVAILABLE 0
+ #endif
