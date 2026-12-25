@@ -1,7 +1,7 @@
 pkgbase = ksmbd-tools
 	pkgdesc = Userspace tools for the ksmbd kernel SMB server
 	pkgver = 3.5.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cifsd-team/ksmbd-tools
 	arch = x86_64
 	arch = i686
@@ -14,7 +14,7 @@ pkgbase = ksmbd-tools
 	depends = libnl
 	depends = glib2
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = samba
 	source = ksmbd-tools-3.5.7.tar.gz::https://github.com/cifsd-team/ksmbd-tools/archive/refs/tags/3.5.7.tar.gz
 	sha256sums = 43f18da02499f3dd2c021255b95aa127e83254997502fcdcccb34053461effd1

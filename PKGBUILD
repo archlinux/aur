@@ -3,12 +3,12 @@
 
 pkgname=ksmbd-tools
 pkgver=3.5.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Userspace tools for the ksmbd kernel SMB server"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h' 'armv6h')
 url="https://github.com/cifsd-team/ksmbd-tools"
 license=('GPL-2.0-or-later')
-depends=('libnl' 'glib2' 'glibc' 'gcc-libs')
+depends=('libnl' 'glib2' 'glibc' 'libgcc')
 provides=('samba')
 makedepends=('meson' 'ninja')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
