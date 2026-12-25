@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="⚡️ Ziggity an ultra fast, keyboard driven terminal UI for Git, written in Zig."
 
-pkgver=0.76.0
+pkgver=0.77.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('git')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums_x86_64=('2341f62252165fe860d067ed3cc44f9a6bb8e01e20f18791a8526899cc3c3c4f')
+sha256sums_x86_64=('d12adbabb72f2d67a2ef4917b3738d24d2d30f7b4d14364d90c01fefa71e0f83')
 
 
 build() {
