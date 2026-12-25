@@ -1,0 +1,26 @@
+pkgbase = regenschirm
+	pkgdesc = Weather app for GNOME with official national forecasts, rain radar and warnings
+	pkgver = 1.9.3
+	pkgrel = 1
+	url = https://github.com/bartkrauler/Regenschirm
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = cairo
+	depends = dconf
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = libgcc
+	depends = libshumate
+	depends = xdg-desktop-portal
+	optdepends = geoclue: automatic location
+	optdepends = gnome-shell: search provider and notification center widget
+	options = !lto
+	source = regenschirm-1.9.3.tar.gz::https://github.com/bartkrauler/Regenschirm/archive/refs/tags/v1.9.3.tar.gz
+	sha256sums = fc514e1bbf4d1b9f36d778f20f63b4dd1d9f4319096847cb0fd510fb67c80ed6
+
+pkgname = regenschirm
