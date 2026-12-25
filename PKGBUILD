@@ -5,7 +5,7 @@
 # as usr/lib/dalinira-browser/gecko.
 
 pkgname=dalinira-bin
-pkgver=9.1.4
+pkgver=9.1.5
 pkgrel=1
 pkgdesc="DaliNira Browser native binary package (Mozilla Gecko)"
 arch=('x86_64')
@@ -72,7 +72,7 @@ depends=(
 provides=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 conflicts=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 source=("dalinira-browser-${pkgver}-arch-x86_64.tar.zst::https://github.com/Muhammed-Dali/DaliNira-Browser/releases/download/v${pkgver}/dalinira-browser-${pkgver}-arch-x86_64.tar.zst")
-sha256sums=('cc786f89ca0361549800805e4210fd28e391c56231f9e0b6719fb7dfdd678b45')
+sha256sums=('e81de3d23b9ddf5709e37aeca10a400a045ca334e3c98f37ac5c4bdba95c62d6')
 options=('!strip' '!debug')
 
 package() {
