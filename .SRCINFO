@@ -1,0 +1,17 @@
+pkgbase = trackr-server
+	pkgdesc = Server for trackr: collects, ranks and translates Linux and open source news
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/kristyancarvalho/trackr
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = python-pip
+	depends = python>=3.14
+	depends = python<3.15
+	conflicts = trackr<0.2.0
+	options = !debug
+	source = trackr-server-0.2.0.tar.gz::https://github.com/kristyancarvalho/trackr/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = cd2a759713a46d98e17441a6ab2bf8cd823f71a5c27979dc28667095a6a099f8
+
+pkgname = trackr-server
