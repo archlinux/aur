@@ -2,12 +2,13 @@
 
 pkgname=strace-parser
 pkgver=0.7.2
-pkgrel=1
+pkgrel=2
 pkgdesc='A tool to analyze raw strace data'
 arch=(i686 x86_64)
 url=https://gitlab.com/gitlab-com/support/toolbox/strace-parser
 license=(MIT)
-depends=(gcc-libs)
+options=(!lto)
+depends=(libgcc)
 makedepends=(cargo)
 source=($pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz)
 sha512sums=('0cb2250127b35453c22469cff2e2ca9a093761019497b6ba7a2fa3de59bde0f0b9fad55ae03e3a707e5047e8873fa4af8cf46d7dcd7367e1a6bd2fa3fb2167b5')
