@@ -18,8 +18,8 @@
 # rocm-llvm supplies llvm-objdump/llvm-mc at build time. No GPU is needed
 # to build -- make verify-* only assembles, statically verifies and links.
 pkgname=plasm-rocm-git
-_commit=de744f4b87ecb05652469c3514d5b45bf6d09489
-pkgver=r189.gde744f4
+_commit=7dfc8c93476e6245d6b159071c29f9a9f659400f
+pkgver=r192.g7dfc8c9
 pkgrel=1
 pkgdesc='Plasm (pl.asm) native-assembly AI inference engines for AMD CDNA GPUs'
 arch=('x86_64')
