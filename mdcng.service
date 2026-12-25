@@ -1,0 +1,16 @@
+[Unit]
+Description=MDC-NG server
+After=network-online.target
+Wants=flaresolverr.service ollama.service
+
+[Service]
+User=mdcng
+WorkingDirectory=/var/lib/mdcng
+EnvironmentFile=-/etc/conf.d/mdcng
+Environment=MDC_STATIC_DIR=/usr/share/mdcng
+ExecStart=/usr/bin/mdcng
+Restart=on-failure
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
