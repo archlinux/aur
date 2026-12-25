@@ -5,7 +5,7 @@
 # Contributor: Dany Martineau <dany.luc.martineau@gmail.com>
 
 pkgname=clementine
-pkgver=1.4.9
+pkgver=1.4.10
 pkgrel=1
 pkgdesc='A modern music player and library organizer'
 arch=(x86_64)
@@ -55,7 +55,7 @@ optdepends=(
     'gvfs: Various devices support'
     )
 source=("git+https://github.com/clementine-player/Clementine.git#tag=${pkgver}")
-sha256sums=('9aadaa2fc6de10002ae6b2d91341724dd6a55dceb3d51148c3aaf7a2053e91c2')
+sha256sums=('774151085888d8c84600301df360705c8014303ccbfb85ebf76efd3c81bc87c5')
 
 #pkgver() {
 #  cd Clementine
