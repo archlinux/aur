@@ -4,13 +4,13 @@ _pkgname=uscreen
 _upstream_url=https://github.com/majmichu1/UScreen
 _distname=uscreen
 _sums_file=SHA256SUMS
-pkgver=1.2.22
-pkgrel=1
+pkgver=1.2.17
+pkgrel=2
 pkgdesc="Use an Android tablet as a USB second display and graphics tablet (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/majmichu1/UScreen"
 license=('MIT' 'LGPL-2.1-or-later')
-depends=('android-tools' 'evdi-dkms' 'ffmpeg' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('android-tools' 'evdi-dkms' 'ffmpeg' 'libgcc' 'glibc' 'hicolor-icon-theme')
 optdepends=('libkscreen: automatic display placement on KDE Plasma'
             'hyprland: automatic display placement on Hyprland'
             'xorg-xrandr: display placement on X11')
@@ -23,7 +23,7 @@ sha256sums=('a56b3410502afc790faa75e4d430147bd35a3dda330129efd9ac4a798c6d308c'
             'b89ee6d19024a833f48d8d156d898e0ff21e1da1c20c81e5a06449e4fe2a4bcb'
             'c4161ce032b2bd02eb4bd19132b0c5ea1502fd96a426ba40d4c6bed6d515f2e0')
 source_x86_64=("$_distname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_distname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('e65655d902e87ced9111700cb01a828afbb2e98e25d0b0810fcc28cd9097805a')
+sha256sums_x86_64=('6f35e4c3d1782497fd1984bdd55e36c4fb2edbbc664a33365b094d87d50e4ded')
 
 package() {
 	local _root="$srcdir/$_distname-$pkgver"
