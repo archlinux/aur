@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=stuff-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='lightweight file manager'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=('stuff')
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.zst::$url/releases/download/v$pkgver/stuff-linux-x64.tar.zst")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.zst::$url/releases/download/v$pkgver/stuff-linux-arm64.tar.zst")
-sha256sums_x86_64=('8a7a51ca87c64f9c9a50f0101e91c0f2c1a2493a5cdfd1a16637b693ccea45bf')
-sha256sums_aarch64=('6b6ecd6dff11bcbf7f70adfedb64d2877ff2c6cbebc47ac621bdf43497fd1fe8')
+sha256sums_x86_64=('c71e5196d20decace2234af9fb2e524f51632bf02b3f0e503fc120f22a2f36f1')
+sha256sums_aarch64=('85d46a548b3b5d9a49b498877a4a1fa02c93c200a7ad86f91cf66049ddeda378')
 
 package() {
 	cd "$srcdir" || return 1
