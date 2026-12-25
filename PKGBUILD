@@ -1,50 +1,45 @@
 # Maintainer: bakatrouble <bakatrouble@gmail.com>
 pkgname=bakajiten-git
 _pkgname=bakajiten
-pkgver=0.2.0.r1.ge76ef8b
+pkgver=0.5.0.r0.g0000000
 pkgrel=1
-pkgdesc='Japanese dictionary with handwriting recognition'
-arch=('x86_64')
+pkgdesc='Japanese dictionary with handwriting recognition (latest master)'
+arch=('x86_64' 'aarch64')
 url="https://github.com/bakatrouble/$_pkgname"
-url_qt="https://github.com/bakatrouble/$_pkgname-qt"
 license=('MIT')
-depends=('qt6-base' 'qt6-svg' 'yaml-cpp' 'hicolor-icon-theme' 'noto-fonts-cjk')
-makedepends=('git' 'cmake' 'ninja' 'rust')
+depends=('wayland' 'libxkbcommon' 'libx11' 'vulkan-icd-loader' 'hicolor-icon-theme')
+makedepends=('git' 'rust')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("git+$url.git"
-        "git+$url-qt.git")
-sha256sums=('SKIP' 'SKIP')
+options=('!lto' '!debug')
+source=("git+$url.git")
+sha256sums=('SKIP')
 
 pkgver() {
-  cd "$_pkgname-qt"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  cd "$_pkgname"
+  git describe --long --tags --match 'desktop-v*' \
+    | sed 's/^desktop-v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
-    cd $_pkgname
-    git submodule init
-    git submodule set-url -- frontends/qt "$srcdir/$_pkgname-qt"
-    git -c protocol.file.allow=always submodule update frontends/qt
+  cd "$_pkgname"
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  # UniFFI C++ generator, pinned like CI (uniffi-bindgen-cpp
-  # v0.10.0+v0.31.0 for the workspace's uniffi 0.31). Isolated
-  # cargo home so the builder's own registry stays untouched.
+  # Isolated cargo home and target dir inside srcdir.
   export CARGO_HOME="$srcdir/cargo-home"
-  export PATH="$CARGO_HOME/bin:$PATH"
-  cargo install uniffi-bindgen-cpp \
-    --git https://github.com/NordSecurity/uniffi-bindgen-cpp \
-    --tag v0.10.0+v0.31.0
-
-  cmake -S "$_pkgname/frontends/qt" -B build -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DBUILD_QT_TESTS=OFF \
-    -DDEV_UILOADER=OFF
-  cmake --build build
+  export CARGO_TARGET_DIR="$srcdir/target"
+  unset SOURCE_DATE_EPOCH
+  cd "$_pkgname"
+  cargo build --release --frozen -p bakajiten-iced
 }
 
 package() {
-  DESTDIR="$pkgdir" cmake --install build --prefix /usr
+  cd "$_pkgname"
+  install -Dm755 "$srcdir/target/release/bakajiten-iced" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm644 frontends/iced/packaging/archlinux/bakajiten.desktop "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  install -Dm644 frontends/iced/packaging/archlinux/bakajiten.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_pkgname.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
