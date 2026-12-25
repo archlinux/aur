@@ -1,14 +1,16 @@
 pkgbase = diskwatch-bin
 	pkgdesc = Single-host, read-only disk diagnostics TUI (prebuilt binary)
 	pkgver = 0.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/matthart1983/diskwatch
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
-	depends = smartmontools
+	depends = libgcc
+	optdepends = lvm2: full LVM volume group, LV, and PV details (requires root)
+	optdepends = smartmontools: SMART health verdict and attribute tables (requires root)
+	optdepends = zfs-utils: ZFS pool layout and allocation reporting
 	provides = diskwatch=0.7.3
 	conflicts = diskwatch
 	options = !strip

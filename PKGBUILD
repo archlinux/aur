@@ -3,12 +3,17 @@ _pkgauthor=matthart1983
 _pkgname=diskwatch
 pkgname=${_pkgname}-bin
 pkgver=0.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Single-host, read-only disk diagnostics TUI (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/${_pkgauthor}/${_pkgname}"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'smartmontools')
+depends=('glibc' 'libgcc')
+optdepends=(
+    'lvm2: full LVM volume group, LV, and PV details (requires root)'
+    'smartmontools: SMART health verdict and attribute tables (requires root)'
+    'zfs-utils: ZFS pool layout and allocation reporting'
+)
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip')
