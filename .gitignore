@@ -3,3 +3,4 @@
 !.gitignore
 !.SRCINFO
 !PKGBUILD
+!boost-locale-cmake-4.5.patch
