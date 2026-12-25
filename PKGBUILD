@@ -1,6 +1,6 @@
 pkgname=addwater-bin
 pkgver=1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Installer for the Firefox GNOME theme (binary release)"
 arch=('any')
 url="https://github.com/largestgithubuseronearth/addwater"
@@ -45,6 +45,8 @@ package() {
   install -Dm755 app/files/bin/addwater "${pkgdir}/usr/bin/addwater"
   install -d "${pkgdir}/usr/share"
   cp -r app/files/share/{applications,icons,metainfo} "${pkgdir}/usr/share/"
+  rm "${pkgdir}/usr/share/applications/mimeinfo.cache" \
+    "${pkgdir}/usr/share/icons/hicolor/icon-theme.cache"
   install -Dm644 app/files/share/glib-2.0/schemas/*.gschema.xml -t "${pkgdir}/usr/share/glib-2.0/schemas/"
 
   cp -r app/files/share/addwater "${pkgdir}/usr/share/"
