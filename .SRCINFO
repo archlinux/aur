@@ -1,13 +1,13 @@
 pkgbase = slackdump
 	pkgdesc = Save your private and public slack messages, threads, files, and users locally
-	pkgver = 4.6.0
+	pkgver = 4.6.1
 	pkgrel = 1
 	url = https://github.com/rusq/slackdump
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = go
 	depends = glibc
-	source = slackdump-4.6.0.tar.gz::https://github.com/rusq/slackdump/archive/refs/tags/v4.6.0.tar.gz
-	b2sums = dedc59eb5dc24d7280fc1d024dc66d716243b9c07b2043dfcc2e0574d76e3116244b2dddb85e87ed3ac3c6956cd73da6713f2c0812147c185dc923678a588447
+	source = slackdump-4.6.1.tar.gz::https://github.com/rusq/slackdump/archive/refs/tags/v4.6.1.tar.gz
+	b2sums = 05d28d2217abfe804adf376cca8cb7cf8ffcf16921537a13b5c2f6f98999d2761a25cea094b8d8b7cd76be7c77ec80d6e681b71b0828915a8a3ac0b42764105f
 
 pkgname = slackdump

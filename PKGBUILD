@@ -1,6 +1,6 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=slackdump
-pkgver=4.6.0
+pkgver=4.6.1
 pkgrel=1
 pkgdesc='Save your private and public slack messages, threads, files, and users locally'
 arch=(x86_64)
@@ -9,7 +9,7 @@ license=(GPL-3.0-only)
 depends=(glibc)
 makedepends=(go)
 source=($pkgname-$pkgver.tar.gz::https://github.com/rusq/$pkgname/archive/refs/tags/v${pkgver//_/-}.tar.gz)
-b2sums=('dedc59eb5dc24d7280fc1d024dc66d716243b9c07b2043dfcc2e0574d76e3116244b2dddb85e87ed3ac3c6956cd73da6713f2c0812147c185dc923678a588447')
+b2sums=('05d28d2217abfe804adf376cca8cb7cf8ffcf16921537a13b5c2f6f98999d2761a25cea094b8d8b7cd76be7c77ec80d6e681b71b0828915a8a3ac0b42764105f')
 
 build() {
     cd $pkgname-${pkgver//_/-}
