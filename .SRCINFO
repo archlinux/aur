@@ -1,6 +1,6 @@
 pkgbase = fish-fzf
 	pkgdesc = fzf plugin for Fish
-	pkgver = 11.1
+	pkgver = 11.2
 	pkgrel = 1
 	url = https://github.com/PatrickF1/fzf.fish
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = fish-fzf
 	optdepends = fd: search directory
 	optdepends = bat: search directory & file preview
 	optdepends = git: search git log & status
-	source = fish-fzf-11.1.tar.gz::https://github.com/PatrickF1/fzf.fish/archive/v11.1.tar.gz
-	sha256sums = f5679bd414d448ea1adf46783f2ed462ac1930b75c0a643ad60345c4c862228f
+	source = fish-fzf-11.2.tar.gz::https://github.com/PatrickF1/fzf.fish/archive/v11.2.tar.gz
+	sha256sums = d503acbdb1415daecf14294e2b2eb1404cc972f1a53502330ad3122fae768e1a
 
 pkgname = fish-fzf
