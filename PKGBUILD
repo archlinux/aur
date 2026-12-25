@@ -2,8 +2,8 @@
 # Contributor: skrewball <aur at joickle dot com> gitlab.com/skrewball/aur
 # Contributor: malacology <guoyizhang at malacology dot net>
 pkgname=gnome-shell-extension-blur-my-shell
-pkgver=80
-pkgrel=2
+pkgver=81
+pkgrel=1
 pkgdesc="Extension that adds a blur look to different parts of the GNOME Shell"
 arch=('any')
 url="https://github.com/aunetx/blur-my-shell"
@@ -14,7 +14,7 @@ makedepends=(
   'jq'
 )
 source=("git+https://github.com/aunetx/blur-my-shell.git#tag=v$pkgver")
-sha256sums=('339098f3b3f573c4dde90d412d0b28c94dbe233188fec8bd4d6ea0f2c109ba89')
+sha256sums=('76d949b3b402c9e81c134e36f6ffe0adcaf160c5d1bbdfa27353a7f38d904e99')
 
 build() {
   cd blur-my-shell

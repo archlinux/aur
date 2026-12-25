@@ -1,14 +1,14 @@
 pkgbase = gnome-shell-extension-blur-my-shell
 	pkgdesc = Extension that adds a blur look to different parts of the GNOME Shell
-	pkgver = 80
-	pkgrel = 2
+	pkgver = 81
+	pkgrel = 1
 	url = https://github.com/aunetx/blur-my-shell
 	arch = any
 	license = MIT
 	makedepends = git
 	makedepends = jq
 	depends = gnome-shell
-	source = git+https://github.com/aunetx/blur-my-shell.git#tag=v80
-	sha256sums = 339098f3b3f573c4dde90d412d0b28c94dbe233188fec8bd4d6ea0f2c109ba89
+	source = git+https://github.com/aunetx/blur-my-shell.git#tag=v81
+	sha256sums = 76d949b3b402c9e81c134e36f6ffe0adcaf160c5d1bbdfa27353a7f38d904e99
 
 pkgname = gnome-shell-extension-blur-my-shell
