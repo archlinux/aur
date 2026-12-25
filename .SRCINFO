@@ -1,6 +1,6 @@
 pkgbase = kerminal
 	pkgdesc = GPU-accelerated terminal emulator and SSH manager with multi-device sync (built from source)
-	pkgver = 3.2.3
+	pkgver = 3.2.4
 	pkgrel = 1
 	url = https://github.com/klpod221/kerminal
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = kerminal
 	provides = kerminal
 	conflicts = kerminal-bin
 	options = !lto
-	source = kerminal-3.2.3.tar.gz::https://github.com/klpod221/kerminal/archive/refs/tags/v3.2.3.tar.gz
-	sha256sums = 48592db929a1298f91467b303eee1a05c92bbb7ca0074b9f65a1cd2562680d89
+	source = kerminal-3.2.4.tar.gz::https://github.com/klpod221/kerminal/archive/refs/tags/v3.2.4.tar.gz
+	sha256sums = 2f251104a11bb670b6e7ee90f539c01d73fc4f5a285efb6ead2cdad89c672fd9
 
 pkgname = kerminal
