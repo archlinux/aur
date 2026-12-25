@@ -9,7 +9,7 @@
 
 _pkgname="hyprland"
 pkgname="$_pkgname-hidpi-xprop-git"
-pkgver=0.57.2.r287.gd3e41f9
+pkgver=0.57.0.r575.geb2e206
 pkgrel=1
 pkgdesc="Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks"
 arch=("i686" "x86_64" "arm" "armv6h" "armv7h" "aarch64")
@@ -19,7 +19,8 @@ license=('BSD-3-Clause')
 depends=(
   aquamarine-git
   cairo
-  gcc-libs
+  libgcc
+  'libstdc++'
   glib2
   glibc
   glslang

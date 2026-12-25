@@ -1,6 +1,6 @@
 pkgbase = hyprland-hidpi-xprop-git
 	pkgdesc = Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks
-	pkgver = 0.57.2.r287.gd3e41f9
+	pkgver = 0.57.0.r575.geb2e206
 	pkgrel = 1
 	url = https://github.com/hyprwm/Hyprland
 	arch = i686
@@ -20,7 +20,8 @@ pkgbase = hyprland-hidpi-xprop-git
 	makedepends = xorgproto
 	depends = aquamarine-git
 	depends = cairo
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = glibc
 	depends = glslang
@@ -74,7 +75,7 @@ pkgbase = hyprland-hidpi-xprop-git
 	optdepends = hyprqt6engine-git: the recommended way to manage qt styles
 	optdepends = meson: to build and install plugins using hyprpm
 	optdepends = uwsm: the recommended way to start Hyprland
-	provides = hyprland=0.57.2
+	provides = hyprland=0.57.0
 	provides = wayland-compositor
 	conflicts = hyprland
 	options = debug
