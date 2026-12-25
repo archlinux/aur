@@ -4,17 +4,19 @@
 # Maintainer : Thomas Laroche <tho.laroche@gmail.com>
 
 pkgname=fann-git
-pkgver=2.2.0.r189.g3907e1b
-pkgrel=2
+pkgver=2.2.0.r234.g9156eec
+pkgrel=1
 pkgdesc='Fast Artificial Neural Network Library (git version)'
 url='https://leenissen.dk/fann/'
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc'
+    'libgomp')
 makedepends=(
     'cmake'
+    'cmocka'
     'git')
 provides=('fann')
 conflicts=('fann')
@@ -30,19 +32,15 @@ build() {
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
-        -Wno-dev
+        -DFANN_BUILD_TESTS:BOOL='ON' \
+        -Wno-author
     cmake --build build
 }
 
 check() {
-    cd build/tests
-    ./fann_tests
+    ctest --test-dir build --output-on-failure
 }
 
 package() {
     DESTDIR="$pkgdir" cmake --install build
-    rm -r "${pkgdir}/usr/include"/{gmock,gtest}
-    rm -r "${pkgdir}/usr/lib/cmake/GTest"
-    rm "${pkgdir}/usr/lib/pkgconfig"/{gmock*,gtest*}
-    rm "${pkgdir}/usr/lib"/lib{gmock*,gtest*}
 }
