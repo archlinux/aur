@@ -24,7 +24,7 @@ build() {
         --prefix=/usr \
         --sysconfdir=/etc \
         --localstatedir=/var \
-        --libdir=/usr/lib32 \
+        --libdir=/usr/lib32
     make
 }
 
