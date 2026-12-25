@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=designcraft-nightly-bin
-pkgver=0.23.0.nightly.20261224.51484162675.1.gd0e508ba117a
+pkgver=0.23.0.nightly.20261225.51703166280.1.g2031c067ee96
 pkgrel=1
 pkgdesc="DesignCraft page layout editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/designcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/designcraft/releases/download/v0.23.0-nightly.20261224.51484162675.1.gd0e508ba117a/designcraft-0.23.0-nightly.20261224.51484162675.1.gd0e508ba117a-linux-x86_64-nightly.tar.gz")
-sha256sums=('a02136113ad378b225699613f97f8c7cfa1cde60371e435cd9005c1b4b27e8a6')
+source=("https://github.com/storytold/designcraft/releases/download/v0.23.0-nightly.20261225.51703166280.1.g2031c067ee96/designcraft-0.23.0-nightly.20261225.51703166280.1.g2031c067ee96-linux-x86_64-nightly.tar.gz")
+sha256sums=('20dbe931c3bddd2a2c8be1dfc4081af51de0ea8ae8bde5b1a4a805acb347b4c2')
 
 package() {
     install -Dm755 "designcraft" "$pkgdir/usr/bin/designcraft-nightly"
