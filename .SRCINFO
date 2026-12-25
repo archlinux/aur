@@ -1,7 +1,7 @@
 pkgbase = wstunnel
 	pkgdesc = tunnel all your traffic over Websocket or HTTP2
 	pkgver = 11.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/erebe/wstunnel
 	arch = x86_64
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = wstunnel
 	makedepends = rust
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = wstunnel
 	conflicts = wstunnel-bin
 	conflicts = nodejs-wstunnel

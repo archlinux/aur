@@ -3,7 +3,7 @@
 
 pkgname=wstunnel
 pkgver=11.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="tunnel all your traffic over Websocket or HTTP2"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
 options=('!lto')
@@ -11,7 +11,7 @@ url="https://github.com/erebe/wstunnel"
 license=('BSD-3-Clause')
 provides=('wstunnel')
 conflicts=('wstunnel-bin' 'nodejs-wstunnel' 'haskell-wstunnel-bin')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('rust' 'git')
 source=("$url/archive/refs/tags/v$pkgver.tar.gz" "01-wstunnel-src-protocols-tcp-server_rs.patch")
 sha256sums=('3471bfb3c6605deb5f9e1cbdab88cca638c2e31f849c03340b02156ca3ae39e2'
