@@ -1,12 +1,10 @@
 pkgbase = autodesk-nlm
 	pkgdesc = FLEXnet License Manager (lmgrd) + Autodesk® vendor daemon (adskflex)
 	pkgver = 11.19.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://knowledge.autodesk.com/customer-service/network-license-administration
 	arch = x86_64
 	license = custom:¯\_(ツ)_/¯
-	depends = gcc-libs
-	depends = ld-lsb
 	source = https://damassets.autodesk.net/content/dam/autodesk/www/files/linux/nlm11.19.9.0_ipv4_ipv6_linux64.tar.gz
 	source = lmgrd.service
 	md5sums = 50f2357e201b530f0d9daf8c6af903d8
@@ -16,12 +14,15 @@ pkgbase = autodesk-nlm
 
 pkgname = autodesk-nlm
 	pkgdesc = Autodesk® vendor daemon (adskflex) for FLEXnet License Manager
+	depends = glibc
 	optdepends = autodesk-lmgrd: FLEXnet License Manager core (lmgrd) distributed by Autodesk
 	optdepends = flexnet: FLEXnet License Manager core (lmgrd) distributed by Arm
 	optdepends = lmgrd: FLEXnet License Manager core (lmgrd) distributed by MATLAB
 
 pkgname = autodesk-lmgrd
 	pkgdesc = FLEXnet License Manager (lmgrd) distributed by Autodesk
+	depends = glibc
+	depends = libgcc
 	optdepends = autodesk-nlm: Autodesk licensing vendor daemon (adskflex)
 	provides = flexnet=11.19.9.0
 	provides = lmgrd=11.19.9.0
