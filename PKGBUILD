@@ -44,11 +44,7 @@ package() {
 
 	# Launcher
 	install -d "${pkgdir}/usr/bin"
-	cat > "${pkgdir}/usr/bin/${pkgname}" << EOF
-#!/bin/sh
-exec /opt/${pkgname}/squashfs-root/AppRun "\$@"
-EOF
-	chmod 755 "${pkgdir}/usr/bin/${pkgname}"
+	ln -s "../../opt/${pkgname}/squashfs-root/AppRun" "${pkgdir}/usr/bin/${pkgname}"
 
 	# Desktop entry & icons
 	install -Dm644 "${srcdir}/squashfs-root/bstudio.desktop" \
