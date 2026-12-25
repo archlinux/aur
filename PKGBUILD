@@ -4,7 +4,7 @@ _pkgname=dwproton
 pkgname=${_pkgname}-bin
 _srcver=11.0-20
 pkgver=${_srcver//-/_}
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS."
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
   desktop-file-utils
   diffutils
   freetype2
-  gcc-libs
+  libgcc
   gdk-pixbuf2
   glibc
   hicolor-icon-theme
