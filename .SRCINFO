@@ -1,14 +1,13 @@
 pkgbase = xsd
 	pkgdesc = An open-source, cross-platform W3C XML Schema to C++ data binding compiler
 	pkgver = 4.2.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.codesynthesis.com/products/xsd
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
 	makedepends = build2
-	depends = gcc-libs
-	depends = glibc
 	depends = libcutl
+	depends = libgcc
 	depends = libxsd-frontend
 	depends = xerces-c
 	source = https://www.codesynthesis.com/download/xsd/4.2/xsd-4.2.0.tar.gz

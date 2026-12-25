@@ -1,4 +1,5 @@
 [xsd]
-source = 'regex'
-url = 'https://www.codesynthesis.com/products/xsd/download.xhtml'
-regex = 'xsd-([\d.]+)\.[a-z]'
+source = "git"
+git = "https://git.codesynthesis.com/xsd/xsd.git"
+include_regex = 'v[\d.]+'
+prefix = "v"
