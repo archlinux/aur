@@ -2,7 +2,7 @@
 
 pkgname='sidef'
 _pkgname='Sidef'
-pkgver='26.09'
+pkgver='26.12'
 pkgrel='1'
 pkgdesc="A modern object-oriented programming language."
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=(
     'perl-forks: for better threading support'
 )
 source=("https://cpan.metacpan.org/authors/id/T/TR/TRIZEN/${_pkgname}-${pkgver}.tar.gz")
-b2sums=('9fae33582b60eea4ef6312cabf0569c0d9090bbfefe0bdfea27643c19d49ed6afb5a8b1bd2e1cd7ce899536ef10e7479f119aca179de5d1b951ba414aa5fb70a')
+b2sums=('fbee213d476bc02e50e0cd939ba850be8f6937bd6caf23ab2570cc39444ab6824f5576b176a455a2427fa92f2560c7f36d6b8c7f8d4a3eea16c38d6f0e4aa8db')
 
 build() {
   ( export PERL_MM_USE_DEFAULT=1 PERL5LIB=""                                          \
