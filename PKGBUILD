@@ -11,7 +11,7 @@
 # Contributor: KokaKiwi <kokakiwi+aur@kokakiwi.net>
 
 pkgname=gitkraken-standalone
-pkgrel=1
+pkgrel=2
 pkgver=12.8.0
 pkgdesc="The intuitive, fast, and beautiful cross-platform Git client. Serverless version (requires license file)."
 url="https://help.gitkraken.com/gitkraken-desktop/serverless/"
@@ -20,8 +20,8 @@ conflicts=('gitkraken')
 arch=('x86_64' 'aarch64')
 license=('custom')
 depends=('alsa-lib' 'at-spi2-core' 'cairo' 'curl' 'dbus' 'e2fsprogs' 'expat' 'fontconfig'
-         'gcc-libs' 'glib2' 'glibc' 'gtk3' 'krb5' 'libcups' 'libdrm' 'libgcrypt'
-         'libnotify' 'libsecret' 'libudev.so' 'libx11' 'libxcb' 'libxcomposite'
+         'glib2' 'glibc' 'gtk3' 'krb5' 'libcups' 'libdrm' 'libgcc' 'libgcrypt'
+         'libnotify' 'libsecret' 'libstdc++' 'libudev.so' 'libx11' 'libxcb' 'libxcomposite'
          'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxkbfile' 'libxrandr'
          'libxtst' 'mesa' 'nspr' 'nss' 'pango' 'xdg-utils' 'zlib')
 optdepends=('git-lfs: git-lfs support'
