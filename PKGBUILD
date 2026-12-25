@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-photos binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-photos-bin
 _app=soroi-photos
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Photos: backs up photo folders on this computer to Soroi Photos, from the tray or menu bar (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-photos')
 conflicts=('soroi-photos')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('01268fde8db0029af570e12a79b63638c8354e699c8edac5f436cf346c41b7ba')
+sha256sums_x86_64=('3285ae62ac3f24ce1d58c97f00f32f0480f640276b45f026ca85a1e1252e108c')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
