@@ -1,9 +1,9 @@
-# Maintainer:
-# Co-Maintainer: Yurii Kolesnykov <root@yurikoles.com>
+# Maintainer: aur.chaotic.cx
+# Contributor: Yurii Kolesnykov <root@yurikoles.com>
 
 _pkgname=thunderbird
 pkgname=thunderbird-beta
-pkgver=160.0b5
+pkgver=163.0b4
 pkgrel=1
 pkgdesc="Standalone mail and news reader from mozilla.org"
 url="https://www.thunderbird.net/"
@@ -74,7 +74,7 @@ source=(
   metainfo.patch
 )
 sha256sums=(
-  'SKIP'
+  '597db4dab6011482e76482d5a579eac04c835a6fdbf21a31d28c7f42a497c3f5'
   'SKIP'
   'c620a080414b15e822073e22685c781a8b1789b93d5474aedcadbd8801945d97'
   'c959c9f2b60a42dc937f744c018196906727d468d8f1d7402fb4f743484c414b'
