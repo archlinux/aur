@@ -1,7 +1,7 @@
 # Maintainer: Harri Häivälä
 #
 # Template for the AUR package dj-usb-tkit-bin. scripts/aur-release.sh fills
-# in 0.9.1, 1 and bb6095457d6a157e24a8abd991633663e6f4a674b2ba0a166ff94d02bd9cf482 and writes the result to the AUR clone;
+# in 0.9.2, 1 and 287388fce17f1ee961f024c09b240c8540a385f1bfa958f3f7db0316ff96c017 and writes the result to the AUR clone;
 # edit this file, not the PKGBUILD there.
 #
 # Repackages the release .deb. The binary links these libraries directly
@@ -9,7 +9,7 @@
 
 pkgname=dj-usb-tkit-bin
 _appname=dj-usb-tkit
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Local-first DJ library manager: export playlists to USB for Pioneer CDJ/XDJ, rekordbox and Engine DJ players, and repair broken USB drives"
 arch=('x86_64')
@@ -33,7 +33,7 @@ provides=("${_appname}")
 conflicts=("${_appname}")
 options=('!strip' '!debug')
 source=("${_appname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/DJ_USB_Tkit_${pkgver}_amd64.deb")
-sha256sums=('bb6095457d6a157e24a8abd991633663e6f4a674b2ba0a166ff94d02bd9cf482')
+sha256sums=('287388fce17f1ee961f024c09b240c8540a385f1bfa958f3f7db0316ff96c017')
 
 package() {
   # makepkg has already unpacked the .deb into control/data tarballs.
