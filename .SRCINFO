@@ -9,13 +9,11 @@ pkgbase = finamp-git
 	makedepends = git
 	makedepends = clang
 	makedepends = cmake
+	makedepends = fvm
 	makedepends = ninja
 	makedepends = xz
 	depends = gtk3
 	depends = pango
-	optdepends = fvm
-	optdepends = flutter-tool
-	optdepends = flutter-target-linux
 	provides = finamp
 	conflicts = finamp
 	source = finamp::git+https://github.com/finamp-app/finamp.git#branch=redesign

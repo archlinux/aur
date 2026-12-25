@@ -1,4 +1,8 @@
 # Maintainer: Maxr1998 <aur@maxr1998.de>
+
+: ${FVM_CACHE_PATH:=$SRCDEST/fvm-cache}
+export FVM_CACHE_PATH
+
 _pkgname=finamp
 pkgname=finamp-git
 pkgver=5030.903b0cfe
@@ -8,8 +12,7 @@ arch=("x86_64" "aarch64")
 url="https://github.com/finamp-app/finamp"
 license=('MPL-2.0')
 depends=('gtk3' 'pango')
-makedepends=('git' 'clang' 'cmake' 'ninja' 'xz')
-optdepends=('fvm' 'flutter-tool' 'flutter-target-linux')
+makedepends=('git' 'clang' 'cmake' 'fvm' 'ninja' 'xz')
 provides=('finamp')
 conflicts=('finamp')
 source=("$_pkgname::git+$url.git#branch=redesign")
@@ -22,12 +25,13 @@ pkgver() {
 
 prepare() {
     cd "$_pkgname"
-    flutter --suppress-analytics pub get
+    fvm install --skip-pub-get
+    fvm flutter --suppress-analytics pub get
 }
 
 build() {
     cd "$_pkgname"
-    flutter --suppress-analytics build linux --release --no-pub
+    fvm flutter --suppress-analytics build linux --release --no-pub
 }
 
 package() {
