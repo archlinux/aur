@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=markr-git
-pkgver=1.0.0.r0.gf29d37e
+pkgver=1.1.0.r0.g053dd18
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland'
 arch=('x86_64')
@@ -15,10 +15,13 @@ optdepends=('zenity: choose files'
             'kdialog: choose files, instead of zenity')
 provides=('markr')
 conflicts=('markr')
-# framr has the code shared with glint. Cargo expects it next to markr.
+# framr has the code shared with glint, and confr the code for the config files.
+# Cargo expects both next to markr.
 source=("markr::git+$url.git"
-        "framr::git+${url%/*}/framr.git")
+        "framr::git+${url%/*}/framr.git"
+        "confr::git+${url%/*}/confr.git")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
