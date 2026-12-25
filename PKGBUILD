@@ -3,14 +3,15 @@
 
 pkgname=mesonlsp
 pkgver=5.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Meson language server'
 arch=(x86_64)
 url=https://github.com/JCWasmx86/mesonlsp
 license=(GPL-3.0-or-later)
 depends=(
   curl
-  gcc-libs
+  libgcc
+  libstdc++
   glibc
   libarchive
   pkgconf
