@@ -1,4 +1,6 @@
-# Maintainer: mrtoadie <mrtoadie at github>
+# Maintainer: MrToadie <toadie.linux@proton.me>
+# Upstream: https://github.com/mrtoadie/go-velero-manager
+
 pkgname=velero-manager
 pkgver=0.3.0
 pkgrel=1
