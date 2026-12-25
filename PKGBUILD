@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-mcp binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-mcp-bin
 _app=soroi-mcp
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="MCP server for the Soroi Desktop apps: Claude finds files, checks disk space, updates apps, adds Dispatch tasks and looks through videos (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-mcp')
 conflicts=('soroi-mcp')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b91ea2689f3aa74fbd1f3197ad2bb2d2f28567177e0b730f982c4659823da528')
+sha256sums_x86_64=('cd835cf94f09b87ef391feaccf1fe6e542fb22149aeed8ea1a01b7bc52baa1d1')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
