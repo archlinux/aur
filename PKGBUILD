@@ -3,8 +3,8 @@
 
 pkgname=libarchive-static
 _pkgname=libarchive
-pkgver=3.8.11
-pkgrel=7
+pkgver=3.8.12
+pkgrel=1
 _attrver=2.5.2
 _aclver=2.3.2
 _sslver=4.1.1
@@ -23,7 +23,7 @@ validpgpkeys=('DB2C7CF1B4C265FAEF56E3FC5848A18B8F14184B'  # Martin Matuska <mart
 source=("git+https://github.com/${_pkgname}/${_pkgname}.git?signed#tag=v${pkgver}"
        "libarchive-3.8.3-all-static.patch")
 
-sha512sums=('ff90345323a945930b60a822a0997f079a40f081385cc0f41869ec6d19420a3635883e91da9c13ca7d107d7e01ed2f654c6598aaa714abbe133d49877384f608'
+sha512sums=('71e7391c341060910471d81264d06d386ce98a31970155be8ab5c27e03b549a643ac2b7dae4250c537ed96d8c62f2aea94f4d01a26883a60e97df189923fc74a'
             '8478795f3d980073128c31ddd388a113c55d7d2ecc60ccb0488edf5b34d5156f5e773d62a61083dedd5333ef71613d5af619e1dcf2d9acea372c76746b16f879'
             'f587ea544effb7cfed63b3027bf14baba2c2dbe3a9b6c0c45fc559f7e8cb477b3e9a4a826eae30f929409468c50d11f3e7dc6d2500f41e1af8662a7e96a30ef3'
             'SKIP'
