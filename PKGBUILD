@@ -1,6 +1,6 @@
 # Maintainer: Pranav Kannepalli <pranav.kannepalli@gmail.com>
 pkgname=archductor
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=1
 pkgdesc="Archductor parallel coding-agent workflow tool built around Git worktrees"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('git' 'github-cli' 'openssh' 'sqlite'
 # above because cargo fetches the app's Rune crates from a git repository.
 makedepends=('rust' 'cargo' 'pkgconf' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bed212085d7b4920004f7233db9c4264b9fe2cc3e30540c641ae3f3dbafe5c1b')
+sha256sums=('d1450a7a74ef99142152a9a33aaf4cf9402da7c0b1c0d50e0cacdf799dbdfd4d')
 
 build() {
     cd "conductor-arch-$pkgver"
