@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=chromium-extension-atria-rc
-pkgver=0.4.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Minimal new tab page for Chromium, Chrome and Brave with sandboxed plugins (pre-release)"
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=('chromium: browser to use the extension in'
 # belongs to that id, so every build has to use the same key. It is not used anywhere else.
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "atria.pem")
-sha256sums=('d6cd6b41abb936a24b51aeead73fded697ff335c71336e1913728d6eea4f5555'
+sha256sums=('942e15af5f7054bf14e3e28131f6cc20397fbeed29456cff44f6b134f1b80a0d'
             '52451bdc0d713cc97b5113af6fec0341d8ffee56d80bf86962c288395831b144')
 _id="dnkcncmhlpeibgdlogghomcpckcljnfn"
 
