@@ -2,14 +2,14 @@
 
 pkgname=syspass-cli-bin
 pkgver=0.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI client for sysPass - bin version'
 arch=('x86_64')
 options=(!lto)
 url=https://github.com/ggnosh/syspass-cli
 _rawurl="${url/github.com/raw.githubusercontent.com}/refs/tags/v$pkgver"
 license=('MIT')
-depends=(glibc gcc-libs openssl)
+depends=(glibc libgcc openssl)
 makedepends=(cargo)
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
