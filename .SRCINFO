@@ -1,13 +1,13 @@
 pkgbase = zish
 	pkgdesc = fast, familiar POSIX/bash shell in Zig with kernel-enforced (Landlock+seccomp) sandboxing
-	pkgver = 0.26.4
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/rotkonetworks/zish
 	arch = x86_64
 	license = MIT
 	makedepends = zig>=0.17.0
 	depends = glibc
-	source = zish-0.26.4.tar.gz::https://github.com/rotkonetworks/zish/archive/v0.26.4.tar.gz
-	sha256sums = 78d515f107946dc5d36c944a18092c4b8b1551a025617f8b48af558fc036e9dc
+	source = zish-0.27.0.tar.gz::https://github.com/rotkonetworks/zish/archive/v0.27.0.tar.gz
+	sha256sums = caa40acc5a5758aba6cf6a50edbaf82ecdc0d2c44eb95428b775db13e1e9d160
 
 pkgname = zish
