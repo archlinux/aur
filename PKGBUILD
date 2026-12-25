@@ -14,7 +14,7 @@ pkgdesc="Gtk+ widgets for chat software"
 arch=('i686' 'x86_64')
 url="https://keep.imfreedom.org/talkatu/talkatu"
 license=('GPL-2.0-or-later')
-makedepends=('mercurial' 'meson' 'vala' 'help2man' 'gtk-doc' 'gobject-introspection' 'gtk4' 'gi-docgen' 'gumbo-parser' 'cmark')
+makedepends=('mercurial' 'meson' 'vala' 'help2man' 'gtk-doc' 'gobject-introspection' 'gtk4' 'gi-docgen' 'gumbo-parser' 'cmark' 'glib2-devel')
 source=("hg+https://keep.imfreedom.org/$_pkgname/$_pkgname")
 sha256sums=('SKIP')
 
@@ -26,7 +26,7 @@ pkgver() {
 }
 
 build() {
-  arch-meson build talkatu -Dtests=false
+  arch-meson talkatu build -Dtests=false
   ninja -C build
 }
 

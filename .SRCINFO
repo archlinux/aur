@@ -16,6 +16,7 @@ pkgbase = talkatu-hg
 	makedepends = gi-docgen
 	makedepends = gumbo-parser
 	makedepends = cmark
+	makedepends = glib2-devel
 	source = hg+https://keep.imfreedom.org/talkatu/talkatu
 	sha256sums = SKIP
 
