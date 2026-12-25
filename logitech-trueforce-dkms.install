@@ -28,7 +28,7 @@ post_install() {
            ~/.local/share/logitech-trueforce/sdk/Logi/wheel_sdk/9_1_0/logi_steering_wheel_x86.dll
          (or point --sdk-dir / $LOGITECH_TRUEFORCE_SDK_DIR elsewhere)
       2. Run as your normal user (NOT root):
-           logi-shim --all-steam
+           logi-shim --sdk-sims
       3. Per game in Steam: launch option `logi-launch %command%` and
          Steam Input off. The launcher works out raw HID, the proxies
          and the daemon per game and per wheel; never set
