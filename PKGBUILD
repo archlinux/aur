@@ -4,9 +4,9 @@ pkgbase=proton-vpn-browser-extension
 pkgname=(
     'firefox-extension-proton-vpn'
     'proton-vpn-browser-extension')
-pkgver=1.3.16
+pkgver=1.3.17
 pkgrel=1
-_commit=bf4a25e70b00e4deca7366077f3ca4f99fa0e726
+_commit=f0399240263d523b9829b153332a92422b6869c8
 pkgdesc='Proton VPN browser extension'
 arch=('any')
 url='https://protonvpn.com/'
@@ -16,7 +16,7 @@ makedepends=(
     'npm'
     'zip')
 source=("git+https://github.com/ProtonVPN/proton-vpn-browser-extension.git#commit=${_commit}")
-sha256sums=('80a645714ca5a264cd6c655d4a929c9330ffb4393d7bd4bb80402c746c78c61f')
+sha256sums=('5f5c83c8cf9baea45e2c868eb0a44f17d7eda65904e563b96bc07a48eb2b9c27')
 
 build() {
     cd proton-vpn-browser-extension
