@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=galois
 pkgname=python-$_name
-pkgver=0.4.13
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A performant NumPy extension for Galois fields and their applications"
 arch=(any)
@@ -24,7 +24,7 @@ checkdepends=(
     python-pytest-benchmark
 )
 source=($_name::git+https://github.com/mhostetter/$_name#tag=v$pkgver)
-b2sums=('0a40329b5cda273b0eca6c5e6c17202eb3b3fd58e8eeb4e8c8da0ffab9d69d1f6a0bb26be63d6eeb51bd8bf73ab06eab9342bc64ee49c43606d16f73c180a669')
+b2sums=('ea5a500225b25a9b1784e5a97cfc151511ff8b20ec21f83733c2761843b159ff818c7c1cc4d7b56b71b4ce5e9cefeaf51de318774d3fb010b11fc82dd3e56940')
 
 build() {
     cd $_name
