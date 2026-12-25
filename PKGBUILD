@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=gitunia
-pkgver=0.28.4
+pkgver=0.28.5
 pkgrel=1
 pkgdesc='A keyboard-first terminal Git client'
 arch=(x86_64 aarch64)
@@ -16,7 +16,7 @@ makedepends=(clang
 options=(!strip)
 _archive="${pkgname^}-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('ba71a9f3ca088da8e7e3ea8bab2bf15f9081e31748928b11cc0a02a3cf271bb6')
+sha256sums=('8cda581978350f916e721be5244d927637d5a6cb57ca2c9d3e0cc52e343cf388')
 
 _dotnet_rid() {
 	case "$CARCH" in
