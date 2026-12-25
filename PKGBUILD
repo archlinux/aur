@@ -1,45 +1,66 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
-pkgname=python-skops
-pkgver=0.14.0
-pkgrel=2
-pkgdesc="Tools for sharing scikit-learn based models and putting them in production"
+# Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
+
+_name=skops
+pkgname=python-$_name
+pkgver=0.16.0
+pkgrel=1
+pkgdesc='A set of tools, related to machine learning in production.'
 arch=('any')
-url="https://github.com/skops-dev/skops"
+url="https://github.com/skops-dev/$_name"
 license=('MIT')
-depends=(
-  'python'
-  'python-numpy'
-  'python-packaging'
-  'python-prettytable'
-  'python-scikit-learn'
-  'python-scipy'
-  'python-typing_extensions'
-  'python-joblib'
-  'python-matplotlib'
-  'python-pandas'
-  'python-pytest'
-  'python-yaml'
-)
-optdepends=(
-  'python-rich: for rich terminal output'
-)
-makedepends=(
-  'python-build'
-  'python-installer'
-  'python-setuptools'
-  'python-wheel'
-  'python-hatchling'
-)
-source=("https://files.pythonhosted.org/packages/c8/9f/46448c4e41a4c5ee4bdb74b3758af48e5ff0faeffe40f4e301bfc7594894/skops-${pkgver}.tar.gz")
-sha256sums=('6c8c0e047f691a3a582c3258943eecafcbfd79c8c7eef66260f3703e363254f0')
+depends=('python'
+         'python-numpy'
+         'python-scipy'
+         'python-scikit-learn'
+         'python-prettytable'
+         'python-packaging')
+makedepends=('python-hatchling'
+             'python-hatch-vcs'
+             'python-setuptools-scm'
+             'python-build'
+             'python-installer')
+checkdepends=('python-pytest'
+              'python-flaky'
+              'python-rich'
+              'python-matplotlib'
+              'python-pandas'
+              'python-lightgbm-cpu-only'
+              'python-xgboost-cpu-only'
+              'python-fairlearn'
+              'python-catboost'
+              'pandoc-cli')
+optdepends=('python-rich: rich')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('6ce9d729bc9ac8be39335e843c091d918b5bd80b18d13924d293c5fd34e9f513')
+
+prepare() {
+  cd "$_name-$pkgver"
+  # Use the setuptools-scm version shipped by Arch
+  sed -i '/^requires = /s/"setuptools-scm[<>=!~][^"]*"/"setuptools-scm"/' pyproject.toml
+  # pytest 9.2 deprecates module-scoped fixtures defined as instance methods
+  sed -i 's/^    @pytest.fixture(scope="module")$/    @pytest.fixture/' skops/io/tests/test_external.py
+}
 
 build() {
-  cd "skops-${pkgver}"
+  cd "$_name-$pkgver"
+  export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
   python -m build --wheel --no-isolation
 }
 
+check() {
+  local pytest_options=(
+    -vv
+    --disable-warnings
+    --override-ini="addopts="
+    --doctest-modules
+  )
+  cd "$_name-$pkgver"
+  PYTHONPATH=$PWD pytest "${pytest_options[@]}" $_name
+}
+
 package() {
-  cd "skops-${pkgver}"
+  cd "$_name-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
