@@ -8,6 +8,6 @@ pkgbase = xur
 	options = !strip
 	options = !debug
 	source = xur-0.2.0-bundle.tar.gz::https://github.com/pigeonhands/xur/releases/download/v0.2.0/xur-0.2.0-bundle.tar.gz
-	sha256sums = 78552577da1dddb1cac95873d7ea8656a45139185bf609df62fe9854e04e32b5
+	sha256sums = f61e55fb6ee6e411ce63153c9575bf4a37b99d89b21bb6582aa15dd6c78018e4
 
 pkgname = xur

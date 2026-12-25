@@ -10,7 +10,7 @@ license=('MIT OR Apache-2.0')
 options=('!strip' '!debug')
 _repo="https://github.com/pigeonhands/$pkgname"
 source=("$pkgname-$pkgver-bundle.tar.gz::$_repo/releases/download/v$pkgver/$pkgname-$pkgver-bundle.tar.gz")
-sha256sums=('78552577da1dddb1cac95873d7ea8656a45139185bf609df62fe9854e04e32b5')
+sha256sums=('f61e55fb6ee6e411ce63153c9575bf4a37b99d89b21bb6582aa15dd6c78018e4')
 
 package() {
   cd "$pkgname-$pkgver"
