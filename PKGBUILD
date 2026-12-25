@@ -1,6 +1,6 @@
 # Maintainer: Kewl <xrjy@nygb.rh.bet(rot13)>
 pkgname=rpc-gateway-git
-pkgver=0.4.0.r576.dc52f20
+pkgver=0.6.43.r703.2a29830
 pkgrel=1
 pkgdesc="RPC gateway with automatic failover, load balancing, and request routing capabilities"
 arch=('x86_64' 'aarch64')
@@ -44,10 +44,10 @@ package() {
   install -Dm644 example_config.yml "$pkgdir/etc/rpc-gateway/config.yml.example"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   
-  # Install systemd service template
+  # Template: the instance name is the config's path (see systemd-escape --path)
   install -Dm644 contrib/systemd/rpcgateway.service "$pkgdir/usr/lib/systemd/system/rpcgateway@.service"
-  
-  # Create default instance
-  install -dm755 "$pkgdir/etc/systemd/system"
-  ln -s /usr/lib/systemd/system/rpcgateway@.service "$pkgdir/etc/systemd/system/rpcgateway.service"
+
+  # Default service, with a fixed config path
+  sed 's|%I|/etc/rpc-gateway/config.yml|' contrib/systemd/rpcgateway.service |
+    install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/system/rpcgateway.service"
 }

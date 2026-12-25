@@ -1,6 +1,6 @@
 pkgbase = rpc-gateway-git
 	pkgdesc = RPC gateway with automatic failover, load balancing, and request routing capabilities
-	pkgver = 0.4.0.r576.dc52f20
+	pkgver = 0.6.43.r703.2a29830
 	pkgrel = 1
 	url = https://github.com/kewlfft/rpc-gateway
 	arch = x86_64
