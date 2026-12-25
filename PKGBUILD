@@ -1,7 +1,7 @@
 # Maintainer: graysky <therealgraysky AT proton DOT me>
 
 pkgname=myfitnesspal-mcp
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="MCP server for MyFitnessPal: log, search, and analyze your food diary from any MCP client"
 arch=(any)
@@ -12,7 +12,7 @@ makedepends=(python-build python-hatchling python-installer)
 checkdepends=(python-pytest)
 optdepends=('python-playwright: auto-refresh expired session cookies via headless browser (run: playwright install chromium)')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=(078e08fb2591baf68e7ca31dc9b52b8a8003db7f7a240075411529743c1c2168)
+sha256sums=('9665a0c2099c5a3c2aab6fa4ab7bab57bb96a7513b40a8e1405ca9c7d9bf34a7')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
