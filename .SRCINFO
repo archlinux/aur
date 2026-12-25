@@ -1,6 +1,6 @@
 pkgbase = genoffice-bin
 	pkgdesc = Free, open-source AI office suite: docs, sheets, slides, PDF and markdown editors
-	pkgver = 0.15.259
+	pkgver = 0.15.549
 	pkgrel = 1
 	url = https://github.com/genspark-ai/genoffice
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = genoffice-bin
 	provides = genoffice
 	conflicts = genoffice
 	options = !debug
-	source = https://github.com/genspark-ai/genoffice/releases/download/v0.15.259/genoffice_0.15.259_amd64.deb
-	sha256sums = cb6239a5873747ecc251cb5583dd3e40d266fc2c384f100559a93ca66a7a6530
+	source = https://github.com/genspark-ai/genoffice/releases/download/v0.15.549/genoffice_0.15.549_amd64.deb
+	sha256sums = 3584e0c34efca94383cf0841997fb2b61370994e457a7683134cda798c740fd6
 
 pkgname = genoffice-bin
