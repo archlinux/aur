@@ -8,7 +8,7 @@
 
 pkgname=ffmpeg-svt-av2
 pkgver=9.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Complete solution to record, convert and stream audio and video. With svt-av2 support'
 arch=(x86_64)
 url=https://ffmpeg.org
@@ -126,12 +126,12 @@ conflicts=(
 )
 source=(
   "git+https://git.ffmpeg.org/ffmpeg.git?signed#tag=n${pkgver}"
-  "svt-av2-v0.1-rc.tar.gz::https://github.com/AOMediaCodec/SVT-AV2/archive/refs/tags/v0.1-rc.tar.gz"
+  "svt-av2-v0.1.tar.gz::https://github.com/AOMediaCodec/SVT-AV2/archive/refs/tags/v0.1.tar.gz"
   "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/raw/2-9.1-4/0001-Add-av_stream_get_first_dts-for-Chromium.patch"
   "fix_build_with_vulkan_headers_1.4.370.patch::https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8538c65284488a4d6fb16e1a2f1624269b98e7bc"
 )
 b2sums=('c15bec5d82a33d58d96bca03374b56bc1ffcfb9e9c705106eb05cba0dfd2d6003d3eb05bfc5b325ce1458fcff6bef93db75168da5640ea4dc5bd8b31294cfdd8'
-        '3a22f38cb4c5528e8d2aca8372a27163e96fb65c755cd894ed997d96b2677e9a5743ffa55355294facdc83290d3c36f7af6c78c9f013c88a3920491274f070d3'
+        'c456d044a8e5a0443ea3cf0af9fdcaf54e91b8c65a25ee32a1134dedbd1e26ed8650fb3fc559e483563e479abef289283880a0a210715873877f6c056af3f55f'
         'e5f7b79f7731be9ee5a7280a9221fb531ac5a2d9820fc5870b68b0eabea667dfbe8f39f41c1e1763a4c84982896afaa54c81ff57847d203b70afafd726689e5d'
         'cafeb201b0ab57f71459f0ba433bebe7842cef94c7dce7b160054f8e229590084cb6ccc1878bde35434ee86d4852e1e88a5bb081a1a8a8047b1bb4f4a246e4ba')
 validpgpkeys=(DD1EC9E8DE085C629B3E1846B18E8928B3948D64) # Michael Niedermayer <michael@niedermayer.cc>
@@ -146,9 +146,9 @@ prepare() {
   git apply -3 ../fix_build_with_vulkan_headers_1.4.370.patch
 
   # svt-av2 patches
-  git apply -3 "$srcdir/SVT-AV2-0.1-rc/ffmpeg_plugin/n9.0/0001-avcodec-add-AV2-codec-ID.patch"
-  git apply -3 "$srcdir/SVT-AV2-0.1-rc/ffmpeg_plugin/n9.0/0002-avformat-ivfenc-riff-add-AV2-support.patch"
-  git apply -3 "$srcdir/SVT-AV2-0.1-rc/ffmpeg_plugin/n9.0/0003-avcodec-add-SVT-AV2-encoder-wrapper.patch"
+  git apply -3 "$srcdir/SVT-AV2-0.1/ffmpeg_plugin/n9.0/0001-avcodec-add-AV2-codec-ID.patch"
+  git apply -3 "$srcdir/SVT-AV2-0.1/ffmpeg_plugin/n9.0/0002-avformat-ivfenc-riff-add-AV2-support.patch"
+  git apply -3 "$srcdir/SVT-AV2-0.1/ffmpeg_plugin/n9.0/0003-avcodec-add-SVT-AV2-encoder-wrapper.patch"
 }
 
 build() {
