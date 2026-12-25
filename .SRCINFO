@@ -1,6 +1,6 @@
 pkgbase = xpt
 	pkgdesc = a package-management suite for .xpt packages
-	pkgver = 0.14.1
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://sr.ht/~juanvel400/xpt
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = xpt
 	depends = libarchive
 	depends = zstd
 	depends = sqlite3
-	source = https://dl.juanvel400.com/xpt/xpt-0.14.1.tar.xz
-	sha256sums = 2decdd7077bdc7838487cb9d730ee10713d93821fd697fd60cc69635cb584783
+	source = https://dl.juanvel400.com/xpt/xpt-0.15.0.tar.xz
+	sha256sums = c385a0346be4499f2f712a30d9c1767d559baaf0cc0a90c1c9df85ac701fcf4d
 
 pkgname = xpt

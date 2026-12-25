@@ -1,6 +1,6 @@
 # Maintainer: juanvel400 <me@juanvel400.com>
 pkgname=xpt
-pkgver=0.14.1
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="a package-management suite for .xpt packages"
 arch=('x86_64')
@@ -9,11 +9,13 @@ license=('BSD-3-Clause')
 depends=(openssl libarchive zstd sqlite3)
 makedepends=(pkg-config meson ninja)
 source=("https://dl.juanvel400.com/$pkgname/$pkgname-$pkgver.tar.xz")
-sha256sums=('2decdd7077bdc7838487cb9d730ee10713d93821fd697fd60cc69635cb584783')
+sha256sums=('1ae31492cf4c74cc7d257066a47b66e2f0dfa3faa1e32a52a981bd8755ecaadd')
 
 build() {
     cd "$pkgname-$pkgver"
-    meson setup build --prefix=/usr --sysconfdir=/etc --localstatedir=/var --buildtype=release -Ddoxygen=disabled
+    meson setup build \
+        --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+        --buildtype=release -Ddoxygen=disabled
     meson compile -C build
 }
 
