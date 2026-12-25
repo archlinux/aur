@@ -1,6 +1,6 @@
 pkgbase = courier-maildrop
 	pkgdesc = mail delivery agent - procmail like but nicer syntax
-	pkgver = 4.0.2
+	pkgver = 4.0.5
 	pkgrel = 1
 	url = https://courier-mta.org/maildrop/
 	arch = i686
@@ -13,10 +13,10 @@ pkgbase = courier-maildrop
 	depends = courier-unicode>=2.1
 	depends = libidn
 	conflicts = courier-mta
-	source = https://downloads.sourceforge.net/project/courier/maildrop/4.0.2/maildrop-4.0.2.tar.bz2
+	source = https://downloads.sourceforge.net/project/courier/maildrop/4.0.5/maildrop-4.0.5.tar.bz2
 	options = !libtool
 	options = !staticlibs
-	sha512sums = d02c7e9868441e0c4df3a9ada3616b9effe07bbb42ccd447ef301659e2b67ad6405aeec2a638015fa52dafbd0c1941cef930bd4211e364ef77ad4994d560b245
+	sha512sums = cb78fc43faed0dbcdde04f5b438dadad1200530ca22920e5792c46bfc6cda872c5d5efadd06c67acddc18dea226b73dcd24f26276a6b9e7390a0a1d12704c885
 
 pkgname = courier-maildrop
 
