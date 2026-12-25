@@ -1,7 +1,7 @@
 # Maintainer: Neal Peng <vimlinux@proton.me>
 pkgname=markra
 _pkgname=Markra
-pkgver=2.14.14
+pkgver=2.14.15
 pkgrel=1
 pkgdesc="A WYSIWYG Markdown editor with native AI."
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_x64.rpm")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.rpm")
 
-sha256sums_x86_64=('cfed7d35c5ec656008e72afbff4c321f886f812965c912ff641d1c8e5693f977')
-sha256sums_aarch64=('2c3e07c2dc0be8f530d92048ccba84861d727693690b3bf134ff6245e1f6b5c3')
+sha256sums_x86_64=('0530413b8d699f5430ab28bba2f3f44205848f196d462575a9d02d41c3566486')
+sha256sums_aarch64=('9832160eeb18168280ca34ba98afb3b28c2044005aa554cda4f37331f4b6d325')
 
 package() {
     install -Dm755 -t "$pkgdir/usr/bin" "${srcdir}/usr/bin/markra"
