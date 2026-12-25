@@ -1,19 +1,19 @@
 # Maintainer: Ben Westover <me@benthetechguy.net>
 
 pkgname=rust2rpm-helper
-pkgver=0.1.6
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Helper functionality for rust2rpm"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
 url="https://pagure.io/fedora-rust/rust2rpm-helper"
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('cargo')
-source=("https://pagure.io/fedora-rust/rust2rpm-helper/archive/$pkgver/rust2rpm-helper-$pkgver.tar.gz")
-sha256sums=('19247ba195aed9aaceb83a6361bae67e8402fb5479f44007eda481737aec5db7')
+source=("https://codeberg.org/rust2rpm/rust2rpm-helper/archive/v$pkgver.tar.gz")
+sha256sums=('c41effdb5f6a3e5b9d1aab895b0f64974bd51ba21e42305d5606047d469717bf')
 
 prepare() {
-	cd "$pkgname-$pkgver"
+	cd $pkgname
 
 	if [ $CARCH = "armv7h" ]; then
 		TARGET="armv7-unknown-linux-gnueabihf"
@@ -26,19 +26,19 @@ prepare() {
 }
 
 build() {
-	cd "$pkgname-$pkgver"
+	cd $pkgname
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release --all-features
 }
 
 check() {
-	cd "$pkgname-$pkgver"
+	cd $pkgname
 	export RUSTUP_TOOLCHAIN=stable
 	cargo test --frozen --all-features
 }
 
 package() {
-	cd "$pkgname-$pkgver"
+	cd $pkgname
 	install -Dm755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
 }

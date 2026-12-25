@@ -1,6 +1,6 @@
 pkgbase = rust2rpm-helper
 	pkgdesc = Helper functionality for rust2rpm
-	pkgver = 0.1.6
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://pagure.io/fedora-rust/rust2rpm-helper
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = rust2rpm-helper
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
-	source = https://pagure.io/fedora-rust/rust2rpm-helper/archive/0.1.6/rust2rpm-helper-0.1.6.tar.gz
-	sha256sums = 19247ba195aed9aaceb83a6361bae67e8402fb5479f44007eda481737aec5db7
+	source = https://codeberg.org/rust2rpm/rust2rpm-helper/archive/v0.2.0.tar.gz
+	sha256sums = c41effdb5f6a3e5b9d1aab895b0f64974bd51ba21e42305d5606047d469717bf
 
 pkgname = rust2rpm-helper
