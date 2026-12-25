@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=lfc
+GenericName=lfc
+Comment=A multi-platform proxy client based on the Concord core with LazyCat network support
+Icon=lfc
+Exec=lfc %U
+MimeType=x-scheme-handler/clash;x-scheme-handler/clashmeta;x-scheme-handler/flclash;x-scheme-handler/lfc;
+Categories=Network;
+Keywords=lfc;FlClash;Clash;Concord;LazyCat;Proxy;
+StartupNotify=true
+StartupWMClass=com.lfc
