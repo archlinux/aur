@@ -1,6 +1,6 @@
 pkgbase = ilspy-bin
 	pkgdesc = .NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more)
-	pkgver = 11.2.0.10050
+	pkgver = 11.3.0.10298
 	pkgrel = 1
 	url = https://github.com/icsharpcode/ILSpy
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = ilspy-bin
 	conflicts = ilspy-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/icsharpcode/ILSpy/releases/download/v11.2/ilspy_11.2.0.10050-1_amd64.deb
-	sha256sums_x86_64 = f37ab2809f3e62ae47986b3c5a976fcea48826f8c48e5521a907f43e53b987de
+	source_x86_64 = https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ilspy_11.3.0.10298-1_amd64.deb
+	sha256sums_x86_64 = 53cd66f568baf0856cf94428af84370203f76dfbbc46fa8b5c7f34c175872a68
 
 pkgname = ilspy-bin
