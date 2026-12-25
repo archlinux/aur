@@ -27,7 +27,6 @@ pkgbase = hyperclix-bin
 	optdepends = xdg-desktop-portal: Native desktop file picker dialogs
 	provides = hyperclix
 	conflicts = hyperclix
-	conflicts = hyperclix-git
 	options = !debug
 	options = !strip
 	source = hyperclix-bin-1.1.0-1-x86_64.tar.zst::https://github.com/Nixie24/hyperclix-aur/releases/download/v1.1.0-1/hyperclix-bin-1.1.0-1-x86_64.tar.zst
