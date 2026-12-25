@@ -3,12 +3,12 @@
 
 pkgname=hq
 pkgver=3.2
-pkgrel=4
+pkgrel=5
 pkgdesc='HTML processor inspired by jq'
 arch=('x86_64')
 url='https://github.com/coderobe/hq'
 license=('AGPL3')
-depends=('gcc-libs' 'modest')
+depends=('libgcc' 'libstdc++' 'modest')
 makedepends=('git' 'meson' 'fmt')
 source=("git+${url}#tag=${pkgver}"
         "fmt-format.patch")
