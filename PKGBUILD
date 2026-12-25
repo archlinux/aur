@@ -2,12 +2,12 @@
 
 pkgname=syndical
 pkgver=1.1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="A cleaner, more understandable, and faster firmware downloader and decrypter for Samsung devices"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Samsung-Loki/Syndical"
 license=('MPL-2.0')
-depends=('dotnet-runtime-7.0' 'gcc-libs' 'glibc' 'openssl-1.1')
+depends=('dotnet-runtime-7.0' 'libgcc' 'libstdc++' 'glibc' 'openssl-1.1')
 makedepends=('dotnet-sdk-7.0' 'patch')
 optdepends=('android-udev: Adds udev rules for non-root users (Group adbusers)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Samsung-Loki/Syndical/archive/refs/tags/v$pkgver.tar.gz"
