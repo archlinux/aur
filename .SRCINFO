@@ -1,6 +1,6 @@
 pkgbase = keestone-bin
 	pkgdesc = A KeePass-compatible password manager built with Flutter
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/lyj404/keestone
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = keestone-bin
 	depends = libxi
 	provides = keestone
 	conflicts = keestone
-	source_x86_64 = KeeStone-v1.1.1-1-linux-x64.tar.gz::https://github.com/lyj404/keestone/releases/download/v1.1.1/KeeStone-v1.1.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 61a5bf971c8416e35fc0070d81df2fa64306fb43fdb591f47181260a8b5ec9bc
-	source_aarch64 = KeeStone-v1.1.1-1-linux-arm64.tar.gz::https://github.com/lyj404/keestone/releases/download/v1.1.1/KeeStone-v1.1.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = e7b8a22f110a95b007c7f6caf03eb9debf9220f03e6ed84c0384baa03809e09c
+	source_x86_64 = KeeStone-v1.1.2-1-linux-x64.tar.gz::https://github.com/lyj404/keestone/releases/download/v1.1.2/KeeStone-v1.1.2-linux-x64.tar.gz
+	sha256sums_x86_64 = 8d13332f567cb5d4436fc0065ef2b55f825f28384382bf61042bd7fa832d6626
+	source_aarch64 = KeeStone-v1.1.2-1-linux-arm64.tar.gz::https://github.com/lyj404/keestone/releases/download/v1.1.2/KeeStone-v1.1.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1659b98cfdca83709cba09747731b855e5a62ab75df4d25af9b921bdd2169189
 
 pkgname = keestone-bin
