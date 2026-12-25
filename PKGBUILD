@@ -12,7 +12,7 @@ _appname=${_pkgname}
 pkgname=${_cratename}
 pkgdesc="Real-time network diagnostics TUI — like htop for your network"
 
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -33,7 +33,7 @@ install="${_appname}.install"
 options=('!lto' '!strip')
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('9abeeabd39e792e53e201fa3fbd367759a76a151e557c25c3c8881f39c788077')
+sha256sums=('d0d9aec0fbdd4bcd6b2cfa285fc9a6a601498b7d9c91fb7f16bf1b8362c85b82')
 
 prepare() {
   cd ${srcdir}/${_cratename}-${_pkgvername} || exit 1

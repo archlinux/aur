@@ -1,6 +1,6 @@
 pkgbase = netwatch-tui
 	pkgdesc = Real-time network diagnostics TUI — like htop for your network
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/matthart1983/netwatch
 	install = netwatch.install
@@ -17,7 +17,7 @@ pkgbase = netwatch-tui
 	provides = netwatch
 	options = !lto
 	options = !strip
-	source = netwatch-1.0.2.crate::https://crates.io/api/v1/crates/netwatch-tui/1.0.2/download
-	sha256sums = 9abeeabd39e792e53e201fa3fbd367759a76a151e557c25c3c8881f39c788077
+	source = netwatch-1.1.0.crate::https://crates.io/api/v1/crates/netwatch-tui/1.1.0/download
+	sha256sums = d0d9aec0fbdd4bcd6b2cfa285fc9a6a601498b7d9c91fb7f16bf1b8362c85b82
 
 pkgname = netwatch-tui
