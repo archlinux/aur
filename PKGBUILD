@@ -2,7 +2,7 @@
 # Maintainer: Chris Werner Rau <aur@cwrau.io>
 
 pkgname=nova
-pkgver=3.12.5 # renovate: datasource=github-releases depName=FairwindsOps/nova
+pkgver=3.13.1 # renovate: datasource=github-releases depName=FairwindsOps/nova
 pkgrel=1
 pkgdesc='A cli tool to find outdated Helm charts running in your Kubernetes cluster'
 arch=(x86_64)
@@ -10,7 +10,7 @@ url="https://github.com/FairwindsOps/$pkgname"
 license=(Apache)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-md5sums=('aa398cd5dbae840405e01d0a0d5bf646')
+md5sums=('fddaaebb4600f3ec13cb8e6fe517527e')
 
 build() {
   cd nova-$pkgver
