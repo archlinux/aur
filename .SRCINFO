@@ -1,6 +1,6 @@
 pkgbase = trayplay
 	pkgdesc = Instant Replay (DVR) app for KDE using gpu-screen-recorder in the background
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/kabuspl/trayplay
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = trayplay
 	depends = kirigami
 	depends = ki18n
 	depends = kcoreaddons
-	source = trayplay-2.0.0.tar.gz::https://github.com/kabuspl/trayplay/archive/v2.0.0.tar.gz
-	sha256sums = 71378140147e106099b2f3e8b6a78602292e3e16cf0ba99013c92fd87244948a
+	source = trayplay-2.1.0.tar.gz::https://github.com/kabuspl/trayplay/archive/v2.1.0.tar.gz
+	sha256sums = 8a10e06d7dc1dde31461702207f55a06964125bcb76b215c5a4f00b89ec59fcd
 
 pkgname = trayplay
