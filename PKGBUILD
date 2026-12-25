@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=qiskit-addon-opt-mapper
 pkgname=python-$_name
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Mapping combinatorial optimization problems to quantum computers"
 arch=(any)
@@ -28,7 +28,7 @@ checkdepends=(
     python-pytest-subtests
 )
 source=($_name::git+https://github.com/Qiskit/$_name.git#tag=$pkgver)
-b2sums=('2aed23e47dbcab281543137d0cafce89a5e3e6a5a910635afcfdd68cd84f6bf730a21b2e1e12f2993d4df70e98f82bb594b25063d7fa5dc148f90013c9f1c948')
+b2sums=('85d8214d18d8163bad7965abedd859bc90aefd8b577650c2567a62836fe218ea9a7cdf6117af999d5aea3ce1fab5ee067d532ca4e65f4079c37e5af9d77bfa1a')
 
 build() {
     cd $_name
