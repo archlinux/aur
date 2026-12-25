@@ -1,6 +1,6 @@
 # Maintainer: Parvez Ali <https://github.com/hereparvezali>
 pkgname=ppd-rs
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Ultra-low-RAM standalone Rust replacement for tuned-ppd and power-profiles-daemon"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ provides=('power-profiles-daemon')
 conflicts=('power-profiles-daemon' 'tuned-ppd' 'tlp-pd')
 backup=('etc/ppd-rs.conf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('22e3c44d1019e7bf8a3f5c1644918cc4038241b6a2612df3c97aa4af089e25be')
+sha256sums=('b57572e23c395ccfbaacb8852863f572a7eb3cf0f4f4c1396cdf0f3352f2af7a')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -34,7 +34,8 @@ build() {
 check() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo test --frozen
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --release
 }
 
 package() {
