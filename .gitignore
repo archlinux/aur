@@ -1,0 +1,4 @@
+src/
+pkg/
+linguist/
+*.pkg.tar.zst
