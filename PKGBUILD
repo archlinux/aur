@@ -1,7 +1,7 @@
 # Use approved release-source.conf for publication or an isolated local
 # candidate-source.conf for native testing. Both modes verify source hashes.
 pkgname=pivra
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 # Prevent makepkg from generating a separate pivra-debug package.
 options=('!debug')
