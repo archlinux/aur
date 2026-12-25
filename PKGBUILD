@@ -6,7 +6,7 @@
 # (halley-git provides=halley).
 
 pkgname=halley-full
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="Metapackage: the full Halley Wayland desktop (compositor and portal)"
 arch=('any')
