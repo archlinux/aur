@@ -1,6 +1,6 @@
 pkgbase = shutr-git
 	pkgdesc = Fast screenshot tool for Hyprland
-	pkgver = 1.0.0.r0.gea8f0b0
+	pkgver = 1.0.1.r0.g71e8a4e
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/shutr
 	arch = x86_64
@@ -13,6 +13,8 @@ pkgbase = shutr-git
 	provides = shutr
 	conflicts = shutr
 	source = shutr::git+https://git.arch-box.net/LukasVH/shutr.git
+	source = freezr::git+https://git.arch-box.net/LukasVH/freezr.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = shutr-git
