@@ -1,7 +1,7 @@
 # Maintainer: Euroysx <86921629+Euroysx@users.noreply.github.com>
 
 pkgname=asciiwm
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc='Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager'
 arch=(x86_64 aarch64)
@@ -28,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/libraries-1/asciiwm-vendor.tar.xz")
 install=$pkgname.install
 noextract=(asciiwm-vendor.tar.xz)
-sha256sums=('316a1c97ba1585e44ce48daae3b2f77cf19be59573b6d59a921a7fd73849a962'
+sha256sums=('e63aab487d522f85fa2183e27548455de8deda9d9ceb4a03c28bc8610b2c928e'
             '0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1')
 
 prepare() {
