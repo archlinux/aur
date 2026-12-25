@@ -83,6 +83,7 @@ package() {
   if [ -f "LICENSE" ]; then
     install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   fi
+  install -Dm644 "licenses/THIRD-PARTY.txt" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.txt"
 
   # Desktop entry & app icon
   install -Dm644 "crates/rox/assets/app/rox.desktop" "$pkgdir/usr/share/applications/rox.desktop"
