@@ -3,7 +3,7 @@
 
 pkgname=onetalker
 pkgver=2026.12
-pkgrel=1
+pkgrel=2
 pkgdesc='An Augmentative and Alternative Communication (AAC) Aid'
 arch=(x86_64)
 url='https://onetalker.org'
@@ -13,11 +13,13 @@ depends=(
   onnxruntime
   protobuf
   alsa-lib
-  gcc-libs
+  libgcc
+  libstdc++
   glibc
   bash
 )
 makedepends=(
+  git
   cargo
   clang
   cmake
