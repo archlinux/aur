@@ -4,11 +4,13 @@
 # Publish: copy this file as PKGBUILD plus ltd.install into the separate AUR
 # repo `linux-trackpad-driver-git`, then `makepkg --printsrcinfo > .SRCINFO`.
 # Do not repush for mere pkgver bumps (see AUR VCS guidelines); pkgver()
-# auto-updates on build. Pre-first-tag fallback is plain `r<revcount>.<hash>`
+# auto-updates on build. The version below is what the AUR shows until then, so
+# each release raises it: linux-trackpad-driver-app asks for a minimum version.
+# Pre-first-tag fallback is plain `r<revcount>.<hash>`
 # so it sorts below the first `0.1.0.r...` tag build (no version rollback).
 
 pkgname=linux-trackpad-driver-git
-pkgver=r214.b01ae61
+pkgver=0.1.6.r8.g8d7d2c9
 pkgrel=1
 pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2 — git snapshot"
 arch=('x86_64' 'aarch64')
@@ -16,8 +18,9 @@ url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
 license=('MIT' 'Apache-2.0')
 depends=('gcc-libs' 'glibc' 'systemd')
 makedepends=('cargo' 'git')
-optdepends=('libinput: pointer/palm processing for passthrough events and hwdb quirks (see INSTALL.md "hwdb note")')
-provides=('linux-trackpad-driver')
+optdepends=('libinput: pointer/palm processing for passthrough events and hwdb quirks (see INSTALL.md "hwdb note")'
+            'linux-trackpad-driver-app: Trackpad Studio, a settings app')
+provides=("linux-trackpad-driver=$pkgver")
 conflicts=('linux-trackpad-driver' 'linux-trackpad-driver-bin')
 backup=('etc/linux-trackpad-driver/config.toml')
 install=ltd.install
