@@ -1,6 +1,6 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="A customizable shell for Wayland"
 license=('GPL-3.0-only')
@@ -29,6 +29,8 @@ optdepends=(
     'hyprland: supported compositor'
     'matugen: wallpaper color scheme and theming other apps'
     'niri: supported compositor'
+    'sway: supported compositor'
+    'umbriel: supported compositor'
     'xdg-utils: open saved screenshots and recordings'
 )
 makedepends=(
@@ -37,7 +39,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('18da4105603924d2a2f2822433b3eef3a8b145bdebabd7930c289cd514b2eeab')
+sha256sums=('09ff098481d4e600ccda8f139880bb24267197818f3d7b5979b080528d248276')
 
 build() {
     cd "OkShell-$pkgver"

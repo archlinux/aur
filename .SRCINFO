@@ -1,6 +1,6 @@
 pkgbase = okshell
 	pkgdesc = A customizable shell for Wayland
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/JohnOberhauser/OkShell
 	arch = x86_64
@@ -27,9 +27,11 @@ pkgbase = okshell
 	optdepends = hyprland: supported compositor
 	optdepends = matugen: wallpaper color scheme and theming other apps
 	optdepends = niri: supported compositor
+	optdepends = sway: supported compositor
+	optdepends = umbriel: supported compositor
 	optdepends = xdg-utils: open saved screenshots and recordings
 	options = !lto
-	source = okshell-0.24.0.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.24.0.tar.gz
-	sha256sums = 18da4105603924d2a2f2822433b3eef3a8b145bdebabd7930c289cd514b2eeab
+	source = okshell-0.25.0.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.25.0.tar.gz
+	sha256sums = 09ff098481d4e600ccda8f139880bb24267197818f3d7b5979b080528d248276
 
 pkgname = okshell
