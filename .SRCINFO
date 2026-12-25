@@ -1,6 +1,6 @@
 pkgbase = neomusic
 	pkgdesc = Retro CD-player music app with a cyberpunk LCD UI
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://neomusic.tashila.me
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = neomusic
 	depends = zlib
 	depends = hicolor-icon-theme
 	options = !strip
-	source = https://github.com/tashilapathum/NeoMusic/releases/download/linux-v0.2.0/neomusic-0.2.0-linux-x86_64.tar.gz
-	sha256sums = c2ea86c687e9b981485a35fee34b52de4e0c225f3e4fec3b12ce2323de384d93
+	source = https://github.com/tashilapathum/NeoMusic/releases/download/linux-v0.3.0/neomusic-0.3.0-linux-x86_64.tar.gz
+	sha256sums = a1eff8c8b5328241c9b0a99fa59cb8211d0b5b5b5019a47bcd66c76a25bad272
 
 pkgname = neomusic
