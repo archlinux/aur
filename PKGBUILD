@@ -2,13 +2,13 @@
 
 pkgname=git-statuses
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A command-line tool to display the status of multiple Git repositories.'
 arch=('x86_64')
 options=(!lto)
 url=https://github.com/bircni/git-statuses
 license=('MIT')
-depends=(glibc gcc-libs libgit2)
+depends=(glibc libgcc libgit2)
 makedepends=(cargo)
 conflicts=("$pkgname-bin")
 
