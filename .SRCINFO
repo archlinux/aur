@@ -1,0 +1,14 @@
+pkgbase = installproof
+	pkgdesc = Verify published CLI installs (PyPI, npm, crates.io, AUR, GitHub Releases) in clean containers
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/hamza-abdelmoumene/installproof
+	arch = any
+	license = MIT
+	depends = nodejs>=22
+	depends = docker
+	optdepends = git: detect the release tag and the repository to check
+	source = installproof-0.2.0.tar.gz::https://github.com/hamza-abdelmoumene/installproof/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 933a3181cc0f5fb9db47a5556dee0ae43f07bbfb0235c0ca26c2f7b2e8c12569
+
+pkgname = installproof
