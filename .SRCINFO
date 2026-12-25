@@ -1,7 +1,7 @@
 pkgbase = shuvarie
 	pkgdesc = The Rust coding agent TUI for chivalrous people
 	pkgver = 0.7.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/shuvarie/shuvarie
 	arch = x86_64
 	arch = aarch64
