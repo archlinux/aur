@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=lichtfeld-studio
 pkgver=0.5.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Real-time 3D Gaussian Splatting studio for point cloud visualization and editing"
 arch=('x86_64')
 url="https://github.com/MrNeRF/LichtFeld-Studio"
@@ -13,7 +13,9 @@ depends=(
     'dbus'
     'ffmpeg'
     'freetype2'
-    'gcc-libs'
+    'libgcc'
+    'libgomp'
+    'libstdc++'
     'glibc'
     'gtk3'  # libgtk-3/libgdk-3, linked via nativefiledialog-extended's GTK backend
     'hicolor-icon-theme'
