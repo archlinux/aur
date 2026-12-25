@@ -1,15 +1,16 @@
 pkgbase = brunsli-git
 	pkgdesc = Lossless JPEG repacker (git version)
-	pkgver = 0.1.r85.gcbbc39a
-	pkgrel = 2
+	pkgver = 0.1.r115.gc18b962
+	pkgrel = 1
 	url = https://github.com/google/brunsli/
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = git
 	makedepends = python
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = brunsli
 	conflicts = brunsli
 	source = git+https://github.com/google/brunsli.git
@@ -19,6 +20,6 @@ pkgbase = brunsli-git
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = a3e576154381db0774ef46c41f603ad8c6699239dd8a4d9fff4e712aa87547f4
+	sha256sums = 696cdb001cda922625dc70243f7ad554c27dc88e8bc432d40d7a09377b360d07
 
 pkgname = brunsli-git

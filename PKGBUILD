@@ -2,14 +2,20 @@
 # Contributor: spider-mario <spidermario@free.fr>
 
 pkgname=brunsli-git
-pkgver=0.1.r85.gcbbc39a
-pkgrel=2
+pkgver=0.1.r115.gc18b962
+pkgrel=1
 pkgdesc='Lossless JPEG repacker (git version)'
 arch=('x86_64')
 url='https://github.com/google/brunsli/'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
-makedepends=('cmake' 'git' 'python')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++')
+makedepends=(
+    'cmake'
+    'git'
+    'python')
 provides=('brunsli')
 conflicts=('brunsli')
 source=('git+https://github.com/google/brunsli.git'
@@ -19,7 +25,7 @@ source=('git+https://github.com/google/brunsli.git'
 sha256sums=('SKIP'
             'SKIP'
             'SKIP'
-            'a3e576154381db0774ef46c41f603ad8c6699239dd8a4d9fff4e712aa87547f4')
+            '696cdb001cda922625dc70243f7ad554c27dc88e8bc432d40d7a09377b360d07')
 
 prepare() {
     git -C googletest config --local advice.detachedHead false
@@ -40,8 +46,7 @@ build() {
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
-        -DCMAKE_POLICY_VERSION_MINIMUM:STRING="3.5.0" \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
