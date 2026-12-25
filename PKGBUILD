@@ -9,7 +9,7 @@
 
 _pkgname=tmux-mcp-rs
 pkgname="${_pkgname}-bin"
-pkgver=0.6.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A Model Context Protocol (MCP) server for tmux, written in Rust (binary release)"
 url="https://github.com/bnomei/tmux-mcp"
@@ -21,8 +21,8 @@ conflicts=("${_pkgname}")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
 sha256sums=('077d138387dd107179fec3cefab95ced64f27c20845d014488fc542c4093c962')
-sha256sums_x86_64=('6d2042b74bb1f35ef6e274a15d72a99a621fcd178c26367ed076dfd92dba786d')
-sha256sums_aarch64=('7afd734bbec5dc825031c94181ae944bd5511c574967bae5e8f0a694db0607d9')
+sha256sums_x86_64=('6082a4a3cfd1d4f9dc9d31c30d8cbd72ad67c546541ffc36ed2d57a9b92b9f5b')
+sha256sums_aarch64=('3b4191f3ba8b5563eec1838f50f4b34934a7a959297df3a95c70b0d630d98fd9')
 source=("LICENSE::${url}/raw/v${pkgver}/LICENSE")
 
 package() {
