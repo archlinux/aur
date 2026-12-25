@@ -2,8 +2,10 @@
 # Maintainer: LimesKey <arch@limeskey.com>
 # Contributor: luohoa97 <luohoa97@users.noreply.github.com>
 #
-# Builds the tip of main. Everything not about which commit gets built should
-# stay identical to packaging/aur/cordial/PKGBUILD.
+# Builds the tip of main. Three things differ from packaging/aur/cordial/PKGBUILD
+# on purpose, to make this one quicker to install: there is no check(), no debug
+# info, and prepare() fetches the submodules itself. Everything else not about
+# which commit gets built should stay identical.
 
 pkgname=cordial-git
 pkgver=0.35.4.r13.g7ec7c05
@@ -48,14 +50,6 @@ makedepends=(
   'libpipewire'
   'libpulse'
 )
-# deno runs the plugin tests, which skip themselves without it. The rest are for
-# the VR mode's arm64 test image and Vulkan layout probes.
-checkdepends=(
-  'deno'
-  'lld'
-  'llvm'
-  'vulkan-headers'
-)
 optdepends=(
   'alsa-lib: sound without a sound server'
   'android-tools: copy the Quest build off a headset for Play in VR'
@@ -74,54 +68,38 @@ optdepends=(
 provides=("cordial=$pkgver")
 conflicts=('cordial')
 install="$pkgname.install"
-options=('!lto')
-source=(
-  "git+$url.git"
-  # Submodules as sources, so prepare() stays off the network. SKIP is safe:
-  # the commit being built pins each one by hash.
-  "git+https://github.com/minecraft-linux/mcpelauncher-linker.git"
-  "git+https://github.com/minecraft-linux/android_bionic.git"
-  "git+https://github.com/minecraft-linux/android_core.git"
-  "git+https://github.com/ChristopherHX/libjnivm.git"
-  # The externals dynarmic compiles; it has others that stay unfetched.
-  "git+https://github.com/azahar-emu/dynarmic.git"
-  "dynarmic-fmt::git+https://github.com/fmtlib/fmt.git"
-  "dynarmic-mcl::git+https://github.com/azahar-emu/mcl.git"
-  "dynarmic-robin-map::git+https://github.com/Tessil/robin-map.git"
-  "dynarmic-xbyak::git+https://github.com/herumi/xbyak.git"
-  "dynarmic-zydis::git+https://github.com/zyantific/zydis.git"
-  "dynarmic-zycore::git+https://github.com/zyantific/zycore-c.git"
-)
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
-            'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+# !debug as well as the Cargo setting in build(): with it on, makepkg puts
+# -C debuginfo=2 in RUSTFLAGS, which beats the profile.
+options=('!lto' '!debug')
+source=("git+$url.git")
+sha256sums=('SKIP')
 
 # The web view needs the feature in both crates. `vr` is Play in VR.
 _features=cordial-shell/webview,cordial-runtime/webview,cordial-runtime/vr
 
 prepare() {
+  # The submodules are not in source=(): makepkg clones whole histories, about
+  # 190 MB of them, to use one commit of each. The commit being built pins every
+  # one by hash, so fetching them here is as safe.
   cd cordial
+  git submodule update --init --depth 1 --jobs 4
 
-  # Point every submodule at the clone makepkg already made. Git refuses local
-  # paths for submodules unless protocol.file.allow says otherwise.
-  git submodule init
-  git config submodule.third_party/mcpelauncher-linker.url "$srcdir/mcpelauncher-linker"
-  git config submodule.third_party/libjnivm.url "$srcdir/libjnivm"
-  git config submodule.third_party/dynarmic.url "$srcdir/dynarmic"
-  git -c protocol.file.allow=always submodule update
-
-  cd "$srcdir/cordial/third_party/mcpelauncher-linker"
-  git submodule init
-  git config submodule.bionic.url "$srcdir/android_bionic"
-  git config submodule.core.url "$srcdir/android_core"
-  git -c protocol.file.allow=always submodule update
-
+  # The externals dynarmic compiles; it has others that stay unfetched.
   cd "$srcdir/cordial/third_party/dynarmic"
-  git submodule init externals/{fmt,mcl,robin-map,xbyak,zydis,zycore}
-  local name
-  for name in fmt mcl robin-map xbyak zydis zycore; do
-    git config "submodule.$name.url" "$srcdir/dynarmic-$name"
-  done
-  git -c protocol.file.allow=always submodule update
+  git submodule update --init --depth 1 --jobs 6 \
+    externals/{fmt,mcl,robin-map,xbyak,zydis,zycore}
+
+  # One commit of core is still 70 MB, nearly all of it test data for libraries
+  # the linker does not use.
+  cd "$srcdir/cordial/third_party/mcpelauncher-linker"
+  if [[ ! -e core/.git ]]; then
+    git clone --no-checkout --depth 1 --filter=blob:none \
+      "$(git config -f .gitmodules submodule.core.url)" core
+    git -C core sparse-checkout set base liblog libcutils libziparchive
+  fi
+  # --force, because core is left empty when the pinned commit is already its
+  # HEAD: without it, update sees nothing to do and never checks it out.
+  git submodule update --init --force --depth 1 --jobs 2
 
   cd "$srcdir/cordial"
   export RUSTUP_TOOLCHAIN=stable
@@ -138,24 +116,9 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   export CC=clang CXX=clang++
+  # The release profile asks for full debug info, which strip then removes.
+  export CARGO_PROFILE_RELEASE_DEBUG=false
   cargo build --frozen --release --features "$_features"
-}
-
-check() {
-  cd cordial
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  export CC=clang CXX=clang++
-  # Not --release: that relinks target/release/cordial-*, which package() then
-  # ships in place of what build() made.
-  #
-  # The skipped tests depend on the builder's session, not on the package. The
-  # two secrets tests write to the login keyring of whoever runs makepkg, and
-  # the deep_link one needs gvfs and a session bus.
-  cargo test --frozen --workspace --features "$_features" -- \
-    --skip secrets::tests::a_session_survives_the_round_trip_through_the_service \
-    --skip secrets::tests::a_plaintext_store_is_adopted_and_destroyed \
-    --skip deep_link::tests::gio_reshapes_a_roblox_link
 }
 
 package() {
