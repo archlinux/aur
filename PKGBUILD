@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=materialcraft-nightly-bin
-pkgver=0.5.0.nightly.20261223.51459900616.1.g0fdb194ed159
+pkgver=0.5.0.nightly.20261225.51725143843.1.g90845e4bcf67
 pkgrel=1
 pkgdesc="MaterialCraft procedural material editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/materialcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/materialcraft/releases/download/v0.5.0-nightly.20261223.51459900616.1.g0fdb194ed159/materialcraft-0.5.0-nightly.20261223.51459900616.1.g0fdb194ed159-linux-x86_64-nightly.tar.gz")
-sha256sums=('4d7e072ad0637f78aa4c8b3d13c643404958ad686c0021b722f7fe51e3d65ac7')
+source=("https://github.com/storytold/materialcraft/releases/download/v0.5.0-nightly.20261225.51725143843.1.g90845e4bcf67/materialcraft-0.5.0-nightly.20261225.51725143843.1.g90845e4bcf67-linux-x86_64-nightly.tar.gz")
+sha256sums=('bd562e9a85fa2876808034bcea1f4cf804145ad5d0fa5011879774039b35c5cb')
 
 package() {
     install -Dm755 "materialcraft" "$pkgdir/usr/bin/materialcraft-nightly"
