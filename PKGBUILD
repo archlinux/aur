@@ -1,7 +1,4 @@
 # Maintainer: Paul Klein <paulddq@gmail.com>
-# Contributor: 張瑩
-# Contributor: NekoLOvO
-# Contributor: luosoy
 
 pkgname=deepin-wine-wecom
 _appid=com.qq.weixin.work.deepin  # name used inside the deb
@@ -9,7 +6,7 @@ pkgver=4.1.32.6005deepin11~spark1
 pkgrel=1
 pkgdesc="Deepin Wine 版企业微信 | Deepin-wine Wecom"
 arch=('x86_64')
-url="https://github.com/0ekk/deepin-wine-wecom"
+url="https://github.com/0ekk/wecom-linux"
 license=('custom')
 depends=(
     'spark-dwine-helper'
@@ -24,10 +21,10 @@ depends=(
     'xdg-desktop-portal'
 )
 # No conflicts=("$_appid") on purpose: pacman would offer to remove the old package, and that package's
-# post_remove deletes every user's Wine prefix. The file conflict stops the install instead. See the README at $url.
+# post_remove deletes every user's Wine prefix. The file conflict stops the install instead. See the README of branch 4.1.32.6005 at $url.
 source=(
     # GitHub replaces "~" with "." in release file names
-    "${_appid}-${pkgver}_all.deb::${url}/releases/download/0.1.0/${_appid}-${pkgver//\~/.}_all.deb"
+    "${_appid}-${pkgver}_all.deb::${url}/releases/download/${pkgver%deepin*}/${_appid}-${pkgver//\~/.}_all.deb"
     "https://github.com/anthonyfok/fonts-wqy-microhei/raw/refs/heads/master/wqy-microhei.ttc"
     "wecom-share-shim.c"
     "wecom-share-helper"
