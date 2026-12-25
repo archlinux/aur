@@ -1,6 +1,6 @@
 pkgname=sdroxide-soapysdr
 pkgver=1.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Powerful SDR transceiver with a native GUI, browser web UI and built in digi modes like FT8, SSTV, THOR (SoapySDR-enabled version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/dividebysandwich/sdroxide"
@@ -47,7 +47,7 @@ options=('!lto')
 #   git rev-parse "v$pkgver:vendor/rtl_433"
 #   git rev-parse "v$pkgver:vendor/faad2"
 #   git rev-parse "v$pkgver:vendor/xng"
-_rade_commit=a36161bce0fb37daf3f4602344b095f6817dddb1
+_rade_commit=9d7a950dd6139d3a054a57a98aa19fae52471f6c
 _rtl433_commit=8fa6364c5c7e14665fe3d80d0553883ec14a4116
 # faad2 2.11.2. crates/sdroxide-drm builds it with DRM_SUPPORT and links it in,
 # because Dream otherwise dlopens a libfaad_drm.so.2 that no distribution
@@ -79,7 +79,7 @@ source=("sdroxide-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "mercury-$_mercury_commit.tar.gz::https://github.com/Rhizomatica/mercury/archive/$_mercury_commit.tar.gz"
         "data2g-$_data2g_commit.tar.gz::https://github.com/arodland/Data2G/archive/$_data2g_commit.tar.gz")
 sha256sums=('0088b09fc9c7ec2b3020b465ab586b9c5cfb155b05cdc7904913d49ec0ae333c'
-            'eaba2ecbe61dc48748bc62f08b2eb623bccd5b21b8228bf42dedc0e232edf7cd'
+            '1244fc791690d1b7a523a6afea588fa126e45d115ec034391a3c4ca3d775f728'
             '6e164f38216f46f1d08494c2adeaa7c72d7f3d5456e0b8c5ae424159d7051753'
             '98725cefc915771f00ffd0286901c865e7d3fd0e5ff6b98d004d6f48904776f9'
             '2d7339ef9e89e711641838034ab2d039dbae9d5e907a786f39df1b931395aebe'
