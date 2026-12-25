@@ -5,7 +5,7 @@
 pkgname=imagescan
 pkgver=3.65.0
 _utsushiver=${pkgver/3./0.}
-pkgrel=22
+pkgrel=23
 pkgdesc='EPSON Image Scan v3 front-end for scanners and all-in-ones'
 arch=(x86_64)
 url='http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX'
@@ -17,7 +17,6 @@ depends=(at-spi2-core
          cairomm
          fontconfig
          freetype2
-         gcc-libs
          gdk-pixbuf2
          glib2
          glibc
@@ -26,8 +25,11 @@ depends=(at-spi2-core
          gtk2
          gtkmm
          harfbuzz
+         libgcc
+         libgomp
          libjpeg-turbo
          libsigc++
+         libstdc++
          libtiff
          libtool
          libusb
