@@ -1,6 +1,6 @@
 # Maintainer: gifnksm <makoto.nksm+aur@gmail.com>
 pkgname=souko
-pkgver=0.4.7
+pkgver=0.5.0
 pkgrel=1
 epoch=
 pkgdesc="Provides an easy way to organize clones of remote git repositories"
@@ -11,7 +11,7 @@ depends=('glibc' 'gcc-libs' 'libgit2' 'openssl')
 conflicts=('souko-bin')
 provides=('souko')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/gifnksm/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9fcf45ecd6336127ac1cdb594462e200d8781c20f0563c9d77baac86bf389afe')
+sha256sums=('81ed44a3de7feb953e21693940a4fb288a58475302f27e292ba551340aae33be')
 options=(!lto)
 
 build() {
