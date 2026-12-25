@@ -7,7 +7,7 @@ _name0=mlflow
 pkgbase=python-$_name0
 pkgname=(python-$_name0-$_name2 python-$_name0-$_name1 python-$_name0)
 pkgver=3.19.0
-pkgrel=1
+pkgrel=2
 arch=('any')
 _repo='https://github.com/mlflow/mlflow'
 license=('Apache-2.0')
@@ -88,6 +88,8 @@ prepare() {
   sed -i "s/pytest.raises(AttributeError, match=\"<locals>/pytest.raises(pickle.PicklingError, match=\"<locals>/" tests/tracking/test_client.py
   # miniforge uses conda-forge instead of Anaconda's defaults channel
   sed -i 's/^  - defaults$/  - conda-forge/' tests/resources/example_project/conda.yaml
+  # Batches are exported by a thread pool, in any order
+  sed -i 's/exporter\._client\.log_spans\.call_args_list\[/sorted(exporter._client.log_spans.call_args_list, key=lambda call: (call[0][0], -len(call[0][1])))[/' tests/tracing/export/test_uc_table_exporter.py
 }
 
 build() {
@@ -202,7 +204,7 @@ package_python-mlflow-skinny() {
               'python-google-cloud-storage: databricks'
               'python-boto3: databricks'
               'python-botocore: databricks'
-              'python-databricks-agent: databricks'
+              'python-databricks-agents: databricks'
 
               'python-boto3: gateway'
               'python-slowapi: gateway'
@@ -281,7 +283,7 @@ package_python-mlflow() {
               'python-google-cloud-storage: databricks'
               'python-boto3: databricks'
               'python-botocore: databricks'
-              'python-databricks-agent: databricks'
+              'python-databricks-agents: databricks'
 
               'python-boto3: gateway'
               'python-slowapi: gateway'
