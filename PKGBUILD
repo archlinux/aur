@@ -5,7 +5,7 @@
 
 pkgname=artcraft-lightcraft-bin
 _pkgname=lightcraft
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Photo library and non-destructive raw development (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -29,12 +29,12 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
 _x86_64_arch=x86_64
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('a73e743f1bcd2cba4f6b416e7cc782d3061d94bcf4aa517143006cfdaa0d8f14'
+sha256sums=('7283fa940009b481e5927a2c22e7491e138ab6b8379f78b703b589fe339b67a7'
             'd516dfeae4a19d636c0d16f389d0a8593efd9dd259b8832bb06722a3dc09e0ce'
             '6426c23f529938deddfbaed543e7135e08b514fa6a75b330734331d877c78faf'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a')
-sha256sums_x86_64=('228e148d98f8efc39ff762b5266d44aea65a302778018f871b617c5ce017f16b')
-sha256sums_aarch64=('16a5f003f32078f1d626a979689ddf0346c09ea2f4ee377228dac57d1f6f65d5')
+sha256sums_x86_64=('d350154b80d9f28b03f3f7df3d3d252c425a5934005fcee23aed6d1609739f87')
+sha256sums_aarch64=('74c41413b6868378f25ba60af743db70a5c0ebb4d58be9f97b0e8441b02e0cc9')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
