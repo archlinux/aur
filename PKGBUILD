@@ -1,7 +1,7 @@
 # Maintainer: gifnksm <makoto.nksm+aur@gmail.com>
 _pkgname=souko
 pkgname=${_pkgname}-bin
-pkgver=0.4.7
+pkgver=0.5.0
 pkgrel=1
 epoch=
 pkgdesc="Provides an easy way to organize clones of remote git repositories"
@@ -13,8 +13,8 @@ conflicts=('souko')
 provides=('souko')
 source_x86_64=("https://github.com/gifnksm/$_pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/gifnksm/$_pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5ac1fb7f43f5e1f2910513abde81d9fbd9a67cbc0879172a368a66fca6483faa')
-sha256sums_aarch64=('dffa0b681e351c51ce94359a25bc52e3e80368c44d0675b28542e5ded5a75cbc')
+sha256sums_x86_64=('15e0e11c6e1bf2eb47d2bd4500773fc8dd44b8ed59efd3f2f9c1bc007e96a9aa')
+sha256sums_aarch64=('3ff033ca122ea62316e5b9b08040e5be72f32757a0a3d9426fc1b437cf7fcecf')
 
 package() {
         cd "$srcdir/"
