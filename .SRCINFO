@@ -17,6 +17,12 @@ pkgbase = crychic-git
 	depends = libepoxy
 	depends = libglvnd
 	depends = pango
+	depends = libavcodec.so=63-64
+	depends = libavfilter.so=12-64
+	depends = libavformat.so=63-64
+	depends = libavutil.so=61-64
+	depends = libswresample.so=7-64
+	depends = libswscale.so=10-64
 	optdepends = alsa-lib: audio output
 	optdepends = glycin: sandboxed image decoding
 	optdepends = gst-libav: H.264 and AAC video decoding
@@ -25,7 +31,6 @@ pkgbase = crychic-git
 	optdepends = gst-plugins-good: common media demuxers and decoders
 	optdepends = gstreamer: video playback and notification sounds
 	optdepends = icu: select Chinese and Japanese text word by word
-	optdepends = libva: hardware-accelerated video encoding and decoding
 	optdepends = org.freedesktop.secrets: store login credentials in the system keyring
 	optdepends = xdg-desktop-portal: native file chooser and system settings integration
 	provides = crychic

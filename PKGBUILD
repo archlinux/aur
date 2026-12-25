@@ -17,6 +17,13 @@ depends=(
   'libepoxy'
   'libglvnd'
   'pango'
+  # nsgo-media dlopens FFmpeg 9's libraries.
+  'libavcodec.so=63-64'
+  'libavfilter.so=12-64'
+  'libavformat.so=63-64'
+  'libavutil.so=61-64'
+  'libswresample.so=7-64'
+  'libswscale.so=10-64'
 )
 optdepends=(
   'alsa-lib: audio output'
@@ -27,7 +34,6 @@ optdepends=(
   'gst-plugins-good: common media demuxers and decoders'
   'gstreamer: video playback and notification sounds'
   'icu: select Chinese and Japanese text word by word'
-  'libva: hardware-accelerated video encoding and decoding'
   'org.freedesktop.secrets: store login credentials in the system keyring'
   'xdg-desktop-portal: native file chooser and system settings integration'
 )
