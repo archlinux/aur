@@ -1,7 +1,7 @@
 pkgbase = dwproton-signed-bin
 	pkgdesc = Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS. Signed build.
 	pkgver = 11.0_14
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/dawn-winery/dawn-signed
 	install = dwproton-signed-bin.install
@@ -19,7 +19,7 @@ pkgbase = dwproton-signed-bin
 	depends = desktop-file-utils
 	depends = diffutils
 	depends = freetype2
-	depends = gcc-libs
+	depends = libgcc
 	depends = gdk-pixbuf2
 	depends = glibc
 	depends = hicolor-icon-theme
