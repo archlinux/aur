@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-storage-git
 pkgver=0.1.0.r67.g0ba27cc
-pkgrel=1
+pkgrel=2
 pkgdesc='Storage utility for the COSMIC desktop (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-storage'
@@ -10,9 +10,9 @@ license=('GPL-3.0-only')
 options=('!lto')
 depends=(
   'btrfs-progs'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
   'udisks2'
 )
