@@ -6,7 +6,7 @@
 # The prebuilt variant lives in packaging/arch/netkeep-bin/PKGBUILD.
 
 pkgname=netkeep
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Linux desktop network flow authorization (daemon, CLI, GPUI tray)'
 arch=('x86_64')
@@ -38,7 +38,7 @@ options=('!lto' '!debug')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mohamadkhani/netkeep/archive/refs/tags/v${pkgver}.tar.gz")
 # Checksum is injected by CI from the real tag tarball (not SKIP).
-b2sums=('7e04f4df44e0138602dbd2e292ae0493681e0b0f2009b870d9283fa43d3f74eb5070a76e92688a084b4a64e39806b753570ba1e6a645fae59b0f0e5edf83f350')
+b2sums=('c344bcc9ce00984037bf2a25b4ef1874f5654fd9aab90098268081022ac7a154292877db940fbc7b50637915cf89438323f01e876e79060f85272844fb0507af')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
