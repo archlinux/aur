@@ -1,6 +1,6 @@
 # Maintainer: chenpi11 <chenpi11@users.noreply.github.com>
 pkgname=sub-store-front-end-git
-pkgver=2.34.6.r0.gfdea554
+pkgver=2.35.0.r0.ge6ddb93
 pkgrel=1
 pkgdesc='Sub-Store Progressive Web App (git)'
 arch=('any')
