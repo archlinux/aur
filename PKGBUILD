@@ -12,7 +12,6 @@ depends=(
   biome
   blueprint-compiler
   dconf
-  gcc-libs
   gjs
   glib2
   glibc

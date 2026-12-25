@@ -14,7 +14,6 @@ pkgbase = workbench
 	depends = biome
 	depends = blueprint-compiler
 	depends = dconf
-	depends = gcc-libs
 	depends = gjs
 	depends = glib2
 	depends = glibc
