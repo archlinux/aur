@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=cadcraft-nightly-bin
-pkgver=0.22.1.nightly.20261224.51475478105.1.g3f4eefcbc55d
+pkgver=0.22.1.nightly.20261225.51719955690.1.gad582b308112
 pkgrel=1
 pkgdesc="CADCraft CAD editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/cadcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/cadcraft/releases/download/v0.22.1-nightly.20261224.51475478105.1.g3f4eefcbc55d/cadcraft-0.22.1-nightly.20261224.51475478105.1.g3f4eefcbc55d-linux-x86_64-nightly.tar.gz")
-sha256sums=('d3e3f661b97db75f4d01076331dec5bd438bdc9a4f7a2f472104c054423cb1ba')
+source=("https://github.com/storytold/cadcraft/releases/download/v0.22.1-nightly.20261225.51719955690.1.gad582b308112/cadcraft-0.22.1-nightly.20261225.51719955690.1.gad582b308112-linux-x86_64-nightly.tar.gz")
+sha256sums=('a4700be7905edd45e02ba73df15f23aa0084331c80b106f36b814ca22402ea28')
 
 package() {
     install -Dm755 "cadcraft" "$pkgdir/usr/bin/cadcraft-nightly"
