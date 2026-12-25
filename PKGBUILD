@@ -4,14 +4,14 @@
 
 pkgname=rtpengine
 pkgver=26.3.1.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Media relay for RTP sessions (Sipwise proxy)"
 arch=('x86_64')
 url="https://github.com/sipwise/rtpengine"
 license=('GPL-3.0-or-later')
 
 depends=(
-  'bcg729' 'curl' 'ffmpeg' 'gcc-libs' 'glib2' 'glibc' 'hiredis'
+  'bcg729' 'curl' 'ffmpeg' 'libgcc' 'glib2' 'glibc' 'hiredis'
   'iptables' 'json-glib' 'libconfig' 'libcurl-gnutls' 'libevent'
   'libjwt2' 'libmnl' 'libnftnl' 'libpcap' 'liburing' 'libwebsockets'
   'mariadb-libs' 'mosquitto' 'ncurses' 'openssl' 'opus' 'pcre2'

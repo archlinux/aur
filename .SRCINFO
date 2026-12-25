@@ -1,7 +1,7 @@
 pkgbase = rtpengine
 	pkgdesc = Media relay for RTP sessions (Sipwise proxy)
 	pkgver = 26.3.1.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sipwise/rtpengine
 	install = rtpengine.install
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = rtpengine
 	depends = bcg729
 	depends = curl
 	depends = ffmpeg
-	depends = gcc-libs
+	depends = libgcc
 	depends = glib2
 	depends = glibc
 	depends = hiredis
