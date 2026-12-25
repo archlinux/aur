@@ -1,6 +1,6 @@
-pkgbase = fcitx5-input-counter
-	pkgdesc = Fcitx 5 addon that records character input statistics
-	pkgver = 0.3.1
+pkgbase = fcitx5-input-counter-git
+	pkgdesc = Fcitx 5 addon that records character input statistics (git version)
+	pkgver = 0.3.1.r1.g2268872
 	pkgrel = 1
 	url = https://github.com/awaae001/fcitx5-input-counter
 	install = fcitx5-input-counter.install
@@ -8,15 +8,19 @@ pkgbase = fcitx5-input-counter
 	license = MIT
 	makedepends = cmake
 	makedepends = gettext
+	makedepends = git
 	makedepends = ninja
-	depends = fcitx5>=5.1.2
+	depends = fcitx5>=5.1.13
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = icu
 	depends = libgcc
 	depends = libstdc++
 	depends = qt6-base
 	depends = sqlite
-	source = fcitx5-input-counter-0.3.1.tar.gz::https://github.com/awaae001/fcitx5-input-counter/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = 7081e582ba4efb8e74414687b1092d5b2165430c57d2ec83f90e0278e6f05e8d
+	provides = fcitx5-input-counter=0.3.1.r1.g2268872
+	conflicts = fcitx5-input-counter
+	source = git+https://github.com/awaae001/fcitx5-input-counter.git
+	sha256sums = SKIP
 
-pkgname = fcitx5-input-counter
+pkgname = fcitx5-input-counter-git
