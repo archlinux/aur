@@ -4,18 +4,16 @@
 pkgbase=emojilla
 pkgname=('emojilla' 'emojilla-fcitx5' 'emojilla-ibus')
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 _twemoji_ver=17.0.3
 pkgdesc='Fast GTK4 emoji picker for Linux'
 arch=('x86_64' 'aarch64')
 url='https://gitlab.com/artemp841/emojilla'
 license=('MIT' 'CC-BY-4.0')
-depends=('gtk4' 'zstd')
+depends=('gtk4' 'zstd' 'xdotool' 'libxi')
 makedepends=('cargo' 'pkgconf' 'cmake' 'fcitx5' 'ibus')
 optdepends=(
   'noto-fonts-emoji: fallback system emoji font'
-  'xdotool: X11 only: types the emoji into the focused window (libxdo); without it the emoji is copied to the clipboard'
-  'libxi: X11 only: keyboard grab while the picker is open (already pulled in by gtk4)'
   'wtype: Wayland only (sway, Hyprland, labwc, niri): types the emoji when no input-method shim is installed; not needed on X11'
   'emojilla-fcitx5: Wayland direct insertion through Fcitx5 (KDE, Xfce, Chromium/Electron); not needed on X11'
   'emojilla-ibus: Wayland direct insertion through IBus (GNOME, Ubuntu; experimental); not needed on X11'
@@ -64,7 +62,7 @@ check() {
 
 package_emojilla() {
   pkgdesc='Fast GTK4 emoji picker for Linux'
-  depends=('gtk4' 'zstd')
+  depends=('gtk4' 'zstd' 'xdotool' 'libxi')
   install=emojilla.install
   cd "${srcdir}/${pkgbase}-v${pkgver}"
   install -Dm755 target/release/emojilla "${pkgdir}/usr/bin/emojilla"
