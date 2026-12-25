@@ -1,12 +1,12 @@
 pkgbase = pass-gen
 	pkgdesc = Password generator written in rust.
-	pkgver = 1.0.2
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/emte3nkaa/passgen
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	source = pass-gen-1.0.2.tar.gz::https://github.com/emte3nkaa/passgen/archive/refs/tags/v1.0.2.tar.gz
+	source = pass-gen-1.0.1.tar.gz::https://github.com/emte3nkaa/passgen/archive/refs/tags/v1.0.1.tar.gz
 	sha256sums = 44e9975c77a9b3aa0f7a66d256107d2bff506b6d5616e0976baf5144cd2f4146
 
 pkgname = pass-gen
