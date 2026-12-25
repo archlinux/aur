@@ -4,7 +4,6 @@
 # that WeMail expects in the user's AppData) and OUTDIR/dlls (Microsoft's runtimes for the Windows system directories).
 set -euo pipefail
 
-here=$(dirname "$(realpath "$0")")
 installer=$1 out=$(realpath -m "$2")
 raw=$out/raw app=$out/app
 mkdir -p "$app"
@@ -24,7 +23,6 @@ unpack FlutterPlugins FlutterPlugins.zip
 unpack hotword dict.zip
 unpack WeComAgent wecomagent-runtime-python-windows-*.zip
 ln WeComAgent/wecom-agent.exe WeComAgent/wecom.exe
-python3 "$here/patch-client.py" .
 
 # Wine's own versions of these lack functions that WeMail and the meetings need, and not every program has them in its
 # own directory. The client brings both a 32-bit and a 64-bit set.

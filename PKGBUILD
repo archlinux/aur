@@ -2,8 +2,8 @@
 
 pkgname=wine-wecom
 pkgver=5.0.13.8035
-pkgrel=5
-_wine=wine-12.0rc2-4  # release with the Wine that GitHub Actions built from patches/
+pkgrel=7
+_wine=wine-12.0rc2-6  # release with the Wine that GitHub Actions built from patches/
 pkgdesc="Unofficial package of WeCom (企业微信) on a Wine patched for it, with screen sharing under Wayland"
 arch=('x86_64')
 url="https://github.com/0ekk/wecom-linux"
@@ -43,7 +43,7 @@ depends=(
     'python-gobject'
     'xdg-desktop-portal'
 )
-makedepends=('7zip' 'python')
+makedepends=('7zip')
 optdepends=(
     'gst-libav: play videos'
     'ttf-carlito: stands in for Calibri in documents'
@@ -60,13 +60,11 @@ source=(
     "https://web.archive.org/web/20060719183242/https://download.microsoft.com/download/WindowsInstaller/Install/2.0/W9XMe/EN-US/InstMsiA.exe"
     "${_wine}.tar.zst::${url}/releases/download/${_wine}/wine-runtime.tar.zst"
     "wecom-share-shim.c"
-    "wecom-streams.c"
     "wecom-caption.c"
     "wecom-share-helper"
     "wecom-share.service"
     "wecom-share.tmpfiles"
     "extract-client.sh"
-    "patch-client.py"
     "wine-wecom"
     "settings.reg"
     "xresources"
@@ -74,15 +72,13 @@ source=(
 )
 sha256sums=('af4b1b25037045d4e329e934950a69fbf7bd139e7d08c9deea19a22e544e4195'
             '536e4c8385d7d250fd5702a6868d1ed004692136eefad22252d0dac15f02563a'
-            'f8e5258ba871bdfd6d7ad367c911647efaf7f0672b84e449de9a5a6eaa04aceb'
+            '73ac031d6edc59f14307fad0a2bfef5375cb9ba7d14237d431e52571d4822a70'
             'bd281a4919f7b866c58fe47cfc115ca66ee463e5bc5262e546bb335e52794ade'
-            '3f2368674e0f37d4ddc78bbfda714390babb0902b65e9959c5b3f00a350d225a'
             'c62883095a0811b4c86df4bf4f5cc151a42db2be2ba2d47c07cbbee224586754'
             '1fbb736b05237c4b42d8879523890568c4a907a6601da251c1537128081ace8a'
             '5de26b748c7124756d04a037d78846d92a1bd0a5bb79b66ea623f162727fb927'
             '509061642e128cef71bae28e8421378077d4ca6f5026a17c2984416c8b7db481'
-            '61569e0e9e032c7526729d6d1bd228299f6c81a721a955882a063c1c0a0e8685'
-            'bff0357f3ad56ec79b0489757dba7e14ee5f14d482ebeecfbcba315fd58b21fd'
+            'b80a18772b0a0fe573733de48f11092d646a4d5efe7e0c56e181ad1914a2cbea'
             'cd514ae5c91a56b221ffb7de69be5dd337079e7195d44aacf5f361bb18385392'
             'a36e6862bab2d22ff59e9e16b15eff113441c7a37da711fbc3fbb6ecdc6820b4'
             '83997ab628e3f1460a13de024ef9e8e3492202eebed392c6baa6e3ce46c1c716'
@@ -96,7 +92,7 @@ prepare() {
 }
 
 build() {
-    gcc ${CPPFLAGS} ${CFLAGS} -fPIC -shared -o libwecomshare.so wecom-share-shim.c wecom-streams.c wecom-caption.c \
+    gcc ${CPPFLAGS} ${CFLAGS} -fPIC -shared -o libwecomshare.so wecom-share-shim.c wecom-caption.c \
         ${LDFLAGS} -lX11 -lXext -lxcb -lxcb-damage
 }
 
