@@ -1,6 +1,6 @@
 # Maintainer: Hugh Whelan <brickhousedevelopers@gmail.com>
 pkgname=scidcommunity
-pkgver=5.1.4.97
+pkgver=5.1.4.98
 pkgrel=1
 pkgdesc="Enhanced fork of Scid chess database with Chess.com/Lichess integration, tablebase lookup, improved search, and additional training features"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL2')
 depends=('tcl' 'tk')
 makedepends=('gcc' 'make' 'git' 'cmake' 'cpp-httplib' 'nlohmann-json')
 # Commit hash that includes the ui_tcltk.h fix for system-wide installations
-_commit="e69724e7c8d2345c66ba0aa698cca105d1a17334"
+_commit="332526b7004c9120b0eee98eb4fe28710cc1e6c8"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/whelanh/scidCommunity/archive/${_commit}.tar.gz"
         "scid-web-frontend-${pkgver}.tar.gz::https://github.com/whelanh/scidCommunity/releases/download/v${pkgver}/scid-web-frontend-${pkgver}.tar.gz")
 # The archive is pinned by commit hash; GitHub regenerates archives, so its
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/whelanh/scidCommunity/a
 # release asset with a fixed checksum, set by scidCommunity's
 # scripts/release-packaging.sh.
 sha256sums=('SKIP'
-            '26d52745026ecaec84c741ff630286d62f34012b41cc069442ea19ef2418d1ef')
+            '25e144962f190d2fe706842725506192e1a1e96f660f2da2c954e71068e4de3f')
 noextract=("scid-web-frontend-${pkgver}.tar.gz")
 
 build() {
