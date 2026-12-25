@@ -1,6 +1,6 @@
 pkgbase = dsh-tui-bin
 	pkgdesc = Claude Code style fullscreen TUI launcher for DeepSeek Harness (dsh)
-	pkgver = 0.21.3
+	pkgver = 0.21.4
 	pkgrel = 1
 	url = https://github.com/ccch1mneyyy/dsh-TUI
 	install = dsh-tui-bin.install
@@ -14,7 +14,7 @@ pkgbase = dsh-tui-bin
 	conflicts = dsh-tui
 	conflicts = dsh-git
 	options = !strip
-	source = dsh-tui-0.21.3.tgz::https://registry.npmjs.org/@deepseek-harness-tui/dsh-tui/-/dsh-tui-0.21.3.tgz
-	sha256sums = aee77b8205813ceb2986f7254f19c39400b27d7822b79a2f25b04b7ec6156fb4
+	source = dsh-tui-0.21.4.tgz::https://registry.npmjs.org/@deepseek-harness-tui/dsh-tui/-/dsh-tui-0.21.4.tgz
+	sha256sums = 01878a3ba657a77d0c805220aa659f6b76becf00c0be6ed8afa970418dd140cb
 
 pkgname = dsh-tui-bin
