@@ -1,0 +1,45 @@
+pkgbase = umbriel-input-mapping
+	pkgdesc = A Wayland compositor designed for daily use (unofficial downstream build with screen-effect input mapping)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/riccardomarotti/umbriel
+	arch = x86_64
+	license = MIT
+	makedepends = devtools
+	makedepends = git
+	makedepends = meson
+	makedepends = nlohmann-json
+	makedepends = wayland-protocols
+	depends = bash
+	depends = cairo
+	depends = glibc
+	depends = glib2
+	depends = jemalloc
+	depends = lcms2
+	depends = libdrm
+	depends = libdisplay-info
+	depends = libei
+	depends = libgcc
+	depends = libglvnd
+	depends = libinput
+	depends = libstdc++
+	depends = libxcb
+	depends = libxkbcommon
+	depends = mesa
+	depends = pango
+	depends = pixman
+	depends = systemd-libs
+	depends = tomlplusplus
+	depends = wayland
+	depends = wlroots0.20
+	depends = xcb-util-wm
+	depends = xdg-desktop-portal-umbriel
+	depends = xorg-xwayland
+	provides = umbriel=1.1.0
+	conflicts = umbriel
+	conflicts = umbriel-git
+	conflicts = umbriel-input-mapping-bin
+	source = umbriel-input-mapping::git+https://github.com/riccardomarotti/umbriel.git#commit=0cb837dd9322cb1332a22a46de65f09c3cc83a45
+	sha256sums = SKIP
+
+pkgname = umbriel-input-mapping
