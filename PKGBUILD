@@ -1,9 +1,9 @@
 # Maintainer: Blair Bonnett <blair.bonnett@gmail.com>
 
 pkgname=python314-freethreaded
-pkgver=3.14.10
+pkgver=3.14.11
 pkgrel=1
-_pyver=3.14.10
+_pyver=3.14.11
 _pybasever=3.14
 _pymajver=3
 pkgdesc="Major release 3.14 of the Python high-level programming language (freethreading version without GIL)"
@@ -18,7 +18,7 @@ depends=(
   'libffi'
   'libnsl'
   'libxcrypt'
-  'openssl'
+  'openssl-3'
   'zlib'
 )
 makedepends=(
@@ -41,17 +41,16 @@ source=(
   "https://www.python.org/ftp/python/${_pyver}/Python-${pkgver}.tar.xz"{,.sigstore}
 )
 sha256sums=(
-  'de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032'
+  '700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335'
   'SKIP'
 )
 
 verify() {
   cosign verify-blob \
-    --new-bundle-format \
     --certificate-oidc-issuer 'https://github.com/login/oauth' \
     --certificate-identity 'hugo@python.org' \
-    --bundle ./Python-${pkgver}.tar.xz.sigstore \
-    ./Python-${pkgver}.tar.xz
+    --bundle "${SRCDEST}/Python-${pkgver}.tar.xz.sigstore" \
+    "${SRCDEST}/Python-${pkgver}.tar.xz"
 }
 
 prepare() {
@@ -69,6 +68,7 @@ build() {
   cd "${srcdir}/Python-${pkgver}"
 
   CFLAGS="${CFLAGS} -fno-semantic-interposition -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer"
+  PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig \
   ./configure ax_cv_c_float_words_bigendian=no \
               --prefix=/usr \
               --enable-shared \
