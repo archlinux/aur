@@ -6,7 +6,7 @@
 # bundle as .deb/.rpm, produced by scripts/build_linux_bundle.sh.
 pkgname=zapret-zen-bin
 pkgver=3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle)"
 arch=('x86_64')
 url="https://github.com/peshk0v/Zapret-Zen"
@@ -42,7 +42,7 @@ _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('b3778bbfc8aba2635f5ddc16882e8b501f16d4c202f73b037ed5c06ff1b81877')
+sha256sums=('7bd9c3f1fcc3f7f8d39098b79880df879af8dc28d318725cb9ce7661beeb32ef')
 
 package() {
   cd "$srcdir"
