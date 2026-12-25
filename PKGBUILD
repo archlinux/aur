@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=bioma-shell
-_tag=v1.0.0-beta.110
-pkgver=1.0.0beta110
+_tag=v1.0.0-beta.111
+pkgver=1.0.0beta111
 pkgrel=1
 pkgdesc="Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar"
 arch=('x86_64' 'aarch64')
@@ -114,7 +114,8 @@ optdepends=(
     'gnome-online-accounts: the calendars of Google, Microsoft, Nextcloud and WebDAV accounts in the clock'
     'gnome-online-accounts-gtk: adding those accounts outside GNOME Settings'
     'gamemode: performance mode, on by itself while a game runs'
-    'wl-screenrec: screen recording in the capture cell (AUR)'
+    'wl-screenrec: screen recording in the capture cell, on AMD and Intel cards (AUR)'
+    'wf-recorder: screen recording in the capture cell, on NVIDIA cards'
 )
 # libspa builds a small C shim that makepkg's LTO turns into bitcode, which
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
@@ -124,7 +125,7 @@ install=bioma-shell.install
 # but one switched off here must not come back with the next update.
 backup=('etc/xdg/autostart/bioma.desktop')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('3b71c64b66c45db11425b748c228e6f5958ed9908db9ac9fa842f1f02f82f5a7')
+sha256sums=('b570b96b3a1c1b860eb977c875eb21e34ac4e69c88570ca271025a84b8eaccc6')
 
 _srcdir() {
     printf '%s/Bioma-%s' "$srcdir" "${_tag#v}"
