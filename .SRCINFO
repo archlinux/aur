@@ -1,5 +1,5 @@
 pkgbase = unisic
-	pkgdesc = Capture, annotate, record and share your screen on Linux Wayland
+	pkgdesc = Screenshot tool and screen recorder with annotations, OCR and uploads, for Wayland and X11
 	pkgver = 0.8.11
 	pkgrel = 1
 	url = https://github.com/unisic/unisic
@@ -8,6 +8,7 @@ pkgbase = unisic
 	license = CC-BY-4.0
 	license = Unicode-3.0
 	license = Apache-2.0
+	checkdepends = ttf-dejavu
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = pkgconf

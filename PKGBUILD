@@ -10,7 +10,7 @@
 pkgname=unisic
 pkgver=0.8.11
 pkgrel=1
-pkgdesc='Capture, annotate, record and share your screen on Linux Wayland'
+pkgdesc='Screenshot tool and screen recorder with annotations, OCR and uploads, for Wayland and X11'
 arch=('x86_64')
 url='https://github.com/unisic/unisic'
 license=('GPL-3.0-or-later' 'CC-BY-4.0' 'Unicode-3.0' 'Apache-2.0')
@@ -73,6 +73,8 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'qt6-multimedia'
 # them here states the gate without duplicating a runtime entry.
 makedepends=('cmake' 'ninja' 'pkgconf' 'qt6-tools' 'wayland' 'plasma-wayland-protocols'
              'systemd-libs' 'libpipewire')
+# The canvas tests draw text, which leaves no pixels on a system without a font.
+checkdepends=('ttf-dejavu')
 # The only optdepends that survive the no-optional-dependencies rule. A portal
 # backend is neither a feature gate nor a library this binary links: it is a
 # session component with several mutually exclusive providers. The
