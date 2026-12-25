@@ -1,13 +1,14 @@
 pkgbase = leaf-reader-bin
 	pkgdesc = Read PDFs, markdown files and web articles in the terminal
 	pkgver = 0.22.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/DeepanshuMishraa/leaf
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = alsa-lib
 	source = leaf-0.22.2.zsh::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.22.2/completions/_leaf
 	source = leaf-0.22.2.fish::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.22.2/completions/leaf.fish

@@ -2,12 +2,12 @@
 
 pkgname=leaf-reader-bin
 pkgver=0.22.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Read PDFs, markdown files and web articles in the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DeepanshuMishraa/leaf"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'alsa-lib')
+depends=('glibc' 'libgcc' 'libstdc++' 'alsa-lib')
 
 _url_raw="https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v$pkgver"
 
