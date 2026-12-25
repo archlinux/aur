@@ -10,7 +10,7 @@ pkgdesc='The Open Source build of Visual Studio Code (vscode) editor'
 # Important: Remember to check https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites for target node version
 _electron=electron43
 pkgver=1.151.1
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url='https://github.com/microsoft/vscode'
 license=('MIT')
@@ -136,8 +136,10 @@ prepare() {
   sed -i '/"@anthropic-ai\/claude-agent-sdk":/d; /"@openai\/codex":/d' package.json
 
   # see https://gitlab.archlinux.org/archlinux/packaging/packages/code/-/issues/42
-  sed -r "s/\bsourcemap:\s*[\"'](inline|linked)[\"']/sourcemap: 'external'/" -i \
+  sed -r "s/\bsourcemap:\s*[\"'](inline|linked)[\"']/sourcemap: false/" -i \
     build/next/*.ts
+  # Exclude dependency sourcemaps before gulp packs them into node_modules.asar.
+  printf '\n**/*.map\n' >> build/.moduleignore.linux
 
   # This patch no longer contains proprietary modifications.
   # See https://github.com/Microsoft/vscode/issues/31168 for details.
