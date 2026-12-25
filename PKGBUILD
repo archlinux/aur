@@ -5,8 +5,8 @@
 
 pkgname=browseros-neo-bin
 _pkgname=browserclaw
-pkgver=0.52.0
-pkgrel=4
+pkgver=0.54.0.7
+pkgrel=1
 pkgdesc="BrowserOS neo — AI browser for agents (Chromium 151, binary from browserclaw/* tags, auto-rolling)"
 arch=('x86_64')
 url="https://github.com/browseros-ai/BrowserOS"

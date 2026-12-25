@@ -1,7 +1,7 @@
 pkgbase = browseros-neo-bin
 	pkgdesc = BrowserOS neo — AI browser for agents (Chromium 151, binary from browserclaw/* tags, auto-rolling)
-	pkgver = 0.52.0
-	pkgrel = 4
+	pkgver = 0.54.0.7
+	pkgrel = 1
 	url = https://github.com/browseros-ai/BrowserOS
 	install = browseros-neo.install
 	arch = x86_64
@@ -41,9 +41,9 @@ pkgbase = browseros-neo-bin
 	optdepends = xdg-utils: open links with xdg-open
 	optdepends = libnotify: desktop notifications
 	optdepends = apparmor: AppArmor profile at /etc/apparmor.d/browserclaw
-	provides = browseros-neo=0.52.0
-	provides = browserclaw=0.52.0
-	provides = browserclaw=0.52.0
+	provides = browseros-neo=0.54.0.7
+	provides = browserclaw=0.54.0.7
+	provides = browserclaw=0.54.0.7
 	conflicts = browseros-neo
 	conflicts = browserclaw
 	conflicts = browseros-neo-git
