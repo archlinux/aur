@@ -40,7 +40,6 @@ package() {
 	# Application files
 	install -d "${pkgdir}/opt/${pkgname}"
 	cp -R "${srcdir}/squashfs-root" "${pkgdir}/opt/${pkgname}"
-	find "${pkgdir}/opt/${pkgname}" -type d -exec chmod 755 {} +
 
 	# Launcher
 	install -d "${pkgdir}/usr/bin"
