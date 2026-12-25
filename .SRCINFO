@@ -1,12 +1,14 @@
 pkgbase = discord-game-sdk
 	pkgdesc = Discord game SDK
 	pkgver = 3.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://discord.com/developers/docs/game-sdk/sdk-starter-guide
 	arch = x86_64
-	license = custom
-	depends = gcc-libs
+	license = LicenseRef-Custom
+	depends = glibc
+	depends = libgcc
 	noextract = discord-game-sdk-3.2.1.zip
+	options = !debug
 	options = !strip
 	source = discord-game-sdk-3.2.1.zip::https://dl-game-sdk.discordapp.net/3.2.1/discord_game_sdk.zip
 	source = DEVELOPER-POLICY::https://raw.githubusercontent.com/discord/discord-api-docs/48d3c2d324796d8236355262ace3b22c1d29acb0/docs/policies_and_agreements/Developer_Policy.md
