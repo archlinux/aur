@@ -3,8 +3,8 @@
 # Contributor: bartus <arch-user-repoᘓbartus.33mail.com>
 
 pkgname='alice-vision'
-pkgver=3.3.7
-pkgrel=3
+pkgver=3.4.0
+pkgrel=1
 options=('!debug') # debug package is kinda big -- needs investigation!
 pkgdesc="Photogrammetric Computer Vision Framework which provides 3D Reconstruction and Camera Tracking algorithms"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=("git+https://github.com/alicevision/AliceVision.git#tag=v${pkgver}"
         "fix-default-ocio-path.patch"
         "alicevision.sh")
 
-sha256sums=('66981859a7fe2ab79d5cf32312c1c0d960e03e4f2f605a4b496436504aebd84b'
+sha256sums=('66200dd45e6669388008fcc60c36b2406cd9a6ce241f8bdb84bf738b0f58dc9a'
             'SKIP'
             '3f02c715f27498ac8982edee3e3af151b0cd2a9cb83da37fef3b7fec1e34b169'
             'b474a12823b1fb0e1613bba0d7bd455f63124aa8c29b3d00df94f0a3c00ab900')
@@ -54,6 +54,7 @@ prepare() {
   sed 's|find_dependency(Osi REQUIRED)|pkg_check_modules(Osi REQUIRED IMPORTED_TARGET osi-clp)|g' -i src/cmake/AliceVisionConfig.cmake.in
 
   sed 's|Coin::|PkgConfig::|g' -i src/*/*/CMakeLists.txt
+  sed 's|LEMON::lemon|${LEMON_LIBRARy}|' -i src/*/*/CMakeLists.txt
 
   # eigen 5.x compat
   sed -i "s|Eigen3 3.3 REQUIRED|Eigen3 REQUIRED|g" src/CMakeLists.txt
@@ -86,12 +87,6 @@ prepare() {
   sed 's|UsdZipFileWriter|SdfZipFileWriter|g' -i src/software/export/main_exportUSD.cpp
   sed '/usd/a usd_ms' -i src/software/export/CMakeLists.txt
   sed '/PUBLIC usd/a usd_ms' -i src/aliceVision/sfmDataIO/CMakeLists.txt
-
-  # patch build against newer nanoflann
-  sed 's|typename IndexType|typename _IndexType|g' -i src/aliceVision/fuseCut/Kdtree.hpp
-  sed  '/using DistanceType/a using IndexType = _IndexType;' -i src/aliceVision/fuseCut/Kdtree.hpp
-  sed 's|typename IndexType|typename _IndexType|g' -i src/software/convert/main_importE57.cpp
-  sed  '/using DistanceType/a using IndexType = _IndexType;' -i src/software/convert/main_importE57.cpp
 }
 
 build() {
@@ -101,25 +96,22 @@ build() {
   local CXXFLAGS="${CXXFLAGS//-Wp,-D_GLIBCXX_ASSERTIONS/}" # causes issues
   local LDFLAGS="${LDFLAGS//-Wl,--as-needed/}" # Prevents some important symbols from being resolved
 
-  cmake \
-   	-Bbuild \
-    -DALICEVISION_BUILD_DEPENDENCIES=OFF \
-    -DALICEVISION_INSTALL_MESHROOM_PLUGIN=ON \
-    -DALICEVISION_BUILD_SWIG_BINDING=ON \
-    -DALICEVISION_USE_CUDA=AUTO \
-    -DALICEVISION_USE_SYCL=AUTO \
-    -DALICEVISION_BUILD_DOC=OFF \
-    -DACPP_USE_ACCELERATED_CPU=ON \
-    -DACPP_EXTRA_ARGS="-fno-lto" \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_SYSTEM_INCLUDE_PATH='/usr/include/python"${python_version}/' \
-    -DCMAKE_SKIP_INSTALL_RPATH=ON
+  cmake-gui \
+      -Bbuild \
+      -DALICEVISION_BUILD_DEPENDENCIES=OFF \
+      -DALICEVISION_INSTALL_MESHROOM_PLUGIN=ON \
+      -DALICEVISION_BUILD_SWIG_BINDING=ON \
+      -DALICEVISION_INSTALL_SENSORDB=ON \
+      -DALICEVISION_USE_CUDA=AUTO \
+      -DALICEVISION_USE_SYCL=AUTO \
+      -DALICEVISION_BUILD_DOC=OFF \
+      -DACPP_USE_ACCELERATED_CPU=ON \
+      -DACPP_EXTRA_ARGS="-fno-lto" \
+      -DCMAKE_INSTALL_PREFIX=/usr \
+      -DCMAKE_SYSTEM_INCLUDE_PATH='/usr/include/python"${python_version}' \
+      -DCMAKE_SKIP_INSTALL_RPATH=ON
 
-  # enforce no lto for sycl, it is currently broken on arch
-  #sed 's|\-flto||g' -i build/src/aliceVision/depthMap_sycl/CMakeFiles/aliceVision_depthMap_sycl.dir/link.txt
-  sed 's|\-flto[=[:alnum:]]* ||g' -i build/src/aliceVision/depthMap_sycl/CMakeFiles/aliceVision_depthMap_sycl.dir/{flags.make,link.txt}
-
-  make -C build
+  cmake --build build
 }
 
 package() {
@@ -127,7 +119,7 @@ package() {
 
   cd ${srcdir}/AliceVision
 
-  DESTDIR="${pkgdir}" make -C build install/fast
+  DESTDIR="${pkgdir}" cmake --install build
   
   install -Dm755 COPYING.md "${pkgdir}"/usr/share/licenses/${pkgname}/COPYING.md
   install -Dm755 LICENSE-MPL2.md "${pkgdir}"/usr/share/licenses/${pkgname}/LICENSE-MPL2.md
