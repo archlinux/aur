@@ -1,12 +1,13 @@
 pkgbase = vykar-bin
 	pkgdesc = Fast, encrypted, deduplicated backups in Rust — with friendly YAML config, a desktop GUI, and support for S3, custom REST and SFTP storage.
 	pkgver = 0.31.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://vykar.borgbase.com
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = gtk3
 	depends = glib2
 	depends = gdk-pixbuf2
