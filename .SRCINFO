@@ -1,6 +1,6 @@
 pkgbase = airwindows-consolidated-bin
 	pkgdesc = The entirety of the Airwindows collection as LV2, VST3, and CLAP.
-	pkgver = 2026.12.20.5f121f3
+	pkgver = 2026.12.23.3117e4a
 	pkgrel = 1
 	url = https://www.airwindows.com/consolidated/
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = airwindows-consolidated-bin
 	license = GPL3
 	conflicts = airwindows-consolidated-git
 	options = !debug
-	source = AirwindowsConsolidated-2026-12-20-5f121f3-Linux.zip::https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-20-5f121f3-Linux.zip
-	sha256sums = 1f6a495bad627f73ac886f14d04e0aba844db8c0357f7b61fbb5471de05db4fe
+	source = AirwindowsConsolidated-2026-12-23-3117e4a-Linux.zip::https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-23-3117e4a-Linux.zip
+	sha256sums = 3e85a153864a1e519e1206eb12ba454e02acb66fa26769f4cf8e542bbd99e187
 
 pkgname = airwindows-consolidated-bin
