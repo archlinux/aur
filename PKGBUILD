@@ -4,7 +4,7 @@
 _pkgname=SuperZSNES
 _execname=SUPERZSNES
 pkgname=superzsnes
-pkgver=0.321
+pkgver=0.400
 pkgrel=1
 pkgdesc="A GPU-powered SNES Emulator developed in Unity"
 arch=("x86_64")
@@ -19,7 +19,7 @@ source=(
 )
 sha256sums=('091fc53feea1ae09eb9cf22d1bc98b700dd5441b640586e3c0d75d663d377e43'
             '420f11c4a717d11a955b5bc64238fbd5398c5aae3676d2b531de5da7a409ee27'
-            'b3c0c0fd5aaa94e2264ce4a1b5bc449cfe704ddf02f12a2ba8423f26a8bddbae')
+            '07386a017a4a441e830a45ed06c6dc442e46b4f0aae1921a3495975d67ba7f48')
 package() {
 
     # create dirs
