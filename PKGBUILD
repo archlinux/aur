@@ -1,12 +1,12 @@
 # Maintainer: Marcel Hasler <mahasler at gmail dot com>
 pkgname=kde-cdemu-manager
 pkgver=0.9
-pkgrel=2
+pkgrel=3
 pkgdesc="KDE CDEmu Manager is a simple frontend for CDEmu."
 arch=('x86_64')
 url="https://github.com/marcelh83/kde-cdemu-manager"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'qt6-base' 'kconfigwidgets' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'knotifications' 'kstatusnotifieritem' 'kwidgetsaddons' 'kxmlgui' 'cdemu-daemon>=2.0')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'kconfigwidgets' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'knotifications' 'kstatusnotifieritem' 'kwidgetsaddons' 'kxmlgui' 'cdemu-daemon>=2.0')
 provides=('kde-cdemu-manager')
 conflicts=('kde-cdemu-manager')
 makedepends=('cmake' 'extra-cmake-modules')
