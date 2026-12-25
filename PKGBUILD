@@ -1,5 +1,5 @@
 pkgname=hoshi-bin
-pkgver=1.3.3
+pkgver=1.3.4
 pkgrel=1
 pkgdesc="Hoshi desktop app"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
 )
 
 sha256sums=(
-  '54a9d36d8d897e1e315f034b93028ace701ec8457585f3d87345008c0f004b0f'
+  '386dfc29c41f205ada52f846cc7aac81e3724e7aa0d884665bbbfd7ab960c681'
 )
 
 package() {
