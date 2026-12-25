@@ -1,0 +1,49 @@
+pkgbase = ros2-lyrical-bond_core
+	pkgdesc = A bond allows two processes, A and B, to know when the other has terminated
+	pkgver = 4.4.0
+	pkgrel = 1
+	url = https://index.ros.org/p/bond/
+	arch = x86_64
+	license = BSD-3-Clause
+	license = MPL-1.1
+	makedepends = cmake
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = ros2-lyrical
+	source = ros2-lyrical-bond_core-4.4.0.tar.gz::https://github.com/ros/bond_core/archive/refs/tags/4.4.0.tar.gz
+	sha256sums = e367e1ac0f4399d9896ab16508ec6147da232b40dcdb1b509ddce9ba914101c1
+
+pkgname = ros2-lyrical-bond
+	pkgdesc = Message and service definitions for bond
+	license = BSD-3-Clause
+	depends = ros2-lyrical
+
+pkgname = ros2-lyrical-smclib
+	pkgdesc = The State Machine Compiler runtime library
+	license = MPL-1.1
+	depends = ros2-lyrical
+
+pkgname = ros2-lyrical-bondcpp
+	pkgdesc = C++ implementation of bond
+	license = BSD-3-Clause
+	depends = ros2-lyrical
+	depends = ros2-lyrical-bond
+	depends = ros2-lyrical-smclib
+
+pkgname = ros2-lyrical-bondpy
+	pkgdesc = Python implementation of bond
+	license = BSD-3-Clause
+	depends = ros2-lyrical
+	depends = ros2-lyrical-bond
+	depends = ros2-lyrical-smclib
+	depends = python
+
+pkgname = ros2-lyrical-bond_core
+	pkgdesc = Metapackage pulling in the full bond_core stack
+	license = BSD-3-Clause
+	depends = ros2-lyrical-bond
+	depends = ros2-lyrical-bondcpp
+	depends = ros2-lyrical-bondpy
+	depends = ros2-lyrical-smclib
