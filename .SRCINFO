@@ -1,12 +1,12 @@
 pkgbase = rx-bin
 	pkgdesc = A modern and extensible pixel editor implemented in Rust (this package downloads and extracts the official AppImage)
 	pkgver = 0.5.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://rx.cloudhead.io/
 	arch = x86_64
 	license = GPL3
 	depends = libx11
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = rx
 	conflicts = rx

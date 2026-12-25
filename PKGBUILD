@@ -2,12 +2,12 @@
 _pkgname=rx
 pkgname=${_pkgname}-bin
 pkgver=0.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A modern and extensible pixel editor implemented in Rust (this package downloads and extracts the official AppImage)"
 arch=("x86_64")
 url="https://rx.cloudhead.io/"
 license=("GPL3")
-depends=("libx11" "gcc-libs" "glibc")
+depends=("libx11" "libgcc" "glibc")
 provides=(${_pkgname})
 conflicts=(${_pkgname})
 options=(!strip)
