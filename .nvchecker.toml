@@ -1,0 +1,5 @@
+[passbolt-cli]
+source = "git"
+git = "https://github.com/passbolt/go-passbolt-cli.git"
+include_regex = 'v[0-9.]+'
+prefix = "v"

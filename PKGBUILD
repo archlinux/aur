@@ -2,7 +2,7 @@
 
 pkgname=passbolt-cli
 _pkgname=go-passbolt-cli
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc='Passbolt CLI tool'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/passbolt/$_pkgname/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893')
+sha256sums=('c099e2712b0d8cb16f631076ad4180b9048fc1c6d40717fc2ae4a0a80ab01f3f')
 
 prepare() {
   cd "$srcdir/$_pkgname-$pkgver"
