@@ -8,7 +8,10 @@ pkgdesc="the new line of development of SoX, the Swiss Army knife of command-lin
 arch=('x86_64' 'aarch64')
 url="https://codeberg.org/sox_ng/sox_ng2"
 license=('GPL-2.0' 'BSD-3-Clause') # BSD-3-Clause bc vendored MAC
-depends=('libid3tag' 'glslang' 'ffmpeg' 'vkfft' 'shaderc' 'volk' 'musepack' 'musepack-tools' 'libmpcdec')
+depends=('libid3tag' 'glslang' 'ffmpeg' 'vkfft' 'shaderc' 'volk' 'musepack' 'musepack-tools' 'libmpcdec' 'openmp' 'libpng'
+        'fftw' 'libtool' 'libebur128' 'speexdsp' 'speex' 'spirv-tools' 'gsm' 'mpg123' 'zlib' 'lame' 'twolame' 'libvorbis'
+        'opus' 'libogg' 'flac' 'opencore-amr' 'wavpack' 'ffmpeg' 'libsndfile' 'alsa-lib' 'libpulse' 'sndio'
+)
 makedepends=('git' 'make' 'cmake')
 conflicts=('sox_ng2-bin')
 provides=(sox sox_ng sox_ng2)
