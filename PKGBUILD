@@ -4,7 +4,7 @@ pkgname=rune-ide-bin
 _pkgname=rune
 _binaryname=rune
 pkgdesc="Fast, GPU-rendered, keyboard-driven IDE for power users"
-pkgver=1.4.1
+pkgver=1.4.4
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/unstablebuild/rune"
@@ -38,8 +38,8 @@ source=(
 )
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('4d3c5e97ae9bb559ffcb99f5debf5438b25fe56026c3fc903e45f6baed557598')
-sha256sums_aarch64=('300525b37e94921f2a68790b071795bbd09e92666add2b5b19625b5b85b8c574')
+sha256sums_x86_64=('4fc12974c0f8ed6f6101170e88de81a678f8347a96b975605f89ca7d0d6cf752')
+sha256sums_aarch64=('2b1afbeee04df15600b8ba252349447a3cc29cb9bdb51769b9f69698d273cadc')
 
 package() {
     # upstream ships a self-contained "rune.app" bundle, kept under /opt
