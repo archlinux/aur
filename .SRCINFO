@@ -1,0 +1,13 @@
+pkgbase = mcp-auth-proxy
+	pkgdesc = OAuth 2.1 authentication proxy for Model Context Protocol (MCP) servers
+	pkgver = 2.11.5
+	pkgrel = 1
+	url = https://github.com/sigbit/mcp-auth-proxy
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	source = mcp-auth-proxy-2.11.5.tar.gz::https://github.com/sigbit/mcp-auth-proxy/archive/refs/tags/v2.11.5.tar.gz
+	sha256sums = 2e48b03d08c44eded8b753c3a1e090bc0a7c4575631e67bdab9493bcf9a517ec
+
+pkgname = mcp-auth-proxy
