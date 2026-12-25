@@ -2,15 +2,15 @@
 pkgname=cosmic-ext-calculator
 _app_id=dev.edfloreshz.Calculator
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Calculator for the COSMIC desktop."
 arch=('x86_64' 'aarch64')
 url="https://github.com/cosmic-utils/cosmic-ext-calculator"
 license=('GPL-3.0-or-later')
 depends=(
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
 )
 makedepends=(
