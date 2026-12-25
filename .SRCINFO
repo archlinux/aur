@@ -1,6 +1,6 @@
 pkgbase = reportbug
 	pkgdesc = A tool designed to make the reporting of bugs in Debian and derived distributions relatively painless
-	pkgver = 13.2.0
+	pkgver = 13.4.0
 	pkgrel = 1
 	url = https://salsa.debian.org/reportbug-team/reportbug
 	arch = any
@@ -11,13 +11,14 @@ pkgbase = reportbug
 	depends = python-debianbts
 	depends = python-apt
 	depends = python-requests
+	depends = python-idna
 	depends = apt
 	optdepends = sensible-utils: default editor
 	provides = python-reportbug
 	conflicts = python-reportbug
-	source = https://salsa.debian.org/reportbug-team/reportbug/-/archive/13.2.0/reportbug-13.2.0.tar.gz
+	source = https://salsa.debian.org/reportbug-team/reportbug/-/archive/13.4.0/reportbug-13.4.0.tar.gz
 	source = LICENSE
-	sha256sums = cffa083f754c385346e0dba1cff23f1d260892d5371d86dadfca03b7a3b72f4f
+	sha256sums = 5946721e5183dc1ac8f3603905c3dc703eed7439b9761af4bd72cead2f5fbd2e
 	sha256sums = 604ec308937cc86922cd5c64baaf0e63ccbc87b8d8d3a6c1c5b0f2e47182b273
 
 pkgname = reportbug
