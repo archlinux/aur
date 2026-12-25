@@ -1,6 +1,6 @@
 # Maintainer: Romain Bertrand <romaintb@noreply.codeberg.org>
 pkgname=fgj-bin
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A command-line tool for working with Forgejo instances (including Codeberg.org) (prebuilt binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -13,11 +13,11 @@ source=("LICENSE-${pkgver}::https://codeberg.org/romaintb/fgj/raw/tag/v${pkgver}
 source_x86_64=("fgj-${pkgver}-x86_64::https://codeberg.org/romaintb/fgj/releases/download/v${pkgver}/fgj_linux_amd64")
 source_aarch64=("fgj-${pkgver}-aarch64::https://codeberg.org/romaintb/fgj/releases/download/v${pkgver}/fgj_linux_arm64")
 source_armv7h=("fgj-${pkgver}-armv7h::https://codeberg.org/romaintb/fgj/releases/download/v${pkgver}/fgj_linux_arm")
-sha256sums=('aa9cc5b4501bafe72ecf5db0e1a01d9e2c740f942ef0e78a638d7329fac1ba90'
-            '02c88ba55ef16ed11d34dd992dba58ea129c5639e75651f0f6a03c558f8a99d4')
-sha256sums_x86_64=('c3a93f4d95e2333f5ae0a07a5c37ebf30f74d3f014e7c11981c74326ebae88a4')
-sha256sums_aarch64=('7adc8a786642748052abda3c5f8cd0a0a4ff482d9c4ef2d8a989226b1eb8c981')
-sha256sums_armv7h=('16619fd11f0e0db9a815d8dffbcd59bc0b67459a909709eaee8c1d9a17f461a3')
+sha256sums=('cda9867ad26727d01e9a8a6a1cde6e8af2ac7969b40de317ff7234ddc4e383fd'
+            '1da51f26329ec63c47a3a72aabc352bd3f89d7150967076ed527ad71df319534')
+sha256sums_x86_64=('be6019fcafb8c8d2e600432f55b2dc7c082c05ccad1f6e225da6af07c0134c33')
+sha256sums_aarch64=('629cb89fe747716f7b2479cc45093ecb472bb0ce10d54ad1a12ba1565d4922f3')
+sha256sums_armv7h=('a8a6d21138ed47d70da8a9453b06630adc07a59dc70e8e3926de9e4bfe79672b')
 
 package() {
   install -Dm755 "fgj-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/fgj"
