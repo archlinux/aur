@@ -1,6 +1,6 @@
 pkgbase = zestfiles
 	pkgdesc = File browser for Wayland desktops
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestfiles
 	arch = x86_64
@@ -28,6 +28,7 @@ pkgbase = zestfiles
 	optdepends = libarchive: archives and ISO files
 	optdepends = librsvg: thumbnails of SVG files
 	optdepends = plocate: faster searches for names on all disks
+	optdepends = polkit: changing files of root and other users
 	optdepends = poppler: thumbnails, details and contents of PDF files
 	optdepends = udisks2: drives and disk images
 	optdepends = unrar: RAR archives
@@ -35,7 +36,7 @@ pkgbase = zestfiles
 	optdepends = xdg-utils: web links when no default web browser is set
 	options = !lto
 	options = !debug
-	source = zestfiles-0.1.0.tar.gz::https://github.com/lemonxah/zestfiles/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = ea9450929ec330190f3f39830768cb1ecaa93f25d15f4682a5edf9ba50c214a6
+	source = zestfiles-0.1.1.tar.gz::https://github.com/lemonxah/zestfiles/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 4e7af5457d223cc01ef3199a46c4b6740cb5b06aab4db850c7f820b27f7ddadf
 
 pkgname = zestfiles
