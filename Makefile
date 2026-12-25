@@ -54,9 +54,9 @@ update:
 	$(eval PUBLISHED_AT := $(shell gh release --repo $(REPO) view --json publishedAt | jq -r .publishedAt))
 	$(eval AUTHOR := $(shell gh release --repo $(REPO) view --json author | jq -r .author.login))
 	@echo "Tag: $(TAG) "
-	@echo "URL: $(URL)"
-	@echo "published at '$(PUBLISHED_AT)' by $(AUTHOR)"
-	@echo "---"
+	echo "URL: $(URL)"
+	echo "published at '$(PUBLISHED_AT)' by $(AUTHOR)"
+	echo "---"
 	gh release --repo $(REPO) view --json body | jq -r .body >changelog.md
 	$(eval TAG := $(shell gh release --repo $(REPO) view --json tagName | jq -r .tagName | sed 's/^v//'))
 	sed -i 's/^pkgver=.*/pkgver=$(TAG)/; s/^pkgrel=.*/pkgrel=1/' PKGBUILD
