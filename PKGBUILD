@@ -3,7 +3,7 @@
 # AUR -git package for lyrics-tool. Builds the tip of the main branch.
 pkgname=lyrics-tool-git
 _pkgname=lyrics-tool
-pkgver=0.2.4
+pkgver=0.3.0.r1.g5a0290b
 pkgrel=1
 pkgdesc="Cross-platform terminal lyrics visualizer and LRC/WLRC toolkit (git)"
 arch=('any')
@@ -14,11 +14,12 @@ depends=(
   'python-mutagen'
   'python-yaml'
   'python-pillow'
-  'python-syncedlyrics'   # from the AUR if not in the official repos
 )
 optdepends=(
+  'python-syncedlyrics: more lyric sources when LRCLIB has none (AUR)'
   'playerctl: live player sync for the visualizer (lyricsooo)'
   'ffmpeg: read audio durations when processing (lyricsooo-cook)'
+  'python-pyfiglet: hundreds of extra art fonts'
 )
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 provides=('lyrics-tool')
