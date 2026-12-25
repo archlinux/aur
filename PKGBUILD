@@ -2,7 +2,7 @@
 # Contributor: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 pkgname=drawio-desktop-bin
-pkgver=33.0.6
+pkgver=33.0.9
 pkgrel=1
 pkgdesc="Diagram drawing application built on web technology"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/jgraph/drawi
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://github.com/jgraph/drawio-desktop/releases/download/v${pkgver}/drawio-arm64-${pkgver}.deb")
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('16810174f9ec5d567b021b13e048e4bea95bc663d0253ff12d803ab8e2eaef82')
-sha256sums_aarch64=('182e6cd6336dc71b4aeda8ea303937eeb5a5c3eb11f2832adb13b6feb9f7c9de')
+sha256sums_x86_64=('906389db3214e431909eff8b882f06cbd28df363fecc77def066b6ce0f4ca8de')
+sha256sums_aarch64=('c0643be40f757f560ad0445c8be56629edbf3103d1d281a9d6505a55cb77eb64')
 
 prepare() {
     # extract deb archive
