@@ -1,14 +1,14 @@
 pkgbase = ktextaddons5
 	pkgdesc = Various text handling addons (Qt5)
 	pkgver = 1.5.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://invent.kde.org/libraries/ktextaddons
 	arch = x86_64
 	license = GPL
 	makedepends = doxygen
 	makedepends = extra-cmake-modules
 	makedepends = qt5-tools
-	depends = gcc-libs
+	depends = libstdc++
 	depends = glibc
 	depends = karchive5
 	depends = kconfig5

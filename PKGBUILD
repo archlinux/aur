@@ -3,12 +3,12 @@
 pkgname=ktextaddons5
 _pkgname=ktextaddons
 pkgver=1.5.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Various text handling addons (Qt5)'
 arch=(x86_64)
 license=(GPL)
 url='https://invent.kde.org/libraries/ktextaddons'
-depends=(gcc-libs
+depends=(libstdc++
          glibc
          karchive5
          kconfig5
