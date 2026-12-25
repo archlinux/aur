@@ -3,7 +3,7 @@
 
 _name=telepresence
 pkgname=${_name}2
-pkgver=2.34.1 # renovate: datasource=github-releases depName=telepresenceio/telepresence
+pkgver=2.35.0 # renovate: datasource=github-releases depName=telepresenceio/telepresence
 pkgrel=1
 url="https://github.com/telepresenceio/$_name"
 pkgdesc="Local development against a remote Kubernetes or OpenShift cluster"
@@ -12,7 +12,7 @@ arch=(any)
 depends=(sshfs)
 makedepends=('go' 'git' 'make' 'jq' 'fuse2')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/telepresenceio/telepresence/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('f9184dcab8b5f08924a96856d8e8b5703dd1b0c649bc420f0f4d95b0daaf421a167c11e519ffcab40571fc1b8e62934ac30ebf52d531c330ebc4628639e2365f')
+sha512sums=('26aae890c10957a3ab09439b7b5608d4f5e3e060174e36f1aaa422f28bd23d1e4cc0b15143836a5d1e9afa5810bfef1e16eeeb7d20bfd916c9765763f7d72d37')
 
 package() {
   cd "${srcdir}/${_name}-${pkgver}"
