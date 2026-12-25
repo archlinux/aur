@@ -2,7 +2,7 @@
 
 pkgname=hybridsocial-app
 pkgver=0.1.0beta.17
-pkgrel=2
+pkgrel=3
 pkgdesc="Official HybridSocial app, a decentralized social network federated over ActivityPub"
 arch=('x86_64')
 url="https://github.com/qfiber/hybridsocial-app"
@@ -42,16 +42,20 @@ optdepends=('xdg-utils: open links in the browser'
 _tag=${pkgver/beta/-beta}
 _flutterver=3.50.3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz"
-        "show-after-hide.patch")
+        "show-after-hide.patch"
+        "skip-exit-handlers.patch")
 sha256sums=('9dab5cb8cdd33f56bc37d84ad2184a7849485cade566f0261df70f47d2fbad81'
-            'bf84e6024985f1db3b462b06e846f8ac9644216f2d96fbe1562157a9caf6e232')
+            'bf84e6024985f1db3b462b06e846f8ac9644216f2d96fbe1562157a9caf6e232'
+            '54e07b27542e510a85aaa0871b37c502bcb4d8a5b7b50b3b09aba57290ae7362')
 
 prepare() {
   cd "$pkgname-$_tag"
-  # Close the window on Quit in the tray menu, so Flutter stops before exit (crashes in the NVIDIA driver otherwise)
+  # Close the window on Quit in the tray menu, so Flutter stops before exit
   sed -i '/^  g_application_quit($/{N;s/.*/  gtk_widget_destroy(GTK_WIDGET(user_data));/}' linux/runner/my_application.cc
   # Draw the window again when it comes back from the tray on Wayland (stays black otherwise)
   patch -Np1 -i "$srcdir"/show-after-hide.patch
+  # Leave without the exit handlers: Flutter destroys its OpenGL context while it is current, and the NVIDIA driver crashes on it at exit
+  patch -Np1 -i "$srcdir"/skip-exit-handlers.patch
 }
 
 build() {
