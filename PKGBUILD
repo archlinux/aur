@@ -2,7 +2,7 @@
 
 pkgname="pengvin-git"
 _pkgname="pengvin"
-pkgver="0.3.1.r26.g2aba0df"
+pkgver="0.3.2.r28.gd3d6687"
 pkgrel="1"
 pkgdesc="Run an Xbox Series title natively on Linux"
 arch=("x86_64")
@@ -22,11 +22,11 @@ depends=("gcc-libs" "glibc"
 makedepends=("radicle" "cargo")
 # each optional `pengvin setup` step and mod build checks for its own tools
 optdepends=(# setup and mod builds
-            "curl: setup downloads (fsr4, xess, ray-regeneration, dlss, dlssg), build mods"
-            "rust: setup dlssg, build mods"
+            "curl: build mods, setup fsr4, xess, ray-regeneration, dlss, dlssg, dlssnr"
+            "rust: build mods, setup dlssg"
             # setup
             "patch: setup ray-regeneration, dlssg"
-            "vulkan-headers: setup fsr-mfg, dlss, dlssg"
+            "vulkan-headers: setup fsr-mfg, dlss, dlssg, dlssnr"
             "cmake: setup ray-regeneration"
             "spirv-tools: setup fsr-mfg"
             "mingw-w64-gcc: setup fsr-mfg"
@@ -36,7 +36,9 @@ optdepends=(# setup and mod builds
             "libpipewire: build mods"
             "openssl: build mods"
             # mods
-            "libsndfile: audio files in mods")
+            "libsndfile: audio files in mods"
+            # cpu priority
+            "polkit: CPU priority scheduler")
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=("!lto")
@@ -50,7 +52,7 @@ b2sums=("SKIP"
 # pinned like in install.sh: repository, release signer, first accepted main release
 _rid="z2K8fticzSEZb5PF9YDFk2GHY3V3b"
 _delegate="z6MkkqggdCL9gzKmDcrEYVjT4NW5TbB8E6jmkrnW34sj9oih"
-_stable_base="bd66bedcb0c35edd55cee7e90a3a0a9e207dce47"
+_stable_base="789ee140fe5e85ee299466309e2036eb356c01b4"
 
 pkgver() {
   cd "${_pkgname}"
@@ -84,12 +86,17 @@ build() {
   # makepkg's RUSTFLAGS override .cargo/config.toml, which asks for target-cpu=native
   # so we add it back
   export RUSTFLAGS="-C target-cpu=native ${RUSTFLAGS}"
-  cargo build --release --frozen -p "${_pkgname}"
+  # like install.sh, skip the slint interpreter
+  cargo build --release --frozen -p "${_pkgname}" --no-default-features --features "launcher"
+  # root helper, upstream builds it without target-cpu=native
+  RUSTFLAGS="${RUSTFLAGS#-C target-cpu=native }" cargo build --release --frozen -p "${_pkgname}-priority" --target "${CARCH}-unknown-linux-gnu"
 }
 
 package() {
   # binary
   install -D -m "755" "${srcdir}/${_pkgname}/target/release/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+  # pengvin looks for it next to its own binary and installs it via pkexec
+  install -D -m "755" "${srcdir}/${_pkgname}/target/${CARCH}-unknown-linux-gnu/release/${_pkgname}-priority" "${pkgdir}/usr/bin/${_pkgname}-priority"
   # desktop entries and icons
   install -D -m "644" "${srcdir}/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
   install -D -m "644" "${srcdir}/${_pkgname}-title.desktop" "${pkgdir}/usr/share/applications/${_pkgname}-title.desktop"
