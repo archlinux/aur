@@ -1,5 +1,5 @@
 pkgname=mingw-w64-mesa
-pkgver=26.3.1
+pkgver=26.3.3
 pkgrel=1
 pkgdesc="Open-source OpenGL drivers (mingw-w64)"
 arch=('any')
@@ -17,7 +17,7 @@ validpgpkeys=(
   E3E8F480C52ADD73B278EE78E1ECBE07D7D70895 # Juan Antonio Suárez Romero (Igalia, S.L.) <jasuarez@igalia.com>
 )
 source=(https://archive.mesa3d.org/mesa-$pkgver.tar.xz{,.sig})
-sha256sums=('4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961'
+sha256sums=('36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025'
             'SKIP')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
