@@ -1,6 +1,6 @@
 pkgbase = framr
 	pkgdesc = Wayland screenshot, annotation and screen recording tool with ShareX-compatible uploads
-	pkgver = 0.18.0
+	pkgver = 0.18.1
 	pkgrel = 1
 	url = https://github.com/vMohammad24/framr
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = framr
 	depends = mesa
 	conflicts = framr-bin
 	options = !lto
-	source = framr-0.18.0.tar.gz::https://github.com/vMohammad24/framr/archive/refs/tags/v0.18.0.tar.gz
-	sha256sums = eafdb7295f12edf13c7fc35657cd963bd0aa338407469ab664b1bf0ef6a477af
+	source = framr-0.18.1.tar.gz::https://github.com/vMohammad24/framr/archive/refs/tags/v0.18.1.tar.gz
+	sha256sums = 60ed294f5bea5d1e1ea9b9763bf931d72c9c9bd3a1467c0c15e548c44acac4a1
 
 pkgname = framr
