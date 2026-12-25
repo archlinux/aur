@@ -1,12 +1,12 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 pkgname=openusage-cli-git
-pkgver=0.2.0.r97.gacb3769
+pkgver=0.2.1.r99.gcdaa1b0
 pkgrel=1
 pkgdesc="Local daemon and CLI for AI provider usage/quota via CrossUsage plugins"
 arch=('x86_64' 'aarch64')
 url="https://github.com/chpock/openusage-cli"
 license=('MIT')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git' 'cmake' 'clang' 'nasm')
 options=(!lto)
 optdepends=('opencode: AI assistant integration')

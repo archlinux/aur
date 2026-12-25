@@ -1,6 +1,6 @@
 pkgbase = openusage-cli-git
 	pkgdesc = Local daemon and CLI for AI provider usage/quota via CrossUsage plugins
-	pkgver = 0.2.0.r97.gacb3769
+	pkgver = 0.2.1.r99.gcdaa1b0
 	pkgrel = 1
 	url = https://github.com/chpock/openusage-cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = openusage-cli-git
 	makedepends = clang
 	makedepends = nasm
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = opencode: AI assistant integration
-	provides = openusage-cli=0.2.0.r97.gacb3769
+	provides = openusage-cli=0.2.1.r99.gcdaa1b0
 	conflicts = openusage-cli
 	options = !lto
 	source = git+https://github.com/chpock/openusage-cli.git
