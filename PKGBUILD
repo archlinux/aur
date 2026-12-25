@@ -3,7 +3,7 @@
 _pkgauthor=visioncortex
 _pkgname=vtracer
 pkgname=${_pkgname}-bin
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Raster to Vector Graphics Converter'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -20,10 +20,10 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${arch[0]}-unknown-linux-musl.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${arch[1]}-unknown-linux-musl.tar.gz")
 sha256sums=('81ee739f355765c110fc89feff14ffffce829901f96ba811fd0b65a41a8636c7'
-            '8754a6819e3ee65948108711abe7e33b4abdc7cde24268de0e9c7039ec563562'
-            '52cffea65e7d36fef7f2d07ab842b83b7947dc0f05e97a12b9a75321b5a4567d')
-sha256sums_x86_64=('813381aa7daeb0423033145f8b8f95e730334fe3857bacdc338167e3af9cd4f8')
-sha256sums_aarch64=('ad8b52cec2f4b8da7538988d7d0ebea96d31ba2eda7c31c9b900d0b33d560c5e')
+            '9d6640bb6b4f2fe2eee2296974b78c60e2e0abd93b4c0f170d2d31620f1761a2'
+            '27c39c5d06189307880bd10ee44904615f88929611598228c103cfef78ca62ee')
+sha256sums_x86_64=('e1551c28b94a617b865b9cacb2c155e8ef6015c5298b1754cf8762feff13d6d5')
+sha256sums_aarch64=('61dba54d2c775cce97034a57e5aa7c26f7f97f1f2f186d1623e89f1bbe996782')
 
 build() {
   cd "${srcdir}/" || exit
