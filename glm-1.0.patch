@@ -1,0 +1,180 @@
+From 1c8416b8c48a48b3a04947c297b8ae22f9abd581 Mon Sep 17 00:00:00 2001
+From: Nils Schimmelmann <nschimme@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 21:03:48 -0600
+Subject: [PATCH] drop glm gtx headers and bump fallback GLM to 1.0.1 (#586)
+
+* drop glm gtx headers and use GLM 1.0.1 as the fallback
+* include glm/gtc/epsilon.hpp for epsilonEqual
+* bump GLM to 1.0.1 in the Flatpak manifest
+---
+ external/glm/CMakeLists.txt  |  4 ++--
+ org.mume.MMapper.json        |  2 +-
+ src/display/Characters.cpp   |  1 -
+ src/display/Connections.cpp  |  1 -
+ src/display/Infomarks.cpp    |  1 -
+ src/display/Textures.cpp     |  3 +--
+ src/opengl/LineRendering.cpp | 20 +++++++++++++++-----
+ src/opengl/Weather.cpp       |  3 +--
+ 8 files changed, 20 insertions(+), 15 deletions(-)
+
+diff --git a/external/glm/CMakeLists.txt b/external/glm/CMakeLists.txt
+index 77a1c07a8..3421ce646 100644
+--- a/external/glm/CMakeLists.txt
++++ b/external/glm/CMakeLists.txt
+@@ -9,8 +9,8 @@ else()
+     message(STATUS "Could not find a local glm; downloading to local source tree")
+     include(ExternalProject)
+     ExternalProject_Add(glm
+-        URL "https://github.com/g-truc/glm/releases/download/0.9.9.8/glm-0.9.9.8.zip"
+-        URL_HASH SHA1=45408897f419944fb28d8fd835791f237be2ec19
++        URL "https://github.com/g-truc/glm/archive/refs/tags/1.0.1.zip"
++        URL_HASH SHA1=8bfd72f6df5f8c9fe5108fdde69952cfc6c6703c
+ 
+         SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/glm"
+         UPDATE_COMMAND ""
+diff --git a/org.mume.MMapper.json b/org.mume.MMapper.json
+index 0c1bfb5bf..f99b2c06b 100644
+--- a/org.mume.MMapper.json
++++ b/org.mume.MMapper.json
+@@ -31,7 +31,7 @@
+                 {
+                     "type": "git",
+                     "url": "https://github.com/g-truc/glm.git",
+-                    "tag": "0.9.9.8"
++                    "tag": "1.0.1"
+                 }
+             ],
+             "build-commands": [
+diff --git a/src/display/Characters.cpp b/src/display/Characters.cpp
+index 5ec665e4b..92614d54e 100644
+--- a/src/display/Characters.cpp
++++ b/src/display/Characters.cpp
+@@ -23,7 +23,6 @@
+ #include <vector>
+ 
+ #include <glm/glm.hpp>
+-#include <glm/gtx/norm.hpp>
+ 
+ #include <QtCore>
+ 
+diff --git a/src/display/Connections.cpp b/src/display/Connections.cpp
+index 8f1726a0c..b32369854 100644
+--- a/src/display/Connections.cpp
++++ b/src/display/Connections.cpp
+@@ -24,7 +24,6 @@
+ #include <vector>
+ 
+ #include <glm/glm.hpp>
+-#include <glm/gtx/norm.hpp>
+ 
+ #include <QColor>
+ #include <QMessageLogContext>
+diff --git a/src/display/Infomarks.cpp b/src/display/Infomarks.cpp
+index 0c5786c0f..d00d549b7 100644
+--- a/src/display/Infomarks.cpp
++++ b/src/display/Infomarks.cpp
+@@ -28,7 +28,6 @@
+ 
+ #include <glm/glm.hpp>
+ #include <glm/gtc/epsilon.hpp>
+-#include <glm/gtx/norm.hpp>
+ 
+ #include <QMessageLogContext>
+ 
+diff --git a/src/display/Textures.cpp b/src/display/Textures.cpp
+index c98ae759c..7d3c19d09 100644
+--- a/src/display/Textures.cpp
++++ b/src/display/Textures.cpp
+@@ -24,7 +24,6 @@
+ #include <vector>
+ 
+ #include <glm/glm.hpp>
+-#include <glm/gtx/compatibility.hpp>
+ 
+ #include <QFileInfo>
+ 
+@@ -488,7 +487,7 @@ NODISCARD static QImage createTileableValueNoiseImage(const int size)
+             const float c = get_wrapped_hash(iix, iiy + 1);
+             const float d = get_wrapped_hash(iix + 1, iiy + 1);
+ 
+-            const float v = glm::lerp(glm::lerp(a, b, sx), glm::lerp(c, d, sx), sy);
++            const float v = std::lerp(std::lerp(a, b, sx), std::lerp(c, d, sx), sy);
+ 
+             // Casting to uchar provides implicit floor and branchless clamping
+             const auto val = static_cast<uchar>(std::clamp(v * 255.0f, 0.0f, 255.0f));
+diff --git a/src/opengl/LineRendering.cpp b/src/opengl/LineRendering.cpp
+index b3b1733d8..74d5a2172 100644
+--- a/src/opengl/LineRendering.cpp
++++ b/src/opengl/LineRendering.cpp
+@@ -3,13 +3,22 @@
+ 
+ #include "LineRendering.h"
+ 
++#include "../global/macros.h"
++
+ #include <cassert>
+ 
+ #include <glm/glm.hpp>
+-#include <glm/gtx/norm.hpp>
++#include <glm/gtc/epsilon.hpp>
+ 
+ namespace mmgl {
+ 
++namespace { // anonymous
++NODISCARD float lengthSquared(const glm::vec3 &v)
++{
++    return glm::dot(v, v);
++}
++} // namespace
++
+ void generateLineQuad(std::vector<ColorVert> &verts,
+                       const glm::vec3 p1,
+                       const glm::vec3 p2,
+@@ -18,8 +27,9 @@ void generateLineQuad(std::vector<ColorVert> &verts,
+                       const glm::vec3 perpendicular_normal)
+ {
+     // Assert that perpendicular_normal is unit length
+-    assert(
+-        glm::epsilonEqual(glm::length2(perpendicular_normal), 1.0f, mmgl::GEOMETRIC_EPSILON * 10.f));
++    assert(glm::epsilonEqual(lengthSquared(perpendicular_normal),
++                             1.0f,
++                             mmgl::GEOMETRIC_EPSILON * 10.f));
+ 
+     const float half_width = width / 2.0f;
+     glm::vec3 offset1 = perpendicular_normal * half_width;
+@@ -38,12 +48,12 @@ void generateLineQuad(std::vector<ColorVert> &verts,
+ 
+ bool isDegenerate(const glm::vec3 vec)
+ {
+-    return glm::length2(vec) < mmgl::GEOMETRIC_EPSILON * 10.f;
++    return lengthSquared(vec) < mmgl::GEOMETRIC_EPSILON * 10.f;
+ }
+ 
+ bool isNearZero(const glm::vec3 segment)
+ {
+-    return glm::length2(segment) < mmgl::ZERO_LENGTH_THRESHOLD_SQ;
++    return lengthSquared(segment) < mmgl::ZERO_LENGTH_THRESHOLD_SQ;
+ }
+ 
+ glm::vec3 getPerpendicularNormal(const glm::vec3 direction)
+diff --git a/src/opengl/Weather.cpp b/src/opengl/Weather.cpp
+index d49b242c4..4118d6c4b 100644
+--- a/src/opengl/Weather.cpp
++++ b/src/opengl/Weather.cpp
+@@ -17,7 +17,6 @@
+ #include <cstdlib>
+ 
+ #include <glm/glm.hpp>
+-#include <glm/gtx/compatibility.hpp>
+ 
+ /**
+  * Weather transition authority documentation:
+@@ -359,7 +358,7 @@ float GLWeather::applyTransition(const float startTime,
+     const float t = (m_animationManager.getElapsedTime() - startTime)
+                     / WeatherConstants::TRANSITION_DURATION;
+     const float factor = std::clamp(t, 0.0f, 1.0f);
+-    return glm::lerp(startVal, targetVal, factor);
++    return std::lerp(startVal, targetVal, factor);
+ }
+ 
+ template<typename T>
