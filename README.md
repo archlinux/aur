@@ -12,29 +12,18 @@ To install the package, run
 sudo pacman -U deshader*
 ```
 
-## Debian
-If you're on a Debian-based system, run
+## Debian and Ubuntu
+If you're on a Debian-based system, install [Pacstall](https://pacstall.dev/q/install) and run
 ```bash
-bash makedeb.bash
+bash pacstall.bash
 ```
-To install the package, run
+The script builds the package from [deshader-git.pacscript](deshader-git.pacscript) (downloading Zig 0.17.1 if it is not already installed). To install the package, run
 ```bash
-sudo apt install ./deshader*.deb
+sudo apt install ./deshader-git-*.deb
 ```
 
-Requirements for build on Debian:
-- [makedeb](https://github.com/makedeb/makedeb)
-
-
-### Debian package under different distro
-To create __debian__ package under Arch Linux and Docker, run
-```bash
-bash makedeb_arch.bash
-```
-It will build the package in a Docker container. To build for multiple Debian and Ubuntu versions ([supported by makedeb](https://docs.makedeb.org/installing/docker/)), use
-```bash
-releases="debian-bullseye debian-bookworm ubuntu-focal ubuntu-jammy ubuntu-noble ubuntu-oracular" bash makedeb_arch.bash
-```
+### Ubuntu package CI
+The GitHub workflow builds packages for Ubuntu 22.04 and Ubuntu 24.04 using Pacstall in `.github/workflows/packages.yml`.
 
 ## macOS
 To create macOS package, run

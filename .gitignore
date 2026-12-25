@@ -1,4 +1,7 @@
 deshader-git-*.tar.zst
+deshader-git-*.deb
+deshader-git_*.deb
+zig-*-linux-*
 .vscode/
 src/
 pkg/
