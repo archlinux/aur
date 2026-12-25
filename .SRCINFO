@@ -1,0 +1,22 @@
+pkgbase = python-rfc3161-client
+	pkgdesc = A Python client for the Time-Stamp Protocol (RFC 3161).
+	pkgver = 1.0.9
+	pkgrel = 1
+	url = https://github.com/trailofbits/rfc3161-client
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pretend
+	makedepends = python-maturin
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-cryptography
+	depends = glibc
+	depends = libgcc
+	depends = openssl
+	source = rfc3161-client-1.0.9.tar.gz::https://github.com/trailofbits/rfc3161-client/archive/refs/tags/v1.0.9.tar.gz
+	sha256sums = 91dcbf65bc1c9053a857f804cf8b5f1d69e80b0ec11ab37d2364e87b6ef85fa5
+
+pkgname = python-rfc3161-client
