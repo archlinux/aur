@@ -1,0 +1,21 @@
+--- a/core/device/split_gpu_guard.h
++++ b/core/device/split_gpu_guard.h	2026-12-25 10:07:15.161351780 +0800
+@@ -20,10 +20,18 @@
+ #include <vector>
+ 
+ #if defined(RAD_HAVE_HIP) && RAD_HAVE_HIP
++// Arch (GCC 16 libstdc++): HIP's host_defines.h defines __noinline__ as a
++// macro (empty on the host path, an attribute under HIP). Once a host TU
++// has included this header, a later <chrono>/<format> expansion hits
++// [[__gnu__::__noinline__]] and the macro mangles that syntax. The host code
++// never spells __noinline__, so drop the macro after the HIP include; the
++// device pass keeps its own spelling and is unaffected.
+ #include <hip/hip_runtime.h>
++#undef __noinline__
+ #endif
+ #if (defined(RAD_HAVE_CUDA) && RAD_HAVE_CUDA) || defined(__CUDACC__)
+ #include <cuda_runtime.h>
++#undef __noinline__
+ #endif
+ 
+ namespace rad::split_gpu {
