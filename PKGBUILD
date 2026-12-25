@@ -15,7 +15,7 @@ source=("$pkgname::git+${url}.git")
 sha256sums=('SKIP')
 
 pkgver() {
-    cd "$srcdir"
+    cd "$srcdir/$pkgname"    
     git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
