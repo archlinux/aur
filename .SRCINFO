@@ -1,6 +1,6 @@
 pkgbase = python-hermes-agent
 	pkgdesc = The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/NousResearch/hermes-agent
 	arch = any
@@ -62,7 +62,7 @@ pkgbase = python-hermes-agent
 	optdepends = python-defusedxml: XML hardening for WeCom
 	options = !strip
 	options = !debug
-	source = https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.1.0.tar.gz
-	sha256sums = 8fd8a1fb0ef5ba975b5dc77fd75a7d10ae0b7a96ddd4529e6a4e367ab4e2b4f3
+	source = https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.1.1.tar.gz
+	sha256sums = 81b51aadea437b8b11c4f92f508d8858b547265c966471d94e11fa858423429a
 
 pkgname = python-hermes-agent
