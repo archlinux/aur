@@ -1,8 +1,8 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=texturecraft-bin
 _pkgname=texturecraft
-pkgver=0.6.1
-pkgrel=2
+pkgver=0.7.4
+pkgrel=1
 pkgdesc="Paint PBR textures directly on 3D meshes (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/storytold/$_pkgname"
@@ -29,8 +29,8 @@ source=("epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epa
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e17d14a1ebb9f611da461708c29888750f982fdd7f0cd11e1690ec4a84068600')
-sha256sums_aarch64=('57e69b79f02ddb196f28708a94b38c0777fdbe6afcf35d88735e4ec831c31288')
+sha256sums_x86_64=('7a7c7bfdb5acd432bf98ef8059b958700e5aa5fa6860a226ac2902127f46c332')
+sha256sums_aarch64=('7ea8ce28136213ab987050ad8879cf0d2f4cbd2a21988ab89429288d61185cef')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
