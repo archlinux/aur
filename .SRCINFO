@@ -14,6 +14,7 @@ pkgbase = deface
 	depends = python-tqdm
 	depends = python-scikit-image
 	depends = python-opencv
+	depends = python-setuptools-scm
 	source = https://github.com/ORB-HD/deface/archive/refs/tags/v1.5.0.tar.gz
 	sha256sums = 6c728a7b0fbb9138352e4ce3f6d47f96650d01ae8befa858172c9b41f7d47ddc
 

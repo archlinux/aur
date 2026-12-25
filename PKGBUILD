@@ -6,7 +6,7 @@ pkgdesc="Photo and Video anonymization by face detection "
 arch=("any")
 url="https://github.com/ORB-HD/deface"
 license=("MIT")
-depends=(python-imageio python-imageio-ffmpeg python-numpy python-tqdm python-scikit-image python-opencv)
+depends=(python-imageio python-imageio-ffmpeg python-numpy python-tqdm python-scikit-image python-opencv python-setuptools-scm)
 makedepends=('python-build' 'python-installer' 'python-wheel')
 source=(
 	"https://github.com/ORB-HD/deface/archive/refs/tags/v${pkgver}.tar.gz"
