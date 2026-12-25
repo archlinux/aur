@@ -1,7 +1,7 @@
 # Maintainer: Aaron Coach <aur@awc.id.au>
 _pkgname=pocket-id
 pkgname="${_pkgname}-bin"
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="A simple and easy-to-use OIDC provider (Pre-compiled binary)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
   "${_pkgname}.tmpfiles"
 )
 
-sha256sums=('e9cec3381099e1b01fbfd4a6abb53f756ded7377c7a2df229dcc041a9eb880d9'
+sha256sums=('28a7c76402e4103a8812ae9a88a83e1b42eb4fb71a970d0400edcd72f57e805c'
             '98e9be8f7efdf7d67e853a76a1a87f525078a21b9d3f3a6c52ac2f19ad76fee8'
             'c4822dc23fddabd9aef6cd1b1e5dfe307cbc36dc0f1d662e82d58ebc886d9d0f'
             '14efeddfe70c3ff949335f78264b3990d0a8781af97e4c071b9144983d48b5ef'
