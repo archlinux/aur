@@ -5,6 +5,7 @@ pkgbase = bb-desktop-bin
 	url = https://github.com/get-bb/bb
 	arch = x86_64
 	license = MIT
+	makedepends = squashfs-tools
 	depends = alsa-lib
 	depends = at-spi2-core
 	depends = bash

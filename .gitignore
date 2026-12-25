@@ -1,5 +1,8 @@
 /src/
 /pkg/
+/.kbuild/
+/.home/
+/.maur.lock
 /*.AppImage
 /*.AppImage.part
 /bb-desktop-*-LICENSE
