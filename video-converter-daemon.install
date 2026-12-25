@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eou pipefail
+
+post_install() {
+    echo "Enable and start video-converter-daemon with:"
+    echo "  systemctl --user enable --now video-converter-daemon.service"
+}

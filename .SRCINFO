@@ -1,0 +1,15 @@
+pkgbase = video-converter-daemon-bin
+	pkgdesc = Watch a folder and convert new videos to AV1
+	pkgver = 0.0.3
+	pkgrel = 1
+	url = https://github.com/rubengees/video-converter-daemon
+	install = video-converter-daemon.install
+	arch = x86_64
+	license = MIT
+	depends = ffmpeg
+	provides = video-converter-daemon
+	conflicts = video-converter-daemon
+	source = https://github.com/rubengees/video-converter-daemon/releases/download/0.0.3/video-converter-daemon-0.0.3-x86_64.tar.gz
+	sha256sums = 79841d0a5be94394d12858156fb639c34885072a61028fdc15c162664fa1a4b8
+
+pkgname = video-converter-daemon-bin
