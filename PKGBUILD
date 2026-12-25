@@ -1,7 +1,7 @@
 # Maintainer: AzPepoze <https://github.com/AzPepoze>
 pkgname=gdrive-bisync-git
 _name=gdrive-bisync
-pkgver=0.1.6.r0.g0000000
+pkgver=0.1.7.r1.g4f262d9
 pkgrel=1
 pkgdesc='Two-way sync between a local folder and Google Drive, with a terminal UI (latest commit)'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=("$_name")
 source=("$_name::git+${GDRIVE_BISYNC_SOURCE:-$url.git}"
         'gdrive-bisync.service')
 sha256sums=('SKIP'
-            '82d268a8161ffec5d8f6c0073ff057c663d8b56d9cfd38d185d5649df4911149')
+            '0eecb752f6356712fbc133e716f30e9ff02740cd8eec5b75e84e5b3bf41a2201')
 
 pkgver() {
   cd "$_name"
@@ -36,7 +36,7 @@ build() {
   export CGO_CXXFLAGS="$CXXFLAGS"
   export CGO_LDFLAGS="$LDFLAGS"
   export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
-  go build -ldflags "-linkmode=external" -o "$_name" ./cmd/gdrive-bisync
+  go build -ldflags "-linkmode=external -X gdrive-bisync/internal/update.Version=$pkgver" -o "$_name" ./cmd/gdrive-bisync
 }
 
 check() {

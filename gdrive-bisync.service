@@ -8,6 +8,7 @@ StartLimitIntervalSec=0
 Type=simple
 ExecStart=/usr/bin/gdrive-bisync
 Restart=on-failure
+RestartPreventExitStatus=2
 RestartSec=10s
 
 [Install]
