@@ -1,6 +1,6 @@
 pkgbase = twilightmc-snapshot-bin
 	pkgdesc = TwilightMC launcher (snapshot)
-	pkgver = 0.1.0~snapshot.20261224.8d0b90a
+	pkgver = 0.1.0~snapshot.20261225.8f16c6f
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
@@ -18,9 +18,9 @@ pkgbase = twilightmc-snapshot-bin
 	provides = twilightmc-bin
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
-	source = twilight-snapshot-v0.1.0-24122026-8d0b90a-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/snapshot/twilight-snapshot-v0.1.0-24122026-8d0b90a-linux-gcc-x86_64.tar.zst
+	source = twilight-snapshot-v0.1.0-25122026-8f16c6f-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/snapshot/twilight-snapshot-v0.1.0-25122026-8f16c6f-linux-gcc-x86_64.tar.zst
 	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
-	sha256sums = 41a8f763ea30456e1ac7bf53f39bd36d3cbdeb5d4cdf2813cd7d2e5b99840256
+	sha256sums = 2a953c7ffb7613e3e04e6e491a57433a3e38c85ae4fe4893632e6e4227cb5926
 	sha256sums = SKIP
 
 pkgname = twilightmc-snapshot-bin
