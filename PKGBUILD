@@ -1,6 +1,6 @@
 # Maintainer: RamazanBerk <119219364+RamazanBerk20@users.noreply.github.com>
 pkgname=erazer-control-git
-pkgver=0.1.0.r0.g80254a3
+pkgver=0.1.1.r0.g5b11a8e
 pkgrel=1
 pkgdesc="Keyboard RGB lighting app and 'erazer' CLI for the Medion Erazer Beast 18 X1 (unofficial, git version)"
 arch=('x86_64')
