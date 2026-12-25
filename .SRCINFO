@@ -1,0 +1,18 @@
+pkgbase = pickr-bin
+	pkgdesc = Fast color picker for Hyprland (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://git.arch-box.net/LukasVH/pickr
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = hyprland
+	depends = libgcc
+	provides = pickr=0.1.0
+	conflicts = pickr
+	options = !strip
+	options = !debug
+	source = https://git.arch-box.net/LukasVH/pickr/releases/download/v0.1.0/pickr-0.1.0-x86_64-linux.tar.gz
+	sha256sums = 50ee04bb2027f1cb12d9aa033e687208a0640449548616f84b8fd9b6a4b72bb3
+
+pkgname = pickr-bin
