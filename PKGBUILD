@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=materialious
 _app_id=us.materialio.Materialious
-pkgver=1.19.19
+pkgver=1.19.20
 pkgrel=1
 _nodeversion=26
 _electronversion=45
@@ -19,7 +19,7 @@ makedepends=(
 checkdepends=('appstream')
 source=("Materialious-$pkgver.tar.gz::https://github.com/Materialious/Materialious/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.sh")
-sha256sums=('b59d26f17c1a73c267563a654f12b04d167e6bb7536a7f4b27e12a4a3aa0681b'
+sha256sums=('e160f50ca1ee2283440a4dc7f3f728128e24421ae7f490c265f336bf1f31c51a'
             'ae23af6865ab1638d46df5158fa09d41357f57068f1676af86e1a0e6e00459ed')
 
 _ensure_local_nvm() {
