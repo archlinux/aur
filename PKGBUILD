@@ -1,6 +1,6 @@
 # Maintainer: Henrik Bernhardt <57109108+Henriklmao@users.noreply.github.com>
 pkgname=headset-tui-bin
-pkgver=1.1.0_2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Waybar integration for HeadsetControl with an interactive TUI (pre-built binary)'
 arch=('x86_64')
@@ -10,12 +10,12 @@ depends=('headsetcontrol')
 provides=('headset-tui')
 conflicts=('headset-tui' 'headset-tui-git')
 source=(
-    "$pkgname-$pkgver::https://github.com/Henriklmao/headset-tui/releases/download/v1.1.0-2/headset-tui-v1.1.0-2-x86_64-linux-gnu"
-    "headset-tui.desktop::https://github.com/Henriklmao/headset-tui/releases/download/v1.1.0-2/headset-tui.desktop"
-    "headset-tui.png::https://github.com/Henriklmao/headset-tui/releases/download/v1.1.0-2/headset-tui.png"
-    "headset-tui.svg::https://github.com/Henriklmao/headset-tui/releases/download/v1.1.0-2/headset-tui.svg"
+    "$pkgname-$pkgver::https://github.com/Henriklmao/headset-tui/releases/download/v1.2.0/headset-tui-v1.2.0-x86_64-linux-gnu"
+    "headset-tui.desktop::https://github.com/Henriklmao/headset-tui/releases/download/v1.2.0/headset-tui.desktop"
+    "headset-tui.png::https://github.com/Henriklmao/headset-tui/releases/download/v1.2.0/headset-tui.png"
+    "headset-tui.svg::https://github.com/Henriklmao/headset-tui/releases/download/v1.2.0/headset-tui.svg"
 )
-sha256sums=('fe061f37a8fcf2892413965a11c07073cb3ef874bb32a5020b40635723947032' '916ccf1d770cae3454457774ba998d07ff4f9e9ce88996ae599f2560ddff7516' 'f0222b3190d49cc4b637ec8bd19622dea810df53ce47d5a7a1e967b4a6ecd2a8' 'a237542dd076f7f8a77ffff8315b67499cdd2ef339c00a8cbbaea987720a9cb2')
+sha256sums=('eda2f4e6079b7790bb3fbb7834b70adaf1fad57d38c59936c879fa2e7ad35295' '916ccf1d770cae3454457774ba998d07ff4f9e9ce88996ae599f2560ddff7516' 'f0222b3190d49cc4b637ec8bd19622dea810df53ce47d5a7a1e967b4a6ecd2a8' 'a237542dd076f7f8a77ffff8315b67499cdd2ef339c00a8cbbaea987720a9cb2')
 
 package() {
     cd "$srcdir"
