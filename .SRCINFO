@@ -1,0 +1,17 @@
+pkgbase = flow-tube-bin
+	pkgdesc = Flow-Tube Desktop App
+	pkgver = 0.1.0_beta4
+	pkgrel = 1
+	url = https://github.com/Flow-Tube/Flow-Desktop
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = flow-tube
+	conflicts = flow-tube
+	options = !strip
+	source_x86_64 = flow-tube-bin-0.1.0_beta4-x86-64::https://github.com/Flow-Tube/Flow-Desktop/releases/download/v0.1.0-beta4/Flow_0.1.0-beta4_linux_x86_64.rpm
+	sha256sums_x86_64 = cc5336fac2512df358de9a7513e13f5289c0643ad0964d48a48c061ff01217de
+	source_aarch64 = flow-tube-bin-0.1.0_beta4-aarch64::https://github.com/Flow-Tube/Flow-Desktop/releases/download/v0.1.0-beta4/Flow_0.1.0-beta4_linux_aarch64.rpm
+	sha256sums_aarch64 = 468626ca67064da731722920145bc745a4dcdf7bf5e1d817082426d2045d6b55
+
+pkgname = flow-tube-bin
