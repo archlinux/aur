@@ -1,6 +1,6 @@
 pkgbase = shutr
 	pkgdesc = Fast screenshot tool for Hyprland
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/shutr
 	arch = x86_64
@@ -9,9 +9,11 @@ pkgbase = shutr
 	depends = glibc
 	depends = hyprland
 	depends = libgcc
-	source = shutr-1.0.1.tar.gz::https://git.arch-box.net/LukasVH/shutr/archive/v1.0.1.tar.gz
-	source = freezr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/freezr/archive/v0.1.0.tar.gz
-	sha256sums = f1302add1c91b521bea6e61fac6001699be8e65b4a7fdb46a8a9350c25b666e4
-	sha256sums = 80f8fe976509a31e53421c4c26e9b8d28d9e0901ee1941f03007c57c32c82ac1
+	source = shutr-1.1.0.tar.gz::https://git.arch-box.net/LukasVH/shutr/archive/v1.1.0.tar.gz
+	source = freezr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/freezr/archive/v0.2.0.tar.gz
+	source = confr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/confr/archive/v0.1.0.tar.gz
+	sha256sums = 705bcfc32ad66caca3fff6667c760f10ec2456b3cef84f0cd1684e9bdc362b59
+	sha256sums = a40dd2f2b99e2920bcbea8481621556e320feacd8a904b98a310720389e7fb79
+	sha256sums = 44c9aa5c1803fc9658b4e289839532a93507bffbccab87c1401ceb6c212c147d
 
 pkgname = shutr
