@@ -1,7 +1,7 @@
 pkgbase = python-pdf-inspector
 	pkgdesc = Python bindings for fast PDF inspection, classification and text extraction
 	pkgver = 1.27.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/firecrawl/pdf-inspector
 	arch = x86_64
 	license = MIT
@@ -11,8 +11,8 @@ pkgbase = python-pdf-inspector
 	makedepends = python-installer
 	makedepends = python-maturin
 	depends = ca-certificates
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = python
 	optdepends = libpdfium: PDF page rendering for OCR
 	optdepends = onnxruntime>=1.27.0: CPU OCR inference

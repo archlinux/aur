@@ -1,11 +1,11 @@
 pkgname=python-pdf-inspector
 pkgver=1.27.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Python bindings for fast PDF inspection, classification and text extraction"
 arch=('x86_64')
 url="https://github.com/firecrawl/pdf-inspector"
 license=('MIT' 'BSD-3-Clause')
-depends=('ca-certificates' 'gcc-libs' 'glibc' 'python')
+depends=('ca-certificates' 'glibc' 'libgcc' 'python')
 makedepends=('cargo' 'python-build' 'python-installer' 'python-maturin')
 optdepends=('libpdfium: PDF page rendering for OCR'
             'onnxruntime>=1.27.0: CPU OCR inference')
