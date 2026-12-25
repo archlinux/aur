@@ -2,7 +2,7 @@
 pkgname=appmanager
 _app_id=com.github.AppManager
 pkgver=4.0.2
-pkgrel=1
+pkgrel=2
 _zsync_rs_ver=0.3.0
 pkgdesc="MacOS style AppImage installer and management application"
 arch=('x86_64')
@@ -41,7 +41,7 @@ optdepends=('appimage-thumbnailer: generate thumbnails for AppImages')
 source=("AppManager-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "https://static.crates.io/crates/zsync-rs/zsync-rs-${_zsync_rs_ver}.zip")
 noextract=("zsync-rs-${_zsync_rs_ver}.zip")
-sha256sums=('db12249d54e6a75a985316ee11537f458b2223094fc989071baf3d5f5d950598'
+sha256sums=('7573eab08c6ceeb76b63851db7241f8d71217fccdbc27d2ad130c4d15cee1024'
             'adcdeb2c59a85783aa6062d6d27d09d4693c98b3f03f64c120af0b9fa7bb8a0e')
 
 prepare() {
