@@ -33,7 +33,7 @@
 #   This package is not kurocat/kurocat-bin on the AUR, which package a different, unrelated KuroCat project.
 pkgname='kurocat-pet-bin'
 pkgver='5.2.7'
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop typing cat pet and AI companion over MCP'
 arch=('x86_64')
 url='https://kurocat.org'
@@ -47,7 +47,7 @@ replaces=()
 options=('!strip' '!debug')
 backup=()
 source=('KuroCat-v5.2.7-linux-amd64.deb::https://github.com/qianyiai/KuroCat/releases/download/v5.2.7/KuroCat-v5.2.7-linux-amd64.deb')
-sha256sums=('05ce854f6dab08b393583ada83e18b00ed1c5d1fc9d8a0cb6ef03ac6f3aa929e')
+sha256sums=('f1a5f894e350dbd9cb01ac5143081d611feeb97ea818d561a132576493b729fe')
 noextract=('KuroCat-v5.2.7-linux-amd64.deb')
 
 prepare() {
