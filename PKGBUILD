@@ -2,14 +2,20 @@
 # Maintainer: insmtr <insmtr@insmtr.cn>
 
 pkgname=openlist
-pkgver=4.2.9
-pkgrel=2
+pkgver=4.2.10
+pkgrel=1
 pkgdesc="A new AList Fork to Anti Trust Crisis"
 arch=($CARCH)
 url="https://github.com/OpenListTeam/OpenList"
 license=('AGPL-3.0-only')
 depends=()
-makedepends=('git' 'go' 'curl' 'jq' 'tar' 'gzip')
+makedepends=(
+    git
+    go
+    curl
+    tar
+    gzip
+)
 provides=(${pkgname})
 conflicts=(${pkgname})
 backup=('etc/openlist/config.json')
@@ -22,7 +28,7 @@ source=("$pkgname::git+https://github.com/OpenListTeam/OpenList.git#tag=v${pkgve
     "openlist.install")
 install=openlist.install
 options=(!debug)
-sha256sums=('01523f3ec9a199e445d2489f7bd18707c20e451847f2a796b8af6c707d607c45'
+sha256sums=('9395cc2ce19fb25c133d7f9d5046f55f786365cb15906b9813ce105c65737a26'
             '9259caae294aebb88e0e25f83074e090f3581556c05548544739edf88c028537'
             '4bc1ccc08f17f5c9ce0fe7fc600ea9d5e1b034d52a776244c627bc13a3fa401d'
             'fe9c68aa8a6a27477049c839cb5818ba3ddbd88c6813dd2eacea73da70807905'
@@ -39,39 +45,43 @@ build() {
     export CGO_CXXFLAGS="${CXXFLAGS}"
     export CGO_LDFLAGS="${LDFLAGS}"
     #     export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-    export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
     export GO111MODULE=on
     export GOPROXY=https://goproxy.cn,direct
     cd "${srcdir}/$pkgname"
-    rm -rf public/dist && mkdir -p public/dist
     echo "Downloading frontend assets..."
-    frontend_url=$(curl -fsSL --max-time 10 -H "Accept: application/vnd.github.v3+json" \
-        "https://api.github.com/repos/OpenListTeam/OpenList-Frontend/releases" |
-        jq -r 'map(select(.prerelease)) | first | .tag_name')
-    if [ "$frontend_url" != "null" ] && [ -n "$frontend_url" ]; then
-        asset_url=$(curl -fsSL --max-time 10 -H "Accept: application/vnd.github.v3+json" \
-            "https://api.github.com/repos/OpenListTeam/OpenList-Frontend/releases/tags/$frontend_url" |
-            jq -r '.assets[].browser_download_url' |
-            grep "openlist-frontend-dist" |
-            grep "\.tar\.gz$" | head -1)
-        if [ -n "$asset_url" ]; then
-            curl -fsSL "$asset_url" | tar zxvf - -C public/dist
-        else
-            echo "Error: Could not find frontend assets package"
-            exit 1
-        fi
-    else
-        echo "Error: Could not get frontend version info"
+    # GitHub 未认证 API 只有 60 次/小时配额，共享出口 IP 常直接 403，
+    # 因此改用非 API 端点：releases/latest 的 302 拿版本号、expanded_assets 片段拿资产链接。
+    frontend_tag="v${pkgver}"
+    if ! curl -fsSL --max-time 20 -o /dev/null -w '%{http_code}' \
+        "https://github.com/OpenListTeam/OpenList-Frontend/releases/expanded_assets/${frontend_tag}" | grep -q '^200$'; then
+        echo "Frontend release ${frontend_tag} unavailable, falling back to latest"
+        frontend_tag=$(curl -fsSL --max-time 20 -o /dev/null -w '%{url_effective}' \
+            "https://github.com/OpenListTeam/OpenList-Frontend/releases/latest" | sed 's|.*/tag/||')
+    fi
+    case "$frontend_tag" in
+        ""|*/*) echo "Error: Could not get frontend version info"; exit 1 ;;
+    esac
+    echo "Frontend version: ${frontend_tag}"
+    # 只取标准版 dist（dist-v<版本>），避开 dist-lite-v<版本>。
+    asset_path=$(curl -fsSL --max-time 20 \
+        "https://github.com/OpenListTeam/OpenList-Frontend/releases/expanded_assets/${frontend_tag}" |
+        grep -o '/OpenListTeam/OpenList-Frontend/releases/download/[^"]*openlist-frontend-dist-v[0-9][^"/]*\.tar\.gz' |
+        head -1)
+    if [ -z "$asset_path" ]; then
+        echo "Error: Could not find frontend assets package in ${frontend_tag}"
         exit 1
     fi
+    rm -rf public/dist && mkdir -p public/dist
+    curl -fsSL --retry 3 "https://github.com${asset_path}" | tar zxf - -C public/dist
     echo "Building OpenList..."
-    go build -o ../openlist \
-        -ldflags="--extldflags '-static -fpic' -w -s \
-        -X 'github.com/OpenListTeam/OpenList/internal/conf.BuiltAt=$(date +'%F %T %z')' \
-        -X 'github.com/OpenListTeam/OpenList/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@openlist.team>' \
-        -X 'github.com/OpenListTeam/OpenList/internal/conf.GitCommit=$(git log --pretty=format:"%h" -1)' \
-        -X 'github.com/OpenListTeam/OpenList/internal/conf.Version=git-$(git rev-parse --short HEAD)' \
-        -X 'github.com/OpenListTeam/OpenList/internal/conf.WebVersion=git-$(git rev-parse --short HEAD)'" \
+    go build -o ./OpenList \
+        -ldflags="-w -s \
+        -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$(date +'%F %T %z')' \
+        -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@openlist.team>' \
+        -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=$(git log --pretty=format:"%h" -1)' \
+        -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.Version=v${pkgver}' \
+        -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.WebVersion=${frontend_tag}'" \
         -tags=jsoniter .
 }
 
