@@ -1,14 +1,14 @@
 pkgbase = python-fastuuid
 	pkgdesc = Python bindings to Rust's UUID library.
 	pkgver = 0.14.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/fastuuid/fastuuid
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = BSD-3-Clause
 	checkdepends = python-hypothesis
 	checkdepends = python-pytest
 	checkdepends = python-pytest-benchmark
-	checkdepends = python-pytest
 	checkdepends = python-uuid7
 	makedepends = python-maturin
 	makedepends = python-build
