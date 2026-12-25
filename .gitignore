@@ -1,4 +1,4 @@
-*.tar.zst
+*.tar.*
 iso2god-rs/
 pkg/
 src/
