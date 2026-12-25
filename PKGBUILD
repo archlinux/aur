@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=pstoedit-nomagick
-pkgver=4.4
+pkgver=4.5
 pkgrel=1
 pkgdesc='Translates PS/PDF graphics to other vector formats (no ImageMagick dependency)'
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=(
 provides=('pstoedit')
 conflicts=('pstoedit')
 source=("https://github.com/woglu/pstoedit/archive/v${pkgver}/pstoedit-${pkgver}.tar.gz")
-sha256sums=('da1ba1f1ef9c96f2b8845fafb430f0492314eafb7570976f4c5b44a97bb20fd3')
+sha256sums=('bf61af497b22d0e81247277c85f7e2d0d36e9542439aeee3245e26a18cc809e6')
 
 prepare() {
     cd "pstoedit-${pkgver}"
