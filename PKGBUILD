@@ -1,4 +1,5 @@
-# Maintainer: Daniel Peukert <daniel@peukert.cc>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Daniel Peukert <daniel@peukert.cc>
 # Contributor: Michał Wojdyła < micwoj9292 at gmail dot com >
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 # Contributor: Dario Pellegrini <pellegrini.dario at gmail dd0f5c4e.diffot com>
