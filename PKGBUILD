@@ -1,7 +1,7 @@
 # Maintainer: Elk Cloner <dev [at] elkcl [dot] ru>
 
 pkgname=yukigram-bin
-pkgver=7.4.7.1
+pkgver=7.5.4.0
 pkgrel=1
 pkgdesc="Unofficial patch-based Telegram Desktop fork — minus the bullshit, plus the features"
 arch=(x86_64)
@@ -20,7 +20,7 @@ conflicts=(yukigram-desktop)
 install="${pkgname}.install"
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver//_/-}/binary-${CARCH}.tar.gz")
-sha256sums=('62d5caee1223244b9f672282dfe6cf7e8c23ef5cdad5279e1f973c2ce3d764d6')
+sha256sums=('67bbe9fdceeb902027cb156886dda8b7cdd56ddb33250990478202c5077da9ff')
 noextract=("${source[0]%%::*}")
 
 prepare() {
