@@ -1,5 +1,5 @@
 pkgbase = koxtoolchain
-	pkgdesc = Build script for various toolchains used by KOReader.
+	pkgdesc = Build script for various toolchains used by KOReader
 	pkgver = 2025.05
 	pkgrel = 1
 	url = https://github.com/koreader/koxtoolchain
