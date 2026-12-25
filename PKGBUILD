@@ -5,7 +5,7 @@
 
 pkgname=zrythm
 pkgver=1.0.0
-pkgrel=6
+pkgrel=7
 pkgdesc="A feature-rich digital audio workstation with support for various plugin formats and advanced audio processing capabilities"
 arch=('x86_64' 'aarch64')
 url="https://www.zrythm.org/"
@@ -21,7 +21,8 @@ depends=(
   'file'
   'fluidsynth'
   'fontconfig'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
