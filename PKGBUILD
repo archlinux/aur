@@ -1,4 +1,4 @@
-# Maintainer:  nathawat <nathawat at noreply dot codeberg dot org>
+# Maintainer: Scott <158021536+nathawatc@users.noreply.github.com>
 # Contributor: Mohamed tarek <Mokhamed_tarek@mail.ru>
 # Contributor: rotzelbart <tausendkubik@gmail.com>
 # Contributor: TechVio <68242352+techvio1@users.noreply.github.com>
@@ -6,6 +6,7 @@
 # Contributor: Hunter Wittenborn <git@hunterwittenborn.me>
 # Contributor: Alfin Bakhtiar Ilhami <alfin at nuclea dot id>
 # Contributor: Jan-Tarek Butt <tarek at ring0 dot de>
+# shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=bootstrap-studio
 pkgver=9.0.1
@@ -37,7 +38,7 @@ prepare() {
 package() {
 	# Application files
 	install -d "${pkgdir}/opt/${pkgname}"
-	cp -Lr "${srcdir}/squashfs-root" "${pkgdir}/opt/${pkgname}"
+	cp -R "${srcdir}/squashfs-root" "${pkgdir}/opt/${pkgname}"
 	find "${pkgdir}/opt/${pkgname}" -type d -exec chmod 755 {} +
 
 	# Launcher
@@ -51,7 +52,7 @@ EOF
 	# Desktop entry & icons
 	install -Dm644 "${srcdir}/squashfs-root/bstudio.desktop" \
 		"${pkgdir}/usr/share/applications/bstudio.desktop"
-	cp -r "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
+	cp -R "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
 
 	# Licenses
 	install -Dm644 "${srcdir}/squashfs-root/LICENSE.electron.txt" \
