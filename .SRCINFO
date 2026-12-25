@@ -14,6 +14,7 @@ pkgbase = riff-client
 	makedepends = rust
 	makedepends = git
 	makedepends = java-runtime-headless>=11
+	makedepends = clang
 	depends = gtk4
 	depends = libadwaita
 	depends = alsa-lib
