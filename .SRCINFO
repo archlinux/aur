@@ -1,7 +1,7 @@
 pkgbase = opencrabs
 	pkgdesc = Autonomous, self-improving AI agent in a single Rust binary
-	pkgver = 0.6.2
-	pkgrel = 3
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/opencrabs/opencrabs
 	install = opencrabs.install
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = opencrabs
 	depends = openssl
 	optdepends = rtk: filter shell command output to save tokens
 	options = !lto
-	source = opencrabs-0.6.2.tar.gz::https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.6.2.tar.gz
-	sha256sums = cc074747c4dd5268a0db7a0d6589227c31a05a145e07acc4dfc163fd04b6f409
+	source = opencrabs-0.7.0.tar.gz::https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = c07f1bf8e5d59c27117bd5eac6a3c700f897ea7752696e14c6c6c704b7a822a3
 
 pkgname = opencrabs

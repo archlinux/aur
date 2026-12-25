@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=opencrabs
-pkgver=0.6.2
-pkgrel=3
+pkgver=0.7.0
+pkgrel=1
 pkgdesc='Autonomous, self-improving AI agent in a single Rust binary'
 arch=('x86_64' 'aarch64')
 url='https://github.com/opencrabs/opencrabs'
@@ -13,7 +13,7 @@ optdepends=('rtk: filter shell command output to save tokens')
 options=('!lto')
 install=opencrabs.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cc074747c4dd5268a0db7a0d6589227c31a05a145e07acc4dfc163fd04b6f409')
+sha256sums=('c07f1bf8e5d59c27117bd5eac6a3c700f897ea7752696e14c6c6c704b7a822a3')
 
 _home_env() {
   export HOME="${srcdir}/home"
