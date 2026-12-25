@@ -6,7 +6,7 @@
 # Contributor: Neil Romig <neilromig@gmail.com>
 
 pkgname=courier-authlib
-pkgver=0.73.1
+pkgver=0.73.3
 pkgrel=1
 pkgdesc="Authentication library for the Courier mailserver(s)"
 arch=(i686 x86_64)
@@ -27,7 +27,7 @@ source=(https://downloads.sourceforge.net/project/courier/authlib/${pkgver}/${pk
         courier-authlib.tmpfiles
 	authdaemond.service
 	courier.conf)
-sha512sums=('00839c7bacf3969b4337d12e5980ce69cd8c713f09136826e81fe8160b02ff7ef17ea0fe4727e4a613d014339729694af2a5a9715ac5856df63fa4371af662d0'
+sha512sums=('97fdb169ca347a4acca7094711990bf7026c4ffb47389f4b6bc61a2c9269cb01cc35e13bfbbd66e94bd6ee36655f8ef79ea7b946eabedd4597ebdb76d364102b'
             '5047fea9990cd2cd415e11c81fbd8ff83b70dadf0fc178b2398b2c9930843a4669abb3c6801f2953c1ebfdae73c1f82d0ee8c24e900f3876ee6b3aa689363b62'
             '2f827ec0d8e5c95122c10cb030cf8ff3dda382ca55e7eafc37baf5eef39963c7504c902a76def2c1517f9d1724d60256c0eff4bf6db9bf837b32660ee883edb0'
             '997f755516a64f38abb626790e22e0ad6c3d9fbd7d3e76199cc335ce60f9d5e94dfa083deb637cc36fe039b5b1aa713224e2175b65b1980bf3b304499e3e96e6')
