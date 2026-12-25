@@ -1,7 +1,7 @@
 # Maintainer: Trumpetrespas <milesward2004 [at] gmail [dot] com>
 pkgname=dvdoc
 _name="${pkgname}s"
-pkgver=0.6.0
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="A simple cli documentation program that utilizes the documentation you already have"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('cargo' 'clang' 'imagemagick')
 source=("$_name-$pkgver.tar.gz::https://github.com/mward25/$_name/archive/refs/tags/v${pkgver}.tar.gz"
 	"dvdoc-gui.sh"
 	"dvdoc-gui.desktop")
-sha256sums=('b5baa8aa8c4ff8bfd1f1fdc3c6918dc3c168d9fd0bbccc0bfdb9fe3d1625c7a5'
+sha256sums=('6063bbf4d19057b5217ec65ab889c4ec23e8a64908c78f393076b8a6a215db28'
             '87dbc2877dae745388532dc3ade1fb25fdf0aff986edc2da889ee7b374e5e03d'
             'b2ef759ca12c3a74e15e78c3aa351cf0039fb76510cc0127f1da06aa00799db3')
 _src_env() {

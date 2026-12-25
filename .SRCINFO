@@ -1,6 +1,6 @@
 pkgbase = dvdoc
 	pkgdesc = A simple cli documentation program that utilizes the documentation you already have
-	pkgver = 0.6.0
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/mward25/dvdocs
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = dvdoc
 	depends = brotli
 	depends = httrack
 	depends = electron45
-	source = dvdocs-0.6.0.tar.gz::https://github.com/mward25/dvdocs/archive/refs/tags/v0.6.0.tar.gz
+	source = dvdocs-0.6.2.tar.gz::https://github.com/mward25/dvdocs/archive/refs/tags/v0.6.2.tar.gz
 	source = dvdoc-gui.sh
 	source = dvdoc-gui.desktop
-	sha256sums = b5baa8aa8c4ff8bfd1f1fdc3c6918dc3c168d9fd0bbccc0bfdb9fe3d1625c7a5
+	sha256sums = 6063bbf4d19057b5217ec65ab889c4ec23e8a64908c78f393076b8a6a215db28
 	sha256sums = 87dbc2877dae745388532dc3ade1fb25fdf0aff986edc2da889ee7b374e5e03d
 	sha256sums = b2ef759ca12c3a74e15e78c3aa351cf0039fb76510cc0127f1da06aa00799db3
 
