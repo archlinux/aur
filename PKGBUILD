@@ -6,12 +6,15 @@
 
 pkgname=baidunetdisk-bin
 pkgver=8.11.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Baidu Netdisk - a cloud storage client (Linux Version)'
 arch=('x86_64')
 url='https://pan.baidu.com'
 license=('LicenseRef-custom')
-depends=('gtkmm' 'gtk3' 'alsa-lib' 'nss' 'hicolor-icon-theme' 'libappindicator-gtk3')
+depends=(
+  'gtkmm' 'gtk3' 'alsa-lib' 'nss' 'hicolor-icon-theme' 'libappindicator-gtk3'
+  'libgcc' 'libstdc++' 'libatomic'
+)
 optdepends=(
   'libnotify: desktop notification support'
   'libsecret: secure credential storage'
