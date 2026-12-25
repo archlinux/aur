@@ -1,5 +1,5 @@
 pkgname=cmdchamp
-pkgver=2.0.7
+pkgver=2.0.8
 pkgrel=1
 pkgdesc='learn the shell, C and the big CLI tools by typing real commands'
 arch=('any')
@@ -11,7 +11,7 @@ optdepends=('bubblewrap: run answers behind a wall (strongly recommended)'
             'vi: the editor the c track teaches'
             'python: the tools track lab')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('a1b04c1bdc20e44f69fe58098deb6e090d4b2c50613f3bba44f280920fbb0769')
+sha256sums=('979faea504b6e9e06c0d4da3530988bd9c5ea1315e0b5315f807a445b7aa06ce')
 
 check() {
   cd "$pkgname-$pkgver"
