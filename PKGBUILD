@@ -2,7 +2,7 @@
 # Contributor: Pivotd <support@penguin-mail.com>
 
 pkgname=penguin-mail-bin
-pkgver=1.1.3
+pkgver=1.1.4
 pkgrel=1
 pkgdesc="Mail and calendar for Linux (prebuilt binaries from the GitHub release)"
 arch=('x86_64')
@@ -25,8 +25,8 @@ source=("${pkgname%-bin}-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/v$
 # Import packaging key with:
 # gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys FE3C3B6E699AF939DC4670DCF3A853035C3E2B8E
 validpgpkeys=('FE3C3B6E699AF939DC4670DCF3A853035C3E2B8E')
-sha256sums=('516be82cb5743c2f4fbe8fadfb6ec77e6a2f226f4f59a69da57a95a69fe9e574'
-            '1ea3bea7d515f3e924b366a258ff57c5eb75c53ff9adc84d18f48ba5e516e957'
+sha256sums=('a28526190857cc1e8750151a606847d4f4ca46dc8f2538e545279690a053c8df'
+            '1233b6112d5363b5bee88efd9ecc0a247ce604ad7805bcb5f34541d824436235'
             'SKIP')
 
 noextract=("${pkgname%-bin}-$pkgver-1-x86_64.pkg.tar.zst")
