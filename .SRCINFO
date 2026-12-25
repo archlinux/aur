@@ -1,16 +1,17 @@
 pkgbase = jetdb-cli
-	pkgdesc = CLI tool for reading Microsoft Access (.mdb/.accdb) files
+	pkgdesc = Command-line tool for reading Microsoft Access databases (.mdb/.accdb)
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/dominion525/jetdb
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	license = Apache-2.0
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
-	source = jetdb-cli-0.4.0.tar.gz::https://github.com/dominion525/jetdb/archive/refs/tags/v0.4.0.tar.gz
+	depends = libgcc
+	conflicts = jetdb-cli-git
+	conflicts = jetdb-cli-bin
+	source = https://github.com/dominion525/jetdb/archive/refs/tags/v0.4.0.tar.gz
 	sha256sums = de689978f095073c20c30316584aeef542fc25841f1e3d0e8fef421bc4cee6c0
 
 pkgname = jetdb-cli
