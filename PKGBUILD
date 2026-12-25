@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=lynx-share-bin
-pkgver=0.1.34beta
+pkgver=0.1.35beta
 pkgrel=1
 pkgdesc='A lightweight DAW with the FL Studio workflow (prebuilt binaries)'
 arch=('x86_64')
@@ -18,10 +18,10 @@ provides=('lynx-share')
 conflicts=('lynx-share')
 options=(!strip !debug)
 
-_tag=v0.1.34-beta
+_tag=v0.1.35-beta
 _upstreamver="${_tag#v}"
 source=("$url/releases/download/$_tag/LYNX-$_upstreamver-linux-x86_64.tar.gz")
-sha256sums=('68ccc1c09503d651e297ca16ac2a30d5f6db0fa1d91708c9db4aa5ca63f553b1')
+sha256sums=('9e9d971693a911fd259b4bfa3a037cbff17be94d8034ab58b5a2bd4ed994190d')
 
 package() {
   cd "$srcdir/LYNX-$_upstreamver-linux-x86_64"
