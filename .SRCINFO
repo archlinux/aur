@@ -1,14 +1,14 @@
 pkgbase = kirigami-addons5
 	pkgdesc = Add-ons for the Kirigami framework
 	pkgver = 0.11.0
-	pkgrel = 8
+	pkgrel = 9
 	url = https://invent.kde.org/libraries/kirigami-addons
 	arch = x86_64
 	license = GPL
 	license = LGPL
 	makedepends = extra-cmake-modules
 	makedepends = ki18n5
-	depends = gcc-libs
+	depends = libstdc++
 	depends = glibc
 	depends = kirigami2
 	depends = kitemmodels5

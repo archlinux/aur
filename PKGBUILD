@@ -3,12 +3,12 @@
 _name=kirigami-addons
 pkgname=kirigami-addons5
 pkgver=0.11.0
-pkgrel=8
+pkgrel=9
 pkgdesc='Add-ons for the Kirigami framework'
 url='https://invent.kde.org/libraries/kirigami-addons'
 arch=(x86_64)
 license=(GPL LGPL)
-depends=(gcc-libs
+depends=(libstdc++
          glibc
          kirigami2
          kitemmodels5 # QML
