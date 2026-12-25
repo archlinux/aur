@@ -1,13 +1,13 @@
 pkgname=wl-screenrec
 pkgver=0.3.3
-pkgrel=2
+pkgrel=3
 pkgdesc="High performance hardware accelerated wlroots screen recorder"
 arch=('i686' 'x86_64' 'aarch64')
 url="https://github.com/russelltg/wl-screenrec"
-license=('APACHE')
+license=('Apache-2.0')
 provides=("wl-screenrec")
 makedepends=('cargo' 'clang' 'rust' 'vulkan-headers')
-depends=('ffmpeg' 'libva-driver' 'gcc-libs' 'glibc')
+depends=('ffmpeg' 'libva-driver' 'libgcc' 'glibc' 'libdrm')
 conflicts=('wl-screenrec-git')
 source=("https://github.com/russelltg/wl-screenrec/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('d530b886c297d96a58128da91ec6c29771d38bc5ccff8087e631ca772d21a838')
