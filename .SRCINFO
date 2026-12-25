@@ -1,7 +1,7 @@
 pkgbase = gawk-json
 	pkgdesc = GAWK extension - interface to RapidJSON for reading/writing JSON
 	pkgver = 2.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://sourceforge.net/projects/gawkextlib/
 	arch = x86_64
 	arch = aarch64
@@ -9,8 +9,9 @@ pkgbase = gawk-json
 	makedepends = gawk>=4.2.1
 	makedepends = gawkextlib
 	makedepends = rapidjson
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	source = https://downloads.sourceforge.net/gawkextlib/gawk-json-2.1.0.tar.gz
 	md5sums = f40e8ff5309787c0c76aacf6d2aa4eab
 	sha256sums = 478b22124c6ff4901826fbe8f6cc91b26000bb7499d737493cd4cbc1b734c2e2
