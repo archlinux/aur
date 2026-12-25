@@ -1,15 +1,15 @@
 pkgbase = pdf-inspector-ocr
 	pkgdesc = Fast PDF inspection, classification and text extraction (with OCR)
 	pkgver = 1.27.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/firecrawl/pdf-inspector
 	arch = x86_64
 	license = MIT
 	license = BSD-3-Clause
 	makedepends = cargo
 	depends = ca-certificates
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libpdfium
 	depends = onnxruntime>=1.27.0
 	provides = pdf-inspector=1.27.0
