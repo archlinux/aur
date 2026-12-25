@@ -1,7 +1,7 @@
 pkgbase = hyperclix-bin
 	pkgdesc = Unofficial Linux cross-device interconnect client compatible with Xiaomi HyperConnect (prebuilt binary)
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ZeroFormStudio/HyperClix
 	install = hyperclix-bin.install
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = hyperclix-bin
 	conflicts = hyperclix
 	options = !debug
 	options = !strip
-	source = hyperclix-bin-1.1.0-1-x86_64.tar.zst::https://github.com/Nixie24/hyperclix-aur/releases/download/v1.1.0-1/hyperclix-bin-1.1.0-1-x86_64.tar.zst
-	sha256sums = 48eddeea9b65cd3e9796644ac255e1fd58c3bff4c57d56846e12743812b5ea5f
+	source = hyperclix-bin-1.1.0-2-x86_64.tar.zst::https://github.com/Nixie24/hyperclix-aur/releases/download/v1.1.0-2/hyperclix-bin-1.1.0-2-x86_64.tar.zst
+	sha256sums = c490a263beea2e9df0a8dd996d1569f42a6d49cfb6579565d443da496b91015d
 
 pkgname = hyperclix-bin
