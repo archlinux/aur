@@ -2,7 +2,7 @@
 
 pkgname=wine-wecom
 pkgver=5.0.13.8035
-pkgrel=3
+pkgrel=4
 _wine=wine-12.0rc2-3  # release with the Wine that GitHub Actions built from patches/
 pkgdesc="Unofficial package of WeCom (企业微信) on a Wine patched for it, with screen sharing under Wayland"
 arch=('x86_64')
@@ -83,7 +83,7 @@ sha256sums=('af4b1b25037045d4e329e934950a69fbf7bd139e7d08c9deea19a22e544e4195'
             '509061642e128cef71bae28e8421378077d4ca6f5026a17c2984416c8b7db481'
             '61569e0e9e032c7526729d6d1bd228299f6c81a721a955882a063c1c0a0e8685'
             'a6dbc91a5b831ece926a42f5aeec69e0a47f9f0b54edfbadde85913e6b56f106'
-            '55043df6876a879068994ec6a4f5c1484798ee673813a8cc6c6c0cc2d21abc9c'
+            'cd514ae5c91a56b221ffb7de69be5dd337079e7195d44aacf5f361bb18385392'
             'a36e6862bab2d22ff59e9e16b15eff113441c7a37da711fbc3fbb6ecdc6820b4'
             '83997ab628e3f1460a13de024ef9e8e3492202eebed392c6baa6e3ce46c1c716'
             'ae2dab2effdd4da72fd87343051ce4d138ecc56be88f160bc5d9a635f5597eb9')

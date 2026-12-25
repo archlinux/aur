@@ -79,18 +79,33 @@ set_environment() {
   export WECOM_SHARED_CEF_IMAGE=1 WECOM_SHARED_PE_IMAGE=1
 }
 
+# Is there a WeCom that a second start can hand over to? Its helper processes can outlive it for a moment.
+client_runs() {
+  local pid
+  for pid in $(pgrep -u "$UID" -af '^C:\\Program Files \(x86\)\\WXWork\\WXWork\.exe' | grep -v -e -broker | cut -d ' ' -f 1); do
+    if grep -qzxF "WINEPREFIX=$prefix" "/proc/$pid/environ" 2>/dev/null; then return 0; fi
+  done
+  return 1
+}
+
 mkdir -p "$data"
 chmod 700 "$data"
 exec 8> "$data/session.lock" 9> "$data/setup.lock"
 flock 9  # one start at a time
 command=("$wine" 'C:\Program Files (x86)\WXWork\WXWork.exe' "$@")
 
-if ! flock -n 8; then
-  # Already running: the second instance hands over to the first one.
-  set_environment
-  exec 8>&- 9>&-
-  exec "${command[@]}"
-fi
+# Wine needs some seconds to close after WeCom has ended. A start during that time must not join the old session: its files may belong
+# to a package that was replaced since, and nobody has prepared the prefix for the new one.
+tries=20
+until flock -n 8; do
+  if client_runs || ((tries-- == 0)); then
+    # Already running: the second instance hands over to the first one.
+    set_environment
+    exec 8>&- 9>&-
+    exec "${command[@]}"
+  fi
+  sleep 0.5
+done
 
 prepare_prefix 8>&- 9>&-
 set_environment
