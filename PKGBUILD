@@ -1,10 +1,10 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=shuvarie
-pkgver=0.6.7
+pkgver=0.7.0
 pkgrel=1
 epoch=
-pkgdesc="Blazingly fast AI coding TUI for chivalrous people"
+pkgdesc="The Rust coding agent TUI for chivalrous people"
 arch=("x86_64" "aarch64")
 url="https://github.com/shuvarie/shuvarie"
 license=('MIT')
@@ -24,7 +24,7 @@ source=(
     "shuvarie-v${pkgver}.tar.gz::${_repourl}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 noextract=()
-sha256sums=('280cc8457dad0936cb684b14b1c293e4c3c09ba3492b88425c296530df81f1ee')
+sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183')
 validpgpkeys=()
 
 _dirname="shuvarie-$pkgver"
