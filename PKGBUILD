@@ -3,13 +3,15 @@
 
 pkgname=llama.cpp-git
 pkgver=b9554.r2.19bba67c1f
-pkgrel=1
+pkgrel=2
 pkgdesc="Port of Facebook's LLaMA model in C/C++"
 arch=('armv7h' 'aarch64' 'x86_64')
 url="https://github.com/ggml-org/llama.cpp"
 license=("MIT")
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'glibc'
   'openssl'
 )
