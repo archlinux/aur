@@ -1,6 +1,6 @@
 pkgbase = ant-browser-bin
 	pkgdesc = Multi-profile anti-detect browser launcher with proxy management
-	pkgver = 1.9.11
+	pkgver = 1.9.12
 	pkgrel = 1
 	url = https://github.com/black-ant/Ant-Browser
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ant-browser-bin
 	conflicts = ant-browser
 	options = !strip
 	options = !debug
-	source = ant-browser_1.9.11_amd64.deb::https://github.com/black-ant/Ant-Browser/releases/download/v1.9.11/ant-browser_1.9.11_amd64.deb
-	sha256sums = 7ad12f8e3d323d49afdb14f9fb18176e44c6a9d9db66fba5f7fc94175b8e6ca2
+	source = ant-browser_1.9.12_amd64.deb::https://github.com/black-ant/Ant-Browser/releases/download/v1.9.12/ant-browser_1.9.12_amd64.deb
+	sha256sums = 0f1b2a831d7db78f3b6973cb49d59d2ea73ae9709f2f211fb5975b528d342433
 
 pkgname = ant-browser-bin
