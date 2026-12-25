@@ -2,7 +2,7 @@
 
 pkgname=shuvarie
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="The Rust coding agent TUI for chivalrous people"
 arch=("x86_64" "aarch64")
@@ -10,7 +10,7 @@ url="https://github.com/shuvarie/shuvarie"
 license=('MIT')
 groups=()
 depends=(glibc)
-makedepends=(rust cargo clang lld)
+makedepends=(rust cargo clang lld git)
 checkdepends=()
 optdepends=()
 provides=()
@@ -22,12 +22,18 @@ changelog=
 _repourl='https://github.com/shuvarie/shuvarie'
 source=(
     "shuvarie-v${pkgver}.tar.gz::${_repourl}/archive/refs/tags/v${pkgver}.tar.gz"
+    "git+https://github.com/shuvarie/turso.git#branch=vendor/0.8.4"
 )
 noextract=()
-sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183')
+sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183'
+            'SKIP')
 validpgpkeys=()
 
 _dirname="shuvarie-$pkgver"
+
+prepare() {
+    mv ./turso $_dirname/vendor
+}
 
 build() {
     cd $_dirname
