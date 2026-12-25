@@ -2,7 +2,7 @@
 # Old Maintainer: Andersmmg <andersmmg at duck dot com>
 pkgname=python-hyprland-config
 _module=${pkgname#python-}
-pkgver=0.9.21
+pkgver=0.9.22
 pkgrel=1
 pkgdesc="Round-trip parser and editor for Hyprland configuration files"
 url="https://github.com/BlueManCZ/hyprland-config"
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling'
 license=('MIT')
 arch=('any')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fd562c0c3f1a16537a7b9c5447fc80779dca073c3389969857fa2a48110d8cd7')
+sha256sums=('a2c0e8c79ee03378da024fc0dd61124700210860ef1102b1f19f1a551916abb3')
 
 build() {
   cd "$_module-$pkgver"
