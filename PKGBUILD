@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-rot-git
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Controllo del rotore d'antenna con mappa azimutale, by Costantino IC8TEM (precompiled)"
 arch=('x86_64')
