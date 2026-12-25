@@ -1,0 +1,8 @@
+post_install() {
+  echo 'Start AsciiWm from your Wayland desktop with: asciiwm'
+  echo 'Or choose AsciiWm on the login screen to use it as the window manager.'
+}
+
+post_remove() {
+  echo 'The config, profiles and notes of each user stay in ~/.local/share/asciiwm and ~/.local/state/awm.'
+}
