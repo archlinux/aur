@@ -1,16 +1,16 @@
 # Maintainer: chuanshanjia <1845776552@qq.com>
 
 pkgname=linuxmirrors
-pkgver=2026.12.07
+pkgver=2026.12.24
 pkgrel=1
 pkgdesc="GNU/Linux mirror switching script - automatically detect and switch system package manager mirrors"
 arch=('any')
 url="https://github.com/SuperManito/LinuxMirrors"
 license=('MIT')
 depends=('bash')
-_commit=c93e702b0576b6c0858a236f78d439c34bb7bfff
+_commit=9e81715aa37b031bde9dedb934d001201b2b9e27
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SuperManito/LinuxMirrors/archive/${_commit}.tar.gz")
-sha256sums=('e74de4576e3e37675a8d5ca16fd181409048a552285039bb200fc7babd04551d')
+sha256sums=('9efdf6808a2cea32a583967c32b91c8d4c4f4690bcd0a03b48b356c62a0f99fb')
 
 package() {
     cd "${srcdir}/LinuxMirrors-${_commit}"

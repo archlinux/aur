@@ -1,12 +1,12 @@
 pkgbase = linuxmirrors
 	pkgdesc = GNU/Linux mirror switching script - automatically detect and switch system package manager mirrors
-	pkgver = 2026.12.07
+	pkgver = 2026.12.24
 	pkgrel = 1
 	url = https://github.com/SuperManito/LinuxMirrors
 	arch = any
 	license = MIT
 	depends = bash
-	source = linuxmirrors-2026.12.07.tar.gz::https://github.com/SuperManito/LinuxMirrors/archive/c93e702b0576b6c0858a236f78d439c34bb7bfff.tar.gz
-	sha256sums = e74de4576e3e37675a8d5ca16fd181409048a552285039bb200fc7babd04551d
+	source = linuxmirrors-2026.12.24.tar.gz::https://github.com/SuperManito/LinuxMirrors/archive/9e81715aa37b031bde9dedb934d001201b2b9e27.tar.gz
+	sha256sums = 9efdf6808a2cea32a583967c32b91c8d4c4f4690bcd0a03b48b356c62a0f99fb
 
 pkgname = linuxmirrors
