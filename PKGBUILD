@@ -1,16 +1,14 @@
 pkgname=zaptide-bin
 pkgver=1.0.0
-pkgrel=1
-pkgdesc="Native WhatsApp client built with GTK4 and libadwaita (upstream binary)"
+pkgrel=2
+pkgdesc="Fast, native WhatsApp client in Rust, GTK4 and libadwaita (binary release)"
 arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
 license=('MIT')
 depends=(
-  'alsa-lib'
   'bubblewrap'
   'cairo'
   'fontconfig'
-  'gcc-libs'
   'glib2'
   'glibc'
   'glycin'
@@ -20,6 +18,7 @@ depends=(
   'gstreamer'
   'gtk4>=4.14'
   'libadwaita>=1.10'
+  'libgcc'
   'libseccomp'
   'pango'
 )
@@ -33,7 +32,7 @@ provides=("zaptide=${pkgver}")
 conflicts=('zaptide' 'zaptide-git')
 options=('!debug' '!strip')
 source=(
-  "org.luminusos.ZapTide-${pkgver}.metainfo.xml::https://raw.githubusercontent.com/luminusOS/zaptide/v${pkgver}/packaging/flatpak/org.luminusos.ZapTide.metainfo.xml"
+  "https://raw.githubusercontent.com/luminusOS/zaptide/v${pkgver}/packaging/flatpak/org.luminusos.ZapTide.metainfo.xml"
   "${url}/releases/download/v${pkgver}/zaptide-v${pkgver}-x86_64-linux-gnu.tar.gz"
 )
 sha256sums=('4324f5052c622065549f237b97228d0eba147510157264855b5a95280a314b89'
@@ -67,7 +66,7 @@ package() {
     install -Dm644 "po/${lang}.mo" \
       "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES/zaptide.mo"
   done
-  install -Dm644 "${srcdir}/org.luminusos.ZapTide-${pkgver}.metainfo.xml" \
+  install -Dm644 "${srcdir}/org.luminusos.ZapTide.metainfo.xml" \
     "${pkgdir}/usr/share/metainfo/org.luminusos.ZapTide.metainfo.xml"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
