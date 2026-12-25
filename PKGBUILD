@@ -3,7 +3,7 @@
 
 _pkgname=onetalker
 pkgname=$_pkgname-git
-pkgver=2026.6.r22.g82acaa3
+pkgver=2026.12.r1.geeb0ca5
 pkgrel=1
 pkgdesc='An Augmentative and Alternative Communication (AAC) Aid'
 arch=(x86_64)
@@ -14,7 +14,8 @@ depends=(
   onnxruntime
   protobuf
   alsa-lib
-  gcc-libs
+  libgcc
+  libstdc++
   glibc
   bash
 )
