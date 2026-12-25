@@ -1,8 +1,9 @@
 pkgbase = eitri-git
-	pkgdesc = Your Neovim, with a readable Claude Code panel beside it (built from source)
-	pkgver = 0.2.1.0.ga97d6a1
+	pkgdesc = Eitri is a native Linux GUI for your own Neovim, with coding agents, rendered Markdown and tmux-style tiling (built from source)
+	pkgver = 0.4.2.0.gc11c93c
 	pkgrel = 1
-	url = https://github.com/HunterGrey-cyber/eitri
+	url = https://eitri.cc
+	install = eitri-git.install
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0
@@ -21,15 +22,17 @@ pkgbase = eitri-git
 	depends = webkitgtk-6.0
 	depends = glibc
 	depends = gcc-libs
-	optdepends = neovim: the editor (any nvim >= 0.10 on PATH)
+	optdepends = neovim: the editor (any nvim >= 0.11 on PATH)
 	optdepends = claude-code: the Claude Code CLI the panel drives
 	optdepends = noto-fonts: the ⏵⏵ mode glyph
+	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
 	optdepends = neovide: eitri split
 	provides = eitri
 	conflicts = eitri
 	options = !strip
 	options = !lto
-	source = eitri-git::git+https://github.com/HunterGrey-cyber/eitri.git
+	options = !debug
+	source = eitri-git::git+https://github.com/HunterGrey-cyber/eitri.git#branch=release/0.4
 	source = neovide::git+https://github.com/HunterGrey-cyber/neovide.git#branch=neovibe-integration
 	source = verdandi::git+https://github.com/HunterGrey-cyber/verdandi.git
 	source = node-v22.23.2-linux-x64.tar.xz::https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz
