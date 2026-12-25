@@ -4,7 +4,7 @@
 # directory to the AUR as-is, and fill in the checksum after each release.
 
 pkgname=rediff-desktop-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
 source=("https://github.com/s3rius/rediff/releases/download/$pkgver/rediff-desktop-$pkgver-x86_64.tar.gz")
 # Filled in with the real digest by the release workflow's aur-sync job on
 # the AUR copy after every release; this in-repo template stays SKIP.
-sha256sums=('315982da597781b109fd9030b1e15c95db2f5de8c427b0d344c6d25ebf5d60dc')
+sha256sums=('16ba61a07d47540f934d3b0e9ef49b6824020b6b0ca85f3b9e4457b1e970c2be')
 
 package() {
   install -Dm755 usr/bin/rediff-desktop \
