@@ -12,8 +12,8 @@
 # UNSLOTH_WHISPER_CPP_PATH.
 
 pkgname=unsloth-whisper.cpp-rocm-git
-pkgver=v1.9.6.unsloth.21
-_commit='v1.9.6-unsloth.21'
+pkgver=v1.9.6.unsloth.23
+_commit='v1.9.6-unsloth.23'
 pkgrel=1
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
@@ -31,7 +31,7 @@ conflicts=('unsloth-whisper.cpp')
 depends=('glibc' 'gcc-libs' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt')
 makedepends=('cmake' 'ninja' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt' 'patchelf')
 source=("whisper.cpp-$_commit.tar.gz::https://github.com/unslothai/whisper.cpp/archive/refs/tags/$_commit.tar.gz")
-sha256sums=('ffecfaff91c7a5063113131d4bf216f69e92d7ce6ca41d3777dce07fb2df646d')
+sha256sums=('ae88614ffdc6ed3cf4a0bf4a9c175722cfb9693ed48657794946bae97bc8d63d')
 
 build() {
   cd "$srcdir/whisper.cpp-${_commit#v}"
