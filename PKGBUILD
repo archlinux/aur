@@ -1,5 +1,5 @@
 pkgname=mingw-w64-scip
-pkgver=10.1.0
+pkgver=10.1.1
 pkgrel=1
 pkgdesc="Solving Constraint Integer Programs (mingw-w64)"
 arch=('any')
@@ -9,7 +9,7 @@ depends=('mingw-w64-bliss' 'mingw-w64-gmp' 'mingw-w64-mpfr' 'mingw-w64-onetbb' '
 makedepends=('mingw-w64-cmake' 'mingw-w64-boost')
 options=('staticlibs' '!strip' '!buildflags')
 source=("https://github.com/scipopt/scip/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2a56b2fa179af35431ca7c3e12ecb7aad3cba8eb08011cacf2b813f8042c07c1')
+sha256sums=('e766826408f2a653b67943804914429c2ac883a68e1a014d6aef3bf755433599')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
