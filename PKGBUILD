@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-graphics-compiler-git
-pkgver=2.43.2.r55.gce0f67536
+pkgver=2.44.6.r391.gdc90fedc4
 _llvmver=22.1.8
 pkgrel=1
 epoch=1
@@ -41,7 +41,7 @@ sha256sums=('SKIP'
             '22acb48afcad5f242c5d3fb4da5686d6e0db60b9ac600eb23bb32dc4135ac596'
             'SKIP'
             'SKIP'
-            'eee95b457f08b7d36c82f1f8f9510ac31cfe7d0feec04072f7930ae66b649974')
+            'b9262498edbe03205e1419a1df1bdd6f157e9000accbea01882a6d0a1aa79111')
 
 prepare() {
     # rename to prevent SPIRV-LLVM-Translator from being included
@@ -104,7 +104,9 @@ package() {
     mv "${pkgdir}/usr/lib/igc${pkgver%%.*}/NOTICES.txt" "${pkgdir}/usr/share/licenses/${pkgname}"
     
     # additional files for opencl-clang
-    install -D -m644 opencl-clang/opencl_clang.h -t "${pkgdir}/usr/include/cclang"
+    install -d -m755 "${pkgdir}/usr/include/cclang"
+    install -D -m644 opencl-clang/interface/opencl-clang/OpenCLClang.h -t "${pkgdir}/usr/include/opencl-clang"
     install -D -m644 opencl-clang/LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-opencl-clang"
+    ln -sr "${pkgdir}/usr/include/opencl-clang/OpenCLClang.h" "${pkgdir}/usr/include/cclang/opencl_clang.h"
     ln -s "libopencl-clang.so.${_llvmver%.*}" "${pkgdir}/usr/lib/libopencl-clang.so"
 }
