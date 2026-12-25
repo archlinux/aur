@@ -3,3 +3,4 @@ source = "github"
 github = "matthart1983/diskwatch"
 use_max_tag = true
 prefix = "v"
+exclude_regex = ".*-(rc|alpha|beta).*"
