@@ -22,7 +22,7 @@ pkgbase = twilightmc-git
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
 	source = twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git
-	source = twilightmc-tangled::git+https://tangled.org/BlackCatOfficialytb/TwilightMC-OSS.git
+	source = twilightmc-tangled::git+https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git
 	sha256sums = SKIP
 	sha256sums = SKIP
 

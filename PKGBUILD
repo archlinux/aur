@@ -13,7 +13,7 @@ provides=('twilightmc')
 conflicts=('twilightmc' 'twilightmc-bin')
 options=('!strip' '!debug')
 source=('twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git'
-        'twilightmc-tangled::git+https://tangled.org/BlackCatOfficialytb/TwilightMC-OSS.git')
+        'twilightmc-tangled::git+https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git')
 sha256sums=('SKIP' 'SKIP')
 
 pkgver() {
@@ -24,7 +24,7 @@ pkgver() {
 prepare() {
   cd "$srcdir/twilightmc" || cd "$srcdir/twilightmc-tangled" || return 1
   git remote set-url origin https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git || true
-  git remote add tangled https://tangled.org/BlackCatOfficialytb/TwilightMC-OSS.git 2>/dev/null || git remote set-url tangled https://tangled.org/BlackCatOfficialytb/TwilightMC-OSS.git || true
+  git remote add tangled https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git 2>/dev/null || git remote set-url tangled https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git || true
 }
 
 build() {
