@@ -1,7 +1,7 @@
 pkgbase = modustoolbox
 	pkgdesc = A set of multi-platform development tools and a comprehensive suite of GitHub-hosted firmware libraries. Together, they enable an immersive development experience for customers creating converged MCU and Wireless systems.
 	pkgver = 3.9.0.18765
-	pkgrel = 1
+	pkgrel = 2
 	url = https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolbox
 	install = modustoolbox.install
 	arch = x86_64
@@ -45,7 +45,7 @@ pkgbase = modustoolbox
 	provides = modustoolbox
 	conflicts = modustoolbox-no-gcc
 	options = !strip
-	source = file://modustoolbox_3.9.0.18765_Linux_x64.deb
+	source = modustoolbox_3.9.0.18765_Linux_x64.deb::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.modustoolbox/versions/3.9.0.18765/artifacts/modustoolbox_3.9.0.18765_Linux_x64.deb/download
 	sha256sums = ddc7086f14d8dc08cf230eb8597ba1f840899fe9c621793b6565d5fb5f63a8cf
 
 pkgname = modustoolbox

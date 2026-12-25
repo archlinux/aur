@@ -3,18 +3,11 @@
 # Contributor: Henri van de Munt <(firstname) @ gmail.com>
 # Contributor: KafCoppelia <k740677208@gmail.com>
 
-# BUILD INSTRUCTIONS:
-#
-# 1. Go to https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolbox and login with your Infineon account.
-# 2. Click on "Download" and download the current version
-# 3. Download the .deb package and place it in the same directory as the PKGBUILD
-# 4. Build
-
 _pkgname=ModusToolbox
 pkgname=modustoolbox
 _pkgver=3.9
 pkgver=${_pkgver}.0.18765
-pkgrel=1
+pkgrel=2
 pkgdesc="A set of multi-platform development tools and a comprehensive suite of GitHub-hosted firmware libraries. \
     Together, they enable an immersive development experience for customers creating converged MCU and Wireless systems."
 arch=('x86_64')
@@ -27,7 +20,7 @@ conflicts=("modustoolbox-no-gcc")
 provides=("modustoolbox")
 url="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolbox"
 _source="${pkgname}_${pkgver}_Linux_x64.deb"
-source=("file://${_source}")
+source=("${_source}::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.modustoolbox/versions/${pkgver}/artifacts/${_source}/download")
 sha256sums=('ddc7086f14d8dc08cf230eb8597ba1f840899fe9c621793b6565d5fb5f63a8cf')
 options=('!strip')
 install="${pkgname}.install"
