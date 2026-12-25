@@ -1,6 +1,6 @@
 # Maintainer: chenpi11 <chenpi11@users.noreply.github.com>
 pkgname=sub-store-front-end-bin
-pkgver=2.34.6
+pkgver=2.35.0
 pkgrel=1
 pkgdesc='Sub-Store Progressive Web App'
 arch=('any')
@@ -12,7 +12,7 @@ provides=('sub-store-front-end')
 conflicts=('sub-store-front-end' 'sub-store-front-end-git')
 source=("$url/releases/download/$pkgver/dist.zip"
         "$url/raw/$pkgver/LICENSE")
-sha256sums=('76d19dc3fcef5ee6faeefba43e44c9a983fdabad85ff792d0372da6c4d648c5f'
+sha256sums=('c0b842533c716e1af39185a536c8c2977f1b96a811b8e99ee9aac3103e033e32'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
