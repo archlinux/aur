@@ -1,7 +1,7 @@
 # Maintainer: AzPepoze
 
 pkgname=linux-wallpaperengine-gui-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Manage animated wallpapers with linux-wallpaperengine (pls pick the azpepoze one 🥺)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=('linux-wallpaperengine-gui')
 conflicts=('linux-wallpaperengine-gui' 'linux-wallpaperengine-gui-git')
 options=('!strip' '!debug')
 source=("linux-wallpaperengine-gui-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/linux-wallpaperengine-gui-x86_64.tar.gz")
-sha256sums=('8e833f8576c7b1cf93954c59db268068190da3f04de5e1639a5cc1a47260bf7b')
+sha256sums=('43ff27fd1a8886e16fb76309275dc595fb9246c5dd2a850952fda63f60e401d8')
 
 # ============================
 # Package
