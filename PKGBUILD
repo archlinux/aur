@@ -1,4 +1,4 @@
-# Maintainer: Your Name <you@example.com>
+# Maintainer: MrToadie <toadie.linux@proton.me>
 # Upstream: https://github.com/mrtoadie/go-kubecontext-switcher
 
 pkgname=kubecontext
@@ -8,6 +8,8 @@ pkgdesc='Interactive Kubernetes context switcher built with Charm huh (binary re
 arch=('x86_64')
 url='https://github.com/mrtoadie/go-kubecontext-switcher'
 license=('MIT')
+groups=('kube-tools')
+keywords=('context' 'kubeconfig' 'kubectl' 'kubernetes')
 depends=('glibc')
 provides=('kubecontext' 'go-kubecontext-switcher')
 conflicts=('go-kubecontext-switcher')

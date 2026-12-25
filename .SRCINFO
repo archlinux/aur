@@ -4,6 +4,7 @@ pkgbase = kubecontext
 	pkgrel = 1
 	url = https://github.com/mrtoadie/go-kubecontext-switcher
 	arch = x86_64
+	groups = kube-tools
 	license = MIT
 	depends = glibc
 	provides = kubecontext
