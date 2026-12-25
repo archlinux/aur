@@ -2,7 +2,7 @@
 
 pkgname=aspia-router-bin
 _pkgname=${pkgname%-bin}
-pkgver=3.10.2
+pkgver=3.10.3
 pkgrel=1
 pkgdesc="Remote desktop control and file transfer tool (router, official binary)"
 url="https://aspia.org/"
@@ -19,7 +19,7 @@ provides=(aspia-router)
 conflicts=(aspia-router)
 options=(!debug !strip)
 source_x86_64=("https://github.com/dchapyshev/aspia/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${arch}.deb")
-sha256sums_x86_64=('0bc706175571a9e5acfe78ee7b402da1cf7428d595b387aba9c8880a0f88852d')
+sha256sums_x86_64=('2ba3598d90ae031d587da386429729148785696ac0268dfc08816f60969be2ee')
 
 package() {
   cd "${srcdir}"
