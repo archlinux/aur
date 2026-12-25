@@ -7,17 +7,21 @@
 
 pkgname=pdfchain
 pkgver=0.4.4.2
-pkgrel=5
-pkgdesc='A graphical user interface for the PDF toolkit'
+pkgrel=6
+pkgdesc='A graphical user interface for the PDF Toolkit (PDFtk)'
 arch=('x86_64')
-url='http://pdfchain.sourceforge.net/'
-license=('GPL3')
+url='https://pdfchain.sourceforge.net/'
+license=('GPL-3.0-or-later')
 depends=(
-    # official repositories:
-        'gcc-libs' 'gtkmm3'
-    # AUR:
-        'pdftk'
-)
+    'atkmm'
+    'glibc'
+    'glibmm'
+    'gtkmm3'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libsigc++'
+    'libstdc++'
+    'pdftk')
 options=('!emptydirs')
 source=("https://sourceforge.net/projects/${pkgname}/files/${pkgname}-${pkgver}/${pkgname}-${pkgver}.tar.gz"
         'pdfchain-fix-crash-on-startup.patch'
@@ -29,26 +33,18 @@ sha256sums=('1eee0f93dbe8c9cef9f9fe4ec0a10e0a45ca8cde67cd6ceffa2ce6c843752f3d'
             '7629af76a6f15b7a5c558699edd3379a936d4b9317411c9841604e83cfac85f6')
 
 prepare() {
-    cd "${pkgname}-${pkgver}"
-    
-    patch -Np1 -i "${srcdir}/pdfchain-fix-crash-on-startup.patch"
-    patch -Np1 -i "${srcdir}/pdfchain-fix-desktop-file.patch"
-    patch -Np1 -i "${srcdir}/pdfchain-fix-spelling.patch"
+    patch -d "${pkgname}-${pkgver}" -Np1 -i "${srcdir}/pdfchain-fix-crash-on-startup.patch"
+    patch -d "${pkgname}-${pkgver}" -Np1 -i "${srcdir}/pdfchain-fix-desktop-file.patch"
+    patch -d "${pkgname}-${pkgver}" -Np1 -i "${srcdir}/pdfchain-fix-spelling.patch"
 }
 
 build() {
     cd "${pkgname}-${pkgver}"
-    
     ./configure --prefix='/usr'
-    
     make
 }
 
 package() {
-    cd "${pkgname}-${pkgver}"
-    
-    make DESTDIR="$pkgdir" install
-    
-    # remove undesired doc files
+    make -C "${pkgname}-${pkgver}" DESTDIR="$pkgdir" install
     rm "${pkgdir}/usr/share/doc/${pkgname}/"{AUTHORS,ChangeLog,COPYING,INSTALL,NEWS,README}
 }

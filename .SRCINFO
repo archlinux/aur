@@ -1,12 +1,18 @@
 pkgbase = pdfchain
-	pkgdesc = A graphical user interface for the PDF toolkit
+	pkgdesc = A graphical user interface for the PDF Toolkit (PDFtk)
 	pkgver = 0.4.4.2
-	pkgrel = 5
-	url = http://pdfchain.sourceforge.net/
+	pkgrel = 6
+	url = https://pdfchain.sourceforge.net/
 	arch = x86_64
-	license = GPL3
-	depends = gcc-libs
+	license = GPL-3.0-or-later
+	depends = atkmm
+	depends = glibc
+	depends = glibmm
 	depends = gtkmm3
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libsigc++
+	depends = libstdc++
 	depends = pdftk
 	options = !emptydirs
 	source = https://sourceforge.net/projects/pdfchain/files/pdfchain-0.4.4.2/pdfchain-0.4.4.2.tar.gz
@@ -19,4 +25,3 @@ pkgbase = pdfchain
 	sha256sums = 7629af76a6f15b7a5c558699edd3379a936d4b9317411c9841604e83cfac85f6
 
 pkgname = pdfchain
-
