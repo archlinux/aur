@@ -2,7 +2,7 @@
 
 pkgname=halley-git
 _pkgname=halley
-pkgver=r2149.5b0379a
+pkgver=r2153.4b061ba
 pkgrel=1
 pkgdesc="Spatial Wayland compositor built around infinite workspace navigation"
 arch=('x86_64')
