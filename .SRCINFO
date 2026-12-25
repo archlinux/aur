@@ -1,22 +1,25 @@
 pkgbase = v2ray-rs-bin
 	pkgdesc = Linux desktop GUI for v2ray/xray/sing-box proxy management (prebuilt)
-	pkgver = 0.22.1
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/victorzhuk/v2ray-rs
 	install = v2ray-rs.install
 	arch = x86_64
 	license = Apache-2.0
-	depends = gtk4
-	depends = libadwaita
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = fontconfig
+	depends = ttf-dejavu
 	depends = dbus
 	depends = libcap
 	optdepends = v2ray: V2Ray proxy backend
 	optdepends = xray: Xray proxy backend
 	optdepends = sing-box: sing-box proxy backend
 	optdepends = polkit: one-time TUN privilege grant via pkexec
-	provides = v2ray-rs=0.22.1
+	provides = v2ray-rs=0.23.0
 	conflicts = v2ray-rs
-	source = v2ray-rs-bin-0.22.1.tar.gz::https://github.com/victorzhuk/v2ray-rs/releases/download/v0.22.1/v2ray-rs-x86_64-linux.tar.gz
-	sha256sums = 82a5f38f8e90e2147b4aaf394ff450d58dc3a76d17d87c65d171c1317b423e3b
+	source = v2ray-rs-bin-0.23.0.tar.gz::https://github.com/victorzhuk/v2ray-rs/releases/download/v0.23.0/v2ray-rs-x86_64-linux.tar.gz
+	sha256sums = 28a318e0bb237a3f47d514d859deb280ce10a05c35de7ebc32ac6db0d8361b0c
 
 pkgname = v2ray-rs-bin

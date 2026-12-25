@@ -1,12 +1,12 @@
 pkgname=v2ray-rs-bin
 _pkgname=v2ray-rs
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Linux desktop GUI for v2ray/xray/sing-box proxy management (prebuilt)"
 arch=('x86_64')
 url="https://github.com/victorzhuk/v2ray-rs"
 license=('Apache-2.0')
-depends=('gtk4' 'libadwaita' 'dbus' 'libcap')
+depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'fontconfig' 'ttf-dejavu' 'dbus' 'libcap')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 optdepends=(
@@ -17,7 +17,7 @@ optdepends=(
 )
 install=v2ray-rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/v2ray-rs-$CARCH-linux.tar.gz")
-sha256sums=('82a5f38f8e90e2147b4aaf394ff450d58dc3a76d17d87c65d171c1317b423e3b')
+sha256sums=('28a318e0bb237a3f47d514d859deb280ce10a05c35de7ebc32ac6db0d8361b0c')
 
 package() {
     cd "$_pkgname-$pkgver-$CARCH-linux"
