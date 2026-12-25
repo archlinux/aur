@@ -1,34 +1,32 @@
 pkgbase = orangplayer-bin
 	pkgdesc = Media player for your files, YouTube, YT Music, SoundCloud and Spotify, with lyrics, downloads and skins
-	pkgver = 1.2.6
+	pkgver = 2.0.0
 	pkgrel = 1
-	url = https://github.com/Orang-Studio/OrangPlayer
+	url = https://github.com/OrangLT/OrangPlayer
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = qt6-base>=6.12
-	depends = qt6-declarative>=6.12
-	depends = qt6-svg>=6.12
-	depends = qt6-websockets>=6.12
 	depends = mpv
-	depends = taglib
 	depends = libpulse
 	depends = libglvnd
-	depends = openssl
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxcursor
+	depends = libxi
+	depends = fontconfig
+	depends = libssl.so=3-64
 	depends = gcc-libs
 	depends = glibc
 	depends = ffmpeg
 	depends = yt-dlp
 	depends = hicolor-icon-theme
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean lyrics and titles
-	optdepends = cava: visualizer bars
 	optdepends = discord: Rich Presence
-	optdepends = python-ytmusicapi: YouTube Music account
 	provides = orangplayer
 	conflicts = orangplayer
 	conflicts = orang-player
 	options = !strip
 	options = !debug
-	source = https://github.com/Orang-Studio/OrangPlayer/releases/download/v1.2.6/orangplayer-1.2.6-x86_64.tar.zst
-	sha256sums = a7198fb9a16425ddf7e9b725e76470c84ee26a82de7e6e493060bd275bebf625
+	source = https://github.com/OrangLT/OrangPlayer/releases/download/v2.0.0/orangplayer-2.0.0-x86_64.tar.zst
+	sha256sums = 1dd963070c0582722b2660d620096fba417b001fa3d5a82916e79de504304027
 
 pkgname = orangplayer-bin
