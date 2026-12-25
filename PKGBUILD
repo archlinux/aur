@@ -1,12 +1,12 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 pkgname=flamelens-git
 pkgver=0.1.0.r5.ge15be2f
-pkgrel=2
+pkgrel=3
 pkgdesc="Flamegraph viewer in the terminal"
 arch=('x86_64')
 url="https://github.com/YS-L/flamelens"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'libunwind')
+depends=('libgcc' 'glibc' 'libunwind')
 optdepends=(
   "py-spy: Display a live flamegraph of a running Python program using py-spy as the profiler"
   )
