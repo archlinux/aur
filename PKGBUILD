@@ -1,7 +1,7 @@
 # Maintainer: jxir <aur@jxir.de>
 
 pkgname=katex
-pkgver=0.19.1
+pkgver=0.19.2
 pkgrel=1
 pkgdesc='Fast math typesetting for the web'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha256sums=('24da5a599eb2fcede2e270b99a6ff48bca816beecc95feeb84e8cccbd1bb34fd')
+sha256sums=('ab03f720b27c71ec59be660cbfb50be2971644f9fa02ea3c33e4c4dc7afb65d1')
 
 package() {
   npm install -g --prefix "$pkgdir"/usr "$srcdir"/$pkgname-$pkgver.tgz
