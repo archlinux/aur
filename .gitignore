@@ -8,4 +8,4 @@
 !LICENSE*
 
 # Allow specifically
-!NVIDIA_SLA+cuDNN_Supp_Feb2017_release.pdf
+!NVIDIA_SLA_cuDNN_v2022-02-22.md

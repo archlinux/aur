@@ -1,20 +1,22 @@
 pkgbase = cudnn9.10-cuda12.5
 	pkgdesc = NVIDIA CUDA Deep Neural Network library
 	pkgver = 9.10.2.21
-	pkgrel = 1
+	pkgrel = 2
 	url = https://developer.nvidia.com/cuDNN
 	arch = x86_64
-	license = custom
+	license = LicenseRef-NVIDIA-cuDNN
 	depends = cuda>=12.5
 	depends = cuda<12.6
 	provides = cudnn=9.10.2.21
 	conflicts = cudnn
 	conflicts = cudnn9.3-cuda12.5
+	conflicts = cudnn9.12-cuda13.0
 	noextract = cudnn-linux-x86_64-9.10.2.21_cuda12-archive.tar.xz
 	options = !strip
+	options = staticlibs
 	source = https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.10.2.21_cuda12-archive.tar.xz
-	source = NVIDIA_SLA+cuDNN_Supp_Feb2017_release.pdf
+	source = NVIDIA_SLA_cuDNN_v2022-02-22.md
 	sha512sums = 3bb42370ea5be3eade3a3203de3d925ed67169e7c019aee9e5c3e9d77422fd2c3e6682ecb7398e4be20d106b9f29ae8ff3adcdba891e129fbb04a441f165713f
-	sha512sums = 38bbb7eb287914e4d7ba79da20a47222382687832d4ba0290715199a129c08715a23681800cf8d381f40e24202470a7b20505a31c8cea51a78762a740860251b
+	sha512sums = 9c9b9994d067fcfbbee073175920d6a435672dddb0024e7850ecabea3118c432f9aa814490731577cbe5fe7103c9fbe256ba7735aa8bbf70989db6307d5e30ea
 
 pkgname = cudnn9.10-cuda12.5
