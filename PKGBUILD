@@ -1,8 +1,8 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=svt-av2
-pkgver=0.1.rc
+pkgver=0.1
 pkgrel=1
-epoch=
+epoch=1
 pkgdesc="SVT-AV2 is an open software encoder for AV2"
 arch=('x86_64')
 url="https://github.com/AOMediaCodec/SVT-AV2"
@@ -10,7 +10,7 @@ license=('BSD-3-Clause')
 depends=('glibc')
 makedepends=('git' 'cmake' 'ninja' 'nasm')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver/.rc/-rc}.tar.gz")
-sha256sums=('d00fd64154dda441ed1c065ad1e44267949189302814b6c556dd3b5f5d658672')
+sha256sums=('e6cc6e7a0e750e22bbb971f4065824a81f290ab3340714bd9d4a7b3edc07293d')
 
 prepare() {
 	cd "$srcdir/SVT-AV2-${pkgver/.rc/-rc}"
