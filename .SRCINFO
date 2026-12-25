@@ -1,6 +1,6 @@
 pkgbase = bluegit-runner
 	pkgdesc = Separate CI runner for BlueGit (runs jobs in Docker on your own machine)
-	pkgver = 20261217150320
+	pkgver = 20261225195605
 	pkgrel = 1
 	url = https://git.timfalken.com/timfa/bluegit
 	install = bluegit-runner.install
@@ -11,7 +11,7 @@ pkgbase = bluegit-runner
 	depends = git
 	depends = docker
 	options = !debug
-	source = bluegit-d43feb28bb6c16d0d3ebf3d234f345e6526f3086.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/d43feb28bb6c16d0d3ebf3d234f345e6526f3086/bluegit-d43feb28bb6c16d0d3ebf3d234f345e6526f3086.tar.gz
-	sha256sums = 1ea004389c293c4efb04b314cfa47f6ea632a2aef394f836b0dc5941d4cd4fd8
+	source = bluegit-bba775448bc8cd2b8707d1913e46b36ffaaefd17.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/bba775448bc8cd2b8707d1913e46b36ffaaefd17/bluegit-bba775448bc8cd2b8707d1913e46b36ffaaefd17.tar.gz
+	sha256sums = 5a5eb958de40ab0de5ac42471681589893d6979c03c75c0c58d546c1b6fd8bf6
 
 pkgname = bluegit-runner
