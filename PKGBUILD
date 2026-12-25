@@ -2,7 +2,7 @@
 
 _pkgname=sidef
 pkgname=sidef-git
-pkgver=26.09.r0.g523dfc89
+pkgver=26.12.r1.g9ee5b8bb
 pkgrel=1
 pkgdesc="A modern object-oriented programming language (-git version)."
 arch=('any')
