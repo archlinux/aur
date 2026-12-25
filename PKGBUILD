@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=openapv-git
-pkgver=0.1.13.1.r43.g867ed70
+pkgver=1.1.4.0.r0.gc1d5c27
 pkgrel=1
 pkgdesc='The reference implementation of the APV codec (git version)'
 arch=('x86_64')
@@ -19,13 +19,12 @@ pkgver() {
 }
 
 build() {
-    CFLAGS+=' -ffat-lto-objects'
     cmake -B build -S openapv \
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DOAPV_APP_STATIC_BUILD:BOOL='OFF' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
