@@ -1,7 +1,7 @@
 # Maintainer: Marco Sternini <mkarko01@gmail.com>
 # Maintainer: Danilo Pianini <danilo.pianini@unibo.it>
 pkgname=alchemist
-pkgver=50.0.8
+pkgver=50.0.9
 pkgrel=1
 pkgdesc="An extensible simulator for pervasive computing"
 arch=('x86_64')
@@ -26,8 +26,8 @@ depends=(
 #    'zlib'
 )
 makedepends=()
-source=("https://github.com/AlchemistSimulator/Alchemist/releases/download/50.0.8/alchemist-50.0.8-1.$CARCH.rpm")
-md5sums=('08da1f822d870c277f2ffd81457eac9f')
+source=("https://github.com/AlchemistSimulator/Alchemist/releases/download/50.0.9/alchemist-50.0.9-1.$CARCH.rpm")
+md5sums=('decba694f39c58ece83e6d1e1fb4ba59')
 
 package() {
     mkdir -p "${pkgdir}/usr/share/${pkgname}"
