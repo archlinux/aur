@@ -2,7 +2,7 @@
 
 _pkgname=pwsafe
 pkgname=passwordsafe
-pkgver=1.26.1
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="Simple & Secure Password Management"
 arch=('i686' 'x86_64')
@@ -17,7 +17,7 @@ source=(passwordsafe-$pkgver.tar.gz::https://github.com/pwsafe/pwsafe/archive/$p
 # Rony Shapiro (PasswordSafe signing key) <ronys@pwsafe.org>
 # https://keyserver.ubuntu.com/pks/lookup?search=0xB131423D7F2F1BB9&fingerprint=on&op=index
 validpgpkeys=('C8876BE69A8EC6414C8C8729B131423D7F2F1BB9')
-sha1sums=('caa30117684d35b15cb27393838302b1b19e7fd9'
+sha1sums=('3a93c8282fe9919389d68ce8f4c0751dd5151904'
           'SKIP')
 
 prepare() {
