@@ -4,7 +4,7 @@
 
 pkgbase=etlegacy-git
 pkgname=('etlegacy-git' 'etlegacy-mod-git')
-pkgver=2.86.2.121.ga152ca5b4
+pkgver=2.86.2.215.g5ad5dd2a6
 pkgrel=1
 arch=('x86_64')
 url="http://etlegacy.com/"
@@ -60,7 +60,7 @@ build() {
 
 package_etlegacy-git() {
     pkgdesc="Wolfenstein: Enemy Territory 2.60b compatible client/server (etlegacy engine)"
-    depends=('etlegacy-mod-git' 'alsa-lib' 'curl' 'freetype2' 'gcc-libs' 'glew' 'libjpeg-turbo' 'libtheora' 'libvorbis' 'lua54' 'minizip' 'openal' 'sdl2' 'sqlite' 'cjson')
+    depends=('etlegacy-mod-git' 'alsa-lib' 'curl' 'freetype2' 'glew' 'libjpeg-turbo' 'libtheora' 'libvorbis' 'lua54' 'minizip' 'openal' 'sdl2' 'sqlite' 'cjson')
     optdepends=('vulkan-icd-loader: Vulkan renderer')
     provides=('etlegacy')
     conflicts=('etlegacy')
@@ -100,7 +100,7 @@ package_etlegacy-git() {
 
 package_etlegacy-mod-git() {
     pkgdesc="Wolfenstein: Enemy Territory 2.60b compatible client/server (etlegacy mod)"
-    depends=('enemy-territory-data' 'geoip-database')
+    depends=('enemy-territory-data' 'geoip-database' 'libgcc' 'libstdc++')
     optdepends=('etlegacy-omnibot: artificial intelligence (AI) controlled opponent')
     provides=('etlegacy-mod')
     conflicts=('etlegacy-mod')
