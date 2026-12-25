@@ -2,15 +2,16 @@
 
 pkgname=diamond-editor
 pkgver=2.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Compact text editor designed for programmers'
 arch=('x86_64')
 url='https://www.copperspice.com/'
 license=('GPL-2.0-only')
 depends=(
     'copperspice'
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'hunspell'
     'sh')
 makedepends=(
@@ -32,7 +33,7 @@ build() {
     cmake -B build -S "diamond-diamond-${pkgver}" \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/opt/diamond-editor' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
@@ -41,7 +42,7 @@ package() {
     install -d -m755 "$pkgdir"{/opt/diamond-editor/{platforms,printerdrivers},/usr/share/pixmaps}
     install -D -m755 diamond-editor.sh "${pkgdir}/usr/bin/diamond-editor"
     install -D -m644 diamond-editor.desktop -t "${pkgdir}/usr/share/applications"
-    ln -s ../../../opt/diamond-editor/diamond.png "${pkgdir}/usr/share/pixmaps/diamond-editor.png"
+    ln -sr "${pkgdir}/opt/diamond-editor/diamond.png" "${pkgdir}/usr/share/pixmaps/diamond-editor.png"
     
     local _dir
     local _file
@@ -53,6 +54,6 @@ package() {
         else
             _dir='printerdrivers'
         fi
-        ln -s "../../../usr/lib/${_file##*/}" "${pkgdir}/opt/diamond-editor/${_dir}/${_file##*/}"
+        ln -sr "${pkgdir}/usr/lib/${_file##*/}" "${pkgdir}/opt/diamond-editor/${_dir}/${_file##*/}"
     done < <(find -L /usr/lib -maxdepth 1 -type f -regextype posix-extended -regex '.*/Cs(Gui|PrinterDriver).*\.so$' -print0)
 }
