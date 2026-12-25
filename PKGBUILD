@@ -56,8 +56,7 @@ EOF
 	cp -R "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
 
 	# Licenses
-	install -Dm644 "${srcdir}/squashfs-root/LICENSE.electron.txt" \
-		"${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.electron.txt"
-	install -Dm644 "${srcdir}/squashfs-root/LICENSES.chromium.html" \
-		"${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
+	install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+	ln -sr "${pkgdir}/opt/${pkgname}/squashfs-root/"{LICENSE.electron.txt,LICENSES.chromium.html} \
+		"${pkgdir}/usr/share/licenses/${pkgname}/"
 }
