@@ -1,6 +1,6 @@
 # Maintainer: Jochem Kuipers <jochem@kuipers.cc>
 pkgname=skills-manager
-pkgver=1.48.0
+pkgver=1.49.0
 pkgrel=1
 pkgdesc="Manage, sync, and organize AI agent skills across coding tools"
 arch=('x86_64')
@@ -35,7 +35,7 @@ conflicts=('skills-manager-bin')
 options=('!lto' '!strip')
 install=${pkgname}.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/xingkongliang/skills-manager/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a54d2496dddf1bf7008775e0983baa75b69fd36de569ba137af4d9a7612b8147')
+sha256sums=('bdd3245adeb174245c84b6ac97f9d1e4fdf98d5cedf864d8d306cc2f47bba521')
 
 prepare() {
   cd "$pkgname-$pkgver"
