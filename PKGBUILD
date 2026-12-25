@@ -18,7 +18,7 @@
 
 pkgname=uu-remote-official-bin-hyprland-patch
 _upstream_name=uuyc-hyprland-bridge
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Hyprland bridge plugin for official UU Remote (UU远程): PipeWire ScreenCast, virtual input & monitor D-Bus adapter'
 arch=('x86_64' 'aarch64')
@@ -49,7 +49,7 @@ source=(
   '90-uuyc-hyprland-bridge.hook'
 )
 sha256sums=(
-  'ba852e64554f2570fa7bc879a402e3ab8140bb0e7608eec7637f58b99e297626'
+  '33b77b4de39bbdd4ea8ed32306a48f4995bb8f91fc514015958edfc0355c6a8d'
   'eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0'
 )
 
