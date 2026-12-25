@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=untix
-pkgver=5.2.1
+pkgver=5.3.0
 pkgrel=1
 pkgdesc="GTK4 + LibAdwaita client for WebUntis"
 arch=('any')
@@ -21,7 +21,7 @@ makedepends=('meson' 'ninja' 'glib2-devel' 'gettext')
 # called untis and timetable on the AUR before; same files
 conflicts=('untis' 'timetable')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('943e25774de75520ada7e055882f13570b910ac839a83ce71c217bcdeed82606')
+sha256sums=('7941854184152fe0c0088dd5b438bb2fe6a209a442bd0623443001341f34391a')
 
 prepare() {
   # The About dialog reads the version from src/api.py, and upstream does not
