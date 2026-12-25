@@ -3,7 +3,7 @@
 # 依赖 AUR 的 zcode 包提供 ZCode 桌面版本体。
 
 pkgname=zcode-pro
-pkgver=1.17.1
+pkgver=1.17.2
 pkgrel=1
 pkgdesc="ZCode 桌面版增强包：壁纸引擎、皮肤主题等三十余项增强，不修改客户端文件"
 arch=(any)
@@ -13,7 +13,7 @@ optdepends=('nodejs>=22: 使用系统 Node 运行启动器（缺省复用 ZCode 
 makedepends=()
 url="https://github.com/duanluan/zcode-pro"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('fc95e9a0a284004e8b71cfba239d8eddb8d87adfd61665dd483fcce44fc16b70')
+sha256sums=('f199d2810eaf226c15cc311910b4b6ce487fa70052eae50dab0071e628d1f230')
 install=zcode-pro.install  # 装后检测并提示清理 ~/.local 下的手动安装残留
 options=('!strip')
 
@@ -24,9 +24,15 @@ package() {
   install -Dm644 dist/inject.js       "${pkgdir}/usr/lib/${pkgname}/dist/inject.js"
   # helper.mjs 用 ../../hooks/stop-hook.mjs 找它（Stop hook：回合停下时判定要不要自动继续）
   install -Dm644 hooks/stop-hook.mjs  "${pkgdir}/usr/lib/${pkgname}/hooks/stop-hook.mjs"
+  # 桌面宠物的工具级 hook 转发脚本（helper 用 ../../hooks/pet-hook.mjs 登记）
+  install -Dm644 hooks/pet-hook.mjs   "${pkgdir}/usr/lib/${pkgname}/hooks/pet-hook.mjs"
   install -Dm644 src/host/*.mjs       -t "${pkgdir}/usr/lib/${pkgname}/src/host/"
   # helper.mjs 静态 import 这个子目录，缺了启动即报 ERR_MODULE_NOT_FOUND
   install -Dm644 src/host/session-import/*.mjs -t "${pkgdir}/usr/lib/${pkgname}/src/host/session-import/"
+  # 桌面宠物：宠物应用文件与内置宠物包（helper 从 src/host/../../assets/pets 找）
+  install -d "${pkgdir}/usr/lib/${pkgname}/src/pet-app" "${pkgdir}/usr/lib/${pkgname}/assets"
+  cp -R src/pet-app/. "${pkgdir}/usr/lib/${pkgname}/src/pet-app/"
+  cp -R assets/pets "${pkgdir}/usr/lib/${pkgname}/assets/pets"
   install -Dm644 LICENSE              "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -d "${pkgdir}/usr/bin"
   ln -s "/usr/lib/${pkgname}/bin/zcode-pro" "${pkgdir}/usr/bin/zcode-pro"
