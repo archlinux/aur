@@ -1,14 +1,14 @@
 pkgbase = rmux
 	pkgdesc = Universal Rust multiplexer with a typed SDK
 	pkgver = 0.11.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Helvesec/rmux
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	conflicts = rmux-bin
 	options = !lto
 	source = rmux-0.11.0.tar.gz::https://github.com/Helvesec/rmux/archive/refs/tags/v0.11.0.tar.gz

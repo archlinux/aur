@@ -2,13 +2,13 @@
 
 pkgname=rmux
 pkgver=0.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Universal Rust multiplexer with a typed SDK'
 arch=('x86_64' 'aarch64')
 options=(!lto)
 url=https://github.com/Helvesec/rmux
 license=('MIT')
-depends=(glibc gcc-libs)
+depends=(glibc libgcc)
 makedepends=(cargo)
 conflicts=("$pkgname-bin")
 
