@@ -1,13 +1,13 @@
 # Maintainer: Benoit Brummer (Trougnouf) <trougnouf@gmail.com>
 pkgname=cfait
 pkgver=1.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Powerful, fast and elegant task / TODO manager. (GUI & TUI, CalDAV & local)"
 arch=('x86_64' 'aarch64')
-url="https://git.disroot.org/trougnouf/cfait"
+url="https://github.com/trougnouf/cfait"
 license=('GPL-3.0-or-later')
 depends=(
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'fontconfig'        # Required by the GUI for system font discovery
     'libxkbcommon'      # Required by the GUI for keyboard handling (especially on Wayland)
@@ -27,8 +27,9 @@ optdepends=(
 )
 
 options=('!lto' '!strip' '!debug')
-source=("cfait-source-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/cfait-source-v${pkgver}.tar.gz")
-sha256sums=('7e8d59808a7619e6dcfef8dabaa22c82d45047efda612be606c1b5c5ac70fa5b')
+#source=("cfait-source-v${pkgver}.tar.gz::$url/releases/download/v${pkgver}/cfait-source-v${pkgver}.tar.gz")
+source=("https://github.com/trougnouf/cfait/archive/refs/tags/v1.2.3.tar.gz")
+sha256sums=('811fb36e6adfc925ef4deae80026f52a0fd59c98fcc0a0d6d5990fc5a3b080f0')
 replaces=('rustycal' 'rustache' 'fairouille')
 provides=('cfait-tui' 'cfait-gui')
 
