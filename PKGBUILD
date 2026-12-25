@@ -1,6 +1,6 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="A customizable shell for Wayland"
 license=('GPL-3.0-only')
@@ -8,14 +8,14 @@ arch=('x86_64')
 url="https://github.com/JohnOberhauser/OkShell"
 depends=(
     'accountsservice'
+    'alsa-lib'
     'bluez'
     'gtk4'
     'gtk4-layer-shell'
-    'hyprpicker'
+    'fftw'
     'libnotify'
     'libpipewire'
     'libpulse'
-    'matugen'
     'networkmanager'
     'pam'
     'pipewire-alsa'
@@ -27,7 +27,9 @@ depends=(
 )
 optdepends=(
     'hyprland: supported compositor'
+    'matugen: wallpaper color scheme and theming other apps'
     'niri: supported compositor'
+    'xdg-utils: open saved screenshots and recordings'
 )
 makedepends=(
     'clang'
@@ -35,7 +37,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f9bf960bb91b3684983aaf23ac641e2c16a2d7dc700923205fd9cf3f7e68e496')
+sha256sums=('18da4105603924d2a2f2822433b3eef3a8b145bdebabd7930c289cd514b2eeab')
 
 build() {
     cd "OkShell-$pkgver"
