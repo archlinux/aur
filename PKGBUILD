@@ -1,6 +1,6 @@
 # Maintainer: melqtx <melqtx@users.noreply.github.com>
 pkgname=tork
-pkgver=0.5.1
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Terminal torrent search and download client"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go>=1.26.10')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('970402a43cae9d542893de07aa1ef41b3207749cacd6fe7d0cbc8740f6a83978')
+sha256sums=('ad28b2f22fe08481b9074192e8d24cd9a6f6833f7060e5352a4a1ad61a0044cf')
 
 build() {
   cd "${pkgname}-${pkgver}"
@@ -18,7 +18,7 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-  go build -ldflags "-linkmode=external -X main.version=${pkgver}" -o tork ./cmd/tork
+  go build -trimpath -ldflags "-s -w -linkmode=external -X main.version=${pkgver}" -o tork ./cmd/tork
 }
 
 check() {
