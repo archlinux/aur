@@ -2,12 +2,12 @@
 
 pkgname=cfca-seceditctladv-icbc
 pkgver=3.3.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc='SecEditCtlAdv From CFCA for ICBC'
 arch=('x86_64')
 url='https://corporbank-simp.icbc.com.cn/'
 license=('custom')
-depends=('glibc' 'gcc-libs' 'dmidecode')
+depends=('glibc' 'libgcc' 'libstdc++' 'dmidecode')
 makedepends=('wget')
 install='cfca-seceditctladv-icbc.install'
 options=('!debug')
