@@ -1,7 +1,7 @@
 pkgbase = zaly
 	pkgdesc = Terminal coding agent with instant resume and TypeScript plugins
-	pkgver = 0.16.0
-	pkgrel = 2
+	pkgver = 0.17.0
+	pkgrel = 1
 	url = https://github.com/folke/zaly
 	arch = x86_64
 	arch = aarch64
@@ -16,12 +16,12 @@ pkgbase = zaly
 	optdepends = git: repository integration
 	optdepends = java-runtime: running Java programs with sandbox proxy support
 	conflicts = zaly-bin
-	noextract = zaly-0.16.0.tgz
+	noextract = zaly-0.17.0.tgz
 	options = !strip
 	options = !debug
-	source = zaly-0.16.0.tgz::https://registry.npmjs.org/@zaly/cli/-/cli-0.16.0.tgz
+	source = zaly-0.17.0.tgz::https://registry.npmjs.org/@zaly/cli/-/cli-0.17.0.tgz
 	source = npm-11.21.3.tgz::https://registry.npmjs.org/npm/-/npm-11.21.3.tgz
-	sha256sums = 995618cee345716a7652f96db65a1965480c11bbde9c71dcc76d9f7fb2f69f9c
+	sha256sums = b5392ab31a6945c4425794bfd1afaa404cb3b0c55ecaaf174edabc2ec66ed586
 	sha256sums = ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514
 
 pkgname = zaly

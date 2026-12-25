@@ -1,8 +1,8 @@
 # Maintainer: aevre <immort521+aur@gmail.com>
 
 pkgname=zaly
-pkgver=0.16.0
-pkgrel=2
+pkgver=0.17.0
+pkgrel=1
 _npmver=11.21.3
 pkgdesc='Terminal coding agent with instant resume and TypeScript plugins'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ source=(
     "npm-${_npmver}.tgz::https://registry.npmjs.org/npm/-/npm-${_npmver}.tgz"
 )
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('995618cee345716a7652f96db65a1965480c11bbde9c71dcc76d9f7fb2f69f9c'
+sha256sums=('b5392ab31a6945c4425794bfd1afaa404cb3b0c55ecaaf174edabc2ec66ed586'
             'ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514')
 
 build() {
