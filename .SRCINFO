@@ -1,14 +1,14 @@
 pkgbase = artcraft-launcher-bin
 	pkgdesc = Install, update and launch the Craft App Suite (prebuilt binary)
 	pkgver = 0.21.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
-	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = vulkan-icd-loader
