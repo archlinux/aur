@@ -1,5 +1,5 @@
 pkgname=trackr
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='GTK4 reader for Linux and open source news, with AI translation and summaries'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc' 'glib2' 'gtk4' 'libadwaita' 'cairo' 'pango' 'gdk-pixbuf2' 'grap
 optdepends=('trackr-server: run the server on this computer')
 makedepends=('go' 'gobject-introspection')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cd2a759713a46d98e17441a6ab2bf8cd823f71a5c27979dc28667095a6a099f8')
+sha256sums=('e3a8ca06fa412844c4150a63fa710b6519729e81487341d7a41e33b25bfca84e')
 
 build() {
   cd "$pkgname-$pkgver/ui"
