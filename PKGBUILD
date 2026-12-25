@@ -3,8 +3,8 @@
 pkgname=gui-for-singbox-bin
 _pkgname=GUI.for.SingBox
 _installdir=gui-for-singbox
-pkgver=1.27.0
-pkgrel=2
+pkgver=1.30.0
+pkgrel=1
 pkgdesc='GUI for SingBox, a GUI client application for sing-box.'
 arch=('x86_64')
 license=('GPL3')
@@ -32,8 +32,8 @@ source=(
     "${pkgname%-bin}.rules"
     "${pkgname%-bin}-setcap.hook"
 )
-sha256sums=('84085dfcd278633bdaa5280e80ca928871094f3c1f52a5821d3e0d74959d9b87'
-            '08257d0d21c76a56e48e38105460927293a452ddc6b0b62db401bf5b5b9b7adf'
+sha256sums=('c6caf93a2471364daf7981e2cfa58a13d1d85865e96c8388bb022646a1d4793f'
+            '096b09d73fef38d3330306ad9220eb3bceac542bb2ecd01dafd3731426cbe194'
             'ac72d374ce5cfaf485fe640a17b8b320c6fea98f68b7e6a92aa78d142fba1916'
             'a15e696f65bb1eb6bb53db85414d20b25549d3fa8eb52b70e6ee56f3bcbf5d82'
             '1810de67d465b42c2b1b5a7442fb57331de4848a778768fe8995df25aa588edb'
