@@ -1,8 +1,8 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=tailremote-bin
-pkgver=2.4.0
-pkgrel=2
+pkgver=2.5.0
+pkgrel=1
 pkgdesc="Pure-C11 remote desktop host for Hyprland, Omarchy & Wayland over Tailscale"
 arch=('x86_64')
 url="https://github.com/LewisOrton/tailremote"
@@ -28,7 +28,7 @@ _pkgfile="tailremote-x86_64.pkg.tar.zst"
 _source="${pkgname}-${pkgver}-x86_64.pkg.tar.zst"
 source_x86_64=("${_source}::https://github.com/LewisOrton/tailremote/releases/download/v${pkgver}/${_pkgfile}")
 noextract=("${_source}")
-sha256sums_x86_64=('5ced337cd052c819bdeefd12664bc13cad2bb35e359671ba70739905372afb51')
+sha256sums_x86_64=('ed4aff418eec888459fbdb3192a12c8e2387e809cf8dee649b020a8b44faae35')
 
 package() {
     # The release asset is an Arch package already; take its payload and
