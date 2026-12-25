@@ -1,0 +1,19 @@
+pkgbase = python-dogwood-aws
+	pkgdesc = Python bindings for the Dogwood policy frontend (validate, lower, replay, live authorization).
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/dogwood-policy/dogwood-python
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = python-maturin
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = glibc
+	depends = libgcc
+	source = dogwood-aws-1.2.0.tar.gz::https://github.com/dogwood-policy/dogwood-python/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = 18cf6aabaa9564a65ec62768026b637702d4b77eb78744101e9df990edc38660
+
+pkgname = python-dogwood-aws
