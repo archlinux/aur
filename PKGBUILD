@@ -9,7 +9,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=bootstrap-studio
-pkgver=9.0.1
+pkgver=9.0.3
 pkgrel=1
 pkgdesc="A powerful desktop application that helps you design and publish beautiful websites"
 arch=("x86_64")
@@ -27,7 +27,7 @@ optdepends=(
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.AppImage::https://releases.bootstrapstudio.io/${pkgver}/Bootstrap%20Studio.AppImage")
-b2sums=('f3352e998419339159a5f0a127e33f4945de523b01c1531a6cebfbeae0085453508a830076c849e9d1da4a39e35e64a479c7a8f514fdffc8e50f22780cced742')
+b2sums=('70341e5dfca6cac94e5778b36c2abaeb6933092551a7e2e7e423f4d91eb07d08c6368e9d3d79161f7b5ba622834659ac8d30afdd91b86a2cb2b2e23218267329')
 
 prepare() {
 	rm -rf -- "${srcdir:?}/squashfs-root"
