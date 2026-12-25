@@ -2,8 +2,8 @@
 # Contributor: Dimitris Kiziridis <ragouel at outlook dot com>
 pkgname=ludusavi
 _app_id="com.mtkennerly.$pkgname"
-pkgver=0.31.0
-pkgrel=2
+pkgver=0.32.1
+pkgrel=1
 pkgdesc="Backup tool for PC game saves"
 arch=('x86_64')
 url="https://github.com/mtkennerly/ludusavi"
@@ -29,13 +29,13 @@ checkdepends=(
 optdepends=('rclone: upload backups to the cloud')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$url/releases/download/v$pkgver/$pkgname-v$pkgver-legal.zip")
-sha256sums=('e7dcfa4fb17fcd2be9ef34d55fe0ca0d3f79fdf570107aeaa5b4e76910e2f8a1'
-            '9fce11fc44942efdd5969928d89b106c229f9a041d7a713c424a6da981660ebf')
+sha256sums=('187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e'
+            '468be158811fe75da629217c15b21e5d581838ef7979e931012fe525d5d5b6ac')
 
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --target host-tuple
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
@@ -44,7 +44,7 @@ build() {
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --release
+  cargo build --frozen --release
 }
 
 check() {
