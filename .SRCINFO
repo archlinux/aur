@@ -1,6 +1,6 @@
 pkgbase = ffmpeg-normalize
 	pkgdesc = Normalize loudness of audio and video files using FFmpeg
-	pkgver = 1.46.7
+	pkgver = 1.46.8
 	pkgrel = 1
 	url = https://github.com/slhck/ffmpeg-normalize
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = ffmpeg-normalize
 	depends = python-mutagen
 	depends = python-rich
 	depends = python-rich-argparse
-	source = ffmpeg-normalize-1.46.7.tar.gz::https://github.com/slhck/ffmpeg-normalize/archive/v1.46.7.tar.gz
-	sha512sums = 8c03c9a53bf25d0779abe792946c95bee0dad23015dfe1e0c6888fa4ba7891942c4e073d03e699bc59492dcf9d6d508690a7f2aaff1d35f380672125c7490f30
+	source = ffmpeg-normalize-1.46.8.tar.gz::https://github.com/slhck/ffmpeg-normalize/archive/v1.46.8.tar.gz
+	sha512sums = 775b0ea4e7eb25a0f694c5ecba6d536a5746461afe578d31bf01e5fc9384864c4b2b749d4976df66e2c3f6628d21b05389ead9d3aa0aa673018a2801fc7442be
 
 pkgname = ffmpeg-normalize
