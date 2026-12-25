@@ -1,6 +1,6 @@
 pkgbase = motty-git
 	pkgdesc = SSH, SFTP, port forwarding, VNC/RDP and AI assistant in one native window (git version)
-	pkgver = 0.5.7.r16.gf15fae0
+	pkgver = 0.5.8.r5.g114a8ca
 	pkgrel = 1
 	url = https://github.com/t8y2/motty
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = motty-git
 	optdepends = openssh: FIDO security keys through ssh-agent
 	optdepends = org.freedesktop.secrets: system key store for the password vault
 	optdepends = xdg-utils: open links and folders in the default applications
-	provides = motty=0.5.7
+	provides = motty=0.5.8
 	conflicts = motty
 	conflicts = motty-bin
 	options = !debug
