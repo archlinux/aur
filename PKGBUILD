@@ -1,6 +1,6 @@
 # Maintainer: Zhiqiang ZHOU <aur@strrl.dev>
 pkgname=raft-desktop-bin
-pkgver=1.78.8
+pkgver=1.82.0
 pkgrel=1
 pkgdesc='Collaborative human and AI messaging desktop app'
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('raft-desktop')
 conflicts=('raft-desktop')
 options=('!strip' '!debug')
 source=("https://github.com/botiverse/desktop/releases/download/v${pkgver}/Raft-Desktop-${pkgver}-amd64.deb")
-sha256sums=('7a5bae8a9f64014dc9c405ba8e4104627b653366b3d50a5dbeef48294496c521')
+sha256sums=('abf09d34b6ac1aceccf0e32985a69dcb99013a9f50dfa9d1a96c31314903fc21')
 
 package() {
   tar -xf data.tar.xz -C "$pkgdir"
