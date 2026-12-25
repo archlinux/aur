@@ -2,11 +2,11 @@
 # Maintainer: AntiApple4life <antiapple at antiapple dot net>
 
 pkgname=eglantine-git
-pkgver=0.r29964.g55cb315
+pkgver=0.r32104.ge86619f
 pkgrel=1
 pkgdesc='Nintendo Switch emulator (development branch)'
 arch=('x86_64')
-url='https://github.com/Djihads80/Eglantine'
+url='https://github.com/Eglantine-Community/Eglantine'
 license=('GPL-3.0-or-later')
 depends=(
   'enet'
@@ -44,7 +44,7 @@ optdepends=(
 )
 provides=('eglantine')
 conflicts=('eglantine')
-source=("eglantine::git+https://github.com/Djihads80/Eglantine.git#branch=nx2")
+source=("eglantine::git+https://github.com/Eglantine-Community/Eglantine.git#branch=nx2")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -53,19 +53,7 @@ pkgver() {
 }
 
 build() {
-  cmake -S "$srcdir/eglantine" -B "$srcdir/build" -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_INSTALL_LIBDIR=lib \
-    -DENABLE_QT=ON \
-    -DENABLE_UPDATE_CHECKER=OFF \
-    -DYUZU_CMD=ON \
-    -DYUZU_ROOM=OFF \
-    -DYUZU_USE_BUNDLED_QT=OFF \
-    -DYUZU_USE_BUNDLED_SDL3=OFF \
-    -DYUZU_USE_BUNDLED_FFMPEG=OFF \
-    -DYUZU_TESTS=OFF \
-    -DBUILD_TESTING=OFF
+  cmake -S "$srcdir/eglantine" -B "$srcdir/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
   cmake --build "$srcdir/build" --parallel
 }
 

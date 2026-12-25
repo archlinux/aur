@@ -1,8 +1,8 @@
 pkgbase = eglantine-git
 	pkgdesc = Nintendo Switch emulator (development branch)
-	pkgver = 0.r29964.g55cb315
+	pkgver = 0.r32104.ge86619f
 	pkgrel = 1
-	url = https://github.com/Djihads80/Eglantine
+	url = https://github.com/Eglantine-Community/Eglantine
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = boost
@@ -35,7 +35,7 @@ pkgbase = eglantine-git
 	optdepends = qt6-wayland: native Wayland support
 	provides = eglantine
 	conflicts = eglantine
-	source = eglantine::git+https://github.com/Djihads80/Eglantine.git#branch=nx2
+	source = eglantine::git+https://github.com/Eglantine-Community/Eglantine.git#branch=nx2
 	sha256sums = SKIP
 
 pkgname = eglantine-git
