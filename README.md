@@ -1,21 +1,22 @@
-# SHIELD System Cleaner
+# SHIELD-Intelligence Cleaner
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Shell: Bash](https://img.shields.io/badge/Shell-Bash-green.svg)](https://www.gnu.org/software/bash/)
 [![Platform: Arch Linux](https://img.shields.io/badge/Platform-Arch%20Linux-1793D1.svg)](https://archlinux.org/)
 [![AUR version](https://img.shields.io/aur/version/shield-cleaner.svg)](https://aur.archlinux.org/packages/shield-cleaner)
 
-Advanced system maintenance tool for Arch Linux with interactive and automated cleaning capabilities.
+Advanced, safety-first system maintenance tool for Arch Linux with interactive and automated cleaning capabilities.
+
+**By [SHIELD Intelligence](https://shieldintelligence.in)** — official website: **https://shieldintelligence.in**
 
 ## Features
 
-- 🧹 **Comprehensive Cleaning**: Pacman cache, AUR cache, journal logs, thumbnails, user cache, temp files, trash, and RAM caches
-- 🎨 **Color-coded Output**: Beautiful visual feedback with icons and colors
-- 🔧 **Flexible Modes**: Interactive prompts or fully automated operation
-- 📊 **Space Tracking**: Shows exactly how much space is freed
-- 🔍 **Dry-run Mode**: Preview actions before executing
-- 🎯 **Selective Cleanup**: Target specific operations
-- 📈 **Summary Reports**: Complete statistics after operation
+- 🛡 **Safe by default**: `--all` runs only the conservative system set — no trash, developer caches, application caches, Flatpak or Snap unless you select them explicitly
+- 🔍 **Real dry-run**: `--dry-run` previews every operation and *never* modifies anything, including via `sudo`
+- 🎯 **Modular modules**: pacman, yay, journal, thumbnails, temp, trash, npm, pnpm, bun, gradle, discord, browser-cache, flatpak, snap
+- 📊 **Honest reporting**: detected targets with sizes before execution, then success / skipped / failed listed separately with *measured* (before/after, never negative) space reclaimed
+- ⏭ **Running apps are respected**: Discord and Chrome/Chromium caches are skipped while the app is running — applications are never killed
+- 🎨 **Color-coded output**: SHIELD Intelligence-branded terminal output (disabled automatically when piped, and with `NO_COLOR`)
 
 ## Quick Start
 
@@ -26,11 +27,11 @@ yay -S shield-cleaner
 # Run in interactive mode (prompts for each action)
 shield-cleaner
 
-# Run automated cleanup (no prompts)
-shield-cleaner -a
+# Preview the safe default maintenance (dry-run, changes nothing)
+shield-cleaner --all --dry-run
 
-# Preview what would be cleaned (dry-run)
-shield-cleaner -d
+# Run safe default maintenance (no prompts)
+shield-cleaner --all
 ```
 
 ## Installation
@@ -72,86 +73,143 @@ make local-install
 ```bash
 shield-cleaner
 ```
+Prompts y/N for each operation. Declined operations are reported as skipped. Interactive mode requires a terminal.
 
-### Automated Mode
+### Safe Default Maintenance
 ```bash
-shield-cleaner -a          # Clean everything automatically
-shield-cleaner -y          # Auto-yes to all prompts
+shield-cleaner --all            # pacman cache, yay cache, journal, thumbnails, temp — no prompts
+shield-cleaner --all --dry-run  # preview exactly that, changing nothing
 ```
+
+`--all` never includes trash, developer caches, application caches, Flatpak or Snap. `--all` also does **not** imply `--yes`: confirmation-gated modules you add explicitly (e.g. `--all --flatpak`, `--all --trash`, `--all --snap`, `--all --gradle`) still preview and prompt, unless you also pass `--yes`.
 
 ### Dry Run
 ```bash
-shield-cleaner -d          # Preview what would be done
+shield-cleaner --dry-run --pacman --journal 500M   # preview selected modules
+shield-cleaner --dry-run                            # no module = preview the --all set
 ```
+Dry-run never modifies anything and never invokes `sudo`.
 
 ### Selective Cleaning
 ```bash
-shield-cleaner --pacman --yay    # Clean package caches only
-shield-cleaner --journal 100M    # Vacuum journal to 100MB
-shield-cleaner --cache --temp    # Clear cache and temp files
+shield-cleaner --pacman --yay --yes     # package caches only
+shield-cleaner --journal 100M           # vacuum journal to 100MB (plain `M`/`G` suffix)
+shield-cleaner --dev --yes              # developer caches (explicit)
+shield-cleaner --apps --yes             # Discord + browser disposable caches (explicit)
+shield-cleaner --trash                  # prompts before emptying trash
+shield-cleaner --flatpak                # Flatpak previews unused refs, then asks
+shield-cleaner --snap --dry-run         # list disabled Snap revisions, remove nothing
 ```
 
 ### All Options
+
 ```bash
 shield-cleaner [OPTIONS]
 
 Options:
-    -a, --all           Run all cleanups without prompting
-    -y, --yes           Automatic yes to prompts
-    -d, --dry-run       Show what would be done without doing it
-    -v, --verbose       Enable verbose output
-    -q, --quiet         Suppress non-essential output
+    -a, --all           Safe default maintenance, no prompts (system set)
+    -y, --yes           Automatically confirm selected operations
+    -d, --dry-run       Preview only; never modifies anything, never uses sudo
+    -v, --verbose       Show command output and per-target details
+    -q, --quiet         Suppress informational output (results/summary kept); overrides --verbose
     -h, --help          Show help message
-    
-    --pacman            Clean pacman cache only
-    --yay               Clean yay cache only
-    --journal [SIZE]    Vacuum journal logs (default: 50M)
-    --thumbnails        Clear thumbnail cache only
-    --cache             Clear user cache only
-    --temp              Remove temp files only
-    --trash             Empty trash only
-    --ram               Drop RAM caches only
+    -V, --version       Show version
+
+Modules:
+    --pacman            Prune pacman cache with paccache (keeps 3 versions/package)
+    --yay               Remove contents of ~/.cache/yay (AUR build trees) only
+    --journal [SIZE]    Vacuum journal to SIZE (default: 200M; K/M/G/T suffix required, bare numbers rejected)
+    --thumbnails        Clear ~/.cache/thumbnails contents
+    --temp              systemd-tmpfiles --clean scoped to /tmp + /var/tmp rules only (+ --user)
+    --trash             Empty trash (confirmation required unless --yes)
+    --npm               Clear npm cache
+    --pnpm              Prune unreferenced packages from the pnpm store
+    --bun               Clear Bun package cache
+    --gradle            Clear ~/.gradle/caches (deps re-download; prompted)
+    --discord           Clear disposable Discord caches (skipped if running)
+    --browser-cache     Clear disposable Chrome/Chromium caches only (skipped if running)
+    --flatpak           Uninstall unused Flatpak runtimes (preview + confirm)
+    --snap              Remove disabled Snap revisions only (preview + confirm)
+
+Categories:
+    --system            pacman, yay, journal, thumbnails, temp
+    --dev               npm, pnpm, bun, gradle
+    --apps              discord, browser-cache
 ```
+
+Exit status: `0` success/skips only, `1` at least one operation failed, `2` usage error, `130` interrupted.
 
 ## What Gets Cleaned
 
-| Operation | Description | Requires sudo |
-|-----------|-------------|---------------|
-| Pacman cache | Removes old/uninstalled package files | Yes |
-| Yay cache | Cleans AUR helper cache | Yes |
-| Journal logs | Vacuums systemd journal logs | Yes |
-| Thumbnails | Removes `~/.cache/thumbnails` | No |
-| User cache | Clears `~/.cache` directory | No |
-| Temp files | Removes `/tmp` and `/var/tmp` files | Yes |
-| Trash | Empties `~/.local/share/Trash` | No |
-| RAM cache | Drops kernel page cache | Yes |
+| Operation | Description | Needs sudo |
+|-----------|-------------|------------|
+| Pacman cache | `paccache -r` keeping the 3 newest versions of each package; conservative `pacman -Sc` fallback if `paccache` is missing | Yes |
+| Yay cache | Removes *contents* of `~/.cache/yay` (downloaded AUR sources/build trees; next build re-downloads). Never touches the pacman cache | No |
+| Journal logs | `journalctl --vacuum-size=<SIZE>` (default `200M`; suffix required) | Yes |
+| Thumbnails | Removes contents of `~/.cache/thumbnails` | No |
+| Temp files | `systemd-tmpfiles --clean --prefix=/tmp --prefix=/var/tmp` (+ `--user`) — system part scoped to the `/tmp`/`/var/tmp` age rules only (unrelated system rules such as `/var/cache/man` are not processed); the user part intentionally processes all user tmpfiles rules (e.g. `$XDG_RUNTIME_DIR` varlink rules) with the identical command in preview and execution; only files older than the configured age rules; `/tmp` is never wiped wholesale | System part: yes |
+| Trash | `gio trash --empty`, falling back to clearing XDG `Trash/files` + `Trash/info` where gio/GVfs is unavailable. Confirmation required unless `--yes` | No |
+| npm cache | `npm cache clean --force` (packages re-download on next install) | No |
+| pnpm store | `pnpm store prune` (unreferenced packages only) | No |
+| Bun cache | `bun pm cache rm` (packages re-download on next install) | No |
+| Gradle caches | Removes contents of `~/.gradle/caches` — **warning:** forces dependency re-downloads and can break offline builds. Prompted unless `--yes` | No |
+| Discord cache | Disposable dirs only: `Cache`, `Code Cache`, `GPUCache`, `DawnGraphiteCache`, `DawnWebGPUCache` under the Discord config dir | No |
+| Browser cache | Disposable dirs only, by exact name under each Chrome/Chromium profile: `Cache`, `Code Cache`, `GPUCache`, `DawnGraphiteCache`, `DawnWebGPUCache`, plus top-level `GrShaderCache`/`GraphiteDawnCache` | No |
+| Flatpak unused | Previewed **per installation** (system and user separately) via no-change preview runs (stdin EOF aborts Flatpak’s own prompt after listing that installation’s refs), then confirmed; execution removes unused refs per previewed installation (`--assumeyes` with `--yes`). Declining/EOF is reported as skipped | No |
+| Snap disabled | `snap remove --revision=<n> <snap>` for disabled revisions only, listed before removal | Yes |
+
+## Safety Behavior (v2.0)
+
+- **Never deletes all of `~/.cache`, `/tmp` or `/var/tmp`.** Directory contents are removed only from explicit, validated per-module cache directories (candidate symlinks and paths escaping the expected parent are refused, containment is revalidated immediately before deletion, and removal never crosses filesystem mount boundaries — a mounted entry inside a cache dir is not descended into).
+- **Never clears the pacman cache twice.** `--yay` only cleans yay's own build cache; `--pacman` (via `paccache`, keeping 3 versions per package) is the only pacman-cache operation, and the old wipe-everything mode is gone. Both modules also skip while a pacman/yay transaction is active or `/var/lib/pacman/db.lck` exists (fail-closed if that cannot be checked).
+- **Browser profiles are sacred.** Browser cleanup targets a fixed allowlist of disposable cache directory *names* only. Profiles, IndexedDB, Service Workers, File System storage, sessions, cookies and website data are never touched.
+- **Projects are never touched.** No operation deletes project directories, Git repositories, `node_modules` in projects, Android SDKs, Rust toolchains or documents. Developer modules only clear each tool's own cache/store via the tool itself (or, for Gradle, its dedicated `caches` dir, and only when no Gradle daemon/build is active).
+- **Running applications are skipped, never killed.** Discord/Chrome/Chromium (exact process-name detection, re-checked immediately before deletion), a running `yay`/pacman transaction, and an active Gradle daemon (detected via daemon cmdline/locks — the daemon runs as Java) cause their modules to be skipped with a reason.
+- **Measured results.** Freed space is the clamped before/after difference of the actual target — it can never be reported negative, and failed operations are listed separately with a non-zero exit status. Dry-run totals are estimates over measurable targets only and say so when some operations cannot be estimated.
+- **Environment paths must be absolute.** `HOME` must be a non-empty absolute path; relative `XDG_*_HOME` values are ignored in favour of the `HOME`-based defaults — a relative cache path is never resolved against the current directory.
+- **Remaining limitations (fail-closed):** the yay cache path is the default `~/.cache/yay` (a custom yay `--cachedir` is not parsed); tool-reported npm/pnpm/bun cache paths outside HOME/passwd-home/XDG roots are refused; the Flatpak preview stops at the first installation's prompt when both system and user installs have unused refs; a signal sent only to the cleaner takes effect at the next wait/read boundary for captured commands.
+- **Removed options:**
+  - `--cache` (blanket `~/.cache` deletion) was removed; use the targeted modules instead.
+  - `--ram` is deprecated: dropping kernel RAM caches does not reclaim disk space. It is accepted as a no-op with an explanation, for compatibility.
 
 ## Examples
 
 ```bash
-# Weekly maintenance routine
-shield-cleaner -a
+# Weekly safe maintenance (preview first)
+shield-cleaner --all --dry-run
+shield-cleaner --all
 
-# Check what would be cleaned
-shield-cleaner -d -v
+# Check what would be cleaned, verbosely
+shield-cleaner --system --dry-run -v
 
-# Clean only package caches before system upgrade
+# Clean only package caches before a system upgrade
 shield-cleaner --pacman --yay
 
 # Aggressive journal cleanup
-shield-cleaner --journal 25M
+shield-cleaner --journal 25M --dry-run
 
-# Quick cache cleanup (no sudo needed)
-shield-cleaner --thumbnails --cache --trash
+# Developer caches, explicitly, without prompts
+shield-cleaner --dev --yes
+
+# Just thumbnails (no sudo needed)
+shield-cleaner --thumbnails --yes
 ```
 
 ## Requirements
 
-- **bash** - Shell interpreter
-- **pacman** - Package manager
-- **util-linux** - For journalctl
-- **coreutils** - Core utilities
-- **yay** (optional) - AUR helper
+Required (package `depends`):
+
+- **bash**, **coreutils**, **findutils** (`find`), **gawk** (`awk`), **grep**, **pacman**, **procps-ng** (`pgrep`/`ps`, running-app detection), **sed**, **systemd** (`journalctl`, `systemd-tmpfiles`), **util-linux** (`flock`, Gradle lock probe)
+
+Optional (`optdepends`, feature-detected at runtime — missing tools skip their module gracefully):
+
+- **pacman-contrib** — `paccache` (preferred pacman pruning; without it a conservative `pacman -Sc` fallback is used)
+- **sudo** — required as non-root for pacman/journal/temp/snap operations
+- **yay** — AUR helper cache module
+- **npm**, **pnpm**, **bun**, **gradle** — developer cache modules
+- **flatpak**, **snapd** — unused-runtime modules
+- **glib2** (`gio`) — preferred trash emptying (XDG fallback otherwise)
+- **ncurses** (`clear`) — cosmetic terminal clearing in tty only (graceful without)
 
 ## Building from Source
 
@@ -165,7 +223,8 @@ Ensure you have `make` and `git` installed on your system.
 git clone https://github.com/reyanshrajmishra/shield-cleaner.git
 cd shield-cleaner
 
-# Test the script (dry-run mode)
+# Syntax-check + dry-run test (changes nothing)
+bash -n shield-cleaner.sh
 make test
 
 # Install system-wide (requires sudo)
@@ -193,7 +252,7 @@ make clean
 |--------|-------------|
 | `install` | Install to system (default: `/usr/local/bin`) |
 | `uninstall` | Remove from system |
-| `test` | Run dry-run test with verbose output |
+| `test` | Run dry-run test with verbose output (changes nothing) |
 | `local-install` | Install to `~/.local/bin` |
 | `clean` | Remove build artifacts |
 
@@ -215,21 +274,23 @@ shield-cleaner/
 
 ```bash
 # Run in dry-run mode to test without making changes
-./shield-cleaner.sh -d -v
+./shield-cleaner.sh --all --dry-run -v
 
 # Test specific features
 ./shield-cleaner.sh --pacman --dry-run
-./shield-cleaner.sh --journal 25M -d
+./shield-cleaner.sh --journal 25M --dry-run
+
+# Verify dry-run safety with a fixture HOME: files must survive --dry-run
+# and only the targeted module paths may change on a real run.
 ```
 
 ### Script Features
 
-- **392 lines** of Bash code
-- Color-coded output with icons
-- Comprehensive error handling with `set -o pipefail`
-- Size calculation and formatting utilities
-- Interactive and automated modes
-- Dry-run capability for safe testing
+- Modular Bash functions (one per cleanup module) with quoted argv execution — no shell-string execution anywhere
+- Dry-run branch before any privileged or destructive command in every module
+- Path validation (realpath containment, symlink refusal) before emptying any directory
+- Before/after size measurement clamped at zero; per-module success/skipped/failed accounting
+- Interactive, automated, category and single-module modes
 
 ## Contributing
 
@@ -237,10 +298,10 @@ Contributions are welcome! Here's how you can help:
 
 1. **Report Bugs**: Open an issue with detailed information
 2. **Suggest Features**: Propose new cleaning operations or improvements
-3. **Submit Pull Requests**: 
+3. **Submit Pull Requests**:
    - Fork the repository
    - Create a feature branch (`git checkout -b feature/amazing-feature`)
-   - Test your changes with `make test`
+   - Test your changes with dry-run mode first (`make test`)
    - Commit your changes (`git commit -m 'Add amazing feature'`)
    - Push to the branch (`git push origin feature/amazing-feature`)
    - Open a Pull Request
@@ -250,17 +311,26 @@ Contributions are welcome! Here's how you can help:
 - Follow existing code style and formatting
 - Test all changes with dry-run mode first
 - Update documentation for new features
-- Ensure backward compatibility
+- Maintain the safety rules in the script header (dry-run purity, allowlists, no blanket deletion)
 - Add comments for complex logic
 
 ## Changelog
 
-### Version 1.0.0 (Current)
-- Initial release with 8 cleaning operations
-- Interactive and automated modes
-- Dry-run capability
-- Color-coded output with progress tracking
-- Comprehensive space usage reporting
+### Version 2.0.0
+
+- Complete safety rewrite: dry-run can no longer modify anything (including via `sudo`)
+- Removed shell-string command execution, blanket `~/.cache`/`/tmp` deletion, the pacman-cache wipe mode, and double pacman-cache clearing between the pacman/yay modules
+- Pacman cache now pruned with `paccache` (keeps 3 versions/package) with a conservative fallback; yay module cleans only `~/.cache/yay`
+- Journal vacuum default raised to `200M`; temp cleanup via `systemd-tmpfiles --clean` age rules
+- New modules: npm, pnpm, bun, gradle, discord, browser-cache, flatpak, snap — plus `--system`/`--dev`/`--apps` categories
+- Running applications (Discord, Chrome/Chromium, yay) are detected and skipped, never killed
+- Accurate reporting: detected sizes up front, measured freed space (never negative), success/skipped/failed summaries, meaningful exit codes
+- `--ram` deprecated (no-op with explanation); `--cache` removed with guidance to targeted modules
+- Pre-release hardening: mount-boundary-safe deletion, pacman/yay transaction and Gradle-daemon protection, `--all` no longer implies `--yes`, strict journal-size and XDG/HOME validation, Flatpak/Snap/tool-path handling fixes, complete runtime dependencies
+
+### Version 1.0.x
+
+- Initial releases with interactive/automated modes and basic cache cleanup
 
 ## License
 
@@ -268,8 +338,9 @@ MIT License
 
 ## Author
 
-Created with ❤️ for SHIELD systems
+Created by **SHIELD Intelligence** — https://shieldintelligence.in
 
+**Organization:** SHIELD Intelligence (https://shieldintelligence.in)
 **Project maintained by:** Reyansh Raj Mishra  
 **Repository:** https://github.com/reyanshrajmishra/shield-cleaner  
 **AUR Package:** https://aur.archlinux.org/packages/shield-cleaner
@@ -277,4 +348,3 @@ Created with ❤️ for SHIELD systems
 ---
 
 **"You're in control."**
-````

@@ -4,12 +4,12 @@ PREFIX ?= /usr/local
 BINDIR = $(PREFIX)/bin
 
 install:
-	@echo "Installing shield-cleaner to $(BINDIR)..."
+	@echo "Installing SHIELD-Intelligence Cleaner (shield-cleaner) to $(BINDIR)..."
 	install -Dm755 shield-cleaner.sh $(DESTDIR)$(BINDIR)/shield-cleaner
-	@echo "Installation complete! Run 'shield-cleaner' to start."
+	@echo "Installation complete! Run 'shield-cleaner' to start. By SHIELD Intelligence - https://shieldintelligence.in"
 
 uninstall:
-	@echo "Uninstalling shield-cleaner..."
+	@echo "Uninstalling SHIELD-Intelligence Cleaner (shield-cleaner)..."
 	rm -f $(DESTDIR)$(BINDIR)/shield-cleaner
 	@echo "Uninstall complete."
 
@@ -19,12 +19,12 @@ test:
 	@echo "Test complete."
 
 local-install:
-	@echo "Installing locally to ~/.local/bin..."
+	@echo "Installing SHIELD-Intelligence Cleaner locally to ~/.local/bin..."
 	install -Dm755 shield-cleaner.sh ~/.local/bin/shield-cleaner
-	@echo "Local installation complete!"
+	@echo "Local installation complete! By SHIELD Intelligence - https://shieldintelligence.in"
 	@echo "Make sure ~/.local/bin is in your PATH"
 
 clean:
 	@echo "Cleaning build artifacts..."
-	rm -f *.tar.gz *.sig
+	rm -f *.tar.gz *.sig *.pkg.tar.*
 	@echo "Clean complete."
