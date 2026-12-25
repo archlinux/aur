@@ -2,7 +2,7 @@
 # Builds earshot from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-earshot
 _app=earshot
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A clean volume control for PipeWire and PulseAudio, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('pipewire-pulse: use it with PipeWire')
 makedepends=('cargo')
 conflicts=('earshot')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('14fd5d33a793c1313d1a2e6decf9842e8faf3e6f12f62e78183967218b6c22a9')
+sha256sums=('d060571c9e7d29e9eddbb097b4c6e2f4fa4808902e94c482c85f7e013276d2ae')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
