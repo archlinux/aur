@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=gossamer
-pkgver=0.94.2
+pkgver=0.94.3
 pkgrel=1
 pkgdesc="Gossamer language toolchain"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=(!strip)
 source_x86_64=("$pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/gos-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/gos-$pkgver-linux-aarch64.tar.gz")
 
-sha256sums_x86_64=('ae85e13f6a5982edce9a11afb5f8318c42f4525cb205299c0c8f4251e6d5faef')
-sha256sums_aarch64=('2b260936401f86ad76f8a515521728d83f354d0cdb85ff602aaa452364ce5c97')
+sha256sums_x86_64=('fbfe7d04b87850a20cc3e6cab151af4899612b212decaf5b907480d21a478f47')
+sha256sums_aarch64=('f5c22176b211f56e910f9cacb0228880cd0fae8cf2d1a311b8d5e0440571b7d3')
 
 package() {
   cd "$srcdir/gos-$pkgver-linux-$CARCH"
