@@ -1,6 +1,6 @@
 pkgbase = pickr
 	pkgdesc = Fast color picker for Hyprland
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/pickr
 	arch = x86_64
@@ -9,9 +9,11 @@ pkgbase = pickr
 	depends = glibc
 	depends = hyprland
 	depends = libgcc
-	source = pickr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/pickr/archive/v0.1.0.tar.gz
-	source = freezr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/freezr/archive/v0.1.0.tar.gz
-	sha256sums = d07d812af1bbd35135d298088608d1b2fb51c7a626df57cab5d6fdbaf0780e03
-	sha256sums = 80f8fe976509a31e53421c4c26e9b8d28d9e0901ee1941f03007c57c32c82ac1
+	source = pickr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/pickr/archive/v0.2.0.tar.gz
+	source = freezr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/freezr/archive/v0.2.0.tar.gz
+	source = confr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/confr/archive/v0.1.0.tar.gz
+	sha256sums = ac3615daced9173ce6f36725c5f2e036513007a8135c4a3e2587310f019e6b13
+	sha256sums = a40dd2f2b99e2920bcbea8481621556e320feacd8a904b98a310720389e7fb79
+	sha256sums = 44c9aa5c1803fc9658b4e289839532a93507bffbccab87c1401ceb6c212c147d
 
 pkgname = pickr
