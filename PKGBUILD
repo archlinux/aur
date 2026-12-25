@@ -3,14 +3,14 @@
 
 pkgname=czkawka-cli-bin
 pkgver=12.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Find and manage duplicate files, empty folders, similar images, and other "lint" (CLI)'
 arch=('x86_64')
 url='https://github.com/qarmin/czkawka'
 license=('MIT')
 provides=('czkawka-cli')
 conflicts=('czkawka-cli')
-depends=('gcc-libs' 'libheif')
+depends=('libgcc' 'libheif')
 options=('!debug')
 source=("${pkgname}-${pkgver}::https://github.com/qarmin/czkawka/releases/download/${pkgver}/linux_${pkgname%-cli-bin}_cli_heif_raw_avif_x86_64"
         "LICENSE_MIT-${pkgver}::https://github.com/qarmin/czkawka/raw/${pkgver}/${pkgname%-cli-bin}_cli/LICENSE_MIT")

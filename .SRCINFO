@@ -1,11 +1,11 @@
 pkgbase = czkawka-cli-bin
 	pkgdesc = Find and manage duplicate files, empty folders, similar images, and other "lint" (CLI)
 	pkgver = 12.0.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/qarmin/czkawka
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = libheif
 	provides = czkawka-cli
 	conflicts = czkawka-cli
