@@ -1,12 +1,12 @@
 pkgbase = fcitx5-lotus-bin
 	pkgdesc = Vietnamese input method for fcitx5
-	pkgver = 7.1.2
+	pkgver = 7.2.0
 	pkgrel = 1
 	url = https://github.com/LotusInputMethod/fcitx5-lotus
 	arch = x86_64
 	license = GPL-3.0-or-later
-	source = https://github.com/LotusInputMethod/fcitx5-lotus/releases/download/v7.1.2/fcitx5-lotus-v7.1.2-x86_64-archlinux.tar.zst
-	sha256sums = b9fe69abd3fd903b1b07017131e16c5a7756e73753343794e07a0dcc2a54e965
+	source = https://github.com/LotusInputMethod/fcitx5-lotus/releases/download/v7.2.0/fcitx5-lotus-v7.2.0-x86_64-archlinux.tar.zst
+	sha256sums = e495b32841dc72ae9cf635c15316b0d843bde8ef12a6a064b189c9c894cd672a
 
 pkgname = fcitx5-lotus-bin
 	install = fcitx5-lotus.install
