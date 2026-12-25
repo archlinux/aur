@@ -1,7 +1,7 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium-git
 _pkgname=devinorium
-pkgver=0.134.0.r4.g404fa540
+pkgver=0.135.0.r2.g1ae07d23
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - desktop client (git build)"
 arch=('x86_64')
@@ -43,13 +43,11 @@ build() {
   flutter config --no-analytics >/dev/null 2>&1 || true
   flutter precache --linux >/dev/null
 
-  # Server binary bundled into the desktop app. The app drives it over the API,
-  # so the placeholder web frontend is enough here.
   cd "$_pkgname"
+  ./scripts/build-flutter.sh
   cargo build --release --locked
 
   cd flutter
-  flutter pub get
   flutter build linux --release
   install -Dm755 ../target/release/devinorium build/linux/x64/release/bundle/server/devinorium
 }
