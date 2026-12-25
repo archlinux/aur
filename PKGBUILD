@@ -1,7 +1,7 @@
 # Maintainer: MojArch
 
 pkgname=opera-developer
-pkgver=143.0.6113.0
+pkgver=144.0.6123.0
 pkgrel=1
 pkgdesc='Fast, secure, easy-to-use web browser (Developer Stream)'
 arch=('x86_64')
@@ -71,7 +71,7 @@ source=(
     "nwjs-ffmpeg-${_ffmpeg_zip}::https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/releases/download/${_nwjs_ffmpeg_version}/${_ffmpeg_zip}"
 )
 
-sha256sums=('0c3e1184ef2eb3731b2db5495713615796995b4f47f75066f2b2af122f576b28'
+sha256sums=('eada7fcc0f34070a101099bec379d66619d6da601d20048ec00558effce3b39d'
             '508512464e24126fddfb2c41a1e2e86624bdb0c0748084b6a922573b6cf6b9c5'
             '99fc0d2822edd14e234d451995db47148125e4580221a292598959421d131231'
             '8b3b079a6e89b9cc24d1116c248fc275a01c03ea1f83ea76d7771f265fca515f')
