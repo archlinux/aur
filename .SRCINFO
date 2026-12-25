@@ -1,7 +1,7 @@
 pkgbase = openremote-bin
 	pkgdesc = Open-source cross-platform remote desktop with LAN pairing and self-hosting
 	pkgver = 0.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pepedd864/open-remote
 	arch = x86_64
 	license = GPL-3.0-only
@@ -36,7 +36,7 @@ pkgbase = openremote-bin
 	noextract = open-remote-linux-x64-0.4.1.deb
 	options = !strip
 	options = !debug
-	source = open-remote-linux-x64-0.4.1.deb::https://github.com/pepedd864/open-remote-releases/releases/download/v0.4.1/open-remote-linux-x64.deb
+	source = open-remote-linux-x64-0.4.1.deb::https://cnb.cool/openremote-app/open-remote-release/-/releases/download/v0.4.1/open-remote-linux-x64.deb
 	source = LICENSE::https://raw.githubusercontent.com/pepedd864/open-remote/85c3408d6f169619c3820b6d30633305767b6acd/LICENSE
 	source = NOTICE::https://raw.githubusercontent.com/pepedd864/open-remote/85c3408d6f169619c3820b6d30633305767b6acd/NOTICE
 	sha256sums = a39957a72ae62a7b289e1183a9eb01bcf8d8aaf42ffe097565376df8729b4cae

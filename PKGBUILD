@@ -3,7 +3,7 @@
 
 pkgname=openremote-bin
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Open-source cross-platform remote desktop with LAN pairing and self-hosting'
 arch=('x86_64')
 url='https://github.com/pepedd864/open-remote'
@@ -44,7 +44,10 @@ options=('!strip' '!debug')
 _commit=85c3408d6f169619c3820b6d30633305767b6acd
 _deb="open-remote-linux-x64-${pkgver}.deb"
 source=(
-  "${_deb}::https://github.com/pepedd864/open-remote-releases/releases/download/v${pkgver}/open-remote-linux-x64.deb"
+  # CNB is the official mirror; same file/hash as GitHub, much faster in China.
+  # GitHub fallback (if CNB is unavailable):
+  #   https://github.com/pepedd864/open-remote-releases/releases/download/v${pkgver}/open-remote-linux-x64.deb
+  "${_deb}::https://cnb.cool/openremote-app/open-remote-release/-/releases/download/v${pkgver}/open-remote-linux-x64.deb"
   "LICENSE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/LICENSE"
   "NOTICE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/NOTICE"
 )
