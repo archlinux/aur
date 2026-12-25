@@ -1,12 +1,12 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname=stash-clipboard-git
 pkgver=0.5.3.r4.gecd13fe
-pkgrel=2
+pkgrel=3
 pkgdesc="Wayland clipboard manager with fast persistent history and multi-media support"
 arch=("x86_64" "aarch64")
 url="https://github.com/notashelf/stash"
 license=("MPL-2.0")
-depends=(gcc-libs)
+depends=(libgcc)
 makedepends=(git rust)
 checkdepends=()
 optdepends=(
