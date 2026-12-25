@@ -3,7 +3,7 @@
 # Hand-edits are fine but will be overwritten on the next tagged release.
 
 pkgname=dicto
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Minimal native dictionary app for MDX/MDD files"
 arch=('x86_64')
@@ -31,7 +31,7 @@ options=(!lto)
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/logi-camp/dicto/archive/refs/tags/v${pkgver}.tar.gz")
 # Checksum is injected by CI from the real tag tarball (not SKIP).
-b2sums=('eea884cbaa3bb0e7f06bea6a91d13f3f9b87f9581a935ee70a10e7dba46fc8904817ae206e77f489e4cd74d2fe1e6483709b14f2215c955a243797c5d7ec9587')
+b2sums=('8e7b41483390f070f5e4033b4e2824cea94d13844b7c1201d884019de4d7cc0f4f75e25648c3ce6605c34a6adf606ddaf4228ded721b3bd59e3fc7cd80f19524')
 
 build() {
   cd "$srcdir/dicto-${pkgver}"
