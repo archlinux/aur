@@ -2,12 +2,12 @@
 pkgname=vestige-bin
 _pkgname=vestige
 pkgver=7.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Long-term memory MCP server for AI agents with deterministic root-cause retrieval'
 arch=('x86_64')
 url='https://github.com/samvallad33/vestige'
 license=('AGPL-3.0')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 provides=('vestige')
 conflicts=('vestige' 'vestige-git')
 options=('!strip' '!debug')

@@ -1,12 +1,12 @@
 pkgbase = vestige-bin
 	pkgdesc = Long-term memory MCP server for AI agents with deterministic root-cause retrieval
 	pkgver = 7.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/samvallad33/vestige
 	arch = x86_64
 	license = AGPL-3.0
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = vestige
 	conflicts = vestige
 	conflicts = vestige-git
