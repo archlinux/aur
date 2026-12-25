@@ -7,7 +7,7 @@
 
 _pkgname="dwarfs"
 pkgname="$_pkgname-git"
-pkgver=0.15.0.r0.g95330ba
+pkgver=0.15.10.r1188.g30ca02c
 pkgrel=1
 pkgdesc="A fast high compression read-only file system"
 url="https://github.com/mhx/dwarfs"
@@ -34,12 +34,14 @@ depends=(
   'zstd'
 )
 makedepends=(
-  'boost'
   'cmake'
   'git'
   'ninja'
+
+  'boost'
   'nlohmann-json'
   'python'
+  'python-markdown-it-py'
   'python-mistletoe' # render manpage
   'range-v3'
   'ruby-ronn-ng'
@@ -53,11 +55,16 @@ _pkgsrc="$_pkgname"
 source=("$_pkgsrc"::"git+$url.git")
 sha256sums=('SKIP')
 
-pkgver() {
+pkgver() (
   cd "$_pkgsrc"
-  git describe --long --tags --abbrev=7 --exclude='*[a-zA-Z][a-zA-Z]*' \
-    | sed -E 's/^[^0-9]*//;s/([^-]*-g)/r\1/;s/-/./g'
-}
+  local _tmp _tag _version _revision _commit
+  _tmp=$(git tag | grep -Ev '[A-Za-z][A-Za-z]' | sed -E 's&([^0-9]*)(\S+)$&\2 \1\2&' | sort -rV | head -1)
+  _version=$(cut -f1 -d' ' <<< ${_tmp:?})
+  _tag=$(cut -f2 -d' ' <<< ${_tmp:?})
+  _revision=$(git rev-list --count --cherry-pick "$_tag"...HEAD)
+  _commit=$(git rev-parse --short=7 HEAD)
+  printf '%s.r%s.g%s' "${_version:?}" "${_revision:?}" "${_commit:?}"
+)
 
 prepare() {
   cd "$_pkgsrc"
@@ -72,7 +79,7 @@ build() {
     -DCMAKE_BUILD_TYPE=None
     -DCMAKE_INSTALL_PREFIX='/usr'
     -DCMAKE_INSTALL_SBINDIR='bin'
-    -Wno-dev
+    -Wno-author
 
     -DPREFER_SYSTEM_GTEST=ON
     -DWITH_TESTS=$CHECKFUNC
