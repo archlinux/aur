@@ -3,7 +3,7 @@
 pkgname=beellama.cpp-cuda
 _pkgname=beellama.cpp
 pkgver=0.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc="DFlash & TurboQuant fork of llama.cpp — up to 3x faster generation and 7.5x more KV cache (CUDA)"
 arch=('x86_64')
 url="https://github.com/Anbeeld/beellama.cpp"
@@ -11,7 +11,9 @@ license=('MIT')
 backup=('etc/conf.d/beellama.conf')
 depends=(
   'cuda'
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'glibc'
   'nvidia-utils'
   'openssl'
