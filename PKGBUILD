@@ -2,14 +2,14 @@
 
 pkgname=fend
 pkgver=1.5.9
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Arbitrary-precision unit-aware calculator"
 arch=('x86_64')
 url="https://github.com/printfn/fend"
 license=('MIT')
 groups=()
-depends=('gcc-libs' 'glibc' 'openssl')
+depends=('glibc' 'libcrypto-awslc' 'libgcc')
 makedepends=('cargo' 'pandoc')
 checkdepends=()
 optdepends=()
@@ -35,14 +35,14 @@ build() {
 	cd "$pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	cargo build --no-default-features --features native-tls --frozen --release --package fend
+	AWS_LC_SYS_USE_SYSTEM=1 cargo build --frozen --release --package fend
 	./documentation/build.sh
 }
 
 check() {
 	cd "$pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
-	cargo test --no-default-features --features native-tls --frozen --package fend --package fend-core -- -q
+	AWS_LC_SYS_USE_SYSTEM=1 cargo test --frozen --package fend --package fend-core -- -q
 }
 
 package() {

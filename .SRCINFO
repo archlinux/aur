@@ -1,15 +1,15 @@
 pkgbase = fend
 	pkgdesc = Arbitrary-precision unit-aware calculator
 	pkgver = 1.5.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/printfn/fend
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = pandoc
-	depends = gcc-libs
 	depends = glibc
-	depends = openssl
+	depends = libcrypto-awslc
+	depends = libgcc
 	source = fend-1.5.9.tar.gz::https://github.com/printfn/fend/archive/refs/tags/v1.5.9.tar.gz
 	sha256sums = 3622b09d197d4be374880f3f97256633d0481e7a3c7da2f69f2cb5141aac1721
 
