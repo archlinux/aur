@@ -12,6 +12,6 @@ pkgbase = dcr
   optdepends = clang: build C/C++ projects with Clang
   options = !lto
   source = dcr-0.10.1.tar.gz::https://github.com/dexoron-dev/dcr/archive/refs/tags/v0.10.1.tar.gz
-  sha256sums = 04e957f1ff1244dcb9eed32663218b2a26df11e8aa265bc05292d642dd69f688
+  sha256sums = 59f25cd1cff365400ce5565a1e33ce5e21658d918bd9ff52d49cf2ae3dd89ac7
 
 pkgname = dcr
