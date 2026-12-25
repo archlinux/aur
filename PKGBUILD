@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=lightxdm
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Display-manager-free TTY1 login: your desktop starts and its keyring unlocks'
 arch=('any')
@@ -17,8 +17,8 @@ license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('bash' 'sudo' 'coreutils' 'findutils' 'gawk' 'gnupg' 'grep' 'gzip' 'sed' 'systemd' 'util-linux')
 install='lightxdm.install'
-source=("https://github.com/eserlxl/lightXDM/releases/download/v1.3.0/lightxdm-1.3.0.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.3.0/lightxdm-1.3.0.tar.gz.sig")
-b2sums=('89269bb0add87b37ed2c2ebc304b757b95bd0051ea03ad03a57a5310a7ebca64b949b1ca8238b4cf229457af432910130f8071f2fe4599a26327e8245fd6e990'
+source=("https://github.com/eserlxl/lightXDM/releases/download/v1.4.0/lightxdm-1.4.0.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.4.0/lightxdm-1.4.0.tar.gz.sig")
+b2sums=('da42cc75d4cd5bcc9b7e94bee964757a75c95a893e208d42a4188031c845e23b7b93900b800a0f0d20bbef0843a8c25706deaf175e6b8fbdb51fd3e9150e1d67'
         'SKIP')
 
 build() {
