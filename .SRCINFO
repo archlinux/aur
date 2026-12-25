@@ -1,0 +1,18 @@
+pkgbase = python-sigstore-models
+	pkgdesc = Pydantic based models for Sigstore's protobuf specifications.
+	pkgver = 0.0.8
+	pkgrel = 1
+	url = https://github.com/astral-sh/sigstore-models
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-uv-build
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-pydantic
+	depends = python-typing_extensions
+	source = sigstore-models-0.0.8.tar.gz::https://github.com/astral-sh/sigstore-models/archive/refs/tags/v0.0.8.tar.gz
+	sha256sums = 0057b4c1a8aa3b97e8e1525412b0ba660faf6271f9a5d7ad7c6168d2335d224f
+
+pkgname = python-sigstore-models
