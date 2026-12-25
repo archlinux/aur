@@ -1,6 +1,6 @@
 # Maintainer: rus364 <rus364@gmail.com>
 pkgname=agent-box
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 epoch=1
 pkgdesc='Run coding agents in rootless Podman workspace boxes'
@@ -10,8 +10,8 @@ license=('MIT')
 depends=('python>=3.11' 'podman>=5' 'git')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 optdepends=('github-cli: forward GitHub authentication' 'tmux: detachable host sessions')
-source=("agent_box_tool-0.6.2.tar.gz::$url/releases/download/v$pkgver/agent_box_tool-0.6.2.tar.gz")
-sha256sums=('74023b455a44da3a0f79822fe293101883c25d10cbc043250f6fe64312660b35')
+source=("agent_box_tool-0.6.3.tar.gz::$url/releases/download/v$pkgver/agent_box_tool-0.6.3.tar.gz")
+sha256sums=('87a75f6cd0432f6915af17cb25b8aef9315f9b8f23853f81b9792b0861d6e539')
 
 build() {
   cd "agent_box_tool-$pkgver"
