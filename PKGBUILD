@@ -1,6 +1,6 @@
 # Maintainer: Marlon Kranz <dev@marlonkranz.com>
 pkgname=cast-helper
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Chromecast and AirPlay mirroring and media playback, shared by the Dux Shell Cast plugin and other apps"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('gst-plugins-good: more formats and photos'
             'libheif: HEIC photos'
             'doubletake-bin: AirPlay mirroring')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('280bd05f1c8ff8b021ae37a4029484a7706f746419962d582be090263b598cf0')
+sha256sums=('b2f5d0133830e15c31493124a0c7906be4a13cf9fbdc4560cc1a7c91f0aedd3c')
 
 build() {
   cd "cast-helper-$pkgver"
