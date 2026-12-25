@@ -1,6 +1,6 @@
 # Maintainer: Christopher Brown <cjbrown102@gmail.com>
 pkgname=pelagos-bin
-pkgver=0.65.126
+pkgver=0.65.127
 pkgrel=1
 pkgdesc="Fast Linux container runtime — OCI-compatible, namespaces, cgroups v2, seccomp, networking, image management (pre-built binary)"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_aarch64=("pelagos-aarch64::https://github.com/pelagos-containers/pelagos/
                 "pelagos-aarch64.sha256::https://github.com/pelagos-containers/pelagos/releases/download/v$pkgver/pelagos-aarch64-linux.sha256"
                 "pelagos-$pkgver-src.tar.gz::https://github.com/pelagos-containers/pelagos/archive/refs/tags/v$pkgver.tar.gz"
                 "pelagos-cri-aarch64::https://github.com/pelagos-containers/pelagos/releases/download/v$pkgver/pelagos-cri-aarch64-linux")
-sha256sums_x86_64=('abe71527f436e9c1af93d06e4e0ac261580ed6fbeb3ad9bded0fc72ebee28b27' 'SKIP' 'e4d4f29c062ff601bf9f39e38b1beddf76d0ba7a7f63ea3e4d77f29b240b30cd' '4809da750d7583629d691527e075b1f27bb091042a41a443ad872134e41816b1')
-sha256sums_aarch64=('45333556a51c55bbbf3ed4c2a40b074834ab7ee5449f94d234436812214a85dd' 'SKIP' 'e4d4f29c062ff601bf9f39e38b1beddf76d0ba7a7f63ea3e4d77f29b240b30cd' '3dc36b079a3f6a6537369ada006502411dd1cf20c70e13e0aafb8d7c226664a6')
+sha256sums_x86_64=('011ef6c0ed011e75363c650d76b0b6095edfdbb2fe26f842fddc87d23a48a78a' 'SKIP' '439c1ae49708318b4026d6f3df288b82528391e8333c0d5d03d3fa776eecd388' '4e53fab1741cdd7540b2dd677e2746362e4de7eef7ab046aeb91033eed49f4df')
+sha256sums_aarch64=('52a99a1d71387757833861c14ddd9d34b132ab26817e535dcb409a764f09a040' 'SKIP' '439c1ae49708318b4026d6f3df288b82528391e8333c0d5d03d3fa776eecd388' '20bf0f79657b773161f1312cd8d20352572598519e7d42f8b4258cd6a3aa92d2')
 
 package() {
     # Install the pre-built binary.
