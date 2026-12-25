@@ -1,0 +1,20 @@
+pre_install() {
+    if [ ! -r /proc/cpuinfo ]; then
+        echo "poulsback: cannot read /proc/cpuinfo to check this CPU for MOVBE and SSSE3;" \
+            "install on the target system (or in a chroot with /proc mounted)" >&2
+        exit 1
+    fi
+    local flags
+    flags=$(sed -n 's/^flags[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo | head -n 1)
+    local flag
+    for flag in movbe ssse3; do
+        case " $flags " in
+        *" $flag "*) ;;
+        *)
+            echo "poulsback: this CPU lacks $flag in /proc/cpuinfo; Poulsback needs an Intel Atom" \
+                "(Bonnell or later: MOVBE and SSSE3), as on GMA 500 and GMA 600 boards" >&2
+            exit 1
+            ;;
+        esac
+    done
+}
