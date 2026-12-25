@@ -1,7 +1,7 @@
 pkgbase = xdg-desktop-portal-halley
 	pkgdesc = Native xdg-desktop-portal ScreenCast and Screenshot backend for the Halley compositor
-	pkgver = 0.3.0
-	pkgrel = 3
+	pkgver = 0.4.0
+	pkgrel = 1
 	url = https://github.com/saltnpepper97/halley
 	arch = x86_64
 	license = GPL-3.0-only
@@ -13,10 +13,10 @@ pkgbase = xdg-desktop-portal-halley
 	depends = xdg-desktop-portal
 	depends = mesa
 	depends = libdrm
-	optdepends = halley: the Halley compositor this portal backend captures from
+	optdepends = halley>=0.10: the Halley compositor this portal backend captures from
 	options = !debug
 	options = !lto
-	source = xdg-desktop-portal-halley-v0.9.1.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v0.9.1.tar.gz
-	sha256sums = c498741052c6283d20f08da3f402a76b9855e34985cbb084cf6b8d90be61a99f
+	source = xdg-desktop-portal-halley-v0.10.0.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = 9a3f39f7ca6ed99e63481a214c7f32ab9c68639ba4d7b014a6db607e0fc31489
 
 pkgname = xdg-desktop-portal-halley
