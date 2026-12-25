@@ -31,7 +31,7 @@
 _pkgname=swig
 pkgname=swig4.4
 pkgver=4.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Generate scripting interfaces to C/C++ code (pinned to the last release supporting Python 2 bindings)"
 arch=('x86_64')
 url="https://www.swig.org/"
@@ -41,7 +41,7 @@ license=(
   LicenseRef-BSD-Chicago
   LicenseRef-BSD-Utah-California
 )
-depends=('gcc-libs' 'glibc' 'pcre2' 'zlib')
+depends=('libgcc' 'libstdc++' 'glibc' 'pcre2' 'zlib')
 makedepends=('git')
 source=(git+https://github.com/${_pkgname}/${_pkgname}#tag=v$pkgver)
 sha512sums=('eed3eb9b8c769661e039718982a17c2a39907023085ec2e7f957664456a8816c376756278cc2667ce73818fe986f26d4479819c7f0d50e43fa5dea012d742c90')
