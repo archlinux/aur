@@ -11,8 +11,9 @@ url='https://github.com/st3w/neo'
 license=('GPL-3.0-only')
 depends=(
     'ncurses'
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
 )
 makedepends=()
 optdepends=('ttf-hanazono')
