@@ -4,13 +4,13 @@
 
 pkgname=parsec-bin
 pkgver=150_104a
-pkgrel=1
+pkgrel=2
 pkgdesc='Remotely connect to a gaming pc for a low latency remote computing experience'
 url='http://parsec.app'
 license=('custom')
 arch=('x86_64')
 provides=('parsec')
-depends=('gcc-libs' 'libglvnd' 'libxext' 'libxcb' 'ffmpeg4.4' 'openssl' 'libxi' 'pipewire-alsa')
+depends=('libgcc' 'libstdc++' 'libglvnd' 'libxext' 'libxcb' 'ffmpeg4.4' 'openssl' 'libxi' 'pipewire-alsa' 'hicolor-icon-theme')
 optdepends=('libva: For hardware accelerated decoding')
 
 source=("$pkgname-$pkgver.deb::https://builds.parsec.app/package/parsec-linux.deb")
