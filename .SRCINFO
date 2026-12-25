@@ -1,6 +1,6 @@
 pkgbase = lib32-libxmlrpc
 	pkgdesc = XML-RPC for C and C++ (32-bit)
-	pkgver = 1.64.04
+	pkgver = 1.64.05
 	pkgrel = 1
 	url = https://xmlrpc-c.sourceforge.net/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = lib32-libxmlrpc
 	conflicts = lib32-xmlrpc-c
 	replaces = lib32-xmlrpc-c
 	options = !emptydirs
-	source = https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.04/xmlrpc-c-1.64.04.tgz
-	b2sums = 50d75deba12984bca300f189e85a18b96802c280f5551ae0b6408cc145abf46d5732e1ce0a2ef0d8bcd61f8ed61179e794022ae972441c2ed7229b987d0ea685
+	source = https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.05/xmlrpc-c-1.64.05.tgz
+	b2sums = 343b078959334157034931f0df8214176916a432ed7a3e026b5f9a857d029b76b273d5ae68caccb82649af84296ca61ec810cd9bd5a79337d4078f965ef97615
 
 pkgname = lib32-libxmlrpc
