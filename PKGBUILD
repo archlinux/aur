@@ -1,8 +1,8 @@
 # Maintainer: Đặng Trần Quang Minh <minh0608.dtqm@gmail.com>
 
 pkgname=wuwa-tappo-global-bin
-pkgver=1.0.4
-pkgrel=1
+pkgver=1.0.6_1
+pkgrel=2
 pkgdesc="Unofficial native Linux port of Wuwa Tappo (Global)"
 arch=('x86_64')
 url="https://github.com/mrunknown850/wuwa-tappo-linux"
@@ -11,24 +11,24 @@ depends=('webkit2gtk-4.1' 'gtk3' 'gtk-layer-shell' 'libappindicator-gtk3' 'hicol
 makedepends=('rust' 'nodejs' 'npm' '7zip')
 
 source=(
-  "project-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
-  "installer.exe::https://wutheringwaves-wuwatappo.kurogames-global.com/app/bcea8e4b-6805-407e-af8d-a45a26bc3727/WuwaTappo-global_${pkgver}_x64-setup.exe"
+  "project-${pkgver//_/-}.tar.gz::${url}/archive/refs/tags/${pkgver//_/-}.tar.gz"
+  "installer.exe::https://wutheringwaves-wuwatappo.kurogames-global.com/app/913ef0c2-3449-4d82-89cd-cd345f3e749b/WuwaTappo-global_1.0.6_x64-setup.exe"
 )
 sha256sums=(
-  '3cdcbe15d2d7887afbe5f90a1c2ead9702aae1a17ed1382f709a5ab094f54ee0'
-  '674d4932c1fa1818406246669d2ab4027a8f70dbca6f365755b23210678d7ff5'
+  'fe7267f4d260993f71f08ae8a0ffa9293b21f1caf1652761d4bfadc9e71db2ec'
+  'ed5ea0871b1fca6cc86d41d7fe7e1e85fc7083cb937873669d212754e65ad72c'
 )
 
 noextract=("installer.exe")
 
 options=('!lto')
 build() {
-  cd "$srcdir/wuwa-tappo-linux-${pkgver}"
+  cd "$srcdir/wuwa-tappo-linux-${pkgver//_/-}"
   ./build.sh "$srcdir/installer.exe"
 }
 
 package() {
-  cd "$srcdir/wuwa-tappo-linux-${pkgver}"
+  cd "$srcdir/wuwa-tappo-linux-${pkgver//_/-}"
 
   install -Dm644 LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
