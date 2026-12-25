@@ -2,8 +2,8 @@
 
 pkgname=halley-git
 _pkgname=halley
-pkgver=r1507.47f8333
-pkgrel=2
+pkgver=r2149.5b0379a
+pkgrel=1
 pkgdesc="Spatial Wayland compositor built around infinite workspace navigation"
 arch=('x86_64')
 url="https://github.com/saltnpepper97/halley"
@@ -14,7 +14,6 @@ depends=(
   'libinput'
   'seatd'
   'mesa'
-  'libdisplay-info'
   'libdrm'
 )
 makedepends=(
@@ -24,11 +23,10 @@ makedepends=(
   'pkgconf'
 )
 optdepends=(
-  'halley-lift: native search and action launcher'
   'xdg-desktop-portal-halley: native ScreenCast/Screenshot portal backend'
   'xorg-xwayland: X11 application support'
   'xdg-desktop-portal-gtk: fallback backend for common file/dialog portals'
-  'fuzzel: alternative launcher'
+  'fuzzel: the default launcher'
   'ghostty: terminal for the default-terminal binding'
   'kitty: terminal for the default-terminal binding'
   'foot: terminal for the default-terminal binding'
