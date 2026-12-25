@@ -1,0 +1,27 @@
+pkgbase = creative-live-motion
+	pkgdesc = Creative WebCam Live! Motion as a normal webcam, with pan and tilt
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/WunderWungiel/creative-live-motion
+	install = creative-live-motion.install
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = dbus
+	depends = python
+	depends = python-gobject
+	depends = python-pyqt6
+	depends = qt6-multimedia
+	depends = gstreamer
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gst-plugins-bad
+	depends = v4l2loopback-dkms
+	depends = v4l2loopback-utils
+	depends = systemd
+	optdepends = linux-headers: build v4l2loopback for the linux kernel
+	optdepends = linux-lts-headers: build v4l2loopback for the linux-lts kernel
+	optdepends = linux-zen-headers: build v4l2loopback for the linux-zen kernel
+	source = https://github.com/WunderWungiel/creative-live-motion/releases/download/v0.1.0/creative-live-motion-0.1.0.tar.gz
+	sha256sums = 829f10f537d2edcc07e09d53f4280aaca86f525bee1fe1e89395b75eb7c3bd9f
+
+pkgname = creative-live-motion
