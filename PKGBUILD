@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=stuff-git
 pkgver=r0
-pkgrel=3
+pkgrel=4
 pkgdesc='lightweight file manager'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/stuff'
@@ -29,7 +29,7 @@ pkgver() {
 
 build() {
 	cd "$srcdir/stuff" || return 1
-	just release
+	just build release
 }
 
 package() {
