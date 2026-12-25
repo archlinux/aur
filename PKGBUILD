@@ -2,14 +2,26 @@
 # Contributor: Eduardo Sánchez Muñoz
 
 pkgname=dsf2flac-git
-pkgver=r31.6b109cd
+pkgver=r42.320c57c
 pkgrel=2
 pkgdesc="Tool for converting DSF to FLAC files."
-arch=(x86_64 i686 pentium4 arm armv6h armv7h aarch64)
+arch=(x86_64 i686 pentium4 armv6h armv7h aarch64)
 url="https://github.com/hank/dsf2flac"
-license=(GPL2)
-depends=(glibc gcc-libs flac boost-libs taglib id3lib)
-makedepends=(git boost cmake)
+license=(GPL-2.0-or-later)
+depends=(
+    boost-libs
+    flac
+    glibc
+    id3lib
+    libgcc
+    libstdc++
+    taglib
+    )
+makedepends=(
+    boost
+    cmake
+    git
+    )
 source=("git+https://github.com/hank/dsf2flac.git")
 sha256sums=('SKIP')
 
@@ -24,13 +36,13 @@ prepare() {
 }
 
 build() {
-  cd "$srcdir/dsf2flac"
+  cd "dsf2flac"
   export LIBS=-lboost_timer
   ./configure --prefix=/usr
   make
 }
 
 package() {
-  cd "$srcdir/dsf2flac"
-  make install DESTDIR="$pkgdir"
+  cd "dsf2flac"
+  make DESTDIR="${pkgdir}" install
 }
