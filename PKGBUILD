@@ -1,7 +1,7 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=herdr-app-bin
 pkgver=0.1.21
-pkgrel=1
+pkgrel=2
 pkgdesc='Native desktop workspace for terminals and coding agents that keep running'
 url='https://herdr.dev'
 arch=(
@@ -12,9 +12,9 @@ license=(
     'Apache-2.0'
 )
 depends=(
-    'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
+    'libgcc'
     'libglvnd'
     'libxcb'
     'libxkbcommon'

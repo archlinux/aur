@@ -1,14 +1,14 @@
 pkgbase = herdr-app-bin
 	pkgdesc = Native desktop workspace for terminals and coding agents that keep running
 	pkgver = 0.1.21
-	pkgrel = 1
+	pkgrel = 2
 	url = https://herdr.dev
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libglvnd
 	depends = libxcb
 	depends = libxkbcommon
