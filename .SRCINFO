@@ -1,6 +1,6 @@
 pkgbase = aurynk
 	pkgdesc = Wirelessly connect, manage and control your Android devices
-	pkgver = 1.3.1
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://ishusinghse.github.io/aurynk
 	arch = any
@@ -8,6 +8,7 @@ pkgbase = aurynk
 	checkdepends = appstream-glib
 	checkdepends = desktop-file-utils
 	makedepends = meson
+	depends = android-tools
 	depends = gtk4
 	depends = libadwaita
 	depends = libayatana-appindicator
@@ -19,7 +20,7 @@ pkgbase = aurynk
 	depends = python-zeroconf
 	depends = scrcpy
 	depends = xdg-utils
-	source = aurynk-1.3.1.tar.gz::https://github.com/IshuSinghSE/aurynk/archive/refs/tags/v1.3.1.tar.gz
-	sha256sums = 9ffb00871539bd9b81a667b30e10be3834dc9121abc54235243915138ef0a6a4
+	source = aurynk-1.4.0.tar.gz::https://github.com/IshuSinghSE/aurynk/archive/refs/tags/v1.4.0.tar.gz
+	sha256sums = cf2b0f3a81752cdac39ec810595b16c4264fc9a21836ea9acff47240d08b1700
 
 pkgname = aurynk

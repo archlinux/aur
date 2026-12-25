@@ -1,12 +1,13 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=aurynk
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Wirelessly connect, manage and control your Android devices"
 arch=('any')
 url="https://ishusinghse.github.io/aurynk"
 license=('GPL-3.0-or-later')
 depends=(
+  'android-tools'
   'gtk4'
   'libadwaita'
   'libayatana-appindicator'
@@ -25,7 +26,7 @@ checkdepends=(
   'desktop-file-utils'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/IshuSinghSE/aurynk/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9ffb00871539bd9b81a667b30e10be3834dc9121abc54235243915138ef0a6a4')
+sha256sums=('cf2b0f3a81752cdac39ec810595b16c4264fc9a21836ea9acff47240d08b1700')
 
 build() {
   arch-meson "$pkgname-$pkgver" build
