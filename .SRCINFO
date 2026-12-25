@@ -1,0 +1,28 @@
+pkgbase = nativewarden-bin
+	pkgdesc = Unofficial client for Bitwarden and Vaultwarden: desktop app and nw command-line client (prebuilt)
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/hronro/nativewarden
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = gtk4
+	depends = libadwaita
+	depends = pango
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	optdepends = openssh: use the SSH keys in the vault with ssh
+	optdepends = xdg-desktop-portal: read an authenticator key from a QR code on the screen
+	provides = nativewarden=0.1.5
+	conflicts = nativewarden
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/hronro/nativewarden/releases/download/v0.1.5/nativewarden-0.1.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 5c12e6e2fa2a6b8b1f2bf417c7ece1f02a191ef70a50e66d932d0e4ecfa065cb
+	source_aarch64 = https://github.com/hronro/nativewarden/releases/download/v0.1.5/nativewarden-0.1.5-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 232a4f771de3398250a30dc7ed494dc02706c7ed7b6c0a89a41b9161ad448e6c
+
+pkgname = nativewarden-bin
