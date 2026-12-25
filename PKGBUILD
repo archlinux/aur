@@ -3,16 +3,14 @@
 pkgname=heaptrack-git
 _pkgname=heaptrack
 pkgver=1543.c8ed4c5
-pkgrel=1
+pkgrel=2
 pkgdesc="A heap memory profiler"
 arch=('x86_64')
 url="https://apps.kde.org/heaptrack/"
 license=('LGPL-2.1-or-later')
 depends=(boost-libs
-         gcc-libs
          glibc
          hicolor-icon-theme
-         kcolorscheme
          kconfig
          kconfigwidgets
          kcoreaddons
@@ -22,13 +20,14 @@ depends=(boost-libs
          kio
          kwidgetsaddons
          libelf
+         libgcc
+         libstdc++
          libunwind
          qt6-base
          qt6-svg
          rustc-demangle
          sh
          threadweaver
-         zstd
 )
 makedepends=(boost
              extra-cmake-modules
