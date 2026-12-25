@@ -3,12 +3,12 @@
 pkgname=openapoc-git
 _pkgname=openapoc
 pkgver=r4005.9d020e77
-pkgrel=2
+pkgrel=3
 pkgdesc='OpenApoc is an open-source re-implementation of the original X-COM: Apocalypse'
 arch=('x86_64')
 url='https://github.com/OpenApoc/OpenApoc'
 license=('GPL-3.0-only')
-depends=(libvorbis sdl2 libunwind libglvnd boost-libs glibc gcc-libs bash)
+depends=(libvorbis sdl2 libunwind libglvnd boost-libs glibc libgcc libstdc++ bash)
 makedepends=(git cmake base-devel boost)
 source=("${pkgname}::git+https://github.com/OpenApoc/OpenApoc.git")
 sha256sums=('SKIP')
