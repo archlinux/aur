@@ -2,7 +2,7 @@
 
 pkgname=flectar-mail-bin
 _pkgname=flectar-mail
-pkgver=0.1.0beta.1
+pkgver=0.1.0beta.2
 _tagver=$(sed -E 's/^([0-9.]+)([[:alpha:]])/\1-\2/' <<<"$pkgver")
 pkgrel=1
 pkgdesc='Native email client built with Rust and Slint'
@@ -22,7 +22,7 @@ _raw=https://raw.githubusercontent.com/flectar/mail/v$_tagver
 source=("$_pkgname-$pkgver.AppImage::$url/releases/download/v$_tagver/$_pkgname-$_tagver-linux-x64.AppImage"
         "com.flectar.mail-$pkgver.desktop::$_raw/resources/com.flectar.mail.desktop"
         "com.flectar.mail-$pkgver.svg::$_raw/resources/app-icon/flectar-mail-masked.svg")
-sha256sums=('482c7eb1af2ed98617dcd6e1926fea91daf2a69ffa5e169e64b0a45907a01f8f'
+sha256sums=('e1ab83252aafc7e35f6fe1ecfc611e2b825dd95a040dd630b4c30a94edaa1d63'
             '44aeea5bc6ad56378aa035af97c96eb5496a4d775233a6110d855bf16ed1a83c'
             'f0e0083d21e8648d367a47e61d762c7ffd84e27d857749a38b499b2cd47341cf')
 
