@@ -4,7 +4,7 @@ _name=livekit
 pkgname=python-$_name
 pkgver=1.4.0
 _livekit_ffi_ver=0.18.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python Real-time SDK for LiveKit."
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/livekit/python-sdks'
@@ -15,7 +15,7 @@ depends=('python'
          'python-aiofiles'
          'python-numpy'
          'glibc'
-         'gcc-libs')
+         'libgcc')
 makedepends=('python-setuptools'
              'python-wheel'
              'python-requests'

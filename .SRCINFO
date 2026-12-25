@@ -1,7 +1,7 @@
 pkgbase = python-livekit
 	pkgdesc = Python Real-time SDK for LiveKit.
 	pkgver = 1.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/livekit/python-sdks/tree/main/livekit-rtc
 	arch = x86_64
 	arch = aarch64
@@ -19,7 +19,7 @@ pkgbase = python-livekit
 	depends = python-aiofiles
 	depends = python-numpy
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	source = livekit-1.4.0.tar.gz::https://github.com/livekit/python-sdks/archive/refs/tags/rtc-v1.4.0.tar.gz
 	source = https://github.com/livekit/python-sdks/raw/refs/tags/rtc-v1.4.0/tests/rtc/fixtures/test_audio.wav
 	source = https://github.com/livekit/python-sdks/raw/refs/tags/rtc-v1.4.0/tests/rtc/fixtures/test_echo_capture.wav
