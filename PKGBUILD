@@ -2,8 +2,8 @@
 
 pkgname=openapoc-git
 _pkgname=openapoc
-pkgver=r4005.9d020e77
-pkgrel=3
+pkgver=r4247.f2c6c5e7
+pkgrel=1
 pkgdesc='OpenApoc is an open-source re-implementation of the original X-COM: Apocalypse'
 arch=('x86_64')
 url='https://github.com/OpenApoc/OpenApoc'
