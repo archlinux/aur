@@ -7,10 +7,10 @@ pkgdesc="订阅网页、RSS和Podcast，具备急速的阅读体验，"
 arch=(x86_64 aarch64)
 url="http://irreader.fatecore.com/"
 license=('PRIVATE')
-depends=(electron39-bin bash gcc-libs glibc)
+depends=(electron44 bash gcc-libs glibc)
 makedepends=(asar npm)
 options=(!emptydirs)
-source=("http://download.fatecore.com/irreader/irreader-$pkgver.zip"
+source=("https://download.fatecore.com/irreader/irreader-$pkgver.zip"
 	$pkgname.desktop)
 source_x86_64=("https://github.com/TryGhost/node-sqlite3/releases/download/v$_sqlite3/sqlite3-v$_sqlite3-napi-v6-linux-x64.tar.gz"
 	"https://github.com/TryGhost/node-sqlite3/releases/download/v$_sqlite3/sqlite3-v$_sqlite3-napi-v3-linux-x64.tar.gz")
@@ -52,7 +52,7 @@ package() {
 	cp -a app $pkgdir/opt/$pkgname/
 	printf "#!/bin/bash
 set -eux -o pipefail
-ELECTRON_ENABLE_LOGGING=1 exec electron39 /opt/$pkgname/app \"\$@\"
+ELECTRON_ENABLE_LOGGING=1 exec electron44 /opt/$pkgname/app \"\$@\"
 " | install -Dm755 /dev/stdin $pkgdir/usr/bin/$pkgname
 	install -Dm644 $pkgname.desktop -t "$pkgdir"/usr/share/applications/
 	find $pkgdir -type f -name "*.py" -printf "removed %p\n" -delete
