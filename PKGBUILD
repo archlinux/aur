@@ -1,7 +1,7 @@
 # Maintainer: Shadowbee <shadowbee dot contact at proton dot me>
 # Old Maintainer: Andersmmg <andersmmg at duck dot com>
 pkgname=hyprmod
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Native GTK4/libadwaita settings app for Hyprland"
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=(
 )
 optdepends=()
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/BlueManCZ/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('958da9d94e0ed9a0ebc348bcf0479fa4cb8604945ddf00410fb6920c8768bbf1')
+sha256sums=('4ad7fc7ceeb44a5374d83381f7e483c7d35ca029b2f514d7f3226d3947ed8f4f')
 
 build() {
     cd "${pkgname}-${pkgver}"
