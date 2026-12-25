@@ -3,7 +3,7 @@
 _pkgname=helixnotes
 pkgname=${_pkgname}-bin
 pkgver=1.3.9
-pkgrel=1
+pkgrel=2
 pkgdesc='A local, open-source Markdown note-taking app. No cloud, no account, no telemetry. (deb version)'
 arch=('x86_64')
 url='https://gitlab.com/ArkHost/HelixNotes'
@@ -15,7 +15,7 @@ depends=(
     'glib2'
     'cairo'
     'gdk-pixbuf2'
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'libsecret'
     'libdrm'
