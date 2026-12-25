@@ -2,9 +2,9 @@
 
 pkgname=shuvarie-bin
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 epoch=
-pkgdesc="Blazingly fast AI coding TUI for chivalrous people (Binary)"
+pkgdesc="sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183')"
 arch=("x86_64" "aarch64")
 url="https://github.com/shuvarie/shuvarie"
 license=('MIT')
