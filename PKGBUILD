@@ -4,32 +4,22 @@
 # Maintainer: Solomon Choina <shlomochoina@gmail.com
 pkgname=('pidgin-hg') #'libpurple-hg' 'finch-hg')
 _hgname=pidgin
-pkgver=3.r43421.c0f91f524e49
+pkgver=3.r43860.b9e8642172a1
 pkgrel=1
-provides=("pidgin" "libpurple" "finch")
-conflicts=("pidgin" "libpurple" "finch")
+provides=("pidgin" "libpurple")
+conflicts=("pidgin" "libpurple")
 pkgdesc="Multi-protocol instant messaging client. Latest mercurial build."
 arch=('i686' 'x86_64')
 url="http://pidgin.im/"
 license=('GPL')
-depends=('enchant' 'gplugin' 'gmime3' 'qt5-base'
-  'talkatu-hg' 'libgnt3-hg' 'meanwhile' 'farstream'
-   'libsasl' 'libidn' 'nss' 'kwallet5' 'hasl-hg'
-   'libgnome-keyring' 'startup-notification' 'gtkspell'
-   'libxss' 'libsm' 'dbus-glib' 'json-glib' 'libadwaita'
-   'birb-hg' 'xeme-hg' 'seagull-hg' 'ibis-hg')
+depends=('glib2' 'gtk4' 'libadwaita' 'gtksourceview5' 'libspelling'
+         'gplugin' 'birb-hg' 'hasl-hg' 'ibis-hg' 'seagull-hg'
+         'gstreamer' 'gst-plugins-base-libs' 'json-glib' 'libsoup3'
+         'pango' 'qrencode' 'libsecret')
 optdepends=(
-    'ca-certificates: SSL CA certificates'
-    'python-dbus: for purple-remote and purple-url-handler'
-    'tk: Tcl/Tk scripting support'
-    'aspell: for spelling correction')
-makedepends=('mercurial' 'tk' "gobject-introspection" 'ca-certificates' 'intltool'
-             'tk' 'ca-certificates' 'intltool' 'networkmanager'
-             'startup-notification' 'gtkspell' 'libxss' 'libsm'
-             'hicolor-icon-theme' 'dbus-glib' 'json-glib' 'vala'
-             'farstream' 'libsasl' 'gtk-doc' 'nss' 'cmake'
-             'libgnome-keyring' 'gi-docgen')
-makedepends+=('libx11' 'meson')
+    'ca-certificates: SSL CA certificates')
+makedepends=('mercurial' 'meson' 'ninja' 'gobject-introspection' 'gi-docgen'
+             'gettext' 'libx11' 'clang' 'lld' 'glib2-devel')
 options=('!libtool')
 source=('pidgin::hg+https://keep.imfreedom.org/pidgin/pidgin#branch=default')
 sha256sums=('SKIP')
@@ -45,7 +35,6 @@ build() {
    export CXX=clang++
    export CC_LD=lld
    arch-meson pidgin build \
-     -Dkwallet=enabled \
      -Dlibsecret=enabled \
      -Ddoc=true \
      -Dunity-integration=disabled
@@ -58,4 +47,3 @@ package(){
   DESTDIR=$pkgdir ninja -C build install
 
 }
-
