@@ -3,7 +3,7 @@
 pkgbase=openixcli-bin
 pkgname=openixcli-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 arch=('x86_64')
 _name=${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu
@@ -26,7 +26,7 @@ pkgdesc="Open Source CLI Tools for Flash Allwinner Firmware to Devices"
 license=('MIT')
 url="https://github.com/YuzukiTsuru/OpenixCLI"
 source=("${url}/releases/download/v${pkgver}/${_name}.deb")
-sha256sums=('ce70ff611eee808b07ce4b98d0a50256570dff5963fee42106a78c0321c31805')
+sha256sums=('2c976aef16e1a4d478e2926f662c0f6d1be5f6b9e735b45e409da33c548f645d')
 # noextract=()
 
 # prepare() {
