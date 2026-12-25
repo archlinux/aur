@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=sftool
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="A command-line utility for SiFli SoC serial tool."
 arch=($CARCH)
@@ -32,7 +32,7 @@ backup=()
 options=(!lto !debug)
 install=
 source=("${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('947e3e51a69d53e7eb36d6d64384a55dde3a4d2c08c43fa6976d363fa872959e')
+sha256sums=('074cc22a2eb1f12e5aea54d053efa2a73aa87cdb102fd30f1f5c8f44fe4c5643')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
