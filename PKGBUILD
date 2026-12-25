@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-all-nightly
-pkgver=20261224_nextpnr_0.11.1_229_g08f929de
+pkgver=20261225_nextpnr_0.11.1_230_g8ea7f133
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - ice40, ecp5, machxo2, nexus, and generic"
@@ -38,7 +38,7 @@ provides=(
 	"nextpnr-nexus=$(cut -d _ -f 3 <<< "${pkgver}")"
 )
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=08f929de"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=8ea7f133"
 )
 sha256sums=(
 	"SKIP"
