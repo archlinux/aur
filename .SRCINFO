@@ -1,0 +1,21 @@
+pkgbase = hypr-recover-git
+	pkgdesc = Recover Hyprland from safe mode after a crash and restart crashed apps (git version)
+	pkgver = 0.1.0_r1_g286e41e
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/hypr-recover
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = hyprland
+	depends = libgcc
+	optdepends = libnotify: desktop notification when something could not be recovered
+	optdepends = uwsm: start apps in systemd units of their own
+	provides = hypr-recover
+	conflicts = hypr-recover
+	options = !debug
+	source = hypr-recover::git+https://github.com/TheElevatedOne/hypr-recover.git
+	sha256sums = SKIP
+
+pkgname = hypr-recover-git
