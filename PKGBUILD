@@ -19,7 +19,7 @@ depends=(fontconfig
   knotifications
   kparts
   kwindowsystem
-  layer-shell-qt
+  'layer-shell-qt>=6.6'
   libglvnd
   libpng
   libxcb
@@ -38,7 +38,7 @@ makedepends=(cmake
   ninja
   qt6-tools
   zvm)
-optdepends=('kio-extras: image previews'
+optdepends=('kio-extras: previews of more file formats'
   'qt6-wayland: native Wayland platform plugin')
 # Qhostty installs the Ghostty terminfo, shell integration, themes and
 # syntax files itself, at the same paths as the Ghostty packages.

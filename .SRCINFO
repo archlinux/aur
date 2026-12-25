@@ -24,7 +24,7 @@ pkgbase = qhostty-git
 	depends = knotifications
 	depends = kparts
 	depends = kwindowsystem
-	depends = layer-shell-qt
+	depends = layer-shell-qt>=6.6
 	depends = libglvnd
 	depends = libpng
 	depends = libxcb
@@ -37,7 +37,7 @@ pkgbase = qhostty-git
 	depends = qt6-multimedia
 	depends = wayland
 	depends = zlib
-	optdepends = kio-extras: image previews
+	optdepends = kio-extras: previews of more file formats
 	optdepends = qt6-wayland: native Wayland platform plugin
 	provides = qhostty
 	provides = ghostty-terminfo
