@@ -1,20 +1,20 @@
 # Maintainer: huochenghai <huochenghai@gmail.com>
 pkgname="alma-desktop-bin"
-pkgver=0.4.3040
+pkgver=0.4.3046
 pkgrel=1
 pkgdesc="A beautiful desktop application that unifies your AI experience. Seamlessly switch between OpenAI, Anthropic, Google Gemini, and custom providers."
 arch=("x86_64" "aarch64")
 url="https://alma.now"
 _github_url="https://github.com/yetone/alma-releases"
 makedepends=("libarchive")
-depends=(libxcomposite nss libxdamage nodejs libxfixes libxext gcc-libs pango expat cairo vulkan-icd-loader nspr libxcb dbus glibc gtk3 libx11 bash at-spi2-core mesa alsa-lib glib2 libxrandr hicolor-icon-theme python libcups libxkbcommon systemd-libs java-runtime)
+depends=(libxcomposite nss libxdamage nodejs libxfixes libxext libgcc libstdc++ libgomp pango expat cairo vulkan-icd-loader nspr libxcb dbus glibc gtk3 libx11 bash at-spi2-core mesa alsa-lib glib2 libxrandr hicolor-icon-theme python libcups libxkbcommon systemd-libs java-runtime)
 provides=("alma=${pkgver}")
 conflicts=(alma-appimage)
 license=("LicenseRef-custom")
 source_x86_64=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-amd64.deb")
 source_aarch64=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-arm64.deb")
-sha256sums_x86_64=('9e655aa0b1cf2fdbd526ffafb52c9d311dc6213a9f451f7e534fbaf06999d999')
-sha256sums_aarch64=('2e623a38c07b1a925beb6e015cefa79f660ca7ba4a88a2f6e7786c23bd3bd771')
+sha256sums_x86_64=('9422dfa36d965066a82473814ce2e9015006c0542f6e557a7b04d6341d29e98c')
+sha256sums_aarch64=('9521c3927511e9d85b411f58c524def29fa08fa24b300500bea91f85ce3f7aa5')
 
 prepare() {
         local deb_arch deb member
