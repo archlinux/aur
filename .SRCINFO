@@ -1,7 +1,7 @@
 pkgbase = bibavpn-desktop-bin
 	pkgdesc = BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket
 	pkgver = 1.7.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Eljaja/BibaVPN
 	arch = x86_64
 	license = MIT
@@ -13,6 +13,8 @@ pkgbase = bibavpn-desktop-bin
 	depends = glib2
 	depends = gstreamer
 	depends = libayatana-appindicator
+	depends = libgcc
+	depends = libstdc++
 	provides = bibavpn-desktop
 	conflicts = bibavpn-desktop
 	options = !debug

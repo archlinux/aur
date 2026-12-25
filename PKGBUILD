@@ -2,12 +2,13 @@
 
 pkgname=bibavpn-desktop-bin
 pkgver=1.7.6
-pkgrel=1
+pkgrel=2
 pkgdesc="BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket"
 arch=('x86_64')
 url="https://github.com/Eljaja/BibaVPN"
 license=('MIT')
-depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'gdk-pixbuf2' 'cairo' 'glib2' 'gstreamer' 'libayatana-appindicator')
+depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'gdk-pixbuf2' 'cairo' 'glib2' 'gstreamer' 'libayatana-appindicator'
+         'libgcc' 'libstdc++')
 provides=('bibavpn-desktop')
 conflicts=('bibavpn-desktop')
 # The binary ships with its symbol tables upstream; makepkg's strip removes 3.2 MiB of
