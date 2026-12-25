@@ -1,12 +1,12 @@
 pkgbase = wttrbar-bin
 	pkgdesc = Weather indicator for Waybar
 	pkgver = 0.15.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bjesus/wttrbar
 	arch = x86_64
 	license = MIT
 	depends = openssl
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = wttrbar
 	conflicts = wttrbar

@@ -1,12 +1,12 @@
 # Maintainer: Bardiya
 pkgname=wttrbar-bin
 pkgver=0.15.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Weather indicator for Waybar"
 arch=('x86_64')
 url="https://github.com/bjesus/wttrbar"
 license=('MIT')
-depends=('openssl' 'gcc-libs' 'glibc')
+depends=('openssl' 'libgcc' 'glibc')
 provides=('wttrbar')
 conflicts=('wttrbar' 'wttrbar-git')
 source_x86_64=(
