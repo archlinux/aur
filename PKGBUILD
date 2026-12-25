@@ -1,21 +1,21 @@
 # Maintainer: Marvin Zhang <marvin.beeblebrox@gmail.com>
 pkgname=z85-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A base64-compatible Z85 CLI tool written in Rust (pre-built binary)"
-arch=(x86_64 aarch64)
+arch=('x86_64' 'aarch64')
 url="https://github.com/nirvam/z85"
-license=(MIT)
-depends=(gcc-libs)
-provides=(z85)
-conflicts=(z85)
-options=(!debug)
+license=('MIT')
+depends=('glibc' 'libgcc')
+provides=('z85')
+conflicts=('z85')
+options=('!debug')
 
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/z85-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/z85-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=(30753e714e7312ab51b8c2c879f2bd6d45639f377addf490e41328635d02007f)
-sha256sums_aarch64=(fb05eb4af24384a1c11b691c2cb76b4a1fc20d7ec4a75ae87ee78a81a3c5648c)
+sha256sums_x86_64=('6dae1c613bc1b9b05b41253fba30502a28e93e96da2d8ce14439bce0fb939758')
+sha256sums_aarch64=('315bafc933bd60ccfd75bcd40d9a17370e42674cd3be007309b0cc2ac04e6d35')
 
 package() {
   install -Dm755 "$srcdir/z85" "$pkgdir/usr/bin/z85"
