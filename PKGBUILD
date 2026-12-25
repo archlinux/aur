@@ -2,7 +2,7 @@
 
 pkgname=python-mineru-vl-utils
 _name=mineru_vl_utils
-pkgver=2.1.1
+pkgver=2.1.2
 pkgrel=1
 pkgdesc='Utilities for MinerU vision-language models'
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/m/mineru_vl_utils/mineru_vl_utils-${pkgver}.tar.gz")
-sha512sums=('d5e8c72b21228c9ca40bb684d0a91ff71a9502b28de7ef6fe3ff9f1a6939791bce4cd53a6956b2738cedd329fc3b1376153ac580410261fd29fda50ea585ffc7')
+sha512sums=('de475d51fa183cfea6a09ba524c2584ab7fd87782bb991b372f5964c00d20646ead0398088c75eb468132f288994cb209e073d151c012c40103205595e53dfb0')
 
 build() {
   cd "${_name}-${pkgver}"
