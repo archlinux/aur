@@ -2,12 +2,12 @@
 
 pkgname=sway-scratch
 pkgver=0.2.1
-pkgrel=2
+pkgrel=3
 pkgdesc='Automatically starting named scratchpads for sway'
 arch=('x86_64')
 url='https://github.com/aokellermann/sway-scratch'
 license=('MIT')
-depends=(glibc gcc-libs)
+depends=(glibc libgcc)
 makedepends=(git cargo)
 optdepends=('sway: sway support'
             'i3-wm: i3 support')
