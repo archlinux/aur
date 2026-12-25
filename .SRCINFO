@@ -17,6 +17,6 @@ pkgbase = pgadmin4-server
 	source = pgadmin4-server-9.20-x86_64.deb::https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/noble/dists/pgadmin4/main/binary-amd64/pgadmin4-server_9.20-1.noble_amd64.deb
 	source = requirements-9.20.txt::https://raw.githubusercontent.com/pgadmin-org/pgadmin4/refs/tags/REL-9_20/requirements.txt
 	sha256sums = 468fead6288efdb07debee81c2d1686a6ac2827cebe694eade75f0469fda2ea8
-	sha256sums = c06a2e89776158160f3ad9decd63c0c194c5185d148cb3022445c58c8e9e3706
+	sha256sums = a4927028b94ac02664c1184c70f9c13e3f155d7a7c164f4ff9e7c117635abcbf
 
 pkgname = pgadmin4-server
