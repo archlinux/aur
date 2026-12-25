@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=openapv
-pkgver=1.1.3.0
+pkgver=1.1.4.0
 pkgrel=1
 pkgdesc='The reference implementation of the APV codec'
 arch=('x86_64')
@@ -10,10 +10,9 @@ license=('BSD-3-Clause')
 depends=('glibc')
 makedepends=('cmake')
 source=("https://github.com/AcademySoftwareFoundation/openapv/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('38f841ce44e80c40b682a5323b4f3ebc6e339b6071965bc1c705a17d46ab2fc8')
+sha256sums=('77ce3bf07f067926ca039596cd3d08b84cd3e114f05bde31a1c6e4e7fd729453')
 
 build() {
-    CFLAGS+=' -ffat-lto-objects'
     cmake -B build -S "${pkgname}-${pkgver}" \
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
