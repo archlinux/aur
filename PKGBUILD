@@ -1,12 +1,12 @@
 # Maintainer: John Ettedgui <git@johne.rojalabs.com>
 pkgname=pkgds
 pkgver=0.1.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Real on-disk usage per installed Arch Linux package"
 arch=('x86_64' 'aarch64')
 url="https://github.com/John-Gee/pkgds"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs')
+depends=('libgcc')
 # `cargo` is provided by rust; `clang` (libclang) is needed by bindgen, a
 # build-dependency of btrfs-uapi/btrfs-disk.
 makedepends=('cargo' 'clang')
