@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
-# Maintainer: Christian Hesse <mail@eworm.de>
-# Maintainer: Robin Candau <antiz@archlinux.org>
-# Contribtor: David Rankin <drankinatty@gmail.com>
+# Maintainer: David Rankin <drankinatty@gmail.com>
+# Contributor: Christian Hesse <mail@eworm.de>
+# Contributor: Robin Candau <antiz@archlinux.org>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: TingPing <tingping@tingping.se>
 
