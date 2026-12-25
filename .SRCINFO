@@ -1,6 +1,6 @@
 pkgbase = askgit-bin
 	pkgdesc = Query local Git history with SQL
-	pkgver = 1.3.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/patrickdevivo/askgit
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = askgit-bin
 	provides = askgit
 	conflicts = askgit
 	options = !strip
-	source_x86_64 = askgit-x86_64-1.3.0.tgz::https://github.com/patrickdevivo/askgit/releases/download/v1.3.0/askgit-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = c152283d3bd44a62a757c5224ca8227e519c23b3937b5a0e2966c4927c649dd4
-	source_aarch64 = askgit-aarch64-1.3.0.tgz::https://github.com/patrickdevivo/askgit/releases/download/v1.3.0/askgit-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1d0ba5a5bbd2db2944f7a4417e22076c80452ca666090633a8f548c2d3c95359
+	source_x86_64 = askgit-x86_64-1.4.0.tgz::https://github.com/patrickdevivo/askgit/releases/download/v1.4.0/askgit-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ac0204fe906563842ee50dbcfa41a6ebfc2b8bd3a74119a1d0e68e506c6fc71c
+	source_aarch64 = askgit-aarch64-1.4.0.tgz::https://github.com/patrickdevivo/askgit/releases/download/v1.4.0/askgit-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9c776f4ab1043c3807da0c108c741cc359ac132dbf3dfa8ff62f3e21739add2f
 
 pkgname = askgit-bin
