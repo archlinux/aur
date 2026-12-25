@@ -2,12 +2,12 @@
 
 pkgname=numnum-bin
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A text editor that does math - units, currencies and percentages in plain language"
 arch=('x86_64')
 url="https://github.com/rudrabhoj/numnum"
 license=('GPL-2.0-only')
-depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'gcc-libs')
+depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'libgcc')
 options=('!strip' '!lto' '!debug')
 provides=('numnum')
 conflicts=('numnum')
