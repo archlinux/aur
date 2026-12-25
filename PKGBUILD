@@ -30,6 +30,7 @@ source=("${pkgname}-${pkgver}.AppImage::https://releases.bootstrapstudio.io/${pk
 b2sums=('f3352e998419339159a5f0a127e33f4945de523b01c1531a6cebfbeae0085453508a830076c849e9d1da4a39e35e64a479c7a8f514fdffc8e50f22780cced742')
 
 prepare() {
+	rm -rf -- "${srcdir:?}/squashfs-root"
 	chmod +x "${pkgname}-${pkgver}.AppImage"
 	./"${pkgname}-${pkgver}.AppImage" --appimage-extract &> /dev/null
 	sed -i 's|^Exec=.*|Exec=bootstrap-studio %U|' squashfs-root/bstudio.desktop
