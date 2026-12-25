@@ -1,0 +1,27 @@
+pkgbase = purrbox
+	pkgdesc = Lightweight on-device voice dictation built on tinyasr (Wayland/X11)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/meowrch/purrbox
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = rust
+	makedepends = pkgconf
+	makedepends = gcc
+	depends = gtk3
+	depends = gtk-layer-shell
+	depends = pipewire-audio
+	depends = ffmpeg
+	depends = libnotify
+	depends = wl-clipboard
+	optdepends = wtype: вставка текста и live typing на Wayland
+	optdepends = xdotool: вставка текста и live typing на X11 (bspwm)
+	optdepends = xclip: буфер обмена на X11
+	optdepends = hyprland: отправка Ctrl+V через hyprctl
+	optdepends = pawlette: цвета капсулы из темы рабочего стола
+	options = !debug
+	source = https://github.com/meowrch/purrbox/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = a2c71ab6ce0a81b412ee63d3f395ac5b9bfd362509253ff8830894c6605b01dd
+
+pkgname = purrbox
