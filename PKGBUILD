@@ -1,7 +1,7 @@
 # Maintainer: Christoph Brill <aur@christophbrill.de>
 
 pkgname=safe-c
-pkgver=0.5.27
+pkgver=0.5.29
 pkgrel=1
 pkgdesc='C and C++ with compile-time memory safety checks (safecc, safec++), built from source'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ conflicts=("$pkgname-bin")
 options=('!lto' '!debug' 'staticlibs')
 _tag="$pkgname-v$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/safe-c-project/safe-c/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('fe957d1f63f6bdaac888876be4f834eb85387c5a57aa8e11ffb1492d908cffbd')
+sha256sums=('f4108b6b4a41ff3cb65be738f3e073c4176b0c340768b1f5786c2b0e4bd5cb71')
 
 # Mirrors the Linux job of .github/workflows/safe-c.yml upstream, so the result
 # has the same layout as the official release package. The release package is
