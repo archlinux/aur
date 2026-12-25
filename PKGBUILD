@@ -6,7 +6,7 @@ _appname=rosier
 pkgname=${_gitname}-bin
 pkgdesc="Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once"
 
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,11 +33,11 @@ source=("${_pkgsrc}-checksums.txt::${url}/releases/download/${_gitversion}/check
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_pkgsrc}-${arch[0]}.deb::${url}/releases/download/${_gitversion}/${_pkgsrc}-${_barch[0]}.deb")
 source_aarch64=("${_pkgsrc}-${arch[1]}.deb::${url}/releases/download/${_gitversion}/${_pkgsrc}-${_barch[1]}.deb")
-sha256sums=('d96ae04cc5c737c563dc0b629ec9e9ddf9a2d643368469c167f55b8ed56f9807'
-            '91e05e8b2385c12084f2558784ee020054ed07dffdb9c21899883c0f455d25fc'
+sha256sums=('42ffd231299ccfa08f473f1ab3e4c15c1a61a60cefc373bfea46985761f212d9'
+            'bdab6996de3a070196851e7a72d4954234a95d01925d09973bbea63c45aa14fa'
             '1c0888d8434e8fa196f577b2ee2d6bdc6ed7fed58b2f8ed980505c302b72cd8b')
-sha256sums_x86_64=('8843bee84157d57e6df3d9c3a11472bc56536f0a4712a7d7c9ba59fc3e46aa5c')
-sha256sums_aarch64=('703de22a955f3724cb933dfa04d2f5b580fe06f7b45bd46e8a8e98f641c5c91c')
+sha256sums_x86_64=('66b142c50e51ff0be7ca6dae61ace08a3023230df44496454bf724f9f069155d')
+sha256sums_aarch64=('64d05b11ef3d0868519d381d3b254e4990457f78fe088e6f025d5d50c79e8336')
 
 
 verify() {
