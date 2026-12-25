@@ -1,6 +1,6 @@
 # Maintainer: lemonxah <lemonxah@gmail.com>
 pkgname=zestpen
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="Stream your desktop to an Android tablet and use it as a drawing tablet"
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=('drawing-tablet')
 conflicts=('drawing-tablet')
 replaces=('drawing-tablet')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('ca3f8521f3d94eb39c1b78ddbec4cef09173f68364489dac24f4d72ee025857c')
+sha256sums=('f2323abc16ee88a137f7397024fe53958a12cafda0970b7ef6739d75f83e00ae')
 
 prepare() {
     cd "zestpen-$pkgver"
