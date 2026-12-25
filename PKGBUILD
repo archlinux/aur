@@ -13,7 +13,7 @@ optdepends=(
   'clang: build C/C++ projects with Clang'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dexoron-dev/dcr/archive/refs/tags/v0.10.1.tar.gz")
-sha256sums=('53fe051adf8055d14a20794eec4e3d273332ac5102c749d7e12f0bdd9b5e31b8')
+sha256sums=('04e957f1ff1244dcb9eed32663218b2a26df11e8aa265bc05292d642dd69f688')
 
 build() {
   cd "$srcdir/$pkgname-0.10.1"
