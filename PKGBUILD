@@ -32,7 +32,7 @@ b2sums=('f3352e998419339159a5f0a127e33f4945de523b01c1531a6cebfbeae0085453508a830
 prepare() {
 	rm -rf -- "${srcdir:?}/squashfs-root"
 	chmod +x "${pkgname}-${pkgver}.AppImage"
-	./"${pkgname}-${pkgver}.AppImage" --appimage-extract &> /dev/null
+	./"${pkgname}-${pkgver}.AppImage" --appimage-extract > /dev/null
 	sed -i 's|^Exec=.*|Exec=bootstrap-studio %U|' squashfs-root/bstudio.desktop
 }
 
