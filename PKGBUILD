@@ -1,8 +1,8 @@
 # Maintainer: Hans-Nikolai Viessmann <hans AT viess DOT mn>
 
 pkgname=brother-mfc-l3740cdw
-pkgver=3.5.1_1
-pkgrel=2
+pkgver=3.5.2_0
+pkgrel=1
 pkgdesc="LPR and CUPS driver for the Brother MFC-L3740CDW"
 arch=('x86_64')
 url="https://support.brother.com/g/b/producttop.aspx?c=eu_ot&lang=en&prod=mfcl3740cdw_eu"
@@ -12,7 +12,7 @@ optdepends=('brscan4: scanner support')
 options=('!debug')
 _pkgfilename="mfcl3740cdwpdrv-${pkgver/_/-}.i386.deb"
 source=("https://download.brother.com/welcome/dlf105760/${_pkgfilename}")
-sha256sums=('df07a84388c927d8767c89b42c2c96f7263c76fb86112236ebf8ac7668730596')
+sha256sums=('c5341a123f3a77fb313fdc3bf65bc3918add1aa4d3eb96138e18d5f4226a235e')
 
 package(){
     tar -xaf "${srcdir}/data.tar.gz" -C "${pkgdir}/"
