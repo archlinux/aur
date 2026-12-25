@@ -3,12 +3,12 @@
 _name=fastuuid
 pkgname=python-$_name
 pkgver=0.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python bindings to Rust's UUID library."
 arch=(any)
 url="https://github.com/fastuuid/fastuuid"
 license=('BSD-3-Clause')
-depends=('python' 'glibc' 'gcc-libs')
+depends=('python' 'glibc' 'libgcc')
 makedepends=('python-maturin' 'python-build' 'python-installer' 'python-wheel')
 checkdepends=('python-hypothesis' 'python-pytest' 'python-pytest-benchmark' 'python-pytest' 'python-uuid7')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
