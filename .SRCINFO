@@ -1,6 +1,6 @@
 pkgbase = rudesktop
 	pkgdesc = Ru-Desktop client for home use
-	pkgver = 3.1.280
+	pkgver = 3.1.498
 	pkgrel = 1
 	url = https://rudesktop.ru/downloads/
 	install = rudesktop.install
@@ -24,7 +24,7 @@ pkgbase = rudesktop
 	depends = python-xlib
 	depends = libpulse
 	options = !debug
-	source = https://rudesktop.ru/download/rudesktop-3.1.280-x86_64.pkg.tar.zst
-	sha256sums = a7f673bfced53f229bd75bcc63f84941aefaef5b89606153249d441805eff4a3
+	source = https://rudesktop.ru/download/rudesktop-3.1.498-x86_64.pkg.tar.zst
+	sha256sums = db988e38f6ba5df79c4c3742a5b2dd776fd0de314790ff5fa2bd9d050ea5cf2e
 
 pkgname = rudesktop
