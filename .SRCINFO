@@ -1,6 +1,6 @@
 pkgbase = swiftify-git
 	pkgdesc = A Spotify player for Wayland, in Material 3 after end4 (git master)
-	pkgver = 0.25.1.r3.g6be2eb0
+	pkgver = 0.27.0.r0.gbf9fffb
 	pkgrel = 1
 	url = https://github.com/swiftify-org/swiftify
 	arch = x86_64

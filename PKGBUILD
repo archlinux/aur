@@ -1,6 +1,6 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
 pkgname=swiftify-git
-pkgver=0.25.1.r3.g6be2eb0
+pkgver=0.27.0.r0.gbf9fffb
 pkgrel=1
 pkgdesc="A Spotify player for Wayland, in Material 3 after end4 (git master)"
 arch=('x86_64' 'aarch64')
