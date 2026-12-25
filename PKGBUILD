@@ -1,6 +1,6 @@
 # Maintainer: Nastem <pengsteam16@gmail.com>
 pkgname=netdiskgo-bin
-pkgver=0.20.0
+pkgver=0.20.1
 pkgrel=1
 pkgdesc='Native desktop client for Baidu Netdisk and Quark Drive'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("netdiskgo-$pkgver-NOTICE::https://raw.githubusercontent.com/pengstem/Ne
 source_x86_64=("$_repo/releases/download/v$pkgver/netdiskgo-$pkgver-linux-amd64.tar.gz")
 source_aarch64=("$_repo/releases/download/v$pkgver/netdiskgo-$pkgver-linux-arm64.tar.gz")
 sha256sums=('ff78c7fcff06c568ccd6c061eea7a3bea13f03672feb33687857e476e92f065f')
-sha256sums_x86_64=('e22f46f6fc406734b44f598d8ffb248c7c3ecc1e78f8bda419221d6f781e2279')
-sha256sums_aarch64=('9081445a1a30bfb080869568b8a69905f4a08d792e59b89d320c9e1256aa2732')
+sha256sums_x86_64=('19f09eda44c3908885f026079b7b6e6cfd7422cb0476847c15d5392c51d562f4')
+sha256sums_aarch64=('a21db7459a351af6572596f7c85ef65dd94a905f6f5df6552681c5247cf157a6')
 
 package() {
     install -Dm755 netdiskgo "$pkgdir/usr/bin/netdiskgo"
