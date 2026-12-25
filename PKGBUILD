@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-applet-vigil
 pkgver=0.1.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Screen wake-lock applet for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-applet-vigil'
@@ -10,9 +10,9 @@ license=('MPL-2.0')
 options=('!lto')
 depends=(
   'cosmic-panel'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
 )
 makedepends=(
