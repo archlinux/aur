@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=netsukuku-rs
-pkgver=0.1.9 # renovate: datasource=github-tags depName=M0Rf30/netsukuku-rs
+pkgver=0.1.10 # renovate: datasource=github-tags depName=M0Rf30/netsukuku-rs
 pkgrel=1
 pkgdesc="Rust reimplementation of the Netsukuku mesh routing protocol: QSPN v2, Hooking, Coordinator, PeerServices, ANDNA"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ options=(!lto)
 # beside the code that decides what they must contain (capability set, config error text), so this
 # package installs those rather than carrying copies that can drift.
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('cb852975588afaac1b909a861d4ff09a783719b52e42ed038bbf755873eeaa85')
+sha256sums=('45f7597668048c9b647341565bcdea7bde01c67e98383c1331bf4179a91aebe0')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
