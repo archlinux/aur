@@ -1,7 +1,7 @@
 # Maintainer: Sam M
 
 pkgname=xur
-pkgver=0.1.16
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='The Xur programming language, plus xur-stub for injecting .xur scripts into processes (prebuilt release)'
 arch=('x86_64')
