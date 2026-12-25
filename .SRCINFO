@@ -1,6 +1,6 @@
 pkgbase = rediwm
 	pkgdesc = Independent Wayland desktop environment written in Zig
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/oxydizer/rediwm
 	arch = x86_64
@@ -67,7 +67,7 @@ pkgbase = rediwm
 	backup = etc/pam.d/rediwm-greeter
 	backup = etc/pam.d/rediwm-dm
 	backup = etc/pam.d/rediwm-dm-autologin
-	source = rediwm-0.4.2.tar.gz::https://github.com/oxydizer/rediwm/archive/refs/tags/v0.4.2.tar.gz
-	sha256sums = 5752c43c0cf61765b5b3786691fe08f796730603dfea9bac22bb7e2b6d8b8c4f
+	source = rediwm-0.4.3.tar.gz::https://github.com/oxydizer/rediwm/archive/refs/tags/v0.4.3.tar.gz
+	sha256sums = 518b4ed1c48b2b5602bcfe68e13705bfeb1296d550b03a248f652afe2ba65c0d
 
 pkgname = rediwm
