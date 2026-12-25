@@ -3,7 +3,7 @@
 # Contributor: Jack Chen <redchenjs@live.com>
 
 pkgname=motrix-bin
-pkgver=2.5.2
+pkgver=2.7.2
 pkgrel=1
 
 pkgdesc="A full-featured download manager (binary version)"
@@ -24,8 +24,8 @@ changelog="changelog.md"
 
 source=("LICENSE::https://raw.githubusercontent.com/agalwood/Motrix/v${pkgver}/LICENSE")
 sha256sums=('f3bf2a4fd9eef124016cd77d742cddb36642c76ebc245ab97493e4e299ae06e3')
-sha256sums_x86_64=('18120fe740c1ff1442b18a3e453ac776e2adf13d6562426978b4a10cd32ecc3f')
-sha256sums_aarch64=('53e15496ddd4f8a6d635c22168764e4582f12da5be91633024553d053450715f')
+sha256sums_x86_64=('05e8afaf3011b2b3a2737dd0e6b49d9945d8cda49e419e837a66968a1dc78d09')
+sha256sums_aarch64=('a10e6a646b862fdd4261f954c7b47d0441bb2f13f063653b1943706f6b9acc02')
 
 source_x86_64=("https://github.com/agalwood/Motrix/releases/download/v${pkgver}/Motrix-${pkgver}-x64.pacman")
 source_aarch64=("https://github.com/agalwood/Motrix/releases/download/v${pkgver}/Motrix-${pkgver}-aarch64.pacman")

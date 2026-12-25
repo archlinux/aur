@@ -1,60 +1,36 @@
-# Name: v2.5.2 
-### URL: https://github.com/agalwood/Motrix/releases/tag/v2.5.2
-### published at '2026-12-02T17:30:16Z' by github-actions[bot]
----
-# Motrix 2.5.2
+# Motrix 2.7.2
 
-English | [简体中文](https://github.com/agalwood/Motrix/blob/main/docs/release-notes/2.5.2.zh-CN.md)
+English | [简体中文](https://github.com/agalwood/Motrix/blob/v2.7.2/docs/release-notes/2.7.2.zh-CN.md)
 
-## Changes since 2.5.1
+## Changes since 2.7.1
 
-- **Windows engine probes (#2595):** Retry transient aria2 launch failures with bounded backoff. Preserve Windows loader status codes in notifications and diagnostic reports so persistent startup failures are easier to identify.
-- **DNS refresh after network changes (#2595):** Refresh the running aria2 engine’s stale DNS entries before adding, resuming or retrying downloads when interfaces, resolvers or the route change, including TUN interfaces. The heartbeat also checks for changes. The effective resolver choice and certificate verification remain intact.
-- **Video tool setup (#2594):** Check whether yt-dlp is ready before showing a video preview. New Task offers setup instructions and an Open settings action when the tool is missing or disabled; a failed tool check can be retried from the form.
-- **Media preferences (#2594):** Open settings scrolls to and focuses Media tools. Quality/subtitle selection, its optional 60-second timeout, and the default format are grouped under yt-dlp Advanced options on Desktop and Server. Existing saved preferences are retained; all 26 locales and both guides are updated.
+- **Download history** now shows one stopped download per GID after a restart. The bundled [aria2 1.37.0-motrix.29](https://github.com/motrixapp/aria2/releases/tag/v1.37.0-motrix.29) filters duplicates before pagination and keeps both stopped counters in sync with the visible list. Existing SQLite history records stay intact.
+- **Removing failed HTTP downloads** also clears a matching transfer that the engine restored in a paused state. This works when keeping partial files, deleting them or clearing failed tasks in bulk. Motrix checks that the transfer belongs to the task before removing it.
+- **Plugins** read saved settings at runtime on Desktop and Server. Unset fields use the defaults in the plugin manifest.
+- **Motrix Web** fits phone screens and closes the navigation drawer when you switch pages.
+- **fnOS** now explains how to enable browser extensions and when pairing is available. Extensions are off by default. In the Motrix app settings in fnOS, enable extension connections, enter the extension and Motrix Web URLs, save and restart Motrix.
+- **Dependency updates** include Electron 45.8.2, Vite 8.4.5, ws 8.23.4 and fixes for forms, interface components and translations. The JSON-RPC dependency stays at 9.0.3.
 
-The bundled engine remains aria2 1.37.0-motrix.27. Dependency versions are unchanged from 2.5.1, including vscode-jsonrpc 9.0.3 and the minimatch 11.0.8 security fixes.
+## Upgrade and installation
 
-## Media setup
+**Back up your profile and downloads before upgrading.** The engine continues to use SQLite schema 6. Keep your pre-upgrade database backup if you may need to return to an older engine. For Motrix v1, follow the [migration guide](https://github.com/agalwood/Motrix/blob/v2.7.2/docs/legacy-migration.md).
 
-The yt-dlp extractor is opt-in and requires a working yt-dlp installation. Server users install it on the server or in its container. The macOS in-app installer requires CPython 3.11 or later; full YouTube support also needs a supported JavaScript runtime such as Deno. FFmpeg is needed to merge separate tracks. See the [media download guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/ytdlp-media-downloads.md) for supported installers, setup and privacy boundaries.
+Desktop builds support macOS 13 or later, Windows 10 or later and Linux on x64 and ARM64. Official macOS packages require signing and notarization. Windows NSIS installers and ZIP archives are unsigned and may trigger SmartScreen. Download them from the official release.
 
-## Upgrade compatibility
+Both the stable (`latest*.yml`) and beta (`beta*.yml`) update feeds receive 2.7.2. Snap rolls out through edge, candidate and stable. Flatpak bundles and Native Host companions are separate downloads.
 
-**Back up your profile and download files before upgrading.** The bundled engine
-uses SQLite **schema 6**. When upgrading an older engine database, retain its
-complete pre-upgrade backup; older engines cannot open schema 6. Stop all engines
-before restoring a verified backup to a separate path for a downgrade. Do not
-reset or delete the upgraded database as a substitute for recovery.
+Server images are `docker.io/motrixapp/motrix-server:2.7.2` and `ghcr.io/agalwood/motrix-server:2.7.2`. After runtime verification on both architectures, the `2.7`, `2`, `stable` and `latest` aliases advance to the verified digest. See the [Docker Server guide](https://github.com/agalwood/Motrix/blob/v2.7.2/docs/docker-server.md).
 
-Users migrating from Motrix v1 should follow the
-[migration guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/legacy-migration.md)
-and retain the original profile and engine database backups.
-
-## Downloads and updates
-
-Desktop packages support macOS 13 or later, Windows 10 or later, and Linux, with
-native x64 and ARM64 builds. No 32-bit desktop packages are provided. Official
-macOS packages require signing and notarization. Windows NSIS installers and ZIP
-archives are unsigned and may trigger SmartScreen; use official Release downloads.
-
-Stable publication updates both `latest*.yml` and `beta*.yml` feeds to 2.5.2.
-Flatpak bundles and Native Host companions remain separate downloads. Snap
-availability requires verified Store publication to edge and promotion of the
-same amd64/arm64 revisions through candidate to stable.
-
-Server images use `docker.io/motrixapp/motrix-server:2.5.2` and
-`ghcr.io/agalwood/motrix-server:2.5.2`. After public multi-platform runtime
-verification, `2.5`, `2`, `stable`, and `latest` advance to the same verified digest.
-See the [Docker Server guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/docker-server.md).
-
-[Full changelog](https://github.com/agalwood/Motrix/compare/v2.5.1...v2.5.2)
+[Full changelog](https://github.com/agalwood/Motrix/compare/v2.7.1...v2.7.2)
 
 
 ## What's Changed
-* fix(media): check video tools before showing download previews by @agalwood in https://github.com/agalwood/Motrix/pull/2594
-* fix(engine): improve Windows probe recovery and refresh stale aria2 DNS by @agalwood in https://github.com/agalwood/Motrix/pull/2595
-* chore(release): prepare 2.5.2 by @agalwood in https://github.com/agalwood/Motrix/pull/2596
+* fix(plugin): read saved settings and manifest defaults at runtime by @agalwood in https://github.com/agalwood/Motrix/pull/2654
+* fix(web): respect phone widths and close the drawer on navigation by @agalwood in https://github.com/agalwood/Motrix/pull/2656
+* fix(fnos): explain extension pairing setup and availability by @agalwood in https://github.com/agalwood/Motrix/pull/2657
+* fix(tasks): retire restored http transfers before deletion by @agalwood in https://github.com/agalwood/Motrix/pull/2658
+* fix(engine): bundle aria2 motrix.29 for consistent stopped history by @agalwood in https://github.com/agalwood/Motrix/pull/2661
+* chore(release): prepare 2.7.2 with dependency updates by @agalwood in https://github.com/agalwood/Motrix/pull/2664
 
 
-**Full Changelog**: https://github.com/agalwood/Motrix/compare/v2.5.1...v2.5.2
+**Full Changelog**: https://github.com/agalwood/Motrix/compare/v2.7.1...v2.7.2
