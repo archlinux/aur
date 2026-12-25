@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com>
 
 pkgname=blud-bin
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Unofficial native app for T3 Code: every coding agent side by side, on a strip or a canvas'
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=('blud')
 conflicts=('blud')
 options=('!debug' '!strip')
 source=("$url/releases/download/v$pkgver/blud-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('b1fab9e8c966f5de76b60d080355d0eeb7e9572e7883be59d4f6c3d6d230a235')
+sha256sums=('4606c409545c48e6dc4d82ded1a5c95dfb30a350860ffac2621a0933b1bc6290')
 
 package() {
   cd "blud-$pkgver-linux-x86_64"
