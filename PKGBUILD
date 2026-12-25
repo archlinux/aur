@@ -3,7 +3,7 @@
 
 pkgname=volta
 pkgver=2.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="The Hassle-Free JavaScript Tool Manager"
 arch=('x86_64')
 url="https://volta.sh/"
@@ -11,8 +11,8 @@ license=('BSD-2-Clause')
 provides=('volta')
 conflicts=('volta-bin')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
   )
 makedepends=(
   'cargo'

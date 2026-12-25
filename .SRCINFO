@@ -1,13 +1,13 @@
 pkgbase = volta
 	pkgdesc = The Hassle-Free JavaScript Tool Manager
 	pkgver = 2.0.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://volta.sh/
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = volta
 	conflicts = volta-bin
 	options = !lto
