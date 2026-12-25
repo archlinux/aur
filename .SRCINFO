@@ -1,6 +1,6 @@
 pkgbase = purple-bin
-	pkgdesc = Terminal SSH manager with provider sync, tunnels, file transfer and containers
-	pkgver = 3.40.1
+	pkgdesc = Terminal SSH manager with provider sync, tunnels, containers and an MCP server
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/erickochen/purple
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = purple-bin
 	conflicts = purple
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/erickochen/purple/refs/tags/v3.40.1/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/erickochen/purple/refs/tags/v4.0.0/LICENSE
 	sha256sums = 7ffe3e49f530418a8e37f4546534f20ddbd1109a5a3e3b2ae7fde09d27dae1dc
-	source_x86_64 = purple-3.40.1-bin.tar.gz::https://github.com/erickochen/purple/releases/download/v3.40.1/purple-3.40.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 7238968b2f3d6f8a7443e5e7b6773ef11ebc2c225f6378ed87df674844214200
-	source_aarch64 = purple-3.40.1-bin.tar.gz::https://github.com/erickochen/purple/releases/download/v3.40.1/purple-3.40.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = bb5bc639b434b92e411c6cb15a95c9cad23c50a190a3aed08d911b9c85bfb892
+	source_x86_64 = purple-4.0.0-bin.tar.gz::https://github.com/erickochen/purple/releases/download/v4.0.0/purple-4.0.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5bead10120763b3f23efc45666202a9906a5e1df12596cfd998362bd0a2758ea
+	source_aarch64 = purple-4.0.0-bin.tar.gz::https://github.com/erickochen/purple/releases/download/v4.0.0/purple-4.0.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e85d2b088de8ab3833f396ea8dd4ea8c558be90096c7885fdee67a9fae7198f7
 
 pkgname = purple-bin
