@@ -1,5 +1,5 @@
 pkgbase = python-cirq
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/quantumlib/Cirq
 	arch = any
@@ -40,8 +40,8 @@ pkgbase = python-cirq
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	source = Cirq::git+https://github.com/quantumlib/Cirq#tag=v1.7.0
-	b2sums = a7c141cb9b528db5344311aba97054767def5710402e9a8e347246a953b8542f525878b4a82a3acb0429fd273a9b7284ba00a89ece286731b231735ea6b728b5
+	source = Cirq::git+https://github.com/quantumlib/Cirq#tag=v1.8.0
+	b2sums = 9742366047a03d34d2350659b7b3dc7df99f5576dec5df94aa3c8180e0f483403baef8237747cdb57c8164f97445510195e04dd638e7be238e867ce026258f58
 
 pkgname = python-cirq
 	pkgdesc = A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits
@@ -58,6 +58,7 @@ pkgname = python-cirq-aqt
 	depends = python-requests
 
 pkgname = python-cirq-core
+	pkgdesc = A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits
 	depends = python
 	depends = python-attrs
 	depends = python-duet
@@ -89,4 +90,4 @@ pkgname = python-cirq-pasqal
 	depends = python-requests
 
 pkgname = python-cirq-web
-	pkgdesc = Cirq module to support browser-based 3D visualization tools
+	pkgdesc = Cirq module to support browser-based 3D visualization tools (DEPRECATED)

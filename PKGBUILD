@@ -13,7 +13,7 @@ pkgname=(
     python-cirq
     ${_packages[@]}
 )
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 arch=(any)
 url=https://github.com/quantumlib/Cirq
@@ -59,7 +59,7 @@ checkdepends=(
     texlive-pictures
 )
 source=($_name::git+https://github.com/quantumlib/Cirq#tag=v$pkgver)
-b2sums=('a7c141cb9b528db5344311aba97054767def5710402e9a8e347246a953b8542f525878b4a82a3acb0429fd273a9b7284ba00a89ece286731b231735ea6b728b5')
+b2sums=('9742366047a03d34d2350659b7b3dc7df99f5576dec5df94aa3c8180e0f483403baef8237747cdb57c8164f97445510195e04dd638e7be238e867ce026258f58')
 
 build() {
     cd $_name
@@ -71,9 +71,10 @@ build() {
 }
 
 check() {
-    local python_version=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
+    python -m venv --system-site-packages test-env
+
     for _package in ${_packages[@]}; do
-        python -m installer --destdir="$srcdir"/test_dir $_name/${_package:7}/dist/*.whl
+        test-env/bin/python -m installer $_name/${_package:7}/dist/*.whl
     done
 
     # Tests are included in the source code directories
@@ -81,8 +82,7 @@ check() {
         cd "$srcdir/$_name/${_package:7}"
         echo "Testing $PWD"
         echo "Running: pytest -v $_package"
-        PYTHONPATH="$srcdir/test_dir/usr/lib/python$python_version/site-packages" \
-        pytest -o addopts="" -k "not test_json_test_data_coverage and not test_json_and_repr_data"
+        "$srcdir"/test-env/bin/python -P -m pytest -o addopts="" -k "not test_json_test_data_coverage and not test_json_and_repr_data"
     done
 }
 
@@ -103,6 +103,7 @@ package_python-cirq-aqt() {
 }
 
 package_python-cirq-core() {
+    pkgdesc="A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits"
     depends+=(
         python-attrs
         python-duet
@@ -150,7 +151,7 @@ package_python-cirq-pasqal() {
 }
 
 package_python-cirq-web() {
-    pkgdesc="Cirq module to support browser-based 3D visualization tools"
+    pkgdesc="Cirq module to support browser-based 3D visualization tools (DEPRECATED)"
     cd $_name/cirq-web
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
