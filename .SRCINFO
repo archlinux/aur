@@ -1,6 +1,6 @@
 pkgbase = unglorious-bin
 	pkgdesc = Settings for the GMMK PRO keyboard: lighting, keys, macros and profiles
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/DrSkyfaR/unglorious
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = unglorious-bin
 	depends = qt6-declarative>=6.12
 	depends = qt6-svg
 	optdepends = xdg-desktop-portal: file dialogs of the desktop
-	provides = unglorious=0.1.1
+	provides = unglorious=0.2.0
 	conflicts = unglorious
 	options = !strip
 	options = !debug
-	source = https://github.com/DrSkyfaR/unglorious/releases/download/v0.1.1/unglorious-0.1.1-x86_64.tar.zst
-	sha256sums = 921a488289a47a352a3bac2fc689283d28fc6ea03317b360a3e2072b7c04e800
+	source = https://github.com/DrSkyfaR/unglorious/releases/download/v0.2.0/unglorious-0.2.0-x86_64.tar.zst
+	sha256sums = 3f85216074ab6060223da63f270860143494c1f2e14a901b781c2214a31dc53c
 
 pkgname = unglorious-bin

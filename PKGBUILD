@@ -1,6 +1,6 @@
 # Maintainer: SkyfaR
 pkgname=unglorious-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Settings for the GMMK PRO keyboard: lighting, keys, macros and profiles'
 arch=(x86_64)
@@ -13,7 +13,7 @@ conflicts=(unglorious)
 # Already stripped, so there is nothing for a debug package.
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/unglorious-$pkgver-x86_64.tar.zst")
-sha256sums=('921a488289a47a352a3bac2fc689283d28fc6ea03317b360a3e2072b7c04e800')
+sha256sums=('3f85216074ab6060223da63f270860143494c1f2e14a901b781c2214a31dc53c')
 
 package() {
     cp -r usr "$pkgdir/"
