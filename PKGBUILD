@@ -2,14 +2,14 @@
 
 pkgname=meltype-chimera-git
 pkgver=r6153.cd2f0a2c
-pkgrel=2
+pkgrel=3
 pkgdesc='A Japanese input method forked from Meltype'
 arch=('x86_64' 'aarch64')
 url='https://github.com/akku1139/Meltype-Chimera'
 license=('GPL-3.0-or-later')
-# NativeAOT and Mozc
+# NativeAOT and Mozc (libgcc, libstdc++)
 # fontconfig: Setting app (Avalonia)
-depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'python' 'python-gobject' 'fontconfig'
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib' 'icu' 'python' 'python-gobject' 'fontconfig'
          'libx11' 'libice' 'libsm' 'libxcursor' 'libxext' 'libxfixes' 'libxi' 'libxrandr')
 # dotnet-sdk:
 # clang, zlib: NativeAOT, Mozc
