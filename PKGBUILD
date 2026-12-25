@@ -3,13 +3,13 @@
 
 pkgname=obs-advanced-scene-switcher
 pkgver=1.37.2
-pkgrel=1
+pkgrel=2
 pkgdesc="An automated scene switcher for OBS Studio"
 arch=(x86_64 aarch64)
 url="https://obsproject.com/forum/resources/advanced-scene-switcher.395/"
 license=(GPL-2.0-or-later)
 depends=(
-  'obs-studio>=31.1.1' glibc gcc-libs alsa-lib jack leptonica procps-ng
+  'obs-studio>=31.1.1' glibc libgcc libstdc++ alsa-lib jack leptonica procps-ng
   libx11 opencv qt6-base tesseract paho-mqtt-cpp paho-mqtt-c libusb openssl
   'whisper-cpp>=1.9.5'
 )
