@@ -10,7 +10,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=autotrace-git
-pkgver=0.31.11.r1.g22faea6
+pkgver=0.50.0.r6.gbb99f44
 pkgrel=1
 pkgdesc='A program for converting bitmap to vector graphics (git version)'
 arch=('x86_64')
@@ -22,7 +22,8 @@ depends=(
     'imagemagick'
     'libgcc'
     'libpng'
-    'pstoedit')
+    'pstoedit'
+    'zlib')
 makedepends=(
     'git'
     'intltool')
