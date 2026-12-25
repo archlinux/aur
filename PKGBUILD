@@ -15,9 +15,9 @@
 # `git archive` tarball the Release workflow attaches), so the package is
 # versioned, owned by pacman, and reproducible from a fixed source.
 pkgname=odytty
-pkgver=0.17.6
-pkgrel=2
-pkgdesc="GPU-rendered Rust terminal emulator with an Odyssey visual identity"
+pkgver=0.17.7
+pkgrel=1
+pkgdesc="GPU-rendered terminal with a retro look, 145 themes and in-app settings"
 arch=('x86_64')
 url="https://github.com/ghreprimand/odytty"
 license=('GPL-3.0-only')
@@ -28,7 +28,7 @@ makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ghreprimand/odytty/releases/download/v$pkgver/odytty-$pkgver.tar.gz")
 # Replaced with the real checksum by `updpkgsums` before each AUR publish.
-sha256sums=('770120e62bd8744134e975c3143f32a6843ef404e7c3cf77bfaec9a174240a6c')
+sha256sums=('3c9fbdc3aebd2ec14429f76ceec216dafba41b3098bdd5ad57063aed257fbd7c')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -53,6 +53,8 @@ package() {
         "$pkgdir/usr/share/metainfo/io.unfinished_works.odytty.metainfo.xml"
     install -d "$pkgdir/usr/share/icons"
     cp -a dist/icons/hicolor "$pkgdir/usr/share/icons/"
+    # Tells the update notice how this copy was installed.
+    printf 'aur\n' | install -Dm644 /dev/stdin "$pkgdir/usr/share/odytty/install-method"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 docs/install.md "$pkgdir/usr/share/doc/$pkgname/install.md"
     install -Dm644 NOTICE "$pkgdir/usr/share/doc/$pkgname/NOTICE"

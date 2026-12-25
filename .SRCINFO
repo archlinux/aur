@@ -1,7 +1,7 @@
 pkgbase = odytty
-	pkgdesc = GPU-rendered Rust terminal emulator with an Odyssey visual identity
-	pkgver = 0.17.6
-	pkgrel = 2
+	pkgdesc = GPU-rendered terminal with a retro look, 145 themes and in-app settings
+	pkgver = 0.17.7
+	pkgrel = 1
 	url = https://github.com/ghreprimand/odytty
 	arch = x86_64
 	license = GPL-3.0-only
@@ -13,7 +13,7 @@ pkgbase = odytty
 	depends = libxkbcommon-x11
 	depends = hicolor-icon-theme
 	options = !lto
-	source = odytty-0.17.6.tar.gz::https://github.com/ghreprimand/odytty/releases/download/v0.17.6/odytty-0.17.6.tar.gz
-	sha256sums = 770120e62bd8744134e975c3143f32a6843ef404e7c3cf77bfaec9a174240a6c
+	source = odytty-0.17.7.tar.gz::https://github.com/ghreprimand/odytty/releases/download/v0.17.7/odytty-0.17.7.tar.gz
+	sha256sums = 3c9fbdc3aebd2ec14429f76ceec216dafba41b3098bdd5ad57063aed257fbd7c
 
 pkgname = odytty
