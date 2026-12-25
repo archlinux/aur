@@ -33,7 +33,7 @@
 # the selected variants and cannot fill the _vt_assets_<arch> tables.
 pkgname=voxtype-bin
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Push-to-talk voice-to-text for Linux (pre-built binaries)"
 arch=('x86_64' 'aarch64')
 url="https://voxtype.io"
@@ -41,8 +41,9 @@ license=('MIT')
 depends=(
     'alsa-lib'
     'curl'
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
 )
 # The GGUF worker beside the vulkan and every x86_64 ONNX binary is built with
 # Vulkan and links libvulkan.so.1, so it cannot start without the loader, even
