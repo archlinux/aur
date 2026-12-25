@@ -5,6 +5,7 @@ pkgbase = velero-manager
 	url = https://github.com/mrtoadie/go-velero-manager
 	arch = x86_64
 	arch = aarch64
+	groups = kube-tools
 	license = MIT
 	makedepends = go
 	source = velero-manager-0.3.0.tar.gz::https://github.com/mrtoadie/go-velero-manager/archive/refs/tags/v0.3.0.tar.gz
