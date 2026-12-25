@@ -1,0 +1,5 @@
+[elastiflow-flow-collector-bin]
+# The S3 bucket can't be listed; Docker Hub tags follow the same versions
+source = "container"
+container = "elastiflow/flow-collector"
+include_regex = '[0-9]+\.[0-9]+\.[0-9]+'

@@ -1,8 +1,8 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=elastiflow-flow-collector-bin
-pkgver=7.22.0
-pkgrel=3
+pkgver=7.28.0
+pkgrel=1
 pkgdesc="ElastiFlow NetObserv Flow Collector (official binaries)"
 arch=('x86_64')
 url="https://elastiflow.com/"
@@ -27,13 +27,11 @@ source=(
 	'tmpfiles.conf'
 	'LICENSE'
 )
-sha256sums=(
-	'22fa7e974afc50dab4b74dfea036a881ecc73289fd8f6d54a1cd5b1258f1e37c'
-	'9b66832123e37d6056b8866b45218876fbd6b96f7bf35ea4ce47084d2e590797'
-	'84c34fecf0338c2ef5c2e811775c4416b9e65852f381f60f3ab1844bb1c7ee34'
-	'd306ee2460d05a061c7a407d2ede67dbbf7dfe6bff2c0c388c4d1c6d5cd031d0'
-	'a087896a0e3751735cfbce17a3b4a6280abb14aa68c77602501e1d9d0f40f34b'
-)
+sha256sums=('62b74cdcad690d1d4a36c8c6b1fa6443ecffbe251695afe54f51f1a3782e6aaa'
+            'SKIP'
+            '84c34fecf0338c2ef5c2e811775c4416b9e65852f381f60f3ab1844bb1c7ee34'
+            'd306ee2460d05a061c7a407d2ede67dbbf7dfe6bff2c0c388c4d1c6d5cd031d0'
+            'a087896a0e3751735cfbce17a3b4a6280abb14aa68c77602501e1d9d0f40f34b')
 validpgpkeys=('6A2E26EFDE24AA7A634A442ED5C0572E5D212F6B')
 
 prepare() {
