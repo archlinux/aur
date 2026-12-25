@@ -10,6 +10,7 @@ license=('custom')
 depends=('dbus' 'expat' 'gcc-libs' 'glibc' 'libbsd' 'libice' 'libpng'
          'libpulse' 'libsm' 'libtiff' 'libx11' 'libxcb' 'libxext'
          'libxi' 'libxkbfile' 'nspr' 'nss' 'util-linux-libs' 'zlib')
+options=('!strip' '!debug')
 install="${pkgname}.install"
 source=('https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip'
         "${pkgname}.sh"
