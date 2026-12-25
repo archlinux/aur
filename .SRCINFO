@@ -1,0 +1,26 @@
+pkgbase = sanpedro-bin
+	pkgdesc = Self-governing libkrun microVM jails for agents, corporate stacks, and isolated work. Pre-compiled.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/daemonp/sanpedro
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libkrun
+	depends = shadow
+	depends = podman
+	optdepends = passt: full L3 guest networking, VPNs, WireGuard, and Cloudflare WARP
+	optdepends = waypipe: fallback Wayland forwarding when cross-domain GPU display is unavailable
+	optdepends = btrfs-progs: instant CoW rootfs snapshots and zstd recompression
+	optdepends = libnotify: guest-to-host desktop notifications and YubiKey FIDO2 touch prompts
+	optdepends = openssh: connect to jails via sanpedro <jail> ssh
+	optdepends = git: build custom microVM kernel via sanpedro kernel build
+	provides = sanpedro
+	conflicts = sanpedro
+	conflicts = sanpedro-debug
+	options = !debug
+	source_x86_64 = https://github.com/daemonp/sanpedro/releases/download/v0.1.0/sanpedro_0.1.0_x86_64.tar.gz
+	sha256sums_x86_64 = 4f858896f53a85c154c5a7e5e2edd27eb75e5b8af1714c1bf62abd4ce34baacd
+
+pkgname = sanpedro-bin
