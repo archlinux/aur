@@ -2,12 +2,12 @@
 
 pkgname=llvm14
 pkgver=14.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc='LLVM and Clang 14 built from source with a shared libLLVM'
 arch=('x86_64')
 url='https://llvm.org/'
 license=('Apache-2.0 WITH LLVM-exception')
-depends=('glibc' 'gcc-libs' 'libgcc' 'zlib' 'libxml2' 'libffi' 'ncurses' 'z3' 'libedit'
+depends=('glibc' 'libstdc++' 'libgcc' 'zlib' 'libxml2' 'libffi' 'ncurses' 'z3' 'libedit'
          'libpfm' 'python' 'python-yaml' 'python-pygments' 'perl')
 makedepends=('clang' 'cmake' 'ninja')
 provides=("llvm14=$pkgver" "clang14=$pkgver")

@@ -1,7 +1,7 @@
 pkgbase = llvm14
 	pkgdesc = LLVM and Clang 14 built from source with a shared libLLVM
 	pkgver = 14.0.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://llvm.org/
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
@@ -9,7 +9,7 @@ pkgbase = llvm14
 	makedepends = cmake
 	makedepends = ninja
 	depends = glibc
-	depends = gcc-libs
+	depends = libstdc++
 	depends = libgcc
 	depends = zlib
 	depends = libxml2
