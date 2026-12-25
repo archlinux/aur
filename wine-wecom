@@ -57,7 +57,7 @@ prepare_prefix() {
 }
 
 set_environment() {
-  # Our shim (screen sharing, window corners) links libX11; Wine's private build of it has to be the one that is loaded.
+  # Our shim (screen sharing) links libX11; Wine's private build of it has to be the one that is loaded.
   export LD_PRELOAD="$lib/libwecomshare.so:$lib/wine/lib/libX11.so.6"
   export WINEDLLOVERRIDES='winemenubuilder.exe='
   # FreeType draws Source Han Sans too thin at small sizes.

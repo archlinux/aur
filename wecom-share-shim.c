@@ -4,7 +4,6 @@
 #define _GNU_SOURCE
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
-#include <X11/extensions/shape.h>
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -169,107 +168,4 @@ int XCopyArea(Display *d, Drawable src, Drawable dst, GC gc, int sx, int sy, uns
         }
     }
     return real(d, src, dst, gc, sx, sy, w, h, dx, dy);
-}
-
-static int in_meeting(void)
-{
-    static int v = -1;
-    if (v < 0) {  // Wine sets the Windows command line after startup, so look when first needed
-        char buf[4096];
-        int fd = open("/proc/self/cmdline", O_RDONLY | O_CLOEXEC);
-        ssize_t n = fd >= 0 ? read(fd, buf, sizeof buf) : 0;
-        if (fd >= 0) close(fd);
-        v = in_wine && n > 0 && memmem(buf, n, "wemeet.dll", 10) != NULL;
-    }
-    return v;
-}
-
-// Remember the windows whose input shape we emptied; returns whether w was one of them. Do not hold the
-// lock across Xlib calls: Wine reads the screen with the display locked, and the two would deadlock.
-static int mark_emptied(Window w, int empty)
-{
-    static Window emptied[16];
-    static unsigned next;
-    unsigned i = 0;
-    pthread_mutex_lock(&lock);
-    while (i < 16 && emptied[i] != w) i++;
-    if (empty && i == 16) emptied[next++ % 16] = w;
-    if (!empty && i < 16) emptied[i] = None;
-    pthread_mutex_unlock(&lock);
-    return i < 16;
-}
-
-void watch_strip(unsigned long body, unsigned long strip, int width, int height);  // wecom-caption.c
-
-// Wine 12 with the patches in patches/ draws WeCom's title bar in a window of its own above the body, but does not
-// give it the body's rounded corners, so both top corners show stale white pixels. Copy the body's shape to the
-// title bar's clip shape, which Wine does not use. Undo it once the body is a plain rectangle again: a leftover
-// clip would cut off the window buttons after maximizing.
-static void clip_caption(Display *d, Window w)
-{
-    Window root, frame, *kids = NULL;
-    XWindowAttributes a[8];
-    unsigned n = 0, i, j, k;
-    if (!XQueryTree(d, w, &root, &frame, &kids, &n)) return;
-    if (kids) XFree(kids);
-    kids = NULL;
-    if (frame == root || !XQueryTree(d, frame, &root, &root, &kids, &n)) return;
-    if (n > 8) n = 8;
-    for (i = 0; i < n; i++)
-        if (!XGetWindowAttributes(d, kids[i], &a[i])) a[i].height = 0;
-    for (i = 0; i < n; i++) {
-        // Wine can replace the window of the body. The old one stays below for a while, unmapped and maybe with another size.
-        for (j = n, k = 0; k < n; k++)
-            if (a[i].height && a[i].depth == 32 && a[k].height >= 3 * a[i].height && a[i].x == a[k].x && a[i].y == a[k].y &&
-                (j == n || a[k].map_state != IsUnmapped)) j = k;
-        if (j < n) {
-            int shaped, clipped, x, y;
-            unsigned cx, cy;
-            if (!XShapeQueryExtents(d, kids[j], &shaped, &x, &y, &cx, &cy, &clipped, &x, &y, &cx, &cy)) continue;
-            if (shaped) XShapeCombineShape(d, kids[i], ShapeClip, 0, 0, kids[j], ShapeBounding, ShapeSet);
-            else XShapeCombineMask(d, kids[i], ShapeClip, 0, 0, None, ShapeSet);
-            watch_strip(kids[j], kids[i], a[i].width, a[i].height);
-        }
-    }
-    if (kids) XFree(kids);
-}
-
-static Display *gdi;  // the connection Wine draws with; it ignores errors from vanished windows there, but not elsewhere
-
-// Wine sets the shape of the body on the drawing connection or on the one of the window's thread. Either can come last.
-static void shape_changed(Display *d, Window w)
-{
-    if (!in_wine || !gdi) return;
-    if (d != gdi) XSync(d, False);
-    clip_caption(gdi, w);
-}
-
-// Xwayland (seen on 24.1.15 and 26.1.0) loses the contents of a window whose bounding shape is emptied
-// and set again, which left the sharing toolbar mostly blank. Wine empties the shape of fully
-// transparent windows only to make them click-through, so empty the input shape instead.
-void XShapeCombineRectangles(Display *d, Window w, int kind, int xo, int yo, XRectangle *r, int n, int op, int ord)
-{
-    static __typeof__(&XShapeCombineRectangles) real;
-    XWindowAttributes a;
-    if (!real) real = (__typeof__(real))dlsym(RTLD_NEXT, "XShapeCombineRectangles");
-    if (kind == ShapeBounding && op == ShapeSet && in_meeting()) {
-        if (n > 0) {
-            if (mark_emptied(w, 0)) XShapeCombineMask(d, w, ShapeInput, 0, 0, None, ShapeSet);
-        } else if (XGetWindowAttributes(d, w, &a) && a.depth == 32) {
-            mark_emptied(w, 1);
-            kind = ShapeInput;
-        }
-    }
-    real(d, w, kind, xo, yo, r, n, op, ord);
-    if (kind == ShapeBounding) shape_changed(d, w);
-}
-
-void XShapeCombineMask(Display *d, Window w, int kind, int xo, int yo, Pixmap src, int op)
-{
-    static __typeof__(&XShapeCombineMask) real;
-    if (!real) real = (__typeof__(real))dlsym(RTLD_NEXT, "XShapeCombineMask");
-    real(d, w, kind, xo, yo, src, op);
-    if (kind != ShapeBounding) return;
-    if (in_wine && src) gdi = d;  // Wine draws masks on this connection only
-    shape_changed(d, w);
 }
