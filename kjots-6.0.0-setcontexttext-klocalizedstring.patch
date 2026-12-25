@@ -1,0 +1,65 @@
+--- a/src/noteshared/standardnoteactionmanager.cpp
++++ b/src/noteshared/standardnoteactionmanager.cpp
+@@ -102,7 +102,7 @@
+                 i18n("Add a new note book to the currently selected bookshelf."));
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateCollection, StandardActionManager::DialogTitle,
+-                i18nc("@title:window", "New Note Book"));
++                ki18nc("@title:window", "New Note Book"));
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateCollection, StandardActionManager::ErrorMessageText,
+@@ -110,7 +110,7 @@
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateCollection, StandardActionManager::ErrorMessageTitle,
+-                i18n("Note book creation failed"));
++                ki18n("Note book creation failed"));
+             mGenericManager->action(StandardActionManager::CreateCollection)->setProperty("ContentMimeTypes", { NoteUtils::noteMimeType() });
+ 
+             break;
+@@ -142,7 +142,7 @@
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::DeleteCollections, StandardActionManager::ErrorMessageTitle,
+-                i18n("Note book deletion failed"));
++                ki18n("Note book deletion failed"));
+             break;
+         case StandardActionManager::SynchronizeCollections:
+             mGenericManager->setActionText(StandardActionManager::SynchronizeCollections,
+@@ -194,7 +194,7 @@
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::DeleteItems, StandardActionManager::ErrorMessageTitle,
+-                i18n("Note deletion failed"));
++                ki18n("Note deletion failed"));
+             break;
+         case StandardActionManager::CutItems:
+             mGenericManager->setActionText(StandardActionManager::CutItems,
+@@ -211,7 +211,7 @@
+                      "the type of the bookshelf that shall be added.</p>"));
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateResource, StandardActionManager::DialogTitle,
+-                i18nc("@title:window", "Add Bookshelf"));
++                ki18nc("@title:window", "Add Bookshelf"));
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateResource, StandardActionManager::ErrorMessageText,
+@@ -219,7 +219,7 @@
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::CreateResource, StandardActionManager::ErrorMessageTitle,
+-                i18n("Bookshelf creation failed"));
++                ki18n("Bookshelf creation failed"));
+             break;
+         case StandardActionManager::DeleteResources:
+ 
+@@ -263,7 +263,7 @@
+ 
+             mGenericManager->setContextText(
+                 StandardActionManager::Paste, StandardActionManager::ErrorMessageTitle,
+-                i18n("Paste failed"));
++                ki18n("Paste failed"));
+             break;
+         default:
+             break;
