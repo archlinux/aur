@@ -104,15 +104,12 @@ check() {
 package() {
   if [[ "${_use_sodeps::1}" == "t" ]]; then
     eval "depends+=(
-      'libbrotlidec.so'
-      'libbrotlienc.so'
-      'libFLAC++.so'
-      'libFLAC.so'
-      'libboost_chrono.so'
-      'libboost_filesystem.so'
-      'libboost_process.so'
-      'libboost_program_options.so'
-      'libfmt.so'
+      libFLAC++.so
+      libFLAC.so
+      libboost_chrono.so
+      libbrotlidec.so
+      libbrotlienc.so
+      libfmt.so
     )"
   fi
 
