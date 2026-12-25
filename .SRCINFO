@@ -1,11 +1,11 @@
 pkgbase = honk-core-bin
 	pkgdesc = Experimental eBPF transparent proxy engine (prebuilt release binary)
 	pkgver = 0.1.0beta.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/daeuniverse/honk
 	install = honk-core-bin.install
 	arch = x86_64
-	license = GPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND MIT
+	license = GPL-3.0-only AND AGPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND MIT
 	depends = glibc
 	depends = v2ray-geoip
 	depends = v2ray-domain-list-community

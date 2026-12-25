@@ -2,12 +2,12 @@
 
 pkgname=honk-core-bin
 pkgver=0.1.0beta.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Experimental eBPF transparent proxy engine (prebuilt release binary)'
 arch=('x86_64')
 url='https://github.com/daeuniverse/honk'
-# The embedded doona UI bundles Apache-2.0, OFL-1.1 and MIT components.
-license=('GPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND MIT')
+# The embedded doona UI is AGPL-3.0-only and bundles Apache-2.0, OFL-1.1 and MIT components.
+license=('GPL-3.0-only AND AGPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND MIT')
 depends=('glibc' 'v2ray-geoip' 'v2ray-domain-list-community')
 depends_x86_64=('libgcc' 'libstdc++')
 optdepends=('nftables: remove the leftover NFQUEUE table after a crash')
