@@ -2,7 +2,7 @@
 # Installs the prebuilt skyline binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-skyline-bin
 _app=skyline
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A status bar for Hyprland: workspaces, tray, network, sound, battery and the next calendar event (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-skyline')
 conflicts=('soroi-skyline')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('ae2786d4dfff425d9ea0547be6958b139e675e68f55cbde48a667ea3fd00b588')
+sha256sums_x86_64=('43a2d8b0b9758a21fa5d7da1a004299b084357b0f71f3075be365c78229b4472')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
