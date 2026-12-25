@@ -1,7 +1,7 @@
 pkgbase = caddy-trojan
 	pkgdesc = Fast web server with automatic HTTPS and trojan proxy support
-	pkgver = 2.11.4
-	pkgrel = 2
+	pkgver = 2.11.9
+	pkgrel = 1
 	url = https://caddyserver.com
 	arch = x86_64
 	arch = aarch64
@@ -10,16 +10,16 @@ pkgbase = caddy-trojan
 	makedepends = go
 	makedepends = xcaddy
 	depends = glibc
-	provides = caddy=2.11.4
+	provides = caddy=2.11.9
 	conflicts = caddy
 	conflicts = caddy-naiveproxy-trojan
 	conflicts = caddy-trojan-imgk
 	backup = etc/caddy/Caddyfile
 	source = caddy-trojan.service
 	source = caddy.hook
-	source = Caddyfile::https://raw.githubusercontent.com/caddyserver/dist/v2.11.4/config/Caddyfile
-	source = index.html::https://raw.githubusercontent.com/caddyserver/dist/v2.11.4/welcome/index.html
-	source = caddy-api.service::https://raw.githubusercontent.com/caddyserver/dist/v2.11.4/init/caddy-api.service
+	source = Caddyfile::https://raw.githubusercontent.com/caddyserver/dist/v2.11.9/config/Caddyfile
+	source = index.html::https://raw.githubusercontent.com/caddyserver/dist/v2.11.9/welcome/index.html
+	source = caddy-api.service::https://raw.githubusercontent.com/caddyserver/dist/v2.11.9/init/caddy-api.service
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
@@ -27,4 +27,3 @@ pkgbase = caddy-trojan
 	sha256sums = SKIP
 
 pkgname = caddy-trojan
-
