@@ -4,7 +4,7 @@
 _program_name=GalaxyBudsClient
 _pkgname="${_program_name,,}"
 pkgname="${_pkgname}-bin"
-pkgver=5.2.1
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="Unofficial manager for the Samsung Galaxy Buds, Buds+, Buds Live and Buds Pro"
 arch=('x86_64'
@@ -53,6 +53,6 @@ package() {
 }
 sha256sums=('88677692ff1d7202b9f7aedbb5ec6cc01684041b94220a8da8feb69d9a028f70'
             '17c7fa91678d1ba8cac08dcfda613735bfab97f4488909c8ac98a5aaa2c94214')
-sha256sums_x86_64=('fa3b0889c2142821f10a2df2b359c7573106c2e0559c9465dd32d983ef1f9ae3')
-sha256sums_armv7h=('14e221110d64082dc44200f78edb98887aa91c0adf81f54a2158a3f1f5a0b0bd')
-sha256sums_aarch64=('b3d8279ed888f05aeacd8aa7318c8635e4b1ae5ad44ffe3a0b5c55b43681ef0b')
+sha256sums_x86_64=('fc13827c1be2d25dfee3614ff183f65ab8fe48f42e11fb095b2bf532a2bfbb89')
+sha256sums_armv7h=('2072168975ca7f5723da414e88acd3d6165112e1ed59683629eb51220aeee903')
+sha256sums_aarch64=('5aae24dac705374088345e52acd1fde4ff0ee63592417cbda135600cec58f2d6')
