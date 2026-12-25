@@ -21,12 +21,12 @@ _want cpu && pkgname+=(whisrs)
 _want cuda && pkgname+=(whisrs-cuda) && makedepends+=(cuda)
 _want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc spirv-headers)
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
 url='https://github.com/y0sif/whisrs'
 license=(MIT)
-depends=(gcc-libs alsa-lib libxkbcommon)
+depends=(alsa-lib libgcc libstdc++ libxkbcommon)
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
