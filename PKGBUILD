@@ -5,8 +5,8 @@
 # packaging/aur/update.sh sets _ver and the checksum for a release.
 
 pkgname=kumiko-bin
-_ver=2.0.1
-pkgver=2.0.1
+_ver=2.0.2
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="Tiling terminal emulator for Linux, built on ttyx_ and Tilix"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('kumiko')
 conflicts=('kumiko')
 options=('!strip' '!debug')
 source=("https://github.com/iqzer0/kumiko/releases/download/v${_ver}/kumiko-${_ver}-linux-x86_64.tar.gz")
-sha256sums=('d7a15f649ddd7d765632202da4a3cd87eaad95cbda95aa0783a8a9b88bd0a260')
+sha256sums=('29ffccde4dc257a074160b8077a16bff20ceaade5e1f4159846f9667101806c2')
 
 package() {
     cp -a --no-preserve=ownership "$srcdir/usr" "$pkgdir/"

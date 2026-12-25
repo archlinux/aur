@@ -1,6 +1,6 @@
 pkgbase = kumiko-bin
 	pkgdesc = Tiling terminal emulator for Linux, built on ttyx_ and Tilix
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/iqzer0/kumiko
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = kumiko-bin
 	conflicts = kumiko
 	options = !strip
 	options = !debug
-	source = https://github.com/iqzer0/kumiko/releases/download/v2.0.1/kumiko-2.0.1-linux-x86_64.tar.gz
-	sha256sums = d7a15f649ddd7d765632202da4a3cd87eaad95cbda95aa0783a8a9b88bd0a260
+	source = https://github.com/iqzer0/kumiko/releases/download/v2.0.2/kumiko-2.0.2-linux-x86_64.tar.gz
+	sha256sums = 29ffccde4dc257a074160b8077a16bff20ceaade5e1f4159846f9667101806c2
 
 pkgname = kumiko-bin
