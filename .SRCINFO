@@ -1,0 +1,17 @@
+pkgbase = python-sigstore-rekor-types
+	pkgdesc = Python models for Rekor's API types.
+	pkgver = 0.0.18
+	pkgrel = 1
+	url = https://github.com/trailofbits/sigstore-rekor-types
+	arch = any
+	license = Apache-2.0
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-pydantic
+	depends = python-email-validator
+	source = sigstore-rekor-types-0.0.18.tar.gz::https://github.com/trailofbits/sigstore-rekor-types/archive/refs/tags/v0.0.18.tar.gz
+	sha256sums = c117a518c76325583838218176a881c2b78faddda8592e0b3c6a20578eb74ce2
+
+pkgname = python-sigstore-rekor-types
