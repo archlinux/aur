@@ -1,11 +1,11 @@
 pkgname=bobby-git
 pkgver=51.0.2.r15.gdc95f81
-pkgrel=1
+pkgrel=2
 pkgdesc="View SQLite databases (git version)"
 arch=('x86_64')
 url="https://github.com/hbons/Bobby"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'gtk4' 'libadwaita' 'sqlite')
+depends=('glibc' 'gtk4' 'libadwaita' 'libgcc' 'sqlite')
 makedepends=('git' 'cargo' 'meson' 'ninja')
 provides=("bobby=${pkgver}")
 conflicts=('bobby' 'bobby-bin')
