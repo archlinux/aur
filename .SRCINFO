@@ -1,6 +1,6 @@
 pkgbase = pickr-git
 	pkgdesc = Fast color picker for Hyprland
-	pkgver = 0.1.0.r0.g7b2a443
+	pkgver = 0.2.0.r0.g4dc0fc5
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/pickr
 	arch = x86_64
@@ -14,6 +14,8 @@ pkgbase = pickr-git
 	conflicts = pickr
 	source = pickr::git+https://git.arch-box.net/LukasVH/pickr.git
 	source = freezr::git+https://git.arch-box.net/LukasVH/freezr.git
+	source = confr::git+https://git.arch-box.net/LukasVH/confr.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 
