@@ -1,6 +1,6 @@
 pkgbase = hasciicam
 	pkgdesc = Renders video input as ascii (to the terminal, textfile, or live webpage)
-	pkgver = 2.4.0
+	pkgver = 2.11.1
 	pkgrel = 1
 	url = http://dyne.org/hasciicam/
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = hasciicam
 	makedepends = ninja
 	depends = sdl2
 	depends = ncurses
-	source = https://github.com/dyne/hasciicam/archive/refs/tags/v2.4.0.tar.gz
-	md5sums = 94c59f127a10c4c3d0009d10eff65d21
+	source = https://github.com/dyne/hasciicam/archive/refs/tags/v2.11.1.tar.gz
+	md5sums = 24d432cecb88547cbca1867e34550751
 
 pkgname = hasciicam

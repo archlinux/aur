@@ -1,9 +1,10 @@
-# Maintainer: Steffen Weber <-boenki-gmx-de->
+# Maintainer: Chistopher Snowhill <kode54@gmail.com>
+# Contributor: Steffen Weber <-boenki-gmx-de->
 # Contributor: schuay <jakob.gruber@gmail.com>
 # Contributor: rennero <rennero@bastardi.net>
 
 pkgname=hasciicam
-pkgver=2.4.0
+pkgver=2.11.1
 pkgrel=1
 pkgdesc="Renders video input as ascii (to the terminal, textfile, or live webpage)"
 url="http://dyne.org/hasciicam/"
@@ -11,7 +12,7 @@ depends=('sdl2' 'ncurses')
 makedepends=('cmake' 'ninja')
 arch=('i686' 'x86_64')
 source=("https://github.com/dyne/${pkgname}/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('94c59f127a10c4c3d0009d10eff65d21')
+md5sums=('24d432cecb88547cbca1867e34550751')
 license=('GPL-2.0-or-later')
 
 build() {
