@@ -3,17 +3,17 @@
 pkgname=iverilog-git
 _gitname=$(printf ${pkgname%%-git})
 _gitauthor=steveicarus
-pkgver=s20150603.r1490.g0a86773c5
+pkgver=s20260301.r1708.geb2f75a2a
 pkgrel=1
 pkgdesc="Icarus Verilog simulation and synthesis tool"
 arch=('i686' 'x86_64')
-url="http://iverilog.icarus.com/"
-license=('GPL')
-depends=('bzip2' 'sh' 'gcc-libs' 'zlib')
+url="https://github.com/steveicarus/iverilog"
+license=('GPL-2.0-or-later')
+depends=('bzip2' 'glibc' 'libgcc' 'libstdc++' 'readline' 'sh' 'zlib')
 provides=("$_gitname")
 conflicts=("$_gitname-snapshot" "$_gitname-legacy" "$_gitname")
 options=('staticlibs')
-makedepends=('gperf' 'bison' 'flex' 'readline')
+makedepends=('git' 'gperf' 'bison' 'flex')
 source=("git+https://github.com/$_gitauthor/$_gitname.git")
 sha512sums=('SKIP')
 
