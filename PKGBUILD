@@ -1,7 +1,7 @@
 # Maintainer: Damon Petta <d at disassemble dot net>
 
 pkgname=sanpedro-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Self-governing libkrun microVM jails for agents, corporate stacks, and isolated work. Pre-compiled.'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('sanpedro' 'sanpedro-debug')
 options=('!debug')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/sanpedro_${pkgver}_x86_64.tar.gz")
-sha256sums_x86_64=('4f858896f53a85c154c5a7e5e2edd27eb75e5b8af1714c1bf62abd4ce34baacd')
+sha256sums_x86_64=('6ae639571b9ec6e6e624a43b7dfac867e4814f215c11cfb1c3a2c24b0fd414d8')
 
 package() {
     local bundle="${srcdir}/sanpedro_${pkgver}_${CARCH}"
