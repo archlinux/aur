@@ -7,33 +7,49 @@
 
 pkgname=cantata
 pkgver=3.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt6 graphical client for Music Player Daemon (MPD), nullobsi fork"
 arch=(x86_64 i686 aarch64 armv7h)
 url="https://github.com/nullobsi/cantata"
 license=(GPL-3.0-or-later)
-depends=(qt6-base
-         qt6-multimedia
-         qt6-svg
-         libcdio-paranoia
-         libmtp
-         libmusicbrainz5
-         libcddb
-         taglib
-         libebur128
-         media-player-info
-         mpg123
-         #taglib-extras
-         udisks2
-         ffmpeg
-		 kitemviews
-		 karchive
-
-        avahi gcc-libs zlib glibc
-         )
-makedepends=(git cmake qt6-tools)
-optdepends=('perl-uri: Dynamic playlist'
-            'mpd: Playback')
+depends=(
+    avahi
+    ffmpeg
+    glibc
+    hicolor-icon-theme
+    karchive
+    kitemviews
+    libcddb
+    libcdio-paranoia
+    libebur128
+    libgcc
+    libmtp
+    libmusicbrainz5
+    libstdc++
+    media-player-info
+    mpg123
+    perl
+    perl
+    qt6-base
+    qt6-multimedia
+    qt6-svg
+    sh
+    systemd-libs
+    taglib
+    #taglib-extras
+    udisks2
+    zlib
+    )
+makedepends=(
+    git
+    cmake
+    qt6-tools
+    vulkan-headers
+    )
+optdepends=(
+    'perl-uri: Dynamic playlist'
+    'mpd: Playback'
+    )
 source=("cantata-nullobsi::git+https://github.com/nullobsi/cantata.git#tag=v${pkgver}")
 sha256sums=('6749737052092d2d058e98d8c7be4dd441ae807354921b62ba55ac89f96a8a03')
 
