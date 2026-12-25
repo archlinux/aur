@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=sculta
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Pure-Rust headless 3D polyhedral modeling engine, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('sculta-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cd57ac85deb91381113547d3b8eccd363d8d291232551ded31489f39e6aefe1d')
+sha256sums=('4f10ba7fa16af188b0d168541e841364d68f3b115f8c5212aa19ee221507d7cc')
 
 _repo=wrong-nebula/sculta
 
