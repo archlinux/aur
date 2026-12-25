@@ -1,6 +1,6 @@
 pkgbase = rmdv-bin
 	pkgdesc = Native Rust markdown viewer with Mermaid, Graphviz DOT and LaTeX math support (upstream binary)
-	pkgver = 0.12.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/minchenlee/rmdv
 	arch = x86_64
@@ -15,14 +15,14 @@ pkgbase = rmdv-bin
 	optdepends = libxi: X11 input support
 	optdepends = mesa: OpenGL/EGL rendering
 	optdepends = vulkan-icd-loader: Vulkan rendering
-	provides = rmdv=0.12.0
+	provides = rmdv=0.14.0
 	conflicts = rmdv
-	noextract = rmdv-v0.12.0-x86_64.AppImage
+	noextract = rmdv-v0.14.0-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = rmdv-v0.12.0-x86_64.AppImage::https://github.com/minchenlee/rmdv/releases/download/v0.12.0/rmdv-v0.12.0-x86_64.AppImage
-	source = rmdv-0.12.0-LICENSE::https://raw.githubusercontent.com/minchenlee/rmdv/v0.12.0/LICENSE
-	sha256sums = b8583944de30832b43594794447c9edf11e3f65965abb8606b616f520ba6e5a4
+	source = rmdv-v0.14.0-x86_64.AppImage::https://github.com/minchenlee/rmdv/releases/download/v0.14.0/rmdv-v0.14.0-x86_64.AppImage
+	source = rmdv-0.14.0-LICENSE::https://raw.githubusercontent.com/minchenlee/rmdv/v0.14.0/LICENSE
+	sha256sums = bd5dde475f48a6d539a6cc915e4ad31b3bfadf7d5ad0ab3ebfbf5c4414f6785b
 	sha256sums = 7fe6ffdbd8d4695665ad4e3d9eaae22cf49bf362a4e4f904d13c610a0c22c4a4
 
 pkgname = rmdv-bin

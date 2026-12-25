@@ -3,7 +3,7 @@
 _pkgname=rmdv
 
 pkgname="${_pkgname}-bin"
-pkgver=0.12.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Native Rust markdown viewer with Mermaid, Graphviz DOT and LaTeX math support (upstream binary)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ _appimage="${_pkgname}-v${pkgver}-x86_64.AppImage"
 source=("${_appimage}::${url}/releases/download/v${pkgver}/${_appimage}"
         "${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/minchenlee/rmdv/v${pkgver}/LICENSE")
 noextract=("${_appimage}")
-sha256sums=('b8583944de30832b43594794447c9edf11e3f65965abb8606b616f520ba6e5a4'
+sha256sums=('bd5dde475f48a6d539a6cc915e4ad31b3bfadf7d5ad0ab3ebfbf5c4414f6785b'
             '7fe6ffdbd8d4695665ad4e3d9eaae22cf49bf362a4e4f904d13c610a0c22c4a4')
 
 prepare() {
