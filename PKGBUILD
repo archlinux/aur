@@ -20,24 +20,24 @@ conflicts=(
 )
 
 depends=(
-  'glibc'
-  'gcc-libs'
-  'libx11'
-  'libxrandr'
-  'libxinerama'
-  'libxkbcommon'
-  'wayland'
-  'libdrm'
-  'vulkan-icd-loader'
-  'fontconfig'
-  'freetype2'
-  'dbus'
-  'libpipewire'
-  'libinput'
-  'alsa-lib'
-  'openvr'
-  'dav1d'
-  'openxr'
+  glibc
+  libxkbcommon
+  libxkbcommon-x11
+  hicolor-icon-theme
+  libx11
+  libstdc++
+  libxcb
+  openssl
+  libxext
+  libxrandr
+  libgcc
+  dbus
+  libpipewire
+  libinput
+  alsa-lib
+  openxr
+  openvr
+  dav1d
 )
 
 optdepends=(
