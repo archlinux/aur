@@ -1,7 +1,7 @@
 # Maintainer: MLM-stuff <gfxoxinzh@mozmail.com>
 pkgname=mages-bin
 _pkgname=mages
-pkgver=5.6.2
+pkgver=5.6.3
 pkgrel=1
 pkgdesc="Mages desktop (early testing)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('mages')
 options=('!strip')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.AppImage::https://github.com/mlm-games/mages/releases/download/${pkgver}/mages-${pkgver}-x86_64.AppImage")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.AppImage::https://github.com/mlm-games/mages/releases/download/${pkgver}/mages-${pkgver}-aarch64.AppImage")
-sha256sums_x86_64=('432abecfd16607fe095e0bcd27b957b49fad1b2c888a06d022d4e5c49b01b965')
-sha256sums_aarch64=('6e3de9d2c80a8dceb9decf8e3dec9d621f3e88510f5eeeb5e1d82e731453e8b3')
+sha256sums_x86_64=('88b9f718f6fedb62a44b9e81354b1991018b7236fbe5a9d3e9a57b7cafec9005')
+sha256sums_aarch64=('a93ec00685a04dfd573ce30ac660a98180dc4e7818e9f716e38ece31de478b60')
 prepare() {
   chmod +x "${_pkgname}-${pkgver}-${CARCH}.AppImage"
   "./${_pkgname}-${pkgver}-${CARCH}.AppImage" --appimage-extract
