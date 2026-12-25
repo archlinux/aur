@@ -1,12 +1,12 @@
 # Maintainer: Kars Mulder <devmail@karsmulder.nl>
 pkgname=evsieve
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A utility for mapping events from Linux event devices."
 arch=("x86_64")
 url="https://github.com/KarsMulder/$pkgname"
 license=("GPL2" "MIT")
-depends=("libevdev" "gcc-libs")
+depends=("libevdev" "libgcc" "glibc")
 makedepends=("rust")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('c667d1b60f887342653e5816b44b2848c260e44f8583f942fcc451272de4c3b0')
