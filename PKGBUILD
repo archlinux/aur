@@ -4,7 +4,7 @@
 pkgname='neo-matrix'
 _name='neo'
 pkgver=0.6.1
-pkgrel=3
+pkgrel=4
 pkgdesc='Simulates the digital rain from "The Matrix"'
 arch=('x86_64')
 url='https://github.com/st3w/neo'
