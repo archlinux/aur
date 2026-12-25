@@ -1,6 +1,6 @@
 pkgbase = ceazip
 	pkgdesc = File and archive manager: a C++/Qt 6 rewrite of PeaZip
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/luftwafflezz/CeaZip
 	arch = x86_64
@@ -14,6 +14,7 @@ pkgbase = ceazip
 	makedepends = ninja
 	depends = qt6-base
 	depends = qt6-svg
+	depends = glib2
 	depends = botan
 	depends = zlib
 	depends = 7zip
@@ -29,7 +30,7 @@ pkgbase = ceazip
 	optdepends = qt6-imageformats: the image tools on TIFF images
 	conflicts = ceazip-git
 	replaces = ceazip-git
-	source = ceazip-0.1.0.tar.gz::https://github.com/luftwafflezz/CeaZip/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 4641108e9e50c21dce0b9848f31c27c24443ecdc9bec27c6ac25d7337464983f
+	source = ceazip-0.2.0.tar.gz::https://github.com/luftwafflezz/CeaZip/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 62453c336cd85d0e8b75aab1ad0d924498bc20eb86de000a0270770dc216da5f
 
 pkgname = ceazip

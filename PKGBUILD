@@ -1,7 +1,7 @@
 # Maintainer: Ian Vidricksen <luftwafflez09 at gmail dot com>
 
 pkgname=ceazip
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='File and archive manager: a C++/Qt 6 rewrite of PeaZip'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,8 @@ url='https://github.com/luftwafflezz/CeaZip'
 license=('LGPL-3.0-or-later' 'Zlib')
 # 7zip: run, not linked.
 # qt6-svg: icon themes drawn in SVG (Breeze), for the toolbar and menus.
-depends=('qt6-base' 'qt6-svg' 'botan' 'zlib' '7zip' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'glibc')
+# glib2: the file managers' menu plugins link it.
+depends=('qt6-base' 'qt6-svg' 'glib2' 'botan' 'zlib' '7zip' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'glibc')
 makedepends=('cmake' 'ninja')
 # qt6-imageformats: the image tools' tests on TIFF images.
 checkdepends=('desktop-file-utils' 'appstream' 'qt6-imageformats')
@@ -24,7 +25,7 @@ optdepends=('zstd: Zstandard files'
 conflicts=('ceazip-git')
 replaces=('ceazip-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4641108e9e50c21dce0b9848f31c27c24443ecdc9bec27c6ac25d7337464983f')
+sha256sums=('62453c336cd85d0e8b75aab1ad0d924498bc20eb86de000a0270770dc216da5f')
 
 build() {
   cmake -S "CeaZip-$pkgver" -B build -G Ninja \
