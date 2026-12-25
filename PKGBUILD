@@ -3,12 +3,12 @@
 
 pkgname=omnidiff
 pkgver=0.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, robust, accurate content-aware diffing"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ivankovic/omnidiff"
 license=('AGPL-3.0-only')
-depends=('gcc-libs' 'glibc')
+depends=(glibc libgcc)
 makedepends=('cargo')
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
