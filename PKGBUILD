@@ -24,9 +24,9 @@
 
 pkgname=uu-remote-official-bin-hyprland
 _bridge_name=uuyc-hyprland-bridge
-_bridge_ver=0.1.2
+_bridge_ver=0.1.3
 pkgver=4.50.0.7156
-pkgrel=3
+pkgrel=4
 pkgdesc='Official NetEase UU Remote (UU远程) Linux client bundled with native Hyprland ScreenCast & virtual input bridge plugin'
 arch=('x86_64')
 url='https://github.com/crystaldust/uuyc-hyprland-bridge'
@@ -78,7 +78,7 @@ source=(
 )
 sha256sums=(
   'bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171'
-  'ba852e64554f2570fa7bc879a402e3ab8140bb0e7608eec7637f58b99e297626'
+  '33b77b4de39bbdd4ea8ed32306a48f4995bb8f91fc514015958edfc0355c6a8d'
   'eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0'
 )
 
