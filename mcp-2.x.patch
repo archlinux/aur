@@ -1,0 +1,248 @@
+diff --git a/src/gepa/adapters/mcp_adapter/README.md b/src/gepa/adapters/mcp_adapter/README.md
+index 69671c3..fddd66c 100644
+--- a/src/gepa/adapters/mcp_adapter/README.md
++++ b/src/gepa/adapters/mcp_adapter/README.md
+@@ -317,9 +317,9 @@ adapter = MCPAdapter(
+ 
+ ```python
+ # Create custom MCP server: my_server.py
+-from mcp.server.fastmcp import FastMCP
++from mcp.server import MCPServer
+ 
+-mcp = FastMCP("MyServer")
++mcp = MCPServer("MyServer")
+ 
+ @mcp.tool()
+ def search_docs(query: str) -> str:
+diff --git a/src/gepa/adapters/mcp_adapter/mcp_adapter.py b/src/gepa/adapters/mcp_adapter/mcp_adapter.py
+index eab322f..8e69783 100644
+--- a/src/gepa/adapters/mcp_adapter/mcp_adapter.py
++++ b/src/gepa/adapters/mcp_adapter/mcp_adapter.py
+@@ -538,7 +538,7 @@ Always respond with valid JSON. No other text.
+             from mcp.types import EmbeddedResource, ImageContent, TextContent  # type: ignore[import-untyped]
+ 
+             # Check for errors first (following DSPy pattern)
+-            if hasattr(result, "isError") and result.isError:
++            if hasattr(result, "is_error") and result.is_error:
+                 # Extract error message from content
+                 error_texts = []
+                 for content_item in result.content:
+@@ -549,10 +549,10 @@ Always respond with valid JSON. No other text.
+                 return f"ERROR: {error_msg}"
+ 
+             # Try structured content first (modern MCP pattern)
+-            if hasattr(result, "structuredContent") and result.structuredContent:
++            if hasattr(result, "structured_content") and result.structured_content:
+                 import json
+ 
+-                return json.dumps(result.structuredContent, indent=2)
++                return json.dumps(result.structured_content, indent=2)
+ 
+             # Parse content array
+             if hasattr(result, "content"):
+@@ -569,7 +569,7 @@ Always respond with valid JSON. No other text.
+                             texts.append(f"[Resource: {getattr(resource, 'uri', 'unknown')}]")
+                     elif isinstance(content_item, ImageContent):
+                         # Handle images with description
+-                        mime_type = getattr(content_item, "mimeType", "unknown")
++                        mime_type = getattr(content_item, "mime_type", "unknown")
+                         data_len = len(getattr(content_item, "data", b""))
+                         texts.append(f"[Image: {mime_type}, {data_len} bytes]")
+ 
+diff --git a/src/gepa/adapters/mcp_adapter/mcp_client.py b/src/gepa/adapters/mcp_adapter/mcp_client.py
+index 9289ee4..8da14da 100644
+--- a/src/gepa/adapters/mcp_adapter/mcp_client.py
++++ b/src/gepa/adapters/mcp_adapter/mcp_client.py
+@@ -158,7 +158,7 @@ class SSEMCPClient(BaseMCPClient):
+     async def send_request(self, method: str, params: dict | None = None) -> dict:
+         """Send JSON-RPC request via SSE."""
+         from mcp.shared.message import SessionMessage  # type: ignore[import-untyped]
+-        from mcp.types import JSONRPCMessage, JSONRPCRequest  # type: ignore[import-untyped]
++        from mcp.types import JSONRPCRequest  # type: ignore[import-untyped]
+ 
+         if not self.read_stream or not self.write_stream:
+             raise RuntimeError("SSE streams not initialized")
+@@ -176,25 +176,27 @@ class SSEMCPClient(BaseMCPClient):
+         logger.debug(f"Sending SSE request: {method} (id={self.request_id})")
+ 
+         request = JSONRPCRequest(**request_dict)
+-        session_message = SessionMessage(message=JSONRPCMessage(request))
++        session_message = SessionMessage(message=request)
+         await self.write_stream.send(session_message)
+ 
+         # Read response
+         response_message = await self.read_stream.receive()
++        if isinstance(response_message, Exception):
++            raise response_message
+ 
+-        if hasattr(response_message.message.root, "error"):
+-            error = response_message.message.root.error
++        if hasattr(response_message.message, "error"):
++            error = response_message.message.error
+             raise Exception(f"MCP error: {error}")
+ 
+-        if hasattr(response_message.message.root, "result"):
+-            return response_message.message.root.result
++        if hasattr(response_message.message, "result"):
++            return response_message.message.result
+ 
+         raise Exception(f"Unexpected response format: {response_message}")
+ 
+     async def _send_initialized_notification(self):
+         """Send initialized notification via SSE."""
+         from mcp.shared.message import SessionMessage  # type: ignore[import-untyped]
+-        from mcp.types import JSONRPCMessage, JSONRPCNotification  # type: ignore[import-untyped]
++        from mcp.types import JSONRPCNotification  # type: ignore[import-untyped]
+ 
+         if not self.write_stream:
+             raise RuntimeError("SSE write stream not initialized")
+@@ -204,7 +206,7 @@ class SSEMCPClient(BaseMCPClient):
+             method="notifications/initialized",
+         )
+ 
+-        session_message = SessionMessage(message=JSONRPCMessage(notification))
++        session_message = SessionMessage(message=notification)
+         await self.write_stream.send(session_message)
+ 
+     async def close(self):
+@@ -234,20 +236,21 @@ class StreamableHTTPMCPClient(BaseMCPClient):
+         self.sse_read_timeout = sse_read_timeout
+         self.read_stream = None
+         self.write_stream = None
++        self._http_client = None
+         self._transport_context = None
+ 
+     async def start(self):
+         """Start the StreamableHTTP connection."""
++        import httpx2  # type: ignore[import-untyped]
+         from mcp.client.streamable_http import streamable_http_client  # type: ignore[import-untyped]
+ 
+         logger.info(f"Connecting to StreamableHTTP MCP server at {self.url}")
+ 
+-        self._transport_context = streamable_http_client(
+-            url=self.url,
++        self._http_client = httpx2.AsyncClient(
+             headers=self.headers,
+-            timeout=self.timeout,
+-            sse_read_timeout=self.sse_read_timeout,
++            timeout=httpx2.Timeout(self.timeout, read=self.sse_read_timeout),
+         )
++        self._transport_context = streamable_http_client(url=self.url, http_client=self._http_client)
+ 
+         streams = await self._transport_context.__aenter__()
+         self.read_stream, self.write_stream = streams
+@@ -256,7 +259,7 @@ class StreamableHTTPMCPClient(BaseMCPClient):
+     async def send_request(self, method: str, params: dict | None = None) -> dict:
+         """Send JSON-RPC request via StreamableHTTP."""
+         from mcp.shared.message import SessionMessage  # type: ignore[import-untyped]
+-        from mcp.types import JSONRPCMessage, JSONRPCRequest  # type: ignore[import-untyped]
++        from mcp.types import JSONRPCRequest  # type: ignore[import-untyped]
+ 
+         if not self.read_stream or not self.write_stream:
+             raise RuntimeError("StreamableHTTP streams not initialized")
+@@ -274,25 +277,27 @@ class StreamableHTTPMCPClient(BaseMCPClient):
+         logger.debug(f"Sending StreamableHTTP request: {method} (id={self.request_id})")
+ 
+         request = JSONRPCRequest(**request_dict)
+-        session_message = SessionMessage(message=JSONRPCMessage(request))
++        session_message = SessionMessage(message=request)
+         await self.write_stream.send(session_message)
+ 
+         # Read response
+         response_message = await self.read_stream.receive()
++        if isinstance(response_message, Exception):
++            raise response_message
+ 
+-        if hasattr(response_message.message.root, "error"):
+-            error = response_message.message.root.error
++        if hasattr(response_message.message, "error"):
++            error = response_message.message.error
+             raise Exception(f"MCP error: {error}")
+ 
+-        if hasattr(response_message.message.root, "result"):
+-            return response_message.message.root.result
++        if hasattr(response_message.message, "result"):
++            return response_message.message.result
+ 
+         raise Exception(f"Unexpected response format: {response_message}")
+ 
+     async def _send_initialized_notification(self):
+         """Send initialized notification via StreamableHTTP."""
+         from mcp.shared.message import SessionMessage  # type: ignore[import-untyped]
+-        from mcp.types import JSONRPCMessage, JSONRPCNotification  # type: ignore[import-untyped]
++        from mcp.types import JSONRPCNotification  # type: ignore[import-untyped]
+ 
+         if not self.write_stream:
+             raise RuntimeError("StreamableHTTP write stream not initialized")
+@@ -302,7 +307,7 @@ class StreamableHTTPMCPClient(BaseMCPClient):
+             method="notifications/initialized",
+         )
+ 
+-        session_message = SessionMessage(message=JSONRPCMessage(notification))
++        session_message = SessionMessage(message=notification)
+         await self.write_stream.send(session_message)
+ 
+     async def close(self):
+@@ -313,6 +318,8 @@ class StreamableHTTPMCPClient(BaseMCPClient):
+                 logger.info("StreamableHTTP connection closed")
+             except Exception as e:
+                 logger.warning(f"Error closing StreamableHTTP connection: {e}")
++        if self._http_client:
++            await self._http_client.aclose()
+ 
+ 
+ def create_mcp_client(
+diff --git a/src/gepa/examples/mcp_adapter/mcp_optimization_example.py b/src/gepa/examples/mcp_adapter/mcp_optimization_example.py
+index 1d3c4d6..ad94bec 100644
+--- a/src/gepa/examples/mcp_adapter/mcp_optimization_example.py
++++ b/src/gepa/examples/mcp_adapter/mcp_optimization_example.py
+@@ -69,10 +69,10 @@ logger = logging.getLogger(__name__)
+ SIMPLE_MCP_SERVER = '''"""Simple MCP server with file operations."""
+ import asyncio
+ from pathlib import Path
+-from mcp.server.fastmcp import FastMCP
++from mcp.server import MCPServer
+ 
+ # Create MCP server
+-mcp = FastMCP("File Server")
++mcp = MCPServer("File Server")
+ 
+ # Base directory for file operations
+ BASE_DIR = Path("/tmp/mcp_test")
+diff --git a/tests/test_mcp_adapter.py b/tests/test_mcp_adapter.py
+index 6edfc4c..a4aba60 100644
+--- a/tests/test_mcp_adapter.py
++++ b/tests/test_mcp_adapter.py
+@@ -327,7 +327,7 @@ class TestMCPAdapterHelpers:
+         # Create a proper MCP error result
+         error_result = CallToolResult(
+             content=[TextContent(type="text", text="File not found")],
+-            isError=True,
++            is_error=True,
+         )
+ 
+         extracted = adapter._extract_tool_response(error_result)
+@@ -345,8 +345,8 @@ class TestMCPAdapterHelpers:
+ 
+         # Mock result with structured content
+         result = MagicMock()
+-        result.isError = False
+-        result.structuredContent = {"name": "John", "age": 30}
++        result.is_error = False
++        result.structured_content = {"name": "John", "age": 30}
+         result.content = []
+ 
+         extracted = adapter._extract_tool_response(result)
+@@ -366,9 +366,9 @@ class TestMCPAdapterHelpers:
+ 
+         # Mock result with image content
+         result = MagicMock()
+-        result.isError = False
+-        result.structuredContent = None
+-        result.content = [ImageContent(type="image", data=b"fake_image_data", mimeType="image/png")]
++        result.is_error = False
++        result.structured_content = None
++        result.content = [ImageContent(type="image", data=b"fake_image_data", mime_type="image/png")]
+ 
+         extracted = adapter._extract_tool_response(result)
+         assert "Image" in extracted

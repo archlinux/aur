@@ -1,45 +1,62 @@
 pkgbase = python-gepa
-	pkgdesc = Optimize prompts, code, and more via reflective text evolution
+	pkgdesc = A framework for optimizing textual system components (AI prompts, code snippets, etc.) using LLM-based reflection and Pareto-efficient evolutionary search.
 	pkgver = 0.1.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/gepa-ai/gepa
 	arch = any
 	license = MIT
-	checkdepends = python-cloudpickle>=3.0
-	checkdepends = python-langchain-core>=1.0
-	checkdepends = python-mcp
-	checkdepends = python-pytest
+	checkdepends = python-litellm
 	checkdepends = python-tqdm
+	checkdepends = python-cloudpickle
+	checkdepends = python-datasets
+	checkdepends = python-wandb
+	checkdepends = python-pandas
+	checkdepends = python-mlflow-skinny
+	checkdepends = python-pyarrow
+	checkdepends = python-pydantic
+	checkdepends = python-tiktoken
+	checkdepends = python-pytest
+	checkdepends = python-llm-structured-confidence
+	checkdepends = python-langchain-core
+	makedepends = python-setuptools
+	makedepends = python-wheel
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-setuptools
 	depends = python
-	optdepends = python-tqdm>=4.66.1: progress bars
-	optdepends = python-cloudpickle>=3.0: robust state serialization and subprocess execution
-	optdepends = python-datasets>=4.5: dataset-backed examples and GSkill support
-	optdepends = python-pandas>=2.3.3: Python 3.14 dataset and tracking compatibility
-	optdepends = python-wandb>=0.23: Weights & Biases tracking (AUR)
-	optdepends = python-pyarrow>=22: Python 3.14 datasets and LanceDB support
-	optdepends = python-pydantic>=2.12: AnyMaths and Terminal-Bench adapters
-	optdepends = python-tiktoken>=0.12: Python 3.14 LiteLLM tokenization
-	optdepends = python-dspy: DSPy adapters (AUR)
-	optdepends = python-langchain>=1.0: LangChain model discovery
-	optdepends = python-langchain-core>=1.0: LangChain adapter
-	optdepends = python-mcp: Model Context Protocol adapter
-	optdepends = python-docker: GSkill container evaluation
-	optdepends = python-dotenv: GSkill environment loading
-	optdepends = python-yaml: GSkill and DSPy full-program adapters
-	optdepends = python-google-auth>=2.40.3: authenticated Google models in AnyMaths
-	optdepends = python-chromadb>=0.4: ChromaDB RAG vector store (AUR)
-	optdepends = python-weaviate-client>=4.0: Weaviate RAG vector store (AUR)
-	optdepends = python-qdrant-client>=1.15: Qdrant RAG vector store (AUR)
-	optdepends = python-pymilvus>=2.6: Milvus RAG vector store (AUR)
-	optdepends = python-lancedb>=0.22: LanceDB RAG vector store (AUR)
-	optdepends = python-numpy: reproducible numeric code execution and RAG fallbacks
-	optdepends = python-pytorch: reproducible PyTorch code execution
-	optdepends = python-psutil: reliable cleanup of code-execution child processes
+	optdepends = python-litellm: full
+	optdepends = python-tqdm: full
+	optdepends = python-cloudpickle: full
+	optdepends = python-datasets: full
+	optdepends = python-mlflow: full
+	optdepends = python-wandb: full
+	optdepends = python-pandas: full
+	optdepends = python-mlflow-skinny: full
+	optdepends = python-pyarrow: full
+	optdepends = python-pydantic: full
+	optdepends = python-tiktoken: full
+	optdepends = python-llm-structured-confidence: confidence
+	optdepends = python-litellm: confidence
+	optdepends = python-litellm: gskill
+	optdepends = python-tqdm: gskill
+	optdepends = python-cloudpickle: gskill
+	optdepends = python-datasets: gskill
+	optdepends = python-mlflow: gskill
+	optdepends = python-wandb: gskill
+	optdepends = python-pandas: gskill
+	optdepends = python-mlflow-skinny: gskill
+	optdepends = python-pyarrow: gskill
+	optdepends = python-pydantic: gskill
+	optdepends = python-tiktoken: gskill
+	optdepends = python-swesmith: gskill
+	optdepends = python-docker: gskill
+	optdepends = python-dotenv: gskill
+	optdepends = python-yaml: gskill
+	optdepends = python-langchain: langchain
+	optdepends = python-langchain-core: langchain
+	optdepends = python-tqdm: langchain
 	source = gepa-0.1.4.tar.gz::https://github.com/gepa-ai/gepa/archive/refs/tags/v0.1.4.tar.gz
+	source = mcp-2.x.patch
 	sha256sums = 9fd2760b683631d6b9f9d7c2ade1027bed56627446c58bbebbfe35e290d2f53a
+	sha256sums = 179ccc40b4038ff918d9b3ce3622293d591c943744f0b3e52d8a797242834780
 
 pkgname = python-gepa
