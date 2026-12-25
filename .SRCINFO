@@ -1,0 +1,16 @@
+pkgbase = pyroclast
+	pkgdesc = From-scratch Rust/HIP inference engine for NemoChonk Nano 95B on RDNA 3 and RDNA 4 Radeons (tested on RX 7900 XTX): page-locked experts, CPU/GPU split, draft guessing, OpenAI-compatible server. With measured benchmarks. (Engine only)
+	pkgver = 0.5.11
+	pkgrel = 1
+	url = https://github.com/AlienTekOrigin/Pyroclast
+	arch = x86_64
+	license = custom:Pyroclast-noncommercial-license
+	makedepends = rust
+	makedepends = rocm-hip-sdk
+	depends = rocm-hip-sdk
+	conflicts = pyroclast-bin
+	conflicts = pyroclast-git
+	source = pyroclast-0.5.11.tar.gz::https://github.com/AlienTekOrigin/Pyroclast/archive/refs/tags/v0.5.11.tar.gz
+	sha256sums = bee0b6e00d66386f03f995ace90796d0c74ccdefd462bcd1b2dad2b79fab9167
+
+pkgname = pyroclast
