@@ -1,13 +1,14 @@
 pkgbase = redukt
 	pkgdesc = Command-line tool for redacting sensitive data
 	pkgver = 0.1.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.glsk.net/glsk/redukt
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	source = redukt-0.1.3.tar.gz::https://git.glsk.net/glsk/redukt/archive/v0.1.3.tar.gz
 	sha256sums = 962c1871a769c32310f1def8a423f11e6d72502b9d3e3c8dae57a4fe506979c0
 

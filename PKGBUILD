@@ -2,12 +2,12 @@
 
 pkgname=redukt
 pkgver=0.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Command-line tool for redacting sensitive data"
 arch=('x86_64' 'aarch64')
 url="https://git.glsk.net/glsk/redukt"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('962c1871a769c32310f1def8a423f11e6d72502b9d3e3c8dae57a4fe506979c0')
