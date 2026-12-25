@@ -29,11 +29,11 @@ pkgbase = arbinel-bin
 	sha256sums = abc6f48872ecbc10205fe61b4b6abc59ab22d4ba484478ec3fbd2f0b95669af9
 	source_x86_64 = arbinel-1.6.0-linux-amd64.xz::https://codefloe.com/arbinel/arbinel/releases/download/v1.6.0/arbinel-1.6.0-linux-amd64.xz
 	source_x86_64 = arbinel-1.6.0-linux-amd64.xz.asc::https://codefloe.com/arbinel/arbinel/releases/download/v1.6.0/arbinel-1.6.0-linux-amd64.xz.asc
-	sha256sums_x86_64 = 1534fb3a16fa3e392bd26a10c6874a4294b0574ca43d89ca984ce20a77d2b0f7
+	sha256sums_x86_64 = 67e4bb6e7e3ce3f38164b8c2f9d471abb831228121299c70de15bc0e6e28710a
 	sha256sums_x86_64 = SKIP
 	source_aarch64 = arbinel-1.6.0-linux-arm64.xz::https://codefloe.com/arbinel/arbinel/releases/download/v1.6.0/arbinel-1.6.0-linux-arm64.xz
 	source_aarch64 = arbinel-1.6.0-linux-arm64.xz.asc::https://codefloe.com/arbinel/arbinel/releases/download/v1.6.0/arbinel-1.6.0-linux-arm64.xz.asc
-	sha256sums_aarch64 = 593c9eb5a6cf83697877c8781cafb0a5d69ee74c03ed3676f58dffedd7b14a44
+	sha256sums_aarch64 = 201a1015dbafa5a1588742343aaa5aeec6a1c523d4a792cdfa8287ca26e8c62b
 	sha256sums_aarch64 = SKIP
 
 pkgname = arbinel-bin
