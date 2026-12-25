@@ -2,13 +2,13 @@
 
 pkgname=ferrite
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A fast, lightweight text editor for Markdown, JSON, YAML, and TOML files.'
 arch=('x86_64' 'aarch64')
 options=(!lto)
 url=https://github.com/OlaProeis/Ferrite
 license=('MIT')
-depends=(glibc gcc-libs zlib hicolor-icon-theme fontconfig freetype2 gdk-pixbuf2 gtk3 webkit2gtk-4.1)
+depends=(glibc libgcc zlib hicolor-icon-theme fontconfig freetype2 gdk-pixbuf2 gtk3 webkit2gtk-4.1)
 makedepends=(cargo)
 conflicts=("$pkgname-bin")
 
