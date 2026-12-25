@@ -1,6 +1,6 @@
 pkgbase = cranky
 	pkgdesc = A minimalist, performant, and modular bar for Hyprland
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/cranky
 	arch = x86_64
@@ -14,10 +14,11 @@ pkgbase = cranky
 	depends = libxkbcommon
 	depends = fontconfig
 	depends = dbus
+	depends = ttf-firacode-nerd
 	optdepends = uwsm: for systemd session management
 	optdepends = pulse-native-provider: volume state for the audio signal
 	options = !lto
-	source = cranky-0.21.0.tar.gz::https://github.com/jaoppb/cranky/archive/v0.21.0.tar.gz
-	sha256sums = ea49ff0269e5fbd6e930e2fb5278bde44b1a8adb4f2292c7dbe83d03e9a24844
+	source = cranky-0.22.0.tar.gz::https://github.com/jaoppb/cranky/archive/v0.22.0.tar.gz
+	sha256sums = 8f8bcce683b0cbb37dd5bfc8161d6190007609c44bf7e19e5c56e4d4f0658960
 
 pkgname = cranky
