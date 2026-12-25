@@ -3,7 +3,7 @@
 _reponame="Sciverse-Agent-Tools"
 pkgname="sciverse"
 pkgdesc="Sciverse Agent Tools — OpenAI / Anthropic / LangChain compatible tool schema and async client for Sciverse retrieval APIs"
-pkgver=1.4.0
+pkgver=1.6.0
 pkgrel=1
 arch=('any')
 url="https://github.com/opendatalab/${_reponame}"
@@ -13,8 +13,8 @@ makedepends=("python-build" "python-hatchling" "python-installer")
 checkdepends=("python-pytest" "python-pytest-asyncio" "python-respx")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgname}-skill-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/web-skill.tgz")
-sha256sums=('56c189beed15383981376d3363c38ff5436d576e6571b589d9992ac8b6b31c77'
-            '168c75af4bec56003d3a1092680cc241326f14cc571283f98d9a01923a977913')
+sha256sums=('e43efb3a3bfa7ced94eb5045022e107521ba465431fb6dacc4f331ceb1259e11'
+            'c542569d9eb35ae6493d7cf1b446a203e834d40a46cfe6cf78d97f38e67f36e2')
 
 build() {
     cd "${_reponame}-${pkgver}/packages/python"
