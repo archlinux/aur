@@ -1,6 +1,6 @@
 pkgbase = level-zero-git
 	pkgdesc = API for accessing low level interfaces in oneAPI platform devices (git version)
-	pkgver = 1.21.9.r0.g74997ed
+	pkgver = 1.37.0.r6.g2e10155
 	pkgrel = 1
 	url = https://spec.oneapi.com/versions/latest/elements/l0/source/index.html
 	arch = x86_64
@@ -19,8 +19,9 @@ pkgname = level-zero-headers-git
 
 pkgname = level-zero-loader-git
 	pkgdesc = oneAPI Level Zero loader (git version)
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	optdepends = level-zero-driver: for packaged Level Zero driver
 	provides = level-zero-loader
 	conflicts = level-zero-loader
