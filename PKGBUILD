@@ -1,5 +1,5 @@
 pkgname=mingw-w64-vtk
-pkgver=9.7.1
+pkgver=9.7.3
 pkgrel=1
 pkgdesc='Software system for 3D computer graphics, image processing, and visualization (mingw-w64)'
 arch=('any')
@@ -9,7 +9,7 @@ depends=('mingw-w64-crt' 'mingw-w64-qt6-base' 'mingw-w64-jsoncpp' 'mingw-w64-exp
 makedepends=('mingw-w64-cmake' 'mingw-w64-wine' 'qt6-base')
 options=('!buildflags' 'staticlibs' '!strip')
 source=("https://www.vtk.org/files/release/${pkgver:0:3}/VTK-${pkgver}.tar.gz")
-sha256sums=('cae04fd355004cb916a409db79d53a208f1221e975aeacc7540ee67b148ee91a')
+sha256sums=('2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
