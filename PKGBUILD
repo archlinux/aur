@@ -1,35 +1,25 @@
-# Maintainer: Tsaitang <tsaitang404@@gmail.com>
+# Maintainer: Tsaitang
 pkgname=ishell
-pkgver=2.0.5
+pkgver=4.0.56
 pkgrel=1
-pkgdesc="轻量又高性能的SSH工具IShell：AI加持，快人一步"
+pkgdesc='iShell Pro SSH client and remote operations desktop app'
 arch=('x86_64')
-url="https://ishell.cc/"
-depends=()
-source=("$pkgname-$pkgver.zip::https://ishell-down.oss-cn-beijing.aliyuncs.com/ishell_linux_$pkgver.zip")
-sha256sums=('3f98cf9af95200d647ee8f61a885bd800b360254141191f45cf8a0a7660b9215')
+url='https://www.ishell.cc/'
+license=('custom')
+depends=('glibc' 'libgcc' 'libstdc++' 'libayatana-appindicator' 'dbus'
+         'fontconfig' 'gdk-pixbuf2' 'glib2' 'gtk3' 'pango' 'systemd-libs'
+         'wayland' 'libx11' 'libxkbcommon' 'libxrandr' 'zlib')
+options=('!strip')
+source=("${pkgname}-${pkgver}.tar.gz::https://update.too1.net/d/ishell-pro/stable/linux-x86_64/${pkgver}/linux-x86_64-tar-gz")
+sha256sums=('8fe92ea363a3382a00b14cc537c9c532bf4025bbfeed3ee3feda67eb611570c1')
 
 package() {
-  # 定义安装目标路径
-  install_dir="$pkgdir/usr/share/ishell"
-
-  # 创建安装目标路径
-  mkdir -p "$install_dir"
-
-  # 解压软件包到安装目标路径
-  bsdtar xf "$srcdir/ishell-$pkgver.zip" -C "$install_dir"
-
-  # 在安装目标路径创建快捷方式
-  mkdir -p "$pkgdir/usr/bin"
-  ln -s "/usr/share/ishell/bundle/ishell" "$pkgdir/usr/bin/ishell"
-
-  # 在安装目标路径创建.desktop文件
-  mkdir -p "$pkgdir/usr/share/applications/"
-  echo "[Desktop Entry]
-  Name=ishell
-  Exec=ishell
-  Icon=/usr/share/ishell/bundle/data/flutter_assets/static/img/logo.png
-  Type=Application
-  Categories=Utility;" > "$pkgdir/usr/share/applications/ishell.desktop"
+  cd "$srcdir/ishell-pro"
+  install -dm755 "$pkgdir/opt/ishell-pro" "$pkgdir/usr/bin"
+  cp -a bin lib share "$pkgdir/opt/ishell-pro/"
+  ln -s /opt/ishell-pro/bin/iShellProNative "$pkgdir/usr/bin/iShellProNative"
+  ln -s /opt/ishell-pro/bin/ishellpro "$pkgdir/usr/bin/ishellpro"
+  ln -s /opt/ishell-pro/bin/iShellProNative "$pkgdir/usr/bin/ishell"
+  install -Dm644 share/applications/cc.ishell.pro.desktop "$pkgdir/usr/share/applications/cc.ishell.pro.desktop"
+  install -Dm644 share/icons/ishell-pro.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/ishell-pro.png"
 }
-
