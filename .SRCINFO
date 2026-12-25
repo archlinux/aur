@@ -1,6 +1,6 @@
 pkgbase = passenger-ide-bin
 	pkgdesc = Open-source IDE for C# and .NET, built with Avalonia
-	pkgver = 0.5.9
+	pkgver = 0.5.10
 	pkgrel = 1
 	url = https://passenger-ide.net
 	arch = x86_64
@@ -22,11 +22,11 @@ pkgbase = passenger-ide-bin
 	conflicts = passenger-ide-git
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/Zaneris/passenger/v0.5.9/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/Zaneris/passenger/v0.5.10/LICENSE
 	sha256sums = c7951b1711cbf79cfbeac8982fcec30e9d3dffeec875f0432b719f49f2136613
-	source_x86_64 = Passenger-linux-x64-0.5.9.tar.gz::https://github.com/Zaneris/passenger/releases/download/v0.5.9/Passenger-linux-x64.tar.gz
-	sha256sums_x86_64 = d29292cec6cf5133257dbf556e124cea184cf8a7b524b1bbe390c3f85e35b43c
-	source_aarch64 = Passenger-linux-arm64-0.5.9.tar.gz::https://github.com/Zaneris/passenger/releases/download/v0.5.9/Passenger-linux-arm64.tar.gz
-	sha256sums_aarch64 = 3ba1b8b87da3d3d5c146c3aec012e5cc2dfc22d6d2be40984af0d130dfca1f38
+	source_x86_64 = Passenger-linux-x64-0.5.10.tar.gz::https://github.com/Zaneris/passenger/releases/download/v0.5.10/Passenger-linux-x64.tar.gz
+	sha256sums_x86_64 = 1660a035e5a86db9e365e33c0e27063afa6681705292611f588cec047e921818
+	source_aarch64 = Passenger-linux-arm64-0.5.10.tar.gz::https://github.com/Zaneris/passenger/releases/download/v0.5.10/Passenger-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7dce74ed15dae7b2816ac0ea40e9b3b008dce2af2f0261af5fbb415dd2e14f48
 
 pkgname = passenger-ide-bin

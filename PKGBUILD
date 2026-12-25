@@ -2,7 +2,7 @@
 
 pkgname=passenger-ide-bin
 _pkgname=passenger-ide
-pkgver=0.5.9
+pkgver=0.5.10
 pkgrel=1
 pkgdesc="Open-source IDE for C# and .NET, built with Avalonia"
 arch=('x86_64' 'aarch64')
@@ -35,13 +35,14 @@ source_aarch64=("Passenger-linux-arm64-${pkgver}.tar.gz::${_url_gh}/releases/dow
 source=("LICENSE::https://raw.githubusercontent.com/Zaneris/passenger/v${pkgver}/LICENSE")
 
 sha256sums=('c7951b1711cbf79cfbeac8982fcec30e9d3dffeec875f0432b719f49f2136613')
-sha256sums_x86_64=('d29292cec6cf5133257dbf556e124cea184cf8a7b524b1bbe390c3f85e35b43c')
-sha256sums_aarch64=('3ba1b8b87da3d3d5c146c3aec012e5cc2dfc22d6d2be40984af0d130dfca1f38')
+sha256sums_x86_64=('1660a035e5a86db9e365e33c0e27063afa6681705292611f588cec047e921818')
+sha256sums_aarch64=('7dce74ed15dae7b2816ac0ea40e9b3b008dce2af2f0261af5fbb415dd2e14f48')
 
 package() {
   cd "${srcdir}/passenger"
 
   local _appid=io.github.zaneris.passenger
+  local _mime=application/x-dotnet
   local _dest="${pkgdir}/opt/${_pkgname}"
 
   # Application and launcher (no install.sh: pacman handles installation)
@@ -62,19 +63,40 @@ package() {
   sed -E \
     -e "s|^Exec=[^ ]+|Exec=${_pkgname}|" \
     -e "s|^TryExec=.*|TryExec=${_pkgname}|" \
+    -e "s|^MimeType=.*|MimeType=${_mime};|" \
     "${_appid}.desktop" > "${_appid}.desktop.pkg"
   install -Dm644 "${_appid}.desktop.pkg" \
     "${pkgdir}/usr/share/applications/${_appid}.desktop"
 
-  # File types (.sln, .slnx, .csproj)
-  install -Dm644 "${_appid}.xml" \
-    "${pkgdir}/usr/share/mime/packages/${_appid}.xml"
+  # File types: a single MIME type for every extension, so that desktops list
+  # one file association instead of one per extension. It replaces upstream's
+  # XML: check that file for new extensions on every update.
+  install -dm755 "${pkgdir}/usr/share/mime/packages"
+  cat > "${pkgdir}/usr/share/mime/packages/${_appid}.xml" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="${_mime}">
+    <comment>.NET solution or project</comment>
+    <comment xml:lang="es">Solución o proyecto de .NET</comment>
+    <sub-class-of type="text/plain"/>
+    <icon name="${_appid}"/>
+    <alias type="application/x-ms-sln"/>
+    <alias type="application/x-ms-slnx"/>
+    <alias type="application/x-ms-slnf"/>
+    <alias type="application/x-ms-csproj"/>
+    <glob pattern="*.sln"/>
+    <glob pattern="*.slnx"/>
+    <glob pattern="*.slnf"/>
+    <glob pattern="*.csproj"/>
+  </mime-type>
+</mime-info>
+EOF
+  chmod 644 "${pkgdir}/usr/share/mime/packages/${_appid}.xml"
 
   # Icons
-  install -Dm644 "${_appid}.svg" \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_appid}.svg"
-  install -Dm644 "${_appid}.png" \
-    "${pkgdir}/usr/share/pixmaps/${_appid}.png"
+  local _icons="${pkgdir}/usr/share/icons/hicolor"
+  install -Dm644 "${_appid}.svg" "${_icons}/scalable/apps/${_appid}.svg"
+  install -Dm644 "${_appid}.png" "${_icons}/256x256/apps/${_appid}.png"
 
   # License
   install -Dm644 "${srcdir}/LICENSE" \
