@@ -3,6 +3,7 @@ pkgname=koxtoolchain
 pkgver=2025.05
 pkgrel=1
 pkgdesc='Build script for various toolchains used by KOReader'
+arch=('any')
 url='https://github.com/koreader/koxtoolchain'
 license=('LicenseRef-unknown')
 depends=(base-devel curl git gperf help2man unzip wget)
