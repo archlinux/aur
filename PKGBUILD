@@ -1,5 +1,5 @@
 pkgname=orangplayer-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Media player for your files, YouTube, YT Music, SoundCloud and Spotify, with lyrics, downloads and skins"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('orangplayer')
 conflicts=('orangplayer' 'orang-player')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/orangplayer-$pkgver-x86_64.tar.zst")
-sha256sums=('1dd963070c0582722b2660d620096fba417b001fa3d5a82916e79de504304027')
+sha256sums=('e436c5d37a98239f556335d56e039b7802eeeb12235436cf74a03b98d0c6c33b')
 
 package() {
     cp -a usr "$pkgdir/"
