@@ -6,7 +6,7 @@
 pkgname=xjobs
 pkgdesc="A utility like xargs, but with enhanced support for multiprocessor machines"
 
-pkgver=20261205
+pkgver=20261221
 pkgrel=1
 
 license=('GPL-2.0')
@@ -18,9 +18,9 @@ checkdepends=('gawk' 'bash')
 depends=('glibc' 'ncurses' 'bash')
 
 source=("http://www.maier-komor.de/${pkgname}/${pkgname}-${pkgver}.tgz")
-md5sums=('2261c1e583fe10fd3d8edebd7d16f0dc')
-sha1sums=('0368bed2e84875505611593335686bef3ad6151a')
-sha256sums=('2d0789bf634c9f5181488d48b1b9145f85ee67bf8fc02c2c4a69fd7e444f2708')
+md5sums=('fb17598cca7b16056cab71e05d68fb81')
+sha1sums=('b62a5acc3510e424bb40a5c6f59378e6ba8eb8d3')
+sha256sums=('3669888cb523354f873d313ccb6e92d119db55b475de6b9d1ca382bf48098f46')
 
 
 build() {
