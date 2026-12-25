@@ -1,6 +1,6 @@
 pkgbase = junie-eap
 	pkgdesc = Junie command‑line client
-	pkgver = 2144.5
+	pkgver = 4327.13
 	pkgrel = 1
 	url = https://github.com/jetbrains/junie
 	arch = x86_64
@@ -12,7 +12,8 @@ pkgbase = junie-eap
 	makedepends = jq
 	depends = bash
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = java-runtime
 	depends = zlib
 	depends = libx11

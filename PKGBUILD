@@ -5,7 +5,7 @@ _binname=junie
 provides=('junie')
 conflicts=('junie')
 
-pkgver=2144.5
+pkgver=4327.13
 pkgrel=1
 pkgdesc="Junie command‑line client"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,8 @@ license=('LicenseRef-Junie')
 depends=(
   'bash'
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'java-runtime'
   'zlib'
   'libx11'
