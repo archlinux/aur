@@ -1,13 +1,14 @@
 pkgbase = jpeg2png
 	pkgdesc = Silky smooth JPEG decoder
 	pkgver = 1.02
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/ThioJoe/jpeg2png
 	arch = x86_64
 	arch = i686
 	license = GPL-3.0-or-later
 	makedepends = help2man
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	depends = libjpeg-turbo
 	depends = libpng
 	depends = libgomp

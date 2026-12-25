@@ -3,14 +3,14 @@
 
 pkgname=jpeg2png
 pkgver=1.02
-pkgrel=3
+pkgrel=4
 pkgdesc="Silky smooth JPEG decoder"
 arch=('x86_64' 'i686')
 url="https://github.com/ThioJoe/${pkgname}"
 license=('GPL-3.0-or-later')
 
 conflicts=("${pkgname}-git")
-depends=('gcc-libs' 'libjpeg-turbo' 'libpng' 'libgomp')
+depends=('glibc' 'libgcc' 'libjpeg-turbo' 'libpng' 'libgomp')
 makedepends=('help2man')
 
 source=("${pkgname}-${pkgver}::$url/archive/refs/tags/v${pkgver}.tar.gz")
