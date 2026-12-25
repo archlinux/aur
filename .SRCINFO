@@ -1,6 +1,6 @@
 pkgbase = tvbench-bin
 	pkgdesc = Ad-free media centre with a modern home screen and many media sources (desktop build)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/v0l/tvbench
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = tvbench-bin
 	provides = tvbench
 	conflicts = tvbench
 	options = !debug
-	source_x86_64 = tvbench-0.1.1-linux-x86_64.tar.gz::https://github.com/v0l/tvbench/releases/download/v0.1.1/tvbench-0.1.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9c30275d58cb00a0bbb3e7dfa86472dd8c30bf6621ae75caa5a234532c827b32
-	source_aarch64 = tvbench-0.1.1-linux-aarch64.tar.gz::https://github.com/v0l/tvbench/releases/download/v0.1.1/tvbench-0.1.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0c8d04e34629a2b23e5404debe2cb9f492f8717d964c6ff84757e4bb38afa2e8
+	source_x86_64 = tvbench-0.1.2-linux-x86_64.tar.gz::https://github.com/v0l/tvbench/releases/download/v0.1.2/tvbench-0.1.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e6bf400a4a92a6f42502e57cd83ee66cf1ffe0f340be4fe9a1134e4566e931cc
+	source_aarch64 = tvbench-0.1.2-linux-aarch64.tar.gz::https://github.com/v0l/tvbench/releases/download/v0.1.2/tvbench-0.1.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 5eedf6b04d439bbfe06ba259721083f394f4d44b86aa18eabac4343945522cc0
 
 pkgname = tvbench-bin
