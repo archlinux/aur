@@ -2,22 +2,21 @@
 
 pkgname=recoil16-dkms
 _srcname=recoil16
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Drivers for the PCSpecialist Recoil 16 AMD (TUXEDO Stellaris 16 Gen7): keyboard backlight, lightbar, power profiles, charge modes, battery health, Copilot key"
 # x86_64: the DKMS sources build against the x86-only ACPI/WMI platform drivers (uniwill-laptop)
 arch=('x86_64')
 url="https://github.com/amad3v/recoil16"
 license=('GPL-2.0-only' 'GPL-2.0-or-later')
-depends=('dkms')
-optdepends=('linux-headers: build the modules for the linux kernel'
-  'recoil16ctl: the control tool (charge modes, lightbar, status and checks)')
+depends=('dkms' 'recoil16ctl')
+optdepends=('linux-headers: build the modules for the linux kernel')
 conflicts=('recoil16-dkms-git')
 install=recoil16.install
 # no binaries in this package
 options=('!debug')
 source=("$_srcname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('792f1f70c25e6ec942ed3fd28a8668666bab70b637e4e6cac7874d08b5841ea4')
+sha256sums=('7d4425f3af373a716db5ae76ac115ded82720e84380b255295ce487d162f4df0')
 
 package() {
   cd "$_srcname-$pkgver" || return
