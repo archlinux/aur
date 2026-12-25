@@ -1,13 +1,12 @@
 pkgbase = voxelcore
 	pkgdesc = Minecraft-like game engine in C++ with OpenGL
 	pkgver = 0.33.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MihailRis/voxelcore
 	arch = x86_64
-	license = custom
+	license = MPL-2.0
 	makedepends = cmake
 	makedepends = sed
-	depends = gcc-libs
 	depends = bash
 	depends = glibc
 	depends = libgcc

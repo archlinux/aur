@@ -2,13 +2,13 @@
 
 pkgname="voxelcore"
 pkgver=0.33.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Minecraft-like game engine in C++ with OpenGL"
 url="https://github.com/MihailRis/$pkgname"
-license=("custom")
+license=("MPL-2.0")
 arch=('x86_64')
 options=("lto" "strip" "!debug")
-depends=("gcc-libs" "bash" "glibc" "libgcc" "libstdc++" "hicolor-icon-theme" "libglvnd" "zlib" "glfw" "glew" "glm" "libpng" "libvorbis" "openal" "luajit" "curl" "freetype2" "openssl")
+depends=("bash" "glibc" "libgcc" "libstdc++" "hicolor-icon-theme" "libglvnd" "zlib" "glfw" "glew" "glm" "libpng" "libvorbis" "openal" "luajit" "curl" "freetype2" "openssl")
 makedepends=("cmake" "sed")
 source=(
     "$pkgname::git+$url.git#tag=v$pkgver"
