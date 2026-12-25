@@ -1,6 +1,6 @@
 # Maintainer: Ángel Guzmán Maeso <angel@guzmanmaeso.com>
 pkgname=whatly-bin
-pkgver=7.9.2
+pkgver=7.9.3
 pkgrel=1
 pkgdesc="Feature-rich WhatsApp Web desktop client based on Qt WebEngine (prebuilt)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('whatly')
 conflicts=('whatly' 'whatly-git')
 options=('!strip')
 source=("Whatly-$pkgver-x86_64.AppImage::https://github.com/shakaran/whatly/releases/download/v$pkgver/Whatly-$pkgver-x86_64.AppImage")
-sha256sums=('1d64cd52bb5f505ab1cd9f2d73f4ee3b9f501157bace85f7f6708c860299ab06')
+sha256sums=('6eef806e96a4b6bdb2be065aa3761447a4d53a3883441a474d4873380e35562a')
 
 package() {
   cd "$srcdir"
@@ -30,7 +30,7 @@ package() {
   # Desktop entry (point Exec at the wrapper) and icon for integration.
   install -Dm644 squashfs-root/net.shakaran.whatly.desktop \
     "$pkgdir/usr/share/applications/net.shakaran.whatly.desktop"
-  sed -i 's|^Exec=.*|Exec=whatly %U|' \
+  sed -i -e 's|^Exec=.*|Exec=whatly %U|' -e '/^X-AppImage-/d' \
     "$pkgdir/usr/share/applications/net.shakaran.whatly.desktop"
 
   local icon="squashfs-root/usr/share/icons/hicolor/scalable/apps/net.shakaran.whatly.svg"
