@@ -1,6 +1,6 @@
 pkgbase = cherry-studio-desktop-bin
 	pkgdesc = AI productivity studio with smart chat, autonomous agents, and 300+ assistants
-	pkgver = 2.2.11
+	pkgver = 2.2.12
 	pkgrel = 1
 	url = https://cherryai.com
 	arch = x86_64
@@ -41,19 +41,19 @@ pkgbase = cherry-studio-desktop-bin
 	depends = xdg-utils
 	optdepends = libayatana-appindicator: system tray integration
 	optdepends = ollama: use local LLMs
-	provides = cherry-studio=2.2.11
+	provides = cherry-studio=2.2.12
 	conflicts = cherry-studio
 	conflicts = cherry-studio-bin
 	conflicts = cherry-studio-electron-bin
 	conflicts = cherry-studio-git
 	conflicts = cherry-studio-git-c
-	noextract = Cherry-Studio-2.2.11-linux-x64.deb
-	noextract = Cherry-Studio-2.2.11-linux-arm64.deb
+	noextract = Cherry-Studio-2.2.12-linux-x64.deb
+	noextract = Cherry-Studio-2.2.12-linux-arm64.deb
 	options = !debug
 	options = !strip
-	source_x86_64 = Cherry-Studio-2.2.11-linux-x64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-linux-x64.deb
-	sha256sums_x86_64 = d7ef5a1dc2b65adcfbaf905026f233ef2c70ea43a2ea07775f8e98079756cc05
-	source_aarch64 = Cherry-Studio-2.2.11-linux-arm64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-linux-arm64.deb
-	sha256sums_aarch64 = d5378666678a6552c69413b9e98af1764d06734a97728033e16c6d1b7b716b5c
+	source_x86_64 = Cherry-Studio-2.2.12-linux-x64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-linux-x64.deb
+	sha256sums_x86_64 = 1ed4ab7a669be81af555e6dd241f5d754e968a7ad6cccac7b2bcb065044c3bcf
+	source_aarch64 = Cherry-Studio-2.2.12-linux-arm64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-linux-arm64.deb
+	sha256sums_aarch64 = 16357655857e18f2295b20832b78c50b2d5e9c7dc3cceaf1a7fd3b405614c01c
 
 pkgname = cherry-studio-desktop-bin
