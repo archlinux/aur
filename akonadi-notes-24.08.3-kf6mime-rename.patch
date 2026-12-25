@@ -1,0 +1,43 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,7 +48,7 @@
+ find_package(Qt6Xml ${QT_REQUIRED_VERSION} CONFIG REQUIRED)
+ 
+ find_package(KF6I18n ${KF_MIN_VERSION} CONFIG REQUIRED)
+-find_package(KPim6Mime ${KMIMELIB_VERSION} CONFIG REQUIRED)
++find_package(KF6Mime ${KMIMELIB_VERSION} CONFIG REQUIRED)
+ ########### Targets ###########
+ 
+ option(USE_UNITY_CMAKE_SUPPORT "Use UNITY cmake support (speedup compile time)" OFF)
+--- a/KPimAkonadiNotesConfig.cmake.in
++++ b/KPimAkonadiNotesConfig.cmake.in
+@@ -3,7 +3,7 @@
+ 
+ @PACKAGE_INIT@
+ include(CMakeFindDependencyMacro)
+-find_dependency(KPim6Mime "@KMIMELIB_VERSION@")
++find_dependency(KF6Mime "@KMIMELIB_VERSION@")
+ 
+ include("${CMAKE_CURRENT_LIST_DIR}/KPim6AkonadiNotesTargets.cmake")
+ @PACKAGE_INCLUDE_QCHTARGETS@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -20,7 +20,7 @@
+ 
+ target_link_libraries(KPim6AkonadiNotes
+     PUBLIC
+-    KPim6::Mime
++    KF6::Mime
+     PRIVATE
+     Qt::Xml
+     KF6::I18n
+--- a/autotests/CMakeLists.txt
++++ b/autotests/CMakeLists.txt
+@@ -6,6 +6,6 @@
+ add_executable(notestest notestest.cpp)
+ add_test(NAME notestest COMMAND notestest)
+ ecm_mark_as_test(notestest)
+-target_link_libraries(notestest KPim6AkonadiNotes KPim6::Mime Qt::Test)
++target_link_libraries(notestest KPim6AkonadiNotes KF6::Mime Qt::Test)
+ 
+ set(CMAKE_PREFIX_PATH ../)
