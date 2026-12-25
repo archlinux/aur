@@ -1,15 +1,16 @@
-# Maintainer: nathawat <nathawat[at]noreply[dot]codeberg[dot]org>
+# Maintainer: Scott <158021536+nathawatc@users.noreply.github.com>
 # Contributor: Maciej <macrionyn@proton.me>
+# shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=disktui
 pkgver=1.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A terminal-based disk management utility built with Rust and Ratatui'
 url='https://github.com/mkbula/disktui'
 arch=('x86_64')
 license=('MIT')
 makedepends=('cargo')
-depends=('gcc-libs' 'parted' 'e2fsprogs' 'cryptsetup' 'polkit' 'which')
+depends=('glibc' 'libgcc' 'parted' 'e2fsprogs' 'cryptsetup' 'polkit' 'which')
 optdepends=(
 	'dosfstools: FAT32 filesystem support'
 	'ntfsprogs: NTFS filesystem support'
