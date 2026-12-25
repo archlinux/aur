@@ -1,9 +1,9 @@
 # Maintainer: Nikos Toutountzoglou <nikos.toutou@protonmail.com>
 
 pkgname=dektec-dtapiservice-bin
-pkgver=5.2.9.142
-pkgrel=2
-_sdkver=2026.09.0
+pkgver=5.2.10.144
+pkgrel=1
+_sdkver=2026.12.0
 pkgdesc="DTAPI daemon that manages a range of DekTec demodulator boards"
 arch=('x86_64')
 url="https://www.dektec.com/downloads/SDK/#linux"
@@ -11,7 +11,7 @@ license=('LicenseRef-custom')
 depends=('libgcc' 'libstdc++' 'glibc' 'dektec-drivers-dkms')
 options=('!strip' '!debug')
 source=("https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${_sdkver}.tar.gz")
-sha256sums=('f7bdf97421b39047efa379cfffbd208114bf0f3cb37c3565d709e46f3157fdf3')
+sha256sums=('1902287a0c4214801b0256c0ccbea3ac349b63eb00842c21369418c32e4a6681')
 
 prepare() {
   cd "${srcdir}/LinuxSDK/DtapiService"
