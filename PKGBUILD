@@ -2,7 +2,7 @@
 
 pkgname=cc-manager-bin
 _pkgname=cc-manager
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (prebuilt)'
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=("$_pkgname")
 # Built and stripped on Arch Linux by the upstream release workflow. Tags have no "v".
 options=('!debug' '!strip')
 source=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('db31fcc336993c272f5ad5339d7ab9165bf635154c6c35184e25feb918026492')
+sha256sums=('a467951e5e120d025765978e2c7a6352e9c65bb2a14848e5b87fd4401ef3f81f')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
