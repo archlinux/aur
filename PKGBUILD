@@ -1,90 +1,54 @@
 # Maintainer: J.P. Ramackers
-# AUR package for Pomodoro Timer — a fully client-side Pomodoro web app.
-# The package builds the app from source and installs it app-style: a desktop
-# entry opens a chrome-less window that serves the built app locally, and the
-# app can also be installed as a PWA in the browser.
+# AUR package for Pomodoro Timer — a standalone Tauri desktop app with the
+# same client-side web/PWA codebase. Builds the native binary from source and
+# embeds the frontend, so no local HTTP server or browser is needed.
 #
 # AUR updates mirror the GitHub Pages release flow: on each release, bump
-# pkgver + sha256sums here (and in .SRCINFO) and resubmit to AUR. Do not bump
-# the version or resubmit without explicit user instruction.
+# pkgver + sha256sums here (and in .SRCINFO) and push to the AUR repository.
+# Do not bump the version or resubmit without explicit user instruction.
 
 pkgname=pomodoro-timer-web
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Fully client-side Pomodoro web app: focus/break timer, tasks, streaks, daily challenge, music player, statistics, settings and shortcuts"
+pkgdesc="Standalone desktop Pomodoro timer with tasks, streaks, daily challenge, local music, statistics and shortcuts"
 url="https://github.com/vlaktaks/pomodoro-timer"
 license=('MIT')
-arch=('any')
-makedepends=('nodejs' 'npm')
-depends=('python')
+arch=('x86_64')
+makedepends=('nodejs' 'npm' 'rust' 'pkgconf' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus')
+depends=('cairo' 'dbus' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup3' 'pango' 'webkit2gtk-4.1')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/vlaktaks/pomodoro-timer/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b356ae16e48e795419a56a6881703f9bfa2f4fbe002fea26697f2f0dc282c7ad')
+sha256sums=('e74951b488a0af92dc5b8934048ea128d0832eae7f2161ac12590ba272684dd7')
 
 build() {
   cd "${srcdir}/pomodoro-timer-${pkgver}"
   npm ci
-  npm run build
+  npm run tauri build -- --no-bundle
 }
 
 package() {
   cd "${srcdir}/pomodoro-timer-${pkgver}"
 
-  # Built static app.
-  install -d "${pkgdir}/usr/share/${pkgname}"
-  cp -r dist/. "${pkgdir}/usr/share/${pkgname}/"
+  # Native desktop binary (also used for --version).
+  install -Dm755 src-tauri/target/release/pomodoro-timer "${pkgdir}/usr/bin/${pkgname}"
 
-  # App icon for the desktop entry.
-  install -Dm644 dist/icon.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
+  # Application icons for the desktop entry.
+  install -Dm644 dist/icon-512.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
+  install -Dm644 dist/icon-192.png "${pkgdir}/usr/share/icons/hicolor/192x192/apps/${pkgname}.png"
 
-  # Desktop entry (appears in the app menu).
+  # Desktop entry; filename and StartupWMClass match the Tauri/GTK app ID.
   install -d "${pkgdir}/usr/share/applications"
-  cat > "${pkgdir}/usr/share/applications/${pkgname}.desktop" <<'DESKTOP'
+  cat > "${pkgdir}/usr/share/applications/io.github.vlaktaks.pomodoro.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
 Name=Pomodoro Timer
 GenericName=Pomodoro Timer
-Comment=Client-side Pomodoro timer with tasks, streaks and statistics
+Comment=Standalone Pomodoro timer with tasks, streaks, statistics and local music
 Exec=/usr/bin/pomodoro-timer-web
 Icon=pomodoro-timer-web
 Terminal=false
 Categories=Utility;
-StartupWMClass=pomodoro-timer-web
+StartupWMClass=io.github.vlaktaks.pomodoro
 DESKTOP
-
-  # Launcher: serve the built app locally and open it app-style (chrome-less).
-  install -d "${pkgdir}/usr/bin"
-  cat > "${pkgdir}/usr/bin/${pkgname}" <<'LAUNCH'
-#!/usr/bin/env bash
-# Serve the built app on localhost and open it in app (chrome-less) mode.
-set -euo pipefail
-APP_DIR="/usr/share/pomodoro-timer-web"
-PORT="${POMODORO_PORT:-4173}"
-URL="http://127.0.0.1:${PORT}/"
-VERSION="0.2.1"
-
-if [[ "${1:-}" == "--version" || "${1:-}" == "-v" || "${1:-}" == "version" ]]; then
-  echo "pomodoro-timer-web ${VERSION}"
-  exit 0
-fi
-
-# Start a local static server if it is not already running.
-if ! curl -sf -o /dev/null "${URL}"; then
-  python3 -m http.server "${PORT}" --directory "${APP_DIR}" >/dev/null 2>&1 &
-  sleep 0.3
-fi
-
-# Open app-style if a chromium-family browser is available, else default browser.
-if command -v chromium >/dev/null 2>&1; then
-  chromium --app="${URL}" >/dev/null 2>&1 &
-elif command -v microsoft-edge >/dev/null 2>&1; then
-  microsoft-edge --app="${URL}" >/dev/null 2>&1 &
-elif command -v google-chrome >/dev/null 2>&1; then
-  google-chrome --app="${URL}" >/dev/null 2>&1 &
-else
-  xdg-open "${URL}" >/dev/null 2>&1
-fi
-LAUNCH
-  chmod 755 "${pkgdir}/usr/bin/${pkgname}"
 
   # License.
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
