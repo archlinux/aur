@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.15.0
+pkgver=4.15.1
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -32,6 +32,7 @@ depends=(
     'kitty'
     'ranger'
     'wl-clipboard'
+    'xdg-utils'
     'wtype'
     'cliphist'
     'grim'
@@ -67,13 +68,15 @@ optdepends=(
     'brave-bin: Brave follows the eDEX theme (edex-de brave-setup)'
     'webkit2gtk-4.1: eDEX Link Google sign-in window (texts pairing)'
     'python-gobject: eDEX Link Google sign-in window (texts pairing)'
+    'wireguard-tools: create WireGuard tunnels in the privacy panel'
+    'libpulse: eDEX Link "find my laptop" ring (paplay)'
 )
 # aws-lc-sys (rustls crypto) builds C code; makepkg's LTO flags break linking it.
 options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a678445a7532c84246782388e4e28be2e5febc7c9e59ec025e3e56dd52006a41')
+sha256sums=('260b93d7d84432dac0f6da882bb1ac3678206289ade388fa9cafbf47c9fc760b')
 
 build() {
     cd "eDEX-DE-${pkgver}"
