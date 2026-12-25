@@ -1,12 +1,12 @@
 pkgbase = cs-libguarded
 	pkgdesc = Header only library for multithreaded programming
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://www.copperspice.com/
 	arch = any
 	license = BSD-2-Clause
 	makedepends = cmake
-	source = https://github.com/copperspice/cs_libguarded/archive/libguarded-2.0.0/cs-libguarded-2.0.0.tar.gz
-	sha256sums = e628c84649d3e73d595ca013fe622b7359cb5e744903120a9f93a2427ce68107
+	source = https://github.com/copperspice/cs_libguarded/archive/libguarded-2.0.1/cs-libguarded-2.0.1.tar.gz
+	sha256sums = 59167282e7a7957a614271d993c3070fadddf895d0f5aecf08f2e4e90d16ee2d
 
 pkgname = cs-libguarded

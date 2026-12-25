@@ -1,15 +1,16 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=cs-libguarded
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc='Header only library for multithreaded programming'
 arch=('any')
 url='https://www.copperspice.com/'
 license=('BSD-2-Clause')
-makedepends=('cmake')
+makedepends=(
+    'cmake')
 source=("https://github.com/copperspice/cs_libguarded/archive/libguarded-${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('e628c84649d3e73d595ca013fe622b7359cb5e744903120a9f93a2427ce68107')
+sha256sums=('59167282e7a7957a614271d993c3070fadddf895d0f5aecf08f2e4e90d16ee2d')
 
 build() {
     cmake -B build -S "cs_libguarded-libguarded-${pkgver}" \
@@ -17,7 +18,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX='/usr' \
         -DBUILD_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
