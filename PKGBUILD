@@ -19,7 +19,7 @@ pkgname=(
   'superiotool'
 )
 pkgbase=coreboot-utils
-pkgver=26.09
+pkgver=26.12
 pkgrel=1
 pkgdesc="Tools and utilities to work with coreboot firmware"
 url="https://www.coreboot.org"
@@ -34,7 +34,6 @@ depends=(
 #  'qt5-base'  # coreboot-configurator
 #  'qt5-svg'  # coreboot-configurator
 #  'yaml-cpp'  # coreboot-configurator
-  'zlib'
 )
 makedepends=(
   'go'
@@ -42,7 +41,7 @@ makedepends=(
 #  'meson'  # coreboot-configurator
 )
 source=("https://coreboot.org/releases/coreboot-$pkgver.tar.xz"{,.sig})
-sha256sums=('cd980020c811627fe816eee933de15723681c9bcf370f7a680c41f0663c207da'
+sha256sums=('28debb686f51b6b130db296960eb45f369f442771074d9be217995da62a39458'
             'SKIP')
 validpgpkeys=('C75AAA4E5C9DB017C1DC6EDBDB1B0EC29202D874' # Matt DeVillier <matt.devillier@gmail.com>
               '574CE6F6855CFDEB7D368E9D19796C2B3E4F7DF7') # Martin Roth (coreboot developer) <martin@coreboot.org>
@@ -50,9 +49,18 @@ validpgpkeys=('C75AAA4E5C9DB017C1DC6EDBDB1B0EC29202D874' # Matt DeVillier <matt.
 prepare() {
   cd "coreboot-$pkgver"
 
+  _programs=(
+    cbmem
+    ectool
+    intelmetool
+    nvramtool
+    pmh7tool
+    superiotool
+  )
+
   # sbin > bin
-  for program in cbmem ectool intelmetool inteltool nvramtool pmh7tool superiotool; do
-    sed -i 's/sbin/bin/g' "util/${program}/Makefile"
+  for program in "${_programs[@]}"; do
+    sed -i 's/sbin/bin/g' "util/${program#*::}/Makefile"
   done
   sed -i 's/sbin/bin/g' util/msrtool/Makefile.in
 }
@@ -148,6 +156,7 @@ build() {
 
 package_acpidump-all() {
   pkgdesc="Walk through all ACPI tables with their addresses"
+  arch=('any')
   depends=(
     'acpica'
     'bash'
@@ -158,15 +167,18 @@ package_acpidump-all() {
 }
 
 package_amdfwtool() {
-  pkgdesc="Create AMD firmware combination"
-  depends=('glibc')
+  pkgdesc="Tools to create and read from AMD firmware combinations"
+  depends=(
+    'glibc'
+    'openssl'
+  )
 
   cd "coreboot-$pkgver"
   install -Dm755 "util/$pkgname"/{"$pkgname",amdfwread} -t "$pkgdir/usr/bin/"
 }
 
 package_autoport() {
-  pkgdesc="Automated porting coreboot to Sandy Bridge/Ivy Bridge platforms"
+  pkgdesc="Automated porting coreboot to Sandy Bridge/Ivy Bridge/Haswell platforms"
   depends=(
     'acpica'
     'dmidecode'
@@ -193,7 +205,7 @@ package_cbfstool() {
 }
 
 package_cbmem() {
-  pkgdesc="coreboot console log reader"
+  pkgdesc="Coreboot console log reader"
   depends=('glibc')
 
   cd "coreboot-$pkgver"
@@ -214,7 +226,7 @@ package_coreboot-configurator() {
 }
 
 package_ectool() {
-  pkgdesc="Dump the RAM of a laptop's Embedded/Environmental Controller (EC)"
+  pkgdesc="Dumps the RAM of a laptop's Embedded/Environmental Controller (EC)"
   depends=('glibc')
 
   cd "coreboot-$pkgver"
@@ -223,11 +235,7 @@ package_ectool() {
 
 package_ifdtool() {
   pkgdesc="Extract and dump Intel Firmware Descriptor information"
-  depends=(
-    'glibc'
-    'pciutils'
-    'zlib'
-  )
+  depends=('glibc')
 
   cd "coreboot-$pkgver"
   make -C "util/$pkgname" PREFIX='/usr' DESTDIR="$pkgdir" install
@@ -238,7 +246,6 @@ package_intelmetool() {
   depends=(
     'glibc'
     'pciutils'
-    'zlib'
   )
 
   cd "coreboot-$pkgver"
@@ -250,7 +257,6 @@ package_inteltool() {
   depends=(
     'glibc'
     'pciutils'
-    'zlib'
   )
 
   cd "coreboot-$pkgver"
@@ -267,6 +273,7 @@ package_intelvbttool() {
 
 package_me_cleaner() {
   pkgdesc="Tool for partial deblobbing of Intel ME/TXE firmware images"
+  arch=('any')
   depends=('python')
 
   cd "coreboot-$pkgver"
@@ -280,7 +287,6 @@ package_msrtool() {
   depends=(
     'glibc'
     'pciutils'
-    'zlib'
   )
 
   cd "coreboot-$pkgver"
@@ -309,7 +315,6 @@ package_superiotool() {
   depends=(
     'glibc'
     'pciutils'
-    'zlib'
   )
 
   cd "coreboot-$pkgver"

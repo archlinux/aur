@@ -1,6 +1,6 @@
 pkgbase = coreboot-utils
 	pkgdesc = Tools and utilities to work with coreboot firmware
-	pkgver = 26.09
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://www.coreboot.org
 	arch = x86_64
@@ -11,25 +11,26 @@ pkgbase = coreboot-utils
 	depends = glibc
 	depends = pciutils
 	depends = python
-	depends = zlib
-	source = https://coreboot.org/releases/coreboot-26.09.tar.xz
-	source = https://coreboot.org/releases/coreboot-26.09.tar.xz.sig
+	source = https://coreboot.org/releases/coreboot-26.12.tar.xz
+	source = https://coreboot.org/releases/coreboot-26.12.tar.xz.sig
 	validpgpkeys = C75AAA4E5C9DB017C1DC6EDBDB1B0EC29202D874
 	validpgpkeys = 574CE6F6855CFDEB7D368E9D19796C2B3E4F7DF7
-	sha256sums = cd980020c811627fe816eee933de15723681c9bcf370f7a680c41f0663c207da
+	sha256sums = 28debb686f51b6b130db296960eb45f369f442771074d9be217995da62a39458
 	sha256sums = SKIP
 
 pkgname = acpidump-all
 	pkgdesc = Walk through all ACPI tables with their addresses
+	arch = any
 	depends = acpica
 	depends = bash
 
 pkgname = amdfwtool
-	pkgdesc = Create AMD firmware combination
+	pkgdesc = Tools to create and read from AMD firmware combinations
 	depends = glibc
+	depends = openssl
 
 pkgname = autoport
-	pkgdesc = Automated porting coreboot to Sandy Bridge/Ivy Bridge platforms
+	pkgdesc = Automated porting coreboot to Sandy Bridge/Ivy Bridge/Haswell platforms
 	depends = acpica
 	depends = dmidecode
 	depends = ectool
@@ -44,30 +45,26 @@ pkgname = cbfstool
 	optdepends = qemu-system-x86
 
 pkgname = cbmem
-	pkgdesc = coreboot console log reader
+	pkgdesc = Coreboot console log reader
 	depends = glibc
 
 pkgname = ectool
-	pkgdesc = Dump the RAM of a laptop's Embedded/Environmental Controller (EC)
+	pkgdesc = Dumps the RAM of a laptop's Embedded/Environmental Controller (EC)
 	depends = glibc
 
 pkgname = ifdtool
 	pkgdesc = Extract and dump Intel Firmware Descriptor information
 	depends = glibc
-	depends = pciutils
-	depends = zlib
 
 pkgname = intelmetool
 	pkgdesc = Dump interesting things about Management Engine
 	depends = glibc
 	depends = pciutils
-	depends = zlib
 
 pkgname = inteltool
 	pkgdesc = Provides information about Intel CPU/chipset hardware configuration
 	depends = glibc
 	depends = pciutils
-	depends = zlib
 
 pkgname = intelvbttool
 	pkgdesc = Parse VBT from VGA BIOS
@@ -75,13 +72,13 @@ pkgname = intelvbttool
 
 pkgname = me_cleaner
 	pkgdesc = Tool for partial deblobbing of Intel ME/TXE firmware images
+	arch = any
 	depends = python
 
 pkgname = msrtool
 	pkgdesc = Dump chipset-specific MSR registers
 	depends = glibc
 	depends = pciutils
-	depends = zlib
 
 pkgname = nvramtool
 	pkgdesc = Read and write coreboot parameters and display information from the coreboot table in CMOS/NVRAM
@@ -95,4 +92,3 @@ pkgname = superiotool
 	pkgdesc = User-space utility to detect Super I/O of a mainboard and provide detailed information about the register contents of the Super I/O
 	depends = glibc
 	depends = pciutils
-	depends = zlib
