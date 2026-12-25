@@ -1,0 +1,17 @@
+pkgbase = ros2-lyrical-behaviortree_cpp
+	pkgdesc = Behavior Trees library for task planning and execution (v4, for ROS 2 Lyrical)
+	pkgver = 4.11.2
+	pkgrel = 1
+	url = https://index.ros.org/p/behaviortree_cpp/
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = cppzmq
+	depends = ros2-lyrical
+	depends = sqlite
+	depends = zeromq
+	depends = tinyxml2
+	source = behaviortree_cpp-4.11.2.tar.gz::https://github.com/BehaviorTree/BehaviorTree.CPP/archive/refs/tags/4.11.2.tar.gz
+	sha256sums = f7859d7352fb3d9f587c9949f9292da638263a7bd4319404f74bd4bbb2bbd543
+
+pkgname = ros2-lyrical-behaviortree_cpp
