@@ -1,11 +1,12 @@
 pkgbase = dektec-dtapiservice-bin
 	pkgdesc = DTAPI daemon that manages a range of DekTec demodulator boards
 	pkgver = 5.2.9.142
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.dektec.com/downloads/SDK/#linux
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = dektec-drivers-dkms
 	options = !strip

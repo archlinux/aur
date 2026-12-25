@@ -2,13 +2,13 @@
 
 pkgname=dektec-dtapiservice-bin
 pkgver=5.2.9.142
-pkgrel=1
+pkgrel=2
 _sdkver=2026.09.0
 pkgdesc="DTAPI daemon that manages a range of DekTec demodulator boards"
 arch=('x86_64')
 url="https://www.dektec.com/downloads/SDK/#linux"
 license=('LicenseRef-custom')
-depends=('gcc-libs' 'glibc' 'dektec-drivers-dkms')
+depends=('libgcc' 'libstdc++' 'glibc' 'dektec-drivers-dkms')
 options=('!strip' '!debug')
 source=("https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${_sdkver}.tar.gz")
 sha256sums=('f7bdf97421b39047efa379cfffbd208114bf0f3cb37c3565d709e46f3157fdf3')
