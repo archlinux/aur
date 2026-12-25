@@ -3,7 +3,7 @@
 # Uses the prebuilt binary tree from the GitHub release published by MiaoZeKai.
 pkgname=openremote-wayland-fix-bin
 pkgver=0.4.1
-pkgrel=6
+pkgrel=7
 pkgdesc="OpenRemote Linux Wayland/KDE/Denial fix（AI开发, unofficial）"
 arch=('x86_64')
 url="https://github.com/MiaoZeKai/open-remote"
@@ -13,8 +13,8 @@ provides=('openremote-wayland-fix')
 conflicts=('openremote-wayland-fix')
 options=('!strip' '!debug')
 install='openremote-wayland-fix.install'
-source=("https://github.com/MiaoZeKai/open-remote/releases/download/v0.4.1-wayland-fix-6/openremote-wayland-fix-${pkgver}.tar.zst")
-sha256sums=('eb817618f41b784f7085a339dfa3cbba18d034e80848b08b960932584042ca06')
+source=("https://github.com/MiaoZeKai/open-remote/releases/download/v0.4.1-wayland-fix-7/openremote-wayland-fix-${pkgver}.tar.zst")
+sha256sums=('477a9140e63fdf67c2c08204a2ffcaacb23b088e32f09d72946c18ab31368142')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/opt" "$pkgdir/"
