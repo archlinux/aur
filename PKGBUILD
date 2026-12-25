@@ -14,7 +14,7 @@ pkgdesc="Smart contract programming language."
 arch=("x86_64")
 url="https://github.com/argotorg/${pkgname}"
 license=("GPL-3.0-or-later")
-depends=("gcc-libs" "glibc")
+depends=("bash" "glibc" "libgcc" "libstdc++" "python")
 optdepends=("cvc5: SMT checker"
     "z3: SMT checker")
 makedepends=("boost" "cmake" "fmt" "nlohmann-json" "range-v3")
