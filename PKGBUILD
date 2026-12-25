@@ -1,14 +1,14 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bibavpn-desktop
 pkgver=1.7.8
-pkgrel=1
+pkgrel=2
 pkgdesc="BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket"
 arch=('x86_64')
 url="https://github.com/Eljaja/BibaVPN"
 license=('MIT')
 # webkit2gtk-4.1 + gtk3 pull the rest of the GUI stack; libayatana-appindicator
 # is dlopen'd at runtime for the system tray (tauri tray-icon feature).
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'gcc-libs')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'libgcc' 'libstdc++')
 # boring-tls (forced in tauri.conf) builds vendored BoringSSL: cmake compiles it,
 # clang/libclang backs boring-sys' bindgen step.
 makedepends=('cargo' 'npm' 'cmake' 'clang' 'git')
