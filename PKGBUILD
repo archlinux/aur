@@ -4,7 +4,7 @@
 
 _pkgname=asdf
 pkgname=asdf-vm
-pkgver=0.20.2
+pkgver=0.20.3
 pkgrel=1
 pkgdesc='Extendable version manager with support for Ruby, Node.js, Elixir, Erlang & more'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ optdepends=(
 )
 install=asdf-vm.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/asdf-vm/asdf/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3')
+sha256sums=('acb63c6caacff74d6047b3baf3ebdd6b7678922ffc39d2f7bb51a67d04f289fa')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
