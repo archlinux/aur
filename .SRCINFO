@@ -1,0 +1,15 @@
+pkgbase = ttf-gwm-sans
+	pkgdesc = GWM Sans (长城共享体) UI fonts: Chinese-Latin, W1G-Latin, Arabic, Hebrew and Thai
+	pkgver = 1.00
+	pkgrel = 1
+	url = https://www.gwm.com.cn/gwmsans/fontdownload.html
+	arch = any
+	license = LicenseRef-GWMSans
+	provides = gwmsans-fonts
+	conflicts = gwmsans-fonts
+	source = GWMSansAll-1.00.zip::https://res.gwm.com.cn/GwmCn/fonts/gwmsans/package/GWMSansAll.zip
+	source = gwmsans-license.txt
+	sha256sums = f435b53cd0b1962a801e4e31391ee34af69bb5907ffd85a6967297eefb7c8308
+	sha256sums = 13e6a59f32a8e38d2a9ec4086067c33a06c3bef846864b3ba11f781a12db2bd3
+
+pkgname = ttf-gwm-sans
