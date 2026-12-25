@@ -1,27 +1,39 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 pkgname=shisa
-pkgver=0.1.15
+pkgver=0.1.16
 pkgrel=1
 pkgdesc='App lock for KDE Plasma 6 on Wayland: hides private windows and gates launches via fanotify'
 arch=('x86_64')
 url='https://github.com/RiverOnVenus/Shisa'
 license=('GPL-3.0-or-later')
-depends=('polkit' 'dbus' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme')
-makedepends=('cargo' 'nodejs' 'npm')
+depends=(
+    'polkit'
+    'dbus'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'wayland'
+    'fontconfig'
+    'vulkan-icd-loader'
+    'vulkan-driver'
+    'hicolor-icon-theme'
+)
+makedepends=('cargo')
+checkdepends=('nodejs')
 optdepends=(
     'noto-fonts-cjk: Chinese UI font'
     'kconfig: hide the notifications of locked apps (kwriteconfig6)'
 )
 install=shisa.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('0a88c37cabf82d0e2e418d0824a419fce5745374d8444ac95ba9bc2b5bcab32e')
+sha256sums=('8573f45cb7acde122e130d544853779080d584675e37d74dbf684162c823155e')
+# wayland-backend's C log shim fails to link from GCC LTO objects under rust-lld.
+options=('!lto')
 
 prepare() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked
-    ( cd gui/shisa-settings/src-tauri && cargo fetch --locked )
-    ( cd gui/shisa-settings && npm ci --cache "$srcdir/npm-cache" --no-audit --no-fund )
 }
 
 build() {
@@ -30,19 +42,14 @@ build() {
     # Keep build paths out of the binaries so the package does not mention
     # the build directory.
     export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/build/shisa --remap-path-prefix=$HOME/.cargo=/build/cargo"
-    # The settings window is a Tauri app. Its frontend is built here so the
-    # package is built from source rather than from a prebuilt bundle.
-    ( cd gui/shisa-settings && npm run build )
     cargo build --release --frozen
-    ( cd gui/shisa-settings/src-tauri && cargo build --release --frozen --features custom-protocol )
 }
 
 check() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     cargo test --workspace --release --frozen
-    ( cd gui/shisa-settings && npm test )
-    ( cd gui/shisa-settings/src-tauri && cargo test --release --frozen )
+    cargo test -p shisa-agent --test kwin_virtual --release --frozen -- --ignored --show-output
     node --test crates/shisa-agent/tests/*.test.mjs
 }
 
@@ -50,12 +57,15 @@ package() {
     cd "$pkgname-$pkgver"
 
     install -Dm755 target/release/shisad "$pkgdir/usr/bin/shisad"
+    install -Dm755 target/release/shisa-folders "$pkgdir/usr/bin/shisa-folders"
     install -Dm755 target/release/shisa "$pkgdir/usr/bin/shisa"
     install -Dm755 target/release/shisa-agent "$pkgdir/usr/bin/shisa-agent"
-    install -Dm755 gui/shisa-settings/src-tauri/target/release/shisa-settings \
-        "$pkgdir/usr/bin/shisa-settings"
+    install -Dm755 target/release/shisa-settings "$pkgdir/usr/bin/shisa-settings"
 
     install -Dm644 data/shisad.service "$pkgdir/usr/lib/systemd/system/shisad.service"
+    install -Dm644 data/shisa-folders.service "$pkgdir/usr/lib/systemd/system/shisa-folders.service"
+    install -Dm644 data/shisa-folder.servicemenu \
+        "$pkgdir/usr/share/kio/servicemenus/shisa-folder.desktop"
     install -Dm644 data/shisa-agent.service "$pkgdir/usr/lib/systemd/user/shisa-agent.service"
 
     install -Dm644 data/io.github.RiverOnVenus.Shisa.policy \
