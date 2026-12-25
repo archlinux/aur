@@ -1,0 +1,27 @@
+pkgbase = twirchat-bin
+	pkgdesc = Multi-platform desktop chat client for Twitch, YouTube, Kick, and VK Play Live
+	pkgver = 1.28.2
+	pkgrel = 1
+	url = https://github.com/Satont/twirchat
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = libxcb
+	optdepends = xdg-utils: open links in the default browser
+	optdepends = libnotify: desktop notifications
+	optdepends = libcanberra: notification sound effects
+	optdepends = pipewire-audio: notification sound playback
+	provides = twirchat
+	conflicts = twirchat
+	options = !strip
+	options = !debug
+	source = twirchat-1.28.2.tar.gz::https://github.com/Satont/twirchat/releases/download/v1.28.2/dev.twirchat.app-linux-x64-Portable.tar.gz
+	sha256sums = a892fbccadff70862117302f5b1c85e242e178aa35ae40aa4a8059767824a283
+
+pkgname = twirchat-bin
