@@ -1,16 +1,14 @@
 pkgname=zaptide-git
-pkgver=0.8.0.r450.gba4312e
+pkgver=1.1.0.r559.g2abeaa3
 pkgrel=1
-pkgdesc="Native WhatsApp client built with GTK4 and libadwaita (Git version)"
-arch=('x86_64' 'aarch64')
+pkgdesc="Fast, native WhatsApp client in Rust, GTK4 and libadwaita (git version)"
+arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
 license=('MIT')
 depends=(
-  'alsa-lib'
   'bubblewrap'
   'cairo'
   'fontconfig'
-  'gcc-libs'
   'glib2'
   'glibc'
   'glycin'
@@ -20,6 +18,7 @@ depends=(
   'gstreamer'
   'gtk4>=4.14'
   'libadwaita>=1.10'
+  'libgcc'
   'libseccomp'
   'openssl'
   'pango'
@@ -34,7 +33,7 @@ optdepends=(
 provides=("zaptide=${pkgver}")
 conflicts=('zaptide' 'zaptide-bin')
 options=('!debug' '!lto')
-source=("zaptide::git+${url}.git#branch=main")
+source=("git+${url}.git#branch=main")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -65,22 +64,22 @@ build() {
 package() {
   cd "zaptide"
   install -Dm755 target/release/zaptide "${pkgdir}/usr/bin/zaptide"
-  install -Dm644 data/dev.luminusos.ZapTide.desktop \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
-  sed -i 's/^Icon=zaptide$/Icon=dev.luminusos.ZapTide/' \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
+  install -Dm644 data/org.luminusos.ZapTide.desktop \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
+  sed -i 's/^Icon=zaptide$/Icon=org.luminusos.ZapTide/' \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
   install -Dm644 data/icons/zaptide.svg \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/dev.luminusos.ZapTide.svg"
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/org.luminusos.ZapTide.svg"
   local icon lang
   for icon in zaptide-symbolic zaptide-unread-symbolic; do
     install -Dm644 "data/icons/${icon}.svg" \
-      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/dev.luminusos.ZapTide}.svg"
+      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/org.luminusos.ZapTide}.svg"
   done
   for lang in $(cat po/LINGUAS); do
     install -Dm644 "po/${lang}.mo" \
       "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES/zaptide.mo"
   done
-  install -Dm644 packaging/flatpak/dev.luminusos.ZapTide.metainfo.xml \
-    "${pkgdir}/usr/share/metainfo/dev.luminusos.ZapTide.metainfo.xml"
+  install -Dm644 packaging/flatpak/org.luminusos.ZapTide.metainfo.xml \
+    "${pkgdir}/usr/share/metainfo/org.luminusos.ZapTide.metainfo.xml"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
