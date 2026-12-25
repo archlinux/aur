@@ -1,7 +1,7 @@
 # Maintainer: Dustin Pilgrim <dustin.pilgrim1997@gmail.com>
 
 pkgname=halley
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="Spatial Wayland compositor built around infinite workspace navigation"
 arch=('x86_64')
@@ -34,7 +34,7 @@ optdepends=(
 )
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d1322862f2fcba7e6b424a13ea31e783c046d5f873439a86b875e02b48799942')
+sha256sums=('b5d3c782940c94dfd22cb97365436b5873261f5d1e17d075aa5b5cf83fbcadac')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"

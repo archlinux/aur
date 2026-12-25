@@ -1,6 +1,6 @@
 pkgbase = halley
 	pkgdesc = Spatial Wayland compositor built around infinite workspace navigation
-	pkgver = 0.10.1
+	pkgver = 0.10.2
 	pkgrel = 1
 	url = https://github.com/saltnpepper97/halley
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = halley
 	optdepends = wireplumber: provides wpctl for default media-key bindings
 	options = !debug
 	options = !lto
-	source = halley-0.10.1.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v0.10.1.tar.gz
-	sha256sums = d1322862f2fcba7e6b424a13ea31e783c046d5f873439a86b875e02b48799942
+	source = halley-0.10.2.tar.gz::https://github.com/saltnpepper97/halley/archive/refs/tags/v0.10.2.tar.gz
+	sha256sums = b5d3c782940c94dfd22cb97365436b5873261f5d1e17d075aa5b5cf83fbcadac
 
 pkgname = halley
