@@ -1,6 +1,6 @@
 # Maintainer: Stevezxc <stevezhou586 at gmail dot com>
 pkgname=ednovas-cloud
-pkgver=1.1.103
+pkgver=1.1.104
 pkgrel=1
 pkgdesc="EdNovas Cloud Proxy Client. Official desktop client for EdNovas Cloud services."
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ optdepends=('libappindicator')
 options=('!strip' '!debug')
 source_x86_64=("https://storage.ednovas.org/desktop/${pkgver}/EdNovas-Cloud-${pkgver}-Linux-amd64.deb")
 source_aarch64=("https://storage.ednovas.org/desktop/${pkgver}/EdNovas-Cloud-${pkgver}-Linux-arm64.deb")
-sha512sums_x86_64=('70c4f90e1255ede99140f1ace02172eb1a80f67d220f920256f1483b7911049e37b8f2095887f78b2a6e4be39578461d817f47390145b2e063e1d139cac98b5a')
-sha512sums_aarch64=('d8ddc1d07a6699701565985b400f209f3e17d7d9ef170d5de5ce80ec7885e28ebbc882b0a4c4ea7e8f8d81efa6bf10b0b08fd3e7724c2c02d294dfd20b0d2ddb')
+sha512sums_x86_64=('989e6f85ff1a9461d88ee7a2b347be30f0fac5956702458ca455e48614a271da089aa5f4d665d8584518113984437a8d7183e41ce7b55a14eac730a85b89cee3')
+sha512sums_aarch64=('6de06bf6fa7b51d0dcc73cb5e7607abdb53358ec748d1c4bad9d99a60627f27ec3093f8de137efdc88416635e549369f21c84e14952dc342fd67db3cd619c1c7')
 
 package(){
 	tar -xJ -f data.tar.xz -C "${pkgdir}"
