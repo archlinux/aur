@@ -1,0 +1,13 @@
+pkgbase = linuksweeper-git
+	pkgdesc = a minimalist minesweeper clone for linux
+	pkgver = 27cc4454
+	pkgrel = 1
+	url = https://www.codeberg.org/koh/linuksweeper
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	depends = raylib
+	source = linuksweeper::git+https://www.codeberg.org/koh/linuksweeper.git
+	sha256sums = SKIP
+
+pkgname = linuksweeper-git
