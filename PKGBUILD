@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=qs-git
-pkgver=0.1.1.r1.gcdf8cc0
+pkgver=0.4.0.r0.gd921725
 pkgrel=1
 pkgdesc='Library for encoding and decoding quadraphonic audio in QS Regular Matrix format (git version)'
 arch=('any')
@@ -29,7 +29,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DQS_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 

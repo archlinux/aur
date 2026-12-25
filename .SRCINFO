@@ -1,6 +1,6 @@
 pkgbase = qs-git
 	pkgdesc = Library for encoding and decoding quadraphonic audio in QS Regular Matrix format (git version)
-	pkgver = 0.1.1.r1.gcdf8cc0
+	pkgver = 0.4.0.r0.gd921725
 	pkgrel = 1
 	url = https://github.com/quarkquad/qs/
 	arch = any
