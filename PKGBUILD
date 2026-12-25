@@ -1,6 +1,6 @@
 pkgname="cuppajoe"
-pkgver="0.9.3"
-pkgrel="5"
+pkgver="0.9.4"
+pkgrel="1"
 pkgdesc="A hot cuppa joe"
 url="https://github.com/Miroaja/cuppa"
 arch=("x86_64" "aarch64" "armv7h")
