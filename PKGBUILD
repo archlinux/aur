@@ -1,7 +1,7 @@
 # Maintainer: TheUnknownThing <TheUnknownThing@users.noreply.github.com>
 
 pkgname=pcl-me-bin
-pkgver=1.0.0beta.8
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Cross-platform Minecraft launcher based on Plain Craft Launcher'
 arch=('x86_64' 'aarch64')
@@ -28,20 +28,20 @@ options=('!strip')
 _tag="v${pkgver/beta./-beta.}"
 source=(
   'pcl-me.desktop'
-  "pcl-me.png::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/PCL.Frontend.Avalonia/Assets/icon.png"
+  "pcl-me.png::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/Assets/icon.png"
   "LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/LICENSE"
-  "FRONTEND-LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/PCL.Frontend.Avalonia/LICENSE"
+  "FRONTEND-LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/LICENSE"
 )
 source_x86_64=("PCL-ME-linux-x64-${_tag}.tar.gz::https://github.com/TheUnknownThing/PCL-ME/releases/download/${_tag}/PCL-ME-linux-x64.tar.gz")
 source_aarch64=("PCL-ME-linux-arm64-${_tag}.tar.gz::https://github.com/TheUnknownThing/PCL-ME/releases/download/${_tag}/PCL-ME-linux-arm64.tar.gz")
 sha256sums=(
   'b73e6e493891de73ce0b4cc9eaa4779f603d5127690fddbad02d3fdc11fcc9d0'
   'ba6839bc4cfc1a1d2d3bf2cfa6bff3a2d53d2d919a4104428982b2da1d732c3d'
-  '3999c85af1820068b476271815dec87d47ce531b92aaa45b10fa2f1333af408c'
+  'b2453943f212fea43f88e8831dc0d9ce56e41ef3e0ada674ae41566b8f0660e5'
   '15c72598c29e2646a8d3c900d53d7e5eb6926fc033373b725e8537245de98f0a'
 )
-sha256sums_x86_64=('b13f20a7496526fbcbc15855facec681c974729961f6e3fa94a8d3bfb918e1ce')
-sha256sums_aarch64=('417f223903767dd34851d26014d09746592537983ca793430f2f378915ae3950')
+sha256sums_x86_64=('b287339bf4eb27ff7f3d03621f522920a7926f5d3d188cde5f5876ff410257e3')
+sha256sums_aarch64=('cf4804fdb3cf5afe5309e9593d17a988d57b9977f3eb19b35d3bfb3938de23a2')
 
 package() {
   install -Dm755 "${srcdir}/PCL-ME" "${pkgdir}/usr/bin/pcl-me"
