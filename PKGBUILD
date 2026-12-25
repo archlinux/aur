@@ -2,7 +2,7 @@
 # Contributor: Balló György <ballogyor+arch at gmail dot com>
 
 pkgname=dooble
-pkgver=2026.10.17
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="A minimal, scientific, and stable Web browser"
 arch=('x86_64')
@@ -13,14 +13,15 @@ makedepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/textbrowser/dooble/archive/${pkgver}.tar.gz"
         "git+https://github.com/textbrowser/dooble-dictionaries.git"
         "${pkgname}.sh")
-sha256sums=('71400469bc005009c93048272201aadc6d1ea7aa0139259b8d393886494d04f1'
+sha256sums=('c9c51db51e67cfdf7e6e3ebd218c3fcd233d9abc6b642fa8151d275242d1102b'
             'SKIP'
             '39705af759145ffa3cb670353e8fe459228f92d70ae98aa16212006f0c239c1b')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
-    sed -i 's|/libexec/|/|g' dooble.pro
-    sed -i 's/-Werror/-Wno-error/g' dooble.pro
+    sed -e 's|/libexec/|/|g' \
+        -e 's|-Werror|-Wno-error|g' \
+        -i dooble.pro
 }
 
 build() {

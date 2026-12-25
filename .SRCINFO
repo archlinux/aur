@@ -1,6 +1,6 @@
 pkgbase = dooble
 	pkgdesc = A minimal, scientific, and stable Web browser
-	pkgver = 2026.10.17
+	pkgver = 2026.12.25
 	pkgrel = 1
 	url = https://textbrowser.github.io/dooble
 	arch = x86_64
@@ -16,10 +16,10 @@ pkgbase = dooble
 	depends = qt6-declarative
 	depends = qt6-webengine
 	depends = xdg-utils
-	source = dooble-2026.10.17.tar.gz::https://github.com/textbrowser/dooble/archive/2026.10.17.tar.gz
+	source = dooble-2026.12.25.tar.gz::https://github.com/textbrowser/dooble/archive/2026.12.25.tar.gz
 	source = git+https://github.com/textbrowser/dooble-dictionaries.git
 	source = dooble.sh
-	sha256sums = 71400469bc005009c93048272201aadc6d1ea7aa0139259b8d393886494d04f1
+	sha256sums = c9c51db51e67cfdf7e6e3ebd218c3fcd233d9abc6b642fa8151d275242d1102b
 	sha256sums = SKIP
 	sha256sums = 39705af759145ffa3cb670353e8fe459228f92d70ae98aa16212006f0c239c1b
 
