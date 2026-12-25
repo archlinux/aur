@@ -1,6 +1,6 @@
 pkgname=zestterm
-pkgver=0.1.2
-_tag=v0.1.2
+pkgver=0.1.3
+_tag=v0.1.3
 pkgrel=1
 pkgdesc="GPU terminal emulator with tabs, panes, detachable sessions and a mode for text consoles"
 arch=('x86_64')
@@ -33,7 +33,7 @@ optdepends=(
 )
 makedepends=('cargo' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('cb91438eb11f4172a4c79668662fa9d16532cb7845779e93ed016228427b14c6')
+sha256sums=('32dd2d403b34f43f4bf63c079983a0413e4714f521cf7ccd16c988cd6f1419ce')
 
 prepare() {
   cd "$pkgname-${_tag#v}"

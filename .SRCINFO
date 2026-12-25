@@ -1,6 +1,6 @@
 pkgbase = zestterm
 	pkgdesc = GPU terminal emulator with tabs, panes, detachable sessions and a mode for text consoles
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestterm
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = zestterm
 	optdepends = xdg-utils: open links
 	options = !lto
 	options = !debug
-	source = zestterm-0.1.2.tar.gz::https://github.com/lemonxah/zestterm/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = cb91438eb11f4172a4c79668662fa9d16532cb7845779e93ed016228427b14c6
+	source = zestterm-0.1.3.tar.gz::https://github.com/lemonxah/zestterm/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 32dd2d403b34f43f4bf63c079983a0413e4714f521cf7ccd16c988cd6f1419ce
 
 pkgname = zestterm
