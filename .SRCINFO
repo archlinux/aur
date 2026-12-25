@@ -1,16 +1,19 @@
 pkgbase = chilen-git
 	pkgdesc = Fully offline, blazingly fast music player for your library
-	pkgver = r624.2cb51b2
+	pkgver = r738.6d6670a
 	pkgrel = 1
 	url = https://github.com/tpaau/chilen
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cargo-nightly
+	makedepends = cmake
 	depends = wayland
 	depends = libxkbcommon
 	depends = alsa-lib
-	provides = chilen-git=r624.2cb51b2
+	depends = glibc
+	depends = libgcc
+	provides = chilen-git=r738.6d6670a
 	conflicts = chilen-git
 	source = git+https://github.com/tpaau/chilen.git
 	b2sums = SKIP

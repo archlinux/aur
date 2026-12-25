@@ -3,14 +3,24 @@
 # Maintainer: tpaau <tpaau-17db@tutamail.com>
 
 pkgname=chilen-git
-pkgver=r624.2cb51b2
+pkgver=r738.6d6670a
 pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
 url="https://github.com/tpaau/chilen"
 license=('GPL-3.0-or-later')
-depends=(wayland libxkbcommon alsa-lib)
-makedepends=(git cargo-nightly)
+depends=(
+  wayland
+  libxkbcommon
+  alsa-lib
+  glibc
+  libgcc
+)
+makedepends=(
+  git
+  cargo-nightly
+  cmake
+)
 provides=("chilen-git=$pkgver")
 conflicts=("chilen-git")
 source=(git+https://github.com/tpaau/chilen.git)
