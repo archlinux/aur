@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 _pkgname=ctranslate2
 pkgname=python-$_pkgname-bin
-pkgver=4.9.4
+pkgver=4.9.5
 pkgrel=1
 pkgdesc="CTranslate2 is a C++ and Python library for efficient inference with Transformer models."
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ conflicts=('ctranslate2-git' 'python-ctranslate2-git' 'python-ctranslate2')
 # The wheel bundles libctranslate2 and libgomp, and its extension module is
 # built for one CPython ABI. torch and transformers are only imported by the
 # model converters (ct2-*-converter), lazily inside functions.
-depends=('gcc-libs' 'python>=3.14' 'python<3.15' 'python-numpy' 'python-yaml')
+depends=('glibc' 'libgcc' 'libstdc++' 'python>=3.14' 'python<3.15' 'python-numpy' 'python-yaml')
 optdepends=('python-pytorch: model converters (ct2-*-converter)'
             'python-transformers: Hugging Face model converter (ct2-transformers-converter)')
 makedepends=('python-installer')
@@ -28,5 +28,5 @@ package() {
     local _wheel="_wheel_name_${CARCH}"
     python -m installer --destdir="$pkgdir" "$srcdir/${!_wheel}"
 }
-sha256sums_x86_64=('8274c9c6dc09c34db335873416e0a747c0298c6669ceba415a7232168ef39b6f')
-sha256sums_aarch64=('9f5232b6b39f8b0615f0972cb1d315eda09d3655a4d138a8d636e552c2352f5d')
+sha256sums_x86_64=('2640e70e1999e0e15d8565f34e597c19533c2ebe29cef8da503058d548702caf')
+sha256sums_aarch64=('884bdd3416079584f1ba9b94ace4016d5b0d5627a1ca9adc50c0c6dcd57ac234')
