@@ -1,4 +1,4 @@
-# Maintainer: Fermín Olaiz <ferminolaiz@gmail.com>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=mainsail-config-git
 pkgver=r26.ff3869a
