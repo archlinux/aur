@@ -1,14 +1,15 @@
 pkgbase = atomdrift-scan
 	pkgdesc = ML-powered malware classification using cleave static analysis
 	pkgver = 3.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/atomdrift-project/scan
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = bzip2
 	depends = rizin
 	depends = innoextract

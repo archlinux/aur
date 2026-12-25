@@ -2,12 +2,12 @@
 
 pkgname=atomdrift-scan
 pkgver=3.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='ML-powered malware classification using cleave static analysis'
 arch=('x86_64')
 url='https://github.com/atomdrift-project/scan'
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'bzip2' 'rizin' 'innoextract')
+depends=('glibc' 'libgcc' 'libstdc++' 'bzip2' 'rizin' 'innoextract')
 makedepends=('cargo' 'git')
 optdepends=('upx: binary analysis')
 provides=('atomscan' 'ascan')
