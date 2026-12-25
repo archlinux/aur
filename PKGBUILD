@@ -50,5 +50,8 @@ package() {
 
   install -Dm644 README.txt "$pkgdir/usr/share/doc/$pkgname/README.txt"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 licenses/THIRD-PARTY.txt "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.txt"
+  # 2.2.0 has it in a licenses folder, later releases beside LICENSE.
+  local list=THIRD-PARTY.txt
+  [ -f "$list" ] || list=licenses/THIRD-PARTY.txt
+  install -Dm644 "$list" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.txt"
 }
