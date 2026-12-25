@@ -1,15 +1,16 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=cs-signal-git
-pkgver=2.0.0.r3.gfe1827f
+pkgver=2.0.1.r0.g331001f
 pkgrel=1
 pkgdesc='Library for thread aware signal/slot delivery (git version)'
 arch=('x86_64')
 url='https://www.copperspice.com/'
 license=('BSD-2-Clause')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc'
+    'libstdc++')
 makedepends=(
     'catch2'
     'cmake'
@@ -35,7 +36,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DBUILD_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
