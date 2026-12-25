@@ -2,7 +2,7 @@
 
 _pkgname=roast
 pkgname="$_pkgname"
-pkgver=1.5.23
+pkgver=1.5.24
 pkgrel=1
 pkgdesc='Adversarial cross-model code review'
 url='https://github.com/bluesky-social/roast'
@@ -13,7 +13,7 @@ makedepends=('git' 'go')
 provides=("$_pkgname")
 conflicts=("$_pkgname-git" "$_pkgname-bin")
 source=("${url}/archive/refs/tags/v${pkgver}.zip")
-sha256sums=('e9d7165bf783c97e55aa7eafb8323854728eec6dff1ae51acb5d2ff91967c51a')
+sha256sums=('608fe6a58bb6a9bf104ba9cfb198230d2aa498c2403741b760dee955c5bec6f3')
 
 prepare() {
 	cd "$_pkgname-$pkgver/cmd/roast"
