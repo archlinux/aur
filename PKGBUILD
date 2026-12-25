@@ -1,7 +1,7 @@
 # Maintainer: Pavel Dobiáš <git at paveldobias dot eu>
 
 pkgname=kation-bin
-pkgver=0.5.1
+pkgver=0.5.2
 _pkgver_rel=1
 pkgrel=1
 pkgdesc="Unofficial Proton Drive client for KDE Plasma"
@@ -34,7 +34,7 @@ provides=("kation")
 conflicts=("kation")
 options=(!debug !strip)
 source=("${pkgname}-${pkgver}.tar.zst::${url}/releases/download/v${pkgver}/kation-${pkgver}-${_pkgver_rel}-x86_64.pkg.tar.zst")
-sha256sums=('8c1067055ae601655e87ab6ba694679d2fb18ca3054089fcec7a5ec4fb4db6dd')
+sha256sums=('f5507e75bf988b0baf5f0079301b47a72f35d9b939403223c51481a05e042e2f')
 
 package() {
     cp -r "${srcdir}/usr" "${pkgdir}/usr"

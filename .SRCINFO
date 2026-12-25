@@ -1,6 +1,6 @@
 pkgbase = kation-bin
 	pkgdesc = Unofficial Proton Drive client for KDE Plasma
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/hleroy/kation
 	install = kation-bin.install
@@ -29,7 +29,7 @@ pkgbase = kation-bin
 	conflicts = kation
 	options = !debug
 	options = !strip
-	source = kation-bin-0.5.1.tar.zst::https://github.com/hleroy/kation/releases/download/v0.5.1/kation-0.5.1-1-x86_64.pkg.tar.zst
-	sha256sums = 8c1067055ae601655e87ab6ba694679d2fb18ca3054089fcec7a5ec4fb4db6dd
+	source = kation-bin-0.5.2.tar.zst::https://github.com/hleroy/kation/releases/download/v0.5.2/kation-0.5.2-1-x86_64.pkg.tar.zst
+	sha256sums = f5507e75bf988b0baf5f0079301b47a72f35d9b939403223c51481a05e042e2f
 
 pkgname = kation-bin
