@@ -2,7 +2,7 @@
 
 pkgname=aspia-relay-bin
 _pkgname=${pkgname%-bin}
-pkgver=3.10.2
+pkgver=3.10.3
 pkgrel=1
 pkgdesc="Remote desktop control and file transfer tool (relay, official binary)"
 url="https://aspia.org/"
@@ -19,7 +19,7 @@ provides=(aspia-relay)
 conflicts=(aspia-relay)
 options=(!debug !strip)
 source_x86_64=("https://github.com/dchapyshev/aspia/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${arch}.deb")
-sha256sums_x86_64=('6e902c4f4cd0e36da910d179b02f8ce309cd1b075aaba7e938787999cdc52642')
+sha256sums_x86_64=('a66f6d7e6a6b49fde8afd5a01e7da696648fd75444001edbc9958b8786f7f56e')
 
 package() {
   cd "${srcdir}"
