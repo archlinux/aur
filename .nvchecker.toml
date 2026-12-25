@@ -1,0 +1,4 @@
+[prips]
+source = "regex"
+url = "https://devel.ringlet.net/files/sys/prips/"
+regex = 'prips-([0-9.]+)\.tar\.xz'
