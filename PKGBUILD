@@ -1,12 +1,12 @@
 # Maintainer: Romain Chardiny <romain.chardiny@gmail.com>
 pkgname=floc-git
-pkgver=0.2.2.r67.ec50e96
+pkgver=0.3.0.r4.0e48335
 pkgrel=1
 pkgdesc="Flo Compiler"
-arch=("any")
+arch=("x86_64")
 url="https://github.com/romch007/floc"
 license=('MIT')
-depends=("llvm-libs" "gcc-libs")
+depends=("glibc" "libgcc" "libstdc++" "llvm-libs")
 optdepends=('gcc: linking object files into executables')
 provides=('floc')
 makedepends=('git' 'rust' 'llvm' 'clang')
