@@ -1,6 +1,6 @@
 pkgname=irori-bin
 pkgver=1.6.8
-pkgrel=3
+pkgrel=4
 pkgdesc="Every game you own, around one fire - native game launcher"
 arch=(x86_64 aarch64)
 url="https://irori.app"
