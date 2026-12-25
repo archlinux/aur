@@ -1,11 +1,14 @@
 pkgname=patchy-image-editor-bin
 pkgver=1.61
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source image editor focused on PSD compatibility (binary release)"
 arch=('x86_64')
 url="https://github.com/SethRobinson/Patchy"
 license=('MIT')
 depends=(
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'qt6-base'
   'qt6-declarative'
   'qt6-imageformats'

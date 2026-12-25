@@ -1,12 +1,15 @@
 pkgbase = patchy-image-editor-bin
 	pkgdesc = Open-source image editor focused on PSD compatibility (binary release)
 	pkgver = 1.61
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
 	license = MIT
 	makedepends = ostree
 	makedepends = patchelf
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
