@@ -10,12 +10,12 @@
 # back to main.
 
 pkgname=ttymap
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kohei-Wada/ttymap'
-license=('MIT' 'Apache-2.0' 'OFL-1.1')
+license=('MIT' 'Apache-2.0' 'OFL-1.1' 'ODbL-1.0')
 depends=('gcc-libs' 'git' 'openssl')
 makedepends=('cargo')
 # mlua compiles Lua 5.4 from vendored C sources. Under makepkg's
@@ -24,7 +24,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d9a0c11886ac7fb3dfde318d9d5c5cc64c3662b4dee077ff4f0da85450d94295')
+sha256sums=('d1a77d90ace1d937c85bde5a1e91e58e3808235778e5c6c1f068a5135657022d')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -61,5 +61,6 @@ package() {
   install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
   install -Dm644 ttymap-app/assets/fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL-JetBrainsMono.txt"
+  install -Dm644 ttymap-engine/data/bridges-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/ODbL-bridges.txt"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
