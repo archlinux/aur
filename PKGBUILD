@@ -6,13 +6,13 @@
 _name=display3d
 pkgname="${_name}-git"
 pkgver=0.2.3.r2.642764a
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI for rendering and animating 3D objects (bleeding-edge version)'
 arch=('x86_64')
 url="https://github.com/renpenguin/${_name}"
 license=('MIT')
 conflicts=("${_name}")
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo')
 
 source=("${_name}::git+${url}#branch=master")
