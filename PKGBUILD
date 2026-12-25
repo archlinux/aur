@@ -4,13 +4,13 @@ pkgname=outfox_bin
 #      main  date     sub  codename
 pkgver=5.3.0_20250907_5.0_043
 read main date sub codename <<< $(echo "${pkgver}" | sed 's/_/ /g')
-pkgrel=2
+pkgrel=3
 pkgdesc="fork of open source rhythm game engine StepMania"
 arch=('x86_64')
 options=('!strip')
 url="https://projectoutfox.com/"
 license=('Apache')
-depends=('libusb-compat' 'ffmpeg' 'lua')
+depends=('ffmpeg' 'glu' 'libusb-compat' 'libxkbcommon-x11' 'lua')
 makedepends=(gendesk)
 source=("https://github.com/TeamRizu/OutFox/releases/download/OF${sub}.0-${codename}/OutFox-alpha-0.${sub}-pre-${codename}-Final-arch-btw-amd64-arch-date-${date}.tar.gz"
         "outfox.sh"

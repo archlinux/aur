@@ -1,13 +1,15 @@
 pkgbase = outfox_bin
 	pkgdesc = fork of open source rhythm game engine StepMania
 	pkgver = 5.3.0_20250907_5.0_043
-	pkgrel = 2
+	pkgrel = 3
 	url = https://projectoutfox.com/
 	arch = x86_64
 	license = Apache
 	makedepends = gendesk
-	depends = libusb-compat
 	depends = ffmpeg
+	depends = glu
+	depends = libusb-compat
+	depends = libxkbcommon-x11
 	depends = lua
 	options = !strip
 	source = https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-043/OutFox-alpha-0.5.0-pre-043-Final-arch-btw-amd64-arch-date-20250907.tar.gz
