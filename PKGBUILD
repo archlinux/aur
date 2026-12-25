@@ -5,7 +5,7 @@
 # Committer: Manolis Tzanidakis <manolis@archlinux.org>
 
 pkgname=courier-imap
-pkgver=6.0.1
+pkgver=6.0.9
 pkgrel=1
 pkgdesc="IMAP(s)/POP3(s) Server"
 arch=('i686' 'x86_64' 'armv7h')
@@ -24,7 +24,7 @@ source=(https://downloads.sourceforge.net/project/courier/imap/${pkgver}/${pkgna
 	courier-imapd.service
 	courier-pop3d.service
 	courier-pop3d-ssl.service)
-sha512sums=('632d95b51d8dccc374b6a0d35175f9a257da134da7398c2125c8bec6c9a61d01642ab581047da8aecf283a5da46599705932782dda8977473445ff6bc3d579e9'
+sha512sums=('81e21298918fc0a30e0b2c2485d37181fc4fab4f6252cdd4e4a991a8ab52662434063b2f32aeba2d2c211b0e3c57b9c6e188417a80a7837b748bbfb000c9ed07'
             '3a5334b38dcae3f4caeaef0819debe6c13ead992dafb224eef7bdaee6d1c8c1faa4fb995ec79aeb71abf5ea03f05eb6d1981386b2b90058ba6fd0c2c82c34f04'
             'f293231a59f92ffb2e1835b56216ec6658cb48c97f5d2701be4d809600ee6f49f0a2678f9156f084e097d9fab8bd8de53acb9862457da313afcbf06326d75dcb'
             '20d8bab38bbb00023437c9384894471649e75b10bbcf7d3a7b3923b6453af96421c494bc5f7f83f5463a266d0d14dfb0ba0e08b01ea3e4deac24f40f5e986b2f'
