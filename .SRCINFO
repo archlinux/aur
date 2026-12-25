@@ -1,7 +1,7 @@
 pkgbase = aerion
 	pkgdesc = An Open Source Lightweight E-Mail Client
-	pkgver = 0.3.6
-	pkgrel = 2
+	pkgver = 0.3.7
+	pkgrel = 1
 	url = https://aerion.3df.io
 	arch = x86_64
 	license = Apache-2.0
@@ -14,7 +14,7 @@ pkgbase = aerion
 	depends = hicolor-icon-theme
 	depends = libsoup3
 	depends = webkit2gtk-4.1
-	source = aerion-0.3.6.tar.gz::https://github.com/hkdb/aerion/archive/refs/tags/v0.3.6.tar.gz
-	sha256sums = 5aa38f1b1b4662b9d6a8352cdc961d94241a04f42053776d97a75bbfc6f7ec21
+	source = aerion-0.3.7.tar.gz::https://github.com/hkdb/aerion/archive/refs/tags/v0.3.7.tar.gz
+	sha256sums = c072a2fc4ef55c1b8ac7e10f83c80b63c6b14947bea22ba4248a8ba063e6e1b4
 
 pkgname = aerion
