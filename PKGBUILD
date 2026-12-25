@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=aurora-bin
-pkgver=1.0.0_rc7
+pkgver=1.0.0_rc8
 pkgrel=1
 pkgdesc="Lightweight native Steam desktop client written in Rust (no Chromium/steamwebhelper)"
 url="https://github.com/mollie2999/Aurora"
@@ -15,7 +15,7 @@ options=("!strip" "!debug")
 license=("MIT")
 
 source=("Aurora-Linux-x86_64-${pkgver}.tar.gz::https://github.com/mollie2999/Aurora/releases/download/v${pkgver//_/-}/Aurora-Linux-x86_64.tar.gz")
-sha256sums=('8d96fd1cf9a6b9ede7ccf652255e51a08b97ab8be7306df949e1445e9bdd5ce6')
+sha256sums=('4ff09517d1f3d6f2e936d44e193a0860694eaddbab528bd4373cbfb8792d8902')
 
 package() {
   cd "${srcdir}/Aurora-Linux-x86_64"
