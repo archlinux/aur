@@ -3,7 +3,7 @@
 
 pkgname=cosmic-ext-nightlight
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Night light and screen tint for the COSMIC desktop'
 arch=('x86_64')
 url='https://github.com/cosmic-nightlight/cosmic-ext-nightlight'
@@ -11,11 +11,11 @@ license=('MPL-2.0')
 depends=(
   'expat'
   'fontconfig'
-  'gcc-libs'
   'glibc'
   # Owns the icon directories the package installs into.
   'hicolor-icon-theme'
   'libdrm'
+  'libgcc'
   'libxkbcommon'
   # The privileged helper is launched through pkexec.
   'polkit'
