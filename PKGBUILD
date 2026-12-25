@@ -4,7 +4,7 @@ _self_contained=false
 
 pkgname=clonedash-git
 pkgver=2026.609.81.r90.g88f35505
-pkgrel=1
+pkgrel=2
 pkgdesc="An open-source, from scratch clone of Muse Dash (a parkour rhythm game)."
 arch=("x86_64")
 provides=("clonedash=${pkgver%%.r*}")
@@ -12,7 +12,7 @@ conflicts=("clonedash")
 install=${pkgname%-git}.install
 url="https://github.com/marchc1/CloneDash"
 license=("MIT")
-depends=("glibc" "gcc-libs" "hicolor-icon-theme")
+depends=("glibc" "libgcc" "libstdc++" "libx11" "hicolor-icon-theme")
 makedepends=("git" "dotnet-sdk-$_dotnet_version" imagemagick)
 source=("git+https://github.com/marchc1/CloneDash.git#branch=dev"
         "com.github.marchc1.CloneDash.desktop"
