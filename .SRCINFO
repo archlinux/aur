@@ -1,0 +1,31 @@
+pkgbase = akou-bin
+	pkgdesc = Record calls on this computer, read them live and ask about them
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://geiserx.github.io/akou/
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libayatana-appindicator
+	depends = libgcc
+	depends = libsoup3
+	depends = libstdc++
+	depends = webkit2gtk-4.1
+	optdepends = pipewire-pulse: sound server to record calls from
+	optdepends = pulseaudio: sound server to record calls from, instead of pipewire-pulse
+	optdepends = xorg-xwayland: show the window on Wayland
+	optdepends = xdg-utils: open links in the browser
+	optdepends = ffmpeg: transcribe audio files other than WAV
+	provides = akou=1.9.0
+	conflicts = akou
+	options = !strip
+	options = !debug
+	source = https://github.com/GeiserX/akou/releases/download/v1.9.0/akou-1.9.0-linux-x64.deb
+	sha256sums = c22e310f3ec9a014743330acd9b9ade5b6c7e6958543e45ca7a42c2aea964a23
+
+pkgname = akou-bin
