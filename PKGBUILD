@@ -1,7 +1,7 @@
 # Maintainer: xiyivan <sunnyxiayf at 126 dot com>
 
 pkgname=sumatrapdf-bin
-pkgver=26.12.25
+pkgver=26.12.25.1
 pkgrel=1
 pkgdesc="PDF, ePub, MOBI, CHM, XPS, DjVu, CBZ and CBR viewer"
 arch=('x86_64')
@@ -37,7 +37,7 @@ options=('!strip' '!debug')
 # Upstream's Arch package, not the .tar.xz: that one is built on Ubuntu 22.04
 # and needs OpenSSL 3, this one is linked against Arch's current libraries.
 source=("https://www.sumatrapdfreader.org/dlng/linux/$pkgver/sumatrapdf-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('f8933c2163183f1d9b7249cdc18f8af49a539d1476bf24b2485781a599344d6d')
+sha256sums=('5f4cb69994667158ff21fc328ac84ff10972d50740da973e201b0c32a4ce12d3')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
