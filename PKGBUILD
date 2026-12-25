@@ -15,6 +15,7 @@ depends=(
   alsa-lib
   glibc
   libgcc
+  hicolor-icon-theme
 )
 provides=(chilen)
 conflicts=(chilen)
