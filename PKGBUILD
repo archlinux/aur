@@ -2,7 +2,7 @@
 # Contributor: asm0dey <pavel.finkelshtein@gmail.com>
 
 pkgname=fselect-git
-pkgrel=2
+pkgrel=3
 pkgver=0.7.6.r0.g5013085
 url="https://github.com/jhspetersson/fselect"
 license=("MIT")
@@ -12,7 +12,7 @@ pkgdesc='Find files with SQL-like queries'
 source=("$pkgname::git+https://github.com/jhspetersson/fselect.git")
 md5sums=('SKIP')
 makedepends=('rust' 'git')
-depends=('gcc-libs')
+depends=('libgcc')
 provides=('fselect')
 conflicts=('fselect')
 
