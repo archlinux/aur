@@ -1,7 +1,7 @@
 # Maintainer: Maxr1998 <aur@maxr1998.de>
 _pkgname=s3share-cli
 pkgname=$_pkgname-git
-pkgver=27.9d1740c
+pkgver=41.322828a
 pkgrel=1
 pkgdesc="CLI for s3share, an end-to-end-encrypted file-sharing platform built on an S3-compatible object storage."
 arch=('x86_64' 'aarch64')
