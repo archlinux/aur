@@ -2,11 +2,11 @@
 # Contributor: Maciej Dems <macdems@gmail.com>
 pkgname=unmined-gui
 pkgver=0.20.11.20261204
-pkgrel=1
+pkgrel=2
 pkgdesc="An easy to use and fast Minecraft world viewer and mapper tool"
 arch=('x86_64')
 url="https://unmined.net/"
-depends=('fontconfig' 'gcc-libs' 'glibc')
+depends=('fontconfig' 'libgcc' 'libstdc++' 'glibc')
 makedepends=('zstd')
 license=('LicenseRef-unmined')
 # Upstream bundle fails to launch if stripped.
