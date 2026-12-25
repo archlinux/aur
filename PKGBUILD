@@ -1,6 +1,6 @@
 # Maintainer: Axel Navarro <navarroaxel gmail>
 pkgname=meridian
-pkgver=1.98.0
+pkgver=1.101.0
 pkgrel=1
 pkgdesc="Use your Claude Max subscription with OpenCode, OpenClaw, Pi, Droid, Aider, Crush, Cline."
 arch=(any)
@@ -10,7 +10,7 @@ depends=(nodejs)
 makedepends=(bun)
 provides=(meridian)
 source=(https://github.com/rynfar/$pkgname/archive/refs/tags/$pkgname-v$pkgver.tar.gz)
-sha512sums=('e742bb7dba8813c0c14cee803d805d1ddf903e8a1597b0f986df8cd72f8e20e3aa39972a8a4b8d6d3a30828224529996b61c7b697c16a5ab497f814baaa2fc23')
+sha512sums=('879132c856bfd6ffb4294b8f6a810d37b9524a0ea80d5fd049bfdedcf45536204effa83614ac739aae6f1b9dce850f72394c77db962db4c9a650438d1d4c9340')
 
 build() {
   cd "$srcdir/$pkgname-${pkgname}-v${pkgver}"
