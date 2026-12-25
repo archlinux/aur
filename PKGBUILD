@@ -5,7 +5,7 @@
 # Contributor: chenx_dust <chenx_dust@outlook.com>
 
 pkgname=clash-rs-bin
-pkgver=0.13.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="A custom protocol, rule based network proxy software"
 arch=(x86_64 armv7h aarch64 i686)
@@ -27,10 +27,10 @@ source_i686=("${pkgname}-i686-${pkgver}::${url}/releases/download/v${pkgver}/cla
 sha256sums=('64c1b08fe40af101b5a113212e28aec7e91f63424bec85d50efc5b0fc9ce62ce'
             'c1629d3f5b48053616141076ad8d21031fbca84a352b123d9e3c5bad6406f4a7'
             'd6f1782c0a57591ef6b8c4c898fc7a883363ec45742ae41eee8b91eb68d90f05')
-sha256sums_x86_64=('706d8dabcad104aea906b6f28a6edbd801ba639830ed69823e91a288b031200f')
-sha256sums_armv7h=('8e616fd7095ff9070a370cb3e06aec896b48b197e92718a06f43538f4509130e')
-sha256sums_aarch64=('abcb740bfeaa7154cbd41423f9b8cbf47dbf6c13e71f89e5ce1ae4aed5550b5b')
-sha256sums_i686=('64db86a4cf3f6f0731b970dda314a27dd5020a4ed5c9c44f139be72b8b1c4481')
+sha256sums_x86_64=('fcaeea59bb0b22e4eacbfb23e36dd69861a600b7e155b83411fb9435226e67d1')
+sha256sums_armv7h=('52f5e79d03c93e78ec8465e52cb7c8be52d3c4d3f513b832c74d51ae2eadea3c')
+sha256sums_aarch64=('404f529fba91b55b8779f1e06540feeefdeb6cdfe54b9a4786e0fe4ee7521452')
+sha256sums_i686=('4fe0c37998d55f8e59b374ad0976a9fe842676372fe79cf2160092127c428507')
 
 package() {
     install -Dm755 "${pkgname}-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/clash-rs"
