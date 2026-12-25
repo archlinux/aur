@@ -1,0 +1,21 @@
+pkgbase = mxtui-git
+	pkgdesc = Lightweight, keyboard-first Matrix client for the terminal
+	pkgver = 0.1.0.r0.ge77a853
+	pkgrel = 1
+	url = https://git.punjwani.pm/Mattia/MxTUI
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go>=2:1.27
+	makedepends = git
+	optdepends = libnotify: desktop notifications
+	optdepends = xdg-utils: open links and files
+	optdepends = wl-clipboard: copy text and paste pictures on Wayland
+	optdepends = xclip: copy text and paste pictures on X11
+	provides = mxtui
+	conflicts = mxtui
+	options = !debug
+	source = git+https://git.punjwani.pm/Mattia/MxTUI.git
+	sha256sums = SKIP
+
+pkgname = mxtui-git
