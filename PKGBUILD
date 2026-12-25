@@ -3,7 +3,7 @@
 _pkgbase=photoprism-onnxruntime
 pkgbase="$_pkgbase-bin"
 pkgname=($pkgbase $_pkgbase-cuda-bin)
-pkgver=1.29.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc="AI-Powered Photos App for the Decentralized Web (onnx runtime)"
 arch=('x86_64')
@@ -21,8 +21,8 @@ noextract=(
 	"cuda.tar.gz"
 )
 
-sha256sums=('c3fddc4f139a045b0c4902c57410f0694f1c2fdf9b6939fbe38b1aeae7cd14ba'
-            '844c64acfc43ab9423215c26493055ea229268e28283146cc644ecef0bdae048')
+sha256sums=('bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503'
+            'f7f4bdaa2db5edd0652e9c205f2cba18317f74af3bf2fdeefa34b5af160f10f0')
 
 _package() {
 	mkdir -p "$srcdir/$1"
