@@ -2,7 +2,7 @@
 
 pkgname=alsa-hdspeconf
 pkgver=1.0
-pkgrel=2
+pkgrel=3
 _commit=764ad26f18947368b7c329c6f1c07fc95098158e
 pkgdesc="RME HDSPe MADI/AES/RayDAT/AIO/AIO-Pro sound cards user space configuration tool"
 url="https://github.com/PhilippeBekaert/hdspeconf"
@@ -11,7 +11,8 @@ license=("GPL-3.0-or-later")
 depends=(
   "alsa-lib"
   "bash"
-  "gcc-libs"
+  "libgcc"
+  "libstdc++"
   "glibc"
   "wxwidgets-common"
   "wxwidgets-gtk3"
