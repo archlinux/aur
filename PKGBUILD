@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=lvgl-editor-bin
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='LVGL editor (AppImage)'
 url='https://lvgl.io/editor'
@@ -23,7 +23,7 @@ source=(
 )
 
 sha256sums=(
-  '5e0bf2333fb1e6ee51066332382efb8d2910809fca4ac9913cf400cbf5470f39'
+  '6ad1ca518951111d12241c7472dbbf5e6098ffe89b447a22742a6b7efdd31cc4'
   'e6f3d47b68410a1cd27ac3d5bd10dd660ff0659dab7a48d94c06c8380fcadcff'
   '287824f938997bd4204326c9d9f435698b227e458a9fb296b685747c7420f8a7'
 )
