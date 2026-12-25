@@ -2,7 +2,7 @@
 pkgname=usbeam-hosts-editor
 pkgver=5.0.1
 _pkgdate=2026/01
-pkgrel=3
+pkgrel=4
 pkgdesc="羽翼城制作的UsbEAm Hosts Editor,多平台hosts修改工具,使用uhe命令启动"
 url="https://www.dogfight360.com/blog/18627/"
 arch=('x86_64')
@@ -13,8 +13,9 @@ optdepends=(
   'sudo: CLI privilege elevation fallback'
 )
 depends=(
-  # self-contained .NET 单文件运行时 NEEDED
-  'glibc' 'gcc-libs' 'zlib'
+  # self-contained .NET 单文件运行时 NEEDED:libgcc_s.so.1 / libstdc++.so.6
+  # (gcc-libs 自 2026-12 拆分,即将移除;按 NEEDED 精确声明)
+  'glibc' 'libgcc' 'libstdc++' 'zlib'
   # libSkiaSharp.so NEEDED
   'brotli' 'bzip2' 'expat' 'fontconfig' 'freetype2' 'libpng'
   # Avalonia X11 后端运行时 dlopen；xhost 在 root GUI 运行期间授权 X11

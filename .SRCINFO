@@ -1,13 +1,14 @@
 pkgbase = usbeam-hosts-editor
 	pkgdesc = 羽翼城制作的UsbEAm Hosts Editor,多平台hosts修改工具,使用uhe命令启动
 	pkgver = 5.0.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://www.dogfight360.com/blog/18627/
 	arch = x86_64
 	license = CC-BY-NC-4.0
 	makedepends = python
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	depends = brotli
 	depends = bzip2
