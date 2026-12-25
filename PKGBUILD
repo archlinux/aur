@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=tailord
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Daemon handling fan, keyboard and general HW support for Tuxedo laptops (part of tuxedo-rs)"
 arch=("x86_64")
 url="https://github.com/AaronErhardt/tuxedo-rs"
