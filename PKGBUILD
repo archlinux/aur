@@ -1,7 +1,7 @@
 # Maintainer: Nico Jensch <root at dr460nf1r3 dot org>
 
 pkgname=qhostty
-pkgver=1.4.0_qhostty4
+pkgver=1.4.0_qhostty5
 pkgrel=1
 pkgdesc='Native Qt 6 frontend for the Ghostty terminal core'
 arch=(x86_64 aarch64)
@@ -45,7 +45,7 @@ optdepends=('kio-extras: previews of more file formats'
 provides=(ghostty-terminfo ghostty-shell-integration)
 conflicts=(qhostty-git ghostty ghostty-terminfo ghostty-shell-integration)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/${pkgver/_/-}.tar.gz")
-sha256sums=('f04f520f65d4efde99a371b4c5015f08d2ca11b5d4dd9af57275ae0604b71b73')
+sha256sums=('e0edad42e486e6272126c15cfc8847b6cfc84a1b57b7443675f6d8dfca8042c1')
 
 _pkgsrc="$pkgname-${pkgver/_/-}"
 
@@ -83,6 +83,7 @@ build() {
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DQHOSTTY_GHOSTTY_OPTIMIZE=ReleaseFast \
     -DQHOSTTY_GHOSTTY_CPU=baseline \
+    -DQHOSTTY_VERSION="${pkgver/_/-}" \
     -DQHOSTTY_GHOSTTY_VERSION="${pkgver%%_*}"
   cmake --build build
 }
