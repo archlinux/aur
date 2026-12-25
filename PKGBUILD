@@ -2,14 +2,15 @@
 
 pkgname=cs-paint-git
 pkgver=1.1.1.r0.gc73d031
-pkgrel=1
+pkgrel=2
 pkgdesc='Library for abstraction of the Vulkan API (git version)'
 arch=('x86_64')
 url='https://www.copperspice.com/'
 license=('BSD-2-Clause')
 depends=(
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'vulkan-icd-loader')
 makedepends=(
     'cmake'
@@ -32,7 +33,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
