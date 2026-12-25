@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=knap
+GenericName=Markdown Previewer
+GenericName[zh_CN]=Markdown 预览器
+Comment=Ultra-lightweight native Obsidian-flavored Markdown previewer with Knuth-Plass line breaking
+Comment[zh_CN]=轻量级纯 Rust 原生 Obsidian Markdown 预览器（Knuth-Plass 最优断行）
+Exec=knap %f
+Icon=knap
+Terminal=false
+Categories=Office;Viewer;
+Keywords=markdown;obsidian;preview;md;viewer;latex;mermaid;canvas;
+MimeType=text/markdown;text/x-markdown;text/plain;application/x-yaml;text/yaml;application/json;application/pdf;
+StartupNotify=true
+StartupWMClass=knap
