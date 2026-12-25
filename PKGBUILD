@@ -7,7 +7,7 @@ pkgname=(
   espanso-wayland
 )
 pkgver=2.4.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Cross-platform Text Expander written in Rust"
 arch=(x86_64)
 url="https://github.com/espanso/espanso"
@@ -16,8 +16,9 @@ makedepends=(
   bzip2
   cargo
   dbus
-  gcc-libs
   glibc
+  libgcc
+  libstdc++
   libx11
   libxcb
   libxkbcommon
@@ -83,8 +84,9 @@ package_espanso-x11() {
   depends=(
     bzip2
     dbus
-    gcc-libs
     glibc
+    libgcc
+    libstdc++
     libx11
     libxcb
     libxkbcommon
@@ -113,8 +115,9 @@ package_espanso-wayland() {
   depends=(
     bzip2
     dbus
-    gcc-libs
     glibc
+    libgcc
+    libstdc++
     libxkbcommon
     openssl
     wl-clipboard
