@@ -2,10 +2,10 @@
 pkgname=nepdate
 pkgdesc='Standalone Nepali calendar widget and converter for Bikram Sambat and Gregorian calendars.'
 pkgver=2.3.2
-pkgrel=1
+pkgrel=2
 arch=(x86_64)
 url="https://github.com/khumnath/nepdate"
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'qt6-base' 'qt6-declarative' 'layer-shell-qt')
+depends=('libgcc' 'libstdc++' 'glibc' 'hicolor-icon-theme' 'qt6-base' 'qt6-declarative' 'layer-shell-qt')
 makedepends=('cmake' 'qt6-shadertools' 'qt6-tools')
 license=('GPL-3.0-or-later')
 provides=("${pkgname}")
@@ -31,10 +31,10 @@ package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
 
   # Install
-  DESTDIR="$pkgdir" cmake --install build
+  DESTDIR="${pkgdir}" cmake --install build
 
   # License
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/$pkgname/LICENSE"
 
   # Desktop file
   install -d "${pkgdir}/usr/share/applications"
