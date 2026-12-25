@@ -3,7 +3,7 @@
 # Contributor: korjjj <korjjj+aur[at]gmail[dot]com>
 
 pkgname=dynamips
-pkgver=0.2.25
+pkgver=0.2.26
 pkgrel=1
 pkgdesc='Cisco router emulator.'
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ groups=('gns3')
 depends=('libpcap' 'elfutils')
 makedepends=('cmake')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/GNS3/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=('17ba4bceb1afde7881ff55fa1efcb3cae4288906e862d174130c0b7660d619461b72d9bb1db1e7cd63b3a2f210bda9da8e53b9e74d77c3faa19be70a1b125e60')
+sha512sums=('b53ffc45785ec0f2b783e87be842364ac61cbb6ee219b735ad6c95c0b5a78a099122d6d0c128dd88742e710832ba1263ee86155642e5355032eb58dce4daf3dd')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
