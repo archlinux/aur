@@ -1,7 +1,7 @@
 # Maintainer: Harsh Sharma <harsh@codelif.in>
 
 pkgname=pawbar-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Status bar made of kitty windows (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ conflicts=('pawbar')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/pawbar-v$pkgver-linux-x86_64.tar.gz"{,.asc})
 source_aarch64=("$url/releases/download/v$pkgver/pawbar-v$pkgver-linux-aarch64.tar.gz"{,.asc})
-sha256sums_x86_64=('4d052da865777dbe71938c3fc24c2f446ba270ce6bf85409389a6f0899de315f' 'SKIP')
-sha256sums_aarch64=('6834acfd7b461be368989c2a97c7557ecafefdbc6b1624a29b5d500efc0a7ab8' 'SKIP')
+sha256sums_x86_64=('ec2826a3dedbdd58892ee916ed76e7ccf1f335ea794c30e44522ef6da2a5e228' 'SKIP')
+sha256sums_aarch64=('764fe77462c01610335c072f79b6b857617149c9a3ec8061bffa727f6a550e5d' 'SKIP')
 validpgpkeys=('E67627614BDDA9C01076F211F558B2A2512E1295')
 
 package() {
