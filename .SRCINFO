@@ -1,0 +1,19 @@
+pkgbase = windowforge
+	pkgdesc = How your windows open and where they go: floating or tiling, and the spot each one takes. For KognogOS's hypeForge desktop on Sway; runs in any terminal, even a plain text console (Forge Suite)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/jetomev/forge-suite/tree/main/windowforge
+	arch = any
+	license = GPL3
+	depends = python
+	depends = python-textual
+	depends = python-rich
+	depends = python-forgekit>=0.10.0
+	optdepends = sway: the desktop it is made for, with hypeForge (switches the mode, reads your monitors)
+	source = windowforge-1.0.0.tar.gz::https://github.com/jetomev/forge-suite/releases/download/windowforge-v1.0.0/windowforge-1.0.0.tar.gz
+	source = windowforge-1.0.0.tar.gz.asc::https://github.com/jetomev/forge-suite/releases/download/windowforge-v1.0.0/windowforge-1.0.0.tar.gz.asc
+	validpgpkeys = 32E1D2AB9380BFD6BFE3BC1EAC2A3407CC070F9E
+	sha256sums = 781af45773735c83a5858df13db4909b53fb6da245a2bc0e10f3fadc68e3c296
+	sha256sums = SKIP
+
+pkgname = windowforge
