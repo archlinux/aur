@@ -22,7 +22,7 @@
 # bar can simply not run mshell; the helpers stay useful on their own.
 
 pkgname=margo-git
-pkgver=r3296.03ca2b05
+pkgver=r3328.b7314b10
 pkgrel=1
 pkgdesc="Rust/Smithay Wayland tiling compositor with a first-party GTK4 desktop shell (mshell)"
 url="https://github.com/kenanpelit/margo"
@@ -172,6 +172,7 @@ optdepends=(
   "topgrade: alternative system-update backend (AUR)"
   # Launcher providers
   "fd: launcher file search"
+  "ripgrep: launcher content search (fc; grep otherwise)"
   "plocate: launcher file search from the locate index"
   "pass: launcher password-store provider"
   "playerctl: launcher media provider + media keys on the lock screen"
