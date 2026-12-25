@@ -2,9 +2,9 @@
 
 pkgauthor="rxb06"
 pkgname="credactor"
-pkgver=2.7.5
+pkgver=2.8.0
 pkgrel=1
-pkgdesc="Find the secret. Fix it. Commit clean."
+pkgdesc="Scan. Redact. Commit clean."
 
 _pypi_package=${pkgname}
 _pypi_version=${pkgver}
@@ -24,7 +24,7 @@ depends=('git' 'python' 'python-charset-normalizer')
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2de7402aac0ca5518c7ed39709b7c9ef12227daa9c898d9eec8d43204588bac0')
+sha256sums=('37b06940182458baa0825b4efb2df8a9fad7de8af61e71c09dbafcac9940b035')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit

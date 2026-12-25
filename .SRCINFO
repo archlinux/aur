@@ -1,6 +1,6 @@
 pkgbase = credactor
-	pkgdesc = Find the secret. Fix it. Commit clean.
-	pkgver = 2.7.5
+	pkgdesc = Scan. Redact. Commit clean.
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/rxb06/credactor
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = credactor
 	depends = python-charset-normalizer
 	provides = credactor
 	conflicts = python-credactor
-	source = credactor-2.7.5.tar.gz::https://github.com/rxb06/credactor/archive/refs/tags/v2.7.5.tar.gz
-	sha256sums = 2de7402aac0ca5518c7ed39709b7c9ef12227daa9c898d9eec8d43204588bac0
+	source = credactor-2.8.0.tar.gz::https://github.com/rxb06/credactor/archive/refs/tags/v2.8.0.tar.gz
+	sha256sums = 37b06940182458baa0825b4efb2df8a9fad7de8af61e71c09dbafcac9940b035
 
 pkgname = credactor
