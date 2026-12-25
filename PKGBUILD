@@ -8,7 +8,6 @@ arch=(x86_64)
 url='https://apps.kde.org/karp/'
 license=('GPL-2.0-only OR GPL-3.0-only')
 depends=(
-  gcc-libs
   glibc
   hicolor-icon-theme
   kconfig
@@ -18,6 +17,8 @@ depends=(
   kiconthemes
   kirigami
   kirigami-addons
+  libgcc
+  libstdc++
   qpdf
   qt6-base
   qt6-declarative
