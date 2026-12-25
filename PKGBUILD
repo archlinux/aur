@@ -4,7 +4,7 @@
 # After bumping pkgver, refresh the checksum with:  updpkgsums
 # and regenerate .SRCINFO with:                     makepkg --printsrcinfo > .SRCINFO
 pkgname=lyrics-tool
-pkgver=0.2.4
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Cross-platform terminal lyrics visualizer and LRC/WLRC toolkit"
 arch=('any')
@@ -15,15 +15,17 @@ depends=(
   'python-mutagen'
   'python-yaml'
   'python-pillow'
-  'python-syncedlyrics'   # from the AUR if not in the official repos
 )
 optdepends=(
+  'python-syncedlyrics: more lyric sources when LRCLIB has none (AUR)'
   'playerctl: live player sync for the visualizer (lyricsooo)'
   'ffmpeg: read audio durations when processing (lyricsooo-cook)'
+  'python-pyfiglet: hundreds of extra art fonts'
 )
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('01070f2177c82f229f8267f33c0589734ca324653012f87f133425382336a55a')
+sha256sums=('f506ac60e026c93318f6216f90d7c98b1dad645bc1176f8f2392e9298226c122')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -32,7 +34,8 @@ build() {
 
 check() {
   cd "$pkgname-$pkgver"
-  python -m pytest -q || true   # tests need no network; keep non-fatal for the AUR
+  # The suite needs no player, audio or network.
+  PYTHONPATH=src python -m pytest -q
 }
 
 package() {
