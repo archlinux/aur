@@ -13,6 +13,7 @@ license=('custom')
 depends=('zlib' 'ncurses')
 provides=('adb' 'android-tools')
 conflicts=('adb')
+options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("https://dl.google.com/android/repository/platform-tools_r${pkgver}-linux.zip"
         'adb.service'
