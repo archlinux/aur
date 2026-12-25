@@ -2,7 +2,7 @@
 # Auto-updated by GitHub Actions (see .github/workflows/devin-desktop-next.yml)
 
 pkgname=devin-desktop-next
-pkgver=3.18.1002_next.b22fc24837
+pkgver=3.18.1013_next.ff4183aacc
 pkgrel=1
 pkgdesc="Devin Desktop (next channel) - AI-powered editor (formerly Windsurf Editor)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ source=(
 )
 
 sha256sums=(
-    '16f67b381eedbf6fc5c7e249daa2c260e027c8af2a7dde1258b41dfdfaf3f9a8'
+    '96aa885f5d8fef9ce210ce9a58eaf8781f4389e0060b2bb0f5d8adef81be5aa1'
     'bc9e2c12080d88a97c30da3bc675fea68bb9a202ce58b48cccfede63c9e6b467'
     '115606abbe310c96631241b6ede64379cbeed11f45dfe24da5bee8b90136507c'
     '4613d61e7d991d9a71298750f89f606597b399f134d5265d1044c69e0a38fd66'
