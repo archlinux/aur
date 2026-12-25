@@ -1,7 +1,7 @@
 # Maintainer: Arash Mousavi <mousavi.arash@gmail.com>
 
 pkgname=cli-agent-orchestrator
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Multi-agent orchestration for AI coding CLIs (Claude Code, Kiro, Codex, ...) in isolated tmux sessions"
 arch=('x86_64' 'aarch64')

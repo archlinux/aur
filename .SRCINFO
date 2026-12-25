@@ -1,6 +1,6 @@
 pkgbase = cli-agent-orchestrator
 	pkgdesc = Multi-agent orchestration for AI coding CLIs (Claude Code, Kiro, Codex, ...) in isolated tmux sessions
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/awslabs/cli-agent-orchestrator
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = cli-agent-orchestrator
 	depends = tmux
 	options = !strip
 	options = !debug
-	source = git+https://github.com/awslabs/cli-agent-orchestrator.git#tag=v2.6.0
+	source = git+https://github.com/awslabs/cli-agent-orchestrator.git#tag=v2.7.0
 	sha256sums = SKIP
 
 pkgname = cli-agent-orchestrator
