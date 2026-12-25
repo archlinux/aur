@@ -1,6 +1,6 @@
 pkgbase = soroi-swarm-bin
 	pkgdesc = A torrent client: magnet links, search, and streaming into the video player while it downloads, with Rosé Pine themes (prebuilt binary)
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-swarm-bin
 	provides = soroi-swarm
 	conflicts = soroi-swarm
 	options = !debug
-	source_x86_64 = swarm-0.6.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/swarm-v0.6.1/swarm-v0.6.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0237da50ac27ab174de0aa1dd18c31b725439818788186e0bdd8f7d21a5cf81d
+	source_x86_64 = swarm-0.6.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/swarm-v0.6.2/swarm-v0.6.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4413b62125e8628d6ad08190678f67c8fc5362db819e71f08d92f1968c97d669
 
 pkgname = soroi-swarm-bin
