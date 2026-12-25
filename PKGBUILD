@@ -35,6 +35,7 @@ build() {
 	export CXXFLAGS+=" -ffat-lto-objects"
 
 	cargo build --frozen --release --package quantum_launcher \
+		--target-dir target \
 		--no-default-features \
 		--features wgpu
 }
