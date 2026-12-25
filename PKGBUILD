@@ -3,7 +3,7 @@
 _name=telepresence
 _pkgname=${_name}2
 pkgname=${_pkgname}-bin
-pkgver=2.34.1 # renovate: datasource=github-releases depName=telepresenceio/telepresence
+pkgver=2.35.0 # renovate: datasource=github-releases depName=telepresenceio/telepresence
 pkgrel=1
 url="https://github.com/telepresenceio/$_name"
 pkgdesc="Local development against a remote Kubernetes or OpenShift cluster"
@@ -13,8 +13,8 @@ provides=(telepresence2)
 depends=(sshfs)
 conflicts=("$_pkgname-git" "$_pkgname")
 source_x86_64=("$_name-$pkgver-x86_64::$url/releases/download/v${pkgver}/telepresence-linux-amd64")
-sha512sums_x86_64=('3a621241ec81df202c9930dddede20c3a15a45a9a873b67dbbe6670a493bd1b5d1078e74b082f2f2478781589110b5d19bf7e1b2e60823fe18041d4de9e35946')
-sha512sums_aarch64=('341f2e60f2d37e3ebabb8d1b9ddc32583d7e93f5013dcf2410e5bbe4cfbe0046782b8c2f1e7ab64a38b0c377ccf4798a993ebc3e0d7a38347690d031d7dcb2e7')
+sha512sums_x86_64=('a43d103231c4d8b7551b709607cbc99aeb735993e9c4519cb88426a0bbfefb67be824999f5d9f753e0b8b86951af63973ef5c81077d0506f9a3423812e7432a1')
+sha512sums_aarch64=('7f3af65d7ee41ef44618d1a161f39454756e215b4893fc9ceedc1ec878f7a7d38e55dbbb17cccab651688774d934412524ea751e6afe6cd3eccfe769627b0d6b')
 source_aarch64=("$_name-$pkgver-aarch64::$url/releases/download/v${pkgver}/telepresence-linux-arm64")
 
 package() {
