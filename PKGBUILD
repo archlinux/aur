@@ -2,7 +2,7 @@
 
 pkgname=srt-xtransmit
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A testing utility with support for SRT and UDP network protocols"
 arch=("x86_64")
 url="https://github.com/maxsharabayko/srt-xtransmit"
@@ -10,7 +10,8 @@ license=("MPL-2.0")
 options=("!lto")
 depends=(
   "bash"
-  "gcc-libs"
+  "libgcc"
+  "libstdc++"
   "glibc"
   "openssl"
   "python-click"
