@@ -2,7 +2,7 @@
 
 pkgname=panda-re
 pkgver=1.8.85
-pkgrel=5
+pkgrel=6
 pkgdesc='Platform for Architecture-Neutral Dynamic Analysis'
 arch=('x86_64')
 url='https://github.com/panda-re/panda'
@@ -12,7 +12,7 @@ depends=('glib2' 'zlib' 'libpng' 'pixman' 'ncurses' 'gnutls' 'nettle'
          'libaio' 'libiscsi' 'openssl' 'libarchive' 'libsasl' 'libcap-ng'
          'libcap' 'spice' 'libcacard' 'usbredir' 'brltty' 'rdma-core' 'mesa'
          'libepoxy' 'libjpeg-turbo' 'libssh2' 'libseccomp' 'vde2'
-         'wireshark-cli' 'libosi-bin' 'libdwarf' 'gcc-libs' 'libatomic' 'systemd-libs' 'abseil-cpp' 'acl'
+         'wireshark-cli' 'libosi-bin' 'libdwarf' 'libgcc' 'libstdc++' 'libatomic' 'systemd-libs' 'abseil-cpp' 'acl'
          'at-spi2-core' 'bluez-libs' 'bzip2' 'cairo' 'curl' 'gdk-pixbuf2'
          'llvm14' 'virglrenderer'
          'glusterfs' 'gtk3' 'harfbuzz' 'jsoncpp' 'libusb' 'libx11' 'lzo'
