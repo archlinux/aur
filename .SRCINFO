@@ -1,6 +1,6 @@
 pkgbase = neo-writing-bin
 	pkgdesc = A distraction-free word processor for authors
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/hughhowey/neo
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = neo-writing-bin
 	conflicts = neo-writing
 	options = !strip
 	options = !debug
-	source = NEO-2.0.2.AppImage::https://github.com/hughhowey/neo/releases/download/v2.0.2/NEO-2.0.2.AppImage
-	source = LICENSE::https://raw.githubusercontent.com/hughhowey/neo/v2.0.2/LICENSE
-	sha256sums = d12750d590066d6e4518c8cc659b51b67ef331412f52670da88b66fda590c2bb
+	source = NEO-2.0.3.AppImage::https://github.com/hughhowey/neo/releases/download/v2.0.3/NEO-x86_64.AppImage
+	source = LICENSE::https://raw.githubusercontent.com/hughhowey/neo/v2.0.3/LICENSE
+	sha256sums = cc8ca0714d158a8142fb6f68a91a1e7013a8722008f7d15bf585dc9ec09a73ab
 	sha256sums = 2ca9751b685b12507fc5ce8e9cb172458d86c0e4db4baf95f950a911e29a975a
 
 pkgname = neo-writing-bin
