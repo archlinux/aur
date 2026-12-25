@@ -1,13 +1,13 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate"
 pkgver=2.0.1
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
 url="https://github.com/greyxp1/vellum"
 license=("MIT" "ISC")
-depends=('wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'gcc-libs')
+depends=('wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'libgcc')
 makedepends=('rust' 'pkgconf')
 checkdepends=()
 optdepends=()
