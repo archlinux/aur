@@ -1,14 +1,15 @@
 pkgbase = luxd
 	pkgdesc = Automatic display brightness daemon driven by configurable shell commands
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.glsk.net/glsk/luxd
 	install = luxd.install
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	optdepends = libkscreen: monitor brightness control via kscreen-doctor
 	optdepends = iio-sensor-proxy: reads ambient light sensor
 	source = luxd-0.2.0.tar.gz::https://git.glsk.net/glsk/luxd/archive/v0.2.0.tar.gz

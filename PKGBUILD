@@ -2,12 +2,12 @@
 
 pkgname=luxd
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Automatic display brightness daemon driven by configurable shell commands"
 arch=('x86_64' 'aarch64')
 url="https://git.glsk.net/glsk/luxd"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 optdepends=(
     'libkscreen: monitor brightness control via kscreen-doctor'
