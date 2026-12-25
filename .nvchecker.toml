@@ -1,0 +1,4 @@
+[php-protobuf]
+source = "regex"
+url = "https://pecl.php.net/rest/r/protobuf/stable.txt"
+regex = '([0-9.]+)'

@@ -1,6 +1,6 @@
 pkgbase = php-protobuf
 	pkgdesc = Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data.
-	pkgver = 5.37.0
+	pkgver = 5.37.1
 	pkgrel = 1
 	url = https://pecl.php.net/package/protobuf
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = php-protobuf
 	depends = glibc
 	depends = php
 	backup = etc/php/conf.d/protobuf.ini
-	source = https://pecl.php.net/get/protobuf-5.37.0.tgz
-	sha256sums = e22f2710dd60bbdf0083d19ce7e377e22ed0bb6f720a2f688e4e94ab2cfed032
+	source = https://pecl.php.net/get/protobuf-5.37.1.tgz
+	sha256sums = 8c4414723a516875921b6d140048c27f528ddb6bdb1279506acad36c9324f238
 
 pkgname = php-protobuf
