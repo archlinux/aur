@@ -8,12 +8,11 @@ pkgbase = turingcodec-git
 	makedepends = git
 	makedepends = cmake
 	makedepends = make
-	makedepends = gcc
 	makedepends = pkgconf
 	depends = boost
 	source = git+https://github.com/bbc/turingcodec.git
 	source = turingcodec-fixes.patch
 	sha256sums = SKIP
-	sha256sums = 09cedd1098863f19c37364c2180db0991b1c5ac00c6b5afdd506c9f6c4c05fbd
+	sha256sums = d7b6894afdf9f3bb21964cde44b1e735840d4fb7261209137b9cc449f2ccfd74
 
 pkgname = turingcodec-git

@@ -106,3 +106,133 @@
  
  if (CMAKE_COMPILER_IS_GNUCC)
      add_compile_options(-fno-operator-names -pthread -std=c++1y)
+--- ./havoc/Jit.h
++++ ./havoc/Jit.h
+@@ -152,7 +152,7 @@
+     {
+         if (this->getSize() == 0) return 0;
+         assert(CountArguments<F>::value == this->nArguments);
+-        return reinterpret_cast<F *>(this->getCode());
++        return (F *)this->getCode();
+     }
+ 
+ protected:
+
+--- ./turing/SyntaxSei.h
++++ ./turing/SyntaxSei.h
+@@ -32,6 +32,7 @@
+ #include "SyntaxElements.h"
+ #include "Violation.h"
+ #include "StatePictures.h"
++#include "StreamReader.h"
+ #include <cassert>
+ 
+ 
+@@ -136,8 +137,7 @@
+ 
+ template <class F> struct Read;
+ 
+-struct Stream;
+-struct ExceptionOverrun;
++
+ 
+ template <>
+ struct Read<Element<reserved_payload_extension_data, uv>>
+
+--- ./turing/StateValues.h
++++ ./turing/StateValues.h
+@@ -252,11 +252,11 @@
+     return v;
+ }
+ 
+-template <typename Tag, unsigned N>
+-constexpr auto getConstVal(ValueConst<Tag, N>)
++template <typename Tag, typename ValueType<Tag>::Type N>
++constexpr std::integral_constant<unsigned, N> getConstVal(ValueConst<Tag, N>)
+ {
+-    return std::integral_constant<unsigned, N>{};
+-};
++    return {};
++}
+ 
+ 
+ template <class V, class S>
+
+--- ./turing/Global.h
++++ ./turing/Global.h
+@@ -447,7 +447,7 @@
+ struct pps_slice_chroma_qp_offsets_present_flag { };
+ struct weighted_pred_flag { };
+ struct weighted_bipred_flag { };
+-struct slice_type;
++struct slice_type { };
+ DEFINE_DERIVED(weightedPredFlag, (h[slice_type()] == P) ? h[weighted_pred_flag()] : h[weighted_bipred_flag()]); // todo - ValueCache for this
+ struct transquant_bypass_enabled_flag { };
+ struct tiles_enabled_flag { };
+@@ -611,7 +611,7 @@
+ struct dependent_slice_segment_flag { };
+ struct slice_segment_address { };
+ struct slice_reserved_flag { slice_reserved_flag(int) { } };
+-struct slice_type { };
++
+ struct pic_output_flag { };
+ struct colour_plane_id { };
+ struct slice_pic_order_cnt_lsb { };
+
+--- ./turing/EncodeResidual.hpp
++++ ./turing/EncodeResidual.hpp
+@@ -282,7 +282,7 @@
+ 
+                     int const remaining = absCoeff - base;
+                     if (remaining >= 0)
+-                        Invoke<typename H::Tag, Element<coeff_abs_level_remaining, ae>>::template write(remaining, absCoeff, cRiceParam, h);
++                        Invoke<typename H::Tag, Element<coeff_abs_level_remaining, ae>>::write(remaining, absCoeff, cRiceParam, h);
+                 }
+                 greater1Flags >>= 1;
+                 sigCoeffFlags >>= 1;
+--- ./turing/Binarization.h
++++ ./turing/Binarization.h
+@@ -43,7 +43,7 @@
+ DEFINE_STRUCT_ARITY_1(EncodeBypass, binVal);
+ 
+ 
+-struct FinishCabac;
++DEFINE_STRUCT_ARITY_1(FinishCabac, extraBit);
+ 
+ 
+ template <class F> struct Write;
+--- ./turing/StateParameterSets.h
++++ ./turing/StateParameterSets.h
+@@ -70,7 +70,7 @@
+     std::vector<Hrd> hrd;
+ };
+ 
+-template <class S> struct Active;
++template <class S> struct Active { };
+ struct Sps;
+ 
+ template <class H>
+@@ -185,8 +185,8 @@
+ };
+ 
+ 
+-template <class ParameterSetData>
+-struct Active { };
++
++
+ 
+ 
+ template <class ParameterSetData>
+
+--- ./turing/Write.h
++++ ./turing/Write.h
+@@ -132,7 +132,7 @@
+     }
+ };
+ 
+-DEFINE_STRUCT_ARITY_1(FinishCabac, extraBit);
++
+ 
+ template <>
+ struct Write<FinishCabac>
+

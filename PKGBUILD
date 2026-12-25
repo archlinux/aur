@@ -7,11 +7,11 @@ arch=('x86_64')
 url="https://github.com/bbc/turingcodec"
 license=('GPL2')
 depends=('boost')
-makedepends=('git' 'cmake' 'make' 'gcc' 'pkgconf')
+makedepends=('git' 'cmake' 'make' 'pkgconf')
 source=("git+https://github.com/bbc/turingcodec.git"
         "turingcodec-fixes.patch")
 sha256sums=('SKIP'
-            '09cedd1098863f19c37364c2180db0991b1c5ac00c6b5afdd506c9f6c4c05fbd')
+            'd7b6894afdf9f3bb21964cde44b1e735840d4fb7261209137b9cc449f2ccfd74')
 
 pkgver() {
     cd "$srcdir/turingcodec"
@@ -26,114 +26,62 @@ prepare() {
 }
 
     # -fstrict-aliasing (which is automatically enabled at O2 and O3) causes segfaults
-    # -fno-exceptions -fno-rtti break the build
+
 build() {
     cd "$srcdir/turingcodec"
-
-    _march="-march=native -mtune=native"
-
-    _cflags="-O1 ${_march} -pipe \
-             -fno-plt \
-             -falign-functions=32 \
-             -falign-loops=16 \
-             -fno-semantic-interposition \
-             -falign-jumps=16 \
-             -frename-registers \
-             -fipa-pta \
-             -fipa-sra \
-             -fdevirtualize-at-ltrans \
-             -fipa-cp-clone \
-             -fcode-hoisting \
-             -fmerge-constants \
-             -fivopts \
-             -fsection-anchors \
-             -fweb \
-             -fconserve-stack \
-             -fdelete-null-pointer-checks \
-             -fgcse-after-reload \
-             -fpeephole2 \
-             -fbranch-target-load-optimize \
-             -foptimize-sibling-calls \
-             -fcaller-saves \
-             -fcse-follow-jumps \
-             -fcse-skip-blocks \
-             -fpartial-inlining \
-             -fhoist-adjacent-loads \
-             -freorder-blocks \
-             -freorder-functions \
-             -falign-labels=16 \
-             -fstrict-overflow \
-             -fno-math-errno \
-             -fno-signed-zeros \
-             -fno-trapping-math \
-             -fno-rounding-math \
-             -fno-signaling-nans \
-             -fno-unsafe-math-optimizations \
-             -fno-finite-math-only \
-             -fomit-frame-pointer \
-             -fno-strict-enums \
-             -floop-interchange \
-             -floop-strip-mine \
-             -floop-block \
-             -ftree-slp-vectorize \
-             -ftree-loop-distribution \
-             -floop-unroll-and-jam \
-             -ftree-loop-if-convert \
-             -ftree-loop-vectorize \
-             -ftree-loop-distribute-patterns \
-             -ftree-pre \
-             -ftree-dce \
-             -ftree-dominator-opts \
-             -ftree-fre \
-             -ftree-sink \
-             -ftree-ter \
-             -ftree-coalesce-vars \
-             -ftree-tail-merge \
-             -ftree-sra \
-             -ftree-bit-ccp \
-             -ftree-ccp \
-             -ftree-copy-prop \
-             -ftree-slsr \
-             -ftree-phiprop \
-             -ftree-forwprop \
-             -ftree-dse \
-             -ftree-reassoc \
-             -ftree-vrp \
-             -fstrict-enums \
-             -fipa-pure-const \
-             -fipa-reference \
-             -fipa-modref \
-             -fipa-icf \
-             -fipa-bit-cp \
-             -fgcse \
-             -fipa-cp \
-             -fipa-ra \
-             -fipa-profile \
-             -fipa-icf"
-
-    _ldflags="-Wl,--as-needed \
-            -Wl,--gc-sections \
-            -Wl,-O3 \
-            -Wl,--hash-style=gnu \
-            -Wl,--sort-common \
-            -Wl,--sort-section=alignment \
-            -Wl,--relax \
-            -Wl,--hash-style=both \
-            -Wl,--strip-discarded \
-            -Wl,--discard-locals"
 
     mkdir -p build/release
     cd build/release
 
-    CFLAGS="$_cflags" \
-    CXXFLAGS="$_cflags -std=gnu++11" \
-    LDFLAGS="$_ldflags" \
+    BASE_CFLAGS="-O3 -march=native -mtune=native \
+    -falign-functions=32 -falign-loops=32 \
+    -fno-math-errno -fno-trapping-math -ffast-math \
+    -fno-semantic-interposition \
+    -fomit-frame-pointer -fno-plt \
+    -pipe -flto -Wall -Wno-unused \
+    -fno-strict-aliasing \
+    -fmerge-all-constants -ffunction-sections \
+    -fdata-sections -fvisibility=hidden \
+    -ftrivial-auto-var-init=zero \
+    -fstack-protector-strong -fstack-clash-protection -fcf-protection \
+    -fstrict-flex-arrays=3 \
+    -Wp,-D_FORTIFY_SOURCE=3 \
+    -fno-operator-names"
+
+    # C++ flags
+    BASE_CXXFLAGS="$BASE_CFLAGS"
+
+    # Complete linker hardening
+    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,-z,separate-code -flto -fno-plt"
+
+    # Clang-only flags
+    CLANG_EXTRA_CFLAGS="-fstrict-vtable-pointers -fno-asynchronous-unwind-tables"
+    CLANG_EXTRA_CXXFLAGS="-fstrict-vtable-pointers"
+    CLANG_EXTRA_LDFLAGS="-fuse-ld=lld"
+
+    # Detect compiler
+    if command -v clang >/dev/null 2>&1; then
+        export CC=clang
+        export CXX=clang++
+        export AR=llvm-ar
+        export RANLIB=llvm-ranlib
+        export CFLAGS="$BASE_CFLAGS $CLANG_EXTRA_CFLAGS"
+        export CXXFLAGS="$BASE_CXXFLAGS $CLANG_EXTRA_CXXFLAGS -std=gnu++11"
+        export LDFLAGS="$BASE_LDFLAGS $CLANG_EXTRA_LDFLAGS"
+    else
+        export CC=gcc
+        export CXX=g++
+        export CFLAGS="$BASE_CFLAGS"
+        export CXXFLAGS="$BASE_CXXFLAGS -std=gnu++11"
+        export LDFLAGS="$BASE_LDFLAGS"
+    fi
+
     cmake -DUSE_SYSTEM_BOOST=ON \
           -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
           -Wno-author \
           ../..
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" #2>&1 | tee build.log
 }
 
 package() {
