@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=spatialLIBD
-_pkgver=1.25.5
+_pkgver=1.26.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -15,6 +15,7 @@ depends=(
   r-biocfilecache
   r-biocgenerics
   r-circlize
+  r-cli
   r-complexheatmap
   r-cowplot
   r-dplyr
@@ -24,6 +25,7 @@ depends=(
   r-genomicranges
   r-ggplot2
   r-golem
+  r-htmltools
   r-iranges
   r-jsonlite
   r-limma
@@ -57,22 +59,24 @@ optdepends=(
   r-biocmanager
   r-biocstyle
   r-covr
+  r-delayedarray
   r-dropletutils
   r-here
-  r-htmltools
   r-knitr
   r-lobstr
   r-rcolorbrewer
   r-refmanager
   r-rmarkdown
+  r-sf
+  r-spatialfeatureexperiment
   r-testthat
   r-xml2
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
         "fix-tests.patch")
-md5sums=('73b323f09d37907fd69eb23b8a8a93cb'
+md5sums=('27555ee0126528d5410e0785734a8a71'
          'ff2fc6d00615921ec62383cabcea1afb')
-b2sums=('86a09cb307a81faa1094d07cc891fbe76e834404c450ae3feebcb38771709f599ec113256e804d2ec8bc360d2953547ab49d3c8dcfc7410ceee1aeff136ff0fd'
+b2sums=('212a36732d8f5e969509325224977e8b6bd0e07e80f4d69f2b32be584f0e4ae9792bb6085e90751374eac2b9d80bab4fe4487e429119aef07e58d3f226136af8'
         '637e4f2e31c0e77dfefacffd24c5e8a90b3bc70b36d68ec2fffebc41ca0bafe94707f02e67d42f22497d354a36b91157219d795661e80c173361fd33b20ae523')
 
 #prepare() {
