@@ -1,0 +1,11 @@
+# makepkg build artifacts
+src/
+pkg/
+*.pkg.tar
+*.pkg.tar.*
+*.sig
+*.log
+*.log.build
+
+# downloaded source tarballs
+*.tar.gz

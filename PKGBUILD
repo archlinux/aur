@@ -1,17 +1,17 @@
 # Maintainer: dlblv <mrdolbilov@gmail.com>
 pkgname=flow5
-pkgver=7.57
+pkgver=7.58
 pkgrel=1
 pkgdesc='Potential flow solver with built-in pre- and post-processing for wings, planes, hydrofoils and sails (successor to xflr5)'
 arch=('x86_64')
 url='https://flow5.tech'
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'opencascade' 'openblas' 'gmsh' 'gcc-libs' 'glibc'
-         'hicolor-icon-theme')
+depends=('qt6-base' 'opencascade' 'openblas' 'gmsh' 'glibc' 'libgcc'
+         'libstdc++' 'hicolor-icon-theme')
 makedepends=('qt6-tools')
 provides=('libXFoil.so' 'libflow5-lib.so' 'libflow5-io-lib.so')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/techwinder/flow5/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1dfcb4e7898b4d94a2b784ad5139aa09763a5faa0e3481243608c956805f9a2c')
+sha256sums=('9c982470f12467789477a5843164325a9b240c5356bba3968d47d21fd8b58c45')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
@@ -23,6 +23,13 @@ prepare() {
 	# The subdirs project declares no inter-target dependencies, so `make -j`
 	# can try to link flow5-app before its libraries exist.
 	printf '\nCONFIG += ordered\n' >>flow5.pro
+
+	# Drop redundant absolute library search paths (/usr/lib64, /usr/local/lib):
+	# /usr/lib is already in the default search path, and when flow5 is already
+	# installed these paths shadow the freshly built in-tree libraries, causing
+	# link failures against the stale system copies.
+	sed -i -E '\#LIBS[[:space:]]*[+]=[[:space:]]*-L/usr/(local/lib|lib64)#d' \
+		flow5-app/flow5-app.pro flow5-lib/flow5-lib.pro flow5-io-lib/flow5-io-lib.pro
 
 	# Runtime translation lookup is hardcoded to the /usr/local prefix.
 	sed -i 's|"/usr/local/share/flow5/translations/"|"/usr/share/flow5/translations/"|' \
