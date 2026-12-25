@@ -1,7 +1,7 @@
 # Maintainer: Nico Jensch <root at dr460nf1r3 dot org>
 
 pkgname=qhostty
-pkgver=1.4.0_qhostty3
+pkgver=1.4.0_qhostty4
 pkgrel=1
 pkgdesc='Native Qt 6 frontend for the Ghostty terminal core'
 arch=(x86_64 aarch64)
@@ -19,7 +19,7 @@ depends=(fontconfig
   knotifications
   kparts
   kwindowsystem
-  layer-shell-qt
+  'layer-shell-qt>=6.6'
   libglvnd
   libpng
   libxcb
@@ -38,14 +38,14 @@ makedepends=(cmake
   ninja
   qt6-tools
   zvm)
-optdepends=('kio-extras: image previews'
+optdepends=('kio-extras: previews of more file formats'
   'qt6-wayland: native Wayland platform plugin')
 # Qhostty installs the Ghostty terminfo, shell integration, themes and
 # syntax files itself, at the same paths as the Ghostty packages.
 provides=(ghostty-terminfo ghostty-shell-integration)
 conflicts=(qhostty-git ghostty ghostty-terminfo ghostty-shell-integration)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/${pkgver/_/-}.tar.gz")
-sha256sums=('222f07251c6d39e6504139b97b57c1892dd1b88ef5962e59e17cc50fa89c4520')
+sha256sums=('f04f520f65d4efde99a371b4c5015f08d2ca11b5d4dd9af57275ae0604b71b73')
 
 _pkgsrc="$pkgname-${pkgver/_/-}"
 
