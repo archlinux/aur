@@ -1,7 +1,7 @@
 pkgbase = cervisia
 	pkgdesc = CVS Frontend
 	pkgver = 25.04.3
-	pkgrel = 5
+	pkgrel = 6
 	url = https://apps.kde.org/cervisia/
 	arch = x86_64
 	groups = kde-applications
@@ -10,7 +10,7 @@ pkgbase = cervisia
 	license = LGPL-2.0-or-later
 	makedepends = extra-cmake-modules
 	makedepends = kdoctools5
-	depends = gcc-libs
+	depends = libstdc++
 	depends = glibc
 	depends = kcompletion5
 	depends = kconfig5

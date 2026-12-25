@@ -5,12 +5,12 @@
 
 pkgname=cervisia
 pkgver=25.04.3
-pkgrel=5
+pkgrel=6
 pkgdesc='CVS Frontend'
 url='https://apps.kde.org/cervisia/'
 arch=(x86_64)
 license=(GPL-2.0-or-later LGPL-2.0-or-later)
-depends=(gcc-libs
+depends=(libstdc++
          glibc
          kcompletion5
          kconfig5
