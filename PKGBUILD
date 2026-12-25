@@ -11,7 +11,7 @@
 # fica em ~11 MB. Por isso poppler-glib saiu do depends: a
 # migração pro PDFium aposentou o Poppler.
 pkgname=bigpdfeditor
-pkgver=1.0.22
+pkgver=1.0.23
 pkgrel=1
 pkgdesc="Editor de PDF enxuto para Linux: preencher formulários, reescrever parágrafos e salvar cópia (GTK4/libadwaita/PDFium embutido) — binário pronto, sem compilar"
 arch=('x86_64')
@@ -24,7 +24,7 @@ depends=('gtk4' 'libadwaita' 'adwaita-fonts')
 # Binário já stripado no lançamento; makepkg não mexe nele.
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eltonfabricio10/bigpdfeditor/releases/download/v$pkgver/bigpdfeditor-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('bfa3e8078407537bdc16b227a94724282fc0b79fa54ff26fbcf2b5d0c6f7909e')
+sha256sums=('29c61bb0653fec0f7ec34fad267e945920069395bb53cabc3c1b5b002d79abcb')
 
 package() {
   cd "bigpdfeditor-$pkgver-linux-x86_64"
