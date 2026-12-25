@@ -1,6 +1,6 @@
 pkgbase = dictate-linux
 	pkgdesc = Local, real-time push-to-talk dictation for Linux Wayland
-	pkgver = 1.1.0
+	pkgver = 1.1.3
 	pkgrel = 1
 	url = https://github.com/t0ggl/dictate-linux
 	install = dictate-linux.install
@@ -26,7 +26,7 @@ pkgbase = dictate-linux
 	optdepends = sound-theme-freedesktop: optional audio cues on start, stop, and cancel
 	optdepends = wtype: fallback for paste shortcuts if compositor lacks virtual-keyboard support
 	options = !lto
-	source = dictate-linux-1.1.0.tar.gz::https://github.com/t0ggl/dictate-linux/archive/refs/tags/v1.1.0.tar.gz
-	sha256sums = 7b80fc7db44be2dab98bbf045d3c87bcdecced19ee89281e2522de96474059f1
+	source = dictate-linux-1.1.3.tar.gz::https://github.com/t0ggl/dictate-linux/archive/refs/tags/v1.1.3.tar.gz
+	sha256sums = 9ae8d15d5f15492738238fda0fd24705d9e0cd9a4d43b3bbc0be4b7eeb6ef4e0
 
 pkgname = dictate-linux
