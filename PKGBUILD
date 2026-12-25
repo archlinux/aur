@@ -1,5 +1,5 @@
 pkgname=vleer-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Music, but without the subscription'
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ source_x86_64=("https://cdn.vleer.app/release/Vleer-${pkgver}-x86_64.tar.gz"
                "https://cdn.vleer.app/release/Vleer-${pkgver}-x86_64.tar.gz.minisig")
 source_aarch64=("https://cdn.vleer.app/release/Vleer-${pkgver}-aarch64.tar.gz"
                 "https://cdn.vleer.app/release/Vleer-${pkgver}-aarch64.tar.gz.minisig")
-sha256sums_x86_64=('a9889b4db0a1b118c36092625c2a117e90c2a949aa16f77b8953c0c4f9da6c2e'
+sha256sums_x86_64=('e45959c55cb750f1949fb86ec02998415ed7b7d71bebd9d82112fba621cf4e3e'
                    'SKIP')
-sha256sums_aarch64=('83ec261b756853e1d195b07a557ebac324a5ebab8d0a784a6287781d51d4c303'
+sha256sums_aarch64=('1707e07bbf0448fd642dfee970eba534e073e9acdfcf80d212752040f5f217c8'
                     'SKIP')
 
 prepare() {
