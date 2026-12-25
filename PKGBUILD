@@ -4,7 +4,7 @@
 
 pkgname=pass-secret-service
 pkgver=0.7.2
-pkgrel=2
+pkgrel=1
 pkgdesc="An org.freedesktop.secrets provider with a pass backend"
 arch=('x86_64' 'aarch64')
 url="https://github.com/grimsteel/pass-secret-service"

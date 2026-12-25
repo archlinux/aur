@@ -1,7 +1,7 @@
 pkgbase = pass-secret-service
 	pkgdesc = An org.freedesktop.secrets provider with a pass backend
 	pkgver = 0.7.2
-	pkgrel = 2
+	pkgrel = 1
 	url = https://github.com/grimsteel/pass-secret-service
 	arch = x86_64
 	arch = aarch64
