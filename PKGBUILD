@@ -7,7 +7,7 @@
 # Contributor: Michael Straube <straubem@gmx.de>
 
 pkgname=guayadeque
-pkgver=1.0.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Lightweight music player"
 arch=(x86_64)
@@ -21,6 +21,7 @@ depends=(
     gst-plugins-base
     gst-plugins-base-libs
     gstreamer
+    gtk3
     hicolor-icon-theme
     icu libicuuc.so
     jsoncpp
@@ -46,7 +47,7 @@ optdepends=(
     'gst-plugins-ugly: additional codecs'
     )
 source=("git+https://codeberg.org/thothix/guayadeque.git#tag=v${pkgver}")
-sha256sums=('fd78bd62b599055c7f6faa0d60bf50358a580c0a7c3616938be0df03ad232c67')
+sha256sums=('16b0f9fecce1acda39e597dcbcafc00a49b64cd95e22f84b2a7b1f05c5e24422')
 
 build() {
   # buildtype None introduce problems
