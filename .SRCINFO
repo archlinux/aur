@@ -1,12 +1,15 @@
 pkgbase = lighthouse-ethereum-bin
 	pkgdesc = Ethereum 2.0 client
 	pkgver = 9.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://lighthouse.sigmaprime.io/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	depends = openssl
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = zlib
 	provides = lighthouse
 	conflicts = lighthouse
 	source = https://raw.githubusercontent.com/sigp/lighthouse/stable/LICENSE

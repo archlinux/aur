@@ -1,3 +1,7 @@
+# 9.0.0-2
+
+* Fix dependencies: replace openssl with the libraries the binary links (glibc, libgcc, libstdc++, zlib)
+
 # 9.0.0-1
 
 * Update to Lighthouse 9.0.0 (Earl of Earth)
