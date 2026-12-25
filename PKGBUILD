@@ -2,7 +2,7 @@
 
 pkgname=nvrlink-bin
 _pkgname=nvrlink
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink)'
 arch=('x86_64')
@@ -28,7 +28,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz"
         "$_pkgname.desktop")
-sha256sums=('8dbce2483d756d381fcf9150dc9cbd6beee2da9ac29f4e9a7e4c19135c717753'
+sha256sums=('d1f7d379e20d8086394b6b680ca2a6ab9d5a1788da87bfb1c038534749032de9'
             'e3c3478a0862c9f40af647a234b7ce443e386082b2eb5ee4fc128b09d40df8f6')
 
 package() {
