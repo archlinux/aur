@@ -1,6 +1,6 @@
 pkgbase = nefercap-bin
 	pkgdesc = Screenshots and silent screen recording for Wayland, from one shortcut
-	pkgver = 0.6.3
+	pkgver = 0.6.4
 	pkgrel = 1
 	url = https://git.bnema.dev/nefercap
 	arch = aarch64
@@ -17,9 +17,9 @@ pkgbase = nefercap-bin
 	provides = nefercap
 	conflicts = nefercap
 	conflicts = nefercap-git
-	source_aarch64 = nefercap-bin_0.6.3_aarch64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v0.6.3/nefercap_0.6.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = f65c3a57a43e055c8b6f3a9eb5807aa0eb280ab035638662e82523946e09ab31
-	source_x86_64 = nefercap-bin_0.6.3_x86_64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v0.6.3/nefercap_0.6.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = f7e475440dad8456c72c449780e208a5e3971c4fe66d3396a12c1e357a3f0831
+	source_aarch64 = nefercap-bin_0.6.4_aarch64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v0.6.4/nefercap_0.6.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = eb8aeb79a29e0e5f1bb629eac9e2259e68b70a02eba6f196a08f302744323bc5
+	source_x86_64 = nefercap-bin_0.6.4_x86_64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v0.6.4/nefercap_0.6.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = cbccb47abd9452f281aa79c9181b50cad475d5a7bc750df7a427a2cc51fcb634
 
 pkgname = nefercap-bin

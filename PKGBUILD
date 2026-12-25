@@ -2,7 +2,7 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='nefercap-bin'
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc='Screenshots and silent screen recording for Wayland, from one shortcut'
 url='https://git.bnema.dev/nefercap'
@@ -14,10 +14,10 @@ depends=('glibc' 'wayland' 'libxkbcommon' 'vulkan-icd-loader' 'vulkan-driver')
 optdepends=('ffmpeg: screen recording (libx264)' 'wl-clipboard: copy screenshots to the clipboard' 'neferwl: hidden-workspace capture, HUD exclusion and capture indicator')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v${pkgver}/nefercap_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('f65c3a57a43e055c8b6f3a9eb5807aa0eb280ab035638662e82523946e09ab31')
+sha256sums_aarch64=('eb8aeb79a29e0e5f1bb629eac9e2259e68b70a02eba6f196a08f302744323bc5')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/nefercap/releases/download/v${pkgver}/nefercap_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('f7e475440dad8456c72c449780e208a5e3971c4fe66d3396a12c1e357a3f0831')
+sha256sums_x86_64=('cbccb47abd9452f281aa79c9181b50cad475d5a7bc750df7a427a2cc51fcb634')
 
 package() {
   install -Dm755 ./nefercap "${pkgdir}/usr/bin/nefercap"
