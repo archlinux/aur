@@ -1,7 +1,7 @@
 pkgbase = opencomposite-git
 	pkgdesc = Reimplementation of OpenVR, translating calls to OpenXR.
 	pkgver = r1232.cff07db
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/znixian/OpenOVR
 	arch = x86_64
 	license = GPL-3.0-or-later

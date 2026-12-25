@@ -3,7 +3,7 @@
 
 pkgname="opencomposite-git"
 pkgver=r1232.cff07db
-pkgrel=1
+pkgrel=2
 pkgdesc="Reimplementation of OpenVR, translating calls to OpenXR."
 arch=("x86_64")
 url="https://gitlab.com/znixian/OpenOVR"
