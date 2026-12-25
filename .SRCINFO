@@ -1,6 +1,6 @@
 pkgbase = aspia-client-bin
 	pkgdesc = Remote desktop control and file transfer tool (client, official binary)
-	pkgver = 3.10.2
+	pkgver = 3.10.3
 	pkgrel = 1
 	url = https://aspia.org/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = aspia-client-bin
 	conflicts = aspia-client
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/dchapyshev/aspia/releases/download/v3.10.2/aspia-client-3.10.2-x86_64.deb
-	sha256sums_x86_64 = 8a53222df38f6b265498f9345c768e309c125397a3320ec06dac2830d57fe903
+	source_x86_64 = https://github.com/dchapyshev/aspia/releases/download/v3.10.3/aspia-client-3.10.3-x86_64.deb
+	sha256sums_x86_64 = 8b01764945e7fa9b5d3ab32aabb419d33b0ba057a8e24d5a5aafb040f41417c1
 
 pkgname = aspia-client-bin
