@@ -2,7 +2,7 @@
 
 pkgname=aspia-host-bin
 _pkgname=${pkgname%-bin}
-pkgver=3.10.2
+pkgver=3.10.3
 pkgrel=1
 pkgdesc="Remote desktop control and file transfer tool (host, official binary)"
 url="https://aspia.org/"
@@ -25,7 +25,7 @@ options=(!debug !strip)
 source=(aspia-terminal.pam)
 source_x86_64=("https://github.com/dchapyshev/aspia/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${arch}.deb")
 sha256sums=('8e0aced1c552483f1df1fe8dd7de1c18435c0c397741a9f6f60d36ec5aae1466')
-sha256sums_x86_64=('f081fce216003aa55ed602cd6160bb9e7dfd1e9047bea1e3684f626d1d03e8c1')
+sha256sums_x86_64=('ea9ce4c6b922eaac04d289a2dc24ce4bee00b4d3edd0e11955d20a6fbec1d1c5')
 
 package() {
   cd "${srcdir}"
