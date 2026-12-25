@@ -1,6 +1,6 @@
 pkgbase = streamtube
 	pkgdesc = Native desktop YouTube client with SponsorBlock, DeArrow and Return YouTube Dislike
-	pkgver = 1.0.7
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = streamtube
 	conflicts = streamtube-bin
 	options = !debug
 	options = !lto
-	source = streamtube-1.0.7.tar.gz::https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/archive/refs/tags/v1.0.7.tar.gz
-	sha256sums = 34f69ae03f760760ee439c6fb8c29b4fdeff5e5fe7937771f35388f143040f52
+	source = streamtube-1.2.0.tar.gz::https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = cd0646070de8b4674a7e29ea7b3ec29802bb9d64f5ff448ef0ec21d4d529cb62
 
 pkgname = streamtube
