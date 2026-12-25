@@ -2,12 +2,12 @@
 
 pkgname=webcrack
 pkgver=2.16.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Deobfuscate, unminify and unpack bundled javascript"
 arch=('x86_64')
 url="https://webcrack.netlify.app"
 license=('MIT')
-depends=('nodejs' 'gcc-libs')
+depends=('nodejs' 'libgcc' 'libstdc++')
 makedepends=('npm')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
