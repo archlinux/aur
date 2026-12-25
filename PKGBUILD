@@ -1,11 +1,11 @@
 # Source-built Desktop snapshot; its CLI/service still use the exact source lock.
 pkgname=uniclipboard-git
-pkgver=2.5.1.r2113.gfaa8efcac
+pkgver=2.8.0.r2911.gf59daa351
 pkgrel=1
 pkgdesc='Cross-device clipboard synchronization'
 arch=('x86_64' 'aarch64')
 url='https://uniclipboard.app'
-license=('AGPL-3.0-only')
+license=('GPL-3.0-only')
 depends=('gtk4>=1:4.14' 'gtk4-layer-shell' 'libxext' 'libpulse')
 makedepends=('git' 'go' 'python')
 provides=('uniclipboard')
@@ -43,7 +43,7 @@ package() {
   install -dm755 "$pkgdir/usr/lib/uniclipboard" "$pkgdir/usr/bin"
   cp -a "$srcdir/desktop-stage/payload/." "$pkgdir/usr/lib/uniclipboard/"
   ln -s /usr/lib/uniclipboard/unic-desktop "$pkgdir/usr/bin/uniclipboard"
-  install -Dm644 packaging/linux/uniclipboard.desktop "$pkgdir/usr/share/applications/app.uniclipboard.desktop.desktop"
+  install -Dm644 packaging/linux/uniclipboard.desktop "$pkgdir/usr/share/applications/app.uniclipboard.Unic.desktop"
   install -Dm644 "$srcdir/desktop-stage/payload/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/uniclipboard.png"
   install -Dm644 "$srcdir/desktop-stage/payload/icon-linux-48.png" "$pkgdir/usr/share/icons/hicolor/48x48/apps/uniclipboard.png"
   install -Dm644 "$srcdir/desktop-stage/payload/icon-linux.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/uniclipboard.svg"
