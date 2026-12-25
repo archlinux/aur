@@ -2,7 +2,7 @@
 
 _name=audio-hotplug
 pkgname=python-audio-hotplug
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Cross-platform audio device hotplug detection with debouncing"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('python' 'python-pyudev' 'python-typing_extensions')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-uv-build')
 checkdepends=('python-pytest' 'python-pytest-asyncio')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c6c97bf207e3070ef9f085a8743c89a50448acd3d3e93255972e0d012b397f3e')
+sha256sums=('651dec8fe1ef19c81dc71a30f7c7a515207e7a3e67c21f8dc852670ebf8d3b89')
 
 prepare() {
   cd "$_name-$pkgver"
