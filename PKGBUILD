@@ -1,7 +1,7 @@
 # Maintainer: Norbert Preining <norbert@preining.info>
 pkgname=plasma-gamemode-git
 pkgver=r6.4d60358
-pkgrel=1
+pkgrel=2
 pkgdesc="Gamemode UI for the Plasma Desktop"
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
@@ -10,7 +10,8 @@ url="https://invent.kde.org/sitter/${pkgname%-git}"
 license=('MIT' 'BSD-3-Clause' 'GPL-2.0-only' 'GPL-3.0-only' 'LGPL-3.0-only' 'CC0-1.0')
 depends=(
   'kirigami'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'gamemode'
   'qt6-base'
   'qt6-declarative'

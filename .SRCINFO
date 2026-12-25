@@ -1,7 +1,7 @@
 pkgbase = plasma-gamemode-git
 	pkgdesc = Gamemode UI for the Plasma Desktop
 	pkgver = r6.4d60358
-	pkgrel = 1
+	pkgrel = 2
 	url = https://invent.kde.org/sitter/plasma-gamemode
 	arch = x86_64
 	license = MIT
@@ -14,7 +14,8 @@ pkgbase = plasma-gamemode-git
 	makedepends = cmake>=3.16
 	makedepends = extra-cmake-modules>=6.0.0
 	depends = kirigami
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = gamemode
 	depends = qt6-base
 	depends = qt6-declarative
