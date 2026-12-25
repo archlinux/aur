@@ -1,6 +1,6 @@
 pkgbase = chatterino2-git
 	pkgdesc = Second installment of the Twitch chat client series "Chatterino", dev/git version
-	pkgver = 2.5.5.r156.g3cfdb3b
+	pkgver = 2.5.5.r388.g7b6db8e
 	pkgrel = 1
 	url = https://chatterino.com
 	install = chatterino2-git.install
