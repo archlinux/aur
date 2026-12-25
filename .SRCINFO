@@ -1,0 +1,18 @@
+pkgbase = ww-launcher-bin
+	pkgdesc = Wuthering Waves desktop launcher (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/timetetng/ww-launcher
+	arch = x86_64
+	license = MPL-2.0
+	depends = ww-manager
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	provides = ww-launcher
+	conflicts = ww-launcher
+	options = !strip
+	source_x86_64 = ww-launcher-bin-0.1.0.tar.gz::https://github.com/timetetng/ww-launcher/releases/download/v0.1.0/ww-launcher-v0.1.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = d9c3dd0c14bbb39e5b34048307dd265f599437382d2da4f80c610c81e020d58b
+
+pkgname = ww-launcher-bin
