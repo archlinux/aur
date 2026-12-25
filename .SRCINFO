@@ -1,6 +1,6 @@
 pkgbase = alma-server-bin
 	pkgdesc = Headless Alma server: the full Alma agent backend without the desktop window, used from phone, browser or terminal, repackaged from the official Linux release
-	pkgver = 0.4.3051
+	pkgver = 0.4.3052
 	pkgrel = 1
 	url = https://alma.now/
 	install = alma-server-bin.install
@@ -15,9 +15,9 @@ pkgbase = alma-server-bin
 	sha256sums = cfe6ac2e4224992c2b00e884acbf53212b1e1b5c7d487ae38a652439a847463d
 	sha256sums = d16dfa30083605f37a38d1e9d48b781eaf444b4e68a4e47c8d15b14b9c07fe72
 	sha256sums = 34128d3c99bc66810ef84208323189049fe8b152a30e5240a685ee6418a2040c
-	source_x86_64 = alma-server-0.4.3051-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v0.4.3051/alma-server-0.4.3051-linux-x64.tar.gz
-	sha256sums_x86_64 = c02bf9bbda80ee775851f15c71127117740855e7e667bbf736c606e9a4fa8345
-	source_aarch64 = alma-server-0.4.3051-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v0.4.3051/alma-server-0.4.3051-linux-arm64.tar.gz
-	sha256sums_aarch64 = afde228426602f35142d9ea90248125d840e186cc9be690d01227878b9caf80b
+	source_x86_64 = alma-server-0.4.3052-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v0.4.3052/alma-server-0.4.3052-linux-x64.tar.gz
+	sha256sums_x86_64 = 6eb379910e567f88653005b27f1ccff6ede6c1aeb2d991cb7dcc8c364b690acd
+	source_aarch64 = alma-server-0.4.3052-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v0.4.3052/alma-server-0.4.3052-linux-arm64.tar.gz
+	sha256sums_aarch64 = e66c5e047f7e9f140dd3e25d77d7ebf2e739eb09caf94b06be8694920f517d4e
 
 pkgname = alma-server-bin
