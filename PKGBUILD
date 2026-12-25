@@ -1,31 +1,57 @@
 # Maintainer: Pawel Krawczyk <https://aur.archlinux.org/account/kravietz>
-# https://wiki.archlinux.org/title/Python_package_guidelines
+# Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
-pkgname=python-sigstore
-_name=${pkgname#python-}
-pkgver=2.0.1
+_name=sigstore
+pkgname=python-$_name
+pkgver=4.6.0
 pkgrel=1
-pkgdesc="sigstore is a tool for signing and verifying Python package distributions."
+pkgdesc='A tool for signing and verifying Python package distributions.'
 arch=('any')
-url='https://pypi.org/project/sigstore/'
-license=('Apache')
-depends=(python python-requests python-pydantic python-pyopenssl python-securesystemslib python-pyjwt)
-makedepends=(python-flit-core python-build python-installer python-wheel)
-checkdepends=(python)
-source=(https://github.com/sigstore/sigstore-python/archive/refs/tags/v${pkgver}.tar.gz)
-b2sums=(db055baeeeb07a8616a28bc9b2d71c2f9d043de63d03c7373142b8c9ec45bc58889897f51e4d36fd790f8171022788ca289d405c6b1b4618ce84b6e19f2dbe80)
+url="https://github.com/sigstore/$_name-python"
+license=('Apache-2.0')
+depends=('python'
+         'python-cryptography'
+         'python-id'
+         'python-pydantic'
+         'python-pyjwt'
+         'python-rich'
+         'python-rfc8785'
+         'python-rfc3161-client'
+         'python-sigstore-models'
+         'python-sigstore-rekor-types'
+         'python-tuf'
+         'python-urllib3'
+         'python-securesystemslib'
+         'python-platformdirs')
+makedepends=('python-uv-build'
+             'python-build'
+             'python-installer')
+checkdepends=('python-pytest'
+              'python-pretend')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('7dc8a9e5ebdc922e03fbc23abcac9e63f1ded6963835e38a1529ec80f4bbe2a9')
+
+prepare() {
+  cd "$_name-python-$pkgver"
+  # Use the uv_build version shipped by Arch
+  sed -i '/^requires = /s/"uv_build *[<>=!~][^"]*"/"uv_build"/' pyproject.toml
+}
 
 build() {
-  cd "sigstore-python-$pkgver"
+  cd "$_name-python-$pkgver"
   python -m build --wheel --no-isolation
 }
 
 check() {
-  cd "sigstore-python-$pkgver"
-  #pytest
+  local pytest_options=(
+    -vv
+    --disable-warnings
+  )
+  cd "$_name-python-$pkgver"
+  python -m pytest "${pytest_options[@]}" test/unit test/integration
 }
 
 package() {
-  cd "sigstore-python-$pkgver"
+  cd "$_name-python-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
