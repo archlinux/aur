@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=culina
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Native offline desktop recipe manager, meal planner, and YouTube/web recipe importer"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=(
 )
 makedepends=('go' 'nodejs' 'npm' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chrisfair/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('489467e14ebf7e7aacd23ef24e78148a0901bb2b8597445f215fa3065e69e04a')
+sha256sums=('0efd6967bcf0d2b1ac362a648fc1f7b4159fc9c22dbfd75bb6a9722ade1920fc')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
