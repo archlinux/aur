@@ -1,18 +1,21 @@
 pkgbase = vespera
-	pkgdesc = Standalone music player companion: MPRIS control, synced lyrics, visualizer and equalizer
-	pkgver = 0.2.1
-	pkgrel = 2
+	pkgdesc = Standalone music player companion: karaoke lyrics, album-coloured themes, visualizer and equalizer
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/hamza-abdelmoumene/vespera
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cmake
 	makedepends = ninja
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
 	depends = qt6-base
 	depends = qt6-declarative
 	optdepends = cava: audio visualizer
 	optdepends = easyeffects: 10-band equalizer
-	source = vespera-0.2.1.tar.gz::https://github.com/hamza-abdelmoumene/vespera/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = d00212edfaead47dc598178d26f290b7a1faa9ef93b5f8ff793caf4c89170cb0
+	source = vespera-0.3.0.tar.gz::https://github.com/hamza-abdelmoumene/vespera/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 9a6048037a416c04b3311b198c3cf77a824866f28e1ee6aa730174aeb2c80a53
 
 pkgname = vespera
