@@ -1,14 +1,14 @@
 pkgbase = monocle
 	pkgdesc = See through all BGP data with a monocle
 	pkgver = 1.6.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bgpkit/monocle
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = cmake
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	depends = openssl
 	options = !debug
 	options = !lto
