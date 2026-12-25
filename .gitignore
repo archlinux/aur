@@ -1,0 +1,6 @@
+/src/
+/pkg/
+/pigeons/
+/*.pkg.tar.*
+/*.src.tar.*
+/validation/

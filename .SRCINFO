@@ -1,0 +1,20 @@
+pkgbase = pigeons-git
+	pkgdesc = Peer-to-peer SSH tunnels over Iroh without a public IP or port forwarding
+	pkgver = 0.2.6.r2.ga27d99e
+	pkgrel = 1
+	url = https://github.com/n0-computer/pigeons
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = ca-certificates
+	depends = glibc
+	depends = libgcc
+	depends = openssh
+	provides = pigeons=0.2.6.r2.ga27d99e
+	conflicts = pigeons
+	source = pigeons::git+https://github.com/n0-computer/pigeons.git#branch=main
+	sha256sums = SKIP
+
+pkgname = pigeons-git
