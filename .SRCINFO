@@ -1,6 +1,6 @@
 pkgbase = meshroom
 	pkgdesc = A free, open-source 3D Reconstruction Software based on the AliceVision framework
-	pkgver = 2025.1.8
+	pkgver = 2026.1.0
 	pkgrel = 1
 	url = https://alicevision.org/#meshroom
 	arch = x86_64
@@ -25,17 +25,15 @@ pkgbase = meshroom
 	depends = qt6-3d
 	depends = qt6-declarative
 	optdepends = vulkan-headers: vulkan acceleration support
-	source = meshroom::git+https://github.com/alicevision/meshroom.git#tag=v2025.1.8
+	source = meshroom::git+https://github.com/alicevision/meshroom.git#tag=v2026.1.0
 	source = voctree::git+https://gitlab.com/alicevision/trainedVocabularyTreeData.git
-	source = git+https://github.com/alicevision/QtAliceVision.git#tag=v2025.1.8
-	source = fix-qt-errors.patch
+	source = git+https://github.com/alicevision/QtAliceVision.git#tag=v2026.1.0
 	source = meshroom.sh
 	source = Meshroom.desktop
-	sha256sums = 6f60de08ab02fe1754e4c0507a637b37c64c02cfc51037312dbb669086068d53
+	sha256sums = d9db0d9e8c834dee24a982cc830dc3d70106d8d3c8bd670704bdd3ace92b0552
 	sha256sums = SKIP
-	sha256sums = 306dee9b972d38b66e1328754591d43d0a83fde4d5040ab1f6ff2f0f40f3e44e
-	sha256sums = 1c21a89d033b3855b1b76991dcf327ee90481eb227fda13aabf9e5134ed40b5b
-	sha256sums = 81665eb7a36e5b7ccd6fd4031c275c6e6aaf32a15c31d85a012e44236501c67b
+	sha256sums = 44095952fd3085444b3deb215ed32a659d3d892cc81c9a3fe2bdb356e7d62b40
+	sha256sums = 9c7147c7918a425233e1662c7dddc616e77e71a19f134b2db5673b390839ea6a
 	sha256sums = 5b5c7c579e5e578c5b696df7097670df1f2c7f7247b4009e5f5a252fc63c9fe9
 
 pkgname = meshroom
