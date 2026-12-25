@@ -1,11 +1,11 @@
 pkgbase = cb-bin
 	pkgdesc = Command line interface to manage clipboard
 	pkgver = 0.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/yaa110/cb
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = libxcb
 	provides = cb
 	conflicts = cb-git
@@ -16,4 +16,3 @@ pkgbase = cb-bin
 	sha512sums_x86_64 = 85e09a8e12ad2008582d446f19e47f1f4a158c8fee285d339469d481f5b6a501c20671b4de432b0e60990aae82335f46b5b4732f7e7588f9853e56e827648562
 
 pkgname = cb-bin
-
