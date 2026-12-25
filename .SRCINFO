@@ -1,7 +1,7 @@
 pkgbase = unidbg
 	pkgdesc = Android native library emulator with experimental iOS emulation
 	pkgver = 0.9.9
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/zhkl0228/unidbg
 	arch = x86_64
 	license = Apache-2.0
@@ -9,7 +9,8 @@ pkgbase = unidbg
 	makedepends = cmake
 	makedepends = java-environment>=17
 	makedepends = maven
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = java-runtime>=8
 	source = unidbg-0.9.9.tar.gz::https://github.com/zhkl0228/unidbg/archive/refs/tags/v0.9.9.tar.gz
 	source = unicorn-1.0.15-99b54f90095ce27d5490be702dd8db5df175cfb5.tar.gz::https://github.com/zhkl0228/unicorn/archive/99b54f90095ce27d5490be702dd8db5df175cfb5.tar.gz

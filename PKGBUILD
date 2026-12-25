@@ -2,12 +2,12 @@
 
 pkgname=unidbg
 pkgver=0.9.9
-pkgrel=3
+pkgrel=4
 pkgdesc="Android native library emulator with experimental iOS emulation"
 arch=('x86_64')
 url="https://github.com/zhkl0228/unidbg"
 license=('Apache-2.0' 'GPL-2.0-only')
-depends=('gcc-libs' 'java-runtime>=8')
+depends=('libgcc' 'libstdc++' 'java-runtime>=8')
 makedepends=('cmake' 'java-environment>=17' 'maven')
 _unicorn_ver=1.0.15
 # Matches zhkl0228/unicorn's "Release 1.0.15" commit, the Maven dependency pinned by unidbg-api.
