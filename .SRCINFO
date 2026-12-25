@@ -1,6 +1,6 @@
 pkgbase = nefervox-bin
 	pkgdesc = Push-to-talk dictation for Wayland: speak, then the transcript is typed into the focused window
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://git.bnema.dev/nefervox
 	arch = aarch64
@@ -16,9 +16,9 @@ pkgbase = nefervox-bin
 	provides = nefervox
 	conflicts = nefervox
 	conflicts = nefervox-git
-	source_aarch64 = nefervox-bin_0.3.0_aarch64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v0.3.0/nefervox_0.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6ad93136b1cbd725391aa9a9dd6da7987ddd053628746e4b7920c8adb2b9bd38
-	source_x86_64 = nefervox-bin_0.3.0_x86_64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v0.3.0/nefervox_0.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 01b31020a35d226baa7197790ed0afe8070ece16509ea05b5dd2739628e87efc
+	source_aarch64 = nefervox-bin_0.3.1_aarch64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v0.3.1/nefervox_0.3.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7a9d3b2726d87226e9f49ada52d93f6616fad4f20d60c4f0000f48ddcee92014
+	source_x86_64 = nefervox-bin_0.3.1_x86_64.tar.gz::https://git.bnema.dev/nefervox/releases/download/v0.3.1/nefervox_0.3.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = ed0ffb9ca840c93ea9df790cdbaaffe9842672c406adc7d136c3f4f8d5fcea7a
 
 pkgname = nefervox-bin
