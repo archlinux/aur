@@ -1,7 +1,7 @@
 pkgbase = claude-desktop-extra
 	pkgdesc = Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship
 	pkgver = 20.3155.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/patrickjaja/claude-desktop-extra
 	install = claude-desktop-extra.install
 	arch = x86_64
@@ -59,13 +59,13 @@ pkgbase = claude-desktop-extra
 	replaces = claude-desktop-bin
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://github.com/patrickjaja/claude-desktop-extra/releases/download/v20.3155.1/claude-desktop-20.3155.1-1-linux.tar.gz
+	source_x86_64 = https://github.com/patrickjaja/claude-desktop-extra/releases/download/v20.3155.1-2/claude-desktop-20.3155.1-2-linux.tar.gz
 	optdepends_x86_64 = qemu-system-x86: Cowork agent workspace VM (needs /dev/kvm + user in kvm group)
 	optdepends_x86_64 = edk2-ovmf: Cowork agent workspace VM UEFI firmware (OVMF)
-	sha256sums_x86_64 = 74dd83f30ce0ed4db6d5ebb5bf6d6c4b792eb565176eedac33b99196ebf2f480
-	source_aarch64 = https://github.com/patrickjaja/claude-desktop-extra/releases/download/v20.3155.1/claude-desktop-20.3155.1-1-linux-aarch64.tar.gz
+	sha256sums_x86_64 = 59d52cc920155230d527822a7b9c387df81e0a8f44ea28e749b975403838e7e7
+	source_aarch64 = https://github.com/patrickjaja/claude-desktop-extra/releases/download/v20.3155.1-2/claude-desktop-20.3155.1-2-linux-aarch64.tar.gz
 	optdepends_aarch64 = qemu-system-aarch64: Cowork agent workspace VM (needs /dev/kvm + user in kvm group)
 	optdepends_aarch64 = edk2-aarch64: Cowork agent workspace VM UEFI firmware (AAVMF)
-	sha256sums_aarch64 = 80923885c9e18726c423c97a662ff4d0c530955167a9a9e7e0d84072982b741f
+	sha256sums_aarch64 = 448e39252a8efc2a8d794a0e6dd53f5d6732fb58422c6a9112c73d5eb336f20c
 
 pkgname = claude-desktop-extra
