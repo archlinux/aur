@@ -4,3 +4,5 @@ export ANDROID_NDK=/opt/android-ndk
 export ANDROID_NDK_HOME=/opt/android-ndk
 # Some other programs like Godot wants this:
 export ANDROID_NDK_ROOT=/opt/android-ndk
+# Tauri uses NDK_HOME. Keep a custom NDK selected by the user.
+export NDK_HOME="${NDK_HOME:-/opt/android-ndk}"
