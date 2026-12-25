@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=scarlet-bin
-pkgver=0.1.1548
+pkgver=0.1.1556
 pkgrel=1
 pkgdesc="Single-user AI video editor"
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::https://github.com/Forward-Future/scarlet/releases/download/v${pkgver}/Scarlet-${pkgver}-Ubuntu-24.04-amd64.deb"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/Forward-Future/scarlet/v${pkgver}/LICENSE")
 noextract=("LICENSE-${pkgver}")
-sha256sums=('72a12eb7866952fa24ba90f9f025e2e7047d6b1e48a5d7894fb7eba07bac34f5'
+sha256sums=('cbf9a121c12f0380847210dc14321151d12b4a70864076f510e89f74eec34d7f'
             'f07a1d8fd5bb4f367946fa36001450b5844fa5290ed89830c292042d98035446')
 
 package() {
