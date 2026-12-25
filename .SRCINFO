@@ -1,22 +1,29 @@
 pkgbase = intel-compute-runtime-git
 	pkgdesc = Intel(R) Graphics Compute Runtime for oneAPI Level Zero and OpenCL(TM) Driver (git version)
-	pkgver = 22.43.24558.r10111.g29b87958d2
+	pkgver = 22.43.24558.r14955.g96995838ef
 	pkgrel = 1
 	url = https://01.org/compute-runtime/
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = git
-	makedepends = igsc
+	makedepends = igsc<2.0.0
 	makedepends = level-zero-headers-git
+	makedepends = libnl>=3.0.0
+	makedepends = libnl<4.0.0
 	makedepends = libva
-	depends = gcc-libs
+	makedepends = systemd-libs
 	depends = glibc
 	depends = intel-gmmlib
 	depends = intel-graphics-compiler-git
-	optdepends = igsc: for discrete GPU firmware enumeration through Level Zero
+	depends = libgcc
+	depends = libstdc++
+	optdepends = igsc<2.0.0: for discrete GPU firmware enumeration through Level Zero
 	optdepends = libdrm: for cl_intel_va_api_media_sharing OpenCL extension
+	optdepends = libnl>=3.0.0: for using Fabric related APIs in Level Zero
+	optdepends = libnl<4.0.0: for using Fabric related APIs in Level Zero
 	optdepends = libva: for cl_intel_va_api_media_sharing OpenCL extension
+	optdepends = systemd-libs: for using Sysman events API in Level Zero
 	provides = intel-compute-runtime
 	provides = opencl-driver
 	provides = level-zero-driver
@@ -24,6 +31,6 @@ pkgbase = intel-compute-runtime-git
 	source = git+https://github.com/intel/compute-runtime.git
 	source = 010-intel-compute-runtime-disable-werror.patch
 	sha256sums = SKIP
-	sha256sums = c742a0dcf3404b3c0ec116887c148b21f9f09f7131c6372a44b21dfd4b7fb67b
+	sha256sums = 9dbe87ce1710216becad87e7b71a5215b9fe939c2d6dca73ddbf5201cf979aae
 
 pkgname = intel-compute-runtime-git
