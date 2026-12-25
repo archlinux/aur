@@ -2,7 +2,7 @@
 
 pkgbase=rssbridge
 pkgname=rss-bridge
-pkgver=2025_08_05
+pkgver=2026_12_19
 pkgrel=1
 pkgdesc="The RSS feed for websites missing it"
 arch=("any")
@@ -17,7 +17,7 @@ source=(
   "$pkgname.sysusers"
   "$pkgname.tmpfiles"
 )
-sha256sums=('0ec59576ccc2947925cad3255923d086b2b59b6fbbed54747eb97b7ad63f3218'
+sha256sums=('f2bd8a88cb8336b67bd859ec5ca0d381e4a69235e40595d10bac85637c09bfd8'
             '42eb933a4632ada3247341d24f967c76cf363ff50e6ed13b39963983454f8020'
             '53103f6c5ad1bb59823ed3b0da6d0900517ed199bf64881b7bbf85f12dee39ad')
 
