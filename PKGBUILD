@@ -1,7 +1,7 @@
 # Maintainer: hellopoisonx <x1665341912@gmail.com>
 
 pkgname=lilt-qqmusic-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Third-party native desktop client for QQ Music built with MyGo"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ source_x86_64=(
 source_aarch64=(
   "lilt-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/lilt-${pkgver}-linux-arm64.tar.gz"
 )
-sha256sums_x86_64=('7414eb06c8f1c19956cd66c6b3e11150949e1a1f8e9f8734966292c25c17ea34')
-sha256sums_aarch64=('8112552fe29a13b8d54afaa5f2c01e31da285d11afd35d1b6e9a8f5e635bbbaf')
+sha256sums_x86_64=('6fb5a92084177f2b5ff6fb28a68697f6d08cf8204a6824bf67e6118c8a56e45d')
+sha256sums_aarch64=('27f9b550e66b03292b223a08d9dc0bdb95910e589576a555860d5f5cdc5999bd')
 
 package() {
   cd "${srcdir}"
