@@ -1,8 +1,8 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=materialcraft-bin
 _pkgname=materialcraft
-pkgver=0.4.1
-pkgrel=2
+pkgver=0.5.0
+pkgrel=1
 pkgdesc="Design procedural PBR materials with node graphs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/storytold/$_pkgname"
@@ -29,8 +29,8 @@ source=("epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epa
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('43115f8d3e2fee8f9f29bc07b03c984c2e8f6d04e0e1959439d73ec5cdf6830e')
-sha256sums_aarch64=('43a37b6a484ddfdf059c907f3eff553f20da24dd2ccd4a5a088f5d5cb38b4415')
+sha256sums_x86_64=('f7a3edc749fb650e0504d7256019d9f54fb9f626b420f29c94b8f8225ff03f39')
+sha256sums_aarch64=('a6daeec6a49d4b31d91c974101f95a0f7531962b55bf3b9b89a0db6100a60faf')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
