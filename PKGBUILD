@@ -20,8 +20,8 @@ makedepends=(cargo clang cmake)
 _want cpu && pkgname+=(whisrs)
 _want cuda && pkgname+=(whisrs-cuda) && makedepends+=(cuda)
 _want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc spirv-headers)
-pkgver=0.3.0
-pkgrel=2
+pkgver=0.3.1
+pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
 url='https://github.com/y0sif/whisrs'
@@ -30,13 +30,22 @@ depends=(alsa-lib libgcc libstdc++ libxkbcommon)
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('bce18067610e09babbc04ce46522d364795f2bcc2510c833758cc63f8250e694')
+sha256sums=('9afcaff281988b514dea7b03af13388f4cb1d823aee265ffb49bd84b2ac25729')
 
 prepare() {
   cd $pkgbase-$pkgver
 
   export RUSTUP_TOOLCHAIN=stable
+  # Keep crates in srcdir so the edit below stays out of ~/.cargo.
+  export CARGO_HOME="$srcdir/cargo-home"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+
+  # whisper.cpp's set_rows shaders include rte.glsl twice, which shaderc 2026.5
+  # rejects. The shader generator drops them without failing, so the vulkan
+  # build only breaks at link time. Add the missing include guard.
+  local rte=("$CARGO_HOME"/registry/src/*/whisper-rs-sys-*/whisper.cpp/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl)
+  grep -q GGML_RTE_GLSL "${rte[@]}" ||
+    sed -i -e '1i #ifndef GGML_RTE_GLSL\n#define GGML_RTE_GLSL' -e '$a #endif' "${rte[@]}"
 }
 
 _cuda_env() {
@@ -71,6 +80,7 @@ _cuda_env() {
 build() {
   cd $pkgbase-$pkgver
   export RUSTUP_TOOLCHAIN=stable
+  export CARGO_HOME="$srcdir/cargo-home"
 
   # One target dir per flavor: the GPU backend is a compile-time feature of
   # the bundled whisper.cpp, so each needs its own build of it.
