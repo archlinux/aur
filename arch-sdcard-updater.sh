@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # arch-sdcard-updater — space-aware incremental updater for Arch on SD cards
-# Updates packages one at a time with adaptive sort and per-package timeouts.
+# Runs one full upgrade when it fits. When it doesn't, updates in the smallest steps
+# that leave every installed program with the libraries it needs.
 
 set -euo pipefail
 
@@ -37,8 +38,8 @@ SPACE_THRESHOLD_MB=200
 # Otherwise smallest-first to maximize number of packages updated.
 SURVIVAL_MARGIN=2
 
-# Timeout for repo package installs (minutes). Repo packages only download
-# and install pre-built binaries — 5 min is generous.
+# Timeout for downloads from the repos (minutes per package). Installing is never cut off:
+# a pacman killed halfway leaves the system half-updated.
 TIMEOUT_REPO_MIN=5
 
 # Timeout for AUR package builds (minutes). AUR packages may compile from
@@ -94,7 +95,8 @@ tmux_error() {
     tmux_pause
 }
 trap 'tmux_error $LINENO "$BASH_COMMAND"' ERR
-trap tmux_pause EXIT
+cleanup() { rm -rf -- "${GUARD_DIR:-/nonexistent}" "${OUTPUT_CAP:-/nonexistent}"; tmux_pause; }
+trap cleanup EXIT
 
 # ── Logging setup ─────────────────────────────────────────────────────────────
 
@@ -118,11 +120,11 @@ mkdir -p "$LOG_DIR"
 OUTPUT_CAP="$LOG_DIR/.output-$$"
 : > "$OUTPUT_CAP"
 
-# Blocking package names parsed out of the last conflict — see parse_conflict_blockers
-declare -a CONFLICT_BLOCKERS=()
-
-# Packages already installed as part of a group retry; skipped when reached in queue
+# Packages already installed as part of another package's step; skipped when reached in queue
 declare -A GROUP_DONE=()
+
+# Packages held back this run because their step does not fit on the disk
+declare -A HELD=()
 
 # Packages that timed out — tracked for end-of-run advice
 TIMED_OUT_PKGS=()
@@ -183,57 +185,45 @@ parse_conflict_blockers() {
     } | sed '/^$/d' | sort -u
 }
 
-# ── Timed installer ───────────────────────────────────────────────────────────
+# ── Timed AUR installer ───────────────────────────────────────────────────────────
 
 run_with_timeout() {
     local pkg="$1"
     local timeout_min="$2"
-    local is_aur_pkg="$3"
-    local is_heavy="${4:-false}"
     local timeout_sec=$(( timeout_min * 60 ))
-    # Fresh capture per invocation so a previous package's conflict can't be
-    # attributed to this one. AUR builds keep streaming output live (a 2h
-    # compile shouldn't have its progress swallowed), so the capture stays
-    # empty for them and group retry stays repo-only.
-    : > "$OUTPUT_CAP"
-    CONFLICT_BLOCKERS=()
-    if [[ "$is_aur_pkg" == "true" ]]; then
-        if [[ "$NO_PROTECTION" == "true" ]]; then
-            nice -n 19 yay -S --noconfirm --needed \
+    if [[ "$NO_PROTECTION" == "true" ]]; then
+        nice -n 19 yay -S --noconfirm --needed \
+            --answerdiff=None --answerclean=None \
+            --removemake --cleanafter \
+            "$pkg" &
+    else
+        local jobs mem_max
+        if [[ "$OVERNIGHT_MODE" == "true" ]]; then
+            jobs=$(( $(nproc) / 4 ))
+            mem_max="25%"
+            cpu_quota="25%"
+        else
+            jobs=$(( $(nproc) / 2 ))
+            mem_max="50%"
+            cpu_quota="50%"
+        fi
+        [[ $jobs -lt 1 ]] && jobs=1
+        export MAKEFLAGS="-j${jobs}"
+        if command -v systemd-run &>/dev/null; then
+            nice -n 19 systemd-run --user --scope \
+                -p MemoryMax=${mem_max} \
+                -p CPUQuota=${cpu_quota} \
+                -- \
+                yay -S --noconfirm --needed \
                 --answerdiff=None --answerclean=None \
                 --removemake --cleanafter \
                 "$pkg" &
         else
-            local jobs mem_max
-            if [[ "$OVERNIGHT_MODE" == "true" ]]; then
-                jobs=$(( $(nproc) / 4 ))
-                mem_max="25%"
-                cpu_quota="25%"
-            else
-                jobs=$(( $(nproc) / 2 ))
-                mem_max="50%"
-                cpu_quota="50%"
-            fi
-            [[ $jobs -lt 1 ]] && jobs=1
-            export MAKEFLAGS="-j${jobs}"
-            if command -v systemd-run &>/dev/null; then
-                nice -n 19 systemd-run --user --scope \
-                    -p MemoryMax=${mem_max} \
-                    -p CPUQuota=${cpu_quota} \
-                    -- \
-                    yay -S --noconfirm --needed \
-                    --answerdiff=None --answerclean=None \
-                    --removemake --cleanafter \
-                    "$pkg" &
-            else
-                nice -n 19 yay -S --noconfirm --needed \
-                    --answerdiff=None --answerclean=None \
-                    --removemake --cleanafter \
-                    "$pkg" &
-            fi
+            nice -n 19 yay -S --noconfirm --needed \
+                --answerdiff=None --answerclean=None \
+                --removemake --cleanafter \
+                "$pkg" &
         fi
-    else
-        sudo pacman -S --noconfirm --needed "$pkg" >"$OUTPUT_CAP" 2>&1 &
     fi
 
     local child_pid=$!
@@ -252,42 +242,6 @@ run_with_timeout() {
     done
 
     wait "$child_pid"
-    local rc=$?
-    # Surface the captured output — it was redirected away from the terminal
-    [[ -s "$OUTPUT_CAP" ]] && cat "$OUTPUT_CAP" >&2
-    if grep -qE "$CONFLICT_PATTERN" "$OUTPUT_CAP" 2>/dev/null; then
-        mapfile -t CONFLICT_BLOCKERS < <(parse_conflict_blockers "$OUTPUT_CAP" | grep -vxF "$pkg")
-        return 3
-    fi
-    return $rc
-}
-
-# ── Group retry ───────────────────────────────────────────────────────────────
-
-# Install a version-locked group in one transaction, under the repo timeout.
-# Mirrors run_with_timeout's kill-on-timeout flow rather than reusing it, so the
-# single-package path keeps its exact rc semantics.
-run_group_with_timeout() {
-    local timeout_sec=$(( TIMEOUT_REPO_MIN * 60 ))
-    : > "$OUTPUT_CAP"
-    sudo pacman -S --noconfirm --needed "$@" >"$OUTPUT_CAP" 2>&1 &
-    local child_pid=$!
-    local elapsed=0
-    while kill -0 "$child_pid" 2>/dev/null; do
-        sleep 10
-        elapsed=$(( elapsed + 10 ))
-        if (( elapsed >= timeout_sec )); then
-            echo ""
-            echo "    TIMEOUT: group exceeded ${TIMEOUT_REPO_MIN}min — killing"
-            kill "$child_pid" 2>/dev/null
-            wait "$child_pid" 2>/dev/null || true
-            return 2
-        fi
-    done
-    wait "$child_pid"
-    local rc=$?
-    [[ -s "$OUTPUT_CAP" ]] && cat "$OUTPUT_CAP" >&2
-    return $rc
 }
 
 # ── Group assembly ────────────────────────────────────────────────────────────
@@ -299,7 +253,6 @@ run_group_with_timeout() {
 # names more of the set, so expansion is iterative: bounded, and monotonic
 # (the group only grows; if an attempt names nothing new, an identical retry
 # would fail identically, so stop).
-GROUP_RETRY_MAX=4
 
 declare -a GROUP=()
 declare -A GROUP_SET=()
@@ -328,14 +281,269 @@ group_add_blockers() {
     done < <(parse_conflict_blockers "$OUTPUT_CAP")
 }
 
+# ── Library guard ─────────────────────────────────────────────────────────────
+
+# pacman only knows the dependencies that packages declare. Many say "openssl", not
+# "libssl.so=3-64", so pacman will swap a library while installed programs still need
+# the old one, or install a program built for a library that is not there yet. Either
+# can take out sudo, pacman or the boot image. So the files themselves are read: what
+# each one provides (sonames and symbol versions) and what it needs.
+
+GUARD_DIR="$LOG_DIR/.guard-$$"
+INDEX="$GUARD_DIR/installed"
+FACTS="$GUARD_DIR/incoming"
+declare -A FACTS_READ=()
+declare -A FETCHED=()
+declare -A GUARD_WARNED=()
+
+# stdin: "package<TAB>file". stdout: "package<TAB>N or P<TAB>bits name[:version]"
+library_facts() {
+    local list="$GUARD_DIR/list"
+    grep -vE '/(modules|firmware|share|include|python[0-9.]*/site-packages/.*\.pyc?)(/|$)' \
+        | grep -E '/s?bin/[^/]+$|\.so(\.[^/]*)?$|/lib(32|64|exec)?/.*/[^/.]+$' > "$list" || true
+    awk -F'\t' '$2 ~ /\.so(\.[^\/]*)?$/ {n=$2; sub(/.*\//,"",n); print $1 "\tP\t" ($2 ~ /\/lib32\// ? 32 : 64) " " n}' "$list"
+    cut -f2 "$list" | tr '\n' '\0' | { sudo xargs -0 -r readelf -hdVW /dev/null 2>/dev/null || true; } | awk -F'\t' '
+        FILENAME != "-" {owner[$2]=$1; next}
+        /^File: /              {f=substr($0,7); p=owner[f]; so=f; sub(/.*\//,"",so); part=""; next}
+        p == ""                {next}
+        /^  Class:/            {bits=($0 ~ /ELF32/) ? 32 : 64; next}
+        /\(SONAME\)/           {so=$0; sub(/.*\[/,"",so); sub(/\].*/,"",so); print p "\tP\t" bits " " so; next}
+        /\(NEEDED\)/           {n=$0; sub(/.*\[/,"",n); sub(/\].*/,"",n); print p "\tN\t" bits " " n; next}
+        /^Version symbols/     {part=""; next}
+        /^Version definition/  {part="P"; next}
+        /^Version needs/       {part="N"; next}
+        part == "P" && /Name: / {n=$0; sub(/.*Name: /,"",n); print p "\tP\t" bits " " so ":" n; next}
+        part == "N" && /File: / {lib=$0; sub(/.*File: /,"",lib); sub(/ .*/,"",lib); next}
+        part == "N" && /Name: / && !/WEAK/ {n=$0; sub(/.*Name: /,"",n); sub(/ .*/,"",n); print p "\tN\t" bits " " lib ":" n}
+    ' "$list" -
+}
+
+build_index() {
+    mkdir -p "$GUARD_DIR"
+    echo "==> Reading which libraries the installed programs need (a few minutes on slow storage)..."
+    pacman -Ql | sed 's/ /\t/' | grep -v '/$' | library_facts | sort -u > "$INDEX"
+    if [[ ! -s "$INDEX" ]]; then
+        echo "==> STOPPING: could not read the installed libraries, so step-by-step updates are not safe."
+        exit 1
+    fi
+}
+
+# Everything pacman would install for these packages: "name<TAB>bytes to download<TAB>location"
+step_packages() { pacman -Sp --needed --noconfirm --print-format '%n	%s	%l' "$@" 2>/dev/null | grep $'\t' || true; }
+
+# MB needed to download and install the listed packages, on top of the threshold
+step_mb() {
+    awk -F'\t' '
+        FILENAME == ARGV[1] {old[$2]=$1; next}
+        FILENAME == ARGV[2] {if (!($2 in new)) new[$2]=$1; next}
+        {down+=$2; grow+=new[$1]-old[$1]}
+        END {if (grow<0) grow=0; printf "%d\n", (down+grow)/1048576+1}
+    ' <(expac -Q '%m	%n') <(expac -S '%m	%n') -
+}
+
+read_incoming() {
+    local name bytes url file dir need free
+    while IFS=$'\t' read -r name bytes url; do
+        file="${url#file://}"
+        [[ -n "${FACTS_READ[$file]+_}" ]] && continue
+        dir="$GUARD_DIR/unpacked"
+        rm -rf "$dir"; mkdir -p "$dir"
+        need=$(expac -S '%m' "$name" | head -1); free=$(df --output=avail -B1 "$dir" | tail -1)
+        if (( ${need:-0} + SPACE_THRESHOLD_MB * 1048576 > free )); then
+            echo "    not enough room to look inside $name"
+            return 1
+        fi
+        bsdtar -xf "$file" -C "$dir" --no-same-owner --exclude 'usr/lib/modules/*' --exclude 'usr/lib/firmware/*' \
+            --exclude 'usr/share/*' --exclude 'usr/include/*' --exclude 'boot/*' --exclude 'etc/*' --exclude 'var/*' || return 1
+        chmod -R u+rwX "$dir"
+        find "$dir" \( -type f -o -type l \) -printf "$name\t%p\n" | library_facts | sort -u >> "$FACTS"
+        rm -rf "$dir"
+        FACTS_READ["$file"]=1
+    done < "$GUARD_DIR/step"
+}
+
+# What would be missing after this step, that is not missing already:
+#   "old<TAB>package<TAB>library"        an installed package loses a library it needs
+#   "new<TAB>provider<TAB>library"       an incoming package needs a newer build of an installed one
+step_breaks() {
+    awk -F'\t' '
+        function stem(x) {sub(/\.so.*/,".so",x); return x}
+        FILENAME == ARGV[1] {step[$1]=1; next}
+        FILENAME == ARGV[2] {
+            if ($2 == "P") {had[$3]=1; from[stem($3)]=from[stem($3)] " " $1; if (!($1 in step)) has[$3]=1}
+            else if (!($1 in step)) {n++; who[n]=$1; what[n]=$3}
+            next
+        }
+        !($1 in step) {next}
+        $2 == "P" {has[$3]=1; next}
+        {m++; what_new[m]=$3}
+        END {
+            for (i=1; i<=n; i++) if (!(what[i] in has) && (what[i] in had)) print "old\t" who[i] "\t" what[i]
+            for (i=1; i<=m; i++) if (!(what_new[i] in has)) {
+                k=split(from[stem(what_new[i])], f, " ")
+                for (j=1; j<=k; j++) if (!(f[j] in step)) print "new\t" f[j] "\t" what_new[i]
+            }
+        }' <(cut -f1 "$GUARD_DIR/step") "$INDEX" "$FACTS" | sort -u
+}
+
+# Add the packages this step would break to the step. Sets GROUP_ADDED.
+group_add_library_users() {
+    GROUP_ADDED=0
+    local side name lib
+    while IFS=$'\t' read -r side name lib; do
+        [[ -n "${GROUP_SET[$name]+_}" ]] && continue
+        if [[ -n "${UPDATABLE_SET[$name]+_}" ]] && pacman -Si "$name" &>/dev/null; then
+            GROUP+=("$name"); GROUP_SET["$name"]=1; GROUP_ADDED=$(( GROUP_ADDED + 1 ))
+        elif [[ "$side" == "old" ]] && [[ -z "${GUARD_WARNED[$name]+_}" ]]; then
+            GUARD_WARNED["$name"]=1
+            echo "    NOTE: $name needs ${lib#* }, which goes away, and the repos have no newer $name. It needs a rebuild."
+            log_skip "NEEDS-REBUILD $name (${lib#* })"
+        fi
+    done < <(step_breaks)
+}
+
+# ── Health check ──────────────────────────────────────────────────────────────
+
+# Without these the machine cannot repair itself or start.
+read -ra VITAL <<< "${SDUPDATE_VITAL:-/usr/bin/bash /usr/bin/pacman /usr/lib/sudo/sudoers.so /usr/bin/kmod /usr/lib/systemd/systemd}"
+BOOT_PATTERN='errors were encountered during the build|No modules were added to the image|command failed to execute correctly'
+
+emergency_stop() {
+    echo ""
+    echo "━━━ STOPPED: DO NOT REBOOT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    printf '    %s\n' "$@"
+    echo ""
+    echo "    Nothing more will be updated. To repair, as root (su - works without sudo):"
+    echo "      1. If a library is missing: take it from the old package in /var/cache/pacman/pkg:"
+    echo "           tar -xf /var/cache/pacman/pkg/OLD-PACKAGE.pkg.tar.zst -C / --skip-old-files usr/lib"
+    echo "      2. pacman -Syu"
+    echo "      3. mkinitcpio -P    and check that it ends without errors"
+    echo "    Reboot only after all of these succeed."
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    log_fail "STOPPED $*"
+    trap - ERR
+    exit 1
+}
+
+health_check() {
+    local f missing
+    local -a wrong=()
+    for f in "${VITAL[@]}"; do
+        [[ -e "$f" ]] || continue
+        missing=$(ldd "$f" 2>/dev/null | awk '/not found/ {print $1}' | sort -u | xargs)
+        [[ -n "$missing" ]] && wrong+=("$f is missing: $missing")
+    done
+    sudo -V &>/dev/null || wrong+=("sudo does not start")
+    grep -qE "$BOOT_PATTERN" "$OUTPUT_CAP" && wrong+=("A step after the install failed; the boot image may be incomplete:" "$(grep -E "$BOOT_PATTERN" "$OUTPUT_CAP" | sort -u | head -3)")
+    if (( ${#wrong[@]} > 0 )); then emergency_stop "${wrong[@]}"; fi
+}
+
+# ── Repo steps ────────────────────────────────────────────────────────────────
+
+# Run pacman showing and keeping its output
+pacman_logged() {
+    local rc=0
+    sudo "$@" 2>&1 | tee "$OUTPUT_CAP" || rc=${PIPESTATUS[0]}
+    return "$rc"
+}
+
+forget_downloads() {
+    local f
+    for f in "${!FETCHED[@]}"; do sudo rm -f -- "$f" "$f.sig"; done
+    FETCHED=()
+}
+
+hold_step() {
+    local p
+    for p in "${GROUP[@]}"; do HELD["$p"]=1; done
+    echo "    HELD: ${GROUP[*]}"
+    echo "    $1"
+    log_skip "HELD ${GROUP[*]} ($1)"
+    forget_downloads
+}
+
+# Update one repo package together with everything that has to move with it.
+update_repo() {
+    local pkg="$1" rc mb free name bytes url p
+    group_reset "$pkg"
+    FETCHED=()
+    while :; do
+        step_packages "${GROUP[@]}" > "$GUARD_DIR/step"
+        mb=$(step_mb < "$GUARD_DIR/step"); free=$(free_mb)
+        if (( mb + SPACE_THRESHOLD_MB > free )); then
+            hold_step "these belong together and need $(( mb + SPACE_THRESHOLD_MB - free ))MB more free space"
+            return
+        fi
+        cp "$GUARD_DIR/step" "$GUARD_DIR/before"
+        rc=0; pacman_logged timeout "$(( TIMEOUT_REPO_MIN * 60 * $(wc -l < "$GUARD_DIR/step") + 60 ))" pacman -Sw --noconfirm --needed "${GROUP[@]}" >/dev/null || rc=$?
+        if (( rc == 124 )); then
+            echo "    TIMEOUT: download took more than ${TIMEOUT_REPO_MIN}min per package"
+            log_fail "TIMEOUT [repo] ${GROUP[*]}"
+            TIMED_OUT_PKGS+=("${GROUP[*]}"); TIMED_OUT_TYPES+=("repo")
+            return
+        elif (( rc != 0 )); then
+            if grep -qE "$CONFLICT_PATTERN" "$OUTPUT_CAP"; then
+                group_add_blockers
+                if (( GROUP_ADDED > 0 )); then echo "    version lock: ${GROUP_ADDED} more package(s) have to come along"; continue; fi
+                hold_step "version conflict that no repo update solves; see above"
+            else
+                log_fail "ERR [repo] ${GROUP[*]}"
+            fi
+            tail -5 "$OUTPUT_CAP" >&2
+            return
+        fi
+        step_packages "${GROUP[@]}" > "$GUARD_DIR/step"
+        while IFS=$'\t' read -r name bytes url; do
+            if awk -F'\t' -v n="$name" '$1==n && $2>0 {f=1} END {exit !f}' "$GUARD_DIR/before"; then FETCHED["${url#file://}"]=1; fi
+        done < "$GUARD_DIR/step"
+        if ! read_incoming; then hold_step "could not check their libraries"; return; fi
+        group_add_library_users
+        if (( GROUP_ADDED > 0 )); then echo "    shared libraries: ${GROUP_ADDED} more package(s) have to come along"; continue; fi
+        break
+    done
+
+    (( ${#GROUP[@]} > 1 )) && echo "    in one step: ${GROUP[*]}"
+    rc=0; pacman_logged pacman -S --noconfirm --needed "${GROUP[@]}" || rc=$?
+    health_check
+    if (( rc != 0 )); then log_fail "ERR [repo] ${GROUP[*]}"; return; fi
+    log_success "OK [repo] ${GROUP[*]}"
+    for p in "${GROUP[@]}"; do GROUP_DONE["$p"]=1; done
+    # The step is installed: its facts replace the old ones
+    { awk -F'\t' 'FILENAME == ARGV[1] {step[$1]=1; next} !($1 in step)' "$GUARD_DIR/step" "$INDEX"
+      awk -F'\t' 'FILENAME == ARGV[1] {step[$1]=1; next} ($1 in step)' "$GUARD_DIR/step" "$FACTS"; } | sort -u > "$INDEX.new"
+    mv "$INDEX.new" "$INDEX"
+}
+
+# The normal, supported way to update Arch. Returns 1 if it does not fit or pacman refuses.
+full_upgrade() {
+    local mb free rc=0
+    pacman -Sup --noconfirm --print-format '%n	%s	%l' 2>/dev/null | grep $'\t' > "$GUARD_DIR/step" || true
+    if [[ ! -s "$GUARD_DIR/step" ]]; then return 1; fi
+    mb=$(step_mb < "$GUARD_DIR/step"); free=$(free_mb)
+    if (( mb + SPACE_THRESHOLD_MB > free )); then
+        echo "==> A full upgrade needs ${mb}MB plus the ${SPACE_THRESHOLD_MB}MB reserve; ${free}MB is free. Updating in small steps."
+        return 1
+    fi
+    echo "==> There is room (${mb}MB needed, ${free}MB free): one full upgrade."
+    pacman_logged pacman -Su --noconfirm || rc=$?
+    health_check
+    if (( rc != 0 )); then echo "==> pacman could not do a full upgrade; trying in small steps."; return 1; fi
+    log_success "OK [full upgrade] $(wc -l < "$GUARD_DIR/step") package(s)"
+}
+
 do_update() {
     local pkg="$1"
     if [[ -n "${GROUP_DONE[$pkg]+_}" ]]; then
         echo ""
-        echo "==> Already updated in a group retry: $pkg — skipping"
+        echo "==> Already updated together with another package: $pkg"
         DONE_COUNT=$(( DONE_COUNT + 1 ))
         DONE_BYTES=$(( DONE_BYTES + ${QUEUE_SIZES[$pkg]:-0} ))
         print_progress
+        return
+    fi
+    if [[ -n "${HELD[$pkg]+_}" ]]; then
+        DONE_COUNT=$(( DONE_COUNT + 1 ))
+        DONE_BYTES=$(( DONE_BYTES + ${QUEUE_SIZES[$pkg]:-0} ))
         return
     fi
     echo ""
@@ -351,71 +559,25 @@ do_update() {
         return
     fi
 
-    if is_aur "$pkg"; then
+    if ! is_aur "$pkg"; then
+        update_repo "$pkg"
+    elif (( ${#HELD[@]} > 0 )); then
+        # An AUR build pulls its dependencies from the repos, past the library guard
+        echo "    WAITING: AUR packages come after the held repo packages"
+        log_skip "WAITING [AUR] $pkg"
+    else
         local rc heavy="false"
         (( ${QUEUE_SIZES[$pkg]:-0} > HEAVY_THRESHOLD_MB * 1024 * 1024 )) && heavy="true"
         [[ "$heavy" == "true" ]] && echo "    HEAVY: running at nice -n 19"
-        run_with_timeout "$pkg" "$TIMEOUT_AUR_MIN" "true" "$heavy" && rc=$? || rc=$?
+        run_with_timeout "$pkg" "$TIMEOUT_AUR_MIN" && rc=$? || rc=$?
         if [[ $rc -eq 2 ]]; then
             log_fail "TIMEOUT [AUR] $pkg"
             TIMED_OUT_PKGS+=("$pkg")
             TIMED_OUT_TYPES+=("AUR")
-        elif [[ $rc -eq 3 ]]; then
-            echo "    DEP-CONFLICT: $pkg skipped — dependency version lock, will retry next run"
-            log_skip "DEP-CONFLICT [AUR] $pkg"
         elif [[ $rc -eq 0 ]]; then
             log_success "OK [AUR] $pkg"
         else
             log_fail "ERR [AUR] $pkg"
-        fi
-    else
-        local rc
-        run_with_timeout "$pkg" "$TIMEOUT_REPO_MIN" "false" && rc=$? || rc=$?
-        if [[ $rc -eq 2 ]]; then
-            log_fail "TIMEOUT [repo] $pkg"
-            TIMED_OUT_PKGS+=("$pkg")
-            TIMED_OUT_TYPES+=("repo")
-        elif [[ $rc -eq 3 ]]; then
-            group_reset "$pkg"
-            group_add_blockers
-            if (( ${#GROUP[@]} > 1 )); then
-                local grc=1 iter=0 g
-                while :; do
-                    iter=$(( iter + 1 ))
-                    echo "    DEP-CONFLICT: version lock — group retry ${iter}/${GROUP_RETRY_MAX}: ${GROUP[*]}"
-                    run_group_with_timeout "${GROUP[@]}" && grc=$? || grc=$?
-                    if (( grc == 0 )) || (( grc == 2 )); then
-                        break
-                    fi
-                    if (( iter >= GROUP_RETRY_MAX )); then
-                        echo "    group retry cap (${GROUP_RETRY_MAX}) reached — giving up"
-                        break
-                    fi
-                    group_add_blockers
-                    if (( GROUP_ADDED == 0 )); then
-                        echo "    no new blockers named — group cannot grow, giving up"
-                        break
-                    fi
-                    echo "    group expanded by ${GROUP_ADDED} — retrying"
-                done
-                if (( grc == 0 )); then
-                    log_success "OK [repo-group] ${GROUP[*]}"
-                    for g in "${GROUP[@]}"; do GROUP_DONE["$g"]=1; done
-                elif (( grc == 2 )); then
-                    log_fail "TIMEOUT [repo-group] ${GROUP[*]}"
-                    TIMED_OUT_PKGS+=("${GROUP[*]}")
-                    TIMED_OUT_TYPES+=("repo-group")
-                else
-                    log_fail "ERR [repo-group] ${GROUP[*]}"
-                fi
-            else
-                echo "    DEP-CONFLICT: $pkg skipped — no repo blockers parsed, will retry next run"
-                log_skip "DEP-CONFLICT [repo] $pkg"
-            fi
-        elif [[ $rc -eq 0 ]]; then
-            log_success "OK [repo] $pkg"
-        else
-            log_fail "ERR [repo] $pkg"
         fi
     fi
     DONE_COUNT=$(( DONE_COUNT + 1 ))
@@ -513,7 +675,7 @@ show_timeout_summary() {
         if [[ "$type" == "AUR" ]]; then
             echo "      yay -S $pkg"
         else
-            echo "      sudo pacman -S $pkg"
+            echo "      sdupdate    ($pkg: never update it alone with pacman -S)"
         fi
     done
     echo ""
@@ -524,7 +686,7 @@ show_timeout_summary() {
 # ── Sync databases ───────────────────────────────────────────────────────────
 
 echo "==> Syncing package databases..."
-sudo pacman -Syy --noconfirm
+sudo pacman -Sy --noconfirm
 
 # ── Keyring refresh (only if archlinux-keyring has an update) ────────────────
 
@@ -536,14 +698,19 @@ if pacman -Qu archlinux-keyring 2>/dev/null | grep -q archlinux-keyring; then
 else
     echo "==> Keyring up to date — skipping."
 fi
+mkdir -p "$GUARD_DIR"
+FULL_DONE=false
+if full_upgrade; then FULL_DONE=true; fi
+
 echo "==> Collecting updatable packages..."
-mapfile -t UPDATABLE < <({ pacman -Qu 2>/dev/null || true; yay -Qua --aur 2>/dev/null || true; } | awk '{print $1}' | sort -u)
+mapfile -t UPDATABLE < <({ pacman -Qu 2>/dev/null | grep -v '\[ignored\]' || true; yay -Qua --aur 2>/dev/null || true; } | awk '{print $1}' | sort -u)
 
 if [[ ${#UPDATABLE[@]} -eq 0 ]]; then
     echo "==> Nothing to update."
     show_orphan_summary
     exit 0
 fi
+if [[ "$FULL_DONE" == "true" ]]; then echo "==> Repo packages done; the rest comes from the AUR."; fi
 
 echo "==> ${#UPDATABLE[@]} package(s) have updates."
 
@@ -570,6 +737,10 @@ else
     SORT_FLAG="-n"
     echo "==> Coverage mode: sorting smallest-first for maximum package count"
 fi
+
+REPO_LEFT=false
+for p in "${UPDATABLE[@]}"; do if ! is_aur "$p"; then REPO_LEFT=true; break; fi; done
+if [[ "$REPO_LEFT" == "true" ]]; then build_index; fi
 
 declare -a QUEUE=()
 declare -A QUEUED=()
@@ -660,5 +831,11 @@ echo "    Failed  : $(count_lines "$LOG_FAIL")"
 echo "    Free now: $( free_mb )MB"
 echo "    Logs    : $LOG_DIR"
 
+if (( ${#HELD[@]} > 0 )); then
+    echo ""
+    echo "==> ${#HELD[@]} package(s) held back; each group has to be updated in one step:"
+    grep '^HELD' "$LOG_SKIP" | sed 's/^HELD /      /'
+    echo "    Free that much space and run sdupdate again. Until then, don't install or update single packages with pacman -S."
+fi
 show_orphan_summary
 show_timeout_summary

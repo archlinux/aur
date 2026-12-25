@@ -1,6 +1,6 @@
 pkgbase = arch-sdcard-updater
 	pkgdesc = Space-aware incremental package updater for Arch Linux on SD cards
-	pkgver = 1.2.4
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/thefangeddeity/arch-sdcard-updater
 	arch = any
@@ -9,7 +9,8 @@ pkgbase = arch-sdcard-updater
 	depends = yay
 	depends = expac
 	depends = tmux
-	source = arch-sdcard-updater-1.2.4.tar.gz::https://github.com/thefangeddeity/arch-sdcard-updater/archive/refs/tags/v1.2.4.tar.gz
-	sha256sums = f8947b6ed1921fc5e73677bd264dc1206fd73099aad000c80195e119cc840720
+	depends = binutils
+	source = arch-sdcard-updater-1.3.0.tar.gz::https://github.com/thefangeddeity/arch-sdcard-updater/archive/refs/tags/v1.3.0.tar.gz
+	sha256sums = 96ae896b0f576a0ff2166aedfbb84db89489f380902a003853b2004c5b383015
 
 pkgname = arch-sdcard-updater
