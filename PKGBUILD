@@ -3,9 +3,9 @@
 
 _pkgname=pywpsrpc
 pkgname="python-${_pkgname}"
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
-# Pinned wpsrpc-sdk submodule commit (upstream tag v2.4.0 records it).
+# Pinned wpsrpc-sdk submodule commit (recorded by the matching upstream release tag).
 # It carries the WPS RPC headers plus the reference librpc*api_wpsqt.so files
 # that are used for linking when no system WPS Office is installed.
 _sdkcommit=4c24464a9c0189443108be0996ee1cc4ad6545dd
@@ -16,21 +16,15 @@ license=('MIT')
 depends=('python' 'qt5-base' 'wps-office')
 makedepends=('sip' 'qt5-base')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/timxx/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
-        "wpsrpc-sdk-${_sdkcommit}.tar.gz::https://github.com/timxx/wpsrpc-sdk/archive/${_sdkcommit}.tar.gz"
-        "sip-abi-version.patch")
-sha256sums=('61ae3febdc171b937013de5fba2487bdcacd625634977272d077cd5f24b96cb1'
-            '18051bb8be8d5d7d84f2da960a174b2cf2a18a00f9c5048cc49f1ce1b656d431'
-            'c18d9398030df1c47f068a99371eb34c24c2012a95d78e75e401a519797542e8')
+        "wpsrpc-sdk-${_sdkcommit}.tar.gz::https://github.com/timxx/wpsrpc-sdk/archive/${_sdkcommit}.tar.gz")
+sha256sums=('fe9b14c69fe0653e7dbaa2824c28a6d7245c2f6538a426063493f00b1a237b01'
+            '18051bb8be8d5d7d84f2da960a174b2cf2a18a00f9c5048cc49f1ce1b656d431')
 
 prepare() {
     cd "${_pkgname}-${pkgver}"
     # archive tarballs only contain an empty submodule directory
     rm -rf wpsrpc-sdk
     mv "${srcdir}/wpsrpc-sdk-${_sdkcommit}" wpsrpc-sdk
-
-    # project.py still assumes sip < 6.17, where the ABI version was a string
-    # and copy_nonshared_sources() had no module configuration argument
-    patch -Np1 -i "${srcdir}/sip-abi-version.patch"
 }
 
 build() {
