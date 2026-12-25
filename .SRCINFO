@@ -1,6 +1,6 @@
 pkgbase = typeaside-bin
 	pkgdesc = Native voice dictation for Wayland
-	pkgver = 0.8.3
+	pkgver = 0.8.4
 	pkgrel = 1
 	url = https://typeaside.app
 	arch = x86_64
@@ -22,10 +22,10 @@ pkgbase = typeaside-bin
 	optdepends = vulkan-driver: GPU rendering
 	provides = typeaside
 	conflicts = typeaside
-	noextract = typeaside-0.8.3.deb
+	noextract = typeaside-0.8.4.deb
 	options = !debug
 	options = !strip
-	source = typeaside-0.8.3.deb::https://typeaside.app/releases/v0.8.3/typeaside.deb
-	sha256sums = f7e2297de1e44551422ffc090baaf28635e1ae03a6705b7de5d156f0869c28a1
+	source = typeaside-0.8.4.deb::https://typeaside.app/releases/v0.8.4/typeaside.deb
+	sha256sums = c2fbb49099d334aa598aa8d3f6f699cc0cb3d7321b6c6df60d63a68d6b5c77b1
 
 pkgname = typeaside-bin
