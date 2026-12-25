@@ -1,7 +1,7 @@
 # Maintainer: Rinne <aur@rinne.in>
 
 pkgname=whisrs-vulkan-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Linux-first voice-to-text dictation tool, written in Rust (Vulkan, prebuilt binary)"
 arch=('x86_64')
@@ -12,10 +12,10 @@ provides=('whisrs')
 conflicts=('whisrs' 'whisrs-git')
 options=('!strip' '!debug')
 
-_archive="whisrs-vulkan-bin-0.3.0-1-x86_64.pkg.tar.zst"
-source_x86_64=("${_archive}::https://github.com/rinnein/auto-aur/releases/download/whisrs/whisrs-vulkan-bin-0.3.0-1-x86_64.pkg.tar.zst")
+_archive="whisrs-vulkan-bin-0.3.1-1-x86_64.pkg.tar.zst"
+source_x86_64=("${_archive}::https://github.com/rinnein/auto-aur/releases/download/whisrs/whisrs-vulkan-bin-0.3.1-1-x86_64.pkg.tar.zst")
 noextract=("${_archive}")
-sha256sums_x86_64=('db2d06d0e44c69efe6ddd182f548299d9c6fc417c9c314df68b70f6501c79e01')
+sha256sums_x86_64=('2ec2f183c51481c09fe97de29c165c39748a732a75cd1cf5496cd1b56b48921e')
 
 package() {
   bsdtar -xf "${srcdir}/${_archive}" -C "${pkgdir}" \
