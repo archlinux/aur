@@ -1,6 +1,6 @@
 pkgbase = dionysos-glass-bin
 	pkgdesc = Discord in a Rust window (fork of Dorion, CEF) with Vencord built in and a frosted glass theme
-	pkgver = 7.1.0.r8
+	pkgver = 2026.12.0
 	pkgrel = 1
 	url = https://github.com/PIWI10/dionysos-glass
 	arch = x86_64
@@ -12,13 +12,14 @@ pkgbase = dionysos-glass-bin
 	depends = libayatana-appindicator
 	depends = libxkbcommon-x11
 	optdepends = xdg-desktop-portal: screen sharing on Wayland
+	optdepends = pipewire: PC sound in screen sharing
 	provides = dionysos-glass
 	conflicts = dionysos-glass
 	options = !strip
 	options = !debug
-	source = dionysos-glass-7.1.0.r8.tar.gz::https://github.com/PIWI10/dionysos-glass/releases/download/glass-7.1.0-r8/dionysos-glass-linux-x86_64.tar.gz
-	source = dionysos-glass-7.1.0.r8.desktop::https://raw.githubusercontent.com/PIWI10/dionysos-glass/glass-7.1.0-r8/packaging/dionysos-glass.desktop
-	sha256sums = 24ee09a8087a5ce79a7b6cb05cba24b7d11a53569dbe577a36426cfed0a1e4cf
+	source = dionysos-glass-2026.12.0.tar.gz::https://github.com/PIWI10/dionysos-glass/releases/download/glass-2026.12.0/dionysos-glass-linux-x86_64.tar.gz
+	source = dionysos-glass-2026.12.0.desktop::https://raw.githubusercontent.com/PIWI10/dionysos-glass/glass-2026.12.0/packaging/dionysos-glass.desktop
+	sha256sums = 5deba1dcc344d490f7a58b496443d42843c47bd9bc2e0d478261bd0bd34f4c66
 	sha256sums = c1915ce2ed9ef18bef12f28ab209cc139aacdefc53aec4af06918f7dcf902c2d
 
 pkgname = dionysos-glass-bin
