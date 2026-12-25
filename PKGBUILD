@@ -3,10 +3,10 @@
 pkgbase=cuda-tile-git
 pkgname=(
     'cuda-tile-git'
-    'python-cuda-tile-git'
-)
-pkgver=r3.802d937
+    'python-cuda-tile-git')
+pkgver=13.5.1.r0.g5c968ec
 pkgrel=1
+_nanobind_ver=2.15.0
 pkgdesc='An MLIR-based intermediate representation and compiler infrastructure for CUDA kernel optimization (git version)'
 arch=('x86_64')
 url='https://github.com/NVIDIA/cuda-tile/'
@@ -14,13 +14,25 @@ license=('Apache-2.0 WITH LLVM-exception')
 makedepends=(
     'cmake'
     'git'
-    'nanobind'
+    #'nanobind'
     'pybind11'
-    'python')
+    'python'
+    'robin-map'
+    
+    # for nanobind
+    'eigen'
+    'python-build'
+    'python-installer'
+    'python-scikit-build-core'
+    'python-wheel')
+checkdepends=(
+    'python-pytest')
 source=('git+https://github.com/NVIDIA/cuda-tile.git'
-        "git+https://github.com/llvm/llvm-project.git")
+        'git+https://github.com/llvm/llvm-project.git'
+        "https://github.com/wjakob/nanobind/archive/v${_nanobind_ver}/nanobind-${_nanobind_ver}.tar.gz")
 sha256sums=('SKIP'
-            'SKIP')
+            'SKIP'
+            '36c8760b3acb25643cd89d549782d8c67bd82ce54c6238608787c22a34fd490f')
 
 prepare() {
     local _llvm_commit
@@ -28,17 +40,28 @@ prepare() {
     
     git -C llvm-project config --local advice.detachedHead false
     git -C llvm-project checkout "$_llvm_commit"
+    
+    mkdir -p staging/lib/cmake
 }
 
 pkgver() {
-    ( set -o pipefail
-        git -C cuda-tile describe --long --abbrev='7' 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//' ||
-        printf 'r%s.%s' "$(git -C cuda-tile rev-list --count HEAD)" "$(git -C cuda-tile rev-parse --short='7' HEAD)"
-    )
+    git -C cuda-tile describe --long --tags --abbrev='7' | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//'
 }
 
 build() {
+    # nanobind >= 3.0.0 is not compatible with the internally used llvm version
+    cd "nanobind-${_nanobind_ver}"
+    SKBUILD_CMAKE_ARGS='-DCMAKE_BUILD_TYPE=None;-DNB_USE_SUBMODULE_DEPS=OFF' \
+    python -m build --wheel --no-isolation
+    python -m installer --destdir="${srcdir}/staging" --prefix='' dist/*.whl
+    local _pyver
+    _pyver="$(python -c 'import sys; print("%s.%s" %sys.version_info[:2])')"
+    ln -sr "${srcdir}/staging/lib/python${_pyver}/site-packages/nanobind/cmake" "${srcdir}/staging/lib/cmake/nanobind"
+    cd ..
+    
     # NOTE: does not accept 'None' build type
+    export CFLAGS+=' -ffat-lto-objects'
+    export CXXFLAGS+=' -ffat-lto-objects'
     cmake -B build -S cuda-tile \
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='Release' \
@@ -46,19 +69,20 @@ build() {
         -DCUDA_TILE_ENABLE_BINDINGS_PYTHON:BOOL='ON' \
         -DCUDA_TILE_ENABLE_TESTING:BOOL='ON' \
         -DCUDA_TILE_USE_LLVM_SOURCE_DIR:PATH="${srcdir}/llvm-project" \
-        -Wno-dev
+        -Dnanobind_DIR:PATH="${srcdir}/staging/lib/cmake/nanobind" \
+        -Wno-author
     cmake --build build
 }
 
-# https://github.com/NVIDIA/cuda-tile/issues/2
-#check() {
-#    cmake --build build --target check-cuda-tile
-#}
+check() {
+    cmake --build build --target check-cuda-tile
+}
 
 package_cuda-tile-git() {
     depends=(
-        'gcc-libs'
-        'glibc')
+        'glibc'
+        'libgcc'
+        'libstdc++')
     provides=('cuda-tile')
     conflicts=('cuda-tile')
     options=('!emptydirs')
@@ -66,19 +90,19 @@ package_cuda-tile-git() {
     DESTDIR="$pkgdir" cmake --install build
     install -D -m644 cuda-tile/LICENSE.txt -t "${pkgdir}/usr/share/licenses/${pkgname}"
     mv "${pkgdir}/usr/include/include"/cuda_tile{,-c} "${pkgdir}/usr/include"
-    rm -r "${pkgdir}/usr/lib/objects-Release"
-    rm -r "${pkgdir}/usr/src"
     mv -f "${pkgdir}/usr/python_packages/cuda_tile" python-cuda-tile
+    rm -r "${pkgdir}/usr"/{lib/objects-Release,src,third_party}
 }
 
 package_python-cuda-tile-git() {
     pkgdesc='Python bindings for cuda-tile (git version)'
     depends=(
-        "cuda-tile-git=${pkgver}"
-        'gcc-libs'
         'glibc'
+        'libgcc'
+        'libstdc++'
         'python'
-        'python-numpy')
+        'python-numpy'
+        'python-typing_extensions')
     provides=('python-cuda-tile')
     conflicts=('python-cuda-tile')
     
