@@ -21,17 +21,17 @@
 # only for packaging/aur/test-in-container.sh (a local, test-only source= override, never pushed).
 
 pkgname=eitri-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 # _realver: the release's own EITRI_VERSION, hyphenated (e.g. "0.2.0-rc.1"), as GitHub's release
 # tag and every asset filename actually spell it. pkgver above is that same string with '-' -> '_'
 # (makepkg's pkgver may not
 # contain a hyphen at all), so the two diverge for any prerelease and only _realver is right to use
 # in a download URL or an asset's on-disk name. bump-bin.sh sets both from the same RELEASE key.
-_realver=0.4.1
+_realver=0.4.2
 pkgdesc="A workspace for your own Neovim: coding agents, rendered Markdown and terminals, tiled in one window (prebuilt binaries; builds its own sidecar on install)"
 arch=('x86_64')
-url="https://github.com/HunterGrey-cyber/eitri"
+url="https://eitri.cc"
 # This package's own MIT/Apache-2.0/LGPL-3.0-only/MPL-2.0 notices,
 # plus Anthropic's Claude Agent SDK licence once build() has built the sidecar -- not open source,
 # and not redistributed by this project (a user builds it for themselves); see the comment above
@@ -75,7 +75,7 @@ source=(
 # NODE_SHA256_linux_x64, which bump-bin.sh writes along with _nodever above, so a Node bump in
 # packaging/pins.env reaches this PKGBUILD through the next release's RELEASE rather than through a
 # second, hand-edited copy of the pin.
-sha256sums=('f2fa6ba3bb4625057c822240beecedb920b469ea07e2cc8c0182cfde1bb132ed'
+sha256sums=('af62b290733fac9b30dedd5aee935578fe12a48e64b79a541c2f026d8a5d3108'
             'a15e9ee4c3d653a0f85d1cf1bd736694785d428d72e6610aea3411fe9eac9ed3'
             'd60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307')
 
