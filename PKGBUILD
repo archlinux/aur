@@ -2,7 +2,7 @@
 
 _basename=riprip
 pkgname=${_basename}-bin
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="A specialized audio CD-ripper optimized for track recovery"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('tar')
 depends=('glibc' 'gcc-libs')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_basename}_${pkgver}-${pkgrel}_amd64.deb")
-sha256sums_x86_64=('5bf86917947d7d7508ceae0b741b72d1e9731d825441c94c60df0252f731e277')
+sha256sums_x86_64=('5dbb2040192ec7a7dcc790ecc87751c0ec61fc91ebf366b15e0ba5dc3020decb')
 
 package() {
     cd "${pkgdir}"
