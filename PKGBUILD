@@ -1,15 +1,11 @@
 # Maintainer: KafCoppelia <k740677208@gmail.com>
 
-# BUILD INSTRUCTIONS:
-#
-# 1. Go to https://softwaretools.infineon.com/tools/com.ifx.tb.tool.mtbeclipse and login with your Infineon account.
-# 2. Click on "Download" and download the current version
-# 3. Download the .deb package and place it in the same directory as the PKGBUILD
-# 4. Build
+# makepkg downloads the Linux x64 .deb from Infineon. To use a manually
+# downloaded copy, place the exact .deb next to this PKGBUILD before building.
 
 pkgname=modustoolbox-eclipse
 pkgver=2026.9.1.1069
-pkgrel=1
+pkgrel=2
 pkgdesc="Custom Eclipse IDE for ModusToolbox development."
 arch=('x86_64')
 license=("LicenseRef-${pkgname}")
@@ -19,7 +15,7 @@ optdepends=('webkit2gtk-4.1')
 options=('!strip' '!debug' 'staticlibs')
 url="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.mtbeclipse"
 _source="mtbeclipse_${pkgver}_Linux_x64.deb"
-source=("file://${_source}")
+source=("${_source}::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.mtbeclipse/versions/${pkgver}/artifacts/${_source}/download")
 sha256sums=('e3b623889e0883cc0aac16ab4ccece9f7711fb764b6219731d6ec6136b092aca')
 
 

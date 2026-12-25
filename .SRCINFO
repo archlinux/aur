@@ -1,7 +1,7 @@
 pkgbase = modustoolbox-eclipse
 	pkgdesc = Custom Eclipse IDE for ModusToolbox development.
 	pkgver = 2026.9.1.1069
-	pkgrel = 1
+	pkgrel = 2
 	url = https://softwaretools.infineon.com/tools/com.ifx.tb.tool.mtbeclipse
 	arch = x86_64
 	license = LicenseRef-modustoolbox-eclipse
@@ -23,7 +23,7 @@ pkgbase = modustoolbox-eclipse
 	options = !strip
 	options = !debug
 	options = staticlibs
-	source = file://mtbeclipse_2026.9.1.1069_Linux_x64.deb
+	source = mtbeclipse_2026.9.1.1069_Linux_x64.deb::https://itoolspriv.infineon.com/itbhs/api/packages/com.ifx.tb.tool.mtbeclipse/versions/2026.9.1.1069/artifacts/mtbeclipse_2026.9.1.1069_Linux_x64.deb/download
 	sha256sums = e3b623889e0883cc0aac16ab4ccece9f7711fb764b6219731d6ec6136b092aca
 
 pkgname = modustoolbox-eclipse
