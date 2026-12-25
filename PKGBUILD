@@ -2,9 +2,10 @@
 # Maintainer: Kaz Walker <me@kazatron.com>
 #
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
-# headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
+# headless service shell/proxy (scope-server) at /usr/bin/workfort-server and
+# the optional sudo approval service (docs/sudo-approver.md).
 pkgname=workfort
-pkgver=0.91.0
+pkgver=0.92.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -27,7 +28,8 @@ depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
          'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
          'libayatana-appindicator')
 optdepends=('xdg-utils: open sign-in in the default browser'
-            'libnotify: desktop notification daemon client')
+            'libnotify: desktop notification daemon client'
+            'sudo: approve the root commands of agents from the desktop')
 makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkg-config')
 # makepkg's default lto option adds -flto=auto to CFLAGS: the bundled
 # libsqlite3-sys objects become GCC LTO bitcode and the sqlx-macros proc-macro
@@ -36,7 +38,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('56ed4b4341484f46ab1842814eec4b158fd7d59896a1d98ca3b7b15e790817d5')
+sha256sums=('b216a109dbafe05458c9378e2fbee859ffe6dc771be14ff2336b9bccf292e73d')
 
 # User tool managers (mise) put shims ahead of /usr/bin. Cargo runs rustc from
 # inside git dependency checkouts (~/.cargo/git/checkouts/...), where a mise
@@ -87,6 +89,9 @@ build() {
 
     # Headless service shell/proxy.
     cargo build --release --locked --package scope-server
+
+    # Optional sudo approval service.
+    cargo build --release --locked --package sudo-approver
 }
 
 package() {
@@ -98,6 +103,18 @@ package() {
     # Opt-in background service: systemctl --user enable --now workfort
     install -Dm644 src-tauri/linux/workfort.service \
         "${pkgdir}/usr/lib/systemd/user/workfort.service"
+    # Opt-in root service for sudo approvals, off until an admin configures it
+    # and runs: sudo workfort-sudo-approver setup
+    install -Dm755 target/release/workfort-sudo-approver \
+        "${pkgdir}/usr/bin/workfort-sudo-approver"
+    install -Dm755 target/release/workfort-sudo-approve \
+        "${pkgdir}/usr/bin/workfort-sudo-approve"
+    install -Dm644 crates/sudo-approver/linux/workfort-sudo-approver.service \
+        "${pkgdir}/usr/lib/systemd/system/workfort-sudo-approver.service"
+    install -Dm644 crates/sudo-approver/linux/sudo-approver.example.toml \
+        "${pkgdir}/usr/share/doc/${pkgname}/sudo-approver.example.toml"
+    install -Dm644 docs/sudo-approver.md \
+        "${pkgdir}/usr/share/doc/${pkgname}/sudo-approver.md"
     local size src
     for size in 32 64 128 256 512; do
         case "${size}" in
