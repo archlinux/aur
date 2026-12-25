@@ -1,7 +1,7 @@
 pkgbase = pacman-static
 	pkgdesc = Statically-compiled pacman (to fix or install systems without libc)
 	pkgver = 7.1.0.r9.g54d9411
-	pkgrel = 34
+	pkgrel = 35
 	url = https://www.archlinux.org/pacman/
 	arch = i486
 	arch = i686
@@ -45,8 +45,8 @@ pkgbase = pacman-static
 	source = https://gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.0.tar.bz2.sig
 	source = https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2
 	source = https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2.sig
-	source = https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.xz
-	source = https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.xz.asc
+	source = https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.xz
+	source = https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.xz.asc
 	source = git+https://github.com/seccomp/libseccomp.git#tag=v2.6.2?signed
 	validpgpkeys = 6645B0A8C7005E78DB1D7864F99FFE0FEAE999BD
 	validpgpkeys = B8151B117037781095514CA7BBDFFC92306B1121
@@ -98,7 +98,7 @@ pkgbase = pacman-static
 	sha512sums = SKIP
 	sha512sums = 8af9de2977422b223b4b596bd70f790d6c5a1f41b2c19ff0717356b82e0b449f1bf601d0f7b7d9d65186ba182acfb57cf34975461db6feb5e1c4e29bbe858d66
 	sha512sums = SKIP
-	sha512sums = 7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1
+	sha512sums = 65fc43dfa70a26f07d06c647d5e01f64969c7ae88d80c7e098919562e8dcfa32fd8538aeed18e3e421d5cc73862984acd245cdfbbe2a4b3f29699bb4a1c35d47
 	sha512sums = SKIP
 	sha512sums = 22545377dfcc3422cf2589d59d66feb114cd7d2313c5f9b9192ea27d611fdeb7c57b06752b0b2eb189fba86dca366b215574447aa9ade0e754f91b71176d15e1
 
