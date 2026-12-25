@@ -1,0 +1,19 @@
+pkgbase = python-tuf
+	pkgdesc = A secure updater framework for Python.
+	pkgver = 7.0.1
+	pkgrel = 1
+	url = https://github.com/theupdateframework/python-tuf
+	arch = any
+	license = Apache-2.0 OR MIT
+	checkdepends = python-cryptography
+	checkdepends = python-freezegun
+	makedepends = python-hatchling
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-securesystemslib
+	depends = python-urllib3
+	source = tuf-7.0.1.tar.gz::https://github.com/theupdateframework/python-tuf/archive/refs/tags/v7.0.1.tar.gz
+	sha256sums = 3698590165fda750b1f23495847b3ef879685bb3c02055ebe34165a0c94f0d99
+
+pkgname = python-tuf
