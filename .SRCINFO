@@ -1,0 +1,16 @@
+pkgbase = gnome-shell-extension-monitor-brightness-volume
+	pkgdesc = Brightness and volume control for monitors
+	pkgver = 13
+	pkgrel = 1
+	url = https://extensions.gnome.org/extension/6325/control-monitor-brightness-and-volume-with-ddcutil/
+	arch = any
+	license = GPL-2.0-only
+	depends = gnome-shell
+	depends = gjs
+	depends = glib2
+	depends = mutter
+	depends = ddcutil
+	source = https://cdn.extensions.gnome.org/extension-data/monitor-brightness-volumeailin.nemui.v13.shell-extension.zip
+	sha256sums = 584370a48816a5b65054a7995ca0e43f01ba97e533002b5266c5b954307f1f46
+
+pkgname = gnome-shell-extension-monitor-brightness-volume
