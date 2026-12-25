@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=opencrabs-bin
-pkgver=0.6.2
-pkgrel=3
+pkgver=0.7.0
+pkgrel=1
 pkgdesc='Autonomous, self-improving AI agent in a single Rust binary (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/opencrabs/opencrabs'
@@ -17,8 +17,8 @@ source=("opencrabs-${pkgver}-LICENSE.md::https://raw.githubusercontent.com/openc
 source_x86_64=("${_release}/opencrabs-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_release}/opencrabs-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('f996b971825089bcd77a5dedda20ecfe7f0bd44f73238caa8467a21c1ed4e44c')
-sha256sums_x86_64=('5ab49620fd8ff6cabbed0b6d1eb866e6642482c5e1b2b6368934c271c7c43a60')
-sha256sums_aarch64=('346644cb7b39f5ef4426134e40be04eec14ac341736a1e7646a25bbf5f686ea2')
+sha256sums_x86_64=('47fcf5e4c095af04410e04b875db8d8140f0c8befcc1a5c3f0f4b75ce51b9d93')
+sha256sums_aarch64=('b59b4985a5abafcf66cb656738e67b50abf1a5080e39837fec057ddf11b0553d')
 
 _home_env() {
   export HOME="${srcdir}/home"

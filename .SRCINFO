@@ -1,7 +1,7 @@
 pkgbase = opencrabs-bin
 	pkgdesc = Autonomous, self-improving AI agent in a single Rust binary (prebuilt)
-	pkgver = 0.6.2
-	pkgrel = 3
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/opencrabs/opencrabs
 	install = opencrabs.install
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = opencrabs-bin
 	depends = libstdc++
 	depends = openssl-3
 	optdepends = rtk: filter shell command output to save tokens
-	provides = opencrabs=0.6.2
+	provides = opencrabs=0.7.0
 	conflicts = opencrabs
-	source = opencrabs-0.6.2-LICENSE.md::https://raw.githubusercontent.com/opencrabs/opencrabs/v0.6.2/LICENSE.md
+	source = opencrabs-0.7.0-LICENSE.md::https://raw.githubusercontent.com/opencrabs/opencrabs/v0.7.0/LICENSE.md
 	sha256sums = f996b971825089bcd77a5dedda20ecfe7f0bd44f73238caa8467a21c1ed4e44c
-	source_x86_64 = https://github.com/opencrabs/opencrabs/releases/download/v0.6.2/opencrabs-v0.6.2-linux-amd64.tar.gz
-	sha256sums_x86_64 = 5ab49620fd8ff6cabbed0b6d1eb866e6642482c5e1b2b6368934c271c7c43a60
-	source_aarch64 = https://github.com/opencrabs/opencrabs/releases/download/v0.6.2/opencrabs-v0.6.2-linux-arm64.tar.gz
-	sha256sums_aarch64 = 346644cb7b39f5ef4426134e40be04eec14ac341736a1e7646a25bbf5f686ea2
+	source_x86_64 = https://github.com/opencrabs/opencrabs/releases/download/v0.7.0/opencrabs-v0.7.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 47fcf5e4c095af04410e04b875db8d8140f0c8befcc1a5c3f0f4b75ce51b9d93
+	source_aarch64 = https://github.com/opencrabs/opencrabs/releases/download/v0.7.0/opencrabs-v0.7.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = b59b4985a5abafcf66cb656738e67b50abf1a5080e39837fec057ddf11b0553d
 
 pkgname = opencrabs-bin
