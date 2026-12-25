@@ -1,11 +1,12 @@
 pkgbase = dektec-dtplay
 	pkgdesc = DekTec command-line transport stream player and generator (DtPlay)
 	pkgver = 4.19.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.dektec.com/downloads/utilities/
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = dektec-drivers-dkms
 	options = !debug

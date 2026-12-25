@@ -2,12 +2,12 @@
 
 pkgname=dektec-dtplay
 pkgver=4.19.2
-pkgrel=2
+pkgrel=3
 pkgdesc='DekTec command-line transport stream player and generator (DtPlay)'
 arch=('x86_64')
 url="https://www.dektec.com/downloads/utilities/"
 license=('LicenseRef-custom')
-depends=('gcc-libs' 'glibc' 'dektec-drivers-dkms')
+depends=('libgcc' 'libstdc++' 'glibc' 'dektec-drivers-dkms')
 options=('!debug')
 # Built from the upstream source zip against DTAPI from the LinuxSDK.
 # _sdkver is the LinuxSDK the DTAPI objects are linked from; bump pkgrel
