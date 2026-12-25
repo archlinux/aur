@@ -7,7 +7,7 @@
 # .SRCINFO with `makepkg --printsrcinfo`, verify `makepkg`, and push to AUR.
 
 pkgname=taxi-prijs
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Nederlandse taxi-prijscalculator met OpenStreetMap-routeplanner en Google Agenda-afspraakfunctie"
 url="https://github.com/vlaktaks/taxi-prijs"
@@ -16,7 +16,7 @@ arch=('x86_64')
 makedepends=('nodejs' 'npm' 'rust' 'pkgconf' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus')
 depends=('cairo' 'dbus' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup3' 'pango' 'webkit2gtk-4.1')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/vlaktaks/taxi-prijs/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('97bdb4f1335d5e4e834fcd67ee6e2bdd5cd1c086e549c82c563fcbc13fe60ece')
+sha256sums=('119dd56020f9a6594f3431f80030fb782dc8bc84988d13b312bb7c3ae809a297')
 
 build() {
   cd "${srcdir}/taxi-prijs-${pkgver}"
