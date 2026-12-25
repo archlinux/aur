@@ -1,7 +1,7 @@
 # Maintainer: Humblemonk <humblemonk@gmail.com>
 
 pkgname=rogctl
-pkgver=2.11.0
+pkgver=2.12.0
 pkgrel=1
 pkgdesc='Battery status, settings and panel widgets for ASUS mice'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('AGPL-3.0-or-later')
 depends=('libgcc' 'glibc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0079717c487155d7281ac1f1b7e5c8595574714f199b572fb1c38345589f7347')
+sha256sums=('c6a26425714ba37bf696d058795f58fa559c1c7dd7ecb42019e3e9a834ccee35')
 
 prepare() {
 	cd "$pkgname-$pkgver"
