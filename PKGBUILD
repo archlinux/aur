@@ -1,4 +1,5 @@
-# Maintainer: Carl Smedstad <carl.smedstad at protonmail dot com>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Carl Smedstad <carl.smedstad at protonmail dot com>
 # Contributor: danb (danb) <danb (at) hasi.it>
 
 pkgname=avizo
