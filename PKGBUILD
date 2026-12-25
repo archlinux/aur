@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-applet-now-playing
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Now Playing applet for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing'
@@ -11,9 +11,9 @@ options=('!lto')
 depends=(
   'cosmic-panel'
   'dbus'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
 )
 makedepends=(
