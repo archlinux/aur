@@ -2,7 +2,7 @@
 
 pkgname=jay
 pkgver=1.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A Wayland Compositor'
 arch=('x86_64')
 license=(GPL-3.0-only)
@@ -13,9 +13,9 @@ provides=(
 depends=(
   cairo
   fontconfig
-  gcc-libs
   glib2
   glibc
+  libgcc
   libinput
   libudev.so=1
   libvulkan.so=1

@@ -1,7 +1,7 @@
 pkgbase = jay
 	pkgdesc = A Wayland Compositor
 	pkgver = 1.15.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mahkoh/jay
 	install = jay.install
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = jay
 	makedepends = cargo
 	depends = cairo
 	depends = fontconfig
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
+	depends = libgcc
 	depends = libinput
 	depends = libudev.so=1
 	depends = libvulkan.so=1
