@@ -3,38 +3,25 @@
 # Maintainer: taotieren <admin@taotieren.com>
 pkgname=i4tools-bin
 _pkgname=cn.i4Tools
-pkgver=9.05.007
+pkgver=9.06.009
 pkgrel=1
 epoch=1
 pkgdesc='爱思助手是一款集“高效管理 iOS 设备数据”，“智能刷机”和“免费下载海量应用游戏、铃声壁纸”等为一体的 iOS 设备管理工具。'
 arch=('x86_64')
 url="https://www.i4.cn/pro_pc.html"
 license=('custom')
+#软件本身集成了依赖。删除大量多余依赖表
 depends=(
     'bash'
-    'brotli'
-    'curl'
-    'expat'
-    'gcc-libs'
-    'glib2'
-    'glibc'
     'hicolor-icon-theme'
-    'libffi'
-    'libp11-kit'
-    'openssl'
-    'sqlite'
-    'util-linux-libs'
-    'zlib'
     'usbmuxd'
-    'libusbmuxd'
-    'libimobiledevice'
-    'libimobiledevice-glue')
+)
 source=(
     "${_pkgname}_${pkgver}_amd64.deb::https://d-updater.i4.cn/i4tools9/download/linux/x64/${_pkgname}_${pkgver}_amd64.deb"
     "https://www.i4.cn/copyright.html"
 )
-sha256sums=('076e538ae30b8cdf6b642c0351e7aec4b7eae810d23e7b723f29e3cb42dda789'
-            'fb015df76b839b6c00c702afdbe7b3381d72e2853394e3cfd9fa81568aa92291')
+sha256sums=('31e7c47efbb673ddf94a179d8638d167df9ebde4c4188f2f548e3e11f4782226'
+            '378f61945c38c905cc8445a33c79871588ea0075de08e6a6f4a0c035d23af6af')
 
 install=i4Tools.install
 
