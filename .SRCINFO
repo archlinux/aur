@@ -1,6 +1,6 @@
 pkgbase = hybridsocial-app
 	pkgdesc = Official HybridSocial app, a decentralized social network federated over ActivityPub
-	pkgver = 0.1.0beta.12
+	pkgver = 0.1.0beta.15
 	pkgrel = 1
 	url = https://github.com/qfiber/hybridsocial-app
 	arch = x86_64
@@ -16,6 +16,7 @@ pkgbase = hybridsocial-app
 	depends = at-spi2-core
 	depends = cairo
 	depends = fontconfig
+	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
 	depends = gtk3
@@ -34,7 +35,7 @@ pkgbase = hybridsocial-app
 	optdepends = org.freedesktop.secrets: keep signed-in accounts
 	optdepends = xdg-desktop-portal: file picker
 	optdepends = zenity: file picker
-	source = hybridsocial-app-0.1.0beta.12.tar.gz::https://github.com/qfiber/hybridsocial-app/archive/refs/tags/v0.1.0-beta.12.tar.gz
-	sha256sums = 31663cf471163628f0abec3561299128ac2beed9a19914b6e724b5beeef8d018
+	source = hybridsocial-app-0.1.0beta.15.tar.gz::https://github.com/qfiber/hybridsocial-app/archive/refs/tags/v0.1.0-beta.15.tar.gz
+	sha256sums = 685a5985f48e1fd8c4ce29c15a03db446adca6d3466e9b883cd9ff1693b9196c
 
 pkgname = hybridsocial-app

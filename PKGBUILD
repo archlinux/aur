@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=hybridsocial-app
-pkgver=0.1.0beta.12
+pkgver=0.1.0beta.15
 pkgrel=1
 pkgdesc="Official HybridSocial app, a decentralized social network federated over ActivityPub"
 arch=('x86_64')
@@ -10,6 +10,7 @@ license=('AGPL-3.0-only' 'BSD-3-Clause')
 depends=('at-spi2-core'
          'cairo'
          'fontconfig'
+         'gdk-pixbuf2'
          'glib2'
          'glibc'
          'gtk3'
@@ -41,14 +42,14 @@ optdepends=('xdg-utils: open links in the browser'
 _tag=${pkgver/beta/-beta}
 _flutterver=3.50.3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz")
-sha256sums=('31663cf471163628f0abec3561299128ac2beed9a19914b6e724b5beeef8d018')
+sha256sums=('685a5985f48e1fd8c4ce29c15a03db446adca6d3466e9b883cd9ff1693b9196c')
 
 build() {
   cd "$pkgname-$_tag"
   export FVM_CACHE_PATH="$srcdir/fvm-cache" PUB_CACHE="$srcdir/pub-cache"
   fvm install "$_flutterver" --fvm-skip-input
   fvm spawn "$_flutterver" --disable-analytics
-  fvm spawn "$_flutterver" build linux --release
+  fvm spawn "$_flutterver" build linux --release --dart-define=NO_UPDATES=true
 }
 
 check() {
