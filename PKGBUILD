@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast shell interpreter, written in zig, with built-in AI agent and GGUF inference"
 
-pkgver=0.26.4
+pkgver=0.27.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,12 +33,12 @@ source=("INDEX-${pkgver}.jsonl::${_ghurl}/releases/download/${_gitversion}/index
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('9f9f880f2b20eda467bd3440ed729ffd59f589daabfea4d60e9c699433950ff1'
+sha256sums=('8e062fd87bbe4a0a61d93fd8f8a020f6aa9209612719e17a8b8736979634fe87'
             '025ff6a7fed7a7e2781481c504e497a66cb7c23e9b97b6575ea01451953bf9d6'
             '1e5b38c9cfcdab8aaa631f93d297aff283f7487a4e35815065a381d3b5e4b5e4'
             '1fb9fa70ab9186cceadfedf00366d587479450d9b8eae962c8719112ddad958c')
-sha256sums_x86_64=('c3da96e4631cbd899ad22a3c6532afced50f5a2ec369625831ae5decdd48565b')
-sha256sums_aarch64=('cbc7e9d7f9989b70ea51b2b26551ce81dcb3b6fefdb491d44b920de0d494b987')
+sha256sums_x86_64=('11394c32fec4e9581835a37117090a4df3d79b038f84c83a8b5a8d43689e03ed')
+sha256sums_aarch64=('6762be833b750b9853a8b83483ab57a63bf5c73439f70fb60e1f44d71da1d7cd')
 
 
 prepare() {
