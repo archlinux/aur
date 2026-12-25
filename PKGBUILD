@@ -2,12 +2,12 @@
 # contributors: yochananmarqos, bpierre, PedroHLC, rodrigo21, FabioLolix
 pkgname='vkbasalt'
 pkgver=0.3.2.10
-pkgrel=1
+pkgrel=2
 pkgdesc='A Vulkan post-processing layer. Some of the effects are CAS, FXAA, SMAA, deband.'
 arch=('x86_64')
 url='https://github.com/DadSchoorse/vkBasalt'
 license=('zlib')
-depends=('gcc-libs' 'glslang' 'libx11')
+depends=('libgcc' 'glslang' 'libx11')
 makedepends=('meson' 'ninja' 'spirv-headers' 'vulkan-headers')
 optdepends=('reshade-shaders-git')
 source=("${url}/releases/download/v${pkgver}/vkBasalt-${pkgver}.tar.gz")
