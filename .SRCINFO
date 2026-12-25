@@ -1,6 +1,6 @@
 pkgbase = expert-lsp-bin
 	pkgdesc = Official Elixir language server (release binary)
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/expert-lsp/expert
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = expert-lsp-bin
 	conflicts = expert
 	conflicts = expert-git
 	options = !strip
-	source = expert-lsp-bin-0.2.6-LICENSE::https://raw.githubusercontent.com/expert-lsp/expert/v0.2.6/LICENSE
+	source = expert-lsp-bin-0.2.7-LICENSE::https://raw.githubusercontent.com/expert-lsp/expert/v0.2.7/LICENSE
 	sha256sums = a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
-	source_x86_64 = expert-lsp-bin-0.2.6-x86_64::https://github.com/expert-lsp/expert/releases/download/v0.2.6/expert_linux_amd64
-	sha256sums_x86_64 = e06c0c4b482582150475413cc2bd0a1bb3f2f1ec7b9a19cdda560d7b35f5e559
-	source_aarch64 = expert-lsp-bin-0.2.6-aarch64::https://github.com/expert-lsp/expert/releases/download/v0.2.6/expert_linux_arm64
-	sha256sums_aarch64 = 862a89d360bbb158d0e4454f1c46ca95496ce586a54b53eeae313826bb2a5f6f
+	source_x86_64 = expert-lsp-bin-0.2.7-x86_64::https://github.com/expert-lsp/expert/releases/download/v0.2.7/expert_linux_amd64
+	sha256sums_x86_64 = 67e0af6ceea6209055538db24b936c6e8dc18b21cc81756ac403bbd5c8708d70
+	source_aarch64 = expert-lsp-bin-0.2.7-aarch64::https://github.com/expert-lsp/expert/releases/download/v0.2.7/expert_linux_arm64
+	sha256sums_aarch64 = e44b4ba88e6aea1c044c3fbee095cecf0219f579b5b5f82f4dc5ee341c77d462
 
 pkgname = expert-lsp-bin

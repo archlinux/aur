@@ -2,7 +2,7 @@
 _pkgauthor=expert-lsp
 _pkgname=expert
 pkgname=expert-lsp-bin
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc='Official Elixir language server (release binary)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/${_pkga
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/expert_linux_amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/expert_linux_arm64")
 sha256sums=('a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9')
-sha256sums_x86_64=('e06c0c4b482582150475413cc2bd0a1bb3f2f1ec7b9a19cdda560d7b35f5e559')
-sha256sums_aarch64=('862a89d360bbb158d0e4454f1c46ca95496ce586a54b53eeae313826bb2a5f6f')
+sha256sums_x86_64=('67e0af6ceea6209055538db24b936c6e8dc18b21cc81756ac403bbd5c8708d70')
+sha256sums_aarch64=('e44b4ba88e6aea1c044c3fbee095cecf0219f579b5b5f82f4dc5ee341c77d462')
 
 package() {
   cd "${srcdir}" || exit
