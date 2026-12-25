@@ -1,7 +1,7 @@
 # Maintainer: Nix24 <nix24nya@gmail.com>
 
 pkgname=hyperclix-bin
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Unofficial Linux cross-device interconnect client compatible with Xiaomi HyperConnect (prebuilt binary)'
 arch=('x86_64')
@@ -40,7 +40,7 @@ options=('!debug' '!strip')
 _repo='https://github.com/Nixie24/hyperclix-aur'
 source=("hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst::$_repo/releases/download/v$pkgver-$pkgrel/hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
 sha256sums=(
-  '232f434da77047e481df1db03f53222159d2ea86b7e4538a795e781d0149e64d'
+  '48eddeea9b65cd3e9796644ac255e1fd58c3bff4c57d56846e12743812b5ea5f'
 )
 
 package() {
