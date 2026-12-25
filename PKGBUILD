@@ -1,7 +1,7 @@
 # Maintainer: YSTYLE <lxy5266@live.com>
 
 pkgname=cjvs-bin
-pkgver=0.4.0
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="仓颉Cangjie版本切换工具"
 arch=('x86_64')
@@ -11,8 +11,7 @@ depends=('openssl')
 provides=('cjvs')
 conflicts=('cjvs')
 source=("https://github.com/ystyle/cjvs/releases/download/v${pkgver}/cjvs_v${pkgver}_linux_amd64.zip")
-# source=("cjvs_v${pkgver}_linux_amd64.zip")
-sha256sums=('8fca6b58e78a39f45480b6a7842adda4a0365dc364cf939e590603d7fb32dd76')
+sha256sums=('9368b9217827640893d53d3520d4684a5f0b3649bb4e755cb26f0132310233f6')
 
 package() {
   install -Dm755 cjvs "$pkgdir/usr/bin/cjvs"
