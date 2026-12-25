@@ -11,6 +11,7 @@ depends=('glibc' 'java-runtime')
 optdepends=('android-sdk-platform-tools: adb, aapt, aidl, dexdump and dx'
             'android-udev: udev rules for Android devices')
 provides=('android-sdk')
+options=('!strip' '!debug')
 install="${pkgname}.install"
 source=('https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip'
         "${pkgname}.sh"
