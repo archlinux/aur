@@ -1,8 +1,8 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=wordcraft-bin
 _pkgname=wordcraft
-pkgver=0.19.1
-pkgrel=2
+pkgver=0.22.0
+pkgrel=1
 pkgdesc="Open-source native word processor, Word alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/storytold/wordcraft"
@@ -27,8 +27,8 @@ source=("epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epa
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('ec8d8cc2b9204ac03d1380cec910defdf2e8850d93e9b87d6184eafef61968b4')
-sha256sums_aarch64=('63d8b2e020d241000b565b386cd05bba22d0b97c484b5f11c09cc631e51749ca')
+sha256sums_x86_64=('44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293')
+sha256sums_aarch64=('dd4889b9b2feeea6515319d38c1a5137030a5fa758e5cd7c9fed003fed7353da')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
