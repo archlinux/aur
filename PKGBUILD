@@ -2,7 +2,7 @@
 _pkgauthor=matthart1983
 _pkgname=diskwatch
 pkgname=${_pkgname}-bin
-pkgver=0.1.3
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="Single-host, read-only disk diagnostics TUI (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -25,9 +25,9 @@ source_aarch64=(
 )
 
 sha256sums=('e78d969849862ac5abf431de8929c62759311a0cc58fd404eaf30996ab3f9162'
-            'd245e0c31719cd2fdf3125b0464e4db0ffd7b4a368821ddf057a2e064b39cc95')
-sha256sums_x86_64=('533a3d02e09c94cee92750dab066e49fa4599f280e5e1f00c6067f8d31dfe6c8')
-sha256sums_aarch64=('7dc9d472a4c544b1cf2bee748b0128cf5266bfc79312456a5f5954ed12f1e105')
+            '36f20deda748decbf772e66851b46746f35964de2833444cc52e6da290f1101c')
+sha256sums_x86_64=('ed4ac55524f1fd2a491b1445b1125d8467c4b8d9ae5c8c5bd3f78ae053eab1cc')
+sha256sums_aarch64=('dea8ac806c256705143013c756aa2bedf1de7b87b754d59df3f43cc2033eb048')
 
 package() {
     install -Dm755 "${srcdir}/${_pkgname}-linux-${CARCH}" "${pkgdir}/usr/bin/${_pkgname}"
