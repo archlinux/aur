@@ -2,7 +2,7 @@
 # Contributor: robertfoster <morf3089 at gmail dot com>
 
 pkgname=codenomad-bin
-pkgver=2.0.7
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='The AI Coding Cockpit for OpenCode (native Rust desktop app)'
 arch=('x86_64')
@@ -25,7 +25,7 @@ depends=(
   'webkit2gtk-4.1'
 )
 optdepends=(
-  'opencode>=2.4.2: OpenCode V2 CLI (2.5.1 recommended) that drives the coding sessions'
+  'opencode>=2.6.7: OpenCode V2 CLI that drives the coding sessions'
   'git: repository and worktree features'
   'xdg-utils: open files and links with the desktop default handler'
   'alsa-lib: local voice capture via ALSA'
@@ -46,8 +46,8 @@ source=("codenomad.desktop"
 noextract=("${_distname}")
 b2sums=('eddf23500d3c7e9f3cb20f58b8347c38a565bff35a525d9003f72eb488834b971489ca92fc79ad576b159c01f51fbd3c23f6a9afc01a26ee7c85b71532539686'
         '1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920'
-        'e71c08180aac5be52ecac89e4fa155032f0d6988ae81d520f0b2bee22d3f183445c2f9e48d9b9d65682005ff2ac5090ec512d526a123e5ac0214e15760e4fb20'
-        '6ea862ed19b6b362276c45c69867951cae66695ab17c2bf08b0973a1fad4f8bcf0d1ce1d4235b55f635ec7871d13150a9818e797d750e400201a721f810cfc83')
+        '44663b80bcd1b8d54e3aa6b9eadf714bbff8c7499ce60d0ef4a5aef96b18df1f284cd52fdf16515c67be349a28d8e64428aa133b2b52b1b06739803278200bdc'
+        'fc6cdb1966a20f69f856794f26cbdafe0f8ae1bd6d9ee6f063c154ce829fc9e0a83fe7e0416e247bc0f71d5c8536223cf2de5b1c20e9eb5e93cd71fae2bb0880')
 
 package() {
   rm -rf "$srcdir/squashfs-root"
