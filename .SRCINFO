@@ -1,6 +1,6 @@
 pkgbase = luch
 	pkgdesc = Link router for Linux/Wayland - pick which browser opens a URL
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/luch
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = luch
 	depends = hicolor-icon-theme
 	optdepends = wl-clipboard: Ctrl+C copy survives the popup exiting
 	conflicts = luch-git
-	source = luch-0.3.0.tar.gz::https://github.com/atmosphera-dev/luch/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 65fc01d74062e5e694829b9d3ed2a72111f79041c13eefe6df2b1e6fd40144b0
+	source = luch-0.3.1.tar.gz::https://github.com/atmosphera-dev/luch/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = 958bc2d108d16d7d03e4c62412b82ea5b212e0340cdbeec3152320ef7bcdbf4e
 
 pkgname = luch
