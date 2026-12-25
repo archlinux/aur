@@ -2,7 +2,7 @@
 # Maintainer: so5iso4ka <so5iso4ka@icloud.com>
 # Contributor: asyync1024 <asyync1024 at proton dot me>
 pkgname=freesmlauncher
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Minecraft launcher with offline accounts support"
 arch=(x86_64)
@@ -36,7 +36,7 @@ optdepends=(
   'sdl3: to use system SDL libraries'
 )
 source=(https://github.com/FreesmTeam/FreesmLauncher/releases/download/${pkgver}/FreesmLauncher-${pkgver}.tar.gz)
-sha256sums=('e80aa8f12c6152595876adcb87573d57d4bf596da0af4c6f3470df0e81f207f9')
+sha256sums=('cbf133bfbc88c5fc46bfdffc4d86bff1f15ac412a2e3152a7b1e0b057ca1a928')
 
 build() {
   export PATH="/usr/lib/jvm/java-17-openjdk/bin/:$PATH"
