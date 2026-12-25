@@ -1,14 +1,14 @@
 pkgbase = google-breakpad
 	pkgdesc = An open-source multi-platform crash reporting system
 	pkgver = v2026.07.24 
-	pkgrel = 1
+	pkgrel = 2 
 	url = https://chromium.googlesource.com/breakpad/breakpad/
 	arch = i686
 	arch = x86_64
 	arch = armv7h
 	license = BSD
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc glibc libstdc++
 	conflicts = google-breakpad-git
 	conflicts = dump_syms
 	noextract = lss-v2025.10.02.tar.gz
