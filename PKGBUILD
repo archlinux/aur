@@ -14,7 +14,7 @@
 # (ssh://aur@aur.archlinux.org/movie-planner.git), pushed there by
 # the release job, not from here.
 pkgname=movie-planner
-pkgver=1.37.18
+pkgver=1.37.19
 pkgrel=1
 pkgdesc="CLI that logs watched movies and syncs them to a CalDAV calendar"
 arch=('any')
@@ -25,7 +25,6 @@ depends=(
   'python-caldav'
   'python-httpx'
   'python-icalendar'
-  'python-questionary'
   'python-rapidfuzz'
   'python-tomlkit'
   'python-typer'
@@ -44,7 +43,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/alrayyes/movie-planner/archive/${_tag}.tar.gz"
 )
 sha256sums=(
-  'e0ea2cc589f8ac05921a9cb884231a8cac014eed5ef3341379a1d1b1d46d9b13'
+  'be69c25a0ec53a00fbb855c887b7f9d2ca30e281b7f6ee2dd53253eeb076d2cd'
 )
 
 build() {
