@@ -1,7 +1,7 @@
 # Maintainer: Jeremy Cantrell <jmcantrell at gmail dot com>
 
 pkgname=swaystatus
-pkgver=0.18.2
+pkgver=0.18.4
 pkgrel=1
 pkgdesc="Generate a status line for swaybar"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-uv-build')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/${pkgname//-/_}-$pkgver.tar.gz")
-md5sums=('9ef1fae5b5ab78d0c062edf5c84e61c1')
+md5sums=('9c86233d0ed62a6b7619c453393cae8a')
 
 check() {
     cd "$srcdir/${pkgname#python-}-$pkgver" || return
