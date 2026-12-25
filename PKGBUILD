@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=qs
-pkgver=0.1.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Library for encoding and decoding quadraphonic audio in QS Regular Matrix format'
 arch=('any')
@@ -14,7 +14,7 @@ makedepends=(
     'juce'
     'libvorbis')
 source=("https://github.com/quarkquad/qs/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('f1acf8be8f153548912acad332ae5756fd1d6a1cc396655dfd518e5fb33dace9')
+sha256sums=('9c577dc26fc06f7824edba39a01eed4918c7f967ec34ffb0bf0d12fe09d2ee35')
 
 build() {
     cmake -B build -S "${pkgname}-${pkgver}" \
@@ -22,7 +22,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DQS_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
