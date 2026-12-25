@@ -14,10 +14,8 @@ source=(
   "project-${pkgver//_/-}.tar.gz::${url}/archive/refs/tags/${pkgver//_/-}.tar.gz"
   "installer.exe::https://wutheringwaves-wuwatappo.kurogames-global.com/app/913ef0c2-3449-4d82-89cd-cd345f3e749b/WuwaTappo-global_1.0.6_x64-setup.exe"
 )
-sha256sums=(
-  'fe7267f4d260993f71f08ae8a0ffa9293b21f1caf1652761d4bfadc9e71db2ec'
-  'ed5ea0871b1fca6cc86d41d7fe7e1e85fc7083cb937873669d212754e65ad72c'
-)
+sha256sums=('fe7267f4d260993f71f08ae8a0ffa9293b21f1caf1652761d4bfadc9e71db2ec'
+            'ed5ea0871b1fca6cc86d41d7fe7e1e85fc7083cb937873669d212754e65ad72c')
 
 noextract=("installer.exe")
 
