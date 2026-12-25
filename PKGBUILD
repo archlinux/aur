@@ -10,7 +10,8 @@ url="https://gitlab.com/znixian/OpenOVR"
 license=("GPL-3.0-or-later")
 depends=(
   "glibc"
-  "gcc-libs"
+  "libgcc"
+  "libstdc++"
   "vulkan-icd-loader"
   "libgl"
   "libx11"
