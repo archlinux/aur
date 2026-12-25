@@ -1,6 +1,6 @@
 pkgbase = codex-switcher-bin
 	pkgdesc = A multi-account manager for OpenAI Codex CLI
-	pkgver = 0.2.26
+	pkgver = 0.2.29
 	pkgrel = 1
 	url = https://github.com/Lampese/codex-switcher
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = codex-switcher-bin
 	conflicts = codex-switcher
 	conflicts = codex-switcher-git
 	options = !strip
-	source = codex-switcher-0.2.26.deb::https://github.com/Lampese/codex-switcher/releases/download/v0.2.26/Codex.Switcher_0.2.26_amd64.deb
-	source = LICENSE-0.2.26::https://raw.githubusercontent.com/Lampese/codex-switcher/v0.2.26/LICENSE
-	sha256sums = 0e48c902acfe51ccf78a2b55162a3a9e6d01e36fe5f6651a4d7b79494ca8a3a0
+	source = codex-switcher-0.2.29.deb::https://github.com/Lampese/codex-switcher/releases/download/v0.2.29/Codex.Switcher_0.2.29_amd64.deb
+	source = LICENSE-0.2.29::https://raw.githubusercontent.com/Lampese/codex-switcher/v0.2.29/LICENSE
+	sha256sums = 35419dc8c69a06c6d3fbc635438f542a085fc3bc0c53699a0dd978c2b2fd74c1
 	sha256sums = 538d73a8b1861422ad06eccfd5dc9677907f4aeee419eccb8eec13643d3f6abd
 
 pkgname = codex-switcher-bin
