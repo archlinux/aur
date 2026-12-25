@@ -2,14 +2,14 @@
 _pkgbase=xeme
 pkgbase=xeme-hg
 pkgname=("$_pkgbase-hg" "$_pkgbase-docs-hg")
-pkgver=63.fe3187889638
+pkgver=75.c04f8a4edc0f
 pkgrel=1
 pkgdesc="A high level XMPP parsing library based on GObjects."
 arch=('i686' 'x86_64' 'armv7h')
 url="https://keep.imfreedom.org/xeme/xeme/"
 license=('LGPL-2.1-or-later')
-depends=('glib2')
-makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'birb-hg')
+depends=('glib2' 'birb-hg')
+makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'glib2-devel')
 source=("hg+https://keep.imfreedom.org/xeme/xeme#branch=default")
 sha256sums=('SKIP')
 
@@ -35,8 +35,8 @@ build() {
 }
 
 package_xeme-hg() {
-  depends+=(birb-hg)
   provides=(xeme)
+  conflicts=(xeme)
   DESTDIR="$pkgdir" ninja -C build install
  cd $pkgdir
  _pick docs usr/share/doc

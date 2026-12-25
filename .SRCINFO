@@ -1,6 +1,6 @@
 pkgbase = xeme-hg
 	pkgdesc = A high level XMPP parsing library based on GObjects.
-	pkgver = 63.fe3187889638
+	pkgver = 75.c04f8a4edc0f
 	pkgrel = 1
 	url = https://keep.imfreedom.org/xeme/xeme/
 	arch = i686
@@ -13,15 +13,15 @@ pkgbase = xeme-hg
 	makedepends = vala
 	makedepends = gi-docgen
 	makedepends = gobject-introspection
-	makedepends = birb-hg
+	makedepends = glib2-devel
 	depends = glib2
+	depends = birb-hg
 	source = hg+https://keep.imfreedom.org/xeme/xeme#branch=default
 	sha256sums = SKIP
 
 pkgname = xeme-hg
-	depends = glib2
-	depends = birb-hg
 	provides = xeme
+	conflicts = xeme
 
 pkgname = xeme-docs-hg
 	pkgdesc = A high level XMPP parsing library based on GObjects. (documentation)
