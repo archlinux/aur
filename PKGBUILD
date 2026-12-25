@@ -1,7 +1,7 @@
 # Maintainer: Stipe Kotarac <stipe@kotarac.net>
 
 pkgname=jay-git
-pkgver=1.14.0.r534.gcc66acd
+pkgver=1.15.0.r178.g26cca10
 pkgrel=1
 pkgdesc='A Wayland Compositor'
 arch=('x86_64')
@@ -17,9 +17,9 @@ conflicts=(
 depends=(
   cairo
   fontconfig
-  gcc-libs
   glib2
   glibc
+  libgcc
   libinput
   libudev.so=1
   libvulkan.so=1
