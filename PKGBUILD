@@ -2,7 +2,7 @@
 
 _pkgname=lyrune
 pkgname=lyrune-bin
-pkgver=1.12.0
+pkgver=1.12.1
 pkgrel=1
 pkgdesc='Fast native QQ Music desktop client built with Rust and GPUI (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ source_aarch64=(
 )
 sha256sums=('91ef70cfb609f0b32808f0cd40004f6800f43a176cb26a5819628d16c4af9f44'
             '68913e1ef3f2c4be855b046d7ec69d21371653cff22d40803a90c42cbf231abe')
-sha256sums_x86_64=('0ea286e9351850dd0d4e7253e4893bd7fd1cbf7e64cafeab50bd426089c86d24')
-sha256sums_aarch64=('2581f6752d83ae63dd9b499c63cf217fdba7a0884f4ab24cd64b7cc08c76f141')
+sha256sums_x86_64=('ce23a04f699fa3fa53c199889ad340f0218b6ecf354260850f8b08f489e9dda4')
+sha256sums_aarch64=('02349d4df63412e7513cb8448c6899300b50f21910d814185f2b4c3e436ff6c9')
 
 package() {
   local asset_arch
