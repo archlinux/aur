@@ -2,7 +2,7 @@
 # Builds the current git checkout with xmake (same steps as packaging/arch/PKGBUILD).
 
 pkgname=linux-wallpaperengine-azpepoze-git
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Plays Wallpaper Engine projects as animated wallpapers on Linux (git build)"
 arch=('x86_64')
