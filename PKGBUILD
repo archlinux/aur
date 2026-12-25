@@ -2,7 +2,7 @@
 # Contributor: Carmine Paolino <carmine@paolino.me>
 pkgname=voxtype
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Push-to-talk voice-to-text for Linux (optimized for Wayland, works on X11)"
 arch=('x86_64' 'aarch64')
 url="https://voxtype.io"
@@ -91,12 +91,24 @@ _cargo_in() {
 prepare() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
+    export CARGO_HOME="$srcdir/cargo-home"
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+
+    # glslang 1.4.370 rejects duplicate spirv_execution_mode declarations when
+    # whisper-rs-sys 0.15.0's copy_to_quant.comp includes rte.glsl twice (#1272).
+    local _rte
+    for _rte in "$CARGO_HOME"/registry/src/*/whisper-rs-sys-0.15.0/whisper.cpp/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl; do
+        [ -f "$_rte" ] || continue
+        if ! grep -q 'GGML_VULKAN_RTE_GLSL' "$_rte"; then
+            printf '#ifndef GGML_VULKAN_RTE_GLSL\n#define GGML_VULKAN_RTE_GLSL\n%s\n#endif\n' "$(cat "$_rte")" > "$_rte"
+        fi
+    done
 }
 
 build() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
+    export CARGO_HOME="$srcdir/cargo-home"
     export CARGO_PROFILE_RELEASE_LTO=false
     export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8
     export CC=clang
@@ -163,6 +175,7 @@ check() {
     rm -rf "$XDG_RUNTIME_DIR"
     install -d -m 700 "$XDG_RUNTIME_DIR"
     export RUSTUP_TOOLCHAIN=stable
+    export CARGO_HOME="$srcdir/cargo-home"
     export CC=clang
     export CXX=clang++
     export CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
@@ -177,10 +190,13 @@ check() {
     if ! bwrap --unshare-all --share-net --ro-bind / / --proc /proc --dev /dev true 2>/dev/null; then
         _skip=(--skip meeting::assistant::tests::codex_runs_in_a_jail_that_hides_home)
     fi
-    # Include both waveform implementations and the meetings window.
-    # Model-dependent inference tests remain opt-in, as in upstream's
-    # regular test suite.
-    _cargo_in target test --frozen --lib --bins --tests \
+    # Run lib and integration tests before building the OSD frontend binaries,
+    # so tests/osd_preview.rs uses its PATH stand-ins rather than real
+    # voxtype-osd-gtk4/voxtype-osd-native siblings in target/debug (#1272).
+    _cargo_in target test --frozen --lib --tests \
+        --features meetings-gtk4 -- "${_skip[@]}"
+    # Run binary unit tests including both waveform implementations.
+    _cargo_in target test --frozen --bins \
         --features osd-gtk4,osd-native,meetings-gtk4 -- "${_skip[@]}"
 }
 
