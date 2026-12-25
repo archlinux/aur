@@ -1,14 +1,15 @@
 pkgbase = dektec-avfifo-examples
 	pkgdesc = Code examples demonstrating the AvFifo API for receiving and transmitting SMPTE 2110 streams
 	pkgver = 2025.06
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://www.dektec.com/downloads/SDK/#linux
 	arch = x86_64
 	license = LicenseRef-custom
 	makedepends = make
 	depends = dektec-drivers-dkms
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = sdl2
 	source = https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v2026.12.0.tar.gz

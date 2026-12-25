@@ -12,7 +12,7 @@ pkgname=dektec-avfifo-examples
 # versioning scheme, which requires a downgrade in pure pkgver terms.
 epoch=1
 pkgver=2025.06
-pkgrel=2
+pkgrel=3
 _sdkver=2026.12.0
 pkgdesc='Code examples demonstrating the AvFifo API for receiving and transmitting SMPTE 2110 streams'
 arch=('x86_64')
@@ -20,7 +20,8 @@ url="https://www.dektec.com/downloads/SDK/#linux"
 license=('LicenseRef-custom')
 depends=(
   'dektec-drivers-dkms'
-  'gcc-libs' 
+  'libgcc'
+  'libstdc++'
   'glibc' 
   'sdl2'
 )
