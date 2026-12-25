@@ -4,13 +4,13 @@
 pkgname=rar2fs
 pkgver=1.29.7
 _unrarver=7.0.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Fuse file system for reading Rar archives"
 arch=("i686" "x86_64")
 license=("GPL-3.0-only")
 url="https://github.com/hasse69/rar2fs"
 url="https://hasse69.github.io/rar2fs/"
-depends=(fuse2 glibc gcc-libs)
+depends=(fuse2 glibc libgcc libstdc++)
 makedepends=(autoconf automake)
 source=("rar2fs-v$pkgver.tar.gz"::"https://github.com/hasse69/rar2fs/archive/refs/tags/v$pkgver.tar.gz"
         "http://www.rarlab.com/rar/unrarsrc-${_unrarver}.tar.gz")
