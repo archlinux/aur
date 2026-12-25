@@ -1,6 +1,6 @@
 # Maintainer: 0bCdian <diegoparranava@protonmail.com>
 pkgname='waypaper-engine'
-pkgver=3.3.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="A wallpaper setter GUI with playlist functionality for Wayland and X11"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
 )
 _archive="Waypaper-Engine-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d1d1382bfef293c55bf2b196f3a37259715322fc65702b3594fa45aa3165b244')
+sha256sums=('d373e6497701050f431fabfe927fd25900a8d372f46bfc64eb8e151f7615cab5')
 
 prepare() {
   cd "$_archive"
