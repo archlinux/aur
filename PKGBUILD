@@ -1,7 +1,7 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=pig
 appname=pig
-pkgver=0.9.5
+pkgver=0.9.6
 pkgrel=1
 pkgdesc="Pi coding agent ported to Go"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ optdepends=(
 	'xdg-utils: open browser links'
 )
 source=("${appname}-${pkgver}-source.tar.gz::${url}/releases/download/v${pkgver}/${appname}-${pkgver}-source.tar.gz")
-sha256sums=('2c70fb7870cdd7591923e11e759fbb400ece783951b34ce9fabde98906afbcb3')
+sha256sums=('e8619d8b2f27e68e6886aa771c611f15f3be6e1508bdd471879c6bdd71f5cc64')
 options=('!strip' '!emptydirs')
 
 prepare() {
