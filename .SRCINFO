@@ -1,6 +1,6 @@
 pkgbase = mydouyin-bin
 	pkgdesc = Native Douyin and Hongguo short-drama desktop client (prebuilt Debian binary)
-	pkgver = 0.3.36
+	pkgver = 0.3.39
 	pkgrel = 1
 	url = https://github.com/margbug01/MyDouyin
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = mydouyin-bin
 	optdepends = gst-plugins-bad: HEVC and additional codecs
 	optdepends = gst-plugins-ugly: MP3 and other proprietary codecs
 	optdepends = gst-libav: FFmpeg-based codecs
-	noextract = mydouyin_0.3.36_amd64.deb
+	noextract = mydouyin_0.3.39_amd64.deb
 	options = !strip
 	options = !debug
-	source = mydouyin_0.3.36_amd64.deb::https://github.com/margbug01/MyDouyin/releases/download/v0.3.36/mydouyin_0.3.36_amd64.deb
-	sha256sums = 65608fcac2237ef505eac34cfe97c69d93b7268c2941d3a64517398e0d8ff06e
+	source = mydouyin_0.3.39_amd64.deb::https://github.com/margbug01/MyDouyin/releases/download/v0.3.39/mydouyin_0.3.39_amd64.deb
+	sha256sums = 90181559c874b5ec65971da4da0295ed55d27b54d474387f9a31d31ca1817630
 
 pkgname = mydouyin-bin
