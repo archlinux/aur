@@ -3,12 +3,12 @@
 
 pkgname=glucose
 pkgver=4.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Parallel SAT solver based on Minisat, with glue clauses."
 arch=('i686' 'x86_64')
-url="http://www.labri.fr/perso/lsimon/glucose/"
+url="https://www.labri.fr/perso/lsimon/research/glucose/"
 license=('MIT')
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'libstdc++' 'zlib')
 # sigh, no versions
 source=("https://github.com/audemard/glucose/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('a6d4af223e851b50ec6cdbd34b10ce7c8958e372b6c590c589b6d976a03c9a0d')

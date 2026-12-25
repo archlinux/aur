@@ -1,12 +1,13 @@
 pkgbase = glucose
 	pkgdesc = Parallel SAT solver based on Minisat, with glue clauses.
 	pkgver = 4.2.1
-	pkgrel = 1
-	url = http://www.labri.fr/perso/lsimon/glucose/
+	pkgrel = 2
+	url = https://www.labri.fr/perso/lsimon/research/glucose/
 	arch = i686
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	source = https://github.com/audemard/glucose/archive/refs/tags/4.2.1.tar.gz
 	sha256sums = a6d4af223e851b50ec6cdbd34b10ce7c8958e372b6c590c589b6d976a03c9a0d
