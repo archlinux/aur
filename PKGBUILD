@@ -3,13 +3,13 @@ pkgname=stash-clipboard-bin
 # v0.5.3 is tagged upstream but its release was published without any asset,
 # so the newest release carrying a Linux binary is v0.5.2
 pkgver=0.5.2
-pkgrel=2
+pkgrel=3
 epoch=
 pkgdesc="Wayland clipboard manager with fast persistent history and multi-media support"
 arch=("x86_64" "aarch64")
 url="https://github.com/notashelf/stash"
 license=("MPL-2.0")
-depends=(gcc-libs)
+depends=(libgcc)
 makedepends=(patchelf)
 checkdepends=()
 optdepends=(
