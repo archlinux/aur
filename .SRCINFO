@@ -1,6 +1,6 @@
 pkgbase = neferafk-bin
 	pkgdesc = Idle daemon for Wayland: fade, session lock, screens off and suspend
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://git.bnema.dev/neferafk
 	arch = aarch64
@@ -18,9 +18,9 @@ pkgbase = neferafk-bin
 	conflicts = neferafk
 	conflicts = neferafk-git
 	backup = etc/pam.d/neferafk
-	source_aarch64 = neferafk-bin_0.7.2_aarch64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v0.7.2/neferafk_0.7.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = fc244e49beda8d07ab4f7d0a97d5211c5a8cbf3496eb224a67580118ea234353
-	source_x86_64 = neferafk-bin_0.7.2_x86_64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v0.7.2/neferafk_0.7.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6d3bf2a05fcc410da104bcc5d2f2c21c40669fd6fdad8260568acf01b64095c4
+	source_aarch64 = neferafk-bin_0.7.3_aarch64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v0.7.3/neferafk_0.7.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = ba885ed4ef35d73121b75832d74519a9281758e3553930af65616f6614735ed0
+	source_x86_64 = neferafk-bin_0.7.3_x86_64.tar.gz::https://git.bnema.dev/neferafk/releases/download/v0.7.3/neferafk_0.7.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4cb750e7b7db855a1d9fa4c0e47cdceab2e8f3d3d4ea4468fb12c796a7d68b30
 
 pkgname = neferafk-bin
