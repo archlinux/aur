@@ -1,16 +1,17 @@
 pkgbase = argonaut-bin
 	pkgdesc = A GitOps CLI tool for managing ArgoCD applications
-	pkgver = 2.20.1
+	pkgver = 2.21.0
 	pkgrel = 1
 	url = https://github.com/darksworm/argonaut
 	license = GPL-3.0-or-later
+	optdepends = git-delta: coloured side-by-side diffs
 	conflicts = argonaut
 	provides = argonaut
 	arch = aarch64
-	source_aarch64 = argonaut-bin_2.20.1_aarch64.tar.gz::https://github.com/darksworm/argonaut/releases/download/v2.20.1/argonaut-2.20.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = f10b4c17b1bbf7fdd244d06166a6e24fedf6a527588fcaf97f0493ebcab11d1f
+	source_aarch64 = argonaut-bin_2.21.0_aarch64.tar.gz::https://github.com/darksworm/argonaut/releases/download/v2.21.0/argonaut-2.21.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 25ca6c57b9d7d615cf77791647d753718e390001c893a6c8fa9705d090f69db6
 	arch = x86_64
-	source_x86_64 = argonaut-bin_2.20.1_x86_64.tar.gz::https://github.com/darksworm/argonaut/releases/download/v2.20.1/argonaut-2.20.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = 9b77ab3c823405bedea156c05de989468623f31e3940117a129087400edaba83
+	source_x86_64 = argonaut-bin_2.21.0_x86_64.tar.gz::https://github.com/darksworm/argonaut/releases/download/v2.21.0/argonaut-2.21.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 56ce9f50d5e5577dbf9503b0156df9ddbc392705b38addf268e1325bdd3e8d24
 	
 pkgname = argonaut-bin
