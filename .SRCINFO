@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.85
+	pkgver = 0.1.86
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -55,7 +55,7 @@ pkgbase = nimbra-bin
 	optdepends = hunspell-en_us: English (US) dictionary for the WebKit enchant hunspell spellchecker
 	provides = nimbra
 	conflicts = nimbra
-	source = nimbra_0.1.85_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.85/nimbra_0.1.85_amd64.deb
-	sha256sums = e6e951a4fd8ddba81b10a542569ac36a392dc5c8295dc3180c491033f727b342
+	source = nimbra_0.1.86_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.86/nimbra_0.1.86_amd64.deb
+	sha256sums = ebcff1c26067db0c949e7259fe305222fcfc5c094cec8475e1dd989e6590f1ae
 
 pkgname = nimbra-bin
