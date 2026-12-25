@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=qiskit-addon-slc
 pkgname=python-$_name
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Reducing PEC sampling overhead with shaded lightcones"
 arch=(any)
@@ -26,12 +26,9 @@ checkdepends=(
     python-pytest-subtests
     python-qiskit-ibm-runtime
 )
-source=(
-    $_name::git+https://github.com/Qiskit/$_name.git#tag=$pkgver
-    fix-tests.patch
-)
-b2sums=('1e36da27aeabda371067d6f5157181106213cd9d87b1e7eadeb312272e166da365c6d995b413d727f07d92c7fa9c88dc0ae73cf89d209b7d56a1d089a4745c97'
-        '6db9659dac057426a1ce4b1a42dc96f3cbc92763b7b9cc58191b17d86839579ae213bf6f23074114ca662e9567280455246ddd67c4c763c3b2abc2e8d28e664e')
+source=($_name::git+https://github.com/Qiskit/$_name.git#tag=$pkgver)
+
+b2sums=('6510a6b4d4c4a465690935c968c8c47736dd14187d30c5029056ce1d4f10a82349c3d05c4cab461cc7c7b1f26dae812e212da698b65f11308974e51539e7c1a3')
 
 build() {
     cd $_name
