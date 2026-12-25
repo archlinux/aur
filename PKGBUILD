@@ -10,10 +10,10 @@ arch=('x86_64')
 url='https://github.com/st3w/neo'
 license=('GPL-3.0-only')
 depends=(
-    'ncurses'
     'glibc'
     'libgcc'
     'libstdc++'
+    'ncurses'
 )
 makedepends=()
 optdepends=('ttf-hanazono')
