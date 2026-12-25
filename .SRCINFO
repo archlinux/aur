@@ -1,6 +1,6 @@
 pkgbase = drand
 	pkgdesc = A Distributed Randomness Beacon Daemon
-	pkgver = 2.1.9
+	pkgver = 2.1.10
 	pkgrel = 1
 	url = https://github.com/drand/drand
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = drand
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = drand::git+https://github.com/drand/drand.git#tag=v2.1.9
-	b2sums = 0faa81729c16dc1c68a1aa60be3531087f3028ead12e35874d034858696cf4c49e8f3e75703f6e5108acfadbb944aa9ae680d33a157fe3ef892d03a73b91e15d
+	source = drand::git+https://github.com/drand/drand.git#tag=v2.1.10
+	b2sums = 2d2f5cd4a4122d02c1266cd3f5f0b41dcde1b074466d8053a6d227692844f800c1b97c5e15535aaed7cce5067b9c65905146aa581f219663bc75798f32e2f009
 
 pkgname = drand
