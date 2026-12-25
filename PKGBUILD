@@ -5,7 +5,7 @@
 
 _pkgname="crosspaste"
 pkgname="${_pkgname}-desktop-bin"
-pkgver=2.3.2.2845
+pkgver=3.0.0.3190
 _mver="${pkgver%.*}"
 _pver="${pkgver##*.}"
 pkgrel=1
@@ -15,21 +15,26 @@ conflicts=("${_pkgname}-desktop")
 arch=(x86_64 aarch64)
 url="https://github.com/crosspaste/crosspaste-desktop"
 license=("AGPL-3.0-or-later")
-source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-${_pver}-linux-amd64.tar.gz")
-source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-${_pver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('23f6593f169ce0cd55a83c7fa97d2b78540ec141b987663fc7a8f7af46fb842c')
-sha256sums_aarch64=('d6952efcf7998e9e49386dab9fad782a54e6d9aa1ee4f519a8cdca70cbafb1f0')
+source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-linux-x86_64.tar.gz")
+source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-linux-arm64.tar.gz")
+sha256sums_x86_64=('b777964d16513e40d13916a555c133d61dda5c27d0b77329c6dac0ccf3acb063')
+sha256sums_aarch64=('d7b1bd82bd8f522547eea8e86060a72edb5fea19ccc939771bae26adffbdab42')
+
+x86_64=x86_64
+aarch64=arm64
+
+_srcdir="${_pkgname}-${_mver}-linux-${!CARCH}"
 
 prepare() {
   sed -E \
     -e "s|Exec=.*|Exec=/usr/bin/${_pkgname}|g" \
     -e "s|Categories=.*|Categories=GTK;Gnome;Utility;|" \
-    -i "${_pkgname}-${_mver}/share/applications/com.${_pkgname}.desktop"
+    -i "${_srcdir}/share/applications/com.${_pkgname}.desktop.desktop"
 }
 
 package() {
   install -dm755 "${pkgdir}/opt" "${pkgdir}/usr/bin"
-  cp -r --preserve=mode "${_pkgname}-${_mver}" "${pkgdir}/opt/${_pkgname}"
+  cp -r --preserve=mode "${_srcdir}" "${pkgdir}/opt/${_pkgname}"
   ln -s "/opt/${_pkgname}/bin/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
   mv "${pkgdir}/opt/${_pkgname}/share" "${pkgdir}/usr"
 }
