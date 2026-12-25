@@ -1,6 +1,6 @@
 pkgbase = codex-auth
 	pkgdesc = A CLI tool to switch and manage Codex accounts
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/Loongphy/codex-auth
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = codex-auth
 	makedepends = zig
 	depends = glibc
 	optdepends = openai-codex: adding accounts easier
-	source = codex-auth::git+https://github.com/Loongphy/codex-auth.git#tag=v0.4.0
-	sha512sums = a2d16568eb253cd8adda3fa181aa09c80704cfa287c50f470c60c4c70161349898130c4f2f3026ca528df91d080d0ca1e61300b564e86c3f2158951dffbfa793
+	source = codex-auth::git+https://github.com/Loongphy/codex-auth.git#tag=v0.4.1
+	sha512sums = 65a952a5cad2d5ccf746caf501f1aef3a20546a5c05b8bcb1f8a89ce005e69f1cd1e437a297344dfde5fc8d67c793c7abd0884ac36d234616c90638155de2ab7
 
 pkgname = codex-auth
