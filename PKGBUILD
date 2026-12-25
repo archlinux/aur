@@ -2,7 +2,7 @@
 # Installs the prebuilt dayglass binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-dayglass-bin
 _app=dayglass
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="A calendar popover for your bar, with Google Calendar and any iCal feed, in Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-dayglass')
 conflicts=('soroi-dayglass')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('87cb59513efeb9649a51731080ad6018f636243c57979674989daccba9dd5712')
+sha256sums_x86_64=('3dca8b0c2e0d5cae11c93a599364efd86fa39ed4811c00c264d1190e6eeb957f')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
