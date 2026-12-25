@@ -1,6 +1,6 @@
 pkgbase = amitools
 	pkgdesc = Various tools for using AmigaOS programs on other platforms
-	pkgver = 0.10.2
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/cnvogelg/amitools
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = amitools
 	depends = python
 	depends = python-lhafile
 	optdepends = python-machine68k: cpu emulator for vamos
-	source = amitools-0.10.2.tar.gz::https://files.pythonhosted.org/packages/source/a/amitools/amitools-0.10.2.tar.gz
-	sha256sums = 1811ea443886f156fc73b40ec3f5896a8ba9a08e51f59ffb9825e41b7502886f
+	source = amitools-0.11.0.tar.gz::https://files.pythonhosted.org/packages/source/a/amitools/amitools-0.11.0.tar.gz
+	sha256sums = de0987e112c9590ea5d276a763db6ad3080beadd40af1ca0f8d1700c613f067d
 
 pkgname = amitools
