@@ -1,6 +1,6 @@
 pkgbase = python-kicad-mcp-pro
 	pkgdesc = A Model Context Protocol server for KiCad EDA workflows
-	pkgver = 4.38.1
+	pkgver = 4.38.2
 	pkgrel = 1
 	url = https://github.com/oaslananka/kicad-mcp-pro
 	arch = any
@@ -52,7 +52,7 @@ pkgbase = python-kicad-mcp-pro
 	optdepends = freerouting
 	provides = python-kicad-mcp-pro
 	conflicts = python-kicad-mcp-pro
-	source = kicad-mcp-pro::git+https://github.com/oaslananka/kicad-mcp-pro.git#tag=mcp-server-v4.38.1
-	sha256sums = 07809abcc62b3085fb5661844258a843d7fc37393ed01115542f6d2fb8e609dd
+	source = kicad-mcp-pro::git+https://github.com/oaslananka/kicad-mcp-pro.git#tag=mcp-server-v4.38.2
+	sha256sums = 8469ad750fd37908730e54599085b62c86aae6e59c842489c4b9170b23a64fdb
 
 pkgname = python-kicad-mcp-pro
