@@ -23,40 +23,40 @@ RUN_DIR="$XDG_RUNTIME_DIR"/SteamTokenDumper
 EXEC_DIR="$INSTALL_DIR"
 
 unionfs_exists() {
-  unionfs --version > /dev/null 2>&1
-  return $?
+    unionfs --version > /dev/null 2>&1
+    return $?
 }
 
 unionfs_setup() {
-  echo "Setting up UnionFS user writable directory '$CONFIG_DIR'."
+    echo "Setting up UnionFS user writable directory '$CONFIG_DIR'."
 
-  # Directories potentially containing Steam login cookie
-  # should not be world readable, but we don’t care about
-  # parent directories’ permissions.
-  # shellcheck disable=SC2174
-  mkdir -p -m700 "$CONFIG_DIR" "$RUN_DIR"
+    # Directories potentially containing Steam login cookie
+    # should not be world readable, but we don’t care about
+    # parent directories’ permissions.
+    # shellcheck disable=SC2174
+    mkdir -p -m700 "$CONFIG_DIR" "$RUN_DIR"
 
-  unionfs -o cow,relaxed_permissions "$CONFIG_DIR=RW:$INSTALL_DIR=RO" "$RUN_DIR"
+    unionfs -o cow,relaxed_permissions "$CONFIG_DIR=RW:$INSTALL_DIR=RO" "$RUN_DIR"
 
-  export EXEC_DIR="$RUN_DIR"
+    export EXEC_DIR="$RUN_DIR"
 }
 
 unionfs_cleanup() {
-  if test -e "$RUN_DIR"; then
-    echo
-    echo "Cleaning up '$RUN_DIR'…"
-    fusermount -uzq "$RUN_DIR" > /dev/null 2>&1
-    rmdir "$RUN_DIR" > /dev/null 2>&1
-  fi
+    if test -e "$RUN_DIR"; then
+        echo
+        echo "Cleaning up '$RUN_DIR'…"
+        fusermount -uzq "$RUN_DIR" > /dev/null 2>&1
+        rmdir "$RUN_DIR" > /dev/null 2>&1
+    fi
 }
 
 trap unionfs_cleanup INT
 
 if unionfs_exists; then
-  unionfs_setup
-  echo "Running SteamTokenDumper from '$EXEC_DIR'."
+    unionfs_setup
+    echo "Running SteamTokenDumper from '$EXEC_DIR'."
 else
-  echo "UnionFS not detected; running without user writable directory."
+    echo "UnionFS not detected; running without user writable directory."
 fi
 
 "$EXEC_DIR"/SteamTokenDumper

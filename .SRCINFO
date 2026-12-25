@@ -1,7 +1,7 @@
 pkgbase = steamtokendumper-bin
 	pkgdesc = Steam token dumper for SteamDB
 	pkgver = 2026.12.02
-	pkgrel = 2
+	pkgrel = 3
 	url = https://steamdb.info/tokendumper/
 	arch = x86_64
 	arch = x86_64_v3
@@ -12,7 +12,7 @@ pkgbase = steamtokendumper-bin
 	options = !strip
 	backup = opt/steamtokendumper/SteamTokenDumper.config.ini
 	source = steamtokendumper.sh
-	sha256sums = b9e3c64ecfc793401d4397a9fb789da87fe4b49dcd30fe97855ac0aa4b91cabd
+	sha256sums = 1426a5ebfbb88601fd9844f70492fe0ff8d8f7e1992edc483ae69aa909fd880b
 	source_x86_64 = SteamTokenDumper-2026.12.02-linux-x64.tar.gz::https://github.com/SteamDatabase/SteamTokenDumper/releases/download/2026.12.02/SteamTokenDumper-linux-x64.tar.gz
 	sha256sums_x86_64 = 90f0771e600d7689d5736eab1cf3598e4b054d94ce2869bedcf60870b8aac1e7
 	source_x86_64_v3 = SteamTokenDumper-2026.12.02-linux-x64.tar.gz::https://github.com/SteamDatabase/SteamTokenDumper/releases/download/2026.12.02/SteamTokenDumper-linux-x64.tar.gz
