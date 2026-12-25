@@ -3,8 +3,8 @@
 # Contributor: Shahar Weiss <sweiss4@gmx.net>
 
 pkgname=python-django-lts
-pkgver=5.2.19
-pkgrel=2
+pkgver=5.2.20
+pkgrel=1
 pkgdesc="A high-level Python web framework, long-term support release"
 provides=("python-django=$pkgver")
 conflicts=('python-django')
@@ -23,7 +23,7 @@ _distinfo="django-$pkgver.dist-info"
 source=("https://files.pythonhosted.org/packages/py3/d/django/$_wheel"
         "django-$pkgver-bash-completion::https://raw.githubusercontent.com/django/django/$pkgver/extras/django_bash_completion")
 noextract=("$_wheel")
-sha256sums=('5965d974a5218a2b68a11dd1276434707f23886525c23f0598eccedaf4f4ca00'
+sha256sums=('3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0'
             '7e8e23ce8be3c9f7e82900ddcf7938aa202c4fe42e87374f09ed25f9ba2013cf')
 
 prepare() {
