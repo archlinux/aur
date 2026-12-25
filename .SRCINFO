@@ -1,8 +1,8 @@
 pkgbase = ibis-hg
 	pkgdesc = A GObjects based IRCv3 library.
-	pkgver = 206.6fc6490ebc08
+	pkgver = 279.bcabd29a2ec8
 	pkgrel = 1
-	url = https://keep.imfreedom.org/xeme/xeme/
+	url = https://keep.imfreedom.org/ibis/ibis/
 	arch = i686
 	arch = x86_64
 	arch = armv7h
@@ -13,19 +13,17 @@ pkgbase = ibis-hg
 	makedepends = vala
 	makedepends = gi-docgen
 	makedepends = gobject-introspection
-	makedepends = birb-hg
-	depends = glib2
-	depends = hasl-hg
-	depends = pango
-	source = hg+https://keep.imfreedom.org/ibis/ibis#branch=default
-	sha256sums = SKIP
-
-pkgname = ibis-hg
+	makedepends = glib2-devel
 	depends = glib2
 	depends = hasl-hg
 	depends = pango
 	depends = birb-hg
+	source = hg+https://keep.imfreedom.org/ibis/ibis#branch=default
+	sha256sums = SKIP
+
+pkgname = ibis-hg
 	provides = ibis
+	conflicts = ibis
 
 pkgname = ibis-docs-hg
 	pkgdesc = A GObjects based IRCv3 library. (documentation)

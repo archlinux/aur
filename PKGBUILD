@@ -2,14 +2,14 @@
 _pkgbase=ibis
 pkgbase=ibis-hg
 pkgname=("$_pkgbase-hg" "$_pkgbase-docs-hg")
-pkgver=206.6fc6490ebc08
+pkgver=279.bcabd29a2ec8
 pkgrel=1
 pkgdesc="A GObjects based IRCv3 library."
 arch=('i686' 'x86_64' 'armv7h')
-url="https://keep.imfreedom.org/xeme/xeme/"
+url="https://keep.imfreedom.org/ibis/ibis/"
 license=('LGPL-2.1-or-later')
-depends=('glib2' 'hasl-hg' 'pango')
-makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'birb-hg')
+depends=('glib2' 'hasl-hg' 'pango' 'birb-hg')
+makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'glib2-devel')
 source=("hg+https://keep.imfreedom.org/ibis/ibis#branch=default")
 sha256sums=('SKIP')
 
@@ -35,8 +35,8 @@ build() {
 }
 
 package_ibis-hg() {
-  depends+=(birb-hg)
   provides=(ibis)
+  conflicts=(ibis)
   DESTDIR="$pkgdir" ninja -C build install
  cd $pkgdir
  _pick docs usr/share/doc
