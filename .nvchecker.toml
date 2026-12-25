@@ -1,4 +1,5 @@
 [prips]
-source = "regex"
-url = "https://devel.ringlet.net/files/sys/prips/"
-regex = 'prips-([0-9.]+)\.tar\.xz'
+source = "git"
+git = "https://git.sr.ht/~ppentchev/prips"
+include_regex = 'release/[0-9.]+'
+prefix = "release/"

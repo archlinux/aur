@@ -1,12 +1,15 @@
 pkgbase = prips
 	pkgdesc = Prints IP subnet ranges by list or CIDR
-	pkgver = 1.2.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://devel.ringlet.net/sysutils/prips/
 	arch = x86_64
 	license = GPL-2.0-or-later
 	depends = glibc
-	source = https://devel.ringlet.net/files/sys/prips/prips-1.2.0.tar.xz
-	sha256sums = de28d8a5a619a30d0b3c8a76f9c09c3529d197f3e74b04c8aa994096ab8349d4
+	source = https://devel.ringlet.net/files/sys/prips/prips-1.4.0.tar.xz
+	source = https://devel.ringlet.net/files/sys/prips/prips-1.4.0.tar.xz.asc
+	validpgpkeys = 2EE7A7A517FC124CF115C354651EEFB02527DF13
+	sha256sums = f2278ccd3dd3656a4f3ed5bd983b04719c24880ab2b87972d972f005bc138943
+	sha256sums = SKIP
 
 pkgname = prips
