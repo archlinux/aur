@@ -1,6 +1,6 @@
 # Maintainer: Marcus Ziade <marcus@midgarcorp.cc>
 pkgname=flaccy-bin
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Lossless music player with gapless playback and Last.fm scrobbling (GTK4/libadwaita)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('flaccy')
 conflicts=('flaccy')
 options=('!strip' '!debug')
 source=("https://github.com/guitaripod/flaccy/releases/download/linux-v${pkgver}/flaccy-linux-x86_64.tar.gz")
-sha256sums=('20d057403b929c4f0c40b037d4e94d11e80d71d2fda4e049fedec515d6384e03')
+sha256sums=('203b05befbd001bae95cfc21039a352a3141a06034b7b47505a93d450f37b6e6')
 
 package() {
   cd "$srcdir/flaccy-linux-x86_64"
