@@ -1,6 +1,6 @@
 pkgbase = searxng-git-autotrack
 	pkgdesc = Privacy-respecting, hackable metasearch engine (master, lilac-tracked)
-	pkgver = r9961.83df62b
+	pkgver = r9964.9d6818d
 	pkgrel = 1
 	url = https://searxng.org/
 	arch = any
@@ -42,7 +42,7 @@ pkgbase = searxng-git-autotrack
 	backup = etc/searxng/settings.yml
 	backup = etc/searxng/limiter.toml
 	backup = etc/searxng/searxng.env
-	source = searxng::git+https://github.com/searxng/searxng.git#commit=83df62b08fba75f8bc54de31e44a105291cbd125
+	source = searxng::git+https://github.com/searxng/searxng.git#commit=9d6818d9a54aaea9a11f0f47c67cc3e2574aa02e
 	source = settings.yml
 	source = searxng.env
 	source = searxng.service
