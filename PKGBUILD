@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=shutr-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Fast screenshot tool for Hyprland (prebuilt)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('shutr')
 options=('!strip' '!debug')
 _dir="shutr-$pkgver-x86_64-linux"
 source=("$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('e8e45e2d9e1669c491cc798964a7ce88f3137f4eb442e83b3c3e21f360661da6')
+sha256sums=('3ebbf22ade0ea52e34f823ebf702d42f922f5ae6528bf33f6e33faddd56a0f11')
 
 package() {
   cd "$_dir"
