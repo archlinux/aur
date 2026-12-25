@@ -6,6 +6,7 @@ pkgbase = koxtoolchain
 	arch = any
 	license = LicenseRef-unknown
 	depends = base-devel
+	depends = bash
 	depends = curl
 	depends = git
 	depends = gperf
