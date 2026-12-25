@@ -1,6 +1,6 @@
 # Maintainer: Neal Peng<vimlinux@proton.me>
 pkgname=cloudy-bin
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="Third-party NetEase Cloud Music desktop client"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ conflicts=('cloudy')
 options=(!strip !debug)
 source_x86_64=("https://github.com/nya-owo/cloudy/releases/download/v${pkgver}/cloudy-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("https://github.com/nya-owo/cloudy/releases/download/v${pkgver}/cloudy-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('2e8aa56ff182283c9f0a32a592ed40beff6bcc6181b707f9f601d43d8044cab0')
-sha256sums_aarch64=('e05e8e7de0e8593aac0a04b85f572bf695b324e7e5ac9f0299800891e50c0a27')
+sha256sums_x86_64=('87e8eb42daca2155b617819a43e5101c09b7f73fe90fde59e4a3d0c84b53ca1b')
+sha256sums_aarch64=('6a1dd3402b8abda043ff6ff1a53c3c15c763e7322200ac61ab29a08d95f87384')
 
 package() {
     install -Dm755 "${srcdir}/cloudy" "${pkgdir}/usr/bin/cloudy"
