@@ -6,7 +6,7 @@
 
 pkgname="stargate"
 pkgver="24.02.2"
-pkgrel=4
+pkgrel=5
 pkgdesc="A DAW, plugins and wave editor"
 arch=('i686' 'x86_64' 'aarch64')
 url="https://github.com/stargatedaw/stargate"
@@ -14,7 +14,8 @@ license=('GPL-3.0-only')
 depends=(
   'alsa-lib'
   'fftw'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glibc'
   'libsndfile'
   'portaudio'
