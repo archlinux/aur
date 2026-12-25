@@ -1,6 +1,6 @@
 # Maintainer: shreudi
 pkgname=matus-shell-git
-pkgver=r24.92d6101
+pkgver=r61.5c265e0
 pkgrel=1
 pkgdesc="Material 3 Expressive Quickshell desktop shell for Hyprland (git)"
 arch=('x86_64')
@@ -18,9 +18,7 @@ depends=(
   'cpupower'
   'ddcutil'
   'ffmpeg'
-  'fish'
   'fontconfig'
-  'foot'
   'git'
   'gnome-keyring'
   'gpu-screen-recorder'
@@ -49,7 +47,6 @@ depends=(
   'skwd-paper-bin'
   'slurp'
   'swappy'
-  'thunar'
   'trash-cli'
   'ttf-jetbrains-mono-nerd'
   'ttf-material-symbols-variable'
@@ -73,6 +70,10 @@ optdepends=(
   'python-materialyoucolor: Terminal color harmonization'
   'qtengine: Qt theming engine for Matugen'
   'kitty: Kitty terminal config in matus-dots'
+  'foot: Default terminal in matus-dots Hyprland bindings'
+  'fish: Default shell in matus-dots Foot config and Fish dotfiles'
+  'thunar: Default file manager in matus-dots Hyprland bindings'
+  'btop: System monitor in matus-dots Hyprland bindings'
   'yazi: Yazi theme in matus-dots'
   'fastfetch: Fastfetch config and greeting in matus-dots'
   'eza: Modern ls replacement used in Fish aliases'
@@ -101,7 +102,7 @@ build() {
   export CGO_ENABLED=0
   go -C backend build \
     -trimpath \
-    -ldflags="-s -w -X main.version=${pkgver}" \
+    -ldflags="-s -w -X main.version=${pkgver} -X main.commit=$(git rev-parse HEAD)" \
     -o bin/matus ./cmd/matus
 }
 
@@ -122,6 +123,8 @@ package() {
     "${pkgdir}/usr/share/fonts/matus/GoogleSansFlex.ttf"
   install -Dm644 quickshell/assets/fonts/TitanOne-Regular.ttf \
     "${pkgdir}/usr/share/fonts/matus/TitanOne-Regular.ttf"
+  install -Dm644 quickshell/assets/fonts/LucidPoster.ttf \
+    "${pkgdir}/usr/share/fonts/matus/LucidPoster.ttf"
 
   # License
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
