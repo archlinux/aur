@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=appmanager
 _app_id=com.github.AppManager
-pkgver=4.0.1
+pkgver=4.0.2
 pkgrel=1
 _zsync_rs_ver=0.3.0
 pkgdesc="MacOS style AppImage installer and management application"
@@ -18,6 +18,7 @@ depends=(
   'gtk4'
   'json-glib'
   'libadwaita'
+  'libgcc'
   'libgee'
   'libseccomp'
   'libsecret'
