@@ -15,7 +15,7 @@ _build1=8.20.0
 _build2=39006907675
 _long_ver="${pkgver%.*}-${_build1}-${_build2}"
 _cart="CART27FQ3_LIN_${pkgver}_TARBALL"
-pkgrel=2
+pkgrel=3
 pkgdesc='Omnissa Horizon Client - connect to Omnissa Horizon virtual desktop'
 arch=('x86_64')
 makedepends=('resvg' 'oxipng')
@@ -45,15 +45,16 @@ build() {
 	# remove duplicate libraries...
 	rm --force \
 		"Omnissa-Horizon-PCoIP-${_long_ver}.x64/usr/lib/omnissa/"lib*.so.*.*.*
-	# let's use system libstdc++ from gcc-libs...
+	# let's use system libstdc++...
 	rm --recursive --force \
 		"Omnissa-Horizon-PCoIP-${_long_ver}.x64/usr/lib/omnissa/gcc/"
 	# ... and even more system libraries.
 	rm --force \
-		"Omnissa-Horizon-PCoIP-${_long_ver}.x64/usr/lib/omnissa/lib"{'ffi.so','fuse.so.2','sigc-2.0.so'{,'.0'},'z.so.1'}
-	#    /\    Warning: Removing the mm-libraries (lib*mm.so.*) and openssl
-	#   /\7\   (libssl.so.* & libcrypto.so.*) causes segmentation faults...
-	#  /_()_\
+		"Omnissa-Horizon-PCoIP-${_long_ver}.x64/usr/lib/omnissa/lib"{'charset.so.1','ffi.so','fuse.so.2','iconv.so.2','sigc-2.0.so'{,'.0'},'xml2.so.16','z.so.1'}
+	#    /\    Warning: Removing these libraries causes causes segmentation faults...mm-libraries (lib*mm.so.*)
+	#   /\7\     * C++ binding (lib*mm.so.*)
+	#  /_()_\    * curl (libcurl.so.*)
+	#            * openssl (libssl.so.* & libcrypto.so.*)
 
 	# move common files into the client package...
 	mv "Omnissa-Horizon-scannerClient-${_long_ver}.x64/usr/lib/omnissa/horizon/scannerSerialPortCommon/" \
@@ -110,8 +111,53 @@ package_omnissa-horizon-client() {
 	          'vmware-horizon-smartcard'
 	          'vmware-horizon-teams-optimization'
 	          'vmware-horizon-tsdr')
-	depends=('binutils' 'expat' 'fuse2' 'gcc-libs' 'glib2' 'gtk3' 'libffi' 'libsigc++'
-	         'libxml2-legacy' 'libxss' 'libxtst' 'zlib')
+	# using bundled libraries for:
+	#  * atkmm
+	#  * cairomm
+	#  * curl
+	#  * glibmm
+	#  * gtkmm3
+	#  * openssl
+	#  * pangomm
+	#  * x264 (which comes with a different soname)
+	depends=('at-spi2-core' 'libatk-1.0.so' 'libatk-bridge-2.0.so' 'libatspi.so'
+	         'binutils'
+	         'cairo' 'libcairo-gobject.so'
+	         'expat' 'libexpat.so'
+	         'freetype2' 'libfreetype.so'
+	         'fuse2' #'libfuse.so'
+	         'gdk-pixbuf2' 'libgdk_pixbuf-2.0.so'
+	         'glib2' 'libglib-2.0.so' 'libgio-2.0.so' 'libgobject-2.0.so' 'libgmodule-2.0.so' 'libgthread-2.0.so'
+	         'glibc'
+	         'gst-plugins-base-libs' #'libgstbase-1.0.so'
+	         'gstreamer' #'libgstreamer-1.0.so'
+	         'gtk3' 'libgdk-3.so' 'libgtk-3.so'
+	         'harfbuzz' 'libharfbuzz.so'
+	         'libdrm' #'libdrm.so'
+	         'libgcc' 'libgcc_s.so'
+	         'libiconv' #'libiconv.so' 'libcharset.so'
+	         'libpng' 'libpng16.so'
+	         'libsigc++' 'libsigc-2.0.so'
+	         'libstdc++' 'libstdc++.so'
+	         'libx11' #'libX11.so' 'ibX11-xcb.so'
+	         'libxcb' #'libxcb.so' 'libxcb-dri3.so' 'libxcb-present.so'
+	         'libxcursor' #'libXcursor.so'
+	         'libxdamage' #'libXdamage.so'
+	         'libxext' #'libXext.so'
+	         'libxfixes' #'libXfixes.so'
+	         'libxi' #'libXi.so'
+	         'libxinerama' #'libXinerama.so'
+	         'libxkbfile' #'libxkbfile.so'
+	         'libxml2' 'libxml2.so'
+	         'libxrandr' #'libXrandr.so'
+	         'libxrender' #'libXrender.so'
+	         'libxtst' #'libXtst.so'
+	         'mesa' #'libgbm.so'
+	         'pango' 'libpango-1.0.so' 'libpangocairo-1.0.so' 'libpangoft2-1.0.so'
+	         'pixman' 'libpixman-1.so'
+	         'systemd-libs' 'libudev.so'
+	         'util-linux-libs' 'libuuid.so'
+	         'zlib' 'libz.so')
 	optdepends=('alsa-lib: audio support via alsa'
 	            'freerdp: RDP remote desktop connections'
 	            'libpulse: audio support via pulse sound server'
