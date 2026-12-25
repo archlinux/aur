@@ -1,6 +1,6 @@
 pkgbase = bigpdfeditor
 	pkgdesc = Editor de PDF enxuto para Linux: preencher formulários, reescrever parágrafos e salvar cópia (GTK4/libadwaita/PDFium embutido) — binário pronto, sem compilar
-	pkgver = 1.0.24
+	pkgver = 1.0.25
 	pkgrel = 1
 	url = https://github.com/eltonfabricio10/bigpdfeditor
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = bigpdfeditor
 	depends = adwaita-fonts
 	options = !strip
 	options = !debug
-	source = bigpdfeditor-1.0.24.tar.gz::https://github.com/eltonfabricio10/bigpdfeditor/releases/download/v1.0.24/bigpdfeditor-1.0.24-linux-x86_64.tar.gz
-	sha256sums = f3857c62dcc702b0462d0c0013b962afa07804e95134c1bc3459c28a919f74f8
+	source = bigpdfeditor-1.0.25.tar.gz::https://github.com/eltonfabricio10/bigpdfeditor/releases/download/v1.0.25/bigpdfeditor-1.0.25-linux-x86_64.tar.gz
+	sha256sums = de20fa34a48ce041e47f0cadadc766fb7ff34776c6a3ea14ebac75ab4ed592cc
 
 pkgname = bigpdfeditor
