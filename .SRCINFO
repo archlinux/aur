@@ -1,6 +1,6 @@
 pkgbase = swiftify
 	pkgdesc = A Spotify player for Wayland, in Material 3 after end4
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/swiftify-org/swiftify
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = swiftify
 	optdepends = ttf-material-symbols-variable-git: icon font, if not bundled
 	optdepends = xdg-desktop-portal: native file picker for cover photos
 	options = !lto
-	source = swiftify-0.26.0.tar.gz::https://github.com/swiftify-org/swiftify/archive/refs/tags/v0.26.0.tar.gz
-	sha256sums = 630eb54bc32a90d10e4d7ea98363baeffdbe0dc6dcb1bae0ab171f7c10dd37d5
+	source = swiftify-0.27.0.tar.gz::https://github.com/swiftify-org/swiftify/archive/refs/tags/v0.27.0.tar.gz
+	sha256sums = 221d20e641e1492dc1c3ba1f80694d1dba7fb2a9e1434ce872ce8a5b22bb8bbf
 
 pkgname = swiftify
