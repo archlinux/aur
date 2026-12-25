@@ -1,6 +1,6 @@
 pkgbase = python-dvc-data
 	pkgdesc = DVC’s data management subsystem
-	pkgver = 3.18.3
+	pkgver = 3.18.5
 	pkgrel = 1
 	url = https://github.com/iterative/dvc-data
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = python-dvc-data
 	depends = python-funcy
 	depends = python-pygtrie
 	depends = python-shortuuid
-	source = https://files.pythonhosted.org/packages/source/d/dvc-data/dvc_data-3.18.3.tar.gz
-	sha256sums = 61c8085a7c5b5e3ecaa86d63c3f22dc7c951a5dc55bd0a1bb5afa15377a25b1a
+	source = https://files.pythonhosted.org/packages/source/d/dvc-data/dvc_data-3.18.5.tar.gz
+	sha256sums = 591cf52e6feefb1a7a005e5cc5db474b1060527d81513335379ae0751b712321
 
 pkgname = python-dvc-data
