@@ -1,16 +1,14 @@
 pkgname=zaptide
 pkgver=1.0.0
-pkgrel=1
-pkgdesc="Native WhatsApp client built with GTK4 and libadwaita"
-arch=('x86_64' 'aarch64')
+pkgrel=2
+pkgdesc="Fast, native WhatsApp client in Rust, GTK4 and libadwaita"
+arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
 license=('MIT')
 depends=(
-  'alsa-lib'
   'bubblewrap'
   'cairo'
   'fontconfig'
-  'gcc-libs'
   'glib2'
   'glibc'
   'glycin'
@@ -20,6 +18,7 @@ depends=(
   'gstreamer'
   'gtk4>=4.14'
   'libadwaita>=1.10'
+  'libgcc'
   'libseccomp'
   'openssl'
   'pango'
@@ -33,7 +32,7 @@ optdepends=(
 )
 conflicts=('zaptide-bin' 'zaptide-git')
 options=('!debug' '!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('cb73712d79c072129d7256546e8ef6bdb3b518938e682bb6cd332146bd384e3e')
 
 prepare() {
