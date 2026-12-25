@@ -1,6 +1,6 @@
 pkgbase = mcpelauncher-linux
 	pkgdesc = Minecraft: Pocket Edition launcher for Linux
-	pkgver = 1.8.8
+	pkgver = 1.8.9
 	pkgrel = 1
 	url = https://github.com/minecraft-linux/mcpelauncher-manifest
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = mcpelauncher-linux
 	depends = glibc
 	optdepends = mcpelauncher-ui: GUI for Launcher
 	provides = mcpelauncher-client
-	source = git+https://github.com/minecraft-linux/mcpelauncher-manifest.git#tag=v1.8.8-qt6
+	source = git+https://github.com/minecraft-linux/mcpelauncher-manifest.git#tag=v1.8.9-qt6
 	source = git+https://github.com/minecraft-linux/android-support-headers.git
 	source = git+https://github.com/minecraft-linux/arg-parser.git
 	source = git+https://github.com/minecraft-linux/base64.git
@@ -56,7 +56,7 @@ pkgbase = mcpelauncher-linux
 	source = git+https://github.com/MCMrARM/axml-parser.git
 	source = git+https://github.com/minecraft-linux/mcpelauncher-apkinfo.git
 	source = git+https://github.com/minecraft-linux/android_core
-	sha256sums = cbf607f1029d7f1324242a6fe9207bcac88480507f276997dbe98ea7fd99327c
+	sha256sums = c925f9670c8e5bb7de9cfbb58b67f86f9da3c1ab5eef284c52212a045eb97b2c
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
