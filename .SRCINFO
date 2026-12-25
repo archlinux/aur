@@ -4,6 +4,7 @@ pkgbase = clustercheck
 	pkgrel = 1
 	url = https://github.com/mrtoadie/go-clustercheck
 	arch = x86_64
+	groups = kube-tools
 	license = MIT
 	provides = clustercheck
 	conflicts = clustercheck

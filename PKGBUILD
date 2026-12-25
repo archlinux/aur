@@ -1,3 +1,6 @@
+# Maintainer: MrToadie <toadie.linux@proton.me>
+# Upstream: https://github.com/mrtoadie/go-clustercheck
+
 pkgname=clustercheck
 pkgver=0.5.0
 pkgrel=1
@@ -5,6 +8,8 @@ pkgdesc="Kubernetes production-readiness audit as a single static Go binary"
 arch=('x86_64')
 url="https://github.com/mrtoadie/go-clustercheck"
 license=('MIT')
+groups=('kube-tools')
+keywords=('audit' 'cli' 'golang' 'homelab' 'kubernetes')
 provides=('clustercheck')
 conflicts=('clustercheck')
 source=("clustercheck-${pkgver}::https://github.com/mrtoadie/go-clustercheck/releases/download/v${pkgver}/clustercheck-linux-amd64")
