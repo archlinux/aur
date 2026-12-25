@@ -18,6 +18,10 @@ pkgbase = bakajiten-git
 	options = !lto
 	options = !debug
 	source = git+https://github.com/bakatrouble/bakajiten.git
+	source = bakajiten.desktop
+	source = bakajiten.svg
 	sha256sums = SKIP
+	sha256sums = 9b72ae1ccfbd0ee3b648eeb074c3a446e11ad22619d7fbe75d1ecd331225d87d
+	sha256sums = 9cb0b503253c7c9a2e98eb956d1944e01cd4c7ff5d52993b7b7d80b09e0b0d43
 
 pkgname = bakajiten-git

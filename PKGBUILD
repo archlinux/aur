@@ -12,8 +12,12 @@ makedepends=('git' 'rust')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!lto' '!debug')
-source=("git+$url.git")
-sha256sums=('SKIP')
+source=("git+$url.git"
+        "$_pkgname.desktop"
+        "$_pkgname.svg")
+sha256sums=('SKIP'
+            '9b72ae1ccfbd0ee3b648eeb074c3a446e11ad22619d7fbe75d1ecd331225d87d'
+            '9cb0b503253c7c9a2e98eb956d1944e01cd4c7ff5d52993b7b7d80b09e0b0d43')
 
 pkgver() {
   cd "$_pkgname"
@@ -37,9 +41,9 @@ build() {
 }
 
 package() {
-  cd "$_pkgname"
   install -Dm755 "$srcdir/target/release/bakajiten-iced" "$pkgdir/usr/bin/$_pkgname"
-  install -Dm644 frontends/iced/packaging/archlinux/bakajiten.desktop "$pkgdir/usr/share/applications/$_pkgname.desktop"
-  install -Dm644 frontends/iced/packaging/archlinux/bakajiten.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_pkgname.svg"
+  install -Dm644 "$srcdir/$_pkgname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  install -Dm644 "$srcdir/$_pkgname.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_pkgname.svg"
+  cd "$_pkgname"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
