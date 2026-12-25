@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=probex-insight-bin
-_tagname=0.3.5
+_tagname=0.3.6
 pkgver=${_tagname//-/_}
 pkgrel=1
 pkgdesc="Embedded ELF Debugger Workbench (HPMicro RISC-V)"
@@ -32,7 +32,7 @@ install=
 _pkgname=ProbeX.Insight
 source=("${_pkgname}_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb"
         "${pkgname}-LICENSE::https://raw.githubusercontent.com/probex-embedded/probex-insight/v${pkgver}/LICENSE")
-sha256sums=('3b7f156458a50c0ced6454e046ceafecdfe451c36c3f1a96251f0211dd19306c'
+sha256sums=('233ca187e112f442b5bbd2139f50d37f8e209be7edaf40903a12221415e93d1d'
             'c683824eec980705bf952b9771ae0966846fc439d8fcb69636ce8708ac023747')
 noextract=("${_pkgname}_${pkgver}_amd64.deb")
 

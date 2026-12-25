@@ -1,6 +1,6 @@
 pkgbase = probex-insight-bin
 	pkgdesc = Embedded ELF Debugger Workbench (HPMicro RISC-V)
-	pkgver = 0.3.5
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://github.com/probex-embedded/probex-insight
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = probex-insight-bin
 	optdepends = probex-host-tools: Rust host tools for ProbeX USB probes - Desktop, CLI, GDB server, MCP server and shared debug runtime
 	provides = probex-insight
 	conflicts = probex-insight
-	noextract = ProbeX.Insight_0.3.5_amd64.deb
+	noextract = ProbeX.Insight_0.3.6_amd64.deb
 	options = !debug
 	options = !strip
-	source = ProbeX.Insight_0.3.5_amd64.deb::https://github.com/probex-embedded/probex-insight/releases/download/v0.3.5/ProbeX.Insight_0.3.5_amd64.deb
-	source = probex-insight-bin-LICENSE::https://raw.githubusercontent.com/probex-embedded/probex-insight/v0.3.5/LICENSE
-	sha256sums = 3b7f156458a50c0ced6454e046ceafecdfe451c36c3f1a96251f0211dd19306c
+	source = ProbeX.Insight_0.3.6_amd64.deb::https://github.com/probex-embedded/probex-insight/releases/download/v0.3.6/ProbeX.Insight_0.3.6_amd64.deb
+	source = probex-insight-bin-LICENSE::https://raw.githubusercontent.com/probex-embedded/probex-insight/v0.3.6/LICENSE
+	sha256sums = 233ca187e112f442b5bbd2139f50d37f8e209be7edaf40903a12221415e93d1d
 	sha256sums = c683824eec980705bf952b9771ae0966846fc439d8fcb69636ce8708ac023747
 
 pkgname = probex-insight-bin
