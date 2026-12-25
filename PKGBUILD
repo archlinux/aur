@@ -1,4 +1,6 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
+# Set SWIFTIFY_LOCAL_VIDEO=ON to enable local video playback via Qt Multimedia.
+_local_video="${SWIFTIFY_LOCAL_VIDEO:-OFF}"
 pkgname=swiftify-git
 pkgver=0.27.0.r0.gbf9fffb
 pkgrel=1
@@ -18,6 +20,9 @@ depends=(
     'qt6-websockets'
     'qtkeychain-qt6'
 )
+if [[ "$_local_video" == "ON" || "$_local_video" == "1" ]]; then
+    depends+=('qt6-multimedia')
+fi
 makedepends=(
     'cmake'
     'git'
@@ -42,7 +47,11 @@ pkgver() {
 }
 
 build() {
-    cmake -B build -S "${pkgname}" -G Ninja         -DCMAKE_BUILD_TYPE=Release         -DCMAKE_INSTALL_PREFIX=/usr         -DBUILD_TESTING=OFF
+    cmake -B build -S "${pkgname}" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_TESTING=OFF \
+        -DSWIFTIFY_LOCAL_VIDEO="$_local_video"
     cmake --build build
 }
 
