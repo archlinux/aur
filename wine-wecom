@@ -1,0 +1,104 @@
+#!/bin/bash
+# Start WeCom. The first start creates the Windows prefix.
+set -euo pipefail
+
+lib=${WINE_WECOM_LIB:-/opt/wine-wecom}
+data=${XDG_DATA_HOME:-$HOME/.local/share}/wine-wecom
+prefix=$data/prefix
+wine=$lib/wine/bin/wine
+server=$lib/wine/bin/wineserver
+
+unset LC_ALL WINEARCH WINELOADER WINEDLLPATH WINESERVERSOCKET
+# WeCom takes its language and its ANSI code page from the locale.
+if grep -qix 'zh_CN\.utf-\?8' <<< "$(locale -a)"; then
+  export LANG=zh_CN.UTF-8 LC_CTYPE=zh_CN.UTF-8 LC_MESSAGES=zh_CN.UTF-8
+fi
+export WINEPREFIX=$prefix WINESERVER=$server WINEDEBUG=${WINEDEBUG:--all}
+
+create_prefix() {
+  rm -rf "$prefix.new"
+  WINEPREFIX=$prefix.new "$wine" wineboot --init
+  WINEPREFIX=$prefix.new "$server" -w
+  mv "$prefix.new" "$prefix"
+}
+
+# Bring the prefix in line with the installed package and the desktop. Needs an idle prefix.
+prepare_prefix() {
+  # Empty overrides keep Wine from offering to download Mono and Gecko.
+  local -x WINEDLLOVERRIDES='mscoree,mshtml,winemenubuilder.exe='
+  local client dpi settings tencent updated wanted
+  [ -e "$prefix" ] || create_prefix
+  # Wine ends the line with CR LF.
+  updated=$(tr -d '\r\n' < "$prefix/.update-timestamp")
+  if [ "$updated" != "$(stat -c %Y "$lib/wine/share/wine/wine.inf")" ]; then
+    "$wine" wineboot --update
+    rm -f "$prefix/.wine-wecom"  # the update resets some of our settings
+  fi
+  dpi=$(xrdb -query | sed -n 's/^Xft\.dpi:[[:space:]]*\([0-9]*\).*/\1/p') || dpi=
+  client=$(basename "$lib"/app/[0-9]*.*)
+  settings=$(sed "s/@DPI@/$(printf %08x "${dpi:-96}")/; s/@CLIENT@/$client/" "$lib/settings.reg")
+  wanted=$({ echo "$settings"; cat "$lib"/dlls/*/*.dll; } | sha256sum)
+  if [ "$(cat "$prefix/.wine-wecom" 2>/dev/null)" != "$wanted" ]; then
+    # reg reads UTF-16 reliably; anything else depends on the code page.
+    { printf '\377\376'; iconv -f utf-8 -t utf-16le <<< "$settings"; } > "$prefix/settings.reg"
+    "$wine" reg import "$prefix/settings.reg"
+    "$server" -w
+    cp --remove-destination "$lib"/dlls/x86/*.dll "$prefix/drive_c/windows/syswow64/"
+    cp --remove-destination "$lib"/dlls/x64/*.dll "$prefix/drive_c/windows/system32/"
+    echo "$wanted" > "$prefix/.wine-wecom"
+  fi
+  ln -sfnT "$lib/app" "$prefix/drive_c/Program Files (x86)/WXWork"
+  tencent="$prefix/drive_c/users/$(id -un)/AppData/Roaming/Tencent"
+  mkdir -p "$tencent/WXWork" "$tencent/WeMail/WeMailBak"
+  ln -sfnT "$lib/mailbak" "$tencent/WeMail/WeMailBak/Base"
+  # WeCom downloads new versions into this directory (900 MB) but cannot install them here; the package does that.
+  [ -e "$tencent/WXWork/upgrade" ] || touch "$tencent/WXWork/upgrade"
+  "$server" -w
+}
+
+set_environment() {
+  # Our shim (screen sharing, window corners) links libX11; Wine's private build of it has to be the one that is loaded.
+  export LD_PRELOAD="$lib/libwecomshare.so:$lib/wine/lib/libX11.so.6"
+  export WINEDLLOVERRIDES='winemenubuilder.exe='
+  # FreeType draws Source Han Sans too thin at small sizes.
+  export FREETYPE_PROPERTIES='cff:no-stem-darkening=0'
+  export XENVIRONMENT=$lib/xresources
+  # Switches of the patched Wine: which WeCom windows belong together and how they are shown.
+  export WINE_IME_WINDOWLESS_CLASS=WeWorkWindow
+  export WINE_NATIVE_FILE_DIALOGS=1 WINE_NATIVE_FILE_MANAGER=1
+  export WINE_X11_OWNED_FRAME=1
+  export WINE_X11_FRAME_ATTACHED_CLASSES='PerryShadowWnd;TitleBarWindow'
+  export WINE_X11_FRAME_DECORATION_CLASSES=PerryShadowWnd
+  export WINE_X11_FRAME_CAPTION_CLASSES=TitleBarWindow
+  export WINE_X11_OVERLAY_CLASSES='SnapshotWnd;WXworkWindow - SnapshotToolbarWindow'
+  export WINE_X11_CENTER_CLASSES=wwmapp.exe:Qt5158QWindowIcon
+  export WINE_X11_CENTER_ANCHOR_CLASSES=WeWorkWindow
+  export WINE_X11_CAPTURE_MENU_CLASSES=Qt5158QWindowPopupSaveBits
+  export WINE_DWM_DISABLE_COMPOSITION_EXE=wwmapp.exe
+  export WINE_WECOM_FIRST_PRESENT_ARGB=1 WINE_X11_FIXED_TRANSIENT_UTILITY=1
+  export WECOM_SHARED_CEF_IMAGE=1 WECOM_SHARED_PE_IMAGE=1
+}
+
+mkdir -p "$data"
+chmod 700 "$data"
+exec 8> "$data/session.lock" 9> "$data/setup.lock"
+flock 9  # one start at a time
+command=("$wine" 'C:\Program Files (x86)\WXWork\WXWork.exe' --disable-features=TSFImeSupport "$@")
+
+if ! flock -n 8; then
+  # Already running: the second instance hands over to the first one.
+  set_environment
+  exec 8>&- 9>&-
+  exec "${command[@]}"
+fi
+
+prepare_prefix 8>&- 9>&-
+set_environment
+if [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
+  systemctl --user restart wecom-share.service || echo 'Screen sharing is not available.' >&2
+fi
+"$wine" explorer.exe /desktop "${command[@]:1}" 8>&- 9>&- &
+exec 9>&-
+wait $! || true
+# Keeps session.lock until the last Windows process has gone.
+"$server" -w

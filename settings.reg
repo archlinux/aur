@@ -1,0 +1,96 @@
+Windows Registry Editor Version 5.00
+
+; The launcher fills in @DPI@ and @CLIENT@.
+
+[HKEY_CURRENT_USER\Software\Wine\Drivers]
+"Graphics"="x11"
+
+[HKEY_CURRENT_USER\Software\Wine\X11 Driver]
+"TrackDesktopDpi"=dword:00000000
+
+; Wine prefers its own versions of these even over a copy next to the program, unless told otherwise.
+[HKEY_CURRENT_USER\Software\Wine\DllOverrides]
+"*concrt140"="native,builtin"
+"*d3dcompiler_47"="native,builtin"
+"*msvcp140"="native,builtin"
+"*msvcp140_1"="native,builtin"
+"*msvcp140_2"="native,builtin"
+"*msvcp140_atomic_wait"="native,builtin"
+"*msvcp140_codecvt_ids"="native,builtin"
+"*riched20"="native,builtin"
+"*ucrtbase"="native,builtin"
+"*vccorlib140"="native,builtin"
+"*vcomp140"="native,builtin"
+"*vcruntime140"="native,builtin"
+"*vcruntime140_1"="native,builtin"
+"*vcruntime140_threads"="native,builtin"
+
+[HKEY_CURRENT_USER\Software\Tencent\WXWork]
+"Version"="@CLIENT@"
+"WeMeetDir"="C:\\Program Files (x86)\\WXWork\\@CLIENT@\\WeMeet"
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\WeMail.exe]
+"dpiAwareness"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\FlutterPlugins.exe]
+"dpiAwareness"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\wwmapp.exe]
+"wineInitialThreadDpiAwareness"=dword:00000003
+
+[HKEY_CURRENT_USER\Software\Wine\Fonts]
+"LogPixels"=dword:@DPI@
+
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"LogPixels"=dword:@DPI@
+"FontSmoothing"="2"
+"FontSmoothingType"=dword:00000001
+"FontSmoothingGamma"=dword:000003e8
+"FontSmoothingOrientation"=dword:00000001
+
+; The UI and the chat input use Source Han Sans; pages and WeCom Docs keep the fonts a document asks for.
+; The hex values are the list "AA Page Song", "Source Han Sans CN". GDI (chat input) skips a target that is a
+; replacement itself and takes sans, DirectWrite (pages) accepts it and takes serif. Wine reads the names in
+; alphabetical order, so the helper name has to sort before the names that use it.
+[HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements]
+"Microsoft YaHei"="Source Han Sans CN"
+"Microsoft YaHei UI"="Source Han Sans CN"
+"微软雅黑"="Source Han Sans CN"
+"微软雅黑 UI"="Source Han Sans CN"
+"SimHei"="Source Han Sans CN"
+"黑体"="Source Han Sans CN"
+"Arial Unicode MS"="Source Han Sans CN"
+"DengXian"="Source Han Sans CN"
+"等线"="Source Han Sans CN"
+"AA Page Song"="Source Han Serif CN"
+"SimSun"=hex(7):41,00,41,00,20,00,50,00,61,00,67,00,65,00,20,00,53,00,6f,00,6e,00,67,00,00,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"NSimSun"=hex(7):41,00,41,00,20,00,50,00,61,00,67,00,65,00,20,00,53,00,6f,00,6e,00,67,00,00,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"宋体"=hex(7):41,00,41,00,20,00,50,00,61,00,67,00,65,00,20,00,53,00,6f,00,6e,00,67,00,00,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"新宋体"=hex(7):41,00,41,00,20,00,50,00,61,00,67,00,65,00,20,00,53,00,6f,00,6e,00,67,00,00,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+; Free fonts with the same widths, for systems without Microsoft's. Wine ignores these lines when the real font exists.
+"Arial"="Liberation Sans"
+"Times New Roman"="Liberation Serif"
+"Courier New"="Liberation Mono"
+"Calibri"="Carlito"
+"Consolas"="Liberation Mono"
+"Cascadia Code Regular"="Liberation Mono"
+
+; Where GDI takes Chinese from when a Latin font is asked for, for example Courier New in code messages.
+; The value is the list with the one entry "SourceHanSansCN-Regular.otf,Source Han Sans CN"; Wine compares the file name, too.
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontLink\SystemLink]
+"Arial"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Calibri"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Carlito"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Consolas"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Courier New"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Liberation Mono"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Liberation Sans"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Liberation Serif"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Microsoft Sans Serif"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Tahoma"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Times New Roman"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+"Verdana"=hex(7):53,00,6f,00,75,00,72,00,63,00,65,00,48,00,61,00,6e,00,53,00,61,00,6e,00,73,00,43,00,4e,00,2d,00,52,00,65,00,67,00,75,00,6c,00,61,00,72,00,2e,00,6f,00,74,00,66,00,2c,00,53,00,6f,00,75,00,72,00,63,00,65,00,20,00,48,00,61,00,6e,00,20,00,53,00,61,00,6e,00,73,00,20,00,43,00,4e,00,00,00,00,00
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"MS Shell Dlg"="Source Han Sans CN"
+"MS Shell Dlg 2"="Source Han Sans CN"

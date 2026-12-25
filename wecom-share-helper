@@ -1,0 +1,276 @@
+#!/usr/bin/python3 -I
+"""Publish portal/PipeWire screen frames for the wecom-share shim.
+
+Idle until the shim stamps request_ns in the shared file, then opens a ScreenCast portal
+session (the desktop only asks when no restore token is stored) and closes it once the
+reads stop. --fake serves test patterns instead of the real screen. --forget drops the token.
+"""
+import ctypes, mmap, os, sys, time
+import gi
+gi.require_version("Gst", "1.0")
+gi.require_version("GstVideo", "1.0")
+from gi.repository import Gio, GLib, Gst, GstVideo
+
+MAGIC, MAX_STREAMS = 0x57435332, 8
+SHM_SIZE = 512 << 20  # sparse tmpfs file, only touched pages cost memory
+IDLE, STARTING, STREAMING, DENIED = range(4)
+IDLE_NS = 5_000_000_000
+ASK_NS = 120_000_000_000  # WeCom stops reading while the user picks a screen, so keep the dialog open longer
+FPS = 20
+FAKE = "--fake" in sys.argv
+SHM = os.path.join(os.environ["XDG_RUNTIME_DIR"], "wecom-share.shm")
+TOKEN = os.path.expanduser("~/.local/state/wecom-share/restore-token")
+PORTAL, PATH = "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop"
+
+
+KWIN, SCRIPT = "org.kde.KWin", "wecom-share-cursor"
+CURSOR_JS = """let last = "";
+const t = new QTimer();
+t.interval = 33;
+t.timeout.connect(() => {
+    const p = workspace.cursorPos, x = Math.round(p.x), y = Math.round(p.y);
+    if (last !== x + "," + y) { last = x + "," + y; callDBus("%s", "/cursor", "local.wecomshare", "Move", x, y); }
+});
+t.start();
+"""
+CURSOR_XML = """<node><interface name="local.wecomshare"><method name="Move">
+<arg type="i" direction="in"/><arg type="i" direction="in"/></method></interface></node>"""
+
+
+class Stream(ctypes.Structure):
+    _fields_ = [("x", ctypes.c_int32), ("y", ctypes.c_int32), ("w", ctypes.c_int32), ("h", ctypes.c_int32),
+                ("front", ctypes.c_uint32), ("pad", ctypes.c_uint32), ("off", ctypes.c_uint64 * 2)]
+
+
+class Header(ctypes.Structure):
+    _fields_ = [("magic", ctypes.c_uint32), ("helper_pid", ctypes.c_uint32), ("state", ctypes.c_uint32),
+                ("nstreams", ctypes.c_uint32), ("request_ns", ctypes.c_uint64), ("cursor_x", ctypes.c_int32),
+                ("cursor_y", ctypes.c_int32), ("cursor_valid", ctypes.c_int32), ("pad", ctypes.c_uint32),
+                ("s", Stream * MAX_STREAMS)]
+
+
+# gst_buffer_extract straight into the shared file; PyGObject's map() would copy every frame twice.
+extract = ctypes.CDLL("libgstreamer-1.0.so.0").gst_buffer_extract
+extract.argtypes, extract.restype = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t], ctypes.c_size_t
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+class Helper:
+    def __init__(self):
+        fd = os.open(SHM, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
+        os.ftruncate(fd, SHM_SIZE)
+        self.map = mmap.mmap(fd, SHM_SIZE)
+        os.close(fd)
+        self.base = ctypes.addressof(ctypes.c_char.from_buffer(self.map))
+        self.hdr = Header.from_buffer(self.map)
+        self.hdr.request_ns = 0
+        self.reset(IDLE)
+        self.hdr.helper_pid, self.hdr.magic = os.getpid(), MAGIC
+        self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+        self.pipelines, self.session, self.subs, self.serial, self.next_off = [], None, [], 0, 4096
+        self.has_kwin = self.bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                                           "NameHasOwner", GLib.Variant("(s)", (KWIN,)), None, 0, -1, None).unpack()[0]
+        self.bus.register_object("/cursor", Gio.DBusNodeInfo.new_for_xml(CURSOR_XML).interfaces[0], self.on_cursor)
+        self.kwin("unloadScript", GLib.Variant("(s)", (SCRIPT,)))  # left over from a crash
+        GLib.timeout_add(50, self.tick)
+
+    def reset(self, state):
+        self.hdr.state = state
+        self.hdr.nstreams = 0
+        ctypes.memset(self.hdr.s, 0, ctypes.sizeof(self.hdr.s))  # a stale entry would alias another stream's buffer
+        self.next_off = 4096
+        self.map.madvise(mmap.MADV_REMOVE, 4096, SHM_SIZE - 4096)  # do not keep screen contents around
+
+    # --- cursor: the portal can embed it in the frames, but WeCom always draws its own on top, so
+    # leave it out of the frames and let the shim give WeCom the real position. Without KWin there is
+    # no position source: embed it and accept WeCom's extra, stale cursor --------------------
+    def kwin(self, method, args, path="/Scripting", iface="org.kde.kwin.Scripting"):
+        if not self.has_kwin:
+            return None
+        try:
+            return self.bus.call_sync(KWIN, path, iface, method, args, None, 0, 2000, None)
+        except GLib.Error as e:
+            log(f"KWin {method}: {e.message}")
+
+    def track_cursor(self):
+        js = os.path.join(os.environ["XDG_RUNTIME_DIR"], "wecom-share-cursor.js")
+        with open(js, "w") as f:
+            f.write(CURSOR_JS % self.bus.get_unique_name())
+        r = self.kwin("loadScript", GLib.Variant("(ss)", (js, SCRIPT)))
+        if r and r.unpack()[0] >= 0:
+            self.kwin("run", None, f"/Scripting/Script{r.unpack()[0]}", "org.kde.kwin.Script")
+
+    def on_cursor(self, _c, _s, _p, _i, _m, params, invocation):
+        self.hdr.cursor_x, self.hdr.cursor_y = params.unpack()
+        self.hdr.cursor_valid = 1
+        invocation.return_value(None)
+
+    def tick(self):
+        asking = self.hdr.state == STARTING and not self.pipelines
+        wanted = self.hdr.request_ns and time.monotonic_ns() - self.hdr.request_ns < (ASK_NS if asking else IDLE_NS)
+        if wanted and self.hdr.state == IDLE:
+            self.hdr.state = STARTING
+            log("capture requested")
+            try:
+                self.start_fake() if FAKE else self.start_portal()
+            except GLib.Error as e:
+                self.stop(DENIED, e.message)
+        elif not wanted and self.hdr.state != IDLE:
+            self.stop(IDLE, "no more reads")
+        return True
+
+    def stop(self, state, why):
+        log("stop:", why)
+        self.reset(state)
+        self.hdr.cursor_valid = 0
+        self.kwin("unloadScript", GLib.Variant("(s)", (SCRIPT,)))
+        for p in self.pipelines:
+            p.set_state(Gst.State.NULL)
+        self.pipelines = []
+        for s in self.subs:
+            self.bus.signal_unsubscribe(s)
+        self.subs = []
+        if self.session:
+            self.bus.call(PORTAL, self.session, "org.freedesktop.portal.Session", "Close", None, None, 0, -1, None, None)
+            self.session = None
+
+    # --- frames ---------------------------------------------------------------------------
+    def add_stream(self, source, x, y):
+        i = len(self.pipelines)
+        if i >= MAX_STREAMS:
+            return
+        p = Gst.parse_launch(f"{source} ! videoconvert ! video/x-raw,format=BGRx ! "
+                             "appsink name=sink emit-signals=true sync=false max-buffers=1 drop=true")
+        self.pipelines.append(p)
+        p.get_by_name("sink").connect("new-sample", self.on_sample, i, x, y, p)
+        bus = p.get_bus()
+        bus.add_signal_watch()
+        bus.connect("message::error", lambda _b, m: self.stop(DENIED, " ".join(map(str, m.parse_error()))))
+        bus.connect("message::eos", lambda *_: self.stop(DENIED, "stream ended"))
+        p.set_state(Gst.State.PLAYING)
+
+    def on_sample(self, sink, i, x, y, pipeline):  # GStreamer streaming thread
+        sample = sink.emit("pull-sample")
+        buf, info = sample.get_buffer(), GstVideo.VideoInfo.new_from_caps(sample.get_caps())
+        GLib.idle_add(self.publish, buf, info.width, info.height, i, x, y, pipeline)
+        return Gst.FlowReturn.OK
+
+    def publish(self, buf, w, h, i, x, y, pipeline):
+        if pipeline not in self.pipelines:
+            return False
+        st = self.hdr.s[i]
+        if (st.w, st.h) != (w, h):
+            size = (w * h * 4 + 4095) & ~4095
+            if self.next_off + 2 * size > SHM_SIZE:
+                self.stop(DENIED, "frame too large")
+                return False
+            st.x, st.y, st.w, st.h, st.front = x, y, w, h, 0
+            st.off[0], st.off[1] = self.next_off, self.next_off + size
+            self.next_off += 2 * size
+            log(f"stream {i}: {w}x{h} at {x},{y}")
+        meta = GstVideo.buffer_get_video_meta(buf)
+        stride = meta.stride[0] if meta else w * 4
+        back = 1 - st.front
+        dst = self.base + st.off[back]
+        if stride == w * 4:
+            extract(hash(buf), 0, dst, w * h * 4)
+        else:
+            for r in range(h):
+                extract(hash(buf), r * stride, dst + r * w * 4, w * 4)
+        st.front = back
+        if self.hdr.state == STARTING:
+            self.hdr.nstreams = len(self.pipelines)
+            if all(self.hdr.s[k].w for k in range(len(self.pipelines))):
+                self.hdr.state = STREAMING
+            else:  # a sleeping monitor may never send a frame; do not let it block the others
+                GLib.timeout_add(500, self.go_live, self.pipelines)
+        return False
+
+    def go_live(self, pipelines):
+        if pipelines is self.pipelines and self.hdr.state == STARTING:
+            self.hdr.state = STREAMING
+        return False
+
+    def start_fake(self):
+        self.add_stream("videotestsrc is-live=true ! video/x-raw,width=1920,height=1080,framerate=20/1", 0, 0)
+        self.add_stream("videotestsrc is-live=true pattern=ball background-color=0xff204080 ! "
+                        "video/x-raw,width=1920,height=1080,framerate=20/1", 1920, 0)
+
+    # --- portal ---------------------------------------------------------------------------
+    def request(self, method, sig, args, opts, then):
+        self.serial += 1
+        token = f"wecomshare{os.getpid()}_{self.serial}"
+        path = f"{PATH}/request/{self.bus.get_unique_name()[1:].replace('.', '_')}/{token}"
+
+        def on_response(_c, _s, _p, _i, _n, params):
+            code, res = params.unpack()
+            if self.hdr.state != STARTING:
+                return
+            if code:
+                self.stop(DENIED, f"{method} refused ({code})")
+                return
+            try:
+                then(res)
+            except GLib.Error as e:
+                self.stop(DENIED, e.message)
+
+        self.subs.append(self.bus.signal_subscribe(PORTAL, "org.freedesktop.portal.Request", "Response", path,
+                                                   None, Gio.DBusSignalFlags.NONE, on_response))
+        opts["handle_token"] = GLib.Variant("s", token)
+        self.bus.call_sync(PORTAL, PATH, "org.freedesktop.portal.ScreenCast", method,
+                           GLib.Variant(f"({sig}a{{sv}})", (*args, opts)), None, 0, -1, None)
+
+    def start_portal(self):
+        self.request("CreateSession", "", (), {"session_handle_token": GLib.Variant("s", f"wecomshare{os.getpid()}")},
+                     self.on_session)
+
+    def on_session(self, res):
+        self.session = res["session_handle"]
+        self.subs.append(self.bus.signal_subscribe(
+            PORTAL, "org.freedesktop.portal.Session", "Closed", self.session, None, 0,
+            lambda *_: self.stop(DENIED, "session closed by the desktop")))
+        opts = {"types": GLib.Variant("u", 1), "multiple": GLib.Variant("b", True),   # monitors, several at once
+                "cursor_mode": GLib.Variant("u", 1 if self.has_kwin else 2),                  # hidden or embedded
+                "persist_mode": GLib.Variant("u", 2)}                                         # until revoked
+        try:
+            with open(TOKEN) as f:
+                opts["restore_token"] = GLib.Variant("s", f.read().strip())
+        except FileNotFoundError:
+            pass
+        self.request("SelectSources", "o", (self.session,), opts, lambda _r: self.request(
+            "Start", "os", (self.session, ""), {}, self.on_start))
+
+    def on_start(self, res):
+        self.track_cursor()
+        if res.get("restore_token"):
+            os.makedirs(os.path.dirname(TOKEN), mode=0o700, exist_ok=True)
+            with open(os.open(TOKEN, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+                f.write(res["restore_token"])
+        log("streams:", res["streams"])
+        for node, props in res["streams"]:
+            # One remote per stream: two pipewiresrc on dup()s of one socket corrupt each other's protocol.
+            reply, fds = self.bus.call_with_unix_fd_list_sync(
+                PORTAL, PATH, "org.freedesktop.portal.ScreenCast", "OpenPipeWireRemote",
+                GLib.Variant("(oa{sv})", (self.session, {})), None, 0, -1, None, None)
+            fd = fds.get(reply.unpack()[0])
+            # TODO(tech-debt): portal positions are logical and match X coordinates only while the Xwayland
+            # scale is 1, see docs/plans/2026-12-23-wayland-screen-share.md
+            x, y = props.get("position", (0, 0))
+            # "path" is deprecated, but portals older than version 6 do not report the serial target-object needs.
+            serial = props.get("pipewire-serial")
+            target = f"target-object={serial}" if serial else f"path={node}"
+            self.add_stream(f"pipewiresrc fd={fd} {target} always-copy=true do-timestamp=true ! "
+                            f"video/x-raw,max-framerate={FPS}/1", x, y)
+
+
+if __name__ == "__main__":
+    if "--forget" in sys.argv:
+        if os.path.exists(TOKEN):
+            os.unlink(TOKEN)
+        sys.exit()
+    Gst.init(None)
+    Helper()
+    GLib.MainLoop().run()

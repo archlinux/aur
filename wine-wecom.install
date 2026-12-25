@@ -1,0 +1,6 @@
+post_install() {
+    cat <<'EOF'
+:: WeCom 5 uses the chat history in ~/Documents/WXWork, like older versions. Back that directory up before the
+   first start: older versions may not be able to read it afterwards.
+EOF
+}

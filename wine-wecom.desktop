@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WeCom
+Name[zh_CN]=企业微信
+Comment=Messages, meetings and documents for work
+Exec=wine-wecom
+Icon=wine-wecom
+StartupWMClass=wxwork.exe
+Categories=Network;InstantMessaging;

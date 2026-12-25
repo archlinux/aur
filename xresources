@@ -1,0 +1,3 @@
+! Loaded through XENVIRONMENT, so it applies to WeCom only. Wine prefers this over fontconfig and the registry.
+Xft.antialias: 1
+Xft.rgba: rgb
