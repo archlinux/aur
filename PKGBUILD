@@ -1,7 +1,7 @@
 # Maintainer: t0ggl <t0ggl@proton.me>
 
 pkgname=dictate-linux
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Local, real-time push-to-talk dictation for Linux Wayland'
 arch=('x86_64')
@@ -34,7 +34,7 @@ optdepends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('639390d6db98fae3fb3fbd794bb5a9f6b58fd167750484c33223b88e4a9a6d7b')
+sha256sums=('7b80fc7db44be2dab98bbf045d3c87bcdecced19ee89281e2522de96474059f1')
 options=('!lto')
 
 prepare() {
@@ -75,4 +75,6 @@ package() {
     "${pkgdir}/usr/share/doc/${pkgname}/config.example.toml"
   install -Dm644 "README.md" \
     "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 "LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
