@@ -5,14 +5,14 @@
 _name=cytopia
 pkgname="${_name}-git"
 pkgver=r2871.c70bbce3
-pkgrel=1
+pkgrel=2
 pkgdesc='A city building simulation game'
 arch=('x86_64')
 url='https://www.cytopia.net/'
 license=('GPL-3.0-only')
 provides=("${_name}")
 conflicts=("${_name}")
-depends=('gcc-libs' 'glibc' 'libnoise' 'sdl2' 'sdl2_image' 'sdl2_ttf' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'libnoise' 'sdl2' 'sdl2_image' 'sdl2_ttf' 'zlib')
 makedepends=('git' 'cmake')
 
 source=('git+https://github.com/CytopiaTeam/Cytopia.git')

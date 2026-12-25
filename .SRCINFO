@@ -1,14 +1,15 @@
 pkgbase = cytopia-git
 	pkgdesc = A city building simulation game
 	pkgver = r2871.c70bbce3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.cytopia.net/
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = git
 	makedepends = cmake
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libnoise
 	depends = sdl2
 	depends = sdl2_image
