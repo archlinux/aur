@@ -1,7 +1,7 @@
 # Maintainer: t0ggl <t0ggl@proton.me>
 
 pkgname=dictate-linux
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Local, real-time push-to-talk dictation for Linux Wayland'
 arch=('x86_64')
@@ -34,7 +34,7 @@ optdepends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('59d967d6d78d403698f4b441bd59681f06de49bdb00c39a79d510a4a9d3e2792')
+sha256sums=('1fbbed8944f0214a4ea70526a094eafb2571cb5abfa16ecf968cdb5cb304d30a')
 options=('!lto')
 
 prepare() {
