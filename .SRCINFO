@@ -1,6 +1,6 @@
 pkgbase = finamp-git
 	pkgdesc = An open source Jellyfin music player
-	pkgver = 5030.903b0cfe
+	pkgver = 5787.eae4bf5d
 	pkgrel = 1
 	url = https://github.com/finamp-app/finamp
 	arch = x86_64

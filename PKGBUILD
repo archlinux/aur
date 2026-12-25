@@ -5,7 +5,7 @@ export FVM_CACHE_PATH
 
 _pkgname=finamp
 pkgname=finamp-git
-pkgver=5030.903b0cfe
+pkgver=5787.eae4bf5d
 pkgrel=1
 pkgdesc="An open source Jellyfin music player"
 arch=("x86_64" "aarch64")
