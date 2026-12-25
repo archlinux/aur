@@ -2,12 +2,12 @@
 pkgname=opencode-quota
 _npmname=@slkiser/opencode-quota
 pkgver=6.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenCode plugin for quota & token usage tracking with zero context window pollution"
 arch=('x86_64')
 url="https://github.com/slkiser/opencode-quota"
 license=('MIT')
-depends=('gcc-libs' 'nodejs' 'opencode')
+depends=('nodejs' 'opencode')
 makedepends=('npm')
 options=('!debug')
 install=$pkgname.install
