@@ -1,19 +1,19 @@
 # Maintainer: neomoth <admin@neomoth.dev>
 pkgname=ss14-starlight-launcher-bin
-pkgver=2.3.5
+pkgver=3.0.3
 pkgrel=1
 pkgdesc="Starlight Launcher for Space Station 14"
 arch=('x86_64')
 url="https://github.com/ss14Starlight/Starlight.Launcher"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm')
+depends=('icu' 'fontconfig' 'libx11' 'libice' 'libsm')
 provides=('starlight-launcher')
 conflicts=('starlight-launcher')
 options=('!strip' '!debug')
 source=("Starlight.Launcher-linux-x64-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/Starlight.Launcher-linux-x64-${pkgver}.tar.gz"
         "starlight-launcher-${pkgver}.png::https://raw.githubusercontent.com/ss14Starlight/Starlight.Launcher/v${pkgver}/PublishFiles/icon.png")
 noextract=("Starlight.Launcher-linux-x64-${pkgver}.tar.gz")
-sha256sums=('5f6f5d06def7171e8900a3d81f5363316e45db9649f07cb216a35fbea33a25c1'
+sha256sums=('ab9d59b9d37288b673ad8c676f8be21746a7095a2805a56314170bcde23aca1b'
             '1c11bfa0cd5484c807ec2f8f0a2658e4c5383566d5050d8b6fc4ddec5a925471')
 
 package() {
@@ -41,5 +41,8 @@ Icon=starlight-launcher
 Terminal=false
 Categories=Game;
 MimeType=x-scheme-handler/starlight;x-scheme-handler/ss14;x-scheme-handler/ss14s;
+Keywords=game;gaming;launcher;multiplayer;ss14;
+SingleMainWindow=true
+StartupWMClass=Starlight.Launcher
 DESKTOP
 }
