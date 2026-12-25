@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=zsh-patina
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc='A blazingly fast Zsh syntax highlighter'
 url='https://github.com/michel-kraemer/zsh-patina'
@@ -13,7 +13,7 @@ makedepends=(git cargo clang)
 license=('MIT')
 
 source=("git+$url.git#tag=$pkgver")
-b2sums=('0920ac846e41f5011658a8d1c5f2c49df31ce42fc9c9ca1fc092fa6181d6011f4ea19de9ded47883d0c8637f47c87680a42685b079957cc6fde88558df154928')
+b2sums=('b8c3cf405afebeac2473307c26835e51d694e25fd8107e082a7b82b762823bb386eb5c15e904cb874d7be96bf17caf35ffac8a13ad47a573c9876fb426af5894')
 
 prepare() {
 	cd "$pkgname"
@@ -27,7 +27,7 @@ build() {
 
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	cargo build --frozen --profile release-lto
+	CC=clang CXX=clang++ cargo build --frozen --profile release-lto --bins --tests
 	"./target/release-lto/$pkgname" completion > "_$pkgname"
 }
 
