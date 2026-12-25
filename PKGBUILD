@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=shutr-git
-pkgver=1.0.1.r0.g71e8a4e
+pkgver=1.1.0.r0.gc9bb768
 pkgrel=1
 pkgdesc='Fast screenshot tool for Hyprland'
 arch=('x86_64')
@@ -10,10 +10,13 @@ depends=('glibc' 'hyprland' 'libgcc')
 makedepends=('cargo' 'git')
 provides=('shutr')
 conflicts=('shutr')
-# freezr has the code shared with pickr. Cargo expects it next to shutr.
+# freezr has the code shared with pickr, and confr the code for the config files.
+# Cargo expects both next to shutr.
 source=("shutr::git+$url.git"
-        "freezr::git+${url%/*}/freezr.git")
+        "freezr::git+${url%/*}/freezr.git"
+        "confr::git+${url%/*}/confr.git")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
