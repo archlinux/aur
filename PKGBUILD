@@ -4,7 +4,7 @@
 # Contributor: Mr. Outis <mroutis@protonmail.com>
 
 pkgname=dvc
-pkgver=3.67.1
+pkgver=3.68.0
 pkgrel=1
 pkgdesc='Open-source version control system for data science projects'
 arch=(any)
@@ -62,7 +62,7 @@ makedepends=(python-{build,installer,wheel}
              python-setuptools-scm)
 _archive=("$pkgname-$pkgver")
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_archive.tar.gz")
-sha256sums=('0a941016a10ac8c99b5342e5a964c9bff29c191f7b3539ff3e04910d828f82ab')
+sha256sums=('0adbec0ab6d6bf1fb4cd4bdabd96191d3b5aa7d2805b385953cefa35fadd2631')
 
 prepare() {
 	cd "$_archive"

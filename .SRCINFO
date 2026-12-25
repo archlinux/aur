@@ -1,6 +1,6 @@
 pkgbase = dvc
 	pkgdesc = Open-source version control system for data science projects
-	pkgver = 3.67.1
+	pkgver = 3.68.0
 	pkgrel = 1
 	url = https://github.com/iterative/dvc
 	arch = any
@@ -56,7 +56,7 @@ pkgbase = dvc
 	optdepends = python-pyarrow: support for HDFS remote
 	optdepends = python-pydrive: support for GDrive
 	optdepends = python-s3fs: support for AWS S3 remote
-	source = https://files.pythonhosted.org/packages/source/d/dvc/dvc-3.67.1.tar.gz
-	sha256sums = 0a941016a10ac8c99b5342e5a964c9bff29c191f7b3539ff3e04910d828f82ab
+	source = https://files.pythonhosted.org/packages/source/d/dvc/dvc-3.68.0.tar.gz
+	sha256sums = 0adbec0ab6d6bf1fb4cd4bdabd96191d3b5aa7d2805b385953cefa35fadd2631
 
 pkgname = dvc
