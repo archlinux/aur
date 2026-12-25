@@ -1,11 +1,11 @@
 pkgname=bobby-bin
 pkgver=51.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="View SQLite databases (binary release)"
 arch=('x86_64')
 url="https://github.com/hbons/Bobby"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glib2' 'glibc' 'gtk4' 'libadwaita' 'pango')
+depends=('glib2' 'glibc' 'gtk4' 'libadwaita' 'libgcc' 'pango')
 provides=("bobby=${pkgver}")
 conflicts=('bobby' 'bobby-git')
 # Upstream links SQLite statically into Bobby. It cannot use a separate shared library.
@@ -33,5 +33,7 @@ package() {
   install -Dm755 app/files/bin/bobby "${pkgdir}/usr/bin/bobby"
   install -d "${pkgdir}/usr/share"
   cp -r app/files/share/{applications,icons,metainfo} "${pkgdir}/usr/share/"
+  rm "${pkgdir}/usr/share/applications/mimeinfo.cache" \
+    "${pkgdir}/usr/share/icons/hicolor/icon-theme.cache"
   install -Dm644 app/files/share/glib-2.0/schemas/*.gschema.xml -t "${pkgdir}/usr/share/glib-2.0/schemas/"
 }
