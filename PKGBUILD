@@ -1,13 +1,12 @@
 pkgname=neodisk-bin
 pkgver=2.91.0
-pkgrel=2
-pkgdesc="Disk space visualizer with treemap and sunburst views (upstream binary)"
+pkgrel=3
+pkgdesc="Read-only treemap and sunburst disk space visualizer (binary release)"
 arch=('x86_64')
 url="https://github.com/tkslucas/Neodisk"
 license=('GPL-3.0-or-later')
 depends=(
   'cairo'
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
@@ -15,6 +14,8 @@ depends=(
   'gtk4>=4.14'
   'harfbuzz'
   'libadwaita>=1.5'
+  'libgcc'
+  'libstdc++'
   'pango'
   'vulkan-icd-loader'
   'zstd'
@@ -24,7 +25,7 @@ provides=("neodisk=${pkgver}")
 conflicts=('neodisk' 'neodisk-git')
 options=('!debug' '!strip')
 source=(
-  "LICENSE-${pkgver}::https://raw.githubusercontent.com/tkslucas/Neodisk/v${pkgver}/LICENSE"
+  "https://raw.githubusercontent.com/tkslucas/Neodisk/v${pkgver}/LICENSE"
   "${url}/releases/download/v${pkgver}/neodisk-${pkgver}-linux-x86_64.tar.gz"
 )
 sha256sums=('49f51e89dd0718b6df57c50b4148336512ab72905b14bd17334b4aaf4e60322f'
@@ -56,5 +57,5 @@ package() {
   install -Dm755 bin/neodisk "${pkgdir}/usr/bin/neodisk"
   install -d "${pkgdir}/usr/share"
   cp -a share/. "${pkgdir}/usr/share/"
-  install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
