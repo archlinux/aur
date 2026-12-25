@@ -3,12 +3,12 @@
 _name=kquickimageeditor
 pkgname=kquickimageeditor5
 pkgver=0.3.0
-pkgrel=4
+pkgrel=5
 pkgdesc='QML image editing components (Qt5)'
 license=(LGPL-2.1-or-later)
 arch=(x86_64)
 url='https://invent.kde.org/libraries/kquickimageeditor'
-depends=(gcc-libs
+depends=(libstdc++
          glibc
          kirigami2
          qt5-base
