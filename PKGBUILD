@@ -1,15 +1,29 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=dosbox-openglide-svn
-pkgver=0.74.3.r4473
+pkgver=0.74.3.r4494
 pkgrel=1
 pkgdesc='DOS emulator for running DOS games (with openglide 3D, svn version)'
 arch=('x86_64')
 url='https://www.dosbox.com/'
-license=('GPL')
-depends=('sdl_net' 'zlib' 'sdl_sound' 'libgl' 'libpng' 'alsa-lib' 'gcc-libs' 'glu'
-         'openglide-git')
-makedepends=('subversion' 'mesa-libgl')
+license=('GPL-2.0-or-later')
+depends=(
+    'alsa-lib'
+    'glibc'
+    'glu'
+    'libgcc'
+    'libgl'
+    'libpng'
+    'libstdc++'
+    'libx11'
+    'openglide-git'
+    'sdl_net'
+    'sdl_sound'
+    'sdl12-compat'
+    'zlib')
+makedepends=(
+    'mesa'
+    'subversion')
 provides=('dosbox' 'dosbox-openglide' 'dosbox-svn')
 conflicts=('dosbox')
 source=('dosbox'::'svn+https://svn.code.sf.net/p/dosbox/code-0/dosbox/trunk'
@@ -41,7 +55,9 @@ pkgver() {
 
 build() {
     cd dosbox
-    ./configure --prefix='/usr' --sysconfdir='/etc/dosbox'
+    ./configure \
+        --prefix='/usr' \
+        --sysconfdir='/etc/dosbox'
     make
 }
 
