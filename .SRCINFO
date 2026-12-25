@@ -15,6 +15,7 @@ pkgbase = finamp-git
 	makedepends = xz
 	depends = gtk3
 	depends = pango
+	depends = libmpv.so
 	provides = finamp
 	conflicts = finamp
 	source = finamp::git+https://github.com/finamp-app/finamp.git#branch=redesign
