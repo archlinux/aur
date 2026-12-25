@@ -14,7 +14,7 @@
 # 4. makepkg -si
 
 pkgname=config-tools-for-imx
-pkgver=26.09
+pkgver=26.12
 pkgrel=1
 pkgdesc="NXP i.MX pin, DDR, SerDes, TEE and System Manager configuration tools"
 arch=('x86_64')
@@ -34,7 +34,7 @@ _deb="${pkgname}-${pkgver}-${_debrel}_amd64.deb"
 
 source=("local://${_bin}")
 noextract=("${_bin}")
-b2sums=('5c6bcf9c01ed3ac39ed228eede4c6f76720ead342695549f27ea38ad605d575320fcf4774b6979b4db3ce7fc9aa3170f31ba71fd1fb734a40311d57ef4007991')
+b2sums=('5ab0e54a648d573e2dd6b931f9367ba572b795a3b7ff76438f18d25cc68b9ce46770d1d651c10da08342c0ed639a59184feef88df6d5bd3573d72ef3ac177ea9')
 
 prepare() {
 	sh "${_bin}" --noexec --keep --nox11 --target "${srcdir}/extracted"
@@ -51,7 +51,10 @@ package() {
 
 	# Bundled SPSDK CLI shebangs still point at NXP's Jenkins build host (Not affecting GUI App)
 	find "${pkgdir}/opt/nxp/${_installdir}/bin/python3/bin" -maxdepth 1 -type f \
-		-exec sed -i "s|#!/home/build/jenkins/workspace/config_build_python_package_linux/python3/bin/python|#!/opt/nxp/${_installdir}/bin/python3/bin/python|" {} +
+		-exec sed -i "1s|^#!/home/build/jenkins/workspace/[^/]*/python3/bin/python|#!/opt/nxp/${_installdir}/bin/python3/bin/python|" {} +
+
+	# Bundled Python only searches dist-packages
+	ln -s site-packages "${pkgdir}/opt/nxp/${_installdir}/bin/python3/lib/python3.13/dist-packages"
 
 	install -Dm644 "usr/share/applications/com.nxp.${pkgname}-${pkgver}.desktop" \
 		-t "${pkgdir}/usr/share/applications/"

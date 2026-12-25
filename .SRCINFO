@@ -1,6 +1,6 @@
 pkgbase = config-tools-for-imx
 	pkgdesc = NXP i.MX pin, DDR, SerDes, TEE and System Manager configuration tools
-	pkgver = 26.09
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://www.nxp.com/design/design-center/software/development-software/config-tools-for-i-mx-applications-processors:CONFIG-TOOLS-IMX
 	install = config-tools-for-imx.install
@@ -21,10 +21,10 @@ pkgbase = config-tools-for-imx
 	depends = libxrender
 	depends = libxtst
 	optdepends = webkit2gtk-4.1: embedded browser views (documentation, online update site)
-	noextract = config-tools-for-imx-26.09-1_amd64.deb.bin
+	noextract = config-tools-for-imx-26.12-1_amd64.deb.bin
 	options = !strip
 	options = !debug
-	source = local://config-tools-for-imx-26.09-1_amd64.deb.bin
-	b2sums = 5c6bcf9c01ed3ac39ed228eede4c6f76720ead342695549f27ea38ad605d575320fcf4774b6979b4db3ce7fc9aa3170f31ba71fd1fb734a40311d57ef4007991
+	source = local://config-tools-for-imx-26.12-1_amd64.deb.bin
+	b2sums = 5ab0e54a648d573e2dd6b931f9367ba572b795a3b7ff76438f18d25cc68b9ce46770d1d651c10da08342c0ed639a59184feef88df6d5bd3573d72ef3ac177ea9
 
 pkgname = config-tools-for-imx
