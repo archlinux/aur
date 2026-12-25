@@ -1,14 +1,15 @@
 # Maintainer: Fardad Hamvar <fardad.hamvar.dev@gmail.com>
 pkgname=my-perfect-zsh
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
-pkgdesc='Bootstrap installer for the My Perfect ZSH configuration'
+pkgdesc='Fast, private, reversible Zsh configuration installer'
 arch=('any')
-url='https://github.com/GFardad/my-perfect-zsh'
+url='https://gfardad.github.io/my-perfect-zsh/'
 license=('MIT')
 depends=('bash' 'git' 'zsh')
+optdepends=('atuin: fuzzy shell history' 'zoxide: smarter directory navigation' 'fzf: fuzzy finder')
 source=("my-perfect-zsh" "LICENSE")
-sha256sums=('2f887f700fa92157251ed099e8bcd5060c7d379a56a6395a8c5e3fbd7c2535b4' '2b7169f1b8f4b6755ac94cc2c8379fb00501e6ed320c2433e43d0f1cf340901d')
+sha256sums=('cf4dc8af108afe2e4f7b839ccb5bf56a125439753be3f5cc8bfd9eaf088b25e1' '2b7169f1b8f4b6755ac94cc2c8379fb00501e6ed320c2433e43d0f1cf340901d')
 
 package() {
   install -Dm755 "$srcdir/my-perfect-zsh" "$pkgdir/usr/bin/my-perfect-zsh"
