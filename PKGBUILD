@@ -2,7 +2,7 @@
 
 _pkgname=rune-player
 pkgname=$_pkgname-git
-pkgver=2.0.0.alpha.20.r12.gf2b5f0f
+pkgver=2.0.0.alpha.29.r90.gc048311
 pkgrel=1
 pkgdesc='The player that blends classic design with modern technology'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,6 @@ depends=(
 	'cairo'
 	'dbus'
 	'fontconfig'
-	'gcc-libs'
 	'gdk-pixbuf2'
 	'glib2'
 	'glibc'
@@ -27,7 +26,9 @@ depends=(
 	'libayatana-indicator'
 	'libdbusmenu-glib'
 	'libepoxy'
+	'libgcc'
 	'libnotify'
+	'libstdc++'
 	'openssl'
 	'pango'
 	'zlib'
