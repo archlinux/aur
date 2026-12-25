@@ -1,0 +1,7 @@
+/bakajiten-*
+/*.desktop
+/*.svg
+/LICENSE-*
+/src
+/pkg
+*.zst
