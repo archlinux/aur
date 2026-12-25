@@ -4,12 +4,12 @@
 
 pkgname=mdbook-epub
 pkgver=0.5.4
-pkgrel=1
+pkgrel=2
 pkgdesc="An experimental mdbook backend for creating EPUB documents."
 url="https://github.com/Michael-F-Bryan/mdbook-epub"
 arch=(x86_64)
 license=(MPL-2.0)
-depends=(gcc-libs)
+depends=(glibc libgcc)
 makedepends=(cargo)
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
