@@ -2,7 +2,7 @@
 # Generated-maintenance note: scripts/aur_update.py updates pkgver, source and sha256sums.
 
 pkgname='m3u-tv-bin'
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Cross-platform TV front-end player for the M3U Editor app'
 arch=('x86_64')
@@ -19,8 +19,8 @@ provides=('m3u-tv')
 conflicts=('m3u-tv')
 options=('!strip')
 
-source=('m3u-tv-1.4.0-linux.zip::https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux.zip')
-sha256sums=('fb3869b0e42eb14ebbc3baaf9f0ea7952df60ea9d0ce1a266fa3d6417c0ef662')
+source=('m3u-tv-1.5.0-linux.zip::https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux.zip')
+sha256sums=('d2ccc72e74dd698824cee2d14358204f04cb334e92354d01caf7037e5b8de286')
 
 package() {
   install -dm755 "$pkgdir/opt/m3u-tv"
