@@ -1,13 +1,16 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=cs-crypto-git
-pkgver=1.0.2.r0.g01eefa3
+pkgver=1.1.1.r0.g16a0976
 pkgrel=1
 pkgdesc='C++ interface for calling existing cryptography libraries (git version)'
 arch=('x86_64')
 url='https://www.copperspice.com/'
 license=('BSD-2-Clause')
-makedepends=('git' 'cmake' 'catch2-v2')
+makedepends=(
+    'catch2-v2'
+    'cmake'
+    'git')
 provides=('cs-crypto')
 conflicts=('cs-crypto')
 source=('git+https://github.com/copperspice/cs_crypto.git')
@@ -22,7 +25,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DBUILD_TESTS:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
