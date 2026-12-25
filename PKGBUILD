@@ -1,5 +1,5 @@
 pkgname=trackr-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='GTK4 reader for Linux and open source news, with AI translation and summaries (prebuilt)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=("trackr=$pkgver")
 conflicts=('trackr')
 options=('!debug' '!strip')
 source=("$url/releases/download/v$pkgver/trackr-$pkgver-x86_64.tar.gz")
-sha256sums=('9fceaf2c8e2422be8d2fcaee927333741cb56a27e5e648e34323d69ea235e533')
+sha256sums=('dac3404a1621855bf7bd35518a0458c176ead503fc0b7fc515ef434390ccca7e')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/usr" "$pkgdir/"

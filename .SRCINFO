@@ -1,6 +1,6 @@
 pkgbase = trackr-bin
 	pkgdesc = GTK4 reader for Linux and open source news, with AI translation and summaries (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/kristyancarvalho/trackr
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = trackr-bin
 	depends = graphene
 	depends = hicolor-icon-theme
 	optdepends = trackr-server: run the server on this computer
-	provides = trackr=0.2.0
+	provides = trackr=0.3.0
 	conflicts = trackr
 	options = !debug
 	options = !strip
-	source = https://github.com/kristyancarvalho/trackr/releases/download/v0.2.0/trackr-0.2.0-x86_64.tar.gz
-	sha256sums = 9fceaf2c8e2422be8d2fcaee927333741cb56a27e5e648e34323d69ea235e533
+	source = https://github.com/kristyancarvalho/trackr/releases/download/v0.3.0/trackr-0.3.0-x86_64.tar.gz
+	sha256sums = dac3404a1621855bf7bd35518a0458c176ead503fc0b7fc515ef434390ccca7e
 
 pkgname = trackr-bin
