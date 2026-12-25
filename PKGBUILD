@@ -1,5 +1,5 @@
 pkgname=mingw-w64-proj
-pkgver=9.9.0
+pkgver=9.9.1
 pkgrel=1
 arch=('any')
 pkgdesc="Cartographic Projections library (mingw-w64)"
@@ -9,7 +9,7 @@ options=('!strip' '!buildflags' 'staticlibs')
 license=('MIT')
 url="https://proj.org/"
 source=("https://github.com/OSGeo/PROJ/releases/download/${pkgver}/proj-${pkgver}.tar.gz")
-sha256sums=('791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3')
+sha256sums=('26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
