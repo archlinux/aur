@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + /etc/ssl/certs trust from Conduit 1.2.5 amd64 deb, resolved against core+extra 2026-12-25
 pkgname=hermes-conduit-desktop
 pkgver=1.2.5
-pkgrel=2
+pkgrel=3
 pkgdesc="Desktop client for Hermes Agent"
 arch=('x86_64')
 url="https://hermesconduit.app/desktop/"
@@ -50,6 +50,7 @@ optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without on
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
+            'speech-dispatcher: speech synthesis daemon for Conduit computer voice text-to-speech (window.speechSynthesis)'
             'upower: org.freedesktop.UPower battery status and power-save state'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'wireplumber: PipeWire session and policy manager for voice and audio devices'
