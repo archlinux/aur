@@ -7,7 +7,7 @@ pkgver=r738.6d6670a
 pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
-url="https://github.com/tpaau/chilen"
+url="https://github.com/Chilen-dev/chilen"
 license=('GPL-3.0-or-later')
 depends=(
   wayland
@@ -23,7 +23,7 @@ makedepends=(
 )
 provides=("chilen-git=$pkgver")
 conflicts=("chilen-git")
-source=(git+https://github.com/tpaau/chilen.git)
+source=("git+${url}.git")
 b2sums=(SKIP)
 
 prepare() {
