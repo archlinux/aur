@@ -1,15 +1,16 @@
 pkgbase = brother-dcpt830dw
-	pkgdesc = LPR and CUPS driver for Brother DCP-T830DW
+	pkgdesc = LPR and CUPS driver for the Brother DCP-T830DW
 	pkgver = 3.6.3
-	pkgrel = 0
+	pkgrel = 0.1
 	url = https://support.brother.com/g/b/producttop.aspx?c=ae&lang=en&prod=dcpt830dw_all
 	arch = x86_64
 	license = custom:Brother
 	license = GPL
 	depends = cups
-	depends = gcc-libs
 	depends = ghostscript
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = perl
 	optdepends = brscan5: SANE scanner driver support
 	optdepends = brscan-skey: scan-key support from the device panel
