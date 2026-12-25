@@ -3,7 +3,7 @@
 
 pkgname=gsd-browser-bin
 _pkgname=gsd-browser
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Browser automation CLI powered by Chrome DevTools Protocol — 92 commands for navigation, interaction and inspection (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -21,12 +21,10 @@ source=(
 )
 source_x86_64=("$_pkgname-$pkgver-x86_64::https://github.com/open-gsd/$_pkgname/releases/download/v$pkgver/$_pkgname-linux-x64")
 source_aarch64=("$_pkgname-$pkgver-aarch64::https://github.com/open-gsd/$_pkgname/releases/download/v$pkgver/$_pkgname-linux-arm64")
-sha256sums=(
-  '36b8eb7531081aec963f5cd5ee719d3d47c3167acba6e1a8a59b7443463fe7d0'
-  '75192538785779e73e7d2cfa31a99f2d888d117e6327bc6f842ad019f83392f8'
-)
-sha256sums_x86_64=('5489cb000fe140378739d6585b4e45d53bbe4cdcc5c50c398ca080ba5d0feb76')
-sha256sums_aarch64=('1c0df91cc3cab131f0d2e24fab4dbbf0b916eb2e331661d82ade00949d9ebd20')
+sha256sums=('36b8eb7531081aec963f5cd5ee719d3d47c3167acba6e1a8a59b7443463fe7d0'
+            '75192538785779e73e7d2cfa31a99f2d888d117e6327bc6f842ad019f83392f8')
+sha256sums_x86_64=('2c2acb10c6891e54aba3a90001297363da0fc98c27be75d0c5e5d9a863200ab4')
+sha256sums_aarch64=('dba761dbdb60aba80190af9e1dafb0a002f73ed6ed362913e808cdf1ed324fc9')
 
 package() {
   install -Dm755 "$srcdir/$_pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/gsd-browser"
