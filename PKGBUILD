@@ -3,14 +3,15 @@
 _pkgbase=gplugin
 pkgbase="$_pkgbase-hg"
 pkgname=("$_pkgbase-hg" "$_pkgbase-docs-hg")
-pkgver=2062.fc666beab11d
+pkgver=2079.830a50fb13ff
 pkgdesc="GObject based library that implements a reusable plugin system"
 pkgrel=1
 arch=('i686' 'x86_64' 'armv7h')
 url="https://keep.imfreedom.org/gplugin/gplugin/"
 license=('LGPL-2.0-or-later')
-makedepends=('mercurial' 'meson' 'gobject-introspection' 'gtk3' 'perl-glib-object-introspection'
-             'python-gobject' 'lua-lgi' 'libxslt' 'help2man' 'vala' 'gi-docgen' 'gtk4')
+makedepends=('mercurial' 'meson' 'gobject-introspection' 'perl-glib-object-introspection'
+             'python-gobject' 'lua54' 'lua54-lgi' 'libxslt' 'help2man' 'vala' 'gi-docgen' 'gtk4'
+             'birb-hg' 'glib2-devel')
 source=("$_pkgbase::hg+https://keep.imfreedom.org/gplugin/gplugin#branch=default")
 sha256sums=('SKIP')
 
@@ -36,10 +37,9 @@ _pick() {
 }
 
 package_gplugin-hg() {
-  depends=('glib2' 'gtk4' 'lua')
-  optdepends=('gtk3: for GTK+ support'
-            'python-gobject: for Python support'
-            'lua53-lgi: for Lua support'
+  depends=('glib2' 'gtk4' 'lua54' 'birb-hg')
+  optdepends=('python-gobject: for Python support'
+            'lua54-lgi: for Lua support'
             'glib-perl: for perl support')
   conflicts=('gplugin')
   provides=('gplugin')
