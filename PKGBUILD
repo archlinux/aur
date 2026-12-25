@@ -1,17 +1,17 @@
 pkgname=aether
-pkgver=5.1.0
+pkgver=5.2.0
 pkgrel=1
 pkgdesc='Create desktop themes from wallpapers for Omarchy 4.5 and later'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/aether'
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3')
+depends=('webkitgtk-6.0' 'gtk4')
 source=("aether-${pkgver}.tar.gz::https://github.com/omacom/aether/archive/refs/tags/v${pkgver}.tar.gz")
 source_x86_64=("aether-linux-amd64-${pkgver}::https://github.com/omacom/aether/releases/download/v${pkgver}/aether-linux-amd64")
 source_aarch64=("aether-linux-arm64-${pkgver}::https://github.com/omacom/aether/releases/download/v${pkgver}/aether-linux-arm64")
-sha256sums=('56c39f07d02e37a6193ad62f2113723406e3da108173676543cc7d33c46d1740')
-sha256sums_x86_64=('5d6177da0c80ee8705721edd5234cced60b4ab5a1cdf6365a679887c16b09be5')
-sha256sums_aarch64=('573e677741f5610ff7caa082bedb9198620bbf25a7ea715ce6fdd86b622ff773')
+sha256sums=('73196287d215244c02f452726d1b13b301081cada8779850f4a77be5c187c84c')
+sha256sums_x86_64=('aa3fa6d7cceb8832b1ba408543eb81640a5609e8e23afb418a3c2417e3b77d9b')
+sha256sums_aarch64=('2a7f5f6a74c7ec450e279899de6720caeea5916070fb6d4df640aac68d1b9b42')
 noextract=("aether-linux-amd64-${pkgver}" "aether-linux-arm64-${pkgver}")
 
 package() {
