@@ -7,7 +7,7 @@ pkgdesc="订阅网页、RSS和Podcast，具备急速的阅读体验，"
 arch=(x86_64 aarch64)
 url="http://irreader.fatecore.com/"
 license=('PRIVATE')
-depends=(electron44 bash gcc-libs glibc)
+depends=(electron44 bash glibc libstdc++ libgcc)
 makedepends=(asar npm)
 options=(!emptydirs)
 source=("https://download.fatecore.com/irreader/irreader-$pkgver.zip"
@@ -22,6 +22,10 @@ sha256sums_x86_64=('6d1f7a95e5aca90db1fd6a2839380a021d5ee23d46f2d7c520ded094da81
                    'e1bc73859d215361ae18af3faf4c246a25b52aa782317c890dea2c0fda123437')
 sha256sums_aarch64=('0f112c63a74bebdffce298792c264b3af4b85d7fe1975a4bca1227438f531dbb'
                     '61d1d092cb2fdad28eaf786ab950955cef5fe37a137f9cbd88c867ee56553b52')
+
+
+DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -e https://irreader.fatecore.com/ -o %o %u'
+          "${DLAGENTS[@]}")
 
 prepare() {
 	rm *.gz
