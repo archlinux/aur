@@ -9,16 +9,18 @@ arch=('i868' 'x86_64')
 license=("LGPL2")
 url="https://keep.imfreedom.org/gplugin/gplugin"
 pkgdesc="A GObject based library that implements a reusable plugin system"
-depends=("gtk3" "gtk4" "glib-perl" "lua" "python")
+depends=("gtk3" "gtk4" "glib-perl" "lua54" "python")
 makedepends=("meson"
              "mercurial"
              "gcc"
+             "glib2-devel"
              "gobject-introspection"
              "pkg-config"
              "help2man"
              "gettext"
              "gi-docgen"
-             "lua-lgi"
+             "lua54"
+             "lua54-lgi"
              "perl-glib-object-introspection"
              "python-gobject"
              "vala")
@@ -42,7 +44,7 @@ build() {
 }
 
 package_gplugin() {
-  depends=("gtk3" "gtk4" "glib-perl" "lua" "python")
+  depends=("gtk3" "gtk4" "glib-perl" "lua54" "python")
   DESTDIR="$pkgdir" ninja -C build install
 
   cd "$pkgdir"
