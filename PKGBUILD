@@ -2,10 +2,10 @@
 
 pkgname='gui.for.singbox-bin'
 _pkgname='GUI.for.SingBox'
-_v1_asset='GUI.for.SingBox-linux-amd64-v1.zip'
-_v3_asset='GUI.for.SingBox-linux-amd64.zip'
-pkgver='1.29.0'
-pkgrel=3
+_v1_asset='GUI.for.SingBox-linux-amd64.zip'
+_v3_asset=''
+pkgver='1.30.0'
+pkgrel=1
 pkgdesc='GUI for SingBox (Desktop optimized with user-space data isolation)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/GUI-for-Cores/${_pkgname}"
@@ -36,13 +36,12 @@ if [[ -n ${_v3_asset} ]]; then
     noextract+=("${_pkgname}-${pkgver}-v3.zip")
 fi
 
-sha256sums=('08257d0d21c76a56e48e38105460927293a452ddc6b0b62db401bf5b5b9b7adf'
+sha256sums=('096b09d73fef38d3330306ad9220eb3bceac542bb2ecd01dafd3731426cbe194'
             'f37797cfcab15a7e2a30fae168f5d09ec6196c27c0aa6e6e227636345592f16a'
             'fea47ff434d0dcb92973181e8b8db93c1e3339db1cf7f3db44c7e81e6e1ccf53'
             'ae0754a61b396da843ea6dc4738f4d5e3f8b423e8ffec66e5265a5c1f4286004')
-sha256sums_x86_64=('ea4bf0d00afd1dd8fc7c5e58c790f7485a61580ba335a975cf504d121f184ca6'
-                   '0bbee2b6daeba6a1c3fa5440a65445f2562e06071f012d28040ca8467b804b7f')
-sha256sums_aarch64=('99087d104856d9464641199a3b2e30183295465eda3dfb44701cdaa20fa857de')
+sha256sums_x86_64=('c6caf93a2471364daf7981e2cfa58a13d1d85865e96c8388bb022646a1d4793f')
+sha256sums_aarch64=('fdc273218347d049c1242cd622e2b9f7e6b4bb9cf2229cd8ad5e99eb86531c16')
 
 package() {
     local binary="${pkgdir}/usr/lib/gui-for-singbox/${_pkgname}" archive
