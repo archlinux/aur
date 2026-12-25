@@ -1,5 +1,6 @@
-# Maintainer: Grey Christoforo <first name at last name dot net>
-# Maintainer: Adrian Insaurralde <adrianinsaval at gmail dot com>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Grey Christoforo <first name at last name dot net>
+# Contributor: Adrian Insaurralde <adrianinsaval at gmail dot com>
 
 pkgname=freecad-git
 pkgver=1.2.0.47101.g07de249ec7
@@ -7,7 +8,7 @@ pkgrel=1
 pkgdesc='A general purpose 3D CAD modeler - git checkout'
 arch=('x86_64')
 url='https://www.freecad.org/'
-license=('LGPL')
+license=('LGPL-2.1-or-later')
 depends=(
 boost-libs
 coin
