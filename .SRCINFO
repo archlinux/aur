@@ -1,0 +1,35 @@
+pkgbase = angrysearch-bin
+	pkgver = 2.0.0beta1
+	pkgrel = 1
+	url = https://github.com/DoTheEvo/ANGRYsearch
+	arch = x86_64
+	license = GPL-2.0-only
+	noextract = angry-2.0.0beta1-1-x86_64.pkg.tar.zst
+	noextract = angrysearch-2.0.0beta1-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = https://github.com/DoTheEvo/ANGRYsearch/releases/download/v2.0.0beta1/angry-2.0.0beta1-1-x86_64.pkg.tar.zst
+	source = https://github.com/DoTheEvo/ANGRYsearch/releases/download/v2.0.0beta1/angrysearch-2.0.0beta1-1-x86_64.pkg.tar.zst
+	sha256sums = eb48df4fb863262f9ba02bbf348a9a3b61588ec43ea17853b61bd579a1fd65bf
+	sha256sums = b94eeac005ecfbfa59e162767568e8ac1853a2b14be9541f1d09f75586a0e1b8
+
+pkgname = angry-bin
+	pkgdesc = Instant file search as you type, terminal version
+	depends = gcc-libs
+	depends = glibc
+	optdepends = xdg-utils: open files with their default programs
+	provides = angry=2.0.0beta1
+	conflicts = angry
+
+pkgname = angrysearch-bin
+	pkgdesc = Instant file search as you type, desktop version
+	depends = angry-bin=2.0.0beta1
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = qt6-base
+	depends = xdg-utils
+	optdepends = qt6-svg: icons of most icon themes
+	provides = angrysearch=2.0.0beta1
+	conflicts = angrysearch

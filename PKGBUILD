@@ -1,0 +1,34 @@
+# Maintainer: DoTheEvo
+pkgbase=angrysearch-bin
+pkgname=(angry-bin angrysearch-bin)
+pkgver=2.0.0beta1
+pkgrel=1
+arch=(x86_64)
+url='https://github.com/DoTheEvo/ANGRYsearch'
+license=(GPL-2.0-only)
+options=(!strip !debug)
+source=("$url/releases/download/v$pkgver/angry-$pkgver-1-x86_64.pkg.tar.zst"
+        "$url/releases/download/v$pkgver/angrysearch-$pkgver-1-x86_64.pkg.tar.zst")
+noextract=("${source[@]##*/}")
+sha256sums=(eb48df4fb863262f9ba02bbf348a9a3b61588ec43ea17853b61bd579a1fd65bf
+            b94eeac005ecfbfa59e162767568e8ac1853a2b14be9541f1d09f75586a0e1b8)
+
+package_angry-bin() {
+  pkgdesc='Instant file search as you type, terminal version'
+  depends=(gcc-libs glibc)
+  optdepends=('xdg-utils: open files with their default programs')
+  provides=("angry=$pkgver")
+  conflicts=(angry)
+
+  bsdtar -xf "angry-$pkgver-1-x86_64.pkg.tar.zst" -C "$pkgdir" usr
+}
+
+package_angrysearch-bin() {
+  pkgdesc='Instant file search as you type, desktop version'
+  depends=("angry-bin=$pkgver" dbus gcc-libs glibc libxcb qt6-base xdg-utils)
+  optdepends=('qt6-svg: icons of most icon themes')
+  provides=("angrysearch=$pkgver")
+  conflicts=(angrysearch)
+
+  bsdtar -xf "angrysearch-$pkgver-1-x86_64.pkg.tar.zst" -C "$pkgdir" usr
+}
