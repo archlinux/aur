@@ -1,0 +1,19 @@
+--- a/linux/runner/my_application.cc
++++ b/linux/runner/my_application.cc
+@@ -27,7 +27,15 @@
+ static gint64 focus_lost_at = 0;
+ 
+ static void show_window(GtkWindow* window) {
+-  gtk_widget_show(GTK_WIDGET(window));
++  if (!gtk_widget_get_visible(GTK_WIDGET(window))) {
++    // On Wayland a hidden window comes back with a new surface, which Flutter
++    // only looks for when its view is mapped: map the view after the window.
++    GtkWidget* view = gtk_bin_get_child(GTK_BIN(window));
++    gtk_widget_hide(view);
++    gtk_widget_show(GTK_WIDGET(window));
++    gtk_widget_show(view);
++    gtk_widget_grab_focus(view);
++  }
+   gtk_window_deiconify(window);
+   gtk_window_present_with_time(window, GDK_CURRENT_TIME);
+ }

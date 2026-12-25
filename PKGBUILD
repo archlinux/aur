@@ -2,7 +2,7 @@
 
 pkgname=hybridsocial-app
 pkgver=0.1.0beta.17
-pkgrel=1
+pkgrel=2
 pkgdesc="Official HybridSocial app, a decentralized social network federated over ActivityPub"
 arch=('x86_64')
 url="https://github.com/qfiber/hybridsocial-app"
@@ -41,8 +41,18 @@ optdepends=('xdg-utils: open links in the browser'
             'zenity: file picker')
 _tag=${pkgver/beta/-beta}
 _flutterver=3.50.3
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz")
-sha256sums=('9dab5cb8cdd33f56bc37d84ad2184a7849485cade566f0261df70f47d2fbad81')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz"
+        "show-after-hide.patch")
+sha256sums=('9dab5cb8cdd33f56bc37d84ad2184a7849485cade566f0261df70f47d2fbad81'
+            'bf84e6024985f1db3b462b06e846f8ac9644216f2d96fbe1562157a9caf6e232')
+
+prepare() {
+  cd "$pkgname-$_tag"
+  # Close the window on Quit in the tray menu, so Flutter stops before exit (crashes in the NVIDIA driver otherwise)
+  sed -i '/^  g_application_quit($/{N;s/.*/  gtk_widget_destroy(GTK_WIDGET(user_data));/}' linux/runner/my_application.cc
+  # Draw the window again when it comes back from the tray on Wayland (stays black otherwise)
+  patch -Np1 -i "$srcdir"/show-after-hide.patch
+}
 
 build() {
   cd "$pkgname-$_tag"
