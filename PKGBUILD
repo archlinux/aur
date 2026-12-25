@@ -9,8 +9,8 @@ pkgbase=clion-eap
 pkgname=(clion-eap clion-eap-jre clion-eap-gdb clion-eap-lldb)
 _pkgname=clion
 _dlname=CLion
-pkgver=263.9005.81
-_dlver=2026.3.2
+pkgver=263.9005.122
+_dlver=2026.3.2.1
 pkgrel=1
 pkgdesc="Cross-platform IDE for C and C++ from JetBrains. Early Access Program."
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source=("jetbrains-${pkgbase}.desktop")
 source_x86_64=("https://download.jetbrains.com/cpp/${_dlname}-${_dlver}.tar.gz")
 source_aarch64=("https://download.jetbrains.com/cpp/${_dlname}-${_dlver}-aarch64.tar.gz")
 sha256sums=('11ae3ce76677643e1b925eb5983adafbd05ffa38d6e0398b209ca6ff836db3ee')
-sha256sums_x86_64=('9e9217819580b50eb3deeb322c8a03d23657666991225815033781020c5df4b4')
-sha256sums_aarch64=('4bf4ef0965e15b7d85c33e2f2b49a2dc0f3970d3137b04c3dbedcdc00caeb3c7')
+sha256sums_x86_64=('5d49fcf318a7fe14c07bb823453baa72c9fc462aa480a10580522957de171650')
+sha256sums_aarch64=('fa7d99c0ae15d65f9d4ed9ef7fc10f6fb3b6122f3b636bded4180fecf6e1e08f')
 noextract=("${_dlname}-${_dlver}.tar.gz"
            "${_dlname}-${_dlver}-aarch64.tar.gz")
 
