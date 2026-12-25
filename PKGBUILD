@@ -1,7 +1,7 @@
 # Maintainer: Ordoban <dirk dot langer at vvovgonik dot de>
 
 pkgname=gagnastjori
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Web-based PostgreSQL administration, built with Perl and Mojolicious'
 arch=(any)
@@ -37,7 +37,7 @@ source=(
   gagnastjori.tmpfiles
   gagnastjori.sh
 )
-sha256sums=('4b525aba4c2ab4d61afe099cace400878c7154a7eb14c545ca46ff85386d0fb9'
+sha256sums=('3b1079c80fb5573245dfe31225c2130dd7d2d81248bd6c5b716d5a056050da12'
             'c3da1c554a5622523b914020b28ea7601df5da72976760c4d4c7536bb6a65ec2'
             '00a760113f4188c7f684463525d448d23a580b95538f5bc3e4547407ed0f7bf3'
             '3308492ee26035d1c77ae25f22b070932901f78ba3e8aeffc9e99917b4290321'
