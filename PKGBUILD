@@ -2,23 +2,27 @@
 
 _ghurl="https://github.com/qingjian-team/qingjian"
 pkgname=qingjian-fcitx5-bin
-pkgver=0.4.0
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Offline pinyin input method: local sentence model, wubi and auxiliary codes (Fcitx5 frontend)"
 arch=('x86_64')
 url="https://qingjian.app"
 license=('GPL-3.0-or-later')
-# 上游安装脚本要求 python3 在构建期展开随包词库与模型
-makedepends=('python')
 # gcc-libs：lib/qingjian.so 的 NEEDED 含 libstdc++.so.6 / libgcc_s.so.1（ldd 实测）
-depends=('fcitx5' 'openssl-3' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
-# 设置程序的图形界面在运行时 dlopen X11 / Wayland 库，不出现在 NEEDED 中；
-# 无图形会话时它也不需要，故作为可选依赖
+# 设置程序使用内置渲染引擎（bamboo-slip / cosmic-text），不读取 fontconfig，仅按固定路径
+# 加载字体；Arch 下界面字体与中文分别对应 noto-fonts（NotoSans-Regular）与 noto-fonts-cjk
+# （NotoSansCJK-Regular）。缺少界面字体时会以 Render(NoUiFont) 退出，缺少中文字体时无法渲染
+# 中文字符。因直接按绝对路径打开，ldd/NEEDED 中不体现，namcap 提示属预期行为。
+depends=('fcitx5' 'openssl-3' 'gcc-libs' 'glibc' 'hicolor-icon-theme'
+         'noto-fonts' 'noto-fonts-cjk')
+# 设置程序运行时 dlopen X11 / Wayland 库，无图形会话时非必需，故列为 optdepends；
+# 候选窗彩色 Emoji 按固定路径 /usr/share/fonts/noto/NotoColorEmoji.ttf 加载。
 optdepends=('libx11: X11 settings window'
             'libxcursor: X11 cursor themes'
             'libxi: X11 input device handling'
             'libxkbcommon-x11: X11 keyboard layout'
-            'wayland: Wayland settings window')
+            'wayland: Wayland settings window'
+            'noto-fonts-emoji: Emoji in the candidate window')
 # 虚拟名 fcitx5-qingjian 无对应的上游版本号可带
 provides=('fcitx5-qingjian')
 # AUR 上已有他人维护的 fcitx5-qingjian-bin / fcitx5-qingjian-git（同一上游、
@@ -30,52 +34,60 @@ conflicts=('fcitx5-qingjian' 'fcitx5-qingjian-bin' 'fcitx5-qingjian-git')
 options=('!debug')
 install=qingjian-fcitx5-bin.install
 
-# tarball 自带设置程序的 desktop（apps/settings/linux/），直接装上游那份；
-# systemd 用户服务 tarball 没有，由本包提供
-source=("qingjian-server.service")
-source_x86_64=("${_ghurl}/releases/download/v${pkgver}/qingjian-${pkgver}-linux-x86_64.tar.gz")
-b2sums=('a8dc61a35fbc91e2767f3823737c693f16393bcabb1d8f30e64c6b433723072f5f2b6e369f4134ea327d2d2554deae52b9704ad25ff0d32f18656b6e7095d9f2')
-b2sums_x86_64=('6a24213db9cdb442f28fd69afba318a8934702fddd5e176d9c1855e059ab1fc224ce12e836c4f604e49e667d1536a9788c78d24e81cfedce836ed30a20df3d78')
+# 自 v0.4.1 起上游不再发布 tar.gz 预编译包，改用主 deb + qingjian-fcitx5 前端 deb；
+# 两个 deb 顶层均含 debian-binary / control.tar.* / data.tar.*，必须 noextract 并在
+# prepare() 中分目录解包，避免后者覆盖前者。
+source_x86_64=(
+    "${_ghurl}/releases/download/v${pkgver}/qingjian-${pkgver}-linux-x86_64.deb"
+    "${_ghurl}/releases/download/v${pkgver}/qingjian-fcitx5-${pkgver}-linux-x86_64.deb"
+)
+noextract=(
+    "qingjian-${pkgver}-linux-x86_64.deb"
+    "qingjian-fcitx5-${pkgver}-linux-x86_64.deb"
+)
+b2sums_x86_64=(
+    'a5f2ba9195445207a3fe38bf0c57767d1461b6a0e0da9255d1a32edfd81d6c05aa2fe691e439390b545bdbca9fdce517c85e2e223c2ef200dd8d946084aec56a'
+    'cf11218628d2f345225d43a8523fe3503384b3cbf0a8acbf15ba3db6b2cb87eadfd980ac2f8607b05e64c97515609c9a2824cb873ea3531e9e718e500fcc06cd'
+)
+prepare() {
+    rm -rf "${srcdir}/deb-main" "${srcdir}/deb-fcitx5"
+    mkdir -p "${srcdir}/deb-main" "${srcdir}/deb-fcitx5"
+    bsdtar -xf "${srcdir}/qingjian-${pkgver}-linux-x86_64.deb" -C "${srcdir}/deb-main"
+    bsdtar -xf "${srcdir}/qingjian-fcitx5-${pkgver}-linux-x86_64.deb" -C "${srcdir}/deb-fcitx5"
+}
 
 package() {
-    local src="${srcdir}/qingjian-${pkgver}-linux-x86_64"
+    local main_root="${srcdir}/deb-main"
+    local fcitx5_root="${srcdir}/deb-fcitx5"
 
-    # 随包词库与模型直接解开了 237MB：先按 dicts.lock / models.lock 核对缓存的
-    # .qjz 与 .tar.gz，再解进 data/generated 与 data/models。缓存命中时离线；
-    # 缺失或哈希不符时脚本会回退 gitee/github 镜像下载
-    python3 "${src}/tools/release/dicts-fetch.py"
-    python3 "${src}/tools/release/models-fetch.py" --platform linux
+    # 主 deb 含 IBus 前端（qingjian-linux-ibus / ibus xml），本包仅打包 Fcitx5 前端，
+    # 不安装 IBus 组件，避免引入 ibus 依赖或冗余文件
+    bsdtar -xf "${main_root}"/data.tar.* -C "${pkgdir}" \
+        --exclude='./usr/bin/qingjian-linux-ibus' \
+        --exclude='./usr/share/ibus*' \
+        --exclude='./usr/share/doc*'
 
-    # 资源布局与 Server 的 paths::resource_root 对应：其下 assets/ 与 data/generated/
-    python3 "${src}/files.py" resources "${pkgdir}/usr/share/qingjian/resources" --root "${src}"
+    # fcitx5 前端 deb 使用 Debian multiarch 路径 /usr/lib/x86_64-linux-gnu/fcitx5/，
+    # 在 Arch 上须安装到 /usr/lib/fcitx5/
+    local fcitx5_stage="${srcdir}/fcitx5-stage"
+    rm -rf "${fcitx5_stage}"
+    mkdir -p "${fcitx5_stage}"
+    bsdtar -xf "${fcitx5_root}"/data.tar.* -C "${fcitx5_stage}"
 
-    install -Dm755 "${src}/bin/qingjian-linux-server" "${pkgdir}/usr/bin/qingjian-linux-server"
-    install -Dm755 "${src}/bin/qingjian-settings" "${pkgdir}/usr/bin/qingjian-settings"
-    install -Dm644 "${src}/lib/qingjian.so" "${pkgdir}/usr/lib/fcitx5/qingjian.so"
-
-    # addon 的 Library 只写模块名，fcitx5 在 /usr/lib/fcitx5/ 下按名查找
-    install -Dm644 "${src}/apps/linux/fcitx5/data/addon/qingjian.conf" \
+    install -Dm644 "${fcitx5_stage}/usr/lib/x86_64-linux-gnu/fcitx5/qingjian.so" \
+        "${pkgdir}/usr/lib/fcitx5/qingjian.so"
+    install -Dm644 "${fcitx5_stage}/usr/share/fcitx5/addon/qingjian.conf" \
         "${pkgdir}/usr/share/fcitx5/addon/qingjian.conf"
-    install -Dm644 "${src}/apps/linux/fcitx5/data/inputmethod/qingjian.conf" \
+    install -Dm644 "${fcitx5_stage}/usr/share/fcitx5/inputmethod/qingjian.conf" \
         "${pkgdir}/usr/share/fcitx5/inputmethod/qingjian.conf"
 
-    local size
-    for size in 16 22 24 32 48 64 128 256; do
-        install -Dm644 "${src}/assets/icon/linux/hicolor/${size}x${size}/apps/qingjian.png" \
-            "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/qingjian.png"
-    done
-
-    # desktop 由上游 tarball 提供（Exec=qingjian-settings，裸命令名）
-    install -Dm644 "${src}/apps/settings/linux/qingjian-settings.desktop" \
-        "${pkgdir}/usr/share/applications/qingjian-settings.desktop"
-    install -Dm644 "${srcdir}/qingjian-server.service" \
-        "${pkgdir}/usr/lib/systemd/user/qingjian-server.service"
-
-    # 引擎与设置程序都装系统路径；用户服务不默认启用（登录界面等会话不需要），
-    # 由 .install 提示用户按需启用
-    install -Dm644 "${src}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -Dm644 "${src}/assets/stroke/LICENSE-CNS11643.txt" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-CNS11643.txt"
-    install -Dm644 "${src}/assets/emoji/LICENSE-unicode.txt" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-unicode.txt"
+    # 版权与许可证文件（deb 内 copyright 位于 /usr/share/doc/）
+    local doc_stage="${srcdir}/doc-stage"
+    rm -rf "${doc_stage}"
+    mkdir -p "${doc_stage}"
+    bsdtar -xf "${main_root}"/data.tar.* -C "${doc_stage}" './usr/share/doc/qingjian/copyright'
+    install -Dm644 "${doc_stage}/usr/share/doc/qingjian/copyright" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/copyright"
+    install -Dm644 "${fcitx5_stage}/usr/share/doc/qingjian-fcitx5/copyright" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/copyright-fcitx5"
 }
