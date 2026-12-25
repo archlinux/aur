@@ -1,6 +1,6 @@
 pkgbase = sculta-bin
 	pkgdesc = Pure-Rust headless 3D polyhedral modeling engine for AI agents - CLI and MCP server (static binaries)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/wrong-nebula/sculta
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = sculta-bin
 	conflicts = sculta
 	options = !strip
 	options = !debug
-	source_x86_64 = sculta-bin-0.5.0-x86_64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.5.0/sculta-linux-x86_64-musl.tar.gz
-	sha256sums_x86_64 = 376e6c287dc23b3622499f3f01a407b3445799592fa677d11553ae0c3d2674bc
-	source_aarch64 = sculta-bin-0.5.0-aarch64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.5.0/sculta-linux-aarch64-musl.tar.gz
-	sha256sums_aarch64 = 84f00e71c540e85e70bd62a43b7e379c7b5beed4e9ff9d07208023f65012f8c4
+	source_x86_64 = sculta-bin-0.5.1-x86_64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.5.1/sculta-linux-x86_64-musl.tar.gz
+	sha256sums_x86_64 = 21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d
+	source_aarch64 = sculta-bin-0.5.1-aarch64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.5.1/sculta-linux-aarch64-musl.tar.gz
+	sha256sums_aarch64 = 0e2cc8826fbde80d574904ae45d0b5c75a0caa07cf60f386275ad9edf77e4a6f
 
 pkgname = sculta-bin
