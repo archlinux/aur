@@ -1,0 +1,20 @@
+pkgbase = chilen
+	pkgdesc = Fully offline, blazingly fast music player for your library
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Chilen-dev/chilen
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cargo-nightly
+	makedepends = cmake
+	depends = wayland
+	depends = libxkbcommon
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	source = chilen::git+https://github.com/Chilen-dev/chilen#tag=v1.0.0
+	b2sums = ede550623925e58ba1ecbbd0fe65164973d444f11df0c8f5de5e4b731f0c0d778e18c11f15cb9ba7849d6cae424dc5684c184c0c8f89ebc862d90be3454cdab3
+
+pkgname = chilen
