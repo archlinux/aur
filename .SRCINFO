@@ -1,6 +1,6 @@
 pkgbase = yay-sys-tray-bin
 	pkgdesc = Arch Linux system tray update checker using yay (prebuilt binary)
-	pkgver = 1.6.8
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/skint007/yay-sys-tray
 	install = yay-sys-tray-bin.install
@@ -16,7 +16,7 @@ pkgbase = yay-sys-tray-bin
 	provides = yay-sys-tray
 	conflicts = yay-sys-tray
 	conflicts = yay-sys-tray-git
-	source = yay-sys-tray-1.6.8-x86_64.tar.gz::https://github.com/skint007/yay-sys-tray/releases/download/v1.6.8/yay-sys-tray-1.6.8-x86_64.tar.gz
-	sha256sums = 53eabb43a093919d6864fd358db51a8f4cc3efe3e6d45a31ec5ad0bd2d62432b
+	source = yay-sys-tray-1.7.0-x86_64.tar.gz::https://github.com/skint007/yay-sys-tray/releases/download/v1.7.0/yay-sys-tray-1.7.0-x86_64.tar.gz
+	sha256sums = 153dc04847e2351a816d90798b24f8d982fd258a0bd4b5fefe0422dd3f2ee8a4
 
 pkgname = yay-sys-tray-bin
