@@ -1,14 +1,14 @@
 pkgbase = cleanuparr-bin
 	pkgdesc = Tool for automating the cleanup of unwanted or blocked files in Sonarr, Radarr, and supported download clients like qBittorrent, Deluge and Transmission.
 	pkgver = 2.11.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Cleanuparr/Cleanuparr
 	install = cleanuparr.install
 	arch = x86_64
 	arch = aarch64
 	groups = servarr-bin
 	license = GPL-3.0-or-later
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = cleanuparr
 	conflicts = cleanuparr

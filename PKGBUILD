@@ -2,7 +2,7 @@
 
 pkgname=cleanuparr-bin
 pkgver=2.11.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Tool for automating the cleanup of unwanted or blocked files in Sonarr, Radarr, and supported download clients like qBittorrent, Deluge and Transmission.'
 arch=(x86_64 aarch64)
 url='https://github.com/Cleanuparr/Cleanuparr'
@@ -13,7 +13,7 @@ conflicts=(cleanuparr)
 options=(!debug !strip)
 install=cleanuparr.install
 depends=(
-  gcc-libs
+  libgcc
   glibc
 )
 source=(
