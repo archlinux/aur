@@ -1,7 +1,7 @@
 # Maintainer: Akatsuki Rui <akiirui@outlook.com>
 
 pkgname="mpv-handler"
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Play website videos and songs with mpv & yt-dlp."
 arch=("x86_64")
@@ -14,7 +14,7 @@ install="mpv-handler.install"
 url="https://github.com/akiirui/mpv-handler/"
 license=("MIT")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/akiirui/mpv-handler/archive/v$pkgver.tar.gz")
-b2sums=('88ac7a6c1f5decc8620845fa4c6f425df7b298860d1bb35a88a53f9a3a080ed7836e27bd59fdb6023582336371d4a6425d10bfe1fe223d4f3b0aa1180af06f3e')
+b2sums=('9242ddcf5ce0048d429fc66dda388825d2a54b01e8080f323eb004d3b0c5f920cd8434a26b0817390684c0ec4d1e138429ea63ec8e9d790fb41930a180733443')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
