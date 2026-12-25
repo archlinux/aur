@@ -1,7 +1,7 @@
 pkgbase = python-jsonschema-rs
 	pkgdesc = A high-performance JSON Schema validator for Python.
 	pkgver = 0.67.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Stranger6667/jsonschema
 	arch = x86_64
 	arch = aarch64
@@ -14,7 +14,7 @@ pkgbase = python-jsonschema-rs
 	makedepends = mold
 	makedepends = git
 	depends = python
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	options = !strip
 	options = lto

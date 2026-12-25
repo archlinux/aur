@@ -3,13 +3,13 @@
 _name=jsonschema-rs
 pkgname=python-$_name
 pkgver=0.67.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A high-performance JSON Schema validator for Python."
 arch=('x86_64' 'aarch64')
 url='https://github.com/Stranger6667/jsonschema'
 license=('MIT')
 depends=('python'
-         'gcc-libs'
+         'libgcc'
          'glibc')
 makedepends=('python-maturin'
              'python-build'
