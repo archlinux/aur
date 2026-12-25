@@ -1,6 +1,6 @@
 pkgbase = wiiudownloader
 	pkgdesc = Allows to download encrypted wiiu files from nintendo's official servers
-	pkgver = 3.3
+	pkgver = 3.5
 	pkgrel = 1
 	url = https://github.com/Xpl0itU/WiiUDownloader
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = wiiudownloader
 	depends = libadwaita
 	depends = graphene
 	options = !debug
-	source = wiiudownloader-3.3.tar.gz::https://github.com/Xpl0itU/WiiUDownloader/archive/refs/tags/v3.3.tar.gz
-	sha256sums = 0d7188ad0bf3b678d31ec888293de908eded5828fbcff8b7b027c4eef611db2b
+	source = wiiudownloader-3.5.tar.gz::https://github.com/Xpl0itU/WiiUDownloader/archive/refs/tags/v3.5.tar.gz
+	sha256sums = 7ef5d9a062e2f8d71e870c6839b37346385a68e179a126a28cd213f315baac77
 
 pkgname = wiiudownloader

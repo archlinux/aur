@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 _pkgname=WiiUDownloader
 pkgname=wiiudownloader
-pkgver=3.3
+pkgver=3.5
 pkgrel=1
 pkgdesc="Allows to download encrypted wiiu files from nintendo's official servers"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'glib2' 'hicolor-icon-theme' 'gtk4' 'gdk-pixbuf2' 'cairo' 'pang
 makedepends=('go' 'gendesk' 'python' 'python-pycurl' 'libgirepository')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0d7188ad0bf3b678d31ec888293de908eded5828fbcff8b7b027c4eef611db2b')
+sha256sums=('7ef5d9a062e2f8d71e870c6839b37346385a68e179a126a28cd213f315baac77')
 
 prepare() {
 	cd "$srcdir/$_pkgname-$pkgver"
