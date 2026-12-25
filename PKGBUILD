@@ -2,15 +2,15 @@
 
 _pkgname=passless
 pkgname="${_pkgname}"
-pkgver=0.35.1
+pkgver=0.36.0
 pkgrel=1
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
 url="https://github.com/pando85/passless"
 license=('GPL')
 install=passless.install
-depends=('gcc-libs'
-         'glibc'
+depends=('glibc'
+         'libgcc'
          'systemd-libs'
          'tpm2-tss'
          'zlib')
