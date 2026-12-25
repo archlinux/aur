@@ -1,6 +1,6 @@
 pkgbase = raven-nest-mcp-bin
 	pkgdesc = MCP server exposing 22 security tools + Metasploit behind a safety-hardened interface (prebuilt)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/tidynest/raven-nest-mcp
 	arch = x86_64
@@ -30,9 +30,9 @@ pkgbase = raven-nest-mcp-bin
 	optdepends = trufflehog: secret scanning with optional verification
 	optdepends = testssl.sh: TLS/SSL configuration testing
 	optdepends = metasploit: exploitation framework, powers the msf_* tools (off by default)
-	provides = raven-nest-mcp=0.5.0
+	provides = raven-nest-mcp=0.5.1
 	conflicts = raven-nest-mcp
-	source = https://github.com/tidynest/raven-nest-mcp/releases/download/v0.5.0/raven-server-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = e8c75a5be16c2e7d5d8183658de4d2830a2883739f0f53e4af3645a52594bd40
+	source = https://github.com/tidynest/raven-nest-mcp/releases/download/v0.5.1/raven-server-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 0f0027b540edb8f0b2f7449f8fa4bd4480aee4001c7e2f4718500298f43edff7
 
 pkgname = raven-nest-mcp-bin

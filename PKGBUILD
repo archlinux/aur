@@ -7,7 +7,7 @@
 # repositories rather than the official ones.
 pkgname=raven-nest-mcp-bin
 _name=raven-nest-mcp
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="MCP server exposing 22 security tools + Metasploit behind a safety-hardened interface (prebuilt)"
 arch=('x86_64')
@@ -43,7 +43,7 @@ optdepends=(
 )
 _dir="raven-server-v$pkgver-$CARCH-unknown-linux-gnu"
 source=("$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('e8c75a5be16c2e7d5d8183658de4d2830a2883739f0f53e4af3645a52594bd40')
+sha256sums=('0f0027b540edb8f0b2f7449f8fa4bd4480aee4001c7e2f4718500298f43edff7')
 
 package() {
   cd "$_dir"
