@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-calendar
 pkgver=0.2.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Calendar application for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-calendar'
@@ -10,9 +10,9 @@ license=('GPL-3.0-only')
 options=('!lto')
 depends=(
   'ca-certificates'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
   'libxkbcommon'
   'openssl'
 )
