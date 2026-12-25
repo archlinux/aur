@@ -1,12 +1,13 @@
 pkgbase = spflashtool5-bin
 	pkgdesc = SP Flash Tool is an application to flash your MediaTek (MTK) SmartPhone. Version 5 variant.
 	pkgver = 5.2228
-	pkgrel = 2
+	pkgrel = 3
 	url = http://spflashtools.com/category/linux
 	arch = x86_64
 	license = unknown
 	makedepends = gendesk
-	depends = gcc-libs
+	depends = libstdc++
+	depends = libgcc
 	depends = libpng12
 	depends = qtwebkit
 	provides = spflashtool5
