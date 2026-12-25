@@ -1,7 +1,7 @@
 # Maintainer: Mark Karlinsky <mark.devnull@gmail.com>
 pkgname=niri-dinit
 pkgver=26.04
-pkgrel=1
+pkgrel=2
 pkgdesc="A scrollable-tiling Wayland compositor (with dinit dependency instead of systemd)"
 arch=('x86_64')
 url="https://github.com/YaLTeR/niri"
@@ -18,7 +18,6 @@ depends=(
     'libinput'
     'pixman'
     'libxkbcommon'
-    'gcc-libs'
     'glibc'
     'dbus-dinit-user'
 )
@@ -44,11 +43,16 @@ provides=("niri=${pkgver}")
 conflicts=("niri")
 options=(!lto)
 _tag=8ed0da44d974c32c6877d2f4630c314da0717ecb # git rev-parse "v$pkgver"
-source=("git+${url}.git#tag=${_tag}")
-sha256sums=('0a1f3e11002f2e57ee83da4a8f5dd86ae820adde111c809cf0fc65021fadf971')
+source=(
+  "git+${url}.git#tag=${_tag}"
+  "0001-libdisplay-info-0.4-support.patch"
+)
+sha256sums=('0a1f3e11002f2e57ee83da4a8f5dd86ae820adde111c809cf0fc65021fadf971'
+            'b34c17b3b52215a470abcd7eeb4ae4dcb40ecf35d01c6708ad33ec4e57e9ed5c')
 
 prepare() {
     cd "$srcdir/niri"
+    patch -Np1 -i "$srcdir/0001-libdisplay-info-0.4-support.patch"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_HOME="$(pwd)/.cargo"
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

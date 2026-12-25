@@ -1,7 +1,7 @@
 pkgbase = niri-dinit
 	pkgdesc = A scrollable-tiling Wayland compositor (with dinit dependency instead of systemd)
 	pkgver = 26.04
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/YaLTeR/niri
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -19,7 +19,6 @@ pkgbase = niri-dinit
 	depends = libinput
 	depends = pixman
 	depends = libxkbcommon
-	depends = gcc-libs
 	depends = glibc
 	depends = dbus-dinit-user
 	optdepends = alacritty: suggested cross-platform OpenGL terminal emulator
@@ -37,6 +36,8 @@ pkgbase = niri-dinit
 	conflicts = niri
 	options = !lto
 	source = git+https://github.com/YaLTeR/niri.git#tag=8ed0da44d974c32c6877d2f4630c314da0717ecb
+	source = 0001-libdisplay-info-0.4-support.patch
 	sha256sums = 0a1f3e11002f2e57ee83da4a8f5dd86ae820adde111c809cf0fc65021fadf971
+	sha256sums = b34c17b3b52215a470abcd7eeb4ae4dcb40ecf35d01c6708ad33ec4e57e9ed5c
 
 pkgname = niri-dinit
