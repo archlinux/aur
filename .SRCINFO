@@ -1,12 +1,13 @@
 pkgbase = ember-plus
 	pkgdesc = Ember+ control protocol - Slick and free for all!
 	pkgver = 1.8.2.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Lawo/ember-plus
 	arch = x86_64
 	license = BSL-1.0
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = qt5-base
 	options = !emptydirs

@@ -2,12 +2,12 @@
 
 pkgname=ember-plus
 pkgver=1.8.2.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Ember+ control protocol - Slick and free for all!"
 arch=('x86_64')
 url="https://github.com/Lawo/ember-plus"
 license=('BSL-1.0')
-depends=('gcc-libs' 'glibc' 'qt5-base')
+depends=('libgcc' 'libstdc++' 'glibc' 'qt5-base')
 makedepends=('cmake')
 options=(!emptydirs !lto)
 source=(${pkgname}-${pkgver}.tar.gz::https://github.com/Lawo/ember-plus/archive/refs/tags/v${pkgver}.tar.gz)
