@@ -1,6 +1,6 @@
 pkgbase = python-pyhanko-certvalidator
 	pkgdesc = Python library for validating X.509 certificates and paths
-	pkgver = 0.33.1
+	pkgver = 0.33.2
 	pkgrel = 1
 	url = https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-pyhanko-certvalidator
 	depends = python-uritools
 	depends = python-requests
 	depends = python-aiohttp
-	source = https://files.pythonhosted.org/packages/source/p/pyhanko_certvalidator/pyhanko_certvalidator-0.33.1.tar.gz
-	sha512sums = 505e4f07d2a6471f528d8137d5410e6fa37d95ffde9243a4321ad09ffe7e4546ef6ddfe4f0324032bf3762f6084e8be196e47354d4820af497e113cfc919e7a6
+	source = https://files.pythonhosted.org/packages/source/p/pyhanko_certvalidator/pyhanko_certvalidator-0.33.2.tar.gz
+	sha512sums = 88746248cbecb37001bc2050332fb33fa72b3a27c15aa5eb284c0922da02bed6174c067db8f61ab8be31c25fcd80a28f6070a082f2c8a20fb3ff20f57b6a679e
 
 pkgname = python-pyhanko-certvalidator
