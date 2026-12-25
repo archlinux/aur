@@ -1,0 +1,9 @@
+cudaroot=/opt/cuda
+libdir=${cudaroot}/targets/x86_64-linux/lib
+includedir=${cudaroot}/targets/x86_64-linux/include
+
+Name: nvtx3
+Description: NVIDIA Tools Extension v3 (header-only)
+Version: 13.0
+Libs: -ldl
+Cflags: -I${includedir}
