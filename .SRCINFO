@@ -1,0 +1,25 @@
+pkgbase = python-cedarpy
+	pkgdesc = Python bindings for the Cedar Policy authorization engine.
+	pkgver = 4.12.3
+	pkgrel = 1
+	url = https://github.com/k9securityio/cedar-py
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = python-parameterized
+	checkdepends = python-pytest
+	makedepends = python-maturin
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = git
+	depends = python
+	depends = glibc
+	depends = libgcc
+	source = cedarpy::git+https://github.com/k9securityio/cedar-py.git#tag=v4.12.3
+	source = git+https://github.com/cedar-policy/cedar.git#commit=fdcbaed32bdb8c8d13e4eaf2b58db5555e9fb8c5
+	source = git+https://github.com/cedar-policy/cedar-integration-tests.git#commit=6b4c3dcbeb31685d68f46e072d3ee73abb296d37
+	sha256sums = 8216b93d463da9751068b5af3eeca2775dd3da3fb17710f9cc325fdff5854f7a
+	sha256sums = 4bd8f308f0d725359e28bb2705beebdc6d4b411cdf5f84299a41660fd52e354b
+	sha256sums = cb40c6ce341cb5d7c12f37d64edc63d70745d803e438016cc27fad4bf24aa569
+
+pkgname = python-cedarpy
