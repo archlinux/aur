@@ -2,12 +2,12 @@
 
 pkgname=mprisence
 pkgver=1.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Rich Presence for MPRIS media players"
 arch=("x86_64")
 url="https://github.com/lazykern/mprisence"
 license=("MIT")
-depends=("dbus" "gcc-libs" "openssl")
+depends=("dbus" "libgcc" "libstdc++" "openssl")
 makedepends=("cargo")
 options=('!lto')
 conflicts=("mprisence-bin" "mprisence-git")
