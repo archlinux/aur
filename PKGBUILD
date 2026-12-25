@@ -3,14 +3,17 @@
 # thanks to txtsd <aur.archlinux@ihavea.quest> for contributing some parts of the PKGBUILD code
 
 pkgname=openmw-git
-pkgver=0.51.0.r270.g64dc94c560
+pkgver=0.52.0.r727.g99858b1769
 pkgrel=1
 pkgdesc="An open-source engine reimplementation for the role-playing game Morrowind."
 arch=('i686' 'x86_64' 'aarch64')
 url="http://www.openmw.org"
-license=('GPL-3.0-or-later' 'MIT' 'custom')
-depends=('openal' 'openscenegraph-openmw-git' 'mygui-openmw' 'bullet-dp' 'qt6-base' 'qt6-svg' 'qt6-tools' 'qt6-declarative' 'ffmpeg' 'sdl2' 'unshield' 'libxt' 'boost-libs' 'luajit' 'recastnavigation-openmw' 'yaml-cpp' 'sqlite')
-makedepends=('git' 'cmake' 'boost' 'debugedit')
+license=('GPL-3.0-or-later' 'OFL-1.1' 'LicenseRef-DejaVuLGCSansMono')
+makedepends=('git' 'cmake' 'boost' 'debugedit' 'glm')
+depends=('openal' 'openscenegraph-openmw-git' 'mygui-openmw' 'bullet-dp' 'qt6-base' 'qt6-svg' 'qt6-tools' 'qt6-declarative'
+          'ffmpeg' 'sdl2' 'unshield' 'libxt' 'boost-libs' 'luajit' 'recastnavigation-openmw' 'yaml-cpp' 'sqlite' 'lz4' 'icu' 
+          'glibc' 'libstdc++' 'libgcc' 'zlib'
+)
 conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}")
 source=('git+https://gitlab.com/OpenMW/openmw.git'
@@ -52,9 +55,12 @@ build() {
         -B _build \
         -S "${srcdir}/${pkgname%-git}"  \
         -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_SYSCONFDIR=/etc \
+        -D CMAKE_POLICY_DEFAULT_CMP0192=NEW \
         -D CMAKE_BUILD_TYPE=RelWithDebInfo \
         -D OPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
         -D OPENMW_USE_SYSTEM_MYGUI=ON \
+        -D OPENMW_USE_SYSTEM_GLM=ON \
         -D OPENMW_LTO_BUILD=ON \
         -D LICDIR=/usr/share/licenses/${pkgname}
   make -C _build
