@@ -1,6 +1,6 @@
 pkgbase = wsmancer
 	pkgdesc = PSRP-native WinRM shell
-	pkgver = 0.2.3
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/sresarehumantoo/wsmancer
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = wsmancer
 	depends = glibc
 	provides = wsmancer
 	conflicts = wsmancer-git
-	source = wsmancer-0.2.3.tar.gz::https://github.com/sresarehumantoo/wsmancer/archive/refs/tags/v0.2.3.tar.gz
-	sha256sums = 5c309885a5342d6aec78e027ab943fcebfe4c6bec461ac0ef4557798da6dc861
+	source = wsmancer-0.3.0.tar.gz::https://github.com/sresarehumantoo/wsmancer/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 99b62c35b8ad2dafa7f10dab101245199083a6a83b7c2118d07d420f8abc4c84
 
 pkgname = wsmancer
