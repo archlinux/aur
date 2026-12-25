@@ -1,18 +1,19 @@
 pkgbase = kio-stash
 	pkgdesc = A kio slave and daemon to stash discontinuous file selections
 	pkgver = 1.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://www.kde.org/
 	arch = x86_64
 	license = GPL2
+	makedepends = cmake
 	makedepends = extra-cmake-modules
-	depends = gcc-libs
-	depends = glibc
+	depends = kconfig
 	depends = kcoreaddons
 	depends = kdbusaddons
+	depends = ki18n
 	depends = kio
 	depends = qt6-base
-	source = git+https://invent.kde.org/utilities/kio-stash.git?commit=412b3621c41ce476e6a6fea15829bb4098d9aa79
+	source = git+https://invent.kde.org/utilities/kio-stash.git?commit=6c69695b6ef6ffb91c77988c6cebfae57b401c72
 	sha256sums = SKIP
 
 pkgname = kio-stash
