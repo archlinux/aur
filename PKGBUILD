@@ -1,8 +1,8 @@
 # Maintainer: bemug <mugnier dot benjamin at gmail dot com>
 
 pkgname=dolphin-emu-appimage
-pkgver=2609b
-pkgrel=3
+pkgver=2612
+pkgrel=1
 pkgdesc="A Gamecube and Wii emulator - AppImage version"
 arch=('x86_64')
 url="https://dolphin-emu.org"
@@ -13,7 +13,7 @@ options=(!strip !debug)
 _appimage="dolphin-${pkgver}-x64.AppImage"
 source=("https://dl.dolphin-emu.org/releases/${pkgver}/${_appimage}")
 noextract=("${_appimage}")
-sha512sums=('07c2b88744f3a21a81a9312599c53241a316cac0b2fda9389227c9a0468f31b7f517a52833701ab5705cb0c78b3e55106a83455916ecdd54013f53fc92b2a3bf')
+sha512sums=('eb7be2127a900d6ca094c6aab168ebf128d576c0fef7c8a3f95bf4ed5efadea0f50ab88f4d70b0fa78008f0baee5ff1133a60c5dea8b560d66a9dadb135b127d')
 
 prepare() {
   cd "${srcdir}"
