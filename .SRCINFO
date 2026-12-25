@@ -9,14 +9,12 @@ pkgbase = finamp
 	makedepends = git
 	makedepends = clang
 	makedepends = cmake
+	makedepends = fvm
 	makedepends = ninja
 	makedepends = xz
 	depends = gtk3
 	depends = pango
 	depends = libmpv.so
-	optdepends = fvm
-	optdepends = flutter-tool
-	optdepends = flutter-target-linux
 	source = finamp-1.1.0.tar.gz::https://github.com/finamp-app/finamp/archive/1.1.0.tar.gz
 	b2sums = 3bb1d40a658594dfbbc9497154dbaf98a73f0f88aef8e8bd9b374fc4d0303ddb7b3919ad9bc9884d7294f87a3aec2f9f58df6f93d3f97a6364c05344ff6152d4
 
