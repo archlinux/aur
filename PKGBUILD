@@ -2,7 +2,7 @@
 # Contributor: Tommaso Sardelli <lacapannadelloziotom at gmail dot com>
 pkgname=bpftrace-git
 _pkgname=bpftrace
-pkgver=v0.25.rc0.r167.g6022a783a
+pkgver=v0.25.rc0.r398.gfb6b020fc
 pkgrel=1
 pkgdesc='High-level tracing language for Linux eBPF'
 arch=('i686' 'x86_64')
@@ -10,10 +10,11 @@ url="https://github.com/bpftrace/bpftrace"
 license=('Apache-2.0')
 depends=(
   'bcc'
+  'clang-libs'
   'clang'
-  'gcc-libs'
   'glibc'
   'libelf'
+  'libgcc'
   'libpcap'
   'libstdc++'
   'llvm-libs'
