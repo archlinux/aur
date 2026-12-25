@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=ming-cli-bin
-pkgver=0.1.34
+pkgver=0.1.38
 pkgrel=1
 pkgdesc="Command-line client and daemon for MingHub"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 _releases_url="https://github.com/ca-x/minghub-web/releases/download/ming-v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_releases_url}/ming-cli-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_releases_url}/ming-cli-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('51f77392df9cba1ca3d9816e3327e4d4b003245fdb7bc97b66ba91454587c49d')
-sha256sums_aarch64=('f69aac234195ce03726677045416e3f62e2358a2bd46a4e668da929b1ddbda80')
+sha256sums_x86_64=('32456f4e0dc8c66105914461c94d3d51be1be449ffa809531ff0e94dc86d90cb')
+sha256sums_aarch64=('3d9453458d4b57d9d6733b77e0095a6e5a4ccab129d5cbf0dd1cdc62c5b75311')
 
 package() {
     install -Dm755 "${srcdir}/ming-cli" "${pkgdir}/usr/bin/ming-cli"
