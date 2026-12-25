@@ -1,7 +1,7 @@
-From b66d59dbf072c5cbbb0aa8ecb92d9ed46b9d3f7f Mon Sep 17 00:00:00 2001
+From 09ff47d38ba1046c4d1106a1686e95190d648e67 Mon Sep 17 00:00:00 2001
 From: Dima Pasechnik <dima@pasechnik.info>
 Date: Mon, 23 Nov 2026 17:46:21 -0600
-Subject: [PATCH] Support eclib 20261021 alongside the legacy API
+Subject: [PATCH 1/7] Support eclib 20261021 alongside the legacy API
 
 Adapt matrix scalar conversions and modular-symbol constructors and Hecke operators to both APIs. Keep the 20250627 fallback and the existing range of supported system versions.
 
@@ -21,100 +21,6 @@ Based in part on Maximiliano Curia's eclib scalar and PARI signal-header patches
  11 files changed, 191 insertions(+), 51 deletions(-)
  create mode 100644 src/sage/libs/eclib/eclib_compat.h
 
-diff --git a/build/test/test_eclib_meson.py b/build/test/test_eclib_meson.py
-index d2d84b9b4cf..8cd93705ad0 100644
---- a/build/test/test_eclib_meson.py
-+++ b/build/test/test_eclib_meson.py
-@@ -22,7 +22,7 @@ def check_selection(self, system_version, expected, *, option='auto',
-                         arguments=(), windows=False, succeeds=True):
-         source = Path(__file__).resolve().parents[2]
-         dependency = re.search(
--            r'^ec = dependency\(\n.*?^\)',
-+            r'^ec = disabler\(\)\n.*?^if not ec\.found\(\)\n.*?^endif$',
-             (source / 'src/meson.build').read_text(), re.M | re.S,
-         ).group()
-         wrap = configparser.ConfigParser()
-@@ -70,17 +70,17 @@ def check_selection(self, system_version, expected, *, option='auto',
- 
-     def test_compatible_system(self):
-         # Include the old version reported by some compatible conda packages.
--        for version in ('20231211', '20250122', '20250627'):
-+        for version in ('20231211', '20250122', '20250627', '20261021'):
-             with self.subTest(version=version):
-                 self.check_selection(version, 'pkgconfig ' + version)
- 
-     def test_incompatible_or_missing_system(self):
--        for version in ('20231210', '20260422', '20260707', None):
-+        for version in ('20231210', '20260422', '20260707', '20261022', None):
-             with self.subTest(version=version):
-                 self.check_selection(version, 'internal 20250627')
- 
-     def test_disabled(self):
--        for version in ('20250627', '20260707', None):
-+        for version in ('20250627', '20260707', '20261021', None):
-             with self.subTest(version=version):
-                 self.check_selection(version, 'disabled', option='disabled')
- 
-@@ -88,8 +88,10 @@ def test_enabled(self):
-         self.check_selection('20260707', 'internal 20250627', option='enabled')
- 
-     def test_forced_fallback(self):
--        self.check_selection('20250627', 'internal 20250627',
--                             arguments=('--force-fallback-for=eclib',))
-+        for version in ('20250627', '20261021'):
-+            for arguments in (('--force-fallback-for=eclib',), ('--wrap-mode=forcefallback',)):
-+                with self.subTest(version=version, arguments=arguments):
-+                    self.check_selection(version, 'internal 20250627', arguments=arguments)
- 
-     def test_no_fallback(self):
-         self.check_selection('20260707', 'disabled',
-diff --git a/src/meson.build b/src/meson.build
-index 85c57251b29..4004a0ec40f 100644
---- a/src/meson.build
-+++ b/src/meson.build
-@@ -193,18 +193,31 @@ if not mtx.found()
- endif
- png = dependency(['libpng', 'png', 'png16'], version: '>=1.2')
- zlib = dependency('zlib', version: '>=1.2.11')
--# We actually want >= 20250122, but the version number is not updated in the pkgconfig
--# https://github.com/conda-forge/eclib-feedstock/issues/48
--# Later releases change scalar and the modular-symbols API used by our bindings.
--# Use the bundled version until the bindings support that API.
--ec = dependency(
--  'eclib',
--  version: ['>=20231211', '<=20250627'],
--  required: get_option('eclib'),
--  # The fallback requires PARI, which is unavailable in our Windows build.
--  allow_fallback: not is_windows,
--  disabler: true,
-+# Probe the October 2026 API separately from the legacy range. Intermediate
-+# development snapshots changed the modular-symbols API several times.
-+ec = disabler()
-+if (
-+  not get_option('eclib').disabled()
-+  and get_option('wrap_mode') != 'forcefallback'
-+  and 'eclib' not in get_option('force_fallback_for')
- )
-+  ec = dependency(
-+    'eclib',
-+    version: '==20261021',
-+    required: false,
-+    allow_fallback: false,
-+  )
-+endif
-+if not ec.found()
-+  ec = dependency(
-+    'eclib',
-+    # Some compatible conda packages report 20231211 in their pkg-config file.
-+    version: ['>=20231211', '<=20250627'],
-+    required: get_option('eclib'),
-+    allow_fallback: not is_windows,
-+    disabler: true,
-+  )
-+endif
- ecm = cc.find_library('ecm', required: false, disabler: true)
- gmpxx = dependency('gmpxx', required: not is_windows, disabler: true)
- fflas = dependency(
 diff --git a/src/sage/libs/eclib/__init__.pxd b/src/sage/libs/eclib/__init__.pxd
 index c9ee789d6e9..0ed83ddc21f 100644
 --- a/src/sage/libs/eclib/__init__.pxd
@@ -201,10 +107,10 @@ index c9ee789d6e9..0ed83ddc21f 100644
          void display()
          # Here i is the index of the relevant newform in the space,
 diff --git a/src/sage/libs/eclib/constructor.py b/src/sage/libs/eclib/constructor.py
-index 37df4eb935b..8fa153212e9 100644
+index 1ab264e9d60..1285d8156d5 100644
 --- a/src/sage/libs/eclib/constructor.py
 +++ b/src/sage/libs/eclib/constructor.py
-@@ -35,14 +35,13 @@ def CremonaModularSymbols(level, sign=0, cuspidal=False, verbose=0):
+@@ -36,14 +36,13 @@ def CremonaModularSymbols(level, sign=0, cuspidal=False, verbose=0):
          Finished 3-term relations: numrel = 16 ( maxnumrel = 32)
          relmat has 42 nonzero entries (density = 0.0596591)
          Computing kernel...
@@ -324,10 +230,10 @@ index 00000000000..8f4c8ac79d6
 +
 +}  // namespace sage_eclib
 diff --git a/src/sage/libs/eclib/homspace.pyx b/src/sage/libs/eclib/homspace.pyx
-index 7087acfed0e..c8bc86fd1df 100644
+index a0a5699092e..a02a648a05f 100644
 --- a/src/sage/libs/eclib/homspace.pyx
 +++ b/src/sage/libs/eclib/homspace.pyx
-@@ -5,7 +5,7 @@ from cython.operator cimport dereference as deref
+@@ -6,7 +6,7 @@ from cython.operator cimport dereference as deref
  from cython.operator cimport preincrement as inc
  
  from sage.libs.eclib cimport svec, mat, smat
@@ -336,7 +242,7 @@ index 7087acfed0e..c8bc86fd1df 100644
  
  from sage.matrix.matrix_space import MatrixSpace
  from sage.rings.integer_ring import ZZ
-@@ -86,7 +86,7 @@ cdef class ModularSymbols:
+@@ -87,7 +87,7 @@ cdef class ModularSymbols:
              sage: M.level()
              1234
          """
@@ -345,7 +251,7 @@ index 7087acfed0e..c8bc86fd1df 100644
  
      # cpdef int dimension(self):
      def dimension(self):
-@@ -276,7 +276,7 @@ cdef class ModularSymbols:
+@@ -277,7 +277,7 @@ cdef class ModularSymbols:
              sv = M.row(i+1)
              it = sv.begin()
              while it != sv.end():
@@ -374,10 +280,10 @@ index 509bd4d0ce8..f59ae525297 100644
 +    scalar_to_mpz(res.value, s)
 +    return res
 diff --git a/src/sage/libs/eclib/mat.pyx b/src/sage/libs/eclib/mat.pyx
-index 577175d1d08..d82dafe5762 100644
+index 7a722627644..60ae4169e33 100644
 --- a/src/sage/libs/eclib/mat.pyx
 +++ b/src/sage/libs/eclib/mat.pyx
-@@ -2,7 +2,7 @@
+@@ -3,7 +3,7 @@
  Cremona matrices
  """
  
@@ -386,7 +292,7 @@ index 577175d1d08..d82dafe5762 100644
  
  from sage.matrix.matrix_space import MatrixSpace
  from sage.rings.integer_ring import ZZ
-@@ -92,7 +92,7 @@ cdef class Matrix:
+@@ -93,7 +93,7 @@ cdef class Matrix:
          if self.M:
              i, j = ij
              if 0 < i <= self.M[0].nrows() and 0 < j <= self.M[0].ncols():
@@ -395,7 +301,7 @@ index 577175d1d08..d82dafe5762 100644
              raise IndexError("matrix indices out of range")
          raise IndexError("cannot index into an undefined matrix")
  
-@@ -148,7 +148,7 @@ cdef class Matrix:
+@@ -149,7 +149,7 @@ cdef class Matrix:
  ##         """
  ##         return rank(self.M[0])
  
@@ -404,7 +310,7 @@ index 577175d1d08..d82dafe5762 100644
          """
          Return new matrix obtained by adding `s` to each diagonal entry of ``self``.
  
-@@ -161,8 +161,19 @@ cdef class Matrix:
+@@ -162,8 +162,19 @@ cdef class Matrix:
              sage: w = t.add_scalar(3); print(w.str())
              [3 1]
              [1 2]
@@ -425,7 +331,7 @@ index 577175d1d08..d82dafe5762 100644
  
      def charpoly(self, var='x'):
          """
-@@ -222,7 +233,7 @@ cdef class Matrix:
+@@ -223,7 +234,7 @@ cdef class Matrix:
              Ts = MS.element_class(MS, None, False, False)
              for i from 0 <= i < n:
                  for j from 0 <= j < n:
@@ -434,7 +340,7 @@ index 577175d1d08..d82dafe5762 100644
                      if Mij:
                          Ts.set_unsafe(i, j, Mij)
              return Ts
-@@ -231,7 +242,7 @@ cdef class Matrix:
+@@ -232,7 +243,7 @@ cdef class Matrix:
              Td = MS.element_class(MS, None, False, False)
              for i from 0 <= i < n:
                  for j from 0 <= j < n:
@@ -472,10 +378,10 @@ index 332e39c9c43..3f00e4599d6 100644
    )
  endforeach
 diff --git a/src/sage/libs/eclib/newforms.pyx b/src/sage/libs/eclib/newforms.pyx
-index 219fb24d03f..c89d42e6a2a 100644
+index 23978ce8331..8bbc6f5bbed 100644
 --- a/src/sage/libs/eclib/newforms.pyx
 +++ b/src/sage/libs/eclib/newforms.pyx
-@@ -215,7 +215,7 @@ cdef class ECModularSymbol:
+@@ -216,7 +216,7 @@ cdef class ECModularSymbol:
              raise ValueError("ECModularSymbol can only be created with signs +1 or 0, not {}".format(sign))
          self.sign = sign
  
@@ -506,3 +412,17 @@ index 28e6da869b4..4fd406fe92a 100644
    if (!P.isvalid())
      return 1;
    m->process(P, sat);
+
+diff --git a/src/meson.build b/src/meson.build
+index 29800a98b53..3c93b6599b6 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -199,7 +199,7 @@ zlib = dependency('zlib', version: '>=1.2.11')
+ # Use the bundled version until the bindings support that API.
+ ec = dependency(
+   'eclib',
+-  version: ['>=20231211', '<=20250627'],
++  version: ['>=20231211'],
+   required: get_option('eclib'),
+   # The fallback requires PARI, which is unavailable in our Windows build.
+   allow_fallback: not is_windows,

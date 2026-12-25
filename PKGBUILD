@@ -6,142 +6,157 @@
 # Contributor: Stefan Husmann <stefan-husmann at t-online dot de>
 
 pkgname=sagemath-git
-pkgver=11.0.rc0.r0.g8c9249af83a
+pkgver=11.1.beta0.r0.g5311c3a3e7a
 pkgrel=1
 pkgdesc='Open Source Mathematics Software, free alternative to Magma, Maple, Mathematica, and Matlab'
 arch=(x86_64)
 url='http://www.sagemath.org'
 license=(GPL-2.0-or-later)
-depends=(brial
-         cblas
-         cliquer
-         ecl
-         eclib
-         fflas-ffpack
-         flint
-         gap
-         gd
-         gfan
-         givaro
-         glibc
-         glpk
-         gmp
-         gmp-ecm
-         gsl
-         highs
-         iml
-         ipython
-         lcalc
-         libbraiding
-         libgcc
-         libhomfly
-         libmpc
-         libstdc++
-         linbox
-         lrcalc
-         m4ri
-         m4rie
-         maxima-fas
-         mpfi
-         mpfr
-         nauty
-         ntl
-         palp
-         pari
-         pari-galdata
-         pari-seadata-small
-         planarity
-         python
-         python-conway-polynomials
-         python-cvxopt
-         python-cysignals
-         python-cypari2
-         python-docutils
-         python-fpylll
-         python-ipywidgets
-         python-matplotlib
-         python-memory-allocator
-         python-mpmath
-         python-networkx
-         python-numpy
-         python-pexpect
-         python-pillow
-         python-platformdirs
-         python-pplpy
-         python-primecountpy
-         python-pygments
-         python-pyparsing
-         python-requests
-         python-rpy2
-         python-scipy
-         python-sympy
-         python-traitlets
-         rankwidth
-         sage-data-elliptic_curves
-         sage-data-graphs
-         sage-data-polytopes_db
-         singular
-         symmetrica
-         sympow
-         tachyon
-         threejs-sage)
-optdepends=('benzene: for generating fusenes and benzenoids'
-            'blas-openblas: faster linear algebra'
-            'bliss: bliss backend for graph theory'
-            'buckygen: for generating fullerene graphs'
-            'coin-or-csdp: for computing Lovász theta-function of graphs'
-            'coxeter: Coxeter groups implementation'
-            'cryptominisat: SAT solver'
-            'cython: to compile cython code'
-            'dot2tex: for displaying some diagrams'
-            'ffmpeg: to export animations to video'
-            'fricas: FriCAS interface'
-            'imagemagick: to show animations'
-            'jmol: alternative 3D plot engine'
-            'jupyter-jsmol: alternative 3D plot engine in the Jupyter notebook'
-            'lrs: Algorithms for linear reverse search used in game theory and for computing volume of polytopes'
-            'latte-integrale: integral point count in polyhedra'
-            'msolve: polynomial system solving via msolve'
-            'plantri: for generating some classes of graphs'
-            'python-cvxpy: interface for several convex optimization backends'
-            'python-database-cubic-hecke: cubic Hecke algebras'
-            'python-database-knotinfo: interface to the KnotInfo and LinkInfo databases'
-            'python-igraph: igraph backend for graph theory'
-            'python-jupymake: polymake backend for polyhedral computations'
-            'python-khoca: for computing the Khovanov homology of knots'
-            'python-matroid-database: matroids database'
-            'python-phitigra: graph editor'
-            'python-pkgconfig: to compile cython code'
-            'python-pycosat: picosat SAT solver'
-            'python-pynormaliz: Normaliz backend for polyhedral computations'
-            'python-pyscipopt: SCIP mixed integer linear programming backend'
-            'regina: some methods related to low-dimensional topology'
-            'rubiks: Rubiks cube algorithms'
-            'sage-data-cunningham_tables: list of prime numbers in the Cunningham table'
-            'sagemath-doc: HTML documentation'
-            'sagemath-giac: giac integration backend'
-            'shared_meataxe: faster matrix arithmetic over finite fields'
-            'sirocco: for computing the fundamental group of the complement of a plane curve'
-            'snappy-manifolds: for some additional knot methods'
-            'topcom: to compute triangulations of point configurations')
-makedepends=(bliss
-             boost
-             coxeter
-             cython
-             git
-             mcqd
-             meson-python
-             python-build
-             python-installer
-             python-jinja
-             python-pkgconfig
-             python-setuptools
-             shared_meataxe
-             sirocco
-             treedec)
-checkdepends=(python-pytest)
-conflicts=(sagemath)
-provides=(sagemath)
+depends=(
+  brial
+  cblas
+  cliquer
+  ecl
+  eclib
+  fflas-ffpack
+  flint
+  gap
+  gd
+  gfan
+  givaro
+  glibc
+  gmp
+  gmp-ecm
+  gsl
+  highs
+  iml
+  ipython
+  lcalc
+  libbraiding
+  libgcc
+  libhomfly
+  libmpc
+  libstdc++
+  linbox
+  lrcalc
+  m4ri
+  m4rie
+  maxima-fas
+  mpfi
+  mpfr
+  nauty
+  ntl
+  palp
+  pari
+  pari-galdata
+  pari-seadata-small
+  planarity
+  python
+  python-conway-polynomials
+  python-cvxopt
+  python-cysignals
+  python-cypari2
+  python-docutils
+  python-fpylll
+  python-ipywidgets
+  python-matplotlib
+  python-memory-allocator
+  python-mpmath
+  python-networkx
+  python-numpy
+  python-pexpect
+  python-pillow
+  python-platformdirs
+  python-pplpy
+  python-primecountpy
+  python-pygments
+  python-pyparsing
+  python-requests
+  python-rpy2
+  python-scipy
+  python-sympy
+  python-traitlets
+  rankwidth
+  sage-data-elliptic_curves
+  sage-data-graphs
+  sage-data-polytopes_db
+  singular
+  symmetrica
+  sympow
+  tachyon
+  threejs-sage
+)
+optdepends=(
+  'benzene: for generating fusenes and benzenoids'
+  'blas-openblas: faster linear algebra'
+  'bliss: bliss backend for graph theory'
+  'buckygen: for generating fullerene graphs'
+  'coin-or-cbc: COIN numerical backend'
+  'coin-or-csdp: for computing Lovász theta-function of graphs'
+  'coxeter: Coxeter groups implementation'
+  'cryptominisat: SAT solver'
+  'cython: to compile cython code'
+  'dot2tex: for displaying some diagrams'
+  'ffmpeg: to export animations to video'
+  'fricas: FriCAS interface'
+  'glpk: GLPK numerical backend (deprecated)'
+  'imagemagick: to show animations'
+  'jmol: alternative 3D plot engine'
+  'jupyter-jsmol: alternative 3D plot engine in the Jupyter notebook'
+  'lrs: Algorithms for linear reverse search used in game theory and for computing volume of polytopes'
+  'latte-integrale: integral point count in polyhedra'
+  'msolve: polynomial system solving via msolve'
+  'plantri: for generating some classes of graphs'
+  'python-cvxpy: interface for several convex optimization backends'
+  'python-database-cubic-hecke: cubic Hecke algebras'
+  'python-database-knotinfo: interface to the KnotInfo and LinkInfo databases'
+  'python-igraph: igraph backend for graph theory'
+  'python-jupymake: polymake backend for polyhedral computations'
+  'python-khoca: for computing the Khovanov homology of knots'
+  'python-matroid-database: matroids database'
+  'python-phitigra: graph editor'
+  'python-pkgconfig: to compile cython code'
+  'python-pycosat: picosat SAT solver'
+  'python-pynormaliz: Normaliz backend for polyhedral computations'
+  'python-pyscipopt: SCIP mixed integer linear programming backend'
+  'regina: some methods related to low-dimensional topology'
+  'rubiks: Rubiks cube algorithms'
+  'sage-data-cunningham_tables: list of prime numbers in the Cunningham table'
+  'sagemath-doc: HTML documentation'
+  'sagemath-giac: giac integration backend'
+  'shared_meataxe: faster matrix arithmetic over finite fields'
+  'sirocco: for computing the fundamental group of the complement of a plane curve'
+  'snappy-manifolds: for some additional knot methods'
+  'topcom: to compute triangulations of point configurations'
+)
+makedepends=(
+  bliss
+  boost
+  coin-or-cbc
+  coxeter
+  cython
+  git
+  glpk
+  mcqd
+  meson-python
+  python-build
+  python-installer
+  python-jinja
+  python-pkgconfig
+  python-setuptools
+  shared_meataxe
+  sirocco
+  treedec
+)
+checkdepends=(
+  python-pytest
+)
+conflicts=(
+  sagemath
+)
+provides=(
+  sagemath
+)
 source=(
   git+https://github.com/sagemath/sage#branch=develop
   latte-count.patch
@@ -149,7 +164,7 @@ source=(
 )
 sha256sums=('SKIP'
             'c3aa0243de70fe9c58772c83e748510b7af6950f98d01b3a819e6f8d1232c797'
-            '7b797df6147a48473d7f9dfae1eff279da38ecaef08c79ff4b988a899f474b80')
+            '39ccf5ed80adcb298629f287fb742539201073676ea5fa60452ac10fc55cc2a8')
 
 pkgver() {
   cd sage
