@@ -1,6 +1,6 @@
 pkgbase = emdash-app
 	pkgdesc = Run multiple coding agents in parallel
-	pkgver = 1.2.23
+	pkgver = 1.2.25
 	pkgrel = 1
 	url = https://github.com/generalaction/emdash
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = emdash-app
 	conflicts = emdash-bin
 	options = !strip
 	options = !debug
-	source = emdash-app-1.2.23.deb::https://github.com/generalaction/emdash/releases/download/v1.2.23/emdash-amd64.deb
-	sha256sums = 3e55773981cb9dfc5b0f51436d4490caa0e7d212710a39dd599fdf77ca616ed9
+	source = emdash-app-1.2.25.deb::https://github.com/generalaction/emdash/releases/download/v1.2.25/emdash-amd64.deb
+	sha256sums = cb720ad19699e911a0fe233a97059dbd2d909a58b5bf82eea5ab85dc8e93ff56
 
 pkgname = emdash-app
