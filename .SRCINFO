@@ -1,0 +1,20 @@
+pkgbase = gnome-shell-extension-window-resizer-git
+	pkgdesc = Resize the focused window to predefined sizes using keyboard shortcuts (git version)
+	pkgver = 4.r0.gfce6c7d
+	pkgrel = 1
+	url = https://github.com/JavierMonton/gnome-window-resizer
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	depends = gnome-shell
+	depends = gjs
+	depends = glib2
+	depends = mutter
+	depends = gtk4
+	depends = libadwaita
+	provides = gnome-shell-extension-window-resizer=4.r0.gfce6c7d
+	conflicts = gnome-shell-extension-window-resizer
+	source = git+https://github.com/JavierMonton/gnome-window-resizer.git#branch=main
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-window-resizer-git
