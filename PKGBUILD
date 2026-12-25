@@ -5,7 +5,7 @@
 
 pkgname=guitarist-tools-appimage
 _pkgname=guitarist-tools
-pkgver=2.39.0
+pkgver=2.41.0
 pkgrel=1
 pkgdesc='Local-first guitar practice studio and Neural Amp Modeler rig (AppImage)'
 arch=(x86_64)
@@ -36,7 +36,7 @@ source=(
   "LICENSE-$pkgver::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v$pkgver/LICENSE"
 )
 noextract=("$_appimage")
-sha256sums=('f40e7f7f823a46c005cd663194cc7f2b32043b316f046b6e619dc5d063ee524a'
+sha256sums=('b2f9330463a43f7fbb20e0964936584d36ec0a1d0db678e5635a3645965fb7be'
             '2130d8694c3b35ac340097c9ba4019a4fb0ef1d3b353b4308b5a6a2436eea200')
 
 prepare() {
