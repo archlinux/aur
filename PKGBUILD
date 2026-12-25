@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=CytoML
-_pkgver=2.22.0
+_pkgver=2.26.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -48,10 +48,10 @@ optdepends=(
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
         "system-hdf5.patch")
-md5sums=('2a626fdc88d97752c953adfdb5a54f63'
-         'c830342f553f0cfc7ac954ec93b429c2')
-b2sums=('1cb6a76d18f13987b3bbd9ebfaa34de05d217ee260a8680e77574645751ba012c74733faec1ad33f4122a440c509917739ee1a578ec29511f661a6a038eaf72e'
-        '841b451423480c8a53debd7b63f5d83e27ffb064e2eff8051f284560f658cac1826fbf0172fad09aa3810f78e7a4cfd3ad41bdaf3fc28ec4c8d76ed2f418e666')
+md5sums=('c3b89b6af4e28c073fee716ace425c68'
+         '5ecae3fceed3ab71ffe515585cf7e933')
+b2sums=('e953ac51557c626d7134fe841d5623277ab875be95a4f453f2668561cd4a27dbba02337f2c4be707630fcbf58106e9fcb72396599103688e6c86c593f4ac51d8'
+        '2f4906192035d7bd8672a676e700a25b50d2f652b89c08f3f8473227acb1995e414c96f79fd7af9abdc045122bdb7bdb680944a14cceca45554580b8ebfa7bf4')
 
 prepare() {
   # use system hdf5

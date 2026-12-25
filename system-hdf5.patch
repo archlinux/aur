@@ -6,8 +6,7 @@ index 9b169a2..d12c8be 100644
  This makefile requires GNU Make.
  endif
  	
--CXX_STD = CXX11
-+CXX_STD = CXX17
+ CXX_STD = CXX17
  
  PKG_CPPFLAGS =-DROUT -I../inst/include/ @PKG_CPPFLAGS@ -DBOOST_NO_AUTO_PTR 
  
