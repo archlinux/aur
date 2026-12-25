@@ -1,0 +1,22 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,7 +49,7 @@
+ 
+ # PIM packages
+ find_package(KPim6Akonadi ${KDEPIMLIBS_LIB_VERSION} CONFIG REQUIRED)
+-find_package(KPim6Mime ${KMIME_LIB_VERSION} CONFIG REQUIRED)
++find_package(KF6Mime ${KMIME_LIB_VERSION} CONFIG REQUIRED)
+ find_package(KPim6AkonadiNotes ${AKONADINOTES_LIB_VERSION} CONFIG REQUIRED)
+ find_package(KPim6TextEdit ${KPIMTEXTEDIT_LIB_VERSION} CONFIG REQUIRED)
+ find_package(KPim6KontactInterface ${KONTACTINTERFACE_LIB_VERSION} CONFIG REQUIRED)
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -53,7 +53,7 @@
+   Qt::PrintSupport
+   KF6::Bookmarks
+   KF6::TextWidgets
+-  KPim6::Mime
++  KF6::Mime
+   KPim6::AkonadiCore
+   KPim6::AkonadiWidgets
+   KPim6::PimTextEdit
