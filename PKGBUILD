@@ -1,6 +1,6 @@
 # Maintainer: c0m4r <https://github.com/c0m4r>
 pkgname=kula
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Lightweight, self-contained monitoring tool"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('AGPL-3.0')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/c0m4r/kula/archive/${pkgver}.tar.gz")
-sha256sums=('c5adffc7d4c7ef1295e8779958ac16d914f289c441b7780095eec8536c58062b')
+sha256sums=('9242d18773495b9752ef1b43468df64a83d869134baae49d72badd698d05172a')
 install='kula.install'
 
 check() {
