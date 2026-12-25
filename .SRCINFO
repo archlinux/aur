@@ -1,0 +1,26 @@
+pkgbase = tlescope-bin
+	pkgdesc = TLEscope is a satellite visualization tool designed to transform Two-Line Element (TLE) sets into intuitive, interactive data.
+	pkgver = 3.9.3
+	pkgrel = 3
+	url = https://github.com/aweeri/TLEscope
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = make
+	depends = base-devel
+	depends = git
+	depends = alsa-lib
+	depends = libx11
+	depends = libxrandr
+	depends = libxi
+	depends = mesa
+	depends = glu
+	depends = libxcursor
+	depends = libxinerama
+	depends = wayland
+	depends = libxkbcommon
+	depends = curl
+	conflicts = tlescope-git
+	source = https://github.com/aweeri/TLEscope/releases/latest/download/TLEscope-Linux-Portable.zip
+	sha256sums = SKIP
+
+pkgname = tlescope-bin
