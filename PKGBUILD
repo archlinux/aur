@@ -1,6 +1,6 @@
 pkgname=omaclip-bin
 pkgver=0.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop clipboard manager with secure mesh sync — peers auto-discover and share clipboards across your local network"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rhemvi/omaclip"
@@ -15,8 +15,8 @@ provides=('omaclip')
 conflicts=('omaclip')
 source_x86_64=("omaclip-linux-amd64-${pkgver}::${url}/releases/download/v${pkgver}/omaclip-linux-amd64")
 source_aarch64=("omaclip-linux-arm64-${pkgver}::${url}/releases/download/v${pkgver}/omaclip-linux-arm64")
-source=("appicon.png::${url}/releases/download/v${pkgver}/appicon.png"
-  "LICENSE::https://raw.githubusercontent.com/rhemvi/omaclip/v${pkgver}/LICENSE"
+source=("omaclip-icon-${pkgver}.png::${url}/releases/download/v${pkgver}/appicon.png"
+  "omaclip-LICENSE-${pkgver}::https://raw.githubusercontent.com/rhemvi/omaclip/v${pkgver}/LICENSE"
   "omaclip.desktop")
 sha256sums=('1c86122e73de557ffc286b9c5d2b711a05d7297396ee2c3f4b4b21aa7fd6c48e'
             '436671e03fa1c9439db7bf106dc1b5bb3d9936976029df57d729517c412b8f81'
@@ -30,7 +30,7 @@ package() {
   else
     install -Dm755 omaclip-linux-arm64-${pkgver} "${pkgdir}/usr/bin/omaclip"
   fi
-  install -Dm644 appicon.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/omaclip.png"
+  install -Dm644 "omaclip-icon-${pkgver}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/omaclip.png"
   install -Dm644 omaclip.desktop "${pkgdir}/usr/share/applications/omaclip.desktop"
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/omaclip/LICENSE"
+  install -Dm644 "omaclip-LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/omaclip/LICENSE"
 }
