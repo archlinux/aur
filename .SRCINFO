@@ -6,7 +6,6 @@ pkgbase = xibe-bin
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	optdepends = bubblewrap: sandbox bash/diagnostics tool calls
 	optdepends = openssh: for `xibe airgap`
 	provides = xibe
 	provides = agentty

@@ -11,8 +11,7 @@ license=('MIT')
 provides=("$_pkgname" 'agentty')
 conflicts=("$_pkgname" 'agentty' 'agentty-bin')
 replaces=('agentty-bin')
-optdepends=('bubblewrap: sandbox bash/diagnostics tool calls'
-            'openssh: for `xibe airgap`')
+optdepends=('openssh: for `xibe airgap`')
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/xibe-linux-x86_64")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/xibe-linux-aarch64")
