@@ -2,13 +2,13 @@
 
 pkgname=edgemap
 pkgver=1.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="DualSense UHID proxy — remap, combo, macro, profile auto-switching"
 arch=('x86_64')
 url="https://github.com/Kurobac/edgemap"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc')
-makedepends=('cargo' 'systemd-libs')
+depends=('libgcc' 'glibc' 'systemd-libs')
+makedepends=('cargo')
 optdepends=('opus: experimental Bluetooth speaker audio'
     'libnotify: desktop notifications on profile switch'
     'python-pyqt6: GUI config editor (edgemap-gui)'
