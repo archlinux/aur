@@ -1,0 +1,16 @@
+pkgbase = mainichigo
+	pkgdesc = A wallpaper that plays out one game of Go a day, stone by stone
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/apetresc/mainichigo
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only AND BSD-3-Clause
+	makedepends = go
+	depends = glibc
+	source = mainichigo-1.1.0.tar.gz::https://github.com/apetresc/mainichigo/archive/refs/tags/v1.1.0.tar.gz
+	source = mainichigo.service
+	sha256sums = 9ee5ef5e1825111b2011249b460320aea3667eac1ef4beeb72ca7b350c9bc9b2
+	sha256sums = b1d4584e2e29bddbfcfd49b7eaa8b547d2d87a6e33d117eff43cc1141312f3dd
+
+pkgname = mainichigo

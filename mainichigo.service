@@ -1,0 +1,14 @@
+[Unit]
+Description=Mainichigo, a game of Go on your wallpaper
+Documentation=https://github.com/apetresc/mainichigo
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/mainichigo run
+Restart=on-failure
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=graphical-session.target
