@@ -2,11 +2,12 @@
 # Contributor: username227 <gfrank227 [at] gmail [dot] com>
 
 ## options
-: ${_use_clang:=false}
+: ${_use_clang:=true}
+: ${_use_sodeps:=false}
 
 _pkgname="shadps4"
 pkgname="$_pkgname"
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Sony PlayStation 4 emulator"
 url="https://github.com/shadps4-emu/shadPS4"
@@ -14,24 +15,20 @@ license=('GPL-2.0-or-later')
 arch=('aarch64' 'x86_64')
 
 depends=(
-  'libavcodec.so'    # ffmpeg
-  'libavformat.so'   # ffmpeg
-  'libavutil.so'     # ffmpeg
-  'libcrypto.so'     # openssl
-  'libfmt.so'        # fmt
-  'libfreetype.so'   # freetype2
-  'libminiupnpc.so'  # miniupnpc
-  'libpng16.so'      # libpng
-  'libssl.so'        # openssl
-  'libswresample.so' # ffmpeg
-  'libswscale.so'    # ffmpeg
-  'libudev.so'       # systemd-libs
-  'libuuid.so'       # util-linux-libs
-  'libxxhash.so'     # xxhash
-  'libz.so'          # zlib
+  'ffmpeg'
+  'fmt'
+  'freetype2'
+  'libatomic'
+  'libpng'
+  'miniupnpc'
   'miniz'
+  'openssl'
   'pugixml'
   'sdl3'
+  'systemd-libs'
+  'util-linux-libs'
+  'xxhash'
+  'zlib'
 )
 makedepends=(
   'boost'
@@ -58,7 +55,7 @@ options=('!lto')
 
 _pkgsrc="$_pkgname"
 source=("$_pkgsrc"::"git+$url.git#tag=v.$pkgver")
-sha256sums=('fc76ff7bcde804e6706ee98ef850efc3d9a8e20f8b532557931de48534034c82')
+sha256sums=('4a2c35d6732d19d9a1846883f24182dec83b8631b1ca9309c43718f0a1c2cbf6')
 
 prepare() {
   cd "$_pkgsrc"
@@ -109,15 +106,15 @@ prepare() {
 
 build() {
   if [[ "${_use_clang::1}" == "t" ]]; then
-    export CC CXX LDFLAGS
-    CC=clang
-    CXX=clang++
-    LDFLAGS+=" -fuse-ld=lld"
+    export CC=clang CXX=clang++ LDFLAGS+=" -fuse-ld=lld"
   fi
 
   # no longer buildable with pure v1
   export CFLAGS+=" -msse4.1 -DNDEBUG"
   export CXXFLAGS+=" -msse4.1 -DNDEBUG"
+
+  # silence warnings
+  #export CXXFLAGS+=' -Wno-deprecated-declarations'
 
   local _cmake_options=(
     -B build
@@ -140,5 +137,27 @@ build() {
 }
 
 package() {
+  if [[ "${_use_sodeps::1}" == "t" ]]; then
+    eval "depends+=(
+      libatomic.so
+      libavcodec.so
+      libavformat.so
+      libavutil.so
+      libcrypto.so
+      libfmt.so
+      libfreetype.so
+      libminiupnpc.so
+      libpng16.so
+      libssl.so
+      libswresample.so
+      libswscale.so
+      libudev.so
+      libuuid.so
+      libxxhash.so
+      libz.so
+      libzstd.so
+    )"
+  fi
+
   install -Dm755 build/shadps4 "$pkgdir/usr/bin/${_pkgname}"
 }
