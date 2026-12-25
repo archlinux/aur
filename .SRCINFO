@@ -1,6 +1,6 @@
 pkgbase = pi-env
 	pkgdesc = Remote execution environment daemon for Pi
-	pkgver = 1.11.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/earendil-works/pi
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pi-env
 	depends = libgcc
 	depends = glibc
 	options = !lto
-	source = pi-env-1.11.0.tar.gz::https://github.com/earendil-works/pi/archive/a48e3bd9583cabb001cdd41931571033be1d1f7c.tar.gz
+	source = pi-env-1.12.0.tar.gz::https://github.com/earendil-works/pi/archive/a48e3bd9583cabb001cdd41931571033be1d1f7c.tar.gz
 	sha256sums = 5fb8ceca05daf7cf66cd6b9b7b732f0d61b9ad778468cd7bb70f6fee50e7e395
 
 pkgname = pi-env
