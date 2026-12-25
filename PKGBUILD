@@ -1,7 +1,7 @@
 # Maintainer: Orang Studio <https://github.com/Orang-Studio>
 pkgname=orangtask-bin
 _pkgname=orangtask
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Native desktop client for OrangTask (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('krunner: search tasks from KRunner'
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 source=("$_pkgname-v${pkgver}-linux-x86_64.tar.gz::https://github.com/Orang-Studio/OrangTask/releases/download/v${pkgver}/orangtask-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('26926291da24fce546fafe62f5c4ec627c29d866c0376770343543d880a091a6')
+sha256sums=('599eff59427accb9212cb3f96a62c1fc7d1280646c1fb41b3dce4299a2942bd6')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"

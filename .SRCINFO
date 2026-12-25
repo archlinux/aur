@@ -1,6 +1,6 @@
 pkgbase = orangtask-bin
 	pkgdesc = Native desktop client for OrangTask (prebuilt binary)
-	pkgver = 3.0.0
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://task.oranges.lt
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = orangtask-bin
 	provides = orangtask
 	conflicts = orangtask
 	conflicts = orangtask-git
-	source = orangtask-v3.0.0-linux-x86_64.tar.gz::https://github.com/Orang-Studio/OrangTask/releases/download/v3.0.0/orangtask-v3.0.0-linux-x86_64.tar.gz
-	sha256sums = 26926291da24fce546fafe62f5c4ec627c29d866c0376770343543d880a091a6
+	source = orangtask-v3.1.0-linux-x86_64.tar.gz::https://github.com/Orang-Studio/OrangTask/releases/download/v3.1.0/orangtask-v3.1.0-linux-x86_64.tar.gz
+	sha256sums = 599eff59427accb9212cb3f96a62c1fc7d1280646c1fb41b3dce4299a2942bd6
 
 pkgname = orangtask-bin
