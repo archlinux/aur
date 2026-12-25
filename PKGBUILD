@@ -8,12 +8,13 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=ramcleaner
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Find processes holding unused memory, attribute them to their owner, and stop them only after approval'
 arch=('any')
 url='https://github.com/eserlxl/ramCleaner'
 license=('GPL-3.0-or-later')
+validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('python>=3.11')
 makedepends=('git')
 optdepends=('libnotify: Stop/Later/Hide/Details desktop notifications for ramcleaner watch' 'zenity: Hide duration menu and Details checklist for ramcleaner watch' 'kdialog: Hide duration menu and Details checklist for ramcleaner watch with dialog = "kdialog"')
@@ -33,13 +34,23 @@ check() {
 }
 
 package() {
-    cd "$srcdir/$pkgname"
+    [[ -n "${srcdir:-}" ]] || return 1
+    cd "$srcdir/$pkgname" || return 1
+    local project_root src_root
+    IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
+        printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
+        return 1
+    fi
     # Install license file
     for name in LICENSE LICENSE.txt LICENSE.md LICENCE COPYING COPYING.md; do
-        [[ -f "$name" ]] && install -Dm644 "$name" "$pkgdir/usr/share/licenses/$pkgname/LICENSE" && break
+        if [[ -f "$name" ]]; then
+            install -Dm644 "$name" "$pkgdir/usr/share/licenses/$pkgname/LICENSE" || return 1
+            break
+        fi
     done
     # Install Make build artifacts
     make install DESTDIR="$pkgdir" PREFIX=/usr
     python -m compileall -q -o 0 -o 1 -o 2 -d /usr/lib/ramcleaner "$pkgdir/usr/lib/ramcleaner"
 }
-validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
