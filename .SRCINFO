@@ -11,6 +11,7 @@ pkgbase = finamp-git
 	makedepends = cmake
 	makedepends = fvm
 	makedepends = ninja
+	makedepends = patchelf
 	makedepends = xz
 	depends = gtk3
 	depends = pango

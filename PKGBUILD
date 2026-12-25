@@ -12,7 +12,7 @@ arch=("x86_64" "aarch64")
 url="https://github.com/finamp-app/finamp"
 license=('MPL-2.0')
 depends=('gtk3' 'pango')
-makedepends=('git' 'clang' 'cmake' 'fvm' 'ninja' 'xz')
+makedepends=('git' 'clang' 'cmake' 'fvm' 'ninja' 'patchelf' 'xz')
 provides=('finamp')
 conflicts=('finamp')
 source=("$_pkgname::git+$url.git#branch=redesign")
@@ -38,6 +38,9 @@ package() {
     cd "$_pkgname/build/linux/x64/release/bundle"
     install -dm755 "$pkgdir/opt/$_pkgname"
     cp -rdp --no-preserve=ownership . "$pkgdir/opt/$_pkgname/"
+
+    # Fix RUNPATHs
+    patchelf --set-rpath '$ORIGIN' "$pkgdir/opt/$_pkgname/lib"/*.so
 
     cd "$srcdir/$_pkgname"
     # Install desktop entry
