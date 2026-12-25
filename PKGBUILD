@@ -8,7 +8,7 @@ license=('GPL-3.0-or-later')
 depends=()
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/emte3nkaa/passgen/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('44e9975c77a9b3aa0f7a66d256107d2bff506b6d5616e0976baf5144cd2f4146')
+sha256sums=('3a4384fb48cb1b3f2df21eb67c83269286a6a096e12285aea6b53c49ff81b370')
 
 build() {
 	cd "$srcdir/passgen-$pkgver"
