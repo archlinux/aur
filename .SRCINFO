@@ -1,7 +1,7 @@
 pkgbase = vellum-annotate-git
 	pkgdesc = Live screen annotation overlay for Wayland
 	pkgver = 1.0.0.r10.g535647d
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/greyxp1/vellum
 	arch = any
 	license = MIT
@@ -13,7 +13,7 @@ pkgbase = vellum-annotate-git
 	depends = libxkbcommon
 	depends = fontconfig
 	depends = vulkan-icd-loader
-	depends = gcc-libs
+	depends = libgcc
 	provides = vellum-annotate
 	conflicts = vellum-annotate
 	conflicts = vellum
