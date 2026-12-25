@@ -5,13 +5,13 @@
 
 pkgname=libkcompactdisc
 pkgver=25.12.4
-pkgrel=1
+pkgrel=2
 pkgdesc='A library for interfacing with CDs'
 url='https://www.kde.org/'
 arch=(x86_64)
 license=(GPL-2.0-or-later LGPL-2.0-or-later)
 depends=(alsa-lib
-         gcc-libs
+         libstdc++
          glibc
          ki18n
          phonon-qt6
