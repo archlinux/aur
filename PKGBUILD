@@ -1,16 +1,17 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=highway-git
-pkgver=1.3.0.r146.g52a2d98d
+pkgver=1.4.0.r900.gfd647c28
 pkgrel=1
 pkgdesc='A C++ library that provides portable SIMD/vector intrinsics (git version)'
 arch=('x86_64')
 url='https://github.com/google/highway/'
 license=('Apache-2.0 OR BSD-3-Clause')
 depends=(
-    'gcc-libs'
     'glibc'
-    'gtest')
+    'gtest'
+    'libgcc'
+    'libstdc++')
 makedepends=(
     'cmake'
     'git')
@@ -24,13 +25,14 @@ pkgver() {
 }
 
 build() {
+    export CFLAGS+=' -DNDEBUG'
     cmake -B build -S highway \
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DBUILD_SHARED_LIBS:BOOL='ON' \
         -DHWY_SYSTEM_GTEST:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
