@@ -1,0 +1,14 @@
+pkgbase = vhf-contest-trainer-git
+	pkgdesc = VHF SSB contest simulator (similar to Morse Runner, but with voice audio). by Costantino IC8TEM (precompiled)
+	pkgver = 1.5.10
+	pkgrel = 1
+	url = https://github.com/ic8tem/vhf-contest-trainer
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = vhf-contest-trainer
+	conflicts = vhf-contest-trainer
+	options = !strip
+
+pkgname = vhf-contest-trainer-git
