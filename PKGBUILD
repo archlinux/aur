@@ -1,6 +1,6 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
 pkgname=swiftify-bin
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="A Spotify player for the desktop, built with Qt Quick and a Rust core (precompiled binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
 provides=('swiftify')
 conflicts=('swiftify')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/swiftify-org/swiftify/releases/download/v${pkgver}/swiftify-${pkgver}-linux-${CARCH}.tar.gz")
-sha256sums=('abde6e794da69b031ee69f047db70bf82b50bb4d9cd19778036b2b16102f71fe')
+sha256sums=('bc7d991449293eabd4c266ab4cb19cc083836ef9a1058e9ad57d152757032c1e')
 
 package() {
     cd "swiftify-${pkgver}-linux-${CARCH}"
