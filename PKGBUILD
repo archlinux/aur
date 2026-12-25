@@ -1,7 +1,7 @@
 # Maintainer: bakatrouble <bakatrouble@gmail.com>
 pkgname=bakajiten-git
 _pkgname=bakajiten
-pkgver=0.5.0.r0.g0000000
+pkgver=0.5.0.r1.g44bb7ed
 pkgrel=1
 pkgdesc='Japanese dictionary with handwriting recognition (latest master)'
 arch=('x86_64' 'aarch64')
