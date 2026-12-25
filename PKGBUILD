@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=tca-calendar
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Desktop calendar for CalDAV with clocko:do time tracking"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('cargo' 'cargo-auditable' 'git' 'file' 'nodejs' 'pnpm' 'base-devel'
 options=('!strip' '!emptydirs')
 source=("$pkgname-v$pkgver.tar.gz::https://github.com/hrzlgnm/tca/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-v$pkgver.tar.gz.sig::https://github.com/hrzlgnm/tca/releases/download/v$pkgver/v$pkgver.tar.gz.asc")
-sha256sums=('598e840dd28712e1b95c103e6fafa6b76c91d1806892c84b95e24584bed1382b' 'SKIP')
+sha256sums=('9ffa5f6a8aaeba915b28767da99998f6251211a7d04661c054a7cb3f90d0f0b2' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="tca-$pkgver"
 prepare() {
