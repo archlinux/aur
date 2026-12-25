@@ -1,0 +1,38 @@
+post_install() {
+  cat <<'EOF'
+==> dictate-linux installed.
+
+Next steps (run as your regular user, not root):
+  1. Ensure your user is in the `input` group for evdev hotkeys (Right Alt):
+       sudo usermod -aG input "$USER"
+     (log out and back in if you were just added)
+
+  2. Optional config (uses built-in defaults if omitted):
+       mkdir -p ~/.config/dictate
+       cp /usr/share/doc/dictate-linux/config.example.toml ~/.config/dictate/config.toml
+
+  3. Enable and start the systemd user service:
+       systemctl --user daemon-reload
+       systemctl --user enable --now dictate.service
+
+  Check status / logs:
+       dictate status
+       journalctl --user -u dictate.service -f
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+==> dictate-linux upgraded.
+Reload and restart the user service if it is running:
+  systemctl --user daemon-reload
+  systemctl --user try-restart dictate.service
+EOF
+}
+
+pre_remove() {
+  cat <<'EOF'
+==> Before uninstalling, stop/disable the user service for each user:
+  systemctl --user disable --now dictate.service
+EOF
+}
