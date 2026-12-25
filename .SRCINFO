@@ -1,7 +1,7 @@
 pkgbase = figcraft-bin
 	pkgdesc = Open-source interface design and prototyping app, Figma alternative (prebuilt binary)
-	pkgver = 0.19.0
-	pkgrel = 2
+	pkgver = 0.21.0
+	pkgrel = 1
 	url = https://github.com/storytold/figcraft
 	arch = x86_64
 	arch = aarch64
@@ -31,15 +31,15 @@ pkgbase = figcraft-bin
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = zenity: open and save dialogs when no portal is available
 	optdepends = xdg-utils: open links with xdg-open
-	provides = figcraft=0.19.0
+	provides = figcraft=0.21.0
 	conflicts = figcraft
 	options = !strip
 	options = !debug
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
-	source_x86_64 = figcraft-0.19.0-linux-x86_64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-0.19.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = fd640e7b3af81a5a8661c808f353ce4f0902d2e05af111f61af9e8d603433b60
-	source_aarch64 = figcraft-0.19.0-linux-aarch64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-0.19.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 72bc333c62bfd53997e82a4e6ce01bbc309549b24c3da2345f48e6960eaac2e8
+	source_x86_64 = figcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 89efe1ee3cfdd1db99afe319428045041509a1dec1e64addcdd3e06662e567b7
+	source_aarch64 = figcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f289aa79c0720b2979a54aa8b8886fe1a7b86017c3d3ad086c16c6a6ca5fcd75
 
 pkgname = figcraft-bin
