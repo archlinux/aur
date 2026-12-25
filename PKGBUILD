@@ -1,9 +1,9 @@
 pkgname=blood-lang
-pkgver=0.0.22
+pkgver=0.0.23
 pkgrel=1
 # The Blood compiler is written in Blood. This is the release that upstream pins
 # in .github/release/seed.json to compile pkgver. The package does not install it.
-_seedver=0.0.21
+_seedver=0.0.22
 pkgdesc="Stupidly fast language for building anything"
 arch=('x86_64')
 url="https://github.com/anomalyco/blood"
@@ -22,8 +22,8 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${url}/releases/download/v${_seedver}/blood-${_seedver}-linux-x86_64.tar.gz"
 )
-sha256sums=('ea5e116076cce0174282de8d9c7b2ba24ef6f4e2511085ef8c5291ae9c4f0fcb'
-            'd04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c')
+sha256sums=('0c2fd699b09525d0cae2f31167295baea5dd85db3b13fd4337db675c0cb7272c'
+            'f2189452575967f00d754e8a9c67dc6a915f9d8e8110b65514dcf52547e20b7b')
 
 prepare() {
   # Stop if the seed is not the file that upstream pins for this release.
@@ -39,7 +39,7 @@ build() {
 
   sh tools/stage-bootstrap-ws.sh "${srcdir}/compiler" .
   cd "${srcdir}/compiler"
-  "${srcdir}/blood" --db "${srcdir}/compiler-db" build blood.drive.main -o "${out}/blood"
+  "${srcdir}/blood" --db "${srcdir}/compiler-db" build ${BLOOD_BUILD_FLAGS} blood.drive.main -o "${out}/blood"
   strip --strip-all "${out}/blood"
   "${out}/blood" build --std-store "${out}/std-store"
 
@@ -49,7 +49,7 @@ build() {
   cp -a "../blood-${pkgver}/pkg/"{binfmt,tar} pkg/
   cp -a "../blood-${pkgver}/apps/bdev" apps/
   echo 'Workspace { members: ["std", "pkg/binfmt", "pkg/tar", "apps/bdev"] }' > workspace.blood
-  "${out}/blood" --db "${srcdir}/dev-db" build bdev.main -o "${out}/blood-dev"
+  "${out}/blood" --db "${srcdir}/dev-db" build ${BLOOD_BUILD_FLAGS} bdev.main -o "${out}/blood-dev"
   strip --strip-all "${out}/blood-dev"
 
   cd "${srcdir}/blood-${pkgver}"
