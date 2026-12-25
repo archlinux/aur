@@ -1,7 +1,7 @@
 # Maintainer: lanthora <lanthora@outlook.com>
 
 pkgname=candy-git
-pkgver=6.1.9.r0.gdd90c24
+pkgver=6.1.13.r5.gc9cb2fb
 pkgrel=1
 pkgdesc="A tool for creating and managing a virtual network implemented in C++"
 url="https://github.com/lanthora/candy"
@@ -10,7 +10,7 @@ arch=('x86_64' 'aarch64' 'armv7h' 'riscv64' 'loong64')
 source=("$pkgname::git+https://github.com/lanthora/candy.git#branch=master" )
 sha256sums=('SKIP')
 makedepends=('cmake' 'ninja' 'pkgconf' 'gcc' 'git')
-depends=('glibc' 'gcc-libs' 'openssl' 'poco')
+depends=('glibc' 'libgcc' 'libstdc++' 'openssl' 'poco')
 conflicts=('candy')
 backup=('etc/candy.cfg')
 
