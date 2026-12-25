@@ -5,12 +5,12 @@
 
 pkgname=qmc2
 pkgver=0.243
-pkgrel=9
+pkgrel=10
 pkgdesc='Qt based UNIX MAME frontend supporting SDLMAME'
 url='https://github.com/qmc2/qmc2-mame-fe'
 license=(GPL-2.0-only)
 arch=(x86_64)
-depends=(gcc-libs
+depends=(libgcc libstdc++
          glibc
          qt5-base
          qt5-multimedia
