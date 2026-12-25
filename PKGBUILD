@@ -4,7 +4,7 @@
 
 pkgname=iptvnator-bin
 pkgver=0.26.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Video player for IPTV playlists (m3u, m3u8) with EPG, favorites, and TV archive support."
 arch=('x86_64')
 url="https://github.com/4gray/iptvnator"
@@ -16,7 +16,8 @@ depends=(
   'cairo'
   'dbus'
   'expat'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glib2'
   'gtk3'
   'hicolor-icon-theme'
