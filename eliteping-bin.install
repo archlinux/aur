@@ -1,0 +1,24 @@
+post_install() {
+  systemctl daemon-reload
+  cat <<'EOF'
+
+ElitePing is installed but its privileged connection socket is not enabled
+automatically. To start it now and on future boots, run:
+  sudo systemctl enable --now eliteping-core.socket
+EOF
+}
+
+post_upgrade() {
+  systemctl daemon-reload
+}
+
+pre_remove() {
+  systemctl stop eliteping-core.socket eliteping-core.service 2>/dev/null || true
+  /opt/ElitePing/elitecore-linux --cleanup || true
+  /opt/ElitePing/elitecore-linux --unlock-firewall || true
+}
+
+post_remove() {
+  systemctl disable --now eliteping-core.socket 2>/dev/null || true
+  systemctl daemon-reload
+}
