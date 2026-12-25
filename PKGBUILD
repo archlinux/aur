@@ -15,7 +15,7 @@ conflicts=("${pkgname%-bin}")
 depends=(
     "alsa-lib"
     "cairo"
-    "gcc-libs"
+    "libgcc"
     "gdk-pixbuf2"
     "glib2"
     "glibc"
@@ -24,7 +24,6 @@ depends=(
     "hicolor-icon-theme"
     "libappindicator-gtk3"
     "libsoup3"
-    "openblas"
     "openssl"
     "vulkan-icd-loader"
     "webkit2gtk-4.1"
