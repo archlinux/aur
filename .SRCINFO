@@ -1,0 +1,20 @@
+pkgbase = pickr-git
+	pkgdesc = Fast color picker for Hyprland
+	pkgver = 0.1.0.r0.g7b2a443
+	pkgrel = 1
+	url = https://git.arch-box.net/LukasVH/pickr
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = hyprland
+	depends = libgcc
+	provides = pickr
+	conflicts = pickr
+	source = pickr::git+https://git.arch-box.net/LukasVH/pickr.git
+	source = freezr::git+https://git.arch-box.net/LukasVH/freezr.git
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = pickr-git
