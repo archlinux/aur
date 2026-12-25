@@ -1,11 +1,11 @@
 pkgbase = ximaging
 	pkgdesc = Lightweight, Motif-based image viewer for X11
 	pkgver = 1.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://fastestcode.org/ximaging.html
 	arch = x86_64
 	makedepends = make
-	depends = gcc-libs
+	depends = libgomp
 	depends = libjpeg-turbo
 	depends = libpng
 	depends = libtiff

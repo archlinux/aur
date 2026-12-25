@@ -1,16 +1,16 @@
 pkgname=ximaging
 pkgver=1.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight, Motif-based image viewer for X11"
 url="https://fastestcode.org/ximaging.html"
 arch=(x86_64)
 depends=(
-	gcc-libs	# libgomp.so
-	libjpeg-turbo	# libjpeg
-	libpng		# libpng
-	libtiff		# libtiff
-	libx11		# libX11
-	openmotif	# libXm
+	libgomp
+	libjpeg-turbo	# libjpeg.so
+	libpng
+	libtiff
+	libx11		# libX11.so
+	openmotif	# libXm.so
 )
 makedepends=(
 	make
