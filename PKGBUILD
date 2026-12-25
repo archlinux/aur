@@ -2,14 +2,14 @@
 _pkgbase=seagull
 pkgbase=seagull-hg
 pkgname=("$_pkgbase-hg" "$_pkgbase-docs-hg")
-pkgver=46.c5102bd9161a
+pkgver=84.8d2070911ee0
 pkgrel=1
 pkgdesc="GObject based SQLite helper library."
 arch=('i686' 'x86_64' 'armv7h')
 url="https://keep.imfreedom.org/seagull/seagull/"
-license=('GPL-2.0-or-later')
-depends=('glib2')
-makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'sqlite')
+license=('LGPL-2.1-or-later')
+depends=('glib2' 'sqlite')
+makedepends=('mercurial' 'meson' 'help2man' 'vala' 'gi-docgen' 'gobject-introspection' 'glib2-devel')
 source=("hg+https://keep.imfreedom.org/seagull/seagull#branch=default")
 sha256sums=('SKIP')
 
@@ -36,6 +36,8 @@ build() {
 
 package_seagull-hg() {
   depends+=()
+  provides=(seagull)
+  conflicts=(seagull)
   DESTDIR="$pkgdir" ninja -C build install
  cd $pkgdir
  _pick docs usr/share/doc

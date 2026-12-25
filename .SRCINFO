@@ -1,25 +1,29 @@
 pkgbase = seagull-hg
 	pkgdesc = GObject based SQLite helper library.
-	pkgver = 46.c5102bd9161a
+	pkgver = 84.8d2070911ee0
 	pkgrel = 1
 	url = https://keep.imfreedom.org/seagull/seagull/
 	arch = i686
 	arch = x86_64
 	arch = armv7h
-	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
 	makedepends = mercurial
 	makedepends = meson
 	makedepends = help2man
 	makedepends = vala
 	makedepends = gi-docgen
 	makedepends = gobject-introspection
-	makedepends = sqlite
+	makedepends = glib2-devel
 	depends = glib2
+	depends = sqlite
 	source = hg+https://keep.imfreedom.org/seagull/seagull#branch=default
 	sha256sums = SKIP
 
 pkgname = seagull-hg
 	depends = glib2
+	depends = sqlite
+	provides = seagull
+	conflicts = seagull
 
 pkgname = seagull-docs-hg
 	pkgdesc = GObject based SQLite helper library. (documentation)
