@@ -12,7 +12,7 @@ url="https://github.com/agalwood/Motrix"
 options=('!strip' '!debug') # The upstream has already done strip.
 license=('MIT')
 
-conflicts=('motrix' 'motrix-git' 'motrix-beta-bin')
+conflicts=('motrix')
 provides=('motrix')
 depends=(
 	alsa-lib at-spi2-core cairo expat gcc-libs glib2 glibc gtk3 libcups libdrm
