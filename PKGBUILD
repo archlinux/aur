@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=psst-bin
-pkgver=2026.12.21_8f7da60
+pkgver=2026.12.24_47c81ac
 pkgrel=1
 pkgdesc="Fast and multi-platform Spotify client with native GUI (precompiled binary)"
 url="https://github.com/jpochyla/psst"
@@ -13,8 +13,8 @@ conflicts=("psst" "psst-git")
 license=("MIT")
 
 source=("psst-${pkgver}::${url}/releases/download/rolling/psst-linux-x86_64" "psst.desktop::https://raw.githubusercontent.com/jpochyla/psst/refs/heads/main/.pkg/psst.desktop" "psst.png::https://raw.githubusercontent.com/jpochyla/psst/main/psst-gui/assets/logo_512.png")
-sha256sums=('722e5e117baff3205f8e9f941142397ba07587fcdb0e91febabb31a9876f36d0'
-            'ca6cd059c7cb16806d9f75b4c754de0916c888af1697d8e8250a3956be4265ae'
+sha256sums=('2c0ba36af899ce0b90cedfea3f5c27d938146a7dbf76568ee75953239b673822'
+            '97db77e7f8b602f3d9ef5cb79703594a1549fa664f4240bebfa60dc21731e153'
             'da79acff7d35ef5c51ee6a516c852a4ad75e84ba83d3a0fbe789d677e627ebaf')
 
 package() {
