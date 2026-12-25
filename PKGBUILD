@@ -1,27 +1,29 @@
 # Maintainer: Hakan Erduman <hakan at erduman dot de>
 pkgname=xfce4-hamster-plugin
-pkgver=1.17
-pkgrel=0
+pkgver=1.18
+pkgrel=1
 pkgdesc="A recreation of the gnome-shell hamster extension as a xfce4 panel plugin."
 url="https://github.com/projecthamster/${pkgname}"
-arch=('x86_64' 'i686')
-license=('GPL')
+arch=('x86_64' 'aarch64')
+license=('GPL-2.0-or-later')
 depends=('xfce4-panel')
-#optdepends=('hamster-time-tracker')
-makedepends=('pkgconfig' 'intltool' 'cmake' 'hamster-time-tracker')
+optdepends=('hamster-time-tracker: time tracking backend')
+makedepends=('cmake' 'gettext' 'glib2-devel' 'intltool' 'pkgconf'
+             'libxfce4ui' 'libxfce4util' 'xfce4-panel' 'xfconf')
 source=("https://github.com/projecthamster/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('1ceeaadec163ac5c6ee53548cd426283dd66b3c29a656a2361266da6e848e9bb')
+sha256sums=('b2c804dc0283311710f79d078c229e8cfe6e2ac97a52268b366f66e3a31c18c6')
 
 build() {
-  cmake \
+  cmake -S "${pkgname}-${pkgver}" -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -S $pkgname-$pkgver \
-    .
-  cmake --build .
+    -DCMAKE_BUILD_TYPE=None
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
 }
 
 package() {
-  DESTDIR="$pkgdir/" cmake --install .
+  DESTDIR="$pkgdir" cmake --install build
 }
-
-# vim:set ts=2 sw=2 et:
