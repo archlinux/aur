@@ -1,0 +1,27 @@
+pkgbase = viewrs-bin
+	pkgdesc = Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI
+	pkgver = 0.2.30
+	pkgrel = 1
+	url = https://github.com/pandaJS404/ViewRS
+	arch = x86_64
+	license = LicenseRef-MITNC-1.0
+	depends = glibc
+	depends = gcc-libs
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxcb
+	optdepends = wayland: native Wayland backend
+	optdepends = vulkan-icd-loader: Vulkan rendering
+	optdepends = libglvnd: EGL/OpenGL runtime
+	optdepends = alsa-lib: audio playback
+	optdepends = fontconfig: font discovery
+	optdepends = freetype2: font rendering
+	optdepends = xdg-desktop-portal: native printing and file dialogs
+	provides = viewrs
+	conflicts = viewrs
+	options = !strip
+	options = !debug
+	source = https://github.com/pandaJS404/ViewRS/releases/download/v0.2.30/ViewRS-v0.2.30-linux-x64.deb
+	sha256sums = a67003196374cc1dad9c9538d8f559993c8e8adc09ec6d062440699442f69749
+
+pkgname = viewrs-bin
