@@ -1,6 +1,6 @@
 pkgbase = alcom-beta-bin
 	pkgdesc = A fast open-source alternative of VRChat Creator Companion
-	pkgver = 1.2.0_beta.1
+	pkgver = 1.2.0_beta.8
 	pkgrel = 1
 	url = https://github.com/vrc-get/vrc-get/tree/master/vrc-get-gui
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = alcom-beta-bin
 	depends = gtk3
 	provides = alcom
 	conflicts = alcom
-	source = https://github.com/vrc-get/vrc-get/releases/download/gui-v1.2.0-beta.1/alcom_1.2.0.beta.1-1_amd64.deb
-	sha256sums = 16f318d467d39eb9b3715e7c171b525699fb8aa18e85b11cff224986c83c94d1
+	source = https://github.com/vrc-get/vrc-get/releases/download/gui-v1.2.0-beta.8/alcom_1.2.0.beta.8-1_amd64.deb
+	sha256sums = b41084e90bce89c12b05697849cddf0caab953e1bb76a45412189956e74c3f73
 
 pkgname = alcom-beta-bin
