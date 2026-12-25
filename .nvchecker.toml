@@ -1,3 +1,5 @@
 [libxsd-frontend]
-# version is tied to xsd version
-source = "manual"
+source = "git"
+git = "https://git.codesynthesis.com/libxsd-frontend/libxsd-frontend.git"
+include_regex = 'v[\d.]+'
+prefix = "v"
