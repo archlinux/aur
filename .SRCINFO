@@ -1,0 +1,19 @@
+pkgbase = culina
+	pkgdesc = Native offline desktop recipe manager, meal planner, and YouTube/web recipe importer
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/chrisfair/culina
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = go
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = pkgconf
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	optdepends = yt-dlp: Fetch YouTube metadata, thumbnails, and captions for YouTube-to-recipe import
+	source = culina-0.2.0.tar.gz::https://github.com/chrisfair/culina/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 0ed5fd59a03990c64404517ebf41ea9532cf973f83779e675e380638395d17b7
+
+pkgname = culina
