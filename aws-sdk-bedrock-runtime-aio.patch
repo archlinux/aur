@@ -1,0 +1,82 @@
+diff --git a/src/strands/bidi/models/bedrock.py b/src/strands/bidi/models/bedrock.py
+index 3c6fb6e..249092f 100644
+--- a/src/strands/bidi/models/bedrock.py
++++ b/src/strands/bidi/models/bedrock.py
+@@ -19,19 +19,20 @@ from typing import Any, cast
+ from uuid import uuid4
+ 
+ import boto3
+-from aws_sdk_bedrock_runtime.client import AsyncBedrockRuntimeClient, InvokeModelWithBidirectionalStreamOperationInput
+-from aws_sdk_bedrock_runtime.config import AsyncBedrockRuntimeConfig, HTTPAuthSchemeResolver, SigV4AuthScheme
++from aws_sdk_bedrock_runtime.aio.client import AsyncBedrockRuntimeClient
++from aws_sdk_bedrock_runtime.aio.config import AsyncBedrockRuntimeConfig, AsyncSigV4AuthScheme, HTTPAuthSchemeResolver
+ from aws_sdk_bedrock_runtime.models import (
+     BidirectionalInputPayloadPart,
+     InvokeModelWithBidirectionalStreamInputChunk,
++    InvokeModelWithBidirectionalStreamOperationInput,
+     ModelTimeoutException,
+     ValidationException,
+ )
+ from boto3.session import Session
+-from smithy_aws_core.identity.static import StaticCredentialsResolver
+-from smithy_core.aio.eventstream import DuplexEventStream
++from smithy_aws_core.aio.identity.static import AsyncStaticCredentialsResolver
++from smithy_core.aio.eventstream import AsyncDuplexEventStream
+ from smithy_core.shapes import ShapeID
+-from smithy_http.aio.crt import AWSCRTHTTPClient, AWSCRTHTTPResponse
++from smithy_http.aio.crt import AsyncAWSCRTHTTPResponse, AWSCRTHTTPClient
+ from typing_extensions import Unpack, override
+ 
+ from ...models._validation import validate_config_keys, validate_region
+@@ -88,7 +89,7 @@ def _is_http_stream_completed_error(error: BaseException) -> bool:
+ class _BedrockAWSCRTHTTPClient(AWSCRTHTTPClient):
+     """Observe CRT request writers so their terminal results are always consumed."""
+ 
+-    async def _await_response(self, stream: Any) -> AWSCRTHTTPResponse:
++    async def _await_response(self, stream: Any) -> AsyncAWSCRTHTTPResponse:
+         writer_task = getattr(stream, "_writer", None)
+         if isinstance(writer_task, asyncio.Task):
+             writer_task.add_done_callback(self._observe_request_writer)
+@@ -116,7 +117,7 @@ class _BedrockAWSCRTHTTPClient(AWSCRTHTTPClient):
+         )
+ 
+ 
+-class _BedrockAWSCRTHTTPResponse(AWSCRTHTTPResponse):
++class _BedrockAWSCRTHTTPResponse(AsyncAWSCRTHTTPResponse):
+     """Keep CRT response reads alive until the stream resolves them."""
+ 
+     async def chunks(self) -> AsyncGenerator[bytes, None]:
+@@ -254,7 +255,7 @@ class BedrockNovaSonicModel(BidiModel, AudioCapable, Restartable):
+         self.region = validate_region(region if region is not None else self._boto_session.region_name or "us-east-1")
+ 
+         self._client: AsyncBedrockRuntimeClient | None = None
+-        self._stream: DuplexEventStream | None = None
++        self._stream: AsyncDuplexEventStream | None = None
+         self._connection_id: str | None = None
+         self._stopping = False
+         self._audio_content_id: str | None = None
+@@ -326,9 +327,9 @@ class BedrockNovaSonicModel(BidiModel, AudioCapable, Restartable):
+         config = await AsyncBedrockRuntimeConfig.resolve(
+             endpoint_uri=f"https://bedrock-runtime.{self.region}.amazonaws.com",
+             region=self.region,
+-            aws_credentials_identity_resolver=StaticCredentialsResolver(),
++            aws_credentials_identity_resolver=AsyncStaticCredentialsResolver(),
+             auth_scheme_resolver=HTTPAuthSchemeResolver(),
+-            auth_schemes={ShapeID("aws.auth#sigv4"): SigV4AuthScheme(service="bedrock")},
++            auth_schemes={ShapeID("aws.auth#sigv4"): AsyncSigV4AuthScheme(service="bedrock")},
+             aws_access_key_id=credentials.access_key,
+             aws_secret_access_key=credentials.secret_key,
+             aws_session_token=credentials.token,
+diff --git a/tests/strands/bidi/models/test_bedrock.py b/tests/strands/bidi/models/test_bedrock.py
+index 732081e..af219c4 100644
+--- a/tests/strands/bidi/models/test_bedrock.py
++++ b/tests/strands/bidi/models/test_bedrock.py
+@@ -15,7 +15,7 @@ from unittest.mock import ANY, AsyncMock, MagicMock, Mock, patch
+ 
+ import pytest
+ import pytest_asyncio
+-from aws_sdk_bedrock_runtime.config import AsyncBedrockRuntimeConfig
++from aws_sdk_bedrock_runtime.aio.config import AsyncBedrockRuntimeConfig
+ from aws_sdk_bedrock_runtime.models import ModelTimeoutException, ValidationException
+ from awscrt.exceptions import from_code
+ from smithy_http.aio.crt import AWSCRTHTTPClient

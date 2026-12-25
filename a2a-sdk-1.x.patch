@@ -1,0 +1,3953 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 235eb19..dad6181 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -75,8 +75,8 @@ docs = [
+ ]
+ 
+ a2a = [
+-    "a2a-sdk>=0.3.0,<0.4.0",
+-    "a2a-sdk[sql]>=0.3.0,<0.4.0",
++    "a2a-sdk[http-server]>=1.4.1,<2.0.0",
++    "a2a-sdk[sql]>=1.4.1,<2.0.0",
+     "uvicorn>=0.34.2,<1.0.0",
+     "httpx>=0.28.1,<1.0.0",
+     "fastapi>=0.133.0,<1.0.0",
+diff --git a/src/strands/agent/a2a_agent.py b/src/strands/agent/a2a_agent.py
+index eeb96f7..046de8a 100644
+--- a/src/strands/agent/a2a_agent.py
++++ b/src/strands/agent/a2a_agent.py
+@@ -15,13 +15,14 @@ from typing import Any
+ 
+ import httpx
+ from a2a.client import A2ACardResolver, ClientConfig, ClientFactory
+-from a2a.types import AgentCard, Message, TaskArtifactUpdateEvent, TaskStatusUpdateEvent
++from a2a.types import AgentCard, Message, SendMessageRequest, Task, TaskArtifactUpdateEvent, TaskStatusUpdateEvent
+ 
+ from .._async import run_async
+ from ..multiagent.a2a._converters import (
+     _STATE_TO_STOP_REASON,
+     convert_input_to_message,
+     convert_response_to_agent_result,
++    convert_stream_response,
+ )
+ from ..types._events import AgentResultEvent
+ from ..types.a2a import A2AResponse, A2AStreamEvent
+@@ -269,8 +270,12 @@ class A2AAgent(AgentBase):
+         message = convert_input_to_message(prompt)
+         logger.debug("agent=<%s>, endpoint=<%s> | sending message", self.name, self.endpoint)
+ 
++        task: Task | None = None
+         async with self._get_a2a_client() as client:
+-            async for event in client.send_message(message):
++            async for response in client.send_message(SendMessageRequest(message=message)):
++                event = convert_stream_response(response, task)
++                if isinstance(event, tuple):
++                    task = event[0]
+                 yield event
+ 
+     def _is_complete_event(self, event: A2AResponse) -> bool:
+@@ -291,7 +296,7 @@ class A2AAgent(AgentBase):
+ 
+         # Handle tuple responses (Task, UpdateEvent | None)
+         if isinstance(event, tuple) and len(event) == 2:
+-            task, update_event = event
++            _, update_event = event
+ 
+             # Initial task response (no update event)
+             if update_event is None:
+@@ -299,14 +304,10 @@ class A2AAgent(AgentBase):
+ 
+             # Artifact update with last_chunk flag
+             if isinstance(update_event, TaskArtifactUpdateEvent):
+-                if hasattr(update_event, "last_chunk") and update_event.last_chunk is not None:
+-                    return update_event.last_chunk
+-                return False
++                return update_event.last_chunk
+ 
+             # Status update - check for terminal or pausing states
+             if isinstance(update_event, TaskStatusUpdateEvent):
+-                if update_event.status and hasattr(update_event.status, "state"):
+-                    state = update_event.status.state
+-                    return state in _COMPLETE_STATES
++                return update_event.status.state in _COMPLETE_STATES
+ 
+         return False
+diff --git a/src/strands/multiagent/a2a/_converters.py b/src/strands/multiagent/a2a/_converters.py
+index 537e2ee..d638e79 100644
+--- a/src/strands/multiagent/a2a/_converters.py
++++ b/src/strands/multiagent/a2a/_converters.py
+@@ -1,19 +1,18 @@
+ """Conversion functions between Strands and A2A types."""
+ 
+-import base64
++from collections.abc import Iterable
+ from typing import cast
+ from uuid import uuid4
+ 
+ from a2a.types import (
+-    FilePart,
+-    FileWithBytes,
++    Artifact,
+     Part,
+     Role,
++    StreamResponse,
+     Task,
+     TaskArtifactUpdateEvent,
+     TaskState,
+     TaskStatusUpdateEvent,
+-    TextPart,
+ )
+ from a2a.types import Message as A2AMessage
+ 
+@@ -27,13 +26,25 @@ from ...types.event_loop import StopReason
+ from ...types.media import AudioSource, DocumentSource, ImageSource, VideoSource
+ 
+ # Mapping from A2A TaskState to Strands stop_reason
+-_STATE_TO_STOP_REASON: dict[TaskState, StopReason] = {
+-    TaskState.completed: "end_turn",
+-    TaskState.failed: "end_turn",
+-    TaskState.canceled: "end_turn",
+-    TaskState.rejected: "end_turn",
+-    TaskState.input_required: "interrupt",
+-    TaskState.auth_required: "interrupt",
++_STATE_TO_STOP_REASON: dict[TaskState.ValueType, StopReason] = {
++    TaskState.TASK_STATE_COMPLETED: "end_turn",
++    TaskState.TASK_STATE_FAILED: "end_turn",
++    TaskState.TASK_STATE_CANCELED: "end_turn",
++    TaskState.TASK_STATE_REJECTED: "end_turn",
++    TaskState.TASK_STATE_INPUT_REQUIRED: "interrupt",
++    TaskState.TASK_STATE_AUTH_REQUIRED: "interrupt",
++}
++
++# Names under which AgentResult.state reports a TaskState, which is a plain integer
++_STATE_NAMES: dict[TaskState.ValueType, str] = {
++    TaskState.TASK_STATE_SUBMITTED: "submitted",
++    TaskState.TASK_STATE_WORKING: "working",
++    TaskState.TASK_STATE_COMPLETED: "completed",
++    TaskState.TASK_STATE_FAILED: "failed",
++    TaskState.TASK_STATE_CANCELED: "canceled",
++    TaskState.TASK_STATE_REJECTED: "rejected",
++    TaskState.TASK_STATE_INPUT_REQUIRED: "input-required",
++    TaskState.TASK_STATE_AUTH_REQUIRED: "auth-required",
+ }
+ 
+ 
+@@ -53,9 +64,8 @@ def convert_input_to_message(prompt: AgentInput) -> A2AMessage:
+ 
+     if isinstance(prompt, str):
+         return A2AMessage(
+-            kind="message",
+-            role=Role.user,
+-            parts=[Part(TextPart(kind="text", text=prompt))],
++            role=Role.ROLE_USER,
++            parts=[Part(text=prompt)],
+             message_id=message_id,
+         )
+ 
+@@ -70,16 +80,14 @@ def convert_input_to_message(prompt: AgentInput) -> A2AMessage:
+                     content = cast(list[ContentBlock], msg.get("content", []))
+                     parts = convert_content_blocks_to_parts(content)
+                     return A2AMessage(
+-                        kind="message",
+-                        role=Role.user,
++                        role=Role.ROLE_USER,
+                         parts=parts,
+                         message_id=message_id,
+                     )
+         else:
+             parts = convert_content_blocks_to_parts(prompt)
+             return A2AMessage(
+-                kind="message",
+-                role=Role.user,
++                role=Role.ROLE_USER,
+                 parts=parts,
+                 message_id=message_id,
+             )
+@@ -90,7 +98,7 @@ def convert_input_to_message(prompt: AgentInput) -> A2AMessage:
+ def convert_content_blocks_to_parts(content_blocks: list[ContentBlock]) -> list[Part]:
+     """Convert Strands ContentBlocks to A2A Parts.
+ 
+-    Image, video, audio and document blocks with a byte source become base64 file parts. Blocks of other types, and
++    Image, video, audio and document blocks with a byte source become raw file parts. Blocks of other types, and
+     media blocks with any other source, are skipped.
+ 
+     Args:
+@@ -102,7 +110,7 @@ def convert_content_blocks_to_parts(content_blocks: list[ContentBlock]) -> list[
+     parts = []
+     for block in content_blocks:
+         if "text" in block:
+-            parts.append(Part(TextPart(kind="text", text=block["text"])))
++            parts.append(Part(text=block["text"]))
+         elif "image" in block:
+             file_part = _media_to_file_part("image", block["image"]["format"], block["image"]["source"])
+             if file_part:
+@@ -138,36 +146,77 @@ def _media_to_file_part(
+         name: File name, set for documents.
+ 
+     Returns:
+-        A2A file part carrying the base64-encoded bytes, or None if the source has no bytes.
++        A2A file part carrying the bytes, or None if the source has no bytes.
+     """
+     if "bytes" not in source:
+         return None
+ 
+-    file = FileWithBytes(
+-        bytes=base64.b64encode(source["bytes"]).decode("ascii"),
+-        mime_type=_MEDIA_MIME_TYPES[kind].get(media_format.lower()),
+-        name=name,
++    return Part(
++        raw=source["bytes"],
++        media_type=_MEDIA_MIME_TYPES[kind].get(media_format.lower()),
++        filename=name,
+     )
+-    return Part(FilePart(kind="file", file=file))
+ 
+ 
+-def _extract_text_parts(parts: list[Part]) -> list[ContentBlock]:
++def convert_stream_response(response: StreamResponse, task: Task | None) -> A2AResponse:
++    """Convert a response of the A2A client to the form Strands exposes.
++
++    The client yields bare update events, so the task they belong to is tracked here.
++
++    Args:
++        response: Response yielded by the A2A client.
++        task: The task built from the earlier responses of the same stream, updated in place.
++
++    Returns:
++        The message, or a tuple of the current task and the update event (None for a complete task).
++    """
++    kind = response.WhichOneof("payload")
++    if kind == "message":
++        return response.message
++    if kind == "task":
++        return response.task, None
++
++    update_event = response.status_update if kind == "status_update" else response.artifact_update
++    if task is None:
++        task = Task(id=update_event.task_id, context_id=update_event.context_id)
++
++    if isinstance(update_event, TaskStatusUpdateEvent):
++        if update_event.status.HasField("message"):
++            task.history.append(update_event.status.message)
++        if update_event.HasField("metadata"):
++            task.metadata.MergeFrom(update_event.metadata)
++        task.status.CopyFrom(update_event.status)
++    else:
++        _apply_artifact_update(task, update_event)
++    return task, update_event
++
++
++def _apply_artifact_update(task: Task, update_event: TaskArtifactUpdateEvent) -> None:
++    """Add an artifact update to a task, appending to or replacing the artifact it already has."""
++    new_artifact: Artifact = update_event.artifact
++    artifact = next((a for a in task.artifacts if a.artifact_id == new_artifact.artifact_id), None)
++    if artifact is None:
++        task.artifacts.append(new_artifact)
++    elif update_event.append:
++        artifact.parts.extend(new_artifact.parts)
++        artifact.metadata.MergeFrom(new_artifact.metadata)
++    else:
++        artifact.CopyFrom(new_artifact)
++
++
++def _extract_text_parts(parts: Iterable[Part]) -> list[ContentBlock]:
+     """Extract text content blocks from A2A parts.
+ 
+     Args:
+-        parts: List of A2A Part objects.
++        parts: A2A Part objects.
+ 
+     Returns:
+         List of ContentBlock dicts for each text part found.
+     """
+-    content: list[ContentBlock] = []
+-    for part in parts:
+-        if hasattr(part, "root") and hasattr(part.root, "text"):
+-            content.append({"text": part.root.text})
+-    return content
++    return [{"text": part.text} for part in parts if part.HasField("text")]
+ 
+ 
+-def _extract_task_state(response: A2AResponse) -> TaskState | None:
++def _extract_task_state(response: A2AResponse) -> TaskState.ValueType | None:
+     """Extract the task state from an A2A response.
+ 
+     Args:
+@@ -179,10 +228,10 @@ def _extract_task_state(response: A2AResponse) -> TaskState | None:
+     if isinstance(response, tuple) and len(response) == 2:
+         task, update_event = response
+         if isinstance(update_event, TaskStatusUpdateEvent):
+-            if update_event.status and hasattr(update_event.status, "state"):
++            if update_event.HasField("status"):
+                 return update_event.status.state
+         # Non-streaming responses carry the state on the task itself
+-        if update_event is None and isinstance(task, Task):
++        if update_event is None and isinstance(task, Task) and task.HasField("status"):
+             return task.status.state
+     return None
+ 
+@@ -206,41 +255,27 @@ def convert_response_to_agent_result(response: A2AResponse) -> AgentResult:
+     """
+     content: list[ContentBlock] = []
+     task_state = _extract_task_state(response)
+-    stop_reason: StopReason = _STATE_TO_STOP_REASON.get(task_state, "end_turn") if task_state else "end_turn"
++    stop_reason: StopReason = (
++        _STATE_TO_STOP_REASON.get(task_state, "end_turn") if task_state is not None else "end_turn"
++    )
+ 
+     if isinstance(response, tuple) and len(response) == 2:
+         task, update_event = response
+ 
+         # Handle artifact updates
+         if isinstance(update_event, TaskArtifactUpdateEvent):
+-            if update_event.artifact and hasattr(update_event.artifact, "parts") and update_event.artifact.parts:
+-                content.extend(_extract_text_parts(update_event.artifact.parts))
++            content.extend(_extract_text_parts(update_event.artifact.parts))
+         # Handle status updates with messages
+         elif isinstance(update_event, TaskStatusUpdateEvent):
+-            if (
+-                update_event.status
+-                and hasattr(update_event.status, "message")
+-                and update_event.status.message
+-                and update_event.status.message.parts
+-            ):
+-                content.extend(_extract_text_parts(update_event.status.message.parts))
++            content.extend(_extract_text_parts(update_event.status.message.parts))
+ 
+         # Use task.artifacts when no content was extracted from the event
+-        if not content and task and hasattr(task, "artifacts") and task.artifacts is not None:
++        if not content:
+             for artifact in task.artifacts:
+-                if hasattr(artifact, "parts") and artifact.parts:
+-                    content.extend(_extract_text_parts(artifact.parts))
++                content.extend(_extract_text_parts(artifact.parts))
+ 
+         # Use task.status.message when no content was extracted from artifacts
+-        if (
+-            not content
+-            and task
+-            and hasattr(task, "status")
+-            and task.status
+-            and hasattr(task.status, "message")
+-            and task.status.message
+-            and task.status.message.parts
+-        ):
++        if not content:
+             content.extend(_extract_text_parts(task.status.message.parts))
+     elif isinstance(response, A2AMessage):
+         content.extend(_extract_text_parts(response.parts))
+@@ -253,7 +288,7 @@ def convert_response_to_agent_result(response: A2AResponse) -> AgentResult:
+     # Build state dict with A2A metadata
+     state: dict[str, str] = {}
+     if task_state is not None:
+-        state["a2a_task_state"] = task_state.value
++        state["a2a_task_state"] = _STATE_NAMES.get(task_state, "unknown")
+ 
+     return AgentResult(
+         stop_reason=stop_reason,
+diff --git a/src/strands/multiagent/a2a/executor.py b/src/strands/multiagent/a2a/executor.py
+index fb6b9be..a0b1b38 100644
+--- a/src/strands/multiagent/a2a/executor.py
++++ b/src/strands/multiagent/a2a/executor.py
+@@ -9,33 +9,23 @@ streamed requests to the A2AServer.
+ """
+ 
+ import asyncio
+-import base64
+ import json
+ import logging
+-import math
+ import mimetypes
+ import uuid
+ import warnings
+ from collections import OrderedDict
+-from collections.abc import Callable
++from collections.abc import Callable, Iterable
+ from dataclasses import dataclass
+ from typing import Any, Literal, cast
+ 
++from a2a.helpers import new_data_part, new_task_from_user_message, new_text_message
+ from a2a.server.agent_execution import AgentExecutor, RequestContext
+ from a2a.server.events import EventQueue
+ from a2a.server.tasks import TaskUpdater
+-from a2a.types import (
+-    DataPart,
+-    FilePart,
+-    InternalError,
+-    InvalidParamsError,
+-    Part,
+-    TaskState,
+-    TextPart,
+-    UnsupportedOperationError,
+-)
+-from a2a.utils import new_agent_text_message, new_task
+-from a2a.utils.errors import ServerError
++from a2a.types import Part, TaskState
++from a2a.utils.errors import A2AError, InternalError, InvalidParamsError, UnsupportedOperationError
++from google.protobuf.json_format import MessageToDict
+ 
+ from ...agent.agent import Agent as SAAgent
+ from ...agent.agent import AgentResult as SAAgentResult
+@@ -60,7 +50,7 @@ logger = logging.getLogger(__name__)
+ # A factory that builds a fresh Agent for a given A2A context_id.
+ AgentFactory = Callable[[str], SAAgent]
+ 
+-# Key identifying a DataPart that carries a Strands interrupt response. The A2A payload mirrors the
++# Key identifying a data part that carries a Strands interrupt response. The A2A payload mirrors the
+ # `InterruptResponseContent` type verbatim so the wire contract and the SDK type cannot drift.
+ INTERRUPT_RESPONSE_KEY = "interruptResponse"
+ 
+@@ -82,23 +72,35 @@ def _is_interrupt_resume(prompt: _AgentPrompt) -> bool:
+ 
+ 
+ def _jsonable(value: Any) -> Any:
+-    """Return a value unchanged when it can cross the JSON-RPC boundary, else its string form.
++    """Return a value as plain JSON data when it can cross the JSON-RPC boundary, else its string form.
+ 
+     An interrupt reason is arbitrary user data. A value the transport cannot encode would otherwise
+     surface only while serializing the response, long after the interrupt details are assembled.
+     """
+-    if isinstance(value, float) and not math.isfinite(value):
+-        # A non-finite float is not valid JSON. pydantic's response serialization silently turns it
+-        # into null, so the reason vanishes with no error; degrade just this scalar to a string and
+-        # leave a structured reason's shape intact.
+-        return str(value)
+     try:
+-        json.dumps(value)
++        # A non-finite float is not valid JSON and protobuf refuses to serialize it; degrade just
++        # this scalar to a string and leave a structured reason's shape intact.
++        return json.loads(json.dumps(value), parse_constant=lambda constant: str(float(constant)))
+     except (TypeError, ValueError):
+         return str(value)
++
++
++def _restore_integers(value: Any) -> Any:
++    """Turn whole floats back into integers: protobuf stores every number of a data part as a double."""
++    if isinstance(value, dict):
++        return {key: _restore_integers(item) for key, item in value.items()}
++    if isinstance(value, list):
++        return [_restore_integers(item) for item in value]
++    if isinstance(value, float) and value.is_integer():
++        return int(value)
+     return value
+ 
+ 
++def _get_part_data(part: Part) -> Any:
++    """Return the structured data of an A2A data part."""
++    return _restore_integers(MessageToDict(part.data))
++
++
+ @dataclass
+ class _StreamState:
+     """Per-invocation A2A-compliant streaming state."""
+@@ -309,7 +311,7 @@ class StrandsA2AExecutor(AgentExecutor):
+         """Stream one agent invocation and translate its events to A2A updates.
+ 
+         Raises:
+-            ServerError: If the input does not match the agent's interrupt state — interrupt
++            A2AError: If the input does not match the agent's interrupt state — interrupt
+                 responses that name no parked interrupt, or fresh content for a parked task. Both
+                 fail before the agent runs, so a parked interrupt survives a rejected resume.
+         """
+@@ -318,10 +320,8 @@ class StrandsA2AExecutor(AgentExecutor):
+         if _is_interrupt_resume(prompt):
+             self._validate_interrupt_resume(agent, cast(list[InterruptResponseContent], prompt))
+         elif agent._interrupt_state.activated:
+-            raise ServerError(
+-                error=InvalidParamsError(
+-                    message="Task is awaiting an interrupt response and cannot accept a new message"
+-                )
++            raise InvalidParamsError(
++                message="Task is awaiting an interrupt response and cannot accept a new message"
+             ) from None
+ 
+         try:
+@@ -339,6 +339,11 @@ class StrandsA2AExecutor(AgentExecutor):
+                 await self._handle_interrupt_result(result, updater)
+             else:
+                 await self._handle_agent_result(result, updater, stream_state)
++        except A2AError as error:
++            # Raised by a remote A2A agent this agent called, so it must fail the task like any
++            # other agent error instead of being reported as a rejection of the request.
++            logger.exception("Error in streaming execution")
++            raise RuntimeError("A2A call of the agent failed") from error
+         except Exception:
+             logger.exception("Error in streaming execution")
+             raise
+@@ -360,21 +365,21 @@ class StrandsA2AExecutor(AgentExecutor):
+             event_queue: The A2A event queue used to send response events back to the client.
+ 
+         Raises:
+-            ServerError: If an unrecoverable error occurs during agent execution setup
++            A2AError: If an unrecoverable error occurs during agent execution setup
+                 (e.g., missing input). Agent execution errors are handled gracefully
+                 by transitioning the task to the failed state.
+         """
+         task = context.current_task
+         if not task:
+-            task = new_task(context.message)  # type: ignore
++            task = new_task_from_user_message(context.message)  # type: ignore
+             await event_queue.enqueue_event(task)
+ 
+         updater = TaskUpdater(event_queue, task.id, task.context_id)
+ 
+         try:
+             await self._execute_streaming(context, updater)
+-        except ServerError:
+-            # Re-raise ServerErrors (setup failures like missing input)
++        except A2AError:
++            # Re-raise A2A errors (setup failures like missing input)
+             raise
+         except asyncio.CancelledError:
+             # asyncio.CancelledError is a BaseException (not Exception) — raised when
+@@ -383,9 +388,7 @@ class StrandsA2AExecutor(AgentExecutor):
+             logger.warning("task_id=<%s> | asyncio task cancelled, transitioning to canceled state", task.id)
+             try:
+                 await updater.cancel(
+-                    message=updater.new_agent_message(
+-                        parts=[Part(root=TextPart(text="Task cancelled due to connection termination"))]
+-                    )
++                    message=updater.new_agent_message(parts=[Part(text="Task cancelled due to connection termination")])
+                 )
+             except RuntimeError:
+                 # Task already in terminal state
+@@ -395,9 +398,7 @@ class StrandsA2AExecutor(AgentExecutor):
+             # Agent execution failures transition to failed state
+             logger.exception("task_id=<%s> | agent execution failed, transitioning to failed state", task.id)
+             try:
+-                await updater.failed(
+-                    message=updater.new_agent_message(parts=[Part(root=TextPart(text="Agent execution failed"))])
+-                )
++                await updater.failed(message=updater.new_agent_message(parts=[Part(text="Agent execution failed")]))
+             except RuntimeError:
+                 # Task already in terminal state (e.g., completed before error in cleanup)
+                 logger.debug("task_id=<%s> | task already in terminal state, cannot transition to failed", task.id)
+@@ -413,11 +414,11 @@ class StrandsA2AExecutor(AgentExecutor):
+             updater: The task updater for managing task state and sending updates.
+ 
+         Raises:
+-            ServerError: If input conversion fails (missing or empty content), or if the message
++            A2AError: If input conversion fails (missing or empty content), or if the message
+                 carries malformed interrupt responses.
+         """
+-        if not (context.message and hasattr(context.message, "parts")):
+-            raise ServerError(error=InternalError(message="Request message is missing or has no parts")) from None
++        if not (context.message and context.message.parts):
++            raise InternalError(message="Request message is missing or has no parts") from None
+ 
+         # Interrupt responses resume a parked task, so they are recognized before the generic
+         # conversion below would flatten them into text.
+@@ -425,9 +426,7 @@ class StrandsA2AExecutor(AgentExecutor):
+         if prompt is None:
+             prompt = self._convert_a2a_parts_to_content_blocks(context.message.parts)
+             if not prompt:
+-                raise ServerError(
+-                    error=InternalError(message="No valid content found in request message parts")
+-                ) from None
++                raise InternalError(message="No valid content found in request message parts") from None
+ 
+         if not self.enable_a2a_compliant_streaming:
+             warnings.warn(
+@@ -448,7 +447,7 @@ class StrandsA2AExecutor(AgentExecutor):
+         # The framework always populates context_id before execute() runs; isolation is keyed on it.
+         context_id = context.context_id
+         if not context_id:
+-            raise ServerError(error=InternalError(message="Request is missing a context_id")) from None
++            raise InternalError(message="Request is missing a context_id") from None
+ 
+         if self._agent_factory is not None:
+             await self._run_with_context_agent(context_id, prompt, invocation_state, updater, stream_state)
+@@ -462,7 +461,7 @@ class StrandsA2AExecutor(AgentExecutor):
+         the A2A `input_required` state. The interrupt details are communicated to
+         the client via the status message.
+ 
+-        The details are carried twice: a TextPart describing what is needed, and a DataPart holding
++        The details are carried twice: a text part describing what is needed, and a data part holding
+         each interrupt's id. Only the id lets a client address its response back to the interrupt
+         that raised it, and an id is generated server-side so it cannot be inferred from the prose.
+ 
+@@ -489,10 +488,10 @@ class StrandsA2AExecutor(AgentExecutor):
+             # Still transition to input_required — the agent signaled it needs input.
+             input_message = "Agent requires additional input to continue"
+ 
+-        # The TextPart stays first so clients that only read prose are unaffected.
+-        parts = [Part(root=TextPart(text=input_message))]
++        # The text part stays first so clients that only read prose are unaffected.
++        parts = [Part(text=input_message)]
+         if pending_interrupts:
+-            parts.append(Part(root=DataPart(data={INTERRUPTS_KEY: pending_interrupts})))
++            parts.append(new_data_part({INTERRUPTS_KEY: pending_interrupts}))
+ 
+         await updater.requires_input(message=updater.new_agent_message(parts=parts))
+ 
+@@ -516,7 +515,7 @@ class StrandsA2AExecutor(AgentExecutor):
+             if text_content := event["data"]:
+                 if stream_state is not None:
+                     await updater.add_artifact(
+-                        [Part(root=TextPart(text=text_content))],
++                        [Part(text=text_content)],
+                         artifact_id=stream_state.artifact_id,
+                         name="agent_response",
+                         append=not stream_state.is_first_chunk,
+@@ -525,11 +524,11 @@ class StrandsA2AExecutor(AgentExecutor):
+                 else:
+                     # Legacy use update_status with agent message
+                     await updater.update_status(
+-                        TaskState.working,
+-                        new_agent_text_message(
++                        TaskState.TASK_STATE_WORKING,
++                        new_text_message(
+                             text_content,
+-                            updater.context_id,
+-                            updater.task_id,
++                            context_id=updater.context_id,
++                            task_id=updater.task_id,
+                         ),
+                     )
+ 
+@@ -555,14 +554,14 @@ class StrandsA2AExecutor(AgentExecutor):
+             if stream_state.is_first_chunk:
+                 final_content = str(result) if result else ""
+                 await updater.add_artifact(
+-                    [Part(root=TextPart(text=final_content))],
++                    [Part(text=final_content)],
+                     artifact_id=stream_state.artifact_id,
+                     name="agent_response",
+                     last_chunk=True,
+                 )
+             else:
+                 await updater.add_artifact(
+-                    [Part(root=TextPart(text=""))],
++                    [Part(text="")],
+                     artifact_id=stream_state.artifact_id,
+                     name="agent_response",
+                     append=True,
+@@ -570,7 +569,7 @@ class StrandsA2AExecutor(AgentExecutor):
+                 )
+         elif final_content := str(result):
+             await updater.add_artifact(
+-                [Part(root=TextPart(text=final_content))],
++                [Part(text=final_content)],
+                 name="agent_response",
+             )
+         await updater.complete()
+@@ -590,12 +589,12 @@ class StrandsA2AExecutor(AgentExecutor):
+             event_queue: The A2A event queue.
+ 
+         Raises:
+-            ServerError: If no current task exists or the task is already in a terminal state.
++            A2AError: If no current task exists or the task is already in a terminal state.
+         """
+         task = context.current_task
+         if not task:
+             logger.warning("context_id=<%s> | cancel requested but no current task found", context.context_id)
+-            raise ServerError(error=UnsupportedOperationError()) from None
++            raise UnsupportedOperationError() from None
+ 
+         # Cooperatively cancel the agent's execution (best-effort). In factory mode, resolve the
+         # agent for this context; in single-agent mode, the shared agent.
+@@ -613,12 +612,12 @@ class StrandsA2AExecutor(AgentExecutor):
+ 
+         try:
+             await updater.cancel(
+-                message=updater.new_agent_message(parts=[Part(root=TextPart(text="Task cancelled by client request"))])
++                message=updater.new_agent_message(parts=[Part(text="Task cancelled by client request")])
+             )
+         except RuntimeError:
+             # TaskUpdater raises RuntimeError when task is already in a terminal state
+             logger.warning("task_id=<%s> | cannot cancel, already in terminal state", task.id)
+-            raise ServerError(error=UnsupportedOperationError()) from None
++            raise UnsupportedOperationError() from None
+ 
+     def _get_file_type_from_mime_type(
+         self, mime_type: str | None
+@@ -708,26 +707,26 @@ class StrandsA2AExecutor(AgentExecutor):
+             return file_name.rsplit(".", 1)[0]
+         return file_name
+ 
+-    def _extract_interrupt_responses(self, parts: list[Part]) -> list[InterruptResponseContent] | None:
++    def _extract_interrupt_responses(self, parts: Iterable[Part]) -> list[InterruptResponseContent] | None:
+         """Extract Strands interrupt responses from inbound A2A message parts.
+ 
+-        A client resumes a task parked in ``input_required`` by sending a DataPart shaped like the
++        A client resumes a task parked in ``input_required`` by sending a data part shaped like the
+         Strands ``InterruptResponseContent`` type::
+ 
+-            {"kind": "data", "data": {"interruptResponse": {"interruptId": "<id>", "response": <any>}}}
++            {"data": {"interruptResponse": {"interruptId": "<id>", "response": <any>}}}
+ 
+         Recognition is deliberately narrow: only the explicit shape above is treated as a resume, so
+-        an ordinary DataPart still reaches the generic content-block path unchanged.
++        an ordinary data part still reaches the generic content-block path unchanged.
+ 
+         Args:
+-            parts: List of A2A Part objects from the inbound message.
++            parts: A2A Part objects from the inbound message.
+ 
+         Returns:
+             The interrupt responses carried by ``parts``, or None when none are present and the
+             caller should fall back to generic content-block conversion.
+ 
+         Raises:
+-            ServerError: If an interrupt response is malformed, carries a null response, repeats an
++            A2AError: If an interrupt response is malformed, carries a null response, repeats an
+                 interrupt id, or is accompanied by unrelated content in the same message.
+         """
+         responses: list[InterruptResponseContent] = []
+@@ -735,41 +734,32 @@ class StrandsA2AExecutor(AgentExecutor):
+         unrelated_parts = 0
+ 
+         for part in parts:
+-            part_root = part.root
+-            data = part_root.data if isinstance(part_root, DataPart) else None
++            data = _get_part_data(part) if part.HasField("data") else None
+             if not isinstance(data, dict) or INTERRUPT_RESPONSE_KEY not in data:
+                 unrelated_parts += 1
+                 continue
+ 
+             response = data[INTERRUPT_RESPONSE_KEY]
+             if not isinstance(response, dict):
+-                raise ServerError(
+-                    error=InvalidParamsError(
+-                        message=f"'{INTERRUPT_RESPONSE_KEY}' must be an object with 'interruptId' and 'response'"
+-                    )
++                raise InvalidParamsError(
++                    message=f"'{INTERRUPT_RESPONSE_KEY}' must be an object with 'interruptId' and 'response'"
+                 ) from None
+ 
+             interrupt_id = response.get("interruptId")
+             if not isinstance(interrupt_id, str) or not interrupt_id:
+-                raise ServerError(
+-                    error=InvalidParamsError(message="Interrupt response is missing a non-empty 'interruptId'")
+-                ) from None
++                raise InvalidParamsError(message="Interrupt response is missing a non-empty 'interruptId'") from None
+ 
+             # `Interrupt.response` of None means "not yet answered", so a null answer would leave
+             # the interrupt unsatisfied and re-raise it — the client would see an identical
+             # input_required and no error. Falsy answers such as False are fine.
+             if response.get("response") is None:
+-                raise ServerError(
+-                    error=InvalidParamsError(
+-                        message=f"Interrupt response for '{interrupt_id}' must provide a non-null 'response'"
+-                    )
++                raise InvalidParamsError(
++                    message=f"Interrupt response for '{interrupt_id}' must provide a non-null 'response'"
+                 ) from None
+ 
+             # Two answers for one interrupt are ambiguous; reject rather than silently choosing one.
+             if interrupt_id in seen_ids:
+-                raise ServerError(
+-                    error=InvalidParamsError(message=f"Duplicate interrupt response for '{interrupt_id}'")
+-                ) from None
++                raise InvalidParamsError(message=f"Duplicate interrupt response for '{interrupt_id}'") from None
+ 
+             seen_ids.add(interrupt_id)
+             responses.append(
+@@ -784,10 +774,8 @@ class StrandsA2AExecutor(AgentExecutor):
+         # The agent resumes from interrupt responses alone; delivering both would mean dropping the
+         # conversational content, which is exactly the silent behavior the resume path must avoid.
+         if unrelated_parts:
+-            raise ServerError(
+-                error=InvalidParamsError(
+-                    message="A message carrying interrupt responses must not contain other content parts"
+-                )
++            raise InvalidParamsError(
++                message="A message carrying interrupt responses must not contain other content parts"
+             ) from None
+ 
+         logger.debug("interrupt_ids=<%s> | extracted interrupt responses from request", sorted(seen_ids))
+@@ -801,15 +789,13 @@ class StrandsA2AExecutor(AgentExecutor):
+             responses: Interrupt responses extracted from the inbound message.
+ 
+         Raises:
+-            ServerError: If the agent holds no parked interrupts, or a response names an interrupt
++            A2AError: If the agent holds no parked interrupts, or a response names an interrupt
+                 the agent is not waiting on.
+         """
+         interrupt_state = agent._interrupt_state
+ 
+         if not interrupt_state.activated:
+-            raise ServerError(
+-                error=InvalidParamsError(message="Received interrupt responses but no interrupt is pending")
+-            ) from None
++            raise InvalidParamsError(message="Received interrupt responses but no interrupt is pending") from None
+ 
+         unknown_ids = sorted(
+             content["interruptResponse"]["interruptId"]
+@@ -817,15 +803,13 @@ class StrandsA2AExecutor(AgentExecutor):
+             if content["interruptResponse"]["interruptId"] not in interrupt_state.interrupts
+         )
+         if unknown_ids:
+-            raise ServerError(
+-                error=InvalidParamsError(message=f"No pending interrupt matches id(s): {', '.join(unknown_ids)}")
+-            ) from None
++            raise InvalidParamsError(message=f"No pending interrupt matches id(s): {', '.join(unknown_ids)}") from None
+ 
+-    def _convert_a2a_parts_to_content_blocks(self, parts: list[Part]) -> list[ContentBlock]:
++    def _convert_a2a_parts_to_content_blocks(self, parts: Iterable[Part]) -> list[ContentBlock]:
+         """Convert A2A message parts to Strands ContentBlocks.
+ 
+         Args:
+-            parts: List of A2A Part objects
++            parts: A2A Part objects
+ 
+         Returns:
+             List of Strands ContentBlock objects
+@@ -834,38 +818,25 @@ class StrandsA2AExecutor(AgentExecutor):
+ 
+         for part in parts:
+             try:
+-                part_root = part.root
+-
+-                if isinstance(part_root, TextPart):
+-                    # Handle TextPart
+-                    content_blocks.append(ContentBlock(text=part_root.text))
+-
+-                elif isinstance(part_root, FilePart):
+-                    # Handle FilePart
+-                    file_obj = part_root.file
+-                    mime_type = getattr(file_obj, "mime_type", None)
+-                    raw_file_name = getattr(file_obj, "name", None) or "FileNameNotProvided"
+-                    file_name = self._strip_file_extension(raw_file_name)
+-                    file_type = self._get_file_type_from_mime_type(mime_type)
+-                    file_format = self._get_file_format_from_mime_type(mime_type, file_type)
++                kind = part.WhichOneof("content")
+ 
+-                    # Handle FileWithBytes vs FileWithUri
+-                    bytes_data = getattr(file_obj, "bytes", None)
+-                    uri_data = getattr(file_obj, "uri", None)
++                if kind == "text":
++                    content_blocks.append(ContentBlock(text=part.text))
+ 
+-                    if bytes_data:
+-                        try:
+-                            # A2A bytes are always base64-encoded strings
+-                            decoded_bytes = base64.b64decode(bytes_data)
+-                        except Exception as e:
+-                            raise ValueError(f"Failed to decode base64 data for file '{raw_file_name}': {e}") from e
++                elif kind in ("raw", "url"):
++                    mime_type = part.media_type or None
++                    file_name = self._strip_file_extension(part.filename or "FileNameNotProvided")
++                    file_type = self._get_file_type_from_mime_type(mime_type)
++                    file_format = self._get_file_format_from_mime_type(mime_type, file_type)
+ 
++                    # Handle files with bytes vs files with a URL
++                    if part.raw:
+                         if file_type == "audio":
+                             content_blocks.append(
+                                 ContentBlock(
+                                     audio=AudioContent(
+                                         format=file_format,  # type: ignore
+-                                        source=AudioSource(bytes=decoded_bytes),
++                                        source=AudioSource(bytes=part.raw),
+                                     )
+                                 )
+                             )
+@@ -874,7 +845,7 @@ class StrandsA2AExecutor(AgentExecutor):
+                                 ContentBlock(
+                                     image=ImageContent(
+                                         format=file_format,  # type: ignore
+-                                        source=ImageSource(bytes=decoded_bytes),
++                                        source=ImageSource(bytes=part.raw),
+                                     )
+                                 )
+                             )
+@@ -883,7 +854,7 @@ class StrandsA2AExecutor(AgentExecutor):
+                                 ContentBlock(
+                                     video=VideoContent(
+                                         format=file_format,  # type: ignore
+-                                        source=VideoSource(bytes=decoded_bytes),
++                                        source=VideoSource(bytes=part.raw),
+                                     )
+                                 )
+                             )
+@@ -893,20 +864,19 @@ class StrandsA2AExecutor(AgentExecutor):
+                                     document=DocumentContent(
+                                         format=file_format,  # type: ignore
+                                         name=file_name,
+-                                        source=DocumentSource(bytes=decoded_bytes),
++                                        source=DocumentSource(bytes=part.raw),
+                                     )
+                                 )
+                             )
+-                    # Handle FileWithUri
+-                    elif uri_data:
+-                        # For URI files, create a text representation since Strands ContentBlocks expect bytes
++                    elif part.url:
++                        # For URL files, create a text representation since Strands ContentBlocks expect bytes
+                         content_blocks.append(
+-                            ContentBlock(text=f"[File: {file_name} ({mime_type})] - Referenced file at: {uri_data}")
++                            ContentBlock(text=f"[File: {file_name} ({mime_type})] - Referenced file at: {part.url}")
+                         )
+-                elif isinstance(part_root, DataPart):
+-                    # Handle DataPart - convert structured data to JSON text
++                elif kind == "data":
++                    # Convert structured data to JSON text
+                     try:
+-                        data_text = json.dumps(part_root.data, indent=2)
++                        data_text = json.dumps(_get_part_data(part), indent=2)
+                         content_blocks.append(ContentBlock(text=f"[Structured Data]\n{data_text}"))
+                     except Exception:
+                         logger.exception("Failed to serialize data part")
+diff --git a/src/strands/multiagent/a2a/server.py b/src/strands/multiagent/a2a/server.py
+index db2bf89..0b6f9ff 100644
+--- a/src/strands/multiagent/a2a/server.py
++++ b/src/strands/multiagent/a2a/server.py
+@@ -9,13 +9,15 @@ from typing import Any, Literal
+ from urllib.parse import urlparse
+ 
+ import uvicorn
+-from a2a.server.apps import A2AFastAPIApplication, A2AStarletteApplication
+ from a2a.server.events import QueueManager
+-from a2a.server.request_handlers import DefaultRequestHandler
++from a2a.server.request_handlers import LegacyRequestHandler
++from a2a.server.routes import add_a2a_routes_to_fastapi, create_agent_card_routes, create_jsonrpc_routes
+ from a2a.server.tasks import InMemoryTaskStore, PushNotificationConfigStore, PushNotificationSender, TaskStore
+-from a2a.types import AgentCapabilities, AgentCard, AgentSkill
++from a2a.types import AgentCapabilities, AgentCard, AgentInterface, AgentSkill
++from a2a.utils.constants import DEFAULT_RPC_URL, PROTOCOL_VERSION_0_3, PROTOCOL_VERSION_1_0, TransportProtocol
+ from fastapi import FastAPI
+ from starlette.applications import Starlette
++from starlette.routing import BaseRoute
+ 
+ from ...agent.agent import Agent as SAAgent
+ from .executor import AgentFactory, StrandsA2AExecutor
+@@ -25,6 +27,9 @@ logger = logging.getLogger(__name__)
+ # Placeholder context id used to build a representative agent for card metadata in factory mode.
+ _AGENT_CARD_CONTEXT_ID = "__agent_card__"
+ 
++# Path at which clients of the A2A protocol before 0.3 look for the agent card.
++_PREV_AGENT_CARD_PATH = "/.well-known/agent.json"
++
+ 
+ class A2AServer:
+     """A2A-compatible wrapper for Strands Agent."""
+@@ -124,7 +129,14 @@ class A2AServer:
+         self.name = self.strands_agent.name
+         self.description = self.strands_agent.description
+         self.capabilities = AgentCapabilities(streaming=True)
+-        self.request_handler = DefaultRequestHandler(
++        self._agent_skills = skills
++        self._agent_card_url: str | None = None
++        # The handler reads the capabilities from this card. It is filled in once the app is built,
++        # because the attributes the public card is made of can be changed until then.
++        self._handler_card = AgentCard(capabilities=self.capabilities)
++        # Unlike DefaultRequestHandler, this one supports a queue manager and leaves a task waiting
++        # for input as it is when the executor rejects a message for it.
++        self.request_handler = LegacyRequestHandler(
+             agent_executor=StrandsA2AExecutor(
+                 agent,
+                 agent_factory=agent_factory,
+@@ -132,12 +144,11 @@ class A2AServer:
+                 max_contexts=max_contexts,
+             ),
+             task_store=task_store or InMemoryTaskStore(),
++            agent_card=self._handler_card,
+             queue_manager=queue_manager,
+             push_config_store=push_config_store,
+             push_sender=push_sender,
+         )
+-        self._agent_skills = skills
+-        self._agent_card_url: str | None = None
+         logger.info("Strands' integration with A2A is experimental. Be aware of frequent breaking changes.")
+ 
+     def _parse_public_url(self, url: str) -> tuple[str, str]:
+@@ -181,7 +192,14 @@ class A2AServer:
+         return AgentCard(
+             name=self.name,
+             description=self.description,
+-            url=self.agent_card_url,
++            supported_interfaces=[
++                AgentInterface(
++                    url=self.agent_card_url,
++                    protocol_binding=TransportProtocol.JSONRPC.value,
++                    protocol_version=protocol_version,
++                )
++                for protocol_version in (PROTOCOL_VERSION_1_0, PROTOCOL_VERSION_0_3)
++            ],
+             version=self.version,
+             skills=self.agent_skills,
+             default_input_modes=["text"],
+@@ -235,6 +253,22 @@ class A2AServer:
+         """
+         self._agent_skills = skills
+ 
++    def _create_routes(self) -> tuple[list[BaseRoute], list[BaseRoute]]:
++        """Create the routes serving this agent.
++
++        Returns:
++            The agent card routes and the JSON-RPC routes.
++        """
++        agent_card = self.public_agent_card
++        self._handler_card.CopyFrom(agent_card)
++        return (
++            [
++                *create_agent_card_routes(agent_card),
++                *create_agent_card_routes(agent_card, card_url=_PREV_AGENT_CARD_PATH),
++            ],
++            [*create_jsonrpc_routes(self.request_handler, rpc_url=DEFAULT_RPC_URL, enable_v0_3_compat=True)],
++        )
++
+     def to_starlette_app(self, *, app_kwargs: dict[str, Any] | None = None) -> Starlette:
+         """Create a Starlette application for serving this agent via HTTP.
+ 
+@@ -247,9 +281,9 @@ class A2AServer:
+         Returns:
+             Starlette: A Starlette application configured to serve this agent.
+         """
+-        a2a_app = A2AStarletteApplication(agent_card=self.public_agent_card, http_handler=self.request_handler).build(
+-            **app_kwargs or {}
+-        )
++        agent_card_routes, jsonrpc_routes = self._create_routes()
++        a2a_app = Starlette(**app_kwargs or {})
++        a2a_app.routes.extend([*agent_card_routes, *jsonrpc_routes])
+ 
+         if self.mount_path:
+             # Create parent app and mount the A2A app at the specified path
+@@ -272,9 +306,9 @@ class A2AServer:
+         Returns:
+             FastAPI: A FastAPI application configured to serve this agent.
+         """
+-        a2a_app = A2AFastAPIApplication(agent_card=self.public_agent_card, http_handler=self.request_handler).build(
+-            **app_kwargs or {}
+-        )
++        agent_card_routes, jsonrpc_routes = self._create_routes()
++        a2a_app = FastAPI(**app_kwargs or {})
++        add_a2a_routes_to_fastapi(a2a_app, agent_card_routes=agent_card_routes, jsonrpc_routes=jsonrpc_routes)
+ 
+         if self.mount_path:
+             # Create parent app and mount the A2A app at the specified path
+diff --git a/src/strands/vended_tools/a2a_client/a2a_client.py b/src/strands/vended_tools/a2a_client/a2a_client.py
+index 1c6d4f6..7be4eae 100644
+--- a/src/strands/vended_tools/a2a_client/a2a_client.py
++++ b/src/strands/vended_tools/a2a_client/a2a_client.py
+@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any, Literal
+ 
+ try:
+     from a2a.client import ClientConfig
++    from google.protobuf.json_format import MessageToDict
+ 
+     from ...agent.a2a_agent import A2AAgent
+ except ImportError as error:
+@@ -145,7 +146,7 @@ async def _handle_discover(agent: A2AAgent) -> _A2AClientOutput:
+     except Exception as error:
+         raise A2AClientError(f"Failed to discover agent card at {agent.endpoint!r}: {error}") from error
+ 
+-    return agent_card.model_dump(mode="json", exclude_none=True)
++    return MessageToDict(agent_card)
+ 
+ 
+ async def _handle_send_message(agent: A2AAgent, message_text: str) -> _A2AClientOutput:
+diff --git a/tests/strands/agent/test_a2a_agent.py b/tests/strands/agent/test_a2a_agent.py
+index d40944d..130d98d 100644
+--- a/tests/strands/agent/test_a2a_agent.py
++++ b/tests/strands/agent/test_a2a_agent.py
+@@ -7,7 +7,18 @@ from uuid import uuid4
+ 
+ import pytest
+ from a2a.client import ClientConfig
+-from a2a.types import AgentCard, Message, Part, Role, Task, TaskState, TaskStatus, TaskStatusUpdateEvent, TextPart
++from a2a.types import (
++    AgentCard,
++    AgentInterface,
++    Message,
++    Part,
++    Role,
++    StreamResponse,
++    Task,
++    TaskState,
++    TaskStatus,
++    TaskStatusUpdateEvent,
++)
+ 
+ from strands.agent.a2a_agent import A2AAgent
+ from strands.agent.agent_result import AgentResult
+@@ -19,7 +30,7 @@ def mock_agent_card():
+     return AgentCard(
+         name="test-agent",
+         description="Test agent",
+-        url="http://localhost:8000",
++        supported_interfaces=[AgentInterface(url="http://localhost:8000", protocol_binding="JSONRPC")],
+         version="1.0.0",
+         capabilities={},
+         default_input_modes=["text/plain"],
+@@ -313,7 +324,7 @@ async def test_get_a2a_client_with_client_config_preserves_user_settings(mock_ag
+         httpx_client=mock_auth_client,
+         streaming=False,  # user set this to False
+         polling=True,
+-        supported_transports=["jsonrpc"],
++        supported_protocol_bindings=["JSONRPC"],
+     )
+ 
+     agent = A2AAgent(endpoint="http://localhost:8000", client_config=config)
+@@ -333,7 +344,7 @@ async def test_get_a2a_client_with_client_config_preserves_user_settings(mock_ag
+             assert created_config.httpx_client is mock_auth_client
+             assert created_config.streaming is True  # overridden to True
+             assert created_config.polling is True  # preserved
+-            assert created_config.supported_transports == ["jsonrpc"]  # preserved
++            assert created_config.supported_protocol_bindings == ["JSONRPC"]  # preserved
+ 
+ 
+ @pytest.mark.asyncio
+@@ -362,7 +373,7 @@ async def test_get_a2a_client_config_without_httpx_delegates_to_factory(mock_age
+     ClientFactory handles creating a default httpx client internally. We just pass
+     the config with streaming=True and let the factory do its job.
+     """
+-    config = ClientConfig(polling=True, supported_transports=["jsonrpc"])
++    config = ClientConfig(polling=True, supported_protocol_bindings=["JSONRPC"])
+     agent = A2AAgent(endpoint="http://localhost:8000", client_config=config, timeout=600)
+ 
+     with patch.object(agent, "get_agent_card", return_value=mock_agent_card):
+@@ -378,7 +389,7 @@ async def test_get_a2a_client_config_without_httpx_delegates_to_factory(mock_age
+             created_config = mock_factory_class.call_args[0][0]
+             assert created_config.streaming is True
+             assert created_config.polling is True
+-            assert created_config.supported_transports == ["jsonrpc"]
++            assert created_config.supported_protocol_bindings == ["JSONRPC"]
+             assert created_config.httpx_client is None  # factory handles default
+ 
+ 
+@@ -389,7 +400,7 @@ async def test_send_message_uses_provided_factory(mock_agent_card):
+     mock_a2a_client = MagicMock()
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield MagicMock()
++        yield StreamResponse(message=Message())
+ 
+     mock_a2a_client.send_message = mock_send_message
+     external_factory.create.return_value = mock_a2a_client
+@@ -417,7 +428,7 @@ async def test_send_message_uses_client_config_httpx_client(mock_agent_card):
+     mock_a2a_client = MagicMock()
+ 
+     async def mock_send(*args, **kwargs):
+-        yield MagicMock()
++        yield StreamResponse(message=Message())
+ 
+     mock_a2a_client.send_message = mock_send
+ 
+@@ -442,12 +453,12 @@ async def test_send_message_creates_per_call_client(a2a_agent, mock_agent_card):
+     """Test _send_message creates a fresh httpx client for each call when no factory provided."""
+     mock_response = Message(
+         message_id=uuid4().hex,
+-        role=Role.agent,
+-        parts=[Part(TextPart(kind="text", text="Response"))],
++        role=Role.ROLE_AGENT,
++        parts=[Part(text="Response")],
+     )
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield mock_response
++        yield StreamResponse(message=mock_response)
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message) as (mock_httpx_class, _):
+@@ -495,12 +506,12 @@ async def test_invoke_async_success(a2a_agent, mock_agent_card):
+     """Test successful async invocation."""
+     mock_response = Message(
+         message_id=uuid4().hex,
+-        role=Role.agent,
+-        parts=[Part(TextPart(kind="text", text="Response"))],
++        role=Role.ROLE_AGENT,
++        parts=[Part(text="Response")],
+     )
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield mock_response
++        yield StreamResponse(message=mock_response)
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message):
+@@ -554,12 +565,12 @@ async def test_stream_async_success(a2a_agent, mock_agent_card):
+     """Test successful async streaming."""
+     mock_response = Message(
+         message_id=uuid4().hex,
+-        role=Role.agent,
+-        parts=[Part(TextPart(kind="text", text="Response"))],
++        role=Role.ROLE_AGENT,
++        parts=[Part(text="Response")],
+     )
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield mock_response
++        yield StreamResponse(message=mock_response)
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message):
+@@ -609,18 +620,15 @@ def test_is_complete_event_artifact_last_chunk(a2a_agent):
+     mock_task = MagicMock()
+ 
+     # last_chunk=True -> complete
+-    event_complete = MagicMock(spec=TaskArtifactUpdateEvent)
+-    event_complete.last_chunk = True
++    event_complete = TaskArtifactUpdateEvent(last_chunk=True)
+     assert a2a_agent._is_complete_event((mock_task, event_complete)) is True
+ 
+     # last_chunk=False -> not complete
+-    event_incomplete = MagicMock(spec=TaskArtifactUpdateEvent)
+-    event_incomplete.last_chunk = False
++    event_incomplete = TaskArtifactUpdateEvent(last_chunk=False)
+     assert a2a_agent._is_complete_event((mock_task, event_incomplete)) is False
+ 
+-    # last_chunk=None -> not complete
+-    event_none = MagicMock(spec=TaskArtifactUpdateEvent)
+-    event_none.last_chunk = None
++    # last_chunk not set -> not complete
++    event_none = TaskArtifactUpdateEvent()
+     assert a2a_agent._is_complete_event((mock_task, event_none)) is False
+ 
+ 
+@@ -631,20 +639,15 @@ def test_is_complete_event_status_update(a2a_agent):
+     mock_task = MagicMock()
+ 
+     # completed state -> complete
+-    event_completed = MagicMock(spec=TaskStatusUpdateEvent)
+-    event_completed.status = MagicMock()
+-    event_completed.status.state = TaskState.completed
++    event_completed = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_COMPLETED))
+     assert a2a_agent._is_complete_event((mock_task, event_completed)) is True
+ 
+     # working state -> not complete
+-    event_working = MagicMock(spec=TaskStatusUpdateEvent)
+-    event_working.status = MagicMock()
+-    event_working.status.state = TaskState.working
++    event_working = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_WORKING))
+     assert a2a_agent._is_complete_event((mock_task, event_working)) is False
+ 
+     # no status -> not complete
+-    event_no_status = MagicMock(spec=TaskStatusUpdateEvent)
+-    event_no_status.status = None
++    event_no_status = TaskStatusUpdateEvent()
+     assert a2a_agent._is_complete_event((mock_task, event_no_status)) is False
+ 
+ 
+@@ -658,25 +661,15 @@ async def test_stream_async_tracks_complete_events(a2a_agent, mock_agent_card):
+     """Test stream_async uses last complete event for final result."""
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+-    mock_task = MagicMock()
+-    mock_task.artifacts = None
+-
+     # First event: incomplete
+-    incomplete_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    incomplete_event.status = MagicMock()
+-    incomplete_event.status.state = TaskState.working
+-    incomplete_event.status.message = None
++    incomplete_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_WORKING))
+ 
+     # Second event: complete
+-    complete_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    complete_event.status = MagicMock()
+-    complete_event.status.state = TaskState.completed
+-    complete_event.status.message = MagicMock()
+-    complete_event.status.message.parts = []
++    complete_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_COMPLETED, message=Message()))
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield (mock_task, incomplete_event)
+-        yield (mock_task, complete_event)
++        yield StreamResponse(status_update=incomplete_event)
++        yield StreamResponse(status_update=complete_event)
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message):
+@@ -694,16 +687,10 @@ async def test_stream_async_falls_back_to_last_event(a2a_agent, mock_agent_card)
+     """Test stream_async falls back to last event when no complete event."""
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+-    mock_task = MagicMock()
+-    mock_task.artifacts = None
+-
+-    incomplete_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    incomplete_event.status = MagicMock()
+-    incomplete_event.status.state = TaskState.working
+-    incomplete_event.status.message = None
++    incomplete_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_WORKING))
+ 
+     async def mock_send_message(*args, **kwargs):
+-        yield (mock_task, incomplete_event)
++        yield StreamResponse(status_update=incomplete_event)
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message):
+@@ -716,30 +703,30 @@ async def test_stream_async_falls_back_to_last_event(a2a_agent, mock_agent_card)
+             assert "result" in events[1]
+ 
+ 
+-def _input_required_events(streaming: bool) -> list[tuple[Task, TaskStatusUpdateEvent | None]]:
+-    """Build the client events for a remote task that pauses for input."""
++def _input_required_responses(streaming: bool) -> list[StreamResponse]:
++    """Build the client responses for a remote task that pauses for input."""
+     status = TaskStatus(
+-        state=TaskState.input_required,
+-        message=Message(message_id="m1", role=Role.agent, parts=[Part(TextPart(kind="text", text="need approval"))]),
++        state=TaskState.TASK_STATE_INPUT_REQUIRED,
++        message=Message(message_id="m1", role=Role.ROLE_AGENT, parts=[Part(text="need approval")]),
+     )
+     task = Task(id="t1", context_id="c1", status=status)
+     if not streaming:
+-        return [(task, None)]
++        return [StreamResponse(task=task)]
+ 
+-    working_task = Task(id="t1", context_id="c1", status=TaskStatus(state=TaskState.working))
+-    update_event = TaskStatusUpdateEvent(task_id="t1", context_id="c1", status=status, final=True)
+-    return [(working_task, None), (task, update_event)]
++    working_task = Task(id="t1", context_id="c1", status=TaskStatus(state=TaskState.TASK_STATE_WORKING))
++    update_event = TaskStatusUpdateEvent(task_id="t1", context_id="c1", status=status)
++    return [StreamResponse(task=working_task), StreamResponse(status_update=update_event)]
+ 
+ 
+ @pytest.mark.asyncio
+ @pytest.mark.parametrize("streaming", [True, False])
+ async def test_invoke_async_input_required_maps_to_interrupt(a2a_agent, mock_agent_card, streaming):
+     """Streaming and non-streaming remote agents report a paused task the same way."""
+-    events = _input_required_events(streaming)
++    responses = _input_required_responses(streaming)
+ 
+     async def mock_send_message(*args, **kwargs):
+-        for event in events:
+-            yield event
++        for response in responses:
++            yield response
+ 
+     with patch.object(a2a_agent, "get_agent_card", return_value=mock_agent_card):
+         async with mock_a2a_client_context(mock_send_message):
+@@ -762,10 +749,7 @@ def test_is_complete_event_failed_state(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.failed
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_FAILED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is True
+ 
+@@ -777,10 +761,7 @@ def test_is_complete_event_canceled_state(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.canceled
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_CANCELED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is True
+ 
+@@ -792,10 +773,7 @@ def test_is_complete_event_rejected_state(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.rejected
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_REJECTED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is True
+ 
+@@ -807,10 +785,7 @@ def test_is_complete_event_input_required_state(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.input_required
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_INPUT_REQUIRED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is True
+ 
+@@ -822,10 +797,7 @@ def test_is_complete_event_auth_required_state(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.auth_required
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_AUTH_REQUIRED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is True
+ 
+@@ -837,10 +809,7 @@ def test_is_complete_event_working_state_not_complete(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.working
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_WORKING))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is False
+ 
+@@ -852,10 +821,7 @@ def test_is_complete_event_submitted_state_not_complete(a2a_agent):
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = TaskState.submitted
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_SUBMITTED))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is False
+ 
+@@ -868,15 +834,15 @@ def test_is_complete_event_submitted_state_not_complete(a2a_agent):
+ @pytest.mark.parametrize(
+     "state,expected_complete",
+     [
+-        (TaskState.completed, True),
+-        (TaskState.failed, True),
+-        (TaskState.canceled, True),
+-        (TaskState.rejected, True),
+-        (TaskState.input_required, True),
+-        (TaskState.auth_required, True),
+-        (TaskState.working, False),
+-        (TaskState.submitted, False),
+-        (TaskState.unknown, False),
++        (TaskState.TASK_STATE_COMPLETED, True),
++        (TaskState.TASK_STATE_FAILED, True),
++        (TaskState.TASK_STATE_CANCELED, True),
++        (TaskState.TASK_STATE_REJECTED, True),
++        (TaskState.TASK_STATE_INPUT_REQUIRED, True),
++        (TaskState.TASK_STATE_AUTH_REQUIRED, True),
++        (TaskState.TASK_STATE_WORKING, False),
++        (TaskState.TASK_STATE_SUBMITTED, False),
++        (TaskState.TASK_STATE_UNSPECIFIED, False),
+     ],
+     ids=[
+         "completed-is-complete",
+@@ -902,9 +868,6 @@ def test_is_complete_event_all_states_parametrized(a2a_agent, state, expected_co
+     from a2a.types import TaskStatusUpdateEvent
+ 
+     task = MagicMock()
+-    status = MagicMock()
+-    status.state = state
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    update_event = TaskStatusUpdateEvent(status=TaskStatus(state=state))
+ 
+     assert a2a_agent._is_complete_event((task, update_event)) is expected_complete
+diff --git a/tests/strands/multiagent/a2a/test_converters.py b/tests/strands/multiagent/a2a/test_converters.py
+index 9ae1812..b471944 100644
+--- a/tests/strands/multiagent/a2a/test_converters.py
++++ b/tests/strands/multiagent/a2a/test_converters.py
+@@ -1,22 +1,20 @@
+ """Tests for A2A converter functions."""
+ 
+-import base64
+ from unittest.mock import MagicMock
+ from uuid import uuid4
+ 
+ import pytest
++from a2a.helpers import new_data_part
+ from a2a.types import (
+-    DataPart,
+-    FilePart,
+-    FileWithBytes,
++    Artifact,
+     Part,
+     Role,
++    StreamResponse,
+     Task,
+     TaskArtifactUpdateEvent,
+     TaskState,
+     TaskStatus,
+     TaskStatusUpdateEvent,
+-    TextPart,
+ )
+ from a2a.types import Message as A2AMessage
+ 
+@@ -26,6 +24,7 @@ from strands.multiagent.a2a._converters import (
+     convert_content_blocks_to_parts,
+     convert_input_to_message,
+     convert_response_to_agent_result,
++    convert_stream_response,
+ )
+ 
+ 
+@@ -35,8 +34,8 @@ def _task_with_status_parts(parts: list[Part]) -> Task:
+         id="t1",
+         context_id="c1",
+         status=TaskStatus(
+-            state=TaskState.completed,
+-            message=A2AMessage(kind="message", role=Role.agent, parts=parts, message_id="m1"),
++            state=TaskState.TASK_STATE_COMPLETED,
++            message=A2AMessage(role=Role.ROLE_AGENT, parts=parts, message_id="m1"),
+         ),
+     )
+ 
+@@ -46,9 +45,9 @@ def test_convert_string_input():
+     message = convert_input_to_message("Hello")
+ 
+     assert isinstance(message, A2AMessage)
+-    assert message.role == Role.user
++    assert message.role == Role.ROLE_USER
+     assert len(message.parts) == 1
+-    assert message.parts[0].root.text == "Hello"
++    assert message.parts[0].text == "Hello"
+ 
+ 
+ def test_convert_message_list_input():
+@@ -60,7 +59,7 @@ def test_convert_message_list_input():
+     message = convert_input_to_message(messages)
+ 
+     assert isinstance(message, A2AMessage)
+-    assert message.role == Role.user
++    assert message.role == Role.ROLE_USER
+     assert len(message.parts) == 1
+ 
+ 
+@@ -95,16 +94,16 @@ def test_convert_content_blocks_to_parts():
+     parts = convert_content_blocks_to_parts(content_blocks)
+ 
+     assert len(parts) == 2
+-    assert parts[0].root.text == "Hello"
+-    assert parts[1].root.text == "World"
++    assert parts[0].text == "Hello"
++    assert parts[1].text == "World"
+ 
+ 
+ def test_convert_a2a_message_response():
+     """Test converting A2A message response to AgentResult."""
+     a2a_message = A2AMessage(
+         message_id=uuid4().hex,
+-        role=Role.agent,
+-        parts=[Part(TextPart(kind="text", text="Response"))],
++        role=Role.ROLE_AGENT,
++        parts=[Part(text="Response")],
+     )
+ 
+     result = convert_response_to_agent_result(a2a_message)
+@@ -117,14 +116,9 @@ def test_convert_a2a_message_response():
+ 
+ def test_convert_task_response():
+     """Test converting task response to AgentResult."""
+-    mock_task = MagicMock()
+-    mock_artifact = MagicMock()
+-    mock_part = MagicMock()
+-    mock_part.root.text = "Task response"
+-    mock_artifact.parts = [mock_part]
+-    mock_task.artifacts = [mock_artifact]
++    task = Task(artifacts=[Artifact(parts=[Part(text="Task response")])])
+ 
+-    result = convert_response_to_agent_result((mock_task, None))
++    result = convert_response_to_agent_result((task, None))
+ 
+     assert isinstance(result, AgentResult)
+     assert len(result.message["content"]) == 1
+@@ -135,10 +129,10 @@ def test_convert_multiple_parts_response():
+     """Test converting response with multiple parts to separate content blocks."""
+     a2a_message = A2AMessage(
+         message_id=uuid4().hex,
+-        role=Role.agent,
++        role=Role.ROLE_AGENT,
+         parts=[
+-            Part(TextPart(kind="text", text="First")),
+-            Part(TextPart(kind="text", text="Second")),
++            Part(text="First"),
++            Part(text="Second"),
+         ],
+     )
+ 
+@@ -162,7 +156,7 @@ def test_convert_message_list_finds_last_user_message():
+ 
+     message = convert_input_to_message(messages)
+ 
+-    assert message.parts[0].root.text == "Second"
++    assert message.parts[0].text == "Second"
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -170,29 +164,27 @@ def test_convert_message_list_finds_last_user_message():
+     [
+         pytest.param(
+             {"image": {"format": "png", "source": {"bytes": bytes([137, 80, 78, 71])}}},
+-            FileWithBytes(bytes=base64.b64encode(bytes([137, 80, 78, 71])).decode(), mime_type="image/png"),
++            Part(raw=bytes([137, 80, 78, 71]), media_type="image/png"),
+             id="image with bytes",
+         ),
+         pytest.param(
+             {"video": {"format": "mp4", "source": {"bytes": bytes([0, 0, 0])}}},
+-            FileWithBytes(bytes=base64.b64encode(bytes([0, 0, 0])).decode(), mime_type="video/mp4"),
++            Part(raw=bytes([0, 0, 0]), media_type="video/mp4"),
+             id="video with bytes",
+         ),
+         pytest.param(
+             {"video": {"format": "three_gp", "source": {"bytes": bytes([0])}}},
+-            FileWithBytes(bytes=base64.b64encode(bytes([0])).decode(), mime_type="video/3gpp"),
++            Part(raw=bytes([0]), media_type="video/3gpp"),
+             id="video with three_gp format",
+         ),
+         pytest.param(
+             {"audio": {"format": "mp3", "source": {"bytes": bytes([0, 0, 0])}}},
+-            FileWithBytes(bytes=base64.b64encode(bytes([0, 0, 0])).decode(), mime_type="audio/mpeg"),
++            Part(raw=bytes([0, 0, 0]), media_type="audio/mpeg"),
+             id="audio with bytes",
+         ),
+         pytest.param(
+             {"document": {"name": "doc.pdf", "format": "pdf", "source": {"bytes": bytes([37, 80])}}},
+-            FileWithBytes(
+-                bytes=base64.b64encode(bytes([37, 80])).decode(), mime_type="application/pdf", name="doc.pdf"
+-            ),
++            Part(raw=bytes([37, 80]), media_type="application/pdf", filename="doc.pdf"),
+             id="document with bytes",
+         ),
+     ],
+@@ -200,7 +192,7 @@ def test_convert_message_list_finds_last_user_message():
+ def test_convert_content_blocks_converts_media_with_bytes_to_file_part(block, expected):
+     parts = convert_content_blocks_to_parts([block])
+ 
+-    assert [part.root for part in parts] == [FilePart(kind="file", file=expected)]
++    assert parts == [expected]
+ 
+ 
+ def test_convert_content_blocks_handles_mixed_text_and_media():
+@@ -212,13 +204,10 @@ def test_convert_content_blocks_handles_mixed_text_and_media():
+ 
+     parts = convert_content_blocks_to_parts(content_blocks)
+ 
+-    assert [part.root for part in parts] == [
+-        TextPart(kind="text", text="Caption"),
+-        FilePart(
+-            kind="file",
+-            file=FileWithBytes(bytes=base64.b64encode(bytes([1, 2])).decode(), mime_type="image/png"),
+-        ),
+-        TextPart(kind="text", text="End"),
++    assert parts == [
++        Part(text="Caption"),
++        Part(raw=bytes([1, 2]), media_type="image/png"),
++        Part(text="End"),
+     ]
+ 
+ 
+@@ -243,7 +232,7 @@ def test_convert_content_blocks_skips_unsupported_block_types():
+ 
+     parts = convert_content_blocks_to_parts(content_blocks)
+ 
+-    assert [part.root for part in parts] == [TextPart(kind="text", text="Hello")]
++    assert parts == [Part(text="Hello")]
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -312,7 +301,7 @@ def test_convert_content_blocks_sets_mime_type_from_format(kind, media_format, m
+ 
+     parts = convert_content_blocks_to_parts(content_blocks)
+ 
+-    assert parts[0].root.file.mime_type == mime_type
++    assert parts[0].media_type == (mime_type or "")
+ 
+ 
+ def test_convert_an_offloaded_block_to_the_text_the_model_receives():
+@@ -320,58 +309,33 @@ def test_convert_an_offloaded_block_to_the_text_the_model_receives():
+ 
+     parts = convert_content_blocks_to_parts(content_blocks)
+ 
+-    assert [part.root for part in parts] == [TextPart(kind="text", text="[Dropped: ~1,200 tokens] [ref: tu-1]")]
++    assert parts == [Part(text="[Dropped: ~1,200 tokens] [ref: tu-1]")]
+ 
+ 
+ def test_convert_task_artifact_update_event():
+     """Test converting TaskArtifactUpdateEvent to AgentResult."""
+-    mock_task = MagicMock()
+-    mock_part = MagicMock()
+-    mock_part.root.text = "Streamed artifact"
+-    mock_artifact = MagicMock()
+-    mock_artifact.parts = [mock_part]
+-
+-    mock_event = MagicMock(spec=TaskArtifactUpdateEvent)
+-    mock_event.artifact = mock_artifact
++    event = TaskArtifactUpdateEvent(artifact=Artifact(parts=[Part(text="Streamed artifact")]))
+ 
+-    result = convert_response_to_agent_result((mock_task, mock_event))
++    result = convert_response_to_agent_result((Task(), event))
+ 
+     assert result.message["content"][0]["text"] == "Streamed artifact"
+ 
+ 
+ def test_convert_task_status_update_event():
+     """Test converting TaskStatusUpdateEvent to AgentResult."""
+-    mock_task = MagicMock()
+-    mock_part = MagicMock()
+-    mock_part.root.text = "Status message"
+-    mock_message = MagicMock()
+-    mock_message.parts = [mock_part]
+-    mock_status = MagicMock()
+-    mock_status.message = mock_message
++    event = TaskStatusUpdateEvent(status=TaskStatus(message=A2AMessage(parts=[Part(text="Status message")])))
+ 
+-    mock_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    mock_event.status = mock_status
+-
+-    result = convert_response_to_agent_result((mock_task, mock_event))
++    result = convert_response_to_agent_result((Task(), event))
+ 
+     assert result.message["content"][0]["text"] == "Status message"
+ 
+ 
+ def test_convert_task_status_update_event_no_message_falls_back_to_task_artifacts():
+     """Test that TaskStatusUpdateEvent with no message falls back to task.artifacts."""
+-    mock_task = MagicMock()
+-    mock_part = MagicMock()
+-    mock_part.root.text = "Artifact content"
+-    mock_artifact = MagicMock()
+-    mock_artifact.parts = [mock_part]
+-    mock_task.artifacts = [mock_artifact]
+-
+-    mock_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    mock_status = MagicMock()
+-    mock_status.message = None
+-    mock_event.status = mock_status
++    task = Task(artifacts=[Artifact(parts=[Part(text="Artifact content")])])
++    event = TaskStatusUpdateEvent(status=TaskStatus(state=TaskState.TASK_STATE_COMPLETED))
+ 
+-    result = convert_response_to_agent_result((mock_task, mock_event))
++    result = convert_response_to_agent_result((task, event))
+ 
+     assert len(result.message["content"]) == 1
+     assert result.message["content"][0]["text"] == "Artifact content"
+@@ -379,19 +343,10 @@ def test_convert_task_status_update_event_no_message_falls_back_to_task_artifact
+ 
+ def test_convert_task_artifact_update_event_empty_parts_falls_back_to_task_artifacts():
+     """Test that TaskArtifactUpdateEvent with empty parts falls back to task.artifacts."""
+-    mock_task = MagicMock()
+-    mock_part = MagicMock()
+-    mock_part.root.text = "Full artifact content"
+-    mock_artifact = MagicMock()
+-    mock_artifact.parts = [mock_part]
+-    mock_task.artifacts = [mock_artifact]
+-
+-    mock_event = MagicMock(spec=TaskArtifactUpdateEvent)
+-    mock_event_artifact = MagicMock()
+-    mock_event_artifact.parts = []
+-    mock_event.artifact = mock_event_artifact
++    task = Task(artifacts=[Artifact(parts=[Part(text="Full artifact content")])])
++    event = TaskArtifactUpdateEvent(artifact=Artifact(parts=[]))
+ 
+-    result = convert_response_to_agent_result((mock_task, mock_event))
++    result = convert_response_to_agent_result((task, event))
+ 
+     assert len(result.message["content"]) == 1
+     assert result.message["content"][0]["text"] == "Full artifact content"
+@@ -400,29 +355,78 @@ def test_convert_task_artifact_update_event_empty_parts_falls_back_to_task_artif
+ def test_convert_response_handles_missing_data():
+     """Test that response conversion handles missing/malformed data gracefully."""
+     # TaskArtifactUpdateEvent with no artifact
+-    mock_event = MagicMock(spec=TaskArtifactUpdateEvent)
+-    mock_event.artifact = None
+-    result = convert_response_to_agent_result((MagicMock(), mock_event))
++    result = convert_response_to_agent_result((Task(), TaskArtifactUpdateEvent()))
+     assert len(result.message["content"]) == 0
+ 
+     # TaskStatusUpdateEvent with no status
+-    mock_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    mock_event.status = None
+-    result = convert_response_to_agent_result((MagicMock(), mock_event))
++    result = convert_response_to_agent_result((Task(), TaskStatusUpdateEvent()))
+     assert len(result.message["content"]) == 0
++    assert result.state == {}
+ 
+-    # Task artifact without parts attribute
+-    mock_task = MagicMock()
+-    mock_artifact = MagicMock(spec=[])
+-    del mock_artifact.parts
+-    mock_task.artifacts = [mock_artifact]
+-    result = convert_response_to_agent_result((mock_task, None))
++    # Task with neither a status nor artifact parts
++    result = convert_response_to_agent_result((Task(artifacts=[Artifact()]), None))
+     assert len(result.message["content"]) == 0
++    assert result.state == {}
++
++
++def _artifact_update(text: str, *, append: bool) -> StreamResponse:
++    """Build a streamed artifact update."""
++    artifact = Artifact(artifact_id="a1", parts=[Part(text=text)])
++    event = TaskArtifactUpdateEvent(task_id="t1", context_id="c1", artifact=artifact, append=append)
++    return StreamResponse(artifact_update=event)
++
++
++def _status_update(state: TaskState.ValueType, text: str | None = None) -> StreamResponse:
++    """Build a streamed status update."""
++    message = A2AMessage(role=Role.ROLE_AGENT, parts=[Part(text=text)]) if text else None
++    event = TaskStatusUpdateEvent(task_id="t1", context_id="c1", status=TaskStatus(state=state, message=message))
++    return StreamResponse(status_update=event)
++
++
++def test_convert_stream_response_message():
++    message = A2AMessage(message_id="m1", role=Role.ROLE_AGENT, parts=[Part(text="Hello")])
++
++    assert convert_stream_response(StreamResponse(message=message), None) == message
++
++
++def test_convert_stream_response_tracks_the_task():
++    """The task that comes with each update event has all earlier updates applied."""
++    task = Task(id="t1", context_id="c1", status=TaskStatus(state=TaskState.TASK_STATE_SUBMITTED))
++
++    task, update_event = convert_stream_response(StreamResponse(task=task), None)
++    assert update_event is None
++
++    for response in (
++        _status_update(TaskState.TASK_STATE_WORKING, "thinking"),
++        _artifact_update("one", append=False),
++        _artifact_update("two", append=True),
++        _status_update(TaskState.TASK_STATE_COMPLETED),
++    ):
++        task, update_event = convert_stream_response(response, task)
++        assert update_event in (response.status_update, response.artifact_update)
++
++    assert task.status.state == TaskState.TASK_STATE_COMPLETED
++    assert [message.parts[0].text for message in task.history] == ["thinking"]
++    assert [part.text for part in task.artifacts[0].parts] == ["one", "two"]
++    assert convert_response_to_agent_result((task, update_event)).message["content"] == [
++        {"text": "one"},
++        {"text": "two"},
++    ]
++
++    task, _ = convert_stream_response(_artifact_update("replaced", append=False), task)
++    assert [part.text for part in task.artifacts[0].parts] == ["replaced"]
++
++
++def test_convert_stream_response_update_without_a_task():
++    task, _ = convert_stream_response(_artifact_update("one", append=False), None)
++
++    assert (task.id, task.context_id) == ("t1", "c1")
++    assert task.artifacts[0].parts[0].text == "one"
+ 
+ 
+ def test_real_task_status_message_text_is_extracted():
+     """Real Task with text in status.message and no artifacts extracts content."""
+-    task = _task_with_status_parts([Part(TextPart(kind="text", text="the answer"))])
++    task = _task_with_status_parts([Part(text="the answer")])
+ 
+     result = convert_response_to_agent_result((task, None))
+ 
+@@ -431,7 +435,7 @@ def test_real_task_status_message_text_is_extracted():
+ 
+ def test_real_task_status_message_non_text_parts_are_skipped():
+     """Real Task whose status.message contains only non-text parts yields empty content."""
+-    task = _task_with_status_parts([Part(DataPart(kind="data", data={"a": 1}))])
++    task = _task_with_status_parts([new_data_part({"a": 1})])
+ 
+     result = convert_response_to_agent_result((task, None))
+ 
+@@ -445,16 +449,13 @@ def test_real_task_status_message_non_text_parts_are_skipped():
+ 
+ def test_convert_response_completed_state_maps_to_end_turn():
+     """Test that completed state maps to end_turn stop_reason."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.completed, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_COMPLETED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -462,24 +463,18 @@ def test_convert_response_completed_state_maps_to_end_turn():
+ 
+ def test_convert_response_failed_state_maps_to_end_turn():
+     """Test that failed state maps to end_turn stop_reason with error content."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import Message, TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+     # Create a status message with error info
+-    error_part = MagicMock()
+-    error_part.root = MagicMock()
+-    error_part.root.text = "Agent execution failed: timeout"
++    error_part = Part(text="Agent execution failed: timeout")
+ 
+-    error_message = MagicMock(spec=Message)
+-    error_message.parts = [error_part]
++    error_message = Message(parts=[error_part])
+ 
+-    status = TaskStatus(state=TaskState.failed, message=error_message)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_FAILED, message=error_message)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -489,23 +484,17 @@ def test_convert_response_failed_state_maps_to_end_turn():
+ 
+ def test_convert_response_input_required_maps_to_interrupt():
+     """Test that input_required state maps to interrupt stop_reason."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import Message, TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    input_part = MagicMock()
+-    input_part.root = MagicMock()
+-    input_part.root.text = "Agent requires input:\n- approval: Need confirmation"
++    input_part = Part(text="Agent requires input:\n- approval: Need confirmation")
+ 
+-    input_message = MagicMock(spec=Message)
+-    input_message.parts = [input_part]
++    input_message = Message(parts=[input_part])
+ 
+-    status = TaskStatus(state=TaskState.input_required, message=input_message)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_INPUT_REQUIRED, message=input_message)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "interrupt"
+@@ -515,16 +504,13 @@ def test_convert_response_input_required_maps_to_interrupt():
+ 
+ def test_convert_response_canceled_state_maps_to_end_turn():
+     """Test that canceled state maps to end_turn stop_reason."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.canceled, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_CANCELED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -533,16 +519,13 @@ def test_convert_response_canceled_state_maps_to_end_turn():
+ 
+ def test_convert_response_rejected_state_maps_to_end_turn():
+     """Test that rejected state maps to end_turn stop_reason."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.rejected, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_REJECTED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -551,16 +534,13 @@ def test_convert_response_rejected_state_maps_to_end_turn():
+ 
+ def test_convert_response_auth_required_maps_to_interrupt():
+     """Test that auth_required state maps to interrupt stop_reason."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.auth_required, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_AUTH_REQUIRED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "interrupt"
+@@ -569,24 +549,21 @@ def test_convert_response_auth_required_maps_to_interrupt():
+ 
+ def test_extract_task_state_from_status_update():
+     """Test _extract_task_state helper."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+     from strands.multiagent.a2a._converters import _extract_task_state
+ 
+     task = MagicMock()
+-    status = TaskStatus(state=TaskState.failed, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_FAILED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     state = _extract_task_state((task, update_event))
+-    assert state == TaskState.failed
++    assert state == TaskState.TASK_STATE_FAILED
+ 
+ 
+ def test_extract_task_state_from_message_returns_none():
+     """Test _extract_task_state returns None for Message responses."""
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import Message
+ 
+@@ -598,13 +575,13 @@ def test_extract_task_state_from_message_returns_none():
+ 
+ 
+ @pytest.mark.parametrize(
+-    ("task_state", "exp_stop_reason"),
++    ("task_state", "exp_stop_reason", "exp_task_state"),
+     [
+-        (TaskState.input_required, "interrupt"),
+-        (TaskState.failed, "end_turn"),
++        (TaskState.TASK_STATE_INPUT_REQUIRED, "interrupt", "input-required"),
++        (TaskState.TASK_STATE_FAILED, "end_turn", "failed"),
+     ],
+ )
+-def test_convert_response_task_without_update_event_uses_task_state(task_state, exp_stop_reason):
++def test_convert_response_task_without_update_event_uses_task_state(task_state, exp_stop_reason, exp_task_state):
+     """A (Task, None) response, as returned for non-streaming agents, takes its state from the task."""
+     task = Task(
+         id="t1",
+@@ -612,9 +589,8 @@ def test_convert_response_task_without_update_event_uses_task_state(task_state,
+         status=TaskStatus(
+             state=task_state,
+             message=A2AMessage(
+-                kind="message",
+-                role=Role.agent,
+-                parts=[Part(TextPart(kind="text", text="status detail"))],
++                role=Role.ROLE_AGENT,
++                parts=[Part(text="status detail")],
+                 message_id="m1",
+             ),
+         ),
+@@ -623,7 +599,7 @@ def test_convert_response_task_without_update_event_uses_task_state(task_state,
+     tru_result = convert_response_to_agent_result((task, None))
+ 
+     assert tru_result.stop_reason == exp_stop_reason
+-    assert tru_result.state == {"a2a_task_state": task_state.value}
++    assert tru_result.state == {"a2a_task_state": exp_task_state}
+     assert tru_result.message["content"] == [{"text": "status detail"}]
+ 
+ 
+@@ -639,16 +615,13 @@ def test_convert_response_completed_state_includes_state_metadata():
+     important one (completed — the happy path) was missing the state check. This ensures
+     downstream consumers relying on result.state["a2a_task_state"] won't break silently.
+     """
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.completed, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_COMPLETED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -656,9 +629,9 @@ def test_convert_response_completed_state_includes_state_metadata():
+ 
+ 
+ def test_convert_response_unknown_state_defaults_to_end_turn():
+-    """Major Finding 4: TaskState.unknown should default to end_turn.
++    """Major Finding 4: TaskState.TASK_STATE_UNSPECIFIED should default to end_turn.
+ 
+-    The a2a-sdk has a TaskState.unknown value. Our code handles it via the .get()
++    The a2a-sdk has a TaskState.TASK_STATE_UNSPECIFIED value. Our code handles it via the .get()
+     default ("end_turn"). This test documents that this is an intentional design
+     decision: unknown states are treated as terminal completions rather than errors.
+ 
+@@ -666,16 +639,13 @@ def test_convert_response_unknown_state_defaults_to_end_turn():
+     end_turn (completed) is the safest default — the client won't hang waiting for
+     more events, and the result content (if any) is still accessible.
+     """
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.unknown, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_UNSPECIFIED, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     # unknown is NOT in _STATE_TO_STOP_REASON, so defaults to "end_turn"
+@@ -691,16 +661,13 @@ def test_convert_response_working_state_defaults_to_end_turn():
+     somehow reaches the converter (shouldn't normally happen since _is_complete_event
+     filters these out, but defense-in-depth).
+     """
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskState, TaskStatus, TaskStatusUpdateEvent
+ 
+-    task = MagicMock()
+-    task.artifacts = None
++    task = Task()
+ 
+-    status = TaskStatus(state=TaskState.working, message=None)
+-    update_event = MagicMock(spec=TaskStatusUpdateEvent)
+-    update_event.status = status
++    status = TaskStatus(state=TaskState.TASK_STATE_WORKING, message=None)
++    update_event = TaskStatusUpdateEvent(status=status)
+ 
+     result = convert_response_to_agent_result((task, update_event))
+     assert result.stop_reason == "end_turn"
+@@ -712,7 +679,6 @@ def test_extract_task_state_from_artifact_update_returns_none():
+ 
+     This is the untested path where the update event is an artifact (not status).
+     """
+-    from unittest.mock import MagicMock
+ 
+     from a2a.types import TaskArtifactUpdateEvent
+ 
+@@ -736,16 +702,16 @@ def test_state_to_stop_reason_covers_all_lifecycle_states():
+ 
+     # These are the states we explicitly handle
+     expected_mapped = {
+-        TaskState.completed,
+-        TaskState.failed,
+-        TaskState.canceled,
+-        TaskState.rejected,
+-        TaskState.input_required,
+-        TaskState.auth_required,
++        TaskState.TASK_STATE_COMPLETED,
++        TaskState.TASK_STATE_FAILED,
++        TaskState.TASK_STATE_CANCELED,
++        TaskState.TASK_STATE_REJECTED,
++        TaskState.TASK_STATE_INPUT_REQUIRED,
++        TaskState.TASK_STATE_AUTH_REQUIRED,
+     }
+     assert set(_STATE_TO_STOP_REASON.keys()) == expected_mapped
+ 
+     # These should NOT be in the mapping (they're non-terminal progress states)
+-    assert TaskState.working not in _STATE_TO_STOP_REASON
+-    assert TaskState.submitted not in _STATE_TO_STOP_REASON
+-    assert TaskState.unknown not in _STATE_TO_STOP_REASON
++    assert TaskState.TASK_STATE_WORKING not in _STATE_TO_STOP_REASON
++    assert TaskState.TASK_STATE_SUBMITTED not in _STATE_TO_STOP_REASON
++    assert TaskState.TASK_STATE_UNSPECIFIED not in _STATE_TO_STOP_REASON
+diff --git a/tests/strands/multiagent/a2a/test_executor.py b/tests/strands/multiagent/a2a/test_executor.py
+index ecd5e6c..54b339d 100644
+--- a/tests/strands/multiagent/a2a/test_executor.py
++++ b/tests/strands/multiagent/a2a/test_executor.py
+@@ -1,22 +1,15 @@
+ """Tests for the StrandsA2AExecutor class."""
+ 
+-import base64
+ import json
+ from typing import Any
+ from unittest.mock import AsyncMock, MagicMock, patch
+ 
+ import pytest
+-from a2a.types import (
+-    DataPart,
+-    FilePart,
+-    FileWithBytes,
+-    InternalError,
+-    InvalidParamsError,
+-    Part,
+-    TextPart,
+-    UnsupportedOperationError,
+-)
+-from a2a.utils.errors import ServerError
++from a2a.helpers import new_data_part
++from a2a.types import Message, Part
++from a2a.utils.errors import InternalError, InvalidParamsError, UnsupportedOperationError
++from google.protobuf.json_format import MessageToDict, MessageToJson
++from google.protobuf.struct_pb2 import Value
+ 
+ from strands.agent.agent import Agent as SAAgent
+ from strands.agent.agent_result import AgentResult as SAAgentResult
+@@ -102,17 +95,8 @@ def test_get_file_format_from_audio_mime_type(mime_type, audio_format):
+     assert executor._get_file_format_from_mime_type(mime_type, "audio") == audio_format
+ 
+ 
+-def _file_part(mime_type: str) -> MagicMock:
+-    file_obj = MagicMock()
+-    file_obj.name = "file"
+-    file_obj.mime_type = mime_type
+-    file_obj.bytes = base64.b64encode(b"fake-data").decode("utf-8")
+-    file_obj.uri = None
+-    part = MagicMock(spec=FilePart)
+-    part.file = file_obj
+-    part_mock = MagicMock()
+-    part_mock.root = part
+-    return part_mock
++def _file_part(mime_type: str) -> Part:
++    return Part(raw=b"fake-data", media_type=mime_type, filename="file")
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -183,17 +167,10 @@ def test_convert_a2a_parts_from_client_media_blocks_round_trips(block):
+ )
+ def test_convert_audio_file_part_round_trips_with_canonical_mime_type(mime_type, canonical_mime_type):
+     executor = StrandsA2AExecutor(MagicMock())
+-    part = Part(
+-        FilePart(kind="file", file=FileWithBytes(bytes=base64.b64encode(b"audio").decode(), mime_type=mime_type))
+-    )
++    part = Part(raw=b"audio", media_type=mime_type)
+ 
+     assert convert_content_blocks_to_parts(executor._convert_a2a_parts_to_content_blocks([part])) == [
+-        Part(
+-            FilePart(
+-                kind="file",
+-                file=FileWithBytes(bytes=base64.b64encode(b"audio").decode(), mime_type=canonical_mime_type),
+-            )
+-        )
++        Part(raw=b"audio", media_type=canonical_mime_type)
+     ]
+ 
+ 
+@@ -231,18 +208,11 @@ def test_strip_file_extension():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_text_part():
+-    """Test conversion of TextPart to ContentBlock."""
+-    from a2a.types import TextPart
+-
++    """Test conversion of text part to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    # Mock TextPart with proper spec
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Hello, world!"
+-
+-    # Mock Part with TextPart root
+-    part = MagicMock()
+-    part.root = text_part
++    # Text part
++    part = Part(text="Hello, world!")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -251,25 +221,11 @@ def test_convert_a2a_parts_to_content_blocks_text_part():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_image_bytes():
+-    """Test conversion of FilePart with image bytes to ContentBlock."""
++    """Test conversion of file part with image bytes to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_PNG_BYTES).decode("utf-8")
+-
+     # Mock file object
+-    file_obj = MagicMock()
+-    file_obj.name = "test_image.png"
+-    file_obj.mime_type = "image/png"
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_PNG_BYTES, media_type="image/png", filename="test_image.png")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -281,25 +237,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_image_bytes():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_video_bytes():
+-    """Test conversion of FilePart with video bytes to ContentBlock."""
++    """Test conversion of file part with video bytes to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_MP4_BYTES).decode("utf-8")
+-
+     # Mock file object
+-    file_obj = MagicMock()
+-    file_obj.name = "test_video.mp4"
+-    file_obj.mime_type = "video/mp4"
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_MP4_BYTES, media_type="video/mp4", filename="test_video.mp4")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -311,25 +253,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_video_bytes():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_document_bytes():
+-    """Test conversion of FilePart with document bytes to ContentBlock."""
++    """Test conversion of file part with document bytes to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_DOCUMENT_BYTES).decode("utf-8")
+-
+     # Mock file object
+-    file_obj = MagicMock()
+-    file_obj.name = "test_document.pdf"
+-    file_obj.mime_type = "application/pdf"
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_DOCUMENT_BYTES, media_type="application/pdf", filename="test_document.pdf")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -342,25 +270,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_document_bytes():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_uri():
+-    """Test conversion of FilePart with URI to ContentBlock."""
+-    from a2a.types import FilePart
+-
++    """Test conversion of file part with URI to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+     # Mock file object with URI
+-    file_obj = MagicMock()
+-    file_obj.name = "test_image.png"
+-    file_obj.mime_type = "image/png"
+-    file_obj.bytes = None
+-    file_obj.uri = "https://example.com/image.png"
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(url="https://example.com/image.png", media_type="image/png", filename="test_image.png")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -372,25 +286,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_uri():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_with_bytes():
+-    """Test conversion of FilePart with bytes data."""
++    """Test conversion of file part with bytes data."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_PNG_BYTES).decode("utf-8")
+-
+     # Mock file object with bytes (no validation needed since no decoding)
+-    file_obj = MagicMock()
+-    file_obj.name = "test_image.png"
+-    file_obj.mime_type = "image/png"
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_PNG_BYTES, media_type="image/png", filename="test_image.png")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -400,47 +300,13 @@ def test_convert_a2a_parts_to_content_blocks_file_part_with_bytes():
+     assert content_block["image"]["source"]["bytes"] == VALID_PNG_BYTES
+ 
+ 
+-def test_convert_a2a_parts_to_content_blocks_file_part_invalid_base64():
+-    """Test conversion of FilePart with invalid base64 data raises ValueError."""
+-    executor = StrandsA2AExecutor(MagicMock())
+-
+-    # Invalid base64 string - contains invalid characters
+-    invalid_base64 = "SGVsbG8gV29ybGQ@#$%"
+-
+-    # Mock file object with invalid base64 bytes
+-    file_obj = MagicMock()
+-    file_obj.name = "test.txt"
+-    file_obj.mime_type = "text/plain"
+-    file_obj.bytes = invalid_base64
+-    file_obj.uri = None
+-
+-    # Mock FilePart
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-    part = MagicMock()
+-    part.root = file_part
+-
+-    # Should handle the base64 decode error gracefully and return empty list
+-    result = executor._convert_a2a_parts_to_content_blocks([part])
+-    assert isinstance(result, list)
+-    # The part should be skipped due to base64 decode error
+-    assert len(result) == 0
+-
+-
+ def test_convert_a2a_parts_to_content_blocks_data_part():
+-    """Test conversion of DataPart to ContentBlock."""
+-    from a2a.types import DataPart
+-
++    """Test conversion of data part to ContentBlock."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    # Mock DataPart with proper spec
++    # Data part
+     test_data = {"key": "value", "number": 42}
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = test_data
+-
+-    # Mock Part with DataPart root
+-    part = MagicMock()
+-    part.root = data_part
++    part = new_data_part(test_data)
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -450,25 +316,20 @@ def test_convert_a2a_parts_to_content_blocks_data_part():
+     assert "[Structured Data]" in content_block["text"]
+     assert "key" in content_block["text"]
+     assert "value" in content_block["text"]
++    # Whole numbers stay integers although protobuf stores them as doubles
++    assert '"number": 42' in content_block["text"]
++    assert "42.0" not in content_block["text"]
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_mixed_parts():
+     """Test conversion of mixed A2A parts to ContentBlocks."""
+-    from a2a.types import DataPart, TextPart
+-
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    # Mock TextPart with proper spec
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Text content"
+-    text_part_mock = MagicMock()
+-    text_part_mock.root = text_part
++    # Text part
++    text_part_mock = Part(text="Text content")
+ 
+-    # Mock DataPart with proper spec
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = {"test": "data"}
+-    data_part_mock = MagicMock()
+-    data_part_mock.root = data_part
++    # Data part
++    data_part_mock = new_data_part({"test": "data"})
+ 
+     parts = [text_part_mock, data_part_mock]
+     result = executor._convert_a2a_parts_to_content_blocks(parts)
+@@ -501,13 +362,8 @@ async def test_execute_streaming_mode_with_data_events(mock_strands_agent, mock_
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+@@ -545,13 +401,8 @@ async def test_execute_streaming_mode_with_result_event(mock_strands_agent, mock
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+@@ -590,13 +441,8 @@ async def test_execute_streaming_mode_with_empty_data(mock_strands_agent, mock_r
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+@@ -635,13 +481,8 @@ async def test_execute_streaming_mode_with_unexpected_event(mock_strands_agent,
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+@@ -662,7 +503,7 @@ async def test_execute_streaming_mode_with_unexpected_event(mock_strands_agent,
+ async def test_execute_streaming_mode_fallback_to_text_extraction(
+     mock_strands_agent, mock_request_context, mock_event_queue
+ ):
+-    """Test that execute raises ServerError when no A2A parts are available."""
++    """Test that execute raises an A2A error when no A2A parts are available."""
+ 
+     # Create executor
+     executor = StrandsA2AExecutor(mock_strands_agent)
+@@ -673,18 +514,13 @@ async def test_execute_streaming_mode_fallback_to_text_extraction(
+     mock_task.context_id = "test-context-id"
+     mock_request_context.current_task = mock_task
+ 
+-    # Mock message without parts attribute
+-    mock_message = MagicMock()
+-    delattr(mock_message, "parts")  # Remove parts attribute
+-    mock_request_context.message = mock_message
++    # Message without parts
++    mock_request_context.message = Message()
+     mock_request_context.get_user_input.return_value = "Fallback input"
+ 
+-    with pytest.raises(ServerError) as excinfo:
++    with pytest.raises(InternalError):
+         await executor.execute(mock_request_context, mock_event_queue)
+ 
+-    # Verify the error is a ServerError containing an InternalError
+-    assert isinstance(excinfo.value.error, InternalError)
+-
+ 
+ @pytest.mark.asyncio
+ async def test_execute_creates_task_when_none_exists(mock_strands_agent, mock_request_context, mock_event_queue):
+@@ -705,17 +541,12 @@ async def test_execute_creates_task_when_none_exists(mock_strands_agent, mock_re
+     mock_request_context.current_task = None
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+-    with patch("strands.multiagent.a2a.executor.new_task") as mock_new_task:
++    with patch("strands.multiagent.a2a.executor.new_task_from_user_message") as mock_new_task:
+         mock_new_task.return_value = MagicMock(id="new-task-id", context_id="new-context-id")
+ 
+         await executor.execute(mock_request_context, mock_event_queue)
+@@ -744,13 +575,8 @@ async def test_execute_streaming_mode_handles_agent_exception(
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message with parts
+-    from a2a.types import TextPart
+-
+     mock_message = MagicMock()
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Test input"
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text="Test input")
+     mock_message.parts = [part]
+     mock_request_context.message = mock_message
+ 
+@@ -765,20 +591,19 @@ async def test_execute_streaming_mode_handles_agent_exception(
+     from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     failed_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.failed
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_FAILED
+     ]
+     assert len(failed_events) == 1
+-    assert "Agent execution failed" in failed_events[0].status.message.parts[0].root.text
++    assert "Agent execution failed" in failed_events[0].status.message.parts[0].text
+     executor = StrandsA2AExecutor(mock_strands_agent)
+ 
+     # Cancel with no current_task raises UnsupportedOperationError
+     mock_request_context.current_task = None
+-    with pytest.raises(ServerError) as excinfo:
++    with pytest.raises(UnsupportedOperationError):
+         await executor.cancel(mock_request_context, mock_event_queue)
+ 
+-    # Verify the error is a ServerError containing an UnsupportedOperationError
+-    assert isinstance(excinfo.value.error, UnsupportedOperationError)
+-
+ 
+ @pytest.mark.asyncio
+ async def test_handle_agent_result_with_none_result(mock_strands_agent, mock_request_context, mock_event_queue):
+@@ -856,7 +681,7 @@ async def test_handle_agent_result_with_content(mock_strands_agent):
+     # Check that the artifact contains the expected content
+     call_args = mock_updater.add_artifact.call_args[0][0]
+     assert len(call_args) == 1
+-    assert call_args[0].root.text == "Test response content"
++    assert call_args[0].text == "Test response content"
+ 
+ 
+ def test_handle_conversion_error():
+@@ -865,13 +690,13 @@ def test_handle_conversion_error():
+ 
+     # Mock Part that will raise an exception during processing
+     problematic_part = MagicMock()
+-    problematic_part.root = None  # This should cause an AttributeError
++    problematic_part.WhichOneof.side_effect = ValueError("no such oneof")
+ 
+     # Should not raise an exception, but return empty list or handle gracefully
+     result = executor._convert_a2a_parts_to_content_blocks([problematic_part])
+ 
+     # The method should handle the error and continue
+-    assert isinstance(result, list)
++    assert result == []
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_empty_list():
+@@ -884,25 +709,11 @@ def test_convert_a2a_parts_to_content_blocks_empty_list():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_no_name():
+-    """Test conversion of FilePart with no file name."""
++    """Test conversion of file part with no file name."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_DOCUMENT_BYTES).decode("utf-8")
+-
+     # Mock file object without name
+-    file_obj = MagicMock()
+-    delattr(file_obj, "name")  # Remove name attribute
+-    file_obj.mime_type = "text/plain"
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_DOCUMENT_BYTES, media_type="text/plain")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -913,25 +724,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_no_name():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_no_mime_type():
+-    """Test conversion of FilePart with no MIME type."""
++    """Test conversion of file part with no MIME type."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    base64_bytes = base64.b64encode(VALID_DOCUMENT_BYTES).decode("utf-8")
+-
+     # Mock file object without MIME type
+-    file_obj = MagicMock()
+-    file_obj.name = "test_file"
+-    delattr(file_obj, "mime_type")
+-    file_obj.bytes = base64_bytes
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(raw=VALID_DOCUMENT_BYTES, filename="test_file")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -942,25 +739,11 @@ def test_convert_a2a_parts_to_content_blocks_file_part_no_mime_type():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_file_part_no_bytes_no_uri():
+-    """Test conversion of FilePart with neither bytes nor URI."""
+-    from a2a.types import FilePart
+-
++    """Test conversion of file part with neither bytes nor URI."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+     # Mock file object without bytes or URI
+-    file_obj = MagicMock()
+-    file_obj.name = "test_file.txt"
+-    file_obj.mime_type = "text/plain"
+-    file_obj.bytes = None
+-    file_obj.uri = None
+-
+-    # Mock FilePart with proper spec
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-
+-    # Mock Part with FilePart root
+-    part = MagicMock()
+-    part.root = file_part
++    part = Part(media_type="text/plain", filename="test_file.txt")
+ 
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+@@ -969,51 +752,37 @@ def test_convert_a2a_parts_to_content_blocks_file_part_no_bytes_no_uri():
+ 
+ 
+ def test_convert_a2a_parts_to_content_blocks_data_part_serialization_error():
+-    """Test conversion of DataPart with non-serializable data."""
+-    from a2a.types import DataPart
+-
++    """Test conversion of data part with non-serializable data."""
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+-    # Create non-serializable data (e.g., a function)
+-    def non_serializable():
+-        pass
+-
+-    # Mock DataPart with proper spec
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = {"function": non_serializable}  # This will cause JSON serialization to fail
+-
+-    # Mock Part with DataPart root
+-    part = MagicMock()
+-    part.root = data_part
++    # A non-finite number cannot be converted to JSON
++    part = Part(data=Value(number_value=float("inf")))
+ 
+     # Should not raise an exception, should handle gracefully
+     result = executor._convert_a2a_parts_to_content_blocks([part])
+ 
+-    # The error handling should result in an empty list or the part being skipped
+-    assert isinstance(result, list)
++    # The part should be skipped
++    assert result == []
+ 
+ 
+ @pytest.mark.asyncio
+ async def test_execute_streaming_mode_raises_error_for_empty_content_blocks(
+     mock_strands_agent, mock_event_queue, mock_request_context
+ ):
+-    """Test that execute raises ServerError when content blocks are empty after conversion."""
++    """Test that execute raises an A2A error when content blocks are empty after conversion."""
+     executor = StrandsA2AExecutor(mock_strands_agent)
+ 
+     # Create a mock message with parts that will result in empty content blocks
+     # This could happen if all parts fail to convert or are invalid
+     mock_message = MagicMock()
+-    mock_message.parts = [MagicMock()]  # Has parts but they won't convert to valid content blocks
++    mock_message.parts = [Part()]  # Has parts but they won't convert to valid content blocks
+     mock_request_context.message = mock_message
+ 
+     # Mock the conversion to return empty list
+     with patch.object(executor, "_convert_a2a_parts_to_content_blocks", return_value=[]):
+-        with pytest.raises(ServerError) as excinfo:
++        with pytest.raises(InternalError):
+             await executor.execute(mock_request_context, mock_event_queue)
+ 
+-        # Verify the error is a ServerError containing an InternalError
+-        assert isinstance(excinfo.value.error, InternalError)
+-
+ 
+ @pytest.mark.asyncio
+ async def test_execute_with_mixed_part_types(mock_strands_agent, mock_request_context, mock_event_queue):
+@@ -1037,27 +806,13 @@ async def test_execute_with_mixed_part_types(mock_strands_agent, mock_request_co
+     mock_request_context.current_task = mock_task
+ 
+     # Create mixed parts
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Hello"
+-    text_part_mock = MagicMock()
+-    text_part_mock.root = text_part
++    text_part_mock = Part(text="Hello")
+ 
+     # File part with bytes
+-    file_obj = MagicMock()
+-    file_obj.name = "image.png"
+-    file_obj.mime_type = "image/png"
+-    file_obj.bytes = base64.b64encode(VALID_PNG_BYTES).decode("utf-8")
+-    file_obj.uri = None
+-    file_part = MagicMock(spec=FilePart)
+-    file_part.file = file_obj
+-    file_part_mock = MagicMock()
+-    file_part_mock.root = file_part
++    file_part_mock = Part(raw=VALID_PNG_BYTES, media_type="image/png", filename="image.png")
+ 
+     # Data part
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = {"key": "value"}
+-    data_part_mock = MagicMock()
+-    data_part_mock.root = data_part
++    data_part_mock = new_data_part({"key": "value"})
+ 
+     # Mock message with mixed parts
+     mock_message = MagicMock()
+@@ -1090,42 +845,16 @@ def test_integration_example():
+     executor = StrandsA2AExecutor(MagicMock())
+ 
+     # Example 1: Text content
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = "Hello, this is a text message"
+-    text_part_mock = MagicMock()
+-    text_part_mock.root = text_part
++    text_part_mock = Part(text="Hello, this is a text message")
+ 
+     # Example 2: Image file
+-    image_bytes = base64.b64encode(VALID_PNG_BYTES).decode("utf-8")
+-    image_file = MagicMock()
+-    image_file.name = "photo.jpg"
+-    image_file.mime_type = "image/jpeg"
+-    image_file.bytes = image_bytes
+-    image_file.uri = None
+-
+-    image_part = MagicMock(spec=FilePart)
+-    image_part.file = image_file
+-    image_part_mock = MagicMock()
+-    image_part_mock.root = image_part
++    image_part_mock = Part(raw=VALID_PNG_BYTES, media_type="image/jpeg", filename="photo.jpg")
+ 
+     # Example 3: Document file
+-    doc_bytes = base64.b64encode(VALID_DOCUMENT_BYTES).decode("utf-8")
+-    doc_file = MagicMock()
+-    doc_file.name = "report.pdf"
+-    doc_file.mime_type = "application/pdf"
+-    doc_file.bytes = doc_bytes
+-    doc_file.uri = None
+-
+-    doc_part = MagicMock(spec=FilePart)
+-    doc_part.file = doc_file
+-    doc_part_mock = MagicMock()
+-    doc_part_mock.root = doc_part
++    doc_part_mock = Part(raw=VALID_DOCUMENT_BYTES, media_type="application/pdf", filename="report.pdf")
+ 
+     # Example 4: Structured data
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = {"user": "john_doe", "action": "upload_file", "timestamp": "2023-12-01T10:00:00Z"}
+-    data_part_mock = MagicMock()
+-    data_part_mock.root = data_part
++    data_part_mock = new_data_part({"user": "john_doe", "action": "upload_file", "timestamp": "2023-12-01T10:00:00Z"})
+ 
+     # Convert all parts to ContentBlocks
+     parts = [text_part_mock, image_part_mock, doc_part_mock, data_part_mock]
+@@ -1185,8 +914,6 @@ def test_default_formats_modularization():
+ @pytest.mark.asyncio
+ async def test_legacy_mode_emits_deprecation_warning(mock_strands_agent, mock_request_context, mock_event_queue):
+     """Test that legacy streaming (default) emits deprecation warning."""
+-    from a2a.types import TextPart
+-
+     executor = StrandsA2AExecutor(mock_strands_agent)  # Default is False
+ 
+     # Mock stream_async
+@@ -1202,10 +929,7 @@ async def test_legacy_mode_emits_deprecation_warning(mock_strands_agent, mock_re
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1219,8 +943,6 @@ async def test_a2a_compliant_mode_no_warning(mock_strands_agent, mock_request_co
+     """Test that A2A-compliant mode does not emit warning."""
+     import warnings
+ 
+-    from a2a.types import TextPart
+-
+     executor = StrandsA2AExecutor(mock_strands_agent, enable_a2a_compliant_streaming=True)
+ 
+     # Mock stream_async
+@@ -1236,10 +958,7 @@ async def test_a2a_compliant_mode_no_warning(mock_strands_agent, mock_request_co
+     mock_request_context.current_task = mock_task
+ 
+     # Mock message
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1273,7 +992,7 @@ async def test_a2a_compliant_mode_uses_add_artifact(mock_strands_agent):
+ 
+ @pytest.mark.asyncio
+ async def test_a2a_compliant_handle_result_first_chunk_with_content(mock_strands_agent):
+-    """Test that A2A-compliant mode sends a TextPart with content when first chunk and result has content."""
++    """Test that A2A-compliant mode sends a text part with content when first chunk and result has content."""
+     executor = StrandsA2AExecutor(mock_strands_agent, enable_a2a_compliant_streaming=True)
+     stream_state = _StreamState(artifact_id="artifact-456", is_first_chunk=True)
+ 
+@@ -1289,7 +1008,7 @@ async def test_a2a_compliant_handle_result_first_chunk_with_content(mock_strands
+     mock_updater.add_artifact.assert_called_once()
+     parts = mock_updater.add_artifact.call_args[0][0]
+     assert len(parts) == 1
+-    assert parts[0].root.text == "Final response"
++    assert parts[0].text == "Final response"
+     assert mock_updater.add_artifact.call_args[1]["artifact_id"] == "artifact-456"
+     assert mock_updater.add_artifact.call_args[1]["last_chunk"] is True
+     mock_updater.complete.assert_called_once()
+@@ -1297,10 +1016,10 @@ async def test_a2a_compliant_handle_result_first_chunk_with_content(mock_strands
+ 
+ @pytest.mark.asyncio
+ async def test_a2a_compliant_handle_result_first_chunk_with_none_result(mock_strands_agent):
+-    """Test that A2A-compliant mode sends a TextPart with empty string when first chunk and result is None.
++    """Test that A2A-compliant mode sends a text part with empty string when first chunk and result is None.
+ 
+     Per the A2A spec, parts must contain at least one part, so even with no result
+-    we should send a TextPart with an empty string rather than an empty list.
++    we should send a text part with an empty string rather than an empty list.
+     """
+     executor = StrandsA2AExecutor(mock_strands_agent, enable_a2a_compliant_streaming=True)
+     stream_state = _StreamState(artifact_id="artifact-789", is_first_chunk=True)
+@@ -1314,7 +1033,7 @@ async def test_a2a_compliant_handle_result_first_chunk_with_none_result(mock_str
+     mock_updater.add_artifact.assert_called_once()
+     parts = mock_updater.add_artifact.call_args[0][0]
+     assert len(parts) == 1
+-    assert parts[0].root.text == ""
++    assert parts[0].text == ""
+     assert mock_updater.add_artifact.call_args[1]["artifact_id"] == "artifact-789"
+     assert mock_updater.add_artifact.call_args[1]["last_chunk"] is True
+     mock_updater.complete.assert_called_once()
+@@ -1322,10 +1041,10 @@ async def test_a2a_compliant_handle_result_first_chunk_with_none_result(mock_str
+ 
+ @pytest.mark.asyncio
+ async def test_a2a_compliant_handle_result_not_first_chunk(mock_strands_agent):
+-    """Test that A2A-compliant mode sends a TextPart with empty string when not the first chunk.
++    """Test that A2A-compliant mode sends a text part with empty string when not the first chunk.
+ 
+     Per the A2A spec, parts must contain at least one part, so the final marker
+-    chunk should include a TextPart with an empty string rather than an empty list.
++    chunk should include a text part with an empty string rather than an empty list.
+     """
+     executor = StrandsA2AExecutor(mock_strands_agent, enable_a2a_compliant_streaming=True)
+     stream_state = _StreamState(artifact_id="artifact-abc", is_first_chunk=False)
+@@ -1342,7 +1061,7 @@ async def test_a2a_compliant_handle_result_not_first_chunk(mock_strands_agent):
+     mock_updater.add_artifact.assert_called_once()
+     parts = mock_updater.add_artifact.call_args[0][0]
+     assert len(parts) == 1
+-    assert parts[0].root.text == ""
++    assert parts[0].text == ""
+     assert mock_updater.add_artifact.call_args[1]["artifact_id"] == "artifact-abc"
+     assert mock_updater.add_artifact.call_args[1]["append"] is True
+     assert mock_updater.add_artifact.call_args[1]["last_chunk"] is True
+@@ -1368,10 +1087,7 @@ def _setup_streaming_context(
+     mock_strands_agent.stream_async = MagicMock(side_effect=mock_stream)
+ 
+     # Set up message with a text part
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test input"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test input")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1450,7 +1166,7 @@ async def test_invocation_state_context_when_no_task(mock_strands_agent, mock_re
+ 
+     executor = StrandsA2AExecutor(mock_strands_agent)
+ 
+-    with patch("strands.multiagent.a2a.executor.new_task") as mock_new_task:
++    with patch("strands.multiagent.a2a.executor.new_task_from_user_message") as mock_new_task:
+         mock_new_task.return_value = MagicMock(id="generated-id", context_id="generated-ctx")
+         await executor.execute(mock_request_context, mock_event_queue)
+ 
+@@ -1492,7 +1208,7 @@ async def test_execute_transitions_to_failed_on_streaming_error(
+     mock_strands_agent, mock_request_context, mock_event_queue
+ ):
+     """Test that errors during streaming transition task to failed state."""
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     async def mock_stream(content_blocks, **kwargs):
+         """Mock streaming that raises mid-stream."""
+@@ -1508,10 +1224,7 @@ async def test_execute_transitions_to_failed_on_streaming_error(
+     mock_task.context_id = "ctx-fail"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1522,10 +1235,30 @@ async def test_execute_transitions_to_failed_on_streaming_error(
+     # Verify failed state was enqueued
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     failed_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.failed
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_FAILED
+     ]
+     assert len(failed_events) == 1
+-    assert "Agent execution failed" in failed_events[0].status.message.parts[0].root.text
++    assert "Agent execution failed" in failed_events[0].status.message.parts[0].text
++
++
++@pytest.mark.asyncio
++async def test_execute_transitions_to_failed_on_a2a_error_of_the_agent(
++    mock_strands_agent, mock_request_context, mock_event_queue
++):
++    """An A2A error raised while the agent runs, e.g. by a remote agent it calls, fails the task."""
++    from a2a.types import TaskState, TaskStatusUpdateEvent
++
++    mock_strands_agent.stream_async = MagicMock(side_effect=InvalidParamsError(message="from the remote agent"))
++    executor = StrandsA2AExecutor(mock_strands_agent)
++    _request_with_parts(mock_request_context, [_text_part("test")])
++
++    await executor.execute(mock_request_context, mock_event_queue)
++
++    events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
++    states = [e.status.state for e in events if isinstance(e, TaskStatusUpdateEvent)]
++    assert states == [TaskState.TASK_STATE_FAILED]
+ 
+ 
+ @pytest.mark.asyncio
+@@ -1545,10 +1278,12 @@ async def test_cancel_with_valid_task(mock_strands_agent, mock_request_context,
+     # Verify canceled state was enqueued
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     canceled_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.canceled
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_CANCELED
+     ]
+     assert len(canceled_events) == 1
+-    assert "cancelled" in canceled_events[0].status.message.parts[0].root.text.lower()
++    assert "cancelled" in canceled_events[0].status.message.parts[0].text.lower()
+ 
+ 
+ @pytest.mark.asyncio
+@@ -1557,18 +1292,16 @@ async def test_cancel_without_task_raises_unsupported(mock_strands_agent, mock_r
+     executor = StrandsA2AExecutor(mock_strands_agent)
+     mock_request_context.current_task = None
+ 
+-    with pytest.raises(ServerError) as excinfo:
++    with pytest.raises(UnsupportedOperationError):
+         await executor.cancel(mock_request_context, mock_event_queue)
+ 
+-    assert isinstance(excinfo.value.error, UnsupportedOperationError)
+-
+ 
+ @pytest.mark.asyncio
+ async def test_execute_with_interrupt_transitions_to_input_required(
+     mock_strands_agent, mock_request_context, mock_event_queue
+ ):
+     """Test that agent interrupts map to input_required state."""
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     from strands.interrupt import Interrupt
+ 
+@@ -1591,10 +1324,7 @@ async def test_execute_with_interrupt_transitions_to_input_required(
+     mock_task.context_id = "ctx-interrupt"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "delete file X"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="delete file X")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1606,10 +1336,10 @@ async def test_execute_with_interrupt_transitions_to_input_required(
+     input_required_events = [
+         e
+         for e in enqueued_events
+-        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     assert len(input_required_events) == 1
+-    msg_text = input_required_events[0].status.message.parts[0].root.text
++    msg_text = input_required_events[0].status.message.parts[0].text
+     assert "approval" in msg_text
+     assert "Need user approval" in msg_text
+ 
+@@ -1617,7 +1347,7 @@ async def test_execute_with_interrupt_transitions_to_input_required(
+ @pytest.mark.asyncio
+ async def test_execute_with_multiple_interrupts(mock_strands_agent, mock_request_context, mock_event_queue):
+     """Test handling of multiple interrupts in a single result."""
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     from strands.interrupt import Interrupt
+ 
+@@ -1640,10 +1370,7 @@ async def test_execute_with_multiple_interrupts(mock_strands_agent, mock_request
+     mock_task.context_id = "ctx-multi-int"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "delete with backup"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="delete with backup")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1654,10 +1381,10 @@ async def test_execute_with_multiple_interrupts(mock_strands_agent, mock_request
+     input_required_events = [
+         e
+         for e in enqueued_events
+-        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     assert len(input_required_events) == 1
+-    msg_text = input_required_events[0].status.message.parts[0].root.text
++    msg_text = input_required_events[0].status.message.parts[0].text
+     assert "confirm_delete" in msg_text
+     assert "select_backup" in msg_text
+     assert "Confirm deletion of file X" in msg_text
+@@ -1667,7 +1394,7 @@ async def test_execute_with_multiple_interrupts(mock_strands_agent, mock_request
+ @pytest.mark.asyncio
+ async def test_execute_normal_completion_no_interrupts(mock_strands_agent, mock_request_context, mock_event_queue):
+     """Test that normal completion (no interrupts) still works as before."""
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     mock_result = MagicMock(spec=SAAgentResult)
+     mock_result.stop_reason = "end_turn"
+@@ -1687,10 +1414,7 @@ async def test_execute_normal_completion_no_interrupts(mock_strands_agent, mock_
+     mock_task.context_id = "ctx-normal"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "do something"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="do something")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1700,7 +1424,9 @@ async def test_execute_normal_completion_no_interrupts(mock_strands_agent, mock_
+     # Verify completed state was enqueued (not input_required)
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     completed_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.completed
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_COMPLETED
+     ]
+     assert len(completed_events) == 1
+ 
+@@ -1708,14 +1434,14 @@ async def test_execute_normal_completion_no_interrupts(mock_strands_agent, mock_
+     input_required_events = [
+         e
+         for e in enqueued_events
+-        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     assert len(input_required_events) == 0
+ 
+ 
+ @pytest.mark.asyncio
+ async def test_execute_setup_failure_raises_server_error(mock_strands_agent, mock_request_context, mock_event_queue):
+-    """Test that setup failures (missing message) still raise ServerError."""
++    """Test that setup failures (missing message) still raise an A2A error."""
+     executor = StrandsA2AExecutor(mock_strands_agent)
+ 
+     mock_task = MagicMock()
+@@ -1726,17 +1452,13 @@ async def test_execute_setup_failure_raises_server_error(mock_strands_agent, moc
+     # No message at all
+     mock_request_context.message = None
+ 
+-    with pytest.raises(ServerError) as excinfo:
++    with pytest.raises(InternalError):
+         await executor.execute(mock_request_context, mock_event_queue)
+ 
+-    assert isinstance(excinfo.value.error, InternalError)
+-
+ 
+ @pytest.mark.asyncio
+ async def test_execute_error_when_task_already_terminal(mock_strands_agent, mock_request_context, mock_event_queue):
+     """Test that error during execution is handled gracefully when task is already in terminal state."""
+-    from a2a.types import TextPart
+-
+     # Make stream_async raise to trigger the error path
+     mock_strands_agent.stream_async = MagicMock(side_effect=Exception("Agent error"))
+ 
+@@ -1747,10 +1469,7 @@ async def test_execute_error_when_task_already_terminal(mock_strands_agent, mock
+     mock_task.context_id = "ctx-already-done"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1792,7 +1511,9 @@ async def test_cancel_calls_agent_cancel_method(mock_strands_agent, mock_request
+     # Verify task state is canceled
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     canceled_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.canceled
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_CANCELED
+     ]
+     assert len(canceled_events) == 1
+ 
+@@ -1818,14 +1539,16 @@ async def test_cancel_handles_agent_cancel_exception(mock_strands_agent, mock_re
+     # Task should still be transitioned to canceled
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     canceled_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.canceled
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_CANCELED
+     ]
+     assert len(canceled_events) == 1
+ 
+ 
+ @pytest.mark.asyncio
+ async def test_cancel_raises_when_task_already_terminal(mock_strands_agent, mock_request_context, mock_event_queue):
+-    """Test that cancel() raises ServerError when task is already in a terminal state."""
++    """Test that cancel() raises an A2A error when task is already in a terminal state."""
+     executor = StrandsA2AExecutor(mock_strands_agent)
+ 
+     mock_task = MagicMock()
+@@ -1840,10 +1563,8 @@ async def test_cancel_raises_when_task_already_terminal(mock_strands_agent, mock
+         mock_updater.new_agent_message = MagicMock(return_value=MagicMock())
+         MockTaskUpdater.return_value = mock_updater
+ 
+-        with pytest.raises(ServerError) as excinfo:
++        with pytest.raises(UnsupportedOperationError):
+             await executor.cancel(mock_request_context, mock_event_queue)
+-
+-        assert isinstance(excinfo.value.error, UnsupportedOperationError)
+         mock_updater.cancel.assert_called_once()
+ 
+ 
+@@ -1864,7 +1585,7 @@ async def test_execute_handles_asyncio_cancelled_error(mock_strands_agent, mock_
+     """
+     import asyncio
+ 
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     async def mock_stream(content_blocks, **kwargs):
+         """Mock streaming that gets cancelled mid-stream."""
+@@ -1880,10 +1601,7 @@ async def test_execute_handles_asyncio_cancelled_error(mock_strands_agent, mock_
+     mock_task.context_id = "ctx-cancelled"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1895,12 +1613,14 @@ async def test_execute_handles_asyncio_cancelled_error(mock_strands_agent, mock_
+     # But BEFORE re-raising, the task should have been transitioned to canceled
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     canceled_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.canceled
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_CANCELED
+     ]
+     assert len(canceled_events) == 1
+     assert (
+-        "cancelled" in canceled_events[0].status.message.parts[0].root.text.lower()
+-        or "connection termination" in canceled_events[0].status.message.parts[0].root.text.lower()
++        "cancelled" in canceled_events[0].status.message.parts[0].text.lower()
++        or "connection termination" in canceled_events[0].status.message.parts[0].text.lower()
+     )
+ 
+ 
+@@ -1915,8 +1635,6 @@ async def test_execute_asyncio_cancelled_when_task_already_terminal(
+     """
+     import asyncio
+ 
+-    from a2a.types import TextPart
+-
+     async def mock_stream(content_blocks, **kwargs):
+         """Async generator that immediately raises CancelledError."""
+         yield {"data": "partial"}  # Must yield to be async generator
+@@ -1931,10 +1649,7 @@ async def test_execute_asyncio_cancelled_when_task_already_terminal(
+     mock_task.context_id = "ctx-cancelled-terminal"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "test"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="test")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -1968,7 +1683,7 @@ async def test_execute_with_interrupt_empty_list_transitions_to_input_required(
+     no interrupt details. This should STILL transition to input_required — the stop_reason
+     is the authoritative signal. Previously this would silently complete the task.
+     """
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     mock_result = MagicMock(spec=SAAgentResult)
+     mock_result.stop_reason = "interrupt"
+@@ -1986,10 +1701,7 @@ async def test_execute_with_interrupt_empty_list_transitions_to_input_required(
+     mock_task.context_id = "ctx-empty-interrupts"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "do something"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="do something")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -2001,16 +1713,18 @@ async def test_execute_with_interrupt_empty_list_transitions_to_input_required(
+     input_required_events = [
+         e
+         for e in enqueued_events
+-        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     completed_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.completed
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_COMPLETED
+     ]
+ 
+     assert len(input_required_events) == 1, "Empty interrupts list should still trigger input_required"
+     assert len(completed_events) == 0, "Should NOT complete when stop_reason='interrupt'"
+     # Verify the fallback message is used
+-    assert "additional input" in input_required_events[0].status.message.parts[0].root.text.lower()
++    assert "additional input" in input_required_events[0].status.message.parts[0].text.lower()
+ 
+ 
+ @pytest.mark.asyncio
+@@ -2022,7 +1736,7 @@ async def test_execute_with_interrupt_none_list_transitions_to_input_required(
+     Same logic — the stop_reason is authoritative. None interrupts should
+     still result in input_required transition.
+     """
+-    from a2a.types import TaskState, TaskStatusUpdateEvent, TextPart
++    from a2a.types import TaskState, TaskStatusUpdateEvent
+ 
+     mock_result = MagicMock(spec=SAAgentResult)
+     mock_result.stop_reason = "interrupt"
+@@ -2040,10 +1754,7 @@ async def test_execute_with_interrupt_none_list_transitions_to_input_required(
+     mock_task.context_id = "ctx-none-interrupts"
+     mock_request_context.current_task = mock_task
+ 
+-    mock_text_part = MagicMock(spec=TextPart)
+-    mock_text_part.text = "do something"
+-    mock_part = MagicMock()
+-    mock_part.root = mock_text_part
++    mock_part = Part(text="do something")
+     mock_message = MagicMock()
+     mock_message.parts = [mock_part]
+     mock_request_context.message = mock_message
+@@ -2054,7 +1765,7 @@ async def test_execute_with_interrupt_none_list_transitions_to_input_required(
+     input_required_events = [
+         e
+         for e in enqueued_events
+-        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     assert len(input_required_events) == 1
+ 
+@@ -2080,7 +1791,9 @@ async def test_cancel_without_hasattr_cancel(mock_strands_agent, mock_request_co
+     # Task should still be transitioned to canceled
+     enqueued_events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     canceled_events = [
+-        e for e in enqueued_events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.canceled
++        e
++        for e in enqueued_events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_CANCELED
+     ]
+     assert len(canceled_events) == 1
+ 
+@@ -2148,12 +1861,7 @@ def _make_stub_agent(stream_fn=None, *, messages=None):
+ 
+ def _make_request_context(context_id: str, message_id: str, text: str):
+     """Build a RequestContext-like object the executor can consume."""
+-    from a2a.types import TextPart
+-
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = text
+-    part = MagicMock()
+-    part.root = text_part
++    part = Part(text=text)
+ 
+     message = MagicMock()
+     message.parts = [part]
+@@ -2179,8 +1887,8 @@ def _artifact_texts(mock_event_queue):
+         event = call[0][0]
+         if isinstance(event, TaskArtifactUpdateEvent):
+             for part in event.artifact.parts:
+-                if hasattr(part.root, "text"):
+-                    texts.append(part.root.text)
++                if part.HasField("text"):
++                    texts.append(part.text)
+     return texts
+ 
+ 
+@@ -2237,9 +1945,8 @@ async def test_execute_raises_when_context_id_missing(mock_strands_agent, mock_e
+     context = _make_request_context("ignored", "m-1", "hello")
+     context.context_id = None  # simulate the should-never-happen absent id
+ 
+-    with pytest.raises(ServerError) as excinfo:
++    with pytest.raises(InternalError):
+         await executor.execute(context, mock_event_queue)
+-    assert isinstance(excinfo.value.error, InternalError)
+ 
+ 
+ @pytest.mark.asyncio
+@@ -2415,37 +2122,25 @@ async def test_concurrent_compliant_streaming_uses_distinct_artifact_ids():
+ # ── Inbound interrupt responses ──────────────────────────────────────────────
+ #
+ # Regression coverage for https://github.com/strands-agents/harness-sdk/issues/2948: a client
+-# resumes a task parked in `input_required` by sending a DataPart shaped like
++# resumes a task parked in `input_required` by sending a data part shaped like
+ # InterruptResponseContent. These tests guarantee such a part reaches the agent as an interrupt
+ # response rather than being flattened into a text block, and that a response the executor cannot
+ # bind to a parked interrupt is rejected before the agent runs.
+ 
+ 
+ def _interrupt_response_part(interrupt_id, response):
+-    """Build an A2A DataPart carrying an interrupt response for the given id."""
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = {"interruptResponse": {"interruptId": interrupt_id, "response": response}}
+-    part = MagicMock()
+-    part.root = data_part
+-    return part
++    """Build an A2A data part carrying an interrupt response for the given id."""
++    return new_data_part({"interruptResponse": {"interruptId": interrupt_id, "response": response}})
+ 
+ 
+ def _data_part(data):
+-    """Build an A2A DataPart carrying arbitrary structured data."""
+-    data_part = MagicMock(spec=DataPart)
+-    data_part.data = data
+-    part = MagicMock()
+-    part.root = data_part
+-    return part
++    """Build an A2A data part carrying arbitrary structured data."""
++    return new_data_part(data)
+ 
+ 
+ def _text_part(text):
+-    """Build an A2A TextPart."""
+-    text_part = MagicMock(spec=TextPart)
+-    text_part.text = text
+-    part = MagicMock()
+-    part.root = text_part
+-    return part
++    """Build an A2A text part."""
++    return Part(text=text)
+ 
+ 
+ def _park_interrupt(agent, *interrupt_ids):
+@@ -2476,7 +2171,7 @@ def _request_with_parts(mock_request_context, parts, task_id="task-resume"):
+ async def test_execute_interrupt_response_resumes_parked_interrupt(
+     mock_strands_agent, mock_request_context, mock_event_queue
+ ):
+-    """An interrupt-response DataPart reaches the agent as InterruptResponseContent, not text."""
++    """An interrupt-response data part reaches the agent as InterruptResponseContent, not text."""
+     _park_interrupt(mock_strands_agent, "int-1")
+ 
+     mock_result = MagicMock(spec=SAAgentResult)
+@@ -2539,10 +2234,8 @@ async def test_execute_null_interrupt_response_rejected(mock_strands_agent, mock
+ 
+     _request_with_parts(mock_request_context, [_interrupt_response_part("int-1", None)])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2581,10 +2274,8 @@ async def test_execute_interrupt_response_for_unknown_id_fails_closed(
+ 
+     _request_with_parts(mock_request_context, [_interrupt_response_part("int-other", {"approved": True})])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2598,10 +2289,8 @@ async def test_execute_interrupt_response_when_not_parked_fails_closed(
+ 
+     _request_with_parts(mock_request_context, [_interrupt_response_part("int-1", {"approved": True})])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2616,10 +2305,8 @@ async def test_execute_rejected_resume_leaves_interrupt_parked(
+ 
+     _request_with_parts(mock_request_context, [_interrupt_response_part("int-other", "yes")])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     assert state.activated
+     assert "int-1" in state.interrupts
+ 
+@@ -2638,10 +2325,8 @@ async def test_execute_duplicate_interrupt_responses_rejected(
+         [_interrupt_response_part("int-1", {"approved": True}), _interrupt_response_part("int-1", {"approved": False})],
+     )
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2666,10 +2351,8 @@ async def test_execute_malformed_interrupt_response_rejected(
+ 
+     _request_with_parts(mock_request_context, [_data_part(malformed)])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2687,10 +2370,8 @@ async def test_execute_interrupt_response_mixed_with_other_parts_rejected(
+         [_interrupt_response_part("int-1", {"approved": True}), _text_part("and also do something else")],
+     )
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2705,10 +2386,8 @@ async def test_execute_new_message_while_parked_fails_closed(
+ 
+     _request_with_parts(mock_request_context, [_text_part("never mind, do something else")])
+ 
+-    with pytest.raises(ServerError) as exc_info:
++    with pytest.raises(InvalidParamsError):
+         await executor.execute(mock_request_context, mock_event_queue)
+-
+-    assert isinstance(exc_info.value.error, InvalidParamsError)
+     mock_strands_agent.stream_async.assert_not_called()
+ 
+ 
+@@ -2716,7 +2395,7 @@ async def test_execute_new_message_while_parked_fails_closed(
+ async def test_execute_ordinary_data_part_still_converts_to_text(
+     mock_strands_agent, mock_request_context, mock_event_queue
+ ):
+-    """A DataPart without an interrupt response keeps the generic structured-data path."""
++    """A data part without an interrupt response keeps the generic structured-data path."""
+     mock_result = MagicMock(spec=SAAgentResult)
+     mock_result.stop_reason = "end_turn"
+     mock_result.interrupts = None
+@@ -2740,8 +2419,8 @@ async def test_execute_ordinary_data_part_still_converts_to_text(
+ # ── Outbound interrupt advertisement ─────────────────────────────────────────
+ #
+ # An interrupt id is generated server-side, so a client can only answer an interrupt if the id
+-# reaches it. These tests guarantee the input_required status message carries the ids in a DataPart
+-# while keeping the human-readable TextPart clients already rely on.
++# reaches it. These tests guarantee the input_required status message carries the ids in a data part
++# while keeping the human-readable text part clients already rely on.
+ 
+ 
+ def _input_required_message(mock_event_queue):
+@@ -2750,7 +2429,9 @@ def _input_required_message(mock_event_queue):
+ 
+     events = [call[0][0] for call in mock_event_queue.enqueue_event.call_args_list]
+     input_required = [
+-        e for e in events if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.input_required
++        e
++        for e in events
++        if isinstance(e, TaskStatusUpdateEvent) and e.status.state == TaskState.TASK_STATE_INPUT_REQUIRED
+     ]
+     assert len(input_required) == 1
+     return input_required[0].status.message
+@@ -2784,7 +2465,7 @@ async def test_interrupt_advertises_ids_in_data_part(mock_strands_agent, mock_re
+         [Interrupt(id="v1:tool_call:tu-1:abc", name="approve_campaign", reason={"name": "spring", "limit": 1.5})],
+     )
+ 
+-    data_parts = [p.root.data for p in _input_required_message(mock_event_queue).parts if isinstance(p.root, DataPart)]
++    data_parts = [MessageToDict(p.data) for p in _input_required_message(mock_event_queue).parts if p.HasField("data")]
+     tru_data = data_parts
+     exp_data = [
+         {
+@@ -2814,8 +2495,8 @@ async def test_interrupt_keeps_human_readable_text_part(mock_strands_agent, mock
+         [Interrupt(id="int-1", name="approval", reason="Need user approval")],
+     )
+ 
+-    first_part = _input_required_message(mock_event_queue).parts[0].root
+-    assert isinstance(first_part, TextPart)
++    first_part = _input_required_message(mock_event_queue).parts[0]
++    assert first_part.HasField("text")
+     assert "approval" in first_part.text
+     assert "Need user approval" in first_part.text
+ 
+@@ -2834,7 +2515,7 @@ async def test_interrupt_advertises_every_pending_id(mock_strands_agent, mock_re
+         [Interrupt(id="int-1", name="first"), Interrupt(id="int-2", name="second")],
+     )
+ 
+-    data_parts = [p.root.data for p in _input_required_message(mock_event_queue).parts if isinstance(p.root, DataPart)]
++    data_parts = [MessageToDict(p.data) for p in _input_required_message(mock_event_queue).parts if p.HasField("data")]
+     tru_ids = [entry["interruptId"] for entry in data_parts[0]["interrupts"]]
+     exp_ids = ["int-1", "int-2"]
+     assert tru_ids == exp_ids
+@@ -2852,11 +2533,11 @@ class _UnserializableReason:
+     ("reason", "exp_reason"),
+     [
+         (_UnserializableReason(), "<custom reason>"),
+-        # pydantic serializes a non-finite float to null, so the reason would vanish with no error.
++        # protobuf refuses to serialize a non-finite float, so the whole response would fail.
+         (float("nan"), "nan"),
+         (float("inf"), "inf"),
+         # Only the non-finite scalar degrades; a structured reason keeps its shape.
+-        ({"limit": float("inf"), "note": "cap"}, {"limit": float("inf"), "note": "cap"}),
++        ({"limit": float("inf"), "note": "cap"}, {"limit": "inf", "note": "cap"}),
+     ],
+ )
+ async def test_interrupt_reason_that_is_not_json_falls_back_to_text(
+@@ -2874,7 +2555,7 @@ async def test_interrupt_reason_that_is_not_json_falls_back_to_text(
+         [Interrupt(id="int-1", name="approval", reason=reason)],
+     )
+ 
+-    data_parts = [p.root.data for p in _input_required_message(mock_event_queue).parts if isinstance(p.root, DataPart)]
++    data_parts = [MessageToDict(p.data) for p in _input_required_message(mock_event_queue).parts if p.HasField("data")]
+     tru_reason = data_parts[0]["interrupts"][0]["reason"]
+     assert tru_reason == exp_reason
+ 
+@@ -2893,8 +2574,8 @@ async def test_interrupt_reason_survives_wire_serialization(mock_strands_agent,
+         [Interrupt(id="int-1", name="approval", reason=float("nan"))],
+     )
+ 
+-    wire = json.loads(_input_required_message(mock_event_queue).model_dump_json(exclude_none=True))
+-    data_parts = [part for part in wire["parts"] if part["kind"] == "data"]
++    wire = json.loads(MessageToJson(_input_required_message(mock_event_queue)))
++    data_parts = [part for part in wire["parts"] if "data" in part]
+     tru_reason = data_parts[0]["data"]["interrupts"][0]["reason"]
+     exp_reason = "nan"
+     assert tru_reason == exp_reason
+@@ -2907,8 +2588,8 @@ async def test_interrupt_without_details_sends_no_data_part(mock_strands_agent,
+     await _run_until_interrupt(executor, mock_strands_agent, mock_request_context, mock_event_queue, [])
+ 
+     parts = _input_required_message(mock_event_queue).parts
+-    assert not [p for p in parts if isinstance(p.root, DataPart)]
+-    assert isinstance(parts[0].root, TextPart)
++    assert not [p for p in parts if p.HasField("data")]
++    assert parts[0].HasField("text")
+ 
+ 
+ def test_single_agent_state_restore_includes_system_prompt():
+diff --git a/tests/strands/multiagent/a2a/test_server.py b/tests/strands/multiagent/a2a/test_server.py
+index 685e58a..8d46a22 100644
+--- a/tests/strands/multiagent/a2a/test_server.py
++++ b/tests/strands/multiagent/a2a/test_server.py
+@@ -5,8 +5,10 @@ from unittest.mock import MagicMock, patch
+ 
+ import httpx
+ import pytest
+-from a2a.client import ClientConfig
+-from a2a.types import AgentCapabilities, AgentCard, AgentSkill
++from a2a.client import ClientConfig, create_client
++from a2a.helpers import new_data_part
++from a2a.types import AgentCapabilities, AgentCard, AgentSkill, Message, Part, Role, SendMessageRequest
++from a2a.utils.errors import InvalidParamsError
+ from fastapi import FastAPI
+ from starlette.applications import Starlette
+ 
+@@ -93,7 +95,7 @@ def test_public_agent_card(mock_strands_agent):
+     assert isinstance(card, AgentCard)
+     assert card.name == "Test Agent"
+     assert card.description == "A test agent for unit testing"
+-    assert card.url == "http://127.0.0.1:9000/"
++    assert card.supported_interfaces[0].url == "http://127.0.0.1:9000/"
+     assert card.version == "0.0.1"
+     assert card.default_input_modes == ["text"]
+     assert card.default_output_modes == ["text"]
+@@ -623,7 +625,7 @@ def test_public_agent_card_with_http_url(mock_strands_agent):
+     card = a2a_agent.public_agent_card
+ 
+     assert isinstance(card, AgentCard)
+-    assert card.url == "https://my-alb.amazonaws.com/agent1/"
++    assert card.supported_interfaces[0].url == "https://my-alb.amazonaws.com/agent1/"
+     assert card.name == "Test Agent"
+     assert card.description == "A test agent for unit testing"
+ 
+@@ -645,7 +647,7 @@ def test_agent_card_url_override(mock_strands_agent):
+ 
+     assert a2a_agent.agent_card_url == "https://my-alb.amazonaws.com/agent1"
+     card = a2a_agent.public_agent_card
+-    assert card.url == "https://my-alb.amazonaws.com/agent1"
++    assert card.supported_interfaces[0].url == "https://my-alb.amazonaws.com/agent1"
+ 
+ 
+ def test_to_starlette_app_with_mounting(mock_strands_agent):
+@@ -707,7 +709,7 @@ def test_backwards_compatibility_without_http_url(mock_strands_agent):
+ 
+     # Agent card should use the traditional URL
+     card = a2a_agent.public_agent_card
+-    assert card.url == "http://localhost:9000/"
++    assert card.supported_interfaces[0].url == "http://localhost:9000/"
+ 
+ 
+ def test_mount_path_logging(mock_strands_agent, caplog):
+@@ -952,7 +954,7 @@ def test_serve_with_overridden_host_port_updates_agent_card_url(mock_run, mock_s
+ 
+     # Verify the agent card reflects the updated URL
+     card = a2a_agent.public_agent_card
+-    assert card.url == "http://localhost:9210/"
++    assert card.supported_interfaces[0].url == "http://localhost:9210/"
+ 
+     # Verify uvicorn was called with the overridden parameters
+     mock_run.assert_called_once()
+@@ -1038,7 +1040,7 @@ def test_serve_with_explicit_http_url_does_not_override_url(mock_run, mock_stran
+ 
+     # Verify the agent card still shows the public URL
+     card = a2a_agent.public_agent_card
+-    assert card.url == "https://my-alb.amazonaws.com/agent1/"
++    assert card.supported_interfaces[0].url == "https://my-alb.amazonaws.com/agent1/"
+ 
+ 
+ @patch("uvicorn.run")
+@@ -1126,3 +1128,122 @@ async def test_a2a_agent_reads_task_state_from_non_streaming_server(build_model,
+ 
+     assert result.stop_reason == exp_stop_reason
+     assert result.state == {"a2a_task_state": exp_task_state}
++
++
++def _file_agent_server(model: MockedModelProvider) -> A2AServer:
++    """Build a server for an agent that asks for approval, keeping the agent of each context."""
++    agents: dict[str, Agent] = {}
++
++    def agent_factory(context_id: str) -> Agent:
++        return agents.setdefault(
++            context_id,
++            Agent(
++                name="File agent",
++                description="Deletes files once a human approves",
++                model=model,
++                tools=[approve_deletion],
++                callback_handler=None,
++            ),
++        )
++
++    return A2AServer(
++        agent_factory=agent_factory, http_url="http://a2a.test", skills=[], enable_a2a_compliant_streaming=True
++    )
++
++
++def _text_reply(text: str) -> dict:
++    return {"role": "assistant", "content": [{"text": text}]}
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("app_type", ["starlette", "fastapi"])
++async def test_a2a_agent_streams_from_server(app_type):
++    """An A2AAgent receives the artifact and the completed task of a real A2AServer."""
++    server = _file_agent_server(MockedModelProvider([_text_reply("Nothing to delete")]))
++    app = server.to_fastapi_app() if app_type == "fastapi" else server.to_starlette_app()
++
++    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app)) as httpx_client:
++        a2a_agent = A2AAgent(endpoint="http://a2a.test", client_config=ClientConfig(httpx_client=httpx_client))
++        events = [event async for event in a2a_agent.stream_async("Clean up")]
++
++    task, update_event = events[-2]["event"]
++    assert update_event.status == task.status
++    assert "".join(part.text for part in task.artifacts[0].parts) == "Nothing to delete"
++    result = events[-1]["result"]
++    assert result.state == {"a2a_task_state": "completed"}
++    assert "".join(block["text"] for block in result.message["content"]) == "Nothing to delete"
++
++
++@pytest.mark.asyncio
++async def test_rejected_resume_keeps_the_task_resumable():
++    """A resume naming an unknown interrupt is refused, after which the right one still completes the task."""
++    tool_use = {"toolUse": {"toolUseId": "t1", "name": "approve_deletion", "input": {}}}
++    server = _file_agent_server(
++        MockedModelProvider([{"role": "assistant", "content": [tool_use]}, _text_reply("Deleted")])
++    )
++    transport = httpx.ASGITransport(app=server.to_starlette_app())
++
++    async with httpx.AsyncClient(transport=transport) as httpx_client:
++        client = await create_client("http://a2a.test", ClientConfig(httpx_client=httpx_client, streaming=False))
++
++        async def send(part: Part, **ids: str):
++            message = Message(message_id=f"m-{id(part)}", role=Role.ROLE_USER, parts=[part], **ids)
++            [response] = [r async for r in client.send_message(SendMessageRequest(message=message))]
++            return response.task
++
++        task = await send(Part(text="Delete report.txt"))
++        [interrupt] = task.status.message.parts[1].data.struct_value["interrupts"]
++        ids = {"task_id": task.id, "context_id": task.context_id}
++
++        with pytest.raises(InvalidParamsError, match="No pending interrupt"):
++            await send(new_data_part({"interruptResponse": {"interruptId": "other", "response": "yes"}}), **ids)
++
++        answer = {"interruptId": interrupt["interruptId"], "response": "yes"}
++        task = await send(new_data_part({"interruptResponse": answer}), **ids)
++
++    assert "".join(part.text for part in task.artifacts[0].parts) == "Deleted"
++
++
++def test_server_answers_protocol_0_3_clients():
++    """A client of the previous protocol version gets the task in the form it knows."""
++    from starlette.testclient import TestClient
++
++    server = _file_agent_server(MockedModelProvider([_text_reply("Nothing to delete")]))
++    client = TestClient(server.to_starlette_app())
++
++    assert client.get("/.well-known/agent-card.json").json()["protocolVersion"] == "0.3"
++
++    message = {
++        "kind": "message",
++        "messageId": "m1",
++        "role": "user",
++        "parts": [{"kind": "text", "text": "Clean up"}],
++    }
++    response = client.post(
++        "/", json={"jsonrpc": "2.0", "id": "1", "method": "message/send", "params": {"message": message}}
++    )
++
++    task = response.json()["result"]
++    assert task["status"]["state"] == "completed"
++    assert "".join(part["text"] for part in task["artifacts"][0]["parts"]) == "Nothing to delete"
++
++
++def test_server_rejects_invalid_base64():
++    """A file whose bytes are not valid base64 is refused before the agent runs."""
++    from starlette.testclient import TestClient
++
++    server = _file_agent_server(MockedModelProvider([]))
++    client = TestClient(server.to_starlette_app())
++
++    message = {
++        "messageId": "m1",
++        "role": "ROLE_USER",
++        "parts": [{"raw": "A", "filename": "test.txt"}],
++    }
++    response = client.post(
++        "/",
++        headers={"A2A-Version": "1.0"},
++        json={"jsonrpc": "2.0", "id": "1", "method": "SendMessage", "params": {"message": message}},
++    )
++
++    assert "error" in response.json()
+diff --git a/tests/strands/vended_tools/test_a2a_client.py b/tests/strands/vended_tools/test_a2a_client.py
+index c0da7a6..c614eb1 100644
+--- a/tests/strands/vended_tools/test_a2a_client.py
++++ b/tests/strands/vended_tools/test_a2a_client.py
+@@ -6,6 +6,7 @@ from typing import Any
+ 
+ import pytest
+ from a2a.client import ClientConfig
++from a2a.types import AgentCard, AgentInterface
+ 
+ import strands.vended_tools.a2a_client.a2a_client as a2a_client_module
+ from strands.vended_tools.a2a_client import make_a2a_client
+@@ -14,10 +15,8 @@ from strands.vended_tools.a2a_client.a2a_client import A2AClientError
+ _FAKE_CARD = {
+     "name": "Test Agent",
+     "description": "A test agent",
+-    "url": "https://agent.example.com",
++    "supportedInterfaces": [{"url": "https://agent.example.com", "protocolBinding": "JSONRPC"}],
+     "version": "1.0.0",
+-    "skills": [],
+-    "capabilities": {},
+     "defaultInputModes": ["text"],
+     "defaultOutputModes": ["text"],
+ }
+@@ -28,11 +27,6 @@ _ENDPOINT = "https://agent.example.com"
+ _ENDPOINTS: list[str] = [_ENDPOINT]
+ 
+ 
+-class _FakeAgentCard:
+-    def model_dump(self, *, mode: str, exclude_none: bool) -> dict[str, Any]:
+-        return dict(_FAKE_CARD)
+-
+-
+ class _FakeAgentResult:
+     message = _FAKE_MESSAGE
+     state: dict = {}
+@@ -43,8 +37,15 @@ class _FakeA2AAgent:
+         self.endpoint = endpoint
+         self.client_config = client_config
+ 
+-    async def get_agent_card(self) -> _FakeAgentCard:
+-        return _FakeAgentCard()
++    async def get_agent_card(self) -> AgentCard:
++        return AgentCard(
++            name="Test Agent",
++            description="A test agent",
++            supported_interfaces=[AgentInterface(url="https://agent.example.com", protocol_binding="JSONRPC")],
++            version="1.0.0",
++            default_input_modes=["text"],
++            default_output_modes=["text"],
++        )
+ 
+     async def invoke_async(self, prompt: str) -> _FakeAgentResult:
+         return _FakeAgentResult()
+@@ -76,7 +77,7 @@ class TestDiscover:
+         original = RuntimeError("connection refused")
+ 
+         class _FailingAgent(_FakeA2AAgent):
+-            async def get_agent_card(self) -> _FakeAgentCard:
++            async def get_agent_card(self) -> AgentCard:
+                 raise original
+ 
+         monkeypatch.setattr(a2a_client_module, "A2AAgent", _FailingAgent)
