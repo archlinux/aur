@@ -1,14 +1,19 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-gmmlib-git
-pkgver=22.7.1.r3.g60304dc
-pkgrel=2
+pkgver=22.11.0.r3.g9bb7b2c
+pkgrel=1
 pkgdesc='Intel Graphics Memory Management Library (git version)'
 arch=('x86_64')
 url='https://github.com/intel/gmmlib/'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
-makedepends=('cmake' 'git')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++')
+makedepends=(
+    'cmake'
+    'git')
 provides=('intel-gmmlib' 'gmmlib-git')
 conflicts=('intel-gmmlib' 'gmmlib-git')
 replaces=('gmmlib-git')
@@ -28,7 +33,7 @@ build() {
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING="3.5.0" \
         -DRUN_TEST_SUITE:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
