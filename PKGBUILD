@@ -1,16 +1,16 @@
 # Maintainer: Marvin Zhang <marvin.beeblebrox@gmail.com>
 pkgname=z85
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A base64-compatible Z85 CLI tool written in Rust"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nirvam/z85"
 license=('MIT')
 options=('!debug')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('dc1e1a1462cd850adc493a33ea0fe953a1d4d968313dcc8016b2de9e5da5f9c2')
+sha256sums=('fcf577e3dbb235d63cabe36f572ccec62418c97ccd5f701ea732b01211f09498')
 
 prepare() {
   cd "$pkgname-$pkgver"
