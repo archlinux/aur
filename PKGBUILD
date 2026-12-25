@@ -3,7 +3,7 @@
 pkgname=tsduck-bin
 _pkgver=3.46-5001
 pkgver="${_pkgver%-*}"
-pkgrel=1
+pkgrel=2
 pkgdesc="MPEG Transport Stream Toolkit"
 arch=('x86_64' 'aarch64')
 url="https://tsduck.io/"
@@ -11,7 +11,8 @@ license=('BSD-2-Clause')
 depends=(
   'bash'
   'curl'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glibc'
   'java-runtime'
   'libedit'

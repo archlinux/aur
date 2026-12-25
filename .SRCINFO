@@ -1,14 +1,15 @@
 pkgbase = tsduck-bin
 	pkgdesc = MPEG Transport Stream Toolkit
 	pkgver = 3.46
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tsduck.io/
 	arch = x86_64
 	arch = aarch64
 	license = BSD-2-Clause
 	depends = bash
 	depends = curl
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = java-runtime
 	depends = libedit
