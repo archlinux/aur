@@ -1,6 +1,6 @@
 pkgbase = solomd-arch-bin
 	pkgdesc = Lightweight Markdown and plain text editor (Tauri 2; upstream .deb repackaged for Arch and Arch Linux ARM)
-	pkgver = 5.7.0
+	pkgver = 5.7.1
 	pkgrel = 1
 	url = https://solomd.app
 	arch = x86_64
@@ -23,11 +23,11 @@ pkgbase = solomd-arch-bin
 	conflicts = solomd-bin
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/v5.7.0/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/v5.7.1/LICENSE
 	sha256sums = abe8ac7178f2d3e51647e58039cda0bb74ca8661f126108acc2fa57bf9c76dce
-	source_x86_64 = SoloMD_5.7.0_amd64.deb::https://github.com/zhitongblog/solomd/releases/download/v5.7.0/SoloMD_5.7.0_amd64.deb
-	sha256sums_x86_64 = e5a1395df711b4e84b2378a312afdcaddc7704d2a796b6ce027764efdfe634c3
-	source_aarch64 = SoloMD_5.7.0_arm64.deb::https://github.com/zhitongblog/solomd/releases/download/v5.7.0/SoloMD_5.7.0_arm64.deb
-	sha256sums_aarch64 = 7bcbe12f276b2e4ff1178e4e26ad6479b4a9fdea3e5fd90da7e8f7c93a5be5bb
+	source_x86_64 = SoloMD_5.7.1_amd64.deb::https://github.com/zhitongblog/solomd/releases/download/v5.7.1/SoloMD_5.7.1_amd64.deb
+	sha256sums_x86_64 = 249993f4b4c26d7160c019a6d50138cb0db774ab0ef0f701d04b3f9d508b265f
+	source_aarch64 = SoloMD_5.7.1_arm64.deb::https://github.com/zhitongblog/solomd/releases/download/v5.7.1/SoloMD_5.7.1_arm64.deb
+	sha256sums_aarch64 = 2ae5545eb9e102636c084c1f17ff19fbb9c8ba563167e3da37211d7320077bb4
 
 pkgname = solomd-arch-bin
