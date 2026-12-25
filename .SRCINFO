@@ -1,6 +1,6 @@
 pkgbase = freellmapi-desktop-bin
 	pkgdesc = FreeLLMAPI menu-bar app — local OpenAI-compatible LLM router
-	pkgver = 0.16.85
+	pkgver = 0.16.86
 	pkgrel = 1
 	url = https://github.com/tashfeenahmed/freellmapi
 	arch = x86_64
@@ -32,11 +32,11 @@ pkgbase = freellmapi-desktop-bin
 	depends = pango
 	depends = systemd-libs
 	depends = xdg-utils
-	noextract = freellmapi-desktop_0.16.85_amd64.deb
+	noextract = freellmapi-desktop_0.16.86_amd64.deb
 	options = !strip
-	source = freellmapi-desktop_0.16.85_amd64.deb::https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.85/freellmapi-desktop_0.16.85_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/tashfeenahmed/freellmapi/v0.16.85/LICENSE
-	sha256sums = 3248a64cf2aa572d2f88feb058e67a5aa95ebbe6557ce311092b35bf2576880d
+	source = freellmapi-desktop_0.16.86_amd64.deb::https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.86/freellmapi-desktop_0.16.86_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/tashfeenahmed/freellmapi/v0.16.86/LICENSE
+	sha256sums = 60dc6bb6a5e750fb061c3d2562df1404251e4369aafb245920b9aaab8f782add
 	sha256sums = d32d45dfea4847f158db264ae8afb67f1a390e4f28cf18bf088a564f44c7f0b9
 
 pkgname = freellmapi-desktop-bin
