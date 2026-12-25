@@ -14,7 +14,7 @@
 #     curl -s 'https://aur.archlinux.org/rpc/v5/info?arg[]=ai-memory'
 #
 pkgname=ai-memory
-pkgver=3.8.1
+pkgver=3.8.2
 pkgrel=1
 pkgdesc="Local-first long-term memory MCP server for AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ install=ai-memory.install
 options=('!debug' '!lto')
 conflicts=('ai-memory-bin')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cfc347e601bc9a251fc5066e7c7e29f9d658f1884bc1334d6e29f32eecda6691')
+sha256sums=('6a6404b06642b838cdaa5e00fc078886706b10b77b43a6d9ed6e3cd5a1587497')
 
 prepare() {
     cd "$pkgname-$pkgver"
