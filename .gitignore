@@ -1,6 +1,8 @@
 *
 
 !.gitignore
-!.SRCINFO
-!PKGBUILD
 !.nvchecker.toml
+!.SRCINFO
+!LICENSE
+!lvgl-editor
+!PKGBUILD
