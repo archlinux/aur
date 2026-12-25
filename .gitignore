@@ -9,4 +9,3 @@
 /*.pkg.tar.*
 /*.src.tar.*
 /*.log
-justfile

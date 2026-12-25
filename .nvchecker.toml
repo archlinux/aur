@@ -1,0 +1,6 @@
+[bb-desktop-bin]
+source = "github"
+github = "get-bb/bb"
+use_max_release = true
+include_regex = 'desktop-v[0-9]+\.[0-9]+\.[0-9]+'
+prefix = "desktop-v"
