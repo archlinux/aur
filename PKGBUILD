@@ -2,7 +2,7 @@
 
 pkgname=bicraft-bin
 _pkgname=bicraft
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
 arch=('x86_64')
@@ -27,12 +27,14 @@ license=(
   # TypeScript compiler of custom visuals; winit, glutin,
   # accesskit_winit, rpassword); Microsoft's XPress9 codec (ported),
   # PBIR and report theme schemas and best practice rules; Lucide's
-  # icons drawn from Feather; parts of AWS-LC, the C cryptography
-  # library of aws-lc-rs (fiat-crypto: MIT, OpenSSL: Apache-2.0)
+  # icons drawn from Feather; mimalloc, Microsoft's C memory allocator;
+  # parts of AWS-LC, the C cryptography library of aws-lc-rs
+  # (fiat-crypto: MIT, OpenSSL: Apache-2.0)
   'MIT'
   'Apache-2.0'
-  # tiny-skia, subtle; d3's chart layout algorithms (ported); Jitter
-  # Entropy (AWS-LC)
+  # tiny-skia, subtle, encoding_rs (the WHATWG tables), alloc-no-stdlib
+  # and alloc-stdlib (Brotli); d3's chart layout algorithms (ported);
+  # Jitter Entropy (AWS-LC)
   'BSD-3-Clause'
   # arrayref (tiny-skia)
   'BSD-2-Clause'
@@ -57,8 +59,7 @@ license=(
 # The binaries link only glibc and libgcc_s (ELF NEEDED). bicraft
 # dlopens its windowing, GPU and D-Bus libraries, which namcap cannot
 # see: this list follows the library names found in it. bicraft-cli
-# loads none. HTTPS trusts the bundled Mozilla roots, not the system
-# store.
+# loads none.
 depends=(
   'dbus'
   'glibc'
@@ -86,8 +87,11 @@ depends=(
 # kde-open by desktop. bicraft-cli view and Open in Power BI Desktop
 # run xdg-open alone. The file dialogs use the desktop portal, else
 # zenity. Python.Execute needs pandas and numpy, R.Execute base R only.
+# TLS trusts the bundled Mozilla roots, and adds the system store when
+# there is one (rustls-native-certs, crates/env/src/authority.rs).
 optdepends=(
-  'git: compare and merge revisions of a report (bicraft-cli diff --git, merge-driver)'
+  'ca-certificates: trust the certificate authorities added to the system'
+  'git: compare and merge revisions of a report (bicraft-cli diff --git, merge --git, merge-driver)'
   'noto-fonts: Arabic, Hebrew, Thai and Devanagari text'
   'noto-fonts-cjk: Chinese, Japanese and Korean text'
   'python-pandas: Python scripts in Power Query (Python.Execute)'
@@ -103,7 +107,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 # The sums match upstream's SHA256SUMS, which is not signed
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('ef1d3d44b482784db0c148cbf680a04c7c127d5cab5f8ba4a47b6e8c97340546')
+sha256sums_x86_64=('12668526939b85aa61d3634c90df04aca3371cf02557026191cab0c4e316231e')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x64"
