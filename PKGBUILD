@@ -4,7 +4,7 @@
 
 pkgname=omastation-bin
 _pkgname=omastation
-pkgver=0.1.2
+pkgver=0.1.3
 _rel=1
 pkgrel=1
 pkgdesc="RDP server for your Hyprland desktop"
@@ -33,10 +33,10 @@ noextract=(
   "$_pkgname-$pkgver-$_rel-x86_64_v4.pkg.tar.zst"
 )
 # Updated on each release by packaging/aur/publish.sh (updpkgsums).
-sha256sums=('ec326ac87fa48a9a27e5105bfa25113b8d3d12b095c28872ced1735b5f58e074'
-            '6a1ca5ddfe76bbaa2fcf7a4460c0358e33ca551d15d40daad0fce97f6ba535b7'
-            'cf66340c5545c8fcc7bc68bec32454bddfd733cc6fc0ea45479ba0d972a52982'
-            '5a46b9f5f0c25de882ecb9da6370972d891602abedf24c0be2e18ddb880ba3b0')
+sha256sums=('b668e54f7bcd91b01c52548f85e6dcab7e5c66866d9e1dd6b7a669bf4702437a'
+            '235179e683373203256d2b21c785806ad26bf76cb75f92a19a71ff181ba6fcde'
+            '7bf15fee80ba420b7dd979340744d0f7277f3e59c73f8776104d6bfea4dd1ad6'
+            '76bc8dec5e64a0a4388c1d60ee08d3447414d71f58671c8aee6dad16913b3f17')
 
 # Pick the highest x86-64 microarchitecture level glibc's loader says this CPU supports.
 # Set OMASTATION_CPU (x86_64, x86_64_v2, x86_64_v3, or x86_64_v4) to override.
