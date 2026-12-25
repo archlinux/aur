@@ -1,13 +1,12 @@
 pkgname=neodisk
 pkgver=2.91.0
-pkgrel=1
-pkgdesc="Disk space visualizer with treemap and sunburst views"
-arch=('x86_64' 'aarch64')
+pkgrel=2
+pkgdesc="Read-only treemap and sunburst disk space visualizer"
+arch=('x86_64')
 url="https://github.com/tkslucas/Neodisk"
 license=('GPL-3.0-or-later')
 depends=(
   'cairo'
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
@@ -15,6 +14,8 @@ depends=(
   'gtk4>=4.14'
   'harfbuzz'
   'libadwaita>=1.5'
+  'libgcc'
+  'libstdc++'
   'pango'
   'swift-bin>=6.4'
   'vulkan-icd-loader'
@@ -23,7 +24,7 @@ depends=(
 makedepends=('patchelf' 'pkgconf' 'unzip')
 conflicts=('neodisk-git' 'neodisk-bin')
 options=('!debug')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('d8c44be6be509ff4bf7c57375a35ee595ec49a1c93a22a5761561d088d5cbb4d')
 
 prepare() {
