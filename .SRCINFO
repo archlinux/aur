@@ -1,6 +1,6 @@
 pkgbase = chatterino2-nightly-bin
 	pkgdesc = A chat client for Twitch.tv. (Nightly build)
-	pkgver = 2.5.6.20261221T030611
+	pkgver = 2.5.6.20261225T035059
 	pkgrel = 1
 	url = https://github.com/chatterino/chatterino2
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = chatterino2-nightly-bin
 	provides = chatterino
 	conflicts = chatterino
 	options = !strip
-	source = chatterino2-nightly-bin-2.5.6.20261221T030611.tar.zst::https://github.com/Chatterino/pkg/releases/download/nightly-20261221T030611/chatterino-arch-linux-x86_64.tar.zst
-	sha256sums = 21d233cec5e6d76fa314f90b09d3c6789cece398578d72fbb0439f09e2dd1e27
+	source = chatterino2-nightly-bin-2.5.6.20261225T035059.tar.zst::https://github.com/Chatterino/pkg/releases/download/nightly-20261225T035059/chatterino-arch-linux-x86_64.tar.zst
+	sha256sums = 866ef5dcae5a6e9532e147265b0f5c58e9b3331a1b986b281e041b543bc370f2
 
 pkgname = chatterino2-nightly-bin
