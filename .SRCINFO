@@ -1,11 +1,13 @@
 pkgbase = qwenimage-ncnn-vulkan-bin
 	pkgdesc = Text-to-image generation and image editing with Qwen-Image and ncnn Vulkan
 	pkgver = 20261010
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/nihui/qwenimage-ncnn-vulkan
 	arch = x86_64
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
 	depends = glibc
 	depends = vulkan-icd-loader
 	optdepends = vulkan-intel: Intel GPU support

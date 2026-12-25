@@ -2,13 +2,15 @@
 
 pkgname=qwenimage-ncnn-vulkan-bin
 pkgver=20261010
-pkgrel=2
+pkgrel=3
 pkgdesc='Text-to-image generation and image editing with Qwen-Image and ncnn Vulkan'
 arch=('x86_64')
 url='https://github.com/nihui/qwenimage-ncnn-vulkan'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'glibc'
   'vulkan-icd-loader'
 )
