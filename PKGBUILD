@@ -3,7 +3,7 @@
 pkgname=blud-bin
 pkgver=0.5.0
 pkgrel=1
-pkgdesc='Unofficial native app for T3 Code: every coding agent side by side, on a strip or a canvas'
+pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
 url='https://github.com/OneNoted/blud'
 license=('MIT' 'OFL-1.1')
