@@ -1,6 +1,6 @@
 pkgbase = alma-desktop-bin
 	pkgdesc = A beautiful desktop application that unifies your AI experience. Seamlessly switch between OpenAI, Anthropic, Google Gemini, and custom providers.
-	pkgver = 0.4.3060
+	pkgver = 0.4.3070
 	pkgrel = 1
 	url = https://alma.now
 	arch = x86_64
@@ -38,11 +38,11 @@ pkgbase = alma-desktop-bin
 	depends = libxkbcommon
 	depends = systemd-libs
 	depends = java-runtime
-	provides = alma=0.4.3060
+	provides = alma=0.4.3070
 	conflicts = alma-appimage
-	source_x86_64 = https://github.com/yetone/alma-releases/releases/download/v0.4.3060/alma-0.4.3060-linux-amd64.deb
-	sha256sums_x86_64 = 027c29081beff5b9471ae05f1de58ded45013b1a52ac92f3212361254668fa4e
-	source_aarch64 = https://github.com/yetone/alma-releases/releases/download/v0.4.3060/alma-0.4.3060-linux-arm64.deb
-	sha256sums_aarch64 = 11362fff35f97aa756c48259b269976380614c2416713ff29f7e07ac06a8940d
+	source_x86_64 = https://github.com/yetone/alma-releases/releases/download/v0.4.3070/alma-0.4.3070-linux-amd64.deb
+	sha256sums_x86_64 = c554dc91c77a8946571b165bedef825e730c0913793b4310582a8506c3c729d1
+	source_aarch64 = https://github.com/yetone/alma-releases/releases/download/v0.4.3070/alma-0.4.3070-linux-arm64.deb
+	sha256sums_aarch64 = 8f8e402eb53ec9ccff92fe5fc971178dae58150a9e1140786604944f3398bd44
 
 pkgname = alma-desktop-bin
