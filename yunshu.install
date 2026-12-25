@@ -1,0 +1,62 @@
+post_install() {
+  systemctl daemon-reload
+
+  # 让已在运行的 daemon 重新加载单元，触发 ExecStartPost 的证书同步
+  if systemctl -q is-active yunshu-daemon.service; then
+    systemctl restart yunshu-daemon.service
+  fi
+
+  cat <<'EOF'
+
+**************************************************************
+*  云枢(yunshu) 零信任客户端已安装                            *
+*  启动守护进程:  sudo systemctl enable --now yunshu-daemon   *
+*  登录客户端:    sudo yunshu -l -c <企业码>                  *
+*  开启零信任:    sudo yunshu -s                              *
+*  停止零信任:    sudo yunshu -k                              *
+**************************************************************
+
+EOF
+
+  cat <<'EOF'
+  企业证书信任:
+    daemon 启动时下载的企业根证书会自动同步到系统信任库
+    (/usr/share/ca-certificates/trust-source/anchors/)，无需手动操作。
+    可用以下命令查看状态:
+      trust list --filter=ca-anchors | grep -i eaglecloud
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl disable yunshu-daemon.service >/dev/null 2>&1 || true
+
+  if systemctl -q is-active yunshu-daemon.service; then
+    systemctl stop yunshu-daemon.service || true
+  fi
+}
+
+post_remove() {
+  rm -rf /opt/.yunshu
+
+  # 守护进程会替换 resolv.conf，卸载时还原
+  if [ -e /etc/resolv.conf.yunshu ]; then
+    mv -f /etc/resolv.conf.yunshu /etc/resolv.conf
+  fi
+
+  rm -f /etc/pki/ca-trust/source/anchors/BrizooRoot.crt
+  rm -f /usr/share/ca-certificates/trust-source/anchors/BrizooRoot.crt
+
+  # 重刷信任库，否则系统仍会信任该证书
+  if command -v update-ca-trust >/dev/null; then
+    update-ca-trust || true
+  fi
+
+  # 清理 daemon 创建的空目录（非空则保留）
+  rmdir /etc/pki/ca-trust/source/anchors /etc/pki/ca-trust/source /etc/pki/ca-trust 2>/dev/null || true
+
+  return 0
+}

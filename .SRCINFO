@@ -1,0 +1,17 @@
+pkgbase = glink
+	pkgdesc = Glodon ZeroTrust client for Linux
+	pkgver = 2.3.2.26
+	pkgrel = 1
+	url = https://vpn.glodon.com/
+	install = yunshu.install
+	arch = x86_64
+	license = GPL3
+	depends = glibc
+	optdepends = iproute2: TUN 设备地址与路由配置
+	optdepends = networkmanager: 通过 nmcli 读取 DNS 配置
+	provides = yunshu
+	options = !debug
+	source = linux-centos-glink-client.rpm::https://upms.glodon.com/api/upms/iosEnterpriseDistribution/unAuth/downloadGLinkClientAboutPC?fileType=2
+	sha512sums = a9d7b4ed8a8e289ea63417dfd2ff8edb15a7c002988552143b7a68be17302ca9b4f53f1a89f8b793d0599a04138c1a7e7611f1c7db1a18812561caf9b4638fb4
+
+pkgname = glink
