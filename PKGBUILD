@@ -4,7 +4,7 @@ pkgname=handy
 pkgver=0.10.3
 # git rev-parse "v$pkgver"
 _tag=bd77b22ee33231114da09aff91b37810b9d0e955
-pkgrel=2
+pkgrel=3
 pkgdesc="Open source and extensible speech-to-text application that works completely offline"
 arch=(x86_64 aarch64)
 url="https://github.com/cjpais/Handy"
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(
   alsa-lib
   cairo
-  gcc-libs
+  libgcc
   gdk-pixbuf2
   glib2
   glibc

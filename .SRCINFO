@@ -1,7 +1,7 @@
 pkgbase = handy
 	pkgdesc = Open source and extensible speech-to-text application that works completely offline
 	pkgver = 0.10.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/cjpais/Handy
 	arch = x86_64
 	arch = aarch64
@@ -20,7 +20,7 @@ pkgbase = handy
 	makedepends = spirv-headers
 	depends = alsa-lib
 	depends = cairo
-	depends = gcc-libs
+	depends = libgcc
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
