@@ -1,7 +1,7 @@
 pkgbase = repowise
 	pkgdesc = Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents
 	pkgver = 0.65.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/repowise-dev/repowise
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -17,7 +17,8 @@ pkgbase = repowise
 	depends = sqlite
 	depends = nodejs>=20
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	noextract = repowise_grammars-0.1.0-py3-none-manylinux_2_17_x86_64.whl
 	options = !strip
 	options = !debug

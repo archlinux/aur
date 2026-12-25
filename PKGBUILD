@@ -2,12 +2,12 @@
 
 pkgname=repowise
 pkgver=0.65.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents'
 arch=('x86_64')
 url='https://github.com/repowise-dev/repowise'
 license=('AGPL-3.0-or-later' 'MIT')
-depends=('python' 'git' 'sqlite' 'nodejs>=20' 'glibc' 'gcc-libs')
+depends=('python' 'git' 'sqlite' 'nodejs>=20' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'uv' 'npm')
 options=('!strip' '!debug')
 _grammars_url='https://files.pythonhosted.org/packages/11/98/d32c3ed2ad58cc7113a5085a79fcbe65947ac4b4d12f87bff6bb0d07d44b/repowise_grammars-0.1.0-py3-none-manylinux_2_17_x86_64.whl'
