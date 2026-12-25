@@ -1,6 +1,6 @@
 pkgbase = soroi-backdrop-bin
 	pkgdesc = A wallpaper manager for Wayland that changes the wallpaper with the time of day (prebuilt binary)
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-backdrop-bin
 	provides = soroi-backdrop
 	conflicts = soroi-backdrop
 	options = !debug
-	source_x86_64 = backdrop-0.9.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/backdrop-v0.9.0/backdrop-v0.9.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d6720dbd4bd3dcebe264c22717279659bc9a7219d8155a6d613d354545f3ddb4
+	source_x86_64 = backdrop-0.9.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/backdrop-v0.9.1/backdrop-v0.9.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4138594452e55edd58539a5f13b84a544ac47f4f0ebbb43f46a2ff79ac5f1e16
 
 pkgname = soroi-backdrop-bin
