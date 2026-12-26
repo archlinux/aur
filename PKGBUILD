@@ -8,7 +8,7 @@
 ## pkginfo
 pkgdesc='A fancy custom distribution of Valves Proton with various patches'
 pkgname=proton-ge-custom-bin
-pkgver=GE_Proton11_19
+pkgver=GE_Proton11_20
 pkgrel=1
 epoch=1
 arch=('x86_64' 'aarch64')
@@ -78,11 +78,11 @@ sha512sums=(
 )
 
 sha512sums_x86_64=(
-  'b50f3727df97500a25964e17325383498a9aab774851197cb08f78b3c4dd91a05b40b299b33816eb5dfbadabe8bb8ac988a1cd9890c9aef3c5c2eee596e71dc5'
+  '8cc9094e25aebf227393b50ebcc4810758f45b39c7361031a063e0c4f91d718b38d1738abbadf52cfd5e0efa50bbaedb349e360b05c4d6ed7f493d5af1a08e0f'
 )
 
 sha512sums_aarch64=(
-  '694e99ec883d267c88fdc01c3eb6b2eb1e0ea3d6ce4dd14411778150f3b6aa532a850ee13374dd6a5f4bd47cb176e69be8f12ea1bc647c576b86810ccf6be131'
+  '5a6df6321cefea1a84ed3915bb7862f471b61be0b1fb01246fb8e5797e7c8d8805acc5a0b289546d9166b8b947b8704bec4459a37bc29d871341d2c3b489a0eb'
 )
 
 build() {
