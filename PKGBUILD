@@ -3,7 +3,7 @@
 _pkgauthor=yarlson
 _pkgname=lnk
 pkgname=${_pkgname}-bin
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="🔗 Git-native dotfiles management that doesn't suck."
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=("${_pkgname}")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_${_barch[1]}.tar.gz")
 
-sha256sums_x86_64=('e8e658ad04089b3e36ef56630f1cbf1b1f980ca68161823763d429fb4caa7acf')
-sha256sums_aarch64=('c81b062f78c16798f4338c6b9145c39347dec1e96fc6d77f00b2921da6b0fdeb')
+sha256sums_x86_64=('00b6527328b02d353686e0f0101ff444df651c1a0c0899b9035950f52c093dde')
+sha256sums_aarch64=('8d773139fe8099d01dd8c2ac39333c75486b034a6f53a10a7489c3cf334df86c')
 
 package() {
 	cd "${srcdir}/" || exit

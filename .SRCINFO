@@ -1,6 +1,6 @@
 pkgbase = lnk-bin
 	pkgdesc = 🔗 Git-native dotfiles management that doesn't suck.
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/yarlson/lnk
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = lnk-bin
 	license = MIT
 	provides = lnk
 	conflicts = lnk
-	source_x86_64 = lnk-x86_64-0.9.1.tar.gz::https://github.com/yarlson/lnk/releases/download/v0.9.1/lnk_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = e8e658ad04089b3e36ef56630f1cbf1b1f980ca68161823763d429fb4caa7acf
-	source_aarch64 = lnk-aarch64-0.9.1.tar.gz::https://github.com/yarlson/lnk/releases/download/v0.9.1/lnk_Linux_arm64.tar.gz
-	sha256sums_aarch64 = c81b062f78c16798f4338c6b9145c39347dec1e96fc6d77f00b2921da6b0fdeb
+	source_x86_64 = lnk-x86_64-0.10.0.tar.gz::https://github.com/yarlson/lnk/releases/download/v0.10.0/lnk_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 00b6527328b02d353686e0f0101ff444df651c1a0c0899b9035950f52c093dde
+	source_aarch64 = lnk-aarch64-0.10.0.tar.gz::https://github.com/yarlson/lnk/releases/download/v0.10.0/lnk_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 8d773139fe8099d01dd8c2ac39333c75486b034a6f53a10a7489c3cf334df86c
 
 pkgname = lnk-bin
