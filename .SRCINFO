@@ -1,0 +1,19 @@
+pkgbase = python-idascript
+	pkgdesc = IDA Pro wrapper to launch scripts on binaries
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/quarkslab/idascript
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	depends = python-click
+	depends = python-magic
+	depends = python-progressbar
+	depends = python-psutil
+	source = idascript-0.4.2.tar.gz::https://files.pythonhosted.org/packages/source/i/idascript/idascript-0.4.2.tar.gz
+	sha256sums = 3451dee5fd97e3be4a40bdf08c812ea2f33ae1be9f3259fddb7ce6695a9f1374
+
+pkgname = python-idascript
