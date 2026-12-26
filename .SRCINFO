@@ -1,6 +1,6 @@
 pkgbase = darkly-bin
 	pkgdesc = Fork of Lightly (A modern style for Qt applications)
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Bali10050/darkly
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = darkly-bin
 	conflicts = darkly
 	options = !emptydirs
 	options = !debug
-	source = https://github.com/Bali10050/darkly/releases/download/v0.6.2/darkly-0.6.2-x86_64.pkg.zst
-	sha256sums = 25475f32862e4cb811760b643ccbe7504bb8bb1fe3335b36fd8b7d9c07cf2b4c
+	source = https://github.com/Bali10050/darkly/releases/download/v0.6.3/darkly-0.6.3-x86_64.pkg.zst
+	sha256sums = 8ef81f028f38e80d28afea60aaba3948ac79485f286d7ef22ead8a355464215e
 
 pkgname = darkly-bin
