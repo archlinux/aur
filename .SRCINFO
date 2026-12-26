@@ -1,14 +1,15 @@
 pkgbase = libvpx-full-git
 	pkgdesc = VP8 and VP9 video codecs (with all possible options, git version)
-	pkgver = 1.7.0.r1445.g5039d2d82b
+	pkgver = 1.17.0.r177.g58d53b38c7
 	pkgrel = 1
 	url = https://www.webmproject.org/code/
-	arch = i686
 	arch = x86_64
-	license = BSD
+	license = BSD-3-Clause
 	makedepends = git
-	makedepends = yasm
-	depends = gcc-libs
+	makedepends = nasm
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = libvpx
 	provides = libvpx-git
 	provides = libvpx.so
@@ -17,4 +18,3 @@ pkgbase = libvpx-full-git
 	sha256sums = SKIP
 
 pkgname = libvpx-full-git
-

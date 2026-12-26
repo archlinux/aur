@@ -1,15 +1,19 @@
-# Maintainer: Daniel Bermond < gmail-com: danielbermond >
+# Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=libvpx-full-git
-_srcname=libvpx
-pkgver=1.7.0.r1445.g5039d2d82b
+pkgver=1.17.0.r177.g58d53b38c7
 pkgrel=1
 pkgdesc='VP8 and VP9 video codecs (with all possible options, git version)'
-arch=('i686' 'x86_64')
+arch=('x86_64')
 url='https://www.webmproject.org/code/'
-license=('BSD')
-depends=('gcc-libs')
-makedepends=('git' 'yasm')
+license=('BSD-3-Clause')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++')
+makedepends=(
+    'git'
+    'nasm')
 provides=('libvpx' 'libvpx-git' 'libvpx.so')
 conflicts=('libvpx')
 source=('git+https://chromium.googlesource.com/webm/libvpx') # official repo
@@ -17,15 +21,11 @@ source=('git+https://chromium.googlesource.com/webm/libvpx') # official repo
 sha256sums=('SKIP')
 
 pkgver() {
-    cd "$_srcname"
-    
-    # git, tags available
-    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//'
+    git -C libvpx describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//;s/\.\(RC\|rc\)/rc/'
 }
 
 build() {
-    cd "$_srcname"
-    
+    cd libvpx
     ./configure \
         --prefix='/usr' \
         --disable-werror \
@@ -47,7 +47,7 @@ build() {
         --disable-unit-tests \
         --disable-decode-perf-tests \
         --disable-encode-perf-tests \
-        --as='yasm' \
+        --as='nasm' \
         --disable-codec-srcs \
         --disable-debug-libs \
         --enable-static-msvcrt \
@@ -78,15 +78,10 @@ build() {
         --enable-vp8-decoder \
         --enable-vp9-encoder \
         --enable-vp9-decoder
-        
     make
 }
 
 package() {
-    cd "$_srcname"
-    
-    make DESTDIR="$pkgdir" install
-    
-    install -D -m644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
-    install -D -m644 PATENTS -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    make -C libvpx DESTDIR="$pkgdir" install
+    install -D -m644 libvpx/{LICENSE,PATENTS} -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
