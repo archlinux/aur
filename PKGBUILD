@@ -1,7 +1,7 @@
 # Maintainer: colegeming <collegeming@outlook.com>
 
 pkgname=genoffice-arch-bin
-pkgver=0.15.549
+pkgver=0.15.893
 pkgrel=1
 pkgdesc='Free, open-source AI office suite: docs, sheets, slides, PDF and markdown editors (built from source)'
 arch=('x86_64' 'aarch64')
@@ -19,10 +19,10 @@ options=('!strip' '!debug')
 
 # Built by this repository's build workflow on Arch (x86_64) and a native arm64
 # runner (aarch64); see [build] in metadata.toml. Installing needs no toolchain.
-source_x86_64=("genoffice-arch-bin-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/genoffice-arch-bin-0.15.549-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('19b8d952a49bdf61077fca4afaf39561af35fceb6e25112b5f60fba31396d084')
-source_aarch64=("genoffice-arch-bin-${pkgver}-1-aarch64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/genoffice-arch-bin-0.15.549-1-aarch64.pkg.tar.zst")
-sha256sums_aarch64=('6e1147655d509af211c95b30fbe3acd8c321ff5d55613a28360485de2790431b')
+source_x86_64=("genoffice-arch-bin-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/genoffice-arch-bin-0.15.893-1-x86_64.pkg.tar.zst")
+sha256sums_x86_64=('29bfaecd4f0972693d3536fb97e8a8aa5dcd2ae335443d8549ee1a64b1c277be')
+source_aarch64=("genoffice-arch-bin-${pkgver}-1-aarch64.pkg.tar.zst::https://github.com/collegeming/aur-release/releases/download/aur-built-latest/genoffice-arch-bin-0.15.893-1-aarch64.pkg.tar.zst")
+sha256sums_aarch64=('ae4c986bd63dceca00f9219510fa79bfe65c32888553f2a6b2bd51cf7b89e2b2')
 
 package() {
     local pkg
