@@ -1,14 +1,16 @@
 # Maintainer: Will Pimblett <aur@wjdp.uk>
 pkgname=moderncsv-bin
-pkgver=2.4.5
+pkgver=2.4.6
 pkgrel=1
 pkgdesc='An Intuitive CSV File Editor/Viewer'
 arch=('x86_64')
 url='https://www.moderncsv.com/'
 license=('custom:Proprietary')
+provides=('moderncsv')
+conflicts=('moderncsv')
 source=("https://www.moderncsv.com/release/ModernCSV-Linux-v$pkgver.tar.gz"
 		"ModernCSV-LICENSE.md")
-sha256sums=('135271b60f2581f877acb24eeb11da4c87bf9dff4f61d23f8cf14284d7545e58'
+sha256sums=('b8bd944735ad7632f4aecbf595d5b47ee1245119178008b719dfc12f200d107a'
             '016bbbd5ae1785e2220d082bbaf9f54f2ca1b9be912ff3007eb4b860eaac87e1')
 
 package() {
