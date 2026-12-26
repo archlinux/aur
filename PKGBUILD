@@ -1,15 +1,16 @@
 # Maintainer: KiWi42 <pullthisplug dash aur at yahoo dot com>
 
 pkgname=netexec
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="A swiss army knife for pentesting Windows/Active Directory environments"
 arch=("x86_64")
 url="https://github.com/Pennyw0rth/NetExec"
 license=("BSD-2-Clause")
 replaces=("crackmapexec")
+depends=('glibc' 'zlib')
 makedepends=('git' 'rust' 'python-pip' 'python-virtualenv')
-options=('!strip')
+options=('!strip' '!debug')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}"
         "zsh-completion")
 sha256sums=("SKIP"
