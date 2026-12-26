@@ -7,8 +7,8 @@ pkgbase = asphalt-bin
 	arch = x86_64
 	license = MIT
 	makedepends = libarchive
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = asphalt=2.0.2
 	conflicts = asphalt
 	source_aarch64 = asphalt-2.0.2-aarch64.tar.xz::https://github.com/jackTabsCode/asphalt/releases/download/v2.0.2/asphalt-aarch64-unknown-linux-gnu.tar.xz

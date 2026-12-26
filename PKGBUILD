@@ -8,7 +8,7 @@ pkgdesc='Upload and reference Roblox assets in code'
 arch=('aarch64' 'x86_64')
 url='https://github.com/jackTabsCode/asphalt'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('libarchive')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)
