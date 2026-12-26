@@ -1,7 +1,7 @@
 # Maintainer: Bart Libert <bart plus aur at libert dot email>
 pkgname=swaycons
 pkgver=0.3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Window Icons in Sway with Nerd Fonts"
 arch=(x86_64)
 url="https://github.com/allie-wake-up/swaycons"
