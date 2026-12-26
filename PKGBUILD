@@ -3,7 +3,7 @@
 
 pkgname=mingw-w64-libopenmpt
 _pkgname=libopenmpt
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 pkgdesc="A library to render tracker music to a PCM audio stream (mingw-w64)"
 arch=(any)
@@ -23,9 +23,9 @@ options=(!strip !buildflags staticlibs !debug)
 makedepends=(autoconf-archive mingw-w64-configure mingw-w64-gcc mingw-w64-wine)
 source=($_pkgname-$pkgver.tar.gz::https://lib.openmpt.org/files/libopenmpt/src/$_pkgname-$pkgver+release.autotools.tar.gz
         sf_wchar_open.patch)
-sha512sums=('c6eba868e1f9b65a1c8a4829b461ffe8a1411527336de31131e1f2494f271d2f364ec6f884cbcd93bea7dedb85e18a601fb4537ebdee8f7a3c1eb6116ca7d592'
+sha512sums=('c8a8421fd0e6034ba1ba82211904c153ad2c22396a8aaae4f4592789d4a98c8d3b616f8dd4029f9b7315742b02da09375ebe031898ef6354d21770c4a86536d6'
             '3db33e13e383420ae09e189462ac1b57fe8f49d3a6bdd365bda7ae47f549567b86cc25e497935ec516a919ab4447db3b76ab21fc943b51cd9bcf9da247601c7e')
-b2sums=('64a287640f3aca1495a6f77391fdd7165c1b6c736bd7295595f9e7b8d3d0647c8c77eb9fc28427faa45541e178ad0a17f283770dd21882b2d9ed8e6d8759eb63'
+b2sums=('e5f121550b442540de9998bacc5f3067b2532bf49dd2605ed92d7572e9354dc3eda2980d8f8af389984724d141b60cce7f05857570e6d0a4ec3c7cfc565e5055'
         '24c7f85efd34243c6730d563a0f4910e9fd5b26ff44700ba56df90a054ffaea932829986f96a75e2a67244829fb46526c36eb0959b047e6430f063fd3032399a')
 
 _architectures="${MINGW_W64_ARCHS:-x86_64-w64-mingw32}"
