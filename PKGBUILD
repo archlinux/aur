@@ -2,8 +2,8 @@
 # Contributor Nicole Watterson <poisonimy at protonmail dot com>
 _pkgname=liboqs
 pkgname=$_pkgname-git
-pkgver=0.16.0.rc1.r0.gaa294f5
-pkgrel=2
+pkgver=0.16.0.r144.g3868cd0
+pkgrel=1
 pkgdesc="C library for prototyping and experimenting with quantum-resistant cryptography"
 arch=(x86_64)
 url="https://openquantumsafe.org/liboqs/"
@@ -41,6 +41,7 @@ build() {
         -DCMAKE_BUILD_TYPE=None \
         -DCMAKE_INSTALL_PREFIX="$pkgdir"/usr \
         -DOQS_ALGS_ENABLED=All \
+        -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=OFF \
         -DOQS_BUILD_ONLY_LIB=OFF \
         -DOQS_DIST_BUILD=ON \
         -DOQS_USE_OPENSSL=ON \
@@ -52,7 +53,6 @@ build() {
         -DOQS_ENABLE_SIG_STFL_XMSS=ON \
         -DOQS_ENABLE_SIG_STFL_LMS=ON \
         -DOQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN=ON \
-        -DOQS_LIBJADE_BUILD=ON \
         -DOQS_OPT_TARGET=x86-64 \
         -DOQS_STRICT_WARNINGS=ON \
         -Wno-dev
