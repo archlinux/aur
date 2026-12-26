@@ -1,19 +1,19 @@
 pkgbase = tidyrs-bin
 	pkgdesc = Fast, Prettier-style code formatter written in Rust
-	pkgver = 2.2.3
+	pkgver = 2.2.4
 	pkgrel = 1
 	url = https://github.com/lukeed/tidy
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = tidyrs=2.2.3
+	provides = tidyrs=2.2.4
 	conflicts = tidyrs
 	options = !debug
-	source = LICENSE-2.2.3::https://raw.githubusercontent.com/lukeed/tidy/v2.2.3/license
+	source = LICENSE-2.2.4::https://raw.githubusercontent.com/lukeed/tidy/v2.2.4/license
 	sha256sums = ba573393f24555ac0528612ad39665fab5bdcc80330a61096024bbf5f736526d
-	source_x86_64 = tidy-2.2.3-x86_64.tar.gz::https://github.com/lukeed/tidy/releases/download/v2.2.3/tidy-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 66496ec3eb5eb2c7854e21d00492f3f12459880f0e2d2be789aaa6eaecc66466
-	source_aarch64 = tidy-2.2.3-aarch64.tar.gz::https://github.com/lukeed/tidy/releases/download/v2.2.3/tidy-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 42068e165293012a294907024f221f14a88318e4c32def0e8fa8e2c422db850d
+	source_x86_64 = tidy-2.2.4-x86_64.tar.gz::https://github.com/lukeed/tidy/releases/download/v2.2.4/tidy-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = e919c23cf84471d0ff5e1ab93afcdd09ae97c804a4bc71072bf11e2f8df5696e
+	source_aarch64 = tidy-2.2.4-aarch64.tar.gz::https://github.com/lukeed/tidy/releases/download/v2.2.4/tidy-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = e3b13c8a313e91b5690529c0daa7428e4a67e479801d8403a455980a8aa0bf1b
 
 pkgname = tidyrs-bin
