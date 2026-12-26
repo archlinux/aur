@@ -10,7 +10,7 @@ module: system monitoring collectors (btop-derived) with QML bindings.
 
 ## Dependencies
 
-- **Runtime**: qt6-base, qt6-declarative
+- **Runtime**: glibc, libgcc, libstdc++, qt6-base and qt6-declarative (Qt 6.9 or newer)
 - **Build**: cmake
 
 ## Building
@@ -24,7 +24,7 @@ makepkg -si
 ### Update .SRCINFO after PKGBUILD changes
 
 A pre-commit hook is provided (`pre-commit.sh`) that regenerates
-`.SRCINFO` and runs `namcap PKGBUILD` whenever `PKGBUILD` is staged.
+`.SRCINFO` and runs `namcap PKGBUILD` in rootless Podman whenever `PKGBUILD` is staged.
 
 On a fresh clone, install it:
 

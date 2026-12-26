@@ -1,17 +1,20 @@
 pkgbase = qt6-topqml
 	pkgdesc = Qt6/QML module: system monitoring collectors (btop-derived) with QML bindings
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/alexindigo/topqml
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cmake
-	depends = qt6-base
-	depends = qt6-declarative
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base>=6.9
+	depends = qt6-declarative>=6.9
 	conflicts = qt6-topqml-git
 	options = !debug
-	source = qt6-topqml-0.2.0.tar.gz::https://github.com/alexindigo/topqml/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = aba09333a75c4f42eec34eeec2eb9d5e720ba9d09d93c3079ae200fa32df8ea3
+	source = qt6-topqml-0.3.0.tar.gz::https://github.com/alexindigo/topqml/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 5d6176650633e4859809376036fc92a8cea61281a9f14ddf9665ea485d7a528b
 
 pkgname = qt6-topqml
