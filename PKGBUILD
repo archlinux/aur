@@ -6,7 +6,7 @@
 
 pkgname=python-jsonargparse
 _pkgname=${pkgname#python-}
-pkgver=4.54.0
+pkgver=4.55.0
 pkgrel=1
 pkgdesc='Parsing library for CLI options, configs, and environment variables'
 arch=('any')
@@ -38,7 +38,7 @@ checkdepends=(
   'python-responses'
 )
 source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-b2sums=('903ac97802056f9726961621cf938c60952546329b65cba2d4eefc20c40b42476666314e1bec04daf53a694188d1270c1fcdf901b17154e5186f8b7edbe80223')
+b2sums=('c15196e84afa751f6b5006f8ec259f7482fd2085f9b4dc01041506b92ae5f4d3dd3521f1c5236730fa694621c13eb4a76bca6c48efc47492e2c24d30b58c092d')
 
 build() {
   python -m build --wheel --no-isolation "${_pkgname}-${pkgver}"
