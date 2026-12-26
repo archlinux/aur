@@ -1,8 +1,8 @@
 #!/bin/sh
 
-exec dotnet /usr/lib/emby-server/EmbyServer.dll \
-  -programdata $PROGRAM_DATA \
-  -ffdetect $FFDETECT \
-  -ffmpeg $FFMPEG \
-  -ffprobe $FFPROBE \
+exec /usr/bin/dotnet /usr/lib/emby-server/EmbyServer.dll \
+  -programdata "${PROGRAM_DATA:-/var/lib/emby}" \
+  -ffdetect "${FFDETECT:-/usr/lib/emby-server/bin/ffdetect}" \
+  -ffmpeg "${FFMPEG:-/usr/lib/emby-server/bin/ffmpeg}" \
+  -ffprobe "${FFPROBE:-/usr/lib/emby-server/bin/ffprobe}" \
   -restartexitcode 3
