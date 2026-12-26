@@ -1,12 +1,12 @@
 pkgbase = jailer
 	pkgdesc = Database Subsetting and Relational Data Browsing Tool
 	pkgver = 17.3.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Wisser/Jailer
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc
-	depends = gcc-libs
+	depends = libstdc++
 	depends = java-runtime
 	depends = libxi
 	depends = libxtst
