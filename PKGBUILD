@@ -1,7 +1,6 @@
+# Generated from KBUILD.kl by maur; do not edit by hand.
 # Maintainer: s-k <aur at kzhrv most-common gtld>
-
-_pkgname=bb-desktop
-pkgname=${_pkgname}-bin
+pkgname=bb-desktop-bin
 pkgver=0.52.0
 pkgrel=1
 pkgdesc='Agentic IDE for orchestrating coding agents (official AppImage)'
@@ -39,87 +38,59 @@ depends=(
   'systemd-libs'
   'xdg-utils'
 )
+makedepends=('squashfs-tools')
 optdepends=(
   'libappindicator: system tray integration'
   'xdg-desktop-portal: desktop integration on Wayland'
 )
-makedepends=('squashfs-tools')
-provides=("${_pkgname}=${pkgver}")
-conflicts=("${_pkgname}")
-options=('!debug' '!strip')
-
-# makepkg archives with LANG=C; bundled provider recordings have Unicode names.
-export LC_CTYPE=C.UTF-8
-
-_appimage="bb-${pkgver}-x86_64.AppImage"
-source=(
-  "${_appimage}::${url}/releases/download/desktop-v${pkgver}/${_appimage}"
-  "${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/get-bb/bb/desktop-v${pkgver}/LICENSE"
+provides=("bb-desktop=${pkgver}")
+conflicts=('bb-desktop')
+options=(
+  '!debug'
+  '!strip'
 )
-noextract=("${_appimage}")
-sha256sums=('0af5d80067a4ff667a585893dde7cf04a02b620edd732e186ec497d79a06cc87'
-            'd10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0')
-
-prepare() {
-  rm -rf "${srcdir}/squashfs-root"
-
-  local _offset
-  _offset=$(readelf -h "${srcdir}/${_appimage}" | awk '
-    /Start of section headers:/  { o = $5 }
-    /Size of section headers:/   { s = $5 }
-    /Number of section headers:/ { n = $5 }
-    END { print o + s * n }
-  ')
-  if [[ ! "${_offset}" =~ ^[0-9]+$ || "${_offset}" -le 0 ]]; then
-    error 'Failed to determine SquashFS offset in AppImage.'
-    return 1
-  fi
-
-  unsquashfs -q -n -o "${_offset}" -d "${srcdir}/squashfs-root" \
-    "${srcdir}/${_appimage}"
-
-  if [[ ! -x "${srcdir}/squashfs-root/bb" ||
-        ! -f "${srcdir}/squashfs-root/chrome-sandbox" ]]; then
-    error 'The AppImage is missing its executable or Chromium sandbox.'
-    return 1
-  fi
-}
-
-package() {
-  install -d "${pkgdir}/opt/${_pkgname}"
-  cp -a --no-preserve=ownership "${srcdir}/squashfs-root/." \
-    "${pkgdir}/opt/${_pkgname}/"
-  chmod -R u=rwX,go=rX "${pkgdir}/opt/${_pkgname}"
-  chmod 4755 "${pkgdir}/opt/${_pkgname}/chrome-sandbox"
-
-  # Do not use AppRun: it prepends its bb binary to PATH and may add --no-sandbox.
-  # Keep /usr/bin/bb available for Babashka or a separately installed bb CLI.
-  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${_pkgname}" <<'EOF'
-#!/bin/sh
-exec /opt/bb-desktop/bb "$@"
-EOF
-
-  # The AppImage only supplies a 1024px icon; pixmaps avoids hicolor size limits.
-  install -Dm644 "${srcdir}/squashfs-root/bb.png" \
-    "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
-
-  install -Dm644 "${srcdir}/squashfs-root/bb.desktop" \
-    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-  sed -i \
-    -e "s|^Exec=.*|Exec=${_pkgname} %U|" \
-    -e "s|^Icon=.*|Icon=${_pkgname}|" \
-    -e '/^X-AppImage-Version=/d' \
-    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-
-  install -Dm644 "${srcdir}/${_pkgname}-${pkgver}-LICENSE" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "${srcdir}/squashfs-root/LICENSE.electron.txt" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.electron.txt"
-  install -Dm644 "${srcdir}/squashfs-root/LICENSES.chromium.html" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
-}
-
+noextract=("bb-${pkgver}-x86_64.AppImage")
+source=(
+  "bb-${pkgver}-x86_64.AppImage::https://github.com/get-bb/bb/releases/download/desktop-v${pkgver}/bb-${pkgver}-x86_64.AppImage"
+  "bb-desktop-${pkgver}-LICENSE::https://raw.githubusercontent.com/get-bb/bb/desktop-v${pkgver}/LICENSE"
+)
+sha256sums=(
+  '0af5d80067a4ff667a585893dde7cf04a02b620edd732e186ec497d79a06cc87'
+  'd10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0'
+)
 xdata=(
   'tangled.feedback.title=package-feedback'
   'tangled.feedback.uri=at://did:plc:gf6c2f7gawfdjl7uge56qqdd/org.tangled.track.ticket/1'
 )
+
+export LC_CTYPE=C.UTF-8
+
+package() {
+  set -o pipefail
+  local NAME="$pkgname"
+  local VER="$pkgver"
+  local SRCDIR="$srcdir"
+  local PKGDIR="$pkgdir"
+  local APPIMAGE="$SRCDIR/bb-$VER-x86_64.AppImage"
+  local LIC="$SRCDIR/bb-desktop-$VER-LICENSE"
+  local OFFSET
+  OFFSET="$(readelf -h "$APPIMAGE" | awk '/Start of section headers:/{o=$5} /Size of section headers:/{s=$5} /Number of section headers:/{n=$5} END{print o + s * n}')"
+  test -n "$OFFSET"
+  install -d "$PKGDIR/opt"
+  unsquashfs -q -n -o "$OFFSET" -d "$PKGDIR/opt/bb-desktop" "$APPIMAGE"
+  test -x "$PKGDIR/opt/bb-desktop/bb"
+  test -f "$PKGDIR/opt/bb-desktop/chrome-sandbox"
+  chmod -R "u=rwX,go=rX" "$PKGDIR/opt/bb-desktop"
+  chmod 4755 "$PKGDIR/opt/bb-desktop/chrome-sandbox"
+  install -d "$PKGDIR/usr/bin"
+  install -Dm755 /dev/stdin "$PKGDIR/usr/bin/bb-desktop" <<'KBUILD_EOF'
+#!/bin/sh
+exec /opt/bb-desktop/bb "$@"
+KBUILD_EOF
+  install -Dm644 "$PKGDIR/opt/bb-desktop/bb.png" "$PKGDIR/usr/share/pixmaps/bb-desktop.png"
+  install -Dm644 "$PKGDIR/opt/bb-desktop/bb.desktop" "$PKGDIR/usr/share/applications/bb-desktop.desktop"
+  sed -i -e 's|^Exec=.*|Exec=bb-desktop %U|' -e 's|^Icon=.*|Icon=bb-desktop|' -e '/^X-AppImage-Version=/d' "$PKGDIR/usr/share/applications/bb-desktop.desktop"
+  install -Dm644 "$LIC" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+  install -Dm644 "$PKGDIR/opt/bb-desktop/LICENSE.electron.txt" "$PKGDIR/usr/share/licenses/$NAME/LICENSE.electron.txt"
+  install -Dm644 "$PKGDIR/opt/bb-desktop/LICENSES.chromium.html" "$PKGDIR/usr/share/licenses/$NAME/LICENSES.chromium.html"
+}
