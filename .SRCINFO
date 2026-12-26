@@ -1,6 +1,6 @@
 pkgbase = flowsurface
 	pkgdesc = A native desktop charting platform for crypto markets
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/flowsurface-rs/flowsurface
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = flowsurface
 	makedepends = cargo
 	depends = libxkbcommon-x11
 	options = !lto
-	source = flowsurface-0.9.0.tar.gz::https://github.com/flowsurface-rs/flowsurface/archive/refs/tags/v0.9.0.tar.gz
+	source = flowsurface-0.9.1.tar.gz::https://github.com/flowsurface-rs/flowsurface/archive/refs/tags/v0.9.1.tar.gz
 	source = flowsurface.desktop
-	b2sums = 1bdd2aa5c398a23b4ce3e9f77aa4c8523ca98188b40cffd7c9be66b6289c4332bb1cc9413e50f611228165ba69620d802f28eada4b756a9a8d4e47cb8c4b0443
+	b2sums = bf8cfcf28abc447dc03806ae53983d9bd324774d9226e4c351f85fb38bf114568df3379432b2147e5407b60673b5be7083570b14655a2ce9ad1e41249648584f
 	b2sums = b91515e242fd17052d82ed136861dcd9ccadca1314157123a7b2e31fbcf2a58864b271cb5068b83832278b18c30d550329924050f674f39e1d6687a8431062c8
 
 pkgname = flowsurface

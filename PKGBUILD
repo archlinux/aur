@@ -1,6 +1,6 @@
 # Maintainer: K4YT3X <aur@k4yt3x.com>
 pkgname=flowsurface
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="A native desktop charting platform for crypto markets"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('libxkbcommon-x11')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'flowsurface.desktop')
-b2sums=('1bdd2aa5c398a23b4ce3e9f77aa4c8523ca98188b40cffd7c9be66b6289c4332bb1cc9413e50f611228165ba69620d802f28eada4b756a9a8d4e47cb8c4b0443'
+b2sums=('bf8cfcf28abc447dc03806ae53983d9bd324774d9226e4c351f85fb38bf114568df3379432b2147e5407b60673b5be7083570b14655a2ce9ad1e41249648584f'
         'b91515e242fd17052d82ed136861dcd9ccadca1314157123a7b2e31fbcf2a58864b271cb5068b83832278b18c30d550329924050f674f39e1d6687a8431062c8')
 options=('!lto')
 
