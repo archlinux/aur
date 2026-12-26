@@ -13,7 +13,7 @@ optdepends=('devtools: for --abs support (pkgctl repo clone)'
   'ae-eselect: full eselect multitool (profile, repository, world, cache, db) instead of the profile-only shim')
 makedepends=('rust' 'cargo')
 options=('!lto')
-conflicts=('portage' 'portage-git' 'eselect-git' 'aura-emerge')
+conflicts=('portage' 'portage-git' 'eselect-git' 'aura-emerge-git')
 provides=('emerge' 'portageq' 'eselect' 'aura-emerge')
 install=aura-emerge.install
 backup=('etc/portage/world' 'etc/portage/ae-repos.conf' 'etc/portage/repos.conf/99example.conf'
@@ -25,7 +25,7 @@ source=("$pkgname::git+https://github.com/Undercat037/aura-emerge.git#tag=v$pkgv
 sha256sums=('4a287e1e1bd065f88acc84289c4c39b5aa8ff415f2c14a18427e9000f9345070')
 
 build() {
-  cd "$startdir" || return 1
+  cd "$srcdir/$pkgname" || return 1
   cargo build --release --locked
 
   local bin="$PWD/target/release/aura-emerge"
@@ -42,7 +42,7 @@ build() {
 }
 
 package() {
-  cd "$startdir" || return 1
+  cd "$srcdir/$pkgname" || return 1
 
   install -Dm755 target/release/aura-emerge "$pkgdir/usr/bin/emerge"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
