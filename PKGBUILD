@@ -4,8 +4,8 @@
 export _electron=electron41
 
 pkgname=alto
-pkgver=0.13.0
-pkgrel=3
+pkgver=0.14.0
+pkgrel=1
 pkgdesc="GUI file synchronization client that can sync with any cloud provider (uses system-wide Electron and rclone)"
 arch=('x86_64')
 url="https://github.com/hwittenborn/${pkgname}"
@@ -46,7 +46,9 @@ makedepends=(
 )
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a12ea6e1244b4d89b729e5c5c072b4798808f21dba637aa7fa26d9259cd1b59f')
+sha256sums=('c6a07a52ad0f3f01e00d64eafbd4ecec7c2052ba3de0dd259d36232179c1a90b')
+
+_prefix=apps/desktop
 
 _get_arch() {
   local given_arch="$1"
@@ -62,13 +64,13 @@ _get_arch() {
 }
 
 _patch_forge_local_electron() {
-  python - <<'PY'
+  python - <<PY
 import os, re
 from pathlib import Path
 
 electron = os.environ["_electron"]
 
-p = Path("forge.config.ts")
+p = Path("${_prefix}/forge.config.ts")
 s = p.read_text()
 
 plugin = (
@@ -83,11 +85,11 @@ PY
 }
 
 _patch_forge_local_rclone() {
-  python - <<'PY'
+  python - <<PY
 import re
 from pathlib import Path
 
-p = Path("forge.config.ts")
+p = Path("${_prefix}/forge.config.ts")
 s = p.read_text()
 
 # 1. In generateAssets, replace the rclone download loop with a no-op.
@@ -121,9 +123,9 @@ PY
 
 _patch_app_asset_paths() {
   # Patch paths.ts to load assets from the system install location
-  python - <<'PY'
+  python - <<PY
 from pathlib import Path
-p = Path("src/main/paths.ts")
+p = Path("${_prefix}/src/main/paths.ts")
 s = p.read_text()
 
 old = "const base = app.isPackaged ? path.join(process.resourcesPath, 'assets') : path.join(app.getAppPath(), 'assets');"
@@ -142,7 +144,7 @@ prepare() {
   cd "$pkgname-$pkgver"
 
   _patch_forge_local_electron
-  _patch_forge_local_rclone
+  #_patch_forge_local_rclone
   _patch_app_asset_paths
 }
 
@@ -160,10 +162,12 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
+
+  export ALTO_BUNDLE_RCLONE=0
   npm run package
 
   local short_arch=$(_get_arch "${arch}")
-  local out_dir="out/Alto-linux-${short_arch}/resources"
+  local out_dir="${_prefix}/out/Alto-linux-${short_arch}/resources"
 
   install -dm755 "${pkgdir}/usr/lib/${pkgname}"
 
@@ -175,18 +179,19 @@ package() {
   install -d "${pkgdir}/usr/bin"
   cat > "${pkgdir}/usr/bin/${pkgname}" <<EOF
 #!/bin/sh
-export ALTO_RCLONE=/usr/bin/rclone
 export ALTO_ASSETS_DIR=/usr/lib/alto/assets
 exec /usr/bin/${_electron} /usr/lib/${pkgname}/app.asar "\$@"
 EOF
   chmod 755 "${pkgdir}/usr/bin/${pkgname}"
 
+  local _packName=com.hunterwittenborn.Alto
+
   install -d "${pkgdir}/usr/share/applications"
-  install -Dm755 "assets/linux/${pkgname}.desktop" "${pkgdir}/usr/share/applications/"
+  install -Dm755 "${_prefix}/assets/linux/${_packName}.desktop" "${pkgdir}/usr/share/applications/"
 
   for size in 16 32 48 64 128 256 512; do
     local icon_folder="icons/hicolor/${size}x${size}"
-    install -Dm644 "assets/${icon_folder}/com.hunterwittenborn.Alto.png" "${pkgdir}/usr/share/${icon_folder}/apps/${pkgname}.png"
+    install -Dm644 "${_prefix}/assets/${icon_folder}/${_packName}.png" "${pkgdir}/usr/share/${icon_folder}/apps/${_packName}.png"
   done
 
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"

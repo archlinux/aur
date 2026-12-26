@@ -1,7 +1,7 @@
 pkgbase = alto
 	pkgdesc = GUI file synchronization client that can sync with any cloud provider (uses system-wide Electron and rclone)
-	pkgver = 0.13.0
-	pkgrel = 3
+	pkgver = 0.14.0
+	pkgrel = 1
 	url = https://github.com/hwittenborn/alto
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -35,7 +35,7 @@ pkgbase = alto
 	depends = cairo
 	depends = libcups
 	conflicts = celeste
-	source = alto-0.13.0.tar.gz::https://github.com/hwittenborn/alto/archive/refs/tags/v0.13.0.tar.gz
-	sha256sums = a12ea6e1244b4d89b729e5c5c072b4798808f21dba637aa7fa26d9259cd1b59f
+	source = alto-0.14.0.tar.gz::https://github.com/hwittenborn/alto/archive/refs/tags/v0.14.0.tar.gz
+	sha256sums = c6a07a52ad0f3f01e00d64eafbd4ecec7c2052ba3de0dd259d36232179c1a90b
 
 pkgname = alto
