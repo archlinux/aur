@@ -2,12 +2,12 @@
 
 pkgname=simpmd-git
 pkgdesc="Full emulator of PMD85 (git)"
-pkgver=r63.cee3b6c
+pkgver=r167.3da4664
 pkgrel=1
 arch=('i686' 'x86_64')
 url="https://github.com/jose1711/simpmd"
 license=('Apache-2.0')
-depends=('sdl2' 'sdl2_ttf' 'gcc-libs')
+depends=('sdl2' 'sdl2_ttf' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('git')
 replaces=('simpmd-svn')
 source=("${pkgname}"::'git+https://github.com/jose1711/simpmd.git' 'simpmd.desktop')
