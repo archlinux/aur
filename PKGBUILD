@@ -5,7 +5,7 @@ DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --user-agent Mozilla --
 
 pkgname=passmark-performancetest-bin
 pkgver=12.0.17696
-pkgrel=1
+pkgrel=2
 pkgdesc="PassMark PerformanceTest Linux - Fast, easy to use, Linux system speed testing and benchmarking."
 arch=('x86_64')
 url="https://www.passmark.com/products/pt_linux/"
@@ -19,7 +19,8 @@ optdepends=('dmidecode: memory module details'
 	'libvdpau: video benchmark hardware decoding'
 	'ocl-icd: OpenCL benchmarks'
 	'pciutils: GPU details fallback')
-options=('!strip' '!debug') 
+options=('!strip' '!debug')
+install="$pkgname.install"
 source=("$pkgname-$pkgver.deb::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.deb"
 	'passmark-performancetest.sh'
 	'passmark-performancetest.tmpfiles'

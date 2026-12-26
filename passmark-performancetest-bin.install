@@ -1,0 +1,14 @@
+post_install() {
+    cat <<'EOF'
+To save Space Battle results, your account must be in the 'users' group.
+If you are not a member, run this command from your account.
+
+    sudo usermod -aG users "$USER"
+
+Then log out and log back in to apply the change.
+EOF
+}
+
+post_upgrade() {
+    post_install
+}
