@@ -1,7 +1,7 @@
 # Maintainer: gaou-piou
 pkgname=gnome-shell-extension-silver-dock-git
 _uuid=silver-dock@simonlinuxcraft.github.io
-pkgver=1.8.r88.g71b8ffe
+pkgver=1.9.r108.g9660fa1
 pkgrel=1
 pkgdesc="A dock for GNOME Shell that can also hold the top bar's menu, clock and tray"
 arch=('any')
