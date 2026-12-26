@@ -1,0 +1,17 @@
+pkgbase = carinasql-bin
+	pkgdesc = Terminal SQL database client for SQLite, PostgreSQL, and MySQL
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/haminh7036/carinasql
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	optdepends = libsecret: OS keyring credential storage
+	provides = carinasql
+	conflicts = carinasql
+	options = !strip
+	options = !debug
+	source = carinasql-0.1.0-linux-x86_64.tar.gz::https://github.com/haminh7036/carinasql/releases/download/v0.1.0/carinasql-0.1.0-linux-x86_64.tar.gz
+	sha256sums = cba10d09248e987761277baac7758dd7c2479418a006b5fd74e3a967ef36e548
+
+pkgname = carinasql-bin
