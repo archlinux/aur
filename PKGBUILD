@@ -2,12 +2,12 @@
 
 pkgname=claude-code-cleaner
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Interactive TUI tool to clean up disk space accumulated by Claude Code (~/.claude/)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/GarrickZ2/claude-code-cleaner"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('52f1edd2ad79534681e648ae1e12d67a1a977e8a9e12bb9d8e76c8cfdb4eca68')
