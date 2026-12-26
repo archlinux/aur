@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast, beautiful TUI for managing and connecting to your SSH hosts"
 
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('6515bc05d3be81f2dbde8a69be2b73309bb97186b85f007564cbca5256b442e8')
-sha256sums_x86_64=('ce5fbe8e5d58709c4447fe8a8ef0c951afc9208800e78df2e19320ee51bcae40')
-sha256sums_aarch64=('8119e7f7dc05e67e779cffc4c635fdd6c28d56d2bf70ea9ebcddf9baa0c1b98a')
+sha256sums=('8a6942003d1bb7c9851bc11cff3ba0bd5e6406e12622fe2e7d8699e7a737182e')
+sha256sums_x86_64=('5a43f13e44afaa266366c632dc718a14b35a74a76eeebc0854fa40576878675b')
+sha256sums_aarch64=('4b836326f680a193b5672eef241daa8db7695a85f4187b4a641ebf7a9b713ef2')
 
 
 package() {
