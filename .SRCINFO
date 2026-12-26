@@ -1,15 +1,15 @@
 pkgbase = rdiskinfo-bin
 	pkgdesc = Cross-protocol Linux S.M.A.R.T. and disk diagnostics viewer
 	pkgver = 0.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/yurinogueira/RDiskInfo
 	install = rdiskinfo-bin.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = fontconfig
-	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libglvnd
 	depends = libxkbcommon
 	depends = polkit

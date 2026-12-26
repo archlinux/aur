@@ -3,16 +3,16 @@
 _pkgname=rdiskinfo
 pkgname=${_pkgname}-bin
 pkgver=0.2.3 # renovate: datasource=github-releases depName=yurinogueira/RDiskInfo
-pkgrel=1
+pkgrel=2
 pkgdesc="Cross-protocol Linux S.M.A.R.T. and disk diagnostics viewer"
 arch=('x86_64')
 url="https://github.com/yurinogueira/RDiskInfo"
 license=('GPL-3.0-or-later')
 depends=(
     'fontconfig'
-    'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
+    'libgcc'
     'libglvnd'
     'libxkbcommon'
     'polkit'
