@@ -2,7 +2,7 @@
 # Maintainer: Gabe Cook <gabe565@gmail.com>
 
 pkgname='yampl-bin'
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Yaml templating via line-comments'
 url='https://github.com/clevyr/yampl'
@@ -12,13 +12,13 @@ provides=('yampl')
 conflicts=('yampl')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/clevyr/yampl/releases/download/v${pkgver}/yampl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('c903e2e555081d3eaedff2e6727149733cd169e7bdd25891a845a68b0b3c579e')
+sha256sums_aarch64=('5a31e951a82fc9195088c1f44d180bdd347a76f0fa8cc77bc46cacc0197cc4ed')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/clevyr/yampl/releases/download/v${pkgver}/yampl_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('09317b4e796dda9fe9bd7f0cb9b47c77945e7284ea09ba1bc554a0ceb9512592')
+sha256sums_armv7h=('0e21cd3d7bf951c8b539dfd7dc1755ab8ab2ba9bdb172a3bd6d721396b58ba81')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/clevyr/yampl/releases/download/v${pkgver}/yampl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('1fe39e7afeaf6f9d06861c0aa4d6d793746cef4e8799669396d6248e508b187b')
+sha256sums_x86_64=('df6c93e521327feb51d624d02b545c1d5c8d001e30b87d14b7f75214ddbd12b1')
 
 package() {
   # bin
