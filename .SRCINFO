@@ -1,6 +1,6 @@
 pkgbase = element-desktop-nightly-bin
 	pkgdesc = All-in-one secure chat app for teams, friends and organisations (nightly .deb build).
-	pkgver = 2026122201
+	pkgver = 2026122601
 	pkgrel = 1
 	url = https://element.io
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = element-desktop-nightly-bin
 	depends = sqlcipher
 	source = element-desktop-nightly.sh
 	sha256sums = eec30e5b0e549f7fa9c9c66fd3edb60bc8e0d9d0a77b79d8659cc06deced588d
-	source_x86_64 = https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_2026122201_amd64.deb
-	sha256sums_x86_64 = 2c305f82a7469d3224a1664e904fb8799b78632259cd2d0cab222a68c93d38e5
-	source_aarch64 = https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_2026122201_arm64.deb
-	sha256sums_aarch64 = 34bd42878fb925826396e87660349522786654c842322c8ad5036f6026e11e6b
+	source_x86_64 = https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_2026122601_amd64.deb
+	sha256sums_x86_64 = 937da582473da50bb084e0df95c9d58acba71956c17764998f9088fb469cc77b
+	source_aarch64 = https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_2026122601_arm64.deb
+	sha256sums_aarch64 = fa7127ebbd1fcafa6a3937f9304099823d9815c848a0591d7152eb15942a8e62
 
 pkgname = element-desktop-nightly-bin
