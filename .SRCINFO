@@ -1,25 +1,27 @@
 pkgbase = lsfg-vk-git
 	pkgdesc = Lossless Scaling Frame Generation on Linux
-	pkgver = 2.0.0.r0.g2333707
-	pkgrel = 1
+	pkgver = 2.1.0.r0.gc75507c
+	pkgrel = 2
 	url = https://lsfg-vk.dev
 	arch = x86_64
 	license = CC-BY-NC-ND-4.0
+	makedepends = libglvnd
 	makedepends = clang
 	makedepends = llvm
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = git
 	makedepends = pkgconf
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = vulkan-icd-loader
-	depends = libglvnd
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = hicolor-icon-theme
-	provides = lsfg-vk=2.0.0.r0.g2333707
+	provides = lsfg-vk=2.1.0.r0.gc75507c
 	conflicts = lsfg-vk
-	source = git+https://git.lsfg-vk.dev/lsfg-vk.git#branch=master
+	source = lsfg-vk::git+https://git.lsfg-vk.dev/lsfg-vk.git#branch=master
 	sha256sums = SKIP
 
 pkgname = lsfg-vk-git

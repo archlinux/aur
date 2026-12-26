@@ -3,21 +3,23 @@
 # Contributor: PancakeTAS <???>
 
 pkgname=lsfg-vk-git
-pkgver=2.0.0.r0.g2333707
-pkgrel=1
+pkgver=2.1.0.r0.gc75507c
+pkgrel=2
 pkgdesc="Lossless Scaling Frame Generation on Linux"
 arch=('x86_64')
 url="https://lsfg-vk.dev"
 license=('CC-BY-NC-ND-4.0')
 depends=(
-	'gcc-libs'
+	'glibc'
+	'libgcc'
+	'libstdc++'
 	'vulkan-icd-loader'
-	'libglvnd'
 	'qt6-base'
 	'qt6-declarative'
 	'hicolor-icon-theme'
 )
 makedepends=(
+	'libglvnd'
 	'clang'
 	'llvm'
 	'cmake'
@@ -27,7 +29,7 @@ makedepends=(
 )
 provides=("${pkgname%-git}=${pkgver}")
 conflicts=("${pkgname%-git}")
-source=('git+https://git.lsfg-vk.dev/lsfg-vk.git#branch=master')
+source=("${pkgname%-git}::git+https://git.lsfg-vk.dev/lsfg-vk.git#branch=master")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -43,7 +45,7 @@ build() {
 	cd "$srcdir/${pkgname%-git}"
 
 	cmake -B build -G Ninja \
-		-DCMAKE_INSTALL_PREFIX="${pkgdir}/usr" \
+		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
 		-DCMAKE_CXX_COMPILER=clang++ \
@@ -58,7 +60,7 @@ build() {
 package() {
 	cd "$srcdir/${pkgname%-git}"
 
-	cmake --install build
+	DESTDIR="$pkgdir" cmake --install build
 
 	install -Dm644 LICENSE.txt \
 		"$pkgdir/usr/share/licenses/$pkgname/LICENSE"
