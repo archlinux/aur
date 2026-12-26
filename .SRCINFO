@@ -1,6 +1,6 @@
 pkgbase = awob-listeners-all
-	pkgdesc = awob listeners: all official listeners (meta-package)
-	pkgver = 0.1.10
+	pkgdesc = All official listeners for awob
+	pkgver = 0.1.11
 	pkgrel = 1
 	url = https://github.com/jmylchreest/awob
 	arch = any

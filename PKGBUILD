@@ -11,9 +11,9 @@
 # listeners follow.
 
 pkgname=awob-listeners-all
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
-pkgdesc="awob listeners: all official listeners (meta-package)"
+pkgdesc='All official listeners for awob'
 arch=('any')
 url="https://github.com/jmylchreest/awob"
 license=('MIT')
