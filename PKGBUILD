@@ -4,7 +4,7 @@ _name=elan-simple
 _upstream_name_caps="Simple-ELAN"
 _upstream_name_low="simple-elan"
 pkgver=1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="A video and audio annotation tool (simplified version)"
 arch=('x86_64')
 url="https://archive.mpi.nl/tla/elan"
@@ -12,10 +12,11 @@ provides=('elan-simple')
 conflicts=('elan-simple')
 depends=(
   'alsa-lib'
+  'ffmpeg4.4'
   'freetype2'
   'glibc'
-  'gcc-libs'
   'java-runtime'
+  'libstdc++'
   'libx11'
   'libxext'
   'libxi'
