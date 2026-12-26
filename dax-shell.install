@@ -1,0 +1,11 @@
+post_install() {
+    grep -qxF '/usr/bin/dax' /etc/shells || echo '/usr/bin/dax' >> /etc/shells
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    sed -i -e '\|^/usr/bin/dax$|d' /etc/shells
+}
