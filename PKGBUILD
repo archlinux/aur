@@ -1,6 +1,6 @@
 # Maintainer: bookshiyi
 pkgname=rundrive-nightly-bin
-pkgver=0.1.0.nightly.20261225.51728306081
+pkgver=0.1.0.nightly.20261226.51899751097
 pkgrel=1
 pkgdesc="RunDrive is a Linux client that works with Microsoft OneDrive."
 arch=('x86_64' 'aarch64')
@@ -12,10 +12,10 @@ optdepends=('xdg-desktop-portal-gtk: portal backend for GNOME'
 provides=('rundrive')
 conflicts=('rundrive')
 options=('!lto')
-source_x86_64=('rundrive-0.1.0-nightly.20261225.51728306081-x86_64-unknown-linux-gnu.tar.gz::https://github.com/bookshiyi/rundrive/releases/download/nightly/rundrive-0.1.0-nightly.20261225.51728306081-x86_64-unknown-linux-gnu.tar.gz')
-source_aarch64=('rundrive-0.1.0-nightly.20261225.51728306081-aarch64-unknown-linux-gnu.tar.gz::https://github.com/bookshiyi/rundrive/releases/download/nightly/rundrive-0.1.0-nightly.20261225.51728306081-aarch64-unknown-linux-gnu.tar.gz')
-sha256sums_x86_64=('f6891457eb5d1375938431cda8940925db7f75720ca6dbc34a659d3958cd9dcf')
-sha256sums_aarch64=('c6eccf82e8a9bf6392dbb24f17f0900995ff0b206878179601bd4ba8956f3ff4')
+source_x86_64=('rundrive-0.1.0-nightly.20261226.51899751097-x86_64-unknown-linux-gnu.tar.gz::https://github.com/bookshiyi/rundrive/releases/download/nightly/rundrive-0.1.0-nightly.20261226.51899751097-x86_64-unknown-linux-gnu.tar.gz')
+source_aarch64=('rundrive-0.1.0-nightly.20261226.51899751097-aarch64-unknown-linux-gnu.tar.gz::https://github.com/bookshiyi/rundrive/releases/download/nightly/rundrive-0.1.0-nightly.20261226.51899751097-aarch64-unknown-linux-gnu.tar.gz')
+sha256sums_x86_64=('f82803e491ac38c89695cc7d774899d6e3e2416bb6775ed247e96a8b98bec473')
+sha256sums_aarch64=('ae9bfaae369a03ccd0233ec848c4391af2195b4856cf50495825d8dc15323d2b')
 
 package() {
   install -Dm755 "$srcdir/rundrive" "$pkgdir/usr/bin/rundrive"
