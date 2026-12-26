@@ -1,7 +1,7 @@
 pkgbase = dxirc-fox
 	pkgdesc = A simple IRC client with FOX toolkit GUI only
-	pkgver = 1.50.0
-	pkgrel = 2
+	pkgver = 1.51.0
+	pkgrel = 1
 	url = https://dxirc.org
 	arch = i686
 	arch = x86_64
@@ -11,9 +11,10 @@ pkgbase = dxirc-fox
 	depends = fox
 	depends = lua
 	depends = openssl
+	depends = dbus
 	conflicts = dxirc
 	conflicts = dxirc-qt
-	source = http://downloads.sourceforge.net/sourceforge/dxirc/dxirc-1.50.0.tar.gz
-	md5sums = b4ac590ad816282d86e4654515ca4b43
+	source = http://downloads.sourceforge.net/sourceforge/dxirc/dxirc-1.51.0.tar.gz
+	md5sums = makepkg --printsrcinfo > .SRCINFO
 
 pkgname = dxirc-fox
