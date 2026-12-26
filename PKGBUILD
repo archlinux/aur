@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cortexdb-bin
-pkgver=2.188.0
+pkgver=2.190.0
 pkgrel=1
 pkgdesc="Local-first AI agent memory with a knowledge graph in one SQLite file"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/liliang
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cortexdb-grpc_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cortexdb-grpc_linux_arm64.tar.gz")
 sha256sums=('d9d06b2de5041e1de210cfbcf4fffcc7ae8bf4e151a1925285105a6794e0cde5')
-sha256sums_x86_64=('dfaa556ca6af651393042b5c8d00160af66cf68c3fd4cdcf7008d5bc3edb0eeb')
-sha256sums_aarch64=('b5439e0b1614c72ad60b6dcd3783b2364b72cda7a6bfa140471a8e420cb35494')
+sha256sums_x86_64=('68f4db8a1b2198cc3a6bafc98b0ef2234e232a7693c12666b10394eba81bdd78')
+sha256sums_aarch64=('2bfe5adbe9d9efddf7216da7aefaf9277eaa5d3f28995d873b97890a7e01904a')
 
 package() {
   install -Dm755 "cortexdb-grpc" "${pkgdir}/usr/bin/cortexdb-grpc"
