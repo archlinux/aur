@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=servonaut
-pkgver=2.37.1
+pkgver=2.38.0
 pkgrel=1
 pkgdesc="Manage AWS, Hetzner, OVH and custom servers from one TUI"
 arch=('any')
@@ -15,7 +15,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 source=("https://files.pythonhosted.org/packages/source/s/servonaut/servonaut-${pkgver}.tar.gz")
-sha256sums=('b307b8a6304b18f44327e93c5e2f19bba5c2fef511e11adf5b773af245a7598c')
+sha256sums=('44fba5b9b691b2804e1d4478e8d97f8023033fb4f4a3f286847f80635f9cf19d')
 
 build() {
   cd "servonaut-${pkgver}"
