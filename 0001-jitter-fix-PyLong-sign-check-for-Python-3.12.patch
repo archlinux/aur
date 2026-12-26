@@ -1,0 +1,38 @@
+diff --git a/miasm/jitter/compat_py23.h b/miasm/jitter/compat_py23.h
+index 6dce781..62b0607 100644
+--- a/miasm/jitter/compat_py23.h
++++ b/miasm/jitter/compat_py23.h
+@@ -5,6 +5,15 @@
+ #include "bn.h"
+ 
+ #if PY_MAJOR_VERSION >= 3
++static inline int miasm_pylong_is_negative(PyObject *py_long)
++{
++	int overflow = 0;
++	long long value = PyLong_AsLongLongAndOverflow(py_long, &overflow);
++	if (overflow != 0)
++		return overflow < 0;
++	return value < 0;
++}
++
+ #define PyGetInt_uint_t(size_type, item, value)				\
+ 	if (PyLong_Check(item)) {					\
+ 		Py_INCREF(item);					\
+@@ -14,7 +23,7 @@
+ 		uint64_t tmp;						\
+ 		int neg = 0;    					\
+ 									\
+-		if (Py_SIZE(py_long) < 0) {				\
++		if (miasm_pylong_is_negative(py_long)) {			\
+ 			neg = 1;					\
+ 			py_long_new = PyObject_CallMethod(py_long, "__neg__", NULL); \
+ 			Py_DECREF(py_long);				\
+@@ -47,7 +56,7 @@
+ 		uint64_t tmp;						\
+ 		int neg = 0;    					\
+ 									\
+-		if (Py_SIZE(py_long) < 0) {				\
++		if (miasm_pylong_is_negative(py_long)) {			\
+ 			neg = 1;					\
+ 			py_long_new = PyObject_CallMethod(py_long, "__neg__", NULL); \
+ 			Py_DECREF(py_long);				\
