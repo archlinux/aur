@@ -2,8 +2,8 @@
 
 pkgname=melon-bin
 _pkgname=melon
-pkgver=1.0.20
-_chromium=159.0.8154.108
+pkgver=1.0.24
+_chromium=159.0.8154.112
 pkgrel=1
 pkgdesc="Chromium-based browser where every project gets its own space, with built-in coding agents"
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::https://updates.melon.surf/repo/apt/pool/main/m/melon/melon_${_chromium}-${pkgver}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb")
-sha256sums_x86_64=('2d8cfb8051b3565149ae6ecb7bcc843d42658e509f7b1a4f6dc59f7c76982297')
+sha256sums_x86_64=('9d007f10f8e7efdb81691c661113099b8933491a21e034715810a98d41aa3e8b')
 
 package() {
   bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xpf - -C "${pkgdir}"
