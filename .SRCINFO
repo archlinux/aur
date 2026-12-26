@@ -1,13 +1,13 @@
 pkgbase = intel-metee-git
 	pkgdesc = Access library for Intel CSME HECI interface (git version)
-	pkgver = 4.0.0.r0.g32f1c55
+	pkgver = 6.2.6.r0.g15e9355
 	pkgrel = 1
 	url = https://github.com/intel/metee/
 	arch = x86_64
 	license = Apache-2.0
-	makedepends = git
 	makedepends = cmake
 	makedepends = doxygen
+	makedepends = git
 	makedepends = graphviz
 	source = git+https://github.com/intel/metee.git
 	sha256sums = SKIP

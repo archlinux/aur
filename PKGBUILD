@@ -2,13 +2,17 @@
 
 pkgbase=intel-metee-git
 pkgname=('intel-metee-git' 'intel-metee-doc-git')
-pkgver=4.0.0.r0.g32f1c55
+pkgver=6.2.6.r0.g15e9355
 pkgrel=1
 pkgdesc='Access library for Intel CSME HECI interface (git version)'
 arch=('x86_64')
 url='https://github.com/intel/metee/'
 license=('Apache-2.0')
-makedepends=('git' 'cmake' 'doxygen' 'graphviz')
+makedepends=(
+    'cmake'
+    'doxygen'
+    'git'
+    'graphviz')
 source=('git+https://github.com/intel/metee.git')
 sha256sums=('SKIP')
 
@@ -17,13 +21,18 @@ pkgver() {
 }
 
 build() {
+    # fix error: "_FORTIFY_SOURCE" redefined [-Werror]
+    # note: upstream forces _FORTIFY_SOURCE=2
+    export CFLAGS="${CFLAGS/-Wp,-D_FORTIFY_SOURCE=?/}"
+    export CXXFLAGS="${CXXFLAGS/-Wp,-D_FORTIFY_SOURCE=?/}"
+    
     cmake -B build -S metee \
         -G 'Unix Makefiles' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
-        -DBUILD_SHARED_LIBS:BOOL='ON' \
         -DBUILD_DOCS:BOOL='ON' \
-        -Wno-dev
+        -DBUILD_SHARED_LIBS:BOOL='ON' \
+        -Wno-author
     cmake --build build
 }
 
