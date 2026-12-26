@@ -2,7 +2,7 @@
 
 _pkgname=foreman
 pkgname=foreman-git
-pkgver=1.6.3.r0.g8728d59
+pkgver=1.7.3.r0.g658424f
 pkgrel=1
 pkgdesc='Toolchain manager for Roblox projects'
 arch=('aarch64' 'i686' 'x86_64')

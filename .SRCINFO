@@ -1,6 +1,6 @@
 pkgbase = foreman-git
 	pkgdesc = Toolchain manager for Roblox projects
-	pkgver = 1.6.3.r0.g8728d59
+	pkgver = 1.7.3.r0.g658424f
 	pkgrel = 1
 	url = https://github.com/Roblox/foreman
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = foreman-git
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	provides = foreman=1.6.3.r0.g8728d59
+	provides = foreman=1.7.3.r0.g658424f
 	conflicts = foreman
 	options = !lto
 	source = foreman::git+https://github.com/Roblox/foreman
