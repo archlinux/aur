@@ -1,6 +1,6 @@
 pkgbase = libretro-ardens-git
 	pkgdesc = Arduboy FX core
-	pkgver = 0.24.17.r0.2376f7d
+	pkgver = 0.25.15.r0.5653e15
 	pkgrel = 1
 	url = https://github.com/tiberiusbrown/Ardens
 	arch = x86_64
@@ -9,9 +9,10 @@ pkgbase = libretro-ardens-git
 	license = MIT
 	makedepends = git
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libretro-core-info
-	provides = libretro-ardens=0.24.17.r0.2376f7d
+	provides = libretro-ardens=0.25.15.r0.5653e15
 	conflicts = libretro-ardens
 	source = libretro-ardens::git+https://github.com/tiberiusbrown/Ardens.git
 	source = git+https://github.com/richgel999/miniz.git

@@ -1,6 +1,6 @@
 # Maintainer: Engdyn <aur cat engdyn dog de>
 pkgname=libretro-ardens-git
-pkgver=0.24.17.r0.2376f7d
+pkgver=0.25.15.r0.5653e15
 pkgrel=1
 pkgdesc="Arduboy FX core"
 arch=(x86_64 i686)
@@ -8,7 +8,8 @@ url="https://github.com/tiberiusbrown/Ardens"
 license=(MIT)
 groups=(libretro)
 depends=(
-	gcc-libs
+	libgcc
+	libstdc++
 	libretro-core-info
 )
 makedepends=(
