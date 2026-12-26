@@ -1,0 +1,23 @@
+pkgbase = python-bddl
+	pkgdesc = Behavior Domain Definition Language for household simulation tasks
+	pkgver = 3.7.0
+	pkgrel = 1
+	url = https://github.com/StanfordVL/BEHAVIOR-1K
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-pandas
+	depends = python-pytest
+	depends = python-numpy
+	depends = python-networkx
+	depends = python-jupytext
+	depends = python-future
+	depends = python-nltk
+	source = python-bddl-ab3f65e8788fe5f6abaf4d78dd8940447a6f79d3.tar.gz::https://github.com/StanfordVL/BEHAVIOR-1K/archive/ab3f65e8788fe5f6abaf4d78dd8940447a6f79d3.tar.gz
+	sha256sums = 5a1326d91189ea8130cdd5e13ba2bb4021ba55f82396fe5aaebd9df44b93abd5
+
+pkgname = python-bddl
