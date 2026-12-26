@@ -1,6 +1,6 @@
 # Maintainer: vxperson <https://github.com/vxperson>
 pkgname=cyanctl
-pkgver=0.4.29
+pkgver=0.4.30
 pkgrel=1
 pkgdesc="Installer and manager for the cyan1de Hyprland + Quickshell desktop"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 makedepends=('git' 'rust')
 options=(!lto)
 source=("git+https://github.com/vxperson/cyan1de.git#tag=v$pkgver")
-sha256sums=('e34d9a8bd35acac0021d69c5f3dae2fae4762bd07b9a01105789d42e482478a9')
+sha256sums=('6254a15d0db767ac6960b3723f6219eb69b09cea6e7a81cee2bc738075884cfc')
 
 build() {
     cd "$srcdir/cyan1de/cli"
