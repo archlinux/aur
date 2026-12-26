@@ -1,6 +1,6 @@
 pkgbase = cerastilo
 	pkgdesc = Scheduler for the Life and Ministry meeting: assignments, letters, export (PySide6)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/pioner14/Cerastilo
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = cerastilo
 	depends = python-docx
 	depends = python-openpyxl
 	depends = hicolor-icon-theme
-	source = cerastilo-0.2.1.tar.gz::https://github.com/pioner14/Cerastilo/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = a5c680ebfdfa5c56bb4b0e1c4c8bd4f825c03488955e6c4c04f7ab555a6098c2
+	source = cerastilo-0.2.2.tar.gz::https://github.com/pioner14/Cerastilo/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = cbee7dd37e7a8578376ad3e73d1f15a8f0785538841009f66a3bb5407f23096b
 
 pkgname = cerastilo

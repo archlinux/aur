@@ -1,6 +1,6 @@
 # Maintainer: pioner14
 pkgname=cerastilo
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Scheduler for the Life and Ministry meeting: assignments, letters, export (PySide6)"
 arch=('any')
@@ -20,7 +20,7 @@ depends=(
   'hicolor-icon-theme'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pioner14/Cerastilo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a5c680ebfdfa5c56bb4b0e1c4c8bd4f825c03488955e6c4c04f7ab555a6098c2')
+sha256sums=('cbee7dd37e7a8578376ad3e73d1f15a8f0785538841009f66a3bb5407f23096b')
 
 package() {
   cd "$srcdir"/*-"$pkgver" || return 1
