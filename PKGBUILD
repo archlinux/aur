@@ -8,14 +8,14 @@
 
 pkgname=xpadneo-dkms
 pkgdesc='Advanced Linux Driver for Xbox One Wireless Gamepad'
-pkgver=0.10.5
+pkgver=0.10.6
 pkgrel=1
 url='https://github.com/atar-axis/xpadneo'
 arch=(any)
 license=('GPL-2.0-only AND GPL-3.0-or-later')
 checkdepends=('dkms' 'fakeroot' 'LINUX-HEADERS')
 source=("xpadneo-v${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('b980c98a92c64dafd459ac98783d2cc2bf4a4af2fef6e72dc89adac0bf304c1c6a1449a40639b4dc75d0ae4733d4d98f6a28d70d992d07053514a04862ddcb25')
+b2sums=('5e89f6ed4e58ff0bcba0ec4874b0f1098f3261f1e43eec67c22c094394b446870cfe5f0327aa183a0209161bb36aee45e2fd1f5ddb803e31ca9be5d2d38637bb')
 
 build() {
   cd "xpadneo-${pkgver}"
@@ -34,7 +34,7 @@ check() {
     return 0
   fi
 
-  local kver=${kernels[0]}
+  local kver="${kernels[0]}"
   kver=$(dirname "${kver}")
   kver=$(basename "${kver}")
   echo "## Checking if hid-xpadneo ${dkms_ver} builds on Linux ${kver}..."
@@ -70,6 +70,6 @@ package() {
 
   # Module source
   cd hid-xpadneo
-  find src/ -type f -not -name '.*' -not -name 'AGENTS.md' \
+  find src/ -type f -not -path '*/.*' -not -name '*.md' \
     -exec install -vD -m644 {} -T "${target_dir}/{}" \;
 }
