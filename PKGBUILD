@@ -26,7 +26,6 @@ depends=(
     "python-cairo"
     "python-click"
     "python-decorator"
-    "python-importlib-metadata"
     "python-networkx"
     "python-numpy"
     "python-pillow"
@@ -37,16 +36,13 @@ depends=(
     "python-typing_extensions"
     "python-watchdog"
     # Aur dependencies
-    "python-audioop-lts"
     "python-av"
     "python-cloup"
-    "python-glcontext"
     "python-isosurfaces"
     "python-manimpango"
     "python-mapbox-earcut"
     "python-moderngl"
     "python-moderngl-window"
-    "python-pydub"
     "python-screeninfo"
     "python-skia-pathops"
     "python-srt"
@@ -54,12 +50,7 @@ depends=(
 )
 makedepends=(
     "python-build"
-    "python-hatchling"
-    "python-installer"
-    "python-poetry-core"
-    "python-setuptools"
     "python-uv-build"
-    "python-wheel"
 )
 optdepends=(
     "ipython: Interactive Python shell"
