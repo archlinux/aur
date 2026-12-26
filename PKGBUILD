@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=soundcraft-nightly-bin
-pkgver=0.21.0.nightly.20261225.51732600223.1.g50ead0331726
+pkgver=0.21.0.nightly.20261226.51903458447.1.ge5b26ca991f2
 pkgrel=1
 pkgdesc="SoundCraft audio editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/soundcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/soundcraft/releases/download/v0.21.0-nightly.20261225.51732600223.1.g50ead0331726/soundcraft-0.21.0-nightly.20261225.51732600223.1.g50ead0331726-linux-x86_64-nightly.tar.gz")
-sha256sums=('91464af1c1a00ff26d226a6924a2aedebddd5e8cd27824d51847341f9f3bee29')
+source=("https://github.com/storytold/soundcraft/releases/download/v0.21.0-nightly.20261226.51903458447.1.ge5b26ca991f2/soundcraft-0.21.0-nightly.20261226.51903458447.1.ge5b26ca991f2-linux-x86_64-nightly.tar.gz")
+sha256sums=('d23c871deaf444422d5a141b874520ca2c190eea0158507575a059f768ead2b6')
 
 package() {
     install -Dm755 "soundcraft" "$pkgdir/usr/bin/soundcraft-nightly"
