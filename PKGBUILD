@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Rust image toolkit for CLI with signed URLs, SSRF protection, and AVIF/WebP/SVG support"
 
-pkgver=0.28.2
+pkgver=0.28.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,11 +30,11 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md" "LICENSE-${pkgver}::${_ghu
 		"${_pkgsrc}-checksums.txt::${_ghurl}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums=('4ba6bf9424eddc869f98100db76e31147c71719aace6e213bc41d62652c68d7e'
+sha256sums=('b13c791219455aea3000130b4d3836bc36f1ce8cc95338dd27c93a86879dfc44'
             '192d385e901927e0e4f6c16540c61525f334a732020f010d04e462fae0f8104d'
-            '4a64c826c234e7cc22a46f38c7a65207565b5e71f7eee0f4f9f9e22fb3497d27')
-sha256sums_x86_64=('51ccf762664297abedea6d3d5e1378956a5c9d88f1dfce1c83d2ac48c8484099')
-sha256sums_aarch64=('57cf81a40bde057c30afb4ead57aca4698e159ad26f4d953d84fdd8c656087e4')
+            '7c6f48aab6279ea70579d3baa1df006f6200e942cd5a337e58b259cf990f8cc5')
+sha256sums_x86_64=('b4b6dad66514e96edeaa9ede97f687bb7e549bbbd23f0f1fabe4834d0212e84b')
+sha256sums_aarch64=('717d9c13c004531a6ed93cb28475ec83cf65fc4efcb9e352afdcff8bdb320e84')
 
 
 verify() {
