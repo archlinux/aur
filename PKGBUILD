@@ -60,9 +60,14 @@ package() {
 
     # Standalone binary; keep it in /usr/lib so resources.bin sits beside it
     mkdir -p "${pkgdir}/usr/lib/${_name}/"
-    mkdir -p "${pkgdir}/usr/bin/"
     cp -ar Plugins/Standalone/. "${pkgdir}/usr/lib/${_name}/"
-    ln -sr "${pkgdir}/usr/lib/${_name}/${_name}" "${pkgdir}/usr/bin/${_name}"
+
+    # The standalone derives its directory from argv[0], so a bare `plugdata`
+    # found via PATH would look in $PWD. Exec it with an absolute path.
+    install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${_name}" <<EOF
+#!/bin/sh
+exec /usr/lib/${_name}/${_name} "\$@"
+EOF
 
     # Each plugin format ships its own resources.bin (~21MB) that it looks up
     # relative to itself. Install one canonical copy and symlink all others to
