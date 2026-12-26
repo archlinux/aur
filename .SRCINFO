@@ -1,6 +1,6 @@
 pkgbase = bindaru-bin
 	pkgdesc = pacman and AUR package store for uQ, with a visible AUR review gate (prebuilt)
-	pkgver = 0.1.33
+	pkgver = 0.1.34
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindaru
 	arch = x86_64
@@ -18,15 +18,15 @@ pkgbase = bindaru-bin
 	optdepends = podman: the container engine distrobox uses
 	optdepends = rpm-tools: read .rpm files
 	optdepends = flatpak: install Flathub equivalents of .deb and .rpm apps
-	provides = bindaru=0.1.33
+	provides = bindaru=0.1.34
 	conflicts = bindaru
 	conflicts = bindle<0.1.47
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
-	noextract = bindaru-0.1.33-1-x86_64.pkg.tar.zst
+	noextract = bindaru-0.1.34-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = bindaru-0.1.33-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.33/bindaru-0.1.33-1-x86_64.pkg.tar.zst
-	sha256sums = 4ec2bc1204d81c7be80bcf8f375e8dacb26828717908f9a23e0250b9434ed919
+	source = bindaru-0.1.34-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.34/bindaru-0.1.34-1-x86_64.pkg.tar.zst
+	sha256sums = dd5f4a354720056c2452f54fbc3391201239d95709f632beb956a139cfb25dca
 
 pkgname = bindaru-bin
