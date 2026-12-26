@@ -1,7 +1,7 @@
 pkgbase = lesma
 	pkgdesc = Simple paste app friendly with browser and command line written in Rust
 	pkgver = 1.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/ogarcia/lesma
 	arch = arm
 	arch = armv6h
@@ -11,7 +11,7 @@ pkgbase = lesma
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = rust
-	depends = gcc-libs
+	depends = libgcc
 	options = !lto
 	backup = etc/lesma.toml
 	source = https://gitlab.com/ogarcia/lesma/-/archive/1.3.2/lesma-1.3.2.tar.bz2

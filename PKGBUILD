@@ -2,12 +2,12 @@
 
 pkgname=lesma
 pkgver=1.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Simple paste app friendly with browser and command line written in Rust'
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url='https://gitlab.com/ogarcia/lesma'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('rust')
 options=('!lto')
 backup=("etc/${pkgname}.toml")
