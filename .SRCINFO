@@ -1,13 +1,13 @@
 pkgbase = pengvin-git
-	pkgdesc = Run an Xbox Series title natively on Linux
+	pkgdesc = Run Grand Theft Auto VI natively on Linux
 	pkgver = 0.3.2.r28.gd3d6687
-	pkgrel = 1
+	pkgrel = 2
 	url = https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = radicle
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = vulkan-icd-loader
 	depends = vulkan-driver

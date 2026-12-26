@@ -3,12 +3,12 @@
 pkgname="pengvin-git"
 _pkgname="pengvin"
 pkgver="0.3.2.r28.gd3d6687"
-pkgrel="1"
-pkgdesc="Run an Xbox Series title natively on Linux"
+pkgrel="2"
+pkgdesc="Run Grand Theft Auto VI natively on Linux"
 arch=("x86_64")
 url="https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b"
 license=("GPL-3.0-or-later")
-depends=("gcc-libs" "glibc"
+depends=("libgcc" "glibc"
          # graphics
          "vulkan-icd-loader" "vulkan-driver" "libglvnd"
          # windowing
