@@ -1,6 +1,6 @@
 pkgbase = powershell-git
 	pkgdesc = A cross-platform automation and configuration tool/framework (git version)
-	pkgver = 7.7.0.preview.5.r34.gfbb4fd5f7b
+	pkgver = 7.7.0.preview.5.r105.g6460b241f9
 	pkgrel = 1
 	url = https://github.com/powershell/powershell
 	install = powershell.install
@@ -11,14 +11,15 @@ pkgbase = powershell-git
 	makedepends = jq
 	makedepends = dotnet-install
 	depends = krb5
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = lttng-ust
 	depends = zlib
 	depends = icu
 	depends = openssl-1.0
 	optdepends = gss-ntlmssp: for NTLM/Negotiate authentication
-	provides = powershell=7.7.0.preview.5.r34.gfbb4fd5f7b
+	provides = powershell=7.7.0.preview.5.r105.g6460b241f9
 	conflicts = powershell
 	options = staticlibs
 	options = !strip

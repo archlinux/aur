@@ -1,28 +1,29 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 # Contributor: Kyle Sferrazza <kyle.sferrazza@gmail.com>
 
-_name='powershell'
+_name=powershell
 pkgname="$_name-git"
-pkgver=7.7.0.preview.5.r34.gfbb4fd5f7b
+pkgver=7.7.0.preview.5.r105.g6460b241f9
 pkgrel=1
 pkgdesc='A cross-platform automation and configuration tool/framework (git version)'
 arch=('x86_64')
 url="https://github.com/$_name/$_name"
 license=('MIT')
-makedepends=(
-  'cmake'
-  'git'
-  'jq'
-  'dotnet-install' # AUR
-)
 depends=(
   'krb5'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glibc'
   'lttng-ust'
   'zlib'
   'icu'
   'openssl-1.0' # AUR
+)
+makedepends=(
+  'cmake'
+  'git'
+  'jq'
+  'dotnet-install' # AUR
 )
 optdepends=(
   'gss-ntlmssp: for NTLM/Negotiate authentication'
@@ -45,8 +46,8 @@ b2sums=(
   'd22f641a07c9fd1eb561a739a5e627c1f57575f64f14ea31cc36d266976a120ed748fe35ae5072e363bf2604b462a4db50ecac8817a84593674b2a62cf4d98f2'
   'd5d55a46d97a4fa827139a78b79f519299250f11cdd6625f7e593708614a20e2c2e70527d6d5d342584c969895c70e279a4bb27550c67d7b0735b11931016d30'
 )
-install=powershell.install
-options=(staticlibs !strip)
+install="$_name.install"
+options=('staticlibs' '!strip')
 
 pkgver() {
   cd "$_name"
