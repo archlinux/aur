@@ -1,0 +1,23 @@
+post_install() {
+  /usr/bin/rootgate-setup enable
+  cat <<'EOF'
+==> rootgate has been configured automatically:
+  - Enabled PAM Allow/Deny consent in /etc/pam.d/polkit-1 and /etc/pam.d/sudo
+    (falls back cleanly to password auth over SSH, TTY, or when the agent is stopped)
+  - Installed 5-minute global sudo timestamp in /etc/sudoers.d/10-rootgate
+  - Enabled rootgate-agent.service globally for graphical-session.target
+
+==> Next steps:
+  - Disable any conflicting Polkit agent (hyprpolkitagent, polkit-kde-agent, polkit-gnome)
+  - Start immediately in your current session:
+      systemctl --user enable --now rootgate-agent.service
+  - Customize styling at ~/.config/rootgate/theme.css
+  - Check or toggle configuration:
+      rootgate-setup status
+      sudo rootgate-setup disable
+EOF
+}
+
+pre_remove() {
+  /usr/bin/rootgate-setup disable
+}

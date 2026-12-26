@@ -1,0 +1,24 @@
+pkgbase = rootgate
+	pkgdesc = Stylizable Windows-UAC-style Polkit and sudo elevation agent for Linux/Wayland
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/cinderflaer/rootgate
+	install = rootgate.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = bash
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = libgcc
+	depends = pam
+	depends = polkit
+	optdepends = sudo: passwordless Allow/Deny Wayland overlay for sudo commands
+	options = !lto
+	source = rootgate-0.1.0.tar.gz::https://github.com/cinderflaer/rootgate/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 86f09cc4e7c25c5a97a595dceea461fce7d1818e2eed0826e047d81f1d99a61d
+
+pkgname = rootgate
