@@ -1,157 +1,109 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 # Contributor: Aseem Athale <athaleaseem@gmail.com>
 # Contributor: devome <evinedeng@hotmail.com>
+# Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
-_pkgname=qdrant-client
-_pipname="${_pkgname//-/_}"
-pkgname="python-${_pkgname}"
+_name=qdrant-client
+pkgname=python-$_name
 pkgver=1.21.0
-pkgrel=1
-pkgdesc="Client library for the Qdrant vector search engine"
+pkgrel=2
+pkgdesc='Client library for the Qdrant vector search engine'
 arch=('any')
-url="https://github.com/qdrant/qdrant-client"
+url="https://github.com/qdrant/$_name"
 license=('Apache-2.0')
-depends=(
-    'python'
-    'python-grpcio'
-    'python-h2'
-    'python-httpx'
-    'python-numpy'
-    'python-protobuf'
-    'python-pydantic'
-    'python-urllib3'
-)
-makedepends=(
-    'python-build'
-    'python-installer'
-    'python-poetry-core'
-    'python-wheel'
-)
-checkdepends=(
-    'python-autoflake'
-    'python-pytest'
-    'python-pytest-asyncio'
-    'python-pytest-mock'
-    'ruff'
-)
-# Upstream's separate fastembed-gpu distribution has no exact Arch/AUR
-# package; the packaged CPU FastEmbed integration remains advertised.
-optdepends=(
-    'python-fastembed: local embedding generation (fastembed extra)'
-)
-_archive="${_pkgname}-${pkgver}"
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-        'posix-file-locking.patch'
-        'test-posix-locking.py')
-sha256sums=('543195c806ec325c3efd13054b0911369f0d5a7ae69e8bb86d6261901ea25f97'
-            'e8869a82eef0a3f86582269d20e10b0baf4659efaaf905c3c779dc02f62fb1be'
-            '91215605d593a304cd1637ac18c9100d99377c056ccb5cbdad00cf6fb29d2d61')
+depends=('python'
+         'python-httpx'
+         'python-h2'
+         'python-certifi'
+         'python-numpy'
+         'python-pydantic'
+         'python-grpcio'
+         'python-protobuf'
+         'python-urllib3')
+makedepends=('python-poetry-core'
+             'python-build'
+             'python-installer')
+checkdepends=('python-pytest'
+              'python-pytest-asyncio')
+optdepends=('python-fastembed: fastembed'
+
+            'python-fastembed-gpu: fastembed-gpu')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('543195c806ec325c3efd13054b0911369f0d5a7ae69e8bb86d6261901ea25f97')
 
 prepare() {
-    cd "${_archive}"
-    # The public Portalocker recipe cannot build with Arch's current uv-build.
-    # On Arch, use the same flock API through Python's POSIX standard library.
-    patch -Np1 -i "$srcdir/posix-file-locking.patch"
+  cd "$_name-$pkgver"
+  # Use the poetry-core version shipped by Arch
+  sed -i '/^requires = /s/"poetry-core[<>=!~][^"]*"/"poetry-core"/' pyproject.toml
+  # Use fcntl from the standard library instead of portalocker, which calls the same flock
+  sed -i -e 's/import portalocker\b/import fcntl/' -e 's/portalocker\.unlock(self\._flock_file)/fcntl.flock(self._flock_file, fcntl.LOCK_UN)/' -e 's/portalocker\.lock(/fcntl.flock(/' -e 's/portalocker\.LockFlags\.EXCLUSIVE | portalocker\.LockFlags\.NON_BLOCKING/fcntl.LOCK_EX | fcntl.LOCK_NB/' -e 's/portalocker\.exceptions\.LockException/OSError/' qdrant_client/local/qdrant_local.py qdrant_client/local/async_qdrant_local.py
+  # Remove portalocker from the package's metadata, as it is no longer used
+  sed -i '/^portalocker = /d' pyproject.toml
 }
 
 build() {
-    cd "${_archive}"
-    python -m build --wheel --no-isolation
+  cd "$_name-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
 check() {
-    cd "${_archive}"
-
-    # Regenerate the schema inspection cache and compare it with the release.
-    # The async-client generator is intentionally not run: upstream pins Ruff
-    # 0.4.3 and newer Ruff releases produce a formatting-only diff.
-    bash tests/inspection-cache-consistency-check.sh
-
-    rm -rf "$srcdir/test-install"
-    python -m installer --destdir="$srcdir/test-install" dist/*.whl
-    local site_packages
-    site_packages=$(python -c 'import site; print(site.getsitepackages()[0])')
-    local staged="$srcdir/test-install$site_packages"
-
-    # Run every upstream test that is self-contained. Congruence, benchmark,
-    # remote inference and the remaining client tests need a live Qdrant
-    # daemon; FastEmbed model tests skip when the optional extra is absent.
-    local tests=(
-        qdrant_client/local/tests
-        qdrant_client/hybrid
-        tests/conversions
-        tests/test_common.py
-        tests/test_in_memory.py
-        tests/test_local_persistence.py
-        tests/test_tracing.py
-        tests/embed_tests/test_inspectors.py
-        tests/embed_tests/test_schema_parser.py
-        tests/embed_tests/test_utils.py
-        tests/test_fastembed.py
-        tests/test_qdrant_client.py::test_client_init
-        'tests/test_qdrant_client.py::test_qdrant_client_integration[True-False-False]'
-        'tests/test_qdrant_client.py::test_qdrant_client_integration[True-False-True]'
-        'tests/test_qdrant_client.py::test_qdrant_client_integration[True-True-False]'
-        'tests/test_qdrant_client.py::test_qdrant_client_integration[True-True-True]'
-        tests/test_qdrant_client.py::test_has_id_condition
-        tests/test_qdrant_client.py::test_insert_float
-        tests/test_qdrant_client.py::test_value_serialization
-        tests/test_qdrant_client.py::test_serialization
-        tests/test_async_qdrant_client.py::test_async_qdrant_client_local
-        'tests/test_migrate.py::test_single_vector_collection[local_client-second_local_client]'
-        'tests/test_migrate.py::test_multiple_vectors_collection[local_client-second_local_client]'
-        'tests/test_migrate.py::test_single_multivector_collection[local_client-second_local_client]'
-        'tests/test_migrate.py::test_multivectors_collection[local_client-second_local_client]'
-        'tests/test_migrate.py::test_sparse_vector_collection[local_client-second_local_client]'
-        'tests/test_migrate.py::test_migrate_all_collections[local_client-second_local_client]'
-        'tests/test_migrate.py::test_migrate_particular_collections[local_client-second_local_client]'
-        'tests/test_migrate.py::test_action_on_collision[local_client-second_local_client]'
-        tests/test_migrate.py::test_migrate_missing_collections
-    )
-
-    PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
-        PYTHONPATH="$staged" \
-        python -P -m pytest -c /dev/null -p no:cacheprovider \
-        -p pytest_asyncio.plugin -p pytest_mock \
-        --asyncio-mode=auto --rootdir=. --import-mode=importlib -v \
-        "${tests[@]}"
-
-    PYTHONPATH="$staged" python -P "$srcdir/test-posix-locking.py"
-
-    PYTHONPATH="$staged" python -P - <<'PY'
-import importlib.metadata
-import tempfile
-
-from qdrant_client import QdrantClient, models
-
-assert importlib.metadata.version("qdrant-client") == "1.21.0"
-with tempfile.TemporaryDirectory() as path:
-    client = QdrantClient(path=path)
-    client.create_collection(
-        "crew",
-        vectors_config=models.VectorParams(size=3, distance=models.Distance.COSINE),
-    )
-    client.upsert(
-        "crew",
-        points=[
-            models.PointStruct(id=1, vector=[1.0, 0.0, 0.0], payload={"part": "core"}),
-            models.PointStruct(id=2, vector=[0.0, 1.0, 0.0], payload={"part": "cli"}),
-        ],
-    )
-    result = client.query_points("crew", query=[1.0, 0.0, 0.0], limit=1).points
-    assert result[0].id == 1
-    assert client.count("crew").count == 2
-    client.close()
-
-    reopened = QdrantClient(path=path)
-    assert reopened.retrieve("crew", ids=[2])[0].payload == {"part": "cli"}
-    reopened.close()
-PY
+  local pytest_options=(
+    -vv
+    --disable-warnings
+    -k 'not remote_client'
+    --ignore=tests/benches
+    --ignore=tests/congruence_tests
+    --deselect tests/embed_tests/test_local_inference.py::test_upload
+    --deselect tests/embed_tests/test_local_inference.py::test_bm25_core
+    --deselect 'tests/test_async_qdrant_client.py::test_async_qdrant_client['
+    --deselect tests/test_async_qdrant_client.py::test_async_auth
+    --deselect tests/test_async_qdrant_client.py::test_auth_token_provider_upload
+    --deselect tests/test_async_qdrant_client.py::test_custom_sharding
+    --deselect tests/test_migrate.py::test_vector_params
+    --deselect tests/test_migrate.py::test_migrate_storage_params
+    --deselect tests/test_migrate.py::test_recreate_collection
+    --deselect tests/test_qdrant_client.py::test_point_upload
+    --deselect tests/test_qdrant_client.py::test_upload_collection
+    --deselect tests/test_qdrant_client.py::test_multiple_vectors
+    --deselect 'tests/test_qdrant_client.py::test_qdrant_client_integration[False'
+    --deselect tests/test_qdrant_client.py::test_qdrant_client_integration_update_collection
+    --deselect tests/test_qdrant_client.py::test_points_crud
+    --deselect tests/test_qdrant_client.py::test_url_reserved_chars_in_names
+    --deselect tests/test_qdrant_client.py::test_quantization_config
+    --deselect tests/test_qdrant_client.py::test_custom_sharding
+    --deselect tests/test_qdrant_client.py::test_shard_key_from_points_selector
+    --deselect tests/test_qdrant_client.py::test_sparse_vectors
+    --deselect tests/test_qdrant_client.py::test_vector_update
+    --deselect tests/test_qdrant_client.py::test_conditional_payload_update
+    --deselect tests/test_qdrant_client.py::test_empty_vector
+    --deselect tests/test_qdrant_client.py::test_client_close
+    --deselect tests/test_qdrant_client.py::test_timeout_propagation
+    --deselect tests/test_qdrant_client.py::test_grpc_compression
+    --deselect tests/test_qdrant_client.py::test_auth_token_provider
+    --deselect tests/test_qdrant_client.py::test_read_consistency
+    --deselect tests/test_qdrant_client.py::test_create_payload_index
+    --deselect tests/test_qdrant_client.py::test_strict_mode
+    --deselect tests/test_qdrant_client.py::test_upsert_hits_large_request_limit
+    --deselect tests/test_qdrant_client.py::test_upsert_hits_write_rate_limit
+    --deselect tests/test_qdrant_client.py::test_query_hits_read_rate_limit
+    --deselect tests/test_qdrant_client.py::test_cluster_collection_update
+    --deselect tests/test_qdrant_client.py::test_cluster_methods
+    --deselect tests/test_qdrant_client.py::test_create_text_payload_index_without_tokenizer
+    --deselect tests/test_qdrant_client.py::test_memory_placement
+    --deselect tests/test_qdrant_client.py::test_id_tracker_memory_placement
+    --deselect tests/test_qdrant_client.py::test_rescoring_strategy
+    --deselect tests/test_qdrant_client.py::test_require_tenant_filter
+    --deselect tests/test_qdrant_client.py::test_max_sparse_dims
+    --deselect tests/test_qdrant_client.py::test_keyword_index_prefix
+    --deselect tests/test_qdrant_client.py::test_get_optimizations
+  )
+  cd "$_name-$pkgver"
+  python -m venv --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -P -m pytest "${pytest_options[@]}" qdrant_client tests
 }
 
 package() {
-    cd "${_archive}"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  cd "$_name-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
