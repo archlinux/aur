@@ -1,7 +1,7 @@
 pkgbase = iso-commander-bin
 	pkgdesc = The Fastest ISO Manager on the Planet, written in C++
 	pkgver = 8.0.129
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/siyia2/iso-commander
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -15,6 +15,6 @@ pkgbase = iso-commander-bin
 	source = isocmd.conf.5::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v8.0.129/man/isocmd.conf.5
 	md5sums = 6a2d71b9417a9ea68def43f7b9b34725
 	md5sums = ad346e18d654e62bdb93e94a9eef3974
-	md5sums = 0d6cc5b9774bff7d17484462ddaf3fcd
+	md5sums = da8b1c10556e9e0f5df0f6433f5b5580
 
 pkgname = iso-commander-bin
