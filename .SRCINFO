@@ -1,14 +1,14 @@
 pkgbase = hddfancontrol
 	pkgdesc = Regulate fan speed according to hard drive temperature
 	pkgver = 2.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/hddfancontrol
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cargo
-	depends = gcc-libs
 	depends = hddtemp
 	depends = hdparm
+	depends = libgcc
 	depends = smartmontools
 	optdepends = sdparm: SAS drive support
 	backup = etc/conf.d/hddfancontrol
