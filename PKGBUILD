@@ -3,7 +3,7 @@
 
 # This PKGBUILD is based on https://aur.archlinux.org/packages/jdtls, thank you
 
-pkgname=lemminx
+pkgname=lemminx-bin
 pkgver=0.40.1
 _jarname="${pkgname}-${pkgver}.jar"
 pkgrel=1
