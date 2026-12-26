@@ -11,15 +11,17 @@ pkgver=0.25.r109.gf439d8f
 pkgrel=1
 pkgdesc='A free hex editor / disk editor for Linux, Windows and MacOSX'
 arch=('i686' 'x86_64')
-url='http://www.wxhexeditor.org'
+#url='http://www.wxhexeditor.org'
+url='https://github.com/eua/wxhexeditor'
 license=('GPL-2.0-only')
-depends=('glibc' 'gcc-libs' 'wxwidgets-common' 'wxwidgets-gtk3')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'wxwidgets-common' 'wxwidgets-gtk3')
 makedepends=('python')
 makedepends+=('git')
 optdepends=('gksu: For root access support'
             'polkit: For root access support')
 provides=("wxhexeditor=${pkgver%%.r*}")
 conflicts=('wxhexeditor')
+options=('!debug')
 _srcdir="${pkgname%-git}"
 source=("${_srcdir}::git+https://github.com/EUA/wxHexEditor.git")
 md5sums=('SKIP')
@@ -30,7 +32,7 @@ prepare() {
 }
 
 pkgver() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
 
   ## stolen from the wiki ##
@@ -39,22 +41,19 @@ pkgver() {
   local _v2="$(git describe --long | sed -e 's/\([^-]*-g\)/r\1/' -e 's/-/./g' -e 's:^v::g')"
   _v2="r${_v2##*.r}"
   printf '%s.%s' "${_v1}" "${_v2}"
-  set +u
 }
 
 build() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   test -x '/usr/bin/wx-config' || echo "${}"
   export CFLAGS="${CFLAGS} -std=gnu17"
   make -s WXCONFIG='/usr/bin/wx-config'
-  set +u
 }
 
 package() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   make -j1 -s install DESTDIR="${pkgdir}" PREFIX='/usr'
-  set +u
 }
 set +u
