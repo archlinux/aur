@@ -25,6 +25,9 @@ sha256sums=('2e4da9c4a9beb4d337bc14449012a0496238525ccd21d4485d601671488c7718'
 
 prepare() {
     cd miniAudicle/src
+    git submodule init
+    # upstream .gitmodules uses an SSH URL for chump, which fails without SSH keys
+    git config submodule.src/chump.url https://github.com/ccrma/chump.git
     git submodule update --init --recursive --depth=1
 }
 
