@@ -2,12 +2,12 @@
 
 pkgname="cre2"
 pkgver=0.3.6
-pkgrel=4
+pkgrel=5
 pkgdesc="C language wrapper for RE2, the regular expressions library from Google"
 arch=("x86_64" "aarch64")
 url="https://github.com/marcomaggi/cre2"
 license=("BSD-3-Clause")
-depends=("gcc-libs" "glibc" "re2")
+depends=("libstdc++" "glibc" "re2")
 makedepends=("autoconf" "autoconf-archive" "automake" "libtool")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('faae21540e7889b811263942726aa1edce6b8d42c37e15d8e211da8a1a3bc43b')
