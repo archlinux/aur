@@ -1,12 +1,12 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=hermes-webui-desktop-appimage
 pkgver=0.7.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Desktop shell for the Hermes Agent web interface (AppImage)"
 arch=('x86_64')
 url="https://github.com/hermes-webui/hermes-desktop-rust"
 license=('MIT')
-depends=('e2fsprogs' 'expat' 'fontconfig' 'freetype2' 'fribidi' 'fuse2' 'gcc-libs' 'gmp'
+depends=('e2fsprogs' 'expat' 'fontconfig' 'freetype2' 'fribidi' 'fuse2' 'libgcc' 'libstdc++' 'gmp'
          'harfbuzz' 'libdrm' 'libglvnd' 'libgpg-error' 'libx11' 'libxcb' 'mesa' 'zlib')
 provides=('hermes-webui-desktop')
 conflicts=('hermes-webui-desktop')
