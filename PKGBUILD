@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A feature-rich TUI client for Discord"
 
-pkgver=2.8.1
+pkgver=2.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('ac34c8fdd30095241972215e1a8f6dc1a15598031126b6dc77a3d0a78c19cd30')
-sha256sums_aarch64=('2984a51d0d9de96ef32072bf753fb183051f01d74c237263207e8f9653cd3c10')
+sha256sums_x86_64=('4f289e62227cf6f4e332bff7cbfa7739d17de5c1f4e70af58ef266322f50567f')
+sha256sums_aarch64=('569e288151f9d914d68b1d52cda876b35208129a8fb9a22b056889a0c057f614')
 
 
 case ${CARCH} in
