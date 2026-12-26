@@ -4,12 +4,12 @@
 
 pkgname=qsampleman
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Browse, inspect and audition audio samples (WAV): format, loops, root key, waveform'
 arch=('x86_64')
 url='https://gitlab.com/rossettidesignsw/musicutility/qsampleman'
 license=('GPL-2.0-or-later')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'qt6-base' 'qt6-multimedia')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-multimedia')
 makedepends=('cmake' 'ninja')
 optdepends=('qt6-svg: sharp application icon in the windows (otherwise 64 px)'
             'audacity: default external sample editor')
