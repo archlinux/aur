@@ -1,7 +1,7 @@
 pkgbase = tarlz
 	pkgdesc = Archiver with multimember lzip compression
 	pkgver = 0.33
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.nongnu.org/lzip/tarlz.html
 	arch = x86_64_v3
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = tarlz
 	arch = aarch64
 	license = GPL-2.0-or-later
 	depends = lzlib
-	depends = gcc-libs
+	depends = libgcc
 	source = https://download.savannah.gnu.org/releases/lzip/tarlz/tarlz-0.33.tar.lz
 	sha512sums = 72b50c80364ee2e475e9a61626bee332fd9fbaef8deda304fa42865141df621dd8893f8d05a9f7098ebe6a74b00d9df3006048696f45edcdb28d03323eab8685
 
