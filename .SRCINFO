@@ -1,12 +1,12 @@
 pkgbase = dbt-core-bin
 	pkgdesc = Tool for data analysts to build analytics the way engineers build applications (Rust engine, prebuilt)
 	pkgver = 2.0.15
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.getdbt.com/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = dbt-core
 	conflicts = dbt-core

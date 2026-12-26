@@ -3,12 +3,12 @@
 pkgname="dbt-core-bin"
 _pkgname="${pkgname%-bin}"
 pkgver=2.0.15
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool for data analysts to build analytics the way engineers build applications (Rust engine, prebuilt)"
 arch=("x86_64" "aarch64")
 url="https://www.getdbt.com/"
 license=("Apache-2.0")
-depends=("gcc-libs" "glibc")
+depends=("libgcc" "glibc")
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=("!strip")
