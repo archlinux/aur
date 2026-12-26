@@ -1,59 +1,34 @@
 pkgname=('phono3py')
-pkgver=4.8.2
+pkgver=4.15.0
 pkgrel=1
 pkgdesc="A simulation package of phonon-phonon interaction related properties"
 arch=('any')
 url="https://github.com/phonopy/phono3py"
-license=('BSD')
+license=('BSD-3-Clause')
 depends=(
-    # "python-phonopy>=2.46.0"
-    # "python-phonopy<2.47"
-    "python-phonopy"
-    "python-scipy"
+    'python-phonopy>=4.15.0'
+    'python-phonopy<4.16.0'
+    'phonors>=0.9.1'
+    'python-scipy'
 )
 makedepends=(
-    python-pip
-    cmake
-    gcc
-    ninja
+    git
+    python-build
+    python-installer
+    'python-setuptools>=77'
+    python-setuptools-scm
 )
 
-
-source=(
-    "git+https://github.com/phonopy/phono3py.git#tag=v${pkgver}"
-    # "lammps.patch"
-)
-sha256sums=(
-    'SKIP'
-    # 'SKIP'
-)
-
-prepare() {
-  cd "$srcdir"/phono3py
-  sed -i 's/cmake\.verbose/build.verbose/g' pyproject.toml
-}
-
+source=("git+https://github.com/phonopy/phono3py.git#tag=v${pkgver}")
+sha256sums=('SKIP')
 
 build() {
-  cd "$srcdir"/phono3py
-  rm -rf dist
-
-  python -m venv _buildenv
-  _buildenv/bin/pip install --upgrade pip
-  _buildenv/bin/pip install \
-    numpy \
-    "scikit-build-core" \
-    "nanobind<2.10.0" \
-    setuptools-scm \
-    build
-
-  _buildenv/bin/python -m build --wheel --no-isolation
+    cd "$srcdir/phono3py"
+    python -m build --wheel --no-isolation --outdir "$srcdir/dist"
 }
 
-
 package() {
-  cd "$srcdir"/phono3py
-  PIP_CONFIG_FILE=/dev/null pip install \
-    --isolated --root="$pkgdir" \
-    --ignore-installed --no-deps dist/*.whl
+    cd "$srcdir/phono3py"
+    python -m installer --destdir="$pkgdir" "$srcdir/dist/phono3py-$pkgver-"*.whl
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
