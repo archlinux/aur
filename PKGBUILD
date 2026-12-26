@@ -1,12 +1,12 @@
 # Maintainer: Benedick Montales <montales.benedick@gmail.com>
 pkgname=vlang-weekly-bin
-pkgver=weekly.2026.08
+pkgver=weekly.2026.50
 pkgrel=1
 pkgdesc='Simple, fast, safe, compiled language for developing maintainable software (weekly build)'
 arch=('x86_64')
 url='https://vlang.io'
 license=('MIT')
-depends=('glibc' 'libx11')
+depends=('glibc' 'libx11' 'sqlite')
 optdepends=(
     'glfw: Needed for graphics support'
     'freetype2: Needed for graphics support'
@@ -16,20 +16,9 @@ conflicts=('vlang' 'vlang-bin' 'vlang-git' 'vlang-nightly-bin')
 provides=('vlang')
 replaces=('vlang-nightly-bin')
 install=vlang-weekly-bin.install
+options=(!debug)
 source=("vlang-weekly-bin::https://github.com/vlang/v/releases/download/${pkgver}/v_linux.zip")
-sha256sums=('9a71226a554a184d7d4dac9898bc5a9a65b496da26ec1ad0d412721b775be789')
-
-pkgver() {
-    # Fetch the latest weekly release tag from GitHub API
-    local latest
-    latest=$(curl -s https://api.github.com/repos/vlang/v/releases | \
-        grep -oP '"tag_name":\s*"weekly\.\K[0-9.]+' | head -n1)
-    if [[ -n "${latest}" ]]; then
-        echo "weekly.${latest}"
-    else
-        echo "${pkgver}"
-    fi
-}
+sha256sums=('4d0a715a2aaf048249138f030771e550102efe4525cb259ef71e5e2c3b7cad29')
 
 prepare() {
     cd "${srcdir}/v"
@@ -63,11 +52,20 @@ package() {
     cp -a cmd "${pkgdir}/usr/lib/vlang/"
     cp -a thirdparty "${pkgdir}/usr/lib/vlang/"
 
+    # thirdparty/tcc ships as 0700, which would hide the bundled tcc from every
+    # user but root. cp -a keeps that mode, so reset it and let `v -cc tcc` keep
+    # working without a system C compiler.
+    chmod -R a+rX "${pkgdir}/usr/lib/vlang/thirdparty/tcc"
+
     # Copy examples to share
     [[ -d examples ]] && cp -a examples "${pkgdir}/usr/share/vlang/"
 
     # Copy v.mod if exists
     [[ -f v.mod ]] && cp v.mod "${pkgdir}/usr/lib/vlang/"
+
+    # GNUmakefile marks the source tree root, which the compiler needs to find
+    # its vlib folder for tools such as v fmt, v test and v new
+    install -Dm644 GNUmakefile "${pkgdir}/usr/lib/vlang/GNUmakefile"
 
     # Create symlink
     ln -s /usr/lib/vlang/v "${pkgdir}/usr/bin/v"

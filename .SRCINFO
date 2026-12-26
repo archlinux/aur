@@ -1,6 +1,6 @@
 pkgbase = vlang-weekly-bin
 	pkgdesc = Simple, fast, safe, compiled language for developing maintainable software (weekly build)
-	pkgver = weekly.2026.08
+	pkgver = weekly.2026.50
 	pkgrel = 1
 	url = https://vlang.io
 	install = vlang-weekly-bin.install
@@ -8,6 +8,7 @@ pkgbase = vlang-weekly-bin
 	license = MIT
 	depends = glibc
 	depends = libx11
+	depends = sqlite
 	optdepends = glfw: Needed for graphics support
 	optdepends = freetype2: Needed for graphics support
 	optdepends = openssl: Needed for http support
@@ -17,7 +18,8 @@ pkgbase = vlang-weekly-bin
 	conflicts = vlang-git
 	conflicts = vlang-nightly-bin
 	replaces = vlang-nightly-bin
-	source = vlang-weekly-bin::https://github.com/vlang/v/releases/download/weekly.2026.08/v_linux.zip
-	sha256sums = 9a71226a554a184d7d4dac9898bc5a9a65b496da26ec1ad0d412721b775be789
+	options = !debug
+	source = vlang-weekly-bin::https://github.com/vlang/v/releases/download/weekly.2026.50/v_linux.zip
+	sha256sums = 4d0a715a2aaf048249138f030771e550102efe4525cb259ef71e5e2c3b7cad29
 
 pkgname = vlang-weekly-bin
