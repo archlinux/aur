@@ -1,6 +1,6 @@
 pkgbase = shutr-git
 	pkgdesc = Fast screenshot tool for Hyprland
-	pkgver = 1.1.0.r0.gc9bb768
+	pkgver = 1.2.0.r0.g238b6c7
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/shutr
 	arch = x86_64
