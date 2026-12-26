@@ -5,12 +5,12 @@
 # to the PKGBUILD file.
 pkgname=rcu-bin
 pkgver=4.0.34
-pkgrel=2
+pkgrel=3
 pkgdesc="reMarkable Connection Utility (RCU)"
 arch=('x86_64')
 url="http://www.davisr.me/projects/rcu/"
 license=('AGPL3')
-depends=('gcc-libs' 'zlib')
+depends=('zlib')
 source=(
     "local://rcu-${pkgver}-archlinux.tar.gz"
     "rcu.desktop"
