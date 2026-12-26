@@ -3,7 +3,7 @@
 
 pkgname=upmix-core-bin
 pkgver=2.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Stereo to 5.1 upmixer: Electron GUI (liquid glass, Material You) + CLI/TUI, HTDemucs (prebuilt)"
 arch=('x86_64')
 url="https://github.com/gensui-fuga/upmix-core"
@@ -90,6 +90,9 @@ package() {
   # Electron 2.x 新界面：装到 /opt/upmix-desktop；upmix-gui 和 upmix-desktop 都指向它
   install -d "$pkgdir/opt/upmix-desktop"
   cp -a Upmix-linux-x64/. "$pkgdir/opt/upmix-desktop/"
+  # tar 里 Upmix-linux-x64 目录权限是 700，cp -a 会把 dest 也设成 700（普通用户进不去）
+  chmod 755 "$pkgdir/opt/upmix-desktop"
+  chmod -R a+rX "$pkgdir/opt/upmix-desktop"
   chmod 755 "$pkgdir/opt/upmix-desktop/Upmix"
   ln -s /opt/upmix-desktop/Upmix "$pkgdir/usr/bin/upmix-gui"
   ln -s /opt/upmix-desktop/Upmix "$pkgdir/usr/bin/upmix-desktop"
