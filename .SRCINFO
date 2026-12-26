@@ -1,7 +1,7 @@
 pkgbase = qymcad-bin
 	pkgdesc = Parametric associative B-rep CAD/CAM
-	pkgver = 0.1.0.dev.20261001
-	pkgrel = 2
+	pkgver = 0.2.1.dev.20261226
+	pkgrel = 1
 	url = https://github.com/QymIs-Tech/QymCAD
 	install = qymcad-bin.install
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = qymcad-bin
 	optdepends = vulkan-icd-loader: hardware acceleration through Vulkan
 	provides = qymcad
 	conflicts = qymcad
-	noextract = qymcad-0.1.0-dev.20261001-x86_64.AppImage
+	noextract = qymcad-0.2.1-dev.20261226-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = qymcad-0.1.0-dev.20261001-x86_64.AppImage::https://github.com/QymIs-Tech/QymCAD/releases/download/v0.1.0-dev.20261001/qymcad-0.1.0-dev.20261001-x86_64.AppImage
-	sha256sums = 63709f7ab9d38ea3bc082babf6c93de53c714a9ee2c6894e9349132e0a62c2d3
+	source = qymcad-0.2.1-dev.20261226-x86_64.AppImage::https://github.com/QymIs-Tech/QymCAD/releases/download/v0.2.1-dev.20261226/qymcad-0.2.1-dev.20261226-x86_64.AppImage
+	sha256sums = a91bd64fd2be1d276af0ad38aab4379b7c5f74a14a9e761a6804907361678035
 
 pkgname = qymcad-bin

@@ -16,9 +16,9 @@ pkgname=qymcad-bin
 # THE VERSION IS WRITTEN TWICE ON PURPOSE. `pkgver` may not contain a hyphen (pacman reads a hyphen as the
 # boundary before pkgrel), while the release is named with one. `_relver` is the name the file really has
 # on the release page; a guard keeps the two from drifting.
-pkgver=0.1.0.dev.20261001
-_relver=0.1.0-dev.20261001
-pkgrel=2
+pkgver=0.2.1.dev.20261226
+_relver=0.2.1-dev.20261226
+pkgrel=1
 pkgdesc="Parametric associative B-rep CAD/CAM"
 arch=('x86_64')
 url="https://github.com/QymIs-Tech/QymCAD"
@@ -35,7 +35,7 @@ options=('!strip' '!debug')
 install=qymcad-bin.install
 source=("qymcad-${_relver}-${CARCH}.AppImage::${url}/releases/download/v${_relver}/qymcad-${_relver}-${CARCH}.AppImage")
 noextract=("qymcad-${_relver}-${CARCH}.AppImage")
-sha256sums=('63709f7ab9d38ea3bc082babf6c93de53c714a9ee2c6894e9349132e0a62c2d3')
+sha256sums=('a91bd64fd2be1d276af0ad38aab4379b7c5f74a14a9e761a6804907361678035')
 
 prepare() {
     cd "$srcdir"
