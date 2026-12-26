@@ -1,4 +1,4 @@
-# Maintainer: uwuclxdy <uwuclxdy@pm.me>
+# Maintainer: uwuclxdy <37777261+uwuclxdy@users.noreply.github.com>
 
 pkgname=piebald-bin
 pkgver=0.10.0
