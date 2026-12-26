@@ -1,7 +1,7 @@
 # Maintainer: TheUnknownThing <TheUnknownThing@users.noreply.github.com>
 
 pkgname=pcl-me-bin
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='Cross-platform Minecraft launcher based on Plain Craft Launcher'
 arch=('x86_64' 'aarch64')
@@ -40,8 +40,8 @@ sha256sums=(
   'b2453943f212fea43f88e8831dc0d9ce56e41ef3e0ada674ae41566b8f0660e5'
   '15c72598c29e2646a8d3c900d53d7e5eb6926fc033373b725e8537245de98f0a'
 )
-sha256sums_x86_64=('b287339bf4eb27ff7f3d03621f522920a7926f5d3d188cde5f5876ff410257e3')
-sha256sums_aarch64=('cf4804fdb3cf5afe5309e9593d17a988d57b9977f3eb19b35d3bfb3938de23a2')
+sha256sums_x86_64=('a012fbaafd28403e456bbbdafed3ad202ac9cef01969e73cf689b54807b12a9f')
+sha256sums_aarch64=('549206ff7fce99dc000df605f21f25ca1001ddc0d27517e242a7484a54babd2e')
 
 package() {
   install -Dm755 "${srcdir}/PCL-ME" "${pkgdir}/usr/bin/pcl-me"
