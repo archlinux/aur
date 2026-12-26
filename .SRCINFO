@@ -1,0 +1,16 @@
+pkgbase = naskh
+	pkgdesc = Correct Arabic text out of PDF files, even when the file records the wrong letters
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/bilarabiya/naskh
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !debug
+	options = !lto
+	source = naskh-0.2.2.tar.gz::https://github.com/bilarabiya/naskh/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = c3f20d073c7f6fb9449618427a8079bad7ead6477e70a842842628ec65936efb
+
+pkgname = naskh
