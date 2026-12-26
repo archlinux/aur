@@ -1,7 +1,7 @@
 pkgbase = pengvin-git
 	pkgdesc = Run Grand Theft Auto VI natively on Linux
-	pkgver = 0.3.2.r28.gd3d6687
-	pkgrel = 2
+	pkgver = 0.3.3.r30.g868b0c8
+	pkgrel = 1
 	url = https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b
 	arch = x86_64
 	license = GPL-3.0-or-later

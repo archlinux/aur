@@ -2,8 +2,8 @@
 
 pkgname="pengvin-git"
 _pkgname="pengvin"
-pkgver="0.3.2.r28.gd3d6687"
-pkgrel="2"
+pkgver="0.3.3.r30.g868b0c8"
+pkgrel="1"
 pkgdesc="Run Grand Theft Auto VI natively on Linux"
 arch=("x86_64")
 url="https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b"
@@ -52,7 +52,7 @@ b2sums=("SKIP"
 # pinned like in install.sh: repository, release signer, first accepted main release
 _rid="z2K8fticzSEZb5PF9YDFk2GHY3V3b"
 _delegate="z6MkkqggdCL9gzKmDcrEYVjT4NW5TbB8E6jmkrnW34sj9oih"
-_stable_base="789ee140fe5e85ee299466309e2036eb356c01b4"
+_stable_base="7bf05fe29c859a3594d4ae17f5a37a956298c413"
 
 pkgver() {
   cd "${_pkgname}"
@@ -88,15 +88,11 @@ build() {
   export RUSTFLAGS="-C target-cpu=native ${RUSTFLAGS}"
   # like install.sh, skip the slint interpreter
   cargo build --release --frozen -p "${_pkgname}" --no-default-features --features "launcher"
-  # root helper, upstream builds it without target-cpu=native
-  RUSTFLAGS="${RUSTFLAGS#-C target-cpu=native }" cargo build --release --frozen -p "${_pkgname}-priority" --target "${CARCH}-unknown-linux-gnu"
 }
 
 package() {
   # binary
   install -D -m "755" "${srcdir}/${_pkgname}/target/release/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
-  # pengvin looks for it next to its own binary and installs it via pkexec
-  install -D -m "755" "${srcdir}/${_pkgname}/target/${CARCH}-unknown-linux-gnu/release/${_pkgname}-priority" "${pkgdir}/usr/bin/${_pkgname}-priority"
   # desktop entries and icons
   install -D -m "644" "${srcdir}/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
   install -D -m "644" "${srcdir}/${_pkgname}-title.desktop" "${pkgdir}/usr/share/applications/${_pkgname}-title.desktop"
