@@ -1,6 +1,6 @@
 pkgbase = krema
 	pkgdesc = A lightweight dock for KDE Plasma 6 — spiritual successor to Latte Dock
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://krema.bhyoo.com/
 	arch = x86_64
@@ -23,6 +23,7 @@ pkgbase = krema
 	depends = ki18n>=6.0
 	depends = kglobalaccel>=6.0
 	depends = kcolorscheme>=6.0
+	depends = kguiaddons>=6.0
 	depends = kiconthemes>=6.0
 	depends = kcrash>=6.0
 	depends = kxmlgui>=6.0
@@ -35,9 +36,10 @@ pkgbase = krema
 	depends = plasma-workspace
 	depends = kpipewire
 	depends = pipewire
+	depends = pulseaudio-qt
 	depends = wayland>=1.22
-	source = krema-0.14.0.tar.gz::https://github.com/isac322/krema/releases/download/v0.14.0/krema-0.14.0.tar.gz
-	sha256sums = 8f80cd611cf045ae84003eb6fe80d12831aba6f6a0f7d9dba0f4a893f99a7f63
+	source = krema-0.15.0.tar.gz::https://github.com/isac322/krema/releases/download/v0.15.0/krema-0.15.0.tar.gz
+	sha256sums = 95de089d1b5eb21982f86a43f2c7a8030c6b3021dc2cecc9409fc4f14f15d5b0
 
 pkgname = krema
 	depends = qt6-declarative>=6.8
@@ -50,6 +52,7 @@ pkgname = krema
 	depends = ki18n>=6.0
 	depends = kglobalaccel>=6.0
 	depends = kcolorscheme>=6.0
+	depends = kguiaddons>=6.0
 	depends = kiconthemes>=6.0
 	depends = kcrash>=6.0
 	depends = kxmlgui>=6.0
@@ -62,6 +65,7 @@ pkgname = krema
 	depends = plasma-workspace
 	depends = kpipewire
 	depends = pipewire
+	depends = pulseaudio-qt
 	depends = wayland>=1.22
 	depends = qt6-base>=.
 	depends = qt6-base<.1
