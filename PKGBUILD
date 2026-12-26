@@ -2,12 +2,12 @@
 
 pkgname=bochs-gdb-stub
 pkgver=3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A portable x86 PC emulation software package with gdbstub"
 arch=('x86_64' 'aarch64')
 url="http://bochs.sourceforge.net/"
 license=('LGPL')
-depends=('gcc-libs' 'libxrandr' 'libxpm' 'gtk2')
+depends=('libgcc' 'libstdc++' 'libxrandr' 'libxpm' 'gtk2')
 replaces=("bochs-gdb")
 conflicts=("bochs-gdb")
 source=("http://downloads.sourceforge.net/sourceforge/bochs/bochs-$pkgver.tar.gz")

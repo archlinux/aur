@@ -1,12 +1,13 @@
 pkgbase = bochs-gdb-stub
 	pkgdesc = A portable x86 PC emulation software package with gdbstub
 	pkgver = 3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = http://bochs.sourceforge.net/
 	arch = x86_64
 	arch = aarch64
 	license = LGPL
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libxrandr
 	depends = libxpm
 	depends = gtk2
