@@ -1,6 +1,6 @@
 pkgbase = python-arc4
 	pkgdesc = A small and insanely fast ARCFOUR (RC4) cipher implementation for Python
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/manicmaniac/arc4
 	arch = aarch64
@@ -8,6 +8,7 @@ pkgbase = python-arc4
 	arch = i686
 	arch = x86_64
 	license = MIT
+	checkdepends = python-pytest
 	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
@@ -15,7 +16,7 @@ pkgbase = python-arc4
 	makedepends = python-setuptools
 	depends = glibc
 	depends = python>=3.11
-	source = git+https://github.com/manicmaniac/arc4#tag=0.6.0
-	b2sums = 15d9ff8420038eefc526cd71d4d1e551e8cdf3e3578190c803e5ee073f32cef19ad3f53af3d5c7fc00ef2847f58354af09df43aaf8f7eac9232ba2a416de28a5
+	source = git+https://github.com/manicmaniac/arc4#tag=0.6.1
+	b2sums = f2831de46f9f770f210fd1da86a201ec02b44d97aec80a165b5abbbc23ece6354bbd9b76c4e118f41d57834b5df5eb95b86ad7699bc90d487031c869dc76414a
 
 pkgname = python-arc4
