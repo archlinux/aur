@@ -2,7 +2,7 @@
 
 pkgname=tvpaint-professional
 pkgver=12.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="2D bitmap animation software, professional edition"
 url="https://www.tvpaint.com/"
 arch=(x86_64)
@@ -61,12 +61,21 @@ package() {
   # Upstream marks all data files as executable
   find "$pkgdir/usr/share" -path "*/tvpaint-developpement" -prune -o -type f -exec chmod 644 {} +
 
-  # The upstream postinst creates these links
-  local d=/usr/share/tvpaint-developpement/$_app
-  install -d "$pkgdir/usr/bin"
-  ln -s $d/$_app "$pkgdir/usr/bin/$_app"
-  ln -s $d/tvp-thumbnailer "$pkgdir/usr/bin/tvp-thumbnailer"
-  ln -s $d/tvpconverter-gui "$pkgdir/usr/bin/tvpconverter-desktop"
+  # The upstream postinst links these commands, but the binaries find
+  # libraries and data from the work directory, so use scripts instead
+  local f
+  for f in $_app tvp-thumbnailer tvpconverter-gui:tvpconverter-desktop; do
+    install -Dm755 /dev/stdin "$pkgdir/usr/bin/${f#*:}" <<EOF
+#!/bin/sh
+# Make path arguments absolute, because the work directory changes
+for a; do
+  shift
+  [ -e "\$a" ] && a=\$(realpath -- "\$a")
+  set -- "\$@" "\$a"
+done
+cd /usr/share/tvpaint-developpement/$_app && exec ./${f%%:*} "\$@"
+EOF
+  done
 
   install -Dm644 EULA-* -t "$pkgdir/usr/share/licenses/$pkgname"
 }

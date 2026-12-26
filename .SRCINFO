@@ -1,7 +1,7 @@
 pkgbase = tvpaint-professional
 	pkgdesc = 2D bitmap animation software, professional edition
 	pkgver = 12.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.tvpaint.com/
 	arch = x86_64
 	license = LicenseRef-TVPaint
