@@ -39,7 +39,7 @@ _opt_altcommand=0
 
 _pkgname='dosemu2'
 pkgname="${_pkgname}-git"
-pkgver=2.2.0pre9.2.r3391.g7e7f3da95
+pkgver=2.2.0pre9.2.r3453.g1484ba27a
 pkgrel=1
 _pkgver="${pkgver%%[a-z]*}"
 pkgdesc='Virtual machine that allows you to run DOS programs under Linux'
@@ -48,8 +48,8 @@ arch=('i686' 'x86_64')
 url='https://github.com/dosemu2/dosemu2'
 license=('GPL-2.0-only')
 depends=('glibc' 'alsa-lib' 'libsearpc')
-depends+=('gcc-libs' 'glib2' 'bash' 'libb64' 'libieee1284' 'libslirp' 'fontconfig' 'acl' 'json-c' 'libx11' 'jansson' 'readline' 'libcap' 'libxext' 'dj64')
-depends+=('sdl2_ttf' 'libseccomp')
+depends+=('glib2' 'bash' 'libb64' 'libieee1284' 'libslirp' 'fontconfig' 'acl' 'json-c' 'libx11' 'jansson' 'readline' 'libcap' 'libxext' 'dj64' 'djdev64-git')
+depends+=('libseccomp')
 if [ "${_opt_Debug}" -ne 0 ]; then
   depends+=('gdb' 'binutils' 'sudo')
 fi
@@ -63,7 +63,8 @@ optdepends=(
   'libao: audio output'
   'gpm: mouse support in console'
   'slang: console display'
-  'sdl2: graphical display'
+  'sdl3: graphical display'
+  'sdl3_ttf: graphical display'
   'fluidsynth: MIDI support'
   'soundfont-fluid: or other SoundFont for MIDI support' # ERROR: Your fluidsynth is too old and soundfonts not found
   #'vde2-dosemu2: networking support' # https://github.com/dosemu2/dosemu2/issues/327
@@ -89,7 +90,7 @@ backup=(
 # 'etc/dosemu/dosemu.users'
 # 'etc/dosemu/global.conf'
 )
-options=('!strip' '!buildflags' '!lto')
+options=('!strip' '!buildflags' '!lto' '!debug')
 _github='stsp/dosemu2'
 _verwatch=("https://github.com/${_github}/releases.atom" "\s\+<title>${_pkgname}-\([^<]\+\)</title>" 'f')
 _freedos='none'
