@@ -1,7 +1,7 @@
 pkgbase = ros2-jazzy-pal_statistics
 	pkgdesc = Statistics messages and utilities for ROS 2 Jazzy
 	pkgver = 2.8.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pal-robotics/pal_statistics
 	arch = x86_64
 	license = MIT
@@ -13,9 +13,12 @@ pkgbase = ros2-jazzy-pal_statistics
 
 pkgname = ros2-jazzy-pal_statistics_msgs
 	depends = ros2-jazzy
+	depends = libgcc
+	depends = libstdc++
 
 pkgname = ros2-jazzy-pal_statistics
 	depends = ros2-jazzy
 	depends = ros2-jazzy-pal_statistics_msgs
 	depends = boost
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
