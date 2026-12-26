@@ -1,0 +1,14 @@
+/*.pkg.tar.zst
+/*.deb
+/data.tar.xz
+/control.tar.xz
+/pkg
+/src
+/__pycache__/
+/makepkg.log
+/patch-report.txt
+/*.kate-swp
+/*slop*
+/*蔡英文色图*
+/*TsaiPorn*
+/README-AgentGenerated.md
