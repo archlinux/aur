@@ -2,7 +2,7 @@
 # Maintainer: Bink
 pkgname=atomicwallet
 pkgver=2.106.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Crypto wallet for buying, staking and swapping over 1000+ coins and tokens."
 arch=('x86_64')
 url="https://atomicwallet.io"
@@ -14,12 +14,12 @@ depends=(
   cairo
   dbus
   expat
-  gcc-libs
   glib2
   glibc
   gtk3
   hicolor-icon-theme
   libcups
+  libgcc
   libx11
   libxcb
   libxcomposite
