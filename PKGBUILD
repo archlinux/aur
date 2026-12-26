@@ -9,7 +9,8 @@ arch=('x86_64')
 url="https://github.com/hleroy/kation"
 license=('GPL-2.0-or-later' 'MIT' 'LGPL-3.0-or-later')
 depends=(
-    'gcc-libs'
+    'libgcc'
+    'libstdc++'
     'glibc'
     'hicolor-icon-theme'
     'qt6-base'
