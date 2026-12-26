@@ -39,9 +39,9 @@ b2sums=('SKIP'
         'e65a411abf594ca0c198dd8c329cdedfdfa79349e2149251d5c318249e4f21af1e402cf8831415714ed801c24dcf09d654f072038488097805173e37cc722f36')
 
 pkgver() {
-  cd Compressonator
-  # shellcheck disable=SC2312 # will render pkgver invalid on fail
-  git describe --long --tags | sed 's/^V//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  local tag
+  tag=$(git -C Compressonator describe --long --tags)
+  printf '%s' "${tag}" | sed 's/^V//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
@@ -77,7 +77,7 @@ package() {
     -T "${pkgdir}/usr/bin/compressonatorcli"
 
   install -vd "${pkgdir}/usr/share/doc"
-  cp -v -ar docs/html -T "${pkgdir}/usr/share/doc/compressonator"
+  cp -va docs/html -T "${pkgdir}/usr/share/doc/compressonator"
 
   install -vD -t "${pkgdir}/usr/share/compressonator/images/" \
     -m644 Compressonator/runtime/images/*
