@@ -15,7 +15,7 @@ depends=(
   json-glib
   gtk3
   gdk-pixbuf2
-  appmenu-gtk-module
+  appmenu-glib-translator
 )
 makedepends=(
   meson

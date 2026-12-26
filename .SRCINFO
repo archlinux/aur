@@ -15,7 +15,7 @@ pkgbase = libastal-tray-git
 	depends = json-glib
 	depends = gtk3
 	depends = gdk-pixbuf2
-	depends = appmenu-gtk-module
+	depends = appmenu-glib-translator
 	provides = astal-tray
 	provides = libastal-tray
 	provides = libastal-tray.so=0-64
