@@ -1,15 +1,18 @@
 # Maintainer: Hai Zhang <dreaming.in.code.zh@gmail.com>
 
+# Finding dependencies:
+# (export LANG=C && comm -23 <(find /opt/android-sdk/emulator/ -type f -executable | xargs readelf -d 2>/dev/null | grep -oP '(?<=Shared library: \[).*(?=\])' | sort | uniq) <(find /opt/android-sdk/emulator/ -type f -name '*.so*' -printf '%f\n' | sort | uniq) | (cd /lib/ && xargs pacman -Qo) | cut -d' ' -f5 | sort | uniq)
+
 pkgname=android-emulator
 pkgver=37.3.10
-pkgrel=1
+pkgrel=2
 pkgdesc='Google Android Emulator'
 arch=('x86_64')
 url='https://developer.android.com/studio/releases/emulator.html'
 license=('custom')
-depends=('dbus' 'expat' 'gcc-libs' 'glibc' 'libbsd' 'libice' 'libpng'
-         'libpulse' 'libsm' 'libtiff' 'libx11' 'libxcb' 'libxext'
-         'libxi' 'libxkbfile' 'nspr' 'nss' 'util-linux-libs' 'zlib')
+depends=('dbus' 'expat' 'glibc' 'libbsd' 'libdrm' 'libgcc' 'libice' 'libpng'
+         'libpulse' 'libsm' 'libtiff' 'libx11' 'libxcb' 'libxext' 'libxi'
+         'libxkbfile' 'nspr' 'nss' 'util-linux-libs' 'zlib')
 options=('!strip' '!debug')
 install="${pkgname}.install"
 source=('https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip'
