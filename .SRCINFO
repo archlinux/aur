@@ -1,8 +1,8 @@
 pkgbase = lfc
 	pkgdesc = A multi-platform proxy client based on the Concord core with LazyCat network support
 	pkgver = 0.9.7
-	pkgrel = 3
-	url = https://github.com/xxnuo/FlClash
+	pkgrel = 4
+	url = https://github.com/xxnuo/lfc
 	install = lfc.install
 	arch = x86_64
 	arch = aarch64
@@ -24,9 +24,9 @@ pkgbase = lfc
 	optdepends = polkit: for installing the privileged TUN helper service
 	options = !strip
 	options = !debug
-	source_x86_64 = lfc-0.9.7-2-linux-amd64.rpm::https://github.com/xxnuo/FlClash/releases/download/v0.9.7-2/lfc-0.9.7-2-linux-amd64.rpm
+	source_x86_64 = lfc-0.9.7-2-linux-amd64.rpm::https://github.com/xxnuo/lfc/releases/download/v0.9.7-2/lfc-0.9.7-2-linux-amd64.rpm
 	sha256sums_x86_64 = d4f5d268429e3b1f273e73a5c05dd48f94ac9f490318f01387c38a185374f39c
-	source_aarch64 = lfc-0.9.7-2-linux-arm64.rpm::https://github.com/xxnuo/FlClash/releases/download/v0.9.7-2/lfc-0.9.7-2-linux-arm64.rpm
+	source_aarch64 = lfc-0.9.7-2-linux-arm64.rpm::https://github.com/xxnuo/lfc/releases/download/v0.9.7-2/lfc-0.9.7-2-linux-arm64.rpm
 	sha256sums_aarch64 = 273eb7fe9b3face7beaf97b1c109bc47bcfaf94f4e328e44561c68af83c983ac
 
 pkgname = lfc

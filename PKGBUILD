@@ -2,11 +2,11 @@
 
 pkgname=lfc
 pkgver=0.9.7
-pkgrel=3
+pkgrel=4
 _tag=0.9.7-2
 pkgdesc='A multi-platform proxy client based on the Concord core with LazyCat network support'
 arch=('x86_64' 'aarch64')
-url='https://github.com/xxnuo/FlClash'
+url='https://github.com/xxnuo/lfc'
 license=('GPL-3.0-or-later')
 depends=(
   'at-spi2-core'
