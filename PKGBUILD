@@ -3,7 +3,7 @@
 pkgbase=rucio
 pkgname=('rucio' 'rucio-daemon' 'rucio-cli' 'rucio-bootstrap')
 pkgver=0.50.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Decentralized peer-to-peer file sharing over libp2p, with eMule/Kad2 compatibility'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ogarcia/rucio'
@@ -46,7 +46,7 @@ build() {
 
 package_rucio() {
   pkgdesc='Decentralized P2P file sharing - complete client (daemon + CLI + web panel + eMule)'
-  depends=('gcc-libs')
+  depends=('libgcc')
   provides=('ruciod')
   conflicts=('rucio-daemon')
 
@@ -67,6 +67,7 @@ package_rucio() {
 
 package_rucio-daemon() {
   pkgdesc='Decentralized P2P file sharing - stand alone daemon'
+  depends=('libgcc')
   optdepends=('nginx: serve via reverse-proxy')
   provides=('ruciod')
   conflicts=('rucio')
@@ -83,7 +84,7 @@ package_rucio-daemon() {
 
 package_rucio-cli() {
   pkgdesc='Decentralized P2P file sharing - standalone command-line client'
-  depends=('gcc-libs')
+  depends=('libgcc')
 
   cd "${pkgbase}-${pkgver}"
 
@@ -93,7 +94,7 @@ package_rucio-cli() {
 
 package_rucio-bootstrap() {
   pkgdesc='Decentralized P2P file sharing - DHT bootstrap node'
-  depends=('gcc-libs')
+  depends=('libgcc')
 
   cd "${pkgbase}-${pkgver}"
 
