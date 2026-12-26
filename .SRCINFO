@@ -1,6 +1,6 @@
 pkgbase = unsloth-llama.cpp-rocm-git
 	pkgdesc = Unsloth's llama.cpp fork with ROCm/HIP backend (host-native GPU target) - llama-server, quantize and ggml libraries
-	pkgver = b13683.mix.ca6b126
+	pkgver = b13683.mix.249bb36
 	pkgrel = 1
 	url = https://github.com/unslothai/llama.cpp
 	arch = x86_64
@@ -16,7 +16,8 @@ pkgbase = unsloth-llama.cpp-rocm-git
 	makedepends = patch
 	makedepends = patchelf
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = hip-runtime-amd
 	depends = rocblas
 	depends = hipblas
@@ -25,7 +26,7 @@ pkgbase = unsloth-llama.cpp-rocm-git
 	provides = unsloth-llama.cpp
 	conflicts = unsloth-llama.cpp
 	replaces = unsloth-llama.cpp-rocm-bin
-	source = llama.cpp-b13683-mix-ca6b126.tar.gz::https://github.com/unslothai/llama.cpp/archive/refs/tags/b13683-mix-ca6b126.tar.gz
-	sha256sums = fcc6674474bd23489567abd9f1d7a08403c9e1f6f20dbac92ac21d0ff9b3b2a2
+	source = llama.cpp-b13683-mix-249bb36.tar.gz::https://github.com/unslothai/llama.cpp/archive/refs/tags/b13683-mix-249bb36.tar.gz
+	sha256sums = aff6e873594f9ddff5a2eeb18153340fa489de24aae412c27681021242d902b0
 
 pkgname = unsloth-llama.cpp-rocm-git
