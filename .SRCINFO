@@ -1,6 +1,6 @@
 pkgbase = gsd-browser-bin
 	pkgdesc = Browser automation CLI powered by Chrome DevTools Protocol — 92 commands for navigation, interaction and inspection (prebuilt binary)
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/open-gsd/gsd-browser
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = gsd-browser-bin
 	depends = gcc-libs
 	provides = gsd-browser
 	conflicts = gsd-browser
-	source = gsd-browser-bin-0.2.3-LICENSE-MIT::https://raw.githubusercontent.com/open-gsd/gsd-browser/v0.2.3/LICENSE-MIT
-	source = gsd-browser-bin-0.2.3-LICENSE-APACHE::https://raw.githubusercontent.com/open-gsd/gsd-browser/v0.2.3/LICENSE-APACHE
+	source = gsd-browser-bin-0.2.4-LICENSE-MIT::https://raw.githubusercontent.com/open-gsd/gsd-browser/v0.2.4/LICENSE-MIT
+	source = gsd-browser-bin-0.2.4-LICENSE-APACHE::https://raw.githubusercontent.com/open-gsd/gsd-browser/v0.2.4/LICENSE-APACHE
 	sha256sums = 36b8eb7531081aec963f5cd5ee719d3d47c3167acba6e1a8a59b7443463fe7d0
 	sha256sums = 75192538785779e73e7d2cfa31a99f2d888d117e6327bc6f842ad019f83392f8
-	source_x86_64 = gsd-browser-0.2.3-x86_64::https://github.com/open-gsd/gsd-browser/releases/download/v0.2.3/gsd-browser-linux-x64
-	sha256sums_x86_64 = 2c2acb10c6891e54aba3a90001297363da0fc98c27be75d0c5e5d9a863200ab4
-	source_aarch64 = gsd-browser-0.2.3-aarch64::https://github.com/open-gsd/gsd-browser/releases/download/v0.2.3/gsd-browser-linux-arm64
-	sha256sums_aarch64 = dba761dbdb60aba80190af9e1dafb0a002f73ed6ed362913e808cdf1ed324fc9
+	source_x86_64 = gsd-browser-0.2.4-x86_64::https://github.com/open-gsd/gsd-browser/releases/download/v0.2.4/gsd-browser-linux-x64
+	sha256sums_x86_64 = 3f331eec37995ec537324c1b4b8644dd16d58f9460e0f06a17db2d3be04765a4
+	source_aarch64 = gsd-browser-0.2.4-aarch64::https://github.com/open-gsd/gsd-browser/releases/download/v0.2.4/gsd-browser-linux-arm64
+	sha256sums_aarch64 = 3bc909ecfc2adfd61b2ba33641cdee985c862d8fe6a5768a2c0845113e1d5858
 
 pkgname = gsd-browser-bin
