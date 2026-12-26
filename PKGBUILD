@@ -1,6 +1,6 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="A customizable shell for Wayland"
 license=('GPL-3.0-only')
@@ -12,6 +12,7 @@ depends=(
     'bluez'
     'gtk4'
     'gtk4-layer-shell'
+    'ffmpeg'
     'fftw'
     'libnotify'
     'libpipewire'
@@ -39,7 +40,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('09ff098481d4e600ccda8f139880bb24267197818f3d7b5979b080528d248276')
+sha256sums=('b1cf8ecea8b80faab12986e95f7f2cf8d182e9f694128143d6ed2f61e013575f')
 
 build() {
     cd "OkShell-$pkgver"
