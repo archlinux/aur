@@ -20,9 +20,9 @@ source=('git+https://codeberg.org/jengelh/pam_mount.git')
 b2sums=('SKIP')
 
 pkgver() {
-  cd pam_mount
-  # shellcheck disable=SC2312 # will render pkgver invalid on fail
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  local tag
+  tag=$(git -C pam_mount describe --long --tags)
+  printf '%s' "${tag}" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
