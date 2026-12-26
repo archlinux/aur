@@ -1,5 +1,5 @@
 pkgname=mingw-w64-soplex
-pkgver=8.1.0
+pkgver=8.1.1
 pkgrel=1
 pkgdesc="Sequential object-oriented simPlex (mingw-w64)"
 arch=('any')
@@ -9,7 +9,7 @@ depends=('mingw-w64-gmp' 'mingw-w64-mpfr' 'mingw-w64-onetbb' 'mingw-w64-papilo' 
 makedepends=('mingw-w64-cmake')
 options=('staticlibs' '!strip' '!buildflags')
 source=("https://github.com/scipopt/soplex/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5aad34f158d251549e2aadbfbef706629f38652fcd027c12b0a8b2d3c8ff0719')
+sha256sums=('a92cab8330f3fef1e393da6b430254d8e447295fa2b62e1c18f0481777b270d0')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
