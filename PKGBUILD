@@ -2,15 +2,16 @@
 # PGP: 813CE099D6CE512BC29A15D841EE1853489958D6
 
 pkgname=bspwm1-wl
-pkgver=1.7.5
+pkgver=1.7.6
 pkgrel=1
 pkgdesc="bspwm as a Wayland compositor (wlroots backend of bspwm1)"
 arch=('x86_64')
 url="https://github.com/rotkonetworks/bspwm1"
 license=('BSD-2-Clause')
-depends=('bspwm1' 'wlroots0.20' 'wayland' 'libxkbcommon' 'pixman' 'libdrm' 'xorg-xwayland')
+depends=('bspwm1' 'wlroots0.20' 'wayland' 'libxkbcommon' 'pixman' 'libdrm')
 makedepends=('git' 'wayland-protocols' 'wlr-protocols')
 optdepends=(
+            'xorg-xwayland: legacy X11 application support'
             'waybar: status bar'
             'rofi: launcher (has a native Wayland backend)'
             'dunst: notifications'
