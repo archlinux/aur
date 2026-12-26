@@ -1,0 +1,9 @@
+Sofawave
+Copyright (c) 2026 Ağyüz
+
+Sofawave is proprietary software. Its terms of use are published at
+https://sofawave.agyuz.com/en/page/terms
+
+The application bundles third-party software under its own licenses. The license
+texts and the list of sources are installed in /opt/Sofawave/resources/licenses,
+/opt/Sofawave/LICENSE.electron.txt and /opt/Sofawave/LICENSES.chromium.html.
