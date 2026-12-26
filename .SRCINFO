@@ -1,6 +1,6 @@
 pkgbase = mirador-bin
 	pkgdesc = An opinionated personal dashboard for your terminal
-	pkgver = 1.25.1
+	pkgver = 1.26.0
 	pkgrel = 1
 	url = https://github.com/jchultarsky/mirador
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = mirador-bin
 	provides = mirador
 	conflicts = mirador
 	options = !strip
-	source_x86_64 = mirador-x86_64-1.25.1.tgz::https://github.com/jchultarsky/mirador/releases/download/v1.25.1/mirador-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 64fcc1613232b2c287eb3b0b869cf094eb9dc678488bc3a6fc3a785d0b02f92a
+	source_x86_64 = mirador-x86_64-1.26.0.tgz::https://github.com/jchultarsky/mirador/releases/download/v1.26.0/mirador-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4e442392e6db748e70213e8038e33a56803ec2b8ea43cadd24c4324ff472d012
 
 pkgname = mirador-bin
