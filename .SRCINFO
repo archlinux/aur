@@ -1,6 +1,6 @@
 pkgbase = outl-bin
 	pkgdesc = Local-first outliner
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/outlmd/outl
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = outl-bin
 	provides = outl
 	conflicts = outl
 	options = !debug
-	source_x86_64 = outl-bin-0.14.0-x86_64.tar.gz::https://github.com/outlmd/outl/releases/download/v0.14.0/outl-linux-x64.tar.gz
-	sha256sums_x86_64 = e92eaaf39056d181d672639b5fc240a7abf9fdb107c929b159b6283741d5f508
-	source_aarch64 = outl-bin-0.14.0-aarch64.tar.gz::https://github.com/outlmd/outl/releases/download/v0.14.0/outl-linux-arm64.tar.gz
-	sha256sums_aarch64 = 10f0de57b7001367f189b774e234648399ce79743b203abff76364e5fd45626d
+	source_x86_64 = outl-bin-0.15.0-x86_64.tar.gz::https://github.com/outlmd/outl/releases/download/v0.15.0/outl-linux-x64.tar.gz
+	sha256sums_x86_64 = 9bad040b8c2000c822a8cc8c5b50324004b60aaef3054f282de96603acd27a75
+	source_aarch64 = outl-bin-0.15.0-aarch64.tar.gz::https://github.com/outlmd/outl/releases/download/v0.15.0/outl-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8b0a2e0d3a2db2cb9576a6b3250d80fc4d2cc43599b4a55e29cefb2772dacfd7
 
 pkgname = outl-bin

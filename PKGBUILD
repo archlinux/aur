@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=outl-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Local-first outliner"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/outl-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/outl-linux-arm64.tar.gz")
-sha256sums_x86_64=('e92eaaf39056d181d672639b5fc240a7abf9fdb107c929b159b6283741d5f508')
-sha256sums_aarch64=('10f0de57b7001367f189b774e234648399ce79743b203abff76364e5fd45626d')
+sha256sums_x86_64=('9bad040b8c2000c822a8cc8c5b50324004b60aaef3054f282de96603acd27a75')
+sha256sums_aarch64=('8b0a2e0d3a2db2cb9576a6b3250d80fc4d2cc43599b4a55e29cefb2772dacfd7')
 
 package() {
   install -Dm755 "outl" "${pkgdir}/usr/bin/outl"
