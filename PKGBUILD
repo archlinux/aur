@@ -1,6 +1,6 @@
 # Maintainer: Thorsten Foltz <thorsten.foltz@live.com>
 pkgname=octa
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 pkgdesc="Viewer, editor, CLI and MCP server for tabular data: 30+ formats, SQL, databases, cloud"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('rust' 'cargo' 'clang' 'cmake' 'nasm' 'pkgconf' 'asciidoctor')
 conflicts=('octa-bin')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('dd1348b9be5676d883069f53f344c0b52a905892fbf3795acb979fd706a15a9d')
+sha256sums=('dd14f576041f828cd82f4fc0b45a45ecc098ed40f532d4f3e1f53402406f31ac')
 
 prepare() {
     cd "$pkgname-$pkgver"

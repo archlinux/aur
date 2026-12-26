@@ -1,6 +1,6 @@
 pkgbase = octa
 	pkgdesc = Viewer, editor, CLI and MCP server for tabular data: 30+ formats, SQL, databases, cloud
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://github.com/thorstenfoltz/octa
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = octa
 	depends = mujs
 	conflicts = octa-bin
 	options = !lto
-	source = octa-0.23.1.tar.gz::https://github.com/thorstenfoltz/octa/archive/0.23.1.tar.gz
-	sha256sums = dd1348b9be5676d883069f53f344c0b52a905892fbf3795acb979fd706a15a9d
+	source = octa-0.23.2.tar.gz::https://github.com/thorstenfoltz/octa/archive/0.23.2.tar.gz
+	sha256sums = dd14f576041f828cd82f4fc0b45a45ecc098ed40f532d4f3e1f53402406f31ac
 
 pkgname = octa
