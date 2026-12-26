@@ -1,7 +1,7 @@
 pkgbase = hibp
 	pkgdesc = Have I been pwned: High performance downloader, query tool, server and utilities
 	pkgver = 0.6.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/oschonrock/hibp
 	arch = x86_64
 	arch = aarch64
@@ -14,9 +14,10 @@ pkgbase = hibp
 	makedepends = wget
 	makedepends = unzip
 	depends = curl
-	depends = gcc-libs
 	depends = glibc
 	depends = libevent
+	depends = libgcc
+	depends = libstdc++
 	depends = onetbb
 	source = git+https://github.com/oschonrock/hibp.git#tag=v0.6.2
 	b2sums = 3472e85d3092e992cdf9cf2ee96ce4165828f9574f80c49abdeb1e2c23796e4c2e50cc4330725dcde3274ae8b060c837954cb8ae5d3e9c1e3dde620d58a59bbb

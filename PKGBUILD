@@ -5,12 +5,12 @@
 
 pkgname=hibp
 pkgver=0.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Have I been pwned: High performance downloader, query tool, server and utilities"
 arch=('x86_64' 'aarch64')
 url="https://github.com/oschonrock/${pkgname}"
 license=('Apache-2.0')
-depends=('curl' 'gcc-libs' 'glibc' 'libevent' 'onetbb')
+depends=('curl' 'glibc' 'libevent' 'libgcc' 'libstdc++' 'onetbb')
 makedepends=('cmake' 'git' 'ninja' 'ruby' 'ruby-rake' 'wget' 'unzip')
 source=("git+${url}.git#tag=v${pkgver}")
 b2sums=('3472e85d3092e992cdf9cf2ee96ce4165828f9574f80c49abdeb1e2c23796e4c2e50cc4330725dcde3274ae8b060c837954cb8ae5d3e9c1e3dde620d58a59bbb')
