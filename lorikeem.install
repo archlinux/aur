@@ -1,0 +1,7 @@
+post_install() {
+  cat <<'MSG'
+==> To use LorikeeM for files whose names end in .m, add this line to ~/.emacs:
+        (load "lorikeem-start")
+==> See lorikeem(1).
+MSG
+}

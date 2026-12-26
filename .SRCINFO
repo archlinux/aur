@@ -1,0 +1,20 @@
+pkgbase = lorikeem
+	pkgdesc = GNU Emacs mode for the M (MUMPS) programming language
+	pkgver = 0.99.14
+	pkgrel = 1
+	url = https://git.coherent-logic.com/snw/lorikeem
+	install = lorikeem.install
+	arch = any
+	license = AGPL-3.0-or-later
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = emacs
+	depends = bash
+	optdepends = ctags: index of routines for mktags
+	optdepends = which: needed by mktags
+	optdepends = freem: M implementation to run and debug routines
+	conflicts = freem<0.65.1rc7
+	source = git+https://git.coherent-logic.com/snw/lorikeem.git#commit=8589cc687d11c6fad1f37f422c96df87f1130ac0
+	sha256sums = SKIP
+
+pkgname = lorikeem
