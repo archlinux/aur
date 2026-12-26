@@ -7,10 +7,10 @@ url="https://forgejo.ellis.link/continuwuation/continuwuity"
 license=("Apache-2.0")
 arch=("x86_64" "aarch64")
 pkgver=26.11.1
-pkgrel=1
+pkgrel=2
 epoch=4
 makedepends=("rust" "cargo" "git" "clang")
-depends=("gcc-libs" "glibc" "liburing" "jemalloc" "zstd")
+depends=("libgcc" "glibc" "liburing" "jemalloc" "zstd")
 source=("git+https://forgejo.ellis.link/continuwuation/continuwuity.git#tag=v$(echo ${pkgver} | sed 's|_|-|g')")
 sha256sums=('88fcf5450606935fbd5bdc34ec7dcdd1d6a078286cc3e0c4717acfbc1527d298')
 provides=("conduwuit" "continuwuity")
