@@ -1,0 +1,26 @@
+pkgbase = platinumspoon-git
+	pkgdesc = Bulk downloader for supported file hosts and direct links (git)
+	pkgver = 1.7.1
+	pkgrel = 1
+	url = https://github.com/NasirA1991/PlatinumSpoon
+	arch = any
+	license = GPL-3.0-only
+	checkdepends = 7zip
+	makedepends = git
+	depends = python
+	depends = python-pyqt6
+	depends = python-cryptography
+	depends = python-websockets
+	depends = python-nodriver
+	depends = python-curl-cffi-git
+	depends = hicolor-icon-theme
+	optdepends = chromium: browser for CAPTCHA-protected hosts
+	optdepends = brave-bin: alternative browser for CAPTCHA-protected hosts
+	optdepends = 7zip: auto-extraction of downloaded archives
+	provides = platinumspoon
+	conflicts = platinumspoon-bin
+	conflicts = platinumspoon
+	source = platinumspoon-git::git+https://github.com/NasirA1991/PlatinumSpoon.git
+	sha256sums = SKIP
+
+pkgname = platinumspoon-git
