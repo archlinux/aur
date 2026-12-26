@@ -1,6 +1,6 @@
 # Maintainer: laggykiller <chaudominic2 at gmail dot com>
 pkgname=sticker-convert
-pkgver=2.22.0.3
+pkgver=2.22.0.4
 pkgrel=1
 pkgdesc='Convert (animated) stickers to/from WhatsApp, Telegram, Signal, Line, Kakao, Naver Band, OGQ, Viber, Discord, iMessage, Mastodon, Misskey. Written in Python.'
 arch=('x86_64' 'aarch64')
@@ -13,9 +13,9 @@ source_x86_64=(
 source_aarch64=(
     "sticker-convert-linux-aarch64-${pkgver}.zip::https://github.com/laggykiller/sticker-convert/releases/download/v${pkgver}/${pkgname}-linux-aarch64.zip"
     "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/laggykiller/${pkgname}/v${pkgver}/LICENSE")
-sha256sums_x86_64=('7bd337d508bac6831629820261c5b80fccb1cd806930d1a1305a40798801eec8'
+sha256sums_x86_64=('714cffe0533bab9547e2b7083857db299c1f53a24a82eb4001c2809bc37179f2'
                    '8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
-sha256sums_aarch64=('5c4b2a453f382b4801655b0d91ac7410dcbe01208682f3a5ed5ca41f0b0f1e0b'
+sha256sums_aarch64=('8f219a4978700bde41d8517e97af48e10d7f50c33f4262b3fb526f733a7d193a'
                     '8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
 
 prepare() {
