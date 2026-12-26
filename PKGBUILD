@@ -10,7 +10,7 @@ arch=('x86_64')
 url="https://github.com/${pkgauthor}/${pkgname}"
 license=('GPL-3.0')
 
-depends=('glibc' 'gcc-libs' 'glib2' 'gdk-pixbuf2' 'gtk4' 'pango')
+depends=('glibc' 'libgcc' 'glib2' 'gdk-pixbuf2' 'gtk4' 'pango')
 provides=("${pkgname}")
 makedepends=('cargo')
 
