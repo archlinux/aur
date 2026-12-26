@@ -1,0 +1,17 @@
+pkgbase = claude-sync
+	pkgdesc = Sync Claude Code sessions across devices using encrypted cloud storage
+	pkgver = 1.17.2
+	pkgrel = 1
+	url = https://github.com/tawanorg/claude-sync
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	depends = glibc
+	depends = diffutils
+	source = claude-sync-1.17.2.tar.gz::https://github.com/tawanorg/claude-sync/archive/refs/tags/v1.17.2.tar.gz
+	source = disable-self-update.patch
+	sha256sums = 6d3664548c92a86158f41b8b070d4024bcfa1ce4998747a5e72e9207be62a9df
+	sha256sums = cb790d7e48a9bad2828cccf83abeafe32e5de7b8bb3386656bed1e279431183d
+
+pkgname = claude-sync

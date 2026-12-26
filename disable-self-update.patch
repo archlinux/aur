@@ -1,0 +1,18 @@
+--- a/cmd/claude-sync/main.go
++++ b/cmd/claude-sync/main.go
+@@ -1992,10 +1992,14 @@
+ 				colorGreen, latestVersion, colorReset)
+ 
+ 			if checkOnly {
+-				fmt.Printf("\n%sRun 'claude-sync update' to install%s\n", colorDim, colorReset)
++				fmt.Printf("\n%sUpdate the claude-sync package to install it%s\n", colorDim, colorReset)
+ 				return nil
+ 			}
+ 
++			if runtime.GOOS == "linux" {
++				return fmt.Errorf("self-update is disabled: this copy is managed by pacman, update the claude-sync package instead")
++			}
++
+ 			// Find the right asset for this OS/arch
+ 			assetName := util.GetBinaryName(latestVersion)
+ 			var downloadURL string
