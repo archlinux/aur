@@ -1,0 +1,8 @@
+# makepkg build output
+src/
+pkg/
+*.pkg.tar.*
+
+# bare clones of the git sources
+coopmat-layer/
+SPIRV-Headers/
