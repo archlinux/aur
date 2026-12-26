@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=axion-drive-linux-bin
-pkgver=4.4.3
+pkgver=4.5.0
 pkgrel=1
 pkgdesc="Axion Drive for Linux: files-on-demand client for self-hosted Axion servers (also signs in to Proton); not affiliated with Proton AG (binaries)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ _tag="v$pkgver"
 # (desktop files, icon, user service, translations, completions) in a /usr-like
 # tree under one directory.
 source=("axion-drive-linux-$pkgver-x86_64.tar.gz::$_repo/releases/download/$_tag/axion-drive-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('5e8419fa46d8d6cf4bdeb4ab85c4cb7426a2f10d21f9c4dd15d3ecd371e81d41')
+sha256sums=('5a79e18f56f51b17abb3e4cab445f1a0fae65777325c87096a83621dcc427435')
 
 package() {
   cd "$srcdir/axion-drive-linux-$pkgver-x86_64"
