@@ -1,17 +1,16 @@
 pkgbase = blockbench
 	pkgdesc = A low-poly 3D model editor
 	pkgver = 5.2.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://blockbench.net
 	arch = x86_64
 	arch = armv7h
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = npm
-	depends = electron
+	depends = electron43
 	depends = bash
 	depends = glibc
-	depends = imlib2
 	depends = libx11
 	options = !debug
 	source = blockbench::git+https://github.com/JannisX11/blockbench#tag=v5.2.4
