@@ -8,10 +8,10 @@ _FORCE_ts=20261210124147
 # wrapper in package().
 
 pkgname=layaair-cli
-pkgver=3.4.4
-pkgrel=2
-_upstream_ver=3.4.4
-_url=https://ldc-1251285021.file.myqcloud.com/layaair3/layaair-3.4/cli/layaair-cli-3.4.4-linux-x64.zip
+pkgver=3.4.5
+pkgrel=1
+_upstream_ver=3.4.5
+_url=https://ldc-1251285021.file.myqcloud.com/layaair3/layaair-3.4/cli/layaair-cli-3.4.5-linux-x64.zip
 pkgdesc='LayaAir command-line tool (official runtime)'
 arch=('x86_64')
 url='https://github.com/Geequlim/aur-packages/tree/main/packages/layaair-cli'
@@ -22,7 +22,7 @@ options=('!strip')
 # whenever a file with this name already exists in the build dir, so the name
 # must change whenever the upstream checksum can change.
 source=("layaair-cli-${pkgver}-${pkgrel}.zip::${_url}")
-sha256sums=('3c5fc6ddee061cb062f33453a3b684c053a14d107a87d6f408777b0772e9a0ef')
+sha256sums=('e5bf70a9cee06e73e89540711e2959613d52da69d219480e7711bc047be22f4b')
 
 prepare() {
   cd "$srcdir"
