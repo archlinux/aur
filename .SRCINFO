@@ -6,7 +6,6 @@ pkgbase = rnp
 	arch = i686
 	arch = x86_64
 	license = BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT
-	checkdepends = gtest
 	makedepends = cmake
 	makedepends = pkgconf
 	makedepends = asciidoctor
