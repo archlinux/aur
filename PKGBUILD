@@ -1,7 +1,7 @@
 # Maintainer: Marlon Kranz <dev@marlonkranz.com>
 pkgname=cast-helper-bin
 _pkgname=cast-helper
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Chromecast and AirPlay mirroring and media playback, shared by the Dux Shell Cast plugin and other apps (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/Conava/cast-helper/v
 source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/$_pkgname-x86_64")
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/$_pkgname-aarch64")
 sha256sums=('fb33b89e664985fce73ca1a81265b63c3d741593ef8a4dd94f70d00490a5fdd1')
-sha256sums_x86_64=('4a621ef3690c971284554056e0520c50f9ed983993bb849486bdd0f5abaa9f27')
-sha256sums_aarch64=('0d44c05fb2636e76885e90c0c6ecd3ff14e214267bb2838b58c68c2e3f661ce0')
+sha256sums_x86_64=('42d1eb83c86450e165b91b0c94c1cb3e7b12a0693b09a3d2fc1318d217c7aa5a')
+sha256sums_aarch64=('c6e4ebc3c261e5b708c305d6dac466207f030779f3fc10bd1123ec97fe34d458')
 
 package() {
   install -Dm755 "$_pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/$_pkgname"
