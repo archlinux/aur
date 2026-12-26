@@ -2,21 +2,23 @@
 
 pkgname=intel-media-stack-bin
 pkgver=25.3.4
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='Tools and libraries for developing media solutions on Intel products (pre-compiled binaries)'
 arch=('x86_64')
 url='https://github.com/intel/vpl-gpu-rt/'
 license=('MIT')
 depends=(
-    'gcc-libs'
     'glibc'
     'libdrm'
+    'libgcc'
     'libgl'
+    'libstdc++'
     'libx11'
     'libxcb'
     'libxext'
-    'libxfixes')
+    'libxfixes'
+    'sh')
 makedepends=(
     'chrpath'
     'lsb-release')
