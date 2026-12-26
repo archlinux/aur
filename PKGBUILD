@@ -1,6 +1,6 @@
 # Maintainer: arqueon <arqueonautis@gmail.com>
 pkgname=dux-mail
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and native MCP server"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
   'qt6-multimedia: in-app audio and video attachment playback'
   'syntax-highlighting: syntax highlighting for code attachment previews'
   'qt6-imageformats: animated WebP and additional image attachment previews'
-  'poppler: copy current-page or full-document text from PDF previews'
+  'poppler: pdftotext-based text extraction when copying pages from PDF previews'
   'imagemagick: copy WebP, SVG, and extra image formats to clipboard as PNG'
 )
 provides=("dankmail=$pkgver")
@@ -22,7 +22,7 @@ conflicts=('dankmail<0.5.1')
 replaces=('dankmail<0.5.1')
 install=dux-mail.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8fbf14df078de58c11962f2e2eddc91d5da867dc5cdfbcdd971662d15a7da76d')
+sha256sums=('b56cbfef74b354c2823214f606d0dcf76896fe921da4884b8f5292f7489e05c7')
 
 build() {
   cd "$pkgname-$pkgver"
