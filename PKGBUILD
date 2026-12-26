@@ -2,13 +2,13 @@
 pkgname=omikuji-bin
 _pkgname=omikuji
 pkgver=0.27.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Qt/QML based wine apps launcher for Linux'
 arch=('x86_64')
 url='https://github.com/omikuji-launcher/omikuji'
 license=('GPL-3.0-or-later')
 depends=('qt6-base>=6.12' 'qt6-base<6.13' 'qt6-declarative>=6.12' 'qt6-declarative<6.13' 'qt6-svg' 'qt6-wayland' 'qt6-imageformats' 'qt6-multimedia'
-         'openssl' 'xz' 'systemd-libs' 'gcc-libs' 'glibc'
+         'openssl' 'xz' 'systemd-libs' 'libgcc' 'libstdc++' 'glibc'
          'hicolor-icon-theme')
 optdepends=('plasma-integration: KDE Plasma theme integration'
             'vulkan-icd-loader: GPU selection and dxvk/vkd3d layers')
