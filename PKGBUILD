@@ -1,13 +1,15 @@
 # Maintainer: Bink
 pkgname=ktx-software-bin
 pkgver=4.4.2
-pkgrel=2
+pkgrel=3
 pkgdesc="KTX (Khronos Texture) Library and Tools"
 arch=("x86_64" "aarch64")
 url="https://github.com/KhronosGroup/KTX-Software"
 license=("Apache-2.0")
 depends=(
-    "gcc-libs"
+    "glibc"
+    "libgcc"
+    "libstdc++"
 )
 makedepends=("patchelf")
 provides=(
@@ -16,7 +18,6 @@ provides=(
     "libktx-jni.so=4-64"
 )
 conflicts=("ktx-software")
-options=('!strip')
 source=("KtxTargets-release.cmake.in")
 source_x86_64=("https://github.com/KhronosGroup/KTX-Software/releases/download/v${pkgver}/KTX-Software-${pkgver}-Linux-x86_64.tar.bz2")
 source_aarch64=("https://github.com/KhronosGroup/KTX-Software/releases/download/v${pkgver}/KTX-Software-${pkgver}-Linux-arm64.tar.bz2")
