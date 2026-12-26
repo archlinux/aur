@@ -2,7 +2,4 @@ src/
 pkg/
 *.tar.*
 *.deb
-*.pem
-lfc/
-prism_ui/
-concord/
+*.rpm
