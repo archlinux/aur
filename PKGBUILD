@@ -1,12 +1,12 @@
 # Maintainer: Adrian Perez de Castro <aperez@igalia.com>
 pkgname=naken_asm
 pkgver=2024.11.03
-pkgrel=1
+pkgrel=2
 pkgdesc="Assembler for MSP430, dsPIC, ARM, MIPS, 65xx, 68000, 8051/8052, Atmel AVR8, and others"
 url=https://www.mikekohn.net/micro/naken_asm.php
 license=(GPL-3.0-or-later)
 arch=(i686 x86_64)
-depends=(readline glibc gcc-libs)
+depends=(readline glibc libgcc)
 optdepends=('python: used by some of the included scripts')
 conflicts=(naken_asm-git)
 _pkgver=${pkgver//./-}
@@ -28,6 +28,12 @@ build () {
 	EOF
 
 	make
+}
+
+check () {
+	# Does it at least run?
+	cd "${pkgname}-${_pkgver}"
+	./naken_asm -cpu_list
 }
 
 package () {
