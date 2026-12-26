@@ -2,8 +2,8 @@
 
 pkgname=lfc
 pkgver=0.9.7
-pkgrel=4
-_tag=0.9.7-2
+pkgrel=5
+_tag=0.9.7-4
 pkgdesc='A multi-platform proxy client based on the Concord core with LazyCat network support'
 arch=('x86_64' 'aarch64')
 url='https://github.com/xxnuo/lfc'
@@ -36,10 +36,10 @@ source_aarch64=(
   "lfc-${_tag}-linux-arm64.rpm::${url}/releases/download/v${_tag}/lfc-${_tag}-linux-arm64.rpm"
 )
 sha256sums_x86_64=(
-  'd4f5d268429e3b1f273e73a5c05dd48f94ac9f490318f01387c38a185374f39c'
+  'f1c933451121c2e851b4fefef31d61e92a0e521619535e007158c2013fa9566d'
 )
 sha256sums_aarch64=(
-  '273eb7fe9b3face7beaf97b1c109bc47bcfaf94f4e328e44561c68af83c983ac'
+  '79e5c9c900aebcfab8588e81f785ed9e0fa490cd88638bc92f71727343b45080'
 )
 
 package() {
