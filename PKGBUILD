@@ -1,42 +1,20 @@
-# Maintainer: John Mylchreest <jmylchreest@gmail.com>
-#
-# AUR package: rosec-provider-keepassxc-file-bin
-#
-# This PKGBUILD installs the pre-built KeePassXC (.kdbx file) WASM provider
-# for rosec from the GitHub release.  The provider reads a KeePassXC kdbx
-# database directly from disk; KeePassXC remains the editor.
-#
-# This provider is currently marked EXPERIMENTAL upstream — interfaces and
-# on-disk caching behaviour may change between releases.
-#
-# The release workflow renders this file by substituting 0.2.4 and
-# efa9b9cf549ed8cc30f5785e8f43a585a4e93e7bce9de6434ca00b7e088f8f44 before committing to the AUR.
-#
-# To build manually, replace the placeholders and run makepkg -si.
-
+# Maintainer: Project maintainers
 pkgname=rosec-provider-keepassxc-file-bin
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
-pkgdesc="KeePassXC (file) read-only provider for rosec (prebuilt, experimental)"
-arch=('any')
-url="https://github.com/jmylchreest/rosec"
-license=('MIT')
-depends=(
-    'rosec'
-)
-provides=('rosec-provider-keepassxc-file')
-conflicts=('rosec-provider-keepassxc-file')
+pkgdesc='Experimental read-only KeePassXC file provider for rosec'
+url=https://github.com/jmylchreest/rosec
+arch=(any)
+license=(MIT)
+depends=(rosec)
+provides=(rosec-provider-keepassxc-file)
+conflicts=(rosec-provider-keepassxc-file)
 
-source=(
-    "rosec-provider-keepassxc-file-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-keepassxc-file-${pkgver}.wasm.tar.gz"
-)
-sha256sums=('efa9b9cf549ed8cc30f5785e8f43a585a4e93e7bce9de6434ca00b7e088f8f44')
+source=(rosec-provider-keepassxc-file-bin-0.2.5-any-rosec-provider-keepassxc-file-0.2.5.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.5/rosec-provider-keepassxc-file-0.2.5.wasm.tar.gz)
+sha256sums=(9d4f52eefab53d43fb716090a73fd509382990732ea9850feee0100262bd8317)
 
 package() {
-    install -Dm644 "${srcdir}/rosec_keepassxc_file.wasm" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_keepassxc_file.wasm"
-    install -Dm644 "${srcdir}/rosec_keepassxc_file.wasm.policy.toml" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_keepassxc_file.wasm.policy.toml"
-    install -Dm644 "${srcdir}/rosec_keepassxc_file.wasm.minisig" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_keepassxc_file.wasm.minisig"
+  install -Dm644 "$srcdir/rosec_keepassxc_file.wasm" "$pkgdir/usr/lib/rosec/providers/rosec_keepassxc_file.wasm"
+  install -Dm644 "$srcdir/rosec_keepassxc_file.wasm.policy.toml" "$pkgdir/usr/lib/rosec/providers/rosec_keepassxc_file.wasm.policy.toml"
+  install -Dm644 "$srcdir/rosec_keepassxc_file.wasm.minisig" "$pkgdir/usr/lib/rosec/providers/rosec_keepassxc_file.wasm.minisig"
 }
