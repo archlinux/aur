@@ -1,6 +1,6 @@
 pkgbase = cachyos-ananicy-rules
 	pkgdesc = CachyOS - ananicy-rules
-	pkgver = 1.1.50
+	pkgver = 1.1.51
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/CachyOS/ananicy-rules
@@ -8,7 +8,7 @@ pkgbase = cachyos-ananicy-rules
 	groups = cachyos
 	license = GPL-3.0-only
 	replaces = ananicy-rules-git
-	source = cachyos-ananicy-rules-1.1.50::https://github.com/CachyOS/ananicy-rules/archive/refs/tags/1.1.50.tar.gz
-	sha256sums = 10bb4f3a5f17b9859b2b0c848bfdfe8c64cc3d34b85bfda6f13f9b34236ca335
+	source = cachyos-ananicy-rules-1.1.51::https://github.com/CachyOS/ananicy-rules/archive/refs/tags/1.1.51.tar.gz
+	sha256sums = b8ddcb6d5e1d3b0664c07690d586c38827eae52f6cb8e5a892cb4fbdc497c9c8
 
 pkgname = cachyos-ananicy-rules

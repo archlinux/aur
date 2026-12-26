@@ -5,7 +5,7 @@
 
 pkgname=cachyos-ananicy-rules
 _gitname=ananicy-rules
-pkgver=1.1.50
+pkgver=1.1.51
 pkgrel=1
 epoch=1
 groups=(cachyos)
@@ -14,7 +14,7 @@ url="https://github.com/CachyOS/${_gitname}"
 license=(GPL-3.0-only)
 pkgdesc='CachyOS - ananicy-rules'
 source=("${pkgname}-${pkgver}::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('10bb4f3a5f17b9859b2b0c848bfdfe8c64cc3d34b85bfda6f13f9b34236ca335')
+sha256sums=('b8ddcb6d5e1d3b0664c07690d586c38827eae52f6cb8e5a892cb4fbdc497c9c8')
 replaces=(ananicy-rules-git)
 
 package() {
