@@ -1,12 +1,12 @@
 pkgbase = geekbench
 	pkgdesc = A cross-platform benchmark that measures processor and memory performance
 	pkgver = 7.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.geekbench.com/
 	arch = x86_64
 	license = custom
 	depends = zlib
-	depends = gcc-libs
+	depends = libgcc
 	conflicts = geekbench227
 	options = !strip
 	source = http://cdn.geekbench.com/Geekbench-7.1.0-Linux.tar.gz
