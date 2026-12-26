@@ -5,14 +5,19 @@
 # Contributor: julroy67 <gmail.com: julroy67>
 
 pkgname=libvpx-git
-pkgver=1.11.0.r198.ge8579cc3d4
+pkgver=1.17.0.r177.g58d53b38c7
 pkgrel=1
 pkgdesc='VP8 and VP9 video codecs (git version)'
 arch=('x86_64')
 url='https://www.webmproject.org/'
-license=('BSD')
-depends=('gcc-libs')
-makedepends=('git' 'nasm')
+license=('BSD-3-Clause')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++')
+makedepends=(
+    'git'
+    'nasm')
 provides=('libvpx' 'libvpx.so')
 conflicts=('libvpx')
 source=('git+https://chromium.googlesource.com/webm/libvpx') # official repo
@@ -20,19 +25,16 @@ source=('git+https://chromium.googlesource.com/webm/libvpx') # official repo
 sha256sums=('SKIP')
 
 pkgver() {
-    cd libvpx
-    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//;s/\.\(RC\|rc\)/rc/'
+    git -C libvpx describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//;s/\.\(RC\|rc\)/rc/'
 }
 
 build() {
-    export CFLAGS+=' -ffat-lto-objects'
-    export CXXFLAGS+=' -ffat-lto-objects'
-    
     cd libvpx
     ./configure \
         --prefix='/usr' \
         --disable-install-docs \
         --disable-install-srcs \
+        --disable-unit-tests \
         --enable-pic \
         --enable-postproc \
         --enable-runtime-cpu-detect \
