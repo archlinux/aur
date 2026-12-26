@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=pickr-git
-pkgver=0.2.0.r0.g4dc0fc5
+pkgver=0.3.0.r0.g708f7e5
 pkgrel=1
 pkgdesc='Fast color picker for Hyprland'
 arch=('x86_64')

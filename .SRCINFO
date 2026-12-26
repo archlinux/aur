@@ -1,6 +1,6 @@
 pkgbase = pickr-git
 	pkgdesc = Fast color picker for Hyprland
-	pkgver = 0.2.0.r0.g4dc0fc5
+	pkgver = 0.3.0.r0.g708f7e5
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/pickr
 	arch = x86_64
