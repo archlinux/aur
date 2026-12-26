@@ -1,12 +1,12 @@
 # Maintainer: Aetf <aetf at unlimited-code dot works>
 pkgname=chored
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Run declared, sandboxed jobs on a host over forced-command SSH"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Aetf/chored"
 license=('MIT OR Apache-2.0')
-depends=('gcc-libs' 'glibc' 'systemd')
+depends=('glibc' 'libgcc' 'systemd')
 makedepends=('cargo')
 optdepends=('podman: run container image jobs'
             'openssh: SSH entry point and setup key generation')

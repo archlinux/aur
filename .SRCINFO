@@ -1,14 +1,14 @@
 pkgbase = chored
 	pkgdesc = Run declared, sandboxed jobs on a host over forced-command SSH
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Aetf/chored
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = systemd
 	optdepends = podman: run container image jobs
 	optdepends = openssh: SSH entry point and setup key generation
