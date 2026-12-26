@@ -1,25 +1,25 @@
 # Maintainer: uwuclxdy <uwuclxdy@pm.me>
 
 pkgname=zluda-preview-bin
-pkgver=7.preview.27
+pkgver=7.preview.28
 pkgrel=1
 pkgdesc='CUDA on AMD GPUs (pre-release ZLUDA binary).'
 arch=('x86_64')
 url='https://github.com/vosen/ZLUDA'
 license=('Apache-2.0 OR MIT')
-depends=('gcc-libs' 'glibc' 'hip-runtime-amd' 'hipblaslt' 'miopen-hip' 'rocblas' 'rocm-smi-lib')
+depends=('gcc-libs' 'glibc' 'hip-runtime-amd' 'hipblaslt' 'hipfft' 'miopen-hip' 'rocblas' 'rocm-smi-lib' 'rocsparse')
 provides=('zluda')
 conflicts=('zluda' 'zluda-git' 'nvidia-utils')
 options=(!strip !debug)
 
-_tag=v7-preview.27
-_commit=9a951904
+_tag=v7-preview.28
+_commit=ad4e0ac0
 
 source=(
     "zluda-linux-${_commit}.tar.gz::https://github.com/vosen/ZLUDA/releases/download/${_tag}/zluda-linux-${_commit}.tar.gz"
     "LICENSE-MIT::https://raw.githubusercontent.com/vosen/ZLUDA/${_tag}/LICENSE-MIT"
 )
-sha256sums=('6a787c852dc7f9d51a1b6818c423efb565e0e5cd0e59afb437d228799ad135e1'
+sha256sums=('a4be745b52f25e22f9ee75f39f7ccd8c3f1a523a2f869592e378acd3d666ed56'
             '23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3')
 
 package() {
