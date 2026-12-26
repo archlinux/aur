@@ -2,7 +2,7 @@
 # Maintainer: snowdropQwQ <snowqwq.dev@gmail.com>
 
 pkgname=micyou-bin
-pkgver=2.2.3
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Turn your Android device into a high-quality wireless microphone for your PC"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('micyou' 'micyou-git')
 options=('!strip')
 source=("https://github.com/LanRhyme/MicYou/releases/download/v${pkgver}/MicYou-Linux-${pkgver}.deb"
   "https://raw.githubusercontent.com/LanRhyme/MicYou/v${pkgver}/LICENSE")
-sha256sums=('fc24a968261f4e5ee980830473b5b68db2782b8c80a146515145b7e3dfeefc6d'
+sha256sums=('6138690972ec41987b08a03438334a50cfb3427cbec8881d8008c3b77822abfe'
   '9638e134977de4ee0c9745cf94e3a2c64c2252f88057fd5092731b9d74e75816')
 noextract=("MicYou-Linux-${pkgver}.deb")
 
