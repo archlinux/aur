@@ -6,10 +6,10 @@
 
 pkgname=onscripter
 pkgver=20230825
-pkgrel=1
+pkgrel=2
 pkgdesc="A game engine compatible to NScripter, to create and perform visual novel games"
 arch=('i686' 'x86_64')
-url="http://onscripter.sourceforge.jp/onscripter.html"
+url="https://ogapee.github.io/www/onscripter.html"
 license=('GPL')
 depends=('sdl_image'
          'sdl_mixer'
@@ -17,13 +17,13 @@ depends=('sdl_image'
          'sdl_sound'
          'lua51'
          'fontconfig'
-         'libjpeg'
+         'libjpeg.so'
          'bzip2'
          'smpeg0'
          'cmake'
          'ninja'
          )
-source=("http://onscripter.sourceforge.jp/${pkgname}-${pkgver}.tar.gz"
+source=("https://github.com/ogapee/${pkgname}/archive/refs/tags/${pkgver}.tar.gz"
         'CMakeLists.txt'
         '0001-fix-smpeg-header-name.patch'
         '0002-fix-lua-header-name.patch'
