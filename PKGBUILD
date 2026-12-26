@@ -6,9 +6,11 @@
 pkgname=pittore-studio
 pkgver=0.1.7
 pkgrel=1
+# the commit of this version, synced by pkg.sh
+_commit=cf100579202c087e623b740335d379bfb7e2a840
 pkgdesc="Layer-based photo editor for Linux"
 arch=('x86_64')
-url="https://github.com/Event-Horizon-desktop-environment/pittore-studio"
+url="https://github.com/ryzendew/pittore-studio"
 license=('MIT')
 # Upstream's own list (packaging/arch/PKGBUILD), checked by pkg.sh on every
 # new version. lcms2 is required, not optional: without it meson drops the
@@ -24,14 +26,14 @@ makedepends=('cuda' 'hip-runtime-amd' 'meson' 'ninja' 'pkgconf')
 # !lto: makepkg's -flto makes BFD ld fail the final link with "copy relocation
 # against non-copyable protected symbol" on Qt6's staticMetaObject symbols
 options=('!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ff6a3d4d6770a44dedde287ddbabd76cf5784d786e6e809dcac4ba9daef23f68')
+source=("${pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz")
+sha256sums=('ce7471e8128d4622ac7f194ff76de72bca4206df89646fafcfcd74ae47e8b421')
 
 build() {
   # The GPU target lists are upstream's own, from the build that produces the
   # release assets. The "native" default would probe the build machine's card,
   # which needs a driver present and ties the package to that one GPU.
-  meson setup build "$pkgname-$pkgver" --prefix=/usr -Dbuildtype=release \
+  meson setup build "$pkgname-$_commit" --prefix=/usr -Dbuildtype=release \
     -Dbackend-cuda=enabled \
     -Dcuda-archs=sm_75,sm_80,sm_86,sm_89,sm_90,sm_100,sm_120,+ptx \
     -Dbackend-hip=enabled \
@@ -47,6 +49,6 @@ build() {
 package() {
   DESTDIR="$pkgdir" meson install -C build --no-rebuild
   # upstream's meson install ships no license text
-  install -Dm644 "$pkgname-$pkgver/LICENSE" \
+  install -Dm644 "$pkgname-$_commit/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
