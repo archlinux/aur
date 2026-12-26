@@ -9,6 +9,7 @@ pkgbase = ros2-lyrical-navigation2
 	makedepends = licenses
 	makedepends = python-colcon-common-extensions
 	makedepends = benchmark
+	makedepends = boost
 	makedepends = ceres-solver
 	makedepends = eigen
 	makedepends = graphicsmagick

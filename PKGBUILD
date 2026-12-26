@@ -61,6 +61,7 @@ makedepends=(
     'licenses'
     'python-colcon-common-extensions'
     'benchmark'
+    'boost'
     'ceres-solver'
     'eigen'
     'graphicsmagick'
