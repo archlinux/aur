@@ -2,8 +2,8 @@
 
 pkgname=mprisence-bin
 _pkgname=${pkgname%-bin}
-pkgver=v1.10.0
-pkgrel=2
+pkgver=v1.10.1
+pkgrel=1
 pkgdesc="Discord Rich Presence for MPRIS media players"
 arch=("x86_64")
 url="https://github.com/lazykern/mprisence"
@@ -16,7 +16,7 @@ source=("$url/releases/download/$pkgver/$_filename"
         "mprisence-bin.install"
         "mprisence.service"
         "LICENSE")
-sha256sums=('899f69668c8e8d0c305b2152bc83fb464aad38efe2275bb4ca5c1d9a3ad027a3'
+sha256sums=('4597ac036fe9f269312e3d878abb4b2285aa53a9fd8d6d7cb60728455047e4e7'
             '1e22f693b00c2d0f744375c0b517c25172e783f6ab8d48160472983a81bb5fe2'
             '636da738dc9ee5769fdf24a7ded3e196338ca7819d1e2c69571b79151b5446ee'
             'd7fa7468ebf10e9bf9938159b17e603a264cc948c339995cfcb47dd34cad5162')
