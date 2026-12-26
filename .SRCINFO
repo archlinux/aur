@@ -1,11 +1,11 @@
 pkgbase = odict-bin
 	pkgdesc = Lightning-fast dictionary file format and toolchain
 	pkgver = 3.3.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/TheOpenDictionary/odict
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = odict
 	conflicts = odict
