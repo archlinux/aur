@@ -1,6 +1,6 @@
 # Maintainer: Ben Word <ben@benword.com>
 pkgname=quien
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="A better whois and domain intelligence toolkit"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url="https://github.com/retlehs/quien"
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('49eef2d196a1b9c1e46c037c8fa300f6ced71c952828761fb4810ad8151e14c2')
+sha256sums=('ca10f41cbd739e1b49ada0f5a7f913e245a311496e046d7061e8de28cab46f64')
 
 prepare() {
   cd "$pkgname-$pkgver"

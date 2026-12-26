@@ -1,13 +1,13 @@
 pkgbase = quien
 	pkgdesc = A better whois and domain intelligence toolkit
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/retlehs/quien
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = go
-	source = quien-0.12.0.tar.gz::https://github.com/retlehs/quien/archive/v0.12.0.tar.gz
-	sha256sums = 49eef2d196a1b9c1e46c037c8fa300f6ced71c952828761fb4810ad8151e14c2
+	source = quien-0.13.0.tar.gz::https://github.com/retlehs/quien/archive/v0.13.0.tar.gz
+	sha256sums = ca10f41cbd739e1b49ada0f5a7f913e245a311496e046d7061e8de28cab46f64
 
 pkgname = quien
