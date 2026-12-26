@@ -1,7 +1,7 @@
 pkgbase = slimevr-server-nikki-uwu
 	pkgdesc = Server for SlimeVR Full Body Tracking System
 	pkgver = 21.1.7
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/nikki-uwu/SlimeVR-Server
 	arch = x86_64
 	license = MIT
