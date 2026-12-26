@@ -1,6 +1,6 @@
 pkgbase = downloader-bin
 	pkgdesc = Fast multi-connection download manager with queues, scheduler and browser integration
-	pkgver = 2.22.1
+	pkgver = 2.22.2
 	pkgrel = 1
 	url = https://github.com/bezzad/Downloader.Desktop
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = downloader-bin
 	conflicts = downloader
 	options = !strip
 	options = !debug
-	source = Downloader-2.22.1-linux-x64.tar.gz::https://github.com/bezzad/Downloader.Desktop/releases/download/v2.22.1/Downloader-linux-x64.tar.gz
-	source = LICENSE-2.22.1::https://raw.githubusercontent.com/bezzad/Downloader.Desktop/v2.22.1/LICENSE
-	source = downloader-2.22.1.png::https://raw.githubusercontent.com/bezzad/Downloader.Desktop/v2.22.1/src/Downloader.Desktop/Assets/downloader.png
-	sha256sums = 7086550bdb99acdc454819eb84a40e6ffbf2b26da2bf5fadd3cb21d76866871d
+	source = Downloader-2.22.2-linux-x64.tar.gz::https://github.com/bezzad/Downloader.Desktop/releases/download/v2.22.2/Downloader-linux-x64.tar.gz
+	source = LICENSE-2.22.2::https://raw.githubusercontent.com/bezzad/Downloader.Desktop/v2.22.2/LICENSE
+	source = downloader-2.22.2.png::https://raw.githubusercontent.com/bezzad/Downloader.Desktop/v2.22.2/src/Downloader.Desktop/Assets/downloader.png
+	sha256sums = 1b2b765c5d0c84f1ebe877063e1f427aabe833078179c04d8c543f28710dc795
 	sha256sums = SKIP
 	sha256sums = SKIP
 
