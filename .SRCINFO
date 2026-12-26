@@ -1,13 +1,13 @@
 pkgbase = libpasastro
 	pkgdesc = Provide Pascal interface for standard astronomy libraries
 	pkgver = 1.4.4
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/pchev/libpasastro
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-or-later
 	makedepends = git
-	depends = gcc-libs
+	depends = libstdc++
 	source = git+https://github.com/pchev/libpasastro.git#tag=v1.4.4
 	sha256sums = c75f91d93ef4a308a4dbfe995a8a79f335d8b7708f7cf3f2cb559f928e769ea7
 
