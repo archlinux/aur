@@ -2,7 +2,7 @@
 
 pkgname=tarmac
 pkgver=0.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Command line tool to manage Roblox assets'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url='https://github.com/Roblox/tarmac'
