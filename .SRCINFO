@@ -1,6 +1,6 @@
 pkgbase = tfm-git
 	pkgdesc = TUI file manager
-	pkgver = r1.g0000000
+	pkgver = r20.7dd708d
 	pkgrel = 1
 	url = https://github.com/braniik/tfm
 	arch = x86_64

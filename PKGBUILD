@@ -1,7 +1,7 @@
 # Maintainer: Branislav Matula <braniik69 at proton dot me>
 
 pkgname=tfm-git
-pkgver=r1.g0000000
+pkgver=r20.7dd708d
 pkgrel=1
 pkgdesc='TUI file manager'
 arch=('x86_64')
