@@ -1,6 +1,6 @@
 pkgbase = numaplayer
 	pkgdesc = Studiologic Numa Player: standalone and vst3 plugin
-	pkgver = 2.2.5
+	pkgver = 3.0.2
 	pkgrel = 1
 	url = https://www.studiologic-music.com/products/numaplayer
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = numaplayer
 	depends = curl
 	depends = gcc-libs
 	options = !strip
-	source = numaplayer_2.2.5_amd64.deb::https://www.studiologic-music.com/api/get-files/NumaPlayer_2.2.5.deb
-	sha256sums = 2a900513b9459213b4819e94296d63aaa9c00bf9a526c93dbabb84a2a8fd630c
+	source = file://NumaPlayer_3.0.2.deb
+	sha256sums = 9f049f137b0ba1df0c2ffeef1df71482beeea9c89ca4096213683992639c8d92
 
 pkgname = numaplayer
