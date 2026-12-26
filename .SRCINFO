@@ -1,7 +1,7 @@
 pkgbase = amoebax
 	pkgdesc = A cute and addictive action-puzzle game
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = http://www.emma-soft.com/games/amoebax/
 	arch = i686
 	arch = x86_64
@@ -11,11 +11,14 @@ pkgbase = amoebax
 	depends = libpng
 	depends = libogg
 	depends = libvorbis
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	source = http://www.emma-soft.com/games/amoebax/download/amoebax-0.2.1.tar.bz2
 	source = binreloc-cpp-fix.patch
+	source = font-textwidth-cpp20.patch
 	md5sums = 16835cf051334bd3d75345d879b23cdf
 	md5sums = 29a30fcc18689733022676a383ff3589
+	md5sums = 1a8a2146484f47bc40a5f2a0fc22d208
 
 pkgname = amoebax
-

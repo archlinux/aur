@@ -1,0 +1,11 @@
+--- a/src/Font.h
++++ b/src/Font.h
+@@ -95,7 +95,7 @@
+                 /// \return The text's width up to the current character.
+                 ///
+                 uint16_t
+-                operator() (uint16_t &widthSoFar, const char &currentCharacter)
++                operator() (uint16_t widthSoFar, const char &currentCharacter)
+                 {
+                     int16_t offset = currentCharacter - 33;
+                     if ( offset < 0 ||
