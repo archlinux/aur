@@ -23,9 +23,9 @@ b2sums=('SKIP'
         '4b6496e61e3d7a0dfce85194ca0677e36550d28f000d0fb035def5706e3b829c99e01d66c7ceb63ceae0c5656fe15b603c447812bae65485b0838cc113fc72e5')
 
 pkgver() {
-  cd Tela-circle-icon-theme
-  # shellcheck disable=SC2312 # will render pkgver invalid on fail
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  local tag
+  tag=$(git -C Tela-circle-icon-theme describe --long --tags)
+  printf '%s' "${tag}" | sed 's/^V//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
