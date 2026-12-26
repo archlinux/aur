@@ -1,0 +1,26 @@
+pkgbase = vostop-git
+	pkgdesc = System monitor and process manager with customizable QML widgets (git)
+	pkgver = 0.1.0.r0.g42a4d5f
+	pkgrel = 1
+	url = https://github.com/alexindigo/vostop
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base>=6.10
+	depends = qt6-declarative>=6.10
+	depends = qt6-topqml>=0.3.0
+	provides = vostop=0.1.0.r0.g42a4d5f
+	conflicts = vostop
+	conflicts = vostop-bin
+	options = !debug
+	source = vostop::git+https://github.com/alexindigo/vostop.git#branch=master
+	source = vostop.desktop
+	sha256sums = SKIP
+	sha256sums = 0c0f0ad4e3b195f3173e3226ad531f83f538b4fe45fd621ab301760d0cacfc69
+
+pkgname = vostop-git

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vostop
+GenericName=System Monitor
+Comment=Monitor system resources and manage running processes
+Exec=vostop
+Terminal=false
+Categories=System;Monitor;
+Keywords=CPU;Memory;Disk;Network;Processes;
