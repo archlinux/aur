@@ -24,7 +24,7 @@
 pkgname=project-maya-rocm-git
 _tag=v1.2.42
 pkgver=1.2.42
-pkgrel=2
+pkgrel=3
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
@@ -38,7 +38,8 @@ depends=(
   'hipblas'
   'hipblaslt'
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   # Dashboard / API server (serve/server.py, maya.py, serve/frontend.py).
   'python>=3.10'
   'python-jinja'
