@@ -1,6 +1,6 @@
 # Maintainer: Ilyas Turki <ilyasturki at gmail dot com>
 pkgname=dircmp
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="Terminal TUI for comparing two directories side by side"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('dircmp-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f3845855c7ff07d7b6e1baf6a4f3da4a9c6d682416615d8f68afcd7ac928eb5f')
+sha256sums=('99671db73683854b9ac8dff0373f747a35b58302c0b4fc158841ddcceba1ac5d')
 
 prepare() {
     cd "$pkgname-$pkgver"
