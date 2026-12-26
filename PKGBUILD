@@ -1,7 +1,7 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('phonors')
-pkgver=0.6.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="A Python module implemented in Rust for Phonopy"
 arch=('any')
