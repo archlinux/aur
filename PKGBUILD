@@ -1,6 +1,6 @@
 # Maintainer: tirith contributors
 pkgname=tirith
-pkgver=0.5.1
+pkgver=0.5.3
 pkgrel=1
 pkgdesc='Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cargo' 'base-devel')
 options=(!lto)
 install=tirith.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d2cc12c3befa89e1e8d0b75db4dc5c3f561602e5c3748d5a985ec6358a924635')
+sha256sums=('2d8e917a92a809eeddeadde4f4fc4ec6846240c2226e1fc9c7fb985faa25c5fc')
 
 prepare() {
   cd "$pkgname-$pkgver"
