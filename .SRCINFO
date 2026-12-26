@@ -1,6 +1,6 @@
 pkgbase = lumalink
 	pkgdesc = Desktop controller for Bluetooth Low Energy lights
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Adiker/LumaLink
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = lumalink
 	depends = libxrandr
 	depends = wayland
 	depends = ttf-dejavu
-	source = https://github.com/Adiker/LumaLink/releases/download/v0.3.0/lumalink-0.3.0.tar.gz
-	sha256sums = 1ef30bf8f6b32b689d643063b389b85bfb11616f6823a8a9380da9752dd0968a
+	source = https://github.com/Adiker/LumaLink/releases/download/v0.4.0/lumalink-0.4.0.tar.gz
+	sha256sums = 9fa39de2e12b5d0ba47f29f1ed9769e4610f2c572cc64747ef06bd9e5b34e620
 
 pkgname = lumalink
