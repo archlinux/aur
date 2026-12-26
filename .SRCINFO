@@ -1,6 +1,6 @@
 pkgbase = maptool
 	pkgdesc = An open source virtual tabletop program
-	pkgver = 1.18.9
+	pkgver = 1.18.10
 	pkgrel = 1
 	url = https://rptools.net/tools/maptool
 	install = maptool.install
@@ -12,9 +12,9 @@ pkgbase = maptool
 	makedepends = gradle8
 	makedepends = xdg-utils
 	makedepends = rpm-tools
-	source = git+https://github.com/RPTools/maptool.git#tag=1.18.9
+	source = git+https://github.com/RPTools/maptool.git#tag=1.18.10
 	source = maptool.sh
-	sha256sums = 33cf442b7057102b7eefea15d85195eb10408410b236d227062102f2e9c65799
+	sha256sums = 1f42015a6845e883dbf8697c99b6fc157596ea809ebb4441448206b9097a6bd8
 	sha256sums = 1ea07ca99e1e1a26f0d8043cf132ca62d64f329254726177f879d19e8182f246
 
 pkgname = maptool
