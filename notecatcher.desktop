@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=NoteCatcher
+Comment=A multi-platform, hierarchical note-taking application — a lighter alternative to Joplin and Obsidian with note synchronization and browser extensions
+Exec=notecatcher %U
+Icon=notecatcher
+Terminal=false
+Type=Application
+Categories=Office;Utility;TextEditor;
+Keywords=notes;markdown;tree;pdf;sync;dropbox;clipper;
+StartupWMClass=notecatcher-app
