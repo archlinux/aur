@@ -1,8 +1,8 @@
 # Maintainer: Friendships6666 <tianfs6x6@gmail.com>
 pkgname=stucanvas
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="C++23 creative coding, CAD/CGAL/OpenVDB modeling, physics, and Vulkan/Vortex rendering SDK"
+pkgdesc="C++23 creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics, and Vulkan/Vortex rendering SDK"
 arch=('x86_64')
 url="https://stucanvas.org"
 license=('GPL-3.0-or-later')
@@ -20,6 +20,7 @@ depends=(
     'openvdb'
     'boost'
     'xxhash'
+    'zstd'
     'sdl3'
     'ffmpeg'
     'cpptrace'
@@ -43,15 +44,17 @@ makedepends=(
     'rust'
     'cargo'
     'llvm'
+    'tar'
 )
 optdepends=(
     'cuda: optional local NVIDIA GPU ray tracing via Vortex'
+    'openmpi: optional OpenFOAM subprocess runtime for Storm CFD'
     'noto-fonts: recommended typography rendering'
     'noto-fonts-cjk: recommended CJK typography rendering'
 )
 options=('!strip' '!debug' 'staticlibs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Friendships6666/StuCanvas/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b131c69986069c03277c4bd7fd7dbef71ed38f89cdae58d64cc16c4340cd3a1c')
+sha256sums=('4c6a0ca78c06b19c0c3199bcd34e298641ef81fc6100e9c729e12bf7242ef77e')
 
 prepare() {
     cd "${srcdir}/StuCanvas-${pkgver}"
@@ -66,7 +69,8 @@ build() {
     cd "${srcdir}/StuCanvas-${pkgver}"
     cmake --preset clang-dev \
         -DSTUCANVAS_BUILD_TESTS=OFF \
-        -DSTUCANVAS_USE_PREBUILT_PHYSICS=OFF
+        -DSTUCANVAS_USE_PREBUILT_PHYSICS=OFF \
+        -DVORTEX_ENABLE_OPTIX=OFF
     cmake --build --preset clang-dev --target stucanvas -j "$(nproc)"
 }
 
