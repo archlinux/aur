@@ -8,7 +8,7 @@ pkgrel='1'
 pkgdesc='Digital audio workstation (DAW), used to create, record, mix and master music'
 arch=('x86_64')
 url='https://www.fender.com/redirects/studiopro_product_page'
-license=('custom')
+license=('LicenseRef-Fender-Studio-Pro-EULA AND LicenseRef-CCL-3rd-Party AND LicenseRef-FMIC-3rd-Party')
 depends=('alsa-lib' 'wayland' 'sdbus-cpp' 'libatomic' 'libgcc' 'libstdc++' 'glibc'
          'fontconfig' 'openssl-3' 'util-linux-libs' 'libunistring' 'libglvnd'
          'libxkbcommon' 'hicolor-icon-theme')
