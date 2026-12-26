@@ -1,0 +1,23 @@
+pkgbase = python-mecab-ko
+	pkgdesc = Python interface to MeCab for Korean morphological analysis
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/NoUnique/pymecab-ko
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	makedepends = swig
+	depends = python
+	depends = mecab
+	depends = python-mecab-ko-dic
+	depends = glibc
+	depends = libstdc++
+	depends = libgcc
+	source = python-mecab-ko-1.0.3.tar.gz::https://github.com/NoUnique/pymecab-ko/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = 8c387f693b6b480a6374882eb3efc6b191599aedff579954159475853a79892f
+
+pkgname = python-mecab-ko
