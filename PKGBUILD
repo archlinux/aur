@@ -2,14 +2,14 @@
 
 pkgname=ortie
 pkgver=3.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI to manage OAuth tokens with pimalaya'
 arch=(any)
 url='https://github.com/pimalaya/ortie'
 license=(MIT)
 depends=(bzip2
 	glibc
-	gcc-libs)
+	libgcc)
 makedepends=(cargo)
 
 _pkgsrc=$pkgname-$pkgver
