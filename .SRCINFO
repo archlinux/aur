@@ -1,0 +1,27 @@
+pkgbase = python-hypothesis-jsonschema
+	pkgdesc = Generate test data from JSON schemata with Hypothesis
+	pkgver = 0.23.2
+	pkgrel = 1
+	url = https://github.com/Zac-HD/hypothesis-jsonschema
+	arch = any
+	license = MPL-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-xdist
+	checkdepends = python-fqdn
+	checkdepends = python-idna
+	checkdepends = python-isoduration
+	checkdepends = python-jsonpointer
+	checkdepends = python-rfc3339-validator
+	checkdepends = python-rfc3987
+	checkdepends = python-uri-template
+	checkdepends = python-webcolors
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-hypothesis
+	depends = python-jsonschema
+	source = hypothesis-jsonschema-0.23.2.tar.gz::https://github.com/Zac-HD/hypothesis-jsonschema/archive/3c1fe8f50ce9621e275485c5648a127c0812362e.tar.gz
+	sha256sums = 0c81d237eaed09684cda4ecf91ff542501922698e246f9f0f536f16ff8ea4c76
+
+pkgname = python-hypothesis-jsonschema
