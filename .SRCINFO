@@ -1,0 +1,13 @@
+pkgbase = mingw-w64-mold
+	pkgdesc = MinGW wrapper for -fuse-ld=mold (mingw-w64)
+	pkgver = 1
+	pkgrel = 1
+	url = http://fedoraproject.org/wiki/MinGW
+	arch = any
+	license = MIT
+	depends = mold
+	depends = mingw-w64-binutils
+	source = mingw-mold.sh
+	sha256sums = SKIP
+
+pkgname = mingw-w64-mold
