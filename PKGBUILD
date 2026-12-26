@@ -1,7 +1,7 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 # Maintainer: Eric Kochen <eric@getpurple.sh>
 pkgname=purple
-pkgver=4.1.0
+pkgver=4.1.1
 pkgrel=1
 pkgdesc='Terminal SSH manager with provider sync, tunnels, containers and an MCP server'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 options=(!lto)
 conflicts=('purple-git' 'purple-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0b1cad4466ca6b154739b03bfa3e0abbd3137b1eff576d3401098038ebef0b05')
+sha256sums=('226937ba34b922c98fd46004c18c9294229f9150198dd25b7303668165da9435')
 
 prepare() {
     cd "$pkgname-$pkgver"
