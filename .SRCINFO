@@ -1,18 +1,18 @@
 pkgbase = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
-	pkgver = 0.10.4
+	pkgver = 0.10.5
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scdr
 	arch = x86_64
 	license = MPL-2.0
-	noextract = scdr-0.10.4-1-x86_64.pkg.tar.zst
-	noextract = scx-uq-0.10.4-1-x86_64.pkg.tar.zst
+	noextract = scdr-0.10.5-1-x86_64.pkg.tar.zst
+	noextract = scx-uq-0.10.5-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = scdr-0.10.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.4/scdr-0.10.4-1-x86_64.pkg.tar.zst
-	source = scx-uq-0.10.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.4/scx-uq-0.10.4-1-x86_64.pkg.tar.zst
-	sha256sums = c3a799157aedcb355fd483e6f64f436c7912e2e227faadea64602a208335fa37
-	sha256sums = a3ff2523068366110d3f9c64afbc37e1716f385909138fc5a5a269cd7690bb8a
+	source = scdr-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scdr-0.10.5-1-x86_64.pkg.tar.zst
+	source = scx-uq-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scx-uq-0.10.5-1-x86_64.pkg.tar.zst
+	sha256sums = 41db921860e2be37d936700259843d13ce4dd42aad1f69f415e5b0af093395bb
+	sha256sums = 923f5fe6b5f882be1929e681eeeb0e9d34bdf0339f74053b0b6b3a3d5c00f91e
 
 pkgname = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
@@ -30,7 +30,7 @@ pkgname = scdr-bin
 	optdepends = plasma-workspace: the SCDR panel widget in KDE Plasma
 	optdepends = kquickcharts: live graphs in the Plasma panel widget
 	optdepends = kcmutils: settings pages of the Plasma panel widget
-	provides = scdr=0.10.4
+	provides = scdr=0.10.5
 	conflicts = scdr
 	conflicts = uq<0.3.41
 
@@ -41,7 +41,7 @@ pkgname = scx-uq-bin
 	depends = glibc
 	depends = libbpf
 	optdepends = scdr: runs it, switches its mode, and sends per-process and focus hints
-	provides = scx-uq=0.10.4
+	provides = scx-uq=0.10.5
 	conflicts = scx-uq
 	conflicts = uq<0.3.41
 	replaces = scx-devbox

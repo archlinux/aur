@@ -4,26 +4,26 @@
 
 pkgbase=scdr-bin
 pkgname=(scdr-bin scx-uq-bin)
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/scdr'
 pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
 license=('MPL-2.0')
 options=('!strip' '!debug')
-source=('scdr-0.10.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.4/scdr-0.10.4-1-x86_64.pkg.tar.zst' 'scx-uq-0.10.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.4/scx-uq-0.10.4-1-x86_64.pkg.tar.zst')
-noextract=('scdr-0.10.4-1-x86_64.pkg.tar.zst' 'scx-uq-0.10.4-1-x86_64.pkg.tar.zst')
-sha256sums=('c3a799157aedcb355fd483e6f64f436c7912e2e227faadea64602a208335fa37' 'a3ff2523068366110d3f9c64afbc37e1716f385909138fc5a5a269cd7690bb8a')
+source=('scdr-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scdr-0.10.5-1-x86_64.pkg.tar.zst' 'scx-uq-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scx-uq-0.10.5-1-x86_64.pkg.tar.zst')
+noextract=("${source[@]%%::*}")
+sha256sums=('41db921860e2be37d936700259843d13ce4dd42aad1f69f415e5b0af093395bb' '923f5fe6b5f882be1929e681eeeb0e9d34bdf0339f74053b0b6b3a3d5c00f91e')
 
 package_scdr-bin() {
     pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
     license=('MPL-2.0')
     depends=('libgcc' 'glibc' 'dbus' 'systemd' 'scx-uq')
     optdepends=('pipewire: audio-client role (pw-dump)' 'gamemode: game role' 'power-profiles-daemon: per-power-profile roles' 'uq: the Scheduling page and bar widget in uQ' 'plasma-workspace: the SCDR panel widget in KDE Plasma' 'kquickcharts: live graphs in the Plasma panel widget' 'kcmutils: settings pages of the Plasma panel widget')
-    provides=('scdr=0.10.4')
+    provides=("scdr=$pkgver")
     conflicts=('scdr' 'uq<0.3.41')
     install='scdr-bin.install'
-    bsdtar -xpf "$srcdir/scdr-0.10.4-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/scdr" ] || mv "$pkgdir/usr/share/licenses/scdr" "$pkgdir/usr/share/licenses/scdr-bin"
 }
@@ -33,11 +33,11 @@ package_scx-uq-bin() {
     license=('GPL-2.0-only')
     depends=('glibc' 'libbpf')
     optdepends=('scdr: runs it, switches its mode, and sends per-process and focus hints')
-    provides=('scx-uq=0.10.4')
+    provides=("scx-uq=$pkgver")
     conflicts=('scx-uq' 'uq<0.3.41')
     replaces=('scx-devbox')
     install='scx-uq-bin.install'
-    bsdtar -xpf "$srcdir/scx-uq-0.10.4-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/${source[1]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/scx-uq" ] || mv "$pkgdir/usr/share/licenses/scx-uq" "$pkgdir/usr/share/licenses/scx-uq-bin"
 }
