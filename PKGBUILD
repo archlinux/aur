@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tokenrouter-bin
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="tokenrouter is the next generation llm gateway"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tokenrouter_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tokenrouter_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('cd6719a98f5e3e2fb163438ff486fe147e89ac5774677678d7ffc3bf2ed38984')
-sha256sums_aarch64=('1e168560289fec0771009f406ed169b24116a0debb5a948e0b41db8bf103b7c3')
+sha256sums_x86_64=('524cb213ea1a3e94419a37f3d6ee7c988b53e7444863efca02f670b0f3877a04')
+sha256sums_aarch64=('bc1370d5dd5f45584233fea52c2415d9ee3665798a04147236b808be73320cd5')
 
 package() {
   install -Dm755 "tokenrouter" "${pkgdir}/usr/bin/tokenrouter"
