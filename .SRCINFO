@@ -1,7 +1,7 @@
 pkgbase = linux-aarch64-btf-bin
 	pkgdesc = Prebuilt Linux kernel and modules with BTF and the mainline RK3588 media stack - AArch64 multi-platform
 	pkgver = 7.4
-	pkgrel = 1
+	pkgrel = 4.1
 	url = https://gitlab.com/eathtespagheti/linux-aarch64-btf
 	install = linux-aarch64-btf.install
 	arch = aarch64
@@ -20,12 +20,12 @@ pkgbase = linux-aarch64-btf-bin
 	conflicts = linux
 	conflicts = linux-aarch64-btf
 	conflicts = linux-headers
-	noextract = linux-aarch64-btf-7.4-1-aarch64.pkg.tar.zst
-	noextract = linux-aarch64-btf-headers-7.4-1-aarch64.pkg.tar.zst
+	noextract = linux-aarch64-btf-7.4-4.1-aarch64.pkg.tar.zst
+	noextract = linux-aarch64-btf-headers-7.4-4.1-aarch64.pkg.tar.zst
 	options = !strip
-	source = https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-1/linux-aarch64-btf-7.4-1-aarch64.pkg.tar.zst
-	source = https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-1/linux-aarch64-btf-headers-7.4-1-aarch64.pkg.tar.zst
-	sha256sums = e824ca298825955cabcebbd5e00320a108b6fbd70ac3e346045ffabd23c954f8
-	sha256sums = 09b333f3e0e2fd1ecb60feb2ccca0bb7f800b2ae7a47986fc7edb8c713a32c1a
+	source = https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-4.1/linux-aarch64-btf-7.4-4.1-aarch64.pkg.tar.zst
+	source = https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-4.1/linux-aarch64-btf-headers-7.4-4.1-aarch64.pkg.tar.zst
+	sha256sums = 3361e2a3d238013749bb736fd17ac01a1dfe5a519565ca635e229164d5485738
+	sha256sums = 7b0fbbeb5ee29e08b4e95bd0e217dcb496851a4f50f5446afa8d84064ed7459d
 
 pkgname = linux-aarch64-btf-bin

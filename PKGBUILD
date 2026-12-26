@@ -2,7 +2,7 @@
 
 pkgname=linux-aarch64-btf-bin
 pkgver=7.4
-pkgrel=1
+pkgrel=4.1
 pkgdesc="Prebuilt Linux kernel and modules with BTF and the mainline RK3588 media stack - AArch64 multi-platform"
 arch=('aarch64')
 url="https://gitlab.com/eathtespagheti/linux-aarch64-btf"
@@ -21,13 +21,13 @@ install=linux-aarch64-btf.install
 
 # One package carries the kernel and the headers build tree (design D3), so the
 # release publishes two archives and both are unpacked below.
-source=("https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-1/linux-aarch64-btf-7.4-1-aarch64.pkg.tar.zst"
-        "https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-1/linux-aarch64-btf-headers-7.4-1-aarch64.pkg.tar.zst")
-noextract=("linux-aarch64-btf-7.4-1-aarch64.pkg.tar.zst"
-           "linux-aarch64-btf-headers-7.4-1-aarch64.pkg.tar.zst")
+source=("https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-4.1/linux-aarch64-btf-7.4-4.1-aarch64.pkg.tar.zst"
+        "https://gitlab.com/api/v4/projects/90135686/packages/generic/linux-aarch64-btf/v7.4-4.1/linux-aarch64-btf-headers-7.4-4.1-aarch64.pkg.tar.zst")
+noextract=("linux-aarch64-btf-7.4-4.1-aarch64.pkg.tar.zst"
+           "linux-aarch64-btf-headers-7.4-4.1-aarch64.pkg.tar.zst")
 # Checksums of the release assets above (copied from the release's sha256sums.txt).
-sha256sums=('e824ca298825955cabcebbd5e00320a108b6fbd70ac3e346045ffabd23c954f8'
-            '09b333f3e0e2fd1ecb60feb2ccca0bb7f800b2ae7a47986fc7edb8c713a32c1a')
+sha256sums=('3361e2a3d238013749bb736fd17ac01a1dfe5a519565ca635e229164d5485738'
+            '7b0fbbeb5ee29e08b4e95bd0e217dcb496851a4f50f5446afa8d84064ed7459d')
 
 package() {
   local archive
