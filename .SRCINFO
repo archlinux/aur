@@ -1,0 +1,22 @@
+pkgbase = python-tritondse
+	pkgdesc = Dynamic symbolic execution library built on Triton
+	pkgver = 0.1.14
+	pkgrel = 1
+	url = https://github.com/quarkslab/tritondse
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	depends = python-cle
+	depends = python-enum-tools
+	depends = python-lief
+	depends = python-networkx
+	depends = python-pyqbdi
+	depends = python-quokka-project
+	depends = python-triton-library
+	source = tritondse-0.1.14.tar.gz::https://github.com/quarkslab/tritondse/archive/refs/tags/v0.1.14.tar.gz
+	sha256sums = dd2ba0a583996b4584d54bb2fb7874a8c9f7eb8bc5011eac64f75feba211cb3a
+
+pkgname = python-tritondse
