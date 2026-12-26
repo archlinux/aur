@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.12.0 amd64 deb, resolved against core+extra 2026-12-24
 pkgname=openchamber-desktop-bin
 pkgver=2.12.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -41,6 +41,7 @@ conflicts=('openchamber-bin'
            'openchamber-desktop-appimage'
            'openchamber-desktop-git')
 optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without one'
+            'geoclue: Location portal backend service for geolocation requests (org.freedesktop.portal.Location)'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode on Broadwell and newer'

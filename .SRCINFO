@@ -1,7 +1,7 @@
 pkgbase = openchamber-desktop-bin
 	pkgdesc = Agentic Development Environment based on OpenCode AI agent
 	pkgver = 2.12.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://openchamber.dev
 	arch = x86_64
 	license = MIT
@@ -38,6 +38,7 @@ pkgbase = openchamber-desktop-bin
 	depends = systemd-libs
 	depends = xdg-utils
 	optdepends = dunst: org.freedesktop.Notifications daemon for sessions without one
+	optdepends = geoclue: Location portal backend service for geolocation requests (org.freedesktop.portal.Location)
 	optdepends = gnome-keyring: org.freedesktop.secrets credential storage
 	optdepends = gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME
 	optdepends = intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode on Broadwell and newer
