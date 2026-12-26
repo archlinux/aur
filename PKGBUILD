@@ -1,14 +1,14 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-bin
 pkgver=2.0.101652
-pkgrel=1
+pkgrel=2
 _distro=2.0.101652
 _channel=stable
 pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
 url="https://sunbird.tools/"
 license=('LicenseRef-custom')
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'libcups' 'libpulse'
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'libgcc' 'libstdc++' 'glib2' 'libcups' 'libpulse'
          'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
          'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs')
 optdepends=('discord-phoenix-sunbird: Sunbird plugin runtime and access-gate loader')
