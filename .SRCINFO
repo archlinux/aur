@@ -1,12 +1,14 @@
 pkgbase = atanks
 	pkgdesc = Atomic Tanks
 	pkgver = 6.6
-	pkgrel = 1
+	pkgrel = 2
 	url = http://atanks.sourceforge.net
 	arch = x86_64
 	license = GPL
 	depends = allegro4
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	source = http://downloads.sourceforge.net/project/atanks/atanks/atanks-6.6/atanks-6.6.tar.gz
 	sha256sums = bc6b1efc9fc7e7624fad1d8352d72e927be0fba2160bb25bb6b8bd6c6370bf43
 

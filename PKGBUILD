@@ -6,12 +6,12 @@
 
 pkgname=atanks
 pkgver=6.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Atomic Tanks"
 url="http://atanks.sourceforge.net"
 license=('GPL')
 arch=('x86_64')
-depends=('allegro4' 'gcc-libs')
+depends=('allegro4' 'glibc' 'libgcc' 'libstdc++')
 source=("http://downloads.sourceforge.net/project/atanks/atanks/atanks-${pkgver}/atanks-${pkgver}.tar.gz")
 sha256sums=('bc6b1efc9fc7e7624fad1d8352d72e927be0fba2160bb25bb6b8bd6c6370bf43')
 
