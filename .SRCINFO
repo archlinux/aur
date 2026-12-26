@@ -1,0 +1,25 @@
+pkgbase = ipclue-bin
+	pkgdesc = GeoClue2-compatible IP location service (prebuilt upstream Arch package)
+	pkgver = 0.3.5
+	pkgrel = 1
+	url = https://github.com/lingdiansr/ipclue
+	install = ipclue-bin.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = libgcc
+	depends = jq>=1.8.2
+	depends = systemd
+	depends = dbus
+	provides = geoclue
+	provides = ipclue
+	conflicts = geoclue
+	conflicts = ipclue
+	noextract = ipclue-0.3.5-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	backup = etc/ipclue/config.toml
+	source = ipclue-0.3.5-1-x86_64.pkg.tar.zst::https://github.com/lingdiansr/ipclue/releases/download/v0.3.5/ipclue-0.3.5-1-x86_64.pkg.tar.zst
+	sha256sums = 40951adee20d80a4e59d1ff5f6e0acf68efb6c3bb582e330d62896ff574500d5
+
+pkgname = ipclue-bin
