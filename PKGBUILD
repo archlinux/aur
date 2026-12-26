@@ -7,7 +7,7 @@ pkgname=(
   'python-ctranslate2'
 )
 pkgbase=ctranslate2
-pkgver=4.9.4
+pkgver=4.9.5
 pkgrel=1
 pkgdesc="A C++ and Python library for efficient inference with Transformer models."
 arch=('x86_64')
@@ -30,7 +30,7 @@ source=("git+https://github.com/OpenNMT/CTranslate2.git#tag=v$pkgver"
         'git+https://github.com/gabime/spdlog.git'
         'git+https://github.com/google/ruy.git'
         'git+https://github.com/pytorch/cpuinfo.git')
-sha256sums=('8867a7df42153640c0c326864f168d432dbaa510291f85f8df65c97ff39e810a'
+sha256sums=('890762f2a19408dafb43da148d75a0231805398c1a1504e82cadca9dd6835c1c'
             'SKIP'
             'SKIP'
             'SKIP'
