@@ -1,12 +1,12 @@
 # Maintainer: Julian Houba <info@craftingdragon.ch>
 pkgname=git-xet
 pkgver=0.2.1
-pkgrel=2
+pkgrel=3
 pkgdesc='Git LFS plugin that uploads and downloads using the Xet protocol'
 arch=('x86_64' 'aarch64')
 url='https://github.com/huggingface/xet-core'
 license=('Apache-2.0')
-depends=('gcc-libs' 'git' 'git-lfs' 'glibc' 'libgit2' 'openssl' 'zlib')
+depends=('git' 'git-lfs' 'glibc' 'libgcc' 'libgit2' 'openssl' 'zlib')
 makedepends=('cargo' 'cmake' 'git' 'pkgconf')
 options=('!lto')
 install="${pkgname}.install"
