@@ -1,6 +1,6 @@
 # Contributor: CountMurphy <spartan1086@gmail.com>
 pkgname=kavita-bin
-pkgver=0.9.1.4
+pkgver=0.9.2
 pkgrel=2
 pkgdesc="Self hosted ebook and comic reader"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -32,7 +32,7 @@ kavita.sysusers
 kavita.tmpfiles
 )
 sha512sums_x86_64=(
-4a2ec939eaa05e2f4dc68fc94b33a0e0a00efd0d9741abc237a4f1a338724c17a07887003d8cfb0209e106bb9cd704c010e18d2f32f6712783cd39689bdd0fe9
+06012047b2ea8dd5d4fa8f82d694c55d3548afcf73152f14f10af7a5fc12be6dd2a152397b9e771ff8139829a597fb8b86dffdb21e0be1c3e71a3c87e8690800
 'SKIP'
 'SKIP'
 'SKIP'
@@ -63,13 +63,13 @@ build() {
 package() {
 
 mkdir -p $pkgdir/opt/kavita
-install -Dm 644 $srcdir/Kavita/config/appsettings-init.json  $pkgdir/etc/Kavita/appsettings.json
+install -Dm 644 $srcdir/Kavita/appsettings-init.json  $pkgdir/etc/Kavita/appsettings.json
 cp -Ra $srcdir/Kavita/* $pkgdir/opt/kavita
 install -Dm 644 ${srcdir}/kavita.sysusers "${pkgdir}"/usr/lib/sysusers.d/${pkgname}.conf
 install -Dm 644 ${srcdir}/kavita.tmpfiles "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
 install=kavita.install
 install -Dm 644 ${srcdir}/kavita.service -t "$pkgdir"/usr/lib/systemd/system/
-rm $pkgdir/opt/kavita/config/appsettings-init.json
-ln -s /etc/Kavita/appsettings.json $pkgdir/opt/kavita/config/appsettings-init.json
+rm $pkgdir/opt/kavita/appsettings-init.json
+ln -s /etc/Kavita/appsettings.json $pkgdir/opt/kavita/appsettings-init.json
 
 }
