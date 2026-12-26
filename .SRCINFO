@@ -1,6 +1,6 @@
 pkgbase = libmodsecurity-git
 	pkgdesc = A cross platform web application firewall engine for Apache, IIS and Nginx, git HEAD
-	pkgver = v3.0.15.r0.g0fb4aff
+	pkgver = v3.0.19.r0.g3e7c72a
 	pkgrel = 1
 	url = https://github.com/SpiderLabs/ModSecurity
 	install = libmodsecurity-git.install
@@ -8,7 +8,6 @@ pkgbase = libmodsecurity-git
 	license = Apache-2.0
 	makedepends = git
 	depends = curl
-	depends = gcc-libs
 	depends = geoip
 	depends = glibc
 	depends = libgcc

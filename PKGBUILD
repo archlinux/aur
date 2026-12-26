@@ -8,7 +8,7 @@
 
 pkgname=libmodsecurity-git
 _name=modsecurity
-pkgver=v3.0.15.r0.g0fb4aff
+pkgver=v3.0.19.r0.g3e7c72a
 pkgrel=1
 pkgdesc='A cross platform web application firewall engine for Apache, IIS and Nginx, git HEAD'
 arch=('x86_64')
@@ -16,7 +16,6 @@ url='https://github.com/SpiderLabs/ModSecurity'
 license=('Apache-2.0')
 depends=(
     'curl'
-    'gcc-libs'
     'geoip'
     'glibc'
     'libgcc'
