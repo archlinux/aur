@@ -1,6 +1,6 @@
 pkgbase = python-speechrecognition
 	pkgdesc = Speech recognition module for Python, supporting several engines and APIs
-	pkgver = 3.18.1
+	pkgver = 3.19.0
 	pkgrel = 1
 	url = https://github.com/Uberi/speech_recognition
 	arch = any
@@ -25,6 +25,7 @@ pkgbase = python-speechrecognition
 	depends = python-audioop-lts
 	depends = python-standard-aifc
 	depends = python-typing_extensions
+	optdepends = python-pluggy: recognizer plugin API
 	optdepends = python-pyaudio: required for microphone input
 	optdepends = python-librosa: required for audio split
 	optdepends = python-pocketsphinx: CMU Sphinx backend (local)
@@ -45,7 +46,7 @@ pkgbase = python-speechrecognition
 	optdepends = python-boto3: Amazon Lex and Amazon Transcribe backends
 	optdepends = python-botocore: required for Amazon Transcribe
 	optdepends = python-cohere: Cohere API backend
-	source = python-speechrecognition-3.18.1.tgz::https://github.com/Uberi/speech_recognition/archive/refs/tags/3.18.1.tar.gz
-	b2sums = a6c3e2367e215325f67a90732ffed4c5d55a02c508a96fa1f0855e9395fdd2d62f85b33218a9afcab0c1f84b4ad842d7e3ddfabf8d040342622b9806f97f3886
+	source = python-speechrecognition-3.19.0.tgz::https://github.com/Uberi/speech_recognition/archive/refs/tags/3.19.0.tar.gz
+	b2sums = 0f093865bc123f08da44f9b032f60d0a16ce84cefc4e5036b1adb8c6ddb647cf825e79fee6665f2a25f9be02d3942c76ec0ddbe7e435ba56c1e4d4a121f7df72
 
 pkgname = python-speechrecognition

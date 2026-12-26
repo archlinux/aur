@@ -6,7 +6,7 @@
 
 pkgname=python-speechrecognition
 pkgdesc='Speech recognition module for Python, supporting several engines and APIs'
-pkgver=3.18.1
+pkgver=3.19.0
 pkgrel=1
 url='https://github.com/Uberi/speech_recognition'
 arch=(any)
@@ -38,6 +38,7 @@ depends=(
   'python-typing_extensions'
 )
 optdepends=(
+  'python-pluggy: recognizer plugin API'
   'python-pyaudio: required for microphone input'
   'python-librosa: required for audio split'
   'python-pocketsphinx: CMU Sphinx backend (local)'
@@ -60,7 +61,7 @@ optdepends=(
   'python-cohere: Cohere API backend'
 )
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('a6c3e2367e215325f67a90732ffed4c5d55a02c508a96fa1f0855e9395fdd2d62f85b33218a9afcab0c1f84b4ad842d7e3ddfabf8d040342622b9806f97f3886')
+b2sums=('0f093865bc123f08da44f9b032f60d0a16ce84cefc4e5036b1adb8c6ddb647cf825e79fee6665f2a25f9be02d3942c76ec0ddbe7e435ba56c1e4d4a121f7df72')
 
 build() {
   cd "speech_recognition-${pkgver}"
