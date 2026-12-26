@@ -1,6 +1,6 @@
 pkgbase = rust-anything-bin
 	pkgdesc = Incrementally port applications to Rust and verify them against recorded behavior
-	pkgver = 6.0.0
+	pkgver = 6.4.0
 	pkgrel = 1
 	url = https://github.com/erkamyaman/rust-anything
 	arch = x86_64
@@ -24,13 +24,13 @@ pkgbase = rust-anything-bin
 	optdepends = wasm-bindgen: build WebAssembly bindings with the exact version from Cargo.lock
 	optdepends = android-tools: provide adb for Android on-device recording and diffing
 	optdepends = git: include repository commit hashes in audit log entries
-	provides = rust-anything=6.0.0
+	provides = rust-anything=6.4.0
 	conflicts = rust-anything
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/erkamyaman/rust-anything/releases/download/v6.0.0/rust-anything-v6.0.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d12e0e0793440e3834c71ca003a9f449d32ad38ca1df45129904272d49a2f61f
-	source_aarch64 = https://github.com/erkamyaman/rust-anything/releases/download/v6.0.0/rust-anything-v6.0.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3f2c4246048726a43cb2030142b7ec974898a595c8b2e46a891d8f7f436ba594
+	source_x86_64 = https://github.com/erkamyaman/rust-anything/releases/download/v6.4.0/rust-anything-v6.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = bbf569b887b68f2d213bddf6865c844d3970a5fe105dd3f52177f82f7c9284ad
+	source_aarch64 = https://github.com/erkamyaman/rust-anything/releases/download/v6.4.0/rust-anything-v6.4.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = de5f932cfda2c6d484db17048ef7619d329b3acbfea3952c6f30c86d55338e12
 
 pkgname = rust-anything-bin
