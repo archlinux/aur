@@ -6,7 +6,7 @@
 # Contributor: rodrigo21
 
 pkgname='vkpost'
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.'
 arch=('x86_64')
@@ -19,9 +19,10 @@ optdepends=('reshade-shaders-git: collection of shaders to use with vkPost'
             'wayland: key bindings in native Wayland games'
             'libxkbcommon: key bindings in native Wayland games'
             'curl: downloading shaders with vkpost shaders install')
-source=("${url}/releases/download/v${pkgver}/vkPost-${pkgver}.tar.gz")
+# GitHub's source archive of the release's tag ("Source code (tar.gz)" on the release page)
+source=("vkPost-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 # updated with updpkgsums when releasing, the release workflow does it automatically
-b2sums=('6ced91fe84287f486e30b19ec443d799c0e3b31b3ccbbdc156d07884b7894dbffc181691efd6d47eafa5c7cd11041f116252e42f8cd6978b11d6eaa02ec7d0c0')
+b2sums=('7b5e16b0ab0b645c0a5abef6e328ee01489951a98896767299cfb6f40498ca8b0376befed4a35aea9619f88349611533bf46d9e7ded7e60a9054083011c7edf0')
 # the default config is read from /etc/vkPost.conf; pacman keeps local changes on upgrades (new defaults go to .pacnew)
 backup=('etc/vkPost.conf')
 install=vkpost.install
