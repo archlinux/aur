@@ -1,6 +1,6 @@
 pkgbase = shorin-dux-niri-git
 	pkgdesc = Shorin Dux Shell (DMS) Niri desktop environment (Core Configs & Installer)
-	pkgver = r198.0fa078f
+	pkgver = r199.6649453
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-dux-niri
 	arch = any
@@ -45,7 +45,7 @@ pkgbase = shorin-dux-niri-git
 	optdepends = tumbler: Thumbnail service
 	optdepends = poppler-glib: PDF rendering
 	optdepends = thunar-archive-plugin: Thunar plugin
-	optdepends = thunar-smart-actions-git: Thunar context menu
+	optdepends = thunar-smart-actions-git>=r14: Thunar context menu
 	optdepends = thunar-volman: Thunar volume manager
 	optdepends = gvfs-mtp: MTP support
 	optdepends = gvfs-gphoto2: PTP support
