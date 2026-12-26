@@ -1,0 +1,169 @@
+diff --git a/crates/net/src/addrs.rs b/crates/net/src/addrs.rs
+index dc0d276..12116c4 100644
+--- a/crates/net/src/addrs.rs
++++ b/crates/net/src/addrs.rs
+@@ -43,6 +43,12 @@ const SHARED_V4: (u32, u32) = (0x6440_0000, 10); // 100.64.0.0/10
+ /// costs the peer part of that bounded budget.
+ pub const MAX_HOST_ADDRESSES: usize = 8;
+ 
++/// Destination used to ask the routing table which IPv4 source it would pick.
++///
++/// A connected datagram socket sends nothing, so this is a question rather than
++/// traffic and any routable address serves.
++const V4_ROUTE_QUESTION: SocketAddrV4 = SocketAddrV4::new(Ipv4Addr::new(1, 1, 1, 1), 80);
++
+ /// Destination used to ask the routing table which IPv6 source it would pick.
+ ///
+ /// A connected datagram socket sends nothing, so this is a question rather than
+@@ -69,11 +75,27 @@ fn wanted(addr: Ipv4Addr, shared: bool) -> bool {
+     shared && in_network(addr, SHARED_V4.0, SHARED_V4.1)
+ }
+ 
+-/// Every private IPv4 address on an interface that is up.
+-#[cfg(any(target_os = "linux", target_os = "macos", windows))]
+-fn enumerated_v4(shared: bool) -> Vec<IpAddr> {
++/// Merge the default route's source with the enumerated interface addresses.
++///
++/// **The default route's source comes first and is offered even in shared
++/// address space.** Campus and enterprise wireless networks numbered out of
++/// `100.64.0.0/10` are this machine's local segment rather than an overlay:
++/// withholding that source leaves the active LAN with no host candidate at all,
++/// while overlay interfaces in the same range (such as `tailscale0`) are not
++/// the default route and remain gated behind `shared`. A public source is
++/// still excluded, because a reflexive probe discovers it.
++fn collect_v4(
++    primary: Option<Ipv4Addr>,
++    interfaces: impl IntoIterator<Item = Ipv4Addr>,
++    shared: bool,
++) -> Vec<IpAddr> {
+     let mut found: Vec<IpAddr> = Vec::new();
+-    for addr in crate::sys::interface_v4() {
++    if let Some(primary) = primary
++        && wanted(primary, true)
++    {
++        found.push(IpAddr::V4(primary));
++    }
++    for addr in interfaces {
+         if !wanted(addr, shared) {
+             continue;
+         }
+@@ -86,6 +108,17 @@ fn enumerated_v4(shared: bool) -> Vec<IpAddr> {
+     found
+ }
+ 
++/// Every private IPv4 address on an interface that is up and running, plus a
++/// shared-space primary route when the active LAN uses `100.64.0.0/10`.
++#[cfg(any(target_os = "linux", target_os = "macos", windows))]
++fn enumerated_v4(shared: bool) -> Vec<IpAddr> {
++    collect_v4(
++        local_toward(V4_ROUTE_QUESTION),
++        crate::sys::interface_v4(),
++        shared,
++    )
++}
++
+ /// Whether a probed IPv6 source is one to offer as a host candidate.
+ ///
+ /// Separate from the probe so the decision can be checked without a machine
+@@ -249,6 +282,33 @@ mod tests {
+         }
+     }
+ 
++    /// **A primary LAN in shared space is offered without opening overlays.**
++    ///
++    /// A campus or enterprise network in `100.64.0.0/10` is the default route,
++    /// while an overlay interface in the same range is not; the first must be
++    /// offered by default so peers on the same LAN have a candidate, while the
++    /// overlay waits for `shared` and a public route is never offered here.
++    #[test]
++    fn a_default_route_in_shared_space_is_offered_without_opening_overlays() {
++        let lan: Ipv4Addr = "100.69.96.121".parse().unwrap();
++        let overlay: Ipv4Addr = "100.76.28.23".parse().unwrap();
++        let tunnel: Ipv4Addr = "172.16.0.2".parse().unwrap();
++        let public: Ipv4Addr = "203.0.113.5".parse().unwrap();
++
++        assert_eq!(
++            collect_v4(Some(lan), [lan, overlay, tunnel], false),
++            vec![IpAddr::V4(lan), IpAddr::V4(tunnel)],
++        );
++        assert_eq!(
++            collect_v4(Some(lan), [lan, overlay, tunnel], true),
++            vec![IpAddr::V4(lan), IpAddr::V4(overlay), IpAddr::V4(tunnel)],
++        );
++        assert_eq!(
++            collect_v4(Some(public), [public, overlay], false),
++            Vec::<IpAddr>::new(),
++        );
++    }
++
+     /// Only a source the world can route back to is offered. The probe asks
+     /// the routing table which source would reach a global destination, and on
+     /// a network built on unique-local addressing the answer is a ULA:
+diff --git a/crates/net/src/linux/addrs.rs b/crates/net/src/linux/addrs.rs
+index c9a91cd..775621d 100644
+--- a/crates/net/src/linux/addrs.rs
++++ b/crates/net/src/linux/addrs.rs
+@@ -2,8 +2,17 @@
+ 
+ use core::net::Ipv4Addr;
+ 
+-/// Every IPv4 address on an interface that is up, as the system lists them;
+-/// which of them to offer is decided above.
++/// Administratively up and carrying a link, matching Windows' `IfOperStatusUp`.
++///
++/// `IFF_UP` alone is set on idle container bridges (`docker0`, `br-*`), down
++/// personal-area interfaces (`pan0`) and unplugged Ethernet ports, which would
++/// spend host-candidate slots on dead segments and draw `EHOSTUNREACH` checks;
++/// active broadcast links and point-to-point tunnels (`tailscale0`, WireGuard)
++/// carry `IFF_RUNNING` as well.
++const LIVE: u32 = (libc::IFF_UP | libc::IFF_RUNNING) as u32;
++
++/// Every IPv4 address on an interface that is up and running, as the system
++/// lists them; which of them to offer is decided above.
+ pub(crate) fn interface_v4() -> Vec<Ipv4Addr> {
+     let mut list: *mut libc::ifaddrs = core::ptr::null_mut();
+     // SAFETY: getifaddrs writes one pointer to a list it allocates and owns.
+@@ -20,7 +29,7 @@ pub(crate) fn interface_v4() -> Vec<Ipv4Addr> {
+         let entry = unsafe { &*node };
+         node = entry.ifa_next;
+ 
+-        if entry.ifa_addr.is_null() || entry.ifa_flags & (libc::IFF_UP as u32) == 0 {
++        if entry.ifa_addr.is_null() || entry.ifa_flags & LIVE != LIVE {
+             continue;
+         }
+         // SAFETY: a non-null ifa_addr points at a sockaddr, and the family
+@@ -38,3 +47,19 @@ pub(crate) fn interface_v4() -> Vec<Ipv4Addr> {
+     unsafe { libc::freeifaddrs(list) };
+     found
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// Loopback is always up and running, so a walk that checks the wrong
++    /// flags or address family fails on any machine.
++    #[test]
++    fn the_walk_finds_an_address_on_an_interface_that_is_running() {
++        let found = interface_v4();
++        assert!(
++            found.contains(&Ipv4Addr::LOCALHOST),
++            "the loopback address was not listed: {found:?}"
++        );
++    }
++}
+diff --git a/packaging/lowlatd.env b/packaging/lowlatd.env
+index b791b16..fcd1128 100644
+--- a/packaging/lowlatd.env
++++ b/packaging/lowlatd.env
+@@ -9,7 +9,9 @@ KESSEL_WS_SERVER=
+ KESSEL_SESSION=
+ 
+ # The flags the daemon is started with, split on whitespace. For example:
+-# LOWLATD_ARGS=--output card0:HDMI-A-1 --clipboard send
++# LOWLATD_ARGS=--output card0:HDMI-A-1 --clipboard send --shared-address-space
++# (--shared-address-space offers 100.64.0.0/10 overlay interfaces such as
++# Tailscale; a primary LAN route in 100.64.0.0/10 is offered automatically.)
+ # The display is captured unless --synth asks for the generator instead.
+ LOWLATD_ARGS=
+ 

@@ -1,0 +1,77 @@
+#!/bin/sh
+# Keep physical 100.64.0.0/10 (RFC 6598 CGNAT) broadcast LAN interfaces
+# reachable alongside Tailscale:
+#   1. Return from Tailscale's `ip filter ts-input` chain for packets arriving
+#      on a physical LAN interface addressed to that interface's own IP (keeps
+#      anti-spoofing drop intact for Tailscale's own 100.x.y.z/32 address).
+#   2. Refresh `ip rule pref 5209 from <lan-ip> lookup main` and prune stale
+#      DHCP leases so replies from the LAN address never route into table 52.
+set -eu
+
+# Run on NetworkManager lifecycle events or direct invocation (`ExecStartPre`).
+case "${2:-sync}" in
+    sync|up|down|dhcp4-change|connectivity-change) ;;
+    *) exit 0 ;;
+esac
+
+in_cgnat() {
+    case "$1" in
+        100.*)
+            second=$(printf '%s' "$1" | cut -d. -f2)
+            [ "$second" -ge 64 ] 2>/dev/null && [ "$second" -le 127 ] 2>/dev/null
+            ;;
+        *) return 1 ;;
+    esac
+}
+
+# Collect "<ifname> <ipv4>" pairs on operational broadcast interfaces (excludes
+# loopback, point-to-point TUN/WireGuard overlays, and NO-CARRIER links).
+active_pairs=""
+if command -v ip >/dev/null 2>&1; then
+    active_Ifs=$(ip -o link show | awk -F': ' '/<[^>]*BROADCAST[^>]*LOWER_UP/ {sub(/@.*/, "", $2); print $2}')
+    for dev in $active_Ifs; do
+        addrs=$(ip -4 -o addr show dev "$dev" scope global 2>/dev/null | awk '{sub(/\/.*/, "", $4); print $4}')
+        for addr in $addrs; do
+            if in_cgnat "$addr"; then
+                active_pairs="${active_pairs}${dev}:${addr} "
+            fi
+        done
+    done
+fi
+
+# 1. Sync nftables `ip filter ts-input` return rules.
+if command -v nft >/dev/null 2>&1 && nft list chain ip filter ts-input >/dev/null 2>&1; then
+    handles=$(nft -a list chain ip filter ts-input 2>/dev/null | awk '/comment "lowlat-cgnat-lan"/ {print $NF}')
+    for h in $handles; do
+        nft delete rule ip filter ts-input handle "$h" 2>/dev/null || true
+    done
+    for pair in $active_pairs; do
+        dev=${pair%%:*}
+        addr=${pair#*:}
+        nft insert rule ip filter ts-input iifname "$dev" ip daddr "$addr" return comment '"lowlat-cgnat-lan"' 2>/dev/null || true
+    done
+fi
+
+# 2. Sync policy routing rule 5209 ahead of Tailscale's table 52 (5270).
+if command -v ip >/dev/null 2>&1 && ip -4 rule show | grep -q '^5270:'; then
+    existing=$(ip -4 rule show | awk '$1 == "5209:" && $2 == "from" && $4 == "lookup" && $5 == "main" {print $3}')
+    for old_ip in $existing; do
+        if in_cgnat "$old_ip"; then
+            keep=0
+            for pair in $active_pairs; do
+                [ "${pair#*:}" = "$old_ip" ] && keep=1
+            done
+            if [ "$keep" -eq 0 ]; then
+                ip -4 rule del pref 5209 from "$old_ip" lookup main 2>/dev/null || true
+            fi
+        fi
+    done
+    for pair in $active_pairs; do
+        addr=${pair#*:}
+        if ! ip -4 rule show | awk '$1 == "5209:" {print $3}' | grep -qx "$addr"; then
+            ip -4 rule add pref 5209 from "$addr" lookup main 2>/dev/null || true
+        fi
+    done
+fi
+
+exit 0

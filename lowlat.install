@@ -1,4 +1,5 @@
 post_install() {
+    [[ -x /usr/lib/lowlat/cgnat-lan-sync ]] && /usr/lib/lowlat/cgnat-lan-sync "" sync || true
     cat <<'EOF'
 ==> lowlat (Parsec 协议 Linux 被控端) 初始化步骤：
   1. 登录 Parsec 账号并写入 /etc/lowlat/lowlatd.env（自动重启 lowlatd）：
@@ -7,12 +8,16 @@ post_install() {
   2. 在当前桌面用户下启用会话辅助与系统托盘服务（提供多屏布局、改分辨率、剪贴板与防息屏）：
        systemctl --user enable --now lowlat-session.service lowlat-tray.service
 
-  提示：若需在 SDDM 登录界面即支持被控，可参考：
-       /usr/share/doc/lowlat/sddm-10-wayland.conf.example
+  提示：
+  - 若需同时允许 Tailscale 等 100.64.0.0/10 虚拟组网直连，可在 /etc/lowlat/lowlatd.env 设置：
+      LOWLATD_ARGS=--shared-address-space
+  - 若需在 SDDM 登录界面即支持被控，可参考：
+      /usr/share/doc/lowlat/sddm-10-wayland.conf.example
 EOF
 }
 
 post_upgrade() {
+    [[ -x /usr/lib/lowlat/cgnat-lan-sync ]] && /usr/lib/lowlat/cgnat-lan-sync "" sync || true
     cat <<'EOF'
 ==> lowlat 已更新。为避免中断正在进行的远控会话，服务未自动重启。
     请在方便时执行：
@@ -24,6 +29,12 @@ EOF
 pre_remove() {
     if [[ -d /run/systemd/system ]]; then
         systemctl disable --now lowlatd.service 2>/dev/null || true
+    fi
+    if command -v nft >/dev/null 2>&1 && nft list chain ip filter ts-input >/dev/null 2>&1; then
+        local h
+        for h in $(nft -a list chain ip filter ts-input 2>/dev/null | awk '/comment "lowlat-cgnat-lan"/ {print $NF}'); do
+            nft delete rule ip filter ts-input handle "$h" 2>/dev/null || true
+        done
     fi
 }
 
