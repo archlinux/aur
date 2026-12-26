@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=rbitcoin
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 pkgdesc='Bitcoin full node with a relational archive, pure-Rust consensus and Electrum'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('914167ab3aaba3d5c4eefc1ec34d42ed61b6e9c004e64b87f83eb7f32b1405bb')
+sha256sums=('58345fe6d9c8547786a8d914d2d65accc18f2e225de5d269dbeee3fd4e87f358')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
