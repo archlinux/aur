@@ -6,12 +6,12 @@
 pkgname=autotag-bin
 _pkgname=${pkgname%-bin}
 pkgver=4.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Automatic tagging and renaming of TV show episodes and movies'
 arch=('x86_64')
 url='https://github.com/jamerst/AutoTag'
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib')
 makedepends=('unzip')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")

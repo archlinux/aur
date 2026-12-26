@@ -1,13 +1,14 @@
 pkgbase = autotag-bin
 	pkgdesc = Automatic tagging and renaming of TV show episodes and movies
 	pkgver = 4.1.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jamerst/AutoTag
 	arch = x86_64
 	license = MIT
 	makedepends = unzip
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	provides = autotag
 	conflicts = autotag
