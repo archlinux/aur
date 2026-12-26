@@ -9,7 +9,7 @@ _pkgmainver=74
 _pkgminorver=2
 pkgname="${_pkgname}${_pkgmainver}"
 pkgver="${_pkgmainver}.${_pkgminorver}"
-pkgrel=11
+pkgrel=12
 pkgdesc="International Components for Unicode library (legacy version ${_pkgmainver})."
 arch=(
   'i486'
@@ -23,7 +23,7 @@ arch=(
 url="http://www.icu-project.org/"
 license=('Unicode-3.0')
 depends=(
-  'gcc-libs'
+  'libgcc' 'libstdc++'
   'glibc'
 )
 makedepends=(
