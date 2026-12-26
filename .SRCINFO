@@ -1,6 +1,6 @@
 pkgbase = slacrawl-bin
 	pkgdesc = Slack command-line client with a SQLite backend
-	pkgver = 0.13.2
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/openclaw/slacrawl
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = slacrawl-bin
 	provides = slacrawl
 	conflicts = slacrawl
 	options = !debug
-	source = slacrawl-bin-0.13.2-LICENSE::https://raw.githubusercontent.com/openclaw/slacrawl/v0.13.2/LICENSE
+	source = slacrawl-bin-0.14.0-LICENSE::https://raw.githubusercontent.com/openclaw/slacrawl/v0.14.0/LICENSE
 	sha256sums = 021abf1cacb291c2b0be92ab078d6c336f859f1bec9a3a3afbc039362971e31e
-	source_x86_64 = slacrawl-bin-0.13.2-x86_64.tar.gz::https://github.com/openclaw/slacrawl/releases/download/v0.13.2/slacrawl_0.13.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = f73c5815b108fb6f5984040f86ce5d0dffa26eaa19ea1e8aece37169f6503ff3
-	source_aarch64 = slacrawl-bin-0.13.2-aarch64.tar.gz::https://github.com/openclaw/slacrawl/releases/download/v0.13.2/slacrawl_0.13.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9560f5316b16612cc9cea849d67160afc03022d2ad47599398e58671b04181bb
+	source_x86_64 = slacrawl-bin-0.14.0-x86_64.tar.gz::https://github.com/openclaw/slacrawl/releases/download/v0.14.0/slacrawl_0.14.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 444ec37d3a611b5e1751235cb1cbe89fbacc52c70023cb9c6272ab6406c0640c
+	source_aarch64 = slacrawl-bin-0.14.0-aarch64.tar.gz::https://github.com/openclaw/slacrawl/releases/download/v0.14.0/slacrawl_0.14.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = f16584ab83d7a9e2914d2325708d0aa8ee47fbe864027dd673442396ea269887
 
 pkgname = slacrawl-bin
