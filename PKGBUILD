@@ -27,7 +27,7 @@
 # degraded-but-working state this package shipped with before #822).
 
 pkgname=rkd-dev-bin
-pkgver=0.5.1_beta.2
+pkgver=0.6.0_beta.1
 pkgrel=1
 pkgdesc="RKD desktop client (beta/development channel)"
 arch=(x86_64)
@@ -62,11 +62,11 @@ optdepends=('libayatana-appindicator: tray icon support')
 # uses the hyphenated form there even though the .deb's own control file
 # reports a tilde per Debian pre-release convention).
 # _tag: the Forgejo release tag the asset was uploaded under.
-_pkgver=0.5.1-beta.2
-_tag=v0.5.1-beta.2
+_pkgver=0.6.0-beta.1
+_tag=v0.6.0-beta.1
 
 source=("$pkgname-$pkgver.deb::https://git.rkd.nanoya.biz/rkd/releases/releases/download/${_tag}/RKD-electron-rkd_${_pkgver}_amd64.deb")
-sha256sums=('ec5fff52118eec607ed739d2d8c965ec18daff649d784fd7c83abf9136a8057d')
+sha256sums=('0ab0eb2619d74e59b9db0cf47be92fcfa4a79515358f0c1985006e3afac2cb81')
 noextract=("$pkgname-$pkgver.deb")
 # Tells whoever removes the package how to remove the rkd-activity user
 # service the app may have installed (#1145); root can't reach user units.
