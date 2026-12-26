@@ -1,0 +1,17 @@
+pkgbase = ftlc-git
+	pkgdesc = FTLC is a fast C23 and C++23 compiler with its own runtime and library.
+	pkgver = 0.4.25.r0.g9100b97
+	pkgrel = 1
+	url = https://github.com/rysana-os/ftlc
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = git
+	provides = ftlc=0.4.25.r0.g9100b97
+	conflicts = ftlc
+	options = !strip
+	options = !debug
+	source = git+https://github.com/rysana-os/ftlc.git
+	sha256sums = SKIP
+
+pkgname = ftlc-git
