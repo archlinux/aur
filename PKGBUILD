@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.15.1
+pkgver=4.15.2
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -76,7 +76,7 @@ options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('260b93d7d84432dac0f6da882bb1ac3678206289ade388fa9cafbf47c9fc760b')
+sha256sums=('69dfb25fb698d8223fd97fe274f9de10709db722b983dbca7fc2314edf7117a1')
 
 build() {
     cd "eDEX-DE-${pkgver}"
