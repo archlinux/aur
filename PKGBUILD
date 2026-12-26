@@ -1,3 +1,10 @@
+# Deshader Distribution Scripts  Copyright (C) 2026  Ondřej Sabela
+# Licensed under GPLNC-1.0 (PerryLink edition, revised 2026-12-21; LicenseRef-PerryLink-GPLNC-1.0).
+# See LICENSE and NOTICE for the full terms.  No license is granted to
+# Anthropic, PBC or any other Excluded Party.  There is NO WARRANTY.
+#
+# SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+
 # Maintainer: o.s.dv.f@seznam.cz
 pkgname=deshader-git
 pkgver=r3ad3f88
@@ -36,7 +43,7 @@ sha256sums=('SKIP'
             '00bcebeeb6423504e5b877c398751bfa15df23266131ffe1fb3058e2f1511de4'
             'dd20694f4cc973e44ce5df87a7da166515aa9df6a8045fa13df726980308aa92'
             '067392a62f68bf6354c9fefc34788b9a350f56e19ac899248da1142df7541e4b')
-license=('GPL-3.0-or-later')
+license=('LicenseRef-PerryLink-GPLNC-1.0')
 
 # Debian/Ubuntu metadata used by generate-pacscript.bash
 _deb_maintainer="OSDVF <o.s.dv.f@seznam.cz>"

@@ -7,7 +7,7 @@ pkgbase = deshader-git
 	arch = aarch64
 	arch = armv7h
 	arch = i686
-	license = GPL-3.0-or-later
+	license = LicenseRef-PerryLink-GPLNC-1.0
 	makedepends = git
 	makedepends = zig=0.17.1
 	makedepends = binutils

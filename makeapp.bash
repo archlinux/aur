@@ -1,4 +1,12 @@
 #!/bin/bash
+#
+# Deshader Distribution Scripts  Copyright (C) 2026  Ondřej Sabela
+# Licensed under GPLNC-1.0 (PerryLink edition, revised 2026-12-21; LicenseRef-PerryLink-GPLNC-1.0).
+# See LICENSE and NOTICE for the full terms.  No license is granted to
+# Anthropic, PBC or any other Excluded Party.  There is NO WARRANTY.
+#
+# SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+
 original_dir=$(pwd)
 srcdir=$original_dir/src
 

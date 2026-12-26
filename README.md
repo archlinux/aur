@@ -36,4 +36,4 @@ It will create `Deshader.app`. To install it, drag and drop it to the Applicatio
 Packages for macOS, several Linux distributions and Windows are available on [Deshader releases page](https://github.com/osdvf/deshader/releases).
 
 ## License
-These build scripts are public domain. Deshader (including the icons) is licensed under GPL 3.
+These build scripts are public domain. Deshader (including the icons) is licensed under the GPLv3-Derived Copyleft + NO CLAUDE License (GPLNC-1.0).

@@ -1,4 +1,11 @@
 #!/bin/bash
+#
+# Deshader Distribution Scripts  Copyright (C) 2026  Ondřej Sabela
+# Licensed under GPLNC-1.0 (PerryLink edition, revised 2026-12-21; LicenseRef-PerryLink-GPLNC-1.0).
+# See LICENSE and NOTICE for the full terms.  No license is granted to
+# Anthropic, PBC or any other Excluded Party.  There is NO WARRANTY.
+#
+# SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
 
 # Builds a Debian package using Pacstall from the local deshader-git pacscript
 set -e
