@@ -1,6 +1,6 @@
 pkgbase = thunar-smart-actions-git
 	pkgdesc = Context-aware Thunar actions for clipboard images, symlinks, file conversion and custom scripts
-	pkgver = r20.8499403
+	pkgver = r21.395ca00
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/thunar-smart-actions
 	arch = x86_64
