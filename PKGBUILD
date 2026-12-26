@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo-desktop
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc='Desktop client for mcbtodo workspaces'
 arch=('x86_64' 'aarch64')
@@ -12,19 +12,19 @@ depends=('mcbtodo-workspace-ipc-9' 'glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcomm
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('63f29d7be55648448b9de21111e95937ff39f09644acc074bf2eb673a9a95d90')
+sha256sums=('69f6a495e8f3e6723486d40fc40c352e498d7bad556b745d79a43f4761725270')
 
 build() {
   export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src"
   cd "$srcdir/$pkgname-$pkgver"
   cargo build --locked --release --target-dir target --bin mcbtodo-desktop
-  [[ $(target/release/mcbtodo-desktop --build-info) == '{"version":"0.11.3","sdk":"0.11.1","workspace_ipc":9}' ]]
+  [[ $(target/release/mcbtodo-desktop --build-info) == '{"version":"0.11.4","sdk":"0.11.1","workspace_ipc":9}' ]]
 }
 
 check() {
   cd "$srcdir/$pkgname-$pkgver/target/release"
   [[ $(./mcbtodo-desktop --version) == "mcbtodo-desktop $pkgver" ]] &&
-    [[ $(./mcbtodo-desktop --build-info) == '{"version":"0.11.3","sdk":"0.11.1","workspace_ipc":9}' ]]
+    [[ $(./mcbtodo-desktop --build-info) == '{"version":"0.11.4","sdk":"0.11.1","workspace_ipc":9}' ]]
 }
 
 package() {
