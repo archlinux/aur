@@ -32,7 +32,7 @@
 # which reads the release's CI-signed SHA256SUMS.txt. updpkgsums only sees
 # the selected variants and cannot fill the _vt_assets_<arch> tables.
 pkgname=voxtype-bin-rc
-pkgver=1.4.1.rc1
+pkgver=1.4.2.rc3
 pkgrel=1
 pkgdesc="Push-to-talk voice-to-text for Linux (pre-built release candidate binaries)"
 arch=('x86_64' 'aarch64')
@@ -135,16 +135,16 @@ source=(
     "voxtype-$pkgver.tar.gz.asc::$_github/voxtype-$_vt_ver.tar.gz.asc"
 )
 sha256sums=(
-    '1ef55921c4f6d628648dd271bb26711373bd1a68f54bde900368a39a7e22309c'  # config/default.toml
-    'dbbb1a299db45ba4af99af3ce6ad179b783c615b9512b4f966c6506e56949fc6'  # voxtype.service
+    '6892f308ad2d79476c32bfa9e4365fcbd29f6211932e7bb215c56a331b10d73c'  # config/default.toml
+    '6cd17bf6ee7b715005c3bb01f2304e98fa0e006d6c2c0be7fe2a88a5f302119a'  # voxtype.service
     '3cb6e657de4b3fbad4df61e031a44bd757bfe2da15d7b9946116549adf3f76c2'  # voxtype.bash
     'e37d12dc953d66c435502119f71150f5d1618274ccf4475d8a78a2cf05cdcd95'  # voxtype.zsh
     '8018df5031cda5a8c24b06b683e049b7293d7ac008a9e7e3656c39ba14f836d5'  # voxtype.fish
     '31123c45b4ff9cb5fd9e01083350fea6ccaf14969013fd48e4c95fdf89e6eb4b'  # LICENSE
-    'cbb5127b2e615936c93a5efeb2ae9fb2e6a609292b6b3a51be78c4fb03cd4c8e'  # README.md
+    'b3aeb99361262fd9735ad0d190a2f70fd5c2cc1e5794707377b063dad6ad6b6d'  # README.md
     '93c6ae3e47f95486d1e4fa2572d1e367e83f813706eaf190ec676709bcc89e17'  # voxtype-configure.desktop
     'ce367b2c0b9c830945aaf59cb321352a9b24be77022b67696ac5f9198ebae213'  # voxtype-configure-launcher
-    'b1bc9f502c901715a2de1637a8f1f50438dec0d4cc217e8c7221be3e6b33bc12'  # voxtype-$pkgver.tar.gz (source archive)
+    '0165fa3b942ad30c74491d660118677e69c2bc87943d320007ae5688e87d221f'  # voxtype-$pkgver.tar.gz (source archive)
     'SKIP'  # voxtype-$pkgver.tar.gz.asc
 )
 
@@ -158,22 +158,22 @@ _vt_assets_x86_64=(
     # Whisper binaries, each followed by its GGUF worker (new in 1.2.0).
     # baseline: x86-64-v2, for pre-AVX2 CPUs (#612). Its worker is the
     # generic voxtype-gguf-worker every binary falls back to.
-    'baseline|baseline|7807d125c5146ab5dc5175213d263848ba61295b35e2c7922002a337ff2f10b7'
+    'baseline|baseline|751881207f646df69d8b31fde60fa65d577bc56625fb26c455d2c6e0fb598ad0'
     'baseline|baseline.gguf-worker|a188aa454b90e3e013aa2b2a5cbd6abd86dc25a32fe9c1cd587ea5f46b32932f'
-    'avx2|avx2|8b7adc9a9a3376ed29a614ac7639a5082aec96d32afe0caa241ff88a139277ae'
+    'avx2|avx2|55083ac28630400ecf3840adcc7d8fdcac0fc2059a7e3897d85d5b87a015fff3'
     'avx2|avx2.gguf-worker|7e774e5dfabef3d8b423c3a7735f41600f72bc0bdf4de8b44ff3805ed366f5d9'
-    'avx512|avx512|599fd00f5e7071478a17c7bc2c00afd6fc5bbfa0db56e286f8d26f4d725cded5'
+    'avx512|avx512|ddbdeb69f609487e959ab820a7bd818f80b1764ffcb2e94fdb32178afb47c634'
     'avx512|avx512.gguf-worker|576980b31f215b95338cca1e20ea2a9a84638471ad5a408cc01d475319c99e10'
-    'vulkan|vulkan|5d7119dd7b66d5c68c2a389389b760f6fc83f586f6d00bdb67addd388ca4d119'
+    'vulkan|vulkan|3a8011676e23281cbb82080631892b60d05813ea975dbb1909b6c12bbb4ca7e6'
     'vulkan|vulkan.gguf-worker|4ba40ef872ed91c5afc45edcc4bd3840a0bcd6cb8d14de85befc65edfe3ff435'
     # ONNX CPU binaries (Parakeet, Moonshine, SenseVoice, Paraformer, Dolphin,
     # Omnilingual, Cohere) plus their Vulkan-capable GGUF workers
-    'onnx-avx2|onnx-avx2|6189baedf0b02296f868cb12a4c46a562bfc065c6958a90d01494526aa2dddf0'
+    'onnx-avx2|onnx-avx2|d8523c16ae9efa42b5a0a260aaf79081bd71bd3b4f59cf1895344082acbd3624'
     'onnx-avx2|onnx-avx2.gguf-worker|443e0217c40591d877a23552300b9204407410455af8f93ee2eff4609b22c656'
-    'onnx-avx512|onnx-avx512|85cb9167916273397da81835c680cd10066bf226e86860649657514b741c4d60'
+    'onnx-avx512|onnx-avx512|aefa706053d97ca0105c0a070177b1d930c4e6de49d93a13ba71de350ce3b691'
     'onnx-avx512|onnx-avx512.gguf-worker|035a4efca09ad2245ff0c3cbae0895a043c8b790a30c22ce119f877bc8c03201'
     # ONNX CUDA 12 (CUDA 12.x hosts: Ubuntu LTS, Debian, older Fedora)
-    'onnx-cuda-12|onnx-cuda-12|46b50515e1df03e094cd2e151445d1c19ca43ef197f79697b9ee919556e1ca1e'
+    'onnx-cuda-12|onnx-cuda-12|95ef157eebfb14f1a8d15b360ec15c2691f16a34ace81316916d8ee80b149d04'
     'onnx-cuda-12|onnx-cuda-12.gguf-worker|8a8eec05093a796828711e652ceb446fb33f4c59f03895599e3b1d18eaf08c22'
     'onnx-cuda-12|onnx-cuda-12.libonnxruntime_providers_cuda.so|a8584727d51ba646ac63fc991c2f36ad6cd5b8cc8b1141896e46938700b888d0'
     'onnx-cuda-12|onnx-cuda-12.libonnxruntime_providers_shared.so|1b028afc079628d76a28d7eb09700a4baead4a27f9634ba82c35398486134114'
@@ -181,38 +181,38 @@ _vt_assets_x86_64=(
     # v0.7.3+: cu13 dlopens ORT at runtime (ort/load-dynamic) because
     # Microsoft's prebuilt is the only ORT 1.24.4 build with Blackwell sm_120
     # coverage and is distributed as .so only.
-    'onnx-cuda-13|onnx-cuda-13|2ebfd726b036466aea8a75f63e70f58514adc9d965d0951152b925cb2e371468'
+    'onnx-cuda-13|onnx-cuda-13|f4aafd94dcf3621bcd19fda18f66fbeb204dcdf74f99a2d687a8dab1852d9b9b'
     'onnx-cuda-13|onnx-cuda-13.gguf-worker|f2d5fe569a398a8aab499747d288638ea4752f60cc050d34d6cd7e02d914a3cf'
     'onnx-cuda-13|onnx-cuda-13.libonnxruntime_providers_cuda.so|b6cb7744d0efd2faced5c83ead374c13e7f2630b5a249ffaf393cdb1e092c92b'
     'onnx-cuda-13|onnx-cuda-13.libonnxruntime_providers_shared.so|c6a12593396095f5670160e284c35d1700b7708cf3037b7042e2a5200ccae772'
     'onnx-cuda-13|onnx-cuda-13.libonnxruntime.so.1.24.4|1aacefdf0b4afa145d410b2381bbc3db3d978c485fb182c42a2b0b09f91f5310'
     # ONNX MIGraphX (AMD GPU EP, replaces ROCm in v0.7.0)
-    'onnx-migraphx|onnx-migraphx|c1f4ac5bdd27c1cb9f1fdf0fa488bdb081e5e31041125814d8f3da5c9eef483c'
+    'onnx-migraphx|onnx-migraphx|f406bb1c8606c3702bb58e6d5a855ff2d0694dcb4bf442fafee095987afd4c81'
     'onnx-migraphx|onnx-migraphx.gguf-worker|f2d5fe569a398a8aab499747d288638ea4752f60cc050d34d6cd7e02d914a3cf'
     'onnx-migraphx|onnx-migraphx.libonnxruntime_providers_migraphx.so|33df00b61ef454ab869c8f11829dcda8f0cba2ed5267b9cb882fa87058135552'
     'onnx-migraphx|onnx-migraphx.libonnxruntime_providers_shared.so|dab9c63cb80c4b89cbfd5d3736be309ee2780587bf58cbb391b1b2ffb0f7f466'
     # OSD launcher, GTK4 and Quickshell frontends, audio-bridge sidecar
-    'common|osd|fc694c9b45dc6cd61f26b0f2ebab72d6cbb7e6090d586ff8410f522a29511445'
-    'common|osd-gtk4|fd87bbdb2a04486185314885d23b15197d3f969fcffa7ae2ec3ecaea594c027f'
-    'common|osd-quickshell|b9059e54ff062c42267243a5be81b09a305289b07ebc7d4c6f58d250ef52e861'
-    'common|audio-bridge|c0bee6133097556f12d378fe2cfa044a97ae3cae6b13bd4d6126dfbd4cdb93de'
+    'common|osd|8c04da3d69dc3a06226524990b0f49f9b3b290b636572b0732e67f4bcb25743b'
+    'common|osd-gtk4|fdcffc82c12a9a936d89c0cb9eedca69e1c4771896d1f8ac8aa80ea8fbf918f1'
+    'common|osd-quickshell|6658a02fc72c6b46f77131095c35f9d1a87dabf99fa2ec734dc17f3330e429e4'
+    'common|audio-bridge|41cd465ee663c802497e8e6af5f8bf1d5831ac435464a3e85e26387e0781288b'
     # Meeting window for desktops without Quickshell (new in 1.3.0)
-    'common|meetings-gtk4|160a120a077b3b34c204ab62862d7427c3b6c34a6cbae120b019f8edb2752f6b'
+    'common|meetings-gtk4|5eaf84da7c108eb3cabcd6e02b43f78ee98405f2c9b037364145bf224ad57c86'
 )
 _vt_assets_aarch64=(
     # aarch64: one generic CPU Whisper binary and one generic ONNX binary. No
     # AVX2/AVX-512 split exists on this architecture, and no GPU variant ships
     # yet (#547). Experimental until validated on real Pi/Ampere/Graviton/
     # Snapdragon X hardware (see .github/workflows/build-linux.yml).
-    'cpu|cpu|4e5f6fb3b38d72f73818bed572c3465e52a66465678bfac992e3ac2a0adaa893'
+    'cpu|cpu|e75b221b9763bcfcf2a5111dc751b3aa276df662f2d7eca2da54addb209e83a4'
     'cpu|cpu.gguf-worker|77f67faff45d819f1b2b6814ccad868a8bde2d62ee5219cdce32df0cb72fcc12'
-    'onnx|onnx|54973eafe1d429f09949a4b4462beb272b0cd7b8622568028d34708fa849ae62'
+    'onnx|onnx|8eadcb8eb7c27bb1f08fa350fa99bd18bf33b148b55028a08d6c702de2177d9f'
     'onnx|onnx.gguf-worker|b2efaddae8927d469c3262ef7b04a852efde0cab79192d793d3045379e9feb2c'
-    'common|osd|d868a65fab2675f84a1047a6f36e48c62929df3fde530411266a057f4053ae63'
-    'common|osd-gtk4|c86c92ebeef55bee6f5020c5189fa0e9a3278c1d5765f72855c7b932e5fde81b'
-    'common|osd-quickshell|aea26190ee34a39ec0984c2424ecc2605fae9f060b935ca75e7e410b06b8c6c0'
-    'common|audio-bridge|cef50cd250b9c288c2ee9c27485d86dfdbd1e250f997edf63163050609e4694c'
-    'common|meetings-gtk4|5c607ca8f4a4a0e110bdb6571cd55c6390751f6a86d23c40778fa86a5519ca8c'
+    'common|osd|90e6270e2b71b7398760fd046d64e1c510c725e594ca988d2de9b21c6a4beb57'
+    'common|osd-gtk4|08c0528126711ab06b864973c8f73274e995a5d5b97d44f7cd7de661aca9120d'
+    'common|osd-quickshell|d4edd4a1f77ccfeed6b55dcd960833376a2b2aaec5227c336de27f8e399bbd0f'
+    'common|audio-bridge|7e8b175e32e16a35b7dfece9630fe118e0d99651a3778e1dc0b80fe832561381'
+    'common|meetings-gtk4|06a91c4d8eb2200397c0b4ea5f2c01717be740286292e9d71be96c1b455c64d9'
 )
 
 # Every variant per arch, in the order package-variants lists them.
