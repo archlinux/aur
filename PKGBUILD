@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # -*- mode: sh -*-
 
 #  Maintainer: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
@@ -13,12 +14,12 @@ pkgname=(regina-rexx{,-doc})
 pkgdesc='ANSI compliant REXX interpreter for multiple platforms'
 epoch=1
 pkgver=3.9.7
-pkgrel=3
+pkgrel=4
 url='https://regina-rexx.sourceforge.io/'
 source=(
   "https://downloads.sourceforge.net/regina-rexx/$_pkgname-$_pkgsuff-$pkgver.tar.gz"
 )
-license=('LGPL-2.0-or-later')  # SPDX-License-Identifier: LGPL-2.0-or-later
+license=('LGPL-2.0-or-later')
 arch=('aarch64' 'armv7h' 'i686' 'x86_64')
 
 build() {
@@ -52,13 +53,11 @@ package_regina-rexx() {
   depends=(
     'bash'
     'glibc'
+    'libgcc'
     'libxcrypt'
     'ncurses'
     'readline'
   )
-  case "Z$CC" in
-    'Z' | 'Zgcc' ) depends+=('gcc-libs')
-  esac
   optdepends=(
     'regina-rexx-doc: Demo scripts and PDF documentation for Regina REXX and regutil'
   )
@@ -71,7 +70,7 @@ package_regina-rexx() {
   make DESTDIR="$pkgdir" install
 
   # These can be found in the -doc package
-  rm -vrf "$pkgdir/usr/share/regina-rexx/examples/"
+  rm -rf "$pkgdir/usr/share/regina-rexx/examples/"
 }
 
 package_regina-rexx-doc() {
@@ -83,9 +82,9 @@ package_regina-rexx-doc() {
 
   cd "$srcdir/$_pkgname-$_pkgsuff-$pkgver"
 
-  install -vDm0644 -t "$pkgdir/usr/share/doc/${pkgname[0]}" \
+  install -Dm0644 -t "$pkgdir/usr/share/doc/${pkgname[0]}" \
     doc/*.pdf
-  install -vDm0644 -t "$pkgdir/usr/share/doc/${pkgname[0]}/examples" \
+  install -Dm0644 -t "$pkgdir/usr/share/doc/${pkgname[0]}/examples" \
     demo/*.rexx
 }
 
