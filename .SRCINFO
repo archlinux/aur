@@ -1,14 +1,13 @@
 pkgbase = cloudflare-warp-nox-bin
 	pkgdesc = Cloudflare Warp Client (for servers without graphical environment)
 	pkgver = 2026.9.3927
-	pkgrel = 1
+	pkgrel = 2
 	url = https://1.1.1.1
 	arch = x86_64
 	arch = aarch64
 	license = unknown
 	depends = dbus
-	depends = gcc-libs
-	depends = glibc
+	depends = libgcc
 	depends = nftables
 	depends = nspr
 	depends = nss

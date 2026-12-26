@@ -2,12 +2,12 @@
 
 pkgname=cloudflare-warp-nox-bin
 pkgver=2026.9.3927
-pkgrel=1
+pkgrel=2
 pkgdesc="Cloudflare Warp Client (for servers without graphical environment)"
 arch=('x86_64' 'aarch64')
 url="https://1.1.1.1"
 license=('unknown')
-depends=('dbus' 'gcc-libs' 'glibc' 'nftables' 'nspr' 'nss')
+depends=('dbus' 'libgcc' 'nftables' 'nspr' 'nss')
 provides=('warp-cli' 'warp-svc')
 conflicts=('cloudflare-warp' 'cloudflare-warp-bin')
 options=('!debug' '!strip' '!emptydirs')
