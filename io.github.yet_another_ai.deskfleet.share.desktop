@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: 0BSD
+[Desktop Entry]
+Name=Send via DeskFleet
+Comment=Send files to a DeskFleet machine or agent session
+Exec=deskfleet --share %F
+Terminal=false
+Type=Application
+Icon=io.github.yet_another_ai.deskfleet
+StartupWMClass=io.github.yet_another_ai.deskfleet
+NoDisplay=true
+MimeType=application/octet-stream;image/*;video/*;audio/*;application/pdf;text/*;

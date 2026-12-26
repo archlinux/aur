@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: 0BSD
+[Desktop Entry]
+Type=Service
+MimeType=application/octet-stream;image/*;video/*;audio/*;application/pdf;text/*;
+Actions=sendViaDeskfleet;
+X-KDE-Priority=TopLevel
+
+[Desktop Action sendViaDeskfleet]
+Name=Send via DeskFleet
+Icon=io.github.yet_another_ai.deskfleet
+Exec=deskfleet --share %F
