@@ -2,7 +2,7 @@
 # Maintainer: Eric Kochen <eric@getpurple.sh>
 pkgname=purple-bin
 _pkgname=purple
-pkgver=4.0.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc='Terminal SSH manager with provider sync, tunnels, containers and an MCP server'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("LICENSE::https://raw.githubusercontent.com/erickochen/purple/refs/tags/
 source_x86_64=("$_pkgname-$pkgver-bin.tar.gz::$url/releases/download/v$pkgver/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-bin.tar.gz::$url/releases/download/v$pkgver/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('7ffe3e49f530418a8e37f4546534f20ddbd1109a5a3e3b2ae7fde09d27dae1dc')
-sha256sums_x86_64=('5bead10120763b3f23efc45666202a9906a5e1df12596cfd998362bd0a2758ea')
-sha256sums_aarch64=('e85d2b088de8ab3833f396ea8dd4ea8c558be90096c7885fdee67a9fae7198f7')
+sha256sums_x86_64=('1d1b06112cfbeb05ce23986e97134dcb8171f2116323f1bd94829416c7dd651d')
+sha256sums_aarch64=('fa0f27f34e0833491ad4a29adf3d28ffd5f9b416381765bf053d68b18d801c6e')
 
 package() {
     install -Dm0755 -t "$pkgdir/usr/bin" 'purple'
