@@ -1,7 +1,7 @@
 pkgbase = rlpcli
 	pkgdesc = Tiny LessPass API server client CLI to get passwords and site settings
 	pkgver = 1.3.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/ogarcia/rlpcli
 	arch = arm
 	arch = armv6h
@@ -11,7 +11,7 @@ pkgbase = rlpcli
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = rust
-	depends = gcc-libs
+	depends = libgcc
 	options = !lto
 	source = https://gitlab.com/ogarcia/rlpcli/-/archive/1.3.5/rlpcli-1.3.5.tar.bz2
 	b2sums = 0b65981cc49860031d81420fa16fd294ca82543bd93247c3fb961016708864cca057de8ef219533cfa30adaa4fd8f78018f2baec3b41e94b936c1c43a621362c
