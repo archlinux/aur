@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=qrcode-barcode-scanner-bin
-pkgver=0.14.2
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)'
 arch=('x86_64' 'aarch64')
 url='https://qrcode-ai.com/en-US/qr-code-scanner/cli'
-license=('MIT AND Apache-2.0')
+license=('MIT AND Apache-2.0 AND ISC')
 depends=('glibc')
 optdepends=('jq: pick the text of each code from the JSON report')
 provides=("qrcode-barcode-scanner=$pkgver")
@@ -19,8 +19,8 @@ _archive="qrcode-barcode-scanner-cli-$pkgver-$CARCH-unknown-linux-gnu"
 _release="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$pkgver"
 source_x86_64=("$_release/qrcode-barcode-scanner-cli-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_release/qrcode-barcode-scanner-cli-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6')
-sha256sums_aarch64=('9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7')
+sha256sums_x86_64=('f9d4b6c0bdf707cf36b7949f1c410238a5fdf03ba9be90752a130a0bee1dc692')
+sha256sums_aarch64=('eb2b2fb096125c97ac1aca24c8bd7321d458388e121c6d8d23171ab2014be968')
 
 package() {
   cd "$srcdir/$_archive" || return
