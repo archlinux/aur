@@ -170,11 +170,6 @@ _is_lto_kernel() {
     return $?
 }
 
-_is_ci_build() {
-    [[ -n "$CI" || -n "$GITHUB_RUN_ID" ]]
-    return $?
-}
-
 if _is_lto_kernel && [ "$_use_lto_suffix" = "yes"  ]; then
     _pkgsuffix="cachyos-rc-lto"
 elif ! _is_lto_kernel && [ "$_use_gcc_suffix" = "yes" ]; then
@@ -243,9 +238,7 @@ validpgpkeys=(
 
 # LLVM makedepends
 if _is_lto_kernel; then
-    # pahole needs the --lang_exclude fix for merged LTO CUs to generate
-    # BTF for Rust modules
-    makedepends+=(clang llvm lld 'pahole>=1:1.32-2')
+    makedepends+=(clang llvm lld)
     source+=("${_patchsource}/misc/dkms-clang.patch")
     BUILD_FLAGS=(
         CC=clang
@@ -276,7 +269,10 @@ if [ "$_build_nvidia_open" = "yes" ]; then
 fi
 
 if [[ $_autofdo = yes || $_propeller = yes ]] && ! _is_lto_kernel; then
-    _die "AutoFDO and Propeller require a Clang build. Set _use_llvm_lto=thin."
+    warning "AutoFDO and Propeller require a Clang build. Disabling them for this GCC build."
+    _autofdo=no
+    _propeller=no
+    _propeller_profiles=no
 fi
 
 # Keep the selected profiles in source so makepkg verifies their checksums.
@@ -467,17 +463,6 @@ prepare() {
             -e CC_OPTIMIZE_FOR_PERFORMANCE_O3
     fi
 
-    ### CI-only stuff
-    if _is_ci_build; then
-        echo "Detected build inside CI"
-
-        scripts/config \
-            -d CC_OPTIMIZE_FOR_PERFORMANCE_O3 \
-            -e CC_OPTIMIZE_FOR_SIZE \
-            -d DEBUG_KERNEL \
-            -e DEBUG_INFO_REDUCED
-    fi
-
     ### Enable bbr3
     if [ "$_tcp_bbr3" = "yes" ]; then
         echo "Disabling TCP_CONG_CUBIC..."
@@ -605,10 +590,7 @@ build() {
     fi
 
     make "${BUILD_FLAGS[@]}" -j"$(nproc)" all
-
-    if ! _is_ci_build; then
-        make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
-    fi
+    make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
 
     local MODULE_FLAGS=(
        KERNEL_UNAME="${_kernuname}"
@@ -694,7 +676,7 @@ _package-headers() {
     provides=(LINUX-HEADERS)
 
     if _is_lto_kernel; then
-        depends+=(clang llvm lld 'pahole>=1:1.32-2')
+        depends+=(clang llvm lld)
     fi
 
     cd "${_srcname}"
@@ -702,12 +684,7 @@ _package-headers() {
 
     echo "Installing build files..."
     install -Dt "$builddir" -m644 .config Makefile Module.symvers System.map \
-        localversion.* version vmlinux
-
-    if ! _is_ci_build; then
-        install -Dt "$builddir" -m644 tools/bpf/bpftool/vmlinux.h
-    fi
-
+        localversion.* version vmlinux tools/bpf/bpftool/vmlinux.h
     install -Dt "$builddir/kernel" -m644 kernel/Makefile
     install -Dt "$builddir/arch/x86" -m644 arch/x86/Makefile
     cp -t "$builddir" -a scripts
