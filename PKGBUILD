@@ -7,7 +7,7 @@ pkgname=(
   maturin-git
   python-maturin-git
 )
-pkgver=1.14.1.r11.g5d75a8c3
+pkgver=1.17.1.r0.gaf01892f
 pkgrel=1
 pkgdesc="Build and publish crates with pyo3, rust-cpython and cffi bindings"
 url="https://github.com/PyO3/maturin"
@@ -59,11 +59,12 @@ check() {
   local cargo_skip_args=(
     # Requires wasm32-wasip1 target
     --skip=integration_wasm_hello_world
+    --skip=integration_wasm_host_only_dependency
     # Fails with the following error, not sure why:
     # AttributeError: module 'uniffi_pure_proc_macro' has no attribute 'add'
     --skip=integration_uniffi_pure_proc_macro
   )
-  cargo test --frozen -- "${cargo_skip_args[@]}"
+  RUST_BACKTRACE=1 cargo test --frozen -- "${cargo_skip_args[@]}"
 }
 
 package_maturin-git() {
