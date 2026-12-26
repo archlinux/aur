@@ -1,6 +1,6 @@
 pkgbase = pi-ext-cursor-sdk
 	pkgdesc = pi provider extension backed by Cursor SDK local agents
-	pkgver = 0.5.71
+	pkgver = 0.5.72
 	pkgrel = 1
 	url = https://github.com/fitchmultz/pi-cursor-sdk
 	install = pi-ext.install
@@ -12,7 +12,7 @@ pkgbase = pi-ext-cursor-sdk
 	optdepends = pi-coding-agent-git
 	options = !strip
 	options = !debug
-	source = pi-ext-cursor-sdk-0.5.71.tar.gz::https://github.com/fitchmultz/pi-cursor-sdk/archive/refs/tags/v0.5.71.tar.gz
-	sha256sums = af5472aa7be194aacd0e5f691ef70b2adb9e7c99ad51b9c17b254e450973b388
+	source = pi-ext-cursor-sdk-0.5.72.tar.gz::https://github.com/fitchmultz/pi-cursor-sdk/archive/refs/tags/v0.5.72.tar.gz
+	sha256sums = ec2b8012d6c89c67f294c3799b4dee9bd9d32143cec2f2f163bd7607349a2110
 
 pkgname = pi-ext-cursor-sdk
