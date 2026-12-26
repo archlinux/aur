@@ -1,0 +1,18 @@
+pkgbase = python-cdp-use
+	pkgdesc = Type-safe generator and client library for the Chrome DevTools Protocol
+	pkgver = 1.4.5
+	pkgrel = 1
+	url = https://github.com/browser-use/cdp-use
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-httpx
+	depends = python-websockets
+	depends = python-typing_extensions
+	source = python-cdp-use-1.4.5.tar.gz::https://files.pythonhosted.org/packages/source/c/cdp-use/cdp_use-1.4.5.tar.gz
+	sha256sums = 0da3a32df46336a03ff5a22bc6bc442cd7d2f2d50a118fd4856f29d37f6d26a0
+
+pkgname = python-cdp-use
