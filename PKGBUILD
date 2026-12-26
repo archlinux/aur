@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=port-buddy-bin
-pkgver=1.0.18
+pkgver=1.0.20
 pkgrel=1
 pkgdesc="Expose local ports to the internet"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/amak-te
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/portbuddy-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/portbuddy-linux-arm64")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('06bbd6182e77db97bc849719db806e6ef416da4a47c7e1645596854deca9e84f')
-sha256sums_aarch64=('348c06f642536feff4b33b51ccb408efd271dc96682088a36b5bc8771f007059')
+sha256sums_x86_64=('41db5d42d0360fcad9a275ceb5b59b2215cbe51726b2b8b884930c1004d628af')
+sha256sums_aarch64=('330dc9092a5c8a1dd0a9fb6b3d30c2feb27e09f36645396d119bf2baf937e171')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/portbuddy"
