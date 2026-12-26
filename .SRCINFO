@@ -1,15 +1,15 @@
 pkgbase = mgcarpet
 	pkgdesc = Engine reimplementation of Magic Carpet 1 & 2 (requires original game data)
 	pkgver = 0.1.0alpha7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/raincz/mgcarpet
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = LicenseRef-GeneralUser-GS
 	makedepends = cargo
 	depends = alsa-lib
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libglvnd
 	depends = libx11
 	depends = libxcursor

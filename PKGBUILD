@@ -3,14 +3,14 @@
 pkgname=mgcarpet
 pkgver=0.1.0alpha7
 _tag="${pkgver/alpha/_alpha}"
-pkgrel=1
+pkgrel=2
 pkgdesc='Engine reimplementation of Magic Carpet 1 & 2 (requires original game data)'
 arch=('x86_64')
 url="https://github.com/raincz/${pkgname}"
 license=('GPL-3.0-or-later' 'LicenseRef-GeneralUser-GS')
 depends=('alsa-lib'
-         'gcc-libs'
          'glibc'
+         'libgcc'
          'libglvnd'
          'libx11'
          'libxcursor'
