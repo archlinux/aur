@@ -3,7 +3,7 @@
 
 _pkgname=rustingstrata
 pkgname="${_pkgname}-bin"
-pkgver=1.8.9
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Pure-Rust inference engine for Qwen GGUF models. Precompiled binaries"
 url="https://github.com/RustingStudio/RustingStrata"
@@ -14,13 +14,13 @@ provides=("rustingstrata=$pkgver")
 conflicts=("rustingstrata")
 depends=('glibc' 'vulkan-driver')
 source=(
-  "README.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/tags/v${pkgver}/README.md"
+  "README.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/heads/main/README.md"
   "LICENSE.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/heads/main/LICENSE.md"
 )
 source_x86_64=("${_pkgname%}-${pkgver}-${pkgrel}"::"${url}/releases/download/v${pkgver}/rustingstrata-linux-$CARCH")
-sha256sums=('b2ed072a198e43b41ea5f8e23128836bdb2ac2310a6dc269524519b7249a3c55'
+sha256sums=('44547aabac2bb49c4d36563ef9720bd574f9360c69e890a201577b4ae1093f87'
             '4c9f9033588ba45efa888d96a6d3d7354a075300a984722acf28013b9c8c4e57')
-sha256sums_x86_64=('033b37547e8ac6b5a36c3fd83303797cc5ad8d1b56a0d2df97fb97084e0bde9e')
+sha256sums_x86_64=('6c1e3b3824075d6e85f05e09cb33e52cb6a404b04e950d619b9f4586e999e6ee')
 
 
 package() {
