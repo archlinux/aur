@@ -1,13 +1,13 @@
 pkgbase = check-broken-packages-pacman-hook-git
 	pkgdesc = Pacman hook to check for broken packages
 	pkgver = r113.13c09ce
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/pacman-hooks
 	arch = x86_64
 	license = GPL3
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	conflicts = pacman-hooks-desbma-git
 	source = git+https://github.com/desbma/pacman-hooks
 	sha512sums = SKIP
