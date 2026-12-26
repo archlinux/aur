@@ -1,7 +1,7 @@
 pkgbase = apollo-git
 	pkgdesc = GameStream server for Moonlight. Alternative to Sunshine.
 	pkgver = 0.4.8.r24.gadc5c5a
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ClassicOldSong/Apollo
 	install = apollo.install
 	arch = x86_64
@@ -32,7 +32,9 @@ pkgbase = apollo-git
 	provides = apollo
 	conflicts = apollo
 	source = apollo::git+https://github.com/ClassicOldSong/Apollo.git
+	source = PR1628-openssl-4.0.patch
 	sha256sums = SKIP
+	sha256sums = 0b369e3874a1718cff7456060385c5ba136d09eb34a980cb62cb42339dee89c0
 
 pkgname = apollo-git
 	depends = boost-libs
