@@ -15,16 +15,11 @@ url="https://github.com/skogler/mapbox_earcut_python"
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
 sha512sums=('06566db5c3547a8e21763563f57e84c43bf3de669671e473b0d717ad5f8af82a1ae98c89e8b3ba8849199dde380ae6f9b90fc27c40045500cbb4b6c86945cd84')
 
-depends=(
-    "gcc-libs"
-    "glibc"
-    "python"
-)
+depends=("python")
 makedepends=(
     "nanobind"
     "python-build"
     "python-installer"
-    "python-scikit-build-core"
     "python-setuptools"
     "python-wheel"
 )
