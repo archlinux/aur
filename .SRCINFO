@@ -1,6 +1,6 @@
 pkgbase = thumbgrid-bin
 	pkgdesc = Qt image viewer (fork of easymodo/qimgv), prebuilt binary release (exiv2/mpv)
-	pkgver = 2026.12.1
+	pkgver = 2026.12.2
 	pkgrel = 1
 	url = https://github.com/do-i/thumbgrid
 	arch = x86_64
@@ -12,11 +12,12 @@ pkgbase = thumbgrid-bin
 	depends = libheif>=1.23.2
 	depends = exiv2>=0.28.8
 	depends = mpv
+	depends = ffmpeg
 	provides = thumbgrid
 	conflicts = thumbgrid
 	options = !strip
 	options = !debug
-	source = thumbgrid-2026.12.1-1-x86_64.pkg.tar.zst::https://github.com/do-i/thumbgrid/releases/download/v2026.12.1/thumbgrid-2026.12.1-1-x86_64.pkg.tar.zst
-	sha256sums = 6ad1735618d93637518b1c9355ec7c175a2bea9e82aa857eee3988c86d2edf62
+	source = thumbgrid-2026.12.2-1-x86_64.pkg.tar.zst::https://github.com/do-i/thumbgrid/releases/download/v2026.12.2/thumbgrid-2026.12.2-1-x86_64.pkg.tar.zst
+	sha256sums = bc70ce26b46a25cd36cfef7fe0381b88131da5c3e7b52ea10d1382e55f44c258
 
 pkgname = thumbgrid-bin
