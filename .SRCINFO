@@ -25,7 +25,6 @@ pkgbase = crychic-git
 	depends = libswscale.so=10-64
 	optdepends = alsa-lib: audio output
 	optdepends = glycin: sandboxed image decoding
-	optdepends = gst-libav: H.264 and AAC video decoding
 	optdepends = gst-plugins-bad: GstPlay video playback backend
 	optdepends = gst-plugins-base: core video playback plugins
 	optdepends = gst-plugins-good: common media demuxers and decoders
