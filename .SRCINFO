@@ -11,8 +11,8 @@ pkgbase = wasynth
 	arch = x86_64
 	license = GPL-3.0
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	source = wasynth-0.13.0.tar.gz::https://github.com/Rerumu/Wasynth/archive/v0.13.0.tar.gz
 	b2sums = dffe0c9c89f1ad7667c2fc84392d51b75925f05dd00b3038f5ca21a8733943f9e36c43e8bd7050d189949134f813c8b89b451638413907e5186e402ba3d5c798
 
