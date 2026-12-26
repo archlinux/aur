@@ -1,16 +1,15 @@
 pkgbase = queermoji-font
 	pkgdesc = Unofficially extending the emoji standard with queer flags, using a ligature-based custom font.
-	pkgver = 0.5.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://queermoji.pronouns.page/
 	arch = any
 	groups = fonts
 	license = OFL-1.1 AND ISC AND CC-BY-SA-4.0 AND MIT
-	source = queermoji-0.5.0.zip::https://queermoji.pronouns.page/Queermoji-0.5.0.zip
-	sha256sums = 42b73e4079b229806eb85737db6f737aa4b49a12f30d4a39e057cb44bdbd85b7
+	provides = queermoji-font
+	source = queermoji-0.7.0.zip::https://queermoji.pronouns.page/Queermoji-0.7.0.zip
+	sha256sums = 76299618cbfe44c2f5fb968bdf20781b39065bb020a8ded4fe93b063d4487040
 
 pkgname = ttf-queermoji
-	provides = queermoji-font
 
 pkgname = woff-queermoji
-	provides = queermoji-font
