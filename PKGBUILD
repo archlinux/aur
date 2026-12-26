@@ -3,36 +3,44 @@
 
 pkgname=bongo-cat-todo
 pkgver=1.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Tauri 2 desktop pet cat with a todo list and mail notifier (fork of BongoCat, source build)"
 arch=(x86_64 aarch64)
 url="https://github.com/ChHsiching/bongocat-todo"
 license=(MIT)
 depends=(
-  webkit2gtk-4.1
-  gtk3
+  cairo
   gdk-pixbuf2
-  libsoup3
+  glib2
+  glibc
+  gst-plugins-good
+  gtk3
   hicolor-icon-theme
+  libappindicator
+  libgcc
+  libsoup3
+  libx11
+  libxtst
+  systemd-libs
+  webkit2gtk-4.1
 )
 makedepends=(
-  base-devel
   cargo
+  git
   nodejs
+  npm
   pnpm
-  webkit2gtk-4.1
 )
-provides=(bongo-cat-todo)
 conflicts=(bongo-cat-todo-bin bongo-cat-todo-git)
-# options=(!lto) is a no-op for Rust crates (cargo's [profile.release] lto
-# governs Rust LTO; makepkg's option only affects C/C++). Omitted intentionally.
+# The release profile already strips debug symbols.
+options=(!debug)
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # sha256sums rewritten by CI at release time.
 sha256sums=('a2c82ba46a0c9a26f53db0426c8022f9e012c0e7ae64bd7468b09c42b153d481')
 
 prepare() {
-  cd "$srcdir/bongocat-todo-$pkgver"
+  cd "$srcdir/bongocat-todo-$pkgver" || return
   # Pre-fetch Rust deps using the workspace Cargo.lock (root Cargo.toml has
   # [workspace] members = ["src-tauri"]). Per Arch Rust package guidelines.
   # --target restricts to the build arch; --locked honors Cargo.lock exactly.
@@ -40,7 +48,7 @@ prepare() {
 }
 
 build() {
-  cd "$srcdir/bongocat-todo-$pkgver"
+  cd "$srcdir/bongocat-todo-$pkgver" || return
   # makepkg.conf injects -flto=auto into CFLAGS/CXXFLAGS. The `ring` crate
   # (pulled in by rustls in the mail plugin) compiles C/asm via the `cc` crate
   # which reads CFLAGS. LTO bitcode objects from ring's C core produce
@@ -53,15 +61,21 @@ build() {
   # produces dist/) -> cargo build --release (tauri-build reads dist/ via
   # frontendDist). --no-bundle skips .deb/.rpm/.appimage; we only want the
   # raw binary.
-  pnpm install --frozen-lockfile
+  SKIP_INSTALL_SIMPLE_GIT_HOOKS=1 pnpm install --frozen-lockfile
   pnpm tauri build --no-bundle
 }
 
 package() {
-  cd "$srcdir/bongocat-todo-$pkgver"
+  cd "$srcdir/bongocat-todo-$pkgver" || return
 
   # Tauri applies the Linux mainBinaryName even with --no-bundle.
   install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
+
+  # Tauri looks up resources by productName, not the Linux binary name.
+  local assets="$pkgdir/usr/lib/BongoCat Todo/assets"
+  install -Dm644 src-tauri/assets/tray.png "$assets/tray.png"
+  cp -R src-tauri/assets/models "$assets/"
+  find "$assets/models" -type f -exec chmod 644 {} +
 
   # .desktop
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/bongo-cat-todo.desktop" <<'EOF'
@@ -70,7 +84,7 @@ Type=Application
 Name=BongoCat Todo
 Exec=bongo-cat-todo
 Icon=bongo-cat-todo
-Categories=Entertainment;Utility;
+Categories=Utility;
 Comment=Tauri 2 desktop pet cat with a todo list and mail notifier
 StartupWMClass=bongo-cat-todo
 Terminal=false
