@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ncro-bin
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="HTTP proxy that optimizes Nix binary cache routes"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/manic-s
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/ncro-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/ncro-linux-arm64")
 sha256sums=('02895406463d282c1d57a018fc726727ec4e86c2c112b2a512f492fd03ca7f61')
-sha256sums_x86_64=('c12d04106e95d7489c139cf32753fa978ff40b902ed498414f8f6185f440797a')
-sha256sums_aarch64=('97d477373d1fc57a77e8d9b81c9dcb7c726447fe147f04bc65e9d10f8d1dde01')
+sha256sums_x86_64=('ae8dc4ef1850b98cd17f5e9e85695ae9ce3fbf606e98071b81134ce29f4c1c7a')
+sha256sums_aarch64=('fca1ce7ce3e55a905c2b757be37f290ee40153654f303357f8ca009bfd256eb2')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/ncro"
