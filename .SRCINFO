@@ -1,6 +1,6 @@
 pkgbase = firebase-tools-bin
 	pkgdesc = The Firebase Command Line Tools (bundled official standalone binary)
-	pkgver = 15.39.0
+	pkgver = 15.40.0
 	pkgrel = 1
 	url = https://github.com/firebase/firebase-tools
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = firebase-tools-bin
 	options = !debug
 	depends = glibc
 	depends = gcc-libs
-	source = firebase-tools-linux-15.39.0::https://github.com/firebase/firebase-tools/releases/download/v15.39.0/firebase-tools-linux
-	source = LICENSE-15.39.0::https://github.com/firebase/firebase-tools/raw/v15.39.0/LICENSE
-	md5sums = c85fa57eba4307db8eb723783342f96e
+	source = firebase-tools-linux-15.40.0::https://github.com/firebase/firebase-tools/releases/download/v15.40.0/firebase-tools-linux
+	source = LICENSE-15.40.0::https://github.com/firebase/firebase-tools/raw/v15.40.0/LICENSE
+	md5sums = d8daee8f2ad19e7e4bcc51d9a84edc4e
 	md5sums = 6ea8f4d1de9a164d33ffe95483a58af4
 	
 
