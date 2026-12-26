@@ -1,6 +1,6 @@
 pkgbase = markr-git
 	pkgdesc = Fast screenshot annotation tool for Wayland
-	pkgver = 1.2.0.r0.g24509f5
+	pkgver = 1.2.0.r2.g3370b0e
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/markr
 	arch = x86_64
@@ -26,6 +26,8 @@ pkgbase = markr-git
 	source = markr::git+https://git.arch-box.net/LukasVH/markr.git
 	source = framr::git+https://git.arch-box.net/LukasVH/framr.git
 	source = confr::git+https://git.arch-box.net/LukasVH/confr.git
+	source = utilr::git+https://git.arch-box.net/LukasVH/utilr.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
