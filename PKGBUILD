@@ -2,7 +2,7 @@
 # Maintainer: Gabe Cook <gabe565@gmail.com>
 
 pkgname='kubedb-bin'
-pkgver=1.21.0
+pkgver=1.21.1
 pkgrel=1
 pkgdesc='Painlessly work with Kubernetes databases'
 url='https://github.com/clevyr/kubedb'
@@ -12,13 +12,13 @@ provides=('kubedb')
 conflicts=('kubedb')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/clevyr/kubedb/releases/download/v${pkgver}/kubedb_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('4b914ce75ed02052ea0db26f8d024b04fcf1aab4c7aa41f0a017f5e4aa7f4b87')
+sha256sums_aarch64=('53c5edb1ce6eff32dd0b16f1d5f91018128566d1a62f1f62ad8258a80336f127')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/clevyr/kubedb/releases/download/v${pkgver}/kubedb_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('b070739b304d4307f06282b7f2124ea502e113e31fb4b77f57c5905e4bc399d1')
+sha256sums_armv7h=('4f8842df7e20318832fac24084df848dac1469bbfd82ae0c9a3d76d775ee95e5')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/clevyr/kubedb/releases/download/v${pkgver}/kubedb_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7614bd9a504e2f0c90bb6878f02f85672bf3d1960c0b558c20089b0da31ecd38')
+sha256sums_x86_64=('5bea03fa03a978392bff37a8f78e7c8b2b6be3da44cacfffc8efbfeabe844c62')
 
 package() {
   # bin
