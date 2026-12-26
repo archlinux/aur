@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # -*- sh -*-
 
 #  Maintainer: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
@@ -5,18 +6,18 @@
 
 _pkgname='nimdow'
 pkgname="$_pkgname-git"
-pkgver=0.7.41.r0.g19c90e7
-pkgrel=2
 pkgdesc='Tiling window manager written in Nim (development version)'
-arch=('x86_64')
+pkgver=0.7.41.r2.gf81fd9c
+pkgrel=1
 url='https://github.com/avahe-kellenberger/nimdow'
+arch=('x86_64')
 license=('GPL-2.0-or-later')
-depends=('gcc-libs' 'glibc')
-makedepends=('git' 'nim>=1.2.0')
-source=("git+$url.git")
-sha256sums=('SKIP')
+makedepends=('git' 'nim')
+depends=('glibc')
 provides=('nimdow')
 conflicts=("${provides[@]}")
+source=("git+$url.git")
+sha256sums=('SKIP')
 
 _setup() {
   _nimble_dir="$srcdir/nimbleDir"
@@ -29,7 +30,7 @@ pkgver() {
   _setup
 
   git describe --long --tags \
-  | sed 's/^v//;s/-rc\d*//;s/\([^-]*-g\)/r\1/;s/-/./g'
+    | sed 's/^v//;s/-rc\d*//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
@@ -52,16 +53,18 @@ build() {
 package() {
   _setup
 
-  install -vDm0755 -t "$pkgdir/usr/bin/" \
+  install -Dm0755 -t "$pkgdir/usr/bin/" \
     nimdow
-  install -vDm0644 -t "$pkgdir/usr/share/man/man1/" \
+  install -Dm0644 -t "$pkgdir/usr/share/man/man1/" \
     doc/nimdow.1
-  install -vDm0644 -t "$pkgdir/usr/share/nimdow" \
+  install -Dm0644 -t "$pkgdir/usr/share/nimdow" \
     config.default.toml
-  install -vDm0644 -t "$pkgdir/usr/share/xsessions" \
+  install -Dm0644 -t "$pkgdir/usr/share/xsessions" \
     nimdow.desktop
-  install -vDm0644 -t "$pkgdir/usr/share/doc/$pkgname/" \
+  install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" \
     README.md
+
+  cd "$pkgdir/usr/share/doc" && ln -sr "$pkgname" "$_pkgname"
 }
 
 # eof

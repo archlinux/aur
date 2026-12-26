@@ -1,13 +1,12 @@
 pkgbase = nimdow-git
 	pkgdesc = Tiling window manager written in Nim (development version)
-	pkgver = 0.7.41.r0.g19c90e7
-	pkgrel = 2
+	pkgver = 0.7.41.r2.gf81fd9c
+	pkgrel = 1
 	url = https://github.com/avahe-kellenberger/nimdow
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = git
-	makedepends = nim>=1.2.0
-	depends = gcc-libs
+	makedepends = nim
 	depends = glibc
 	provides = nimdow
 	conflicts = nimdow
