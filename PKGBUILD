@@ -3,7 +3,7 @@
 
 pkgname=upmix-core-bin
 pkgver=2.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Stereo to 5.1 upmixer: Electron GUI (liquid glass, Material You) + CLI/TUI, HTDemucs (prebuilt)"
 arch=('x86_64')
 url="https://github.com/gensui-fuga/upmix-core"
@@ -46,7 +46,7 @@ depends=(
   'libcups'
   'libnotify'
   'libsecret'
-  'libgbm'
+  'mesa'
   'pango'
   'cairo'
   'at-spi2-core'
