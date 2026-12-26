@@ -1,6 +1,6 @@
 # Maintainer: paperbenni <paperbenni@gmail.com>
 pkgname=ins
-pkgver=0.20.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="A powerful command-line tool for managing dotfiles, system diagnostics, and instantOS configurations"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
     'ntfs-3g: for mounting Windows NTFS partitions (dual-boot)'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/instantOS/instantCLI/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('68a06c2aed4302905b6998f310e283339dc25d17e06876db7b92af72b0513a14')
+sha256sums=('eb5008345a377428842a3dfd8beaeed896b32217dcb9a78f28dbb1e151d3c2a8')
 options=('!lto')  # Disable LTO as recommended for Rust packages
 
 prepare() {
