@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=vmpal-bin
-pkgver=0.1.27
+pkgver=0.1.28
 pkgrel=1
 pkgdesc="Virtual machines, containers and remote computers on Linux, with a desktop app for AI agents"
 arch=('x86_64' 'aarch64')
@@ -25,14 +25,14 @@ options=('!strip' '!debug')
 # The changelog puts the version and the build number together: 0.1.9 (10).
 # The AppImage URLs are per build, so they do not change in place; the
 # upstream .sha256 files next to them are the checksums of the downloads.
-_build=27
+_build=28
 _appimage_x86_64="VMPal-x86_64.AppImage"
 _appimage_aarch64="VMPal-aarch64.AppImage"
 
 source_x86_64=("${_appimage_x86_64}::https://files.vmpal.com/linux/${_build}/${_appimage_x86_64}")
 source_aarch64=("${_appimage_aarch64}::https://files.vmpal.com/linux/${_build}/${_appimage_aarch64}")
-sha256sums_x86_64=('c97b6ccc8ecffa617cc589c1e2d15607e92a8c7fab4f254db52e8093428725fd')
-sha256sums_aarch64=('e86369ea84e03019e96d11e8b6d93aee626b912354ee9615513225307d3f836c')
+sha256sums_x86_64=('7f757aa5b8d68d1cb72ee7ff585b0ff6158e072dada27b89841ae6f8f8a4f5e9')
+sha256sums_aarch64=('2b1b58c2fd66d4c03b2d12bc41483b5e8ecd60e5154e996040de684d83968a38')
 noextract=("${_appimage_x86_64}" "${_appimage_aarch64}")
 
 package() {
