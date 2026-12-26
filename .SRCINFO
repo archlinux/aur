@@ -1,7 +1,7 @@
 pkgbase = actionswf
 	pkgdesc = Action Swf library
-	pkgver = 1.187
-	pkgrel = 2
+	pkgver = 1.189
+	pkgrel = 0
 	url = https://github.com/colin-i/actionswf
 	arch = x86_64
 	license = 0BSD
@@ -11,7 +11,7 @@ pkgbase = actionswf
 	depends = ffdec-bin
 	depends = python
 	depends = haxe
-	source = actionswf-1.187-0.tar.gz::https://github.com/colin-i/actionswf/archive/actionswf-1.187-0.tar.gz
-	sha256sums = be2c34055b171ff9d33614a24250eef81c86dc07423d2e642214fe585340ea60
+	source = actionswf-1.189-0.tar.gz::https://github.com/colin-i/actionswf/archive/actionswf-1.189-0.tar.gz
+	sha256sums = bfb15e0447b04c4a35707ce6c4cc9f1e54ab7fe3f8e0f9b7d8129a91e26f76a6
 
 pkgname = actionswf

@@ -1,7 +1,7 @@
 # Maintainer: Costin Botescu <costin.botescu@gmail.com>
 pkgname=actionswf
-pkgver=1.187
-pkgrel=2
+pkgver=1.189
+pkgrel=0
 _rel_at_source=0
 pkgdesc="Action Swf library"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('0BSD')
 depends=(bc ffdec-bin python haxe) #weak depends
 makedepends=(ocompiler edor)
 source=("${pkgname}-${pkgver}-${_rel_at_source}.tar.gz::https://github.com/colin-i/${pkgname}/archive/${pkgname}-${pkgver}-${_rel_at_source}.tar.gz")
-sha256sums=('be2c34055b171ff9d33614a24250eef81c86dc07423d2e642214fe585340ea60')
+sha256sums=('bfb15e0447b04c4a35707ce6c4cc9f1e54ab7fe3f8e0f9b7d8129a91e26f76a6')
 
 _ver_atsource_fn() {
 	cd "$pkgname-$pkgname-$pkgver-${_rel_at_source}"
