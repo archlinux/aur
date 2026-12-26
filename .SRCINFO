@@ -1,6 +1,6 @@
 pkgbase = python-symfc
 	pkgdesc = Generate symmetrized force constants
-	pkgver = 1.7.3
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/symfc/symfc
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-symfc
 	depends = python-numpy
 	depends = spglib
 	depends = python-scipy
-	source = git+https://github.com/symfc/symfc.git#tag=v1.7.3
+	source = git+https://github.com/symfc/symfc.git#tag=v1.9.0
 	sha256sums = SKIP
 
 pkgname = python-symfc

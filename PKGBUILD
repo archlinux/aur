@@ -1,7 +1,7 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('python-symfc')
-pkgver=1.7.3
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Generate symmetrized force constants"
 arch=('any')

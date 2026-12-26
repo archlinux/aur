@@ -1,7 +1,7 @@
 TMP_PATH=~/.cache/yuh/aur/python-symfc
 
 test:
-	# rm -r ${TMP_PATH}
+# 	rm -r ${TMP_PATH}
 	mkdir -p ${TMP_PATH}
 	cp PKGBUILD ${TMP_PATH}
 	cd ${TMP_PATH} && makepkg -sfi
