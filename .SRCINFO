@@ -1,20 +1,15 @@
 pkgbase = adaptivecpp
 	pkgdesc = A modern, community-driven platform for C++-based heterogeneous programming models targeting CPUs and GPUs from all major vendors.
-	pkgver = 25.10.0
-	pkgrel = 2
+	pkgver = 26.10.0
+	pkgrel = 1
 	url = https://github.com/AdaptiveCpp/AdaptiveCpp
 	arch = x86_64
 	license = BSD-2-Clause
-	makedepends = boost
 	makedepends = cmake
-	makedepends = doxygen
 	makedepends = git
 	makedepends = level-zero-headers
-	makedepends = lld20
-	makedepends = llvm20
-	makedepends = openmp
 	makedepends = rocm-llvm
-	depends = clang20
+	depends = clang22
 	depends = cuda
 	depends = glibc
 	depends = hip-runtime-amd
@@ -22,14 +17,20 @@ pkgbase = adaptivecpp
 	depends = libgcc
 	depends = libgomp
 	depends = libstdc++
-	depends = llvm20-libs
+	depends = lld22
+	depends = llvm22
+	depends = llvm22-libs
 	depends = numactl
 	depends = nvidia-utils
 	depends = ocl-icd
+	depends = openmp
 	depends = python
+	provides = opencl-clhpp
 	provides = opencl-headers
 	conflicts = adaptivecpp-git
-	source = adaptivecpp::git+https://github.com/AdaptiveCpp/AdaptiveCpp.git#tag=v25.10.0
+	conflicts = opencl-clhpp
+	conflicts = opencl-headers
+	source = adaptivecpp::git+https://github.com/AdaptiveCpp/AdaptiveCpp.git#tag=v26.10.0
 	sha512sums = SKIP
 
 pkgname = adaptivecpp
