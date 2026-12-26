@@ -1,7 +1,7 @@
 pkgbase = openremote-wayland-fix-bin
 	pkgdesc = OpenRemote Linux Wayland/KDE/Denial fix（AI开发, unofficial）
 	pkgver = 0.4.2
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/MiaoZeKai/open-remote
 	install = openremote-wayland-fix.install
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = openremote-wayland-fix-bin
 	conflicts = openremote-wayland-fix
 	options = !strip
 	options = !debug
-	source = https://github.com/MiaoZeKai/open-remote/releases/download/v0.4.2-wayland-fix-4/openremote-wayland-fix-0.4.2.tar.zst
-	sha256sums = b20a27bc9a1cd2800ad1341f3b3655c9a4cf1186cde6add024fadf3ee1ca0e79
+	source = https://github.com/MiaoZeKai/open-remote/releases/download/v0.4.2-wayland-fix-5/openremote-wayland-fix-0.4.2.tar.zst
+	sha256sums = 53963e0b930a51b2b22c3040df6d09530fdecb203110283d0cfbb5341816d5c1
 
 pkgname = openremote-wayland-fix-bin
