@@ -1,11 +1,11 @@
 pkgbase = dbml-ui-bin
 	pkgdesc = Database schema diagram editor using DBML
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/BoilingSoup/DBML-UI
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = gtk3
