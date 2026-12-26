@@ -1,6 +1,6 @@
 # Maintainer: kenura-krag <kenura.gunarathna@thenex.global>
 pkgname=campus-lms-bin
-pkgver=0.3.5
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Desktop Moodle LMS client (Pre-compiled Binary version)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
     "campus-lms.png"
 )
 sha256sums=(
-    'b0601ac929d8fe7e7d2a905b58e7e377e7349453a8e72b808923b542ea9a4fa8'
+    '4134f10ac798b99ec7cba0d16a43357182400cd55a89203f6e57805df2432b56'
     'SKIP'
     'SKIP'
     'SKIP'
