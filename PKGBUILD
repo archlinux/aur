@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=mdcng
-pkgver=1.48.2
+pkgver=1.49.1
 pkgrel=1
 pkgdesc="MDC next generation - Yet another Movie Data Capture tool"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ source=("${pkgname}.env"
         "${pkgname}.tmpfiles")
 sha256sums=('6c0a3b72986007db8814a88f3d841fc14127b472ee42fc3a428861381fb6dcc3'
             '3a9e9f2700d0b8562fd895331f75b6482eb743faffec3353ee3895c310d2b0d7'
-            'f38ed331422c9ade69ee27debd88187b9ca3c2ec522dd416d8ae567be0a72964'
+            '66ebda6ad744ff8b083c1874ade00013a33ccd6ff18f469e9d835b534c8fbe97'
             '3bc76b2a929056e227aef20f43b2d7cdee385042a2fc0d309bae2f087a2c16f0'
             'cdc6873709839384913471ca23df63f76f53c2e9018330a03af8f8c7a714022e')
 

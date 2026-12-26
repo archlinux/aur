@@ -3,14 +3,16 @@ Description=MDC-NG server (user)
 After=network-online.target
 
 [Service]
+StateDirectory=mdcng
+StateDirectoryMode=0700
+ConfigurationDirectory=mdcng
+ConfigurationDirectoryMode=0700
 WorkingDirectory=%S/mdcng
 EnvironmentFile=-%E/mdcng/mdcng.env
 Environment=MDC_STATIC_DIR=/usr/share/mdcng
-ExecStartPre=/usr/bin/sh -c 'test -d "%E/mdcng" || mkdir -p "%E/mdcng"'
 ExecStartPre=/usr/bin/sh -c 'test -f "%E/mdcng/mdcng.env" || cp /usr/share/doc/mdcng/mdcng.env "%E/mdcng/mdcng.env"'
 ExecStart=/usr/bin/mdcng
 Restart=on-failure
-StateDirectory=mdcng
 PrivateTmp=yes
 
 [Install]
