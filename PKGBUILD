@@ -1,7 +1,7 @@
 # Maintainer: Margret Riegert <margret at eowyn dot net>
 
 pkgname=crystal-nightly
-pkgver=20261225
+pkgver=20261226
 pkgrel=1
 
 pkgdesc="The Crystal Programming Language, nightly binaries"
@@ -22,7 +22,7 @@ provides=('crystal' 'shards')
 
 source=("$pkgname-$pkgver.tar.gz::https://artifacts.crystal-lang.org/dist/crystal-nightly-linux-$CARCH.tar.gz")
 noextract=("$pkgname-$pkgver.tar.gz")
-sha256sums=('2d6f05fbde0be8ffe4f4e999ec4948374e5f3cb5758b0338987d614a77be0e6b')
+sha256sums=('896936fbb1233df4d4da1ed7e83b5e84cbe1143914d9adb630fcf04a70b51322')
 options=("!strip")
 PKGEXT='.pkg.tar'
 
