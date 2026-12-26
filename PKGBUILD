@@ -1,6 +1,6 @@
 # Maintainer: Wasylq <wasylq@protonmail.com>
 pkgname=custodian
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Finds and resolves duplicate video scenes in a Stash or Cove library'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Anastylosis/Custodian/a
 # The real sha256 is populated by `updpkgsums` in the release workflow before
 # the package is committed to AUR — see .github/workflows/release.yml. The
 # 'SKIP' placeholder lets makepkg parse the file locally without the source.
-sha256sums=('cd6c6862b394f90cb38880efa3faf948ab11254b8b00c4d79c40b44bf62c0015')
+sha256sums=('26f8d07de9fe43bff4988e2b69879879b61698c4c7b0304036711efb63a95dc0')
 
 build() {
   cd "Custodian-${pkgver}"
