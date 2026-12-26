@@ -9,14 +9,15 @@ _spirv_tools_ver=2023.6.rc1
 _spirv_headers_commit=1c6bb2743599e6eb6f37b2969acc0aef812e32e3
 _spirv_llvm_commit=065a94408d01bacf2ee86443f56cfaa64fda1534
 _opencl_clang_commit=470cf0018e1ef6fc92eda1356f5f31f7da452abc
-pkgrel=2
+pkgrel=3
 pkgdesc='Intel Graphics Compiler for OpenCL (legacy platforms)'
 arch=('x86_64')
 url='https://github.com/intel/intel-graphics-compiler/'
 license=('MIT' 'Apache-2.0 WITH LLVM-exception')
 depends=(
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'zlib')
 makedepends=(
     'cmake'
@@ -27,6 +28,8 @@ makedepends=(
 provides=("intel-graphics-compiler=${pkgver}" "intel-opencl-clang=${_llvmmaj}")
 conflicts=('intel-graphics-compiler' 'intel-opencl-clang')
 replaces=('intel-opencl-clang')
+# upstream do not support LTO
+# https://github.com/intel/intel-graphics-compiler/issues/362#issuecomment-4089628783
 options=('!emptydirs' '!lto')
 source=("https://github.com/intel/intel-graphics-compiler/archive/igc-${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "git+https://github.com/intel/vc-intrinsics.git#tag=v${_vciver}"
@@ -85,7 +88,6 @@ build() {
         -DCMAKE_INSTALL_LIBDIR:PATH='lib' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5.0' \
-        -DIGC_OPTION__ARCHITECTURE_TARGET:STRING='Linux64' \
         -DIGC_OPTION__CLANG_MODE:STRING='Source' \
         -DIGC_OPTION__LINK_KHRONOS_SPIRV_TRANSLATOR:BOOL='ON' \
         -DIGC_OPTION__LLD_MODE:STRING='Source' \
@@ -96,7 +98,7 @@ build() {
         -DIGC_OPTION__USE_PREINSTALLED_SPIRV_HEADERS:BOOL='OFF' \
         -DIGC_OPTION__VC_INTRINSICS_MODE:STRING='Source' \
         -DINSTALL_GENX_IR:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
