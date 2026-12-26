@@ -20,7 +20,7 @@ pkgname=(
 )
 pkgbase=coreboot-utils
 pkgver=26.12
-pkgrel=1
+pkgrel=2
 pkgdesc="Tools and utilities to work with coreboot firmware"
 url="https://www.coreboot.org"
 license=('GPL-2.0-only')
@@ -53,6 +53,7 @@ prepare() {
     cbmem
     ectool
     intelmetool
+    inteltool
     nvramtool
     pmh7tool
     superiotool
