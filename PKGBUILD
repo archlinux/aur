@@ -2,7 +2,7 @@
 pkgname=mangodisk-bin
 _pkgname="${pkgname%-bin}"
 _appname=MangoDisk
-pkgver=3.0.2 # renovate: datasource=github-releases depName=harry0703/MangoDisk
+pkgver=3.0.3 # renovate: datasource=github-releases depName=harry0703/MangoDisk
 pkgrel=1
 pkgdesc="Safety-first disk cleaner and space analyzer with duplicate cleanup and maintenance tools"
 arch=('x86_64' 'aarch64')
@@ -54,5 +54,5 @@ package() {
 }
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('9e5f60b057ce649fdecf5839f116382967b3bbe809283adc5b809450bf938f35')
-sha256sums_aarch64=('f06aaff570f36c76046d8f7f2c49e7fdba98479d3c18eaf5d1c5de2afc601d40')
+sha256sums_x86_64=('3e869067e9b8c51de6c05cb80ca308f027e93ab254fa302afb398805db4a31ec')
+sha256sums_aarch64=('693d1968693527cf9cd896e848893c5ce33afcb6e916c44dc7ef39b98cf1955d')
