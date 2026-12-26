@@ -1,0 +1,8 @@
+post_install() {
+    if [ -d /run/systemd/system ] && systemctl is-active --quiet ananicy-cpp.service; then
+        systemctl reload ananicy-cpp.service
+    fi
+}
+
+post_upgrade() { post_install; }
+post_remove() { post_install; }
