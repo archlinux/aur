@@ -14,9 +14,9 @@ pkgbase = uiua-git
 	makedepends = clang
 	makedepends = git
 	depends = alsa-lib
-	depends = gcc-libs
 	depends = glibc
 	depends = libffi
+	depends = libgcc
 	provides = uiua=0.17.0.r5.g7f55d31c
 	conflicts = uiua
 	options = !lto
