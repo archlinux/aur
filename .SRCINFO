@@ -1,7 +1,7 @@
 pkgbase = texturepacker
 	pkgdesc = Sprite sheet creator and image optimizer
-	pkgver = 9.0.0
-	pkgrel = 2
+	pkgver = 9.1.0
+	pkgrel = 1
 	url = https://www.codeandweb.com/texturepacker
 	install = texturepacker.install
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = texturepacker
 	depends = desktop-file-utils
 	depends = gcc-libs-multilib
 	options = !debug
-	source = https://www.codeandweb.com/download/texturepacker/9.0.0/TexturePacker-9.0.0.deb
-	sha256sums = 3cccd161f45f948f44d5f0ed2ee4cd366da581e0e68bd5731536082bb5b18ca5
+	source = https://www.codeandweb.com/download/texturepacker/9.1.0/TexturePacker-9.1.0.deb
+	sha256sums = c75592c6c1e1f4bb125a759dacabbcbb3bcb740fced298c7224ae134ba095888
 
 pkgname = texturepacker

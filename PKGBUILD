@@ -9,8 +9,8 @@
 # Install `grantlee` from the AUR before `makepkg -s`, or build with an AUR helper.
 
 pkgname=texturepacker
-pkgver=9.0.0
-pkgrel=2
+pkgver=9.1.0
+pkgrel=1
 pkgdesc="Sprite sheet creator and image optimizer"
 arch=('x86_64')
 url="https://www.codeandweb.com/$pkgname"
@@ -18,7 +18,7 @@ license=("custom:$pkgname")
 install="$pkgname.install"
 depends=('shared-mime-info' 'hicolor-icon-theme' 'desktop-file-utils' 'gcc-libs-multilib')
 source=("https://www.codeandweb.com/download/$pkgname/${pkgver}/TexturePacker-${pkgver}.deb")
-sha256sums=('3cccd161f45f948f44d5f0ed2ee4cd366da581e0e68bd5731536082bb5b18ca5')
+sha256sums=('c75592c6c1e1f4bb125a759dacabbcbb3bcb740fced298c7224ae134ba095888')
 options=('!debug')
 
 build() {
