@@ -1,12 +1,15 @@
 pkgbase = microchip-mplabxc32-bin
 	pkgdesc = Microchip's MPLAB XC32 C compiler toolchain for all of their 32bit microcontrollers
 	pkgver = 6.00
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers
 	install = microchip-mplabxc32-bin.install
 	arch = x86_64
 	license = LicenseRef-MPLAB-XC-Unified
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = ncurses
 	options = !strip
 	options = docs
 	options = libtool

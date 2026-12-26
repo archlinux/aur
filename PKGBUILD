@@ -8,16 +8,13 @@
 _number_of_bits=32
 pkgname=microchip-mplabxc${_number_of_bits}-bin
 pkgver=6.00
-pkgrel=1
+pkgrel=2
 pkgdesc="Microchip's MPLAB XC${_number_of_bits} C compiler toolchain for all of their 32bit microcontrollers"
 url=https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers
 license=('LicenseRef-MPLAB-XC-Unified')
 arch=(x86_64)
-
-depends=(gcc-libs)
-
+depends=(glibc libgcc libstdc++ ncurses)
 install=$pkgname.install
-
 options=(!strip docs libtool emptydirs !zipman staticlibs)
 source=("https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/xc${_number_of_bits}-v${pkgver}-full-install-linux-x64.tar.xz")
 sha256sums=('a87e747a9df5cdc33069cd2bdcbac7e8d67e14fcaf3e75c46da831817f204eb4')
