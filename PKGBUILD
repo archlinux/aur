@@ -2,7 +2,7 @@
 # Upstream: https://github.com/mrtoadie/go-velero-manager
 
 pkgname=velero-manager
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Interactive terminal UI for managing Velero backups and schedules"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ keywords=('kubernetes' 'velero' 'backup' 'disaster-recovery' 'kubectl' 'cli' 'tu
 makedepends=('go')
 _repo=go-velero-manager
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3813839d625d589c9f1c854632b1daf63ea6fc49779be42cb28424d3051c98d3')
+sha256sums=('1e7cc1a7c9f106c8139b2c43f9f5e65eb5e3e428f91e0f46a24ea79a8ac2fc70')
 
 build() {
   cd "$_repo-$pkgver"

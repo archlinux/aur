@@ -1,6 +1,6 @@
 pkgbase = velero-manager
 	pkgdesc = Interactive terminal UI for managing Velero backups and schedules
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/mrtoadie/go-velero-manager
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = velero-manager
 	groups = kube-tools
 	license = MIT
 	makedepends = go
-	source = velero-manager-0.3.0.tar.gz::https://github.com/mrtoadie/go-velero-manager/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 3813839d625d589c9f1c854632b1daf63ea6fc49779be42cb28424d3051c98d3
+	source = velero-manager-0.4.0.tar.gz::https://github.com/mrtoadie/go-velero-manager/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 1e7cc1a7c9f106c8139b2c43f9f5e65eb5e3e428f91e0f46a24ea79a8ac2fc70
 
 pkgname = velero-manager
