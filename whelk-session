@@ -20,9 +20,11 @@ if /usr/lib/whelk/keep-settings save; then
 fi
 
 # The first login has no theme, which leaves the desktop black. Headless mode
-# picks one without touching the configs of other apps.
+# picks one, light if the desktop is, without touching the configs of other apps.
 if [[ ! -s $HOME/.local/state/omarchy/current/theme.name ]]; then
-  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set tokyo-night || true
+  theme=tokyo-night
+  [[ $(dconf read /org/gnome/desktop/interface/color-scheme) != "'prefer-light'" ]] || theme=catppuccin-latte
+  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set "$theme" || true
 fi
 omarchy-theme-set-gnome || true
 

@@ -36,18 +36,19 @@ for path in root.glob("default/i18n/*/menu.json"):          # drop the translate
     words = json.loads(path.read_text())
     if words.pop("update.omarchy", None): path.write_text(json.dumps(words, ensure_ascii=False, indent=2) + "\n")
 
-# No screensaver; the lock timer stays. Pin only apps that stock Arch users may have.
+# No screensaver; the lock timer stays. The dock is off until asked for, with only
+# a browser and a terminal pinned.
 path = root / "config/omarchy/shell.json"; shell = json.loads(path.read_text())
 if "screensaver" not in shell["idle"]: sys.exit("shell.json: idle.screensaver is gone")
 shell["idle"]["screensaver"] = 0
-def pins(node):
-    if isinstance(node, dict):
-        for k, v in node.items():
-            if isinstance(v, list) and "folio" in v: node[k] = [a for a in v if not a.startswith("oma") and a not in OURS]
-            else: pins(v)
-    elif isinstance(node, list): [pins(v) for v in node]
-OURS = {"folio", "herdr", "cliamp", "aether"}
-pins(shell); path.write_text(json.dumps(shell, ensure_ascii=False, indent=2) + "\n")
+if "omarchy-browser" not in shell["dock"]["pinned"]: sys.exit("shell.json: dock pins changed")
+shell["dock"].update(pinned=["omarchy-browser", "omarchy-terminal"], visibility="off")
+path.write_text(json.dumps(shell, ensure_ascii=False, indent=2) + "\n")
+# Omarchy ships these two in another package. Only Whelk's session reads this directory.
+apps = root / "session-data/applications"; apps.mkdir(parents=True)
+for name, label, command in ("browser", "Browser", "omarchy-launch-browser"), ("terminal", "Terminal", "xdg-terminal-exec"):
+    (apps / f"omarchy-{name}.desktop").write_text(
+        f"[Desktop Entry]\nType=Application\nName={label}\nIcon=omarchy-{name}\nExec={command}\n")
 edit("shell/plugins/services/idle/Service.qml", ("defaultScreensaverSeconds: 150", "defaultScreensaverSeconds: 0"))
 
 # Key bindings for Omarchy's preinstalled apps and DHH's web apps: off unless asked for.
@@ -104,6 +105,37 @@ path.write_text(head + start + body + end + f"""for app in {' '.join(apps)}; do
   if omarchy-toggle-enabled "theme-$app"; then other_theme_commands+=("omarchy-theme-set-$app"); fi
 done
 """ + tail)
+
+# Notification buttons: the default video player, not Omarchy's own viewer and cutter.
+for name, key in ("capture-screenrecording", "capture.recording"), ("chromium-ytdlp-host", "download."):
+    opened, cut = ("Open", "Cut") if key.endswith("recording") else ("open", "cut")
+    edit(f"bin/omarchy-{name}",
+         (f'--action "$(omarchy-i18n {key}{opened})" omaview open', f'--action "$(omarchy-i18n {key}{opened})" xdg-open'),
+         (f'      --action "$(omarchy-i18n {key}{cut})" omacut \\\n', ""))
+
+# No border around the selection: it is still on screen when the picture is taken.
+edit("bin/omarchy-capture-region", ('$(slurp "$@"', '$(slurp -w 0 "$@"'))
+for name in "text", "qr": edit(f"bin/omarchy-capture-{name}", ("$(slurp 2>", "$(slurp -w 0 2>"))
+
+# One instructions file for every coding agent replaces files other desktops use
+# too: never as a side effect, and only after asking.
+for name in "default-agent", "install-ai-cli":
+    edit(f"bin/omarchy-{name}", ('omarchy-agent-instructions "$agent" >/dev/null || true\n', ""))
+edit("bin/omarchy-default-agent", ("# The harness reads the shared ~/.agents/AGENTS.md from its first session.\n", ""))
+edit("bin/omarchy-agent-instructions", ('mkdir -p "$(dirname "$canonical")"\n', """if [[ $edit == "true" ]]; then
+  for harness in "${!links[@]}"; do
+    target=${links[$harness]}
+    [[ $harness == "freebuff" && ! -L $target ]] && continue
+    [[ -d $(dirname "$target") && ! $target -ef $canonical ]] || continue
+    answer=$(omarchy-menu-select "Use one instructions file for all agents?" \\
+      "Yes, and keep my current files as .bak" "Cancel" -- --width 560) || exit 0
+    [[ $answer == Yes* ]] || exit 0
+    break
+  done
+fi
+
+mkdir -p "$(dirname "$canonical")"
+"""))
 
 # The boot splash colors belong to Omarchy's login screen.
 (root / "bin/omarchy-theme-set-splash").write_text("#!/bin/bash\n\n# omarchy:hidden=true\n\n# whelk: no boot splash to color.\nexit 0\n")

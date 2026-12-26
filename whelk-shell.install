@@ -1,0 +1,12 @@
+# Hyprland rereads its config while pacman is replacing it, finds a file missing
+# and drops the key bindings. Reload it, but only for users running Whelk.
+post_upgrade() {
+  local socket dir uid
+  for socket in /run/user/*/hypr/*/.socket.sock; do
+    [[ -S $socket ]] || continue
+    dir=${socket%/.socket.sock} uid=${socket#/run/user/}; uid=${uid%%/*}
+    pgrep -u "$uid" -f '^quickshell .*-p /usr/share/omarchy/shell' >/dev/null || continue
+    timeout 5 runuser -u "$(id -nu "$uid")" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+      hyprctl -i "${dir##*/}" reload >/dev/null 2>&1 || true
+  done
+}

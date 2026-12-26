@@ -26,7 +26,7 @@ pkgname='whelk-shell'
 _tag='v4.6.3'
 _commit='470ba00c2fc246eaa5903863d9a81c48225687e1'
 pkgver="${_tag#v}"
-pkgrel=2
+pkgrel=3
 pkgdesc='Omarchy shell and plugin system for a stock Arch Linux + Hyprland desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy'
@@ -35,6 +35,7 @@ license=('MIT' 'BSD-3-Clause') # BSD-3-Clause: ALSA profiles in default/alsa
 conflicts=('omarchy' 'omarchy-dev' 'omarchy-settings' 'omarchy-settings-dev')
 provides=('omarchy')
 options=('!debug')
+install='whelk-shell.install'
 backup=('etc/pam.d/omarchy-lock-password')
 
 depends=(
@@ -119,7 +120,7 @@ source=('adapt.py'
         "osaka-jade--vscode.json::${_osakaurl}/vscode.json"
         "osaka-jade--preview.png::${_osakaurl}/preview.png"
         "osaka-jade--LICENSE::${_osakaurl}/LICENSE")
-sha256sums=('5b5f35de286a8a12b9faa1809b73773a13a51d269004ab073fe5b36e31bb7806'
+sha256sums=('6225c44e7d68e8852ee164e067e92061ebe245a59fe96a7e0eaac687a5160f6b'
             'e0b441fb20d674522191bd6626ca0847e771c88d312eb209471dc043f58fc216'
             'df031b6a9d07dbbf16b3ace7aecf6a84b1473eb256d016ea10ffe3c3bcbca855'
             '9595d378965c6c8b4c7d744a2281a3454a7f3c51d25b98e4d6ab073ab2a9525a'
@@ -132,7 +133,7 @@ sha256sums=('5b5f35de286a8a12b9faa1809b73773a13a51d269004ab073fe5b36e31bb7806'
             '4eeebb258427892348ff336ee6e9c3d737ae547b10de2a5fc32ba8bb83012f7c'
             '1b14901905ca97bde0f3ffd36286c9f3ec51a9f7064948a47523efee274fcdc9'
             '36821ff61e386cdf00f9263391e4bd1437bd4206df76fef7ff68751b32f0f954'
-            '2665f3dba7236cbd62acf25bdff2c06461a78266237bb0db4cb9b88a041cd084'
+            'cdb7b023614d5bb10b6d8247a7bc610824f2e4fd21332cd4b17179807da1cd03'
             '1f975a397a7d37c330dd3e44e5f7e41169a08234726ab95e1b5a7d4186daf6c7'
             '2cd335a597123adb6070824a46ef9665b4f8b272546cd10c2d4f7a95668fd6f4'
             'f280ad27c797869e8a4a91b9dfdaf00fd556b9ef8fcacee69b202e46094bf340'
@@ -196,6 +197,7 @@ package() {
   # Whelk's session adds this directory itself; see env.
   install -Dm644 default/xdg-terminal-exec/hyprland-xdg-terminals.list \
     "$pkgdir/usr/share/omarchy/session-data/xdg-terminal-exec/hyprland-xdg-terminals.list"
+  install -Dm644 session-data/applications/*.desktop -t "$pkgdir/usr/share/omarchy/session-data/applications/"
   install -Dm644 "$srcdir/env" "$pkgdir/usr/lib/whelk/env"
   rm -r "$pkgdir/usr/share/omarchy/default/uwsm"
 
