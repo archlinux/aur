@@ -4,17 +4,21 @@
 
 _pkgname=android-studio
 pkgname="${_pkgname}-dummy"
-pkgver=2024.2.1.10
+pkgver=2026.2.3.7
 pkgrel=1
 _pkgdesc='The official Android IDE'
 pkgdesc="${_pkgdesc}, dummy package"
 arch=('i686' 'x86_64')
 url='https://developer.android.com/'
 license=('APACHE')
-depends=('alsa-lib' 'freetype2' 'libxrender' 'libxtst' 'which')
+depends=('alsa-lib' 'fontconfig' 'freetype2' 'libxrender' 'libxtst' 'which')
 optdepends=('gtk2: GTK+ look and feel'
+            'libbsd: emulator support'
             'libgl: emulator support'
-            'ncurses5-compat-libs: native debugger support')
+            'libxkbcommon: Wayland support for the bundled runtime'
+            'libxkbfile: emulator support'
+            'ncurses5-compat-libs: native debugger support'
+            'vulkan-icd-loader: Vulkan acceleration for Gemini local models')
 makedepends=('unzip')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-beta" "${_pkgname}-canary" "${_pkgname}-dev")
