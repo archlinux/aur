@@ -4,16 +4,16 @@
 # Contributor: crasm <crasm@firebase-tools.aur.yooz4sio.vczf.io>
 
 pkgname=firebase-tools
-pkgver=15.40.0
+pkgver=16.0.1
 pkgrel=1
 pkgdesc='The Firebase Command Line Tools'
 arch=('x86_64')
 url='https://github.com/firebase/firebase-tools'
 license=('MIT')
-depends=('nodejs')
+depends=('libstdc++' 'nodejs')
 makedepends=('jq' 'npm' 'node-gyp' 'python')
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
-sha256sums=('6a0aa7041497285336a7a93666a3256ef78cae3ea7e85a14627bf3035be471fa')
+sha256sums=('016409d9c9ddaa172fee5775c290b83000e3db2082a1ea741e3bef48a91ffdf7')
 
 prepare() {
   # remove re2 override incompatible with Node.js 26

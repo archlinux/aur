@@ -1,6 +1,6 @@
 pkgbase = firebase-tools
 	pkgdesc = The Firebase Command Line Tools
-	pkgver = 15.40.0
+	pkgver = 16.0.1
 	pkgrel = 1
 	url = https://github.com/firebase/firebase-tools
 	arch = x86_64
@@ -9,8 +9,9 @@ pkgbase = firebase-tools
 	makedepends = npm
 	makedepends = node-gyp
 	makedepends = python
+	depends = libstdc++
 	depends = nodejs
-	source = https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.40.0.tgz
-	sha256sums = 6a0aa7041497285336a7a93666a3256ef78cae3ea7e85a14627bf3035be471fa
+	source = https://registry.npmjs.org/firebase-tools/-/firebase-tools-16.0.1.tgz
+	sha256sums = 016409d9c9ddaa172fee5775c290b83000e3db2082a1ea741e3bef48a91ffdf7
 
 pkgname = firebase-tools
