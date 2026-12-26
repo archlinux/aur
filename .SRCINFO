@@ -24,6 +24,7 @@ pkgbase = openmodelica-omc
 	depends = zip
 	depends = unzip
 	depends = hdf5
+	depends = zlib
 	depends = minizip
 	depends = expat
 	depends = python-lxml

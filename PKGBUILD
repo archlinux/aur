@@ -8,7 +8,7 @@ license=('OSMC-PL')
 _giturl="https://github.com/OpenModelica/OpenModelica.git"
 groups=(openmodelica)
 conflicts=(openmodelica)
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'minizip' 'expat' 'python-lxml')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'python-lxml')
 makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust')
 options=('!lto')
 source=("https://github.com/OpenModelica/OpenModelica/releases/download/v${pkgver}/OpenModelica-v${pkgver}-src-with-submodules.zip")
@@ -20,7 +20,16 @@ prepare() {
 
 build() {
   cd "$srcdir/OpenModelica-v${pkgver}"
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -DOM_USE_SYSTEM_LIBFFI=ON -DOM_ENABLE_GUI_CLIENTS=OFF -B build .
+  cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DOM_USE_CCACHE=OFF \
+    -DOM_USE_SYSTEM_LIBFFI=ON \
+    -DOM_USE_SYSTEM_ZLIB=ON \
+    -DOM_USE_SYSTEM_MINIZIP=ON \
+    -DOM_USE_SYSTEM_EXPAT=ON \
+    -DOM_ENABLE_GUI_CLIENTS=OFF \
+    -B build .
   cmake --build build
 }
 
