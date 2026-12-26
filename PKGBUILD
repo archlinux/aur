@@ -3,7 +3,7 @@
 # https://github.com/GeiserX/akou/blob/main/scripts/bump-aur.ts
 
 pkgname=akou-bin
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='Record calls on this computer, read them live and ask about them'
 arch=('x86_64')
@@ -34,7 +34,7 @@ conflicts=('akou')
 # Stripping would cut off the program appended to the akou command and to Bun.
 options=('!strip' '!debug')
 source=("https://github.com/GeiserX/akou/releases/download/v$pkgver/akou-$pkgver-linux-x64.deb")
-sha256sums=('c22e310f3ec9a014743330acd9b9ade5b6c7e6958543e45ca7a42c2aea964a23')
+sha256sums=('8f1a785f226807ca5854f4ee468501b135f1085568b597c13088d7db641ce1c1')
 
 package() {
   bsdtar -xf data.tar.zst -C "$pkgdir"
