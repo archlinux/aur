@@ -5,7 +5,7 @@
 
 pkgname=flaca-bin
 _pkgname=flaca
-pkgver=3.9.5
+pkgver=3.9.6
 pkgrel=1
 pkgdesc='Lossless GIF, JPEG and PNG optimizer, written in Rust'
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('WTFPL')
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 source=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/${_pkgname}_$pkgver-1_amd64.deb")
-sha256sums=('a13b0b0676fd554b9ef8d58d1ffc82a64535882b45518c7d0414a38597307201')
+sha256sums=('e80b0a81918848a5d1bc96941c265c343dc9a41ffbc80d5656268cd727473c4d')
 
 package() {
   # extract package data
