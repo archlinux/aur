@@ -2,13 +2,13 @@
 
 pkgname=maki
 pkgver=0.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc='An efficient AI coding agent extendable by neovim like Lua plugins'
 arch=('x86_64' 'aarch64')
 url='https://github.com/tontinton/maki'
 license=('MIT')
 makedepends=('cargo' 'cmake')
-depends=('gcc-libs' 'glibc' 'zlib')
+depends=('libgcc' 'libstdc++' 'glibc' 'zlib')
 optdepends=('rtk: for reduced token consumption')
 conflicts=('maki-bin')
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
