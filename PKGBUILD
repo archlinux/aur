@@ -13,6 +13,8 @@ depends=(
     'caelestia-cli'
     'quickshell-git'
     'libstdc++'
+    'libgcc'
+    'glibc'
 
     # Brightness
     'ddcutil'
