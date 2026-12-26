@@ -2,7 +2,7 @@
 
 pkgname=asciiwm
 pkgver=1.8.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager'
 arch=(x86_64 aarch64)
 url='https://github.com/Euroysx/asciiwm'
@@ -27,16 +27,23 @@ optdepends=(
 # The Rust libraries, pinned by Cargo.lock and packed by the project, so the build is offline.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/libraries-1/asciiwm-vendor.tar.xz"
-        "asciiwm-27c7e40.patch::$url/commit/27c7e40898b081a4cfa624c590c92ef0d786af97.patch")
+        "asciiwm-27c7e40.patch::$url/commit/27c7e40898b081a4cfa624c590c92ef0d786af97.patch"
+        "asciiwm-5e00999.patch::$url/commit/5e00999ec0aeeddd8ffeafe232ad55b46af33b8b.patch"
+        "asciiwm-d240b3d.patch::$url/commit/d240b3d91804f4c5ddd784b02930400c79d1bc58.patch")
 install=$pkgname.install
 noextract=(asciiwm-vendor.tar.xz)
 sha256sums=('85773cf0d5d9c279e855ec66d0150164ea08802c52c7bd21e66c03597081e675'
             '0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1'
-            '58788f6b8576b0541e4bafdd6766b29a3b51187f0b78fa21703f06144ba22f8f')
+            '58788f6b8576b0541e4bafdd6766b29a3b51187f0b78fa21703f06144ba22f8f'
+            'f3016c96d43f095ef488ab319dc83c4a1681723949abcab82e46590875ed548c'
+            '8fc6d0663cc0209d4d6b67cd55d8cc99bbd5ffefc1111e456120b53fbd2e48d7')
 
 prepare() {
   # Keep localized dates in the ASCII clock style until the next upstream release.
   patch -d "$pkgname-$pkgver" -Np1 --fuzz=0 -i "$srcdir/asciiwm-27c7e40.patch"
+  # Backport the system tray and its menu tooltip fix.
+  patch -d "$pkgname-$pkgver" -Np1 --fuzz=0 --no-backup-if-mismatch -i "$srcdir/asciiwm-5e00999.patch"
+  patch -d "$pkgname-$pkgver" -Np1 --fuzz=0 -i "$srcdir/asciiwm-d240b3d.patch"
   cd "$pkgname-$pkgver/compositor"
   bsdtar -xf "$srcdir/asciiwm-vendor.tar.xz"
   # Two small fixes to libraries, used as path overrides: the vendored files keep their checksums.
