@@ -2,7 +2,7 @@
 # Maintainer: William Petit <will.arcanadelirium@gmail.com>
 
 pkgname=teskatl-bin
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Follow and drive a terminal coding agent from an Android phone"
 arch=('x86_64' 'aarch64')
@@ -12,12 +12,12 @@ provides=("teskatl=$pkgver")
 conflicts=('teskatl')
 options=('!strip' '!debug')
 install=teskatl-bin.install
-source=("https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl-pi_0.2.1.tar.gz" "https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl-claude-code_0.2.1.tar.gz")
-sha256sums=('e54e6cbc3df472ac65f23d9b1b7b91139552dda14aa8847e9105285633233a3c' '5dedb71f6ee7a48871d6d09bee66c2ccdd1a8265a543aae9bd520c2452ae25e6')
-source_x86_64=("https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl_0.2.1_linux_amd64.tar.gz")
-sha256sums_x86_64=('ab0087c215c24f9af07a7c69db7ff655f14eab0dbd9ea2af6659cdb792bbb893')
-source_aarch64=("https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl_0.2.1_linux_arm64.tar.gz")
-sha256sums_aarch64=('4042bbe1d2e7d4a4899cef7945f3b54f68557d7e66bd4a44ec5ca48e6d899ba3')
+source=("https://github.com/Bornholm/teskatl/releases/download/v0.3.0/teskatl-pi_0.3.0.tar.gz" "https://github.com/Bornholm/teskatl/releases/download/v0.3.0/teskatl-claude-code_0.3.0.tar.gz")
+sha256sums=('1511ec830dae3472e72f32aa6702e3fc16b69bb2d2bcf07fac9e2ec57410d3fb' '608e6dbff5ac06945600bcf7ca05dfd6a07870bee54582a7420ca7e67a694f7c')
+source_x86_64=("https://github.com/Bornholm/teskatl/releases/download/v0.3.0/teskatl_0.3.0_linux_amd64.tar.gz")
+sha256sums_x86_64=('0cc35a188feb04a8f5b3f4a15780ee793ca20e812493f77ab0b98189b2e15cdd')
+source_aarch64=("https://github.com/Bornholm/teskatl/releases/download/v0.3.0/teskatl_0.3.0_linux_arm64.tar.gz")
+sha256sums_aarch64=('c783b43eb1b81db883892a993688a907de64196cae6a4546c478c5fa30bc992f')
 
 package() {
 	local goarch=amd64
@@ -25,16 +25,16 @@ package() {
 		goarch=arm64
 	fi
 
-	cd "$srcdir/teskatl-pi_0.2.1"
+	cd "$srcdir/teskatl-pi_0.3.0"
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/pi" index.ts package.json package-lock.json tsconfig.json
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/pi/src" src/*.ts
 
-	cd "$srcdir/teskatl-claude-code_0.2.1"
+	cd "$srcdir/teskatl-claude-code_0.3.0"
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/claude-code" README.md
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/claude-code/.claude-plugin" .claude-plugin/*.json
 	install -Dm644 -t "$pkgdir/usr/share/teskatl/claude-code/hooks" hooks/*
 
-	cd "$srcdir/teskatl_0.2.1_linux_$goarch"
+	cd "$srcdir/teskatl_0.3.0_linux_$goarch"
 	install -Dm755 teskatl "$pkgdir/usr/bin/teskatl"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/teskatl/README.md"
 	install -Dm644 -t "$pkgdir/usr/share/doc/teskatl/docs" docs/*.md
