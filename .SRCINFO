@@ -1,13 +1,14 @@
 pkgbase = ncurses5-compat-libs
 	pkgdesc = System V Release 4.0 curses emulation library, ABI 5
 	pkgver = 6.6
-	pkgrel = 3
+	pkgrel = 4
 	url = https://invisible-island.net/ncurses/ncurses.html
 	arch = i686
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = sh
 	provides = libtinfo5
 	conflicts = libtinfo5
