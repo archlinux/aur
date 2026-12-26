@@ -24,7 +24,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-beta" "${_pkgname}-canary" "${_pkgname}-dev")
 install="${pkgname}.install"
 source=("${_pkgname}.desktop::https://aur.archlinux.org/cgit/aur.git/plain/${_pkgname}.desktop?h=${_pkgname}")
-sha256sums=('73cd2dde1d0f99aaba5baad1e2b91c834edd5db3c817f6fb78868d102360d3c4')
+sha256sums=('2761ed0a1617cff9276cd320aa6b6c40bf3758e932b3e1ea7ef96c294dae9fc1')
 
 if [ "$CARCH" = "i686" ]; then
     depends+=('java-environment')

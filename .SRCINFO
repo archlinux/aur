@@ -27,6 +27,6 @@ pkgbase = android-studio-dummy
 	conflicts = android-studio-canary
 	conflicts = android-studio-dev
 	source = android-studio.desktop::https://aur.archlinux.org/cgit/aur.git/plain/android-studio.desktop?h=android-studio
-	sha256sums = 73cd2dde1d0f99aaba5baad1e2b91c834edd5db3c817f6fb78868d102360d3c4
+	sha256sums = 2761ed0a1617cff9276cd320aa6b6c40bf3758e932b3e1ea7ef96c294dae9fc1
 
 pkgname = android-studio-dummy
