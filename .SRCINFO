@@ -1,6 +1,6 @@
 pkgbase = kst4contest-git
 	pkgdesc = ON4KST Chat Client for VHF/UHF contest operation (git)
-	pkgver = 1.50.0.r465.g4468bae4
+	pkgver = 1.50.0.r466.g4241a199
 	pkgrel = 1
 	url = https://github.com/HamRadioOnline/kst4contest
 	arch = x86_64
