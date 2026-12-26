@@ -1,6 +1,6 @@
 pkgbase = archiveweb.page-appimage
 	pkgdesc = An Electron based application for interactive, high-fidelity web archiving
-	pkgver = 0.17.3
+	pkgver = 0.17.5
 	pkgrel = 1
 	url = https://github.com/webrecorder/archiveweb.page
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = archiveweb.page-appimage
 	depends = hicolor-icon-theme
 	depends = zlib
 	options = !strip
-	source = https://github.com/webrecorder/archiveweb.page/releases/download/v0.17.3/ArchiveWeb.page-0.17.3.AppImage
+	source = https://github.com/webrecorder/archiveweb.page/releases/download/v0.17.5/ArchiveWeb.page-0.17.5.AppImage
 	source = ArchiveWeb.page.desktop
-	sha256sums = e553470518af48d98aa2473d0df61ee3acd7d4c9f90fea1268803f80852ef36f
+	sha256sums = 1ccf23b5447f8af3c453470044fb186a1a703c15206c5d0c09706123dc2429c4
 	sha256sums = c4719dda47e010dc9ad4dbe191b823acca6e9f74f7d28380215517c109990c2c
 
 pkgname = archiveweb.page-appimage
