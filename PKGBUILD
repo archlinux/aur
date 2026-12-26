@@ -3,7 +3,7 @@
 # Contributor: adament <adament@adament.net>
 # Contributor: Jamie Magee <jamie dot magee at gmail dot com>
 pkgname=stavekontrolden
-pkgver=2.9.173
+pkgver=2.9.174
 pkgrel=1
 pkgdesc='Danish dictionaries; for use with multiple programs'
 arch=('any')
@@ -25,7 +25,7 @@ provides=(
   'mythes-da')
 conflicts=("${provides[@]}")
 source=("https://stavekontrolden.dk/dictionaries/da_DK/da_DK-$pkgver.oxt")
-b2sums=('681d17afadeead6768d73ad4c6f421bce52128e86d3cb2d68817cdba7b395eaf41d93c4474755e741fbfe00940b0731800d0939f04c5adca918e21c99a0fb26d')
+b2sums=('ae0a5878c03445260895d23b484cf09d34549eee0edc1cbeb2978f4fd62cd5866bbebfbf2b941c17bd6178ccf659676e68cbc5d015ac8f5ad3e5b73e466af7ad')
 
 package() {
   # LibreOffice extension
