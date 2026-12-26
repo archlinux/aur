@@ -2,7 +2,7 @@
 
 pkgname=vinylfox-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.1.4
+pkgver=0.2.0
 pkgrel=1
 _tag="v${pkgver}"
 _srcdir="${_pkgname}-${pkgver}"
@@ -13,18 +13,18 @@ url="https://github.com/Uyanide/vinylfox"
 license=("Apache-2.0")
 options=(!debug)
 depends=(
+	"alsa-lib"
 	"glibc"
 	"hicolor-icon-theme"
 	"libgcc"
 	"libpipewire"
-	"alsa-lib"
 )
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 source=("${_pkgname}-${pkgver}-src.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.zip::${url}/releases/download/${_tag}/${_pkgname}-${_tag}-x86_64-unknown-linux-gnu.tar.gz")
-sha512sums=('4c1a1cdc40c815ed99bd2213e18c61b7144eeafbbe481b6f9587bc7c3a361cf160f573ad5d2639ed52f5a4d6cc76b408edde6153890461d2a66abcd7fafb8ed2')
-sha512sums_x86_64=('019a64d297948503feefab85d72668ebedf0791fe8cfd75e64dae2dfa1b2bd6a63628c375da02349650a4d06fa99d79e285d2b81dc64d2e38a0ad3715fa2a4c3')
+sha512sums=('33eb80265ab11887f6471b45976122c163c5ac9fd083aa28b3249cf96675520abb78ca05e12215f47312e898be50a1c82c825d242d340f8cb378aa2451393e81')
+sha512sums_x86_64=('4ef05c084a250845d7988be46cf02402d441db4f791c6902ee197f3ad01d34c8e77c4906a051ee007ca7eb7b0304c7512280c93dd8fb3ef79a8d0fa7832b9231')
 
 check() {
 	! LC_ALL=C ldd -r "${_arcdir}/${_pkgname}" | grep -E "not found|undefined symbol"
@@ -45,4 +45,6 @@ package() {
 		"${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
 	install -Dm644 "${_srcdir}/assets/${_pkgname}.desktop" \
 		-t "${pkgdir}/usr/share/applications"
+	install -Dm644 "${_srcdir}/assets/${_pkgname}.service" \
+		-t "${pkgdir}/etc/systemd/user"
 }

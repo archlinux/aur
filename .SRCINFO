@@ -1,22 +1,22 @@
 pkgbase = vinylfox-bin
 	pkgdesc = 现代化的 TUI 本地曲库和第三方流媒体播放器, 支持网易云音乐
-	pkgver = 0.1.4
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Uyanide/vinylfox
 	arch = x86_64
 	license = Apache-2.0
+	depends = alsa-lib
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
 	depends = libpipewire
-	depends = alsa-lib
-	provides = vinylfox=0.1.4
+	provides = vinylfox=0.2.0
 	conflicts = vinylfox
 	conflicts = vinylfox-git
 	options = !debug
-	source = vinylfox-0.1.4-src.tar.gz::https://github.com/Uyanide/vinylfox/archive/refs/tags/v0.1.4.tar.gz
-	sha512sums = 4c1a1cdc40c815ed99bd2213e18c61b7144eeafbbe481b6f9587bc7c3a361cf160f573ad5d2639ed52f5a4d6cc76b408edde6153890461d2a66abcd7fafb8ed2
-	source_x86_64 = vinylfox-0.1.4-x86_64.zip::https://github.com/Uyanide/vinylfox/releases/download/v0.1.4/vinylfox-v0.1.4-x86_64-unknown-linux-gnu.tar.gz
-	sha512sums_x86_64 = 019a64d297948503feefab85d72668ebedf0791fe8cfd75e64dae2dfa1b2bd6a63628c375da02349650a4d06fa99d79e285d2b81dc64d2e38a0ad3715fa2a4c3
+	source = vinylfox-0.2.0-src.tar.gz::https://github.com/Uyanide/vinylfox/archive/refs/tags/v0.2.0.tar.gz
+	sha512sums = 33eb80265ab11887f6471b45976122c163c5ac9fd083aa28b3249cf96675520abb78ca05e12215f47312e898be50a1c82c825d242d340f8cb378aa2451393e81
+	source_x86_64 = vinylfox-0.2.0-x86_64.zip::https://github.com/Uyanide/vinylfox/releases/download/v0.2.0/vinylfox-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha512sums_x86_64 = 4ef05c084a250845d7988be46cf02402d441db4f791c6902ee197f3ad01d34c8e77c4906a051ee007ca7eb7b0304c7512280c93dd8fb3ef79a8d0fa7832b9231
 
 pkgname = vinylfox-bin
