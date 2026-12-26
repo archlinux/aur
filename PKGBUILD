@@ -1,6 +1,6 @@
 # Maintainer: Breno Ramalho Lemes <breno@br-lemes.net>
 pkgname=vt-cli-bin
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='VirusTotal Command Line Interface'
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
 	"${url}/raw/refs/heads/master/LICENSE"
 )
 sha256sums=(
-	'a340bcb2ee98aff6f19bde1de30702ddf106cbbc63b4309f60b33058e7689266'
+	'a0cb21843f37f8d598992cb86c9edf46c064859136a696dafb81f481e6a9431f'
 	'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
 )
 
