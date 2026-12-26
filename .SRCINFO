@@ -1,0 +1,34 @@
+pkgbase = winapps-git
+	pkgdesc = Run Windows applications (including Microsoft 365) on Linux as if they were native, using a Windows VM and FreeRDP RemoteApp
+	pkgver = r939.a8daa90
+	pkgrel = 1
+	url = https://github.com/winapps-org/winapps
+	install = winapps-git.install
+	arch = any
+	license = AGPL-3.0-or-later
+	makedepends = git
+	depends = bash
+	depends = curl
+	depends = dialog
+	depends = freerdp>=2:3.32.0
+	depends = git
+	depends = iproute2
+	depends = libnotify
+	depends = openbsd-netcat
+	depends = procps-ng
+	depends = util-linux
+	optdepends = libvirt: run Windows in a libvirt/KVM virtual machine
+	optdepends = qemu-desktop: run Windows in a libvirt/KVM virtual machine
+	optdepends = virt-manager: create and manage the Windows virtual machine
+	optdepends = docker: run Windows in a Docker container
+	optdepends = docker-compose: run Windows in a Docker container
+	optdepends = podman: run Windows in a Podman container
+	optdepends = podman-compose: run Windows in a Podman container
+	provides = winapps
+	conflicts = winapps
+	source = winapps::git+https://github.com/winapps-org/winapps.git
+	source = winapps-launch-guard.sh
+	sha256sums = SKIP
+	sha256sums = fa549e01da8adc7fe09263294fc29d3da0214f03ddce87b51f6f847887010cef
+
+pkgname = winapps-git

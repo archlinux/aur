@@ -1,0 +1,25 @@
+post_install() {
+    cat <<'MSG'
+==> WinApps is installed, but each user still has to set it up once:
+      1. Prepare a Windows VM or container with RDP enabled
+         (guides: /usr/share/doc/winapps-git/docs/libvirt.md and docker.md).
+      2. Create ~/.config/winapps/winapps.conf
+         (template in /usr/share/doc/winapps-git/README.md).
+         Leave FREERDP_COMMAND empty to let WinApps pick the FreeRDP client.
+      3. Run:  winapps-setup --user
+    On Wayland this package opens applications with FreeRDP's native Wayland
+    client (sdl-freerdp3) instead of upstream's default, the X11 client.
+    FreeRDP still calls RemoteApp support in that client experimental. To use
+    the X11 client instead, set FREERDP_COMMAND="xfreerdp3" in winapps.conf.
+    Windows is drawn pixel for pixel; if applications look too small on a
+    scaled display, set RDP_SCALE in winapps.conf to your display scale.
+
+    A WinApps copy installed by hand (~/.local/bin/winapps and
+    ~/.local/bin/winapps-src) takes priority over this package. Remove it
+    first with ITS OWN installer:  ~/.local/bin/winapps-src/setup.sh --user --uninstall
+MSG
+}
+
+post_upgrade() {
+    :
+}
