@@ -7,8 +7,12 @@ post_install() {
 post_upgrade() {
   _mebtty_prepare_system
   _mebtty_create_env
-  _mebtty_restart_running_service
-  _mebtty_print_notes
+  # The terminal running pacman can belong to mebtty.service.
+  cat <<'EOF'
+MebTTY has been upgraded. If the service is running, wait for pacman or
+your AUR helper to exit, then run: sudo systemctl restart mebtty.service
+Restarting disconnects active MebTTY terminals.
+EOF
 }
 
 post_remove() {
@@ -18,6 +22,9 @@ post_remove() {
 }
 
 _mebtty_prepare_system() {
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+  fi
   if command -v systemd-tmpfiles >/dev/null 2>&1; then
     systemd-tmpfiles --create mebtty.conf >/dev/null 2>&1 || true
   fi
@@ -227,10 +234,6 @@ _mebtty_append_commented_env() {
 }
 
 _mebtty_print_notes() {
-  if command -v systemctl >/dev/null 2>&1; then
-    systemctl daemon-reload >/dev/null 2>&1 || true
-  fi
-
   cat <<'EOF'
 
 MebTTY has been installed.
@@ -254,13 +257,4 @@ Web UI:
   http://localhost:18888
 
 EOF
-}
-
-_mebtty_restart_running_service() {
-  if ! command -v systemctl >/dev/null 2>&1; then
-    return
-  fi
-
-  systemctl daemon-reload >/dev/null 2>&1 || true
-  systemctl try-restart mebtty.service >/dev/null 2>&1 || true
 }
