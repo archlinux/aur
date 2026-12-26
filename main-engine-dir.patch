@@ -1,0 +1,17 @@
+diff --git a/src/main.rs b/src/main.rs
+index 3fcb5ac..6cddee1 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -101,7 +101,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
+         m => return Ok(m.into()),
+     };
+     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+-    let d = exe.ancestors().map(|d| d.join("models").join(name)).find(|d| d.is_dir()).ok_or_else(|| format!("no models/{name} folder found: use --model DIR"))?;
++    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
++    let local = home.join(".pyroclast").join("models").join(name);
++    let d = local.is_dir().then_some(local)
++        .or_else(|| exe.ancestors().map(|d| d.join("models").join(name)).find(|d| d.is_dir()))
++        .ok_or_else(|| format!("no models/{name} folder found in ~/.pyroclast/models: use --model DIR"))?;
+     Ok(if file.is_empty() { d } else { d.join(file) })
+ }
+ 

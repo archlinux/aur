@@ -1,0 +1,7 @@
+*
+!LICENSES/
+!.SRCINFO
+!PKGBUILD
+!.gitignore
+!*.patch
+!*.install

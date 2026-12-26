@@ -1,0 +1,19 @@
+post_install() {
+  echo "This package made the following changes from upstream:
+    - 'pyroclast' runs the provided 'pryoclast.sh' script from upstream
+    - 'pyroclast-engine' runs the raw engine (the Cargo release binary)
+    - Directories that the engine and script uses are all in '~/.pyroclast/' (models/, logs/, etc.)
+    - Tools from upstream are packaged in '/opt/pyroclast/tools/'"
+}
+
+post_upgrade() {
+  echo "This package made the following changes from upstream:
+    - 'pyroclast' runs the provided 'pryoclast.sh' script from upstream
+    - 'pyroclast-engine' runs the raw engine (the Cargo release binary)
+    - Directories that the engine and script uses are all in '~/.pyroclast/' (models/, logs/, etc.)"
+    - Tools from upstream are packaged in '/opt/pyroclast/tools/'"
+}
+
+pre_remove() {
+  echo "'~/.pyroclast/' is not deleted (on purpose). Manually delete it if necessary."
+}

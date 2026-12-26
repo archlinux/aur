@@ -1,0 +1,13 @@
+diff --git a/tools/bench.py b/tools/bench.py
+index 32f904a..b9084f7 100644
+--- a/tools/bench.py
++++ b/tools/bench.py
+@@ -178,7 +178,7 @@ def main():
+     ap.add_argument("--gpu", default="not recorded")
+     ap.add_argument("--cpu", default=platform.processor() or "not recorded")
+     ap.add_argument("--ram-gib", type=float, default=0)
+-    ap.add_argument("--out", default=str(ROOT / "docs" / "bench-results"))
++    ap.add_argument("--out", default=str(Path.home() / ".pyroclast" / "docs" / "bench-results"))
+     a = ap.parse_args()
+ 
+     client = Client(a.base)

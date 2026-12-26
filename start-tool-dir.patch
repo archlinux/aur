@@ -1,0 +1,23 @@
+diff --git a/tools/start.py b/tools/start.py
+index 97ce5ff..90505cd 100644
+--- a/tools/start.py
++++ b/tools/start.py
+@@ -11,7 +11,8 @@ model; they are passed on as options here. Needs nothing but Python; the live di
+ import importlib.util, json, os, re, signal, socket, subprocess, sys, time, urllib.error, urllib.request
+ 
+ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+-EXE, LOGS, PORT = os.path.join(ROOT, "target", "release", "pyroclast"), os.path.join(ROOT, "logs"), 8083
++HOME = os.path.join(os.path.expanduser("~"), ".pyroclast")
++EXE, LOGS, PORT = os.path.join(ROOT, "target", "release", "pyroclast"), os.path.join(HOME, "logs"), 8083
+ MODELS = {"nemochonk": "NemoChonk Nano 95B MXFP4_MOE", "qwen4": "Qwen4 35B-A3B UD-Q8_K_XL", "qwen4-4bit": "Qwen4 35B-A3B UD-Q4_K_XL", "qwen4-3bit": "Qwen4 35B-A3B UD-Q3_K_XL", "qwen4-unbound": "Qwen4 35B-A3B Unbound v2.0 Q4_K_M-Paired",
+           "muse": "Muse Glimmer 1.5 30B Q4_K_M", "muse-int4": "Muse Glimmer 1.5 30B INT4", "muse-3bit": "Muse Glimmer 1.5 30B GSQ-RCO IQ3_XXS",
+           "flash-next": "Qwen3.8-Flash-Next UD-Q4_K_XL", "deepseek": "DeepSeek V4.1 Flash 1214 GSQ-RCO IQ2_XXS"}
+@@ -29,7 +30,7 @@ def say(model, text):
+ def chosen(model):
+     """The options from settings.json for this model. Only known names and plain values get through."""
+     try:
+-        with open(os.path.join(ROOT, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(model) or {}
++        with open(os.path.join(HOME, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(model) or {}
+         return [x for o, v in mine.items() if o in KNOWN and re.fullmatch(r"[\w.]+", str(v)) and (o != "kv-window" or mine.get("kv-spill")) for x in ("--" + o, str(v))]
+     except FileNotFoundError: return []
+     except (OSError, ValueError, AttributeError): say(model, "settings.json cannot be read and is ignored"); return []
