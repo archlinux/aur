@@ -2,7 +2,7 @@
 
 pkgname=gufo
 pkgver=0.45.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast inference engine for AMD Strix Halo (gfx1151)"
 arch=(x86_64)
 url='https://github.com/gufo-org/gufo'
@@ -11,7 +11,9 @@ license=('MIT')
 depends=(
   curl
   ffmpeg
-  gcc-libs
+  libgcc
+  libgomp
+  libstdc++
   glibc
   hip-runtime-amd
   hipblas
