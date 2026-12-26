@@ -4,18 +4,18 @@
 
 pkgname=chilen-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
 url="https://github.com/Chilen-dev/chilen"
 license=('GPL-3.0-or-later')
 depends=(
-  wayland
-  libxkbcommon
-  alsa-lib
-  glibc
-  libgcc
-  hicolor-icon-theme
+	wayland
+	libxkbcommon
+	alsa-lib
+	glibc
+	libgcc
+	hicolor-icon-theme
 )
 provides=(chilen)
 conflicts=(chilen)
@@ -25,5 +25,6 @@ b2sums=('3d43fdf0a9cb35686e93013ad7bbff1d859024791d170165dcf78c8a579d1302301d54f
 package() {
 	cd "${srcdir}"
 
-  cp -a "chilen-${pkgver}-linux-x86_64" "${pkgdir}/usr"
+	cp -a "chilen-${pkgver}-linux-x86_64" "${pkgdir}/usr"
+	install -Dm644 "${pkgdir}/usr/share/doc/chilen/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname%-bin}/LICENSE"
 }
