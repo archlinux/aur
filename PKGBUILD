@@ -1,12 +1,12 @@
 # Maintainer: yobson <aur@yobson.xyz>
 pkgname=ccusage-git
-pkgver=20.1.3.r63.g6afb42d
+pkgver=20.1.4.r166.g702183c
 pkgrel=1
 pkgdesc='Analyze coding (agent) CLI token usage and costs from local data.'
 arch=(x86_64 aarch64)
 url='https://github.com/ryoppippi/ccusage'
 license=(MIT)
-depends=(gcc-libs)
+depends=(libgcc)
 makedepends=(git rustup)
 options=(!lto)
 source=("${pkgname}::git+${url}.git")
