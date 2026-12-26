@@ -1,6 +1,6 @@
 # Maintainer: prietus <prietus@live.com>
 pkgname=aurgus-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="AUR helper that audits PKGBUILDs before building them (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=("${pkgname%-bin}")
 _name="${pkgname%-bin}-$pkgver"
 source_x86_64=("$url/releases/download/v$pkgver/$_name-x86_64-linux.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_name-aarch64-linux.tar.gz")
-sha256sums_x86_64=('6b113bd13b7845773126e6db9f036dc8e9964f1cd18449fde9e43db6bff31135')
-sha256sums_aarch64=('eeed8272ed5b43fe71266954f3be2bd0504a3a8103d5665b0cb664a25682cebc')
+sha256sums_x86_64=('891e83b1637f8477d159d8aa546218cfe3be72a0672ce7e12531e7a5d7bb203f')
+sha256sums_aarch64=('acc8e971b8512aa8e4dfee3182d8bebb56ea62179b9f57d5b448b8837648017c')
 
 package() {
   cd "$_name-$CARCH-linux"
