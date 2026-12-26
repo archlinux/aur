@@ -4,14 +4,14 @@
 
 pkgname=qsfexplorer
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 _qrtmidiver=0.4.1
 pkgdesc='Browse, compare and audition SoundFont (SF2, SF3) files'
 arch=('x86_64')
 url='https://gitlab.com/rossettidesignsw/musicutility/qsfexplorer'
 # QRtMidi (MIT) is linked statically
 license=('GPL-2.0-or-later' 'MIT')
-depends=('fluidsynth' 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'qt6-base' 'rtmidi')
+depends=('fluidsynth' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'qt6-base' 'rtmidi')
 makedepends=('cmake' 'ninja')
 optdepends=('qt6-svg: sharp application icon in the windows (otherwise 64 px)'
             'soundfont-fluid: FluidR3 General MIDI SoundFonts')
