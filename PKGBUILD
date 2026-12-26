@@ -26,7 +26,7 @@ pkgname='whelk-shell'
 _tag='v4.6.3'
 _commit='470ba00c2fc246eaa5903863d9a81c48225687e1'
 pkgver="${_tag#v}"
-pkgrel=1
+pkgrel=2
 pkgdesc='Omarchy shell and plugin system for a stock Arch Linux + Hyprland desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy'
@@ -96,6 +96,7 @@ _osakaurl="https://raw.githubusercontent.com/omacom/omarchy-osaka-jade-theme/${_
 
 source=('adapt.py'
         'blocked.txt'
+        'env'
         'fonts.conf'
         'keep-settings'
         'unavailable'
@@ -118,8 +119,9 @@ source=('adapt.py'
         "osaka-jade--vscode.json::${_osakaurl}/vscode.json"
         "osaka-jade--preview.png::${_osakaurl}/preview.png"
         "osaka-jade--LICENSE::${_osakaurl}/LICENSE")
-sha256sums=('a3856ff13b5b45b4f0a2e9b221dadefb40d1655edc09c6fbcdc25b60c5c1c4e6'
+sha256sums=('5b5f35de286a8a12b9faa1809b73773a13a51d269004ab073fe5b36e31bb7806'
             'e0b441fb20d674522191bd6626ca0847e771c88d312eb209471dc043f58fc216'
+            'df031b6a9d07dbbf16b3ace7aecf6a84b1473eb256d016ea10ffe3c3bcbca855'
             '9595d378965c6c8b4c7d744a2281a3454a7f3c51d25b98e4d6ab073ab2a9525a'
             'e00c699d41252a947d5c057c3bbebb50638a0c89563f963b8cebed521dc5469c'
             '60a0a3ddceffa6fec36e22ff53b4a898fcce2a2a162503b17d715f0f14bb3ca0'
@@ -129,8 +131,8 @@ sha256sums=('a3856ff13b5b45b4f0a2e9b221dadefb40d1655edc09c6fbcdc25b60c5c1c4e6'
             'f3e5b8ba3018ea61e921553ae309d241f29cf4e70f62c82c0448744aaf7a6de7'
             '4eeebb258427892348ff336ee6e9c3d737ae547b10de2a5fc32ba8bb83012f7c'
             '1b14901905ca97bde0f3ffd36286c9f3ec51a9f7064948a47523efee274fcdc9'
-            '209eb7a34fa315a53041ad48391b60fe0513b971bfebe566424aa6b19f3c964b'
-            '3011d9daeafd5f096eb196ef20d56932c771bd48df14bf9367d4b9fd65c2f69a'
+            '36821ff61e386cdf00f9263391e4bd1437bd4206df76fef7ff68751b32f0f954'
+            '2665f3dba7236cbd62acf25bdff2c06461a78266237bb0db4cb9b88a041cd084'
             '1f975a397a7d37c330dd3e44e5f7e41169a08234726ab95e1b5a7d4186daf6c7'
             '2cd335a597123adb6070824a46ef9665b4f8b272546cd10c2d4f7a95668fd6f4'
             'f280ad27c797869e8a4a91b9dfdaf00fd556b9ef8fcacee69b202e46094bf340'
@@ -190,15 +192,12 @@ package() {
   # (upstream omarchy-settings installs it there).
   install -Dm644 default/fonts/omarchy/omarchy.ttf "$pkgdir/usr/share/fonts/omarchy/omarchy.ttf"
 
-  # Terminal preference list for xdg-terminal-exec (additive system data file,
-  # same path upstream omarchy-settings installs it to).
+  # Upstream puts this and its uwsm environment where every desktop reads them.
+  # Whelk's session adds this directory itself; see env.
   install -Dm644 default/xdg-terminal-exec/hyprland-xdg-terminals.list \
-    "$pkgdir/usr/share/xdg-terminal-exec/hyprland-xdg-terminals.list"
-
-  # Session env for the uwsm-managed Hyprland entry. Only read when uwsm is
-  # installed; exports OMARCHY_PATH and Omarchy's session defaults.
-  install -Dm644 default/uwsm/env.d/10-omarchy \
-    "$pkgdir/usr/share/uwsm/env.d/10-omarchy"
+    "$pkgdir/usr/share/omarchy/session-data/xdg-terminal-exec/hyprland-xdg-terminals.list"
+  install -Dm644 "$srcdir/env" "$pkgdir/usr/lib/whelk/env"
+  rm -r "$pkgdir/usr/share/omarchy/default/uwsm"
 
   # Passive templates for system-wide hooks and polkit actions: upstream
   # installs these into /usr/share/libalpm/hooks and /usr/share/polkit-1/actions.
@@ -238,4 +237,15 @@ LUA
   install -Dm644 "$srcdir/omarchy-lock-password.pam" "$pkgdir/etc/pam.d/omarchy-lock-password"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$srcdir/osaka-jade--LICENSE" "$pkgdir/usr/share/licenses/$pkgname/osaka-jade-LICENSE"
+
+  # Whelk must not change other desktops: allow only files that are its own.
+  local file
+  while read -r file; do
+    case $file in
+      usr/bin/omarchy | usr/bin/omarchy-* | usr/bin/whelk*) ;;
+      usr/share/omarchy/* | usr/lib/whelk/* | usr/share/fonts/omarchy/* | usr/share/licenses/whelk-shell/*) ;;
+      etc/pam.d/omarchy-lock-password) ;;
+      *) echo "Outside Whelk's own files: $file" >&2; return 1 ;;
+    esac
+  done < <(cd "$pkgdir" && find . ! -type d -printf '%P\n')
 }

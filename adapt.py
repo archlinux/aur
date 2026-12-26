@@ -68,19 +68,20 @@ edit("bin/omarchy-capture-screenrecording", ('if [[ ! -d $OUTPUT_DIR ]]; then\n'
 # where every desktop would pick them up.
 edit("bin/omarchy-theme-set-icons", (
     'LINKS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"', 'LINKS="$CURRENT/share/icons/hicolor/scalable/apps"'))
-env = root / "default/uwsm/env.d/10-omarchy"
-env.write_text(env.read_text().rstrip("\n") + """
 
-# whelk: icons in the theme's colors, for this session only
-export XDG_DATA_DIRS="$HOME/.local/state/omarchy/current/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+# With Omarchy's Hyprland config, key bindings need the same data directories.
+path = root / "default/hypr/envs.lua"; text = path.read_text()
+path.write_text(text.rstrip("\n") + """
+
+-- whelk: the theme's app icons and preferred terminal, as in /usr/lib/whelk/env
+local data = paths.home .. "/.local/state/omarchy/current/share:" .. paths.omarchy_path .. "/session-data"
+local dirs = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+if not dirs:find(data, 1, true) then dirs = data .. ":" .. dirs end
+hl.env("XDG_DATA_DIRS", dirs)
 """)
 
 # Every start and restart of the shell goes through this script.
-edit("bin/omarchy-launch-shell", ("run_shell() {\n", r"""# Icons in the theme's colors, for this session only. uwsm sessions have this set.
-data=$HOME/.local/state/omarchy/current/share
-if [[ :${XDG_DATA_DIRS:-}: != *:$data:* ]]; then
-  export XDG_DATA_DIRS="$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-fi
+edit("bin/omarchy-launch-shell", ("run_shell() {\n", r""". /usr/lib/whelk/env
 
 # The shell draws with the system's monospace font, which can be anything. Prefer
 # the one it is designed for, in the shell alone, unless the user has set fonts.
@@ -106,3 +107,41 @@ done
 
 # The boot splash colors belong to Omarchy's login screen.
 (root / "bin/omarchy-theme-set-splash").write_text("#!/bin/bash\n\n# omarchy:hidden=true\n\n# whelk: no boot splash to color.\nexit 0\n")
+
+# Say "Whelk" where people read it: translations, key descriptions, plugin names,
+# command help and messages. Code, paths, commands and authorship stay as they are.
+def whelk(text): return re.sub(r"\b([Aa])n Omarchy", r"\1 Whelk", text).replace("Omarchy", "Whelk")
+
+def reword(node):
+    if isinstance(node, dict): return {whelk(k): reword(v) for k, v in node.items()}
+    if isinstance(node, list): return [reword(v) for v in node]
+    return whelk(node) if isinstance(node, str) else node
+
+for path in sorted(root.glob("default/i18n/*/*.json")):
+    words = json.loads(path.read_text()); manual = words.pop("learn.omarchy", None); words = reword(words)
+    if manual:                                                      # opens Omarchy's own manual
+        if path.parent.name == "en": manual["label"] = "Omarchy Manual"
+        words["learn.omarchy"] = manual
+    path.write_text(json.dumps(words, ensure_ascii=False, indent=2) + "\n")
+
+def reword_lines(path, pattern):
+    old = path.read_text(errors="surrogateescape")
+    new = "".join(whelk(l) if "Omarchy" in l and re.search(pattern, l) else l for l in old.splitlines(True))
+    if new != old: path.write_text(new, errors="surrogateescape")
+
+for path in root.glob("default/hypr/**/*.lua"): reword_lines(path, r"^\s*o\.(bind|bind_toggle|bind_hold|rebind)\(")
+for path in root.glob("shell/plugins/**/*manifest.json"): reword_lines(path, r'^\s*"(name|displayName|description)":')
+blocked = {l.strip() for l in Path("blocked.txt").read_text().splitlines()}
+for path in root.glob("bin/omarchy*"):
+    # Skip the coding agents' own theme lists, where the theme is called Omarchy,
+    # and tools for Omarchy's development.
+    if path.name.removeprefix("omarchy-") not in blocked and not re.match(
+            r"omarchy-(theme-set-(herdr|hermes|claude|pi|t3code|vscode|obsidian)|install-ai-|branch|channel|dev-|version-(branch|channel))", path.name):
+        reword_lines(path, r"^# omarchy:summary=|^\s*(echo|printf|fail|die|warn|note|gum|usage|omarchy-notification-send)\b|\becho \"|\bGROUP_DESCRIPTIONS\[(?!branch|channel|dev)")
+edit("bin/omarchy", ("\nOmarchy command center\n", "\nWhelk command center\n"), ("known to the Omarchy command", "known to the Whelk command"),
+     ("Update Omarchy and system packages\n", "Update all packages with pacman\n"))
+edit("bin/omarchy-menu-keybindings", ("/Omarchy menu/", "/Whelk menu/"))
+edit("bin/omarchy-launch-floating-terminal-with-presentation", ("--title=Omarchy", "--title=Whelk"))
+
+path = root / "default/omarchy/omarchy-menu.jsonc"; menu = json.loads(path.read_text())
+menu["learn.omarchy"]["label"] = "Omarchy Manual"; path.write_text(json.dumps(menu, ensure_ascii=False, indent=2) + "\n")

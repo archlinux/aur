@@ -1,0 +1,17 @@
+# Whelk's session environment, read by whelk-session and omarchy-launch-shell.
+# Never install this where uwsm or a login shell finds it: every desktop would get it.
+
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+
+# Choices made with "whelk default editor", then the user's own, then ours.
+[ -f "$HOME/.config/uwsm/default" ] && . "$HOME/.config/uwsm/default"
+export TERMINAL="${TERMINAL:-xdg-terminal-exec}"
+export EDITOR="${EDITOR:-omarchy-launch-editor --inline}"
+
+# App icons in the theme's colors, and Whelk's preferred terminal.
+whelk_data="$HOME/.local/state/omarchy/current/share:$OMARCHY_PATH/session-data"
+case ":${XDG_DATA_DIRS:-}:" in
+  *":$whelk_data:"*) ;;
+  *) export XDG_DATA_DIRS="$whelk_data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+esac
+unset whelk_data

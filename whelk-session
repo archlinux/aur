@@ -2,11 +2,15 @@
 
 # whelk:summary=Launch the Omarchy shell in a stock Hyprland session
 #
-# Sets OMARCHY_PATH (the shell stack lives at /usr/share/omarchy) and hands
-# off to the upstream launcher. Run from Hyprland autostart:
+# Sets up the session and hands off to the upstream launcher. Run from Hyprland autostart:
 #   exec-once = whelk-session
 
-export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+. /usr/lib/whelk/env
+
+# Apps start through systemd, so give it these too. uwsm removes them at logout.
+if uwsm check is-active >/dev/null 2>&1; then
+  uwsm finalize OMARCHY_PATH TERMINAL EDITOR XDG_DATA_DIRS || true
+fi
 
 # Give other desktops their GTK settings back after logout.
 if /usr/lib/whelk/keep-settings save; then

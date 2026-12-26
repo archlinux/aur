@@ -10,7 +10,7 @@ export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
 if (( $# == 0 )) || [[ ${!#} == --help || ${!#} == -h || $1 == help ]]; then
   # Show help with the name the user typed. Real omarchy-* names stay as they are.
   set -o pipefail
-  omarchy "$@" | sed -E 's/^Omarchy command center/Whelk command center/; s/\bomarchy( |$)/whelk\1/g'
+  omarchy "$@" | sed -E 's/\bomarchy( |$)/whelk\1/g'
 else
   exec omarchy "$@"
 fi
