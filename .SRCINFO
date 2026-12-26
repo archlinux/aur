@@ -1,6 +1,6 @@
 pkgbase = dumate-bin
 	pkgdesc = Baidu DuMate desktop AI client
-	pkgver = 1.0.104
+	pkgver = 1.0.105
 	pkgrel = 1
 	url = https://www.dumate.cn/
 	install = dumate-bin.install
@@ -41,7 +41,7 @@ pkgbase = dumate-bin
 	conflicts = dumate
 	conflicts = qianfan-desktop-app
 	options = !strip
-	source_x86_64 = dumate-bin-1.0.104-x86_64.deb::https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/Dumate-linux-amd64-latest.deb
-	sha256sums_x86_64 = 06a40828bb40ee0afbcb800e59f4cc4df609206e88fd87e4b61b52f261c79259
+	source_x86_64 = dumate-bin-1.0.105-x86_64.deb::https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/Dumate-linux-amd64-latest.deb
+	sha256sums_x86_64 = 181c95b2074d3b549e1ec8e40e8be84b1ebf15dc30382680fef4b22e3a55a2cf
 
 pkgname = dumate-bin
