@@ -2,22 +2,24 @@
 
 pkgname=intel-media-driver-legacy-bin
 pkgver=24.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Intel Media Driver for VAAPI (legacy platforms, pre-compiled binaries)'
 arch=('x86_64')
 url='https://github.com/intel/vpl-gpu-rt/'
 license=('MIT')
 depends=(
-    'gcc-libs'
     'glibc'
     'intel-gmmlib-legacy'
+    'libgcc'
+    'libstdc++'
     'libva')
-makedepends=('chrpath')
+makedepends=(
+    'chrpath')
 provides=(
     "intel-media-driver=${pkgver}"
     "intel-media-driver-legacy=${pkgver}")
 conflicts=('intel-media-driver')
-options=('!strip')
+options=('!debug' '!strip')
 source=("intel-media-stack-bin-${pkgver}.tar.gz"::"https://github.com/intel/vpl-gpu-rt/releases/download/intel-onevpl-${pkgver}/MediaStack.tar.gz")
 noextract=("intel-media-stack-bin-${pkgver}.tar.gz")
 sha256sums=('ce46a0cba85cbeb5b86245bf30f21d0364f6dc7bc5258f462f05fab5943788da')
