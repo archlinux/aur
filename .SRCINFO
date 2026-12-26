@@ -1,12 +1,12 @@
 pkgbase = motd
 	pkgdesc = Dynamically generate system information for MOTD SSH banner
 	pkgver = 1.3.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/motd
 	arch = x86_64
 	license = GPL3
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = hddtemp: to probe hard drive temperatures
 	optdepends = systemd: to display failed units
 	source = motd-1.3.4.tar.gz::https://github.com/desbma/motd/archive/1.3.4.tar.gz

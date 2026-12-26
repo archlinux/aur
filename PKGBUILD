@@ -2,12 +2,12 @@
 # shellcheck disable=SC2034,SC2148,SC2154,SC2164
 pkgname=motd
 pkgver=1.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Dynamically generate system information for MOTD SSH banner'
 arch=('x86_64')
 url="https://github.com/desbma/${pkgname}"
 license=('GPL3')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 optdepends=('hddtemp: to probe hard drive temperatures'
             'systemd: to display failed units')
