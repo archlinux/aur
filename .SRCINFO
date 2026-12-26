@@ -1,7 +1,7 @@
 pkgbase = ima2-gen
 	pkgdesc = Local OAuth image generation studio for GPT Image 2 workflows
-	pkgver = 3.26.10
-	pkgrel = 2
+	pkgver = 3.26.12
+	pkgrel = 1
 	url = https://lidge-jun.github.io/ima2-gen/
 	arch = x86_64
 	license = MIT
@@ -15,9 +15,9 @@ pkgbase = ima2-gen
 	optdepends = python-numpy: ComfyUI bridge support
 	optdepends = python-pillow: ComfyUI bridge support
 	optdepends = python-pytorch: ComfyUI bridge support
-	noextract = ima2-gen-3.26.10.tgz
+	noextract = ima2-gen-3.26.12.tgz
 	options = !debug
-	source = ima2-gen-3.26.10.tgz::https://registry.npmjs.org/ima2-gen/-/ima2-gen-3.26.10.tgz
-	sha256sums = b9a89162ae7f299f265730aec688b599f0fd150f71cdf8fe519afae3e8423949
+	source = ima2-gen-3.26.12.tgz::https://registry.npmjs.org/ima2-gen/-/ima2-gen-3.26.12.tgz
+	sha256sums = dfa0402164c525ccd7ffbd1387732a46981bf2c874913b56eb38fb1d3044e4e9
 
 pkgname = ima2-gen

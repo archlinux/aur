@@ -1,8 +1,8 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=ima2-gen
-pkgver=3.26.10
-pkgrel=2
+pkgver=3.26.12
+pkgrel=1
 pkgdesc='Local OAuth image generation studio for GPT Image 2 workflows'
 arch=('x86_64')
 url='https://lidge-jun.github.io/ima2-gen/'
@@ -17,7 +17,7 @@ optdepends=(
 )
 options=('!debug')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('b9a89162ae7f299f265730aec688b599f0fd150f71cdf8fe519afae3e8423949')
+sha256sums=('dfa0402164c525ccd7ffbd1387732a46981bf2c874913b56eb38fb1d3044e4e9')
 noextract=("${pkgname}-${pkgver}.tgz")
 
 latestver() {
