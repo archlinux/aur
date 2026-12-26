@@ -4,12 +4,12 @@
 
 pkgname=taskchampion-sync-server
 pkgver=0.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc="The server Taskwarrior syncs to"
 arch=('x86_64' 'aarch64')
 url="https://taskwarrior.org/"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('git' 'rust')
 options=('!lto')
 source=(
