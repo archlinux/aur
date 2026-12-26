@@ -1,0 +1,1864 @@
+--- a/buildall.py
++++ b/buildall.py
+@@ -130,7 +130,7 @@ def find_in(locations, what):
+     return [item for item in items if item.endswith(what)]
+ 
+ def run(cmd):
+-    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+ 
+ def GetJDKPath():
+     if sys.platform == 'win32':
+@@ -177,7 +177,7 @@ def get_vs_versions():  # https://www.mztools.com/articles/2008/MZ2008003.aspx
+     if sys.platform != 'win32':
+         return []
+     versions = []
+-    """
++    r"""
+     bush = read_registry(r'HKLM\SOFTWARE\Microsoft\VisualStudio', 2)
+     print(bush)
+ 
+@@ -289,7 +289,7 @@ def main():
+                 abi = 'armeabi' if bits == '32' else 'arm64-v8a'
+             else:
+                 abi = 'x86' if bits == '32' else 'x86_64'
+-            if os.environ.has_key('ANDROID_NDK'):
++            if 'ANDROID_NDK' in os.environ:
+                 run_shell('%s "%s" -G"%s" %s' % (cmake, work_dir, ("Ninja" if sys.platform == 'win32' else "Unix Makefiles"), " ".join([
+                     ("-DFORCE_32=ON" if bits == '32' else ""),
+                     ("-DCMAKE_BUILD_TYPE=Debug" if args.debug else ""),
+@@ -362,7 +362,7 @@ def main():
+                         (b'IntelSEAPI-delete_me-Linux', b'IntelSEAPI'),
+                     ]
+                 to_replace += [
+-                    (b'exit 0', b'python ${toplevel}/runtool/sea_runtool.py install;exit 0'),
++                    (b'exit 0', b'python3 ${toplevel}/runtool/sea_runtool.py install;exit 0'),
+                     (b'delete_me', b'')
+                 ]
+             if to_replace:
+--- a/runtool/collectors/android.py
++++ b/runtool/collectors/android.py
+@@ -44,7 +44,7 @@ class Android(Collector):
+         if 'no such file or directory' in str(out).lower():
+             return out, out
+         if 'Permission denied' in out:
+-            proc = subprocess.Popen(self.adb + ' shell su', shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++            proc = subprocess.Popen(self.adb + ' shell su', shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+             if proc.pid:
+                 proc.stdin.write('echo %s > %s\n' % (what, where))
+                 proc.stdin.write('exit\n')
+--- a/runtool/collectors/osx.py
++++ b/runtool/collectors/osx.py
+@@ -11,7 +11,7 @@ sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__), '..')))
+ import sea
+ from sea_runtool import Collector, get_decoders, is_domain_enabled, message, get_original_env
+ 
+-"""
++r"""
+     sudo dtrace -l | perl -pe 's/^.*?\S+\s+(\S+?)([0-9]|\s).*/\1/' | sort | uniq > /tmp/dtrace_providers.txt
+     sudo dtrace -l > /tmp/dtrace_list.txt
+     dtrace -n 'fbt:::entry { @[probefunc] = count(); }' -c 'ping host'
+@@ -449,7 +449,7 @@ class FifoReader(threading.Thread):
+     def run(self):
+         print('Started reading', self.pipe)
+         while self.file:
+-            chunks = os.read(self.file, 1024).strip()
++            chunks = os.read(self.file, 1024).decode("ascii").strip()
+             for chunk in chunks.split('\n'):
+                 if chunk != 'close':
+                     self.collector.attach(int(chunk))
+@@ -457,7 +457,7 @@ class FifoReader(threading.Thread):
+         print('Stopped reading', self.pipe)
+ 
+     def stop(self):
+-        os.write(self.file, 'close\n')
++        os.write(self.file, b'close\n')
+         os.close(self.file)
+         self.file = None
+         os.unlink(self.pipe)
+--- a/runtool/collectors/win.py
++++ b/runtool/collectors/win.py
+@@ -61,7 +61,7 @@ class WPRCollector(Collector):
+         wpr = WPRCollector.detect()
+         if not wpr:
+             return
+-        proc = subprocess.Popen('"%s" -profiles' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++        proc = subprocess.Popen('"%s" -profiles' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors='replace')
+         (out, err) = proc.communicate()
+         if err:
+             return
+--- a/runtool/exporters/ChromeTracing.py
++++ b/runtool/exporters/ChromeTracing.py
+@@ -8,12 +8,11 @@ if __name__ == "__main__":
+ 
+ import sea
+ import json
+-import codecs
++import math
+ import tempfile
+ import subprocess
+ from datetime import datetime
+ from sea_runtool import TaskCombiner, Progress, resolve_stack, to_hex, ProgressConst, get_importers, message
+-from python_compat import unicode
+ 
+ MAX_GT_SIZE = 150 * 1024 * 1024
+ GT_FLOAT_TIME = True
+@@ -113,13 +112,13 @@ class GoogleTrace(TaskCombiner):
+             path = self.args.user_input + "-%d.json" % self.trace_number
+         self.targets.append(path)
+         self.trace_number += 1
+-        self.file = codecs.open(self.targets[-1], "wb+", 'utf-8', errors='ignore')
++        self.file = open(self.targets[-1], "w+", encoding="utf-8", newline="\n")
+         self.file.write('{\n"traceEvents": [\n\n')  # second \n is for the rare case when there are no events, and finish cuts last two symbols
+ 
+         for key, value in self.tree["threads"].items():
+             pid_tid = key.split(',')
+             self.file.write(
+-                '{"name": "thread_name", "ph":"M", "pid":%s, "tid":%s, "args": {"name":"%s(%s)"}},\n' % (pid_tid[0], pid_tid[1], value, pid_tid[1])
++                '{"name": "thread_name", "ph":"M", "pid":%s, "tid":%s, "args": {"name":"%s(%s)"}},\n' % (pid_tid[0], pid_tid[1], self.prep_name(value), pid_tid[1])
+             )
+ 
+     def get_targets(self):
+@@ -131,7 +130,7 @@ class GoogleTrace(TaskCombiner):
+         with open(trace) as file:
+             count = 0
+             with Progress(os.path.getsize(trace), 50, "Loading ftrace") as progress:
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     if 'IntelSEAPI_Time_Sync' in line:
+                         parts = line.split()
+                         time_sync.append((float(parts[-4].strip(":")), int(parts[-1])))  # target (ftrace), source (nanosecs)
+@@ -255,8 +254,7 @@ class GoogleTrace(TaskCombiner):
+ 
+     @staticmethod
+     def prep_name(name):
+-        res = str(name).replace("\\", "\\\\").replace('"', r'\"')
+-        return res.encode('utf-8') if sys.version_info[0] < 3 else res
++        return json.dumps(str(name), ensure_ascii=False)[1:-1]
+ 
+     def global_metadata(self, data):
+         if data['str'] == "__process__":  # this is the very first record in the trace
+@@ -302,29 +300,18 @@ class GoogleTrace(TaskCombiner):
+             template = '{"ph":"%s", "name": "relation", "pid":%d, "tid":%s, "ts":%d, "id":%s, "args":{"name": "%s"}, "cat":"%s"},\n'
+         if 'str' not in data:
+             data['str'] = "unknown"
+-        self.file.write(template % ("s", items[0]['pid'], items[0]['tid'], self.convert_time(items[0]['time']), relation_id, data['str'], data['domain']))
+-        self.file.write(template % ("f", items[1]['pid'], items[1]['tid'], self.convert_time(items[1]['time'] - 1), relation_id, data['str'], data['domain']))
++        self.file.write(template % ("s", items[0]['pid'], items[0]['tid'], self.convert_time(items[0]['time']), relation_id, self.prep_name(data['str']), self.prep_name(data['domain'])))
++        self.file.write(template % ("f", items[1]['pid'], items[1]['tid'], self.convert_time(items[1]['time'] - 1), relation_id, self.prep_name(data['str']), self.prep_name(data['domain'])))
+ 
+-    def format_value(self, arg):  # this function must add quotes if value is string, and not number/float, do this recursively for dictionary
+-        if type(arg) == type({}):
+-            return "{" + ", ".join(['"%s":%s' % (key, self.format_value(value)) for key, value in arg.items()]) + "}"
+-        try:
+-            val = float(arg)
+-            if float('inf') != val:
+-                if val.is_integer():
+-                    return int(val)
+-                else:
+-                    return val
+-        except:
+-            pass
+-        return '"%s"' % unicode(arg).encode('ascii', 'ignore').strip().replace("\\", "\\\\").replace('"', '\\"').replace('\n', '\\n')
++    def format_value(self, arg):
++        return json.dumps(self.format_args(arg), ensure_ascii=False)
+ 
+     def format_args(self, arg):  # this function must add quotes if value is string, and not number/float, do this recursively for dictionary
+         if type(arg) == type({}):
+             return dict([(key, self.format_args(value)) for key, value in arg.items()])
+         try:
+             val = float(arg)
+-            if float('inf') != val:
++            if math.isfinite(val):
+                 if val.is_integer():
+                     return int(val)
+                 else:
+@@ -332,6 +319,10 @@ class GoogleTrace(TaskCombiner):
+         except:
+             pass
+ 
++        if isinstance(arg, bytes):
++            return arg.hex()
++        if isinstance(arg, float) and not math.isfinite(arg):
++            return str(arg)
+         return arg
+ 
+     Phase = {'task': 'X', 'counter': 'C', 'marker': 'i', 'object_new': 'N', 'object_snapshot': 'O', 'object_delete': 'D', 'frame': 'X'}
+@@ -366,7 +357,7 @@ class GoogleTrace(TaskCombiner):
+                 json.loads(res)
+             except Exception as exc:
+                 import traceback
+-                print("\n" + exc.message + ":\n" + res + "\n")
++                print("\n" + str(exc) + ":\n" + res + "\n")
+                 traceback.print_stack()
+                 self.format_task(GoogleTrace.Phase[type], type, begin, end)
+             res += ',\n'
+@@ -453,8 +444,8 @@ class GoogleTrace(TaskCombiner):
+                 name = name.rstrip(":")
+ 
+         assert (name or "object_" in type)
+-        res.append(', "name":"%s"' % name)
+-        res.append(', "cat":"%s"' % (begin['domain']))
++        res.append(', "name":%s' % json.dumps(name, ensure_ascii=False))
++        res.append(', "cat":%s' % json.dumps(begin['domain'], ensure_ascii=False))
+ 
+         if 'id' in begin:
+             res.append(', "id":"%s"' % str(begin['id']))
+@@ -506,7 +497,8 @@ class GoogleTrace(TaskCombiner):
+                 self.complete_task("counter", counter, counter)
+ 
+     def remove_last(self, count):
+-        self.file.seek(-count, os.SEEK_END)
++        self.file.flush()
++        self.file.seek(self.file.tell() - count)
+         self.file.truncate()
+ 
+     def finish(self, intermediate=False):
+@@ -528,7 +520,7 @@ class GoogleTrace(TaskCombiner):
+             if self.metadata:
+                 self.file.write('\n],\n')
+                 for key, value in self.metadata.items():
+-                    self.file.write('"%s": %s,\n' % (key, json.dumps(value[0] if len(value) == 1 else value)))
++                    self.file.write('%s: %s,\n' % (json.dumps(str(key)), json.dumps(value[0] if len(value) == 1 else value)))
+                 self.remove_last(2)  # remove trailing ,\n
+                 self.file.write('\n}')
+                 self.file.close()
+@@ -602,13 +594,13 @@ class GoogleTrace(TaskCombiner):
+ 
+ 
+ def read_file(filename):
+-    with codecs.open(filename, 'r', 'utf-8') as fh:
++    with open(filename, 'r', encoding='utf-8') as fh:
+         return fh.read()
+ 
+ 
+ def pack_isea(traces, isea_htm, result_file, trace_name):
+-    with codecs.open(result_file, 'w', 'utf-8') as target:
+-        with codecs.open(isea_htm, 'r', 'utf-8') as source:
++    with open(result_file, 'w', encoding='utf-8') as target:
++        with open(isea_htm, 'r', encoding='utf-8') as source:
+             for line in source:
+                 if '{{ISEA_TRACE_NAME}}' in line:
+                     target.write(line.replace('{{ISEA_TRACE_NAME}}', trace_name))
+@@ -618,7 +610,7 @@ def pack_isea(traces, isea_htm, result_file, trace_name):
+                         ext = trace.rsplit('.', 1)[-1]
+                         if os.stat(trace).st_size > 1000:
+                             target.write('\n<script type="application/%s" name="isea_data">' % ext)
+-                            with codecs.open(trace, 'r', 'utf-8') as fd:
++                            with open(trace, 'r', encoding='utf-8') as fd:
+                                 for line in fd:
+                                     target.write(line)
+                             target.write('</script>\n')
+--- a/runtool/exporters/GraphViz.py
++++ b/runtool/exporters/GraphViz.py
+@@ -69,23 +69,23 @@ class GraphViz(GraphCombiner):
+ 
+     @staticmethod
+     def join_traces(traces, output, args):
+-        with open(output + ".gv", 'wb') as outfile:
+-            outfile.write(b"digraph G{\n")
++        with open(output + '.gv', 'w', encoding='utf-8') as outfile:
++            outfile.write("digraph G{\n")
+             index = 0
+             for file in traces:
+                 if not file.endswith('.gv'):
+                     continue
+                 index += 1
+-                with open(file, 'rb') as infile:
++                with open(file, 'r', encoding='utf-8') as infile:
+                     lines = infile.readlines()
+                     del lines[0]  # first line is digraph G{
+                     del lines[-1]  # last line is } #digraph G
+                     for line in lines:
+                         if line.startswith("subgraph cluster_"):
+                             number = line.split('_')[1].split(' ')[0]
+-                            line = "subgraph cluster_%d%s {" % (index, number)
+-                        outfile.write(line.encode())
+-            outfile.write(b"}\n")
++                            line = "subgraph cluster_%d%s {\n" % (index, number)
++                        outfile.write(line)
++            outfile.write("}\n")
+         return output + ".gv"
+ 
+ EXPORTER_DESCRIPTORS = [{
+--- a/runtool/exporters/QtCreatorProfiler.py
++++ b/runtool/exporters/QtCreatorProfiler.py
+@@ -9,7 +9,7 @@ class QTProfiler(TaskCombiner):
+     def __init__(self, args, tree):
+         TaskCombiner.__init__(self, args, tree)
+         self.file_name = self.args.output + ".qtd"
+-        self.file = open(self.file_name, "w")
++        self.file = open(self.file_name, "w", encoding="utf-8")
+         self.notes = []
+         self.start_time = None
+         self.end_time = None
+@@ -58,7 +58,7 @@ class QTProfiler(TaskCombiner):
+             "%s | %s" % (details, begin['domain']),
+             name
+         )
+-        record = tuple([html.escape(item) for item in record])
++        record = tuple([html.escape(str(item)) for item in record])
+ 
+         if record in self.event_map:
+             index = self.event_map[record]
+@@ -107,7 +107,7 @@ class QTProfiler(TaskCombiner):
+     def finish(self):
+         import fileinput
+         self.file.close()
+-        fi = fileinput.input(self.file_name, inplace=1)
++        fi = fileinput.input(self.file_name, inplace=True, encoding="utf-8")
+         wrote_header = False
+         for line in fi:
+             if fi.isfirstline():
+@@ -115,7 +115,7 @@ class QTProfiler(TaskCombiner):
+                 wrote_header = True
+             print(line, end='')
+         if wrote_header:
+-            with open(self.file_name, "a") as file:
++            with open(self.file_name, "a", encoding="utf-8") as file:
+                 self.write_footer(file)
+         else:
+             self.file_name = None
+@@ -124,7 +124,7 @@ class QTProfiler(TaskCombiner):
+     def join_traces(traces, output, args):  # TODO: implement progress
+         import xml.dom.minidom as minidom
+         output += ".qtd"
+-        with open(output, "w") as file:  # FIXME: doesn't work on huge traces, consider using "iterparse" approach
++        with open(output, "w", encoding="utf-8") as file:  # FIXME: doesn't work on huge traces, consider using "iterparse" approach
+             print('<?xml version="1.0" encoding="UTF-8"?>', file=file)
+             traces = [minidom.parse(trace) for trace in traces]  # parse all traces right away
+             traceStarts = sorted([int(dom.documentElement.attributes['traceStart'].nodeValue) for dom in traces]) #earliest start time
+--- a/runtool/exporters/SQLite.py
++++ b/runtool/exporters/SQLite.py
+@@ -11,6 +11,12 @@ from sea_runtool import TaskCombiner, default_tree, Callbacks, Progress, get_dec
+ from python_compat import func_code, func_globals, func_name
+ 
+ 
++def _json_default(value):
++    if isinstance(value, bytes):
++        return value.hex()
++    raise TypeError("Object of type %s is not JSON serializable" % type(value).__name__)
++
++
+ def debugprint(fn):
+     def wrapper(*args, **kwargs):
+         if get_args().debug:
+@@ -144,13 +150,13 @@ class SQLite(TaskCombiner):
+         return [self.args.output + ".db"]
+ 
+     def complete_task(self, type, begin, end):
+-        self.cursor.execute("INSERT INTO tasks VALUES(?,?,?)", (type, json.dumps(begin), json.dumps(end)))
++        self.cursor.execute("INSERT INTO tasks VALUES(?,?,?)", (type, json.dumps(begin, default=_json_default), json.dumps(end, default=_json_default)))
+ 
+     def global_metadata(self, data):
+-        self.cursor.execute("INSERT INTO meta VALUES(?)", (json.dumps(data),))
++        self.cursor.execute("INSERT INTO meta VALUES(?)", (json.dumps(data, default=_json_default),))
+ 
+     def relation(self, data, head, tail):
+-        self.cursor.execute("INSERT INTO relation VALUES(?,?,?)", (json.dumps(data), json.dumps(head), json.dumps(tail)))
++        self.cursor.execute("INSERT INTO relation VALUES(?,?,?)", (json.dumps(data, default=_json_default), json.dumps(head, default=_json_default), json.dumps(tail, default=_json_default)))
+ 
+     def handle_stack(self, task, stack, name='stack'):
+         pass
+@@ -167,16 +173,16 @@ class SQLite(TaskCombiner):
+     def join_traces(traces, output, args):
+         by_size = sorted([(os.path.getsize(trace), trace) for trace in traces], key=lambda size_name: size_name[0], reverse=True)
+         outputs = []
+-        with sqlite3.connect(by_size[0][1]) as conn:
++        with contextlib.closing(sqlite3.connect(by_size[0][1])) as conn, conn:
+             for (size, trace) in by_size[1:]:
+-                conn.execute("ATTACH '%s' as dba" % trace)
++                conn.execute("ATTACH DATABASE ? AS dba", (trace,))
+                 conn.execute("BEGIN")
+                 for row in conn.execute("SELECT * FROM dba.sqlite_master WHERE type='table'"):
+                     combine = "INSERT INTO " + row[1] + " SELECT * FROM dba." + row[1]
+                     conn.execute(combine)
+                 conn.commit()
+                 conn.execute("DETACH DATABASE dba")
+-            conn.execute("CREATE VIEW by_begin_time AS SELECT json_extract(begin, '$.time') AS begin_time, * FROM tasks ORDER BY begin_time")
++            conn.execute("CREATE VIEW IF NOT EXISTS by_begin_time AS SELECT json_extract(begin, '$.time') AS begin_time, * FROM tasks ORDER BY begin_time")
+             outputs = SQLite.post_process(args, conn)
+         return [by_size[0][1]] + outputs
+ 
+@@ -206,5 +212,5 @@ EXPORTER_DESCRIPTORS = [{
+ 
+ if __name__ == "__main__":
+     args, _ = parse_args(sys.argv[1:])
+-    with sqlite3.connect(args.input) as conn:
++    with contextlib.closing(sqlite3.connect(args.input)) as conn, conn:
+         SQLite.post_process(args, conn)
+\ No newline at end of file
+--- a/runtool/exporters/Stat.py
++++ b/runtool/exporters/Stat.py
+@@ -18,7 +18,7 @@ class Stat(GraphCombiner):
+         delim = ','
+         if FILE_EXTENSION == ".tsv":
+             delim = '\t'
+-        with open(self.get_targets()[-1], 'w') as f:
++        with open(self.get_targets()[-1], 'w', encoding='utf-8', newline='') as f:
+             writer = csv.writer(f, delimiter=delim)
+             writer.writerow(["domain", "name", "min", "max", "avg", "total", "count"])
+             for domain, data in self.per_domain.items():
+--- a/runtool/exporters/memory.py
++++ b/runtool/exporters/memory.py
+@@ -80,7 +80,7 @@ class Memory(TaskCombiner):
+                 score['self'] += size * sum(values)
+ 
+     def finish(self):
+-        with open(self.get_targets()[0], "w+b") as file:
++        with open(self.get_targets()[0], "w", encoding="utf-8") as file:
+             file.write('name,self,children\n')
+             for key, value in self.mem.items():
+                 file.write('%s,%f,%f\n' % (key, value['self'], value['children']))
+--- a/runtool/importers/etw.py
++++ b/runtool/importers/etw.py
+@@ -38,10 +38,10 @@ class ETWXML:
+                         elem.clear()
+                     level -= 1
+         except ET.ParseError as exc:
+-            message('error', "\nError: Bad XML file: %s\n%s" % (file, exc.message))
++            message('error', "\nError: Bad XML file: %s\n%s" % (file, str(exc)))
+ 
+     def as_dict(self, elem):
+-        return dict((self.tag_name(child.tag), child) for child in elem.getchildren())
++        return dict((self.tag_name(child.tag), child) for child in list(elem))
+ 
+     def parse_system(self, system):
+         res = {}
+@@ -74,7 +74,7 @@ class ETWXML:
+ 
+     def parse_event_data(self, data):
+         res = {}
+-        for child in data.getchildren():
++        for child in list(data):
+             if 'ComplexData' == self.tag_name(child.tag):
+                 res[child.attrib['Name']] = self.parse_event_data(child)
+             else:
+@@ -304,7 +304,7 @@ class ETWXMLHandler(GPUQueue):
+         """
+ 
+     def convert_time(self, time):
+-        return 1000000000 * (parse_int(time) if isinstance(time, basestring) else time) / self.PerfFreq
++        return 1000000000 * (parse_int(time) if isinstance(time, basestring) else time) // self.PerfFreq
+ 
+     def MapReasonToState(self, state, wait_reason):
+         if wait_reason in [5, 12]:  # Suspended, WrSuspended
+@@ -498,7 +498,7 @@ class ETWXMLHandler(GPUQueue):
+                 pid = int(system['pid'])
+                 pid_pool = self.pool.setdefault(pid, {})
+                 tag = parse_int(data['Tag'])
+-                tag_name = struct.pack(">I", tag)[::-1]
++                tag_name = struct.pack(">I", tag)[::-1].decode("latin-1")
+                 if tag_name in POOL_TAG:
+                     tag_name = "%s: %s" % POOL_TAG[tag_name]
+                     tag_name = tag_name.replace('<unknown>: ', '')
+@@ -984,8 +984,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint64_t context;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (device, nodeOrdinal, engineAffinity, dmaBufferSize, dmaBufferSegmentSet, dmaBufferPrivateDataSize, allocationListSize, patchLocationListSize, contextType, context) = struct.unpack('QLLLLLLLLQ', chunk)
++            chunk = bytes.fromhex(data)
++            (device, nodeOrdinal, engineAffinity, dmaBufferSize, dmaBufferSegmentSet, dmaBufferPrivateDataSize, allocationListSize, patchLocationListSize, contextType, context) = struct.unpack('<QIIIIIIIIQ', chunk)
+             self.context_to_node[context] = (device, nodeOrdinal)
+         elif info == '{4746dd2b-20d7-493f-bc1b-240397c85b25}':  # DX - Dma Packet
+             """
+@@ -998,8 +998,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint32_t submitSequence;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (context, packetType, submissionId, unknown, submitSequence) = struct.unpack('QLLLL', chunk[:24])
++            chunk = bytes.fromhex(data)
++            (context, packetType, submissionId, unknown, submitSequence) = struct.unpack('<QIIII', chunk[:24])
+             new_info = {'Task': 'DmaPacket', 'Opcode': opcode}
+             system['provider'] = 'Microsoft-Windows-DxgKrnl'
+             return self.on_event(system, {'hContext': context, 'PacketType': packetType, 'uliSubmissionId':submissionId, 'ulQueueSubmitSequence': submitSequence}, new_info)
+@@ -1012,8 +1012,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint32_t submitSequence;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (context, packetType, submitSequence) = struct.unpack('QLL', chunk[:16])
++            chunk = bytes.fromhex(data)
++            (context, packetType, submitSequence) = struct.unpack('<QII', chunk[:16])
+             new_info = {'Task': 'QueuePacket', 'Opcode': opcode}
+             system['provider'] = 'Microsoft-Windows-DxgKrnl'
+             return self.on_event(system, {'SubmitSequence': submitSequence, 'PacketType': packetType}, new_info)
+--- a/runtool/importers/ftrace.py
++++ b/runtool/importers/ftrace.py
+@@ -1,6 +1,5 @@
+ import os
+ import sys
+-import codecs
+ 
+ sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__), '..')))
+ import strings
+@@ -49,7 +48,7 @@ def transform_ftrace(args, preprocess=None):
+             count = 0
+             with open(args.input) as file:
+                 handler = FTrace(args, callbacks)
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     count += 1
+                     if line.startswith('#'):
+                         continue
+@@ -110,11 +109,11 @@ class FTraceImporter:
+     def preprocess(input, output, fltr=None):
+         header = []
+         header_complete = False
+-        with codecs.open(input, 'r', 'utf-8', 'ignore') as input_file, codecs.open(output, 'wb+', 'utf-8') as output_file:
++        with open(input, 'r', encoding='utf-8', errors='ignore') as input_file, open(output, 'w+', encoding='utf-8') as output_file:
+             size = os.path.getsize(input)
+             count = 0
+             with Progress(size, 50, strings.converting % (os.path.basename(input), format_bytes(size))) as progress:
+-                for line in input_file:
++                for line in iter(input_file.readline, ""):
+                     if fltr:
+                         line = fltr(line)
+                         if not line:
+--- a/runtool/importers/json.py
++++ b/runtool/importers/json.py
+@@ -1,7 +1,6 @@
+ from __future__ import absolute_import, print_function
+ import os
+ import json as the_json
+-import codecs
+ from sea_runtool import default_tree, Callbacks, Progress, get_decoders
+ 
+ 
+@@ -77,7 +76,7 @@ def transform_json(args, preprocess=None):
+             return callbacks.get_result()
+         with Progress(file_size, 50, "Parsing: " + os.path.basename(args.input)) as progress:
+             count = 0
+-            with codecs.open(args.input, 'r', 'utf-8', errors='ignore') as file:
++            with open(args.input, 'r', encoding='utf-8', errors='ignore') as file:
+                 data = the_json.load(file)
+                 handler = JsonHandler(args, callbacks)
+                 for key, val in (enumerate(data) if isinstance(data, list) else data.items()):
+--- a/runtool/importers/mac_log.py
++++ b/runtool/importers/mac_log.py
+@@ -32,7 +32,7 @@ def transform_log(args):
+                 count = 0
+                 header = None
+                 first_stamp = None
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     if not count % 1000:
+                         progress.tick(file.tell())
+                     parts = line.split()
+--- a/runtool/importers/osx.py
++++ b/runtool/importers/osx.py
+@@ -531,7 +531,8 @@ def transform_dtrace(args):
+         size = os.path.getsize(args.input)
+         with Progress(size, 50, "Parsing: %s (%s)" % (os.path.basename(args.input), format_bytes(size))) as progress:
+             count = 0
+-            with codecs.open(args.input, 'r', 'utf-8', errors='ignore') as file:
++            with open(args.input, 'rb') as raw_file:
++                file = codecs.getreader('utf-8')(raw_file, errors='ignore')
+                 reading_stack = None
+                 stack = []
+                 stat = None
+@@ -554,7 +555,7 @@ def transform_dtrace(args):
+                     if reading_stack:
+                         if ends_with_vt:  # Vertical Tab signifies too long stack frame description
+                             line += '...'
+-                            end_of_line = file.readline()  # it is also treated as line end by codecs.open
++                            end_of_line = file.readline()  # it is also treated as line end by the codecs reader
+                             line += end_of_line.strip()
+                         stack.append(line.replace('\t', ' '))
+                         continue
+--- a/runtool/importers/perf.py
++++ b/runtool/importers/perf.py
+@@ -61,7 +61,7 @@ def transform_perf(args, preprocess=None):
+             with open(args.input) as file:
+                 handler = PerfHandler(args, callbacks)
+                 read_stack = None
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     count += 1
+                     if not count % 1000:
+                         progress.tick(file.tell())
+--- a/runtool/importers/pprof_importer.py
++++ b/runtool/importers/pprof_importer.py
+@@ -6,7 +6,7 @@ sympolized with protobuf https://github.com/golang/protobuf and compressed.
+ import os
+ import sys
+ import gzip
+-import imp
++import importlib.util
+ 
+ from sea_runtool import default_tree, Callbacks, Progress, get_decoders
+ 
+@@ -17,7 +17,19 @@ profile = None
+ def import_profile():
+     try:
+         global profile
+-        profile = imp.load_source('profile', os.path.join(os.path.dirname(os.path.realpath(__file__)), 'pprof_importer', 'profile.py'))
++        profile_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'pprof_importer', 'profile.py')
++        if profile is not None:
++            return
++        module_name = '_intelseapi_pprof_profile'
++        spec = importlib.util.spec_from_file_location(module_name, profile_path)
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[module_name] = module
++        try:
++            spec.loader.exec_module(module)
++        except BaseException:
++            sys.modules.pop(module_name, None)
++            raise
++        profile = module
+     except (ImportError, AttributeError):
+         global IS_AVAILABLE
+         IS_AVAILABLE = False
+--- a/runtool/importers/pprof_importer/profile.py
++++ b/runtool/importers/pprof_importer/profile.py
+@@ -1,776 +1,72 @@
+-# Generated by the protocol buffer compiler.  DO NOT EDIT!
+-# source: profile.proto
+-
+-import sys
+-_b=sys.version_info[0]<3 and (lambda x:x) or (lambda x:x.encode('latin1'))
+-from google.protobuf import descriptor as _descriptor
+-from google.protobuf import message as _message
+-from google.protobuf import reflection as _reflection
++# Generated from the original bundled serialized profile.proto schema.
++# Uses modern protobuf descriptor and message APIs.
++from google.protobuf import descriptor_pool as _descriptor_pool
++from google.protobuf import message_factory as _message_factory
+ from google.protobuf import symbol_database as _symbol_database
+-from google.protobuf import descriptor_pb2
+-# @@protoc_insertion_point(imports)
+ 
+ _sym_db = _symbol_database.Default()
+-
+-
+-
+-
+-DESCRIPTOR = _descriptor.FileDescriptor(
+-  name='profile.proto',
+-  package='perftools.profiles',
+-  syntax='proto3',
+-  serialized_pb=_b('\n\rprofile.proto\x12\x12perftools.profiles\"\xd2\x03\n\x07Profile\x12\x31\n\nSampleType\x18\x01 \x03(\x0b\x32\x1d.perftools.profiles.ValueType\x12*\n\x06Sample\x18\x02 \x03(\x0b\x32\x1a.perftools.profiles.Sample\x12,\n\x07Mapping\x18\x03 \x03(\x0b\x32\x1b.perftools.profiles.Mapping\x12.\n\x08Location\x18\x04 \x03(\x0b\x32\x1c.perftools.profiles.Location\x12.\n\x08\x46unction\x18\x05 \x03(\x0b\x32\x1c.perftools.profiles.Function\x12\x11\n\tTimeNanos\x18\t \x01(\x03\x12\x15\n\rDurationNanos\x18\n \x01(\x03\x12\x31\n\nPeriodType\x18\x0b \x01(\x0b\x32\x1d.perftools.profiles.ValueType\x12\x0e\n\x06Period\x18\x0c \x01(\x03\x12\x10\n\x08\x63ommentX\x18\r \x03(\x03\x12\x13\n\x0b\x64ropFramesX\x18\x07 \x01(\x03\x12\x13\n\x0bkeepFramesX\x18\x08 \x01(\x03\x12\x13\n\x0bstringTable\x18\x06 \x03(\t\x12\x1c\n\x14\x64\x65\x66\x61ult_sample_typeX\x18\x0e \x01(\x03\"E\n\tValueType\x12\x0c\n\x04Type\x18\x03 \x01(\t\x12\x0c\n\x04Unit\x18\x04 \x01(\t\x12\r\n\x05typeX\x18\x01 \x01(\x03\x12\r\n\x05unitX\x18\x02 \x01(\x03\".\n\x10MapStrFieldEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x03(\t\".\n\x10MapIntFieldEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x03(\x03\"\xf4\x01\n\x06Sample\x12.\n\x08Location\x18\x04 \x03(\x0b\x32\x1c.perftools.profiles.Location\x12\r\n\x05Value\x18\x02 \x03(\x03\x12\x33\n\x05Label\x18\x05 \x03(\x0b\x32$.perftools.profiles.MapStrFieldEntry\x12\x36\n\x08NumLabel\x18\x06 \x03(\x0b\x32$.perftools.profiles.MapIntFieldEntry\x12\x13\n\x0blocationIDX\x18\x01 \x03(\x04\x12)\n\x06labelX\x18\x03 \x03(\x0b\x32\x19.perftools.profiles.Label\"1\n\x05Label\x12\x0c\n\x04keyX\x18\x01 \x01(\x03\x12\x0c\n\x04strX\x18\x02 \x01(\x03\x12\x0c\n\x04numX\x18\x03 \x01(\x03\"\xe0\x01\n\x07Mapping\x12\n\n\x02ID\x18\x01 \x01(\x04\x12\r\n\x05Start\x18\x02 \x01(\x04\x12\r\n\x05Limit\x18\x03 \x01(\x04\x12\x0e\n\x06Offset\x18\x04 \x01(\x04\x12\x0c\n\x04\x46ile\x18\x0b \x01(\t\x12\x0f\n\x07\x42uildID\x18\x0c \x01(\t\x12\x14\n\x0cHasFunctions\x18\x07 \x01(\x08\x12\x14\n\x0cHasFilenames\x18\x08 \x01(\x08\x12\x16\n\x0eHasLineNumbers\x18\t \x01(\x08\x12\x17\n\x0fHasInlineFrames\x18\n \x01(\x08\x12\r\n\x05\x66ileX\x18\x05 \x01(\x03\x12\x10\n\x08\x62uildIDX\x18\x06 \x01(\x03\"\x91\x01\n\x08Location\x12\n\n\x02ID\x18\x01 \x01(\x04\x12,\n\x07Mapping\x18\x05 \x01(\x0b\x32\x1b.perftools.profiles.Mapping\x12\x0f\n\x07\x41\x64\x64ress\x18\x03 \x01(\x04\x12&\n\x04Line\x18\x04 \x03(\x0b\x32\x18.perftools.profiles.Line\x12\x12\n\nmappingIDX\x18\x02 \x01(\x04\"Y\n\x04Line\x12.\n\x08\x46unction\x18\x03 \x01(\x0b\x32\x1c.perftools.profiles.Function\x12\x0c\n\x04Line\x18\x02 \x01(\x03\x12\x13\n\x0b\x66unctionIDX\x18\x01 \x01(\x04\"\x94\x01\n\x08\x46unction\x12\n\n\x02ID\x18\x01 \x01(\x04\x12\x0c\n\x04Name\x18\x06 \x01(\t\x12\x12\n\nSystemName\x18\x07 \x01(\t\x12\x10\n\x08\x46ilename\x18\x08 \x01(\t\x12\x11\n\tStartLine\x18\x05 \x01(\x03\x12\r\n\x05nameX\x18\x02 \x01(\x03\x12\x13\n\x0bsystemNameX\x18\x03 \x01(\x03\x12\x11\n\tfilenameX\x18\x04 \x01(\x03\x62\x06proto3')
+-)
+-_sym_db.RegisterFileDescriptor(DESCRIPTOR)
+-
+-
+-
+-
+-_PROFILE = _descriptor.Descriptor(
+-  name='Profile',
+-  full_name='perftools.profiles.Profile',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='SampleType', full_name='perftools.profiles.Profile.SampleType', index=0,
+-      number=1, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Sample', full_name='perftools.profiles.Profile.Sample', index=1,
+-      number=2, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Mapping', full_name='perftools.profiles.Profile.Mapping', index=2,
+-      number=3, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Location', full_name='perftools.profiles.Profile.Location', index=3,
+-      number=4, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Function', full_name='perftools.profiles.Profile.Function', index=4,
+-      number=5, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='TimeNanos', full_name='perftools.profiles.Profile.TimeNanos', index=5,
+-      number=9, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='DurationNanos', full_name='perftools.profiles.Profile.DurationNanos', index=6,
+-      number=10, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='PeriodType', full_name='perftools.profiles.Profile.PeriodType', index=7,
+-      number=11, type=11, cpp_type=10, label=1,
+-      has_default_value=False, default_value=None,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Period', full_name='perftools.profiles.Profile.Period', index=8,
+-      number=12, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='commentX', full_name='perftools.profiles.Profile.commentX', index=9,
+-      number=13, type=3, cpp_type=2, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='dropFramesX', full_name='perftools.profiles.Profile.dropFramesX', index=10,
+-      number=7, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='keepFramesX', full_name='perftools.profiles.Profile.keepFramesX', index=11,
+-      number=8, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='stringTable', full_name='perftools.profiles.Profile.stringTable', index=12,
+-      number=6, type=9, cpp_type=9, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='default_sample_typeX', full_name='perftools.profiles.Profile.default_sample_typeX', index=13,
+-      number=14, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=38,
+-  serialized_end=504,
+-)
+-
+-
+-_VALUETYPE = _descriptor.Descriptor(
+-  name='ValueType',
+-  full_name='perftools.profiles.ValueType',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='Type', full_name='perftools.profiles.ValueType.Type', index=0,
+-      number=3, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Unit', full_name='perftools.profiles.ValueType.Unit', index=1,
+-      number=4, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='typeX', full_name='perftools.profiles.ValueType.typeX', index=2,
+-      number=1, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='unitX', full_name='perftools.profiles.ValueType.unitX', index=3,
+-      number=2, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=506,
+-  serialized_end=575,
+-)
+-
+-
+-_MAPSTRFIELDENTRY = _descriptor.Descriptor(
+-  name='MapStrFieldEntry',
+-  full_name='perftools.profiles.MapStrFieldEntry',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='key', full_name='perftools.profiles.MapStrFieldEntry.key', index=0,
+-      number=1, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='value', full_name='perftools.profiles.MapStrFieldEntry.value', index=1,
+-      number=2, type=9, cpp_type=9, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=577,
+-  serialized_end=623,
+-)
+-
+-
+-_MAPINTFIELDENTRY = _descriptor.Descriptor(
+-  name='MapIntFieldEntry',
+-  full_name='perftools.profiles.MapIntFieldEntry',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='key', full_name='perftools.profiles.MapIntFieldEntry.key', index=0,
+-      number=1, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='value', full_name='perftools.profiles.MapIntFieldEntry.value', index=1,
+-      number=2, type=3, cpp_type=2, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=625,
+-  serialized_end=671,
+-)
+-
+-
+-_SAMPLE = _descriptor.Descriptor(
+-  name='Sample',
+-  full_name='perftools.profiles.Sample',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='Location', full_name='perftools.profiles.Sample.Location', index=0,
+-      number=4, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Value', full_name='perftools.profiles.Sample.Value', index=1,
+-      number=2, type=3, cpp_type=2, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Label', full_name='perftools.profiles.Sample.Label', index=2,
+-      number=5, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='NumLabel', full_name='perftools.profiles.Sample.NumLabel', index=3,
+-      number=6, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='locationIDX', full_name='perftools.profiles.Sample.locationIDX', index=4,
+-      number=1, type=4, cpp_type=4, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='labelX', full_name='perftools.profiles.Sample.labelX', index=5,
+-      number=3, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=674,
+-  serialized_end=918,
+-)
+-
+-
+-_LABEL = _descriptor.Descriptor(
+-  name='Label',
+-  full_name='perftools.profiles.Label',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='keyX', full_name='perftools.profiles.Label.keyX', index=0,
+-      number=1, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='strX', full_name='perftools.profiles.Label.strX', index=1,
+-      number=2, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='numX', full_name='perftools.profiles.Label.numX', index=2,
+-      number=3, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=920,
+-  serialized_end=969,
+-)
+-
+-
+-_MAPPING = _descriptor.Descriptor(
+-  name='Mapping',
+-  full_name='perftools.profiles.Mapping',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='ID', full_name='perftools.profiles.Mapping.ID', index=0,
+-      number=1, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Start', full_name='perftools.profiles.Mapping.Start', index=1,
+-      number=2, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Limit', full_name='perftools.profiles.Mapping.Limit', index=2,
+-      number=3, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Offset', full_name='perftools.profiles.Mapping.Offset', index=3,
+-      number=4, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='File', full_name='perftools.profiles.Mapping.File', index=4,
+-      number=11, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='BuildID', full_name='perftools.profiles.Mapping.BuildID', index=5,
+-      number=12, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='HasFunctions', full_name='perftools.profiles.Mapping.HasFunctions', index=6,
+-      number=7, type=8, cpp_type=7, label=1,
+-      has_default_value=False, default_value=False,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='HasFilenames', full_name='perftools.profiles.Mapping.HasFilenames', index=7,
+-      number=8, type=8, cpp_type=7, label=1,
+-      has_default_value=False, default_value=False,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='HasLineNumbers', full_name='perftools.profiles.Mapping.HasLineNumbers', index=8,
+-      number=9, type=8, cpp_type=7, label=1,
+-      has_default_value=False, default_value=False,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='HasInlineFrames', full_name='perftools.profiles.Mapping.HasInlineFrames', index=9,
+-      number=10, type=8, cpp_type=7, label=1,
+-      has_default_value=False, default_value=False,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='fileX', full_name='perftools.profiles.Mapping.fileX', index=10,
+-      number=5, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='buildIDX', full_name='perftools.profiles.Mapping.buildIDX', index=11,
+-      number=6, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=972,
+-  serialized_end=1196,
+-)
+-
+-
+-_LOCATION = _descriptor.Descriptor(
+-  name='Location',
+-  full_name='perftools.profiles.Location',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='ID', full_name='perftools.profiles.Location.ID', index=0,
+-      number=1, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Mapping', full_name='perftools.profiles.Location.Mapping', index=1,
+-      number=5, type=11, cpp_type=10, label=1,
+-      has_default_value=False, default_value=None,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Address', full_name='perftools.profiles.Location.Address', index=2,
+-      number=3, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Line', full_name='perftools.profiles.Location.Line', index=3,
+-      number=4, type=11, cpp_type=10, label=3,
+-      has_default_value=False, default_value=[],
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='mappingIDX', full_name='perftools.profiles.Location.mappingIDX', index=4,
+-      number=2, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=1199,
+-  serialized_end=1344,
+-)
+-
+-
+-_LINE = _descriptor.Descriptor(
+-  name='Line',
+-  full_name='perftools.profiles.Line',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='Function', full_name='perftools.profiles.Line.Function', index=0,
+-      number=3, type=11, cpp_type=10, label=1,
+-      has_default_value=False, default_value=None,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Line', full_name='perftools.profiles.Line.Line', index=1,
+-      number=2, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='functionIDX', full_name='perftools.profiles.Line.functionIDX', index=2,
+-      number=1, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=1346,
+-  serialized_end=1435,
+-)
+-
+-
+-_FUNCTION = _descriptor.Descriptor(
+-  name='Function',
+-  full_name='perftools.profiles.Function',
+-  filename=None,
+-  file=DESCRIPTOR,
+-  containing_type=None,
+-  fields=[
+-    _descriptor.FieldDescriptor(
+-      name='ID', full_name='perftools.profiles.Function.ID', index=0,
+-      number=1, type=4, cpp_type=4, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Name', full_name='perftools.profiles.Function.Name', index=1,
+-      number=6, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='SystemName', full_name='perftools.profiles.Function.SystemName', index=2,
+-      number=7, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='Filename', full_name='perftools.profiles.Function.Filename', index=3,
+-      number=8, type=9, cpp_type=9, label=1,
+-      has_default_value=False, default_value=_b("").decode('utf-8'),
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='StartLine', full_name='perftools.profiles.Function.StartLine', index=4,
+-      number=5, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='nameX', full_name='perftools.profiles.Function.nameX', index=5,
+-      number=2, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='systemNameX', full_name='perftools.profiles.Function.systemNameX', index=6,
+-      number=3, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-    _descriptor.FieldDescriptor(
+-      name='filenameX', full_name='perftools.profiles.Function.filenameX', index=7,
+-      number=4, type=3, cpp_type=2, label=1,
+-      has_default_value=False, default_value=0,
+-      message_type=None, enum_type=None, containing_type=None,
+-      is_extension=False, extension_scope=None,
+-      options=None),
+-  ],
+-  extensions=[
+-  ],
+-  nested_types=[],
+-  enum_types=[
+-  ],
+-  options=None,
+-  is_extendable=False,
+-  syntax='proto3',
+-  extension_ranges=[],
+-  oneofs=[
+-  ],
+-  serialized_start=1438,
+-  serialized_end=1586,
++DESCRIPTOR = _descriptor_pool.DescriptorPool().AddSerializedFile(
++    b'\n\rprofile.proto\x12\x12perftools.profiles"\xd2\x03\n\x07Profile\x121\n\nSampleType\x18\x01 \x03(\x0b2\x1d.pe'
++    b'rftools.profiles.ValueType\x12*\n\x06Sample\x18\x02 \x03(\x0b2\x1a.perftools.profiles.Sample\x12,'
++    b'\n\x07Mapping\x18\x03 \x03(\x0b2\x1b.perftools.profiles.Mapping\x12.\n\x08Location\x18\x04 \x03(\x0b2\x1c.perftoo'
++    b'ls.profiles.Location\x12.\n\x08Function\x18\x05 \x03(\x0b2\x1c.perftools.profiles.Function\x12\x11\n\t'
++    b'TimeNanos\x18\t \x01(\x03\x12\x15\n\rDurationNanos\x18\n \x01(\x03\x121\n\nPeriodType\x18\x0b \x01(\x0b2\x1d.perftools.p'
++    b'rofiles.ValueType\x12\x0e\n\x06Period\x18\x0c \x01(\x03\x12\x10\n\x08commentX\x18\r \x03(\x03\x12\x13\n\x0bdropFramesX\x18\x07 \x01(\x03'
++    b'\x12\x13\n\x0bkeepFramesX\x18\x08 \x01(\x03\x12\x13\n\x0bstringTable\x18\x06 \x03(\t\x12\x1c\n\x14default_sample_typeX\x18\x0e \x01(\x03'
++    b'"E\n\tValueType\x12\x0c\n\x04Type\x18\x03 \x01(\t\x12\x0c\n\x04Unit\x18\x04 \x01(\t\x12\r\n\x05typeX\x18\x01 \x01(\x03\x12\r\n\x05unitX\x18\x02 \x01(\x03"'
++    b'.\n\x10MapStrFieldEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x03(\t".\n\x10MapIntFieldEntry\x12\x0b\n\x03k'
++    b'ey\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x03(\x03"\xf4\x01\n\x06Sample\x12.\n\x08Location\x18\x04 \x03(\x0b2\x1c.perftools.profile'
++    b's.Location\x12\r\n\x05Value\x18\x02 \x03(\x03\x123\n\x05Label\x18\x05 \x03(\x0b2$.perftools.profiles.MapStrFiel'
++    b'dEntry\x126\n\x08NumLabel\x18\x06 \x03(\x0b2$.perftools.profiles.MapIntFieldEntry\x12\x13\n\x0blocati'
++    b'onIDX\x18\x01 \x03(\x04\x12)\n\x06labelX\x18\x03 \x03(\x0b2\x19.perftools.profiles.Label"1\n\x05Label\x12\x0c\n\x04keyX\x18'
++    b'\x01 \x01(\x03\x12\x0c\n\x04strX\x18\x02 \x01(\x03\x12\x0c\n\x04numX\x18\x03 \x01(\x03"\xe0\x01\n\x07Mapping\x12\n\n\x02ID\x18\x01 \x01(\x04\x12\r\n\x05Start\x18\x02 \x01(\x04'
++    b'\x12\r\n\x05Limit\x18\x03 \x01(\x04\x12\x0e\n\x06Offset\x18\x04 \x01(\x04\x12\x0c\n\x04File\x18\x0b \x01(\t\x12\x0f\n\x07BuildID\x18\x0c \x01(\t\x12\x14\n\x0cHasFun'
++    b'ctions\x18\x07 \x01(\x08\x12\x14\n\x0cHasFilenames\x18\x08 \x01(\x08\x12\x16\n\x0eHasLineNumbers\x18\t \x01(\x08\x12\x17\n\x0fHasInlineF'
++    b'rames\x18\n \x01(\x08\x12\r\n\x05fileX\x18\x05 \x01(\x03\x12\x10\n\x08buildIDX\x18\x06 \x01(\x03"\x91\x01\n\x08Location\x12\n\n\x02ID\x18\x01 \x01(\x04\x12,\n'
++    b'\x07Mapping\x18\x05 \x01(\x0b2\x1b.perftools.profiles.Mapping\x12\x0f\n\x07Address\x18\x03 \x01(\x04\x12&\n\x04Line\x18\x04 \x03'
++    b'(\x0b2\x18.perftools.profiles.Line\x12\x12\n\nmappingIDX\x18\x02 \x01(\x04"Y\n\x04Line\x12.\n\x08Function\x18\x03 \x01'
++    b'(\x0b2\x1c.perftools.profiles.Function\x12\x0c\n\x04Line\x18\x02 \x01(\x03\x12\x13\n\x0bfunctionIDX\x18\x01 \x01(\x04"\x94\x01\n\x08'
++    b'Function\x12\n\n\x02ID\x18\x01 \x01(\x04\x12\x0c\n\x04Name\x18\x06 \x01(\t\x12\x12\n\nSystemName\x18\x07 \x01(\t\x12\x10\n\x08Filename\x18\x08 \x01(\t'
++    b'\x12\x11\n\tStartLine\x18\x05 \x01(\x03\x12\r\n\x05nameX\x18\x02 \x01(\x03\x12\x13\n\x0bsystemNameX\x18\x03 \x01(\x03\x12\x11\n\tfilenameX\x18\x04 \x01'
++    b'(\x03b\x06proto3'
+ )
+ 
+-_PROFILE.fields_by_name['SampleType'].message_type = _VALUETYPE
+-_PROFILE.fields_by_name['Sample'].message_type = _SAMPLE
+-_PROFILE.fields_by_name['Mapping'].message_type = _MAPPING
+-_PROFILE.fields_by_name['Location'].message_type = _LOCATION
+-_PROFILE.fields_by_name['Function'].message_type = _FUNCTION
+-_PROFILE.fields_by_name['PeriodType'].message_type = _VALUETYPE
+-_SAMPLE.fields_by_name['Location'].message_type = _LOCATION
+-_SAMPLE.fields_by_name['Label'].message_type = _MAPSTRFIELDENTRY
+-_SAMPLE.fields_by_name['NumLabel'].message_type = _MAPINTFIELDENTRY
+-_SAMPLE.fields_by_name['labelX'].message_type = _LABEL
+-_LOCATION.fields_by_name['Mapping'].message_type = _MAPPING
+-_LOCATION.fields_by_name['Line'].message_type = _LINE
+-_LINE.fields_by_name['Function'].message_type = _FUNCTION
+-DESCRIPTOR.message_types_by_name['Profile'] = _PROFILE
+-DESCRIPTOR.message_types_by_name['ValueType'] = _VALUETYPE
+-DESCRIPTOR.message_types_by_name['MapStrFieldEntry'] = _MAPSTRFIELDENTRY
+-DESCRIPTOR.message_types_by_name['MapIntFieldEntry'] = _MAPINTFIELDENTRY
+-DESCRIPTOR.message_types_by_name['Sample'] = _SAMPLE
+-DESCRIPTOR.message_types_by_name['Label'] = _LABEL
+-DESCRIPTOR.message_types_by_name['Mapping'] = _MAPPING
+-DESCRIPTOR.message_types_by_name['Location'] = _LOCATION
+-DESCRIPTOR.message_types_by_name['Line'] = _LINE
+-DESCRIPTOR.message_types_by_name['Function'] = _FUNCTION
+-
+-Profile = _reflection.GeneratedProtocolMessageType('Profile', (_message.Message,), dict(
+-  DESCRIPTOR = _PROFILE,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Profile)
+-  ))
++Profile = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Profile'])
++Profile.__module__ = __name__
+ _sym_db.RegisterMessage(Profile)
+ 
+-ValueType = _reflection.GeneratedProtocolMessageType('ValueType', (_message.Message,), dict(
+-  DESCRIPTOR = _VALUETYPE,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.ValueType)
+-  ))
++ValueType = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['ValueType'])
++ValueType.__module__ = __name__
+ _sym_db.RegisterMessage(ValueType)
+ 
+-MapStrFieldEntry = _reflection.GeneratedProtocolMessageType('MapStrFieldEntry', (_message.Message,), dict(
+-  DESCRIPTOR = _MAPSTRFIELDENTRY,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.MapStrFieldEntry)
+-  ))
++MapStrFieldEntry = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['MapStrFieldEntry'])
++MapStrFieldEntry.__module__ = __name__
+ _sym_db.RegisterMessage(MapStrFieldEntry)
+ 
+-MapIntFieldEntry = _reflection.GeneratedProtocolMessageType('MapIntFieldEntry', (_message.Message,), dict(
+-  DESCRIPTOR = _MAPINTFIELDENTRY,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.MapIntFieldEntry)
+-  ))
++MapIntFieldEntry = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['MapIntFieldEntry'])
++MapIntFieldEntry.__module__ = __name__
+ _sym_db.RegisterMessage(MapIntFieldEntry)
+ 
+-Sample = _reflection.GeneratedProtocolMessageType('Sample', (_message.Message,), dict(
+-  DESCRIPTOR = _SAMPLE,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Sample)
+-  ))
++Sample = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Sample'])
++Sample.__module__ = __name__
+ _sym_db.RegisterMessage(Sample)
+ 
+-Label = _reflection.GeneratedProtocolMessageType('Label', (_message.Message,), dict(
+-  DESCRIPTOR = _LABEL,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Label)
+-  ))
++Label = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Label'])
++Label.__module__ = __name__
+ _sym_db.RegisterMessage(Label)
+ 
+-Mapping = _reflection.GeneratedProtocolMessageType('Mapping', (_message.Message,), dict(
+-  DESCRIPTOR = _MAPPING,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Mapping)
+-  ))
++Mapping = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Mapping'])
++Mapping.__module__ = __name__
+ _sym_db.RegisterMessage(Mapping)
+ 
+-Location = _reflection.GeneratedProtocolMessageType('Location', (_message.Message,), dict(
+-  DESCRIPTOR = _LOCATION,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Location)
+-  ))
++Location = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Location'])
++Location.__module__ = __name__
+ _sym_db.RegisterMessage(Location)
+ 
+-Line = _reflection.GeneratedProtocolMessageType('Line', (_message.Message,), dict(
+-  DESCRIPTOR = _LINE,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Line)
+-  ))
++Line = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Line'])
++Line.__module__ = __name__
+ _sym_db.RegisterMessage(Line)
+ 
+-Function = _reflection.GeneratedProtocolMessageType('Function', (_message.Message,), dict(
+-  DESCRIPTOR = _FUNCTION,
+-  __module__ = 'profile_pb2'
+-  # @@protoc_insertion_point(class_scope:perftools.profiles.Function)
+-  ))
++Function = _message_factory.GetMessageClass(DESCRIPTOR.message_types_by_name['Function'])
++Function.__module__ = __name__
+ _sym_db.RegisterMessage(Function)
+-
+-
+-# @@protoc_insertion_point(module_scope)
+\ No newline at end of file
+--- a/runtool/importers/qnx.py
++++ b/runtool/importers/qnx.py
+@@ -193,7 +193,7 @@ def transform_qnx(args):
+         count = 0
+         with Progress(os.path.getsize(args.input), 50, "Parsing: " + os.path.basename(args.input)) as progress:
+             with open(args.input) as file:
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     parser.on_line(line.strip(), count)
+                     count += 1
+                     if not count % 1000:
+--- a/runtool/sea.py
++++ b/runtool/sea.py
+@@ -23,7 +23,15 @@ import time
+ import platform
+ import threading
+ from ctypes import cdll, c_char_p, c_void_p, c_ulonglong, c_int, c_double, c_long, c_bool, c_short, c_wchar_p, c_uint32, POINTER, CFUNCTYPE
+-from sea_runtool import reset_global, global_storage
++
++
++
++def _as_bytes(value):
++    return value.encode('utf-8') if isinstance(value, str) else value
++
++
++def _as_text(value):
++    return value.decode('utf-8', errors='replace') if isinstance(value, bytes) else value
+ 
+ 
+ class Dummy:
+@@ -51,7 +59,7 @@ class Task:
+             value = float(value)
+             self.itt.lib.itt_metadata_add(self.itt.domain, self.id, self.itt.get_string_id(name), value)
+         except ValueError:
+-            self.itt.lib.itt_metadata_add_str(self.itt.domain, self.id, self.itt.get_string_id(name), str(value))
++            self.itt.lib.itt_metadata_add_str(self.itt.domain, self.id, self.itt.get_string_id(name), _as_bytes(str(value)))
+         return self
+ 
+     def blob(self, name, pointer, size):
+@@ -79,6 +87,7 @@ class Track:
+ 
+ 
+ def prepare_environ(args):
++    from sea_runtool import reset_global, global_storage
+     if 'sea_env' in global_storage(None):
+         return global_storage('sea_env')
+     env = os.environ.copy()
+@@ -123,6 +132,7 @@ class ITT(object):
+         return cls._instance
+ 
+     def __init__(self, domain):
++        from sea_runtool import global_storage
+         if hasattr(self, 'lib'):
+             return
+         bitness = 32 if '32' in platform.architecture()[0] else 64
+@@ -224,13 +234,13 @@ class ITT(object):
+             self.lib.parse_standard_source.argtypes = [c_char_p, self.get_receiver_t, self.receive_t]
+             self.lib.parse_standard_source.restype = c_bool
+ 
+-        self.domain = self.lib.itt_create_domain(domain.encode())
++        self.domain = self.lib.itt_create_domain(_as_bytes(domain))
+ 
+     def get_string_id(self, text):
+         try:
+             return self.strings[text]
+         except:
+-            id = self.strings[text] = self.lib.itt_create_string(bytes(text, encoding='utf-8'))
++            id = self.strings[text] = self.lib.itt_create_string(_as_bytes(text))
+             return id
+ 
+     def marker(self, text, scope=scope_process, timestamp=0, id=0):
+@@ -263,7 +273,7 @@ class ITT(object):
+         try:
+             track = self.tracks[key]
+         except:
+-            track = self.tracks[key] = self.lib.itt_create_track(group, name)
++            track = self.tracks[key] = self.lib.itt_create_track(_as_bytes(group), _as_bytes(name))
+         return Track(self, track)
+ 
+     def get_timestamp(self):
+@@ -275,13 +285,13 @@ class ITT(object):
+         if sys.platform == 'win32':
+             if not self.lib:
+                 return
+-            self.lib.relog_etl(frm, to)
++            self.lib.relog_etl(_as_bytes(frm), _as_bytes(to))
+ 
+     def resolve_pointer(self, module, addr):
+         if sys.platform == 'win32':
+             if not self.lib:
+                 return
+-            return self.lib.resolve_pointer(module, addr)
++            return _as_text(self.lib.resolve_pointer(_as_bytes(module), addr))
+ 
+     def time_sync(self):
+         if not self.lib:
+@@ -309,7 +319,7 @@ class ITT(object):
+             receivers.append(receiver)
+             return len(receivers)  # Should be: cast(pointer(py_object(receiver)), c_void_p).value, but it doesn't work, so we return index of the array
+ 
+-        return self.lib.parse_standard_source(bytes(path, encoding='utf-8'), self.get_receiver_t(get_receiver), self.receive_t(receive))
++        return self.lib.parse_standard_source(_as_bytes(path), self.get_receiver_t(get_receiver), self.receive_t(receive))
+ 
+     def can_parse_standard_source(self):
+         return hasattr(self.lib, 'parse_standard_source')
+@@ -317,7 +327,7 @@ class ITT(object):
+     def get_gpa_version(self):
+         if not self.lib:
+             return ""
+-        return self.lib.get_gpa_version()
++        return _as_text(self.lib.get_gpa_version())
+ 
+     def export_exe_icon_as_gif(self, exe_path, gif_path):
+         if sys.platform == 'win32':
+@@ -401,16 +411,16 @@ def trace_execution(fn, args, save_to=None):
+ 
+             def begin(self, name, filename, lineno, mdl, args, task_id, frame):
+                 itt.lib.itt_task_begin_overlapped(itt.domain, task_id, 0, itt.get_string_id(name), 0)
+-                itt.lib.itt_metadata_add_str(itt.domain, task_id, self.file_id, filename)
++                itt.lib.itt_metadata_add_str(itt.domain, task_id, self.file_id, _as_bytes(filename))
+                 itt.lib.itt_metadata_add(itt.domain, task_id, self.line_id, lineno)
+                 if mdl:
+-                    itt.lib.itt_metadata_add_str(itt.domain, task_id, self.module_id, mdl)
++                    itt.lib.itt_metadata_add_str(itt.domain, task_id, self.module_id, _as_bytes(mdl))
+ 
+             def end(self, task_id):
+                 itt.lib.itt_task_end_overlapped(itt.domain, 0, task_id)
+                 itt.counter('MEMORY_USAGE', get_memory_usage())
+ 
+-        listener = ITTListener(itt.lib)
++        listener = ITTListener()
+     else:
+         class Printer:
+             def __init__(self):
+@@ -460,11 +470,14 @@ def trace_execution(fn, args, save_to=None):
+ 
+     old_profiler = sys.getprofile()
+     sys.setprofile(profiler)
+-    old_threading_profiler = threading.setprofile(profiler)
++    old_threading_profiler = threading.getprofile()
++    threading.setprofile(profiler)
+     if fn:
+-        fn(*args)
+-        sys.setprofile(old_profiler)
+-        threading.setprofile(old_threading_profiler)
++        try:
++            return fn(*args)
++        finally:
++            sys.setprofile(old_profiler)
++            threading.setprofile(old_threading_profiler)
+ 
+ 
+ def stack_task(itt):
+@@ -488,9 +501,9 @@ def test_itt():
+     itt.marker("End")
+ 
+     with itt.track("group", "track"):
+-        dur = (ts2 - ts1) / 100 + 1
++        dur = (ts2 - ts1) // 100 + 1
+         for ts in range(ts1, ts2, dur):
+-            itt.task_submit("submitted", ts, dur / 2)
++            itt.task_submit("submitted", ts, dur // 2)
+ 
+ 
+ def as_admin():
+@@ -515,7 +528,7 @@ def as_admin():
+ 
+ def main():
+     itt = ITT("python")
+-    return trace_execution(test_itt)
++    return trace_execution(test_itt, ())
+ 
+     class Reader:
+         def set_progress(self, progress):
+--- a/runtool/sea_runtool.py
++++ b/runtool/sea_runtool.py
+@@ -17,9 +17,9 @@
+ 
+ from __future__ import print_function
+ import os
+-import imp
++import importlib.util
++import types
+ import sys
+-import sea
+ import copy
+ import time
+ import shutil
+@@ -39,10 +39,6 @@ from datetime import datetime, timedelta
+ 
+ sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__), 'decoders')))
+ 
+-try:
+-    sys.setdefaultencoding("utf-8")
+-except:
+-    pass
+ 
+ ProgressConst = 20000
+ 
+@@ -78,6 +74,12 @@ def reset_global(name, value):
+     global_storage(None)[name] = value
+ 
+ 
++if __name__ == "__main__":
++    sys.modules["sea_runtool"] = sys.modules[__name__]
++
++import sea
++
++
+ def format_time(time):
+     for coeff, suffix in [(10 ** 3, 'ns'), (10 ** 6, 'us'), (10 ** 9, 'ms')]:
+         if time < coeff:
+@@ -127,11 +129,18 @@ def get_extensions(name, multiple=False):
+     for extension in glob(os.path.join(root, '*.py')):
+         module_name = name + '.' + os.path.splitext(os.path.basename(extension))[0]
+         if name not in sys.modules:
+-            sys.modules[name] = imp.new_module(name)
++            sys.modules[name] = types.ModuleType(name)
+         if module_name in sys.modules:
+             module = sys.modules[module_name]
+         else:
+-            module = imp.load_source(module_name, extension)
++            spec = importlib.util.spec_from_file_location(module_name, extension)
++            module = importlib.util.module_from_spec(spec)
++            sys.modules[module_name] = module
++            try:
++                spec.loader.exec_module(module)
++            except BaseException:
++                sys.modules.pop(module_name, None)
++                raise
+         for desc in getattr(module, name.upper() + '_DESCRIPTORS', []):
+             if desc['available']:
+                 if multiple:
+@@ -413,7 +422,7 @@ class Remote:
+     def execute(self, cmd):
+         command = '%s "%s"' % (self.execute_prefix, cmd)
+         message('info', "Command: " + command)
+-        out, err = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++        out, err = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+         if err:
+             print("Error:", err)
+             raise Exception(err)
+@@ -421,7 +430,7 @@ class Remote:
+ 
+     def copy(self, source, target):
+         message('info', "%s %s %s" % (self.copy_prefix, source, target))
+-        out, err = subprocess.Popen("%s %s %s" % (self.copy_prefix, source, target), shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++        out, err = subprocess.Popen("%s %s %s" % (self.copy_prefix, source, target), shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+         if err:
+             print("Error:", err)
+             raise Exception(err)
+@@ -905,7 +914,7 @@ def parse_jit(tree, path):
+             chunk = file.read(4 + pointer['size'] + 4 + 4)
+             if not chunk:
+                 break
+-            method_id, load_address, method_size, table_size = struct.unpack('I' + pointer['code'] + 'I' + 'I', chunk)
++            method_id, load_address, method_size, table_size = struct.unpack('=I' + pointer['code'] + 'II', chunk)
+             data = {'id': method_id, 'addr': load_address, 'size': method_size, 'lines': []}
+             for i in range(table_size):
+                 chunk = file.read(4 + 4)
+@@ -916,7 +925,7 @@ def parse_jit(tree, path):
+             for i in range(3):
+                 chunk = file.read(2)  # uint16_t
+                 length = struct.unpack('H', chunk)[0]
+-                names.append(file.read(length))
++                names.append(file.read(length).decode("utf-8", errors="replace"))
+             data['name'], data['class'], data['file'] = names
+             if load_address > prev_addr:
+                 addr_list.append(data)
+@@ -939,7 +948,9 @@ def sea_reader(args):  # reads the structure of .sea format folder into dictiona
+     folder = folder.replace("\\", "/").rstrip("/")
+     toplevel = next(os.walk(folder))
+     for filename in toplevel[2]:
+-        with open("/".join([folder, filename]), "r") as file:
++        if not filename.endswith((".str", ".tid", ".pid")):
++            continue
++        with open("/".join([folder, filename]), "r", encoding="utf-8", errors="replace") as file:
+             if filename.endswith(".str"):  # each string_handle_create writes separate file, name is the handle, content is the value
+                 tree["strings"][int(filename.replace(".str", ""))] = file.readline()
+             elif filename.endswith(".tid"):  # named thread makes record: name is the handle and content is the value
+@@ -1243,6 +1254,8 @@ class TaskCombinerCommon:
+                 args[data['str']] = data['delta'] if 'delta' in data else represent_data(self.tree, data['str'], data['data']) if 'data' in data else '0x0'
+             else:  # global metadata
+                 if not self.handle_special('meta', data, None):
++                    if isinstance(data.get("data"), bytes):
++                        data["data"] = represent_data(self.tree, data.get("str", ""), data["data"])
+                     self.global_metadata(data)
+         elif fn == "object_snapshot":
+             if 'args' in data:
+@@ -1258,7 +1271,7 @@ class TaskCombinerCommon:
+             self.complete_task(fn, data, data)
+         elif fn in ["marker", "counter", "object_new", "object_delete"]:
+             if fn == "marker" and data['data'] == 'task':
+-                markers = get_tasks("marker_" + (data['id'] if 'id' in data else ""))
++                markers = get_tasks("marker_" + str(data.get("id", "")))
+                 if markers:
+                     item = markers.pop()
+                     item['type'] = 7  # frame_begin
+@@ -2194,7 +2207,11 @@ class FileWrapper:
+         if flags & 0x10:  # has data
+             chunk = self.file.read(8)
+             length = struct.unpack('Q', chunk)[0]
+-            call["data"] = self.file.read(length).decode()
++            call["data"] = self.file.read(length)
++            # Only fields with a defined textual meaning are decoded here.
++            kind = TaskTypes[call["type"]]
++            if kind in ("marker", "object_snapshot") or (kind == "metadata_add" and not call.get("id") and call.get("str") in ("__process__", "__thread__")):
++                call["data"] = call["data"].decode("utf-8", errors="replace")
+ 
+         if flags & 0x20:  # has delta
+             chunk = self.file.read(8)
+@@ -2294,6 +2311,8 @@ def transform2(args, tree, skip_fn=None):
+ 
+ def get_module_by_ptr(tree, ptr):
+     keys = list(tree['modules'].keys())
++    if not keys:
++        return None, None
+     keys.sort()  # looking for first bigger the address, previous is the module we search for
+     item = keys[0]
+     for key in keys[1:]:
+@@ -2354,7 +2373,7 @@ def resolve_cmd(args, path, load_addr, ptr, cache={}):
+         del env["INTEL_SEA_VERBOSE"]
+ 
+     try:
+-        proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
++        proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, text=True, errors="replace")
+         (symbol, err) = proc.communicate()
+     except IOError:
+         err = traceback.format_exc()
+@@ -2369,7 +2388,7 @@ def resolve_cmd(args, path, load_addr, ptr, cache={}):
+         return ''
+ 
+     if sys.platform == 'win32':
+-        cache[path.lower()] = win_parse_symbols(symbol.decode())
++        cache[path.lower()] = win_parse_symbols(symbol)
+         return win_resolve(cache[path.lower()], ptr - load_addr)
+     return symbol
+ 
+@@ -2448,9 +2467,9 @@ def resolve_pointer(args, tree, ptr, call, cache={}):
+ 
+ def resolve_stack(args, tree, data):
+     if tree['process']['bits'] == 64:
+-        frames = struct.unpack('Q' * (len(data) / 8), data)
++        frames = struct.unpack('Q' * (len(data) // 8), data)
+     else:
+-        frames = struct.unpack('I' * (len(data) / 4), data)
++        frames = struct.unpack('I' * (len(data) // 4), data)
+     stack = []
+     for frame in frames:
+         res = {'ptr': frame}
+@@ -2479,7 +2498,7 @@ def D3D11_DEPTH_STENCILOP_DESC(data):
+         D3D11_COMPARISON_FUNC StencilFunc; #long
+     };
+     """
+-    (StencilFailOp, StencilDepthFailOp, StencilPassOp, StencilFunc) = struct.unpack('LLLL', data[:D3D11_DEPTH_STENCILOP_DESC.SIZE])
++    (StencilFailOp, StencilDepthFailOp, StencilPassOp, StencilFunc) = struct.unpack('<IIII', data[:D3D11_DEPTH_STENCILOP_DESC.SIZE])
+     return {'StencilFailOp':StencilFailOp, 'StencilDepthFailOp':StencilDepthFailOp, 'StencilPassOp':StencilPassOp, 'StencilFunc':StencilFunc}
+ D3D11_DEPTH_STENCILOP_DESC.SIZE = 4 * 4
+ 
+@@ -2499,7 +2518,7 @@ def D3D11_DEPTH_STENCIL_DESC(data):
+     }
+     """
+     OWN_SIZE = 4 * 4 + 2  # Before start of other structures 4 Longs, 2 Chars
+-    (DepthEnable, DepthWriteMask, DepthFunc, StencilEnable, StencilReadMask, StencilWriteMask) = struct.unpack('LLLLBB', data[:OWN_SIZE])
++    (DepthEnable, DepthWriteMask, DepthFunc, StencilEnable, StencilReadMask, StencilWriteMask) = struct.unpack('<IIIIBB', data[:OWN_SIZE])
+     pos = OWN_SIZE + 2  # +2 for alignment because of 2 chars before
+     FrontFace = D3D11_DEPTH_STENCILOP_DESC(data[pos: pos + D3D11_DEPTH_STENCILOP_DESC.SIZE])
+     pos += D3D11_DEPTH_STENCILOP_DESC.SIZE
+@@ -2517,9 +2536,17 @@ def represent_data(tree, name, data):
+     for key in struct_decoders.keys():
+         if key in name:
+             return struct_decoders[key](data)
+-    if all((31 < ord(chr) < 128) or (chr in ['\t', '\r', '\n']) for chr in data):  # string we will show as string
++    if isinstance(data, str):
+         return data
+-    return binascii.hexlify(data)  # the rest as hex buffer
++    if all(32 <= byte < 127 or byte in (9, 10, 13) for byte in data):
++        return data.decode('ascii')
++    try:
++        text = data.decode('utf-8')
++        if all(char.isprintable() or char in '\t\r\n' for char in text):
++            return text
++    except UnicodeDecodeError:
++        pass
++    return binascii.hexlify(data).decode('ascii')
+ 
+ 
+ class TaskCombiner:
+@@ -2821,9 +2848,8 @@ class Collector:
+             kwargs['stderr'] = subprocess.PIPE
+         if 'env' not in kwargs:
+             kwargs['env'] = get_original_env()
+-        if sys.version[0] == '3':
+-            kwargs['encoding'] = 'utf8'
+-
++        if not any(key in kwargs for key in ("text", "universal_newlines", "encoding", "errors")):
++            kwargs.update(encoding='utf-8', errors='replace')
+         (out, err) = subprocess.Popen(cmd, shell=True, **kwargs).communicate()
+         if log:
+             cls.log("\ncmd:\t%s:\nout:\t%s\nerr:\t%s\ntime: %s" % (cmd, str(out).strip(), str(err).strip(), str(timedelta(seconds=(time.time() - start_time)))), stack=True if err else False)
+--- a/trace_viewer/compile.py
++++ b/trace_viewer/compile.py
+@@ -1,11 +1,10 @@
+ import os
+-import codecs
+ 
+ # use vulcanized_traceviewer to create trace_viewer_full.html
+ 
+ 
+ def read_file(filename):
+-    with codecs.open(filename, 'r', 'utf-8') as fh:
++    with open(filename, 'r', encoding='utf-8') as fh:
+         return fh.read()
+ 
+ 
+@@ -17,6 +16,6 @@ result = result.replace('{{TRACE_VIEWER_HTML}}', viewer)
+ license = read_file('LICENSE')
+ result = result.replace('{{ISEA_CATAPULT_LICENSE}}', license)
+ 
+-with codecs.open(os.path.join('../isea.htm'), 'w', 'utf-8') as fh:
++with open(os.path.join('../isea.htm'), 'w', encoding='utf-8') as fh:
+     fh.writelines(result)
+ 

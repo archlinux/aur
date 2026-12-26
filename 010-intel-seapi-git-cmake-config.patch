@@ -1,0 +1,11 @@
+--- a/buildall.py
++++ b/buildall.py
+@@ -321,6 +321,8 @@ def main():
+             ("-DFORCE_32=ON" if bits == '32' else ""),
+             ("-DFAT_BINARY=OFF" if not fat_binary else ""),
+             ("-DCMAKE_BUILD_TYPE=Debug" if args.debug else ""),
++            ("-DCMAKE_INSTALL_PREFIX:PATH=/usr"),
++            ("-DCMAKE_POLICY_VERSION_MINIMUM=4.5"),
+             ("-DYOCTO=1" if yocto else ""),
+             (('-DJDK="%s"' % jdk_path) if jdk_path else ""),
+             ('-DCO_PILOT=1' if perf_co_pilot else ""),

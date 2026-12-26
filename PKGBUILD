@@ -1,65 +1,78 @@
-# Maintainer: Daniel Bermond < gmail-com: danielbermond >
+# Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-seapi-git
-_srcname=IntelSEAPI
-pkgver=17.01.28.r25.gf41831f
-pkgrel=5
+pkgver=17.01.28.r41.g61c271d
+pkgrel=1
 pkgdesc='Intel Single Event API (Intel SEAPI) (git version)'
-arch=('i686' 'x86_64')
+arch=('x86_64')
 url='https://github.com/intel/IntelSEAPI/'
-license=('BSD' 'GPL')
-depends=('gcc-libs')
-makedepends=('git' 'python' 'cmake' 'java-environment' 'classpath')
-optdepends=('python: for using runtool modules')
+license=('BSD-3-Clause' 'GPL-2.0-only')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++'
+    'python'
+    'python-protobuf'
+    'sh')
+makedepends=(
+    'cmake'
+    'git')
 provides=('intel-seapi')
 conflicts=('intel-seapi')
 source=('git+https://github.com/intel/IntelSEAPI.git'
-        'intel-seapi-git-change-install-prefix.patch')
+        '010-intel-seapi-git-cmake-config.patch'
+        '020-intel-seapi-fix-linking.patch'
+        '030-intel-seapi-python3-fix.patch')
 sha256sums=('SKIP'
-            '2b8b415490503e19bbd432b0dc958ca9b4ee154dcfd1e97642e3025a7d6c9d7e')
-
-[ "$CARCH" = 'i686'   ] && _architecture='32'
-[ "$CARCH" = 'x86_64' ] && _architecture='64'
+            '546bc1a2768a67f2e3db57bc8f24eae051d3b0e62f7f057155a1a10243216e0c'
+            'e34fe0b26feac0697c026b90c299170f0a992618375718001607c53e1cf3807a'
+            '36f4c7f8ef3fe4c36a597e371e023e6260a481a56900e709cd1b1d19dafada9d')
 
 prepare() {
-    cd "$_srcname"
-    
-    # change install prefix to '/usr' instead of '/usr/local'
-    patch -Np1 -i "${srcdir}/intel-seapi-git-change-install-prefix.patch"
+    patch -d IntelSEAPI -Np1 -i "${srcdir}/010-intel-seapi-git-cmake-config.patch"
+    patch -d IntelSEAPI -Np1 -i "${srcdir}/020-intel-seapi-fix-linking.patch"
+    patch -d IntelSEAPI -Np1 -i "${srcdir}/030-intel-seapi-python3-fix.patch"
 }
 
 pkgver() {
-    cd "$_srcname"
-    
-    # git, tags available
-    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//;s/,//'
+    git -C IntelSEAPI describe --long --tags --abbrev='7' | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//;s/,//'
 }
 
 build() {
-    cd "$_srcname"
+    # fix warning: "_FORTIFY_SOURCE" redefined
+    # note: upstream forces _FORTIFY_SOURCE=2
+    export CFLAGS="${CFLAGS/-Wp,-D_FORTIFY_SOURCE=?/}"
+    export CXXFLAGS="${CXXFLAGS/-Wp,-D_FORTIFY_SOURCE=?/}"
     
-    python ./buildall.py --force_bits "$_architecture"
+    export CFLAGS+=' -ffat-lto-objects'
+    export CXXFLAGS+=' -ffat-lto-objects'
+    
+    cd IntelSEAPI
+    python ./buildall.py --force_bits 64
 }
 
 package() {
-    cd "${_srcname}/build_linux/${_architecture}"
-    
-    make DESTDIR="$pkgdir" install
+    make -C IntelSEAPI/build_linux/64 DESTDIR="$pkgdir" install
     
     # library
-    mv "${pkgdir}/usr/bin/libIntelSEAPI${_architecture}.so" "${pkgdir}/usr/lib"
+    mv "${pkgdir}/usr/bin/libIntelSEAPI64.so" "${pkgdir}/usr/lib"
     
     # python
-    local _pythonver
-    _pythonver="$(python -c 'import sys; print("%s.%s" % sys.version_info[:2])')"
-    mkdir -p "${pkgdir}/usr/lib/python${_pythonver}/${pkgname%%-git}"
-    mv "$pkgdir"/usr/runtool/* "${pkgdir}/usr/lib/python${_pythonver}/${pkgname%%-git}"
+    local _sitepkgs
+    _sitepkgs="$(python -c 'import site; print(site.getsitepackages()[0])')"
+    install -d -m755 "${pkgdir}/${_sitepkgs}"
+    mv "${pkgdir}/usr/runtool" "${pkgdir}${_sitepkgs}/intel_seapi"
+cat <<__EOF__ >"${pkgdir}/usr/bin/sea_runtool"
+#!/bin/sh
+
+python "${_sitepkgs}/intel_seapi/sea_runtool.py" "$@"
+__EOF__
+    chmod a+x "${pkgdir}/usr/bin/sea_runtool"
+    ln -s sea_runtool "${pkgdir}/usr/bin/isea.sh"
     
     # cleanup
-    rm -r "${pkgdir}/usr/runtool"
-    rm    "${pkgdir}/usr/README.txt"
+    rm "${pkgdir}/usr"/{isea.sh,README.txt}
     
     # license
-    cd "${srcdir}/${_srcname}/ittnotify/src/ittnotify"
-    install -D -m644 LICENSE.BSD -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    install -D -m644 IntelSEAPI/ittnotify/src/ittnotify/LICENSE.BSD -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
