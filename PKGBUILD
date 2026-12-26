@@ -8,7 +8,7 @@
 readonly _pkgname="NostalgiaForInfinity"
 
 pkgname="python-nostalgiaforinfinity"
-pkgver="18.0.116"
+pkgver="18.1.102"
 pkgrel="1"
 pkgdesc="Trading strategy for the Freqtrade crypto bot."
 arch=("any")
@@ -17,7 +17,7 @@ license=("GPL-3.0-or-later")
 depends=("bash" "python" "python-attrs" "python-freqtrade" "python-numpy" "python-pandas" "python-pandas-ta" "python-pytest" "python-rapidjson" "python-ta-lib" "python-technical")
 checkdepends=("git" "python-pytest")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=("f4ed8163af25f146bf675ca128f9203f9b3bf41f66588a2d8d9565e0730439df4b266655eaf9ba91c5243977f8c001f8bf57a74c1db49829c523de9abece987b")
+sha512sums=("11ade91cee9a103f650c05ce6d75fab861bd44c316b055b11f054c1e44bad021cbce175ab650b39a2b56ff5cbc5a211e55793955235c96b4308d3d3ebf122e4b")
 
 check()
 {
