@@ -2,7 +2,7 @@
 
 pkgname=bicraft-bin
 _pkgname=bicraft
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
 arch=('x86_64')
@@ -43,8 +43,8 @@ license=(
   'ISC'
   # foldhash (hashbrown, read-fonts)
   'Zlib'
-  # ICU crates (idna), unicode-properties (epaint); Unicode CLDR 48
-  # locale data
+  # ICU crates (idna, BIcraft's file name checks), unicode-properties
+  # (epaint); Unicode CLDR 48 locale data
   'Unicode-3.0'
   # Mozilla's root certificates, through webpki-roots
   'CDLA-Permissive-2.0'
@@ -107,7 +107,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 # The sums match upstream's SHA256SUMS, which is not signed
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('12668526939b85aa61d3634c90df04aca3371cf02557026191cab0c4e316231e')
+sha256sums_x86_64=('b0f27926faa0a27028befb39eebbaf89a9210b3440c6a8eb85de8a2b6a381799')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x64"
