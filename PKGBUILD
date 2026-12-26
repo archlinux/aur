@@ -1,5 +1,5 @@
 pkgname=naskh
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Correct Arabic text out of PDF files, even when the file records the wrong letters'
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c3f20d073c7f6fb9449618427a8079bad7ead6477e70a842842628ec65936efb')
+sha256sums=('a4c7d6e2c861a32c0d98a0c4f84696dfc217a3a86e418d25126aacf6e0f5f8ef')
 
 prepare() {
   cd "$pkgname-$pkgver"
