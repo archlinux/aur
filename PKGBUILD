@@ -10,7 +10,7 @@
 pkgbase=intel-media-sdk-git
 pkgname=('intel-media-sdk-git' 'libmfx-git')
 pkgver=2023.2.2.r1.g7a72de33
-pkgrel=6
+pkgrel=7
 pkgdesc='Legacy API for hardware video acceleration on Intel GPUs (Broadwell to Rocket Lake) (git version)'
 arch=('x86_64')
 url='https://github.com/Intel-Media-SDK/MediaSDK/'
@@ -68,7 +68,7 @@ build() {
         -DENABLE_WAYLAND:BOOL='ON' \
         -DENABLE_X11_DRI3:BOOL='ON' \
         -DMFX_APPS_DIR='/usr/lib/mfx' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
@@ -78,11 +78,12 @@ check() {
 
 package_intel-media-sdk-git() {
     depends=(
-        'gcc-libs'
         'glibc'
         'intel-media-driver'
         'libdrm'
+        'libgcc'
         "libmfx-git=${pkgver}"
+        'libstdc++'
         'libva'
         'wayland')
     provides=('intel-media-sdk' 'vpl-runtime')
@@ -103,8 +104,9 @@ package_intel-media-sdk-git() {
 package_libmfx-git() {
     pkgdesc='Intel Media SDK dispatcher library (git version)'
     depends=(
-        'gcc-libs'
-        'glibc')
+        'glibc'
+        'libgcc'
+        'libstdc++')
     provides=('libmfx')
     conflicts=('libmfx')
     

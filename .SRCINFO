@@ -1,7 +1,7 @@
 pkgbase = intel-media-sdk-git
 	pkgdesc = Legacy API for hardware video acceleration on Intel GPUs (Broadwell to Rocket Lake) (git version)
 	pkgver = 2023.2.2.r1.g7a72de33
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/Intel-Media-SDK/MediaSDK/
 	arch = x86_64
 	license = MIT
@@ -28,11 +28,12 @@ pkgbase = intel-media-sdk-git
 	sha256sums = 4a7bab16e6d90f1f6e4a365328c0edd08dd8ea02d38687fcb0c2248bb69171d2
 
 pkgname = intel-media-sdk-git
-	depends = gcc-libs
 	depends = glibc
 	depends = intel-media-driver
 	depends = libdrm
+	depends = libgcc
 	depends = libmfx-git=2023.2.2.r1.g7a72de33
+	depends = libstdc++
 	depends = libva
 	depends = wayland
 	provides = intel-media-sdk
@@ -42,7 +43,8 @@ pkgname = intel-media-sdk-git
 
 pkgname = libmfx-git
 	pkgdesc = Intel Media SDK dispatcher library (git version)
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = libmfx
 	conflicts = libmfx
