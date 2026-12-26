@@ -5,15 +5,14 @@
 _pkgname='caelestia-cli'
 pkgname="$_pkgname-git"
 pkgver=1.1.4.r6.g1f42851
-pkgrel=1
+pkgrel=2
 pkgdesc='The official CLI for Caelestia'
 arch=('x86_64' 'aarch64')
 url='https://github.com/caelestia-dots/cli'
 license=('GPL-3.0-only')
 depends=(
     'caelestia-lib'
-    'glibc'
-    'gcc-libs'
+    'libstdc++'
 
     # Qt modules
     'qt6-base'
