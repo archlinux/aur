@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=iptv-proxy-bin
-pkgver=4.7.3
+pkgver=4.10.2
 pkgrel=1
 pkgdesc="IPTV reverse proxy for M3U/M3U8 playlists and Xtream Codes accounts"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/iptv-proxy_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/iptv-proxy_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('294ce3025fcad77703687daad569f6e4f09ddc06654a063eccb2328d36a18ac0')
-sha256sums_aarch64=('f5d1635c4c18989c4c9d0c046a76488f93ab2520baaa63197ed262a6fa83f6da')
+sha256sums_x86_64=('01a4e29e4d53c03f75f04cf1ce2e38cebe022a6e1b0acd758447d17641be5a63')
+sha256sums_aarch64=('b67fcc9667bb4899e304c714f587c533d4232f21e106135ae187baf1387ad8ab')
 
 package() {
   install -Dm755 "iptv-proxy" "${pkgdir}/usr/bin/iptv-proxy"
