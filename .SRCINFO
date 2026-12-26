@@ -1,6 +1,6 @@
 pkgbase = tsuki-bin
 	pkgdesc = Native Linux game launcher for Wine, Proton, and native titles (prebuilt binary)
-	pkgver = 0.2.4
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/muzammilshafique/tsuki
 	install = tsuki.install
@@ -27,10 +27,10 @@ pkgbase = tsuki-bin
 	provides = tsuki
 	conflicts = tsuki
 	conflicts = tsuki-git
-	noextract = tsuki-0.2.4-1-x86_64.pkg.tar.zst
+	noextract = tsuki-0.3.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source_x86_64 = tsuki-0.2.4-1-x86_64.pkg.tar.zst::https://github.com/muzammilshafique/tsuki/releases/download/v0.2.4/tsuki-0.2.4-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = c0aeb5438b983a5cefd33fbe95c340484d745a23022c71b83cd83403ec19bd29
+	source_x86_64 = tsuki-0.3.0-1-x86_64.pkg.tar.zst::https://github.com/muzammilshafique/tsuki/releases/download/v0.3.0/tsuki-0.3.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 88eb7a8cef7ad69812ac5169da7e0d12195b6a55fbe6218ce4d7098a23a161a4
 
 pkgname = tsuki-bin
