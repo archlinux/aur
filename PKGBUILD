@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 pkgname=camodet-git
 pkgver=r43.224677e
-pkgrel=20
+pkgrel=23
 epoch=
 pkgdesc="Lightweight Simple CAmera MOtion DETection application."
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends+=(git)
 depends=(
 	"pkgconf"
 	"ffmpeg"
-	"gcc-libs"
+	"libgcc"
 	"glibc"
 	"opencv"
 	"libjpeg-turbo"

@@ -1,7 +1,7 @@
 pkgbase = camodet-git
 	pkgdesc = Lightweight Simple CAmera MOtion DETection application.
 	pkgver = r43.224677e
-	pkgrel = 20
+	pkgrel = 23
 	url = https://github.com/oyzzo/camodet
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -12,7 +12,7 @@ pkgbase = camodet-git
 	makedepends = extra-cmake-modules
 	depends = pkgconf
 	depends = ffmpeg
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = opencv
 	depends = libjpeg-turbo
