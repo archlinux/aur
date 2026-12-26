@@ -1,7 +1,7 @@
 # Maintainer: Keith Vassallo <keith@vassallo.cloud>
 #
 # Template. `just aur` / `just aur-publish` render this into a real PKGBUILD,
-# substituting 0.4.0 and 188a460c0f4bddda2d85227c9619b873c3ec30b40893283bb655a4b00005884a from the published GitHub release.
+# substituting 0.4.1 and 053adc3b5a3e2b51984a7cbcf8bb50ee3c729dcef3f68c958b8c3a5ba1b1797e from the published GitHub release.
 # Edit this file, never the generated one.
 #
 # This repackages the official .deb rather than building from source, so the
@@ -12,7 +12,7 @@
 # this is arch=('any'), and why a Python upgrade cannot strand it the way an
 # installation into site-packages would.
 pkgname=digimem-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Two-way face sync between digiKam and Nextcloud Memories"
 arch=('any')
@@ -33,7 +33,7 @@ provides=("digimem=${pkgver}")
 conflicts=('digimem')
 options=('!strip' '!debug')
 source=("digimem_${pkgver}_all.deb::${url}/releases/download/v${pkgver}/digimem_${pkgver}_all.deb")
-sha256sums=('188a460c0f4bddda2d85227c9619b873c3ec30b40893283bb655a4b00005884a')
+sha256sums=('053adc3b5a3e2b51984a7cbcf8bb50ee3c729dcef3f68c958b8c3a5ba1b1797e')
 
 package() {
     # Match data.tar.* by glob so a future nfpm switching gzip for xz or zst
