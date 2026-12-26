@@ -4,12 +4,12 @@
 _name=sound-of-sorting
 pkgname="${_name}-git"
 pkgver=0.6.5.r28.5cfcaf7
-pkgrel=2
+pkgrel=3
 pkgdesc='Visualization and "Audibilization" of Sorting Algorithms'
 arch=('i686' 'x86_64')
 url="https://panthema.net/2013/sound-of-sorting/"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'wxwidgets-common' 'wxwidgets-gtk3' 'sdl2')
+depends=('glibc' 'libgcc' 'libstdc++' 'wxwidgets-common' 'wxwidgets-gtk3' 'sdl2')
 makedepends=('git')
 provides=("${_name}")
 conflicts=("${_name}")
