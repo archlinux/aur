@@ -1,0 +1,25 @@
+pkgbase = linux-trackpad-driver-app-bin
+	pkgdesc = Trackpad Studio, an optional settings app for linux-trackpad-driver — prebuilt binary
+	pkgver = 0.1.7
+	pkgrel = 1
+	url = https://github.com/aaronroquefonseca/linux-trackpad-driver
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = cairo
+	depends = gcc-libs
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = linux-trackpad-driver-bin>=0.1.7
+	depends = pango
+	provides = linux-trackpad-driver-app=0.1.7
+	conflicts = linux-trackpad-driver-app
+	options = !debug
+	source = https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v0.1.7/linux-trackpad-driver-app_0.1.7-1_amd64.deb
+	sha256sums = c5d529e8b521bdc0422d5a798dbf4d4c2072f4a3589a0b8a8b92b7e4274c873a
+
+pkgname = linux-trackpad-driver-app-bin
