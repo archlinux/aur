@@ -1,14 +1,20 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=igsc-git
-pkgver=0.2.2.r12.g90bfd55
-pkgrel=2
+pkgver=1.4.2.r0.gdbd2931
+pkgrel=1
 pkgdesc='Intel graphics system controller firmware update library (git version)'
 arch=('x86_64')
 url='https://github.com/intel/igsc/'
-license=('Apache')
-depends=('intel-metee' 'systemd-libs')
-makedepends=('git' 'cmake' 'systemd')
+license=('Apache-2.0')
+depends=(
+    'glibc'
+    'intel-metee'
+    'systemd-libs')
+makedepends=(
+    'cmake'
+    'git'
+    'systemd')
 provides=('igsc')
 conflicts=('igsc')
 source=('git+https://github.com/intel/igsc.git')
@@ -23,7 +29,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DENABLE_WERROR:BOOL='OFF' \
-        -Wno-dev
+        -Wno-author
     make -C build
 }
 
