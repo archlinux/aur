@@ -40,6 +40,7 @@ pkgbase = openmodelica-git
 	depends = qt6-webengine
 	depends = qt6-svg
 	depends = qt6-5compat
+	depends = qwt
 	provides = openmodelica
 	provides = openmodelica-omc
 	conflicts = openmodelica
