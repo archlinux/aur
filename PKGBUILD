@@ -22,9 +22,9 @@
 # installation providing them works. The dashboard itself is pure Python and
 # is tested without a GPU; no model weights are bundled.
 pkgname=project-maya-rocm-git
-_tag=v1.2.39
-pkgver=1.2.39
-pkgrel=1
+_tag=v1.2.42
+pkgver=1.2.42
+pkgrel=2
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
@@ -282,7 +282,7 @@ PY
   # System-wide launcher. The web dashboard/API can also be started directly:
   #   /opt/project-maya/.venv/bin/python /opt/project-maya/serve/server.py \
   #     --engine mock --port 8095
-  install -Dm755 "$srcdir/maya-rocm-wrapper.sh" "$pkgdir/usr/bin/project-maya"
+  install -Dm755 "$srcdir/maya-rocm-wrapper.sh" "$pkgdir/usr/bin/maya"
   install -d "$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 LICENSE.qwen4 "$pkgdir/usr/share/licenses/$pkgname/LICENSE.qwen4"
