@@ -3,14 +3,16 @@ pkgname=llama-prism-rocm-bin
 pkgver=b12397
 _commit=30256a2
 _rocmver=7.2
-pkgrel=1
+pkgrel=2
 pkgdesc="llama.cpp Prism fork - LLM inference in C/C++ (prebuilt ROCm / HIP binaries for AMD GPUs)"
 arch=('x86_64')
 url="https://github.com/PrismML-Eng/llama.cpp"
 license=('MIT')
 depends=(
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'openssl'
   'hip-runtime-amd'
   'rocblas'
