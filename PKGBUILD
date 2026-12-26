@@ -1,5 +1,5 @@
 pkgname=patchy-image-editor
-pkgver=1.61
+pkgver=1.62
 pkgrel=1
 pkgdesc="Open-source image editor focused on PSD compatibility"
 arch=('x86_64')
@@ -37,7 +37,7 @@ optdepends=(
 conflicts=('patchy-image-editor-git' 'patchy-image-editor-bin')
 options=('!debug')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('77c4b0adfcd9a0c9c833270b6bf80dfb43b04241521d7bbcd8ae2c5ec716389d')
+sha256sums=('090b5e3f62a2c455c0860b27c716edea51c7be4a0911a98a1197971da1ce5545')
 
 prepare() {
   cd "Patchy-${pkgver}"
