@@ -1,6 +1,6 @@
 pkgbase = ppd-rs
 	pkgdesc = Ultra-low-RAM standalone Rust replacement for tuned-ppd and power-profiles-daemon
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/hereparvezali/ppd-rs
 	arch = x86_64
@@ -8,7 +8,8 @@ pkgbase = ppd-rs
 	license = MIT
 	makedepends = cargo
 	depends = dbus
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	optdepends = polkit: non-root D-Bus profile switching authorization
 	optdepends = upower: real-time AC/battery D-Bus signal updates
 	provides = power-profiles-daemon
@@ -16,7 +17,7 @@ pkgbase = ppd-rs
 	conflicts = tuned-ppd
 	conflicts = tlp-pd
 	backup = etc/ppd-rs.conf
-	source = ppd-rs-0.1.1.tar.gz::https://github.com/hereparvezali/ppd-rs/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 1caa741dfba0041c9e7ee6d9f817cf19e454f4b1cf8ad70297ee808b8b258744
+	source = ppd-rs-0.1.2.tar.gz::https://github.com/hereparvezali/ppd-rs/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = a2bbbf1ede957746604cadda99861b704133b0b33d1e61362a4b9a0ff9f8c634
 
 pkgname = ppd-rs
