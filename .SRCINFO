@@ -1,0 +1,21 @@
+pkgbase = pm-bin
+	pkgdesc = Terminal password manager with TOTP, passkeys, encrypted files and optional sync
+	pkgver = 12.0.0
+	pkgrel = 1
+	url = https://github.com/apms-org/cli
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	optdepends = xclip: copy to the clipboard
+	optdepends = xdg-utils: open links and files
+	optdepends = zenity: file picker
+	optdepends = kdialog: file picker on KDE
+	conflicts = pm
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/apms-org/cli/releases/download/v12.0.0/apm-v12.0.0-linux_amd64.tar.gz
+	sha256sums_x86_64 = 1eb909cf91b668609f4cc1aae465162328d984f6727bc801a72ef145a374299a
+	source_aarch64 = https://github.com/apms-org/cli/releases/download/v12.0.0/apm-v12.0.0-linux_arm64.tar.gz
+	sha256sums_aarch64 = 4d58fcca23dbcc6906f51c5146d427799cac66564f0bd48564598712ccdeba43
+
+pkgname = pm-bin
