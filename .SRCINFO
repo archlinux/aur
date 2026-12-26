@@ -1,0 +1,35 @@
+pkgbase = luppolo
+	pkgdesc = Real-time multi-track audio looper for guitar (or any instrument), built on PipeWire/JACK
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://codeberg.org/n-malo/Luppolo
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = jack
+	makedepends = pkgconf
+	depends = alsa-lib
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libjack.so=0-64
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = pipewire-jack: recommended JACK implementation, through PipeWire
+	optdepends = jack2: standalone JACK server
+	optdepends = xdg-desktop-portal: file dialogs and desktop dark/light theme detection
+	optdepends = libx11: X11 session support
+	optdepends = libxcb: X11 session support
+	optdepends = libxi: X11 session support
+	optdepends = libxcursor: X11 session support
+	optdepends = libxkbcommon-x11: X11 keyboard support
+	optdepends = ttf-jetbrains-mono-nerd: JetBrainsMono Nerd Font for the bar/beat readout
+	optdepends = qpwgraph: patchbay to inspect and adjust the JACK connections
+	optdepends = hydrogen: drum machine Luppolo can sync to over JACK transport
+	source = luppolo-0.3.2.tar.gz::https://codeberg.org/n-malo/Luppolo/archive/v0.3.2.tar.gz
+	sha256sums = c5cb86533713fe46247a8b077ed7e7c72a8bf2729b1d452beec6c5d0f16f06ba
+
+pkgname = luppolo
