@@ -1,7 +1,7 @@
 pkgbase = adif-multitool
 	pkgdesc = Validate, modify, and convert ham radio log files with a handy command-line tool
 	pkgver = 0.1.23
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/flwyd/adif-multitool
 	arch = x86_64
 	license = Apache-2.0
