@@ -8,8 +8,8 @@ pkgname=("insv" "insv-studio")
 pkgdesc="View, cut and export Insta360 .insv 360° video"
 url="https://github.com/dimkouv/insv-studio/"
 
-pkgver=0.0.4
-pkgrel=2
+pkgver=0.0.5
+pkgrel=1
 
 arch=("x86_64" "i686")
 license=("GPL-3.0-only")
@@ -30,7 +30,9 @@ makedepends=(
 options=("!lto")
 
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=("957a7c13f44761ad9df5863a561002ba003edadb4337cad83f3dc8ee11622e13a35ae8a3c53d951b624ad1f4696f98850a657f6e6ea0ab2ba2d545f61169039e")
+b2sums=(
+    "19903a6778551f4c31735a2372dfeea4b9efac2fe0474ccf968f4811b1f5e8a4cef6b182ef8cea4530de348cab66f31d70a6123cb89e6c9cb960be58bf783158"
+)
 
 prepare() {
     cd "${srcdir}/${pkgbase}-${pkgver}/"
