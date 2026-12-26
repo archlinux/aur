@@ -2,13 +2,13 @@
 # Contributor: David Cao <dcao@protonmail.com>
 
 pkgname=timew-git
-pkgver=r3124.814956b9
+pkgver=r3406.f581936b
 pkgrel=1
 pkgdesc="A command-line time tracker (also known as timewarrior)"
 arch=('i686' 'x86_64')
 url="https://github.com/GothenburgBitFactory/timewarrior"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'git')
 optdepends=('task: Taskwarrior integration'
             'asciidoctor: Man page generation during compilation')
