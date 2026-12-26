@@ -1,6 +1,6 @@
 pkgbase = sages-bin
 	pkgdesc = Matrix chat client built with Repose
-	pkgver = 0.3.8
+	pkgver = 0.3.10
 	pkgrel = 1
 	url = https://github.com/mlm-games/sages
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = sages-bin
 	options = !strip
 	source = icon.svg::https://raw.githubusercontent.com/mlm-games/sages/main/packaging/icon.svg
 	sha256sums = SKIP
-	source_x86_64 = sages-0.3.8-x86_64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/v0.3.8/sages-0.3.8-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 4dba414101a74359e1e4643458066ac43457d5bb5318f9677bb028d5d8bb9cab
-	source_aarch64 = sages-0.3.8-aarch64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/v0.3.8/sages-0.3.8-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 30e2bc89e117a08eacba322d74cb130e1a93c2437c4fdda70b0695b8aa712ce9
+	source_x86_64 = sages-0.3.10-x86_64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/v0.3.10/sages-0.3.10-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d38dd35a3195a93ad139e3718d0eaab8d268efc211d3001e08167ad9e5210f99
+	source_aarch64 = sages-0.3.10-aarch64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/v0.3.10/sages-0.3.10-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = dedc912f4d1a7ec398ab56e7dfb2db1b7887cdcc6a19b6ce2799fd2a13c47d16
 
 pkgname = sages-bin
