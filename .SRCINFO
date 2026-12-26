@@ -1,13 +1,13 @@
 pkgbase = pupdate
 	pkgdesc = Pupdate, a thing for updating your Analogue Pocket
 	pkgver = 5.12.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://mattpannella.github.io/pupdate
 	arch = x86_64
 	license = MIT
 	makedepends = dotnet-sdk-11.0
 	depends = dotnet-runtime-11.0
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	conflicts = pupdate-bin
 	source = pupdate-5.12.2.tar.gz::https://github.com/mattpannella/pupdate/archive/refs/tags/5.12.2.tar.gz

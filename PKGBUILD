@@ -3,13 +3,13 @@
 _sdk=11.0
 pkgname=pupdate
 pkgver=5.12.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Pupdate, a thing for updating your Analogue Pocket"
 arch=('x86_64')
 url="https://mattpannella.github.io/pupdate"
 _url="https://github.com/mattpannella/pupdate"
 license=('MIT')
-depends=("dotnet-runtime-${_sdk}" 'gcc-libs' 'glibc')
+depends=("dotnet-runtime-${_sdk}" 'libgcc' 'glibc')
 makedepends=("dotnet-sdk-${_sdk}")
 conflicts=('pupdate-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${_url}/archive/refs/tags/${pkgver}.tar.gz")
