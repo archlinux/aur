@@ -2,12 +2,12 @@
 _pkgname=gotify-tray-cpp
 pkgname=${_pkgname}
 pkgver=0.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="A tray notification application for receiving messages from a Gotify server."
 arch=('x86_64')
 url='https://github.com/seird/gotify-tray-cpp'
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-websockets' 'hicolor-icon-theme' 'glibc' 'gcc-libs' 'knotifications')
+depends=('qt6-base' 'qt6-websockets' 'hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++' 'knotifications')
 makedepends=('git' 'cmake')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/seird/${_pkgname}/archive/v${pkgver}.tar.gz")
 sha256sums=('258592c8daddebb4c9150544dfd91dd4917cd7d025437e955d65ca0e13589dec')
