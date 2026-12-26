@@ -1,7 +1,7 @@
 pkgbase = pomme-rs-git
 	pkgdesc = PommeMC, a Minecraft client written in Rust and Vulkan from scratch (git version)
 	pkgver = 0.2.13.r0.g0000000
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/PommeMC/Client
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -15,7 +15,7 @@ pkgbase = pomme-rs-git
 	makedepends = vulkan-headers
 	makedepends = pkgconf
 	depends = dbus
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = systemd-libs
 	depends = vulkan-icd-loader
