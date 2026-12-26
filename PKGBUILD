@@ -2,7 +2,7 @@
 
 pkgname=comicrd-bin
 _pkgname=comicrd
-pkgver=3.0.3
+pkgver=3.0.4
 pkgrel=1
 pkgdesc="ComicRD desktop comic reader built with Rust"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('xdg-desktop-portal: choosing folders and files')
 provides=('comicrd')
 conflicts=('comicrd')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/andrizan/comicRD/releases/download/v${pkgver}/comicrd-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('7c699566778b4c83da980d4cfe23de5f3ff58eb051eac8bcc42acd6001f37934')
+sha256sums=('079a6c85e49f25e8953c6c808d723f6df70578216c121832b26f870188166d4f')
 
 package() {
   cp -R --no-preserve=ownership "${srcdir}/comicrd-${pkgver}-linux-x86_64/opt" "${pkgdir}/"
