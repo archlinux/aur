@@ -3,8 +3,8 @@
 pkgname='plugdata-bin'
 _name='plugdata'
 pkgdesc='Plugin wrapper around Pure Data with a new JUCE GUI, allowing patching in DAWs'
-pkgver=0.9.3_2
-pkgrel=4
+pkgver=0.9.4
+pkgrel=1
 groups=('lv2-plugins' 'vst3-plugins' 'clap-plugins' 'pro-audio')
 depends=('freetype2' 'libx11' 'libxrandr' 'libxext' 'libxinerama' 'libxrender' 'libxcursor' 'alsa-lib' 'curl')
 makedepends=()
@@ -19,8 +19,8 @@ source_x86_64=("$_name-$pkgver-x86_64.tar.xz::https://github.com/plugdata-team/p
 source_aarch64=("$_name-$pkgver-aarch64.tar.xz::https://github.com/plugdata-team/plugdata/releases/download/v${pkgver/_/-}/plugdata-Arch-aarch64.tar.xz")
 sha256sums=('22cdffc139b070f9c1ada241068eef8d88c5b25fc16c4a2cd67582660c98e922'
             '6e583e7cf952a3b5a587ff85567406c9f3cb0d3516494368b89bc7af6871f869')
-sha256sums_x86_64=('8d8a635f00bb1abf0b8403ec9e969e3c134317fda40a9ad0af5c1dd3fe7a8e08')
-sha256sums_aarch64=('b8d0ca7300a5aeedd01140fe42db4a0fb3d29c07cfc32bd21d4a2e38f4ce21fe')
+sha256sums_x86_64=('5619cb8e568b01512a8d0cb7b59c47c655b6f86c68736b47aef523eebf265784')
+sha256sums_aarch64=('bef5d7d580d2c0805ad67873a2d84f5e93f5519602a93cac3774086b3e51a652')
 
 package() {
     # Desktop entry & pixmaps
