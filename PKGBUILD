@@ -2,7 +2,7 @@
 
 pkgname=easyshot
 _repo=mah3uz/easyshot
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Screenshot, annotation and screen-recording app for Linux/Wayland'
 install=easyshot.install
@@ -30,7 +30,7 @@ provides=('easyshot')
 conflicts=('easyshot-bin')
 options=('!lto' '!strip' '!debug')
 source=("$pkgname-$pkgver.tar.zst::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-vendored.tar.zst")
-sha256sums=('b2a45ec87c6ef94fedbb3731b3b83dddcfacfc2b8ad770ae1f7973f1a71171b0')
+sha256sums=('a0ff25b1ecedc51b052bb5d9692c0053c15e19c16eb54f3a91e8f8fa641bc97f')
 
 _toolchain() { sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml; }
 
