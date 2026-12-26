@@ -1,6 +1,6 @@
 pkgbase = rosec-uhid-git
-	pkgdesc = Privileged broker for rosec's FIDO2/WebAuthn virtual authenticator (git)
-	pkgver = 0.2.4
+	pkgdesc = Privileged broker for the rosec FIDO2 and WebAuthn virtual authenticator
+	pkgver = 0.2.5dev4
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	install = rosec-uhid.install
@@ -16,6 +16,8 @@ pkgbase = rosec-uhid-git
 	conflicts = rosec-uhid-bin
 	options = !lto
 	source = rosec-uhid-git::git+https://github.com/jmylchreest/rosec.git
+	source = git-version-02e753e54d6c8b2fce4905083af46950d1a94aaf.sh::https://raw.githubusercontent.com/jmylchreest/gha/02e753e54d6c8b2fce4905083af46950d1a94aaf/git-version.sh
 	sha256sums = SKIP
+	sha256sums = 9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab
 
 pkgname = rosec-uhid-git

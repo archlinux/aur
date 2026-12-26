@@ -9,14 +9,13 @@
 # The broker is standalone: it does not depend on rosec at runtime (rosecd
 # connects to *it*). rosec lists this in its optdepends.
 #
-# The release workflow renders this file by substituting 0.2.4.
 # At build time, pkgver() overrides the static version with the actual
 # git-derived version.
 
 pkgname=rosec-uhid-git
-pkgver=0.2.4
+pkgver=0.2.5dev4
 pkgrel=1
-pkgdesc="Privileged broker for rosec's FIDO2/WebAuthn virtual authenticator (git)"
+pkgdesc='Privileged broker for the rosec FIDO2 and WebAuthn virtual authenticator'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/rosec"
 license=('MIT')
@@ -35,27 +34,19 @@ provides=('rosec-uhid')
 conflicts=('rosec-uhid' 'rosec-uhid-bin')
 install=rosec-uhid.install
 
-source=("rosec-uhid-git::git+https://github.com/jmylchreest/rosec.git")
-sha256sums=('SKIP')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "rosec-uhid-git::git+https://github.com/jmylchreest/rosec.git"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-    cd "${srcdir}/${pkgname}"
-    # Mirror PKGBUILD-git's version derivation.
-    local describe
-    describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' --exclude '*-*' --exclude '*+*' 2>/dev/null || true)
-    if [[ $describe =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9]+)-g([a-f0-9]+)$ ]]; then
-        local major=${BASH_REMATCH[1]}
-        local minor=${BASH_REMATCH[2]}
-        local patch=${BASH_REMATCH[3]}
-        local commits=${BASH_REMATCH[4]}
-        if (( commits == 0 )); then
-            printf '%s.%s.%s' "$major" "$minor" "$patch"
-        else
-            printf '%s.%s.%sdev%s' "$major" "$minor" "$((patch + 1))" "$commits"
-        fi
-    else
-        printf '0.0.0dev0'
-    fi
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/${pkgname}"
 }
 
 prepare() {
