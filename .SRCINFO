@@ -1,0 +1,43 @@
+pkgbase = slimevr-server-nikki-uwu
+	pkgdesc = Server for SlimeVR Full Body Tracking System
+	pkgver = 21.1.7
+	pkgrel = 5
+	url = https://github.com/nikki-uwu/SlimeVR-Server
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	makedepends = git
+	makedepends = java-runtime-headless-openjdk=17
+	makedepends = pnpm
+	makedepends = npm
+	makedepends = asar
+	makedepends = electron
+	makedepends = cmake
+	makedepends = ninja
+	depends = electron
+	depends = nodejs
+	depends = java-runtime-headless-openjdk=17
+	depends = gcc-libs
+	depends = glibc
+	depends = openvr
+	options = !lto
+	source = slimevr-server::git+https://github.com/nikki-uwu/SlimeVR-Server.git#commit=d654caadd17e1837bb03f83c7f0bb812a4a73646
+	source = flatbuffers::git+https://github.com/google/flatbuffers.git#commit=203241ed3275625c8a25c4a1e7b86e3c0289c488
+	source = openvr::git+https://github.com/ValveSoftware/openvr.git#commit=91825305130f446f82054c1ec3d416321ace0072
+	source = solarxr-protocol::git+https://github.com/SlimeVR/SolarXR-Protocol.git#commit=00c38a6dc28070b30850a89c26b17928e56245d4
+	source = slimevr-gui-bin
+	source = slimevr-server-bin
+	source = slimevr-server.service
+	source = slimevr.desktop
+	source = argv-patch.js
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+
+pkgname = slimevr-server-nikki-uwu
