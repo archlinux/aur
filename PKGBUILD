@@ -3,19 +3,21 @@
 pkgname=texturepacker-6.0.1
 _givenname=texturepacker
 pkgver=6.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Sprite sheet creator and image optimizer. This version (6.0.1) is the last to support ATF and PVR(v2) formats, as these were removed from 6.0.2 onward."
 arch=('x86_64')
 url="https://www.codeandweb.com/$_givenname"
-license=("custom:$_givenname")
+license=("LicenseRef-TexturePacker")
 install="$_givenname.install"
-depends=('shared-mime-info' 'hicolor-icon-theme' 'desktop-file-utils' 'grantlee'
-    'gcc-libs-multilib' 'qt5-svg' 'qt5-declarative' 'qt5-imageformats'
-    'qt5-quickcontrols')
-provides=('texturepacker')
-conflicts=('texturepacker')
+depends=(
+    hicolor-icon-theme
+    libgcc
+    libstdc++
+)
+provides=(texturepacker)
+conflicts=(texturepacker)
 source=("https://www.codeandweb.com/download/$_givenname/${pkgver}/TexturePacker-${pkgver}.deb")
-sha256sums=('8dc694c77e57e9b26279a4e205543143761ad4c54ec8fe7e4cdc12ee70b0c1b1')
+b2sums=('f12f36e3332c85f3a0ba5f8b2baa6cab298ceabe060ac85ae8024a6af0d0551aa7fed77a67b9bc797a73acc789b2355b618ea5e5ec1280e4a2a851ca8c46583b')
 
 build() {
     ar -x "TexturePacker-${pkgver}.deb"
@@ -31,5 +33,5 @@ package() {
     cd "${pkgdir}"/usr/lib/$_givenname/ || exit
 
     install -Dm644 "${pkgdir}/usr/share/$_givenname/documents/LicenseAgreement.txt" \
-        "${pkgdir}/usr/share/licenses/${_givenname}/LicenseAgreement.txt"
+        "${pkgdir}/usr/share/licenses/${pkgname}/LicenseAgreement.txt"
 }
