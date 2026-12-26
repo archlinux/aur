@@ -20,20 +20,18 @@ _lib64_depends=('glibc' 'libgcc' 'libstdc++' 'libx11')
 _lib32_depends=('lib32-glibc' 'lib32-gcc-libs' 'lib32-libx11')
 depends=("${_lib64_depends[@]}" "${_lib32_depends[@]}")
 optdepends=('reshade-shaders-git: collection of shaders to use with vkBasalt')
-source=("Redemp-vkBasalt::git+${url}.git")
+source=("git+${url}.git")
 b2sums=('SKIP')
 
 pkgver() {
-  cd Redemp-vkBasalt
-
   local version commit
-  version="$(git rev-list --count HEAD)"
-  commit="$(git rev-parse --short=7 HEAD)"
+  version="$(git -C vkBasalt rev-list --count HEAD)"
+  commit="$(git -C vkBasalt rev-parse --short=7 HEAD)"
   printf 'r%s.g%s\n' "${version}" "${commit}"
 }
 
 prepare() {
-  cd Redemp-vkBasalt
+  cd vkBasalt
 
   sed -i 's|/path/to/reshade-shaders|/opt/reshade|g' config/vkBasalt.conf
 }
@@ -47,7 +45,7 @@ _build_32-bit() (
   export ASFLAGS="${ASFLAGS} --32"
   export CFLAGS="${CFLAGS} -m32"
   export CXXFLAGS="${CXXFLAGS} -m32"
-  export LDFLAGS="${LDFLAGS} -m32"
+  export LDFLAGS="${LDFLAGS/-Wl,-z,rewrite-endbr/}"
   export PKG_CONFIG_PATH=/usr/lib32/pkgconfig
 
   arch-meson --libdir=lib32 build32 -D b_lto=true -D with_json=false
@@ -55,7 +53,7 @@ _build_32-bit() (
 )
 
 build() {
-  cd Redemp-vkBasalt
+  cd vkBasalt
 
   _build_64-bit
   _build_32-bit
@@ -66,7 +64,7 @@ package_vkbasalt-redemp-git() {
   provides=('vkbasalt')
   conflicts=('vkbasalt')
 
-  cd Redemp-vkBasalt
+  cd vkBasalt
 
   meson install -C build --destdir "${pkgdir}"
   install -vD -m644 config/vkBasalt.conf -T "${pkgdir}/usr/share/vkBasalt/vkBasalt.conf.example"
@@ -79,7 +77,7 @@ package_lib32-vkbasalt-redemp-git() {
   provides=('lib32-vkbasalt')
   conflicts=('lib32-vkbasalt')
 
-  cd Redemp-vkBasalt
+  cd vkBasalt
 
   meson install -C build32 --destdir "${pkgdir}"
   install -vD -t "${pkgdir}/usr/share/licenses/lib32-${pkgbase}/" -m644 LICENSE

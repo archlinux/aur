@@ -19,7 +19,7 @@ pkgbase = vkbasalt-redemp-git
 	depends = lib32-gcc-libs
 	depends = lib32-libx11
 	optdepends = reshade-shaders-git: collection of shaders to use with vkBasalt
-	source = Redemp-vkBasalt::git+https://github.com/Redemp/vkBasalt.git
+	source = git+https://github.com/Redemp/vkBasalt.git
 	b2sums = SKIP
 
 pkgname = vkbasalt-redemp-git
