@@ -1,5 +1,5 @@
 # Maintainer: MiaoZkai <a123456qwe1911@outlook.com>
-# Unofficial community build for OpenRemote 0.4.1 Linux Wayland host fixes.
+# Unofficial community build for OpenRemote 0.4.2 Linux Wayland host fixes.
 # Uses the prebuilt binary tree from the GitHub release published by MiaoZeKai.
 pkgname=openremote-wayland-fix-bin
 pkgver=0.4.2
