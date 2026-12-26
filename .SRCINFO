@@ -1,23 +1,23 @@
 pkgbase = teskatl-bin
 	pkgdesc = Follow and drive a terminal coding agent from an Android phone
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/Bornholm/teskatl
 	install = teskatl-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
-	provides = teskatl=0.2.0
+	provides = teskatl=0.2.1
 	conflicts = teskatl
 	options = !strip
 	options = !debug
-	source = https://github.com/Bornholm/teskatl/releases/download/v0.2.0/teskatl-pi_0.2.0.tar.gz
-	source = https://github.com/Bornholm/teskatl/releases/download/v0.2.0/teskatl-claude-code_0.2.0.tar.gz
-	sha256sums = 7a76a2cb57aa065d64ff150c2e9c68479b6b2d667206c2c9301f08ba83bf4650
-	sha256sums = e86069586cebc7bac639aa0e91c5b2afa288d1730b1c8a81f6a1b87336f3e22e
-	source_x86_64 = https://github.com/Bornholm/teskatl/releases/download/v0.2.0/teskatl_0.2.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = f325714c597c030b5ca57c2b1ac0539a0a4630dd1754f383bf9479282fda3af6
-	source_aarch64 = https://github.com/Bornholm/teskatl/releases/download/v0.2.0/teskatl_0.2.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e067558877d8846550ef4860f8110976359e2c8f0ef2ba15d617f171c47873f0
+	source = https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl-pi_0.2.1.tar.gz
+	source = https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl-claude-code_0.2.1.tar.gz
+	sha256sums = e54e6cbc3df472ac65f23d9b1b7b91139552dda14aa8847e9105285633233a3c
+	sha256sums = 5dedb71f6ee7a48871d6d09bee66c2ccdd1a8265a543aae9bd520c2452ae25e6
+	source_x86_64 = https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl_0.2.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = ab0087c215c24f9af07a7c69db7ff655f14eab0dbd9ea2af6659cdb792bbb893
+	source_aarch64 = https://github.com/Bornholm/teskatl/releases/download/v0.2.1/teskatl_0.2.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4042bbe1d2e7d4a4899cef7945f3b54f68557d7e66bd4a44ec5ca48e6d899ba3
 
 pkgname = teskatl-bin
