@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=pickr-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Fast color picker for Hyprland (prebuilt)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('pickr')
 options=('!strip' '!debug')
 _dir="pickr-$pkgver-x86_64-linux"
 source=("$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('fe0ed37edfdc8da81d9730dc30762a2b3ffff2b54b9f2970425c6ae090ce3b5a')
+sha256sums=('cba6c60eb51e0021137e6ebb88e04fe962e79bf29ff0a98a5865eac5bb690cdb')
 
 package() {
   cd "$_dir"
