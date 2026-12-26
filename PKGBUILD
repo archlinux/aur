@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=pi-bin
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI (pi-mono)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("pi-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://github.com/eare
 source_aarch64=("pi-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://github.com/earendil-works/pi/releases/download/v${pkgver}/pi-linux-arm64.tar.gz")
 
 sha256sums=('4780a6e9d4b2213784027092b8f305d49059728495fab1ddb93f3c6fb8b283c7')
-sha256sums_x86_64=('347e2f9f2a33eca08b60587e227ea9262772bf1f344708a9b7fc31f7d2bcb6ba')
-sha256sums_aarch64=('d13dfb0ea87bbac2b740b7a290e44aeded314aef8376a709cb01254528186ca9')
+sha256sums_x86_64=('993e539ef8b49a0b90e6ea2bf343521af1f340917e4bbeef66c30b71711a0966')
+sha256sums_aarch64=('5c3c02ebf6df79153b7dba9642b57f42868e00bc6439f43c258b80bb6ac270b7')
 
 package() {
     install -d "${pkgdir}/usr/lib/pi" "${pkgdir}/usr/bin"
