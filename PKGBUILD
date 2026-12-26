@@ -17,7 +17,7 @@
 pkgname=engine-rocm-git
 _commit=c3d052c4d23fcd0136dba13516b567edbdd2fc8b
 pkgver=1.7.121.r68.gc3d052c
-pkgrel=1
+pkgrel=2
 pkgdesc='Hanzo AI engine — native multimodal LLM inference server (ROCm/HIP, gfx90a build)'
 arch=('x86_64')
 url='https://github.com/hanzoai/engine'
@@ -30,7 +30,8 @@ depends=(
   'hipblas'
   'rocrand'
   # Standard system libs the Rust binary links against.
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glibc'
 )
 makedepends=(
