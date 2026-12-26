@@ -2,12 +2,12 @@
 # shellcheck disable=SC2034,SC2148,SC2154,SC2164
 pkgname=sacad
 pkgver=3.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Smart Automatic Cover Art Downloader'
 arch=('x86_64')
 url="https://github.com/desbma/${pkgname}"
 license=('MPL2')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo' 'ffmpeg')
 options=(!lto)  # causes issues, fat lto is already enabled for the release profile in Cargo.toml anyway
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/desbma/${pkgname}/archive/${pkgver}.tar.gz")

@@ -1,13 +1,13 @@
 pkgbase = sacad
 	pkgdesc = Smart Automatic Cover Art Downloader
 	pkgver = 3.0.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/sacad
 	arch = x86_64
 	license = MPL2
 	makedepends = cargo
 	makedepends = ffmpeg
-	depends = gcc-libs
+	depends = libgcc
 	options = !lto
 	source = sacad-3.0.6.tar.gz::https://github.com/desbma/sacad/archive/3.0.6.tar.gz
 	sha512sums = cae5eafad96123885510832e3b383f32411f9cd3e21b12c3c339aed6654937bc3aac64ca7cfd1d2b2e8b7803d8283a518062477bf1eb2d7d219e65800ad51068
