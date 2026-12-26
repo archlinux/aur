@@ -1,14 +1,21 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-media-driver-git
-pkgver=2025.1.4.r25.g187a0c7d0
+pkgver=2026.4.5.r4.g8d86c52ce
 pkgrel=1
 pkgdesc='Intel Media Driver for VAAPI — Broadwell+ iGPUs (git version)'
 arch=('x86_64')
 url='https://github.com/intel/media-driver/'
 license=('MIT' 'BSD-3-Clause')
-depends=('gcc-libs' 'glibc' 'intel-gmmlib-git' 'libva-git')
-makedepends=('cmake' 'git')
+depends=(
+    'glibc'
+    'intel-gmmlib-git'
+    'libgcc'
+    'libstdc++'
+    'libva-git')
+makedepends=(
+    'cmake'
+    'git')
 provides=('intel-media-driver')
 conflicts=('intel-media-driver')
 source=('git+https://github.com/intel/media-driver.git')
@@ -22,10 +29,10 @@ build() {
     cmake -B build -S media-driver \
         -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
-        -DCMAKE_POLICY_VERSION_MINIMUM:STRING="3.5.0" \
+        -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5.0' \
         -DINSTALL_DRIVER_SYSCONF:BOOL='OFF' \
-        -DMEDIA_BUILD_FATAL_WARNINGS='OFF' \
-        -Wno-dev
+        -DMEDIA_BUILD_FATAL_WARNINGS:BOOL='OFF' \
+        -Wno-author
     cmake --build build
 }
 
