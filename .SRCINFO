@@ -1,6 +1,6 @@
 pkgbase = topf
 	pkgdesc = Talos orchestrator by PostFinance
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/postfinance/topf
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = topf
 	makedepends = go
 	provides = topf
 	conflicts = topf
-	source = topf-0.6.2.tar.gz::https://github.com/postfinance/topf/archive/refs/tags/v0.6.2.tar.gz
-	sha256sums = 4149367a433eb9cd11583a421c72ed034eaacf2d487949123f2e8b0069a4c792
+	source = topf-0.7.0.tar.gz::https://github.com/postfinance/topf/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = b3213d7a3d40bc1ba8e16beaf6b8fe0a21364c3962b9d03475956ab9bf12b569
 
 pkgname = topf
