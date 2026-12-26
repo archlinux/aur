@@ -2,12 +2,12 @@
 pkgname=rnp
 pkgdesc='High performance C++ OpenPGP library derived from NetPGP'
 pkgver=0.18.1
-pkgrel=2
+pkgrel=3
 url=https://github.com/rnpgp/rnp
 license=('BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT')
 arch=(i686 x86_64)
 makedepends=(cmake pkgconf asciidoctor)
-depends=(botan bzip2 gcc-libs glibc json-c zlib)
+depends=(botan bzip2 libgcc glibc json-c zlib)
 source=("$url/releases/download/v$pkgver/rnp-v$pkgver.tar.gz"
         fix-cstring-include-ba8df120afc88b9530df3a1c6a249032932466c7.patch)
 b2sums=('806e421e204f5b635c870a3a9bed2006a05181eb7134b636be0aa31813d73bdf90dba1980264bffa754b7656437982d197522c0bf7684830aa1776977fdfe195'
