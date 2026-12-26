@@ -1,0 +1,19 @@
+#!/bin/sh
+# Launcher for jzIntvImGui: the app uses the current folder for its resources,
+# saves and configuration, so it runs from a per-user data folder.
+
+set -e
+
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/jzintvimgui"
+app_dir="/usr/lib/jzintvimgui"
+
+mkdir -p "$data_dir/resources"
+cp -an "$app_dir/resources/." "$data_dir/resources/"
+cp -an "$app_dir/jzIntvImGui.default.ini" "$data_dir/jzIntvImGui.default.ini"
+
+mkdir -p "$data_dir/resources/Saves" \
+         "$data_dir/resources/Jlp" \
+         "$data_dir/resources/Images/Screenshots"
+
+cd "$data_dir"
+exec "$app_dir/jzIntvImGui" "$@"
