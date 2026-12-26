@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SixNG
+Comment=Browse and extract assets from your own GTA VI install
+Exec=sixng-gui
+Icon=sixng
+Terminal=false
+Categories=Graphics;Utility;
