@@ -1,5 +1,5 @@
 pkgbase = sixng-bin
-	pkgdesc = Asset extractor for your own GTA VI install (Xbox Series, RPF9): CLI and desktop app
+	pkgdesc = Asset extractor for Grand Theft Auto VI RPF9 archives
 	pkgver = 0.55.3
 	pkgrel = 1
 	url = https://github.com/holdmysocks/SixNG
