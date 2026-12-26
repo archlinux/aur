@@ -3,7 +3,7 @@
 _name=partialZipBrowser
 _pkgname=${_name,,}
 pkgname=$_pkgname-git
-pkgver=44.r0.g1a4bf6a
+pkgver=48.r0.g611a3df
 pkgrel=2
 pkgdesc='Commandline tool for browsing and downloading files from zip files on remote webserver - git version'
 arch=('x86_64')
@@ -11,7 +11,7 @@ url="https://github.com/tihmstar/$_name"
 license=('LGPL-3.0-only')
 # libfragmentzip's .pc file causes this to link to its dependencies (curl and zlib)
 # depend on curl since it's actually needed but skip zlib
-depends=('curl' 'libfragmentzip')
+depends=('curl' 'libfragmentzip' 'libstdc++')
 makedepends=('git')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
