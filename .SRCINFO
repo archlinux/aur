@@ -1,6 +1,6 @@
 pkgbase = margo-git
 	pkgdesc = Rust/Smithay Wayland tiling compositor with a first-party GTK4 desktop shell (mshell)
-	pkgver = r3328.b7314b10
+	pkgver = r3340.f8fc8321
 	pkgrel = 1
 	url = https://github.com/kenanpelit/margo
 	install = margo-git.install
@@ -122,10 +122,10 @@ pkgbase = margo-git
 	optdepends = cliphist: mtm clip's clipboard-history backend
 	optdepends = gst-libav: mtune playback of AAC / M4A / ALAC / WMA and other ffmpeg-only codecs
 	optdepends = gst-plugins-bad: mtune playback of extra containers / codecs (M4A via faad, etc.) and HLS radio streams
-	provides = margo=r3328.b7314b10
+	provides = margo=r3340.f8fc8321
 	provides = wayland-compositor
-	provides = mshell=r3328.b7314b10
-	provides = margo-mshell-git=r3328.b7314b10
+	provides = mshell=r3340.f8fc8321
+	provides = margo-mshell-git=r3340.f8fc8321
 	conflicts = margo
 	conflicts = margo-mshell-git
 	conflicts = mshell
