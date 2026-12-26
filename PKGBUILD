@@ -5,12 +5,12 @@ _name="fastuuid"
 # fastuuid publishes wheels per Python version, not abi3
 _py=cp314
 pkgver=0.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python bindings to Rust's UUID library (prebuilt wheel)"
 arch=("x86_64" "aarch64")
 url="https://github.com/fastuuid/fastuuid"
 license=("BSD-3-Clause")
-depends=("gcc-libs" "glibc" "python>=3.14" "python<3.15")
+depends=("libgcc" "glibc" "python>=3.14" "python<3.15")
 makedepends=("python-installer")
 provides=("python-$_name=$pkgver")
 conflicts=("python-$_name")
