@@ -1,8 +1,8 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=deckcraft-bin
 _pkgname=deckcraft
-pkgver=0.20.0
-pkgrel=2
+pkgver=0.21.0
+pkgrel=1
 pkgdesc="Open-source native presentation app, PowerPoint alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/storytold/deckcraft"
@@ -28,8 +28,8 @@ source=("epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epa
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8')
-sha256sums_aarch64=('f0a66c96490484d99cdcd1c2079ee378551e45171f12e1e54beb3b8387b8fea4')
+sha256sums_x86_64=('d2a1687892d614aa22e727b9b90d459ce563fc2709c7a3f47462cf70e164a65e')
+sha256sums_aarch64=('3dd23f9e44a1aa2e45976d81ad7e3b2ef3ce1aff6f7a6984ee101d2adf668ab5')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"

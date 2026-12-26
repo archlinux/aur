@@ -1,7 +1,7 @@
 pkgbase = deckcraft-bin
 	pkgdesc = Open-source native presentation app, PowerPoint alternative (prebuilt binary)
-	pkgver = 0.20.0
-	pkgrel = 2
+	pkgver = 0.21.0
+	pkgrel = 1
 	url = https://github.com/storytold/deckcraft
 	arch = x86_64
 	arch = aarch64
@@ -32,15 +32,15 @@ pkgbase = deckcraft-bin
 	optdepends = xdg-utils: open links with xdg-open
 	optdepends = pipewire-alsa: sound through PipeWire
 	optdepends = pulseaudio-alsa: sound through PulseAudio
-	provides = deckcraft=0.20.0
+	provides = deckcraft=0.21.0
 	conflicts = deckcraft
 	options = !strip
 	options = !debug
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
-	source_x86_64 = deckcraft-0.20.0-linux-x86_64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8
-	source_aarch64 = deckcraft-0.20.0-linux-aarch64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = f0a66c96490484d99cdcd1c2079ee378551e45171f12e1e54beb3b8387b8fea4
+	source_x86_64 = deckcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = d2a1687892d614aa22e727b9b90d459ce563fc2709c7a3f47462cf70e164a65e
+	source_aarch64 = deckcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 3dd23f9e44a1aa2e45976d81ad7e3b2ef3ce1aff6f7a6984ee101d2adf668ab5
 
 pkgname = deckcraft-bin
