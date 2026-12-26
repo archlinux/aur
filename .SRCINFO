@@ -1,6 +1,6 @@
 pkgbase = moonshine-bin
 	pkgdesc = Streaming server for Moonlight clients, written in Rust.
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/hgaiser/moonshine
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = moonshine-bin
 	depends = xorg-xwayland
 	provides = moonshine
 	conflicts = moonshine
-	source = https://github.com/hgaiser/moonshine/releases/download/v0.23.0/moonshine-v0.23.0-linux-amd64.tar.zst
+	source = https://github.com/hgaiser/moonshine/releases/download/v0.24.0/moonshine-v0.24.0-linux-amd64.tar.zst
 	source = ferriscope-0.6.3.tar.gz::https://github.com/hgaiser/ferriscope/archive/refs/tags/v0.6.3.tar.gz
-	sha256sums = 7e677136f3ef0504cca73f8ad066985dd518d37c6bfe5ed66ef9b07534539391
+	sha256sums = 655a42149909ce7966546eeac024a49f2f6bea81f5b8a0e68bdbfd26ceabc188
 	sha256sums = 13bf0b6d92aece8b5a6e22e46ee07bc8b488b0640a02f905b58d7119392aef8d
 
 pkgname = moonshine-bin
