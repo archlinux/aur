@@ -3,7 +3,7 @@
 
 _pkgname=zinc
 pkgname=zinc-term
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A terminal emulator written in Zig'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ makedepends=(
 )
 conflicts=('zinc-term-git')
 source=("https://github.com/Mvkweb/zinc/releases/download/v$pkgver/zinc-v$pkgver.tar.gz")
-sha256sums=('325bdd0bfb73ddf9cbf235ade80b46caa60eb7ab312989816c250ca8bdc4383c')
+sha256sums=('665d1d1d4cb6a96a8e5ccbf2d1b1d9d692e29aabb213992e1497b4f7ac241c03')
 
 build() {
 	cd "$srcdir/$_pkgname-v$pkgver"

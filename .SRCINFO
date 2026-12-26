@@ -1,6 +1,6 @@
 pkgbase = zinc-term
 	pkgdesc = A terminal emulator written in Zig
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Mvkweb/zinc
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = zinc-term
 	depends = fontconfig
 	depends = hicolor-icon-theme
 	conflicts = zinc-term-git
-	source = https://github.com/Mvkweb/zinc/releases/download/v0.2.1/zinc-v0.2.1.tar.gz
-	sha256sums = 325bdd0bfb73ddf9cbf235ade80b46caa60eb7ab312989816c250ca8bdc4383c
+	source = https://github.com/Mvkweb/zinc/releases/download/v0.3.0/zinc-v0.3.0.tar.gz
+	sha256sums = 665d1d1d4cb6a96a8e5ccbf2d1b1d9d692e29aabb213992e1497b4f7ac241c03
 
 pkgname = zinc-term
