@@ -2,14 +2,14 @@
 # Contributor: Bin Jin <bjin@protonmail.com>
 pkgname=omp-bun
 pkgver=19.8.14
-pkgrel=1
+pkgrel=2
 pkgdesc="oh-my-pi (omp): AI Coding agent for the terminal (built with system bun)"
 arch=('x86_64')
 url="https://omp.sh/"
 license=('MIT')
 provides=('omp' 'oh-my-pi' 'oh-my-pi-git')
 conflicts=('omp' 'oh-my-pi' 'oh-my-pi-git')
-depends=('bun' 'gcc-libs' 'glibc')
+depends=('bun' 'glibc' 'icu')
 makedepends=('rustup' 'cmake' 'make' 'ninja')
 optdepends=(
     'alsa-lib: ALSA fallback for live voice, STT, and TTS'
