@@ -1,8 +1,8 @@
 pkgbase = donacord-gui-git
 	pkgdesc = The most feature rich Discord/Fluxer/Spacebar TUI client. Windowed 'GUI' version using GTK3.
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
-	url = https://github.com/sparklost/donacord
+	url = https://github.com/donacord/donacord
 	arch = any
 	license = LicenseRef-SparkLost
 	makedepends = python>=3.12
@@ -21,7 +21,7 @@ pkgbase = donacord-gui-git
 	provides = donacord
 	conflicts = donacord
 	options = !strip
-	source = git+https://github.com/sparklost/donacord.git
+	source = git+https://github.com/donacord/donacord.git
 	sha256sums = SKIP
 
 pkgname = donacord-gui-git
