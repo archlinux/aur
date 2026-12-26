@@ -1,0 +1,18 @@
+pkgbase = python-protobuf-distutils
+	pkgdesc = Distutils extension generating Python protobuf code with protoc
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/protocolbuffers/protobuf
+	arch = any
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	depends = python-setuptools
+	source = protobuf_distutils-1.0.tar.gz::https://files.pythonhosted.org/packages/source/p/protobuf-distutils/protobuf_distutils-1.0.tar.gz
+	source = protobuf-LICENSE::https://raw.githubusercontent.com/protocolbuffers/protobuf/v3.13.0/LICENSE
+	sha256sums = 261f85fe785437be76955306b3a59434851bc18ba3acb71eed86374d0c969ae2
+	sha256sums = 6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d
+
+pkgname = python-protobuf-distutils
