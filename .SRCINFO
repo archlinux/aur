@@ -1,0 +1,25 @@
+pkgbase = dmenu-arabic-git
+	pkgdesc = dmenu that shows Arabic joined and in order, and finds a word however it was written
+	pkgver = 5.4.r638.g3cce8e6
+	pkgrel = 1
+	url = https://github.com/bilarabiya/dmenu-arabic
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	depends = fontconfig
+	depends = freetype2
+	depends = fribidi
+	depends = glibc
+	depends = harfbuzz
+	depends = libx11
+	depends = libxft
+	depends = libxinerama
+	depends = sh
+	optdepends = ttf-dejavu: a font with Arabic letters
+	provides = dmenu
+	conflicts = dmenu
+	source = dmenu-arabic-git::git+https://github.com/bilarabiya/dmenu-arabic.git
+	sha256sums = SKIP
+
+pkgname = dmenu-arabic-git
