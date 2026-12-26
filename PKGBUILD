@@ -11,8 +11,8 @@
 pkgname=strata-rocm-gfx90a-git
 _engine_commit=3142b66b96e9c0e775e30f620b11b191a1427c2a
 _patch_commit=255163519413a29ca7a4f372d71e5112e490adef
-pkgver=0.2.17.r3.3142b66b9
-pkgrel=2
+pkgver=0.2.17.r3.3142b66b96
+pkgrel=1
 pkgdesc='Strata inference engine (OpenAI/Anthropic-compatible API), experimental gfx90a (MI210) HIP build'
 arch=('x86_64')
 url='https://github.com/wujian47/strata-gfx90a'
@@ -25,7 +25,8 @@ depends=(
   'rocm-hip-runtime'
   'hipblas'
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
 )
 makedepends=('cmake' 'ninja' 'git' 'patchelf')
 source=(
