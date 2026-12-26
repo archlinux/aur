@@ -1,13 +1,16 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=thunar-smart-actions-git
-pkgver=r12.ef9b9d3
+pkgver=r14.37a64ea
 pkgrel=1
-pkgdesc="Thunar plugin that adds your own scripts to the context menu and only shows them when they are useful"
+pkgdesc="Context-aware Thunar actions for clipboard images, symlinks, file conversion and custom scripts"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SHORiN-KiWATA/thunar-smart-actions"
 license=('GPL-3.0-or-later')
 
-depends=('thunar' 'gtk3' 'glib2' 'glibc')
+depends=('thunar' 'gtk3' 'glib2' 'glibc' 'bash' 'coreutils' 'python-pillow' 'wl-clipboard' 'librsvg' 'xxhash' 'imagemagick' 'libnotify')
+optdepends=('foot: Terminal and media actions' 'kitty: Terminal and media actions' 'xdg-terminal-exec: Alternative terminal launcher'
+            'shorin-contrib-git: Video, media information and ownership tools'
+            'ffmpeg: Media processing' 'polkit: Ownership prompt' 'code: Open folders in VS Code')
 makedepends=('git')
 provides=('thunar-smart-actions')
 conflicts=('thunar-smart-actions')
@@ -23,6 +26,11 @@ pkgver() {
 
 build() {
     make -C "$srcdir/thunar-smart-actions"
+}
+
+check() {
+    cd "$srcdir/thunar-smart-actions"
+    python -B -m unittest test_paste
 }
 
 package() {
