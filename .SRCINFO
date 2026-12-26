@@ -1,6 +1,6 @@
 pkgbase = zluda-preview-bin
 	pkgdesc = CUDA on AMD GPUs (pre-release ZLUDA binary).
-	pkgver = 7.preview.25
+	pkgver = 7.preview.27
 	pkgrel = 1
 	url = https://github.com/vosen/ZLUDA
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = zluda-preview-bin
 	conflicts = nvidia-utils
 	options = !strip
 	options = !debug
-	source = zluda-linux-e9959efe.tar.gz::https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-linux-e9959efe.tar.gz
-	source = LICENSE-MIT::https://raw.githubusercontent.com/vosen/ZLUDA/v7-preview.25/LICENSE-MIT
-	sha256sums = dfa450736c64dd67d15c0b1d6cac4c293e80b6eb673789a0716c8bc8cd565c12
+	source = zluda-linux-9a951904.tar.gz::https://github.com/vosen/ZLUDA/releases/download/v7-preview.27/zluda-linux-9a951904.tar.gz
+	source = LICENSE-MIT::https://raw.githubusercontent.com/vosen/ZLUDA/v7-preview.27/LICENSE-MIT
+	sha256sums = 6a787c852dc7f9d51a1b6818c423efb565e0e5cd0e59afb437d228799ad135e1
 	sha256sums = 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
 
 pkgname = zluda-preview-bin
