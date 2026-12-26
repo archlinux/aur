@@ -6,7 +6,7 @@
 # checkout instead.
 
 pkgname=hauler
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see
 # Rust links its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b5a6616c9f673433ad9a722c89caf675597955c1fe16f37f92125eb559ac3033')
+sha256sums=('4077e8a6674e823c0893d64daa5e2095b7ee0d7ab49cc2b82d2c1c24e6984e7b')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
