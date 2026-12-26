@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go>=1.26.10')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ad28b2f22fe08481b9074192e8d24cd9a6f6833f7060e5352a4a1ad61a0044cf')
+sha256sums=('f2fc66bfa0dd7d2a6aa09a1b4932f2f87eaaacdf7025389220cf76969a47617e')
 
 build() {
   cd "${pkgname}-${pkgver}"
