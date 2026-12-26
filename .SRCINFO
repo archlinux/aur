@@ -1,6 +1,6 @@
 pkgbase = video-converter-daemon-bin
 	pkgdesc = Watch a folder and convert new videos to AV1
-	pkgver = 0.0.4
+	pkgver = 0.0.5
 	pkgrel = 1
 	url = https://github.com/rubengees/video-converter-daemon
 	install = video-converter-daemon.install
@@ -9,7 +9,7 @@ pkgbase = video-converter-daemon-bin
 	depends = ffmpeg
 	provides = video-converter-daemon
 	conflicts = video-converter-daemon
-	source = https://github.com/rubengees/video-converter-daemon/releases/download/0.0.4/video-converter-daemon-0.0.4-x86_64.tar.gz
-	sha256sums = b890f92d138a27afe0c9367c3469b3285419f7499714f599a787a6ccc8d58aac
+	source = https://github.com/rubengees/video-converter-daemon/releases/download/0.0.5/video-converter-daemon-0.0.5-x86_64.tar.gz
+	sha256sums = 40117ce7c06b5435cc5cfbe595f92c2769d01275d3b509bc25115902e9143e37
 
 pkgname = video-converter-daemon-bin
