@@ -13,7 +13,7 @@ url="https://qtractor.org/"
 license=('GPL2')
 groups=('pro-audio')
 depends=(glibc libgcc libstdc++ hicolor-icon-theme libmad libxcb qt6-base qt6-svg zlib)
-makedepends=(alsa-lib aubio clap cmake dssi git jack ladspa liblo libogg libsamplerate
+makedepends=(alsa-lib clap cmake dssi git jack ladspa liblo libogg libsamplerate
 libsndfile libvorbis lilv lv2 qt6-tools rubberband suil)
 optdepends=(
   'new-session-manager: for session management'
@@ -56,7 +56,7 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr \
 }
 
 package() {
-  depends+=(libasound.so libaubio.so libjack.so liblilv-0.so liblo.so libogg.so
+  depends+=(libasound.so libjack.so liblilv-0.so liblo.so libogg.so
   librubberband.so libsamplerate.so libsndfile.so libvorbisenc.so
   libvorbisfile.so libvorbis.so )
 
