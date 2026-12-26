@@ -1,6 +1,6 @@
 # Maintainer: araaha <ara.ahady@gmail.com>
 pkgname=warpr
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Keyboard pointer control for wlroots Wayland compositors, after warpd'
 arch=(x86_64 aarch64)
@@ -12,7 +12,7 @@ optdepends=('wl-clipboard: copy a picked colour'
             'libnotify: announce a screenshot or a picked colour')
 conflicts=(warpr-bin)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8d4bb258289475dd8fe22040c0460f41eb72e1bcf0a60d3338ad0f7011da9471')
+sha256sums=('7270b691a5eeb84e552889a8550930fa9521862bc50af434c4ada08682eb79a2')
 
 prepare() {
   cd "$pkgname-$pkgver"
