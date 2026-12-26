@@ -1,6 +1,6 @@
 pkgbase = speshell-bin
 	pkgdesc = A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes
-	pkgver = r106.gbb2a4a4
+	pkgver = r107.g5b2881b
 	pkgrel = 1
 	url = https://github.com/vcoscrato/speshell
 	arch = x86_64
@@ -45,13 +45,13 @@ pkgbase = speshell-bin
 	optdepends = tesseract: copy text tool (with a tesseract-data package per language)
 	optdepends = wf-recorder: record tool
 	optdepends = onnxruntime-cpu: local Parakeet dictation on CPU
-	optdepends = wtype: pasting from the clipboard history, and typing dictations in terminals
+	optdepends = wtype: pasting copies and dictations into apps, outside Hyprland
 	optdepends = zbar: scan code tool
 	provides = speshell
 	conflicts = speshell
 	options = !strip
 	options = !debug
-	source = https://github.com/vcoscrato/speshell/releases/download/r106.gbb2a4a4/speshell-r106.gbb2a4a4-x86_64.tar.zst
-	sha256sums = 9c3062eb5ae558f404b58b63f8b5e45f643cbfc8253b1082cee9d7805f113c5f
+	source = https://github.com/vcoscrato/speshell/releases/download/r107.g5b2881b/speshell-r107.g5b2881b-x86_64.tar.zst
+	sha256sums = ddf664ce5921a3f4754cff67c5bbae412e210fc9de64286e67dce40ebcffaae1
 
 pkgname = speshell-bin
