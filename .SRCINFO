@@ -1,14 +1,15 @@
 pkgbase = appattic
 	pkgdesc = Leftovers, stale apps, unused packages, and disk usage (command line)
 	pkgver = 3.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/maci0/appattic
 	arch = x86_64
 	license = LicenseRef-proprietary
 	makedepends = ncurses
 	makedepends = patchelf
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = curl
 	depends = libxml2
 	source = appattic-3.9.0.tar.gz::https://github.com/maci0/appattic/archive/refs/tags/v3.9.0.tar.gz

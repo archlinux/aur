@@ -1,12 +1,12 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic
 pkgver=3.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage (command line)"
 arch=('x86_64')
 url="https://github.com/maci0/appattic"
 license=('LicenseRef-proprietary')
-depends=('glibc' 'gcc-libs' 'curl' 'libxml2')
+depends=('glibc' 'libgcc' 'libstdc++' 'curl' 'libxml2')
 makedepends=('ncurses' 'patchelf')
 source=(
   "appattic-${pkgver}.tar.gz::https://github.com/maci0/appattic/archive/refs/tags/v${pkgver}.tar.gz"
