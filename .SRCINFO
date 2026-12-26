@@ -1,6 +1,6 @@
 pkgbase = pi-bolt-avx2-bin
 	pkgdesc = Pi coding agent compiled ahead of time to native code (prebuilt binary, x86-64 with AVX2)
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://github.com/opensec-git/Pi-Bolt
 	install = pi-bolt-avx2-bin.install
@@ -14,7 +14,7 @@ pkgbase = pi-bolt-avx2-bin
 	conflicts = pi-bolt-avx2-bin-release-git
 	options = !strip
 	options = !debug
-	source_x86_64 = pi-bolt-linux-x64-1.7.2.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.2/pi-bolt-linux-x64.tar.xz
-	sha256sums_x86_64 = 4582e2b63c208a643dbb939e996bd685f1ec65ee9c6c1e49c5e9c065746d23da
+	source_x86_64 = pi-bolt-linux-x64-1.7.3.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.3/pi-bolt-linux-x64.tar.xz
+	sha256sums_x86_64 = 221176c6ed7cce2139d49800519b1b98db1227202d6d6313e37e0d2cba4d0ee5
 
 pkgname = pi-bolt-avx2-bin
