@@ -2,11 +2,12 @@
 pkgname=markra
 _pkgname=Markra
 pkgver=2.14.15
-pkgrel=1
+pkgrel=2
 pkgdesc="A WYSIWYG Markdown editor with native AI."
 arch=('x86_64' 'aarch64')
 url="https://github.com/murongg/markra"
 license=('AGPL-3.0')
+depends=('cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libgcc' 'libsoup3' 'webkit2gtk-4.1')
 conflicts=('markra-bin')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_x64.rpm")
