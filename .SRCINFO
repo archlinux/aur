@@ -1,12 +1,12 @@
 pkgbase = tuc-bin
 	pkgdesc = A more powerful alternative to cut, when cut doesn't cut it (pre-compiled)
 	pkgver = 1.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/riquito/tuc
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = tuc
 	conflicts = tuc
 	source = tuc-1.3.0::https://github.com/riquito/tuc/releases/download/v1.3.0/tuc-ubuntu-amd64

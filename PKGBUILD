@@ -1,16 +1,20 @@
+# shellcheck shell=bash
 # -*- mode: sh -*-
 
 # Maintainer: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
 
 _pkgname='tuc'
 pkgname="$_pkgname-bin"
-pkgver=1.3.0
-pkgrel=1
 pkgdesc="A more powerful alternative to cut, when cut doesn't cut it (pre-compiled)"
-arch=('x86_64')
+pkgver=1.3.0
+pkgrel=2
 url='https://github.com/riquito/tuc'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc')
+provides=("$_pkgname")
+conflicts=("${provides[@]}")
 _rawurl='https://github.com/riquito/tuc/raw/master'
-license=('GPL-3.0-or-later')  # SPDX-License-Identifier: GPL-3.0-or-later
 source=(
   "tuc-$pkgver::$url/releases/download/v$pkgver/tuc-ubuntu-amd64"
   "CHANGELOG-$pkgver.md::$_rawurl/CHANGELOG.md"
@@ -18,20 +22,17 @@ source=(
   "tuc-$pkgver.1::$_rawurl/doc/tuc.1"
 )
 _skip=('SKIP' 'SKIP' 'SKIP')
-depends=('gcc-libs' 'glibc')
-provides=("$_pkgname")
-conflicts=("${provides[@]}")
 
 package() {
   cd "$srcdir"
 
-  install -vDm0755 "tuc-$pkgver" "$pkgdir/usr/bin/tuc"
+  install -Dm0755 "tuc-$pkgver" "$pkgdir/usr/bin/tuc"
 
   for _mdname in CHANGELOG README; do
-    install -vDm0644 "$_mdname-$pkgver.md" "$pkgdir/usr/share/doc/$pkgname/$_mdname.md"
+    install -Dm0644 "$_mdname-$pkgver.md" "$pkgdir/usr/share/doc/$pkgname/$_mdname.md"
   done
 
-  install -vDm0644 "tuc-$pkgver.1" "$pkgdir/usr/share/man/man1/tuc.1"
+  install -Dm0644 "tuc-$pkgver.1" "$pkgdir/usr/share/man/man1/tuc.1"
 }
 
 sha256sums=(
