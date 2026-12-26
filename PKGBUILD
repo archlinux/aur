@@ -4,7 +4,7 @@
 # scheduler). Building scx-uq needs a running kernel with sched_ext.
 pkgbase=scdr
 pkgname=('scdr' 'scx-uq')
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 pkgdesc="Process scheduling and priority daemon for EEVDF and sched_ext kernels"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'clang' 'bpf' 'libbpf' 'libelf' 'zlib' 'dbus' 'systemd')
 # not GitHub's generated /archive/ tarball, whose bytes aren't guaranteed.
 # The release's `aur` artifact has this PKGBUILD with the real checksum.
 source=("$pkgbase-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('12072ad9cdf29949b34f9b10639d565e16582af41ff268a68747bb960d766fe0')
+sha256sums=('07621edd28890cced46a196ea528fea5660ad85a733112881e6b28e4c5de4384')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
