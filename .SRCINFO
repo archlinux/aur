@@ -1,6 +1,6 @@
 pkgbase = stabilitymatrix-bin
 	pkgdesc = Multi-Platform Package Manager for Stable Diffusion. Binary version.
-	pkgver = 2.17.0
+	pkgver = 2.17.1
 	pkgrel = 1
 	url = https://github.com/LykosAI/StabilityMatrix
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = stabilitymatrix-bin
 	provides = stabilitymatrix
 	conflicts = stabilitymatrix
 	options = !strip
-	source = stabilitymatrix-2.17.0.zip::https://github.com/LykosAI/StabilityMatrix/releases/download/v2.17.0/StabilityMatrix-linux-x64.zip
-	sha256sums = addfa2b8779c7aa4dc75dc2df82bc3eee88c90cb8a7fa4dfe13afe03fa60183b
+	source = stabilitymatrix-2.17.1.zip::https://github.com/LykosAI/StabilityMatrix/releases/download/v2.17.1/StabilityMatrix-linux-x64.zip
+	sha256sums = 0c651bcad91bfaf835cea9a25e55bbc386c84f403de280d42239ffa206ca8cd8
 
 pkgname = stabilitymatrix-bin

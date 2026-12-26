@@ -2,7 +2,7 @@
 # Maintainer: Ivan Wheeler <ivanwheeler90 at gmail dot com>
 
 pkgname=stabilitymatrix-bin
-pkgver=2.17.0
+pkgver=2.17.1
 pkgrel=1
 pkgdesc='Multi-Platform Package Manager for Stable Diffusion. Binary version.'
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip')
 provides=('stabilitymatrix')
 conflicts=('stabilitymatrix')
 source=("stabilitymatrix-${pkgver}.zip::https://github.com/LykosAI/StabilityMatrix/releases/download/v${pkgver}/StabilityMatrix-linux-x64.zip")
-sha256sums=('addfa2b8779c7aa4dc75dc2df82bc3eee88c90cb8a7fa4dfe13afe03fa60183b')
+sha256sums=('0c651bcad91bfaf835cea9a25e55bbc386c84f403de280d42239ffa206ca8cd8')
 
 build() {
 	chmod +x "StabilityMatrix.AppImage"
