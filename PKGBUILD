@@ -6,12 +6,14 @@
 pkgname=lemminx-bin
 pkgver=0.40.1
 _jarname="${pkgname}-${pkgver}.jar"
-pkgrel=1
+pkgrel=2
 pkgdesc='Eclipse XML language server'
 arch=('any')
 url='https://github.com/eclipse/lemminx'
 license=('EPL-2.0')
 depends=('java-runtime')
+conflicts=(lemminx)
+provides=(lemminx)
 makedepends=()
 # Fixed mirror instead of download.php: the redirector sometimes picks mirrors that return 404's.
 # Check that this mirror has synced a new release before bumping pkgver.
