@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="🎨 GPU-accelerated animated wallpaper engine for Wayland"
 
-pkgver=0.10.0
+pkgver=0.12.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ options=(!strip)
 source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 sha256sums=('06c5dbc04fbf91f4383256f8bace6d2adfb80d73c5fcbef79100ddaa13ac6297')
-sha256sums_x86_64=('662376440fc482baaf30c7ccfa6c4aa8a4341b32e4c8b2c82e43cbf57f8ceded')
+sha256sums_x86_64=('c5adc1566028dc0bcd1368ee818cf818b330c3511bd0f10b171a1df957e51773')
 
 
 package() {

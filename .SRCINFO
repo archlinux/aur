@@ -1,6 +1,6 @@
 pkgbase = wallr-bin
 	pkgdesc = 🎨 GPU-accelerated animated wallpaper engine for Wayland
-	pkgver = 0.10.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/programmersd21/wallr
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = wallr-bin
 	provides = wallr-daemon
 	conflicts = wallr
 	options = !strip
-	source = LICENSE-0.10.0::https://raw.githubusercontent.com/programmersd21/wallr/v0.10.0/LICENSE
+	source = LICENSE-0.12.0::https://raw.githubusercontent.com/programmersd21/wallr/v0.12.0/LICENSE
 	sha256sums = 06c5dbc04fbf91f4383256f8bace6d2adfb80d73c5fcbef79100ddaa13ac6297
-	source_x86_64 = wallr-x86_64-0.10.0.tgz::https://github.com/programmersd21/wallr/releases/download/v0.10.0/wallr-linux-amd64.tar.gz
-	sha256sums_x86_64 = 662376440fc482baaf30c7ccfa6c4aa8a4341b32e4c8b2c82e43cbf57f8ceded
+	source_x86_64 = wallr-x86_64-0.12.0.tgz::https://github.com/programmersd21/wallr/releases/download/v0.12.0/wallr-linux-amd64.tar.gz
+	sha256sums_x86_64 = c5adc1566028dc0bcd1368ee818cf818b330c3511bd0f10b171a1df957e51773
 
 pkgname = wallr-bin
