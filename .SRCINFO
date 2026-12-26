@@ -1,0 +1,18 @@
+pkgbase = fluxgrove-git
+	pkgdesc = TUI client for Miniflux.
+	pkgver = r41.2e6fe6d
+	pkgrel = 1
+	url = https://github.com/gollyhatch/fluxgrove
+	arch = x86_64
+	license = GPL-3.0
+	makedepends = cargo
+	makedepends = git
+	provides = fluxgrove
+	provides = fluxgrove-git
+	conflicts = fluxgrove
+	conflicts = fluxgrove-git
+	options = !lto
+	source = fluxgrove::git+https://github.com/gollyhatch/fluxgrove
+	sha256sums = SKIP
+
+pkgname = fluxgrove-git
