@@ -1,14 +1,14 @@
 pkgbase = rosec-provider-bitwarden-sm-bin
-	pkgdesc = Bitwarden Secrets Manager provider for rosec (sync) (prebuilt)
-	pkgver = 0.2.4
+	pkgdesc = Bitwarden Secrets Manager sync provider for rosec
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	arch = any
 	license = MIT
-	depends = rosec>=0.2.4
+	depends = rosec>=0.2.5
 	provides = rosec-provider-bitwarden-sm
 	conflicts = rosec-provider-bitwarden-sm
-	source = rosec-provider-bitwarden-sm-0.2.4.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.4/rosec-provider-bitwarden-sm-0.2.4.wasm.tar.gz
-	sha256sums = df81449ea5dce962ca11f42cf556940ec21651e0604d0992c9a24d1f1db6f852
+	source = rosec-provider-bitwarden-sm-0.2.5.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.5/rosec-provider-bitwarden-sm-0.2.5.wasm.tar.gz
+	sha256sums = 8c0486ce176c86a0125be8606b252b267f71764b026e7cc954abcdee956f767f
 
 pkgname = rosec-provider-bitwarden-sm-bin
