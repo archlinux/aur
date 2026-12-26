@@ -3,20 +3,20 @@
 # For the AUR. libghostty-vt is the pinned archive in the source tree
 # (packaging/libghostty-vt), installed privately in /usr/lib/flickterm.
 pkgname=flickterm
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='Cross-platform terminal app powered by libghostty and GTK4'
 arch=('x86_64' 'aarch64')
 url='https://github.com/mfat/flickterm'
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'OFL-1.1')
-depends=('gtk4' 'libadwaita' 'libpeas-2' 'gtk4-layer-shell' 'pango' 'libx11' 'glib2')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'OFL-1.1' 'CC0-1.0')
+depends=('gtk4' 'libadwaita' 'libpeas-2' 'gtk4-layer-shell' 'pango' 'libx11' 'libxext' 'wayland' 'glib2')
 makedepends=('meson' 'gobject-introspection')
 checkdepends=('desktop-file-utils' 'appstream' 'python')
 optdepends=('python-gobject: plugins in Python'
             'curl: install plugins from Preferences')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 # The AUR's copy has the checksum (.github/workflows/packages.yml).
-sha256sums=('afdf73c6c993315ef4f2032ca3d02a0cea062e08a626c69fe56527a2364b8c47')
+sha256sums=('9c338802f2fb712c2d97ca1188ccea9d4efd76bc27a600a39c5a51544f04bde9')
 
 build() {
   cd "$pkgname-$pkgver"
