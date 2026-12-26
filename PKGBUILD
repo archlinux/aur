@@ -1,7 +1,7 @@
 # Maintainer: Brendan Szymanski <hello@bscubed.dev>
 
 pkgname=hearthsound
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Self-hostable music server that plays any song on demand"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ conflicts=('hearthsound-bin')
 backup=('etc/hearthsound/hearthsound.toml')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hearthsound/hearthsound/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('306d307c018a2c1a953e2dfb34ccb95527ddc7a5a20968658dcf1c1436d35003')
+sha256sums=('b0391784febf3e2055a3d24883e5f9815c0bc1b11a9a3e980375257d6c1be9f0')
 
 prepare() {
   cd "$pkgname-$pkgver"
