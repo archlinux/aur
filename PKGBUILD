@@ -3,7 +3,7 @@
 pkgname=bluos-controller-appimage
 _pkgname=bluos-controller
 pkgver=4.18.1
-pkgrel=2
+pkgrel=3
 pkgdesc="BluOS Controller application repackaged for Linux."
 arch=('x86_64')
 depends=('fuse2')
@@ -16,7 +16,7 @@ _registry="https://gitlab.com/api/v4/projects/zquestz%2Fbluos-controller-linux/p
 source=("${_bin}::${_registry}/${pkgver}/${_bin}"
         'bluos-controller.desktop'
         'bluos-controller.png')
-sha512sums=('dd30075be7de51eb5bacf978565d43f70ef92bf2e9b78d6da8efbad61bbb1f73e9e222db69bff16752f8ad2ae98dc9c043a0de1917e5069cd4457dfbe1fbf23a'
+sha512sums=('f9a193f1eb78ec9cfbc334a56c7a041ee93e4a7e3728e3c0369bb54716a60f231a4835ba344cb0f84da2dc1cdc133802ea30f286e33f3f03673d3cbc3ce0bdb7'
             '1f038bbfd6e0095c745defdb7928bf5ed852198d1959ffc8e8f8664d4b77366b5d85cf4e1c6f810ce70644793048a46d02b3041747413bd3a61bf75039648497'
             '8985c4311fc68658e32b8607a4ac71c0ad88210fd7f2b05f2149a870adce9fdb3c3813585858474aabbd70bf6452a7cfd91de6bcc669e7e08d88577403fee3e6')
 
