@@ -1,20 +1,35 @@
 pkgname=wayloupe
 pkgver=0.1.2
-pkgrel=2
-pkgdesc='A Wayland screen magnifier with lens and fullscreen modes (release binary)'
+# The prebuilt package used this name through 0.1.2-2.
+pkgrel=3
+pkgdesc='Wayland screen magnifier with lens and fullscreen modes'
 arch=('x86_64')
 url='https://github.com/jmylchreest/wayloupe'
 license=('MIT')
 depends=('glibc' 'libgcc')
-conflicts=('wayloupe-git')
-options=('!strip' '!debug')
-_archive="wayloupe-v${pkgver}-x86_64-unknown-linux-gnu"
-source=("$url/releases/download/v$pkgver/$_archive.tar.gz" LICENSE)
-sha256sums=('fd99f88cff934da8bf4d4d69527605b1051b19625623f8b5a0377201640b518e' 'da106d17d8b5f2bf746fc85325502fbb2f5d71698448dbfbeab28dfaa9c129eb')
+makedepends=('cargo')
+conflicts=('wayloupe-bin' 'wayloupe-git')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('be9f9c66d25eafe5d711d44ce9eb2fc273c69a19935e36a5fd96f99f7b547c04')
+
+prepare() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo fetch --locked
+}
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo build --frozen --release --bin wayloupe --target-dir target
+}
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo test --frozen --release --target-dir target
+}
 
 package() {
-    cd "$srcdir/$_archive"
-    install -Dm755 wayloupe "$pkgdir/usr/bin/wayloupe"
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 README.md "$pkgdir/usr/share/doc/wayloupe/README.md"
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm755 target/release/wayloupe "$pkgdir/usr/bin/wayloupe"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
