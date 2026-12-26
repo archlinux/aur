@@ -1,6 +1,6 @@
 pkgbase = markr
 	pkgdesc = Fast screenshot annotation tool for Wayland
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://git.arch-box.net/LukasVH/markr
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = markr
 	depends = wayland
 	optdepends = zenity: choose files
 	optdepends = kdialog: choose files, instead of zenity
-	source = markr-1.1.0.tar.gz::https://git.arch-box.net/LukasVH/markr/archive/v1.1.0.tar.gz
-	source = framr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/framr/archive/v0.2.0.tar.gz
-	source = confr-0.1.0.tar.gz::https://git.arch-box.net/LukasVH/confr/archive/v0.1.0.tar.gz
-	sha256sums = ac7c6976406909e57851126237d13c9b2de72260670612bc59e54add7c1ff32b
-	sha256sums = 6498ac86fe0ddd65efae34b05f1ac39e36db6b37adb5b5e81530ae60e10218c8
-	sha256sums = 44c9aa5c1803fc9658b4e289839532a93507bffbccab87c1401ceb6c212c147d
+	source = markr-1.2.0.tar.gz::https://git.arch-box.net/LukasVH/markr/archive/v1.2.0.tar.gz
+	source = framr-0.3.0.tar.gz::https://git.arch-box.net/LukasVH/framr/archive/v0.3.0.tar.gz
+	source = confr-0.2.0.tar.gz::https://git.arch-box.net/LukasVH/confr/archive/v0.2.0.tar.gz
+	sha256sums = 088831976e31782913f287f9ff2ef01ad921c9a470dd9ae679b99c8347ee669e
+	sha256sums = 069ccb2cb161db87bf7a7330281db8c1a03aa0a2816543f1428c46d8d8b4e0e2
+	sha256sums = 9063a4d020b9a69a0b60264034129c3002d453dd029cb733ee334966443113b6
 
 pkgname = markr

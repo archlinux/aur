@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=markr
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland'
 arch=('x86_64')
@@ -15,14 +15,14 @@ optdepends=('zenity: choose files'
             'kdialog: choose files, instead of zenity')
 # framr has the code shared with glint, and confr the code for the config files.
 # Cargo expects both next to markr.
-_framrver=0.2.0
-_confrver=0.1.0
+_framrver=0.3.0
+_confrver=0.2.0
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "framr-$_framrver.tar.gz::${url%/*}/framr/archive/v$_framrver.tar.gz"
         "confr-$_confrver.tar.gz::${url%/*}/confr/archive/v$_confrver.tar.gz")
-sha256sums=('ac7c6976406909e57851126237d13c9b2de72260670612bc59e54add7c1ff32b'
-            '6498ac86fe0ddd65efae34b05f1ac39e36db6b37adb5b5e81530ae60e10218c8'
-            '44c9aa5c1803fc9658b4e289839532a93507bffbccab87c1401ceb6c212c147d')
+sha256sums=('088831976e31782913f287f9ff2ef01ad921c9a470dd9ae679b99c8347ee669e'
+            '069ccb2cb161db87bf7a7330281db8c1a03aa0a2816543f1428c46d8d8b4e0e2'
+            '9063a4d020b9a69a0b60264034129c3002d453dd029cb733ee334966443113b6')
 
 prepare() {
   cd markr
