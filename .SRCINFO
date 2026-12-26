@@ -1,7 +1,7 @@
 pkgbase = compass-browser-bin
 	pkgdesc = Open-source Arc alternative built on Chromium: spaces, pinned tabs and account-free sync (prebuilt)
 	pkgver = 20261224.0134
-	pkgrel = 2
+	pkgrel = 3
 	url = https://compassbrowser.org
 	arch = x86_64
 	license = BSD-3-Clause

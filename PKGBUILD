@@ -2,7 +2,7 @@
 
 pkgname=compass-browser-bin
 pkgver=20261224.0134
-pkgrel=2
+pkgrel=3
 pkgdesc="Open-source Arc alternative built on Chromium: spaces, pinned tabs and account-free sync (prebuilt)"
 arch=('x86_64')
 url="https://compassbrowser.org"
@@ -56,11 +56,17 @@ EOF
     # ---- .desktop file ------------------------------------------
     install -Dm644 "${_src}/compass.desktop" \
         "${pkgdir}/usr/share/applications/compass.desktop"
+    sed -i 's|^Icon=compass$|Icon=compass-browser|' \
+        "${pkgdir}/usr/share/applications/compass.desktop"
 
     # ---- Icons ---------------------------------------------------
+    # Named compass-browser, not compass: the generic "compass" icon
+    # name collides with navigation/drafting compass icons shipped by
+    # icon themes (Amy, Kora, ...), which launchers then display
+    # instead of the Compass Browser logo.
     for _s in 16 24 32 48 64 128 256; do
         install -Dm644 "${_src}/product_logo_${_s}.png" \
-            "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/compass.png"
+            "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/compass-browser.png"
     done
 
     # ---- License -------------------------------------------------
