@@ -1,13 +1,14 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=tmog-bin
 pkgver=1.1.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Task Manager TMOG, a native system monitor and task manager (precompiled binary)"
 arch=('x86_64' 'aarch64')
 url="https://tmog.org"
 license=('LicenseRef-proprietary')
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'qt6-base'
   'qt6-svg'
 )
