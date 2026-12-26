@@ -7,8 +7,8 @@ pkgbase = uiua-bin
 	license = MIT
 	makedepends = unzip
 	depends = alsa-lib
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = uiua=0.19.1
 	conflicts = uiua
 	source = uiua-0.19.1.zip::https://github.com/uiua-lang/uiua/releases/download/0.19.1/uiua-bin-x86_64-unknown-linux-gnu.zip

@@ -8,7 +8,7 @@ pkgdesc='A stack-based array programming language'
 arch=('x86_64')
 url='https://www.uiua.org/'
 license=('MIT')
-depends=('alsa-lib' 'gcc-libs' 'glibc')
+depends=('alsa-lib' 'glibc' 'libgcc')
 makedepends=('unzip')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)
