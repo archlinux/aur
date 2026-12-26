@@ -4,13 +4,13 @@
 # Contributor: Wesley Moore <wes@wezm.net>
 pkgname=mdcat
 pkgver=2.21.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Sophisticated Markdown rendering for the terminal'
 arch=('i686' 'x86_64')
 url="https://github.com/BIRSAx2/mdcat"
 license=('MPL-2.0')
 options=(!lto)
-depends=('gcc-libs' 'openssl' 'curl')
+depends=('libgcc' 'openssl' 'curl')
 makedepends=('asciidoctor'
              'cargo')
 checkdepends=('less' 'fzf')
