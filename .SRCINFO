@@ -1,15 +1,14 @@
 pkgbase = python-fastembed
 	pkgdesc = Fast, lightweight Python library for embedding generation using ONNX Runtime
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/qdrant/fastembed
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-poetry-core
+	makedepends = python-uv-build
 	depends = python
 	depends = python-numpy
 	depends = python-onnxruntime
