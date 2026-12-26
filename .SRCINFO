@@ -1,13 +1,14 @@
 pkgbase = partialzipbrowser
 	pkgdesc = Commandline tool for browsing and downloading files from zip files on remote webserver
 	pkgver = 48
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tihmstar/partialZipBrowser
 	arch = x86_64
 	license = LGPL-3.0-only
 	makedepends = git
 	depends = curl
 	depends = libfragmentzip
+	depends = libstdc++
 	source = git+https://github.com/tihmstar/partialZipBrowser.git#tag=48
 	sha256sums = d0156d4ee7136c3f6d8bc78d56719c26a474221b7d83fe7d14b04ac40634d9a2
 
