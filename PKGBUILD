@@ -4,13 +4,14 @@
 pkgname=noctalia-qs-legacy-v4
 _reponame=noctalia-qs
 pkgver=0.0.13
-pkgrel=1
+pkgrel=2
 pkgdesc='Community-maintained fork of the archived noctalia-qs (Quickshell fork) for Noctalia Shell v4, with Qt 6.12 fix'
 arch=(x86_64 aarch64)
 url="https://github.com/DBeidachazi/noctalia-qs"
 license=('LGPL-3.0-only')
 depends=(
-    gcc-libs
+    libgcc
+    libstdc++
     glibc
     hicolor-icon-theme
     jemalloc
