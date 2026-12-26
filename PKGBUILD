@@ -4,7 +4,7 @@
 # - 提权内置(pkexec/polkit/sudo transient daemon),无需旧版 launcher hack
 # - GUI 运行时依赖 fuse2；headless 使用已打包的 CLI/Caddy/规则库
 pkgname=steamcommunity302
-pkgver=15.0.10
+pkgver=15.0.11
 pkgrel=1
 #epoch=
 pkgdesc="羽翼城制作的Steam、Github等反代加速工具,使用s302命令启动"
@@ -30,8 +30,8 @@ source_aarch64=(
   "steamcommunity302-${pkgver}.AppImage::https://www.dogfight360.com/Usbeam/V15/Steamcommunity_302_${pkgver}_Linux_WebKit_arm64.AppImage"
 )
 sha256sums=('4ef0cef466426f5472f503f14c9762c5d512a2ab4296d0734a3d438774ce5fe8')
-sha256sums_x86_64=('ee69143e189b641fea1b2e6ba7d370951158fb39ba0296b64e63b36393372930')
-sha256sums_aarch64=('ee69143e189b641fea1b2e6ba7d370951158fb39ba0296b64e63b36393372930')
+sha256sums_x86_64=('4748310e8d8d9b71a396faa64879a789006cb0d48e5e9300cc35677fb163786c')
+sha256sums_aarch64=('4748310e8d8d9b71a396faa64879a789006cb0d48e5e9300cc35677fb163786c')
 options=(!strip)
 install=steamcommunity302.install
 
