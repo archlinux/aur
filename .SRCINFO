@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-kab
 	pkgdesc = Kabyle language pack for Firefox Nightly
-	pkgver = 164.0a1.20261225.093654
+	pkgver = 164.0a1.20261226.094350
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-kab
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-kab-164.0a1.20261225.093654.xpi
-	source = firefox-nightly-i18n-kab-164.0a1.20261225.093654.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.kab.langpack.xpi
-	sha256sums = e089e02afec4883156d26da7cc0f8f32f5dc8767616a2eba2a42ee8f53d1dc0e
+	noextract = firefox-nightly-i18n-kab-164.0a1.20261226.094350.xpi
+	source = firefox-nightly-i18n-kab-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.kab.langpack.xpi
+	sha256sums = cb1e5e921744618d0e3e2d70e5a403bad9392a24fa9a9b2a8bfca3c7ddd51a05
 
 pkgname = firefox-nightly-i18n-kab
