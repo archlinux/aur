@@ -1,0 +1,15 @@
+pkgbase = digistorage-es-bin
+	pkgdesc = Digi Storage Desktop Client - Cloud storage client for Digi Spain
+	pkgver = decf8db
+	pkgrel = 1
+	url = https://digistorage.es
+	arch = x86_64
+	license = custom
+	depends = gvfs
+	options = !strip
+	source = digistorage-es-decf8db-linux-x86_64.tar.gz::https://digistorage.es/dl/apps/linux64
+	source = digistorage-es.desktop
+	sha256sums = f887d9aaaa0407778fea0159cb38c980e54e25c5c1c6d59bd850ab72daaf24bd
+	sha256sums = df37436e720cac57c11b4f379cb4a32a96a46073fbb21f306ac67402fa48227b
+
+pkgname = digistorage-es-bin

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Digi Storage ES
+GenericName=Cloud storage
+Exec=digistorage-es -update=false
+Terminal=false
+Type=Application
+Icon=digistorage-es
+Categories=Network;FileTransfer;Internet;
