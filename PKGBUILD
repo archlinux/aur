@@ -1,6 +1,6 @@
 # Maintainer: Lonny Wong <lonnywong@qq.com>
 pkgname="tsshd"
-pkgver="0.1.11"
+pkgver="0.1.12"
 pkgrel=1
 epoch=0
 pkgdesc="UDP-based SSH server with seamless roaming and auto-reconnect"
@@ -9,7 +9,7 @@ url="https://trzsz.github.io/tsshd"
 license=("MIT")
 groups=()
 depends=()
-makedepends=("go>=1.26.0")
+makedepends=("go>=1.26.2")
 checkdepends=()
 optdepends=()
 provides=("tsshd")
@@ -21,7 +21,7 @@ install=
 changelog=
 source=("https://github.com/trzsz/tsshd/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
-md5sums=('efba6e92d57e5dcaf5f9ab63d097f6d4')
+md5sums=('6115226ad5f89b4afffe6bb1f0d4c11c')
 validpgpkeys=()
 
 build() {
