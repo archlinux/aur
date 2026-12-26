@@ -1,7 +1,7 @@
 # Maintainer: Fernando Araujo <xoykor>
 
 pkgname=aic8800-pcie-dkms
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="Linux PCIe Wi-Fi 6 + internal USB Bluetooth DKMS driver for AICSemi AIC8800D80 / AIC8800M80P cards"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('dkms')
 provides=('aic8800-pcie-dkms')
 conflicts=('aic8800d80-pcie-dkms' 'aic8800d80-dkms' 'aic8800-dkms')
 source=("${url}/releases/download/v${pkgver}/aic8800-pcie-${pkgver}.tar.gz")
-sha256sums=('0a94478499e85fb4e4098d50e336026305ff5ffb8b122d9177d7b90191124c61')
+sha256sums=('02b046917341b877bd6d0bec242fdf22927fe7c70e490e8f6091ce230a0525f5')
 
 package() {
     cd "${srcdir}/aic8800-pcie-${pkgver}"
@@ -32,6 +32,8 @@ package() {
         "${pkgdir}/usr/lib/udev/rules.d/99-aic8800-pcie-bt.rules"
     sed -i 's|/usr/local/libexec/aic8800-pcie-bt-bind.sh|/usr/lib/aic8800-pcie/aic8800-pcie-bt-bind.sh|g' \
         "${pkgdir}/usr/lib/udev/rules.d/99-aic8800-pcie-bt.rules"
+    install -Dm 644 udev/90-aic8800-pcie-nm.conf \
+        "${pkgdir}/usr/lib/NetworkManager/conf.d/90-aic8800-pcie.conf"
 
     # Auto-load modules at boot
     install -d "${pkgdir}/usr/lib/modules-load.d"
