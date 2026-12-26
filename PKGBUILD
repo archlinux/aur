@@ -49,7 +49,7 @@ package() {
   # fix generated symlinks
   ln -v -s libsgx_urts.so -fT sgxsdk/lib64/libsgx_urts.so.2
   find sgxsdk/sdk_libs/ -name '*.so' -print -exec \
-    sh -euc 'ln -sr "sgxsdk/lib64/$(basename "$1")" -fT "$1"' -- '{}' \;
+    sh -euc 'ln -sr "sgxsdk/lib64/$(basename "${1}")" -fT "${1}"' -- '{}' \;
 
   # The uninstall script shouldn't be used with this package
   rm -v "${pkgdir}/opt/intel/sgxsdk/uninstall.sh"
