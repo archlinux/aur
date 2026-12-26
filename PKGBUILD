@@ -5,7 +5,7 @@
 
 pkgname=artcraft-deckcraft-bin
 _pkgname=deckcraft
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Open-source native presentation app, PowerPoint alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip')
 _x86_64_arch=x86_64
 source_x86_64=("$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8')
-sha256sums_aarch64=('f0a66c96490484d99cdcd1c2079ee378551e45171f12e1e54beb3b8387b8fea4')
+sha256sums_x86_64=('d2a1687892d614aa22e727b9b90d459ce563fc2709c7a3f47462cf70e164a65e')
+sha256sums_aarch64=('3dd23f9e44a1aa2e45976d81ad7e3b2ef3ce1aff6f7a6984ee101d2adf668ab5')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
