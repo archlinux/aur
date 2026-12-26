@@ -4,7 +4,7 @@
 
 pkgname='fender-studio-pro-8'
 pkgver='8.2.2.115879'
-pkgrel='1'
+pkgrel='2'
 pkgdesc='Digital audio workstation (DAW), used to create, record, mix and master music'
 arch=('x86_64')
 url='https://www.fender.com/redirects/studiopro_product_page'

@@ -1,7 +1,7 @@
 pkgbase = fender-studio-pro-8
 	pkgdesc = Digital audio workstation (DAW), used to create, record, mix and master music
 	pkgver = 8.2.2.115879
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.fender.com/redirects/studiopro_product_page
 	arch = x86_64
 	license = LicenseRef-Fender-Studio-Pro-EULA AND LicenseRef-CCL-3rd-Party AND LicenseRef-FMIC-3rd-Party
