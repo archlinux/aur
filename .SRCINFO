@@ -1,16 +1,18 @@
 pkgbase = flutterdec-bin
 	pkgdesc = Static Flutter AOT decompiler — emits pseudo-Dart from libapp.so (ARM64)
-	pkgver = 0.1.0_alpha.4
+	pkgver = 0.1.0_alpha.6
 	pkgrel = 1
 	url = https://github.com/caverav/flutterdec
 	arch = x86_64
 	license = MIT
+	optdepends = python: reference snapshot producer for the Dart 3.12.1 record
 	provides = flutterdec
 	conflicts = flutterdec
+	options = !strip
 	options = !debug
-	source = flutterdec-0.1.0_alpha.4-Linux-X64.tar.gz::https://github.com/caverav/flutterdec/releases/download/v0.1.0-alpha.4/flutterdec-v0.1.0-alpha.4-Linux-X64.tar.gz
-	source = LICENSE::https://raw.githubusercontent.com/caverav/flutterdec/v0.1.0-alpha.4/LICENSE
-	sha256sums = debfd6fe107603d47880e7201f59bd07077adb3f27d50ceee7e3064116c32007
+	source = flutterdec-0.1.0_alpha.6-Linux-X64.tar.gz::https://github.com/caverav/flutterdec/releases/download/v0.1.0-alpha.6/flutterdec-v0.1.0-alpha.6-Linux-X64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/caverav/flutterdec/v0.1.0-alpha.6/LICENSE
+	sha256sums = 65df251dac2e493adaa2ad3135c04ec5fd5e5dd14dfedda3d4c77bc9d8e93675
 	sha256sums = ecbfc79ff871cb1044de5dadf508288fbfabe92d25670f4a176117c20889150d
 
 pkgname = flutterdec-bin
