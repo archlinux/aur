@@ -1,8 +1,8 @@
 pkgbase = donacord-lite
 	pkgdesc = The most feature rich Discord/Fluxer/Spacebar TUI client. Lite version without media and call support.
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
-	url = https://github.com/sparklost/donacord
+	url = https://github.com/donacord/donacord
 	arch = x86_64
 	license = LicenseRef-SparkLost
 	optdepends = xclip: clipboard support on X11
@@ -14,7 +14,7 @@ pkgbase = donacord-lite
 	provides = donacord
 	conflicts = donacord
 	options = !strip
-	source = donacord-lite-1.6.1.tar.gz::https://github.com/sparklost/donacord/releases/download/1.6.1/donacord-lite-1.6.1-linux.tar.gz
+	source = donacord-lite-1.6.2.tar.gz::https://github.com/donacord/donacord/releases/download/1.6.2/donacord-lite-1.6.2-linux.tar.gz
 	sha256sums = SKIP
 
 pkgname = donacord-lite

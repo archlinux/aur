@@ -1,10 +1,10 @@
 # Maintainer: Marko Zivic <marko.b.zivic@gmail.com>
 pkgname=donacord-lite
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc="The most feature rich Discord/Fluxer/Spacebar TUI client. Lite version without media and call support."
 arch=('x86_64')
-url="https://github.com/sparklost/donacord"
+url="https://github.com/donacord/donacord"
 license=('LicenseRef-SparkLost')
 provides=('donacord')
 conflicts=('donacord')
