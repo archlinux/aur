@@ -1,6 +1,6 @@
 pkgbase = rings-bin
 	pkgdesc = Browser-native peer-to-peer network over WebRTC with a Chord DHT
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/RingsNetwork/rings
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = rings-bin
 	provides = rings
 	conflicts = rings
 	options = !debug
-	source = rings-bin-1.0.0-LICENSE::https://raw.githubusercontent.com/RingsNetwork/rings/v1.0.0/LICENSE
+	source = rings-bin-1.0.1-LICENSE::https://raw.githubusercontent.com/RingsNetwork/rings/v1.0.1/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = rings-bin-1.0.0-x86_64.zip::https://github.com/RingsNetwork/rings/releases/download/v1.0.0/rings-v1.0.0-x86_64-unknown-linux-musl.zip
-	sha256sums_x86_64 = c34775a42529dc52617020b291a84abb0e27c309f17f9a2b4cf939797caecdfe
-	source_aarch64 = rings-bin-1.0.0-aarch64.zip::https://github.com/RingsNetwork/rings/releases/download/v1.0.0/rings-v1.0.0-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = 088bd40c38477768b2543f732bd99515763b904f984e1064340d32aab16c8880
+	source_x86_64 = rings-bin-1.0.1-x86_64.zip::https://github.com/RingsNetwork/rings/releases/download/v1.0.1/rings-v1.0.1-x86_64-unknown-linux-musl.zip
+	sha256sums_x86_64 = c45f67086f8aef01061d2f390a9d5319f37823fc6207546ef5410080771372c3
+	source_aarch64 = rings-bin-1.0.1-aarch64.zip::https://github.com/RingsNetwork/rings/releases/download/v1.0.1/rings-v1.0.1-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = b5d89d718df27b4cd760eb9eefb5d013b1db3a805765ee1b89a506d5b4cb7cfe
 
 pkgname = rings-bin
