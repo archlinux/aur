@@ -1,6 +1,6 @@
 pkgbase = level-zero-legacy
 	pkgdesc = API for accessing low level interfaces in oneAPI platform devices (legacy platforms)
-	pkgver = 1.17.44
+	pkgver = 1.17.45
 	pkgrel = 1
 	url = https://spec.oneapi.com/versions/latest/elements/l0/source/index.html
 	arch = x86_64
@@ -8,18 +8,19 @@ pkgbase = level-zero-legacy
 	makedepends = cmake
 	makedepends = git
 	makedepends = opencl-headers
-	source = https://github.com/oneapi-src/level-zero/archive/v1.17.44/level-zero-legacy-1.17.44.tar.gz
-	sha256sums = 14c8e2bece1e6f606192446957d15263f4514c538f8b19d524d694fdf24da7a5
+	source = https://github.com/oneapi-src/level-zero/archive/v1.17.45/level-zero-legacy-1.17.45.tar.gz
+	sha256sums = c7e4d3e98ee71ba4992f5891191fa792e0affe6da2bbb93a537b192eb0d24f57
 
 pkgname = level-zero-headers-legacy
 	pkgdesc = API for accessing low level interfaces in oneAPI platform devices (legacy platforms; headers)
 	arch = any
-	provides = level-zero-headers=1.17.44
+	provides = level-zero-headers=1.17.45
 	conflicts = level-zero-headers
 
 pkgname = level-zero-loader-legacy
 	pkgdesc = API for accessing low level interfaces in oneAPI platform devices (legacy platforms; loader)
-	depends = gcc-libs
 	depends = glibc
-	provides = level-zero-loader=1.17.44
+	depends = libgcc
+	depends = libstdc++
+	provides = level-zero-loader=1.17.45
 	conflicts = level-zero-loader

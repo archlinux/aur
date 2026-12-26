@@ -4,7 +4,7 @@ pkgbase=level-zero-legacy
 pkgname=(
     'level-zero-headers-legacy'
     'level-zero-loader-legacy')
-pkgver=1.17.44
+pkgver=1.17.45
 pkgrel=1
 pkgdesc='API for accessing low level interfaces in oneAPI platform devices (legacy platforms)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=(
     'git'
     'opencl-headers')
 source=("https://github.com/oneapi-src/level-zero/archive/v${pkgver}/${pkgbase}-${pkgver}.tar.gz")
-sha256sums=('14c8e2bece1e6f606192446957d15263f4514c538f8b19d524d694fdf24da7a5')
+sha256sums=('c7e4d3e98ee71ba4992f5891191fa792e0affe6da2bbb93a537b192eb0d24f57')
 
 prepare() {
     printf '%s\n' "${pkgver##*.}" > "level-zero-${pkgver}/VERSION_PATCH"
@@ -28,7 +28,7 @@ build() {
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5.0' \
         -DSYSTEM_SPDLOG:BOOL='OFF' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
@@ -50,8 +50,9 @@ package_level-zero-headers-legacy() {
 package_level-zero-loader-legacy() {
     pkgdesc="$(sed 's/)/; loader)/' <<< "$pkgdesc")"
     depends=(
-        'gcc-libs'
-        'glibc')
+        'glibc'
+        'libgcc'
+        'libstdc++')
     provides=("level-zero-loader=${pkgver}")
     conflicts=('level-zero-loader')
     
