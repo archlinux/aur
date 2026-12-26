@@ -1,7 +1,7 @@
 pkgbase = ib-tws
 	pkgdesc = Electronic trading platform from discount brokerage firm Interactive Brokers (IBKR)
 	pkgver = 10.54.1b
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = http://interactivebrokers.com/
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = ib-tws
 	depends = freetype2
 	depends = ttf-dejavu
 	depends = ttf-liberation
-	depends = gcc-libs
+	depends = libgcc
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
