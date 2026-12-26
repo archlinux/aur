@@ -8,7 +8,9 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/Conava/cast-helper"
 license=('MIT')
 depends=('glibc' 'avahi' 'gstreamer' 'gst-plugins-base' 'gst-plugins-bad' 'gst-plugin-pipewire' 'gst-plugin-va')
-optdepends=('gst-plugins-good: more formats and photos'
+optdepends=('nvidia-utils: encoding on NVIDIA GPUs'
+            'gst-plugins-ugly: encoding on the CPU'
+            'gst-plugins-good: more formats, photos, and niri on Intel GPUs'
             'gst-libav: converting videos'
             'libheif: HEIC photos'
             'doubletake-bin: AirPlay mirroring')
