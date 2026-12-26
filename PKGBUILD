@@ -5,7 +5,7 @@
 
 pkgname=sonora-bin
 _pkgname=sonora
-pkgver=0.55.1
+pkgver=0.55.2
 pkgrel=1
 pkgdesc='A native, familiar music streaming client'
 arch=('x86_64' 'aarch64')
@@ -25,9 +25,9 @@ options=('!strip' '!debug')
 source=("${url}/archive/refs/tags/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-x86_64-unknown-linux-gnu")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-aarch64-unknown-linux-gnu")
-sha256sums=('e5a7143af00fbf3cc3e818ad84a375757279b89b02d5e2c98a810f4f5c26587f')
-sha256sums_x86_64=('53fd972e7f115c1efa539280baeb1b340fe977da6919cd7a269e1096cc9f4210')
-sha256sums_aarch64=('727401a8e9b634c603085b450a33ef80dc909bb484bc0c48636a48913a5310bd')
+sha256sums=('ebebc0adda287907b1e8c96b233ec91fc156b221038aa9e8be36aa84e203685b')
+sha256sums_x86_64=('adadecd5d00892daf7452b426f4187c2e9c7ec80829b5d8df80b4785e7fcedbf')
+sha256sums_aarch64=('591a820c7da8a4e486e106628d1c8a5abe03af6d032b612fb19eda84f5bec1d4')
 
 package() {
   cd "${_pkgname}-${pkgver}"
@@ -58,5 +58,6 @@ package() {
       "${pkgdir}/usr/share/icons/hicolor/${size}/apps/sonora.png"
   done
 
+  # Upstream license installer script (https://github.com/sonorahq/sonora/blob/main/scripts/install-licenses.sh)
   bash scripts/install-licenses.sh "${pkgdir}/usr/share/licenses/${_pkgname}"
 }
