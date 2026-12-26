@@ -3,13 +3,13 @@
 
 pkgbase=jamulus-git
 pkgname=(jamulus-git jamulus-git-headless)
-pkgver=r6061.043dafe8
+pkgver=r6622.58f5ab29
 pkgrel=1
 pkgdesc="Internet jam session software (git)"
 arch=(aarch64 x86_64)
 url='https://jamulus.io/'
 license=(GPL-2.0-only BSD-3-Clause custom:STK)
-depends=(gcc-libs qt6-base)
+depends=(glibc libgcc libstdc++ qt6-base)
 provides=(jamulus-server)
 conflicts=(jamulus)
 makedepends=(jack qt6-multimedia qt6-tools git)
