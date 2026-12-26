@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}
 pkgdesc="A selection-first modal text editor for the terminal, scriptable in Scheme"
 
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ provides=("${_appname}")
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('130852fb8e7051e29a10431f3e132b279a6e390481bff0594077c390ce285a6e')
+sha256sums=('21404149f21b52919058515ad5b5223dbfb08d9ebea88596b7a6ad1a5708be5d')
 
 
 prepare() {

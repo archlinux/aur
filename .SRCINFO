@@ -1,6 +1,6 @@
 pkgbase = hume
 	pkgdesc = A selection-first modal text editor for the terminal, scriptable in Scheme
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/cvlmtg/HUME
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = hume
 	provides = hume
 	options = !lto
 	options = !strip
-	source = hume-0.24.0.tgz::https://github.com/cvlmtg/HUME/archive/v0.24.0.tar.gz
-	sha256sums = 130852fb8e7051e29a10431f3e132b279a6e390481bff0594077c390ce285a6e
+	source = hume-0.25.0.tgz::https://github.com/cvlmtg/HUME/archive/v0.25.0.tar.gz
+	sha256sums = 21404149f21b52919058515ad5b5223dbfb08d9ebea88596b7a6ad1a5708be5d
 
 pkgname = hume
