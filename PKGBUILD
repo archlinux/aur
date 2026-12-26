@@ -1,7 +1,7 @@
 # Maintainer: Pando85 <pando855@gmail.com>
 _pkgname=passless
 pkgname="${_pkgname}-bin"
-pkgver=0.37.0
+pkgver=0.37.1
 pkgrel=1
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
@@ -23,9 +23,9 @@ sha256sums=('SKIP'
             'SKIP'
             'SKIP')
 source_x86_64=("https://github.com/pando85/passless/releases/download/v${pkgver}/passless-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('331eccfc6a33a49b7ed2a124cdf77b76f68430de5187b29c37a58160bec8815b')
+sha256sums_x86_64=('3f98098ec2c5d89dc1c614913070c26d9fa1df46e4265ed2d1b56fcb9fcad7de')
 source_aarch64=("https://github.com/pando85/passless/releases/download/v${pkgver}/passless-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('5a0a55009062447e699d332ba675abea3737a74d5c66f739c5a37f739a3b083d')
+sha256sums_aarch64=('caffe8895a962d59aae9a6f61aa21ecabb1d2a488887ff7860761ae6fd3221b1')
 
 package() {
 	install -Dm755 passless "${pkgdir}/usr/bin/passless"
