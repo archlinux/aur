@@ -1,0 +1,62 @@
+# The globals and settings in /var/freem and /etc/freem are not part of the
+# package: they are made here, and stay when it is removed.
+
+_environments() {
+    if [ -f /etc/freem/env.conf ]
+    then
+        # If this fails, it says so, and freem.service refuses to start.
+        # Other environments are left to the administrator.
+        [ ! -x /usr/share/freem/convert-globals ] || /usr/share/freem/convert-globals DEFAULT || :
+
+        # new vendor routines; the settings are kept
+        for _env in $(sed -n 's/^\[\([^]]*\)\].*/\1/p' /etc/freem/env.conf)
+        do
+            fmadm reconfigure "-e=$_env" || echo "freem:  could not upgrade environment $_env" >&2
+        done
+    else
+        fmadm configure
+    fi
+}
+
+post_install() {
+    # pacman's own hook for this runs only later
+    systemd-sysusers freem.conf
+    _environments
+
+    cat <<'MSG'
+==> Add each user of FreeM to the group freem; they have to log in again:
+        usermod -aG freem USER
+==> Start FreeM, now and with the system:
+        systemctl enable --now freem
+MSG
+}
+
+# The layout of shared memory can change, so the old daemon must not be
+# running when the new programs are installed.
+pre_upgrade() {
+    if systemctl is-active --quiet freem.service 2> /dev/null
+    then
+        touch /run/freem-upgrade-restart
+        systemctl stop freem.service
+    fi
+}
+
+post_upgrade() {
+    systemd-sysusers freem.conf
+    _environments
+
+    if [ -f /run/freem-upgrade-restart ]
+    then
+        rm -f /run/freem-upgrade-restart
+        systemctl daemon-reload
+        systemctl start freem.service
+    fi
+}
+
+pre_remove() {
+    [ ! -d /run/systemd/system ] || systemctl disable --now freem.service
+}
+
+post_remove() {
+    echo '==> /etc/freem and /var/freem, with the globals, and the user freem are still there.'
+}

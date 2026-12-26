@@ -1,0 +1,10 @@
+# Only when it is new: afterwards the choice of the backend is the site's.
+post_install() {
+    [ ! -f /etc/freem/env.conf ] || \
+        sed -i 's/^mwapi_backend=null$/mwapi_backend=motif/' /etc/freem/env.conf
+}
+
+pre_remove() {
+    [ ! -f /etc/freem/env.conf ] || \
+        sed -i 's/^mwapi_backend=motif$/mwapi_backend=null/' /etc/freem/env.conf
+}

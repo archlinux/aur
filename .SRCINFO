@@ -1,0 +1,30 @@
+pkgbase = freem
+	pkgdesc = MUMPS interpreter and database
+	pkgver = 0.65.1rc7
+	pkgrel = 1
+	url = https://freem.coherent-logic.com/
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	checkdepends = python
+	makedepends = readline
+	makedepends = openmotif
+	makedepends = hicolor-icon-theme
+	options = !lto
+	source = https://freem.coherent-logic.com/downloads/freem-0.65.1-rc7.tar.gz
+	source = freem.sysusers
+	sha256sums = 7d670dd20c08435f15eb5370d90c74127770e673ce822a25d6523cf97acad91d
+	sha256sums = 908709b9ded145d4eef935d54ea782462c2d24db1de54d64e1029b256b337e32
+
+pkgname = freem
+	install = freem.install
+	depends = readline
+	depends = sh
+	optdepends = freem-motif: the fmdash dashboard, and M programs with windows (MWAPI)
+	optdepends = curl: get M packages with fmadm install package
+
+pkgname = freem-motif
+	pkgdesc = OSF/Motif programs and windows for FreeM
+	install = freem-motif.install
+	depends = freem=0.65.1rc7-1
+	depends = openmotif
+	depends = hicolor-icon-theme
