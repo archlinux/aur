@@ -5,29 +5,25 @@ pkgbase=espanso-git
 pkgname=(espanso-x11-git espanso-wayland-git)
 _pkgbase="${pkgbase%-git}"
 _branch=dev
-pkgver=2.4.0.r8.g3c4a281a
+pkgver=2.4.1.r38.g145bba1d
 pkgrel=1
 pkgdesc='Cross-platform Text Expander written in Rust'
 arch=(x86_64)
 url='https://espanso.org'
 license=('GPL-3.0-or-later')
 makedepends=(
-  bzip2
+  bzip2        # libbz2.so.1.0
+  glibc        # ld-linux-x86-64.so.2, libc.so.6, libm.so.6
+  libgcc       # libgcc_s.so.1
+  libstdc++    # libstdc++.so.6
+  libx11       # libX11.so.6
+  libxcb       # libxcb.so.1
+  libxkbcommon # libxkbcommon.so.0
+  libxtst      # libXtst.so.6
+  openssl      # libcrypto.so.3, libssl.so.3
   cargo
-  dbus
-  gcc-libs
   git
-  glibc
-  libx11
-  libxcb
-  libxkbcommon
-  libxtst
-  openssl
-  wl-clipboard
-  wxwidgets-common
   wxwidgets-gtk3
-  xclip
-  xdotool
 )
 source=("git+https://github.com/espanso/espanso.git#branch=${_branch}")
 sha256sums=('SKIP')
@@ -85,17 +81,18 @@ check() {
 package_espanso-x11-git() {
   pkgdesc+=" (built for X11)"
   depends=(
-    bzip2
+    bzip2 # libbz2.so.1.0
     dbus
-    gcc-libs
-    glibc
-    libx11
-    libxcb
-    libxkbcommon
-    libxtst
-    openssl
-    wxwidgets-common
-    wxwidgets-gtk3
+    glibc            # ld-linux-x86-64.so.2, libc.so.6, libm.so.6
+    libgcc           # libgcc_s.so.1
+    libstdc++        # libstdc++.so.6
+    libx11           # libX11.so.6
+    libxcb           # libxcb.so.1
+    libxkbcommon     # libxkbcommon.so.0
+    libxtst          # libXtst.so.6
+    openssl          # libcrypto.so.4, libssl.so.4
+    wxwidgets-common # libwx_baseu-3.4.so.0
+    wxwidgets-gtk3   # libwx_gtk3u_core-3.4.so.0, libwx_gtk3u_html-3.4.so.0
     xclip
     xdotool
   )
@@ -115,15 +112,16 @@ package_espanso-x11-git() {
 package_espanso-wayland-git() {
   pkgdesc+=" (built for Wayland)"
   depends=(
-    bzip2
+    bzip2 # libbz2.so.1.0
     dbus
-    gcc-libs
-    glibc
-    libxkbcommon
-    openssl
+    glibc            # ld-linux-x86-64.so.2, libc.so.6, libm.so.6
+    libgcc           # libgcc_s.so.1
+    libstdc++        # libstdc++.so.6
+    libxkbcommon     # libxkbcommon.so.0
+    openssl          # libcrypto.so.4, libssl.so.4
+    wxwidgets-common # libwx_baseu-3.4.so.0
+    wxwidgets-gtk3   # libwx_gtk3u_core-3.4.so.0, libwx_gtk3u_html-3.4.so.0
     wl-clipboard
-    wxwidgets-common
-    wxwidgets-gtk3
   )
   provides=("${_pkgbase}")
   conflicts=("${_pkgbase}")
