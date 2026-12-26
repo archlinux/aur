@@ -1,6 +1,6 @@
 pkgname=xfce4-fsguard-plugin-git
 _pkgname=${pkgname%-git}
-pkgver=1.2.1.r1.gc4a4edd
+pkgver=1.2.1.r3.g1d39d01
 pkgrel=1
 pkgdesc='File system usage monitor plugin for the Xfce4 panel'
 arch=('i686' 'x86_64')
