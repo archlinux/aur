@@ -1,14 +1,19 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=libgav1-git
-pkgver=0.16.3.r0.gac9e35a
+pkgver=0.20.0.r25.ga0774c7f
 pkgrel=1
-pkgdesc='A main profile (0) and high profile (1) compliant AV1 decoder (git version)'
+pkgdesc='A Main profile (0), High profile (1) and Professional profile (2) compliant AV1 decoder (git version)'
 arch=('x86_64')
 url='https://chromium.googlesource.com/codecs/libgav1/'
-license=('Apache')
-depends=('gcc-libs')
-makedepends=('git' 'cmake')
+license=('Apache-2.0')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++')
+makedepends=(
+    'cmake'
+    'git')
 provides=('libgav1')
 conflicts=('libgav1')
 source=('git+https://chromium.googlesource.com/codecs/libgav1'
@@ -32,20 +37,16 @@ build() {
     cmake -B build -S libgav1 \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
-        -DLIBGAV1_ENABLE_SSE4_1:BOOL='OFF' \
-        -DLIBGAV1_ENABLE_AVX2:BOOL='OFF' \
-        -Wno-dev
+        -DLIBGAV1_ENABLE_TESTS:BOOL='ON' \
+        -DLIBGAV1_THREADPOOL_USE_STD_MUTEX:STRING='1' \
+        -Wno-author
     make -C build
 }
 
 check() {
-    local _test
-    while read -r -d '' _test
-    do
-        "$_test"
-    done < <(find build -maxdepth 1 -type f -name '*_test' -executable -print0)
+    ctest --test-dir build --output-on-failure
 }
 
 package() {
-    make -C build DESTDIR="$pkgdir" install
+    DESTDIR="$pkgdir" cmake --install build
 }
