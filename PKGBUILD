@@ -3,7 +3,7 @@
 # Generator  : CPANPLUS::Dist::Arch 1.32
 
 pkgname='perl-mojolicious'
-pkgver='9.55'
+pkgver='9.56'
 pkgrel='1'
 pkgdesc="Real-time web framework"
 arch=('any')
@@ -14,8 +14,8 @@ makedepends=()
 optdepends=('perl-cpanel-json-xs>=4.09: Faster JSON encoding and decoding' 'perl-role-tiny>=2.000001: Role support')
 url='https://metacpan.org/release/Mojolicious'
 source=("https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-${pkgver}.tar.gz")
-md5sums=('3c242cee406f2348b8a9368f7cd735bb')
-sha512sums=('f8543254b7d7411767debcdcb84561ac285fae10388df2effcd2f5e50b5b258ccb5c7dc4224c42d0d6b7661880111b7aee55b22c966b336bb7014e00925365cc')
+md5sums=('acbc8ad31f276319fe33425f774f9cf2')
+sha512sums=('ffb974de888615472f6caaa71042a8107cf3bb8465c597fd513c7c6c7e05a88f027dc12fec075ff711a0ec84715595ccf701d3127b8f33c04a5959cfce442ec4')
 _distdir="Mojolicious-${pkgver}"
 
 build() {
