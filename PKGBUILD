@@ -20,7 +20,7 @@ source=(
 # Real SHA256 of the pinned requirements file (maintained by the update script)
 sha256sums=(
   '468fead6288efdb07debee81c2d1686a6ac2827cebe694eade75f0469fda2ea8'
-  'a4927028b94ac02664c1184c70f9c13e3f155d7a7c164f4ff9e7c117635abcbf'
+  'c06a2e89776158160f3ad9decd63c0c194c5185d148cb3022445c58c8e9e3706'
 )
 
 prepare() {
