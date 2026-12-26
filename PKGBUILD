@@ -3,7 +3,7 @@
 # For the AUR. libghostty-vt is the pinned archive in the source tree
 # (packaging/libghostty-vt), installed privately in /usr/lib/flickterm.
 pkgname=flickterm
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='Cross-platform terminal app powered by libghostty and GTK4'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('python-gobject: plugins in Python'
             'curl: install plugins from Preferences')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 # The AUR's copy has the checksum (.github/workflows/packages.yml).
-sha256sums=('956dfd582fcab87509de9252756464f299ccb834e1d7e87a9e936dda848f92a0')
+sha256sums=('59d9bc187fe6f94000c971f7665aa20f543b3ae43f6f8854038a415f85d09642')
 
 build() {
   cd "$pkgname-$pkgver"
