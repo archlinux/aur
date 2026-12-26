@@ -4,13 +4,16 @@ _name=azure-functions-core-tools
 _pkgname=${_name}-4
 pkgname=${_pkgname}-bin
 pkgver=4.17.0 # renovate: datasource=github-tags depName=Azure/azure-functions-core-tools
-pkgrel=1
+pkgrel=2
 pkgdesc="Command line tools for Azure Functions (v4)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Azure/${_name}"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'icu' 'openssl' 'zlib')
-optdepends=('dotnet-runtime: to install extensions and run .NET functions')
+depends=('glibc' 'icu' 'libgcc' 'libstdc++' 'openssl' 'zlib')
+optdepends=(
+    'dotnet-runtime: to install extensions and run .NET functions'
+    'openssl-3: OpenSSL 3 runtime required by embedded legacy in-proc6/in-proc8 hosts'
+)
 provides=("${_name}" "${_pkgname}")
 conflicts=("${_name}" "${_name}-bin" "${_pkgname}")
 options=('!strip' 'staticlibs')
