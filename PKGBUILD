@@ -4,13 +4,13 @@
 pkgname=dbml-ui-git
 _pkgname=${pkgname%-git}
 pkgver=1.0.0.r0.g5e2a771
-pkgrel=1
+pkgrel=2
 pkgdesc='Database schema diagram editor using DBML'
 arch=(x86_64)
 url='https://github.com/BoilingSoup/DBML-UI'
 license=('MIT')
 depends=(
-  gcc-libs
+  libgcc
   glibc
   hicolor-icon-theme
   gtk3
@@ -20,9 +20,9 @@ makedepends=(
   cargo
 )
 options=('!lto' '!strip' '!debug')
-provides=("$_pkgname")
-conflicts=("$_pkgname")
-source=("$_pkgname::git+$url")
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
+source=("${_pkgname}::git+${url}")
 sha256sums=('SKIP')
 
 prepare() {
@@ -46,7 +46,7 @@ build() {
 
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix $srcdir=src"
+  export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix ${srcdir}=src"
   cargo build --frozen --release
 }
 
@@ -61,21 +61,12 @@ check() {
 package() {
   cd "${_pkgname}"
 
-  install -Dm755 "target/release/$_pkgname" "${pkgdir}/usr/bin/$_pkgname"
+  install -Dm755 "target/release/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
 
   for px in {16,32,48,128,256}; do
-    install -Dm644 "icons/app-icon-$px.png" "${pkgdir}/usr/share/icons/hicolor/${px}x${px}/apps/$_pkgname.png"
+    install -Dm644 "icons/app-icon-${px}.png" "${pkgdir}/usr/share/icons/hicolor/${px}x${px}/apps/${_pkgname}.png"
   done
   
-  install -d "${pkgdir}/usr/share/applications"
-  cat > "${pkgdir}/usr/share/applications/$_pkgname.desktop" <<DESKTOP
-  [Desktop Entry]
-  Type=Application
-  Name=DBML-UI
-  Comment=DBML diagram editor
-  Exec=dbml-ui
-  Icon=dbml-ui
-  Categories=Development;Database;
-DESKTOP
+  install -Dm644 packaging/flatpak/io.github.boilingsoup.dbmlui.desktop "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
 }
