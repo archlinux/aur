@@ -1,0 +1,33 @@
+pkgbase = fennecpace-bin
+	pkgdesc = Controls FTMS treadmills over Bluetooth (early development, includes a simulator)
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/FennecPace/FennecPace
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = alsa-lib
+	depends = dbus
+	depends = fontconfig
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libstdc++
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrender
+	depends = wayland
+	optdepends = bluez: Bluetooth treadmill connection and the foot pod (send speed to a watch)
+	optdepends = speech-dispatcher: voice cues when the built-in voice cannot speak (spd-say)
+	optdepends = espeak-ng: voice cues when the built-in voice cannot speak, without speech-dispatcher
+	provides = fennecpace=0.5.1
+	conflicts = fennecpace
+	options = !strip
+	options = !debug
+	source = https://github.com/FennecPace/FennecPace/releases/download/v0.5.1/fennecpace-0.5.1-1-x86_64.pkg.tar.zst
+	sha256sums = c11e1864427ec24d6c120b01cd1d6a9b524186335114fa0d165cfd21391033be
+
+pkgname = fennecpace-bin
