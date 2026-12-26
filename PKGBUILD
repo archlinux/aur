@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=thunar-smart-actions-git
-pkgver=r15.0a722ce
+pkgver=r16.183d8be
 pkgrel=1
 pkgdesc="Context-aware Thunar actions for clipboard images, symlinks, file conversion and custom scripts"
 arch=('x86_64' 'aarch64')
