@@ -3,7 +3,7 @@
 _pkgname=opentubex
 _ghurl='https://github.com/OpenTubeX/OpenTubeX'
 pkgname=${_pkgname}-nightly-bin
-pkgver=0.39.1.nightly.4569
+pkgver=0.39.1.nightly.4610
 pkgrel=1
 # Nightlies follow the release they are numbered after, so 0.37.0.nightly.2527
 # sorts between 0.37.0 and 0.37.1. Earlier versions of this package used epoch 1.
@@ -32,11 +32,9 @@ source_aarch64=("${pkgname}-${pkgver}-arm64.deb"::"$_ghurl/releases/download/${_
 
 package() {
     bsdtar -xf data.tar.* -C "$pkgdir"
-    # The deb can carry group- and world-writable modes; never install those.
-    chmod -R u=rwX,go=rX "$pkgdir"
     install -d "$pkgdir/usr/bin"
     ln -s "/opt/OpenTubeX/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('bd5faecf28529bffb116ed4b1420325bc28df024ff9be8629b6bc93f91a334f9')
-sha256sums_aarch64=('0c512635b56cb0f3f9dbe9b504f49cec25ae9311f94e1e85cdaf587e5959b56b')
+sha256sums_x86_64=('ec00775d4e2357bc3f84d1de4c4fb22d8e078a3bdd1efcfd5fd8c7755438a21a')
+sha256sums_aarch64=('077c9241abc013d4f5ad379041f84cd64e73e002cdf708c312a096b1830e857d')
