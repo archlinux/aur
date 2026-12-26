@@ -4,15 +4,16 @@ pkgname='mautrix-signal'
 _name='signal'
 pkgver=0.2612.0
 _libsigver="0.109.3"
-pkgrel=1
+pkgrel=2
 pkgdesc="A Matrix-Signal puppeting bridge (go rewrite)"
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://github.com/mautrix/signal"
 license=('AGPL-3.0-or-later')
 depends=(
   'glibc'
-  'gcc-libs'
   'libolm'
+  'libgcc'
+  'libstdc++'
 )
 makedepends=(
   'go'

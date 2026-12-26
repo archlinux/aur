@@ -1,7 +1,7 @@
 pkgbase = mautrix-signal
 	pkgdesc = A Matrix-Signal puppeting bridge (go rewrite)
 	pkgver = 0.2612.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mautrix/signal
 	install = mautrix-signal.install
 	arch = x86_64
@@ -11,8 +11,9 @@ pkgbase = mautrix-signal
 	makedepends = go
 	makedepends = libsignal-ffi=0.109.3
 	depends = glibc
-	depends = gcc-libs
 	depends = libolm
+	depends = libgcc
+	depends = libstdc++
 	backup = etc/mautrix-signal/config.yaml
 	backup = etc/mautrix-signal/registration.yaml
 	source = https://github.com/mautrix/signal/archive/refs/tags/v0.2612.0.tar.gz
