@@ -1,6 +1,6 @@
 pkgbase = python-can_ada-git
 	pkgdesc = Python bindings for Ada, a fast and WHATWG spec-compliant URL parser (development version)
-	pkgver = 3.0.0.r0.gb950b43
+	pkgver = 3.1.0.r0.g62f7ed9
 	pkgrel = 1
 	url = https://github.com/TkTech/can_ada
 	arch = aarch64
@@ -12,9 +12,10 @@ pkgbase = python-can_ada-git
 	makedepends = python-installer
 	makedepends = python-scikit-build-core
 	makedepends = python-wheel
-	depends = gcc-libs
 	depends = glibc
-	depends = python>=3.9
+	depends = libgcc
+	depends = libstdc++
+	depends = python
 	provides = python-can_ada
 	conflicts = python-can_ada
 	source = git+https://github.com/TkTech/can_ada.git
