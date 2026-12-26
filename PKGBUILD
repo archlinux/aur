@@ -1,11 +1,11 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic-qt
-pkgver=3.8.0
-pkgrel=2
+pkgver=3.9.0
+pkgrel=1
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage"
 arch=('x86_64')
 url="https://github.com/maci0/appattic"
-license=('LicenseRef-proprietary' 'Apache-2.0' 'OFL-1.1')
+license=('LicenseRef-proprietary' 'Apache-2.0')
 depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'pkgconf' 'clang' 'patchelf')
 conflicts=('appattic-bin')
@@ -19,7 +19,7 @@ source=(
   "https://github.com/bytecodealliance/wasmtime/releases/download/v28.0.0/wasmtime-v28.0.0-x86_64-linux-c-api.tar.xz"
 )
 sha256sums=(
-  'b83c8da2a57ca4c0b71f85cb222adc24b354a2acaea0d95108e8b8109c5c6278'
+  'bb93667f071050115b1fe448959e3a66aa968c2cce45871a40ed6ab4b5b29846'
   '3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
   '23f282f333f07ec82a838928cbc86355cc4978c3618080d1a2e5714fec8411bf'
 )
@@ -55,6 +55,4 @@ package() {
   patchelf --set-rpath '$ORIGIN/../lib/appattic' "${pkgdir}/usr/bin/appattic-qt"
   install -Dm644 "${srcdir}/wasmtime-v28.0.0-x86_64-linux-c-api/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-wasmtime"
-  install -Dm644 ui/linux-qt/fonts/Michroma-OFL.txt \
-    "${pkgdir}/usr/share/licenses/${pkgname}/Michroma-OFL.txt"
 }

@@ -1,12 +1,11 @@
 pkgbase = appattic-qt
 	pkgdesc = Leftovers, stale apps, unused packages, and disk usage
-	pkgver = 3.8.0
-	pkgrel = 2
+	pkgver = 3.9.0
+	pkgrel = 1
 	url = https://github.com/maci0/appattic
 	arch = x86_64
 	license = LicenseRef-proprietary
 	license = Apache-2.0
-	license = OFL-1.1
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = pkgconf
@@ -19,10 +18,10 @@ pkgbase = appattic-qt
 	depends = hicolor-icon-theme
 	conflicts = appattic-bin
 	options = !buildflags
-	source = appattic-3.8.0.tar.gz::https://github.com/maci0/appattic/archive/refs/tags/v3.8.0.tar.gz
+	source = appattic-3.9.0.tar.gz::https://github.com/maci0/appattic/archive/refs/tags/v3.9.0.tar.gz
 	source = https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
 	source = https://github.com/bytecodealliance/wasmtime/releases/download/v28.0.0/wasmtime-v28.0.0-x86_64-linux-c-api.tar.xz
-	sha256sums = b83c8da2a57ca4c0b71f85cb222adc24b354a2acaea0d95108e8b8109c5c6278
+	sha256sums = bb93667f071050115b1fe448959e3a66aa968c2cce45871a40ed6ab4b5b29846
 	sha256sums = 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
 	sha256sums = 23f282f333f07ec82a838928cbc86355cc4978c3618080d1a2e5714fec8411bf
 
