@@ -1,13 +1,13 @@
 # Maintainer: Jax Young <jaxvanyang@gmail.com>
 pkgname=mydict-git
 _name="${pkgname%-git}"
-pkgver=r66.04668cf
-pkgrel=2
+pkgver=r85.821506a
+pkgrel=1
 pkgdesc="Simple & fast dictionary application powered by ODict"
 arch=(x86_64)
 url="https://github.com/jaxvanyang/mydict"
 license=('GPL-3.0-or-later')
-depends=(glibc gcc-libs bzip2 libxkbcommon xz hicolor-icon-theme oniguruma)
+depends=(glibc libgcc bzip2 libxkbcommon xz hicolor-icon-theme oniguruma)
 makedepends=(git just cargo)
 provides=("$_name")
 conflicts=("$_name")
