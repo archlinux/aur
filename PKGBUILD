@@ -7,7 +7,7 @@ pkgver=3.0.2
 pkgrel=1
 pkgdesc="Builds a native PC port of Ocarina of Time (Switch 2) from your own copy of the game (upstream AppImage)"
 arch=('x86_64')
-url="https://git.notrexed.dev/Hookshot/Hookshot"
+url="https://github.com/ItsNotRexed/Hookshot"
 license=('GPL-3.0-or-later')
 # the AppImage brings Python with Tk, clang, lld, a glibc sysroot, FFmpeg and
 # SDL2; these are what its files link to outside the bundle (readelf -d).
