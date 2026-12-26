@@ -1,6 +1,6 @@
 pkgbase = gixy-next
 	pkgdesc = Nginx configuration static analyzer
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://gixy.io
 	arch = any
@@ -20,8 +20,8 @@ pkgbase = gixy-next
 	conflicts = gixy-git
 	conflicts = gixy-ng
 	conflicts = gixy-ng-git
-	source = Gixy-Next-0.13.0.tar.gz::https://github.com/MegaManSec/gixy-next/archive/refs/tags/v0.13.0.tar.gz
-	sha512sums = 28082ec837aad76877f764c80e14ce1e9e7f118c3fef9f1fadccb74368342a059b7143b1b267eb4bb56d22f1922acfb964f01f9c37b745c0612505d8005a8e3c
-	b2sums = 63c185e11bcd2ee0b24bc55f322917af4b881d07da446d0a4e76cb223b6878e71536084a06a7c22bb251355f9e65788c4aebd1f8dfb558f31a4ee08498a45654
+	source = Gixy-Next-0.13.1.tar.gz::https://github.com/MegaManSec/gixy-next/archive/refs/tags/v0.13.1.tar.gz
+	sha512sums = 31af6f0957ca5880bf01e3b37a6ca9fe1a26e049f76487af11be46de8150d8b703c2614be0f63f1d37a1d422f1ee22d4ce9f7057181da42dc6c55e98e703c141
+	b2sums = d49ef8c7c723afa073eb05752a53a225a4c651368c421a486f3769c855e2055abb5f32052e07cb6ffd8837f60e49100347abd6e77c6cd52eb6e6fba397c70043
 
 pkgname = gixy-next
