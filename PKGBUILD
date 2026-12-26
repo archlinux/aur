@@ -2,14 +2,14 @@
 
 pkgname=magnifico-bin
 pkgver=1.0.7
-pkgrel=2
+pkgrel=3
 pkgdesc='Native GNOME disk cleaner built with Rust, GTK 4 and libadwaita (prebuilt RPM)'
 arch=('x86_64')
 url='https://github.com/wfpaisa/Magnifico'
 license=('MIT')
 depends=(
     'glibc'
-    'gcc-libs'
+    'libgcc'
     'glib2'
     'gtk4'
     'libadwaita>=1.5'

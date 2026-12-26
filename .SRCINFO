@@ -1,12 +1,12 @@
 pkgbase = magnifico-bin
 	pkgdesc = Native GNOME disk cleaner built with Rust, GTK 4 and libadwaita (prebuilt RPM)
 	pkgver = 1.0.7
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/wfpaisa/Magnifico
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = glib2
 	depends = gtk4
 	depends = libadwaita>=1.5
