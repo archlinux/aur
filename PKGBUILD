@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=bliggity-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Terminal UI for Git that reads repositories in-process, written in Blood"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!strip' '!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/bliggity-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('41edaf01820fcb9ab324a263f63d0406dfc49d8920750e7d3dde2ad3f4ab5b3d')
+sha256sums_x86_64=('7afffe1ff609977e2471409753ac0f4a9188228183c57e9e339cc39c6e751ff4')
 
 package() {
   cd "bliggity-${pkgver}-linux-${CARCH}"
