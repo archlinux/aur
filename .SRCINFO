@@ -1,6 +1,6 @@
 pkgbase = mcpstore-bin
 	pkgdesc = Manage MCP services
-	pkgver = 2.3.7
+	pkgver = 2.3.9
 	pkgrel = 1
 	url = https://github.com/ip2a/mcpstore
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = mcpstore-bin
 	provides = mcpstore
 	conflicts = mcpstore
 	options = !debug
-	source_x86_64 = mcpstore-bin-2.3.7-x86_64.tar.gz::https://github.com/ip2a/mcpstore/releases/download/v2.3.7/mcpstore-v2.3.7-linux-x64-gnu.tar.gz
-	sha256sums_x86_64 = 4b1a07845b5e67d76490002c0af15a29185352d8954848742fa5a2edd23f17fb
-	source_aarch64 = mcpstore-bin-2.3.7-aarch64.tar.gz::https://github.com/ip2a/mcpstore/releases/download/v2.3.7/mcpstore-v2.3.7-linux-arm64-gnu.tar.gz
-	sha256sums_aarch64 = 71e280566096ee7a2bc99dc697e788c93ed2b9c02dbc478a211c5ead33943169
+	source_x86_64 = mcpstore-bin-2.3.9-x86_64.tar.gz::https://github.com/ip2a/mcpstore/releases/download/v2.3.9/mcpstore-v2.3.9-linux-x64-gnu.tar.gz
+	sha256sums_x86_64 = 45e02c202fecd4ed01dda17e4a13903559a473363dcb575eace274d9d0ce649f
+	source_aarch64 = mcpstore-bin-2.3.9-aarch64.tar.gz::https://github.com/ip2a/mcpstore/releases/download/v2.3.9/mcpstore-v2.3.9-linux-arm64-gnu.tar.gz
+	sha256sums_aarch64 = b3499c92935cf85ef11f7d00cccd5939a2b02b192b6f35c001bfc310fcdcc348
 
 pkgname = mcpstore-bin
