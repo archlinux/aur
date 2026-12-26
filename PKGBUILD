@@ -1,7 +1,7 @@
 # Maintainer: Carla Grimm < dgrmm7 [replace this with the swirly a sign] vegri[dot]net >
 pkgname=ov-client
 pkgver="0.32.11"
-pkgrel=1
+pkgrel=3
 epoch=
 pkgdesc="Client to share and receive spatial realtime Audio"
 arch=('x86_64'
