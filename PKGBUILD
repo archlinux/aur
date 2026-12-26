@@ -1,24 +1,25 @@
 # Maintainer: marcool04
 pkgname=noseyparker
 pkgver=0.24.0
-pkgrel=1
+pkgrel=2
 pkgdesc="find secrets and sensitive information in textual data and Git history"
 arch=('x86_64')
 url="https://github.com/praetorian-inc/noseyparker"
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
+  'libstdc++'
 )
 makedepends=(
   'boost'
 	'cargo'
-	'cmake'
-  'pkgconfig' # This is a vectorscan dep
+  'cmake'
+  'pkgconfig'
 )
 source=("${pkgname}-${pkgver}::${url}/archive/refs/tags/v${pkgver}.zip")
 sha256sums=('5206bf565d9f1ae060e28e017dc50578dc531e62335ca69840d27bc80e958575')
-options=(!lto) # Vectorscan build fails with LTO
+options=(!lto)
 build() {
 	cd "$srcdir/${pkgname}-${pkgver}"
 	export RUSTUP_TOOLCHAIN="stable"
