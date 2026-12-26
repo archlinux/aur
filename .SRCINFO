@@ -1,6 +1,6 @@
 pkgbase = servo-nightly-bin
 	pkgdesc = Parallel Browser Project: web browser written in Rust
-	pkgver = 20261225
+	pkgver = 20261226
 	pkgrel = 1
 	url = https://servo.org
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = servo-nightly-bin
 	depends = xcb-util
 	provides = servo
 	conflicts = servo
-	source = servo-20261225.tar.gz::https://github.com/servo/servo-nightly-builds/releases/download/2026-12-25/servo-x86_64-linux-gnu.tar.gz
-	source = servo-20261225.tar.gz.sha256::https://github.com/servo/servo-nightly-builds/releases/download/2026-12-25/servo-x86_64-linux-gnu.tar.gz.sha256
+	source = servo-20261226.tar.gz::https://github.com/servo/servo-nightly-builds/releases/download/2026-12-26/servo-x86_64-linux-gnu.tar.gz
+	source = servo-20261226.tar.gz.sha256::https://github.com/servo/servo-nightly-builds/releases/download/2026-12-26/servo-x86_64-linux-gnu.tar.gz.sha256
 	source = LICENSE-servo::https://raw.githubusercontent.com/servo/servo/main/LICENSE
-	sha256sums = 35c069ddba41bedbd6af2366c59b5482bad7a90822257e4a3b1dc938549b4a41
-	sha256sums = 2e8977df77648731102df61c54c4c4c6b8e23c8f08791f66221094416bd6a5f5
+	sha256sums = 2c3da2507ae9ac74e063063532e91416442bae7cde76a98f24dff1f03652068a
+	sha256sums = 0ce293b51ed267ded65375c0fd27ba9f11be618c7cd09fb1c96d1d5892544045
 	sha256sums = 1af2d2b02d9c86030d29ed77117ca7a1b0e4b6ff35bcf8eeb124867d0f5cb59e
 
 pkgname = servo-nightly-bin
