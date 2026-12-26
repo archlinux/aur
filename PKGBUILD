@@ -18,11 +18,12 @@ arch=('x86_64')
 url='https://mooedit.sourceforge.net/'
 license=('LGPL-2.1-only')
 depends=('libsm')
-depends+=('glibc' 'gcc-libs' 'glib2' 'at-spi2-core' 'bash' 'cairo' 'gdk-pixbuf2' 'gtk2' 'hicolor-icon-theme' 'libice' 'libx11' 'libxml2' 'pango')
+depends+=('glibc' 'libgcc' 'libstdc++' 'glib2' 'at-spi2-core' 'bash' 'cairo' 'gdk-pixbuf2' 'gtk2' 'hicolor-icon-theme' 'libice' 'libx11' 'libxml2' 'pango')
 #depends+=('pcre') # this isn't used
 makedepends=('intltool' 'python')
 makedepends+=('glib2-devel' 'pkg-config')
 optdepends=('ctags: Show functions in the open document')
+options=('!debug')
 _srcdir="${pkgname}-${pkgver}"
 source=(
   "https://downloads.sourceforge.net/mooedit/${_srcdir}.tar.bz2"
