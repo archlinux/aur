@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-pa-in
 	pkgdesc = Punjabi (India) language pack for Firefox Nightly
-	pkgver = 164.0a1.20261225.093654
+	pkgver = 164.0a1.20261226.094350
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-pa-in
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-pa-IN-164.0a1.20261225.093654.xpi
-	source = firefox-nightly-i18n-pa-IN-164.0a1.20261225.093654.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.pa-IN.langpack.xpi
-	sha256sums = 4ed80a6eca39504eba1b57972c5c3c53ab7830ca57bc1b955017ecb3f641b69d
+	noextract = firefox-nightly-i18n-pa-IN-164.0a1.20261226.094350.xpi
+	source = firefox-nightly-i18n-pa-IN-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.pa-IN.langpack.xpi
+	sha256sums = d4e07b7238a8091f27b969824a1c1fed127c2e54f407c93feb19589579920e46
 
 pkgname = firefox-nightly-i18n-pa-in
