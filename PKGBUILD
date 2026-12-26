@@ -1,21 +1,29 @@
 pkgname=wayloupe-git
-pkgver=0.1.2.r0.g8b14530
+pkgver=0.1.3dev1
 pkgrel=1
-pkgdesc='A Wayland screen magnifier with lens and fullscreen modes (git build)'
+pkgdesc='Wayland screen magnifier with lens and fullscreen modes'
 arch=('x86_64')
 url='https://github.com/jmylchreest/wayloupe'
 license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 provides=("wayloupe=$pkgver")
-conflicts=('wayloupe')
-source=("git+$url.git" LICENSE)
-sha256sums=('SKIP' 'da106d17d8b5f2bf746fc85325502fbb2f5d71698448dbfbeab28dfaa9c129eb')
+conflicts=('wayloupe' 'wayloupe-bin')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "git+$url.git"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+    LICENSE
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+    'da106d17d8b5f2bf746fc85325502fbb2f5d71698448dbfbeab28dfaa9c129eb'
+)
 
 pkgver() {
-    cd "$srcdir/wayloupe"
-    git describe --tags --long --match 'v[0-9]*' --abbrev=7 |
-        sed -E 's/^v//; s/-([0-9]+)-(g[0-9a-f]+)$/.r\1.\2/'
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/wayloupe"
 }
 
 prepare() {
