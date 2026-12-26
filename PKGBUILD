@@ -1,7 +1,7 @@
 # Maintainer: tarball <bootctl@gmail.com>
 
 pkgname=music-player-bin
-pkgver=0.4.4
+pkgver=0.4.8
 pkgrel=1
 pkgdesc='An extensible music server written in Rust, with its Slint desktop client'
 url='https://github.com/tsirysndr/music-player'
@@ -39,10 +39,10 @@ sha256sums=('baf06a790cf152622a3f19c707805db724cd6a55a3398df45146feb62ff501f3'
             '1f22d9afa4d151cc808950ee2beb4d5296e13aec13f964cea6a55f0f79e38cda'
             '14c3b4f98f4a064b196aaf158303973ab522e8a33432911733867ded4cb65502'
             'ef1b2fbff4acad220b65d44d9850de3969b38b6a99aa835820381bec4ddb3a27')
-sha256sums_x86_64=('16cf22de3afecfd67003e5db195c439c6d253bcd66283e5e15d1e3fee7f8d784'
-                   'b1af09a3eb0106dd183c3ece3a1b6d2c181c3565f808284b2cf2dbb3b4dc8e3d')
-sha256sums_aarch64=('0f28dfe1e6e46912e4cfff437172bc602d96c90a5be7beacd97cf92d598fc843'
-                    '2174277677eec98fa33c4c09ae78cc957ca8c56df10529f8317f1f4eeba71505')
+sha256sums_x86_64=('9822dd4227bac328b5b3e4574d38ee585147281c3d44c82713c5e3aae030a305'
+                   'cd333cb6cdf817fdbf6ad43677f86f92142e1f1ef3edbd338fe0ff4743cc35f6')
+sha256sums_aarch64=('5c407ca172e5ae1a5004a64fde0c55fd9364636306267947bb6853529000dbc8'
+                    '423647f5fe1b608dbb20419c8e68ac066c135d657f5ff83942d749107726915c')
 
 package() {
   install -Dm755 music-player \
