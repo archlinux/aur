@@ -1,6 +1,6 @@
 pkgbase = manggo
 	pkgdesc = Desktop translation and screenshot OCR assistant
-	pkgver = 1.4.3
+	pkgver = 1.4.4
 	pkgrel = 1
 	url = https://manggo.pylogmon.cn/
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = manggo
 	optdepends = xdg-utils: open external links and files
 	options = !strip
 	options = !debug
-	source_x86_64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.3/manggo_1.4.3_amd64.deb
-	sha256sums_x86_64 = 405593ee182d29b4ddfe5ac420ebfa69e86063b6e358bcb6e995545f5d1c5358
-	source_aarch64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.3/manggo_1.4.3_arm64.deb
-	sha256sums_aarch64 = 33b18e54185c225893007ab2780ceda585c2a66ec860b03a40e7014081fb9a9a
+	source_x86_64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.4/manggo_1.4.4_amd64.deb
+	sha256sums_x86_64 = 6aef15730aed7daaa9c9067613943fa5c1b17293bcbf74b0208dbbad76ac920f
+	source_aarch64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.4/manggo_1.4.4_arm64.deb
+	sha256sums_aarch64 = 7d3ebe3a1f6f576a56f79861bc8991fec56dbc468a1cdbc8cf00148df4eec955
 
 pkgname = manggo
