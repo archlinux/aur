@@ -1,14 +1,13 @@
 pkgbase = dev-proxy
 	pkgdesc = Simulate API failures, throttling, and chaos, all from your command line
 	pkgver = 4.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/dotnet/dev-proxy
 	arch = x86_64
 	license = MIT
 	makedepends = dotnet-sdk-11.0
 	depends = dotnet-runtime-11.0
 	depends = aspnet-runtime-11.0
-	depends = gcc-libs
 	depends = glibc
 	conflicts = dev-proxy-bin
 	source = dev-proxy-4.1.0.tar.gz::https://github.com/dotnet/dev-proxy/archive/refs/tags/v4.1.0.tar.gz
