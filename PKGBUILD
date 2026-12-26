@@ -5,12 +5,12 @@
 
 pkgname=marp-cli-bin
 pkgver=4.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A CLI interface for Marp and Marpit based converters'
 url='https://github.com/marp-team/marp-cli'
 arch=('x86_64')
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libatomic' 'libgcc' 'libstdc++')
 conflicts=('marp-cli')
 options=('!strip') # Stripping causes "Pkg: Error reading from file."
 replaces=('marp')

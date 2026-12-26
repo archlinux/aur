@@ -1,11 +1,14 @@
 pkgbase = marp-cli-bin
 	pkgdesc = A CLI interface for Marp and Marpit based converters
 	pkgver = 4.5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/marp-team/marp-cli
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = glibc
+	depends = libatomic
+	depends = libgcc
+	depends = libstdc++
 	conflicts = marp-cli
 	replaces = marp
 	options = !strip
