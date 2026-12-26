@@ -1,7 +1,7 @@
 pkgbase = thrm-bin
 	pkgdesc = Flydigi BS-series laptop cooler controller (prebuilt)
 	pkgver = 3.11.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TIANLI0/THRM
 	arch = x86_64
 	license = MIT
@@ -18,7 +18,7 @@ pkgbase = thrm-bin
 	conflicts = thrm
 	options = !strip
 	options = !debug
-	source = https://github.com/TIANLI0/THRM/releases/download/v3.11.0/THRM-linux-amd64-portable.tar.gz
+	source = THRM-linux-amd64-portable-3.11.0.tar.gz::https://github.com/TIANLI0/THRM/releases/download/v3.11.0/THRM-linux-amd64-portable.tar.gz
 	source = thrm.desktop::https://raw.githubusercontent.com/TIANLI0/THRM/v3.11.0/packaging/linux/thrm.desktop
 	source = LICENSE::https://raw.githubusercontent.com/TIANLI0/THRM/v3.11.0/LICENSE
 	sha256sums = c9b59db3189565667ecf057d37a5edc8fcfe579d950da60c7286adab2eafe20d

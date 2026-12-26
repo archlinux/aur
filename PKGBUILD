@@ -3,7 +3,7 @@
 
 pkgname=thrm-bin
 pkgver=3.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Flydigi BS-series laptop cooler controller (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TIANLI0/THRM'
@@ -24,7 +24,7 @@ conflicts=('thrm')
 options=('!strip' '!debug')
 
 source=(
-  "https://github.com/TIANLI0/THRM/releases/download/v${pkgver}/THRM-linux-amd64-portable.tar.gz"
+  "THRM-linux-amd64-portable-${pkgver}.tar.gz::https://github.com/TIANLI0/THRM/releases/download/v${pkgver}/THRM-linux-amd64-portable.tar.gz"
   "thrm.desktop::https://raw.githubusercontent.com/TIANLI0/THRM/v${pkgver}/packaging/linux/thrm.desktop"
   "LICENSE::https://raw.githubusercontent.com/TIANLI0/THRM/v${pkgver}/LICENSE"
 )
@@ -45,7 +45,7 @@ prepare() {
 package() {
   install -Dm755 "${srcdir}/thrm" "${pkgdir}/usr/bin/thrm"
   install -Dm755 "${srcdir}/thrm-core" "${pkgdir}/usr/bin/thrm-core"
-  install -Dm755 "${srcdir}/thrm-rapl-helper" "${pkgdir}/usr/bin/thrm-rapl-helper"
+  install -Dm755 "${srcdir}/THRM-linux-amd64/thrm-rapl-helper" "${pkgdir}/usr/bin/thrm-rapl-helper"
   install -Dm644 "${srcdir}/99-flydigi-fan.rules" \
     "${pkgdir}/usr/lib/udev/rules.d/99-flydigi-fan.rules"
   install -Dm644 "${srcdir}/thrm.desktop" \
