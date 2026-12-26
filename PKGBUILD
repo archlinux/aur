@@ -3,7 +3,7 @@
 
 pkgname=nyrna
 pkgver=2.27.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Suspend games and applications at any time and resume whenever you wish'
 arch=('x86_64')
 url="https://github.com/Merrit/nyrna"
@@ -26,8 +26,14 @@ prepare() {
 
     cd "$pkgname-$pkgver"
 
-    # Use latest stable Flutter via FVM
-    fvm use stable --pin --force --skip-pub-get
+    # The fork's branch was deleted, the same commit is only left in the original repo (PR 66)
+    sed -i 's|gepbird/hotkey_manager|leanflutter/hotkey_manager|' pubspec.yaml pubspec.lock
+
+    # Use the minimum Flutter version from upstream's lockfile, so it is fixed per release
+    local flutter_version
+    flutter_version=$(sed -n 's/^  flutter: ">=\([0-9.]*\).*/\1/p' pubspec.lock)
+    [[ -n $flutter_version ]] || return 1
+    fvm use "$flutter_version" --force --skip-pub-get
 
     # Enable desktop build
     fvm flutter --no-version-check config --no-analytics
