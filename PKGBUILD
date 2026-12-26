@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.86 deb, resolved against core+extra 2026-12-25; license from payload copyright/metainfo (GPL-3.0-or-later)
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.87 deb, resolved against core+extra 2026-12-26; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
-pkgver=0.1.86
+pkgver=0.1.87
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -58,7 +58,7 @@ optdepends=('geoclue: org.freedesktop.GeoClue2 geolocation service for WebKit lo
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('ebcff1c26067db0c949e7259fe305222fcfc5c094cec8475e1dd989e6590f1ae')
+sha256sums=('a90bb33f23be41d93831ea3b9a1125c93217f8fd43e6b7f5ddf942edd8ee1d50')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
