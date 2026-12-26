@@ -25,9 +25,6 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DOM_USE_CCACHE=OFF \
     -DOM_USE_SYSTEM_LIBFFI=ON \
-    -DOM_USE_SYSTEM_ZLIB=ON \
-    -DOM_USE_SYSTEM_MINIZIP=ON \
-    -DOM_USE_SYSTEM_EXPAT=ON \
     -DOM_ENABLE_GUI_CLIENTS=OFF \
     -B build .
   cmake --build build
