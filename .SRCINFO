@@ -1,0 +1,20 @@
+pkgbase = hyprbind-bin
+	pkgdesc = A GUI to display Hyprland keybindings
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/ry2x/HyprBind
+	arch = x86_64
+	license = MIT AND ISC
+	depends = glibc
+	depends = libgcc
+	depends = hyprland
+	depends = libxkbcommon
+	depends = wayland
+	depends = libglvnd
+	depends = fontconfig
+	provides = hyprbind
+	conflicts = hyprbind
+	source_x86_64 = https://github.com/ry2x/HyprBind/releases/download/v0.2.0/hyprbind-v0.2.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 444f2a7df41675b6a3c9e5b9a8bcdcb41e5646b3d53daad175b9b01c1b0ec852
+
+pkgname = hyprbind-bin
