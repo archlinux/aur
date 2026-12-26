@@ -6,7 +6,7 @@ pkgver=0.11.1
 pkgrel=1
 pkgdesc='Native Qt 6 Matrix desktop client using the official Rust Matrix SDK (prebuilt AppImage)'
 arch=('x86_64')
-url='https://www.lightning-matrix.org/'
+url='https://github.com/lightning-matrix/lightning'
 license=('GPL-3.0-or-later')
 depends=('fuse2' 'hicolor-icon-theme' 'zlib')
 provides=("${_pkgname}=${pkgver}")
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 
 _appimage="Lightning-${pkgver}-${CARCH}.AppImage"
 _sumfile="SHA256SUMS-${pkgver}"
-_release_url="https://github.com/Mizerd/lightning/releases/download/v${pkgver}"
+_release_url="https://github.com/lightning-matrix/lightning/releases/download/v${pkgver}"
 
 source_x86_64=(
   "${_appimage}::${_release_url}/${_appimage}"
