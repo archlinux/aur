@@ -1,7 +1,7 @@
 # Maintainer: Filip Parag <filip@parag.rs>
 
 pkgname=bas-celik-bin
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='A program for reading smart-card documents issued by the government of Serbia'
 arch=(x86_64)
@@ -11,14 +11,14 @@ url="https://github.com/ubavic/bas-celik/"
 license=(MIT)
 depends=(ccid opensc)
 source=("bas_celik-${pkgver}_amd64.tar.xz::https://github.com/ubavic/bas-celik/releases/download/v${pkgver}/bas-celik.linux.amd64.tar.xz")
-sha256sums=('0314e024a121870bd6921c8a42d33ff81ed5a6d818488b6babad5f8daa3d7b00')
+sha256sums=('e68093feee4d12d6f4ea543bfe92345ec5fc39e2e592fd2292804b0b28d9fe00')
 
 package()
 {
     export DESTDIR="${pkgdir}"
     export PREFIX="/usr"
     cd "${srcdir}/bas-celik" || exit 1
-    sed -E 's/:= "([^"]+)"/:= \1/g; /^Icon :=/ s/$/.png/' ./Makefile -i
+    # sed -E 's/:= "([^"]+)"/:= \1/g; /^Icon :=/ s/$/.png/' ./Makefile -i
     make install
 }
 

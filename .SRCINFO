@@ -1,6 +1,6 @@
 pkgbase = bas-celik-bin
 	pkgdesc = A program for reading smart-card documents issued by the government of Serbia
-	pkgver = 2.8.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/ubavic/bas-celik/
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = bas-celik-bin
 	depends = ccid
 	depends = opensc
 	conflicts = bas-celik
-	source = bas_celik-2.8.0_amd64.tar.xz::https://github.com/ubavic/bas-celik/releases/download/v2.8.0/bas-celik.linux.amd64.tar.xz
-	sha256sums = 0314e024a121870bd6921c8a42d33ff81ed5a6d818488b6babad5f8daa3d7b00
+	source = bas_celik-2.9.0_amd64.tar.xz::https://github.com/ubavic/bas-celik/releases/download/v2.9.0/bas-celik.linux.amd64.tar.xz
+	sha256sums = e68093feee4d12d6f4ea543bfe92345ec5fc39e2e592fd2292804b0b28d9fe00
 
 pkgname = bas-celik-bin
