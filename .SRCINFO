@@ -1,7 +1,7 @@
 pkgbase = foreman-bin
 	pkgdesc = Toolchain manager for Roblox projects
 	pkgver = 1.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Roblox/foreman
 	arch = aarch64
 	arch = x86_64
