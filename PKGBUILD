@@ -1,7 +1,7 @@
 # Maintainer: Antonio Prates <hello@aprates.dev>
 
 pkgname=fatscript-fry
-pkgver=4.8.0
+pkgver=4.9.0
 pkgrel=1
 pkgdesc="fry - FatScript Interpreter"
 arch=('x86_64' 'aarch64')

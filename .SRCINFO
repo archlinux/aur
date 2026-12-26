@@ -1,6 +1,6 @@
 pkgbase = fatscript-fry
 	pkgdesc = fry - FatScript Interpreter
-	pkgver = 4.8.0
+	pkgver = 4.9.0
 	pkgrel = 1
 	url = https://fatscript.org/
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = fatscript-fry
 	depends = libffi
 	depends = sdl2_mixer
 	depends = sdl2-compat
-	source = git+https://gitlab.com/fatscript/fry.git#tag=v4.8.0
+	source = git+https://gitlab.com/fatscript/fry.git#tag=v4.9.0
 	sha256sums = SKIP
 
 pkgname = fatscript-fry
