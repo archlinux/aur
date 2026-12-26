@@ -2,12 +2,12 @@
 
 pkgname=rivr-git
 pkgver=r1409.17e6486
-pkgrel=1
+pkgrel=2
 pkgdesc='Minimal native compiler, SSA optimizing code generator and C++/Rust-like systems programming language'
 arch=('x86_64' 'aarch64')
 url='https://github.com/rxrbln/rivr'
 license=('GPL-2.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libstdc++' 'glibc')
 makedepends=('git')
 provides=('rivr')
 conflicts=('rivr')
