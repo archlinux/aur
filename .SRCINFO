@@ -1,6 +1,6 @@
 pkgbase = niks3-bin
 	pkgdesc = S3-backed Nix binary cache with garbage collection
-	pkgver = 1.19.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://github.com/Mic92/niks3
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = niks3-bin
 	provides = niks3
 	conflicts = niks3
 	options = !debug
-	source_x86_64 = niks3-bin-1.19.0-x86_64.tar.gz::https://github.com/Mic92/niks3/releases/download/v1.19.0/niks3_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 5e13424d0f54d4bf26a69857539329bc8b3de14ab53ede967f527365fc64993b
-	source_aarch64 = niks3-bin-1.19.0-aarch64.tar.gz::https://github.com/Mic92/niks3/releases/download/v1.19.0/niks3_Linux_arm64.tar.gz
-	sha256sums_aarch64 = f06bd2bf4670c297cf22e0a44281f53b7b75325b64a5918a7159127c35d068c3
+	source_x86_64 = niks3-bin-1.20.0-x86_64.tar.gz::https://github.com/Mic92/niks3/releases/download/v1.20.0/niks3_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = cf81af96f51272f6e9641da7e0b96784135c2a38014dbb47701c0663ae026f4d
+	source_aarch64 = niks3-bin-1.20.0-aarch64.tar.gz::https://github.com/Mic92/niks3/releases/download/v1.20.0/niks3_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 1b36a974f72979c9032e68a300b5399ed163da4bd5127b85fdb5be139a48d043
 
 pkgname = niks3-bin
