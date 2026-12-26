@@ -3,14 +3,15 @@
 pkgname=intel-graphics-compiler-legacy-bin
 pkgver=1.0.17537.24
 _oclcommit=470cf0018e1ef6fc92eda1356f5f31f7da452abc
-pkgrel=1
+pkgrel=2
 pkgdesc='Intel Graphics Compiler for OpenCL (legacy platforms; pre-compiled binaries)'
 arch=('x86_64')
 url='https://github.com/intel/intel-graphics-compiler/'
 license=('MIT' 'Apache-2.0 WITH LLVM-exception')
 depends=(
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'zlib')
 makedepends=(
     'git')

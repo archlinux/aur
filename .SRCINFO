@@ -1,14 +1,15 @@
 pkgbase = intel-graphics-compiler-legacy-bin
 	pkgdesc = Intel Graphics Compiler for OpenCL (legacy platforms; pre-compiled binaries)
 	pkgver = 1.0.17537.24
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/intel/intel-graphics-compiler/
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0 WITH LLVM-exception
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	provides = intel-graphics-compiler=1.0.17537.24
 	provides = intel-opencl-clang
