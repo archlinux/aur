@@ -15,8 +15,8 @@ pkgbase=imagemagick-full
 pkgname=(
     'imagemagick-full'
     'imagemagick-full-doc')
-pkgver=7.1.2.38
-pkgrel=2
+pkgver=7.1.2.39
+pkgrel=1
 arch=('x86_64')
 _qdepth='32'
 pkgdesc="An image viewing/manipulation program (Q${_qdepth} HDRI with all possible features)"
@@ -71,24 +71,19 @@ makedepends=(
     'pango'
     'perl'
     'pstoedit-nomagick'
+    'thorvg'
     'ttf-dejavu'
     'xorgproto'
     'xz'
     'zlib'
     'zstd')
 source=("git+https://github.com/ImageMagick/ImageMagick.git#tag=${pkgver%.*}-${pkgver##*.}")
-sha256sums=('6ed761fa5bbd1b29a3c8ac111665eb11ca1f3c61b342b0a93eda710edf746db4')
+sha256sums=('1169e5d45fff20924fed683426580863f4423f3f79f76602dd9fc80d1e450811')
 validpgpkeys=('D8272EF51DA223E4D05B466989AB63D48277377A')  # Lexie Parsimoniae
-
-prepare() {
-    # https://github.com/ImageMagick/ImageMagick/issues/9194
-    # fix the guildedFilter Magick++ test when building with any flag that enables -mfma or -mavx
-    git -C ImageMagick cherry-pick --no-commit d1150d4cc38190ff70463ae1b176d68d6f7a03c4
-}
 
 build() {
     cd ImageMagick
-    export CFLAGS+=' -I/usr/include/FLIF'
+    export CFLAGS+=' -isystem/usr/include/FLIF'
     local _perldir
     _perldir="$(perl -V:vendorarch | sed "s/^vendorarch='//;s/'\;$//")"
     
@@ -144,6 +139,7 @@ build() {
         --with-raw \
         --with-rsvg \
         --with-tcmalloc \
+        --with-thorvg \
         --with-threads \
         --with-tiff \
         --with-uhdr \
@@ -167,6 +163,8 @@ build() {
 }
 
 check() {
+    unset SOURCE_DATE_EPOCH
+    ulimit -n 4096
     make -C ImageMagick check
 }
 
@@ -219,6 +217,7 @@ package_imagemagick-full() {
         'pstoedit-nomagick'
         'perl'
         'sh'
+        'thorvg'
         'ttf-dejavu'
         'xz'
         'zlib')
