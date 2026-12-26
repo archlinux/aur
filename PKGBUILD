@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=markr-git
-pkgver=1.1.0.r0.g053dd18
+pkgver=1.2.0.r0.g24509f5
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland'
 arch=('x86_64')
