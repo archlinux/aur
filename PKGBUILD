@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 pkgname=udon
-pkgver=0.066
+pkgver=0.067
 pkgrel=1
 epoch=0
 pkgdesc="Minimalistic CLI based End to End Encrypted (E2EE) message passing tool/service."
@@ -21,9 +21,9 @@ backup=()
 options=()
 install=
 changelog=
-source=("https://github.com/treedavies/udon/archive/refs/tags/udon-v0.066.tar.gz")
+source=("https://github.com/treedavies/udon/archive/refs/tags/udon-v0.067.tar.gz")
 noextract=()
-sha256sums=("5cd6eab2576b5ccdd1a895c7ea832144c16f88224bf8ca64fb0a6332b5e200f3")
+sha256sums=("aab0dac49054f864d2c4ab1fb382563b292ceb68576c70869b5632e7504e7513")
 validpgpkeys=()
 
 build() {
@@ -39,6 +39,7 @@ build() {
 package() {
 	cd "udon-$pkgname-v$pkgver"
 	python -m installer --destdir="$pkgdir" dist/*.whl
+
 	chmod +x "$pkgdir"/usr/lib/python3.*/site-packages/udon/udon.py
 	mkdir "$pkgdir"/usr/bin
 	ln -s /usr/lib/python3.14/site-packages/udon/udon.py "$pkgdir"/usr/bin/udon
