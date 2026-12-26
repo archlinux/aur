@@ -1,13 +1,13 @@
 # Maintainer: Jose Riha < jose 1711 gmail com >
 
 pkgname=gpmd85emulator-git
-pkgver=r180.0faf074
+pkgver=r205.4d2da4f
 pkgrel=1
 pkgdesc="Multiplatform GNU/GPL Tesla PMD 85 Emulator (git version)"
 arch=('i686' 'x86_64')
 url="https://github.com/mborik/GPMD85Emulator"
 license=('GPL')
-depends=('gcc-libs' 'sdl2' 'libgl')
+depends=('glibc' 'libgcc' 'libstdc++' 'sdl2' 'libgl')
 makedepends=('git' 'cmake')
 conflicts=('gpmd85emulator')
 provides=('gpmd85emulator')
