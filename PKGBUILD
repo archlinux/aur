@@ -1,7 +1,7 @@
 # Maintainer: Geequlim
 pkgname=t3-code-cli-bin
 pkgver=0.1.18
-pkgrel=1
+pkgrel=3
 pkgdesc='Self-contained T3 Code server and command-line interface'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Geequlim/aur-packages/tree/main/packages/t3-code-cli-bin'
@@ -23,7 +23,7 @@ package() {
   esac
 
   install -d "$pkgdir/opt/$pkgname" "$pkgdir/usr/bin"
-  cp -a "$srcdir/t3-${pkgver}-linux-${upstream_arch}/." "$pkgdir/opt/$pkgname/"
+  cp -a "$srcdir/t3-linux-${upstream_arch}/." "$pkgdir/opt/$pkgname/"
   ln -s "/opt/$pkgname/t3" "$pkgdir/usr/bin/t3"
   install -Dm644 "$srcdir/LICENSE-${pkgver}" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

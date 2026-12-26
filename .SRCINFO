@@ -1,7 +1,7 @@
 pkgbase = t3-code-cli-bin
 	pkgdesc = Self-contained T3 Code server and command-line interface
 	pkgver = 0.1.18
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/Geequlim/aur-packages/tree/main/packages/t3-code-cli-bin
 	arch = x86_64
 	arch = aarch64
