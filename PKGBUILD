@@ -1,15 +1,14 @@
 # Maintainer: jandrus <jlandrus@protonmail.com>
 pkgname=seebeck-node-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Seebeck stateless, strictly read-only HTTP GET Linux hardware telemetry daemon (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jandrus/seebeck"
 license=('AGPL-3.0-only')
-depends=('glibc')
+depends=('glibc' 'hwdata') # hwdata: the names of AMD GPUs
 optdepends=(
   'nvidia-utils: NVIDIA GPU telemetry via runtime-loaded libnvidia-ml.so.1'
-  'hwdata: PCI ID database for human-friendly AMD GPU names'
 )
 provides=('seebeck-node')
 conflicts=('seebeck-node')
@@ -17,8 +16,8 @@ backup=('etc/seebeck/node.toml')
 install=seebeck-node.install
 source_x86_64=("${url}/releases/download/v${pkgver}/seebeck-node-${pkgver}-x86_64-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/seebeck-node-${pkgver}-aarch64-linux-gnu.tar.gz")
-sha256sums_x86_64=('5ec190aa24bb8d984782c3146452ab42b6fed6625c6f09c756696b47eb538248')
-sha256sums_aarch64=('fd63285efda34cd87b348a45280a29e8b8c09dc22501f0d802d472f706a7cad1')
+sha256sums_x86_64=('3f9b0a77ee9eca964186293147f3a31aa6cca0e4dabab400c720a8a13f486046')
+sha256sums_aarch64=('6a3da00c1af57c0bab163c8da8f7d358871bea5376868adbf7248d800636d2ac')
 
 package() {
   install -Dm755 seebeck-node "${pkgdir}/usr/bin/seebeck-node"
