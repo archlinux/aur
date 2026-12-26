@@ -3,7 +3,7 @@
 # under resources/bin, so it doesn't depend on the upmix-core-bin package.
 
 pkgname=upmix-desktop-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Stereo to 5.1 upmixer: Electron + Chromium GUI with liquid/frosted glass, Material You, Monet (prebuilt)"
 arch=('x86_64')
@@ -19,14 +19,14 @@ depends=(
 )
 optdepends=('pipewire: WebRTC screen sharing under Wayland')
 provides=('upmix-desktop')
-conflicts=('upmix-desktop')
+conflicts=('upmix-desktop' 'upmix-core-bin')
 options=('!strip')
 source=(
   "upmix-desktop-${CARCH}-v${pkgver}.tar.gz::https://github.com/gensui-fuga/upmix-core/releases/download/v${pkgver}/upmix-desktop-linux-x64.tar.gz"
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'bfbc26c639c22ab2e406e12f888dfa50da37f1d8fd22a2b104cadf2e98ef51fe'
+  '05065c2e3cd0340753c3dafe345055e290cee010796b7dddfe163e0bac668bdb'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
