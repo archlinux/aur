@@ -1,7 +1,7 @@
 # Maintainer: Marco Ziliani (rylos)
 # AUR: rynas-agent (built from source). Copy to PKGBUILD in the AUR repository.
 pkgname=rynas-agent
-pkgver=0.8.38
+pkgver=0.9.110
 pkgrel=1
 pkgdesc="rynas PC backup agent: file backups to a rynas NAS and bare-metal restore from any live Linux"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('btrfs-progs: btrfs snapshots and restores'
             'dosfstools: restoring an ESP'
             'cryptsetup: restoring LUKS volumes')
 source=("rynas-${pkgver}.tar.gz::https://github.com/rylos/rynas/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('30e878a9f7fd7be972b388c2e96cdcffe3b2db1a8477ff9e144ed57e84815f8a')
+sha256sums=('ee17336ac6343696f1ea7dd2cf6df9a27b4c54d4d677d7b468cd5d61fdd389c2')
 
 prepare() {
   cd "rynas-${pkgver}/crates/rynas-agent"
