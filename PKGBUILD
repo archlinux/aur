@@ -1,11 +1,11 @@
 # Maintainer: Twooey Rhone twooey@rhone.dev
 
 pkgname=quiver-launcher-bin
-pkgver=4.0.0
+pkgver=4.4.1
 pkgrel=1
 pkgdesc='Launcher for downloading, installing, and running apps from GitHub and GitLab releases (prebuilt AppImage)'
 arch=('x86_64')
-url='https://github.com/tgeorgiadis/quiver-launcher'
+url='https://github.com/QuiverLauncher/quiver-launcher'
 license=('BUSL-1.1')
 depends=('fuse2')
 optdepends=(
@@ -17,12 +17,12 @@ provides=('quiver-launcher')
 conflicts=('quiver-launcher')
 options=('!strip' '!debug')
 source=(
-  "${pkgname}-${pkgver}.AppImage::https://github.com/tgeorgiadis/quiver-launcher/releases/download/v${pkgver}/QuiverLauncher_${pkgver}_amd64.AppImage"
-  "LICENSE-${pkgver}::https://raw.githubusercontent.com/tgeorgiadis/quiver-launcher/v${pkgver}/LICENSE"
+  "${pkgname}-${pkgver}.AppImage::https://github.com/QuiverLauncher/quiver-launcher/releases/download/v${pkgver}/QuiverLauncher_${pkgver}_amd64.AppImage"
+  "LICENSE-${pkgver}::https://raw.githubusercontent.com/QuiverLauncher/quiver-launcher/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'fc312a069742fd615545f684b773e8bcb7dbe017474c813f59a9587fef89ae88'
-  'ee5e4a96b0458b3f9402bd2e967d54b36135211795c24ee606951422a7dde09a'
+  '0b80d7f3b3ff894714b6a9349d86fadb5aaab0755c8365745d94f692552a11e3'
+  '06321f3ed01ade57fe8c996bf02a03e801388ab85efe77dcf1bade516b3dfe3c'
 )
 
 prepare() {
