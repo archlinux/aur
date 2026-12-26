@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ast
 	pkgdesc = Asturian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261225.093654
+	pkgver = 164.0a1.20261226.094350
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ast
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ast-164.0a1.20261225.093654.xpi
-	source = firefox-nightly-i18n-ast-164.0a1.20261225.093654.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ast.langpack.xpi
-	sha256sums = 100bb140a11bc56e0a997d02e1bd6f7af6d3e269f988e0281bd911d8df316f67
+	noextract = firefox-nightly-i18n-ast-164.0a1.20261226.094350.xpi
+	source = firefox-nightly-i18n-ast-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ast.langpack.xpi
+	sha256sums = 7431e087e0949b40464a2c60130c0e38eaed361f2086c68b7eef77808196be0a
 
 pkgname = firefox-nightly-i18n-ast
