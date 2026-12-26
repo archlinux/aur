@@ -7,14 +7,13 @@
 # Bitwarden (PM and SM), Proton Pass, KeePassXC, GNOME Keyring, and custom WASM plugins. It includes
 # an SSH agent with FUSE-mounted key files and PAM auto-unlock support.
 #
-# The AUR publishing workflow renders this file by substituting 0.1.0.
 # At build time, pkgver() overrides the static version with the actual
 # git-derived version.
 
 pkgname=rosec-git
-pkgver=0.1.0
+pkgver=0.2.5dev4
 pkgrel=1
-pkgdesc="Multi-provider Secret Service daemon with SSH agent, FUSE mount, and PAM unlock (git)"
+pkgdesc='Secret Service daemon with multiple providers, SSH agent, FUSE mount and PAM unlock'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/rosec"
 backup=('etc/pam.d/rosec-enroll')
@@ -71,34 +70,19 @@ conflicts=(
 )
 install=rosec.install
 
-source=("${pkgname}::git+https://github.com/jmylchreest/rosec.git")
-sha256sums=('SKIP')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "${pkgname}::git+https://github.com/jmylchreest/rosec.git"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-    cd "${srcdir}/${pkgname}"
-    # Mirror release.yml / Justfile version derivation:
-    #   semver:  0.0.7-dev.5+e1fcd29   (CI/Justfile)
-    #   git tag: v0.0.7-dev.5           (GitHub, no + allowed)
-    #   pacman:  0.0.7dev5              (no hyphens/+/colons/slashes allowed)
-    #
-    # vercmp sorts alphanumeric suffixes before bare versions:
-    #   0.0.6 < 0.0.7dev1 < 0.0.7dev5 < 0.0.7 < 0.0.8dev1
-    # This gives correct prerelease ordering for free.
-    local describe
-    describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' --exclude '*-*' --exclude '*+*' 2>/dev/null || true)
-    if [[ $describe =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9]+)-g([a-f0-9]+)$ ]]; then
-        local major=${BASH_REMATCH[1]}
-        local minor=${BASH_REMATCH[2]}
-        local patch=${BASH_REMATCH[3]}
-        local commits=${BASH_REMATCH[4]}
-        if (( commits == 0 )); then
-            printf '%s.%s.%s' "$major" "$minor" "$patch"
-        else
-            printf '%s.%s.%sdev%s' "$major" "$minor" "$((patch + 1))" "$commits"
-        fi
-    else
-        printf '0.0.0dev0'
-    fi
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/${pkgname}"
 }
 
 prepare() {
