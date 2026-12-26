@@ -5,7 +5,7 @@ _pkgname=bencher
 _execname=${_pkgname}
 
 pkgname=${_pkgname}-cli-bin
-pkgver=0.6.22
+pkgver=0.6.23
 pkgrel=1
 _pkgver=v${pkgver}
 pkgdesc="Detect and prevent performance regressions before they make it to production with continuous benchmarking"
@@ -32,10 +32,10 @@ source=("SECURITY-${pkgver}.md::${_ghurlraw}/SECURITY.md"
 source_x86_64=("${_execname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_pkgver}/${_pkgname}-${_pkgver}-${_barch[0]}")
 source_aarch64=("${_execname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_pkgver}/${_pkgname}-${_pkgver}-${_barch[1]}")
 sha256sums=('1efae98c80428e7aa00686872ca31101828a6d73e1f7f057b69fc94bbbfeb2a9'
-            '05bc5740e0b6a0c49b838db9927c572ec4718286b5ea72aac4839e71572676d4'
+            '061041241ff16a3a7cabe3b30a17362a400ca873473351c46c7c6e214b9ccc83'
             '5cb75a9d3cb35e114a77844515b4a4760afbdff486a03593bdb7eb243a4d12d4')
-sha256sums_x86_64=('7383f3dd92b77b014bee84440580c174662eddd7119dce7a5f37f5894ba97f59')
-sha256sums_aarch64=('5075331e603b6d9e675e95da30f8bee440c6dea04bf9021fefa507189e64d7f6')
+sha256sums_x86_64=('5e8031c6d23436623f5bb2e63eb88e4777fb584af1b65dd024a2c698eb341afa')
+sha256sums_aarch64=('696485f020632a5a9cfe2b7982ccdfa4e7ce9b846802dad513c7ec8ae5ac95e9')
 
 
 package() {
