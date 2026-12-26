@@ -2,7 +2,7 @@
 # Contributor: Simon Legner <Simon.Legner@gmail.com>
 pkgname=ddns-updater
 pkgver=2.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Dynamic DNS updater daemon (multiple providers)"
 arch=(
   'x86_64'
@@ -16,7 +16,6 @@ makedepends=(
   'go'
 )
 depends=(
-  'gcc-libs'
   'glibc'
 )
 source=(

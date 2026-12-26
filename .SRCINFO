@@ -1,7 +1,7 @@
 pkgbase = ddns-updater
 	pkgdesc = Dynamic DNS updater daemon (multiple providers)
 	pkgver = 2.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/qdm12/ddns-updater
 	arch = x86_64
 	arch = armv7h
@@ -9,7 +9,6 @@ pkgbase = ddns-updater
 	license = MIT
 	makedepends = git
 	makedepends = go
-	depends = gcc-libs
 	depends = glibc
 	backup = etc/default/ddns-updater
 	source = ddns-updater-2.10.0.tar.gz::https://github.com/qdm12/ddns-updater/archive/v2.10.0.tar.gz
