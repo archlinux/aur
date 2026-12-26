@@ -1,6 +1,6 @@
 pkgbase = uqexec-bin
 	pkgdesc = uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries (prebuilt)
-	pkgver = 0.1.20
+	pkgver = 0.1.21
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqexec
 	arch = x86_64
@@ -33,13 +33,13 @@ pkgbase = uqexec-bin
 	optdepends = umu-launcher: run apps and games on Proton (multilib)
 	optdepends = qt6-wayland: run the window natively on Wayland
 	optdepends = uq: Windows apps page in uQ Settings
-	provides = uqexec=0.1.20
+	provides = uqexec=0.1.21
 	conflicts = uqexec
 	conflicts = uq<0.3.41
-	noextract = uqexec-0.1.20-1-x86_64.pkg.tar.zst
+	noextract = uqexec-0.1.21-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqexec-0.1.20-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.20/uqexec-0.1.20-1-x86_64.pkg.tar.zst
-	sha256sums = 1689a9584be7b44c02b6d1896f6393270db011d6cde5b6c7942fdf642a9684f6
+	source = uqexec-0.1.21-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.21/uqexec-0.1.21-1-x86_64.pkg.tar.zst
+	sha256sums = ddd281ab2e20da7d83ebdae0168fc27b1d3da7ddd0d686e8b8ed18a12c0083f7
 
 pkgname = uqexec-bin
