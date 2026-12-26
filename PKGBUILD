@@ -3,7 +3,7 @@
 _pkgname=uiua
 pkgname=uiua-bin
 pkgver=0.19.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A stack-based array programming language'
 arch=('x86_64')
 url='https://www.uiua.org/'
