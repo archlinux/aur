@@ -2,8 +2,8 @@
 : ${_llamacpp_build_universal:=false}
 _pkgname="llama.cpp"
 pkgname=${_pkgname}-vulkan-git
-pkgver=b11462.r9.42b021b4dc
-pkgrel=1
+pkgver=b13710
+pkgrel=2
 _build_number=0
 _commit_id=
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (with Vulkan optimizations)"
@@ -11,7 +11,9 @@ arch=(x86_64 armv7h aarch64)
 url='https://github.com/ggerganov/llama.cpp'
 license=('MIT')
 depends=(
-  gcc-libs
+  libgcc
+  libgomp
+  libstdc++
   openssl
   rdma-core
   vulkan-icd-loader
