@@ -6,15 +6,17 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+# Create a "disposable" user on the fly
 DynamicUser=yes
+# But persist the user data in /var/lib/vykar-server
+StateDirectory=vykar-server
 # REQUIRED: change this token, you will then need to provide it to backup clients
 Environment=VYKAR_TOKEN=some-secret-token
 # vykar-server is configured via command line flags, defaults are provided here
 # see https://vykar.borgbase.com/server-setup#cli-flags for available values
-ExecStart=/usr/bin/vykar-server --listen localhost:8585 --data-dir /var/lib/vykar --append-only false --log-format pretty --quota auto-detect --network-threads 4 --io-threads 6 --debug false
+ExecStart=/usr/bin/vykar-server --listen localhost:8585 --data-dir ${STATE_DIRECTORY} --append-only false --log-format pretty --quota auto-detect --network-threads 4 --io-threads 6 --debug false
 Restart=on-failure
 RestartSec=2
-StateDirectory=vykar
 
 [Install]
 WantedBy=multi-user.target
