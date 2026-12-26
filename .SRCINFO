@@ -1,6 +1,6 @@
 pkgbase = levelrail-cli
 	pkgdesc = Command line client for Levelrail, a self-hosted deployment platform
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/glincker/levelrail
 	install = levelrail-cli.install
@@ -15,7 +15,7 @@ pkgbase = levelrail-cli
 	optdepends = postgresql-libs: open PostgreSQL databases with databases connect --launch
 	optdepends = valkey: open Redis and Valkey databases with databases connect --launch
 	optdepends = xdg-utils: open previews and the dashboard in a browser
-	source = levelrail-2.0.0.tar.gz::https://github.com/glincker/levelrail/archive/refs/tags/v2.0.0.tar.gz
-	sha256sums = 37ace5eece7a773e3531b6468f73aeb02e23c1e9723d360aa9c0ff7bcf9dbfbe
+	source = levelrail-2.1.0.tar.gz::https://github.com/glincker/levelrail/archive/refs/tags/v2.1.0.tar.gz
+	sha256sums = 93d56fca14ef5d78aa75b616898258cfdb6c108153449b00c4c56f7bc09ae083
 
 pkgname = levelrail-cli
