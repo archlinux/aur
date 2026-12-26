@@ -18,7 +18,7 @@
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
 pkgver=0.1.8.2.r16.gb712619
-pkgrel=6
+pkgrel=8
 pkgdesc='FastLLM inference engine (ftllm CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
@@ -26,7 +26,8 @@ license=('Apache-2.0')
 depends=(
   'rocm-hip-sdk'
   'numactl'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glibc'
   # `ftllm` is a Python frontend around ctypes-loaded libfastllm_tools.so.
   'python'
