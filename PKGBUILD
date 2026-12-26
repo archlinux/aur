@@ -5,11 +5,11 @@
 
 _pkg=cado-nfs
 pkgname=${_pkg}-git
-pkgver=20261002.692ecb7e6
+pkgver=20261219.d8e3b16f7
 pkgrel=1
 pkgdesc="Implementation of the Number Field Sieve (NFS) algorithm for factoring integers"
 arch=('x86_64')
-url="https://gitlab.inria.fr/cado-nfs/${_pkg}"
+url="https://gitlab.com/cado-nfs/$_pkg"
 license=('LGPL-2.1-or-later')
 # We configure with optional curl, hwloc, gmp-ecm.
 # Configuring with hwloc makes binaries in linalg/bwc depend on it.
@@ -20,7 +20,7 @@ optdepends=('curl: for cado-nfs-client.py'
             'perl: for bwc.pl')
 conflicts=('cado-nfs')
 provides=('cado-nfs')
-source=("git+${url}.git")
+source=("git+https://gitlab.com/cado-nfs/$_pkg.git")
 sha384sums=('SKIP')
 
 # Need -march for SIMD support. Makes the resulting package less portable.

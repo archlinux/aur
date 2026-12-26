@@ -1,8 +1,8 @@
 pkgbase = cado-nfs-git
 	pkgdesc = Implementation of the Number Field Sieve (NFS) algorithm for factoring integers
-	pkgver = 20261002.692ecb7e6
+	pkgver = 20261219.d8e3b16f7
 	pkgrel = 1
-	url = https://gitlab.inria.fr/cado-nfs/cado-nfs
+	url = https://gitlab.com/cado-nfs/cado-nfs
 	arch = x86_64
 	license = LGPL-2.1-or-later
 	makedepends = git
@@ -23,7 +23,7 @@ pkgbase = cado-nfs-git
 	optdepends = perl: for bwc.pl
 	provides = cado-nfs
 	conflicts = cado-nfs
-	source = git+https://gitlab.inria.fr/cado-nfs/cado-nfs.git
+	source = git+https://gitlab.com/cado-nfs/cado-nfs.git
 	sha384sums = SKIP
 
 pkgname = cado-nfs-git
