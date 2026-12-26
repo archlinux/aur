@@ -1,7 +1,7 @@
 # Maintainer: hup2c <hup@dr.com>
 
 pkgname=motty-bin
-pkgver=0.5.9
+pkgver=0.5.10
 pkgrel=1
 pkgdesc='SSH, SFTP, port forwarding, VNC/RDP and AI assistant in one native window'
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ source=("LICENSE::https://raw.githubusercontent.com/t8y2/${_upstream}/v${pkgver}
 source_x86_64=("${_upstream}-${pkgver}-linux-amd64.tar.gz::${_release}/${_upstream}-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_upstream}-${pkgver}-linux-arm64.tar.gz::${_release}/${_upstream}-${pkgver}-linux-arm64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('60b9195930e3abea397b7bf24bd2d806dd802b6f2cadb8ecaec44f59a89f4af9')
-sha256sums_aarch64=('565b3bc44846ad685a615eb440ab5383107ea59b0330d16393b53a3ac6aa3bda')
+sha256sums_x86_64=('68deb04ead943ec888b577b05262c2976793b51a259c6609aa085e14012f3ae6')
+sha256sums_aarch64=('cc0205ab62f5ee20b28372843f091573365419f33ba3249d836afbcce49d5e71')
 
 package() {
   if [[ $CARCH == 'x86_64' ]]; then
