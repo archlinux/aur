@@ -1,13 +1,13 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jaoppb/cranky"
 license=('MIT')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'fontconfig' 'dbus'
-         'ttf-firacode-nerd')
+         'ttf-martian-mono-nerd')
 optdepends=('uwsm: for systemd session management'
             'pulse-native-provider: volume state for the audio signal')
 makedepends=('cargo' 'pkgconf')
@@ -17,7 +17,7 @@ checkdepends=('ttf-dejavu')
 # the Rust linker cannot read: the link fails on every lua_* symbol.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('8f8bcce683b0cbb37dd5bfc8161d6190007609c44bf7e19e5c56e4d4f0658960')
+sha256sums=('cf3b07f548a5bb0e47b07ce1a119f5271fa81c97a40703d7922bc38b27cebcec')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
@@ -48,8 +48,10 @@ check() {
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# Unit tests only: the integration tests need dbus-daemon, a headless sway
 	# and grim, and crates/app/tests/architecture.rs is a gate for the repository.
-	# Where ttf-firacode-nerd installs, for the tests that draw with it alone.
+	# Where ttf-martian-mono-nerd installs, for the tests that draw with it alone.
 	export CRANKY_GOLDEN_FONT_DIR=/usr/share/fonts/TTF
+	# Where ttf-dejavu installs, for the tests of font weights.
+	export CRANKY_PROPORTIONAL_FONT_DIR=/usr/share/fonts/TTF
 	cargo test --frozen --workspace --lib --bins
 }
 
