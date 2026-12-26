@@ -2,7 +2,7 @@
 pkgbase=linux-galaxyaudio
 pkgname=(linux-galaxyaudio linux-galaxyaudio-headers)
 _pkgname=linux
-pkgver=7.3.10
+pkgver=7.3.11
 pkgrel=1
 pkgdesc='Linux kernel for Samsung Galaxy Book 4 with MAX98390 sound support'
 arch=(x86_64)
@@ -30,7 +30,7 @@ source=(
   "max98390_hda_filters.h"
   "max98390_hda_i2c.c"
 )
-sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
+sha256sums=('8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e'
             'ea0faab7ec127f8510edbb7934fe3060c4a5617c23900e7f049b539c3db579d9'
             'fdbc62854cc775770f43e7e57e4f7ee892d8f72420c84f73b038b0053efebdcd'
             '687368e847ec67e43a7de2f48a63b5676e53351c73059a00af124e2bce85ed54'
