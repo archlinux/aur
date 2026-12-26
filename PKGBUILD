@@ -4,15 +4,15 @@
 _repo_name=transcribe.cpp
 pkgname=transcribe-cpp-vulkan
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc='C/C++ speech-to-text inference library and CLI based on ggml (Vulkan)'
 arch=('x86_64')
 url="https://github.com/handy-computer/${_repo_name}"
 license=('MIT')
 depends=(
-	gcc-libs
+	libgcc
+	libstdc++
 	ggml-vulkan
-	glibc
 	vulkan-icd-loader
 )
 makedepends=(
