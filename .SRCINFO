@@ -1,6 +1,6 @@
 pkgbase = termilyon
 	pkgdesc = GTK4 and VTE based terminal emulator with tabs, splits, and SSH tooling
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/alikaya/termilyon
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = termilyon
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = vte4
-	source = termilyon-0.1.14.tar.gz::https://github.com/alikaya/termilyon/archive/refs/tags/v0.1.14.tar.gz
-	sha256sums = 070972801120daa911660c7277151f74b025890e9c2b718a518d783b078bc2ae
+	source = termilyon-0.1.15.tar.gz::https://github.com/alikaya/termilyon/archive/refs/tags/v0.1.15.tar.gz
+	sha256sums = 848f7af5a175bee072aa85ad35a0e6d217a56d7b39d243035dda25ff7f21084d
 
 pkgname = termilyon
