@@ -56,8 +56,6 @@ package() {
   cd $pkgname
   DESTDIR="${pkgdir}" cmake --build build --target install
   rm -rf "${pkgdir}"/usr/share/zmq
-  rm -rf "${pkgdir}"/usr/share/cminpack
-  rm -rf "${pkgdir}"/usr/include/cminpack-1
   rm -rf "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
