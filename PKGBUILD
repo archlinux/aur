@@ -3,13 +3,13 @@
 _branch=main
 _pkgname=nvim-mcp
 pkgname=${_pkgname}-git
-pkgver=r330.cf3947c
-pkgrel=1
+pkgver=r344.0bec7dc
+pkgrel=2
 pkgdesc='MCP server for Neovim, git main build'
 arch=('x86_64' 'aarch64')
 url="https://github.com/linw1995/${_pkgname}"
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('cargo' 'git')
 checkdepends=('neovim')
 optdepends=('neovim: Lua plugin that registers the RPC socket')
