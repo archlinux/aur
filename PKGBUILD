@@ -141,11 +141,6 @@ _is_lto_kernel() {
     return $?
 }
 
-_is_ci_build() {
-    [[ -n "$CI" || -n "$GITHUB_RUN_ID" ]]
-    return $?
-}
-
 if _is_lto_kernel && [ "$_use_lto_suffix" = "yes"  ]; then
     _pkgsuffix="cachyos-${_cpusched}-lto"
 elif ! _is_lto_kernel && [ "$_use_gcc_suffix" = "yes" ]; then
@@ -160,8 +155,8 @@ _minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
-_tagrel=1
-pkgrel=1
+_tagrel=5
+pkgrel=6
 #_stable=${_major}.${_minor}
 _stable=${_major}
 #_stablerc=${_major}-${_rcver}
@@ -213,9 +208,7 @@ validpgpkeys=(
 
 # LLVM makedepends
 if _is_lto_kernel; then
-    # pahole needs the --lang_exclude fix for merged LTO CUs to generate
-    # BTF for Rust modules
-    makedepends+=(clang llvm lld 'pahole>=1:1.32-2')
+    makedepends+=(clang llvm lld)
     source+=("${_patchsource}/misc/dkms-clang.patch")
     BUILD_FLAGS=(
         CC=clang
@@ -402,17 +395,6 @@ prepare() {
             -e CC_OPTIMIZE_FOR_PERFORMANCE_O3
     fi
 
-    ### CI-only stuff
-    if _is_ci_build; then
-        echo "Detected build inside CI"
-
-        scripts/config \
-            -d CC_OPTIMIZE_FOR_PERFORMANCE_O3 \
-            -e CC_OPTIMIZE_FOR_SIZE \
-            -d DEBUG_KERNEL \
-            -e DEBUG_INFO_REDUCED
-    fi
-
     ### Enable bbr3
     if [ "$_tcp_bbr3" = "yes" ]; then
         echo "Disabling TCP_CONG_CUBIC..."
@@ -508,10 +490,7 @@ _sign_modules() {
 build() {
     cd "$_srcname"
     make "${BUILD_FLAGS[@]}" -j"$(nproc)" all
-
-    if ! _is_ci_build; then
-        make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
-    fi
+    make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
 
     local MODULE_FLAGS=(
        KERNEL_UNAME="${_kernuname}"
@@ -601,12 +580,7 @@ _package-headers() {
 
     echo "Installing build files..."
     install -Dt "$builddir" -m644 .config Makefile Module.symvers System.map \
-        localversion.* version vmlinux
-
-    if ! _is_ci_build; then
-        install -Dt "$builddir" -m644 tools/bpf/bpftool/vmlinux.h
-    fi
-
+        localversion.* version vmlinux tools/bpf/bpftool/vmlinux.h
     install -Dt "$builddir/kernel" -m644 kernel/Makefile
     install -Dt "$builddir/arch/x86" -m644 arch/x86/Makefile
     cp -t "$builddir" -a scripts
@@ -802,6 +776,6 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('e8d03173e177b8312c00eb676f970031a40613b9fa3ba6142573b6e7b244ced3f8af4bc9521f274c99c90d68c3e7db9c4f2c2997ba2703fd27c828582341001a'
+b2sums=('ecfed7f5cef61be6de6b21d0c19100f978a7e6350731ae4a28c02d0d0613f16ecbec3ed1bd0c5bb05c7d119cfc22687f6a9b00d11672150eb96ff8cb070e35f3'
         'SKIP'
         '8c3d46ba9f6b83ca27a796374841254f02bd4600f58a78a9a07b88719996c3e546569cebab39611fc438ddb844aa54aa8968aed471acfa3530ae7c5eee19eea5')
