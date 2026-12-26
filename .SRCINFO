@@ -1,6 +1,6 @@
 pkgbase = levelrail-cli-bin
 	pkgdesc = Command line client for Levelrail, a self-hosted deployment platform (prebuilt)
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/glincker/levelrail
 	install = levelrail-cli.install
@@ -12,15 +12,15 @@ pkgbase = levelrail-cli-bin
 	optdepends = postgresql-libs: open PostgreSQL databases with databases connect --launch
 	optdepends = valkey: open Redis and Valkey databases with databases connect --launch
 	optdepends = xdg-utils: open previews and the dashboard in a browser
-	provides = levelrail-cli=2.0.0
+	provides = levelrail-cli=2.1.0
 	conflicts = levelrail-cli
-	source = levelrail-2.0.0-README.md::https://raw.githubusercontent.com/glincker/levelrail/v2.0.0/README.md
-	source = levelrail-2.0.0-NOTICE::https://raw.githubusercontent.com/glincker/levelrail/v2.0.0/NOTICE
-	sha256sums = db50e7a9504733455e0f6b8fee22d2801d3e49e5a3002b72a82af1e71658ffd9
-	sha256sums = 76b708263f17bc2b2e2d51cd4da650187ae855577e1ea3c012de34f7746c9071
-	source_x86_64 = levelrail-cli-2.0.0-linux-amd64.deb::https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-linux-amd64.deb
-	sha256sums_x86_64 = b5eb9a387e0287ec16e3a960daf67d30036255d480d8f23abf814fc2b7cb65ec
-	source_aarch64 = levelrail-cli-2.0.0-linux-arm64.deb::https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-linux-arm64.deb
-	sha256sums_aarch64 = 875cf9c1b33a79d5c29eb683d68205b448f649604d84b11a3fb84c4f895a6fd3
+	source = levelrail-2.1.0-README.md::https://raw.githubusercontent.com/glincker/levelrail/v2.1.0/README.md
+	source = levelrail-2.1.0-NOTICE::https://raw.githubusercontent.com/glincker/levelrail/v2.1.0/NOTICE
+	sha256sums = 4b48e916a89568d38b4c52e64816c88d00673dc88ee5c39ad39284304875922d
+	sha256sums = aae7bf5c20d2000ec2809a1703aeb4eb2835c50291926add7c2ddf55b322742c
+	source_x86_64 = levelrail-cli-2.1.0-linux-amd64.deb::https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-linux-amd64.deb
+	sha256sums_x86_64 = 05f49adf5bf62740fd38ab0b3db1dc4d2ec85aa3835ae33c0f454f3cc96dd446
+	source_aarch64 = levelrail-cli-2.1.0-linux-arm64.deb::https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-linux-arm64.deb
+	sha256sums_aarch64 = 44de565606d2b2479f9add1f55fccad29ea98ddf5f62cbc0be6e31a9fc393a41
 
 pkgname = levelrail-cli-bin
