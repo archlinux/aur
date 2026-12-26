@@ -1,0 +1,19 @@
+pkgbase = seebeck-monitor-bin
+	pkgdesc = Seebeck central hardware fleet monitor, embedded Web UI, Telegram and email alerts & MCP server (prebuilt)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/jandrus/seebeck
+	install = seebeck-monitor.install
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	provides = seebeck-monitor
+	conflicts = seebeck-monitor
+	backup = etc/seebeck/monitor.toml
+	source_x86_64 = https://github.com/jandrus/seebeck/releases/download/v0.2.1/seebeck-monitor-0.2.1-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9a5809020a533b37cdc56ba5a10c1df619e47c4935474bd0de8e75ca6cb9a096
+	source_aarch64 = https://github.com/jandrus/seebeck/releases/download/v0.2.1/seebeck-monitor-0.2.1-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2d7a29149888e4362da4216309e2305d262103138928f1122b94e5fd53446767
+
+pkgname = seebeck-monitor-bin
