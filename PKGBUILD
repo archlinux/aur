@@ -4,8 +4,8 @@ pkgname=snapdog-client
 # prerelease identifier, e.g. "0.27.5-test1"); it names the GitHub release
 # assets. pkgver must never carry that suffix or its hyphen (Arch policy), so
 # it always holds just the release core.
-_tag=0.38.0
-pkgver=0.38.0
+_tag=0.38.1
+pkgver=0.38.1
 pkgrel=1
 pkgdesc="SnapDog multiroom audio client with F32+LZ4 codec, parametric EQ, and encryption"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=(
 sha256sums=('2230284816739ff4bc27ec66b18992e5fdc3e805347c14b6fbf9d370f713f6f6' 'cfb6929454873362485e6c94b26e4fc73159a209e850a36bcf1f61e892ea0be5' '85de09c7bb9cdd426c3f251066353cd94f31c3010e16e338cd53097163657a2d')
 source_x86_64=("snapdog-v${_tag}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/SnapDogRocks/snapdog/releases/download/v${_tag}/snapdog-v${_tag}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("snapdog-v${_tag}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/SnapDogRocks/snapdog/releases/download/v${_tag}/snapdog-v${_tag}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('f3253e5192e65ca8919fd39358e34f8a1f3a5c8e82b81c2d044795beb1513afa')
-sha256sums_aarch64=('cbdcea9a542edfd33f6b863b5dc29f2f3874575d37d72c090e523fb8b24fd616')
+sha256sums_x86_64=('b49b6309d3ab9f8a1d118f94d669d8ab2dcf18cddf98d8bc523db953713385d4')
+sha256sums_aarch64=('bde5333c22c290fab02a8fff6a9f8935f346aebfeec852207f9bbb214aa4284c')
 
 package() {
   cd "snapdog-v${_tag}-${CARCH}-unknown-linux-gnu"
