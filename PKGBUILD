@@ -2,7 +2,7 @@
 
 pkgname="fastermp-server-bin"
 _pkgname="fastermp-server"
-# release build from https://fastermp.app/downloads/update.json; upstream serves the tarball under an unversioned name
+# server build from `sixm-server --version` (update.json gives the client build); upstream serves the tarball under an unversioned name
 pkgver=198
 pkgrel=1
 pkgdesc="Dedicated FasterMP multiplayer server for Grand Theft Auto VI"
