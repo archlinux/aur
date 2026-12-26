@@ -1,5 +1,5 @@
 pkgname=privli-bin
-pkgver=3.1.3
+pkgver=4.0.0
 pkgrel=1
 pkgdesc='Private AirDrop-style file and clipboard sharing with iPhone, Android, Mac and Windows (Quick Share compatible)'
 arch=('x86_64')
@@ -7,13 +7,25 @@ url='https://nearby.local1st.app'
 license=('custom')
 options=('!debug' '!strip')
 depends=('gtk3' 'glib2' 'wayland' 'curl' 'systemd-libs' 'sdbus-cpp')
-optdepends=('nautilus-python: Send with Privli in the Files context menu')
+optdepends=(
+  'avahi: find devices on the local network (enable avahi-daemon)'
+  'bluez: find devices over Bluetooth'
+  'xdg-desktop-portal: share the keyboard and mouse on GNOME and KDE, stay awake during a transfer'
+  'fuse3: drag files here from another device'
+  'xdg-user-dirs: save to your own download folder'
+  'wl-clipboard: sync the clipboard while the window is hidden'
+  'nautilus-python: Send with Privli in the Files context menu'
+  'libva: second screens, with the graphics card'
+  'vulkan-icd-loader: show another desktop, with the graphics card'
+  'ffmpeg: show another desktop without a decoder in the graphics card'
+  'usbmuxd: share the keyboard and mouse with an iPhone or iPad over USB'
+)
 source=(
-  'Privli-3.1.3-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-3.1.3-linux-x86_64.tar.gz'
+  'Privli-4.0.0-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-4.0.0-linux-x86_64.tar.gz'
   'LICENSE.privli'
 )
 sha256sums=(
-  '8b673d1f13bce98d3dcdcb6187177a6d3737828f06f216071f3d65a6d7b067a0'
+  'b7e9d75240845d71e018902ff017297e62f4c7c286dcf2f54ec2304db5b749e4'
   'SKIP'
 )
 
@@ -22,7 +34,7 @@ package() {
 
   rm -rf "${bundle_dir}"
   mkdir -p "${bundle_dir}"
-  bsdtar -xpf "${srcdir}/Privli-3.1.3-linux-x86_64.tar.gz" -C "${bundle_dir}"
+  bsdtar -xpf "${srcdir}/Privli-4.0.0-linux-x86_64.tar.gz" -C "${bundle_dir}"
 
   install -dm755 "${pkgdir}/opt/privli"
   cp -a "${bundle_dir}/." "${pkgdir}/opt/privli/"
@@ -38,5 +50,19 @@ package() {
   # "Send with Privli" in Files; inert unless nautilus-python is installed.
   if [[ -f "${bundle_dir}/integration/nautilus/privli.py" ]]; then
     install -Dm644 "${bundle_dir}/integration/nautilus/privli.py"       "${pkgdir}/usr/share/nautilus-python/extensions/privli.py"
+  fi
+  # Share > Privli in Folio (Omarchy's file manager).
+  if [[ -d "${bundle_dir}/integration/folio/privli" ]]; then
+    install -Dm644 "${bundle_dir}/integration/folio/privli/manifest.json"       "${pkgdir}/usr/share/folio/plugins/privli/manifest.json"
+    install -Dm755 "${bundle_dir}/integration/folio/privli/privli-folio"       "${pkgdir}/usr/share/folio/plugins/privli/privli-folio"
+  fi
+  # "Send with Privli…" in Dolphin.
+  if [[ -f "${bundle_dir}/integration/dolphin/privli.desktop" ]]; then
+    install -dm755 "${pkgdir}/usr/share/kio/servicemenus"
+    sed       -e 's|__EXEC_PATH__|/usr/bin/privli|g'       -e 's|__ICON_PATH__|privli|g'       "${bundle_dir}/integration/dolphin/privli.desktop" > "${pkgdir}/usr/share/kio/servicemenus/privli.desktop"
+  fi
+  # The keyboard and mouse of an Android phone on a USB cable.
+  if [[ -f "${bundle_dir}/integration/udev/71-privli-phones.rules" ]]; then
+    install -Dm644 "${bundle_dir}/integration/udev/71-privli-phones.rules"       "${pkgdir}/usr/lib/udev/rules.d/71-privli-phones.rules"
   fi
 }
