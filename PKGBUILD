@@ -5,7 +5,7 @@
 pkgbase=montray
 pkgname=('montray-server' 'montray-ui')
 pkgver=2.1.0
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url='https://github.com/dimonomid/montray'
 license=('BSD-2-Clause')
@@ -72,7 +72,7 @@ package_montray-server() {
 
 package_montray-ui() {
   pkgdesc='Show Montray status in the desktop tray'
-  depends=('glibc' 'gcc-libs' 'fontconfig' 'wayland' 'libx11' 'libxcb'
+  depends=('glibc' 'libgcc' 'fontconfig' 'wayland' 'libx11' 'libxcb'
            'libxext' 'libxfixes' 'libxi' 'libxinerama' 'libxrandr' 'libxrender'
            'libxcursor' 'libxkbcommon' 'libxkbcommon-x11' 'hicolor-icon-theme')
   install=montray-ui.install

@@ -1,6 +1,6 @@
 pkgbase = montray
 	pkgver = 2.1.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/dimonomid/montray
 	arch = x86_64
 	license = BSD-2-Clause
@@ -21,7 +21,7 @@ pkgname = montray-ui
 	pkgdesc = Show Montray status in the desktop tray
 	install = montray-ui.install
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = fontconfig
 	depends = wayland
 	depends = libx11
