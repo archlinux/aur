@@ -1,12 +1,12 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=label-studio
 pkgver=1.23.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Multi-type data labeling and annotation tool"
 arch=('x86_64')
 url="https://github.com/HumanSignal/label-studio"
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc' 'libxcrypt-compat' 'zlib')
+depends=('libgcc' 'libstdc++' 'glibc' 'libxcrypt-compat' 'zlib')
 makedepends=('uv' 'python-setuptools' 'python-wheel')
 options=('!strip')
 

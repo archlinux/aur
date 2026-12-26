@@ -1,14 +1,15 @@
 pkgbase = label-studio
 	pkgdesc = Multi-type data labeling and annotation tool
 	pkgver = 1.23.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/HumanSignal/label-studio
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = uv
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = libxcrypt-compat
 	depends = zlib

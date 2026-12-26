@@ -41,10 +41,14 @@ makepkg --printsrcinfo > .SRCINFO
 
 echo "Verifying build"
 makepkg -f --clean
-rm -f ./*.pkg.tar.* ./*.whl
+rm -f ./*.whl
 rm -rf pkg src
 
 git add "$pkgbuild" .SRCINFO
 git commit -m "Update to v${latest_tag}"
 
 echo "Updated to v${latest_tag} and committed."
+
+# Exit code 10 tells check-and-push-aur.sh that a new version was built and committed
+# (0 = already up to date, anything else = error). The built package is left in place for it to install.
+exit 10
