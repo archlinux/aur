@@ -3,7 +3,7 @@
 pkgname=seerrng-deb
 _srcver="v3.72.77"
 pkgver="${_srcver#v}"
-pkgrel=1
+pkgrel=2
 pkgdesc="Seerr fork with music, books and audiobooks support. Installed from .deb, hardened service file"
 arch=('x86_64')
 url="https://github.com/snapetech/seerrng"
@@ -31,6 +31,8 @@ package(){
 	install -Dm644 "usr/lib/seerrng/node_modules/.pnpm/zwitch@2.0.4/node_modules/zwitch/license" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 "usr/share/doc/seerrng/copyright" "${pkgdir}/usr/share/licenses/${pkgname}/COPYRIGHT"
 	mkdir -p usr/lib 2> /dev/null; mv lib/* usr/lib; rm -rf lib
+
+	mv "${pkgdir}/etc/seerrng/seerrng.env" "${pkgdir}/etc/seerrng/seerrng.env.pacnew"
 
 	install -Dm644 "${srcdir}/seerrng.service" "${pkgdir}/usr/lib/systemd/system/seerrng.service"
 
