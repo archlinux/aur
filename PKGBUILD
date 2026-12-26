@@ -3,7 +3,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=wfview
 pkgver=3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Interface for Icom, Kenwood and Yaesu transceivers"
 arch=('i686' 'x86_64')
 url="https://wfview.org/"
@@ -59,9 +59,13 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   make -C build INSTALL_ROOT="$pkgdir" install
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md
+
   local licenses="$pkgdir/usr/share/licenses/$pkgname"
-  install -Dm644 README.md "$licenses/README.md"
   install -Dm644 src/audio/adpcm/license.txt "$licenses/adpcm.txt"
   install -Dm644 src/audio/pocketfft/LICENSE.md "$licenses/pocketfft.md"
+  # Upstream embeds additional third-party notices in the README.
+  sed -n '/^Speex Resample library /,$p' README.md > "$licenses/third-party.txt"
+  test -s "$licenses/third-party.txt"
 }
 # vim:set ts=2 sw=2 et:
