@@ -32,5 +32,7 @@ pkgbase = aura-emerge
 	backup = var/db/portage/profiles/1.0/custom/base/packages
 	backup = var/db/portage/profiles/1.0/custom/base/make.defaults
 	backup = var/db/portage/profiles/1.0/custom/base/services
+	source = aura-emerge::git+https://github.com/Undercat037/aura-emerge.git#tag=v3.1.0
+	sha256sums = 4a287e1e1bd065f88acc84289c4c39b5aa8ff415f2c14a18427e9000f9345070
 
 pkgname = aura-emerge

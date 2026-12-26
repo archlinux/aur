@@ -21,8 +21,8 @@ backup=('etc/portage/world' 'etc/portage/ae-repos.conf' 'etc/portage/repos.conf/
   'var/db/portage/profiles/1.0/custom/base/packages'
   'var/db/portage/profiles/1.0/custom/base/make.defaults'
   'var/db/portage/profiles/1.0/custom/base/services')
-source=()
-sha256sums=()
+source=("$pkgname::git+https://github.com/Undercat037/aura-emerge.git#tag=v$pkgver")
+sha256sums=('4a287e1e1bd065f88acc84289c4c39b5aa8ff415f2c14a18427e9000f9345070')
 
 build() {
   cd "$startdir" || return 1
