@@ -1,11 +1,11 @@
 pkgname=chip-tool
 pkgver=1.6.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Matter CLI tool (chip-tool) from Project CHIP"
 arch=('x86_64' 'aarch64')
 url="https://github.com/project-chip/connectedhomeip"
 license=('Apache')
-depends=('dbus' 'openssl' 'avahi' 'zlib')
+depends=('dbus' 'openssl-3' 'avahi' 'zlib')
 makedepends=('git' 'glib2-devel' 'gcc' 'make' 'pkgconf' 'python' 'python-virtualenv' 'ninja' 'gn')
 source=('libwebsockets-gcc15.patch')
 sha256sums=('SKIP')
@@ -53,6 +53,9 @@ build() {
   done
 
   export PATH="${toolchain_bin}:$PATH"
+
+  # Build against openssl-3 rather than the default openssl (4.x)
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 
   gn gen --check --fail-on-unused-args --root="examples/chip-tool" out/host
   ninja -C out/host -j1
