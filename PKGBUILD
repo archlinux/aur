@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Modern terminal secrets manager compatible with KeePass vaults"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('keepassxc')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('8db058e8f50201bdd28a370d75338d87840f79934639e78d736e8a773906e86e')
+sha256sums=('4973212adc0a3e364e1c4c2f16841c47666a02e3cd1796f259f7a745901eb454')
 
 
 build() {
