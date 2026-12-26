@@ -2,9 +2,9 @@
 
 pkgname=bitchord-bin
 _appname=BitChord
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
-_tag=v1.11
+_tag=v1.12
 pkgdesc="A modern YouTube Music client with clean aesthetics inspired by Apple Music (prebuilt)"
 arch=('x86_64')
 url="https://github.com/TeamBitChord/BitChord-PC"
@@ -21,7 +21,7 @@ source=(
     "${_appname}-${pkgver}-linux-amd64.deb::https://github.com/TeamBitChord/BitChord-PC/releases/download/${_tag}/${_appname}-${pkgver}-linux-amd64.deb"
     "LICENSE-${pkgver}::https://raw.githubusercontent.com/TeamBitChord/BitChord-PC/main/LICENSE"
 )
-sha256sums=('90b634c8bbc38a9be47a5295ed9ecac1de85bb6221b1e8395164fd5dd400f27a'
+sha256sums=('e25c27311ef6b15ca851b87114d3862dbb0ab01b3c726cb84d5d03779d5b7166'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 # The deb is an Electron bundle installed under /opt/BitChord,
