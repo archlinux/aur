@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="My file explorer: fast, lightweight and modern"
 
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname^}-${pkgver}-${arch[0]}.tar.gz")
-sha256sums=('a6a0013cbbb4bd3b44c56fcfed4b3e456376d5f90106aa55d473ab2fac0e6231')
-sha256sums_x86_64=('06f90027a6c2bc4cfeb5bf82fb68f98377294dee9f48d25d4244988821e67cea')
+sha256sums=('e9f6793b67753dc8b32e5f90538eda500d755d9a38908ebbf9415c04ea42ea54')
+sha256sums_x86_64=('365218ddcb0d1462c3b55083b9cce8190e6352d405590b434ece5374a2304519')
 
 
 package() {
