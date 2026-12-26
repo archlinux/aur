@@ -2,12 +2,12 @@
 pkgname=pomme-rs-bin
 pkgver=0.2.16
 _mc=26.3
-pkgrel=1
+pkgrel=2
 pkgdesc="PommeMC, a Minecraft client written in Rust and Vulkan from scratch (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/PommeMC/Client"
 license=('GPL-3.0-or-later')
-depends=('dbus' 'gcc-libs' 'glibc' 'systemd-libs' 'vulkan-icd-loader' 'openal' 'alsa-lib' 'libpulse')
+depends=('dbus' 'libgcc' 'glibc' 'systemd-libs' 'vulkan-icd-loader' 'openal' 'alsa-lib' 'libpulse')
 provides=('pomme-client')
 conflicts=('pomme-client' 'pomme-bin')
 replaces=('pomme-bin')
