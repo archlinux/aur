@@ -2,7 +2,7 @@
 
 pkgname=topf-bin
 pkgdesc='Talos orchestrator by PostFinance'
-pkgver=0.6.2 # renovate: datasource=github-tags depName=postfinance/topf versioning=semver
+pkgver=0.7.0 # renovate: datasource=github-tags depName=postfinance/topf versioning=semver
 pkgrel=2
 arch=('x86_64' 'aarch64')
 url="https://github.com/postfinance/topf"
@@ -25,7 +25,7 @@ case "${CARCH}" in
 esac
 
 source=("topf_linux_${_arch}-${pkgver}.tar.gz::https://github.com/postfinance/topf/releases/download/v${pkgver}/topf_linux_${_arch}.tar.gz")
-sha256sums=('793dc87c97a6545fd73db82c3558306644d9e6914010f2636d1470cf55272405')
+sha256sums=('ddfd8cced5c6298b1bbd2bfb26e41ead474fbec0b8ba1624515df2cff8326f7d')
 
 package() {
   install -Dm755 "${srcdir}/topf" "${pkgdir}/usr/bin/topf"
