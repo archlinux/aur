@@ -1,7 +1,7 @@
 # Maintainer: Igor Kalicinski <igorkalicinski@gmail.com>
 # Updated by .github/workflows/release.yml: pkgver and sha256sums are filled in per release.
 pkgname=cinna-bar
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A Quickshell bar for Hyprland"
 arch=('any')
@@ -25,20 +25,22 @@ optdepends=(
   'ddcutil: monitor brightness'
   'gamemode: game detection'
   'iw: Wi-Fi name and signal'
-  'iwd: Wi-Fi panel'
-  'libnotify: low battery and drive messages'
+  'iwd: Wi-Fi panel, or networkmanager'
+  'libnotify: low battery, drive and calendar messages'
   'libpulse: routing of single audio streams'
-  'mako: quiet mode'
+  'mako: notifications and quiet mode'
   'mangohud: performance overlay switch'
+  'networkmanager: Wi-Fi panel, or iwd'
   'nvidia-utils: NVIDIA GPU module'
   'nvtop: opened from the GPU module'
   'power-profiles-daemon: power profile module'
   'tailscale: Tailscale switch in the network panel'
   'udisks2: drives and removable media'
+  'upower: laptop battery'
   'uv: public holidays and calendar events'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('f21ab566c2dbcdf74034acabe7b8a081916af60f1caacd5a523f7937f57eec7e')
+sha256sums=('8e289f9edd03c9c9211a623f588af9ddf7e8675439c2f863068948a1269f312a')
 
 package() {
   cd "${pkgname}-${pkgver}"
