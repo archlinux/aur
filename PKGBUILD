@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=trill-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="Spotify client with synced lyrics and an equalizer (needs Spotify Premium)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}-LICENSE-MIT::https://raw.githubusercontent.com/jun
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/trill-linux-x86_64.tar.gz")
 sha256sums=('6514c0d1bfc0374d11baa1d33a3bef2a9088fe868b6c7d19fcaf7977c5ccbdd2'
             'c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c')
-sha256sums_x86_64=('a47e3585f4ad50224b1e77e45782fac721b62ec0d3d87e01ce6fb050dd066dd5')
+sha256sums_x86_64=('ce4e1c3299d4093047df51db869ed9d952132d40d265039d9d215c1dc4d52ecc')
 
 package() {
   install -Dm755 "trill" -t "${pkgdir}/usr/bin"
