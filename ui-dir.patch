@@ -1,0 +1,34 @@
+diff --git a/src/ui/mod.rs b/src/ui/mod.rs
+index 40ee3b7..c6abaef 100644
+--- a/src/ui/mod.rs
++++ b/src/ui/mod.rs
+@@ -76,7 +76,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
+         Err(e) => return Err(format!("port {port}: {e}\nAnother program uses it. Choose another one with --port N")),
+     };
+     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+-    let root = exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).or(exe.parent()).unwrap_or(&exe).to_path_buf();
++    let root = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast"))
++        .or_else(|| exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).map(|d| d.to_path_buf()))
++        .or_else(|| exe.parent().map(|d| d.to_path_buf()))
++        .unwrap_or_else(|| exe.clone());
++    let _ = std::fs::create_dir_all(&root);
+     let kept = Kept::load(&root);
+     let (tx, rx) = channel();
+     let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default() });
+diff --git a/src/ui/models.rs b/src/ui/models.rs
+index bdb4764..b7d71fc 100644
+--- a/src/ui/models.rs
++++ b/src/ui/models.rs
+@@ -50,7 +50,11 @@ impl Found {
+ }
+ 
+ /// The folders `models` that --model NAME looks into: beside the program and beside every folder above it.
+-pub fn usual() -> Vec<PathBuf> { std::env::current_exe().map_or(vec![], |e| e.ancestors().map(|d| d.join("models")).filter(|d| d.is_dir()).collect()) }
++pub fn usual() -> Vec<PathBuf> {
++    let mine = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast").join("models")).filter(|d| d.is_dir());
++    let beside = std::env::current_exe().map_or(vec![], |e| e.ancestors().map(|d| d.join("models")).filter(|d| d.is_dir()).collect::<Vec<_>>());
++    mine.into_iter().chain(beside).collect()
++}
+ 
+ /// All .gguf files in a folder and the folders in it. Hidden ones hold unfinished downloads.
+ fn files(dir: &Path, deep: usize, out: &mut Vec<(PathBuf, u64)>) {

@@ -1,9 +1,9 @@
 diff --git a/tools/start.py b/tools/start.py
-index 97ce5ff..90505cd 100644
+index 90d2014..973d02c 100644
 --- a/tools/start.py
 +++ b/tools/start.py
-@@ -11,7 +11,8 @@ model; they are passed on as options here. Needs nothing but Python; the live di
- import importlib.util, json, os, re, signal, socket, subprocess, sys, time, urllib.error, urllib.request
+@@ -11,7 +11,8 @@ model; they are passed on as options here. Needs nothing but Python.
+ import json, os, re, signal, socket, subprocess, sys, time, urllib.error, urllib.request
  
  ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 -EXE, LOGS, PORT = os.path.join(ROOT, "target", "release", "pyroclast"), os.path.join(ROOT, "logs"), 8083

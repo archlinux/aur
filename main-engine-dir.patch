@@ -1,8 +1,8 @@
 diff --git a/src/main.rs b/src/main.rs
-index 3fcb5ac..6cddee1 100644
+index 0e5da74..86c9ab6 100644
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -101,7 +101,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
+@@ -104,7 +104,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
          m => return Ok(m.into()),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;

@@ -1,37 +1,38 @@
 # Maintainer: ponleou <dev dot ponleousk at gmail dot com>
 
 pkgname=pyroclast
-pkgver=0.5.12
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="From-scratch Rust/HIP inference engine for NemoChonk Nano 95B on RDNA 3 and RDNA 4 Radeons (tested on RX 7900 XTX): page-locked experts, CPU/GPU split, draft guessing, OpenAI-compatible server. With measured benchmarks."
 arch=('x86_64')
 url="https://github.com/AlienTekOrigin/Pyroclast"
 license=('custom:Pyroclast-noncommercial-license')
-depends=('rocm-hip-sdk' 'python' 'python-pillow' 'python-psutil')
+depends=('rocm-hip-sdk' 'python' 'python-pillow' 'curl')
 makedepends=('rust' 'rocm-hip-sdk')
-optdepends=('python-pillow-heif: HEIC picture decoder support')
+optdepends=('python-pillow-heif: HEIC picture decoder support'
+            'xdg-utils: open web UI in browser')
 conflicts=('pyroclast-bin' 'pyroclast-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AlienTekOrigin/Pyroclast/archive/refs/tags/v$pkgver.tar.gz"
         bench-dir.patch
         main-engine-dir.patch
-        monitor-tool-dir.patch
         pyroclast-resolve-symlink.patch
-        start-tool-dir.patch)
-sha256sums=('ce05e2e9709b6a9e922332ce362b795cd4abbd2b3def93fafa445abd4c4229e3'
+        start-tool-dir.patch
+        ui-dir.patch)
+sha256sums=('ca4e50d4dfe66679919a3b697d0f8e766d77b725419eb9fa5574865047fdca4e'
             '8367d275fe47986a326bb0c204483731be7d0f5102793143adabe4055449e2cb'
-            'ada5892c7f1a068e30a0c98f98f862d9e19d27822e58e1bf6c68ee1ea31aee93'
-            '40b2d2e240ab894a984b49c37127af6d5d30da3e18189a8409b75ab1e18e59b2'
-            'b1d9ff14cd8ffd2fa5f949eb8848b29636a8e59faf205b49e06c42915ce7b2bc'
-            'e3d120d8c747010fad05f45bf5bde927d943a1c04996f17127f6ff42a62edf79')
+            '2f00f6fb0b2ccfbcb00f2ed8b33483de669e93dc2a30250774454d7ac8517e13'
+            '54e09057fbf95506539f487318cf8107d2968b8d05e55b1ad384923c3ebba4ce'
+            '8e9589073daa6bb0a0f33a6f84036c0aaf1009a3342304a3e58d3943145eb964'
+            '4cced8e367f65525e6377bc90375e1c0d63c06699440de33510313901b833b39')
 install=$pkgname.install
 
 prepare() {
     cd "${pkgname^}-$pkgver"
     patch -Np1 -i ../bench-dir.patch
     patch -Np1 -i ../main-engine-dir.patch
-    patch -Np1 -i ../monitor-tool-dir.patch
     patch -Np1 -i ../pyroclast-resolve-symlink.patch
     patch -Np1 -i ../start-tool-dir.patch
+    patch -Np1 -i ../ui-dir.patch
 }
 
 build() {
@@ -54,7 +55,6 @@ package() {
     install -Dm755 "pyroclast.sh" "$pkgdir/opt/$pkgname/pyroclast.sh"
     install -dm755 "$pkgdir/opt/$pkgname/tools"
     install -Dm644 "tools/bench.py" "$pkgdir/opt/$pkgname/tools/"
-    install -Dm644 "tools/monitor.py" "$pkgdir/opt/$pkgname/tools/"
     install -Dm644 "tools/server_test.py" "$pkgdir/opt/$pkgname/tools/"
     install -Dm644 "tools/start.py" "$pkgdir/opt/$pkgname/tools/"
 
