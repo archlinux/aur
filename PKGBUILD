@@ -1,8 +1,12 @@
 # Maintainer: Jochem Kuipers <jochem@kuipers.cc>
-# Upstream: TIANLI0 <wutianli@tianli0.top>
+# Contributor: TIANLI0 <wutianli@tianli0.top>
 
 pkgname=thrm-bin
+# 版本以 build/config.yml 的 info.version 为唯一来源，避免再出现"忘了同步这一行导致发版被卡"。
+# CI 打 Arch 包时会把这一行整行 sed 成字面量：nightly 需要 0.0.0.rYYYYMMDD 这种 makepkg
+# 能接受的形式，不是 build/config.yml 里的值。
 pkgver=3.11.0
+: "${pkgver:=0.0.0}"
 pkgrel=2
 pkgdesc='Flydigi BS-series laptop cooler controller (prebuilt)'
 arch=('x86_64')
@@ -23,29 +27,24 @@ provides=("thrm=${pkgver}")
 conflicts=('thrm')
 options=('!strip' '!debug')
 
+# This PKGBUILD packages the binaries already produced by build.sh/CI. makepkg
+# imports every payload into $srcdir before package() runs, including in a
+# clean chroot.
 source=(
-  "THRM-linux-amd64-portable-${pkgver}.tar.gz::https://github.com/TIANLI0/THRM/releases/download/v${pkgver}/THRM-linux-amd64-portable.tar.gz"
-  "thrm.desktop::https://raw.githubusercontent.com/TIANLI0/THRM/v${pkgver}/packaging/linux/thrm.desktop"
-  "LICENSE::https://raw.githubusercontent.com/TIANLI0/THRM/v${pkgver}/LICENSE"
+  "thrm::file://${startdir}/build/thrm"
+  "thrm-core::file://${startdir}/build/thrm-core"
+  "thrm-rapl-helper::file://${startdir}/build/thrm-rapl-helper"
+  "99-flydigi-fan.rules::file://${startdir}/scripts/99-flydigi-fan.rules"
+  "thrm.desktop::file://${startdir}/packaging/linux/thrm.desktop"
+  "thrm.png::file://${startdir}/build/appicon.png"
+  'LICENSE'
 )
-sha256sums=(
-  'c9b59db3189565667ecf057d37a5edc8fcfe579d950da60c7286adab2eafe20d'
-  '4144920f63b10e483bcf5f69094e8ccfc1af01f76836d6785ceca3ee66e4bb28'
-  'bb4f94dbe3dcfdc66e27d35cae627a73c9e8f66ec792971e569d272893b08ac6'
-)
-
-prepare() {
-  mv "$srcdir/THRM-linux-amd64/thrm" "$srcdir/thrm"
-  mv "$srcdir/THRM-linux-amd64/thrm-core" "$srcdir/thrm-core"
-  mv "$srcdir/THRM-linux-amd64/99-flydigi-fan.rules" "$srcdir/99-flydigi-fan.rules"
-  mv "$srcdir/THRM-linux-amd64/appicon.png" "$srcdir/thrm.png"
-}
-
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 package() {
   install -Dm755 "${srcdir}/thrm" "${pkgdir}/usr/bin/thrm"
   install -Dm755 "${srcdir}/thrm-core" "${pkgdir}/usr/bin/thrm-core"
-  install -Dm755 "${srcdir}/THRM-linux-amd64/thrm-rapl-helper" "${pkgdir}/usr/bin/thrm-rapl-helper"
+  install -Dm755 "${srcdir}/thrm-rapl-helper" "${pkgdir}/usr/bin/thrm-rapl-helper"
   install -Dm644 "${srcdir}/99-flydigi-fan.rules" \
     "${pkgdir}/usr/lib/udev/rules.d/99-flydigi-fan.rules"
   install -Dm644 "${srcdir}/thrm.desktop" \
@@ -55,3 +54,9 @@ package() {
   install -Dm644 "${srcdir}/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
+
+# AUR: the sources above only exist in upstream's build tree, so repackage
+# what their CI built from this same PKGBUILD.
+source=("$pkgname-$pkgver-upstream.tar.zst::$url/releases/download/v$pkgver/$pkgname-$pkgver-1-x86_64.pkg.tar.zst")
+package() { cp -a */ "$pkgdir"; }
+sha256sums=('3f1adbb07de2a173b56c8f71babfc634e113f58bb8eda998f969c40fa4624c62')

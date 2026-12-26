@@ -18,11 +18,7 @@ pkgbase = thrm-bin
 	conflicts = thrm
 	options = !strip
 	options = !debug
-	source = THRM-linux-amd64-portable-3.11.0.tar.gz::https://github.com/TIANLI0/THRM/releases/download/v3.11.0/THRM-linux-amd64-portable.tar.gz
-	source = thrm.desktop::https://raw.githubusercontent.com/TIANLI0/THRM/v3.11.0/packaging/linux/thrm.desktop
-	source = LICENSE::https://raw.githubusercontent.com/TIANLI0/THRM/v3.11.0/LICENSE
-	sha256sums = c9b59db3189565667ecf057d37a5edc8fcfe579d950da60c7286adab2eafe20d
-	sha256sums = 4144920f63b10e483bcf5f69094e8ccfc1af01f76836d6785ceca3ee66e4bb28
-	sha256sums = bb4f94dbe3dcfdc66e27d35cae627a73c9e8f66ec792971e569d272893b08ac6
+	source = thrm-bin-3.11.0-upstream.tar.zst::https://github.com/TIANLI0/THRM/releases/download/v3.11.0/thrm-bin-3.11.0-1-x86_64.pkg.tar.zst
+	sha256sums = 3f1adbb07de2a173b56c8f71babfc634e113f58bb8eda998f969c40fa4624c62
 
 pkgname = thrm-bin
