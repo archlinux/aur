@@ -1,6 +1,6 @@
 # Maintainer: tuanlyphong
 pkgname=anime_tui
-pkgver=r57.g739cb5e
+pkgver=r60.gdfc1207
 pkgrel=1
 pkgdesc='Terminal anime browser and player'
 arch=('any')
@@ -8,6 +8,8 @@ url='https://github.com/tuanlyphong/anime_tui'
 license=('custom:project')
 depends=('nodejs>=20.19.0' 'fzf' 'mpv' 'java-runtime>=21')
 optdepends=('chromium: browser fallback for episode and stream discovery'
+            'pyside6>=6.8: DU playback and automatic fallback (requires qt6-webengine)'
+            'qt6-webengine>=6.8: DU playback and automatic fallback (requires pyside6)'
             'chafa: display poster previews'
             'curl: download posters for chafa')
 makedepends=('git' 'npm')

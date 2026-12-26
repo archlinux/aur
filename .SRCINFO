@@ -1,6 +1,6 @@
 pkgbase = anime_tui
 	pkgdesc = Terminal anime browser and player
-	pkgver = r57.g739cb5e
+	pkgver = r60.gdfc1207
 	pkgrel = 1
 	url = https://github.com/tuanlyphong/anime_tui
 	arch = any
@@ -12,6 +12,8 @@ pkgbase = anime_tui
 	depends = mpv
 	depends = java-runtime>=21
 	optdepends = chromium: browser fallback for episode and stream discovery
+	optdepends = pyside6>=6.8: DU playback and automatic fallback (requires qt6-webengine)
+	optdepends = qt6-webengine>=6.8: DU playback and automatic fallback (requires pyside6)
 	optdepends = chafa: display poster previews
 	optdepends = curl: download posters for chafa
 	source = git+https://github.com/tuanlyphong/anime_tui.git
