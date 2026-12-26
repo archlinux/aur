@@ -1,6 +1,6 @@
 # Maintainer: jandrus <jlandrus@protonmail.com>
 pkgname=seebeck-monitor-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Seebeck central hardware fleet monitor, embedded Web UI, Telegram and email alerts & MCP server (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ backup=('etc/seebeck/monitor.toml')
 install=seebeck-monitor.install
 source_x86_64=("${url}/releases/download/v${pkgver}/seebeck-monitor-${pkgver}-x86_64-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/seebeck-monitor-${pkgver}-aarch64-linux-gnu.tar.gz")
-sha256sums_x86_64=('9a5809020a533b37cdc56ba5a10c1df619e47c4935474bd0de8e75ca6cb9a096')
-sha256sums_aarch64=('2d7a29149888e4362da4216309e2305d262103138928f1122b94e5fd53446767')
+sha256sums_x86_64=('2947572a46d6e716dfcf58fa8e2e8e96112753ad512097a1982108b64db9dc27')
+sha256sums_aarch64=('5c07030cefc0e3a3b9009a3d61cd662ec58a1d4e66ab53949a86b0d9b5713911')
 
 package() {
   install -Dm755 seebeck "${pkgdir}/usr/bin/seebeck"
