@@ -1,0 +1,26 @@
+pkgbase = python-pytorch-metric-learning
+	pkgdesc = Metric learning losses, distances, miners and samplers for PyTorch
+	pkgver = 3.0.7
+	pkgrel = 1
+	url = https://github.com/KevinMusgrave/pytorch-metric-learning
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-faiss
+	checkdepends = python-pygal
+	checkdepends = python-scikit-learn
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-packaging
+	depends = python-numpy>=2.5.3
+	depends = python-pytorch>=2.14.0
+	optdepends = python-faiss: nearest-neighbor retrieval
+	optdepends = python-scikit-learn: clustering metrics
+	source = pytorch-metric-learning-3.0.7::git+https://github.com/KevinMusgrave/pytorch-metric-learning.git#commit=5da174a7aa80c38557fa78b8eb3b16b457281a3e
+	sha256sums = SKIP
+
+pkgname = python-pytorch-metric-learning
