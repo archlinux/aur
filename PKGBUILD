@@ -1,6 +1,6 @@
 # Maintainer: MDiaznf23 <muhammaddiaznurfarizki@gmail.com>
 pkgname=yazna
-pkgver=0.4.9
+pkgver=0.4.10
 pkgrel=1
 pkgdesc='Lightweight desktop shell toolkit for X11, written in C and scripted in Lua'
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('librsvg: SVG icons'
             'libpulse: volume control'
             'papirus-icon-theme: application icons')
 source=("git+$url.git#tag=v$pkgver")
-sha256sums=('a3e17a7523b911e199605fea563171720b501fbd98c951a1a044d84efc11d1f8')
+sha256sums=('4ce227d730d8de8b9d7d5d5044f7b53f1494924539691ef4cc4881e9b25f77ff')
 
 build() {
   cd "$pkgname"
