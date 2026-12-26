@@ -1,7 +1,7 @@
 pkgbase = python-pyrfr
 	pkgdesc = A extensible C++ library for random forests with Python bindings
 	pkgver = 0.9.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/automl/random_forest_run
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = python-pyrfr
 	makedepends = python-setuptools
 	makedepends = doxygen
 	makedepends = swig
-	depends = gcc-libs
+	depends = libstdc++
 	depends = glibc
 	depends = python
 	source = https://files.pythonhosted.org/packages/source/p/pyrfr/pyrfr-0.9.0.tar.gz
