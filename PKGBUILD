@@ -4,7 +4,7 @@
 # To update for a new release: bump pkgver, run 'updpkgsums' (pacman-contrib),
 # then 'makepkg --printsrcinfo > .SRCINFO' and push to the AUR.
 pkgname=uwctl
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Keyboard lighting, fan curves and power modes for Uniwill/Tongfang gaming laptops"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('acpi_call: EC access with the stock linux kernel'
             'acpi_call-dkms: EC access with any other kernel (needs matching headers)')
 install=uwctl.install
 source=("https://github.com/reiyua/UWCTL/releases/download/v${pkgver}/uwctl-${pkgver}.tar.gz")
-sha256sums=('051cb787f021255c27e1c5fa98a9841bfb3f4bb5d94a1de25add7ca48d777a40')
+sha256sums=('83d134422ee0a2a15d5082e319d84667fc6160d3f7cd10a910819cdb96410a70')
 
 check() {
     cd "uwctl-${pkgver}"
