@@ -6,14 +6,14 @@ pkgbase = miyu-tui
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
-	depends = miyu-core>=2026.12.6
+	depends = miyu-core>=2026.12.7
 	depends = glibc
 	depends = gcc-libs
 	options = !strip
 	options = !debug
-	source_x86_64 = miyu-tui-2026.12.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.6/tui-2026.12.6-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1edcd2d49a22ea00bfbc584cef53309f4fcdcc2d7d3d56717c5fb2621bba2c4a
-	source_aarch64 = miyu-tui-2026.12.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.6/tui-2026.12.6-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 1d878c57d67b21a372c9d84813220be85c451bfb1a4028f6b6246899260ee4cf
+	source_x86_64 = miyu-tui-2026.12.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.7/tui-2026.12.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 62863b9b9d2512becca5dc19760a5e79fd27a8bdaf2d4ff57b27bc3bc24843bd
+	source_aarch64 = miyu-tui-2026.12.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.12.7/tui-2026.12.6-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 22b8fc37887767b54a9c9e6eac3d22b4a4ae34d5f9d9479e55cd9000db057751
 
 pkgname = miyu-tui
