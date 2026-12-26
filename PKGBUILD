@@ -12,7 +12,7 @@ arch=('x86_64')
 url="https://qtractor.org/"
 license=('GPL2')
 groups=('pro-audio')
-depends=(glibc gcc-libs hicolor-icon-theme libmad libxcb qt6-base qt6-svg zlib)
+depends=(glibc libgcc libstdc++ hicolor-icon-theme libmad libxcb qt6-base qt6-svg zlib)
 makedepends=(alsa-lib aubio clap cmake dssi git jack ladspa liblo libogg libsamplerate
 libsndfile libvorbis lilv lv2 qt6-tools rubberband suil)
 optdepends=(
