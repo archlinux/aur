@@ -1,6 +1,6 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=xfstests
-pkgver=2026.12.07
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="Filesystem regression test suite (fstests)"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('btrfs-progs: test btrfs'
             'xfsdump: xfsdump tests'
             'dump: ext dump tests')
 source=("git+https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git#tag=v$pkgver")
-sha256sums=('SKIP')
+sha256sums=('f589442a285c056e875d2c3ca53dcd3f9322aa1a8e9730a17ec3c513e6f4f824')
 
 build() {
   cd xfstests-dev
