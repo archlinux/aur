@@ -1,0 +1,18 @@
+post_install() {
+  cat <<'EOF'
+Start a server named 'main' (any name works, one folder each):
+
+  systemctl enable --now fastermp-server@main
+
+Its settings and identity are in /var/lib/fastermp-server/main/
+
+Console commands can be run via echo from a root shell:
+
+  echo "invite" > /run/fastermp-server/main.console
+
+Read the answer with:
+
+  journalctl -u fastermp-server@main -n 5
+
+EOF
+}

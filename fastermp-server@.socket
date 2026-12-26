@@ -1,0 +1,8 @@
+[Unit]
+Description=FasterMP server %i console
+
+[Socket]
+# write console commands here as root, the output goes to the journal
+ListenFIFO=/run/fastermp-server/%i.console
+SocketMode=0600
+RemoveOnStop=true

@@ -1,0 +1,60 @@
+[Unit]
+Description=FasterMP server %i
+After=network-online.target
+Wants=network-online.target
+# the console: commands written to /run/fastermp-server/%i.console reach the server's stdin
+Requires=fastermp-server@%i.socket
+After=fastermp-server@%i.socket
+
+[Service]
+User=fastermp
+Group=fastermp
+# server.toml, admins.txt, resources/, the .key and .cert and saves all live in the working folder
+StateDirectory=fastermp-server/%i
+WorkingDirectory=/var/lib/fastermp-server/%i
+# `restart` from an admin ends the process and systemd starts it again; /usr/bin is read-only,
+# so the server cannot replace itself and updates come through pacman
+Environment=SIXM_RESTART=exit
+# writes the default server.toml, admins.txt and resources, keeps what is there
+ExecStartPre=/usr/bin/fastermp-server init
+ExecStart=/usr/bin/fastermp-server
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=always
+RestartSec=5
+# hardening; the server only needs UDP/TCP to players, the list, STUN and UPnP
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateUsers=true
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHostname=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+# netlink lists the host's addresses for UPnP, unix reaches the resolver
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
