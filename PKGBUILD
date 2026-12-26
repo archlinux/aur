@@ -10,8 +10,8 @@
 
 pkgname=mathematica
 pkgdesc='Computational software for mathematics, with offline documentation bundled'
-pkgver=15.0.1
-IFS=. read -r _major _minor _patch <<< "${pkgver}"
+pkgver=15.0.1.1  # see /opt/Mathematica/.VersionID
+IFS=. read -r _major _minor _patch _build <<< "${pkgver}"
 _minor=${_minor:-0}
 pkgrel=1
 url='https://www.wolfram.com/mathematica/'
@@ -32,7 +32,7 @@ if [[ ${SKIP_DYNAMIC_SIGNATURE:-${PRINTSRCINFO}} != 1 ]]; then
 fi
 source=("Wolfram_${pkgver}.sh::${_source_url}?version=${_major}.${_minor}${_patch/#?/.&}&platform=Linux&downloadManager=false${_dynamic_signature}"
         'wolfram-remove-xdg-scripts.patch')
-sha256sums=('5732bc0ae3a1938b0e3b908be33deb7e9639eb7d45d9137a7340e1f1c13179e8'
+sha256sums=('6d14be0730bfb07e9de84173da93f4ac0a25c206f6669cdf6f19f8e664016f8d'
             '33e38c84a47588bf05cee713c9cd5bb3534c0866a73f48c277cfa178da3aa535')
 ## Symbol searching and stripping takes a long time, so they are disabled by default.
 ## Also, `debug` won't be of too much help here, since this is a binary distribution.
@@ -144,7 +144,6 @@ package() {
   rm -vf InstallErrors
 
   msg2 'Setting up WolframScript'
-  # shellcheck disable=SC2312
   ar -p SystemFiles/Installation/wolframscript_*_amd64.deb \
     -O data.tar.xz | tar -xvJ -C "${pkgdir}" ./usr/share/
 
@@ -165,11 +164,11 @@ package() {
 
   # Read MIME types from XML declarations: <mime-type ... type="...">
   local -a mimetypes
-  mapfile -t mimetypes < <(
-    # shellcheck disable=SC2312
+  mimetypes=$(
     sed -nE '/<mime-type\b/,/>/ s/.*\btype="([^"]+)".*/\1/ p' \
       "${pkgdir}/usr/share/mime/packages/"*.xml
   )
+  mapfile -t mimetypes <<< "${mimetypes}"
 
   local i mimetype icon
   for i in 32 64 128; do
@@ -213,7 +212,7 @@ _fix_desktop_file() {
       \$ a Categories=Science;Math;ComputerScience;DataVisualization;NumericalAnalysis;ArtificialIntelligence;Physics;ParallelComputing;
     }
     # checked with desktop-file-validate
-  " "$1"
+  " "${1}"
 }
 
 _fix_binary_symlinks() {

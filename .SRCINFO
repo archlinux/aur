@@ -1,6 +1,6 @@
 pkgbase = mathematica
 	pkgdesc = Computational software for mathematics, with offline documentation bundled
-	pkgver = 15.0.1
+	pkgver = 15.0.1.1
 	pkgrel = 1
 	url = https://www.wolfram.com/mathematica/
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mathematica
 	makedepends = inetutils
 	options = !strip
 	options = !debug
-	source = Wolfram_15.0.1.sh::https://account.wolfram.com/dl/WolframApp?version=15.0.1&platform=Linux&downloadManager=false
+	source = Wolfram_15.0.1.1.sh::https://account.wolfram.com/dl/WolframApp?version=15.0.1&platform=Linux&downloadManager=false
 	source = wolfram-remove-xdg-scripts.patch
-	sha256sums = 5732bc0ae3a1938b0e3b908be33deb7e9639eb7d45d9137a7340e1f1c13179e8
+	sha256sums = 6d14be0730bfb07e9de84173da93f4ac0a25c206f6669cdf6f19f8e664016f8d
 	sha256sums = 33e38c84a47588bf05cee713c9cd5bb3534c0866a73f48c277cfa178da3aa535
 
 pkgname = mathematica
