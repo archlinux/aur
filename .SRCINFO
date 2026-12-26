@@ -1,0 +1,20 @@
+pkgbase = dabt-git
+	pkgdesc = Checks and repairs the Arabic settings of a Linux desktop, and adds what is missing
+	pkgver = 0.7.2.r34.g0f96179
+	pkgrel = 1
+	url = https://github.com/bilarabiya/dabt
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = fontconfig
+	depends = python
+	provides = dabt
+	conflicts = dabt
+	source = dabt-git::git+https://github.com/bilarabiya/dabt.git
+	sha256sums = SKIP
+
+pkgname = dabt-git
