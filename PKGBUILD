@@ -2,7 +2,7 @@
 
 pkgname=compass-browser-bin
 pkgver=20261224.0134
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source Arc alternative built on Chromium: spaces, pinned tabs and account-free sync (prebuilt)"
 arch=('x86_64')
 url="https://compassbrowser.org"
@@ -38,8 +38,20 @@ package() {
     chmod 4755 "${pkgdir}/opt/compass-browser/chrome-sandbox"
 
     # ---- Launcher in PATH ----------------------------------------
+    # Compass defaults to the X11 ozone platform; under a Wayland
+    # compositor that means XWayland, whose 1.0 rendering gets upscaled
+    # (blurry/pixelated) at fractional scales. Prefer native Wayland
+    # when available, unless the user already picked a platform.
     install -dm755 "${pkgdir}/usr/bin"
-    ln -s /opt/compass-browser/compass "${pkgdir}/usr/bin/compass"
+    cat > "${pkgdir}/usr/bin/compass" <<'EOF'
+#!/bin/sh
+case " $* " in
+    *" --ozone-platform="*) ;;
+    *) [ -n "$WAYLAND_DISPLAY" ] && set -- --ozone-platform=wayland "$@" ;;
+esac
+exec /opt/compass-browser/compass "$@"
+EOF
+    chmod 755 "${pkgdir}/usr/bin/compass"
 
     # ---- .desktop file ------------------------------------------
     install -Dm644 "${_src}/compass.desktop" \
