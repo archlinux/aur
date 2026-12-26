@@ -1,7 +1,7 @@
 pkgbase = audioclock
 	pkgdesc = Inspect and manage PipeWire and WirePlumber audio clock and format settings
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mrquantumoff/audioclock
 	arch = x86_64
 	arch = aarch64
@@ -13,6 +13,11 @@ pkgbase = audioclock
 	makedepends = cmake
 	depends = pipewire
 	depends = wireplumber
+	depends = libxkbcommon
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = libglvnd
+	options = !lto
 	source = audioclock-0.5.0.tar.gz::https://github.com/mrquantumoff/audioclock/archive/refs/tags/v0.5.0.tar.gz
 	sha256sums = 47ede2bf8319ffd558840fcf5e276d729d0662efcca11e9bd586ed4447bed42f
 

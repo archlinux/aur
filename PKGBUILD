@@ -7,13 +7,17 @@ _ghrepo="mrquantumoff/audioclock"
 
 pkgname=audioclock
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Inspect and manage PipeWire and WirePlumber audio clock and format settings"
 arch=('x86_64' 'aarch64')
 url="https://github.com/${_ghrepo}"
 license=('MIT')
-depends=('pipewire' 'wireplumber')
+# The binary links libpipewire and libxkbcommon, and dlopens the Wayland, GL
+# and Vulkan client libraries at runtime.
+depends=('pipewire' 'wireplumber' 'libxkbcommon' 'wayland' 'vulkan-icd-loader' 'libglvnd')
 makedepends=('rust' 'cargo' 'pipewire' 'clang' 'cmake')
+# GCC LTO objects from aws-lc-sys's bundled C code can't be linked by rust-lld.
+options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/${_ghrepo}/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('47ede2bf8319ffd558840fcf5e276d729d0662efcca11e9bd586ed4447bed42f')
 
