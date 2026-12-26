@@ -3,7 +3,7 @@
 # Updated by https://github.com/neomutt/lsp-tree-sitter/blob/main/.github/workflows/main.yml
 _name=lsp-tree-sitter
 pkgname=python-$_name
-pkgver=0.2.20
+pkgver=0.2.21
 pkgrel=1
 pkgdesc="a library to create language servers"
 arch=(any)
@@ -14,7 +14,7 @@ makedepends=(uv python-installer)
 replaces=(python-tree-sitter-lsp)
 license=(GPL3)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('f73907eac662cfc8ac613f75ffd4d3a9b568dded324963373800ce1a1be2a143')
+sha256sums=('e4e737be39bf7abcc0e870a100294d0ace40be81ee5b8d27005b1d0c9936ae93')
 
 build() {
 	cd "${_name//-/_}-$pkgver" || exit
