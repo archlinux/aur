@@ -15,11 +15,12 @@ arch=('i686' 'x86_64')
 #url='http://hte.sourceforge.net/'
 #url='http://sourceforge.net/projects/hte/'
 url='https://github.com/sebastianbiallas/ht'
-license=('GPL')
-depends=('gcc-libs' 'ncurses' 'lzo')
+license=('GPL-2.0-only')
+depends=('glibc' 'libgcc' 'libstdc++' 'ncurses' 'lzo')
 # lzo provides lzo2
 # depends+=('libx11') # --disable-x11-textmode
 makedepends=('texinfo')
+options=('!debug')
 source=("https://downloads.sourceforge.net/sourceforge/hte/${_pkgname}-${pkgver}.tar.bz2")
 source+=('0000-abs-uint-ambiguous.patch') # Issue #19
 md5sums=('09b2a4461d75e9cd03af1cd67fadc1ec'
