@@ -1,0 +1,26 @@
+pkgbase = benchscope
+	pkgdesc = Low-latency viewer for USB microscopes on the electronics repair bench
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/hydranix/benchscope
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = ninja
+	makedepends = qt6-shadertools
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = kirigami
+	depends = libgcc
+	depends = libjpeg-turbo
+	depends = libstdc++
+	depends = qqc2-desktop-style
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = systemd-libs
+	source = benchscope-0.1.0.tar.gz::https://github.com/hydranix/benchscope/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 241f49a5d3867bd072a1a052dbaee22224bf5491d974bd97585451a9241c8149
+
+pkgname = benchscope
