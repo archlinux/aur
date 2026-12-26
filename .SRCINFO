@@ -1,13 +1,13 @@
 pkgbase = id3-git
 	pkgdesc = id3 mass tagger lists and manipulates ID3 and Lyrics3 tags in multiple files.
-	pkgver = r596.250fbee
+	pkgver = r600.92dafff
 	pkgrel = 1
 	url = https://squell.github.io/id3/
 	arch = i686
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	conflicts = id3
 	options = !makeflags
 	source = id3-git::git+https://github.com/squell/id3.git
