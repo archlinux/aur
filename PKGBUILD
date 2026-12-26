@@ -2,52 +2,45 @@
 # Contributor: morguldir <morguldir@protonmail.com>
 # Contributor: is1 <is1@sdf.org>
 
-pkgname=python-yappi
+_appauthor=sumerc
+_appname=yappi
+pkgname=python-${_appname}
 pkgver=1.7.8
 pkgrel=1
 pkgdesc='A tracing profiler that is multithreading, asyncio and gevent aware.'
-url='https://github.com/sumerc/yappi'
-license=(MIT)
+
+url="https://github.com/${_appauthor}/${_appname}"
+license=('MIT')
 arch=('x86_64')
 
-depends=(python)
-optdepends=(python-greenlet)
-makedepends=(python-build python-installer python-wheel python-setuptools)
-checkdepends=(python-installer python-pytest python-gevent)
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+depends=('python' 'python-greenlet')
 
-source=("$pkgname-$pkgver.tar.gz"::"https://github.com/sumerc/yappi/archive/refs/tags/v$pkgver.tar.gz"
-        "pyproject.toml.add-console-script.patch")
+provides=("${_appname}")
+
+source=("${pkgname}-${pkgver}.tgz"::"${url}/archive/v${pkgver}.tar.gz"
+        "add-console-script.patch")
 sha256sums=('9f2cb19c7c69c9071680d0fe1ed09ea802c1afe86bc479d308c26e5093126275'
-            'afd256f3d0bf9651739e26fb5003572beea9b0029cd4d1cadf5cd0523440ae46')
+            '744125caedec7844ff8dbb90db3e3cd7ae15e9a579a228123c39550bd0a44636')
 
 prepare() {
-    cd yappi-"$pkgver"
+    cd "${_appname}-${pkgver}/"
 
-    patch -p1 -i ../pyproject.toml.add-console-script.patch pyproject.toml
+    patch -p1 -i ../add-console-script.patch pyproject.toml
 }
 
 build() {
-    cd yappi-"$pkgver"
+    cd "${_appname}-${pkgver}/"
 
     python -m build --wheel --no-isolation
 }
 
-# check() {
-#     cd yappi-"$pkgver"
-#
-#    # This is done to generate the yappi console script in check/usr/bin
-#     python -m installer --destdir check dist/*.whl
-#     local libdir="$(find "$PWD"/check -name yappi.py -exec dirname '{}' ';')"
-#     local bindir="$PWD/check/usr/bin"
-#     export PYTHONPATH="$libdir:$PWD/tests"
-#     export PATH="$bindir:$PATH"
-#     pytest
-# }
-
 package() {
-    cd yappi-"$pkgver"
+    cd "${_appname}-${pkgver}/"
 
-    python -m installer --destdir="$pkgdir" dist/*.whl
+    python -m installer --destdir="${pkgdir}" dist/*.whl
 
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/LICENSE"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
