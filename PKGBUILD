@@ -4,11 +4,11 @@
 pkgname=geekbench227
 _pkgname=geekbench
 pkgver=2.2.7
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform benchmark that measures processor and memory performance (last version to not require online access)"
 arch=('i686' 'x86_64')
 url="http://www.primatelabs.ca/geekbench/"
-depends=('zlib' 'gcc-libs')
+depends=('zlib' 'glibc' 'libgcc' 'libstdc++')
 license=("custom")
 conflicts=("geekbench")
 source=("http://s3.amazonaws.com/geekbench/Geekbench-${pkgver}-Linux.tar.gz")
