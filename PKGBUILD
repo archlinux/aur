@@ -24,13 +24,15 @@
 pkgname=project-maya-rocm-git
 _tag=v1.2.42
 pkgver=1.2.42
-pkgrel=3
+pkgrel=12
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
 # The tree is MIT except the Qwen4 engine (LicenseRef-Maya-Attribution-1.0,
 # notice installed below), the bundled OFL font and third-party notices.
 license=('MIT' 'LicenseRef-Maya-Attribution-1.0' 'OFL-1.1')
+backup=('etc/project-maya/maya.env')
+install="${pkgname}.install"
 depends=(
   # Generic ROCm runtime/libraries from the official Arch repositories (or
   # any vendor stack providing the same names).
@@ -61,8 +63,18 @@ options=('strip' '!lto' '!debug')
 source=(
   "project-maya-$_tag.tar.gz::https://codeload.github.com/mw00/project-maya/tar.gz/refs/tags/$_tag"
   'maya-rocm-wrapper.sh'
+  'project-maya-state-dir.patch'
+  'project-maya.service'
+  'project-maya.sysusers'
+  'project-maya.tmpfiles'
+  'project-maya.env'
 )
 sha512sums=('SKIP'
+            'SKIP'
+            'SKIP'
+            'SKIP'
+            'SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
@@ -81,8 +93,10 @@ prepare() {
     break
   done
   cd "$srcdir/project-maya"
-  # Nothing to patch; upstream sources build as-is with the flags in build().
-  :
+  # Keep the code tree under /opt read-only: MAYA_STATE_DIR separates writable
+  # configs, logs, calibrations and default models; the system Python is used
+  # directly instead of creating a .venv under /opt.
+  patch -Np1 -i "$srcdir/project-maya-state-dir.patch"
 }
 
 build() {
@@ -226,6 +240,30 @@ check() {
   # CPU-only Qwen4 engine build. The server's --engine mock path covers all
   # web/API endpoints without a model or a GPU.
   python -m unittest serve.test_dashboard -v
+  # Verify the packaged patch keeps writable state outside the read-only tree.
+  local _state
+  _state=$(mktemp -d)
+  MAYA_STATE_DIR=$_state python - <<'PY'
+import json, pathlib, sys
+root = pathlib.Path.cwd()
+sys.path[:0] = [str(root), str(root / 'tools')]
+import setup as S, maya
+from serve import server as SV, models, model_pull
+state = pathlib.Path(S.STATE)
+assert state != root
+S.ensure_state()
+assert (state / 'data').is_dir()
+assert maya.state_root() == state and maya.default_models_dir() == state / 'models'
+cfg = state / 'maya-check-hip.json'
+cfg.write_text(json.dumps({'port': 8080}), encoding='utf-8')
+assert maya.configs()[0] == cfg
+script = maya.write_run_script(cfg, 8080)
+assert script.parent == state and 'MAYA_SH=1' in script.read_text(encoding='utf-8')
+assert SV.STATE == state and SV.HY4_LANE_FILE.parent == state / 'data'
+assert models._default_models_dir(state) == state / 'models'
+assert model_pull.SU.STATE == state
+PY
+  rm -rf "$_state"
   cmake -S . -B build-cpu-check -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DMAYA_QWEN4MOE_ONLY=ON \
@@ -248,21 +286,23 @@ package() {
       --exclude=__pycache__ --exclude='*.pyc' \
       -cf - . | tar -C "$_root" -xf -
 
-  # Compiled HIP engines live at the path maya.py expects (build/), with the
-  # stamp that records which source/architecture they were built for.
-  install -d "$_root/build"
+  # Compiled HIP engines live where maya.py's HIP backend expects them
+  # (build-hip/), with the stamp that records source and architecture.  A
+  # build/ symlink keeps code paths that look at the default folder working.
+  install -d "$_root/build-hip"
   for t in maya maya-ds4 maya-mm3 maya-hy4 maya-ik2 maya-ling maya-qwen4moe; do
-    install -Dm755 "build/$t" "$_root/build/$t"
+    install -Dm755 "build/$t" "$_root/build-hip/$t"
   done
+  ln -s build-hip "$_root/build"
   # ROCm clang bakes its clang-resource-dir into RUNPATH; the libraries
   # resolve from the ROCm prefix's lib dir (ld.so.conf.d). Drop stale paths.
-  patchelf --remove-rpath "$_root"/build/{maya,maya-ds4,maya-mm3,maya-hy4,maya-ik2,maya-ling,maya-qwen4moe}
-  install -Dm644 build/MAYA-BUILD.json "$_root/build/MAYA-BUILD.json"
+  patchelf --remove-rpath "$_root"/build-hip/{maya,maya-ds4,maya-mm3,maya-hy4,maya-ik2,maya-ling,maya-qwen4moe}
+  install -Dm644 build/MAYA-BUILD.json "$_root/build-hip/MAYA-BUILD.json"
 
   # Digest of the sources the engines were built from (S.source_hash in
   # setup.py): prevents maya.py from trying to rebuild them at setup time.
   # A mismatch only triggers a local rebuild, never breaks the installation.
-  python - "$_root" "build/MAYA-BUILD.json" <<'PY'
+  python - "$_root" "build-hip/MAYA-BUILD.json" <<'PY'
 import hashlib, json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 p = root / sys.argv[2]
@@ -280,10 +320,93 @@ meta['src'] = h.hexdigest()[:16]
 p.write_text(json.dumps(meta, indent=1) + '\n')
 PY
 
-  # System-wide launcher. The web dashboard/API can also be started directly:
-  #   /opt/project-maya/.venv/bin/python /opt/project-maya/serve/server.py \
-  #     --engine mock --port 8095
+  # Generate the env-config -> CLI-option map from maya.py's argparse
+  # definitions so the launcher does not duplicate upstream's option list.
+  # MAYA_FOO_BAR maps to --foo-bar; the three lists distinguish value options,
+  # boolean switches and nargs='?' optional-value options (--export-bench).
+  # Also keep the curated env template and append any parsed option missing
+  # from it, so new upstream flags still appear in the installed defaults.
+  install -d "$pkgdir/usr/lib/project-maya" "$pkgdir/etc/project-maya"
+  python - "$_root/maya.py" "$srcdir/project-maya.env" \
+            "$pkgdir/usr/lib/project-maya/maya-cli-options" \
+            "$pkgdir/etc/project-maya/maya.env" <<'PY'
+import ast, pathlib, re, sys
+source_path, template_path, map_path, env_path = map(pathlib.Path, sys.argv[1:5])
+calls = []
+for node in ast.walk(ast.parse(source_path.read_text(encoding="utf-8"))):
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "add_argument"):
+        continue
+    opts = [a.value for a in node.args
+            if isinstance(a, ast.Constant) and isinstance(a.value, str)
+            and a.value.startswith("--")]
+    if opts:
+        calls.append((node, opts))
+calls.sort(key=lambda item: item[0].lineno)
+value_vars, bool_vars, optional_vars = [], [], []
+for node, opts in calls:
+    kw = {k.arg: k.value for k in node.keywords}
+    action = kw.get("action")
+    action = action.value if isinstance(action, ast.Constant) else None
+    nargs = kw.get("nargs")
+    nargs = nargs.value if isinstance(nargs, ast.Constant) else None
+    # Repeatable flags (--env) are expressed via MAYA_ENV or MAYA_ARGS instead.
+    if action in ("append", "append_const", "count", "store_const",
+                  "store_false", "help", "version"):
+        continue
+    for opt in opts:
+        if not re.fullmatch(r"--[a-z0-9]+(?:-[a-z0-9]+)*", opt):
+            sys.exit(f"unsupported option name for env mapping: {opt}")
+        var = "MAYA_" + opt[2:].upper().replace("-", "_")
+        if action == "store_true":
+            bool_vars.append(var)
+        elif nargs == "?":
+            optional_vars.append(var)
+        else:
+            value_vars.append(var)
+if not value_vars or not bool_vars or not optional_vars:
+    sys.exit("argparse option extraction produced incomplete lists")
+map_path.write_text(
+    f"MAYA_CLI_VALUE_VARS='{' '.join(value_vars)}'\n"
+    f"MAYA_CLI_BOOL_VARS='{' '.join(bool_vars)}'\n"
+    f"MAYA_CLI_OPTIONAL_VARS='{' '.join(optional_vars)}'\n",
+    encoding="utf-8")
+
+template = template_path.read_text(encoding="utf-8")
+documented = set(re.findall(r"(?m)^\s*#?\s*(MAYA_[A-Z0-9_]+)=", template))
+kinds = [(name, "value") for name in value_vars]
+kinds += [(name, "optional value/path") for name in optional_vars]
+kinds += [(name, "boolean switch") for name in bool_vars]
+missing = [(name, kind) for name, kind in kinds if name not in documented]
+if missing:
+    extra = [
+        "",
+        "# ---------------------------------------------------------------------------",
+        "# Added automatically from maya.py's argparse options at package build time",
+        "# (upstream options not yet covered by the curated template above).",
+        "# ---------------------------------------------------------------------------",
+    ]
+    for name, kind in missing:
+        flag = "--" + name[5:].lower().replace("_", "-")
+        extra.append(f"# {flag} ({kind}); see `maya --help`")
+        extra.append(f"# {name}=")
+    template = template.rstrip("\n") + "\n" + "\n".join(extra) + "\n"
+    print("project-maya.env: added missing options:", " ".join(n for n, _ in missing))
+env_path.write_text(template, encoding="utf-8")
+PY
+  chmod 0644 "$pkgdir/usr/lib/project-maya/maya-cli-options" \
+              "$pkgdir/etc/project-maya/maya.env"
+
+  # Global launcher (system Python, no .venv under /opt). The system service
+  # and manual launches use a writable MAYA_STATE_DIR; project-maya.service
+  # calls this same command.
   install -Dm755 "$srcdir/maya-rocm-wrapper.sh" "$pkgdir/usr/bin/maya"
+  install -Dm644 "$srcdir/project-maya.service" \
+    "$pkgdir/usr/lib/systemd/system/project-maya.service"
+  install -Dm644 "$srcdir/project-maya.sysusers" \
+    "$pkgdir/usr/lib/sysusers.d/project-maya.conf"
+  install -Dm644 "$srcdir/project-maya.tmpfiles" \
+    "$pkgdir/usr/lib/tmpfiles.d/project-maya.conf"
   install -d "$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 LICENSE.qwen4 "$pkgdir/usr/share/licenses/$pkgname/LICENSE.qwen4"

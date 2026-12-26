@@ -14,6 +14,12 @@ SPDX-License-Identifier = "0BSD"
 [[annotations]]
 path = [
     "maya-rocm-wrapper.sh",
+    "project-maya-state-dir.patch",
+    "project-maya.service",
+    "project-maya.sysusers",
+    "project-maya.tmpfiles",
+    "project-maya.env",
+    "project-maya-rocm-git.install",
 ]
 SPDX-FileCopyrightText = "project-maya-rocm-git contributors"
 SPDX-License-Identifier = "0BSD"

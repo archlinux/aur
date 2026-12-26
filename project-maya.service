@@ -1,0 +1,28 @@
+[Unit]
+Description=Project Maya (system service)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=maya
+Group=maya
+StateDirectory=project-maya
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/project-maya
+Environment=MAYA_STATE_DIR=/var/lib/project-maya
+Environment=HOME=/var/lib/project-maya
+Environment=PYTHONUNBUFFERED=1
+Environment=MAYA_UPDATE_CHECK=0
+EnvironmentFile=-/etc/project-maya/maya.env
+# GPU and KFD access for the unprivileged service user.
+SupplementaryGroups=render video
+ExecStart=/usr/bin/maya
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStartSec=3600
+TimeoutStopSec=600
+
+[Install]
+WantedBy=multi-user.target

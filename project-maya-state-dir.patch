@@ -1,0 +1,930 @@
+--- a/setup.py
++++ b/setup.py
+@@ -24,6 +24,10 @@
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parent
++# Writable state may live apart from the (read-only) code tree: the AUR package sets MAYA_STATE_DIR for services and
++# user launches.  Unset: everything stays in ROOT as before.
++_STATE_ENV = os.environ.get("MAYA_STATE_DIR", "").strip()
++STATE = Path(_STATE_ENV).expanduser().resolve() if _STATE_ENV else ROOT
+ WIN = os.name == "nt"
+ ARM = platform.machine().lower() in ("aarch64", "arm64")
+ PPC = platform.machine().lower() in ("ppc64le", "ppc64")   # AC922 POWER9: no AVX, ggml-cpu VSX
+@@ -857,20 +861,28 @@
+     return Path(ext + "UNC" + s[1:] if s.startswith("\\\\") else ext + s)
+ 
+ 
++def ensure_state() -> None:
++    """Create the writable state folders when STATE is separate from ROOT (no-op for a source checkout)."""
++    if STATE != ROOT:
++        (STATE / "data").mkdir(parents=True, exist_ok=True)
++
++
+ def get_llama_cpp():
+     """llama.cpp at the pinned commit (ggml for the build, gguf-py for the tools, mtmd for images), as a zip: no git."""
+-    llama = ROOT / "third_party" / "llama.cpp"
++    third_party = STATE / "third_party"
++    llama = third_party / "llama.cpp"
+     if (llama / "ggml" / "CMakeLists.txt").exists() and (llama / "gguf-py").is_dir():
+         return llama
+     if (llama / ".git").exists():                       # someone's own checkout: never deleted
+         fail(f"{llama} is a git checkout without ggml/CMakeLists.txt or gguf-py",
+              f"check out llama.cpp {LLAMA_CPP_COMMIT[:7]} there, or move the folder away")
+-    z = ROOT / "third_party" / f"llama.cpp-{LLAMA_CPP_COMMIT[:7]}.zip"
++    third_party.mkdir(parents=True, exist_ok=True)
++    z = third_party / f"llama.cpp-{LLAMA_CPP_COMMIT[:7]}.zip"
+     download(LLAMA_CPP_ZIP, z, "llama.cpp source")
+     # Windows: llama.cpp's longest file name is 161 characters, and under third_party/_unpack/llama.cpp-<40 hex>/ the
+     # whole path passes Windows' 260 from a folder as short as a 6-letter user's project-maya (FileNotFoundError in the
+     # middle of the unpack).  The unpack, its move and its clean-up use Windows' extended form, which has no such limit.
+-    tmp = long_path(ROOT / "third_party" / "_unpack")
++    tmp = long_path(third_party / "_unpack")
+     llama_to = long_path(llama)
+     shutil.rmtree(tmp, ignore_errors=True)
+     try:
+@@ -914,6 +926,9 @@
+ 
+ def pip_install(packages, what):
+     """pip (uv on Linux ppc64le, pip_command) into .venv, skipped when the same list was installed before."""
++    if sys.prefix == sys.base_prefix:                  # system Python: the distribution's package manager owns the packages
++        ok(f"{what} (system Python packages)")
++        return
+     stamp = Path(sys.prefix) / ".strata-pip.json"
+     try:
+         have = json.loads(stamp.read_text()) if stamp.exists() else []
+--- a/maya.py
++++ b/maya.py
+@@ -97,11 +97,25 @@
+ from strata import maya_sync  # noqa: E402  (tools/strata/) a glm-dsa pack's expert profile and drafting
+ 
+ WIN = S.WIN
+-ME = "START-MAYA.bat" if WIN else "./maya.sh"      # how this is started, for the messages
++ME = "maya" if os.environ.get("MAYA_STATE_DIR") else ("START-MAYA.bat" if WIN else "./maya.sh")  # how this is started, for the messages
+ UPDATE_EXIT = 75                                   # the server's exit after the dashboard updated Maya (serve/update.py)
+ RESTART_EXIT = 76                                  # ... after it saved a new port: start again on the saved one
+ SWITCH_FILE = ".maya-switch.json"                  # ... or the Models page's note: the config to start (serve/models.py)
+ ROOT = S.ROOT
++
++
++def state_root() -> Path:
++    """Writable state folder: MAYA_STATE_DIR (the AUR package's services and `maya` launcher) when set, else ROOT.
++    Follows a patched ROOT when the state folder is not separated, so tests that point ROOT at a temp folder keep
++    writing there."""
++    return S.STATE if S.STATE != S.ROOT else ROOT
++
++
++def default_models_dir() -> Path:
++    """Default models folder: STATE/models for a separate state folder, else Maya-data/models beside ROOT."""
++    return state_root() / "models" if S.STATE != S.ROOT else ROOT.parent / "Maya-data" / "models"
++
++
+ BUILD = ROOT / "build"
+ EXE = BUILD / ("maya.exe" if WIN else "maya")
+ STAMP = BUILD / "MAYA-BUILD.json"                  # what the engine in build/ was compiled from and for
+@@ -925,7 +939,7 @@
+ HY4_FIT_CUDA_OWN_GIB = 0.5
+ # (Windows: CUDA's own share of each card in the setup's terms, as the engine measured it at its first start on this PC
+ #  - hy4_room_measure - by PC, card and driver; the setup and the Models page count it from then on)
+-HY4_ROOM_STORE = ROOT / "data" / "vram-room.json"
++HY4_ROOM_STORE = S.STATE / "data" / "vram-room.json"
+ HY4_KV_RESIDENT = 32768                            # (KV streaming: the global layers' newest positions kept in VRAM)
+ # a small-card layout's prompt chunk doubled where it fits: the prompt scratch grows by about 0.9 GiB from 256 to 512
+ # tokens (an 8 GB card at 4K: measured) - counted as 0.95, conservatively
+@@ -1129,7 +1143,7 @@
+ def configs() -> list:
+     """The installed models' configs, the most recently used first - not the dashboard's settings the server keeps
+     beside each (<config>.shared-settings.json), which a restart took for a config of the CUDA backend."""
+-    return sorted((p for p in ROOT.glob("maya-*.json") if not p.name.endswith(".shared-settings.json")),
++    return sorted((p for p in state_root().glob("maya-*.json") if not p.name.endswith(".shared-settings.json")),
+                   key=lambda p: p.stat().st_mtime, reverse=True)
+ 
+ 
+@@ -4175,10 +4189,11 @@
+ def tools_step(a, packages=PY_PACKAGES) -> Path:
+     """The Python packages (into .venv) and llama.cpp's source at the pinned commit - listed, and asked, first."""
+     step(3, "Python packages and llama.cpp's source")
++    system_py = sys.prefix == sys.base_prefix             # system Python: packages come from the distribution
+     stamp = Path(sys.prefix) / ".strata-pip.json"          # S.pip_install's record of what it installed
+     have = read_json(stamp) if stamp.exists() else []
+-    need = [p for p in packages if p not in (have if isinstance(have, list) else [])]
+-    llama = Path(a.llama_dir).expanduser().resolve() if a.llama_dir else ROOT / "third_party" / "llama.cpp"
++    need = [] if system_py else [p for p in packages if p not in (have if isinstance(have, list) else [])]
++    llama = Path(a.llama_dir).expanduser().resolve() if a.llama_dir else state_root() / "third_party" / "llama.cpp"
+     llama_ok = (llama / "ggml" / "CMakeLists.txt").exists() and (llama / "gguf-py").is_dir()
+     if a.llama_dir and not llama_ok:
+         fail(f"{llama} is not a llama.cpp checkout (its ggml/ and gguf-py/ folders are missing)")
+@@ -4195,7 +4210,8 @@
+         if ask("  Download them now?", ["y", "n"], "y", a.yes) != "y":
+             fail("nothing was downloaded", f"run {ME} again when you are ready (or pass --llama-dir with a "
+                                            f"llama.cpp checkout at commit {S.LLAMA_CPP_COMMIT[:10]})")
+-    S.pip_install(list(packages), ", ".join(packages))
++    if not system_py:
++        S.pip_install(list(packages), ", ".join(packages))
+     if not llama_ok:
+         llama = S.get_llama_cpp()
+     ok(f"llama.cpp {S.LLAMA_CPP_COMMIT[:10]}: {llama}")
+@@ -5411,7 +5427,7 @@
+     inst = (read_json(have[0]).get("installer") or {}) if have else {}
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+               Path(inst["models_dir"]) if inst.get("models_dir") else
+-              Path(inst["data_dir"]) / "models" if inst.get("data_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["data_dir"]) / "models" if inst.get("data_dir") else default_models_dir())
+     cat = import_catalog(models)
+     say(f"  Looking in {src} for Maya's model files (by size and sha256, not by name); they go to {models}")
+     got = MI.find(src, cat, progress=say)
+@@ -6149,7 +6165,7 @@
+     """Where a Qwen4 setup puts its files when nothing says otherwise: the config before's models folder, else the
+     setup's default (set_up_qwen4moe's)."""
+     inst = (prev or {}).get("installer") or {}
+-    root = Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models"
++    root = Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir()
+     return root / QWEN4
+ 
+ 
+@@ -6670,15 +6686,18 @@
+ def write_run_script(cfg_path: Path, port: int) -> Path:
+     """run-<config>.sh (.bat): this config's start through maya.py - on its screen in a terminal (its loading and
+     dashboard), else (--plain, or no terminal: a service) the server's text as it prints."""
++    state = state_root()
+     cmd = [sys.executable, str(HERE / "maya.py"), "--config", str(cfg_path), "--port", str(port)]
+     if WIN:
+-        script = ROOT / f"run-{cfg_path.stem}.bat"
++        script = state / f"run-{cfg_path.stem}.bat"
+         script.write_text(f'@echo off\r\nrem starts the Project Maya dashboard and API (written by maya.py; {ME} does '
+-                          f'the same)\r\ncd /d "{ROOT}" || exit /b 1\r\n{cmdline(cmd)} %*\r\n', encoding="utf-8")
++                          f'the same)\r\nset "MAYA_SH=1"\r\nset "MAYA_STATE_DIR={state}"\r\n'
++                          f'cd /d "{state}" || exit /b 1\r\n{cmdline(cmd)} %*\r\n', encoding="utf-8")
+         return script
+-    script = ROOT / f"run-{cfg_path.stem}.sh"
++    script = state / f"run-{cfg_path.stem}.sh"
+     script.write_text("#!/bin/sh\n# starts the Project Maya dashboard and API (written by maya.py; ./maya.sh does the "
+-                      "same)\ncd " + shlex.quote(str(ROOT)) + " || exit 1\nexec " + shlex.join(cmd) + ' "$@"\n',
++                      "same)\nexport MAYA_SH=1\nexport MAYA_STATE_DIR=" + shlex.quote(str(state)) +
++                      "\ncd " + shlex.quote(str(state)) + " || exit 1\nexec " + shlex.join(cmd) + ' "$@"\n',
+                       encoding="utf-8")
+     script.chmod(0o755)
+     return script
+@@ -6760,7 +6779,7 @@
+ 
+ def glm_config_path(pc: dict, quant: str) -> Path:
+     """The config write_config writes for `quant` on this PC's backend (and keeps settings from, when it is there)."""
+-    return ROOT / f"maya-{quant.lower()}{({'hip': '-hip', 'metal': '-metal', 'intel': '-intel'}.get(pc.get('backend'), ''))}.json"
++    return state_root() / f"maya-{quant.lower()}{({'hip': '-hip', 'metal': '-metal', 'intel': '-intel'}.get(pc.get('backend'), ''))}.json"
+ 
+ 
+ # the environment settings the GLM setup itself writes (or leaves out) by the PC and GPUs chosen - a setup again works
+@@ -6817,7 +6836,7 @@
+     cfg = {"exe": str(EXE), "args": ["--glm-pack", str(pack), "--max-context", str(ctx), "--expert-cache", "auto",
+                                      "--prefill", "auto", "--kv-streaming",
+                                      "off" if dsa and not G53.KV_STREAMING else KV_STREAMING],
+-           "cwd": str(ROOT),
++           "cwd": str(state_root()),
+            "tokenizer": str(pack / "tokenizer"),
+            "model_name": G53.MODEL_NAME if dsa else MODEL_NAME, "gpu": [g["index"] for g in pc["gpus"]],
+            "sampling": sampling, "reasoning_effort": effort,
+@@ -7849,7 +7868,7 @@
+ def draft_forget() -> None:
+     """--speed-calibration: maya-hy4's drafting measured on this PC (data/hy4-drafting.txt) is dropped, so the engine
+     measures it again - in the CPU lane check's run below, else at the next start (before it is ready)."""
+-    path = ROOT / "data" / "hy4-drafting.txt"
++    path = state_root() / "data" / "hy4-drafting.txt"
+     try:
+         path.unlink()
+         ok("drafting (none, the MTP block or the DFly2 drafter, whichever decodes fastest here) is measured again")
+@@ -7862,7 +7881,7 @@
+ def ik2_draft_forget() -> None:
+     """--speed-calibration: maya-ik2's drafting measured on this PC (data/ik2-drafting.txt, --drafting auto) is
+     dropped, so its next start measures it again before it is ready."""
+-    path = ROOT / "data" / "ik2-drafting.txt"
++    path = state_root() / "data" / "ik2-drafting.txt"
+     try:
+         path.unlink()
+     except FileNotFoundError:
+@@ -7876,7 +7895,7 @@
+     MAYA_GLM_CPU_CAL) is marked "redo": the next start of each GPU times its lane again and keeps the saved values
+     unless a new one is clearly faster (more than 25%), so the same PC measured at another moment plans - and
+     answers - as before.  The lines marked."""
+-    path = Path((cfg.get("env") or {}).get("MAYA_GLM_CPU_CAL") or ROOT / "data" / "glm-cpu-cal.txt")
++    path = Path((cfg.get("env") or {}).get("MAYA_GLM_CPU_CAL") or state_root() / "data" / "glm-cpu-cal.txt")
+     try:
+         lines = path.read_text(encoding="utf-8").splitlines()
+     except (OSError, UnicodeDecodeError):
+@@ -7904,7 +7923,7 @@
+     """--speed-calibration: maya-hy4's prompt route rates measured on this PC are dropped (data/hy4-prompt-route.txt),
+     so the engine measures them again - in the CPU lane check's run below, else at the next start (before it is
+     ready, on this install's docs: serve/server.py's hy4_measure_ids)."""
+-    path = ROOT / "data" / "hy4-prompt-route.txt"
++    path = state_root() / "data" / "hy4-prompt-route.txt"
+     try:
+         path.unlink()
+         ok("the prompt route's rates (GPU stream or CPU lane for a prompt's experts outside VRAM) are measured again")
+@@ -7922,7 +7941,7 @@
+     shipped scores only where there is no file."""
+     sys.path.insert(0, str(ROOT))
+     import serve.server as SV
+-    path = ROOT / "data" / SV.hy4_hot_file(cfg).name
++    path = state_root() / "data" / SV.hy4_hot_file(cfg).name
+     try:
+         if SV.hy4_hot_seed(cfg) is not None:
+             path.write_bytes(b"")        # (this PC's own, none learned yet: the shipped scores are not read)
+@@ -7978,7 +7997,7 @@
+     say()
+     say(f"  Checking the CPU lane's 4-bit expert copies on this PC{f' ({why})' if why else ''}: a few answers, the model")
+     say("  loads once (a few minutes) ...")
+-    log_path = ROOT / "maya-q4x-calibration.log"
++    log_path = state_root() / "maya-q4x-calibration.log"
+     done = False
+ 
+     def said() -> str:
+@@ -7987,7 +8006,7 @@
+         try:
+             p = subprocess.Popen([cfg["exe"], "--serve"] + SV.engine_args(cfg), stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=log, text=True, env=env,
+-                                 cwd=cfg.get("cwd") or str(ROOT), bufsize=1)
++                                 cwd=cfg.get("cwd") or str(state_root()), bufsize=1)
+         except OSError as e:
+             warn(f"the CPU lane check could not start the engine ({e}): its copies are measured at each start instead")
+             return None
+@@ -9229,9 +9248,9 @@
+     backend, config = a.backend, getattr(a, "config", None)
+     # the Models page: another model to start (a switch), or this one with its new engine settings - the server's
+     # note says which config, on the port it listened on (so the page finds it again)
+-    note = read_json(ROOT / SWITCH_FILE) if rc == RESTART_EXIT else {}
++    note = read_json(state_root() / SWITCH_FILE) if rc == RESTART_EXIT else {}
+     try:
+-        (ROOT / SWITCH_FILE).unlink()
++        (state_root() / SWITCH_FILE).unlink()
+     except OSError:
+         pass
+     why = None
+@@ -9455,10 +9474,10 @@
+             add(f"Engine log {log.name}: the last 25 lines", "\n".join(text[-25:]))
+         else:
+             add(f"Engine log {log.name}", "not written yet (start Maya once and ask it something)")
+-    bench_txt = ROOT / "maya-bench.txt"
++    bench_txt = state_root() / "maya-bench.txt"
+     if bench_txt.exists():
+         add("Benchmark (maya-bench.txt, from --bench)", bench_txt.read_text(encoding="utf-8", errors="replace"))
+-    out = ROOT / "maya-report.txt"
++    out = state_root() / "maya-report.txt"
+     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+     say()
+     ok(f"written: {out}")
+@@ -9612,6 +9631,7 @@
+         fail("--bench-smoke runs this build alone", "leave --compare out")
+     import urllib.request
+     cfg = read_json(cfg_path)
++    state = state_root()
+     select_build_backend(cfg.get("backend", "cuda"))
+     if cfg.get("backend") == "hip":
+         cfg["exe"] = str(bench_exe(cfg))
+@@ -9659,7 +9679,7 @@
+             prompts, warm, chats = {}, chats[-1], chats[:MB.SMOKE_ANSWERS]
+         else:
+             prompts, warm = MB.plan_prompts(tok.encode(bench_prompt_text(text_ref)), ctx)
+-        start = lambda c, cmd, env, tag: (cmd, MB.cold_env(env), c.get("cwd") or str(ROOT), ROOT / f"maya-bench{tag}.log")  # noqa
++        start = lambda c, cmd, env, tag: (cmd, MB.cold_env(env), c.get("cwd") or str(state), state / f"maya-bench{tag}.log")  # noqa
+         here = start(cfg, [cfg["exe"], "--serve"] + SV.engine_args(cfg), SV.child_env(cfg), "")
+         found = [] if backend == "cpu" else S.amd_gpus() if backend == "hip" else S.intel_gpus() \
+             if backend == "intel" else metal_gpus() if backend == "metal" else S.gpus()
+@@ -9671,21 +9691,21 @@
+         gpu_text, driver = ("CPU", "") if backend == "cpu" else MB.gpu_summary(backend, found)
+         base = {"machine": socket.gethostname().split(".")[0], "gpus": gpu_text, "driver": driver,
+                 "model": bench_model_name(cfg), "date": time.strftime("%Y-%m-%d")}
+-        choices = MB.choice_files(ROOT, cfg) if tokens_file else {}   # (the saved per-PC choices this run starts from)
+-        MB.clean_kept_logs(ROOT)                 # (each round's engine log is kept in .bench-logs: this run's only)
++        choices = MB.choice_files(state, cfg) if tokens_file else {}   # (the saved per-PC choices this run starts from)
++        MB.clean_kept_logs(state)                 # (each round's engine log is kept in .bench-logs: this run's only)
+         info = (args, cfg.get("env") or {}, config_family(cfg))
+         if not compare:
+-            before = MB.learned_listing(ROOT, cfg)
++            before = MB.learned_listing(state, cfg)
+             run = MB.run_session(here, chats, prompts, warm, "", say,
+                                  MB.SMOKE_TOKENS if smoke else MB.DECODE_TOKENS,
+-                                 keep=ROOT / MB.KEEP_DIR / "this-r1.log", drafting_info=info)
++                                 keep=state / MB.KEEP_DIR / "this-r1.log", drafting_info=info)
+             runs = {"this": [run]}
+             res = MB.summarize([run], prompts)
+             drafting = MB.drafting_choice(args, cfg.get("env") or {}, run["engine_lines"], res["answers"],
+                                         config_family(cfg))
+             if cfg.get("backend") == "intel" and drafting == "drafting auto":   # (auto: plain decoding there)
+                 drafting = "no drafting"
+-            new = sorted(set(MB.learned_listing(ROOT, cfg)) - set(before))
++            new = sorted(set(MB.learned_listing(state, cfg)) - set(before))
+             if new:                              # (a first start here: it measured this PC - not a speed number yet)
+                 warn("this was the model's first start here: it measured this PC and wrote " +
+                      ", ".join(Path(p).name for p in new[:4]) + " - run --bench again for the speed number")
+@@ -9699,7 +9719,7 @@
+             records = [MB.record_line(rec)]
+             if smoke and any(a["produced"] == 0 for a in run["answers"]):
+                 fail("the model answered nothing (0 tokens) in the smoke run",
+-                     f"its log: {ROOT / 'maya-bench.log'}")
++                     f"its log: {state / 'maya-bench.log'}")
+             if smoke:                            # (not the standard: no result line, the answers are what it is for)
+                 lines = [lines[0].replace(" benchmark, ", " smoke run, ")] + lines[1:3] + [
+                     f"{len(run['answers'])} answers of up to {MB.SMOKE_TOKENS} tokens (greedy, thinking off): " +
+@@ -9710,7 +9730,7 @@
+                                                  base, version, ctx, args, gpu_text, t_quiet, t_all, SV)
+         if tokens_file:                          # (--bench-tokens: every request's greedy tokens, for saved answers)
+             first = runs["this"][0]["tokens"]
+-            for k, v in MB.choice_files(ROOT, cfg).items():   # (a first start's measurements: part of the state too)
++            for k, v in MB.choice_files(state, cfg).items():   # (a first start's measurements: part of the state too)
+                 choices.setdefault(k, v)
+             Path(tokens_file).write_text(json.dumps(dict(
+                 base, config=str(cfg_path), family=config_family(cfg), backend=backend, gpu_index=gpus or [],
+@@ -9723,13 +9743,13 @@
+         fail(str(e), "fix that, then run --bench again")
+     finally:
+         MB.release_locks(locks, note)
+-    out = ROOT / "maya-bench.txt"
+-    stats = speed_lines((ROOT / "maya-bench.log").read_text(encoding="utf-8", errors="replace").splitlines()) \
+-        if (ROOT / "maya-bench.log").exists() else []
++    out = state / "maya-bench.txt"
++    stats = speed_lines((state / "maya-bench.log").read_text(encoding="utf-8", errors="replace").splitlines()) \
++        if (state / "maya-bench.log").exists() else []
+     out.write_text("\n".join(lines + records + ["", "engine lines:"] +
+                              [x.replace(str(Path.home()), "~") for x in stats[-40:]]) + "\n", encoding="utf-8")
+     if records:
+-        with open(ROOT / MB.RESULTS_FILE, "a", encoding="utf-8") as f:
++        with open(state / MB.RESULTS_FILE, "a", encoding="utf-8") as f:
+             f.write("\n".join(records) + "\n")
+     exported_files = None
+     if export_path is not None:
+@@ -9765,10 +9785,10 @@
+             exactness_verdict=live_exact,
+             prompt_reuse_seen=any(r.get("reused") for r in runs["this"]),
+             extra_redactions=[base["machine"]],
+-            root=ROOT,
++            root=state,
+         )
+         exported_files = MBE.write_export_files(
+-            payload, export_path, default_dir=ROOT,
++            payload, export_path, default_dir=state,
+             sensitive_tokens=MBE.local_sensitive_tokens([base["machine"]]),
+         )
+     say()
+@@ -9803,10 +9823,10 @@
+              "pass a local file or folder path")
+ 
+     def _pick_default_input() -> Path:
+-        primary = ROOT / "maya-bench.txt"
++        primary = state_root() / "maya-bench.txt"
+         primary_kind = MBE.classify_safe_local_path(primary)
+         if primary_kind == "missing":
+-            fallback = ROOT / MB.RESULTS_FILE
++            fallback = state_root() / MB.RESULTS_FILE
+             if MBE.classify_safe_local_path(fallback) == "file":
+                 return fallback
+         return primary
+@@ -9817,7 +9837,7 @@
+             out_target: Path | str | None = output_path
+         elif not raw_target:
+             input_file = _pick_default_input()
+-            out_target = ROOT
++            out_target = state_root()
+         else:
+             p = Path(raw_target).expanduser()
+             suf = p.suffix.lower()
+@@ -9842,7 +9862,7 @@
+         if cfg is not None and backend and cfg.get("backend", "cuda") != backend:
+             fail(f"{cfg_path}: config backend does not match --backend {backend}",
+                  "pass a matching --backend or omit it")
+-        _, json_path, md_path = MBE.export_from_bench_file(input_file, out_target, cfg=cfg, root=ROOT)
++        _, json_path, md_path = MBE.export_from_bench_file(input_file, out_target, cfg=cfg, root=state_root())
+     except (FileNotFoundError, FileExistsError, OSError, ValueError, MBE.PrivacyViolationError) as e:
+         fail(str(e), f"run {ME} --bench first, or pass a new local path for the export")
+     say()
+@@ -9873,11 +9893,12 @@
+     """--bench --compare: this build and another on the same model files, config and learned files, alternated
+     (this, other | other, this | ...: MB.round_order), each round one engine session per build; exactness first, then
+     the medians."""
++    state = state_root()
+     other = MB.other_root(spec, ROOT, Path(cfg["exe"]), say)
+     ocfg = MB.map_cfg(cfg, ROOT, other)
+     if not Path(ocfg["exe"]).exists():
+         fail(f"--compare {spec}: its engine is not built ({ocfg['exe']})", "build it there first")
+-    work = ROOT / ".bench-builds"
++    work = state / ".bench-builds"
+     work.mkdir(exist_ok=True)
+     ocfg_file = work / "other-config.json"
+     ocfg_file.write_text(json.dumps(ocfg, indent=1), encoding="utf-8")
+@@ -9887,7 +9908,7 @@
+         warn(f"{e} - starting its engine with this build's command")
+         cmd, env = [ocfg["exe"], "--serve"] + SV.engine_args(ocfg), SV.child_env(ocfg)
+     there = start(ocfg, cmd, env, "-other")
+-    learned = MB.LearnedState(ROOT, cfg, work / "learned-snapshot")
++    learned = MB.LearnedState(state, cfg, work / "learned-snapshot")
+     runs = {"this": [], "other": []}
+     try:
+         if "MAYA_GLM_CPU_CAL" in SV.child_env(cfg):
+@@ -9898,8 +9919,8 @@
+             for side in ("this", "other"):
+                 learned.restore(other if side == "other" else None)
+                 MB.prime_session(here if side == "this" else there, warm, say, f"[{side}] ")
+-                learned.prime_keep(other if side == "other" else ROOT)
+-            n = MB.share_timing(ROOT / "data" / MB.CAL_FILE, other / "data" / MB.CAL_FILE)
++                learned.prime_keep(other if side == "other" else state)
++            n = MB.share_timing(state / "data" / MB.CAL_FILE, other / "data" / MB.CAL_FILE)
+             if n:
+                 say(f"  the other build's CPU-lane timing set to this build's ({n} line(s))")
+                 learned.prime_keep(other)
+@@ -9909,7 +9930,7 @@
+                 say(f"  round {r + 1} of {rounds}: {side} build")
+                 runs[side].append(MB.run_session(here if side == "this" else there, chats, prompts, warm,
+                                                  f"[{side}] ", say,
+-                                                 keep=ROOT / MB.KEEP_DIR / f"{side}-r{r + 1}.log",
++                                                 keep=state / MB.KEEP_DIR / f"{side}-r{r + 1}.log",
+                                                  drafting_info=(args, cfg.get("env") or {}, config_family(cfg))))
+                 if r == 0 and side == "this":
+                     learned = learned.adopt(cfg)  # (learned at a first start: kept, so no later round learns again)
+@@ -9921,7 +9942,7 @@
+     o_ver = (other / "VERSION").read_text().strip() if (other / "VERSION").exists() else "?"
+     names = {"this": f"{MB.commit_of(ROOT)} (v{version})", "other": f"{MB.commit_of(other)} (v{o_ver})"}
+     records, lines = [], []
+-    for side, root, ver in (("other", other, o_ver), ("this", ROOT, version)):
++    for side, root, ver in (("other", other, o_ver), ("this", state, version)):
+         drafting = MB.drafting_choice(args, cfg.get("env") or {}, runs[side][0]["engine_lines"], res[side]["answers"],
+                                         config_family(cfg))
+         if cfg.get("backend") == "intel" and drafting == "drafting auto":   # (auto: plain decoding there)
+@@ -9929,7 +9950,8 @@
+         cnote = "; ".join(x for x in (f"A/B {rounds} rounds",
+                                       "prompt reuse seen" if any(r.get("reused") for r in runs[side]) else "") if x)
+         records.append(MB.record_line(dict(base, config=bench_config_text(cfg, ctx, drafting),
+-                                           commit=MB.commit_of(root), version=ver, decode=res[side]["decode"],
++                                           commit=MB.commit_of(ROOT if side == "this" else root),
++                                           version=ver, decode=res[side]["decode"],
+                                            prompt=res[side]["prompt"], note=cnote)))
+         lines += [f"{side} build {names[side]}: {root}"] + [
+             "  " + x for x in bench_text(ver, cfg_path, cfg, ctx, gpu_text, res[side], drafting, runs[side],
+@@ -10139,7 +10161,7 @@
+     # folder, whose models/ held the downloads), else Maya-data/models next to this folder
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+               Path(inst["models_dir"]) if inst.get("models_dir") else
+-              Path(inst["data_dir"]) / "models" if inst.get("data_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["data_dir"]) / "models" if inst.get("data_dir") else default_models_dir())
+     choice = choose_model(a, models, inst, pc)
+     # a GLM-5.3-Flash quant that cannot start on this PC's one card: said here, before the tools, the build and the
+     # download (glm_fit_gate; --force-fit goes on)
+@@ -11513,7 +11535,7 @@
+     WSL's file sharing (DeepSeek's ~280 GB are not copied: slower than from the Linux disk - said once)."""
+     if getattr(a, "backend", None) != "intel" or not S.is_wsl() or not S.wsl_windows_drive(d):
+         return d / "maya-ds4"
+-    models = Path(getattr(a, "models_dir", None) or ROOT.parent / "Maya-data" / "models").expanduser()
++    models = Path(getattr(a, "models_dir", None) or default_models_dir()).expanduser()
+     if S.wsl_windows_drive(models):
+         models = Path.home() / "Maya-data" / "models"
+     out = models / "wsl-packs" / f"{d.parent.name}-{d.name}" / "maya-ds4"
+@@ -11582,8 +11604,8 @@
+     side (two used to share the one name, and the second's setup took the first off the Models page - its files then
+     "files no model uses").  A quant that has a config of its own keeps it."""
+     suffix = {"hip": "-hip", "intel": "-intel"}.get(pc.get("backend") or "", "")
+-    legacy = ROOT / f"maya-ds4{suffix}.json"
+-    own = ROOT / f"maya-{Q.setup_id('deepseek', quant) or 'deepseek-' + quant}{suffix}.json"
++    legacy = state_root() / f"maya-ds4{suffix}.json"
++    own = state_root() / f"maya-{Q.setup_id('deepseek', quant) or 'deepseek-' + quant}{suffix}.json"
+     if ds4_is_1214(quant) or own.exists():
+         return own
+     # (a config without the setup's record - written by hand - is no other quant's: the setup writes it, as before)
+@@ -11616,7 +11638,7 @@
+     hip = pc.get("backend") == "hip"
+     cfg_path = ds4_config_path(pc, quant)
+     old = read_json(cfg_path) if ds4_is_1214(quant) else read_json(
+-        cfg_path if cfg_path.exists() else ROOT / ("maya-ds4-hip.json" if hip else "maya-ds4.json"))
++        cfg_path if cfg_path.exists() else state_root() / ("maya-ds4-hip.json" if hip else "maya-ds4.json"))
+     # --tp is the tensor-parallel group: two equal GPUs per group (a GPU without an equal neighbour runs
+     # its layers alone).  On one GPU that group must be the GPU itself: with --tp 2 the prompt path falls
+     # back to 16-token windows, and the chunked path (--threads on there) is what makes prompts fast.
+@@ -11692,7 +11714,7 @@
+         rmark = (mark_reserve, mib)   # (#1156: the setup's own - the engine keeps the default rule beside it)
+         ok(f"VRAM kept free on each GPU: {mib} MiB (the desktop and other programs on an AMD GPU allocate beside the "
+            "engine; --vram-reserve-mib changes it)")
+-    cfg = {"exe": str(DS4_EXE), "args": args, "cwd": str(ROOT), "tokenizer": str(pack / "tokenizer"),
++    cfg = {"exe": str(DS4_EXE), "args": args, "cwd": str(state_root()), "tokenizer": str(pack / "tokenizer"),
+            **({"backend": pc["backend"]} if pc.get("backend") in ("hip", "intel") else {}),
+            "model_name": DS4_1214_MODEL_NAME if ds4_is_1214(quant) else (DS4_ABL_MODEL_NAME if quant in DS4_ABL else DS4_MODEL_NAME),
+            "gpu": [g["index"] for g in pc["gpus"]],
+@@ -11914,7 +11936,7 @@
+     ok(f"context: {ctx} tokens" + (" (recommended for this PC's memory)" if ctx == rec else "") +
+        (f", for each of {par} conversations at once (--parallel)" if par > 1 else ""))
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+-              Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     d = ds4_dir(a, models, prev, quant)
+     ok(f"model folder: {d}")
+     check_build_disk_space(DS4_EXE, bool(getattr(a, "rebuild", False)))
+@@ -12428,10 +12450,10 @@
+     port = a.port or 8080
+     hip = pc.get("backend") == "hip"   # (AMD: a GGUF quant - a config of its own, as DeepSeek's)
+     suffix = "-hip" if hip else ""
+-    legacy = ROOT / f"maya-mm3{suffix}.json"
+-    cfg_path = ROOT / f"{Q.config_stem('minimax', quant) or 'maya-mm3'}{suffix}.json"
++    legacy = state_root() / f"maya-mm3{suffix}.json"
++    cfg_path = state_root() / f"{Q.config_stem('minimax', quant) or 'maya-mm3'}{suffix}.json"
+     if own:   # (a folder of your own: a config of its own, named after the folder - the pinned quant's stays as it is)
+-        cfg_path = ROOT / f"maya-{re.sub(r'[^a-z0-9._-]+', '-', d.name.lower()).strip('-') or 'mm3-own'}{suffix}.json"
++        cfg_path = state_root() / f"maya-{re.sub(r'[^a-z0-9._-]+', '-', d.name.lower()).strip('-') or 'mm3-own'}{suffix}.json"
+     old = read_json(cfg_path) if cfg_path.exists() else {} if own else read_json(legacy)
+     moved = not own and cfg_path != legacy and (old.get("installer") or {}).get("mm3_quant") == quant and \
+         not cfg_path.exists()
+@@ -12504,7 +12526,7 @@
+         rmark = (mark_reserve, mib)   # (#1156: the setup's own)
+         ok(f"VRAM kept free on each GPU: {mib / 1024:.1f} GB (the desktop and other programs on an AMD GPU allocate "
+            "beside the engine)")
+-    cfg = {"exe": str(MM3_EXE), "args": args, "cwd": str(ROOT), "tokenizer": str(pack / "tokenizer"),
++    cfg = {"exe": str(MM3_EXE), "args": args, "cwd": str(state_root()), "tokenizer": str(pack / "tokenizer"),
+            **({"backend": "hip"} if hip else {}),
+            "model_name": MM3_MODEL_NAME, "gpu": [g["index"] for g in pc["gpus"]],
+            # (the model's own, every setup - an EXL3 folder of the user's own: its generation_config.json's)
+@@ -12536,7 +12558,7 @@
+         shared = legacy.with_suffix(".shared-settings.json")
+         if shared.exists() and not cfg_path.with_suffix(".shared-settings.json").exists():
+             shared.replace(cfg_path.with_suffix(".shared-settings.json"))
+-        for p in (legacy, ROOT / f"run-{legacy.stem}.{'bat' if WIN else 'sh'}"):
++        for p in (legacy, state_root() / f"run-{legacy.stem}.{'bat' if WIN else 'sh'}"):
+             p.unlink(missing_ok=True)
+         ok(f"{legacy.name} (this quant's config before) is now {cfg_path.name}")
+     if MM3_PROFILE.exists():
+@@ -12582,7 +12604,7 @@
+        (f", for each of {par} conversations at once (--parallel)" if par > 1 else ""))
+     mm3_context_notes(ctx, vram, total, fmt, need, par, apu)
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+-              Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     d = mm3_dir(a, models, prev, quant)
+     ok(f"model folder: {d}")
+     if own:
+@@ -13994,7 +14016,7 @@
+     step(8, "the configuration and the start script")
+     port = a.port or 8080
+     fit = fit or {"layout": HY4_STANDARD, "args": []}
+-    cfg_path = ROOT / f"{Q.config_stem('hy4', quant)}.json"
++    cfg_path = state_root() / f"{Q.config_stem('hy4', quant)}.json"
+     old = read_json(cfg_path) if cfg_path.exists() else {}
+     # (--tp auto, the engine's default: tensor parallel over the largest group of equal GPUs, the fastest GPU holding
+     #  the head and the drafts; the layers split where no group fits.  No --gpus: the server shows the engine only the
+@@ -14049,7 +14071,7 @@
+         inst["engine_room_gb"] = room
+     inst.update(extra or {})                         # (draft_choice: auto = both fit, the speed calibration picks)
+     sampling, effort = Q.model_defaults({"installer": inst})   # (the model's own, every setup: its card's)
+-    cfg = {"exe": str(HY4_EXE), "args": args, "cwd": str(ROOT), "tokenizer": str(pack / "tokenizer"),
++    cfg = {"exe": str(HY4_EXE), "args": args, "cwd": str(state_root()), "tokenizer": str(pack / "tokenizer"),
+            "model_name": HY41_MODEL_NAME if hy4_is_41(quant) else HY4_MODEL_NAME,
+            "gpu": [g["index"] for g in pc["gpus"]],
+            "sampling": sampling, "reasoning_effort": effort,
+@@ -14316,7 +14338,7 @@
+             if how == {"estimated"} else "measured on some cards, guessed on the others (estimated)"))
+     need = float(hy4_quant_table(quant).get("memory_gb") or 0)
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+-              Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     step(2, "your choices")                            # 2
+     drafting, plain_fit, fast_alt = False, None, None
+     if quant == HY4_Q4:
+@@ -14726,7 +14748,7 @@
+     step(8, "the configuration and the start script")
+     port = a.port or 8080
+     hip = pc.get("backend") == "hip"
+-    cfg_path = ROOT / f"{Q.config_stem('qwen', quant)}{'-hip' if hip else ''}.json"
++    cfg_path = state_root() / f"{Q.config_stem('qwen', quant)}{'-hip' if hip else ''}.json"
+     old = read_json(cfg_path)
+     profile = pack / "expert-profile.bin"
+     # the Qwen path: the pack, the model file for its native weights and its n-gram table, decode windows of up to 4
+@@ -14750,7 +14772,7 @@
+         ok(f"VRAM kept free beside the expert cache: {a.vram_reserve_mib} MiB ({put})")
+     inst = {"family": "qwen", "quant": QWEN_UD_DIR if quant == QWEN_UD else QWEN, "qwen_quant": quant}
+     sampling, effort = Q.model_defaults({"installer": inst})   # (the model's own, every setup: its card's)
+-    cfg = {"exe": str(EXE), "args": args, "cwd": str(ROOT), "tokenizer": str(pack / "tokenizer"),
++    cfg = {"exe": str(EXE), "args": args, "cwd": str(state_root()), "tokenizer": str(pack / "tokenizer"),
+            **({"backend": "hip"} if hip else {}),
+            "model_name": QWEN_UD_MODEL_NAME if quant == QWEN_UD else QWEN_MODEL_NAME,
+            "gpu": [g["index"] for g in pc["gpus"]],
+@@ -14783,7 +14805,7 @@
+     try:
+         p = subprocess.Popen([cfg["exe"], "--serve"] + SV.engine_args(cfg) + extra, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, stderr=log, text=True, env=SV.child_env(cfg),
+-                             cwd=cfg.get("cwd") or str(ROOT), bufsize=1)
++                             cwd=cfg.get("cwd") or str(state_root()), bufsize=1)
+     except OSError:
+         return None
+ 
+@@ -14838,7 +14860,7 @@
+     say()
+     say("  Measuring the MTP drafter on this PC: one answer written with and without it (the model loads twice,")
+     say("  a few minutes) ...")
+-    with open(ROOT / "maya-mtp-calibration.log", "w", encoding="utf-8") as log:
++    with open(state_root() / "maya-mtp-calibration.log", "w", encoding="utf-8") as log:
+         off = qwen_decode_rate(dict(cfg, args=args), ids, ["--mtp-max-t", "1"], log)
+         on = qwen_decode_rate(dict(cfg, args=args), ids, [], log)
+     if off is None or on is None:
+@@ -14964,7 +14986,7 @@
+     ok(f"context: {ctx} tokens" + (" (recommended for this PC's VRAM)" if ctx == rec else "") +
+        f"; its KV cache: {qwen_kv_gb(ctx):.1f} GB of VRAM")
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+-              Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     d = qwen_dir(a, models, prev, quant)
+     ok(f"model folder: {d}")
+     if not preflight_download(a, Q.shown("qwen", quant, m["download_gb"]), d, [d / n for n in m["files"]], m, exe=EXE):
+@@ -15380,7 +15402,7 @@
+     step(8, "the configuration and the start script")
+     port = a.port or 8080
+     small = ik2_small(a)                               # (Inkling-2-Small: maya-inkling-2-small.json, its own)
+-    cfg_path = ROOT / f"{Q.config_stem('ik2', Q.IK2_SMALL_QUANT if small else Q.IK2_QUANT)}.json"
++    cfg_path = state_root() / f"{Q.config_stem('ik2', Q.IK2_SMALL_QUANT if small else Q.IK2_QUANT)}.json"
+     old = read_json(cfg_path)
+     args = ["--model", str(gguf), "--max-context", str(ctx)]
+     ngpu = len(pc.get("gpus") or []) if (pc.get("backend") != "hip" or small) else 1
+@@ -15399,7 +15421,7 @@
+     if pc["gpus"][0].get("ik2_vram_gb"):              # (Windows: the card as CUDA gets it, measured - the Models page)
+         inst["ik2_vram_gb"] = pc["gpus"][0]["ik2_vram_gb"]
+     sampling, effort = Q.model_defaults({"installer": inst})   # (the model's own, every setup)
+-    cfg = {"exe": str(IK2_EXE), "args": args, "cwd": str(ROOT), "tokenizer": str(tok),
++    cfg = {"exe": str(IK2_EXE), "args": args, "cwd": str(state_root()), "tokenizer": str(tok),
+            "model_name": IK2_SMALL_MODEL_NAME if small else IK2_MODEL_NAME,
+            **({"backend": pc["backend"]} if pc.get("backend") in ("hip", "intel") else {}),
+            "gpu": [g["index"] for g in pc["gpus"]], "sampling": sampling, "reasoning_effort": effort,
+@@ -15531,7 +15553,7 @@
+          "Linux, also set as a 12 and a 16 GB card), not yet on Radeon RX 7000 / 9000 cards - tell us how it goes "
+          "in an issue")
+     models = (Path(a.models_dir).expanduser().resolve() if a.models_dir else
+-              Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++              Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     d = ik2_dir(a, models, prev)
+     multi_ok = len(pc["gpus"]) >= 2 and (not amd or small)
+     fits = ik2_small_fits([vram] + ([_ik2_gpu_gb(g) for g in pc["gpus"][1:]] if multi_ok else []),
+@@ -15859,7 +15881,7 @@
+     generation_config.json: tools/maya_quants.py).  Disk restore points stay off unless the config before named a
+     --restore-dir."""
+     step(8, "the configuration and the start script")
+-    cfg_path = ROOT / f"{Q.config_stem('ling', key)}.json"
++    cfg_path = state_root() / f"{Q.config_stem('ling', key)}.json"
+     before = {str(cfg_path): cfg_path.read_text(encoding="utf-8-sig")} if cfg_path.exists() else {}
+     old = read_json(cfg_path) if cfg_path.exists() else {}
+     gpus = [int(g["index"]) for g in pc["gpus"]]
+@@ -15888,7 +15910,7 @@
+         ok(f"VRAM kept free on each GPU: {a.vram_reserve_mib} MiB (--vram-reserve-mib: {put})")
+     inst = {"family": "ling", "quant": quant_name, **({"ling_quant": key} if key else {}), "drafting": drafting}
+     sampling, effort = Q.model_defaults({"installer": inst})   # (the model's own, every setup)
+-    cfg = {"exe": str(LING_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(ROOT),
++    cfg = {"exe": str(LING_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(state_root()),
+            "tokenizer": str(tok), "chat_template": str(tok / "chat_template.jinja"),
+            "model_name": old.get("model_name") or LING_MODEL_NAME, "port": getattr(a, "port", None) or 8080,
+            "sampling": sampling, "reasoning_effort": effort,
+@@ -15959,7 +15981,7 @@
+     key = ling_choose_quant(a, pc, prev)
+     quant_name = ling_table(key) or LING_LOCAL
+     models_root = (Path(a.models_dir).expanduser().resolve() if getattr(a, "models_dir", None) else
+-                   Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++                   Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     same = (inst.get("ling_quant") or None) == key
+     if getattr(a, "model_dir", None):
+         d = Path(a.model_dir).expanduser().resolve()
+@@ -16323,7 +16345,7 @@
+     sampling and effort every setup (tools/maya_quants.py).  files: the options' files ({"table", "mtp", "mmproj"},
+     None where off)."""
+     step(8, "the configuration and the start script")
+-    cfg_path = ROOT / f"{Q4S.config_stem(key)}.json"
++    cfg_path = state_root() / f"{Q4S.config_stem(key)}.json"
+     before = {str(cfg_path): cfg_path.read_text(encoding="utf-8-sig")} if cfg_path.exists() else {}
+     old = read_json(cfg_path) if cfg_path.exists() else {}
+     gpus = [int(g["index"]) for g in pc.get("gpus") or []]
+@@ -16357,7 +16379,7 @@
+     inst = Q4S.installer(key, quant, drafting, options.get("table"), options.get("mtp"), options.get("vision"),
+                          mtp_explicit=bool(options.get("mtp_explicit")))
+     sampling, effort = Q4S.defaults(inst)              # (the model's own, every setup)
+-    cfg = {"exe": str(QWEN4_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(ROOT),
++    cfg = {"exe": str(QWEN4_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(state_root()),
+            "tokenizer": str(tok), "chat_template": str(tok / "chat_template.jinja"),
+            "model_name": old.get("model_name") or Q4S.MODEL_NAME, "port": getattr(a, "port", None) or 8080,
+            "sampling": sampling, "reasoning_effort": effort,
+@@ -16414,7 +16436,7 @@
+     step(2, "your choices")                            # 2
+     man = Q4S.load_manifest()
+     models_root = (Path(a.models_dir).expanduser().resolve() if getattr(a, "models_dir", None) else
+-                   Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++                   Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     given = getattr(a, "model_dir", None) or getattr(a, "gguf_dir", None)
+     ctx_hint = getattr(a, "context", None) or prev_ctx or Q4S.DEFAULT_CONTEXT
+     own = None
+@@ -16733,7 +16755,7 @@
+                            key: str | None = "maya-l") -> Path:
+     """Write maya-nemochonk-maya-l.json (or maya-nemochonk.json for a user's own GGUF) and its run script."""
+     step(8, "the configuration and the start script")
+-    cfg_path = ROOT / f"{Q.config_stem('nemochonk', key)}.json"
++    cfg_path = state_root() / f"{Q.config_stem('nemochonk', key)}.json"
+     before = {str(cfg_path): cfg_path.read_text(encoding="utf-8-sig")} if cfg_path.exists() else {}
+     old = read_json(cfg_path) if cfg_path.exists() else {}
+     gpus = [int(g["index"]) for g in pc.get("gpus") or []]
+@@ -16755,7 +16777,7 @@
+     inst = {"family": "nemochonk", "quant": quant_name, **({"nemochonk_quant": key} if key else {}),
+             "mtp": "builtin", "drafting": drafting}
+     sampling, effort = Q.model_defaults({"installer": inst})
+-    cfg = {"exe": str(NEMOCHONK_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(ROOT),
++    cfg = {"exe": str(NEMOCHONK_EXE), "backend": pc.get("backend", "cuda"), "gpu": gpus, "args": args, "cwd": str(state_root()),
+            "tokenizer": str(tok), "chat_template": str(tok / "chat_template.jinja"),
+            "model_name": old.get("model_name") or NEMOCHONK_MODEL_NAME, "port": getattr(a, "port", None) or 8080,
+            "sampling": sampling, "reasoning_effort": effort,
+@@ -16929,13 +16951,13 @@
+     prev_size = flag_value(prev_args, "--max-context") or flag_value(prev_args, "--ctx")
+     prev_ctx = int(prev_size) if prev_size else None
+     models_root = (Path(a.models_dir).expanduser().resolve() if getattr(a, "models_dir", None) else
+-                   Path(inst["models_dir"]) if inst.get("models_dir") else ROOT.parent / "Maya-data" / "models")
++                   Path(inst["models_dir"]) if inst.get("models_dir") else default_models_dir())
+     d = (Path(a.model_dir).expanduser().resolve() if getattr(a, "model_dir", None) else
+          Path(inst["model_dir"]) if inst.get("model_dir") else models_root / NEMOCHONK)
+     models_root, d = nemochonk_wsl_setup(a, models_root, d, key, inst)
+     kv_given = getattr(a, "kv", None)
+     ctx = choose_context(a, prev_ctx, NEMOCHONK_CONTEXTS, NEMOCHONK_DEFAULT_CONTEXT)
+-    target = ROOT / f"{Q.config_stem('nemochonk', key)}.json"
++    target = state_root() / f"{Q.config_stem('nemochonk', key)}.json"
+     saved = (read_json(target).get("args") or []) if target.exists() else prev_args
+     try:
+         kv = nemochonk_normalize_kv(kv_given) if kv_given else NCKV.profile(saved, ctx, pc["backend"]) or "auto"
+@@ -17390,6 +17412,7 @@
+                                      "--port, --host, --api-key, --gpus, and the few written into the config, "
+                                      "such as --parallel); add --setup to set up again with them")
+     a = ap.parse_args()
++    S.ensure_state()
+     if a.full_build_output:
+         os.environ["MAYA_BUILD_OUTPUT"] = "full"
+     why = model_option(a)
+@@ -17606,7 +17629,7 @@
+     rc = None                                          # the server's exit code, when it ran on the setup's screen
+     if setup_screen(a):
+         import setup_tui
+-        cfg_path, rc = setup_tui.run(lambda: set_up_and_serve(a, prev), version, ROOT / "maya-setup.log",
++        cfg_path, rc = setup_tui.run(lambda: set_up_and_serve(a, prev), version, state_root() / "maya-setup.log",
+                                      ME) or (None, None)
+     else:
+         cfg_path = set_up(a, prev)
+--- a/serve/server.py
++++ b/serve/server.py
+@@ -62,6 +62,9 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "tools"))
+ sys.path.insert(0, str(ROOT))   # run as a script (run-<model>.bat) as well as a module
++import setup as S  # noqa: E402  (setup.py: MAYA_STATE_DIR and the writable state folder)
++STATE = S.STATE
++STATE_DATA = STATE / "data"
+ from serve import ds4_vision, gpu_map, hy4_vision, ling_vision, loop_guard, mm3_vision, model_api, model_pull, models, savings  # noqa: E402
+ from serve import attach, mixed_gpus  # noqa: E402
+ from serve import glm_link  # noqa: E402  GLM on an AMD APU + an NVIDIA card ("mixed_gpus")
+@@ -71,10 +74,10 @@
+ ENGINE_VISION = (ds4_vision.Vision, mm3_vision.Vision, qwen4moe_vision.Vision, nemochonk_vision.Vision)  # the engines that run their vision
+ #                                                          tower themselves (hy4_vision.Vision is an mm3_vision.Vision)
+ HY4_TEXT_ONLY = "Hy4-Flash with its pictures off"         # (no vision tower loaded: the errors' name for it)
+-HY4_LANE_FILE = ROOT / "data" / "hy4-cpu-lane.txt"        # (maya-hy4's 4-bit copies' verdict on this PC: child_env)
+-HY4_ROUTE_FILE = ROOT / "data" / "hy4-prompt-route.txt"   # (... its prompt route's rates measured on this PC: child_env)
+-GLM_CPU_CAL_FILE = ROOT / "data" / "glm-cpu-cal.txt"      # (the GLM engine's CPU lane timing, kept from its first start)
+-HY4_DRAFT_FILE = ROOT / "data" / "hy4-drafting.txt"       # (... and its drafting, --drafting auto: child_env)
++HY4_LANE_FILE = STATE_DATA / "hy4-cpu-lane.txt"           # (maya-hy4's 4-bit copies' verdict on this PC: child_env)
++HY4_ROUTE_FILE = STATE_DATA / "hy4-prompt-route.txt"      # (... its prompt route's rates measured on this PC: child_env)
++GLM_CPU_CAL_FILE = STATE_DATA / "glm-cpu-cal.txt"         # (the GLM engine's CPU lane timing, kept from its first start)
++HY4_DRAFT_FILE = STATE_DATA / "hy4-drafting.txt"          # (... and its drafting, --drafting auto: child_env)
+ HY4_MEASURE_DOCS = ("docs/SETTINGS.md", "README.md")      # (... the text its first start measures them on: hy4_measure_ids)
+ HY4_MEASURE_CHARS = 200_000                               # (... about 55K tokens of it: up to 12 prompt chunks of 4096)
+ 
+@@ -86,7 +89,7 @@
+     pack = Path(args[args.index("--pack") + 1]) if "--pack" in args[:-1] else None
+     name = "" if pack is None else pack.parent.name if pack.name == "maya-hy4" else pack.name
+     name = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("._") or "model"
+-    return ROOT / "data" / f"hy4-expert-hot-{name}.bin"
++    return STATE_DATA / f"hy4-expert-hot-{name}.bin"
+ 
+ 
+ HY4_HOT_SEEDS = ROOT / "data" / "hy4-hot-seed"            # (the scores Maya ships, a file a size: hy4_hot_seed)
+@@ -121,7 +124,7 @@
+         tag = hashlib.md5(vocab.read_bytes()).hexdigest()[:10]
+     except OSError:
+         return None
+-    path = ROOT / "data" / f"hy4-measure-ids-{tag}.txt"
++    path = STATE_DATA / f"hy4-measure-ids-{tag}.txt"
+     if path.is_file():
+         return path
+     try:
+@@ -3151,7 +3154,7 @@
+         tag = hashlib.md5(vocab.read_bytes() + tpl.read_bytes()).hexdigest()[:10]
+     except OSError:
+         return None
+-    path = ROOT / "data" / f"hy4-draft-ids-{tag}.txt"
++    path = STATE_DATA / f"hy4-draft-ids-{tag}.txt"
+     if path.is_file():
+         return path
+     try:
+@@ -3170,7 +3173,7 @@
+         return None
+ 
+ 
+-IK2_DRAFT_FILE = ROOT / "data" / "ik2-drafting.txt"   # (maya-ik2's --drafting auto: this PC's choice, child_env)
++IK2_DRAFT_FILE = STATE_DATA / "ik2-drafting.txt"   # (maya-ik2's --drafting auto: this PC's choice, child_env)
+ IK2_DRAFT_TOOL = {"type": "function", "function": {
+     "name": "get_weather", "description": "The current weather in a city.",
+     "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "The city's name."}},
+@@ -3192,7 +3195,7 @@
+         tag = hashlib.md5(vocab.read_bytes() + tpl.read_bytes() + repr(IK2_DRAFT_QS).encode()).hexdigest()[:10]
+     except OSError:
+         return None
+-    path = ROOT / "data" / f"ik2-draft-ids-{tag}.txt"
++    path = STATE_DATA / f"ik2-draft-ids-{tag}.txt"
+     if path.is_file():
+         return path
+     try:
+@@ -3237,7 +3240,7 @@
+                           repr(QWEN4_DRAFT_QS).encode()).hexdigest()[:10]
+     except OSError:
+         return None
+-    path = ROOT / "data" / f"qwen4-draft-ids-{tag}.txt"
++    path = STATE_DATA / f"qwen4-draft-ids-{tag}.txt"
+     if path.is_file():
+         return path
+     try:
+@@ -3773,6 +3776,7 @@
+     def __init__(self, engine: Engine, tokenizer, template: ChatTemplate, model_name: str = "qwen3.8-flash-next",
+                  vision: Vision | None = None, sampling_defaults: dict | None = None,
+                  fit_max_tokens: bool = False):
++        S.ensure_state()
+         self.engine, self.tok, self.template, self.model, self.vision = engine, tokenizer, template, model_name, vision
+         self.fit_max_tokens = fit_max_tokens          # --fit-max-tokens: clamp the output cap instead of 400
+         self.sampling_defaults = dict(sampling_defaults or {})   # the run config's `sampling` block
+@@ -4444,7 +4448,7 @@
+     # -------------------------------------------------------------- the Models page (serve/models.py)
+     def models_root(self) -> Path:
+         """Where the configs are: beside this server's own (maya.py's folder)."""
+-        return Path(self.config_path).parent if self.config_path else ROOT
++        return Path(self.config_path).parent if self.config_path else STATE
+ 
+     def models_info(self) -> dict:
+         """The configs the setup wrote, the running one marked, each with its engine settings; whether a switch or a
+@@ -9744,6 +9748,7 @@
+                          "when it closes - that program ended, however it ended - the server stops as on Ctrl+C "
+                          "(on Linux also when its parent process ends)")
+     a = ap.parse_args()
++    S.ensure_state()
+     clean_stale_picture_dirs()
+     stop = threading.Event()
+     stop_signals(stop)                                  # before any engine starts (#1181); ends it if one comes then
+--- a/serve/model_pull.py
++++ b/serve/model_pull.py
+@@ -15,6 +15,8 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "tools"))
++sys.path.insert(0, str(ROOT))
++import setup as SU  # noqa: E402  (setup.py: MAYA_STATE_DIR and the writable state folder)
+ import maya_quants as Q  # noqa: E402  (tools/) the quants the setup offers
+ 
+ from serve import models  # noqa: E402
+@@ -472,7 +474,10 @@
+ class Pull:
+     """One download: its child process, the last progress and the last lines of the setup's output."""
+ 
+-    def __init__(self, model_id: str, command: list, cwd: Path = ROOT):
++    def __init__(self, model_id: str, command: list, cwd: Path | None = None):
++        SU.ensure_state()
++        if cwd is None:
++            cwd = SU.STATE
+         self.id = model_id
+         self.started = time.time()
+         self.state = "starting"                        # starting, downloading, success, error, cancelled
+--- a/serve/models.py
++++ b/serve/models.py
+@@ -2302,6 +2302,20 @@
+     return p == d or d in p.parents
+ 
+ 
++def _default_models_dir(root) -> Path:
++    """The default models folder: STATE/models for a config root in a separated MAYA_STATE_DIR, else the legacy
++    Maya-data/models beside the project."""
++    env = os.environ.get("MAYA_STATE_DIR", "").strip()
++    if env:
++        try:
++            state, here = Path(env).expanduser().resolve(), Path(root).expanduser().resolve()
++            if here == state:
++                return state / "models"
++        except (OSError, RuntimeError, ValueError):
++            pass
++    return Path(root).parent / "Maya-data" / "models"
++
++
+ def drafter_of(cfg: dict) -> Path | None:
+     """The DFlash2 drafter a config drafts with, or the one its setup downloaded for it (installer.draft)."""
+     p = flag(cfg.get("args") or [], "--dflash")
+@@ -2474,7 +2488,7 @@
+     # root, the home folder or one it is in)
+     home = Path.home().resolve()
+     known = [k for k in [_res((read(p).get("installer") or {}).get("models_dir")) for p in config_paths(root)] +
+-             [_res(Path(root).parent / "Maya-data" / "models")]
++             [_res(_default_models_dir(root))]
+              if k is not None and k.is_dir() and k != Path(k.anchor) and not _within(home, k)]
+     if models not in known:
+         out["why"] = f"its models folder {models} is not one Maya downloads into, so Maya deletes nothing in it"
+@@ -2648,7 +2662,7 @@
+     - not the home folder, nor one the project is in."""
+     project, home = _res(root), Path.home().resolve()
+     found = [_res((read(p).get("installer") or {}).get("models_dir")) for p in config_paths(root)]
+-    found.append(_res(Path(root).parent / "Maya-data" / "models"))
++    found.append(_res(_default_models_dir(root)))
+     out = []
+     for d in found:
+         if d is None or d in out or not d.is_dir() or _within(home, d) or (project and _within(project, d)):

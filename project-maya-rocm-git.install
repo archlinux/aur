@@ -1,0 +1,43 @@
+## project-maya-rocm-git install scriptlet
+#
+# Models and configuration live outside the package in /var/lib/project-maya,
+# so pacman does not remove them.  Tell the user what remains and how to remove
+# it; this is only a notice because package removal must not prompt or delete
+# data silently.
+
+post_install() {
+  cat <<'EOF'
+==> Project Maya installed. Finish setup before starting the service:
+  1. Set up a model as the service user (paths default to /var/lib/project-maya):
+       sudo -u maya maya --setup --backend hip --no-vision --plain --no-start
+  2. Set MAYA_CONFIG (from /var/lib/project-maya/maya-*.json), MAYA_HOST and
+     MAYA_PORT in /etc/project-maya/maya.env (all options are documented there).
+     Defaults to localhost only; only use MAYA_HOST=0.0.0.0 with MAYA_API_KEY
+     and a firewall when remote access is intended.
+  3. sudo systemctl enable --now project-maya.service
+     Open http://127.0.0.1:8080/ in your browser (dashboard; /health shows status).
+     If you changed MAYA_PORT, use that port instead.
+EOF
+}
+
+post_remove() {
+  _left=0
+  if [ -d /var/lib/project-maya ]; then
+    echo "==> Project Maya data remains in /var/lib/project-maya/"
+    echo "    (models, configuration, logs and calibration files)"
+    _left=1
+  fi
+  if [ -e /etc/project-maya/maya.env.pacsave ]; then
+    echo "==> Modified configuration saved as /etc/project-maya/maya.env.pacsave"
+    _left=1
+  fi
+  if id maya >/dev/null 2>&1; then
+    echo "==> System user/group 'maya' remains"
+    _left=1
+  fi
+  if [ "$_left" = 1 ]; then
+    echo "    Keep them if you plan to reinstall Project Maya; otherwise remove:"
+    echo "      sudo rm -rf /var/lib/project-maya /etc/project-maya"
+    echo "      sudo userdel maya"
+  fi
+}

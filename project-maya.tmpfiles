@@ -1,0 +1,6 @@
+d /var/lib/project-maya 0750 maya maya -
+d /var/lib/project-maya/models 0750 maya maya -
+d /var/lib/project-maya/data 0750 maya maya -
+d /var/lib/project-maya/.config 0750 maya maya -
+d /var/lib/project-maya/.config/project-maya 0750 maya maya -
+d /var/lib/project-maya/.cache 0750 maya maya -
