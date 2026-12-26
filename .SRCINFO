@@ -1,6 +1,6 @@
 pkgbase = tailsocks-bin
 	pkgdesc = Route traffic through Tailscale exit nodes using a local SOCKS5 proxy
-	pkgver = 1.8.0
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/ItalyPaleAle/tailsocks
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tailsocks-bin
 	provides = tailsocks
 	conflicts = tailsocks
 	options = !debug
-	source_x86_64 = tailsocks-bin-1.8.0-x86_64.tar.gz::https://github.com/ItalyPaleAle/tailsocks/releases/download/v1.8.0/tailsocks-1.8.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = a81f0225bc138c420bdd5f504df72326e290f10f5e9cccab8d11797abcbc286b
-	source_aarch64 = tailsocks-bin-1.8.0-aarch64.tar.gz::https://github.com/ItalyPaleAle/tailsocks/releases/download/v1.8.0/tailsocks-1.8.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 532036acef73286b3359d5d3b71dc14c79e10040057e8c815274a2685e921ca7
+	source_x86_64 = tailsocks-bin-1.9.0-x86_64.tar.gz::https://github.com/ItalyPaleAle/tailsocks/releases/download/v1.9.0/tailsocks-1.9.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 6037267cba84e13573b06b3553617a907ced71b835fb75377102833f7ab1ba88
+	source_aarch64 = tailsocks-bin-1.9.0-aarch64.tar.gz::https://github.com/ItalyPaleAle/tailsocks/releases/download/v1.9.0/tailsocks-1.9.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 78514e21c369bf802488f44e01bd22e1d40385f4547979faa234d42509b37554
 
 pkgname = tailsocks-bin
