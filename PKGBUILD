@@ -2,7 +2,7 @@
 # Contributor: 糯米狐 <nuomihu@archlinux>
 
 pkgname=upmix-core-bin
-pkgver=1.0.2
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Stereo to 5.1 upmixer with HTDemucs neural source separation (prebuilt)"
 arch=('x86_64')
@@ -41,7 +41,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '4d0b80fbd76eebf74a4c38c5c4c11d52f197095cc0c49ee9498fcee33f1cdc6e'
+  '9026ed1c12cfe073f6d15d1b71bf1b362734c01d0025b7094ffa88cd8ea3d056'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
