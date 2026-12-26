@@ -1,0 +1,26 @@
+diff --git a/RackPeek.Domain/RackPeek.Domain.csproj b/RackPeek.Domain/RackPeek.Domain.csproj
+index e5201fc..b6a9008 100644
+--- a/RackPeek.Domain/RackPeek.Domain.csproj
++++ b/RackPeek.Domain/RackPeek.Domain.csproj
+@@ -17,7 +17,7 @@
+         <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+         <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+-        <PackageReference Include="YamlDotNet" Version="18.1.1" />
++        <PackageReference Include="YamlDotNet" Version="18.1.2" />
+     </ItemGroup>
+ 
+ </Project>
+diff --git a/RackPeek/RackPeek.csproj b/RackPeek/RackPeek.csproj
+index 39dd6f0..e47168a 100644
+--- a/RackPeek/RackPeek.csproj
++++ b/RackPeek/RackPeek.csproj
+@@ -17,7 +17,7 @@
+         <PackageReference Include="Spectre.Console" Version="0.57.2"/>
+         <PackageReference Include="Spectre.Console.Cli" Version="0.57.2"/>
+         <PackageReference Include="Spectre.Console.Testing" Version="0.57.2"/>
+-        <PackageReference Include="YamlDotNet" Version="18.1.1"/>
++        <PackageReference Include="YamlDotNet" Version="18.1.2"/>
+     </ItemGroup>
+ 
+     <ItemGroup>

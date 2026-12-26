@@ -13,8 +13,10 @@ pkgbase = rackpeek
 	depends = libstdc++
 	options = !strip
 	source = rackpeek.install
+	source = YamlDotNet.patch
 	source = rackpeek-2.4.0.tar.gz::https://github.com/Timmoth/RackPeek/archive/RackPeek-2.4.0.tar.gz
 	sha256sums = 14cd89ed266911aff4d52d76bb976a4cb3ad602cbbc939785a72fd3e45cd4c01
+	sha256sums = 14a5a5b9bdcc877c1e68a84c562a66fa80b10a038e62d6709ef9284fca85240a
 	sha256sums = 9b1a85f4a603545d2067fd8c13086fcdaf767426fde24b2567daad8a0a4584fd
 
 pkgname = rackpeek
