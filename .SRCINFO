@@ -1,7 +1,7 @@
 pkgbase = pgp-sig2dot
 	pkgdesc = OpenPGP sign party tool —— Visualize the Web of Trust
 	pkgver = 0.4.4
-	pkgrel = 3
+	pkgrel = 5
 	url = https://github.com/cryolitia/pgp-sig2dot
 	arch = x86_64
 	license = MIT
@@ -18,6 +18,6 @@ pkgbase = pgp-sig2dot
 	source = pgp-sig2dot-v0.4.4.tar.gz::https://github.com/cryolitia/pgp-sig2dot/archive/refs/tags/v0.4.4.tar.gz
 	source = pgp-sig2dot-graphviz
 	sha256sums = a5c120ba717a9029614c4c55f2b88c2ab6d148061d471e0eab7264a20174c8ce
-	sha256sums = 75d9e150bba5c48b16ed97c83af9a6df7e12647b2c5df7dc61e51ebf67f1f2f3
+	sha256sums = 254801bcae214a1cf2e332b07134e29953d49e7f9734ebae732e221050167c64
 
 pkgname = pgp-sig2dot
