@@ -1,6 +1,6 @@
 pkgbase = nanopi-bin
 	pkgdesc = Small statically linked terminal coding agent for low-resource Linux machines
-	pkgver = 0.19.2
+	pkgver = 0.19.3
 	pkgrel = 1
 	url = https://github.com/ChrisZhangJin/nanopi
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = nanopi-bin
 	conflicts = nanopi
 	options = !debug
 	options = !strip
-	source = nanopi-bin-0.19.2-LICENSE::https://raw.githubusercontent.com/ChrisZhangJin/nanopi/v0.19.2/LICENSE
+	source = nanopi-bin-0.19.3-LICENSE::https://raw.githubusercontent.com/ChrisZhangJin/nanopi/v0.19.3/LICENSE
 	sha256sums = 42d10bc678d75ffc9fdbd50b6c41df997a2af487e68831812c15161eb28763e2
-	source_x86_64 = nanopi-bin-0.19.2-x86_64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.19.2/nanopi-v0.19.2-linux-x86_64
-	sha256sums_x86_64 = ccd77255e9acad385f8b6b4bf968ec6b5f0b728393f0537fb50eca23af4ddcb2
-	source_aarch64 = nanopi-bin-0.19.2-aarch64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.19.2/nanopi-v0.19.2-linux-aarch64-musl
-	sha256sums_aarch64 = 9c19bcaa91744d06f978e8d82289e821db2309b189657c2d02b53f01c9fbd302
+	source_x86_64 = nanopi-bin-0.19.3-x86_64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.19.3/nanopi-v0.19.3-linux-x86_64-musl-wasm
+	sha256sums_x86_64 = 0e4433233a7b594d5e73c6942b2f69b101e6c8f54967d1155e31b7aa5b7b9403
+	source_aarch64 = nanopi-bin-0.19.3-aarch64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.19.3/nanopi-v0.19.3-linux-aarch64-musl-wasm
+	sha256sums_aarch64 = c0d18783aa583d1a6d00f8775748300d2d0749c9a4d0168d8a72f7f9c2caaab2
 
 pkgname = nanopi-bin
