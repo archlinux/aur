@@ -10,8 +10,8 @@ pkgdesc='Wayland overlay bar with a daemon and CLI'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/awob"
 license=('MIT')
-depends=('pipewire' 'libudev.so')
-makedepends=('cargo' 'git' 'pkgconf')
+depends=('pipewire' 'libudev.so' 'libxkbcommon' 'glibc' 'libgcc')
+makedepends=('cargo' 'git' 'pkgconf' 'clang')
 optdepends=(
     'pactl: volume / mute keybinds'
     'brightnessctl: brightness keybinds'
