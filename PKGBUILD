@@ -1,7 +1,7 @@
 # Maintainer: Monjaris <200353384+Monjaris@users.noreply.github.com>
 pkgname=low-level-tweaks-git
 pkgver=0.1.0.r3.g7e2d9d6
-pkgrel=2
+pkgrel=3
 pkgdesc='A staged, recoverable Qt application for Linux boot configuration'
 arch=('any')
 url='https://github.com/monjaris/LLTweaks'
@@ -44,6 +44,7 @@ Comment=Manage Linux boot settings with staged changes
 Exec=low-level-tweaks
 Terminal=false
 Categories=System;Settings;
+Keywords=boot;bootloader;EFI;GRUB;Plymouth;settings;
 StartupNotify=true
 DESKTOP
 }
