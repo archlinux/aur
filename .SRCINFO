@@ -1,0 +1,17 @@
+pkgbase = earport
+	pkgdesc = AirPods integration for GNOME Shell on Linux
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/Anoryth/earport
+	arch = x86_64
+	license = GPL-3.0
+	makedepends = meson
+	makedepends = ninja
+	depends = ffmpeg
+	depends = pipewire
+	depends = bluez-libs
+	provides = earport
+	source = earport-0.8.1.tar.gz::https://github.com/Anoryth/earport/archive/v0.8.1.tar.gz
+	sha256sums = e28d491b46cf56af81fed8996cfb18b96e825b714aa3eeb6ac164a8b9a27f51e
+
+pkgname = earport
