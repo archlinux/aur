@@ -1,6 +1,6 @@
 # Maintainer: Wasylq <wasylq@protonmail.com>
 pkgname=moandrop
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Find and share subtitles for a video by what the file is, not what it is called'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'libgl' 'libx11' 'libxcursor' 'libxrandr' 'libxinerama' 'libxi' 'libxxf86vm' 'libxkbcommon' 'wayland')
 makedepends=('go>=1.25')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('574e7b7a5bd65ee21f60ababf06aefe566a99ca85c29b31c0070f6a45c9b61e2')
+sha256sums=('29133e6b22c756628d7815645e427bd4a0102c8878ddfca7ca51f94c9a08db49')
 
 build() {
     cd "MoanDrop-${pkgver}"
