@@ -1,0 +1,24 @@
+pkgbase = hypr-network-manager-dev-git
+	pkgdesc = Themeable NetworkManager applet for Hyprland (dev branch)
+	pkgver = 0.2.0.r758.g4499187
+	pkgrel = 1
+	url = https://github.com/hypr-nm/hypr-network-manager
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = meson
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = vala
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = json-glib
+	depends = networkmanager
+	provides = hypr-network-manager
+	conflicts = hypr-network-manager
+	conflicts = hypr-network-manager-git
+	source = hypr-network-manager::git+https://github.com/hypr-nm/hypr-network-manager.git#branch=dev
+	sha256sums = SKIP
+
+pkgname = hypr-network-manager-dev-git
