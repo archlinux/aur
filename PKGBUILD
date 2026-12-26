@@ -1,13 +1,14 @@
 # Maintainer: Nguyen Ky <nhktmdzhg at google mail>
 pkgname=rscode
 pkgver=1.151.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Visual Studio Code rebuilt in Rust (native GPUI port)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rokartur/rscode"
 license=('Apache-2.0')
 depends=(
     'alsa-lib'
+    'bash'
     'bun'
     'cairo'
     'ca-certificates'
@@ -15,12 +16,16 @@ depends=(
     'dbus'
     'fontconfig'
     'freetype2'
-    'gcc-libs'
+    'gdk-pixbuf2'
     'glib2'
     'glib-networking'
+    'glibc'
     'gtk3'
+    'hicolor-icon-theme'
     'krb5'
+    'libgcc'
     'libsecret'
+    'libstdc++'
     'libx11'
     'libxcb'
     'libxkbcommon'
@@ -35,41 +40,18 @@ depends=(
     'zstd'
 )
 makedepends=(
-    'alsa-lib'
-    'binutils'
-    'bun'
     'clang'
     'cmake'
-    'curl'
-    'dbus'
-    'fontconfig'
-    'freetype2'
-    'gcc'
     'git'
-    'glib-networking'
-    'gtk3'
     'jq'
-    'krb5'
-    'libsecret'
-    'libx11'
-    'libxcb'
-    'libxkbcommon'
-    'libxkbcommon-x11'
-    'libxkbfile'
-    'make'
     'nodejs'
-    'openssl'
-    'patch'
-    'pkgconf'
     'pnpm'
     'python'
     'rustup'
-    'sqlite'
     'unzip'
-    'webkit2gtk-4.1'
     'zig'
-    'zstd'
 )
+
 options=('!strip' '!debug' '!lto')
 
 _vscodever="${pkgver%.*}"
@@ -166,7 +148,12 @@ package() {
     ln -s /usr/lib/rscode/bin/rscode "${pkgdir}/usr/bin/rscode"
 
     install -Dm644 "${_out}/com.rokartur.rscode.desktop" "${pkgdir}/usr/share/applications/com.rokartur.rscode.desktop"
-    install -Dm644 "${_out}/rscode.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/rscode.png"
+    install -Dm644 "${_out}/rscode.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/rs"
+    rm -rf "${pkgdir}/usr/lib/rscode/resources/app/node_modules/.pnpm/he@1.2.0/node_modules/he/man"
+    rm -rf "${pkgdir}/usr/lib/rscode/resources/app/node_modules/.pnpm/katex@0.16.47/node_modules/katex/src"
+    rm -rf "${pkgdir}/usr/lib/rscode/resources/app/node_modules/.pnpm/@vscode+spdlog@0.15.8/node_modules/@vscode/spdlog/deps/spdlog/scripts"
+
+    find "${pkgdir}/usr/lib/rscode" -type d -empty -delete
 
     install -Dm644 LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
     install -Dm644 NOTICE.txt "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE.txt"
