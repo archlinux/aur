@@ -5,7 +5,7 @@
 org=agentclientprotocol
 realname=claude-agent-acp
 pkgname=$realname
-pkgver=0.119.2
+pkgver=0.120.1
 pkgrel=1
 pkgdesc="Use Claude Agent from any ACP client such as Zed!"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('nodejs')
 conflicts=('claude-code-acp')
 provides=('claude-code-acp')
 source=("$realname-$pkgver.tar.gz::https://github.com/$org/$realname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6e406f1588f42b838b436b0e900d8cc7f3338f7073c8b0541d5afe0dcb62fc56')
+sha256sums=('772c2508c2503fb352824de44d2209e7ade87ddf6521cc2bd35fa04fb4a4fc3f')
 options=(!strip !debug)
 
 build() {
