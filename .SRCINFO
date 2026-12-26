@@ -1,6 +1,6 @@
 pkgbase = yazna
 	pkgdesc = Lightweight desktop shell toolkit for X11, written in C and scripted in Lua
-	pkgver = 0.4.8
+	pkgver = 0.4.9
 	pkgrel = 1
 	url = https://github.com/MDiaznf23/yazna
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = yazna
 	optdepends = librsvg: SVG icons
 	optdepends = libpulse: volume control
 	optdepends = papirus-icon-theme: application icons
-	source = git+https://github.com/MDiaznf23/yazna.git#tag=v0.4.8
-	sha256sums = e5527ced983f5eeb77ee7d1521b45fcd87602e370d330f231ccaa0f7404e5853
+	source = git+https://github.com/MDiaznf23/yazna.git#tag=v0.4.9
+	sha256sums = a3e17a7523b911e199605fea563171720b501fbd98c951a1a044d84efc11d1f8
 
 pkgname = yazna
