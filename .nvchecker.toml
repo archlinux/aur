@@ -1,7 +1,5 @@
 [flowhook-bin]
 source = "github"
-github = "etcoder-642/FlowHook"
-include_prereleases = true
+github = "mnasies/FlowHook"
 use_latest_release = true
-from_pattern = 'v([0-9.]*)-alpha'
-to_pattern = '\1'
+prefix = "v"
