@@ -1,6 +1,6 @@
 # Maintainer: jandrus <jlandrus@protonmail.com>
 pkgname=seebeck-node-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Seebeck stateless, strictly read-only HTTP GET Linux hardware telemetry daemon (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ backup=('etc/seebeck/node.toml')
 install=seebeck-node.install
 source_x86_64=("${url}/releases/download/v${pkgver}/seebeck-node-${pkgver}-x86_64-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/seebeck-node-${pkgver}-aarch64-linux-gnu.tar.gz")
-sha256sums_x86_64=('3f9b0a77ee9eca964186293147f3a31aa6cca0e4dabab400c720a8a13f486046')
-sha256sums_aarch64=('6a3da00c1af57c0bab163c8da8f7d358871bea5376868adbf7248d800636d2ac')
+sha256sums_x86_64=('f034e375aa727e13eb37f85c3c7c0c41bd0e4fd56b8d607aa1e4ea1c5f57de93')
+sha256sums_aarch64=('4bdce4de7ef34ddf6f64ed888813f13369b07361381cf8427e8e8f06f4532fc5')
 
 package() {
   install -Dm755 seebeck-node "${pkgdir}/usr/bin/seebeck-node"
