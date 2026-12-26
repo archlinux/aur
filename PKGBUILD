@@ -1,13 +1,13 @@
 # Maintainer: SerShef <SerShef@users.noreply.github.com>
 pkgname=beammp-launcher4linux
 pkgver=2.8.1
-pkgrel=5
+pkgrel=6
 pkgdesc='BeamMP Launcher for Linux, (GamePath override for non-Steam installs, launcher port passed to game), prebuilt vcpkg included (no dependency).'
 arch=(x86_64)
 url='https://github.com/SerShef/BeamMP-Launcher4Linux'
 # Original upstream project also at: https://github.com/BeamMP/BeamMP-Launcher
 license=(AGPL-3.0-or-later)
-depends=(glibc gcc-libs)
+depends=(glibc libgcc libstdc++)
 optdepends=('steam: launch BeamNG.drive through Steam')
 provides=(beammp beammp-launcher)
 conflicts=(beammp beammp-launcher beammp-launcher4linux-git beammp-launcher-git)
