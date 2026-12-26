@@ -1,6 +1,6 @@
 pkgbase = markus-bin
 	pkgdesc = A local WYSIWYG Markdown editor built with Electron, React, and ProseMirror
-	pkgver = 0.12.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/benquemax/markus-the-editor
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = markus-bin
 	conflicts = markus-the-editor
 	options = !strip
 	options = !debug
-	source = Markus-0.12.1.AppImage::https://github.com/benquemax/markus-the-editor/releases/download/v0.12.1/Markus-0.12.1.AppImage
-	sha256sums = 56f505f6a7be2b897592750d272df031fc2ecc01916c45fda9078fc79f9fa458
+	source = Markus-0.13.0.AppImage::https://github.com/benquemax/markus-the-editor/releases/download/v0.13.0/Markus-0.13.0.AppImage
+	sha256sums = 0e30c2468b4c85601c1f5519fd7f9fe04fe2d04a72451e01a8fb4facd69b97fe
 
 pkgname = markus-bin
