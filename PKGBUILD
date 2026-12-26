@@ -2,7 +2,7 @@
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/fingerprint-chromium-bin
 pkgname=fingerprint-chromium-bin
 pkgver=158.0.8127.107
-pkgrel=1
+pkgrel=2
 pkgdesc=Fingerprint\ Chromium\ \(Ungoogled\ Chromium\ with\ fingerprinting\ protection\)
 arch=(x86_64 )
 url=https://github.com/adryfish/fingerprint-chromium
@@ -17,8 +17,8 @@ conflicts=(fingerprint-chromium )
 validpgpkeys=()
 
 source=()
-sha256sums_x86_64=('ce42439eb6b385e50d28e3cec25ba5b50acb9fd322d9e9cbe6ec14e116cdb2bf')
-source_x86_64=(fingerprint-chromium-bin-158.0.8127.107-x86_64.AppImage::https://github.com/adryfish/fingerprint-chromium/releases/download/158.0.8127.107/ungoogled-chromium-150.0.7871.186-1-x86_64.AppImage )
+sha256sums_x86_64=('cdfbc2901a286d80f6ec5ea8191df3e26faec8647015318342d9c45892b5fb86')
+source_x86_64=(fingerprint-chromium-bin-158.0.8127.107-x86_64.AppImage::https://github.com/adryfish/fingerprint-chromium/releases/download/158.0.8127.107/ungoogled-chromium-158.0.8127.107-1-x86_64.AppImage )
 
 _appimage_source_file=fingerprint-chromium-bin-158.0.8127.107-x86_64.AppImage
 _appimage_appdir_name=squashfs-root
