@@ -80,7 +80,7 @@ EOF
 
 build() {
   cd "$_pkgname"
-  npm install --allow-git=all
+  npm ci --allow-git=all
   node patch-griffel.js
   export NODE_ENV=production
   npm run build
