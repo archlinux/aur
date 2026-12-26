@@ -1,6 +1,6 @@
 pkgbase = udon
 	pkgdesc = Minimalistic CLI based End to End Encrypted (E2EE) message passing tool/service.
-	pkgver = 0.066
+	pkgver = 0.067
 	pkgrel = 1
 	epoch = 0
 	url = https://github.com/treedavies/udon
@@ -21,7 +21,7 @@ pkgbase = udon
 	depends = python-grpcio
 	depends = python-grpcio-tools
 	depends = grpc
-	source = https://github.com/treedavies/udon/archive/refs/tags/udon-v0.066.tar.gz
-	sha256sums = 5cd6eab2576b5ccdd1a895c7ea832144c16f88224bf8ca64fb0a6332b5e200f3
+	source = https://github.com/treedavies/udon/archive/refs/tags/udon-v0.067.tar.gz
+	sha256sums = aab0dac49054f864d2c4ab1fb382563b292ceb68576c70869b5632e7504e7513
 
 pkgname = udon
