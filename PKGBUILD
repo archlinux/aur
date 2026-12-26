@@ -1,14 +1,27 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=libvpl-tools-git
-pkgver=1.1.0.r0.gdf0e9d8
+pkgver=1.7.0.r0.g0493ac0
 pkgrel=1
 pkgdesc='Tools for Intel Video Processing Library (git version)'
 arch=('x86_64')
 url='https://github.com/intel/libvpl-tools/'
 license=('MIT')
-depends=('libdrm' 'libva' 'libvpl-git' 'libx11' 'vpl-runtime' 'wayland')
-makedepends=('git' 'cmake' 'libpciaccess' 'wayland-protocols')
+depends=(
+    'glibc'
+    'libdrm'
+    'libgcc'
+    'libstdc++'
+    'libva'
+    'libvpl-git'
+    'libx11'
+    'vpl-runtime'
+    'wayland')
+makedepends=(
+    'cmake'
+    'git'
+    'libpciaccess'
+    'wayland-protocols')
 provides=('libvpl-tools')
 conflicts=('libvpl-tools')
 source=('git+https://github.com/intel/libvpl-tools.git')
@@ -34,7 +47,7 @@ build() {
         -DBUILD_TESTS:BOOL='ON' \
         -DTOOLS_ENABLE_OPENCL:BOOL='ON' \
         -DVPL_INSTALL_LICENSEDIR:PATH="share/licenses/${pkgname}" \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
