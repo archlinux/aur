@@ -8,10 +8,10 @@
 
 _pkgname="xone"
 pkgname="xone-dkms-trigger-rumble-hack"
-pkgver=0.5.8
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Modern Linux driver for Xbox One and Xbox Series X|S controllers (with trigger rumble hack)'
-url="https://github.com/detiam/xone"
+url="https://github.com/detiam/xone_trigger_rumble_hacks"
 license=('GPL-2.0-or-later')
 arch=('any')
 
@@ -26,8 +26,8 @@ makedepends=(
 provides=("$_pkgname-dkms")
 conflicts=("$_pkgname-dkms")
 _pkgsrc="dlundqvist.xone"
-source=("$_pkgsrc::git+$url.git#commit=1d89d27e8d105d23fa7d051784d8972084945474")
-sha256sums=('029248eefe1020d300b6b117bbdd48e1382f89b4a161607362a3f49c5a174366')
+source=("$_pkgsrc::git+$url.git#commit=9d32f50691a72ac388dcf18e27e47e9b30befc31")
+sha256sums=('d925410b72d3cac48e5a93870641a3c0090df61425e92a33515a66cccb8a782e')
 
 package() {
   # set module version
