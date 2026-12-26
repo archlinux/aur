@@ -8,7 +8,7 @@
 #
 # Template note: the release workflow (`aur-bin` job) copies this file to the
 # AUR `bitty-bin` repository as `PKGBUILD`, substitutes `pkgver` with the
-# release tag version, and replaces `c3dc70f90c3c8b5a058598e7b1c0fad6fed05b18206deebff3db5080a118cd1f` below with
+# release tag version, and replaces `61b431bfa6ef4f319d0e297e2d25cacae2f16e849a9d122e00ead1a2e4466362` below with
 # the real sha256 from the published `.sha256` asset. The binary checksum must
 # never be `SKIP` in a published package.
 #
@@ -27,7 +27,7 @@
 # The metadata tarball below is not mirrored (only dist/* is), so it keeps the
 # GitHub archive URL. The binary sha256 is always verified by makepkg.
 pkgname=bitty-bin
-pkgver=0.0.49
+pkgver=0.0.50
 pkgrel=1
 pkgdesc="Bitty pre-alpha terminal workspace minimal correct terminal (prebuilt binary)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ source_x86_64=(
   "${_bitty_src}::https://cdn.bitty.run/releases/v${pkgver}/${_bitty_asset}"
 )
 sha256sums_x86_64=(
-  'c3dc70f90c3c8b5a058598e7b1c0fad6fed05b18206deebff3db5080a118cd1f'
+  '61b431bfa6ef4f319d0e297e2d25cacae2f16e849a9d122e00ead1a2e4466362'
 )
 
 package() {

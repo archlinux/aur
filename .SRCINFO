@@ -1,6 +1,6 @@
 pkgbase = bitty-bin
 	pkgdesc = Bitty pre-alpha terminal workspace minimal correct terminal (prebuilt binary)
-	pkgver = 0.0.49
+	pkgver = 0.0.50
 	pkgrel = 1
 	url = https://github.com/bitty-terminal/bitty
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = bitty-bin
 	conflicts = bitty
 	conflicts = bitty-nightly
 	conflicts = bitty-git
-	source_x86_64 = bitty-0.0.49-x86_64-unknown-linux-gnu.tar.zst::https://cdn.bitty.run/releases/v0.0.49/bitty-0.0.49-x86_64-unknown-linux-gnu.tar.zst
-	sha256sums_x86_64 = c3dc70f90c3c8b5a058598e7b1c0fad6fed05b18206deebff3db5080a118cd1f
+	source_x86_64 = bitty-0.0.50-x86_64-unknown-linux-gnu.tar.zst::https://cdn.bitty.run/releases/v0.0.50/bitty-0.0.50-x86_64-unknown-linux-gnu.tar.zst
+	sha256sums_x86_64 = 61b431bfa6ef4f319d0e297e2d25cacae2f16e849a9d122e00ead1a2e4466362
 
 pkgname = bitty-bin
