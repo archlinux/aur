@@ -1,6 +1,6 @@
 pkgbase = mindfork-rs-bin
 	pkgdesc = A terminal AI chat with a memory and a self-model, on local models through llama.cpp or Ollama
-	pkgver = 0.32.2
+	pkgver = 0.32.3
 	pkgrel = 1
 	url = https://github.com/vshylov/mindfork-rs
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = mindfork-rs-bin
 	provides = mindfork-rs
 	conflicts = mindfork-rs
 	options = !debug
-	source_x86_64 = mindfork-rs-bin-0.32.2-x86_64.tar.gz::https://github.com/vshylov/mindfork-rs/releases/download/v0.32.2/mindfork-rs-v0.32.2-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 5a054d4e81907c96f363e1e036e66669094aed74152403fdb5aef5e415f624b9
+	source_x86_64 = mindfork-rs-bin-0.32.3-x86_64.tar.gz::https://github.com/vshylov/mindfork-rs/releases/download/v0.32.3/mindfork-rs-v0.32.3-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 4a9f335834f21be662242d5ef1bc3c5f9dbf39f2bf5a9f2cc0a8d59e08e44d19
 
 pkgname = mindfork-rs-bin
