@@ -1,7 +1,7 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-git
 _pkgname=runecord
-pkgver=0.5.0.r121.g8354dfa
+pkgver=0.5.1.r123.g625bf2a
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
