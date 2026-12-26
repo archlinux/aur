@@ -3,7 +3,7 @@
 
 pkgname=zed-sdk-bin
 pkgver=5.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Stereolabs advanced scalable and customizable AI Vision framework"
 arch=('x86_64')
 url="https://www.stereolabs.com/developers/release"
@@ -15,9 +15,11 @@ options=(!strip !debug)
 depends=(
     'cuda>=13.2'
     'cudnn'
-    'gcc-libs'
     'glibc'
+    'libgcc'
     'libglvnd'
+    'libgomp' # OpenMP runtime used by SDK binaries
+    'libstdc++'
     'libusb'
     'libx11'
     'qt5-svg' # Needed by ZED_Explorer
