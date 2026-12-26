@@ -3,10 +3,11 @@
 pkgname=bluos-controller-appimage
 _pkgname=bluos-controller
 pkgver=4.18.1
-pkgrel=3
+pkgrel=4
 pkgdesc="BluOS Controller application repackaged for Linux."
 arch=('x86_64')
 depends=('fuse2')
+optdepends=('ffmpeg: DSD to FLAC conversion for playback')
 url="https://gitlab.com/zquestz/bluos-controller-linux"
 provides=('bluos-controller')
 
