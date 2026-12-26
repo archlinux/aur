@@ -9,13 +9,15 @@
 pkgname=radiance-cdna2-git
 _commit=3cbce98e55998baf49c4c5fef70de31ac84231ef
 pkgver=2.7.0.r1411.g3cbce98
-pkgrel=1
+pkgrel=2
 pkgdesc='C++20/HIP inference server for AMD CDNA2 (gfx90a, MI200), OpenAI-compatible HTTP API'
 arch=('x86_64')
 url='https://github.com/tocque/radiance-cdna2'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'glibc'
   'ffmpeg'
   'rocm-hip-runtime'
