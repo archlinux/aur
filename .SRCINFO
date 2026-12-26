@@ -1,6 +1,6 @@
 pkgbase = deskstream
 	pkgdesc = Share your screen to a browser at a high frame rate, through your own server
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/GhaziAlibi/Deskstream
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = deskstream
 	optdepends = xdg-utils: open another machine with "deskstream view"
 	options = !lto
 	options = !debug
-	source = deskstream-0.1.4.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = fe60974ca2017cd04957f2719591e3570fa0d1003055cac3235c5daee723823a
+	source = deskstream-0.1.5.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = 27b5da2c0891deb8c3d287ba736672b34555a19f89a7e854bb5a5accc4008678
 
 pkgname = deskstream
