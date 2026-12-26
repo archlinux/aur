@@ -17,15 +17,15 @@
 #
 # This reuses the main rosec release tarball, which already carries the
 # rosec-uhid binary and the contrib/uhid units + modules-load file. The
-# release workflow renders this file by substituting 0.2.4 and the
-# 3d818119c353f141ecde0e3e3d7989656f5466f61f2b77fd5ba1ce9f628f20ac / a50803a5943d6f9b2e480ad2b1aac754e53a7b99f1e2fbdc591abf0936ff575b checksums before committing to the AUR.
+# release workflow renders this file by substituting 0.2.5 and the
+# @X86_64_SHA256@ / @AARCH64_SHA256@ checksums before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-uhid-bin
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
-pkgdesc="Privileged broker for rosec's FIDO2/WebAuthn virtual authenticator (prebuilt)"
+pkgdesc='Privileged broker for the rosec FIDO2 and WebAuthn virtual authenticator'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/rosec"
 license=('MIT')
@@ -43,8 +43,8 @@ source_aarch64=(
     "rosec-${pkgver}-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 
-sha256sums_x86_64=('3d818119c353f141ecde0e3e3d7989656f5466f61f2b77fd5ba1ce9f628f20ac')
-sha256sums_aarch64=('a50803a5943d6f9b2e480ad2b1aac754e53a7b99f1e2fbdc591abf0936ff575b')
+sha256sums_x86_64=('25d007ec287c411749da9ccff7f782c7c08056d7b1f04738806ea61551c33825')
+sha256sums_aarch64=('e08db6ca57ea89aae4b6c33fc66f9e3a16e759b3e076e07261102bd027ff1a9d')
 
 package() {
     # The tarball unpacks to a directory named after the target triple.
