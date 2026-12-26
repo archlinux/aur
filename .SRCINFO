@@ -1,6 +1,6 @@
 pkgbase = bicraft-bin
 	pkgdesc = Open-source native business intelligence app, Power BI alternative (binary release)
-	pkgver = 0.15.1
+	pkgver = 0.15.2
 	pkgrel = 1
 	url = https://github.com/digorpeptra/BIcraft
 	arch = x86_64
@@ -40,11 +40,11 @@ pkgbase = bicraft-bin
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = xdg-utils: open links, the live viewer and Open in Power BI Desktop
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = bicraft=0.15.1
+	provides = bicraft=0.15.2
 	conflicts = bicraft
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/digorpeptra/BIcraft/releases/download/v0.15.1/bicraft-0.15.1-linux-x64.tar.gz
-	sha256sums_x86_64 = b0f27926faa0a27028befb39eebbaf89a9210b3440c6a8eb85de8a2b6a381799
+	source_x86_64 = https://github.com/digorpeptra/BIcraft/releases/download/v0.15.2/bicraft-0.15.2-linux-x64.tar.gz
+	sha256sums_x86_64 = 024536007619f97f0d39800f6676e54976caa8007159f9c5ebd4e1b8a4c4af0b
 
 pkgname = bicraft-bin
