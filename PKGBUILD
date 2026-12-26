@@ -2,7 +2,7 @@
 
 _pkgname=ico-pc
 pkgname=ico-pc-bin
-pkgver=0.12.7
+pkgver=0.12.8
 pkgrel=1
 pkgdesc="PC port of ICO (PS2), built from the nathanialf/ico decompilation; needs your own disc image (prebuilt release)"
 arch=('x86_64')
@@ -47,7 +47,7 @@ source=(
 # Extracted by hand in prepare(), so the archive's layout can't collide with
 # the other files in $srcdir.
 noextract=("${_archive}")
-sha256sums=('27aa50d6a785e9d18f66defbdbb79efff3f1dd5279fea204c530cbbafd223d43'
+sha256sums=('ac8f10e4fe7b43a48de7c9eeee0de957f5a2602dc6ae78177d4a93f8e7bddc94'
             '5863dd400e983ed3da8f00cca4ed44da13df942968a806a6d7834d2f7ca3547a'
             'a95b7c570b80c32fd5edd5429a73a63e7aa7f033fdb54b20a87e93f8869aef90'
             '11875b975eb1a0608014f6ff6d38e9edad9406433637489a33bb18f92e9373c4'
