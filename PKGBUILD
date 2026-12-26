@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=fileview-bin
-pkgver=3.2.2
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="A terminal file browser with image previews, Git status, search, and an MCP server"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Hiro-Chiba/fileview/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/fileview-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums=('0a40b4c2cd3ffb7a03c37af716fe0caa6ddfe62ac07f3005f9c4443906ceb40c')
-sha256sums_x86_64=('3e7bb664e9a08d430871f2cc6b541bcb5d3a724a7037ab2e79c8be5fc641eef2')
+sha256sums_x86_64=('8f93d4c14e05f9621aed3623b7753a2f388ab32be69f874d586db99f7a1adf74')
 
 package() {
   install -Dm755 "fv" "${pkgdir}/usr/bin/fv"
