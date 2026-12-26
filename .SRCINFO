@@ -1,6 +1,6 @@
 pkgbase = codex-plus-plus-bin
 	pkgdesc = Codex++ unified desktop manager and local gateway for AI coding agents (prebuilt binary)
-	pkgver = 2.9.19
+	pkgver = 2.9.20
 	pkgrel = 1
 	url = https://github.com/BigPizzaV3/CodexPlusPlus
 	arch = x86_64
@@ -17,15 +17,15 @@ pkgbase = codex-plus-plus-bin
 	depends = openssl
 	depends = sqlite
 	depends = webkit2gtk-4.1
-	provides = codex-plus-plus=2.9.19
+	provides = codex-plus-plus=2.9.20
 	conflicts = codex-plus-plus<1:2.9.12
-	noextract = CodexPlusPlus-2.9.19-linux-x86_64.pkg.tar.zst
-	noextract = CodexPlusPlus-2.9.19-linux-arm64.deb
+	noextract = CodexPlusPlus-2.9.20-linux-x86_64.pkg.tar.zst
+	noextract = CodexPlusPlus-2.9.20-linux-arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = CodexPlusPlus-2.9.19-linux-x86_64.pkg.tar.zst::https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.19/CodexPlusPlus-2.9.19-linux-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 8064d02296523f2a140093d1fb39c01e1dc0702e8e8dde6a8f147f29c81c5f2c
-	source_aarch64 = CodexPlusPlus-2.9.19-linux-arm64.deb::https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.19/CodexPlusPlus-2.9.19-linux-arm64.deb
-	sha256sums_aarch64 = c78128d6b89d39af6c119d876142fcdff07c53b44f5d7897925b39a07d8ec789
+	source_x86_64 = CodexPlusPlus-2.9.20-linux-x86_64.pkg.tar.zst::https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.20/CodexPlusPlus-2.9.20-linux-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 8ba68f8d980366de9e033d5dc57d27058d1e44a193ca6dc3330f84085de15ce6
+	source_aarch64 = CodexPlusPlus-2.9.20-linux-arm64.deb::https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.20/CodexPlusPlus-2.9.20-linux-arm64.deb
+	sha256sums_aarch64 = 6c89ba9623f8948d202e7d92a6f31f072bc46e30377ab7d9e07d42842d5f7e46
 
 pkgname = codex-plus-plus-bin
