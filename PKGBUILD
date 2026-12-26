@@ -3,12 +3,12 @@
 _pkgname=rlog
 pkgname=rlog-syslog
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='The simplest possible implementation of a syslog server written in Rust'
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url='https://gitlab.com/ogarcia/rlog'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('rust')
 source=("https://gitlab.com/ogarcia/${_pkgname}/-/archive/${pkgver}/${_pkgname}-${pkgver}.tar.bz2"
         "${_pkgname}.service")
