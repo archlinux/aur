@@ -1,0 +1,21 @@
+pkgbase = python-triton-library-bin
+	pkgdesc = Dynamic binary analysis library (Triton Python bindings, prebuilt)
+	pkgver = 1.0.0rc4
+	pkgrel = 1
+	url = https://triton-library.github.io/
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = python-installer
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++.so
+	depends = python
+	provides = python-triton-library
+	conflicts = python-triton-library
+	conflicts = python-triton
+	noextract = triton_library-1.0.0rc4-cp314-cp314-manylinux_2_34_x86_64.whl
+	options = !debug
+	source_x86_64 = triton_library-1.0.0rc4-cp314-cp314-manylinux_2_34_x86_64.whl::https://files.pythonhosted.org/packages/cp314/t/triton_library/triton_library-1.0.0rc4-cp314-cp314-manylinux_2_34_x86_64.whl
+	sha256sums_x86_64 = 59b007854dd231cec804c12c5345790710eff2adba76d7a0673b177551f507bf
+
+pkgname = python-triton-library-bin
