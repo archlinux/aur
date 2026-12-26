@@ -2,7 +2,7 @@
 
 pkgname=('phonors')
 pkgver=0.9.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A Python module implemented in Rust for Phonopy"
 arch=('any')
 url="https://github.com/phonopy/phonors"
