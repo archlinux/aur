@@ -2,12 +2,14 @@
 
 pkgname=infer-bin
 pkgver=1.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Infer is a static analysis tool for Java, C++, Objective-C, and C. Infer is written in OCaml."
 arch=('x86_64')
 url="https://github.com/facebook/infer"
 license=('MIT')
-depends=('gcc-libs'
+depends=('libatomic'
+         'libgcc'
+         'libstdc++'
          'java-environment'
          'libc++abi'
          'libffi'
