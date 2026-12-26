@@ -49,7 +49,6 @@ pkgbase = palminput
 	depends = zlib
 	depends = zstd
 	provides = palminput-bin=5.0.0.8540
-	conflicts = palminput-bin
 	noextract = PalmInput-5.0.0.8540-ubuntu-22.04-amd64.deb
 	options = !strip
 	options = !emptydirs

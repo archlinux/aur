@@ -8,7 +8,6 @@ arch=('x86_64')
 url='https://xinshuru.com/'
 license=('LicenseRef-Proprietary')
 provides=("palminput-bin=${pkgver}")
-conflicts=('palminput-bin')
 depends=(
   'brotli'
   'bzip2'
