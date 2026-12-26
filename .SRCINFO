@@ -1,0 +1,15 @@
+pkgbase = slk-bin
+	pkgdesc = A blazingly fast Slack TUI
+	pkgver = 0.68.1
+	pkgrel = 1
+	url = https://github.com/gammons/slk
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	source_x86_64 = slk-bin-0.68.1-x86_64.tar.gz::https://github.com/gammons/slk/releases/download/v0.68.1/slk_0.68.1_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 3f92ce9f0070480a7393057ece4698af6e4c636102f288bb907509fc9192a27b
+	source_aarch64 = slk-bin-0.68.1-aarch64.tar.gz::https://github.com/gammons/slk/releases/download/v0.68.1/slk_0.68.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 61832a82f20eb34fdfac1157d88bbe61681139a6c40e4f7492f86b6449b79eb5
+
+pkgname = slk-bin
