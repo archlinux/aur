@@ -2,14 +2,14 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.22.0.r4.gb7c6763
+pkgver=0.22.0.r11.gc8ddedd
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jaoppb/cranky"
 license=('MIT')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'fontconfig' 'dbus'
-         'ttf-firacode-nerd')
+         'ttf-martian-mono-nerd')
 optdepends=('uwsm: for systemd session management'
             'pulse-native-provider: volume state for the audio signal')
 makedepends=('cargo' 'pkgconf' 'git')
@@ -71,7 +71,7 @@ check() {
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# Unit tests only: the integration tests need dbus-daemon, a headless sway
 	# and grim, and crates/app/tests/architecture.rs is a gate for the repository.
-	# Where ttf-firacode-nerd installs, for the tests that draw with it alone.
+	# Where ttf-martian-mono-nerd installs, for the tests that draw with it alone.
 	export CRANKY_GOLDEN_FONT_DIR=/usr/share/fonts/TTF
 	# Where ttf-dejavu installs, for the tests of font weights.
 	export CRANKY_PROPORTIONAL_FONT_DIR=/usr/share/fonts/TTF
