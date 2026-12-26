@@ -1,6 +1,6 @@
 pkgbase = libjxl-git
 	pkgdesc = JPEG XL image format reference implementation (git version)
-	pkgver = 0.11.1.r456.g3d095d9b
+	pkgver = 0.13.0.r28.g191cf7e1
 	pkgrel = 1
 	url = https://jpeg.org/jpegxl/
 	arch = x86_64
@@ -36,13 +36,14 @@ pkgbase = libjxl-git
 
 pkgname = libjxl-git
 	depends = brotli
-	depends = gcc-libs
 	depends = giflib
 	depends = glibc
 	depends = gperftools
 	depends = highway
+	depends = libgcc
 	depends = libjpeg-turbo
 	depends = libpng
+	depends = libstdc++
 	optdepends = java-runtime: for JNI bindings
 	provides = libjxl
 	provides = libjpeg-xl-git

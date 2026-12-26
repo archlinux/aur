@@ -2,7 +2,7 @@
 
 pkgbase=libjxl-git
 pkgname=('libjxl-git' 'libjxl-doc-git')
-pkgver=0.11.1.r456.g3d095d9b
+pkgver=0.13.0.r28.g191cf7e1
 pkgrel=1
 pkgdesc='JPEG XL image format reference implementation (git version)'
 arch=('x86_64')
@@ -73,7 +73,6 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DJPEGXL_BUNDLE_LIBPNG:BOOL='NO' \
-        -DJPEGXL_ENABLE_AVX512:BOOL='true' \
         -DJPEGXL_ENABLE_BENCHMARK:BOOL='false' \
         -DJPEGXL_ENABLE_EXAMPLES:BOOL='false' \
         -DJPEGXL_ENABLE_FUZZERS:BOOL='false' \
@@ -83,8 +82,8 @@ build() {
         -DJPEGXL_FORCE_SYSTEM_BROTLI:BOOL='true' \
         -DJPEGXL_FORCE_SYSTEM_GTEST:BOOL='true' \
         -DJPEGXL_FORCE_SYSTEM_HWY:BOOL='true' \
-        -DJPEGXL_INSTALL_JARDIR='/usr/share/java' \
-        -Wno-dev
+        -DJPEGXL_INSTALL_JARDIR:PATH='/usr/share/java' \
+        -Wno-author
     cmake --build build
     make -C build doc
 }
@@ -96,13 +95,14 @@ check() {
 package_libjxl-git() {
     depends=(
         'brotli'
-        'gcc-libs'
         'giflib'
         'glibc'
         'gperftools'
         'highway'
+        'libgcc'
         'libjpeg-turbo'
-        'libpng')
+        'libpng'
+        'libstdc++')
     optdepends=(
         'java-runtime: for JNI bindings')
     provides=('libjxl' 'libjpeg-xl-git'
