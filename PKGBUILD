@@ -5,7 +5,7 @@
 
 pkgname=open-video-enhancer-bin
 _pkgname=open-video-enhancer
-pkgver=1.15.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc='Enhance old film, VHS and DV movies while keeping their original character'
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 _archive="Open-Video-Enhancer-${pkgver%%+*}-linux-x64.tar.gz"
 source=("$_archive::https://github.com/spydon/open_video_enhancer/releases/download/v${pkgver//+/%2B}/$_archive"
         'LICENSE')
-sha256sums=('9ca7f7889c602f0f07265f931794a76acf29ecf992e390f1fe935db295ee93d2'
+sha256sums=('772b5f6a91a7a8b07dce5a4cd7745d53fcf6fa0a31b26da981e393fffcf05d2b'
             '7e2b8ef58f4a710f8956bea86a0964b572553d22d922ba34227d7f6b21ca173c')
 
 package() {
