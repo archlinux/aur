@@ -1,0 +1,19 @@
+pkgbase = python-mecab-ko-dic
+	pkgdesc = Korean morphological dictionary for Python MeCab tokenizers
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/LuminosoInsight/mecab-ko-dic
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = mecab
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = python-mecab-ko-dic-fd2f1966b9ad8a813b5fcc5c083c7cf7935a6671.tar.gz::https://github.com/LuminosoInsight/mecab-ko-dic/archive/fd2f1966b9ad8a813b5fcc5c083c7cf7935a6671.tar.gz
+	source = mecab-ko-dic-2.1.1-20180720.tar.gz::https://github.com/lindera/mecab-ko-dic/archive/refs/tags/2.1.1-20180720.tar.gz
+	sha256sums = 9254744e780787d154c372e27cdb8c116d9df11ae7f509f327a39cb58fd79c38
+	sha256sums = 702ced21c6167e9d9aebc674ab5ee54af58d4443975f2940d37d0567c020591a
+
+pkgname = python-mecab-ko-dic
