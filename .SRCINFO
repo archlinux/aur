@@ -1,13 +1,13 @@
 pkgbase = shh
 	pkgdesc = Automatic systemd service hardening guided by strace profiling
 	pkgver = 2026.3.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/shh
 	arch = x86_64
 	license = GPL3
 	makedepends = cargo
 	makedepends = systemd
-	depends = gcc-libs
+	depends = libgcc
 	depends = strace
 	source = shh-2026.3.8.tar.gz::https://github.com/desbma/shh/archive/v2026.3.8.tar.gz
 	sha512sums = 75ab6b2b50c6348c50fa0841059cb1e83730fa14941d420cb0326763283a5c1408815674381fbd3f8e3f7c8189ffb01f2d3220335f383c4c34323351f208cefc

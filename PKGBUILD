@@ -2,12 +2,12 @@
 # shellcheck disable=SC2034,SC2148,SC2154,SC2164
 pkgname=shh
 pkgver=2026.3.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Automatic systemd service hardening guided by strace profiling'
 arch=('x86_64')
 url="https://github.com/desbma/${pkgname}"
 license=('GPL3')
-depends=('gcc-libs'
+depends=('libgcc'
          'strace')
 makedepends=('cargo' 'systemd')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/desbma/${pkgname}/archive/v${pkgver}.tar.gz")
