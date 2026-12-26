@@ -3,13 +3,13 @@
 
 _name=img4tool
 pkgname=$_name-git
-pkgver=r223.381f5f7
+pkgver=r230.126199b
 pkgrel=2
 pkgdesc='Tool for manipulating IMG4, IM4M and IM4P files'
 arch=('x86_64')
 url="https://github.com/tihmstar/$_name"
 license=('LGPL-3.0-only')
-depends=('libgeneral' 'libplist' 'openssl')
+depends=('libgeneral' 'libplist' 'libstdc++' 'openssl')
 makedepends=('git' 'lzfse')
 provides=("$_name")
 conflicts=("$_name")

@@ -1,6 +1,6 @@
 pkgbase = img4tool-git
 	pkgdesc = Tool for manipulating IMG4, IM4M and IM4P files
-	pkgver = r223.381f5f7
+	pkgver = r230.126199b
 	pkgrel = 2
 	url = https://github.com/tihmstar/img4tool
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = img4tool-git
 	makedepends = lzfse
 	depends = libgeneral
 	depends = libplist
+	depends = libstdc++
 	depends = openssl
 	provides = img4tool
 	conflicts = img4tool
