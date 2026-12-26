@@ -7,7 +7,7 @@ pkgdesc="MTHDS/TOML formatter, linter, and LSP"
 
 arch=('any')
 license=('MIT')
-url='https://github.com/Pipelex/pipelex'
+url='https://pypi.org/project/pipelex-tools/'
 
 _pypi_package=${pkgname}
 _pypi_version=${pkgver}
