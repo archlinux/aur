@@ -1,6 +1,6 @@
 pkgbase = mitsuzo-bin
 	pkgdesc = Encrypted, self-hostable handoff for secrets and short-lived files (CLI, prebuilt binary)
-	pkgver = 0.15.9
+	pkgver = 0.15.10
 	pkgrel = 1
 	url = https://github.com/metantesan/mitsuzo
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = mitsuzo-bin
 	provides = mitsuzo
 	conflicts = mitsuzo
 	options = !strip
-	source = LICENSE.mitsuzo::https://raw.githubusercontent.com/metantesan/mitsuzo/v0.15.9/LICENSE
+	source = LICENSE.mitsuzo::https://raw.githubusercontent.com/metantesan/mitsuzo/v0.15.10/LICENSE
 	source = mitsuzo.1
 	sha256sums = 361891259c2eb84d05465c6ce04eb8d6327baecd95462a78c3604ebfcd7d570a
 	sha256sums = 48254d4c6776a8ce1691e3f02e568277bf140974271d6e02537674d466be46a4
-	source_x86_64 = mitsuzo-0.15.9-x86_64.zip::https://github.com/metantesan/mitsuzo/releases/download/v0.15.9/mitsuzo-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = e59b2d7ab4f3de982867ae7a57f6874770c9113d260d4eeba7b3581c364aa902
-	source_aarch64 = mitsuzo-0.15.9-aarch64.zip::https://github.com/metantesan/mitsuzo/releases/download/v0.15.9/mitsuzo-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = 8cb46684e3366791ea9add0eb7694feea390e92dbfa52a0d64b785e9ea80719e
+	source_x86_64 = mitsuzo-0.15.10-x86_64.zip::https://github.com/metantesan/mitsuzo/releases/download/v0.15.10/mitsuzo-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = dce03f837100c517bd3de83e919068cec85be32e69d68e388e34872277ec51ea
+	source_aarch64 = mitsuzo-0.15.10-aarch64.zip::https://github.com/metantesan/mitsuzo/releases/download/v0.15.10/mitsuzo-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = 5674a0ccc9d1a35143e3b21127b06e18bba1b9a6327c8ff05bb74d1ab4c4678f
 
 pkgname = mitsuzo-bin
