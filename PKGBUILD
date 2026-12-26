@@ -1,7 +1,7 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=meros-evidence-index
-pkgver=0.3.1
-pkgrel=2
+pkgver=0.4.5
+pkgrel=1
 pkgdesc='Index Markdown evidence, inspect backlinks and recover local Meros index snapshots'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/meros'
@@ -9,7 +9,7 @@ license=('MIT OR Apache-2.0')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 source=("$url/releases/download/v$pkgver/meros-$pkgver-source.tar.gz")
-sha256sums=('60ad5218de6728b772460ce320b1e793c14c7da8e7f6a6387953bfa574c9e7aa')
+sha256sums=('38a075b9ba75fd927b9b6bb87497533284bea5ee57b20573ea86ac8ca75634be')
 
 build() {
   cd "meros-$pkgver/tools/evidence-index"
