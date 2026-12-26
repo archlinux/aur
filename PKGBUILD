@@ -2,7 +2,7 @@
 
 _pkgname=hplip
 pkgname="${_pkgname}-lite"
-pkgver=3.26.4
+pkgver=3.26.10
 pkgrel=1
 pkgdesc="Only Print drivers for HP DeskJet, OfficeJet, Photosmart, Business Inkjet and some LaserJet"
 arch=('x86_64')
@@ -16,17 +16,10 @@ conflicts=('hplip')
 optdepends=('cups: for printing support' 'system-config-printer')
 source=(
   "https://downloads.sourceforge.net/${_pkgname}/${_pkgname}-${pkgver}.tar.gz"
-  "hplip-pserror-gcc14.patch"
 )
 sha256sums=(
-  "b9c61252754f35b4a237396ca8961e7b3e0c56db76d66a6712b7bf3e30e69463"
-  "SKIP"
+  "55ddf24e22d3050bbbfd95ffd797c20f83d6e962bb40157b3e07a35d9e5eec45"
 )
-
-prepare() {
- cd "${_pkgname}-${pkgver}"
- patch -Np1 -i "${srcdir}/hplip-pserror-gcc14.patch"
-}
 
 build() {
  cd "${_pkgname}-${pkgver}"

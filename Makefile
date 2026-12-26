@@ -4,7 +4,6 @@ test:
 	# rm -rf ${TMP_PATH}
 	mkdir -p ${TMP_PATH}
 	cp PKGBUILD ${TMP_PATH}
-	cp *.patch ${TMP_PATH}
 	cd ${TMP_PATH} && makepkg -sf
 	cp ${TMP_PATH}/*.pkg.tar.zst ./
 
