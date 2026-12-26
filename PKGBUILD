@@ -15,11 +15,12 @@ arch=('x86_64')
 url="https://github.com/${_pkgauthor}/${_pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
 
-license=('custom:Newbie	')
+license=('LicenseRef-Newbie')
 
 provides=("${_pkgname}")
-conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+conflicts=("${pkgname%-bin}")
+
+depends=('glibc' 'libgcc')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.txt"
