@@ -1,0 +1,12 @@
+pkgbase = bsddialog
+	pkgdesc = A utility and a library to build scripts and tools with TUI dialogs and widgets.
+	pkgver = 1.2
+	pkgrel = 1
+	url = https://gitlab.com/alfix/bsddialog
+	arch = x86_64
+	license = BSD-2-Clause
+	depends = ncurses
+	source = https://gitlab.com/alfix/bsddialog/-/archive/1.2/bsddialog-1.2.tar.gz
+	sha256sums = 09beefe5a74c63a975e0e5d53f6f4a0d65b6be832bdfb81862a1c3f423a68eda
+
+pkgname = bsddialog
