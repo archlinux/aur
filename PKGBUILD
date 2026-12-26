@@ -1,7 +1,7 @@
 # Maintainer: Arnold DECHAMPS <ard at dechamps.aero>
 
 pkgname=flexoptix
-pkgver=5.70.0
+pkgver=5.72.0
 pkgrel=1
 pkgdesc='Flexoptix Flexbox transceiver programmer'
 arch=('any')
@@ -13,13 +13,13 @@ install=flexoptix.install
 source=("flexoptix-${pkgver}.AppImage::https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${pkgver}-latest.AppImage"
         'https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules'
         'disable-autoupdate.patch')
-sha256sums=('f0d3ee8c3f4a7c0bc6db83e3e27e89e775f808c1836c7437f6894a8594eab0a5'
+sha256sums=('22b0c9764ee7cf54afbeb26a8420ec862a0fe6c111941f174180ba9634c78f6a'
             'ff566d253fb520cc98ab0dcdd1b549fd3def6e67b1d7af65cf1f92958e56b270'
             'f1ae709af8a4c26d177d9339084b7dc73fd9bbb988f4e7601e0969f5f0121612')
 
 prepare() {
   _appdir="${srcdir}/squashfs-root"
-  
+
   # extract appimage
   chmod +x "${srcdir}/flexoptix-${pkgver}.AppImage"
   "${srcdir}/flexoptix-${pkgver}.AppImage" --appimage-extract >/dev/null
@@ -37,10 +37,10 @@ prepare() {
 
 package() {
   _appdir="${srcdir}/squashfs-root"
-  
+
   install -d "${pkgdir}/opt/flexoptix"
   install -d "${pkgdir}/usr/local/bin"
-  
+
   # install desktop entries
   install -Dm644 "${_appdir}/flexoptix-app.desktop" "${pkgdir}/usr/share/applications/flexoptix-app.desktop"
   install -Dm644 "${_appdir}/flexoptix-app.png" "${pkgdir}/usr/share/applications/flexoptix-app.png"

@@ -1,17 +1,18 @@
 pkgbase = flexoptix
 	pkgdesc = Flexoptix Flexbox transceiver programmer
-	pkgver = 5.70.0
+	pkgver = 5.72.0
 	pkgrel = 1
 	url = https://www.flexoptix.net/en/flexoptix-app
 	install = flexoptix.install
 	arch = any
 	license = custom
 	makedepends = asar
+	makedepends = nodejs
 	depends = hidapi
-	source = flexoptix-5.65.1.AppImage::https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.5.65.1-latest.AppImage
+	source = flexoptix-5.72.0.AppImage::https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.5.72.0-latest.AppImage
 	source = https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules
 	source = disable-autoupdate.patch
-	sha256sums = f0d3ee8c3f4a7c0bc6db83e3e27e89e775f808c1836c7437f6894a8594eab0a5
+	sha256sums = 22b0c9764ee7cf54afbeb26a8420ec862a0fe6c111941f174180ba9634c78f6a
 	sha256sums = ff566d253fb520cc98ab0dcdd1b549fd3def6e67b1d7af65cf1f92958e56b270
 	sha256sums = f1ae709af8a4c26d177d9339084b7dc73fd9bbb988f4e7601e0969f5f0121612
 
