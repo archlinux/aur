@@ -15,8 +15,8 @@
 # `openssl` is built vendored in the workspace (Cargo.toml) so no system
 # OpenSSL is linked; `rustls` (reqwest/hf-hub) is used for HTTPS.
 pkgname=engine-rocm-git
-_commit=af2524932a3c7518151a945e2fd52aef4c950c9e
-pkgver=1.7.121.r48.gaf25249
+_commit=c3d052c4d23fcd0136dba13516b567edbdd2fc8b
+pkgver=1.7.121.r68.gc3d052c
 pkgrel=1
 pkgdesc='Hanzo AI engine — native multimodal LLM inference server (ROCm/HIP, gfx90a build)'
 arch=('x86_64')
@@ -28,6 +28,7 @@ depends=(
   'rocm-hip-runtime'
   'rocblas'
   'hipblas'
+  'rocrand'
   # Standard system libs the Rust binary links against.
   'gcc-libs'
   'glibc'
@@ -35,6 +36,8 @@ depends=(
 makedepends=(
   'git'
   'cargo'
+  # bindgen (hanzo-rocm build script) loads libclang at build time.
+  'clang-libs'
   # HIP toolchain + device libs needed to compile hanzo-rocm-kernels.
   'rocm-hip-sdk'
   'rocm-device-libs'
