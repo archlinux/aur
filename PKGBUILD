@@ -1,7 +1,7 @@
 # Maintainer: Luis Pérez <luis.perez@protonmail.com>
 
 pkgname=mmark
-pkgver=2.2.53
+pkgver=2.2.54
 pkgrel=1
 pkgdesc='A powerful markdown processor in Go geared towards the IETF'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=(
              'git'
 )
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=('c963436ee332bf8d4f5a1563ea287a8222b5bb3727ecb6e53372540edfd4637c')
+sha256sums=('710c08b3b7cad9151ed143d8367eeb63c5ec527720bcbccb29e66eb7345e3fe3')
 
 prepare(){
   cd "$pkgname-$pkgver"
