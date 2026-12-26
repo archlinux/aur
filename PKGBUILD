@@ -1,7 +1,7 @@
 # Maintainer: Nasir A. <112448715+NasirA1991@users.noreply.github.com>
 # Rendered by .github/workflows/release.yml for each v* tag.
 pkgname=platinumspoon-bin
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc="Bulk downloader for supported file hosts and direct links (binary release)"
 arch=('x86_64')
@@ -15,8 +15,8 @@ optdepends=('chromium: alternative to the bundled CAPTCHA browser'
 provides=('platinumspoon')
 conflicts=('platinumspoon' 'platinumspoon-git')
 options=('!strip' '!debug')
-source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v1.7.0/PlatinumSpoon-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('54c7ceba5d2e6f2b90f2577999f55b1fd5c3f2a605d130df34cc623e16b50d66')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v1.7.1/PlatinumSpoon-$pkgver-linux-x86_64.tar.gz")
+sha256sums=('d748fdd1a1763abf57e80a489fb1a7ea6f32af185dd714a616e6a2e73bc93599')
 
 package() {
     local _bundle="$srcdir/PlatinumSpoon-$pkgver-linux-x86_64"
