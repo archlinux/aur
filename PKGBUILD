@@ -10,17 +10,17 @@ arch=(x86_64)
 url="https://github.com/Chilen-dev/chilen"
 license=('GPL-3.0-or-later')
 depends=(
-  wayland
-  libxkbcommon
-  alsa-lib
-  glibc
-  libgcc
-  hicolor-icon-theme
+	wayland
+	libxkbcommon
+	alsa-lib
+	glibc
+	libgcc
+	hicolor-icon-theme
 )
 makedepends=(
-  git
-  cargo-nightly
-  cmake
+	git
+	cargo-nightly
+	cmake
 )
 source=("chilen::git+${url}#tag=v${pkgver}")
 b2sums=('ede550623925e58ba1ecbbd0fe65164973d444f11df0c8f5de5e4b731f0c0d778e18c11f15cb9ba7849d6cae424dc5684c184c0c8f89ebc862d90be3454cdab3')
