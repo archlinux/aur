@@ -9,12 +9,12 @@
 #
 # _tag and pkgver are bumped by .github/workflows/publish-aur.yml when a release
 # is published. pkgver is the tag without the leading "v" and the "-alpha" suffix.
-_tag=v1.4.0.6331
+_tag=v1.4.0.6332
 # The launcher is a separate repository with no tags, so it is pinned by commit.
-_launcher_commit=2a267fede2a50bfabcdcaac4ad65272ddaad87c2
+_launcher_commit=f1bcdc49b503ecf1e2a4508d79a84804ab22e924
 pkgbase=keeperfx-tux
 pkgname=('keeperfx-tux' 'keeperfx-tux-data' 'keeperfx-tux-launcher')
-pkgver=1.4.0.6331
+pkgver=1.4.0.6332
 # rel 4: ship the pacman hook that reports a library break the soname
 # dependencies below cannot catch, and pick up the launcher fix that stops a
 # crash report carrying a log the failing run never wrote.
@@ -74,7 +74,7 @@ source=(
 noextract=("keeperfx-tux-${pkgver}-full.7z")
 sha256sums=(
   'SKIP'
-  '3197973fc2beeb7e21c44dea9a208b9ac5cba4799552267a022c3eb4662a7b2d'
+  '28f86469e704ea3b8bb3621f020ebd545366181969cec1b850e9249b3c538a9a'
   'SKIP'
   '57f83c03c54dbc76535e22cc051811875bd572fdbc6e0457e9b63df92afe1de3'
   '72d72a8e7c1221208eed0622a6e323399ba8cb139ab8840d620ef2697623a1b4'
