@@ -1,7 +1,7 @@
 pkgbase = linux-trackpad-driver
 	pkgdesc = Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2
-	pkgver = 0.1.7
-	pkgrel = 3
+	pkgver = 0.1.8
+	pkgrel = 1
 	url = https://github.com/aaronroquefonseca/linux-trackpad-driver
 	install = ltd.install
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = linux-trackpad-driver
 	depends = systemd
 	optdepends = libinput: pointer/palm processing for passthrough events and hwdb quirks (see INSTALL.md "hwdb note")
 	optdepends = linux-trackpad-driver-app: Trackpad Studio, a settings app
-	provides = linux-trackpad-driver-bin=0.1.7
+	provides = linux-trackpad-driver-bin=0.1.8
 	conflicts = linux-trackpad-driver-bin
 	conflicts = linux-trackpad-driver-git
 	backup = etc/linux-trackpad-driver/config.toml
-	source = linux-trackpad-driver-0.1.7.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v0.1.7.tar.gz
-	sha256sums = c6695c6db7a602775c7ba5f4573375ae42f2813c204c38b52834a4803c950803
+	source = linux-trackpad-driver-0.1.8.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v0.1.8.tar.gz
+	sha256sums = bfa14f72380de56626207ad7d135674ed6730ed3cdfafa3b2db685e8bc812884
 
 pkgname = linux-trackpad-driver

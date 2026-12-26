@@ -1,14 +1,14 @@
 # Maintainer: Aaron Roque Fonseca <https://github.com/aaronroquefonseca>
 # TEMPLATE for AUR `linux-trackpad-driver` (stable source build).
 #
-# DO NOT publish this file directly. Placeholders 0.1.7 / c6695c6db7a602775c7ba5f4573375ae42f2813c204c38b52834a4803c950803
+# DO NOT publish this file directly. Placeholders 0.1.8 / bfa14f72380de56626207ad7d135674ed6730ed3cdfafa3b2db685e8bc812884
 # are filled by packaging/arch/render-aur.sh once tag vX.Y.Z exists and the
 # tag tarball digest is known. Publishing SKIP for an immutable release
 # archive is forbidden. See packaging/arch/README.md for the contract.
 
 pkgname=linux-trackpad-driver
-pkgver=0.1.7
-pkgrel=3
+pkgver=0.1.8
+pkgrel=1
 pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
@@ -23,7 +23,7 @@ conflicts=('linux-trackpad-driver-bin' 'linux-trackpad-driver-git')
 backup=('etc/linux-trackpad-driver/config.toml')
 install=ltd.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c6695c6db7a602775c7ba5f4573375ae42f2813c204c38b52834a4803c950803')
+sha256sums=('bfa14f72380de56626207ad7d135674ed6730ed3cdfafa3b2db685e8bc812884')
 
 prepare() {
   cd "$pkgname-$pkgver"
