@@ -1,6 +1,6 @@
 pkgbase = dircmp-bin
 	pkgdesc = Terminal TUI for comparing two directories side by side
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/ilyasturki/dircmp
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = dircmp-bin
 	conflicts = dircmp
 	options = !strip
 	options = !debug
-	source = LICENSE-1.6.0::https://github.com/ilyasturki/dircmp/raw/v1.6.0/LICENSE
+	source = LICENSE-1.7.0::https://github.com/ilyasturki/dircmp/raw/v1.7.0/LICENSE
 	sha256sums = 81f3b090c320900c3dc25b0a58d2d406ead29aa63487fb8c591994da1ae6b894
-	source_x86_64 = dircmp-bin-1.6.0-x86_64::https://github.com/ilyasturki/dircmp/releases/download/v1.6.0/dircmp-linux-x64
-	sha256sums_x86_64 = 4b243fe80e817790d90bc2d117f568ade6e319ab23b88e810c40cf241353fc18
-	source_aarch64 = dircmp-bin-1.6.0-aarch64::https://github.com/ilyasturki/dircmp/releases/download/v1.6.0/dircmp-linux-arm64
-	sha256sums_aarch64 = a4c22b1461e8fcb9e52e6cae92c77995f0fa6bfc7db8b2d3ff593e36f862bc4d
+	source_x86_64 = dircmp-bin-1.7.0-x86_64::https://github.com/ilyasturki/dircmp/releases/download/v1.7.0/dircmp-linux-x64
+	sha256sums_x86_64 = e83bfe69284ee72020f0a8ceb586ac25cc98684235dd220ae39f87e7a771d580
+	source_aarch64 = dircmp-bin-1.7.0-aarch64::https://github.com/ilyasturki/dircmp/releases/download/v1.7.0/dircmp-linux-arm64
+	sha256sums_aarch64 = ba92be3c11be2798f9f7cd50e39f5b47f75df5641e93b430ba552a1feb42213a
 
 pkgname = dircmp-bin
