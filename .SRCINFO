@@ -1,0 +1,20 @@
+pkgbase = python-widgetsnbextension
+	pkgdesc = Interactive widgets for the classic Jupyter Notebook interface
+	pkgver = 4.0.16
+	pkgrel = 1
+	url = https://github.com/jupyter-widgets/ipywidgets
+	arch = any
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = python-jupyter-packaging
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = corepack
+	depends = python
+	source = python-widgetsnbextension-8ada3542abe85fdc52e2bfeeecc07f8db351cb9c.tar.gz::https://github.com/jupyter-widgets/ipywidgets/archive/8ada3542abe85fdc52e2bfeeecc07f8db351cb9c.tar.gz
+	sha256sums = dee8b01022c1c9e7fb42762c493245e36f66fb852cee9eb7b44b47334238810d
+
+pkgname = python-widgetsnbextension
