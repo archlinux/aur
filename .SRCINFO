@@ -1,0 +1,22 @@
+pkgbase = python-bubus
+	pkgdesc = Pydantic-powered event bus with async support
+	pkgver = 1.5.6
+	pkgrel = 1
+	url = https://github.com/browser-use/bubus
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-aiofiles
+	depends = python-anyio
+	depends = python-pydantic
+	depends = python-portalocker
+	depends = python-typing_extensions
+	depends = python-uuid7
+	optdepends = python-psutil: warn when CPU or memory overload slows retried operations
+	source = python-bubus-1.5.6.tar.gz::https://files.pythonhosted.org/packages/source/b/bubus/bubus-1.5.6.tar.gz
+	sha256sums = 1a5456f0a576e86613a7bd66e819891b677778320b6e291094e339b0d9df2e0d
+
+pkgname = python-bubus
