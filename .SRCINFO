@@ -1,6 +1,6 @@
 pkgbase = uqview-bin
 	pkgdesc = Fast image and PDF viewer for uQ: view, mark up and set as wallpaper (prebuilt)
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqview
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = uqview-bin
 	optdepends = uq: Set as wallpaper, the uQ theme and the uQview page in uQ Settings
 	optdepends = qt6-wayland: native Wayland window
 	optdepends = glib2: move pictures on other drives to their trash (gio)
-	provides = uqview=0.7.0
+	provides = uqview=0.8.0
 	conflicts = uqview
 	conflicts = uq<0.3.41
-	noextract = uqview-0.7.0-1-x86_64.pkg.tar.zst
+	noextract = uqview-0.8.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqview-0.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqview/releases/download/v0.7.0/uqview-0.7.0-1-x86_64.pkg.tar.zst
-	sha256sums = 39e0c15e7e455d0bb7a9475ff11fe459f06ad754794e5dce9d854f2433e06ca1
+	source = uqview-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqview/releases/download/v0.8.0/uqview-0.8.0-1-x86_64.pkg.tar.zst
+	sha256sums = 67ca07688016cf835752209548cfac52fed1afd57c9c3939878234986c40d1c7
 
 pkgname = uqview-bin
