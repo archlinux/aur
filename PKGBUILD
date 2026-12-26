@@ -2,7 +2,7 @@
 
 pkgname=omen-space-git
 _pkgname=Omen-Space
-pkgver=2.9.0.r62.f7ece2b
+pkgver=2.9.0.r84.85ad0d9
 pkgrel=1
 pkgdesc="Advanced HP Omen/Victus laptop manager for Linux with RGB, Fan, and MUX control"
 arch=('x86_64')

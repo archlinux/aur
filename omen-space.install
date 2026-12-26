@@ -33,4 +33,12 @@ post_remove() {
 ==> OMEN Space removed. Settings stay in /etc/omen-space and
     /var/lib/omen-space-daemon; delete them by hand if you don't need them.
 EOF
+    # Not reset here: pacman also runs this when switching to the -git package.
+    if grep -Eqs '"core_in_bios"[[:space:]]*:[[:space:]]*true' /etc/omen-space/undervolt.json; then
+        cat <<'EOF'
+==> The CPU undervolt set in OMEN Space is stored in the BIOS and stays active.
+    To remove it, reinstall OMEN Space and set it to 0, or load the BIOS
+    defaults in the BIOS setup.
+EOF
+    fi
 }
