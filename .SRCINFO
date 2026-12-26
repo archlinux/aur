@@ -1,0 +1,14 @@
+pkgbase = es8336-huawei-nbm-wxx9-dkms
+	pkgdesc = AMD ACP + ES8336 audio drivers with DMI/GPIO fixes for Huawei MateBook NBM-WXX9 (M1020), DKMS build
+	pkgver = 1.0
+	pkgrel = 2
+	url = https://aur.archlinux.org/packages/es8336-huawei-nbm-wxx9-dkms
+	arch = any
+	license = GPL-2.0-only OR BSD-3-Clause
+	license = GPL-2.0-or-later
+	depends = dkms
+	optdepends = linux-headers: build modules for the Arch linux kernel
+	source = es8336-huawei-nbm-wxx9-1.0.tar.gz
+	sha256sums = 6d1b5c2b43e2a7fe9fabb8e1d6d5c762f4a9f7790b76383de56a392ad1608bc1
+
+pkgname = es8336-huawei-nbm-wxx9-dkms
