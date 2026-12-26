@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Query local Git history with SQL"
 
-pkgver=1.4.0
+pkgver=1.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ac0204fe906563842ee50dbcfa41a6ebfc2b8bd3a74119a1d0e68e506c6fc71c')
-sha256sums_aarch64=('9c776f4ab1043c3807da0c108c741cc359ac132dbf3dfa8ff62f3e21739add2f')
+sha256sums_x86_64=('4b2c089f1d53a11f43dd766f48a4384a9f4fa9810d0cd993de2ad0266ca8e16b')
+sha256sums_aarch64=('5af9fddd7e7d1d8b32147790ba7d26839922517edb4f88e85a84f024af101741')
 
 
 package() {
