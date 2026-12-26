@@ -1,6 +1,6 @@
 pkgbase = dopbase-bin
 	pkgdesc = Lightweight self-hosted secrets manager in a single file
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://github.com/dopbase/dopbase
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dopbase-bin
 	provides = dopbase
 	conflicts = dopbase
 	options = !debug
-	source_x86_64 = dopbase-bin-0.2.5-x86_64.tar.gz::https://github.com/dopbase/dopbase/releases/download/0.2.5/dopbase_0.2.5_linux_amd64.tar.gz
-	sha256sums_x86_64 = 521360112565850880f5305602a570e7c57870a6ace8f98e0ca2a8bae0a231f5
-	source_aarch64 = dopbase-bin-0.2.5-aarch64.tar.gz::https://github.com/dopbase/dopbase/releases/download/0.2.5/dopbase_0.2.5_linux_arm64.tar.gz
-	sha256sums_aarch64 = 269ba64cfc3dc25f0fa765445c8c3963a9ef34e394b5dbf0d405b2439ea2e535
+	source_x86_64 = dopbase-bin-0.2.6-x86_64.tar.gz::https://github.com/dopbase/dopbase/releases/download/0.2.6/dopbase_0.2.6_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4c49f67d63336a50e8f2dca2ffa0a7b64c1bd9595dc30a65710974ba670e4857
+	source_aarch64 = dopbase-bin-0.2.6-aarch64.tar.gz::https://github.com/dopbase/dopbase/releases/download/0.2.6/dopbase_0.2.6_linux_arm64.tar.gz
+	sha256sums_aarch64 = 25d1d975a351825fbe99ed7abc6eab6fb627eff406481046923e9d8ab1a2df16
 
 pkgname = dopbase-bin
