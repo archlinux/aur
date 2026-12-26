@@ -1,23 +1,26 @@
 pkgbase = intel-opencl-clang-git
 	pkgdesc = Wrapper library around clang that can compile OpenCL C kernels to SPIR-V modules (git version)
-	pkgver = 11.0.0.r16.g65d5b66
+	pkgver = 23.1.0.r21.gde3a5373
 	pkgrel = 1
 	url = https://github.com/intel/opencl-clang/
 	arch = x86_64
-	license = custom
-	makedepends = git
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = clang
 	makedepends = cmake
+	makedepends = git
 	makedepends = llvm
-	makedepends = spirv-llvm-translator
-	depends = clang
+	depends = clang-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = llvm-libs
+	depends = spirv-llvm-translator
 	provides = intel-opencl-clang
 	provides = opencl-clang-git
 	conflicts = intel-opencl-clang
 	conflicts = opencl-clang-git
 	replaces = opencl-clang-git
-	source = git+https://github.com/intel/opencl-clang.git#branch=ocl-open-110
+	source = git+https://github.com/intel/opencl-clang.git
 	sha256sums = SKIP
 
 pkgname = intel-opencl-clang-git
-
