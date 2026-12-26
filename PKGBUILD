@@ -1,7 +1,7 @@
 # Maintainer: coxackie
 
 pkgname=wljs-notebook-bin
-pkgver=3.4.0
+pkgver=3.4.1
 pkgrel=1
 pkgdesc="WLJS Notebook – interactive notebook for Wolfram Language / Wolfram Engine"
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=('wljs-notebook')
 # WXFC and WXFPython ship checksums for their prebuilt native helpers.
 options=('!strip' '!debug')
 source=("https://github.com/JerryI/wolfram-js-frontend/releases/download/v${pkgver}/wljs-notebook-${pkgver}-amd64-gnulinux.deb")
-sha256sums=('03f427a1c8dca8999ca45f081d822a2834918608d327cc382ac20262bff12439')
+sha256sums=('75581b10ea143f9ec5da2b709ce269ea57f2d7a9e805b6612a66d5e9b50cc1f1')
 
 package() {
   local app="$pkgdir/opt/wljs-notebook/resources/app"

@@ -1,6 +1,6 @@
 pkgbase = wljs-notebook-bin
 	pkgdesc = WLJS Notebook – interactive notebook for Wolfram Language / Wolfram Engine
-	pkgver = 3.4.0
+	pkgver = 3.4.1
 	pkgrel = 1
 	url = https://wljs.io
 	arch = x86_64
@@ -41,7 +41,7 @@ pkgbase = wljs-notebook-bin
 	provides = wljs-notebook
 	options = !strip
 	options = !debug
-	source = https://github.com/JerryI/wolfram-js-frontend/releases/download/v3.4.0/wljs-notebook-3.4.0-amd64-gnulinux.deb
-	sha256sums = 03f427a1c8dca8999ca45f081d822a2834918608d327cc382ac20262bff12439
+	source = https://github.com/JerryI/wolfram-js-frontend/releases/download/v3.4.1/wljs-notebook-3.4.1-amd64-gnulinux.deb
+	sha256sums = 75581b10ea143f9ec5da2b709ce269ea57f2d7a9e805b6612a66d5e9b50cc1f1
 
 pkgname = wljs-notebook-bin
