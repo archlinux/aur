@@ -1,7 +1,7 @@
 # Maintainer: w
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-bin
-pkgver=1.29.2
+pkgver=1.29.3
 pkgrel=1
 pkgdesc='Google Gemini desktop client with system Electron and Rust Linux integration'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('gemini-desktop')
 conflicts=('gemini-desktop')
 options=('!lto')
 source=(
-  "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/djmb3cyu6rfsfhfezvbnomiyna_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_ac3lmofltjyzqtvfiemxn4kaeooa.crx3"
+  "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/mtamtigs2gl7zeryv7jyv4og7a_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_dh6vas3nqypkvlki5t54fbmqhe.crx3"
   'Cargo.toml'
   'Cargo.lock'
   'build.rs'
@@ -36,7 +36,7 @@ source=(
   'UPSTREAM-NOTICE'
 )
 noextract=("Gemini-${pkgver}.crx3")
-sha256sums=('d84008739b872deebfbcdade8086a8d0dc0707dce09b3c0940b0db7664d1b494'
+sha256sums=('3cb9d52bd5c8e7bcf7f8888d11616042ce6485e3a475155181d4807a27ddd266'
             'c35a6d50d39ec9a67d72b7c35acca38e833ca7dc519e1fcc105443d049fa65ff'
             '0523bc49cbe47e0c040c944f90481221c2c8e30692d272f40a17fe36b9d0ca9f'
             '3b3b2593ad99897025624dddbb322c9d9cfb04b05ee083ff9a6dd128f64fecc0'
