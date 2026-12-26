@@ -1,6 +1,6 @@
 pkgbase = chirp-next
 	pkgdesc = GUI tool for programming ham radios
-	pkgver = 20261218
+	pkgver = 20261225
 	pkgrel = 1
 	epoch = 1
 	url = https://chirpmyradio.com/projects/chirp/wiki/Home
@@ -26,7 +26,7 @@ pkgbase = chirp-next
 	conflicts = chirp-next-bin
 	options = !emptydirs
 	options = !debug
-	source = https://github.com/GaryScottMartin/chirp-next-mirror/releases/download/20261218/chirp-20261218.tar.gz
-	sha256sums = 22d66ac1d675e342608f4cbfeacf5638ad7a8f71120e4c4dc6efcf34c0d88a7e
+	source = https://github.com/GaryScottMartin/chirp-next-mirror/releases/download/20261225/chirp-20261225.tar.gz
+	sha256sums = 0ad392924268831a5d0af8f201ebe4562f94cab7cac9bb619399c4d2b6e5d018
 
 pkgname = chirp-next
