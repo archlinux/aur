@@ -1,7 +1,7 @@
 pkgbase = upmix-desktop-bin
 	pkgdesc = Stereo to 5.1 upmixer: Electron + Chromium GUI with liquid/frosted glass, Material You, Monet (prebuilt)
 	pkgver = 2.0.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/gensui-fuga/upmix-core
 	arch = x86_64
 	license = MIT
