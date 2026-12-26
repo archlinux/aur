@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=labctl-bin
-pkgver=0.1.126
+pkgver=0.1.127
 pkgrel=1
 pkgdesc="Start remote iximiuz Labs microVM playgrounds from the command line"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/labctl_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/labctl_linux_arm64.tar.gz")
-sha256sums_x86_64=('6dcb57d0436f9dd5028977dade197685ee17a3cb63e932db3c0da8e1b17c436d')
-sha256sums_aarch64=('cb48b86560a32edcaa23ece78d6e4d79ed29e7edd3aec368b4fb73e133b5c8a8')
+sha256sums_x86_64=('799c774d3ea77ad15a75b111f4302a73f3c4e372a4db976b9c891d5fb715ee0b')
+sha256sums_aarch64=('8ffb54aae0c684fb231baded845cace4dcb5fcd4731321dad73aabc57de8b09e')
 
 package() {
   install -Dm755 "labctl" "${pkgdir}/usr/bin/labctl"
