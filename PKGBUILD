@@ -176,7 +176,7 @@ _minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc6
 pkgver=${_major}.${_minor}
-_tagrel=3
+_tagrel=5
 pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='CachyOS Linux kernel with cjktty patches'
@@ -817,7 +817,7 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('1c1fd757e0d0167a1e81e61e70db7164afa653f4cf965f9c1f379c4b06312659bdd95b1d85e0643b5dc67b72607025f640d62d5191245490b1fe1f5eb5bef188'
+b2sums=('ecfed7f5cef61be6de6b21d0c19100f978a7e6350731ae4a28c02d0d0613f16ecbec3ed1bd0c5bb05c7d119cfc22687f6a9b00d11672150eb96ff8cb070e35f3'
         'a7154bf3b25946a4b08f4d62f4b1883d1b2a5a0eb15c471e7908df5e33db684e76f66ae7b2ac4f11b749e0b67ab1dc07870cb893a5c791fcb2a063f20ed2e2d2'
         'eb7ad3aa7b873786cb084247edfc8e8029edaf819d2f25e08e91f36c58e76fd225561bb526287b53353079ace71afae7821d1259b7156d15d2de0a14e7da0a35'
         '101996793aeede5e456b23b35c2fd4af5c38fd363473dcdda0bce6e21d110a9f88a67e325b1ebf8efef4a7511f135c4f64ff1fc54b8ef925a5df8d6292ba7678'
