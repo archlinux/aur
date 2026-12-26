@@ -1,7 +1,7 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-git
 _pkgname=runecord
-pkgver=0.4.0.r108.gdff330a
+pkgver=0.5.0.r121.g8354dfa
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
@@ -12,13 +12,14 @@ makedepends=('cargo' 'cmake' 'git')
 optdepends=('gnome-keyring: store the login token in the system keyring'
             'kwallet: store the login token in the system keyring'
             'xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)'
-            'gst-plugins-good: play video and audio link previews, share an X11 screen'
+            'gst-plugins-good: play video and audio link previews, use a camera, share an X11 screen'
             'gst-plugins-base: play Ogg audio previews, share a screen'
             'gst-libav: play H.264 video and AAC audio previews'
-            'gst-plugins-bad: share a screen'
-            'gst-plugins-ugly: share a screen'
+            'gst-plugins-bad: share a screen or camera'
+            'gst-plugins-ugly: share a screen or camera'
             'gst-plugin-pipewire: share a Wayland screen'
-            'mpv: watch a shared screen')
+            'pipewire-audio: share the sound of programs with a screen'
+            'hunspell-en_us: check spelling in English; other languages have their own')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("$_pkgname::git+$url.git" 'runecord.desktop' 'runecord.svg')
