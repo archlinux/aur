@@ -1,7 +1,7 @@
 # Maintainer: SoftExpert <softexpert at gmail dot com>
 _pkgname=euro-office-lite
 pkgname=${_pkgname}-bin
-pkgver=0.18.15
+pkgver=0.18.18
 pkgrel=1
 pkgdesc='Lightweight desktop office suite built on Tauri v2 and Euro-Office editors. No cloud, no telemetry.'
 arch=(x86_64)
@@ -31,7 +31,7 @@ source_x86_64=(
 	"${pkgname}-${pkgver}.deb::https://github.com/delmarguillen/${_pkgname}/releases/download/v${pkgver}-alpha/Euro-Office-Lite_${pkgver}-alpha_amd64.deb"
 	"LICENSE::https://raw.githubusercontent.com/delmarguillen/euro-office-lite/refs/heads/main/LICENSE"
 )
-b2sums_x86_64=('df50b0b01cdcda96a89c6abb62f353b72247a18730b5793e4135a4ab15a9574354630750ab07aadc9a3055b1514ecf3150e3d4c130ccd8dea7dc039ee68f4fb4'
+b2sums_x86_64=('3ce4d61522f7741d897d5328f038508f1818af6de6037cb72bf4f30da4830334a613fc151c1e26427234f084a4d1318afb643069596bfa13faf8d127456b2327'
                '25ff89b638fae6a63641f5196157086bdcb76c6f1d4c49470551a3cfd131951d2b7c40c48a9380fa4569b725e43e57e85d48df4a56abf9a119ddcd1b11d2a897')
 
 prepare() {
