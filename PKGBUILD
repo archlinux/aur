@@ -1,9 +1,9 @@
 # Maintainer: Keith Raghubar <aur.archlinux.org.buckskin000@passmail.net>
 
 pkgname=sysforge
-pkgver=4.1.0
+pkgver=4.2.0
 pkgrel=1
-pkgdesc="AUR helper that builds and tracks packages tuned to your CPU with PGO, BOLT and LTO"
+pkgdesc="AUR helper that catches library breakage after every update and diagnoses graphics stack issues"
 arch=('any')
 url="https://github.com/KeithRaghubar/sysforge"
 license=('MIT')
@@ -48,7 +48,7 @@ backup=(
 validpgpkeys=('23774499080F9288FEFB49CE7AAE22E6E1B4B22C')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/sysforge-$pkgver.tar.gz.asc")
-sha256sums=('258c3281eea17a792e953562565775c99889050dbacaa887f1c3123983d0a337'
+sha256sums=('9aea4d394585d894ed6bc36d9ddf610b8d9b16f15e4aaca1d5f29c41d0f64fd3'
             'SKIP')
 
 build() {
@@ -116,6 +116,8 @@ package() {
         "$pkgdir/usr/share/libalpm/hooks/sysforge-buildstate.hook"
     install -Dm644 etc/pacman.d/hooks/sysforge-artifacts.hook \
         "$pkgdir/usr/share/libalpm/hooks/sysforge-artifacts.hook"
+    install -Dm644 etc/pacman.d/hooks/sysforge-linkage.hook \
+        "$pkgdir/usr/share/libalpm/hooks/sysforge-linkage.hook"
     install -Dm755 tools/pacman-hook-helper.sh \
         "$pkgdir/usr/lib/sysforge/pacman-hook-helper.sh"
 }
