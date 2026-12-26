@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A lightweight SSH launcher and terminal for your desktop"
 
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ options=('!strip')
 
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
-sha256sums=('a7925aaf53387db35e7524cd3508278abfb9ff96b59e5816aeb7f2faf311d47d')
-sha256sums_x86_64=('36fa8e9c7917b2822ed3f4cc6c5821e9d050603520d35a955fa2708cd733c188')
+sha256sums=('fc744bff17fbfd04a017b27dfd6621960e7c2e131c4bacda0a13c4d05edeaae7')
+sha256sums_x86_64=('4866136422f8d8f981ab73c0c0cd835d441faeaceaaa48658830fdd2e5c1b13f')
 
 noextract=("${source_x86_64[@]%%::*}")
 
