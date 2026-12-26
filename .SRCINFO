@@ -1,6 +1,6 @@
 pkgbase = spotvoreny-bin
 	pkgdesc = Ukrainian desktop client for Spotify with Soloist and librespot
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/xxanqw/spotvoreny
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = spotvoreny-bin
 	optdepends = noto-fonts-emoji: emoji in artist biographies
 	optdepends = ffmpeg: Spotify Canvas video loops in Now Playing
 	optdepends = pipewire-audio: live Soloist visualizer in the player bar
-	provides = spotvoreny=0.1.5
+	provides = spotvoreny=0.1.6
 	conflicts = spotvoreny
 	options = !strip
 	options = !debug
-	source = https://github.com/xxanqw/spotvoreny/releases/download/v0.1.5/spotvoreny-0.1.5-x86_64.tar.gz
-	sha256sums = b600c8edce793fa43ade0edc4c2e380ffb4d346f61e0502c83eecd950f4a21bb
+	source = https://github.com/xxanqw/spotvoreny/releases/download/v0.1.6/spotvoreny-0.1.6-x86_64.tar.gz
+	sha256sums = 8d4e98a31e2d064fe30fb44bf2932d7f1bdc6d406aec4e2e99f44b32edc4d248
 
 pkgname = spotvoreny-bin
