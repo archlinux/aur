@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=toggl-cli
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Unofficial CLI for Toggl Track written in Rust, using the v9 API.'
 arch=(i686 x86_64)
@@ -12,7 +12,7 @@ makedepends=(cargo)
 options=('!lto')
 conflicts=("${pkgname}-bin")
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
-sha512sums=('1aac67911d0ba8ddaa4b77434833a2b42fb5ba44c933d07f466b4d75e87e40271d86e0a65b35688192f2809fad360f6a91c9e53c7d9cbc78918917e0d6100a1d')
+sha512sums=('77f071b35d8fa74960267681361eb13c5a7cde5996140cafaa56913d8294fae1098fb53732f43d4475576024c352a4e64f7db88f824534572b14c89369ad0a6c')
 
 prepare() {
   cd $pkgname-$pkgver
