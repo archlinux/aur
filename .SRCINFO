@@ -1,14 +1,16 @@
 pkgbase = python-pytest-csv
 	pkgdesc = CSV output for pytest.
-	pkgver = 3.0.0
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/nicoulaj/pytest-csv
 	arch = any
-	license = GPL
-	makedepends = python
-	makedepends = python-setuptools
-	source = https://files.pythonhosted.org/packages/source/p/pytest-csv/pytest-csv-3.0.0.tar.gz
-	sha512sums = d7aaeaf25bbdeaa204d67f735556b99283d033d0ac2c4283d1a63df518b2db2a359178a3d0f5a9926431a776ffe0848bee42fbb7318f18170bf042abe3d64af3
+	license = GPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python>=3.11
+	depends = python-pytest
+	source = https://files.pythonhosted.org/packages/source/p/pytest-csv/pytest_csv-4.0.0.tar.gz
+	sha512sums = d88363e1c4d4ea2656d8b0b1b435c9bb1872615dbc6d14e141f87e2f08068d9eda78c7e62fc057d021d3f89ce6eea3349a03bdf1399b17b3484dbf64d8cdde76
 
 pkgname = python-pytest-csv
-

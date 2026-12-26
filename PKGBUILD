@@ -2,17 +2,23 @@
 
 _pkgname='pytest-csv'
 pkgname=("python-${_pkgname}")
-pkgver=3.0.0
+pkgver=4.0.0
 pkgrel=1
 arch=('any')
-license=('GPL')
+license=('GPL-3.0-or-later')
 pkgdesc='CSV output for pytest.'
 url='https://github.com/nicoulaj/pytest-csv'
-makedepends=('python' 'python-setuptools')
-source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha512sums=('d7aaeaf25bbdeaa204d67f735556b99283d033d0ac2c4283d1a63df518b2db2a359178a3d0f5a9926431a776ffe0848bee42fbb7318f18170bf042abe3d64af3')
+depends=('python>=3.11' 'python-pytest')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname/-/_}-${pkgver}.tar.gz")
+sha512sums=('d88363e1c4d4ea2656d8b0b1b435c9bb1872615dbc6d14e141f87e2f08068d9eda78c7e62fc057d021d3f89ce6eea3349a03bdf1399b17b3484dbf64d8cdde76')
+
+build() {
+  cd ${_pkgname/-/_}-${pkgver}
+  python -m build --wheel --no-isolation
+}
 
 package() {
-  cd ${_pkgname}-${pkgver}
-  python setup.py install --root="$pkgdir" --optimize=1
+  cd ${_pkgname/-/_}-${pkgver}
+  python -m installer --destdir="${pkgdir}" dist/*.whl
 }
