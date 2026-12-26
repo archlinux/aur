@@ -1,6 +1,6 @@
 pkgbase = nenya
-	pkgdesc = Nenya lightweight, highly secure AI API Gateway/Proxy written in Go
-	pkgver = 0.22.1
+	pkgdesc = Nenya is a lightweight, highly secure AI API Gateway/Proxy written in Go. Transparent middleware between AI coding clients and upstream LLM providers.
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/gumieri/nenya
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = nenya
 	conflicts = nenya-bin
 	conflicts = nenya-git
 	options = !strip
-	source = https://github.com/gumieri/nenya/releases/download/v0.22.1/nenya-0.22.1.tar.gz
-	sha256sums = 65415f780c6c13d3cc6b2b0a6e2915429cde63ce5aaa7f8a5bd10cf337b70325
+	source = https://github.com/gumieri/nenya/releases/download/v0.23.0/nenya-0.23.0.tar.gz
+	sha256sums = f47f706c1c1d3b55ac01eb498e53404090734c7172e2f08354395db75e827849
 
 pkgname = nenya
