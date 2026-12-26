@@ -1,8 +1,8 @@
 pkgbase = pittore-studio-git
 	pkgdesc = Layer-based photo editor for Linux (git)
-	pkgver = 0.1.6.r1.gc97f85d
+	pkgver = 0.1.7.r53.g6de5fcd
 	pkgrel = 1
-	url = https://github.com/Event-Horizon-desktop-environment/pittore-studio
+	url = https://github.com/ryzendew/pittore-studio
 	arch = x86_64
 	license = MIT
 	makedepends = cuda
@@ -28,7 +28,7 @@ pkgbase = pittore-studio-git
 	provides = pittore-studio
 	conflicts = pittore-studio
 	options = !lto
-	source = pittore-studio-git::git+https://github.com/Event-Horizon-desktop-environment/pittore-studio.git
+	source = pittore-studio-git::git+https://github.com/ryzendew/pittore-studio.git
 	sha256sums = SKIP
 
 pkgname = pittore-studio-git

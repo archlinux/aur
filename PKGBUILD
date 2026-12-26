@@ -4,11 +4,11 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=pittore-studio-git
-pkgver=0.1.6.r1.gc97f85d
+pkgver=0.1.7.r53.g6de5fcd
 pkgrel=1
 pkgdesc="Layer-based photo editor for Linux (git)"
 arch=('x86_64')
-url="https://github.com/Event-Horizon-desktop-environment/pittore-studio"
+url="https://github.com/ryzendew/pittore-studio"
 license=('MIT')
 # Same build as pittore-studio, see that package for the lists and the flags.
 depends=('fontconfig' 'freetype2' 'harfbuzz' 'lcms2' 'libjpeg-turbo' 'libtiff'
@@ -25,10 +25,10 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$pkgname"
-  # --tags: upstream's release tags are lightweight, so a plain describe finds
-  # nothing. --match keeps the rolling and latest tags from swallowing it.
-  git describe --long --tags --abbrev=7 --match 'v[0-9]*' \
-    | sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g'
+  # the repository has no tags, so the version comes from meson.build
+  printf '%s.r%s.g%s' \
+    "$(sed -n "s/^ *version *: *'\([^']*\)'.*/\1/p" meson.build | head -n1)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
