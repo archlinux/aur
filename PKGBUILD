@@ -2,20 +2,22 @@
 
 pkgname=intel-media-stack-legacy-bin
 pkgver=24.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Tools and libraries for developing media solutions on Intel products (legacy platforms, pre-compiled binaries)'
 arch=('x86_64')
 url='https://github.com/intel/vpl-gpu-rt/'
 license=('MIT')
 depends=(
-    'gcc-libs'
     'glibc'
     'libdrm'
+    'libgcc'
     'libgl'
+    'libstdc++'
     'libx11'
     'libxcb'
     'libxext'
-    'libxfixes')
+    'libxfixes'
+    'sh')
 makedepends=(
     'chrpath'
     'lsb-release')
@@ -34,7 +36,7 @@ provides=(
     'vpl-gpu-rt'
     'vpl-runtime')
 conflicts=('intel-media-stack-bin')
-options=('!strip' '!emptydirs')
+options=('!debug' '!emptydirs' '!strip')
 install=intel-media-stack-bin.install
 source=("${pkgname/-legacy/}-${pkgver}.tar.gz"::"https://github.com/intel/vpl-gpu-rt/releases/download/intel-onevpl-${pkgver}/MediaStack.tar.gz"
         '010-intel-media-stack-bin-fix-install.patch'
