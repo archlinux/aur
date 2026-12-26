@@ -1,7 +1,7 @@
 # Maintainer: Monjaris <200353384+Monjaris@users.noreply.github.com>
 pkgname=low-level-tweaks-git
-pkgver=0.1.0.r3.g7e2d9d6
-pkgrel=3
+pkgver=0.1.0.r4.gd90691d
+pkgrel=1
 pkgdesc='A staged, recoverable Qt application for Linux boot configuration'
 arch=('any')
 url='https://github.com/monjaris/LLTweaks'
@@ -28,6 +28,7 @@ package() {
   install -d "$app_dir" "$pkgdir/usr/bin"
   cp -a "$srcdir/$pkgname/src/lltweaks" "$app_dir/"
   install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/$pkgname/src/lltweaks/resources/low-level-tweaks.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/low-level-tweaks.svg"
 
   cat > "$pkgdir/usr/bin/low-level-tweaks" <<'LAUNCHER'
 #!/bin/sh
@@ -42,6 +43,7 @@ Type=Application
 Name=Low-Level Tweaks
 Comment=Manage Linux boot settings with staged changes
 Exec=low-level-tweaks
+Icon=low-level-tweaks
 Terminal=false
 Categories=System;Settings;
 Keywords=boot;bootloader;EFI;GRUB;Plymouth;settings;
