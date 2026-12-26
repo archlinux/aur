@@ -3,7 +3,7 @@
 pkgbase=computer-use-linux
 pkgname=('computer-use-linux' 'gnome-shell-extension-computer-use-linux')
 pkgver=0.7.73
-pkgrel=1
+pkgrel=2
 pkgdesc="Control a real Linux desktop from any MCP host (AT-SPI, portals, multi-compositor window targeting)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/agent-sh/computer-use-linux"
@@ -57,7 +57,7 @@ check() {
 }
 
 package_computer-use-linux() {
-    depends=('at-spi2-core' 'gcc-libs' 'glibc')
+    depends=('at-spi2-core' 'libgcc' 'glibc')
     optdepends=(
         'fontconfig: text in the on-screen indicator'
         'gnome-screenshot: screenshot fallback for background sessions'
