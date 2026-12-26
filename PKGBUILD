@@ -4,7 +4,7 @@
 
 _pkgname=nub
 pkgname="${_pkgname}-bin"
-pkgver=0.11.8
+pkgver=0.11.9
 pkgrel=1
 pkgdesc='The fast all-in-one Node.js toolkit'
 license=('MIT')
@@ -17,8 +17,8 @@ source=("LICENSE::https://raw.githubusercontent.com/nubjs/nub/refs/tags/v${pkgve
 source_x86_64=("${_pkgname}-${pkgver}-${arch[0]}.tar.xz::https://github.com/nubjs/nub/releases/download/v${pkgver}/nub-linux-x64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-${arch[1]}.tar.xz::https://github.com/nubjs/nub/releases/download/v${pkgver}/nub-linux-arm64.tar.gz")
 sha256sums=('950fffd5e5c4c4be9e44ccf80bcf5147b25afc19bfef2f53a1e87facb1144b66')
-sha256sums_x86_64=('4ae5eac4c384e63738f97388061fb84064aff60ead80833e285a5fd7cfade557')
-sha256sums_aarch64=('03702260b8eb2f99bf651c7fda3e079900328aa3ca442ede2145ab7c299866ce')
+sha256sums_x86_64=('51135080167c0bff85b155d97051cf6e1c60882401d24bbfb20f323c28824dfa')
+sha256sums_aarch64=('435d8b9ee555e6486456239ed4f12f0f328353e8b5596ea0b30b924764d14ea1')
 
 
 package() {
