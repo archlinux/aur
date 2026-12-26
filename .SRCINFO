@@ -1,15 +1,16 @@
 pkgbase = uni-algo
 	pkgdesc = Unicode Algorithms Implementation for C/C++
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/uni-algo/uni-algo
 	arch = x86_64
 	license = Unlicense OR MIT
 	makedepends = cmake
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	source = uni-algo-1.2.0::git+https://github.com/uni-algo/uni-algo.git#tag=56710d1297be7db7bbac6d577aedc87ee686334b?signed
 	validpgpkeys = 5AEDD63DC46F1A7DFC48BA8652A277DA1DBC00DE
-	b2sums = SKIP
+	b2sums = 0a9950f30dfeaefed440faa284a413ca75eb961ddd8cb3c262b63c9f3b84d4eedd95c329992f3024ca8f7deabb56c326dd53ce7c6e6eb8c1a68e7e570842487a
 
 pkgname = uni-algo
