@@ -1,11 +1,12 @@
 pkgbase = roslyn-ls
 	pkgdesc = Language server behind C# Dev Kit for Visual Studio Code
 	pkgver = 11.10.7
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/dotnet/roslyn/tree/main/src/LanguageServer
 	arch = x86_64
 	license = MIT
 	makedepends = jq
+	makedepends = dotnet-runtime-11.0
 	makedepends = dotnet-targeting-pack-10.0
 	depends = libgcc
 	depends = libstdc++

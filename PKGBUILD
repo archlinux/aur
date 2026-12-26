@@ -6,14 +6,13 @@ _dotnet_sdk_version=11.0
 _dotnet_runtime_version=10.0
 pkgname=roslyn-ls
 pkgver=11.10.7
-pkgrel=2
+pkgrel=3
 pkgdesc="Language server behind C# Dev Kit for Visual Studio Code"
 arch=(x86_64)
 url=https://github.com/dotnet/roslyn/tree/main/src/LanguageServer
 license=(MIT)
-# Require CLI command `dotnet run-api`, available since dotnet sdk 10.
 depends=(libgcc libstdc++ glibc "dotnet-sdk-$_dotnet_sdk_version" "dotnet-runtime-$_dotnet_runtime_version")
-makedepends=(jq "dotnet-targeting-pack-$_dotnet_runtime_version")
+makedepends=(jq "dotnet-runtime-$_dotnet_sdk_version" "dotnet-targeting-pack-$_dotnet_runtime_version")
 source=("roslyn-VSCode-CSharp-$pkgver.tar.gz::https://github.com/dotnet/roslyn/archive/refs/tags/VSCode-CSharp-$pkgver.tar.gz"
         "versions.targets"
         # It is in where the Assembly is, and not writable by normal user.
