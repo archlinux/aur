@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=rustchrome-bin
-pkgver=0.2.5
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Small, privacy-first browser in Rust using GTK3 and WebKitGTK (precompiled binary)"
 url="https://github.com/RustChrome/RustChrome"
@@ -14,7 +14,7 @@ options=("!strip" "!debug")
 license=("MIT")
 
 source=("rustchrome-${pkgver}-x86_64-linux.tar.gz::https://github.com/RustChrome/RustChrome/releases/download/v${pkgver//_/-}/rustchrome-${pkgver//_/-}-x86_64-linux.tar.gz")
-sha256sums=('2eb3520dc68c5b5654c608e4940b362d9c0909833b273acd5fbf6c425c92e0c8')
+sha256sums=('895ea233dfc7a45ed7f77ba9790a6631c67b066091edb5d83d6f00608f4a713f')
 
 package() {
   cd "${srcdir}/rustchrome-${pkgver//_/-}-x86_64-linux"
