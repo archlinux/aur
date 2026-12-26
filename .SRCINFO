@@ -1,6 +1,6 @@
 pkgbase = openxlsx
 	pkgdesc = A C++ library for reading, writing, creating and modifying Microsoft Excel (.xlsx) files
-	pkgver = 0.5.1
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/troldal/OpenXLSX
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = openxlsx
 	depends = libgcc
 	depends = libzip
 	depends = pugixml
-	source = https://github.com/troldal/OpenXLSX/archive/v0.5.1.tar.gz
-	sha256sums = ad31b3774772c163472ec016020df66743879cbe3eaac770be3e198d950286b9
+	source = https://codeberg.org/lars_uffmann/OpenXLSX/archive/v0.5.3.tar.gz
+	sha256sums = 6ce19123c66e47b7000386e5d8c4db877c6a6556f31596c496a99311ae42b5ef
 
 pkgname = openxlsx
