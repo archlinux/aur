@@ -5,12 +5,12 @@
 
 pkgname=chaiscript
 pkgver=6.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Embedded Scripting Language Designed for C++"
 arch=("x86_64")
 url="https://chaiscript.com"
 license=("BSD-3-Clause")
-depends=("gcc-libs")
+depends=("libgcc" "libstdc++")
 makedepends=("cmake")
 optdepends=("readline: command history support")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Chaiscript/Chaiscript/archive/v${pkgver}.tar.gz")
@@ -23,6 +23,7 @@ build() {
     -D CMAKE_BUILD_TYPE:STRING="Release" \
     -D CMAKE_CXX_FLAGS_RELEASE:STRING="-DNDEBUG" \
     -D CMAKE_INSTALL_PREFIX:PATH="/usr/" \
+    -D CMAKE_POLICY_VERSION_MINIMUM:STRING="3.5" \
     -Wno-dev
 
   cmake --build "build/"
