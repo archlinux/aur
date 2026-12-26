@@ -1,6 +1,6 @@
 pkgbase = vv
 	pkgdesc = Universal data/genomic file viewer (Parquet, Arrow, HDF5, BAM, VCF, BED, …)
-	pkgver = 1.40.0
+	pkgver = 1.40.1
 	pkgrel = 1
 	url = https://github.com/balwierz/vv
 	arch = x86_64
@@ -24,8 +24,8 @@ pkgbase = vv
 	makedepends = kcoreaddons
 	makedepends = kfilemetadata
 	makedepends = kparts
-	source = vv-1.40.0.tar.gz::https://github.com/balwierz/vv/archive/refs/tags/v1.40.0.tar.gz
-	sha256sums = cec5df6bf736c6d6c875d04139c0598834f62311bbf3828572c0933fe9a4ecf5
+	source = vv-1.40.1.tar.gz::https://github.com/balwierz/vv/archive/refs/tags/v1.40.1.tar.gz
+	sha256sums = fc6a5ef5e0085c687210f59f9d9ce1152dd1029edd946f4aa7285ab6dfa1c21c
 
 pkgname = vv
 	pkgdesc = Universal data/genomic file viewer — CLI + ncurses TUI
