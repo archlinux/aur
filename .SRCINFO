@@ -1,0 +1,32 @@
+pkgbase = torcp-bin
+	pkgdesc = Control panel for the Tor client: bridges, relays, circuits and exit proxies (release binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/auf-gg/torcp
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = tor
+	depends = wayland
+	optdepends = obfs4proxy: obfs4 bridges
+	optdepends = snowflake-pt-client: snowflake bridges
+	optdepends = xdg-utils: open folders and links
+	provides = torcp=0.1.0
+	conflicts = torcp
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/auf-gg/torcp/releases/download/v0.1.0/torcp-0.1.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 4e80d1be5bfcc9cb1c1b9e0210646cdc002c34564a144cd194b0087f9dfc57e5
+	source_aarch64 = https://github.com/auf-gg/torcp/releases/download/v0.1.0/torcp-0.1.0-aarch64-linux.tar.gz
+	sha256sums_aarch64 = e67819c20d59babf61a53eb4c830ec0c76029677cc829ca034104daa76e49b53
+
+pkgname = torcp-bin
