@@ -1,6 +1,6 @@
 pkgbase = tutabridge-desktop-bin
 	pkgdesc = Local IMAP/SMTP bridge for Tuta encrypted email (prebuilt desktop app)
-	pkgver = 0.2.0rc5
+	pkgver = 0.2.0rc6
 	pkgrel = 1
 	url = https://github.com/spartanz51/tutabridge
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = tutabridge-desktop-bin
 	optdepends = kwallet: alternative Secret Service provider
 	provides = tutabridge-desktop
 	conflicts = tutabridge-desktop
-	noextract = TutaBridge-0.2.0rc5.deb
+	noextract = TutaBridge-0.2.0rc6.deb
 	options = !debug
-	source = TutaBridge-0.2.0rc5.deb::https://github.com/spartanz51/tutabridge/releases/download/v0.2.0-rc.5/TutaBridge-Linux.deb
-	source = LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.5/LICENSE
-	sha256sums = e0b78e14ca9929b8ef483af5a60b9d4798723eecf7057ad59abab37f52327328
+	source = TutaBridge-0.2.0rc6.deb::https://github.com/spartanz51/tutabridge/releases/download/v0.2.0-rc.6/TutaBridge-Linux.deb
+	source = LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.6/LICENSE
+	sha256sums = 5a4b12264d84b4d46c1f12b89d660d24646a684d511815a72a3bce33ed0ceb75
 	sha256sums = 947215ddc328843b76022d5b77e1ca3b1152301778d33e24491e5064e92fc6cf
 
 pkgname = tutabridge-desktop-bin
