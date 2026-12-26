@@ -1,0 +1,154 @@
+diff --git a/libfprint-driver/goodix_chicago.c b/libfprint-driver/goodix_chicago.c
+index 0a2a3e7f..9816d74a 100644
+--- a/libfprint-driver/goodix_chicago.c
++++ b/libfprint-driver/goodix_chicago.c
+@@ -17,7 +17,6 @@ struct _GoodixChicago {
+   gboolean bound, background_valid;
+   guint16 background[GOODIX_CHICAGO_PIXELS];
+   GBytes *calibration;
+-  GoodixChicagoPreprocessor *preprocessor;
+   GoodixChicagoEnrollment *enrollment;
+   GoodixChicagoRuntimeProbe *deferred;
+   GoodixChicagoEngineEnrollmentPolicy policy;
+@@ -49,8 +48,6 @@ void goodix_chicago_clear_binding (GoodixChicago *c)
+   if (!c) return;
+   c->bound = c->background_valid = FALSE;
+   c->generation = 0;
+-  goodix_chicago_preprocessor_free (c->preprocessor);
+-  c->preprocessor = NULL;
+   clear_bytes (&c->calibration);
+   OPENSSL_cleanse (c->sensor_id, sizeof c->sensor_id);
+   OPENSSL_cleanse (c->otp_digest, sizeof c->otp_digest);
+@@ -116,8 +113,6 @@ gboolean goodix_chicago_native_background (GoodixChicago *c, const guint16 *back
+       invalid (error, "Chicago background changed within one generation");
+   c->calibration = goodix_chicago_calibration_generate (background);
+   if (!c->calibration) return invalid (error, "Chicago calibration generation failed");
+-  c->preprocessor = goodix_chicago_preprocessor_new (c->calibration, background, error);
+-  if (!c->preprocessor) { clear_bytes (&c->calibration); return FALSE; }
+   memcpy (c->background, background, sizeof c->background);
+   c->background_valid = TRUE;
+   return TRUE;
+@@ -132,13 +127,17 @@ gboolean goodix_chicago_native_preprocess (GoodixChicago *c, const guint16 *raw,
+     return invalid (error, "Chicago capture requires current sensor and no-finger background");
+   for (gsize i = 0; i < count; i++)
+     if (raw[i] > 4095) return invalid (error, "Chicago frame exceeds 12 bits");
+-  /* Enrollment retains temporal state. Independent probes get fresh state,
+-   * matching upstream CH0: gallery iteration never preprocesses twice. */
+-  GoodixChicagoPreprocessor *p = c->enrollment ? c->preprocessor :
++  /* Without a persistent on-disk calibration plane (temporal_sample_count=0,
++   * unity gain 0x2000), retaining temporal preprocessor state during enrollment
++   * bakes early finger ridges into normalized_gain (unsmoothed for count<=3)
++   * and corrupts subtemplates 1..N relative to fresh verification probes.
++   * Use a fresh preprocessor initialized from the session background for both
++   * enrollment and verification so gallery and probe share the same space. */
++  GoodixChicagoPreprocessor *p =
+     goodix_chicago_preprocessor_new (c->calibration, c->background, error);
+   if (!p) return FALSE;
+   sample->probe = goodix_chicago_runtime_prepare_probe (p, raw, &reject, error);
+-  if (p != c->preprocessor) goodix_chicago_preprocessor_free (p);
++  goodix_chicago_preprocessor_free (p);
+   if (!sample->probe)
+     {
+       if (error && *error) return FALSE;
+diff --git a/libfprint-driver/tests/test_goodix_chicago.c b/libfprint-driver/tests/test_goodix_chicago.c
+index e91ad8be..8a86016f 100644
+--- a/libfprint-driver/tests/test_goodix_chicago.c
++++ b/libfprint-driver/tests/test_goodix_chicago.c
+@@ -3,6 +3,7 @@
+  */
+ #include "../goodix_chicago.h"
+ #include "../goodix_fpimage_device.h"
++#include <math.h>
+ #include <string.h>
+ #ifdef GOODIX_CHICAGO_STORAGE_TEST
+ #include "file_storage.h"
+@@ -71,6 +72,59 @@ static void test_serialization (void)
+   g_clear_error (&error);
+   goodix_chicago_free (c);
+ }
++static void fill_synthetic_ridge_frame (guint16 raw[GOODIX_CHICAGO_PIXELS], double dx, double dy)
++{
++  for (guint y = 0; y < 64u; y++)
++    for (guint x = 0; x < 80u; x++)
++      {
++        double rx = (double) x + dx - 38.0;
++        double ry = ((double) y + dy - 30.0) * 1.15;
++        double r = sqrt (rx * rx + ry * ry);
++        double theta = atan2 (ry, rx);
++        double phase = 0.85 * r + 0.4 * sin (2.0 * theta) + 0.15 * rx;
++        double val = 1550.0 + 380.0 * sin (phase);
++        if (val < 200.0) val = 200.0;
++        if (val > 2350.0) val = 2350.0;
++        raw[y * 80u + x] = (guint16) val;
++      }
++}
++static void test_enroll_fresh_preprocess_no_temporal_drift (void)
++{
++  GoodixChicago *c = goodix_chicago_new ();
++  guint8 otp[64];
++  guint16 background[GOODIX_CHICAGO_PIXELS];
++  guint16 raw0[GOODIX_CHICAGO_PIXELS];
++  guint16 raw1[GOODIX_CHICAGO_PIXELS];
++  GoodixChicagoSample s0, s1_enroll, s1_verify;
++  GError *error = NULL;
++  for (guint i = 0; i < 64u; i++) otp[i] = (guint8) (i + 1u);
++  for (guint i = 0; i < GOODIX_CHICAGO_PIXELS; i++) background[i] = 2400u;
++  g_assert_true (goodix_chicago_bind_preflight (c, otp, sizeof otp, 1u, &error));
++  g_assert_true (goodix_chicago_native_background (c, background, G_N_ELEMENTS (background), 80u, 64u, 1u, &error));
++  g_assert_no_error (error);
++  fill_synthetic_ridge_frame (raw0, 0.0, 0.0);
++  fill_synthetic_ridge_frame (raw1, 1.5, 1.0);
++  g_assert_true (goodix_chicago_enroll_start (c, &error));
++  g_assert_true (goodix_chicago_native_preprocess (c, raw0, G_N_ELEMENTS (raw0), 1u, &s0, &error));
++  g_assert_nonnull (s0.probe);
++  g_assert_true (goodix_chicago_native_preprocess (c, raw1, G_N_ELEMENTS (raw1), 1u, &s1_enroll, &error));
++  g_assert_nonnull (s1_enroll.probe);
++  goodix_chicago_enroll_clear (c);
++  g_assert_true (goodix_chicago_native_preprocess (c, raw1, G_N_ELEMENTS (raw1), 1u, &s1_verify, &error));
++  g_assert_nonnull (s1_verify.probe);
++  const GoodixChicagoSubtemplateView *ve = goodix_chicago_runtime_probe_get_view (s1_enroll.probe);
++  const GoodixChicagoSubtemplateView *vv = goodix_chicago_runtime_probe_get_view (s1_verify.probe);
++  g_assert_cmpint (s1_enroll.quality, ==, s1_verify.quality);
++  g_assert_cmpint (s1_enroll.coverage, ==, s1_verify.coverage);
++  g_assert_cmpuint (ve->record_count, ==, vv->record_count);
++  g_assert_cmpuint (ve->record_count, >, 0u);
++  g_assert_cmpmem (ve->records, ve->record_count * sizeof (*ve->records),
++                   vv->records, vv->record_count * sizeof (*vv->records));
++  goodix_chicago_sample_clear (&s0);
++  goodix_chicago_sample_clear (&s1_enroll);
++  goodix_chicago_sample_clear (&s1_verify);
++  goodix_chicago_free (c);
++}
+ static void test_boundaries (void)
+ {
+   GoodixChicago *c = goodix_chicago_new ();
+@@ -251,6 +305,7 @@ int main (int argc, char **argv)
+ {
+   g_test_init (&argc, &argv, NULL);
+   g_test_add_func ("/chicago/serialization", test_serialization);
++  g_test_add_func ("/chicago/enroll-fresh-preprocess-no-temporal-drift", test_enroll_fresh_preprocess_no_temporal_drift);
+   g_test_add_func ("/chicago/boundaries", test_boundaries);
+   g_test_add_func ("/chicago/corruption-legacy", test_corruption);
+   g_test_add_func ("/chicago/envelope-negative", test_envelope_negative);
+diff --git a/production/source-files.sha256 b/production/source-files.sha256
+index fa2eda63..dd5273aa 100644
+--- a/production/source-files.sha256
++++ b/production/source-files.sha256
+@@ -4,7 +4,7 @@ b7efd6b022419fa10931a4580507056512302eb401764e7730cf1af142f68b05  libfprint-driv
+ f07f7d3c68fe441d4c62130899494f1f7d00f72f53cce6d2d88d1ad1e7db52c4  libfprint-driver/goodix_action_binding.h
+ e68817e5e9af5d10aec1bce0e4d84ffca5deeb9d57b09ad14495dbb76f571d21  libfprint-driver/goodix_bb010002.c
+ 9ad5a23c9e7ef65108e3ae49c610c3d3c8662abf79c2404a3094227e7797a756  libfprint-driver/goodix_bb010002.h
+-501066f372cfa9454a7616bcd18e35a4e7dc5098ad68df9183b7133911a2548f  libfprint-driver/goodix_chicago.c
++eede8290a3a4b00c27de059ce15cdbab29de76ba1ff1653b227be3c9bbe3d715  libfprint-driver/goodix_chicago.c
+ fba43fffa5284334c8611b46f0bc62081631c02d6b82bbe8d1d790a3de3d3e81  libfprint-driver/goodix_chicago.h
+ 478846e32ed1776b48868ca122302235da3b71f3d0256f83328845aa57123a9e  libfprint-driver/goodix_config90.c
+ b728ff576eb71fa34b3670344cd51b0612d08e326efcc3480f7a0cf5c0ac1a22  libfprint-driver/goodix_config90.h
+@@ -68,7 +68,7 @@ c59835d9c37b69cb36dd71410ca43b29b4f8187f283b6dc4971cbd1977229d72  libfprint-driv
+ 790b6d45cada4c4b1c431ee1bf3f3c0cc516656c7c6848ef2e89cf23bff83959  libfprint-driver/goodix_u16_to_fpimage.h
+ 3f9d2e079e3b9652efe711b4c528020441af57b491a3d1acecbeffafe8ac6805  libfprint-driver/goodix_usb_router.c
+ e1d3d9cc05eda6cbedd04ea8bb8fa81926649abdf036b1f5f096ca073a1d1c8a  libfprint-driver/goodix_usb_router.h
+-4beb0284cfaae5de2c7d4ed2ca0e65def36b83b4ac1c2e8355330f08eba5584e  libfprint-driver/tests/test_goodix_chicago.c
++23420507f9a4818d55bacee56a082b15a7e420572e353541686024f1e70cebb6  libfprint-driver/tests/test_goodix_chicago.c
+ d03cdcb0684a94c9d17b672d50105ceef62b03214d3e6720e99503b3d8915532  production/build-chicago-native.py
+ 87126cb54972d82cf13b29b7bf5e45bd3bb8d0b65306177535123f111483e9a0  production/chicago-native/chicago/goodix-chicago-bir.c
+ aac1994193f0b9b010f2002fe5078721287a8dbef32ca05416144a2dcc589179  production/chicago-native/chicago/goodix-chicago-bir.h

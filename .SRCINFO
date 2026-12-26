@@ -1,0 +1,38 @@
+pkgbase = libfprint-goodix-5125
+	pkgdesc = libfprint with the Goodix USB 27c6:5125 driver (Huawei MateBook / Honor MagicBook, firmware APP12508/APP12509)
+	pkgver = 1.94.100.r4bc1f30
+	pkgrel = 1
+	url = https://github.com/sorguido/goodix-27c6-5125
+	install = libfprint-goodix-5125.install
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	license = GPL-2.0-or-later
+	makedepends = gcc
+	makedepends = git
+	makedepends = meson
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = python
+	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = libgudev
+	depends = libgusb
+	depends = openssl
+	depends = pixman
+	optdepends = fprintd: fingerprint enrollment and PAM authentication
+	provides = libfprint=1.94.100
+	provides = libfprint-2.so=2-64
+	conflicts = libfprint
+	options = !lto
+	options = !debug
+	source = goodix-27c6-5125::git+https://github.com/sorguido/goodix-27c6-5125.git#commit=4bc1f308071768b4f8045e58b4d12937bfa8ada2
+	source = pr-62-enrollment-lifecycle.patch
+	source = pr-61-fresh-preprocessor.patch
+	source = goodix-5125-release-recovery.patch
+	sha256sums = SKIP
+	sha256sums = d678d785e598afdffdc81c796ca3a8f06a64a6de2490c70b233851b255118861
+	sha256sums = 0e57ed9a463b70abc274849957f4c4a01b395ce7eb16416b670adee944f78898
+	sha256sums = a0518b77d41ec321507c74aad1bdd9ee498140503c0001efeaf64eb87d46fca3
+
+pkgname = libfprint-goodix-5125

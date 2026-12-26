@@ -1,0 +1,2477 @@
+diff --git a/README.md b/README.md
+index aaccc5fbaec6ba774a040feb4b06537fb2725e8c..6112525bc879b1624470eebee2a3b5cf2bfda626 100644
+--- a/README.md
++++ b/README.md
+@@ -69,7 +69,8 @@ a pinned historical release rather than the current `main` branch.
+ 
+ The first fingerprint action initializes the reader by itself. New enrollments
+ follow the current native twelve-stage policy; repositioning prompts may require
+-additional physical touches.
++additional physical touches. Keep your finger off the reader for 2–3 seconds
++when starting enrollment; touching too early aborts the attempt for a clean retry.
+ 
+ Manage enrolled fingers through KDE's fingerprint settings. At Plasma Login,
+ a nonempty password uses ordinary password login immediately. Submitting an
+diff --git a/libfprint-driver/goodix_enrollment_post_tls_events.c b/libfprint-driver/goodix_enrollment_post_tls_events.c
+index a4a7ba33f20f8b5f70e57ad99dbd7ef8633fa4ed..91b8f40fbb10b44a667eb5228478d8134912c435 100644
+--- a/libfprint-driver/goodix_enrollment_post_tls_events.c
++++ b/libfprint-driver/goodix_enrollment_post_tls_events.c
+@@ -12,6 +12,7 @@ typedef enum
+   GOODIX_ENROLLMENT_POST_TLS_ERROR_STATE,
+   GOODIX_ENROLLMENT_POST_TLS_ERROR_FRAME,
+   GOODIX_ENROLLMENT_POST_TLS_ERROR_EVENT,
++  GOODIX_ENROLLMENT_POST_TLS_ERROR_IRQ80_LIMIT,
+   GOODIX_ENROLLMENT_POST_TLS_ERROR_UNUSABLE_CONTACT,
+ } GoodixEnrollmentPostTlsError;
+ 
+@@ -62,6 +63,13 @@ goodix_enrollment_post_tls_events_error_is_unusable_contact (const GError *error
+                           GOODIX_ENROLLMENT_POST_TLS_ERROR_UNUSABLE_CONTACT);
+ }
+ 
++gboolean
++goodix_enrollment_post_tls_events_error_is_irq80_limit (const GError *error)
++{
++  return g_error_matches (error, GOODIX_ENROLLMENT_POST_TLS_ERROR,
++                          GOODIX_ENROLLMENT_POST_TLS_ERROR_IRQ80_LIMIT);
++}
++
+ static gboolean
+ events_fail (GoodixEnrollmentPostTlsEvents *events,
+              GoodixEnrollmentPostTlsError   code,
+@@ -479,7 +487,7 @@ goodix_enrollment_post_tls_events_handle_a0 (
+           g_message ("GOODIX_IRQ80 path=enrollment event=reject reason=limit count=%u contacts=%u",
+                      events->irq80_count,
+                      events->audit->lifecycle.plan.pipeline.protocol.observed_primary_stage_count);
+-          return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_EVENT,
++          return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_IRQ80_LIMIT,
+                               "Goodix enrollment IRQ0080 limit exceeded while waiting for IRQ2", error);
+         }
+       if (!goodix_enrollment_lifecycle_adapter_prepare_irq80_rearm (
+@@ -492,6 +500,8 @@ goodix_enrollment_post_tls_events_handle_a0 (
+       events->irq80_rearm = rearm;
+       events->irq80_rearm_event = GOODIX_ENROLLMENT_EVENT_COMMAND_32;
+       events->irq80_count++;
++      if (events->audit->lifecycle.plan.pipeline.protocol.observed_primary_stage_count == 0u)
++        events->audit->pre_contact_irq80_count++;
+       g_message ("GOODIX_IRQ80 path=enrollment event=rearm count=%u contacts=%u",
+                  events->irq80_count,
+                  events->audit->lifecycle.plan.pipeline.protocol.observed_primary_stage_count);
+diff --git a/libfprint-driver/goodix_enrollment_post_tls_events.h b/libfprint-driver/goodix_enrollment_post_tls_events.h
+index a389bffe26d59a5ea70878fb7f2b84ec9cfc9a1e..90bf567a40ca961325b23a0efe9ee54e478ac600 100644
+--- a/libfprint-driver/goodix_enrollment_post_tls_events.h
++++ b/libfprint-driver/goodix_enrollment_post_tls_events.h
+@@ -49,6 +49,7 @@ typedef struct
+   guint16 last_mismatch_observed_irq;
+   guint16 last_mismatch_observed_irq_flags;
+   guint retry_count;
++  guint pre_contact_irq80_count;
+   guint a0_frame_build_count;
+   guint submit_count;
+   gboolean failed;
+@@ -112,6 +113,8 @@ gboolean goodix_enrollment_post_tls_events_is_complete (
+ /* Typed terminal condition; this does not authorize a retry or next contact. */
+ gboolean goodix_enrollment_post_tls_events_error_is_unusable_contact (
+   const GError *error);
++gboolean goodix_enrollment_post_tls_events_error_is_irq80_limit (
++  const GError *error);
+ 
+ /* Kept separate from the exported production audit layout. Counts refer only
+  * to zero-mask transitions, not ordinary enrollment contacts. */
+diff --git a/libfprint-driver/goodix_fpi_usb_backend.c b/libfprint-driver/goodix_fpi_usb_backend.c
+index 83afdc925ba666b6d01ef2b383504ccdc3c64790..b166f3d9b8a737321c0620b9e1147653b9dc4503 100644
+--- a/libfprint-driver/goodix_fpi_usb_backend.c
++++ b/libfprint-driver/goodix_fpi_usb_backend.c
+@@ -58,6 +58,9 @@ maybe_notify_drained (GoodixFpiUsbBackend *backend)
+   if (!backend->terminal_fence || !backend_is_drained (backend) ||
+       backend->drain_notified)
+     return;
++  backend->pre_session_sync_active = FALSE;
++  backend->in_purpose = GOODIX_USB_RECEIVE_NONE;
++  backend->in_timeout_ms = 0;
+   backend->drain_notified = TRUE;
+   if (backend->drained_callback != NULL)
+     backend->drained_callback (backend, backend->drained_data);
+diff --git a/libfprint-driver/goodix_fpimage_device.c b/libfprint-driver/goodix_fpimage_device.c
+index 0525a6fd59ee52bfac6a7aab9968695668703cfe..dd7ce0b213275500d237b6cff01bfd4d5f1d86e1 100644
+--- a/libfprint-driver/goodix_fpimage_device.c
++++ b/libfprint-driver/goodix_fpimage_device.c
+@@ -38,6 +38,19 @@
+ 
+ #include <string.h>
+ 
++#define GOODIX_PRODUCTION_TRANSIENT_REOPEN_LIMIT 8u
++
++typedef enum
++{
++  GOODIX_PRODUCTION_RECOVERY_NONE = 0,
++  GOODIX_PRODUCTION_RECOVERY_COMPLETED_ENROLL,
++  GOODIX_PRODUCTION_RECOVERY_CLEAN_CANCEL,
++  GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_DELTA,
++  GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_TOUCH_BITS,
++  GOODIX_PRODUCTION_RECOVERY_TRANSIENT_IRQ80_LIMIT,
++  GOODIX_PRODUCTION_RECOVERY_TRANSIENT_PRE_CONTACT_DISTURBANCE,
++} GoodixProductionRecoveryReason;
++
+ struct _GoodixInMemoryBackend
+ {
+   guint   arm_count;
+@@ -56,11 +69,13 @@ struct _GoodixDeviceContext
+   guint64                  generation;
+ 
+   gboolean                 terminal_fence;
++  gboolean                 fencing_in_progress;
+   gboolean                 poisoned;
+   GCancellable            *activation_cancellable;
+   GCancellable            *usb_cancellable;
+   gulong                   cancel_handler_id;
+   gboolean                 activation_completed;
++  gboolean                 activation_cancel_pending;
+ 
+   gboolean                 release_tail_complete;
+   gboolean                 fresh_down_table;
+@@ -145,6 +160,12 @@ struct _GoodixDeviceContext
+   /* Telemetry only; Fedora consumers choose the number of explicit attempts. */
+   guint                      production_capture_attempt_count;
+   gboolean                   production_capture_terminal;
++  GoodixProductionRecoveryReason production_deactivation_recovery;
++  GoodixProductionRecoveryReason production_epoch_recovery;
++  gboolean                   production_reopen_epoch_closed;
++  gboolean                   production_critical_failure;
++  gboolean                   pending_pre_contact_disturbance;
++  guint                      production_transient_reopen_count;
+ #ifdef GOODIX_ENABLE_TEST_SEAMS
+   GoodixRuntimeCoordinatorReleaseSeam runtime_material_release;
+   gpointer                   runtime_material_release_data;
+@@ -237,6 +258,7 @@ static void emit_terminal (GoodixDeviceContext *ctx, GError *error);
+ static void goodix_device_context_set_state (GoodixDeviceContext *ctx, GoodixDeviceContextState state);
+ static void login_ready (GoodixPostTlsLifecycle *lifecycle, gpointer data);
+ static gboolean login_close_idle (gpointer data);
++static gboolean complete_activation_cancel_idle (gpointer user_data);
+ static gboolean login_deadline (gpointer data);
+ static void login_maybe_report_release (GoodixDeviceContext *ctx);
+ 
+@@ -289,25 +311,121 @@ production_action_may_start_without_material (
+             GOODIX_RUNTIME_COORDINATOR_DECISION_NEEDS_INITIALIZATION);
+ }
+ 
++static gboolean
++production_recovery_is_transient (GoodixProductionRecoveryReason reason)
++{
++  return reason == GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_DELTA ||
++         reason == GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_TOUCH_BITS ||
++         reason == GOODIX_PRODUCTION_RECOVERY_TRANSIENT_IRQ80_LIMIT ||
++         reason ==
++           GOODIX_PRODUCTION_RECOVERY_TRANSIENT_PRE_CONTACT_DISTURBANCE;
++}
++
+ static void
+-context_protocol_failure (GoodixDeviceContext *ctx,
+-                          const GError        *error)
++revoke_production_recovery (GoodixDeviceContext *ctx,
++                            gboolean             critical)
++{
++  if (ctx == NULL)
++    return;
++  ctx->production_deactivation_recovery = GOODIX_PRODUCTION_RECOVERY_NONE;
++  ctx->production_epoch_recovery = GOODIX_PRODUCTION_RECOVERY_NONE;
++  ctx->pending_pre_contact_disturbance = FALSE;
++  if (critical)
++    ctx->production_critical_failure = TRUE;
++}
++
++static GoodixProductionRecoveryReason
++enrollment_failure_recovery_reason (GoodixDeviceContext *ctx,
++                                    const GError        *error)
++{
++  GoodixProductionRecoveryReason recovery = GOODIX_PRODUCTION_RECOVERY_NONE;
++
++  if (goodix_enrollment_post_tls_events_error_is_irq80_limit (error))
++    recovery = GOODIX_PRODUCTION_RECOVERY_TRANSIENT_IRQ80_LIMIT;
++  else if (ctx != NULL && ctx->pending_pre_contact_disturbance)
++    recovery = GOODIX_PRODUCTION_RECOVERY_TRANSIENT_PRE_CONTACT_DISTURBANCE;
++  if (ctx != NULL)
++    ctx->pending_pre_contact_disturbance = FALSE;
++  return recovery;
++}
++
++static gboolean
++production_clean_cancel_reopenable (const GoodixDeviceContext *ctx)
++{
++  return ctx != NULL &&
++         goodix_fpimage_device_is_production_usb (ctx->device) &&
++         !ctx->login_series && !ctx->login_preparing &&
++         !ctx->poisoned && !ctx->terminal_fence &&
++         !ctx->production_critical_failure &&
++         !ctx->production_capture_terminal &&
++         ctx->terminal_error == NULL &&
++         (ctx->production_action == FPI_DEVICE_ACTION_VERIFY ||
++          ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY ||
++          ctx->production_action == FPI_DEVICE_ACTION_ENROLL);
++}
++
++static gboolean
++production_enroll_positively_completed (const GoodixDeviceContext *ctx)
++{
++  return ctx != NULL &&
++         goodix_fpimage_device_is_production_usb (ctx->device) &&
++         ctx->production_action == FPI_DEVICE_ACTION_ENROLL &&
++         !ctx->login_series && !ctx->login_preparing &&
++         !ctx->poisoned && !ctx->terminal_fence &&
++         !ctx->production_critical_failure &&
++         !ctx->production_capture_terminal &&
++         ctx->terminal_error == NULL &&
++         !ctx->terminal_enroll_completion_held &&
++         ctx->release_tail_complete &&
++         ctx->enrollment_binding != NULL &&
++         goodix_enrollment_fpi_usb_binding_is_complete (
++           ctx->enrollment_binding) &&
++         ctx->runtime_enrollment_events_audit.lifecycle.plan.pipeline.protocol
++           .complete;
++}
++
++static void
++context_protocol_failure_with_recovery (GoodixDeviceContext           *ctx,
++                                        const GError                  *error,
++                                        GoodixProductionRecoveryReason recovery)
+ {
+   g_autoptr(GError) local_error = NULL;
++  gboolean allow_transient;
+ #ifdef GOODIX_LIBFPRINT_CHICAGO
+   goodix_chicago_clear_binding (ctx->chicago);
+ #endif
+ 
+   if (ctx->terminal_fence)
+     {
++      if (!ctx->fencing_in_progress)
++        revoke_production_recovery (ctx, TRUE);
+       goodix_device_context_set_poisoned (ctx, error);
+       return;
+     }
++  allow_transient =
++    production_recovery_is_transient (recovery) &&
++    goodix_fpimage_device_is_production_usb (ctx->device) &&
++    !ctx->login_series && !ctx->login_preparing &&
++    !ctx->production_critical_failure && !ctx->production_capture_terminal &&
++    ctx->state == GOODIX_DEVICE_CONTEXT_STATE_ACTIVE &&
++    (ctx->production_action == FPI_DEVICE_ACTION_VERIFY ||
++     ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY ||
++     ctx->production_action == FPI_DEVICE_ACTION_ENROLL) &&
++    ctx->production_transient_reopen_count <
++      GOODIX_PRODUCTION_TRANSIENT_REOPEN_LIMIT;
+   local_error = error != NULL ? g_error_copy (error) :
+     g_error_new_literal (FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO,
+                          "Goodix production protocol failed closed");
+-  goodix_device_context_set_terminal_fence (ctx);
+   goodix_device_context_set_poisoned (ctx, local_error);
++  goodix_device_context_set_terminal_fence (ctx);
++  if (allow_transient)
++    {
++      ctx->production_deactivation_recovery = recovery;
++      ctx->production_epoch_recovery = GOODIX_PRODUCTION_RECOVERY_NONE;
++      ctx->pending_pre_contact_disturbance = FALSE;
++    }
++  else
++    revoke_production_recovery (ctx, TRUE);
+   if (ctx->login_preparing || ctx->login_reusable)
+     {
+       ctx->login_ready = FALSE;
+@@ -323,6 +441,14 @@ context_protocol_failure (GoodixDeviceContext *ctx,
+     emit_terminal (ctx, g_steal_pointer (&local_error));
+ }
+ 
++static void
++context_protocol_failure (GoodixDeviceContext *ctx,
++                          const GError        *error)
++{
++  context_protocol_failure_with_recovery (ctx, error,
++                                          GOODIX_PRODUCTION_RECOVERY_NONE);
++}
++
+ static gint64
+ pre_session_rx_sync_now (GoodixDeviceContext *ctx)
+ {
+@@ -374,6 +500,13 @@ context_usb_drained (GoodixFpiUsbBackend *backend,
+                        g_object_ref (ctx->device), g_object_unref);
+       return;
+     }
++  if (ctx->activation_cancel_pending)
++    {
++      ctx->activation_cancel_pending = FALSE;
++      g_idle_add_full (G_PRIORITY_DEFAULT, complete_activation_cancel_idle,
++                       g_object_ref (ctx->device), g_object_unref);
++      return;
++    }
+   if (ctx->deactivation_pending && !ctx->deactivation_held)
+     goodix_device_context_complete_deactivation (ctx);
+ }
+@@ -1215,12 +1348,14 @@ static void context_a0_consumer (guint8 type, GBytes *frame, gpointer user_data)
+               /* A terminal RETRY is not a usable stock KDE outcome: that
+                * consumer ignores done=true for retry statuses. Do not emit
+                * progress/retry, release the primary, or rearm the graph. */
++              ctx->pending_pre_contact_disturbance = FALSE;
+               context_protocol_failure (ctx, contact_error);
+               g_message ("GOODIX_ENROLLMENT_CONTACT_UNUSABLE reason=zero-mask "
+                          "outcome=action-aborted primary_delivered=0 retry=0 rearm=0");
+             }
+           else
+-            context_protocol_failure (ctx, error);
++            context_protocol_failure_with_recovery (
++              ctx, error, enrollment_failure_recovery_reason (ctx, error));
+         }
+       else if (ctx->terminal_enroll_completion_held &&
+                ctx->runtime_enrollment_events_audit.lifecycle.plan.pipeline.protocol.complete)
+@@ -1867,6 +2002,9 @@ goodix_fpimage_device_release_claim (GoodixFpImageDevice *self,
+ static void
+ goodix_device_context_release_epoch_objects (GoodixDeviceContext *ctx)
+ {
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++  goodix_chicago_clear_binding (ctx->chicago);
++#endif
+   g_clear_object (&ctx->activation_cancellable);
+   g_clear_object (&ctx->usb_cancellable);
+   g_clear_error (&ctx->terminal_error);
+@@ -1958,6 +2096,68 @@ goodix_fpimage_device_close_completed_capture_epoch (
+   return TRUE;
+ }
+ 
++static gboolean
++goodix_fpimage_device_close_reopenable_epoch (
++  GoodixFpImageDevice *self,
++  GError             **error)
++{
++  GoodixFpImageDevicePrivate *priv =
++    goodix_fpimage_device_get_instance_private (self);
++  GoodixDeviceContext *ctx = priv->ctx;
++
++  if (ctx == NULL || ctx->production_critical_failure ||
++      ctx->production_capture_terminal ||
++      ctx->production_epoch_recovery == GOODIX_PRODUCTION_RECOVERY_NONE ||
++      ctx->deactivation_pending ||
++      (ctx->state != GOODIX_DEVICE_CONTEXT_STATE_INACTIVE &&
++       ctx->state != GOODIX_DEVICE_CONTEXT_STATE_POISONED) ||
++      !goodix_fpi_usb_backend_is_drained (ctx->fpi_usb_backend) ||
++      goodix_fpi_usb_backend_pre_session_sync_is_active (ctx->fpi_usb_backend))
++    {
++      g_set_error_literal (
++        error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO,
++        "Goodix production epoch did not reach a clean drained state for reopen");
++      return FALSE;
++    }
++  if (production_recovery_is_transient (ctx->production_epoch_recovery) &&
++      ctx->production_transient_reopen_count >=
++        GOODIX_PRODUCTION_TRANSIENT_REOPEN_LIMIT)
++    {
++      revoke_production_recovery (ctx, TRUE);
++      g_set_error_literal (
++        error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO,
++        "Goodix transient production recovery limit exceeded");
++      return FALSE;
++    }
++  goodix_device_context_set_terminal_fence (ctx);
++  if (ctx->usb_interface_claimed &&
++      !goodix_fpimage_device_release_claim (self, error))
++    {
++      revoke_production_recovery (ctx, TRUE);
++      ctx->poisoned = TRUE;
++      goodix_device_context_set_state (
++        ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++      return FALSE;
++    }
++
++  goodix_device_context_release_epoch_objects (ctx);
++  ctx->generation = 0;
++  goodix_device_context_collect_production_enrollment_audit (
++    ctx, &priv->last_production_audit, TRUE);
++  priv->last_production_audit_valid = TRUE;
++  priv->last_production_audit_logged = FALSE;
++  ctx->poisoned = FALSE;
++  ctx->deactivation_nonquiescent = FALSE;
++  if (production_recovery_is_transient (ctx->production_epoch_recovery))
++    ctx->production_transient_reopen_count++;
++  revoke_production_recovery (ctx, FALSE);
++  ctx->production_critical_failure = FALSE;
++  ctx->production_capture_terminal = FALSE;
++  ctx->production_reopen_epoch_closed = TRUE;
++  goodix_device_context_set_state (ctx, GOODIX_DEVICE_CONTEXT_STATE_INACTIVE);
++  return TRUE;
++}
++
+ static void
+ goodix_device_context_reset_for_capture_reopen (GoodixDeviceContext *ctx,
+                                                 FpiDeviceAction      action)
+@@ -1979,12 +2179,17 @@ goodix_device_context_reset_for_capture_reopen (GoodixDeviceContext *ctx,
+   ctx->production_identify_result_success = FALSE;
+   ctx->production_identify_result_match = FALSE;
+   ctx->production_identify_enroll_handoff_armed = FALSE;
++  ctx->production_capture_terminal = FALSE;
++  revoke_production_recovery (ctx, FALSE);
++  ctx->production_critical_failure = FALSE;
++  ctx->production_reopen_epoch_closed = FALSE;
+   ctx->release_tail_complete = FALSE;
+   ctx->fresh_down_table = FALSE;
+   ctx->rearm_issued_generation = 0;
+   ctx->terminal_fence = TRUE;
+   ctx->poisoned = FALSE;
+   ctx->activation_completed = FALSE;
++  ctx->activation_cancel_pending = FALSE;
+   ctx->deactivation_held = FALSE;
+   ctx->deactivation_pending = FALSE;
+   ctx->deactivation_nonquiescent = FALSE;
+@@ -2035,23 +2240,23 @@ goodix_fpimage_device_reopen_for_capture_action (
+   GoodixFpImageDevicePrivate *priv =
+     goodix_fpimage_device_get_instance_private (self);
+   GoodixDeviceContext *ctx = priv->ctx;
++  gboolean epoch_closed =
++    ctx != NULL &&
++    (ctx->production_verify_epoch_closed ||
++     ctx->production_identify_epoch_closed ||
++     ctx->production_reopen_epoch_closed);
++  gboolean handoff_armed =
++    ctx != NULL && ctx->production_identify_enroll_handoff_armed;
+   gboolean material_ready;
+ #ifdef GOODIX_ENABLE_TEST_SEAMS
+   GoodixRuntimeCoordinatorAcquireSeam acquire_material;
+   GoodixUsbInterfaceSeam claim_interface;
+ #endif
+ 
+-  if (ctx == NULL || ctx->poisoned ||
+-      ((action == FPI_DEVICE_ACTION_VERIFY &&
+-        !ctx->production_verify_epoch_closed) ||
+-       (action == FPI_DEVICE_ACTION_IDENTIFY &&
+-        !ctx->production_identify_epoch_closed) ||
+-       (action == FPI_DEVICE_ACTION_ENROLL &&
+-        (!ctx->production_identify_epoch_closed ||
+-         !ctx->production_identify_enroll_handoff_armed)) ||
+-       (action != FPI_DEVICE_ACTION_VERIFY &&
+-        action != FPI_DEVICE_ACTION_IDENTIFY &&
+-        action != FPI_DEVICE_ACTION_ENROLL)) ||
++  if (ctx == NULL || ctx->poisoned || !epoch_closed ||
++      (action != FPI_DEVICE_ACTION_VERIFY &&
++       action != FPI_DEVICE_ACTION_IDENTIFY &&
++       action != FPI_DEVICE_ACTION_ENROLL) ||
+       ctx->state != GOODIX_DEVICE_CONTEXT_STATE_INACTIVE ||
+       ctx->runtime_material != NULL || ctx->pairing_activation != NULL ||
+       ctx->usb_interface_claimed ||
+@@ -2117,7 +2322,7 @@ goodix_fpimage_device_reopen_for_capture_action (
+ #endif
+   ctx->usb_interface_claimed = TRUE;
+   ctx->production_transport_epoch_count++;
+-  if (action == FPI_DEVICE_ACTION_ENROLL)
++  if (action == FPI_DEVICE_ACTION_ENROLL && handoff_armed)
+     {
+       ctx->production_identify_enroll_handoff_count++;
+       ctx->production_identify_enroll_handoff_armed = FALSE;
+@@ -2132,6 +2337,8 @@ fail:
+   ctx->production_verify_epoch_closed = FALSE;
+   ctx->production_identify_epoch_closed = FALSE;
+   ctx->production_identify_enroll_handoff_armed = FALSE;
++  ctx->production_reopen_epoch_closed = FALSE;
++  revoke_production_recovery (ctx, TRUE);
+   ctx->poisoned = TRUE;
+   return FALSE;
+ }
+@@ -2172,6 +2379,7 @@ static void
+ goodix_device_context_set_terminal_fence (GoodixDeviceContext *ctx)
+ {
+   ctx->terminal_fence = TRUE;
++  ctx->fencing_in_progress = TRUE;
+   goodix_enrollment_fpi_usb_binding_cancel (
+     ctx->enrollment_binding, "GoodixDeviceContext terminal fence");
+   if (ctx->secure_session != NULL &&
+@@ -2190,6 +2398,7 @@ goodix_device_context_set_terminal_fence (GoodixDeviceContext *ctx)
+                                       "GoodixDeviceContext terminal fence");
+   goodix_tls_server_cancel (ctx->tls_server);
+   goodix_fpi_usb_backend_cancel (ctx->fpi_usb_backend);
++  ctx->fencing_in_progress = FALSE;
+ }
+ 
+ static void
+@@ -2284,6 +2493,7 @@ on_activation_cancellable_cancelled (GCancellable *cancellable,
+                                      gpointer      user_data)
+ {
+   GoodixDeviceContext *ctx = user_data;
++  gboolean clean_production_cancel;
+ 
+   (void) cancellable;
+ 
+@@ -2294,23 +2504,36 @@ on_activation_cancellable_cancelled (GCancellable *cancellable,
+   /* Do not complete the libfprint action from inside the cancellable
+    * dispatch.  clear_device_cancel_action() disconnects both the internal
+    * and external cancellables; doing that synchronously here can deadlock
+-   * against the still-running external cancellation callback. */
++   * against the still-running external cancellation callback.  Also wait for
++   * any in-flight USB transfer (e.g. pre-session RX sync or TLS) to drain
++   * before completing so a follow-up action in the same Claim starts clean. */
++  clean_production_cancel = production_clean_cancel_reopenable (ctx);
+   ctx->cancel_handler_id = 0;
+-  goodix_device_context_set_terminal_fence (ctx);
+   ctx->generation = 0;
+-  /* The backend arm and USB begin_generation have already been reached; the
+-   * device-side quiescence is unproven, so the remaining open epoch must stay
+-   * poisoned.  The state is still INACTIVE here so that the activate completion
+-   * idle can deliver G_IO_ERROR_CANCELLED exactly once. */
+   goodix_device_context_set_poisoned (ctx, NULL);
++  if (clean_production_cancel)
++    {
++      ctx->production_epoch_recovery =
++        GOODIX_PRODUCTION_RECOVERY_CLEAN_CANCEL;
++      ctx->production_deactivation_recovery =
++        GOODIX_PRODUCTION_RECOVERY_NONE;
++    }
++  else
++    revoke_production_recovery (ctx, TRUE);
+   goodix_device_context_set_state (ctx,
+                                    GOODIX_DEVICE_CONTEXT_STATE_INACTIVE);
+   ctx->activation_completed = TRUE;
+-
+-  g_idle_add_full (G_PRIORITY_DEFAULT,
+-                   complete_activation_cancel_idle,
+-                   g_object_ref (ctx->device),
+-                   g_object_unref);
++  ctx->activation_cancel_pending = TRUE;
++  goodix_device_context_set_terminal_fence (ctx);
++  if (ctx->activation_cancel_pending &&
++      goodix_fpi_usb_backend_is_drained (ctx->fpi_usb_backend))
++    {
++      ctx->activation_cancel_pending = FALSE;
++      g_idle_add_full (G_PRIORITY_DEFAULT,
++                       complete_activation_cancel_idle,
++                       g_object_ref (ctx->device),
++                       g_object_unref);
++    }
+ }
+ 
+ static gboolean
+@@ -2406,6 +2629,7 @@ goodix_fpimage_device_img_close (FpImageDevice *dev)
+ 
+   g_assert (ctx->state != GOODIX_DEVICE_CONTEXT_STATE_CLOSING);
+ 
++  ctx->activation_cancel_pending = FALSE;
+   goodix_device_context_set_terminal_fence (ctx);
+   goodix_device_context_set_state (ctx,
+                                    GOODIX_DEVICE_CONTEXT_STATE_CLOSING);
+@@ -2512,6 +2736,40 @@ chicago_activation_ready:
+       return;
+     }
+ 
++  /* Lazily tear down and reopen a positively completed ENROLL, a clean
++   * cancellation (re-synchronized on the next epoch via USB drain,
++   * pre_session_rx_sync quiet gate, and 0xA2 reentry), or a bounded
++   * transient FDT recovery when a stock client starts another explicit action
++   * in the same Claim.  Critical and processing failures stay poisoned. */
++  if (goodix_fpimage_device_is_production_usb (self) &&
++      !ctx->production_critical_failure &&
++      !ctx->production_capture_terminal &&
++      ctx->production_epoch_recovery != GOODIX_PRODUCTION_RECOVERY_NONE &&
++      (action == FPI_DEVICE_ACTION_ENROLL ||
++       action == FPI_DEVICE_ACTION_VERIFY ||
++       action == FPI_DEVICE_ACTION_IDENTIFY))
++    {
++      if (!goodix_fpimage_device_close_reopenable_epoch (self, &error) ||
++          !goodix_fpimage_device_reopen_for_capture_action (
++            self, action, &error))
++        {
++          if (error == NULL)
++            error = g_error_new_literal (
++              FP_DEVICE_ERROR, FP_DEVICE_ERROR_NOT_OPEN,
++              "Goodix production epoch reopen failed");
++          revoke_production_recovery (ctx, TRUE);
++          ctx->production_reopen_epoch_closed = FALSE;
++          goodix_device_context_set_poisoned (ctx, error);
++          goodix_device_context_set_state (
++            ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++          goodix_chicago_enroll_clear (ctx->chicago);
++#endif
++          fpi_image_device_activate_complete (dev, g_steal_pointer (&error));
++          return;
++        }
++    }
++
+   /* A non-quiescent terminal poisons the complete open epoch.  Re-entry is
+    * forbidden until img_close destroys the context; activation must not clear
+    * the fence, allocate a generation or reach either backend while poisoned. */
+@@ -2528,9 +2786,9 @@ chicago_activation_ready:
+       return;
+     }
+ 
+-  /* MATCH or processing failure ends this stock Claim before any rollover
+-   * can acquire material/claim/USB. Clean NO_MATCH allows another explicit
+-   * request, with no cumulative driver limit. Full close/open resets state. */
++  /* A processing failure ends this stock Claim before any rollover can
++   * acquire material/claim/USB. Clean MATCH/NO_MATCH allows another explicit
++   * request via a fresh transport epoch. Full close/open resets state. */
+   if (goodix_fpimage_device_is_production_usb (self) &&
+       ctx->production_capture_terminal)
+     {
+@@ -2558,60 +2816,23 @@ chicago_activation_ready:
+   if (goodix_fpimage_device_is_production_usb (self))
+     ctx->production_logical_action_attempt_count++;
+ 
+-  /* A completed IDENTIFY may be followed by a distinct client IDENTIFY in
+-   * the same logical fprintd claim.  A clean no-match may instead hand off to
+-   * one ENROLL.  Both paths recreate every transport resource; neither path
+-   * schedules an action or retry by itself. */
++  /* A completed capture epoch closes its transport while the libfprint device
++   * remains logically open.  A later explicit VERIFY, IDENTIFY, or ENROLL
++   * in the same Claim recreates a fresh transport epoch cleanly. */
+   if (goodix_fpimage_device_is_production_usb (self) &&
+-      ctx->production_identify_epoch_closed)
++      (ctx->production_identify_epoch_closed ||
++       ctx->production_verify_epoch_closed))
+     {
+-      if (action != FPI_DEVICE_ACTION_IDENTIFY &&
+-          (action != FPI_DEVICE_ACTION_ENROLL ||
+-           !ctx->production_identify_enroll_handoff_armed))
+-        {
+-          ctx->production_action_attempt_count++;
+-          ctx->production_rejected_action_count++;
+-          ctx->production_identify_enroll_handoff_armed = FALSE;
+-          ctx->poisoned = TRUE;
+-          error = g_error_new_literal (
+-            FP_DEVICE_ERROR, FP_DEVICE_ERROR_NOT_SUPPORTED,
+-            "Goodix completed IDENTIFY epoch accepts only a new IDENTIFY or one clean no-match ENROLL handoff");
+-          fpi_image_device_activate_complete (dev, g_steal_pointer (&error));
+-          return;
+-        }
+       if (!goodix_fpimage_device_reopen_for_capture_action (
+             self, action, &error))
+         {
+           if (error == NULL)
+             error = g_error_new_literal (
+               FP_DEVICE_ERROR, FP_DEVICE_ERROR_NOT_OPEN,
+-              "Goodix completed IDENTIFY epoch reopen failed");
+-          fpi_image_device_activate_complete (dev, g_steal_pointer (&error));
+-          return;
+-        }
+-    }
+-
+-  /* A completed VERIFY closes its internal production epoch while the
+-   * libfprint device remains logically open.  Only a later, explicit
+-   * VerifyStart may reopen it; no acquisition or retry is initiated here. */
+-  if (goodix_fpimage_device_is_production_usb (self) &&
+-      ctx->production_verify_epoch_closed)
+-    {
+-      if (action != FPI_DEVICE_ACTION_VERIFY)
+-        {
+-          error = g_error_new_literal (
+-            FP_DEVICE_ERROR, FP_DEVICE_ERROR_NOT_SUPPORTED,
+-            "Goodix completed VERIFY epoch accepts only a new explicit VerifyStart");
+-          fpi_image_device_activate_complete (dev, g_steal_pointer (&error));
+-          return;
+-        }
+-      if (!goodix_fpimage_device_reopen_for_capture_action (
+-            self, FPI_DEVICE_ACTION_VERIFY, &error))
+-        {
+-          if (error == NULL)
+-            error = g_error_new_literal (
+-              FP_DEVICE_ERROR, FP_DEVICE_ERROR_NOT_OPEN,
+-              "Goodix explicit VERIFY epoch reopen failed");
++              "Goodix completed capture epoch reopen failed");
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++          goodix_chicago_enroll_clear (ctx->chicago);
++#endif
+           fpi_image_device_activate_complete (dev, g_steal_pointer (&error));
+           return;
+         }
+@@ -2728,7 +2949,13 @@ goodix_device_context_record_capture_result (GoodixDeviceContext *ctx,
+   if (!goodix_fpimage_device_is_production_usb (ctx->device) || ctx->login_series)
+     return;
+ 
+-  ctx->production_capture_terminal |= !success || match;
++  if (!success)
++    {
++      ctx->production_capture_terminal = TRUE;
++      revoke_production_recovery (ctx, TRUE);
++    }
++  else
++    ctx->production_transient_reopen_count = 0u;
+   g_message ("GOODIX_STOCK_CAPTURE_RESULT attempt=%u outcome=%s terminal=%u",
+              ctx->production_capture_attempt_count,
+              !success ? "ERROR" : match ? "MATCH" : "NO_MATCH",
+@@ -2786,6 +3013,8 @@ goodix_fpimage_device_deactivate (FpImageDevice *dev)
+ {
+   GoodixFpImageDevice *self = GOODIX_FPIMAGE_DEVICE (dev);
+   GoodixDeviceContext *ctx = goodix_fpimage_device_peek_context (self);
++  GoodixDeviceContextState prev_state;
++  gboolean cancelled;
+ 
+   g_assert (ctx != NULL);
+ #ifdef GOODIX_LIBFPRINT_CHICAGO
+@@ -2802,6 +3031,7 @@ goodix_fpimage_device_deactivate (FpImageDevice *dev)
+       ctx->terminal_enroll_completion_abort_count++;
+     }
+ 
++  prev_state = ctx->state;
+   goodix_device_context_set_state (ctx,
+                                    GOODIX_DEVICE_CONTEXT_STATE_DEACTIVATING);
+   ctx->deactivation_pending = TRUE;
+@@ -2824,14 +3054,32 @@ goodix_fpimage_device_deactivate (FpImageDevice *dev)
+         goodix_device_context_complete_deactivation (ctx);
+       return;
+     }
++  cancelled = fpi_device_action_is_cancelled (FP_DEVICE (self));
++  if (ctx->production_critical_failure || ctx->production_capture_terminal)
++    revoke_production_recovery (ctx, TRUE);
++  else if (ctx->production_deactivation_recovery ==
++           GOODIX_PRODUCTION_RECOVERY_NONE)
++    {
++      if (!cancelled && prev_state == GOODIX_DEVICE_CONTEXT_STATE_ACTIVE &&
++          production_enroll_positively_completed (ctx))
++        ctx->production_deactivation_recovery =
++          GOODIX_PRODUCTION_RECOVERY_COMPLETED_ENROLL;
++      else if (cancelled && prev_state == GOODIX_DEVICE_CONTEXT_STATE_ACTIVE &&
++               production_clean_cancel_reopenable (ctx))
++        ctx->production_deactivation_recovery =
++          GOODIX_PRODUCTION_RECOVERY_CLEAN_CANCEL;
++    }
++  else if (cancelled &&
++           !production_recovery_is_transient (
++             ctx->production_deactivation_recovery))
++    revoke_production_recovery (ctx, TRUE);
+   goodix_device_context_set_terminal_fence (ctx);
+   ctx->backend_vtable->disarm (ctx, ctx->backend_user_data);
+ 
+   /* Host callbacks are fenced, but arbitrary device-side quiescence remains
+    * unproven.  Never advertise this cancellation path as safely inactive. */
+   ctx->generation = 0;
+-  ctx->deactivation_nonquiescent =
+-    fpi_device_action_is_cancelled (FP_DEVICE (ctx->device));
++  ctx->deactivation_nonquiescent = cancelled;
+ 
+   if (ctx->deactivation_pending && !ctx->deactivation_held &&
+       goodix_fpi_usb_backend_is_drained (ctx->fpi_usb_backend))
+@@ -3230,12 +3478,30 @@ context_chicago_image (GoodixDeviceContext *ctx, GoodixEnrollmentPipeline *pipel
+   FpPrint *print = NULL;
+   guint progress = 0;
+   FpiDeviceAction action = fpi_device_get_current_action (FP_DEVICE (ctx->device));
++  ctx->pending_pre_contact_disturbance = FALSE;
+   if (goodix_device_context_is_stale_or_fenced (ctx) ||
+       fpi_device_action_is_cancelled (FP_DEVICE (ctx->device)))
+     {
+       g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_CANCELLED, "Chicago callback fenced or cancelled");
+       return FALSE;
+     }
++  /* Pre-contact IRQ0080 occurs after 0x20/FDT_B0 baseline acquisition, so it
++   * indicates a possible pre-contact sensor disturbance rather than proving
++   * 0x20 contamination.  Because real APP12508 logs showed zero false triggers
++   * after contact=1 and strong correlation with degraded post-Identify enrolls,
++   * fail-close conservatively and allow a clean transient reopen. */
++  if (action == FPI_DEVICE_ACTION_ENROLL &&
++      goodix_fpimage_device_is_production_usb (ctx->device) &&
++      ctx->runtime_enrollment_events_audit.pre_contact_irq80_count > 0u)
++    {
++      g_message ("GOODIX_CHICAGO_ENROLL_PRE_CONTACT_DISTURBANCE pre_contact_irq80=%u",
++                 ctx->runtime_enrollment_events_audit.pre_contact_irq80_count);
++      ctx->pending_pre_contact_disturbance = TRUE;
++      g_set_error_literal (
++        error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_GENERAL,
++        "Goodix pre-contact IRQ0080 disturbance before first enrollment contact; lift finger and retry");
++      return FALSE;
++    }
+   gboolean preprocessed = goodix_chicago_native_preprocess (ctx->chicago, samples, count, ctx->generation, &sample, error);
+   if (!preprocessed)
+     {
+@@ -3458,15 +3724,38 @@ login_maybe_report_release (GoodixDeviceContext *ctx)
+     goodix_device_context_emit_finger_up_ready (ctx);
+ }
+ 
++static GoodixProductionRecoveryReason
++post_tls_recovery_to_production (GoodixPostTlsRecoveryReason reason)
++{
++  switch (reason)
++    {
++    case GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_DELTA:
++      return GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_DELTA;
++    case GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_TOUCH_BITS:
++      return GOODIX_PRODUCTION_RECOVERY_TRANSIENT_FDT_TOUCH_BITS;
++    case GOODIX_POST_TLS_RECOVERY_TRANSIENT_IRQ80_LIMIT:
++      return GOODIX_PRODUCTION_RECOVERY_TRANSIENT_IRQ80_LIMIT;
++    case GOODIX_POST_TLS_RECOVERY_NONE:
++    default:
++      return GOODIX_PRODUCTION_RECOVERY_NONE;
++    }
++}
++
+ static void
+ context_post_tls_terminal (GoodixPostTlsLifecycle *lifecycle,
+                            const GError           *error,
+                            gpointer                user_data)
+ {
+   GoodixDeviceContext *ctx = user_data;
++  GoodixProductionRecoveryReason recovery =
++    post_tls_recovery_to_production (
++      goodix_post_tls_lifecycle_get_recovery_reason (lifecycle));
+ 
+-  (void) lifecycle;
+-  context_protocol_failure (ctx, error);
++  if (recovery == GOODIX_PRODUCTION_RECOVERY_NONE &&
++      ctx->pending_pre_contact_disturbance)
++    recovery = GOODIX_PRODUCTION_RECOVERY_TRANSIENT_PRE_CONTACT_DISTURBANCE;
++  ctx->pending_pre_contact_disturbance = FALSE;
++  context_protocol_failure_with_recovery (ctx, error, recovery);
+ }
+ 
+ static void
+@@ -3483,7 +3772,8 @@ context_post_tls_plaintext (GBytes   *bytes,
+ 
+       if (!goodix_enrollment_fpi_usb_binding_handle_plaintext_chunk (
+             ctx->enrollment_binding, bytes, &error))
+-        context_protocol_failure (ctx, error);
++        context_protocol_failure_with_recovery (
++          ctx, error, enrollment_failure_recovery_reason (ctx, error));
+     }
+   else if (ctx->post_tls_lifecycle != NULL)
+     goodix_post_tls_lifecycle_handle_plaintext (ctx->post_tls_lifecycle, bytes);
+@@ -3769,7 +4059,10 @@ context_enrollment_ready (GoodixEnrollmentFpiUsbBinding *binding,
+ static void
+ context_enrollment_failed (const GError *error, gpointer user_data)
+ {
+-  context_protocol_failure (user_data, error);
++  GoodixDeviceContext *ctx = user_data;
++
++  context_protocol_failure_with_recovery (
++    ctx, error, enrollment_failure_recovery_reason (ctx, error));
+ }
+ 
+ static gboolean
+@@ -4349,6 +4642,8 @@ goodix_device_context_finish_deactivation (GoodixDeviceContext *ctx)
+ {
+   g_autoptr(GError) error = NULL;
+ 
++  gboolean capture_processing_failed;
++
+   g_return_if_fail (ctx != NULL);
+   g_return_if_fail (ctx->deactivation_pending);
+   g_return_if_fail (ctx->state == GOODIX_DEVICE_CONTEXT_STATE_DEACTIVATING);
+@@ -4377,49 +4672,110 @@ goodix_device_context_finish_deactivation (GoodixDeviceContext *ctx)
+       fpi_image_device_deactivate_complete (FP_IMAGE_DEVICE (ctx->device), NULL);
+       return;
+     }
++  capture_processing_failed =
++    ctx->production_capture_terminal ||
++    (ctx->production_action == FPI_DEVICE_ACTION_VERIFY &&
++     ctx->production_verify_result_known &&
++     !ctx->production_verify_result_success) ||
++    (ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY &&
++     ctx->production_identify_result_known &&
++     !ctx->production_identify_result_success);
++  /* A processing failure or critical error always takes precedence over a
++   * concurrent cancellation or recoverable timing event. */
++  if (capture_processing_failed || ctx->production_critical_failure)
++    revoke_production_recovery (ctx, TRUE);
+   if (ctx->deactivation_nonquiescent)
+     {
+       ctx->poisoned = TRUE;
++      ctx->production_epoch_recovery =
++        ctx->production_critical_failure ?
++          GOODIX_PRODUCTION_RECOVERY_NONE :
++          ctx->production_deactivation_recovery;
++      ctx->production_deactivation_recovery = GOODIX_PRODUCTION_RECOVERY_NONE;
+       goodix_device_context_set_state (ctx,
+                                        GOODIX_DEVICE_CONTEXT_STATE_POISONED);
+     }
+   else
+     {
+-      goodix_device_context_set_state (ctx,
+-                                       GOODIX_DEVICE_CONTEXT_STATE_INACTIVE);
+-      if (goodix_fpimage_device_is_production_usb (ctx->device) &&
+-          (ctx->production_action == FPI_DEVICE_ACTION_VERIFY ||
+-           ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY) &&
+-          !goodix_fpimage_device_close_completed_capture_epoch (
+-            ctx->device, ctx->production_action, &error))
++      if (ctx->poisoned)
+         {
+-          goodix_device_context_set_poisoned (ctx, error);
++          ctx->production_epoch_recovery =
++            (!ctx->production_critical_failure &&
++             production_recovery_is_transient (
++               ctx->production_deactivation_recovery)) ?
++              ctx->production_deactivation_recovery :
++              GOODIX_PRODUCTION_RECOVERY_NONE;
++          ctx->production_deactivation_recovery =
++            GOODIX_PRODUCTION_RECOVERY_NONE;
+           goodix_device_context_set_state (
+             ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
+         }
+-      else if (ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY &&
+-               (!ctx->production_identify_result_success ||
+-                ctx->production_identify_result_match))
++      else
+         {
+-          /* A match ends the fprintd duplicate-check without enrollment.  A
+-           * processing failure must likewise never authorize the handoff. */
+-          ctx->production_identify_enroll_handoff_armed = FALSE;
+-          if (!ctx->production_identify_result_success)
++          goodix_device_context_set_state (ctx,
++                                           GOODIX_DEVICE_CONTEXT_STATE_INACTIVE);
++          if (goodix_fpimage_device_is_production_usb (ctx->device) &&
++              (ctx->production_action == FPI_DEVICE_ACTION_VERIFY ||
++               ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY) &&
++              !goodix_fpimage_device_close_completed_capture_epoch (
++                ctx->device, ctx->production_action, &error))
+             {
++              revoke_production_recovery (ctx, TRUE);
++              goodix_device_context_set_poisoned (ctx, error);
++              goodix_device_context_set_state (
++                ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++            }
++          else if (ctx->production_action == FPI_DEVICE_ACTION_IDENTIFY &&
++                   (!ctx->production_identify_result_success ||
++                    ctx->production_identify_result_match))
++            {
++              /* A match ends the fprintd duplicate-check without enrollment.  A
++               * processing failure must likewise never authorize the handoff. */
++              ctx->production_identify_enroll_handoff_armed = FALSE;
++              if (!ctx->production_identify_result_success)
++                {
++                  revoke_production_recovery (ctx, TRUE);
++                  ctx->poisoned = TRUE;
++                  goodix_device_context_set_state (
++                    ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++                }
++              else
++                revoke_production_recovery (ctx, FALSE);
++            }
++          else if (ctx->production_action == FPI_DEVICE_ACTION_VERIFY &&
++                   !ctx->production_verify_result_success)
++            {
++              /* fprintd immediately calls fp_device_verify() again for a
++               * FP_DEVICE_RETRY report.  Keep that same D-Bus action fenced;
++               * only a clean host match/no-match permits a later explicit call. */
++              revoke_production_recovery (ctx, TRUE);
+               ctx->poisoned = TRUE;
+               goodix_device_context_set_state (
+                 ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
+             }
+-        }
+-      else if (ctx->production_action == FPI_DEVICE_ACTION_VERIFY &&
+-               !ctx->production_verify_result_success)
+-        {
+-          /* fprintd immediately calls fp_device_verify() again for a
+-           * FP_DEVICE_RETRY report.  Keep that same D-Bus action fenced;
+-           * only a clean host match/no-match permits a later explicit call. */
+-          ctx->poisoned = TRUE;
+-          goodix_device_context_set_state (
+-            ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++          else if (goodix_fpimage_device_is_production_usb (ctx->device) &&
++                   ctx->production_action == FPI_DEVICE_ACTION_ENROLL)
++            {
++              if (!ctx->production_critical_failure &&
++                  ctx->production_deactivation_recovery ==
++                    GOODIX_PRODUCTION_RECOVERY_COMPLETED_ENROLL)
++                {
++                  ctx->production_epoch_recovery =
++                    GOODIX_PRODUCTION_RECOVERY_COMPLETED_ENROLL;
++                  ctx->production_deactivation_recovery =
++                    GOODIX_PRODUCTION_RECOVERY_NONE;
++                  ctx->production_transient_reopen_count = 0u;
++                }
++              else
++                {
++                  revoke_production_recovery (ctx, TRUE);
++                  ctx->poisoned = TRUE;
++                  goodix_device_context_set_state (
++                    ctx, GOODIX_DEVICE_CONTEXT_STATE_POISONED);
++                }
++            }
++          else
++            revoke_production_recovery (ctx, FALSE);
+         }
+     }
+   fpi_image_device_deactivate_complete (FP_IMAGE_DEVICE (ctx->device),
+@@ -4562,7 +4918,14 @@ goodix_device_context_emit_image_ready (GoodixDeviceContext *ctx,
+   if (goodix_device_context_is_stale_or_fenced (ctx)) return;
+   g_autoptr(GError) chicago_error = NULL;
+   if (!context_chicago_image (ctx, NULL, samples, sample_count, &chicago_error))
+-    context_protocol_failure (ctx, chicago_error);
++    {
++      GoodixProductionRecoveryReason recovery =
++        ctx->pending_pre_contact_disturbance ?
++          GOODIX_PRODUCTION_RECOVERY_TRANSIENT_PRE_CONTACT_DISTURBANCE :
++          GOODIX_PRODUCTION_RECOVERY_NONE;
++      ctx->pending_pre_contact_disturbance = FALSE;
++      context_protocol_failure_with_recovery (ctx, chicago_error, recovery);
++    }
+   return;
+ #endif
+ 
+@@ -4676,4 +5039,58 @@ goodix_device_context_emit_terminal_error (GoodixDeviceContext *ctx,
+ 
+   emit_terminal (ctx, g_error_copy (error));
+ }
++
++void
++goodix_device_context_test_inject_protocol_failure (GoodixDeviceContext *ctx,
++                                                    const GError        *error)
++{
++  g_return_if_fail (ctx != NULL);
++
++  context_protocol_failure (ctx, error);
++}
++
++gboolean
++goodix_device_context_test_handoff_to_post_tls (GoodixDeviceContext *ctx,
++                                                GError             **error)
++{
++  if (ctx == NULL || ctx->secure_session == NULL ||
++      ctx->post_tls_lifecycle == NULL || ctx->terminal_fence ||
++      ctx->state != GOODIX_DEVICE_CONTEXT_STATE_ACTIVE ||
++      goodix_fpi_usb_backend_get_out_outstanding (ctx->fpi_usb_backend) != 0u)
++    {
++      g_set_error_literal (
++        error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
++        "Goodix test handoff to post-TLS preconditions failed");
++      return FALSE;
++    }
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++  if (ctx->chicago != NULL && ctx->bypass_live_preflight_for_material_seam)
++    {
++      guint8 otp[64];
++      for (guint i = 0u; i < sizeof otp; i++)
++        otp[i] = (guint8) (i + 1u);
++      if (!context_chicago_bind (ctx, otp, sizeof otp))
++        {
++          g_set_error_literal (
++            error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_DATA_INVALID,
++            "Goodix Chicago synthetic test binding failed");
++          return FALSE;
++        }
++    }
++#endif
++  goodix_secure_session_test_mark_stopped (ctx->secure_session);
++  return goodix_post_tls_lifecycle_start (ctx->post_tls_lifecycle, error) &&
++         !ctx->terminal_fence;
++}
++
++void
++goodix_device_context_test_deliver_post_tls_plaintext (
++  GoodixDeviceContext *ctx,
++  GBytes              *plaintext)
++{
++  g_return_if_fail (ctx != NULL);
++  g_return_if_fail (plaintext != NULL);
++
++  context_post_tls_plaintext (plaintext, ctx);
++}
+ #endif
+diff --git a/libfprint-driver/goodix_fpimage_device.h b/libfprint-driver/goodix_fpimage_device.h
+index cbdedb32b15c7b78810ba256bf0de97b5fa46c80..cb4a731b670c6b5d865f494cf4e6e1d42680672d 100644
+--- a/libfprint-driver/goodix_fpimage_device.h
++++ b/libfprint-driver/goodix_fpimage_device.h
+@@ -385,6 +385,15 @@ void goodix_device_context_emit_finger_up_ready      (GoodixDeviceContext *ctx);
+ void goodix_device_context_emit_cancelled            (GoodixDeviceContext *ctx);
+ void goodix_device_context_emit_terminal_error       (GoodixDeviceContext *ctx,
+                                                       GError              *error);
++void goodix_device_context_test_inject_protocol_failure (
++                                                      GoodixDeviceContext *ctx,
++                                                      const GError        *error);
++gboolean goodix_device_context_test_handoff_to_post_tls (
++                                                      GoodixDeviceContext *ctx,
++                                                      GError             **error);
++void goodix_device_context_test_deliver_post_tls_plaintext (
++                                                      GoodixDeviceContext *ctx,
++                                                      GBytes              *plaintext);
+ #endif
+ void goodix_device_context_emit_finger_down_for_generation (GoodixDeviceContext *ctx,
+                                                             guint64 generation);
+diff --git a/libfprint-driver/goodix_post_tls_lifecycle.c b/libfprint-driver/goodix_post_tls_lifecycle.c
+index f842e9c93f20dca58db35f2ab25d9bd7e4b92163..72ae79532e32b480e7dad1df03f00e2ae6f61dfd 100644
+--- a/libfprint-driver/goodix_post_tls_lifecycle.c
++++ b/libfprint-driver/goodix_post_tls_lifecycle.c
+@@ -64,6 +64,7 @@ struct _GoodixPostTlsLifecycle
+   gboolean fdt_delta_classified;
+   uint16_t baseline_samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
+   gboolean baseline_valid;
++  GoodixPostTlsRecoveryReason recovery_reason;
+   GByteArray *plaintext_pending;
+ };
+ 
+@@ -84,8 +85,9 @@ clear_byte_array (GByteArray *bytes)
+ }
+ 
+ static void
+-lifecycle_fail (GoodixPostTlsLifecycle *lifecycle,
+-                GError                 *error)
++lifecycle_fail_with_recovery (GoodixPostTlsLifecycle      *lifecycle,
++                              GError                      *error,
++                              GoodixPostTlsRecoveryReason  recovery)
+ {
+   if (lifecycle->phase == GOODIX_POST_TLS_PHASE_TERMINAL)
+     {
+@@ -97,6 +99,7 @@ lifecycle_fail (GoodixPostTlsLifecycle *lifecycle,
+                                  GOODIX_POST_TLS_ERROR_STATE,
+                                  "post-TLS lifecycle failed");
+   lifecycle->phase = GOODIX_POST_TLS_PHASE_TERMINAL;
++  lifecycle->recovery_reason = recovery;
+   lifecycle->fresh_down_valid = FALSE;
+   lifecycle->learned_fdt_valid = FALSE;
+   memset (lifecycle->learned_fdt_table, 0,
+@@ -114,6 +117,13 @@ lifecycle_fail (GoodixPostTlsLifecycle *lifecycle,
+     lifecycle->terminal (lifecycle, lifecycle->error, lifecycle->user_data);
+ }
+ 
++static void
++lifecycle_fail (GoodixPostTlsLifecycle *lifecycle,
++                GError                 *error)
++{
++  lifecycle_fail_with_recovery (lifecycle, error, GOODIX_POST_TLS_RECOVERY_NONE);
++}
++
+ static void
+ lifecycle_fail_literal (GoodixPostTlsLifecycle *lifecycle,
+                         GoodixPostTlsError       code,
+@@ -632,6 +642,7 @@ goodix_post_tls_lifecycle_handle_a0 (GoodixPostTlsLifecycle *lifecycle,
+   guint16 irq;
+   guint16 flags;
+   GoodixPostTlsPhase phase_at_entry;
++  GoodixPostTlsRecoveryReason pending_recovery = GOODIX_POST_TLS_RECOVERY_NONE;
+   g_autoptr(GError) error = NULL;
+ 
+   if (lifecycle == NULL || frame == NULL ||
+@@ -720,7 +731,14 @@ goodix_post_tls_lifecycle_handle_a0 (GoodixPostTlsLifecycle *lifecycle,
+                raw, flags, lifecycle->current_fdt_table));
+ 
+         if (!accepted)
+-          goto unexpected;
++          {
++            if (!first_sample && message.control == 0x36 && length == 16u &&
++                event_fields (&message, &irq, &flags, &raw) &&
++                irq == 0x0100 && flags != 0u &&
++                (flags & (guint16) ~GOODIX_FDT_TOUCH_MASK) == 0u)
++              pending_recovery = GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_TOUCH_BITS;
++            goto unexpected;
++          }
+       }
+       if (lifecycle->audit != NULL)
+         lifecycle->audit->fdt_irq100_count++;
+@@ -740,9 +758,13 @@ goodix_post_tls_lifecycle_handle_a0 (GoodixPostTlsLifecycle *lifecycle,
+         }
+       else
+         {
+-          if (!lifecycle->fdt_delta_classified ||
+-              !classify_fdt_delta (lifecycle, 1u, 2u))
++          if (!lifecycle->fdt_delta_classified)
+             goto unexpected;
++          if (!classify_fdt_delta (lifecycle, 1u, 2u))
++            {
++              pending_recovery = GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_DELTA;
++              goto unexpected;
++            }
+           memcpy (lifecycle->learned_fdt_table,
+                   lifecycle->current_fdt_table,
+                   sizeof lifecycle->learned_fdt_table);
+@@ -785,7 +807,10 @@ goodix_post_tls_lifecycle_handle_a0 (GoodixPostTlsLifecycle *lifecycle,
+           lifecycle->fdt_threshold = body[1];
+           lifecycle->fdt_threshold_valid = TRUE;
+           if (!classify_fdt_delta (lifecycle, 0u, 1u))
+-            goto unexpected;
++            {
++              pending_recovery = GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_DELTA;
++              goto unexpected;
++            }
+           submit_or_fail (lifecycle,
+                           submit_simple (lifecycle, 0x20,
+                                          GOODIX_POST_TLS_PHASE_FDT_20,
+@@ -859,8 +884,12 @@ goodix_post_tls_lifecycle_handle_a0 (GoodixPostTlsLifecycle *lifecycle,
+             {
+               g_message ("GOODIX_IRQ80 path=post-tls event=reject reason=limit count=%u",
+                          lifecycle->first_contact_irq80_count);
+-              lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
+-                                      "Goodix first-contact IRQ0080 limit exceeded");
++              lifecycle_fail_with_recovery (
++                lifecycle,
++                g_error_new_literal (GOODIX_POST_TLS_ERROR,
++                                     GOODIX_POST_TLS_ERROR_PROTOCOL,
++                                     "Goodix first-contact IRQ0080 limit exceeded"),
++                GOODIX_POST_TLS_RECOVERY_TRANSIENT_IRQ80_LIMIT);
+               break;
+             }
+           if (lifecycle->out_pending ||
+@@ -1034,7 +1063,7 @@ unexpected:
+       (guint) lifecycle->ack_seen, lifecycle->fdt_raw_count,
+       (guint) lifecycle->baseline_valid);
+     goodix_a0_message_clear (&message);
+-    lifecycle_fail (lifecycle, rejection);
++    lifecycle_fail_with_recovery (lifecycle, rejection, pending_recovery);
+   }
+ }
+ 
+@@ -1306,6 +1335,14 @@ goodix_post_tls_lifecycle_get_error (const GoodixPostTlsLifecycle *lifecycle)
+   return lifecycle != NULL ? lifecycle->error : NULL;
+ }
+ 
++GoodixPostTlsRecoveryReason
++goodix_post_tls_lifecycle_get_recovery_reason (
++  const GoodixPostTlsLifecycle *lifecycle)
++{
++  return lifecycle != NULL ? lifecycle->recovery_reason :
++                             GOODIX_POST_TLS_RECOVERY_NONE;
++}
++
+ gboolean
+ goodix_post_tls_lifecycle_needs_receive (
+   const GoodixPostTlsLifecycle *lifecycle)
+diff --git a/libfprint-driver/goodix_post_tls_lifecycle.h b/libfprint-driver/goodix_post_tls_lifecycle.h
+index ad985ae1837587dc3edb55c96cd7b19753985534..ed2e344e46a3ebb5c9f65a07d987c0013e46d34d 100644
+--- a/libfprint-driver/goodix_post_tls_lifecycle.h
++++ b/libfprint-driver/goodix_post_tls_lifecycle.h
+@@ -56,6 +56,14 @@ typedef enum
+   GOODIX_POST_TLS_FDT_SEED_ABSENT_ZERO,
+ } GoodixPostTlsFdtSeedMode;
+ 
++typedef enum
++{
++  GOODIX_POST_TLS_RECOVERY_NONE = 0,
++  GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_DELTA,
++  GOODIX_POST_TLS_RECOVERY_TRANSIENT_FDT_TOUCH_BITS,
++  GOODIX_POST_TLS_RECOVERY_TRANSIENT_IRQ80_LIMIT,
++} GoodixPostTlsRecoveryReason;
++
+ #define GOODIX_POST_TLS_FDT_TABLE_LENGTH 12u
+ #define GOODIX_POST_TLS_FDT_SAMPLE_LIMIT 3u
+ #define GOODIX_POST_TLS_FDT_RETRY_LIMIT 0u
+@@ -193,6 +201,8 @@ GoodixPostTlsCaptureProfile goodix_post_tls_lifecycle_get_capture_profile (
+   const GoodixPostTlsLifecycle *lifecycle);
+ const GError *goodix_post_tls_lifecycle_get_error (
+   const GoodixPostTlsLifecycle *lifecycle);
++GoodixPostTlsRecoveryReason goodix_post_tls_lifecycle_get_recovery_reason (
++  const GoodixPostTlsLifecycle *lifecycle);
+ gboolean goodix_post_tls_lifecycle_needs_receive (
+   const GoodixPostTlsLifecycle *lifecycle);
+ gboolean goodix_post_tls_lifecycle_copy_baseline (
+diff --git a/libfprint-driver/goodix_secure_session.c b/libfprint-driver/goodix_secure_session.c
+index 468b88eb9ff2a25bdc948ebc26eb41c1928d4d56..32a98c20ac2f0f665b20c38febff9c66d73407fe 100644
+--- a/libfprint-driver/goodix_secure_session.c
++++ b/libfprint-driver/goodix_secure_session.c
+@@ -1414,3 +1414,26 @@ goodix_secure_session_needs_receive (const GoodixSecureSession *session)
+          session->phase != GOODIX_SECURE_PHASE_STOP &&
+          session->phase != GOODIX_SECURE_PHASE_TERMINAL;
+ }
++
++#ifdef GOODIX_ENABLE_TEST_SEAMS
++void
++goodix_secure_session_test_mark_stopped (GoodixSecureSession *session)
++{
++  g_return_if_fail (session != NULL);
++
++  if (session->pace_source_id != 0)
++    {
++      g_source_remove (session->pace_source_id);
++      session->pace_source_id = 0;
++    }
++  session->pace_pending = FALSE;
++  session->out_pending = FALSE;
++  session->phase = GOODIX_SECURE_PHASE_STOP;
++  if (session->backend_callback_owned)
++    {
++      goodix_fpi_usb_backend_set_out_completed_callback (session->backend,
++                                                          NULL, NULL);
++      session->backend_callback_owned = FALSE;
++    }
++}
++#endif
+diff --git a/libfprint-driver/goodix_secure_session.h b/libfprint-driver/goodix_secure_session.h
+index fb46371e95b5a41b03370d69b0dc2313f79e477c..5dbd32850ed6f78067c2f2b6a80e9ff915731576 100644
+--- a/libfprint-driver/goodix_secure_session.h
++++ b/libfprint-driver/goodix_secure_session.h
+@@ -204,6 +204,8 @@ GoodixProtocolFailureKind goodix_secure_session_test_e4_failure_kind (
+   GoodixE4ContractResult result);
+ const gchar *goodix_secure_session_test_e4_failure_message (
+   GoodixE4ContractResult result);
++void goodix_secure_session_test_mark_stopped (
++  GoodixSecureSession *session);
+ #endif
+ 
+ G_END_DECLS
+diff --git a/libfprint-driver/tests/test_goodix_enrollment_a0.c b/libfprint-driver/tests/test_goodix_enrollment_a0.c
+index eaffc7a17e8130f9f33cba2e01cbc676ea294484..9805dd47b2a341afdc1f8ab957ae86c3e26f657a 100644
+--- a/libfprint-driver/tests/test_goodix_enrollment_a0.c
++++ b/libfprint-driver/tests/test_goodix_enrollment_a0.c
+@@ -845,6 +845,7 @@ test_irq80_capture (gconstpointer data)
+   rearm_irq80_with_flags (&f, flags);
+   assert_irq80_no_progress (&f);
+   assert_no_contact_sources (context);
++  g_assert_cmpuint (f.audit.pre_contact_irq80_count, ==, 2u);
+   begin_contact (&f, 1u);
+   assert_no_contact_sources (context);
+   g_assert_cmpuint (f.down_count, ==, 1u);
+diff --git a/libfprint-driver/tests/test_goodix_fpimage_device.c b/libfprint-driver/tests/test_goodix_fpimage_device.c
+index 187b460078a9eb069e73cd66ffc12154afe45316..dda8988ba61a9574ec49aef2e8c589cb2192437b 100644
+--- a/libfprint-driver/tests/test_goodix_fpimage_device.c
++++ b/libfprint-driver/tests/test_goodix_fpimage_device.c
+@@ -16,6 +16,9 @@
+ #include "../goodix_u16_to_fpimage.h"
+ 
+ #include "test_sigfm_control.h"
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++#include "../goodix_chicago.h"
++#endif
+ 
+ #include "fpi-image-device.h"
+ #include "fp-device.h"
+@@ -24,6 +27,7 @@
+ 
+ #include <glib.h>
+ #include <glib/gstdio.h>
++#include <math.h>
+ #include <openssl/evp.h>
+ #include <openssl/ssl.h>
+ #include <string.h>
+@@ -47,6 +51,7 @@ typedef struct
+   gboolean              timed_out;
+   guint                 completion_count;
+   gboolean              success;
++  gboolean              verify_match;
+   GError               *error;
+   FpImage              *capture_image;
+   FpPrint              *enroll_print;
+@@ -202,6 +207,19 @@ identify_cb (FpDevice *device, GAsyncResult *res, gpointer user_data)
+   test_complete (f);
+ }
+ 
++static void
++verify_cb (FpDevice *device, GAsyncResult *res, gpointer user_data)
++{
++  TestFixture *f = user_data;
++  gboolean match = FALSE;
++  g_autoptr(FpPrint) print = NULL;
++
++  f->success = fp_device_verify_finish (device, res, &match, &print,
++                                        &f->error);
++  f->verify_match = match;
++  test_complete (f);
++}
++
+ static void
+ progress_cb (FpDevice     *device,
+              gint          completed_stages,
+@@ -1283,6 +1301,7 @@ typedef struct
+   gboolean fail_claim;
+   gboolean fail_release;
+   gboolean cancel_after_acquire;
++  gboolean allow_reopen;
+   guint in_submit_count;
+   guint out_submit_count;
+   guint8 validator[32];
+@@ -1710,8 +1729,11 @@ production_acquire_seam (
+ 
+   seam->acquire_count++;
+   g_string_append_c (seam->events, 'A');
+-  g_assert_cmpuint (goodix_test_gusb_get_open_count (), ==,
+-                    seam->acquire_count);
++  if (seam->allow_reopen)
++    g_assert_cmpuint (goodix_test_gusb_get_open_count (), ==, 1u);
++  else
++    g_assert_cmpuint (goodix_test_gusb_get_open_count (), ==,
++                      seam->acquire_count);
+   memset (audit, 0, sizeof *audit);
+   memset (coordinator_audit, 0, sizeof *coordinator_audit);
+   coordinator_audit->source = GOODIX_RUNTIME_COORDINATOR_SOURCE_LEGACY;
+@@ -2217,6 +2239,7 @@ test_d279_28_production_enrollment_starts_reviewed_graph (void)
+   GoodixFpiUsbBackend *backend;
+   guint64 generation;
+ 
++  seam.allow_reopen = TRUE;
+   fixture_open (f);
+   backend = goodix_device_context_get_fpi_usb_backend (f->ctx);
+   goodix_device_context_set_async_usb_submit_seam (
+@@ -4373,6 +4396,1020 @@ test_login_series (gconstpointer data)
+   goodix_test_sigfm_match_set_score (100);
+ }
+ 
++static void
++same_claim_fill_background (guint16 raw[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT])
++{
++  for (guint i = 0u; i < GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT; i++)
++    raw[i] = 2400u;
++}
++
++static void
++same_claim_fill_ridge_frame (guint16 raw[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT],
++                             double  dx,
++                             double  dy)
++{
++  for (guint y = 0u; y < GOODIX_CANONICAL_IMAGE_HEIGHT; y++)
++    for (guint x = 0u; x < GOODIX_CANONICAL_IMAGE_WIDTH; x++)
++      {
++        double rx = (double) x + dx - 38.0;
++        double ry = ((double) y + dy - 30.0) * 1.15;
++        double r = sqrt (rx * rx + ry * ry);
++        double theta = atan2 (ry, rx);
++        double phase = 0.85 * r + 0.4 * sin (2.0 * theta) + 0.15 * rx;
++        double val = 1550.0 + 380.0 * sin (phase);
++
++        if (val < 200.0)
++          val = 200.0;
++        if (val > 2350.0)
++          val = 2350.0;
++        raw[y * GOODIX_CANONICAL_IMAGE_WIDTH + x] = (guint16) val;
++      }
++}
++
++static GBytes *
++same_claim_build_encoded_plaintext (
++  const guint16 samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT])
++{
++  guint8 bytes[GOODIX_IMAGE_PLAINTEXT_LENGTH] = { 0 };
++  guint8 *packed = bytes + 8u;
++  guint32 crc;
++
++  bytes[0] = 0x20;
++  bytes[1] = 0x0a;
++  bytes[2] = 0x1e;
++  for (gsize group = 0u; group < GOODIX_IMAGE_PACKED_LENGTH; group += 6u)
++    {
++      guint16 v[4];
++      gsize wire_base = (group / 6u) * 4u;
++      guint8 *p = packed + group;
++
++      for (gsize item = 0u; item < 4u; item++)
++        {
++          gsize wire_index = wire_base + item;
++          gsize raster_index =
++            (wire_index % GOODIX_CANONICAL_IMAGE_HEIGHT) *
++              GOODIX_CANONICAL_IMAGE_WIDTH +
++            wire_index / GOODIX_CANONICAL_IMAGE_HEIGHT;
++          v[item] = (guint16) (samples[raster_index] & 0x0fffu);
++        }
++      p[0] = (guint8) (((v[0] >> 8) & 0x0fu) | ((v[1] & 0x0fu) << 4));
++      p[1] = (guint8) (v[0] & 0xffu);
++      p[2] = (guint8) (v[2] & 0xffu);
++      p[3] = (guint8) ((v[1] >> 4) & 0xffu);
++      p[4] = (guint8) ((v[3] >> 4) & 0xffu);
++      p[5] = (guint8) (((v[2] >> 8) & 0x0fu) | ((v[3] & 0x0fu) << 4));
++    }
++  crc = d279_25_crc32_mpeg2 (packed, GOODIX_IMAGE_PACKED_LENGTH);
++  bytes[7688] = (guint8) (crc >> 8);
++  bytes[7689] = (guint8) crc;
++  bytes[7690] = (guint8) (crc >> 24);
++  bytes[7691] = (guint8) (crc >> 16);
++  bytes[7692] = 0x88;
++  return g_bytes_new (bytes, sizeof bytes);
++}
++
++static FpPrint *
++same_claim_make_verify_print (FpDevice *dev)
++{
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++  GoodixChicago *c = goodix_chicago_new ();
++  guint8 otp[64];
++  guint16 background[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++  g_autoptr(GError) error = NULL;
++  g_autoptr(GoodixChicagoBytes) bytes = NULL;
++  FpPrint *print;
++
++  for (guint i = 0u; i < sizeof otp; i++)
++    otp[i] = (guint8) (i + 1u);
++  same_claim_fill_background (background);
++  g_assert_true (goodix_chicago_bind_preflight (c, otp, sizeof otp, 1u, &error));
++  g_assert_true (goodix_chicago_native_background (
++    c, background, G_N_ELEMENTS (background),
++    GOODIX_CANONICAL_IMAGE_WIDTH, GOODIX_CANONICAL_IMAGE_HEIGHT, 1u, &error));
++  g_assert_true (goodix_chicago_enroll_start (c, &error));
++  for (guint i = 0u; i < 32u && bytes == NULL; i++)
++    {
++      guint16 raw[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++      GoodixChicagoSample sample;
++      GoodixChicagoAdmission admission;
++
++      same_claim_fill_ridge_frame (raw, (double) i * 0.25, 0.0);
++      g_assert_true (goodix_chicago_native_preprocess (
++        c, raw, G_N_ELEMENTS (raw), 1u, &sample, &error));
++      admission = goodix_chicago_enroll (c, &sample, &bytes, &error);
++      g_assert_no_error (error);
++      g_assert_cmpint (admission, !=, GOODIX_CHICAGO_ERROR);
++      goodix_chicago_sample_clear (&sample);
++    }
++  g_assert_nonnull (bytes);
++  print = g_object_ref_sink (goodix_chicago_template_print (c, dev, bytes));
++  g_assert_true (goodix_chicago_validate_print (print, &error));
++  g_assert_no_error (error);
++  goodix_chicago_free (c);
++  return print;
++#else
++  TestFixture *tf = test_fixture_new ();
++  g_autoptr(FpPrint) template = NULL;
++  g_autoptr(FpPrint) result = NULL;
++  guint16 samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++
++  fixture_open (tf);
++  fpi_device_set_nr_enroll_stages (FP_DEVICE (tf->device), 1);
++  template = fp_print_new (FP_DEVICE (tf->device));
++  same_claim_fill_ridge_frame (samples, 0.0, 0.0);
++  tf->done = FALSE;
++  tf->completion_count = 0u;
++  fp_device_enroll (FP_DEVICE (tf->device), g_steal_pointer (&template), NULL,
++                    progress_cb, tf, NULL, (GAsyncReadyCallback) enroll_cb, tf);
++  goodix_device_context_emit_arm_complete (tf->ctx, NULL);
++  goodix_device_context_emit_finger_down (tf->ctx);
++  goodix_device_context_emit_image_ready (tf->ctx, samples,
++                                          G_N_ELEMENTS (samples));
++  goodix_device_context_emit_release_tail_complete (tf->ctx);
++  goodix_device_context_emit_finger_up_ready (tf->ctx);
++  test_wait (tf);
++  g_assert_no_error (tf->error);
++  g_assert_true (tf->success);
++  {
++    result = g_object_ref_sink (fp_print_new (dev));
++    fpi_print_set_type (result, FPI_PRINT_SIGFM);
++    fpi_print_add_print (result, tf->enroll_print);
++    g_assert_true (fp_print_compatible (result, dev));
++  }
++  fixture_close (tf);
++  test_fixture_free (tf);
++  return g_steal_pointer (&result);
++#endif
++}
++
++static guint64
++same_claim_start_post_tls (TestFixture *f)
++{
++  g_autoptr(GError) timeout = NULL;
++  g_autoptr(GError) error = NULL;
++  guint64 generation = goodix_device_context_get_generation (f->ctx);
++
++  g_assert_cmpuint (generation, >, 0u);
++  timeout = g_error_new_literal (G_USB_DEVICE_ERROR,
++                                 G_USB_DEVICE_ERROR_TIMED_OUT,
++                                 "synthetic quiet boundary");
++  goodix_device_context_complete_receive (f->ctx, generation, NULL, 0, timeout);
++  g_assert_cmpint (goodix_device_context_get_state (f->ctx), ==,
++                   GOODIX_DEVICE_CONTEXT_STATE_ACTIVE);
++  d279_24_complete_out (f->ctx, generation);
++  g_assert_true (
++    goodix_device_context_test_handoff_to_post_tls (f->ctx, &error));
++  g_assert_no_error (error);
++  return generation;
++}
++
++static guint64
++same_claim_drive_to_first_irq2 (TestFixture *f)
++{
++  guint64 generation = same_claim_start_post_tls (f);
++  guint16 background[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++  g_autoptr(GBytes) baseline = NULL;
++  guint8 af[16] = { 0 };
++  const guint8 typed82_body[2] = { 0x00, 0x20 };
++
++  same_claim_fill_background (background);
++  baseline = same_claim_build_encoded_plaintext (background);
++
++  d279_25_complete_and_ack (f->ctx, generation, 0xd4);
++  d279_24_complete_out (f->ctx, generation);
++  af[1] = 0x02;
++  {
++    g_autoptr(GBytes) frame = d279_24_build_response (0xae, af, sizeof af);
++    d279_25_feed_context_frame (f->ctx, generation, frame);
++  }
++  for (guint fdt_index = 0u; fdt_index < 3u; fdt_index++)
++    {
++      d279_25_complete_and_ack (f->ctx, generation, 0x36);
++      {
++        g_autoptr(GBytes) event = d279_24_build_event (
++          0x36, 0x0100, 0x0000, (guint16) (0x0300u + fdt_index * 0x20u));
++        d279_25_feed_context_frame (f->ctx, generation, event);
++      }
++      if (fdt_index == 0u)
++        {
++          g_autoptr(GBytes) nav = d279_24_build_nav ();
++          d279_25_complete_and_ack (f->ctx, generation, 0x50);
++          d279_25_feed_context_frame (f->ctx, generation, nav);
++        }
++      else if (fdt_index == 1u)
++        {
++          g_autoptr(GBytes) typed = d279_24_build_response (
++            0x82, typed82_body, sizeof typed82_body);
++          d279_25_complete_and_ack (f->ctx, generation, 0x82);
++          d279_25_feed_context_frame (f->ctx, generation, typed);
++          d279_25_complete_and_ack (f->ctx, generation, 0x20);
++          goodix_device_context_test_deliver_post_tls_plaintext (f->ctx,
++                                                                 baseline);
++        }
++    }
++  d279_25_complete_and_ack (f->ctx, generation, 0x32);
++  return generation;
++}
++
++static void
++same_claim_drain_cancelled (TestFixture *f,
++                            guint64      generation)
++{
++  GoodixFpiUsbBackend *backend =
++    goodix_device_context_get_fpi_usb_backend (f->ctx);
++  g_autoptr(GError) cancelled = g_error_new_literal (
++    G_IO_ERROR, G_IO_ERROR_CANCELLED, "synthetic cancelled transfer");
++  gint64 deadline = g_get_monotonic_time () + TEST_TIMEOUT_MS * 1000;
++
++  while (!f->done && g_get_monotonic_time () < deadline)
++    {
++      GoodixDeviceContextState state =
++        goodix_device_context_get_state (f->ctx);
++
++      if (state != GOODIX_DEVICE_CONTEXT_STATE_ACTIVE &&
++          state != GOODIX_DEVICE_CONTEXT_STATE_ACTIVATING)
++        {
++          if (goodix_fpi_usb_backend_get_out_outstanding (backend) > 0u)
++            goodix_fpi_usb_backend_complete_out (backend, generation,
++                                                 cancelled);
++          else if (goodix_fpi_usb_backend_get_outstanding (backend) > 0u)
++            goodix_device_context_complete_receive (f->ctx, generation, NULL,
++                                                    0, cancelled);
++          else
++            g_main_context_iteration (NULL, FALSE);
++        }
++      else
++        g_main_context_iteration (NULL, FALSE);
++    }
++  g_assert_true (f->done);
++}
++
++static void
++same_claim_complete_verify_capture (TestFixture *f,
++                                    guint64      generation)
++{
++  guint16 background[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++  guint16 ridge_samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++  g_autoptr(GBytes) baseline = NULL;
++  g_autoptr(GBytes) ridge = NULL;
++  g_autoptr(GBytes) down = d279_24_build_event (0x32, 0x0002, 0x003f, 0x0180);
++  g_autoptr(GBytes) up = d279_24_build_event (0x34, 0x0200, 0x0000, 0x0120);
++  g_autoptr(GBytes) nav = d279_24_build_nav ();
++  gsize nav_length;
++  const guint8 *nav_bytes;
++
++  same_claim_fill_background (background);
++  same_claim_fill_ridge_frame (ridge_samples, 0.0, 0.0);
++  baseline = same_claim_build_encoded_plaintext (background);
++  ridge = same_claim_build_encoded_plaintext (ridge_samples);
++
++  d279_25_feed_context_frame (f->ctx, generation, down);
++  d279_25_complete_and_ack (f->ctx, generation, 0x22);
++  goodix_device_context_test_deliver_post_tls_plaintext (f->ctx, ridge);
++  d279_25_complete_and_ack (f->ctx, generation, 0x34);
++  d279_25_feed_context_frame (f->ctx, generation, up);
++  d279_25_complete_and_ack (f->ctx, generation, 0x20);
++  goodix_device_context_test_deliver_post_tls_plaintext (f->ctx, baseline);
++  d279_25_complete_and_ack (f->ctx, generation, 0x50);
++  nav_bytes = g_bytes_get_data (nav, &nav_length);
++  goodix_device_context_complete_receive (f->ctx, generation, nav_bytes,
++                                          nav_length, NULL);
++  test_wait (f);
++}
++
++static void
++test_same_claim_cancel_verify_then_identify (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GCancellable) first_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) second_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) pre_sync_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) mid_tls_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) enroll_cancellable = g_cancellable_new ();
++  g_autoptr(GPtrArray) gallery = g_ptr_array_new_with_free_func (
++    g_object_unref);
++  g_autoptr(FpPrint) verify_print = NULL;
++  g_autoptr(FpPrint) template = NULL;
++  TestFixture *f = production_fixture_new (&seam);
++  GoodixFpiUsbBackend *backend;
++  GoodixProductionEnrollmentAudit audit;
++  GLogLevelFlags old_fatal;
++  guint64 generation;
++
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++
++  verify_print = same_claim_make_verify_print (FP_DEVICE (f->device));
++  f->done = FALSE;
++  f->completion_count = 0u;
++  fp_device_verify (FP_DEVICE (f->device), verify_print, first_cancellable,
++                    NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_assert_cmpint (goodix_post_tls_lifecycle_get_phase (
++                     goodix_device_context_get_post_tls_lifecycle (f->ctx)),
++                   ==, GOODIX_POST_TLS_PHASE_FIRST_IRQ2);
++
++  g_cancellable_cancel (first_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_assert_true (goodix_device_context_has_runtime_material (f->ctx));
++  g_assert_cmpuint (seam.material_release_count, ==, 0u);
++
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  fp_device_identify (FP_DEVICE (f->device), gallery, second_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_cancellable_cancel (second_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_clear_error (&f->error);
++
++  fixture_close (f);
++  goodix_fpimage_device_get_production_enrollment_audit (f->device, &audit);
++  g_assert_cmpstr (seam.events->str, ==, "ACRFACRF");
++  g_assert_true (audit.usb_backend_drained);
++  g_assert_cmpuint (audit.usb_outstanding_count, ==, 0u);
++  g_assert_cmpuint (audit.usb_out_outstanding_count, ==, 0u);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++
++  /* Cancelling during ACTIVATING (both pre-session RX sync and mid-TLS)
++   * drains the USB backend and allows same-Claim reopen via 0xA2 reentry. */
++  memset (&seam, 0, sizeof seam);
++  seam.allow_reopen = TRUE;
++  f = production_fixture_new (&seam);
++  fixture_open (f);
++  backend = goodix_device_context_get_fpi_usb_backend (f->ctx);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++  g_clear_object (&verify_print);
++  verify_print = same_claim_make_verify_print (FP_DEVICE (f->device));
++  f->done = FALSE;
++  f->completion_count = 0u;
++  fp_device_verify (FP_DEVICE (f->device), verify_print, pre_sync_cancellable,
++                    NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++  generation = goodix_device_context_get_generation (f->ctx);
++  g_assert_true (goodix_fpi_usb_backend_pre_session_sync_is_active (backend));
++  g_cancellable_cancel (pre_sync_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_assert_false (goodix_fpi_usb_backend_pre_session_sync_is_active (backend));
++
++  /* libfprint leaves FpImageDevice in ACTIVATING after activate_complete(error),
++   * emitting an activation state transition warning on the follow-up request. */
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  old_fatal = g_log_set_always_fatal (0);
++  fp_device_identify (FP_DEVICE (f->device), gallery, mid_tls_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  g_log_set_always_fatal (old_fatal);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++  generation = goodix_device_context_get_generation (f->ctx);
++  {
++    g_autoptr(GError) timeout = g_error_new_literal (
++      G_USB_DEVICE_ERROR, G_USB_DEVICE_ERROR_TIMED_OUT,
++      "synthetic quiet boundary");
++    goodix_device_context_complete_receive (f->ctx, generation, NULL, 0,
++                                            timeout);
++  }
++  g_assert_nonnull (goodix_device_context_get_secure_session (f->ctx));
++  g_cancellable_cancel (mid_tls_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  template = fp_print_new (FP_DEVICE (f->device));
++  old_fatal = g_log_set_always_fatal (0);
++  fp_device_enroll (FP_DEVICE (f->device), g_steal_pointer (&template),
++                    enroll_cancellable, progress_cb, f, NULL,
++                    (GAsyncReadyCallback) enroll_cb, f);
++  g_log_set_always_fatal (old_fatal);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFACRFAC");
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_cancellable_cancel (enroll_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_clear_error (&f->error);
++  fixture_close (f);
++  goodix_fpimage_device_get_production_enrollment_audit (f->device, &audit);
++  g_assert_cmpstr (seam.events->str, ==, "ACRFACRFACRF");
++  g_assert_true (audit.usb_backend_drained);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++}
++
++static void
++test_same_claim_cancel_enroll_reopen_and_sync_error_stays_poisoned (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GCancellable) first_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) second_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) third_cancellable = g_cancellable_new ();
++  g_autoptr(GPtrArray) gallery = g_ptr_array_new_with_free_func (
++    g_object_unref);
++  g_autoptr(FpPrint) template = NULL;
++  g_autoptr(FpPrint) verify_print = NULL;
++  g_autoptr(GError) transport_error = NULL;
++  TestFixture *f = production_fixture_new (&seam);
++  GLogLevelFlags old_fatal;
++  guint claims_before;
++  guint64 generation;
++
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++
++  template = fp_print_new (FP_DEVICE (f->device));
++  f->done = FALSE;
++  f->completion_count = 0u;
++  fp_device_enroll (FP_DEVICE (f->device), g_steal_pointer (&template),
++                    first_cancellable, progress_cb, f, NULL,
++                    (GAsyncReadyCallback) enroll_cb, f);
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_assert_true (goodix_device_context_has_dormant_enrollment_binding (f->ctx));
++
++  g_cancellable_cancel (first_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  verify_print = same_claim_make_verify_print (FP_DEVICE (f->device));
++  fp_device_verify (FP_DEVICE (f->device), verify_print, second_cancellable,
++                    NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++  generation = goodix_device_context_get_generation (f->ctx);
++  g_assert_cmpuint (generation, >, 0u);
++
++  transport_error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_FAILED,
++                                         "synthetic sync transport failure");
++  goodix_device_context_complete_receive (f->ctx, generation, NULL, 0,
++                                           transport_error);
++  test_wait (f);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_FAILED);
++  g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++
++  claims_before = seam.claim_count;
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  old_fatal = g_log_set_always_fatal (0);
++  fp_device_identify (FP_DEVICE (f->device), gallery, third_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  g_log_set_always_fatal (old_fatal);
++  test_wait (f);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_FAILED);
++  g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpuint (seam.claim_count, ==, claims_before);
++  g_assert_cmpuint (goodix_device_context_get_generation (f->ctx), ==, 0u);
++
++  g_clear_error (&f->error);
++  fixture_close (f);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++}
++
++static void
++same_claim_trigger_transient_post_tls (TestFixture *f,
++                                       guint64      generation,
++                                       guint        kind)
++{
++  guint8 af[16] = { 0 };
++  const guint8 typed82_body[2] = { 0x00, 0x20 };
++
++  d279_25_complete_and_ack (f->ctx, generation, 0xd4);
++  d279_24_complete_out (f->ctx, generation);
++  af[1] = 0x02;
++  {
++    g_autoptr(GBytes) frame = d279_24_build_response (0xae, af, sizeof af);
++    d279_25_feed_context_frame (f->ctx, generation, frame);
++  }
++  d279_25_complete_and_ack (f->ctx, generation, 0x36);
++  {
++    g_autoptr(GBytes) event = d279_24_build_event (0x36, 0x0100, 0x0000, 0x0300);
++    d279_25_feed_context_frame (f->ctx, generation, event);
++  }
++  {
++    g_autoptr(GBytes) nav = d279_24_build_nav ();
++    d279_25_complete_and_ack (f->ctx, generation, 0x50);
++    d279_25_feed_context_frame (f->ctx, generation, nav);
++  }
++  d279_25_complete_and_ack (f->ctx, generation, 0x36);
++  if (kind == 0u)
++    {
++      /* Valid touch-bit rejection at FDT_IRQ100_2. */
++      g_autoptr(GBytes) touch = d279_24_build_event (0x36, 0x0100, 0x0001,
++                                                     0x0320);
++      gsize length;
++      const guint8 *bytes = g_bytes_get_data (touch, &length);
++      goodix_device_context_complete_receive (f->ctx, generation, bytes, length,
++                                              NULL);
++      return;
++    }
++  {
++    g_autoptr(GBytes) event2 = d279_24_build_event (0x36, 0x0100, 0x0000,
++                                                    0x0320);
++    d279_25_feed_context_frame (f->ctx, generation, event2);
++  }
++  d279_25_complete_and_ack (f->ctx, generation, 0x82);
++  if (kind == 1u)
++    {
++      /* FDT delta outside threshold (delta 0x20 > threshold 0x05). */
++      const guint8 tight82[2] = { 0x00, 0x05 };
++      g_autoptr(GBytes) typed = d279_24_build_response (
++        0x82, tight82, sizeof tight82);
++      gsize length;
++      const guint8 *bytes = g_bytes_get_data (typed, &length);
++      goodix_device_context_complete_receive (f->ctx, generation, bytes, length,
++                                              NULL);
++      return;
++    }
++  {
++    g_autoptr(GBytes) typed = d279_24_build_response (
++      0x82, typed82_body, sizeof typed82_body);
++    d279_25_feed_context_frame (f->ctx, generation, typed);
++  }
++  {
++    guint16 background[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++    g_autoptr(GBytes) baseline = NULL;
++    same_claim_fill_background (background);
++    baseline = same_claim_build_encoded_plaintext (background);
++    d279_25_complete_and_ack (f->ctx, generation, 0x20);
++    goodix_device_context_test_deliver_post_tls_plaintext (f->ctx, baseline);
++  }
++  d279_25_complete_and_ack (f->ctx, generation, 0x36);
++  {
++    g_autoptr(GBytes) event3 = d279_24_build_event (0x36, 0x0100, 0x0000,
++                                                    0x0340);
++    d279_25_feed_context_frame (f->ctx, generation, event3);
++  }
++  d279_25_complete_and_ack (f->ctx, generation, 0x32);
++  /* 3rd IRQ0080 at FIRST_IRQ2 exceeds GOODIX_FIRST_CONTACT_IRQ80_LIMIT (2). */
++  for (guint i = 0u; i < 2u; i++)
++    {
++      g_autoptr(GBytes) irq80 = d279_24_build_event (0x32, 0x0080, 0x0001,
++                                                     0x0350);
++      d279_25_feed_context_frame (f->ctx, generation, irq80);
++      d279_25_complete_and_ack (f->ctx, generation, 0x32);
++    }
++  {
++    g_autoptr(GBytes) irq80_3 = d279_24_build_event (0x32, 0x0080, 0x0001,
++                                                     0x0350);
++    gsize length;
++    const guint8 *bytes = g_bytes_get_data (irq80_3, &length);
++    goodix_device_context_complete_receive (f->ctx, generation, bytes, length,
++                                            NULL);
++  }
++}
++
++static void
++test_same_claim_transient_recovery_8th_9th_boundary (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GPtrArray) gallery = g_ptr_array_new_with_free_func (
++    g_object_unref);
++  TestFixture *f = production_fixture_new (&seam);
++  guint claims_after_ninth;
++
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++
++  for (guint attempt = 1u; attempt <= 9u; attempt++)
++    {
++      g_autoptr(GCancellable) cancellable = g_cancellable_new ();
++      guint64 generation;
++
++      g_clear_error (&f->error);
++      f->done = FALSE;
++      f->completion_count = 0u;
++      f->success = FALSE;
++      fp_device_identify (FP_DEVICE (f->device), gallery, cancellable,
++                          NULL, NULL, NULL,
++                          (GAsyncReadyCallback) identify_cb, f);
++      g_assert_cmpuint (seam.claim_count, ==, attempt);
++      generation = same_claim_start_post_tls (f);
++      same_claim_trigger_transient_post_tls (f, generation,
++                                             (attempt - 1u) % 3u);
++      same_claim_drain_cancelled (f, generation);
++      g_assert_false (f->success);
++      g_assert_nonnull (f->error);
++      g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++    }
++
++  /* After 8 transient reopens, the 9th failure exceeds the bound and denies
++   * a 10th attempt in the same Claim without re-claiming USB. */
++  claims_after_ninth = seam.claim_count;
++  g_assert_cmpuint (claims_after_ninth, ==, 9u);
++  {
++    g_autoptr(GCancellable) tenth_cancellable = g_cancellable_new ();
++
++    g_clear_error (&f->error);
++    f->done = FALSE;
++    f->completion_count = 0u;
++    f->success = FALSE;
++    fp_device_identify (FP_DEVICE (f->device), gallery, tenth_cancellable,
++                        NULL, NULL, NULL,
++                        (GAsyncReadyCallback) identify_cb, f);
++    test_wait (f);
++    g_assert_false (f->success);
++    g_assert_nonnull (f->error);
++    g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++    g_assert_cmpuint (seam.claim_count, ==, claims_after_ninth);
++    g_assert_cmpuint (goodix_device_context_get_generation (f->ctx), ==, 0u);
++  }
++
++  g_clear_error (&f->error);
++  fixture_close (f);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++}
++
++static void
++same_claim_complete_full_enroll (TestFixture *f,
++                                 guint64      generation)
++{
++  const guint8 auxiliary_bytes[] = { 0x20, 0x01, 0x00, 0x88 };
++  g_autoptr(GBytes) auxiliary = g_bytes_new_static (auxiliary_bytes,
++                                                    sizeof auxiliary_bytes);
++  GoodixFpiUsbBackend *backend =
++    goodix_device_context_get_fpi_usb_backend (f->ctx);
++
++  for (guint attempt = 1u; attempt <= 48u && !f->done; attempt++)
++    {
++      guint16 ridge_samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++      g_autoptr(GBytes) primary = NULL;
++      g_autoptr(GBytes) irq2 = d279_24_build_event (
++        0x32, 0x0002, 0x002f, (guint16) (0x80u + attempt * 8u));
++
++      same_claim_fill_ridge_frame (ridge_samples,
++                                   (double) (attempt - 1u) * 0.25, 0.0);
++      primary = same_claim_build_encoded_plaintext (ridge_samples);
++
++      d279_25_feed_context_frame (f->ctx, generation, irq2);
++      d279_25_complete_and_ack (f->ctx, generation, 0x22);
++      goodix_device_context_test_deliver_post_tls_plaintext (f->ctx, primary);
++      d279_25_complete_and_ack (f->ctx, generation, 0x34);
++
++      if (attempt == 1u)
++        {
++          g_autoptr(GBytes) irq0200 = d279_24_build_event (
++            0x34, 0x0200, 0x0000, 0x48);
++          g_autoptr(GBytes) nav = d279_24_build_nav ();
++
++          d279_25_feed_context_frame (f->ctx, generation, irq0200);
++          d279_25_complete_and_ack (f->ctx, generation, 0x20);
++          goodix_device_context_test_deliver_post_tls_plaintext (f->ctx,
++                                                                 auxiliary);
++          d279_25_complete_and_ack (f->ctx, generation, 0x32);
++          d279_25_complete_and_ack (f->ctx, generation, 0x50);
++          d279_25_feed_context_frame (f->ctx, generation, nav);
++          d279_25_complete_and_ack (f->ctx, generation, 0x32);
++        }
++      else
++        {
++          g_autoptr(GBytes) irq0100 = d279_24_build_event (
++            0x36, 0x0100, 0x003f, (guint16) (0x80u + attempt * 8u));
++          g_autoptr(GBytes) irq0200 = d279_24_build_event (
++            0x34, 0x0200, 0x0000, (guint16) (0x40u + attempt * 8u));
++          gsize irq_length;
++          const guint8 *irq_bytes;
++
++          d279_25_complete_and_ack (f->ctx, generation, 0x36);
++          d279_25_feed_context_frame (f->ctx, generation, irq0100);
++          d279_25_complete_and_ack (f->ctx, generation, 0x20);
++          goodix_device_context_test_deliver_post_tls_plaintext (f->ctx,
++                                                                 auxiliary);
++          d279_25_complete_and_ack (f->ctx, generation, 0x34);
++          irq_bytes = g_bytes_get_data (irq0200, &irq_length);
++          goodix_device_context_complete_receive (f->ctx, generation,
++                                                  irq_bytes, irq_length, NULL);
++          if (goodix_fpi_usb_backend_get_out_outstanding (backend) > 0u)
++            d279_25_complete_and_ack (f->ctx, generation, 0x32);
++          else
++            break;
++        }
++      {
++        gint64 deadline = g_get_monotonic_time () + TEST_TIMEOUT_MS * 1000;
++        while (f->enroll_progress_count < attempt && !f->done &&
++               g_get_monotonic_time () < deadline)
++          g_main_context_iteration (NULL, FALSE);
++        g_assert_cmpuint (f->enroll_progress_count, ==, attempt);
++      }
++    }
++  test_wait (f);
++  g_assert_true (goodix_fpi_usb_backend_is_drained (backend));
++}
++
++static void
++test_same_claim_after_completed_match_and_enroll (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GCancellable) first_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) second_cancellable = g_cancellable_new ();
++  g_autoptr(GPtrArray) gallery = g_ptr_array_new_with_free_func (
++    g_object_unref);
++  g_autoptr(FpPrint) verify_print = NULL;
++  TestFixture *f = production_fixture_new (&seam);
++  guint64 generation;
++
++  /* Sub-case A: completed VERIFY MATCH -> subsequent IDENTIFY in same Claim. */
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++  verify_print = same_claim_make_verify_print (FP_DEVICE (f->device));
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->verify_match = FALSE;
++  fp_device_verify (FP_DEVICE (f->device), verify_print, first_cancellable,
++                    NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++  generation = same_claim_drive_to_first_irq2 (f);
++  same_claim_complete_verify_capture (f, generation);
++  g_assert_no_error (f->error);
++  g_assert_true (f->success);
++  g_assert_true (f->verify_match);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  fp_device_identify (FP_DEVICE (f->device), gallery, second_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_cancellable_cancel (second_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_clear_error (&f->error);
++  fixture_close (f);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++
++  /* Sub-case B: completed ENROLL -> subsequent VERIFY in same Claim. */
++  {
++    g_autoptr(GCancellable) enroll_cancel = g_cancellable_new ();
++    g_autoptr(GCancellable) verify_cancel = g_cancellable_new ();
++    g_autoptr(FpPrint) template = NULL;
++    g_autoptr(FpPrint) enrolled_print = NULL;
++
++    memset (&seam, 0, sizeof seam);
++    seam.allow_reopen = TRUE;
++    f = production_fixture_new (&seam);
++    fixture_open (f);
++    goodix_device_context_set_async_usb_submit_seam (
++      f->ctx, production_graph_submit_seam, &seam);
++
++    template = fp_print_new (FP_DEVICE (f->device));
++    f->done = FALSE;
++    f->completion_count = 0u;
++    f->enroll_progress_count = 0u;
++    fp_device_enroll (FP_DEVICE (f->device), g_steal_pointer (&template),
++                      enroll_cancel, progress_cb, f, NULL,
++                      (GAsyncReadyCallback) enroll_cb, f);
++    generation = same_claim_drive_to_first_irq2 (f);
++    same_claim_complete_full_enroll (f, generation);
++    g_assert_no_error (f->error);
++    g_assert_true (f->success);
++    g_assert_nonnull (f->enroll_print);
++    g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++    enrolled_print = g_steal_pointer (&f->enroll_print);
++
++    f->done = FALSE;
++    f->completion_count = 0u;
++    f->success = FALSE;
++    f->verify_match = FALSE;
++    fp_device_verify (FP_DEVICE (f->device), enrolled_print, verify_cancel,
++                      NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++    g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++    g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++    generation = same_claim_drive_to_first_irq2 (f);
++    same_claim_complete_verify_capture (f, generation);
++    g_assert_no_error (f->error);
++    g_assert_true (f->success);
++    g_assert_true (f->verify_match);
++    fixture_close (f);
++    test_fixture_free (f);
++    production_seam_clear (&seam);
++  }
++}
++
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++static void
++test_same_claim_pre_contact_guard_aborts_enroll (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GCancellable) first_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) second_cancellable = g_cancellable_new ();
++  g_autoptr(FpPrint) template = NULL;
++  g_autoptr(FpPrint) retry_template = NULL;
++  guint16 ridge_samples[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT];
++  g_autoptr(GBytes) primary = NULL;
++  g_autoptr(GBytes) irq80 = d279_24_build_event (0x32, 0x0080, 0x0001, 0x0350);
++  g_autoptr(GBytes) irq2 = d279_20_build_irq2 ();
++  TestFixture *f = production_fixture_new (&seam);
++  guint64 generation;
++
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++
++  template = fp_print_new (FP_DEVICE (f->device));
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->enroll_progress_count = 0u;
++  fp_device_enroll (FP_DEVICE (f->device), g_steal_pointer (&template),
++                    first_cancellable, progress_cb, f, NULL,
++                    (GAsyncReadyCallback) enroll_cb, f);
++  generation = same_claim_drive_to_first_irq2 (f);
++
++  /* Feed one pre-contact IRQ0080 (contacts == 0), then first contact + B0. */
++  d279_25_feed_context_frame (f->ctx, generation, irq80);
++  d279_25_complete_and_ack (f->ctx, generation, 0x32);
++  d279_25_feed_context_frame (f->ctx, generation, irq2);
++  d279_25_complete_and_ack (f->ctx, generation, 0x22);
++  same_claim_fill_ridge_frame (ridge_samples, 0.0, 0.0);
++  primary = same_claim_build_encoded_plaintext (ridge_samples);
++  goodix_device_context_test_deliver_post_tls_plaintext (f->ctx, primary);
++
++  {
++    g_autoptr(GBytes) ack34 = d279_24_build_ack (0x34);
++    gsize ack34_length;
++    const guint8 *ack34_bytes = g_bytes_get_data (ack34, &ack34_length);
++
++    d279_24_complete_out (f->ctx, generation);
++    goodix_device_context_complete_receive (f->ctx, generation, ack34_bytes,
++                                            ack34_length, NULL);
++  }
++
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_null (f->enroll_print);
++  g_assert_cmpuint (f->enroll_progress_count, ==, 0u);
++  g_assert_nonnull (f->error);
++  g_assert_nonnull (strstr (f->error->message, "pre-contact IRQ0080 disturbance"));
++
++  /* A subsequent ENROLL retry in the same Claim cleanly reopens. */
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  retry_template = fp_print_new (FP_DEVICE (f->device));
++  fp_device_enroll (FP_DEVICE (f->device), g_steal_pointer (&retry_template),
++                    second_cancellable, progress_cb, f, NULL,
++                    (GAsyncReadyCallback) enroll_cb, f);
++  g_assert_false (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpstr (seam.events->str, ==, "ACRFAC");
++  generation = same_claim_drive_to_first_irq2 (f);
++  g_cancellable_cancel (second_cancellable);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_error (f->error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++  g_clear_error (&f->error);
++
++  fixture_close (f);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++}
++#endif
++
++static void
++test_same_claim_critical_failure_denies_reopen (void)
++{
++  ProductionOpenSeam seam = { 0 };
++  g_autoptr(GCancellable) first_cancellable = g_cancellable_new ();
++  g_autoptr(GCancellable) second_cancellable = g_cancellable_new ();
++  g_autoptr(GPtrArray) gallery = g_ptr_array_new_with_free_func (
++    g_object_unref);
++  g_autoptr(GError) fatal = g_error_new_literal (
++    FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO, "E4 live validator differs");
++  TestFixture *f = production_fixture_new (&seam);
++  guint claims_before;
++  guint64 generation;
++
++  /* Sub-case A: transient error followed by independent critical failure during
++   * teardown must revoke reopenability permanently. */
++  seam.allow_reopen = TRUE;
++  fixture_open (f);
++  goodix_device_context_set_async_usb_submit_seam (
++    f->ctx, production_graph_submit_seam, &seam);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  fp_device_identify (FP_DEVICE (f->device), gallery, first_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  generation = same_claim_start_post_tls (f);
++  goodix_device_context_set_deactivation_held (f->ctx, TRUE);
++  same_claim_trigger_transient_post_tls (f, generation, 2u);
++  wait_for_context_state (f->ctx, GOODIX_DEVICE_CONTEXT_STATE_DEACTIVATING);
++  goodix_device_context_test_inject_protocol_failure (f->ctx, fatal);
++  goodix_device_context_set_deactivation_held (f->ctx, FALSE);
++  goodix_device_context_complete_deactivation (f->ctx);
++  same_claim_drain_cancelled (f, generation);
++  g_assert_false (f->success);
++  g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++
++  claims_before = seam.claim_count;
++  g_clear_error (&f->error);
++  f->done = FALSE;
++  f->completion_count = 0u;
++  f->success = FALSE;
++  fp_device_identify (FP_DEVICE (f->device), gallery, second_cancellable,
++                      NULL, NULL, NULL,
++                      (GAsyncReadyCallback) identify_cb, f);
++  test_wait (f);
++  g_assert_false (f->success);
++  g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++  g_assert_cmpuint (seam.claim_count, ==, claims_before);
++  g_assert_cmpuint (goodix_device_context_get_generation (f->ctx), ==, 0u);
++  g_clear_error (&f->error);
++  fixture_close (f);
++  test_fixture_free (f);
++  production_seam_clear (&seam);
++
++  /* Sub-case B: processing failure racing with concurrent cancellation must
++   * take precedence and deny reopening. */
++  {
++    g_autoptr(GCancellable) verify_cancel = g_cancellable_new ();
++    g_autoptr(GCancellable) next_cancel = g_cancellable_new ();
++    g_autoptr(FpPrint) verify_print = NULL;
++
++    memset (&seam, 0, sizeof seam);
++    seam.allow_reopen = TRUE;
++    f = production_fixture_new (&seam);
++    fixture_open (f);
++    goodix_device_context_set_async_usb_submit_seam (
++      f->ctx, production_graph_submit_seam, &seam);
++    verify_print = same_claim_make_verify_print (FP_DEVICE (f->device));
++    f->done = FALSE;
++    f->completion_count = 0u;
++    fp_device_verify (FP_DEVICE (f->device), verify_print, verify_cancel,
++                      NULL, NULL, NULL, (GAsyncReadyCallback) verify_cb, f);
++    generation = same_claim_drive_to_first_irq2 (f);
++    goodix_device_context_set_deactivation_held (f->ctx, TRUE);
++    g_cancellable_cancel (verify_cancel);
++    wait_for_context_state (f->ctx, GOODIX_DEVICE_CONTEXT_STATE_DEACTIVATING);
++    FP_IMAGE_DEVICE_GET_CLASS (f->device)->verify_result (
++      FP_IMAGE_DEVICE (f->device), FALSE, FALSE);
++    goodix_device_context_set_deactivation_held (f->ctx, FALSE);
++    same_claim_drain_cancelled (f, generation);
++    g_assert_false (f->success);
++    g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++
++    claims_before = seam.claim_count;
++    g_clear_error (&f->error);
++    f->done = FALSE;
++    f->completion_count = 0u;
++    f->success = FALSE;
++    fp_device_identify (FP_DEVICE (f->device), gallery, next_cancel,
++                        NULL, NULL, NULL,
++                        (GAsyncReadyCallback) identify_cb, f);
++    test_wait (f);
++    g_assert_false (f->success);
++    g_assert_true (goodix_device_context_get_poisoned (f->ctx));
++    g_assert_nonnull (f->error);
++    g_assert_cmpuint (seam.claim_count, ==, claims_before);
++    g_clear_error (&f->error);
++    fixture_close (f);
++    test_fixture_free (f);
++    production_seam_clear (&seam);
++  }
++}
++
+ int
+ main (int argc, char **argv)
+ {
+@@ -4465,6 +5502,20 @@ main (int argc, char **argv)
+                    test_d279_08_production_release_failure);
+   g_test_add_func ("/goodix-fpimage-device/d279-09-production-activation-binding",
+                    test_d279_09_production_activation_binding);
++  g_test_add_func ("/goodix-fpimage-device/same-claim-cancel-verify-then-identify",
++                   test_same_claim_cancel_verify_then_identify);
++  g_test_add_func ("/goodix-fpimage-device/same-claim-cancel-enroll-reopen-and-sync-error",
++                   test_same_claim_cancel_enroll_reopen_and_sync_error_stays_poisoned);
++  g_test_add_func ("/goodix-fpimage-device/same-claim-transient-recovery-8th-9th-boundary",
++                   test_same_claim_transient_recovery_8th_9th_boundary);
++  g_test_add_func ("/goodix-fpimage-device/same-claim-after-completed-match-and-enroll",
++                   test_same_claim_after_completed_match_and_enroll);
++#ifdef GOODIX_LIBFPRINT_CHICAGO
++  g_test_add_func ("/goodix-fpimage-device/same-claim-pre-contact-guard-aborts-enroll",
++                   test_same_claim_pre_contact_guard_aborts_enroll);
++#endif
++  g_test_add_func ("/goodix-fpimage-device/same-claim-critical-failure-denies-reopen",
++                   test_same_claim_critical_failure_denies_reopen);
+   g_test_add_func ("/goodix-fpimage-device/d279-09-production-activation-sync-failure",
+                    test_d279_09_production_activation_sync_failure);
+   g_test_add_func ("/goodix-fpimage-device/d279-28-production-enrollment-graph",
+diff --git a/production/host-test-only-symbols.txt b/production/host-test-only-symbols.txt
+index 8e3938802ce965c3820fbfe00ed57155f5f781fa..448f35d279c5bac11383ac66c36d899a43a8b949 100644
+--- a/production/host-test-only-symbols.txt
++++ b/production/host-test-only-symbols.txt
+@@ -45,3 +45,7 @@ goodix_chicago_test_bind
+ goodix_device_context_test_chicago_pairing_activation
+ goodix_device_context_test_chicago_native_source_guard
+ goodix_device_context_test_chicago_prepare
++goodix_device_context_test_inject_protocol_failure
++goodix_device_context_test_handoff_to_post_tls
++goodix_device_context_test_deliver_post_tls_plaintext
++goodix_secure_session_test_mark_stopped
+diff --git a/production/source-files.sha256 b/production/source-files.sha256
+index fa2eda63fc08e41678e4704e97c2bfdd0eb6a071..5e51f3db52cdeb9b46f6a44f1340191a45401a92 100644
+--- a/production/source-files.sha256
++++ b/production/source-files.sha256
+@@ -28,14 +28,14 @@ f6613343ed942cc9754da0018b7ec51ae43a19708ed74a0fb5740fa0cea2ed1e  libfprint-driv
+ ffc37a854dba25defabd86a4a12d52e1d78e39fa4cbd12eebad078937777eef7  libfprint-driver/goodix_enrollment_outbound_transaction.h
+ 0a4816874062b5ce76919a5e25b2d1516d91617dac3a2a7beac5e7e383b79ea9  libfprint-driver/goodix_enrollment_pipeline.c
+ 7f6fb87f2097a14b753aba0a140417ebee58046d4620014cbded033b612de9b7  libfprint-driver/goodix_enrollment_pipeline.h
+-d4e49d000cc777ee7bb9c14c38cc424681f59ed5c359eb541f5e3ec4312bc83c  libfprint-driver/goodix_enrollment_post_tls_events.c
+-f199952b03860c355be18a92cf09ed0b24792f9853b49f873663d20614c2231e  libfprint-driver/goodix_enrollment_post_tls_events.h
++d9100eb030bd28309842d2839dd8e09cb4a4f80d43f268b3c16ffd384ad5b65b  libfprint-driver/goodix_enrollment_post_tls_events.c
++947a7152c49cba831f9d96851b3ee0fce910c3cba1c4fa31406255ad1f91c6d1  libfprint-driver/goodix_enrollment_post_tls_events.h
+ 1ef2583d3d6648becb6f9eca671d4a35f7ef432ca475c62cd1bb73b6ef658473  libfprint-driver/goodix_fdt_irq_policy.c
+ b7728ac902683437c45e213334af850f82cb60c0cd41af7ce02ca5e19aec9bc0  libfprint-driver/goodix_fdt_irq_policy.h
+-9bed38a3f8b74713532d3c38d1cb7c8e1f1e618af4152522984ca16c911e4929  libfprint-driver/goodix_fpi_usb_backend.c
++c83ca84d62c8a3dd0620df0e0944ce62124d26cf5338e00a25d26b1804806430  libfprint-driver/goodix_fpi_usb_backend.c
+ a97182d88dfecdac943a43264b5378d89e9822f7612fd31c7e7e8108b2ce49ed  libfprint-driver/goodix_fpi_usb_backend.h
+-0fb88edb69ce4cccf7a6fefa4636fbf429dd2a26621d70bcd61ce4666db514c8  libfprint-driver/goodix_fpimage_device.c
+-800343e28dbe9b837ea50427e79450b9546981505126c8466f6997380afcea99  libfprint-driver/goodix_fpimage_device.h
++627d6db1d4861468ebec5371aba74c5a5cc0615decaceaf7a946b96ec5f28999  libfprint-driver/goodix_fpimage_device.c
++05734d462fc6b98fcd60d2c8a9e75dcef4af811e0ed06ebd5d1dc08227cc2d1a  libfprint-driver/goodix_fpimage_device.h
+ c8b521130bacb6bf9ef734488abddb0917f5df3e5623e871032a152d16dc2f8c  libfprint-driver/goodix_fpimage_pipeline.c
+ 9a134f948928714925be9dd06b73b08b1b869096c0279038c626e2e9ba7a1c61  libfprint-driver/goodix_fpimage_pipeline.h
+ c180915ff0f29d4f32fe58e93de9756da9880993fd8f3ebe721a5558aafee7f3  libfprint-driver/goodix_image_decoder.c
+@@ -48,16 +48,16 @@ b86e53ca41b64d16f5088d5b6348a60d00c58ea144cecd2f667542f78f951d14  libfprint-driv
+ 2d9a452ab18b3e7595dc9b72c85141c109b3f013095a12700ad3231df594bc40  libfprint-driver/goodix_pairing_crypto.h
+ 2c64997b576bb6882d85bdd36d9b70b6b9e68a736ec40a003da13f2ab28de4da  libfprint-driver/goodix_pairing_provision.c
+ 364c316629ab42162c5dfa6c847840d92610136f4727b6b8375ce0fe75968519  libfprint-driver/goodix_pairing_provision.h
+-799302b594c90bc990bd8cc3e2eaa6ff6e7138eef7a21a50723bd67313d6c733  libfprint-driver/goodix_post_tls_lifecycle.c
+-32858dd7e7a4091c0c9d9901dc4256e6b0550eb7231bdd6be65bfd5777d6c9f6  libfprint-driver/goodix_post_tls_lifecycle.h
++e03ccdd8beb6b3c0799dacbfabf2f0c358c2bf8b4872a62c2b003b73fc01c54d  libfprint-driver/goodix_post_tls_lifecycle.c
++21f9a427b055a8843fa0be7ae62e373ecaaf926d5464e75c47cbd24ae4699eb3  libfprint-driver/goodix_post_tls_lifecycle.h
+ 29faedbd5fd9909c2bdacc63b16f3b9845e6142643465b14436ab5b7bb9f456c  libfprint-driver/goodix_runtime_coordinator.c
+ b586d0c47be7e206977b203e49add5f342513d6a90c96f066ec79b1f93e1e946  libfprint-driver/goodix_runtime_coordinator.h
+ 5ea98984c21a22bcda4f6e07ff653d109e2b6f43f31308689af32f59660e7a62  libfprint-driver/goodix_runtime_inputs.c
+ e741d27dfbfc87da1d9a2adc56b9db59724564bc459e4f4b5168476f6bd140b6  libfprint-driver/goodix_runtime_inputs.h
+ c4da1ce2f0d398469646f80f1c63cd3c873c69547c35f346c17322499e442db5  libfprint-driver/goodix_runtime_material.c
+ ee03a6b80ad4b6bbb02e2dc99cca568df355f02b67d571520be0da0c72047870  libfprint-driver/goodix_runtime_material.h
+-7c72b00b2a47c50d006e642e543f6cda5ea33d7e44f1f8151dc7dd2c24fe8e9e  libfprint-driver/goodix_secure_session.c
+-5cb9e79f0b72e1a115919c1e590c2de68ab050322f5d821937d5a73b960401cb  libfprint-driver/goodix_secure_session.h
++c83a1c3a1ccd2f7894ddc964a876b41b2c656d0ad0356fc6439b39025566bcf4  libfprint-driver/goodix_secure_session.c
++6e810da71e8ee9360d0d038133e1fdb34ddda3f3705a9d6b74916b8395524c19  libfprint-driver/goodix_secure_session.h
+ 6639e2ca4745d3d3d0d4b3d5af19782f8b5e2bd1d9d9c9e25c90539481e2d621  libfprint-driver/goodix_self_state.c
+ a3ac6b55416c19d2f9f01c260a3e97aa434f08c9197f017675b63303e1ab8bc4  libfprint-driver/goodix_self_state.h
+ 27065b8fe24f8ce635bfbb720ef526ef93009e3860a4b7fd39ff7f9d8141ff1e  libfprint-driver/goodix_target_material.c

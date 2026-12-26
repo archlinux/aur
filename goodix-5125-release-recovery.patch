@@ -1,0 +1,1670 @@
+--- a/libfprint-driver/goodix_enrollment_command_plan.c
++++ b/libfprint-driver/goodix_enrollment_command_plan.c
+@@ -278,6 +278,28 @@
+          goodix_enrollment_pipeline_is_failed (plan->pipeline);
+ }
+ 
++gboolean
++goodix_enrollment_command_plan_retry_release_sample (
++  GoodixEnrollmentCommandPlan *plan, GError **error)
++{
++  if (plan == NULL || plan->failed ||
++      !goodix_enrollment_pipeline_retry_release_sample (plan->pipeline, error))
++    return plan_fail (plan, GOODIX_ENROLLMENT_PLAN_ERROR_STATE,
++                      "release sample retry is outside recovery", error);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_command_plan_begin_release_timeout (
++  GoodixEnrollmentCommandPlan *plan, GError **error)
++{
++  if (plan == NULL || plan->failed || !goodix_enrollment_pipeline_begin_release_timeout (
++        plan->pipeline, error))
++    return plan_fail (plan, GOODIX_ENROLLMENT_PLAN_ERROR_STATE,
++                      "release timeout is outside an IRQ0200 wait", error);
++  return TRUE;
++}
++
+ GoodixEnrollmentEvent
+ goodix_enrollment_command_plan_get_expected_event (
+   const GoodixEnrollmentCommandPlan *plan)
+--- a/libfprint-driver/goodix_enrollment_command_plan.h
++++ b/libfprint-driver/goodix_enrollment_command_plan.h
+@@ -92,6 +92,10 @@
+   const GoodixEnrollmentCommandPlan *plan);
+ gboolean goodix_enrollment_command_plan_is_failed (
+   const GoodixEnrollmentCommandPlan *plan);
++gboolean goodix_enrollment_command_plan_retry_release_sample (
++  GoodixEnrollmentCommandPlan *plan, GError **error);
++gboolean goodix_enrollment_command_plan_begin_release_timeout (
++  GoodixEnrollmentCommandPlan *plan, GError **error);
+ GoodixEnrollmentEvent goodix_enrollment_command_plan_get_expected_event (
+   const GoodixEnrollmentCommandPlan *plan);
+ 
+--- a/libfprint-driver/goodix_enrollment_fdt_state.c
++++ b/libfprint-driver/goodix_enrollment_fdt_state.c
+@@ -67,6 +67,23 @@
+ }
+ 
+ gboolean
++goodix_enrollment_fdt_state_set_initial_down (
++  GoodixEnrollmentFdtState *state, const guint8 *table12, GError **error)
++{
++  if (state == NULL || table12 == NULL || state->failed ||
++      state->current_stage != 0u || state->down_stage != 0u)
++    return fail (state, GOODIX_ENROLLMENT_FDT_ERROR_ORDER,
++                 "initial FDT down table is already set", error);
++  for (guint i = 0u; i < 6u; i++)
++    if (table12[i * 2u] != 0x80u || table12[i * 2u + 1u] < 1u ||
++        table12[i * 2u + 1u] > 254u)
++      return fail (state, GOODIX_ENROLLMENT_FDT_ERROR_RANGE,
++                   "initial FDT down table components are invalid", error);
++  memcpy (state->down_table, table12, GOODIX_ENROLLMENT_FDT_TABLE_LENGTH);
++  return TRUE;
++}
++
++gboolean
+ goodix_enrollment_fdt_state_refresh_irq80 (
+   GoodixEnrollmentFdtState *state,
+   const guint8 raw[GOODIX_ENROLLMENT_FDT_TABLE_LENGTH],
+@@ -168,6 +185,7 @@
+   const GoodixEnrollmentCommandIntent *intent,
+   guint16                              timestamp,
+   gboolean                             timestamp_available,
++  gboolean                             allow_initial_down,
+   GoodixEnrollmentResolvedMaterial    *resolved,
+   GError                             **error)
+ {
+@@ -199,7 +217,8 @@
+     }
+   else if (intent->body_class == GOODIX_ENROLLMENT_BODY_FDT_0901)
+     {
+-      if (intent->stage_index < 2u || state->down_stage + 1u != intent->stage_index ||
++      if ((!allow_initial_down && intent->stage_index < 2u) ||
++          state->down_stage + 1u != intent->stage_index ||
+           timestamp_available)
+         return fail (state, GOODIX_ENROLLMENT_FDT_ERROR_MATERIAL,
+                      "previous-stage down table is unavailable", error);
+--- a/libfprint-driver/goodix_enrollment_fdt_state.h
++++ b/libfprint-driver/goodix_enrollment_fdt_state.h
+@@ -32,6 +32,8 @@
+ void goodix_enrollment_fdt_state_free (GoodixEnrollmentFdtState *state);
+ /* Refresh only the active DOWN table while IRQ2 is still pending. Stage and
+  * release provenance remain unchanged; output is assigned after validation. */
++gboolean goodix_enrollment_fdt_state_set_initial_down (
++  GoodixEnrollmentFdtState *state, const guint8 *table12, GError **error);
+ gboolean goodix_enrollment_fdt_state_refresh_irq80 (
+   GoodixEnrollmentFdtState *state,
+   const guint8 raw[GOODIX_ENROLLMENT_FDT_TABLE_LENGTH],
+@@ -56,6 +58,7 @@
+   const GoodixEnrollmentCommandIntent *intent,
+   guint16                            timestamp,
+   gboolean                           timestamp_available,
++  gboolean                           allow_initial_down,
+   GoodixEnrollmentResolvedMaterial  *resolved,
+   GError                           **error);
+ /* Enrollment zero branch only; atomic strict 1..254 derivation, no wrap. */
+--- a/libfprint-driver/goodix_enrollment_fpi_usb_binding.c
++++ b/libfprint-driver/goodix_enrollment_fpi_usb_binding.c
+@@ -1,6 +1,10 @@
+ /* SPDX-License-Identifier: LGPL-2.1-or-later */
+ /* Dormant binding from completion-gated enrollment OUT to FpiUsbBackend. */
+ #include "goodix_enrollment_fpi_usb_binding.h"
++#include <gio/gio.h>
++
++#define GOODIX_ENROLLMENT_RELEASE_TIMEOUT_MS 3000u
++#define GOODIX_RELEASE_SAMPLE_RETRY_DELAY_MS 1500u
+ 
+ typedef enum
+ {
+@@ -24,12 +28,58 @@
+   GError *terminal_error;
+   GoodixEnrollmentFpiUsbErrorFunc failed;
+   gpointer failed_data;
++  guint release_timeout_source;
++  guint release_sample_retry_source;
+ };
+ 
+ static GQuark
+ goodix_enrollment_usb_binding_error_quark (void)
+ {
+   return g_quark_from_static_string ("goodix-enrollment-fpi-usb-binding-error");
++}
++
++static void
++clear_release_timeout (GoodixEnrollmentFpiUsbBinding *binding)
++{
++  if (binding != NULL && binding->release_timeout_source != 0u)
++    {
++      g_source_remove (binding->release_timeout_source);
++      binding->release_timeout_source = 0u;
++    }
++}
++
++static gboolean release_timeout_dispatch (gpointer user_data);
++static gboolean release_sample_retry_dispatch (gpointer user_data);
++
++static void
++clear_release_sample_retry (GoodixEnrollmentFpiUsbBinding *binding)
++{
++  if (binding != NULL && binding->release_sample_retry_source != 0u)
++    {
++      g_source_remove (binding->release_sample_retry_source);
++      binding->release_sample_retry_source = 0u;
++    }
++}
++
++static void
++sync_release_timeout (GoodixEnrollmentFpiUsbBinding *binding)
++{
++  gboolean waiting;
++
++  if (binding == NULL)
++    return;
++  waiting = binding->terminal_error == NULL &&
++    !goodix_enrollment_fpi_usb_binding_has_pending (binding) &&
++    goodix_enrollment_post_tls_events_get_expected_event (binding->events) ==
++      GOODIX_ENROLLMENT_EVENT_IRQ0200;
++  if (!waiting)
++    {
++      clear_release_timeout (binding);
++      return;
++    }
++  if (binding->release_timeout_source == 0u)
++    binding->release_timeout_source = g_timeout_add (
++      GOODIX_ENROLLMENT_RELEASE_TIMEOUT_MS, release_timeout_dispatch, binding);
+ }
+ 
+ static gboolean
+@@ -39,6 +89,8 @@
+ {
+   if (binding != NULL && binding->terminal_error == NULL)
+     {
++      clear_release_timeout (binding);
++      clear_release_sample_retry (binding);
+       goodix_enrollment_post_tls_events_close_zero_window (binding->events);
+       binding->terminal_error = g_error_new_literal (
+         GOODIX_ENROLLMENT_USB_BINDING_ERROR,
+@@ -154,8 +206,8 @@
+ }
+ 
+ static gboolean
+-submit_if_graph_ready (GoodixEnrollmentFpiUsbBinding *binding,
+-                       GError                       **error)
++submit_if_graph_ready_inner (GoodixEnrollmentFpiUsbBinding *binding,
++                             GError                       **error)
+ {
+   GoodixEnrollmentEvent expected;
+ 
+@@ -176,6 +228,15 @@
+   return TRUE;
+ }
+ 
++static gboolean
++submit_if_graph_ready (GoodixEnrollmentFpiUsbBinding *binding,
++                       GError                       **error)
++{
++  gboolean accepted = submit_if_graph_ready_inner (binding, error);
++  sync_release_timeout (binding);
++  return accepted;
++}
++
+ GoodixEnrollmentFpiUsbBinding *
+ goodix_enrollment_fpi_usb_binding_new (
+   GoodixEnrollmentPostTlsEvents      *events,
+@@ -218,6 +279,8 @@
+   if (binding == NULL)
+     return;
+   g_return_if_fail (goodix_enrollment_fpi_usb_binding_can_free (binding));
++  clear_release_timeout (binding);
++  clear_release_sample_retry (binding);
+   goodix_fpi_usb_backend_set_out_completed_callback (binding->backend,
+                                                       NULL, NULL);
+   goodix_enrollment_outbound_transaction_free (binding->transaction);
+@@ -257,6 +320,106 @@
+         binding->transaction, error))
+     return binding_fail (binding, "enrollment USB OUT submission failed", error);
+   return TRUE;
++}
++
++gboolean
++goodix_enrollment_fpi_usb_binding_set_recovery_base (
++  GoodixEnrollmentFpiUsbBinding *binding, const guint8 *table12, GError **error)
++{
++  if (binding == NULL || binding->terminal_error != NULL)
++    return binding_fail (binding, "enrollment USB binding is absent or terminal", error);
++  return goodix_enrollment_post_tls_events_set_recovery_base (
++    binding->events, table12, error);
++}
++
++gboolean
++goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++  GoodixEnrollmentFpiUsbBinding *binding, GError **error)
++{
++  g_autoptr(GError) local_error = NULL;
++  GError **out = error != NULL ? error : &local_error;
++  gboolean ok;
++
++  clear_release_timeout (binding);
++  clear_release_sample_retry (binding);
++  if (binding == NULL || binding->terminal_error != NULL ||
++      goodix_enrollment_fpi_usb_binding_has_pending (binding) ||
++      goodix_enrollment_post_tls_events_get_expected_event (binding->events) !=
++        GOODIX_ENROLLMENT_EVENT_IRQ0200)
++    return binding_fail (binding, "release timeout has no IRQ0200 owner", out);
++  ok = goodix_enrollment_post_tls_events_begin_release_timeout (
++    binding->events, out);
++  if (ok)
++    ok = submit_if_graph_ready (binding, out);
++  if (!ok)
++    {
++      if (binding->terminal_error == NULL)
++        binding->terminal_error = *out != NULL ?
++          g_error_copy (*out) :
++          g_error_new_literal (GOODIX_ENROLLMENT_USB_BINDING_ERROR,
++                               GOODIX_ENROLLMENT_USB_BINDING_ERROR_STATE,
++                               "release timeout submission failed");
++      binding->audit->terminal = TRUE;
++    }
++  return ok;
++}
++
++static gboolean
++release_timeout_dispatch (gpointer user_data)
++{
++  GoodixEnrollmentFpiUsbBinding *binding = user_data;
++  g_autoptr(GError) error = NULL;
++
++  binding->release_timeout_source = 0u;
++  if (!goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++        binding, &error) && binding->failed != NULL)
++    binding->failed (error != NULL ? error : binding->terminal_error,
++                     binding->failed_data);
++  return G_SOURCE_REMOVE;
++}
++
++gboolean
++goodix_enrollment_fpi_usb_binding_retry_release_sample (
++  GoodixEnrollmentFpiUsbBinding *binding, GError **error)
++{
++  g_autoptr(GError) local_error = NULL;
++  GError **out = error != NULL ? error : &local_error;
++  gboolean ok;
++
++  clear_release_sample_retry (binding);
++  if (binding == NULL || binding->terminal_error != NULL ||
++      !goodix_enrollment_post_tls_events_has_release_sample_retry (binding->events))
++    return binding_fail (binding, "release sample retry is not pending", out);
++  ok = goodix_enrollment_post_tls_events_continue_release_sample (
++    binding->events, out);
++  if (ok)
++    ok = submit_if_graph_ready (binding, out);
++  if (!ok && binding->terminal_error == NULL)
++    binding->terminal_error = *out != NULL ? g_error_copy (*out) : NULL;
++  return ok;
++}
++
++static gboolean
++release_sample_retry_dispatch (gpointer user_data)
++{
++  GoodixEnrollmentFpiUsbBinding *binding = user_data;
++  g_autoptr(GError) error = NULL;
++
++  binding->release_sample_retry_source = 0u;
++  if (!goodix_enrollment_fpi_usb_binding_retry_release_sample (binding, &error) &&
++      binding->failed != NULL)
++    binding->failed (error != NULL ? error : binding->terminal_error,
++                     binding->failed_data);
++  return G_SOURCE_REMOVE;
++}
++
++static void
++schedule_release_sample_retry (GoodixEnrollmentFpiUsbBinding *binding)
++{
++  if (goodix_enrollment_post_tls_events_has_release_sample_retry (binding->events) &&
++      binding->release_sample_retry_source == 0u)
++    binding->release_sample_retry_source = g_timeout_add (
++      GOODIX_RELEASE_SAMPLE_RETRY_DELAY_MS, release_sample_retry_dispatch, binding);
+ }
+ 
+ void
+@@ -320,7 +483,11 @@
+   if (!goodix_enrollment_outbound_transaction_handle_a0 (
+         binding->transaction, frame, error))
+     return binding_fail (binding, "enrollment inbound A0 failed", error);
+-  return submit_if_graph_ready (binding, error);
++  {
++    gboolean ok = submit_if_graph_ready (binding, error);
++    schedule_release_sample_retry (binding);
++    return ok;
++  }
+ }
+ 
+ gboolean
+--- a/libfprint-driver/goodix_enrollment_fpi_usb_binding.h
++++ b/libfprint-driver/goodix_enrollment_fpi_usb_binding.h
+@@ -57,6 +57,12 @@
+ /* Accepted inbound events automatically submit exactly one next command when
+  * the parametric graph moves to a command slot.  Fragmentary/plain inbound
+  * slots are no-ops; transport completion remains the only commit gate. */
++gboolean goodix_enrollment_fpi_usb_binding_set_recovery_base (
++  GoodixEnrollmentFpiUsbBinding *binding, const guint8 *table12, GError **error);
++gboolean goodix_enrollment_fpi_usb_binding_retry_release_sample (
++  GoodixEnrollmentFpiUsbBinding *binding, GError **error);
++gboolean goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++  GoodixEnrollmentFpiUsbBinding *binding, GError **error);
+ gboolean goodix_enrollment_fpi_usb_binding_handle_a0 (
+   GoodixEnrollmentFpiUsbBinding *binding,
+   GBytes                        *frame,
+--- a/libfprint-driver/goodix_enrollment_lifecycle_adapter.c
++++ b/libfprint-driver/goodix_enrollment_lifecycle_adapter.c
+@@ -27,6 +27,7 @@
+   GoodixEnrollmentPreparedCommand cached;
+   gboolean has_cached;
+   gboolean failed;
++  gboolean release_timeout_pending;
+ };
+ 
+ static GQuark
+@@ -148,8 +149,19 @@
+     return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_STATE,
+                          "adapter is terminal or has an uncommitted command",
+                          error);
+-  if (!payload_contract_valid (event, samples, sample_count,
+-                               fdt_raw, fdt_raw_length, fdt_touch_flags))
++  gboolean release_sample =
++    event == GOODIX_ENROLLMENT_EVENT_IRQ0100 && adapter->release_timeout_pending;
++  if (release_sample)
++    {
++      if (samples != NULL || sample_count != 0u || fdt_raw == NULL ||
++          fdt_raw_length != GOODIX_ENROLLMENT_FDT_TABLE_LENGTH ||
++          !goodix_fdt_irq_flags_valid (GOODIX_FDT_FLAGS_FINGER_UP,
++                                       fdt_touch_flags))
++        return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PAYLOAD,
++                             "release-timeout sample payload is invalid", error);
++    }
++  else if (!payload_contract_valid (event, samples, sample_count,
++                                    fdt_raw, fdt_raw_length, fdt_touch_flags))
+     return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PAYLOAD,
+                          "observation payload does not match its event", error);
+ 
+@@ -161,6 +173,13 @@
+         return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PROTOCOL,
+                              "IRQ2 FDT state rejected the observation", error);
+     }
++  else if (release_sample)
++    {
++      if (!goodix_enrollment_fdt_state_observe_irq0200 (
++            adapter->fdt, stage, fdt_touch_flags, fdt_raw, error))
++        return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PROTOCOL,
++                             "release-timeout FDT sample rejected", error);
++    }
+   else if (event == GOODIX_ENROLLMENT_EVENT_ZERO_MASK_RECOVERY)
+     {
+       if (!goodix_enrollment_fdt_state_observe_zero (
+@@ -179,6 +198,8 @@
+         adapter->plan, event, samples, sample_count, error))
+     return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PROTOCOL,
+                          "command plan rejected the observation", error);
++  if (release_sample)
++    adapter->release_timeout_pending = FALSE;
+   return TRUE;
+ }
+ 
+@@ -228,6 +249,42 @@
+ }
+ 
+ gboolean
++goodix_enrollment_lifecycle_adapter_set_recovery_base (
++  GoodixEnrollmentLifecycleAdapter *adapter, const guint8 *table12, GError **error)
++{
++  if (adapter == NULL || adapter->failed || adapter->has_cached ||
++      !goodix_enrollment_fdt_state_set_initial_down (adapter->fdt, table12, error))
++    return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_STATE,
++                         "recovery FDT base is unavailable", error);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_lifecycle_adapter_retry_release_sample (
++  GoodixEnrollmentLifecycleAdapter *adapter, GError **error)
++{
++  if (adapter == NULL || adapter->failed || adapter->has_cached ||
++      !adapter->release_timeout_pending ||
++      !goodix_enrollment_command_plan_retry_release_sample (adapter->plan, error))
++    return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_STATE,
++                         "release sample retry is outside recovery", error);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_lifecycle_adapter_begin_release_timeout (
++  GoodixEnrollmentLifecycleAdapter *adapter, GError **error)
++{
++  if (adapter == NULL || adapter->failed || adapter->has_cached ||
++      adapter->release_timeout_pending ||
++      !goodix_enrollment_command_plan_begin_release_timeout (adapter->plan, error))
++    return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_STATE,
++                         "release timeout is outside an IRQ0200 wait", error);
++  adapter->release_timeout_pending = TRUE;
++  return TRUE;
++}
++
++gboolean
+ goodix_enrollment_lifecycle_adapter_prepare (
+   GoodixEnrollmentLifecycleAdapter *adapter,
+   GoodixEnrollmentPreparedCommand  *prepared,
+@@ -269,7 +326,7 @@
+     }
+   if (!goodix_enrollment_fdt_state_resolve (
+         adapter->fdt, &adapter->cached.intent, timestamp,
+-        timestamp_available, &resolved, error))
++        timestamp_available, adapter->release_timeout_pending, &resolved, error))
+     return adapter_fail (adapter, GOODIX_ENROLLMENT_ADAPTER_ERROR_PROTOCOL,
+                          "FDT state cannot resolve command material", error);
+   if (!goodix_enrollment_command_body_build (
+--- a/libfprint-driver/goodix_enrollment_lifecycle_adapter.h
++++ b/libfprint-driver/goodix_enrollment_lifecycle_adapter.h
+@@ -87,6 +87,12 @@
+   const GoodixEnrollmentLifecycleAdapter *adapter);
+ GoodixEnrollmentEvent goodix_enrollment_lifecycle_adapter_get_expected_event (
+   const GoodixEnrollmentLifecycleAdapter *adapter);
++gboolean goodix_enrollment_lifecycle_adapter_set_recovery_base (
++  GoodixEnrollmentLifecycleAdapter *adapter, const guint8 *table12, GError **error);
++gboolean goodix_enrollment_lifecycle_adapter_retry_release_sample (
++  GoodixEnrollmentLifecycleAdapter *adapter, GError **error);
++gboolean goodix_enrollment_lifecycle_adapter_begin_release_timeout (
++  GoodixEnrollmentLifecycleAdapter *adapter, GError **error);
+ void goodix_enrollment_prepared_command_clear (
+   GoodixEnrollmentPreparedCommand *prepared);
+ 
+--- a/libfprint-driver/goodix_enrollment_model.c
++++ b/libfprint-driver/goodix_enrollment_model.c
+@@ -1,6 +1,7 @@
+ /* SPDX-License-Identifier: LGPL-2.1-or-later */
+ /* Independent host-only model derived from target-local metadata facts. */
+ #include "goodix_enrollment_model.h"
++#include <gio/gio.h>
+ 
+ typedef enum
+ {
+@@ -34,6 +35,7 @@
+   gboolean delivering_stage;
+   gboolean retry_current_stage;
+   gboolean finish_current_stage;
++  gboolean release_timeout_pending;
+ };
+ 
+ static GQuark
+@@ -315,7 +317,16 @@
+       expect (model, GOODIX_ENROLLMENT_EVENT_IRQ0100);
+       break;
+     case GOODIX_ENROLLMENT_EVENT_IRQ0100:
+-      expect (model, GOODIX_ENROLLMENT_EVENT_COMMAND_20);
++      if (model->release_timeout_pending)
++        {
++          model->release_timeout_pending = FALSE;
++          model->repeated_after_auxiliary = FALSE;
++          if (model->transition == GOODIX_ENROLLMENT_TRANSITION_TERMINAL)
++            return finish (model, error);
++          expect (model, GOODIX_ENROLLMENT_EVENT_COMMAND_32);
++        }
++      else
++        expect (model, GOODIX_ENROLLMENT_EVENT_COMMAND_20);
+       break;
+     case GOODIX_ENROLLMENT_EVENT_ZERO_MASK_RECOVERY:
+       /* Primary ownership and the normal callback's accept/retry/finish
+@@ -435,6 +446,33 @@
+   return request_stage_decision (model, FALSE, error);
+ }
+ 
++gboolean
++goodix_enrollment_model_begin_release_timeout (GoodixEnrollmentModel *model,
++                                                GError              **error)
++{
++  if (model == NULL || model->complete || model->failed ||
++      model->expected != GOODIX_ENROLLMENT_EVENT_IRQ0200 ||
++      model->release_timeout_pending || model->stage_delivery_pending)
++    return model_fail (model, GOODIX_ENROLLMENT_ERROR_STATE,
++                       GOODIX_ENROLLMENT_EVENT_IRQ0200, error);
++  model->release_timeout_pending = TRUE;
++  expect (model, GOODIX_ENROLLMENT_EVENT_COMMAND_36);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_model_retry_release_sample (GoodixEnrollmentModel *model,
++                                              GError              **error)
++{
++  if (model == NULL || model->complete || model->failed ||
++      !model->release_timeout_pending ||
++      model->expected != GOODIX_ENROLLMENT_EVENT_IRQ0100)
++    return model_fail (model, GOODIX_ENROLLMENT_ERROR_STATE,
++                       GOODIX_ENROLLMENT_EVENT_IRQ0100, error);
++  expect (model, GOODIX_ENROLLMENT_EVENT_COMMAND_36);
++  return TRUE;
++}
++
+ GoodixEnrollmentEvent
+ goodix_enrollment_model_get_expected_event (const GoodixEnrollmentModel *model)
+ {
+--- a/libfprint-driver/goodix_enrollment_model.h
++++ b/libfprint-driver/goodix_enrollment_model.h
+@@ -129,6 +129,11 @@
+   const GoodixEnrollmentModel *model);
+ gboolean goodix_enrollment_model_is_failed (
+   const GoodixEnrollmentModel *model);
++gboolean goodix_enrollment_model_retry_release_sample (
++  GoodixEnrollmentModel *model, GError **error);
++gboolean goodix_enrollment_model_begin_release_timeout (
++  GoodixEnrollmentModel *model,
++  GError               **error);
+ const gchar *goodix_enrollment_event_name (GoodixEnrollmentEvent event);
+ const gchar *goodix_enrollment_transition_name (
+   GoodixEnrollmentTransition transition);
+--- a/libfprint-driver/goodix_enrollment_pipeline.c
++++ b/libfprint-driver/goodix_enrollment_pipeline.c
+@@ -238,6 +238,22 @@
+   return goodix_enrollment_model_finish_current_stage (pipeline->model, error);
+ }
+ 
++gboolean
++goodix_enrollment_pipeline_retry_release_sample (
++  GoodixEnrollmentPipeline *pipeline, GError **error)
++{
++  return pipeline != NULL &&
++    goodix_enrollment_model_retry_release_sample (pipeline->model, error);
++}
++
++gboolean
++goodix_enrollment_pipeline_begin_release_timeout (
++  GoodixEnrollmentPipeline *pipeline, GError **error)
++{
++  return pipeline != NULL &&
++    goodix_enrollment_model_begin_release_timeout (pipeline->model, error);
++}
++
+ GoodixEnrollmentEvent
+ goodix_enrollment_pipeline_get_expected_event (
+   const GoodixEnrollmentPipeline *pipeline)
+--- a/libfprint-driver/goodix_enrollment_pipeline.h
++++ b/libfprint-driver/goodix_enrollment_pipeline.h
+@@ -56,6 +56,10 @@
+   GoodixEnrollmentPipeline *pipeline,
+   GError                  **error);
+ 
++gboolean goodix_enrollment_pipeline_retry_release_sample (
++  GoodixEnrollmentPipeline *pipeline, GError **error);
++gboolean goodix_enrollment_pipeline_begin_release_timeout (
++  GoodixEnrollmentPipeline *pipeline, GError **error);
+ GoodixEnrollmentEvent goodix_enrollment_pipeline_get_expected_event (
+   const GoodixEnrollmentPipeline *pipeline);
+ gboolean goodix_enrollment_pipeline_is_complete (
+--- a/libfprint-driver/goodix_enrollment_post_tls_events.c
++++ b/libfprint-driver/goodix_enrollment_post_tls_events.c
+@@ -32,6 +32,9 @@
+   gboolean failed;
+   gboolean zero_eligible;
+   gboolean zero_enabled;
++  gboolean release_timeout_pending;
++  gboolean release_sample_retry_pending;
++  guint release_sample_retries;
+   GoodixZeroMaskRecoveryAudit zero;
+   guint irq80_count;
+   /* The enrollment graph stays at IRQ2 throughout this completion/ACK-gated
+@@ -93,6 +96,19 @@
+     g_set_error_literal (error, GOODIX_ENROLLMENT_POST_TLS_ERROR, code,
+                          message);
+   return FALSE;
++}
++
++static void
++record_transition (GoodixEnrollmentPostTlsEvents *events,
++                   GoodixEnrollmentEvent          accepted,
++                   GoodixEnrollmentEvent          committed)
++{
++  if (accepted != GOODIX_ENROLLMENT_EVENT_NONE)
++    events->audit->last_accepted_event = accepted;
++  if (committed != GOODIX_ENROLLMENT_EVENT_NONE)
++    events->audit->last_committed_event = committed;
++  events->audit->expected_event =
++    goodix_enrollment_post_tls_events_get_expected_event (events);
+ }
+ 
+ GoodixEnrollmentPostTlsEvents *
+@@ -134,6 +150,8 @@
+       g_free (events);
+       return NULL;
+     }
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE,
++                     GOODIX_ENROLLMENT_EVENT_NONE);
+   return events;
+ }
+ 
+@@ -289,6 +307,61 @@
+   return events != NULL ? &events->zero : NULL;
+ }
+ 
++gboolean
++goodix_enrollment_post_tls_events_set_recovery_base (
++  GoodixEnrollmentPostTlsEvents *events, const guint8 *table12, GError **error)
++{
++  if (events == NULL || events->failed ||
++      !goodix_enrollment_lifecycle_adapter_set_recovery_base (
++        events->lifecycle, table12, error))
++    return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_STATE,
++                        "recovery FDT base could not be installed", error);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_post_tls_events_has_release_sample_retry (
++  const GoodixEnrollmentPostTlsEvents *events)
++{
++  return events != NULL && events->release_sample_retry_pending && !events->failed;
++}
++
++gboolean
++goodix_enrollment_post_tls_events_continue_release_sample (
++  GoodixEnrollmentPostTlsEvents *events, GError **error)
++{
++  if (!goodix_enrollment_post_tls_events_has_release_sample_retry (events) ||
++      !goodix_enrollment_lifecycle_adapter_retry_release_sample (
++        events->lifecycle, error))
++    return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_STATE,
++                        "release sample retry is no longer current", error);
++  events->release_sample_retry_pending = FALSE;
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE,
++                     GOODIX_ENROLLMENT_EVENT_NONE);
++  return TRUE;
++}
++
++gboolean
++goodix_enrollment_post_tls_events_begin_release_timeout (
++  GoodixEnrollmentPostTlsEvents *events, GError **error)
++{
++  if (events == NULL || events->failed || events->release_timeout_pending ||
++      goodix_enrollment_post_tls_events_get_expected_event (events) !=
++        GOODIX_ENROLLMENT_EVENT_IRQ0200 ||
++      !goodix_enrollment_lifecycle_adapter_begin_release_timeout (
++        events->lifecycle, error))
++    return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_STATE,
++                        "release timeout has no IRQ0200 owner", error);
++  events->release_timeout_pending = TRUE;
++  events->release_sample_retry_pending = FALSE;
++  events->release_sample_retries = 0u;
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE,
++                     GOODIX_ENROLLMENT_EVENT_NONE);
++  g_message ("GOODIX_RELEASE_TIMEOUT_RECOVERY begin contact=%u",
++             events->audit->lifecycle.plan.pipeline.protocol.observed_primary_stage_count);
++  return TRUE;
++}
++
+ void
+ goodix_enrollment_post_tls_events_close_zero_window (GoodixEnrollmentPostTlsEvents *events)
+ {
+@@ -297,6 +370,7 @@
+   events->zero.stale_window_open = FALSE;
+   events->zero.awaiting_sample_request = FALSE;
+   events->zero.late_seen = FALSE;
++  events->release_sample_retry_pending = FALSE;
+ }
+ 
+ gboolean
+@@ -506,6 +580,8 @@
+                  events->irq80_count,
+                  events->audit->lifecycle.plan.pipeline.protocol.observed_primary_stage_count);
+       goodix_a0_message_clear (&message);
++      record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE,
++                         GOODIX_ENROLLMENT_EVENT_NONE);
+       return TRUE;
+     }
+ 
+@@ -549,6 +625,49 @@
+             events->audit->finger_down_delivery_count++;
+           if (accepted)
+             events->irq80_count = 0u;
++        }
++    }
++  else if (expected == GOODIX_ENROLLMENT_EVENT_IRQ0100 &&
++           events->release_timeout_pending &&
++           parse_irq (&message, 0x36, 0x0100,
++                      GOODIX_FDT_FLAGS_CONTACT_SAMPLE, &touch_flags, &raw) &&
++           touch_flags != 0u &&
++           events->release_sample_retries < GOODIX_RELEASE_SAMPLE_MAX_RETRIES)
++    {
++      events->release_sample_retries++;
++      events->release_sample_retry_pending = TRUE;
++      goodix_a0_message_clear (&message);
++      record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE,
++                         GOODIX_ENROLLMENT_EVENT_NONE);
++      g_debug ("GOODIX_SILENT_RELEASE_RETRY retry=%u/%u",
++                 events->release_sample_retries, GOODIX_RELEASE_SAMPLE_MAX_RETRIES);
++      return TRUE;
++    }
++  else if (expected == GOODIX_ENROLLMENT_EVENT_IRQ0100 &&
++           events->release_timeout_pending &&
++           parse_irq (&message, 0x36, 0x0100,
++                      GOODIX_FDT_FLAGS_FINGER_UP, &touch_flags, &raw))
++    {
++      const GoodixEnrollmentModelAudit *p =
++        &events->audit->lifecycle.plan.pipeline.protocol;
++      frame_matches_expected = TRUE;
++      accepted = goodix_enrollment_lifecycle_adapter_observe (
++        events->lifecycle, GOODIX_ENROLLMENT_EVENT_IRQ0100,
++        NULL, 0u, raw, 12u, touch_flags, error);
++      if (accepted)
++        {
++          events->release_timeout_pending = FALSE;
++          events->release_sample_retry_pending = FALSE;
++          events->audit->irq0100_count++;
++          if (events->contact != NULL &&
++              !events->contact (p->observed_primary_stage_count, FALSE,
++                                events->contact_data, error))
++            accepted = FALSE;
++          else if (events->contact != NULL)
++            events->audit->finger_up_delivery_count++;
++          if (accepted)
++            g_message ("GOODIX_RELEASE_TIMEOUT_RECOVERY sample accepted contact=%u",
++                       p->observed_primary_stage_count);
+         }
+     }
+   else if (expected == GOODIX_ENROLLMENT_EVENT_IRQ0100 &&
+@@ -662,6 +781,8 @@
+         }
+     }
+   goodix_a0_message_clear (&message);
++  if (accepted)
++    record_transition (events, expected, GOODIX_ENROLLMENT_EVENT_NONE);
+   if (!accepted)
+     return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_EVENT,
+                         "A0 frame does not match the expected enrollment event",
+@@ -685,6 +806,8 @@
+     return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_EVENT,
+                         "primary B0 samples are unexpected", error);
+   events->audit->primary_b0_count++;
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_PRIMARY_B0,
++                     GOODIX_ENROLLMENT_EVENT_NONE);
+   return TRUE;
+ }
+ 
+@@ -702,6 +825,8 @@
+     return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_EVENT,
+                         "auxiliary B0 is unexpected", error);
+   events->audit->auxiliary_b0_count++;
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_AUXILIARY_B0,
++                     GOODIX_ENROLLMENT_EVENT_NONE);
+   return TRUE;
+ }
+ 
+@@ -843,6 +968,7 @@
+         return events_fail (events, GOODIX_ENROLLMENT_POST_TLS_ERROR_STATE,
+                             "IRQ0080 rearm completion is unexpected", error);
+       events->irq80_rearm_event = GOODIX_ENROLLMENT_EVENT_ACK_32;
++      record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE, command_event);
+       return TRUE;
+     }
+   if (!goodix_enrollment_lifecycle_adapter_commit (
+@@ -856,6 +982,7 @@
+       g_message ("GOODIX_ZERO_MASK_RECOVERY event=rearm REARM32_COUNT=%u HIDDEN_RETRY=0",
+                  events->zero.rearm32_count);
+     }
++  record_transition (events, GOODIX_ENROLLMENT_EVENT_NONE, command_event);
+   return TRUE;
+ }
+ 
+--- a/libfprint-driver/goodix_enrollment_post_tls_events.h
++++ b/libfprint-driver/goodix_enrollment_post_tls_events.h
+@@ -9,6 +9,7 @@
+ G_BEGIN_DECLS
+ 
+ #define GOODIX_ENROLLMENT_B0_MAX_PLAINTEXT_LENGTH 8192u
++#define GOODIX_RELEASE_SAMPLE_MAX_RETRIES 8u
+ 
+ typedef struct _GoodixEnrollmentPostTlsEvents GoodixEnrollmentPostTlsEvents;
+ 
+@@ -43,6 +44,9 @@
+   guint primary_b0_decode_count;
+   guint auxiliary_b0_delivery_count;
+   guint rejected_inbound_count;
++  GoodixEnrollmentEvent expected_event;
++  GoodixEnrollmentEvent last_accepted_event;
++  GoodixEnrollmentEvent last_committed_event;
+   GoodixEnrollmentEvent last_mismatch_expected_event;
+   guint8 last_mismatch_observed_control;
+   gboolean last_mismatch_observed_irq_classified;
+@@ -73,6 +77,14 @@
+ 
+ /* Accepts one complete decrypted A0 application frame. It maps only the exact
+  * ACK, IRQ and OEM NAV shape expected by the lifecycle's current state. */
++gboolean goodix_enrollment_post_tls_events_set_recovery_base (
++  GoodixEnrollmentPostTlsEvents *events, const guint8 *table12, GError **error);
++gboolean goodix_enrollment_post_tls_events_has_release_sample_retry (
++  const GoodixEnrollmentPostTlsEvents *events);
++gboolean goodix_enrollment_post_tls_events_continue_release_sample (
++  GoodixEnrollmentPostTlsEvents *events, GError **error);
++gboolean goodix_enrollment_post_tls_events_begin_release_timeout (
++  GoodixEnrollmentPostTlsEvents *events, GError **error);
+ gboolean goodix_enrollment_post_tls_events_handle_a0 (
+   GoodixEnrollmentPostTlsEvents *events,
+   GBytes                        *frame,
+--- a/libfprint-driver/goodix_fpimage_device.c
++++ b/libfprint-driver/goodix_fpimage_device.c
+@@ -1580,11 +1580,15 @@
+     "logical_actions=%u transport_epochs=%u capture_attempts=%u capture_terminal=%u identify_enroll_handoffs=%u "
+     "identify_enroll_armed=%u consumed=%u tls=%u "
+     "first_image=%u release_tail=%u single_terminal=%u rearm32=%u "
++    "post_phase=%s post_terminal_from=%s release34=%u release34_ack=%u "
++    "irq0200=%u post_up20=%u post_up_b0=%u "
++    "release50=%u release_nav=%u "
+     "fdt_samples=%u fdt_learned=%u "
+     "fdt_learned_once=%u fdt_delta_within=%u fdt_delta_outside=%u "
+     "fdt36_submits=%u fdt_baseline_b0=%u fdt_baseline_decode=%u "
+     "enroll_stages=%u enroll_rearm32=%u enroll_terminal=%u "
+-    "enroll_contacts=%u enroll_retry_scans=%u "
++    "enroll_contacts=%u enroll_retry_scans=%u enroll_expected=%s "
++    "enroll_last_accepted=%s enroll_last_committed=%s "
+     "secure_commands=%u secure_acks=%u secure_typed=%u "
+     "secure_failure=%u secure_phase=%s secure_failure_kind=%s "
+     "secure_control=%d secure_ack_echo=%d secure_ack_status=%d "
+@@ -1615,6 +1619,15 @@
+     audit->post_tls.release_tail_complete_count,
+     audit->post_tls.single_acquisition_terminal_count,
+     audit->post_tls.rearm_0x32_count,
++    goodix_post_tls_phase_name (audit->post_tls.phase),
++    goodix_post_tls_phase_name (audit->post_tls.terminal_from_phase),
++    audit->post_tls.release_0x34_count,
++    audit->post_tls.release_0x34_ack_count,
++    audit->post_tls.irq0200_count,
++    audit->post_tls.post_up_0x20_count,
++    audit->post_tls.post_up_b0_count,
++    audit->post_tls.nav_0x50_count,
++    audit->post_tls.nav_response_count,
+     audit->post_tls.fdt_irq100_count,
+     audit->post_tls.learned_fdt_ready,
+     audit->post_tls.fresh_fdt_count,
+@@ -1628,6 +1641,9 @@
+     audit->enrollment_events.lifecycle.plan.pipeline.protocol.terminal_transition_count,
+     audit->enrollment_events.lifecycle.plan.pipeline.protocol.observed_primary_stage_count,
+     audit->enrollment_events.lifecycle.plan.pipeline.protocol.retry_stage_count,
++    goodix_enrollment_event_name (audit->enrollment_events.expected_event),
++    goodix_enrollment_event_name (audit->enrollment_events.last_accepted_event),
++    goodix_enrollment_event_name (audit->enrollment_events.last_committed_event),
+     audit->secure.command_count,
+     audit->secure.ack_count,
+     audit->secure.typed_response_count,
+@@ -3260,6 +3276,10 @@
+   device_class->type      = FP_DEVICE_TYPE_USB;
+   device_class->scan_type = FP_SCAN_TYPE_PRESS;
+   device_class->id_table  = goodix_usb_id_table;
++  /* FPI actions stay active while the user holds/lifts between stages; use a
++   * calibrated positive model rather than generic 180s or disabling HOT. */
++  device_class->temp_hot_seconds = 900;
++  device_class->temp_cold_seconds = 180;
+ 
+ #ifdef GOODIX_PRODUCTION_FPRINTD_ACTION_PROFILE
+   /* fprintd uses IDENTIFY with the complete gallery for multi-finger
+@@ -4085,26 +4105,22 @@
+                            "enrollment first-arm handoff preconditions failed");
+       return FALSE;
+     }
++  guint8 learned_fdt[GOODIX_POST_TLS_FDT_TABLE_LENGTH] = { 0 };
++  if (!goodix_post_tls_lifecycle_copy_learned_fdt (lifecycle, learned_fdt))
++    {
++      g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
++                           "enrollment lifecycle has no learned FDT table");
++      return FALSE;
++    }
+   if (ctx->runtime_coordinator_audit.zero_fdt_seed)
+     {
+-      guint8 learned_fdt[GOODIX_POST_TLS_FDT_TABLE_LENGTH] = { 0 };
+-      g_autofree gchar *digest = NULL;
+-
+-      if (!goodix_post_tls_lifecycle_copy_learned_fdt (lifecycle,
+-                                                        learned_fdt))
+-        {
+-          g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+-                               "zero-seed lifecycle has no learned FDT table");
+-          return FALSE;
+-        }
+-      digest = g_compute_checksum_for_data (G_CHECKSUM_SHA256, learned_fdt,
+-                                             sizeof learned_fdt);
++      g_autofree gchar *digest = g_compute_checksum_for_data (
++        G_CHECKSUM_SHA256, learned_fdt, sizeof learned_fdt);
+       g_message ("GOODIX_ZERO_SEED_FDT_READY samples=%u learned=1 "
+                  "fdt_sha256=%s pairing_writes=%u",
+                  ctx->runtime_post_tls_audit.fdt_irq100_count,
+                  digest,
+                  ctx->runtime_coordinator_audit.pairing_write_count);
+-      OPENSSL_cleanse (learned_fdt, sizeof learned_fdt);
+     }
+ #ifdef GOODIX_LIBFPRINT_CHICAGO
+   if (!context_chicago_session_background (ctx, lifecycle, generation, error)) return FALSE;
+@@ -4125,6 +4141,14 @@
+     ctx->enrollment_binding_audit, error);
+   if (binding == NULL)
+     return FALSE;
++  if (!goodix_enrollment_fpi_usb_binding_set_recovery_base (
++        binding, learned_fdt, error))
++    {
++      goodix_enrollment_fpi_usb_binding_free (binding);
++      OPENSSL_cleanse (learned_fdt, sizeof learned_fdt);
++      return FALSE;
++    }
++  OPENSSL_cleanse (learned_fdt, sizeof learned_fdt);
+   ctx->pending_enrollment_events = NULL;
+   ctx->enrollment_binding = binding;
+   goodix_enrollment_fpi_usb_binding_set_error_callback (binding, context_enrollment_failed, ctx);
+--- a/libfprint-driver/goodix_post_tls_lifecycle.c
++++ b/libfprint-driver/goodix_post_tls_lifecycle.c
+@@ -4,6 +4,7 @@
+  * implementation from neutral protocol facts and project-owned test vectors.
+  */
+ #include "goodix_post_tls_lifecycle.h"
++#include <gio/gio.h>
+ #include "goodix_fdt_irq_policy.h"
+ 
+ #include "goodix_a0_protocol.h"
+@@ -47,6 +48,16 @@
+   GError *error;
+   gboolean out_pending;
+   gboolean backend_callback_owned;
++  gboolean manual_release_mode;
++  gboolean manual_release_ack_seen;
++  gboolean manual_release_irq_seen;
++  gboolean manual_sample_down_valid;
++  gboolean manual_real_down_valid;
++  gboolean passive_release_pending;
++  guint manual_release_attempts;
++  guint manual_release_timer;
++  guint8 manual_sample_down[GOODIX_POST_TLS_FDT_TABLE_LENGTH];
++  guint8 manual_real_down[GOODIX_POST_TLS_FDT_TABLE_LENGTH];
+   guint8 expected_ack;
+   gboolean ack_seen;
+   gboolean framework_await;
+@@ -85,6 +96,19 @@
+ }
+ 
+ static void
++clear_manual_release_timer (GoodixPostTlsLifecycle *lifecycle)
++{
++  if (lifecycle != NULL && lifecycle->manual_release_timer != 0u)
++    {
++      g_source_remove (lifecycle->manual_release_timer);
++      lifecycle->manual_release_timer = 0u;
++    }
++}
++
++static void
++schedule_manual_release_timer (GoodixPostTlsLifecycle *lifecycle, guint delay_ms);
++
++static void
+ lifecycle_fail_with_recovery (GoodixPostTlsLifecycle      *lifecycle,
+                               GError                      *error,
+                               GoodixPostTlsRecoveryReason  recovery)
+@@ -98,7 +122,11 @@
+     error = g_error_new_literal (GOODIX_POST_TLS_ERROR,
+                                  GOODIX_POST_TLS_ERROR_STATE,
+                                  "post-TLS lifecycle failed");
++  if (lifecycle->audit != NULL)
++    lifecycle->audit->terminal_from_phase = lifecycle->phase;
+   lifecycle->phase = GOODIX_POST_TLS_PHASE_TERMINAL;
++  clear_manual_release_timer (lifecycle);
++  lifecycle->manual_release_mode = FALSE;
+   lifecycle->recovery_reason = recovery;
+   lifecycle->fresh_down_valid = FALSE;
+   lifecycle->learned_fdt_valid = FALSE;
+@@ -209,6 +237,163 @@
+   static const guint8 body[] = { 0x01, 0x00 };
+   return submit_command (lifecycle, control, body, sizeof body, next_phase,
+                          error);
++}
++
++static gboolean event_fields (const GoodixA0Message *message, guint16 *irq,
++                               guint16 *flags, const guint8 **raw);
++static void submit_or_fail (GoodixPostTlsLifecycle *lifecycle, gboolean submitted,
++                            GError **error);
++
++#define GOODIX_MANUAL_RELEASE_MAX_SAMPLES 4u
++
++gboolean
++goodix_post_tls_lifecycle_begin_manual_release_sample (
++  GoodixPostTlsLifecycle *lifecycle, GError **error)
++{
++  guint8 body[14] = { 0x09, 0x01 };
++
++  if (lifecycle == NULL || lifecycle->phase != GOODIX_POST_TLS_PHASE_RELEASE_IRQ200 ||
++      lifecycle->out_pending ||
++      goodix_fpi_usb_backend_get_out_outstanding (lifecycle->backend) != 0u ||
++      lifecycle->manual_release_mode ||
++      lifecycle->manual_release_attempts >= GOODIX_MANUAL_RELEASE_MAX_SAMPLES)
++    {
++      g_set_error_literal (error, GOODIX_POST_TLS_ERROR, GOODIX_POST_TLS_ERROR_STATE,
++                           "manual release sample is not available in current state");
++      return FALSE;
++    }
++  clear_manual_release_timer (lifecycle);
++  lifecycle->manual_release_attempts++;
++  lifecycle->manual_release_mode = TRUE;
++  lifecycle->manual_release_ack_seen = FALSE;
++  lifecycle->manual_release_irq_seen = FALSE;
++  lifecycle->manual_sample_down_valid = FALSE;
++  memcpy (body + 2, lifecycle->current_fdt_table, 12);
++  g_message ("GOODIX_INITIAL_RELEASE_RECOVERY begin attempt=%u",
++             lifecycle->manual_release_attempts);
++  return submit_command (lifecycle, 0x36, body, sizeof body,
++                         GOODIX_POST_TLS_PHASE_RELEASE_IRQ200, error);
++}
++
++static gboolean
++manual_release_timer_dispatch (gpointer user_data)
++{
++  GoodixPostTlsLifecycle *lifecycle = user_data;
++  g_autoptr(GError) error = NULL;
++
++  lifecycle->manual_release_timer = 0u;
++  if (!goodix_post_tls_lifecycle_begin_manual_release_sample (lifecycle, &error))
++    lifecycle_fail (lifecycle, g_steal_pointer (&error));
++  return G_SOURCE_REMOVE;
++}
++
++static void
++schedule_manual_release_timer (GoodixPostTlsLifecycle *lifecycle, guint delay_ms)
++{
++  if (lifecycle->manual_release_timer == 0u)
++    lifecycle->manual_release_timer = g_timeout_add (
++      delay_ms, manual_release_timer_dispatch, lifecycle);
++}
++
++static void
++handle_manual_release_mode (GoodixPostTlsLifecycle *lifecycle,
++                            const GoodixA0Message *message)
++{
++  guint16 irq = 0, flags = 0;
++  const guint8 *raw = NULL;
++  guint8 candidate[GOODIX_POST_TLS_FDT_TABLE_LENGTH];
++  g_autoptr(GError) error = NULL;
++
++  if (message->control == 0xb0)
++    {
++      gsize length = 0;
++      const guint8 *bytes = g_bytes_get_data (message->body, &length);
++      if (length != 2u || bytes[0] != 0x36 || bytes[1] != 0x01 ||
++          lifecycle->manual_release_ack_seen)
++        {
++          lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
++                                  "manual release ACK mismatch");
++          return;
++        }
++      lifecycle->manual_release_ack_seen = TRUE;
++      lifecycle->ack_seen = TRUE;
++      if (lifecycle->audit != NULL)
++        lifecycle->audit->ack_count++;
++      return;
++    }
++
++  if (message->control == 0x34)
++    {
++      if (!event_fields (message, &irq, &flags, &raw) || irq != 0x0200 ||
++          !goodix_fdt_irq_flags_valid (GOODIX_FDT_FLAGS_FINGER_UP, flags) ||
++          !goodix_fdt_derive_down_table (raw, flags, candidate))
++        {
++          lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
++                                  "manual release late IRQ0200 mismatch");
++          return;
++        }
++      memcpy (lifecycle->manual_real_down, candidate, sizeof candidate);
++      lifecycle->manual_real_down_valid = TRUE;
++      if (lifecycle->audit != NULL)
++        lifecycle->audit->irq0200_count++;
++    }
++  else if (message->control == 0x36)
++    {
++      if (!event_fields (message, &irq, &flags, &raw) || irq != 0x0100 ||
++          (flags & (guint16) ~GOODIX_FDT_TOUCH_MASK) != 0u ||
++          lifecycle->manual_release_irq_seen)
++        {
++          lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
++                                  "manual release IRQ0100 mismatch");
++          return;
++        }
++      lifecycle->manual_release_irq_seen = TRUE;
++      if (flags == 0u && goodix_fdt_derive_down_table (raw, flags, candidate))
++        {
++          memcpy (lifecycle->manual_sample_down, candidate, sizeof candidate);
++          lifecycle->manual_sample_down_valid = TRUE;
++        }
++    }
++  else
++    {
++      lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
++                              "unexpected frame during manual release sample");
++      return;
++    }
++
++  if (!lifecycle->manual_release_ack_seen || !lifecycle->manual_release_irq_seen)
++    return;
++
++  if (lifecycle->manual_real_down_valid || lifecycle->manual_sample_down_valid)
++    {
++      const guint8 *source = lifecycle->manual_real_down_valid ?
++        lifecycle->manual_real_down : lifecycle->manual_sample_down;
++      memcpy (lifecycle->fresh_down_table, source, sizeof lifecycle->fresh_down_table);
++      lifecycle->manual_release_mode = FALSE;
++      lifecycle->fresh_down_valid = TRUE;
++      lifecycle->passive_release_pending = TRUE;
++      lifecycle->ack_seen = FALSE;
++      if (lifecycle->audit != NULL)
++        {
++          lifecycle->audit->fresh_down_table_count++;
++          lifecycle->audit->fresh_down_table = TRUE;
++          lifecycle->audit->post_up_0x20_count++;
++        }
++      g_message ("GOODIX_INITIAL_RELEASE_RECOVERY complete source=%s",
++                 lifecycle->manual_real_down_valid ? "IRQ0200" : "FDT_SAMPLE");
++      submit_or_fail (lifecycle, submit_simple (lifecycle, 0x20,
++        GOODIX_POST_TLS_PHASE_RELEASE_20, &error), &error);
++    }
++  else if (lifecycle->manual_release_attempts < GOODIX_MANUAL_RELEASE_MAX_SAMPLES)
++    {
++      lifecycle->manual_release_mode = FALSE;
++      lifecycle->ack_seen = FALSE;
++      schedule_manual_release_timer (lifecycle, 1500u);
++      g_message ("GOODIX_INITIAL_RELEASE_RECOVERY retry later");
++    }
++  else
++    lifecycle_fail_literal (lifecycle, GOODIX_POST_TLS_ERROR_PROTOCOL,
++                            "manual release samples exhausted without finger-up");
+ }
+ 
+ static gboolean
+@@ -383,7 +568,11 @@
+     }
+   lifecycle->ack_seen = TRUE;
+   if (lifecycle->audit != NULL)
+-    lifecycle->audit->ack_count++;
++    {
++      lifecycle->audit->ack_count++;
++      if (lifecycle->phase == GOODIX_POST_TLS_PHASE_RELEASE_34)
++        lifecycle->audit->release_0x34_ack_count++;
++    }
+   return TRUE;
+ }
+ 
+@@ -555,9 +744,11 @@
+ {
+   if (lifecycle == NULL)
+     return;
++  clear_manual_release_timer (lifecycle);
+   g_return_if_fail (goodix_fpi_usb_backend_is_drained (lifecycle->backend));
+   if (lifecycle->audit != NULL)
+     {
++      lifecycle->audit->phase = lifecycle->phase;
+       lifecycle->audit->backend_drained = TRUE;
+       lifecycle->audit->terminal_cleanup_completed = TRUE;
+     }
+@@ -666,6 +857,23 @@
+     return;
+ 
+   body = g_bytes_get_data (message.body, &length);
++  (void) body;
++
++  if (lifecycle->passive_release_pending && message.control == 0x34 &&
++      event_fields (&message, &irq, &flags, &raw) && irq == 0x0200 &&
++      goodix_fdt_irq_flags_valid (GOODIX_FDT_FLAGS_FINGER_UP, flags))
++    {
++      lifecycle->passive_release_pending = FALSE;
++      goodix_a0_message_clear (&message);
++      g_message ("GOODIX_INITIAL_RELEASE_RECOVERY passive late IRQ0200 consumed");
++      return;
++    }
++  if (lifecycle->manual_release_mode)
++    {
++      handle_manual_release_mode (lifecycle, &message);
++      goodix_a0_message_clear (&message);
++      return;
++    }
+ 
+   switch (lifecycle->phase)
+     {
+@@ -953,8 +1161,10 @@
+       if (!accept_ack (lifecycle, &message))
+         goto unexpected;
+       lifecycle->phase = GOODIX_POST_TLS_PHASE_RELEASE_IRQ200;
++      schedule_manual_release_timer (lifecycle, 3000u);
+       break;
+     case GOODIX_POST_TLS_PHASE_RELEASE_IRQ200:
++      clear_manual_release_timer (lifecycle);
+       if (message.control != 0x34 ||
+           !event_fields (&message, &irq, &flags, &raw) ||
+           irq != 0x0200 ||
+--- a/libfprint-driver/goodix_post_tls_lifecycle.h
++++ b/libfprint-driver/goodix_post_tls_lifecycle.h
+@@ -99,6 +99,7 @@
+   guint first_image_decode_count;
+   guint first_image_pipeline_count;
+   guint release_0x34_count;
++  guint release_0x34_ack_count;
+   guint irq0200_count;
+   guint post_up_0x20_count;
+   guint post_up_b0_count;
+@@ -133,6 +134,8 @@
+   gboolean terminal;
+   gboolean backend_drained;
+   gboolean terminal_cleanup_completed;
++  GoodixPostTlsPhase phase;
++  GoodixPostTlsPhase terminal_from_phase;
+   gboolean rejected_a0_observed;
+   GoodixPostTlsPhase rejected_a0_phase;
+   gint rejected_a0_control;
+@@ -203,6 +206,8 @@
+   const GoodixPostTlsLifecycle *lifecycle);
+ GoodixPostTlsRecoveryReason goodix_post_tls_lifecycle_get_recovery_reason (
+   const GoodixPostTlsLifecycle *lifecycle);
++gboolean goodix_post_tls_lifecycle_begin_manual_release_sample (
++  GoodixPostTlsLifecycle *lifecycle, GError **error);
+ gboolean goodix_post_tls_lifecycle_needs_receive (
+   const GoodixPostTlsLifecycle *lifecycle);
+ gboolean goodix_post_tls_lifecycle_copy_baseline (
+--- a/libfprint-driver/tests/test_goodix_enrollment_a0.c
++++ b/libfprint-driver/tests/test_goodix_enrollment_a0.c
+@@ -127,6 +127,17 @@
+     f->events, f->backend, 7u, &f->binding_audit, &error);
+   g_assert_no_error (error);
+   g_assert_nonnull (f->binding);
++  {
++    guint8 base[GOODIX_ENROLLMENT_FDT_TABLE_LENGTH];
++    for (guint i = 0u; i < 6u; i++)
++      {
++        base[i * 2u] = 0x80u;
++        base[i * 2u + 1u] = (guint8) (0x40u + i);
++      }
++    g_assert_true (goodix_enrollment_fpi_usb_binding_set_recovery_base (
++      f->binding, base, &error));
++    g_assert_no_error (error);
++  }
+ }
+ 
+ static void
+@@ -250,6 +261,12 @@
+   ack (f, 0x22);
+   feed_b0 (f, TRUE);
+   g_assert_cmpuint (f->images, ==, stage - 1u);
++  g_assert_cmpint (f->audit.expected_event, ==,
++                   GOODIX_ENROLLMENT_EVENT_COMMAND_34);
++  g_assert_cmpint (f->audit.last_accepted_event, ==,
++                   GOODIX_ENROLLMENT_EVENT_PRIMARY_B0);
++  g_assert_cmpint (f->audit.last_committed_event, ==,
++                   GOODIX_ENROLLMENT_EVENT_COMMAND_22);
+   ack (f, 0x34);
+   if (stage > 1u)
+     {
+@@ -289,7 +306,24 @@
+       accept_a0 (f, nav);
+     }
+   if (stage < 8u)
+-    ack (f, 0x32);
++    {
++      ack (f, 0x32);
++      g_assert_cmpint (f->audit.expected_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_IRQ2);
++      g_assert_cmpint (f->audit.last_accepted_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_ACK_32);
++      g_assert_cmpint (f->audit.last_committed_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_COMMAND_32);
++    }
++  else
++    {
++      g_assert_cmpint (f->audit.expected_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_NONE);
++      g_assert_cmpint (f->audit.last_accepted_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_IRQ0200);
++      g_assert_cmpint (f->audit.last_committed_event, ==,
++                       GOODIX_ENROLLMENT_EVENT_COMMAND_34);
++    }
+ }
+ 
+ static void
+@@ -748,6 +782,128 @@
+   fixture_init (f);
+   g_assert_true (goodix_enrollment_post_tls_events_set_contact_callback (
+     f->events, irq80_contact, f, NULL));
++}
++
++static void
++test_release_timeout_first_contact (void)
++{
++  Fixture f;
++  g_autoptr(GError) error = NULL;
++
++  fixture_init (&f);
++  g_assert_true (goodix_enrollment_post_tls_events_set_contact_callback (
++    f.events, irq80_contact, &f, NULL));
++  begin_contact (&f, 1u);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_IRQ0200);
++  g_assert_cmpuint (f.up_count, ==, 0u);
++
++  g_assert_true (goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++    f.binding, &error));
++  g_assert_no_error (error);
++  g_assert_cmphex (f.last_control, ==, 0x36);
++  ack (&f, 0x36);
++  accept_irq (&f, 0x36, 0x0100, 0u);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_COMMAND_32);
++  g_assert_cmphex (f.last_control, ==, 0x32);
++  for (guint i = 0u; i < 6u; i++)
++    {
++      g_assert_cmphex (f.last_out[9u + i * 2u], ==, 0x80);
++      g_assert_cmphex (f.last_out[10u + i * 2u], ==, 0x44u + i);
++    }
++  g_assert_cmpuint (f.up_count, ==, 1u);
++
++  ack (&f, 0x32);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_COMMAND_50);
++  fixture_clear (&f);
++}
++
++static void
++test_release_timeout_repeated_contact_rearms_irq2 (void)
++{
++  Fixture f;
++  g_autoptr(GError) error = NULL;
++
++  fixture_init (&f);
++  g_assert_true (goodix_enrollment_post_tls_events_set_contact_callback (
++    f.events, irq80_contact, &f, NULL));
++  begin_contact (&f, 1u);
++  finish_contact (&f, 1u, 0x002f);
++  begin_contact (&f, 2u);
++  accept_irq (&f, 0x36, 0x0100, 0x002f);
++  ack (&f, 0x20);
++  feed_b0 (&f, FALSE);
++  ack (&f, 0x34);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_IRQ0200);
++
++  g_assert_true (goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++    f.binding, &error));
++  g_assert_no_error (error);
++  ack (&f, 0x36);
++  accept_irq (&f, 0x36, 0x0100, 0u);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_COMMAND_32);
++  g_assert_cmpuint (f.up_count, ==, 2u);
++
++  ack (&f, 0x32);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_IRQ2);
++  fixture_clear (&f);
++}
++
++static void
++test_release_timeout_busy_sample_silent_retry_then_accepts (void)
++{
++  Fixture f;
++  g_autoptr(GError) error = NULL;
++  g_autoptr(GBytes) touching = NULL;
++
++  fixture_init (&f);
++  begin_contact (&f, 1u);
++  g_assert_true (goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++    f.binding, &error));
++  g_assert_no_error (error);
++  ack (&f, 0x36);
++  touching = irq_frame (0x36, 0x0100, 0x002f, 16u);
++  accept_a0 (&f, touching);
++  g_assert_false (goodix_enrollment_fpi_usb_binding_is_failed (f.binding));
++
++  g_assert_true (goodix_enrollment_fpi_usb_binding_retry_release_sample (
++    f.binding, &error));
++  g_assert_no_error (error);
++  ack (&f, 0x36);
++  accept_irq (&f, 0x36, 0x0100, 0u);
++  g_assert_cmpint (f.audit.expected_event, ==, GOODIX_ENROLLMENT_EVENT_COMMAND_32);
++  fixture_clear (&f);
++}
++
++static void
++test_release_timeout_busy_samples_limit_fail_closed (void)
++{
++  Fixture f;
++  g_autoptr(GError) error = NULL;
++  g_autoptr(GBytes) touching = NULL;
++
++  fixture_init (&f);
++  begin_contact (&f, 1u);
++  g_assert_true (goodix_enrollment_fpi_usb_binding_handle_release_timeout (
++    f.binding, &error));
++  g_assert_no_error (error);
++  ack (&f, 0x36);
++  touching = irq_frame (0x36, 0x0100, 0x002f, 16u);
++
++  accept_a0 (&f, touching);
++  for (guint i = 0u; i < GOODIX_RELEASE_SAMPLE_MAX_RETRIES - 1u; i++)
++    {
++      g_assert_true (goodix_enrollment_fpi_usb_binding_retry_release_sample (
++        f.binding, &error));
++      g_assert_no_error (error);
++      ack (&f, 0x36);
++      accept_a0 (&f, touching);
++    }
++  g_assert_true (goodix_enrollment_fpi_usb_binding_retry_release_sample (
++    f.binding, &error));
++  g_assert_no_error (error);
++  ack (&f, 0x36);
++  reject_without_progress (&f, touching, NULL, FALSE);
++  fixture_clear (&f);
+ }
+ 
+ static void
+@@ -1285,6 +1441,10 @@
+       g_test_add_data_func (path, GUINT_TO_POINTER (irq80_flags[i]), test_irq80_capture);
+     }
+   g_test_add_data_func ("/irq80/raw/flags7-invalid", GUINT_TO_POINTER (0x000701feu), test_irq80_raw);
++  g_test_add_func ("/release-timeout/first-contact", test_release_timeout_first_contact);
++  g_test_add_func ("/release-timeout/repeated-contact", test_release_timeout_repeated_contact_rearms_irq2);
++  g_test_add_func ("/release-timeout/busy-silent-accept", test_release_timeout_busy_sample_silent_retry_then_accepts);
++  g_test_add_func ("/release-timeout/busy-limit-fail-closed", test_release_timeout_busy_samples_limit_fail_closed);
+   g_test_add_func ("/irq80/third-limit", test_irq80_third_limit);
+   g_test_add_func ("/irq80/ordinary-wait", test_irq80_ordinary_wait);
+   g_test_add_func ("/irq80/down-refresh-used-by-next36", test_irq80_down_refresh);
+--- a/libfprint-driver/tests/test_goodix_fpimage_device.c
++++ b/libfprint-driver/tests/test_goodix_fpimage_device.c
+@@ -4087,6 +4087,7 @@
+   g_assert_cmpuint (goodix_fpi_usb_backend_get_real_submit_count (backend), ==,
+                     0u);
+   fixture_close (f);
++  g_assert_cmpint (post_audit.phase, ==, GOODIX_POST_TLS_PHASE_STOP);
+   test_fixture_free (f);
+   g_print ("D279_24_CONTEXT_FIRST_ARM_ENROLLMENT_HANDOFF=PASS\n");
+   g_print ("ENROLLMENT_FIXED_21_CONTEXT_TRANSCRIPT=PASS\n");
+@@ -4397,6 +4398,16 @@
+ }
+ 
+ static void
++test_thermal_model_remains_enabled (void)
++{
++  GType type = fpi_device_goodix_27c6_5125_get_type ();
++  FpDeviceClass *cls = g_type_class_ref (type);
++  g_assert_cmpint (cls->temp_hot_seconds, ==, 900);
++  g_assert_cmpint (cls->temp_cold_seconds, ==, 180);
++  g_type_class_unref (cls);
++}
++
++static void
+ same_claim_fill_background (guint16 raw[GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT])
+ {
+   for (guint i = 0u; i < GOODIX_CANONICAL_IMAGE_SAMPLE_COUNT; i++)
+@@ -5529,5 +5540,6 @@
+   g_test_add_data_func ("/goodix-fpimage-device/d279-24-context-first-arm-enrollment-handoff",
+                         NULL, test_d279_24_context_first_arm_enrollment_handoff);
+ 
++  g_test_add_func ("/goodix-fpimage-device/thermal-model-calibrated", test_thermal_model_remains_enabled);
+   return g_test_run ();
+ }
+--- a/libfprint-driver/tests/test_goodix_post_tls_lifecycle.c
++++ b/libfprint-driver/tests/test_goodix_post_tls_lifecycle.c
+@@ -32,6 +32,7 @@
+   guint new_owner_completion_count;
+   gboolean handoff_should_fail;
+   gboolean stop_before_finger;
++  guint manual_release_test_mode;
+   gboolean stop_before_second_finger;
+   gboolean stop_before_first_arm_ack;
+   const guint16 *baseline_flag_sequence;
+@@ -637,9 +638,43 @@
+   g_clear_pointer (&ack, g_bytes_unref);
+   ack = build_ack (0x34);
+   feed_frame (fixture, ack, fragmentation);
+-  g_clear_pointer (&event, g_bytes_unref);
+-  event = build_event (0x34, 0x0200, 0x0000, 0x0120);
+-  feed_frame (fixture, event, fragmentation);
++  if (fixture->manual_release_test_mode != 0u)
++    {
++      g_autoptr(GError) recovery_error = NULL;
++      g_assert_true (goodix_post_tls_lifecycle_begin_manual_release_sample (
++        fixture->lifecycle, &recovery_error));
++      g_assert_no_error (recovery_error);
++      complete_command (fixture, 0x36, NULL, 0);
++      g_clear_pointer (&ack, g_bytes_unref);
++      ack = build_ack (0x36);
++      feed_frame (fixture, ack, fragmentation);
++      if (fixture->manual_release_test_mode == 2u)
++        {
++          g_clear_pointer (&event, g_bytes_unref);
++          event = build_event (0x36, 0x0100, 0x003f, 0x0180);
++          feed_frame (fixture, event, fragmentation);
++          g_assert_cmpint (goodix_post_tls_lifecycle_get_phase (fixture->lifecycle),
++                           ==, GOODIX_POST_TLS_PHASE_RELEASE_IRQ200);
++          g_assert_true (goodix_post_tls_lifecycle_begin_manual_release_sample (
++            fixture->lifecycle, &recovery_error));
++          g_assert_no_error (recovery_error);
++          complete_command (fixture, 0x36, NULL, 0);
++          g_clear_pointer (&ack, g_bytes_unref);
++          ack = build_ack (0x36);
++          feed_frame (fixture, ack, fragmentation);
++        }
++      g_clear_pointer (&event, g_bytes_unref);
++      event = build_event (0x36, 0x0100, 0x0000, 0x0120);
++      feed_frame (fixture, event, fragmentation);
++      g_assert_cmpint (goodix_post_tls_lifecycle_get_phase (fixture->lifecycle),
++                       ==, GOODIX_POST_TLS_PHASE_RELEASE_20);
++    }
++  else
++    {
++      g_clear_pointer (&event, g_bytes_unref);
++      event = build_event (0x34, 0x0200, 0x0000, 0x0120);
++      feed_frame (fixture, event, fragmentation);
++    }
+   complete_command (fixture, 0x20, cmd01, sizeof cmd01);
+   g_clear_pointer (&ack, g_bytes_unref);
+   ack = build_ack (0x20);
+@@ -720,6 +755,7 @@
+   g_assert_cmpuint (fixture->audit.first_image_pipeline_count, ==, 1u);
+   g_assert_cmpuint (fixture->audit.post_up_b0_count, ==, 1u);
+   g_assert_cmpuint (fixture->audit.release_0x34_count, ==, 1u);
++  g_assert_cmpuint (fixture->audit.release_0x34_ack_count, ==, 1u);
+   g_assert_cmpuint (fixture->audit.irq0200_count, ==, 1u);
+   g_assert_cmpuint (fixture->audit.post_up_0x20_count, ==, 1u);
+   g_assert_cmpuint (fixture->audit.nav_0x50_count, ==, 1u);
+@@ -916,6 +952,25 @@
+ }
+ 
+ static void
++test_manual_initial_release_sample (void)
++{
++  for (guint mode = 1u; mode <= 2u; mode++)
++    {
++      Fixture *fixture = fixture_new_for_profile (
++        GOODIX_POST_TLS_CAPTURE_PROFILE_SINGLE_ACQUISITION);
++      fixture->manual_release_test_mode = mode;
++      run_full_trace (fixture, 1u);
++      g_assert_cmpint (goodix_post_tls_lifecycle_get_phase (fixture->lifecycle),
++                       ==, GOODIX_POST_TLS_PHASE_STOP);
++      g_assert_cmpuint (fixture->release_tail_count, ==, 1u);
++      g_assert_cmpuint (fixture->finger_up_count, ==, 1u);
++      g_assert_cmpuint (fixture->audit.release_tail_complete_count, ==, 1u);
++      g_assert_cmpuint (fixture->audit.persistent_device_write_count, ==, 0u);
++      fixture_free (fixture);
++    }
++}
++
++static void
+ test_single_acquisition_terminal_no_rearm (void)
+ {
+   Fixture *fixture = fixture_new_for_profile (
+@@ -1016,6 +1071,8 @@
+   g_assert_true (goodix_post_tls_lifecycle_start (fixture->lifecycle, &error));
+   out_count = g_queue_get_length (fixture->out);
+   goodix_post_tls_lifecycle_cancel (fixture->lifecycle, "test cancel");
++  g_assert_cmpint (fixture->audit.terminal_from_phase, ==,
++                   GOODIX_POST_TLS_PHASE_D4);
+   goodix_post_tls_lifecycle_set_framework_await_finger_on (
+     fixture->lifecycle, fixture->generation, TRUE);
+   g_assert_cmpuint (g_queue_get_length (fixture->out), ==, out_count);
+@@ -2146,6 +2203,7 @@
+                    test_full_trace_fragmented);
+   g_test_add_func ("/d278-12/deterministic-repeat",
+                    test_deterministic_repeat);
++  g_test_add_func ("/manual-initial-release-sample", test_manual_initial_release_sample);
+   g_test_add_func ("/d279-55/single-acquisition-terminal-no-rearm",
+                    test_single_acquisition_terminal_no_rearm);
+   g_test_add_func ("/d278-12/wrong-ack-terminal",
+--- a/production/source-files.sha256
++++ b/production/source-files.sha256
+@@ -10,31 +10,31 @@
+ b728ff576eb71fa34b3670344cd51b0612d08e326efcc3480f7a0cf5c0ac1a22  libfprint-driver/goodix_config90.h
+ 36c58bc7e5b55710b796e52186af9f8d3a3bff7681281ec05fb511407cd5aaca  libfprint-driver/goodix_enrollment_command_body.c
+ f88b1269841ef6c12cc4fbb06622d6028b5559e45179d81bcb4b3f2321543097  libfprint-driver/goodix_enrollment_command_body.h
+-b29b098d0661f29dcad6ead7b0d5b585d6a8ceb23ac192b3b913aa9215080956  libfprint-driver/goodix_enrollment_command_plan.c
+-f64c5d075ad8236664eb789493966970bb891290de1f2392a20a82933025ba0a  libfprint-driver/goodix_enrollment_command_plan.h
++e1b88a7a340b47a98249b88231cb7154be0c8487d6dd265913fe862ea8474b0f  libfprint-driver/goodix_enrollment_command_plan.c
++3e1637a595e0c990c4de1c623357de0e218589d1dbdbbfcbce919f04f7d8008b  libfprint-driver/goodix_enrollment_command_plan.h
+ 857e8639fe1f6b31233979aebfe5eec215abebdd8f9eb533939129c7878d6589  libfprint-driver/goodix_enrollment_diversity.c
+ 0e2985deae452bbc0d25788ac3674fa493a05a06eaab952dfa4d14f043aefce1  libfprint-driver/goodix_enrollment_diversity.h
+-8b84621e815f45eddd0e9f9f044e5163e8a028b0334f32d99588177443b06ebc  libfprint-driver/goodix_enrollment_fdt_state.c
+-75789812f9eb9860dcd824b70e69e8c6340f856e3bfcd7d14174ecf13e5b1f87  libfprint-driver/goodix_enrollment_fdt_state.h
+-642a3a96a2137d9cbe46973a345a51cf4b9924d97553cecc1f891a7ea33fbf3f  libfprint-driver/goodix_enrollment_fpi_usb_binding.c
+-77884c47f5cc4119a1b81c3142d928b496518cd109058779ce5c902b6a0a24ae  libfprint-driver/goodix_enrollment_fpi_usb_binding.h
+-b564982b4c4d6d19fdc14ae499712a52160b3cc9828f957ec868203a703799f1  libfprint-driver/goodix_enrollment_lifecycle_adapter.c
+-e8297adbcba9626cfdf3f1b96b659990ad7c16c51b611f617823f5715412f266  libfprint-driver/goodix_enrollment_lifecycle_adapter.h
+-699ea9e0ce02ce990d48e492b8f82aa8781dbca8d8d95c356c1a2d0b86f5c938  libfprint-driver/goodix_enrollment_model.c
+-0f8aed252b52e648d17a12177138df7f6b9c4a23a562626cc01857bc997c7b4d  libfprint-driver/goodix_enrollment_model.h
++2603016f98310c475587e0e51694411f143ecef61afe96a8112452d5e64fd0f7  libfprint-driver/goodix_enrollment_fdt_state.c
++84c8d4dc5b8dd01b80e4e14cb015951809b5d346a8f1b9c96f26d99a2b5eb7e0  libfprint-driver/goodix_enrollment_fdt_state.h
++44c2eb53ed43c002b1de3eb1a74c0dfa69062940c4509d09b3be2b1dae39f816  libfprint-driver/goodix_enrollment_fpi_usb_binding.c
++23b6aa75ee31cf98e1ddf275d1222514e283cfae0c4ba6e8469a6de20677631c  libfprint-driver/goodix_enrollment_fpi_usb_binding.h
++7ebcdc905754f378e4639cb5e5d5be32ac15f040ac19c67b5a30ecd4e6a7f751  libfprint-driver/goodix_enrollment_lifecycle_adapter.c
++b7ae515d82a3f03c03f43b915e46e3d12487d210d9a46f067ef47c616d89d4f9  libfprint-driver/goodix_enrollment_lifecycle_adapter.h
++eb017f6685fa615946910228ea82a6b377023dd725dcd8133fe65a70797d4353  libfprint-driver/goodix_enrollment_model.c
++640b5ab89fb30627d33293f7ff0e7b381c1699c57b6a8d6d44535bf5e852aca7  libfprint-driver/goodix_enrollment_model.h
+ bfaf1f653459d68f3498e3e723e3173d320ee1cac01d2574098a68cbabd528cc  libfprint-driver/goodix_enrollment_outbound_frame.c
+ f6613343ed942cc9754da0018b7ec51ae43a19708ed74a0fb5740fa0cea2ed1e  libfprint-driver/goodix_enrollment_outbound_frame.h
+ 416636ea341807dbca8cb08f9c4ea3be6f86bc7b79aeb261c8a692924f4c7801  libfprint-driver/goodix_enrollment_outbound_transaction.c
+ ffc37a854dba25defabd86a4a12d52e1d78e39fa4cbd12eebad078937777eef7  libfprint-driver/goodix_enrollment_outbound_transaction.h
+-0a4816874062b5ce76919a5e25b2d1516d91617dac3a2a7beac5e7e383b79ea9  libfprint-driver/goodix_enrollment_pipeline.c
+-7f6fb87f2097a14b753aba0a140417ebee58046d4620014cbded033b612de9b7  libfprint-driver/goodix_enrollment_pipeline.h
+-d9100eb030bd28309842d2839dd8e09cb4a4f80d43f268b3c16ffd384ad5b65b  libfprint-driver/goodix_enrollment_post_tls_events.c
+-947a7152c49cba831f9d96851b3ee0fce910c3cba1c4fa31406255ad1f91c6d1  libfprint-driver/goodix_enrollment_post_tls_events.h
++cde077be86ff7f3de54d3efb44e5f29b157dacac5201d9d0da2ddac8db792d1c  libfprint-driver/goodix_enrollment_pipeline.c
++21d6ab3a1427c3e24fe01d824ebb174a3539e088b5c1f307526f3e8296eb4229  libfprint-driver/goodix_enrollment_pipeline.h
++988be3685c4c364a49b363b29f7772a4d178219878dee0e6a7c02c98ebdde0ba  libfprint-driver/goodix_enrollment_post_tls_events.c
++ed342fbcc995ba63a772e572b4445a838890415e3a8cea496ada8ae852229a72  libfprint-driver/goodix_enrollment_post_tls_events.h
+ 1ef2583d3d6648becb6f9eca671d4a35f7ef432ca475c62cd1bb73b6ef658473  libfprint-driver/goodix_fdt_irq_policy.c
+ b7728ac902683437c45e213334af850f82cb60c0cd41af7ce02ca5e19aec9bc0  libfprint-driver/goodix_fdt_irq_policy.h
+ c83ca84d62c8a3dd0620df0e0944ce62124d26cf5338e00a25d26b1804806430  libfprint-driver/goodix_fpi_usb_backend.c
+ a97182d88dfecdac943a43264b5378d89e9822f7612fd31c7e7e8108b2ce49ed  libfprint-driver/goodix_fpi_usb_backend.h
+-627d6db1d4861468ebec5371aba74c5a5cc0615decaceaf7a946b96ec5f28999  libfprint-driver/goodix_fpimage_device.c
++71dea94b3df187f51089b94f97e23d76995082c8d9eb84aa3fccc501adc44726  libfprint-driver/goodix_fpimage_device.c
+ 05734d462fc6b98fcd60d2c8a9e75dcef4af811e0ed06ebd5d1dc08227cc2d1a  libfprint-driver/goodix_fpimage_device.h
+ c8b521130bacb6bf9ef734488abddb0917f5df3e5623e871032a152d16dc2f8c  libfprint-driver/goodix_fpimage_pipeline.c
+ 9a134f948928714925be9dd06b73b08b1b869096c0279038c626e2e9ba7a1c61  libfprint-driver/goodix_fpimage_pipeline.h
+@@ -48,8 +48,8 @@
+ 2d9a452ab18b3e7595dc9b72c85141c109b3f013095a12700ad3231df594bc40  libfprint-driver/goodix_pairing_crypto.h
+ 2c64997b576bb6882d85bdd36d9b70b6b9e68a736ec40a003da13f2ab28de4da  libfprint-driver/goodix_pairing_provision.c
+ 364c316629ab42162c5dfa6c847840d92610136f4727b6b8375ce0fe75968519  libfprint-driver/goodix_pairing_provision.h
+-e03ccdd8beb6b3c0799dacbfabf2f0c358c2bf8b4872a62c2b003b73fc01c54d  libfprint-driver/goodix_post_tls_lifecycle.c
+-21f9a427b055a8843fa0be7ae62e373ecaaf926d5464e75c47cbd24ae4699eb3  libfprint-driver/goodix_post_tls_lifecycle.h
++b0b5345ce261931d952ceec65bafbc6c7a36e4403938f8767eab564881601916  libfprint-driver/goodix_post_tls_lifecycle.c
++cdd092d04185f89da59b3d1341f069c4f44fc547a9988411dca03fb506bd8f0e  libfprint-driver/goodix_post_tls_lifecycle.h
+ 29faedbd5fd9909c2bdacc63b16f3b9845e6142643465b14436ab5b7bb9f456c  libfprint-driver/goodix_runtime_coordinator.c
+ b586d0c47be7e206977b203e49add5f342513d6a90c96f066ec79b1f93e1e946  libfprint-driver/goodix_runtime_coordinator.h
+ 5ea98984c21a22bcda4f6e07ff653d109e2b6f43f31308689af32f59660e7a62  libfprint-driver/goodix_runtime_inputs.c
