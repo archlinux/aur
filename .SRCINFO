@@ -1,0 +1,24 @@
+pkgbase = pactui
+	pkgdesc = Terminal UI for pacman that can also run old package versions, from the repos and the AUR
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.com/bullbytes/pactui
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = python
+	depends = pacman
+	depends = pacman-contrib
+	depends = libarchive
+	optdepends = distrobox: run old package versions
+	optdepends = podman: run old package versions
+	optdepends = git: AUR packages and their old versions
+	optdepends = base-devel: install packages from the AUR
+	optdepends = less: review AUR build files
+	source = pactui-0.1.0::https://gitlab.com/bullbytes/pactui/-/raw/v0.1.0/pactui
+	source = pactui-0.1.0.1::https://gitlab.com/bullbytes/pactui/-/raw/v0.1.0/man/pactui.1
+	source = LICENSE-0.1.0::https://gitlab.com/bullbytes/pactui/-/raw/v0.1.0/LICENSE
+	b2sums = 3b6e8b8c1c188bcaffdd2ea4b0312ee5c7cbee766f270725c453116e412dd75f085767189bcd1ee7d737bd829015784ee7d8eb610cb03672514c1422c719a40a
+	b2sums = 4741b217f2fd804191bc698d3e721bb997bcf632058989b3fcc19788b4b2b6518058dd74daad6ae2924347c6d98cafce57e3b6593adf0c946136cca367f785ea
+	b2sums = b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec
+
+pkgname = pactui
