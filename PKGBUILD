@@ -5,10 +5,10 @@ pkgname=tamasha-git
 pkgver=r1.df07b85
 pkgrel=1
 pkgdesc="PotPlayer-style media player for Linux (PyQt6 + libmpv) - git version"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/hoomaanf/tamasha"
 license=('GPL-3.0-or-later')
-depends=('python' 'python-pyqt6' 'python-mpv' 'mpv')
+depends=('mpv' 'python-pyqt6')
 optdepends=(
     'breeze: Breeze widget style and icons on KDE/Plasma'
     'papirus-icon-theme: alternative icon theme for the control bar'
@@ -18,7 +18,7 @@ optdepends=(
 )
 provides=('tamasha')
 conflicts=('tamasha')
-makedepends=('git')
+makedepends=('git' 'python' 'python-pyqt6' 'python-mpv' 'python-pip' 'gcc' 'patchelf')
 # "tamasha::" pins the checkout directory to $srcdir/tamasha, whatever the repo is called
 source=("tamasha::git+$url.git")
 sha256sums=('SKIP')
@@ -28,14 +28,22 @@ pkgver() {
     printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+build() {
+    cd "$srcdir/tamasha"
+
+    # Nuitka is not in the official repositories; fetch it into an isolated venv.
+    python -m venv --system-site-packages "$srcdir/build-venv"
+    "$srcdir/build-venv/bin/python" -m pip install --quiet --disable-pip-version-check nuitka
+
+    ./packaging/build.sh \
+        --python "$srcdir/build-venv/bin/python" \
+        --output-dir "$srcdir/build"
+}
+
 package() {
     cd "$srcdir/tamasha"
 
-    install -d "$pkgdir/usr/lib/tamasha"
-    cp -r tamasha "$pkgdir/usr/lib/tamasha/"
-    find "$pkgdir/usr/lib/tamasha" -name '__pycache__' -type d -prune -exec rm -rf '{}' +
-
-    install -Dm755 packaging/bin/tamasha "$pkgdir/usr/bin/tamasha"
+    install -Dm755 "$srcdir/build/tamasha" "$pkgdir/usr/bin/tamasha"
     install -Dm644 packaging/tamasha.desktop "$pkgdir/usr/share/applications/tamasha.desktop"
     for icon in packaging/icons/hicolor/*/apps/tamasha.png; do
         size=$(basename "$(dirname "$(dirname "$icon")")")     # 16x16 .. 512x512
