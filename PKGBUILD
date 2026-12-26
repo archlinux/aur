@@ -12,7 +12,7 @@ optdepends=('librsvg: SVG icons'
             'libpulse: volume control'
             'papirus-icon-theme: application icons')
 source=("git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
+sha256sums=('e5527ced983f5eeb77ee7d1521b45fcd87602e370d330f231ccaa0f7404e5853')
 
 build() {
   cd "$pkgname"
