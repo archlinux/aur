@@ -1,5 +1,5 @@
 pkgname=test-yourself
-pkgver=5.3.1
+pkgver=5.3.3
 pkgrel=1
 pkgdesc="A modern, highly-polished quiz and testing application"
 arch=('x86_64')
