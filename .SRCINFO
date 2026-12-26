@@ -21,6 +21,9 @@ pkgbase = strength-coach-for-garmin
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
 	depends = zlib-ng-compat
+	optdepends = claude-code: AI coach through Claude Code
+	optdepends = openai-codex>=0.180: AI coach through Codex
+	optdepends = github-copilot-cli: AI coach through GitHub Copilot
 	conflicts = strength-coach-for-garmin-git
 	conflicts = garmin-tracker-rs
 	conflicts = strength-tracker-rs
