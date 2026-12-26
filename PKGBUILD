@@ -3,7 +3,7 @@
 # Contributor: Donald Webster <fryfrog@gmail.com>
 
 pkgname=jackett-mono
-pkgver=0.25.273
+pkgver=0.25.282
 pkgrel=1
 pkgdesc='Use many torrent trackers with software that supports torznab/potato feeds.'
 arch=(x86_64)
@@ -31,7 +31,7 @@ source=(
 sha256sums=('2eac076a27789c79447b290ee904bdabe65af4617e97fd8fe4177db097e08e8e'
             'f865c06ffd21a12d37bf05953d9b483819c0f4e43d243a56db33986113fc40e4'
             '64022e15565a609f449090f02d53ee90ef95cffec52ae14f99e4e2132b6cffe1'
-            '3b86fa775a1f04f0e9f647ac70de113d41b71b2b2ef73ce3593d544fd1fe65a9')
+            '36451a1bcb414ad69b32f585ef268f95b2ae3249413afc0deb83cb0229ea5595')
 
 package() {
   cd "${srcdir}"
