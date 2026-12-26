@@ -1,16 +1,16 @@
 pkgbase = superstack-bin
 	pkgdesc = The Superstack command line interface
-	pkgver = 0.0.11
+	pkgver = 0.0.12
 	pkgrel = 1
 	url = https://github.com/siliconwitchery/superstack-cli
 	license = ISC
 	conflicts = superstack
 	provides = superstack
 	arch = aarch64
-	source_aarch64 = superstack-bin_0.0.11_aarch64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v0.0.11/superstack_0.0.11_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0c159f86b0f9c3c1d1d7e9c4ff85c533db501d883ca918cb3f7dd68de52016f2
+	source_aarch64 = superstack-bin_0.0.12_aarch64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v0.0.12/superstack_0.0.12_linux_arm64.tar.gz
+	sha256sums_aarch64 = c63b3371bcef1dee953d7ab673e0e25843905c6b8eb522b41f9f455dc0875878
 	arch = x86_64
-	source_x86_64 = superstack-bin_0.0.11_x86_64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v0.0.11/superstack_0.0.11_linux_amd64.tar.gz
-	sha256sums_x86_64 = c1978c3a204c587dc198a6aad46e9b1937a1bbf95ba569a9449a4be62d1d5a45
+	source_x86_64 = superstack-bin_0.0.12_x86_64.tar.gz::https://github.com/siliconwitchery/superstack-cli/releases/download/v0.0.12/superstack_0.0.12_linux_amd64.tar.gz
+	sha256sums_x86_64 = 9a64d5d56e58cacd813f6a07142c2ee64cab4903ec77e24647c6a2f5f4831d2f
 	
 pkgname = superstack-bin
