@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=kerf
 # renovate: datasource=github-tags depName=multikernel/kerf
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Orchestrate and manage multiple kernel instances on a single host (Multikernel Linux)"
 arch=(x86_64 aarch64 riscv64)
@@ -43,4 +43,4 @@ package() {
   _site=$(python -c 'import site; print(site.getsitepackages()[0])')
   strip "$pkgdir$_site/kerf/data/kerf-init"
 }
-sha256sums=('5a34f397e1998faf7be9e4d4b2339500b379c0c92fd905c107077a3a07b84fee')
+sha256sums=('fbcbf8233b77626c1bfd3e4d5da7bc9550173132fad35a837a66a6adb5ae31f9')

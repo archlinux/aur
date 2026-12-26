@@ -1,6 +1,6 @@
 pkgbase = kerf
 	pkgdesc = Orchestrate and manage multiple kernel instances on a single host (Multikernel Linux)
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://multikernel.io
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kerf
 	depends = python-zstandard
 	optdepends = docker: boot instances from container images (kerf load --image)
 	options = !debug
-	source = kerf-0.6.0.tar.gz::https://github.com/multikernel/kerf/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = 5a34f397e1998faf7be9e4d4b2339500b379c0c92fd905c107077a3a07b84fee
+	source = kerf-0.7.0.tar.gz::https://github.com/multikernel/kerf/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = fbcbf8233b77626c1bfd3e4d5da7bc9550173132fad35a837a66a6adb5ae31f9
 
 pkgname = kerf
