@@ -1,0 +1,23 @@
+pkgbase = yusr-git
+	pkgdesc = Search that finds Arabic however it was written, with an SQLite extension and a Neovim plugin
+	pkgver = 0.1.1.r19.g2298342
+	pkgrel = 1
+	url = https://github.com/bilarabiya/yusr
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = sqlite
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = sqlite: use the FTS5 tokenizer
+	optdepends = neovim: search inside the editor, after :packadd yusr
+	provides = yusr
+	conflicts = yusr
+	options = !debug
+	options = !lto
+	source = yusr-git::git+https://github.com/bilarabiya/yusr.git
+	sha256sums = SKIP
+
+pkgname = yusr-git
