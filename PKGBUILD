@@ -2,12 +2,12 @@
 
 pkgname=lesspass-client
 pkgver=0.10.2
-pkgrel=1
+pkgrel=2
 pkgdesc='LessPass API server client library and CLI written in Rust'
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url='https://gitlab.com/ogarcia/lesspass-client'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'openssl')
+depends=('libgcc' 'openssl')
 makedepends=('rust')
 options=('!lto')
 source=("https://gitlab.com/ogarcia/${pkgname}/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.bz2")
