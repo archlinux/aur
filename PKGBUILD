@@ -1,10 +1,10 @@
 # Maintainer: asafelobotomy <213836723+asafelobotomy@users.noreply.github.com>
 #
-# The AUR package: uqportal built from a tagged release's source. The release workflow writes the
-# published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
+# The AUR package: uqportal built from a tagged release's source. uQ's scripts/uq-release fills in
+# the version and checksum and pushes it with its .SRCINFO.
 
 pkgname=uqportal
-pkgver=0.38.0
+pkgver=0.39.0
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -34,7 +34,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Files page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4641e09d2e50d5faeefd9c71f791cfc98ababc54f52c256f36acf63b43dfe2a1')
+sha256sums=('d932a9bf6eba824dd408ddcd19a1dc6957ba85edc0bf19b37e9e3a8f054905e8')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -45,10 +45,10 @@ build() {
 }
 
 check() {
-  # Every release's tests passed in CI before it was tagged. Running them again while the
+  # Every release's tests passed before it was tagged. Running them again while the
   # package installs only makes setup longer, and a test that needs a terminal or a
   # session can fail in a clean build. UQ_CHECK=1 runs them.
-  [ -n "${UQ_CHECK:-}" ] || { msg2 'skipping tests (CI runs them; set UQ_CHECK=1 to run)'; return 0; }
+  [ -n "${UQ_CHECK:-}" ] || { msg2 'skipping tests (every release ran them; set UQ_CHECK=1 to run)'; return 0; }
   ctest --test-dir build --output-on-failure
 }
 
