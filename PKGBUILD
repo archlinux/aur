@@ -2,7 +2,7 @@
 # Contributor: 糯米狐 <nuomihu@archlinux>
 
 pkgname=hanako-bin
-pkgver=0.450.0
+pkgver=1.6.31
 pkgrel=1
 pkgdesc="HanaAgent - a personal AI agent with memory and soul"
 arch=('x86_64')
@@ -38,7 +38,7 @@ options=('!strip')
 provides=('hanako')
 conflicts=('hanako')
 source=("https://github.com/liliMozi/openhanako/releases/download/v${pkgver}/HanaAgent-${pkgver}-Linux-amd64.deb")
-sha512sums=('76855f340c9f82df6e23f89b64aa3287703ce0473752294cc2daac20c7feb9c8f88bdcdb8ea93dee63c64cda3b2e27e706ab3488a936f3381327182fa9995add')
+sha512sums=('562754a671ad95b3cf011b60f31d0001b7b4add4406c71c855fb600254792c41d2d3eb65384f4ae8b0519df8d749f0bf035fcdcd3a8554131bb1586e73971824')
 
 prepare() {
   cd "${srcdir}"
