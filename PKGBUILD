@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-cli-git
-pkgver=0.1.18.r1.g983b580f0e7f
+pkgver=0.1.19.r1.g00adf43766c6
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos (CLI and daemon only)'
 arch=('x86_64')
