@@ -9,8 +9,8 @@
 _Name="oneTBB"
 _name="${_Name,,}"
 pkgname="lib32-$_name"
-pkgver=2023.2.0
-pkgrel=2
+pkgver=2023.3.0
+pkgrel=1
 pkgdesc="oneAPI Threading Building Blocks - a high level abstract threading library (32-bit)"
 arch=('x86_64')
 url="https://uxlfoundation.github.io/oneTBB/"
@@ -36,7 +36,7 @@ source=(
   '010-onetbb-fix-linkage-of-test-malloc-pure-c.patch'
   '020-onetbb-fix-python-test.patch'::'https://github.com/uxlfoundation/oneTBB/commit/518d57b48adb48fec3aaf18b931d11d868ec646b.patch?full_index=1'
 )
-b2sums=('7213f2166c1ca746346810e03d4178075299d6823b627b15ca7d78089988c1b0868cc21939d54d55f1249fa76a4bf9a6027e82b9f68e3938f1bd5f32f1491513'
+b2sums=('a2f7c01d0fd8a82e5e7575fa599ad36e167a67fa6113a4f93c83bb9cb06439e4e240d33516d96f09e128835e117e0427604afa17036ccce3d8b4b912ac0c4723'
         '466914a40d09c83ec6f52dbabf1db67313d4eed8aa4c7e77305b0bdc5b61cf0aac527d064825570381121b4082584bd0b59bf92f447f5f44ba79b2b2670191f4'
         'ce938c8a827be1c8f7324ab9f77a2e0636661110e7bff009102ea46f5958069a53452761de28bf4932583c8da0265bf405849763448cc87d883260668ec8f7e3')
 
