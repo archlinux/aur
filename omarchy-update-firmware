@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# omarchy:summary=Update device firmware with fwupd
+# omarchy:requires-sudo=true
+
+# whelk: upstream also manages Omarchy's boot files.
+if ! command -v fwupdmgr >/dev/null; then
+  echo "Install fwupd to update firmware: sudo pacman -S fwupd" >&2
+  exit 1
+fi
+fwupdmgr refresh --force
+exec fwupdmgr update

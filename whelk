@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# The Whelk command. Runs the matching omarchy command, so that Omarchy plugins
+# and scripts keep the names they expect: "whelk theme set nord" is
+# "omarchy theme set nord".
+
+# Only a running session has this set, but setup commands run before the first one.
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+
+if (( $# == 0 )) || [[ ${!#} == --help || ${!#} == -h || $1 == help ]]; then
+  # Show help with the name the user typed. Real omarchy-* names stay as they are.
+  set -o pipefail
+  omarchy "$@" | sed -E 's/^Omarchy command center/Whelk command center/; s/\bomarchy( |$)/whelk\1/g'
+else
+  exec omarchy "$@"
+fi

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# omarchy:hidden=true
+
+# Whelk replaces commands listed in blocked.txt with this. They change the boot
+# setup, pacman's repositories or other system parts that Whelk does not own.
+echo "${0##*/} is not available in Whelk: it only suits a full Omarchy install." >&2
+exit 1

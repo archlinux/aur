@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Usage: keep-settings save | restore-at-exit
+#
+# Themes change GTK settings that GNOME and other desktops share. This saves them
+# when Whelk starts and puts them back when Hyprland exits.
+
+set -euo pipefail
+
+saved=${XDG_STATE_HOME:-$HOME/.local/state}/whelk/desktop-settings
+path=/org/gnome/desktop/interface
+
+case ${1:-} in
+  save)
+    # A file left by a crash or power cut still holds the user's own values.
+    [[ ! -e $saved ]] || exit 0
+    mkdir -p "${saved%/*}"
+    for key in color-scheme gtk-theme icon-theme; do
+      printf '%s\t%s\n' "$key" "$(dconf read "$path/$key")"
+    done >"$saved.new"
+    mv "$saved.new" "$saved"
+    ;;
+  restore-at-exit)
+    # Hyprland's event socket closes when it exits.
+    socat -u "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" /dev/null || true
+    while IFS=$'\t' read -r key value; do
+      if [[ -n $value ]]; then dconf write "$path/$key" "$value"; else dconf reset "$path/$key"; fi
+    done <"$saved"
+    rm "$saved"
+    ;;
+  *) echo "Usage: keep-settings save | restore-at-exit" >&2; exit 2 ;;
+esac

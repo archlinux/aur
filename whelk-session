@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# whelk:summary=Launch the Omarchy shell in a stock Hyprland session
+#
+# Sets OMARCHY_PATH (the shell stack lives at /usr/share/omarchy) and hands
+# off to the upstream launcher. Run from Hyprland autostart:
+#   exec-once = whelk-session
+
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+
+# Give other desktops their GTK settings back after logout.
+if /usr/lib/whelk/keep-settings save; then
+  systemd-run --user --quiet --collect --unit="whelk-keep-settings-$$" \
+    --setenv=HYPRLAND_INSTANCE_SIGNATURE="${HYPRLAND_INSTANCE_SIGNATURE:-}" \
+    /usr/lib/whelk/keep-settings restore-at-exit || true
+fi
+
+# The first login has no theme, which leaves the desktop black. Headless mode
+# picks one without touching the configs of other apps.
+if [[ ! -s $HOME/.local/state/omarchy/current/theme.name ]]; then
+  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set tokyo-night || true
+fi
+omarchy-theme-set-gnome || true
+
+exec omarchy-launch-shell "$@"

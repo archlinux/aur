@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# omarchy:summary=Launch the default file manager
+
+# whelk: upstream starts Omarchy's own file manager.
+exec setsid uwsm-app -- xdg-open "${1:-$HOME}"

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# omarchy:summary=Update the system with pacman
+# omarchy:alias=omarchy up
+# omarchy:requires-sudo=true
+
+# whelk: replaces upstream's updater, which manages Omarchy's signing key,
+# snapshots, migrations and boot files on a full Omarchy install.
+
+set -e
+
+sudo pacman -Syu
+omarchy-shell -q omarchy.system-update clear || true

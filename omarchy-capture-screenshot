@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# omarchy:summary=Take a screenshot
+# omarchy:group=capture
+# omarchy:args=[smart|region|windows|fullscreen] [copy|save]
+# omarchy:examples=omarchy screenshot | omarchy capture screenshot region
+# omarchy:aliases=omarchy screenshot
+
+# whelk: grim, slurp and satty instead of Omarchy's own screenshot app. The
+# default saves and copies the shot; its notification opens it for drawing on.
+
+set -e
+
+mode=smart action=both
+for arg in "$@"; do
+  case "$arg" in
+    copy | save) action=$arg ;;
+    smart | region | windows | fullscreen) mode=$arg ;;
+    slurp) ;;
+    *) echo "Usage: omarchy-capture-screenshot [smart|region|windows|fullscreen] [copy|save]" >&2; exit 2 ;;
+  esac
+done
+
+area=$(omarchy-capture-region "$mode") || exit 0
+
+if [[ $action == copy ]]; then
+  grim -g "$area" - | wl-copy --type image/png
+  exit
+fi
+
+dir=${OMARCHY_SCREENSHOT_DIR:-$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")}
+mkdir -p "$dir"
+file="$dir/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
+grim -g "$area" "$file"
+[[ $action == save ]] || wl-copy --type image/png <"$file"
+
+omarchy-notification-send -g 󰄀 --image "$file" "$(omarchy-i18n capture.screenshotSaved)" "${file/#$HOME/\~}" \
+  --exec satty --filename "$file" --output-filename "$file" --copy-command wl-copy

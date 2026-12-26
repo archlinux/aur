@@ -1,0 +1,44 @@
+#!/bin/bash
+
+# omarchy:summary=Show or configure the DNS provider
+# omarchy:args=[DHCP|Cloudflare|Google|Custom <servers>]
+# omarchy:examples=omarchy dns | omarchy dns Cloudflare | omarchy dns DHCP
+
+# whelk: upstream rewrites /etc/systemd/resolved.conf and every NetworkManager
+# connection. This keeps to one add-on file, which DHCP removes again.
+
+set -euo pipefail
+
+conf=/etc/systemd/resolved.conf.d/90-whelk-dns.conf
+
+if (( $# == 0 )); then
+  sed -n 's/^# provider: //p' "$conf" 2>/dev/null | grep . || echo DHCP
+  exit
+fi
+
+case "${1,,}" in
+  dhcp) servers= provider=DHCP ;;
+  cloudflare) provider=Cloudflare servers='1.1.1.1#cloudflare-dns.com 1.0.0.1#cloudflare-dns.com 2606:4700:4700::1111#cloudflare-dns.com' ;;
+  google) provider=Google servers='8.8.8.8#dns.google 8.8.4.4#dns.google 2001:4860:4860::8888#dns.google' ;;
+  custom)
+    provider=Custom servers=${*:2}
+    [[ -n $servers || ! -t 0 ]] || read -rp "DNS servers, separated by spaces: " servers
+    [[ $servers =~ ^[0-9a-fA-F.:#a-z\ -]+$ ]] || { echo "Give one or more IP addresses." >&2; exit 2; }
+    ;;
+  *) echo "Usage: omarchy-dns [DHCP|Cloudflare|Google|Custom <servers>]" >&2; exit 2 ;;
+esac
+
+if ! systemctl is-active --quiet systemd-resolved; then
+  echo "This needs systemd-resolved. Set DNS in your network manager instead." >&2
+  exit 1
+fi
+
+root=sudo
+[[ -t 0 ]] || root=pkexec
+if [[ $provider == DHCP ]]; then
+  [[ -e $conf ]] || exit 0
+  $root sh -c 'rm -f "$1"; systemctl restart systemd-resolved' sh "$conf"
+else
+  printf '# Written by Whelk; "omarchy dns DHCP" removes it.\n# provider: %s\n[Resolve]\nDNS=%s\nDomains=~.\n' "$provider" "$servers" |
+    $root sh -c 'install -Dm644 /dev/stdin "$1"; systemctl restart systemd-resolved' sh "$conf"
+fi
