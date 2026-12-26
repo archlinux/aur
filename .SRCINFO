@@ -1,0 +1,18 @@
+pkgbase = refind-theme-neon
+	pkgdesc = Retro neon theme for rEFInd and Plymouth, drawn for your screen from your own wallpaper
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/FaeArtz/neon-theme
+	install = refind-theme-neon.install
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	depends = bash
+	depends = python
+	depends = python-pillow
+	optdepends = refind: boot menu theme
+	optdepends = plymouth: boot splash
+	source = refind-theme-neon-1.0.tar.gz::https://github.com/FaeArtz/neon-theme/archive/refs/tags/v1.0.tar.gz
+	sha256sums = 7962b3d3f5ae6b58b004b43ef8fdb2f454a41db76ae9fb54f0b2630f55ebd7a9
+
+pkgname = refind-theme-neon

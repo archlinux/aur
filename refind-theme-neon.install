@@ -1,0 +1,10 @@
+post_install() {
+  echo "==> neon-theme is in /usr/share/neon-theme, nothing on your system changed yet."
+  echo "==> the wallpaper is not included (it belongs to Rockstar), bring your own. To enable it:"
+  echo "      sudo /usr/share/neon-theme/install.sh --wallpaper ~/Pictures/sunset.jpg"
+  echo "    (install.sh plymouth for the splash, all for both)"
+}
+
+post_upgrade() {
+  echo "==> neon-theme updated. Run install.sh again with your wallpaper to redraw it."
+}
