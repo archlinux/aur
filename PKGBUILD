@@ -6,13 +6,13 @@
 
 pkgname=open-invaders
 pkgver=0.3
-pkgrel=3
+pkgrel=4
 pkgdesc="A clone of Space Invaders"
 arch=('i686' 'x86_64')
 url="http://sourceforge.net/projects/open-invaders/"
 license=('GPL2')
-depends=('allegro4' 'gcc-libs' 'aldumb')
-makedepends=('gendesk')
+depends=('allegro4' 'glibc' 'libgcc' 'libstdc++' 'aldumb')
+makedepends=('gendesk' 'imagemagick')
 source=("http://downloads.sourceforge.net/project/$pkgname/$pkgname-$pkgver/$pkgname-$pkgver.tar.gz"
         format_security.patch
         dumb_load.patch
@@ -31,7 +31,7 @@ prepare() {
   patch -p2 -i "${srcdir}/dumb_load.patch"
   patch -p2 -i "${srcdir}/ldflags.patch"
   gendesk -f -n --pkgname "${pkgname}" --name "Open Invaders" --pkgdesc "${pkgdesc}" --exec "${pkgname}" --categories "Game;ArcadeGame"
-  convert data/oi_logo.pcx -resize 128 open-invaders.png
+  magick data/oi_logo.pcx -resize 128 open-invaders.png
 }
 
 
