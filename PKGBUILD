@@ -6,18 +6,35 @@
 
 pkgname=curseforge
 pkgver=1.342.0_45837
-pkgrel=1
+pkgrel=2
 pkgdesc="CurseForge desktop client for Linux"
 arch=('x86_64')
 depends=(
-  dbus
-  expat
-  gcc-libs
-  glib2
-  glibc
+  alsa-lib     # libasound.so.2
+  at-spi2-core # libatk-1.0.so.0, libatk-bridge-2.0.so.0, libatspi.so.0
+  cairo        # libcairo.so.2
+  dbus         # libdbus-1.so.3
+  expat        # libexpat.so.1
+  glib2        # libgio-2.0.so.0, libglib-2.0.so.0, libgobject-2.0.so.0
+  glibc        # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  gtk3         # libgtk-3.so.0
   hicolor-icon-theme
-  systemd-libs
-  zlib
+  libcups       # libcups.so.2
+  libgcc        # libgcc_s.so.1
+  libstdc++     # libstdc++.so.6
+  libx11        # libX11.so.6
+  libxcb        # libxcb.so.1
+  libxcomposite # libXcomposite.so.1
+  libxdamage    # libXdamage.so.1
+  libxext       # libXext.so.6
+  libxfixes     # libXfixes.so.3
+  libxkbcommon  # libxkbcommon.so.0
+  libxrandr     # libXrandr.so.2
+  mesa          # libgbm.so.1
+  nspr          # libnspr4.so
+  nss           # libnss3.so, libnssutil3.so, libsmime3.so
+  pango         # libpango-1.0.so.0
+  systemd-libs  # libudev.so.1
 )
 url="https://curseforge.com"
 license=('LicenseRef-overwolf' 'MIT' 'LicenseRef-chromium-licenses')
