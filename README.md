@@ -23,7 +23,7 @@ sudo apt install ./deshader-git-*.deb
 ```
 
 ### Ubuntu package CI
-The GitHub workflow builds packages for Ubuntu 22.04 and Ubuntu 24.04 using Pacstall in `.github/workflows/packages.yml`.
+The GitHub workflow builds packages for Ubuntu 22.04, 24.04, and 26.04 using Pacstall in `.github/workflows/packages.yml`. The Pacstall recipe also supports newer releases such as Ubuntu 26.10.
 
 ## macOS
 To create macOS package, run

@@ -30,4 +30,17 @@ if [[ -z "$deb" ]]; then
     exit 1
 fi
 version=$(basename "$deb" | sed -E 's/^deshader-git_(.*)_[^_]+\.deb$/\1/')
-mv "$deb" "deshader-git-$version-$(lsb_release -cs)-$(dpkg --print-architecture).deb"
+codename=""
+if [[ -r /etc/os-release ]]; then
+    # shellcheck source=/dev/null
+    . /etc/os-release
+    codename="${VERSION_CODENAME:-}"
+fi
+if [[ -z "$codename" ]] && command -v lsb_release >/dev/null 2>&1; then
+    codename=$(lsb_release -cs)
+fi
+if [[ -z "$codename" ]]; then
+    echo "Could not determine distribution codename" >&2
+    exit 1
+fi
+mv "$deb" "deshader-git-$version-$codename-$(dpkg --print-architecture).deb"
