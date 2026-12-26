@@ -1,7 +1,7 @@
 pkgbase = todds
 	pkgdesc = A CPU-based DDS encoder optimized for fast batch conversions with high encoding quality.
 	pkgver = 0.4.1
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/todds-encoder/todds
 	arch = x86_64
 	license = MPL2
@@ -11,10 +11,11 @@ pkgbase = todds
 	makedepends = gcc
 	makedepends = ispc
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = boost-libs
 	depends = onetbb
-	depends = opencv
+	depends = opencv>=5
 	depends = hyperscan
 	depends = fmt
 	source = todds-0.4.1.tar.gz::https://github.com/todds-encoder/todds/archive/refs/tags/0.4.1.tar.gz
