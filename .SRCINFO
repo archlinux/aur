@@ -1,6 +1,6 @@
 pkgbase = anymd-bin
 	pkgdesc = Convert PDF, Word, PowerPoint, Excel, EPUB and HTML to Markdown
-	pkgver = 8.5.19
+	pkgver = 8.6.0
 	pkgrel = 1
 	url = https://github.com/sylphxai/anymd
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = anymd-bin
 	provides = anymd
 	conflicts = anymd
 	options = !debug
-	source = anymd-bin-8.5.19-LICENSE::https://raw.githubusercontent.com/sylphxai/anymd/v8.5.19/LICENSE
+	source = anymd-bin-8.6.0-LICENSE::https://raw.githubusercontent.com/sylphxai/anymd/v8.6.0/LICENSE
 	sha256sums = b8082a5507c4783ec27b90c2b6016d27d3e15ae70180f53d1f5f74a15a834d8e
-	source_x86_64 = anymd-bin-8.5.19-x86_64.tar.gz::https://github.com/sylphxai/anymd/releases/download/v8.5.19/anymd-linux-x64-gnu.tar.gz
-	sha256sums_x86_64 = 22340dbb4b6247b5bce26859e49c93d44f4059bf26f2a48500e85956f3c4814e
-	source_aarch64 = anymd-bin-8.5.19-aarch64.tar.gz::https://github.com/sylphxai/anymd/releases/download/v8.5.19/anymd-linux-arm64-gnu.tar.gz
-	sha256sums_aarch64 = 1bc1bfb7561948cc653035817e70cd2aad451ee26c07d49d8c8b5a1d9b63d177
+	source_x86_64 = anymd-bin-8.6.0-x86_64.tar.gz::https://github.com/sylphxai/anymd/releases/download/v8.6.0/anymd-linux-x64-gnu.tar.gz
+	sha256sums_x86_64 = 8226da53a9f23997083e5abb752ce7a47c57b09099f067ed42e1627033250af6
+	source_aarch64 = anymd-bin-8.6.0-aarch64.tar.gz::https://github.com/sylphxai/anymd/releases/download/v8.6.0/anymd-linux-arm64-gnu.tar.gz
+	sha256sums_aarch64 = 36ccf54f88e231073b365b19683092368897a4c0f8d07592a483fb1515ca59d2
 
 pkgname = anymd-bin
