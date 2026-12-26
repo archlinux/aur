@@ -1,0 +1,21 @@
+pkgbase = seebeck-node-bin
+	pkgdesc = Seebeck stateless, strictly read-only HTTP GET Linux hardware telemetry daemon (prebuilt)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/jandrus/seebeck
+	install = seebeck-node.install
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	optdepends = nvidia-utils: NVIDIA GPU telemetry via runtime-loaded libnvidia-ml.so.1
+	optdepends = hwdata: PCI ID database for human-friendly AMD GPU names
+	provides = seebeck-node
+	conflicts = seebeck-node
+	backup = etc/seebeck/node.toml
+	source_x86_64 = https://github.com/jandrus/seebeck/releases/download/v0.2.1/seebeck-node-0.2.1-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5ec190aa24bb8d984782c3146452ab42b6fed6625c6f09c756696b47eb538248
+	source_aarch64 = https://github.com/jandrus/seebeck/releases/download/v0.2.1/seebeck-node-0.2.1-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = fd63285efda34cd87b348a45280a29e8b8c09dc22501f0d802d472f706a7cad1
+
+pkgname = seebeck-node-bin
