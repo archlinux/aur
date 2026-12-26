@@ -1,7 +1,7 @@
 # Maintainer: ks1686 <ks1686@users.noreply.github.com>
 pkgbase=genv-bin
 pkgname=genv-bin
-pkgver=4.7.6
+pkgver=4.8.0
 pkgrel=1
 pkgdesc='Track, sync, and reproduce your software environment across Linux, macOS, and WSL2.'
 arch=('x86_64' 'aarch64')
@@ -10,9 +10,9 @@ license=('MIT')
 provides=('genv')
 conflicts=('genv')
 source_x86_64=("https://github.com/ks1686/genv/releases/download/v${pkgver}/genv_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('daa489cae30f2c79ca235e6e3b39eb77f4db7f1865743375a77140e3d5c69579')
+sha256sums_x86_64=('3dd9645dbb14ba9708bb4cc540da1d4fcd834c04221391eafda5446f401f29e1')
 source_aarch64=("https://github.com/ks1686/genv/releases/download/v${pkgver}/genv_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('c5591a2be264cda54699ca619db0ccfb32c89ede9c6db0689d57ba26bb7de463')
+sha256sums_aarch64=('b40c7da8bfe6f8c52f6e5f7bbe6ad5544d9e79e0c34e8169dd3be42036bf2b16')
 
 package() {
 	install -Dm755 "./genv" "${pkgdir}/usr/bin/genv"
