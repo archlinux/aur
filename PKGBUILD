@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with command-line and terminal interfaces'
 arch=('x86_64' 'aarch64')
@@ -9,13 +9,17 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs' 'systemd')
 makedepends=('cargo')
 checkdepends=('jq')
-provides=('mcbtodo-workspace-ipc-5')
+provides=('mcbtodo-workspace-ipc-9')
 # GCC LTO objects from bundled SQLite cannot be linked by Rust's LLD.
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('0b0e367a68a87917dfba3fd68da3d25c25d57cadc4b94d1c74f0933eab66ad09')
+sha256sums=('cc691002f361890c0d415eb9b46b70d7ffcbb62d0fe6b6311729bff4a883bfb2')
 
 build() {
+  # Let cc-rs select per-file optimization. A trailing -O2 overrides the
+  # required -O0 for AWS-LC's jitterentropy sources.
+  CFLAGS=$(sed -E 's/(^|[[:space:]])-O([0-9]+|s|z|g|fast)?\b/\1/g' <<< "$CFLAGS")
+  export CFLAGS
   export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src"
   cd "$srcdir/mcbtodo-$pkgver"
   cargo build --locked --release --target-dir target -p mcbtodo --bin mcbtodo
@@ -25,7 +29,7 @@ check() {
   cd "$srcdir/mcbtodo-$pkgver/target/release"
   [[ $(./mcbtodo --version) == "mcbtodo $pkgver" ]]
   ./mcbtodo --build-info | jq -e --arg version "$pkgver" \
-    '. == {program:"mcbtodo",version:$version,workspace_ipc:5}' >/dev/null
+    '. == {program:"mcbtodo",version:$version,workspace_ipc:9}' >/dev/null
   ./mcbtodo serve --help >/dev/null
 }
 

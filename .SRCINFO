@@ -1,6 +1,6 @@
 pkgbase = mcbtodo
 	pkgdesc = Local-first task and workflow manager with command-line and terminal interfaces
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = mcbtodo
 	depends = glibc
 	depends = gcc-libs
 	depends = systemd
-	provides = mcbtodo-workspace-ipc-5
+	provides = mcbtodo-workspace-ipc-9
 	options = !lto
-	source = mcbtodo-0.9.1-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.9.1/mcbtodo-0.9.1-source.tar.gz
-	sha256sums = 0b0e367a68a87917dfba3fd68da3d25c25d57cadc4b94d1c74f0933eab66ad09
+	source = mcbtodo-0.10.0-source.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.10.0/mcbtodo-0.10.0-source.tar.gz
+	sha256sums = cc691002f361890c0d415eb9b46b70d7ffcbb62d0fe6b6311729bff4a883bfb2
 
 pkgname = mcbtodo
