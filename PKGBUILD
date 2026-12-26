@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A native Rust engine for the Strudel pattern language"
 
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}.tar.gz")
-sha256sums=('de13409610320557e815c6e535c06369a5de6a8f1c6f71d7b619bc022cc5a3e8')
-sha256sums_x86_64=('080075a2aa88abcf973f16cbfd5a6b62e0f33dd442a7d8bfdac91746e3b0924d')
-sha256sums_aarch64=('7aeb0fecc17c905c5b5f6b120d3df71b6b3d18829c72734e037fcb3ffe1a6993')
+sha256sums=('460e55a21549a023b04f723b680370a369f0ee661c2c38fc21b0129fa9b55469')
+sha256sums_x86_64=('bba31af33c8661ddc9eac3d6d8b070a5fa2411226e595a88995b2d9dcd5f45f4')
+sha256sums_aarch64=('21b5802c1d6ec5553158283d3870ccadc653fc77c36c59603d4e3e8e98504095')
 
 
 package() {
