@@ -2,8 +2,8 @@
 
 pkgbase=computer-use-linux
 pkgname=('computer-use-linux' 'gnome-shell-extension-computer-use-linux')
-pkgver=0.7.73
-pkgrel=2
+pkgver=0.7.77
+pkgrel=1
 pkgdesc="Control a real Linux desktop from any MCP host (AT-SPI, portals, multi-compositor window targeting)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/agent-sh/computer-use-linux"
@@ -12,7 +12,7 @@ makedepends=('cargo')
 checkdepends=('dbus' 'python-gobject')
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'gnome-indicator-test.patch')
-sha256sums=('8f25f4ff7723ff880dda2b6ea0e27b5b77ee7190a0ae8d5d37ca4286d1e60a3a'
+sha256sums=('9f563ddf381c2f537c756b25dcfced5f8ca7e68ad77bd9ba4097c596e83c26da'
             '3ee3fdbc16683dff37f012ae0f2a73954db3da3c67a226a1ee3776a811e1bf0d')
 
 _uuid=computer-use-linux@avifenesh.dev
