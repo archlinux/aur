@@ -1,6 +1,6 @@
 pkgbase = movo-bin
 	pkgdesc = Wayland client for HDRezka (prebuilt)
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/sachesi/movo
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = movo-bin
 	optdepends = meridian-picture-loader: decode poster images
 	provides = movo
 	conflicts = movo
-	source = movo-0.7.2-1-x86_64.pkg.tar.zst::https://github.com/sachesi/movo/releases/download/v0.7.2/movo-0.7.2-1-x86_64.pkg.tar.zst
-	sha256sums = 3bfca726908e9546ea58a6b4a18824d72b4dfdaaedad50c33c41502ea54838dc
+	source = movo-0.7.3-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/movo-bin/releases/download/v0.7.3/movo-0.7.3-1-x86_64.pkg.tar.zst
+	sha256sums = f46b2af1e3de60533a250f303bf4aaeb93d91becad2320bba9bd11f2be0ce2e3
 
 pkgname = movo-bin
