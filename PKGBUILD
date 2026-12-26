@@ -5,7 +5,7 @@ pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'cminpack' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qwt')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'cminpack' 'zeromq' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qwt')
 makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust' 'qt6-tools' 'git' 'clang' 'lld' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
@@ -46,6 +46,7 @@ build() {
     -DOM_USE_CCACHE=OFF \
     -DOM_USE_SYSTEM_LIBFFI=ON \
     -DOM_USE_SYSTEM_CMINPACK=ON \
+    -DOM_USE_SYSTEM_ZMQ=ON \
     -DOM_USE_SYSTEM_QWT=ON \
     -DOM_UNITY_BUILD=ON \
     -B build .  -B build .
@@ -55,8 +56,6 @@ build() {
 package() {  
   cd $pkgname
   DESTDIR="${pkgdir}" cmake --build build --target install
-  rm -rf "${pkgdir}"/usr/share/zmq
-  rm -rf "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
 }
