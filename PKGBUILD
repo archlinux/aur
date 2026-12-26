@@ -1,33 +1,32 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-bin
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
-_tag=0.0.4
+_tag=0.0.5
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon) (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'libdrm' 'libinput' 'mesa' 'python' 'seatd' 'systemd-libs' 'wayland' 'wlr-randr')
+depends=('foot' 'glibc' 'gcc-libs' 'libdrm' 'libinput' 'mesa' 'python' 'seatd' 'systemd-libs' 'ttf-dejavu' 'wayland' 'wlr-randr')
 optdepends=(
   'waybar: status bar with keyboard layout widget'
   'socat: stream $GEFACH_LAYOUT_SOCKET to waybar'
   'xdg-desktop-portal-wlr: screen sharing and desktop portals'
-  'foot: lightweight Wayland terminal'
 )
 provides=('gefach')
 conflicts=('gefach')
 options=('!strip')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("gefach-${_tag}-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/${_tag}/gefach-${_tag}-linux-x86_64.tar.gz")
-sha256sums=('5523ead9d52f3231c1a4bbbc0980e87fdc1f03ef36abfefe58b3759e2eade581')
+sha256sums=('c4e813dad9037b97939422db87807d8e0042a6079d6e258126671e6a0d765224')
 
 package() {
   cd "gefach-${_tag}-linux-x86_64"
   install -Dm755 "bin/gefach" "${pkgdir}/usr/bin/gefach"
   install -Dm755 "bin/gefnag" "${pkgdir}/usr/bin/gefnag"
   install -Dm755 "bin/gefach-sensible-terminal" "${pkgdir}/usr/bin/gefach-sensible-terminal"
-  install -Dm755 "bin/gefach-auto-outputs" "${pkgdir}/usr/bin/gefach-auto-outputs"
+  install -Dm755 "bin/gefach-config-wizard" "${pkgdir}/usr/bin/gefach-config-wizard"
 
   install -Dm644 "etc/xdg/gefach/rc.xml" "${pkgdir}/etc/xdg/gefach/rc.xml"
   install -Dm644 "etc/xdg/gefach/menu.xml" "${pkgdir}/etc/xdg/gefach/menu.xml"
