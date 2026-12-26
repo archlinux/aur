@@ -4,16 +4,16 @@
 
 _pkgname=android-emulator
 pkgname="${_pkgname}-dummy"
-pkgver=37.2.13
+pkgver=37.3.10
 pkgrel=1
 _pkgdesc='Google Android Emulator'
 pkgdesc="${_pkgdesc}, dummy package"
 arch=('x86_64')
 url='https://developer.android.com/studio/releases/emulator.html'
 license=('custom')
-depends=('dbus' 'expat' 'gcc-libs' 'glibc' 'libbsd' 'libice' 'libpng'
-         'libpulse' 'libsm' 'libtiff' 'libx11' 'libxcb' 'libxext'
-         'libxi' 'libxkbfile' 'nspr' 'nss' 'util-linux-libs' 'zlib')
+depends=('dbus' 'expat' 'glibc' 'libbsd' 'libdrm' 'libgcc' 'libice' 'libpng'
+         'libpulse' 'libsm' 'libtiff' 'libx11' 'libxcb' 'libxext' 'libxi'
+         'libxkbfile' 'nspr' 'nss' 'util-linux-libs' 'zlib')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 install="${pkgname}.install"
