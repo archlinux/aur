@@ -1,14 +1,14 @@
 pkgbase = cpx-copy
 	pkgdesc = A modern, fast file copy tool for Linux with progress bars, resume capability, and more.
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/11happy/cpx
 	arch = x86_64
 	license = MIT
 	checkdepends = cargo
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	conflicts = cpx
 	conflicts = cpx-bin
 	options = !lto

@@ -3,14 +3,14 @@
 pkgname=cpx-copy
 _pkgname=${pkgname%-copy}
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A modern, fast file copy tool for Linux with progress bars, resume capability, and more.'
 arch=(x86_64)
 url='https://github.com/11happy/cpx'
 license=('MIT')
 depends=(
-  gcc-libs
-  glibc
+  glibc  # libc.so.6, libm.so.6
+  libgcc # libgcc_s.so.1
 )
 makedepends=(cargo)
 checkdepends=(cargo)
