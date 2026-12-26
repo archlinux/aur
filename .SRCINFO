@@ -1,6 +1,6 @@
 pkgbase = spiral-file-manager
 	pkgdesc = File manager for Wayland with a file chooser portal backend
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/sachesi/spiral
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = spiral-file-manager
 	optdepends = xdg-terminal-exec: Open in Terminal
 	optdepends = gnome-disk-utility: open drives in Disks
 	conflicts = spiral-git
-	source = spiral-0.20.0.tar.gz::https://github.com/sachesi/spiral/archive/v0.20.0/spiral-0.20.0.tar.gz
-	sha256sums = e5b1d6cc7e4bf85baa8216d6b214b47aa78512a64f26cbbeef2c13d416b41c81
+	source = spiral-0.21.0.tar.gz::https://github.com/sachesi/spiral/archive/v0.21.0/spiral-0.21.0.tar.gz
+	sha256sums = a6ce53c67786333b2ae9dacf4e868c1f9678cc9663f7a3250266f24d3178ac6e
 
 pkgname = spiral-file-manager
