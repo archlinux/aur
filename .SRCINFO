@@ -1,6 +1,6 @@
 pkgbase = twindesk-fullkvm-bin
 	pkgdesc = TwinDesk FullKVM (Professional) edition: share screen, mouse, keyboard, clipboard, files and sound
-	pkgver = 3.4.2
+	pkgver = 3.5.1
 	pkgrel = 3
 	url = https://github.com/InukaAsith/TwinDesk
 	install = twindesk-fullkvm-bin.install
@@ -46,10 +46,10 @@ pkgbase = twindesk-fullkvm-bin
 	provides = twindesk
 	conflicts = twindesk
 	conflicts = twindesk-bin
-	noextract = TwinDesk-FullKVM-3.4.2-x86_64.AppImage
+	noextract = TwinDesk-FullKVM-3.5.1-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = TwinDesk-FullKVM-3.4.2-x86_64.AppImage::https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.2/TwinDesk-FullKVM-3.4.2-x86_64.AppImage
-	sha256sums = 886bcbaf3ec60e323f5a393ab9100875244687589821864279391fbf68dea018
+	source = TwinDesk-FullKVM-3.5.1-x86_64.AppImage::https://github.com/InukaAsith/TwinDesk/releases/download/v3.5.1/TwinDesk-FullKVM-3.5.1-x86_64.AppImage
+	sha256sums = 84bc7ce79a52b8f2a680fb2b5bb904234af2d0bf1178538b366fd0e91bde9d0d
 
 pkgname = twindesk-fullkvm-bin
