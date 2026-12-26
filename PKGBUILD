@@ -1,7 +1,7 @@
 # Maintainer: Konstantin Rannev <konstantin d0t rannev @t secria d0t me>
 
 pkgname=secria-vpn-bin
-pkgver=1.0.5
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Native client with WireGuard and the post-quantum preshared key"
 arch=('x86_64' 'aarch64')
@@ -10,23 +10,23 @@ license=('LicenseRef-SecriaTerms')
 depends=('wireguard-tools' 'nftables' 'iproute2' 'hicolor-icon-theme')
 provides=("${pkgname%-bin}=$pkgver")
 conflicts=("${pkgname%-bin}")
+options=('!debug' '!strip')
 
 source=("LICENSE")
-sha256sums=('b082d2bb6f0da30ec8686931e15caa4e00dd2e642f4f033440680783465f5b14')
+sha256sums=('1174513f1c18025d404892e9cd72744b574ea8844857351ecad7e043aca55cb9')
 
-source_x86_64=("https://secria.me/download/linux/${pkgname%-bin}_${pkgver}_amd64.deb")
-sha256sums_x86_64=('e2756c5792f09a606d497f2aa32e4bce2d6c03701c089abcdf287b0f9040f9c7')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.pkg.tar.zst::https://secria.me/download/linux/${pkgname%-bin}-${pkgver}-1-x86_64.pkg.tar.zst")
+sha256sums_x86_64=('68a40a071f9adaeeb1b592a84c3427b7a4970678ab4bc25b0ae18dd49c130d4f')
 
-source_aarch64=("https://secria.me/download/linux/${pkgname%-bin}_${pkgver}_arm64.deb")
-sha256sums_aarch64=('5e713ef4f6b8edb4edd1ea26dbd279dd2a1b9fc38b4dcf9eae67f0121d6dbbac')
+source_aarch64=("${pkgname}-${pkgver}-aarch64.pkg.tar.zst::https://secria.me/download/linux/${pkgname%-bin}-${pkgver}-1-aarch64.pkg.tar.zst")
+sha256sums_aarch64=('961565bb95a524ab57a42015929f5a1ee26016a856f300d3acac4d3d26cf9d7f')
 
 package() {
-    # RPMs are automatically extracted into $srcdir
     cd "$srcdir"
 
-    # Extract the data archive into the package root
-    bsdtar -xf data.tar.xz -C "$pkgdir/"
-    
+    # .pkg.tar.zst files are automatically unpacked into $srcdir by makepkg
+    cp -rv usr "$pkgdir/"    
+
     # Install the Terms of Service as the license
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
