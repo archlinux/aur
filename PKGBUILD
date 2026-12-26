@@ -1,7 +1,7 @@
 # Maintainer: Tarek <tarekdshli@gmail.com>
 # Based on the quickshell-git AUR recipe maintained by Entailz.
 pkgname=quickshell-dusk-git
-pkgver=0.3.2.r34.g2b8e360
+pkgver=0.3.2.r37.gb843446
 pkgrel=1
 pkgdesc='Quickshell with faster startup through QML scanning and disk-cache optimizations, plus ii memory patches'
 arch=(x86_64)
