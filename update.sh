@@ -90,10 +90,14 @@ makepkg --printsrcinfo >.SRCINFO
 
 echo "Verifying build"
 makepkg -f --clean
-rm -f ./*.pkg.tar.* ./*.distro ./*.so ./LICENSE-*
+rm -f ./*.distro ./*.so ./LICENSE-*
 rm -rf pkg src
 
 git add "$pkgbuild" .SRCINFO
 git commit -m "Update to $new_ver-$new_rel (loader $latest_loader)"
 
 echo "Updated to $new_ver-$new_rel and committed."
+
+# Exit code 10 tells check-and-push-aur.sh that a new version was built and committed
+# (0 = already up to date, anything else = error). The built package is left in place for it to install.
+exit 10

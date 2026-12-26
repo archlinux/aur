@@ -2,7 +2,7 @@
 pkgname=discord-phoenix-sunbird
 epoch=1
 pkgver=2.0.101652
-pkgrel=3
+pkgrel=4
 _distro=2.0.101652
 _channel=stable
 _loader=2026.12.26.0103-836e0fd0b
@@ -11,7 +11,7 @@ pkgdesc="Native Rust Discord client (alpha) with the Sunbird plugin runtime prel
 arch=('x86_64')
 url="https://sunbird.tools/"
 license=('LicenseRef-custom' 'EUPL-1.2')
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'gtk3' 'libcups' 'libpulse'
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'libgcc' 'libstdc++' 'glib2' 'gtk3' 'libcups' 'libpulse'
          'libva' 'libx11' 'libxcb' 'libxcomposite' 'libxcursor' 'libxdamage' 'libxext' 'libxfixes'
          'libxkbcommon' 'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'pciutils'
          'systemd-libs')
