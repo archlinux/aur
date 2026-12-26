@@ -1,17 +1,30 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=libva-git
-pkgver=2.17.0.r24.g97cbc87c
+pkgver=2.24.1.r12.gef55beca
 pkgrel=1
 pkgdesc='Video Acceleration (VA) API for Linux (git version)'
 arch=('x86_64')
 url='https://01.org/linuxmedia/vaapi/'
 license=('MIT')
-depends=('libdrm' 'libgl' 'libx11' 'libxext' 'libxfixes' 'wayland')
-makedepends=('git' 'libglvnd' 'mesa' 'meson')
-optdepends=('intel-media-driver: backend for Intel GPUs (Broadwell and later)'
-            'libva-intel-driver: backend for Intel GPUs (up until Haswell)'
-            'libva-mesa-driver: backend for NVIDIA and AMD GPUs')
+depends=(
+    'glibc'
+    'libdrm'
+    'libgl'
+    'libx11'
+    'libxcb'
+    'libxext'
+    'libxfixes'
+    'wayland')
+makedepends=(
+    'git'
+    'libglvnd'
+    'mesa'
+    'meson')
+optdepends=(
+    'intel-media-driver: backend for Intel GPUs (Broadwell and later)'
+    'libva-intel-driver: backend for Intel GPUs (up until Haswell)'
+    'libva-mesa-driver: backend for NVIDIA and AMD GPUs')
 provides=('libva' 'libva-drm.so' 'libva-glx.so' 'libva-wayland.so'
           'libva-x11.so' 'libva.so')
 conflicts=('libva')
