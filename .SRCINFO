@@ -1,16 +1,16 @@
 pkgbase = firefox-developer-edition-i18n-zh-cm
 	pkgdesc = Chinese (Simplified) language pack for Firefox Developer Edition (with classic context menu mnemonics, see bugzilla #1701324)
-	pkgver = 163.0b6
+	pkgver = 163.0b7
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/developer
 	arch = any
 	license = MPL-2.0
 	makedepends = perl-rename
 	makedepends = web-ext
-	depends = firefox-developer-edition>=163.0b6
+	depends = firefox-developer-edition>=163.0b7
 	provides = firefox-developer-edition-i18n-zh-cn
 	conflicts = firefox-developer-edition-i18n-zh-cn
-	source = firefox-developer-edition-i18n-zh-cm.xpi::https://releases.mozilla.org/pub/firefox/releases/163.0b6/linux-x86_64/xpi/zh-CN.xpi
-	sha512sums = f2570ad6afc0c668e4668f61768b07fc44eb2fe9cf9a7150ed822146726f75d567d904a0109c0b769f1140f0f7fe2c7b94352b4db1a32c242343fb74363ec4d3
+	source = firefox-developer-edition-i18n-zh-cm.xpi::https://releases.mozilla.org/pub/firefox/releases/163.0b7/linux-x86_64/xpi/zh-CN.xpi
+	sha512sums = 1a66a8f32ea08e733481a5965bb77cb3ca78e83f7aceab54fa29521b3f276005666392082c4cf4ab1fb76481d5b2c496da1a0e0793c7d296bbad1d7233322717
 
 pkgname = firefox-developer-edition-i18n-zh-cm
