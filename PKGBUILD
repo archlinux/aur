@@ -11,11 +11,14 @@ pkgname=y-cruncher
 pkgver=0.8.7.9547
 pkgrel=1
 pkgdesc="The first scalable multi-threaded Pi-benchmark for multi-core systems"
-arch=(x86_64)
+
 url="http://www.numberworld.org/$pkgname"
-license=(custom)
+license=('LicenseRef-y_cruncher')
+arch=('x86_64')
+
 options=('!strip')
-depends=('glibc' 'gcc-libs' 'numactl' 'onetbb')
+
+depends=('glibc' 'libgcc' 'libstdc++' 'libatomic' 'numactl' 'onetbb')
 
 #source=("https://github.com/Mysticial/$pkgname/releases/download/v$pkgver/$pkgname.v$pkgver-dynamic.tar.xz")
 source=("http://www.numberworld.org/$pkgname/$pkgname%20v$pkgver-dynamic.tar.xz")
