@@ -3,14 +3,14 @@
 pkgname=mimetic-git
 _pkgname=mimetic
 pkgver=r51.2be9506
-pkgrel=1
+pkgrel=2
 pkgdesc='A free, MIT licensed, Email library (MIME) written in C++'
 arch=('i486' 'i686' 'pentium4' 'x86_64')
 url="http://www.codesink.org/mimetic_mime_library.html"
 license=('MIT')
 provides=('mimetic')
 conflicts=('mimetic')
-depends=(gcc-libs)
+depends=(libgcc libstdc++)
 makedepends=('git')
 source=(git+https://github.com/tat/mimetic.git)
 sha256sums=('SKIP')
