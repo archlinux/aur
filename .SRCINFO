@@ -1,12 +1,12 @@
 pkgbase = geekbench6
 	pkgdesc = A cross-platform benchmark that measures processor and memory performance
 	pkgver = 6.7.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.geekbench.com/
 	arch = x86_64
 	license = custom
 	depends = zlib
-	depends = gcc-libs
+	depends = libgcc
 	options = !strip
 	source = http://cdn.geekbench.com/Geekbench-6.7.1-Linux.tar.gz
 	sha256sums = 0ddca977deb6d9db4bd866485f9408e72e2869d0dea0737b18d4bfe472858ace

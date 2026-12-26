@@ -7,11 +7,11 @@
 _binname=geekbench
 pkgname=geekbench6
 pkgver=6.7.1
-pkgrel=2
+pkgrel=3
 pkgdesc="A cross-platform benchmark that measures processor and memory performance"
 arch=('x86_64')
 url="https://www.geekbench.com/"
-depends=('zlib' 'gcc-libs')
+depends=('zlib' 'libgcc')
 license=("custom")
 source=("http://cdn.geekbench.com/Geekbench-${pkgver}-Linux.tar.gz")
 options=('!strip')
