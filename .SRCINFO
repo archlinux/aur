@@ -35,6 +35,7 @@ pkgbase = openmodelica
 	depends = qt6-webengine
 	depends = qt6-svg
 	depends = qt6-5compat
+	depends = qwt
 	provides = openmodelica-omc
 	options = !lto
 	source = https://github.com/OpenModelica/OpenModelica/releases/download/v1.28.0/OpenModelica-v1.28.0-src-with-submodules.zip
