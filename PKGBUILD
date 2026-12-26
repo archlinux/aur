@@ -2,7 +2,7 @@
 
 _pkgname=asphalt
 pkgname=asphalt-git
-pkgver=2.0.0.r0.gaffcf8a
+pkgver=2.0.2.r3.g8ef1a11
 pkgrel=1
 pkgdesc='Upload and reference Roblox assets in code'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')

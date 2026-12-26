@@ -1,6 +1,6 @@
 pkgbase = asphalt-git
 	pkgdesc = Upload and reference Roblox assets in code
-	pkgver = 2.0.0.r0.gaffcf8a
+	pkgver = 2.0.2.r3.g8ef1a11
 	pkgrel = 1
 	url = https://github.com/jackTabsCode/asphalt
 	arch = aarch64
@@ -14,7 +14,7 @@ pkgbase = asphalt-git
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	provides = asphalt=2.0.0.r0.gaffcf8a
+	provides = asphalt=2.0.2.r3.g8ef1a11
 	conflicts = asphalt
 	options = !lto
 	source = asphalt::git+https://github.com/jackTabsCode/asphalt
