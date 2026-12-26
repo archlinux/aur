@@ -1,0 +1,22 @@
+pkgbase = python-quokka-project
+	pkgdesc = Fast and accurate binary exporter (Quokka Python API)
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/quarkslab/quokka/
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-protobuf-distutils
+	makedepends = python-setuptools
+	depends = python
+	depends = python-capstone
+	depends = python-click
+	depends = python-idascript
+	depends = python-magic
+	depends = python-networkx
+	depends = python-protobuf
+	source = quokka_project-0.6.2.tar.gz::https://files.pythonhosted.org/packages/source/q/quokka-project/quokka_project-0.6.2.tar.gz
+	sha256sums = 0ac34c5bc8dfba54f7ac1a040d2a6e7a502e609bfa16800580486d5c2ce1d970
+
+pkgname = python-quokka-project
