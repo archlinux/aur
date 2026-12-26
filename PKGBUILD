@@ -4,7 +4,7 @@
 
 _pkgname=datalad
 pkgname=python-$_pkgname
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc='Keep code, data, containers under control with git and git-annex'
 arch=(any)
@@ -47,7 +47,7 @@ optdepends=('python-argcomplete: optional CLI completion'
             'python-pyperclip: clipboard manipulations')
 _archive="$_pkgname-$pkgver"
 source=("$url/archive/$pkgver/$_archive.tar.gz")
-sha256sums=('f14b00040df631ca1b8bf6cf349247b502a1f68c25a58c585a631e02d72f9a7f')
+sha256sums=('3cabee7661135b78af2f84a60020eaa1a4e4f74574a23cd5bd479f9ca56e8013')
 
 build() {
 	cd "$_archive"
