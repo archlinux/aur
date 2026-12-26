@@ -5,9 +5,9 @@
 _arch=x64v3
 _pkgbase=linux-xanmod
 _major=7.3
-_minor=10
+_minor=11
 _branch=7.x
-_xanmodrel=2
+_xanmodrel=1
 _xanmodrev=
 pkgrel=1
 
@@ -58,8 +58,8 @@ validpgpkeys=(
     'ABAF11C65A2970B130ABE3C479BE3E4300411886' # Linux Torvalds
     '647F28654894E3BD457199BE38DBBDC86092693E' # Greg Kroah-Hartman
 )
-sha256sums=('0f73dccecb70ee7673d3d3d5562d8aaa092347b373f1f09fdf77818b567360ce'
-            'f3a5e530f1fb6b038e193e14b84bdbe397382de35013507b5589fb658bca691d')
+sha256sums=('4d99deb7915f2773783b318e2b58bd2dcb5b9a0de342d0c25fc8228b290572b7'
+            '34a9415859880b676826371b124f4b2b5e10a45eea2c60e2701b99ac42288839')
 
 _package() {
   pkgdesc="The Linux kernel and modules with Xanmod patches - Current Stable (MAIN) - Prebuilt version - ${_arch}"
