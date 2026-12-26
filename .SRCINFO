@@ -1,22 +1,26 @@
 pkgbase = python-phonopy
 	pkgdesc = Phonopy is an open source package for phonon calculations at harmonic and quasi-harmonic levels
-	pkgver = 4.8.2
+	pkgver = 4.15.1
 	pkgrel = 1
 	url = https://github.com/phonopy/phonopy
 	arch = any
 	license = BSD
-	makedepends = python-pip
-	makedepends = cmake
-	makedepends = gcc
-	makedepends = ninja
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
 	depends = python-numpy
+	depends = python-scipy
+	depends = phonors>=0.9.1
+	depends = phonors<0.10
 	depends = python-yaml
 	depends = python-matplotlib
-	depends = spglib
+	depends = spglib>=2.5
 	depends = python-h5py
-	depends = python-symfc
+	depends = python-symfc>=1.9
 	optdepends = python-seekpath
-	source = git+https://github.com/phonopy/phonopy.git#tag=v4.8.2
+	source = git+https://github.com/phonopy/phonopy.git#tag=v4.15.1
 	sha256sums = SKIP
 
 pkgname = python-phonopy

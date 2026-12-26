@@ -1,7 +1,7 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('python-phonopy')
-pkgver=4.8.2
+pkgver=4.15.1
 pkgrel=1
 pkgdesc="Phonopy is an open source package for phonon calculations at harmonic and quasi-harmonic levels"
 arch=('any')
@@ -9,50 +9,36 @@ url="https://github.com/phonopy/phonopy"
 license=('BSD')
 depends=(
     "python-numpy"
+    "python-scipy"
+    "phonors>=0.9.1"
+    "phonors<0.10"
     "python-yaml"
     "python-matplotlib"
-    "spglib"
+    "spglib>=2.5"
     "python-h5py"
-    "python-symfc"
+    "python-symfc>=1.9"
 )
 optdepends=(
     "python-seekpath"
 )
 makedepends=(
-    python-pip
-    cmake
-    gcc
-    ninja
+    git
+    python-build
+    python-installer
+    python-setuptools
+    python-setuptools-scm
 )
 
 source=("git+https://github.com/phonopy/phonopy.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
-prepare() {
-  cd "$srcdir"/phonopy
-  sed -i 's/cmake\.verbose/build.verbose/g' pyproject.toml
-}
-
 build() {
   cd "$srcdir"/phonopy
   rm -rf dist
-
-  python -m venv _buildenv
-  _buildenv/bin/pip install --upgrade pip
-  _buildenv/bin/pip install \
-    numpy \
-    scikit-build-core \
-    "nanobind<2.10.0" \
-    setuptools-scm \
-    build
-
-  _buildenv/bin/python -m build --wheel --no-isolation
+  python -m build --wheel --no-isolation
 }
-
 
 package() {
   cd "$srcdir"/phonopy
-  PIP_CONFIG_FILE=/dev/null pip install \
-    --isolated --root="$pkgdir" \
-    --ignore-installed --no-deps dist/*.whl
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
