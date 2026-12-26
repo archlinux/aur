@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=cc-switch-bin
-pkgver=4.0.62
+pkgver=4.0.63
 pkgrel=1
 pkgdesc="A cross-platform desktop All-in-One assistant tool for Claude Code, Codex & Gemini CLI."
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('cc-switch')
 options=('!strip' '!debug')
 source_x86_64=("CC-Switch-v${pkgver}-Linux-x86_64.deb::https://github.com/farion1231/cc-switch/releases/download/v${pkgver}/CC-Switch-v${pkgver}-Linux-x86_64.deb")
 source_aarch64=("CC-Switch-v${pkgver}-Linux-arm64.deb::https://github.com/farion1231/cc-switch/releases/download/v${pkgver}/CC-Switch-v${pkgver}-Linux-arm64.deb")
-md5sums_x86_64=('ed95bec6c12636dd2f531f3765b01ff5')
-md5sums_aarch64=('ea7271bd1cdbdc5edfe51a6b9e8489b5')
+md5sums_x86_64=('5851dd0ae27ae06b97b6edd237a1add7')
+md5sums_aarch64=('7d6b0043f5c7b83c7b3df5a9f1953c4a')
 
 package() {
     local _debfile
