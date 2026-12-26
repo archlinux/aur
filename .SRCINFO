@@ -1,0 +1,12 @@
+pkgbase = earcut.hpp
+	pkgdesc = Fast, header-only polygon triangulation
+	pkgver = 3.2.5
+	pkgrel = 1
+	url = https://github.com/mapbox/earcut.hpp
+	arch = x86_64
+	license = ISC
+	makedepends = cmake
+	source = https://github.com/mapbox/earcut.hpp/archive/refs/tags/v3.2.5.tar.gz
+	sha512sums = f38bedb520e2f467286acfe39f3b0201f66f82790961f4d3a055a6c48eda9a1b440583ebc1a548b36919eb2a0523c770d6187cefc00a7dd3d8b2d3a6114f37a3
+
+pkgname = earcut.hpp
