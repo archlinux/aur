@@ -1,7 +1,7 @@
 pkgbase = crosspaste-desktop-bin
 	pkgdesc = Universal Pasteboard Across Devices
 	pkgver = 3.0.0.3190
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/crosspaste/crosspaste-desktop
 	arch = x86_64
 	arch = aarch64

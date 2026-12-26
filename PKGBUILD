@@ -1,4 +1,4 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # Contributor: rina <me@rina.icu>
 # Contributor: devome <evinedeng@hotmail.com>
 # Contributor: hifter <musejinggai@outlook.com>
@@ -8,7 +8,7 @@ pkgname="${_pkgname}-desktop-bin"
 pkgver=3.0.0.3190
 _mver="${pkgver%.*}"
 _pver="${pkgver##*.}"
-pkgrel=1
+pkgrel=2
 pkgdesc="Universal Pasteboard Across Devices"
 provides=("${_pkgname}-desktop")
 conflicts=("${_pkgname}-desktop")
@@ -20,10 +20,11 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver
 sha256sums_x86_64=('b777964d16513e40d13916a555c133d61dda5c27d0b77329c6dac0ccf3acb063')
 sha256sums_aarch64=('d7b1bd82bd8f522547eea8e86060a72edb5fea19ccc939771bae26adffbdab42')
 
-x86_64=x86_64
-aarch64=arm64
+_arch_x86_64=x86_64
+_arch_aarch64=arm64
+_target="_arch_${CARCH}"
 
-_srcdir="${_pkgname}-${_mver}-linux-${!CARCH}"
+_srcdir="${_pkgname}-${_mver}-linux-${!_target}"
 
 prepare() {
   sed -E \
