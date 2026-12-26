@@ -1,4 +1,4 @@
-# Maintainer: uwuclxdy <uwuclxdy@pm.me>
+# Maintainer: uwuclxdy <37777261+uwuclxdy@users.noreply.github.com>
 
 pkgname=zluda-preview-bin
 pkgver=7.preview.28
