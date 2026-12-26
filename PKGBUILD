@@ -2,7 +2,7 @@
 
 _pkgname=uiua
 pkgname=uiua-git
-pkgver=0.17.0.r5.g7f55d31c
+pkgver=0.20.0.dev.3.r2.g9f9d2ba1e
 pkgrel=1
 pkgdesc='A stack-based array programming language'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')

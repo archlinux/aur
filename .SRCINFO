@@ -1,6 +1,6 @@
 pkgbase = uiua-git
 	pkgdesc = A stack-based array programming language
-	pkgver = 0.17.0.r5.g7f55d31c
+	pkgver = 0.20.0.dev.3.r2.g9f9d2ba1e
 	pkgrel = 1
 	url = https://www.uiua.org/
 	arch = aarch64
@@ -17,7 +17,7 @@ pkgbase = uiua-git
 	depends = glibc
 	depends = libffi
 	depends = libgcc
-	provides = uiua=0.17.0.r5.g7f55d31c
+	provides = uiua=0.20.0.dev.3.r2.g9f9d2ba1e
 	conflicts = uiua
 	options = !lto
 	source = uiua::git+https://github.com/uiua-lang/uiua
