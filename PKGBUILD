@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqtasks-bin
-pkgver=0.2.14
+pkgver=0.2.15
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqtasks'
@@ -11,15 +11,15 @@ pkgdesc='uQ'\''s task manager: apps and processes grouped by app, with CPU, memo
 license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'polkit')
 optdepends=('qt6-wayland: run natively on Wayland' 'uq: Task manager page in uQ Settings' 'scdr: see and set app priorities')
-provides=('uqtasks=0.2.14')
+provides=('uqtasks=0.2.15')
 conflicts=('uqtasks' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqtasks-0.2.14-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.14/uqtasks-0.2.14-1-x86_64.pkg.tar.zst')
-noextract=('uqtasks-0.2.14-1-x86_64.pkg.tar.zst')
-sha256sums=('cf41efefff571b0636231036b6417a4b466d92bfeec4d4077381fd04fb6c62dd')
+source=('uqtasks-0.2.15-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.15/uqtasks-0.2.15-1-x86_64.pkg.tar.zst')
+noextract=('uqtasks-0.2.15-1-x86_64.pkg.tar.zst')
+sha256sums=('7f1b54681a597f02f40f359e78e873306d2a8947a439cc71e674b5546c633620')
 
 package() {
-    bsdtar -xpf "$srcdir/uqtasks-0.2.14-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqtasks-0.2.15-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqtasks" ] || mv "$pkgdir/usr/share/licenses/uqtasks" "$pkgdir/usr/share/licenses/uqtasks-bin"
 }
