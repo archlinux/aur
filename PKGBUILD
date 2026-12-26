@@ -4,7 +4,7 @@
 
 pkgname='caelestia-lib'
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Shared C++ library for Caelestia'
 arch=('x86_64' 'aarch64')
 url='https://github.com/caelestia-dots/lib'
@@ -16,6 +16,10 @@ depends=(
     'wayland'
     'tomlplusplus'
     'gpu-screen-recorder'
+    'pacman'
+    'libstdc++'
+    'libgcc'
+    'glibc'
 )
 optdepends=(
     'dart-sass: Discord theming'
