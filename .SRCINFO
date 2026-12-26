@@ -1,22 +1,22 @@
 pkgbase = appimagemanager
-	pkgdesc = A powerful, user-friendly AppImage management solution for Linux
-	pkgver = 1.0.4
+	pkgdesc = Install, update, and remove AppImages on Linux
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/tunjayoff/appimagemanager
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
-	makedepends = python-build
-	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-setuptools
-	depends = python
-	depends = python-pyqt6
-	depends = python-packaging
-	depends = fuse2
-	depends = gtk-update-icon-cache
+	makedepends = cargo
+	depends = gtk4>=4.14
+	depends = libadwaita>=1.5
+	depends = polkit
 	depends = desktop-file-utils
+	depends = gtk-update-icon-cache
+	optdepends = fuse2: Run unextracted Type 2 AppImages via FUSE2
 	optdepends = fuse3: Alternative FUSE implementation
-	source = appimagemanager-1.0.4.tar.gz::https://github.com/tunjayoff/appimagemanager/archive/v1.0.4.tar.gz
-	sha256sums = d803c05b8eb955a828b8ddd9b9f9883c009630916afc71d0e6bd76326e952473
+	optdepends = bubblewrap: Optional per-app sandboxing
+	options = !lto
+	source = appimagemanager-2.0.0.tar.gz::https://github.com/tunjayoff/appimagemanager/archive/v2.0.0.tar.gz
+	sha256sums = ee183f33d403a0653e01509583ef6b98bf581fdb3496ae5713729ecdbfd9bc14
 
 pkgname = appimagemanager

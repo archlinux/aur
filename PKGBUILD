@@ -1,53 +1,93 @@
-# Maintainer: Tuncay EŞSİZ <tuncayessiz9@gmail.com>
+# Maintainer: Tuncay Eşsiz <tuncayessiz9@gmail.com>
 pkgname=appimagemanager
-pkgver=1.0.4
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="A powerful, user-friendly AppImage management solution for Linux"
-arch=('any')
+pkgdesc="Install, update, and remove AppImages on Linux"
+arch=('x86_64' 'aarch64')
 url="https://github.com/tunjayoff/appimagemanager"
 license=('MIT')
 depends=(
-    'python'
-    'python-pyqt6'
-    'python-packaging'
-    'fuse2'
-    'gtk-update-icon-cache'
+    'gtk4>=4.14'
+    'libadwaita>=1.5'
+    'polkit'
     'desktop-file-utils'
+    'gtk-update-icon-cache'
 )
 makedepends=(
-    'python-build'
-    'python-installer'
-    'python-wheel'
-    'python-setuptools'
+    'cargo'
 )
 optdepends=(
+    'fuse2: Run unextracted Type 2 AppImages via FUSE2'
     'fuse3: Alternative FUSE implementation'
+    'bubblewrap: Optional per-app sandboxing'
 )
+# makepkg's -flto turns the bundled SQLite into GCC bitcode, which rust-lld cannot link.
+options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tunjayoff/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('d803c05b8eb955a828b8ddd9b9f9883c009630916afc71d0e6bd76326e952473')
+sha256sums=('ee183f33d403a0653e01509583ef6b98bf581fdb3496ae5713729ecdbfd9bc14')
+
+# Arch's own `rust` package needs no setup. With rustup, respect the active toolchain and fall back
+# to stable only when there is none.
+_select_toolchain() {
+    if command -v rustup >/dev/null && ! rustup show active-toolchain >/dev/null 2>&1; then
+        export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
+    fi
+}
+
+prepare() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    _select_toolchain
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
-    python -m build --wheel --no-isolation
+    _select_toolchain
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release -p aim-app
+
+    local shell
+    for shell in bash zsh fish; do
+        ./target/release/appimagemanager completions "${shell}" > "target/completions.${shell}"
+    done
+}
+
+check() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    _select_toolchain
+    export CARGO_TARGET_DIR=target
+    cargo test --frozen --workspace
 }
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
-    
-    # Install the package
-    python -m installer --destdir="$pkgdir" dist/*.whl
-    
-    # Install desktop file
-    install -Dm644 resources/appimagemanager.desktop \
-        "${pkgdir}/usr/share/applications/appimagemanager.desktop"
-    
-    # Install icon
-    install -Dm644 resources/icon.png \
-        "${pkgdir}/usr/share/icons/hicolor/256x256/apps/appimagemanager.png"
-    
-    # Install license
-    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    
-    # Install documentation
-    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+
+    install -Dm755 "target/release/appimagemanager" "${pkgdir}/usr/bin/appimagemanager"
+    install -Dm755 "target/release/appimagemanager-helper" \
+        "${pkgdir}/usr/lib/appimagemanager/appimagemanager-helper"
+
+    install -Dm644 "data/io.github.tunjayoff.AppImageManager.desktop" \
+        "${pkgdir}/usr/share/applications/io.github.tunjayoff.AppImageManager.desktop"
+
+    install -Dm644 "data/io.github.tunjayoff.AppImageManager.metainfo.xml" \
+        "${pkgdir}/usr/share/metainfo/io.github.tunjayoff.AppImageManager.metainfo.xml"
+
+    install -Dm644 "data/io.github.tunjayoff.AppImageManager.policy" \
+        "${pkgdir}/usr/share/polkit-1/actions/io.github.tunjayoff.AppImageManager.policy"
+
+    install -Dm644 "data/icons/hicolor/256x256/apps/io.github.tunjayoff.AppImageManager.png" \
+        "${pkgdir}/usr/share/icons/hicolor/256x256/apps/io.github.tunjayoff.AppImageManager.png"
+
+    install -Dm644 "data/icons/hicolor/scalable/apps/io.github.tunjayoff.AppImageManager.svg" \
+        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.github.tunjayoff.AppImageManager.svg"
+
+    install -Dm644 "target/completions.bash" \
+        "${pkgdir}/usr/share/bash-completion/completions/appimagemanager"
+    install -Dm644 "target/completions.zsh" \
+        "${pkgdir}/usr/share/zsh/site-functions/_appimagemanager"
+    install -Dm644 "target/completions.fish" \
+        "${pkgdir}/usr/share/fish/vendor_completions.d/appimagemanager.fish"
+
+    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
