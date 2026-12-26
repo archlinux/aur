@@ -1,12 +1,12 @@
 # Maintainer: Monjaris <200353384+Monjaris@users.noreply.github.com>
 pkgname=low-level-tweaks-git
 pkgver=0.1.0.r3.g7e2d9d6
-pkgrel=1
+pkgrel=2
 pkgdesc='A staged, recoverable Qt application for Linux boot configuration'
 arch=('any')
 url='https://github.com/monjaris/LLTweaks'
 license=('GPL-3.0-or-later')
-depends=('python' 'python-pyside6' 'polkit')
+depends=('python' 'pyside6' 'polkit')
 makedepends=('git')
 optdepends=(
   'efibootmgr: manage EFI boot entries'

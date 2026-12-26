@@ -1,13 +1,13 @@
 pkgbase = low-level-tweaks-git
 	pkgdesc = A staged, recoverable Qt application for Linux boot configuration
 	pkgver = 0.1.0.r3.g7e2d9d6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/monjaris/LLTweaks
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = git
 	depends = python
-	depends = python-pyside6
+	depends = pyside6
 	depends = polkit
 	optdepends = efibootmgr: manage EFI boot entries
 	optdepends = grub: manage GRUB configuration and boot entries
