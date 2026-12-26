@@ -1,13 +1,14 @@
 pkgbase = battered
 	pkgdesc = Regularly polls battery levels and reacts to crossing configurable thresholds.
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/t4k1t/battered
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	options = !lto
 	source = battered-0.10.0.tar.gz::https://github.com/t4k1t/battered/archive/refs/tags/v0.10.0.tar.gz
 	b2sums = a744b7c0ada6984eb7fa38d18d9ba0482cc201d28de05efdbaa029c9854dbfeffbd1adfc23ada7e5f8f36411083308032627d2cb8fbe983745d93fbcaee39577

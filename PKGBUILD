@@ -2,12 +2,12 @@
 
 pkgname=battered
 pkgver=0.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Regularly polls battery levels and reacts to crossing configurable thresholds."
 arch=('x86_64')
 url="https://github.com/t4k1t/battered"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/t4k1t/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('a744b7c0ada6984eb7fa38d18d9ba0482cc201d28de05efdbaa029c9854dbfeffbd1adfc23ada7e5f8f36411083308032627d2cb8fbe983745d93fbcaee39577')
