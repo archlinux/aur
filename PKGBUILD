@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=coddy-agent-bin
-pkgver=1.5.42
+pkgver=1.5.49
 pkgrel=1
 pkgdesc="General-purpose agent with a console TUI and an ACP server"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/coddy-p
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/coddy_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/coddy_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('c3e1be9b60cb2797323867b2cc7edd00d68ed96acc0efd6e82138b9af73cccfd')
-sha256sums_x86_64=('1dd6182d23f427f9f5c097ad75700a483daa372e81ae410f06994f27508cce89')
-sha256sums_aarch64=('ecd7513689cae00a67cbc6c17e6e75f2e270dfb8f7322cdb1da074716b3e5c3a')
+sha256sums_x86_64=('c59455db8e0c4ee39b4bb42cdb60759310e1eab8e74ee6ff3be9475e511e8458')
+sha256sums_aarch64=('871c15706c2d0b5660eadba9dfe17d4a22a59920754f4517bbde04d542904826')
 
 package() {
   install -Dm755 "coddy" "${pkgdir}/usr/bin/coddy"
