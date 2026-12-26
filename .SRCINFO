@@ -1,8 +1,8 @@
 pkgbase = python-fasta2a
 	pkgdesc = Convert an AI Agent into a A2A server! ✨
-	pkgver = 2.1.1
+	pkgver = 2.1.3
 	pkgrel = 1
-	url = https://github.com/pydantic/fasta2a
+	url = https://github.com/datalayer/fasta2a
 	arch = any
 	license = MIT
 	checkdepends = python-anyio
@@ -15,14 +15,13 @@ pkgbase = python-fasta2a
 	makedepends = python-uv-dynamic-versioning
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
 	depends = python
 	depends = python-starlette
 	depends = python-pydantic
 	depends = python-opentelemetry-api
 	optdepends = python-logfire: logfire
 	optdepends = python-pydantic-ai-slim: pydantic-ai
-	source = https://files.pythonhosted.org/packages/source/f/fasta2a/fasta2a-2.1.1.tar.gz
-	sha256sums = cec2b74a6fb14740b28c33a23fd2a59d2ce46efba3240e0124497cffab84652c
+	source = fasta2a-2.1.3.tar.gz::https://github.com/datalayer/fasta2a/archive/refs/tags/v2.1.3.tar.gz
+	sha256sums = ca293abdfd980dd3e146160708ce9de71087026d10e2e9a7c9995c86acad6128
 
 pkgname = python-fasta2a

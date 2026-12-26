@@ -2,11 +2,11 @@
 
 _name=fasta2a
 pkgname=python-$_name
-pkgver=2.1.1
+pkgver=2.1.3
 pkgrel=1
 pkgdesc="Convert an AI Agent into a A2A server! ✨"
 arch=('any')
-url="https://github.com/pydantic/fasta2a"
+url="https://github.com/datalayer/fasta2a"
 license=('MIT')
 depends=('python'
          'python-starlette'
@@ -15,8 +15,7 @@ depends=('python'
 makedepends=('python-hatchling'
              'python-uv-dynamic-versioning'
              'python-build'
-             'python-installer'
-             'python-wheel')
+             'python-installer')
 checkdepends=('python-anyio'
               'python-asgi-lifespan'
               'python-dirty-equals'
@@ -26,11 +25,18 @@ checkdepends=('python-anyio'
 optdepends=('python-logfire: logfire'
 
             'python-pydantic-ai-slim: pydantic-ai')
-source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('cec2b74a6fb14740b28c33a23fd2a59d2ce46efba3240e0124497cffab84652c')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('ca293abdfd980dd3e146160708ce9de71087026d10e2e9a7c9995c86acad6128')
+
+prepare() {
+  cd "$_name-$pkgver"
+  # Use the uv-dynamic-versioning version shipped by Arch
+  sed -i '/^requires = /s/"uv-dynamic-versioning[<>=!~][^"]*"/"uv-dynamic-versioning"/' pyproject.toml
+}
 
 build() {
-  cd "$srcdir"/$_name-$pkgver
+  cd "$_name-$pkgver"
+  export UV_DYNAMIC_VERSIONING_BYPASS=$pkgver
   python -m build --wheel --no-isolation
 }
 
@@ -39,11 +45,12 @@ check() {
     -vv
     --disable-warnings
   )
-  cd "$srcdir"/$_name-$pkgver
+  cd "$_name-$pkgver"
   PYTHONPATH=$PWD pytest "${pytest_options[@]}" tests
 }
 
 package() {
-  cd "$srcdir"/$_name-$pkgver
+  cd "$_name-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
