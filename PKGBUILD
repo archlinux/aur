@@ -1,6 +1,6 @@
 # Maintainer: arqueon <arqueonautis@gmail.com>
 pkgname=dms-shell-plugin-dux-mail
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Dux Shell bar companion for the Dux Mail desktop app (unread counter, account filter, and Inbox/Starred/Drafts triage)"
 arch=('any')
@@ -12,7 +12,7 @@ conflicts=('dms-shell-plugin-dankmail<0.5.1')
 replaces=('dms-shell-plugin-dankmail<0.5.1')
 install=dms-shell-plugin-dux-mail.install
 source=("dux-mail-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8fbf14df078de58c11962f2e2eddc91d5da867dc5cdfbcdd971662d15a7da76d')
+sha256sums=('b56cbfef74b354c2823214f606d0dcf76896fe921da4884b8f5292f7489e05c7')
 
 package() {
   cd "dux-mail-$pkgver"
