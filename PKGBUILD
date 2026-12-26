@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal dashboard for GitHub"
 
-pkgver=0.42.1
+pkgver=0.43.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ef00fff7f7158f52f69be183e1ba373a7767fff089a494ab1deb142147f8934d')
-sha256sums_aarch64=('b20db5afe0639ed4e98ef68fb7d134c82ca6dd8196df732c682b0af038f75c1e')
+sha256sums_x86_64=('3db7e19dacf48ae4fc986f3fc2e2d51285c5cf90404abfbb9a7c55c177265033')
+sha256sums_aarch64=('6fc1a8d9920d7926a700b63a100e06ce6a47b02be22050528a7e24c820cc441d')
 
 
 package() {
