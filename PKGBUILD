@@ -1,7 +1,7 @@
 # Maintainer: aik2 <aik2mlj@gmail.com>
 # Contributor: spider-mario <spidermario@free.fr>
 pkgname=mini-audicle
-pkgver=1.5.5.7
+pkgver=1.5.5.9
 pkgrel=1
 pkgdesc='Integrated Development + Performance Environment for ChucK'
 arch=('x86_64')
@@ -20,8 +20,8 @@ makedepends=('git')
 optdepends=('chuck: for documentation and command line interface')
 source=("git+https://github.com/ccrma/miniAudicle.git#tag=chuck-$pkgver"
     'miniAudicle.desktop')
-sha256sums=('2e4da9c4a9beb4d337bc14449012a0496238525ccd21d4485d601671488c7718'
-    '3b78ff8420a6ed644a6963591491b2ab20c3f613fb03114a7c9044ded8ebd6f0')
+sha256sums=('fb5557122b92d98a287a00b410dda7e373f4f03bd40f49990769ad0935894723'
+            '3b78ff8420a6ed644a6963591491b2ab20c3f613fb03114a7c9044ded8ebd6f0')
 
 prepare() {
     cd miniAudicle/src
