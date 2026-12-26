@@ -1,8 +1,8 @@
 # Maintainer: cN3rd <cN3rd@users.noreply.github.com>
 
 pkgname=unity-cli-bin
-pkgver=1.3.0
-_pkgver=1.3.0
+pkgver=1.4.0
+_pkgver=1.4.0
 pkgrel=1
 pkgdesc='Standalone Unity CLI for installing editors, adding modules and managing projects'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=('LICENSE')
 source_x86_64=("$pkgname-$pkgver-x86_64::$_url/unity-linux-x64")
 source_aarch64=("$pkgname-$pkgver-aarch64::$_url/unity-linux-arm64")
 sha256sums=('a1cd22f2ed49a674f6d2c324e1a3f1abbf9c0607b83939c56ceddf32bbe9bac1')
-sha256sums_x86_64=('6b2e2faf63b068d0b46316bf6a98c81fb1402b7b3587f55dd5d70e25f3c38fd0')
-sha256sums_aarch64=('c5f23f957121ed4f4a3b24be98dc91c5f291ce5a7eb5b64d1201131887a709c9')
+sha256sums_x86_64=('1999af4083c9b226e5d7d55e3c11e4532f4878271516ce033fdf876c04247d91')
+sha256sums_aarch64=('1c7dae30b77cd926503e57cf083dc76af7320cdd524ac905066083ba2032168e')
 noextract=("$pkgname-$pkgver-$CARCH")
 
 package() {
