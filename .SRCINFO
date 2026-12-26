@@ -6,8 +6,8 @@ pkgbase = tarmac-bin
 	arch = x86_64
 	license = MIT
 	makedepends = unzip
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = tarmac=0.8.2
 	conflicts = tarmac
 	source = tarmac-0.8.2.zip::https://github.com/Roblox/tarmac/releases/download/v0.8.2/tarmac-linux.zip
