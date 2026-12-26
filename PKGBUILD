@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=hyprmoncfg-bin
-pkgver=1.31.0
+pkgver=1.31.1
 pkgrel=1
 pkgdesc="Terminal-first monitor configurator and auto-switching daemon for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ optdepends=('systemd: user service for automatic profile switching')
 provides=('hyprmoncfg')
 conflicts=('hyprmoncfg' 'hyprmoncfg-git')
 options=('!debug' '!strip')
-source_x86_64=("https://github.com/crmne/hyprmoncfg/releases/download/v1.31.0/hyprmoncfg_1.31.0_linux_amd64.tar.gz")
-source_aarch64=("https://github.com/crmne/hyprmoncfg/releases/download/v1.31.0/hyprmoncfg_1.31.0_linux_arm64.tar.gz")
-sha256sums_x86_64=('9e3bb364521867fd5e5ce14ad132ec8564d581c0ec64f63e8d594cd6d7d8fb96')
-sha256sums_aarch64=('5e59de49d6dcb3b27106118030fe203dc9313d0b030ee9222ab03a57e139619d')
+source_x86_64=("https://github.com/crmne/hyprmoncfg/releases/download/v1.31.1/hyprmoncfg_1.31.1_linux_amd64.tar.gz")
+source_aarch64=("https://github.com/crmne/hyprmoncfg/releases/download/v1.31.1/hyprmoncfg_1.31.1_linux_arm64.tar.gz")
+sha256sums_x86_64=('3930ef1510b4a0318fbf8c619caf696cea180a4842305d602f5c851cd3a551ab')
+sha256sums_aarch64=('db43c2f35cd3d4caf320cff1ddd08b991a7e031997f74c28384f600185774332')
 
 package() {
   cd "${srcdir}"
