@@ -18,13 +18,15 @@
 pkgname=smooth-randiance-rocm-git
 _commit=1e9214407ef4ec04231a67db350f26c13b1e0d24
 pkgver=2.11.0.r1428.g1e92144
-pkgrel=1
+pkgrel=3
 pkgdesc='C++20/HIP inference server (SmoothLLM radiance distribution) for AMD CDNA2 gfx90a, OpenAI-compatible HTTP API'
 arch=('x86_64')
 url='https://github.com/RakuenSoftware/smooth-radiance'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'glibc'
   'ffmpeg'          # libavformat/libavcodec/libavutil/libswscale/libswresample (media parts)
   'openblas'        # libquant links libopenblas.so for GPTQ LAPACK factorisation
