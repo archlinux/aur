@@ -1,7 +1,7 @@
 pkgbase = rackpeek
 	pkgdesc = CLI tool to discover, manage, and document your IT infrastructure and home lab.
 	pkgver = 2.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Timmoth/RackPeek
 	install = rackpeek.install
 	arch = x86_64
