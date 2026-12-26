@@ -1,7 +1,7 @@
 pkgbase = mechrevocenterdistro
 	pkgdesc = Linux control center for MECHREVO laptops
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Matvel007/MechrevoCenterDistro
 	install = mechrevocenterdistro.install
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = mechrevocenterdistro
 	depends = systemd
 	optdepends = linux-headers: INOU driver for the standard Arch kernel
 	optdepends = linux-lts-headers: INOU driver for the LTS kernel
-	source = mechrevocenterdistro::git+https://github.com/Matvel007/MechrevoCenterDistro.git#tag=v1.0.0
+	source = mechrevocenterdistro::git+https://github.com/Matvel007/MechrevoCenterDistro.git#tag=v1.0.0-3
 	sha256sums = SKIP
 
 pkgname = mechrevocenterdistro

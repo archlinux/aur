@@ -1,7 +1,7 @@
 # Maintainer: Matvel007 <Matvel007@users.noreply.github.com>
 pkgname=mechrevocenterdistro
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Linux control center for MECHREVO laptops'
 arch=('x86_64')
 url='https://github.com/Matvel007/MechrevoCenterDistro'
@@ -12,7 +12,7 @@ makedepends=('cargo' 'git')
 optdepends=('linux-headers: INOU driver for the standard Arch kernel'
             'linux-lts-headers: INOU driver for the LTS kernel')
 install=mechrevocenterdistro.install
-source=("$pkgname::git+$url.git#tag=v$pkgver")
+source=("$pkgname::git+$url.git#tag=v$pkgver-$pkgrel")
 sha256sums=('SKIP')
 
 prepare() {
