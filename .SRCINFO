@@ -1,7 +1,7 @@
 pkgbase = git-repo-manager
 	pkgdesc = GRM helps you manage git repositories in a declarative way
 	pkgver = 0.12.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/hakoerber/git-repo-manager
 	arch = x86_64
 	license = GPL-3.0-only
@@ -9,7 +9,7 @@ pkgbase = git-repo-manager
 	makedepends = rust
 	depends = libgcc
 	depends = libgit2
-	depends = openssl-3
+	depends = openssl
 	source = https://github.com/hakoerber/git-repo-manager/archive/refs/tags/v0.12.0.tar.gz
 	sha256sums = 9b507ade718d1da0cc70116138f793d70d2ae8176e21fe3e7adfafd6d191a204
 

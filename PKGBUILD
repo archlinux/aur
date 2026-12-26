@@ -2,7 +2,7 @@
 
 pkgname=git-repo-manager
 pkgver=0.12.0
-pkgrel=2
+pkgrel=3
 pkgdesc="GRM helps you manage git repositories in a declarative way"
 arch=('x86_64')
 url="https://github.com/hakoerber/git-repo-manager"
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=(
     libgcc
     libgit2
-    openssl-3
+    openssl
 )
 makedepends=(
     cargo
