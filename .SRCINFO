@@ -1,6 +1,6 @@
 pkgbase = magika
 	pkgdesc = Fast and accurate AI powered file content types detection
-	pkgver = 1.1.0
+	pkgver = 2.0.0rc.1
 	pkgrel = 1
 	url = https://github.com/google/magika
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = magika
 	makedepends = git
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = magika-cli
 	conflicts = magika-cli
-	source = git+https://github.com/google/magika.git#tag=cli/v1.1.0
-	sha256sums = 5daa21e25cbeb8a796a87794a6e5bf9738d3054b6092a04e76cf301dbddc4a3c
+	source = git+https://github.com/google/magika.git#tag=cli/v2.0.0-rc.1
+	sha256sums = 6b7b6661a25981ceca0f4a34b676215c2587262248db82fc5d2fe00820c01ee3
 
 pkgname = magika
