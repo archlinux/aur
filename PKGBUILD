@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=usql-bin
-pkgver=0.21.6
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -16,11 +16,11 @@ source_armv6h=("$url/releases/download/v$pkgver/usql-$pkgver-linux-arm.tar.bz2")
 source_armv7h=("$url/releases/download/v$pkgver/usql-$pkgver-linux-arm.tar.bz2")
 source_aarch64=("$url/releases/download/v$pkgver/usql-$pkgver-linux-arm64.tar.bz2")
 
-sha256sums=('38d64dd364ce4098818b92b5746e2bab1fd6630bca9981923791860ff9eaa8dd')
-sha256sums_x86_64=('b3046140f8f2add0e2afaaa595b824d445e933d400a00d50a1c038760d4ce13c')
-sha256sums_armv6h=('1fb54b57ecf27d0ff1f64b535bee991f32e5df6ebe7efbc55d85abac5a15dae0')
-sha256sums_armv7h=('1fb54b57ecf27d0ff1f64b535bee991f32e5df6ebe7efbc55d85abac5a15dae0')
-sha256sums_aarch64=('52bb8a1b9d1643ccdb79348d63626b75694d9fd3667b3f62f97f43cf51be0bab')
+sha256sums=('f8c11d14acbe3325a0085121c80592f6c33d482791f18e49588180f04e78226a')
+sha256sums_x86_64=('78c3a9601ffbc03527c50e6efd99b19572562e095e2493e93029650ccc23bf43')
+sha256sums_armv6h=('4e2b23d9380caf2d07e13ce90f5f04bdba3ee0ec17e9ccf849eef976d1ca7a26')
+sha256sums_armv7h=('4e2b23d9380caf2d07e13ce90f5f04bdba3ee0ec17e9ccf849eef976d1ca7a26')
+sha256sums_aarch64=('0ab474cd4872ac8864d412bc6476dbc20dc3927a194aeaf093858ca990334feb')
 
 check() {
     ./usql --version
