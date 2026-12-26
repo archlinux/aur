@@ -1,7 +1,7 @@
 # Maintainer: Burak Seckin <rectfc@gmail.com>
 
 pkgname=sidra-bin
-pkgver=1.3.4
+pkgver=1.3.5
 pkgrel=1
 pkgdesc="An elegant Apple Music desktop client for Linux. No frippery, just quality."
 arch=('x86_64')
@@ -59,7 +59,7 @@ source_x86_64=(
 )
 
 sha256sums=('8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004')
-sha256sums_x86_64=('b02d69f869ae06da4bc3ea8d16285f54080c373a6be2834c0bb392ef81c28a09')
+sha256sums_x86_64=('58350344ebb50ce4de8cbc635ca0f7b030de87ae6fc1570f89c45642ee940a85')
 
 prepare() {
     cd "${srcdir}"
