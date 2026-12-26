@@ -2,13 +2,13 @@
 
 pkgname=rusty-psn
 pkgver=0.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A GUI/CLI tool for downloading PS3 and PS4 game updates"
 arch=('x86_64')
 url="https://github.com/RainbowCookie32/rusty-psn"
 license=('Apache-2.0')
 # The GUI dlopens its windowing libraries, so they do not show up in ldd.
-depends=('gcc-libs' 'glibc' 'dbus' 'libglvnd' 'libx11' 'libxcb' 'libxcursor'
+depends=('libgcc' 'glibc' 'dbus' 'libglvnd' 'libx11' 'libxcb' 'libxcursor'
          'libxi' 'libxkbcommon' 'libxkbcommon-x11' 'libxrender' 'wayland')
 makedepends=('cargo')
 provides=('rustypsn')

@@ -1,12 +1,12 @@
 pkgbase = rusty-psn
 	pkgdesc = A GUI/CLI tool for downloading PS3 and PS4 game updates
 	pkgver = 0.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/RainbowCookie32/rusty-psn
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = dbus
 	depends = libglvnd
