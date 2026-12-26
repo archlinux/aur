@@ -2,7 +2,7 @@
 # Maintainer: Dan Griffiths <me at evertiro dot com>
 
 pkgname=zinc-term-git
-pkgver=0.2.0.r0.g5a20e87
+pkgver=0.3.0.r0.g93dc0f4
 pkgrel=1
 pkgdesc='A terminal emulator written in Zig'
 arch=('x86_64' 'aarch64')
