@@ -1,6 +1,6 @@
 pkgbase = rust-anything
 	pkgdesc = Incrementally port applications to Rust and verify them against recorded behavior
-	pkgver = 6.0.0
+	pkgver = 6.4.0
 	pkgrel = 1
 	url = https://github.com/erkamyaman/rust-anything
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = rust-anything
 	optdepends = git: include repository commit hashes in audit log entries
 	conflicts = rust-anything-bin
 	options = !lto
-	source = rust-anything-6.0.0.tar.gz::https://github.com/erkamyaman/rust-anything/archive/refs/tags/v6.0.0.tar.gz
-	sha256sums = 3713ca50c83950478e3cb3dbf0022f9e918894599448ae654192f6dce88cc811
+	source = rust-anything-6.4.0.tar.gz::https://github.com/erkamyaman/rust-anything/archive/refs/tags/v6.4.0.tar.gz
+	sha256sums = f6f6a646a6fca94a047499da63a5ef4b72ff59c3ae8b94aa0bf90cd45014f851
 
 pkgname = rust-anything

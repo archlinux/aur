@@ -1,6 +1,6 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything
-pkgver=6.0.0
+pkgver=6.4.0
 pkgrel=1
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ optdepends=(
   'git: include repository commit hashes in audit log entries'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3713ca50c83950478e3cb3dbf0022f9e918894599448ae654192f6dce88cc811')
+sha256sums=('f6f6a646a6fca94a047499da63a5ef4b72ff59c3ae8b94aa0bf90cd45014f851')
 
 prepare() {
   cd "$pkgname-$pkgver"
