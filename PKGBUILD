@@ -1,6 +1,3 @@
-# Maintainer: M. Mastroeni <The_Maxtro AT hotmail DOT it>
-# Contributor: Xwang <xwaang1976@gmail.com>
-
 pkgname=openmodelica-git
 pkgver=r41008.451e9faade
 pkgrel=1
@@ -8,8 +5,8 @@ pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libglvnd' 'icu' 'zip' 'hdf5' 'expat' 'minizip' 'qt6-base' 'qt6-httpserver' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qt6-quick3d' 'qwt' 'python-lxml')
-makedepends=('gcc-fortran' 'cmake' 'java-environment' 'qt6-tools' 'git' 'clang' 'lld' 'wasi-compiler-rt')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat')
+makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust' 'qt6-tools' 'git' 'clang' 'lld' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
 options=('!lto')
@@ -43,7 +40,17 @@ build() {
   fi
   # the proxy needs a default stable to run because rust-toolchain.toml is absent
   rustup default stable
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -DOM_USE_SYSTEM_QWT=ON -DOM_UNITY_BUILD=ON -B build .
+  cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DOM_USE_CCACHE=OFF \
+    -DOM_USE_SYSTEM_LIBFFI=ON \
+    -DOM_USE_SYSTEM_ZLIB=ON \
+    -DOM_USE_SYSTEM_MINIZIP=ON \
+    -DOM_USE_SYSTEM_EXPAT=ON \
+    -DOM_USE_SYSTEM_QWT=ON \
+    -DOM_UNITY_BUILD=ON \
+    -B build .  -B build .
   cmake --build build
 }
  
