@@ -1,6 +1,6 @@
 # Maintainer: vmvarela <vmvarela@gmail.com>
 pkgname=sql-pipe
-pkgver=0.30.0
+pkgver=0.31.0
 pkgrel=1
 pkgdesc="Read CSV via stdin, run SQL, emit CSV via stdout"
 arch=('x86_64' 'aarch64')
@@ -11,13 +11,13 @@ conflicts=("${pkgname}")
 
 # Version the source name so makepkg never reuses a different release's LICENSE.
 source=("${pkgname}-${pkgver}.LICENSE::https://raw.githubusercontent.com/vmvarela/sql-pipe/v${pkgver}/LICENSE")
-sha256sums=('aa0a1ee0bc207810098f0c95dce3cd21e47dca12b9fbd642ddfaff418b199faf')
+sha256sums=('74549ade2b2df1e63323486dde3761d4e8c849add435e49872ec9d9cf4e63657')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/vmvarela/sql-pipe/releases/download/v${pkgver}/sql-pipe-x86_64-linux")
-sha256sums_x86_64=('322d4363e80089c8afdb7d0494ae40ef89ffca4541a2e37e6f0a1a86a7f53eef')
+sha256sums_x86_64=('7ba1eff8bd2fb3f023997c4195db70f8d0362b594ee5c23c4389ff91605f8f05')
 
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/vmvarela/sql-pipe/releases/download/v${pkgver}/sql-pipe-aarch64-linux")
-sha256sums_aarch64=('e527c90d376455f5468555224d243d76ba25da00b1367105424bc27c96aa2bc3')
+sha256sums_aarch64=('a13575413227ba91e74f30d1387f313da6ec40d2a166973f89a976635983bdf5')
 
 package() {
     install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/${pkgname}"
