@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=morloc-bin
-pkgver=0.117.0
+pkgver=0.118.0
 pkgrel=1
 pkgdesc="Strongly typed polyglot compiler"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/morloc-project/morloc/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/morloc-linux-x86_64")
 sha256sums=('b47d430d8678ad98f625a9a6bb846f9953ff2efcebf8342865438bea3f841670')
-sha256sums_x86_64=('f6a9fbfe089f94062d1eec48f5d4a1503eff25c4a6ac9fabfaac3ca2b1376731')
+sha256sums_x86_64=('b8613bef88a88aab8c0930f81bbc1e45ffe562cbe6646fbc4e453303e32dd1b1')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/morloc"
