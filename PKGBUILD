@@ -1,7 +1,7 @@
 # Maintainer: ks1686 <ks1686@users.noreply.github.com>
 pkgbase=genv
 pkgname=genv
-pkgver=4.8.0
+pkgver=4.8.1
 pkgrel=1
 pkgdesc='Track, sync, and reproduce your software environment across Linux, macOS, and WSL2.'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('go')
 conflicts=('genv-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ks1686/genv/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6b00b83167d969443760291fa0e2312069b6ff59fa323b28c0d5410319d792e3')
+sha256sums=('f4947a347eb8b28806e6423ae02f357feea9ff85decc615abf98f5d9f80be676')
 
 build() {
 	cd "genv-${pkgver}"
