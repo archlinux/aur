@@ -1,22 +1,24 @@
 pkgbase = intel-seapi
 	pkgdesc = Intel Single Event API (Intel SEAPI)
 	pkgver = 17.01.28
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/intel/IntelSEAPI/
-	arch = i686
 	arch = x86_64
-	license = BSD
-	license = GPL
-	makedepends = python
+	license = BSD-3-Clause
+	license = GPL-2.0-only
 	makedepends = cmake
-	makedepends = java-environment
-	makedepends = classpath
-	depends = gcc-libs
-	optdepends = python: for using runtool modules
-	source = intel-seapi-17.01.28.tar.gz::https://github.com/intel/IntelSEAPI/archive/17.01.28.tar.gz
-	source = intel-seapi-change-install-prefix.patch
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = python
+	depends = sh
+	source = https://github.com/intel/IntelSEAPI/archive/17.01.28/intel-seapi-17.01.28.tar.gz
+	source = 010-intel-seapi-git-cmake-config.patch
+	source = 020-intel-seapi-fix-linking.patch
+	source = 030-intel-seapi-python3-fix.patch
 	sha256sums = 57020dfa8b5c1a62a3700e0c93a60011a42b6ec4b80824510aaaa830a256c76b
-	sha256sums = 5a4666d324f11e8c57b51aa1e4680d77790f3449cb319f4cf9223c25dce0d1a0
+	sha256sums = 59233d59e88e24b30d3c90e0f800d532f793a131f87ed1ea9eeed3e1f5b854dc
+	sha256sums = 07391bc1ac9753bd14e7174a57fad67de75ba9b7a94db26757806b82ff496b6d
+	sha256sums = abcd256300eded74cf8e616317496edc2cd990a7f367cfabcc6f0562fbd968b4
 
 pkgname = intel-seapi
-

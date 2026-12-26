@@ -1,0 +1,2374 @@
+--- a/buildall.py
++++ b/buildall.py
+@@ -59,20 +59,20 @@ def get_yocto():
+ 
+ def GetJDKPath():
+     if sys.platform == 'win32':
+-        import _winreg
++        import winreg
+         path = "SOFTWARE\\JavaSoft\\Java Development Kit"
+         try:
+-            aKey = _winreg.OpenKey(_winreg.HKEY_LOCAL_MACHINE, path, 0, _winreg.KEY_READ | _winreg.KEY_WOW64_64KEY)
+-        except WindowsError:
++            aKey = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path, 0, winreg.KEY_READ | winreg.KEY_WOW64_64KEY)
++        except OSError:
+             print("No key:", path)
+             return None
+         subkeys = []
+         try:
+             i = 0
+             while True:
+-                subkeys.append(_winreg.EnumKey(aKey, i))
++                subkeys.append(winreg.EnumKey(aKey, i))
+                 i += 1
+-        except WindowsError:
++        except OSError:
+             pass
+         if not subkeys:
+             print("No subkeys for:", path)
+@@ -80,13 +80,13 @@ def GetJDKPath():
+         subkeys.sort()
+         path += "\\" + subkeys[-1]
+         try:
+-            aKey = _winreg.OpenKey(_winreg.HKEY_LOCAL_MACHINE, path, 0, _winreg.KEY_READ | _winreg.KEY_WOW64_64KEY)
+-            return _winreg.QueryValueEx(aKey, "JavaHome")[0]
+-        except WindowsError:
++            aKey = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path, 0, winreg.KEY_READ | winreg.KEY_WOW64_64KEY)
++            return winreg.QueryValueEx(aKey, "JavaHome")[0]
++        except OSError:
+             print("No value for:", path)
+             return None
+     else:
+-        path, err = subprocess.Popen("which javah", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++        path, err = subprocess.Popen("which javah", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+         if err or not path:
+             return None
+         if sys.platform == 'darwin':
+@@ -103,42 +103,42 @@ def GetJDKPath():
+ 
+ if sys.platform == 'win32':
+     def read_registry(path, depth=0xFFFFFFFF, statics={}):
+-        import _winreg
++        import winreg
+         parts = path.split('\\')
+         hub = parts[0]
+         path = '\\'.join(parts[1:])
+         if not statics:
+-            statics['hubs'] = {'HKLM': _winreg.HKEY_LOCAL_MACHINE}
++            statics['hubs'] = {'HKLM': winreg.HKEY_LOCAL_MACHINE}
+ 
+         def enum_nodes(curpath, level):
+             if level < 1:
+                 return {}
+             res = {}
+             try:
+-                aKey = _winreg.OpenKey(statics['hubs'][hub], curpath, 0, _winreg.KEY_READ | _winreg.KEY_WOW64_64KEY)
+-            except WindowsError:
++                aKey = winreg.OpenKey(statics['hubs'][hub], curpath, 0, winreg.KEY_READ | winreg.KEY_WOW64_64KEY)
++            except OSError:
+                 return res
+ 
+             try:
+                 i = 0
+                 while True:
+-                    name, value, _ = _winreg.EnumValue(aKey, i)
++                    name, value, _ = winreg.EnumValue(aKey, i)
+                     i += 1
+                     res[name] = value
+-            except WindowsError:
++            except OSError:
+                 pass
+ 
+             keys = []
+             try:
+                 i = 0
+                 while True:
+-                    key = _winreg.EnumKey(aKey, i)
++                    key = winreg.EnumKey(aKey, i)
+                     i += 1
+                     keys.append(key)
+-            except WindowsError:
++            except OSError:
+                 pass
+ 
+-            _winreg.CloseKey(aKey)
++            winreg.CloseKey(aKey)
+ 
+             for key in keys:
+                 res[key] = enum_nodes(curpath + '\\' + key, level - 1)
+@@ -154,7 +154,7 @@ def get_vs_versions():
+     bush = read_registry(r'HKLM\SOFTWARE\Microsoft\VisualStudio', 2)
+ 
+     versions = []
+-    for key, val in bush.iteritems():
++    for key, val in bush.items():
+         if '.' not in key:
+             continue
+         version = key.split('.')[0]
+@@ -218,7 +218,7 @@ def main():
+                 abi = 'armeabi' if bits == '32' else 'arm64-v8a'
+             else:
+                 abi = 'x86' if bits == '32' else 'x86_64'
+-            if os.environ.has_key('ANDROID_NDK'):
++            if ('ANDROID_NDK' in os.environ):
+                 run_shell('cmake "%s" -G"%s" %s' % (work_dir, ("Ninja" if sys.platform == 'win32' else "Unix Makefiles"), " ".join([
+                     ("-DFORCE_32=ON" if bits == '32' else ""),
+                     ("-DCMAKE_BUILD_TYPE=Debug" if args.debug else ""),
+--- a/runtool/collectors/android.py
++++ b/runtool/collectors/android.py
+@@ -33,7 +33,7 @@ class Android(Collector):
+             version = parts[parts.index('version') + 1]
+             systraces.append((version, adb))
+         if systraces:
+-            sorted_by_version = sorted(systraces, key=lambda(ver, _): [int(item) for item in ver.split('.')], reverse=True)
++            sorted_by_version = sorted(systraces, key=lambda pair: [int(item) for item in pair[0].split('.')], reverse=True)
+             return '"%s"' % sorted_by_version[0][1]
+         else:
+             return None
+@@ -45,7 +45,7 @@ class Android(Collector):
+         if 'no such file or directory' in str(out).lower():
+             return out, out
+         if 'Permission denied' in out:
+-            proc = subprocess.Popen(self.adb + ' shell su', shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++            proc = subprocess.Popen(self.adb + ' shell su', shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+             if proc.pid:
+                 proc.stdin.write('echo %s > %s\n' % (what, where))
+                 proc.stdin.write('exit\n')
+--- a/runtool/collectors/osx.py
++++ b/runtool/collectors/osx.py
+@@ -89,7 +89,7 @@ class DTraceCollector(Collector):
+             return path
+         with open(path, 'w') as file:
+             file.write(osxaskpass)
+-        os.chmod(path, 0700)
++        os.chmod(path, 0o700)
+         return path
+ 
+     @staticmethod
+@@ -167,7 +167,7 @@ class DTraceCollector(Collector):
+     def get_pid_children(parent):
+         (out, err) = DTraceCollector.execute('ps -o pid,ppid -ax')
+         if err:
+-            print err
++            print(err)
+             return
+         for line in out.split('\n'):
+             if not line:
+@@ -186,7 +186,7 @@ class DTraceCollector(Collector):
+         children = list(self.get_pid_children(self.pid))
+         for pid in children:
+             self.execute("sudo -A kill -2 %d" % pid, env=os.environ)
+-        print pid, str(children)
++        print(pid, str(children))
+         os.waitpid(self.pid, 0)
+         for pid in children:
+             try:
+@@ -206,7 +206,7 @@ if __name__ == "__main__":
+     """
+     with open('/tmp/gpu.txt') as file:
+         dt_hook = file.read()
+-    print DTraceCollector.gen_gpu_hooks()
++    print(DTraceCollector.gen_gpu_hooks())
+     """
+     pass
+ 
+--- a/runtool/collectors/win.py
++++ b/runtool/collectors/win.py
+@@ -35,7 +35,7 @@ class WPRCollector(Collector):
+         wprs = cls.detect_instances('wpr')
+         res = []
+         for wpr in wprs:
+-            proc = subprocess.Popen('"%s" /?' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++            proc = subprocess.Popen('"%s" /?' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+             (out, err) = proc.communicate()
+             if err:
+                 return None
+@@ -48,7 +48,7 @@ class WPRCollector(Collector):
+                     break
+         if not res:
+             return None
+-        statics['res'] = sorted(res, key=lambda(_, ver): [int(item) for item in ver.split('.')], reverse=True)[0][0]
++        statics['res'] = sorted(res, key=lambda pair: [int(item) for item in pair[1].split('.')], reverse=True)[0][0]
+         return statics['res']
+ 
+     @staticmethod
+@@ -56,7 +56,7 @@ class WPRCollector(Collector):
+         wpr = WPRCollector.detect()
+         if not wpr:
+             return
+-        proc = subprocess.Popen('"%s" -profiles' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++        proc = subprocess.Popen('"%s" -profiles' % wpr, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+         (out, err) = proc.communicate()
+         if err:
+             return
+@@ -171,7 +171,7 @@ class GPUViewCollector(Collector):
+ 
+         (out, err) = self.execute('logman stop GPA_GPUVIEW -ets')
+         if err and complete:
+-            print err
++            print(err)
+ 
+         environ = os.environ.copy()
+         environ['TLOG'] = 'NORMAL'
+@@ -193,7 +193,7 @@ class GPUViewCollector(Collector):
+             cmd = '"%s" -merge Merged.etl IntelSEAPI.etl "%s"' % (xperf, os.path.basename(file))
+             (out, err) = Collector.execute(cmd, cwd=started)
+             if err and (os.path.basename(file) not in err):
+-                print err
++                print(err)
+             relog_etl(os.path.join(started, os.path.basename(file)), file)
+             shutil.rmtree(started)
+         else:
+--- a/runtool/decoders/Adreno.py
++++ b/runtool/decoders/Adreno.py
+@@ -24,7 +24,7 @@ class Adreno:
+         if not delta:
+             return
+         thread = self.gpu.thread(ctx, 'GPU %d' % ctx)
+-        for i in xrange(abs(delta)):
++        for i in range(abs(delta)):
+             if delta > 0:
+                 task = thread.task(str(self.task_counter), 'Adreno', overlapped=True).begin(timestamp + len(self.gpu_tasks) * 1000, self.task_counter)
+                 self.gpu_tasks.append(task)
+@@ -43,7 +43,7 @@ class Adreno:
+         state['queued'] = queued
+         if not delta:
+             return
+-        for i in xrange(abs(delta)):
++        for i in range(abs(delta)):
+             if delta > 0:
+                 self.cpu_tasks.append(
+                     self.callbacks.process(pid).thread(tid)
+@@ -151,7 +151,7 @@ class Adreno:
+         elif name in ['kgsl_mem_timestamp_queue', 'kgsl_mem_timestamp_free']:
+             pass
+         else:
+-            print name
++            print(name)
+ 
+     def finalize(self):
+         pass
+--- a/runtool/exporters/BestTraceFormat.py
++++ b/runtool/exporters/BestTraceFormat.py
+@@ -11,7 +11,7 @@ class BestTraceFormat(TaskCombiner):
+     def __init__(self, args, tree):
+         """Open the .btf file and write its header."""
+         TaskCombiner.__init__(self, args, tree)
+-        self.file = open(self.get_targets()[-1], "w+b")
++        self.file = open(self.get_targets()[-1], "w", encoding="utf-8")
+         self.file.write('#version 2.1.3\n')
+         self.file.write('#creator GDP-SEA\n')
+         self.file.write('#creationDate 2014-02-19T11:39:20Z\n')
+--- a/runtool/exporters/ChromeTracing.py
++++ b/runtool/exporters/ChromeTracing.py
+@@ -2,6 +2,7 @@ import os
+ import sea
+ import sys
+ import json
++import math
+ import codecs
+ import strings
+ import tempfile
+@@ -61,19 +62,20 @@ class GoogleTrace(TaskCombiner):
+                 elif trace.endswith(".perf"):
+                     self.handle_perf(trace)
+                 else:
+-                    print "Error: unsupported extension:", trace
++                    print("Error: unsupported extension:", trace)
+         self.start_new_trace()
+ 
+     def start_new_trace(self):
+         self.targets.append("%s-%d.json" % (self.args.output, self.trace_number))
+         self.trace_number += 1
+-        self.file = codecs.open(self.targets[-1], "wb+", 'utf-8')
++        # Binary stream with a UTF-8 writer: remove_last() uses byte offsets.
++        self.file = codecs.getwriter('utf-8')(open(self.targets[-1], 'wb+'))
+         self.file.write('{\n"traceEvents": [\n')
+ 
+-        for key, value in self.tree["threads"].iteritems():
++        for key, value in self.tree["threads"].items():
+             pid_tid = key.split(',')
+             self.file.write(
+-                '{"name": "thread_name", "ph":"M", "pid":%s, "tid":%s, "args": {"name":"%s(%s)"}},\n' % (pid_tid[0], pid_tid[1], value, pid_tid[1])
++                '{"name": "thread_name", "ph":"M", "pid":%s, "tid":%s, "args": {"name":%s}},\n' % (pid_tid[0], pid_tid[1], json.dumps("%s(%s)" % (value, pid_tid[1]), ensure_ascii=False))
+             )
+ 
+     def get_targets(self):
+@@ -82,10 +84,10 @@ class GoogleTrace(TaskCombiner):
+     @staticmethod
+     def read_ftrace_lines(trace, time_sync):
+         write_chrome_time_sync = True
+-        with open(trace) as file:
++        with open(trace, encoding="utf-8", errors="replace") as file:
+             count = 0
+             with Progress(os.path.getsize(trace), 50, "Loading ftrace") as progress:
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     if 'IntelSEAPI_Time_Sync' in line:
+                         parts = line.split()
+                         time_sync.append((float(parts[-4].strip(":")), int(parts[-1])))  # target (ftrace), source (nanosecs)
+@@ -101,7 +103,7 @@ class GoogleTrace(TaskCombiner):
+     def handle_ftrace(self, trace):
+         time_sync = []
+         self.targets.append(self.args.output + '.cut.ftrace')
+-        with open(self.targets[-1], 'w') as file:
++        with open(self.targets[-1], 'w', encoding='utf-8') as file:
+             for line in GoogleTrace.read_ftrace_lines(trace, time_sync):
+                 file.write(line)
+         sync = self.apply_time_sync(time_sync)
+@@ -197,7 +199,7 @@ class GoogleTrace(TaskCombiner):
+             source_scale_start = time_sync[index - 1][Source] + int(diff[Source] * 0.75)  # to keep the precision
+             target_scale_start = (time_sync[index - 1][Target] + (diff[Target] * 0.25)) * 1000000.  # multiplying by 1000000. to have time is microseconds (ftrace/target time was in seconds)
+ 
+-            print "Timelines correlation precision is +- %f us" % (diff[Target] / 2. * 1000000.)
++            print("Timelines correlation precision is +- %f us" % (diff[Target] / 2. * 1000000.))
+         else:
+             source_scale_start = time_sync[0][Source]
+             target_scale_start = time_sync[0][Target] * 1000000.  # multiplying by 1000000. to have time in microseconds (ftrace/target time was in seconds)
+@@ -209,23 +211,23 @@ class GoogleTrace(TaskCombiner):
+ 
+     def global_metadata(self, data):
+         if data['str'] == "__process__":  # this is the very first record in the trace
+-            if data.has_key('data'):
++            if ('data' in data):
+                 self.file.write(
+-                    '{"name": "process_name", "ph":"M", "pid":%d, "tid":%d, "args": {"name":"%s"}},\n' % (int(data['pid']), int(data['tid']), data['data'].replace("\\", "\\\\").encode('utf-8'))
++                    '{"name": "process_name", "ph":"M", "pid":%d, "tid":%d, "args": {"name":"%s"}},\n' % (int(data['pid']), int(data['tid']), json.dumps(data['data'], ensure_ascii=False)[1:-1])
+                 )
+-            if data.has_key('delta'):
++            if ('delta' in data):
+                 self.file.write(
+                     '{"name": "process_sort_index", "ph":"M", "pid":%d, "tid":%s, "args": {"sort_index":%d}},\n' % (data['pid'], data['tid'], data['delta'])
+                 )
+-            if data['tid'] >= 0 and not self.tree['threads'].has_key('%d,%d' % (data['pid'], data['tid'])):  # marking the main thread
++            if data['tid'] >= 0 and not ('%d,%d' % (data['pid'], data['tid']) in self.tree['threads']):  # marking the main thread
+                 self.file.write(
+                     '{"name": "thread_name", "ph":"M", "pid":%d, "tid":%s, "args": {"name":"%s"}},\n' % (data['pid'], data['tid'], "<main>")
+                 )
+         elif data['str'] == "__thread__":
+             self.file.write(
+-                '{"name": "thread_name", "ph":"M", "pid":%d, "tid":%d, "args": {"name":"%s"}},\n' % (int(data['pid']), int(data['tid']), data['data'].replace("\\", "\\\\").encode('utf-8'))
++                '{"name": "thread_name", "ph":"M", "pid":%d, "tid":%d, "args": {"name":"%s"}},\n' % (int(data['pid']), int(data['tid']), json.dumps(data['data'], ensure_ascii=False)[1:-1])
+             )
+-            if data.has_key('delta'):
++            if ('delta' in data):
+                 self.file.write(
+                     '{"name": "thread_sort_index", "ph":"M", "pid":%d, "tid":%s, "args": {"sort_index":%d}},\n' % (data['pid'], data['tid'], data['delta'])
+                 )
+@@ -235,27 +237,27 @@ class GoogleTrace(TaskCombiner):
+             return
+         items = sorted([head, tail], key=lambda item: item['time'])  # we can't draw lines in backward direction, so we sort them by time
+         if GT_FLOAT_TIME:
+-            template = '{"ph":"%s", "name": "relation", "pid":%d, "tid":%s, "ts":%.3f, "id":%s, "args":{"name": "%s"}, "cat":"%s"},\n'
++            template = '{"ph":"%s", "name": "relation", "pid":%d, "tid":%s, "ts":%.3f, "id":%s, "args":{"name": %s}, "cat":%s},\n'
+         else:
+-            template = '{"ph":"%s", "name": "relation", "pid":%d, "tid":%s, "ts":%d, "id":%s, "args":{"name": "%s"}, "cat":"%s"},\n'
+-        if not data.has_key('str'):
++            template = '{"ph":"%s", "name": "relation", "pid":%d, "tid":%s, "ts":%d, "id":%s, "args":{"name": %s}, "cat":%s},\n'
++        if not ('str' in data):
+             data['str'] = "unknown"
+-        self.file.write(template % ("s", items[0]['pid'], items[0]['tid'], self.convert_time(items[0]['time']), data['parent'], data['str'], data['domain']))
+-        self.file.write(template % ("f", items[1]['pid'], items[1]['tid'], self.convert_time(items[1]['time'] - 1), data['parent'], data['str'], data['domain']))
++        self.file.write(template % ("s", items[0]['pid'], items[0]['tid'], self.convert_time(items[0]['time']), data['parent'], json.dumps(data['str'], ensure_ascii=False), json.dumps(data['domain'], ensure_ascii=False)))
++        self.file.write(template % ("f", items[1]['pid'], items[1]['tid'], self.convert_time(items[1]['time'] - 1), data['parent'], json.dumps(data['str'], ensure_ascii=False), json.dumps(data['domain'], ensure_ascii=False)))
+ 
+     def format_value(self, arg):  # this function must add quotes if value is string, and not number/float, do this recursively for dictionary
+         if type(arg) == type({}):
+-            return "{" + ", ".join(['"%s":%s' % (key, self.format_value(value)) for key, value in arg.iteritems()]) + "}"
++            return "{" + ", ".join(['%s:%s' % (json.dumps(str(key), ensure_ascii=False), self.format_value(value)) for key, value in arg.items()]) + "}"
+         try:
+             val = float(arg)
+-            if float('inf') != val:
++            if math.isfinite(val):
+                 if val.is_integer():
+                     return int(val)
+                 else:
+                     return val
+         except:
+             pass
+-        return '"%s"' % unicode(arg).encode('ascii', 'ignore').strip().replace("\\", "\\\\").replace('"', '\\"').replace('\n', '\\n')
++        return json.dumps(str(arg).strip(), ensure_ascii=False)
+ 
+     Phase = {'task': 'X', 'counter': 'C', 'marker': 'i', 'object_new': 'N', 'object_snapshot': 'O', 'object_delete': 'D', 'frame': 'X'}
+ 
+@@ -264,9 +266,9 @@ class GoogleTrace(TaskCombiner):
+             if self.last_task == (type, begin, end):
+                 return
+             self.last_task = (type, begin, end)
+-        assert (GoogleTrace.Phase.has_key(type))
++        assert ((type in GoogleTrace.Phase))
+         if begin['type'] == 7:  # frame_begin
+-            begin['id'] = begin['tid'] if begin.has_key('tid') else 0  # Async events are groupped by cat & id
++            begin['id'] = begin['tid'] if ('tid' in begin) else 0  # Async events are groupped by cat & id
+             res = self.format_task('b', 'frame', begin, {})
+             res += [',\n']
+             end_begin = begin.copy()
+@@ -285,7 +287,7 @@ class GoogleTrace(TaskCombiner):
+                 json.loads(res)
+             except Exception as exc:
+                 import traceback
+-                print "\n" + exc.message + ":\n" + res + "\n"
++                print("\n" + str(exc) + ":\n" + res + "\n")
+                 traceback.print_stack()
+             res += ',\n'
+         else:
+@@ -333,7 +335,7 @@ class GoogleTrace(TaskCombiner):
+         res = []
+         res.append('{"ph":"%s"' % (phase))
+         res.append(', "pid":%(pid)d' % begin)
+-        if begin.has_key('tid'):
++        if ('tid' in begin):
+             res.append(', "tid":%(tid)d' % begin)
+         if GT_FLOAT_TIME:
+             res.append(', "ts":%.3f' % (self.convert_time(begin['time'])))
+@@ -370,8 +372,8 @@ class GoogleTrace(TaskCombiner):
+                 name = name.rstrip(":")
+ 
+         assert (name or "object_" in type)
+-        res.append(', "name":"%s"' % name)
+-        res.append(', "cat":"%s"' % (begin['domain']))
++        res.append(', "name":%s' % json.dumps(name, ensure_ascii=False))
++        res.append(', "cat":%s' % json.dumps(begin['domain'], ensure_ascii=False))
+ 
+         if 'id' in begin:
+             res.append(', "id":%s' % (begin['id']))
+@@ -397,7 +399,7 @@ class GoogleTrace(TaskCombiner):
+             total = 0
+             breakdown = {}
+             children = 0
+-            for size, values in begin['memory'].iteritems():
++            for size, values in begin['memory'].items():
+                 if size is None:  # special case for children attribution
+                     children = values
+                 else:
+@@ -416,8 +418,8 @@ class GoogleTrace(TaskCombiner):
+ 
+     def handle_leftovers(self):
+         TaskCombiner.handle_leftovers(self)
+-        for counters in self.counters.itervalues():  # workaround: google trace forgets counter last value
+-            for counter in counters.itervalues():
++        for counters in self.counters.values():  # workaround: google trace forgets counter last value
++            for counter in counters.values():
+                 counter['time'] += 1  # so, we repeat it on the end of the trace
+                 self.complete_task("counter", counter, counter)
+ 
+@@ -429,7 +431,7 @@ class GoogleTrace(TaskCombiner):
+         if self.samples and not intermediate:
+             self.remove_last(2)
+             self.file.write('], "stackFrames": {\n')
+-            for id, frame in self.frames.iteritems():
++            for id, frame in self.frames.items():
+                 self.file.write('"%s": %s,\n' % (id, json.dumps(frame)))
+             if self.frames:  # deleting last two symbols from the file as we can't leave comma at the end due to json restrictions
+                 self.remove_last(2)
+@@ -463,9 +465,9 @@ class GoogleTrace(TaskCombiner):
+             ftrace.sort()  # name defines sorting
+             merged = os.path.join(os.path.dirname(ftrace[0]), 'merged.ftrace')
+             trace_event_clock_sync = False
+-            with open(merged, 'w') as output_file:
++            with open(merged, 'w', encoding='utf-8') as output_file:
+                 for file_name in ftrace:
+-                    with open(file_name) as input_file:
++                    with open(file_name, encoding="utf-8", errors="replace") as input_file:
+                         for line in input_file:
+                             if 'trace_event_clock_sync' in line:
+                                 if trace_event_clock_sync:
+@@ -495,11 +497,11 @@ class GoogleTrace(TaskCombiner):
+         sys.path.append(catapult_path)
+         from tracing_build import trace2html
+         import codecs
+-        with codecs.open(output + '.html', 'w', 'utf-8') as new_file:
++        with open(output + '.html', 'w', encoding='utf-8') as new_file:
+             def WriteHTMLForTracesToFile(trace_filenames, output_file, config_name=None):
+                 trace_data_list = []
+                 for filename in trace_filenames:
+-                    with open(filename, 'r') as f:
++                    with open(filename, 'r', encoding="utf-8", errors="replace") as f:
+                         trace_data = f.read()
+                         try:
+                             trace_data = json.loads(trace_data)
+--- a/runtool/exporters/DGML.py
++++ b/runtool/exporters/DGML.py
+@@ -1,4 +1,4 @@
+-import cgi
++import html
+ 
+ from sea_runtool import GraphCombiner, to_hex, format_time
+ 
+@@ -6,7 +6,7 @@ from sea_runtool import GraphCombiner, to_hex, format_time
+ class DGML(GraphCombiner):
+     def __init__(self, args, tree):
+         GraphCombiner.__init__(self, args, tree)
+-        self.file = open(self.get_targets()[-1], "w+b")
++        self.file = open(self.get_targets()[-1], "w", encoding="utf-8")
+         self.file.write("""<?xml version='1.0' encoding='utf-8'?>\n<DirectedGraph xmlns="http://schemas.microsoft.com/vs/2009/dgml">""")
+ 
+     def get_targets(self):
+@@ -14,45 +14,45 @@ class DGML(GraphCombiner):
+ 
+     def finish(self):
+         self.file.write('<Nodes>\n')
+-        for domain, data in self.per_domain.iteritems():
++        for domain, data in self.per_domain.items():
+             # counters
+-            for counter_name, counter_data in data['counters'].iteritems():
++            for counter_name, counter_data in data['counters'].items():
+                 id = self.make_id(domain, counter_name)
+-                self.file.write('<Node Id="%s" Label="%s" Min="%g" Max="%g" Avg="%g" Category="CodeSchema_Type"/>\n' % (id, cgi.escape(counter_name), min(counter_data), max(counter_data), sum(counter_data) / len(counter_data)))
++                self.file.write('<Node Id="%s" Label="%s" Min="%g" Max="%g" Avg="%g" Category="CodeSchema_Type"/>\n' % (id, html.escape(counter_name), min(counter_data), max(counter_data), sum(counter_data) / len(counter_data)))
+             # tasks
+-            for task_name, task_data in data['tasks'].iteritems():
++            for task_name, task_data in data['tasks'].items():
+                 id = self.make_id(domain, task_name)
+                 time = task_data['time']
+                 self.file.write('<Node Id="%s" Category="CodeSchema_Method" Label="%s" Min="%s" Max="%s" Avg="%s" Count="%d" Src="%s"/>\n' % (
+-                        id, cgi.escape(task_name),
++                        id, html.escape(task_name),
+                         format_time(min(time)), format_time(max(time)), format_time(sum(time) / len(time)), len(time),
+-                        task_data['src'].replace('\\', '/') if task_data.has_key('src') else ""
++                        task_data['src'].replace('\\', '/') if ('src' in task_data) else ""
+                     )
+                 )
+-            self.file.write('<Node Id="%s" Label="%s" Category="CodeSchema_Namespace" Group="Expanded"/>\n' % (self.make_id("domain", domain), cgi.escape(domain)))
++            self.file.write('<Node Id="%s" Label="%s" Category="CodeSchema_Namespace" Group="Expanded"/>\n' % (self.make_id("domain", domain), html.escape(domain)))
+         # threads
+         thread_names = self.tree['threads']
+         for tid in self.threads:
+             tid_str, tid_hex = str(tid), (to_hex(tid) if tid is not None else "None")
+             id = self.make_id("threads", tid_str)
+-            thread_name = thread_names[tid_str] if thread_names.has_key(tid_str) else ""
+-            self.file.write('<Node Id="%s" Label="%s(%s)"/>\n' % (id, cgi.escape(thread_name), tid_hex))
++            thread_name = thread_names[tid_str] if (tid_str in thread_names) else ""
++            self.file.write('<Node Id="%s" Label="%s(%s)"/>\n' % (id, html.escape(thread_name), tid_hex))
+ 
+         self.file.write('</Nodes>\n')
+         self.file.write('<Links>\n')
+ 
+         # relations
+-        for relation in self.relations.itervalues():
+-            if not relation.has_key('color'):
++        for relation in self.relations.values():
++            if not ('color' in relation):
+                 relation['color'] = 'black'
+             self.file.write('<Link Source="{from}" Target="{to}" Category="CodeSchema_Calls"/>\n'.format(**relation))
+ 
+-        for domain, data in self.per_domain.iteritems():
++        for domain, data in self.per_domain.items():
+             # counters
+-            for counter_name, counter_data in data['counters'].iteritems():
++            for counter_name, counter_data in data['counters'].items():
+                 self.file.write('<Link Source="%s" Target="%s" Category="Contains"/>\n' % (self.make_id("domain", domain), self.make_id(domain, counter_name)))
+             # tasks
+-            for task_name, task_data in data['tasks'].iteritems():
++            for task_name, task_data in data['tasks'].items():
+                 self.file.write('<Link Source="%s" Target="%s" Category="Contains"/>\n' % (self.make_id("domain", domain), self.make_id(domain, task_name)))
+ 
+         self.file.write('</Links>\n')
+@@ -62,18 +62,18 @@ class DGML(GraphCombiner):
+ 
+     @staticmethod
+     def join_traces(traces, output, args):
+-        with open(output + ".dgml", 'wb') as outfile:
++        with open(output + ".dgml", 'w', encoding='utf-8') as outfile:
+             outfile.write("""<?xml version='1.0' encoding='utf-8'?>\n<DirectedGraph xmlns="http://schemas.microsoft.com/vs/2009/dgml">""")
+             outfile.write('<Nodes>\n')
+             for file in traces:
+-                with open(file, 'rb') as infile:
++                with open(file, 'r', encoding='utf-8') as infile:
+                     for line in infile:
+                         if line.startswith("<Node "):
+                             outfile.write(line)
+             outfile.write('</Nodes>\n')
+             outfile.write('<Links>\n')
+             for file in traces:
+-                with open(file, 'rb') as infile:
++                with open(file, 'r', encoding='utf-8') as infile:
+                     for line in infile:
+                         if line.startswith("<Link "):
+                             outfile.write(line)
+--- a/runtool/exporters/GraphViz.py
++++ b/runtool/exporters/GraphViz.py
+@@ -1,11 +1,11 @@
+-import cgi
++import html
+ from sea_runtool import GraphCombiner, to_hex, format_time
+ 
+ 
+ class GraphViz(GraphCombiner):
+     def __init__(self, args, tree):
+         GraphCombiner.__init__(self, args, tree)
+-        self.file = open(self.get_targets()[-1], "w+b")
++        self.file = open(self.get_targets()[-1], "w", encoding="utf-8")
+         self.file.write("digraph G{\nedge [labeldistance=0];\nnode [shape=record];\n")
+ 
+     def get_targets(self):
+@@ -14,23 +14,23 @@ class GraphViz(GraphCombiner):
+     def finish(self):
+         cluster_index = 0
+         clusters = {}
+-        for domain, data in self.per_domain.iteritems():
++        for domain, data in self.per_domain.items():
+             cluster = clusters.setdefault(cluster_index, [])
+             cluster.append('subgraph cluster_%d {\nlabel = "%s";' % (cluster_index, domain))
+             # counters
+-            for counter_name, counter_data in data['counters'].iteritems():
++            for counter_name, counter_data in data['counters'].items():
+                 id = self.make_id(domain, counter_name)
+-                self.file.write('%s [label="{COUNTER: %s|min=%g|max=%g|avg=%g}"];\n' % (id, cgi.escape(counter_name), min(counter_data), max(counter_data), sum(counter_data) / len(counter_data)))
++                self.file.write('%s [label="{COUNTER: %s|min=%g|max=%g|avg=%g}"];\n' % (id, html.escape(counter_name), min(counter_data), max(counter_data), sum(counter_data) / len(counter_data)))
+                 cluster.append("%s;" % (id))
+             # tasks
+-            for task_name, task_data in data['tasks'].iteritems():
++            for task_name, task_data in data['tasks'].items():
+                 id = self.make_id(domain, task_name)
+                 time = task_data['time']
+                 self.file.write(
+                     '%s [label="{TASK: %s|min=%s|max=%s|avg=%s|count=%d%s}"];\n' % (
+                         id,
+-                        cgi.escape(task_name), format_time(min(time)), format_time(max(time)), format_time(sum(time) / len(time)), len(time),
+-                        (("|%s" % task_data['src'].replace('\\', '/')) if task_data.has_key('src') else "")
++                        html.escape(task_name), format_time(min(time)), format_time(max(time)), format_time(sum(time) / len(time)), len(time),
++                        (("|%s" % task_data['src'].replace('\\', '/')) if ('src' in task_data) else "")
+                     )
+                 )
+                 cluster.append("%s;" % id)
+@@ -41,17 +41,17 @@ class GraphViz(GraphCombiner):
+         for tid in self.threads:
+             tid_str, tid_hex = str(tid), (to_hex(tid) if tid is not None else "None")
+             id = self.make_id("threads", tid_str)
+-            thread_name = thread_names[tid_str] if thread_names.has_key(tid_str) else ""
+-            self.file.write('%s [label="{THREAD: %s|%s}" color=gray fontcolor=gray];\n' % (id, tid_hex, cgi.escape(thread_name)))
++            thread_name = thread_names[tid_str] if (tid_str in thread_names) else ""
++            self.file.write('%s [label="{THREAD: %s|%s}" color=gray fontcolor=gray];\n' % (id, tid_hex, html.escape(thread_name)))
+ 
+         # clusters
+-        for _, cluster in clusters.iteritems():
++        for _, cluster in clusters.items():
+             for line in cluster:
+                 self.file.write(line + "\n")
+             self.file.write("}\n")
+         # relations
+-        for relation in self.relations.itervalues():
+-            if not relation.has_key('color'):
++        for relation in self.relations.values():
++            if not ('color' in relation):
+                 relation['color'] = 'black'
+             self.file.write('edge [label="{label}" color={color} fontcolor={color}];\n{from}->{to};\n'.format(**relation))
+ 
+@@ -60,14 +60,14 @@ class GraphViz(GraphCombiner):
+ 
+     @staticmethod
+     def join_traces(traces, output, args):
+-        with open(output + ".gv", 'wb') as outfile:
++        with open(output + ".gv", 'w', encoding='utf-8') as outfile:
+             outfile.write("digraph G{\n")
+             index = 0
+             for file in traces:
+                 if not file.endswith('.gv'):
+                     continue
+                 index += 1
+-                with open(file, 'rb') as infile:
++                with open(file, 'r', encoding='utf-8') as infile:
+                     lines = infile.readlines()
+                     del lines[0]  # first line is digraph G{
+                     del lines[-1]  # last line is } #digraph G
+--- a/runtool/exporters/QtCreatorProfiler.py
++++ b/runtool/exporters/QtCreatorProfiler.py
+@@ -1,4 +1,4 @@
+-import cgi
++import html
+ from sea_runtool import TaskCombiner, get_name, to_hex
+ 
+ #https://github.com/danimo/qt-creator/blob/master/src/plugins/qmlprofiler/qmlprofilertracefile.cpp
+@@ -8,7 +8,7 @@ class QTProfiler(TaskCombiner):
+     def __init__(self, args, tree):
+         TaskCombiner.__init__(self, args, tree)
+         self.file_name = self.args.output + ".qtd"
+-        self.file = open(self.file_name, "w")
++        self.file = open(self.file_name, "w", encoding="utf-8")
+         self.notes = []
+         self.start_time = None
+         self.end_time = None
+@@ -39,7 +39,7 @@ class QTProfiler(TaskCombiner):
+         name = get_name(begin)
+ 
+         details = (type + ":") if type != 'task' else ""
+-        if begin.has_key('parent'):
++        if ('parent' in begin):
+             details += to_hex(begin['parent']) + "->"
+         details += name
+ 
+@@ -51,15 +51,15 @@ class QTProfiler(TaskCombiner):
+             kind = 'Javascript'
+ 
+         record = (
+-            begin['__file__'].replace("\\", "/") if begin.has_key('__file__') else "",
+-            begin['__line__'] if begin.has_key('__line__') else "0",
++            begin['__file__'].replace("\\", "/") if ('__file__' in begin) else "",
++            begin['__line__'] if ('__line__' in begin) else "0",
+             kind,
+             "%s | %s" % (details, begin['domain']),
+             name
+         )
+-        record = tuple([cgi.escape(item) for item in record])
++        record = tuple([html.escape(str(item)) for item in record])
+ 
+-        if self.event_map.has_key(record):
++        if (record in self.event_map):
+             index = self.event_map[record]
+         else:
+             index = len(self.events)
+@@ -71,9 +71,9 @@ class QTProfiler(TaskCombiner):
+         args = {}
+         if type == "counter":
+             args['value'] = begin['delta']
+-        if begin.has_key('args'):
++        if ('args' in begin):
+             args = begin['args']
+-            if end.has_key('args'):
++            if ('args' in end):
+                 args.update(end['args'])
+         if args:
+             self.notes.append((start_time, dur, index, args))
+@@ -83,35 +83,35 @@ class QTProfiler(TaskCombiner):
+ 
+     def write_header(self):
+         # at this moment print is redirected to output file
+-        print '<?xml version="1.0" encoding="UTF-8"?>'
+-        print '<trace version="1.02" traceStart="%d" traceEnd="%d">' % (self.start_time, self.end_time)
+-        print '<eventData totalTime="%d">' % (self.end_time - self.start_time)
++        print('<?xml version="1.0" encoding="UTF-8"?>')
++        print('<trace version="1.02" traceStart="%d" traceEnd="%d">' % (self.start_time, self.end_time))
++        print('<eventData totalTime="%d">' % (self.end_time - self.start_time))
+         counter = 0
+         for event in self.events:
+-            print '<event index="%d"><filename>%s</filename><line>%s</line><type>%s</type><details>%s</details><displayname>%s</displayname></event>' \
+-                  % (counter, event[0], event[1], event[2], event[3], event[4])
++            print('<event index="%d"><filename>%s</filename><line>%s</line><type>%s</type><details>%s</details><displayname>%s</displayname></event>' \
++                  % (counter, event[0], event[1], event[2], event[3], event[4]))
+             counter += 1
+-        print '</eventData><profilerDataModel>'
++        print('</eventData><profilerDataModel>')
+ 
+     def write_footer(self, file):
+         file.write('</profilerDataModel><noteData>\n')
+         for note in self.notes:
+-            args = "\n".join([str(key) + " = " + str(val).replace("{","").replace("}","") for key, val in note[3].iteritems()])
+-            file.write('<note startTime="%d" duration="%d" eventIndex="%d">%s</note>\n' % (note[0], note[1], note[2], cgi.escape(args)))
++            args = "\n".join([str(key) + " = " + str(val).replace("{","").replace("}","") for key, val in note[3].items()])
++            file.write('<note startTime="%d" duration="%d" eventIndex="%d">%s</note>\n' % (note[0], note[1], note[2], html.escape(args)))
+         file.write('</noteData><v8profile totalTime="0"/></trace>\n')
+ 
+     def finish(self):
+         import fileinput
+         self.file.close()
+-        fi = fileinput.input(self.file_name, inplace=1)
++        fi = fileinput.input(self.file_name, inplace=True, encoding="utf-8")
+         wrote_header = False
+         for line in fi:
+             if fi.isfirstline():
+                 self.write_header()
+                 wrote_header = True
+-            print line,
++            print(line, end="")
+         if wrote_header:
+-            with open(self.file_name, "a") as file:
++            with open(self.file_name, "a", encoding="utf-8") as file:
+                 self.write_footer(file)
+         else:
+             self.file_name = None
+@@ -120,40 +120,40 @@ class QTProfiler(TaskCombiner):
+     def join_traces(traces, output, args):  # TODO: implement progress
+         import xml.dom.minidom as minidom
+         output += ".qtd"
+-        with open(output, "w") as file:  # FIXME: doesn't work on huge traces, consider using "iterparse" approach
+-            print >> file, '<?xml version="1.0" encoding="UTF-8"?>'
++        with open(output, "w", encoding="utf-8") as file:  # FIXME: doesn't work on huge traces, consider using "iterparse" approach
++            print('<?xml version="1.0" encoding="UTF-8"?>', file=file)
+             traces = [minidom.parse(trace) for trace in traces]  # parse all traces right away
+             traceStarts = sorted([int(dom.documentElement.attributes['traceStart'].nodeValue) for dom in traces]) #earliest start time
+             traceEnds = sorted([int(dom.documentElement.attributes['traceEnd'].nodeValue) for dom in traces], reverse=True)#latest end time
+-            print >> file, '<trace version="1.02" traceStart="%d" traceEnd="%d">' % (traceStarts[0], traceEnds[0])
+-            print >> file, '<eventData totalTime="%d">' % (traceEnds[0] - traceStarts[0])
++            print('<trace version="1.02" traceStart="%d" traceEnd="%d">' % (traceStarts[0], traceEnds[0]), file=file)
++            print('<eventData totalTime="%d">' % (traceEnds[0] - traceStarts[0]), file=file)
+             event_count = []  # accumulate event count to map indices
+             for dom in traces:  # first we go by events
+                 events = dom.getElementsByTagName('eventData')[0].getElementsByTagName('event')
+                 for event in events:  # and correct each event index, adding count of events in previous files
+                     index = int(event.attributes['index'].nodeValue) + sum(event_count)
+                     event.setAttribute('index', str(index))
+-                    print >> file, event.toxml()
++                    print(event.toxml(), file=file)
+                 event_count.append(len(events))  # for next traces to adjust index start
+-            print >> file, '</eventData><profilerDataModel>'
++            print('</eventData><profilerDataModel>', file=file)
+             index = 0
+             for dom in traces:
+                 ranges = dom.getElementsByTagName('profilerDataModel')[0].getElementsByTagName('range')
+                 for range in ranges:
+                     eventIndex = int(range.attributes['eventIndex'].nodeValue) + sum(event_count[:index])
+                     range.setAttribute('eventIndex', str(eventIndex))
+-                    print >> file, range.toxml()
++                    print(range.toxml(), file=file)
+                 index += 1
+-            print >> file, '</profilerDataModel><noteData>'
++            print('</profilerDataModel><noteData>', file=file)
+             index = 0
+             for dom in traces:
+                 notes = dom.getElementsByTagName('noteData')[0].getElementsByTagName('note')
+                 for note in notes:
+                     eventIndex = int(note.attributes['eventIndex'].nodeValue) + sum(event_count[:index])
+                     note.setAttribute('eventIndex', str(eventIndex))
+-                    print >> file, note.toxml()
++                    print(note.toxml(), file=file)
+                 index += 1
+-            print >> file, '</noteData><v8profile totalTime="0"/></trace>'
++            print('</noteData><v8profile totalTime="0"/></trace>', file=file)
+         return output
+ 
+ EXPORTER_DESCRIPTORS = [{
+--- a/runtool/exporters/Stat.py
++++ b/runtool/exporters/Stat.py
+@@ -1,21 +1,23 @@
+-import cgi
++import html
++import os
++import shutil
+ from sea_runtool import GraphCombiner
+ 
+ class Stat(GraphCombiner):
+     def __init__(self, args, tree):
+         GraphCombiner.__init__(self, args, tree)
+-        self.file = open(self.get_targets()[-1], "w+b")
++        self.file = open(self.get_targets()[-1], "w", encoding="utf-8")
+         self.file.write("domain,name,min,max,avg,count\n")
+ 
+     def get_targets(self):
+         return [self.args.output + ".csv"]
+ 
+     def finish(self):
+-        for domain, data in self.per_domain.iteritems():
+-            for task_name, task_data in data['tasks'].iteritems():
++        for domain, data in self.per_domain.items():
++            for task_name, task_data in data['tasks'].items():
+                 time = task_data['time']
+                 self.file.write('%s,%s,%s,%s,%s,%d\n' % (
+-                        cgi.escape(domain), cgi.escape(task_name),
++                        html.escape(domain), html.escape(task_name),
+                         min(time), max(time), sum(time) / len(time), len(time)
+                     )
+                 )
+@@ -26,7 +28,7 @@ class Stat(GraphCombiner):
+         sorting = []
+         for trace in traces:
+             sorting.append((os.path.getsize(trace), trace))
+-        sorting.sort(key=lambda (size, trace): size, reverse=True)
++        sorting.sort(key=lambda pair: pair[0], reverse=True)
+         shutil.copyfile(sorting[0][1], output + ".csv")
+         return output + ".csv"
+ 
+--- a/runtool/exporters/memory.py
++++ b/runtool/exporters/memory.py
+@@ -59,7 +59,7 @@ class Memory(TaskCombiner):
+             end_data['time'] = offset + length
+             end_data['type'] = 1
+             gt.complete_task('task', call_data, end_data)
+-            for pair, child in node['children'].iteritems():
++            for pair, child in node['children'].items():
+                 offset += export_node(pair[1], child, offset)
+             return length
+         export_node('global scope', self.mem_stat, 0)
+@@ -73,16 +73,16 @@ class Memory(TaskCombiner):
+         if type != 'task' or 'memory' not in begin:
+             return
+         score = self.mem.setdefault(begin['str'], {'self': 0, 'children': 0})
+-        for size, values in begin['memory'].iteritems():
++        for size, values in begin['memory'].items():
+             if size is None:  # special case for children attribution
+                 score['children'] += values
+             else:
+                 score['self'] += size * sum(values)
+ 
+     def finish(self):
+-        with open(self.get_targets()[0], "w+b") as file:
++        with open(self.get_targets()[0], "w", encoding="utf-8") as file:
+             file.write('name,self,children\n')
+-            for key, value in self.mem.iteritems():
++            for key, value in self.mem.items():
+                 file.write('%s,%f,%f\n' % (key, value['self'], value['children']))
+         if self.mem_stat:
+             self.export_mem_stat()
+--- a/runtool/importers/etw.py
++++ b/runtool/importers/etw.py
+@@ -35,33 +35,33 @@ class ETWXML:
+                         yield elem
+                         elem.clear()
+                     level -= 1
+-        except ET.ParseError, exc:
+-            print "\nError: Bad XML file: %s\n", file
+-            print exc.message
++        except ET.ParseError as exc:
++            print("\nError: Bad XML file: %s\n", file)
++            print(str(exc))
+ 
+     def as_dict(self, elem):
+-        return dict((self.tag_name(child.tag), child) for child in elem.getchildren())
++        return dict((self.tag_name(child.tag), child) for child in list(elem))
+ 
+     def parse_system(self, system):
+         res = {}
+         system = self.as_dict(system)
+         if not system:
+             return res
+-        if system.has_key('TimeCreated'):
++        if ('TimeCreated' in system):
+             time_created = system['TimeCreated']
+             res['time'] = time_created.attrib['RawTime']
+-        if system.has_key('Task'):
++        if ('Task' in system):
+             task = system['Task']
+             res['Task'] = task.text
+-        if system.has_key('EventID'):
++        if ('EventID' in system):
+             EventID = system['EventID']
+             res['EventID'] = EventID.text
+-        if system.has_key('Opcode'):
++        if ('Opcode' in system):
+             Opcode = system['Opcode']
+             res['Opcode'] = Opcode.text
+         provider = system['Provider']
+-        execution = system['Execution'] if system.has_key('Execution') else None
+-        res['provider'] = provider.attrib['Name'] if provider.attrib.has_key('Name') else provider.attrib['Guid'] if provider.attrib.has_key('Guid') else None
++        execution = system['Execution'] if ('Execution' in system) else None
++        res['provider'] = provider.attrib['Name'] if ('Name' in provider.attrib) else provider.attrib['Guid'] if ('Guid' in provider.attrib) else None
+         if execution != None:
+             res['pid'] = execution.attrib['ProcessID']
+             res['tid'] = execution.attrib['ThreadID']
+@@ -70,7 +70,7 @@ class ETWXML:
+ 
+     def parse_event_data(self, data):
+         res = {}
+-        for child in data.getchildren():
++        for child in list(data):
+             if 'ComplexData' == self.tag_name(child.tag):
+                 res[child.attrib['Name']] = self.parse_event_data(child)
+             else:
+@@ -80,7 +80,7 @@ class ETWXML:
+     def parse_rendering_info(self, info):
+         res = {}
+         info = self.as_dict(info)
+-        for key, data in info.iteritems():
++        for key, data in info.items():
+             res[key] = data.text.strip() if data.text else ""
+         return res
+ 
+@@ -93,8 +93,8 @@ class ETWXML:
+             system = self.parse_system(children['System'])
+             if not system:
+                 continue
+-            if system['provider'] in self.providers or system['provider'].upper() in self.providers:
+-                if children.has_key('BinaryEventData'):
++            if system['provider'] in self.providers or (system['provider'] and system['provider'].upper() in self.providers):
++                if ('BinaryEventData' in children):
+                     self.callback(system, children['BinaryEventData'].text, self.as_dict(children['ExtendedTracingInfo'])['EventGuid'].text)
+                 else:
+                     data = None
+@@ -130,14 +130,14 @@ class STDSRCReader:
+         def receive(self, time, args):
+             system = self.parse_system(time, args)
+             system['EventName'] = system['Task']
+-            data = dict((key, val) for (key, val) in args.iteritems() if key and not key.startswith('hdr:'))
++            data = dict((key, val) for (key, val) in args.items() if key and not key.startswith('hdr:'))
+             if not data and 'hdr:EventMessage' in args and args['hdr:EventMessage']:
+                 text = args['hdr:EventMessage'] + '=' * (-len(args['hdr:EventMessage']) % 4)  # padding with '='s
+                 try:
+                     data = base64.b64decode(text).decode('UTF-16').strip(chr(0))
+                 except:
+                     if sys.gettrace():
+-                        print "Failed to decode:", text
++                        print("Failed to decode:", text)
+             self.reader.on_event(system, data, system)
+ 
+     def __init__(self, args, on_event, providers):
+@@ -189,12 +189,12 @@ def volume_to_drive(path, drives={}):
+         from ctypes.wintypes import create_unicode_buffer
+         buffer = create_unicode_buffer(1024)
+         for letter in range(ord('a'), ord('z') + 1):
+-            drive = unicode(chr(letter) + ':').upper()
++            drive = str(chr(letter) + ':').upper()
+             if not ctypes.windll.kernel32.QueryDosDeviceW(drive, buffer, 1024):
+                 continue
+             drives[buffer.value] = drive
+         drives[r'\SystemRoot'] = os.path.expandvars('%systemroot%')
+-    for (volume, drive) in drives.iteritems():
++    for (volume, drive) in drives.items():
+         path = path.replace(volume, drive)
+     assert ('systemroot' not in path.lower())
+     return path
+@@ -219,7 +219,7 @@ class GPUQueue:
+                 to_remove = []
+                 del packets[id]  # the task has ended, removing it from the pipeline
+                 time_shift = 0
+-                for begin_data in sorted(packets.itervalues(), key=lambda data: data['realtime']):  # finish all and start again to form melting task queue
++                for begin_data in sorted(packets.values(), key=lambda data: data['realtime']):  # finish all and start again to form melting task queue
+                     time_shift += 1  # making sure the order of tasks on timeline, probably has to be done in Chrome code rather
+                     end_data = begin_data.copy()  # the end of previous part of task is also here
+                     end_data['time'] = call_data['time'] - time_shift  # new begin for every task is here
+@@ -284,7 +284,7 @@ class ETWXMLHandler(GPUQueue):
+         """
+ 
+     def convert_time(self, time):
+-        return 1000000000 * (parse_int(time) if isinstance(time, basestring) else time) / self.PerfFreq
++        return 1000000000 * (parse_int(time) if isinstance(time, str) else time) // self.PerfFreq
+ 
+     def MapReasonToState(self, state, wait_reason):
+         if wait_reason in [5, 12]:  # Suspended, WrSuspended
+@@ -354,9 +354,9 @@ class ETWXMLHandler(GPUQueue):
+         """
+ 
+     def get_process_name_by_tid(self, tid):
+-        if self.thread_pids.has_key(tid):
++        if (tid in self.thread_pids):
+             pid = self.thread_pids[tid]
+-            if self.process_names.has_key(pid):
++            if (pid in self.process_names):
+                 name = self.process_names[pid]['name']
+             else:
+                 name = "PID:%d" % parse_int(pid)
+@@ -377,22 +377,22 @@ class ETWXMLHandler(GPUQueue):
+                 self.PerfFreq = int(data['PerfFreq'])
+         elif info['EventName'] == 'DiskIo':
+             if info['Opcode'] in ['FileDelete', 'FileRundown']:
+-                if self.files.has_key(data['FileObject']):
++                if (data['FileObject'] in self.files):
+                     file = self.files[data['FileObject']]
+-                    if file.has_key('pid'):
++                    if ('pid' in file):
+                         call_data = {'tid': file['tid'], 'pid': file['pid'], 'domain': 'MSNT_SystemTrace', 'time': self.convert_time(system['time']), 'str': file['name'], 'type':11, 'id': parse_int(data['FileObject'])}
+                         self.callbacks.on_event("object_delete", call_data)
+                     del self.files[data['FileObject']]
+             elif info['Opcode'] in ['Read', 'Write', 'HardFault', 'FlushBuffers', 'WriteInit', 'ReadInit', 'FlushInit']:
+-                tid = int(data['IssuingThreadId']) if data.has_key('IssuingThreadId') else parse_int(data['TThreadId']) if data.has_key('TThreadId') else None
++                tid = int(data['IssuingThreadId']) if ('IssuingThreadId' in data) else parse_int(data['TThreadId']) if ('TThreadId' in data) else None
+                 if tid == None:
+                     return
+-                if not data.has_key('FileObject'):
+-                    if self.irps.has_key(data['Irp']):
++                if not ('FileObject' in data):
++                    if (data['Irp'] in self.irps):
+                         data['FileObject'] = self.irps[data['Irp']]
+                     else:
+                         return
+-                if self.files.has_key(data['FileObject']) and self.thread_pids.has_key(tid):
++                if (data['FileObject'] in self.files) and (tid in self.thread_pids):
+                     file = self.files[data['FileObject']]
+                     pid = parse_int(self.thread_pids[tid])
+                     call_data = {'tid': tid, 'pid': pid, 'domain': 'MSNT_SystemTrace', 'time': self.convert_time(system['time']), 'str': file['name'], 'type': 10, 'id': parse_int(data['FileObject'])}
+@@ -404,13 +404,13 @@ class ETWXMLHandler(GPUQueue):
+                         creation['time'] = file['creation']
+                         self.callbacks.on_event("object_new", creation)
+                         file['creation'] = None
+-                    if data.has_key('Irp'):
++                    if ('Irp' in data):
+                         self.irps[data['Irp']] = data['FileObject']
+                     data['OPERATION'] = info['Opcode']
+                     call_data['args'] = {'snapshot': data}
+                     self.callbacks.on_event("object_snapshot", call_data)
+             else:
+-                print info['Opcode']
++                print(info['Opcode'])
+         elif info['EventName'] == 'FileIo':
+             if info['Opcode'] == 'FileCreate':
+                 file_name = self.handle_file_name(data['FileName'])
+@@ -423,13 +423,13 @@ class ETWXMLHandler(GPUQueue):
+                     call_data = {'tid': int(system['tid']), 'pid': int(system['pid']), 'domain': 'MSNT_SystemTrace', 'time': self.convert_time(system['time']), 'str': file_name, 'type': 9, 'id': parse_int(data['FileObject'])}
+                     self.callbacks.on_event("object_new", call_data)
+             elif info['Opcode'] in ['Close', 'FileDelete', 'Delete']:
+-                if self.files.has_key(data['FileObject']):
++                if (data['FileObject'] in self.files):
+                     file = self.files[data['FileObject']]
+                     call_data = {'tid': int(system['tid']), 'pid': int(system['pid']), 'domain': 'MSNT_SystemTrace', 'time': self.convert_time(system['time']), 'str': file['name'], 'type': 11, 'id': parse_int(data['FileObject'])}
+                     self.callbacks.on_event("object_delete", call_data)
+                     del self.files[data['FileObject']]
+             elif info['Opcode'] not in ['OperationEnd', 'Cleanup', 'QueryInfo']:
+-                if self.files.has_key(data['FileObject']):
++                if (data['FileObject'] in self.files):
+                     file = self.files[data['FileObject']]
+                     tid = int(system['tid'])
+                     pid = int(system['pid'])
+@@ -437,7 +437,7 @@ class ETWXMLHandler(GPUQueue):
+                     file['tid'] = tid
+                     file['last_access'] = call_data['time']
+                     file['pid'] = pid
+-                    if data.has_key('IrpPtr'):
++                    if ('IrpPtr' in data):
+                         self.irps[data['IrpPtr']] = data['FileObject']
+                     data['OPERATION'] = info['Opcode']
+                     call_data['args'] = {'snapshot': data}
+@@ -472,7 +472,7 @@ class ETWXMLHandler(GPUQueue):
+                 pid = int(system['pid'])
+                 pid_pool = self.pool.setdefault(pid, {})
+                 tag = parse_int(data['Tag'])
+-                tag_name = struct.pack(">I", tag)[::-1]
++                tag_name = struct.pack(">I", tag)[::-1].decode("latin-1")
+                 if tag_name in POOL_TAG:
+                     tag_name = "%s: %s" % POOL_TAG[tag_name]
+                     tag_name = tag_name.replace('<unknown>: ', '')
+@@ -529,7 +529,7 @@ class ETWXMLHandler(GPUQueue):
+                 pid = parse_int(data['StackProcess'])
+                 if pid in self.images:
+                     stack = [0] * (len(data) - 3)
+-                    for key in data.iterkeys():
++                    for key in data.keys():
+                         num = key[5:]
+                         if key.startswith('Stack') and num.isdigit():
+                             stack[int(num) - 1] = parse_int(data[key]) if data[key] else 0
+@@ -557,7 +557,7 @@ class ETWXMLHandler(GPUQueue):
+ 
+     def on_event(self, system, data, info):
+         static = self.static  # FIXME: move to self. notation everywhere
+-        if self.count % (ProgressConst / 8) == 0:
++        if self.count % (ProgressConst // 8) == 0:
+             self.progress.tick(self.file.tell())
+         self.count += 1
+ 
+@@ -599,11 +599,11 @@ class ETWXMLHandler(GPUQueue):
+                 adapter = data['pDxgAdapter']
+                 type = parse_int(data['AdapterType'])
+                 flags = []
+-                for key, val in ADAPTER_TYPE.iteritems():
++                for key, val in ADAPTER_TYPE.items():
+                     if type & key:
+                         flags.append(val)
+                 if adapter in self.adapters:
+-                    print "Existing adapter: %s \t new one: %s" % (str(self.adapters[adapter]), str((len(self.adapters), ' '.join(flags))))
++                    print("Existing adapter: %s \t new one: %s" % (str(self.adapters[adapter]), str((len(self.adapters), ' '.join(flags)))))
+                 self.adapters[adapter] = (len(self.adapters), ' '.join(flags))
+             return
+ 
+@@ -636,11 +636,11 @@ class ETWXMLHandler(GPUQueue):
+             call_data['tid'] = tid
+             PacketType = int(data['PacketType'])
+             call_data['str'] = DMA_PACKET_TYPE[PacketType] if PacketType < len(DMA_PACKET_TYPE) else str(PacketType)
+-            id = int(data['uliSubmissionId'] if data.has_key('uliSubmissionId') else data['uliCompletionId'])
++            id = int(data['uliSubmissionId'] if ('uliSubmissionId' in data) else data['uliCompletionId'])
+             call_data['id'] = id
+             call_data['str'] += ":%d" % id
+             if 'Start' in opcode:
+-                if static['queue'].has_key(int(data['ulQueueSubmitSequence'])):
++                if (int(data['ulQueueSubmitSequence']) in static['queue']):
+                     relation = (call_data.copy(), static['queue'][int(data['ulQueueSubmitSequence'])].copy(), call_data)
+                     if 'realtime' in relation[1]:
+                         relation[1]['time'] = relation[1]['realtime']
+@@ -655,13 +655,13 @@ class ETWXMLHandler(GPUQueue):
+             if call_data['tid'] not in self.thread_names:
+                 self.thread_names[call_data['tid']] = ("CPU Queue", call_data['pid'])
+             id = int(data['SubmitSequence'])
+-            if not data.has_key('PacketType'):  # workaround, PacketType is not set for Waits
+-                if data.has_key('FenceValue'):
++            if not ('PacketType' in data):  # workaround, PacketType is not set for Waits
++                if ('FenceValue' in data):
+                     call_data['str'] = 'WAIT'
+                 else:
+                     call_data['str'] = 'Unknown'
+             else:
+-                PacketType = long(data['PacketType'])
++                PacketType = int(data['PacketType'])
+                 call_data['str'] = QUEUE_PACKET_TYPE[PacketType] if PacketType < len(QUEUE_PACKET_TYPE) else str(PacketType)
+             if 'bPresent' in data and data['bPresent'] in ['1', 'true']:
+                 call_data['str'] = "PRESENT_" + call_data['str']
+@@ -673,19 +673,19 @@ class ETWXMLHandler(GPUQueue):
+             call_data['id'] = id
+             call_data['str'] += ":%d" % id
+             if 'Start' in opcode:
+-                if static['queue'].has_key(id):  # forcefully closing the previous one
++                if (id in static['queue']):  # forcefully closing the previous one
+                     closing = call_data.copy()
+                     closing['type'] = 3
+                     closing['id'] = id
+                     self.callbacks.on_event("task_end_overlapped", closing)
+                 static['queue'][id] = call_data
+                 self.auto_break_gui_packets(call_data, call_data['tid'], True)
+-                if data.has_key('FenceValue') and static['fence'].has_key(data['FenceValue']):
++                if ('FenceValue' in data) and (data['FenceValue'] in static['fence']):
+                     relation = (call_data.copy(), static['fence'][data['FenceValue']], call_data)
+                     relation[0]['parent'] = data['FenceValue']
+                     del static['fence'][data['FenceValue']]
+             elif 'Stop' in opcode:
+-                if not static['queue'].has_key(id):
++                if not (id in static['queue']):
+                     return
+                 call_data['pid'] = static['queue'][id]['pid']
+                 call_data['tid'] = static['queue'][id]['tid']
+@@ -704,14 +704,14 @@ class ETWXMLHandler(GPUQueue):
+             return
+         elif 'Profiler' in call_data['str']:  # Microsoft-Windows-DxgKrnl
+             func = int(data['Function'])
+-            name = FUN_NAMES[func] if FUN_NAMES.has_key(func) else 'Unknown'
++            name = FUN_NAMES[func] if (func in FUN_NAMES) else 'Unknown'
+             call_data['str'] = name
+             call_data['id'] = func
+         elif call_data['str'] == 'MakeResident':  # Microsoft-Windows-DxgKrnl
+             if 'Start' in opcode:
+                 static['resident'].setdefault(system['tid'], []).append(data)
+             elif 'Stop' in opcode:
+-                resident = static['resident'][system['tid']] if static['resident'].has_key(system['tid']) else []
++                resident = static['resident'][system['tid']] if (system['tid'] in static['resident']) else []
+                 if len(resident):
+                     saved = resident.pop()
+                 else:
+@@ -727,12 +727,12 @@ class ETWXMLHandler(GPUQueue):
+                 self.thread_names[call_data['tid']] = ("CPU Queue", call_data['pid'])
+             id = parse_int(data['PagingQueuePacket'])
+             call_data['id'] = id
+-            if data.has_key('PagingQueueType'):
++            if ('PagingQueueType' in data):
+                 VidMmOpType = int(data['VidMmOpType'])
+                 PagingQueueType = int(data['PagingQueueType'])
+                 call_data['str'] = (PAGING_QUEUE_TYPE[PagingQueueType] if PagingQueueType < len(PAGING_QUEUE_TYPE) else str(PagingQueueType)) + ":" + (VIDMM_OPERATION[VidMmOpType] if VidMmOpType in VIDMM_OPERATION else str(VidMmOpType))
+                 static['paging'][id] = call_data
+-            elif static['paging'].has_key(id):  # doesn't have type on end
++            elif (id in static['paging']):  # doesn't have type on end
+                 start = static['paging'][id]
+                 call_data['str'] = start['str']
+                 call_data['pid'] = start['pid']
+@@ -743,7 +743,7 @@ class ETWXMLHandler(GPUQueue):
+                 return
+             pDmaBuffer = data['pDmaBuffer']
+             call_data['id'] = parse_int(pDmaBuffer)
+-            if 'Stop' in opcode and static['dmabuff'].has_key(pDmaBuffer):
++            if 'Stop' in opcode and (pDmaBuffer in static['dmabuff']):
+                 call_data['args'].update(static['dmabuff'][pDmaBuffer])
+                 del static['dmabuff'][pDmaBuffer]
+         elif call_data['str'] == 'AddDmaBuffer':  # Microsoft-Windows-DxgKrnl
+@@ -774,14 +774,14 @@ class ETWXMLHandler(GPUQueue):
+                 return
+             """XXX gives nothing
+             elif call_data['str'] == 'Texture2D':
+-                if not data.has_key('pID3D11Resource'):
++                if not ('pID3D11Resource' in data):
+                     return
+                 obj = data['pID3D11Resource']
+-                if static['tex2d'].has_key(obj):
++                if (obj in static['tex2d']):
+                     obj = static['tex2d'][obj]
+                     if 'Stop' in opcode:
+                         del static['tex2d'][data['pID3D11Resource']]
+-                if info.has_key('Message'):
++                if ('Message' in info):
+                     data['OPERATION'] = info['Message']
+                 else:
+                     data['OPERATION'] = 'Texture2D'
+@@ -795,13 +795,13 @@ class ETWXMLHandler(GPUQueue):
+             elif call_data['str'] in ['Fence', 'MonitoredFence', 'SynchronizationMutex', 'ReportSyncObject']:
+                 if 'Info' in opcode:
+                     del call_data['data']
+-                if data.has_key('pSyncObject'):
++                if ('pSyncObject' in data):
+                     obj = data['pSyncObject']
+                 else:
+                     obj = data['hSyncObject']
+                 call_data['id'] = int(obj, 16) #QueuePacket.ObjectArray refers to it
+                 data['OPERATION'] = call_data['str']
+-                if data.has_key('Reason'):
++                if ('Reason' in data):
+                     data['OPERATION'] += ":" + SYNC_REASON[int(data['Reason'])]
+                 call_data['str'] = "SyncObject:" + obj
+                 call_data['args'] = {'snapshot': data}
+@@ -826,20 +826,20 @@ class ETWXMLHandler(GPUQueue):
+ 
+     def finish(self):
+         for callback in self.callbacks.callbacks:
+-            for adapter, (id, flags) in self.adapters.iteritems():
++            for adapter, (id, flags) in self.adapters.items():
+                 pid = -1 - id
+                 name = 'GPU Nodes of Adapter #%s%s:' % (str(id), (' (%s)' % flags) if flags else '')
+                 callback("metadata_add", {'domain': 'GPU', 'str': '__process__', 'pid': pid, 'tid': -1, 'data': name, 'delta': -2})
+-                for (adptr, node), name in self.node_info.iteritems():
++                for (adptr, node), name in self.node_info.items():
+                     if adapter != adptr:
+                         continue
+                     callback("metadata_add", {'domain': 'GPU', 'str': '__thread__', 'pid': pid, 'tid': node, 'data': name})
+ 
+-        for id, file in self.files.iteritems():
+-            if file.has_key('last_access'):  # rest aren't rendered anyways
++        for id, file in self.files.items():
++            if ('last_access' in file):  # rest aren't rendered anyways
+                 call_data = {'tid': file['tid'], 'pid': file['pid'], 'domain': 'MSNT_SystemTrace', 'time': file['last_access'], 'str': file['name'], 'type': 11, 'id': parse_int(id)}
+                 self.callbacks.on_event("object_delete", call_data)
+-        decoder_set = set([decoder for decoders in self.decoders.itervalues() for decoder in decoders])
++        decoder_set = set([decoder for decoders in self.decoders.values() for decoder in decoders])
+         for decoder in decoder_set:  # since one decoder can handle different providers
+             decoder.finalize()
+ 
+@@ -863,8 +863,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint64_t context;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (device, nodeOrdinal, engineAffinity, dmaBufferSize, dmaBufferSegmentSet, dmaBufferPrivateDataSize, allocationListSize, patchLocationListSize, contextType, context) = struct.unpack('QLLLLLLLLQ', chunk)
++            chunk = bytes.fromhex(data)
++            (device, nodeOrdinal, engineAffinity, dmaBufferSize, dmaBufferSegmentSet, dmaBufferPrivateDataSize, allocationListSize, patchLocationListSize, contextType, context) = struct.unpack('<QIIIIIIIIQ', chunk)
+             self.context_to_node[context] = (device, nodeOrdinal)
+         elif info == '{4746dd2b-20d7-493f-bc1b-240397c85b25}':  # DX - Dma Packet
+             """
+@@ -877,8 +877,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint32_t submitSequence;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (context, packetType, submissionId, unknown, submitSequence) = struct.unpack('QLLLL', chunk[:24])
++            chunk = bytes.fromhex(data)
++            (context, packetType, submissionId, unknown, submitSequence) = struct.unpack('<QIIII', chunk[:24])
+             new_info = {'Task': 'DmaPacket', 'Opcode': OPCODES[opcode]}
+             system['provider'] = 'Microsoft-Windows-DxgKrnl'
+             return self.on_event(system, {'hContext': context, 'PacketType': packetType, 'uliSubmissionId':submissionId, 'ulQueueSubmitSequence': submitSequence}, new_info)
+@@ -891,8 +891,8 @@ class ETWXMLHandler(GPUQueue):
+                 uint32_t submitSequence;
+             };
+             """
+-            chunk = data.decode('hex')
+-            (context, packetType, submitSequence) = struct.unpack('QLL', chunk[:16])
++            chunk = bytes.fromhex(data)
++            (context, packetType, submitSequence) = struct.unpack('<QII', chunk[:16])
+             new_info = {'Task': 'QueuePacket', 'Opcode': OPCODES[opcode]}
+             system['provider'] = 'Microsoft-Windows-DxgKrnl'
+             return self.on_event(system, {'SubmitSequence': submitSequence, 'PacketType': packetType}, new_info)
+@@ -916,10 +916,10 @@ class ETWXMLHandler(GPUQueue):
+             # 'MICROSOFT-WINDOWS-SHELL-CORE'
+             None  # Win7 events
+         ]
+-        for provider in self.decoders.iterkeys():
++        for provider in self.decoders.keys():
+             providers.append(provider)
+         if self.args.input.endswith('.xml'):
+-            with open(self.args.input) as file:
++            with open(self.args.input, "rb") as file:
+                 self.file = file
+                 size = os.path.getsize(self.args.input)
+                 with Progress(size, 50, strings.parsing_files % (os.path.basename(self.args.input), format_bytes(size))) as progress:
+@@ -927,7 +927,7 @@ class ETWXMLHandler(GPUQueue):
+                     etwxml = ETWXML(self.on_event, providers)
+                     unhandled_providers = etwxml.parse(file)
+                     self.finish()
+-                print "Unhandled providers:", str(unhandled_providers)
++                print("Unhandled providers:", str(unhandled_providers))
+         elif self.args.input.endswith('.etl'):
+             with Progress(1000, 50, strings.parsing_files % (os.path.basename(self.args.input), format_bytes(os.path.getsize(self.args.input)))) as progress:
+                 self.progress = progress
+@@ -935,14 +935,14 @@ class ETWXMLHandler(GPUQueue):
+                 self.file = reader
+                 reader.parse(self.args.input)
+                 self.finish()
+-        for pid, data in self.process_names.iteritems():
++        for pid, data in self.process_names.items():
+             proc_name = data['name']
+             if len(data['cmd']) > len(proc_name):
+                 proc_name = data['cmd'].replace('\\"', '').replace('"', '')
+             pid = parse_int(pid)
+             self.callbacks.set_process_name(pid, proc_name)
+             self.callbacks.set_process_name(-pid, 'Sampling: ' + proc_name)
+-        for tid, (name, pid) in self.thread_names.iteritems():
++        for tid, (name, pid) in self.thread_names.items():
+             thread_name = name.replace('\\"', '').replace('"', '')
+             self.callbacks.set_thread_name(pid, tid, thread_name)
+ 
+--- a/runtool/importers/ftrace.py
++++ b/runtool/importers/ftrace.py
+@@ -1,6 +1,5 @@
+ import os
+ import sys
+-import codecs
+ 
+ sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__), '..')))
+ import strings
+@@ -47,9 +46,9 @@ def transform_ftrace(args, preprocess=None):
+             return callbacks.get_result()
+         with Progress(os.path.getsize(args.input), 50, "Parsing: " + os.path.basename(args.input)) as progress:
+             count = 0
+-            with open(args.input) as file:
++            with open(args.input, encoding="utf-8", errors="replace") as file:
+                 handler = FTrace(args, callbacks)
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     count += 1
+                     if line.startswith('#'):
+                         continue
+@@ -110,11 +109,11 @@ class FTraceImporter:
+     def preprocess(input, output, fltr=None):
+         header = []
+         header_complete = False
+-        with codecs.open(input, 'r', 'utf-8', 'ignore') as input_file, codecs.open(output, 'wb+', 'utf-8') as output_file:
++        with open(input, 'r', encoding='utf-8', errors='ignore') as input_file, open(output, 'w+', encoding='utf-8') as output_file:
+             size = os.path.getsize(input)
+             count = 0
+             with Progress(size, 50, strings.converting % (os.path.basename(input), format_bytes(size))) as progress:
+-                for line in input_file:
++                for line in iter(input_file.readline, ""):
+                     if fltr:
+                         line = fltr(line)
+                         if not line:
+--- a/runtool/importers/osx.py
++++ b/runtool/importers/osx.py
+@@ -1,6 +1,5 @@
+ import os
+ import sys
+-import codecs
+ from sea_runtool import default_tree, Callbacks, Progress, TaskCombiner, get_exporters
+ sys.path.append(os.path.realpath(os.path.dirname(__file__)))  # weird CentOS behaviour workaround
+ from etw import GPUQueue
+@@ -50,7 +49,7 @@ class DTrace(GPUQueue):
+             pid, tid = args[0:2]
+             self.task(time, int(pid, 16), int(tid, 16), cmd == 'e', args[2], args[3], args[4:])
+         else:
+-            print "unsupported cmd:", cmd, args
++            print("unsupported cmd:", cmd, args)
+ 
+     def handle_stack(self, time, pid, tid, stack):
+         pid = int(pid, 16)
+@@ -185,13 +184,13 @@ class DTrace(GPUQueue):
+         elif 'WriteStamp' == cmd:
+             pass
+         else:
+-            print cmd
++            print(cmd)
+ 
+     def on_gpu_frame(self, time, pid, tid):
+         self.callbacks.on_event("marker", {'pid': pid, 'tid': tid, 'domain': 'gits', 'time': time, 'str': "GPU Frame", 'type': 5, 'data': 'task'})
+ 
+     def finalize(self):
+-        for tid, (name, pid) in self.thread_names.iteritems():
++        for tid, (name, pid) in self.thread_names.items():
+             for callback in self.callbacks.callbacks:
+                 thread_name = name.replace('\\"', '').replace('"', '')
+                 callback("metadata_add", {'domain': 'IntelSEAPI', 'str': '__thread__', 'pid': pid, 'tid': tid, 'data': '%s (%d)' % (thread_name, tid)})
+@@ -208,10 +207,10 @@ def transform_dtrace(args):
+         dtrace = DTrace(args, gt, callbacks)
+         with Progress(os.path.getsize(args.input), 50, "Parsing: " + os.path.basename(args.input)) as progress:
+             count = 0
+-            with codecs.open(args.input, 'r', 'utf-8', errors='ignore') as file:
++            with open(args.input, 'r', encoding='utf-8', errors='ignore') as file:
+                 reading_stack = None
+                 stack = []
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     line = line.strip()
+                     if not line:
+                         if reading_stack:
+--- a/runtool/importers/perf.py
++++ b/runtool/importers/perf.py
+@@ -58,10 +58,10 @@ def transform_perf(args, preprocess=None):
+             return callbacks.get_result()
+         with Progress(os.path.getsize(args.input), 50, "Parsing: " + os.path.basename(args.input)) as progress:
+             count = 0
+-            with open(args.input) as file:
++            with open(args.input, encoding="utf-8", errors="replace") as file:
+                 handler = PerfHandler(args, callbacks)
+                 read_stack = None
+-                for line in file:
++                for line in iter(file.readline, ""):
+                     count += 1
+                     if not count % 1000:
+                         progress.tick(file.tell())
+--- a/runtool/importers/qnx.py
++++ b/runtool/importers/qnx.py
+@@ -137,7 +137,7 @@ class Parser:
+         elif self.current['name'] == 'THSEND':
+             pass
+         else:
+-            print self.current['name']
++            print(self.current['name'])
+             assert False
+ 
+     def on_ker_call(self):
+@@ -173,10 +173,10 @@ class Parser:
+         self.handle_event()
+         self.current = {}
+         for callback in self.callbacks.callbacks:
+-            for pid, proc_data in self.proc_map.iteritems():
++            for pid, proc_data in self.proc_map.items():
+                 proc_name = proc_data['name'].replace('\\"', '').replace('"', '')
+                 callback("metadata_add", {'domain': 'IntelSEAPI', 'str': '__process__', 'pid': pid, 'tid': -1, 'data': proc_name})
+-                for tid, thread_data in proc_data['threads'].iteritems():
++                for tid, thread_data in proc_data['threads'].items():
+                     thread_name = thread_data['name'].replace('\\"', '').replace('"', '')
+                     callback("metadata_add", {'domain': 'IntelSEAPI', 'str': '__thread__', 'pid': pid, 'tid': tid, 'data': '%s (tid %d)' % (thread_name, tid)})
+ 
+@@ -191,8 +191,8 @@ def transform_qnx(args):
+         parser = Parser(args, callbacks)
+         count = 0
+         with Progress(os.path.getsize(args.input), 50, "Parsing: " + os.path.basename(args.input)) as progress:
+-            with open(args.input) as file:
+-                for line in file:
++            with open(args.input, encoding="utf-8", errors="replace") as file:
++                for line in iter(file.readline, ""):
+                     parser.on_line(line.strip(), count)
+                     count += 1
+                     if not count % 1000:
+--- a/runtool/sea.py
++++ b/runtool/sea.py
+@@ -23,6 +23,15 @@ import threading
+ from ctypes import cdll, c_char_p, c_void_p, c_ulonglong, c_int, c_double, c_long, c_bool, c_short, c_wchar_p, POINTER, CFUNCTYPE
+ 
+ 
++def _as_bytes(value):
++    """Encode text for the native narrow-character ITT API."""
++    return value.encode('utf-8') if isinstance(value, str) else value
++
++
++def _as_text(value):
++    return value.decode('utf-8', errors='replace') if isinstance(value, bytes) else value
++
++
+ class Dummy:
+     def __enter__(self):
+         return self
+@@ -176,13 +185,13 @@ class ITT:
+             self.lib.parse_standard_source.argtypes = [c_char_p, self.get_receiver_t, self.receive_t]
+             self.lib.parse_standard_source.restype = c_bool
+ 
+-        self.domain = self.lib.itt_create_domain(domain)
++        self.domain = self.lib.itt_create_domain(_as_bytes(domain))
+ 
+     def get_string_id(self, text):
+         try:
+             return self.strings[text]
+         except:
+-            id = self.strings[text] = self.lib.itt_create_string(text)
++            id = self.strings[text] = self.lib.itt_create_string(_as_bytes(text))
+             return id
+ 
+     def marker(self, text, scope=scope_process, timestamp=0, id=0):
+@@ -215,7 +224,7 @@ class ITT:
+         try:
+             track = self.tracks[key]
+         except:
+-            track = self.tracks[key] = self.lib.itt_create_track(group, name)
++            track = self.tracks[key] = self.lib.itt_create_track(_as_bytes(group), _as_bytes(name))
+         return Track(self, track)
+ 
+     def get_timestamp(self):
+@@ -227,13 +236,13 @@ class ITT:
+         if sys.platform == 'win32':
+             if not self.lib:
+                 return
+-            self.lib.relog_etl(frm, to)
++            self.lib.relog_etl(_as_bytes(frm), _as_bytes(to))
+ 
+     def resolve_pointer(self, module, addr):
+         if sys.platform == 'win32':
+             if not self.lib:
+                 return
+-            return self.lib.resolve_pointer(module, addr)
++            return _as_text(self.lib.resolve_pointer(_as_bytes(module), addr))
+ 
+     def time_sync(self):
+         if 'linux' in sys.platform:
+@@ -262,7 +271,7 @@ class ITT:
+             receivers.append(receiver)
+             return len(receivers)  # Should be: cast(pointer(py_object(receiver)), c_void_p).value, but it doesn't work, so we return index of the array
+         
+-        return self.lib.parse_standard_source(path, self.get_receiver_t(get_receiver), self.receive_t(receive))
++        return self.lib.parse_standard_source(_as_bytes(path), self.get_receiver_t(get_receiver), self.receive_t(receive))
+ 
+     def can_parse_standard_source(self):
+         return hasattr(self.lib, 'parse_standard_source')
+@@ -364,10 +373,10 @@ def trace_execution(fn, args, save_to=None):
+                 # print event, name, task_id, arg
+                 mdl = inspect.getmodule(frame)
+                 itt.lib.itt_task_begin_overlapped(itt.domain, task_id, 0, itt.get_string_id(name), 0)
+-                itt.lib.itt_metadata_add_str(itt.domain, task_id, file_id, frame.f_code.co_filename)
++                itt.lib.itt_metadata_add_str(itt.domain, task_id, file_id, _as_bytes(frame.f_code.co_filename))
+                 itt.lib.itt_metadata_add(itt.domain, task_id, line_id, frame.f_code.co_firstlineno)
+                 if mdl:
+-                    itt.lib.itt_metadata_add_str(itt.domain, task_id, module_id, mdl.__name__)
++                    itt.lib.itt_metadata_add_str(itt.domain, task_id, module_id, _as_bytes(mdl.__name__))
+             elif 'return' in event:
+                 # print event, frame.f_code.co_name, task_id + trace_execution.frames[task_id] * high_part
+                 if task_id in trace_execution.frames:
+@@ -381,11 +390,14 @@ def trace_execution(fn, args, save_to=None):
+ 
+         old_profiler = sys.getprofile()
+         sys.setprofile(profiler)
+-        old_threading_profiler = threading.setprofile(profiler)
++        old_threading_profiler = threading.getprofile()
++        threading.setprofile(profiler)
+         if fn:
+-            fn(*args)
+-            sys.setprofile(old_profiler)
+-            threading.setprofile(old_threading_profiler)
++            try:
++                fn(*args)
++            finally:
++                sys.setprofile(old_profiler)
++                threading.setprofile(old_threading_profiler)
+     elif fn:
+         fn(*args)
+ 
+@@ -411,9 +423,9 @@ def test_itt():
+     itt.marker("End")
+ 
+     with itt.track("group", "track"):
+-        dur = (ts2 - ts1) / 100 + 1
++        dur = (ts2 - ts1) // 100 + 1
+         for ts in range(ts1, ts2, dur):
+-            itt.task_submit("submitted", ts, dur / 2)
++            itt.task_submit("submitted", ts, dur // 2)
+ 
+ 
+ def main():
+--- a/runtool/sea_runtool.py
++++ b/runtool/sea_runtool.py
+@@ -16,7 +16,7 @@
+ # ********************************************************************************************************************************************************************************************************************************************************************************************
+ 
+ import os
+-import imp
++import importlib.util
+ import sys
+ import time
+ import shutil
+@@ -29,10 +29,6 @@ import subprocess
+ from glob import glob
+ from datetime import timedelta
+ 
+-try:
+-    sys.setdefaultencoding("utf-8")
+-except:
+-    pass
+ 
+ ProgressConst = 20000
+ 
+@@ -83,8 +79,22 @@ def get_extensions(name, multiple=False):
+         return getattr(this_module, big_name)
+     extensions = {}
+     root = os.path.join(os.path.dirname(os.path.realpath(__file__)), name + 's')
+-    for extension in glob(os.path.join(root, '*.py')):
+-        module = imp.load_source(os.path.splitext(os.path.basename(extension))[0], extension)
++    for extension in sorted(glob(os.path.join(root, '*.py'))):
++        module_name = os.path.splitext(os.path.basename(extension))[0]
++        spec = importlib.util.spec_from_file_location(module_name, extension)
++        if spec is None or spec.loader is None:
++            raise ImportError("Cannot load extension: %s" % extension)
++        module = importlib.util.module_from_spec(spec)
++        previous = sys.modules.get(module_name)
++        sys.modules[module_name] = module
++        try:
++            spec.loader.exec_module(module)
++        except BaseException:
++            if previous is None:
++                sys.modules.pop(module_name, None)
++            else:
++                sys.modules[module_name] = previous
++            raise
+         for desc in getattr(module, name.upper() + '_DESCRIPTORS'):
+             if desc['available']:
+                 if multiple:
+@@ -114,7 +124,7 @@ def get_decoders():
+ def parse_args(args):
+     import argparse
+     parser = argparse.ArgumentParser(epilog="After this command line add ! followed by command line of your program")
+-    format_choices = ["mfc", "mfp"] + list(get_exporters().iterkeys())
++    format_choices = ["mfc", "mfp"] + list(get_exporters().keys())
+     if sys.platform == 'win32':
+         format_choices.append("etw")
+     elif sys.platform == 'darwin':
+@@ -146,7 +156,7 @@ def parse_args(args):
+     parser.add_argument("--debug", action="store_true", help='Internal: validation')
+     parser.add_argument("--profile", action="store_true", help='Internal: profile runtool execution')
+     parser.add_argument("--trace_to", help='Internal: trace runtool execution into given folder')
+-    parser.add_argument("--collector", choices=list(get_collectors().iterkeys()) + ['default'])
++    parser.add_argument("--collector", choices=list(get_collectors().keys()) + ['default'])
+     parser.add_argument("--strip_aliens", action="store_true", help='Filters out all but target processes')
+     parser.add_argument("--system_wide", action="store_true", help='Includes all captured data(can kill viewer)')
+     parser.add_argument("--remove_args", action="store_true", help='Deflates trace by removing arguments')
+@@ -170,7 +180,7 @@ def parse_args(args):
+             if not parsed_args.output:
+                 parsed_args.output = parsed_args.input
+             return parsed_args, None
+-        print "--input argument is required for transformation mode."
++        print("--input argument is required for transformation mode.")
+         parser.print_help()
+         sys.exit(-1)
+ 
+@@ -205,7 +215,7 @@ def main():
+                 output = join_gt_output(args, output)
+                 replacement = ('/', '\\') if sys.platform == 'win32' else ('\\', '/')
+                 for path in output:
+-                    print os.path.abspath(path).replace(*replacement)
++                    print(os.path.abspath(path).replace(*replacement))
+ 
+ 
+ def os_lib_ext():
+@@ -237,19 +247,19 @@ class Remote:
+     def execute(self, cmd):
+         command = '%s "%s"' % (self.execute_prefix, cmd)
+         if self.args.verbose:
+-            print command
+-        out, err = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++            print(command)
++        out, err = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+         if err:
+-            print "Error:", err
++            print("Error:", err)
+             raise Exception(err)
+         return out
+ 
+     def copy(self, source, target):
+         if self.args.verbose:
+-            print "%s %s %s" % (self.copy_prefix, source, target)
+-        out, err = subprocess.Popen("%s %s %s" % (self.copy_prefix, source, target), shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++            print("%s %s %s" % (self.copy_prefix, source, target))
++        out, err = subprocess.Popen("%s %s %s" % (self.copy_prefix, source, target), shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace").communicate()
+         if err:
+-            print "Error:", err
++            print("Error:", err)
+             raise Exception(err)
+         return out
+ 
+@@ -257,9 +267,9 @@ class Remote:
+ def launch_remote(args, victim):
+     remote = Remote(args)
+ 
+-    print 'Getting target uname...',
++    print('Getting target uname...', end=' ')
+     unix = remote.execute("uname")
+-    print ':', unix
++    print(':', unix)
+     if 'darwin' in unix.lower():
+         search = os.path.join(args.bindir, '*IntelSEAPI.dylib')
+         files = glob(search)
+@@ -272,20 +282,20 @@ def launch_remote(args, victim):
+         load_lib = 'INTEL_LIBITTNOTIFY' + bits
+     target = '/tmp/' + os.path.basename(files[0])
+ 
+-    print 'Copying corresponding library...'
+-    print remote.copy(files[0], '%s:%s' % (args.ssh, target))
++    print('Copying corresponding library...')
++    print(remote.copy(files[0], '%s:%s' % (args.ssh, target)))
+ 
+-    print 'Making temp dir...',
++    print('Making temp dir...', end=' ')
+     trace = remote.execute('mktemp -d' + (' -t SEA_XXX' if 'darwin' in unix.lower() else '')).strip()
+-    print ':', trace
++    print(':', trace)
+ 
+     output = args.output
+     args.output = trace + '/nop'
+ 
+-    print 'Starting ftrace...'
++    print('Starting ftrace...')
+ 
+     ftrace = get_collectors()['ftrace'](args, remote)
+-    print 'Executing:', ' '.join(victim), '...'
++    print('Executing:', ' '.join(victim), '...')
+ 
+     variables = dict()
+     variables[load_lib] = target
+@@ -294,23 +304,23 @@ def launch_remote(args, victim):
+         variables['INTEL_SEA_VERBOSE'] = '1'
+     if args.ring:
+         variables['INTEL_SEA_RING'] = str(args.ring)
+-    suffix = ' '.join(['%s=%s' % pair for pair in variables.iteritems()])
+-    print remote.execute(suffix + ' '.join(victim))
++    suffix = ' '.join(['%s=%s' % pair for pair in variables.items()])
++    print(remote.execute(suffix + ' '.join(victim)))
+     if ftrace:
+         args.trace = ftrace.stop()
+     args.output = output
+ 
+     local_tmp = tempfile.mkdtemp()
+-    print 'Copying result:'
+-    print remote.copy('-r %s:%s' % (args.ssh, trace), local_tmp)
++    print('Copying result:')
++    print(remote.copy('-r %s:%s' % (args.ssh, trace), local_tmp))
+ 
+-    print 'Removing temp dir...'
++    print('Removing temp dir...')
+     remote.execute('rm -r %s' % trace)
+ 
+-    print 'Transformation...'
++    print('Transformation...')
+     files = glob(os.path.join(local_tmp, '*', 'pid-*'))
+     if not files:
+-        print "Error: Nothing captured"
++        print("Error: Nothing captured")
+         sys.exit(-1)
+     args.input = files[0]
+     if args.trace:
+@@ -318,7 +328,7 @@ def launch_remote(args, victim):
+     output = transform(args)
+     output = join_gt_output(args, output)
+     shutil.rmtree(local_tmp)
+-    print "result:", output
++    print("result:", output)
+ 
+ 
+ def launch(args, victim):
+@@ -333,11 +343,11 @@ def launch(args, victim):
+         search = os.path.sep.join([args.bindir, "*IntelSEAPI" + bits + os_lib_ext()])
+         files = glob(search)
+         if not len(files):
+-            print "Warning: didn't find any files for:", search
++            print("Warning: didn't find any files for:", search)
+             continue
+         paths.append((bits, files[0]))
+     if not len(paths):
+-        print "Error: didn't find any *IntelSEAPI%s files. Please check that you run from bin directory, or use --bindir." % os_lib_ext()
++        print("Error: didn't find any *IntelSEAPI%s files. Please check that you run from bin directory, or use --bindir." % os_lib_ext())
+         sys.exit(-1)
+     if macosx:
+         env["DYLD_INSERT_LIBRARIES"] = paths[0][1]
+@@ -350,7 +360,7 @@ def launch(args, victim):
+             env["INTEL_LIBITTNOTIFY64"] = paths['64']
+             env["INTEL_JIT_PROFILER64"] = paths['64']
+ 
+-    env["INTEL_SEA_FEATURES"] = os.environ['INTEL_SEA_FEATURES'] if os.environ.has_key('INTEL_SEA_FEATURES') else ""
++    env["INTEL_SEA_FEATURES"] = os.environ['INTEL_SEA_FEATURES'] if ('INTEL_SEA_FEATURES' in os.environ) else ""
+     env["INTEL_SEA_FEATURES"] += (" " + str(args.format)) if args.format else ""
+     env["INTEL_SEA_FEATURES"] += " stacks" if args.stacks else ""
+     if args.ring:
+@@ -367,14 +377,14 @@ def launch(args, victim):
+     env['VK_LAYER_PATH'] = (os.environ['VK_LAYER_PATH'] + os.pathsep + args.bindir) if 'VK_LAYER_PATH' in os.environ else args.bindir
+ 
+     if args.dry:
+-        for key, val in env.iteritems():
++        for key, val in env.items():
+             if val:
+-                print key + "=" + val
++                print(key + "=" + val)
+         return
+ 
+     if args.verbose:
+-        print "Running:", victim
+-        print "Environment:", str(env)
++        print("Running:", victim)
++        print("Environment:", str(env))
+ 
+     os.environ.update(env)
+ 
+@@ -446,7 +456,7 @@ def transform_all(args):
+ 
+     replacement = ('/', '\\') if sys.platform == 'win32' else ('\\', '/')
+     for path in output:
+-        print os.path.abspath(path).replace(*replacement)
++        print(os.path.abspath(path).replace(*replacement))
+ 
+     return output
+ 
+@@ -525,7 +535,7 @@ def parse_jit(tree, path):
+             chunk = file.read(4 + pointer['size'] + 4 + 4)
+             if not chunk:
+                 break
+-            method_id, load_address, method_size, table_size = struct.unpack('I' + pointer['code'] + 'I' + 'I', chunk)
++            method_id, load_address, method_size, table_size = struct.unpack('=' + 'I' + pointer['code'] + 'I' + 'I', chunk)
+             data = {'id': method_id, 'addr': load_address, 'size': method_size, 'lines': []}
+             for i in range(table_size):
+                 chunk = file.read(4 + 4)
+@@ -536,7 +546,7 @@ def parse_jit(tree, path):
+             for i in range(3):
+                 chunk = file.read(2)  # uint16_t
+                 length = struct.unpack('H', chunk)[0]
+-                names.append(file.read(length))
++                names.append(file.read(length).decode("utf-8", errors="replace"))
+             data['name'], data['class'], data['file'] = names
+             if load_address > prev_addr:
+                 addr_list.append(data)
+@@ -556,14 +566,16 @@ def parse_jit(tree, path):
+ def sea_reader(args):  # reads the structure of .sea format folder into dictionary
+     folder = args.input
+     if not os.path.exists(folder):
+-        print """Error: folder "%s" doesn't exist""" % folder
++        print("""Error: folder "%s" doesn't exist""" % folder)
+     tree = default_tree(args)
+     pos = folder.rfind("-")  # pid of the process is encoded right in the name of the folder
+     tree["pid"] = int(folder[pos + 1:])
+     folder = folder.replace("\\", "/").rstrip("/")
+-    toplevel = os.walk(folder).next()
++    toplevel = next(os.walk(folder))
+     for filename in toplevel[2]:
+-        with open("/".join([folder, filename]), "r") as file:
++        if not filename.endswith((".str", ".tid", ".pid")):
++            continue
++        with open("/".join([folder, filename]), "r", encoding="utf-8", errors="replace") as file:
+             if filename.endswith(".str"):  # each string_handle_create writes separate file, name is the handle, content is the value
+                 tree["strings"][int(filename.replace(".str", ""))] = file.readline()
+             elif filename.endswith(".tid"):  # named thread makes record: name is the handle and content is the value
+@@ -572,9 +584,9 @@ def sea_reader(args):  # reads the structure of .sea format folder into dictiona
+                 tree["groups"][filename.replace(".pid", "")] = file.readline()
+     for domain in toplevel[1]:  # data from every domain gets recorded into separate folder which is named after the domain name
+         tree["domains"][domain] = {"files": []}
+-        for file in os.walk("/".join([folder, domain])).next()[2]:  # each thread of this domain has separate file with data
++        for file in next(os.walk("/".join([folder, domain])))[2]:  # each thread of this domain has separate file with data
+             if not file.endswith(".sea"):
+-                print "Warning: weird file found:", file
++                print("Warning: weird file found:", file)
+                 continue
+             filename = file[:-4]
+ 
+@@ -602,7 +614,7 @@ class Progress:
+         self.steps = steps
+         self.shown_steps = 0
+         self.message = message
+-        print message, "[",
++        print(message, "[", end=' ')
+ 
+     def __enter__(self):
+         return self
+@@ -616,14 +628,14 @@ class Progress:
+     def show_progress(self, show_steps):
+         if self.shown_steps < show_steps:
+             for i in range(show_steps - self.shown_steps):
+-                print ".",
++                print(".", end=' ')
+             self.shown_steps = show_steps
+ 
+     def __exit__(self, type, value, traceback):
+         if g_progress_interceptor:
+             g_progress_interceptor(self.message, self.total, self.total)
+         self.show_progress(self.steps)
+-        print "]"
++        print("]")
+         return False
+ 
+     @staticmethod
+@@ -659,14 +671,14 @@ class PseudoProgress(Progress):
+ 
+ def read_chunk_header(file):
+     chunk = file.read(10)  # header of the record, see STinyRecord in Recorder.cpp
+-    if chunk == '':
++    if not chunk:
+         return 0, 0, 0
+     return struct.unpack('Qbb', chunk)
+ 
+ 
+ def transform(args):
+     if args.verbose:
+-        print "Transform:", str(args)
++        print("Transform:", str(args))
+     tree = sea_reader(args)  # parse the structure
+     if args.cuts and args.cuts == ['all'] or not args.cuts:
+         return transform2(args, tree)
+@@ -677,7 +689,7 @@ def transform(args):
+             if args.cuts and current_cut not in args.cuts:
+                 continue
+             args.output = (output + "!" + current_cut) if current_cut else output
+-            print "Cut #", current_cut if current_cut else "<None>"
++            print("Cut #", current_cut if current_cut else "<None>")
+ 
+             def skip_fn(path):
+                 filename = os.path.split(path)[1]
+@@ -716,7 +728,7 @@ class Callbacks:
+         self.tasks_from_samples = {}
+         if hasattr(self.args, 'user_input') and os.path.isdir(self.args.user_input):
+             tid_map = build_tid_map(self.args, self.args.user_input)
+-            self.allowed_pids = set(tid_map.itervalues())
++            self.allowed_pids = set(tid_map.values())
+         for fmt in args.format:
+             self.callbacks.append(get_exporters()[fmt](args, tree))
+ 
+@@ -820,7 +832,7 @@ class Callbacks:
+                         to_remove = []
+                         del self.overlapped[id]  # the task has ended, removing it from the pipeline
+                         time_shift = 0
+-                        for begin_data in sorted(self.overlapped.itervalues(), key=lambda data: data['realtime']):  # finish all and start again to form melting task queue
++                        for begin_data in sorted(self.overlapped.values(), key=lambda data: data['realtime']):  # finish all and start again to form melting task queue
+                             time_shift += 1  # making sure the order of tasks on timeline, probably has to be done in Chrome code rather
+                             end_data = begin_data.copy()  # the end of previous part of task is also here
+                             end_data['time'] = call_data['time'] - time_shift  # new begin for every task is here
+@@ -1108,7 +1120,7 @@ class Callbacks:
+                 tasks[ptr].update(frame)
+             present.add(ptr)
+             depth -= 1
+-        to_remove = [ptr for ptr in tasks.iterkeys() if ptr not in present]
++        to_remove = [ptr for ptr in tasks.keys() if ptr not in present]
+         if to_remove:
+             def emit_task(task, end):
+                 args = {}
+@@ -1130,7 +1142,7 @@ class Callbacks:
+             if leftmost:  # restart all tasks that were children of removed
+                 to_order = []
+                 max_depth = 0
+-                for ptr, task in tasks.iteritems():
++                for ptr, task in tasks.items():
+                     if task['begin'] >= leftmost:
+                         to_order.append((task['begin'], ptr))
+                         emit_task(task, time)
+@@ -1138,7 +1150,7 @@ class Callbacks:
+                     else:
+                         max_depth = max(max_depth, task['depth'])
+                 if to_order:
+-                    to_order.sort(key=lambda (time, _): time)
++                    to_order.sort(key=lambda pair: pair[0])
+                     for time, ptr in to_order:
+                         max_depth += 1
+                         tasks[ptr]['depth'] = max_depth
+@@ -1173,7 +1185,7 @@ class FileWrapper:
+     def __del__(self):
+         self.file.close()
+ 
+-    def next(self):
++    def advance(self):
+         self.record = self.read()
+ 
+     def get_record(self):
+@@ -1218,6 +1230,9 @@ class FileWrapper:
+             chunk = self.file.read(8)
+             length = struct.unpack('Q', chunk)[0]
+             call["data"] = self.file.read(length)
++            # Marker scope and global metadata are text; other payloads remain binary.
++            if TaskTypes[call["type"]] in ("marker", "object_snapshot") or (TaskTypes[call["type"]] == "metadata_add" and call.get("str") in ("__process__", "__thread__")):
++                call["data"] = call["data"].decode("utf-8", errors="replace")
+ 
+         if flags & 0x20:  # has delta
+             chunk = self.file.read(8)
+@@ -1248,7 +1263,7 @@ def transform2(args, tree, skip_fn=None):
+             return callbacks.get_result()
+ 
+         wrappers = {}
+-        for domain, content in tree["domains"].iteritems():  # go thru domains
++        for domain, content in tree["domains"].items():  # go thru domains
+             for tid, path in content["files"]:  # go thru per thread files
+                 parts = split_filename(path)
+ 
+@@ -1256,7 +1271,7 @@ def transform2(args, tree, skip_fn=None):
+                 if file_wrapper.get_record():  # record is None if something wrong with file reading
+                     wrappers.setdefault(parts['dir'] + '/' + parts['name'], []).append(file_wrapper)
+ 
+-        for unordered in wrappers.itervalues():  # chain wrappers by time
++        for unordered in wrappers.values():  # chain wrappers by time
+             ordered = sorted(unordered, key=lambda wrapper: wrapper.get_record()['time'])
+             prev = None
+             for wrapper in ordered:
+@@ -1266,19 +1281,19 @@ def transform2(args, tree, skip_fn=None):
+ 
+         files = []
+         (left_limit, right_limit) = callbacks.get_limits()
+-        for unordered in wrappers.itervalues():
++        for unordered in wrappers.values():
+             for wrapper in unordered:
+                 if right_limit and wrapper.get_record()['time'] > right_limit:
+                     continue
+-                next = wrapper.get_next()
+-                if left_limit and next and next.get_record()['time'] < left_limit:
++                next_wrapper = wrapper.get_next()
++                if left_limit and next_wrapper and next_wrapper.get_record()['time'] < left_limit:
+                     continue
+                 if skip_fn and skip_fn(wrapper.get_path()):  # for "cut" support
+                     continue
+                 files.append(wrapper)
+ 
+         if args.verbose:
+-            print path
++            print(path)
+             progress = DummyWith()
+         else:
+             size = sum([file.get_size() for file in files])
+@@ -1298,24 +1313,24 @@ def transform2(args, tree, skip_fn=None):
+                         earliest = file
+                 if not record:  # all finished
+                     break
+-                earliest.next()
++                earliest.advance()
+ 
+                 if args.verbose:
+-                    print "%d\t%s\t%s" % (count, TaskTypes[record['type']], record)
++                    print("%d\t%s\t%s" % (count, TaskTypes[record['type']], record))
+                 elif count % ProgressConst == 0:
+                     progress.tick(sum([file.get_pos() for file in files]))
+                 callbacks.on_event(TaskTypes[record['type']], record)
+                 count += 1
+         for callback in callbacks.callbacks:
+             callback("metadata_add", {'domain': 'IntelSEAPI', 'str': '__process__', 'pid': tree["pid"], 'tid': -1, 'delta': -1})
+-            for pid, name in tree['groups'].iteritems():
++            for pid, name in tree['groups'].items():
+                 callback("metadata_add", {'domain': 'IntelSEAPI', 'str': '__process__', 'pid': int(pid), 'tid': -1, 'delta': -1, 'data': name})
+ 
+     return callbacks.get_result()
+ 
+ 
+ def get_module_by_ptr(tree, ptr):
+-    keys = list(tree['modules'].iterkeys())
++    keys = list(tree['modules'].keys())
+     keys.sort()  # looking for first bigger the address, previous is the module we search for
+     item = keys[0]
+     for key in keys[1:]:
+@@ -1375,18 +1390,18 @@ def resolve_cmd(args, path, load_addr, ptr, cache={}):
+         del env["INTEL_SEA_VERBOSE"]
+ 
+     try:
+-        proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
++        proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, text=True, errors="replace")
+         (symbol, err) = proc.communicate()
+     except IOError:
+         err = traceback.format_exc()
+         import gc
+         gc.collect()
+-        print "gc.collect()"
++        print("gc.collect()")
+     except:
+         err = traceback.format_exc()
+     if err:
+-        print cmd
+-        print err
++        print(cmd)
++        print(err)
+         return ''
+ 
+     if sys.platform == 'win32':
+@@ -1468,9 +1483,9 @@ def resolve_pointer(args, tree, ptr, call, cache={}):
+ 
+ def resolve_stack(args, tree, data):
+     if tree['process']['bits'] == 64:
+-        frames = struct.unpack('Q' * (len(data) / 8), data)
++        frames = struct.unpack('Q' * (len(data) // 8), data)
+     else:
+-        frames = struct.unpack('I' * (len(data) / 4), data)
++        frames = struct.unpack('I' * (len(data) // 4), data)
+     stack = []
+     for frame in frames:
+         res = {'ptr': frame}
+@@ -1480,7 +1495,7 @@ def resolve_stack(args, tree, data):
+ 
+ 
+ def attachme():
+-    print "Attach me!"
++    print("Attach me!")
+     while not sys.gettrace():
+         pass
+     import time
+@@ -1497,7 +1512,7 @@ def D3D11_DEPTH_STENCILOP_DESC(data):
+         D3D11_COMPARISON_FUNC StencilFunc; #long
+     };
+     """
+-    (StencilFailOp, StencilDepthFailOp, StencilPassOp, StencilFunc) = struct.unpack('LLLL', data[:D3D11_DEPTH_STENCILOP_DESC.SIZE])
++    (StencilFailOp, StencilDepthFailOp, StencilPassOp, StencilFunc) = struct.unpack('<IIII', data[:D3D11_DEPTH_STENCILOP_DESC.SIZE])
+     return {'StencilFailOp':StencilFailOp, 'StencilDepthFailOp':StencilDepthFailOp, 'StencilPassOp':StencilPassOp, 'StencilFunc':StencilFunc}
+ D3D11_DEPTH_STENCILOP_DESC.SIZE = 4 * 4
+ 
+@@ -1517,7 +1532,7 @@ def D3D11_DEPTH_STENCIL_DESC(data):
+     }
+     """
+     OWN_SIZE = 4 * 4 + 2  # Before start of other structures 4 Longs, 2 Chars
+-    (DepthEnable, DepthWriteMask, DepthFunc, StencilEnable, StencilReadMask, StencilWriteMask) = struct.unpack('LLLLBB', data[:OWN_SIZE])
++    (DepthEnable, DepthWriteMask, DepthFunc, StencilEnable, StencilReadMask, StencilWriteMask) = struct.unpack('<IIIIBB', data[:OWN_SIZE])
+     pos = OWN_SIZE + 2  # +2 for alignment because of 2 chars before
+     FrontFace = D3D11_DEPTH_STENCILOP_DESC(data[pos: pos + D3D11_DEPTH_STENCILOP_DESC.SIZE])
+     pos += D3D11_DEPTH_STENCILOP_DESC.SIZE
+@@ -1532,12 +1547,14 @@ struct_decoders = {
+ 
+ 
+ def represent_data(tree, name, data):
+-    for key in struct_decoders.iterkeys():
++    for key in struct_decoders.keys():
+         if key in name:
+             return struct_decoders[key](data)
+-    if all((31 < ord(chr) < 128) or (chr in ['\t', '\r', '\n']) for chr in data):  # string we will show as string
++    if isinstance(data, str):
+         return data
+-    return binascii.hexlify(data)  # the rest as hex buffer
++    if all(32 <= byte < 128 or byte in (9, 10, 13) for byte in data):
++        return data.decode('ascii')
++    return binascii.hexlify(data).decode('ascii')
+ 
+ 
+ class TaskCombiner:
+@@ -1587,9 +1604,9 @@ class TaskCombiner:
+             begin = end.copy()
+             begin['time'] = self.time_bounds[0]
+             self.complete_task(TaskTypes[begin['type']].split("_")[0], begin, end)
+-        for domain, threads in self.domains.iteritems():
+-            for tid, records in threads['tasks'].iteritems():
+-                for id, per_id_records in records['byid'].iteritems():
++        for domain, threads in self.domains.items():
++            for tid, records in threads['tasks'].items():
++                for id, per_id_records in records['byid'].items():
+                     for begin in per_id_records:
+                         end = begin.copy()
+                         end['time'] = self.time_bounds[1]
+@@ -1615,7 +1632,7 @@ class TaskCombiner:
+                 tasks = get_tasks(id)
+                 if not tasks:  # they can be stacked
+                     tasks = get_tasks(None)
+-                    if not tasks or not tasks[-1].has_key('id') or tasks[-1]['id'] != id:
++                    if not tasks or not ('id' in tasks[-1]) or tasks[-1]['id'] != id:
+                         return None
+             else:
+                 tasks = get_tasks(None)
+@@ -1625,21 +1642,21 @@ class TaskCombiner:
+                 return None
+ 
+         def find_task(id):
+-            for thread_stacks in domain['tasks'].itervalues():  # look in all threads
+-                if thread_stacks['byid'].has_key(id) and thread_stacks['byid'][id]:
++            for thread_stacks in domain['tasks'].values():  # look in all threads
++                if (id in thread_stacks['byid']) and thread_stacks['byid'][id]:
+                     return thread_stacks['byid'][id][-1]
+                 else:
+                     for item in thread_stacks['stack']:
+-                        if item.has_key('id') and item['id'] == id:
++                        if ('id' in item) and item['id'] == id:
+                             return item
+ 
+         def get_stack(tid):
+             stack = []
+-            for domain in self.domains.itervalues():
+-                if not domain['tasks'].has_key(tid):
++            for domain in self.domains.values():
++                if not (tid in domain['tasks']):
+                     continue
+                 thread = domain['tasks'][tid]
+-                for byid in thread['byid'].itervalues():
++                for byid in thread['byid'].values():
+                     stack += byid
+                 if thread['stack']:
+                     stack += thread['stack']
+@@ -1657,7 +1674,7 @@ class TaskCombiner:
+             return None
+ 
+         if fn == "task_begin" or fn == "task_begin_overlapped":
+-            if not (data.has_key('str') or data.has_key('pointer')):
++            if not (('str' in data) or ('pointer' in data)):
+                 data['str'] = 'Unknown'
+             self.time_bounds[0] = min(self.time_bounds[0], data['time'])
+             if 'delta' in data and data['delta']:  # turbo mode, only begins are written
+@@ -1676,12 +1693,12 @@ class TaskCombiner:
+                 self.complete_task('task', item, data)
+             else:
+                 assert (self.tree["ring_buffer"] or self.tree['cuts'])
+-                if data.has_key('str'):  # nothing to show without name
++                if ('str' in data):  # nothing to show without name
+                     self.no_begin.append(data)
+         elif fn == "frame_begin":
+-            get_tasks(data['id'] if data.has_key('id') else None).append(data)
++            get_tasks(data['id'] if ('id' in data) else None).append(data)
+         elif fn == "frame_end":
+-            frames = get_tasks(data['id'] if data.has_key('id') else None)
++            frames = get_tasks(data['id'] if ('id' in data) else None)
+             index = get_last_index(frames, 7)
+             if index is not None:
+                 item = frames.pop(index)
+@@ -1689,22 +1706,22 @@ class TaskCombiner:
+             else:
+                 assert (self.tree["ring_buffer"] or self.tree['cuts'])
+         elif fn == "metadata_add":
+-            if data.has_key('id'):
++            if ('id' in data):
+                 task = get_task(data['id'])
+                 if task:
+                     args = task.setdefault('args', {})
+                 else:
+                     args = thread['args'].setdefault(data['id'], {})
+ 
+-                args[data['str']] = data['delta'] if data.has_key('delta') else represent_data(self.tree, data['str'], data['data']) if data.has_key('data') else '0x0'
++                args[data['str']] = data['delta'] if ('delta' in data) else represent_data(self.tree, data['str'], data['data']) if ('data' in data) else '0x0'
+             else:  # global metadata
+                 self.global_metadata(data)
+         elif fn == "object_snapshot":
+-            if data.has_key('args'):
++            if ('args' in data):
+                 args = data['args'].copy()
+             else:
+                 args = {'snapshot': {}}
+-            if data.has_key('data'):
++            if ('data' in data):
+                 state = data['data']
+                 for pair in state.split(","):
+                     (key, value) = tuple(pair.split("="))
+@@ -1713,7 +1730,7 @@ class TaskCombiner:
+             self.complete_task(fn, data, data)
+         elif fn in ["marker", "counter", "object_new", "object_delete"]:
+             if fn == "marker" and data['data'] == 'task':
+-                markers = get_tasks("marker_" + (data['id'] if data.has_key('id') else ""))
++                markers = get_tasks("marker_" + (str(data['id']) if ('id' in data) else ""))
+                 if markers:
+                     item = markers.pop()
+                     item['type'] = 7  # frame_begin
+@@ -1737,7 +1754,7 @@ class TaskCombiner:
+                 if data['domain'] == 'Memory':
+                     size = int(data['str'].split('<')[1].split('>')[0])
+                     prev_value = 0.
+-                    if self.memory.has_key(size):
++                    if (size in self.memory):
+                         prev_value = self.memory[size]
+                     delta = data['delta'] - prev_value  # data['delta'] has current value of the counter
+                     self.total_memory += delta * size
+@@ -1757,23 +1774,23 @@ class TaskCombiner:
+                             self.complete_task(fn, data, data)
+                             self.prev_memory = data
+                         return
+-                if data.has_key('id') and thread['args'].has_key(data['id']):
++                if ('id' in data) and (data['id'] in thread['args']):
+                     data['args'] = thread['args'][data['id']]
+                     del thread['args'][data['id']]
+                 self.complete_task(fn, data, data)
+         elif fn == "relation":
+             self.relation(
+                 data,
+-                get_task(data['id'] if data.has_key('id') else None),
++                get_task(data['id'] if ('id' in data) else None),
+                 get_task(data['parent']) or find_task(data['parent'])
+             )
+         else:
+             assert (not "Unsupported type:" + fn)
+ 
+     def flush_counters(self, domain, data):
+-        for name, counter in domain['counters'].iteritems():
++        for name, counter in domain['counters'].items():
+             common_data = data.copy()
+-            common_data['time'] = counter['begin'] + (counter['end'] - counter['begin']) / 2
++            common_data['time'] = counter['begin'] + (counter['end'] - counter['begin']) // 2
+             common_data['str'] = name
+             common_data['delta'] = sum(counter['values']) / len(counter['values'])
+             self.complete_task('counter', common_data, common_data)
+@@ -1822,8 +1839,8 @@ class GraphCombiner(TaskCombiner):
+         if type == 'task':
+             task = domain['tasks'].setdefault(self.get_name_ex(begin), {'time': []})
+             task['time'].append(end['time'] - begin['time'])
+-            if begin.has_key('__file__'):
+-                task['src'] = begin['__file__'] + ":" + begin['__line__']
++            if ('__file__' in begin):
++                task['src'] = begin['__file__'] + ":" + str(begin['__line__'])
+             tasks = self.domains[begin['domain']]['tasks']
+             stack = tasks[tid]['stack'] if tid in tasks else []
+             if len(stack):
+@@ -1847,7 +1864,7 @@ class GraphCombiner(TaskCombiner):
+             elif 'delete' in type:
+                 object['destroy'] = begin['time']
+         else:
+-            print "Unhandled:", type
++            print("Unhandled:", type)
+ 
+     def make_id(self, domain, name):
+         import re
+@@ -1859,7 +1876,7 @@ class GraphCombiner(TaskCombiner):
+             self.add_relation({'label': self.get_name_ex(data['str']), 'from': self.make_id(head['domain'], self.get_name_ex(head['str'])), 'to': self.make_id(tail['domain'], self.get_name_ex(tail['str'])), 'color': 'red'})
+ 
+     def add_relation(self, relation):
+-        key = frozenset(relation.iteritems())
++        key = frozenset(relation.items())
+         if key in self.relations:
+             return
+         self.relations[key] = relation
+@@ -1898,6 +1915,9 @@ class Collector:
+         import json
+         cls.log("Environment: %s" % json.dumps(env.data, sort_keys=True, indent=4, separators=(',', ': ')))
+         """
++        if not any(key in kwargs for key in ('text', 'universal_newlines', 'encoding', 'errors')):
++            kwargs['text'] = True
++            kwargs['errors'] = 'replace'
+         (out, err) = subprocess.Popen(cmd, shell=True, **kwargs).communicate()
+         cls.log("\ncmd:\t%s:\nout:\t%s\nerr:\t%s\ntime: %s" % (cmd, str(out).strip(), str(err).strip(), str(timedelta(seconds=(time.time() - start_time)))), err)
+         return out, err
+@@ -1936,8 +1956,9 @@ class Collector:
+         return instances
+ 
+ if __name__ == "__main__":
++    sys.modules["sea_runtool"] = sys.modules[__name__]
+     start_time = time.time()
+     main()
+     elapsed = time.time() - start_time
+-    print "Time Elapsed:", str(timedelta(seconds=elapsed)).split('.')[0]
++    print("Time Elapsed:", str(timedelta(seconds=elapsed)).split('.')[0])
+ 
