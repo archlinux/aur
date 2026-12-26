@@ -1,9 +1,9 @@
 # Maintainer: Keith Raghubar <aur.archlinux.org.buckskin000@passmail.net>
 
 pkgname=sysforge-git
-pkgver=4.1.0.r0.g0000000  # updated dynamically by pkgver()
+pkgver=4.2.0.r0.g0000000  # updated dynamically by pkgver()
 pkgrel=1
-pkgdesc="AUR helper that builds and tracks packages tuned to your CPU with PGO, BOLT and LTO (git)"
+pkgdesc="AUR helper that catches library breakage after every update and diagnoses graphics stack issues (git)"
 arch=('any')
 url="https://github.com/KeithRaghubar/sysforge"
 license=('MIT')
@@ -116,6 +116,8 @@ package() {
         "$pkgdir/usr/share/libalpm/hooks/sysforge-buildstate.hook"
     install -Dm644 etc/pacman.d/hooks/sysforge-artifacts.hook \
         "$pkgdir/usr/share/libalpm/hooks/sysforge-artifacts.hook"
+    install -Dm644 etc/pacman.d/hooks/sysforge-linkage.hook \
+        "$pkgdir/usr/share/libalpm/hooks/sysforge-linkage.hook"
     install -Dm755 tools/pacman-hook-helper.sh \
         "$pkgdir/usr/lib/sysforge/pacman-hook-helper.sh"
 }
