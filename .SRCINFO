@@ -1,6 +1,6 @@
 pkgbase = wl-plant
 	pkgdesc = A suckless wayland daemonless notification utility
-	pkgver = 1.1
+	pkgver = 1.2
 	pkgrel = 2
 	url = https://github.com/gitRaiku/plant
 	install = wl-plant.install
@@ -9,9 +9,9 @@ pkgbase = wl-plant
 	makedepends = make
 	makedepends = wayland-protocols
 	depends = wayland
-	depends = wlroots0.18
-	source = https://github.com/gitRaiku/plant/archive/refs/tags/v1.1.tar.gz
-	source = https://github.com/gitRaiku/plant/releases/download/v1.1/config.h
+	depends = wlroots0.20
+	source = https://github.com/gitRaiku/plant/archive/refs/tags/v1.2.tar.gz
+	source = https://github.com/gitRaiku/plant/releases/download/v1.2/config.h
 	sha256sums = d2e4189978de51c6f007ffc87776483525f4174faaef4dab73e37471364b66d5
 	sha256sums = 3651b84af8dcf556e955639cb393c42144a07cd35e9e21b4b78b332fbd8e88b7
 

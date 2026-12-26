@@ -1,12 +1,12 @@
 # Maintainer: Raiku <rikunn.rikunn@proton.me>
 pkgname=wl-plant
-pkgver=1.1
+pkgver=1.2
 pkgrel=2
 url="https://github.com/gitRaiku/plant"
 pkgdesc="A suckless wayland daemonless notification utility"
 arch=(any)
 license=('GPL-3.0')
-depends=('wayland' 'wlroots0.18')
+depends=('wayland' 'wlroots0.20')
 makedepends=('make' 'wayland-protocols')
 install="${pkgname}.install"
 source=("https://github.com/gitRaiku/plant/archive/refs/tags/v$pkgver.tar.gz"
