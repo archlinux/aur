@@ -1,8 +1,9 @@
-# Maintainer: Caltlgin Stsodaat <contact@fossdaily.xyz>
+# Maintainer: kleintux <reg-archlinux AT klein DOT tuxli DOT ch> 
+# Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 
 pkgname=qvge
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Qt Visual Graph Editor'
 arch=('x86_64')
 url='https://github.com/ArsMasiuk/qvge'
@@ -12,6 +13,12 @@ makedepends=('imagemagick' 'setconf')
 optdepends=('graphviz: auto-layout of graphs')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('b86c85186c41cede6f2bbf02f91ad92c2b977fdb3cbfbbc32904eb3db3bf592c')
+
+prepare() {
+  cd "${pkgname}-${pkgver}/src/${pkgname}/linux"
+  sed -i 's/qvgeapp/qvge/g' ${pkgname}.desktop
+  exit
+}
 
 build() {
   cd "${pkgname}-${pkgver}/src"

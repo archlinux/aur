@@ -1,7 +1,7 @@
 pkgbase = qvge
 	pkgdesc = Qt Visual Graph Editor
 	pkgver = 0.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ArsMasiuk/qvge
 	arch = x86_64
 	license = MIT
