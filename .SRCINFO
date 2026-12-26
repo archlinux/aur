@@ -1,6 +1,6 @@
 pkgbase = platinumspoon-git
 	pkgdesc = Bulk downloader for supported file hosts and direct links (git)
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/NasirA1991/PlatinumSpoon
 	arch = any

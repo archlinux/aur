@@ -1,7 +1,7 @@
 # Maintainer: Nasir A. <112448715+NasirA1991@users.noreply.github.com>
 # Rendered by .github/workflows/aur-git.yml.
 pkgname=platinumspoon-git
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 pkgdesc="Bulk downloader for supported file hosts and direct links (git)"
 arch=('any')
@@ -24,8 +24,8 @@ sha256sums=('SKIP')
 pkgver() {
     cd "$srcdir/$pkgname"
     local base
-    base=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//') || base=1.7.1
-    printf '%s.r%s.g%s' "${base:-1.7.1}" \
+    base=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//') || base=1.7.2
+    printf '%s.r%s.g%s' "${base:-1.7.2}" \
         "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
