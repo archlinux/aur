@@ -5,12 +5,12 @@
 
 pkgname=conduit
 pkgver=0.10.18
-pkgrel=1
+pkgrel=2
 pkgdesc='A simple, fast and reliable chat server powered by Matrix'
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url='https://conduit.rs'
 license=('Apache-2.0')
-depends=('gcc-libs')
+depends=('libstdc++')
 makedepends=('clang' 'git' 'rust')
 options=('!lto')
 backup=("etc/${pkgname}.toml")

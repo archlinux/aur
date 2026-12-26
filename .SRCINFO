@@ -1,7 +1,7 @@
 pkgbase = conduit
 	pkgdesc = A simple, fast and reliable chat server powered by Matrix
 	pkgver = 0.10.18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://conduit.rs
 	arch = arm
 	arch = armv6h
@@ -13,7 +13,7 @@ pkgbase = conduit
 	makedepends = clang
 	makedepends = git
 	makedepends = rust
-	depends = gcc-libs
+	depends = libstdc++
 	options = !lto
 	backup = etc/conduit.toml
 	source = conduit::git+https://gitlab.com/famedly/conduit.git#tag=v0.10.18
