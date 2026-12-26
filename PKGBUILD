@@ -2,12 +2,12 @@
 # Updated by .github/workflows/release.yml: pkgver and sha256sums are filled in per release.
 # depends/makedepends are also what CI installs, so keep them complete.
 pkgname=aronnax
-pkgver=0.1.5
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Nemo fork that doubles as the system file chooser (xdg-desktop-portal FileChooser backend)"
 arch=('x86_64')
 url="https://github.com/hoxton314/aronnax"
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
+license=('GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later')
 depends=(
   at-spi2-core
   bash
@@ -27,6 +27,7 @@ depends=(
   json-glib
   libexif
   libgcc
+  libgsf
   libx11
   libxmlb
   pango
@@ -41,7 +42,6 @@ makedepends=(
   glib2-devel
   gobject-introspection
   intltool
-  libgsf
   meson
 )
 optdepends=(
@@ -49,13 +49,17 @@ optdepends=(
   'cinnamon-translations: i18n'
   'ffmpegthumbnailer: support for video thumbnails'
   'ghostscript: search helpers support for PostScript files'
+  'gnome-disk-utility: "Mount archive" action'
   'gvfs-smb: browse and pick files on SMB shares'
-  'libgsf: search helpers support for MS Office files'
   'libreoffice: search helpers support for legacy MS PowerPoint files'
   'poppler: search helpers support for PDF files'
+  'python-html2text: search helpers support for EPUB files, with unzip'
+  'python-xlrd: search helpers support for legacy MS Excel files'
+  'unzip: search helpers support for EPUB files, with python-html2text'
+  'xdg-utils: open the actions folder from the layout editor'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('435869b65f7520054773d6c2877badf443ebd0548eb81f978e085a8b48cd9133')
+sha256sums=('6ff83d7c025e63dd53209acf3eef63bd4ee0ce2a20fb1c7e2fa5f7f439b28634')
 
 build() {
   arch-meson "${pkgname}-${pkgver}" build -D gtk_layer_shell=true
