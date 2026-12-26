@@ -4,7 +4,7 @@
 
 pkgname=ivtv-utils
 pkgver=1.4.1
-pkgrel=12
+pkgrel=13
 pkgdesc="Userspace utilities for Hauppauge PVR cards"
 arch=('x86_64' 'i686' 'pentium4')
 license=('GPL')
@@ -14,7 +14,7 @@ url="http://ivtvdriver.org"
 #         "http://dl.ivtvdriver.org/ivtv/firmware/ivtv-firmware.tar.gz")
 source=("http://us.archive.ubuntu.com/ubuntu/pool/multiverse/i/${pkgname}/${pkgname}_${pkgver}.orig.tar.gz"
         "http://pkgs.fedoraproject.org/repo/pkgs/ivtv-firmware/ivtv-firmware-20080701.tar.gz/b9a871f1c569025be9c48a77b3515faf/ivtv-firmware-20080701.tar.gz")
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 # No conflicts=('v4l-utils'): v4l-utils has grown its own same-named
 # ivtv-ctl binary (a real collision, unlike the already-resolved
 # historical v4l2-ctl overlap below) -- rather than blanket-conflict
