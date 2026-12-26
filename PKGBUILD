@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=usql
-pkgver=0.21.6
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -9,7 +9,7 @@ url="https://github.com/xo/usql"
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('2997ae39ff509694aa7ce8e60dcf6b2ff2c431e0908332a7c28e95db64521c15')
+sha256sums=('8cf1289f427268031e41a5c8ba6a3d843b0a26fc8f6da346f59e9531323c2a83')
 
 build() {
     cd $pkgname-$pkgver

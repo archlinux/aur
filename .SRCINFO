@@ -1,6 +1,6 @@
 pkgbase = usql
 	pkgdesc = A universal command-line interface for SQL databases
-	pkgver = 0.21.6
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/xo/usql
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = usql
 	arch = aarch64
 	license = MIT
 	makedepends = go
-	source = usql-0.21.6.tar.gz::https://github.com/xo/usql/archive/v0.21.6.tar.gz
-	sha256sums = 2997ae39ff509694aa7ce8e60dcf6b2ff2c431e0908332a7c28e95db64521c15
+	source = usql-0.22.1.tar.gz::https://github.com/xo/usql/archive/v0.22.1.tar.gz
+	sha256sums = 8cf1289f427268031e41a5c8ba6a3d843b0a26fc8f6da346f59e9531323c2a83
 
 pkgname = usql
