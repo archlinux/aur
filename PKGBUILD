@@ -61,7 +61,7 @@ package() {
   )
 
   find sgx_debian_local_repo -name '*.deb' -print \
-    -exec sh -euc 'ar -p "$1" -O data.tar.xz | tar -x --xz -C "$2"' -- {} "${pkgdir}" \;
+    -exec sh -euc 'ar -p "${1}" -O data.tar.xz | tar -x --xz -C "${2}"' -- {} "${pkgdir}" \;
 
   # required users and groups
   install -vD -m644 intel-sgx-sysusers.conf \
