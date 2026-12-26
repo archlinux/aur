@@ -1,6 +1,6 @@
 pkgbase = nvenc
 	pkgdesc = NVIDIA Video Codec based command line encoder
-	pkgver = 9.44
+	pkgver = 9.45
 	pkgrel = 1
 	url = https://github.com/rigaya/NVEnc
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = nvenc
 	depends = vapoursynth
 	depends = libdovi
 	depends = onnxruntime-opt-cuda
-	source = git+https://github.com/rigaya/NVEnc.git#tag=9.44
+	source = git+https://github.com/rigaya/NVEnc.git#tag=9.45
 	source = onnxruntime-find.patch
-	sha256sums = e224c367899392fbe9c0f0c53eefb662443e025e7e62de6415ac9ecc3afcdbcf
+	sha256sums = a7b913a926433dddf9efb24dccbeb233228435211cf81f71e48cfd4439cae9d7
 	sha256sums = 206794b06a69ee057638efeaa124e1ca92282ce8a2efa8799cfd4094b4819bd5
 
 pkgname = nvenc
