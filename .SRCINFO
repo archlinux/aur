@@ -1,6 +1,6 @@
 pkgbase = pathviz-bin
 	pkgdesc = Small packet path visualizer for Linux
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/iximiuz/pathviz
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pathviz-bin
 	provides = pathviz
 	conflicts = pathviz
 	options = !debug
-	source_x86_64 = pathviz-bin-0.2.0-x86_64.tar.gz::https://github.com/iximiuz/pathviz/releases/download/v0.2.0/pathviz_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0705b185e3d9df309694cb4b5d701894f9fcec2b3e7faf1e44d94781dd2373de
-	source_aarch64 = pathviz-bin-0.2.0-aarch64.tar.gz::https://github.com/iximiuz/pathviz/releases/download/v0.2.0/pathviz_linux_arm64.tar.gz
-	sha256sums_aarch64 = 351772db46757c9c9ed9907d1befe21571ed7c97a29034a927cea0976ef1dddf
+	source_x86_64 = pathviz-bin-0.2.1-x86_64.tar.gz::https://github.com/iximiuz/pathviz/releases/download/v0.2.1/pathviz_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3859a729b07e269c75c2c62cb1254b94a81d81ddf2615f8addc1a6914120accf
+	source_aarch64 = pathviz-bin-0.2.1-aarch64.tar.gz::https://github.com/iximiuz/pathviz/releases/download/v0.2.1/pathviz_linux_arm64.tar.gz
+	sha256sums_aarch64 = 14598d10926047475ec198dc3b1165410efdd21f0fbe2376c1eaf318d14f4311
 
 pkgname = pathviz-bin

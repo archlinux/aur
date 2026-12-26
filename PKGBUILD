@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pathviz-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Small packet path visualizer for Linux"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/pathviz_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/pathviz_linux_arm64.tar.gz")
-sha256sums_x86_64=('0705b185e3d9df309694cb4b5d701894f9fcec2b3e7faf1e44d94781dd2373de')
-sha256sums_aarch64=('351772db46757c9c9ed9907d1befe21571ed7c97a29034a927cea0976ef1dddf')
+sha256sums_x86_64=('3859a729b07e269c75c2c62cb1254b94a81d81ddf2615f8addc1a6914120accf')
+sha256sums_aarch64=('14598d10926047475ec198dc3b1165410efdd21f0fbe2376c1eaf318d14f4311')
 
 package() {
   install -Dm755 "pathviz" "${pkgdir}/usr/bin/pathviz"
