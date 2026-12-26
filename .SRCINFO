@@ -1,14 +1,14 @@
 pkgbase = dbhub-mcp-server
 	pkgdesc = Database MCP server for Postgres, MySQL, MariaDB, SQL Server, Oracle and SQLite
-	pkgver = 2.7.1
+	pkgver = 2.7.2
 	pkgrel = 1
 	url = https://github.com/bytebase/dbhub
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs>=22.5.0
-	noextract = dbhub-2.7.1.tgz
-	source = https://registry.npmjs.org/@bytebase/dbhub/-/dbhub-2.7.1.tgz
-	sha256sums = e1f257b355ec904d8c55c2f5d0cb8ed4fdf6b907ffb8661520a955e553464a40
+	noextract = dbhub-2.7.2.tgz
+	source = https://registry.npmjs.org/@bytebase/dbhub/-/dbhub-2.7.2.tgz
+	sha256sums = 32db9cfe840124aa5722f78b84b49889e050e4c8887251ba28043c7427032b65
 
 pkgname = dbhub-mcp-server
