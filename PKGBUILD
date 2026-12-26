@@ -1,12 +1,12 @@
 # Maintainer: Raiku <rikunn.rikunn@proton.me>
 pkgname=wl-neco
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=2
 url="https://github.com/gitRaiku/neco"
 pkgdesc="A wayland bouncing neco"
 arch=(any)
 license=('GPL-3.0')
-depends=('wayland' 'wlroots0.18')
+depends=('wayland' 'wlroots0.20')
 makedepends=('make' 'wayland-protocols')
 source=("https://github.com/gitRaiku/neco/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('b6d30abe5896c8bdaf0278c5bcb3e8d82f21ecf3c3ce574c803ef29db0f74764')
