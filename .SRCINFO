@@ -1,0 +1,22 @@
+pkgbase = ipclue
+	pkgdesc = GeoClue2-compatible IP location service
+	pkgver = 0.3.5
+	pkgrel = 1
+	url = https://github.com/lingdiansr/ipclue
+	install = ipclue.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = rust
+	depends = glibc
+	depends = libgcc
+	depends = jq>=1.8.2
+	depends = systemd
+	depends = dbus
+	provides = geoclue
+	conflicts = geoclue
+	options = !lto
+	backup = etc/ipclue/config.toml
+	source = ipclue-0.3.5.tar.gz::https://github.com/lingdiansr/ipclue/archive/refs/tags/v0.3.5.tar.gz
+	sha256sums = c2a70c4643a238cefd72d170089b5b4d6f0d4908eb8619cd8587ad4645878811
+
+pkgname = ipclue
