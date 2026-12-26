@@ -1,7 +1,7 @@
 # Maintainer: jandrus <jlandrus@protonmail.com>
 pkgbase=seebeck
 pkgname=('seebeck-node' 'seebeck-monitor')
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Agent-first, zero-Docker Linux hardware fleet monitor (stateless HTTP GET node + central monitor)"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('AGPL-3.0-only')
 makedepends=('cargo' 'nodejs' 'npm') # a C compiler for SQLite comes with base-devel
 options=('!lto')
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('41797658fc619b73a89d4eb5809d54a750ad224f292bd8328358e18048693955')
+sha256sums=('669efea00fa3e16528ccc6629cf0327a632d949bdcd8a9c53fd2cdee8f1115e4')
 
 prepare() {
   cd "${pkgbase}-${pkgver}"
