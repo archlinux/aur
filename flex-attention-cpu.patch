@@ -1,0 +1,25 @@
+--- a/src/diffusers/models/attention_dispatch.py
++++ b/src/diffusers/models/attention_dispatch.py
+@@ -3761,6 +3761,22 @@
+         kernel_options = kernel_options or None
+ 
+     query, key, value = (x.permute(0, 2, 1, 3) for x in (query, key, value))
++
++    # On CPU, recent PyTorch versions reject inputs that require gradients in `flex_attention`, which also
++    # materializes the full attention scores several times. Use SDPA with the same mask instead.
++    if query.device.type == "cpu" and not return_lse:
++        dense_mask = None
++        if score_mod is not None:
++            dense_mask = attn_mask
++        elif block_mask is not None:
++            dense_mask = flex_attention.create_mask(
++                block_mask.mask_mod, *block_mask.kv_num_blocks.shape[:2], seq_len_q, seq_len_kv, query.device
++            )
++        out = torch.nn.functional.scaled_dot_product_attention(
++            query, key, value, attn_mask=dense_mask, scale=scale, enable_gqa=enable_gqa
++        )
++        return out.permute(0, 2, 1, 3)
++
+     out = flex_attention.flex_attention(
+         query=query,
+         key=key,

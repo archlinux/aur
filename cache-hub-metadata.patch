@@ -1,0 +1,46 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -19,6 +19,9 @@
+ import warnings
+ from os.path import abspath, dirname, join
+ 
++from huggingface_hub import set_client_factory
++from huggingface_hub.utils._http import default_client_factory
++
+ 
+ # allow having multiple repository checkouts and not needing to remember to rerun
+ # 'pip install -e .[dev]' when switching between checkouts and running tests.
+@@ -30,6 +33,33 @@
+ warnings.simplefilter(action="ignore", category=FutureWarning)
+ 
+ 
++def _caching_client_factory():
++    """
++    Client for `huggingface_hub` that remembers the metadata of the model repos. The tests load the same few repos over
++    and over, and the Hub only allows 500 anonymous API calls per 5 minutes.
++    """
++    client = default_client_factory()
++    send = client.send
++    cache = {}
++
++    def cached_send(request, **kwargs):
++        if request.method != "GET" or not request.url.path.startswith("/api/models/") or kwargs.get("stream"):
++            return send(request, **kwargs)
++        key = str(request.url)
++        if key not in cache:
++            response = send(request, **kwargs)
++            if response.status_code not in (200, 404):
++                return response
++            cache[key] = response
++        return cache[key]
++
++    client.send = cached_send
++    return client
++
++
++set_client_factory(_caching_client_factory)
++
++
+ def pytest_configure(config):
+     config.addinivalue_line("markers", "big_accelerator: marks tests as requiring big accelerator resources")
+     config.addinivalue_line("markers", "lora: marks tests for LoRA/PEFT functionality")
