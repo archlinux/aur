@@ -1,18 +1,20 @@
 pkgbase = libgav1
-	pkgdesc = A main profile (0) and high profile (1) compliant AV1 decoder
-	pkgver = 0.18.0
+	pkgdesc = A Main profile (0), High profile (1) and Professional profile (2) compliant AV1 decoder
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://chromium.googlesource.com/codecs/libgav1/
 	arch = x86_64
-	license = Apache
-	makedepends = git
+	license = Apache-2.0
 	makedepends = cmake
-	depends = gcc-libs
-	source = git+https://chromium.googlesource.com/codecs/libgav1#tag=v0.18.0
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = git+https://chromium.googlesource.com/codecs/libgav1#tag=v0.20.0
 	source = git+https://github.com/abseil/abseil-cpp.git#tag=20220623.0
 	source = git+https://github.com/google/googletest.git#tag=release-1.12.1
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 488513b955f90b0f965be248631fedab0f27714c49632eb58389c2ff18815199
+	sha256sums = f0f90efec74a4b980701c6179c8d0d1914f049b1b2e97be5f9a99d18616a8cc9
+	sha256sums = 2acda2cf88e375a7638f521f25c61b308d0eae8a7e188a54fafa2f2c8c2a063f
 
 pkgname = libgav1
