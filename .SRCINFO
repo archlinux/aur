@@ -1,0 +1,20 @@
+pkgbase = flex-decompiler-bin
+	pkgdesc = Static binary decompiler written in Blood (CLI and MCP server)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://azgdo.github.io/flex/
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-proprietary
+	depends = glibc
+	optdepends = gdb: gdbserver backend for flex-mcp live debugging
+	provides = flex-decompiler
+	conflicts = flex-decompiler
+	options = !strip
+	options = !debug
+	source_x86_64 = flex-0.2.0-linux-x86_64.tar.gz::https://azgdo.github.io/flex//releases/download/v0.2.0/flex-v0.2.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3d5b5d91b8028775717ff6c60f75926a094fd9fffc187b878d3915911c75274e
+	source_aarch64 = flex-0.2.0-linux-aarch64.tar.gz::https://azgdo.github.io/flex//releases/download/v0.2.0/flex-v0.2.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3f28d33fb975347987d00fb75547b321d11b66389adfe6b369cae656736fca19
+
+pkgname = flex-decompiler-bin
