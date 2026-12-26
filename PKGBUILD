@@ -4,12 +4,12 @@
 
 pkgname=oggvideotools
 pkgver=0.9.1
-pkgrel=2
+pkgrel=3
 pkgdesc='A collection of tools for manipulating Ogg video files'
 arch=('x86_64')
 url="https://sourceforge.net/projects/$pkgname/"
 license=('GPL-2.0-or-later')
-depends=('bc' 'gd' 'libtheora' 'libvorbis')
+depends=('bc' 'gd' 'libstdc++' 'libtheora' 'libvorbis')
 makedepends=('boost' 'cmake' 'libogg')
 _debian_patches='https://salsa.debian.org/multimedia-team/oggvideotools/-/raw/122047a7cf644e282906370f277ae83b4672e5e4/debian/patches'
 source=(

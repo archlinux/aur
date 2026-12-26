@@ -1,7 +1,7 @@
 pkgbase = oggvideotools
 	pkgdesc = A collection of tools for manipulating Ogg video files
 	pkgver = 0.9.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://sourceforge.net/projects/oggvideotools/
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -10,6 +10,7 @@ pkgbase = oggvideotools
 	makedepends = libogg
 	depends = bc
 	depends = gd
+	depends = libstdc++
 	depends = libtheora
 	depends = libvorbis
 	source = https://downloads.sourceforge.net/project/oggvideotools/oggvideotools/oggvideotools-0.9.1/oggvideotools-0.9.1.tar.bz2
