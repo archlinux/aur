@@ -5,7 +5,7 @@
 
 pkgname=pxsum-bin
 _pkgname=pxsum
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc='CLI utility to calculate/verify checksum of decoded pixel image data, written in Rust'
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('WTFPL')
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 source=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/${_pkgname}_$pkgver-1_amd64.deb")
-sha256sums=('0688ecfd4f2b2941628e8a6f8d7efd176e2ff8432377de1e1c1a3ffcd6a75173')
+sha256sums=('49dd850c5e6d08df26e9e6209e09a4913802d5705a0c627cdc2269567c1d7144')
 
 package() {
   # extract package data
