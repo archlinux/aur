@@ -2,51 +2,126 @@
 # Contributor: Hugo Osvaldo Barrera <hugo at osvaldobarrera dot com dot ar>
 
 pkgname=hybrid-encoder
-pkgver=20260321
+pkgver=20261221.1
+_appimage_ver=2026.12.21.1
 pkgrel=1
-pkgdesc="A very complete gui for video encoding"
+pkgdesc="A very complete GUI for video encoding"
 arch=('x86_64')
+url="https://www.selur.de/"
+license=('LicenseRef-Hybrid')
 options=(!strip)
-license=('custom')
-depends=('framecounter' 'freetype2' 'glib2' 'openssl' 'qt6-multimedia')
-optdepends=('aften: support for AC-3 audio encoding'
-'bdsup2subpp-git: support for subtitle converison for image based stream formats'
-'dcaenc: support for DTS audio encoding'
-'delaycut: AC-3, DTS, MPA and WAV audio delay and cutting support' 
-'divx265: support for H.265 video encoding'  
-'fdkaac: support for AAC audio encoding'
-'flac: support for lossless FLAC audio encoding'
-'gpac: support for MP4 container muxing'
-'kvazaar: support for H.265 video encoding'
-'libvpx: support fot VP8 video encoding'
-'lsdvd: support for listing the content of DVD disks'
-'mediainfo: support for technical and tag information about a video or audio file'
-'mencoder: support for video and audio encoding'
-'mkvtoolnix-cli: support for MKV container muxing'
-'mp4fpsmod: support for MP4 time code modification'
-'mplayer: support for video preview'
-'neroaacenc: support for NERO AAC audio encoding'
-'opus-tools: support for Opus audio encoding'
-'sox: support for processing of audio files'
-'tsmuxer: support for TS container'
-'vapoursynth: A video processing framework with the future in mind'
-'x264: support for H.264 video encoding'
-'x265: support for H.265 video encoding')
-url="http://www.selur.de/"
 
-source_x86_64=(https://www.selur.de/files/hybrid_downloads/Hybrid_${pkgver}_64bit_binary_qt642.zip
-          hybrid.desktop
-          Hybrid.png
-          LICENSE)
+depends=(
+  'bash'
+  'coreutils'
+  'file'
+  'grep'
+  'glibc'
+  'gcc-libs'
+  'fontconfig'
+  'freetype2'
+  'libglvnd'
+  'libx11'
+  'libxcb'
+  'libxau'
+  'libxdmcp'
+  'harfbuzz'
+  'graphite'
+  'expat'
+  'bzip2'
+  'zlib'
+  'gmp'
+  'e2fsprogs'
+  'libdrm'
+  'alsa-lib'
+  'libgpg-error'
+)
+
+optdepends=(
+  'mencoder: additional video encoding support'
+  'mplayer: additional video playback support'
+)
+
+_appimage="Hybrid-${_appimage_ver}-x86_64_oldGlibc.AppImage"
+
+source=(
+  "${_appimage}::https://www.selur.de/files/hybrid_downloads/${_appimage}"
+  "Hybrid-LICENSE"
+)
+
+sha256sums=(
+  '60aee562d6247a068f02a97da13c50f783dc35037c19e4425f546d0d178df1c9'
+  '9b56b57bb0cec33e3964c953f6340004476aad346d9a50dc93b8389ab083c015'
+)
+
+prepare() {
+  cd "$srcdir"
+
+  chmod +x "$_appimage"
+  "./$_appimage" --appimage-extract
+}
 
 package() {
-  cd "${srcdir}"
-  install -D -m755 Hybrid "${pkgdir}"/usr/bin/Hybrid
-  install -D -m644 hybrid.desktop "${pkgdir}"/usr/share/applications/hybrid.desktop
-  install -D -m644 Hybrid.png "${pkgdir}"/usr/share/pixmaps/Hybrid.png
-  install -D -m644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+  local _appdir="$pkgdir/opt/hybrid-encoder"
+
+  # Install extracted AppImage
+  install -d "$_appdir"
+  cp -a "$srcdir/squashfs-root/." "$_appdir/"
+
+  # AppImage extraction preserves restrictive directory permissions
+  find "$_appdir" -type d -exec chmod 755 {} +
+  chmod 755 "$_appdir/AppRun"
+
+  # Helper for bundled 32-bit executables
+  install -Dm755 /dev/stdin "$_appdir/launch-32bit" <<'EOF'
+#!/bin/bash
+
+APPDIR=/opt/hybrid-encoder
+LOADER="$APPDIR/usr/lib32/ld-linux.so.2"
+LIBS="$APPDIR/usr/lib32/lib/i386-linux-gnu:$APPDIR/usr/lib32:$APPDIR/usr/lib"
+
+exec "$LOADER" --library-path "$LIBS" "$@"
+EOF
+
+  # Replace the two 32-bit executables with wrappers
+  for _tool in DivX265 neroAacEnc; do
+    mv "$_appdir/usr/bin/$_tool" "$_appdir/usr/bin/$_tool.real"
+
+    cat > "$_appdir/usr/bin/$_tool" <<EOF
+#!/bin/sh
+exec /opt/hybrid-encoder/launch-32bit \\
+  /opt/hybrid-encoder/usr/bin/$_tool.real "\$@"
+EOF
+
+    chmod 755 "$_appdir/usr/bin/$_tool"
+  done
+
+  # System launcher
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/Hybrid" <<'EOF'
+#!/bin/bash
+
+unset APPIMAGE
+export PATH="/opt/hybrid-encoder/usr/bin:$PATH"
+
+exec /opt/hybrid-encoder/AppRun "$@"
+EOF
+
+  # Desktop integration
+  install -Dm644 /dev/stdin \
+    "$pkgdir/usr/share/applications/hybrid-encoder.desktop" <<'EOF'
+[Desktop Entry]
+Name=Hybrid
+Comment=Video Encoding Tool
+Exec=Hybrid %U
+Icon=hybrid
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;
+StartupNotify=true
+EOF
+
+  install -Dm644 "$_appdir/hybrid.png" \
+    "$pkgdir/usr/share/pixmaps/hybrid.png"
+
+  install -D -m644 "$srcdir/Hybrid-LICENSE" "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }
-sha256sums_x86_64=('a4691620e127a9da26a0968002ba5b4725e6b27b29f273c05b781ca7d8bfc6a8'
-                   '5052a2a78a1d3dc5a2b20b352e9aa01bbc2d9afd0da28de604e970acc216384c'
-                   '4b62792db9e95bb0e4c0969e72001b146b55e5e6af91df81c404d6ef61dd633f'
-                   '9b56b57bb0cec33e3964c953f6340004476aad346d9a50dc93b8389ab083c015')
