@@ -6,9 +6,9 @@ url="https://github.com/Amulet-Team/Amulet-LevelDB"
 license=("LicenseRef-Amulet-Team-License")
 arch=(any)
 pkgver=1.1.1
-pkgrel=1
-makedepends=(python-portalocker python-leveldb python-setuptools git python-versioneer cython gcc-libs glibc zlib cmake)
-depends=(python python-portalocker python-leveldb cython gcc-libs glibc zlib pybind11 python-amulet_pybind11_extensions)
+pkgrel=2
+makedepends=(python-portalocker python-leveldb python-setuptools git python-versioneer cython glibc zlib cmake)
+depends=(python python-portalocker python-leveldb cython libgcc glibc zlib pybind11 python-amulet_pybind11_extensions)
 source=(
 	"git+https://github.com/Amulet-Team/Amulet-LevelDB.git#tag=${pkgver}"
 )
