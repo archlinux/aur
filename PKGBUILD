@@ -16,8 +16,8 @@
 # package; both conflict, and this one sorts first for provider prompts.
 
 pkgname=unsloth-llama.cpp-rocm-bin
-pkgver=b13683.mix.ca6b126
-_commit='b13683-mix-ca6b126'
+pkgver=b13683.mix.249bb36
+_commit='b13683-mix-249bb36'
 pkgrel=1
 # namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
 # lookups and redirections are unavailable; skip detection there so it can
@@ -80,7 +80,7 @@ conflicts=('unsloth-llama.cpp')
 # they can never coexist. replaces makes the swap a single prompt: installing
 # this one while -git is present asks to replace it (and vice versa).
 replaces=('unsloth-llama.cpp-rocm-git')
-depends=('glibc' 'gcc-libs' 'python')
+depends=('glibc' 'libatomic' 'libgcc' 'libstdc++' 'python')
 makedepends=('hip-runtime-amd')
 options=('!strip' '!debug')
 source=(
