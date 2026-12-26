@@ -1,6 +1,6 @@
 pkgbase = zathura-language-server
 	pkgdesc = zathura's language server
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/Freed-Wu/zathura-language-server
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = zathura-language-server
 	depends = python-lsp-tree-sitter
 	depends = python-tree-sitter-zathurarc
 	depends = python-webcolors
-	source = https://files.pythonhosted.org/packages/source/z/zathura_language_server/zathura_language_server-0.1.4.tar.gz
-	sha256sums = 38e6dd7c586cc5a70864c5007c92c623bd8549d05d149e3ca6370b5dd90a6fa4
+	source = https://files.pythonhosted.org/packages/source/z/zathura_language_server/zathura_language_server-0.1.5.tar.gz
+	sha256sums = 6f534d4bbd5adb3c629f9f32655b01a3ca8acf0ca9072fccafe0b25be80af3c7
 
 pkgname = zathura-language-server
