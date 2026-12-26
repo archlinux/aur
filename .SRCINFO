@@ -1,7 +1,7 @@
 pkgbase = tarmac-git
 	pkgdesc = Command line tool to manage Roblox assets
 	pkgver = 0.8.2.r0.g30292b7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Roblox/tarmac
 	arch = aarch64
 	arch = arm
