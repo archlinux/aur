@@ -1,5 +1,5 @@
 pkgname=nekomote
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Lightweight native interactive NEKOPARA (E-mote) anime wallpaper engine for Linux."
 arch=(x86_64)
@@ -18,7 +18,7 @@ optdepends=('libplasma: Use the KDE Wallpaper'
             'libxext: Using wallpaper in the X11 session')
 source=("git+https://github.com/Chocola-X/NekoMote.git#tag=v${pkgver}"
         "0003-fix-test-flags.diff")
-sha256sums=('75784000119808086d5287b5683f0b5fe45970a2717f860db7c379aae80ce836'
+sha256sums=('8821d93f2b6085958ba28bf695f566f39951c1c39cfb50288c51d5af15ee0bcd'
             'ea311d5381df1d1076ee728d25309322738b83fb72531c2072a76b78acc862ad')
 
 
