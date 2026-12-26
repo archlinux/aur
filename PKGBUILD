@@ -1,14 +1,14 @@
 # Maintainer: Nitin Shankar Madhu <nmadhu at umich dot edu>
 pkgname=jackal-agent
 pkgver=0.1.0.r75.g8f8ebfb
-pkgrel=1
-pkgdesc='Jac-native terminal coding agent with CLI and interactive TUI'
+pkgrel=2
+pkgdesc='Jac-native terminal coding agent with jackal (TUI) and jackal-agent (CLI)'
 arch=(x86_64)
 url=https://github.com/chess10kp/jackal
 license=(MIT)
 depends=(glibc openssl ca-certificates git ripgrep)
 optdepends=('nodejs>=18: JavaScript extension host')
-conflicts=(jackal-agent-git)
+conflicts=(jackal jackal-agent-git)
 _commit=8f8ebfbcb3e1cbf81656991994427966e86ff6e8
 _neo=0.7.1
 _compiler=neojac-$_neo-linux-$CARCH.gz
@@ -44,6 +44,6 @@ package() {
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     cd "jackal-$_commit/app"
     install -Dm755 .jac/bin/jackal "$pkgdir/usr/bin/jackal-agent"
-    install -Dm755 .jac/bin/jackal-tui "$pkgdir/usr/bin/jackal-agent-tui"
+    install -Dm755 .jac/bin/jackal-tui "$pkgdir/usr/bin/jackal"
     install -Dm644 plugin_host/{host.mjs,pi_shim.mjs,pi_surface.json,package.json} -t "$pkgdir/usr/lib/jackal-agent/plugin_host"
 }
