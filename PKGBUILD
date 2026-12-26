@@ -4,7 +4,7 @@
 # directory to the AUR as-is, and fill in the checksum after each release.
 
 pkgname=rediff-desktop-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -19,8 +19,11 @@ conflicts=('rediff-desktop-git')
 #                                    pulls in libxau + libxdmcp)
 #   libxkbcommon.so.0     libxkbcommon
 #   libxkbcommon-x11.so.0 libxkbcommon-x11 (separate package!)
+#   libbz2.so.1.0         bzip2     (zip's bzip2-sys, for the zip LSP
+#                                    release assets)
+#   liblzma.so.5          xz        (xz2, for the tar.xz ones)
 # plus `git`, which the app spawns.
-depends=('gcc-libs' 'git' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11')
+depends=('bzip2' 'gcc-libs' 'git' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'xz')
 # wgpu renders through Vulkan or OpenGL, both dlopened at runtime — they
 # never show up in ldd, so the loaders are optional, not hard deps. One of
 # the two is enough; desktop systems ship both.
@@ -29,7 +32,7 @@ optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
 source=("https://github.com/s3rius/rediff/releases/download/$pkgver/rediff-desktop-$pkgver-x86_64.tar.gz")
 # Filled in with the real digest by the release workflow's aur-sync job on
 # the AUR copy after every release; this in-repo template stays SKIP.
-sha256sums=('16ba61a07d47540f934d3b0e9ef49b6824020b6b0ca85f3b9e4457b1e970c2be')
+sha256sums=('15ce1c5b620871367d2f74a670b6d7d6471b3315155fa65d5de379af27f1df8a')
 
 package() {
   install -Dm755 usr/bin/rediff-desktop \
