@@ -1,0 +1,20 @@
+pkgbase = pnnx
+	pkgdesc = Convert PyTorch and ONNX models to ncnn networks
+	pkgver = 20261020
+	pkgrel = 1
+	url = https://github.com/Tencent/ncnn
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = ninja
+	depends = python-pytorch
+	depends = python-torchvision
+	depends = protobuf
+	depends = onnxruntime
+	depends = glibc
+	depends = libstdc++
+	depends = libgcc
+	source = pnnx-20261020.tar.gz::https://github.com/Tencent/ncnn/archive/refs/tags/20261020.tar.gz
+	sha256sums = 968d8d8e65ccadc803322f8238736176e0f9c929fcf484895f58a63e6b227127
+
+pkgname = pnnx
