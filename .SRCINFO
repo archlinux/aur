@@ -1,6 +1,6 @@
 pkgbase = webdav-bin
 	pkgdesc = Standalone WebDAV server (prebuilt)
-	pkgver = 6.0.0
+	pkgver = 6.0.2
 	pkgrel = 1
 	url = https://github.com/hacdias/webdav
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = webdav-bin
 	arch = armv7h
 	arch = armv6h
 	license = MIT
-	provides = webdav=6.0.0
+	provides = webdav=6.0.2
 	conflicts = webdav
 	backup = etc/webdav/config.yml
 	source = config.yml
@@ -19,13 +19,13 @@ pkgbase = webdav-bin
 	sha256sums = f775c6ec0eb47472b7d7a13a10508b5aedf2fa7a92aeb4a8492484e64dd64b56
 	sha256sums = 2e6ceac8a2cbdd85ceb6ebbb7cae7d1ad00b14fc8a7e131da9c7ef573f3246e0
 	sha256sums = f236c800ceb469bbb5fe003866f51881f07637ad940a39bf375804e725996642
-	source_x86_64 = webdav-6.0.0-amd64.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.0/linux-amd64-webdav.tar.gz
-	sha256sums_x86_64 = ad2d01a60344e7089d0ecf8fb11cd69d69f3c0b740365007d8fa0023f2ed9cb9
-	source_aarch64 = webdav-6.0.0-arm64.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.0/linux-arm64-webdav.tar.gz
-	sha256sums_aarch64 = 8e34f043a4a324a4d5b7c827631556b48f266846124ceb5ad75e59b288b5d79a
-	source_armv7h = webdav-6.0.0-armv7.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.0/linux-armv7-webdav.tar.gz
-	sha256sums_armv7h = eaa094e6e30b858df9183485d7cffbdaadb2e0aa7efa7aadd1ad147cefa0ae0d
-	source_armv6h = webdav-6.0.0-armv6.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.0/linux-armv6-webdav.tar.gz
-	sha256sums_armv6h = 29aa3406c1bdb4d1d161f7f4b6afa5b05646d0ff49f5a3fef2aa1de984581acd
+	source_x86_64 = webdav-6.0.2-amd64.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.2/linux-amd64-webdav.tar.gz
+	sha256sums_x86_64 = 8e7458da15d18f20acf078886daccb0eac9e83492880dd30517b4bb20d331ecc
+	source_aarch64 = webdav-6.0.2-arm64.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.2/linux-arm64-webdav.tar.gz
+	sha256sums_aarch64 = d44b7365947456129fdc1bc795b5fe9d877be75bfe7cbf25b23ea7947c22c46c
+	source_armv7h = webdav-6.0.2-armv7.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.2/linux-armv7-webdav.tar.gz
+	sha256sums_armv7h = ff5b8744189a4fd32b139437231b24f9168e11f4e80bdb7bd4773589b24945b8
+	source_armv6h = webdav-6.0.2-armv6.tar.gz::https://github.com/hacdias/webdav/releases/download/v6.0.2/linux-armv6-webdav.tar.gz
+	sha256sums_armv6h = 03f297e92589cb462d7477469cec8980862f02e453413f33102feb0dd17d6dfb
 
 pkgname = webdav-bin
