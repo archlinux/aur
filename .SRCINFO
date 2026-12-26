@@ -1,6 +1,6 @@
 pkgbase = pica-desktop-bin
 	pkgdesc = Native Magpie and local agent configuration desktop client
-	pkgver = 0.2.30
+	pkgver = 0.2.31
 	pkgrel = 1
 	url = https://github.com/ca-x/pica
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = pica-desktop-bin
 	optdepends = pica: terminal interface
 	provides = pica-desktop
 	conflicts = pica-desktop
-	source = pica-desktop-0.2.30.tar.gz::https://github.com/ca-x/pica/releases/download/desktop-v0.2.30/pica-desktop-linux-x86_64.tar.gz
-	sha256sums = 39e539f7c968fb3a49888e0a7656a0797fe259bdea11840f389cf8ec237d0fb0
+	source = pica-desktop-0.2.31.tar.gz::https://github.com/ca-x/pica/releases/download/desktop-v0.2.31/pica-desktop-linux-x86_64.tar.gz
+	sha256sums = bb6b8cf44b0d731aafaeb88d6456a8f87dc6e201592da37c9e11917da5a117d8
 
 pkgname = pica-desktop-bin
