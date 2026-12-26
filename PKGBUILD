@@ -4,7 +4,7 @@
 
 _pkgname=openp2s
 pkgname=${_pkgname}-bin
-pkgver=0.3.0 # renovate: datasource=github-releases depName=wyruweso/openp2s
+pkgver=0.3.2 # renovate: datasource=github-releases depName=wyruweso/openp2s
 pkgrel=1
 pkgdesc="Native Linux client for Azure Point-to-Site VPNs using Microsoft Entra ID authentication (created by Mykhailo Tseluiko)"
 arch=('x86_64')
@@ -18,14 +18,17 @@ license=(
 )
 depends=(
     'ca-certificates-utils'
-    'gcc-libs'
     'glibc'
     'iproute2'
     'libcap-ng'
+    'libgcc'
+    'libstdc++'
     'openssl-3'
     'systemd'
+    'util-linux'
 )
 optdepends=(
+    'libsecret: store session tokens in the desktop keyring via OPENP2S_TOKEN_STORE=keyring'
     'sudo: privilege escalation for openvpn and resolvectl when running unprivileged'
     'xdg-utils: launch browser automatically for Microsoft Entra ID interactive sign-in'
 )
@@ -40,10 +43,8 @@ source_x86_64=(
     "https://github.com/wyruweso/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.tar.gz"
     "${_pkgname}-${pkgver}.1::https://raw.githubusercontent.com/wyruweso/${_pkgname}/v${pkgver}/packaging/${_pkgname}.1"
 )
-sha256sums_x86_64=(
-    'c6b1c496482a28a7df74011e212597d2bcf1aee6f7b1cece6348a9cb0b43f67c'
-    '592d9ea28d225fe39714b591efefaebb2445e5e22c8e71d0e4ea5ee573c71ba0'
-)
+sha256sums_x86_64=('75b7bc61a82e580f33642d9d2303b5cf0ca73b0d352f5978488bb0465900dd7c'
+                   'a77ce0e7592dc62c8b6433079418040f7db4d95fe11cdb1a224542be2eabc21b')
 
 check() {
     local _bundle="${srcdir}/${_pkgname}-${pkgver}-linux-amd64"
@@ -99,6 +100,8 @@ Upstream Contributors:
   - @tgburgin
   - @kennethgeerts
   - @Barum-Niazi
+  - @dieguini
+  - @lucaam
 
 Prior Investigation Attributed by Upstream:
   - cveld (https://github.com/cveld/azure-vpn-client-headless-container)
