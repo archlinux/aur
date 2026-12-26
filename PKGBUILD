@@ -8,7 +8,7 @@ pkgdesc='A lean control panel for your mesh radios'
 arch=('aarch64' 'x86_64')
 url='https://meshctl.ogarcia.me'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('binaryen' 'cargo' 'git' 'rust-wasm' 'trunk' 'wasm-bindgen')
 options=(!lto !debug)
 source=("git+https://github.com/ogarcia/meshctl.git#tag=${pkgver}"
