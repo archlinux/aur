@@ -1,6 +1,6 @@
 pkgbase = cast-helper
 	pkgdesc = Chromecast and AirPlay mirroring and media playback, shared by the Dux Shell Cast plugin and other apps
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/Conava/cast-helper
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = cast-helper
 	optdepends = gst-libav: converting videos
 	optdepends = libheif: HEIC photos
 	optdepends = doubletake-bin: AirPlay mirroring
-	source = cast-helper-0.3.1.tar.gz::https://github.com/Conava/cast-helper/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = b2f5d0133830e15c31493124a0c7906be4a13cf9fbdc4560cc1a7c91f0aedd3c
+	source = cast-helper-0.3.2.tar.gz::https://github.com/Conava/cast-helper/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = b7229d296610de16480302d570235dc909cdd00ddf7c027b885fb65d5838b442
 
 pkgname = cast-helper
