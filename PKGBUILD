@@ -3,7 +3,7 @@
 # below (and .SRCINFO) for a new tag, then publishes. the app inside updates through pacman, not itself
 pkgname=heatsync-chat-bin
 _name=heatsync-chat
-pkgver=0.4.83
+pkgver=0.4.84
 pkgrel=1
 pkgdesc='twitch, kick and youtube chat in one native window, with heatsync emotes (prebuilt release)'
 url='https://github.com/mellen9999/heatsync-chat'
@@ -30,8 +30,8 @@ source_x86_64=("$_name-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_
 source_aarch64=("$_name-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_name-aarch64-linux.tar.gz")
 # >>> release files: packaging/aur.sh rewrites these lines, don't edit by hand
 arch=(x86_64 aarch64)
-sha256sums_x86_64=('26ac7029124edcc6370233128d1bc133ee86a26cd500f11df1ae0e059b1ddd21')
-sha256sums_aarch64=('aac59ed97480177257e70221d4cf281914a1e93d62e41eb6e3a0d1d65769b85a')
+sha256sums_x86_64=('7169c715275ba3ab559e9a6dd75e2601e9a63ba50c924955c2f59914e7890ea7')
+sha256sums_aarch64=('0136dbb271e2d16800b0221f17fbac74e4781b74bbf9e7ff87c6f5b3fe5c6388')
 # <<<
 
 package() {
