@@ -1,7 +1,7 @@
 # Maintainer: SatoshiMoto
 
 pkgname=megabasterd
-pkgver=1.0.34
+pkgver=1.0.36
 pkgrel=1
 epoch=1
 pkgdesc="Yet another unofficial (and ugly) cross-platform MEGA downloader/uploader/streaming suite"
@@ -23,9 +23,9 @@ source_x86_64=("${url}/releases/download/${pkgver}/MegaBasterd2-${pkgver}-Linux-
 source_aarch64=("${url}/releases/download/${pkgver}/MegaBasterd2-${pkgver}-Linux-arm64.zip"
   "app-spade.png::https://raw.githubusercontent.com/tonikelope/megabasterd/${pkgver}/src/ui/assets/app-spade.png"
 )
-sha256sums_x86_64=('bdba2c1ac7d00472940afe166eaa127ed61d4c0db0d5617189a78ddd8c6d38da'
+sha256sums_x86_64=('c615ad31cb463593cd900c1d741ea885677cbde87907dec4905663bf9f9138de'
                    '6faba3d4922d09118ac8677b1d044726f57e13d0aa061885130638c3624ee193')
-sha256sums_aarch64=('ea4e3fc0fcc8d7fe4f6a34ca7bbe334f2946dad4e97e31d5586493cd215886f1'
+sha256sums_aarch64=('ebc739d74f24c4ddf74de2537335a6042b03438f71581f2c719478f61cc09223'
                     '6faba3d4922d09118ac8677b1d044726f57e13d0aa061885130638c3624ee193')
 
 package() {
