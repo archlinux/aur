@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-git
-pkgver=0.1.17.r0.gceb1347efeff
+pkgver=0.1.18.r1.g983b580f0e7f
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
