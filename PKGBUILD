@@ -1,7 +1,7 @@
 # Maintainer: Christian Kühn (damachin3 at proton dot me)
 _pkgbase=coolerdash
 pkgname=${_pkgbase}-git
-pkgver=4.0.1.r0.g68a2252
+pkgver=4.0.2.r0.ga4afec4
 pkgrel=1
 provides=('coolerdash')
 replaces=('coolerdash')
@@ -10,11 +10,11 @@ pkgdesc="Plug-in for CoolerControl that extends the LCD functionality with addit
 arch=('x86_64')
 url="https://github.com/damachine/coolerdash"
 license=('MIT')
-depends=('cairo' 'coolercontrold' 'curl' 'fontconfig' 'gdk-pixbuf2' 'glibc' 'hidapi' 'jansson' 'libusb' 'ttf-roboto')
+depends=('cairo' 'coolercontrold' 'curl' 'fontconfig' 'gdk-pixbuf2' 'glibc' 'jansson' 'ttf-roboto')
 makedepends=('git')
 backup=('var/lib/coolercontrol/plugins/coolerdash/config.json')
 install=coolerdash.install
-_commit=68a2252bf7f3cac18af936c765a6beab74d66d47
+_commit=a4afec423e15203b73d717fbbff027582d308059
 source=("${_pkgbase}::git+https://github.com/damachine/${_pkgbase}.git#commit=${_commit}")
 sha256sums=('SKIP') # SKIP for git repo source builds
 
