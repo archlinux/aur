@@ -1,15 +1,15 @@
 pkgbase = elan-bin
 	pkgdesc = A video and audio annotation tool
 	pkgver = 7.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tla.mpi.nl/tools/tla-tools/elan/
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = alsa-lib
 	depends = ffmpeg
 	depends = freetype2
-	depends = gcc-libs
 	depends = glibc
+	depends = libstdc++
 	depends = libx11
 	depends = libxcb
 	depends = libxext

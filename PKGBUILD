@@ -3,7 +3,7 @@ pkgname=elan-bin
 _pkgname=elan
 _pkgname_caps=ELAN
 pkgver=7.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A video and audio annotation tool"
 arch=('x86_64')
 url="https://tla.mpi.nl/tools/tla-tools/elan/"
@@ -13,8 +13,8 @@ depends=(
   'alsa-lib'
   'ffmpeg'
   'freetype2'
-  'gcc-libs'
   'glibc'
+  'libstdc++'
   'libx11'
   'libxcb'
   'libxext'
