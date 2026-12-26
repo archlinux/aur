@@ -1,6 +1,6 @@
 pkgbase = alma-desktop
 	pkgdesc = Desktop AI agent harness and GUI client for herdr, repackaged from the official Linux release
-	pkgver = 0.4.3086
+	pkgver = 0.4.3090
 	pkgrel = 1
 	url = https://alma.now/
 	arch = x86_64
@@ -17,17 +17,17 @@ pkgbase = alma-desktop
 	optdepends = ffmpeg: H.264 video encoding for remote access
 	optdepends = gtk-layer-shell: Wayland layer shell windows
 	optdepends = libpulse: PulseAudio audio output
-	provides = alma-desktop-bin=0.4.3086
+	provides = alma-desktop-bin=0.4.3090
 	conflicts = alma-desktop-bin
 	conflicts = alma-appimage
-	noextract = alma-0.4.3086-linux-amd64.deb
-	noextract = alma-0.4.3086-linux-arm64.deb
+	noextract = alma-0.4.3090-linux-amd64.deb
+	noextract = alma-0.4.3090-linux-arm64.deb
 	options = !strip
 	options = !debug
 	options = !lto
-	source_x86_64 = alma-0.4.3086-linux-amd64.deb::https://github.com/yetone/alma-releases/releases/download/v0.4.3086/alma-0.4.3086-linux-amd64.deb
-	sha256sums_x86_64 = 111614b3b1c24ba443c588e840c0a23f0beff60638fb2579d136534d382ff725
-	source_aarch64 = alma-0.4.3086-linux-arm64.deb::https://github.com/yetone/alma-releases/releases/download/v0.4.3086/alma-0.4.3086-linux-arm64.deb
-	sha256sums_aarch64 = ff2594b1f11465d80502b386dc584a26a6580e0307661594394508af4c80b195
+	source_x86_64 = alma-0.4.3090-linux-amd64.deb::https://github.com/yetone/alma-releases/releases/download/v0.4.3090/alma-0.4.3090-linux-amd64.deb
+	sha256sums_x86_64 = 2c0a3b8db8711c235221ba6c8749d2e97949fecfe9b81e703204296ed7eb2b6e
+	source_aarch64 = alma-0.4.3090-linux-arm64.deb::https://github.com/yetone/alma-releases/releases/download/v0.4.3090/alma-0.4.3090-linux-arm64.deb
+	sha256sums_aarch64 = 5ccc5c0e144b55b8664945c672642d5a4ed7677c33519fd83329a4d7b3257971
 
 pkgname = alma-desktop
