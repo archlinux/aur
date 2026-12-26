@@ -8,7 +8,7 @@ pkgdesc='WebAssembly translation tools targeting Lua'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url="https://github.com/Rerumu/Wasynth"
 license=('GPL-3.0')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 provides=("wasynth=${pkgver}")
 conflicts=('wasynth')

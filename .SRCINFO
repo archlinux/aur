@@ -12,8 +12,8 @@ pkgbase = wasynth-git
 	license = GPL-3.0
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = wasynth=0.13.0.r8.g27f3498
 	conflicts = wasynth
 	source = wasynth::git+https://github.com/Rerumu/Wasynth
