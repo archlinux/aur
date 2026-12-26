@@ -1,0 +1,19 @@
+pkgbase = cyanctl
+	pkgdesc = Installer and manager for the cyan1de Hyprland + Quickshell desktop
+	pkgver = 0.4.28
+	pkgrel = 1
+	url = https://github.com/vxperson/cyan1de
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	depends = glibc
+	depends = libgcc
+	optdepends = sudo: run pacman and systemctl with elevated privileges
+	optdepends = systemd: enable required system and user services
+	optdepends = xdg-utils: register default MIME applications during install
+	options = !lto
+	source = git+https://github.com/vxperson/cyan1de.git#tag=v0.4.28
+	sha256sums = efaa2674f2d7554609f305b5054122987202bf4be7e1475238f007e3824ec56c
+
+pkgname = cyanctl
