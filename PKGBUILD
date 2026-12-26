@@ -15,7 +15,7 @@ pkgbase=imagemagick-full-git
 pkgname=(
     'imagemagick-full-git'
     'imagemagick-full-doc-git')
-pkgver=7.1.2.33.r1.gef5df48a1e
+pkgver=7.1.2.39.r7.gf45b5fa670
 pkgrel=1
 arch=('x86_64')
 _qdepth='32'
@@ -71,6 +71,7 @@ makedepends=(
     'pango'
     'perl'
     'pstoedit-nomagick'
+    'thorvg'
     'ttf-dejavu'
     'xorgproto'
     'xz'
@@ -85,7 +86,7 @@ pkgver() {
 
 build() {
     cd ImageMagick
-    export CFLAGS+=' -I/usr/include/FLIF'
+    export CFLAGS+=' -isystem/usr/include/FLIF'
     local _perldir
     _perldir="$(perl -V:vendorarch | sed "s/^vendorarch='//;s/'\;$//")"
     
@@ -141,6 +142,7 @@ build() {
         --with-raw \
         --with-rsvg \
         --with-tcmalloc \
+        --with-thorvg \
         --with-threads \
         --with-tiff \
         --with-uhdr \
@@ -164,6 +166,8 @@ build() {
 }
 
 check() {
+    unset SOURCE_DATE_EPOCH
+    ulimit -n 4096
     make -C ImageMagick check
 }
 
@@ -216,6 +220,7 @@ package_imagemagick-full-git() {
         'pstoedit-nomagick'
         'perl'
         'sh'
+        'thorvg'
         'ttf-dejavu'
         'xz'
         'zlib')

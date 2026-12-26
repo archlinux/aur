@@ -1,6 +1,6 @@
 pkgbase = imagemagick-full-git
 	pkgdesc = An image viewing/manipulation program (Q32 HDRI with all features, git version)
-	pkgver = 7.1.2.33.r1.gef5df48a1e
+	pkgver = 7.1.2.39.r7.gf45b5fa670
 	pkgrel = 1
 	url = https://www.imagemagick.org/
 	arch = x86_64
@@ -53,6 +53,7 @@ pkgbase = imagemagick-full-git
 	makedepends = pango
 	makedepends = perl
 	makedepends = pstoedit-nomagick
+	makedepends = thorvg
 	makedepends = ttf-dejavu
 	makedepends = xorgproto
 	makedepends = xz
@@ -109,11 +110,12 @@ pkgname = imagemagick-full-git
 	depends = pstoedit-nomagick
 	depends = perl
 	depends = sh
+	depends = thorvg
 	depends = ttf-dejavu
 	depends = xz
 	depends = zlib
 	optdepends = imagemagick-full-doc-git: manual and API docs
-	provides = imagemagick=7.1.2.33.r1.gef5df48a1e
+	provides = imagemagick=7.1.2.39.r7.gf45b5fa670
 	provides = imagemagick-git
 	provides = libmagick
 	provides = libmagick-git
@@ -140,5 +142,5 @@ pkgname = imagemagick-full-git
 pkgname = imagemagick-full-doc-git
 	pkgdesc = An image viewing/manipulation program (Q32 HDRI with all features, git version) (manual and API docs)
 	arch = any
-	provides = imagemagick-doc=7.1.2.33.r1.gef5df48a1e
+	provides = imagemagick-doc=7.1.2.39.r7.gf45b5fa670
 	conflicts = imagemagick-doc
