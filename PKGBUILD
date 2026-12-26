@@ -7,7 +7,7 @@
 # Contributor: pandada8 <pandada8@gmail.com>
 
 pkgname=xray
-pkgver=26.11.9
+pkgver=26.12.22
 pkgrel=1
 pkgdesc="Proxy platform with XTLS support"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "xray.tmpfiles"
         "xray.service"
         "xray@.service")
-sha512sums=('be6e7acd0c9426e7c170720623287c2b4c65b6d35a8d273b36730d81bc3442635e7306ae8d4330a9216c88c580add0157cfbb9ec0edf9804f7363f49cef33a60'
+sha512sums=('dbdc903206435f616d1d8e0234a00bb823f9b72b1e81fcbf7da9fc474b190625d947e0aa23c6b7d2aa5d54ebb1a499a5365463a4c71a8e0fe0ddb4cdb41afb6f'
             '7758155970f3f042409b50393fe71959d40356afd1cf5cf3e9747c346c76f981918022583942f4f1667293182493ac23d4a5d143d917e17c277bc400622ab847'
             '8d7c38c098ef3dd159df677473f9c1cbec91c0c03fb462239936195a30caf89e2bb922d2a83c6584757c379d828b2ed5737cbb98734c51b13267e4b6c1014b41'
             'e6d9352bdbfd39d7468af62b699567da2af79cd7b5323035d397f1631207580de61dd9c37ac0927eb54a2f3c04d8d6540247c1930e890c5bfa81ff3c70fff601'
