@@ -1,0 +1,13 @@
+post_install() {
+    /usr/lib/mechrevo/dkms-helper install
+    /usr/lib/mechrevo/service-hooks install
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    /usr/lib/mechrevo/service-hooks remove
+    /usr/lib/mechrevo/dkms-helper remove
+}
