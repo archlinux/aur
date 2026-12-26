@@ -8,7 +8,7 @@ pkgdesc='A stack-based array programming language'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url='https://www.uiua.org/'
 license=('MIT')
-depends=('alsa-lib' 'gcc-libs' 'glibc' 'libffi')
+depends=('alsa-lib' 'glibc' 'libffi' 'libgcc')
 makedepends=('cargo' 'clang')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/uiua-lang/uiua/archive/refs/tags/${pkgver}.tar.gz"
         'bump.patch')
