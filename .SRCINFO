@@ -1,6 +1,6 @@
 pkgbase = shorin-niri-git
 	pkgdesc = Shorin Niri Desktop Environment
-	pkgver = r318.f559931
+	pkgver = r319.c4b963c
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-niri
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = shorin-niri-git
 	depends = matugen
 	depends = cliphist-tui-git
 	depends = adw-gtk-theme
-	depends = thunar-smart-actions-git
+	depends = thunar-smart-actions-git>=r14
 	optdepends = breeze-cursors: Cursor theme
 	optdepends = mpv: Media player
 	optdepends = noto-fonts: Base fonts
