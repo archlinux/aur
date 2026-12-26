@@ -1,37 +1,20 @@
-# Maintainer: John Mylchreest <jmylchreest@gmail.com>
-#
-# AUR package: rosec-provider-gnome-keyring-bin
-#
-# This PKGBUILD installs the pre-built GNOME Keyring WASM provider for
-# rosec from the GitHub release.
-# The release workflow renders this file by substituting 0.2.4 and
-# fe17a24ea86ffe4c3c194452cadea24d659ab4d390a4ebd92a8b57994bfb5a54 before committing to the AUR.
-#
-# To build manually, replace the placeholders and run makepkg -si.
-
+# Maintainer: Project maintainers
 pkgname=rosec-provider-gnome-keyring-bin
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
-pkgdesc="GNOME Keyring read-only provider for rosec (prebuilt)"
-arch=('any')
-url="https://github.com/jmylchreest/rosec"
-license=('MIT')
-depends=(
-    'rosec'
-)
-provides=('rosec-provider-gnome-keyring')
-conflicts=('rosec-provider-gnome-keyring')
+pkgdesc='Read-only GNOME Keyring provider for rosec'
+url=https://github.com/jmylchreest/rosec
+arch=(any)
+license=(MIT)
+depends=(rosec)
+provides=(rosec-provider-gnome-keyring)
+conflicts=(rosec-provider-gnome-keyring)
 
-source=(
-    "rosec-provider-gnome-keyring-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-gnome-keyring-${pkgver}.wasm.tar.gz"
-)
-sha256sums=('fe17a24ea86ffe4c3c194452cadea24d659ab4d390a4ebd92a8b57994bfb5a54')
+source=(rosec-provider-gnome-keyring-bin-0.2.5-any-rosec-provider-gnome-keyring-0.2.5.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.5/rosec-provider-gnome-keyring-0.2.5.wasm.tar.gz)
+sha256sums=(c98c0b927ee6ea6b11ef36bc9105901f965911e9d4f790ce228938133614b6af)
 
 package() {
-    install -Dm644 "${srcdir}/rosec_gnome_keyring.wasm" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_gnome_keyring.wasm"
-    install -Dm644 "${srcdir}/rosec_gnome_keyring.wasm.policy.toml" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_gnome_keyring.wasm.policy.toml"
-    install -Dm644 "${srcdir}/rosec_gnome_keyring.wasm.minisig" \
-        "${pkgdir}/usr/lib/rosec/providers/rosec_gnome_keyring.wasm.minisig"
+  install -Dm644 "$srcdir/rosec_gnome_keyring.wasm" "$pkgdir/usr/lib/rosec/providers/rosec_gnome_keyring.wasm"
+  install -Dm644 "$srcdir/rosec_gnome_keyring.wasm.policy.toml" "$pkgdir/usr/lib/rosec/providers/rosec_gnome_keyring.wasm.policy.toml"
+  install -Dm644 "$srcdir/rosec_gnome_keyring.wasm.minisig" "$pkgdir/usr/lib/rosec/providers/rosec_gnome_keyring.wasm.minisig"
 }
