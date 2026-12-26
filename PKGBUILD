@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=scythe-bin
-pkgver=0.22.2
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="SQL formatting, linting and security auditing"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/scythe-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/scythe-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b904827f5fdd7f1bc562a1e7dc8f6221731c4bdab79ad21a3a32ab1776baf356')
-sha256sums_aarch64=('bd89ee87f49c22bf5d49fc7f34822c9fb0dade3f68f4d53429be297b9e23d326')
+sha256sums_x86_64=('1d0d397785ed724996458faa60407fa25bff658faab37f3f81799d8a91c247fe')
+sha256sums_aarch64=('bae2ac9c5d0575043529f863674191fe445e4114b2c4d7d9b26b894f0b21e31f')
 
 package() {
   install -Dm755 "scythe" "${pkgdir}/usr/bin/scythe"

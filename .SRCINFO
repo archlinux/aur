@@ -1,6 +1,6 @@
 pkgbase = scythe-bin
 	pkgdesc = SQL formatting, linting and security auditing
-	pkgver = 0.22.2
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/goldziher/scythe
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = scythe-bin
 	provides = scythe
 	conflicts = scythe
 	options = !debug
-	source_x86_64 = scythe-bin-0.22.2-x86_64.tar.gz::https://github.com/goldziher/scythe/releases/download/v0.22.2/scythe-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b904827f5fdd7f1bc562a1e7dc8f6221731c4bdab79ad21a3a32ab1776baf356
-	source_aarch64 = scythe-bin-0.22.2-aarch64.tar.gz::https://github.com/goldziher/scythe/releases/download/v0.22.2/scythe-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = bd89ee87f49c22bf5d49fc7f34822c9fb0dade3f68f4d53429be297b9e23d326
+	source_x86_64 = scythe-bin-0.23.0-x86_64.tar.gz::https://github.com/goldziher/scythe/releases/download/v0.23.0/scythe-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1d0d397785ed724996458faa60407fa25bff658faab37f3f81799d8a91c247fe
+	source_aarch64 = scythe-bin-0.23.0-aarch64.tar.gz::https://github.com/goldziher/scythe/releases/download/v0.23.0/scythe-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bae2ac9c5d0575043529f863674191fe445e4114b2c4d7d9b26b894f0b21e31f
 
 pkgname = scythe-bin
