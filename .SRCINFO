@@ -1,7 +1,7 @@
 pkgbase = porta-bin
 	pkgdesc = Open-source SSH client with an encrypted local vault and zero-trust sync (terminal UI)
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/porta-ssh/porta
 	arch = x86_64
 	license = AGPL-3.0-only
@@ -11,7 +11,7 @@ pkgbase = porta-bin
 	provides = porta
 	conflicts = porta
 	options = !debug
-	source = porta-bin-1.1.0::https://gitlab.com/porta-ssh/porta/-/jobs/17916099027/artifacts/raw/build/porta
-	sha256sums = e7287ce95bb002bbc5f172404d177e272e3d65a440e33e5ff338d34486051632
+	source = porta-bin-1.1.0::https://gitlab.com/porta-ssh/porta/-/jobs/19146454990/artifacts/raw/build/porta
+	sha256sums = 5d32ef69b1302b3a188f2537274ecb95c170419436c40e7af515ddc46f7c175f
 
 pkgname = porta-bin

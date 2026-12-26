@@ -2,7 +2,7 @@
 
 pkgname=porta-bin
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source SSH client with an encrypted local vault and zero-trust sync (terminal UI)"
 arch=('x86_64')
 url="https://gitlab.com/porta-ssh/porta"
@@ -21,9 +21,9 @@ options=('!debug')
 # silently serve a rebuilt binary and break the checksum. Pin the job instead
 # (artifacts are kept forever, expire_in: never). On update, read the new id from:
 #   curl -sI "${url}/-/jobs/artifacts/v${pkgver}/raw/build/porta?job=build" | grep -i location
-_job=17916099027
+_job=19146454990
 source=("${pkgname}-${pkgver}::${url}/-/jobs/${_job}/artifacts/raw/build/porta")
-sha256sums=('e7287ce95bb002bbc5f172404d177e272e3d65a440e33e5ff338d34486051632')
+sha256sums=('5d32ef69b1302b3a188f2537274ecb95c170419436c40e7af515ddc46f7c175f')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}" "${pkgdir}/usr/bin/porta"
