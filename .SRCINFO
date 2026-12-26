@@ -1,6 +1,6 @@
 pkgbase = snowhush-bin
 	pkgdesc = Snow on your Wayland desktop, in KDE Plasma, Hyprland, Sway or niri: it settles on windows and parts around the cursor (prebuilt)
-	pkgver = 0.14.0
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/mbezruchko/Snowhush
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = snowhush-bin
 	conflicts = snowhush-git
 	options = !strip
 	options = !debug
-	source = snowhush-0.14.0-linux-x86_64.tar.gz::https://github.com/mbezruchko/Snowhush/releases/download/v0.14.0/snowhush-linux-x86_64.tar.gz
-	sha256sums = 13da65f3dbfc6f0b21c47aeef544749a93c574dbeef991e893946e3945fe76b7
+	source = snowhush-0.17.0-linux-x86_64.tar.gz::https://github.com/mbezruchko/Snowhush/releases/download/v0.17.0/snowhush-linux-x86_64.tar.gz
+	sha256sums = f3085355634f60f7f2f8598b4f8108001a84f95c4ce72d4562c9146cde3dfe32
 
 pkgname = snowhush-bin
