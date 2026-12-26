@@ -4,7 +4,7 @@
 
 pkgname=axial-git
 pkgver=r277.g13e807f74e
-pkgrel=1
+pkgrel=2
 pkgdesc='Vulkan Wayland compositor with a shared desktop and independent viewports'
 arch=(x86_64)
 url='https://github.com/371tti/axial'

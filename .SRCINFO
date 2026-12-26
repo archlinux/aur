@@ -1,7 +1,7 @@
 pkgbase = axial-git
 	pkgdesc = Vulkan Wayland compositor with a shared desktop and independent viewports
 	pkgver = r277.g13e807f74e
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/371tti/axial
 	install = axial.install
 	arch = x86_64
