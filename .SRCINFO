@@ -1,19 +1,20 @@
 pkgbase = rainbow-git
 	pkgdesc = Colorize commands output or STDIN using patterns.
-	pkgver = 2.7.1.295.8173eef
+	pkgver = 3.0.0.481.38a9bf6
 	pkgrel = 1
 	url = https://github.com/nicoulaj/rainbow
 	changelog = Changelog
 	arch = any
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = git
-	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
 	makedepends = python-jinja
-	depends = python
+	depends = python>=3.11
 	provides = rainbow
 	conflicts = rainbow
 	source = rainbow-git::git+https://github.com/nicoulaj/rainbow
 	sha256sums = SKIP
 
 pkgname = rainbow-git
-
