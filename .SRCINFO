@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-pt-br
 	pkgdesc = Portuguese (Brazilian) language pack for Firefox Nightly
-	pkgver = 164.0a1.20261225.093654
+	pkgver = 164.0a1.20261226.094350
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-pt-br
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-pt-BR-164.0a1.20261225.093654.xpi
-	source = firefox-nightly-i18n-pt-BR-164.0a1.20261225.093654.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.pt-BR.langpack.xpi
-	sha256sums = 922fe031663b9f5a0412c002c02e2cc01bc46d870b333de8ce41df75b91b3ad8
+	noextract = firefox-nightly-i18n-pt-BR-164.0a1.20261226.094350.xpi
+	source = firefox-nightly-i18n-pt-BR-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.pt-BR.langpack.xpi
+	sha256sums = bc74ecf97b3d14574ff2ec503589781cbeb39712d83298254e33bb1cf50c761f
 
 pkgname = firefox-nightly-i18n-pt-br
