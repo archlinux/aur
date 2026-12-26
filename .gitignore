@@ -1,0 +1,7 @@
+# makepkg build output
+src/
+pkg/
+*.pkg.tar.*
+
+# bare clone of the git source
+tosu/
