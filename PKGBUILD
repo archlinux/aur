@@ -2,7 +2,7 @@
 # Contributor: Brenden Hoffman <hbrenden@fastmail.com>
 # Contributor: Andy Delgado <cuba200611@gmail.com>
 pkgname=libretro-np2kai-git
-pkgver=r1091.54ec39f
+pkgver=r1194.1f9d90c
 pkgrel=1
 pkgdesc="NEC - PC-98 (Neko Project II Kai) core"
 arch=(x86_64 aarch64 i686)
@@ -10,7 +10,8 @@ url="http://domisan.sakura.ne.jp/article/np2kai/np2kai.html"
 license=(MIT)
 groups=(libretro)
 depends=(
-	gcc-libs
+	libgcc
+	libstdc++
 	libretro-core-info
 )
 makedepends=(
@@ -30,7 +31,6 @@ pkgver() {
 
 build() {
 	cd "$srcdir/${pkgname%-git}/sdl"
-	CFLAGS+=" -Wno-incompatible-pointer-types"
 	make -f Makefile.libretro
 }
 

@@ -1,6 +1,6 @@
 pkgbase = libretro-np2kai-git
 	pkgdesc = NEC - PC-98 (Neko Project II Kai) core
-	pkgver = r1091.54ec39f
+	pkgver = r1194.1f9d90c
 	pkgrel = 1
 	url = http://domisan.sakura.ne.jp/article/np2kai/np2kai.html
 	arch = x86_64
@@ -10,9 +10,10 @@ pkgbase = libretro-np2kai-git
 	license = MIT
 	makedepends = git
 	makedepends = make
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libretro-core-info
-	provides = libretro-np2kai=r1091.54ec39f
+	provides = libretro-np2kai=r1194.1f9d90c
 	conflicts = libretro-np2kai
 	options = !lto
 	source = libretro-np2kai::git+https://github.com/libretro/NP2kai.git
