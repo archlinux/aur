@@ -3,7 +3,7 @@
 _appauthor=takashialpha
 _appname=audium
 pkgname=${_appname}
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A terminal music app: keyboard-driven, for people who live in the command line."
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('rust' 'cargo')
 depends=('glibc' 'libgcc' 'alsa-lib')
 
 source_x86_64=("${pkgname}-${arch[0]}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums_x86_64=('28415945ad9c784bfd6a3a63b2715f7956125d5731667cfd640ef29fbde6fd65')
+sha256sums_x86_64=('d8545fdd792ce5a52bce0a00970d1ecb667ac3aadc632753a98794176d7370b8')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}" || exit
