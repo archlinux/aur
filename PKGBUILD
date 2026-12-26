@@ -1,7 +1,7 @@
 # Maintainer: Jesus Martin Ortega Martinez (madara125) <martin.ortega.arashi@gmail.com><jortega@condorbs.net>
 # Contributor: Kevin Muñoz (MrHacker) <kmunoz@condorbs.net><contacto@mrhacker.com.co>
 pkgname=wazuh-agent
-pkgver=4.14.11
+pkgver=4.14.12
 pkgrel=1
 _remRevision=1
 _prodver=${pkgver}-${_remRevision}
@@ -47,8 +47,8 @@ backup=(
 sha512sums=('3951de83f3f61191eb5ddc5c5474a2a049e86d6a9607cdcbbe9caa77cc58d3a33f9a3e6b2070381ff6285b8b41da544a9785d1fbe3fb1dd72d956c58c516b2c6'
             '94ef03e4ec28bf5adb6abc761adfa785e9088667e3a6df39af87b33d25cd9cdd3df3a388bb4bccae22643dc7c030927754240ab1724afaef047e08393536bf44'
             '41548675747387bc11ea755f41272d42456d82845fa9e469c3ad6f16254062ac220e6e5652721201884e2256941968b24b92d17e15b869eaf2a7ba2ba22a8d72')
-sha512sums_x86_64=('7c7b4038ffce2b5b75c0623f4d9ac79eeaba5647f455939d20a2822fe9d22dcda88640e20cb046384aad8838cf8bfa4fc1f00f76922fdbf70cd201c9daf200a9')
-sha512sums_aarch64=('2999a4e0f83269ed1f8ffd2e912cae5cccc97a0bf262edb4692c89ad731dc76cdcf5109849aed0054aab4dd1959ec6f9a80587c76e5c7943cffa9ebb39fb711d')
+sha512sums_x86_64=('dd407b612aed87e18095b8c633907055df29799c6f6d8394e0d7a9004f54ba53cffa43f9285d799ed9e83cd1103f9743527e54bf6ef1921af4aeef632c2698a8')
+sha512sums_aarch64=('59a0aa9bda05bb9cd6a9d4c92d2fd0f1ea5416dcff64d43187ecd1a6f7cbe387954fead1dd8e33f4e85dfa4be473597860ee3e909e0b1d26693d6dcb87a9c0db')
 
 install=$pkgname.install
 
