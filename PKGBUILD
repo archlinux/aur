@@ -1,7 +1,7 @@
 # Maintainer: Ben Word <ben@benword.com>
 pkgname=quien-bin
 _pkgname=quien
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="A better whois and domain intelligence toolkit (pre-built binary)"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 source_x86_64=("$_pkgname-$pkgver-amd64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}_linux_amd64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-arm64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}_linux_arm64.tar.gz")
-sha256sums_x86_64=('2aae42e8610374ee57e47939be65bf7e16f146145a402708e7f1b5db268fed83')
-sha256sums_aarch64=('a426b0511326078e1a246d9c439f7b8caf5d8f3e0d70a3d014ef70e5992655c0')
+sha256sums_x86_64=('54cbc6af581716ea148172ae1e5f3ff71308ae211a05d3cb2d31b4abcfb6df4a')
+sha256sums_aarch64=('3f4c82b5bdf750cbc8ac0082136cf1a95a9799509bea143d09b8249886951eee')
 
 package() {
   install -Dm755 "$_pkgname" "$pkgdir/usr/bin/$_pkgname"

@@ -1,6 +1,6 @@
 pkgbase = quien-bin
 	pkgdesc = A better whois and domain intelligence toolkit (pre-built binary)
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/retlehs/quien
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = quien-bin
 	license = MIT
 	provides = quien
 	conflicts = quien
-	source_x86_64 = quien-0.12.0-amd64.tar.gz::https://github.com/retlehs/quien/releases/download/v0.12.0/quien_linux_amd64.tar.gz
-	sha256sums_x86_64 = 2aae42e8610374ee57e47939be65bf7e16f146145a402708e7f1b5db268fed83
-	source_aarch64 = quien-0.12.0-arm64.tar.gz::https://github.com/retlehs/quien/releases/download/v0.12.0/quien_linux_arm64.tar.gz
-	sha256sums_aarch64 = a426b0511326078e1a246d9c439f7b8caf5d8f3e0d70a3d014ef70e5992655c0
+	source_x86_64 = quien-0.13.0-amd64.tar.gz::https://github.com/retlehs/quien/releases/download/v0.13.0/quien_linux_amd64.tar.gz
+	sha256sums_x86_64 = 54cbc6af581716ea148172ae1e5f3ff71308ae211a05d3cb2d31b4abcfb6df4a
+	source_aarch64 = quien-0.13.0-arm64.tar.gz::https://github.com/retlehs/quien/releases/download/v0.13.0/quien_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3f4c82b5bdf750cbc8ac0082136cf1a95a9799509bea143d09b8249886951eee
 
 pkgname = quien-bin
