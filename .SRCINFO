@@ -31,6 +31,7 @@ pkgbase = openmodelica-git
 	depends = zlib
 	depends = minizip
 	depends = expat
+	depends = cminpack
 	depends = python-lxml
 	depends = libglvnd
 	depends = qt6-base

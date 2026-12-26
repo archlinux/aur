@@ -5,7 +5,7 @@ pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'cminpack' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat')
 makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust' 'qt6-tools' 'git' 'clang' 'lld' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
@@ -45,6 +45,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DOM_USE_CCACHE=OFF \
     -DOM_USE_SYSTEM_LIBFFI=ON \
+    -DOM_USE_SYSTEM_CMINPACK=ON \
     -DOM_USE_SYSTEM_QWT=ON \
     -DOM_UNITY_BUILD=ON \
     -B build .  -B build .
