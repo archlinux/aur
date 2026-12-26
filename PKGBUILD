@@ -3,12 +3,12 @@
 
 pkgname=osgg
 pkgver=1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="a 2D game inspired by lunar lander with sweet 70's style vector graphics"
 url="http://osgg.sourceforge.net/"
 arch=('i686' 'x86_64')
 license=('GPL-3')
-depends=('sdl_image' 'gcc-libs' 'sdl_ttf' 'libgl' 'sdl_mixer')
+depends=('sdl_image' 'glibc' 'libgcc' 'libstdc++' 'sdl_ttf' 'libgl' 'sdl_mixer')
 source=(
   ${pkgname}-${pkgver}.tar.xz::"https://master.dl.sourceforge.net/project/osgg/osgg/1.0/Osgg-version_1.0-build_0053_src.tar.xz" 
   "osgg.desktop"

@@ -1,13 +1,15 @@
 pkgbase = osgg
 	pkgdesc = a 2D game inspired by lunar lander with sweet 70's style vector graphics
 	pkgver = 1.0
-	pkgrel = 3
+	pkgrel = 4
 	url = http://osgg.sourceforge.net/
 	arch = i686
 	arch = x86_64
 	license = GPL-3
 	depends = sdl_image
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = sdl_ttf
 	depends = libgl
 	depends = sdl_mixer
