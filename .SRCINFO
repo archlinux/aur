@@ -1,0 +1,27 @@
+pkgbase = mapress
+	pkgdesc = A 2D map editor for cartographers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/fralonra/mapress
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = dotnet-sdk-10.0
+	makedepends = rust
+	depends = dotnet-runtime>=10
+	depends = fontconfig
+	depends = libice
+	depends = libsm
+	depends = libx11
+	depends = mesa
+	depends = zstd
+	noextract = skia-binaries-b7f043e0b1e2a850e702-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz
+	noextract = skia-binaries-b7f043e0b1e2a850e702-aarch64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz
+	source = https://github.com/fralonra/mapress/archive/v0.1.0-aur.1.tar.gz
+	sha256sums = 9075ae1765d0e324807d4ab708616b7d1f1df38beb2cac81fa94eb6c0c327bfa
+	source_x86_64 = skia-binaries-b7f043e0b1e2a850e702-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz::https://github.com/rust-skia/skia-binaries/releases/download/0.153.3/skia-binaries-b7f043e0b1e2a850e702-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz
+	sha256sums_x86_64 = 5f26f871eaf2596d6ee224b264041ce914f2676b66b08bc1b73ca5c22274bd1b
+	source_aarch64 = skia-binaries-b7f043e0b1e2a850e702-aarch64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz::https://github.com/rust-skia/skia-binaries/releases/download/0.153.3/skia-binaries-b7f043e0b1e2a850e702-aarch64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-svg-textlayout-x11.tar.gz
+	sha256sums_aarch64 = 670540e2b7ef0cad24b0c423b07017e8842ca1826e1f9d08c94b42e5006f7826
+
+pkgname = mapress
