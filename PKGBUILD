@@ -1,12 +1,12 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=paseo-bun-bin
 pkgver=0.22.4
-pkgrel=3
+pkgrel=3.1
 pkgdesc='Paseo native Bun AOT desktop and daemon with Elysia, Tauri v2 and UI performance patches (release binaries)'
 arch=('x86_64')
 url='https://github.com/maci0/paseo-bun'
 license=('Apache-2.0')
-depends=('glibc>=2.39' 'gcc-libs' 'gtk3' 'webkit2gtk-4.1' 'openssl' 'zlib' 'git'
+depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'gtk3' 'webkit2gtk-4.1' 'openssl' 'zlib' 'git'
          'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'libatomic' 'vulkan-icd-loader' 'fontconfig' 'wayland')
 optdepends=('openssh: SSH connections and Git remotes'
             'vulkan-driver: GPU rendering in paseo-gpui')
