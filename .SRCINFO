@@ -1,6 +1,6 @@
 pkgbase = trzsz
 	pkgdesc = Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux.
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	epoch = 0
 	url = https://trzsz.github.io/go
@@ -12,7 +12,7 @@ pkgbase = trzsz
 	provides = trz
 	provides = tsz
 	provides = trzsz
-	source = https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.1.tar.gz
-	md5sums = 138463073e20831d594b551ce2b27132
+	source = https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.2.tar.gz
+	md5sums = 03ebf150a71777b8368025604a2c8289
 
 pkgname = trzsz
