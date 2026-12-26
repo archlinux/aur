@@ -1,13 +1,13 @@
 pkgbase = hermes-webui-desktop-bin
 	pkgdesc = Desktop shell for the Hermes Agent web interface
 	pkgver = 0.7.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/hermes-webui/hermes-desktop-rust
 	arch = x86_64
 	license = MIT
 	depends = cairo
 	depends = dbus
-	depends = gcc-libs
+	depends = libgcc
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = gtk3

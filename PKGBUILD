@@ -1,12 +1,12 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=hermes-webui-desktop-bin
 pkgver=0.7.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Desktop shell for the Hermes Agent web interface"
 arch=('x86_64')
 url="https://github.com/hermes-webui/hermes-desktop-rust"
 license=('MIT')
-depends=('cairo' 'dbus' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'gtk3' 'libsoup3' 'webkit2gtk-4.1')
+depends=('cairo' 'dbus' 'libgcc' 'gdk-pixbuf2' 'glib2' 'gtk3' 'libsoup3' 'webkit2gtk-4.1')
 provides=('hermes-webui-desktop')
 conflicts=('hermes-webui-desktop')
 options=('!strip')
