@@ -4,20 +4,20 @@
 # ship as separate per-listener packages (see PKGBUILD-listener-*-bin)
 # or via the meta-package `awob-listeners-all`.
 #
-# 0.1.10 and 0dea2d4b39c81c76985d31a50b15b4cc35a89e2b477c2b0e0ba902fae27192e5 are filled in at publish time by the release
+# 0.1.11 and @SHA256@ are filled in at publish time by the release
 # workflow (see .github/workflows/release.yml).
 
 pkgname=awob-bin
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
-pkgdesc="Another Wayland Overlay Bar — daemon + CLI."
+pkgdesc='Wayland overlay bar with a daemon and CLI'
 arch=('x86_64')
 url="https://github.com/jmylchreest/awob"
 license=('MIT')
 provides=('awob' 'awob-daemon')
 conflicts=('awob' 'awob-git')
 source=("awob-${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/jmylchreest/awob/releases/download/v${pkgver}/awob-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('0dea2d4b39c81c76985d31a50b15b4cc35a89e2b477c2b0e0ba902fae27192e5')
+sha256sums=('15df888919f87b5e86a34e860d707ad9a3e798a417a781bb10239a758e9e7abb')
 
 package() {
     cd "awob-${pkgver}-x86_64-unknown-linux-gnu"
