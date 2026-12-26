@@ -1,11 +1,12 @@
 pkgbase = libgeneral
 	pkgdesc = Common library for tihmstar tools
 	pkgver = 93
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tihmstar/libgeneral
 	arch = x86_64
 	license = LGPL-2.1-only
 	makedepends = git
+	depends = libstdc++
 	source = git+https://github.com/tihmstar/libgeneral.git#tag=93
 	sha256sums = 4f7e62795b3a954b8b6a5c3633ff3c570bad8af088af25b8aaf62d4d22a6a966
 
