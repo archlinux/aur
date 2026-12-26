@@ -1,6 +1,6 @@
 # Maintainer: LukasVH <lukas.van.heddegem@proton.me>
 pkgname=pickr-git
-pkgver=0.3.0.r0.g708f7e5
+pkgver=0.3.0.r5.g3c78aca
 pkgrel=1
 pkgdesc='Fast color picker for Hyprland'
 arch=('x86_64')
@@ -10,12 +10,14 @@ depends=('glibc' 'hyprland' 'libgcc')
 makedepends=('cargo' 'git')
 provides=('pickr')
 conflicts=('pickr')
-# freezr has the code shared with shutr, and confr the code for the config files.
-# Cargo expects both next to pickr.
+# freezr has the code shared with shutr, confr the code for the config files,
+# and utilr small things that all of them need. Cargo expects them next to pickr.
 source=("pickr::git+$url.git"
         "freezr::git+${url%/*}/freezr.git"
-        "confr::git+${url%/*}/confr.git")
+        "confr::git+${url%/*}/confr.git"
+        "utilr::git+${url%/*}/utilr.git")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP'
             'SKIP')
 
