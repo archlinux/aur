@@ -1,6 +1,6 @@
 pkgbase = ampcode
 	pkgdesc = Amp CLI — Sourcegraph's agentic coding tool
-	pkgver = 0.0.1798286451_gb7ff14
+	pkgver = 0.0.1798300840_g386bcd
 	pkgrel = 1
 	url = https://ampcode.com
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = ampcode
 	replaces = sourcegraph-amp
 	options = !strip
 	options = !debug
-	source = ampcode-0.0.1798286451_gb7ff14-npm.tgz::https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1798286451-gb7ff14.tgz
-	sha256sums = 22ef79e83bb73deacedafcccf1a6ea055d2e2e36cb29766ff4edffef96b063bb
-	source_x86_64 = ampcode-0.0.1798286451_gb7ff14-x64::https://static.ampcode.com/cli/0.0.1798286451-gb7ff14/amp-linux-x64
-	sha256sums_x86_64 = 7db541bc614d475d12cf0934c2409637e1aa069c191a874ff694b25e008b41f3
-	source_aarch64 = ampcode-0.0.1798286451_gb7ff14-arm64::https://static.ampcode.com/cli/0.0.1798286451-gb7ff14/amp-linux-arm64
-	sha256sums_aarch64 = e1895a65c1f67484c7bc1a2f1343bba2a008d00b4b1f8bade581d0be98606834
+	source = ampcode-0.0.1798300840_g386bcd-npm.tgz::https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1798300840-g386bcd.tgz
+	sha256sums = c2121f38f544c388b885222ec54f5f6be7e18037795faa650a2e68d71218a5d0
+	source_x86_64 = ampcode-0.0.1798300840_g386bcd-x64::https://static.ampcode.com/cli/0.0.1798300840-g386bcd/amp-linux-x64
+	sha256sums_x86_64 = d40cda888bf4fd6c735367b4ad68026f494ff6242aa5efae2dec037a753c0c50
+	source_aarch64 = ampcode-0.0.1798300840_g386bcd-arm64::https://static.ampcode.com/cli/0.0.1798300840-g386bcd/amp-linux-arm64
+	sha256sums_aarch64 = fbc2cecd59d7d848155a548eea3f54682022f9974177f0715e1c59281d646f0c
 
 pkgname = ampcode
