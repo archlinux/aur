@@ -1,6 +1,6 @@
 pkgbase = zcode-pro
 	pkgdesc = ZCode 桌面版增强包：壁纸引擎、皮肤主题等三十余项增强，不修改客户端文件
-	pkgver = 1.17.2
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://github.com/duanluan/zcode-pro
 	install = zcode-pro.install
@@ -9,7 +9,7 @@ pkgbase = zcode-pro
 	depends = zcode
 	optdepends = nodejs>=22: 使用系统 Node 运行启动器（缺省复用 ZCode 内置运行时，无需安装 Node）
 	options = !strip
-	source = zcode-pro-1.17.2.tar.gz::https://github.com/duanluan/zcode-pro/releases/download/v1.17.2/zcode-pro-1.17.2.tar.gz
-	sha256sums = f199d2810eaf226c15cc311910b4b6ce487fa70052eae50dab0071e628d1f230
+	source = zcode-pro-1.18.0.tar.gz::https://github.com/duanluan/zcode-pro/releases/download/v1.18.0/zcode-pro-1.18.0.tar.gz
+	sha256sums = e184fb8c650efeabe6b5d7048b2e14bbf901844a29b7504000f24e5d54bea173
 
 pkgname = zcode-pro

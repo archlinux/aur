@@ -3,7 +3,7 @@
 # 依赖 AUR 的 zcode 包提供 ZCode 桌面版本体。
 
 pkgname=zcode-pro
-pkgver=1.17.2
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="ZCode 桌面版增强包：壁纸引擎、皮肤主题等三十余项增强，不修改客户端文件"
 arch=(any)
@@ -13,7 +13,7 @@ optdepends=('nodejs>=22: 使用系统 Node 运行启动器（缺省复用 ZCode 
 makedepends=()
 url="https://github.com/duanluan/zcode-pro"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('f199d2810eaf226c15cc311910b4b6ce487fa70052eae50dab0071e628d1f230')
+sha256sums=('e184fb8c650efeabe6b5d7048b2e14bbf901844a29b7504000f24e5d54bea173')
 install=zcode-pro.install  # 装后检测并提示清理 ~/.local 下的手动安装残留
 options=('!strip')
 
@@ -29,6 +29,8 @@ package() {
   install -Dm644 src/host/*.mjs       -t "${pkgdir}/usr/lib/${pkgname}/src/host/"
   # helper.mjs 静态 import 这个子目录，缺了启动即报 ERR_MODULE_NOT_FOUND
   install -Dm644 src/host/session-import/*.mjs -t "${pkgdir}/usr/lib/${pkgname}/src/host/session-import/"
+  # Pierce 模块及内置提示词/模板（helper.mjs 静态 import src/host/pierce/*.mjs）
+  cp -R src/host/pierce "${pkgdir}/usr/lib/${pkgname}/src/host/pierce"
   # 桌面宠物：宠物应用文件与内置宠物包（helper 从 src/host/../../assets/pets 找）
   install -d "${pkgdir}/usr/lib/${pkgname}/src/pet-app" "${pkgdir}/usr/lib/${pkgname}/assets"
   cp -R src/pet-app/. "${pkgdir}/usr/lib/${pkgname}/src/pet-app/"
