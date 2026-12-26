@@ -1,11 +1,12 @@
 pkgbase = libinput-noaccum
 	pkgdesc = libinput with ACC_V120_TRIGGER_THRESHOLD set to 1 for smooth high-resolution scrolling
-	pkgver = 1.32.0
+	pkgver = 1.33.1
 	pkgrel = 1
 	url = https://wayland.freedesktop.org/libinput/doc/latest/
 	arch = x86_64
 	license = MIT
 	checkdepends = python-pytest
+	checkdepends = valgrind
 	makedepends = cairo
 	makedepends = check
 	makedepends = git
@@ -23,16 +24,17 @@ pkgbase = libinput-noaccum
 	depends = glibc
 	depends = libevdev
 	depends = libwacom
-	depends = lua54
+	depends = lua
 	depends = mtdev
 	depends = systemd-libs
 	provides = libinput
 	provides = libinput.so
 	conflicts = libinput
 	conflicts = libinput.so
-	source = git+https://gitlab.freedesktop.org/libinput/libinput.git#tag=1.32.0
+	source = git+https://gitlab.freedesktop.org/libinput/libinput.git#tag=1.33.1
 	validpgpkeys = 3C2C43D9447D5938EF4551EBE23B7E70B467F0BF
-	b2sums = 0282e8b3c5b1cd1ac68c0b5d9dba67f60c69e747d28bef5eb911e60687238b0beb7ceb2dac6cad80ad511f8eb8ee461cc58964cbbd529c57b28872ed7666dd71
+	validpgpkeys = 0365461DD812EA3A40C43C62D7D87F1F4D766DC1
+	b2sums = 726972626bed74834a47c614012d1b86fa2305b57a28a48d62334dd388dd683f3d23ac1fc7f482782ceb4c800d713c3ba5c987eb48568f1df174f817325e9627
 
 pkgname = libinput-noaccum
 	optdepends = libinput-tools: debug utilities

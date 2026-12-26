@@ -3,7 +3,7 @@
 
 _pkgname=libinput
 pkgname=libinput-noaccum
-pkgver=1.32.0
+pkgver=1.33.1
 pkgrel=1
 pkgdesc="libinput with ACC_V120_TRIGGER_THRESHOLD set to 1 for smooth high-resolution scrolling"
 url="https://wayland.freedesktop.org/libinput/doc/latest/"
@@ -14,7 +14,7 @@ depends=(
   glibc
   libevdev
   libwacom
-  lua54
+  lua
   mtdev
   systemd-libs
 )
@@ -33,7 +33,10 @@ makedepends=(
   wayland
   wayland-protocols
 )
-checkdepends=(python-pytest)
+checkdepends=(
+  python-pytest
+  valgrind
+)
 provides=(
   libinput
   libinput.so
@@ -45,9 +48,10 @@ conflicts=(
 source=(
   "git+https://gitlab.freedesktop.org/libinput/libinput.git#tag=$pkgver"
 )
-b2sums=('0282e8b3c5b1cd1ac68c0b5d9dba67f60c69e747d28bef5eb911e60687238b0beb7ceb2dac6cad80ad511f8eb8ee461cc58964cbbd529c57b28872ed7666dd71')
+b2sums=('726972626bed74834a47c614012d1b86fa2305b57a28a48d62334dd388dd683f3d23ac1fc7f482782ceb4c800d713c3ba5c987eb48568f1df174f817325e9627')
 validpgpkeys=(
   3C2C43D9447D5938EF4551EBE23B7E70B467F0BF # Peter Hutterer (Who-T) <office@who-t.net>
+  0365461DD812EA3A40C43C62D7D87F1F4D766DC1 # Peter Hutterer <peter.hutterer@who-t.net>
 )
 
 prepare() {
