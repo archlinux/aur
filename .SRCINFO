@@ -1,14 +1,18 @@
 pkgbase = epson-inkjet-printer-201401w
 	pkgdesc = Epson inkjet printer driver (L130, L132, L220, L222, L310, L312, L360, L362, L365, L366, L455, L456)
-	pkgver = 1.0.1
-	pkgrel = 2
-	url = https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://download.ebz.epson.net/man/linux/escp.html
 	arch = x86_64
 	license = custom:Epson End User Software License Agreement
+	makedepends = curl
 	depends = epson-inkjet-printer-filter
-	depends = gcc-libs
 	depends = glibc
-	source = https://download3.ebz.epson.net/dsc/f/03/00/15/66/49/15de0a76a6f210cd3dcff8bafd80bbf2c89e2f3e/epson-inkjet-printer-201401w-1.0.1-1.src.rpm
-	sha256sums = 05dda3ae3f128cd3f2411ce32d79f4549e11e41e28b0de47cce9cdbde2cf1e66
+	depends = libgcc
+	depends = libstdc++
+	provides = libEpson_201401w.so
+	provides = libEpson_201401w.MT.so
+	source = https://download-center.epson.com/f/module/ca9fe1cd-31cc-4ebb-ae11-def0fbe7ac6e/epson-inkjet-printer-201401w-1.0.2-1.src.rpm
+	sha256sums = aa4a88e95be4fa610537b480081446c7aed30802bfce9d046ce18058dc19af38
 
 pkgname = epson-inkjet-printer-201401w
