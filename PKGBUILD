@@ -11,8 +11,8 @@ pkgname=zai-chat-desktop
 _appname=ZaiChatDesktop
 _binaryname=zaichat
 _github=delta-whiplash
-pkgver=3.11.0
-pkgrel=7
+pkgver=3.23.0
+pkgrel=1
 pkgdesc="Z.ai Desktop - AI Chatbot & Agent powered by GLM-5 & GLM-4.7"
 arch=('x86_64')
 url="https://chat.z.ai"
@@ -27,7 +27,8 @@ source=(
     "${pkgname}-V${pkgver}.deb::https://github.com/${_github}/${pkgname}/releases/download/V${pkgver}/${pkgname}_V${pkgver}_amd64.deb"
     "LICENSE::https://raw.githubusercontent.com/tw93/Pake/V${pkgver}/LICENSE"
 )
-sha256sums=('SKIP' 'SKIP')
+sha256sums=('090155b35cddfe6892d91d8471f4315a37ae29477b973e3e14b18bdfda95fa7d'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
     bsdtar -xf "${pkgname}-V${pkgver}.deb" -C "${srcdir}"

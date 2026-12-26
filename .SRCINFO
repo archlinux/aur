@@ -1,7 +1,7 @@
 pkgbase = zai-chat-desktop
 	pkgdesc = Z.ai Desktop - AI Chatbot & Agent powered by GLM-5 & GLM-4.7
-	pkgver = 3.11.0
-	pkgrel = 7
+	pkgver = 3.23.0
+	pkgrel = 1
 	url = https://chat.z.ai
 	arch = x86_64
 	license = MIT
@@ -10,9 +10,9 @@ pkgbase = zai-chat-desktop
 	depends = libayatana-appindicator
 	options = !strip
 	options = !debug
-	source = zai-chat-desktop-V3.11.0.deb::https://github.com/delta-whiplash/zai-chat-desktop/releases/download/V3.11.0/zai-chat-desktop_V3.11.0_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/tw93/Pake/V3.11.0/LICENSE
-	sha256sums = SKIP
-	sha256sums = SKIP
+	source = zai-chat-desktop-V3.23.0.deb::https://github.com/delta-whiplash/zai-chat-desktop/releases/download/V3.23.0/zai-chat-desktop_V3.23.0_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/tw93/Pake/V3.23.0/LICENSE
+	sha256sums = 090155b35cddfe6892d91d8471f4315a37ae29477b973e3e14b18bdfda95fa7d
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = zai-chat-desktop
