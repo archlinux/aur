@@ -1,6 +1,6 @@
 pkgbase = mindwtr-beta-bin
 	pkgdesc = A complete Getting Things Done (GTD) productivity system - Mind Like Water (beta binary release)
-	pkgver = 1.4.1rc1
+	pkgver = 1.4.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/dongdongbh/Mindwtr
@@ -17,7 +17,7 @@ pkgbase = mindwtr-beta-bin
 	conflicts = mindwtr-bin
 	conflicts = mindwtr-bin-beta
 	replaces = mindwtr-bin-beta
-	source_x86_64 = https://github.com/dongdongbh/Mindwtr/releases/download/v1.4.1-rc.1/mindwtr_1.4.1-rc.1_amd64.deb
-	sha256sums_x86_64 = ab959d6c25ccda898f1f3b371aa573a2c3caf90449eb3577dc981880e6f50f45
+	source_x86_64 = https://github.com/dongdongbh/Mindwtr/releases/download/v1.4.1/mindwtr_1.4.1_amd64.deb
+	sha256sums_x86_64 = b44d587ae5dca20a987db9ab80b2785ca927f76d08051a9fd42cba9ccdc0e61c
 
 pkgname = mindwtr-beta-bin
