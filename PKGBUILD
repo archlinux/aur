@@ -1,9 +1,9 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=norte
-pkgver=1.0.0beta.4
+pkgver=1.0.0beta.6
 pkgrel=1
-_tag="v1.0.0-beta.1"
+_tag="v${pkgver/beta/-beta}"
 _srcdir="norte-${_tag#v}"
 pkgdesc="Two-pane file manager on one Rust core: terminal, native window, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('7babd802456293dfcc2d40e820f95a4de52c73c2d0d5e113ef9b165cbd8ff411')
+sha256sums=('fc2ccc96532aa9440a9de11c7f771a80bfa3fd2f285d26d57c4e7b64c61088be')
 
 prepare() {
   cd "${_srcdir}"
