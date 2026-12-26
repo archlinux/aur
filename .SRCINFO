@@ -1,0 +1,23 @@
+pkgbase = deskstream-bin
+	pkgdesc = Share your screen to a browser at a high frame rate, through your own server (ready-built)
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/GhaziAlibi/Deskstream
+	arch = x86_64
+	license = MIT
+	depends = ffmpeg
+	depends = glibc
+	depends = libgcc
+	depends = libpipewire
+	depends = opus
+	depends = pipewire
+	optdepends = xdg-desktop-portal: capture the screen on Wayland, with the backend of your desktop
+	optdepends = xdg-utils: open another machine with "deskstream view"
+	provides = deskstream=0.1.2
+	conflicts = deskstream
+	options = !strip
+	options = !debug
+	source = deskstream-0.1.2-arch-x86_64.tar.gz::https://github.com/GhaziAlibi/Deskstream/releases/download/v0.1.2/deskstream-linux-arch-x86_64.tar.gz
+	sha256sums = 20304ba655a5b0e4d68eff97d034191077144c2a5a578c686f8b246afee8a704
+
+pkgname = deskstream-bin
