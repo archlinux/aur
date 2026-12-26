@@ -1,8 +1,8 @@
 # Maintainer: Nasir A. <NasirA1991@users.noreply.github.com>
-# Template consumed by .github/workflows/release.yml; 2.2.2 and a6a6bcc3d05b9024df4c05098baed69f29e52aa08b744f24f886c7f1c41fa00e
+# Template consumed by .github/workflows/release.yml; 2.3.0 and a091a702f6cd2ea3b4f1af283f99eb9649ce5f206b62f863fd125aacc25d367b
 # are filled in only for the generated AUR package.
 pkgname=gsp370-tray
-pkgver=2.2.2
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Tray and Plasma widget for the Sennheiser/EPOS GSP 370 (battery and sidetone)'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('libnotify: low-battery notifications'
 options=('!debug')
 install=gsp370-tray.install
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('a6a6bcc3d05b9024df4c05098baed69f29e52aa08b744f24f886c7f1c41fa00e')
+sha256sums=('a091a702f6cd2ea3b4f1af283f99eb9649ce5f206b62f863fd125aacc25d367b')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
@@ -44,8 +44,18 @@ package() {
     install -Dm644 rust/assets/NotoSans-OFL.txt \
         "$pkgdir/usr/share/licenses/$pkgname/NotoSans-OFL.txt"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-    install -Dm644 docs/protocol.md "$pkgdir/usr/share/doc/$pkgname/docs/protocol.md"
+    install -Dm644 CONTRIBUTING.md "$pkgdir/usr/share/doc/$pkgname/CONTRIBUTING.md"
+    install -Dm644 SECURITY.md "$pkgdir/usr/share/doc/$pkgname/SECURITY.md"
+    install -Dm644 CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+    for doc in docs/*.md; do
+        install -Dm644 "$doc" "$pkgdir/usr/share/doc/$pkgname/docs/${doc##*/}"
+    done
     install -Dm644 docs/tray-icon.png "$pkgdir/usr/share/doc/$pkgname/docs/tray-icon.png"
+    for shot in docs/screenshots/*.png; do
+        [[ -e "$shot" ]] || continue
+        install -Dm644 "$shot" \
+            "$pkgdir/usr/share/doc/$pkgname/docs/screenshots/${shot##*/}"
+    done
     install -d "$pkgdir/usr/share/plasma/plasmoids/org.nasir.gsp370battery"
     cp -a packaging/plasmoid/gsp370battery/. \
         "$pkgdir/usr/share/plasma/plasmoids/org.nasir.gsp370battery/"
