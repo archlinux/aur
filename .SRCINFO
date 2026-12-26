@@ -1,16 +1,19 @@
 pkgbase = anime_tui
 	pkgdesc = Terminal anime browser and player
-	pkgver = r55.g657838b
+	pkgver = r57.g739cb5e
 	pkgrel = 1
 	url = https://github.com/tuanlyphong/anime_tui
 	arch = any
 	license = custom:project
 	makedepends = git
 	makedepends = npm
-	depends = nodejs
+	depends = nodejs>=20.19.0
 	depends = fzf
 	depends = mpv
-	depends = java-runtime
+	depends = java-runtime>=21
+	optdepends = chromium: browser fallback for episode and stream discovery
+	optdepends = chafa: display poster previews
+	optdepends = curl: download posters for chafa
 	source = git+https://github.com/tuanlyphong/anime_tui.git
 	sha256sums = SKIP
 
