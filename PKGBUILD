@@ -3,16 +3,28 @@
 # Contributor: PandaDEV <contact@pandadev.net>
 pkgname=wireguard-gui-bin
 pkgver=0.1.13
-pkgrel=1
+pkgrel=2
 pkgdesc="A WireGuard client GUI for Linux built with Tauri"
 arch=('x86_64' 'aarch64')
 url="https://github.com/0xle0ne/wireguard-gui"
 license=('Apache-2.0 OR MIT')
 depends=(
+  'bash'
+  'cairo'
+  'coreutils'
+  'dbus'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'grep'
   'gtk3'
+  'hicolor-icon-theme'
+  'iproute2'
   'libayatana-appindicator'
+  'libgcc'
   'libsoup3'
   'openresolv'
+  'polkit'
   'webkit2gtk-4.1'
   'wireguard-tools'
 )
