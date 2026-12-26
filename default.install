@@ -40,6 +40,10 @@ post_install() {
 post_upgrade() {
   setup_legion_group
   notify_previous_versions
+  # Up to 2.32 the service was wanted by graphical.target: enabled again for multi-user.target (only an enabled one)
+  if [ -L /etc/systemd/system/graphical.target.wants/lenovo-legion-daemon.service ]; then
+    systemctl reenable lenovo-legion-daemon.service >/dev/null 2>&1 || true
+  fi
   # The daemon is not restarted here: the new daemon may need the new kernel modules, loaded at the boot
   echo "==> Restart the system to use the new version: the kernel modules and the daemon are loaded at the boot"
   echo "    (the application shows 'Restart needed' while an older daemon or kernel module runs)."
