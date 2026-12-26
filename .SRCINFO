@@ -1,6 +1,6 @@
 pkgbase = viizeymix
 	pkgdesc = VoiceMeeter-style PipeWire mixer, router, gate, and IntelliPan processor
-	pkgver = 0.8.3
+	pkgver = 0.8.4
 	pkgrel = 1
 	url = https://github.com/PetLucy/ViiZeyMix
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = viizeymix
 	depends = wireplumber
 	depends = pipewire-pulse
 	depends = libpulse
-	source = viizeymix-0.8.3.tar.gz::https://github.com/PetLucy/ViiZeyMix/archive/refs/tags/v0.8.3.tar.gz
-	sha256sums = 9efc0c3cd82f0b5bd2d399e9f27870a8839e9e09ce96c11f776b04e729174a0d
+	source = viizeymix-0.8.4.tar.gz::https://github.com/PetLucy/ViiZeyMix/archive/refs/tags/v0.8.4.tar.gz
+	sha256sums = 86c779902a56a1f14593f3ca52d0bd5a854883e187c85988e4d9a79d2b79785d
 
 pkgname = viizeymix
