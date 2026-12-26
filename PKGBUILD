@@ -1,8 +1,8 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 pkgname=clipferry-git
-pkgver=r1
+pkgver=0.0.4dev10
 pkgrel=1
-pkgdesc="Lazy X11 <-> Wayland clipboard bridge for xwayland-satellite setups (git)"
+pkgdesc='On-demand clipboard bridge between X11 and Wayland for xwayland-satellite'
 arch=(x86_64 aarch64)
 url="https://github.com/jmylchreest/clipferry"
 license=(MIT)
@@ -10,12 +10,19 @@ depends=(gcc-libs)
 makedepends=(cargo git)
 provides=(clipferry)
 conflicts=(clipferry)
-source=("clipferry::git+$url.git")
-sha256sums=('SKIP')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "clipferry::git+$url.git"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-  cd clipferry
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/clipferry"
 }
 
 build() {
