@@ -1,6 +1,6 @@
 pkgbase = termux-language-server
 	pkgdesc = Language server for build.sh, PKGBUILD, ebuild
-	pkgver = 0.1.18
+	pkgver = 0.1.19
 	pkgrel = 1
 	url = https://github.com/termux/termux-language-server
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = termux-language-server
 	conflicts = portage-language-server
 	replaces = pkgbuild-language-server
 	replaces = portage-language-server
-	source = https://files.pythonhosted.org/packages/source/t/termux_language_server/termux_language_server-0.1.18.tar.gz
-	sha256sums = 1eaec57d9d603d831d0e53be4718054667085966a2783881d1b0d753bf3a73c7
+	source = https://files.pythonhosted.org/packages/source/t/termux_language_server/termux_language_server-0.1.19.tar.gz
+	sha256sums = 759f48124bc34f14e44e81d561a8ecd79703a8baf1a1b00b61322ad57c61b12f
 
 pkgname = termux-language-server

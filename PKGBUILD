@@ -3,7 +3,7 @@
 # Updated by https://github.com/termux/termux-language-server/blob/main/.github/workflows/main.yml
 pkgname=termux-language-server
 _name=$pkgname
-pkgver=0.1.18
+pkgver=0.1.19
 pkgrel=1
 pkgdesc="Language server for build.sh, PKGBUILD, ebuild"
 arch=(any)
@@ -16,7 +16,7 @@ optdepends=(portage paru)
 makedepends=(uv python-installer)
 license=(GPL3)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('1eaec57d9d603d831d0e53be4718054667085966a2783881d1b0d753bf3a73c7')
+sha256sums=('759f48124bc34f14e44e81d561a8ecd79703a8baf1a1b00b61322ad57c61b12f')
 
 build() {
 	cd "${_name//-/_}-$pkgver" || exit
