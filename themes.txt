@@ -1,0 +1,23 @@
+# theme  shell scene (view,x,y,size,tilt,backdrop)  pattern
+anduril-bluechip top,.30,.53,640,-20,contours tide
+catppuccin side,.34,.51,620,-14,moon scallop
+catppuccin-latte side,.68,.515,640,10,scales currents
+everforest top,.74,.56,780,30,contours tide
+flexoki-light top,.50,.53,660,0,ripples scallop
+hackerman top,.50,.53,860,12,ripples currents
+jade-horse side,.30,.44,600,-16,tide contours
+last-horizon top,.16,.80,1350,40,glow tide
+lumon top,.67,.52,680,0,ripples contours
+lupine side,.30,.515,630,-12,glow scales
+matte-black top,.80,.64,1200,20,glow currents
+miasma side,.50,.515,640,6,moon contours
+nord side,.66,.515,640,10,glow tide
+osaka-jade top,.32,.52,740,-10,scales currents
+retro-82 side,.70,.43,580,14,tide ripples
+ristretto side,.29,.515,640,-10,contours tide
+rose-pine top,.70,.55,700,25,scales currents
+solitude top,.50,1.02,1450,5,glow scallop
+starship side,.50,.515,620,0,moon contours
+tokyo-night top,.64,.53,800,12,glow tide
+vantablack side,.36,.515,650,-12,glow ripples
+white side,.70,.515,640,12,ripples scales
