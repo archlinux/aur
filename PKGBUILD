@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=rustconn
 _app_id=io.github.totoshko88.RustConn
-pkgver=0.29.3
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Modern connection manager for SSH, RDP, VNC, SPICE and more"
 arch=('x86_64')
@@ -59,7 +59,7 @@ optdepends=(
   'waypipe: Wayland application forwarding for SSH connections'
 )
 source=("RustConn-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9034b542fca714504d3f73002f3f24802f8a95e39ab9b7d4858ff517ca290aac')
+sha256sums=('f698e3d9069d1c7985918de51dab219fec2d20620ef26f47cda71608892a58a8')
 
 prepare() {
   cd "RustConn-$pkgver"
