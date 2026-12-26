@@ -3,14 +3,15 @@
 
 pkgname=lindiskinfo
 pkgver=1.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt-based S.M.A.R.T. and NVMe health monitor for Linux, inspired by CrystalDiskInfo"
 arch=('x86_64')
 url="https://github.com/pacmanics/lindiskinfo"
 license=('GPL-3.0-or-later')
 
 depends=(
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'hicolor-icon-theme'
   'polkit'
   'qt6-base'
