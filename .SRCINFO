@@ -1,7 +1,7 @@
 pkgbase = android-tv-remote
 	pkgdesc = A GTK-based remote control for Android TV devices
-	pkgver = 1.1.3
-	pkgrel = 3
+	pkgver = 1.4.0
+	pkgrel = 1
 	url = https://github.com/erenseymen/android-tv-remote
 	arch = any
 	license = GPL-3.0-or-later
@@ -11,7 +11,6 @@ pkgbase = android-tv-remote
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	makedepends = setconf
 	depends = gtk4
 	depends = libadwaita
 	depends = python-adb-shell
@@ -20,7 +19,7 @@ pkgbase = android-tv-remote
 	depends = python-pyasn1
 	depends = python-rsa
 	depends = scrcpy
-	source = android-tv-remote-1.1.3.tar.gz::https://github.com/erenseymen/android-tv-remote/archive/refs/tags/v1.1.3.tar.gz
-	sha256sums = 460f8e9fea9d2621353a58612bb08ade91a88e9fe19608a7a752bd6fd345c23f
+	source = android-tv-remote-1.4.0.tar.gz::https://github.com/erenseymen/android-tv-remote/archive/refs/tags/v1.4.0.tar.gz
+	sha256sums = 99abebbbf9080cb3f9c02a2384bc14fb17a43bda8fdf36585bfbf69907393672
 
 pkgname = android-tv-remote
