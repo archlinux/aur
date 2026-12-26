@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=spoti-git
 pkgver=0.6.1.r4.gaa2c7de
-pkgrel=1
+pkgrel=2
 pkgdesc='lightweight native Spotify client'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/spoti'
@@ -16,8 +16,7 @@ optdepends=('noto-fonts: additional script and symbol coverage'
 provides=("spoti=$pkgver")
 conflicts=('spoti')
 makedepends=('git' 'just' 'odin>=dev_2026_12')
-# The default Odin link cannot consume GCC LTO objects from the C text backend.
-options=('!debug' '!lto')
+options=('!debug')
 source=("spoti::git+$url.git#branch=main")
 sha256sums=('SKIP')
 
@@ -33,7 +32,7 @@ pkgver() {
 
 build() {
 	cd "$srcdir/spoti"
-	just release
+	just build release
 }
 
 package() {

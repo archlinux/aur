@@ -1,7 +1,7 @@
 pkgbase = spoti-git
 	pkgdesc = lightweight native Spotify client
 	pkgver = 0.6.1.r4.gaa2c7de
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/hyperpuncher/spoti
 	arch = x86_64
 	arch = aarch64
@@ -28,7 +28,6 @@ pkgbase = spoti-git
 	provides = spoti=0.6.1.r4.gaa2c7de
 	conflicts = spoti
 	options = !debug
-	options = !lto
 	source = spoti::git+https://github.com/hyperpuncher/spoti.git#branch=main
 	sha256sums = SKIP
 
