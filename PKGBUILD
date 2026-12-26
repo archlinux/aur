@@ -2,7 +2,7 @@
 
 _pkgname=strength-coach-for-garmin
 pkgname=${_pkgname}-git
-pkgver=5.10.0.r7.g067c01c
+pkgver=7.3.3.r1.g0078a9b
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training (development version)'
 arch=('x86_64')
@@ -13,6 +13,11 @@ source=("${_pkgname}::git+${url}.git#branch=main")
 sha256sums=('SKIP')
 
 depends=('libnotify' 'sudo' 'webkit2gtk-4.1' 'xdg-utils' 'zlib-ng-compat')
+optdepends=(
+  'claude-code: AI coach through Claude Code'
+  'openai-codex>=0.180: AI coach through Codex'
+  'github-copilot-cli: AI coach through GitHub Copilot'
+)
 makedepends=('clang' 'git' 'just' 'llvm' 'mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
 
 provides=("${_pkgname}")

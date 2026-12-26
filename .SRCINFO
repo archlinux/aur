@@ -1,6 +1,6 @@
 pkgbase = strength-coach-for-garmin-git
 	pkgdesc = Sync your devices and track your strength training (development version)
-	pkgver = 5.10.0.r7.g067c01c
+	pkgver = 7.3.3.r1.g0078a9b
 	pkgrel = 1
 	url = https://github.com/Emiliopg91/strength-coach-for-garmin
 	arch = x86_64
@@ -21,6 +21,9 @@ pkgbase = strength-coach-for-garmin-git
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
 	depends = zlib-ng-compat
+	optdepends = claude-code: AI coach through Claude Code
+	optdepends = openai-codex>=0.180: AI coach through Codex
+	optdepends = github-copilot-cli: AI coach through GitHub Copilot
 	provides = strength-coach-for-garmin
 	conflicts = strength-coach-for-garmin
 	conflicts = garmin-tracker-rs
