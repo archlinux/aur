@@ -2,8 +2,8 @@
 
 pkgname=gufo
 pkgver=0.45.0
-pkgrel=2
-pkgdesc="Fast inference engine for AMD Strix Halo (gfx1151)"
+pkgrel=3
+pkgdesc="Fast inference engine for AMD APUs (gfx115x)"
 arch=(x86_64)
 url='https://github.com/gufo-org/gufo'
 license=('MIT')
@@ -60,7 +60,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_PREFIX_PATH=/opt/rocm \
     -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++ \
-    -DCMAKE_HIP_ARCHITECTURES=gfx1151 \
+    -DCMAKE_HIP_ARCHITECTURES="gfx1150;gfx1151" \
     -DENGINE_ENABLE_HIP=ON \
     -DBUILD_TESTING=OFF \
     -DGUFO_BUILD_TOOLS=OFF \
