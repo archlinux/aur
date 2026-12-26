@@ -1,17 +1,18 @@
 pkgbase = rainbow
 	pkgdesc = Colorize commands output or STDIN using patterns.
-	pkgver = 2.8.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/nicoulaj/rainbow
 	changelog = Changelog
 	arch = any
-	license = GPL3
-	makedepends = python-setuptools
+	license = GPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
 	makedepends = python-jinja
-	depends = python
-	provides = rainbow-git
+	depends = python>=3.11
 	conflicts = rainbow-git
-	source = https://files.pythonhosted.org/packages/source/r/rainbow/rainbow-2.8.0.tar.gz
-	sha256sums = f150efa649f13e9abbe75c6390519da109ad8fd06d62d5508d3a163a1fb2b5b9
+	source = https://files.pythonhosted.org/packages/source/r/rainbow/rainbow-3.0.0.tar.gz
+	sha256sums = 8600c2ed84afb2a30851d6da3d628c1d4ab3657e628296c45213c1c2f5c9bd32
 
 pkgname = rainbow
