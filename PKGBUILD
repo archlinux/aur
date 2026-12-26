@@ -8,7 +8,7 @@ pkgver=2026.12.23.1.045d656
 # Derive the upstream version (YYYY.MM.DD-<hash>) from that pkgver.
 _upstream_ver="${pkgver%.*}"
 _upstream_ver="${_upstream_ver%.*}-${pkgver##*.}"
-pkgrel=1
+pkgrel=2
 # epoch=1: bumped when switching from the original `20250808.0.<sha>` scheme
 # to the current `YYYY.MM.DD.<n>.<hash>` scheme (2025-08-09). Never decrease.
 epoch=1
@@ -16,7 +16,7 @@ pkgdesc="CLI tool for Cursor, the AI-first coding agent"
 arch=('x86_64' 'aarch64')
 url="https://cursor.com/cli"
 license=('LicenseRef-Cursor')
-depends=('gcc-libs' 'git' 'zlib')
+depends=('git' 'libgcc' 'libstdc++' 'zlib')
 options=('!strip')
 install=cursor-cli.install
 source=('Cursor-TOS'
