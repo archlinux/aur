@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=keen-code-bin
-pkgver=0.77.0
+pkgver=0.78.0
 pkgrel=1
 pkgdesc="Context-aware terminal coding agent"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/keen_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/keen_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('bfa1cd2a3e49c2a6c2d5740e2acd884566c288b3d0866db1e9a137005a849e51')
-sha256sums_aarch64=('6c141ed3c3c7a847971dcfadbed7e0ee459c31cb7a19aedcee64e5c19a284345')
+sha256sums_x86_64=('6457bf6ce437e10aef38ce79952af694374d4f27c24dcc8bfece0e77956a74ed')
+sha256sums_aarch64=('ad903d30505a4c47bf124087bcf9787cf6c91c16f266d595cf17718c52807c7c')
 
 package() {
   install -Dm755 "keen" "${pkgdir}/usr/bin/keen"
