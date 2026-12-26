@@ -1,6 +1,6 @@
 pkgbase = astatine
 	pkgdesc = Status Bar written in Rust
-	pkgver = 0.1.0.6
+	pkgver = 0.1.0.7
 	pkgrel = 1
 	url = https://github.com/MrDaveun/Astatine
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = astatine
 	provides = astatine
 	options = !lto
 	options = !strip
-	source = astatine-0.1.0.6.tgz::https://github.com/MrDaveun/Astatine/archive/v0.1.0-beta.6.tar.gz
-	sha256sums = 9dbc29b1fc15537d459361d8aeec083522249400c789c4461c58b985b347f593
+	source = astatine-0.1.0.7.tgz::https://github.com/MrDaveun/Astatine/archive/v0.1.0-beta.7.tar.gz
+	sha256sums = 8ed5538b3b8bc40d1309e81a96cd2ff579eaecb8bad8b5505df195d19463d166
 
 pkgname = astatine
