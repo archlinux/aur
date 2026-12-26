@@ -1,0 +1,33 @@
+--- a/maya.py
++++ b/maya.py
+@@ -144,7 +144,9 @@
+ MODEL_NAME = "glm-5.3-flash"
+ SAMPLING, EFFORT = Q.MODEL_DEFAULTS["glm"]        # GLM's own sampling (its generation_config) and level (Max) -
+ #                                                    the dashboard's and the API's defaults for requests that set none
+-HF = "https://huggingface.co/{repo}/resolve/{revision}/{path}"
++# Hugging Face endpoint override (e.g. HF_ENDPOINT=https://hf-mirror.com).
++HF_ENDPOINT = (os.environ.get("HF_ENDPOINT") or "https://huggingface.co").rstrip("/")
++HF = HF_ENDPOINT + "/{repo}/resolve/{revision}/{path}"
+ # The models the installer can download: Project Maya's own quants, made from Z.ai's FP8 release (their model card
+ # has the measurements against it).
+ # Another glm5-next GGUF can be used with --gguf-dir (experimental).  "folder": the files' folder in the repo ("" =
+--- a/tools/ds4/vision_pack.py
++++ b/tools/ds4/vision_pack.py
+@@ -21,6 +21,7 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ import pathlib
+ import struct
+ import sys
+@@ -31,7 +32,8 @@
+ 
+ HERE = pathlib.Path(__file__).resolve().parent
+ MANIFEST = HERE / "download_gguf.json"
+-HF = "https://huggingface.co/{repo}/resolve/{revision}/{path}"
++HF_ENDPOINT = (os.environ.get("HF_ENDPOINT") or "https://huggingface.co").rstrip("/")
++HF = HF_ENDPOINT + "/{repo}/resolve/{revision}/{path}"
+ ALIGN = 256
+ MARKS = ("image_start", "image_newline", "image_end")   # (the order in vision.bin)
+ TRIES = 2                                               # a range request and one retry

@@ -23,8 +23,11 @@
 # is tested without a GPU; no model weights are bundled.
 pkgname=project-maya-rocm-git
 _tag=v1.2.42
+# Must match LLAMA_CPP_COMMIT in upstream setup.py. build() verifies this,
+# because the vision/engine source stamps hash the same commit string.
+_llama_commit=3cf03257f219afbe7334045ff7c6a06ac68c627d
 pkgver=1.2.42
-pkgrel=12
+pkgrel=17
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
@@ -62,14 +65,18 @@ makedepends=('git' 'cmake' 'ninja' 'patchelf' 'rocm-hip-sdk' 'clang')
 options=('strip' '!lto' '!debug')
 source=(
   "project-maya-$_tag.tar.gz::https://codeload.github.com/mw00/project-maya/tar.gz/refs/tags/$_tag"
+  "llama.cpp-$_llama_commit.zip::https://github.com/ggml-org/llama.cpp/archive/$_llama_commit.zip"
   'maya-rocm-wrapper.sh'
   'project-maya-state-dir.patch'
+  'project-maya-hf-endpoint.patch'
   'project-maya.service'
   'project-maya.sysusers'
   'project-maya.tmpfiles'
   'project-maya.env'
 )
 sha512sums=('SKIP'
+            'SKIP'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -97,6 +104,8 @@ prepare() {
   # configs, logs, calibrations and default models; the system Python is used
   # directly instead of creating a .venv under /opt.
   patch -Np1 -i "$srcdir/project-maya-state-dir.patch"
+  # Let model downloads follow the standard HF_ENDPOINT mirror variable.
+  patch -Np1 -i "$srcdir/project-maya-hf-endpoint.patch"
 }
 
 build() {
@@ -191,6 +200,58 @@ build() {
   fi
   printf 'project-maya-rocm-git: building HIP engines for %s\n' "$_archs"
 
+  # Build every engine target upstream knows about (maya.py's ENGINE_TARGETS,
+  # plus the optional GLM HIP helper when CMake defines it). Parsing the list
+  # avoids silently missing newly added families when upstream adds one.
+  local _targets _llama_src _hip_bin _upstream_llama
+  _targets=$(python3 - "$srcdir/project-maya/maya.py" "$srcdir/project-maya/CMakeLists.txt" <<'PY'
+import ast, pathlib, sys
+src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
+targets = None
+for node in ast.parse(src).body:
+    if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == 'ENGINE_TARGETS' for t in node.targets):
+        targets = list(ast.literal_eval(node.value))
+        break
+if not targets:
+    raise SystemExit('ENGINE_TARGETS not found in maya.py')
+cm = pathlib.Path(sys.argv[2]).read_text(encoding='utf-8')
+if 'add_executable(maya-glm-helper ' in cm and 'maya-glm-helper' not in targets:
+    targets.append('maya-glm-helper')
+print(' '.join(targets))
+PY
+)
+  [[ -n $_targets ]] || return 1
+  printf 'project-maya-rocm-git: engine targets: %s\n' "$_targets"
+
+  # Keep the downloaded llama.cpp source in sync with the upstream pin.
+  _upstream_llama=$(python3 - "$srcdir/project-maya/setup.py" <<'PY'
+import ast, pathlib, sys
+src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
+for node in ast.parse(src).body:
+    if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == 'LLAMA_CPP_COMMIT' for t in node.targets):
+        print(ast.literal_eval(node.value))
+        break
+PY
+)
+  if [[ -z $_upstream_llama || $_upstream_llama != "$_llama_commit" ]]; then
+    printf 'project-maya-rocm-git: _llama_commit (%s) does not match upstream setup.py LLAMA_CPP_COMMIT (%s); update _llama_commit and the llama.cpp source entry in PKGBUILD\n' \
+      "$_llama_commit" "${_upstream_llama:-missing}" >&2
+    return 1
+  fi
+  local _upstream_cmake_llama
+  _upstream_cmake_llama=$(python3 - "$srcdir/project-maya/CMakeLists.txt" <<'PY'
+import pathlib, re, sys
+cm = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
+tags = sorted(set(re.findall(r'GIT_TAG\s+([0-9a-f]{40})', cm)))
+print(' '.join(tags))
+PY
+)
+  if [[ $_upstream_cmake_llama != "$_llama_commit" ]]; then
+    printf 'project-maya-rocm-git: CMakeLists.txt GIT_TAG (%s) does not match _llama_commit (%s)\n' \
+      "${_upstream_cmake_llama:-missing}" "$_llama_commit" >&2
+    return 1
+  fi
+
   # Mirrors maya.py's own HIP compile invocation (compile_engine_hip):
   # portable/AVX2 ggml baseline, MMQ prefill path required for the HIP build,
   # native IQ expert kernels, tests off (the test suite is run separately in
@@ -208,14 +269,13 @@ build() {
     -DCMAKE_HIP_COMPILER="$_clangxx" \
     -DCMAKE_PREFIX_PATH="$_rocm_root" \
     -DCMAKE_HIP_COMPILER_ROCM_ROOT="$_rocm_root"
-  cmake --build build --target maya maya-ds4 maya-mm3 maya-hy4 maya-ik2 \
-    maya-ling maya-qwen4moe
+  cmake --build build --target $_targets
 
   # Build stamp: record the architecture actually compiled for so maya.py
   # does not try to recompile the shipped engines at first setup. Written
   # here (not shipped as a static source file) because the target depends on
   # the build host's GPU.
-  python - "$_archs" "$_rocm_root" > build/MAYA-BUILD.json <<'PY'
+  python - "$_archs" "$_rocm_root" "$_targets" > build/MAYA-BUILD.json <<'PY'
 import json, sys
 archs = [a for a in sys.argv[1].split(';') if a]
 root = sys.argv[2]
@@ -227,8 +287,65 @@ meta = {
     'llama': '',
     'lib_dirs': [root + '/lib'],
     'date': 'package build',
-    'targets': ['maya', 'maya-ds4', 'maya-mm3', 'maya-hy4',
-                'maya-ik2', 'maya-ling', 'maya-qwen4moe'],
+    'targets': sys.argv[3].split(),
+}
+json.dump(meta, sys.stdout, indent=1)
+PY
+
+  # Prebuild the multimodal image encoder (maya-vision) too. It lives in a
+  # separate CMake project built against llama.cpp's mtmd at the pinned commit.
+  _llama_src="$srcdir/llama.cpp-$_llama_commit"
+  [[ -d $_llama_src ]] || {
+    printf 'project-maya-rocm-git: llama.cpp source missing at %s\n' "$_llama_src" >&2
+    return 1
+  }
+  python3 tools/vision/glm5next_patch.py "$_llama_src"
+  python3 tools/vision/inkling2v_patch.py "$_llama_src"
+  _hip_bin=$(dirname "$_clangxx")
+
+  local _vision_cmake=(
+    cmake -S tools/vision -B build-vision -G Ninja
+    -DCMAKE_BUILD_TYPE=Release
+    -DLLAMA_DIR="$_llama_src"
+    -DMAYA_VISION_HIP=ON
+    -DMAYA_VISION_CUDA=OFF
+    -DMAYA_VISION_HIP_TARGETS="$_archs"
+    -DAMDGPU_TARGETS="$_archs"
+    -DCMAKE_HIP_ARCHITECTURES="$_archs"
+    -DCMAKE_HIP_COMPILER="$_clangxx"
+    -DCMAKE_PREFIX_PATH="$_rocm_root"
+    -DCMAKE_HIP_COMPILER_ROCM_ROOT="$_rocm_root"
+    -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+  )
+  local _vision_env=(
+    env
+    "ROCM_PATH=$_rocm_root"
+    "HIP_PATH=$_rocm_root"
+    "HIP_PLATFORM=amd"
+    "HIP_COMPILER=clang"
+    "HIP_RUNTIME=rocclr"
+    "PATH=$_hip_bin:$_rocm_root/bin:$PATH"
+  )
+  # Some ROCm/LLVM combinations crash while LTO-linking llama.cpp's
+  # FlashAttention HIP kernels (seen on gfx90a). The vision encoder works
+  # without them, so retry once with GGML_CUDA_FA=OFF in that case.
+  "${_vision_env[@]}" "${_vision_cmake[@]}"
+  if ! "${_vision_env[@]}" cmake --build build-vision --target maya-vision -j"$(nproc)"; then
+    printf 'project-maya-rocm-git: vision build failed, retrying with GGML_CUDA_FA=OFF\n' >&2
+    "${_vision_env[@]}" "${_vision_cmake[@]}" -DGGML_CUDA_FA=OFF
+    "${_vision_env[@]}" cmake --build build-vision --target maya-vision -j"$(nproc)"
+  fi
+
+  # The source hash is filled in package() with setup.source_hash() itself;
+  # this interim stamp only carries the architecture/backend metadata.
+  python - "$_archs" "$_llama_src" > build-vision/MAYA-BUILD.json <<'PY'
+import json, sys, time
+meta = {
+    'src': '',
+    'archs': [a for a in sys.argv[1].split(';') if a],
+    'llama': sys.argv[2],
+    'backend': 'hip',
+    'date': time.strftime('%Y-%m-%d %H:%M'),
 }
 json.dump(meta, sys.stdout, indent=1)
 PY
@@ -282,6 +399,7 @@ package() {
   install -d "$_root"
   # Also skip __pycache__: bytecode embeds the absolute build path ($pkgdir).
   tar --exclude=.git --exclude=build --exclude=build-cpu-check \
+      --exclude=build-vision \
       --exclude=tests --exclude=bench --exclude=ref \
       --exclude=__pycache__ --exclude='*.pyc' \
       -cf - . | tar -C "$_root" -xf -
@@ -289,35 +407,43 @@ package() {
   # Compiled HIP engines live where maya.py's HIP backend expects them
   # (build-hip/), with the stamp that records source and architecture.  A
   # build/ symlink keeps code paths that look at the default folder working.
+  local _engines
+  mapfile -t _engines < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["targets"]))' build/MAYA-BUILD.json)
   install -d "$_root/build-hip"
-  for t in maya maya-ds4 maya-mm3 maya-hy4 maya-ik2 maya-ling maya-qwen4moe; do
+  for t in "${_engines[@]}"; do
     install -Dm755 "build/$t" "$_root/build-hip/$t"
   done
   ln -s build-hip "$_root/build"
   # ROCm clang bakes its clang-resource-dir into RUNPATH; the libraries
   # resolve from the ROCm prefix's lib dir (ld.so.conf.d). Drop stale paths.
-  patchelf --remove-rpath "$_root"/build-hip/{maya,maya-ds4,maya-mm3,maya-hy4,maya-ik2,maya-ling,maya-qwen4moe}
+  for t in "${_engines[@]}"; do
+    patchelf --remove-rpath "$_root/build-hip/$t"
+  done
   install -Dm644 build/MAYA-BUILD.json "$_root/build-hip/MAYA-BUILD.json"
 
-  # Digest of the sources the engines were built from (S.source_hash in
-  # setup.py): prevents maya.py from trying to rebuild them at setup time.
-  # A mismatch only triggers a local rebuild, never breaks the installation.
-  python - "$_root" "build-hip/MAYA-BUILD.json" <<'PY'
-import hashlib, json, pathlib, sys
+  # Prebuilt image encoder and its build stamp, so setup never compiles it
+  # into the read-only /opt tree at model download time.
+  install -Dm755 build-vision/bin/maya-vision "$_root/build-vision/bin/maya-vision"
+  install -Dm644 build-vision/MAYA-BUILD.json "$_root/build-vision/MAYA-BUILD.json"
+  patchelf --remove-rpath "$_root/build-vision/bin/maya-vision"
+  # Use upstream's own setup.source_hash() for both stamps, over the installed
+  # tree. That way ENGINE_SOURCES, the hash algorithm or the llama.cpp commit
+  # string changing upstream cannot drift out of sync with PKGBUILD. -B keeps
+  # Python from writing __pycache__ with the absolute $pkgdir path.
+  PYTHONDONTWRITEBYTECODE=1 python3 -B - "$_root" <<'PY'
+import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
-p = root / sys.argv[2]
-# Mirrors setup.py's source_hash(ENGINE_SOURCES) without importing setup.py
-# (importing it would leave a __pycache__ with the absolute $pkgdir path).
-h = hashlib.sha256(b'3cf03257f219afbe7334045ff7c6a06ac68c627d')
-for part in ('CMakeLists.txt', 'cmake', 'src', 'include', 'third_party/ggml'):
-    base = root / part
-    files = [base] if base.is_file() else sorted(x for x in base.rglob('*') if x.is_file())
-    for f in files:
-        h.update(f.relative_to(root).as_posix().encode() + b'\0'
-                 + f.read_bytes().replace(b'\r\n', b'\n'))
-meta = json.loads(p.read_text())
-meta['src'] = h.hexdigest()[:16]
-p.write_text(json.dumps(meta, indent=1) + '\n')
+sys.path[:0] = [str(root), str(root / 'tools')]
+import setup as S
+for rel, parts in (
+    ('build-hip/MAYA-BUILD.json', S.ENGINE_SOURCES),
+    ('build-vision/MAYA-BUILD.json', ('tools/vision',)),
+):
+    p = root / rel
+    meta = json.loads(p.read_text())
+    meta['src'] = S.source_hash(parts)
+    meta['llama'] = ''
+    p.write_text(json.dumps(meta, indent=1) + '\n')
 PY
 
   # Generate the env-config -> CLI-option map from maya.py's argparse

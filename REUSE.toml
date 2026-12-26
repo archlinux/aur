@@ -15,6 +15,7 @@ SPDX-License-Identifier = "0BSD"
 path = [
     "maya-rocm-wrapper.sh",
     "project-maya-state-dir.patch",
+    "project-maya-hf-endpoint.patch",
     "project-maya.service",
     "project-maya.sysusers",
     "project-maya.tmpfiles",
