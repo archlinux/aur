@@ -1,13 +1,14 @@
 pkgbase = apps2samsung-bin
 	pkgdesc = One-click app installer for Samsung TVs and projectors (Tizen)
 	pkgver = 3.3.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://apps2samsung.madebypatrick.nl
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
 	depends = fontconfig
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = icu
 	depends = libglvnd
 	depends = libice

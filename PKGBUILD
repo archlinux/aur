@@ -1,12 +1,12 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=apps2samsung-bin
 pkgver=3.3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="One-click app installer for Samsung TVs and projectors (Tizen)"
 arch=('x86_64' 'aarch64')
 url="https://apps2samsung.madebypatrick.nl"
 license=('GPL-3.0-only')
-depends=('fontconfig' 'gcc-libs' 'icu' 'libglvnd' 'libice' 'libsm' 'libx11' 'libxcursor'
+depends=('fontconfig' 'libgcc' 'libstdc++' 'icu' 'libglvnd' 'libice' 'libsm' 'libx11' 'libxcursor'
          'libxext' 'libxfixes' 'libxi' 'libxrandr' 'openssl')
 optdepends=('gtk3: native file dialogs'
             'krb5: GSSAPI authentication'
