@@ -1,6 +1,6 @@
 pkgbase = netdiskgo-bin
 	pkgdesc = Native desktop client for Baidu Netdisk and Quark Drive
-	pkgver = 0.22.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://pengstem.github.io/NetdiskGo/
 	arch = x86_64
@@ -15,18 +15,18 @@ pkgbase = netdiskgo-bin
 	depends = libpulse
 	optdepends = mpv: video and additional audio format playback
 	optdepends = org.freedesktop.secrets: store session keys in the desktop keyring
-	provides = netdiskgo=0.22.0
-	provides = baidunetgo=0.22.0
+	provides = netdiskgo=0.22.1
+	provides = baidunetgo=0.22.1
 	conflicts = netdiskgo
 	conflicts = baidunetgo
 	conflicts = baidunetgo-bin
 	options = !strip
 	options = !debug
-	source = netdiskgo-0.22.0-NOTICE::https://raw.githubusercontent.com/pengstem/NetdiskGo/v0.22.0/NOTICE
+	source = netdiskgo-0.22.1-NOTICE::https://raw.githubusercontent.com/pengstem/NetdiskGo/v0.22.1/NOTICE
 	sha256sums = add9ca34a840bb79f8dae4c1f7cc46e108987cb3eb5b6263228666294aad6cc2
-	source_x86_64 = https://github.com/pengstem/NetdiskGo/releases/download/v0.22.0/netdiskgo-0.22.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 42cf6dd427cb15cedc9f1a6bc5cb685e659ce054c85812d2d73fd0267d3c8b0f
-	source_aarch64 = https://github.com/pengstem/NetdiskGo/releases/download/v0.22.0/netdiskgo-0.22.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 0897d2c7a67b4e6d0f39674aa6b9f31db220a7eacdde7101c9848ef15e44a3fa
+	source_x86_64 = https://github.com/pengstem/NetdiskGo/releases/download/v0.22.1/netdiskgo-0.22.1-linux-amd64.tar.gz
+	sha256sums_x86_64 = 38a133431d1560e337d0bdd29b4e6068befb631be41609da01fb9a8feeb4903b
+	source_aarch64 = https://github.com/pengstem/NetdiskGo/releases/download/v0.22.1/netdiskgo-0.22.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = 0471e879dc8884a6615869495d8e7092376dc1fefb1cb5bf5455751c45d0359c
 
 pkgname = netdiskgo-bin
