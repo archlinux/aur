@@ -1,0 +1,23 @@
+pkgbase = magika-bin
+	pkgdesc = Fast and accurate AI-powered file content type detection (prebuilt Rust CLI)
+	pkgver = 2.0.0rc.1
+	pkgrel = 1
+	url = https://github.com/google/magika
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = magika
+	provides = magika-cli
+	conflicts = magika
+	conflicts = magika-cli
+	options = !debug
+	source = magika-2.0.0rc.1-LICENSE::https://raw.githubusercontent.com/google/magika/cli/v2.0.0-rc.1/LICENSE
+	sha256sums = 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+	source_x86_64 = magika-cli-2.0.0rc.1-x86_64-unknown-linux-gnu.tar.xz::https://github.com/google/magika/releases/download/cli/v2.0.0-rc.1/magika-cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = a24668c03a5cc591356d6658933d94907bff589972c1804b78d877e19168a0bf
+	source_aarch64 = magika-cli-2.0.0rc.1-aarch64-unknown-linux-gnu.tar.xz::https://github.com/google/magika/releases/download/cli/v2.0.0-rc.1/magika-cli-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 6d14a91e60e7d0ac34cd5f4501c8e72210145610bcfe64efc41b9bb020eab47b
+
+pkgname = magika-bin
