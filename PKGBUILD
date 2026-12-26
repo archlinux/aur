@@ -2,7 +2,7 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.21.0.r41.g52b0c12
+pkgver=0.22.0.r4.gb7c6763
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
@@ -73,6 +73,8 @@ check() {
 	# and grim, and crates/app/tests/architecture.rs is a gate for the repository.
 	# Where ttf-firacode-nerd installs, for the tests that draw with it alone.
 	export CRANKY_GOLDEN_FONT_DIR=/usr/share/fonts/TTF
+	# Where ttf-dejavu installs, for the tests of font weights.
+	export CRANKY_PROPORTIONAL_FONT_DIR=/usr/share/fonts/TTF
 	cargo test --frozen --workspace --lib --bins
 }
 
