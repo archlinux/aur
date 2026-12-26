@@ -1,6 +1,6 @@
 pkgname=v2ray-rs-bin
 _pkgname=v2ray-rs
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc="Linux desktop GUI for v2ray/xray/sing-box proxy management (prebuilt)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=(
 )
 install=v2ray-rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/v2ray-rs-$CARCH-linux.tar.gz")
-sha256sums=('28a318e0bb237a3f47d514d859deb280ce10a05c35de7ebc32ac6db0d8361b0c')
+sha256sums=('c464148ec6eb840bdc1ff901186fe42e6a77a877848440015d2f4d5bb9bf38c5')
 
 package() {
     cd "$_pkgname-$pkgver-$CARCH-linux"

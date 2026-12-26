@@ -1,6 +1,6 @@
 pkgbase = v2ray-rs-bin
 	pkgdesc = Linux desktop GUI for v2ray/xray/sing-box proxy management (prebuilt)
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 1
 	url = https://github.com/victorzhuk/v2ray-rs
 	install = v2ray-rs.install
@@ -17,9 +17,9 @@ pkgbase = v2ray-rs-bin
 	optdepends = xray: Xray proxy backend
 	optdepends = sing-box: sing-box proxy backend
 	optdepends = polkit: one-time TUN privilege grant via pkexec
-	provides = v2ray-rs=0.23.0
+	provides = v2ray-rs=0.23.1
 	conflicts = v2ray-rs
-	source = v2ray-rs-bin-0.23.0.tar.gz::https://github.com/victorzhuk/v2ray-rs/releases/download/v0.23.0/v2ray-rs-x86_64-linux.tar.gz
-	sha256sums = 28a318e0bb237a3f47d514d859deb280ce10a05c35de7ebc32ac6db0d8361b0c
+	source = v2ray-rs-bin-0.23.1.tar.gz::https://github.com/victorzhuk/v2ray-rs/releases/download/v0.23.1/v2ray-rs-x86_64-linux.tar.gz
+	sha256sums = c464148ec6eb840bdc1ff901186fe42e6a77a877848440015d2f4d5bb9bf38c5
 
 pkgname = v2ray-rs-bin
