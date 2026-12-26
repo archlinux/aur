@@ -1,6 +1,6 @@
 pkgbase = histui-git
-	pkgdesc = Notification history browser and daemon for Linux desktops (latest Git main)
-	pkgver = 0.0.14.r33.gade0a13
+	pkgdesc = Notification history browser and daemon for Linux desktops
+	pkgver = 0.0.15dev42
 	pkgrel = 1
 	url = https://github.com/jmylchreest/histui
 	arch = x86_64
@@ -13,12 +13,14 @@ pkgbase = histui-git
 	depends = gtk4-layer-shell
 	depends = alsa-lib
 	depends = fontconfig
-	provides = histui=0.0.14.r33.gade0a13
-	provides = histuid=0.0.14.r33.gade0a13
+	provides = histui=0.0.15dev42
+	provides = histuid=0.0.15dev42
 	conflicts = histui
 	conflicts = histui-bin
 	options = !debug
 	source = histui::git+https://github.com/jmylchreest/histui.git#branch=main
+	source = git-version-02e753e54d6c8b2fce4905083af46950d1a94aaf.sh::https://raw.githubusercontent.com/jmylchreest/gha/02e753e54d6c8b2fce4905083af46950d1a94aaf/git-version.sh
 	sha256sums = SKIP
+	sha256sums = 9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab
 
 pkgname = histui-git

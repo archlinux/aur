@@ -1,8 +1,8 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 pkgname=histui-git
-pkgver=0.0.14.r33.gade0a13
+pkgver=0.0.15dev42
 pkgrel=1
-pkgdesc="Notification history browser and daemon for Linux desktops (latest Git main)"
+pkgdesc='Notification history browser and daemon for Linux desktops'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/histui"
 license=('MIT')
@@ -11,18 +11,19 @@ makedepends=('go' 'git')
 options=('!debug')
 provides=("histui=${pkgver}" "histuid=${pkgver}")
 conflicts=('histui' 'histui-bin')
-source=("histui::git+https://github.com/jmylchreest/histui.git#branch=main")
-sha256sums=('SKIP')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "histui::git+https://github.com/jmylchreest/histui.git#branch=main"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-    cd "${srcdir}/histui"
-    # Only release tags: development tags must not make versions go backwards.
-    local _version
-    if _version=$(git describe --tags --long --match 'v[0-9]*' --exclude '*-*' 2>/dev/null); then
-        printf '%s\n' "${_version#v}" | sed 's/-\([0-9]*\)-g/.r\1.g/'
-    else
-        printf '0.r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-    fi
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/histui"
 }
 
 build() {
