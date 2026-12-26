@@ -29,5 +29,5 @@ package() {
     cd "${pkgname}-${pkgver}"
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
     install -Dm644 "README.md" "$pkgdir/usr/share/doc/${pkgname}"
-    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/${pkgname}"
+    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 }
