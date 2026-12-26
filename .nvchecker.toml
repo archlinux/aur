@@ -1,3 +1,5 @@
 [twig]
-source = "pypi"
-pypi = "twg"
+source = "github"
+github = "workdone0/twig"
+use_latest_release = true
+prefix = "v"
