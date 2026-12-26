@@ -10,6 +10,6 @@ pkgbase = video-converter-daemon-bin
 	provides = video-converter-daemon
 	conflicts = video-converter-daemon
 	source = https://github.com/rubengees/video-converter-daemon/releases/download/0.0.4/video-converter-daemon-0.0.4-x86_64.tar.gz
-	sha256sums = 0c3aa24963576d1d795653bd061bf71b8507be5a8e75c8352a868e2efbad178b
+	sha256sums = b890f92d138a27afe0c9367c3469b3285419f7499714f599a787a6ccc8d58aac
 
 pkgname = video-converter-daemon-bin

@@ -12,7 +12,7 @@ provides=("video-converter-daemon")
 conflicts=("video-converter-daemon")
 install=video-converter-daemon.install
 source=("https://github.com/rubengees/video-converter-daemon/releases/download/$pkgver/video-converter-daemon-$pkgver-x86_64.tar.gz")
-sha256sums=("0c3aa24963576d1d795653bd061bf71b8507be5a8e75c8352a868e2efbad178b")
+sha256sums=("b890f92d138a27afe0c9367c3469b3285419f7499714f599a787a6ccc8d58aac")
 
 package() {
     install -Dm755 video-converter-daemon -t "$pkgdir/usr/bin"
