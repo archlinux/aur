@@ -2,12 +2,12 @@
 
 pkgname=linchat
 pkgver=1.0
-pkgrel=4
+pkgrel=5
 pkgdesc="simple chat program for local Unix users"
 arch=('i686' 'x86_64')
 license=('GPL')
 url="https://www.butschek.de/oldblog/2009/04/29/linchat/"
-depends=('ncurses' 'gcc-libs')
+depends=('ncurses' 'glibc' 'libgcc' 'libstdc++')
 source=("http://www.butschek.de/files/stuff/${pkgname}/${pkgname}-${pkgver}.tar.gz"
         "linchat-1.0-cpp_fixes.patch")
 md5sums=('9022b988c4c32b073da291eb888ec688'
