@@ -1,6 +1,6 @@
 pkgbase = solomd
 	pkgdesc = Lightweight local-first Markdown and plain text editor with AI and vault sync
-	pkgver = 5.7.1
+	pkgver = 5.7.3
 	pkgrel = 1
 	url = https://solomd.app
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = solomd
 	options = !debug
 	source = LICENSE::https://raw.githubusercontent.com/zhitongblog/solomd/main/LICENSE
 	b2sums = 641e9d73557ac2df2e994a60e8dabdff4af685eb9f4aab1684b2d4cc3492b2ea6463c7f02a99522cf2699b33957e6f2eaef3c0e879ce8b539b19e1b26217f68b
-	source_x86_64 = https://github.com/zhitongblog/solomd/releases/download/v5.7.1/SoloMD_5.7.1_amd64.deb
-	b2sums_x86_64 = 5f26d3b8293dbe684b224a15b2574eb86634463baabbb24921817b5f63f933efafde732ce548edcc97086236aff61c3bad09bec5faa0d556ad2f490799d05159
-	source_aarch64 = https://github.com/zhitongblog/solomd/releases/download/v5.7.1/SoloMD_5.7.1_arm64.deb
-	b2sums_aarch64 = 5c4a49757f4a1f2fa62d4b4b40dbd35af5ad0bdf1cc5b2dba10edd9341acce71f62182e27cdf6c9d56aa1181dc8b20fa3221c914ae3b15d1997757b3c3ee30b4
+	source_x86_64 = https://github.com/zhitongblog/solomd/releases/download/v5.7.3/SoloMD_5.7.3_amd64.deb
+	b2sums_x86_64 = 8f94e83b6c6453bfd77a01b8335c3347310190cb7cc77f875fb6192a707f3a38b97e8c6e41d907e6682b381af755d973ed99aea230b7cc3b737e7200ac35629e
+	source_aarch64 = https://github.com/zhitongblog/solomd/releases/download/v5.7.3/SoloMD_5.7.3_arm64.deb
+	b2sums_aarch64 = 8e5bd9c49ebc69249cbcae78ce87c69eb765b43b523ceac14d0e7e2eed7f4f51d7a2f15524fc0e2182fe5d48b0ec770c74e7001fc7ba68bf83c99cedb7600b0a
 
 pkgname = solomd
