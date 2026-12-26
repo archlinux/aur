@@ -13,6 +13,8 @@ license=('GPL-3.0-only')
 depends=(
     'caelestia-lib'
     'libstdc++'
+    'libgcc'
+    'glibc'
 
     # Qt modules
     'qt6-base'
