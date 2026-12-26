@@ -1,6 +1,6 @@
 pkgbase = r2k
 	pkgdesc = A suckless romaji to kana converter
-	pkgver = 1.5
+	pkgver = 1.6
 	pkgrel = 3
 	url = https://github.com/gitRaiku/r2k
 	install = r2k.install
@@ -9,14 +9,14 @@ pkgbase = r2k
 	makedepends = make
 	makedepends = wayland-protocols
 	depends = wayland
-	depends = wlroots0.18
+	depends = wlroots0.20
 	depends = libx11
 	depends = libxft
 	depends = libxkbcommon
 	depends = freetype2
 	depends = xorg-xwayland
-	source = https://github.com/gitRaiku/r2k/archive/refs/tags/v1.5.tar.gz
-	source = https://github.com/gitRaiku/r2k/releases/download/v1.5/config.h
+	source = https://github.com/gitRaiku/r2k/archive/refs/tags/v1.6.tar.gz
+	source = https://github.com/gitRaiku/r2k/releases/download/v1.6/config.h
 	sha256sums = a4f745e19b0be76dc113adc8ea7fb64ba0008f5c4ffbaa8ee537d621944a1fef
 	sha256sums = 3636ca62d88db48d43d70caf763476677f2d9f6a2f70344b1a5e6ce5884bde5b
 

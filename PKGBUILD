@@ -1,12 +1,12 @@
 # Maintainer: Raiku <rikunn.rikunn@proton.me>
 pkgname=r2k
-pkgver=1.5
+pkgver=1.6
 pkgrel=3
 url="https://github.com/gitRaiku/r2k"
 pkgdesc="A suckless romaji to kana converter"
 arch=(any)
 license=('EUPL-1.2')
-depends=('wayland' 'wlroots0.18' 'libx11' 'libxft' 'libxkbcommon' 'freetype2' 'xorg-xwayland')
+depends=('wayland' 'wlroots0.20' 'libx11' 'libxft' 'libxkbcommon' 'freetype2' 'xorg-xwayland')
 makedepends=('make' 'wayland-protocols')
 install="${pkgname}.install"
 source=("https://github.com/gitRaiku/r2k/archive/refs/tags/v$pkgver.tar.gz"
