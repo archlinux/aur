@@ -5,7 +5,7 @@ _pkgname=tirith
 pkgname=${_pkgname}-bin
 pkgdesc='Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection'
 
-pkgver=0.5.1
+pkgver=0.5.3
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -35,16 +35,16 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"powershell-${pkgver}.hook::${_urlraw}/crates/tirith/assets/shell/lib/powershell-hook.ps1")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
-sha256sums=('3dcebe700e6aca5a4c101ce5e349c81c172de87c527e04634e8b8e9d275c9361'
+sha256sums=('d0d12020e65683593d9b7137c5cd2509251ef5253276a07b49cb22a9122279df'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
             '0fee41415c73ff61505504e6e651bf0ccba8165ad7f38763643c278529bb6025'
-            '068340f706a0cdd32f3d2612cd88f49fd969c2a809422d2aaaeff458b5449675'
-            '888da47ee888293929692dda436049ca979d8ab977348d58b60188d3c276bc85'
-            'f572b6f9e1c11b81dc2a09243e2404ed370aee363fe7b9c85c9eaa13024995f0'
+            'fef79290d54121dfd782eae97e90c4bd060b91fe8b999b77f819aad310aa8dc4'
+            'ec9c3b941482f71c71fcf2418975c2bb4be0c000b1dd4b4a8df280de18257395'
+            '70dc323673c8a62f16baad49403aa2a1dedff2981bdf6dda2a67c657e197a6a4'
             '76b8e3efdd4654bfabd69dd7a911ed244dd0ea2654f121cb2aa77d704eaebde0'
-            '9ef39540051dfcbc6bd79ce55e1ebbd131b37ff4b70c46a2ee1f9cdc36fe68c9')
-sha256sums_x86_64=('36c2a65786ede926d3e1f259c4c19adb49b55514aa9c897d295ffff3bffe9a4d')
-sha256sums_aarch64=('ad9dc2e756bace009de2c66e888b022181ebb780956a08e693e5bce92fab8bc5')
+            '79e203468284c10389535218e5b8eaadb3a2b0cb1fa77d699a952d75a013a8eb')
+sha256sums_x86_64=('4780890465ab6231dab3954bd6b27362647909f2b3cadd66d851826d38a7c544')
+sha256sums_aarch64=('d09132beea94d1d084a3e41353629f50c25068e8d522289ef14a05f61f717e8c')
 
 
 package() {
