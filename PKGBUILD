@@ -2,12 +2,12 @@
 
 pkgname='sonarqube-cli'
 pkgver=1.15.0.19232
-pkgrel=1
+pkgrel=2
 pkgdesc="Command line interface for SonarQube Server and SonarQube Cloud"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SonarSource/sonarqube-cli"
 license=('LGPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'icu')
+depends=('glibc' 'icu')
 options=('!strip')
 makedepends=('bun')
 checkdepends=('git')
