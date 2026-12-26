@@ -1,6 +1,6 @@
 pkgbase = linux-aarch64-btf
 	pkgver = 7.4
-	pkgrel = 1
+	pkgrel = 4.1
 	url = http://www.kernel.org/
 	arch = aarch64
 	license = GPL-2.0-only
@@ -21,6 +21,7 @@ pkgbase = linux-aarch64-btf
 	source = 0004-serial-amba-pl011-add-arm-pl011-axi-binding-for-RP1.patch
 	source = 0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch
 	source = 0006-arm64-dts-rockchip-odroid-m2-fix-ethernet-tx-delays.patch
+	source = 0007-nvme-pci-add-dmapool-align-512-quirk-for-Lexar-NM790.patch
 	source = config
 	source = linux.preset
 	sha256sums = 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
@@ -30,7 +31,8 @@ pkgbase = linux-aarch64-btf
 	sha256sums = ca9adf0aed11a8b2372998477cc9e91ea3564cef7066d6ddc4fd0007dbe5d4e5
 	sha256sums = 4360d3598c029c4b38cac470d64c463da2e2af3cecbd7f271e2f9f9cd82b4a4a
 	sha256sums = f656e5aa590e043f9adf4010e9e01440511a6cf4d4417bce79fffa60dfd80a04
-	sha256sums = 8de2c93e36cc588a398db72d2fddc0044690cffbdc23155a1c3a33ce71e0be5b
+	sha256sums = 26c62b875c301621c11a5d22eefe82dfa3414be3a2efb1a7cdab13cf79bf210e
+	sha256sums = ef7d2baf5aa727fd3579397bc406cb20540f8b8c978b0db470a61b9821d6f784
 	sha256sums = 20d170962a2170588b7aad29c5698ed58e6152d821da74c932e41dff60f86f2a
 
 pkgname = linux-aarch64-btf

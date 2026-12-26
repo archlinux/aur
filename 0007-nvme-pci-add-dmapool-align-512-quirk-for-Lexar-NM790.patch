@@ -1,0 +1,24 @@
+From: Fabio Sussarellu <sussarellu.fabio@gmail.com>
+Subject: [PATCH] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Lexar NM790
+
+The Lexar NM790 (1d97:2268) triggers an arm-smmu-v3 F_TRANSLATION fault
+from its PRP-list DMA on a Radxa ROCK 5B+ with Linux 7.4:
+
+  arm-smmu-v3 fc900000.iommu: event: F_TRANSLATION client: 0001:11:00.0 ...
+
+The drive is DRAM-less and uses the 256-byte small descriptor pool. Align
+the small pool to 512 bytes, matching the existing workaround for other
+drives that over-read a full PRP list. With
+nvme.quirks=1d97:2268:dmapool_align_512 the fault no longer occurs.
+---
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -4476,6 +4476,8 @@
+ 	{ PCI_DEVICE(0x1d97, 0x2263),   /* SPCC / Lexar NM610 */
+ 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES |
+ 				NVME_QUIRK_BOGUS_NID, },
++	{ PCI_DEVICE(0x1d97, 0x2268),   /* Lexar NM790 */
++		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
+ 	{ PCI_DEVICE(0x144d, 0xa80b),   /* Samsung PM9B1 256G and 512G */
+ 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES |
+ 				NVME_QUIRK_BOGUS_NID, },
