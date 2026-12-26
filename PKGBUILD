@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Modern terminal secrets manager compatible with KeePass vaults"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,12 +32,12 @@ source=("CLI-${pkgver}.md::${_ghurlraw}/CLI.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('89ae0dc541a883ee8bec04450f94bb7dd314230852bebb10349c99ddbf3a2e18'
-            'be8de754c9bb3f5c292360fd7b216eb277063c7cac90cb645994c5db91d76411'
-            'aac3cfb4d5b8d0c031d3cc1f84f707754a8318d6d29df706566e15ac0269bed6'
+sha256sums=('8bed72cbbc3eff0f7197e8205022dbc9023aafc83be53b5d89a3578a52d65073'
+            '753c96342094fa39ec8903c476074603228e998edd1f55db66e3621dacfef97d'
+            'fb79776a2e92b06bb7f7db6087683d40ac370cd2e0c02b399ae02af8e87b8051'
             '54cf7b716c85a4a5911a09de2fe15689f6b40d1c27ca0bb6153c800f54e71570')
-sha256sums_x86_64=('303c3a7730f45c374be7d5ec3740fc4320bafc617dac0e5d88761905d6ae434a')
-sha256sums_aarch64=('c8612d92a0a340482b127ae0c22d73354018766a1788ccaddaec596cb510322d')
+sha256sums_x86_64=('feadf8363a4346eb4af6f2075fac8de94c17278c18ab0df9cef19bbc01a88635')
+sha256sums_aarch64=('124f786ef4059ef681dd8fabdc89109b8afdc02dfe0ef50c2d2ba4b0dd966361')
 
 
 package() {
