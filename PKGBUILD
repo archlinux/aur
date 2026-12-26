@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hark-bin
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc="Light podcast player for RSS feeds with its own audio engine"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}-LICENSE-MIT::https://raw.githubusercontent.com/jun
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/hark-linux-x86_64.tar.gz")
 sha256sums=('6514c0d1bfc0374d11baa1d33a3bef2a9088fe868b6c7d19fcaf7977c5ccbdd2'
             'c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c')
-sha256sums_x86_64=('1f3fec9d698f9c3d253b1be0e99782323a8eead20e5549dceea2b000b6a11fef')
+sha256sums_x86_64=('bae92ca6dbba395801a5e1d77c7cbf2520ea3844d9fbc5765e0642979653b152')
 
 package() {
   install -Dm755 "hark" -t "${pkgdir}/usr/bin"
