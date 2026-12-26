@@ -5,14 +5,14 @@
 
 pkgname=picom-nhktmdzhg-git
 _gitname=picom
-pkgver=2858__2026.09.09
-pkgrel=1
+pkgver=2861__2026.09.09
+pkgrel=2
 pkgdesc="X compositor (fork of compton) (git-version)"
 arch=(i686 x86_64)
 url="https://github.com/nhktmdzhg/${_gitname}"
 license=('MIT' 'MPL-2.0' 'GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libconfig' 'libdbus' 'libepoxy' 'libev' 'libx11'
-'libxcb' 'pcre2' 'pixman' 'xcb-util' 'xcb-util-image' 'xcb-util-renderutil')
+depends=('glibc' 'hicolor-icon-theme' 'libconfig' 'libdbus' 'libepoxy' 'libev' 'libgcc' 'libx11'
+'libxcb' 'pcre2' 'pixman' 'sh' 'xcb-util' 'xcb-util-image' 'xcb-util-renderutil')
 makedepends=('asciidoctor' 'cmake' 'git' 'libglvnd' 'mesa' 'meson' 'uthash' 'xorgproto')
 optdepends=('dbus:          To control picom via D-Bus'
     'python:        For picom-convgen.py'
