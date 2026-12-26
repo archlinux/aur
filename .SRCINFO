@@ -1,7 +1,7 @@
 pkgbase = icu76
 	pkgdesc = International Components for Unicode library (legacy version 76).
 	pkgver = 76.1
-	pkgrel = 2
+	pkgrel = 3
 	url = http://www.icu-project.org/
 	arch = i486
 	arch = i686
@@ -15,7 +15,8 @@ pkgbase = icu76
 	makedepends = make
 	makedepends = patch
 	makedepends = python
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	provides = libicudata.so=76
 	provides = libicui18n.so=76
