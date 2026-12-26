@@ -1,6 +1,6 @@
 pkgbase = rtg
 	pkgdesc = Fast, vim-like Telegram TUI client, built on TDLib
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/bercly0b/rtg
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = rtg
 	depends = libgcc
 	depends = libc++
 	options = !lto
-	source = rtg-0.3.0.tar.gz::https://github.com/bercly0b/rtg/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = ffeb5b690e75b525241b54db661fb18ca03f53d41c32afb210374bb02b310caa
+	source = rtg-0.4.0.tar.gz::https://github.com/bercly0b/rtg/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = e581c0aada615d88c6196ae9b4a5931754e216ef929e47403d353f2efda3174b
 
 pkgname = rtg
