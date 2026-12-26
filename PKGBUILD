@@ -3,12 +3,12 @@
 pkgname=rsop-open
 _gitname=rsop
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Simple, fast & configurable tool to open and preview files'
 arch=('x86_64')
 url="https://github.com/desbma/${_gitname}"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 source=("${_gitname}-${pkgver}.tar.gz::https://github.com/desbma/${_gitname}/archive/${pkgver}.tar.gz")
 sha512sums=('a573a20fd95dde7de1bd8341c74a14abf30afb3d32156fea95d05acdd694ea1c4c5842614f9e987d2de608d6a30bc2abdb75a808106d29bbf8e099a3df11de74')

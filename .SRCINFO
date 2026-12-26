@@ -1,12 +1,12 @@
 pkgbase = rsop-open
 	pkgdesc = Simple, fast & configurable tool to open and preview files
 	pkgver = 1.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/desbma/rsop
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	source = rsop-1.7.0.tar.gz::https://github.com/desbma/rsop/archive/1.7.0.tar.gz
 	sha512sums = a573a20fd95dde7de1bd8341c74a14abf30afb3d32156fea95d05acdd694ea1c4c5842614f9e987d2de608d6a30bc2abdb75a808106d29bbf8e099a3df11de74
 
