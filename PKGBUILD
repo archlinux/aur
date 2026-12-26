@@ -3,28 +3,32 @@
 pkgname=dissent
 _fqpn=so.libdb.${pkgname}
 pkgver=0.0.50
-pkgrel=1
+pkgrel=2
 pkgdesc='Discord client written in go and gtk4'
 arch=(x86_64 aarch64)
 url='https://github.com/diamondburned/dissent'
 license=('GPL-3.0-only')
 depends=(
-  cairo
-  gcc-libs
-  gdk-pixbuf2
-  glib2
-  glibc
-  gobject-introspection
-  graphene
-  gtk4
-  gtksourceview5
+  cairo          # libcairo-gobject.so.2, libcairo.so.2
+  gdk-pixbuf2    # libgdk_pixbuf-2.0.so.0
+  glib2          # libgio-2.0.so.0, libglib-2.0.so.0, libgobject-2.0.so.0
+  glibc          # libc.so.6
+  graphene       # libgraphene-1.0.so.0
+  gtk4           # libgtk-4.so.1
+  gtksourceview5 # libgtksourceview-5.so.0
   hicolor-icon-theme
-  libadwaita
-  libspelling
-  pango
-  webkitgtk-6.0
+  libadwaita    # libadwaita-1.so.0
+  libgcc        # libgcc_s.so.1
+  libsoup3      # libsoup-3.0.so.0
+  libspelling   # libspelling-1.so.2
+  pango         # libpango-1.0.so.0
+  webkitgtk-6.0 # libjavascriptcoregtk-6.0.so.1, libwebkitgtk-6.0.so.4
 )
-makedepends=(git go)
+makedepends=(
+  git
+  go
+  gobject-introspection
+)
 source=("git+https://github.com/diamondburned/dissent#tag=v${pkgver}")
 sha256sums=('53e86837c81fe05d1f121df6127dba247208c7cc75cbd4afd54bee5da88f5a1a')
 
