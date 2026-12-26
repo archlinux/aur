@@ -1,7 +1,7 @@
 # Maintainer: Joy Jasper <0x73757375@gmail.com>
 # Contributor: Ahmed Saad
 pkgname=g502-hub
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
 arch=('any')
@@ -12,7 +12,8 @@ depends=('python' 'pyside6' 'qt6-svg' 'python-numpy' 'python-gobject' 'python-db
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel'
              'clang' 'llvm' 'lld')
 checkdepends=('python-pytest')
-optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games')
+optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games'
+            'python-lupa: Lua scripts')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
 
