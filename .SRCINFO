@@ -1,0 +1,27 @@
+pkgbase = grok-build-cli-bin
+	pkgdesc = Grok Build CLI — SpaceXAI's terminal coding agent (unified 2.x channel)
+	pkgver = 2.0.25
+	pkgrel = 1
+	url = https://grok.com/product/build
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-proprietary
+	provides = grok
+	provides = agent
+	provides = agent-host
+	conflicts = grok
+	conflicts = grok-build-bin
+	conflicts = grok-build
+	conflicts = grok-build-git
+	options = !strip
+	options = !debug
+	options = !emptydirs
+	backup = etc/grok/requirements.toml
+	source = requirements.toml
+	sha256sums = 4bf1ab2b1ecd5c473d92eb0b458cb13dbb1e28ee28f2b4e8451171db5e119d2d
+	source_x86_64 = agent-host-2.0.25-linux-x86_64::https://x.ai/cli/unified/agent-host-2.0.25-linux-x86_64
+	sha256sums_x86_64 = beab55874d800d0c12946f349f2508e83c64cf4773c03f377611dafcf30e6f6f
+	source_aarch64 = agent-host-2.0.25-linux-aarch64::https://x.ai/cli/unified/agent-host-2.0.25-linux-aarch64
+	sha256sums_aarch64 = c44083e5302bb9eae96ab6d2a8b6509d26e871dec356832dd3e60c4cbf7f4f0e
+
+pkgname = grok-build-cli-bin
