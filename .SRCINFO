@@ -1,6 +1,6 @@
 pkgbase = mechrevo-console
 	pkgdesc = Native MECHREVO system and OEM device control console
-	pkgver = 0.1.0.r1637.ge7fae7b
+	pkgver = 0.1.0.r1639.g47cb80d
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/mechrevo-drivers
 	install = mechrevo-console.install
@@ -30,7 +30,7 @@ pkgbase = mechrevo-console
 	options = !strip
 	options = !debug
 	options = !lto
-	source = mechrevo-drivers::git+https://github.com/LIghtJUNction/mechrevo-drivers.git#commit=e7fae7bf17784e1052c48cbdf5b3139fa8b122ca
+	source = mechrevo-drivers::git+https://github.com/LIghtJUNction/mechrevo-drivers.git#commit=47cb80d2386c8172b00cb303ea1b1244026a2435
 	source = best.lmm.mechrevo-console.desktop
 	source = mechrevo-console.install
 	sha256sums = SKIP
