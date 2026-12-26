@@ -1,24 +1,29 @@
-# Maintainer: John Mylchreest <jmylchreest@gmail.com>
+# Maintainer: Project maintainers
 pkgname=recursh-git
-pkgver=0.0.1
+pkgver=0.0.6
 pkgrel=1
-pkgdesc='Local encrypted shell history with Indicis search (Git main)'
-arch=('x86_64' 'aarch64')
-url='https://github.com/jmylchreest/recursh'
-license=('MIT')
-depends=('glibc' 'libgcc')
+pkgdesc='Encrypted shell history with interactive search and optional sharing across devices'
+arch=(x86_64 aarch64)
+url=https://github.com/jmylchreest/recursh
+license=(MIT)
+depends=(glibc libgcc)
 optdepends=('zsh: interactive history integration' 'keyutils: passphrase session cache' 'org.freedesktop.secrets: automatic key storage')
-makedepends=('cargo' 'git')
+makedepends=(cargo git)
 provides=("recursh=$pkgver")
-conflicts=('recursh' 'recursh-bin')
-source=("recursh::git+$url.git#branch=main")
-sha256sums=('SKIP')
+conflicts=(recursh recursh-bin)
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "recursh::git+$url.git#branch=main"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-    cd "$srcdir/recursh"
-    local version
-    version=$(awk -F'"' '/^version = "/ {print $2; exit}' Cargo.toml)
-    printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/recursh"
 }
 
 prepare() {
