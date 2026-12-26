@@ -33,7 +33,7 @@ fi
 prepare() {
   # Extract the application icon
   msg "Please extract Android Studio to /opt/${_pkgname}/ before building this package"
-  unzip -qo "/opt/${_pkgname}/lib/resources.jar" 'artwork/androidstudio-small.svg'
+  unzip -qo "/opt/${_pkgname}/lib/resources.jar" 'artwork/androidstudio.svg'
 }
 
 package() {
