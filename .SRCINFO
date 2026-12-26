@@ -1,0 +1,23 @@
+pkgbase = python-tensorflow-hub
+	pkgdesc = Load and reuse TensorFlow SavedModel modules
+	pkgver = 0.16.1
+	pkgrel = 1
+	url = https://github.com/tensorflow/hub
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = protobuf
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-packaging
+	depends = python-tensorflow
+	depends = python-tf-keras
+	depends = python-numpy
+	depends = python-protobuf
+	source = python-tensorflow-hub-0.16.1.tar.gz::https://github.com/tensorflow/hub/archive/refs/tags/v0.16.1.tar.gz
+	sha256sums = ce6abd3f1d39d42333b07c608ae022ac09a3f5984b297b21436c3389d7b77af5
+
+pkgname = python-tensorflow-hub
