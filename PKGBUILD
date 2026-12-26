@@ -4,12 +4,12 @@
 
 pkgname='ttdl'
 pkgver=6.2.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal ToDo List, a CLI tool to manage todo lists in todo.txt format.'
 url='https://github.com/VladimirMarkelov/ttdl'
 arch=('i686' 'pentium4' 'x86_64' 'armv7h' 'aarch64')
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 install='ttdl.install'
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/v$pkgver.tar.gz")
