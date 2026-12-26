@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=hyprmoncfg
-pkgver=1.31.0
+pkgver=1.31.1
 pkgrel=1
 pkgdesc="Terminal-first monitor configurator and auto-switching daemon for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -12,16 +12,16 @@ optdepends=('systemd: user service for automatic profile switching')
 conflicts=('hyprmoncfg-bin' 'hyprmoncfg-git')
 options=('!debug')
 # The deps archive holds the release's Go module cache, so the build is offline.
-source=("hyprmoncfg-1.31.0.tar.gz::https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.31.0.tar.gz"
-        "hyprmoncfg-1.31.0-deps.tar.xz::https://github.com/crmne/hyprmoncfg/releases/download/v1.31.0/hyprmoncfg-1.31.0-deps.tar.xz")
-sha256sums=('b547decdb41e3175e3e04f803a39d97b4bbb44593a908e51801bea79da810a29'
-            'f034fa7cb11f1e95737704bc017e36a9023c94bbb8436b5dd10448b6d2be4f22')
+source=("hyprmoncfg-1.31.1.tar.gz::https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.31.1.tar.gz"
+        "hyprmoncfg-1.31.1-deps.tar.xz::https://github.com/crmne/hyprmoncfg/releases/download/v1.31.1/hyprmoncfg-1.31.1-deps.tar.xz")
+sha256sums=('91f7445e6b365c40e37e615658a5688fcb8e6e33c3fb4618b58a75dcab080132'
+            '20d0fb66e098edecb8944aad6826908c5f112e6492b60517b99f3372531f5ba2')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
 
   # r<commit count>.<short commit> of the release tag; keep the commit.
-  local commit="r491.df6eb87"
+  local commit="r501.0947b52"
   commit="${commit##*.}"
   local build_date
   build_date="$(date -u +%FT%TZ)"
