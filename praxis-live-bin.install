@@ -16,12 +16,12 @@ post_install() {
     in the default_options line.
 
 ==> Java Requirements:
-    PraxisLIVE v6.4.0 requires Java 25 or higher.
+    PraxisLIVE v6.8.0 requires a full JDK (not just a JRE), version 21 or higher.
     Current Java version: $(java -version 2>&1 | head -1)
     
-    If you see "Unsupported major.minor version" errors:
-      - Install jdk-openjdk (ensure it is version 25+)
-      - Or set JAVA_HOME to point to a Java 25+ installation
+    If you see "Unsupported major.minor version" or "Module jdk.jshell not found" errors:
+      - Install jdk-openjdk (or any JDK package, version 21+)
+      - Or set JAVA_HOME to point to a JDK 21+ installation
 
 ==> Additional information:
     - Documentation: https://docs.praxislive.org/
@@ -34,19 +34,18 @@ EOF
 post_upgrade() {
   cat << EOF
 
-==> PraxisLIVE has been upgraded to version ${2}
+==> PraxisLIVE has been upgraded to version ${1%-*}
 
-==> What's new in v6.4.0:
-    - Updated to Apache NetBeans 27 platform and Java 25
-    - Fixed issue with bundling CORE in projects
-    - Fixed issue with mode detection during editor opening
-    - Added Property.Sync API for binding property values
-    - Added Trigger.Timer API for one-shot or periodic timers
-    - Added childrenChanged() hook in codeable roots and containers
-    - Added eval() for executing Pcl scripts from components
+==> What's new in v6.8.0:
+    - Updated to Apache NetBeans 31 platform
+    - Added optional storage of shared code as Java files in the project
+    - Experimental IDE support for editing shared code on disk
+    - Added project management tools and commands to PraxisCORE
+    - Extended Pcl scripting: if, foreach, function, global and more
+    - Improved log formatting and colour output
 
 ==> For full changelog, visit:
-    https://github.com/praxis-live/praxis-live/releases/tag/v${2}
+    https://github.com/praxis-live/praxis-live/releases/tag/v${1%-*}
 
 EOF
 }

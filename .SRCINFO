@@ -1,18 +1,18 @@
 pkgbase = praxis-live-bin
 	pkgdesc = Hybrid visual IDE for live programming
-	pkgver = 6.4.0
+	pkgver = 6.8.0
 	pkgrel = 1
 	url = https://www.praxislive.org/
 	install = praxis-live-bin.install
 	arch = x86_64
 	license = GPL3
-	depends = java-runtime>=25
+	depends = java-environment>=21
 	depends = glibc
 	depends = gcc-libs
 	optdepends = jack: for JACK audio support
 	optdepends = pipewire-jack: alternative JACK implementation
 	options = !strip
-	source = praxislive_6.4.0-1_amd64.deb::https://github.com/praxis-live/praxis-live/releases/download/v6.4.0/praxislive_6.4.0-1_amd64.deb
-	sha256sums = 63ee576f42bfb030f6f477ec656c5c40a37c6bc80fc15083dabcd9aa6703e2b3
+	source = https://github.com/codelerity/praxislive-installers/releases/download/v6.8.0-build1/praxislive_6.8.0-1_amd64.deb
+	sha256sums = ef6d82a7fd2a4c5f8ccdf0a5b914957cde59df0d414cbdfac144aca5aac7c163
 
 pkgname = praxis-live-bin

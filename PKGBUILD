@@ -1,21 +1,24 @@
 # Maintainer: MatricalDefunkt <dev <at> matricaldefunkt <dot> me>
 #
-# This PKGBUILD downloads and installs PraxisLIVE from official GitHub releases.
+# This PKGBUILD downloads and installs PraxisLIVE from the official installers at
+# https://github.com/codelerity/praxislive-installers
 
 pkgname=praxis-live-bin
-pkgver=6.4.0
+pkgver=6.8.0
 pkgrel=1
+_build=1   # upstream installer build (release tag suffix)
+_debrel=1  # revision in the upstream .deb filename
 pkgdesc="Hybrid visual IDE for live programming"
 arch=('x86_64')
 url='https://www.praxislive.org/'
 license=('GPL3')
-depends=('java-runtime>=25' 'glibc' 'gcc-libs')
+depends=('java-environment>=21' 'glibc' 'gcc-libs')
 optdepends=('jack: for JACK audio support'
             'pipewire-jack: alternative JACK implementation')
 options=('!strip')
 install=praxis-live-bin.install
-source=("praxislive_${pkgver}-${pkgrel}_amd64.deb::https://github.com/praxis-live/praxis-live/releases/download/v${pkgver}/praxislive_${pkgver}-${pkgrel}_amd64.deb")
-sha256sums=('63ee576f42bfb030f6f477ec656c5c40a37c6bc80fc15083dabcd9aa6703e2b3')
+source=("https://github.com/codelerity/praxislive-installers/releases/download/v${pkgver}-build${_build}/praxislive_${pkgver}-${_debrel}_amd64.deb")
+sha256sums=('ef6d82a7fd2a4c5f8ccdf0a5b914957cde59df0d414cbdfac144aca5aac7c163')
 
 package() {
   cd "${srcdir}"
@@ -39,7 +42,7 @@ package() {
   fi
 
   # Remove the bundled JDK (incompatible with Arch Linux)
-  # The bundled Java 24 cannot spawn processes due to glibc incompatibility
+  # The bundled JDK cannot spawn processes due to glibc incompatibility
   rm -rf "${pkgdir}/usr/lib/praxislive/jdk"
 
   # Configure to use system Java instead of bundled JDK
