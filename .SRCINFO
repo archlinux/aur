@@ -1,17 +1,18 @@
 pkgbase = igsc-legacy
 	pkgdesc = Intel graphics system controller firmware update library (legacy platforms)
-	pkgver = 0.9.3
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/intel/igsc/
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cmake
 	makedepends = systemd
+	depends = glibc
 	depends = intel-metee
 	depends = systemd-libs
-	provides = igsc=0.9.3
+	provides = igsc=0.9.6
 	conflicts = igsc
-	source = https://github.com/intel/igsc/archive/V0.9.3/igsc-legacy-0.9.3.tar.gz
-	sha256sums = e657553ebe3dbb7196012bd9a234382f9053522c377651400268ce45b2a9e43a
+	source = https://github.com/intel/igsc/archive/V0.9.6/igsc-legacy-0.9.6.tar.gz
+	sha256sums = 2c6440cb459ca897dc84e405f32a7e120c9fa0eb9038ea04319cc929ef58ec5c
 
 pkgname = igsc-legacy
