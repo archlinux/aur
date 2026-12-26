@@ -2,7 +2,7 @@
 
 pkgname=aether-shell-git
 _pkgname=aether-shell
-pkgver=2.5.0.r1144.g14abe31
+pkgver=2.5.0.r1200.gb4c9875
 pkgrel=1
 pkgdesc='Quickshell desktop shell for Hyprland, merging MiDnight Shell and OP-Caelestia'
 arch=('x86_64')
@@ -75,7 +75,7 @@ optdepends=(
     'howdy-next: face unlock on the lock screen'
     'asdbctl: brightness for Apple Studio Displays'
     'xdg-desktop-portal-hyprland: screen sharing and file pickers'
-    'python-playwright: web search/read tools in the AI assistant (then run playwright install chromium)'
+    'python-playwright: web search/read tools in the AI assistant (then run playwright install firefox)'
     'ttf-rubik-vf: alternative UI font for older configs'
     'swappy: fallback editor when the shell is not running'
     'tesseract: text recognition in the screenshot editor'

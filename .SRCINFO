@@ -1,6 +1,6 @@
 pkgbase = aether-shell-git
 	pkgdesc = Quickshell desktop shell for Hyprland, merging MiDnight Shell and OP-Caelestia
-	pkgver = 2.5.0.r1144.g14abe31
+	pkgver = 2.5.0.r1200.gb4c9875
 	pkgrel = 1
 	url = https://github.com/clague/aether-shell
 	install = aether-shell.install
@@ -63,7 +63,7 @@ pkgbase = aether-shell-git
 	optdepends = howdy-next: face unlock on the lock screen
 	optdepends = asdbctl: brightness for Apple Studio Displays
 	optdepends = xdg-desktop-portal-hyprland: screen sharing and file pickers
-	optdepends = python-playwright: web search/read tools in the AI assistant (then run playwright install chromium)
+	optdepends = python-playwright: web search/read tools in the AI assistant (then run playwright install firefox)
 	optdepends = ttf-rubik-vf: alternative UI font for older configs
 	optdepends = swappy: fallback editor when the shell is not running
 	optdepends = tesseract: text recognition in the screenshot editor

@@ -3,14 +3,35 @@ post_install() {
 Aether is installed under /etc/xdg/quickshell/aether. It can coexist with
 caelestia-shell-git; only one of the two shells should be running.
 
+== Quick start ==
+
+    aether setup
+
+walks through the Hyprland config, optional aetherfox theme and SDDM instructions,
+skipping what is already installed. `-y` accepts the prompts. Check the desktop
+at any time with:
+
+    aether doctor              human-readable health checks
+    aether doctor --json       raw JSON for scripts
+    aether doctor fix <id> [arg]
+                               run the safe fix named by a check
+
 == Step 1: the Hyprland config (the settings pages need it) ==
 
     aether hypr install
 
 That links this package's config into ~/.config/hypr and moves whatever was
-there to ~/.config/hypr.aether-backup.<timestamp>. Nothing is deleted:
-    mv ~/.config/hypr.aether-backup.<timestamp> ~/.config/hypr
-puts the old config back.
+there to ~/.config/hypr.aether-backup.<timestamp>. Install and backup ask for
+confirmation first; `-y` / `--yes` skips the prompts. Nothing is deleted. To put
+the previous config back:
+
+    aether hypr restore [BACKUP]
+
+Without BACKUP, `aether hypr restore` uses the newest backup and asks first
+(`-y` / `--yes` skips the prompt). It restores through a staging copy, removes
+Aether's symlinks, moves any other files in the current ~/.config/hypr to
+~/.config/hypr.aether-replaced.<timestamp> rather than deleting them, and removes
+the restored backup after success.
 
 Why it is required: every page under Nexus > Hyprland writes
 ~/.config/aether/hypr-vars.lua, and only this config reads that file. Without
@@ -19,7 +40,7 @@ too, until it is installed.
 
 Keep your own tweaks in ~/.config/aether/hypr-user.lua -- the config loads it
 last, and Nexus > Hyprland > User configuration opens it. Port what you still
-need from the backup there, then delete the backup.
+need from the backup there, then remove the backup with `aether hypr restore`.
 
 Log out and back in (or run `hyprctl reload`) after installing.
 
@@ -48,12 +69,20 @@ terminal when one is attached -- set SSH_ASKPASS_REQUIRE=force if you want the
 dialog everywhere.
 
 The shell itself writes only ~/.config/aether/. It never edits
-~/.config/hypr; `aether hypr install` is the one command that does.
+~/.config/hypr; `aether hypr install` and `aether hypr restore` are the
+commands that do, after asking first.
 
 == Optional: matching Aether companions ==
 
 For a more consistent desktop, optionally install:
-    aether-sddm-git              matching SDDM login theme
+    aether-sddm-git              matching SDDM login theme (install it with
+                                 your package manager); then run
+                                 `aether sddm setup` (or `aether-sddm-setup`)
+                                 to select it and sync colours, wallpaper and
+                                 avatar. For KDE selection, run
+                                 `aether sddm setup --no-sddm-config`.
+                                 Manual fallback without the package:
+                                 `aether sddm install` (not tracked by pacman).
     Firefox UI (aetherfox):      aether aetherfox install
                                  (lists files it replaces and backs them up;
                                   `aether aetherfox uninstall` restores them)
@@ -73,7 +102,12 @@ Aether was updated. Restart the running copy:
 
     aether shell -r -d
 
-If Nexus > Hyprland shows a warning that the config is not installed, run:
+Then check the install with:
+
+    aether doctor
+
+`aether setup` can rerun the optional Hyprland, aetherfox and SDDM steps. If
+Nexus > Hyprland shows a warning that the config is not installed, run:
 
     aether hypr install
 
@@ -87,7 +121,8 @@ Aether's configuration is kept in ~/.config/aether/ and is not removed by
 this package. Delete it yourself if you also want to drop your settings.
 
 ~/.config/hypr holds symlinks into this package after `aether hypr install`.
-Remove them (or restore a backup from ~/.config/hypr.aether-backup.*) before
-uninstalling, or Hyprland will start with a config that points at nothing.
+Run `aether hypr restore` before uninstalling to put the previous Hyprland
+config back (or restore a backup from ~/.config/hypr.aether-backup.*), or
+Hyprland will start with a config that points at nothing.
 EOF
 }
