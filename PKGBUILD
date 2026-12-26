@@ -6,7 +6,7 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r126.gcc53693
+pkgver=r128.g69710ed
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -30,18 +30,22 @@ options=(!lto)
 #                                    pulls in libxau + libxdmcp)
 #   libxkbcommon.so.0     libxkbcommon
 #   libxkbcommon-x11.so.0 libxkbcommon-x11 (separate package!)
+#   libbz2.so.1.0         bzip2     (zip's bzip2-sys, for the zip LSP
+#                                    release assets)
+#   liblzma.so.5          xz        (xz2, for the tar.xz ones)
 # plus `git`, which the app spawns.
-depends=('gcc-libs' 'git' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11')
+depends=('bzip2' 'gcc-libs' 'git' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'xz')
 # wgpu renders through Vulkan or OpenGL, both dlopened at runtime — they
 # never show up in ldd, so the loaders are optional, not hard deps. One of
 # the two is enough; desktop systems ship both.
 optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
   'mesa: OpenGL fallback driver for wgpu rendering')
 # Build-time system libraries: fontconfig.pc for zed-font-kit's build
-# script, and the libxkbcommon{,-x11} .so symlinks the final link
-# resolves its direct #[link]s against (Arch has no -dev split; the
-# runtime packages carry the symlinks).
-makedepends=('cargo' 'fontconfig' 'git' 'libxkbcommon' 'libxkbcommon-x11')
+# script, the libxkbcommon{,-x11} .so symlinks the final link resolves its
+# direct #[link]s against (Arch has no -dev split; the runtime packages
+# carry the symlinks), and bzip2/xz for the libbz2/liblzma that bzip2-sys
+# and xz2 link against.
+makedepends=('bzip2' 'cargo' 'fontconfig' 'git' 'libxkbcommon' 'libxkbcommon-x11' 'xz')
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
