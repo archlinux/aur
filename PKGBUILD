@@ -1,11 +1,12 @@
 # Maintainer: mcpp-community <speak-agent@users.noreply.github.com>
 #
 # mcpp-bin — the prebuilt release from GitHub: the openkal bundle the upstream
-# `install.sh` one-liner downloads. See tools/aur/README.md for how this is
-# published to the AUR and how to bump it (tools/aur/update.sh).
+# `install.sh` one-liner downloads. A template: .github/workflows/aur-publish.yml
+# writes pkgver and the bundle's checksum when it publishes the package (see
+# tools/aur/README.md).
 
 pkgname=mcpp-bin
-pkgver=2026.12.24.1
+pkgver=2026.12.26.1
 pkgrel=1
 pkgdesc="Modern C++ build & package management tool (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -25,9 +26,7 @@ _relbase="https://github.com/mcpp-community/mcpp/releases/download/v${pkgver}"
 # One bundle for both architectures, and the per-user launcher.
 source=("mcpp-${pkgver}-openkal-bundle.tar.gz::${_relbase}/mcpp-${pkgver}-openkal-bundle.tar.gz"
         "mcpp.sh")
-# pkgver and the bundle's digest are written from the release manifest
-# (render_mcpp_bin.py); the values here are the template's.
-sha256sums=('49051546d227ba4050ea210d83e9ce161c30fcccfe95d95abaebd46a32f2fa52' 'SKIP')
+sha256sums=('cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523' 'SKIP')
 
 package() {
     local _src="${srcdir}/mcpp-${pkgver}-openkal-bundle"
