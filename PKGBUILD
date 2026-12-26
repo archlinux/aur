@@ -1,6 +1,6 @@
 # Maintainer: Engdyn <aur cat engdyn dog de>
 pkgname=libretro-uzem-git
-pkgver=r77.d4fe82c
+pkgver=r79.d991ee9
 pkgrel=1
 pkgdesc="Uzebox core"
 arch=(x86_64 i686 arm7hf)
@@ -8,7 +8,8 @@ url="https://github.com/libretro/libretro-uzem"
 license=(MIT)
 groups=(libretro)
 depends=(
-	gcc-libs
+	libgcc
+	libstdc++
 	libretro-core-info
 )
 makedepends=(

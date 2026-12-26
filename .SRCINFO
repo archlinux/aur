@@ -1,6 +1,6 @@
 pkgbase = libretro-uzem-git
 	pkgdesc = Uzebox core
-	pkgver = r77.d4fe82c
+	pkgver = r79.d991ee9
 	pkgrel = 1
 	url = https://github.com/libretro/libretro-uzem
 	arch = x86_64
@@ -9,9 +9,10 @@ pkgbase = libretro-uzem-git
 	groups = libretro
 	license = MIT
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libretro-core-info
-	provides = libretro-uzem=r77.d4fe82c
+	provides = libretro-uzem=r79.d991ee9
 	conflicts = libretro-uzem
 	source = libretro-uzem::git+https://github.com/libretro/libretro-uzem.git
 	source = LICENSE
