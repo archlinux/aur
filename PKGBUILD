@@ -4,8 +4,8 @@
 _commit=HEAD
 _pkgname=Retro68
 pkgname=${_pkgname,,}-git
-pkgver=r1206.d8b891a602
-pkgrel=1
+pkgver=r1230.195f854709
+pkgrel=2
 pkgdesc="Cross-platform classic Macintosh 68k and PowerPC toolchain"
 arch=('x86_64')
 url="https://github.com/autc04/${_pkgname}"
@@ -14,7 +14,8 @@ provides=("${_pkgname}")
 license=('GPLv3')
 depends=(
   'boost-libs'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'gmp'
   'libelf'
   'libisl'
