@@ -1,6 +1,6 @@
 pkgbase = python-pypdfium2
 	pkgdesc = Python bindings to PDFium (community package)
-	pkgver = 5.16.0
+	pkgver = 5.16.1
 	pkgrel = 1
 	url = https://github.com/pypdfium2-team
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = python-pypdfium2
 	optdepends = python-opencv: saving renders with OpenCV in the CLI
 	optdepends = python-pillow: PIL image conversion and image saving in the CLI
 	optdepends = python-tabulate: nicer table output in the CLI
-	source = pypdfium2::git+https://github.com/pypdfium2-team/pypdfium2.git#tag=5.16.0
+	source = pypdfium2::git+https://github.com/pypdfium2-team/pypdfium2.git#tag=5.16.1
 	source = pypdfium2-ctypesgen::git+https://github.com/pypdfium2-team/ctypesgen.git#commit=4f5d6e46aa40bb6bc55c5377434eee75ec0ef346
-	sha256sums = 4e8ec7a83c884acc46e10bb3ccaba530fff96e6dadc1400ae4c7a4d3b502d589
+	sha256sums = a65d6247da210fe09d3578ece6df6d005bab3080a4fc68d3af9a30123a71929d
 	sha256sums = ecd369d9dd6d640030c0088d8645afb1adede7117f9c4f46d48c431b9a93763b
 
 pkgname = python-pypdfium2
