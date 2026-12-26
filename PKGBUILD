@@ -10,8 +10,8 @@
 
 pkgname=mathematica-light
 pkgdesc='Computational software for mathematics, with online-only documentation'
-pkgver=15.0.1
-IFS=. read -r _major _minor _patch <<< "${pkgver}"
+pkgver=15.0.1.1  # see /opt/Mathematica/.VersionID
+IFS=. read -r _major _minor _patch _build <<< "${pkgver}"
 _minor=${_minor:-0}
 pkgrel=1
 url='https://www.wolfram.com/mathematica/'
@@ -34,7 +34,7 @@ if [[ ${SKIP_DYNAMIC_SIGNATURE:-${PRINTSRCINFO}} != 1 ]]; then
 fi
 source=("Wolfram_${pkgver}_LIN.sh::${_source_url}?version=${_major}.${_minor}${_patch/#?/.&}&platform=Linux&downloadManager=false&includesDocumentation=false${_dynamic_signature}"
         'wolfram-remove-xdg-scripts.patch')
-sha256sums=('ecde452688f481318dc18dd0fbc8491998becdee88451327c2eea72c4bf7705e'
+sha256sums=('cde28b6d444304d602f92372ae94d649ca6d05ad8ead39111ac60c0749c27195'
             '33e38c84a47588bf05cee713c9cd5bb3534c0866a73f48c277cfa178da3aa535')
 ## Symbol searching and stripping takes a long time, so they are disabled by default.
 ## Also, `debug` won't be of too much help here, since this is a binary distribution.
@@ -120,7 +120,6 @@ package() {
   rm -vf InstallErrors
 
   msg2 'Setting up WolframScript'
-  # shellcheck disable=SC2312
   ar -p SystemFiles/Installation/wolframscript_*_amd64.deb \
     -O data.tar.xz | tar -xvJ -C "${pkgdir}" ./usr/share/
 
@@ -141,11 +140,11 @@ package() {
 
   # Read MIME types from XML declarations: <mime-type ... type="...">
   local -a mimetypes
-  mapfile -t mimetypes < <(
-    # shellcheck disable=SC2312
+  mimetypes=$(
     sed -nE '/<mime-type\b/,/>/ s/.*\btype="([^"]+)".*/\1/ p' \
       "${pkgdir}/usr/share/mime/packages/"*.xml
   )
+  mapfile -t mimetypes <<< "${mimetypes}"
 
   local i mimetype icon
   for i in 32 64 128; do
@@ -189,7 +188,7 @@ _fix_desktop_file() {
       \$ a Categories=Science;Math;ComputerScience;DataVisualization;NumericalAnalysis;ArtificialIntelligence;Physics;ParallelComputing;
     }
     # checked with desktop-file-validate
-  " "$1"
+  " "${1}"
 }
 
 _fix_binary_symlinks() {

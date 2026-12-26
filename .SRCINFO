@@ -1,6 +1,6 @@
 pkgbase = mathematica-light
 	pkgdesc = Computational software for mathematics, with online-only documentation
-	pkgver = 15.0.1
+	pkgver = 15.0.1.1
 	pkgrel = 1
 	url = https://www.wolfram.com/mathematica/
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = mathematica-light
 	conflicts = mathematica
 	options = !strip
 	options = !debug
-	source = Wolfram_15.0.1_LIN.sh::https://account.wolfram.com/dl/WolframApp?version=15.0.1&platform=Linux&downloadManager=false&includesDocumentation=false
+	source = Wolfram_15.0.1.1_LIN.sh::https://account.wolfram.com/dl/WolframApp?version=15.0.1&platform=Linux&downloadManager=false&includesDocumentation=false
 	source = wolfram-remove-xdg-scripts.patch
-	sha256sums = ecde452688f481318dc18dd0fbc8491998becdee88451327c2eea72c4bf7705e
+	sha256sums = cde28b6d444304d602f92372ae94d649ca6d05ad8ead39111ac60c0749c27195
 	sha256sums = 33e38c84a47588bf05cee713c9cd5bb3534c0866a73f48c277cfa178da3aa535
 
 pkgname = mathematica-light
