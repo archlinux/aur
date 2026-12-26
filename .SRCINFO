@@ -1,6 +1,6 @@
 pkgbase = lightxdm
 	pkgdesc = Display-manager-free TTY1 login: your desktop starts and its keyring unlocks
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/eserlxl/lightXDM
 	install = lightxdm.install
@@ -17,10 +17,10 @@ pkgbase = lightxdm
 	depends = sed
 	depends = systemd
 	depends = util-linux
-	source = https://github.com/eserlxl/lightXDM/releases/download/v1.5.0/lightxdm-1.5.0.tar.gz
-	source = https://github.com/eserlxl/lightXDM/releases/download/v1.5.0/lightxdm-1.5.0.tar.gz.sig
+	source = https://github.com/eserlxl/lightXDM/releases/download/v1.5.1/lightxdm-1.5.1.tar.gz
+	source = https://github.com/eserlxl/lightXDM/releases/download/v1.5.1/lightxdm-1.5.1.tar.gz.sig
 	validpgpkeys = 2B0541BF62E91D538C55739DF677BC1E3BD7246E
-	b2sums = 998aaeff144110848c2b95d31b4e2b9387ec03fddcbcc943159cd6f59ffe45ccaa1a5a94daa34ac4b2417bc0bc91f30bfa26747253e85ac74aa9b4e8a37ea784
+	b2sums = 96a25bb407c2e181633c691d439256c2120c398452a7f0d4a5e08ffad31cdcd6be19800b08f2a4e46602048d3d022fa7d01e34af61dc0ff9fbadfb22b260b10c
 	b2sums = SKIP
 
 pkgname = lightxdm
