@@ -1,10 +1,11 @@
 pkgbase = fcitx5-theme-deepin
 	pkgdesc = Deepin theme for fcitx5
 	pkgver = 1.0.1
-	pkgrel = 3
+	pkgrel = 5
 	url = https://github.com/linuxdeepin/fcitx5-theme-deepin
 	arch = any
 	license = CC-BY-SA-4.0
+	depends = fcitx5
 	source = https://github.com/linuxdeepin/fcitx5-theme-deepin/archive/1.0.1/fcitx5-theme-deepin-1.0.1.tar.gz
 	sha512sums = ce6ba21ee8dda7074f728c1b85f1a74176e9ac95a37c19ece19dfef90a05b579b31615981b4e3bbabe64d73e6cc5abc10edb03e3beaaa602d9a160eac62b3c8c
 
