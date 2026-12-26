@@ -1,0 +1,22 @@
+pkgbase = ros2-lyrical-slam_toolbox
+	pkgdesc = Slam Toolbox for lifelong mapping and localization in potentially massive maps with ROS 2 Lyrical
+	pkgver = 2.10.0
+	pkgrel = 1
+	url = https://github.com/SteveMacenski/slam_toolbox
+	arch = x86_64
+	license = LGPL-2.1-only
+	makedepends = cmake
+	makedepends = boost
+	depends = ros2-lyrical
+	depends = ros2-lyrical-bond
+	depends = ros2-lyrical-bondcpp
+	depends = ceres-solver
+	depends = suitesparse
+	depends = boost-libs
+	depends = onetbb
+	depends = qt6-base
+	depends = eigen
+	source = ros2-lyrical-slam_toolbox-2.10.0.tar.gz::https://github.com/SteveMacenski/slam_toolbox/archive/refs/tags/2.10.0.tar.gz
+	sha256sums = 0d5c4333ddfb273148cbd492b6e2377e12327c51cf31c5bc56e67d247b3a7869
+
+pkgname = ros2-lyrical-slam_toolbox
