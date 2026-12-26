@@ -27,6 +27,9 @@ depends=('dbus' 'pam')
 makedepends=(
     'git'
     'rust'
+    'rust-wasm'
+    'lld'
+    'cmake'
     'cargo'
     'pkg-config'
     'python'
@@ -87,9 +90,6 @@ pkgver() {
 
 prepare() {
     cd "${srcdir}/${pkgname}"
-
-    # Ensure the WASM target is available for provider builds
-    rustup target add wasm32-wasip1
 
     # Fetch workspace dependencies
     cargo fetch --locked 2>/dev/null || cargo fetch
