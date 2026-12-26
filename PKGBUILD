@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pentest-swarm-ai-bin
-pkgver=0.4.1
+pkgver=0.4.8
 pkgrel=1
 pkgdesc="Open-source autonomous AI pentester (the open-source XBOW alternative)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Armur-A
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/pentestswarm-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/pentestswarm-linux-arm64")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('f535d35700b278a3904e33e9a84c8dc583457d1f30cfba195692c29052aa91b3')
-sha256sums_aarch64=('1c86968a6cc659003ac2b48dd27a7f3cc48145dcf252e034aafce7940920154d')
+sha256sums_x86_64=('ca78bb060860f2183c936ebec920de5241b3b032ebdab5bd5461048e27a289d6')
+sha256sums_aarch64=('43de9e0296f0b43fa2b78f1f85d750caeeb16ec9a0b257e640c23f75b514fdee')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/pentestswarm"
