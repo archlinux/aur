@@ -1,10 +1,10 @@
 # Maintainer: asafelobotomy <213836723+asafelobotomy@users.noreply.github.com>
 #
-# The AUR package: uqexec built from a tagged release's source. The release workflow writes the
-# published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
+# The AUR package: uqexec built from a tagged release's source. uQ's scripts/uq-release fills in
+# the version and checksum and pushes it with its .SRCINFO.
 
 pkgname=uqexec
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 pkgdesc="uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries"
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=('umu-launcher: run apps and games on Proton (multilib)'
             'qt6-wayland: run the window natively on Wayland'
             'uq: Windows apps page in uQ Settings')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('18fb01cc0ef8287fa02999271741838e64419cc95fde06520683bf16eb044cd3')
+sha256sums=('955d493dcddc213fb6b8222f8aa80830e993afe181954e2aaa91c54bdb99b3b3')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -34,10 +34,10 @@ build() {
 }
 
 check() {
-  # Every release's tests passed in CI before it was tagged. Running them again while the
+  # Every release's tests passed before it was tagged. Running them again while the
   # package installs only makes setup longer, and a test that needs a terminal or a
   # session can fail in a clean build. UQ_CHECK=1 runs them.
-  [ -n "${UQ_CHECK:-}" ] || { msg2 'skipping tests (CI runs them; set UQ_CHECK=1 to run)'; return 0; }
+  [ -n "${UQ_CHECK:-}" ] || { msg2 'skipping tests (every release ran them; set UQ_CHECK=1 to run)'; return 0; }
   ctest --test-dir build --output-on-failure
 }
 
