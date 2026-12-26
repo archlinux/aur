@@ -1,13 +1,13 @@
 pkgbase = ketesa
 	pkgdesc = A Matrix administration panel using react-admin
-	pkgver = 1.5.3
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/etkecc/ketesa
 	arch = any
 	license = Apache-2.0
 	optdepends = nginx: reverse-proxy
 	optdepends = httpd: reverse-proxy
-	source = ketesa-1.5.3.tar.gz::https://github.com/etkecc/ketesa/releases/download/v1.5.3/ketesa.tar.gz
-	sha512sums = 6b83eb0a4cd0c11157f9f7eca171a657af85f9ab060cd3d12df79bc6e4b1b8892c3ab5bee6f55e932fdd72caaeec2ae4876e877b91d2a4a2b47362af773c1ff2
+	source = ketesa-1.6.0.tar.gz::https://github.com/etkecc/ketesa/releases/download/v1.6.0/ketesa.tar.gz
+	sha512sums = 990a99c5a392dbb273943a50f936fc4a84ba32fbbd10ebe366bdf6cee51d47b251a36aae554a96d94b80a66ca192340f8420664b3fedea8927bf42f0ccdc472d
 
 pkgname = ketesa
