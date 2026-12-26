@@ -12,8 +12,8 @@ pkgbase = tarmac-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = tarmac=0.8.2.r0.g30292b7
 	conflicts = tarmac
 	options = !lto

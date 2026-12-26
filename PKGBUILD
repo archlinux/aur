@@ -8,7 +8,7 @@ pkgdesc='Command line tool to manage Roblox assets'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url='https://github.com/Roblox/tarmac'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)
