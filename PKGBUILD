@@ -2,8 +2,8 @@
 pkgname=remya-screen-capture
 pkgdesc="Screen capture, recording and editing for Hyprland"
 _app_id=remya_screen_capture
-_upstream_ver=0.7.0
-pkgver=0.7.0
+_upstream_ver=0.7.1
+pkgver=0.7.1
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-screen-capture"
@@ -41,7 +41,7 @@ makedepends=('clang' 'cmake' 'fvm' 'ninja' 'rustup' 'wayland-protocols')
 conflicts=('remya-screen-capture-bin' 'remya-screen-capture-git')
 source=("remya-screen-capture-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
         "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz")
-sha256sums=('70630ab81164b1810003438380e1d8cf2abbc8d966687eee3dd33c89a42d3cc5'
+sha256sums=('65a9f25843afe28e7d7b8b070303496c7c19194d60e085e564704a1f83c3a114'
             'f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8')
 _srcdir="remya-screen-capture-${_upstream_ver}"
 
