@@ -1,7 +1,7 @@
 # Maintainer: Aaron Bockelie <aaronsb@gmail.com>
 pkgname=obsbot-camera-control
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Native Linux control app for OBSBOT cameras with PTZ, auto-framing, presets, and live preview"
 arch=('x86_64')
 url="https://github.com/aaronsb/${pkgname}"
@@ -16,7 +16,9 @@ depends=(
     'qt6-base'
     'qt6-multimedia'
     'glibc'
-    'gcc-libs'
+    # The two GCC runtime libraries the binaries and libdev.so link against.
+    'libgcc'
+    'libstdc++'
     # package() installs camera.svg into
     # /usr/share/icons/hicolor/scalable/apps, and that hierarchy is owned by
     # hicolor-icon-theme. It happened to be pulled in transitively, which is
