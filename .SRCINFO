@@ -1,6 +1,6 @@
 pkgbase = mdcng
 	pkgdesc = MDC next generation - Yet another Movie Data Capture tool
-	pkgver = 1.49.3
+	pkgver = 1.50.1
 	pkgrel = 1
 	url = https://github.com/mdc-ng/mdc-ng
 	arch = x86_64
