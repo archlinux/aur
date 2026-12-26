@@ -3,12 +3,12 @@
 
 pkgname=python-zeroc-ice
 pkgver=3.7.10
-pkgrel=1
+pkgrel=2
 pkgdesc="Python bindings for the Ice RPC framework"
 arch=('x86_64')
 url="https://zeroc.com"
 license=("LicenseRef-GPL-2.0-only-with-ice-exceptions")
-depends=('python' 'glibc' 'gcc-libs' 'mcpp' 'zeroc-ice')
+depends=('python' 'glibc' 'libgcc' 'libstdc++' 'mcpp' 'zeroc-ice')
 checkdepends=('python-passlib' 'python-numpy')
 optdepends=('python-numpy: numpy.ndarray sequence mapping')
 source=("ice-${pkgver}.tar.gz::https://github.com/zeroc-ice/ice/archive/v${pkgver}.tar.gz"
