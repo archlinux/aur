@@ -2,21 +2,13 @@
 # Contributor: 糯米狐 <nuomihu@archlinux>
 
 pkgname=upmix-core-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
-pkgdesc="Stereo to 5.1 upmixer with HTDemucs neural source separation (prebuilt)"
+pkgdesc="Stereo to 5.1 upmixer: Electron GUI (liquid glass, Material You) + CLI/TUI, HTDemucs (prebuilt)"
 arch=('x86_64')
 url="https://github.com/gensui-fuga/upmix-core"
 license=('MIT')
-# 依赖表是直接扫二进制得出的，不是猜的：
-#   readelf -d   → glibc(libc/libm/ld-linux) + gcc-libs(libgcc_s/libstdc++)
-#   strings 里的 dlopen 名 → libglvnd(libGL.so.1/libEGL.so.1)、libx11、libxcb、
-#                            libxcursor、libxi、libxkbcommon、libxkbcommon-x11、
-#                            libxrender、wayland(libwayland-client/-egl)
-# winit/glutin 那套是运行时 dlopen 的，DT_NEEDED 里根本看不到，但缺了启动就崩，
-# 所以必须显式写出来。libglvnd 自己依赖 mesa + opengl-driver，不用再列 mesa。
-# openssl 只有 upmix-core(CLI) 直接链（下模型走 TLS）；GUI 用不到，同一个包一起列。
-# ffmpeg 是运行时调起的外部程序：随包那份 167MB 的故意不装，直接用系统 ffmpeg。
+# 核心/旧 egui GUI 的依赖（readelf 实测）+ Electron 运行时依赖（照 electron44 的 depends）
 depends=(
   'ffmpeg'
   'gcc-libs'
@@ -32,34 +24,75 @@ depends=(
   'libxrender'
   'openssl'
   'wayland'
+  'c-ares'
+  'gtk3'
+  'libevent'
+  'libffi'
+  'libpulse'
+  'nss'
+  'zlib'
+  'fontconfig'
+  'brotli'
+  'libjpeg-turbo'
+  'flac'
+  'libdrm'
+  'libxml2'
+  'minizip'
+  'opus'
+  'libxslt'
+  'harfbuzz'
+  'freetype2'
+  'alsa-lib'
+  'libcups'
+  'libnotify'
+  'libsecret'
+  'libgbm'
+  'pango'
+  'cairo'
+  'at-spi2-core'
+  'systemd-libs'
+  'xdg-utils'
+  'libxcomposite'
+  'libxdamage'
+  'libxrandr'
+  'libxfixes'
+  'libxext'
+  'libxtst'
+  'libxss'
 )
-provides=('upmix-core')
-conflicts=('upmix-core')
+optdepends=('pipewire: WebRTC screen sharing under Wayland')
+provides=('upmix-core' 'upmix-desktop')
+conflicts=('upmix-core' 'upmix-desktop' 'upmix-desktop-bin')
 options=('!strip')
 source=(
   "upmix-core-linux-${CARCH}-v${pkgver}.tar.gz::https://github.com/gensui-fuga/upmix-core/releases/download/v${pkgver}/upmix-core-linux-x86_64.tar.gz"
+  "upmix-desktop-linux-${CARCH}-v${pkgver}.tar.gz::https://github.com/gensui-fuga/upmix-core/releases/download/v${pkgver}/upmix-desktop-linux-x64.tar.gz"
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '9026ed1c12cfe073f6d15d1b71bf1b362734c01d0025b7094ffa88cd8ea3d056'
+  '795fe73700e8eb2a27b6172a2166772138efc5f3b3c5f3b778eb928412a21f47'
+  '05065c2e3cd0340753c3dafe345055e290cee010796b7dddfe163e0bac668bdb'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
 package() {
-  # 二进制与模型同放 /usr/lib/upmix-core：
-  # 程序用 current_exe() 旁边的 models/ 找分离模型，两者必须同目录。
-  # 发布包里那份 167MB 的 ffmpeg 不装——ffmpeg_path() 找不到旁边的就回退 PATH，
-  # 直接用系统 ffmpeg 包，避免重复打包官方仓库已有的东西。
+  # CLI / TUI / legacy egui GUI 放 /usr/lib/upmix-core（与 models 同目录）
   install -d "$pkgdir/usr/lib/upmix-core"
-  install -m755 upmix-gui upmix-core upmix-tui "$pkgdir/usr/lib/upmix-core/"
+  install -m755 upmix-core upmix-tui "$pkgdir/usr/lib/upmix-core/"
+  install -m755 upmix-gui-legacy "$pkgdir/usr/lib/upmix-core/upmix-gui-legacy"
   cp -a models "$pkgdir/usr/lib/upmix-core/"
 
-  # /usr/bin 只放符号链接。current_exe() 读 /proc/self/exe，会把链接解析回
-  # /usr/lib/upmix-core/<bin>，于是 models/ 照常命中，也避免了 /usr/bin/models 这种污染。
   install -d "$pkgdir/usr/bin"
-  for _b in upmix-gui upmix-core upmix-tui; do
-    ln -s "/usr/lib/upmix-core/${_b}" "$pkgdir/usr/bin/${_b}"
-  done
+  ln -s /usr/lib/upmix-core/upmix-core "$pkgdir/usr/bin/upmix-core"
+  ln -s /usr/lib/upmix-core/upmix-tui "$pkgdir/usr/bin/upmix-tui"
+  ln -s /usr/lib/upmix-core/upmix-gui-legacy "$pkgdir/usr/bin/upmix-gui-legacy"
+
+  # Electron 2.x 新界面：装到 /opt/upmix-desktop；upmix-gui 和 upmix-desktop 都指向它
+  install -d "$pkgdir/opt/upmix-desktop"
+  cp -a Upmix-linux-x64/. "$pkgdir/opt/upmix-desktop/"
+  chmod 755 "$pkgdir/opt/upmix-desktop/Upmix"
+  ln -s /opt/upmix-desktop/Upmix "$pkgdir/usr/bin/upmix-gui"
+  ln -s /opt/upmix-desktop/Upmix "$pkgdir/usr/bin/upmix-desktop"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 
@@ -67,8 +100,8 @@ package() {
   cat > "$pkgdir/usr/share/applications/upmix-core.desktop" << 'EOF'
 [Desktop Entry]
 Type=Application
-Name=Upmix Core
-Name[zh_CN]=Upmix Core 声道上混
+Name=Upmix
+Name[zh_CN]=Upmix 声道上混
 Comment=Stereo to 5.1 upmixer with HTDemucs neural source separation
 Comment[zh_CN]=立体声转 5.1 声道，支持 HTDemucs 神经网络源分离
 Exec=upmix-gui
@@ -76,7 +109,7 @@ Icon=upmix-core
 Terminal=false
 Categories=AudioVideo;Audio;AudioVideoEditing;
 Keywords=audio;5.1;surround;upmix;demucs;stereo;
-StartupWMClass=upmix-gui
+StartupWMClass=Upmix Desktop
 EOF
 
   install -d "$pkgdir/usr/share/icons/hicolor/scalable/apps"
