@@ -1,12 +1,14 @@
 pkgbase = zelvici-git
 	pkgdesc = 2D arcade game featuring lovely turtle (git)
 	pkgver = r1.fba84ee
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/knihovnice/zelvici
 	arch = x86_64
 	license = GPL-2
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = sdl_mixer
 	replaces = zelvici-svn
 	source = zelvici::git+https://github.com/knihovnice/zelvici.git#branch=master
