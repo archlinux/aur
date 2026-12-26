@@ -4,9 +4,9 @@
 # unreleased changes; tracks the current development tip.
 
 pkgname=awob-git
-pkgver=0.0.1.r0.gunknown
+pkgver=0.1.10
 pkgrel=1
-pkgdesc="Another Wayland Overlay Bar (VCS build of latest main)"
+pkgdesc='Wayland overlay bar with a daemon and CLI'
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/awob"
 license=('MIT')
@@ -40,15 +40,19 @@ conflicts=(
     'awob-listener-wob-bin'
     'awob-listener-power-profile-bin'
 )
-source=("git+${url}.git")
-sha256sums=('SKIP')
+_helper=02e753e54d6c8b2fce4905083af46950d1a94aaf
+source=(
+    "git+${url}.git"
+    "git-version-$_helper.sh::https://raw.githubusercontent.com/jmylchreest/gha/$_helper/git-version.sh"
+)
+sha256sums=(
+    'SKIP'
+    '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
+)
 
 pkgver() {
-    cd "${srcdir}/${pkgname%-git}"
-    # Use git describe if any tag exists, otherwise commit count + hash.
-    (git describe --long --tags 2>/dev/null \
-        | sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g') \
-        || printf "0.0.1.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    source "$srcdir/git-version-$_helper.sh" || return 1
+    arch_pkgver "$srcdir/awob"
 }
 
 prepare() {

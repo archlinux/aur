@@ -1,6 +1,6 @@
 pkgbase = awob-git
-	pkgdesc = Another Wayland Overlay Bar (VCS build of latest main)
-	pkgver = 0.0.1.r0.gunknown
+	pkgdesc = Wayland overlay bar with a daemon and CLI
+	pkgver = 0.1.10
 	pkgrel = 1
 	url = https://github.com/jmylchreest/awob
 	arch = x86_64
@@ -30,6 +30,8 @@ pkgbase = awob-git
 	conflicts = awob-listener-wob-bin
 	conflicts = awob-listener-power-profile-bin
 	source = git+https://github.com/jmylchreest/awob.git
+	source = git-version-02e753e54d6c8b2fce4905083af46950d1a94aaf.sh::https://raw.githubusercontent.com/jmylchreest/gha/02e753e54d6c8b2fce4905083af46950d1a94aaf/git-version.sh
 	sha256sums = SKIP
+	sha256sums = 9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab
 
 pkgname = awob-git
