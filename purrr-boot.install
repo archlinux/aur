@@ -1,0 +1,11 @@
+post_install() {
+  echo "==> purrr-boot is in /usr/share/purrr-boot, nothing on your system changed yet. To enable it:"
+  echo "      sudo /usr/share/purrr-boot/install.sh refind"
+  echo "      sudo /usr/share/purrr-boot/install.sh plymouth     # optional, then rebuild the initramfs"
+  echo "    (--palette cream, night, oled or purrr)"
+}
+
+post_upgrade() {
+  echo "==> purrr-boot updated. Run install.sh again to copy the new files:"
+  echo "      sudo /usr/share/purrr-boot/install.sh refind"
+}

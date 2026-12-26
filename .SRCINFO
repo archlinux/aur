@@ -1,0 +1,17 @@
+pkgbase = purrr-boot
+	pkgdesc = Minimal cat theme for rEFInd and Plymouth: line drawn kitties, a cushion selector and a cat napping in the corner
+	pkgver = 1.3
+	pkgrel = 1
+	url = https://github.com/FaeArtz/purrr-boot
+	install = purrr-boot.install
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	depends = bash
+	optdepends = refind: boot menu theme
+	optdepends = plymouth: boot animation
+	optdepends = python-pillow: draw the theme for your screen size and hostname
+	source = purrr-boot-1.3.tar.gz::https://github.com/FaeArtz/purrr-boot/archive/refs/tags/v1.3.tar.gz
+	sha256sums = 51702c38dd6041e56e9153611785f06fb0b7cf3745b11dea093dacaea9785448
+
+pkgname = purrr-boot
