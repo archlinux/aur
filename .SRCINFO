@@ -1,6 +1,6 @@
 pkgbase = bakbak-bin
 	pkgdesc = Offline push-to-talk voice dictation (prebuilt binary)
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/pshycodr/bakbak
 	install = bakbak.install
@@ -25,7 +25,7 @@ pkgbase = bakbak-bin
 	provides = bakbak
 	conflicts = bakbak
 	options = !strip
-	source = bakbak-1.0.0-linux-x86_64.tar.gz::https://github.com/pshycodr/bakbak/releases/download/v1.0.0/bakbak-1.0.0-linux-x86_64.tar.gz
-	sha256sums = ba626ddd6acfa1ad4dbbdbf9705f9d9b9834c70fc8530af090c20fae3e377e0d
+	source = bakbak-1.1.0-linux-x86_64.tar.gz::https://github.com/pshycodr/bakbak/releases/download/v1.1.0/bakbak-1.1.0-linux-x86_64.tar.gz
+	sha256sums = ad69b38ff3bdec8ea947f225f07c7c1d706156b296f9252e858b2ed29dc6f784
 
 pkgname = bakbak-bin
