@@ -1,6 +1,6 @@
 # Maintainer: Costin Botescu <costin.botescu@gmail.com>
 pkgname=edor
-pkgver=1.100
+pkgver=1.101
 pkgrel=0
 pkgdesc="CUI text editor"
 arch=('any')
@@ -9,7 +9,7 @@ license=('0BSD')
 depends=('ncurses')
 makedepends=('bc')
 source=("${pkgname}-${pkgver}-0.tar.gz::https://github.com/colin-i/edor/archive/${pkgname}-${pkgver}-0.tar.gz")
-sha256sums=('19c7f83d738af0cf271265744e01feba867aa16b6a26069f80df6ca3bc91d905')
+sha256sums=('6c3fa5b5c9261ea97c3a16876e9075fe116b4ace79cb98e0d46a53c5bef2523f')
 
 prepare() {
 	_patches="`cat ../list`"

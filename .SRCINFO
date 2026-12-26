@@ -1,13 +1,13 @@
 pkgbase = edor
 	pkgdesc = CUI text editor
-	pkgver = 1.100
+	pkgver = 1.101
 	pkgrel = 0
 	url = https://github.com/colin-i/edor
 	arch = any
 	license = 0BSD
 	makedepends = bc
 	depends = ncurses
-	source = edor-1.100-0.tar.gz::https://github.com/colin-i/edor/archive/edor-1.100-0.tar.gz
-	sha256sums = 19c7f83d738af0cf271265744e01feba867aa16b6a26069f80df6ca3bc91d905
+	source = edor-1.101-0.tar.gz::https://github.com/colin-i/edor/archive/edor-1.101-0.tar.gz
+	sha256sums = 6c3fa5b5c9261ea97c3a16876e9075fe116b4ace79cb98e0d46a53c5bef2523f
 
 pkgname = edor
