@@ -3,19 +3,19 @@
 pkgname=extracker-git
 _pkgname="${pkgname%-git}"
 __pkgname=ExTracker
-pkgver=r191.face96f
+pkgver=r287.ab0a1e1
 pkgrel=1
 pkgdesc='A highly parallel bittorrent tracker made in Elixir'
 arch=(x86_64)
 url='https://github.com/Dahrkael/ExTracker'
 license=('Apache-2.0')
 depends=(
-  bash
-  gcc-libs
-  glibc
-  ncurses
-  openssl
-  zlib
+  glibc     # libc.so.6, libm.so.6
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
+  ncurses   # libncursesw.so.6
+  openssl   # libcrypto.so.4
+  zlib      # libz.so.1
 )
 makedepends=(
   elixir
@@ -38,12 +38,17 @@ pkgver() {
 
 prepare() {
   cd "${__pkgname}"
-  mix local.hex --force && mix local.rebar --force
+
+  export MIX_ENV=prod
+  mix local.hex --force
+  mix local.rebar --force
   mix deps.get
 }
 
 build() {
   cd "${__pkgname}"
+
+  export MIX_ENV=prod
   mix deps.compile
   mix compile
   mix release ${_pkgname}
@@ -59,6 +64,6 @@ package() {
 
   install -dm755 "${pkgdir}/usr/bin"
   install -dm755 "${pkgdir}/opt/${_pkgname}"
-  cp -r "_build/dev/rel/extracker" "${pkgdir}/opt"
+  cp -r "_build/prod/rel/extracker" "${pkgdir}/opt"
   ln -s "/opt/${_pkgname}/bin/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 }
