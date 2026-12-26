@@ -1,6 +1,6 @@
 pkgbase = futon-bin
 	pkgdesc = TUI manga reader
-	pkgver = 1.4.2
+	pkgver = 1.4.3
 	pkgrel = 1
 	url = https://github.com/KabosuNeko/Futon
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = futon-bin
 	provides = futon
 	conflicts = futon
 	options = !debug
-	source_x86_64 = futon-bin-1.4.2-x86_64.tar.gz::https://github.com/KabosuNeko/Futon/releases/download/v1.4.2/futon_1.4.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0249ffafaa6902ae163f6870804206ddcb5bd3694c5da58a29a62a02650e7cc5
-	source_aarch64 = futon-bin-1.4.2-aarch64.tar.gz::https://github.com/KabosuNeko/Futon/releases/download/v1.4.2/futon_1.4.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 50aad818a7b416ea2ce15719388c3ad230042b932e7d696b3c7201b90e537fad
+	source_x86_64 = futon-bin-1.4.3-x86_64.tar.gz::https://github.com/KabosuNeko/Futon/releases/download/v1.4.3/futon_1.4.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 799faf95ab0ccd57fc5217bab713f48236d5b9a9028ca9c51e5a5b57fde0afcd
+	source_aarch64 = futon-bin-1.4.3-aarch64.tar.gz::https://github.com/KabosuNeko/Futon/releases/download/v1.4.3/futon_1.4.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = ea4abbcabb71b8a49c6aa894f38e8ac33f8416f6ff54ab781fb2d70c770268a0
 
 pkgname = futon-bin
