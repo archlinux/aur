@@ -1,6 +1,6 @@
 pkgbase = wasp-d77
 	pkgdesc = Lua-configurable Wayland compositor based on dwl/wlroots
-	pkgver = 0.13.1
+	pkgver = 0.13.2
 	pkgrel = 1
 	url = https://github.com/dani-77/wasp
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = wasp-d77
 	provides = wasp
 	conflicts = wasp
 	backup = etc/xdg-desktop-portal/wasp-portals.conf
-	source = wasp-0.13.1.tar.gz::https://github.com/dani-77/wasp/archive/refs/tags/v0.13.1.tar.gz
-	sha256sums = dfc055232460fce544049e945b7f60de4096f9470c814213ddbbd836040cfb55
+	source = wasp-0.13.2.tar.gz::https://github.com/dani-77/wasp/archive/refs/tags/v0.13.2.tar.gz
+	sha256sums = c37934d64366491c2676bb986bbff90f4c80c7b25319da3f416a2a8e44746ed8
 
 pkgname = wasp-d77
