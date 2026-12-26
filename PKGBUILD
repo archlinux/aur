@@ -1,6 +1,6 @@
 # Maintainer: Henrik Bernhardt <57109108+Henriklmao@users.noreply.github.com>
 pkgname=headset-tui-git
-pkgver=1.1.0.r296.gb8b0aa5
+pkgver=1.2.0.r404.g2020bdd
 pkgrel=1
 pkgdesc='Waybar integration for HeadsetControl with an interactive TUI (git version)'
 arch=('x86_64')
