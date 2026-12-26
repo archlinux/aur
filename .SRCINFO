@@ -1,6 +1,6 @@
 pkgbase = fheroes2
 	pkgdesc = Recreation of the Heroes of Might and Magic II game engine
-	pkgver = 1.1.18
+	pkgver = 1.1.19
 	pkgrel = 1
 	url = https://ihhub.github.io/fheroes2/
 	arch = i686
@@ -23,7 +23,7 @@ pkgbase = fheroes2
 	optdepends = python: extract animation resources from GOG CD image
 	optdepends = wget: download demo version files (alternative to curl)
 	optdepends = unzip: unpack demo version files
-	source = fheroes2-1.1.18.tar.gz::https://github.com/ihhub/fheroes2/archive/1.1.18.tar.gz
-	sha256sums = 5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5
+	source = fheroes2-1.1.19.tar.gz::https://github.com/ihhub/fheroes2/archive/1.1.19.tar.gz
+	sha256sums = 885e24941e11fd36fcd876757e07819bb8eac66e2b6ac4dccce76f7b8d277edb
 
 pkgname = fheroes2
