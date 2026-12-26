@@ -1,6 +1,6 @@
 pkgbase = snav-bin
 	pkgdesc = Fast terminal code navigator with fuzzy search, syntax-highlighted preview and editor integration, powered by ripgrep
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/m7b-io/snav
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = snav-bin
 	provides = snav
 	conflicts = snav
 	options = !strip
-	source_x86_64 = snav-x86_64-0.8.2.tgz::https://github.com/m7b-io/snav/releases/download/v0.8.2/snav_0.8.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = e8ea8157bc99ae6cb190d479b64cea13c64fddd6fb0600ee0909c466d8925588
-	source_aarch64 = snav-aarch64-0.8.2.tgz::https://github.com/m7b-io/snav/releases/download/v0.8.2/snav_0.8.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = ef9d441c0881dbe13ec2f7044915aec9a1acbf377e811c831f64f3607c39d96f
+	source_x86_64 = snav-x86_64-0.8.3.tgz::https://github.com/m7b-io/snav/releases/download/v0.8.3/snav_0.8.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = c7f5396391b8f6f68834e0ca7eed90ff722f6093e98007f1ad16ca94eafa6892
+	source_aarch64 = snav-aarch64-0.8.3.tgz::https://github.com/m7b-io/snav/releases/download/v0.8.3/snav_0.8.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 49768d67948c2a83501beac91899d84bbebf4d6e811d68bd705fd2209fc21f61
 
 pkgname = snav-bin
