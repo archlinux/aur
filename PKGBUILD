@@ -41,14 +41,14 @@ arch=('i686' 'x86_64')
 #url='https://usa.kyoceradocumentsolutions.com/en/products-services/hardware/printers/ecosys-fs-4200dn.html' # (.tar.gz complete PPD list)
 url='https://www.kyoceradocumentsolutions.us/en/support/downloads.html' # select ECOSYS FS-4200dn
 license=('custom')
-depends=('glibc' 'gcc-libs' 'zlib' 'python' 'dbus' 'libcups' 'cups')
+depends=('glibc' 'zlib' 'python' 'dbus' 'libcups' 'cups')
 depends+=('python-reportlab' 'python-pypdf') # kyofilter_pre_X (10.1 uses pypdf, no longer PyPDF3 or pkg_resources)
 depends+=('libstdc++' 'libgcc')
 optdepends=(
   'qt5-base: knmd'
 )
 conflicts=('kyocera-ecosys-m2035dn' 'kyocera-ecosys-p6035cdn')
-options=('!strip')
+options=('!strip' '!debug')
 #install="${pkgname}.install"
 # https://downloads.kyoceradocumentsolutions.com.au/drivers/Drivers/KyoceraLinuxPackages-20141229.tar.gz # 8.1404
 #source=("https://cdn.kyostatics.net/dlc/eu/driver/all/linux_8_1602_ecosys.-downloadcenteritem-Single-File.downloadcenteritem.tmp/Linux_8.1602_EC..._P5021_5026.zip")
