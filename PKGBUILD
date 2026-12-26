@@ -1,12 +1,12 @@
 # Maintainer: Martin Birnthaler <birnthalermartin at gmail dot com>
 pkgname=ztop
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Display ZFS datasets' I/O in real time"
 arch=('x86_64')
 url="https://github.com/asomers/ztop"
 license=('BSD-2-Clause')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('rust' 'cargo' 'git')
 source=("${pkgname}-${pkgver}::git+$url.git#tag=v${pkgver}")
 sha256sums=('f9e9aa04c31e4dea7f101fc29567f4b0f4a5e73c3fa181e6d34f0e06ab0e3e12')
