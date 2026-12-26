@@ -5,7 +5,7 @@
 pkgname=gpgme-1
 _pkgname=gpgme
 pkgver=1.24.3
-pkgrel=5
+pkgrel=6
 pkgdesc='C wrapper library for GnuPG - 1.x'
 arch=('x86_64' 'pentium4' 'i686' 'i486')
 url='https://www.gnupg.org/related_software/gpgme/'
@@ -23,7 +23,7 @@ makedepends=(
   'libgpg-error'
 )
 depends=(
-  'gcc-libs'
+  'libgcc' 'libstdc++'
   'glib2'
   'glibc'
   'libassuan'
