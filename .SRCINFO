@@ -1,6 +1,6 @@
 pkgbase = pi-agent-desktop-bin
 	pkgdesc = Desktop UI for browsing sessions and working with the pi coding agent (prebuilt binary)
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/abcwyc/pi-agent-desktop
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = pi-agent-desktop-bin
 	provides = pi-agent-desktop
 	conflicts = pi-agent-desktop
 	options = !strip
-	source = Pi_Agent_0.9.6_amd64.deb::https://github.com/abcwyc/pi-agent-desktop/releases/download/v0.9.6/Pi.Agent_0.9.6_amd64.deb
+	source = Pi_Agent_0.9.7_amd64.deb::https://github.com/abcwyc/pi-agent-desktop/releases/download/v0.9.7/Pi.Agent_0.9.7_amd64.deb
 	source = LICENSE
-	sha256sums = eb93df52848ced4801ab253a104a1b3c0a814f9177a354ad8644e189dbe47d5d
+	sha256sums = c053f6dbb8cdf5e3231afa1fbdf1f2041bd1c78d3315cf6e5f2eca6a86762d92
 	sha256sums = 19cee3b1b8fd9b42f9515366bc1a7dfaaf22fcb006234ebb85ff2f6f8c52eb2b
 
 pkgname = pi-agent-desktop-bin
