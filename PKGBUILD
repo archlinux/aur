@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=amp-acp-bin
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="ACP adapter for Amp Code"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/tao1234
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/amp-acp-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/amp-acp-linux-aarch64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('205c819383b6fd389b408120ebea9cdde5c2957530b5ce4ebc912998d4118f8b')
-sha256sums_aarch64=('ad7e1c23ec29bf47f757d656fc4c9a957dd60533da034213a6bc7d33d1813d32')
+sha256sums_x86_64=('79b822653f718efcba0a32cc9facf2711164b920366b4b42829a2d0dc0077353')
+sha256sums_aarch64=('2ba36221b8bf98dea44f84efa5e3ad5f533f288cad2c0db4d64adec4771fbc5c')
 
 package() {
   install -Dm755 "amp-acp" "${pkgdir}/usr/bin/amp-acp"
