@@ -1,6 +1,6 @@
 pkgbase = vantah-bin
 	pkgdesc = Unofficial GUI and tray front-end for the AdGuard VPN CLI (adguardvpn-cli)
-	pkgver = 0.8.1
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/bolikcraft/vantah
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = vantah-bin
 	conflicts = vantah
 	options = !strip
 	options = !debug
-	source_x86_64 = vantah-bin-0.8.1-x86_64.tar.gz::https://github.com/bolikcraft/vantah/releases/download/v0.8.1/vantah-0.8.1-linux-x64.tar.gz
-	sha256sums_x86_64 = ec2f5f97a8c0a3d54695ed06d60b4d6d5dfc6a50c8daf2be43bc817938a4d6ae
-	source_aarch64 = vantah-bin-0.8.1-aarch64.tar.gz::https://github.com/bolikcraft/vantah/releases/download/v0.8.1/vantah-0.8.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 26ed597e823025876f63ecad86338c3d2f772bdbec3d48df5f02656332217e8e
+	source_x86_64 = vantah-bin-0.9.0-x86_64.tar.gz::https://github.com/bolikcraft/vantah/releases/download/v0.9.0/vantah-0.9.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 86199e42b9ab166409b7109137d486782b9af1d71c9ad868b825f6cc032780be
+	source_aarch64 = vantah-bin-0.9.0-aarch64.tar.gz::https://github.com/bolikcraft/vantah/releases/download/v0.9.0/vantah-0.9.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7c7033211f188c77e846af0c4a08ac078fd23927c2bf9559a80aca35fcd11380
 
 pkgname = vantah-bin
