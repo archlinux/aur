@@ -12,8 +12,8 @@ pkgbase = asphalt-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = asphalt=2.0.0.r0.gaffcf8a
 	conflicts = asphalt
 	options = !lto
