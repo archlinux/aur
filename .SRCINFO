@@ -1,6 +1,6 @@
 pkgbase = eu5-random-new-world-bin
 	pkgdesc = Procedural continent generator for Europa Universalis V
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/Sir-Starch/eu5-random-new-world
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = eu5-random-new-world-bin
 	conflicts = eu5-random-new-world
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Sir-Starch/eu5-random-new-world/releases/download/v1.4.1/RandomNewWorld-1.4.1-x86_64.AppImage
-	sha256sums_x86_64 = 6bcf6e6487b77582edcded04fea3ac3b81c1d31dc2fb450c89a48ffeb2f17c6b
+	source_x86_64 = https://github.com/Sir-Starch/eu5-random-new-world/releases/download/v1.4.2/RandomNewWorld-1.4.2-x86_64.AppImage
+	sha256sums_x86_64 = d1557734328af6736e4454d3ae8725d5ebba47cf57f28dcca6e93f1488c22f52
 
 pkgname = eu5-random-new-world-bin
