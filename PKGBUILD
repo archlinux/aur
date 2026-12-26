@@ -39,6 +39,6 @@ prepare() {
 package() {
   install -d "${pkgdir}/usr/bin/"
   ln -s '/opt/android-studio/bin/studio' "${pkgdir}/usr/bin/android-studio"
-  install -Dm644 'artwork/androidstudio-small.svg' "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
+  install -Dm644 'artwork/androidstudio.svg' "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
   install -Dm644 "${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
 }
