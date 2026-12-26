@@ -6,9 +6,9 @@ url="https://github.com/theCapypara/field-monitor"
 license=("GPL-3.0-or-later")
 arch=("x86_64")
 pkgver=51.0
-pkgrel=1
+pkgrel=2
 makedepends=("rust" "cargo" "git" "blueprint-compiler" "meson" "libvirt" "libvirt-glib" "blueprint-compiler" "bubblewrap" appstream)
-depends=(libadwaita gtk4 hicolor-icon-theme dconf gcc-libs glib2 glibc spice-gtk spice-protocol phodav python-pyparsing libcacard spice gcr-4 freerdp vte4 json-c libtirpc gtk-vnc)
+depends=(libadwaita gtk4 hicolor-icon-theme dconf libgcc glib2 glibc spice-gtk spice-protocol phodav python-pyparsing libcacard spice gcr-4 freerdp vte4 json-c libtirpc gtk-vnc)
 source=("git+https://github.com/theCapypara/field-monitor#tag=v${pkgver}")
 sha256sums=('5975be8de3addc50e691cd71e44d56af917547866f75043b91ccc2908fea9cdb')
 options=()

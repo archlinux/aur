@@ -1,7 +1,7 @@
 pkgbase = field-monitor
 	pkgdesc = Remote-desktop client designed for the GNOME platform. Access virtual machines and other external screens.
 	pkgver = 51.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/theCapypara/field-monitor
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -19,7 +19,7 @@ pkgbase = field-monitor
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = dconf
-	depends = gcc-libs
+	depends = libgcc
 	depends = glib2
 	depends = glibc
 	depends = spice-gtk
