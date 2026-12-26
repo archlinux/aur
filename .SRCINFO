@@ -1,6 +1,6 @@
 pkgbase = libxmlrpc
 	pkgdesc = XML-RPC for C and C++
-	pkgver = 1.64.04
+	pkgver = 1.64.05
 	pkgrel = 1
 	epoch = 1
 	url = https://xmlrpc-c.sourceforge.net/
@@ -15,7 +15,7 @@ pkgbase = libxmlrpc
 	conflicts = xmlrpc-c
 	replaces = xmlrpc-c
 	options = !emptydirs
-	source = xmlrpc-c-1.64.04.tgz::https://sourceforge.net/projects/xmlrpc-c/files/Xmlrpc-c%20Super%20Stable/1.64.04/xmlrpc-c-1.64.04.tgz/download
-	b2sums = 50d75deba12984bca300f189e85a18b96802c280f5551ae0b6408cc145abf46d5732e1ce0a2ef0d8bcd61f8ed61179e794022ae972441c2ed7229b987d0ea685
+	source = xmlrpc-c-1.64.05.tgz::https://sourceforge.net/projects/xmlrpc-c/files/Xmlrpc-c%20Super%20Stable/1.64.05/xmlrpc-c-1.64.05.tgz/download
+	b2sums = 343b078959334157034931f0df8214176916a432ed7a3e026b5f9a857d029b76b273d5ae68caccb82649af84296ca61ec810cd9bd5a79337d4078f965ef97615
 
 pkgname = libxmlrpc
