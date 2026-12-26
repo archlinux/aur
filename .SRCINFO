@@ -1,0 +1,24 @@
+pkgbase = jackal-agent-git
+	pkgdesc = Jac-native terminal coding agent with CLI and interactive TUI
+	pkgver = r75.g8f8ebfb
+	pkgrel = 1
+	url = https://github.com/chess10kp/jackal
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = openssl
+	depends = ca-certificates
+	depends = git
+	depends = ripgrep
+	optdepends = nodejs>=18: JavaScript extension host
+	provides = jackal-agent
+	conflicts = jackal-agent
+	noextract = neojac-0.7.1-linux-x86_64.gz
+	source = git+https://github.com/chess10kp/jackal.git#branch=main
+	source = https://github.com/jaseci-labs/neojac/releases/download/v0.7.1/neojac-0.7.1-linux-x86_64.gz
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = ed96901271f861a47b24f4bc99961c88ac1e1fd41a3cc10bdf2a7746c3bb0b3b
+	sha256sums = 7e19c23e45c24985f9e96fbff693cd0464ad6ca2e1cf2f9df5bdb7bc93f83009
+
+pkgname = jackal-agent-git
