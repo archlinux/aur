@@ -1,6 +1,6 @@
 pkgbase = effectcraft-nightly-bin
 	pkgdesc = EffectCraft motion graphics editor - upstream nightly binary
-	pkgver = 0.27.0.nightly.20261224.51487635433.1.gdfa38e9280a9
+	pkgver = 0.27.0.nightly.20261226.51881104258.1.g7433b23e9f4e
 	pkgrel = 1
 	url = https://github.com/storytold/effectcraft
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = effectcraft-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/effectcraft/releases/download/v0.27.0-nightly.20261224.51487635433.1.gdfa38e9280a9/effectcraft-0.27.0-nightly.20261224.51487635433.1.gdfa38e9280a9-linux-x86_64-nightly.tar.gz
-	sha256sums = d5abaf3847439757d72103159eb2724f089aa5cdcaf1548bcafde0993a4bb3ba
+	source = https://github.com/storytold/effectcraft/releases/download/v0.27.0-nightly.20261226.51881104258.1.g7433b23e9f4e/effectcraft-0.27.0-nightly.20261226.51881104258.1.g7433b23e9f4e-linux-x86_64-nightly.tar.gz
+	sha256sums = dead6097894d98ff67779a378b7827abd3c537235e0a8051220913839092a3de
 
 pkgname = effectcraft-nightly-bin
