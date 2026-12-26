@@ -1,7 +1,7 @@
 # Maintainer: Nasir A. <112448715+NasirA1991@users.noreply.github.com>
 # Rendered by .github/workflows/release.yml for each v* tag.
 pkgname=atk-control
-pkgver=0.10.2
+pkgver=0.10.3
 pkgrel=1
 pkgdesc="Native GTK4/libadwaita configuration tool for ATK/VXE gaming mice"
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=('compx-control' 'compx-control-git' 'atk-control-git')
 replaces=('compx-control')
 makedepends=()
 source=("$pkgname-$pkgver.tar.gz::https://github.com/NasirA1991/atk-control/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('99c014e54a570ab737f8a64e04e081d6a020a56503d609eda6803feb80240f6e')
+sha256sums=('a9df809f246a5fcf54b3595c168a1828d9eb2cb732dcb7ae390541625074e24a')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
