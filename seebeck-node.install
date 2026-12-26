@@ -1,0 +1,16 @@
+post_install() {
+  # pacman puts the settings aside when this package replaces another one of Seebeck.
+  if [ -e /etc/seebeck/node.toml.pacsave ]; then
+    echo ":: YOUR EARLIER SETTINGS ARE NOT IN USE. To take them back:"
+    echo "::   sudo mv /etc/seebeck/node.toml.pacsave /etc/seebeck/node.toml"
+    echo "::   sudo systemctl restart seebeck-node.service"
+    return
+  fi
+  echo ":: Seebeck Node installed."
+  echo ":: Run 'sudo seebeck-node setup' to configure bind address & check detected hardware,"
+  echo ":: then enable the service with: sudo systemctl enable --now seebeck-node.service"
+}
+
+post_upgrade() {
+  echo ":: If the service is running, restart it: sudo systemctl restart seebeck-node.service"
+}

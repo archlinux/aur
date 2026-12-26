@@ -1,0 +1,16 @@
+post_install() {
+  # pacman puts the settings aside when this package replaces another one of Seebeck.
+  if [ -e /etc/seebeck/monitor.toml.pacsave ]; then
+    echo ":: YOUR EARLIER SETTINGS ARE NOT IN USE. To take them back:"
+    echo "::   sudo mv /etc/seebeck/monitor.toml.pacsave /etc/seebeck/monitor.toml"
+    echo "::   sudo systemctl restart seebeck-monitor.service"
+    return
+  fi
+  echo ":: Seebeck Monitor installed."
+  echo ":: Run 'sudo seebeck setup' to create the initial admin account and add nodes,"
+  echo ":: then enable the service with: sudo systemctl enable --now seebeck-monitor.service"
+}
+
+post_upgrade() {
+  echo ":: If the service is running, restart it: sudo systemctl restart seebeck-monitor.service"
+}

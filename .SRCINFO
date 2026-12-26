@@ -1,0 +1,28 @@
+pkgbase = seebeck
+	pkgdesc = Agent-first, zero-Docker Linux hardware fleet monitor (stateless HTTP GET node + central monitor)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/jandrus/seebeck
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	options = !lto
+	source = seebeck-0.2.1.tar.gz::https://github.com/jandrus/seebeck/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 48f264c518984a6a91836317a11ec267585e372a51226b024f2c4581a1b223a1
+
+pkgname = seebeck-node
+	pkgdesc = Seebeck stateless, strictly read-only HTTP GET Linux hardware telemetry daemon
+	install = seebeck-node.install
+	depends = glibc
+	optdepends = nvidia-utils: NVIDIA GPU telemetry via runtime-loaded libnvidia-ml.so.1
+	optdepends = hwdata: PCI ID database for human-friendly AMD GPU names
+	backup = etc/seebeck/node.toml
+
+pkgname = seebeck-monitor
+	pkgdesc = Seebeck central hardware fleet monitor, embedded Web UI, Telegram and email alerts, CLI & MCP server
+	install = seebeck-monitor.install
+	depends = glibc
+	backup = etc/seebeck/monitor.toml
