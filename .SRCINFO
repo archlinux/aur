@@ -1,8 +1,8 @@
 pkgbase = donacord-installer
 	pkgdesc = Installer script for donacord - The most feature rich Discord/Fluxer/Spacebar TUI client.
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
-	url = https://github.com/sparklost/donacord
+	url = https://github.com/donacord/donacord
 	arch = any
 	license = LicenseRef-SparkLost
 	depends = curl
