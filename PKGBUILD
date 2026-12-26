@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqexec-bin
-pkgver=0.1.19
+pkgver=0.1.20
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqexec'
@@ -11,15 +11,15 @@ pkgdesc='uQ'\''s Windows app support: install and run .exe and .msi programs in 
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'wine' 'wine-mono' 'wine-gecko' 'bubblewrap' 'xdg-dbus-proxy' 'icoutils' 'glib2' 'kwindowsystem' 'libx11' 'libxcb' 'libxtst' 'xcb-util' 'xcb-util-image' 'xcb-util-wm' 'openssl' 'p11-kit' 'polkit' 'oysterav')
 optdepends=('umu-launcher: run apps and games on Proton (multilib)' 'qt6-wayland: run the window natively on Wayland' 'uq: Windows apps page in uQ Settings')
-provides=('uqexec=0.1.19')
+provides=('uqexec=0.1.20')
 conflicts=('uqexec' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqexec-0.1.19-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.19/uqexec-0.1.19-1-x86_64.pkg.tar.zst')
-noextract=('uqexec-0.1.19-1-x86_64.pkg.tar.zst')
-sha256sums=('eecd608d95209c8602dd9a564d04e7e1db4ee0534f5af3e39275fcbc913b7407')
+source=('uqexec-0.1.20-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.20/uqexec-0.1.20-1-x86_64.pkg.tar.zst')
+noextract=('uqexec-0.1.20-1-x86_64.pkg.tar.zst')
+sha256sums=('1689a9584be7b44c02b6d1896f6393270db011d6cde5b6c7942fdf642a9684f6')
 
 package() {
-    bsdtar -xpf "$srcdir/uqexec-0.1.19-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqexec-0.1.20-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqexec" ] || mv "$pkgdir/usr/share/licenses/uqexec" "$pkgdir/usr/share/licenses/uqexec-bin"
 }
