@@ -1,0 +1,20 @@
+pkgbase = isolait-git
+	pkgdesc = Rootless sandbox for AI coding agents, on bubblewrap (builds from git)
+	pkgver = r174.g39812e3
+	pkgrel = 1
+	url = https://github.com/H3mul/isolait
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go>=2:1.27.3
+	depends = bubblewrap>=0.8
+	optdepends = git: review and snapshots of what an agent changed
+	optdepends = systemd: resource limits for each session
+	provides = isolait
+	conflicts = isolait
+	options = !debug
+	source = isolait::git+https://github.com/H3mul/isolait.git#branch=main
+	sha256sums = SKIP
+
+pkgname = isolait-git
