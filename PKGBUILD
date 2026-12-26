@@ -6,7 +6,7 @@ url="https://www.openmodelica.org"
 _giturl="https://github.com/OpenModelica/OpenModelica.git"
 license=('OSMC-PL')
 arch=('x86_64')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'libglvnd' 'icu' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qwt' 'zip' 'unzip' 'python-lxml' 'hdf5' 'expat' 'minizip')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'libffi' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat')
 provides=('openmodelica-omc')
 makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust' 'qt6-tools')
 options=('!lto')
@@ -19,7 +19,16 @@ prepare() {
 
 build() {
   cd "OpenModelica-v${pkgver}"
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -DOM_USE_SYSTEM_LIBFFI=ON -DOM_USE_SYSTEM_QWT=ON -B build .
+  cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DOM_USE_CCACHE=OFF \
+    -DOM_USE_SYSTEM_LIBFFI=ON \
+    -DOM_USE_SYSTEM_ZLIB=ON \
+    -DOM_USE_SYSTEM_MINIZIP=ON \
+    -DOM_USE_SYSTEM_EXPAT=ON \
+    -DOM_USE_SYSTEM_QWT=ON \
+    -B build .
   cmake --build build
 }
 
