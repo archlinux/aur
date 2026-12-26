@@ -1,6 +1,6 @@
 # Maintainer: JC Olivares <juancri at gmail dot com>
 pkgname=cubeta
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Two-pane file browser for Amazon S3 and S3-compatible storage'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gtk4' 'libadwaita' 'glib2' 'pango' 'graphene' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'cmake' 'clang')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e39463a6a0daef53e67760603c55af9ca785fbecb090d9c3165816e6a08f6bbd')
+sha256sums=('cad95944ed88101ca7990c6d621c774cfbe4b35617945ff833c9857004f16254')
 
 prepare() {
   cd "$pkgname-$pkgver"
