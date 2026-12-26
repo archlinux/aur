@@ -3,7 +3,7 @@
 pkgname='plugdata-git'
 _name='plugdata'
 pkgdesc='Plugin wrapper around Pure Data with a new JUCE GUI, allowing patching in DAWs'
-pkgver=r10469.4b5c0a8
+pkgver=r11329.ea1b9cc
 pkgrel=1
 groups=('vst-plugins' 'lv2-plugins' 'vst3-plugins' 'pro-audio')
 depends=('freetype2' 'libx11' 'libxrandr' 'libxext' 'libxinerama' 'libxrender' 'libxcursor' 'libxi' 'alsa-lib' 'curl' 'jack' 'fontconfig' 'libxkbcommon' 'wayland' 'libdecor' 'freeglut' 'mesa' 'glfw-x11' 'glew' 'openssl')
@@ -50,7 +50,6 @@ package() {
 
     cd "${srcdir}/${_name}"
 
-    # Plugin formats (LV2/VST3 are directories; CLAP is flat files + resources.bin)
     mkdir -p "${pkgdir}/usr/lib/lv2/"
     find ./Plugins -name '*.lv2' -type d -exec cp -ar {} "${pkgdir}/usr/lib/lv2/" \;
     mkdir -p "${pkgdir}/usr/lib/vst3/"
@@ -58,24 +57,17 @@ package() {
     mkdir -p "${pkgdir}/usr/lib/clap/"
     cp -ar Plugins/CLAP/. "${pkgdir}/usr/lib/clap/"
 
-    # Standalone binary; keep it in /usr/lib so resources.bin sits beside it
     mkdir -p "${pkgdir}/usr/lib/${_name}/"
     cp -ar Plugins/Standalone/. "${pkgdir}/usr/lib/${_name}/"
 
-    # The standalone derives its directory from argv[0], so a bare `plugdata`
-    # found via PATH would look in $PWD. Exec it with an absolute path.
+    # Absolute argv[0], so plugdata finds resources.bin next to itself
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${_name}" <<EOF
 #!/bin/sh
 exec /usr/lib/${_name}/${_name} "\$@"
 EOF
 
-    # Each plugin format ships its own resources.bin (~21MB) that it looks up
-    # relative to itself. Install one canonical copy and symlink all others to
-    # avoid duplicating ~126MB across the six locations.
-    install -Dm644 "Plugins/Standalone/${_name}-resources.bin" \
-        "${pkgdir}/usr/share/${_name}/${_name}-resources.bin"
-    find "${pkgdir}" -name "${_name}-resources.bin" \
-        ! -path "${pkgdir}/usr/share/*" | while read -r f; do
-        ln -srf "${pkgdir}/usr/share/${_name}/${_name}-resources.bin" "$f"
-    done
+    # Share one resources.bin across all plugin formats
+    local _res="${pkgdir}/usr/lib/${_name}/${_name}-resources.bin"
+    find "${pkgdir}"/usr/lib/{lv2,vst3,clap} -name "${_name}-resources.bin" \
+        -exec ln -srf "${_res}" {} \;
 }

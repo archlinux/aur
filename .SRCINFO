@@ -1,6 +1,6 @@
 pkgbase = plugdata-git
 	pkgdesc = Plugin wrapper around Pure Data with a new JUCE GUI, allowing patching in DAWs
-	pkgver = r10469.4b5c0a8
+	pkgver = r11329.ea1b9cc
 	pkgrel = 1
 	url = https://github.com/plugdata-team/plugdata/
 	arch = x86_64
