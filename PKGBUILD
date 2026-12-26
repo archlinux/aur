@@ -3,7 +3,7 @@
 pkgname=easyshot-bin
 _pkgname=easyshot
 _repo=mah3uz/easyshot
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Screenshot, annotation and screen-recording app for Linux/Wayland (prebuilt)'
 install=easyshot.install
@@ -30,7 +30,7 @@ provides=('easyshot')
 conflicts=('easyshot')
 options=('!strip' '!debug')
 source=("https://github.com/$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('3f09b43fd0b229c8d0f862fb6107f9d21db4f3865516b68437fcf6105ddc5328')
+sha256sums=('7dfe82c338be0253fff9df645ce3fabce401d3e87365767197b660ea4584685c')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-unknown-linux-gnu"
