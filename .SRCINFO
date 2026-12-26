@@ -1,7 +1,7 @@
 pkgbase = apollo
 	pkgdesc = GameStream server for Moonlight. Alternative to Sunshine.
 	pkgver = 0.4.8
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/ClassicOldSong/Apollo
 	install = apollo.install
 	arch = x86_64
@@ -30,7 +30,9 @@ pkgbase = apollo
 	optdepends = intel-media-driver: Intel GPU encoding support
 	optdepends = libva-mesa-driver: AMD GPU encoding support
 	source = apollo::git+https://github.com/ClassicOldSong/Apollo.git#tag=v0.4.8
+	source = PR1628-openssl-4.0.patch
 	sha256sums = f20e3c3df32efd8bcbf31e74fc822cedf923abb5ac6b3aeace9594432959aa9f
+	sha256sums = 0b369e3874a1718cff7456060385c5ba136d09eb34a980cb62cb42339dee89c0
 
 pkgname = apollo
 	depends = boost-libs

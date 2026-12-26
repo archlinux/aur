@@ -9,7 +9,7 @@
 _pkgname="apollo"
 pkgname="$_pkgname"
 pkgver=0.4.8
-pkgrel=4
+pkgrel=5
 pkgdesc="GameStream server for Moonlight.  Alternative to Sunshine."
 url="https://github.com/ClassicOldSong/Apollo"
 license=('GPL-3.0-only')
@@ -61,8 +61,14 @@ fi
 install="$_pkgname.install"
 
 _pkgsrc="$_pkgname"
-source=("$_pkgsrc"::"git+$url.git#tag=v$pkgver")
-sha256sums=('f20e3c3df32efd8bcbf31e74fc822cedf923abb5ac6b3aeace9594432959aa9f')
+source=(
+  "$_pkgsrc"::"git+$url.git#tag=v$pkgver"
+  'PR1628-openssl-4.0.patch'
+)
+sha256sums=(
+  'f20e3c3df32efd8bcbf31e74fc822cedf923abb5ac6b3aeace9594432959aa9f'
+  '0b369e3874a1718cff7456060385c5ba136d09eb34a980cb62cb42339dee89c0'
+)
 
 prepare() {
   cd "$_pkgsrc"
@@ -101,6 +107,17 @@ find_package(Boost COMPONENTS filesystem locale log program_options)
 message(STATUS "Boost include dirs: \${Boost_INCLUDE_DIRS}")
 message(STATUS "Boost libraries: \${Boost_LIBRARIES}")
 END
+
+  local src
+  for src in "${source[@]}"; do
+    src="${src%%::*}"
+    src="${src##*/}"
+    src="${src%.zst}"
+    if [[ $src == *.patch ]]; then
+      printf '\nApplying patch: %s\n' "$src"
+      patch -f -Np1 -F100 -i "${srcdir:?}/$src"
+    fi
+  done
 }
 
 build() (
