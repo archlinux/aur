@@ -1,0 +1,19 @@
+pkgbase = python-motorbridge-smart-servo
+	pkgdesc = Python bindings for MotorBridge serial bus smart servos
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://github.com/motorbridge/motorbridge-smart-servo
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = maturin
+	makedepends = python-installer
+	depends = python
+	depends = glibc
+	depends = libgcc
+	source = python-motorbridge-smart-servo-0.0.4.tar.gz::https://github.com/motorbridge/motorbridge-smart-servo/archive/refs/tags/v0.0.4.tar.gz
+	source = MIT.txt::https://raw.githubusercontent.com/spdx/license-list-data/8ef412df51e71cd92dafdf837676973375627222/text/MIT.txt
+	sha256sums = 25268757cfd65020f71ac27818eab9906e744dc0dcb757aa8e9ee590fd474ce3
+	sha256sums = b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+pkgname = python-motorbridge-smart-servo
