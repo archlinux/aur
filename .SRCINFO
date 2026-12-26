@@ -1,6 +1,6 @@
 pkgbase = lynx-share-bin
 	pkgdesc = A lightweight DAW with the FL Studio workflow (prebuilt binaries)
-	pkgver = 0.1.35beta
+	pkgver = 0.1.35.1beta
 	pkgrel = 1
 	url = https://github.com/Ka1-S/LYNX
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = lynx-share-bin
 	conflicts = lynx-share
 	options = !strip
 	options = !debug
-	source = https://github.com/Ka1-S/LYNX/releases/download/v0.1.35-beta/LYNX-0.1.35-beta-linux-x86_64.tar.gz
-	sha256sums = 9e9d971693a911fd259b4bfa3a037cbff17be94d8034ab58b5a2bd4ed994190d
+	source = https://github.com/Ka1-S/LYNX/releases/download/v0.1.35.1-beta/LYNX-0.1.35.1-beta-linux-x86_64.tar.gz
+	sha256sums = 715610607cf63927a3b53a6f2e145728bda3fd55f41f9114dfbf2352d16f49b0
 
 pkgname = lynx-share-bin
