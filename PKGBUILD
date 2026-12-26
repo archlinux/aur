@@ -11,8 +11,8 @@ _pkgname=goatty
 # The release version. pkgver is the same, except that pacman doesn't allow
 # '-' in it, so a pre-release (0.4.4-rc.1) becomes 0.4.4rc.1, which pacman
 # sorts before 0.4.4.
-_ver=0.4.6-rc.2
-pkgver=0.4.6rc.2
+_ver=0.4.7
+pkgver=0.4.7
 pkgrel=1
 pkgdesc='GPU-rendered terminal with persistent sessions (pre-releases included)'
 arch=('x86_64')
@@ -36,7 +36,7 @@ conflicts=("$_pkgname")
 # Already stripped (the dist profile); the remote goattyds (static Linux, signed macOS) must stay as built.
 options=('!strip' '!debug')
 source=("https://github.com/goatty-dev/goatty/releases/download/v$_ver/$_pkgname-$_ver-x86_64-linux.tar.gz")
-sha256sums=('fffd1d96b4b525da3541909a804abeca2e11f2c80444ed9edff9cf098654a9b9')
+sha256sums=('e7d86b78c6ee451b8c3bc65f6e5a4c840c86e740eb3b96236ba47bcd9f2a8630')
 
 package() {
     cd "$_pkgname-$_ver-x86_64-linux"
