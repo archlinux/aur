@@ -14,7 +14,7 @@
 pkgname=unsloth-audio.cpp-rocm-git
 pkgver=v0.9.9.unsloth.2
 _commit='v0.9.9-unsloth.2'
-pkgrel=1
+pkgrel=2
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -29,7 +29,7 @@ license=('Apache-2.0')
 provides=('unsloth-audio.cpp')
 conflicts=('unsloth-audio.cpp')
 depends=(
-  'glibc' 'gcc-libs' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt'
+  'glibc' 'libgcc' 'libstdc++' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt'
   'espeak-ng'
 )
 makedepends=(
