@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=reelo-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/reelo'
@@ -11,15 +11,15 @@ pkgdesc='uQ'\''s media player: mpv'\''s engine in a Qt Quick window that follows
 license=('GPL-3.0-or-later')
 depends=('mpv' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
 optdepends=('yt-dlp: play video pages (YouTube and the like) from an address' 'qt6-wayland: run natively on Wayland' 'uq: Media player page in uQ Settings')
-provides=('reelo=0.4.0')
+provides=('reelo=0.5.0')
 conflicts=('reelo' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('reelo-0.4.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.4.0/reelo-0.4.0-1-x86_64.pkg.tar.zst')
-noextract=('reelo-0.4.0-1-x86_64.pkg.tar.zst')
-sha256sums=('e51b24568ae7b4941adb325637fd0060138341b70002d25f1539488344d77500')
+source=('reelo-0.5.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.5.0/reelo-0.5.0-1-x86_64.pkg.tar.zst')
+noextract=('reelo-0.5.0-1-x86_64.pkg.tar.zst')
+sha256sums=('d2184025b7edd7d23b0b386399e2807b1df2405d97ba22ad84e1c94ba1354e6c')
 
 package() {
-    bsdtar -xpf "$srcdir/reelo-0.4.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/reelo-0.5.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/reelo" ] || mv "$pkgdir/usr/share/licenses/reelo" "$pkgdir/usr/share/licenses/reelo-bin"
 }
