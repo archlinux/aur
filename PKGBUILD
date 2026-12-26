@@ -1,6 +1,6 @@
 # Maintainer: Monjaris <200353384+Monjaris@users.noreply.github.com>
 pkgname=low-level-tweaks-git
-pkgver=0.1.0.r2.g98b326c
+pkgver=0.1.0.r3.g7e2d9d6
 pkgrel=1
 pkgdesc='A staged, recoverable Qt application for Linux boot configuration'
 arch=('any')
@@ -26,13 +26,13 @@ pkgver() {
 package() {
   local app_dir="$pkgdir/usr/lib/low-level-tweaks"
   install -d "$app_dir" "$pkgdir/usr/bin"
-  cp -a "$srcdir/$pkgname/lltweaks" "$app_dir/"
-  install -m 644 "$srcdir/$pkgname/main.py" "$app_dir/main.py"
+  cp -a "$srcdir/$pkgname/src/lltweaks" "$app_dir/"
   install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
   cat > "$pkgdir/usr/bin/low-level-tweaks" <<'LAUNCHER'
 #!/bin/sh
-exec /usr/bin/python3 /usr/lib/low-level-tweaks/main.py "$@"
+export PYTHONPATH="/usr/lib/low-level-tweaks${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 -m lltweaks "$@"
 LAUNCHER
   chmod 755 "$pkgdir/usr/bin/low-level-tweaks"
 
