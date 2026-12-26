@@ -6,14 +6,14 @@
 _name="ttyper"
 pkgname="${_name}-git"
 pkgver=1.6.0.r15.ge218bad
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal-based typing test"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
 url="https://github.com/max-niederman/${_name}"
 license=("MIT")
 provides=("${_name}=${pkgver%%.r*}")
 conflicts=("${_name}")
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 
 _pkgsrc="${_name}"

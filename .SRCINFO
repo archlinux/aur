@@ -1,7 +1,7 @@
 pkgbase = ttyper-git
 	pkgdesc = Terminal-based typing test
 	pkgver = 1.6.0.r15.ge218bad
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/max-niederman/ttyper
 	arch = x86_64
 	arch = aarch64
@@ -10,8 +10,8 @@ pkgbase = ttyper-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = ttyper=1.6.0
 	conflicts = ttyper
 	source = ttyper::git+https://github.com/max-niederman/ttyper.git
