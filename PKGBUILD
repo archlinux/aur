@@ -1,15 +1,15 @@
 # Maintainer: Aaron Roque Fonseca <https://github.com/aaronroquefonseca>
 # TEMPLATE for AUR `linux-trackpad-driver-bin` (prebuilt stable binaries).
 #
-# DO NOT publish this file directly. Placeholders 0.1.7 / 1c46e22115a7c37e6f2798050fd5b6de179876990b6a80efa0d95662103b1cf8 /
-# 77ef24928cb0531b4ae252afbf01cda0056930423dd9e8975dfa1b36dcd417ef are filled by packaging/arch/render-aur.sh once tag vX.Y.Z
+# DO NOT publish this file directly. Placeholders 0.1.8 / ed2c12237c61e7a8b1f96b7f0ebb8349a87169cb08767e4abe129368860540e3 /
+# c23a480ce10590be87b3916ab32118cd5aad52f158bee9e628ab87a9db92098a are filled by packaging/arch/render-aur.sh once tag vX.Y.Z
 # exists and both per-arch release tarball digests are known. Each arch uses
 # its own release asset; publishing SKIP for immutable release archives is
 # forbidden. See packaging/arch/README.md for the contract.
 
 pkgname=linux-trackpad-driver-bin
-pkgver=0.1.7
-pkgrel=2
+pkgver=0.1.8
+pkgrel=1
 pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2 — prebuilt binary"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
@@ -23,8 +23,8 @@ backup=('etc/linux-trackpad-driver/config.toml')
 install=ltd.install
 source_x86_64=("https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v$pkgver/linux-trackpad-driver-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v$pkgver/linux-trackpad-driver-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1c46e22115a7c37e6f2798050fd5b6de179876990b6a80efa0d95662103b1cf8')
-sha256sums_aarch64=('77ef24928cb0531b4ae252afbf01cda0056930423dd9e8975dfa1b36dcd417ef')
+sha256sums_x86_64=('ed2c12237c61e7a8b1f96b7f0ebb8349a87169cb08767e4abe129368860540e3')
+sha256sums_aarch64=('c23a480ce10590be87b3916ab32118cd5aad52f158bee9e628ab87a9db92098a')
 
 package() {
   cd "linux-trackpad-driver-v${pkgver}-${CARCH}-unknown-linux-gnu"

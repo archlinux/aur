@@ -22,6 +22,14 @@ EOF
   if [ -f /etc/linux-trackpad-driver/config.toml.pacsave ]; then
     echo "Variant switch parked previous config at /etc/linux-trackpad-driver/config.toml.pacsave; restore with: sudo cp /etc/linux-trackpad-driver/config.toml.pacsave /etc/linux-trackpad-driver/config.toml && sudo systemctl restart linux-trackpad-driver.service"
   fi
+  for file in systemd/system/linux-trackpad-driver.service \
+    systemd/system/linux-trackpad-driver-reconnect@.service \
+    systemd/system/linux-trackpad-driver-resume.service \
+    udev/rules.d/99-linux-trackpad-driver.rules; do
+    if [ -f "/etc/$file" ]; then
+      echo "Warning: /etc/$file is used instead of the one in this package. 'ltd doctor' shows how to remove it."
+    fi
+  done
 }
 
 post_upgrade() {
