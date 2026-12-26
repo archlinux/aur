@@ -2,7 +2,7 @@
 # Maintainer: alcxyz <alcxyz@users.noreply.github.com>
 
 pkgname='grove-tui-bin'
-pkgver=0.10.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Terminal UI for monitoring git forge repositories'
 url='https://github.com/alcxyz/grove'
@@ -12,10 +12,10 @@ provides=('grove')
 conflicts=('grove')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/alcxyz/grove/releases/download/v${pkgver}/grove_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8f6e852b177d87642b0cd861fccaefa340ad4c1919ae161a5cc2a8710d3c9419')
+sha256sums_aarch64=('7c7910b7f9ab83ce77cb1994737f9047893b35ebf2b1493988bfe442047bd7a6')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/alcxyz/grove/releases/download/v${pkgver}/grove_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('b6d8962c85d5bfeefabb8003ea4ad4c2c86ba63c12ffd5b141da04cfcfff29ec')
+sha256sums_x86_64=('2725abf996d7a241d9a06998d600ada6611c5611e155eb7280eb81e68947476b')
 
 package() {
   install -Dm755 "./grove" "${pkgdir}/usr/bin/grove"
