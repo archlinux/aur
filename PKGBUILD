@@ -6,7 +6,7 @@ pkgbase="${_pkgname}"
 pkgname=("${_pkgname}"
          "${_pkgname}-qt5")
 pkgver=6.7.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Highly customizable binary Window Decoration, Application Style and Global Theme plugin for recent versions of the KDE Plasma desktop.'
 arch=(x86_64)
 url="https://github.com/paulmcauley/klassy"
@@ -15,7 +15,6 @@ replaces=(classik)
 depends=(breeze-icons
          hicolor-icon-theme
          frameworkintegration
-         gcc-libs
          glibc
          kcmutils
          kcolorscheme
@@ -27,6 +26,7 @@ depends=(breeze-icons
          kiconthemes
          kwidgetsaddons
          kwindowsystem
+         libstdc++
          qt6-base
          qt6-declarative
          qt6-svg
@@ -61,7 +61,6 @@ package_klassy() {
 package_klassy-qt5() {
   depends=("${_pkgname}"
            breeze-icons
-           gcc-libs
            glibc
            frameworkintegration5
            kconfig5
@@ -69,6 +68,7 @@ package_klassy-qt5() {
            kguiaddons5
            kiconthemes5
            kwindowsystem5
+           libstdc++
            qt5-base
            qt5-declarative
            qt5-svg)
