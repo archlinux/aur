@@ -3,7 +3,7 @@
 _name=pytnl
 pkgbase=python-$_name
 pkgname=($pkgbase $pkgbase-cuda)
-pkgver=0.0.13
+pkgver=0.0.14
 pkgrel=1
 pkgdesc="Python bindings for the Template Numerical Library"
 arch=(x86_64)
@@ -36,7 +36,7 @@ checkdepends=(
   python-numpy
 )
 source=($url/-/archive/$pkgver/$_name-$pkgver.tar.gz)
-b2sums=('d8bf3db3bb708524eb2f52c7593e24431615c7899a81bf4abbe6e96844757dd4b06f8bd4709f3a842d5ea9578ab8eee5a97db7db1349d5ca4af40842f49fb0bf')
+b2sums=('410ac6b9de06993a5511b5d405d0e30e59a27e8d946b92cb35ff4ad77b140c27be339fae3cd3dddd9562031de6abddd3f5c256d553f28b846be63d738f2453ed')
 
 _pick() {
   local p="$1" f d; shift
