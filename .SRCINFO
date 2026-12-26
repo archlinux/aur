@@ -1,6 +1,6 @@
 pkgbase = maa-assistant-arknights
 	pkgver = 6.23.5
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/MaaAssistantArknights/MaaAssistantArknights
 	install = maa-assistant-arknights.install
 	arch = x86_64
@@ -11,8 +11,15 @@ pkgbase = maa-assistant-arknights
 	makedepends = cmake
 	makedepends = nlohmann-json
 	makedepends = cuda
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = opencv
 	depends = onnxruntime
+	depends = zlib
+	optdepends = android-tools: connect to Android devices with adb
+	optdepends = python: use the Python bindings
+	optdepends = python-requests: run the bundled Python sample
 	source = git+https://github.com/MaaAssistantArknights/MaaAssistantArknights.git#tag=v6.23.5
 	source = git+https://github.com/MaaXYZ/MaaUtils.git
 	source = FastDeploy-e11935e4595360e7038573db1a7ab08dd0e096ec.tar.gz::https://github.com/MaaXYZ/FastDeploy/archive/e11935e4595360e7038573db1a7ab08dd0e096ec.tar.gz
@@ -25,8 +32,12 @@ pkgname = maa-assistant-arknights
 
 pkgname = maa-assistant-arknights-cuda
 	pkgdesc = An Arknights assistant (with CUDA)
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = opencv
 	depends = onnxruntime
+	depends = zlib
 	depends = cuda
 	provides = maa-assistant-arknights
 	conflicts = maa-assistant-arknights
