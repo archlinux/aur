@@ -6,16 +6,18 @@ _gmmver=22.5.0
 _gmmsover=12
 _igcver=1.0.17537.24
 _lzver="1.5.$(sed -E 's/([0-9]+\.){2}//' <<< "$pkgver")"
-pkgrel=1
+pkgrel=2
 pkgdesc='Intel Graphics Compute Runtime for oneAPI Level Zero and OpenCL Driver (legacy platforms; pre-compiled binaries)'
 arch=('x86_64')
 url='https://github.com/intel/compute-runtime/'
 license=('MIT')
 depends=(
-    'gcc-libs'
     'glibc'
-    "intel-graphics-compiler-legacy-bin=${_igcver}")
+    "intel-graphics-compiler-legacy-bin=${_igcver}"
+    'libgcc'
+    'libstdc++')
 optdepends=(
+    'igsc-legacy: for discrete GPU firmware enumeration through Level Zero' # libigsc.so.0
     'libdrm: for cl_intel_va_api_media_sharing'
     'libva: for cl_intel_va_api_media_sharing')
 provides=(
