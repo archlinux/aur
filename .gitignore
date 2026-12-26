@@ -5,6 +5,9 @@
 src/
 pkg/
 
+# Sources makepkg caches in the repo root
+vlang-weekly-bin
+
 # Editor files
 *.swp
 *.swo
