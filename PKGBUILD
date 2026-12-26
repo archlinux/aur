@@ -1,8 +1,8 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=easytier-nightly-bin
-pkgver=2.7.2.r20261224.08f0c3f
-pkgrel=2
+pkgver=2.7.2.r20261225.d2b7731
+pkgrel=1
 pkgdesc="Mesh VPN with WireGuard support (nightly, prebuilt core/cli/web)"
 arch=('x86_64' 'aarch64' 'riscv64' 'loong64')
 url="https://github.com/EasyTier/EasyTier"
