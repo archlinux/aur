@@ -15,6 +15,6 @@ pkgbase = dxirc-fox
 	conflicts = dxirc
 	conflicts = dxirc-qt
 	source = http://downloads.sourceforge.net/sourceforge/dxirc/dxirc-1.51.0.tar.gz
-	md5sums = makepkg --printsrcinfo > .SRCINFO
+	md5sums = fc71329e05b83af8f27a77b28996a15d
 
 pkgname = dxirc-fox

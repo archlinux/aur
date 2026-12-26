@@ -11,7 +11,7 @@ depends=('fox' 'lua' 'openssl' 'dbus')
 makedepends=('cmake' 'ninja')
 conflicts=('dxirc' 'dxirc-qt')
 source=(http://downloads.sourceforge.net/sourceforge/dxirc/dxirc-$pkgver.tar.gz)
-md5sums=('makepkg --printsrcinfo > .SRCINFO')
+md5sums=('fc71329e05b83af8f27a77b28996a15d')
 
 build() {
   cmake -S dxirc-$pkgver -B build -G Ninja -DBUILD_QT=FALSE -DCMAKE_INSTALL_PREFIX='/usr'
