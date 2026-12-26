@@ -4,12 +4,12 @@
 
 pkgname=bochs
 pkgver=3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="A portable x86 PC emulation software package, including GUI debugger"
 arch=('x86_64' 'pentium4' 'i686' 'i486')
 url="http://bochs.sourceforge.net/"
 license=('LGPL')
-depends=('gcc-libs' 'libxrandr' 'libxpm' 'gtk2')
+depends=('libgcc' 'libstdc++' 'libxrandr' 'libxpm' 'gtk2')
 source=("https://downloads.sourceforge.net/sourceforge/$pkgname/$pkgname-$pkgver.tar.gz")
 sha256sums=('14aaf78dbe1337987923fffc4e7a962ae56abcf9a87474ace39e593f9f84ee84')
 

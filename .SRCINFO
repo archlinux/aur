@@ -1,14 +1,15 @@
 pkgbase = bochs
 	pkgdesc = A portable x86 PC emulation software package, including GUI debugger
 	pkgver = 3.1
-	pkgrel = 2
+	pkgrel = 3
 	url = http://bochs.sourceforge.net/
 	arch = x86_64
 	arch = pentium4
 	arch = i686
 	arch = i486
 	license = LGPL
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libxrandr
 	depends = libxpm
 	depends = gtk2
