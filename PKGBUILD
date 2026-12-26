@@ -10,7 +10,7 @@ _name=naiveproxy
 pkgname=${_name}-bin
 
 pkgver=154.0.8037.49_5
-pkgrel=1
+pkgrel=2
 _pkgver=${pkgver//_/-}
 
 pkgdesc="A Proxy using Chrome's network stack to camouflage traffic with strong censorship resistence and low detectablility."
@@ -19,7 +19,7 @@ license=('BSD-3-Clause')
 
 provides=("${_name}")
 conflicts=("${_name}")
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 options=('!strip' '!debug') # don't modify prebuilt binaries
 
 # source array template
