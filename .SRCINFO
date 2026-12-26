@@ -9,8 +9,8 @@ pkgbase = foreman-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = foreman=1.6.3.r0.g8728d59
 	conflicts = foreman
 	options = !lto
