@@ -5,29 +5,30 @@ pkgname=dissent-bin
 _pkgname="${pkgname%-bin}"
 _fqpn=so.libdb.${_pkgname}
 pkgver=0.0.50
-pkgrel=2
+pkgrel=3
 pkgdesc='Discord client written in go and gtk4 (binary version)'
 arch=(x86_64 aarch64)
 url='https://github.com/diamondburned/dissent'
 license=('GPL-3.0-only')
 depends=(
-  cairo
-  gcc-libs
-  gdk-pixbuf2
-  glib2
-  glibc
-  gobject-introspection
-  graphene
-  gtk4
-  gtksourceview5
-  harfbuzz
+  cairo          # libcairo.so.2, libcairo-gobject.so.2
+  gdk-pixbuf2    # libgdk_pixbuf-2.0.so.0
+  glib2          # libgio-2.0.so.0, libglib-2.0.so.0, libgobject-2.0.so.0, libgmodule-2.0.so.0
+  glibc          # libc.so.6, libpthread.so.0, libresolv.so.2
+  graphene       # libgraphene-1.0.so.0
+  gtk4           # libgtk-4.so.1
+  gtksourceview5 # libgtksourceview-5.so.0
+  harfbuzz       # libharfbuzz.so.0
   hicolor-icon-theme
-  libadwaita
-  libgirepository
-  libspelling
-  pango
-  vulkan-icd-loader
-  webkitgtk-6.0
+  libadwaita        # libadwaita-1.so.0
+  libgcc            # libgcc_s.so.1
+  libgirepository   # libgirepository-1.0.so.1
+  libsoup3          # libsoup-3.0.so.0
+  libspelling       # libspelling-1.so.2
+  pango             # libpango-1.0.so.0, libpangocairo-1.0.so.0
+  pcre2             # libpcre2-8.so.0
+  vulkan-icd-loader # libvulkan.so.1
+  webkitgtk-6.0     # libjavascriptcoregtk-6.0.so.1, libwebkitgtk-6.0.so.4
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
