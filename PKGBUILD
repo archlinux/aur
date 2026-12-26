@@ -2,7 +2,7 @@ pkgname=magika
 
 _gitver=tag=cli/v2.0.0-rc.1
 pkgver=2.0.0rc.1
-pkgrel=1
+pkgrel=2
 
 pkgdesc='Fast and accurate AI powered file content types detection'
 url="https://github.com/google/$pkgname"
@@ -31,7 +31,7 @@ pkgver() {
 build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	cargo build --frozen --release --all-features --manifest-path "$pkgname/rust/cli/Cargo.toml"
+	cargo build --frozen --release --manifest-path "$pkgname/rust/cli/Cargo.toml"
 }
 
 package() {
