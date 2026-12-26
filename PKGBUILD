@@ -6,7 +6,7 @@
 # makepkg supplies srcdir/pkgdir and consumes the metadata checked in below.
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=agent-glovebox
-pkgver=0.126.0
+pkgver=0.127.0
 pkgrel=1
 pkgdesc='Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding'
 arch=('x86_64')
@@ -17,16 +17,13 @@ license=('Apache-2.0')
 options=('!strip' '!debug')
 install=agent-glovebox.install
 
+# makepkg unpacks the archive into srcdir as the user, so its links get the usual mode there. nFPM
+# stores them with mode 0, which fakeroot would keep.
 package() {
-  bsdtar -xpf "$srcdir/$pkgname-$pkgver"-*-"$CARCH.pkg.tar.zst" -C "$pkgdir" \
-    --exclude .PKGINFO --exclude .MTREE --exclude .BUILDINFO --exclude .INSTALL
-  # nFPM stores each symlink with mode 0, and fakeroot keeps that mode for the extracted link.
-  # pacman -Qkk then reports a permissions mismatch on it. A new link takes the usual mode.
-  find "$pkgdir" -type l -exec sh -c 'for l; do ln -sfn -- "$(readlink -- "$l")" "$l"; done' sh {} +
+  cp --archive "$srcdir"/{etc,usr} "$pkgdir"
 }
-source=("$url/releases/download/v$pkgver/agent-glovebox-0.126.0-1-x86_64.pkg.tar.zst")
-sha256sums=('93ed9b51893b97c6c4f878e2982118f080ddf2617b5c0a39d1cf4b4db4287a90')
-noextract=('agent-glovebox-0.126.0-1-x86_64.pkg.tar.zst')
+source=("$url/releases/download/v$pkgver/agent-glovebox-0.127.0-1-x86_64.pkg.tar.zst")
+sha256sums=('624bc800c3d366899affa330d4ea4cdba8c93a8d67fa99f18a22853797b94bbb')
 depends=('bash>=5'
 'systemd'
 'git'
