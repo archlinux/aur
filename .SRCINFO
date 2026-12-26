@@ -1,6 +1,6 @@
 pkgbase = trackr-bin
 	pkgdesc = Self-hosted GTK4 news reader for the subjects you follow (prebuilt)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/kristyancarvalho/trackr
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = trackr-bin
 	depends = graphene
 	depends = hicolor-icon-theme
 	optdepends = trackr-server: run the server on this computer
-	provides = trackr=0.5.0
+	provides = trackr=0.5.1
 	conflicts = trackr
 	options = !debug
 	options = !strip
-	source = https://github.com/kristyancarvalho/trackr/releases/download/v0.5.0/trackr-0.5.0-x86_64.tar.gz
-	sha256sums = 9f1c4c47fbdd78c1370abd770a415f91258421d6d3358b52248e0b8c3cd9cb4d
+	source = https://github.com/kristyancarvalho/trackr/releases/download/v0.5.1/trackr-0.5.1-x86_64.tar.gz
+	sha256sums = b7d92a4445f28bfe07940330b75645ea666c25db77bce283bd7b0d877c458c2e
 
 pkgname = trackr-bin

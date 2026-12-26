@@ -1,5 +1,5 @@
 pkgname=trackr-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Self-hosted GTK4 news reader for the subjects you follow (prebuilt)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=("trackr=$pkgver")
 conflicts=('trackr')
 options=('!debug' '!strip')
 source=("$url/releases/download/v$pkgver/trackr-$pkgver-x86_64.tar.gz")
-sha256sums=('9f1c4c47fbdd78c1370abd770a415f91258421d6d3358b52248e0b8c3cd9cb4d')
+sha256sums=('b7d92a4445f28bfe07940330b75645ea666c25db77bce283bd7b0d877c458c2e')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/usr" "$pkgdir/"
