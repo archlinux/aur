@@ -1,6 +1,6 @@
 pkgbase = conflux-rust-bin
 	pkgdesc = Rust implementation of the Conflux blockchain protocol
-	pkgver = 3.2.0
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/Conflux-Chain/conflux-rust
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = conflux-rust-bin
 	provides = conflux-rust
 	conflicts = conflux-rust
 	options = !debug
-	source = conflux-rust-bin-3.2.0-LICENSE::https://raw.githubusercontent.com/Conflux-Chain/conflux-rust/v3.2.0/LICENSE
+	source = conflux-rust-bin-3.3.0-LICENSE::https://raw.githubusercontent.com/Conflux-Chain/conflux-rust/v3.3.0/LICENSE
 	sha256sums = 928137f2380ba70c58a144bae385a66397c9fcf4a21db60825b908a99720ed0a
-	source_x86_64 = conflux-rust-bin-3.2.0-x86_64.tar.gz::https://github.com/Conflux-Chain/conflux-rust/releases/download/v3.2.0/conflux-v3.2.0-linux-x86_64-glibc2.27.tar.gz
-	sha256sums_x86_64 = c8dab7154bcd330018d3adc245848c484652ee5800aa33b3e9e96481c19d5e03
-	source_aarch64 = conflux-rust-bin-3.2.0-aarch64.tar.gz::https://github.com/Conflux-Chain/conflux-rust/releases/download/v3.2.0/conflux-v3.2.0-linux-aarch64-glibc2.27.tar.gz
-	sha256sums_aarch64 = 6a59f796e6c77125d9d7d89f46514ab6f12e48ecc6e4b683921c82c195c37869
+	source_x86_64 = conflux-rust-bin-3.3.0-x86_64.tar.gz::https://github.com/Conflux-Chain/conflux-rust/releases/download/v3.3.0/conflux-v3.3.0-linux-x86_64-glibc2.27.tar.gz
+	sha256sums_x86_64 = fa92c7e230cbfaa60e48eaf9ec4467bcc7dd274818d14ac07eb880daa97757ea
+	source_aarch64 = conflux-rust-bin-3.3.0-aarch64.tar.gz::https://github.com/Conflux-Chain/conflux-rust/releases/download/v3.3.0/conflux-v3.3.0-linux-aarch64-glibc2.27.tar.gz
+	sha256sums_aarch64 = 9061d729446d6642997baa291968d6156d22f660d2a8f7eaf7ce54f69e39cabe
 
 pkgname = conflux-rust-bin
