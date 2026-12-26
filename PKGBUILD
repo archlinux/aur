@@ -1,6 +1,6 @@
 # Maintainer: prietus <prietus@live.com>
 pkgname=aurgus-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="AUR helper that audits PKGBUILDs before building them (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -9,14 +9,15 @@ license=('GPL-3.0-or-later')
 depends=('pacman' 'git' 'coreutils')
 optdepends=('sudo: privilege elevation'
             'doas: privilege elevation'
-            'gnupg: import PGP keys needed to verify sources')
+            'gnupg: import PGP keys needed to verify sources'
+            'bubblewrap: build packages in a sandbox')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 _name="${pkgname%-bin}-$pkgver"
 source_x86_64=("$url/releases/download/v$pkgver/$_name-x86_64-linux.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_name-aarch64-linux.tar.gz")
-sha256sums_x86_64=('891e83b1637f8477d159d8aa546218cfe3be72a0672ce7e12531e7a5d7bb203f')
-sha256sums_aarch64=('acc8e971b8512aa8e4dfee3182d8bebb56ea62179b9f57d5b448b8837648017c')
+sha256sums_x86_64=('905d6db08de39944d437620053ed78a70e16b67800273ad910922eb991a7d761')
+sha256sums_aarch64=('77349a141ba30ecf487a15210127999486935d476586236945bdcc492a5d8bb9')
 
 package() {
   cd "$_name-$CARCH-linux"
