@@ -1,24 +1,23 @@
 # Contributor: Mr.Smith1974 < ... >
 # Maintainer: Jonathan Hilger <joni dot hilger at yahoo dot de>
 pkgname=vpinball-git
-pkgver=r11696.342374d
+pkgver=r12092.e1e5aea
 pkgrel=1
 pkgdesc="An open source pinball table editor and simulator - BGFX standalone version built with dependencies as defined by the developers"
 arch=('x86_64')
 url="https://github.com/vpinball/vpinball"
 license=('GPL-3.0-or-later' 'LicenseRef-MAME')
-depends=('python' 'glibc' 'gcc-libs' 'python-lxml' 'python-pillow' 'libxkbcommon' 'libx11' 'nasm' 'wayland' 'systemd-libs' 'mesa' 'zlib-ng' 'alsa-lib' 'zenity')
+depends=('python' 'glibc' 'libasan' 'libatomic'  'libgfortran' 'libgcc' 'libgomp' 'liblsan' 'libobjc' 'libquadmath' 'libstdc++' 'libtsan' 'libubsan' 'python-lxml' 'python-pillow' 'libxkbcommon' 'libx11' 'nasm' 'wayland' 'systemd-libs' 'mesa' 'zlib-ng' 'alsa-lib' 'zenity')
 makedepends=('unzip' 'cmake' 'git' 'curl' 'imagemagick')
 provides=('vpinball' 'vpinball-git')
 conflicts=('vpinball')
 source=("${pkgname}::git+https://github.com/vpinball/vpinball.git"
 	"vpinball.desktop"
-	"visualpinball_screen1.jpg"
-	"vpinball-launcher.sh")
+	"visualpinball_screen1.jpg")
 sha256sums=('SKIP'
-            '1fd5a1252bf2932416ec4d2b68f6a4060c87e996a3dfccaacf59b1b3326b5590'
-            'ca5d4a89d1a137eba199ebd91463d3df7fe90fd47ff41c73d6f456d879ab5011'
-            '3741acd5c8b82673fd287bb8a14ad4784a7312bcbc6351c7fbb737d0500ec299')
+            'ad54c4f52a722c7e444321cbabbde7f41ab4e71b1e8ce3857ff0e95dab5a85f8'
+            'ca5d4a89d1a137eba199ebd91463d3df7fe90fd47ff41c73d6f456d879ab5011')
+            
 # Will not build with lto!!
 options=('!lto')
 
@@ -51,7 +50,6 @@ package() {
   magick "${pkgdir}/opt/vpinball/assets/vpinball.webp" "${pkgdir}/opt/vpinball/assets/vpinball.png"
   #
   ln -s "/opt/vpinball/VPinballX_BGFX" 				"${pkgdir}/usr/bin/VPinballX_BGFX"
-  install -Dm 755 "${srcdir}/vpinball-launcher.sh"		"${pkgdir}/opt/vpinball/vpinball-launcher.sh"
   install -Dm 644 "${pkgdir}/opt/vpinball/assets/vpinball.png"  "${pkgdir}/usr/share/icons/hicolor/128x128/apps/vpinball.png"
   install -Dm 644 "${srcdir}/vpinball.desktop"			"${pkgdir}/usr/share/applications/vpinball.desktop"
   install -Dm 644 "${srcdir}/visualpinball_screen1.jpg"		"${pkgdir}/usr/share/pixmaps/visualpinball_screen1.jpg"

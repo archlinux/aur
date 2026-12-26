@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=vpinball
-Keywords=game;
+Keywords=game;pinball
 Icon=vpinball
-Exec=/opt/vpinball/vpinball-launcher.sh
+Exec=/opt/vpinball/VPinballX_BGFX
 Terminal=true
 StartupNotify=true
 Categories=Game;
