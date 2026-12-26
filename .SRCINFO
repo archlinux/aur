@@ -1,6 +1,6 @@
 pkgbase = ladybird-nightly-bin
 	pkgdesc = Truly independent web browser, prebuilt from the latest master
-	pkgver = r104730.ddcd79ec4e
+	pkgver = r105116.f6f051e581
 	pkgrel = 1
 	url = https://ladybird.org
 	arch = x86_64
@@ -21,10 +21,10 @@ pkgbase = ladybird-nightly-bin
 	provides = ladybird
 	conflicts = ladybird
 	conflicts = ladybird-nightly-git
-	noextract = ladybird-nightly-r104730.ddcd79ec4e-x86_64.pkg.tar.zst
+	noextract = ladybird-nightly-r105116.f6f051e581-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = ladybird-nightly-r104730.ddcd79ec4e-x86_64.pkg.tar.zst::https://github.com/rodneyosodo/PKGBUILDs/releases/download/ladybird-nightly-r104730.ddcd79ec4e/ladybird-nightly-r104730.ddcd79ec4e-x86_64.pkg.tar.zst
-	sha256sums = fc506b22ce2546d251bdee90978da65b5f2a2a4147c8bd3fd07f4ab7309735d2
+	source = ladybird-nightly-r105116.f6f051e581-x86_64.pkg.tar.zst::https://github.com/rodneyosodo/PKGBUILDs/releases/download/ladybird-nightly-r105116.f6f051e581/ladybird-nightly-r105116.f6f051e581-x86_64.pkg.tar.zst
+	sha256sums = 9d94a70f6729860cd5ba900f2fd4efd20584b77b0d4880cc8671604d01b77174
 
 pkgname = ladybird-nightly-bin
