@@ -1,6 +1,6 @@
 # Maintainer: NetExperts <support@netexperts.com.au>
 pkgname=netexperts-support-bin
-pkgver=1.5.4.2
+pkgver=1.5.6
 pkgrel=1
 pkgdesc="NetExperts Remote Support with automatic relay fallback and staff access enabled by default"
 arch=('x86_64')
@@ -8,40 +8,20 @@ url="https://netexperts.com.au/source-code.html"
 license=('AGPL-3.0-only')
 depends=('gtk3' 'libxcb' 'xdg-utils' 'xdotool' 'libxfixes' 'alsa-lib'
          'libva' 'libpulse' 'gst-plugins-base-libs' 'libayatana-appindicator'
-         'sudo' 'polkit' 'ttf-dejavu')
+         'sudo' 'libxkbcommon-x11' 'libdrm' 'mesa' 'wayland' 'polkit' 'ttf-dejavu')
 optdepends=('xdg-desktop-portal: Wayland screen capture'
             'gst-plugin-pipewire: Wayland screen capture')
 provides=('netexperts-support')
 conflicts=('netexperts-support' 'rustdesk' 'rustdesk-bin')
 options=('!strip' '!debug')
 install=netexperts-support.install
-source=("https://netexperts.com.au/opensource/netexperts-support-${pkgver}-x86_64-linux.tar.gz"
-        "https://netexperts.com.au/opensource/NetExpertsSupport-${pkgver}-linux-source.tar.gz"
-        'netexpertssupport.service')
-noextract=("NetExpertsSupport-${pkgver}-linux-source.tar.gz")
-sha256sums=('1c1a65d3b775634c6cb77a55b2c61b18b0adb9a3d35ca75f906c750fb40a04b1' '1b314f56eaeabe40cea25abeca38c050139cdc9a6ed583b661cb7c8bf7e9829e' '9e78d6f83f918235d9004cc7adabf0b13bacaed0151a2e328cdc37d2d11cb3f3')
+source=("https://netexperts.com.au/opensource/netexperts-support-advanced_${pkgver}-1_amd64.deb")
+noextract=("netexperts-support-advanced_${pkgver}-1_amd64.deb")
+sha256sums=('6a1f5744fcdec68525a98aae2cef69fa11a293d5bba527a7c42d35c37d692d20')
 
 package() {
-    install -dm755 "${pkgdir}/usr/lib/netexperts-support"
-    cp -a "${srcdir}/bundle/"* "${pkgdir}/usr/lib/netexperts-support/"
-    install -dm755 "${pkgdir}/usr/bin"
-    ln -s /usr/lib/netexperts-support/rustdesk "${pkgdir}/usr/bin/netexperts-support"
-    install -Dm644 "${srcdir}/netexpertssupport.service" \
-        "${pkgdir}/usr/lib/systemd/system/netexpertssupport.service"
-    install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/netexperts-support.desktop" <<EOF
-[Desktop Entry]
-Name=NetExperts Support
-Comment=NetExperts Remote Support
-Exec=/usr/bin/netexperts-support
-Icon=netexperts-support
-Terminal=false
-Type=Application
-Categories=Network;RemoteAccess;
-StartupNotify=true
-EOF
-    install -Dm644 "${srcdir}/bundle/data/flutter_assets/assets/icon.svg" \
-        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/netexperts-support.svg"
-    install -dm700 "${pkgdir}/source/netexperts-support/${pkgver}"
-    install -m600 "${srcdir}/NetExpertsSupport-${pkgver}-linux-source.tar.gz" \
-        "${pkgdir}/source/netexperts-support/${pkgver}/"
+    local deb="netexperts-support-advanced_${pkgver}-1_amd64.deb"
+    bsdtar -xOf "$srcdir/$deb" 'data.tar.*' | bsdtar -xp -C "$pkgdir" -f -
+    test -f "$pkgdir/usr/lib/netexperts-support/libdrmtap.so.0" || return 1
+    test -s "$pkgdir/source/netexperts-support-advanced/$pkgver/NetExpertsSupport-${pkgver}-linux-source.tar.gz" || return 1
 }
