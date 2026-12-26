@@ -1,7 +1,7 @@
 pkgbase = chilen-git
 	pkgdesc = Fully offline, blazingly fast music player for your library
 	pkgver = r738.6d6670a
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Chilen-dev/chilen
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -13,8 +13,8 @@ pkgbase = chilen-git
 	depends = alsa-lib
 	depends = glibc
 	depends = libgcc
-	provides = chilen-git=r738.6d6670a
-	conflicts = chilen-git
+	provides = chilen
+	conflicts = chilen
 	source = git+https://github.com/Chilen-dev/chilen.git
 	b2sums = SKIP
 
