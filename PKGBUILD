@@ -16,11 +16,11 @@ depends=('glib2>=2.64.6'
          )
 _upstream_version=0.66.0
 _commit=df909afc8
-_gdrive_id=1ziOCDYiq6AGfIXjSvVkwYTIII3kROo9j
+_gdrive_id=1DmxZCfhzAGf7UNwWOZ2w5YwhDU0F5RhO
 source=("crown-${_upstream_version}-master-${_commit}-linux-x64.tar.gz::https://drive.usercontent.google.com/download?id=${_gdrive_id}&export=download&confirm=t"
         "crown.sh"
         )
-sha256sums=('d756d989c02b8562d7dbd88b95bbe4b592f47c26e2f986d6edec6e60eb1c37d2'
+sha256sums=('fe5b0c0adc4b3fc8dac4439f86cb26825814b30e8f756647a2efae66441e0ca8'
             '514892dfc9ccfb0d83c847d459642186f532a527af9f46bdb1402218820f7062')
 options=('!strip')
 
