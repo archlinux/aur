@@ -7,7 +7,7 @@
 pkgname=qgpgme-qt5
 _pkgbase=gpgme
 pkgver=2.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt5 bindings for GPGme"
 arch=('x86_64' 'i686' 'pentium4')
 url='https://gnupg.org/software/gpgme/index.html'
@@ -20,7 +20,7 @@ makedepends=(cmake
 # via archlinux32's own official repo for both, just wasn't declared.
 makedepends_i686=(icu76)
 makedepends_pentium4=(icu76)
-depends=(gcc-libs
+depends=(libgcc libstdc++
          glibc
          gpgmepp
          qt5-base)
