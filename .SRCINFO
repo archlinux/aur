@@ -1,0 +1,26 @@
+pkgbase = python-lief-bin
+	pkgdesc = Library to instrument executable formats (Python bindings, prebuilt)
+	pkgver = 0.17.6
+	pkgrel = 1
+	url = https://lief.re
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = python-installer
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++.so
+	depends = python
+	provides = python-lief
+	conflicts = python-lief
+	noextract = lief-0.17.6-cp314-cp314-manylinux_2_28_x86_64.whl
+	noextract = lief-0.17.6-cp314-cp314-manylinux2014_aarch64.whl
+	options = !debug
+	source = lief-0.17.6-LICENSE::https://raw.githubusercontent.com/lief-project/LIEF/0.17.6/LICENSE
+	sha256sums = 94a5b753e8d799c7aa0c0c4899c5d5f9be1a940cba73f61c6396f32db790a0be
+	source_x86_64 = lief-0.17.6-cp314-cp314-manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/cp314/l/lief/lief-0.17.6-cp314-cp314-manylinux_2_28_x86_64.whl
+	sha256sums_x86_64 = 365bf48528339a0d9a5c993b0a54f5c3bb8fcd11ca85797c79f9ae6179777492
+	source_aarch64 = lief-0.17.6-cp314-cp314-manylinux2014_aarch64.whl::https://files.pythonhosted.org/packages/cp314/l/lief/lief-0.17.6-cp314-cp314-manylinux2014_aarch64.whl
+	sha256sums_aarch64 = b5885e8a422066f3691b9707045b85d9728eaba621991def0b4e0044b0b0b063
+
+pkgname = python-lief-bin

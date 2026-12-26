@@ -1,0 +1,6 @@
+/src/
+/pkg/
+/*.whl
+/*.pkg.tar*
+/*.log
+/*-LICENSE
