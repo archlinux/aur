@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=assified-desktop-big-picture
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Steam Deck-style Big Picture with Gamescope and MangoApp on your existing desktop'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python' 'python-pyqt6' 'qt6-svg' 'qt6-wayland' 'gamescope' 'xorg-xwayl
 optdepends=('libnotify: desktop notifications' 'wayland-utils: Wayland diagnostics' 'libkscreen: KDE display diagnostics')
 checkdepends=('desktop-file-utils')
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/TheAssFoundation/$pkgname/tar.gz/refs/tags/v$pkgver")
-sha256sums=('69fdb358a558a1021476fc63a44c0ab68cfa2cc366774982e6596e4a36659fbe')
+sha256sums=('e2e984d852806398293efcc47b5802d62b4c8c3a8259696600be3e9b8e4a2f59')
 
 check() {
     cd "$pkgname-$pkgver"
@@ -21,6 +21,10 @@ check() {
 import session, window, launcher
 args = session.build_command(session.Settings(), None, 'gamescope', '/usr/bin/steam', {'WAYLAND_DISPLAY':'wayland-0', 'XDG_SESSION_TYPE':'wayland'})
 assert args == 'gamescope --backend wayland -f -e -W 3840 -H 2160 -w 3840 -h 2160 -r 120 --hdr-enabled --adaptive-sync --force-grab-cursor --mangoapp -- /usr/bin/steam -gamepadui -steamos3'.split()
+import os
+for hdr, inherited in ((True, '0'), (False, '1')):
+    os.environ['DXVK_HDR'] = inherited
+    assert session.nested_env(session.Settings(hdr=hdr))['DXVK_HDR'] == str(int(hdr))
 PY
 }
 
