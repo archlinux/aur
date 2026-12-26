@@ -1,6 +1,6 @@
 pkgbase = tosu-git
 	pkgdesc = Memory reader and PP counters provider for osu! and osu! Lazer - git version
-	pkgver = 4.26.3
+	pkgver = 4.27.0.r15.gb8008fa6
 	pkgrel = 1
 	url = https://github.com/tosuapp/tosu
 	install = notice.install
@@ -9,9 +9,13 @@ pkgbase = tosu-git
 	makedepends = git
 	makedepends = npm
 	makedepends = pnpm
-	makedepends = nodejs>=20
+	makedepends = nodejs>=24
 	makedepends = python
 	makedepends = gcc
+	depends = bash
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = tosu
 	conflicts = tosu
 	options = !strip
@@ -20,10 +24,12 @@ pkgbase = tosu-git
 	source = tosu-bin.sh
 	source = tosu.service
 	source = tosu-system.service
+	source = fix-read-file.patch
 	sha256sums = SKIP
 	sha256sums = d136dbbe6fdef9a0eb35024d73cca90790dcad360705378e2c4ff3a6df0cba60
-	sha256sums = 6b7537506b8805d36c5257f58538bafdd1125db14fa642020c418ed6fa6b6231
-	sha256sums = 741763acdc2777c3c1af4c58888a969c1334466dd43562897994a9434e7a6961
-	sha256sums = 5d70f67abeea2ec89f15f6a4efeb00fabc98dee4742c9b2ba6198d4388900b53
+	sha256sums = 796b7491a83dca38a2152f271b6c6c000e991f0a6bd0a46d41a4e138351e5604
+	sha256sums = 7ba227eab0e0eb18f4a56d9cc5436b73755b62ebdc8505166e384be1cee59fe1
+	sha256sums = 3c426f6adaea693bb1ff684a2fe0bdc68e8a4b7feb1d498a872dbfc9e94e2c8a
+	sha256sums = 9cdcda6b05b347b69905e5aa724cc24378047652bf4f1af39afd6d8a4240d4f6
 
 pkgname = tosu-git

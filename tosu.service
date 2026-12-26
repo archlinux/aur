@@ -1,11 +1,14 @@
 [Unit]
 Description=tosu service
 After=network.target
+StartLimitIntervalSec=6h
+StartLimitBurst=10
 
 [Service]
 Type=simple
 ExecStart=/usr/bin/tosu
 Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=default.target

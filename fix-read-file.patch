@@ -1,0 +1,24 @@
+--- a/packages/tsprocess/lib/memory/memory_linux.cc
++++ b/packages/tsprocess/lib/memory/memory_linux.cc
+@@ -17,8 +17,16 @@
+ std::string read_file(const std::string &path) {
+-  std::ifstream file(path, std::ios::binary);
+-  if (file.good()) {
+-    std::string content((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+-    return content;
++  FILE *file = std::fopen(path.c_str(), "rb");
++  if (file == nullptr) {
++    return "";
+   }
+-  return "";
++  std::string content;
++  char buffer[4096];
++  while (const auto bytes_read = std::fread(buffer, 1, sizeof(buffer), file)) {
++    content.append(buffer, bytes_read);
++  }
++  if (std::ferror(file)) {
++    content.clear();
++  }
++  std::fclose(file);
++  return content;
+ }
