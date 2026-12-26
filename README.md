@@ -17,7 +17,7 @@ If you're on a Debian-based system, install [Pacstall](https://pacstall.dev/q/in
 ```bash
 bash pacstall.bash
 ```
-The script builds the package from [deshader-git.pacscript](deshader-git.pacscript) (downloading Zig 0.17.1 if it is not already installed). To install the package, run
+The script generates `deshader-git.pacscript` from `PKGBUILD` and builds the package with Pacstall (downloading Zig 0.17.1 if it is not already installed). Run `bash generate-pacscript.bash` to generate the pacscript without building. To install the package, run
 ```bash
 sudo apt install ./deshader-git-*.deb
 ```

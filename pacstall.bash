@@ -6,7 +6,20 @@ set -e
 # Download Zig if it is not available (Pacstall resets PATH inside build functions,
 # so make the resolved binaries available in the standard PATH).
 if ! command -v zig >/dev/null 2>&1; then
-    zigver=$(grep -oP "zig=\\K[^']+" PKGBUILD)
+    zigver=$(
+        # shellcheck source=/dev/null
+        source ./PKGBUILD
+        for dep in "${makedepends[@]}"; do
+            if [[ "$dep" == zig=* ]]; then
+                printf '%s\n' "${dep#zig=}"
+                break
+            fi
+        done
+    )
+    if [[ -z "$zigver" ]]; then
+        echo "Could not determine Zig version from PKGBUILD" >&2
+        exit 1
+    fi
     zigname=zig-$(uname -m)-linux-$zigver
     if [ ! -x "$zigname/zig" ]; then
         [ -f "$zigname.tar.xz" ] || wget -O "$zigname.tar.xz" "https://ziglang.org/download/$zigver/$zigname.tar.xz"
@@ -21,6 +34,7 @@ if command -v bun >/dev/null 2>&1; then
 fi
 
 # Build only (-B), disable prompts (-P), disable the bwrap sandbox (-Ns, CI container)
+bash generate-pacscript.bash
 sudo pacstall -B -P -Ns -I deshader-git.pacscript
 
 # Add OS and architecture to the package name

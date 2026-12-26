@@ -1,6 +1,7 @@
 deshader-git-*.tar.zst
 deshader-git-*.deb
 deshader-git_*.deb
+deshader-git.pacscript
 zig-*-linux-*
 .vscode/
 src/
