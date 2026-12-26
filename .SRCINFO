@@ -1,6 +1,6 @@
 pkgbase = dffy-bin
 	pkgdesc = Fast terminal diff viewer for git, built for large repositories: file tree and split or unified view, syntax-aware diff, watch mode, JSON output and an MCP server for coding agents
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/amalucelli/dffy
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = dffy-bin
 	provides = dffy
 	conflicts = dffy
 	conflicts = dffy-git
-	noextract = dffy_0.12.0_linux_amd64.tar.gz
-	noextract = dffy_0.12.0_linux_arm64.tar.gz
+	noextract = dffy_0.13.0_linux_amd64.tar.gz
+	noextract = dffy_0.13.0_linux_arm64.tar.gz
 	options = !strip
 	options = !debug
-	source_x86_64 = dffy_0.12.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.12.0/dffy_linux_amd64.tar.gz
-	sha256sums_x86_64 = 1beb974196f9255cf233085e1568a7b6c7d9084fac2d901310154d6719d32868
-	source_aarch64 = dffy_0.12.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.12.0/dffy_linux_arm64.tar.gz
-	sha256sums_aarch64 = 864fa102521f40050d776a340ad4476751cd6da2a5a1d6f65b67cc656a10f931
+	source_x86_64 = dffy_0.13.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.13.0/dffy_linux_amd64.tar.gz
+	sha256sums_x86_64 = d3630af9bd216a836ce3bd133bc61b0983a66985a292663b600b22b216f19120
+	source_aarch64 = dffy_0.13.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.13.0/dffy_linux_arm64.tar.gz
+	sha256sums_aarch64 = 577493ca2f047a414d28eb77e61eeefd59fda0f6c135b3473da03fa13dc3fe24
 
 pkgname = dffy-bin
