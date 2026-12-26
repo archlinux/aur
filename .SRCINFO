@@ -1,7 +1,7 @@
 pkgbase = intel-compute-runtime-legacy
 	pkgdesc = Intel Graphics Compute Runtime for oneAPI Level Zero and OpenCL Driver (legacy platforms)
 	pkgver = 24.35.30872.45
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/intel/compute-runtime/
 	arch = x86_64
 	license = MIT

@@ -2,7 +2,7 @@
 
 pkgname=intel-compute-runtime-legacy
 pkgver=24.35.30872.45
-pkgrel=1
+pkgrel=2
 pkgdesc='Intel Graphics Compute Runtime for oneAPI Level Zero and OpenCL Driver (legacy platforms)'
 arch=('x86_64')
 url='https://github.com/intel/compute-runtime/'
@@ -19,7 +19,7 @@ makedepends=(
     'level-zero-headers-legacy'
     'libva')
 optdepends=(
-    'igsc-legacy: for discrete GPU firmware enumeration through Level Zero'
+    'igsc-legacy: for discrete GPU firmware enumeration through Level Zero' # libigsc.so.0
     'libdrm: for cl_intel_va_api_media_sharing OpenCL extension'
     'libva: for cl_intel_va_api_media_sharing OpenCL extension')
 provides=(
@@ -66,7 +66,7 @@ build() {
         -DNEO_OCL_VERSION_MINOR:STRING="$(cut -d . -f2 <<< "$pkgver")" \
         -DNEO_VERSION_BUILD:STRING="$(cut -d . -f3 <<< "$pkgver")" \
         -DSUPPORT_DG1:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
@@ -74,6 +74,6 @@ package() {
     DESTDIR="$pkgdir" cmake --install build
     install -D -m644 "compute-runtime-${pkgver}/LICENSE.md" -t "${pkgdir}/usr/share/licenses/${pkgname}"
     
-    ln -s "$(find "${pkgdir}/usr/lib" -regex '.*libze_intel_gpu_legacy1.so.[0-9]*' -exec basename {} \;)" "${pkgdir}/usr/lib/libze_intel_gpu_legacy1.so"
+    ln -s "$(find "${pkgdir}/usr/lib" -regex '.*libze_intel_gpu_legacy1.so.[0-9]+' -exec basename {} \;)" "${pkgdir}/usr/lib/libze_intel_gpu_legacy1.so"
     ln -s "$(find "${pkgdir}/usr/bin" -name 'ocloc-*' -exec basename {} \;)" "${pkgdir}/usr/bin/ocloc"
 }
