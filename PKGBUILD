@@ -1,12 +1,12 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic-qt
 pkgver=3.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage"
 arch=('x86_64')
 url="https://github.com/maci0/appattic"
 license=('LicenseRef-proprietary' 'Apache-2.0' 'OFL-1.1')
-depends=('glibc' 'gcc-libs' 'qt6-base' 'hicolor-icon-theme')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'pkgconf' 'clang' 'patchelf')
 conflicts=('appattic-bin')
 # The tree compiles with -Werror and its own _FORTIFY_SOURCE. Makepkg's
