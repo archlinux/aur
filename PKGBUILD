@@ -5,8 +5,6 @@ pkgrel=1
 epoch=
 pkgdesc="Client to share and receive spatial realtime Audio"
 arch=('x86_64'
-	  'arm64'
-	  'armhf'
 	  'aarch64'
 	 )
 url="https://ovbox.de"
@@ -30,8 +28,6 @@ depends=('jack'
 		 'libsigc++'
 		 'alsa-lib'
 		 'gcc-libs'
-		 'glibmm'
-		 'glibc'
 		 'glib2'
 		 'nlohmann-json'
 		 'realtime-privileges'
@@ -48,54 +44,68 @@ makedepends=('git'
 			 'cmake'
 			 'cunit'
 			 'gcc'
-			 'vim'
-			 'pkg-config')
+			 'vim')
 checkdepends=()
 optdepends=()
-provides=('ov-client'
-		  'ovbox')
+provides=()
 conflicts=()
 replaces=()
 backup=()
 options=()
 install=
 changelog=
-source=()
+
+source=("git+https://github.com/gisogrimm/${pkgname}.git#tag=v${pkgver}"
+		"git+https://github.com/gisogrimm/libov.git"
+		"git+https://github.com/gisogrimm/tascar.git"
+		"git+https://github.com/gisogrimm/zita-njbridge.git"
+		"git+https://github.com/gisogrimm/zita-resampler.git")
 noextract=()
-b2sums=()
+b2sums=('SKIP'
+		'SKIP'
+		'SKIP'
+		'SKIP'
+		'SKIP')
 validpgpkeys=()
 
 prepare() {
-	if ! [ -d ov-client ]
-	then
-		git clone https://github.com/gisogrimm/ov-client.git
-	else
-		cd ov-client
-		git checkout master
-		cd ..
-	fi
-	cd ov-client
-	git pull
-	git submodule update --init --recursive
-	git checkout -q 6c2891119f71898803e01945dbcf671dd0aeccac
+	sleep 4
+	cd ${srcdir}/${pkgname}
+	git submodule init
+	git config submodule.libov.url "${srcdir}/libov"
+	git config submodule.zita-njbridge.url "${srcdir}/zita-njbridge"
+	cat .gitmodules
+	git -c protocol.file.allow=always submodule update
+
+	cd libov
+	git submodule init
+	cat .gitmodules
+	git config submodule.tascar.url "${srcdir}/tascar"
+	git -c protocol.file.allow=always submodule update
+	cd ../zita-njbridge
+	git submodule init
+	git config submodule.zita-resampler.url "${srcdir}/zita-resampler"
+	cat .gitmodules
+	git -c protocol.file.allow=always submodule update
+	cd ..
+
 	# original makefiles use bashism for pkg-config expansion of libraries
 	sed -i -e 's/`pkg-config\(.*\)`/$(shell pkg-config\1)/' $(find . -name Makefile)
 }
 
 build() {
-	cd ov-client
-	# the make routine only works on a clean repository
-	make clean
-	make -j
+	cd $srcdir/$pkgname
+	make -j$(nproc)
 }
 
-check() {
-	cd ov-client
-	make libtest
-}
+# make libtest pulls https://github.com/google/googletest.git, so it is not used until that is cleaned up
+# check() {
+# 	cd $srcdir/$pkgname
+# 	make libtest
+# }
 
 package() {
-	cd ov-client
+	cd $srcdir/$pkgname
 	make PREFIX="${pkgdir}/usr" install
 	echo "
 INFO:

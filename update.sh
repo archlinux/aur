@@ -6,7 +6,6 @@ fi
 cd ov-client
 git checkout master
 git pull
-make gitupdate
 TAG=$(git describe --tags --candidates 1)
 git checkout $TAG
 
@@ -23,6 +22,6 @@ fi
 COMMIT=$(git show | grep -e "^commit" | sed 's/commit //' | sed 's/ .*$//')
 echo "Moved to version $VER (tag $TAG) on commit $COMMIT"
 cd ..
-cat PKGBUILD | sed -e "s/pkgver=.*/pkgver=\"$VER\"/" | sed "s/git checkout -q .*/git checkout -q $COMMIT/"> PKGBUILD2
+cat PKGBUILD | sed -e "s/pkgver=.*/pkgver=\"$VER\"/" > PKGBUILD2
 mv PKGBUILD2 PKGBUILD
 makepkg --printsrcinfo > .SRCINFO
