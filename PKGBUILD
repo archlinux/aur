@@ -4,13 +4,13 @@
 pkgname='sqlpage'
 _pkgname='SQLPage'
 pkgver=0.48.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast SQL-only data application builder. Automatically build a UI on top of SQL queries'
 url='https://sql-page.com'
 _srcurl='https://github.com/sqlpage/SQLPage'
 arch=('i686' 'pentium4' 'x86_64' 'armv7h' 'aarch64')
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo' 'npm')
 source=("$pkgname-$pkgver.tar.gz::${_srcurl}/archive/v$pkgver.tar.gz")
 b2sums=('cb5b6553244f853a0c7cc1970cc6b3ced85aae9c63599e4024c67b23283476a048965b7879f1dd31d534c19e6da2824a9ac204bbeb170b24f2fea55b86b90c03')
