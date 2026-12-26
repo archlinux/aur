@@ -1,7 +1,7 @@
 pkgbase = asphalt
 	pkgdesc = Upload and reference Roblox assets in code
 	pkgver = 2.0.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jackTabsCode/asphalt
 	arch = aarch64
 	arch = arm
