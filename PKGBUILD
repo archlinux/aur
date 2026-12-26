@@ -1,16 +1,17 @@
 # Maintainer: Matt Pharoah <mtpharoah@gmail.com>
 pkgname=parallel-launcher
 pkgver=9.1.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc='Modern N64 Emulator'
 arch=('x86_64')
 url='https://parallel-launcher.ca'
-license=('GPL3')
+license=('GPL-3.0-only')
 groups=()
 depends=(
 	'glibc'
-	'gcc-libs'
+	'libstdc++'
+	'libgcc'
 	'qt6-base'
 	'qt6-svg'
 	'findutils'
@@ -27,6 +28,8 @@ depends=(
 	'udisks2'
 	'wayland'
 	'zlib'
+	'hicolor-icon-theme'
+	'libgpg-error'
 )
 makedepends=(
 	'gcc'
@@ -45,7 +48,7 @@ install='parallel-launcher.install'
 changelog='parallel-launcher.changelog'
 source=('https://gitlab.com/-/project/22150690/uploads/f88c2fba53c5f486e9fb1bd921ebb481/parallel-launcher-9.1.0.tar.gz')
 noextract=()
-sha256sums=('c7b0eb2bdd50d60e7b84143bdf6ca70d23b2593b26aa20d6b9f155c7a5ffd22b')
+sha256sums=('a09f84cf23f2cc2493fbf8a11e962d738ecabd5faaebdbcf5449ae332d1d0725')
 validpgpkeys=()
 
 build() {
@@ -59,7 +62,7 @@ package() {
 	install -D ca.parallel_launcher.ParallelLauncher.desktop $pkgdir/usr/share/applications/ca.parallel_launcher.ParallelLauncher.desktop
 	install -D ca.parallel_launcher.ParallelLauncher.metainfo.xml $pkgdir/usr/share/metainfo/ca.parallel_launcher.ParallelLauncher.metainfo.xml
 	install -D data/appicon.svg $pkgdir/usr/share/icons/hicolor/scalable/apps/ca.parallel_launcher.ParallelLauncher.svg
-	install -D bps-mime.xml $pkgdir/usr/share/parallel-launcher/bps-mime.xml
+	install -D bps-mime.xml $pkgdir/usr/share/mime/packages/parallel-launcher.xml
 	install -D lang/parallel-launcher_en_us.qm $pkgdir/usr/share/parallel-launcher/translations/parallel-launcher_en_us.qm
 	install -D lang/parallel-launcher_en_gb.qm $pkgdir/usr/share/parallel-launcher/translations/parallel-launcher_en_gb.qm
 	install -D lang/parallel-launcher_it.qm $pkgdir/usr/share/parallel-launcher/translations/parallel-launcher_it.qm
