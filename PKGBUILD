@@ -1,5 +1,5 @@
 pkgname=hylki-bin
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="GNOME-native email client built with Rust, GTK4 and libadwaita (binary release)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ conflicts=('hylki' 'hylki-git')
 options=('!debug' '!strip')
 _release="https://github.com/hyprlab/hylki/releases/download/v${pkgver}"
 source=("${_release}/hylki_${pkgver}-1_amd64.deb")
-sha256sums=('7d22dc5ae265f63017d330bb979a62355e69686a91d9961eda6b30020a464d93')
+sha256sums=('bd04decd42bdb7cd780ce817804cfce3f266faf3754423e199e2e49aca67cb92')
 
 package() {
   bsdtar -xf data.tar.* -C "${pkgdir}" usr/bin/hylki usr/share/{applications,icons,locale,metainfo}
