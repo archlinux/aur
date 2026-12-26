@@ -1,15 +1,12 @@
 pkgbase = zestloops-dev
-	pkgdesc = Pattern-based music production program with a mixer, instruments, effects and CLAP/VST3/VST2/LV2/LADSPA plugins (dev branch)
-	pkgver = r8.da292b4
+	pkgdesc = Pattern-based music production program with a mixer, instruments, effects and CLAP/VST3/VST2/LV2/LADSPA plugins (latest dev build)
+	pkgver = 0.1.1.dev.r11.g983f783
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestloops
 	arch = x86_64
 	groups = pro-audio
 	license = GPL-3.0-only
 	license = MIT
-	makedepends = cargo
-	makedepends = git
-	makedepends = pkgconf
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
@@ -34,9 +31,9 @@ pkgbase = zestloops-dev
 	optdepends = zestkeys: instruments
 	provides = zestloops
 	conflicts = zestloops
-	options = !lto
+	options = !strip
 	options = !debug
-	source = zestloops-dev::git+https://github.com/lemonxah/zestloops.git#branch=dev
-	sha256sums = SKIP
+	source = https://github.com/lemonxah/zestloops/releases/download/dev-build-20261226-g983f783/zestloops-0.1.1-dev.20261226.g983f783-x86_64-linux.tar.gz
+	sha256sums = 714a660bad56bf856a30357d12c5f91d2c16baeacdfa3ee193efe501439f8edf
 
 pkgname = zestloops-dev

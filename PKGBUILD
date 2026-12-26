@@ -1,12 +1,14 @@
 pkgname=zestloops-dev
-pkgver=r8.da292b4
+_version=0.1.1-dev.20261226.g983f783
+_tag=dev-build-20261226-g983f783
+pkgver=0.1.1.dev.r11.g983f783
 pkgrel=1
-pkgdesc="Pattern-based music production program with a mixer, instruments, effects and CLAP/VST3/VST2/LV2/LADSPA plugins (dev branch)"
+pkgdesc="Pattern-based music production program with a mixer, instruments, effects and CLAP/VST3/VST2/LV2/LADSPA plugins (latest dev build)"
 arch=('x86_64')
 url="https://github.com/lemonxah/zestloops"
 license=('GPL-3.0-only' 'MIT')
 groups=('pro-audio')
-options=('!lto' '!debug')
+options=('!strip' '!debug')
 depends=(
   'gcc-libs'
   'glibc'
@@ -33,33 +35,14 @@ optdepends=(
   'zestbay: tempo, transport and shortcuts shared with ZestBay'
   'zestkeys: instruments'
 )
-makedepends=('cargo' 'git' 'pkgconf')
 provides=('zestloops')
 conflicts=('zestloops')
-source=("$pkgname::git+$url.git#branch=dev")
-sha256sums=('SKIP')
-
-pkgver() {
-  cd "$pkgname"
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-}
-
-prepare() {
-  cd "$pkgname"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
-}
-
-build() {
-  cd "$pkgname"
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  cargo build --workspace --frozen --release
-}
+source=("$url/releases/download/$_tag/zestloops-$_version-x86_64-linux.tar.gz")
+sha256sums=('714a660bad56bf856a30357d12c5f91d2c16baeacdfa3ee193efe501439f8edf')
 
 package() {
-  cd "$pkgname"
-  pkg/stage.sh "$pkgdir/usr" target/release
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 crates/plugin-host/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-plugin-host"
+  cd "zestloops-$_version-x86_64-linux"
+  install -d "$pkgdir/usr"
+  cp -r bin lib share "$pkgdir/usr/"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE LICENSE-plugin-host
 }
