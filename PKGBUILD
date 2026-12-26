@@ -1,7 +1,7 @@
 pkgname=trackr-server
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
-pkgdesc='Server for trackr: collects, ranks and translates Linux and open source news'
+pkgdesc='Server for trackr: collects, ranks and translates news on the subjects you follow'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kristyancarvalho/trackr'
 license=('GPL-3.0-only')
@@ -10,7 +10,7 @@ makedepends=('python-pip')
 conflicts=('trackr<0.2.0')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e3a8ca06fa412844c4150a63fa710b6519729e81487341d7a41e33b25bfca84e')
+sha256sums=('c96efa219c7fe03b22025353cd4d8e2971479dcc079c3cee698ec16a0c3f6046')
 
 build() {
   cd "trackr-$pkgver/backend"
