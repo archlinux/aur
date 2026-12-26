@@ -1,0 +1,17 @@
+pkgbase = tymaat-bin
+	pkgdesc = Develops software with an AI agent from a hand-written, sectioned specification (binary package)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/x71c9/tymaat
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = tymaat
+	conflicts = tymaat
+	source_x86_64 = tymaat-x86_64-0.2.0.tar.gz::https://github.com/x71c9/tymaat/releases/download/v0.2.0/tymaat-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 739cfda1fbec5d471de53799128527ae092d90828594bc6e36c5c3a642de4598
+	source_aarch64 = tymaat-aarch64-0.2.0.tar.gz::https://github.com/x71c9/tymaat/releases/download/v0.2.0/tymaat-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9113fee87253963bf3c5b4837a7ff4597654dafbc59e740a16001fc5bda787af
+
+pkgname = tymaat-bin
