@@ -1,7 +1,7 @@
 pkgname=wayloupe
-pkgver=0.1.2
+pkgver=0.1.3
 # The prebuilt package used this name through 0.1.2-2.
-pkgrel=3
+pkgrel=1
 pkgdesc='Wayland screen magnifier with lens and fullscreen modes'
 arch=('x86_64')
 url='https://github.com/jmylchreest/wayloupe'
@@ -10,7 +10,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('wayloupe-bin' 'wayloupe-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('be9f9c66d25eafe5d711d44ce9eb2fc273c69a19935e36a5fd96f99f7b547c04')
+sha256sums=('6e81049ec3789c8f65e59cc08bfda3e444d5b6a91950643b10549710f0725346')
 
 prepare() {
     cd "$srcdir/$pkgname-$pkgver"
