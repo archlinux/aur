@@ -3,7 +3,7 @@
 # Updated by https://github.com/neomutt/mutt-language-server/blob/main/.github/workflows/main.yml
 pkgname=mutt-language-server
 _name=$pkgname
-pkgver=0.1.2
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="mutt/neomutt's language server"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python-lsp-tree-sitter python-tree-sitter-muttrc)
 makedepends=(uv python-installer)
 license=(GPL3)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('632b97f9faf686f6a35b25086c5a530c2d93ed09305cfb904b85f165ec7d5d9d')
+sha256sums=('72d41e4a1a250910fcf62c701e8a99593558c9111fb33037297a1214352e0f09')
 
 build() {
 	cd "${_name//-/_}-$pkgver" || exit

@@ -1,6 +1,6 @@
 pkgbase = mutt-language-server
 	pkgdesc = mutt/neomutt's language server
-	pkgver = 0.1.2
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/neomutt/mutt-language-server
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = mutt-language-server
 	makedepends = python-installer
 	depends = python-lsp-tree-sitter
 	depends = python-tree-sitter-muttrc
-	source = https://files.pythonhosted.org/packages/source/m/mutt_language_server/mutt_language_server-0.1.2.tar.gz
-	sha256sums = 632b97f9faf686f6a35b25086c5a530c2d93ed09305cfb904b85f165ec7d5d9d
+	source = https://files.pythonhosted.org/packages/source/m/mutt_language_server/mutt_language_server-0.1.4.tar.gz
+	sha256sums = 72d41e4a1a250910fcf62c701e8a99593558c9111fb33037297a1214352e0f09
 
 pkgname = mutt-language-server
