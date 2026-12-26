@@ -4,14 +4,14 @@
 
 pkgname=qvampeditor
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 _qrtmidiver=0.4.1
 pkgdesc='Editor and librarian for the Behringer V-AMP 2 guitar amp modeler'
 arch=('x86_64')
 url='https://gitlab.com/rossettidesignsw/musicutility/qvampeditor'
 # QRtMidi (MIT) is linked statically
 license=('GPL-2.0-or-later' 'MIT')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'qt6-base' 'rtmidi')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'qt6-base' 'rtmidi')
 makedepends=('cmake' 'ninja')
 optdepends=('qt6-svg: sharp application icon in the windows (otherwise 64 px)')
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz"
