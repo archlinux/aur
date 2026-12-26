@@ -5,12 +5,12 @@
 
 pkgname='dupe-krill'
 pkgver=1.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='An incremental file deduplicator to replace files with identical content with hardlinks or reflinks.'
 arch=('x86_64' 'aarch64')
 url="https://github.com/kornelski/${pkgname}"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('668182b837f94c4f90d1d69afc32c221305313cb3b84e6e893e8ae7a29dd68ec296809a289784334a7a70a2f84f8acd7435c5eb1e4c9cee23e943dbe8b49c341')
