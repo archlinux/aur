@@ -13,7 +13,7 @@ _android_arch=aarch64
 pkgname=android-aarch64-qt6-base
 _qtver=6.12.1
 pkgver=${_qtver/-/}
-pkgrel=1
+pkgrel=2
 arch=(any)
 url='https://www.qt.io'
 license=(GPL-3.0-only
@@ -22,13 +22,13 @@ license=(GPL-3.0-only
          Qt-GPL-exception-1.0)
 pkgdesc='A cross-platform application and UI framework (android)'
 depends=('java-runtime-headless-openjdk=21' 'ant' 'android-ndk' 'android-sdk' 'android-sdk-build-tools'
-         'android-sdk-platform-tools' 'android-platform-37.0' "android-${_android_arch}-libjpeg-turbo"
+         'android-sdk-platform-tools' 'android-platform' "android-${_android_arch}-libjpeg-turbo"
          "android-${_android_arch}-libpng" "android-${_android_arch}-openssl" "android-${_android_arch}-zlib"
          "android-${_android_arch}-sqlite")
 makedepends=('android-cmake' 'android-pkg-config'
              'java-environment-openjdk=21' 'qt6-base' 'ninja' 'patchelf')
 optdepends=('qt6-base: development tools')
-# note: Using the java-environment-openjdk and android-platform-X versions that match what is documented
+# note: Using the java-environment-openjdk version that match what is documented
 # on https://doc.qt.io/qt-6/supported-platforms.html#android because using unsupported versions is not a
 # good idea (see e.g. https://bugreports.qt.io/browse/QTBUG-119223).
 options=('!strip' '!buildflags' 'staticlibs' '!emptydirs')
