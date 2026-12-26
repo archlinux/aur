@@ -4,7 +4,7 @@
 
 pkgname=upmix-desktop-bin
 pkgver=2.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Stereo to 5.1 upmixer: Electron + Chromium GUI with liquid/frosted glass, Material You, Monet (prebuilt)"
 arch=('x86_64')
 url="https://github.com/gensui-fuga/upmix-core"
@@ -13,7 +13,7 @@ depends=(
   'c-ares' 'glibc' 'gcc-libs' 'gtk3' 'libevent' 'libffi' 'libpulse' 'nss' 'zlib'
   'fontconfig' 'brotli' 'libjpeg-turbo' 'flac' 'libdrm' 'libxml2' 'minizip' 'opus'
   'libxslt' 'harfbuzz' 'freetype2' 'alsa-lib' 'libcups' 'libnotify' 'libsecret'
-  'libgbm' 'libxkbcommon' 'pango' 'cairo' 'at-spi2-core' 'systemd-libs' 'xdg-utils'
+  'mesa' 'libxkbcommon' 'pango' 'cairo' 'at-spi2-core' 'systemd-libs' 'xdg-utils'
   'hicolor-icon-theme' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxrandr'
   'libxfixes' 'libxext' 'libxi' 'libxtst' 'libxss' 'libxrender'
 )
