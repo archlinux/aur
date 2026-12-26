@@ -1,2 +1,4 @@
 *.pkg.tar.zst
 *.tar.gz
+/*LICENSE
+/hfdownloader-linux-*
