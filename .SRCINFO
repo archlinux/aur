@@ -1,0 +1,20 @@
+pkgbase = python-egl-probe
+	pkgdesc = Discover NVIDIA devices through EGL
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/StanfordVL/egl_probe
+	arch = x86_64
+	license = MIT
+	checkdepends = mesa
+	makedepends = cmake
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = glibc
+	depends = libglvnd
+	source = python-egl-probe-3ddf90db69264de2c621af567bfc557849126cff.tar.gz::https://github.com/StanfordVL/egl_probe/archive/3ddf90db69264de2c621af567bfc557849126cff.tar.gz
+	sha256sums = 13524237ff0d98689a47009129cb964a1fb299ee1e7d3fb96397968ce067fe10
+
+pkgname = python-egl-probe
