@@ -1,17 +1,17 @@
 pkgbase = regina-app-bin
-	pkgver = 0.1.77
+	pkgver = 0.1.78
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
 	license = Apache-2.0
-	noextract = regina-app-0.1.77-1-x86_64.pkg.tar.zst
-	noextract = regina-exact-linux-x86_64-debug-0.1.77.tar.gz
+	noextract = regina-app-0.1.78-1-x86_64.pkg.tar.zst
+	noextract = regina-exact-linux-x86_64-debug-0.1.78.tar.gz
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.77/regina-app-0.1.77-1-x86_64.pkg.tar.zst
-	source = regina-exact-linux-x86_64-debug-0.1.77.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.77/regina-exact-linux-x86_64-debug.tar.gz
-	sha256sums = 93fcb7110fd76e9ffa73ab33a1018e5c9924ad07d2ebad3307d553f30e044d1e
-	sha256sums = 22639a3fe858b65796145fae4f68a4e9bbcfaf4fea0be10afb11710b10b10e9e
+	source = https://github.com/patcito/regina/releases/download/v0.1.78/regina-app-0.1.78-1-x86_64.pkg.tar.zst
+	source = regina-exact-linux-x86_64-debug-0.1.78.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.78/regina-exact-linux-x86_64-debug.tar.gz
+	sha256sums = ece147af570f06ed59ae6f7e6a9aa3a03afc9122525017a4414542a56b84a583
+	sha256sums = ab4538542992e7485d5acea64f6b6ece1f5570f4b6bff2dfef26d18c2e38de4f
 
 pkgname = regina-app-bin
 	pkgdesc = Regina desktop terminal for regina-core hosts (Exact build)
@@ -28,4 +28,4 @@ pkgname = regina-app-bin
 
 pkgname = regina-app-bin-debug
 	pkgdesc = Detached debug symbols for regina-app-bin (gdb, perf, eu-stack)
-	depends = regina-app-bin=0.1.77
+	depends = regina-app-bin=0.1.78
