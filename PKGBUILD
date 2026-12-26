@@ -2,7 +2,7 @@
 
 pkgname=ha-mcp
 _name=ha_mcp
-pkgver=9.5.0
+pkgver=10.0.0
 pkgrel=1
 pkgdesc="Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants"
 arch=('any')
@@ -20,7 +20,6 @@ depends=(
   'python-aiofile'
   'python-anyio'
   'python-authlib'
-  'python-cachetools'
   'python-certifi'
   'python-cyclopts'
   'python-cryptography'
@@ -62,7 +61,7 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-uv-build')
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${_name}-${pkgver}.tar.gz")
-sha256sums=('f2ff20ce3e9ab29176de66f889cb969fa484981d7807ec993e5436a3d2b7dc7e')
+sha256sums=('5826126bc2002a1d16a1d466cb34795baf34db21e63fd073727a8f032555f8ce')
 
 latestver() {
   curl -fsSL "https://pypi.org/pypi/${pkgname}/json" |
@@ -71,10 +70,10 @@ latestver() {
 
 prepare() {
   cd "${srcdir}/${_name}-${pkgver}"
-  # Arch's python-uv-build is 0.14; the sdist's build-system caps the backend
-  # below 0.14.
-  sed -i 's/"uv_build>=0\.12\.17,<0\.14"/"uv_build"/' pyproject.toml
-  grep -q '^requires = \["uv_build"\]$' pyproject.toml || return 1
+  # Arch's python-uv-build is 0.14; the sdist's build-system pins the backend
+  # to an exact older release.
+  sed -i 's/"uv_build[^"]*"/"uv_build"/' pyproject.toml
+  python3 -c 'import tomllib; r = tomllib.load(open("pyproject.toml", "rb"))["build-system"]["requires"]; assert r == ["uv_build"], r' || return 1
 }
 
 build() {
