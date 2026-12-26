@@ -1,6 +1,6 @@
 pkgbase = python-chess
 	pkgdesc = Chess library with move generation/validation and common format support
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/niklasf/python-chess
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-chess
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	source = python-chess-2.0.0.tar.gz::https://github.com/niklasf/python-chess/archive/v2.0.0.tar.gz
-	sha256sums = 8f85193b1142edeac0a4e2de36c90c708b3a6dab11ef24efd24e9237ef6acddc
+	source = python-chess-2.1.0.tar.gz::https://github.com/niklasf/python-chess/archive/v2.1.0.tar.gz
+	sha256sums = fe5193a3235713e8efa5eb48024203201e2d2359c281e99cb25b99d97576f6e6
 
 pkgname = python-chess
