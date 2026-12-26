@@ -1,6 +1,6 @@
 pkgbase = python-tokenizers-bin
 	pkgdesc = Fast state-of-the-art tokenizers optimized for research and production (official wheel)
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/huggingface/tokenizers
 	arch = x86_64
@@ -9,14 +9,14 @@ pkgbase = python-tokenizers-bin
 	makedepends = python-installer
 	depends = python
 	depends = python-huggingface-hub
-	provides = python-tokenizers=1.0.0
+	provides = python-tokenizers=1.0.1
 	conflicts = python-tokenizers
-	noextract = tokenizers-1.0.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	noextract = tokenizers-1.0.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	noextract = tokenizers-1.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	noextract = tokenizers-1.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
 	options = !strip
-	source_x86_64 = https://files.pythonhosted.org/packages/cp311/t/tokenizers/tokenizers-1.0.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	sha256sums_x86_64 = 18e87a922f1099519a03c72a515c9798dfdcce3d9cbd9e4d65f4459d958649dd
-	source_aarch64 = https://files.pythonhosted.org/packages/cp311/t/tokenizers/tokenizers-1.0.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
-	sha256sums_aarch64 = 0ba84fc11b68118f328844d99dc667fbf17fa8b884b1c52df19edd9d59bf0f0b
+	source_x86_64 = https://files.pythonhosted.org/packages/cp311/t/tokenizers/tokenizers-1.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	sha256sums_x86_64 = e2ae2080ccb2cd967f66f89e1912ba88d1da565477c7fd5fd91f2e49e9f4a751
+	source_aarch64 = https://files.pythonhosted.org/packages/cp311/t/tokenizers/tokenizers-1.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	sha256sums_aarch64 = b5a896c9529380632941d275f11039c5ec137f934544d040fd0269019c63a8fa
 
 pkgname = python-tokenizers-bin

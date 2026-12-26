@@ -3,7 +3,7 @@
 
 pkgname=python-tokenizers-bin
 _pkgname=tokenizers
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Fast state-of-the-art tokenizers optimized for research and production (official wheel)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ _whl_aarch64="$_pkgname-$pkgver-$_py-abi3-manylinux2014_aarch64.manylinux_2_17_a
 source_x86_64=("https://files.pythonhosted.org/packages/$_py/${_pkgname::1}/$_pkgname/$_whl_x86_64")
 source_aarch64=("https://files.pythonhosted.org/packages/$_py/${_pkgname::1}/$_pkgname/$_whl_aarch64")
 noextract=("$_whl_x86_64" "$_whl_aarch64")
-sha256sums_x86_64=('18e87a922f1099519a03c72a515c9798dfdcce3d9cbd9e4d65f4459d958649dd')
-sha256sums_aarch64=('0ba84fc11b68118f328844d99dc667fbf17fa8b884b1c52df19edd9d59bf0f0b')
+sha256sums_x86_64=('e2ae2080ccb2cd967f66f89e1912ba88d1da565477c7fd5fd91f2e49e9f4a751')
+sha256sums_aarch64=('b5a896c9529380632941d275f11039c5ec137f934544d040fd0269019c63a8fa')
 
 package() {
   local _whl="_whl_${CARCH}"
