@@ -1,16 +1,17 @@
 pkgbase = doxide
 	pkgdesc = Modern documentation for modern C++
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://doxide.org
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cmake
 	makedepends = git
 	makedepends = icu
-	depends = gcc-libs
+	depends = libgcc
 	depends = libyaml
+	depends = libstdc++
 	source = doxide-0.10.0::git+https://github.com/lawmurray/doxide.git#tag=3812472b54a7b86ae480c27b2e4c4b460ed5d0e5
-	b2sums = SKIP
+	b2sums = ed563bc7b53c78917f3c73e9d34b942f58cf327c071d21ce22aa8da709baa1c2dbabe3c0ebce22fd35a51f2651238b5bde303ac0d6c76b592eb84197941c7346
 
 pkgname = doxide
