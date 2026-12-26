@@ -2,12 +2,12 @@
 
 pkgname="clickhouse-cpp"
 pkgver=2.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc="C++ client library for ClickHouse"
 arch=("x86_64" "aarch64")
 url="https://github.com/ClickHouse/clickhouse-cpp"
 license=("Apache-2.0")
-depends=("abseil-cpp" "gcc-libs" "glibc" "lz4" "openssl" "zstd")
+depends=("abseil-cpp" "libstdc++" "glibc" "lz4" "openssl" "zstd")
 makedepends=("cmake")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('bac497857759e991fa4e1638bccf936cb36d10ad79273695a570272cc4891428')
