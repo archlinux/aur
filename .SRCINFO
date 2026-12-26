@@ -1,6 +1,6 @@
 pkgbase = pica-bin
 	pkgdesc = Direct Magpie and local agent configuration CLI
-	pkgver = 0.2.23
+	pkgver = 0.2.25
 	pkgrel = 1
 	url = https://github.com/ca-x/pica
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pica-bin
 	depends = gcc-libs
 	provides = pica
 	conflicts = pica
-	source = pica-0.2.23.tar.gz::https://github.com/ca-x/pica/releases/download/v0.2.23/pica-linux-x86_64.tar.gz
-	sha256sums = cc797f4800d2bc4e362f6d253da23f6f57c20f6f5d2923db7cc7f4f161aa10b8
+	source = pica-0.2.25.tar.gz::https://github.com/ca-x/pica/releases/download/cli-v0.2.25/pica-linux-x86_64.tar.gz
+	sha256sums = 90d24136de3f148bc0270cf817f2cddc7f896fc5abf2be0f4791566afe9cbc58
 
 pkgname = pica-bin
