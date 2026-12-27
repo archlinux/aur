@@ -1,13 +1,14 @@
 pkgbase = cbmc
 	pkgdesc = C Bounded Model Checker
 	pkgver = 6.11.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://diffblue.github.io/cbmc
 	changelog = CHANGELOG
 	arch = x86_64
 	license = BSD-4-Clause-UC
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	source = https://github.com/diffblue/cbmc/archive/refs/tags/cbmc-6.11.0.tar.gz
 	source = https://ftp.debian.org/debian/pool/main/m/minisat2/minisat2_2.2.1.orig.tar.gz
 	source = fix-gcc-warnings.patch

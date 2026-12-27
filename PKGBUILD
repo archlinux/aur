@@ -4,12 +4,12 @@
 
 pkgname=cbmc
 pkgver=6.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc='C Bounded Model Checker'
 arch=('x86_64')
 url='https://diffblue.github.io/cbmc'
 license=('BSD-4-Clause-UC')
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 makedepends=('git')
 # checkdepends=('python3' 'gdb')
 changelog=CHANGELOG
