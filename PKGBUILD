@@ -1,14 +1,14 @@
 pkgname=giligili
-pkgver=0.1.24
+pkgver=0.1.25
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
 url='https://giligili.wenmou.top/'
 license=('MIT')
-depends=(fontconfig glib-networking glib2 glibc libcrypto.so libgcc libglvnd 'libmpv.so=2-64' libssl.so libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
-makedepends=(git rust)
+depends=(alsa-lib fontconfig freetype2 fribidi glib-networking glib2 glibc gnutls harfbuzz lcms2 libcrypto.so libgcc libglvnd libpulse libssl.so libstdc++ libva libvdpau libx11 libxcb libxext libxkbcommon libxkbcommon-x11 libxpresent libxrandr libxss mesa openssl vulkan-icd-loader wayland zimg zlib)
+makedepends=(cmake git hwdata nasm ninja patchelf python rust)
 options=(!debug !lto !strip)
-source=("$pkgname::git+https://github.com/mengdehong/GiliGili.git#commit=b68ec14cdd65701b7eacf8f3bb6e0703fcfae24c")
+source=("$pkgname::git+https://github.com/mengdehong/GiliGili.git#commit=795eca493a4764007817953277a716781dcfbb0e")
 sha256sums=(SKIP)
 _cargo_profile=dist
 
@@ -19,14 +19,20 @@ prepare() {
 
 build() {
     cd "$srcdir/$pkgname"
-    GILIGILI_RIFE_PUBLIC_KEY=oKfd6XLSxOu0VMVXl9ZvaszbRduOMLSo/7XCtA4T7NU= cargo build --frozen --profile "$_cargo_profile" --package giligili --bin giligili
+    rm -rf "$srcdir/mpv"
+    cargo run --frozen -p xtask -- build-libmpv "$srcdir/mpv"
+    export MPV_DIR="$srcdir/mpv/build"
+    cargo build --frozen --profile "$_cargo_profile" --package giligili --bin giligili
 }
 
 package() {
     cd "$srcdir/$pkgname"
     install -Dm755 "${CARGO_TARGET_DIR:-target}/$_cargo_profile/giligili" "$pkgdir/usr/bin/giligili"
-    install -Dm644 scripts/linux/giligili.desktop "$pkgdir/usr/share/applications/giligili.desktop"
-    install -Dm644 logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/giligili.svg"
+    install -Dm755 "$srcdir/mpv/build/libmpv.so.2" "$pkgdir/usr/lib/giligili/libmpv.so.2"
+    install -Dm644 "$srcdir/mpv/build/glslang.LICENSE" "$pkgdir/usr/share/licenses/$pkgname/glslang"
+    install -Dm644 "$srcdir/mpv/build/libass.LICENSE" "$pkgdir/usr/share/licenses/$pkgname/libass"
+    install -Dm644 scripts/desktop/linux/giligili.desktop "$pkgdir/usr/share/applications/giligili.desktop"
+    install -Dm644 assets/brand/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/giligili.svg"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 crates/ui-kit/assets/iconoir/LICENSE "$pkgdir/usr/share/licenses/$pkgname/iconoir"
+    install -Dm644 assets/icons/iconoir/LICENSE "$pkgdir/usr/share/licenses/$pkgname/iconoir"
 }
