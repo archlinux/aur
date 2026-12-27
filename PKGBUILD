@@ -2,7 +2,7 @@
 # Upstream publishes only a Debian package for Linux; this repacks it.
 
 pkgname=openremote-bin
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Open-source cross-platform remote desktop with LAN pairing and self-hosting'
 arch=('x86_64')
@@ -41,7 +41,7 @@ conflicts=('openremote')
 options=('!strip' '!debug')
 
 # Build commit for this release asset, as listed in SOURCE_COMMIT.txt.
-_commit=cbac9654e20f6acc41de6cb6f3957f12ce57fa52
+_commit=4b394bc8e6c8139532f89d4d26c330da623aadf3
 _deb="open-remote-linux-x64-${pkgver}.deb"
 source=(
   # GitHub is used for now. Official CNB mirror (same file/SHA256, faster in China):
@@ -50,7 +50,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/LICENSE"
   "NOTICE::https://raw.githubusercontent.com/pepedd864/open-remote/${_commit}/NOTICE"
 )
-sha256sums=('31bb73462a296d6de78ec811e7e84811abf84993b4d4b297e4a85d83d38e1c5d'
+sha256sums=('165f10bc75cc0eff1f7b91ee27a33407b9e768e2ee1e2b947ba54b44e659fdd2'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '3495c97febfd2dadcf5a5365836e75feeb42d692c599d60a89540800aa937665')
 noextract=("${_deb}")
