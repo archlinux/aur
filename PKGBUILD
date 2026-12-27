@@ -1,7 +1,7 @@
 # Maintainer: Vladislav Minakov <v@minakov.pro>
 
 pkgname=mtproto.zig
-pkgver=1.15.4
+pkgver=1.15.7
 pkgrel=1
 pkgdesc="High-performance Telegram MTProto proxy written in Zig"
 arch=(any)
@@ -19,7 +19,7 @@ depends=(
 	'python-psutil'
 	'python-websockets'
 )
-sha256sums=('80f00a3dcc8a8ce11f273253ac197a1c165d15953a267c701bbabe6e8679819c'
+sha256sums=('322e02bc6501223dd5fbcde84cc8d0bb17b0d69ac7a851e66e2b0b6e35ee9f88'
             'd58880e0feeef1e9f157bd7469760e391bccf940a3cb8e1795dbb9bf0434c4d7'
             '7dcd7cf03d013b2d93bcb400867cc8d23f707d54018df3c752caaabe3725a425'
             'a089d6059846f1513ce566225c37b256ae2ac3cd9b18e0d85d1d473f3d067c90')
