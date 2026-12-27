@@ -1,0 +1,24 @@
+pkgbase = ae-eselect
+	pkgdesc = A modular configuration tool in the style of Gentoo eselect for aura-emerge: select profile, repositories and their keys, the world file, caches, the package database lock and Java environments - with Portage-like output.
+	pkgver = 1.5.0
+	pkgrel = 1
+	url = https://undercat037.github.io/aura-emerge/
+	install = ae-eselect.install
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = rust
+	makedepends = cargo
+	depends = gnupg
+	depends = curl
+	depends = pacman
+	depends = aura-emerge
+	provides = eselect
+	provides = ae-eselect
+	conflicts = portage
+	conflicts = portage-git
+	conflicts = eselect-git
+	conflicts = ae-eselect-git
+	source = ae-eselect::git+https://github.com/Undercat037/ae-eselect.git#tag=v1.5.0
+	sha256sums = 62b0c7e6dfaef8428c1aea91ab3f3866e8aee916a4da7d0989945df71c2e9bcc
+
+pkgname = ae-eselect
