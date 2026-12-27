@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=ognibuild
-pkgver=0.2.24
+pkgver=0.2.25
 pkgrel=1
 epoch=1
 pkgdesc="Detect and invoke build systems"
@@ -17,7 +17,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d966f7849a5cf334a76328dc348b2838033e21ffeadf2498203f158dc9455169')
+sha256sums=('aefdf460a3d7c924ac7189c77e38a3f494e1e307807b033cd3eb430460941749')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -29,8 +29,6 @@ build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  export CARGO_PROFILE_RELEASE_LTO=true
-  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   cargo build --frozen --release
 }
 
