@@ -1,6 +1,6 @@
 pkgbase = orgwarrior
 	pkgdesc = A taskwarrior-style command line for Org mode's agenda, through your running Emacs
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/aleksozolins/orgwarrior
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = orgwarrior
 	makedepends = python-hatchling
 	depends = python
 	depends = emacs
-	source = https://files.pythonhosted.org/packages/source/o/orgwarrior/orgwarrior-0.5.2.tar.gz
-	sha256sums = c6d3f8cb5a29ca43c0ca1be1f8319e1fe9683e578df84cd56539b1c074e3a9eb
+	source = https://files.pythonhosted.org/packages/source/o/orgwarrior/orgwarrior-0.6.0.tar.gz
+	sha256sums = 2794f1586f5223e41e1025de1e39dc8ba611c3f4489d5a3a0d998a169f6d89d5
 
 pkgname = orgwarrior
