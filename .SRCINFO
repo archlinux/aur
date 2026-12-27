@@ -1,12 +1,14 @@
 pkgbase = llama.cpp-cuda-stable-bin
 	pkgdesc = llama.cpp official stable release prebuilt binaries with the CUDA backend
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
 	depends = openssl-3
 	depends = cuda
 	depends = nvidia-utils
