@@ -1,14 +1,14 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=liboqs
 pkgver=0.17.0
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="C library for prototyping and experimenting with quantum-resistant cryptography"
 arch=(x86_64)
 url="https://openquantumsafe.org/liboqs/"
 license=(MIT)
 depends=(
-    gcc-libs
+    libgcc
     openssl
 )
 makedepends=(
