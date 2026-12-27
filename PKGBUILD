@@ -1,7 +1,7 @@
 # Maintainer: imjiaoyuan <imjiaoyuan@gmail.com>
 
 pkgname=repaq
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Fast lossless FASTQ compressor with ultra-high compression ratio"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 options=('!strip' '!debug')
 depends=('glibc' 'zlib')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('19720e87ce83327d8c8de6176fa85bb32ada4d722eea86ee5210d2d55cd4e787')
+sha256sums=('88351fb854fc882974b86d88298594748b99c646c95a424bc25c503a1c48e804')
 
 prepare() {
     cd "$srcdir/repaq-$pkgver"
