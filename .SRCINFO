@@ -1,23 +1,26 @@
 pkgbase = seer-gdb
 	pkgdesc = A gui frontend to gdb
-	pkgver = 2.7
+	pkgver = 2.8
 	pkgrel = 1
-	url = https://github.com/epasveer/seer.git
+	url = https://github.com/epasveer/seer
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cmake
+	makedepends = qt6-base
 	makedepends = qt6-svg
-	depends = libstdc++
-	depends = libgcc
-	depends = gdb
+	makedepends = qt6-charts
 	depends = glibc
-	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
+	depends = qt6-svg
 	depends = qt6-charts
+	depends = hicolor-icon-theme
 	provides = seergdb
-	source = seer-gdb::git+https://github.com/epasveer/seer.git#tag=v2.7
-	sha256sums = SKIP
+	options = !strip
+	source = seer-gdb-2.8::git+https://github.com/epasveer/seer.git#tag=v2.8
+	sha256sums = 96143600fcc9fb0da42485e907cd05daa378e601eac2d3cf6d13081db3cdfa0f
 
 pkgname = seer-gdb

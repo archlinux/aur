@@ -1,0 +1,5 @@
+[seer-gdb]
+source = "github"
+github = "epasveer/seer"
+use_latest_release = true
+prefix = "v"
