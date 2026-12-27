@@ -39,7 +39,7 @@ optdepends=(
   'hunspell-en_us: spell checking in English (or another hunspell dictionary)'
 )
 provides=(gravecord)
-conflicts=(gravecord gravecord-bin)
+conflicts=(gravecord gravecord-bin gravecord-git)
 options=(!strip !debug)
 # Upstream keeps only the last three nightly builds, so this pin must be
 # refreshed whenever a newer nightly is pushed.
