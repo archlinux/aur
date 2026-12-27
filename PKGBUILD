@@ -2,7 +2,7 @@
 
 pkgname=wfweb-appimage
 _appname=wfweb
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc='Headless wfview fork: control Icom transceivers from a web browser (AppImage release)'
 arch=('x86_64' 'aarch64')
@@ -39,5 +39,5 @@ package() {
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 sha256sums=('8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
-sha256sums_x86_64=('95e2efef5eab8a5d78784e0752163afea3762b625e750f2b7bf4a27c301bebaf')
-sha256sums_aarch64=('7c67d515cfd4b8551eab050b1ad3aae014ee7aebd0226d7a0286b4c6eff96fb4')
+sha256sums_x86_64=('445b5549cbafa3e625f6d3b836fa66cc9f1b9b54941dcf08dd1534390df225bb')
+sha256sums_aarch64=('445b5549cbafa3e625f6d3b836fa66cc9f1b9b54941dcf08dd1534390df225bb')
