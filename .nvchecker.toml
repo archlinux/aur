@@ -1,0 +1,5 @@
+[wego-bin]
+source = "github"
+github = "schachmat/wego"
+use_latest_release = true
+prefix = ""
