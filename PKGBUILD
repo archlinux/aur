@@ -2,7 +2,7 @@
 
 pkgname=python-cmake
 _name=${pkgname#python-}
-pkgver=4.5.1
+pkgver=4.5.2
 pkgrel=1
 epoch=
 pkgdesc="CMake is an open-source, cross-platform family of tools designed to build, test and package software"
@@ -35,7 +35,7 @@ optdepends=()
 options=('!strip' '!debug')
 source=("${_name}::git+${url}.git#tag=$pkgver")
 noextract=()
-sha256sums=('8bfe86f516b33d3789687e49734f79b922241e0b009676de90463749062eaf5e')
+sha256sums=('65588fb5280c0b634006da0e9796e66ece159ca0a96fea11d7cabf7bcd8a4adf')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
