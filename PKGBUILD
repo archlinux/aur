@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=autotrace
-pkgver=0.50.0
+pkgver=0.50.1
 pkgrel=1
 pkgdesc='A program for converting bitmap to vector graphics'
 arch=('x86_64')
@@ -21,7 +21,7 @@ checkdepends=(
     'ffmpeg'
     'procps-ng')
 source=("https://github.com/autotrace/autotrace/archive/${pkgver}/autotrace-${pkgver}.tar.gz")
-sha256sums=('7637ab581952d2075adb53eb36676de010e4c4198641897e206868dc775d6a24')
+sha256sums=('5161101df29886a08eee23b73b170e3710c7862661746a3f918e3ec288caf462')
 
 prepare() {
     cd "autotrace-${pkgver}"
