@@ -5,7 +5,7 @@ _epsonscan2_non_free_plugin_version='1.0.0.7'
 pkgname=epsonscan2
 pkgver=6.7.94.0
 _pkgver="$pkgver-1"
-pkgrel=1
+pkgrel=2
 arch=('armv7h' 'x86_64')
 pkgdesc="Epson scanner management utility"
 url="https://download-center.epson.com/"
@@ -71,19 +71,26 @@ prepare() {
   patch --directory="$srcdir/$pkgname-$_pkgver" --forward --binary \
         --strip=1 --input="$srcdir/0008-Fix-crash-simplex-only-ADF.patch"
 
-  # Remove Boost setting in CMake config that crashes the package build
+  # Remove Boost settings that crashes the package build
   find "$srcdir/$pkgname-$_pkgver" -type f -name CMakeLists.txt \
-       -exec sed -i '/BOOST_NO_CXX11_RVALUE_REFERENCES/d' {} \;
+       -exec sed -i '/BOOST_NO_CXX11/d' {} \;
 
-  for file in Standalone/lastusedsettings.cpp \
-              Standalone/defaultsettings.cpp \
-              CommonUtility/ESCommonTypedef.h \
+  for file in CommonUtility/ESCommonTypedef.h \
               Controller/Src/KeysValues/Key.hpp \
-              Controller/Src/KeysValues/KeyMgr.hpp
+              Controller/Src/KeysValues/KeyMgr.hpp \
+              Platform.h \
+              Standalone/defaultsettings.cpp \
+              Standalone/lastusedsettings.cpp
   do
-    sed -i '/BOOST_NO_CXX11_RVALUE_REFERENCES/d' \
+    sed -i '/BOOST_NO_CXX11/d' \
            "$srcdir/$pkgname-$_pkgver/src/$file"
   done
+
+  # The SaneWrapper module overrides the ‘delete’ operator, and the Boost library does the same.
+  # This causes an error when compiling with Boost 1.93 or later.
+  # Function renamed to ‘safe_free’ to fix the issue.
+  find "$srcdir/$pkgname-$_pkgver/src/SaneWrapper" -type f \
+       -exec sed -Ei '/^([[:space:]]+|#define.*)delete ?\(/ s/delete/safe_free/' {} \;
 
   # Remove support for older versions of CMake in the configuration scripts
   # (needed to build the package)
