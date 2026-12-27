@@ -3,27 +3,38 @@
 # lamboot-tools-bin: the Linux UEFI boot toolkit, packaged from the published
 # release tarball. The shell suite is shipped as-is; the bundled component
 # binaries (lamboot-capcheck, lamboot-reader) are the prebuilt static-musl
-# binaries carried in the tarball under vendor/bin/<arch>/. This is a -bin
-# package (it repackages upstream binaries) because those two components are not
-# yet open-sourced + on crates.io; see ../../PACKAGING.md.
+# binaries carried in the tarball under vendor/bin/<arch>/, which makes this a
+# -bin package. Their source is on crates.io and GitHub.
 
 pkgname=lamboot-tools-bin
 _pkgname=lamboot-tools
-pkgver=0.9.2
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Linux UEFI boot toolkit: diagnose, repair, migrate (GRUB/systemd-boot/rEFInd/Limine/LamBoot)"
 arch=('x86_64' 'aarch64')
 url="https://lamco.ai/products/lamboot-tools/"
 license=('MIT OR Apache-2.0')
 # bash + the userspace the scripts call; python3 for lamboot-inspect.
-depends=('bash' 'python3' 'gawk' 'util-linux' 'coreutils' 'findutils' 'sed'
+depends=('bash' 'python3' 'awk' 'util-linux' 'coreutils' 'findutils' 'sed'
          'efibootmgr' 'dosfstools')
+makedepends=('make')
+# packaging/dependencies.tsv is the one table every channel's dependencies come
+# from. Arch has no Recommends, so every weak dependency is an optdepends.
 optdepends=('gptfdisk: GPT partitioning for lamboot-migrate'
+            'parted: partition table changes in lamboot-migrate'
             'jq: richer JSON post-processing and the capcheck bridge'
             'rsync: file migration in lamboot-migrate'
+            'file: file type checks'
+            'openssl: Secure Boot key generation'
+            'binutils: Unified Kernel Image sections'
+            'virt-firmware: OVMF variable stores for virt-fw-vars'
             'mokutil: Secure Boot MOK enrollment'
             'sbsigntools: Secure Boot signing in lamboot-signing-keys'
+            'bubblewrap: the sandbox for offline repair'
             'qemu-img: disk-image handling for lamboot-uki-build'
+            'tpm2-tools: TPM checks'
+            'cryptsetup: encrypted root checks in lamboot-migrate'
+            'dracut: initramfs checks'
             'systemd-ukify: Unified Kernel Image builds')
 provides=('lamboot-tools' 'lamboot-capcheck' 'lamboot-reader' 'lamboot-migrate')
 conflicts=('lamboot-tools' 'lamboot-capcheck' 'lamboot-reader' 'lamboot-migrate')
@@ -31,11 +42,19 @@ conflicts=('lamboot-tools' 'lamboot-capcheck' 'lamboot-reader' 'lamboot-migrate'
 options=('!strip')
 
 # One published tarball for every arch; it carries vendor/bin for both arches.
-# The render step computes the checksum at publish; SKIP until then.
-source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/lamco-admin/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('270ec6dbbc885e479f8a12c7d1230afc6a11dedd1d4109fbcfd6d53f79adee2d')
+# makepkg checks the detached signature against the maintainer's key below.
+source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/lamco-admin/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz"
+        "${_pkgname}-${pkgver}.tar.gz.asc::https://github.com/lamco-admin/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz.asc")
+sha256sums=('643e16b378be8b3918d639830254c3550fc903ad8f92ce98e0157a68d2a2d070'
+            'SKIP')
+validpgpkeys=('CA11F781516743D5D9A1A12F17B95B68A50CD3A7')  # Greg Lamberson (Debian packaging)
 
 install=lamboot-tools-bin.install
+
+build() {
+    cd "${srcdir}/${_pkgname}-${pkgver}"
+    make build PREFIX=/usr
+}
 
 package() {
     cd "${srcdir}/${_pkgname}-${pkgver}"
@@ -47,75 +66,25 @@ package() {
         return 1
     fi
 
-    # Shared library + python helper -> /usr/lib/lamboot-tools (the tools' built-in
-    # default ${LAMBOOT_LIB_DIR:-/usr/lib/lamboot-tools}; not a libdir variant).
-    install -d "${pkgdir}/usr/lib/lamboot-tools"
-    install -Dm0644 lib/lamboot-toolkit-lib.sh     "${pkgdir}/usr/lib/lamboot-tools/lamboot-toolkit-lib.sh"
-    install -Dm0644 lib/lamboot-toolkit-help.sh    "${pkgdir}/usr/lib/lamboot-tools/lamboot-toolkit-help.sh"
-    install -Dm0644 lib/esp-deploy.sh              "${pkgdir}/usr/lib/lamboot-tools/esp-deploy.sh"
-    install -Dm0644 lib/lamboot-capcheck-bridge.sh "${pkgdir}/usr/lib/lamboot-tools/lamboot-capcheck-bridge.sh"
-    install -Dm0755 lib/_nvram_set_first_boot.py   "${pkgdir}/usr/lib/lamboot-tools/_nvram_set_first_boot.py"
+    # The tarball's own install, the one every other channel runs: the shell
+    # tools, every library file the ship list names, the Python tools, the man
+    # pages, the inspect verdict unit and the examples. lamboot-inspect is left
+    # to the alternatives helper (LamBoot's own package installs the same tool,
+    # and two packages can't own one path); the unit is enabled by the install
+    # script below.
+    make install DESTDIR="${pkgdir}" PREFIX=/usr INSPECT_MODE=alternatives \
+        ENABLE_UNITS=0 INSTALL_FIRMWARE=0
 
-    # Shell tools -> /usr/bin
-    install -d "${pkgdir}/usr/bin"
-    local _t
-    for _t in lamboot-diagnose lamboot-esp lamboot-backup lamboot-repair \
-              lamboot-migrate lamboot-doctor lamboot-toolkit lamboot-uki-build \
-              lamboot-signing-keys; do
-        install -Dm0755 "tools/${_t}" "${pkgdir}/usr/bin/${_t}"
-    done
-
-    # lamboot-inspect: real script + sibling package in /usr/lib/lamboot-tools,
-    # relative PATH symlink so the script's realpath-based package lookup works.
-    install -Dm0755 tools/lamboot-inspect "${pkgdir}/usr/lib/lamboot-tools/lamboot-inspect"
-    cp -a tools/lamboot_inspect "${pkgdir}/usr/lib/lamboot-tools/"
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_inspect" -type d -exec chmod 0755 {} +
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_inspect" -type f -exec chmod 0644 {} +
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_inspect" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
-    # /usr/bin/lamboot-inspect and its man page are made by the install script:
-    # LamBoot's own package installs the same tool, and two packages can't own
-    # one path.
-    install -Dm0755 tools/lamboot-inspect-alternative "${pkgdir}/usr/lib/lamboot-tools/lamboot-inspect-alternative"
-    install -d "${pkgdir}/usr/lib/lamboot-tools/man"
-    gzip -9n -c man/lamboot-inspect.1 > "${pkgdir}/usr/lib/lamboot-tools/man/lamboot-inspect.1.gz"
-
-    # lamboot-nvram: same layout as lamboot-inspect, with its own PATH link.
-    # Released in 0.9.0; no package installed it until now.
-    install -Dm0755 tools/lamboot-nvram "${pkgdir}/usr/lib/lamboot-tools/lamboot-nvram"
-    cp -a tools/lamboot_nvram tools/lamboot_toolkit "${pkgdir}/usr/lib/lamboot-tools/"
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_toolkit" -name '__pycache__' -type d -prune -exec rm -r {} + 2>/dev/null || true
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_toolkit" -type d -exec chmod 0755 {} +
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_toolkit" -type f -exec chmod 0644 {} +
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_nvram" -name '__pycache__' -type d -prune -exec rm -r {} + 2>/dev/null || true
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_nvram" -type d -exec chmod 0755 {} +
-    find "${pkgdir}/usr/lib/lamboot-tools/lamboot_nvram" -type f -exec chmod 0644 {} +
-    ln -s ../lib/lamboot-tools/lamboot-nvram "${pkgdir}/usr/bin/lamboot-nvram"
-
-    # Vendored component binaries -> /usr/bin (arch-matching). The capcheck bridge
-    # finds lamboot-capcheck via `command -v`; lamboot-reader is a standalone CLI.
+    # Vendored component binaries, arch-matching, byte for byte as shipped.
     install -Dm0755 "vendor/bin/${_va}/lamboot-capcheck" "${pkgdir}/usr/bin/lamboot-capcheck"
     install -Dm0755 "vendor/bin/${_va}/lamboot-reader"   "${pkgdir}/usr/bin/lamboot-reader"
 
-    # Man pages (skip pve pages - those tools are not in this package).
-    local _m
-    for _m in man/*.1; do
-        [ -f "${_m}" ] || continue
-        case "$(basename "${_m}")" in lamboot-pve-*|lamboot-inspect.1) continue ;; esac
-        install -Dm0644 "${_m}" "${pkgdir}/usr/share/man/man1/$(basename "${_m}")"
-    done
-    [ -f man/lamboot-tools-schema.5 ] && install -Dm0644 man/lamboot-tools-schema.5 "${pkgdir}/usr/share/man/man5/lamboot-tools-schema.5"
-    [ -f man/lamboot-tools.7 ]        && install -Dm0644 man/lamboot-tools.7        "${pkgdir}/usr/share/man/man7/lamboot-tools.7"
-
-    # Licenses -> Arch convention. Include the bundled-binary third-party notices.
-    install -Dm0644 LICENSE-MIT    "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE-MIT"
-    install -Dm0644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE-APACHE"
+    # Licenses -> Arch convention, with the bundled-binary third-party notices.
+    install -Dm0644 LICENSE-MIT    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
+    install -Dm0644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
     local _n
     for _n in vendor/notices/*.md; do
-        [ -f "${_n}" ] && install -Dm0644 "${_n}" "${pkgdir}/usr/share/licenses/${_pkgname}/$(basename "${_n}")"
+        [ -f "${_n}" ] && install -Dm0644 "${_n}" "${pkgdir}/usr/share/licenses/${pkgname}/$(basename "${_n}")"
     done
-
-    # Docs: README, CHANGELOG, provenance record.
-    install -Dm0644 README.md    "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
-    install -Dm0644 CHANGELOG.md "${pkgdir}/usr/share/doc/${_pkgname}/CHANGELOG.md"
-    [ -f vendor/BINARY-PROVENANCE.txt ]    && install -Dm0644 vendor/BINARY-PROVENANCE.txt    "${pkgdir}/usr/share/doc/${_pkgname}/BINARY-PROVENANCE.txt"
+    install -Dm0644 vendor/BINARY-PROVENANCE.txt "${pkgdir}/usr/share/doc/${_pkgname}/BINARY-PROVENANCE.txt"
 }

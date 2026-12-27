@@ -1,14 +1,25 @@
 # lamboot-inspect also comes with LamBoot's own package, so neither owns
 # /usr/bin/lamboot-inspect. Each registers its copy and the newer one runs.
+# The post-boot verdict unit is enabled here: it does nothing on a host with no
+# LamBoot trust log.
 post_install() {
     /usr/lib/lamboot-tools/lamboot-inspect-alternative register /usr/lib/lamboot-tools
+    systemctl enable lamboot-inspect.service >/dev/null 2>&1 || true
 }
 
 post_upgrade() {
-    post_install
+    /usr/lib/lamboot-tools/lamboot-inspect-alternative register /usr/lib/lamboot-tools
 }
 
 pre_remove() {
-    /usr/lib/lamboot-tools/lamboot-inspect-alternative unregister /usr/lib/lamboot-tools
+    # An armed GRUB removal runs this program at the next boot: cancel it, which
+    # removes nothing from the system.
+    armed=/var/lib/lamboot-tools/remove-grub.armed.json
+    if [ -f "$armed" ] && grep -qF '"/usr/bin/lamboot-migrate"' "$armed"; then
+        /usr/bin/lamboot-migrate remove-grub --disarm ||
+            echo "warning: the armed GRUB removal could not be canceled; remove $armed" >&2
+    fi
+    systemctl disable lamboot-inspect.service >/dev/null 2>&1 || true
+    /usr/lib/lamboot-tools/lamboot-inspect-alternative unregister /usr/lib/lamboot-tools || true
     find /usr/lib/lamboot-tools -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
 }
