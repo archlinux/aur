@@ -2,13 +2,13 @@
 
 pkgname=codewhale
 pkgver=0.10.5
-pkgrel=1
+pkgrel=2
 pkgdesc="CodeWhale (formerly DeepSeek-TUI) - DeepSeek-first agentic terminal for open-source coding models"
 arch=('x86_64' 'aarch64')
 # Upstream moved from Hmbown/CodeWhale to the codewhale-hq organization.
 url="https://github.com/codewhale-hq/Codewhale"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'dbus')
+depends=('glibc' 'libgcc' 'dbus')
 makedepends=('rust' 'cargo')
 # The experimental extension host ([features] extension_host) runs the embedded
 # TypeScript bundle in Node; Bun is only qualified on macOS.
