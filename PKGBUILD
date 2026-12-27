@@ -1,14 +1,14 @@
 # Maintainer: Mark Roboff <mark.roboff@bluecircuit.ai>
 pkgname=vm-curator
 pkgver=1.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A TUI application to manage QEMU/KVM VMs"
 arch=('x86_64')
 url="https://github.com/mroboff/vm-curator"
 license=('MIT')
 # qemu-desktop (not qemu-base): qemu-base is the headless build with no GTK/SDL/
 # SPICE display or audio modules, which leaves VMs unable to open a window.
-depends=('gcc-libs' 'systemd-libs' 'qemu-desktop')
+depends=('glibc' 'libgcc' 'systemd-libs' 'qemu-desktop')
 makedepends=('cargo' 'systemd')
 optdepends=(
     'edk2-ovmf: UEFI boot support'
