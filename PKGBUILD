@@ -3,7 +3,7 @@
 pkgname="booruflow-bin"
 pkgdesc="An open-source, cross-platform booru browser and image downloader."
 pkgrel=1
-pkgver=0.15.0
+pkgver=0.16.0
 
 url="https://github.com/normalllll/BooruFlow"
 arch=('x86_64')
@@ -14,9 +14,9 @@ depends=('gtk3' 'gcc-libs')
 option=('!strip')
 
 source=(
-  "https://github.com/normalllll/BooruFlow/releases/download/v${pkgver}%2B44/linux_amd64.deb"
+  "https://github.com/normalllll/BooruFlow/releases/download/v${pkgver}%2B45/linux_amd64.deb"
 )
-sha256sums=('7196b4059a0bf1262479e4695a356edf2ff582b9aaf4eedc4163e6e630b15647')
+sha256sums=('c8e039715e45bb687bde26c46d50a854899b7470830e06351c70990422cdafae')
 
 prepare() {
   bsdtar -xf "${srcdir}/linux_amd64.deb" -C "${srcdir}" data.tar.zst
