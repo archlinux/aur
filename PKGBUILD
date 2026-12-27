@@ -2,7 +2,7 @@
 pkgname=plasma-taskbar-taskmanager-shortcut
 pkgver=1.0.2
 pkgrel=1
-pkgdesc="Adds a Task Manager entry to the KDE Plasma 6 panel right-click menu"
+pkgdesc="Windows-style Task Manager shortcut for the KDE Plasma 6 taskbar right-click menu"
 arch=(x86_64)
 url="https://github.com/BloodshedRomance/$pkgname"
 license=(LGPL-2.0-or-later)
