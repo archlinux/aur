@@ -1,17 +1,17 @@
 # Maintainer: Kfftfuftur <aur [at] kfftfuftur [dot] de>
 
 pkgname=brother-dcp-t780dw
-pkgver=3.6.1_1
+pkgver=3.6.3_0
 pkgrel=1
 pkgdesc="LPR and CUPS driver for the Brother DCP-T780DW"
 arch=('x86_64')
-url="https://support.brother.com/g/b/downloadend.aspx?c=us&lang=en&prod=mfcl3780cdw_us_as&os=128&dlid=dlf105764_000&flang=4&type3=10283"
+url="https://support.brother.com/g/b/producttop.aspx?c=gb&lang=en&prod=dcpt780dw_eu_as"
 license=('LicenseRef-brother')
 depends=('cups' 'ghostscript' 'perl' 'lib32-glibc')
 optdepends=('brscan4: scanner support')
 _pkgfilename="dcpt780dwpdrv-${pkgver/_/-}.amd64.deb"
 source=("https://download.brother.com/welcome/dlf106531/${_pkgfilename}")
-sha256sums=('1013896a946f14781e62f8a42b6e219bd0de4ca7e03bbdc28feb9e55329d6026')
+sha256sums=('c197464da15962255c873eb573932ac8683b3cf38fcc420f1691b66c26b11bd4')
 
 package(){
     tar -xaf "${srcdir}/data.tar.gz" -C "${pkgdir}/"
