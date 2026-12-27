@@ -3,7 +3,7 @@
 pkgname=fluent-gtk-theme-fixed-git
 _name=fluent-gtk-theme
 _fixes=fluent
-pkgver=2025.04.17.r44.g7a49a46.f29.78ae454
+pkgver=2025.04.17.r44.g7a49a46.f30.6d99e4f
 pkgrel=1
 pkgdesc="Fluent design GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
@@ -93,14 +93,56 @@ prepare() {
   setconf install-wallpapers.sh WALLPAPER_DIR "$pkgdir/usr/share/backgrounds"
 }
 
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
+  fi
+  read -r -a words <<< "${answer//,/ }"
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
+      return 1
+    fi
+  done
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
+# standard size. Fluent has no color schemes; "square" is its square window buttons.
 package() {
   cd "${_name}"
+  local list accents tweaks
+  list=$(_pick "${theme_accents:-}" 'Fluent accents' 'all' \
+    default purple pink red orange yellow green teal grey) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'Fluent: choose at least one of the accents'; return 1; }
+  list=$(_pick "${theme_tweaks:-}" 'Fluent tweaks' 'solid round float noborder' \
+    solid round float noborder blur square) || return 1
+  mapfile -t tweaks <<< "$list"
+  [[ -n $list ]] || tweaks=()
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
   install -d "${pkgdir}/usr/share/themes"
-  # every accent, standard size, solid, round, floating panel, no border
   # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -t all -i default -s standard --tweaks solid round float noborder \
-    -d "${pkgdir}/usr/share/themes"
+  TERM=${TERM:-dumb} ./install.sh -t "${accents[@]}" -i default -s standard \
+    ${tweaks[0]+--tweaks "${tweaks[@]}"} -d "${pkgdir}/usr/share/themes"
   rm -rf "${pkgdir}"/usr/share/themes/{Fluent,Fluent-*}/gnome-shell/extensions
 
   install -d "${pkgdir}/usr/share/doc/${_name}"
