@@ -1,5 +1,5 @@
 pkgname=openmodelica-git
-pkgver=r41008.451e9faade
+pkgver=r41221.9a536ef759
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
@@ -47,6 +47,7 @@ build() {
     -DOM_USE_SYSTEM_ZMQ=ON \
     -DOM_USE_SYSTEM_QWT=ON \
     -DOM_UNITY_BUILD=ON \
+    -DRUST_OMC_PROFILE=release \
     -B build .  -B build .
   cmake --build build
 }
