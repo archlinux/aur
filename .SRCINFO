@@ -1,6 +1,6 @@
 pkgbase = okshell
 	pkgdesc = A customizable shell for Wayland
-	pkgver = 0.26.0
+	pkgver = 0.26.1
 	pkgrel = 1
 	url = https://github.com/JohnOberhauser/OkShell
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = okshell
 	optdepends = umbriel: supported compositor
 	optdepends = xdg-utils: open saved screenshots and recordings
 	options = !lto
-	source = okshell-0.26.0.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.26.0.tar.gz
-	sha256sums = b1cf8ecea8b80faab12986e95f7f2cf8d182e9f694128143d6ed2f61e013575f
+	source = okshell-0.26.1.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.26.1.tar.gz
+	sha256sums = 6af2eb70733e16c65476b5b81b76539476072d72c00bee487717bbf6d05800c3
 
 pkgname = okshell
