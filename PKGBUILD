@@ -9,7 +9,7 @@ pkgname=(
 _vst3sdk_commit=3ff02a8fb91f8e14f61c4e26130841b51d601575
 _bundled_vst3sdk=1
 pkgver=r3077.42e0794d
-pkgrel=1
+pkgrel=2
 pkgdesc="A modern and transparent way to use Windows VST2 and VST3 plugins on Linux (git version branch=new-wine10-embedding)"
 arch=(x86_64)
 url="https://github.com/robbert-vdh/yabridge"
@@ -109,8 +109,9 @@ build() {
 package_yabridge-wine10-git() {
   groups=(pro-audio)
   depends=(
-    gcc-libs
     glibc
+    libgcc
+    libstdc++
     libxcb
     sh
     wine
@@ -128,8 +129,8 @@ package_yabridge-wine10-git() {
 
 package_yabridgectl-wine10-git() {
   depends=(
-    gcc-libs
     glibc
+    libgcc
   )
   provides=(yabridgectl)
   conflicts=(yabridgectl)

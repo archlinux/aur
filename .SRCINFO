@@ -1,7 +1,7 @@
 pkgbase = yabridge-wine10-git
 	pkgdesc = A modern and transparent way to use Windows VST2 and VST3 plugins on Linux (git version branch=new-wine10-embedding)
 	pkgver = r3077.42e0794d
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/robbert-vdh/yabridge
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -36,8 +36,9 @@ pkgbase = yabridge-wine10-git
 
 pkgname = yabridge-wine10-git
 	groups = pro-audio
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libxcb
 	depends = sh
 	depends = wine
@@ -48,7 +49,7 @@ pkgname = yabridge-wine10-git
 
 pkgname = yabridgectl-wine10-git
 	pkgdesc = Optional utility to help set up and manage yabridge (git version)
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = yabridgectl
 	conflicts = yabridgectl
