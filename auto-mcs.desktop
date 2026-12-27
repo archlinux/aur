@@ -1,14 +1,11 @@
 [Desktop Entry]
-Comment=
-Exec=auto-mcs
-GenericName=Cross-platform Minecraft server manager
-Icon=auto-mcs
-Name=Auto MCS
-NoDisplay=false
-Path=
-StartupNotify=true
-Terminal=false
-TerminalOptions=
 Type=Application
-X-KDE-SubstituteUID=false
-X-KDE-Username=
+Name=auto-mcs
+GenericName=Minecraft Server Manager
+Comment=Create and manage Minecraft servers
+Exec=auto-mcs
+Icon=auto-mcs
+Terminal=false
+Categories=Game;
+Keywords=minecraft;server;
+StartupWMClass=auto-mcs
