@@ -1,0 +1,9 @@
+_reload_udev() {
+  udevadm control --reload 2>/dev/null || :
+  udevadm trigger --subsystem-match=hidraw 2>/dev/null || :
+  udevadm trigger --subsystem-match=usb --attr-match=idVendor=e126 2>/dev/null || :
+}
+
+post_install() { _reload_udev; }
+post_upgrade() { _reload_udev; }
+post_remove() { _reload_udev; }

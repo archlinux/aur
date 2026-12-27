@@ -1,0 +1,30 @@
+pkgbase = ergohaven-entropy-bin
+	pkgdesc = Configurator for Vial-QMK and Vial-RMK keyboards and input devices
+	pkgver = 0.8
+	pkgrel = 1
+	url = https://github.com/ergohaven/entropy
+	install = ergohaven-entropy.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc>=2.39
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrender
+	depends = wayland
+	optdepends = xdg-desktop-portal: file dialogs
+	optdepends = ibus: Text Expander on Wayland
+	provides = ergohaven-entropy=0.8
+	conflicts = ergohaven-entropy
+	conflicts = entropy
+	options = !strip
+	options = !debug
+	source = https://github.com/ergohaven/entropy/releases/download/v0.8/entropy-v0.8-x86_64.pkg.tar.zst
+	sha256sums = 1dad1f782c731586159073a648f3ea744b23a7416133c57ca4451b72f470bd08
+
+pkgname = ergohaven-entropy-bin
