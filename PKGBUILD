@@ -3,14 +3,14 @@
 pkgname=deepcode-cli-bin
 _pkgname=deepcode-cli
 pkgver=0.7.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal AI coding assistant optimized for the deepseek-v4 model (deep thinking, agent skills, MCP)"
 # The 0.4.0 npm release keeps sharp external, including native platform addons.
 arch=('x86_64' 'aarch64')
 url="https://github.com/lessweb/deepcode-cli"
 license=('MIT')
 # npm resolves sharp and its native libvips dependencies into the module tree.
-depends=('nodejs>=22' 'glibc' 'gcc-libs')
+depends=('nodejs>=22' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('npm')
 provides=('deepcode' "${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
