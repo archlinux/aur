@@ -1,7 +1,7 @@
 # Maintainer: Matvel007 <Matvel007@users.noreply.github.com>
 pkgname=mechrevocenterdistro
 pkgver=1.0.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Linux control center for MECHREVO laptops'
 arch=('x86_64')
 url='https://github.com/Matvel007/MechrevoCenterDistro'
