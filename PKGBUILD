@@ -2,12 +2,12 @@
 
 pkgname=deepseek-reasonix-tui-bin
 pkgver=2.61.0
-pkgrel=1
+pkgrel=2
 pkgdesc="DeepSeek-Reasonix CLI - Reasonix TUI client for DeepSeek models (terminal UI)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/esengine/DeepSeek-Reasonix"
 license=('MIT')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 provides=('deepseek-reasonix-tui' 'reasonix-tui' 'reasonix')
 conflicts=('deepseek-reasonix-tui' 'reasonix-tui' 'reasonix')
 options=('!strip')
