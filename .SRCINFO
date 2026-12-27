@@ -1,6 +1,6 @@
 pkgbase = lazycat-ime-bin
 	pkgdesc = 懒猫隐私输入法：Fcitx5 输入法插件与 Qt6 语音伴侣，自带雾凇拼音、双拼、五笔等方案
-	pkgver = 0.7.13
+	pkgver = 0.7.14
 	pkgrel = 1
 	url = https://lazycat.cloud/
 	install = lazycat-ime-bin.install
@@ -18,7 +18,7 @@ pkgbase = lazycat-ime-bin
 	conflicts = lazycat-ime
 	options = !strip
 	options = !debug
-	source = lzc-ime-v0.7.13.tar.gz::https://dl.lazycatmicroserver.com/client/lzc-input-method/linux-x86_64/lzc-ime-v0.7.13.tar.gz
-	sha256sums = e23d47563b08b84fcd2304c0f96bbfd892cf76fee01557fcaaea6df111af02f9
+	source = lzc-ime-v0.7.14.tar.gz::https://dl.lazycatmicroserver.com/client/lzc-input-method/linux-x86_64/lzc-ime-v0.7.14.tar.gz
+	sha256sums = c537bee9a69a9128157080026239bbb1d68a8fc2d5e1e51ffb8139e992af754b
 
 pkgname = lazycat-ime-bin
