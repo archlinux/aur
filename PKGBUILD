@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=deckcraft-nightly-bin
-pkgver=0.20.0.nightly.20261226.51874746895.1.gcf4aeb02a34a
+pkgver=0.21.0.nightly.20261227.52035347061.1.g5231addccf8a
 pkgrel=1
 pkgdesc="DeckCraft presentation editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/deckcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261226.51874746895.1.gcf4aeb02a34a/deckcraft-0.20.0-nightly.20261226.51874746895.1.gcf4aeb02a34a-linux-x86_64-nightly.tar.gz")
-sha256sums=('0a61055b79cbed6b2b3ecc68a4344fee0c0db291baaadca367b38ee348cc2e25')
+source=("https://github.com/storytold/deckcraft/releases/download/v0.21.0-nightly.20261227.52035347061.1.g5231addccf8a/deckcraft-0.21.0-nightly.20261227.52035347061.1.g5231addccf8a-linux-x86_64-nightly.tar.gz")
+sha256sums=('8cafa6ffd78c3836fa46f9ee52eec57fda073db6e522e1b1afcc54e36df511f9')
 
 package() {
     install -Dm755 "deckcraft" "$pkgdir/usr/bin/deckcraft-nightly"
