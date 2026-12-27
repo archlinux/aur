@@ -4,7 +4,7 @@ pkgname=vvc-vtm
 _gitname=VVCSoftware_VTM
 _short=VTM
 pkgver=24.0
-pkgrel=2
+pkgrel=3
 pkgdesc='VTM reference software for VVC (H.266)'
 url="https://vcgit.hhi.fraunhofer.de/jvet/${_gitname}"
 arch=('x86_64')
@@ -17,6 +17,7 @@ b2sums=('18544ffa6432b3ef57d425f31d8089d47c91cb35c5730d6bd9258a0f6c21a7953266737
 prepare() {
     cd "${_gitname}-${_short}-${pkgver}"
     sed '/#include/a#include<cstdint>' -i source/Lib/CommonLib/TypeDef.h source/Lib/Utilities/program_options_lite.h
+    sed -i 's/bb_enable_warnings( gcc warnings-as-errors -Wno-sign-compare)/bb_enable_warnings( gcc -Wno-sign-compare)/' CMakeLists.txt
 }
 
 build() {

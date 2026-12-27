@@ -1,7 +1,7 @@
 pkgbase = vvc-vtm
 	pkgdesc = VTM reference software for VVC (H.266)
 	pkgver = 24.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM
 	arch = x86_64
 	license = BSD
