@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=arch-gtk
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux."
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
   'python-cairo: Solo system tray status badges'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('46e5d2b600688c3bfbdbfe5c407c98506294c57cbc8f7cc71d2ec98a64b61ed9')
+sha256sums=('8c38cdba7cb859a1a1ad8cc54b822bc24c0871bccb304bd6f4ab3fd9f93d0745')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
