@@ -1,12 +1,12 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.24.1
+pkgver=2026.12.27.1
 pkgrel=1
 pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
 url="https://github.com/OffbeatDX/spice2tux"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libpipewire' 'python' 'xdg-utils')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libpipewire' 'libva' 'python' 'xdg-utils')
 makedepends=('librsvg')
 optdepends=(
     'wine: run spice64.exe (or use Steam Proton / Lutris Wine 10.1+)'
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('a5f975f8d8658654d05becfa417d1b1f1e65a6e8488a6670b6109a079fcdc5d8')
+sha256sums=('d945221fff833c5551dfc9863cf93b6ffb9c7e41f8533ea9229ac76b13af9374')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
@@ -48,10 +48,12 @@ package() {
     python -m compileall -q -f -d /usr/lib/spice2tux/launcher "$root/launcher/spice2tux"
 
     install -Dm755 runtime/bin/spice2tux-pipewire "$root/runtime/bin/spice2tux-pipewire"
+    install -Dm755 runtime/bin/spice2tux-encoder "$root/runtime/bin/spice2tux-encoder"
+    install -Dm755 runtime/bin/spice2tux-camera "$root/runtime/bin/spice2tux-camera"
     install -Dm755 runtime/lib/libspice2tux-pcsc-filter.so "$root/runtime/lib/libspice2tux-pcsc-filter.so"
     install -Dm644 runtime/alsa.conf "$root/runtime/alsa.conf"
     local dll
-    for dll in SpicePipeWireASIO.dll dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll SpiceTouch.dll; do
+    for dll in SpicePipeWireASIO.dll dsdmo.dll x32/dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll SpiceTouch.dll SpiceCamera.dll; do
         install -Dm755 "runtime/plugins/$dll" "$root/runtime/plugins/$dll"
     done
     install -Dm755 runtime/plugins/record/nvEncodeAPI64.dll \
@@ -107,7 +109,7 @@ EOF
     <ul>
       <li>Desktop launcher for managing saved games, settings, spicecfg, and shortcuts</li>
       <li>Built-in low-latency PipeWire ASIO bridge for ASIO and exclusive-WASAPI games</li>
-      <li>Drop-in DirectSound FX (dsdmo.dll), WMAv2 keysound decoding, and optional software recording</li>
+      <li>Drop-in DirectSound FX (dsdmo.dll), WMAv2 keysound decoding, and optional Play Video recording</li>
       <li>Automatic 120 Hz display sync and portrait rotation across KDE, Hyprland, wlroots, GNOME, and X11</li>
       <li>Per-game desktop menu entries and Steam shortcut integration</li>
     </ul>
