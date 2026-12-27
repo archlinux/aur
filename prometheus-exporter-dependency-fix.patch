@@ -1,0 +1,13 @@
+--- a/tools/meson.build	2026-12-27 19:57:55.880467805 +0100
++++ a/tools/meson.build	2026-12-27 19:57:07.608032354 +0100
+@@ -23,8 +23,8 @@
+ endif
+ 
+ if compile_prometheus
+-	prometheuslib = static_library('prometheus', 'prometheus-exporter.c', include_directories: [inc, '../contrib/contrib_cJSON'], dependencies: [microhttpd, cjson_lib])
+-	prometheus_dep = declare_dependency(link_with: prometheuslib, include_directories: include_directories('.'), dependencies: [microhttpd, cjson_lib])
++	prometheuslib = static_library('prometheus', 'prometheus-exporter.c', include_directories: [inc, '../contrib/contrib_cJSON'], dependencies: [microhttpd, cjson_lib, cc.find_library('ws2_32')])
++	prometheus_dep = declare_dependency(link_with: prometheuslib, include_directories: include_directories('.'), dependencies: [microhttpd, cjson_lib, cc.find_library('ws2_32')])
+ 	tools_dependencies += prometheus_dep
+ 
+ 	# Feed real exporter output to the OpenMetrics parser regression test.
