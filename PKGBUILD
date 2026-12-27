@@ -2,8 +2,8 @@
 # Source: https://github.com/alcxyz/DankCalendar/tree/main/aur
 # scripts/aur-package.sh fills in pkgver and _commit.
 pkgname=dux-shell-plugin-dankcalendar
-pkgver=0.8.0
-_commit=3e4a507fc1118016b5e2ff7bbef7ef8332e5f5f1
+pkgver=0.8.1
+_commit=18f16750527dae9f79d439e1f73a1fef9d17cf9b
 pkgrel=1
 pkgdesc='CalDAV and Google calendar plugin for Dux Shell (DMS)'
 arch=(x86_64 aarch64)
