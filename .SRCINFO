@@ -1,6 +1,6 @@
 pkgbase = grok-bot-desktop-bin
 	pkgdesc = Grok Bot desktop agent from xAI (official RPM, app files unmodified)
-	pkgver = 1.15.0
+	pkgver = 1.15.1
 	pkgrel = 1
 	url = https://cursor.com
 	install = grok-bot.install
@@ -29,12 +29,12 @@ pkgbase = grok-bot-desktop-bin
 	conflicts = sand
 	conflicts = grokbot-linux-port
 	conflicts = grokbot-linux-port-bin
-	noextract = grok-bot-1.15.0-1.x86_64.rpm
+	noextract = grok-bot-1.15.1-1.x86_64.rpm
 	options = !strip
 	options = !debug
-	source = https://downloads.cursor.com/yumrepo/grok-bot/grok-bot-1.15.0-1.x86_64.rpm
+	source = https://downloads.cursor.com/yumrepo/grok-bot/grok-bot-1.15.1-1.x86_64.rpm
 	source = grok-bot.sh
-	sha256sums = 837070a5b297f75e5c96a1f2ec9b79dff354edaf06561f3e7f8fab8e0559d8ec
+	sha256sums = 351e9a9612b92a6a153e2ce156e4f39ea6632f817958bf8a6c56570678988a5b
 	sha256sums = 6da60599ec9f6a058637661d2363156edec72af41e0ff884207cdaacbf686895
 
 pkgname = grok-bot-desktop-bin
