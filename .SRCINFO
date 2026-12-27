@@ -1,0 +1,26 @@
+pkgbase = ultrarig-cube-editor-bin
+	pkgdesc = Unofficial package of UltraRig Cube Editor, editor for the Cube Baby running UltraRig. Support: https://github.com/manuaguirre9/ultrarig
+	pkgver = 14.1.0.u39
+	pkgrel = 1
+	url = https://ultrarig.app/cube
+	arch = x86_64
+	license = LicenseRef-PolyForm-Strict-1.0.0
+	depends = gtk3
+	depends = libnotify
+	depends = nss
+	depends = libxss
+	depends = libxtst
+	depends = xdg-utils
+	depends = at-spi2-core
+	depends = util-linux-libs
+	depends = libsecret
+	depends = alsa-lib
+	provides = ultrarig-cube-editor
+	conflicts = ultrarig-cube-editor
+	noextract = UltraRig-Cube-Editor-14.1.0-cube.a4875c25-x86_64.AppImage
+	options = !strip
+	options = !debug
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/cube-u39/UltraRig-Cube-Editor-14.1.0-cube.a4875c25-x86_64.AppImage
+	sha256sums = 56183f898f357b4ac6832a5de995613881269f0f63c44867be7662a709780570
+
+pkgname = ultrarig-cube-editor-bin
