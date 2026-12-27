@@ -4,7 +4,7 @@ pkgname=magnetic-gtk-theme-fixed-git
 _name=magnetic-gtk-theme
 _fixes=magnetic
 pkgver=r53.g6d315e6.f37.1137c9b
-pkgrel=1
+pkgrel=2
 pkgdesc="Magnetic GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
 url='https://github.com/vinceliuice/Magnetic-gtk-theme'
@@ -124,7 +124,17 @@ _pick() {
   ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
 }
 
-# standard size
+_ask_mac_buttons() {
+  local answer=
+  if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
+    read -r -p "Magnetic window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
+    [[ ${answer,,} == m* ]] && mac_buttons=true
+  fi
+  [[ ${mac_buttons:-} == true ]]
+}
+
+# standard size. Window buttons: Magnetic's glyphs or macOS circles, which the fixes paint (upstream
+# has none), so the theme names do not change.
 package() {
   cd "${_name}"
   local list scheme colors accents tweaks args
@@ -140,6 +150,11 @@ package() {
     float black outline) || return 1
   mapfile -t tweaks <<< "$list"
   [[ -n $list ]] || tweaks=()
+  # package() may run again on the same sources (makepkg -R): the line goes, then comes back if asked
+  sed -i '/^\$mac_buttons:/d' src/sass/_tweaks.scss
+  if _ask_mac_buttons; then
+    printf '%s\n' "\$mac_buttons: 'true';" >> src/sass/_tweaks.scss
+  fi
   # each run removes the themes of the runs before it: the colors go side by side
   sed -i 's/clean_theme && install_theme/install_theme/' install.sh
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
