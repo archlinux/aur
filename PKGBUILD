@@ -21,7 +21,7 @@ prepare() {
 
     cd "${pkgname}-${pkgver}"
     patch -Np1 -i "${srcdir}/bump.patch"
-    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    cargo fetch --locked --target host-tuple
 }
 
 build() {
