@@ -6,7 +6,7 @@
 # lacks symbols the current upstream binaries need, so the runtime is bundled in a
 # private directory instead and no system oneAPI installation is required.
 pkgname=llama.cpp-sycl-stable-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the SYCL backend (bundled oneAPI runtime)'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('llama.cpp-sycl-bin')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12977
+_build=b13368
 _syclprec=fp16
 _oneapi=2026.2
 _llamasrc="llama-${_build}-sycl-fp16.tar.gz"
@@ -43,7 +43,7 @@ source=(
 )
 noextract=("${_llamasrc}" "${_inteldebs[@]}")
 sha256sums=(
-  '81de243af7e711ea5f1774f3402939a430745166fee1ca373d58a520b415b16e'
+  'b53c025a38b02643bf771f4f95b5a3444f45e5b49a8c8e8eb49a5760cbbb99f7'
   '4dd258b182f137080f95bb9aef0df32c3569d0ce405f409cffef5a6d2ad9f495'
   'fdb13eb410afec2214b20bc8b9296ec4e9e61c41d5aeda268de40e9b37354b87'
   '1b687b71bb33048ef40886b0c3b10224460d3c35e0226e6358ef283d2ecb1601'
