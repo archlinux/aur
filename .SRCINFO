@@ -1,14 +1,15 @@
 pkgbase = wxmedit
 	pkgdesc = Cross-platform Text/Hex Editor, a fork of MadEdit with bug fixes and improvements
 	pkgver = 3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://wxmedit.github.io/
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = boost
 	depends = curl
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = glibc
 	depends = gtk3
