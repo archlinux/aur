@@ -1,6 +1,6 @@
 pkgbase = moli-bin
 	pkgdesc = Best headless browser for AI agents. Lite, Fast, High-Compatibility.
-	pkgver = 1.1.36
+	pkgver = 1.1.37
 	pkgrel = 1
 	url = https://github.com/lexmount/moli
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = moli-bin
 	conflicts = moli
 	conflicts = moli-git
 	options = !strip
-	source = moli-1.1.36-x86_64-unknown-linux-gnu.tar.gz::https://github.com/lexmount/moli/releases/download/v1.1.36/moli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 3bdd6a56f6f2a3c26c96efc4e3abfa2603ea8b48e51f732f20cd4ae564045efa
+	source = moli-1.1.37-x86_64-unknown-linux-gnu.tar.gz::https://github.com/lexmount/moli/releases/download/v1.1.37/moli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = ed63ac9dcb83c8a0513fa6f3c5e0bf573eaf7e749555c8fe5dc42b9a48fa0203
 
 pkgname = moli-bin
