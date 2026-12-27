@@ -29,7 +29,7 @@ fi
 if [ "${_opt_UTIL}" -eq 1 ]; then
   pkgname+=("zfs-utils${_opt_git}")
 fi
-pkgver=2.4.99.r705.gc0f62d4fdf
+pkgver=2.4.99.r2011.gb06cc7211a
 pkgrel=1
 _pkgver="${pkgver%%.r*}"
 #_commit="#branch=zfs-${_pkgver%.*}-release"
@@ -38,7 +38,7 @@ url='https://zfsonlinux.org/'
 license=('CDDL-1.0')
 depends=('kmod' 'linux')
 if [ "${_opt_UTIL}" -ge 1 ]; then
-  depends+=('glibc' 'gcc-libs' 'python' 'bash' 'zlib' 'openssl' 'util-linux-libs' 'pam' 'systemd-libs' 'libtirpc')
+  depends+=('glibc' 'libgcc' 'python' 'bash' 'zlib' 'openssl' 'util-linux-libs' 'pam' 'systemd-libs' 'libtirpc')
 fi
 makedepends=('perl' 'python')
 if [ ! -z "${_opt_git}" ]; then
