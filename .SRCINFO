@@ -1,7 +1,7 @@
 pkgbase = orianin-gtk-theme-fixed-git
 	pkgdesc = Orianin, a flat GTK theme, Nord colors, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)
 	pkgver = r10.g5cfdf21.f13.fea5fe0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/vinceliuice/Orianin-gtk-theme
 	arch = any
 	license = GPL-3.0-or-later
