@@ -1,0 +1,223 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f4c87cc..08d2e27 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -13,7 +13,7 @@ classifiers = [
+   "Programming Language :: Python :: 3.12",
+   "Programming Language :: Python :: 3.13",
+ ]
+-requires-python = ">=3.12,<3.14"
++requires-python = ">=3.12,<3.15"
+ dynamic = ["dependencies"]
+ 
+ [project.urls]
+@@ -41,7 +41,7 @@ pyqtdarktheme-fork = { version = "^2.3.4", optional = true }
+ rich = "^14.2.0"
+ toml = "^0.10.2"
+ typer = "^0.20.0"
+-tidalapi = "^0.8.10"
++tidalapi = "^0.9.0"
+ python-ffmpeg = "^2.0.12"
+ pycryptodome = "^3.23.0"
+ ansi2html = "^1.9.2"
+diff --git a/tidal_dl_ng/config.py b/tidal_dl_ng/config.py
+index ad11c73..4403138 100644
+--- a/tidal_dl_ng/config.py
++++ b/tidal_dl_ng/config.py
+@@ -1,4 +1,5 @@
+ import contextlib
++import datetime
+ import json
+ import os
+ import shutil
+@@ -46,7 +47,7 @@ class BaseConfig:
+         value_old: Any = getattr(self.data, key)
+ 
+         if type(value_old) == bool:  # noqa: E721
+-            value = True if value.lower() in ("true", "1", "yes", "y") else False  # noqa: SIM210
++            value = value.lower() in ("true", "1", "yes", "y") if isinstance(value, str) else bool(value)
+         elif type(value_old) == int and type(value) != int:  # noqa: E721
+             value = int(value)
+ 
+@@ -115,6 +116,7 @@ class Tidal(BaseConfig, metaclass=SingletonMeta):
+         # session re-authentication when the session is already in the
+         # correct mode (Atmos or Normal).
+         self.is_atmos_session = False
++        self.is_pkce = False
+         # self.session.config.client_id = "km8T1xS355y7dd3H"
+         # self.session.config.client_secret = "vcmeGW1OuZ0fWYMCSZ6vNvSLJlT3XEpW0ambgYt5ZuI="
+         self.file_path = path_file_token()
+@@ -134,18 +136,32 @@ class Tidal(BaseConfig, metaclass=SingletonMeta):
+ 
+         return True
+ 
+-    def login_token(self, do_pkce: bool = False) -> bool:
++    def login_token(self, do_pkce: bool | None = None) -> bool:
+         result = False
+-        self.is_pkce = do_pkce
++
++        if do_pkce is not None:
++            self.is_pkce = do_pkce
++        elif self.token_from_storage:
++            self.is_pkce = self.data.is_pkce
++
++        # Device flow tokens are downgraded to AAC. Only PKCE tokens grant lossless streams.
++        if not self.is_pkce:
++            return False
+ 
+         if self.token_from_storage:
+             try:
++                expiry_time = self.data.expiry_time
++
++                # Older token files stored the expiry time as a Unix timestamp.
++                if isinstance(expiry_time, int | float):
++                    expiry_time = datetime.datetime.fromtimestamp(expiry_time, datetime.UTC)
++
+                 result = self.session.load_oauth_session(
+                     self.data.token_type,
+                     self.data.access_token,
+                     self.data.refresh_token,
+-                    self.data.expiry_time,
+-                    is_pkce=do_pkce,
++                    expiry_time,
++                    is_pkce=self.is_pkce,
+                 )
+             except Exception:
+                 result = False
+@@ -173,6 +189,7 @@ class Tidal(BaseConfig, metaclass=SingletonMeta):
+         self.set_option("access_token", self.session.access_token)
+         self.set_option("refresh_token", self.session.refresh_token)
+         self.set_option("expiry_time", self.session.expiry_time)
++        self.set_option("is_pkce", self.session.is_pkce)
+         self.save()
+ 
+         # Set restrictive permissions on token file (Unix-based systems only)
+@@ -249,10 +266,14 @@ class Tidal(BaseConfig, metaclass=SingletonMeta):
+         elif not is_token:
+             fn_print("You either do not have a token or your token is invalid.")
+             fn_print("No worries, we will handle this...")
+-            # Login method: Device linking
+-            self.session.login_oauth_simple(fn_print)
+-            # Login method: PKCE authorization (was necessary for HI_RES_LOSSLESS streaming earlier)
+-            # self.session.login_pkce(fn_print)
++            # PKCE authorization is required for lossless streams.
++            fn_print("Open this URL in your browser and log in with your TIDAL credentials:")
++            fn_print(self.session.pkce_login_url())
++            fn_print("The browser will show 'Page not found'. This is expected.")
++            url_redirect: str = input("Copy the full URL from the address bar and paste it here: ")
++            token: dict = self.session.pkce_get_auth_token(url_redirect.strip())
++            self.session.process_auth_token(token, is_pkce_token=True)
++            self.is_pkce = self.session.is_pkce
+ 
+             is_login = self.login_finalize()
+ 
+diff --git a/tidal_dl_ng/dialog.py b/tidal_dl_ng/dialog.py
+index 9a817f7..1ecf5db 100644
+--- a/tidal_dl_ng/dialog.py
++++ b/tidal_dl_ng/dialog.py
+@@ -86,21 +86,33 @@ class DialogLogin(QtWidgets.QDialog):
+     ui: Ui_DialogLogin
+     url_redirect: str
+ 
+-    def __init__(self, url_login: str, hint: str, expires_in: int, parent=None):
++    def __init__(self, url_login: str, hint: str, expires_in: int | None = None, parent=None):
+         super().__init__(parent)
+ 
+-        datetime_current: datetime.datetime = datetime.datetime.now()
+-        datetime_expires: datetime.datetime = datetime_current + datetime.timedelta(0, expires_in)
+-
+         # Create an instance of the GUI
+         self.ui = Ui_DialogLogin()
+ 
+         # Run the .setupUi() method to show the GUI
+         self.ui.setupUi(self)
+         # Set data.
+-        self.ui.tb_url_login.setText(f'<a href="https://{url_login}">https://{url_login}</a>')
++        url_href = url_login if url_login.startswith("http") else f"https://{url_login}"
++        self.ui.l_header.setText("TIDAL Login")
++        self.ui.l_description.setText(
++            "Open the link below and log in with your TIDAL credentials. "
++            "The browser will show 'Page not found'. This is expected. "
++            "Copy the full URL from the address bar and paste it in the next dialog."
++        )
++        self.ui.tb_url_login.setText(f'<a href="{url_href}">{url_href}</a>')
+         self.ui.l_hint.setText(hint)
+-        self.ui.l_expires_date_time.setText(datetime_expires.strftime("%Y-%m-%d %H:%M"))
++
++        if expires_in is None:
++            self.ui.l_expires_description.hide()
++            self.ui.l_expires_date_time.hide()
++        else:
++            datetime_current: datetime.datetime = datetime.datetime.now()
++            datetime_expires: datetime.datetime = datetime_current + datetime.timedelta(0, expires_in)
++            self.ui.l_expires_date_time.setText(datetime_expires.strftime("%Y-%m-%d %H:%M"))
++
+         # Show
+         self.return_code = self.exec()
+ 
+diff --git a/tidal_dl_ng/gui.py b/tidal_dl_ng/gui.py
+index a91059c..67e315e 100644
+--- a/tidal_dl_ng/gui.py
++++ b/tidal_dl_ng/gui.py
+@@ -52,7 +52,6 @@ from collections.abc import Callable, Iterable, Sequence
+ from typing import Any
+ 
+ from requests.exceptions import HTTPError
+-from tidalapi.session import LinkLogin
+ 
+ from tidal_dl_ng import __version__, update_available
+ from tidal_dl_ng.dialog import DialogLogin, DialogPreferences, DialogVersion
+@@ -214,21 +213,31 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+             result = self.tidal.login_token()
+ 
+             if not result:
+-                hint: str = "After you have finished the TIDAL login via web browser click the 'OK' button."
++                hint: str = "After the 'Page not found' page shows, click the 'OK' button."
+ 
+                 while not result:
+-                    link_login: LinkLogin = self.tidal.session.get_link_login()
+-                    expires_in = int(link_login.expires_in) if hasattr(link_login, "expires_in") else 0
++                    url_login = self.tidal.session.pkce_login_url()
+                     d_login: DialogLogin = DialogLogin(
+-                        url_login=link_login.verification_uri_complete,
++                        url_login=url_login,
+                         hint=hint,
+-                        expires_in=expires_in,
++                        expires_in=None,
+                         parent=self,
+                     )
+ 
+                     if d_login.return_code == 1:
++                        url_redirect, ok = QtWidgets.QInputDialog.getText(
++                            self,
++                            "TIDAL Login",
++                            "Paste the full URL from the browser address bar here:",
++                        )
++
++                        if not ok or not url_redirect.strip():
++                            sys.exit(1)
++
+                         try:
+-                            self.tidal.session.process_link_login(link_login, until_expiry=False)
++                            token = self.tidal.session.pkce_get_auth_token(url_redirect.strip())
++                            self.tidal.session.process_auth_token(token, is_pkce_token=True)
++                            self.tidal.is_pkce = True
+                             self.tidal.login_finalize()
+ 
+                             result = True
+diff --git a/tidal_dl_ng/model/cfg.py b/tidal_dl_ng/model/cfg.py
+index 45cfb30..2be7847 100644
+--- a/tidal_dl_ng/model/cfg.py
++++ b/tidal_dl_ng/model/cfg.py
+@@ -1,3 +1,4 @@
++import datetime
+ from dataclasses import dataclass
+ 
+ from dataclasses_json import dataclass_json
+@@ -144,4 +145,5 @@ class Token:
+     token_type: str | None = None
+     access_token: str | None = None
+     refresh_token: str | None = None
+-    expiry_time: float = 0.0
++    expiry_time: datetime.datetime | None = None
++    is_pkce: bool = False
