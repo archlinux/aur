@@ -1,6 +1,6 @@
 pkgbase = orangplayer-bin
 	pkgdesc = Media player for your files, YouTube, YT Music, SoundCloud and Spotify, with lyrics, downloads and skins
-	pkgver = 2.0.1
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/OrangLT/OrangPlayer
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = orangplayer-bin
 	conflicts = orang-player
 	options = !strip
 	options = !debug
-	source = https://github.com/OrangLT/OrangPlayer/releases/download/v2.0.1/orangplayer-2.0.1-x86_64.tar.zst
-	sha256sums = e436c5d37a98239f556335d56e039b7802eeeb12235436cf74a03b98d0c6c33b
+	source = https://github.com/OrangLT/OrangPlayer/releases/download/v2.1.0/orangplayer-2.1.0-x86_64.tar.zst
+	sha256sums = 136566cf6f736952fc17a58c12555f0c2e883a7305e19db189f2c11f707b13d6
 
 pkgname = orangplayer-bin
