@@ -12,8 +12,10 @@ makedepends=('cargo' 'rust' 'npm' 'git')
 provides=('twilightmc')
 conflicts=('twilightmc' 'twilightmc-bin')
 options=('!strip' '!debug')
-source=('twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git'
-        'twilightmc-tangled::git+https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git')
+# Official mirrors if GitHub is unavailable:
+#   Named:     https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS
+#   Permalink: https://tangled.org/did:plc:umos2sv23c6dhocw5kp7em6x  (no .git suffix)
+source=('twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git#branch=main')
 sha256sums=('SKIP' 'SKIP')
 
 pkgver() {
@@ -22,13 +24,11 @@ pkgver() {
 }
 
 prepare() {
-  cd "$srcdir/twilightmc" || cd "$srcdir/twilightmc-tangled" || return 1
-  git remote set-url origin https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git || true
-  git remote add tangled https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git 2>/dev/null || git remote set-url tangled https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS.git || true
+  cd "$srcdir/twilightmc"
 }
 
 build() {
-  cd "$srcdir/twilightmc" || cd "$srcdir/twilightmc-tangled" || return 1
+  cd "$srcdir/twilightmc"
   npm --prefix crates/twilight-ui/ui ci --ignore-scripts
   npm --prefix crates/twilight-ui/ui rebuild esbuild || true
   npm --prefix crates/twilight-ui/ui run build
@@ -36,7 +36,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/twilightmc" || cd "$srcdir/twilightmc-tangled" || return 1
+  cd "$srcdir/twilightmc"
   local bin
   bin="$(find "$srcdir" -maxdepth 5 -type f -path '*/target/release/twilight' -perm -u+x -print -quit)"
   [ -n "$bin" ] || { echo "twilight binary not found" >&2; return 1; }
