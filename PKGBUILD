@@ -2,8 +2,8 @@
 # Contributor: j.r <j.r@jugendhacker.de>
 # Contributor: Matthew Murray <matt@mattmurr.xyz>
 pkgname=fprintd-clients-git
-pkgver=1.90.1.r2.g54e56d6
-pkgrel=10
+pkgver=1.90.1.r3.ga6ec9a2
+pkgrel=1
 pkgdesc='Fprintd without the daemon (debian/clients-only git branch)'
 arch=(x86_64)
 license=('GPL-2.0-or-later')
@@ -32,23 +32,12 @@ conflicts=(
 )
 provides=(fprintd-clients)
 url="https://gitlab.freedesktop.org/uunicorn/fprintd"
-source=("${pkgname}::git+${url}.git#branch=debian/clients-only"
-		    '0001-disable-systemd-reactivated.diff'
-	      '0002-Remove-ignored-positional-arguments.patch')
-sha256sums=('SKIP'
-            '05e537a783302f0b01984eee00368deb2bc846bfd16b8892a21aff79c9b7a6ab'
-            '83458c77fd9b1c3022ed7230b92432a3edde00cc811a01e49b76c04629534b82')
+source=("${pkgname}::git+${url}.git#branch=debian/clients-only")
+sha256sums=('SKIP')
 
 pkgver() {
 	cd "$pkgname"
 	git describe --long | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-prepare() {
-	cd "$pkgname"
-	git checkout 54e56d660bf9730f8abc8f2c6a358ef2fec675f2
-	patch -Np1 -i "$srcdir/0001-disable-systemd-reactivated.diff"
-	patch -Np1 -i "$srcdir/0002-Remove-ignored-positional-arguments.patch"
 }
 
 build() {
