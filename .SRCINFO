@@ -1,0 +1,27 @@
+pkgbase = mariokart64recompiled-bin
+	pkgdesc = A static recompilation of Mario Kart 64
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/sonicdcer/MarioKart64Recomp
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = freetype2
+	depends = gtk3
+	depends = libatomic
+	depends = libice
+	depends = sdl2
+	source = https://raw.githubusercontent.com/sonicdcer/MarioKart64Recomp/refs/tags/1.0.0/icons/512.png
+	source = https://raw.githubusercontent.com/sonicdcer/MarioKart64Recomp/refs/tags/1.0.0/COPYING
+	source = MarioKart64Recompiled-bin.desktop
+	source = mariokart64recompiled
+	sha256sums = db4c60f333142d48d29d33f2c60739380d2ac104e24024c11f63d01aff239710
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	sha256sums = 0177222d56eb20101243bc6dd87f6afc1bd4c4ea455f50c0202e36b904cb3838
+	sha256sums = 4b52d9b547822e0904882a12a7453adb7b5633f59c06f6b10239e9ea4b951dff
+	source_x86_64 = https://github.com/sonicdcer/MarioKart64Recomp/releases/download/1.0.0/MarioKart64Recompiled-Linux-X64-Release.zip
+	sha256sums_x86_64 = f797491440d49673b2ee3b4eac87f3a496ea08df05affe5f1df9065150eaf959
+	source_aarch64 = https://github.com/sonicdcer/MarioKart64Recomp/releases/download/1.0.0/MarioKart64Recompiled-Linux-ARM64-Release.zip
+	sha256sums_aarch64 = 947915f43f457a9ece05fd2c0fc21394a4b41c46c44ae8dc66dc1d077648e6a6
+
+pkgname = mariokart64recompiled-bin

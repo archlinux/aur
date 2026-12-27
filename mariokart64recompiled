@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# This is a wrapper script to launch MarioKart64Recompiled
+# from AUR package: mariokart64recompiled-bin
+
+cd /opt/MarioKart64Recomp-bin || exit 1
+exec /opt/MarioKart64Recomp-bin/MarioKart64Recompiled "$@"

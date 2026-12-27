@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mario Kart 64 Recompiled - bin
+Path=/opt/MarioKart64Recomp-bin
+Exec=/opt/MarioKart64Recomp-bin/MarioKart64Recompiled
+Comment=Static Recompilation of Mario Kart 64
+Terminal=false
+Icon=mariokart64recompiled-bin
+Categories=Game;Emulator;
+Keywords=mario;kart;mk;
