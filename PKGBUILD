@@ -20,7 +20,7 @@ pkgdesc='Provides support for web applications using the Chromium browser projec
 depends=('qt5-webchannel' 'qt5-location' 'libxcomposite' 'libxrandr' 'pciutils' 'libxdamage'
          'libevent' 'snappy' 'nss' 'libxslt' 'minizip' 'libvpx' 'libxtst')
 #depends+=('ffmpeg' 'ttf-font')
-depends+=('qt5-base' 'qt5-tools' 'qt5-declarative' 'gcc-libs' 'glib2' 'glibc' 'alsa-lib' 'dbus' 'expat' 'fontconfig' 'freetype2' 'harfbuzz' 'icu' 'lcms2' 'libglvnd' 'libjpeg-turbo' 'libpng' 'libwebp' 'libx11' 'libxcb' 'libxext' 'libxfixes' 'libxkbcommon' 'libxml2' 'libxrender' 'nspr' 'opus' 'zlib')
+depends+=('qt5-base' 'qt5-tools' 'qt5-declarative' 'libstdc++' 'libgcc' 'glib2' 'glibc' 'alsa-lib' 'dbus' 'expat' 'fontconfig' 'freetype2' 'harfbuzz' 'icu' 'lcms2' 'libglvnd' 'libjpeg-turbo' 'libpng' 'libwebp' 'libx11' 'libxcb' 'libxext' 'libxfixes' 'libxkbcommon' 'libxml2' 'libxrender' 'nspr' 'opus' 'zlib')
 makedepends=('git' 'python' 'gperf' 'jsoncpp' 'ninja' 'poppler' 'pipewire' 'nodejs' 'python-html5lib')
 makedepends+=('perl' 'libxcursor' 'libxkbfile' 'libpulse' 'libxss')
 optdepends=('pipewire: WebRTC desktop sharing under Wayland')
