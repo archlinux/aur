@@ -7,16 +7,17 @@
 # private directory instead and no system oneAPI installation is required.
 pkgname=llama.cpp-sycl-bin
 pkgver=b13732
-pkgrel=1
+pkgrel=2
 pkgdesc='llama.cpp upstream prebuilt binaries with the SYCL backend (bundled oneAPI runtime)'
 arch=('x86_64')
 url='https://github.com/ggml-org/llama.cpp'
 # The bundled Intel runtime libraries are under Intel's own license terms.
 license=('MIT' 'Apache-2.0' 'LicenseRef-Intel')
 # Upstream binaries link OpenSSL 3 (libssl.so.3), while Arch's openssl is 4.x.
-depends=('glibc' 'gcc-libs' 'openssl-3' 'curl' 'intel-compute-runtime' 'level-zero-loader' 'ocl-icd')
+depends=('bash' 'glibc' 'libgcc' 'libstdc++' 'openssl-3' 'intel-compute-runtime' 'level-zero-loader' 'ocl-icd')
 makedepends=('patchelf' 'libarchive' 'binutils' 'xz')
 provides=('llama.cpp-sycl')
+conflicts=('llama.cpp-sycl')
 options=('!strip' '!debug')
 _syclprec=fp16
 _oneapi=2026.2
@@ -49,7 +50,7 @@ sha256sums=(
   '30c0d5d41814098882ce0e8ce5173d6f32bf159b6593aebf76db2f05b65b25a2'
   'c5daf94c0a1147e472fad8ce301008d9336179f1565ac94de9f2ea94268c19b5'
   'cd424899e1b4476274cb8cb8421acf00220cba6501f4d9b896fca4dec582cad7'
-  'SKIP'
+  '376dc06817280585c3a734db10d403742975ec4bb4cfc13ac2d9a6813af2929d'
 )
 
 prepare() {
@@ -75,7 +76,7 @@ package() {
   install -d "$libdir" "$pkgdir/usr/bin"
   cp -a "$d"/lib*.so* "$libdir/"
   local executable
-  for executable in "$d"/llama-*; do
+  for executable in "$d"/llama "$d"/llama-* "$d"/ggml-rpc-server; do
     [[ -f "$executable" && -x "$executable" && "$executable" != *.so* ]] || continue
     install -m755 "$executable" "$libdir/${executable##*/}"
   done

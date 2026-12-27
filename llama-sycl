@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Turnkey llama.cpp on the Intel Arc GPU (SYCL backend).
-#
-# Usage:  llama-sycl [tool] [args...]
-#   Default tool is `server`. Pass any llama-* tool name as the first arg:
-#     llama-sycl                    -> llama-server (all layers on GPU)
-#     llama-sycl cli   -m model.gguf -p "hi"
-#     llama-sycl bench -m model.gguf
+# Wrapper for llama.cpp SYCL binaries.
+# Usage:
+#     llama-sycl [server args]             -> llama-server (all layers on GPU)
+#     llama-sycl cli   -m model.gguf ...   -> llama-cli
+#     llama-sycl llama ...                 -> llama (unified CLI)
+#     llama-sycl rpc-server ...            -> ggml-rpc-server
+#     llama-sycl quantize ...              -> llama-quantize (no -ngl injected)
 #
 # The oneAPI runtime (SYCL, MKL, oneDNN, TBB, ...) is bundled in BIN_DIR, so no
 # system oneAPI installation is needed and it is never sourced. Our directory goes
@@ -15,10 +15,37 @@ set -eo pipefail
 BIN_DIR=/usr/lib/llama-sycl
 export LD_LIBRARY_PATH="$BIN_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
+bin="$BIN_DIR/llama-server"
 tool=server
-if [[ $# -gt 0 && -x "$BIN_DIR/llama-$1" ]]; then
-  tool=$1; shift
+if [[ $# -gt 0 ]]; then
+  case "$1" in
+    llama)
+      bin="$BIN_DIR/llama"; tool=llama; shift ;;
+    rpc-server|ggml-rpc-server)
+      bin="$BIN_DIR/ggml-rpc-server"; tool=ggml-rpc-server; shift ;;
+    *)
+      if [[ -x "$BIN_DIR/llama-$1" ]]; then
+        tool=$1; bin="$BIN_DIR/llama-$1"; shift
+      fi ;;
+  esac
 fi
 
-# -ngl 999 offloads all layers to the GPU; override by passing your own -ngl.
-exec "$BIN_DIR/llama-$tool" -ngl 999 "$@"
+# Only default to full GPU offload for inference tools when not asking for help/version
+# or already passing -ngl / --n-gpu-layers.
+add_ngl=0
+case "$tool" in
+  server|cli|completion|bench|batched-bench|perplexity|imatrix|mtmd-cli|llava-cli|gemma3-cli|minicpmv-cli|qwen2vl-cli|tts)
+    add_ngl=1
+    for arg in "$@"; do
+      case "$arg" in
+        -h|--help|--version|-ngl|--n-gpu-layers|-ngl=*|--n-gpu-layers=*) add_ngl=0; break ;;
+      esac
+    done
+    ;;
+esac
+
+if (( add_ngl )); then
+  exec "$bin" -ngl 999 "$@"
+else
+  exec "$bin" "$@"
+fi
