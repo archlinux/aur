@@ -5,7 +5,7 @@
 
 _name=libCEED
 pkgname=libceed-sycl
-pkgver=1.1.0
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Code for Efficient Extensible Discretizations (with SYCL)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=("libceed=$pkgver"
           'libceed.so')
 conflicts=('libceed')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d38f14d01344ce4e4a0d61aa18d6ca73492e4c25c19624b40155667a16fee080')
+sha256sums=('2f749e03f8a5cff04585a5d7a387628b138db63d7991736c9078069b6676cfeb')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -41,7 +41,15 @@ prepare() {
 build() {
   cd "$_name-$pkgver"
   source /opt/intel/oneapi/setvars.sh
-  make configure prefix=/usr OPENMP=1 OPT="-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fopenmp-simd" XSMM_DIR=/usr SYCL_DIR="$CMPLR_ROOT" CFLAGS="$CFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -std=c11 -MMD -MP" CXXFLAGS="$CXXFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -std=c++11 -MMD -MP" FFLAGS="$FFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -cpp -MMD -MP"
+  local _make_options=(prefix=/usr
+                       OPENMP=1
+                       "OPT=-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fopenmp-simd"
+                       XSMM_DIR=/usr
+                       "SYCL_DIR=$CMPLR_ROOT"
+                       "CFLAGS=$CFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -std=c11 -MMD -MP"
+                       "CXXFLAGS=$CXXFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -std=c++11 -MMD -MP"
+                       "FFLAGS=$FFLAGS -ffat-lto-objects -ffp-contract=fast -fPIC -cpp -MMD -MP")
+  make configure "${_make_options[@]}"
   make SYCLCXX=icpx SYCL_FLAG="-fsycl -fno-sycl-id-queries-fit-in-int"
 }
 
