@@ -1,8 +1,8 @@
 # Maintainer: Michał Gawron <mgawron@metacode.pl>
 
 pkgname=eveconsole-bin
-pkgver=0.9.19
-pkgrel=2
+pkgver=0.9.20
+pkgrel=1
 pkgdesc='Cross-platform EVE Online companion for industry, trading and character management'
 arch=('x86_64')
 url='https://github.com/kernoeve/EveConsole'
@@ -44,7 +44,7 @@ source=(
 )
 noextract=("${pkgname}-${pkgver}.tar.gz")
 sha256sums=(
-  'd992fc414ef80b02ba9195653b1780b613e3255fd61e8855ad498838abe7b1ee'
+  '5fcd926f66f5fa23da841af522ac0b35525e7fad9b8620afed025840d4eb35b8'
   'f17faca48b302dfe46444c4252c8b7b6b62038d39a1d0a79d83b3ee964359922'
   '2d2d974b1ee8e933c63a05d9ef7d163ee9eb8c0b7494f9bb5e519f1ec3129f3b'
 )
