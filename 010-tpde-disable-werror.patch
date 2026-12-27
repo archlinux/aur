@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -96,7 +96,7 @@ else ()
+ 
+     # For development builds use -Werror.
+     if (PROJECT_IS_TOP_LEVEL)
+-        add_compile_options(-Werror -Wno-error=deprecated-declarations)
++        #add_compile_options(-Werror -Wno-error=deprecated-declarations)
+     endif ()
+ endif ()
+ 
