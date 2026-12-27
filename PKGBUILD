@@ -2,7 +2,7 @@
 
 _pkgname="tsukimi"
 pkgname="${_pkgname}-bin"
-pkgver=26.11.1
+pkgver=27.1.1
 pkgrel=1
 pkgdesc='A simple third-party Jellyfin client for Linux'
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=(
   'glycin'
   'gtk4')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tsukinaha/tsukimi/releases/download/v${pkgver}/tsukimi-amd64-linux.tar.gz")
-sha256sums=('19bfbad9f52b227d8d8ee27008f60055bcffcf577319ed8870d88754fa98e9f2')
+sha256sums=('21dff87fabff591e9b5db526cd74b009ab99c4f1790b235e52ba0b81e666dc99')
 
 package() {
   install -d "${pkgdir}/usr"
