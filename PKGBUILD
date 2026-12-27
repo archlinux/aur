@@ -7,7 +7,7 @@
 
 pkgname=texmacs-svn
 _pkgname=texmacs
-pkgver=20261127.15835
+pkgver=20261223.15870
 pkgrel=1
 pkgdesc="Free scientific text editor, inspired by TeX and GNU Emacs. WYSIWYG editor and CAS-interface."
 arch=('x86_64')
@@ -53,8 +53,9 @@ build() {
   # check XDG_SESSION_TYPE and set QT_QPA_PLATFORM correspondingly
   # this problem disappears in later tests
 
+  autoreconf 
   ./configure --prefix=/usr --with-guile=/usr/bin/guile-config1.8 \
-              CC=gcc CXX=g++ QMAKE=/usr/bin/qmake6 
+              CC=gcc CXX=g++ QMAKE=/usr/bin/qmake6 QT_MAJOR=6
   make clean
   make -j8
 }
