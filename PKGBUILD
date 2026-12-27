@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/recompia-bin
 
 pkgname=recompia-bin
-pkgver=0.28.2 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
+pkgver=0.28.3 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
 pkgrel=1
 pkgdesc="Pokopia recompilation launcher with multiplayer support (requires game files)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip' '!debug')
 source=("Recompia-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/Recompia-${pkgver}-linux-x86_64.tar.gz"
         'recompia'
         'recompia.desktop')
-sha256sums=('780b03520b544fb55addfc78c28b0eb1450c1b2fd22dc948516e1671e6d718a4'
+sha256sums=('b41feb28bb02e656fa7ef2f9fd1b53fb11f5a7e4a3d30e3563a4a96fc5ecc1bf'
             'daf607e9694adffb76a967c6863c4bc959a7bb274a59e9fbbeca2a1bb44f5806'
             '9e5e3c9c8cb09a8e65b35031c3c1ab91cee072871fe1e22fa8611defeec1dbb0')
 
