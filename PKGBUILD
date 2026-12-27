@@ -1,7 +1,7 @@
 # Maintainer: Jonian Guveli <https://github.com/jonian/>
 
 pkgname=gnome-shell-extension-flexi-dock
-pkgver=7
+pkgver=8
 pkgrel=1
 pkgdesc="GNOME Shell extension to provide a flexible applications dock with panel mode support"
 arch=("any")
@@ -10,7 +10,7 @@ license=("GPL")
 depends=("gnome-shell")
 conflicts=("gnome-shell-extension-flexi-dock-git")
 source=("$pkgname-$pkgver.zip::$url/releases/download/v$pkgver/flexi-dock-v$pkgver.zip")
-md5sums=('a235c7fe17f2c82b634886415e323f2e')
+md5sums=('519a9b775f7c6f1b28909dfccb5d8d05')
 
 package() {
   rm -f "$srcdir/$pkgname-$pkgver.zip"
