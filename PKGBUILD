@@ -1,6 +1,6 @@
 # Maintainer: FXS <admin@fxs.life>
 pkgname=rustle-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="A modern music player built with Rust and iced, supporting NetEase Cloud Music (prebuilt binary)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
     "$pkgname-$pkgver.AppImage::$url/releases/download/v$pkgver/rustle-x86_64.AppImage"
 )
 sha256sums=(
-    '33e9285154d50b6f35a9b32708f58482fbba7260d0bcae328348b6ed5fe3505a'
+    '009aabdc28988dda21121452361e75e91370014176292027709367483559400a'
 )
 
 prepare() {
