@@ -1,7 +1,7 @@
 # Maintainer: Aeldit <aeldit.66@proton.me>
 
 pkgname=aeosd
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc="An OSD for changing screen brightness"
 arch=("any")
@@ -13,7 +13,7 @@ depends=(
 )
 makedepends=(cargo)
 source=("$url/archive/$pkgver.tar.gz")
-sha256sums=("49a54af0113857940e4995e273fbed49a186b3aec9f86d4570c99aebc024779c")
+sha256sums=("0dd69b267f4c53566692e9d9f7e882642ccd3f5be9af596ef0650bd90c8d74a4")
 
 prepare() {
     cd "$pkgname-$pkgver"
