@@ -3,12 +3,12 @@
 pkgname=sidequestlite-bin
 _pkgname=sidequestlite
 pkgver=0.0.12
-pkgrel=1
+pkgrel=2
 pkgdesc="Installs Sidequest directly onto your Meta Quest or Go to easily sideload apps."
 arch=('x86_64')
 url="https://github.com/SideQuestVR/EasyInstallerReleases"
 license=('LicenseRef-SideQuest')
-depends=(gtk3 libxss nss android-udev)
+depends=(gtk3 libgcc libxss nss android-udev)
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("https://github.com/SideQuestVR/EasyInstallerReleases/releases/download/v${pkgver}/sidequestlite-${pkgver}.tar.xz"

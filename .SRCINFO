@@ -1,11 +1,12 @@
 pkgbase = sidequestlite-bin
 	pkgdesc = Installs Sidequest directly onto your Meta Quest or Go to easily sideload apps.
 	pkgver = 0.0.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SideQuestVR/EasyInstallerReleases
 	arch = x86_64
 	license = LicenseRef-SideQuest
 	depends = gtk3
+	depends = libgcc
 	depends = libxss
 	depends = nss
 	depends = android-udev
