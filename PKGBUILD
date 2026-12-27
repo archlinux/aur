@@ -2,7 +2,7 @@
 
 pkgname=faodel
 pkgver=1.2306.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Flexible, Asynchronous, Object Data-Exchange Libraries for HPC data management"
 arch=('x86_64')
 url="https://github.com/sandialabs/$pkgname"
@@ -67,7 +67,29 @@ prepare() {
 
 build() {
   cd "$pkgname-$pkgver"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DBUILD_SHARED_LIBS=ON -DBOOST_ROOT=/usr -DGTEST_ROOT=/usr -DHDF5_ROOT=/usr -DBUILD_TESTS=ON -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DFaodel_ENABLE_MPI_SUPPORT=ON -DFaodel_ENABLE_TCMALLOC=ON -DFaodel_ENABLE_IOM_HDF5=ON -DFaodel_ENABLE_IOM_LEVELDB=ON -DFaodel_ENABLE_IOM_CASSANDRA=ON -DFaodel_ENABLE_ARROW=ON -DFaodel_NETWORK_LIBRARY=nnti -DFaodel_NNTI_SERIALIZATION_METHOD=XDR -DFaodel_THREADING_MODEL=pthreads -DMPIEXEC_PREFLAGS=--oversubscribe -Wno-dev
+  local _cmake_options=(-DCMAKE_INSTALL_PREFIX=/usr
+                        -DCMAKE_BUILD_TYPE=None
+                        -DCMAKE_C_COMPILER=mpicc
+                        -DCMAKE_CXX_COMPILER=mpicxx
+                        -DBUILD_SHARED_LIBS=ON
+                        -DBOOST_ROOT=/usr
+                        -DGTEST_ROOT=/usr
+                        -DHDF5_ROOT=/usr
+                        -DBUILD_TESTS=ON
+                        -DBUILD_EXAMPLES=OFF
+                        -DBUILD_DOCS=OFF
+                        -DFaodel_ENABLE_MPI_SUPPORT=ON
+                        -DFaodel_ENABLE_TCMALLOC=ON
+                        -DFaodel_ENABLE_IOM_HDF5=ON
+                        -DFaodel_ENABLE_IOM_LEVELDB=ON
+                        -DFaodel_ENABLE_IOM_CASSANDRA=ON
+                        -DFaodel_ENABLE_ARROW=ON
+                        -DFaodel_NETWORK_LIBRARY=nnti
+                        -DFaodel_NNTI_SERIALIZATION_METHOD=XDR
+                        -DFaodel_THREADING_MODEL=pthreads
+                        -DMPIEXEC_PREFLAGS=--oversubscribe
+                        -Wno-dev)
+  cmake -S . -B build "${_cmake_options[@]}"
   cmake --build build
 }
 
