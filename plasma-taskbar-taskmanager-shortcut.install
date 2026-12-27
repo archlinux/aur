@@ -1,0 +1,5 @@
+post_install() {
+  echo "Turn it on as your normal user:  plasma-taskbar-taskmanager-shortcut enable"
+  echo "Mission Center setup guide:      /usr/share/doc/plasma-taskbar-taskmanager-shortcut/README.md"
+  echo "Before uninstalling, run:        plasma-taskbar-taskmanager-shortcut disable"
+}
