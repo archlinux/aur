@@ -5,7 +5,7 @@
 # Contributor: N30N <archlinux@alunamation.com>
 
 pkgname=lightzone
-pkgver=5.0.1
+pkgver=5.1.2
 pkgrel=1
 pkgdesc="Open-source professional-level digital darkroom software"
 url="https://github.com/ktgw0316/LightZone/"
@@ -17,7 +17,7 @@ depends=(
     'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
-    'java-runtime>=17'
+    'java-runtime>=25'
     'lcms2'
     'lensfun'
     'libjpeg-turbo'
@@ -27,7 +27,7 @@ depends=(
     'libxrender'
     'libxtst'
 )
-makedepends=('java-environment>=17'
+makedepends=('java-environment>=25'
     'autoconf'
     'gcc'
     'make'
@@ -37,9 +37,9 @@ makedepends=('java-environment>=17'
 )
 
 _git_url=${url}
-_git_rev=7fa49816c4bbeb6a46caec11f600d16fa6d1de7c
+_git_rev=6b1b9d4d47b396a7c4899f4af3094916d0bc4434
 source=("${_git_url}/archive/${_git_rev}.zip")
-sha256sums=('b65f3ac4aba2a6db7acdfd63b9f6c166a0a9486964eed4ab149ec224d568a009')
+sha256sums=('488cb364482d5ec5419ae3782f9d7ba61520b8b5aaa252708bb1ee1126234c0f')
 
 prepare() {
   cd "${srcdir}/LightZone-${_git_rev}/"
