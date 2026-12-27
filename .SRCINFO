@@ -1,0 +1,17 @@
+pkgbase = python-reasonable
+	pkgdesc = Python bindings for Reasonable, a reasonably fast OWL 2 RL reasoner
+	pkgver = 0.4.4
+	pkgrel = 1
+	url = https://github.com/gtfierro/reasonable
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-maturin
+	depends = python
+	depends = python-rdflib
+	source = https://files.pythonhosted.org/packages/source/r/reasonable/reasonable-0.4.4.tar.gz
+	sha256sums = dac7b568b5e5237ec03250dc35b786a60c32d844a94d691c3bff0b0d86f40fd5
+
+pkgname = python-reasonable
