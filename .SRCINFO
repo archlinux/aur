@@ -1,0 +1,20 @@
+pkgbase = mxtui-bin
+	pkgdesc = Lightweight, keyboard-first Matrix client for the terminal
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/MattiaPun/MxTUI
+	license = MIT
+	optdepends = libnotify: desktop notifications
+	optdepends = xdg-utils: open links and files
+	optdepends = wl-clipboard: copy text and paste pictures on Wayland
+	optdepends = xclip: copy text and paste pictures on X11
+	conflicts = mxtui
+	provides = mxtui
+	arch = aarch64
+	source_aarch64 = https://github.com/MattiaPun/MxTUI/releases/download/v0.1.2/MxTUI_linux_arm64.tar.gz
+	sha256sums_aarch64 = fe987613c88e16a97571c4878b0fdb74716e2b767bd372b3ed7541650ed72e51
+	arch = x86_64
+	source_x86_64 = https://github.com/MattiaPun/MxTUI/releases/download/v0.1.2/MxTUI_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2a51d36b7d7414947d165597bbf07178145f4ebc64858839310cbf4362a3e1f7
+	
+pkgname = mxtui-bin
