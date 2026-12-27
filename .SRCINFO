@@ -1,7 +1,7 @@
 pkgbase = qqm
 	pkgdesc = go-musicfox style QQ Music terminal player with background daemon and MPRIS support
 	pkgver = 0.0.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jinzhongjia/QQMusicApi-rs
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = qqm
 	makedepends = rust
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = alsa-lib
 	conflicts = qqm-bin
 	options = !lto
