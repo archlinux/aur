@@ -4,7 +4,7 @@
 # (binary + LICENSE + .desktop + icons), i.e. releases after v0.2.2.
 
 pkgname=archtoys-bin
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="PowerToys-style tools for Linux: color picker, text extractor, screen ruler (precompiled binary)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("archtoys=${pkgver}")
 conflicts=('archtoys')
 options=('!debug')
 source=("archtoys-linux-x86_64-v${pkgver}.tar.gz::https://github.com/Mujtaba1i/Archtoys/releases/download/v${pkgver}/archtoys-linux-x86_64.tar.gz")
-sha256sums=('3417005b54f259f12fdf7fbb4337213f6c889d03ceb24ead00b80e7404809472')
+sha256sums=('be74ee238d96e1bf5dfa1916214ba25b77b84c51d921e5dbbe9176e3b9fce571')
 
 package() {
   cd "${srcdir}"
@@ -27,6 +27,7 @@ package() {
   install -Dm755 archtoys "${pkgdir}/usr/bin/archtoys"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 colornames-LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/colornames-LICENSE.txt"
+  install -Dm644 hamr-LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/hamr-LICENSE.txt"
   install -Dm644 archtoys.desktop "${pkgdir}/usr/share/applications/archtoys.desktop"
   install -Dm644 io.github.Mujtaba1i.Archtoys.metainfo.xml "${pkgdir}/usr/share/metainfo/io.github.Mujtaba1i.Archtoys.metainfo.xml"
 
