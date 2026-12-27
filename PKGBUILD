@@ -1,7 +1,7 @@
 # Maintainer: Martin Vacek <martin3225.dev at gmail dot com>
 
 pkgname=puls
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Calm music player with crossfade, visualisations, listening statistics and phone sync"
 arch=('x86_64')
@@ -41,7 +41,7 @@ optdepends=(
     'yt-dlp: downloads and videos from YouTube'
 )
 source=("git+$url.git#tag=v$pkgver")
-b2sums=('1c4443d91f26c0d8af429dbb563a77d336ff434da1cfb110d273ef0de0cce974bfc8005c6ad14c29258bbd03857a915b343a69bf7aec77297fc3f362bb2f78bc')
+b2sums=('101a26ee9788c1f97f9377f647ccb0011c5a52d9614a1810f7fc0f483e5ce01cb8cb0a5bb73988a02865a81d91a53e012a0a13c0361931ce6d4f8e18bb980e70')
 
 build() {
     cmake -S Puls -B build -G Ninja -Wno-dev \
