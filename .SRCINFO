@@ -1,6 +1,6 @@
 pkgbase = kingfisher-bin
 	pkgdesc = Blazingly fast secret‑scanning and validation tool built in Rust. Pre-compiled.
-	pkgver = 2.22
+	pkgver = 2.25.0
 	pkgrel = 1
 	url = https://github.com/mongodb/kingfisher
 	arch = i686
@@ -9,11 +9,11 @@ pkgbase = kingfisher-bin
 	license = Apache-2.0
 	depends = qt6-websockets
 	conflicts = kingfisher
-	source_i686 = https://github.com/mongodb/kingfisher/releases/download/v2.22/kingfisher-linux-x64.tgz
-	sha256sums_i686 = 560ce2546e3acfca160e61c2d6628b6ac0b81ca24af3d699375f0a2a0b03ef9f
-	source_x86_64 = https://github.com/mongodb/kingfisher/releases/download/v2.22/kingfisher-linux-x64.tgz
-	sha256sums_x86_64 = 560ce2546e3acfca160e61c2d6628b6ac0b81ca24af3d699375f0a2a0b03ef9f
-	source_aarch64 = https://github.com/mongodb/kingfisher/releases/download/v2.22/kingfisher-linux-arm64.tgz
-	sha256sums_aarch64 = f4694b95a6a1aea84995b041c5b82ac39ddd4259fab137859d27664e548f9227
+	source_i686 = https://github.com/mongodb/kingfisher/releases/download/v2.25.0/kingfisher-linux-x64.tgz
+	sha256sums_i686 = b228b9c0a16a0e41ea8fb55fc9fe07fe45424508fa350a2833226a971988c9aa
+	source_x86_64 = https://github.com/mongodb/kingfisher/releases/download/v2.25.0/kingfisher-linux-x64.tgz
+	sha256sums_x86_64 = b228b9c0a16a0e41ea8fb55fc9fe07fe45424508fa350a2833226a971988c9aa
+	source_aarch64 = https://github.com/mongodb/kingfisher/releases/download/v2.25.0/kingfisher-linux-arm64.tgz
+	sha256sums_aarch64 = eda0b5d1b40bd5e71c236bea51f070c25fd05dbd1fb7f3e5916428fab0fec95a
 
 pkgname = kingfisher-bin
