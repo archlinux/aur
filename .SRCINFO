@@ -1,0 +1,25 @@
+pkgbase = moodlight-git
+	pkgdesc = RGB lighting for Razer peripherals on Linux, over OpenRazer (development version)
+	pkgver = r0
+	pkgrel = 1
+	url = https://github.com/the-boring-code-factory/moodlight
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	optdepends = openrazer-daemon: drive Razer devices (add yourself to the plugdev group)
+	optdepends = gnome-shell-extension-appindicator: the tray icon on GNOME
+	provides = moodlight
+	conflicts = moodlight
+	conflicts = moodlight-bin
+	options = !lto
+	options = !debug
+	source = moodlight::git+https://github.com/the-boring-code-factory/moodlight.git
+	sha256sums = SKIP
+
+pkgname = moodlight-git
