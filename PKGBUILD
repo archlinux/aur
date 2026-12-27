@@ -1,28 +1,37 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=RAIDS
-_pkgver=1.2.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Accurate Inference of Genetic Ancestry from Cancer Sequences"
+pkgdesc="Robust Ancestry Inference using Data Synthesis"
 arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=(Apache)
 depends=(
   r-annotationdbi
   r-annotationfilter
+  r-biocparallel
   r-bsgenome
+  r-bsgenome.hsapiens.ucsc.hg38
+  r-dplyr
   r-ensembldb
   r-gdsfmt
   r-genesis
+  r-genio
   r-genomicranges
+  r-ggplot2
   r-iranges
   r-matrixgenerics
+  r-philentropy
   r-proc
   r-rlang
+  r-rsamtools
   r-s4vectors
+  r-seqinfo
   r-snprelate
+  r-stringr
   r-variantannotation
 )
 checkdepends=(
@@ -30,7 +39,6 @@ checkdepends=(
 )
 optdepends=(
   r-biocstyle
-  r-bsgenome.hsapiens.ucsc.hg38
   r-ensdb.hsapiens.v86
   r-genomeinfodb
   r-knitr
@@ -39,8 +47,8 @@ optdepends=(
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('68f024133092f72a434dd386f68b669c')
-b2sums=('d8cf20407390fe537fd7419f8cc4f457ba67dde76c61c07ca603bd8f8b5c8722100e55666dca7925f73aa074124bfa3cf36b874944b251f57cb631b594681ad1')
+md5sums=('dc5c80292a409026b69f53c73a6a5582')
+b2sums=('e529078510a4981e1e3b3c0b9cf8190a551d1ea78faa4f80b99e85ef3a382c3450eca9dd9ebad01016834e786bf30091041c90948bfd13004d748c176fa16060')
 
 build() {
   mkdir build
