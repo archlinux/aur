@@ -1,6 +1,6 @@
 pkgbase = freeshow-electron-bin
 	pkgdesc = FreeShow with system-wide Electron
-	pkgver = 1.6.7
+	pkgver = 1.6.8
 	pkgrel = 1
 	url = https://github.com/ChurchApps/FreeShow
 	arch = x86_64
@@ -15,15 +15,15 @@ pkgbase = freeshow-electron-bin
 	depends = at-spi2-core
 	depends = util-linux-libs
 	depends = libsecret
-	depends = electron37
+	depends = electron45
 	optdepends = libappindicator-gtk3
-	provides = freeshow=1.6.7
+	provides = freeshow=1.6.8
 	conflicts = freeshow
 	conflicts = freeshow-bin
 	conflicts = freeshow-git
 	source = freeshow-electron.sh
-	source = freeshow-electron-1.6.7-amd64.deb::https://github.com/ChurchApps/FreeShow/releases/download/v1.6.7/FreeShow-1.6.7-amd64.deb
+	source = freeshow-electron-1.6.8-amd64.deb::https://github.com/ChurchApps/FreeShow/releases/download/v1.6.8/FreeShow-1.6.8-amd64.deb
 	sha256sums = e08b8699c47bfa38365f7194d2dce675b3f36ef36235be993579db8647a8b307
-	sha256sums = b060639665c7df1f3bfafa76259272cb3c336fb05923f8c377f61ed5e4e8f02e
+	sha256sums = 74c24c999e1e85cc118a562250673d5d749277aaa76d6dae571eb3aff8e08ec2
 
 pkgname = freeshow-electron-bin

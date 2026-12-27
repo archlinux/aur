@@ -2,11 +2,11 @@
 _appname=freeshow
 pkgname=freeshow-electron-bin
 _pkgname=FreeShow
-pkgver=1.6.7
-_tag=v1.6.7
-_assetver=1.6.7
-_assetname=FreeShow-1.6.7-amd64.deb
-_electronversion=37
+pkgver=1.6.8
+_tag=v1.6.8
+_assetver=1.6.8
+_assetname=FreeShow-1.6.8-amd64.deb
+_electronversion=45
 pkgrel=1
 pkgdesc="FreeShow with system-wide Electron"
 arch=('x86_64')
@@ -42,7 +42,7 @@ source=(
 )
 sha256sums=(
     'e08b8699c47bfa38365f7194d2dce675b3f36ef36235be993579db8647a8b307'
-    'b060639665c7df1f3bfafa76259272cb3c336fb05923f8c377f61ed5e4e8f02e'
+    '74c24c999e1e85cc118a562250673d5d749277aaa76d6dae571eb3aff8e08ec2'
 )
 _get_electron_version() {
     _binary_path="${srcdir}/opt/FreeShow/FreeShow"
