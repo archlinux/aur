@@ -3,7 +3,7 @@
 _pkgbase=unofficial-homestuck-collection
 pkgname="${_pkgbase}-bin"
 pkgver=2.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc="The Unofficial Homestuck Collection"
 arch=('x86_64')
 url='https://homestuck.giovanh.com/unofficial-homestuck-collection/'
@@ -15,7 +15,6 @@ depends=(
     'cairo'
     'dbus'
     'expat'
-    'gcc-libs'
     'gdk-pixbuf2'
     'glib2'
     'glibc'
@@ -23,11 +22,11 @@ depends=(
     'hicolor-icon-theme'
     'libcups'
     'libdrm'
-    'libvips'
+    'libgcc'
+    'libstdc++' # needed by the Flash plugin in the asset pack
     'libx11'
     'libxcb'
     'libxcomposite'
-    'libxcrypt-compat'
     'libxcursor'
     'libxdamage'
     'libxext'
