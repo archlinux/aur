@@ -2,7 +2,7 @@
 # AUR binary package for VPX Studio: repackages the official GitHub release tarball. packaging/release.sh sets the
 # version and the checksum, and pushes this with its .SRCINFO to ssh://aur@aur.archlinux.org/vpx-studio-bin.git
 pkgname=vpx-studio-bin
-pkgver=0.0.3
+pkgver=0.0.4
 pkgrel=1
 pkgdesc="Browse, install and play tables for Visual Pinball X"
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=('libsecret: keep site logins in the desktop keyring'
             'glib2: move removed tables to the trash')
 options=('!strip')   # a self-contained .NET bundle: stripping breaks it
 source=("$url/releases/download/v$pkgver/VPXStudio-$pkgver-linux-x64.tar.gz")
-sha256sums=('6ae593371c84d8995c60ce42b815041f4b1f1c7be85b0e07a163defd9ca07143')
+sha256sums=('abcc0e36b35d331849b67f1de61562739e52c3a00cc2c2c85e4772f455ce0893')
 
 package() {
     local _from="$srcdir/VPXStudio-$pkgver" _lib="$pkgdir/usr/lib/vpx-studio" _id=io.github.codingncaffeine.VPXStudio
@@ -30,7 +30,7 @@ package() {
 
     local _f _size
     for _f in vpxstudio vpxstudio.dll VpxStudio.Core.dll vpxstudio.runtimeconfig.json vpxstudio.deps.json libcoreclr.so \
-              libSkiaSharp.so LICENSE; do
+              libSkiaSharp.so vpx-plugin/plugin-vpxstudio-live.so vpx-plugin/plugin.cfg LICENSE; do
         if [[ ! -f "$_lib/$_f" ]]; then
             echo "==> ERROR: $_f is missing from the package payload." >&2
             return 1
