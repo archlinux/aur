@@ -2,7 +2,7 @@
 
 pkgname=pwm-d77
 _name=pwm
-pkgver=0.6.12
+pkgver=0.6.13
 pkgrel=1
 pkgdesc="PipaWindowManager, a Penrose Lib Tiling Window Manager"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
 )
 backup=('etc/xdg/pwm/startup.sh')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('4e0ddd05435427958fea7241a17816714109420ede9c92103e410ac073f287aa')
+sha256sums=('9bbd1ae365f6b262e0c13587e200d13fc405e6e35a5a67449b87319e79fc0606')
 
 prepare() {
     cd "$_name-$pkgver"
