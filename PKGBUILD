@@ -2,28 +2,27 @@
 # Contributor: Jonas Nyrén <jonas.nyren*mindkiller.com>
 
 pkgname=sidplayfp
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Sidplay2 fork with improved filter emulation"
 arch=('x86_64')
 url="https://github.com/libsidplayfp/sidplayfp"
 license=('GPL-2.0-only')
-depends=('libsidplayfp' 'alsa-lib' 'gcc-libs' 'glibc' 'mpg123')
-optdepends=('libpulse')
+depends=('libsidplayfp' 'libgcc' 'glibc' 'libstdc++')
 source=("${pkgname}-${pkgver}.tar.gz"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('12c69fe91112b7c169dd84e612220e48915650d99a547bbf7617d8b6a93949d3')
+sha256sums=('4da7365384774343e23649b6f62ea65b58217f77c25e51408ec8639a18fd7e61')
 
 prepare() {
   cd ${srcdir}/${pkgname}-${pkgver}
 
-  autoreconf -fi -I /usr/share/gettext/m4
+  autoreconf -vfi
 }
 
 build() {
   cd ${srcdir}/${pkgname}-${pkgver}
 
-  ./configure --prefix=/usr
+  ./configure --prefix=/usr --enable-pulseaudio --enable-jack
   make
 }
 
