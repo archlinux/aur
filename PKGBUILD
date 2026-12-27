@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 pkgname=wlib-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Open-source adult game manager and launcher for F95Zone, LewdCorner and local games"
 arch=('x86_64')
@@ -33,13 +33,13 @@ conflicts=('wlib')
 options=('!strip')
 
 source=(
-  "${pkgname}-${pkgver}.tar.gz::https://github.com/kirin-3/wLib/releases/download/v2.0.0/wLib-v2.0.0-linux-x86_64.tar.gz"
+  "${pkgname}-${pkgver}.tar.gz::https://github.com/kirin-3/wLib/releases/download/v2.1.0/wLib-v2.1.0-linux-x86_64.tar.gz"
 )
-sha256sums=('c494712485f01ec1b79782e9ad86a13dc68da7c61bc8499818acb660a7dd2dd1')
+sha256sums=('a3dcec14d55c4657e96b9bb93954ac4829f0ba65be5bbee054e96f2ae2cf1363')
 
 package() {
   install -dm755 "${pkgdir}/opt/wlib"
-  cp -a "${srcdir}/wLib-v2.0.0-linux-x86_64/." "${pkgdir}/opt/wlib/"
+  cp -a "${srcdir}/wLib-v2.1.0-linux-x86_64/." "${pkgdir}/opt/wlib/"
 
   install -dm755 "${pkgdir}/usr/bin"
   ln -s /opt/wlib/wlib "${pkgdir}/usr/bin/wlib"
