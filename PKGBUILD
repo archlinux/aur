@@ -2,7 +2,7 @@
 
 pkgname=viewrs-bin
 _pkgname=viewrs
-pkgver=0.2.30
+pkgver=0.2.36
 pkgrel=1
 pkgdesc="Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI"
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=(!strip !debug)
 # 使用当前目录中的 deb 包；如需从上游下载可改为：
 source=("${url}/releases/download/v${pkgver}/ViewRS-v${pkgver}-linux-x64.deb")
 # source=("ViewRS-v${pkgver}-linux-x64.deb")
-sha256sums=('a67003196374cc1dad9c9538d8f559993c8e8adc09ec6d062440699442f69749')
+sha256sums=('68fa0a5123e08f3944ee3be1d6bb75cdd3eb0105eba90cc24f58f267ba2a42fb')
 
 package() {
     local _deb="$srcdir/ViewRS-v${pkgver}-linux-x64.deb"
