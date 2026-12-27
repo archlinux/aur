@@ -1,6 +1,6 @@
 pkgbase = chroncal
 	pkgdesc = Terminal-first calendar, todo, and journal manager
-	pkgver = 0.18.0
+	pkgver = 0.18.1
 	pkgrel = 1
 	url = https://github.com/DouglasdeMoura/chroncal
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = chroncal
 	conflicts = chroncal
 	provides = chroncal
 	
-	source = chroncal_0.18.0.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v0.18.0/chroncal-0.18.0.tar.gz
-	sha256sums = 0f1de6e9d1d6398465e794ed7a58ebc37f84246abb6974eab32355118196efac
+	source = chroncal_0.18.1.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v0.18.1/chroncal-0.18.1.tar.gz
+	sha256sums = 913c6fe07fa45d710ba69b48885fbcefa42620f2f26477d4eff827074c85df01
 	
 pkgname = chroncal
