@@ -1,4 +1,4 @@
-# Maintainer:  aik2 <aik2mlj at gmail dot com>
+# Maintainer: aik2 <code at lejun dot site>
 # Maintainer:  jingyen <lohjingyen at gmail dot com>
 
 pkgname=canvas-downloader-bin
