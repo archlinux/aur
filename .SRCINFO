@@ -1,7 +1,7 @@
 pkgbase = lowfat
 	pkgdesc = Lightweight CLI that filters verbose command output to cut AI agent token costs
 	pkgver = 0.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/zdk/lowfat
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = lowfat
 	makedepends = rust
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = lowfat=0.9.0
 	conflicts = lowfat-bin
 	options = !lto

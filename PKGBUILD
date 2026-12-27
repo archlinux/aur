@@ -2,12 +2,12 @@
 
 pkgname=lowfat
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight CLI that filters verbose command output to cut AI agent token costs"
 arch=('x86_64' 'aarch64')
 url="https://github.com/zdk/lowfat"
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('rust' 'cargo')
 provides=("lowfat=${pkgver}")
 conflicts=('lowfat-bin')
