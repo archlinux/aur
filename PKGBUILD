@@ -4,21 +4,20 @@
 # Contributor: Jason Chu <jason@archlinux.org>
 pkgname=lyx
 pkgver=2.5.3
-pkgrel=1
+pkgrel=2
 pkgdesc="An advanced WYSIWYM document processor & LaTeX front-end"
 arch=(x86_64)
 url="https://www.${pkgname}.org"
-depends=(qt6-svg python imagemagick enchant hunspell libmythes
-  file hicolor-icon-theme desktop-file-utils)
-makedepends=(boost bc)
+depends=(enchant file glibc hicolor-icon-theme hunspell imagemagick
+  libgcc libmythes libstdc++ python qt6-base qt6-svg zlib)
+makedepends=(bc)
 optdepends=('rcs: built-in version control system'
   'texlive-latexextra: float wrap support'
   'python: support for python scripts')
 license=(GPL-2.0-or-later)
 backup=('etc/lyx/lyxrc.dist')
-options=('emptydirs' '!lto')
 source=(https://ftp.lip6.fr/pub/${pkgname}/stable/${pkgver::4}x/${pkgname}-${pkgver}.tar.xz{,.sig}
-	lyxrc.dist)
+  lyxrc.dist)
 validpgpkeys=('FE66471B43559707AFDAD955DE7A44FAC7FB382D') # LyX Release Manager (Signing LyX tarballs and binaries) <sanda@lyx.org>
 sha512sums=('133aa46e43849997d2ffc90ae8a443b9ee50f6cb09e24fb6c4e6abe5ae5b6378c83d9c7c7e3fdce8a7785b2aa5d6cb77202106aa6f2d88c72972bb7e6b060f77'
             'SKIP'
@@ -30,8 +29,16 @@ build() {
   ./configure \
     --prefix=/usr \
     --enable-qt6 \
-    --without-included-boost \
-    --without-included-mythes
+    --with-included-nod \
+    --without-included-iconv \
+    --without-included-zlib \
+    --without-included-dtl \
+    --without-included-hunspell \
+    --without-included-mythes \
+    --with-enchant \
+    --with-hunspell \
+    --without-aspell \
+    --without-saxon
   make
 }
 
