@@ -8,7 +8,7 @@ pkgdesc="Python bindings for the csdr library."
 arch=('x86_64' 'aarch64')
 url="https://github.com/luarvique/pycsdr"
 license=('GPL-3.0-or-later')
-depends=('python' 'gcc-libs' "csdr-luarvique>=$pkgver")
+depends=('python' 'libstdc++' "csdr-luarvique>=$pkgver")
 makedepends=('git' 'python-setuptools')
 conflicts=('python-csdr')
 provides=('python-csdr')
