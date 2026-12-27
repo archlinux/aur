@@ -1,7 +1,7 @@
 pkgbase = libqmi-dev
 	pkgdesc = QMI modem protocol helper library
 	pkgver = 1.37.995_dev
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.freedesktop.org/wiki/Software/libqmi/
 	arch = x86_64
 	license = GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -11,7 +11,6 @@ pkgbase = libqmi-dev
 	makedepends = help2man
 	makedepends = meson
 	depends = bash
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
 	depends = libgudev

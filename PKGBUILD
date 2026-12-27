@@ -3,14 +3,13 @@
 pkgname=libqmi-dev
 pkgver=1.37.995_dev
 _commit=21b132657584532e9e34d8c5fedc46709c10f4b5
-pkgrel=1
+pkgrel=2
 pkgdesc="QMI modem protocol helper library"
 url="https://www.freedesktop.org/wiki/Software/libqmi/"
 arch=(x86_64)
 license=('GPL-2.0-or-later AND LGPL-2.1-or-later')
 depends=(
   bash
-  gcc-libs
   glib2
   glibc
   libgudev
@@ -50,4 +49,3 @@ package_libqmi-dev() {
   meson install -C build --destdir "$pkgdir" --no-rebuild
 }
 
-# vim:set sw=2 sts=-1 et:
