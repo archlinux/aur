@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MetaboAnnotation
-_pkgver=1.10.1
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -24,7 +24,9 @@ depends=(
 )
 checkdepends=(
   r-msdata
+  r-msdatahub
   r-mzr
+  r-shinyjs
   r-testthat
 )
 optdepends=(
@@ -32,7 +34,8 @@ optdepends=(
   r-dt
   r-knitr
   r-microbenchmark
-  r-msdata
+  r-msdatahub
+  r-msentropy
   r-mzr
   r-plotly
   r-rmarkdown
@@ -41,8 +44,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('c32031c66fcf2912abd0087f566e6c1d')
-b2sums=('213c46860d4280569e4cc14747f9b85f564bf0363516371efe7cf2ca5aea4a336dcfb804013dd70965db6350108dc398248259e5abf725d7e5b0ac9b54a42c4b')
+md5sums=('8af889096ba2b9694e0e00d3c2c5fd91')
+b2sums=('4641298ff991fc63553ff254fdc508f01ef70a0e66ea20d6cc162532292d142f22aca901291c65f2eeb574b81e4025e3d2adac9ca04ca15625e281c5b5a110c3')
 
 build() {
   mkdir build
