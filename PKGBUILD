@@ -2,7 +2,7 @@
 
 pkgname=linkerd-bin
 pkgver=2.14.10 # renovate: datasource=github-releases depName=linkerd/linkerd2
-pkgrel=2
+pkgrel=3
 pkgdesc="Ultralight, security-first service mesh for Kubernetes. Final public stable release builds"
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://linkerd.io/"
@@ -21,4 +21,13 @@ sha256sums_armv7h=('0863040e10507d784989b17692225b918f596d14f0454f1c0046299339bb
 
 package() {
   install -Dm755 "linkerd-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/linkerd"
+
+  # The release has no completion files, so they have to be generated with the binary
+  local shell
+  for shell in bash zsh fish; do
+    "${pkgdir}/usr/bin/linkerd" completion "${shell}" > "linkerd.${shell}"
+  done
+  install -Dm644 linkerd.bash "${pkgdir}/usr/share/bash-completion/completions/linkerd"
+  install -Dm644 linkerd.zsh "${pkgdir}/usr/share/zsh/site-functions/_linkerd"
+  install -Dm644 linkerd.fish -t "${pkgdir}/usr/share/fish/vendor_completions.d/"
 }

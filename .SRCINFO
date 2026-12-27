@@ -1,7 +1,7 @@
 pkgbase = linkerd-bin
 	pkgdesc = Ultralight, security-first service mesh for Kubernetes. Final public stable release builds
 	pkgver = 2.14.10
-	pkgrel = 2
+	pkgrel = 3
 	url = https://linkerd.io/
 	arch = x86_64
 	arch = aarch64
