@@ -2,7 +2,7 @@
 
 _reponame=mdcz
 pkgname="${_reponame}-server"
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 pkgdesc="Media metadata scraper (server)"
 arch=('x86_64' 'aarch64')
@@ -14,13 +14,11 @@ makedepends=("npm" "pnpm")
 source=("${_reponame}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${_reponame}.service"
         "${_reponame}.sysusers"
-        "${_reponame}.tmpfiles"
         "${_reponame}u.service")
-sha256sums=('5173b6132f764535c6b5d708101222f6bc926b15692b9a49743bfb9db730eeb5'
-            'b238101b924496e6257593a82405e984e9373aac52a06cdbf236d30624972c99'
+sha256sums=('ac52eb0b26133befc75b2275018b521695f2e28c18c9323dd03f3ae1c75cb32e'
+            'e5ef8c4e604874891257e57e9c6702f81e35562c55b7cb8b3ae5279cf5b3c8f7'
             'c80caf8e5dc0ec46f3aefd2b207a2ddf035685874102698196f050afe7719310'
-            '5325bb75ca4acdadef92d12d159ea2ade7f80cc4cb57b48e08274a8a625d6d66'
-            '28e159c1da2e09fede6d97f4a9a2b4ed53039dca99ac189efaf6b4496aef7529')
+            '0575d91aa4f55390c12ce0b77b82c01bb81566deecfa1efb2624b3e6a0bf0659')
 
 prepare() {
     export ELECTRON_SKIP_BINARY_DOWNLOAD=1
@@ -54,7 +52,6 @@ package() {
     install -Dm644 "${_reponame}.conf"     "${pkgdir}/etc/conf.d/${_reponame}"
     install -Dm644 "${_reponame}.service"  "${pkgdir}/usr/lib/systemd/system/${_reponame}.service"
     install -Dm644 "${_reponame}.sysusers" "${pkgdir}/usr/lib/sysusers.d/${_reponame}.conf"
-    install -Dm644 "${_reponame}.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/${_reponame}.conf"
     install -Dm644 "${_reponame}u.service" "${pkgdir}/usr/lib/systemd/user/${_reponame}.service"
     install -dm755                         "${pkgdir}/usr/lib/${_reponame}"
     cp -a -r --preserve=mode "${pkgname}"  "${pkgdir}/usr/lib/${_reponame}/server"
