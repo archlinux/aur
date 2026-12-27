@@ -1,16 +1,16 @@
 # Maintainer: Aleks Ozolins <aleks@ozolins.xyz>
 pkgname=orgwarrior-web
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Org mode's agenda in your browser, phone first: a web page over orgwarrior's engine"
 arch=('any')
 url="https://github.com/aleksozolins/orgwarrior-web"
 license=('GPL-3.0-or-later')
-depends=('python' 'orgwarrior>=0.5.2')
+depends=('python' 'orgwarrior>=0.6.0')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 checkdepends=('python-pytest')
 source=("https://files.pythonhosted.org/packages/source/o/orgwarrior-web/orgwarrior_web-$pkgver.tar.gz")
-sha256sums=('a4451fbc765030f709ffff50b56cfd1ffa9d3487d0a8d16c993fcc54711760b1')
+sha256sums=('d883217d7bc6014e815739302e93ba4233fd2e0af238da238579af1a99967b9d')
 
 build() {
   cd "orgwarrior_web-$pkgver"
