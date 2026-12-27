@@ -1,7 +1,7 @@
 # Maintainer: Vyrnexis
 
 pkgname=nimlaunch-bin
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="NimLaunch in SDL3 for native X11 and Wayland (keyboard-first launcher) - Pre-built binary"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("nimlaunch")
 conflicts=("nimlaunch" "nimlaunch-git")
 source=("nimlaunch-${pkgver}::https://github.com/Vyrnexis/NimLaunch/releases/download/v${pkgver}/nimlaunch"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/Vyrnexis/NimLaunch/v${pkgver}/LICENSE")
-sha256sums=('14acc6a2b1ffb16a5b6538ea5fed72148a03332146eb1f6866de3524a8b55ae3'
+sha256sums=('982f60ab4c90f7258c0e67bac0c218ce3606fd01b63f6329e68aaa5e70918ee4'
             'e034e1daf773989e34bacd11dc3a7014109b08d3c5b430089e7e4fa0c1ab12d2')
 
 package() {
