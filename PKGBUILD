@@ -2,14 +2,14 @@
 
 pkgname=deepseek-reasonix-desktop-bin
 pkgver=1.39.11
-pkgrel=1
+pkgrel=2
 pkgdesc="Reasonix Desktop - Electron desktop client for the DeepSeek-native AI coding agent"
 arch=('x86_64')
 url="https://github.com/esengine/DeepSeek-Reasonix"
 license=('MIT')
 # The official app includes its pinned Electron runtime; no system electron
 # package is needed. These are its Linux shared-library/runtime dependencies.
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2'
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'libgcc' 'libstdc++' 'glib2'
          'glibc' 'gtk3' 'hicolor-icon-theme' 'libcups' 'libnotify' 'libx11'
          'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
          'libxkbcommon' 'libxrandr' 'libxss' 'mesa' 'nspr' 'nss' 'pango'
