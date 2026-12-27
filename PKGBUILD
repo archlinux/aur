@@ -4,7 +4,7 @@
 # release tag (e.g. v0.1.0).
 
 pkgname=mcomix-rs-bin
-pkgver=0.4.3
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A user-friendly, customizable comic book image viewer (Rust/GTK4 port)"
 arch=('x86_64')
@@ -32,10 +32,8 @@ source=(
 )
 # Hashes are pinned for the current pkgver. When bumping pkgver to a new
 # release, regenerate them with:  updkgsums
-sha256sums=(
-    '2f7f514ab83d2c1496e548f7fcedbb435d7314ee341bac6d25ba98b9e8b3aa9d'
-    '7d177ca9974043b339b4a4c3e6108fe2afdefdc23eb16b651f7f78cec375f2d8'
-)
+sha256sums=('d6b293aa0edecf92024b606a3069e9942fe6836da17384b9dae1cc5c36898ed0'
+            '40828ed97dc7d8aeb2425a7265765eaaf328f7fc68f85695049fcc4e9e2fb930')
 
 package() {
     # Binary from the release artifact.
