@@ -1,10 +1,10 @@
 pkgbase = server-picker-x-git
 	pkgdesc = Lightweight CS2, Deadlock and Marathon GUI server picker for blocking/unblocking server locations
-	pkgver = 1.3.3
+	pkgver = 1.3.3.r0.g1568b6a
 	pkgrel = 1
 	url = https://github.com/FN-FAL113/server-picker-x
 	arch = x86_64
-	license = GPL-3.0
+	license = GPL-3.0-only
 	makedepends = git
 	makedepends = dotnet-sdk
 	depends = glibc
@@ -15,7 +15,7 @@ pkgbase = server-picker-x-git
 	options = !strip
 	options = !debug
 	source = git+https://github.com/FN-FAL113/server-picker-x.git
-	source = icon.png::https://raw.githubusercontent.com/NasirA1991/aur-server_picker_x/main/icon.png
+	source = icon.png
 	sha256sums = SKIP
 	sha256sums = 723a00a105ffcd843693d2ca7d6b70e7eaa7da284e26704893fce19b1ec1c839
 
