@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-vulkan-stable-bin
 	pkgdesc = llama.cpp official stable release prebuilt binaries with the Vulkan backend
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = llama.cpp-vulkan-stable-bin
 	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = llama.cpp-vulkan-stable-bin-1.1.1.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-vulkan-x64.tar.gz
-	sha256sums = 0c594d3959fc30b3bec61f7a6a488552bc78d97f3793ebd9e96400a4c168381a
+	source = llama.cpp-vulkan-stable-bin-1.2.0.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-vulkan-x64.tar.gz
+	sha256sums = cf3808175fe69d93f2b5283a9585638603cb61a7b4e6bb7e03fc2f8994ebddd5
 
 pkgname = llama.cpp-vulkan-stable-bin

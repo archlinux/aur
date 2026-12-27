@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-vulkan-stable-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the Vulkan backend'
 arch=('x86_64')
@@ -17,9 +17,9 @@ conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12977
+_build=b13368
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-vulkan-x64.tar.gz")
-sha256sums=('0c594d3959fc30b3bec61f7a6a488552bc78d97f3793ebd9e96400a4c168381a')
+sha256sums=('cf3808175fe69d93f2b5283a9585638603cb61a7b4e6bb7e03fc2f8994ebddd5')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable
