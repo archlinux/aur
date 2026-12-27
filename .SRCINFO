@@ -1,0 +1,25 @@
+pkgbase = ame-iwato-git
+	pkgdesc = Small Wayland screen locker (ext-session-lock-v1)
+	pkgver = r6.5935bac
+	pkgrel = 1
+	url = https://github.com/TatsuyaM2667/ame-iwato
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = pkgconf
+	depends = glibc
+	depends = pam
+	depends = wayland
+	depends = libxkbcommon
+	provides = ame-iwato
+	conflicts = ame-iwato
+	conflicts = ame-shell
+	source = ame-iwato::git+https://github.com/TatsuyaM2667/ame-iwato.git
+	sha256sums = SKIP
+	source_x86_64 = https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz
+	sha256sums_x86_64 = d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea
+	source_aarch64 = https://ziglang.org/download/0.13.0/zig-linux-aarch64-0.13.0.tar.xz
+	sha256sums_aarch64 = 041ac42323837eb5624068acd8b00cd5777dac4cf91179e8dad7a7e90dd0c556
+
+pkgname = ame-iwato-git
