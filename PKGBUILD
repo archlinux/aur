@@ -4,13 +4,15 @@
 pkgname=python-fastdtw
 _name=fastdtw
 pkgver=0.3.4
-pkgrel=4
+pkgrel=5
 pkgdesc="Python implementation of FastDTW"
 url=https://github.com/slaypni/fastdtw
 arch=(x86_64)
 license=(MIT)
 depends=(
-    gcc-libs
+    glibc
+    libgcc
+    libstdc++
     python-numpy
 )
 makedepends=(
