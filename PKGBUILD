@@ -1,5 +1,5 @@
 pkgname=uu-linux-hybrid
-pkgver=20261222.1
+pkgver=20261227.1
 pkgrel=1
 pkgdesc='Unofficial Linux client for NetEase UU using Rust and Wine'
 arch=(x86_64)
@@ -7,8 +7,8 @@ url='https://github.com/Scarecrow928/uu-linux-hybrid'
 license=(MIT)
 options=(!debug !lto)
 depends=(bash sudo shadow glibc libgcc systemd wine libpcap 7zip bind ca-certificates curl iproute2 nftables openssl slirp4netns util-linux)
-source=("uu-linux-hybrid-20261222.1.tar.gz::$url/archive/refs/tags/v20261222.1.tar.gz")
-sha256sums=('039d8d419653c7150cfbc48ac632307285c0b16c7bddfb688f88a52c717fec98')
+source=("uu-linux-hybrid-20261227.1.tar.gz::$url/archive/refs/tags/v20261227.1.tar.gz")
+sha256sums=('eb9936b1b5af3f2e69a940e17b3c44961309ecf1bae701105f15a3a169eb86e9')
 makedepends=(rust mingw-w64-gcc nodejs npm perl)
 
 prepare() {
