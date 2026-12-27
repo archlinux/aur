@@ -1,7 +1,7 @@
 # Maintainer: Eduard Tolosa <edu4rdshl@pm.me>
 
 pkgname=nexus-launcher
-pkgver=0.6.1
+pkgver=0.6.4
 pkgrel=1
 pkgdesc='Xbox-inspired launcher for Microsoft Store PC games on Linux, built on Xodus'
 arch=(x86_64)
@@ -50,9 +50,11 @@ source=(
   system-install.patch
   org.xodusgaming.nexus.desktop
 )
-sha256sums=('976bd3b6b5db98ef96b9bcb8c2e9e27dcf17972431e29ed6fd7ae910fdd60479'
-            '035613f78777099f50315a9e7db886cd036bd0b1d6b9df6c650389f92d077be0'
-            '95c2043dd74cc48c867c308acde9c5ab5ee8d23b3b970e813f5a625946fbc480')
+sha256sums=(
+  '92da13e0f0a993d6c04cf4b1d078dbd36d14d887262e2c3f71650e977a1d209d'
+  '035613f78777099f50315a9e7db886cd036bd0b1d6b9df6c650389f92d077be0'
+  '95c2043dd74cc48c867c308acde9c5ab5ee8d23b3b970e813f5a625946fbc480'
+)
 
 prepare() {
   cd "$pkgname-native-v$pkgver"
