@@ -1,0 +1,5 @@
+[dient-bin]
+source = "github"
+github = "xonoxc/dient"
+use_latest_release = true
+prefix = "v"
