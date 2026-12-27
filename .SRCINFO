@@ -1,6 +1,6 @@
 pkgbase = fireblood-bin
 	pkgdesc = Low-RAM Gecko/Fission browser runtime, drop-in allocator, smart cache, and Code-Mode MCP in Pure Blood
-	pkgver = 0.1.12
+	pkgver = 0.1.14
 	pkgrel = 1
 	url = https://github.com/cinderflaer/fireblood
 	arch = x86_64
@@ -23,12 +23,12 @@ pkgbase = fireblood-bin
 	conflicts = fireblood-mcp
 	options = !strip
 	options = !debug
-	source = fireblood-0.1.12-linux-x86_64.tar.gz::https://github.com/cinderflaer/fireblood/releases/download/v0.1.12/fireblood-0.1.12-linux-x86_64.tar.gz
-	source = gargoyle-0.1.12-linux-x86_64.tar.xz::https://github.com/cinderflaer/fireblood/releases/download/v0.1.12/gargoyle-0.1.12-linux-x86_64.tar.xz
+	source = fireblood-0.1.14-linux-x86_64.tar.gz::https://github.com/cinderflaer/fireblood/releases/download/v0.1.14/fireblood-0.1.14-linux-x86_64.tar.gz
+	source = gargoyle-0.1.14-linux-x86_64.tar.xz::https://github.com/cinderflaer/fireblood/releases/download/v0.1.14/gargoyle-0.1.14-linux-x86_64.tar.xz
 	source = fireblood.desktop
 	source = LICENSE
-	sha256sums = 154f590c2bbd4cfc77804e580989095f3cfdde91093fe70285afed21f029321a
-	sha256sums = 601d2349826ab90e3867e1e4854494a7542229fa14070f46cbd3ff3c631dabbc
+	sha256sums = 359e852b29236f02259ff51bda6be59fdbe95be76a21b2900824f087ac2f9183
+	sha256sums = e91ade788526bcba64990bfecfe15162270656e6beb8b3dd972b5d224baf07c5
 	sha256sums = a03e71b1404fe09f89121288083325754432e8087d8278dad41c0bcec953c4bd
 	sha256sums = 6d7eecc2bcf415a81b98c0e7fa26877b4e4d6cfe2b1d575591126ad990a35f5f
 
