@@ -11,7 +11,7 @@
 # does not claim to provide `joy`.
 
 pkgname=joyint-joy-bin
-pkgver=0.25.4
+pkgver=0.25.5
 pkgrel=1
 pkgdesc='Joy, product management that lives in your Git repository (CLI)'
 arch=('x86_64' 'aarch64')
@@ -20,10 +20,10 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'zlib')
 conflicts=('joy')
 options=('!strip' '!debug')
-source_x86_64=("joy-cli-x86_64-0.25.4.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.4/joy-cli-x86_64-unknown-linux-gnu.tar.xz")
-source_aarch64=("joy-cli-aarch64-0.25.4.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.4/joy-cli-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('e117e074921df4eedf21de6accd96e6d0aae837005a330e1873ef4c062a36b76')
-sha256sums_aarch64=('a59c89b09462482cf5722ddd63d1e2fce9b7ab6563bcc808e0608d7b45bacc90')
+source_x86_64=("joy-cli-x86_64-0.25.5.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.5/joy-cli-x86_64-unknown-linux-gnu.tar.xz")
+source_aarch64=("joy-cli-aarch64-0.25.5.tar.xz::https://github.com/joyint/joy/releases/download/v0.25.5/joy-cli-aarch64-unknown-linux-gnu.tar.xz")
+sha256sums_x86_64=('2a3ab4bbace7b3cc3141cc70d06f1e811fef973e684b37881ef77c0cd237d7e4')
+sha256sums_aarch64=('e4b430bfefaf60bec52c55a1b161b27b6caf2bd79f3de0e5b3260e6191837b19')
 
 package() {
   cd "joy-cli-${CARCH}-unknown-linux-gnu"
