@@ -1,7 +1,7 @@
-# Maintainer: Zoron <zoronlivingston@gmail.com>
+# Maintainer: Zoron <zoronlivingston at gmail.com>
 
 pkgname=wgshadertoy
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A WGSL playground inspired by Shadertoy"
 arch=('any')
@@ -9,7 +9,7 @@ url="https://github.com/fralonra/wgshadertoy"
 license=('MIT')
 makedepends=('rust')
 source=("https://github.com/fralonra/$pkgname/archive/v${pkgver}.tar.gz")
-md5sums=('6933d0d5fa8ba14e485c2089ee310e7a')
+sha256sums=('bb98f425fc15b8d8019869c5c3685c848ca7a29ed0d7fa8aa2cdd489eb0ea9b2')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
