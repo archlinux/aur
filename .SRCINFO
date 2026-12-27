@@ -1,6 +1,6 @@
 pkgbase = ditto
 	pkgdesc = A system-wide ASCII keyboard visualizer in the terminal
-	pkgver = 1.3.3
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/arvingarciabtw/ditto
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = ditto
 	depends = glibc
 	provides = ditto
 	options = !strip
-	source = ditto-1.3.3.tgz::https://github.com/arvingarciabtw/ditto/archive/v1.3.3.tar.gz
-	sha256sums = 670fb9ae2021b08c55e56735613003ea559a7b8e851c88eeaec2267da6269b4d
+	source = ditto-1.4.0.tgz::https://github.com/arvingarciabtw/ditto/archive/v1.4.0.tar.gz
+	sha256sums = 6d0d17f184ced133efbb74696b77a062247de8e4480f2c7060e342859fa922e8
 
 pkgname = ditto

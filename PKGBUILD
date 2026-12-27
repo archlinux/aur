@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A system-wide ASCII keyboard visualizer in the terminal"
 
-pkgver=1.3.3
+pkgver=1.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ provides=("${_appname}")
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('670fb9ae2021b08c55e56735613003ea559a7b8e851c88eeaec2267da6269b4d')
+sha256sums=('6d0d17f184ced133efbb74696b77a062247de8e4480f2c7060e342859fa922e8')
 
 
 prepare() {
