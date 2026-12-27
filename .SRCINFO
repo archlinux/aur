@@ -1,6 +1,6 @@
 pkgbase = spendo-bin
 	pkgdesc = Local-first personal finance manager
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/lewisflames/spendo
 	install = spendo-bin.install
@@ -17,7 +17,7 @@ pkgbase = spendo-bin
 	conflicts = spendo
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/lewisflames/spendo/releases/download/v0.15.0/Spendo_0.15.0_amd64.deb
-	sha256sums_x86_64 = 13c0a44b0db33400ba73009b24cdd8f0cf8b27e5b8a2be2586e642b7771acc8c
+	source_x86_64 = https://github.com/lewisflames/spendo/releases/download/v0.16.0/Spendo_0.16.0_amd64.deb
+	sha256sums_x86_64 = 2618242af8348fa2333015b3f2b59cb5c0fd4d811c6dfd7f2a39f968279ccb77
 
 pkgname = spendo-bin
