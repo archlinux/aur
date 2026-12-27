@@ -1,6 +1,6 @@
 pkgbase = zaparoo-core-bin
 	pkgdesc = Core service for Zaparoo
-	pkgver = 2.25.0
+	pkgver = 2.26.0
 	pkgrel = 1
 	url = https://github.com/ZaparooProject/zaparoo-core
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = zaparoo-core-bin
 	provides = zaparoo-core
 	conflicts = zaparoo-core
 	options = !debug
-	source_x86_64 = zaparoo-core-bin-2.25.0-x86_64.tar.gz::https://github.com/ZaparooProject/zaparoo-core/releases/download/v2.25.0/zaparoo-linux_amd64-2.25.0.tar.gz
-	sha256sums_x86_64 = 1bc7c30c0bc266ed409904b0492027fd2f9fcdddf820c4440f58a198bb2df7cf
-	source_aarch64 = zaparoo-core-bin-2.25.0-aarch64.tar.gz::https://github.com/ZaparooProject/zaparoo-core/releases/download/v2.25.0/zaparoo-linux_arm64-2.25.0.tar.gz
-	sha256sums_aarch64 = abb9fbaab43192e8b8ae822e4e59f098db0f5df9990c37726f940dd36e70841b
+	source_x86_64 = zaparoo-core-bin-2.26.0-x86_64.tar.gz::https://github.com/ZaparooProject/zaparoo-core/releases/download/v2.26.0/zaparoo-linux_amd64-2.26.0.tar.gz
+	sha256sums_x86_64 = 6307cc9d9ef9e2561cb9da54c6e5cd186979f5b0c1aa96e65129681c1e3f47ae
+	source_aarch64 = zaparoo-core-bin-2.26.0-aarch64.tar.gz::https://github.com/ZaparooProject/zaparoo-core/releases/download/v2.26.0/zaparoo-linux_arm64-2.26.0.tar.gz
+	sha256sums_aarch64 = c5f4fcb955260ecebe26dec795deb44295cfbac40ead0d8743fea370217899e2
 
 pkgname = zaparoo-core-bin
