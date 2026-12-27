@@ -69,7 +69,7 @@ index 0000000000..8d774f5ca1
 +  }
 +}
 diff --git a/apps/desktop/scripts/package-target.ts b/apps/desktop/scripts/package-target.ts
-index 730022c49a..e7f104f961 100644
+index ca8893abd8..59b29a1feb 100644
 --- a/apps/desktop/scripts/package-target.ts
 +++ b/apps/desktop/scripts/package-target.ts
 @@ -12,6 +12,7 @@ import { desktopArtifactOutput, desktopTargetBuildPaths, type DesktopBuildTarget
