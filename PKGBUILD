@@ -1,12 +1,12 @@
 # Maintainer: Aaron Roque Fonseca <https://github.com/aaronroquefonseca>
 # TEMPLATE for AUR `linux-trackpad-driver-app-bin` (Trackpad Studio, prebuilt).
 #
-# DO NOT publish this file directly. render-aur.sh fills 0.1.8 and
-# 236f98a0810c54a885fe1930e88f1c6841682b5edfd10acd168816aa69814bc7. The binary comes from the release's .deb. See
+# DO NOT publish this file directly. render-aur.sh fills 0.1.9 and
+# 839068d7c4671e06162f260fd0cbbb2bbdbca6fc5486fc7e5198348c8afd1c2e. The binary comes from the release's .deb. See
 # packaging/arch/README.md for the contract.
 
 pkgname=linux-trackpad-driver-app-bin
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="Trackpad Studio, an optional settings app for linux-trackpad-driver — prebuilt binary"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("linux-trackpad-driver-app=$pkgver")
 conflicts=('linux-trackpad-driver-app')
 options=('!debug')
 source=("https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v$pkgver/linux-trackpad-driver-app_$pkgver-1_amd64.deb")
-sha256sums=('236f98a0810c54a885fe1930e88f1c6841682b5edfd10acd168816aa69814bc7')
+sha256sums=('839068d7c4671e06162f260fd0cbbb2bbdbca6fc5486fc7e5198348c8afd1c2e')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir"
