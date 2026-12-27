@@ -1,7 +1,7 @@
 pkgbase = f2
 	pkgdesc = Cross-platform command-line tool for batch renaming files and directories quickly and safely
 	pkgver = 2.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ayoisaiah/f2
 	arch = x86_64
 	arch = i686

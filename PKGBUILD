@@ -2,7 +2,7 @@
 # Contributor: aulonsal <seraur at aulonsal dot com>
 pkgname=f2
 pkgver=2.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform command-line tool for batch renaming files and directories quickly and safely'
 arch=('x86_64' 'i686' 'aarch64')
 url="https://github.com/ayoisaiah/${pkgname}"
@@ -32,7 +32,9 @@ build() {
 	declare -x GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
 
 	cd "${pkgname}-${pkgver}"
-	just build
+	go build -o bin/f2 \
+        	-ldflags "-X github.com/ayoisaiah/f2/v2/app.VersionString=v${pkgver}" \
+	        ./cmd/f2
 }
 
 check() {
