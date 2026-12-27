@@ -1,6 +1,6 @@
 pkgbase = voxtype
 	pkgdesc = Push-to-talk voice-to-text for Linux (optimized for Wayland, works on X11)
-	pkgver = 1.4.3
+	pkgver = 1.4.4
 	pkgrel = 1
 	url = https://voxtype.io
 	install = voxtype.install
@@ -57,11 +57,11 @@ pkgbase = voxtype
 	options = !lto
 	options = !debug
 	backup = etc/voxtype/config.toml
-	source = voxtype-1.4.3.tar.gz::https://github.com/peteonrails/voxtype/archive/refs/tags/v1.4.3.tar.gz
-	source = voxtype-1.4.3.tar.gz.asc::https://github.com/peteonrails/voxtype/releases/download/v1.4.3/voxtype-1.4.3.tar.gz.asc
+	source = voxtype-1.4.4.tar.gz::https://github.com/peteonrails/voxtype/archive/refs/tags/v1.4.4.tar.gz
+	source = voxtype-1.4.4.tar.gz.asc::https://github.com/peteonrails/voxtype/releases/download/v1.4.4/voxtype-1.4.4.tar.gz.asc
 	validpgpkeys = E79F5BAF8CD51A806AA27DBB7DA2709247D75BC6
 	validpgpkeys = 9CCF7915B750CAE8B095ED1AA3FC9F33FD209279
-	sha256sums = afea4f9c50fe1488fb275112b8dec9ffdb00d7473842fc84d00a19765563e273
+	sha256sums = e7c9e22ee22123bcf34eb6d3831ac35c2900a9c33cc70aa0e2b94ede39dfa9ac
 	sha256sums = SKIP
 
 pkgname = voxtype
