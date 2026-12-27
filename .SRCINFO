@@ -1,6 +1,6 @@
 pkgbase = plasma-taskbar-taskmanager-shortcut
 	pkgdesc = Adds a Task Manager entry to the KDE Plasma 6 panel right-click menu
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/BloodshedRomance/plasma-taskbar-taskmanager-shortcut
 	install = plasma-taskbar-taskmanager-shortcut.install
@@ -20,7 +20,7 @@ pkgbase = plasma-taskbar-taskmanager-shortcut
 	depends = qt6-base
 	optdepends = mission-center: preferred task manager
 	optdepends = plasma-systemmonitor: fallback task manager
-	source = plasma-taskbar-taskmanager-shortcut-1.0.0.tar.gz::https://github.com/BloodshedRomance/plasma-taskbar-taskmanager-shortcut/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 2a5e4655dfc0c20c90e1bae7af99b03b4817c6501739303a581ca6d175704ace
+	source = plasma-taskbar-taskmanager-shortcut-1.0.1.tar.gz::https://github.com/BloodshedRomance/plasma-taskbar-taskmanager-shortcut/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = b7e5608004b384ed9b4cff98f9fcc1f26cbdc07dc90f181dc25559dc8fb7d017
 
 pkgname = plasma-taskbar-taskmanager-shortcut

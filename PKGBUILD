@@ -1,6 +1,6 @@
 # Maintainer: BloodshedRomance
 pkgname=plasma-taskbar-taskmanager-shortcut
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Adds a Task Manager entry to the KDE Plasma 6 panel right-click menu"
 arch=(x86_64)
@@ -12,7 +12,7 @@ optdepends=('mission-center: preferred task manager'
             'plasma-systemmonitor: fallback task manager')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2a5e4655dfc0c20c90e1bae7af99b03b4817c6501739303a581ca6d175704ace')
+sha256sums=('b7e5608004b384ed9b4cff98f9fcc1f26cbdc07dc90f181dc25559dc8fb7d017')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr -Wno-dev
