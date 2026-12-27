@@ -25,10 +25,6 @@ pkgbase = gnome-webapps-git
 	provides = gnome-webapps
 	conflicts = gnome-webapps
 	source = gnome-webapps::git+https://codeberg.org/eyekay/webapps.git
-	source = fix-desktop-exec.patch
-	source = fix-set-title.patch
 	sha256sums = SKIP
-	sha256sums = 92137185036f77bcaeccce2948b382843b1e6a7d0fe7ab583117db4520995da9
-	sha256sums = 96e24809683aff6850523806dd641ad28ccd98fb2f2672d62efa8fc01d13df3f
 
 pkgname = gnome-webapps-git
