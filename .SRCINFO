@@ -1,7 +1,7 @@
 pkgbase = nui-sftp
 	pkgdesc = NUI-based SFTP application
 	pkgver = 1.16.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/5cript/nui-sftp
 	arch = x86_64
 	license = MIT

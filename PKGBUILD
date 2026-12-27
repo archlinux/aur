@@ -2,7 +2,7 @@
 
 pkgname=nui-sftp
 pkgver=1.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc="NUI-based SFTP application"
 arch=('x86_64')
 url="https://github.com/5cript/nui-sftp"
