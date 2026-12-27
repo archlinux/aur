@@ -4,8 +4,8 @@
 # publishes it, so do not change it in the AUR.
 
 pkgname=usql
-pkgver=0.22.1
-pkgrel=2
+pkgver=0.22.2
+pkgrel=1
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://usql.app"
@@ -15,7 +15,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('go')
 optdepends=('unixodbc: open databases through ODBC')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/v$pkgver.tar.gz")
-sha256sums=('8cf1289f427268031e41a5c8ba6a3d843b0a26fc8f6da346f59e9531323c2a83')
+sha256sums=('ae2bdb9f9d6228b0551591b323f777e7c8639dd309235c12c5621626b514e131')
 
 build() {
     cd $pkgname-$pkgver

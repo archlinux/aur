@@ -1,7 +1,7 @@
 pkgbase = usql
 	pkgdesc = A universal command-line interface for SQL databases
-	pkgver = 0.22.1
-	pkgrel = 2
+	pkgver = 0.22.2
+	pkgrel = 1
 	url = https://usql.app
 	arch = i686
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = usql
 	depends = libgcc
 	depends = libstdc++
 	optdepends = unixodbc: open databases through ODBC
-	source = usql-0.22.1.tar.gz::https://github.com/xo/usql/archive/v0.22.1.tar.gz
-	sha256sums = 8cf1289f427268031e41a5c8ba6a3d843b0a26fc8f6da346f59e9531323c2a83
+	source = usql-0.22.2.tar.gz::https://github.com/xo/usql/archive/v0.22.2.tar.gz
+	sha256sums = ae2bdb9f9d6228b0551591b323f777e7c8639dd309235c12c5621626b514e131
 
 pkgname = usql
