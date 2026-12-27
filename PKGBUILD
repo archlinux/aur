@@ -1,42 +1,37 @@
-# Maintainer: moss-ai fleet <noreply@paperclip.ing>
+# Maintainer: Bingusfan360 <bingusfan360@proton.me>
+#
+# MOSS-AI (moss_brain): ground-up brain-inspired neural architecture with
+# predictive coding, complementary learning systems, metacognition, and
+# zero-bf16 compact execution.
+
 pkgname=moss-ai
-pkgver=0.2.0
+pkgver=0.4.0
 pkgrel=1
-pkgdesc="Non-LLM brain-inspired AI: neuroevolution, SNN, few-shot learning, continual learning"
+pkgdesc="MOSS-AI (moss_brain) — ground-up, brain-inspired neural architecture with predictive coding, complementary learning systems, metacognition, and zero-bf16 compact execution."
 arch=('any')
 url="https://gitlab.com/Bingusfan360/moss-ai"
 license=('MIT')
-depends=('python' 'python-numpy' 'python-torch')
-optdepends=('ollama: for serving layer and LLM conversation partner')
-makedepends=('python-setuptools')
-source=("git+https://gitlab.com/Bingusfan360/moss-ai.git")
-sha256sums=('SKIP')
+depends=('python>=3.11' 'python-pytorch' 'python-numpy' 'python-safetensors' 'python-requests')
+optdepends=(
+  'python-pyside6: MOSS desktop GUI (moss-desktop)'
+  'python-rich: TUI output formatting'
+  'python-textual: interactive TUI'
+  'moss-language: native MOSS DSL strategy evaluation'
+)
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$url/-/archive/v${pkgver}/moss-ai-v${pkgver}.tar.gz")
+sha256sums=('0f53ea19c1b5703d3553dbc1baaf9e951ea1091f12541f65d293f2cada1f4341')
 
 build() {
-    cd "$srcdir/moss-ai"
-    python -m build --wheel --no-isolation 2>/dev/null || true
+  cd "moss-ai-v${pkgver}"
+  python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "$srcdir/moss-ai"
-    # Install Python package
-    python -m installer --destdir="$pkgdir" dist/*.whl 2>/dev/null || \
-    python setup.py install --root="$pkgdir" --optimize=1 2>/dev/null || \
-    (mkdir -p "$pkgdir/usr/lib/python3/dist-packages/mossai" && \
-     cp -r mossai/* "$pkgdir/usr/lib/python3/dist-packages/mossai/" && \
-     cp -r engine "$pkgdir/usr/lib/python3/dist-packages/" 2>/dev/null)
-
-    # Install CLI entry points
-    install -Dm755 "$srcdir/moss-ai/scripts/llm_conversation.py" \
-        "$pkgdir/usr/bin/moss-ai-llm-conversation"
-
-    # Install documentation
-    install -Dm644 "$srcdir/moss-ai/README.md" \
-        "$pkgdir/usr/share/doc/$pkgname/README.md"
-    install -Dm644 "$srcdir/moss-ai/AGENTS.md" \
-        "$pkgdir/usr/share/doc/$pkgname/AGENTS.md"
-
-    # Install license
-    install -Dm644 "$srcdir/moss-ai/LICENSE" \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
+  cd "moss-ai-v${pkgver}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  if [ -f LICENSE ]; then
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  fi
 }
