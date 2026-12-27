@@ -1,8 +1,8 @@
 # Maintainer: cinderflaer <https://github.com/cinderflaer>
 
 pkgname=fireblood-bin
-pkgver=0.1.11
-_gecko_ver=0.1.11
+pkgver=0.1.12
+_gecko_ver=0.1.12
 pkgrel=1
 pkgdesc="Low-RAM Gecko/Fission browser runtime, drop-in allocator, smart cache, and Code-Mode MCP in Pure Blood"
 arch=('x86_64')
@@ -33,8 +33,8 @@ source=(
   "LICENSE"
 )
 sha256sums=(
-  '0152164fe6fe5dd7dca7929f350eca4ddf98e496c96b670bf4f1901881607a85'
-  'da1eeaf2492c64e7294bf7ff2818fac86206df8e6adf4451880d7e6474048ea1'
+  '154f590c2bbd4cfc77804e580989095f3cfdde91093fe70285afed21f029321a'
+  '601d2349826ab90e3867e1e4854494a7542229fa14070f46cbd3ff3c631dabbc'
   'a03e71b1404fe09f89121288083325754432e8087d8278dad41c0bcec953c4bd'
   '6d7eecc2bcf415a81b98c0e7fa26877b4e4d6cfe2b1d575591126ad990a35f5f'
 )
