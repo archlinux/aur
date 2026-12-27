@@ -1,0 +1,302 @@
+# nvk: keep ZCULL valid across transfer writes into depth images.
+#
+# NVK refused a ZCULL plane to any depth image with TRANSFER_DST usage, so
+# DXVK-style depth buffers (DEPTH_STENCIL_ATTACHMENT | TRANSFER_SRC |
+# TRANSFER_DST) never got storage and every region was emitted empty.  Allow
+# TRANSFER_DST where every queue family that can copy can also render, and
+# follow every transfer into the depth aspect (copy, blit, resolve,
+# copy-memory-to-image) with an internal DONT_CARE render pass that discards
+# the stale summaries and stores the result back, so a later pass starts from
+# "unknown" instead of culling against gone depth values.  Imported memory
+# stays excluded: a client could change it without any command we ever see.
+#
+# Stencil x depth x ZCULL probe, 4 seeds x D32/D32+D24, transfer and plain:
+# ZCULL on vs forced off identical, model ok, no mismatches; the naive build
+# without this change shows the stale-depth row.
+diff -ruN a/src/nouveau/vulkan/nvk_cmd_clear.c b/src/nouveau/vulkan/nvk_cmd_clear.c
+--- a/src/nouveau/vulkan/nvk_cmd_clear.c	2026-12-16 19:03:04.893459187 +0530
++++ b/src/nouveau/vulkan/nvk_cmd_clear.c	2026-12-16 19:03:10.270913387 +0530
+@@ -334,6 +334,97 @@
+    }
+ }
+ 
++/*
++ * The ZCULL unit keeps a per-tile summary of the depth buffer that lets a
++ * draw skip tiles whose fragments cannot pass the depth test.  Only the 3D
++ * engine's own depth writes keep that summary current; a transfer into the
++ * depth aspect leaves it describing values that are gone, and a render pass
++ * that then loads it culls draws that should have passed.
++ *
++ * Render one internal pass per mip level with DONT_CARE: the load operation
++ * makes nvk_CmdBeginRendering() discard the summaries (CLEAR_ZCULL_REGION
++ * with make_conservative) without writing depth or stencil, and STORE_ZCULL
++ * at the end writes the result back to the image's ZCULL plane.  The next
++ * render pass that loads the plane starts from "unknown" instead.
++ */
++void
++nvk_image_zcull_invalidate(struct nvk_cmd_buffer *cmd,
++                           struct nvk_image *image,
++                           const VkImageSubresourceRange *range)
++{
++   if (image->zcull.nil.size_B == 0)
++      return;
++
++   struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++
++   const uint32_t level_count =
++      vk_image_subresource_level_count(&image->vk, range);
++
++   for (uint32_t l = 0; l < level_count; l++) {
++      const uint32_t level = range->baseMipLevel + l;
++      const VkExtent3D level_extent =
++         vk_image_mip_level_extent(&image->vk, level);
++      uint32_t base_array_layer, layer_count;
++
++      if (image->vk.image_type == VK_IMAGE_TYPE_3D) {
++         base_array_layer = 0;
++         layer_count = level_extent.depth;
++      } else {
++         base_array_layer = range->baseArrayLayer;
++         layer_count = vk_image_subresource_layer_count(&image->vk, range);
++      }
++
++      const VkImageViewUsageCreateInfo view_usage_info = {
++         .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO,
++         .usage = VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT,
++      };
++      const VkImageViewCreateInfo view_info = {
++         .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
++         .pNext = &view_usage_info,
++         .flags = VK_IMAGE_VIEW_CREATE_DRIVER_INTERNAL_BIT_MESA,
++         .image = nvk_image_to_handle(image),
++         .viewType = render_view_type(image->vk.image_type, layer_count),
++         .format = image->vk.format,
++         .subresourceRange = {
++            .aspectMask = image->vk.aspects,
++            .baseMipLevel = level,
++            .levelCount = 1,
++            .baseArrayLayer = base_array_layer,
++            .layerCount = layer_count,
++         },
++      };
++
++      struct nvk_image_view view;
++      VkResult result = nvk_image_view_init(dev, &view, &view_info);
++      assert(result == VK_SUCCESS);
++
++      const VkRenderingAttachmentInfo depth_att = {
++         .sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO,
++         .imageView = nvk_image_view_to_handle(&view),
++         .imageLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
++         .loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
++         .storeOp = VK_ATTACHMENT_STORE_OP_STORE,
++      };
++      const VkRenderingInfo render = {
++         .sType = VK_STRUCTURE_TYPE_RENDERING_INFO,
++         .renderArea = {
++            .offset = { 0, 0 },
++            .extent = { level_extent.width, level_extent.height },
++         },
++         .layerCount = layer_count,
++         .pDepthAttachment = &depth_att,
++      };
++      const VkRenderingEndInfoKHR end = {
++         .sType = VK_STRUCTURE_TYPE_RENDERING_END_INFO_KHR,
++      };
++
++      nvk_CmdBeginRendering(nvk_cmd_buffer_to_handle(cmd), &render);
++      nvk_CmdEndRendering2KHR(nvk_cmd_buffer_to_handle(cmd), &end);
++
++      nvk_image_view_finish(dev, &view);
++   }
++}
++
+ static VkFormat
+ vk_packed_int_format_for_size(unsigned size_B)
+ {
+diff -ruN a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy.c
+--- a/src/nouveau/vulkan/nvk_cmd_copy.c	2026-12-16 19:03:04.896176562 +0530
++++ b/src/nouveau/vulkan/nvk_cmd_copy.c	2026-12-16 19:03:10.273287006 +0530
+@@ -717,7 +717,7 @@
+                                 const VkCopyDeviceMemoryImageInfoKHR *pCopyMemoryInfo)
+ {
+    VK_FROM_HANDLE(nvk_image, dst, pCopyMemoryInfo->image);
+-   assert(dst->zcull.nil.size_B == 0);
++   /* ZCULL images: the caller follows up with nvk_image_zcull_invalidate() */
+ 
+    for (unsigned r = 0; r < pCopyMemoryInfo->regionCount; r++) {
+       const VkDeviceMemoryImageCopyKHR *region = &pCopyMemoryInfo->pRegions[r];
+@@ -1016,7 +1016,7 @@
+ {
+    VK_FROM_HANDLE(nvk_image, src, pCopyImageInfo->srcImage);
+    VK_FROM_HANDLE(nvk_image, dst, pCopyImageInfo->dstImage);
+-   assert(dst->zcull.nil.size_B == 0);
++   /* ZCULL images: the caller follows up with nvk_image_zcull_invalidate() */
+ 
+    for (unsigned r = 0; r < pCopyImageInfo->regionCount; r++) {
+       const VkImageCopy2 *region = &pCopyImageInfo->pRegions[r];
+diff -ruN a/src/nouveau/vulkan/nvk_cmd_meta.c b/src/nouveau/vulkan/nvk_cmd_meta.c
+--- a/src/nouveau/vulkan/nvk_cmd_meta.c	2026-12-16 19:03:04.896176562 +0530
++++ b/src/nouveau/vulkan/nvk_cmd_meta.c	2026-12-16 19:03:10.271984908 +0530
+@@ -263,11 +263,31 @@
+    }
+ }
+ 
++static void
++nvk_invalidate_copied_zcull(struct nvk_cmd_buffer *cmd,
++                            struct nvk_image *dst,
++                            const VkImageSubresourceLayers *subres)
++{
++   if (!(subres->aspectMask & VK_IMAGE_ASPECT_DEPTH_BIT))
++      return;
++
++   const VkImageSubresourceRange range = {
++      .aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT,
++      .baseMipLevel = subres->mipLevel,
++      .levelCount = 1,
++      .baseArrayLayer = subres->baseArrayLayer,
++      .layerCount = vk_image_subresource_layer_count(&dst->vk, subres),
++   };
++
++   nvk_image_zcull_invalidate(cmd, dst, &range);
++}
++
+ VKAPI_ATTR void VKAPI_CALL
+ nvk_CmdBlitImage2(VkCommandBuffer commandBuffer,
+                   const VkBlitImageInfo2 *pBlitImageInfo)
+ {
+    VK_FROM_HANDLE(nvk_cmd_buffer, cmd, commandBuffer);
++   VK_FROM_HANDLE(nvk_image, dst, pBlitImageInfo->dstImage);
+    struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
+ 
+    struct nvk_meta_save_gfx save;
+@@ -276,6 +296,11 @@
+    vk_meta_blit_image2(&cmd->vk, &dev->meta, pBlitImageInfo);
+ 
+    nvk_meta_end_gfx(cmd, &save);
++
++   for (unsigned r = 0; r < pBlitImageInfo->regionCount; r++) {
++      nvk_invalidate_copied_zcull(cmd, dst,
++                                  &pBlitImageInfo->pRegions[r].dstSubresource);
++   }
+ }
+ 
+ VKAPI_ATTR void VKAPI_CALL
+@@ -291,6 +316,12 @@
+    vk_meta_resolve_image2(&cmd->vk, &dev->meta, pResolveImageInfo);
+ 
+    nvk_meta_end_gfx(cmd, &save);
++
++   VK_FROM_HANDLE(nvk_image, dst, pResolveImageInfo->dstImage);
++   for (unsigned r = 0; r < pResolveImageInfo->regionCount; r++) {
++      nvk_invalidate_copied_zcull(cmd, dst,
++                                  &pResolveImageInfo->pRegions[r].dstSubresource);
++   }
+ }
+ 
+ void
+@@ -480,6 +511,11 @@
+    } else {
+       nvk_cmd_copy_memory_to_image_ce(cmd, pCopyMemoryInfo);
+    }
++
++   for (unsigned r = 0; r < pCopyMemoryInfo->regionCount; r++) {
++      nvk_invalidate_copied_zcull(cmd, dst,
++                                  &pCopyMemoryInfo->pRegions[r].imageSubresource);
++   }
+ }
+ 
+ static void
+@@ -539,6 +575,11 @@
+    } else {
+       nvk_cmd_copy_image_ce(cmd, pCopyImageInfo);
+    }
++
++   for (unsigned r = 0; r < pCopyImageInfo->regionCount; r++) {
++      nvk_invalidate_copied_zcull(cmd, dst,
++                                  &pCopyImageInfo->pRegions[r].dstSubresource);
++   }
+ }
+ 
+ static void
+diff -ruN a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+--- a/src/nouveau/vulkan/nvk_image.c	2026-12-16 19:03:04.896569567 +0530
++++ b/src/nouveau/vulkan/nvk_image.c	2026-12-16 19:03:10.268332784 +0530
+@@ -865,6 +865,23 @@
+    return true;
+ }
+ 
++/*
++ * nvk_image_zcull_invalidate() renders an internal pass after a transfer
++ * wrote a depth image, so such images can keep valid ZCULL data only where
++ * every queue family that can copy can also render.
++ */
++static bool
++nvk_transfer_writes_invalidate_zcull(const struct nvk_physical_device *pdev)
++{
++   for (uint8_t i = 0; i < pdev->queue_family_count; i++) {
++      if ((pdev->queue_families[i].queue_flags &
++           (VK_QUEUE_TRANSFER_BIT | VK_QUEUE_COMPUTE_BIT)) &&
++          !(pdev->queue_families[i].queue_flags & VK_QUEUE_GRAPHICS_BIT))
++         return false;
++   }
++   return true;
++}
++
+ static VkResult
+ nvk_image_init(struct nvk_device *dev,
+                struct nvk_image *image,
+@@ -1113,10 +1130,17 @@
+ 
+    /*
+     * We don't know how to update the zcull data if the image is written
+-    * as anything other than a depth attachment
++    * as anything other than a depth attachment.  Transfer-destination
++    * writes are the exception: every command that transfers into the
++    * depth aspect follows up with nvk_image_zcull_invalidate(), which
++    * leaves the stored summaries conservative.  The memory has to be
++    * NVK's alone, though: a client that imported it can change the depth
++    * values without any command we ever see.
+     */
+    const VkImageUsageFlagBits ZCULL_COMPATIBLE_IMAGE_USAGE =
+-      VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | READ_ONLY_IMAGE_USAGE;
++      VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | READ_ONLY_IMAGE_USAGE |
++      (nvk_transfer_writes_invalidate_zcull(pdev) ?
++       VK_IMAGE_USAGE_TRANSFER_DST_BIT : 0);
+ 
+    if ((image->vk.aspects & VK_IMAGE_ASPECT_DEPTH_BIT) &&
+        (image->vk.usage & VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT) &&
+@@ -1124,6 +1148,7 @@
+        !(image->vk.create_flags & VK_IMAGE_CREATE_SPARSE_BINDING_BIT) &&
+        image->vk.image_type != VK_IMAGE_TYPE_3D &&
+        image->vk.tiling == VK_IMAGE_TILING_OPTIMAL &&
++       image->vk.external_handle_types == 0 &&
+        pdev->info.has_zcull_info) {
+       image->zcull.nil = nil_zcull_new(&pdev->info.zcull_info, 0, 0,
+                                        image->vk.extent.width,
+diff -ruN a/src/nouveau/vulkan/nvk_image.h b/src/nouveau/vulkan/nvk_image.h
+--- a/src/nouveau/vulkan/nvk_image.h	2026-12-16 19:03:04.896569567 +0530
++++ b/src/nouveau/vulkan/nvk_image.h	2026-12-16 19:03:10.269899399 +0530
+@@ -35,6 +35,7 @@
+  */
+ #define NVK_MIP_TAIL_START_OFFSET 0x6d74000000000000UL
+ 
++struct nvk_cmd_buffer;
+ struct nvk_device_memory;
+ struct nvk_physical_device;
+ struct nvk_queue;
+@@ -248,4 +249,14 @@
+ VkResult nvk_queue_image_opaque_bind(struct nvk_queue *queue,
+                                      const VkSparseImageOpaqueMemoryBindInfo *bind_info);
+ 
++/*
++ * A transfer has just been recorded that writes the depth aspect of `image`
++ * inside `range`.  Make the ZCULL summaries stored for those subresources
++ * conservative, so that a later render pass cannot cull against depth values
++ * that no longer exist.  Nothing happens for images without a ZCULL plane.
++ */
++void nvk_image_zcull_invalidate(struct nvk_cmd_buffer *cmd,
++                                struct nvk_image *image,
++                                const VkImageSubresourceRange *range);
++
+ #endif

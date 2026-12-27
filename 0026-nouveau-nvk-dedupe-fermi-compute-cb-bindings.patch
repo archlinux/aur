@@ -1,0 +1,92 @@
+# NVK: deduplicate Fermi compute constant-buffer bindings.
+#
+# nvk_cmd_dispatch_fermi_setup() pushed SET_CONSTANT_BUFFER_SELECTOR
+# and BIND_CONSTANT_BUFFER for every cbuf slot on every dispatch.
+# Consecutive dispatches with unchanged descriptor bindings (the
+# common ncnn/upscaling pattern) re-pushed identical state,
+# contributing to dispatch-to-dispatch starvation on Fermi.
+#
+# Cache the last pushed (addr, size, valid) per slot in
+# cmd->state.cs and skip slots whose binding is unchanged; slot
+# bindings persist in hardware and nothing else rebinds compute
+# slots between dispatches.  Graphics flushes invalidate the cache
+# (NV9097/NV90C0 share constant-buffer selector/binding state on
+# Fermi, see fermi_cb0_dirty).  Descriptor rebinds change the
+# cached addresses and miss naturally.
+#
+# Fermi-only code path; Maxwell+ dispatch is unaffected.  The
+# companion audit item (whether WAIT_REF_COUNT(1) after END_GRID
+# is needed for non-barrier, non-indirect dispatches) is left
+# unchanged: it cannot be validated without Fermi hardware.
+#
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -236,6 +236,18 @@
+    struct nvk_descriptor_state descriptors;
+    struct nvk_shader *shader;
+    struct nvk_shader *fermi_last_shader;
++   /* Cache of Fermi compute constant-buffer bindings pushed by
++    * nvk_cmd_dispatch_fermi_setup(): per-slot last (addr, size,
++    * valid).  Skipping a slot whose binding is unchanged is safe
++    * across consecutive dispatches because nothing else rebinds
++    * compute slots; graphics flushes invalidate it (NV9097/NV90C0
++    * share constant-buffer selector/binding state on Fermi). */
++   bool fermi_cb_cache_valid;
++   struct {
++      uint64_t base_addr;
++      uint32_t size;
++      bool valid;
++   } fermi_cb[16];
+    struct nvk_fermi_tex_cache_slot fermi_tex[128];
+    struct nvk_fermi_su_cache_slot fermi_su[8];
+    bool active_compute_invocations_query;
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -435,7 +435,19 @@
+          assert(ba.base_addr % min_cbuf_alignment == 0);
+          ba.size = align(ba.size, min_cbuf_alignment);
+          ba.size = MIN2(ba.size, NVK_MAX_CBUF_SIZE);
++      }
++
++      /* Skip slots whose binding is unchanged since the last
++       * dispatch: the slot binding persists in hardware and
++       * nothing else rebinds compute slots in between. */
++      const bool cacheable = c < ARRAY_SIZE(cmd->state.cs.fermi_cb);
++      if (cacheable && cmd->state.cs.fermi_cb_cache_valid &&
++          cmd->state.cs.fermi_cb[c].base_addr == ba.base_addr &&
++          cmd->state.cs.fermi_cb[c].size == ba.size &&
++          cmd->state.cs.fermi_cb[c].valid == (ba.size > 0))
++         continue;
+ 
++      if (ba.size > 0) {
+          P_MTHD(p, NV90C0, SET_CONSTANT_BUFFER_SELECTOR_A);
+          P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_A(p, ba.size);
+          P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_B(p, ba.base_addr >> 32);
+@@ -446,7 +458,14 @@
+          .valid = ba.size > 0,
+          .shader_slot = c,
+       });
++
++      if (cacheable) {
++         cmd->state.cs.fermi_cb[c].base_addr = ba.base_addr;
++         cmd->state.cs.fermi_cb[c].size = ba.size;
++         cmd->state.cs.fermi_cb[c].valid = ba.size > 0;
++      }
+    }
++   cmd->state.cs.fermi_cb_cache_valid = true;
+ 
+    if (shader_changed) {
+       P_MTHD(p, NV90C0, SET_CTA_PROGRAM_START);
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4488,6 +4488,10 @@
+ static void
+ nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
+ {
++   /* Graphics flushes may rebind shared constant-buffer state on
++    * Fermi; drop the compute CB binding cache. */
++   cmd->state.cs.fermi_cb_cache_valid = false;
++
+    if (nvk_cmd_buffer_3d_cls(cmd) < KEPLER_A && cmd->state.gfx.fermi_cb0_dirty)
+       nvk_cmd_restore_fermi_cb0(cmd);
+ 

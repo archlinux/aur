@@ -1,0 +1,43 @@
+# NVK: advertise compute shader derivatives on Maxwell.
+#
+# With non-divergent derivative mode for compute stages
+# (0046), quad and linear derivative groups produce correct
+# results on GM108: dFdx(float(lid)) + dFdy(float(lid)) is
+# 9.0 for every lane of an 8x8 workgroup.  Lower the gates
+# for VK_KHR_compute_shader_derivatives and
+# VK_NV_compute_shader_derivatives, including the
+# computeDerivativeGroupQuads/Linear features, from
+# TURING_A to MAXWELL_A.  Mesh/task derivative groups stay
+# unadvertised.
+#
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -121,7 +121,7 @@
+       .KHR_bind_memory2 = true,
+       .KHR_buffer_device_address = true,
+       .KHR_calibrated_timestamps = true,
+-      .KHR_compute_shader_derivatives = info->cls_eng3d >= TURING_A,
++      .KHR_compute_shader_derivatives = info->cls_eng3d >= MAXWELL_A,
+       .KHR_cooperative_matrix = info->cls_eng3d >= TURING_A,
+       .KHR_copy_commands2 = true,
+       .KHR_copy_memory_indirect = info->cls_eng3d >= KEPLER_A,
+@@ -327,7 +327,7 @@
+       .GOOGLE_hlsl_functionality1 = true,
+       .GOOGLE_user_type = true,
+       .MESA_image_alignment_control = true,
+-      .NV_compute_shader_derivatives = info->cls_eng3d >= TURING_A,
++      .NV_compute_shader_derivatives = info->cls_eng3d >= MAXWELL_A,
+       .NV_shader_atomic_float16_vector = info->cls_eng3d >= TURING_A,
+       .NV_shader_sm_builtins = true,
+       .NVX_image_view_handle = info->cls_eng3d >= MAXWELL_A, /* needs true bindless descriptors */
+@@ -512,8 +512,8 @@
+       .cooperativeMatrixRobustBufferAccess = false,
+ 
+       /* VK_KHR_compute_shader_derivatives */
+-      .computeDerivativeGroupQuads = info->cls_eng3d >= TURING_A,
+-      .computeDerivativeGroupLinear = info->cls_eng3d >= TURING_A,
++      .computeDerivativeGroupQuads = info->cls_eng3d >= MAXWELL_A,
++      .computeDerivativeGroupLinear = info->cls_eng3d >= MAXWELL_A,
+ 
+       /* VK_KHR_device_address_commands */
+       .deviceAddressCommands = true,

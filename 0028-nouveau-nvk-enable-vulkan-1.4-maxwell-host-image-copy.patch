@@ -1,0 +1,1299 @@
+# Enable Vulkan 1.4 on Maxwell by supporting VK_EXT_host_image_copy.
+#
+# Upstream caps pre-Turing at Vulkan 1.3 because hostImageCopy is only
+# implemented on Turing+.  The CPU nil copy paths used for host copies
+# produce the wrong tiled layout on Maxwell: the hardware GOB ordering
+# within tiles (1024B GOBs made of four Fermi-pattern quarters) does
+# not match the generic NIL walker's Fermi/Turing arrangement, so
+# GM108 GPU readback of host-copied images comes out scrambled
+# (verified with a raw-offset probe: written patterns appear in
+# permuted GOB positions).
+#
+# Route tiled Maxwell host copies through a linear staging buffer and
+# GPU buffer<->image copies instead, which handle tiling in hardware.
+# Covers vkCopyMemoryToImage, vkCopyImageToMemory and
+# vkCopyImageToImage (same-format, depth==1 regions; other cases keep
+# the CPU path).  Ungate EXT_host_image_copy/hostImageCopy and the
+# Vulkan 1.4 version report for MAXWELL_A+.
+#
+# Also ungates VK_EXT_device_generated_commands for MAXWELL_A: the
+# implementation is software preprocess dispatches whose QMDs already
+# come from the device QMD heap workaround for pre-MAXWELL_COMPUTE_B
+# (see nvk_cmd_buffer_alloc_qmd).  Verified with a minimal
+# generated-draw test on GM108.  MultiDrawIndirectCount stays
+# Turing-gated.
+#
+# Also ungates shaderOutputLayer for MAXWELL_A and emulates VS layer
+# output with an injected geometry shader (vk_pipeline.c, gated by
+# vk_device.emulate_vs_layer_with_gs which NVK sets pre-Maxwell-B):
+# GM107 hardware does not route the VS RT_ARRAY_INDEX attribute to
+# the rasterizer (fragments are discarded; GS-written layer works,
+# and SPH/AST encoding was verified correct), so VS Layer writes are
+# renamed to a user varying and forwarded by a generated GS that
+# writes gl_Layer.  Without this, Mesa's meta-blit VS (which writes
+# gl_Layer) fails spirv_to_nir on the ShaderLayer capability, and
+# with it alone the CoD2 cutscene renders black.
+#
+# Verified on GM108: vulkaninfo reports 1.4.363 + EXT_host_image_copy
+# + EXT_device_generated_commands; host round-trip and GPU
+# copy-readback of a pattern image are byte-exact; generated draw
+# renders correctly; VS-written gl_Layer lands in the correct layer
+# (layered-render test) as does GS-written; vk_texfmt and vk_gamefill
+# regressions pass; full series applies --fuzz=0 on pristine Mesa
+# 26.3.2.
+#
+# All gates are by engine class (MAXWELL_A/TURING_A), not device IDs:
+# GM107/GM108 (B097) share the same paths.
+
+# Also ungates shaderOutputViewportIndex and
+# VK_EXT_shader_viewport_index_layer for MAXWELL_A: VS-written
+# gl_ViewportIndex is likewise not routed on GM107, so the same GS
+# emulation forwards it (verified: fragments land in the
+# shader-selected viewport, GS-written viewport index also works).
+#
+# The emulation rewrites shader_keys after transforming the stages
+# (vk_graphics_pipeline_compute_shader_keys): keys are computed from
+# the original precomp_keys before emulation runs, and the inserted
+# GS stage otherwise keeps an all-zero key, causing disk-cache
+# collisions between emulated pipelines.  The GS precomp key also
+# folds in the primitive topology.
+#
+# SET_RT_LAYER control selection in nvk_shader.c is restricted to
+# geometry/mesh shaders: a vertex shader writing RT_ARRAY_INDEX must
+# use V_SELECTS_LAYER instead of GEOMETRY_SHADER_SELECTS_LAYER.
+
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -75,12 +75,6 @@
+    if (info->cls_eng3d < MAXWELL_A)
+       return VK_MAKE_VERSION(1, 2, VK_HEADER_VERSION);
+ 
+-   /* Vulkan 1.4 requires hostImageCopy which is currently only supported on
+-    * Turing+.
+-    */
+-   if (info->cls_eng3d < TURING_A)
+-      return VK_MAKE_VERSION(1, 3, VK_HEADER_VERSION);
+-
+    return VK_MAKE_VERSION(1, 4, VK_HEADER_VERSION);
+ }
+ 
+@@ -247,7 +241,7 @@
+       .EXT_depth_range_unrestricted = info->cls_eng3d >= VOLTA_A,
+       .EXT_descriptor_buffer = info->cls_eng3d >= MAXWELL_A,
+       .EXT_descriptor_indexing = true,
+-      .EXT_device_generated_commands = info->cls_eng3d >= MAXWELL_B,
++      .EXT_device_generated_commands = info->cls_eng3d >= MAXWELL_A,
+       .EXT_discard_rectangles = true,
+ #ifdef VK_USE_PLATFORM_DISPLAY_KHR
+       .EXT_display_control = true,
+@@ -263,7 +257,7 @@
+       .EXT_graphics_pipeline_library = true,
+       .EXT_hdr_metadata = true,
+       .EXT_host_query_reset = true,
+-      .EXT_host_image_copy = info->cls_eng3d >= TURING_A,
++      .EXT_host_image_copy = info->cls_eng3d >= MAXWELL_A,
+       .EXT_image_2d_view_of_3d = true,
+       .EXT_image_robustness = true,
+       .EXT_image_sliced_view_of_3d = true,
+@@ -308,7 +302,7 @@
+       .EXT_shader_replicated_composites = true,
+       .EXT_shader_subgroup_ballot = true,
+       .EXT_shader_subgroup_vote = true,
+-      .EXT_shader_viewport_index_layer = info->cls_eng3d >= MAXWELL_B,
++      .EXT_shader_viewport_index_layer = info->cls_eng3d >= MAXWELL_A,
+       .EXT_shader_uniform_buffer_unsized_array = true,
+       .EXT_subgroup_size_control = true,
+ #ifdef NVK_USE_WSI_PLATFORM
+@@ -465,8 +459,8 @@
+       .vulkanMemoryModel = info->cls_eng3d >= MAXWELL_A,
+       .vulkanMemoryModelDeviceScope = info->cls_eng3d >= MAXWELL_A,
+       .vulkanMemoryModelAvailabilityVisibilityChains = info->cls_eng3d >= MAXWELL_A,
+-      .shaderOutputViewportIndex = info->cls_eng3d >= MAXWELL_B,
+-      .shaderOutputLayer = info->cls_eng3d >= MAXWELL_B,
++      .shaderOutputViewportIndex = info->cls_eng3d >= MAXWELL_A,
++      .shaderOutputLayer = info->cls_eng3d >= MAXWELL_A,
+       .subgroupBroadcastDynamicId = true,
+ 
+       /* Vulkan 1.3 */
+@@ -504,7 +498,7 @@
+       .maintenance5 = true,
+       .maintenance6 = true,
+       .pipelineRobustness = true,
+-      .hostImageCopy = info->cls_eng3d >= TURING_A,
++      .hostImageCopy = info->cls_eng3d >= MAXWELL_A,
+       .pushDescriptor = true,
+ 
+       /* VK_KHR_copy_memory_indirect */
+@@ -658,8 +652,8 @@
+        *
+        * See also nvk_cmd_buffer_alloc_qmd().
+        */
+-      .deviceGeneratedCommands = info->cls_eng3d >= MAXWELL_B,
+-      .dynamicGeneratedPipelineLayout = info->cls_eng3d >= MAXWELL_B,
++      .deviceGeneratedCommands = info->cls_eng3d >= MAXWELL_A,
++      .dynamicGeneratedPipelineLayout = info->cls_eng3d >= MAXWELL_A,
+ 
+       /* VK_EXT_dynamic_rendering_unused_attachments */
+       .dynamicRenderingUnusedAttachments = true,
+--- a/src/nouveau/vulkan/nvk_host_copy.c
++++ b/src/nouveau/vulkan/nvk_host_copy.c
+@@ -8,6 +8,9 @@
+ #include "nvk_entrypoints.h"
+ #include "nvk_format.h"
+ #include "nvk_image.h"
++#include "clb097.h"
++#include "clc597.h"
++#include "nvk_physical_device.h"
+ 
+ #include "vk_format.h"
+ 
+@@ -89,8 +92,379 @@
+    nvkmd_mem_unmap(plane->host_mem->mem, 0);
+ }
+ 
++/* Host image copy via a staging buffer and GPU copy for Maxwell.
++ *
++ * The CPU nil copy paths convert between linear and tiled layouts in
++ * software.  On Maxwell the hardware GOB ordering within tiles does
++ * not match the order the generic NIL walker produces (the walker
++ * assumes Fermi/Turing block-linear arrangement), so tiled host
++ * copies through the CPU path come out scrambled on the GPU.  Route
++ * tiled Maxwell copies through a linear staging buffer and the GPU
++ * copy engine instead, which handles tiling in hardware. */
++
++static bool
++nvk_host_copy_need_staging(struct nvk_device *dev,
++                           const struct nil_image_level *level)
++{
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++
++   if (level->tiling.gob_type == NIL_GOB_TYPE_LINEAR)
++      return false;
++
++   return pdev->info.cls_eng3d >= MAXWELL_A &&
++          pdev->info.cls_eng3d < TURING_A;
++}
++
++static VkResult
++nvk_host_copy_graphics_queue(struct nvk_device *dev, VkQueue *queue_out,
++                             uint32_t *family_out)
++{
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++
++   for (uint32_t i = 0; i < pdev->queue_family_count; i++) {
++      if (pdev->queue_families[i].queue_flags & VK_QUEUE_GRAPHICS_BIT) {
++         *family_out = i;
++         VkDeviceQueueInfo2 qi = {
++            VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2, NULL, i, 0,
++         };
++         dev->vk.dispatch_table.GetDeviceQueue2(nvk_device_to_handle(dev),
++                                                &qi, queue_out);
++         return VK_SUCCESS;
++      }
++   }
++
++   return VK_ERROR_FEATURE_NOT_PRESENT;
++}
++
++struct nvk_host_staging {
++   VkBuffer buffer;
++   VkDeviceMemory memory;
++   void *ptr;
++};
++
++static VkResult
++nvk_host_staging_alloc(struct nvk_device *dev, VkDeviceSize size,
++                       VkBufferUsageFlags usage,
++                       struct nvk_host_staging *staging)
++{
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++   VkBufferCreateInfo bci = {
++      VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, NULL, 0, size,
++      usage, VK_SHARING_MODE_EXCLUSIVE, 0, NULL,
++   };
++   VkResult result = nvk_CreateBuffer(nvk_device_to_handle(dev), &bci, NULL,
++                                      &staging->buffer);
++   if (result != VK_SUCCESS)
++      return result;
++
++   VkMemoryRequirements req;
++   dev->vk.dispatch_table.GetBufferMemoryRequirements(nvk_device_to_handle(dev), staging->buffer, &req);
++
++   int mem_type = -1;
++   for (uint32_t i = 0; i < pdev->mem_type_count; i++) {
++      if ((req.memoryTypeBits & (1u << i)) &&
++          (pdev->mem_types[i].propertyFlags &
++           (VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
++            VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)) ==
++          (VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
++           VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)) {
++         mem_type = i;
++         break;
++      }
++   }
++   if (mem_type < 0) {
++      nvk_DestroyBuffer(nvk_device_to_handle(dev), staging->buffer, NULL);
++      staging->buffer = VK_NULL_HANDLE;
++      return VK_ERROR_FEATURE_NOT_PRESENT;
++   }
++
++   VkMemoryAllocateInfo mai = {
++      VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, NULL, req.size, mem_type,
++   };
++   result = nvk_AllocateMemory(nvk_device_to_handle(dev), &mai, NULL,
++                               &staging->memory);
++   if (result != VK_SUCCESS) {
++      nvk_DestroyBuffer(nvk_device_to_handle(dev), staging->buffer, NULL);
++      staging->buffer = VK_NULL_HANDLE;
++      return result;
++   }
++
++   result = dev->vk.dispatch_table.BindBufferMemory(nvk_device_to_handle(dev), staging->buffer,
++                                 staging->memory, 0);
++   if (result != VK_SUCCESS) {
++      nvk_FreeMemory(nvk_device_to_handle(dev), staging->memory, NULL);
++      staging->memory = VK_NULL_HANDLE;
++      nvk_DestroyBuffer(nvk_device_to_handle(dev), staging->buffer, NULL);
++      staging->buffer = VK_NULL_HANDLE;
++      return result;
++   }
++
++   VkMemoryMapInfoKHR mi = {
++      VK_STRUCTURE_TYPE_MEMORY_MAP_INFO_KHR, NULL, 0, staging->memory, 0,
++      VK_WHOLE_SIZE,
++   };
++   result = nvk_MapMemory2KHR(nvk_device_to_handle(dev), &mi, &staging->ptr);
++   if (result != VK_SUCCESS) {
++      nvk_FreeMemory(nvk_device_to_handle(dev), staging->memory, NULL);
++      staging->memory = VK_NULL_HANDLE;
++      nvk_DestroyBuffer(nvk_device_to_handle(dev), staging->buffer, NULL);
++      staging->buffer = VK_NULL_HANDLE;
++   }
++   return result;
++}
++
++static void
++nvk_host_staging_free(struct nvk_device *dev,
++                      struct nvk_host_staging *staging)
++{
++   if (staging->ptr != NULL) {
++      VkMemoryUnmapInfoKHR ui = {
++         VK_STRUCTURE_TYPE_MEMORY_UNMAP_INFO_KHR, NULL, 0, staging->memory,
++      };
++      nvk_UnmapMemory2KHR(nvk_device_to_handle(dev), &ui);
++   }
++   if (staging->memory != VK_NULL_HANDLE) {
++      nvk_FreeMemory(nvk_device_to_handle(dev), staging->memory, NULL);
++      staging->memory = VK_NULL_HANDLE;
++   }
++   if (staging->buffer != VK_NULL_HANDLE) {
++      nvk_DestroyBuffer(nvk_device_to_handle(dev), staging->buffer, NULL);
++      staging->buffer = VK_NULL_HANDLE;
++   }
++   staging->ptr = NULL;
++}
++
++static VkResult
++nvk_host_copy_submit(struct nvk_device *dev, VkQueue queue,
++                     VkCommandBuffer cmdbuf)
++{
++   VkSubmitInfo si = {
++      VK_STRUCTURE_TYPE_SUBMIT_INFO, NULL, 0, NULL, NULL, 1, &cmdbuf, 0, NULL,
++   };
++   VkResult result = dev->vk.dispatch_table.QueueSubmit(queue, 1, &si, VK_NULL_HANDLE);
++   if (result == VK_SUCCESS)
++      result = dev->vk.dispatch_table.QueueWaitIdle(queue);
++   return result;
++}
++
++static VkResult
++nvk_host_copy_begin(struct nvk_device *dev, uint32_t family,
++                    VkCommandPool *pool_out, VkCommandBuffer *cmd_out)
++{
++   VkCommandPoolCreateInfo pci = {
++      VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO, NULL,
++      VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT, family,
++   };
++   VkResult result = nvk_CreateCommandPool(nvk_device_to_handle(dev), &pci, NULL,
++                                           pool_out);
++   if (result != VK_SUCCESS)
++      return result;
++
++   VkCommandBufferAllocateInfo cai = {
++      VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO, NULL, *pool_out,
++      VK_COMMAND_BUFFER_LEVEL_PRIMARY, 1,
++   };
++   result = dev->vk.dispatch_table.AllocateCommandBuffers(nvk_device_to_handle(dev), &cai, cmd_out);
++   if (result != VK_SUCCESS) {
++      nvk_DestroyCommandPool(nvk_device_to_handle(dev), *pool_out, NULL);
++      return result;
++   }
++
++   VkCommandBufferBeginInfo bi = {
++      VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, NULL, 0, NULL,
++   };
++   result = nvk_BeginCommandBuffer(*cmd_out, &bi);
++   if (result != VK_SUCCESS)
++      nvk_DestroyCommandPool(nvk_device_to_handle(dev), *pool_out, NULL);
++   return result;
++}
++
++static void
++nvk_host_copy_barrier(VkCommandBuffer cmd, VkImage image,
++                      VkImageLayout old_layout, VkImageLayout new_layout,
++                      VkImageAspectFlags aspects)
++{
++   if (old_layout == new_layout)
++      return;
++
++   VkImageMemoryBarrier2 barrier = {
++      VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2, NULL,
++      VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
++      VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
++      VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
++      VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
++      old_layout, new_layout,
++      VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, image,
++      { aspects, 0, VK_REMAINING_MIP_LEVELS, 0, VK_REMAINING_ARRAY_LAYERS },
++   };
++   VkDependencyInfo dep = {
++      VK_STRUCTURE_TYPE_DEPENDENCY_INFO, NULL, 0,
++      0, NULL, 0, NULL, 1, &barrier,
++   };
++   nvk_CmdPipelineBarrier2(cmd, &dep);
++}
++
++static VkResult
++nvk_host_copy_staging_memory_to_image(struct nvk_device *dev,
++                                      struct nvk_image *dst,
++                                      VkImageLayout dst_layout,
++                                      const VkMemoryToImageCopyEXT *info)
++{
++   struct vk_image_buffer_layout buffer_layout =
++      vk_memory_to_image_copy_layout(&dst->vk, info);
++
++   const VkImageAspectFlagBits aspects = info->imageSubresource.aspectMask;
++   const uint8_t plane = nvk_image_aspects_to_plane(dst, aspects);
++   const struct nvk_image_plane *dst_plane = &dst->planes[plane];
++
++   const uint32_t layer_count =
++      vk_image_subresource_layer_count(&dst->vk, &info->imageSubresource);
++   const struct nil_Extent4D_Pixels extent_px =
++      vk_to_nil_extent(&dst->vk, info->imageExtent, layer_count);
++   const struct nil_Extent4D_Bytes extent_B =
++      nil_extent4d_px_to_B(extent_px, dst_plane->nil.format,
++                           dst_plane->nil.sample_layout);
++   assert(extent_px.depth == 1);
++
++   const uint64_t tight_row_B = extent_B.width;
++   const uint64_t tight_layer_B = tight_row_B * extent_B.height;
++
++   struct nvk_host_staging staging = {0};
++   VkResult result = nvk_host_staging_alloc(dev, tight_layer_B * layer_count,
++                                            VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
++                                            &staging);
++   if (result != VK_SUCCESS)
++      return result;
++
++   const unsigned char *src = info->pHostPointer;
++   for (uint32_t a = 0; a < layer_count; a++) {
++      memcpy2d((unsigned char *)staging.ptr + a * tight_layer_B,
++               tight_row_B,
++               src + (uint64_t)a * buffer_layout.image_stride_B,
++               buffer_layout.row_stride_B,
++               extent_B.width, extent_B.height);
++   }
++
++   VkQueue queue;
++   uint32_t family;
++   result = nvk_host_copy_graphics_queue(dev, &queue, &family);
++   if (result == VK_SUCCESS) {
++      VkCommandPool pool;
++      VkCommandBuffer cmd;
++      result = nvk_host_copy_begin(dev, family, &pool, &cmd);
++      if (result == VK_SUCCESS) {
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(dst),
++                               dst_layout,
++                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, aspects);
++         for (uint32_t a = 0; a < layer_count; a++) {
++            VkBufferImageCopy bic = {
++               a * tight_layer_B, 0, 0,
++               { aspects, info->imageSubresource.mipLevel,
++                 info->imageSubresource.baseArrayLayer + a, 1 },
++               info->imageOffset, info->imageExtent,
++            };
++            dev->vk.dispatch_table.CmdCopyBufferToImage(cmd, staging.buffer,
++                                     nvk_image_to_handle(dst),
++                                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++                                     1, &bic);
++         }
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(dst),
++                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++                               dst_layout, aspects);
++         result = nvk_EndCommandBuffer(cmd);
++         if (result == VK_SUCCESS)
++            result = nvk_host_copy_submit(dev, queue, cmd);
++         nvk_DestroyCommandPool(nvk_device_to_handle(dev), pool, NULL);
++      }
++   }
++
++   nvk_host_staging_free(dev, &staging);
++   return result;
++}
++
+ static VkResult
+-nvk_copy_memory_to_image(struct nvk_image *dst,
++nvk_host_copy_staging_image_to_memory(struct nvk_device *dev,
++                                      struct nvk_image *src,
++                                      VkImageLayout src_layout,
++                                      const VkImageToMemoryCopyEXT *info)
++{
++   struct vk_image_buffer_layout buffer_layout =
++      vk_image_to_memory_copy_layout(&src->vk, info);
++
++   const VkImageAspectFlagBits aspects = info->imageSubresource.aspectMask;
++   const uint8_t plane = nvk_image_aspects_to_plane(src, aspects);
++   const struct nvk_image_plane *src_plane = &src->planes[plane];
++
++   const uint32_t layer_count =
++      vk_image_subresource_layer_count(&src->vk, &info->imageSubresource);
++   const struct nil_Extent4D_Pixels extent_px =
++      vk_to_nil_extent(&src->vk, info->imageExtent, layer_count);
++   const struct nil_Extent4D_Bytes extent_B =
++      nil_extent4d_px_to_B(extent_px, src_plane->nil.format,
++                           src_plane->nil.sample_layout);
++   assert(extent_px.depth == 1);
++
++   const uint64_t tight_row_B = extent_B.width;
++   const uint64_t tight_layer_B = tight_row_B * extent_B.height;
++
++   struct nvk_host_staging staging = {0};
++   VkResult result = nvk_host_staging_alloc(dev, tight_layer_B * layer_count,
++                                            VK_BUFFER_USAGE_TRANSFER_DST_BIT,
++                                            &staging);
++   if (result != VK_SUCCESS)
++      return result;
++
++   VkQueue queue;
++   uint32_t family;
++   result = nvk_host_copy_graphics_queue(dev, &queue, &family);
++   if (result == VK_SUCCESS) {
++      VkCommandPool pool;
++      VkCommandBuffer cmd;
++      result = nvk_host_copy_begin(dev, family, &pool, &cmd);
++      if (result == VK_SUCCESS) {
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(src),
++                               src_layout,
++                               VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, aspects);
++         for (uint32_t a = 0; a < layer_count; a++) {
++            VkBufferImageCopy bic = {
++               a * tight_layer_B, 0, 0,
++               { aspects, info->imageSubresource.mipLevel,
++                 info->imageSubresource.baseArrayLayer + a, 1 },
++               info->imageOffset, info->imageExtent,
++            };
++            dev->vk.dispatch_table.CmdCopyImageToBuffer(cmd, nvk_image_to_handle(src),
++                                     VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                                     staging.buffer, 1, &bic);
++         }
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(src),
++                               VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                               src_layout, aspects);
++         result = nvk_EndCommandBuffer(cmd);
++         if (result == VK_SUCCESS)
++            result = nvk_host_copy_submit(dev, queue, cmd);
++         nvk_DestroyCommandPool(nvk_device_to_handle(dev), pool, NULL);
++      }
++   }
++
++   if (result == VK_SUCCESS) {
++      unsigned char *dst_ptr = info->pHostPointer;
++      for (uint32_t a = 0; a < layer_count; a++) {
++         memcpy2d(dst_ptr + (uint64_t)a * buffer_layout.image_stride_B,
++                  buffer_layout.row_stride_B,
++                  (unsigned char *)staging.ptr + a * tight_layer_B,
++                  tight_row_B,
++                  extent_B.width, extent_B.height);
++      }
++   }
++
++   nvk_host_staging_free(dev, &staging);
++   return result;
++}
++
++static VkResult
++nvk_copy_memory_to_image(struct nvk_device *dev,
++                         struct nvk_image *dst,
++                         VkImageLayout dst_layout,
+                          const VkMemoryToImageCopyEXT *info,
+                          bool use_memcpy)
+ {
+@@ -122,6 +496,10 @@
+    const struct nil_image_level *dst_level =
+       &dst_plane->nil.levels[dst_miplevel];
+ 
++   if (!use_memcpy && extent_px.depth == 1 &&
++       nvk_host_copy_need_staging(dev, dst_level))
++      return nvk_host_copy_staging_memory_to_image(dev, dst, dst_layout, info);
++
+    const void *src_ptr = info->pHostPointer;
+ 
+    void *dst_ptr;
+@@ -188,6 +566,7 @@
+ nvk_CopyMemoryToImageEXT(VkDevice _device,
+                          const VkCopyMemoryToImageInfoEXT *info)
+ {
++   VK_FROM_HANDLE(nvk_device, dev, _device);
+    VK_FROM_HANDLE(nvk_image, dst_image, info->dstImage);
+ 
+    VkResult result = VK_SUCCESS;
+@@ -206,8 +585,8 @@
+       VK_HOST_IMAGE_COPY_MEMCPY_EXT;
+ 
+    for (unsigned r = 0; r < info->regionCount; r++) {
+-      result = nvk_copy_memory_to_image(dst_image, &info->pRegions[r],
+-                                        use_memcpy);
++      result = nvk_copy_memory_to_image(dev, dst_image, info->dstImageLayout,
++                                        &info->pRegions[r], use_memcpy);
+       if (result != VK_SUCCESS)
+          return result;
+    }
+@@ -216,7 +595,9 @@
+ }
+ 
+ static VkResult
+-nvk_copy_image_to_memory(struct nvk_image *src,
++nvk_copy_image_to_memory(struct nvk_device *dev,
++                         struct nvk_image *src,
++                         VkImageLayout src_layout,
+                          const VkImageToMemoryCopyEXT *info,
+                          bool use_memcpy)
+ {
+@@ -248,6 +629,10 @@
+    const struct nil_image_level *src_level =
+       &src_plane->nil.levels[src_miplevel];
+ 
++   if (!use_memcpy && extent_px.depth == 1 &&
++       nvk_host_copy_need_staging(dev, src_level))
++      return nvk_host_copy_staging_image_to_memory(dev, src, src_layout, info);
++
+    void *dst_ptr = info->pHostPointer;
+ 
+    const void *src_ptr;
+@@ -314,6 +699,7 @@
+ nvk_CopyImageToMemoryEXT(VkDevice _device,
+                          const VkCopyImageToMemoryInfoEXT *info)
+ {
++   VK_FROM_HANDLE(nvk_device, dev, _device);
+    VK_FROM_HANDLE(nvk_image, image, info->srcImage);
+ 
+    VkResult result = VK_SUCCESS;
+@@ -322,8 +708,8 @@
+       VK_HOST_IMAGE_COPY_MEMCPY_EXT;
+ 
+    for (unsigned r = 0; r < info->regionCount; r++) {
+-      result = nvk_copy_image_to_memory(image, &info->pRegions[r],
+-                                        use_memcpy);
++      result = nvk_copy_image_to_memory(dev, image, info->srcImageLayout,
++                                        &info->pRegions[r], use_memcpy);
+       if (result != VK_SUCCESS)
+          return result;
+    }
+@@ -332,9 +718,96 @@
+ }
+ 
+ static VkResult
++nvk_host_copy_staging_image_to_image(struct nvk_device *dev,
++                                     struct nvk_image *src,
++                                     VkImageLayout src_layout,
++                                     struct nvk_image *dst,
++                                     VkImageLayout dst_layout,
++                                     const VkImageCopy2 *info)
++{
++   const VkImageAspectFlagBits src_aspects = info->srcSubresource.aspectMask;
++   const uint8_t src_plane_idx = nvk_image_aspects_to_plane(src, src_aspects);
++   const struct nvk_image_plane *src_plane = &src->planes[src_plane_idx];
++
++   const uint32_t layer_count =
++      vk_image_subresource_layer_count(&src->vk, &info->srcSubresource);
++   const struct nil_Extent4D_Pixels extent_px =
++      vk_to_nil_extent(&src->vk, info->extent, layer_count);
++   const struct nil_Extent4D_Bytes extent_B =
++      nil_extent4d_px_to_B(extent_px, src_plane->nil.format,
++                           src_plane->nil.sample_layout);
++   assert(extent_px.depth == 1);
++
++   const uint64_t tight_row_B = extent_B.width;
++   const uint64_t tight_layer_B = tight_row_B * extent_B.height;
++
++   struct nvk_host_staging staging = {0};
++   VkResult result = nvk_host_staging_alloc(dev, tight_layer_B * layer_count,
++                                            VK_BUFFER_USAGE_TRANSFER_SRC_BIT |
++                                            VK_BUFFER_USAGE_TRANSFER_DST_BIT,
++                                            &staging);
++   if (result != VK_SUCCESS)
++      return result;
++
++   VkQueue queue;
++   uint32_t family;
++   result = nvk_host_copy_graphics_queue(dev, &queue, &family);
++   if (result == VK_SUCCESS) {
++      VkCommandPool pool;
++      VkCommandBuffer cmd;
++      result = nvk_host_copy_begin(dev, family, &pool, &cmd);
++      if (result == VK_SUCCESS) {
++         const VkImageAspectFlagBits dst_aspects =
++            info->dstSubresource.aspectMask;
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(src), src_layout,
++                               VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                               src_aspects);
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(dst), dst_layout,
++                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++                               dst_aspects);
++         for (uint32_t a = 0; a < layer_count; a++) {
++            VkBufferImageCopy bic_src = {
++               a * tight_layer_B, 0, 0,
++               { src_aspects, info->srcSubresource.mipLevel,
++                 info->srcSubresource.baseArrayLayer + a, 1 },
++               info->srcOffset, info->extent,
++            };
++            dev->vk.dispatch_table.CmdCopyImageToBuffer(cmd, nvk_image_to_handle(src),
++                                     VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                                     staging.buffer, 1, &bic_src);
++            VkBufferImageCopy bic_dst = {
++               a * tight_layer_B, 0, 0,
++               { dst_aspects, info->dstSubresource.mipLevel,
++                 info->dstSubresource.baseArrayLayer + a, 1 },
++               info->dstOffset, info->extent,
++            };
++            dev->vk.dispatch_table.CmdCopyBufferToImage(
++               cmd, staging.buffer, nvk_image_to_handle(dst),
++               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bic_dst);
++         }
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(src),
++                               VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                               src_layout, src_aspects);
++         nvk_host_copy_barrier(cmd, nvk_image_to_handle(dst),
++                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++                               dst_layout, dst_aspects);
++         result = nvk_EndCommandBuffer(cmd);
++         if (result == VK_SUCCESS)
++            result = nvk_host_copy_submit(dev, queue, cmd);
++         nvk_DestroyCommandPool(nvk_device_to_handle(dev), pool, NULL);
++      }
++   }
++
++   nvk_host_staging_free(dev, &staging);
++   return result;
++}
++
++static VkResult
+ nvk_copy_image_to_image(struct nvk_device *dev,
+                         struct nvk_image *src,
++                        VkImageLayout src_layout,
+                         struct nvk_image *dst,
++                        VkImageLayout dst_layout,
+                         const VkImageCopy2 *info)
+ {
+    VkResult result;
+@@ -394,6 +867,14 @@
+    const struct nil_image_level *dst_level =
+       &dst_img_plane->nil.levels[dst_miplevel];
+ 
++   if (src_extent_px.depth == 1 && dst_extent_px.depth == 1 &&
++       src->vk.format == dst->vk.format &&
++       src_layer_count == dst_layer_count &&
++       (nvk_host_copy_need_staging(dev, src_level) ||
++        nvk_host_copy_need_staging(dev, dst_level)))
++      return nvk_host_copy_staging_image_to_image(dev, src, src_layout,
++                                                  dst, dst_layout, info);
++
+    const void *src_ptr;
+    result = nvk_image_plane_map(src_img_plane, NVKMD_MEM_MAP_RD,
+                                 (void **)&src_ptr);
+@@ -557,7 +1038,10 @@
+    VkResult result = VK_SUCCESS;
+ 
+    for (unsigned r = 0; r < pCopyImageToImageInfo->regionCount; r++) {
+-      result = nvk_copy_image_to_image(device, src, dst,
++      result = nvk_copy_image_to_image(device, src,
++                                       pCopyImageToImageInfo->srcImageLayout,
++                                       dst,
++                                       pCopyImageToImageInfo->dstImageLayout,
+                                        pCopyImageToImageInfo->pRegions + r);
+       if (result != VK_SUCCESS)
+          return result;
+--- a/src/nouveau/vulkan/nvk_cmd_meta.c
++++ b/src/nouveau/vulkan/nvk_cmd_meta.c
+@@ -50,6 +50,7 @@
+       return result;
+ 
+    dev->meta.use_gs_for_layer = pdev->info.cls_eng3d < MAXWELL_B;
++   dev->vk.emulate_vs_layer_with_gs = pdev->info.cls_eng3d < MAXWELL_B;
+    dev->meta.use_rect_list_pipeline = true;
+    dev->meta.cmd_bind_map_buffer = nvk_cmd_bind_map_buffer;
+    dev->meta.max_bind_map_buffer_size_B = 64 * 1024; /* TODO */
+--- a/src/vulkan/runtime/vk_device.h
++++ b/src/vulkan/runtime/vk_device.h
+@@ -144,6 +144,11 @@
+    /** Shader vtable for VK_EXT_shader_object and common pipelines */
+    const struct vk_device_shader_ops *shader_ops;
+ 
++   /** Emulate VS-written gl_Layer with an injected geometry shader.
++    * Set by drivers whose hardware does not route the vertex
++    * RT_ARRAY_INDEX attribute to the rasterizer (pre-Maxwell-B NVK). */
++   bool emulate_vs_layer_with_gs;
++
+    /** Acceleration structure build vtable for common BVH building. */
+    const struct vk_acceleration_structure_build_ops *as_build_ops;
+ 
+--- a/src/vulkan/runtime/vk_pipeline.c
++++ b/src/vulkan/runtime/vk_pipeline.c
+@@ -40,6 +40,8 @@
+ #include "vk_shader_module.h"
+ #include "vk_util.h"
+ 
++#include "nir_builder.h"
++#include "util/ralloc.h"
+ #include "nir_serialize.h"
+ #include "nir.h"
+ 
+@@ -1320,6 +1322,75 @@
+    VkShaderStageFlags part_stages[MESA_VK_MAX_GRAPHICS_PIPELINE_STAGES];
+ };
+ 
++/* Recompute every stage's shader_key from the current precomp_keys,
++ * partitions and part_stages.  Called when the compile info is first
++ * built and again after pipeline transformations (e.g. VS-layer GS
++ * emulation) that rewrite precomp_keys or insert stages. */
++static void
++vk_graphics_pipeline_compute_shader_keys(struct vk_graphics_pipeline_compile_info *info,
++                                         struct vk_device *device,
++                                         struct vk_pipeline_layout *pipeline_layout,
++                                         VkPipelineCreateFlags2KHR pipeline_flags)
++{
++   struct mesa_blake3 blake3_ctx;
++   _mesa_blake3_init(&blake3_ctx);
++   for (uint32_t i = 0; i < info->set_layout_count; i++) {
++      if (info->set_layouts[i] != NULL) {
++         _mesa_blake3_update(&blake3_ctx, info->set_layouts[i]->blake3,
++                             sizeof(info->set_layouts[i]->blake3));
++      }
++   }
++   if (pipeline_layout != NULL) {
++      _mesa_blake3_update(&blake3_ctx, &pipeline_layout->push_ranges,
++                          sizeof(pipeline_layout->push_ranges[0]) *
++                          pipeline_layout->push_range_count);
++   }
++   blake3_hash layout_blake3;
++   _mesa_blake3_final(&blake3_ctx, layout_blake3);
++
++   const struct vk_device_shader_ops *ops = device->shader_ops;
++   for (uint32_t p = 0; p < info->part_count; p++) {
++      /* Don't try to re-compile any fast-link shaders */
++      if (!info->optimize && info->stages[info->partition[p]].shader != NULL)
++         continue;
++
++      _mesa_blake3_init(&blake3_ctx);
++
++      for (uint32_t i = info->partition[p]; i < info->partition[p + 1]; i++) {
++         const struct vk_pipeline_stage *stage = &info->stages[i];
++
++         _mesa_blake3_update(&blake3_ctx, stage->precomp_key,
++                             sizeof(stage->precomp_key));
++
++         VkShaderCreateFlagsEXT shader_flags =
++            vk_pipeline_to_shader_flags(pipeline_flags, stage->stage,
++                                        pipeline_layout);
++         _mesa_blake3_update(&blake3_ctx, &shader_flags, sizeof(shader_flags));
++      }
++
++      blake3_hash state_blake3;
++      ops->hash_state(device->physical, info->state,
++                      &device->enabled_features, info->part_stages[p],
++                      state_blake3);
++
++      _mesa_blake3_update(&blake3_ctx, state_blake3, sizeof(state_blake3));
++      _mesa_blake3_update(&blake3_ctx, layout_blake3, sizeof(layout_blake3));
++
++      blake3_hash linked_blake3;
++      _mesa_blake3_final(&blake3_ctx, linked_blake3);
++
++      for (uint32_t i = info->partition[p]; i < info->partition[p + 1]; i++) {
++         struct vk_pipeline_stage *stage = &info->stages[i];
++
++         /* Make the per-stage key unique by hashing in the stage */
++         _mesa_blake3_init(&blake3_ctx);
++         _mesa_blake3_update(&blake3_ctx, &stage->stage, sizeof(stage->stage));
++         _mesa_blake3_update(&blake3_ctx, linked_blake3, sizeof(linked_blake3));
++         _mesa_blake3_final(&blake3_ctx, stage->shader_key);
++      }
++   }
++}
++
+ /* Compute all the state necessary for compilation, this includes precomp
+  * shader hashes, final shader hashes and all the state necessary.
+  */
+@@ -1552,63 +1623,8 @@
+       }
+    }
+ 
+-   struct mesa_blake3 blake3_ctx;
+-   _mesa_blake3_init(&blake3_ctx);
+-   for (uint32_t i = 0; i < info->set_layout_count; i++) {
+-      if (info->set_layouts[i] != NULL) {
+-         _mesa_blake3_update(&blake3_ctx, info->set_layouts[i]->blake3,
+-                             sizeof(info->set_layouts[i]->blake3));
+-      }
+-   }
+-   if (pipeline_layout != NULL) {
+-      _mesa_blake3_update(&blake3_ctx, &pipeline_layout->push_ranges,
+-                          sizeof(pipeline_layout->push_ranges[0]) *
+-                          pipeline_layout->push_range_count);
+-   }
+-   blake3_hash layout_blake3;
+-   _mesa_blake3_final(&blake3_ctx, layout_blake3);
+-
+-   const struct vk_device_shader_ops *ops = device->shader_ops;
+-   for (uint32_t p = 0; p < info->part_count; p++) {
+-      /* Don't try to re-compile any fast-link shaders */
+-      if (!info->optimize && info->stages[info->partition[p]].shader != NULL)
+-         continue;
+-
+-      _mesa_blake3_init(&blake3_ctx);
+-
+-      for (uint32_t i = info->partition[p]; i < info->partition[p + 1]; i++) {
+-         const struct vk_pipeline_stage *stage = &info->stages[i];
+-
+-         _mesa_blake3_update(&blake3_ctx, stage->precomp_key,
+-                             sizeof(stage->precomp_key));
+-
+-         VkShaderCreateFlagsEXT shader_flags =
+-            vk_pipeline_to_shader_flags(pipeline_flags, stage->stage,
+-                                        pipeline_layout);
+-         _mesa_blake3_update(&blake3_ctx, &shader_flags, sizeof(shader_flags));
+-      }
+-
+-      blake3_hash state_blake3;
+-      ops->hash_state(device->physical, info->state,
+-                      &device->enabled_features, info->part_stages[p],
+-                      state_blake3);
+-
+-      _mesa_blake3_update(&blake3_ctx, state_blake3, sizeof(state_blake3));
+-      _mesa_blake3_update(&blake3_ctx, layout_blake3, sizeof(layout_blake3));
+-
+-      blake3_hash linked_blake3;
+-      _mesa_blake3_final(&blake3_ctx, linked_blake3);
+-
+-      for (uint32_t i = info->partition[p]; i < info->partition[p + 1]; i++) {
+-         struct vk_pipeline_stage *stage = &info->stages[i];
+-
+-         /* Make the per-stage key unique by hashing in the stage */
+-         _mesa_blake3_init(&blake3_ctx);
+-         _mesa_blake3_update(&blake3_ctx, &stage->stage, sizeof(stage->stage));
+-         _mesa_blake3_update(&blake3_ctx, linked_blake3, sizeof(linked_blake3));
+-         _mesa_blake3_final(&blake3_ctx, stage->shader_key);
+-      }
+-   }
++   vk_graphics_pipeline_compute_shader_keys(info, device, pipeline_layout,
++                                                    pipeline_flags);
+ }
+ 
+ static void
+@@ -2018,6 +2034,362 @@
+    .get_shader = vk_graphics_pipeline_get_shader,
+ };
+ 
++static bool
++vk_vs_layer_gs_topology(VkPrimitiveTopology topology, unsigned *vertices_in,
++                        enum mesa_prim *input_primitive,
++                        enum mesa_prim *output_primitive)
++{
++   switch (topology) {
++   case VK_PRIMITIVE_TOPOLOGY_POINT_LIST:
++      *vertices_in = 1;
++      *input_primitive = MESA_PRIM_POINTS;
++      *output_primitive = MESA_PRIM_POINTS;
++      return true;
++   case VK_PRIMITIVE_TOPOLOGY_LINE_LIST:
++      *vertices_in = 2;
++      *input_primitive = MESA_PRIM_LINES;
++      *output_primitive = MESA_PRIM_LINE_STRIP;
++      return true;
++   case VK_PRIMITIVE_TOPOLOGY_LINE_STRIP:
++      *vertices_in = 2;
++      *input_primitive = MESA_PRIM_LINE_STRIP;
++      *output_primitive = MESA_PRIM_LINE_STRIP;
++      return true;
++   case VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST:
++      *vertices_in = 3;
++      *input_primitive = MESA_PRIM_TRIANGLES;
++      *output_primitive = MESA_PRIM_TRIANGLE_STRIP;
++      return true;
++   case VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP:
++      *vertices_in = 3;
++      *input_primitive = MESA_PRIM_TRIANGLE_STRIP;
++      *output_primitive = MESA_PRIM_TRIANGLE_STRIP;
++      return true;
++   case VK_PRIMITIVE_TOPOLOGY_TRIANGLE_FAN:
++      *vertices_in = 3;
++      *input_primitive = MESA_PRIM_TRIANGLE_FAN;
++      *output_primitive = MESA_PRIM_TRIANGLE_STRIP;
++      return true;
++   default:
++      return false;
++   }
++}
++
++/* Some hardware (pre-Maxwell-B) does not route the vertex shader's
++ * RT_ARRAY_INDEX attribute to the rasterizer, so fragments from a
++ * VS that writes gl_Layer are discarded.  Emulate the VS layer
++ * output with an injected geometry shader that forwards all VS
++ * outputs and writes gl_Layer from the VS's layer varying. */
++static VkResult
++vk_graphics_pipeline_emulate_vs_layer(
++   struct vk_device *device,
++   struct vk_graphics_pipeline_compile_info *compile_info,
++   struct vk_pipeline_layout *pipeline_layout,
++   VkPipelineCreateFlags2KHR pipeline_flags,
++   VkPrimitiveTopology topology)
++{
++   if (!device->emulate_vs_layer_with_gs)
++      return VK_SUCCESS;
++
++   unsigned vertices_in;
++   enum mesa_prim input_primitive, output_primitive;
++   if (!vk_vs_layer_gs_topology(topology, &vertices_in,
++                                &input_primitive, &output_primitive))
++      return VK_SUCCESS;
++
++   if (compile_info->stage_count >= ARRAY_SIZE(compile_info->stages))
++      return VK_SUCCESS;
++
++   struct vk_pipeline_stage *vs_stage = NULL;
++   for (uint32_t i = 0; i < compile_info->stage_count; i++) {
++      switch (compile_info->stages[i].stage) {
++      case MESA_SHADER_VERTEX:
++         vs_stage = &compile_info->stages[i];
++         break;
++      case MESA_SHADER_GEOMETRY:
++      case MESA_SHADER_TESS_CTRL:
++      case MESA_SHADER_TESS_EVAL:
++         /* GS emulation with tessellation or an existing GS is out of
++          * scope; keep the driver's current behavior. */
++         return VK_SUCCESS;
++      default:
++         break;
++      }
++   }
++   if (vs_stage == NULL || vs_stage->precomp == NULL)
++      return VK_SUCCESS;
++
++   const struct vk_device_shader_ops *ops = device->shader_ops;
++   struct vk_pipeline_precomp_shader *vs_precomp = vs_stage->precomp;
++   const struct nir_shader_compiler_options *nir_options =
++      ops->get_nir_options(device->physical, MESA_SHADER_VERTEX,
++                           &vs_precomp->rs);
++   nir_shader *vs_nir = vk_pipeline_precomp_shader_get_nir(vs_precomp,
++                                                           nir_options);
++   if (vs_nir == NULL)
++      return VK_SUCCESS;
++
++   nir_variable *layer_var = NULL, *viewport_var = NULL;
++   nir_foreach_variable_with_modes(var, vs_nir, nir_var_shader_out) {
++      if (var->data.location == VARYING_SLOT_LAYER)
++         layer_var = var;
++      else if (var->data.location == VARYING_SLOT_VIEWPORT)
++         viewport_var = var;
++   }
++   if (layer_var == NULL && viewport_var == NULL) {
++      ralloc_free(vs_nir);
++      return VK_SUCCESS;
++   }
++
++   /* Clone the VS, snapshot each output's original data, and rename
++    * every output to a sequential user varying (position included,
++    * mirroring vk_meta_draw_rects' GS path).  The GS reads those
++    * user varyings as arrays and restores the original locations,
++    * writing gl_Layer itself. */
++   nir_shader *vs_clone = nir_shader_clone(NULL, vs_nir);
++   ralloc_free(vs_nir);
++   if (vs_clone == NULL)
++      return vk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
++
++   struct vs_out_snapshot {
++      nir_variable *clone_var;
++      const char *name;
++      const struct glsl_type *type;
++      nir_variable_data orig_data;
++   };
++   struct vs_out_snapshot outs[128];
++   unsigned out_count = 0;
++   nir_foreach_variable_with_modes(var, vs_clone, nir_var_shader_out) {
++      if (out_count >= ARRAY_SIZE(outs)) {
++         ralloc_free(vs_clone);
++         return VK_SUCCESS; /* too many outputs to forward */
++      }
++      outs[out_count] = (struct vs_out_snapshot) {
++         .clone_var = var, .name = var->name, .type = var->type,
++         .orig_data = var->data,
++      };
++      out_count++;
++   }
++   if (out_count == 0) {
++      ralloc_free(vs_clone);
++      return VK_SUCCESS;
++   }
++
++   /* Rename outputs to sequential VARYING_SLOT_VARn slots, position
++    * first at VAR0 (mirroring vk_meta_draw_rects' use_gs path:
++    * GS position inputs are matched first). */
++   {
++      unsigned slot = 0;
++      nir_variable *pos_var = NULL;
++      nir_foreach_variable_with_modes(var, vs_clone, nir_var_shader_out) {
++         if (var->data.location == VARYING_SLOT_POS) {
++            pos_var = var;
++            break;
++         }
++      }
++      if (pos_var != NULL) {
++         pos_var->data.location = VARYING_SLOT_VAR0 + slot;
++         pos_var->data.driver_location = VARYING_SLOT_VAR0 + slot;
++         slot += MAX2(1, (glsl_get_vector_elements(pos_var->type) + 3) / 4);
++      }
++      nir_foreach_variable_with_modes(var, vs_clone, nir_var_shader_out) {
++         if (var == pos_var)
++            continue;
++         var->data.location = VARYING_SLOT_VAR0 + slot;
++         var->data.driver_location = VARYING_SLOT_VAR0 + slot;
++         slot += MAX2(1, (glsl_get_vector_elements(var->type) + 3) / 4);
++      }
++   }
++
++   /* Build the forwarding GS. */
++   nir_builder gs_build =
++      nir_builder_init_simple_shader(MESA_SHADER_GEOMETRY, NULL,
++                                     "vk-emulated-layer-gs");
++   nir_builder *b = &gs_build;
++
++   struct gs_pair {
++      nir_variable *in_var;
++      nir_variable *out_var;
++      uint8_t write_mask;
++   };
++   struct gs_pair pairs[128];
++   unsigned pair_count = 0;
++   nir_variable *layer_in = NULL, *viewport_in = NULL;
++   nir_foreach_variable_with_modes(var, vs_clone, nir_var_shader_out) {
++      unsigned idx = 0;
++      while (idx < out_count && outs[idx].clone_var != var)
++         idx++;
++      assert(idx < out_count);
++      /* Neutral name: GS input matching is by location, and naming
++       * an input .gl_Position/gl_Layer makes lowering assign it the
++       * built-in slot instead of the renamed VS output slot. */
++      char in_name[32];
++      snprintf(in_name, sizeof(in_name), "emu_in_%u", pair_count);
++      nir_variable *in_var =
++         nir_variable_create(b->shader, nir_var_shader_in,
++                             glsl_array_type(var->type, vertices_in, 0),
++                             in_name);
++      in_var->data = var->data;
++      in_var->data.mode = nir_var_shader_in;
++      in_var->data.driver_location = 0;
++      nir_variable *out_var =
++         nir_variable_create(b->shader, nir_var_shader_out, outs[idx].type,
++                             outs[idx].name);
++      out_var->data = outs[idx].orig_data;
++      out_var->data.mode = nir_var_shader_out;
++      out_var->data.driver_location = 0;
++      if (outs[idx].orig_data.location == VARYING_SLOT_LAYER)
++         layer_in = in_var;
++      else if (outs[idx].orig_data.location == VARYING_SLOT_VIEWPORT)
++         viewport_in = in_var;
++      pairs[pair_count++] = (struct gs_pair) {
++         .in_var = in_var,
++         .out_var = out_var,
++         .write_mask = (uint8_t)BITFIELD_MASK(glsl_get_vector_elements(var->type)),
++      };
++   }
++
++   nir_variable *layer_out = NULL;
++   if (layer_in != NULL) {
++      layer_out = nir_variable_create(b->shader, nir_var_shader_out,
++                                      glsl_int_type(), "gl_Layer");
++      layer_out->data.location = VARYING_SLOT_LAYER;
++   }
++
++   nir_variable *viewport_out = NULL;
++   if (viewport_in != NULL) {
++      viewport_out = nir_variable_create(b->shader, nir_var_shader_out,
++                                         glsl_int_type(), "gl_ViewportIndex");
++      viewport_out->data.location = VARYING_SLOT_VIEWPORT;
++   }
++
++   for (unsigned v = 0; v < vertices_in; v++) {
++      for (unsigned p = 0; p < pair_count; p++) {
++         nir_deref_instr *in_deref =
++            nir_build_deref_array_imm(b, nir_build_deref_var(b, pairs[p].in_var), v);
++         nir_store_var(b, pairs[p].out_var, nir_load_deref(b, in_deref),
++                       pairs[p].write_mask);
++      }
++      if (layer_in != NULL) {
++         nir_deref_instr *layer_deref =
++            nir_build_deref_array_imm(b, nir_build_deref_var(b, layer_in), v);
++         nir_store_var(b, layer_out, nir_load_deref(b, layer_deref), 1);
++      }
++      if (viewport_in != NULL) {
++         nir_deref_instr *vp_deref =
++            nir_build_deref_array_imm(b, nir_build_deref_var(b, viewport_in), v);
++         nir_store_var(b, viewport_out, nir_load_deref(b, vp_deref), 1);
++      }
++      nir_emit_vertex(b);
++   }
++   nir_end_primitive(b);
++
++   struct shader_info *gs_info = &b->shader->info;
++   gs_info->gs.input_primitive = input_primitive;
++   gs_info->gs.output_primitive = output_primitive;
++   gs_info->gs.vertices_in = vertices_in;
++   gs_info->gs.vertices_out = vertices_in;
++   gs_info->gs.invocations = 1;
++   gs_info->gs.active_stream_mask = 1;
++
++   nir_shader *gs_nir = b->shader;
++
++   /* Precomp objects for the transformed VS and the GS.  Neither goes
++    * into the shared cache: their keys are derived from the VS key so
++    * they cannot collide with untransformed entries. */
++   blake3_hash vs_key, gs_key;
++   memcpy(vs_key, vs_precomp->cache_key, sizeof(vs_key));
++   ((unsigned char *)vs_key)[0] ^= 0xE1;
++   /* The GS body also depends on the primitive topology, so fold it
++    * into the GS key derivation. */
++   {
++      struct mesa_blake3 gs_ctx;
++      _mesa_blake3_init(&gs_ctx);
++      _mesa_blake3_update(&gs_ctx, vs_precomp->cache_key,
++                          sizeof(vs_precomp->cache_key));
++      const unsigned char gs_salt = 0x6E;
++      _mesa_blake3_update(&gs_ctx, &gs_salt, sizeof(gs_salt));
++      _mesa_blake3_update(&gs_ctx, &topology, sizeof(topology));
++      _mesa_blake3_update(&gs_ctx, &vertices_in, sizeof(vertices_in));
++      _mesa_blake3_update(&gs_ctx, &input_primitive, sizeof(input_primitive));
++      _mesa_blake3_update(&gs_ctx, &output_primitive, sizeof(output_primitive));
++      _mesa_blake3_final(&gs_ctx, gs_key);
++   }
++
++   struct vk_pipeline_precomp_shader *new_vs_precomp =
++      vk_pipeline_precomp_shader_create(device, vs_key, sizeof(vs_key),
++                                        &vs_precomp->rs, vs_clone,
++                                        vs_precomp->embedded_sampler_count,
++                                        vs_precomp->embedded_samplers);
++   ralloc_free(vs_clone);
++   if (new_vs_precomp == NULL) {
++      ralloc_free(gs_nir);
++      return vk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
++   }
++
++   struct vk_pipeline_precomp_shader *gs_precomp =
++      vk_pipeline_precomp_shader_create(device, gs_key, sizeof(gs_key),
++                                        &vs_precomp->rs, gs_nir, 0, NULL);
++   ralloc_free(gs_nir);
++   if (gs_precomp == NULL) {
++      vk_pipeline_precomp_shader_unref(device, new_vs_precomp);
++      return vk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
++   }
++
++   /* The transformed VS must be recompiled under its new key. */
++   if (vs_stage->shader != NULL) {
++      vk_shader_unref(device, vs_stage->shader);
++      vs_stage->shader = NULL;
++   }
++
++   /* Swap in the transformed VS precomp. */
++   vk_pipeline_precomp_shader_unref(device, vs_stage->precomp);
++   vs_stage->precomp = new_vs_precomp;
++   memcpy(vs_stage->precomp_key, vs_key, sizeof(vs_stage->precomp_key));
++
++   /* Insert the GS stage in sorted order. */
++   uint32_t insert_at = compile_info->stage_count;
++   for (uint32_t i = 0; i < compile_info->stage_count; i++) {
++      if (compile_info->stages[i].stage > MESA_SHADER_GEOMETRY) {
++         insert_at = i;
++         break;
++      }
++   }
++
++   /* The GS joins the partition that contains the insertion point;
++    * shift later partition boundaries to keep it covered. */
++   uint32_t owner_part = 0;
++   for (uint32_t i = 0; i < compile_info->part_count; i++) {
++      if (insert_at >= compile_info->partition[i])
++         owner_part = i;
++   }
++   for (uint32_t i = 1; i <= compile_info->part_count; i++) {
++      if (compile_info->partition[i] >= insert_at)
++         compile_info->partition[i]++;
++   }
++   compile_info->part_stages[owner_part] |=
++      mesa_to_vk_shader_stage(MESA_SHADER_GEOMETRY);
++   memmove(&compile_info->stages[insert_at + 1], &compile_info->stages[insert_at],
++           (compile_info->stage_count - insert_at) * sizeof(*compile_info->stages));
++   struct vk_pipeline_stage *gs_stage = &compile_info->stages[insert_at];
++   memset(gs_stage, 0, sizeof(*gs_stage));
++   gs_stage->stage = MESA_SHADER_GEOMETRY;
++   gs_stage->precomp = gs_precomp;
++   memcpy(gs_stage->precomp_key, gs_key, sizeof(gs_stage->precomp_key));
++   compile_info->stage_count++;
++   for (uint32_t i = 0; i < compile_info->stage_count; i++)
++      compile_info->stage_to_index[compile_info->stages[i].stage] = i;
++
++   /* shader_keys were computed from the pre-transform precomp_keys;
++    * recompute them so the transformed VS and the inserted GS do
++    * not collide with untransformed cache entries (the GS stage
++    * otherwise keeps an all-zero key). */
++   vk_graphics_pipeline_compute_shader_keys(compile_info, device,
++                                            pipeline_layout, pipeline_flags);
++
++   return VK_SUCCESS;
++}
++
+ static VkResult
+ vk_create_graphics_pipeline(struct vk_device *device,
+                             struct vk_pipeline_cache *cache,
+@@ -2151,6 +2523,14 @@
+          stage_feedbacks[stage].duration += stage_end - stage_start;
+       }
+ 
++      if (!is_library && state_tmp.ia) {
++         result = vk_graphics_pipeline_emulate_vs_layer(
++            device, &compile_info, pipeline_layout, pipeline_flags,
++            (VkPrimitiveTopology)state_tmp.ia->primitive_topology);
++         if (result != VK_SUCCESS)
++            goto fail_stages;
++      }
++
+       result = vk_graphics_pipeline_compile_shaders(device, cache,
+                                                     pipeline_flags,
+                                                     pipeline_layout,
+--- a/src/nouveau/vulkan/nvk_shader.c
++++ b/src/nouveau/vulkan/nvk_shader.c
+@@ -1116,9 +1116,15 @@
+        shader->info.stage != MESA_SHADER_TESS_CTRL) {
+       max_dw_count += 8;
+ 
++      /* Only GS/mesh shaders steer layer selection to their output;
++       * a vertex shader writing RT_ARRAY_INDEX must use
++       * V_SELECTS_LAYER or the rasterizer reads the (absent) GS
++       * output on pre-Maxwell-B hardware. */
+       P_IMMD(p, NV9097, SET_RT_LAYER, {
+          .v       = 0,
+-         .control = shader->info.vtg.writes_layer ?
++         .control = (shader->info.stage == MESA_SHADER_GEOMETRY ||
++                     shader->info.stage == MESA_SHADER_MESH) &&
++                    shader->info.vtg.writes_layer ?
+                     CONTROL_GEOMETRY_SHADER_SELECTS_LAYER :
+                     CONTROL_V_SELECTS_LAYER,
+       });

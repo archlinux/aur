@@ -1,0 +1,90 @@
+# Backport upstream Mesa commit 6d4d60f1 ("nvk,nak: Use conservative depth
+# hints for zcull", MR 46195) so layout(depth_less)/layout(depth_greater)
+# propagate through NAK into the SET_ZCULL_BOUNDS min/max bounds flags instead
+# of always marking both bounds unbounded when a shader writes gl_FragDepth.
+--- a/src/nouveau/compiler/meson.build
++++ b/src/nouveau/compiler/meson.build
+@@ -63,6 +63,7 @@ _nak_bindings_rs = rust.bindgen(
+     # provided through compiler::bindings::*
+     '--blocklist-type', 'glsl_.*',
+     '--blocklist-type', 'pipe_format.*',
++    '--blocklist-type', 'gl_frag_depth_layout',
+     '--no-prepend-enum-name',
+     '--with-derive-default',
+   ],
+--- a/src/nouveau/compiler/nak.h
++++ b/src/nouveau/compiler/nak.h
+@@ -209,8 +209,10 @@ struct nak_shader_info {
+          bool post_depth_coverage;
+          bool uses_sample_shading;
+          bool early_fragment_tests;
++         bool z_min_bounded;
++         bool z_max_bounded;
+ 
+-         uint8_t _pad[135];
++         uint8_t _pad[133];
+       } fs;
+ 
+       struct {
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -315,7 +315,9 @@ impl ShaderBin {
+                             post_depth_coverage: fs_info.post_depth_coverage,
+                             uses_sample_shading: fs_info.uses_sample_shading,
+                             early_fragment_tests: fs_info.early_fragment_tests,
+-                            _pad: [0; 135],
++                            z_min_bounded: fs_info.z_min_bounded,
++                            z_max_bounded: fs_info.z_max_bounded,
++                            _pad: [0; 133],
+                         },
+                     }
+                 }
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -75,12 +75,20 @@ fn init_info_from_nir(
+             }),
+             MESA_SHADER_FRAGMENT => {
+                 let info_fs = unsafe { &nir.info.__bindgen_anon_1.fs };
++                let (z_min_bounded, z_max_bounded) =
++                    match info_fs.depth_layout() {
++                        FRAG_DEPTH_LAYOUT_GREATER => (true, false),
++                        FRAG_DEPTH_LAYOUT_LESS => (false, true),
++                        _ => (false, false),
++                    };
+                 ShaderStageInfo::Fragment(FragmentShaderInfo {
+                     uses_kill: false,
+                     reads_interlock_ticket: false,
+                     post_depth_coverage: info_fs.post_depth_coverage(),
+                     early_fragment_tests: info_fs.early_fragment_tests(),
+                     uses_sample_shading: info_fs.uses_sample_shading(),
++                    z_min_bounded,
++                    z_max_bounded,
+                 })
+             }
+             MESA_SHADER_GEOMETRY => {
+--- a/src/nouveau/compiler/nak/ir.rs
++++ b/src/nouveau/compiler/nak/ir.rs
+@@ -9388,6 +9388,8 @@ pub struct FragmentShaderInfo {
+     pub post_depth_coverage: bool,
+     pub early_fragment_tests: bool,
+     pub uses_sample_shading: bool,
++    pub z_min_bounded: bool,
++    pub z_max_bounded: bool,
+ }
+ 
+ #[derive(Debug)]
+--- a/src/nouveau/vulkan/nvk_shader.c
++++ b/src/nouveau/vulkan/nvk_shader.c
+@@ -966,8 +966,10 @@ nvk_shader_fill_push(struct nvk_device *dev,
+       }
+ 
+       P_IMMD(p, NV9097, SET_ZCULL_BOUNDS, {
+-         .z_min_unbounded_enable = shader->info.fs.writes_depth,
+-         .z_max_unbounded_enable = shader->info.fs.writes_depth,
++         .z_min_unbounded_enable =
++            shader->info.fs.writes_depth && !shader->info.fs.z_min_bounded,
++         .z_max_unbounded_enable =
++            shader->info.fs.writes_depth && !shader->info.fs.z_max_bounded,
+       });
+ 
+       if (pdev->info.cls_eng3d >= TURING_A) {

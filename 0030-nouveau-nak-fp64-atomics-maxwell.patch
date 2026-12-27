@@ -1,0 +1,77 @@
+# NVK/NAK: enable FP64 atomics on Maxwell via CAS lowering.
+#
+# SM50/SM60 have no hardware FP64 atomic form: global/SSBO
+# float64 atomics (fadd/fmin/fmax) previously reached the SM50
+# encoder and panicked with "Unsupported data type".  Route
+# them through the existing nir_lower_atomics CAS machinery
+# on pre-Turing hardware (mirroring the shared-64-bit path),
+# advertising shaderBufferFloat64Atomics/AtomicAdd and
+# shaderSharedFloat64Atomics/AtomicAdd on MAXWELL_A+.
+# Verified with a compute test: 64 threads atomicAdd 1.5 on an
+# SSBO double (96.0) and 0.25 on a shared double (16.0).
+# testing/zcull/vk_f64atom.c (+ f64atom.comp).
+#
+--- a/src/nouveau/compiler/nak_nir.c
++++ b/src/nouveau/compiler/nak_nir.c
+@@ -1476,12 +1476,32 @@
+     * - f16vec2 */
+    const nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
+    nir_atomic_op atomic_op = nir_intrinsic_atomic_op(intr);
++
+    return !(intr->intrinsic == nir_intrinsic_shared_atomic &&
+             (intr->def.bit_size == 64 ||
+             (intr->def.bit_size == 32 && atomic_op == nir_atomic_op_fadd) ||
+             (intr->def.bit_size == 16 && intr->def.num_components == 2)));
+ }
+ 
++/* Pre-Turing variant: FP64 global/SSBO atomics have no
++ * hardware form below SM70; CAS-lower them like shared atomics. */
++static bool
++atomic_supported_pre70(const nir_instr *instr, const void *data)
++{
++   const nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
++   nir_atomic_op atomic_op = nir_intrinsic_atomic_op(intr);
++
++   if ((intr->intrinsic == nir_intrinsic_global_atomic ||
++        intr->intrinsic == nir_intrinsic_ssbo_atomic) &&
++       intr->def.bit_size == 64 &&
++       (atomic_op == nir_atomic_op_fadd ||
++        atomic_op == nir_atomic_op_fmin ||
++        atomic_op == nir_atomic_op_fmax))
++      return false;
++
++   return atomic_supported(instr, data);
++}
++
+ static unsigned
+ split_conversions_cb(const nir_instr *instr, void *data)
+ {
+@@ -2032,7 +2052,8 @@
+    if (nak->sm >= 50) {
+       // On Maxwell+ we need to lower shared 64-bit atomics into
+       // compare-and-swap loops
+-      OPT(nir, nir_lower_atomics, atomic_supported);
++      OPT(nir, nir_lower_atomics,
++          nak->sm < 70 ? atomic_supported_pre70 : atomic_supported);
+    } else {
+       // On Kepler we need to lower shared atomics into locked ld-st
+       OPT(nir, nak_nir_lower_kepler_shared_atomics);
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -773,12 +773,12 @@
+       /* VK_EXT_shader_atomic_float */
+       .shaderBufferFloat32Atomics = true,
+       .shaderBufferFloat32AtomicAdd = true,
+-      .shaderBufferFloat64Atomics = info->cls_eng3d >= TURING_A,
+-      .shaderBufferFloat64AtomicAdd = info->cls_eng3d >= TURING_A,
++      .shaderBufferFloat64Atomics = info->cls_eng3d >= MAXWELL_A,
++      .shaderBufferFloat64AtomicAdd = info->cls_eng3d >= MAXWELL_A,
+       .shaderSharedFloat32Atomics = true,
+       .shaderSharedFloat32AtomicAdd = true,
+-      .shaderSharedFloat64Atomics = info->cls_eng3d >= TURING_A,
+-      .shaderSharedFloat64AtomicAdd = info->cls_eng3d >= TURING_A,
++      .shaderSharedFloat64Atomics = info->cls_eng3d >= MAXWELL_A,
++      .shaderSharedFloat64AtomicAdd = info->cls_eng3d >= MAXWELL_A,
+       .shaderImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,
+       .shaderImageFloat32AtomicAdd = info->cls_eng3d >= KEPLER_A,
+       .sparseImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,

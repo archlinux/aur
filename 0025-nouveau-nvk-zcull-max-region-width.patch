@@ -1,0 +1,32 @@
+# nvk: never program a ZCULL region wider than 16384 pixels.
+#
+# The region width register has 14 bits.  Rounding a 16369..16384 pixel wide
+# image up to the alignment asks for 16416 and the GM108 answers
+# DATA_ERROR INVALID_VALUE (class b097 mthd 07c0 data 00004020).  Cover the
+# image exactly instead; the unclamped build trips the fault, the clamped
+# build is clean at 16320/16368/16369/16384 with depth readback exact.
+diff -ruN a/src/nouveau/nil/zcull.rs b/src/nouveau/nil/zcull.rs
+--- a/src/nouveau/nil/zcull.rs	2026-12-16 19:03:10.036000062 +0530
++++ b/src/nouveau/nil/zcull.rs	2026-12-16 19:03:15.505362965 +0530
+@@ -10,6 +10,9 @@
+ 
+ pub const MAX_SUBREGIONS: usize = 16;
+ 
++/// Largest width or height SET_ZCULL_REGION_SIZE accepts
++pub const MAX_REGION_PIXELS: u32 = 16384;
++
+ fn prev_multiple_of(x: u32, y: u32) -> u32 {
+     (x / y) * y
+ }
+@@ -55,7 +58,10 @@
+         let y_align: u32 = dev_info.subregion_height_align_pixels;
+ 
+         let x0 = prev_multiple_of(x, x_align);
+-        let x1 = (x + width).next_multiple_of(x_align);
++        // The region width register has 14 bits.  Rounding a 16369..16384
++        // pixel wide image up to the alignment would ask for 16416 and the
++        // hardware answers INVALID_VALUE; cover the image exactly instead.
++        let x1 = (x + width).next_multiple_of(x_align).min(MAX_REGION_PIXELS);
+         let y0 = prev_multiple_of(y, y_align);
+         let y1 = (y + height).next_multiple_of(y_align);
+ 

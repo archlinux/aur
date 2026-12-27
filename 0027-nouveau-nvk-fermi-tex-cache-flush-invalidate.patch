@@ -1,0 +1,96 @@
+# NVK: always flush Fermi TIC/TSC caches; cross-invalidate tex caches.
+#
+# nvk_cmd_buffer_emit_bound_tex() only issued TSC_FLUSH/TIC_FLUSH
+# when a bind index changed.  Descriptor heap contents can change
+# under an unchanged index (vkUpdateDescriptorSets rewriting a
+# slot), in which case the bind is skipped as unchanged but the
+# hardware descriptor cache keeps serving the stale texture or
+# sampler.  Always flush after emitting binds (Gallium does the
+# same on validation), so the next sample re-reads heap contents.
+#
+# Additionally, Fermi 3D (NV9097) and compute (NV90C0) texture
+# bindings alias the same hardware TIC/TSC state (Gallium
+# invalidates all 3D textures/samplers after compute for this
+# reason), but NVK kept separate per-engine caches and trusted
+# them across engine switches.  Invalidate the graphics tex/su
+# caches at the end of Fermi compute setup and the compute
+# tex/su caches on graphics flush.
+#
+# Method audit (same investigation): NV90C0 BIND_TEXTURE_SAMPLER
+# 0x0228 / BIND_TEXTURE_HEADER 0x022c / INVALIDATE_*_CACHE
+# 0x1330/0x1334 and NV9097 0x2400+0x20*group binds with
+# 0x1330/0x1334 flushes all match cl90c0.h/cl9097.h and Gallium
+# nvc0 (NVC0_CP) usage; subchannels were already correct.
+#
+# Fermi-only code paths; Maxwell+ unaffected.
+#
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1578,20 +1578,25 @@
+     * Gallium always follows the binds with TSC_FLUSH/TIC_FLUSH
+     * (nvc0_compute.c:125,140; nvc0_tex.c:610,732) and NVK did not.
+     *
+-    * The flush is whole-cache, so only issue it when a bind changed; the
+-    * per-command-buffer cache above already knows that.
++    * Always flush when textures are bound through here: descriptor
++    * heap contents can change under an unchanged index (e.g.
++    * vkUpdateDescriptorSets rewriting a slot), in which case the
++    * bind above is skipped as unchanged but the hardware cache
++    * would keep serving the stale descriptor without the flush.
+     */
+-   if (emitted_tsc || emitted_tic) {
++   if (tsc_flush_mthd != 0 || tic_flush_mthd != 0) {
+       struct nv_push *pf = nvk_cmd_buffer_push(cmd, 8);
+-      if (emitted_tsc && tsc_flush_mthd != 0) {
++      if (tsc_flush_mthd != 0) {
+          __push_mthd(pf, subc, tsc_flush_mthd);
+          P_INLINE_DATA(pf, 0);
+       }
+-      if (emitted_tic && tic_flush_mthd != 0) {
++      if (tic_flush_mthd != 0) {
+          __push_mthd(pf, subc, tic_flush_mthd);
+          P_INLINE_DATA(pf, 0);
+       }
+    }
++   (void)emitted_tsc;
++   (void)emitted_tic;
+ }
+ 
+ static struct nvk_fermi_su_descriptor
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -467,6 +467,16 @@
+    }
+    cmd->state.cs.fermi_cb_cache_valid = true;
+ 
++   /* Compute texture binds alias the 3D TIC/TSC state on Fermi
++    * (Gallium invalidates all 3D textures/samplers after compute
++    * for the same reason); drop the graphics tex/su caches so the
++    * next draw rebinds instead of trusting stale cache entries. */
++   for (unsigned s = 0; s < ARRAY_SIZE(cmd->state.gfx.fermi_tex); s++)
++      for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.gfx.fermi_tex[s]); i++)
++         cmd->state.gfx.fermi_tex[s][i].valid = false;
++   for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.gfx.fermi_su); i++)
++      cmd->state.gfx.fermi_su[i].valid = false;
++
+    if (shader_changed) {
+       P_MTHD(p, NV90C0, SET_CTA_PROGRAM_START);
+       P_NV90C0_SET_CTA_PROGRAM_START(p, shader->hdr_addr);
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4460,6 +4460,14 @@
+    if (nvk_cmd_buffer_3d_cls(cmd) >= KEPLER_A)
+       return;
+ 
++   /* Graphics texture binds alias compute TIC/TSC state on Fermi;
++    * drop the compute tex/su caches (mirrors the invalidation in
++    * nvk_cmd_dispatch_fermi_setup). */
++   for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.cs.fermi_tex); i++)
++      cmd->state.cs.fermi_tex[i].valid = false;
++   for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.cs.fermi_su); i++)
++      cmd->state.cs.fermi_su[i].valid = false;
++
+    struct nvk_descriptor_state *desc = &cmd->state.gfx.descriptors;
+ 
+    for (mesa_shader_stage stage = 0; stage < MESA_SHADER_MESH_STAGES; stage++) {
+ 

@@ -551,3 +551,21 @@
        ctx->cbuf_map->cbufs[ctx->cbuf_map->cbuf_count++] = (struct nvk_cbuf) {
           .type = NVK_CBUF_TYPE_SHADER_DATA,
        };
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -2355,8 +2355,14 @@
+             &cmd->state.gfx.cbuf_groups[nvk_cbuf_binding_for_stage(
+                stage, has_task_shader)];
+          for (uint32_t i = 0; i < cbuf_map->cbuf_count; i++) {
++            /* SHADER_DATA keys are identical for every shader, but the
++             * bound buffer address is per-shader (driver constant data
++             * and NAK-promoted literals).  Always rebind it on shader
++             * change or the constant bank keeps pointing at the
++             * previous shader's data. */
+             if (memcmp(&cbuf_group->cbufs[i], &cbuf_map->cbufs[i],
+-                       sizeof(cbuf_group->cbufs[i])) != 0) {
++                       sizeof(cbuf_group->cbufs[i])) != 0 ||
++                cbuf_map->cbufs[i].type == NVK_CBUF_TYPE_SHADER_DATA) {
+                cbuf_group->cbufs[i] = cbuf_map->cbufs[i];
+                cbuf_group->dirty |= BITFIELD_BIT(i);
+             }

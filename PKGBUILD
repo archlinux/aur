@@ -3,7 +3,7 @@
 pkgname=vulkan-nouveau-aliveos
 epoch=1
 pkgver=26.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source Vulkan driver for NVIDIA GPUs (AliveOS NVK / Fermi research fork)"
 url="https://github.com/Twilight0/vulkan-nouveau-aliveos"
 arch=('x86_64')
@@ -82,6 +82,17 @@ source=(
   "0020-nouveau-nvk-nak-vectorize-bounded-ubo-loads.patch"
   "0021-nouveau-nvk-page-align-image-va.patch"
   "0022-nouveau-nvk-cbuf-promote-vertex-ubo.patch"
+  "0023-nouveau-nvk-zcull-conservative-depth-hints.patch"
+  "0024-nouveau-nvk-zcull-transfer-invalidate.patch"
+  "0025-nouveau-nvk-zcull-max-region-width.patch"
+  "0026-nouveau-nvk-dedupe-fermi-compute-cb-bindings.patch"
+  "0027-nouveau-nvk-fermi-tex-cache-flush-invalidate.patch"
+  "0028-nouveau-nvk-enable-vulkan-1.4-maxwell-host-image-copy.patch"
+  "0029-nouveau-nvk-draw-indirect-count-pre-turing.patch"
+  "0030-nouveau-nak-fp64-atomics-maxwell.patch"
+  "0031-nouveau-nak-compute-deriv-mode.patch"
+  "0032-nouveau-nvk-compute-derivatives-maxwell.patch"
+  "0033-nouveau-nvk-fermi-sync-cb-selector.patch"
 )
 
 # Rust crates required by Mesa NVK / NAK subprojects (Mesa 26.3.2)
@@ -145,10 +156,21 @@ sha256sums=('a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d'
             '8d74f0d7d5a404e0d648c4ca43a1aae974c8d8f51a3be06c25eced28d8c97583'
             'a23e2fd464beeb8f0173d2116a50f45648ef8639c5548a45271110c9000e3e66'
             '10a5a6a74480f612be1aa1e07363f2d756a0b2ee65944cfa40f55bc082b6618e'
-            '01cfe9b0a557ff6e22e8a15fc498923c7c7ed4f7364f1ba0c1ec1da111a75a9e'
+            '395b7ce9ebd4eb069ee2a96f6dc515d596eef5d9eb1b2a9047b5de53002e603d'
             '4505583cd1965c53c07a0f10ba4155f009dc1ace3db5f52edc896525ef905139'
             '375c05e4e1532f43ffef41fb94f2fa989de40793e37909fca92291b4ba4ac118'
             'f80f2f3bb9eced267694b1a4bb5ba7d7ca3913aa8fac1fe99a7aa8c4e458e597'
+            '35cd1b3301a69185384104f2421c093deae7b60838ace2c0ba32a1d774a53e34'
+            'b5000563b847e567fbbbac36cb5338708fb90f2897484542687cc4270a63795b'
+            '7f41a92a11bd66e34ee2d451acd14978af40b80b9765997ae54a145d78a25747'
+            '9a5094b663bc31b35fcf07faf0e50408fccd67917e6a127f55594b5e9b44453c'
+            '5b0f59fcba1a262c81736f5228562d1dbfde8b4b68cf5d938d91400aca4536dc'
+            '8832314b040f0627d768454dd81ded998ec70ef7e00195583cc08b02aba4d4c1'
+            '5e89c4ed9dd52264b508ff1495fb271b76247ed1d7cfc38ead4d03ee3f0e9496'
+            '4a80a9fd432ff9a3ae68d018e48dfc228474b0338c23d62af9204426d07b4641'
+            'c10106b0c06187719994b56ad6d33fff5be83f9180c1b8ec3b5bf46abcd5c182'
+            'ff864d1d45c82ac2d3c170c30cdd7cba20f4cbb3b0c108a4ed8947266f439f28'
+            '22b8eaf9a4f02521b13ff05ea2177199921baa2d32ecbff00fe1930ded1d31b3'
             'b8aa498d22c9bbaf482329839bc5620c46be275a19a812e9a22a2b07529a642a'
             '67914ab451f3bfd2e69e5e9d2ef3858484e7074d63f204fd166ec391b54de21d'
             'ed646292ffc8188ef8ea4d1e0e0150fb15a5c2e12ad9b8fc191ae7a8a7f3c4b9'

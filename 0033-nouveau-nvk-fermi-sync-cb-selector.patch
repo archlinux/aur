@@ -1,0 +1,87 @@
+# NVK: synchronize Fermi NV9097/NV90C0 constant-buffer selector state.
+#
+# On Fermi (GF106 / NVC3), NV9097 (subch 0) and NV90C0 (subch 1) share
+# SET_CONSTANT_BUFFER_SELECTOR_{A,B,C} (0x2380..0x2388), while NV90C0
+# BIND_CONSTANT_BUFFER (0x1694) requires a prior NV90C0 write to avoid
+# DATA_ERROR [INVALID_OPERATION].  Programming only NV90C0 leaves stale
+# selector state across graphics/compute transitions, causing
+# NegateData.comp to skip negating indirect draw buffers and hanging
+# multi-test sequences of indexed_data_from_compute / dynamic_rendering
+# with job timeout / SCHED_ERROR 0d (pre-existing in 1:26.3.2-1, TODO #14).
+#
+# On graphics queues, prime NV90C0 with dev->fermi_cb0_addr + WFI and then
+# program the target constant buffer via NV9097 + WFI before binding on
+# NV90C0.  dev->fermi_cb0_addr is used instead of dev->zero_page (0x1000)
+# because zero_page triggers deterministic PAGE_NOT_PRESENT at 0x0 after
+# ~125-377 distinct bindings on GF106, while fermi_cb0_addr passes 5,000+
+# fresh command pools and 50,000 dispatches with zero faults.
+#
+# Fermi-only code path (nvk_cmd_dispatch_fermi_setup); Maxwell+ and
+# compute-only queues are unaffected.
+#
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -403,11 +403,13 @@
+ 
+    const bool shader_changed = (shader != cmd->state.cs.fermi_last_shader);
+ 
++   const bool gfx_queue =
++      (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) != 0;
++
+    struct nv_push *p =
+-      nvk_cmd_buffer_push(cmd, 8 * shader->cbuf_map.cbuf_count + 64);
++      nvk_cmd_buffer_push(cmd, 12 * shader->cbuf_map.cbuf_count + 64);
+ 
+-   if ((nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) &&
+-       !cmd->state.gfx.fermi_cb0_dirty)
++   if (gfx_queue && !cmd->state.gfx.fermi_cb0_dirty)
+       P_IMMD(p, NV9097, WAIT_FOR_IDLE, 0);
+ 
+    for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
+@@ -448,10 +450,42 @@
+          continue;
+ 
+       if (ba.size > 0) {
+-         P_MTHD(p, NV90C0, SET_CONSTANT_BUFFER_SELECTOR_A);
+-         P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_A(p, ba.size);
+-         P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_B(p, ba.base_addr >> 32);
+-         P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_C(p, ba.base_addr);
++         if (gfx_queue && dev->fermi_cb0_addr != 0) {
++            /* On Fermi (GF106 / NVC3), NV9097 (subch 0) and NV90C0 (subch 1)
++             * share SET_CONSTANT_BUFFER_SELECTOR_{A,B,C} (0x2380..0x2388),
++             * while NV90C0 BIND_CONSTANT_BUFFER (0x1694) requires a prior
++             * NV90C0 write to avoid DATA_ERROR [INVALID_OPERATION].
++             *
++             * Writing only via NV90C0 leaves stale selector state across
++             * graphics/compute transitions (hanging multi-test sequences of
++             * indexed_data_from_compute / dynamic_rendering).  Prime NV90C0
++             * with dev->fermi_cb0_addr + WFI, then program the target buffer
++             * through NV9097 + WFI before binding on NV90C0.
++             *
++             * Use dev->fermi_cb0_addr rather than dev->zero_page (0x1000):
++             * priming with zero_page triggers PAGE_NOT_PRESENT at 0x0 after
++             * ~125-377 distinct bindings on GF106, whereas fermi_cb0_addr is
++             * stable across 5,000+ fresh command pools and 50,000 dispatches.
++             * Neither call modifies draw_cb0 contents.
++             */
++            const uint64_t prime_addr = dev->fermi_cb0_addr;
++            P_MTHD(p, NV90C0, SET_CONSTANT_BUFFER_SELECTOR_A);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_A(p, 0x100);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_B(p, prime_addr >> 32);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_C(p, prime_addr);
++            P_IMMD(p, NV90C0, WAIT_FOR_IDLE, 0);
++
++            P_MTHD(p, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
++            P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p, ba.size);
++            P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p, ba.base_addr >> 32);
++            P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p, ba.base_addr);
++            P_IMMD(p, NV9097, WAIT_FOR_IDLE, 0);
++         } else {
++            P_MTHD(p, NV90C0, SET_CONSTANT_BUFFER_SELECTOR_A);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_A(p, ba.size);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_B(p, ba.base_addr >> 32);
++            P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_C(p, ba.base_addr);
++         }
+       }
+ 
+       P_IMMD(p, NV90C0, BIND_CONSTANT_BUFFER, {
