@@ -34,7 +34,7 @@ check() {
     export CFLAGS+=" -ffat-lto-objects"
     export CXXFLAGS+=" -ffat-lto-objects"
     cd "${pkgname}-${pkgver}"
-    cargo test --frozen --all-features
+    cargo nextest run --frozen --all-features
 }
 
 package() {
