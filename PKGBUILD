@@ -3,14 +3,14 @@
 pkgname=nuvio-engine-bin
 _pkgname=nuvio-engine
 pkgver=0.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform torrent streaming engine built on libtorrent (prebuilt)'
 arch=('x86_64')
 url='https://github.com/NuvioMedia/nuvio-engine'
 # OpenSSL (Apache-2.0), libtorrent (BSD-3-Clause) and Boost (BSL-1.0) are
 # statically linked into the library.
 license=('GPL-3.0-or-later' 'Apache-2.0' 'BSD-3-Clause' 'BSL-1.0')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc' 'libstdc++')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!debug')

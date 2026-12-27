@@ -1,15 +1,16 @@
 pkgbase = nuvio-engine-bin
 	pkgdesc = Cross-platform torrent streaming engine built on libtorrent (prebuilt)
 	pkgver = 0.1.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/NuvioMedia/nuvio-engine
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = Apache-2.0
 	license = BSD-3-Clause
 	license = BSL-1.0
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = nuvio-engine=0.1.7
 	conflicts = nuvio-engine
 	options = !debug
