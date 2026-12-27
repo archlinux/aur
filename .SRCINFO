@@ -1,13 +1,14 @@
 pkgbase = codewhale-bin
 	pkgdesc = CodeWhale (formerly DeepSeek-TUI) - DeepSeek-first agentic terminal for open-source coding models
 	pkgver = 0.10.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/codewhale-hq/Codewhale
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = dbus
 	optdepends = nodejs: run plugins through the experimental extension host
 	optdepends = bubblewrap: sandbox shell commands and extension host code

@@ -2,7 +2,7 @@
 
 pkgname=codewhale-bin
 pkgver=0.10.5
-pkgrel=1
+pkgrel=2
 # Upstream renamed DeepSeek-TUI → CodeWhale on 2026-05-24 and removed the
 # legacy `deepseek`/`deepseek-tui` stub binaries in v0.8.54.
 # This package replaces deepseek-tui-bin; `provides` keeps the old names
@@ -13,7 +13,7 @@ arch=('x86_64' 'aarch64')
 # Upstream moved from Hmbown/CodeWhale to the codewhale-hq organization.
 url="https://github.com/codewhale-hq/Codewhale"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'dbus')
+depends=('glibc' 'libgcc' 'libstdc++' 'dbus')
 # The experimental extension host ([features] extension_host) runs the embedded
 # TypeScript bundle in Node; Bun is only qualified on macOS.
 # Shell commands and extension host code are sandboxed with bubblewrap when
