@@ -2,7 +2,7 @@
 pkgname="scratch-everywhere-bin"
 _pkgver=2.0-alpha.1
 pkgver=${_pkgver/-/}
-pkgrel=1
+pkgrel=2
 pkgdesc="A custom Scratch runtime written in C++!"
 conflicts=('scratch-everywhere' 'scratch-everywhere-git')
 provides=("scratch-everywhere=${pkgver})")
@@ -23,7 +23,7 @@ sha256sums=(
 depends=(libpulse)
 
 package() {
-	install -Dm755 ${srcdir}/scratch-linux $_pkgdir/usr/bin/scratch-pc
-	install -Dm644 ${srcdir}/scratch-everywhere.desktop $_pkgdir/usr/share/applications/scratch-everywhere.desktop
-	install -Dm644 ${srcdir}/scratch-everywhere.svg $_pkgdir/usr/share/icons/hicolor/scalable/apps/scratch-everywhere.svg
+	install -Dm755 ${srcdir}/scratch-linux $pkgdir/usr/bin/scratch-pc
+	install -Dm644 ${srcdir}/scratch-everywhere.desktop $pkgdir/usr/share/applications/scratch-everywhere.desktop
+	install -Dm644 ${srcdir}/scratch-everywhere.svg $pkgdir/usr/share/icons/hicolor/scalable/apps/scratch-everywhere.svg
 }
