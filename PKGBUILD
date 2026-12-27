@@ -10,7 +10,7 @@ url="https://github.com/windytan/redsea"
 license=(MIT)
 provides=('redsea')
 conflicts=('redsea')
-depends=('glibc' 'gcc-libs' 'libsndfile' 'liquid-dsp' 'nlohmann-json')
+depends=('glibc' 'libstdc++' 'libsndfile' 'liquid-dsp' 'nlohmann-json')
 makedepends=('git' 'meson' 'catch2')
 source=(
   "$pkgname"::git+https://github.com/windytan/$_pkgname.git
