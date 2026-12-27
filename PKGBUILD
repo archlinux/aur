@@ -6,7 +6,7 @@
 ###############################################################################
 pkgname=cin-appimage
 _pkgname=Cinelerra-GG
-pkgver=20260831
+pkgver=20261031
 pkgrel=1
 pkgdesc="Cinelerra GG Infinity is a free and open source video editing software for Linux.."
 arch=('x86_64')
@@ -20,6 +20,7 @@ _appimage_filename="CinGG-${pkgver}-x86_64.AppImage"
 
 # The source URL to download AppImage
 _source_url="https://download.cinelerra-gg.org/download.php?file=images/CinGG-${pkgver}-${arch}.AppImage"
+             https://download.cinelerra-gg.org/download.php?file=images%2FCinGG-20261031-x86_64.AppImage
 
 # Where the file will live in your system (Standard is /opt/appimages/)
 _install_dir="/opt/appimages"
@@ -53,7 +54,7 @@ source=(
         "${_source_url}"
         "${_desktop_file}"
 )
-sha256sums=('f126e9241b75b00aed81a4d43f157903385afa1528811794a7086a98c863e966'
+sha256sums=('527097b5982d5b43097ed21c005bd90b1169b0683cb67ef3e836459642d770a1'
             '74d4ee8095035a3bff7c787804e85e91a4d673f638cc642fb69e196aecfd5d61'
 )
 
