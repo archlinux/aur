@@ -1,15 +1,18 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=lenovo-wwan-unlock
 pkgver=4.0.0
-pkgrel=4
+pkgrel=5
 pkgdesc="FCC and DPR unlock for Lenovo PCs"
 arch=(x86_64)
 url=https://github.com/lenovo/lenovo-wwan-unlock
 license=(LicenseRef-lenovo-software-code-license)
 depends=(
-    gcc-libs
+    glibc
+    libgcc
+    libstdc++
     libxml2-legacy
     modemmanager
+    openssl-3
     pciutils
 )
 makedepends=(git)

@@ -1,15 +1,18 @@
 pkgbase = lenovo-wwan-unlock
 	pkgdesc = FCC and DPR unlock for Lenovo PCs
 	pkgver = 4.0.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/lenovo/lenovo-wwan-unlock
 	install = lenovo-wwan-unlock.install
 	arch = x86_64
 	license = LicenseRef-lenovo-software-code-license
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libxml2-legacy
 	depends = modemmanager
+	depends = openssl-3
 	depends = pciutils
 	optdepends = android-tools: fastboot required for RW101R Modem
 	source = lenovo-wwan-unlock::git+https://github.com/lenovo/lenovo-wwan-unlock#tag=v4.0.0
