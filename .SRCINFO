@@ -1,14 +1,13 @@
 pkgbase = waveloggate-git
 	pkgdesc = CAT and WSJT-X Bridge for WaveLog
-	pkgver = 2.2.3
+	pkgver = 2.2.4
 	pkgrel = 1
 	url = https://github.com/wavelog/WaveLogGate
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	depends = go
-	depends = wails
-	depends = bun
+	makedepends = go
+	makedepends = bun
 	depends = webkit2gtk-4.1
 	depends = hamlib
 	provides = waveloggate
@@ -16,11 +15,11 @@ pkgbase = waveloggate-git
 	conflicts = waveloggate-bin
 	options = !lto
 	options = !debug
-	source = WaveLogGate::git+https://github.com/wavelog/WaveLogGate#tag=v2.2.3
+	source = WaveLogGate::git+https://github.com/wavelog/WaveLogGate#tag=v2.2.4
 	source = WaveLogGate.sh
 	source = WaveLogGate.desktop
 	source = wavelog_icon_only.png
-	sha256sums = f8bd280b32a6202412f4bfe3c988eff233cddbc50a151925d1cb210dcaf7bc71
+	sha256sums = 2510101a37a282c4543b5fa09ac55dd36cd565cce790ed5b3ef632a5a4983ec6
 	sha256sums = 1f42c3eedc034ef363388224d05284b686ba94769650e1a2359f304c849197cb
 	sha256sums = 593e1c6e902130d0c911e34f5d26f1e4d2703327b814c94ae82be04e1c2d80bb
 	sha256sums = aa5da810c4c84cbde4b79445e2fb1195c61d4f9b5c85eafa4bc2867b3d16a39d
