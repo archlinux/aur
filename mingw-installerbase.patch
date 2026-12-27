@@ -1,0 +1,154 @@
+MinGW-w64 cross-build fixes for installerbase.exe (template binary):
+- drop requires(!cross_compile)
+- use host tools (rcc/lrelease/...) when cross-compiling (installerfw.pri)
+- libarchive: MinGW config (generated in PKGBUILD prepare() from config/win) + win32-g++ branch
+- mode_t only for MSVC; intshcut.h lowercase (works on MSVC too: file system is case-insensitive)
+- BinaryFormatEngine::entryList() fix for Qt 6.12 QFlags semantics
+- sdk.pro: RC_DEFINES with quoted IFW_VERSION_STR_WIN32 for windres
+Static zlib/bzip2/lzma are selected via IFW_*_LIBRARY qmake variables (see PKGBUILD), not by editing library names in installerfw.pri.
+
+diff --git a/installerfw.pri b/installerfw.pri
+index 122c19c..49df758 100644
+--- a/installerfw.pri
++++ b/installerfw.pri
+@@ -79,18 +79,29 @@ isEmpty(IFW_LIB_PATH) {
+     IFW_LIB_PATH = $$IFW_BUILD_TREE/lib
+ }
+ 
+-RCC = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/rcc))
+-LRELEASE = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lrelease))
+-LUPDATE = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lupdate))
+-LCONVERT = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lconvert))
+-QMAKE_BINARY = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/qmake))
+-
+-win32 {
+-    RCC = $${RCC}.exe
+-    LRELEASE = $${LRELEASE}.exe
+-    LUPDATE = $${LUPDATE}.exe
+-    LCONVERT = $${LCONVERT}.exe
+-    QMAKE_BINARY = $${QMAKE_BINARY}.exe
++cross_compile {
++    # rcc/lrelease/... must be the host tools when cross-compiling;
++    # QT_INSTALL_BINS contains Windows executables in that case.
++    RCC = $$toNativeSeparators($$cleanPath($$[QT_HOST_LIBEXECS]/rcc))
++    !exists($$RCC):RCC = $$toNativeSeparators($$cleanPath($$[QT_HOST_BINS]/rcc))
++    LRELEASE = $$toNativeSeparators($$cleanPath($$[QT_HOST_BINS]/lrelease))
++    LUPDATE = $$toNativeSeparators($$cleanPath($$[QT_HOST_BINS]/lupdate))
++    LCONVERT = $$toNativeSeparators($$cleanPath($$[QT_HOST_BINS]/lconvert))
++    QMAKE_BINARY = $$toNativeSeparators($$cleanPath($$[QT_HOST_BINS]/qmake))
++} else {
++    RCC = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/rcc))
++    LRELEASE = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lrelease))
++    LUPDATE = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lupdate))
++    LCONVERT = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/lconvert))
++    QMAKE_BINARY = $$toNativeSeparators($$cleanPath($$[QT_INSTALL_BINS]/qmake))
++
++    win32 {
++        RCC = $${RCC}.exe
++        LRELEASE = $${LRELEASE}.exe
++        LUPDATE = $${LUPDATE}.exe
++        LCONVERT = $${LCONVERT}.exe
++        QMAKE_BINARY = $${QMAKE_BINARY}.exe
++    }
+ }
+ 
+ #6.6.0 rcc has been moved to libexec in linux/mac and the RCC variable no longer
+diff --git a/installerfw.pro b/installerfw.pro
+index bc72334..69e8338 100644
+--- a/installerfw.pro
++++ b/installerfw.pro
+@@ -5,8 +5,6 @@ TEMPLATE = subdirs
+ SUBDIRS += src tools
+ tools.depends = src
+ 
+-requires(!cross_compile)
+-
+ include (installerfw.pri)
+ include (doc/doc.pri)
+ 
+diff --git a/src/libs/3rdparty/libarchive/libarchive.pro b/src/libs/3rdparty/libarchive/libarchive.pro
+index c60a44e..af92609 100644
+--- a/src/libs/3rdparty/libarchive/libarchive.pro
++++ b/src/libs/3rdparty/libarchive/libarchive.pro
+@@ -189,7 +189,18 @@ macx {
+     SOURCES += $$PWD/archive_disk_acl_darwin.c
+ }
+ 
+-win32:!cygwin-g++ {
++win32-g++ {
++    INCLUDEPATH += ./config/mingw
++    HEADERS += $$PWD/config/mingw/config.h \
++        $$PWD/archive_windows.h
++    SOURCES += $$PWD/archive_entry_copy_bhfi.c \
++        $$PWD/archive_read_disk_windows.c \
++        $$PWD/archive_windows.c \
++        $$PWD/archive_write_disk_windows.c \
++        $$PWD/filter_fork_windows.c
++}
++
++win32:!cygwin-g++:!win32-g++ {
+     INCLUDEPATH += ./config/win
+     HEADERS += $$PWD/config/win/config.h \
+         $$PWD/archive_windows.h
+diff --git a/src/libs/installer/abstractarchive.h b/src/libs/installer/abstractarchive.h
+index 073d63c..7276dcc 100644
+--- a/src/libs/installer/abstractarchive.h
++++ b/src/libs/installer/abstractarchive.h
+@@ -13,7 +13,7 @@
+ #include <QDataStream>
+ #include <QPoint>
+ 
+-#ifdef Q_OS_WIN
++#if defined(Q_OS_WIN) && defined(_MSC_VER)
+ typedef int mode_t;
+ #endif
+ 
+diff --git a/src/libs/installer/binaryformatengine.cpp b/src/libs/installer/binaryformatengine.cpp
+index 36c3fb7..2d11a49 100644
+--- a/src/libs/installer/binaryformatengine.cpp
++++ b/src/libs/installer/binaryformatengine.cpp
+@@ -259,11 +259,11 @@ QStringList BinaryFormatEngine::entryList(QDirListing::IteratorFlags filters, co
+ 
+     QStringList result;
+     if (!m_collection.name().isEmpty()
+-            && (filters.testFlag(QDirListing::IteratorFlag::Default) || filters.testFlag(QDirListing::IteratorFlag::FilesOnly))) {
++            && !filters.testFlag(QDirListing::IteratorFlag::ExcludeFiles)) {
+         foreach (const QSharedPointer<Resource> &resource, m_collection.resources())
+             result.append(QString::fromUtf8(resource->name()));
+     } else if (m_collection.name().isEmpty()
+-            && (filters.testFlag(QDirListing::IteratorFlag::Default) || filters.testFlag(QDirListing::IteratorFlag::DirsOnly))) {
++            && !filters.testFlag(QDirListing::IteratorFlag::ExcludeDirs)) {
+         foreach (const ResourceCollection &collection, m_collections)
+             result.append(QString::fromUtf8(collection.name()));
+     }
+diff --git a/src/libs/installer/createshortcutoperation.cpp b/src/libs/installer/createshortcutoperation.cpp
+index 6330580..40cc1a1 100644
+--- a/src/libs/installer/createshortcutoperation.cpp
++++ b/src/libs/installer/createshortcutoperation.cpp
+@@ -25,7 +25,7 @@ using namespace QInstaller;
+ #ifdef Q_OS_WIN
+ #include <qt_windows.h>
+ #include <shlobj.h>
+-#include <Intshcut.h>
++#include <intshcut.h>
+ 
+ #ifndef PIDLIST_ABSOLUTE
+ typedef ITEMIDLIST *PIDLIST_ABSOLUTE;
+diff --git a/src/sdk/sdk.pro b/src/sdk/sdk.pro
+index b6e385d..49b7058 100644
+--- a/src/sdk/sdk.pro
++++ b/src/sdk/sdk.pro
+@@ -122,6 +122,13 @@ win32 {
+     # Use our own manifest file
+     CONFIG -= embed_manifest_exe
+     RC_FILE = installerbase.rc
++    # DEFINES passes IFW_VERSION_STR_WIN32 unquoted (e.g. 4.11.0\0 in
++    # installerfw.pri), which is not a valid string token for windres.
++    # Pass a quoted define to the resource compiler only; the heavy
++    # escaping is needed because of the qmake -> make -> shell ->
++    # windres -> popen() -> preprocessor quoting layers.
++    win32-g++:RC_DEFINES += IFW_VERSION_WIN32=$$IFW_VERSION_WIN32 \
++        IFW_VERSION_STR_WIN32=\\\\\\\"$$IFW_VERSION_STR\\\\\\\\0\\\\\\\"
+ }
+ 
+ macx:include(../../no_app_bundle.pri)
