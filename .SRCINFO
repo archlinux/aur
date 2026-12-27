@@ -1,6 +1,6 @@
 pkgbase = cpupower-gtk
 	pkgdesc = GTK4/Libadwaita graphical interface for cpupower CPU power management
-	pkgver = 1.0.9
+	pkgver = 1.0.10
 	pkgrel = 1
 	url = https://github.com/marleylinux/cpupower-gtk
 	install = cpupower-gtk.install
@@ -12,7 +12,7 @@ pkgbase = cpupower-gtk
 	depends = libadwaita>=1.6
 	depends = cpupower
 	depends = polkit
-	source = cpupower-gtk-1.0.9-1.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v1.0.9-1.tar.gz
-	sha256sums = 8f0ce517cde0ee56d83d2f1cf6da2aa6ad0e8b13fe2dd325a4ee7befb3fd833a
+	source = cpupower-gtk-1.0.10-1.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v1.0.10-1.tar.gz
+	sha256sums = 2a26520429f72187ddc53cbb4d7ea22c0128a98b9bb198ea6d3efb5133f5b20d
 
 pkgname = cpupower-gtk

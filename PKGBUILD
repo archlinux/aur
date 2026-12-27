@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=cpupower-gtk
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 
 pkgdesc="GTK4/Libadwaita graphical interface for cpupower CPU power management"
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 install=cpupower-gtk.install
 depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'cpupower' 'polkit')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('8f0ce517cde0ee56d83d2f1cf6da2aa6ad0e8b13fe2dd325a4ee7befb3fd833a')
+sha256sums=('2a26520429f72187ddc53cbb4d7ea22c0128a98b9bb198ea6d3efb5133f5b20d')
 
 
 package() {
