@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=all-smi
-pkgver=0.31.2
+pkgver=0.31.3
 pkgrel=1
 pkgdesc='Command-line utility for monitoring GPU hardware'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'protobuf')
 options=('!lto')
 backup=('etc/default/all-smi')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3f935a05f1b7d7a620ff7faa2647b18c5e75f83e854fc03923e8955c1a936819')
+sha256sums=('396cc46e5c0e755162f937db20d5b134816f3f3e33c6cde9ed62244f6fce202c')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
