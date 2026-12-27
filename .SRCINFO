@@ -1,6 +1,6 @@
 pkgbase = deucessh
 	pkgdesc = SSH client and server library
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/RealDeuce/DeuceSSH
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = deucessh
 	makedepends = cmake
 	depends = openssl
 	provides = libdeucessh.so
-	source = deucessh-1.0.0.tar.gz::https://github.com/RealDeuce/DeuceSSH/archive/refs/tags/1.0.0.tar.gz
-	sha256sums = 464d7962d3c1badee196528b2b5645f756072f829fdcde3d37c75393694fedc2
+	source = deucessh-1.1.0.tar.gz::https://github.com/RealDeuce/DeuceSSH/archive/refs/tags/1.1.0.tar.gz
+	sha256sums = 6f786ac36c683b425166b760addd8cc8edbc6422d39fc479cec0d86df0868825
 
 pkgname = deucessh
