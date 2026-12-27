@@ -3,12 +3,12 @@
 
 pkgname=libtree
 pkgver=3.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="ldd as a tree"
 arch=('x86_64')
 url="https://github.com/haampie/libtree"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc')
 makedepends=()
 optdepends=()
 checkdepends=()
