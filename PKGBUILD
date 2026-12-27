@@ -1,6 +1,6 @@
 # Maintainer: tuanlyphong
 pkgname=anime_tui
-pkgver=r60.gdfc1207
+pkgver=r61.g37abfd9
 pkgrel=1
 pkgdesc='Terminal anime browser and player'
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('chromium: browser fallback for episode and stream discovery'
             'chafa: display poster previews'
             'curl: download posters for chafa')
 makedepends=('git' 'npm')
-source=("git+${url}.git")
+source=("git+${url}.git#commit=37abfd9e93cde0bdd1cbf7b1469f16bda1b3244c")
 sha256sums=('SKIP')
 
 pkgver() {
