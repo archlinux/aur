@@ -5,7 +5,7 @@ gitname="JukeboxCli"
 pkgname="jukebox-cli"
 appname="${pkgname//-/}"
 pkgdesc="Music player that lives in the terminal. Local music, YouTube search and live radio in one queue. Download only when you choose."
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 
 arch=("x86_64")
@@ -20,7 +20,7 @@ provides=("${appname}")
 options=('!strip' 'emptydirs' 'staticlibs' 'zipman')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('ec54fcad674b4fc5738e5cd89717be79bf7c2dd71762d41bcd60dcf4bf5883fe60ccd8dc0a2e099a98bb963a49683df5c5dd4f5d878f41d474c42a8bdb962968')
+b2sums=('ed5125dc67a50f59e44e1b41413d9bfaac9dfc95585a4f9977523f8b15f7b5019f8eb50af922a792cb9033b4eb989490901babddc3cc84560f180876b650ce63')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
