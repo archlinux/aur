@@ -1,6 +1,6 @@
 pkgbase = calfnxt
 	pkgdesc = VST3 audio plugin suite with web-based UI
-	pkgver = 2.16.0
+	pkgver = 2.19.0
 	pkgrel = 1
 	url = https://github.com/boomshop/calfnxt
 	arch = x86_64
@@ -17,11 +17,11 @@ pkgbase = calfnxt
 	depends = gtk4
 	depends = webkitgtk-6.0
 	depends = libx11
-	source = calfnxt-2.16.0.tar.gz::https://github.com/boomshop/calfnxt/archive/refs/tags/v2.16.0.tar.gz
-	source = calfnxt-ui-dist.tar.xz::https://github.com/boomshop/calfnxt/releases/download/v2.16.0/calfnxt-2.16.0-ui-dist.tar.xz
+	source = calfnxt-2.19.0.tar.gz::https://github.com/boomshop/calfnxt/archive/refs/tags/v2.19.0.tar.gz
+	source = calfnxt-ui-dist.tar.xz::https://github.com/boomshop/calfnxt/releases/download/v2.19.0/calfnxt-2.19.0-ui-dist.tar.xz
 	source = vst3sdk::git+https://github.com/steinbergmedia/vst3sdk.git#tag=v3.8.0_build_66
-	sha256sums = 6813d20270526346f5ee8977df65584b309fc026abdad56769b4810313dbe06a
-	sha256sums = c8030bca8649681cbcea8f430d54bc3c0ee07d5a9520476bf1d93902f9cbf033
+	sha256sums = 6fdb74e01a92c014182a9cb77a805baebf4be218922b2d98e5854da74a6d4668
+	sha256sums = 0b37ae83f020f1488aa21602aa06a07d2bbb13b358a47259822a0c0e19e443b4
 	sha256sums = SKIP
 
 pkgname = calfnxt

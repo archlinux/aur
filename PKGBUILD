@@ -1,7 +1,7 @@
 
 # Maintainer: Gus deMayo <gus.demayo@gmail.com>
 pkgname=calfnxt
-pkgver=2.16.0
+pkgver=2.19.0
 pkgrel=1
 pkgdesc="VST3 audio plugin suite with web-based UI"
 arch=('x86_64')
@@ -33,8 +33,8 @@ source=(
 )
 
 sha256sums=(
-  '6813d20270526346f5ee8977df65584b309fc026abdad56769b4810313dbe06a'
-  'c8030bca8649681cbcea8f430d54bc3c0ee07d5a9520476bf1d93902f9cbf033'
+  '6fdb74e01a92c014182a9cb77a805baebf4be218922b2d98e5854da74a6d4668'
+  '0b37ae83f020f1488aa21602aa06a07d2bbb13b358a47259822a0c0e19e443b4'
   'SKIP'
 )
 
