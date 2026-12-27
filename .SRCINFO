@@ -1,6 +1,6 @@
 pkgbase = purple
 	pkgdesc = Terminal SSH manager with provider sync, tunnels, containers and an MCP server
-	pkgver = 4.1.2
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://github.com/erickochen/purple
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = purple
 	conflicts = purple-git
 	conflicts = purple-bin
 	options = !lto
-	source = purple-4.1.2.tar.gz::https://github.com/erickochen/purple/archive/refs/tags/v4.1.2.tar.gz
-	sha256sums = 6c75eac905b27d0812d3612bd4e264b62bb17544baf755d8250369cc6cd78585
+	source = purple-4.2.0.tar.gz::https://github.com/erickochen/purple/archive/refs/tags/v4.2.0.tar.gz
+	sha256sums = ad640f0dd2021b4f2a87dd1931e226e750d168ade9fa388e34d40e7a92fad668
 
 pkgname = purple
