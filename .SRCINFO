@@ -1,0 +1,13 @@
+pkgbase = asciichart-cpp-git
+	pkgdesc = Nice-looking lightweight console ASCII line charts, using C++, no dependencies.
+	pkgver = 0.1.0.r30.7464831
+	pkgrel = 1
+	url = https://github.com/Civitasv/asciichart
+	arch = any
+	license = MIT
+	makedepends = git
+	conflicts = asciichart-cpp
+	source = asciichart-cpp::git+https://github.com/Civitasv/asciichart.git#branch=master
+	sha256sums = SKIP
+
+pkgname = asciichart-cpp-git
