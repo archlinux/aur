@@ -1,7 +1,7 @@
 # Maintainer: tytan652 <tytan652@tytanium.xyz>
 
 pkgname=obs-move-transition
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 epoch=1
 pkgdesc="Plugin for OBS Studio to move sources to a new position during scene transition"
@@ -11,7 +11,7 @@ license=(GPL-2.0-or-later)
 depends=("obs-studio>=28" "glibc")
 makedepends=("cmake" "git")
 options=('debug')
-source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=3be3a85100e4382dc48b1058027ef02b5d1e4fbc")
+source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=85c4c60e08dafc514a2edc94e31a1c4689c94d47")
 sha256sums=("SKIP")
 
 build() {
