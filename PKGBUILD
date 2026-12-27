@@ -2,7 +2,8 @@
 
 pkgname=piliplus
 _srcname=PiliPlus
-pkgver=2.2.1
+pkgver=2.2.2pre2
+_tag=2.2.2-pre2
 pkgrel=1
 pkgdesc="A third-party Bilibili client developed in Flutter"
 url="https://github.com/bggRGjQaUbCoE/${_srcname}"
@@ -11,8 +12,8 @@ arch=('x86_64')
 depends=('gtk3' 'mpv' 'webkit2gtk-4.1')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'fvm' 'patchelf')
 options=('!debug')
-source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('10a94f0fb62824f80c66cfcc1f9c9c4115eb1a9306a5c907b0fa6ec0aa66e51d')
+source=("git+${url}.git#tag=${_tag}")
+sha256sums=('2cfb306d6995039ea6979cff755c22e585c62448da03cadd40261d6a55944497')
 
 prepare() {
 	cd "${_srcname}/"
@@ -29,8 +30,8 @@ prepare() {
 	                null_safety_for_selectable_region selectable_region
 	                editable_text text_field scroll_position scrollable
 	                scrollable_gesture draggable_scrollable_sheet scaffold
-	                text text_painter sliver refresh_indicator double_tap_gesture
-					media_query)
+	                text text_painter sliver hero double_tap_gesture
+	                media_query sliver_list sliver_persistent_header)
 
 	printf "正在应用 Flutter 引擎补丁...\n"
 	git -C "${_sdk}" reset --hard HEAD
@@ -39,16 +40,18 @@ prepare() {
 		git -C "${_sdk}" apply "${_scripts}/${_patch}.patch"
 	done
 
-	printf "正在应用 material_ui 包补丁...\n"
-	local _pubcache _material _mp
+	local _pubcache _material _cupertino _mp _cp
 	_pubcache="${PUB_CACHE:-${HOME}/.pub-cache}/hosted/pub.dev"
-	rm -rf "${_pubcache}"/material_ui-*
+	rm -rf "${_pubcache}"/material_ui-* "${_pubcache}"/cupertino_ui-*
 	fvm flutter --no-version-check pub get
+
+	printf "正在应用 material_ui 包补丁...\n"
 	_material="$(ls -d "${_pubcache}"/material_ui-* 2>/dev/null | sort -V | tail -1)"
 	if [[ -z "${_material}" ]]; then
 		printf "警告: 未找到 material_ui, 跳过其补丁。\n"
 	else
 		for _mp in "${_scripts}"/material/*.patch; do
+			[[ -f "${_mp}" ]] || continue
 			case "$(basename "${_mp}")" in
 				bottom_sheet_android.patch|bottom_sheet_ios_flutter_material.patch) continue ;;
 			esac
@@ -56,10 +59,29 @@ prepare() {
 			git -C "${_material}" apply "${_mp}"
 		done
 	fi
+
+	if [[ -d "${_scripts}/cupertino" ]]; then
+		printf "正在应用 cupertino_ui 包补丁...\n"
+		_cupertino="$(ls -d "${_pubcache}"/cupertino_ui-* 2>/dev/null | sort -V | tail -1)"
+		if [[ -z "${_cupertino}" ]]; then
+			printf "警告: 未找到 cupertino_ui, 跳过其补丁。\n"
+		else
+			for _cp in "${_scripts}"/cupertino/*.patch; do
+				[[ -f "${_cp}" ]] || continue
+				case "$(basename "${_cp}")" in
+					bottom_sheet_ios_flutter.patch) continue ;;
+				esac
+				sed -i 's/\r$//' "${_cp}"
+				git -C "${_cupertino}" apply "${_cp}"
+			done
+		fi
+	fi
 }
 
 build() {
 	cd "${_srcname}/"
+	local _sdk
+	_sdk="$(readlink -f .fvm/flutter_sdk)"
 
 	if fvm flutter build linux --no-pub --release \
 		--dart-define pili.name="$(grep -m1 '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([0-9.]+).*/\1/')" \
