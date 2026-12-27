@@ -1,7 +1,7 @@
 # Maintainer: Frédéric Lachapelle <frederic.lachapelle7@gmail.com>
 
 pkgname=open-tv-bin
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc='Fast and powerful IPTV app'
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=(
 source=(
   "https://github.com/Fredolx/open-tv/releases/download/v${pkgver}/Fred.TV_${pkgver}_amd64.deb"
 )
-sha512sums=('face6f748612aec6e0412c20225df32a347ae0d3c73a84d5b040d1878d78e3b3378fb803f56f56ca266f5e8be9cde2877a9d67aaac1b87ce5b1776e4fb7bd0f0')
+sha512sums=('0c238b52eeb5813b928f35be7b4aaf939316de0e990408c5f2ed7c8384b0a74cdb493293555aaa15fb9ca6114c36301ee0f364f38c2cb7737a06800a220562b3')
 
 prepare() {
     bsdtar -xf "${srcdir}/data.tar.gz" -C "${srcdir}/"
