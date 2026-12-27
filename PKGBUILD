@@ -1,30 +1,35 @@
 # Maintainer: yznnyz <yzniu1@gmail.com>
-# Maintainer: Butui Hu <hot123tea123@gmail.com>
-_module='ml-collections'
-pkgname=python-$_module
-_src_folder='ml_collections-1.0.0'
-pkgver='1.0.0'
+# Contributor: Butui Hu <hot123tea123@gmail.com>
+pkgname=python-ml-collections
+_name=ml_collections
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="ML Collections is a library of Python collections designed for ML usecases."
-url="None"
-depends=(
-  absl-py
-  python-six
-  python-yaml
-)
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-flit-core')
-license=('custom:Apache Software License')
+pkgdesc='Python collections designed for machine learning use cases (ConfigDict, config flags)'
 arch=('any')
-source=("https://files.pythonhosted.org/packages/31/f9/74689ff3e3ff6e4ec8616887cb00c9c66bca7e6243fd328358ea3665d547/ml_collections-1.0.0.tar.gz")
-sha256sums=('00b11a1a339dd6c2d9b7f0daab47ab17e10e29ca1b2a656058605e2b7210897f')
+url='https://github.com/google/ml_collections'
+license=('Apache-2.0')
+depends=('python' 'python-absl' 'python-yaml')
+makedepends=('python-build' 'python-flit-core' 'python-installer')
+checkdepends=('python-pytest')
+source=("${_name}-${pkgver}.tar.gz::https://github.com/google/ml_collections/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('b23acfae296c61911b1b6cd7cba8e284b69822aaec96ab651771cbccbfbc05e4')
 
 build() {
-    cd "${srcdir}/${_src_folder}"
-    python -m build --wheel --no-isolation
+  cd "${_name}-${pkgver}"
+  # Through the sdist, as upstream releases it: that leaves the unit tests out.
+  # Upstream asks for flit_core < 4; it builds with 4 as well.
+  python -m build --no-isolation --skip-dependency-check
+}
+
+check() {
+  cd "${_name}-${pkgver}"
+  # One at a time: they define the same absl flags
+  local t tests
+  mapfile -t tests < <(find ml_collections -name '*_test.py')
+  for t in "${tests[@]}"; do python -m pytest "$t"; done
 }
 
 package() {
-
-    cd "${srcdir}/${_src_folder}"
-    python -m installer --destdir="${pkgdir}" dist/*.whl
+  cd "${_name}-${pkgver}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
