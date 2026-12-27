@@ -11,7 +11,7 @@ pkgdesc="MiniPro GUI wrapper for MiniPro CLI"
 arch=("x86_64")
 url="https://github.com/Jartza/fireminipro"
 license=("MIT")
-depends=("qt6-base" "gcc-libs" "minipro")
+depends=("qt6-base" "libgcc" "libstdc++" "glibc" "minipro")
 makedepends=("cmake")
 provides=(${_pkgname})
 conflicts=(${_pkgname})
@@ -22,7 +22,7 @@ pkgver()
 {
   #cd "${srcdir}/${_pkgname}-${_pkgver}"
   cd "${srcdir}/${_pkgname}"
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare()
@@ -34,7 +34,7 @@ prepare()
 build()
 {
   #cd "${srcdir}/${_pkgname}-${_pkgver}"
-	cd "${srcdir}/${_pkgname}"
+  cd "${srcdir}/${_pkgname}"
   cmake -S . -B _build.out -DCMAKE_BUILD_TYPE=MinSizeRel
   cmake --build _build.out
 }
@@ -42,13 +42,13 @@ build()
 check()
 {
   #cd "${srcdir}/${_pkgname}-${_pkgver}"
-	cd "${srcdir}/${_pkgname}"
+  cd "${srcdir}/${_pkgname}"
 }
 
 package()
 {
-	cd "${srcdir}/${_pkgname}"
+  cd "${srcdir}/${_pkgname}"
   cmake --install _build.out --prefix "${pkgdir}"
-	install -D -m 0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-	install -D -m 0755 _build.out/${_pkgname} "${pkgdir}/usr/bin/${_pkgname}"
+  install -D -m 0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -D -m 0755 _build.out/${_pkgname} "${pkgdir}/usr/bin/${_pkgname}"
 }
