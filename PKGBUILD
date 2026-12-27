@@ -2,7 +2,7 @@
 
 _pkgname="annotator"
 pkgname="$_pkgname-git"
-pkgver=2.0.2.r0.gd490c41
+pkgver=2.0.3.r134.g8cb3cc1
 pkgrel=1
 pkgdesc="Image annotation for Elementary OS"
 url='https://github.com/phase1geo/Annotator'
@@ -18,8 +18,9 @@ depends=(
   'graphene'
   'gtk4'
   'hicolor-icon-theme'
+  'libarchive'
   'libgee'
-  'libportal-gtk4'
+  'libwebp'
   'libxml2'
   'pango'
 )
@@ -27,6 +28,7 @@ makedepends=(
   'git'
   'meson'
   'vala'
+  'webkitgtk-6.0'
 )
 
 provides=("$_pkgname")
@@ -49,5 +51,7 @@ build() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
-  ln -sf "com.github.phase1geo.annotator" "$pkgdir/usr/bin/annotator"
+
+  local _bin="io.github.phase1geo.annotator"
+  [ -f "$pkgdir/usr/bin/$_bin" ] && ln -sf "$_bin" "$pkgdir/usr/bin/annotator"
 }
