@@ -20,7 +20,7 @@ depends=(
     'itpp'
     'mbelib'
     'glibc'
-    'gcc-libs'
+    'libstdc++'
     'libogg'
     'libvorbis'
     'flac'
