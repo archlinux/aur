@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=txdbmaker
-_pkgver=1.9.0
+_pkgver=1.10.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -42,8 +42,8 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5cd2c8231a561e04d2238faf0eda5d47')
-b2sums=('2dbac781458078e24c3f9c3ff73eddc0274e5743b247e2d71ebbfcbc18d87c75ebcf72ab427959a7ced3a2995e7320751d6b1425b9cccbe0b3cf75f9ae187864')
+md5sums=('673e05884c826db960fac6653137d02a')
+b2sums=('43709de94d8d4a28031839805138e924fdc70f2bd7d31088ddfca988b0bc9702b028845696d852df4a73da8a15e15b4f54fcf80315b655c3eec005710551e0c8')
 
 prepare() {
   # These tests download from Ensembl and UCSC, which the build chroot cannot reach
