@@ -1,7 +1,7 @@
 # Maintainer:  mrxx <mrxx at cyberhome dot at>
 
 pkgname=beebeep-bin
-pkgver=6.0.1
+pkgver=6.0.2
 pkgrel=1
 pkgdesc="Secure LAN messenger and file sender (binary version)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL3')
 conflicts=('beebeep')
 depends=('qt6-multimedia' 'lsp-plugins-gst')
 source=("https://sourceforge.net/projects/beebeep/files/Linux/beebeep_$pkgver-1_amd64.deb")
-sha256sums=('c1a2143d39b1f5fa14060d5a77fca6ef08ffbcfa524fec679daca5fac1753183')
+sha256sums=('0135d65bbee26926d5ddd51678c112cd3a5c4f9386fe18b8ed75e459fd8351b5')
 
 prepare() {
     bsdtar xf data.tar.xz
