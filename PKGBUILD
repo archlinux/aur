@@ -1,7 +1,7 @@
 # Maintainer: kregonia <jiangchenglu2004@gmail.com>
 
 pkgname=babry-bin
-pkgver=0.8.2
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11"
 arch=('x86_64')
@@ -13,15 +13,15 @@ optdepends=('libnotify: desktop notifications'
             'libjxl: save screenshots in JXL format (cjxl)'
             'libjpeg-turbo: save screenshots in JPG format (cjpeg)'
             'imagemagick: fallback encoder for JXL and JPG saving'
-            'python: install and run the built-in OCR engines'
+            'python: install and run the built-in OCR and translation engines'
             'xdg-desktop-portal: file chooser for the graphical workbench'
-            'zenity: save-as dialog for pinned images and custom OCR names and commands'
+            'zenity: save-as dialog for pinned images and custom OCR/translation entries'
             'kdialog: save-as dialog for pinned images')
 provides=('babry')
 conflicts=('babry')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/babry-amd64-linux-v${pkgver}.tar.gz")
-sha256sums_x86_64=('0f037a5ed24507a88b5c3395f8ba6eb46af1a5ec440a4fdcc82c02fb247e3a3d')
+sha256sums_x86_64=('0487963ce62435bfca5175ab1b49dbaee020bec18856db44f760b57d7f1a74c8')
 
 package() {
     local dist="${srcdir}/babry-amd64-linux-v${pkgver}"
