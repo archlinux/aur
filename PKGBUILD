@@ -1,23 +1,16 @@
 # Maintainer: tytan652 <tytan652@tytanium.xyz>
 
 pkgname=obs-downstream-keyer
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc="Add a Downstream Keyer dock to OBS studio"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/downstream-keyer.1254/"
 license=("GPL-2.0-or-later")
-depends=("obs-studio>=30" "gcc-libs" "glibc" "qt6-base")
+depends=("obs-studio>=30" "glibc" "libstdc++" "qt6-base")
 makedepends=("cmake" "git" "vulkan-headers")
-source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=503b243f164df1ce6a9543f8f3cdc16f00afb79e")
+source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=b3d1a8b337b83dc9d543f77cbffff237c9b429d0")
 sha256sums=("SKIP")
-
-prepare() {
-  cd $pkgname
-
-  # Fix Qt GuiPrivate checks
-  git cherry-pick -n 183dd51dff410d3b90f3aecd457c3ea3a6d86b11
-}
 
 build() {
   cmake -B build -S $pkgname \

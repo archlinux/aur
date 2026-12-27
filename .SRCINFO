@@ -1,6 +1,6 @@
 pkgbase = obs-downstream-keyer
 	pkgdesc = Add a Downstream Keyer dock to OBS studio
-	pkgver = 0.4.4
+	pkgver = 0.4.5
 	pkgrel = 1
 	url = https://obsproject.com/forum/resources/downstream-keyer.1254/
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = obs-downstream-keyer
 	makedepends = git
 	makedepends = vulkan-headers
 	depends = obs-studio>=30
-	depends = gcc-libs
 	depends = glibc
+	depends = libstdc++
 	depends = qt6-base
-	source = obs-downstream-keyer::git+https://github.com/exeldro/obs-downstream-keyer#commit=503b243f164df1ce6a9543f8f3cdc16f00afb79e
+	source = obs-downstream-keyer::git+https://github.com/exeldro/obs-downstream-keyer#commit=b3d1a8b337b83dc9d543f77cbffff237c9b429d0
 	sha256sums = SKIP
 
 pkgname = obs-downstream-keyer
