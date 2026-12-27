@@ -1,10 +1,10 @@
-# Maintainer: Agil Mammadov <mammadovagil@tutamail.com>
+# Maintainer: Agil Mammadov <mammadovagil@proton.me>
 # Contributor: Filipe Nascimento <flipee at tuta dot io>
 
 pkgname=python-diagrams
 _name=${pkgname//python-}
-pkgver=0.25.1
-pkgrel=2
+pkgver=0.26.0
+pkgrel=1
 pkgdesc="Diagram as Code for prototyping cloud system architectures"
 arch=('any')
 url="https://diagrams.mingrammer.com"
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('python' 'python-graphviz' 'python-jinja')
 makedepends=('python-build' 'python-installer' 'python-hatchling' )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('87480ba0b2d26987a69f7d553aa0cb1cebf1406adc03fef7031bdfff026bfc51')
+sha256sums=('e7398ad9016aa2f25b27b9bea19b38b9b82935a11952729b631c2bcdd5016806')
 
 build() {
     cd $_name-$pkgver

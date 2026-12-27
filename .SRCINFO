@@ -1,7 +1,7 @@
 pkgbase = python-diagrams
 	pkgdesc = Diagram as Code for prototyping cloud system architectures
-	pkgver = 0.25.1
-	pkgrel = 2
+	pkgver = 0.26.0
+	pkgrel = 1
 	url = https://diagrams.mingrammer.com
 	arch = any
 	license = MIT
@@ -11,7 +11,7 @@ pkgbase = python-diagrams
 	depends = python
 	depends = python-graphviz
 	depends = python-jinja
-	source = https://files.pythonhosted.org/packages/source/d/diagrams/diagrams-0.25.1.tar.gz
-	sha256sums = 87480ba0b2d26987a69f7d553aa0cb1cebf1406adc03fef7031bdfff026bfc51
+	source = https://files.pythonhosted.org/packages/source/d/diagrams/diagrams-0.26.0.tar.gz
+	sha256sums = e7398ad9016aa2f25b27b9bea19b38b9b82935a11952729b631c2bcdd5016806
 
 pkgname = python-diagrams
