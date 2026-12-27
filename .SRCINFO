@@ -18,13 +18,14 @@ pkgbase = gcc49
 	makedepends = doxygen
 	makedepends = lib32-glibc>=2.20
 	makedepends = texinfo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = bash
 	depends = zlib
 	options = !emptydirs
 	options = !strip
 	options = !buildflags
+	options = !debug
 	options = !lto
 	source = https://gcc.gnu.org/pub/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.bz2
 	source = https://gcc.gnu.org/pub/gcc/infrastructure/isl-0.12.2.tar.bz2
