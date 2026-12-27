@@ -7,7 +7,7 @@ pkgname=(sourcemod-dev-scripting sourcemod-dev sourcemod-dev-src)
 # SourceMod's development builds: the tags of master's builds (1.13, released by upstream as
 # prereleases), <version>.<build>, the build being the number of commits, which SourceMod's
 # versioning counts with git
-pkgver=1.13.0.7524
+pkgver=1.13.0.7527
 pkgrel=1
 pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers (development builds)"
 arch=(x86_64 aarch64)
@@ -60,14 +60,12 @@ source=("git+https://github.com/alliedmodders/sourcemod.git#tag=$_tag"
   webternet-curl.patch
   sqlite-system.patch
   sourcepawn-zlib.patch
-  sourcepawn-source-date-epoch.patch
-  sourcepawn-jitdump-timestamp.patch
   zydis-amalgamate-paths.patch
   geoip-libmaxminddb.patch
   sourcemod-plugins-relative-path.patch
   source-sdk.txt
   spcomp.sh)
-sha512sums=('1f733d0e4cbd56ead33dbd49901d30c1a986c50325f4366d29c400ee0aad0e281f15360eac630fd071dae75bd8938c746dfccd0e7d35cf5cf80505c21ca41be4'
+sha512sums=('60ccb87cd381b60339ebcc7a5c318cee0bceac4e9ab00ee41ba4b6a0b750f5a93b1189f5e69439c604254dccffd3861dc7e735a8ac4cfe6b360795b0b61bbb2c'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -82,17 +80,15 @@ sha512sums=('1f733d0e4cbd56ead33dbd49901d30c1a986c50325f4366d29c400ee0aad0e281f1
   '561d8768979ad1af37a8988d63115d91be9098171030c8c97089d774fe8212aad2a80932708a2ac3161d5da5edbc710abf917a4cedd861e9b6b09a4e89f2cd27'
   '45453da3489806c4acedcff7876fad632a9e8d9390c21f75c4386f2019f3d7598e04b620b57cec6ccd82623394b36ee5481f41122b6c7deac22a64bad1698f79'
   'a49ff7ba32ea2a09e7cb40f070a142ce338512a011056da563fd9b0c49352182c188b0958ba4845226ebabee7b6c149ebb44af7ce4a8f5bf9b4831f007cb805e'
-  'd7ca5023390980795581a58e76caf5f5fc1b8ce57cb9d91fe99ff15a5487d61f24782deb011680c904da865e681349f3bb4f7cc1f20914a83e5341135786ed0f'
+  'c23ba430f203cb9b8432cdabb167156037ebaed969f65962214def28f6a871bf39e4640132589f14cfd51b985b5b0082714fc9476aefc3af2c848e39d9440254'
   '0d099ef8459feb0ccb4df4bcc7a447ab22a8bc20dccfe7d41ab7bc01fec89955616ab5d223ec02b5490b45b67de12f6119000ec28e04d8bac9c70957f0115e0a'
   'ec7b87123e13badefd397af96f9d5827473b5ce9b879ad5b58d4e6073efe7ea9875bcb845c0b367dc802ab871552af6636b50ad29c7a365783929f43a5701ee9'
-  'dbd37e95a9e553e1fed22651222e9efb53fc2b5b6652f7f11dcf04a5a0bd489427caecacf1aa940a75693832d9e2c1b97c16cbf76ad9f5705247ca6f142850bd'
-  '5bdadff7eaa28ec3735118e3574b959519fe6ad49c3028555c5711e2939d1beaddd398bb24ce286bd980ad60c82850bc843c8ae8b9e4a3f1aa29c6f7cf5a90c4'
   '54c1386ffdc6c6efdbedccdaddffedc78e3e7c31f7b4de7cec0561a28f5364123cb776216efc39cadec5292488d06a8a49ed9d65ed244f4b1d724215ca8283ab'
   '084afa36685393c0806165c8c897553c0df876e6aaa86d28020064f40f3cc25d0ad69163d3abe183c898df6fc92f5ff4685969bb7a9cdf477efbb4b8eb986cda'
   'f4e07de3fcc806cfa3387f32132c3db99a2b51681c3c8d0987e5daaa881ceb459b67d9d549ddec691f41f0cda14168fc65ae468fec72c15fb38c0323c1ba654e'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3'
   '3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2')
-b2sums=('67f4ac2c2d99064df89721fcc21a80cfbb74cf93be9f4979a9f99c09b700a83c1c9e97647ebd96c37e031cf8cf263689c11d5033a51b937f768c05da709b81c6'
+b2sums=('b6940a58fa52f83efcc256ad4fb3c6a9adca05c7c690085db511c9da4179b403c044b4ffab00c5535ab8108ad8bbc1bf0e3b12eab49abe1565826de8e281b388'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -107,11 +103,9 @@ b2sums=('67f4ac2c2d99064df89721fcc21a80cfbb74cf93be9f4979a9f99c09b700a83c1c9e976
   'de313dca87e5753b3a673587798d47c1259297cf9d22e5951a0e41f8b1055b2d806f36352f1b1228410c2a981e34e1c515fac1d0c41bf892e4ceb0221ff7a1c4'
   '681e09df711c79ed4e1cde460afdb15c089c1a784e3fe2fe8b3475ada4a48105924c2c23c9a03165f8f59f39a2b2d4707dece21919bc907df7e257df16092c3f'
   'a8dccd0a2a9e7e594e4e1ddc027da5fb562e64ebca857e34ef603c873f79feb5e69da744b90770edd4624a1d8fb37b95ab4570d9a135b335fd0a1f7b48654ca0'
-  '2cfa05ea615d500b5974456e6392fcaf85fa1860cd5d2b61c569e416419ac5afcb293a5175d3cdd6471fa392a6102f1879bc155ae2b3594c05bd5dbe28484b93'
+  '58b66a87f0233c84ddbadce22e7f1b26ca873094765d0cb683b07debdfcbb6377af10e86c20dabffcd04dc09ff971334df55e190d0941471880c4c3d45d43b4a'
   '5b706c6b3f4157bc817c95ab499f0d1f980c2b7d04a3057d502d86a6f1abe90c961f2a6335f102e68bc6edfe4bb4d25aae8bbe5edbf942c8dd36d83e0357084b'
   'f19c6c50dc6567bb97cd18e2fb837fa7b17183de8a96bc44f000973ba79a8b52a2f11d8313c802cb8b7cf667edda594cbbb92ef9aa9915b85693fac06ebddffe'
-  '2bdd4ad7f2888971c76ccfff3293acc8669be619014096c7430827807f3dd04c9d8610c4edb91a8c7c6da0afaf21fc39b503cb29ddefbe88b726120ae56ada1f'
-  '0dea4ce7355bcb962727eb1664769d3ce8ab3913f00f0ec817d1f296c927faee93e833da35d7e3c1d96cbbcaa0431a03c3d79512f74f9a78231c82fbcc016a43'
   'e8f46cfa4744c5ea62c28369a7c81a9027a389dbb6573495279b084ff99b6a39d114097788278c2be84237da7b7986c310bd6a6069fe3896cb234784181bcf68'
   '6a7a7c578f22af05c0a6617a621c36add3f6f287f73d64d127dc91952acf5a1c71c619b3513fdb8ab4bb5767c57dee81fbbcd616f4f6c9163189f9d6002f8fad'
   '3def001a5b6179d944bf8057f8ca83b6f3d888a00f9b9e121f60df8be06e3cb2bd4422c7039c0c452c8cf11323336173f986ee2fa2f4ab8953c69b5d3673fa62'
@@ -180,7 +174,7 @@ prepare() {
   # upstream: none, the system's PCRE2 instead of a bundled PCRE 1
   patch -Np1 -i "$srcdir/regex-pcre2.patch"
   # The webternet extension, which the updater downloads with, with the system's libcurl, linked
-  # dynamically, instead of a static curl 7.86 without TLS; the update server over HTTPS
+  # dynamically, instead of a static curl 7.86 with a static OpenSSL; the update server over HTTPS
   # upstream: none, the system's library instead of a bundled one
   patch -Np1 -i "$srcdir/webternet-curl.patch"
   # The SQLite extension with the system's SQLite 3, linked dynamically, instead of the bundled
@@ -189,17 +183,6 @@ prepare() {
   patch -Np1 -i "$srcdir/sqlite-system.patch"
   # upstream: none, the system's library instead of a bundled one
   patch -Np1 -i "$srcdir/sourcepawn-zlib.patch"
-  # spcomp's __DATE__ and __TIME__, which every plugin has in its version info (core.inc), from
-  # SOURCE_DATE_EPOCH in UTC if it's set, so that plugins build reproducibly
-  # (https://github.com/alliedmodders/sourcepawn/pull/1204, merged as
-  # alliedmodders/sourcepawn@36252599: drop this once SourceMod's sourcepawn submodule has it)
-  # upstream: pending alliedmodders/sourcepawn#1204
-  patch -Np1 -i "$srcdir/sourcepawn-source-date-epoch.patch"
-  # The perf jitdump support, which is built on all Linux targets now, with x86's timestamp counter
-  # only on x86: aarch64 doesn't build otherwise (https://github.com/alliedmodders/sourcepawn/pull/1205,
-  # merged as alliedmodders/sourcepawn@0e3f7dbc: drop this once SourceMod's sourcepawn submodule has it)
-  # upstream: pending alliedmodders/sourcepawn#1205
-  patch -Np1 -i "$srcdir/sourcepawn-jitdump-timestamp.patch"
   # The GeoIP extension with the system's libmaxminddb, linked dynamically, instead of the bundled
   # 1.5.2
   # upstream: none, the system's library instead of a bundled one

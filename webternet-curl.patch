@@ -7,14 +7,14 @@ index 4b3a3434c..057d292c5 100644
    ]
  else:
 -  SM.libcurl = builder.Build('third_party/AMBuilder.libcurl', { 'SM': SM })
-+  # On Linux, the system's libcurl, with its TLS support; elsewhere the bundled one, which has none
++  # On Linux, the system's libcurl; elsewhere the bundled one
 +  if not any(cxx.target.platform == 'linux' for cxx in builder.targets):
 +    SM.libcurl = builder.Build('third_party/AMBuilder.libcurl', { 'SM': SM })
  
    BuildScripts = [
      'loader/AMBuilder',
 diff --git a/configs/core.cfg b/configs/core.cfg
-index b86dc76..ed56918 100644
+index 465ef29ac..0d7128d8d 100644
 --- a/configs/core.cfg
 +++ b/configs/core.cfg
 @@ -89,9 +89,8 @@
@@ -29,10 +29,13 @@ index b86dc76..ed56918 100644
  	/**
  	 * Whether to show debug spew.  
 diff --git a/extensions/curl/AMBuilder b/extensions/curl/AMBuilder
-index 7f2a9445a..8851254d6 100644
+index 7f852a5bd..9252f4adc 100644
 --- a/extensions/curl/AMBuilder
 +++ b/extensions/curl/AMBuilder
-@@ -3,18 +3,23 @@ import os
+@@ -1,36 +1,25 @@
+ # vim: set sts=2 ts=8 sw=2 tw=99 et ft=python : 
+ import os
+-import subprocess
  
  for cxx in builder.targets:
    binary = SM.ExtLibrary(builder, cxx, 'webternet.ext')
@@ -54,17 +57,32 @@ index 7f2a9445a..8851254d6 100644
      binary.compiler.cxxflags += ['/GR-']
 -  binary.compiler.postlink += [SM.libcurl[binary.compiler.target.arch].binary]
    if binary.compiler.target.platform == 'linux':
--    binary.compiler.postlink += ['-lrt', '-lpthread']
+-    static_libs = subprocess.check_output(
+-      ['pkg-config', '--libs', '--static', 'libcrypto'],
+-      universal_newlines=True).split()
+-    static_libs = [lib for lib in static_libs if lib not in
+-                   ('-lssl', '-lcrypto', '-lz', '-ldl', '-lpthread', '-pthread')]
+-    binary.compiler.postlink += [
+-      '-Wl,-Bstatic',
+-      '-lssl',
+-      '-lcrypto',
+-    ] + static_libs + [
+-      '-Wl,-Bdynamic',
+-      '-lrt',
+-      '-ldl',
+-      '-lpthread',
+-      '-lz',
+-    ]
 -  elif binary.compiler.target.platform == 'windows':
 +    binary.compiler.postlink += ['-lcurl', '-lrt', '-lpthread']
 +  else:
 +    binary.compiler.postlink += [SM.libcurl[binary.compiler.target.arch].binary]
 +  if binary.compiler.target.platform == 'windows':
-     binary.compiler.postlink += ['ws2_32.lib']
- 
-   binary.sources += [
+     binary.compiler.postlink += [
+       'crypt32.lib',
+       'secur32.lib',
 diff --git a/extensions/updater/extension.cpp b/extensions/updater/extension.cpp
-index 3fd5f26..d963184 100644
+index 3fd5f2616..d963184fe 100644
 --- a/extensions/updater/extension.cpp
 +++ b/extensions/updater/extension.cpp
 @@ -39,7 +39,7 @@

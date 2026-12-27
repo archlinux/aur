@@ -54,16 +54,6 @@ SPDX-FileCopyrightText = "AlliedModders LLC"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
-path = "sourcepawn-source-date-epoch.patch"
-SPDX-FileCopyrightText = ["ITB CompuPhase", "AlliedModders LLC"]
-SPDX-License-Identifier = "BSD-3-Clause"
-
-[[annotations]]
-path = "sourcepawn-jitdump-timestamp.patch"
-SPDX-FileCopyrightText = "AlliedModders LLC"
-SPDX-License-Identifier = "BSD-3-Clause"
-
-[[annotations]]
 path = "zydis-amalgamate-paths.patch"
 SPDX-FileCopyrightText = ["Florian Bernd", "Joel Höner"]
 SPDX-License-Identifier = "MIT"
