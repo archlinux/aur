@@ -3,8 +3,8 @@
 
 pkgname=go-musicfox-bin
 _pkgname=go-musicfox
-pkgver=5.3.1
-pkgrel=2
+pkgver=5.5.0
+pkgrel=1
 pkgdesc='Command-line Netease Cloud Music written in Go. (Precompiled version)'
 url='https://github.com/go-musicfox/go-musicfox'
 license=('GPL-3.0-or-later')
@@ -18,9 +18,9 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.zip")
 source_armv7h=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm.zip")
 
-sha256sums_x86_64=('f931d738774681885992849f8bbd07bf6f68671c28d3818c9743be18a6d6e54c')
-sha256sums_aarch64=('c3091e64f40ddad8d194eedafca2b57eae67f788a7a50c3181d1a0bbd9d63cb4')
-sha256sums_armv7h=('dd4d3a17d3ac1e0d4d87c0e2a5c1747b480f59fd1775d0b5f72ce7618f3ad4ac')
+sha256sums_x86_64=('04d24b45aba5bf2944f016827b9cd29e52f5ad1ff03a3d8e9c47402de6d00c19')
+sha256sums_aarch64=('6e6b701a17f8ad490cdc336bf928437c79fdf312fc23bb7846cdffc306b16a4b')
+sha256sums_armv7h=('2569977ea268199e42382c5691fa43cae695144130c4421ab526cfc861b5a94f07b')
 
 declare -A _archmap=(
   ['x86_64']='amd64'
