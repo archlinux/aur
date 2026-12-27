@@ -1,7 +1,7 @@
 pkgbase = libceed-cuda
 	pkgdesc = Code for Efficient Extensible Discretizations (with CUDA)
-	pkgver = 1.1.0
-	pkgrel = 2
+	pkgver = 1.1.2
+	pkgrel = 1
 	url = https://github.com/CEED/libCEED
 	arch = x86_64
 	license = BSD-2-Clause
@@ -13,10 +13,11 @@ pkgbase = libceed-cuda
 	depends = libxsmm
 	depends = cuda
 	depends = magma-cuda
-	provides = libceed=1.1.0
+	depends = cutlass-headers
+	provides = libceed=1.1.2
 	provides = libceed.so
 	conflicts = libceed
-	source = libCEED-1.1.0.tar.gz::https://github.com/CEED/libCEED/archive/refs/tags/v1.1.0.tar.gz
-	sha256sums = d38f14d01344ce4e4a0d61aa18d6ca73492e4c25c19624b40155667a16fee080
+	source = libCEED-1.1.2.tar.gz::https://github.com/CEED/libCEED/archive/refs/tags/v1.1.2.tar.gz
+	sha256sums = 2f749e03f8a5cff04585a5d7a387628b138db63d7991736c9078069b6676cfeb
 
 pkgname = libceed-cuda
