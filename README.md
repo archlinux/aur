@@ -163,7 +163,9 @@ azur-promilia --nofade restore           # 从备份还原
 
 ## 4K 下鼠标光标太小
 
-Wine 的 X11 光标由 libXcursor 加载，读取 `XCURSOR_SIZE`。用启动参数放大：
+Wine 的 X11 光标由 libXcursor 加载，优先读 X 资源 `Xcursor.size`
+（Xwayland 里由 KDE 按「光标大小×缩放」推导）。启动器会同时设置
+`XCURSOR_SIZE` 环境变量并用 `xrdb -merge` 覆盖 X 资源。用启动参数放大：
 
 ```bash
 azur-promilia --cursor-size 48     # 4K 下常用 48～64

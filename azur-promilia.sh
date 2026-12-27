@@ -79,8 +79,15 @@ setup_env() {
     # 帧率监控默认关闭；设置 AZUR_DXVK_HUD 才启用
     [ -n "${AZUR_DXVK_HUD:-}" ] && export DXVK_HUD="$AZUR_DXVK_HUD"
 
-    # 4K 下 Wine 的 X11 光标偏小：AZUR_CURSOR_SIZE=48 可放大（libXcursor 读取）
-    [ -n "${AZUR_CURSOR_SIZE:-}" ] && export XCURSOR_SIZE="$AZUR_CURSOR_SIZE"
+    # 4K 下 Wine 的 X11 光标偏小。
+    # 注意：libXcursor 优先读 X 资源 Xcursor.size（Xwayland 里由 KDE 按“光标大小×缩放”推导），
+    # 只设 XCURSOR_SIZE 环境变量不够，必须同时写 X 资源。
+    if [ -n "${AZUR_CURSOR_SIZE:-}" ]; then
+        export XCURSOR_SIZE="$AZUR_CURSOR_SIZE"
+        if command -v xrdb >/dev/null 2>&1; then
+            printf 'Xcursor.size: %s\n' "$AZUR_CURSOR_SIZE" | xrdb -merge 2>/dev/null || true
+        fi
+    fi
 
     RUN=()
     if [ "${AZUR_MANGOHUD:-0}" = "1" ]; then
