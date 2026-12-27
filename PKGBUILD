@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.7
+pkgver=3.2.9
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -79,7 +79,7 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('4712d542b505da81b1f824cc5822a60569972e4c13ed2256abab96214874d346')
+sha256sums=('b195bf0f927e8b398f58b2486c10306dd81fac94b5931bbcb9c251ddbd63eb69')
 
 prepare() {
     cd "$pkgname"
