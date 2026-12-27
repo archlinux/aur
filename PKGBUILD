@@ -1,5 +1,5 @@
 pkgname=nm-sidebar
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='GTK4/libadwaita NetworkManager sidebar for Wayland desktops'
 arch=('x86_64')
@@ -19,13 +19,14 @@ depends=(
   'polkit'
   'dbus'
 )
+optdepends=('systemd: optional sidebar user service')
 makedepends=(
   'meson'
   'ninja'
   'pkgconf'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6b66108cdf2ba89e5275d716b98eaa6bab50e05ec6df36613fa56b866398d64e')
+sha256sums=('f9139e944f3a01b133e25e797210f7d7d8346273976ae57e968828770b84fbd5')
 
 _github_repo='Relz/network-manager-sidebar'
 _source_name="${_github_repo##*/}-$pkgver"
@@ -40,6 +41,7 @@ build() {
     --prefix=/usr \
     --libdir=lib \
     --libexecdir=libexec \
+    -Dsystemd=enabled \
     --buildtype=plain
   meson compile -C "$build_dir"
 }
