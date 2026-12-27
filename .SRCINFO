@@ -1,6 +1,6 @@
 pkgbase = wayland-scroll-factor
 	pkgdesc = Touchpad scroll and gesture tuning for Wayland (GNOME)
-	pkgver = 1.0.6
+	pkgver = 1.0.7
 	pkgrel = 1
 	url = https://github.com/daniel-g-carrasco/wayland-scroll-factor
 	install = wayland-scroll-factor.install
@@ -16,7 +16,7 @@ pkgbase = wayland-scroll-factor
 	depends = python-gobject
 	optdepends = libinput-tools: for wsf doctor diagnostics
 	options = !debug
-	source = wayland-scroll-factor-1.0.6.tar.gz::https://github.com/daniel-g-carrasco/wayland-scroll-factor/archive/refs/tags/v1.0.6.tar.gz
-	sha256sums = 4e79fcd047baac4c2b0d7f26ad264ff8f8478add553adc340748c4797caaac6a
+	source = wayland-scroll-factor-1.0.7.tar.gz::https://github.com/daniel-g-carrasco/wayland-scroll-factor/archive/refs/tags/v1.0.7.tar.gz
+	sha256sums = 612fc597bd3a703576fbd43db290b3b26df4e22fde40b39f5ea4563b12da9f93
 
 pkgname = wayland-scroll-factor
