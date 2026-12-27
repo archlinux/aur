@@ -1,0 +1,17 @@
+pkgbase = flashburn
+	pkgdesc = Terminal wizard for writing disk images to USB sticks and SD cards
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/enemyrpg/flashburn
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	optdepends = sudo: become root from inside the wizard when the drive needs it
+	optdepends = opendoas: alternative way to become root
+	options = !lto
+	source = flashburn-0.1.0.tar.gz::https://github.com/enemyrpg/flashburn/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 362b4b3d17629734f4580eaf80a2da56d92641b41fced68790dd1a604f6467ac
+
+pkgname = flashburn
