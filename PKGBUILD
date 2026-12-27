@@ -8,7 +8,7 @@
 # by hand.
 pkgname=sharkfin-keyboard-bin
 _pkgname=sharkfin
-pkgver=0.13.7
+pkgver=0.13.8
 pkgrel=1
 pkgdesc='Configurator for Attack Shark and other ROYUAN keyboards'
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('sharkfin-keyboard' 'sharkfin')
 # is what keeps namcap quiet; !strip would trade one warning for another.
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb")
-b2sums_x86_64=('ceebc05b66d0d5fef05a3db4c0026a11113cdf35b0591bfaa455b907f03cf5635a20ca5e54c0e2af31505580a60234455dbc5f7ca413e0278777611f62f1c4d5')
+b2sums_x86_64=('8866047e1eff77a63e28f6c911abb85038ea7d0fb3042293255767ef3ccedd4e5de637d330fff9d7ad5b55d1b4d468233da7ee073300fe1ec3697adc178b953f')
 
 package() {
   bsdtar -O -xf "${_pkgname}_${pkgver}_amd64.deb" data.tar.gz \
