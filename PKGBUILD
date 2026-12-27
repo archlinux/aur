@@ -11,7 +11,7 @@
 pkgname=lilypond-devel
 _pkgname=lilypond
 pkgver=2.27.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Lilypond music engraving program (development release)"
 arch=('x86_64')
 url="https://lilypond.org"

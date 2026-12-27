@@ -1,7 +1,7 @@
 pkgbase = lilypond-devel
 	pkgdesc = Lilypond music engraving program (development release)
 	pkgver = 2.27.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://lilypond.org
 	arch = x86_64
 	groups = pro-audio
