@@ -1,8 +1,8 @@
 #!/bin/bash
 # 蓝色星原：旅谣 —— Linux 启动器
 # 模式：
-#   azur-promilia                常规启动（登录态已由登录器保持时用这个）
-#   azur-promilia --bridge       桥接登录模式（登录失效时用，登录面板显示在 Linux 原生窗口）
+#   azur-promilia                启动游戏本体（默认 gamescope + 光标缩放 1080）
+#   azur-promilia --bridge       桥接登录入口：首次安装（打开官方启动器）与 SDK 登录
 #   azur-promilia --install [包] 首次安装：运行官方启动器安装包并检查安装结果
 #   azur-promilia --status       查看安装状态与下一步该做什么（--check 同义）
 #   azur-promilia --restore      把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
@@ -87,6 +87,9 @@ setup_env() {
     # 命令行显式指定的值优先于配置文件
     [ -n "${_CLI_CURSOR:-}" ] && AZUR_CURSOR_SCALE="$_CLI_CURSOR"
 
+    # 光标缩放默认开启（4K 下 1080 基准）；设成 0 或空可关闭
+    [ -z "${AZUR_CURSOR_SCALE+x}" ] && AZUR_CURSOR_SCALE=1080
+
     # 帧率监控默认关闭；设置 AZUR_DXVK_HUD 才启用
     [ -n "${AZUR_DXVK_HUD:-}" ] && export DXVK_HUD="$AZUR_DXVK_HUD"
 
@@ -97,8 +100,10 @@ setup_env() {
     # 对游戏无效。唯一可行的放大方式是用 gamescope 包一层，--cursor-scale-height 按输出高度
     # 线性放大光标（AZUR_CURSOR_SCALE=1080 表示 4K 输出下按 1080p 基准缩放，光标约 ×2）。
     # 默认用「分离模式」：官方启动器在 gamescope 外，只有游戏本体在里面（防止启动器也被套住）。
-    if [ -n "${AZUR_CURSOR_SCALE:-}" ]; then
-        have gamescope || die "AZUR_CURSOR_SCALE 需要安装 gamescope"
+    if [ -n "${AZUR_CURSOR_SCALE:-}" ] && [ "$AZUR_CURSOR_SCALE" != "0" ]; then
+        if ! have gamescope; then
+            echo "提示：未安装 gamescope，跳过光标缩放（可选装 gamescope，或设 AZUR_CURSOR_SCALE=0 关闭提示）" >&2
+        else
         local res
         res="$(xrandr --current 2>/dev/null | awk '/\*/ {print $1; exit}')"
         res="${res:-3840x2160}"
@@ -110,6 +115,7 @@ setup_env() {
         # 兼容旧行为：AZUR_GAMESCOPE_WHOLE=1 时整条链路（含启动器）都放进 gamescope
         if [ "${AZUR_GAMESCOPE_WHOLE:-0}" = "1" ]; then
             RUN=("${GS[@]}")
+        fi
         fi
     fi
 
@@ -176,7 +182,7 @@ guide_no_launcher() {
      $OFFICIAL_URL
   2. 运行：azur-promilia --install <下载好的安装包.exe>
      安装位置请填 $WIN_INSTALL_DIR
-  3. 装好后运行 azur-promilia，在启动器里下载游戏本体。
+  3. 装好后运行 azur-promilia --bridge 打开官方启动器，下载游戏本体。
 
 把安装包放在 ~/Downloads 或当前目录时，可以直接运行 azur-promilia --install，
 脚本会自动找出来；找到多个会用列表让你指定。
@@ -186,11 +192,12 @@ EOF
 
 guide_no_game() {
     cat >&2 <<EOF
-官方启动器已经装好，但游戏本体还没下载完。
+游戏本体还没下载完。
 
-  在启动器里把「安装位置」设为 $WIN_INSTALL_DIR
-  （对应 $INSTALL_DIR），本体和资源会下载到 AzurPromilia_Game。
-  下载完成后运行 azur-promilia --status 确认，再开始游戏。
+  运行 azur-promilia --bridge 打开官方启动器（首次安装入口），
+  把「安装位置」设为 $WIN_INSTALL_DIR（对应 $INSTALL_DIR），
+  本体和资源会下载到 AzurPromilia_Game。
+  下载完成后运行 azur-promilia --status 确认，再用 azur-promilia 启动游戏。
 EOF
     notify "游戏本体未安装" "在官方启动器里把安装位置设为 Y:\\AzurPromilia 并下载本体。"
 }
@@ -234,9 +241,9 @@ install_launcher() {
     [ -n "$launcher" ] || die "安装结束后没找到 launcher.exe，请确认安装时选了 $WIN_INSTALL_DIR"
     echo
     echo "官方启动器已安装：$launcher"
-    echo "下一步：运行 azur-promilia，在启动器里把游戏安装位置设为 $WIN_INSTALL_DIR 并下载本体。"
+    echo "下一步：运行 azur-promilia --bridge 打开官方启动器，把游戏安装位置设为 $WIN_INSTALL_DIR 并下载本体。"
     guide_nofade
-    notify "启动器安装完成" "运行 azur-promilia 下载本体，安装位置选 Y:\\AzurPromilia。"
+    notify "启动器安装完成" "运行 azur-promilia --bridge 打开启动器下载本体，安装位置选 Y:\\AzurPromilia。"
 }
 
 x11_client_count() {
@@ -378,36 +385,29 @@ start_game() {
     setup_env
     [ -x "$PROTON" ] || die "找不到 Proton：$PROTON（需安装 dwproton-bin）"
 
-    local launcher
-    launcher="$(find_launcher)"
-    if [ -z "$launcher" ]; then
-        guide_no_launcher
-        exit 3
-    fi
-
-    # 本体还没下完也允许进启动器：下载/更新本来就是启动器的活
+    # 默认路径只启动游戏本体，不拉起官方启动器。
+    # 登录态持久化在共享状态里，本体可直接启动；启动器只在 --bridge（首次安装/登录）出现。
     if ! game_ready; then
-        echo "提示：游戏本体尚未安装完，启动器里请把安装位置设为 $WIN_INSTALL_DIR。" >&2
-        notify "游戏本体未安装" "在启动器里把安装位置设为 Y:\\AzurPromilia 并下载本体。"
+        guide_no_game
+        exit 3
     fi
 
     x11_preflight
 
-    # 分离模式：启动器在 gamescope 外，游戏本体在 gamescope 内
     if [ "${#GS[@]}" -gt 0 ]; then
         start_split
         return
     fi
 
-    exec ${RUN[@]+"${RUN[@]}"} "$PROTON" run "$(win_path "$launcher")"
+    exec "$PROTON" run "$(win_path "$GAME_DIR/AzurPromilia.exe")" -start=azurpromilia_launcher
 }
 
 # 分离模式：只启动游戏本体，并把它单独放进 gamescope（官方启动器不参与，
 # 所以启动器不会被套进 gamescope）。登录态持久化在共享状态里，本体可直接启动。
-# 需要启动器（登录/更新/下载）时用不带 --cursor-scale 的普通启动。
+# 需要启动器（首次安装/登录）时用 --bridge 入口。
 start_split() {
     local win_game
-    game_ready || die "游戏本体未安装，先用 azur-promilia 打开启动器安装"
+    game_ready || die "游戏本体未安装，先运行 azur-promilia --bridge 做首次安装/登录"
     win_game="$(win_path "$GAME_DIR/AzurPromilia.exe")"
 
     echo "启动游戏本体（gamescope 内，光标缩放 ${AZUR_CURSOR_SCALE}）……"
@@ -432,9 +432,11 @@ bridge_login() {
         guide_no_launcher
         exit 3
     fi
+
+    # 首次安装入口：本体还没下好时，这里只开官方启动器（下载/更新由它负责）
     if ! game_ready; then
-        guide_no_game
-        exit 3
+        echo "游戏本体未安装，打开官方启动器（首次安装/下载）……"
+        exec "$PROTON" run "$(win_path "$launcher")"
     fi
 
     x11_preflight
@@ -453,22 +455,23 @@ usage() {
     cat <<EOF
 用法：azur-promilia [选项]
 
-  （无参数）      常规启动：用 dwproton 拉起官方登录器
+  （无参数）      启动游戏本体（默认套 gamescope + 光标缩放 1080）
   --install [包]  首次安装：运行官方启动器安装包（不带路径时自动在下载目录里找）
   --status        查看安装状态和下一步该做什么（--check 同义）
-  --bridge        桥接登录：登录面板显示在 Linux 原生窗口（登录失效时用）
+  --bridge        桥接登录入口：首次安装（打开官方启动器）与 SDK 登录都在这里
+                  游戏已装好时：登录面板显示在 Linux 原生窗口（登录失效时用）
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
-  --cursor-scale H 只启动游戏本体并用 gamescope 放大光标（按高度 H 基准，4K 下写 1080）
-                  启动器不参与、不会被套进 gamescope；登录/更新仍用不带此参数的启动
+  --cursor-scale H 覆盖光标缩放基准（默认 1080）
   --nofade        反虚化补丁：status | install --accept-risk | restore
                   （仅国服；资源随包分发，默认不应用）
 
 首次使用顺序：
   azur-promilia --install      # 装官方启动器
-  azur-promilia                # 进启动器下载游戏本体
+  azur-promilia --bridge       # 首次安装：打开启动器下载本体
   azur-promilia --status       # 确认本体 / SDK / 桥接就绪
-  azur-promilia --bridge       # 需要登录时，在原生窗口里登录
+  azur-promilia --bridge       # 登录失效时：桥接登录
+  azur-promilia                # 启动游戏本体（默认 gamescope + 光标 1080）
 
 环境变量：
   AZUR_GAME_ROOT    游戏根目录（默认 ~/Games/AzurPromilia）
@@ -478,6 +481,7 @@ usage() {
   AZUR_OFFICIAL_URL 官方下载页（默认国服官网）
   AZUR_NO_OPEN      设 1 时 --install 不自动打开浏览器
   AZUR_NOFADE_DIR   反虚化补丁目录（默认 ~/.local/share/azur-promilia/nofade）
+  AZUR_CURSOR_SCALE 光标缩放基准（默认 1080；设 0 关闭 gamescope）
   AZUR_DXVK_HUD     DXVK 覆盖层（默认关闭；如 fps,frametimes,version,gpuload）
   AZUR_MANGOHUD     设 1 用 MangoHud 替代 DXVK HUD
   AZUR_X11_MAX_CLIENTS   预检阈值（默认 240）
