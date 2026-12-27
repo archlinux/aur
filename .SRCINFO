@@ -1,6 +1,6 @@
 pkgbase = bay-browser-bin
 	pkgdesc = A fast browser with your tabs in a sidebar, on Chromium
-	pkgver = 1.1.3
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://baybrowser.in
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = bay-browser-bin
 	conflicts = bay-browser
 	options = !strip
 	options = !debug
-	source = https://github.com/krishkalaria12/bay/releases/download/linux-v1.1.3/bay-1.1.3-linux-x64.tar.xz
-	sha256sums = 88b269140e7d761952883434dd782b417a2956f54e2655ac69a3dd234543a914
+	source = https://github.com/krishkalaria12/bay/releases/download/linux-v1.2.0/bay-1.2.0-linux-x64.tar.xz
+	sha256sums = 2f56834cfe285bed0e2bc3d7f32110d39215e42c96cac481ac0b67e2e58e19e2
 
 pkgname = bay-browser-bin
