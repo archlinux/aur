@@ -1,6 +1,6 @@
 pkgbase = prikk-bin
 	pkgdesc = A version control system, prebuilt binary (checksum proves download integrity, not provenance)
-	pkgver = 0.70.0
+	pkgver = 0.71.0
 	pkgrel = 1
 	url = https://github.com/prikk-vcs/prikk
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = prikk-bin
 	license = Apache-2.0
 	provides = prikk
 	conflicts = prikk
-	source_x86_64 = https://github.com/prikk-vcs/prikk/releases/download/0.70.0/prikk-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bb7b2b7d326514aca81c17bc7df62f5c14f689c097733d102e0cffee4a513fbb
-	source_aarch64 = https://github.com/prikk-vcs/prikk/releases/download/0.70.0/prikk-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f607a79f8028d88d2c39a6af3a32a23721a6c9213c786e174174fd5dd123f480
+	source_x86_64 = https://github.com/prikk-vcs/prikk/releases/download/0.71.0/prikk-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = deefe1f034aedf553879473cf897fca02146c62d56cf020f7c706421b104cfcb
+	source_aarch64 = https://github.com/prikk-vcs/prikk/releases/download/0.71.0/prikk-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 36adea7e2b5732867c12c23682e0a9e2970367bb3f81a92131a8628925bc2d98
 
 pkgname = prikk-bin
