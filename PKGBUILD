@@ -6,33 +6,32 @@
 
 set -u
 pkgname='codeblocks-svn'
-pkgver=25.03.r13670
+pkgver=25.03.r14109
 pkgrel=1
 pkgdesc='An open source and cross-platform C/C++ IDE'
 arch=('i686' 'x86_64')
-url='http://www.codeblocks.org'
+url='https://www.codeblocks.org'
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'glib2' 'bash' 'gtk3' 'wxwidgets-gtk3' 'wxwidgets-common' 'zlib' 'bzip2' 'hicolor-icon-theme' 'hunspell' 'boost-libs')
+depends=('glibc' 'libgcc' 'libstdc++' 'glib2' 'bash' 'gtk3' 'wxwidgets-gtk3' 'wxwidgets-common' 'zlib' 'bzip2' 'hicolor-icon-theme' 'hunspell' 'boost-libs')
 depends+=('fontconfig' 'gdk-pixbuf2' 'cairo' 'at-spi2-core' 'harfbuzz' 'pango' 'libx11')
 makedepends=('boost' 'subversion' 'zip')
 provides=("codeblocks=${pkgver}")
 conflicts=('codeblocks' 'codeblocks-svn-noplugins')
 #install="${pkgname}.install"
-options=('!libtool')
+options=('!libtool' '!debug')
 source=('codeblocks-svn::svn://svn.code.sf.net/p/codeblocks/code/trunk')
 sha256sums=('SKIP')
 
 pkgver() {
-  set -u
+  local -; set -u
   cd 'codeblocks-svn'
   local _ver="$(sed -n -e 's:^.\+ version \(.\+\)$:\1:p' 'README')" # $() trim trailing newline
   local _rev="$(svnversion | tr -d '[A-z]')"
   printf '%s.r%s' "${_ver}" "${_rev}"
-  set +u
 }
 
 build() {
-  set -u
+  local -; set -u
   cd 'codeblocks-svn'
   if [ ! -s 'configure' ]; then # compatible with makepkg -e
     ./bootstrap
@@ -43,13 +42,11 @@ build() {
   fi
   local _nproc="$(nproc)"; _nproc=$((_nproc>8?8:_nproc))
   nice make -s -j"${_nproc}"
-  set +u
 }
 
 package() {
-  set -u
+  local -; set -u
   cd 'codeblocks-svn'
   make DESTDIR="${pkgdir}" install
-  set +u
 }
 set +u

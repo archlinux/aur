@@ -1,8 +1,8 @@
 pkgbase = codeblocks-svn
 	pkgdesc = An open source and cross-platform C/C++ IDE
-	pkgver = 25.03.r13670
+	pkgver = 25.03.r14109
 	pkgrel = 1
-	url = http://www.codeblocks.org
+	url = https://www.codeblocks.org
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-only
@@ -10,7 +10,8 @@ pkgbase = codeblocks-svn
 	makedepends = subversion
 	makedepends = zip
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = bash
 	depends = gtk3
@@ -28,10 +29,11 @@ pkgbase = codeblocks-svn
 	depends = harfbuzz
 	depends = pango
 	depends = libx11
-	provides = codeblocks=25.03.r13670
+	provides = codeblocks=25.03.r14109
 	conflicts = codeblocks
 	conflicts = codeblocks-svn-noplugins
 	options = !libtool
+	options = !debug
 	source = codeblocks-svn::svn://svn.code.sf.net/p/codeblocks/code/trunk
 	sha256sums = SKIP
 
