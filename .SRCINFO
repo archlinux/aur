@@ -1,0 +1,20 @@
+pkgbase = wadmaker-bin
+	pkgdesc = Command-line tools for making/extracting Half-Life textures and sprites
+	pkgver = 1.4.2
+	pkgrel = 1
+	url = https://github.com/pwitvoet/wadmaker
+	arch = x86_64
+	license = MIT
+	source = wadmaker-1.4.2.zip::https://github.com/pwitvoet/wadmaker/releases/download/1.4.2/WadMaker_1.4.2_linux64.zip
+	source = LICENSE::https://github.com/pwitvoet/wadmaker/raw/refs/tags/1.4.2/LICENSE
+	sha256sums = 138f62e7fb7bef89d60c3239f4774966dcb90042403b2c16b50324abc1b4c3c6
+	sha256sums = 204f73a8f368bd8d059edac1c54f21ec80e0498ecc38d92ee33fba7b2265c535
+
+pkgname = wadmaker-bin
+	provides = wadmaker-bin=1.4.2
+
+pkgname = spritemaker-bin
+	provides = spritemaker-bin=1.4.2
+
+pkgname = modeltexturemaker-bin
+	provides = modeltexturemaker-bin=1.4.2

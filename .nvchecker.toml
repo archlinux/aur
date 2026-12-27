@@ -1,0 +1,3 @@
+[wadmaker-bin]
+source = "git"
+git = "https://github.com/pwitvoet/wadmaker.git"
