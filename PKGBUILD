@@ -1,7 +1,7 @@
 # Maintainer: Mantas Mikulėnas <grawity@gmail.com>
 pkgname=mscompress
 pkgver=0.3
-pkgrel=2
+pkgrel=3
 pkgdesc='Microsoft "compress.exe/expand.exe" compatible (de)compressor'
 arch=("i686" "x86_64")
 url="http://martin.hinner.info/mscompress/"
@@ -13,8 +13,14 @@ source=("https://distfiles.gentoo.org/distfiles/52/mscompress-0.3.tar.bz2")
 sha1sums=('76fd76b08ca62b20cf4aacef78e5030a4b08c285')
 sha256sums=('cdc3bf66865da9700d5f52a06602dfe3f9a6510bc53b97342957b1d71f026b77')
 
+prepare() {
+	cd "$pkgname-$pkgver"
+	autoreconf -fi
+}
+
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
+	export CFLAGS="$CFLAGS -std=gnu89"
 	./configure --prefix=/usr --sysconfdir=/etc
 	make
 }
