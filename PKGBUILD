@@ -1,15 +1,16 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=tellusim-core-sdk-git
-pkgver=r34.7609040
+pkgver=r73.gb0c5efb
 pkgrel=1
 pkgdesc='Cross-platform C++ SDK for graphics, compute and simulation (git version)'
 arch=('x86_64')
 url='https://tellusim.com/'
-license=('LicenseRef-custom')
+license=('LicenseRef-Custom')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc'
+    'libstdc++')
 optdepends=(
     'java-runtime: for Java bindings'
     'python: for Python bindings')
@@ -21,7 +22,7 @@ makedepends=(
     'python')
 provides=('tellusim-core-sdk')
 conflicts=('tellusim-core-sdk')
-options=('!strip')
+options=('!debug' '!strip')
 source=('git+https://github.com/Tellusim/Tellusim_Core_SDK.git#branch=linux_x64'
         '010-tellesium-core-sdk-fix-build.patch')
 sha256sums=('SKIP'
@@ -34,8 +35,8 @@ prepare() {
 
 pkgver() {
     ( set -o pipefail
-        git -C Tellusim_Core_SDK describe --long --abbrev='7' 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//' ||
-        printf 'r%s.%s' "$(git -C Tellusim_Core_SDK rev-list --count HEAD)" "$(git -C Tellusim_Core_SDK rev-parse --short='7' HEAD)"
+        git -C Tellusim_Core_SDK describe --tags --long --abbrev='7' 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//' ||
+        printf 'r%s.g%s' "$(git -C Tellusim_Core_SDK rev-list --count HEAD)" "$(git -C Tellusim_Core_SDK rev-parse --short='7' HEAD)"
     )
 }
 
@@ -44,7 +45,7 @@ build() {
         '-DBUILD_SHARED_LIBS:BOOL=ON'
         '-DCMAKE_BUILD_TYPE:STRING=Release'
         '-DCMAKE_INSTALL_PREFIX:PATH=/usr'
-        '-Wno-dev')
+        '-Wno-author')
     
     export CC='clang'
     export CXX='clang++'

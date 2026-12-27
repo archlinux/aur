@@ -1,21 +1,23 @@
 pkgbase = tellusim-core-sdk-git
 	pkgdesc = Cross-platform C++ SDK for graphics, compute and simulation (git version)
-	pkgver = r34.7609040
+	pkgver = r73.gb0c5efb
 	pkgrel = 1
 	url = https://tellusim.com/
 	arch = x86_64
-	license = LicenseRef-custom
+	license = LicenseRef-Custom
 	makedepends = clang
 	makedepends = cmake
 	makedepends = git
 	makedepends = java-environment
 	makedepends = python
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	optdepends = java-runtime: for Java bindings
 	optdepends = python: for Python bindings
 	provides = tellusim-core-sdk
 	conflicts = tellusim-core-sdk
+	options = !debug
 	options = !strip
 	source = git+https://github.com/Tellusim/Tellusim_Core_SDK.git#branch=linux_x64
 	source = 010-tellesium-core-sdk-fix-build.patch
