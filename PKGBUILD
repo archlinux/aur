@@ -2,7 +2,7 @@
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=mactahoe-gtk-theme-fixed-git
 _name=mactahoe-gtk-theme
-pkgver=2026.09.10.r7.g1e45e19.f31.78ae454
+pkgver=2026.09.10.r7.g1e45e19.f36.d1f5c0d
 pkgrel=1
 pkgdesc='MacTahoe GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)'
 arch=('any')
@@ -95,16 +95,72 @@ prepare() {
   done
 }
 
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
+  fi
+  read -r -a words <<< "${answer//,/ }"
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
+      return 1
+    fi
+  done
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
 package() {
   cd "${_name}"
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
 
   install -d "${pkgdir}/usr/share/themes"
-  # solid, every accent, alt (macOS-style) window buttons, GNOME Shell theme with a smaller font,
-  # rounded maximized windows
+  local list colors accents tweaks args=() tweak
+  list=$(_pick "${theme_colors:-}" 'MacTahoe colors' 'standard' \
+    standard nord) || return 1
+  mapfile -t colors <<< "$list"
+  [[ -n $list ]] || { error 'MacTahoe: choose at least one of the colors'; return 1; }
+  list=$(_pick "${theme_accents:-}" 'MacTahoe accents' 'all' \
+    default blue purple pink red orange yellow green grey) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'MacTahoe: choose at least one of the accents'; return 1; }
+  list=$(_pick "${theme_tweaks:-}" 'MacTahoe tweaks (solid: no transparency)' 'solid' \
+    solid darker blur) || return 1
+  mapfile -t tweaks <<< "$list"
+  [[ -n $list ]] || tweaks=()
+  local opacity=normal
+  for tweak in "${tweaks[@]}"; do
+    case $tweak in
+      solid) opacity=solid ;;
+      darker) args+=(--darkercolor) ;;
+      blur) args+=(--blur) ;;
+    esac
+  done
+  # alt (macOS-style) window buttons, GNOME Shell theme with a smaller font, rounded maximized windows
   # TERM: install.sh draws a spinner with setterm/tput, which fail without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -o solid -t all -a alt --shell -smallerfont --roundedmaxwindow \
-    -d "${pkgdir}/usr/share/themes"
+  local value
+  for value in "${accents[@]}"; do args+=(-t "$value"); done
+  for value in "${colors[@]}"; do args+=(-s "$value"); done
+  TERM=${TERM:-dumb} ./install.sh -o "$opacity" -a alt "${args[@]}" \
+    --shell -smallerfont --roundedmaxwindow -d "${pkgdir}/usr/share/themes"
 
   # Firefox theme: tweaks.sh -f needs only these; each user installs it with mactahoe-firefox-theme
   local share="${pkgdir}/usr/share/${_name}"
