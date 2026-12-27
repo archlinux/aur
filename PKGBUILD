@@ -1,8 +1,8 @@
 # Maintainer: Neal Peng <vimlinux@proton.me>
 
 pkgname=magnifico-bin
-pkgver=1.0.7
-pkgrel=3
+pkgver=1.0.8
+pkgrel=1
 pkgdesc='Native GNOME disk cleaner built with Rust, GTK 4 and libadwaita (prebuilt RPM)'
 arch=('x86_64')
 url='https://github.com/wfpaisa/Magnifico'
@@ -31,7 +31,7 @@ _release="https://github.com/wfpaisa/Magnifico/releases/download/v${pkgver}"
 source_x86_64=(
     "${_release}/magnifico-${pkgver}-1.x86_64.rpm"
 )
-sha256sums_x86_64=('660a2461c28b16de3f4aa5ec5d058cf1071b82e83a42e8e18cfc0b09f916bdd3')
+sha256sums_x86_64=('f9d33bbf581cd84cf4e7fec80c80bb6ee7062f95c6508cc7b4d8065e97e16cc4')
 
 package() {
     bsdtar -xf "${srcdir}/magnifico-${pkgver}-1.x86_64.rpm" -C "${pkgdir}" \
