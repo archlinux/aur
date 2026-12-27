@@ -1,0 +1,3 @@
+[firecrest]
+source = "git"
+git = "https://gitlab.com/AirVPN/Firecrest.git"

@@ -1,0 +1,17 @@
+pkgbase = firecrest
+	pkgdesc = Graphical client of the AirVPN Suite's Bluetit daemon
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://airvpn.org/linux/firecrest
+	install = firecrest.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	depends = bluetit
+	depends = gtk4
+	source = https://gitlab.com/AirVPN/Firecrest/-/archive/0.1.0/Firecrest-0.1.0.tar.gz
+	sha256sums = 43ad1d592c1287bba1842760e092b211ceb4375bac56da4799ae9f68518b6392
+
+pkgname = firecrest

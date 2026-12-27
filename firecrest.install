@@ -1,0 +1,10 @@
+post_install() {
+  echo ""
+  echo "A user must be a member of group airvpn to control Bluetit:"
+  echo "    sudo useradd -Um airvpn"
+  echo "    sudo usermod -aG airvpn <user>"
+  echo ""
+  echo "Firecrest requires the Bluetit service:"
+  echo "    systemctl enable --now bluetit"
+  echo ""
+}
