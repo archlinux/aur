@@ -1,4 +1,5 @@
-# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Maintainer: John-Michael Mulesa <jmulesa at gmail dot com>
+# Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: Arthur Zamarin <arthurzam@gmail.com>
 # Contributor: trya <tryagainprod@gmail.com>
 # Contributor: Jan de Groot <jgc@archlinux.org>
@@ -8,18 +9,18 @@
 
 pkgname=libpng12
 pkgver=1.2.59
-pkgrel=3
+pkgrel=4
 pkgdesc='A collection of routines used to create PNG format graphics files'
 arch=('x86_64')
 url='http://www.libpng.org/pub/png/libpng.html'
 license=('custom')
-depends=('glibc' 'zlib' 'gcc-libs')
-source=("https://sourceforge.net/projects/libpng/files/libpng-${pkgver}.tar.xz"{,.asc}
-        "https://sourceforge.net/projects/libpng-apng/files/libpng12/${pkgver}/libpng-${pkgver}-apng.patch.gz")
+depends=('glibc' 'zlib')
+source=("https://ftp.osuosl.org/pub/libpng/src/libpng12/libpng-${pkgver}.tar.xz"{,.asc}
+        "libpng-${pkgver}-apng.patch")
 validpgpkeys=('8048643BA2C840F4F92A195FF54984BFA16C640F') # Glenn Randers-Pehrson
 sha256sums=('b4635f15b8adccc8ad0934eea485ef59cc4cae24d0f0300a9a941e51974ffcc7'
             'SKIP'
-            '281fd5f0165762967a18302dca217de3212be4a3437f95805be44f1ac9db1a5d')
+            'c23c7eeb98d474b8e6670cc7668b3caf74b55d7e3587f86215e2cbca9e42be9f')
 
 prepare() {
   cd libpng-${pkgver}

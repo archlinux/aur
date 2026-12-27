@@ -1,19 +1,18 @@
 pkgbase = libpng12
 	pkgdesc = A collection of routines used to create PNG format graphics files
 	pkgver = 1.2.59
-	pkgrel = 3
+	pkgrel = 4
 	url = http://www.libpng.org/pub/png/libpng.html
 	arch = x86_64
 	license = custom
 	depends = glibc
 	depends = zlib
-	depends = gcc-libs
-	source = https://sourceforge.net/projects/libpng/files/libpng-1.2.59.tar.xz
-	source = https://sourceforge.net/projects/libpng/files/libpng-1.2.59.tar.xz.asc
-	source = https://sourceforge.net/projects/libpng-apng/files/libpng12/1.2.59/libpng-1.2.59-apng.patch.gz
+	source = https://ftp.osuosl.org/pub/libpng/src/libpng12/libpng-1.2.59.tar.xz
+	source = https://ftp.osuosl.org/pub/libpng/src/libpng12/libpng-1.2.59.tar.xz.asc
+	source = libpng-1.2.59-apng.patch
 	validpgpkeys = 8048643BA2C840F4F92A195FF54984BFA16C640F
 	sha256sums = b4635f15b8adccc8ad0934eea485ef59cc4cae24d0f0300a9a941e51974ffcc7
 	sha256sums = SKIP
-	sha256sums = 281fd5f0165762967a18302dca217de3212be4a3437f95805be44f1ac9db1a5d
+	sha256sums = c23c7eeb98d474b8e6670cc7668b3caf74b55d7e3587f86215e2cbca9e42be9f
 
 pkgname = libpng12
