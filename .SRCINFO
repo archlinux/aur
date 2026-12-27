@@ -1,6 +1,6 @@
 pkgbase = numr-desktop-bin
 	pkgdesc = Desktop app for the numr text calculator: variables, units, currencies, live rates
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/nasedkinpv/numr-desktop
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = numr-desktop-bin
 	provides = numr-desktop
 	conflicts = numr-desktop
 	conflicts = numr-desktop-git
-	source = LICENSE-0.11.1::https://github.com/nasedkinpv/numr-desktop/raw/v0.11.1/LICENSE
+	source = LICENSE-0.12.0::https://github.com/nasedkinpv/numr-desktop/raw/v0.12.0/LICENSE
 	sha256sums = SKIP
-	source_x86_64 = numr-desktop-bin-0.11.1-amd64.deb::https://github.com/nasedkinpv/numr-desktop/releases/download/v0.11.1/numr_0.11.1_amd64.deb
-	sha256sums_x86_64 = d03efc12676fa5cda4fc491bd0060a6718c434fb72d966e2569bbde63a3009f7
-	source_aarch64 = numr-desktop-bin-0.11.1-arm64.deb::https://github.com/nasedkinpv/numr-desktop/releases/download/v0.11.1/numr_0.11.1_arm64.deb
-	sha256sums_aarch64 = 5d8d7336e088cd7a2f1322c6f0b5b27ca053034707351cecedf47389e3299169
+	source_x86_64 = numr-desktop-bin-0.12.0-amd64.deb::https://github.com/nasedkinpv/numr-desktop/releases/download/v0.12.0/numr_0.12.0_amd64.deb
+	sha256sums_x86_64 = 30bd09222ac54bc60795e1cde67ec4ad95def29a4aaabf28685b7ae26683547a
+	source_aarch64 = numr-desktop-bin-0.12.0-arm64.deb::https://github.com/nasedkinpv/numr-desktop/releases/download/v0.12.0/numr_0.12.0_arm64.deb
+	sha256sums_aarch64 = 6a19793861a39d23f08ede0056cfcf4ed94779e3abf6d9515c9f6c9ae9e50a66
 
 pkgname = numr-desktop-bin
