@@ -1,6 +1,6 @@
 pkgbase = eidos-lite-bin
 	pkgdesc = A single-file relational spreadsheet for you and your agent, built on standard SQLite
-	pkgver = 0.45.0
+	pkgver = 0.46.0
 	pkgrel = 1
 	url = https://eidos.space
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = eidos-lite-bin
 	depends = cairo
 	depends = gtk3
 	depends = hicolor-icon-theme
-	source = https://github.com/mayneyao/eidos/releases/download/lite-v0.45.0/Eidos.Lite-0.45.0-linux-amd64.deb
-	b2sums = 8a0507c6d0f5bfafbc4a089aa330882694130db608f03a7c1b680127803423ea4cfcfffa13870f07e95f95fcd2330ac49723e44682dd9b3671c391a8aeaeb347
+	source = https://github.com/mayneyao/eidos/releases/download/lite-v0.46.0/Eidos.Lite-0.46.0-linux-amd64.deb
+	b2sums = 0c918e45ef8fb38a4e243a6e20203f2604d503c9ded5089b369ce171260cce682f8a22adcc1f47dd7ea431a06e185356889dc0193e5af91797cb660f67752704
 
 pkgname = eidos-lite-bin
