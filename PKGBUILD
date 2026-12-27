@@ -24,6 +24,12 @@ prepare() {
 
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+
+    # test_bin can't find the binary with Cargo's new build directory layout
+    sed -i \
+        -e '/^use test_bin::get_test_bin;$/d' \
+        -e 's/get_test_bin("galette")/std::process::Command::new(env!("CARGO_BIN_EXE_galette"))/g' \
+        tests/regression_test.rs
 }
 
 build() {
