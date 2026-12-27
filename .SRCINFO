@@ -1,6 +1,6 @@
 pkgbase = cajonera-bin
 	pkgdesc = My file explorer: fast, lightweight and modern
-	pkgver = 0.6.4
+	pkgver = 0.6.5
 	pkgrel = 1
 	url = https://github.com/javicordero/cajonera
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = cajonera-bin
 	provides = cajonera
 	conflicts = cajonera
 	options = !strip
-	source = README-0.6.4.md::https://raw.githubusercontent.com/javicordero/cajonera/v0.6.4/README.md
-	sha256sums = 7ab9ea61a921aa9dbdea79a695022c90b0cd0299b4174ce6dd1cabf06c464b0a
-	source_x86_64 = cajonera-x86_64-0.6.4.tgz::https://github.com/javicordero/cajonera/releases/download/v0.6.4/Cajonera-0.6.4-x86_64.tar.gz
-	sha256sums_x86_64 = 3c0274fd1da623b8a35e816f614be3e193c6a2056ca10d86d7a5af115c87b647
+	source = README-0.6.5.md::https://raw.githubusercontent.com/javicordero/cajonera/v0.6.5/README.md
+	sha256sums = 5a49344125ae95bced615ca489b138630213994dd8b223d6f4d214f0e16dd6d6
+	source_x86_64 = cajonera-x86_64-0.6.5.tgz::https://github.com/javicordero/cajonera/releases/download/v0.6.5/Cajonera-0.6.5-x86_64.tar.gz
+	sha256sums_x86_64 = 284339136481514032a15fa63cce0730836d3c34fdfc5d786c80e1224b989177
 
 pkgname = cajonera-bin
