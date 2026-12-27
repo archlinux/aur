@@ -1,6 +1,6 @@
 pkgbase = mayaflux-bin
 	pkgdesc = Modern C++23 framework for real-time graphics and audio with JIT live coding (prebuilt release)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/MayaFlux/MayaFlux
 	install = mayaflux-bin.install
@@ -48,11 +48,11 @@ pkgbase = mayaflux-bin
 	optdepends = doxygen: for documentation generation
 	optdepends = vulkan-extra-layers: additional Vulkan layers
 	optdepends = vulkan-extra-tools: additional Vulkan tools
-	provides = mayaflux=0.6.0
+	provides = mayaflux=0.6.1
 	conflicts = mayaflux
 	conflicts = mayaflux-dev-bin
-	noextract = MayaFlux-0.6.0-linux-arch.tar.gz
-	source = MayaFlux-0.6.0-linux-arch.tar.gz::https://github.com/MayaFlux/MayaFlux/releases/download/v0.6.0/MayaFlux-0.6.0-linux-arch.tar.gz
-	sha256sums = 0e4e438ee413fe5417b17c7bb8c40dc16d78d5a47b1225c4ef10d490c9d99c97
+	noextract = MayaFlux-0.6.1-linux-arch.tar.gz
+	source = MayaFlux-0.6.1-linux-arch.tar.gz::https://github.com/MayaFlux/MayaFlux/releases/download/v0.6.1/MayaFlux-0.6.1-linux-arch.tar.gz
+	sha256sums = 517219f5b6af3d87407fe07023cda6c230e9801c3af7efec69c5ac0d8b173d6b
 
 pkgname = mayaflux-bin

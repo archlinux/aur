@@ -3,7 +3,7 @@
 # Maintainer: Ranjith Hegde <mayafluxcollective@proton.me>
 
 pkgname=mayaflux-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Modern C++23 framework for real-time graphics and audio with JIT live coding (prebuilt release)"
 arch=('x86_64')
@@ -60,7 +60,7 @@ noextract=("${_tarball}")
 DLAGENTS=('http::/usr/bin/aria2c -UWget -c -x16 -s16 -k1M --allow-overwrite=true --auto-file-renaming=false --file-allocation=none --console-log-level=warn --download-result=hide --max-tries=5 --retry-wait=3 %u -o %o'
     'https::/usr/bin/aria2c -UWget -c -x16 -s16 -k1M --allow-overwrite=true --auto-file-renaming=false --file-allocation=none --console-log-level=warn --download-result=hide --max-tries=5 --retry-wait=3 %u -o %o')
 makedepends=('aria2')
-sha256sums=('0e4e438ee413fe5417b17c7bb8c40dc16d78d5a47b1225c4ef10d490c9d99c97')
+sha256sums=('517219f5b6af3d87407fe07023cda6c230e9801c3af7efec69c5ac0d8b173d6b')
 
 package() {
     install -d "$pkgdir/usr/lib"
