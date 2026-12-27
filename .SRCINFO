@@ -1,6 +1,6 @@
 pkgbase = autotrace-nomagick
 	pkgdesc = A program for converting bitmap to vector graphics (no ImageMagick dependency)
-	pkgver = 0.50.0
+	pkgver = 0.50.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/autotrace/autotrace/
@@ -18,7 +18,7 @@ pkgbase = autotrace-nomagick
 	depends = zlib
 	provides = autotrace
 	conflicts = autotrace
-	source = https://github.com/autotrace/autotrace/archive/0.50.0/autotrace-0.50.0.tar.gz
-	sha256sums = 7637ab581952d2075adb53eb36676de010e4c4198641897e206868dc775d6a24
+	source = https://github.com/autotrace/autotrace/archive/0.50.1/autotrace-0.50.1.tar.gz
+	sha256sums = 5161101df29886a08eee23b73b170e3710c7862661746a3f918e3ec288caf462
 
 pkgname = autotrace-nomagick
