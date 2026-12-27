@@ -467,8 +467,8 @@ def unpack(cache, output):
 
 
 # --- extract sequoia ota ---
-OTA_URL = "https://updates.cdn-apple.com/2026FallFCS/2db371bc-ae91-458f-a169-2ea575bb2b7e/com_apple_MobileAsset_MacSoftwareUpdate/d0016a40184caa9a22a8c0bfb155556c288fb28d.zip"
-OTA_SIZE = 15642867282
+OTA_URL = "https://updates.cdn-apple.com/2026FallFCS/7950f49d-8ba4-403a-8453-753692d3ed5f/com_apple_MobileAsset_MacSoftwareUpdate/12206eb9a2ac8b8a6ff5e043a4d9505f3580ec4f.zip"
+OTA_SIZE = 15628942913
 BLOCK = 8 * 1024 * 1024
 
 
@@ -582,8 +582,8 @@ def decode_pbzx(source, destination):
 
 
 def extract_system_fonts(output, extractor, local_archive=None):
-    # Font-bearing members of the fixed 15.8.3 / 24H241 OTA build (`update-ota` regenerates these).
-    payloads = (4, 7, 11, 12, 16, 21, 23, 26, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44)
+    # Font-bearing members of the fixed 15.8.5 / 24H350 OTA build (`update-ota` regenerates these).
+    payloads = (4, 7, 11, 12, 16, 21, 23, 26, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44)
     output.mkdir(parents=True, exist_ok=True)
     if local_archive:
         archive = zipfile.ZipFile(local_archive)
