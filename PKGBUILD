@@ -1,5 +1,5 @@
 pkgname=mingw-w64-onetbb
-pkgver=2023.2.0
+pkgver=2023.3.0
 pkgrel=1
 pkgdesc='High level abstract threading library (mingw-w64)'
 depends=('mingw-w64-crt')
@@ -9,7 +9,7 @@ arch=('any')
 url='https://oneapi-src.github.io/oneTBB/'
 license=('Apache')
 source=(https://github.com/oneapi-src/oneTBB/archive/v$pkgver.tar.gz)
-sha256sums=('80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c')
+sha256sums=('f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
