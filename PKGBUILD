@@ -4,13 +4,13 @@
 _projectname=Aether
 pkgname=aether.lv2
 pkgver=1.2.1
-pkgrel=2
+pkgrel=3
 pkgdesc='An algorithmic reverb LV2 plugin based on Cloudseed'
 arch=(x86_64 aarch64)
 url='https://dougal-s.github.io/Aether'
 license=(MIT)
 groups=(lv2-plugins pro-audio)
-depends=(gcc-libs libglvnd libx11)
+depends=(libgcc libstdc++ libglvnd libx11)
 makedepends=(cmake glu md4c)
 checkdepends=(lv2lint)
 optdepends=('lv2-host: for running the plugin')
