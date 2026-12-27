@@ -1,6 +1,6 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=sysc-shell
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Desktop shell for sysc-compositor and Niri with bars, panels and settings"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nomadcxx/sysc-shell/arc
   'config.example.json'
   'first-run.md'
   'niri-bindings.kdl')
-sha256sums=('d821c3fd856d5499edf3272b879a3aec2c40bb7146d6b07678deb6a9058ca3ca'
+sha256sums=('ab456750607ecdf23a6015b57a1ed7110192bc790651b4f84f1ae17c424360d5'
             '57389e844b9d71c50f6bc9907042fab411f3152b17b4161ad7ad48438fd62724'
             '2d999f280775a20a289b62191a54b1a5f2c1c3ba3cf273148a49138e1c29a169'
             'cb1fbdb2f11eceaaa73fd7ce5a6a0866554e1d87014170290be58b8c97b9e09b')
@@ -24,7 +24,7 @@ build() {
   export GOTOOLCHAIN=local
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
   export CGO_ENABLED=0
-  go build -buildvcs=false -o "${pkgname}" "./cmd/${pkgname}"
+  go build -buildvcs=false -ldflags "-X github.com/Nomadcxx/sysc-shell/internal/buildinfo.Version=${pkgver}" -o "${pkgname}" "./cmd/${pkgname}"
 }
 
 package() {
