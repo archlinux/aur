@@ -6,7 +6,7 @@
 # repository records a release and nothing can drift.
 
 pkgname=tach
-pkgver=0.3.19
+pkgver=0.3.20
 pkgrel=1
 pkgdesc="Pure-Rust terminal system monitor with braille wave graphs and glow bars"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7aac7457553a84db9754206fd345fa01f406a990f19e341d912890e52766e631')
+sha256sums=('bd019b81cfa5e4267141877050dc82c785baeca6862092364142859ace304cc6')
 
 prepare() {
   cd "$pkgname-$pkgver"
