@@ -1,0 +1,4 @@
+[vim-denops]
+source = "git"
+git = "https://github.com/vim-denops/denops.vim.git"
+prefix = "v"
