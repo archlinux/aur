@@ -2,7 +2,7 @@
 
 pkgname=paseo
 pkgver=0.22.4
-pkgrel=1
+pkgrel=2
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (built from source, runs on system Electron)"
 arch=('x86_64')
 url="https://paseo.sh"
@@ -11,7 +11,7 @@ _github_url="https://github.com/getpaseo/paseo"
 # prepare() fails the build when the majors drift apart.
 _electron_pkg=electron44
 license=('Apache-2.0')
-depends=("${_electron_pkg}" 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'nodejs>=22')
+depends=("${_electron_pkg}" 'libgcc' 'libstdc++' 'glibc' 'hicolor-icon-theme' 'nodejs>=22')
 makedepends=('npm' 'python' 'git')
 optdepends=('git: agent worktree management')
 conflicts=('paseo-bin' 'paseo-desktop-bin' 'paseo-appimage')
