@@ -1,6 +1,6 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 pkgname=ripencli
-pkgver=2.1.4
+pkgver=2.1.5
 pkgrel=1
 pkgdesc="Interactive dependency updater for npm, pnpm, yarn, and bun"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ provides=('ripen')
 conflicts=('ripen')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.crate::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('31f8a0ff81031b2f0b77f107c7cb097ddf4c6d311c21482433d11c6ae01c3257')
+sha256sums=('0c62aec9b8bc9ba3375752171e32671d66647ae0294bd020a12a7c8ecba2a700')
 
 prepare() {
 	cd "$pkgname-$pkgver"
