@@ -89,36 +89,47 @@ prepare() {
   done
 }
 
-# Color schemes: each is a set of themes of its own (Colloid-Dark, Colloid-Dark-Nord, ...), so one
-# package holds whichever are chosen. colloid_colors="default nord" (or "all") makepkg decides
-# without asking; otherwise makepkg asks on the terminal, and builds the default colors alone on
-# Enter or when there is no terminal.
-_schemes=(default catppuccin dracula everforest gruvbox nord)
-
-# prints the chosen schemes, one per line, from names or the numbers of the prompt
-_choose_schemes() {
-  local answer=${colloid_colors:-} word i menu=
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
   if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
-    for i in "${!_schemes[@]}"; do menu+=" $((i + 1))) ${_schemes[i]}"; done
-    printf 'Colloid colors:%s\n' "$menu" >/dev/tty
-    read -r -p "Which to build? numbers or names, or 'all' [1] " answer </dev/tty 2>/dev/tty || true
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
   fi
-  local -a words chosen=()
   read -r -a words <<< "${answer//,/ }"
-  for word in "${words[@]:-default}"; do
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
     word=${word,,}
     if [[ $word == all ]]; then
-      chosen+=("${_schemes[@]}")
-    elif [[ $word =~ ^[1-9]$ ]] && ((word <= ${#_schemes[@]})); then
-      chosen+=("${_schemes[word - 1]}")
-    elif [[ " ${_schemes[*]} " == *" $word "* ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
       chosen+=("$word")
     else
-      error "unknown Colloid color '$word' (one of: ${_schemes[*]}, all)"
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
       return 1
     fi
   done
-  printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
+# succeeds for macOS-style window buttons
+_ask_mac_buttons() {
+  local answer=
+  if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
+    read -r -p "Colloid window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
+    [[ ${answer,,} == m* ]] && mac_buttons=true
+  fi
+  [[ ${mac_buttons:-} == true ]]
 }
 
 # the names a color's own package goes by. Outside package(): makepkg --printsrcinfo reads the
@@ -128,36 +139,40 @@ _claim_scheme() {
   conflicts+=("colloid-$1-gtk-theme" "colloid-$1-gtk-theme-git")
 }
 
-# floating panels, no window border.
-# Window buttons: macOS-style (red/yellow/green circles, a darker dot on hover) or Colloid's "normal"
-# glyph buttons; the fixes take both from the theme's $window_button, so the same package serves
-# either and the theme names do not change. mac_buttons=true|false makepkg decides without asking;
-# otherwise makepkg asks on the terminal (default: normal), and builds normal when there is no
-# terminal (chroot, CI, AUR helpers that detach it).
+# Color schemes are themes of their own (Colloid-Dark, Colloid-Dark-Nord, ...), so one package holds
+# whichever are chosen (colloid_colors still answers that question). Window buttons: Colloid's
+# "normal" glyphs or its macOS circles; the fixes take both from the theme's $window_button, so the
+# theme names do not change.
 package() {
   cd "${_name}"
-  local list scheme answer=
-  list=$(_choose_schemes) || return 1
-  if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
-    read -r -p "Colloid window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
-    [[ ${answer,,} == m* ]] && mac_buttons=true
-  fi
-  local buttons=()
-  [[ ${mac_buttons:-} == true ]] || buttons=(normal)
+  local list scheme buttons=() colors accents tweaks
+  list=$(_pick "${theme_colors:-${colloid_colors:-}}" 'Colloid colors' 'default' \
+    default catppuccin dracula everforest gruvbox nord) || return 1
+  mapfile -t colors <<< "$list"
+  [[ -n $list ]] || { error 'Colloid: choose at least one of the colors'; return 1; }
+  list=$(_pick "${theme_accents:-}" 'Colloid accents' 'all' \
+    default purple pink red orange yellow green teal grey) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'Colloid: choose at least one of the accents'; return 1; }
+  list=$(_pick "${theme_tweaks:-}" 'Colloid tweaks' 'float rimless' \
+    float rimless black) || return 1
+  mapfile -t tweaks <<< "$list"
+  [[ -n $list ]] || tweaks=()
+  _ask_mac_buttons || buttons=(normal)
 
   provides=('colloid-gtk-theme')
   conflicts=('colloid-gtk-theme' 'colloid-gtk-theme-git')
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -d "${pkgdir}/usr/share/themes"
-  local tweaks
-  for scheme in $list; do
-    tweaks=()
+  local args
+  for scheme in "${colors[@]}"; do
+    args=("${tweaks[@]}" "${buttons[@]}")
     if [[ $scheme != default ]]; then
-      tweaks=("$scheme")
+      args+=("$scheme")
       _claim_scheme "$scheme"
     fi
     # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-    TERM=${TERM:-dumb} ./install.sh -t all --tweaks "${tweaks[@]}" "${buttons[@]}" float rimless \
+    TERM=${TERM:-dumb} ./install.sh -t "${accents[@]}" ${args[0]+--tweaks "${args[@]}"} \
       -d "${pkgdir}/usr/share/themes"
   done
 }
