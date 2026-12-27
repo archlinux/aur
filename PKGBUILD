@@ -8,7 +8,7 @@
 
 _pkgname=krita
 pkgname=${_pkgname}-git
-pkgver=6.1.0.prealpha.r66589.6b8cd6c
+pkgver=6.1.0.prealpha.r67250.1bc5dbb
 pkgrel=1
 pkgdesc='A full-featured free digital painting studio. Qt 6 git version.'
 arch=('x86_64')
@@ -16,20 +16,20 @@ url='https://krita.org'
 license=('GPL-3.0-only')
 
 depends=(
-	exiv2 ffmpeg fftw fontconfig freetype2 fribidi gcc-libs giflib glibc gsl
-	harfbuzz imath kcolorscheme kcompletion kconfig kcoreaddons kcrash kguiaddons
-	ki18n kitemviews kitemmodels kwidgetsaddons kwindowsystem lcms2 libjpeg-turbo
-	libkdcraw libpng libtiff libunibreak libwebp mlt sdl2 opencolorio openexr
-	openjpeg2 qt6-base qt6-svg quazip-qt6 zlib
+	exiv2 ffmpeg fftw fontconfig freetype2 fribidi giflib glibc gsl
+	harfbuzz imath kcolorscheme kcompletion kconfig kcoreaddons kcrash
+	kguiaddons ki18n kitemviews kwidgetsaddons lcms2 libgcc libjpeg-turbo
+	libkdcraw libpng libstdc++ libtiff libunibreak libwebp libx11
+	libxkbcommon mlt opencolorio openexr openjpeg2 qt6-5compat
+	qt6-base qt6-declarative qt6-svg quazip-qt6 wayland zlib
 )
 makedepends=(
-	git ninja boost eigen extra-cmake-modules immer kdoctools kseexpr lager libheif
-	libjxl libmypaint poppler-qt6 python-pyqt6 qt6-tools sip xsimd zug vulkan-headers
+	git ninja boost eigen extra-cmake-modules immer kseexpr lager libheif
+	libjxl libmypaint poppler-qt6 python-pyqt6 qt6-tools sip xsimd zug
 )
 optdepends=(
 	'poppler-qt6: PDF filter'
 	'python-pyqt6: for the Python plugins'
-	'python-legacy-cgi: for the Python plugins'
 	'libheif: HEIF filter'
 	'kseexpr: SeExpr generator layer'
 	'kimageformats: PSD support'
