@@ -3,7 +3,7 @@
 _name=ButterflyPACK
 pkgname=butterflypack
 pkgver=5.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Mathematical software for rapidly solving large-scale dense linear systems with butterfly and low-rank compression"
 arch=('x86_64')
 url="https://github.com/liuyangzhuan/$_name"
@@ -28,8 +28,10 @@ makedepends=('cmake'
 checkdepends=('python-mpi4py'
               'python-george')
 optdepends=('python-mpi4py: run the Python interface on several MPI processes')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2da6962ae22cd1f136cf2b2982b6789f561bb455fadeb97c5b9df068f1139112')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        'parsec-5.patch')
+sha256sums=('2da6962ae22cd1f136cf2b2982b6789f561bb455fadeb97c5b9df068f1139112'
+            'a86e71d6687518f1c0b0264e5672ad24d2d7d10eb95a0cd3900662e1d1f2de3a')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -39,6 +41,8 @@ prepare() {
   sed -i '/install(TARGETS butterflypack_python/,/)/s/${CMAKE_INSTALL_LIBDIR}/${Python_SITEARCH}/;/FILES ${PY_SCRIPTS}/,/)/s/${CMAKE_INSTALL_LIBDIR}/${Python_SITEARCH}/' SRC/CMakeLists.txt
   # Load the Python interface's library from the module's own directory
   sed -i 's|os.path.abspath(__file__ + "/../../")|os.path.dirname(os.path.abspath(__file__))|' SRC/Py_BPACK_wrapper.py
+  # Port the PaRSEC factorization to PaRSEC 5, and take a block's size only from the process that computed it (it crashed on several processes)
+  patch -Np1 -i ../parsec-5.patch
 }
 
 build() {
@@ -70,6 +74,8 @@ check() {
   cd "$_name-$pkgver"
   ln -sfn SRC_DOUBLE build/lib
   for _test in {1..16} 20; do TEST_NUMBER=$_test sh .ci_tests.sh; done
+  sed 's/"--format" "2"/& "--use_parsec" "1"/' .ci_tests.sh > .ci_tests_parsec.sh
+  TEST_NUMBER=4 sh -e .ci_tests_parsec.sh
 }
 
 package() {

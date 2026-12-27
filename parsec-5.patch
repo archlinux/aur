@@ -1,0 +1,148 @@
+--- a/SRC/parsec_hmat_factorization_ptg.jdf
++++ b/SRC/parsec_hmat_factorization_ptg.jdf
+@@ -1,9 +1,32 @@
+ extern "C" %{
+ #include "parsec.h"
+ #include "parsec/data_distribution.h"
++#include "parsec/remote_dep.h"
+ #define BPACK_HMAT_PTG_NO_PTR_RENAME
+ #include "parsec_hmat_ptg_bridge.h"
+ #undef BPACK_HMAT_PTG_NO_PTR_RENAME
++
++#if DAT == 0
++#define BPACK_HMAT_PTG_DEFAULT_ADT PARSEC_zparsec_hmat_factorization_ptg_DEFAULT_ADT
++#elif DAT == 1
++#define BPACK_HMAT_PTG_DEFAULT_ADT PARSEC_dparsec_hmat_factorization_ptg_DEFAULT_ADT
++#elif DAT == 2
++#define BPACK_HMAT_PTG_DEFAULT_ADT PARSEC_cparsec_hmat_factorization_ptg_DEFAULT_ADT
++#elif DAT == 3
++#define BPACK_HMAT_PTG_DEFAULT_ADT PARSEC_sparsec_hmat_factorization_ptg_DEFAULT_ADT
++#endif
++
++/* Only the rank that computed a block knows its size, the others forward what they received */
++static inline void bpack_hmat_ptg_shape(parsec_dep_type_spec_t *side,
++                                        const parsec_arena_datatype_t *adt,
++                                        const bpack_hmat_ptg_slot_t *slot)
++{
++    parsec_dep_type_set_arena(side, adt->arena);
++    if(slot->ready) {
++        parsec_dep_type_set_datatype(side, parsec_datatype_int8_t);
++        parsec_dep_type_set_count(side, slot->bytes);
++    }
++}
+ %}
+ 
+ A   [type = "parsec_data_collection_t*"]
+@@ -19,15 +42,9 @@
+                      : Aij UPDATE(k-1, k, k)
+ RW D <- bpack_hmat_ptg_diag_ptr(ctx, k)
+      -> D UPANEL(k, k+1..NB-1)
+-        [ type_remote   = DEFAULT
+-          layout_remote = parsec_datatype_int8_t
+-          count_remote  = %{ return bpack_hmat_ptg_diag_bytes(ctx, k); %}
+-          displ_remote  = 0 ]
++        [ shape = %{ bpack_hmat_ptg_shape(&spec->data, BPACK_HMAT_PTG_DEFAULT_ADT, &ctx->diag[k]); %} ]
+      -> D LPANEL(k, k+1..NB-1)
+-        [ type_remote   = DEFAULT
+-          layout_remote = parsec_datatype_int8_t
+-          count_remote  = %{ return bpack_hmat_ptg_diag_bytes(ctx, k); %}
+-          displ_remote  = 0 ]
++        [ shape = %{ bpack_hmat_ptg_shape(&spec->data, BPACK_HMAT_PTG_DEFAULT_ADT, &ctx->diag[k]); %} ]
+ CTL Dlast -> (k == NB-1) ? Dlast DRELEASE(k)
+ BODY
+ {
+@@ -42,15 +59,12 @@
+ 
+ : A(k, j)
+ 
+-READ D <- D DIAG(k) [ type_remote = AUTO ]
++READ D <- D DIAG(k) [ shape = AUTO ]
+ READ Aij <- (k == 0) ? A(k, j)
+                      : Aij UPDATE(k-1, k, j)
+ RW U <- bpack_hmat_ptg_u_ptr(ctx, k, j)
+      -> U UPDATE(k, k+1..NB-1, j)
+-        [ type_remote   = DEFAULT
+-          layout_remote = parsec_datatype_int8_t
+-          count_remote  = %{ return bpack_hmat_ptg_u_bytes(ctx, k, j); %}
+-          displ_remote  = 0 ]
++        [ shape = %{ bpack_hmat_ptg_shape(&spec->data, BPACK_HMAT_PTG_DEFAULT_ADT, &ctx->u[k * NB + j]); %} ]
+ CTL Udiagdone -> Udiagdone DRELEASE(k)
+ BODY
+ {
+@@ -65,15 +79,12 @@
+ 
+ : A(i, k)
+ 
+-READ D <- D DIAG(k) [ type_remote = AUTO ]
++READ D <- D DIAG(k) [ shape = AUTO ]
+ READ Aij <- (k == 0) ? A(i, k)
+                      : Aij UPDATE(k-1, i, k)
+ RW L <- bpack_hmat_ptg_l_ptr(ctx, i, k)
+      -> L UPDATE(k, i, k+1..NB-1)
+-        [ type_remote   = DEFAULT
+-          layout_remote = parsec_datatype_int8_t
+-          count_remote  = %{ return bpack_hmat_ptg_l_bytes(ctx, i, k); %}
+-          displ_remote  = 0 ]
++        [ shape = %{ bpack_hmat_ptg_shape(&spec->data, BPACK_HMAT_PTG_DEFAULT_ADT, &ctx->l[i * NB + k]); %} ]
+ CTL Ldiagdone -> Ldiagdone DRELEASE(k)
+ BODY
+ {
+@@ -89,8 +100,8 @@
+ 
+ : A(i, j)
+ 
+-READ L <- L LPANEL(k, i) [ type_remote = AUTO ]
+-READ U <- U UPANEL(k, j) [ type_remote = AUTO ]
++READ L <- L LPANEL(k, i) [ shape = AUTO ]
++READ U <- U UPANEL(k, j) [ shape = AUTO ]
+ RW Aij <- (k == 0) ? A(i, j)
+                    : Aij UPDATE(k-1, i, j)
+        -> (i == j && k == i-1)     ? Aij DIAG(i)
+--- a/SRC/parsec_hmat_ptg_bridge.c
++++ b/SRC/parsec_hmat_ptg_bridge.c
+@@ -27,23 +27,18 @@
+ #if defined(DAT) && DAT == 0
+ #define BPACK_HMAT_PTG_TASKPOOL_T parsec_zparsec_hmat_factorization_ptg_taskpool_t
+ #define BPACK_HMAT_PTG_DEFAULT_ADT_IDX PARSEC_zparsec_hmat_factorization_ptg_DEFAULT_ADT_IDX
+-#define BPACK_HMAT_PTG_AUTO_ADT_IDX PARSEC_zparsec_hmat_factorization_ptg_AUTO_ADT_IDX
+ #elif defined(DAT) && DAT == 1
+ #define BPACK_HMAT_PTG_TASKPOOL_T parsec_dparsec_hmat_factorization_ptg_taskpool_t
+ #define BPACK_HMAT_PTG_DEFAULT_ADT_IDX PARSEC_dparsec_hmat_factorization_ptg_DEFAULT_ADT_IDX
+-#define BPACK_HMAT_PTG_AUTO_ADT_IDX PARSEC_dparsec_hmat_factorization_ptg_AUTO_ADT_IDX
+ #elif defined(DAT) && DAT == 2
+ #define BPACK_HMAT_PTG_TASKPOOL_T parsec_cparsec_hmat_factorization_ptg_taskpool_t
+ #define BPACK_HMAT_PTG_DEFAULT_ADT_IDX PARSEC_cparsec_hmat_factorization_ptg_DEFAULT_ADT_IDX
+-#define BPACK_HMAT_PTG_AUTO_ADT_IDX PARSEC_cparsec_hmat_factorization_ptg_AUTO_ADT_IDX
+ #elif defined(DAT) && DAT == 3
+ #define BPACK_HMAT_PTG_TASKPOOL_T parsec_sparsec_hmat_factorization_ptg_taskpool_t
+ #define BPACK_HMAT_PTG_DEFAULT_ADT_IDX PARSEC_sparsec_hmat_factorization_ptg_DEFAULT_ADT_IDX
+-#define BPACK_HMAT_PTG_AUTO_ADT_IDX PARSEC_sparsec_hmat_factorization_ptg_AUTO_ADT_IDX
+ #else
+ #define BPACK_HMAT_PTG_TASKPOOL_T parsec_parsec_hmat_factorization_ptg_taskpool_t
+ #define BPACK_HMAT_PTG_DEFAULT_ADT_IDX PARSEC_parsec_hmat_factorization_ptg_DEFAULT_ADT_IDX
+-#define BPACK_HMAT_PTG_AUTO_ADT_IDX PARSEC_parsec_hmat_factorization_ptg_AUTO_ADT_IDX
+ #endif
+ #endif
+ 
+@@ -267,20 +262,12 @@
+ static int bpack_hmat_ptg_taskpool_init_arenas(parsec_taskpool_t *taskpool)
+ {
+     BPACK_HMAT_PTG_TASKPOOL_T *ptg = (BPACK_HMAT_PTG_TASKPOOL_T *)taskpool;
+-    int rc;
+ 
+     assert(ptg != NULL);
+ 
+-    rc = parsec_arena_datatype_construct(
++    return parsec_arena_datatype_set_type(
+         &ptg->arenas_datatypes[BPACK_HMAT_PTG_DEFAULT_ADT_IDX],
+         sizeof(uint8_t), PARSEC_ARENA_ALIGNMENT_SSE, parsec_datatype_int8_t);
+-    if(rc != PARSEC_SUCCESS) {
+-        return rc;
+-    }
+-
+-    return parsec_arena_datatype_construct(
+-        &ptg->arenas_datatypes[BPACK_HMAT_PTG_AUTO_ADT_IDX],
+-        sizeof(uint8_t), PARSEC_ARENA_ALIGNMENT_SSE, parsec_datatype_int8_t);
+ }
+ 
+ static void hmat_ptg_set_copy_ptr(parsec_data_copy_t *copy, void *ptr)
