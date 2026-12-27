@@ -1,14 +1,14 @@
-# Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
+# Maintainer: monsoon235 <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-cuda-bin
 pkgver=b13732
-pkgrel=1
+pkgrel=2
 pkgdesc='llama.cpp upstream prebuilt binaries with the CUDA backend'
 arch=('x86_64')
 url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 # Upstream binaries link OpenSSL 3 (libssl.so.3), while Arch's openssl is 4.x.
 # cuda provides libcudart/libcublas/libcublasLt 13; nvidia-utils provides the driver library libcuda.so.1.
-depends=('glibc' 'gcc-libs' 'openssl-3' 'cuda' 'nvidia-utils')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'openssl-3' 'cuda' 'nvidia-utils')
 # Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
 # its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
 # its libraries private under /usr/lib/llama.cpp-*.
@@ -32,7 +32,7 @@ package() {
     cp -a "$upstream/." "$pkgdir/usr/lib/llama.cpp-cuda/"
     install -Dm644 "$upstream/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     rm "$pkgdir/usr/lib/llama.cpp-cuda/LICENSE"
-    for executable in "$upstream"/llama-*; do
+    for executable in "$upstream"/llama "$upstream"/llama-* "$upstream"/ggml-rpc-server; do
         [[ -f "$executable" && -x "$executable" && "$executable" != *.so* ]] || continue
         ln -s "../lib/llama.cpp-cuda/${executable##*/}" "$pkgdir/usr/bin/${executable##*/}"
     done
