@@ -3,7 +3,7 @@
 _name=STRUMPACK
 pkgname=${_name,,}-cuda
 pkgver=8.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="STRUctured Matrix PACKage: sparse direct solver and preconditioner with hierarchical low-rank compression (with CUDA)"
 arch=('x86_64')
 url="https://github.com/pghysels/$_name"
@@ -23,7 +23,7 @@ depends=('glibc'
          'zfp'
          'butterflypack-cuda'
          'combblas'
-         'sz3'
+         'sz'
          'zstd'
          'papi'
          'magma-cuda'
@@ -74,10 +74,34 @@ prepare() {
 
 build() {
   cd "$_name-$pkgver"
-  COMBBLASAPP_DIR=/usr/include/CombBLAS/Applications cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DBUILD_SHARED_LIBS=ON -DSTRUMPACK_USE_MPI=ON -DSTRUMPACK_USE_OPENMP=ON -DTPL_ENABLE_PARMETIS=ON -DTPL_ENABLE_SCOTCH=ON -DTPL_ENABLE_PTSCOTCH=ON -DTPL_ENABLE_ZFP=ON -DTPL_ENABLE_SZ3=ON -DTPL_ENABLE_PAPI=ON -DTPL_ENABLE_COMBBLAS=ON -DTPL_ENABLE_SLATE=OFF -DTPL_ENABLE_BPACK=ON -DSTRUMPACK_USE_CUDA=ON -DCMAKE_CUDA_COMPILER=/opt/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=all -DTPL_ENABLE_MAGMA=ON -DTPL_MAGMA_PREFIX=/opt/cuda/targets/x86_64-linux -DTPL_ENABLE_KBLAS=ON -DTPL_KBLAS_INCLUDE_DIR=/usr/include -DTPL_KBLAS_LIBRARIES=/usr/lib/libkblasgpu.so -DTPL_SCALAPACK_LIBRARIES=/usr/lib/libscalapack.so -Wno-dev
+  export COMBBLASAPP_DIR=/usr/include/CombBLAS/Applications
+  local _cmake_options=(-DCMAKE_INSTALL_PREFIX=/usr
+                        -DCMAKE_BUILD_TYPE=None
+                        -DBUILD_SHARED_LIBS=ON
+                        -DSTRUMPACK_USE_MPI=ON
+                        -DSTRUMPACK_USE_OPENMP=ON
+                        -DTPL_ENABLE_PARMETIS=ON
+                        -DTPL_ENABLE_SCOTCH=ON
+                        -DTPL_ENABLE_PTSCOTCH=ON
+                        -DTPL_ENABLE_ZFP=ON
+                        -DTPL_ENABLE_SZ3=ON
+                        -DTPL_ENABLE_PAPI=ON
+                        -DTPL_ENABLE_COMBBLAS=ON
+                        -DTPL_ENABLE_SLATE=OFF
+                        -DTPL_ENABLE_BPACK=ON
+                        -DSTRUMPACK_USE_CUDA=ON
+                        -DCMAKE_CUDA_COMPILER=/opt/cuda/bin/nvcc
+                        -DCMAKE_CUDA_ARCHITECTURES=all
+                        -DTPL_ENABLE_MAGMA=ON
+                        -DTPL_MAGMA_PREFIX=/opt/cuda/targets/x86_64-linux
+                        -DTPL_ENABLE_KBLAS=ON
+                        -DTPL_KBLAS_INCLUDE_DIR=/usr/include
+                        -DTPL_KBLAS_LIBRARIES=/usr/lib/libkblasgpu.so
+                        -DTPL_SCALAPACK_LIBRARIES=/usr/lib/libscalapack.so
+                        -Wno-dev)
+  cmake -S . -B build "${_cmake_options[@]}"
   cmake --build build
 }
-
 
 package() {
   cd "$_name-$pkgver"
