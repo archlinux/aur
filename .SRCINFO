@@ -1,6 +1,6 @@
 pkgbase = rav1d-git
 	pkgdesc = An AV1 cross-platform decoder (git version)
-	pkgver = 1.1.0.r160.ga90f3de5
+	pkgver = 1.1.0.r220.g570ea3be
 	pkgrel = 1
 	url = https://github.com/memorysafety/rav1d/
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = rav1d-git
 	makedepends = cargo
 	makedepends = git
 	makedepends = nasm
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = rav1d
 	conflicts = rav1d
 	source = git+https://github.com/memorysafety/rav1d.git

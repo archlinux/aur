@@ -1,15 +1,15 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=rav1d-git
-pkgver=1.1.0.r160.ga90f3de5
+pkgver=1.1.0.r220.g570ea3be
 pkgrel=1
 pkgdesc='An AV1 cross-platform decoder (git version)'
 arch=('x86_64')
 url='https://github.com/memorysafety/rav1d/'
 license=('BSD-2-Clause')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc')
 makedepends=(
     'cargo'
     'git'
