@@ -5,7 +5,7 @@
 
 pkgbase=ghostty-nightly-bin
 pkgname=(ghostty-nightly-bin ghostty-shell-integration-nightly-bin ghostty-terminfo-nightly-bin)
-pkgver=20261226.r19221.gf8d4d24
+pkgver=20261227.r19223.g277bf81
 pkgrel=1
 pkgdesc="Fast, native, feature-rich terminal emulator pushing modern features"
 arch=(x86_64)
@@ -37,9 +37,9 @@ source=(
   "ghostty-shell-integration-nightly-bin-${_source_rev}-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-shell-integration-nightly-bin-x86_64.tar.zst"
 )
 sha256sums=(
-  '5b0857c570ace308aae2f496b1d9009de90bed3ea177827d58936356b53a14a3'
-  '0732e089aba2d99faf82f5a87e44856dc87b4d29fa52a0e1e1deb3037a740586'
-  'c9e8665e5d2e2cbc3d366618f1bcc6be1d984fd3dc00328f6538f69202b983cf'
+  'f740998aa122fd07d4128d9925acd2c430bbafcc7beb5f179259f3b18f80910d'
+  '7c2dcfebcd0d3dc9d24e3b45fe1ab229a0f199dd1504415354371fdfcd7e17aa'
+  '84cd2f8a25cfc7aba69a261b1f54df2d64ca653d8a48222ab8e15f78ce932c05'
 )
 
 package_ghostty-nightly-bin() {
