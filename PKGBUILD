@@ -11,8 +11,8 @@ url="https://gitlab.melroy.org/melroy/winegui"
 license=('AGPL3')
 depends=(
 	'cabextract' # used by winetricks
-    'gtkmm-4.0'
-    'libadwaita'
+	'gtkmm-4.0'
+	'libadwaita'
 	'p7zip'
 	'unzip'
 	'util-linux' # provides taskset
