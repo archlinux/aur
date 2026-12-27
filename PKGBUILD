@@ -4,7 +4,7 @@
 pkgname=bash-pinyin-completion-rs
 _tagname=1.1.0
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Simple completion script for pinyin, written in rust."
 arch=(
   'i686'
@@ -19,7 +19,7 @@ arch=(
 )
 url="https://github.com/AOSC-Dev/bash-pinyin-completion-rs"
 license=('GPL-3.0-only')
-depends=('bash' 'bash-completion' 'glibc' 'gcc-libs')
+depends=('bash' 'bash-completion' 'glibc' 'libgcc')
 makedepends=('cargo')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tagname.tar.gz")

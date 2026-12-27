@@ -1,7 +1,7 @@
 pkgbase = bash-pinyin-completion-rs
 	pkgdesc = Simple completion script for pinyin, written in rust.
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AOSC-Dev/bash-pinyin-completion-rs
 	install = bash-pinyin-completion-rs.install
 	arch = i686
@@ -18,7 +18,7 @@ pkgbase = bash-pinyin-completion-rs
 	depends = bash
 	depends = bash-completion
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	source = bash-pinyin-completion-rs-1.1.0.tar.gz::https://github.com/AOSC-Dev/bash-pinyin-completion-rs/archive/refs/tags/v1.1.0.tar.gz
 	sha256sums = a17923a339ab5553d8984a09365b8e3e6b0d30a3efc8f5522f60ae0ad788458f
 
