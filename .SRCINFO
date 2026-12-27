@@ -1,6 +1,6 @@
 pkgbase = python-libzim
 	pkgdesc = Libzim binding for Python: read/write ZIM files in Python
-	pkgver = 3.12.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/openzim/python-libzim
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = python-libzim
 	depends = libzim
 	depends = python
 	optdepends = python-invoke
-	source = python-libzim-3.12.0.tar.gz::https://github.com/openzim/python-libzim/archive/refs/tags/v3.12.0.tar.gz
-	sha256sums = b1f92c3d12043b5ae581ead222feea5dd58637e1ee02c0cec52b6ee9f95f3874
+	source = python-libzim-4.1.0.tar.gz::https://github.com/openzim/python-libzim/archive/refs/tags/v4.1.0.tar.gz
+	sha256sums = f6c0ee2dffec1c12392906d584fee09742a772260fd63186174b2a547173f1a5
 
 pkgname = python-libzim
