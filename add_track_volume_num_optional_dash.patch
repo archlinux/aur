@@ -1,0 +1,14 @@
+diff --git a/tidal_dl_ng/helper/path.py b/tidal_dl_ng/helper/path.py
+index 936ce79..64adc95 100644
+--- a/tidal_dl_ng/helper/path.py
++++ b/tidal_dl_ng/helper/path.py
+@@ -483,6 +483,9 @@ def _format_volumes(
+     elif name == "track_volume_num_optional" and isinstance(media, Track | Video):
+         num_volumes: int = media.album.num_volumes if hasattr(media, "album") else 1
+         return "" if num_volumes == 1 else str(media.volume_num)
++    elif name == "track_volume_num_optional_dash" and isinstance(media, Track | Video):
++        num_volumes: int = media.album.num_volumes if hasattr(media, "album") else 1
++        return "" if num_volumes == 1 else f"{media.volume_num}-"
+     elif name == "track_volume_num_optional_CD" and isinstance(media, Track | Video):
+         num_volumes: int = media.album.num_volumes if hasattr(media, "album") else 1
+         return "" if num_volumes == 1 else f"CD{media.volume_num!s}"
