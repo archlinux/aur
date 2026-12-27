@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VODKA Continued
+Comment=VODKA Continued game compatibility layer and launcher
+Comment[zh_CN]=VODKA Continued 游戏兼容层与启动器
+Exec=/usr/bin/vodka-continued-launcher
+Icon=vodka-continued
+Terminal=false
+Categories=Game;Emulator;
+StartupNotify=false
+StartupWMClass=vodka-continued-launcher

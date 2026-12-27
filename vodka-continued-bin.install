@@ -1,0 +1,9 @@
+post_install() {
+  echo "VODKA Continued is installed. Run 'vodka-continued-launcher' (or the menu"
+  echo "entry) to select the game folder and check the setup. If the shader"
+  echo "compiler is missing, run: sudo /opt/vodka-continued/linux/setup.sh --install-compiler"
+  echo
+  echo "Note: it shares ~/.local/share/vodka and ~/.cache/vodka with the original"
+  echo "vodka package. Do not run both at once; set LARP_LINUX_DATA / LARP_LINUX_CACHE"
+  echo "to separate folders if you need both."
+}
