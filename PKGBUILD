@@ -1,7 +1,7 @@
 # Maintainer: D Basso <dbas.so@poul.org>
 
 pkgname=strata-files
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux'
 url='https://stratafiles.io/ '
@@ -15,8 +15,6 @@ depends=(
   'glib2'
   'gvfs'
   'libxkbcommon'
-  'pango'
-  'poppler-glib'
   'unrar'
   'wayland'
   'xdg-utils'
@@ -40,13 +38,13 @@ optdepends=(
 )
 arch=('i686' 'x86_64')
 source=("https://github.com/lgse/strata/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d297cceba19742dbb6501acbc975695f07a957953739ff9d1fc1aab91142019e')
+sha256sums=('40f1f629643d5eb0457b80e2524176f849dcc7de71fc3895bafba0a51bbe3734')
 
 options=(!lto)
 
 prepare() {
     cd strata-$pkgver
-    export RUSTUP_TOOLCHAIN=stable
+    : ${RUSTUP_TOOLCHAIN:=stable}
     cargo fetch --locked --target host-tuple
 }
 
@@ -54,7 +52,7 @@ build() {
     cd strata-$pkgver
     export ZSTD_SYS_USE_PKG_CONFIG=1
     export CARGO_PROFILE_RELEASE_LTO=false
-    export RUSTUP_TOOLCHAIN=stable
+    : ${RUSTUP_TOOLCHAIN:=stable}
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release
 }
