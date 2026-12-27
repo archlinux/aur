@@ -1,0 +1,14 @@
+post_install() {
+    cat <<'MSG'
+==> ame-shell を入れました。残りの設定(どれも任意):
+    - ログイン画面を ame-shell に:        sudo sh /usr/share/ame-shell/greeter-setup.sh --prefix /usr --user "$USER"
+    - 通信と Bluetooth:                  sudo systemctl enable --now NetworkManager bluetooth
+    - 明るさの変更・Super 単独のランチャー: sudo usermod -aG video,input "$USER"
+    - 音(ユーザーのサービス):           systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service
+    ログイン画面のセッション一覧から「ame-shell (River 0.5)」を選んでください。
+MSG
+}
+
+post_upgrade() {
+    echo "==> ame-shell を更新しました。動いている ame-shell は ame-ctl restart で入れ替わります"
+}
