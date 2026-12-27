@@ -1,14 +1,14 @@
 pkgbase = typst-lsp-bin
 	pkgdesc = A brand-new language server for Typst
 	pkgver = 0.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nvarner/typst-lsp
 	arch = x86_64
 	arch = armv7h
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = typst-lsp
 	source_x86_64 = typst-lsp-x86_64-0.13.0::https://github.com/nvarner/typst-lsp/releases/download/v0.13.0/typst-lsp-x86_64-unknown-linux-gnu
 	sha256sums_x86_64 = c1253466314466529b74fe58258faafc1a2c3eb0fe36209a7161b1956d5e330a
