@@ -1,65 +1,80 @@
-# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
+# Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: Colm Hickey <colmohici@gmail.com>
 # Contributor: Kyle Keen <keenerd@gmail.com>
 
 pkgname=lib32-zeromq
 pkgver=4.3.5
-pkgrel=1
-pkgdesc='Fast messaging system built on sockets'
+pkgrel=3
+pkgdesc='Fast messaging system built on sockets. C and C++ bindings. aka 0MQ, ZMQ. (32-bit)'
 arch=(x86_64)
-url=https://www.zeromq.org
-license=(LGPL)
+url='http://www.zeromq.org'
+license=(MPL-2.0)
 depends=(
-  lib32-gcc-libs
   lib32-glibc
-  lib32-libpgm
+  lib32-gnutls
   lib32-libsodium
+  lib32-libpgm
+  lib32-gcc-libs
   zeromq
 )
 makedepends=(
-  cmake
   git
-  ninja
-  xmlto
+  cmake
 )
-_tag=622fc6dde99ee172ebaa9c8628d85a7a1995a21d
+provides=(libzmq.so)
 source=(
-  git+https://github.com/zeromq/libzmq.git?signed#tag=v${pkgver}
-  lib32-zeromq-openpgm.patch
+  "$pkgname::git+https://github.com/zeromq/libzmq?signed#tag=v$pkgver"
 )
-validpgpkeys=(A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E) # Luca Boccassi <luca.boccassi@gmail.com>
-sha256sums=('SKIP'
-            '59d3b09f15096fee4effb1916d0788243f41f6a0aa166ae53a8d876abc63fc48')
-
-prepare() {
-  cd libzmq
-  patch -Np1 -i ../lib32-zeromq-openpgm.patch
-}
-
-pkgver() {
-  cd libzmq
-  git describe --tags | sed 's/^v//'
-}
+sha512sums=('9e9df568ecffa2fd2d5e01860d3ac66e4826a15c1d32b9844382dd7a5ec03062d84480e1607d16a0b55a93f012bc479d16df211665b9b75e8b2bbefc52dab859')
+b2sums=('877078b6bf0a43a2394cb80201de24b9434be033e41a2e6523cda4c10dc3a09d0968e4b3bc889341d64d915659548fac1488e90ebd0dad00a7a37e7d27e5ad7e')
+validpgpkeys=('A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E') # Luca Boccassi <luca.boccassi@gmail.com>
 
 build() {
   export CC='gcc -m32'
   export CXX='g++ -m32'
-  export CXXFLAGS+=' -Wno-unused-function'
   export PKG_CONFIG=i686-pc-linux-gnu-pkg-config
-  cmake -S libzmq -B build -G Ninja \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_INSTALL_LIBDIR=lib32 \
-    -DWITH_DOC=OFF \
-    -DWITH_LIBSODIUM=ON \
-    -DWITH_OPENPGM=ON \
-    -DWITH_TLS=OFF \
-    -Wno-dev
+  # assertions use __FILE__, which would embed $srcdir in the library
+  export CXXFLAGS+=" -fmacro-prefix-map=$srcdir=."
+
+  local cmake_options=(
+    -S "$pkgname"
+    -B build
+    -D CMAKE_BUILD_TYPE=None
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_INSTALL_LIBDIR=lib32
+    -D CMAKE_CURRENT_BINARY_DIR=/usr
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+    -D BUILD_SHARED=ON
+    -D BUILD_STATIC=OFF
+    -D ENABLE_CPACK=OFF
+    -D ZMQ_BUILD_TESTS=ON
+    -D WITH_OPENPGM=ON
+    -D OPENPGM_PKGCONFIG_NAME=openpgm-5.3
+    -D WITH_LIBBSD=OFF
+    -D WITH_LIBSODIUM=ON
+    -D ENABLE_CURVE=ON
+    -D WITH_DOC=OFF
+    -W no-dev
+  )
+
+  cmake "${cmake_options[@]}"
+
   cmake --build build
 }
 
-package() {
-  DESTDIR="${pkgdir}" cmake --install build
-  rm -rf "${pkgdir}"/usr/{bin,include,share}
+check() {
+  # -j1: due to segfaults when running simultaneous tests
+  ctest \
+    --test-dir build \
+    --output-on-failure \
+    -j1 \
+    -E "test_(diffserv|zmq|ppoll_fd|zmq_poll_fd|connect_rid|heartbeats|radio_dish)"
 }
 
-# vim: ts=2 sw=2 et:
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+
+  # provided by zeromq
+  rm -r "$pkgdir"/usr/{bin,include,share}
+}

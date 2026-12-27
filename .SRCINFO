@@ -1,23 +1,22 @@
 pkgbase = lib32-zeromq
-	pkgdesc = Fast messaging system built on sockets
+	pkgdesc = Fast messaging system built on sockets. C and C++ bindings. aka 0MQ, ZMQ. (32-bit)
 	pkgver = 4.3.5
-	pkgrel = 1
-	url = https://www.zeromq.org
+	pkgrel = 3
+	url = http://www.zeromq.org
 	arch = x86_64
-	license = LGPL
-	makedepends = cmake
+	license = MPL-2.0
 	makedepends = git
-	makedepends = ninja
-	makedepends = xmlto
-	depends = lib32-gcc-libs
+	makedepends = cmake
 	depends = lib32-glibc
-	depends = lib32-libpgm
+	depends = lib32-gnutls
 	depends = lib32-libsodium
+	depends = lib32-libpgm
+	depends = lib32-gcc-libs
 	depends = zeromq
-	source = git+https://github.com/zeromq/libzmq.git?signed#tag=v4.3.5
-	source = lib32-zeromq-openpgm.patch
+	provides = libzmq.so
+	source = lib32-zeromq::git+https://github.com/zeromq/libzmq?signed#tag=v4.3.5
 	validpgpkeys = A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E
-	sha256sums = SKIP
-	sha256sums = 59d3b09f15096fee4effb1916d0788243f41f6a0aa166ae53a8d876abc63fc48
+	sha512sums = 9e9df568ecffa2fd2d5e01860d3ac66e4826a15c1d32b9844382dd7a5ec03062d84480e1607d16a0b55a93f012bc479d16df211665b9b75e8b2bbefc52dab859
+	b2sums = 877078b6bf0a43a2394cb80201de24b9434be033e41a2e6523cda4c10dc3a09d0968e4b3bc889341d64d915659548fac1488e90ebd0dad00a7a37e7d27e5ad7e
 
 pkgname = lib32-zeromq
