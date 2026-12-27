@@ -3,7 +3,7 @@
 
 _pkgname=pymssql
 pkgname=python-pymssql
-pkgver=2.4.8
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='DB-API (PEP-249) interface to Microsoft SQL Server'
 arch=('x86_64')
@@ -30,12 +30,7 @@ checkdepends=(
   python-sqlalchemy
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha512sums=('c4dc73fabd2e18a739fb3da0422b0fc0becaa6e6459f55af8a926350e38e0f7947d7761fd7fee6ce09646f660f3dd4c1ce6f6d10d0e8e685451a3df640486eee')
-
-prepare() {
-  cd "${_pkgname}-${pkgver}"
-  sed -i 's/^license.*$/license-files = [ "LICENSE" ]/' pyproject.toml
-}
+sha512sums=('9272cd7247b2bb5b4c8abfe1c6e3ceaec6547b3778e231e04507b8d75cdcf316a75644335c5fbba1d259be83ecc9525e85450921c773d4f5b9ed1753b07f8109')
 
 build() {
   cd "${_pkgname}-${pkgver}"
