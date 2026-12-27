@@ -1,6 +1,6 @@
 # Maintainer: ftiasch <ftiasch0@gmail.com>
 pkgname=backlog.md
-pkgver=2.0.6
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Markdown-native Task Manager & Kanban visualizer for any Git repository"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('backlog')
 conflicts=('backlog')
 
 source=("$pkgname-$pkgver::https://github.com/MrLesk/Backlog.md/releases/download/v${pkgver}/backlog-bun-linux-x64")
-sha256sums=('6f5dfb2d829fdb9cb29b1a81908b61689b635f56d976c831a4801e57e6a72be3')
+sha256sums=('42abee04e8fe8ade527e3000ddc0464902c54afd118d2be4a9c223ab3ca0fec9')
 
 # Stripping breaks the embedded Bun application.
 options=('!strip')
