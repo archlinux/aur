@@ -6,7 +6,7 @@
 
 pkgname=python-autopwn-suite
 _name=autopwn_suite
-pkgver=2.12.0
+pkgver=2.13.0
 pkgrel=1
 pkgdesc="Automated vulnerability scanning and exploitation tool"
 arch=('any')
@@ -27,7 +27,7 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-poetry-core')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('509c63c78870d4110ffc21e958bbe9758ea3188240afe39fe68ad3012e9e6a09')
+sha256sums=('21b1e6737d6f6a792bf400f0fb5706b5b00a83fbb5682d1d9e38da145569fe44')
 
 build() {
   cd "${_name}-${pkgver}"
