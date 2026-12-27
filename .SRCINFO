@@ -10,7 +10,6 @@ pkgbase = minecraft-launcher
 	depends = libgcc
 	depends = libstdc++
 	depends = zlib
-	depends = libgpg-error
 	depends = nss
 	depends = alsa-lib
 	optdepends = flite: narrator support
