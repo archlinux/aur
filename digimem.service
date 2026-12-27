@@ -1,0 +1,12 @@
+[Unit]
+Description=DigiMem face synchronization
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/digimem service
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

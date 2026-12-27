@@ -1,0 +1,5 @@
+[digimem]
+source = "github"
+github = "keithvassallomt/digikam-memories-sync"
+use_max_tag = true
+prefix = "v"

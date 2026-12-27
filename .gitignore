@@ -1,0 +1,10 @@
+# Ignore everything
+*
+
+# Except these files
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!digimem.service
+!linux-only.patch
+!PKGBUILD

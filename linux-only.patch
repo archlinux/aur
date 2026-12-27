@@ -1,0 +1,704 @@
+# Built by Chat GPT on 26/12/2026
+diff --git a/digimem/autostart.py b/digimem/autostart.py
+index 09908bb..0ff8f76 100644
+--- a/digimem/autostart.py
++++ b/digimem/autostart.py
+@@ -1,8 +1,8 @@
+ """Start DigiMem when the user logs in.
+ 
+-Each platform gets the mechanism a user would expect there. The unit or entry
+-always names the interpreter that installed it, so a virtual environment keeps
+-working.
++Uses systemd user units where available and XDG autostart otherwise. The
++unit or entry always names the interpreter that installed it, so a virtual
++environment keeps working.
+ """
+ from __future__ import annotations
+ 
+@@ -10,7 +10,6 @@ import logging
+ import os
+ import shutil
+ import subprocess
+-import sys
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -20,9 +19,6 @@ from .service import EXIT_ALREADY_RUNNING
+ LOG = logging.getLogger(__name__)
+ 
+ SERVICE_NAME = "digimem"
+-LAUNCH_AGENT_ID = "com.keithvassallo.digimem"
+-WINDOWS_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+-WINDOWS_VALUE = "DigiMem"
+ 
+ 
+ def _command(config_dir: str | Path | None = None) -> list[str]:
+@@ -42,11 +38,7 @@ def _has_systemd() -> bool:
+ 
+ 
+ def mechanism() -> str:
+-    """Which autostart mechanism applies on this machine."""
+-    if sys.platform == "win32":
+-        return "registry"
+-    if sys.platform == "darwin":
+-        return "launchd"
++    """Which Linux autostart mechanism applies on this machine."""
+     return "systemd" if _has_systemd() else "xdg"
+ 
+ 
+@@ -62,18 +54,12 @@ def xdg_autostart_path() -> Path:
+     return base / "autostart" / f"{SERVICE_NAME}.desktop"
+ 
+ 
+-def launch_agent_path() -> Path:
+-    return Path.home() / "Library" / "LaunchAgents" / f"{LAUNCH_AGENT_ID}.plist"
+-
+-
+ def entry_path() -> Path | None:
+     kind = mechanism()
+     if kind == "systemd":
+         return systemd_unit_path()
+     if kind == "xdg":
+         return xdg_autostart_path()
+-    if kind == "launchd":
+-        return launch_agent_path()
+     return None
+ 
+ 
+@@ -120,33 +106,6 @@ X-GNOME-Autostart-enabled=true
+ """
+ 
+ 
+-def _launch_agent(config_dir: str | Path | None) -> str:
+-    arguments = "".join(f"\t\t<string>{part}</string>\n" for part in _command(config_dir))
+-    root = relaunch.working_directory()
+-    directory = (
+-        f"\t<key>WorkingDirectory</key>\n\t<string>{root}</string>\n" if root else ""
+-    )
+-    return f"""<?xml version="1.0" encoding="UTF-8"?>
+-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+-<plist version="1.0">
+-<dict>
+-\t<key>Label</key>
+-\t<string>{LAUNCH_AGENT_ID}</string>
+-\t<key>ProgramArguments</key>
+-\t<array>
+-{arguments}\t</array>
+-{directory}\t<key>RunAtLoad</key>
+-\t<true/>
+-\t<key>KeepAlive</key>
+-\t<dict>
+-\t\t<key>SuccessfulExit</key>
+-\t\t<false/>
+-\t</dict>
+-</dict>
+-</plist>
+-"""
+-
+-
+ # ------------------------------------------------------------------- actions
+ 
+ def _systemctl(*arguments: str) -> tuple[int, str]:
+@@ -170,12 +129,7 @@ def supervisor() -> tuple[str, str] | None:
+     after a later crash, and its status would contradict what is really
+     running. Knowing who is in charge is what lets a restart ask them instead.
+     """
+-    if sys.platform == "darwin":
+-        # launchd names the job it started in the process's own environment.
+-        label = os.environ.get("XPC_SERVICE_NAME", "")
+-        return ("launchd", LAUNCH_AGENT_ID) if label == LAUNCH_AGENT_ID else None
+-    if sys.platform == "win32" or not _has_systemd():
+-        # The registry and an XDG entry start a process and then forget it.
++    if not _has_systemd():
+         return None
+     unit = f"{SERVICE_NAME}.service"
+     code, answer = _systemctl("show", "-p", "MainPID", "--value", unit)
+@@ -201,25 +155,12 @@ def restart_supervised(found: tuple[str, str]) -> None:
+         if code != 0:
+             raise RuntimeError(f"systemd refused the restart: {answer}")
+         return
+-    try:
+-        finished = subprocess.run(
+-            ["launchctl", "kickstart", "-k", f"gui/{os.getuid()}/{name}"],
+-            capture_output=True, text=True, check=False, timeout=20,
+-        )
+-    except (OSError, subprocess.SubprocessError) as error:
+-        raise RuntimeError(f"launchd could not be reached: {error}") from error
+-    if finished.returncode != 0:
+-        raise RuntimeError(
+-            f"launchd refused the restart: {(finished.stderr or '').strip()}"
+-        )
++    raise RuntimeError(f"Unsupported supervisor: {kind}")
+ 
+ 
+ def enable(config_dir: str | Path | None = None, *, start: bool = True) -> dict[str, Any]:
+     """Install the login entry. Returns what was written and whether it started."""
+     kind = mechanism()
+-    if kind == "registry":
+-        return _enable_registry(config_dir)
+-
+     path = entry_path()
+     assert path is not None
+     path.parent.mkdir(parents=True, exist_ok=True)
+@@ -233,38 +174,18 @@ def enable(config_dir: str | Path | None = None, *, start: bool = True) -> dict[
+             _systemctl("start", f"{SERVICE_NAME}.service")
+     elif kind == "xdg":
+         path.write_text(_xdg_desktop(config_dir), encoding="utf-8")
+-    else:
+-        path.write_text(_launch_agent(config_dir), encoding="utf-8")
+-        subprocess.run(
+-            ["launchctl", "unload", str(path)], capture_output=True, check=False, timeout=20
+-        )
+-        finished = subprocess.run(
+-            ["launchctl", "load", str(path)], capture_output=True, text=True, check=False, timeout=20
+-        )
+-        if finished.returncode != 0:
+-            raise RuntimeError(
+-                f"launchctl refused to load the agent: {(finished.stderr or '').strip()}"
+-            )
+     return {"enabled": True, "mechanism": kind, "path": str(path)}
+ 
+ 
+ def disable(config_dir: str | Path | None = None) -> dict[str, Any]:
+     """Remove the login entry. Leaves any running service alone."""
+     kind = mechanism()
+-    if kind == "registry":
+-        return _disable_registry()
+-
+     path = entry_path()
+     assert path is not None
+     if kind == "systemd":
+         _systemctl("disable", f"{SERVICE_NAME}.service")
+         path.unlink(missing_ok=True)
+         _systemctl("daemon-reload")
+-    elif kind == "launchd":
+-        subprocess.run(
+-            ["launchctl", "unload", str(path)], capture_output=True, check=False, timeout=20
+-        )
+-        path.unlink(missing_ok=True)
+     else:
+         path.unlink(missing_ok=True)
+     return {"enabled": False, "mechanism": kind, "path": str(path)}
+@@ -272,8 +193,6 @@ def disable(config_dir: str | Path | None = None) -> dict[str, Any]:
+ 
+ def status() -> dict[str, Any]:
+     kind = mechanism()
+-    if kind == "registry":
+-        return _status_registry()
+     path = entry_path()
+     return {
+         "supported": True,
+@@ -283,62 +202,3 @@ def status() -> dict[str, Any]:
+     }
+ 
+ 
+-# ------------------------------------------------------------------- Windows
+-
+-def _open_run_key(write: bool):  # type: ignore[no-untyped-def]
+-    import winreg  # type: ignore[import-not-found]
+-
+-    access = winreg.KEY_SET_VALUE if write else winreg.KEY_READ
+-    return winreg.OpenKey(winreg.HKEY_CURRENT_USER, WINDOWS_RUN_KEY, 0, access)
+-
+-
+-def _windows_command(config_dir: str | Path | None) -> str:
+-    # A login item wants the form that opens no console window.
+-    parts = relaunch.command("service", config_dir, windowless=True)
+-    command = " ".join(_quote(part) for part in parts)
+-    root = relaunch.working_directory()
+-    if root is None:
+-        return command
+-    # A Run value is a command line with no working directory of its own, so a
+-    # source checkout has to be moved into first. Only a checkout needs this;
+-    # an installed or frozen DigiMem finds itself without help.
+-    return f'cmd /c cd /d {_quote(str(root))} && {command}'
+-
+-
+-def _enable_registry(config_dir: str | Path | None) -> dict[str, Any]:
+-    import winreg  # type: ignore[import-not-found]
+-
+-    with _open_run_key(write=True) as key:
+-        winreg.SetValueEx(key, WINDOWS_VALUE, 0, winreg.REG_SZ, _windows_command(config_dir))
+-    return {"enabled": True, "mechanism": "registry", "path": f"HKCU\\{WINDOWS_RUN_KEY}"}
+-
+-
+-def _disable_registry() -> dict[str, Any]:
+-    import winreg  # type: ignore[import-not-found]
+-
+-    try:
+-        with _open_run_key(write=True) as key:
+-            winreg.DeleteValue(key, WINDOWS_VALUE)
+-    except FileNotFoundError:
+-        pass
+-    return {"enabled": False, "mechanism": "registry", "path": f"HKCU\\{WINDOWS_RUN_KEY}"}
+-
+-
+-def _status_registry() -> dict[str, Any]:
+-    import winreg  # type: ignore[import-not-found]
+-
+-    enabled = False
+-    try:
+-        with _open_run_key(write=False) as key:
+-            winreg.QueryValueEx(key, WINDOWS_VALUE)
+-            enabled = True
+-    except FileNotFoundError:
+-        enabled = False
+-    except OSError:
+-        enabled = False
+-    return {
+-        "supported": True,
+-        "mechanism": "registry",
+-        "path": f"HKCU\\{WINDOWS_RUN_KEY}",
+-        "enabled": enabled,
+-    }
+diff --git a/digimem/desktop.py b/digimem/desktop.py
+index b53540d..93259cf 100644
+--- a/digimem/desktop.py
++++ b/digimem/desktop.py
+@@ -8,24 +8,15 @@ Where the desktop can act on a notification, it carries a button that opens the
+ screen the message is about, so a closed window is one press away rather than a
+ hunt through the application menu.
+ 
+-The two desktops that can do it do it differently. Linux waits on notify-send
+-and runs code when the button comes back, which can start a stopped service
+-before opening it. Windows hands a URL to the shell through protocol
+-activation, which is the one kind of toast action that needs no registered COM
+-server; nothing runs in this process, so a stopped service stays stopped.
+-macOS needs a process of its own, because a notification belongs to an
+-application and its answer arrives on a run loop: see macos_notify.py, which
+-keeps the same contract notify-send does. Only DigiMem.app can post one, so
+-anywhere else the message falls back to having nothing to press.
++Linux notifications use notify-send. When supported, the action button can
++open the relevant interface screen.
+ """
+ from __future__ import annotations
+ 
+ import functools
+-import html
+ import logging
+ import shutil
+ import subprocess
+-import sys
+ import threading
+ from dataclasses import dataclass
+ from typing import Any, Callable
+@@ -54,11 +45,7 @@ class OpenAction:
+ 
+ 
+ def available() -> bool:
+-    """Whether this machine can show one at all."""
+-    if sys.platform == "darwin":
+-        return shutil.which("osascript") is not None
+-    if sys.platform == "win32":
+-        return shutil.which("powershell") is not None or shutil.which("pwsh") is not None
++    """Whether Linux desktop notifications are available."""
+     return shutil.which("notify-send") is not None
+ 
+ 
+@@ -84,40 +71,6 @@ def _run(command: list[str], *, stdin: str | None = None) -> bool:
+     return True
+ 
+ 
+-def _escape_applescript(value: str) -> str:
+-    return value.replace("\\", "\\\\").replace('"', '\\"')
+-
+-
+-def _escape_powershell(value: str) -> str:
+-    return value.replace("'", "''")
+-
+-
+-def _toast_xml(title: str, body: str, open_action: "OpenAction | None") -> str:
+-    """One Windows toast, with the button the shell can act on by itself.
+-
+-    ``activationType="protocol"`` asks the shell to open the address, which is
+-    the only activation a toast gets without the application registering a COM
+-    server for the notification platform to call back into.
+-    """
+-    text = (
+-        f"<text>{html.escape(title)}</text>"
+-        f"<text>{html.escape(body)}</text>"
+-    )
+-    actions = ""
+-    launch = ""
+-    if open_action is not None and open_action.url:
+-        address = html.escape(open_action.url)
+-        launch = f' activationType="protocol" launch="{address}"'
+-        actions = (
+-            f"<actions><action content=\"{html.escape(OPEN_LABEL)}\" "
+-            f'activationType="protocol" arguments="{address}"/></actions>'
+-        )
+-    return (
+-        f"<toast{launch}><visual><binding template=\"ToastGeneric\">"
+-        f"{text}</binding></visual>{actions}</toast>"
+-    )
+-
+-
+ @functools.cache
+ def _notify_send_takes_actions() -> bool:
+     """Whether this notify-send is new enough to put a button on one."""
+@@ -131,33 +84,6 @@ def _notify_send_takes_actions() -> bool:
+     return "--action" in (finished.stdout or "") + (finished.stderr or "")
+ 
+ 
+-@functools.cache
+-def _macos_notifier() -> list[str] | None:
+-    """The command that posts a notification this application can act on.
+-
+-    Only DigiMem.app can: a notification belongs to an application, and an
+-    interpreter running from a checkout is not one. The probe shows nothing
+-    and asks for no permission, so a machine that cannot do this is never
+-    interrupted to be told so.
+-    """
+-    from . import relaunch
+-
+-    if not relaunch.frozen():
+-        return None
+-    command = relaunch.command("notify")
+-    try:
+-        finished = subprocess.run(
+-            command + ["--probe"],
+-            text=True, capture_output=True, timeout=TIMEOUT_SECONDS, check=False,
+-        )
+-    except (OSError, subprocess.SubprocessError):
+-        return None
+-    if finished.returncode != 0:
+-        LOG.debug("No macOS notification centre: %s", (finished.stderr or "").strip())
+-        return None
+-    return command
+-
+-
+ def _send_with_action(
+     command: list[str],
+     on_open: Callable[[], None],
+@@ -215,40 +141,6 @@ def send(
+     """Show one notification. Returns whether the platform accepted it."""
+     if not title:
+         return False
+-    if sys.platform == "darwin":
+-        script = (
+-            f'display notification "{_escape_applescript(body)}" '
+-            f'with title "{_escape_applescript(APP_NAME)}" '
+-            f'subtitle "{_escape_applescript(title)}"'
+-        )
+-        plain = ["osascript", "-e", script]
+-        helper = _macos_notifier() if open_action is not None else None
+-        if helper is not None:
+-            return _send_with_action(
+-                helper + [
+-                    "--title", title, "--body", body,
+-                    "--action", OPEN_LABEL, "--timeout", str(ACTION_WAIT_SECONDS),
+-                ],
+-                open_action.show,
+-                on_failure=lambda: _run(plain),
+-            )
+-        return _run(plain)
+-
+-    if sys.platform == "win32":
+-        shell = shutil.which("pwsh") or shutil.which("powershell")
+-        if shell is None:
+-            return False
+-        xml = _escape_powershell(_toast_xml(title, body, open_action))
+-        script = f"""
+-[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
+-[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] > $null
+-$xml = New-Object Windows.Data.Xml.Dom.XmlDocument
+-$xml.LoadXml('{xml}')
+-$toast = [Windows.UI.Notifications.ToastNotification]::new($xml)
+-[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('{APP_NAME}').Show($toast)
+-"""
+-        return _run([shell, "-NoProfile", "-NonInteractive", "-Command", "-"], stdin=script)
+-
+     command = ["notify-send", "--app-name", APP_NAME]
+     if urgent:
+         command += ["--urgency", "critical"]
+diff --git a/digimem/entrypoint.py b/digimem/entrypoint.py
+index 1b52b5e..ed91f93 100644
+--- a/digimem/entrypoint.py
++++ b/digimem/entrypoint.py
+@@ -5,9 +5,7 @@ import argparse
+ import sys
+ from pathlib import Path
+ 
+-# "notify" is DigiMem talking to itself: the macOS notification helper runs as
+-# a process of its own, so it needs a command, but nobody types it.
+-COMMANDS = ("ui", "run", "service", "autostart", "shortcuts", "notify")
++COMMANDS = ("ui", "run", "service", "autostart", "shortcuts")
+ 
+ USAGE = """digimem [command]
+ 
+@@ -44,10 +42,6 @@ def main(argv: list[str] | None = None) -> int:
+         return _service(args)
+     if command == "autostart":
+         return _autostart(args)
+-    if command == "notify":
+-        from .macos_notify import main as notify_main
+-
+-        return notify_main(args)
+     return _shortcuts(args)
+ 
+ 
+diff --git a/digimem/service.py b/digimem/service.py
+index 3aab5b9..936d09d 100644
+--- a/digimem/service.py
++++ b/digimem/service.py
+@@ -48,15 +48,9 @@ class ServiceLock:
+         self.path.parent.mkdir(parents=True, exist_ok=True)
+         handle = open(self.path, "a+b")
+         try:
+-            if sys.platform == "win32":
+-                import msvcrt
++            import fcntl
+ 
+-                handle.seek(0)
+-                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+-            else:
+-                import fcntl
+-
+-                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
++            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+         except OSError:
+             handle.close()
+             return False
+@@ -71,15 +65,9 @@ class ServiceLock:
+         if self.handle is None:
+             return
+         try:
+-            if sys.platform == "win32":
+-                import msvcrt
+-
+-                self.handle.seek(0)
+-                msvcrt.locking(self.handle.fileno(), msvcrt.LK_UNLCK, 1)
+-            else:
+-                import fcntl
++            import fcntl
+ 
+-                fcntl.flock(self.handle.fileno(), fcntl.LOCK_UN)
++            fcntl.flock(self.handle.fileno(), fcntl.LOCK_UN)
+         except OSError:
+             pass
+         finally:
+diff --git a/digimem/settings.py b/digimem/settings.py
+index 01dde1d..b9eb51e 100644
+--- a/digimem/settings.py
++++ b/digimem/settings.py
+@@ -5,7 +5,6 @@ import copy
+ import json
+ import logging
+ import os
+-import sys
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -74,10 +73,6 @@ LIBRARY_KEYS = (
+ 
+ 
+ def _config_base() -> Path:
+-    if sys.platform == "win32":
+-        return Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+-    if sys.platform == "darwin":
+-        return Path.home() / "Library" / "Application Support"
+     return Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+ 
+ 
+diff --git a/digimem/shortcuts.py b/digimem/shortcuts.py
+index 16358d9..d905724 100644
+--- a/digimem/shortcuts.py
++++ b/digimem/shortcuts.py
+@@ -7,10 +7,8 @@ from __future__ import annotations
+ 
+ import logging
+ import os
+-import shutil
+ import stat
+ import subprocess
+-import sys
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -48,23 +46,8 @@ def _quote(value: str) -> str:
+     return '"' + value.replace('"', '\\"') + '"'
+ 
+ 
+-def _start_menu() -> Path:
+-    base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+-    return base / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+-
+-
+ def shortcut_paths() -> list[Path]:
+-    """Everywhere a shortcut may be, the preferred shape first.
+-
+-    Windows has two: a .lnk, which can carry an icon, and the .cmd that is
+-    written when there is no PowerShell to create one. Both are listed so that
+-    installing again replaces the other rather than leaving two menu entries.
+-    """
+-    if sys.platform == "win32":
+-        base = _start_menu()
+-        return [base / f"{APP_NAME}.lnk", base / f"{APP_NAME}.cmd"]
+-    if sys.platform == "darwin":
+-        return [Path.home() / "Applications" / f"{APP_NAME}.app"]
++    """The Linux application-menu shortcut path."""
+     base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+     return [base / "applications" / f"{FILE_STEM}.desktop"]
+ 
+@@ -104,124 +87,10 @@ def _install_linux(config_dir: str | Path | None, path: Path) -> None:
+     )
+ 
+ 
+-def _install_macos(config_dir: str | Path | None, bundle: Path) -> None:
+-    binaries = bundle / "Contents" / "MacOS"
+-    binaries.mkdir(parents=True, exist_ok=True)
+-    resources = bundle / "Contents" / "Resources"
+-    resources.mkdir(parents=True, exist_ok=True)
+-    shutil.copyfile(icon_path(".icns"), resources / f"{FILE_STEM}.icns")
+-    arguments = " ".join(_quote(part) for part in _command(config_dir))
+-    runner = binaries / FILE_STEM
+-    root = working_directory()
+-    move = f'cd "{root}" || exit 1\n' if root else ""
+-    runner.write_text(f"#!/bin/sh\n{move}exec {arguments}\n", encoding="utf-8")
+-    runner.chmod(runner.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+-    (bundle / "Contents" / "Info.plist").write_text(
+-        f"""<?xml version="1.0" encoding="UTF-8"?>
+-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+-<plist version="1.0">
+-<dict>
+-\t<key>CFBundleName</key>
+-\t<string>{APP_NAME}</string>
+-\t<key>CFBundleDisplayName</key>
+-\t<string>{APP_NAME}</string>
+-\t<key>CFBundleIdentifier</key>
+-\t<string>com.keithvassallo.digimem</string>
+-\t<key>CFBundleExecutable</key>
+-\t<string>{FILE_STEM}</string>
+-\t<key>CFBundleIconFile</key>
+-\t<string>{FILE_STEM}</string>
+-\t<key>CFBundlePackageType</key>
+-\t<string>APPL</string>
+-\t<key>LSUIElement</key>
+-\t<false/>
+-</dict>
+-</plist>
+-""",
+-        encoding="utf-8",
+-    )
+-
+-
+-def _windows_target(config_dir: str | Path | None) -> tuple[str, str]:
+-    """What a Start Menu entry points at, and what it passes.
+-
+-    A .lnk keeps the two apart, so the command is split here rather than
+-    quoted into one string.
+-    """
+-    executable, *arguments = _command(config_dir)
+-    return executable, " ".join(_quote(part) for part in arguments)
+-
+-
+-def _ps_quote(value: str) -> str:
+-    """A PowerShell single-quoted string, where '' is a literal quote."""
+-    return "'" + str(value).replace("'", "''") + "'"
+-
+-
+-def shortcut_script(target: Path, config_dir: str | Path | None) -> str:
+-    """The PowerShell that writes the .lnk.
+-
+-    A .lnk is the only Start Menu entry that can carry an icon, and creating
+-    one needs COM. PowerShell has COM and is already required on Windows for
+-    notifications, so this costs no new dependency.
+-    """
+-    return "; ".join([
+-        "$s = (New-Object -ComObject WScript.Shell)"
+-        f".CreateShortcut({_ps_quote(target)})",
+-        f"$s.TargetPath = {_ps_quote(_windows_target(config_dir)[0])}",
+-        f"$s.Arguments = {_ps_quote(_windows_target(config_dir)[1])}",
+-        *([f"$s.WorkingDirectory = {_ps_quote(working_directory())}"]
+-          if working_directory() else []),
+-        f"$s.IconLocation = {_ps_quote(icon_path('.ico'))}",
+-        f"$s.Description = {_ps_quote('Keep digiKam and Nextcloud Memories faces in sync')}",
+-        "$s.Save()",
+-    ])
+-
+-
+-def _install_windows(config_dir: str | Path | None, path: Path) -> Path:
+-    """Write a .lnk, or a .cmd on a machine with no PowerShell.
+-
+-    The fallback is searchable and clickable in the same way; it simply shows
+-    the batch-file icon, because nothing can attach one to a .cmd.
+-    """
+-    path.parent.mkdir(parents=True, exist_ok=True)
+-    shell = shutil.which("pwsh") or shutil.which("powershell")
+-    if shell is not None:
+-        finished = subprocess.run(
+-            [shell, "-NoProfile", "-NonInteractive", "-Command",
+-             shortcut_script(path, config_dir)],
+-            capture_output=True, text=True, check=False, timeout=60,
+-        )
+-        if finished.returncode == 0 and path.is_file():
+-            return path
+-        LOG.warning(
+-            "Could not create the Start Menu shortcut (%s); falling back to a .cmd",
+-            (finished.stderr or "").strip() or finished.returncode,
+-        )
+-
+-    fallback = path.with_suffix(".cmd")
+-    executable, arguments = _windows_target(config_dir)
+-    command = " ".join([_quote(executable), arguments])
+-    root = working_directory()
+-    move = f'cd /d "{root}"\r\n' if root else ""
+-    fallback.write_text(
+-        "@echo off\r\n" + move + "start \"\" " + command + "\r\n", encoding="utf-8"
+-    )
+-    return fallback
+-
+-
+ def install(config_dir: str | Path | None = None) -> dict[str, Any]:
+-    """Create the shortcut for this platform and return where it went."""
++    """Create the Linux application-menu shortcut and return where it went."""
+     path = shortcut_path()
+-    if sys.platform == "win32":
+-        written = _install_windows(config_dir, path)
+-        # Whichever shape was not written is a leftover from before, and two
+-        # entries for one application is worse than none.
+-        _remove(*[other for other in shortcut_paths() if other != written])
+-        path = written
+-    elif sys.platform == "darwin":
+-        _install_macos(config_dir, path)
+-    else:
+-        _install_linux(config_dir, path)
++    _install_linux(config_dir, path)
+     LOG.info("Installed the %s shortcut at %s", APP_NAME, path)
+     return {"installed": True, "path": str(path)}
+ 
+diff --git a/pyproject.toml b/pyproject.toml
+index 211972a..0a2daf3 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -23,18 +23,9 @@ desktop = [
+   "keyring>=25",
+   "psutil>=5.9",
+ ]
+-# The macOS build only. A notification with a button has to be posted by the
+-# application bundle, which means talking to UserNotifications directly.
+-macos = [
+-  "pyobjc-framework-Cocoa>=10.0; sys_platform == 'darwin'",
+-  "pyobjc-framework-UserNotifications>=10.0; sys_platform == 'darwin'",
+-]
+-
+ [project.scripts]
+ digimem = "digimem.entrypoint:main"
+ 
+-[project.gui-scripts]
+-digimemw = "digimem.entrypoint:main"
+ 
+ [tool.setuptools.dynamic]
+ version = { attr = "digimem.__version__" }
+diff --git a/scripts/changelog.py b/scripts/changelog.py
+old mode 100755
+new mode 100644
+diff --git a/scripts/release_notes.py b/scripts/release_notes.py
+old mode 100755
+new mode 100644
+diff --git a/scripts/set_version.py b/scripts/set_version.py
+old mode 100755
+new mode 100644
+diff --git a/sync_faces.py b/sync_faces.py
+old mode 100755
+new mode 100644
