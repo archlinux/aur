@@ -1,0 +1,16 @@
+pkgbase = gibdns-desec
+	pkgdesc = gibdns provider for deSEC DNS
+	pkgver = 0.4.0
+	pkgrel = 2
+	url = https://gitfield.org/gibdns/gibdns-desec
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	depends = glibc
+	depends = ca-certificates
+	options = !debug
+	source = gibdns-desec-0.4.0.tar.gz::https://gitfield.org/api/v1/repos/gibdns/gibdns-desec/archive/v0.4.0.tar.gz
+	b2sums = a4112439537dbc394771212b778ba5c7c64a9f5abcb45b92691824e91e76f4fb3141979744f4e3e8e9c01ccfc92d346ad3ae2348ccc909c1c4881fcce62e0d49
+
+pkgname = gibdns-desec
