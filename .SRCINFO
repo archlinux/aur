@@ -1,6 +1,6 @@
 pkgbase = chat2db-pro-bin
 	pkgdesc = AI-driven database tool and SQL client (Pro, bundled JRE)
-	pkgver = 5.3.0
+	pkgver = 5.3.899
 	pkgrel = 1
 	url = https://chat2db.ai/
 	arch = aarch64
@@ -22,15 +22,15 @@ pkgbase = chat2db-pro-bin
 	depends = libxdamage
 	depends = freetype2
 	depends = libxcursor
-	provides = chat2db-pro=5.3.0
+	provides = chat2db-pro=5.3.899
 	conflicts = chat2db-pro
 	options = !emptydirs
 	options = !strip
 	source = chat2db-pro.sh
 	sha256sums = c7fd231e89bcd574e01084173ce3f59b292ff08fcf6fe7ef272b2c2636cc5a03
 	source_aarch64 = Chat2DB-Pro-arm64-latest.rpm::https://download.chat2db-ai.com/download/latest/Chat2DB-Pro-arm64-latest.rpm
-	sha256sums_aarch64 = 3d456049f7baddf37e74e80e2b39679374c9d63441e1e9c05017d4e7d68885a0
+	sha256sums_aarch64 = e92c39a35a959dd306958c9f5b5b0095423f1ad730a73592d9a0b2c1a39e5218
 	source_x86_64 = Chat2DB-Pro-latest.rpm::https://download.chat2db-ai.com/download/latest/Chat2DB-Pro-latest.rpm
-	sha256sums_x86_64 = a8ece8e1aabad533cbc197d7844b39643edb2eec920ac091a64ddd117f5684d8
+	sha256sums_x86_64 = 888df2c2bf50763f68d27a0171b6bae1e876e7e9b3c5b1c5dafb4d3d5d7795ae
 
 pkgname = chat2db-pro-bin
