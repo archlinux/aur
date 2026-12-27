@@ -178,7 +178,7 @@ check() {
 
 package_sdrmm() {
     pkgdesc="Modular, client-server software-defined radio receiver (headless server)"
-    depends=('gcc-libs' 'glibc')
+    depends=('libgcc' 'glibc')
     optdepends=('alsa-lib: ALSA audio output for the server (dlopened at run time)'
                 'soapysdr: radios through SoapySDR modules'
                 'libsdrplay: SDRplay radios (SDRplay API, dlopened)'
@@ -200,9 +200,31 @@ package_sdrmm-app() {
     # 156.0.26): nss/nspr, at-spi2-core, libcups, the X libraries, libgbm, libxkbcommon,
     # libudev (systemd-libs), alsa-lib and expat. They must be declared, or the app fails
     # at start-up and check()'s ldd assertion trips on a headless build host.
-    depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc'
-             'libcups' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
-             'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'sdrmm' 'systemd-libs')
+    depends=(
+             'alsa-lib'
+             'at-spi2-core'
+             'cairo'
+             'dbus'
+             'expat'
+             'libgcc'
+             'glib2'
+             'glibc'
+             'libcups'
+             'libx11'
+             'libxcb'
+             'libxcomposite'
+             'libxdamage'
+             'libxext'
+             'libxfixes'
+             'libxkbcommon'
+             'libxrandr'
+             'mesa'
+             'nspr'
+             'nss'
+             'pango'
+             'sdrmm'
+             'systemd-libs'
+    )
     optdepends=('soapysdr: radios through SoapySDR modules'
                 'libsdrplay: SDRplay radios (SDRplay API, dlopened)'
                 'vulkan-icd-loader: GPU FFT (dlopened)')

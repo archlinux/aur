@@ -45,7 +45,7 @@ pkgbase = sdrmm
 
 pkgname = sdrmm
 	pkgdesc = Modular, client-server software-defined radio receiver (headless server)
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	optdepends = alsa-lib: ALSA audio output for the server (dlopened at run time)
 	optdepends = soapysdr: radios through SoapySDR modules
@@ -60,7 +60,7 @@ pkgname = sdrmm-app
 	depends = cairo
 	depends = dbus
 	depends = expat
-	depends = gcc-libs
+	depends = libgcc
 	depends = glib2
 	depends = glibc
 	depends = libcups
