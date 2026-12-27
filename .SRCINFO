@@ -1,0 +1,31 @@
+pkgbase = peerlark-desktop
+	pkgdesc = Desktop app for the Peerlark (formerly Weft) overlay network: a window and an icon in the panel
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/justusjz/weft
+	install = peerlark-desktop.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = OFL-1.1
+	makedepends = cargo
+	depends = peerlark>=0.3.3
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	optdepends = polkit: manage networks with an administrator's password
+	optdepends = xdg-desktop-portal: choose a file to import
+	options = !lto
+	options = !debug
+	backup = etc/xdg/autostart/dev.nefario.weft.tray.desktop
+	source = peerlark-0.3.3.tar.gz::https://github.com/justusjz/weft/archive/refs/tags/v0.3.3.tar.gz
+	sha256sums = f272534482c2c36844f1e4c84ded2a10d6b62ce020fe542133bece71b1b0201d
+
+pkgname = peerlark-desktop

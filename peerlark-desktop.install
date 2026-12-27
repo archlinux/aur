@@ -1,0 +1,13 @@
+post_install() {
+  echo "The app needs Peerlark's service: systemctl enable --now weft-service"
+  echo "To manage networks without a password: sudo peerlark service allow"
+}
+
+post_upgrade() {
+  # connected networks are units of their own, and stay connected
+  systemctl try-restart weft-service.service || true
+}
+
+pre_remove() {
+  systemctl disable --now weft-service.service || true
+}
