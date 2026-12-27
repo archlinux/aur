@@ -3,7 +3,7 @@
 
 pkgname=pilinara-bin
 _pkgname=pilinara
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 url="https://github.com/Starfallan/PiliNara"
 pkgdesc="PiliPlus 的第三方Fork版本，做了一些自用改动"
@@ -14,9 +14,9 @@ provides=('pilinara')
 conflicts=('pilinara' 'pilinara-git')
 options=('!debug' '!strip')
 
-source_x86_64=("https://github.com/Starfallan/PiliNara/releases/download/2.2.1/PiliNara_linux_2.2.1%2B6286_amd64.tar.gz"
+source_x86_64=("https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_linux_2.2.2%2B6344_amd64.tar.gz"
                "com.example.pilinara-${pkgver}.desktop::https://raw.githubusercontent.com/Starfallan/PiliNara/${pkgver}/assets/linux/com.example.pilinara.desktop")
-sha256sums_x86_64=('8a22e0d2d0352ce30a347892875f0979146cfe03cb34261835d844b54ec64c8e'
+sha256sums_x86_64=('4d6c2a7c51ce9ec4f3c65aa65cc9b491ea36be9318b36505c4f13eb75e6da03c'
                    '9e9bc02c0796ce84808becf9095aa709993798f7f1bce51d77e2830101925ac5')
 
 package() {
