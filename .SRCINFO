@@ -1,0 +1,28 @@
+pkgbase = musedashcustom-bin
+	pkgdesc = Offline two-lane rhythm chart editor and CLI for CustomAlbums
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/alterkeyy/MuseDashCustom
+	arch = x86_64
+	license = MIT
+	depends = cairo
+	depends = dbus
+	depends = ffmpeg
+	depends = libgcc
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = musedashcustom=1.0.0
+	conflicts = musedashcustom
+	options = !strip
+	options = !debug
+	source = https://github.com/alterkeyy/MuseDashCustom/releases/download/v1.0.0/MuseDashCustom-1.0.0-linux-x64.tar.gz
+	sha256sums = 077d9c6a429a8560bb0837de8ef3ededda3981186325a33107a178eed648669a
+
+pkgname = musedashcustom-bin
