@@ -6,13 +6,14 @@ _pkgname=grafana-alloy
 _binaryname=alloy
 pkgdesc="OpenTelemetry Collector distribution with programmable pipelines."
 pkgver=1.23.0
-pkgrel=1
+pkgrel=2
 arch=('x86_64' 'aarch64')
 url="https://github.com/grafana/alloy"
-license=('apache')
+license=('Apache-2.0')
 options=('!strip' '!debug')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
+depends=('glibc')
 
 backup=(
     "etc/alloy/config.alloy"

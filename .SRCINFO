@@ -1,11 +1,12 @@
 pkgbase = grafana-alloy-bin
 	pkgdesc = OpenTelemetry Collector distribution with programmable pipelines.
 	pkgver = 1.23.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/grafana/alloy
 	arch = x86_64
 	arch = aarch64
-	license = apache
+	license = Apache-2.0
+	depends = glibc
 	provides = grafana-alloy
 	conflicts = grafana-alloy
 	options = !strip
