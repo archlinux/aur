@@ -1,6 +1,6 @@
 pkgbase = annotator
 	pkgdesc = Image annotation for Elementary OS
-	pkgver = 2.0.1
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/phase1geo/Annotator
 	arch = aarch64
@@ -15,7 +15,7 @@ pkgbase = annotator
 	depends = libportal-gtk4
 	depends = granite7
 	depends = libxml2
-	source = https://github.com/phase1geo/Annotator/archive/refs/tags/2.0.1.tar.gz
-	sha1sums = a30928c4d42b32089c570a191ace2806c988e035
+	source = https://github.com/phase1geo/Annotator/archive/refs/tags/2.0.3.tar.gz
+	sha1sums = 0493a6d7c0ec703447853d7b564b676c8240770c
 
 pkgname = annotator
