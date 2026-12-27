@@ -1,6 +1,6 @@
 pkgbase = ultrarig-installer-mini-bin
 	pkgdesc = Unofficial package of the UltraRig firmware installer for the Tank Mini (beta). Support: https://github.com/manuaguirre9/ultrarig
-	pkgver = 14.1
+	pkgver = 15
 	pkgrel = 1
 	url = https://ultrarig.app
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = ultrarig-installer-mini-bin
 	depends = zlib
 	options = !strip
 	options = !debug
-	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1-mini/UltraRig-alpha14.1-mini-linux-x64.tar.gz
-	sha256sums = ebb82c224983aa25e5969f7fe13b3850ace9a42fe51e8ce20f25057bea7ac6b2
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha15-mini/UltraRig-alpha15-mini-linux-x64.tar.gz
+	sha256sums = f1af41970530311b9206ce7e358792712662421b414cf0e16eb9799e19c71bf5
 
 pkgname = ultrarig-installer-mini-bin

@@ -1,6 +1,6 @@
 # Maintainer: Evandro Begati <evandroalb at gmail dot com>
 pkgname=ultrarig-installer-mini-bin
-pkgver=14.1
+pkgver=15
 pkgrel=1
 pkgdesc="Unofficial package of the UltraRig firmware installer for the Tank Mini (beta). Support: https://github.com/manuaguirre9/ultrarig"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 _tag="alpha${pkgver}-mini"
 _file="UltraRig-alpha${pkgver}-mini-linux-x64.tar.gz"
 source=("https://github.com/manuaguirre9/ultrarig/releases/download/${_tag}/${_file}")
-sha256sums=('ebb82c224983aa25e5969f7fe13b3850ace9a42fe51e8ce20f25057bea7ac6b2')
+sha256sums=('f1af41970530311b9206ce7e358792712662421b414cf0e16eb9799e19c71bf5')
 
 package() {
   local _dir=/opt/ultrarig-installer-mini
