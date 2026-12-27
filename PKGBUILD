@@ -1,12 +1,12 @@
 # Maintainer: Romain Chardiny <romain.chardiny@gmail.com>
 pkgname=pestfmt
 pkgver=0.2.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool to format Pest grammar files"
-arch=("any")
+arch=("x86_64")
 url="https://github.com/pest-parser/pest-fmt"
 license=('MPL-2.0')
-depends=("gcc-libs")
+depends=("glibc" "libgcc")
 makedepends=('rust')
 source=(https://github.com/pest-parser/pest-fmt/archive/refs/tags/v${pkgver}.tar.gz)
 sha256sums=('df925fc8fb43c75e385169d49db93199606b9777464d474cf07c45af99194382')
