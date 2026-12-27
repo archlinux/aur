@@ -2,7 +2,7 @@
 # Contributor: Tenshi65535 <wu.junyu.aur@outlook.com>
 # Contributor: ston <2424284164@qq.com>
 pkgname=go-musicfox
-pkgver=5.4.0
+pkgver=5.5.0
 pkgrel=1
 pkgdesc='Command-line Netease Cloud Music written in Go.'
 url='https://github.com/anhoder/go-musicfox'
@@ -17,7 +17,7 @@ optdepends=('mpv: mpv player backend'
 # makedepends=('gcc-objc' 'go')
 pkgsrcdir=${pkgname}-${pkgver}
 source=("$pkgname-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e34697dbdf9c9a622ce365b1deadfdb5750b54b3cb177dd40a8bb0f0b4a23b31')
+sha256sums=('56dc059ba7e3f5441ca41dc019ca287111612c6a47b0e5e425491e3f9735eb44')
 
 build() {
     cd "$pkgname-$pkgver"
