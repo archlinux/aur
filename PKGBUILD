@@ -1,7 +1,7 @@
 # Maintainer: Andrew Koidan <deathangel908@gmail.com>
 pkgname=hotkey-hub
-pkgver=3.5.1
-tag=v3.5.1
+pkgver=3.6.0
+tag=v3.6.0
 pkgrel=1
 pkgdesc="Allows to control remote PC (mouse/windows/keyboard/processses) using hotkeys on this pc"
 arch=('x86_64')
@@ -26,9 +26,9 @@ source=(
   "hotkey-hub.install"
 )
 options=(!strip)
-sha256sums=('8980c9da3d3cd8fe5c6347df6e4effeb279be6507dcbd1832a8fb85ad0f27601'
-            '200106c49ff7a3ee7b50ff1d41a12029e8d8b00a8a9566c1ac0a0d81dabd2f68'
-            'ed3f2a738bcb99c7be4e59384a77924c67cf50d82b649d5992c9dbbac8c7f6f3'
+sha256sums=('62922685522209bf165785d0d41282b802f812324dc5c81808cefded88a81060'
+            '0450c740badf8c24302c89a18e4e76db5b22be57702e53d85c4ce3c8d661067f'
+            'dff2200e0f21e2f485e3441673bdbc54f28d419dca7929c3dce9b0925ff5d340'
             'f2975dc0cd4832c721ec886922b78716d64e274bbd09c1c0084a28abd42c618f'
             '45614c48e71198124b5d7e63694abce3a4c8e4653f2c71038071d36fd05e1e50'
             '15f05da3ea770e4eefcea31a85ff371bf0fcbebaa87b926d0e1dc70aa7edca24')
