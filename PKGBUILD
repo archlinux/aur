@@ -4,7 +4,7 @@
 
 pkgname=mindwtr
 _name=tech.dongdongbh.mindwtr
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc="To-do app built on the Getting Things Done (GTD) method"
 arch=('x86_64')
@@ -25,7 +25,7 @@ depends=('alsa-lib'
          'webkit2gtk-4.1')
 makedepends=('bun' 'cargo' 'clang' 'cmake' 'node-gyp')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('0dd26f4e7a40411063b86657be9a9f0093794cbb92b7cfbcd73a2c56011b21d6')
+sha256sums=('7fa3cdb7179b1a73b51394ca8e9a39f4d6e3cb4bd04168a491a239dcd90efbb7')
 
 build() {
     cd "${pkgname^}-${pkgver}"
