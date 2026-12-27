@@ -412,15 +412,13 @@ post_upgrade() {
     _print_variants
 
     echo ""
-    echo "    What's new in 1.4.2:"
-    echo "      * Native voxasr support for GigaAM-v4 and Cohere Transcribe 2.0"
-    echo "        and 2.0 Nano (mirrored on models.voxtype.io)."
-    echo "      * Intel Vulkan SIMD8 fix in voxasr and Linux rtkit SIGKILL guard."
-    echo "      * voxtype learn: teach [text.replacements] from edited dictations."
-    echo "      * Opt-in portal, fcitx5, and uinput Linux output drivers, plus"
-    echo "        per-app auto-submit ([output.auto_submit_apps])."
-    echo "      * Per-recording --language, hotkey min_hold_ms, start-cue warmup,"
-    echo "        strip_model_punctuation, and [whisper] gpu_required."
+    echo "    What's new in 1.4.4:"
+    echo "      * Automatic language detection (language = \"auto\") for Cohere"
+    echo "        Transcribe 2.0 and 2.0 Nano."
+    echo "      * Push-to-talk standby capture now opens on demand so the mic"
+    echo "        closes and the GTK4 OSD hides immediately on hotkey release."
+    echo "      * Restored dotool typing for non-ASCII XKB layouts."
+    echo "      * Fixed voxtype keys check doubled URLs and saved custom keys."
     echo ""
     _print_omarchy_hint
     echo "    Restart the daemon to apply updates:"
