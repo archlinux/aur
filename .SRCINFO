@@ -1,6 +1,6 @@
 pkgbase = ultrarig-editor-bin
 	pkgdesc = Unofficial package of UltraRig Editor, editor for UltraRig pedals. Support: https://github.com/manuaguirre9/ultrarig
-	pkgver = 14.1.0
+	pkgver = 15.0.0
 	pkgrel = 1
 	url = https://ultrarig.app
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = ultrarig-editor-bin
 	depends = alsa-lib
 	provides = ultrarig-editor
 	conflicts = ultrarig-editor
-	noextract = UltraRig-Editor-14.1.0-x86_64.AppImage
+	noextract = UltraRig-Editor-15.0.0-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1/UltraRig-Editor-14.1.0-x86_64.AppImage
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha15/UltraRig-Editor-15.0.0-x86_64.AppImage
 	source = 70-ultrarig.rules
-	sha256sums = 4aa85ef3ec9a0af766c9905bdd046a6a82273e4a100b69da7ae6be62f8ce9bb0
+	sha256sums = 1a856e31a535a09e66d2e7ea2ee037724fbdcccc6f79f472c767a1edfb7421ff
 	sha256sums = 737ced0926308261ae06040a192ca678996d1b30defcc3d93e6335ccc9c44c56
 
 pkgname = ultrarig-editor-bin

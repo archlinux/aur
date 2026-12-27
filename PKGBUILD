@@ -1,7 +1,7 @@
 # Maintainer: Evandro Begati <evandroalb at gmail dot com>
 pkgname=ultrarig-editor-bin
-pkgver=14.1.0
-_tag=alpha14.1
+pkgver=15.0.0
+_tag=alpha15
 pkgrel=1
 pkgdesc="Unofficial package of UltraRig Editor, editor for UltraRig pedals. Support: https://github.com/manuaguirre9/ultrarig"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _appimage="UltraRig-Editor-${pkgver}-x86_64.AppImage"
 source=("https://github.com/manuaguirre9/ultrarig/releases/download/${_tag}/${_appimage}"
         '70-ultrarig.rules')
 noextract=("$_appimage")
-sha256sums=('4aa85ef3ec9a0af766c9905bdd046a6a82273e4a100b69da7ae6be62f8ce9bb0'
+sha256sums=('1a856e31a535a09e66d2e7ea2ee037724fbdcccc6f79f472c767a1edfb7421ff'
             '737ced0926308261ae06040a192ca678996d1b30defcc3d93e6335ccc9c44c56')
 
 prepare() {
