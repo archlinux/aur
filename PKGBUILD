@@ -2,7 +2,7 @@
 # Contributor: 糯米狐 <nuomihu@archlinux>
 
 pkgname=upmix-core-bin
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="Stereo to 5.1 upmixer: Electron GUI (liquid glass, Material You) + CLI/TUI, HTDemucs (prebuilt)"
 arch=('x86_64')
@@ -70,8 +70,8 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'd3b4b6f3585eb878fb897b4f7574447763387db8763ba9b53b180813059ce638'
-  '2eeb2869aef524016269509dcc2a3f0900a32a56136c116f2418557f2fc43a92'
+  '4f3ff1e9b6c51c6ef3bcb10c4ebf1c6f24a53d23edd14e9dacae940e783ca1ea'
+  'ba29597fee9c93f14fc3af5e727fb027a23becaa0272c1e1ca09946dab7f1eb3'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
@@ -79,13 +79,11 @@ package() {
   # CLI / TUI / legacy egui GUI 放 /usr/lib/upmix-core（与 models 同目录）
   install -d "$pkgdir/usr/lib/upmix-core"
   install -m755 upmix-core upmix-tui "$pkgdir/usr/lib/upmix-core/"
-  install -m755 upmix-gui-legacy "$pkgdir/usr/lib/upmix-core/upmix-gui-legacy"
   cp -a models "$pkgdir/usr/lib/upmix-core/"
 
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/upmix-core/upmix-core "$pkgdir/usr/bin/upmix-core"
   ln -s /usr/lib/upmix-core/upmix-tui "$pkgdir/usr/bin/upmix-tui"
-  ln -s /usr/lib/upmix-core/upmix-gui-legacy "$pkgdir/usr/bin/upmix-gui-legacy"
 
   # Electron 2.x 新界面：装到 /opt/upmix-desktop；upmix-gui 和 upmix-desktop 都指向它
   install -d "$pkgdir/opt/upmix-desktop"
