@@ -3,7 +3,7 @@
 pkgname=lavanda-gtk-theme-fixed-git
 _name=lavanda-gtk-theme
 _fixes=lavanda
-pkgver=2024.04.28.r17.g108131a.f33.78ae454
+pkgver=2024.04.28.r17.g108131a.f40.e6907be
 pkgrel=1
 pkgdesc="Lavanda GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
@@ -87,27 +87,66 @@ prepare() {
   done
 }
 
-# Window buttons: macOS-style (red/yellow/green circles, a darker dot on hover) or Lavanda's own
-# 24px glyph circles. Lavanda has no such option: $mac_buttons in its _options.scss (which install.sh
-# copies for every variant) switches the fixes, so the same package serves either and the theme
-# names do not change. mac_buttons=true|false makepkg decides without asking; otherwise makepkg asks
-# on the terminal (default: normal), and builds normal when there is no terminal (chroot, CI, AUR
-# helpers that detach it).
-package() {
-  cd "${_name}"
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
+  fi
+  read -r -a words <<< "${answer//,/ }"
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
+      return 1
+    fi
+  done
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
+# succeeds for macOS-style window buttons
+_ask_mac_buttons() {
   local answer=
   if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
-    read -r -p "Lavanda window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty || true
+    read -r -p "Lavanda window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
     [[ ${answer,,} == m* ]] && mac_buttons=true
   fi
+  [[ ${mac_buttons:-} == true ]]
+}
+
+# light and dark, standard size. Window buttons: Lavanda's 24px glyph circles, or macOS-style ones.
+# Lavanda has no such option: $mac_buttons in its _options.scss (which install.sh copies for every
+# variant) switches the fixes, so the theme names do not change.
+package() {
+  cd "${_name}"
+  local list accents
+  list=$(_pick "${theme_accents:-}" 'Lavanda variants' 'all' \
+    standard sea) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'Lavanda: choose at least one of the variants'; return 1; }
   # package() may run again on the same sources (makepkg -R): the line goes, then comes back if asked
   sed -i '/^\$mac_buttons:/d' src/sass/_options.scss
-  if [[ ${mac_buttons:-} == true ]]; then
+  if _ask_mac_buttons; then
     printf '%s\n' "\$mac_buttons: 'true';" >> src/sass/_options.scss
   fi
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -d "${pkgdir}/usr/share/themes"
-  # light and dark, standard size
   # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -c light dark -s standard -d "${pkgdir}/usr/share/themes"
+  TERM=${TERM:-dumb} ./install.sh -t "${accents[@]}" -c light dark -s standard -d "${pkgdir}/usr/share/themes"
 }
