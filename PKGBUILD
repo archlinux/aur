@@ -5,7 +5,7 @@
 # needed. The repository also tags core-v*/android-v* releases that carry the
 # same Linux tarballs, so the updater only follows desktop-v* tags.
 pkgname=yunn-client-bin
-pkgver=0.3.40
+pkgver=0.3.43
 pkgrel=1
 pkgdesc='韵声 Yunn 自托管音乐系统的桌面客户端，含命令行与独立播放器，支持 x86_64 与 aarch64'
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ noextract=("yunn-client-${pkgver}-x86_64.tar.gz" "yunn-client-${pkgver}-aarch64.
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef'
             '8a30c16a3be8f10280f6ef5ea45163f54a67e60e21ff466be6ad2a385cf84b2b'
             '2b5254df579b283d5cac21f02de89d58534e9b333f00925ebebab023b705ef25')
-sha256sums_x86_64=('6cdd3a4dba6de3e050138bb03536ecf1e7ed1908ca6455b2874f7c9ddf836534')
-sha256sums_aarch64=('f40092ba1ffe6bc077defa90b6e6a158574dc957f60480b4150ef4774a27661b')
+sha256sums_x86_64=('02ded7c7d17a00203fa5bf5b7c110dd3c7b24f459d663c1646af7bab7c8ead96')
+sha256sums_aarch64=('f4324ddcae92de74c817dc87852d74e040b513305c5e548f371af8f9fc5740e9')
 
 package() {
     local tarball="yunn-client-${pkgver}-${CARCH}.tar.gz"
