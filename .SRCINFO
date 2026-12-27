@@ -1,7 +1,7 @@
 pkgbase = soundux
 	pkgdesc = A cross-platform soundboard - stable version
 	pkgver = 0.2.7
-	pkgrel = 6
+	pkgrel = 7
 	url = https://soundux.rocks
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -12,6 +12,8 @@ pkgbase = soundux
 	depends = pulse-native-provider
 	depends = webkit2gtk-4.1
 	depends = libappindicator-gtk3
+	depends = libgcc
+	depends = libstdc++
 	depends = lsb-release
 	optdepends = youtube-dl: unmaintained downloader integration
 	optdepends = yt-dlp-drop-in: recommended downloader integration
