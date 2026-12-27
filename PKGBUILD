@@ -1,20 +1,20 @@
 # Maintainer: Alexander Pohl <alex@ahpohl.com>
 
 pkgname=fronius-bridge
-pkgver=1.7.1
+pkgver=1.8.0
 pkgrel=1
 arch=('x86_64' 'aarch64')
 pkgdesc="Lightweight Modbus-to-MQTT bridge for Fronius devices"
 url="https://github.com/ahpohl/fronius-bridge"
 license=('MIT')
 makedepends=('cmake' 'git' 'pkgconf')
-depends=('libfronius' 'yaml-cpp' 'nlohmann-json' 'spdlog' 'cli11' 'mosquitto' 'fmt' 'postgresql-libs')
+depends=('libfronius>=1.4.3' 'yaml-cpp' 'nlohmann-json' 'spdlog' 'cli11' 'mosquitto' 'fmt' 'postgresql-libs')
 source=(
   "$pkgname-$pkgver::git+https://github.com/ahpohl/$pkgname.git#tag=v${pkgver}"
   "sysusers-meter.conf"
   "fronius-bridge.service"
 )
-sha256sums=('c97425c546e86921f95fcbd8a79ce7013fa2a159baea4508269e85a24246ba3d'
+sha256sums=('f0dd1ca19646d9363ad2caebbf42f79b6a89809c6f40aac14debf80ce1f5ec7e'
             'ceb25291231fff17ab14840233f700878897bd74d7749bed3345d6e46d4f4f24'
             '50f81682ebd9fb41380201ff285af15906c2d6b4ece16c264cd029a6449cdb77')
 backup=('etc/fronius-bridge/config.yaml')
