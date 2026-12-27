@@ -1,9 +1,9 @@
-# Maintainer: Claudia Pellegrino <aur ät cpellegrino.de>
-
+# Maintainer: yznnyz <yzniu1@gmail.com>
+# Contributor: Claudia Pellegrino <aur ät cpellegrino.de>
 pkgname=python-diffq
-_gitpkgname=diffq
+_name=diffq
 pkgver=0.2.4
-pkgrel=2
+pkgrel=3
 pkgdesc='Differentiable quantization using pseudo quantization noise'
 arch=('x86_64')
 url='https://github.com/facebookresearch/diffq'
@@ -18,7 +18,6 @@ makedepends=(
   'cython'
   'python-build'
   'python-installer'
-  'python-pdoc'
   'python-setuptools'
   'python-wheel'
 )
@@ -33,68 +32,47 @@ optdepends=(
   'python-timm: to run the included cifar example'
   'python-torchvision: to run the included cifar example'
 )
-
-source=(
-  "${_gitpkgname}-${pkgver}.tar.gz::https://github.com/facebookresearch/diffq/archive/v${pkgver}.tar.gz"
-)
-
-sha512sums=(
-  '0b47058c19e0ce841889c1f47b266cc292044d5483e7aa3f757bb5d050f48cdde10547b5ce7df654e54ee47271d566f24b667e228bbc20035e2345290eb06512'
-)
+source=("${_name}-${pkgver}.tar.gz::https://github.com/facebookresearch/diffq/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('bf93786e7af523d0a72bad4a111831095e1908a2ddf1f829fb371cd86b644ede')
 
 prepare() {
-  cd "${_gitpkgname}-${pkgver}"
+  cd "${_name}-${pkgver}"
 
-  echo >&2 'Fixing circular imports in unit tests'
+  # The tests run against the built package, outside the source tree
   mkdir tmp_test
-  mv -v diffq/tests tmp_test/tests
-  find tmp_test/tests -name '*.py' -exec sed -i -e 's/diffq\.\(tests\)/\1/' '{}' +
+  mv diffq/tests tmp_test/tests
+  sed -i 's/diffq\.\(tests\)/\1/' tmp_test/tests/*.py
 
-  echo >&2 'Fixing type mismatch in the bitpack.pack() call'
-  sed -i -e 's/\(pack_fn(.*, \)\(self\.bits\)/\1int(\2)/' \
-    diffq/uniform.py
-}
+  # PyTorch 2.16 removed TorchScript, which diffq.ts_export writes
+  sed -i -e 's/^import torch$/import unittest\n&/' \
+    -e 's/^    def test_torchscript_export/    @unittest.skipUnless(hasattr(torch.jit, "script"), "no TorchScript")\n&/' \
+    tmp_test/tests/test_diffq.py
 
-_site_packages() {
-  python -c 'import site; print(site.getsitepackages()[0])'
+  # bitpack.pack() takes an integer
+  sed -i 's/\(pack_fn(.*, \)\(self\.bits\)/\1int(\2)/' diffq/uniform.py
 }
 
 build() {
-  cd "${_gitpkgname}-${pkgver}"
-
-  echo >&2 'Building wheel'
+  cd "${_name}-${pkgver}"
   python -m build --wheel --no-isolation
-
-  echo >&2 'Generating documentation'
-  python -m installer --destdir=tmp_install dist/*.whl
-  PYTHONPATH="${PWD}/tmp_install/$(_site_packages)" \
-    pdoc -o docs diffq
 }
 
 check() {
-  cd "${_gitpkgname}-${pkgver}"
-
-  echo >&2 'Running unit tests'
-  env -C tmp_test PYTHONPATH="${PWD}/tmp_install/$(_site_packages)" \
+  cd "${_name}-${pkgver}"
+  python -m installer --destdir=tmp_install dist/*.whl
+  local site_packages
+  site_packages=$(python -c 'import site; print(site.getsitepackages()[0])')
+  env -C tmp_test PYTHONPATH="${PWD}/tmp_install${site_packages}" \
     python -m unittest discover
 }
 
 package() {
-  cd "${_gitpkgname}-${pkgver}"
-
-  echo >&2 'Packaging the wheel'
-  python -I -m installer --destdir="${pkgdir}" dist/*.whl
-
-  echo >&2 'Packaging the documentation'
-  install -D -m 644 -t "${pkgdir}/usr/share/doc/${pkgname}" \
-    README.md
-
-  echo >&2 'Packaging examples'
-  mkdir -p "${pkgdir}/usr/share/${pkgname}"
-  cp -R --preserve=mode -t "${pkgdir}/usr/share/${pkgname}" \
-    examples
-
-  echo >&2 'Packaging the license'
-  install -D -m 644 -t "${pkgdir}/usr/share/licenses/${pkgname}" \
-    LICENSE
+  cd "${_name}-${pkgver}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 README.md -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -d "${pkgdir}/usr/share/${pkgname}"
+  cp -R --preserve=mode examples -t "${pkgdir}/usr/share/${pkgname}"
+  # The other examples are git submodules, which the archive leaves empty
+  find "${pkgdir}/usr/share/${pkgname}" -type d -empty -delete
 }
