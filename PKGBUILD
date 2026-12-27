@@ -7,7 +7,7 @@ pkgdesc="RDS decoder for the command line "
 arch=(x86_64 aarch64)
 url="https://github.com/windytan/redsea"
 license=(MIT)
-depends=('glibc' 'gcc-libs' 'libsndfile' 'liquid-dsp' 'nlohmann-json')
+depends=('glibc' 'libstdc++' 'libsndfile' 'liquid-dsp' 'nlohmann-json')
 makedepends=('meson' 'catch2')
 source=(
     "$pkgname-$pkgver.tar.gz"::https://github.com/windytan/$pkgname/archive/refs/tags/v$pkgver.tar.gz
