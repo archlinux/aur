@@ -6,14 +6,14 @@
 pkgname=({freedm,freedoom}-git)
 pkgbase=freedoom-git
 pkgdesc="Free game data files for Doom gaming engines"
-pkgver=0.14.0.alpha.r332.gd14dbbee
+pkgver=0.14.0.alpha.r375.g78d68a13
 pkgrel=1
 epoch=1
 arch=('any')
 url="http://freedoom.github.io/"
 license=('BSD')
 depends=('bash')
-makedepends=('asciidoc' 'deutex' 'python' 'python-pillow' 'git')
+makedepends=('asciidoctor' 'asciidoctor-pdf' 'deutex' 'python' 'python-pillow' 'git' 'pandoc')
 source=(git+https://github.com/freedoom/freedoom.git)
 sha256sums=('SKIP')
 
@@ -32,7 +32,7 @@ package_freedm-git() {
 
   cd "$srcdir/freedoom"
   make prefix=/usr DESTDIR="$pkgdir" install-freedm
-  install -Dm644 $srcdir/freedoom/COPYING.adoc $pkgdir/usr/share/licenses/$pkgname/COPYING
+  install -Dm644 $srcdir/freedoom/COPYING.md $pkgdir/usr/share/licenses/$pkgname/COPYING
 }
 
 package_freedoom-git() {
