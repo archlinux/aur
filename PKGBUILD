@@ -2,12 +2,12 @@
 
 pkgname=kwin-effects-better-blur-dx-git
 pkgver=r988.7a0d8b8
-pkgrel=4
+pkgrel=5
 pkgdesc="KWin Better Blur DX effect fork with window class force blur feature (Wayland)"
 arch=('x86_64')
 url="https://github.com/xarblu/kwin-effects-better-blur-dx"
 license=(GPL-3.0-or-later)
-depends=(kio knotifications kcrash kglobalaccel kcmutils libepoxy kwin)
+depends=(kio knotifications kcrash kglobalaccel kcmutils libepoxy libstdc++ kwin)
 conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}")
 makedepends=(cmake git extra-cmake-modules qt6-tools kwin vulkan-headers)
