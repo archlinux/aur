@@ -1,13 +1,13 @@
 pkgbase = jfsh
 	pkgdesc = A terminal-based client for Jellyfin
-	pkgver = 0.2.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/hacel/jfsh
 	arch = x86_64
 	license = Unlicense
 	makedepends = go>=1.23.1
 	depends = mpv
-	source = jfsh-0.2.0.tar.gz::https://github.com/hacel/jfsh/archive/v0.2.0.tar.gz
-	sha256sums = 829ea9fbb18f1287cadf93f29ea109408864099b40bff20e5d63b0b5bd6a1e90
+	source = jfsh-0.4.1.tar.gz::https://github.com/hacel/jfsh/archive/v0.4.1.tar.gz
+	sha256sums = 3ce7e88d8f744be4f0bcbc20eac6f538b426f2126ba542d594391c3161c1047d
 
 pkgname = jfsh
