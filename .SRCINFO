@@ -1,0 +1,27 @@
+pkgbase = saklasak
+	pkgdesc = Clipboard history manager for X11 and Wayland
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/yusufaktepe/saklasak
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = libgcc
+	depends = glibc
+	depends = sqlite
+	optdepends = fzf: fzf-saklasak menu
+	optdepends = rofi: rofi-saklasak menu
+	optdepends = qrencode: QR codes in the menus
+	optdepends = chafa: images in fzf-saklasak in sixel terminals
+	optdepends = xdotool: paste from rofi-saklasak on X11
+	optdepends = wtype: paste from rofi-saklasak on Wayland
+	optdepends = ydotool: paste from rofi-saklasak on KDE Wayland
+	optdepends = xclip: show the primary selection in rofi-saklasak on X11
+	optdepends = wl-clipboard: show the primary selection in rofi-saklasak on Wayland
+	optdepends = xdg-utils: open images and QR codes from the menus
+	optdepends = xdg-terminal-exec: open the editor from rofi-saklasak without $TERMINAL
+	source = saklasak-0.8.0.tar.gz::https://github.com/yusufaktepe/saklasak/archive/v0.8.0.tar.gz
+	sha256sums = 4217e16b282347071cfca612ef335f602ded7e0667f7aacf0518914628de9f77
+
+pkgname = saklasak
