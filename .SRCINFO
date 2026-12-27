@@ -1,0 +1,18 @@
+pkgbase = ame-uzume-git
+	pkgdesc = Read, set, mute and watch the volume, and choose audio outputs (PulseAudio/PipeWire)
+	pkgver = r5.c29fd32
+	pkgrel = 1
+	url = https://github.com/TatsuyaM2667/ame-uzume
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = odin
+	depends = glibc
+	depends = libpulse
+	provides = ame-uzume
+	conflicts = ame-uzume
+	conflicts = ame-shell
+	source = ame-uzume::git+https://github.com/TatsuyaM2667/ame-uzume.git
+	sha256sums = SKIP
+
+pkgname = ame-uzume-git
