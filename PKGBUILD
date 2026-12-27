@@ -13,7 +13,7 @@
 # PERFORMANCE OF THIS SOFTWARE.
 
 pkgname=zsa-keymapp-bin
-pkgver=2.2.1
+pkgver=2.2.3
 pkgrel=1
 pkgdesc="See your layers live, check battery, and flash your Oryx layouts over a cable or Bluetooth."
 arch=(x86_64)
@@ -21,7 +21,7 @@ url="https://www.zsa.io/keymapp"
 license=(custom:not-provided)
 depends=(zsa-udev gtk3 webkit2gtk-4.1 libayatana-appindicator)
 source=("https://downloads.zsa.io/files/keymapp/${pkgver}/Keymapp_${pkgver}_amd64.deb")
-sha256sums=('8edd7aff98fb51dc1f0aba2f489c60943420eb91ba2fc44ab8110cc058ad3939')
+sha256sums=('1b85d82d2514fd4910cba2c4bf4d0d91bc1c14f33ab4019777ab3113b3813ff8')
 
 package() {
 	bsdtar -xf data.tar.gz -C "${pkgdir}/"

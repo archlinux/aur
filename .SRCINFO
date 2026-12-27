@@ -1,6 +1,6 @@
 pkgbase = zsa-keymapp-bin
 	pkgdesc = See your layers live, check battery, and flash your Oryx layouts over a cable or Bluetooth.
-	pkgver = 2.2.1
+	pkgver = 2.2.3
 	pkgrel = 1
 	url = https://www.zsa.io/keymapp
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = zsa-keymapp-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
-	source = https://downloads.zsa.io/files/keymapp/2.2.1/Keymapp_2.2.1_amd64.deb
-	sha256sums = 8edd7aff98fb51dc1f0aba2f489c60943420eb91ba2fc44ab8110cc058ad3939
+	source = https://downloads.zsa.io/files/keymapp/2.2.3/Keymapp_2.2.3_amd64.deb
+	sha256sums = 1b85d82d2514fd4910cba2c4bf4d0d91bc1c14f33ab4019777ab3113b3813ff8
 
 pkgname = zsa-keymapp-bin
