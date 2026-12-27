@@ -1,6 +1,6 @@
 pkgbase = stuff-bin
 	pkgdesc = lightweight file manager
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/hyperpuncher/stuff
 	arch = x86_64
@@ -15,19 +15,18 @@ pkgbase = stuff-bin
 	depends = sdl3
 	depends = sdl3_image
 	depends = sdl3_ttf
-	depends = systemd-libs
 	depends = ttf-font
 	depends = udisks2
 	depends = wayland
 	optdepends = polkit-agent: authentication prompts for protected storage operations
 	optdepends = xdg-desktop-portal: application chooser and desktop font settings
-	provides = stuff=0.7.0
+	provides = stuff=0.8.0
 	conflicts = stuff
 	options = !strip
 	options = !debug
-	source_x86_64 = stuff-bin-0.7.0-linux-x64.tar.zst::https://github.com/hyperpuncher/stuff/releases/download/v0.7.0/stuff-linux-x64.tar.zst
-	sha256sums_x86_64 = c71e5196d20decace2234af9fb2e524f51632bf02b3f0e503fc120f22a2f36f1
-	source_aarch64 = stuff-bin-0.7.0-linux-arm64.tar.zst::https://github.com/hyperpuncher/stuff/releases/download/v0.7.0/stuff-linux-arm64.tar.zst
-	sha256sums_aarch64 = 85d46a548b3b5d9a49b498877a4a1fa02c93c200a7ad86f91cf66049ddeda378
+	source_x86_64 = stuff-bin-0.8.0-linux-x64.tar.zst::https://github.com/hyperpuncher/stuff/releases/download/v0.8.0/stuff-linux-x64.tar.zst
+	sha256sums_x86_64 = be56189487ba51e93367b4f8ccb4e41f482d58d81942095edd25cb66550dcccc
+	source_aarch64 = stuff-bin-0.8.0-linux-arm64.tar.zst::https://github.com/hyperpuncher/stuff/releases/download/v0.8.0/stuff-linux-arm64.tar.zst
+	sha256sums_aarch64 = 6098fe89089703a331efad4da5adb1d500404aeaa1a454afa3a7d053eb45c32d
 
 pkgname = stuff-bin
