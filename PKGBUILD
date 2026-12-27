@@ -2,7 +2,7 @@
 
 pkgname=knap-bin
 _pkgname=knap
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Ultra-lightweight pure-Rust native Obsidian-flavored Markdown previewer with CJK+Latin Knuth-Plass line breaking'
 arch=('x86_64')
@@ -34,7 +34,7 @@ source_x86_64=(
 sha256sums=('7db7b0733f7231b741aad707d2b95f54c9a3e164878560dc66b1fe4dc85dff91'
             '9eb21abb6cd66c30301f5c72af63b4bed25bfbd45ddae8ff60fce2e94eccaac4'
             '882b7c010a62c1b1ba644153319163abb7d3c673732e685a39334de5dcd66536')
-sha256sums_x86_64=('81ae4504d6e6c48681125354af4039093b28aa1233d7cd389e40e103d35d1591')
+sha256sums_x86_64=('b549eefeb7e8d812a6e95cb76cd451df7b291137a18fdd68f38897bc95dab611')
 
 package() {
   local _dir="knap-v${pkgver}-x86_64-unknown-linux-gnu"
