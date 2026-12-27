@@ -1,0 +1,24 @@
+pkgbase = tuigreet-conway
+	pkgdesc = Tuigreet with a personal Carbon-14 Conway Life theme
+	pkgver = 0.11.2
+	pkgrel = 1
+	url = https://github.com/ScottishTapWater/tuigreet-conway
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = patch
+	depends = glibc
+	depends = greetd
+	depends = libgcc
+	depends = systemd
+	provides = greetd-tuigreet
+	provides = greetd-greeter
+	provides = tuigreet
+	conflicts = greetd-tuigreet
+	conflicts = tuigreet
+	source = tuigreet-0.11.2.tar.gz::https://github.com/tuigreet/tuigreet/archive/refs/tags/0.11.2.tar.gz
+	source = conway.patch
+	sha256sums = e8b422ae7b32c3e82b2610664fea549b3148a7e661f4ae3b89b9a36eea1be8a9
+	sha256sums = ddbf5f06f8cdb800307cec1b00725fc80796dd58523219cf0d71948fbae529fd
+
+pkgname = tuigreet-conway

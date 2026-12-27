@@ -1,0 +1,842 @@
+diff --git a/crates/tuigreet-config/src/schema.rs b/crates/tuigreet-config/src/schema.rs
+index 68b4a85..86d6e5b 100644
+--- a/crates/tuigreet-config/src/schema.rs
++++ b/crates/tuigreet-config/src/schema.rs
+@@ -492,7 +492,7 @@ pub struct ThemeConfig {
+ #[derive(Debug, Clone, Deserialize, Serialize, Default, PartialEq)]
+ pub struct BackgroundConfig {
+   /// Which animation to run. `None` or `"none"` disables animations.
+-  /// Currently supported: `"doom"`, `"matrix"`.
++  /// Currently supported: `"doom"`, `"matrix"`, `"life"`.
+   #[serde(default)]
+   pub kind: Option<String>,
+ 
+diff --git a/crates/tuigreet/src/greeter.rs b/crates/tuigreet/src/greeter.rs
+index d07ae76..365bddc 100644
+--- a/crates/tuigreet/src/greeter.rs
++++ b/crates/tuigreet/src/greeter.rs
+@@ -788,7 +788,8 @@ impl Greeter {
+     opts.optopt(
+       "",
+       "background",
+-      "background animation to render behind the login UI ('doom' or 'none')",
++      "background animation to render behind the login UI ('life', 'matrix', \
++       'doom' or 'none')",
+       "NAME",
+     );
+     opts.optopt(
+@@ -1156,6 +1157,7 @@ impl Greeter {
+           bottom: parse(&cfg.doom.bottom_color, d.bottom),
+         })
+       },
++      Kind::Life => AnimationSpec::Life,
+       Kind::Matrix => {
+         let d = matrix::Options::default();
+         AnimationSpec::Matrix(matrix::Options {
+diff --git a/crates/tuigreet/src/main.rs b/crates/tuigreet/src/main.rs
+index d7cca21..b6cdf7e 100644
+--- a/crates/tuigreet/src/main.rs
++++ b/crates/tuigreet/src/main.rs
+@@ -72,6 +72,7 @@ where
+   {
+     enable_raw_mode()?;
+     execute!(io::stdout(), EnterAlternateScreen)?;
++    ui::carbon::palette(true);
+   }
+ 
+   let mut terminal = Terminal::new(backend)?;
+@@ -178,6 +179,7 @@ where
+           power::run(&greeter, command).await,
+           PowerPostAction::ClearScreen
+         ) {
++          ui::carbon::palette(false);
+           execute!(io::stdout(), LeaveAlternateScreen)?;
+           terminal.set_cursor_position((1, 1))?;
+           terminal.clear()?;
+@@ -217,6 +219,7 @@ async fn exit(greeter: &mut Greeter, status: AuthStatus) {
+   #[cfg(not(test))]
+   clear_screen();
+ 
++  ui::carbon::palette(false);
+   let _ = execute!(io::stdout(), LeaveAlternateScreen, Hide);
+   let _ = disable_raw_mode();
+ 
+@@ -230,6 +233,7 @@ fn register_panic_handler() {
+     #[cfg(not(test))]
+     clear_screen();
+ 
++    ui::carbon::palette(false);
+     let _ = execute!(io::stdout(), LeaveAlternateScreen, Hide);
+     let _ = disable_raw_mode();
+ 
+diff --git a/crates/tuigreet/src/ui/bg_animation/mod.rs b/crates/tuigreet/src/ui/bg_animation/mod.rs
+index dff1af6..6e7c637 100644
+--- a/crates/tuigreet/src/ui/bg_animation/mod.rs
++++ b/crates/tuigreet/src/ui/bg_animation/mod.rs
+@@ -1,6 +1,8 @@
+ //! Background animations rendered behind the login UI.
+ 
++#[allow(dead_code)] mod board;
+ pub mod doom;
++mod life;
+ pub mod matrix;
+ 
+ use std::str::FromStr;
+@@ -24,6 +26,7 @@ pub trait Animation: Send + Sync {
+ pub enum Kind {
+   Doom,
+   Matrix,
++  Life,
+ }
+ 
+ /// Catalog entry for a registered animation kind.
+@@ -46,6 +49,11 @@ pub const KINDS: &[KindInfo] = &[
+     name:  "matrix",
+     label: "Matrix",
+   },
++  KindInfo {
++    kind:  Kind::Life,
++    name:  "life",
++    label: "Conway’s Life",
++  },
+ ];
+ 
+ impl Kind {
+@@ -54,6 +62,7 @@ impl Kind {
+     match name.trim().to_ascii_lowercase().as_str() {
+       "doom" | "fire" => Some(Self::Doom),
+       "matrix" | "cmatrix" => Some(Self::Matrix),
++      "life" => Some(Self::Life),
+       _ => None,
+     }
+   }
+@@ -64,6 +73,7 @@ impl Kind {
+ pub enum AnimationSpec {
+   Doom(doom::Options),
+   Matrix(matrix::Options),
++  Life,
+ }
+ 
+ /// Construct an animation matching `spec`'s variant.
+@@ -71,6 +81,7 @@ pub fn build(spec: &AnimationSpec) -> Box<dyn Animation> {
+   match spec {
+     AnimationSpec::Doom(opts) => Box::new(doom::Doom::new(opts.clone())),
+     AnimationSpec::Matrix(opts) => Box::new(matrix::Matrix::new(opts.clone())),
++    AnimationSpec::Life => Box::new(life::Life::new()),
+   }
+ }
+ 
+@@ -81,6 +92,7 @@ impl Kind {
+     match self {
+       Self::Doom => AnimationSpec::Doom(doom::Options::default()),
+       Self::Matrix => AnimationSpec::Matrix(matrix::Options::default()),
++      Self::Life => AnimationSpec::Life,
+     }
+   }
+ }
+diff --git a/crates/tuigreet/src/ui/mod.rs b/crates/tuigreet/src/ui/mod.rs
+index a8195da..89f57a3 100644
+--- a/crates/tuigreet/src/ui/mod.rs
++++ b/crates/tuigreet/src/ui/mod.rs
+@@ -2,6 +2,7 @@
+ 
+ pub mod background;
+ pub mod bg_animation;
++pub mod carbon;
+ pub mod common;
+ mod i18n;
+ pub mod power;
+@@ -308,6 +309,7 @@ where
+       _ => self::prompt::draw_with_area(&mut greeter, f, main_area).ok(),
+     };
+ 
++    carbon::map_console(f.buffer_mut());
+     if !hide_cursor && let Some(cursor) = cursor {
+       f.set_cursor_position((cursor.0 - 1, cursor.1 - 1));
+     }
+diff --git a/crates/tuigreet/src/ui/prompt.rs b/crates/tuigreet/src/ui/prompt.rs
+index a70762f..eb6bc19 100644
+--- a/crates/tuigreet/src/ui/prompt.rs
++++ b/crates/tuigreet/src/ui/prompt.rs
+@@ -81,6 +81,13 @@ pub fn draw_with_area(
+   }
+ 
+   f.render_widget(block, container);
++  if theme.of(&[Themed::Title]).fg == Some(super::carbon::PALETTE[5])
++    && container.height > 0
++  {
++    for x in container.left()..container.right() {
++      f.buffer_mut()[(x, container.top())].set_fg(super::carbon::PALETTE[5]);
++    }
++  }
+ 
+   let (message, message_height) =
+     get_message_height(greeter, container_padding, 1);
+diff --git a/crates/tuigreet/src/ui/tests.rs b/crates/tuigreet/src/ui/tests.rs
+--- a/crates/tuigreet/src/ui/tests.rs
++++ b/crates/tuigreet/src/ui/tests.rs
+@@ -859,3 +859,5 @@ async fn test_matrix_animation_renders_and_form_stays_legible() {
+     "matrix glyphs must not bleed through the login form"
+   );
+ }
++
++include!("conway_tests.rs");
+--- /dev/null
++++ b/carbon-14.toml
+@@ -0,0 +1,39 @@
++[session]
++command = "uwsm start -e -D Hyprland hyprland.desktop"
++
++[display]
++show_time = true
++time_format = "%a %d %b   %H:%M"
++show_title = true
++custom_title = "carbon-14"
++
++[remember]
++username = true
++
++[secret]
++mode = "characters"
++characters = "*"
++
++[layout]
++width = 50
++container_padding = 2
++prompt_padding = 1
++
++[layout.widgets.status_bar]
++show_session_status = false
++show_background = true
++
++[background]
++kind = "life"
++fps = 4
++
++[theme]
++border = "#29292e"
++title = "#ff2b93"
++text = "#ededf1"
++prompt = "#9b9ba6"
++input = "#ededf1"
++time = "#9b9ba6"
++action = "#9b9ba6"
++button = "#ff2b93"
++container = "#111114"
+--- /dev/null
++++ b/crates/tuigreet/src/ui/carbon.rs
+@@ -0,0 +1,58 @@
++//! RGB in a terminal emulator, a temporary eight-colour palette on the Linux
++//! VT.
++use std::{
++  io::{self, Write},
++  sync::LazyLock,
++};
++
++use tui::{buffer::Buffer, style::Color};
++
++pub const PALETTE: [Color; 8] = [
++  Color::Rgb(11, 11, 14),
++  Color::Rgb(17, 17, 20),
++  Color::Rgb(41, 41, 46),
++  Color::Rgb(78, 22, 52),
++  Color::Rgb(156, 31, 94),
++  Color::Rgb(255, 43, 147),
++  Color::Rgb(155, 155, 166),
++  Color::Rgb(237, 237, 241),
++];
++
++static VT: LazyLock<bool> = LazyLock::new(|| {
++  std::fs::read_link("/proc/self/fd/1").is_ok_and(|p| {
++    p.to_string_lossy()
++      .strip_prefix("/dev/tty")
++      .is_some_and(|n| n.parse::<u16>().is_ok())
++  })
++});
++
++pub fn palette(enable: bool) {
++  if !*VT {
++    return;
++  }
++  let mut out = io::stdout().lock();
++  if enable {
++    // Backgrounds have only eight colours. Mirror them for bold text.
++    for i in 0..16 {
++      if let Color::Rgb(r, g, b) = PALETTE[i % 8] {
++        let _ = write!(out, "\x1b]P{i:x}{r:02x}{g:02x}{b:02x}");
++      }
++    }
++  } else {
++    let _ = write!(out, "\x1b]R");
++  }
++  let _ = out.flush();
++}
++
++pub fn map_console(buf: &mut Buffer) {
++  if !*VT {
++    return;
++  }
++  for cell in &mut buf.content {
++    for colour in [&mut cell.fg, &mut cell.bg] {
++      if let Some(index) = PALETTE.iter().position(|v| v == colour) {
++        *colour = Color::Indexed(index as u8);
++      }
++    }
++  }
++}
+--- /dev/null
++++ b/crates/tuigreet/src/ui/conway_tests.rs
+@@ -0,0 +1,14 @@
++#[tokio::test]
++async fn life_stays_outside_the_prompt() {
++  use crate::ui::bg_animation::{self, Kind};
++  let greeter = test_greeter();
++  {
++    let mut g = greeter.write().await;
++    g.animation = Some(bg_animation::build_default(Kind::Life));
++    g.mode = Mode::Username;
++  }
++  let buf = render_ui(greeter, 100, 30).await;
++  for x in 28..72 {
++    assert!(!matches!(buf[(x, 15)].symbol(), "▀" | "·"));
++  }
++}
+--- /dev/null
++++ b/crates/tuigreet/src/ui/bg_animation/board.rs
+@@ -0,0 +1,381 @@
++type Point = (i32, i32);
++
++const BLOCK: &[Point] = &[(0, 0), (1, 0), (0, 1), (1, 1)];
++const BLINKER: &[Point] = &[(0, 0), (1, 0), (2, 0)];
++const GLIDER: &[Point] = &[(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)];
++const TOAD: &[Point] = &[(1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (2, 1)];
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(u32)]
++pub enum Pattern {
++    Block = 1,
++    Blinker = 2,
++    Glider = 3,
++    Toad = 4,
++}
++
++pub struct Board {
++    pub width: usize,
++    pub height: usize,
++    pub cells: Vec<u8>,
++    next: Vec<u8>,
++    pub active: bool,
++}
++
++impl Board {
++    pub fn new(width: usize, height: usize) -> Self {
++        Self {
++            width,
++            height,
++            cells: vec![0; width * height],
++            next: vec![0; width * height],
++            active: false,
++        }
++    }
++
++    pub fn resize(&mut self, width: usize, height: usize) {
++        let mut cells = vec![0; width * height];
++        for y in 0..height.min(self.height) {
++            for x in 0..width.min(self.width) {
++                cells[y * width + x] = self.cells[y * self.width + x];
++            }
++        }
++        self.width = width;
++        self.height = height;
++        self.cells = cells;
++        self.next = vec![0; width * height];
++    }
++
++    pub fn toggle(&mut self, x: usize, y: usize) {
++        if x < self.width && y < self.height {
++            self.cells[y * self.width + x] ^= 1;
++        }
++    }
++
++    pub fn seed(&mut self, pattern: Pattern, x: usize, y: usize) -> bool {
++        let points = match pattern {
++            Pattern::Block => BLOCK,
++            Pattern::Blinker => BLINKER,
++            Pattern::Glider => GLIDER,
++            Pattern::Toad => TOAD,
++        };
++        if points.iter().any(|&(dx, dy)| {
++            x.checked_add(dx as usize).is_none_or(|x| x >= self.width)
++                || y.checked_add(dy as usize).is_none_or(|y| y >= self.height)
++        }) {
++            return false;
++        }
++        for &(dx, dy) in points {
++            self.cells[(y + dy as usize) * self.width + x + dx as usize] = 1;
++        }
++        true
++    }
++
++    pub fn reset(&mut self) {
++        self.cells.fill(0);
++        self.next.fill(0);
++        self.active = false;
++    }
++
++    pub fn tick(&mut self) {
++        for y in 0..self.height {
++            for x in 0..self.width {
++                let mut neighbours = 0;
++                for dy in -1..=1 {
++                    for dx in -1..=1 {
++                        if dx == 0 && dy == 0 {
++                            continue;
++                        }
++                        let nx = x as i32 + dx;
++                        let ny = y as i32 + dy;
++                        if nx >= 0 && ny >= 0 && nx < self.width as i32 && ny < self.height as i32 {
++                            neighbours += self.cells[ny as usize * self.width + nx as usize];
++                        }
++                    }
++                }
++                let index = y * self.width + x;
++                self.next[index] =
++                    u8::from(neighbours == 3 || (self.cells[index] == 1 && neighbours == 2));
++            }
++        }
++        std::mem::swap(&mut self.cells, &mut self.next);
++    }
++
++    pub fn activate(&mut self) -> Option<Pattern> {
++        if self.active {
++            return None;
++        }
++        let mut visited = vec![false; self.cells.len()];
++        for index in 0..self.cells.len() {
++            if self.cells[index] == 0 || visited[index] {
++                continue;
++            }
++            let mut pending = vec![index];
++            let mut component = Vec::new();
++            visited[index] = true;
++            while let Some(index) = pending.pop() {
++                let point = ((index % self.width) as i32, (index / self.width) as i32);
++                component.push(point);
++                for dy in -1..=1 {
++                    for dx in -1..=1 {
++                        let (x, y) = (point.0 + dx, point.1 + dy);
++                        if x < 0 || y < 0 || x >= self.width as i32 || y >= self.height as i32 {
++                            continue;
++                        }
++                        let neighbour = y as usize * self.width + x as usize;
++                        if self.cells[neighbour] == 1 && !visited[neighbour] {
++                            visited[neighbour] = true;
++                            pending.push(neighbour);
++                        }
++                    }
++                }
++            }
++            if let Some(pattern) = recognise(&component) {
++                self.active = true;
++                if pattern == Pattern::Block {
++                    self.add_glider(&component);
++                }
++                return Some(pattern);
++            }
++        }
++        None
++    }
++
++    fn add_glider(&mut self, block: &[Point]) {
++        let x = block.iter().map(|p| p.0).min().unwrap();
++        let y = block.iter().map(|p| p.1).min().unwrap();
++        for (dx, dy) in [(7, 0), (-7, 0), (0, 7), (0, -7), (4, 4), (-4, -4)] {
++            let points: Vec<_> = GLIDER
++                .iter()
++                .map(|p| (x + dx + p.0, y + dy + p.1))
++                .collect();
++            if points.iter().all(|&(x, y)| {
++                x >= 0
++                    && y >= 0
++                    && x < self.width as i32
++                    && y < self.height as i32
++                    && self.cells[y as usize * self.width + x as usize] == 0
++            }) {
++                for (x, y) in points {
++                    self.cells[y as usize * self.width + x as usize] = 1;
++                }
++                break;
++            }
++        }
++    }
++}
++
++fn normalise(points: &[Point]) -> Vec<Point> {
++    let min_x = points.iter().map(|p| p.0).min().unwrap_or(0);
++    let min_y = points.iter().map(|p| p.1).min().unwrap_or(0);
++    let mut points: Vec<_> = points.iter().map(|p| (p.0 - min_x, p.1 - min_y)).collect();
++    points.sort_unstable();
++    points
++}
++
++fn recognise(points: &[Point]) -> Option<Pattern> {
++    let points = normalise(points);
++    for (pattern, seed) in [
++        (Pattern::Block, BLOCK),
++        (Pattern::Blinker, BLINKER),
++        (Pattern::Glider, GLIDER),
++        (Pattern::Toad, TOAD),
++    ] {
++        if points.len() != seed.len() {
++            continue;
++        }
++        for reflection in [1, -1] {
++            let mut transformed: Vec<_> = seed.iter().map(|p| (p.0 * reflection, p.1)).collect();
++            for _ in 0..4 {
++                if normalise(&transformed) == points {
++                    return Some(pattern);
++                }
++                transformed = transformed.iter().map(|p| (-p.1, p.0)).collect();
++            }
++        }
++    }
++    None
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn seeded(points: &[Point]) -> Board {
++        let mut board = Board::new(24, 24);
++        for &(x, y) in points {
++            board.toggle(x as usize, y as usize);
++        }
++        board
++    }
++
++    fn live(board: &Board) -> Vec<Point> {
++        board
++            .cells
++            .iter()
++            .enumerate()
++            .filter(|(_, c)| **c == 1)
++            .map(|(i, _)| ((i % board.width) as i32, (i / board.width) as i32))
++            .collect()
++    }
++
++    #[test]
++    fn lone_cell_dies() {
++        let mut board = seeded(&[(5, 5)]);
++        board.tick();
++        assert!(live(&board).is_empty());
++    }
++
++    #[test]
++    fn block_is_stable() {
++        let mut board = seeded(BLOCK);
++        board.tick();
++        assert_eq!(normalise(&live(&board)), normalise(BLOCK));
++    }
++
++    #[test]
++    fn blinker_oscillates_and_returns_after_two_ticks() {
++        let seed = [(4, 5), (5, 5), (6, 5)];
++        let mut board = seeded(&seed);
++        board.tick();
++        assert_eq!(live(&board), vec![(5, 4), (5, 5), (5, 6)]);
++        board.tick();
++        assert_eq!(live(&board), seed);
++    }
++
++    #[test]
++    fn glider_moves_diagonally_after_four_ticks() {
++        let seed: Vec<_> = GLIDER.iter().map(|p| (p.0 + 4, p.1 + 4)).collect();
++        let mut board = seeded(&seed);
++        for _ in 0..4 {
++            board.tick();
++        }
++        assert_eq!(normalise(&live(&board)), normalise(GLIDER));
++        let expected: Vec<_> = seed.iter().map(|p| (p.0 + 1, p.1 + 1)).collect();
++        let mut actual = live(&board);
++        actual.sort_unstable();
++        let mut expected = expected;
++        expected.sort_unstable();
++        assert_eq!(actual, expected);
++    }
++
++    #[test]
++    fn overcrowded_centre_dies() {
++        let mut board = seeded(&[(4, 4), (5, 4), (6, 4), (4, 5), (5, 5)]);
++        board.tick();
++        assert_eq!(board.cells[4 * board.width + 5], 0);
++    }
++
++    #[test]
++    fn edges_do_not_wrap() {
++        let mut board = Board::new(5, 5);
++        for p in [(0, 0), (4, 0), (0, 4)] {
++            board.toggle(p.0, p.1);
++        }
++        board.tick();
++        assert!(live(&board).is_empty());
++    }
++
++    #[test]
++    fn toad_returns_after_two_ticks() {
++        let seed: Vec<_> = TOAD.iter().map(|p| (p.0 + 4, p.1 + 4)).collect();
++        let mut board = seeded(&seed);
++        board.tick();
++        assert_ne!(normalise(&live(&board)), normalise(TOAD));
++        board.tick();
++        assert_eq!(normalise(&live(&board)), normalise(TOAD));
++    }
++
++    #[test]
++    fn recognises_translated_rotated_and_reflected_patterns() {
++        for (pattern, seed) in [
++            (Pattern::Block, BLOCK),
++            (Pattern::Blinker, BLINKER),
++            (Pattern::Glider, GLIDER),
++            (Pattern::Toad, TOAD),
++        ] {
++            for reflection in [1, -1] {
++                let mut points: Vec<_> = seed.iter().map(|p| (p.0 * reflection, p.1)).collect();
++                for _ in 0..4 {
++                    let translated: Vec<_> = normalise(&points)
++                        .iter()
++                        .map(|p| (p.0 + 6, p.1 + 8))
++                        .collect();
++                    assert_eq!(seeded(&translated).activate(), Some(pattern));
++                    points = points.iter().map(|p| (-p.1, p.0)).collect();
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn unfinished_shape_does_not_activate() {
++        assert_eq!(seeded(&[(1, 1), (2, 1)]).activate(), None);
++    }
++
++    #[test]
++    fn larger_connected_shape_does_not_match_a_subset() {
++        assert_eq!(seeded(&[(0, 0), (1, 0), (2, 0), (3, 0)]).activate(), None);
++    }
++
++    #[test]
++    fn isolated_stray_cell_does_not_prevent_activation() {
++        let mut board = seeded(&[(1, 1), (2, 1), (1, 2), (2, 2), (20, 20)]);
++        assert_eq!(board.activate(), Some(Pattern::Block));
++    }
++
++    #[test]
++    fn block_activation_keeps_block_and_adds_a_separate_glider() {
++        let mut board = seeded(BLOCK);
++        assert_eq!(board.activate(), Some(Pattern::Block));
++        assert_eq!(live(&board).len(), 9);
++        for &(x, y) in BLOCK {
++            assert_eq!(board.cells[y as usize * board.width + x as usize], 1);
++        }
++        let glider: Vec<_> = live(&board)
++            .into_iter()
++            .filter(|p| !BLOCK.contains(p))
++            .collect();
++        assert_eq!(recognise(&glider), Some(Pattern::Glider));
++        assert!(glider.iter().all(|p| p.0 >= 7));
++    }
++
++    #[test]
++    fn block_near_bottom_right_still_gets_a_glider() {
++        let mut board = seeded(&[(22, 22), (23, 22), (22, 23), (23, 23)]);
++        assert_eq!(board.activate(), Some(Pattern::Block));
++        assert_eq!(live(&board).len(), 9);
++    }
++
++    #[test]
++    fn resize_preserves_overlap_and_does_not_revive_clipped_cells() {
++        let mut board = seeded(&[(1, 1), (20, 20)]);
++        board.resize(10, 10);
++        assert_eq!(live(&board), vec![(1, 1)]);
++        board.resize(24, 24);
++        assert_eq!(live(&board), vec![(1, 1)]);
++    }
++
++    #[test]
++    fn toggling_twice_clears_a_cell_and_outside_clicks_are_ignored() {
++        let mut board = seeded(&[]);
++        board.toggle(2, 3);
++        board.toggle(2, 3);
++        board.toggle(24, 0);
++        board.toggle(0, 24);
++        assert!(live(&board).is_empty());
++    }
++
++    #[test]
++    fn reset_clears_cells_and_allows_a_new_trigger() {
++        let mut board = seeded(BLOCK);
++        board.activate();
++        board.reset();
++        assert!(!board.active);
++        assert!(live(&board).is_empty());
++        for &(x, y) in BLINKER {
++            board.toggle(x as usize, y as usize);
++        }
++        assert_eq!(board.activate(), Some(Pattern::Blinker));
++    }
++}
+--- /dev/null
++++ b/crates/tuigreet/src/ui/bg_animation/life.rs
+@@ -0,0 +1,152 @@
++use std::time::{Duration, Instant};
++
++use super::{
++  Animation,
++  Buffer,
++  Rect,
++  board::{Board, Pattern},
++};
++use crate::ui::carbon::PALETTE;
++
++pub struct Life {
++  board:      Board,
++  light:      Vec<u8>,
++  generation: u64,
++  next:       Instant,
++}
++
++impl Life {
++  pub fn new() -> Self {
++    Self {
++      board:      Board::new(0, 0),
++      light:      Vec::new(),
++      generation: 0,
++      next:       Instant::now(),
++    }
++  }
++
++  fn advance(&mut self) {
++    self.board.tick();
++    self.generation += 1;
++    // Keep a quiet board moving with gliders entering from the top and left.
++    if self.generation.is_multiple_of(12) {
++      let b = &mut self.board;
++      let (x, y) = if self.generation.is_multiple_of(24) {
++        (rand::random_range(0..b.width), 0)
++      } else {
++        (0, rand::random_range(0..b.height))
++      };
++      b.seed(Pattern::Glider, x, y);
++    }
++    for (light, &alive) in self.light.iter_mut().zip(&self.board.cells) {
++      *light = if alive == 1 {
++        5
++      } else {
++        light.saturating_sub(1)
++      };
++    }
++  }
++}
++
++impl Animation for Life {
++  fn resize(&mut self, area: Rect) {
++    // Two square cells share one tall character on the console.
++    let (w, h) = (usize::from(area.width), usize::from(area.height) * 2);
++    if (w, h) == (self.board.width, self.board.height) {
++      return;
++    }
++    self.board = Board::new(w, h);
++    self.light = vec![0; w * h];
++    if w * h == 0 {
++      return;
++    }
++    // Small clusters leave the space between colonies dark.
++    for _ in 0..(w * h / 360).max(3) {
++      let x = rand::random_range(0..w.saturating_sub(8).max(1));
++      let y = rand::random_range(0..h.saturating_sub(8).max(1));
++      for dy in 0..8 {
++        for dx in 0..8 {
++          if rand::random::<u8>() < 86 {
++            self.board.toggle(x + dx, y + dy);
++          }
++        }
++      }
++    }
++    self.advance();
++    self.next = Instant::now() + Duration::from_millis(240);
++  }
++
++  fn step(&mut self) {
++    // Input events redraw the form too. Typing must not accelerate Life.
++    if !self.light.is_empty() && Instant::now() >= self.next {
++      self.advance();
++      self.next = Instant::now() + Duration::from_millis(240);
++    }
++  }
++
++  fn render(&self, area: Rect, buf: &mut Buffer) {
++    let shades = [0, 2, 3, 3, 4, 5];
++    for y in 0..area.height {
++      for x in 0..area.width {
++        let i = usize::from(y) * 2 * self.board.width + usize::from(x);
++        let upper = shades[self.light[i] as usize];
++        let lower = shades[self.light[i + self.board.width] as usize];
++        let cell = &mut buf[(area.x + x, area.y + y)];
++        // Reserve the clock and shortcut rows on a full terminal.
++        if area.height > 4 && (y == 0 || y + 1 == area.height) {
++          cell.set_char(' ').set_bg(PALETTE[0]);
++          continue;
++        }
++        if upper == 0 && lower == 0 {
++          let dot = x % 4 == 0 && y % 2 == 0;
++          cell
++            .set_char(if dot { '·' } else { ' ' })
++            .set_fg(PALETTE[2])
++            .set_bg(PALETTE[0]);
++        } else {
++          cell
++            .set_char('▀')
++            .set_fg(PALETTE[upper])
++            .set_bg(PALETTE[lower]);
++        }
++      }
++    }
++  }
++}
++
++#[cfg(test)]
++mod tests {
++  use super::*;
++
++  #[test]
++  fn half_cells_and_trails() {
++    let mut life = Life::new();
++    let area = Rect::new(2, 3, 5, 3);
++    life.resize(area);
++    life.board.reset();
++    life.light.fill(0);
++    life.board.seed(Pattern::Blinker, 1, 1);
++    life.advance();
++    let mut buf = Buffer::empty(area);
++    life.render(area, &mut buf);
++    assert_eq!(buf[(4, 3)].fg, PALETTE[5]);
++    assert_eq!(buf[(4, 3)].bg, PALETTE[5]);
++    assert_eq!(buf[(4, 4)].fg, PALETTE[5]);
++    assert_eq!(buf[(4, 4)].bg, PALETTE[0]);
++    life.advance();
++    life.render(area, &mut buf);
++    assert_eq!(buf[(4, 3)].fg, PALETTE[4]);
++    assert_eq!(buf[(4, 3)].bg, PALETTE[5]);
++  }
++
++  #[test]
++  fn handles_resize_and_empty_frames() {
++    let mut life = Life::new();
++    for size in [0, 1, 5, 120, 0, 4] {
++      let area = Rect::new(0, 0, size, size / 2);
++      life.resize(area);
++      life.step();
++      life.render(area, &mut Buffer::empty(area));
++    }
++  }
++}
