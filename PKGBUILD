@@ -1,9 +1,10 @@
-# Maintainer: clove3am (aka: Caltlgin) <clove.dev.mailbox.org>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: clove3am (aka: Caltlgin) <clove.dev.mailbox.org>
 # Contributor: Wenxuan <wenxuangm@gmail.com>
 
 _pkgname='csview'
 pkgname='csview-git'
-pkgver=1.3.4.r7.g8ac4de0
+pkgver=1.3.4.r30.gcb2178a
 pkgrel=1
 pkgdesc='Pretty and fast csv viewer for cli with cjk/emoji support'
 arch=('x86_64')
@@ -44,7 +45,7 @@ package() {
   install -Dm644 "completions/fish/${_pkgname}.fish" -t "${pkgdir}/usr/share/fish/vendor_completions.d"
   install -Dm644 "completions/zsh/_${_pkgname}" -t "${pkgdir}/usr/share/zsh/site-functions"
   install -Dm644 "README.md" -t "${pkgdir}/usr/share/doc/${_pkgname}"
-  install -Dm644 "LICENSE-MIT" -t "${pkgdir}/usr/share/licenses/${_pkgname}"
-  install -Dm644 "LICENSE-APACHE" -t "${pkgdir}/usr/share/licenses/${_pkgname}"
+  install -Dm644 "LICENSE-MIT" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -Dm644 "LICENSE-APACHE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
 
