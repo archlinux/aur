@@ -4,7 +4,7 @@
 pkgname=detect-it-easy-git
 _pkgname=${pkgname%-git}
 pkgver=4.1.0.r22044.b7e2fd5
-pkgrel=1
+pkgrel=2
 pkgdesc='Detect It Easy (DIE) is a program for determining types of files'
 arch=('x86_64')
 url='https://horsicq.github.io'
@@ -13,7 +13,8 @@ provides=('detect-it-easy')
 conflicts=('detect-it-easy')
 depends=(
   'freetype2'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glib2'
   'glibc'
   'graphite'
