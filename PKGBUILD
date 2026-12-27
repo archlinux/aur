@@ -1,8 +1,8 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=crossdock-bin
-pkgver=0.2.0
+pkgver=0.4.1
 pkgrel=1
-pkgdesc="Publish packages as signed apt, pacman, RPM and GooGet repositories (with server and systemd units) (Pre-compiled Binary)"
+pkgdesc="Publish packages as signed apt, pacman, RPM, GooGet and Munki repositories (with server and systemd units) (Pre-compiled Binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jm2/crossdock"
 license=('GPL-3.0-or-later')
@@ -20,8 +20,8 @@ options=('!strip' '!debug')
 # match the release's SHA256SUMS.txt and GitHub's published asset digests.
 source_x86_64=("crossdock-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/crossdock-amd64.deb")
 source_aarch64=("crossdock-${pkgver}-arm64.deb::${url}/releases/download/v${pkgver}/crossdock-arm64.deb")
-sha256sums_x86_64=('de1aa0da67337017ab89ef8846be3a85eab96b7a180a9f02cf48f41306c119a0')
-sha256sums_aarch64=('74892b0b340a0fd0624862bd54ce53d4e096dc356dbfd2bd4f47c440e50cdff7')
+sha256sums_x86_64=('199629a8f001a8b2fd5b758eb641b9e7c9dd483b68bd306ba36f30f5bbd65611')
+sha256sums_aarch64=('8a752ca89939f36ff6245015ff655af4d0496f318a3048eb95f52cb8a00a2b76')
 
 package() {
   bsdtar -xf data.tar.* -C "${pkgdir}"
