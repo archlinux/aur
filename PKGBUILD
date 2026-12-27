@@ -8,12 +8,12 @@ pkgname=ut2004-bin
 pkgver=3374
 _preview=rc3
 _build=fc0484d6
-pkgrel=9
+pkgrel=10
 pkgdesc="Unreal Tournament 2004 ECE native binaries (OldUnreal)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/OldUnreal/UT2004Patches"
 license=('LicenseRef-OldUnreal')
-depends=('ut2004-data' 'sdl3' 'openal' 'gcc-libs' 'glibc' 'alsa-lib' 'libgl' 'hicolor-icon-theme')
+depends=('ut2004-data' 'sdl3' 'openal' 'libgcc' 'libstdc++' 'glibc' 'alsa-lib' 'libgl' 'hicolor-icon-theme')
 optdepends=('pipewire-alsa: route ALSA audio through PipeWire (required for sound on default Arch installs)'
             'pulseaudio-alsa: route ALSA audio through PulseAudio (alternative to pipewire-alsa)')
 provides=('ut2004')
