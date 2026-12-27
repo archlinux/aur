@@ -6,16 +6,13 @@
 _name='csview'
 pkgname="${_name}"
 pkgver=1.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Pretty and fast csv viewer for cli with cjk/emoji support'
 arch=('x86_64')
 url='https://github.com/wfxr/csview'
 license=('MIT OR Apache-2.0')
 conflicts=("${_name}-git")
-depends=(
-  'gcc-libs'
-  'glibc'
-)
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
