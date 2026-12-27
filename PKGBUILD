@@ -2,7 +2,7 @@
 
 pkgname=tapes-git
 _pkgname=tapes
-pkgver=0.1.11beta.r2.gb7d02d4
+pkgver=0.1.12beta.1.r0.gdb4c35d
 pkgrel=1
 pkgdesc='Atomic dotfiles switcher for Linux and ricing (git version)'
 arch=('x86_64' 'aarch64')
