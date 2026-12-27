@@ -1,0 +1,29 @@
+pkgbase = saklasak-bin
+	pkgdesc = Clipboard history manager for X11 and Wayland (prebuilt binary)
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/yusufaktepe/saklasak
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	optdepends = fzf: fzf-saklasak menu
+	optdepends = rofi: rofi-saklasak menu
+	optdepends = qrencode: QR codes in the menus
+	optdepends = chafa: images in fzf-saklasak in sixel terminals
+	optdepends = xdotool: paste from rofi-saklasak on X11
+	optdepends = wtype: paste from rofi-saklasak on Wayland
+	optdepends = ydotool: paste from rofi-saklasak on KDE Wayland
+	optdepends = xclip: show the primary selection in rofi-saklasak on X11
+	optdepends = wl-clipboard: show the primary selection in rofi-saklasak on Wayland
+	optdepends = xdg-utils: open images and QR codes from the menus
+	optdepends = xdg-terminal-exec: open the editor from rofi-saklasak without $TERMINAL
+	provides = saklasak=0.8.0
+	conflicts = saklasak
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/yusufaktepe/saklasak/releases/download/v0.8.0/saklasak-0.8.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 26d227dc2a8e4691f78a5cdffb7b6a9e947faedd0b677cbc2d39ede38927db92
+	source_aarch64 = https://github.com/yusufaktepe/saklasak/releases/download/v0.8.0/saklasak-0.8.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 7229e118ec6581f4796d759c2f89a9bbbc7547adebdcdd80b2cf9a008c2d53cf
+
+pkgname = saklasak-bin
