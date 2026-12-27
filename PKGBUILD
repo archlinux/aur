@@ -2,7 +2,7 @@
 
 pkgbase=mdcz
 pkgname=("${pkgbase}-desktop")
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 pkgdesc="Media metadata scraper (desktop, built on Electron)"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ install="${pkgbase}.install"
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgbase}.desktop"
         "${pkgbase}.sh")
-sha256sums=('5173b6132f764535c6b5d708101222f6bc926b15692b9a49743bfb9db730eeb5'
+sha256sums=('ac52eb0b26133befc75b2275018b521695f2e28c18c9323dd03f3ae1c75cb32e'
             '045c3410b0ecb1aa6eb4e1a9c5d72f70d49146135f7f631decbc40bbb0bbde40'
             'cbfd7e103b2cd99572348601e4e9d809d7dca993b1c7d664ddeeb7a24f84549a')
 
