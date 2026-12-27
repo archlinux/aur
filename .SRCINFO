@@ -1,0 +1,26 @@
+pkgbase = cordial-bluetooth
+	pkgdesc = Desktop, terminal, and command-line manager for Cordial Bluetooth adapters
+	pkgver = 0.11.3
+	pkgrel = 1
+	url = https://github.com/ryanpetris/cordial
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = python
+	depends = adwaita-icon-theme
+	depends = cairo
+	depends = dconf
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = libgcc
+	depends = librsvg
+	depends = pango
+	depends = systemd
+	conflicts = cordial
+	source = cordial-0.11.3.tar.gz::https://github.com/ryanpetris/cordial/archive/v0.11.3.tar.gz
+	b2sums = 8c0ac320e679bfb131a707e79e27131882a53ee38af6df360cce0ef3c97c8b8da1ab0a3d55acb987be940cd3f4316cf5807fe90bce1d692474e1b7bb4b0685a6
+
+pkgname = cordial-bluetooth
