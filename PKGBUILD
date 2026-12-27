@@ -6,7 +6,7 @@
 # pkgver 与 sha256sums 由发版工作流（.github/workflows/desktop-release.yml 的 publish-aur 任务）
 # 在每次发版时自动改写并推送到 AUR，不要手改。
 pkgname=mianling-ai-bin
-pkgver=0.3.41
+pkgver=0.3.42
 pkgrel=1
 pkgdesc="面灵AI — 实时面试辅助与在线笔试助手（社区支持版）"
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("mianling-exam-${pkgver}-amd64.deb::https://storage2.maoertech.cn/desktop/mianling-exam-${pkgver}-amd64.deb")
 noextract=("mianling-exam-${pkgver}-amd64.deb")
-sha256sums=('710cecb554b55b3493bda0cd4ea1f6537951d958d29589d24a8386b9e04abaff')
+sha256sums=('6f59d6482cc6eef13ae2ecb79e31ee53440d7ffee29dcfdb35cda3f3c36eb615')
 
 package() {
   cd "$srcdir"
