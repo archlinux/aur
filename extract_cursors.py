@@ -132,6 +132,22 @@ FILES = {
         "9d76be47f9ecb374da352386ed558b15a68c1266ccf7727b3dc83ab270951dc9"),
     'resizeleftright.plist': (44, HISERVICES + 'resizeleftright/info.plist',
         "13d1e08b49e0c66f93456e367ec03043ddcdd6b3decd26e6dc9f276c95e15b67"),
+    'resizeup.pdf': (41, HISERVICES + 'resizeup/cursor.pdf',
+        "66ac8582aaba4717b1d1af56fc5ada89cd1fce159c3427a3d54df9bd12050c66"),
+    'resizeup.plist': (44, HISERVICES + 'resizeup/info.plist',
+        "0ff9db4c4da9c914fddfe7b8eeab3bc7754cff03fc56ff7076bcc344ea37ec54"),
+    'resizedown.pdf': (41, HISERVICES + 'resizedown/cursor.pdf',
+        "2ba8d9e75ece3404dfffa9f3f18b753bde35ca258e7fa316ca75278330853856"),
+    'resizedown.plist': (44, HISERVICES + 'resizedown/info.plist',
+        "d72931f382339d65d5664ce86885223025ec94c38fea773cb583c37c97b5947d"),
+    'resizeleft.pdf': (41, HISERVICES + 'resizeleft/cursor.pdf',
+        "5be3813119c23006225ccec1dc9933f469f7bf46037c94f49375e845cbab1213"),
+    'resizeleft.plist': (44, HISERVICES + 'resizeleft/info.plist',
+        "da4c1dfaace241fe828cc58c43bfd148e6c81f05cc9524f629423622b778838f"),
+    'resizeright.pdf': (41, HISERVICES + 'resizeright/cursor.pdf',
+        "4958ff6d0608c13abb02ed33682ce91cb3ae528f1a90d4ea9da129afa64689f8"),
+    'resizeright.plist': (44, HISERVICES + 'resizeright/info.plist',
+        "bb0623a0e851c0e27bb47700c036b0d05096c7fe8cbd56e09c39a6a280d96afb"),
 }
 
 # Nominal XCursor sizes. Size 24 is drawn at one pixel per macOS point.
@@ -139,7 +155,7 @@ SIZES = (24, 30, 36, 48, 72, 96)
 
 # CursorAsset ids of the bitmap cursors: id -> (primary name, aliases)
 BITMAPS = {
-    0: ("default", "left_ptr arrow top_left_arrow"),
+    0: ("default", "left_ptr arrow top_left_arrow wayland-cursor x-cursor"),
     1: ("text", "xterm ibeam"),
     7: ("wait", "watch"),
 }
@@ -159,10 +175,10 @@ VECTORS = {
     "notallowed": ("not-allowed", "forbidden crossed_circle circle no-drop dnd-no-drop 03b6e0fcb3499374a867c041f52298f0"),
     "cross": ("crosshair", "cross tcross cross_reverse diamond_cross"),
     "cell": ("cell", "plus"),
-    "help": ("help", "question_arrow whats_this left_ptr_help d9ce0ab605698f320427677b458ad60b "
+    "help": ("help", "dnd-ask question_arrow whats_this left_ptr_help d9ce0ab605698f320427677b458ad60b "
              "5c6cd98b3f3ebcb1f9c7f1c204630408"),
     "contextualmenu": ("context-menu", ""),
-    "move": ("move", "fleur all-scroll size_all 4498f0e0c1937ffe01fd06f973665830 9081237383d90e509aa00f00170e968f"),
+    "move": ("move", "fleur all-scroll all-resize size_all 4498f0e0c1937ffe01fd06f973665830 9081237383d90e509aa00f00170e968f"),
     "ibeamvertical": ("vertical-text", ""),
     "zoomin": ("zoom-in", "f41c0e382c94c0958e07017e42b00462"),
     "zoomout": ("zoom-out", "f41c0e382c97c0938e07017e42800402"),
@@ -180,6 +196,10 @@ VECTORS = {
     "resizenorthwestsoutheast": ("nwse-resize", "size_fdiag bd_double_arrow c7088f0f3e6c8088236ef8e1e3e70000"),
     "resizeupdown": ("row-resize", "split_v 2870a09082c103050810ffdffffe0204"),
     "resizeleftright": ("col-resize", "split_h 043a9f68147c53184671403ffa811cc5 14fef782d02440884392942c11205230"),
+    "resizeup": ("up-arrow", ""),
+    "resizedown": ("down-arrow", ""),
+    "resizeleft": ("left-arrow", ""),
+    "resizeright": ("right-arrow", ""),
 }
 
 # A few cursors ship without info.plist; take the hotspot of their sibling (points).
