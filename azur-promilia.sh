@@ -505,6 +505,21 @@ fi
 NOFADE_REL=".res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r"
 
 nofade_target() { printf '%s\n' "$GAME_DIR/AzurPromilia_Data/$NOFADE_REL"; }
+
+# 反虚化目标资源存在性检查（区分「本体没装」和「游戏更新后资源包变了」）
+nofade_require_target() {
+    local tgt
+    tgt="$(nofade_target)"
+    [ -f "$tgt" ] && return 0
+    if ! game_ready; then
+        die "游戏本体未安装：$(win_path "$GAME_DIR/AzurPromilia.exe" 2>/dev/null || echo "$GAME_DIR/AzurPromilia.exe")"
+    fi
+    die "反虚化补丁不适用于当前游戏版本：目标资源文件不存在
+  $tgt
+  游戏更新后资源包被重新打包/重命名，补丁已失效；
+  这需要等上游补丁适配新版本，强行安装旧补丁无意义。"
+}
+
 nofade_backup() { printf '%s\n' "$GAME_DIR/.nofade-backup/rjmh704fkrsjimysndpsg.r"; }
 nofade_md5()    { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 
@@ -534,7 +549,7 @@ EOF
 
     case "$sub" in
         status)
-            [ -f "$tgt" ] || die "找不到游戏资源文件：$tgt"
+            nofade_require_target
             cur="$(nofade_md5 "$tgt")"
             if   [ "$cur" = "$patched" ]; then echo "状态：已应用反虚化"
             elif [ "$cur" = "$orig" ];    then echo "状态：原始资源（未应用）"
@@ -556,7 +571,7 @@ EOF
 EOF
                 return 2
             fi
-            [ -f "$tgt" ] || die "找不到游戏资源文件：$tgt"
+            nofade_require_target
             cur="$(nofade_md5 "$tgt")"
             [ "$cur" = "$patched" ] && { echo "已经是反虚化状态，无需重复安装"; return 0; }
             if [ "$cur" != "$orig" ]; then
@@ -593,7 +608,14 @@ nofade_state_word() {
     local tgt orig patched cur
     [ -f "$NOFADE_DIR/patch.json" ] || { printf '%s' "未就绪（需自备补丁文件）"; return; }
     tgt="$(nofade_target)"
-    [ -f "$tgt" ] || { printf '%s' "未安装本体"; return; }
+    if [ ! -f "$tgt" ]; then
+        if game_ready; then
+            printf '%s' "不适用（游戏已更新，资源包已变）"
+        else
+            printf '%s' "未安装本体"
+        fi
+        return
+    fi
     orig="$(nofade_meta original_md5)"
     patched="$(nofade_meta patched_md5)"
     cur="$(nofade_md5 "$tgt")"
