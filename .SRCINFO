@@ -1,6 +1,6 @@
 pkgbase = picocrypt-ng-cli-bin
 	pkgdesc = A very small, very simple, yet very secure encryption tool. (CLI)
-	pkgver = 3.0
+	pkgver = 3.1
 	pkgrel = 1
 	url = https://github.com/Picocrypt-NG/Picocrypt-NG
 	arch = x86_64
@@ -10,12 +10,12 @@ pkgbase = picocrypt-ng-cli-bin
 	depends = glibc
 	provides = picocrypt-ng-cli
 	conflicts = picocrypt-ng-cli-git
-	source_x86_64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.0/Picocrypt-NG-cli
-	source_x86_64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.0/Picocrypt-NG-cli.sigstore.json
+	source_x86_64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.1/Picocrypt-NG-cli
+	source_x86_64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.1/Picocrypt-NG-cli.sigstore.json
 	sha256sums_x86_64 = SKIP
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.0/Picocrypt-NG-cli-arm64
-	source_aarch64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.0/Picocrypt-NG-cli-arm64.sigstore.json
+	source_aarch64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.1/Picocrypt-NG-cli-arm64
+	source_aarch64 = https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/3.1/Picocrypt-NG-cli-arm64.sigstore.json
 	sha256sums_aarch64 = SKIP
 	sha256sums_aarch64 = SKIP
 
