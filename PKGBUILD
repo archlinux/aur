@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=lightcraft-nightly-bin
-pkgver=0.24.0.nightly.20261226.51895086044.1.g47d9fef1ba08
+pkgver=0.24.0.nightly.20261227.52055182282.1.g1a4ee986059b
 pkgrel=1
 pkgdesc="LightCraft photo manager and RAW editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/lightcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/lightcraft/releases/download/v0.24.0-nightly.20261226.51895086044.1.g47d9fef1ba08/lightcraft-0.24.0-nightly.20261226.51895086044.1.g47d9fef1ba08-linux-x86_64-nightly.tar.gz")
-sha256sums=('0e21cf439d9c56ec92682e75831a58e145f092223e43b993aea731227fd7ad17')
+source=("https://github.com/storytold/lightcraft/releases/download/v0.24.0-nightly.20261227.52055182282.1.g1a4ee986059b/lightcraft-0.24.0-nightly.20261227.52055182282.1.g1a4ee986059b-linux-x86_64-nightly.tar.gz")
+sha256sums=('386cf18a4bd12969ae7e457d27a1bedb2dd1f4058e4b155b1d9cc2532aa019a5')
 
 package() {
     install -Dm755 "lightcraft" "$pkgdir/usr/bin/lightcraft-nightly"
