@@ -1,5 +1,5 @@
 pkgname=umsfuse
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="FUSE driver and programs for UMSDOS"
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('fuse3')
 makedepends=('texinfo')
 checkdepends=('python')
 source=("${url}/tarball/version-${pkgver}/umsfuse-${pkgver}.tar.gz")
-b2sums=('f2f233a98b8f58d80524a223fa01cef0b7ed8df219be1886d34616c6e9106705a3775f2c7fb7ea2a207b3183b89707b402bf51304c22cadf69da42a9c5e923f1')
+b2sums=('c171f364a3cefbff2d7ed11aee8c8cbb0c65132c8a3d5298618274446222d36ee2043d4bf4a221f31c750edc99a1b22b3ce0572eb395ee602e37cf64030a9413')
 
 build() {
 	cd "$pkgname-$pkgver"
