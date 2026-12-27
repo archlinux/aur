@@ -1,6 +1,6 @@
 pkgbase = python-aws-lambda-powertools
 	pkgdesc = A developer toolkit to implement Serverless best practices and increase velocity
-	pkgver = 3.42.1
+	pkgver = 3.42.2
 	pkgrel = 1
 	url = https://github.com/aws-powertools/powertools-lambda-python
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-aws-lambda-powertools
 	makedepends = python-poetry
 	depends = python
 	conflicts = aws-lambda-powertools-python
-	source = https://github.com/aws-powertools/powertools-lambda-python/archive/refs/tags/v3.42.1.tar.gz
-	sha256sums = 5117b7136200d99eae6af778fa032b84a1b62dade05c3f6d1470bd44e823bf3d
+	source = https://github.com/aws-powertools/powertools-lambda-python/archive/refs/tags/v3.42.2.tar.gz
+	sha256sums = 69f75905770c4fc1d89b2216f240ff8ea00e99c3a758c40b8e648f1f8e063800
 
 pkgname = python-aws-lambda-powertools
