@@ -1,0 +1,21 @@
+pkgbase = moss-language-git
+	pkgdesc = The MOSS language (git): native-first compiler, runtime, symbolic law verifier, and stdlib.
+	pkgver = 0.7.0.r0.g2121bd7
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/mahoraga-language
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python>=3.12
+	depends = gcc
+	provides = moss-language
+	conflicts = moss-language
+	options = !debug
+	source = git+https://gitlab.com/Bingusfan360/mahoraga-language.git
+	sha256sums = SKIP
+
+pkgname = moss-language-git
