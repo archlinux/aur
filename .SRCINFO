@@ -1,7 +1,7 @@
 pkgbase = tone3000-plugin
 	pkgdesc = TONE3000 — NAM & IR loader plugin (VST3/CLAP/LV2/Standalone) (Built from source)
 	pkgver = 0.0.14
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/tone-3000/tone3000-plugin
 	arch = x86_64
 	license = MIT
@@ -20,7 +20,12 @@ pkgbase = tone3000-plugin
 	depends = libgcc
 	depends = libstdc++
 	optdepends = jack: JACK audio backend for standalone
+	provides = tone3000-clap
+	provides = tone3000-lv2
+	provides = tone3000-vst3
 	conflicts = tone3000-plugin-bin
+	conflicts = tone3000-bin
+	conflicts = tone3000
 	source = tone3000-plugin::git+https://github.com/tone-3000/tone3000-plugin.git#tag=v0.0.14
 	sha256sums = SKIP
 
