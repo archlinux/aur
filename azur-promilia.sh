@@ -76,23 +76,33 @@ setup_env() {
     local conf="${XDG_CONFIG_HOME:-$HOME/.config}/azur-promilia/env"
     [ -f "$conf" ] && . "$conf"
 
+    # 命令行显式指定的值优先于配置文件
+    [ -n "${_CLI_CURSOR:-}" ] && AZUR_CURSOR_SCALE="$_CLI_CURSOR"
+
     # 帧率监控默认关闭；设置 AZUR_DXVK_HUD 才启用
     [ -n "${AZUR_DXVK_HUD:-}" ] && export DXVK_HUD="$AZUR_DXVK_HUD"
 
-    # 4K 下 Wine 的 X11 光标偏小。
-    # 注意：libXcursor 优先读 X 资源 Xcursor.size（Xwayland 里由 KDE 按“光标大小×缩放”推导），
-    # 只设 XCURSOR_SIZE 环境变量不够，必须同时写 X 资源。
-    if [ -n "${AZUR_CURSOR_SIZE:-}" ]; then
-        export XCURSOR_SIZE="$AZUR_CURSOR_SIZE"
-        if command -v xrdb >/dev/null 2>&1; then
-            printf 'Xcursor.size: %s\n' "$AZUR_CURSOR_SIZE" | xrdb -merge 2>/dev/null || true
+    RUN=()
+
+    # 游戏用的是 Unity 自绘的 32×32 硬件光标，系统光标设置（XCURSOR_SIZE / Xcursor.size）
+    # 对比无效。唯一可行的放大方式是用 gamescope 包一层，--cursor-scale-height 按输出高度
+    # 线性放大光标（AZUR_CURSOR_SCALE=1080 表示 4K 输出下按 1080p 基准缩放，光标约 ×2）。
+    if [ -n "${AZUR_CURSOR_SCALE:-}" ]; then
+        have gamescope || die "AZUR_CURSOR_SCALE 需要安装 gamescope"
+        local res gs
+        res="$(xrandr --current 2>/dev/null | awk '/\*/ {print $1; exit}')"
+        res="${res:-3840x2160}"
+        gs=(gamescope -W "${res%x*}" -H "${res#*x}" --cursor-scale-height "$AZUR_CURSOR_SCALE")
+        if [ "${AZUR_GAMESCOPE_FULLSCREEN:-1}" = "1" ]; then
+            gs+=(-f)
         fi
+        gs+=(--)
+        RUN=("${gs[@]}")
     fi
 
-    RUN=()
     if [ "${AZUR_MANGOHUD:-0}" = "1" ]; then
         have mangohud || die "AZUR_MANGOHUD=1 但未安装 mangohud"
-        RUN=(mangohud)
+        RUN+=(mangohud)
     fi
 }
 
@@ -412,7 +422,7 @@ usage() {
   --bridge        桥接登录：登录面板显示在 Linux 原生窗口（登录失效时用）
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
-  --cursor-size N 放大/缩小游戏内鼠标光标（4K 下写 48，默认跟随桌面）
+  --cursor-scale H 用 gamescope 放大游戏内光标（按高度 H 基准，4K 下写 1080）
   --nofade        反虚化补丁：status | install --accept-risk | restore
                   （仅国服；资源随包分发，默认不应用）
 
@@ -567,9 +577,10 @@ guide_nofade() {
 _rest=()
 while [ $# -gt 0 ]; do
     case "$1" in
-        --cursor-size)
-            [ $# -ge 2 ] || die "--cursor-size 需要数值，例如 --cursor-size 48"
-            export AZUR_CURSOR_SIZE="$2"
+        --cursor-scale)
+            [ $# -ge 2 ] || die "--cursor-scale 需要数值，例如 --cursor-scale 1080"
+            export AZUR_CURSOR_SCALE="$2"
+            _CLI_CURSOR="$2"      # 命令行优先于本地配置
             shift 2
             ;;
         *)

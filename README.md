@@ -161,20 +161,25 @@ azur-promilia --nofade restore           # 从备份还原
 想用自备的补丁文件时，把 `patch.json` 和 `rjmh704fkrsjimysndpsg.r` 放到
 `~/.local/share/azur-promilia/nofade/`，或设 `AZUR_NOFADE_DIR` 指向该目录。
 
-## 4K 下鼠标光标太小
 
-Wine 的 X11 光标由 libXcursor 加载，优先读 X 资源 `Xcursor.size`
-（Xwayland 里由 KDE 按「光标大小×缩放」推导）。启动器会同时设置
-`XCURSOR_SIZE` 环境变量并用 `xrdb -merge` 覆盖 X 资源。用启动参数放大：
+## 4K 下游戏内鼠标光标太小
 
-```bash
-azur-promilia --cursor-size 48     # 4K 下常用 48～64
-```
+游戏用的是 Unity 自绘的 **32×32 硬件光标**（`Cursor.SetCursor`），
+所以 `XCURSOR_SIZE`、`Xcursor.size`、KDE 光标大小这些系统设置**对它无效**。
 
-想长期生效，写进本地配置 `~/.config/azur-promilia/env`：
+可行的办法是用 [gamescope](https://github.com/ValveSoftware/gamescope) 包一层，
+`--cursor-scale-height` 会按输出高度线性放大光标：
 
 ```bash
-export AZUR_CURSOR_SIZE=48
+azur-promilia --cursor-scale 1080     # 4K 输出下按 1080p 基准，光标约 ×2
 ```
 
-不写则跟随桌面（默认 24）。
+- 需要安装 `gamescope`（`optdepends`）
+- 只影响这个游戏进程的光标，**不动桌面光标**
+- 长期生效写进 `~/.config/azur-promilia/env`：
+
+```bash
+export AZUR_CURSOR_SCALE=1080
+```
+
+- 不想要全屏嵌套窗口可设 `export AZUR_GAMESCOPE_FULLSCREEN=0`
