@@ -3,8 +3,8 @@
 
 _pkgname="pyinfra"
 pkgname="$_pkgname"
-pkgver=3.11.3
-pkgrel=2
+pkgver=3.12.0
+pkgrel=1
 pkgdesc="Automate infrastructure super fast at massive scale"
 url="https://github.com/pyinfra-dev/pyinfra"
 license=('MIT')
@@ -33,7 +33,7 @@ makedepends=(
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/v$pkgver.$_pkgext")
-sha256sums=('8c2b47e6d36e362b6136a3736cd5bc7aedd74cd4a7f3bc22a4288a2e93062172')
+sha256sums=('406450062ba0203aaed48b456a2374c852e4459f5640d0fb8d05d4d458ad954c')
 
 prepare() (
   python -m venv venv
