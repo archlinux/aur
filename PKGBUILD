@@ -1,6 +1,6 @@
 # Maintainer: Kemel Zaidan <kemelzaidan at gmail dot com>
 pkgname=packemon
-pkgver=1.8.34
+pkgver=1.8.35
 pkgrel=1
 pkgdesc="A TUI tool for sending packets of arbitrary input and monitoring packets on any network interfaces. "
 arch=('i686' 'x86_64' 'aarch64')
@@ -11,7 +11,7 @@ options=("strip" "buildflags")
 depends=('glibc')
 checkdepends=('iproute2')
 source=("${url}/archive/refs/tags/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('9db81c0b39784293d225393f9a67cc77faf8bb6f2449f721ce365f8437f98eaa')
+sha256sums=('262d8350ed313c974f6be8b23cea5796faff8a93f609d1df433cffeb6c7ab137')
 prepare() {
   cd "${pkgname}-${pkgver}"
   mkdir -p build
