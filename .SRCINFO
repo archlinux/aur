@@ -1,6 +1,6 @@
 pkgbase = freem
 	pkgdesc = MUMPS interpreter and database
-	pkgver = 0.65.1rc8
+	pkgver = 0.65.1
 	pkgrel = 1
 	url = https://freem.coherent-logic.com/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = freem
 	makedepends = openmotif
 	makedepends = hicolor-icon-theme
 	options = !lto
-	source = https://freem.coherent-logic.com/downloads/freem-0.65.1-rc8.tar.gz
+	source = https://freem.coherent-logic.com/downloads/freem-0.65.1.tar.gz
 	source = freem.sysusers
-	sha256sums = c12f085c2b5e45f3e0fc13b0cd9eda24198d1d71ba33d7250b12bb295f8b0636
+	sha256sums = bd539eeb57dc5e3b540d662a4096d5defbefd9099fb16b3c717f4e042b1ddddc
 	sha256sums = 908709b9ded145d4eef935d54ea782462c2d24db1de54d64e1029b256b337e32
 
 pkgname = freem
@@ -25,6 +25,6 @@ pkgname = freem
 pkgname = freem-motif
 	pkgdesc = OSF/Motif programs and windows for FreeM
 	install = freem-motif.install
-	depends = freem=0.65.1rc8-1
+	depends = freem=0.65.1-1
 	depends = openmotif
 	depends = hicolor-icon-theme

@@ -3,7 +3,7 @@
 
 pkgbase=freem
 pkgname=('freem' 'freem-motif')
-pkgver=0.65.1rc8
+pkgver=0.65.1
 pkgrel=1
 pkgdesc='MUMPS interpreter and database'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!lto')
 _ver=${pkgver/rc/-rc}
 source=("https://freem.coherent-logic.com/downloads/freem-$_ver.tar.gz"
         'freem.sysusers')
-sha256sums=('c12f085c2b5e45f3e0fc13b0cd9eda24198d1d71ba33d7250b12bb295f8b0636'
+sha256sums=('bd539eeb57dc5e3b540d662a4096d5defbefd9099fb16b3c717f4e042b1ddddc'
             '908709b9ded145d4eef935d54ea782462c2d24db1de54d64e1029b256b337e32')
 
 build() {
