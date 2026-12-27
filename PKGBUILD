@@ -10,7 +10,7 @@ pkgdesc="Official Minecraft Launcher"
 arch=('x86_64')
 url="https://mojang.com/"
 license=('custom')
-depends=('gtk3' 'gcc-libs' 'zlib' 'libgpg-error')
+depends=('gtk3' 'libgcc' 'libstdc++' 'zlib' 'libgpg-error')
 optdepends=('flite: narrator support'
             'org.freedesktop.secrets: persistent login support'
             'orca: screen reader support')
