@@ -6,7 +6,7 @@ _execname=cjsh
 pkgname=${_execname}-bin
 pkgdesc="POSIX shell scripting meets Modern Shell Features"
 
-pkgver=2.0.3
+pkgver=2.1.0
 pkgrel=1
 _appversion=v${pkgver}
 
@@ -27,22 +27,22 @@ options=('!strip')
 
 install="${_execname}.install"
 
-source=("LANGUAGE-COMPATIBILITY-${pkgver}.md::${_ghurlraw}/docs/reference/language-compatibility.md"
-        "CONFIGURING-${pkgver}.md::${_ghurlraw}/docs/how-to/configuring.md"
-        "SCRIPTING-${pkgver}.md::${_ghurlraw}/docs/how-to/scripting.md"
-        "USING-${pkgver}.md::${_ghurlraw}/docs/how-to/using-cjsh.md"
-        "EDITING-${pkgver}.md::${_ghurlraw}/docs/how-to/editing.md"
-        "INSTALL-${pkgver}.md::${_ghurlraw}/docs/how-to/install.md")
+source=("LANGUAGE-COMPATIBILITY-${pkgver}.md::${_ghurlraw}/docs/src/reference/language-compatibility.md"
+        "CONFIGURING-${pkgver}.md::${_ghurlraw}/docs/src/how-to/configuring.md"
+        "SCRIPTING-${pkgver}.md::${_ghurlraw}/docs/src/how-to/scripting.md"
+        "USING-${pkgver}.md::${_ghurlraw}/docs/src/how-to/using-cjsh.md"
+        "EDITING-${pkgver}.md::${_ghurlraw}/docs/src/how-to/editing.md"
+        "INSTALL-${pkgver}.md::${_ghurlraw}/docs/src/how-to/install.md")
 source_x86_64=("${_execname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_execname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[1]}.tar.gz")
-sha256sums=('1b50b82098227c5ccbdc4e38aeadafd0e086797b53feb043fdf356efbf019695'
-            '047b9969d882ea739574c6c144d9ecc4e8769a0a6c9ce749749e1e58552c5b11'
-            '892d7ee677070c71d4d861f5e70a99183aad59b2598c55cbdbc032d0d507f0ce'
-            'e5c553406c3a2cd613a3c9c5871c7759712134a1188de1422f4751e93ebc90d6'
-            '4c86c528a619d6f7398753b287a0c7c9f2258b8b040d6a7ac01bb3be265f3c77'
-            'ca221365ea43ba9e2469a93422067445ce8c9c82591c1d1fbc5134e12bbfed92')
-sha256sums_x86_64=('df3746f9c433d1fb5818693994a565cc801169cc96bbe4410b3ee96717d42e37')
-sha256sums_aarch64=('ba512045482d7e9edb12eeabce52aa75763bc980e9aa698a3d822bf95bf30cba')
+sha256sums=('8dabb13e0554cfcc2ae360128a9462f1c9a83ec222e705d53990f75afa1f7a8a'
+            '4f5e70a68136a239b2487eeb80741655bd37ea5631ef5b76ed1d6e0aead49ac3'
+            '5b848f32eb0eae67f5b0a950bd9e7136088a7b6dcc80bea99680284fb5acb3c6'
+            'b200088a27d6c258ffd1c80bf8262bade9e0b40ec4dc0ec5c682c846e127f962'
+            '0c23af27b43bab6a931255105d69eb0b8a403b31047a5b1778394f700a0a66a9'
+            'ccb0a75ea0e5a3b6144573847bf10366009633cd2f89fbe8649606ebdb8c73c6')
+sha256sums_x86_64=('0044556b9b30c180f36b5fa67bc76a7e114f9829aa0cfc1f2c0b9472c475946e')
+sha256sums_aarch64=('5e216d225f814ee744fa363623f33854b65dd7c56d20aef752d491dca4890f06')
 
 
 case ${CARCH} in
@@ -59,6 +59,8 @@ package() {
 	cd "${srcdir}/${_execname}-${_appversion}-${_CARCH}/" || exit
 
 	install -Dm755 "${_execname}" "${pkgdir}/usr/bin/${_execname}"
+
+	install -Dm644 "${_execname}.1" "${pkgdir}/usr/share/man/man1/${_execname}.1"
 
 	install -Dm644 "../LANGUAGE-COMPATIBILITY-${pkgver}.md" "${pkgdir}/usr/share/doc/${pkgname}/LANGUAGE-COMPATIBILITY.md"
 	install -Dm644 "../CONFIGURING-${pkgver}.md" "${pkgdir}/usr/share/doc/${pkgname}/CONFIGURING.md"
