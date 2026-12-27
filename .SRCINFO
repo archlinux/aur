@@ -1,7 +1,7 @@
 pkgbase = kwin-osd-bottom
 	pkgdesc = An easy to use, but flexible, Wayland compositor (with the OSD placed at the bottom of the screen)
 	pkgver = 6.8.4
-	pkgrel = 1
+	pkgrel = 3
 	url = https://kde.org/plasma-desktop/
 	arch = x86_64
 	groups = plasma
@@ -82,6 +82,7 @@ pkgbase = kwin-osd-bottom
 	conflicts = kwin
 	source = https://download.kde.org/stable/plasma/6.8.4/kwin-6.8.4.tar.xz
 	source = https://download.kde.org/stable/plasma/6.8.4/kwin-6.8.4.tar.xz.sig
+	source = https://invent.kde.org/plasma/kwin/-/commit/610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch
 	validpgpkeys = E0A3EB202F8E57528E13E72FD7574483BB57B18D
 	validpgpkeys = 58743C0A93487794BC44ECE873C3D7758E7A544A
 	validpgpkeys = D07BD8662C56CB291B316EB2F5675605C74E02CF
@@ -89,5 +90,6 @@ pkgbase = kwin-osd-bottom
 	validpgpkeys = 1FA881591C26B276D7A5518EEAAF29B42A678C20
 	sha256sums = f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b
 	sha256sums = SKIP
+	sha256sums = 82e522e47e8eb316a6a4c75c602c32226687678d21267889bf6066900022c8f2
 
 pkgname = kwin-osd-bottom
