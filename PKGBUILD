@@ -9,7 +9,7 @@ url="https://github.com/knatterfunker/codecserver-softmbe"
 license=('GPL-3.0-only')
 provides=('codecserver-softmbe')
 conflicts=('codecserver-softmbe')
-depends=('glibc' 'gcc-libs' 'mbelib' 'protobuf' 'codecserver')
+depends=('glibc' 'libstdc++' 'mbelib' 'protobuf' 'codecserver')
 makedepends=('git' 'cmake' 'patch')
 source=(
   "$pkgname"::git+https://github.com/knatterfunker/codecserver-softmbe.git
