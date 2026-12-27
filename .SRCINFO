@@ -1,0 +1,22 @@
+pkgbase = dux-shell-plugin-danksession
+	pkgdesc = Session restore plugin and service for Dux Shell (DMS) on Hyprland
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/alcxyz/DankSession
+	install = dux-shell-plugin-danksession.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	makedepends = python
+	depends = dux-shell>=2.0.0
+	depends = glibc
+	depends = hyprland
+	depends = systemd>=254
+	source = DankSession::git+https://github.com/alcxyz/DankSession.git#commit=31114a0ae40a04ff4a100349dc9338cb2177a023
+	source = danksession.service
+	sha256sums = SKIP
+	sha256sums = 8f3c4422467a25af327a40f7304077f33c42adada1a5d64033c514ac43680495
+
+pkgname = dux-shell-plugin-danksession

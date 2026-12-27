@@ -1,0 +1,13 @@
+post_install() {
+  echo ':: If you installed DankSession manually before, first stop its service and remove its files:'
+  echo '::   systemctl --user disable --now danksession.service'
+  echo '::   rm -r ~/.config/dms/plugins/DankSession'
+  echo '::   rm ~/.local/bin/danksession ~/.config/systemd/user/danksession.service'
+  echo '::   systemctl --user daemon-reload'
+  echo ':: Start the service with: systemctl --user enable --now danksession.service'
+  echo ':: Enable DankSession in the Dux Shell plugin settings, then add it to the bar.'
+}
+
+post_upgrade() {
+  echo ':: Restart Dux Shell and danksession.service to load the new DankSession version.'
+}
