@@ -1,0 +1,21 @@
+pkgbase = dux-shell-plugin-dankaiusage
+	pkgdesc = Codex and Claude usage plugin for Dux Shell (DMS)
+	pkgver = 3.0.1
+	pkgrel = 1
+	url = https://github.com/alcxyz/DankAIUsage
+	install = dux-shell-plugin-dankaiusage.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	makedepends = python
+	depends = dux-shell>=2.0.0
+	depends = glibc
+	depends = libnotify
+	optdepends = openai-codex: Codex quotas and resets
+	optdepends = claude-code: Claude quotas
+	source = DankAIUsage::git+https://github.com/alcxyz/DankAIUsage.git#commit=7facbebde3518674b3557323de43175785d4d5c2
+	sha256sums = SKIP
+
+pkgname = dux-shell-plugin-dankaiusage

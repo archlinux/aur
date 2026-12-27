@@ -1,0 +1,9 @@
+post_install() {
+  echo ':: Enable AI Usage in the Dux Shell plugin settings, then add it to the bar.'
+  echo ':: Files from a manual install are used instead of this package. To use the package, remove'
+  echo '::   ~/.config/dms/plugins/DankAIUsage and ~/.local/bin/dankaiusage'
+}
+
+post_upgrade() {
+  echo ':: Restart Dux Shell to load the new AI Usage version.'
+}
