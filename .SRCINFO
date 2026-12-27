@@ -7,7 +7,7 @@ pkgbase = uutils-acl-git
 	license = MIT
 	makedepends = rust
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = rust-src: optimize with RUSTC_BOOTSTRAP=1
 	provides = uutils-acl
 	conflicts = uutils-acl
