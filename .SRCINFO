@@ -1,0 +1,18 @@
+pkgbase = lysithea
+	pkgdesc = Wolfram Language kernel for Jupyter
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/coxackie/lysithea
+	arch = x86_64
+	license = MIT
+	makedepends = python
+	depends = glibc
+	depends = wolframengine>=15
+	depends = zeromq
+	optdepends = librsvg: render ListAnimate sequences of supported 2D plots as animated PNG
+	optdepends = python-jupyter-client: inspect registered kernels with the Jupyter CLI
+	conflicts = jupyter-wolfram-language
+	source = https://github.com/coxackie/lysithea/releases/download/v0.1.0/lysithea-0.1.0.tar.gz
+	sha256sums = 26329ab99c97bf1604b508e82d9e2d9abf95586d0a088c2f5751a27660281f1f
+
+pkgname = lysithea
