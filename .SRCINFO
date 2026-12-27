@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-unite
 	pkgdesc = Unite makes GNOME Shell look like Ubuntu Unity Shell
-	pkgver = 85
+	pkgver = 86
 	pkgrel = 1
 	url = https://github.com/hardpixel/unite-shell
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = gnome-shell-extension-unite
 	optdepends = gnome-shell-extension-dash-to-dock
 	provides = gnome-shell-extension-unite
 	conflicts = gnome-shell-extension-unite-git
-	source = gnome-shell-extension-unite-85.zip::https://github.com/hardpixel/unite-shell/releases/download/v85/unite-v85.zip
-	sha256sums = 0aa8f4f62e12efd14c6678cc67449b1f8954f53c087fa9201cb1962421c9ed79
+	source = gnome-shell-extension-unite-86.zip::https://github.com/hardpixel/unite-shell/releases/download/v86/unite-v86.zip
+	sha256sums = 669d9674c2a419635b1178d697179a56aaca3ee528a004a70674dd536ea7e37a
 
 pkgname = gnome-shell-extension-unite
