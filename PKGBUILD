@@ -3,7 +3,7 @@
 _pkgname=xyce
 pkgname="${_pkgname}-shylu"
 pkgver=7.10.0
-pkgrel=5
+pkgrel=6
 pkgdesc="Open-Source, SPICE-compatible, high-performance analog circuit simulator - ShyLU/OpenMP/Parallel support"
 arch=("x86_64")
 url="https://github.com/Xyce/xyce"
@@ -38,20 +38,13 @@ options=(!debug)
 
 source=(
     "${pkgname}::git+${url}#tag=Release-${pkgver}"
-    "0001-fix-Device-env-for-Latex.patch"
-    "0002-multiple-plugin-fix.patch"
-    "0003-fix-latex-doc-build.patch"
     "0004-synchronize-buildxyceplugin-autotools.patch"
     "0005-differential-noise-analysis.patch"
 )
 
 b2sums=('6e51120fd8ba481bfd4a226f0a208eefc4511b4e666235a8715f1fa41d28329ce5ad467708d5081a93af2599b94eb4639dd0271dc8f8ecc34242f5bfaba57dc5'
-        'c909334855940362f0a015acd3090b57ea7ab6a9f043f32ded8cfc51a246f42eef810200430e2d5a76263a33d3f1a941855dc85dcdece81c938a9db6e3bd9ae8'
-        '9651017d9f1548f27db0a73230a75aa404b3d2353cd229803056232cf9e3f985660553503cbf46de5435c129a40dac4ace38feb5e501ddb7c7f485edf2efea08'
-        '5e34211b9e43acfe25bad80fd8a70c624f49cd9802fe70b30977a02a75f00799c443eea21494b488e9f0ca777211bce88e9b3a981b4d1f992f984768a2b35bda'
         'fe67b289cc4c2055ca8c0ce4f666d6b206e4105afb156a3579742be65acec951af30dcdb6d921e84eb11de03368e284e9a207574ad1e6e28653c754395fcd048'
-        'e922743799763cdf91f48ef3dd14a266ab1ec3701e1654cd681a97bd4517c6882065d52528c4189abb1a301652125969e9d0e2f5803564765818c7db03f0acf0'
-)
+        'e922743799763cdf91f48ef3dd14a266ab1ec3701e1654cd681a97bd4517c6882065d52528c4189abb1a301652125969e9d0e2f5803564765818c7db03f0acf0')
 
 prepare() {
     cd "${pkgname}"
@@ -59,15 +52,15 @@ prepare() {
     # Latex fails to build on newer than 2025.11 version
     # Patch the one macro that fails
     # see upstream issue: https://github.com/Xyce/Xyce/issues/177
-    patch -Np1 < "../0001-fix-Device-env-for-Latex.patch"
+    git cherry-pick -n 8135c4edf6c5b6209954974b319939b7bb107a3f
 
     # For multiple plugins (more than 2) we need to patch
     # see upstream issue: https://github.com/Xyce/Xyce/issues/148
-    patch -Np1 < "../0002-multiple-plugin-fix.patch"
+    git cherry-pick -n 40f2ae39a9ca956a3d5757bef3d77aa5f2bcfdc5
 
     # Fix latex build issues
     # see upstream issue: https://github.com/Xyce/Xyce/issues/159
-    patch -Np1 < "../0003-fix-latex-doc-build.patch"
+    git cherry-pick -n 6d70cd65deed524ccd3e4659079d123d664f2e67
 
     # Synchronize the CMake based buildxyceplugin script to be more like
     # the Autotools variant
@@ -77,6 +70,24 @@ prepare() {
     # Fix parsing issues when using differential noise analysis
     # see upstream issue: https://github.com/Xyce/Xyce/issues/174
     patch -Np1 < "../0005-differential-noise-analysis.patch"
+
+    # For Latex we need to disable the Sandia template:
+    (
+        cd doc
+        local files=(
+            "Reference_Guide/Xyce_RG.tex"
+            "Users_Guide/Xyce_UG.tex"
+        )
+
+        for f in "${files[@]}"; do
+            sed -i \
+                -e '/^%*\\documentclass.*SANDreport/s/^%*/%/' \
+                -e '/^%*\\usepackage.*\[sand\]/s/^%*/%/' \
+                -e '/^%*\\documentclass.*scrreprt/s/^%*//' \
+                -e '/^%*\\usepackage.*\[report\]/s/^%*//' \
+                "$f"
+        done
+    )
 }
 
 build() {
