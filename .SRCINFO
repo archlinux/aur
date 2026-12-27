@@ -1,0 +1,19 @@
+pkgbase = gibdns-desec-git
+	pkgdesc = gibdns provider for deSEC DNS (git version)
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://gitfield.org/gibdns/gibdns-desec
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	makedepends = git
+	depends = glibc
+	depends = ca-certificates
+	provides = gibdns-desec
+	conflicts = gibdns-desec
+	options = !debug
+	source = gibdns-desec-git::git+https://gitfield.org/gibdns/gibdns-desec.git
+	b2sums = SKIP
+
+pkgname = gibdns-desec-git
