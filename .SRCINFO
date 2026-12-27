@@ -1,6 +1,6 @@
 pkgbase = transom-bin
 	pkgdesc = Sharp remote desktops over RDP (GTK 4, HiDPI-correct) (Pre-compiled Binary)
-	pkgver = 0.1.4
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/jm2/transom
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = transom-bin
 	optdepends = libva-mesa-driver: hardware H.264 decoding on AMD (zero-copy video)
 	optdepends = intel-media-driver: hardware H.264 decoding on Intel (zero-copy video)
 	optdepends = vulkan-icd-loader: GTKs Vulkan renderer, needed to show hardware-decoded video
-	provides = transom=0.1.4
+	provides = transom=0.2.1
 	conflicts = transom
 	options = !debug
-	source = transom-bin-0.1.4.pkg.tar.zst::https://github.com/jm2/transom/releases/download/v0.1.4/transom-x86_64.pkg.tar.zst
-	sha256sums = 821bab64ea0fcb8793a774efafa737c4f355009475bd0e8ece52a173583e17b8
+	source = transom-bin-0.2.1.pkg.tar.zst::https://github.com/jm2/transom/releases/download/v0.2.1/transom-x86_64.pkg.tar.zst
+	sha256sums = 01322efc736ab063124e134bddb4a3f5523a55b282e908dc2235cfc60944bcd3
 
 pkgname = transom-bin
