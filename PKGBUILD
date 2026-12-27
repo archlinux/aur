@@ -1,12 +1,12 @@
 # Maintainer: Anjishnu Sengupta <itsaemail@duck.com>
 pkgname=ny-cli
-pkgver=8.1.0
+pkgver=8.2.0
 pkgrel=1
 pkgdesc="Beautiful terminal anime streaming client with artwork display, cloud sync, and watch progress tracking"
 arch=('any')
 url="https://github.com/AnjishnuSengupta/ny-cli"
 license=('MIT')
-depends=('nodejs>=20.18.0' 'npm')
+depends=('nodejs>=22.0.0' 'npm')
 optdepends=(
     'mpv: recommended video player with IPC support'
     'vlc: alternative video player'
