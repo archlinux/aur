@@ -1,6 +1,6 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=marqueelauncher-bin
-pkgver=2026.12.21.2
+pkgver=2026.12.27.1
 pkgrel=1
 pkgdesc="Arcade-focused game launcher for spice2x, segatools, Steam and desktop games (prebuilt)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ _id=app.marqueelauncher.MarqueeLauncher
 _image="MarqueeLauncher-$pkgver-$CARCH.AppImage"
 source=("$url/releases/download/v$pkgver/$_image")
 noextract=("$_image")
-sha256sums=('77f91b7f1b213987c847cdfcd69b8e00cf031e68819779d9eb73dc23b152ee53')
+sha256sums=('8f3a2337fe2f61487964bc36e3c78dc25c238d1eec31176913bf11bda65586ce')
 
 prepare() {
     # Extract without FUSE and leave the download cache untouched.

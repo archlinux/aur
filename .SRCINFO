@@ -1,6 +1,6 @@
 pkgbase = marqueelauncher-bin
 	pkgdesc = Arcade-focused game launcher for spice2x, segatools, Steam and desktop games (prebuilt)
-	pkgver = 2026.12.21.2
+	pkgver = 2026.12.27.1
 	pkgrel = 1
 	url = https://github.com/OffbeatDX/MarqueeLauncher
 	arch = x86_64
@@ -30,12 +30,12 @@ pkgbase = marqueelauncher-bin
 	optdepends = vulkan-icd-loader: Vulkan rendering when OpenGL is unavailable
 	optdepends = ydotool: Wayland fallback for Second Screen on-screen keypads
 	optdepends = xdotool: X11 fallback for Second Screen on-screen keypads
-	provides = marqueelauncher=2026.12.21.2
+	provides = marqueelauncher=2026.12.27.1
 	conflicts = marqueelauncher
-	noextract = MarqueeLauncher-2026.12.21.2-x86_64.AppImage
+	noextract = MarqueeLauncher-2026.12.27.1-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/OffbeatDX/MarqueeLauncher/releases/download/v2026.12.21.2/MarqueeLauncher-2026.12.21.2-x86_64.AppImage
-	sha256sums = 77f91b7f1b213987c847cdfcd69b8e00cf031e68819779d9eb73dc23b152ee53
+	source = https://github.com/OffbeatDX/MarqueeLauncher/releases/download/v2026.12.27.1/MarqueeLauncher-2026.12.27.1-x86_64.AppImage
+	sha256sums = 8f3a2337fe2f61487964bc36e3c78dc25c238d1eec31176913bf11bda65586ce
 
 pkgname = marqueelauncher-bin
