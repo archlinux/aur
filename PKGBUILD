@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=mingle-bin
-pkgver=0.4.26
+pkgver=0.4.27
 pkgrel=1
 pkgdesc="Bring your agent companion into the chat apps you already use: it runs on your machine, no server needed"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ _releases="https://github.com/earayu/Mingle/releases/download/v${pkgver}"
 source_x86_64=("${_deb_x86_64}::${_releases}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::${_releases}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('7d7beb7197a751dcd2cb24cb41896405c5d4b3d8004a39622bbefb21125e20d7')
-sha256sums_aarch64=('d5a9b7880aa0f21074ba6215d7befc1ce4437604e7b2e7e840256c3cc8f8f81d')
+sha256sums_x86_64=('2bf6625a600f777130582f139951db5fa00e67b81a7e134477510911cc19fe31')
+sha256sums_aarch64=('6f5351bf9ffbf76b793ed49fcbda8aea6515c594681fa23594b6af67a0669f11')
 
 package() {
   local deb_var="_deb_${CARCH}"
