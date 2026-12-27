@@ -19,7 +19,7 @@ optdepends=(
   'dav1d: AV1/AVIF decoding'
 )
 source=("meridian-picture-loader-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/meridian-picture-loader/releases/download/v$pkgver/meridian-picture-loader-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('1f1d7a42e5b344b8dfab0ccebf1cb120f897f99fb88819cfd9f1b157b3d7c250')
+sha256sums=('b511f3e9b3b91d62270f20ee54c13be57578b1c941f400256939464027f872bc')
 
 package() {
   # The artifact is already a complete Arch package; unpack its payload as-is.
