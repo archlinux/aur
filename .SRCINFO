@@ -8,12 +8,14 @@ pkgbase = purple-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
 	depends = openssh
 	provides = purple
 	conflicts = purple
 	conflicts = purple-bin
 	options = !lto
+	options = !debug
 	source = purple::git+https://github.com/erickochen/purple.git#branch=master
 	sha256sums = SKIP
 
