@@ -1,7 +1,7 @@
 pkgbase = strumpack-rocm
 	pkgdesc = STRUctured Matrix PACKage: sparse direct solver and preconditioner with hierarchical low-rank compression (with ROCm)
 	pkgver = 8.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pghysels/STRUMPACK
 	arch = x86_64
 	license = BSD-3-Clause-LBNL
@@ -26,7 +26,7 @@ pkgbase = strumpack-rocm
 	depends = zfp
 	depends = butterflypack-rocm
 	depends = combblas
-	depends = sz3
+	depends = sz
 	depends = zstd
 	depends = papi
 	depends = magma-hip
