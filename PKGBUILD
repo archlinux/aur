@@ -2,7 +2,7 @@
 pkgname=tpdf-bin
 _reponame=TermPDF
 _executable=termpdf
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A terminal PDF viewer written in Rust, with vim key-bindings and watch mode."
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=('tpdf')
 conflicts=('tpdf' 'tpdf-git')
 source_x86_64=("${url}/releases/download/v${pkgver}/termpdf-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/termpdf-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('882271e8a007a1df07fbf7d4e45632a8ed01337c7f1201c5e8d0870b29d4734b')
-sha256sums_aarch64=('0d92b8473e617fec50ea0bc5a5206836152fa86a3d2fc3f3fca2901cd4e6aaee')
+sha256sums_x86_64=('72ee93bdc4f487e640751fa904f74d1deb45e16072305d999f66433f0a007d43')
+sha256sums_aarch64=('948b0cd61eb813417a6f5a1bbb84d123d90ad87b4d563f825966bbb33d09abf6')
 
 package() {
     cd "${srcdir}/termpdf-${pkgver}-${CARCH}-unknown-linux-gnu"

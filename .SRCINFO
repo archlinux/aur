@@ -1,6 +1,6 @@
 pkgbase = tpdf-bin
 	pkgdesc = A terminal PDF viewer written in Rust, with vim key-bindings and watch mode.
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://www.github.com/NiJingzhe/TermPDF
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tpdf-bin
 	provides = tpdf
 	conflicts = tpdf
 	conflicts = tpdf-git
-	source_x86_64 = https://www.github.com/NiJingzhe/TermPDF/releases/download/v0.5.2/termpdf-0.5.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 882271e8a007a1df07fbf7d4e45632a8ed01337c7f1201c5e8d0870b29d4734b
-	source_aarch64 = https://www.github.com/NiJingzhe/TermPDF/releases/download/v0.5.2/termpdf-0.5.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 0d92b8473e617fec50ea0bc5a5206836152fa86a3d2fc3f3fca2901cd4e6aaee
+	source_x86_64 = https://www.github.com/NiJingzhe/TermPDF/releases/download/v0.6.0/termpdf-0.6.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 72ee93bdc4f487e640751fa904f74d1deb45e16072305d999f66433f0a007d43
+	source_aarch64 = https://www.github.com/NiJingzhe/TermPDF/releases/download/v0.6.0/termpdf-0.6.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 948b0cd61eb813417a6f5a1bbb84d123d90ad87b4d563f825966bbb33d09abf6
 
 pkgname = tpdf-bin
