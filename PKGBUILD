@@ -10,11 +10,12 @@ license=('MIT OR Apache-2.0')
 # No 'onnxruntime': this package ships the ONNX Runtime the release was built
 # and tested against under /usr/lib/hushmic/ (the source package links the
 # system one instead). No rust/cargo/python either — nothing is compiled here.
-# glibc/gcc-libs back the prebuilt ELFs; pipewire* and wireplumber are invoked
-# as subprocesses, so namcap cannot see them from the linkage alone.
+# glibc, libgcc and libstdc++ back the prebuilt ELFs (Arch drops gcc-libs);
+# pipewire* and wireplumber are invoked as subprocesses, so namcap cannot see
+# them from the linkage alone.
 # libopus is linked into the release binary.
 depends=('pipewire' 'pipewire-pulse' 'wireplumber'
-         'glibc' 'gcc-libs' 'hicolor-icon-theme')
+         'glibc' 'libgcc' 'libstdc++' 'hicolor-icon-theme')
 # ffmpeg writes Save's formats (run as a program); without it Save writes
 # FLAC and a video keeps its sound only.
 optdepends=('ffmpeg: Save in the original format')
