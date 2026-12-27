@@ -1,6 +1,6 @@
 pkgbase = t3-code-libre-bin
 	pkgdesc = Desktop control surface for local coding agents (no telemetry, accounts, or cloud relay)
-	pkgver = 0.1.17
+	pkgver = 0.1.18
 	pkgrel = 1
 	url = https://github.com/realazizk/t3code-libre
 	install = t3-code-libre-bin.install
@@ -44,10 +44,10 @@ pkgbase = t3-code-libre-bin
 	conflicts = t3code-bin
 	conflicts = t3code-git
 	conflicts = t3code-nightly-bin
-	noextract = t3code-0.1.17-2-x86_64.pkg.tar.zst
+	noextract = t3code-0.1.18-2-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = t3code-0.1.17-2-x86_64.pkg.tar.zst::https://github.com/realazizk/t3code-libre/releases/download/v0.1.17-2/t3code-0.1.17-2-x86_64.pkg.tar.zst
-	sha256sums = 4de9dcbdd7fccfd8c64a7cbf8771b03165eb3cabcfff7ebbfa1a55d3a429624f
+	source = t3code-0.1.18-2-x86_64.pkg.tar.zst::https://github.com/realazizk/t3code-libre/releases/download/v0.1.18-2/t3code-0.1.18-2-x86_64.pkg.tar.zst
+	sha256sums = fd0f9f853856d69390eab9b1ce1900b2578cd6f72188910a75986b38ffe2d194
 
 pkgname = t3-code-libre-bin
