@@ -1,12 +1,12 @@
 # Maintainer: Bingusfan360 <bingusfan360@proton.me>
 #
-# MOSS language (compiler + runtime + adaptation system + stdlib +
+# MOSS language (compiler + runtime + adaptation system + 51 stdlib modules +
 # native C99 self-hosted compiler) for Arch Linux / CachyOS.
 # Companion package to the `moss` application package: installs `moss-lang`
 # (never bare `/usr/bin/moss`).
 
 pkgname=moss-language
-pkgver=0.5.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="The MOSS language: native-first compiler, runtime, symbolic law verifier, and stdlib (zero third-party deps)."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('python>=3.12' 'gcc')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 options=('!debug')
 source=("$url/-/archive/v${pkgver}/mahoraga-language-v${pkgver}.tar.gz")
-sha256sums=('56af86d29e0e28bda025a0cdbbe9956f20990366982f0dd8d399a3ff0cb35aa5')
+sha256sums=('42244f5ab137932d31a766a20d5b7035eed6980d0f543e2183065d85bfd3766e')
 
 build() {
   cd "mahoraga-language-v${pkgver}"
