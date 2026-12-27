@@ -1,6 +1,6 @@
 pkgbase = tlp-ui-rs
 	pkgdesc = Desktop editor for TLP power management settings
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/kralonur/tlp-ui-rs
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = tlp-ui-rs
 	depends = wayland
 	options = !debug
 	options = !lto
-	source = tlp-ui-rs-0.1.0.tar.gz::https://github.com/kralonur/tlp-ui-rs/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 150015c8f45b24c36e7840d3347b49b329c0d755c81f18b4a35c51b75d46dabe
+	source = tlp-ui-rs-0.2.0.tar.gz::https://github.com/kralonur/tlp-ui-rs/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 5c951cbb88ae7dca28800f4cb0164b617d106ad58cf9d4771802dd09337042a3
 
 pkgname = tlp-ui-rs

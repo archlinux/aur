@@ -1,5 +1,5 @@
 pkgname=tlp-ui-rs
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Desktop editor for TLP power management settings"
 url="https://github.com/kralonur/tlp-ui-rs"
@@ -11,7 +11,7 @@ makedepends=('cargo' 'fontconfig')
 options=('!debug' '!lto')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('150015c8f45b24c36e7840d3347b49b329c0d755c81f18b4a35c51b75d46dabe')
+sha256sums=('5c951cbb88ae7dca28800f4cb0164b617d106ad58cf9d4771802dd09337042a3')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
