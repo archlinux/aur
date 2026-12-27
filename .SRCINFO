@@ -1,6 +1,6 @@
 pkgbase = mcbtodo-bin
 	pkgdesc = Local-first task and workflow manager with command-line and terminal interfaces (prebuilt)
-	pkgver = 0.10.1
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcbtodo
 	arch = x86_64
@@ -10,14 +10,14 @@ pkgbase = mcbtodo-bin
 	depends = glibc
 	depends = gcc-libs
 	depends = systemd
-	provides = mcbtodo=0.10.1
-	provides = mcbtodo-workspace-ipc-9
+	provides = mcbtodo=0.11.0
+	provides = mcbtodo-workspace-ipc-12-segments-v2.plan-set-v1.vault-v1
 	conflicts = mcbtodo
 	options = !strip
 	options = !debug
-	source_x86_64 = mcbtodo-0.10.1-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.10.1/mcbtodo-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 7bf1c51455548954a808ce8c68c91ad4a62518f4369fdcaede0405396aba1815
-	source_aarch64 = mcbtodo-0.10.1-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.10.1/mcbtodo-linux-aarch64.tar.gz
-	sha256sums_aarch64 = c729d30c37a7e6b37b6b00c9a98b7fc3275725cb1390074589b01c4b4d4c48e5
+	source_x86_64 = mcbtodo-0.11.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.11.0/mcbtodo-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c717013c7536fb2debfee92e70e51a98e8080114ce6cce0ee30c0904eeefff53
+	source_aarch64 = mcbtodo-0.11.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.11.0/mcbtodo-linux-aarch64.tar.gz
+	sha256sums_aarch64 = b5c740f774f06920bbe9e504b2a0d7dbc42222af01158a1a9b80c7c4245df323
 
 pkgname = mcbtodo-bin
