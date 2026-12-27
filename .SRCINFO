@@ -1,7 +1,7 @@
 pkgbase = galette-git
 	pkgdesc = A GAL assembler for the 21st Century
 	pkgver = r189.af52987
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/simon-frankau/galette
 	arch = x86_64
 	license = MIT

@@ -1,7 +1,7 @@
 # Maintainer: Graham Edgecombe <gpe@grahamedgecombe.com>
 pkgname=galette-git
 pkgver=r189.af52987
-pkgrel=1
+pkgrel=2
 pkgdesc='A GAL assembler for the 21st Century'
 arch=('x86_64')
 url='https://github.com/simon-frankau/galette'
