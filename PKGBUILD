@@ -1,7 +1,7 @@
 # Maintainer: coxackie <22049642+coxackie@users.noreply.github.com>
 pkgbase=tonewood
 pkgname=(tonewood tonewood-gtk)
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Headless PipeWire audio effects engine and controller'
 arch=(x86_64)
@@ -14,7 +14,7 @@ depends=(glibc "libpipewire>=$_pipewire" "pipewire>=$_pipewire" "pipewire-audio>
          libsndfile 'wireplumber>=0.5.17')
 makedepends=(ladspa "${_gtk[@]}")
 source=("$url/releases/download/$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('3bb38c11bf72cf0eaf2baf2066514a9b313e8713ba62117be423fd2541254205')
+sha256sums=('f513dad260f4d35986b9d897986aa2667bae472721d6a6189e43d730094682d7')
 
 build() {
     make -C "$pkgbase-$pkgver" PREFIX=/usr gui
