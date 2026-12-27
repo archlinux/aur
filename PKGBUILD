@@ -3,13 +3,13 @@
 
 pkgname=cemu-bin
 pkgver=2.6
-pkgrel=2
+pkgrel=3
 pkgdesc="Nintendo Wii U Emulator"
 arch=('x86_64')
 url="https://cemu.info"
 license=('MPL-2.0')
-depends=('at-spi2-core' 'bluez-libs' 'cairo' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'glu' 'gtk3' 'harfbuzz' 'hicolor-icon-theme'
-         'libglvnd' 'libice' 'libpng' 'libsm' 'libx11' 'libxext' 'libxkbcommon' 'libxrender' 'pango' 'systemd-libs' 'wayland')
+depends=('at-spi2-core' 'bluez-libs' 'cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'glu' 'gtk3' 'harfbuzz' 'hicolor-icon-theme' 'libgcc'
+         'libglvnd' 'libice' 'libpng' 'libsm' 'libstdc++' 'libx11' 'libxext' 'libxkbcommon' 'libxrender' 'pango' 'systemd-libs' 'wayland')
 provides=('cemu')
 conflicts=('cemu')
 options=('!debug')
