@@ -1,6 +1,6 @@
 pkgbase = uzumaki-bin
 	pkgdesc = Native desktop client for Apple Music, GPU-rendered in Rust (needs a subscription; prebuilt)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://getuzumaki.app
 	arch = x86_64
@@ -40,12 +40,12 @@ pkgbase = uzumaki-bin
 	optdepends = vulkan-driver: GPU drawing (vulkan-radeon, vulkan-intel or nvidia-utils)
 	optdepends = libsecret: Chromium can store its cookies encrypted with the keyring
 	optdepends = ffmpeg: animated album artwork (without it the covers stay still)
-	provides = uzumaki=0.6.0
+	provides = uzumaki=0.6.1
 	conflicts = uzumaki
-	noextract = Uzumaki-0.6.0-x86_64.AppImage
+	noextract = Uzumaki-0.6.1-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = Uzumaki-0.6.0-x86_64.AppImage::https://github.com/hanami117/uzumaki/releases/download/v0.6.0/Uzumaki-0.6.0-x86_64.AppImage
-	sha256sums = bccf0887427e6b62f8d8f2a9b37c8239701e3f5170dcac02dad82894c4b1221e
+	source = Uzumaki-0.6.1-x86_64.AppImage::https://github.com/hanami117/uzumaki/releases/download/v0.6.1/Uzumaki-0.6.1-x86_64.AppImage
+	sha256sums = 4c76f3224bec2aba46351b24a83a895132eba0720b7241e21762ead416b18775
 
 pkgname = uzumaki-bin
