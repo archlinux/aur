@@ -1,0 +1,10 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    ".gitignore",
+]
+SPDX-FileCopyrightText = "2026 Bink"
+SPDX-License-Identifier = "0BSD"

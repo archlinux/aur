@@ -2,40 +2,49 @@
 # Maintainer: Bink
 
 pkgname=hashlink-git
-pkgver=1.15.r180.g5d572cf8
+pkgver=1.16.r278.gcfe0800e
 pkgrel=1
 pkgdesc="A virtual machine for Haxe"
 arch=('x86_64' 'aarch64')
 url="https://hashlink.haxe.org/"
 license=('MIT')
 depends=(
-	'glu'
+	'libgcc'
 	'libjpeg-turbo'
-	'libpng'	
+	'libpng'
+	'libstdc++'
 	'libuv'
 	'libvorbis'
 	'mbedtls'
 	'openal'
-	'sdl2'	
+	'sdl3'
 	'sqlite'
+	'zlib'
 )
-makedepends=('git')
-provides=("${pkgname%-git}")
+makedepends=('git' 'patchelf')
+provides=("${pkgname%-git}=${pkgver}")
 conflicts=("${pkgname%-git}")
 source=('hashlink-git::git+https://github.com/HaxeFoundation/hashlink.git')
 sha256sums=('SKIP')
 
 pkgver() {
-	#printf "r%s.%s" "$(git -C ${pkgname%-VCS} rev-list --count HEAD)" "$(git -C ${pkgname%-VCS} rev-parse --short HEAD)"
-	git -C ${pkgname%-VCS} describe --tags --exclude latest | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+	git -C "$srcdir/$pkgname" describe --long --tags --exclude latest | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-	cd "$srcdir/${pkgname%-VCS}" || exit
-	make
+	# Set prefix to match the install location so the linker bakes the right library path
+	make -C "$srcdir/$pkgname" PREFIX=/usr
 }
 
 package() {
-	cd "$srcdir/${pkgname%-VCS}" || exit
-	make PREFIX="$pkgdir/usr" install
+	make -C "$srcdir/$pkgname" PREFIX="$pkgdir/usr" install
+
+	install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+	# Keep loader search at the default, drop upstream rpath entries
+	for _elf in "$pkgdir"/usr/bin/* "$pkgdir"/usr/lib/*.hdll "$pkgdir"/usr/lib/libhl.so; do
+		if patchelf --print-rpath "$_elf" >/dev/null 2>&1; then
+			patchelf --set-rpath "\$ORIGIN" "$_elf"
+		fi
+	done
 }
