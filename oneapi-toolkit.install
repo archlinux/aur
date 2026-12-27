@@ -1,0 +1,14 @@
+# oneapi-toolkit.install
+
+post_install() {
+    echo "========================================================================"
+    echo " Installation successful!"
+    echo " Only the low level compiler runtime libraries are added to the library"
+    echo " path by default. If you want to use the compilers or high level"
+    echo " libraries like MKL or oneDNN, execute:"
+    echo
+    echo "  source /opt/intel/oneapi/setvars.sh"
+    echo
+    echo " in a bash shell to set PATH and library paths for oneAPI."
+    echo "========================================================================"
+}
