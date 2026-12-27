@@ -2,7 +2,7 @@
 
 pkgname=mornye-bin
 _pkgname=mornye
-pkgver=5.5.5
+pkgver=5.6.0
 pkgrel=1
 pkgdesc='Desktop music player and library manager built with Flutter and Rust'
 arch=('x86_64' 'aarch64')
@@ -36,6 +36,7 @@ optdepends=(
   'gst-plugins-base: additional GStreamer audio codecs'
   'gst-plugins-good: additional GStreamer audio codecs'
   'gnome-keyring: secure extension credentials if no Secret Service is running'
+  'libayatana-appindicator: system tray icon support'
   'xdg-utils: open external links and folders'
 )
 provides=("${_pkgname}")
@@ -43,8 +44,8 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/mornyeapp/Mornye-Desktop/releases/download/v${pkgver}/Mornye-v${pkgver}-linux-amd64.deb")
 source_aarch64=("https://github.com/mornyeapp/Mornye-Desktop/releases/download/v${pkgver}/Mornye-v${pkgver}-linux-arm64.deb")
-sha256sums_x86_64=('235cf3fceb563d37f733e3c4f2a78254fe890dc9708217006b1374255d2f5b26')
-sha256sums_aarch64=('9c367ff64bb1e0b0a77428d5474fb75f887debdfd6914737da725cb7a02d0b6e')
+sha256sums_x86_64=('d5d43273232021936703864bd956282301673e04e4c6e499eaee94ac27858636')
+sha256sums_aarch64=('a95b1b3bb9293b60ed8a72ec04a9768c7179d143e164c7b230f7a6d4c4a4bb73')
 
 package() {
   bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}"
