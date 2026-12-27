@@ -6,7 +6,7 @@
 
 pkgname=forskscope
 # Keep pkgver in sync with [workspace.package] version in Cargo.toml on each release.
-pkgver=0.204.0
+pkgver=0.206.0
 pkgrel=1
 pkgdesc="Local-first cross-platform diff and merge tool"
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/forskscope/forskscope/archi
 # here. This file is a template; do not copy it and run `makepkg -si`
 # expecting a verified download (see docs/src/users/installation.md's
 # Arch section for the supported path).
-sha256sums=('b4d524026a61866078d4329157c1d61d2373e6816ddc8f3b329a64d8e225b0d0')
+sha256sums=('0a5eb6f615e9d0aa9abe6c6cbb9e849fa99b4fdd5776a55af2f8ab3cca2e2f69')
 
 build() {
     cd "$pkgname-$pkgver"
@@ -58,4 +58,8 @@ package() {
     fi
     install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+    # F250: already committed in the source tree (see THIRD-PARTY-LICENSES.txt's
+    # own --check gate) - nothing extra to build or fetch here.
+    install -Dm644 "THIRD-PARTY-LICENSES.txt" \
+        "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-LICENSES.txt"
 }

@@ -1,6 +1,6 @@
 pkgbase = forskscope
 	pkgdesc = Local-first cross-platform diff and merge tool
-	pkgver = 0.204.0
+	pkgver = 0.206.0
 	pkgrel = 1
 	url = https://github.com/forskscope/forskscope
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = forskscope
 	makedepends = openssl
 	depends = webkit2gtk-4.1
 	depends = gtk3
-	source = forskscope-0.204.0.tar.gz::https://github.com/forskscope/forskscope/archive/refs/tags/0.204.0.tar.gz
-	sha256sums = b4d524026a61866078d4329157c1d61d2373e6816ddc8f3b329a64d8e225b0d0
+	source = forskscope-0.206.0.tar.gz::https://github.com/forskscope/forskscope/archive/refs/tags/0.206.0.tar.gz
+	sha256sums = 0a5eb6f615e9d0aa9abe6c6cbb9e849fa99b4fdd5776a55af2f8ab3cca2e2f69
 
 pkgname = forskscope
