@@ -1,6 +1,6 @@
 pkgbase = wine-git
 	pkgdesc = A compatibility layer for running Windows programs (git version)
-	pkgver = 11.0rc2.r27.g11728e0a9c5
+	pkgver = 12.0rc3.r24.g4b6832c7412
 	pkgrel = 1
 	url = https://www.winehq.org/
 	install = wine-git.install
@@ -35,10 +35,11 @@ pkgbase = wine-git
 	depends = desktop-file-utils
 	depends = fontconfig
 	depends = freetype2
-	depends = gcc-libs
 	depends = gettext
 	depends = glib2
 	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libpcap
 	depends = libunwind
 	depends = libx11
@@ -47,6 +48,7 @@ pkgbase = wine-git
 	depends = libxi
 	depends = libxkbcommon
 	depends = libxrandr
+	depends = ntsync-autoload
 	depends = systemd-libs
 	depends = wayland
 	optdepends = alsa-lib
@@ -55,6 +57,7 @@ pkgbase = wine-git
 	optdepends = dosbox
 	optdepends = ffmpeg
 	optdepends = gnutls
+	optdepends = gst-libav
 	optdepends = gst-plugins-bad
 	optdepends = gst-plugins-base
 	optdepends = gst-plugins-base-libs
@@ -76,9 +79,9 @@ pkgbase = wine-git
 	optdepends = v4l-utils
 	optdepends = wine-gecko
 	optdepends = wine-mono
-	provides = wine=11.0rc2.r27.g11728e0a9c5
-	provides = bin32-wine=11.0rc2.r27.g11728e0a9c5
-	provides = wine-wow64=11.0rc2.r27.g11728e0a9c5
+	provides = wine=12.0rc3.r24.g4b6832c7412
+	provides = bin32-wine=12.0rc3.r24.g4b6832c7412
+	provides = wine-wow64=12.0rc3.r24.g4b6832c7412
 	conflicts = wine
 	conflicts = bin32-wine
 	conflicts = wine-wow64

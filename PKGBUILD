@@ -3,7 +3,7 @@
 # Contributor: sxe <sxxe@gmx.de>
 
 pkgname=wine-git
-pkgver=11.0rc2.r27.g11728e0a9c5
+pkgver=12.0rc3.r24.g4b6832c7412
 pkgrel=1
 pkgdesc='A compatibility layer for running Windows programs (git version)'
 arch=('x86_64')
@@ -13,10 +13,11 @@ depends=(
     'desktop-file-utils'
     'fontconfig'
     'freetype2'
-    'gcc-libs'
     'gettext'
     'glib2'
     'glibc'
+    'hicolor-icon-theme'
+    'libgcc'
     'libpcap'
     'libunwind'
     'libx11'
@@ -25,6 +26,7 @@ depends=(
     'libxi'
     'libxkbcommon'
     'libxrandr'
+    'ntsync-autoload'
     'systemd-libs'
     'wayland')
 makedepends=(
@@ -61,6 +63,7 @@ optdepends=(
     'dosbox'
     'ffmpeg'
     'gnutls'
+    'gst-libav'
     'gst-plugins-bad'
     'gst-plugins-base'
     'gst-plugins-base-libs'
@@ -140,4 +143,7 @@ package() {
     
     # wine binfmt
     install -D -m644 "${srcdir}/wine-binfmt.conf" "${pkgdir}/usr/lib/binfmt.d/wine.conf"
+    
+    # icon
+    install -D -m644 "${srcdir}/wine/dlls/wineandroid.drv/wine.svg" -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
 }
