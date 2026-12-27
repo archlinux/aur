@@ -16,9 +16,9 @@ md5sums=('f6ae2062fb013d2408853691d204fcae')
 package() {
   cd $pkgname-$pkgver
 
-  make DESTDIR=$pkgdir/usr install
+  make DESTDIR="$pkgdir"/usr install
 
   # Fix makefile symlink
-  cd $pkgdir/usr/bin
+  cd "$pkgdir"/usr/bin
   ln -sf ../share/opendict/opendict.py opendict
 }
