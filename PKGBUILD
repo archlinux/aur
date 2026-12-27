@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=rizoma
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="File manager for Linux, a Genoma app in Bioma's style"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('udisks2: drives mounted and ejected'
             'xdg-terminal-exec: the desktop'"'"'s own terminal'
             'ttf-ibm-plex: the names'"'"' serif when the desktop names no font')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ca065bfb2cf1542fffe3b78e4c4cb5e889e10842452fce766208932b963409c2')
+sha256sums=('8bb3b18cf9c963c43e5afafa5d5f3c953668706f7397da14a8509c4dcee4bc87')
 
 package() {
   cd "Rizoma-$pkgver"
