@@ -2,12 +2,12 @@
 
 pkgname=dbx-mcp-server-git
 pkgver=0.4.107.r7872.ge983f2432
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP server for DBX — query databases from Claude Code, Cursor, and other AI agents (built from git)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/t8y2/dbx/tree/main/crates/dbx-mcp"
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'openssl')
+depends=('glibc' 'libgcc' 'openssl')
 makedepends=('rust' 'cargo' 'git')
 optdepends=('dbx: desktop app to configure the database connections the MCP server reuses')
 provides=('dbx-mcp-server')
