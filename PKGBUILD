@@ -1,12 +1,12 @@
 # Maintainer: adelmonte
 pkgname=ukigen
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast UKI and initramfs builder; drop-in for ukify/eukify and booster'
 arch=('x86_64')
 url='https://github.com/adelmonte/ukigen'
 license=('LGPL-2.1-or-later AND MIT')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc' 'xz')
 makedepends=('rustup' 'clang')
 optdepends=('sbsigntools: Secure Boot signing (--signtool sbsign)'
             'efibootmgr: boot entries for UKIs on the ESP')

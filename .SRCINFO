@@ -1,14 +1,15 @@
 pkgbase = ukigen
 	pkgdesc = Fast UKI and initramfs builder; drop-in for ukify/eukify and booster
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/adelmonte/ukigen
 	arch = x86_64
 	license = LGPL-2.1-or-later AND MIT
 	makedepends = rustup
 	makedepends = clang
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = xz
 	optdepends = sbsigntools: Secure Boot signing (--signtool sbsign)
 	optdepends = efibootmgr: boot entries for UKIs on the ESP
 	provides = initramfs
