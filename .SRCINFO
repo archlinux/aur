@@ -1,6 +1,6 @@
 pkgbase = tetgen
 	pkgdesc = A Quality Tetrahedral Mesh Generator and a 3D Delaunay Triangulator
-	pkgver = 1.6.1
+	pkgver = 1.6.3
 	pkgrel = 1
 	url = https://codeberg.org/TetGen/TetGen
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tetgen
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = tetgen-1.6.1.tar.gz::https://codeberg.org/TetGen/TetGen/archive/v1.6.1.tar.gz
-	source = git+https://codeberg.org/TetGen/TetGenTests.git
-	sha256sums = 03e85f62cfe835539382782e145e1f93ffc163bf172b37fed0f4f68acaf1bccd
-	sha256sums = SKIP
+	source = tetgen-1.6.3.tar.gz::https://codeberg.org/TetGen/TetGen/archive/v1.6.3.tar.gz
+	source = git+https://codeberg.org/TetGen/TetGenTests.git#commit=a265044be07059da908e50bb8312a108fe2ce542
+	sha256sums = e0cba97bdbcbf8663c40fbce17be5dce37efbd06eae4fd73df7e07dea2cf57f8
+	sha256sums = fe0718556c46bc52c5d7bae6ee230e7382809052c5f3f8b3fe44e706e7cdca17
 
 pkgname = tetgen

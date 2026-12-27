@@ -6,7 +6,7 @@
 
 _name=TetGen
 pkgname=${_name,,}
-pkgver=1.6.1
+pkgver=1.6.3
 pkgrel=1
 pkgdesc='A Quality Tetrahedral Mesh Generator and a 3D Delaunay Triangulator'
 arch=('x86_64')
@@ -18,9 +18,9 @@ depends=('glibc'
 makedepends=('cmake'
              'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
-        "git+https://codeberg.org/$_name/${_name}Tests.git")
-sha256sums=('03e85f62cfe835539382782e145e1f93ffc163bf172b37fed0f4f68acaf1bccd'
-            'SKIP')
+        "git+https://codeberg.org/$_name/${_name}Tests.git#commit=a265044be07059da908e50bb8312a108fe2ce542")
+sha256sums=('e0cba97bdbcbf8663c40fbce17be5dce37efbd06eae4fd73df7e07dea2cf57f8'
+            'fe0718556c46bc52c5d7bae6ee230e7382809052c5f3f8b3fe44e706e7cdca17')
 
 prepare() {
   cd "$pkgname"
@@ -32,7 +32,13 @@ prepare() {
 
 build() {
   cd "$pkgname"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DTETGEN_ENABLE_TESTING=ON -DTESTFILES_REPO="$srcdir/${_name}Tests" -Wno-dev
+  local _cmake_options=(-DCMAKE_INSTALL_PREFIX=/usr
+                        -DCMAKE_BUILD_TYPE=None
+                        -DTETGEN_ENABLE_TESTING=ON
+                        -DTESTFILES_REPO="$srcdir/${_name}Tests"
+                        -DTESTFILES_BRANCH=makepkg
+                        -Wno-dev)
+  cmake -S . -B build "${_cmake_options[@]}"
   cmake --build build
 }
 
