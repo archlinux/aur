@@ -5,7 +5,7 @@
 # Contributor: Dmitry N. Shilov <stormblast@land.ru>
 
 pkgname=luminancehdr-git
-pkgver=2.6.0.r335.gc767afb
+pkgver=2.6.0.r342.g4ceaed9
 pkgrel=1
 pkgdesc="Open source graphical user interface application that aims to provide a workflow for HDR imaging"
 arch=(x86_64)
@@ -22,7 +22,7 @@ depends=(
     #qt6-svg
     #ccfits
     hicolor-icon-theme
-    boost-libs
+    boost-libs libboost_program_options.so
     cfitsio
     glibc
     libgcc
@@ -48,6 +48,11 @@ conflicts=(luminancehdr)
 #options=('!emptydirs')
 source=("git+https://github.com/LuminanceHDR/LuminanceHDR.git#branch=release/3.0.0")
 b2sums=('SKIP')
+
+prepare() {
+  cd LuminanceHDR
+  sed -i 's/atomic container/atomic/g' CMakeLists.txt
+}
 
 pkgver() {
   cd LuminanceHDR

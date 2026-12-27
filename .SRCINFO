@@ -1,6 +1,6 @@
 pkgbase = luminancehdr-git
 	pkgdesc = Open source graphical user interface application that aims to provide a workflow for HDR imaging
-	pkgver = 2.6.0.r335.gc767afb
+	pkgver = 2.6.0.r342.g4ceaed9
 	pkgrel = 1
 	url = https://github.com/LuminanceHDR/LuminanceHDR
 	arch = x86_64
@@ -21,6 +21,7 @@ pkgbase = luminancehdr-git
 	depends = qt6-webengine
 	depends = hicolor-icon-theme
 	depends = boost-libs
+	depends = libboost_program_options.so
 	depends = cfitsio
 	depends = glibc
 	depends = libgcc
