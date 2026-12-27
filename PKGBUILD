@@ -1,7 +1,7 @@
 # Maintainer: Vladislav Minakov <v@minakov.pro>
 
 pkgname=drawio
-pkgver=32.7.4
+pkgver=33.0.9
 pkgrel=1
 pkgdesc="Diagram drawing application built on web technology"
 arch=("any")
@@ -10,7 +10,7 @@ license=("Apache")
 makedepends=('ant' 'npm')
 options=(!strip)
 source=("drawio-${pkgver}.tar.gz::https://github.com/jgraph/drawio/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('9263de50904d6d0865edaf7aa0d1617f16360d947862a3079140d8e1f9ec0e29a0f237a6a228b0c9fd12eab8e348bd6240b0a3d3069b1def211e1448aa50e90d')
+sha512sums=('d43e689e428535523571c8aebdd7f44df38d2e79612458f1793894afc24528083d30463119d42fcd340eb802debe27873de6bcb3dddd3318c0ced1c52315c05f')
 
 build() {
 #	cd "${srcdir}/${pkgname}-${pkgver}/etc/dependencies/"
