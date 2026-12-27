@@ -1,7 +1,7 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 
 pkgname=vim-fern
-pkgver=1.59.3
+pkgver=1.59.4
 pkgrel=1
 pkgdesc="General purpose asynchronous tree viewer"
 arch=(any)
@@ -16,7 +16,7 @@ checkdepends=(vim-themis)
 provides=(neovim-fern)
 replaces=(neovim-fern)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('285da55595e7307a2b200594636beef307bd2b3cd0e21695e1485444f5ff13c7')
+sha256sums=('96df873d98d7c23f1b2736efbe43c53384e9e1ae42e791e0c1f99d3f682c73dc')
 
 check() {
     cd "$pkgname-$pkgver"
