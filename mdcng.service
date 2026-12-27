@@ -4,6 +4,7 @@ After=network-online.target
 Wants=flaresolverr.service ollama.service
 
 [Service]
+StateDirectory=mdcng
 User=mdcng
 WorkingDirectory=/var/lib/mdcng
 EnvironmentFile=-/etc/conf.d/mdcng

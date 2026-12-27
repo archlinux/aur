@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=mdcng
-pkgver=1.50.3
+pkgver=1.50.4
 pkgrel=1
 pkgdesc="MDC next generation - Yet another Movie Data Capture tool"
 arch=('x86_64' 'aarch64')
@@ -15,13 +15,11 @@ optdepends=("flaresolverr: for bypassing Cloudflare protection"
 source=("${pkgname}.env"
         "${pkgname}.service"
         "${pkgname}.user.service"
-        "${pkgname}.sysusers"
-        "${pkgname}.tmpfiles")
+        "${pkgname}.sysusers")
 sha256sums=('6c0a3b72986007db8814a88f3d841fc14127b472ee42fc3a428861381fb6dcc3'
-            '3a9e9f2700d0b8562fd895331f75b6482eb743faffec3353ee3895c310d2b0d7'
+            '6e6003e90989ef87def289c640aec95a5ca49c53d2fa51361a6c99b6ccda118e'
             '66ebda6ad744ff8b083c1874ade00013a33ccd6ff18f469e9d835b534c8fbe97'
-            '3bc76b2a929056e227aef20f43b2d7cdee385042a2fc0d309bae2f087a2c16f0'
-            'cdc6873709839384913471ca23df63f76f53c2e9018330a03af8f8c7a714022e')
+            '3bc76b2a929056e227aef20f43b2d7cdee385042a2fc0d309bae2f087a2c16f0')
 
 prepare() {
     case "$CARCH" in
@@ -36,12 +34,11 @@ prepare() {
 package() {
     depends=("curl-impersonate" "ffmpeg" "libxml2-legacy")
     
-    install -Dm644 "${pkgname}.env"          "${pkgdir}/etc/conf.d/${pkgname}"
+    install -Dm600 "${pkgname}.env"          "${pkgdir}/etc/conf.d/${pkgname}"
     install -Dm644 "${pkgname}.env"          "${pkgdir}/usr/share/doc/${pkgname}/${pkgname}.env"
     install -Dm644 "${pkgname}.service"      "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
     install -Dm644 "${pkgname}.user.service" "${pkgdir}/usr/lib/systemd/user/${pkgname}.service"
     install -Dm644 "${pkgname}.sysusers"     "${pkgdir}/usr/lib/sysusers.d/${pkgname}.conf"
-    install -Dm644 "${pkgname}.tmpfiles"     "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
     
     cd "${pkgname}-${pkgver}-${CARCH}"
     install -Dm755 usr/local/bin/mdc_ng_app  "${pkgdir}/usr/bin/${pkgname}"
