@@ -3,7 +3,7 @@
 
 _pkgname=cvrx
 pkgname=${_pkgname}-appimage
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc='A standalone companion app for ChilloutVR that expands the user experience! (binary AppImage version)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=("${_pkgname}")
 options=(!strip)
 _appimage="${_pkgname}-${pkgver}.AppImage"
 source=("https://github.com/Malthbern/CVRX-Linux/releases/download/v${pkgver}/${_appimage}")
-sha256sums=("e7abb0c141c2a7a9a233fae1a7b4d091985a0338ac29e8c96e976ddf28709b7a")
+sha256sums=("3017679a6cb32330977ee7005bfa95c521bc738573fbd0c13dcd36d514d7233c")
 
 prepare() {
     # Copying AppImage in case $SRCDEST is mounted with noexec
