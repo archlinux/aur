@@ -1,0 +1,19 @@
+pkgbase = gibdns-gcore-git
+	pkgdesc = gibdns provider for Gcore DNS (git version)
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://gitfield.org/gibdns/gibdns-gcore
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	makedepends = git
+	depends = glibc
+	depends = ca-certificates
+	provides = gibdns-gcore
+	conflicts = gibdns-gcore
+	options = !debug
+	source = gibdns-gcore-git::git+https://gitfield.org/gibdns/gibdns-gcore.git
+	b2sums = SKIP
+
+pkgname = gibdns-gcore-git
