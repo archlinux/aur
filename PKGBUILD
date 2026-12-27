@@ -1,17 +1,17 @@
 # Maintainer: Marco Julian Solanki <aur@solanki.mozmail.com>
 
 pkgname='adaptivecpp-git'
-pkgver=25.10.0.r69.g43c29f9
+pkgver=26.10.0.r4.g85e4aa8
 pkgrel=1
 pkgdesc='A modern, community-driven platform for C++-based heterogeneous programming models targeting CPUs and GPUs from all major vendors.'
 arch=('x86_64')
 url='https://github.com/AdaptiveCpp/AdaptiveCpp'
 license=('BSD-2-Clause')
-provides=('opencl-headers')
-conflicts=('adaptivecpp')
+provides=("adaptivecpp=${pkgver}" 'opencl-clhpp' 'opencl-headers')
+conflicts=('adaptivecpp' 'opencl-clhpp' 'opencl-headers')
 source=("${pkgname}::git+${url}.git")
 sha512sums=('SKIP')
-_llvm_version_major=20
+_llvm_version_major=22
 
 depends=(
     "clang${_llvm_version_major}"
@@ -22,21 +22,19 @@ depends=(
     'libgcc'
     'libgomp'
     'libstdc++'
+    "lld${_llvm_version_major}"
+    "llvm${_llvm_version_major}"
     "llvm${_llvm_version_major}-libs"
     'numactl'
     'nvidia-utils'
     'ocl-icd'
+    'openmp'
     'python'
 )
 makedepends=(
-    'boost'
     'cmake'
-    'doxygen'
     'git'
     'level-zero-headers'
-    "lld${_llvm_version_major}"
-    "llvm${_llvm_version_major}"
-    'openmp'
     'rocm-llvm'
 )
 
@@ -55,7 +53,7 @@ build() {
         -DLLVM_ROOT="/usr/lib/llvm${_llvm_version_major}" \
         -DCUDAToolkit_ROOT=/opt/cuda \
         -DROCM_PATH=/opt/rocm \
-        -DACPP_LLD_PATH="/usr/lib/llvm${_llvm_version_major}/bin/lld" \
+        -DACPP_LLD_PATH="/usr/lib/llvm${_llvm_version_major}/bin/ld.lld" \
         -DACPP_COMPILER_FEATURE_PROFILE=full \
         -DWITH_CUDA_BACKEND=ON \
         -DWITH_ROCM_BACKEND=ON \
@@ -66,7 +64,7 @@ build() {
 }
 
 package() {
-    DESTDIR="${pkgdir}" cmake --install build
+    (cd build && DESTDIR="${pkgdir}" cmake --install .)
     install -Dm644 "${pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     cd "${pkgdir}" && ln -svr usr/lib/hipSYCL/llvm-to-backend/*.so usr/lib
 }
