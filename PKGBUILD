@@ -1,6 +1,6 @@
 #Maintainer: Risikoch jo.risikoch at gmail[dot]com
 pkgname=shelxle
-pkgver=1.0.1888
+pkgver=1.0.1892
 pkgrel=1
 pkgdesc="Graphical user interface for SHELXL and a viewer for crystal structures. SHELXL is required for refinement but must be obtained separately."
 arch=('x86_64')
