@@ -1,15 +1,14 @@
-# $Id$
 # Maintainer:  Radu Potop <radu at wooptoo dot com>
 
 pkgname=arrow-tools
 pkgver=0.26.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A collection of handy CLI tools to convert CSV and JSON to Apache Arrow and Parquet"
 arch=('x86_64')
 url="https://github.com/domoritz/arrow-tools"
 license=('Apache-2.0' 'MIT')
-depends=('gcc-libs' 'glibc')
-makedepends=('cargo' 'cmake')
+depends=('libgcc' 'glibc')
+makedepends=('cargo' 'cmake' 'rust')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('e07431e32a90fc1b475453a51a1703406e3e475fc765c38501a22624cf0b9002')
 

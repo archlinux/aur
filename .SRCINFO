@@ -1,14 +1,15 @@
 pkgbase = arrow-tools
 	pkgdesc = A collection of handy CLI tools to convert CSV and JSON to Apache Arrow and Parquet
 	pkgver = 0.26.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/domoritz/arrow-tools
 	arch = x86_64
 	license = Apache-2.0
 	license = MIT
 	makedepends = cargo
 	makedepends = cmake
-	depends = gcc-libs
+	makedepends = rust
+	depends = libgcc
 	depends = glibc
 	source = https://github.com/domoritz/arrow-tools/archive/refs/tags/v0.26.1.tar.gz
 	sha256sums = e07431e32a90fc1b475453a51a1703406e3e475fc765c38501a22624cf0b9002
