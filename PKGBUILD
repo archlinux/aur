@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-vulkan-bin
-pkgver=b13146
+pkgver=b13732
 pkgrel=1
 pkgdesc='llama.cpp upstream prebuilt binaries with the Vulkan backend'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('llama.cpp')
 conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 source=("https://github.com/ggml-org/llama.cpp/releases/download/${pkgver}/llama-${pkgver}-bin-ubuntu-vulkan-x64.tar.gz")
-sha256sums=('fddf8052d740f6c072e2deff3a9e8d8194a7f6a51ef57330d97eb7f51c3db331')
+sha256sums=('342b620341469e96bb4082c63050bcd0cdfae99ab48a5b78f188564973f9f930')
 
 package() {
     local upstream="$srcdir/llama-$pkgver" executable

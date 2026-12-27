@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-vulkan-bin
 	pkgdesc = llama.cpp upstream prebuilt binaries with the Vulkan backend
-	pkgver = b13146
+	pkgver = b13732
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = llama.cpp-vulkan-bin
 	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = https://github.com/ggml-org/llama.cpp/releases/download/b13146/llama-b13146-bin-ubuntu-vulkan-x64.tar.gz
-	sha256sums = fddf8052d740f6c072e2deff3a9e8d8194a7f6a51ef57330d97eb7f51c3db331
+	source = https://github.com/ggml-org/llama.cpp/releases/download/b13732/llama-b13732-bin-ubuntu-vulkan-x64.tar.gz
+	sha256sums = 342b620341469e96bb4082c63050bcd0cdfae99ab48a5b78f188564973f9f930
 
 pkgname = llama.cpp-vulkan-bin
