@@ -1,7 +1,7 @@
 # Maintainer: Ryan Petris <ryan@petris.net>
 
 pkgname=aur-builder
-pkgver=1.3.16
+pkgver=1.4.3
 pkgrel=1
 pkgdesc='AUR Build Helper'
 url='https://github.com/ryanpetris/aur-builder'
@@ -15,7 +15,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/ryanpetris/${pkgname}/archive/v${pkgver}.tar.gz"
 )
 b2sums=(
-    '747b3c49589bc2173bc0bc1ef7df2329e03deb662ee7644e0fdfa1c37f1e154a47ac7f25af263ebe215da7382c8737e6f81543e1d214cf3f499eb2527f8c6909'
+    '31c67013f8afa3e79f8f59c71364c9b53602d9e22b3c5f59d8019fa187b6ddce56ee4404dfd9c1637ea53e52d7bf1a047aba026fc6c4d06ca354f3c0c9547e36'
 )
 
 build() {
