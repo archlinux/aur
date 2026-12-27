@@ -1,6 +1,6 @@
 pkgbase = concentre-bin
-	pkgdesc = Focus timer with rounds and breaks (formerly Pomodorolm)
-	pkgver = 1.0.0
+	pkgdesc = Pomodoro style focus timer (formerly Pomodorolm)
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/vjousse/concentre
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = concentre-bin
 	conflicts = pomodorolm
 	conflicts = pomodorolm-bin
 	replaces = pomodorolm-bin
-	source = https://github.com/vjousse/concentre/releases/download/app-v1.0.0/pomodorolm_1.0.0_amd64.deb
-	sha256sums = e3e36459920c700663fee90d1dcb2ce135ff5615aeb5d66856c8f0e9d7c9e560
+	source = https://github.com/vjousse/concentre/releases/download/app-v1.0.1/pomodorolm_1.0.1_amd64.deb
+	sha256sums = 5335396966758dfc1961e845d76871f368d65295b001c1dcd5c4f354a7c45c93
 
 pkgname = concentre-bin

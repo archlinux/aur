@@ -1,8 +1,8 @@
 # Maintainer: Vincent Jousse <vincent@jousse.org> - https://vincent.jousse.org
 pkgname=concentre-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
-pkgdesc="Focus timer with rounds and breaks (formerly Pomodorolm)"
+pkgdesc="Pomodoro style focus timer (formerly Pomodorolm)"
 arch=('x86_64')
 url="https://github.com/vjousse/concentre"
 license=('AGPL-3.0-only')
@@ -12,7 +12,7 @@ provides=('concentre' 'pomodorolm')
 conflicts=('pomodorolm' 'pomodorolm-bin')
 replaces=('pomodorolm-bin')
 source=("https://github.com/vjousse/concentre/releases/download/app-v$pkgver/pomodorolm_${pkgver}_amd64.deb")
-sha256sums=('e3e36459920c700663fee90d1dcb2ce135ff5615aeb5d66856c8f0e9d7c9e560')
+sha256sums=('5335396966758dfc1961e845d76871f368d65295b001c1dcd5c4f354a7c45c93')
 
 package() {
   bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
