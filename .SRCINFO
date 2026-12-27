@@ -1,6 +1,6 @@
 pkgbase = rupu-bin
 	pkgdesc = Agentic code-development CLI (prebuilt binary)
-	pkgver = 0.89.0
+	pkgver = 0.90.0
 	pkgrel = 1
 	url = https://github.com/Section9Labs/rupu
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = rupu-bin
 	provides = rupu
 	conflicts = rupu
 	options = !strip
-	source_x86_64 = rupu-0.89.0-x86_64::https://github.com/Section9Labs/rupu/releases/download/v0.89.0/rupu-linux-x64
-	sha256sums_x86_64 = d15840a33987c7c65733c0cfc29dbce3f02488d77a263a20b15341ae9602092e
-	source_aarch64 = rupu-0.89.0-aarch64::https://github.com/Section9Labs/rupu/releases/download/v0.89.0/rupu-linux-arm64
-	sha256sums_aarch64 = a213b024ce0b9d51de4e2d91a6e0e098e44be221950cbaa060e3f8094441f5a6
+	source_x86_64 = rupu-0.90.0-x86_64::https://github.com/Section9Labs/rupu/releases/download/v0.90.0/rupu-linux-x64
+	sha256sums_x86_64 = e35fc52eefe4de59c930a82d1991327f4e1ecc8a2dd7fe554012968d50318bbd
+	source_aarch64 = rupu-0.90.0-aarch64::https://github.com/Section9Labs/rupu/releases/download/v0.90.0/rupu-linux-arm64
+	sha256sums_aarch64 = eb7f5d8a3468f7290c82e166f19b19f86171993cd90c813acb423c1f1b167995
 
 pkgname = rupu-bin
