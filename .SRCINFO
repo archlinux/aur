@@ -1,6 +1,6 @@
 pkgbase = stealth-mission-89
 	pkgdesc = A Rust/Bevy remake of DOS-era 3D flight simulations with multiplayer, dynamic realtime campaign and VR support
-	pkgver = 0.27.0
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/dividebysandwich/stealth-mission-89
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = stealth-mission-89
 	depends = wayland
 	optdepends = openxr: VR headset support (--vr)
 	options = !lto
-	source = stealth-mission-89-0.27.0.tar.gz::https://github.com/dividebysandwich/stealth-mission-89/archive/refs/tags/v0.27.0.tar.gz
-	sha256sums = 4d9e049d79bf83858fb57e5bf516987b5f527aeb58a650c20b9753dfeea69be5
+	source = stealth-mission-89-0.28.0.tar.gz::https://github.com/dividebysandwich/stealth-mission-89/archive/refs/tags/v0.28.0.tar.gz
+	sha256sums = e2a99b40af6f92461e94710feee5ce780a27c6d9b22a0780d4a3108ce98f792f
 
 pkgname = stealth-mission-89
