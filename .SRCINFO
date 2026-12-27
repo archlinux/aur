@@ -1,6 +1,6 @@
 pkgbase = izucat-git
 	pkgdesc = A program that can recursively concatenate (cat) text and binary files in a path to typst.
-	pkgver = r15.7c30580
+	pkgver = r29.96837cb
 	pkgrel = 1
 	url = https://github.com/Souiken/izucat
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = izucat-git
 	makedepends = git
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = typst: for generating pdf
 	optdepends = otf-unifont: font for pdf generation
 	provides = izucat

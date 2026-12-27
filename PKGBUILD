@@ -3,13 +3,13 @@
 
 pkgname=izucat-git
 _pkgname=${pkgname%-git}
-pkgver=r15.7c30580
+pkgver=r29.96837cb
 pkgrel=1
 pkgdesc="A program that can recursively concatenate (cat) text and binary files in a path to typst."
 arch=('i686' 'x86_64' 'armv6h' 'armv7h')
 url="https://github.com/Souiken/izucat"
 license=('MIT')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo')
 optdepends=('typst: for generating pdf'
             'otf-unifont: font for pdf generation')
