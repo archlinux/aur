@@ -1,7 +1,7 @@
 # Maintainer: Robin Trioux <robin@trioux.eu>
 
 pkgname=mistral-vibe-bin
-pkgver=3.2.7
+pkgver=3.2.9
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral (binary release)'
 arch=('x86_64' 'aarch64')
@@ -60,7 +60,7 @@ makedepends=("python-installer")
 # (python-markdownify) at runtime.
 # Upstream 3.2.4+ imports mistralai.vibe.harness._project_instructions at
 # app-server startup (vibe/app_server/_agents_md_hooks.py), a module shipped
-# by the separate PyPI wheel mistralai-vibe-harness (pin: ==0.1.49). It is
+# by the separate PyPI wheel mistralai-vibe-harness (pin: ==0.1.53). It is
 # absent from the official repos, so the wheel is bundled as a second source
 # and installed next to the main one; without it the app server dies at
 # startup ("App server closed unexpectedly"). That wheel needs structlog
@@ -68,22 +68,22 @@ makedepends=("python-installer")
 # Use the official manylinux_2_28 wheels: they bundle the prebuilt Rust
 # artifacts (vibe/_bin/vibe-rs TUI and the mistralai_vibe_local_harness
 # native extension) and only need glibc >= 2.28.
-# Upstream 3.2.7 pins mistralai-otel-observability==0.6.1 (module
+# Upstream 3.2.7+ pins mistralai-otel-observability==0.6.1 (module
 # mistralai.observability.otel). Only vibe/app_server/_target_genai_spans.py
 # imports it, lazily and guarded: without it the optional GenAI span export
 # (user-enabled telemetry) logs a warning and is skipped, everything else
 # works. No official-repo or AUR package provides it yet, so it is left out
 # of depends; packaging it (python-mistralai-otel-observability, pure Python)
 # would let that feature work too.
-_harnessver=0.1.49
-source_x86_64=("https://files.pythonhosted.org/packages/b0/10/5544429c149521a3ab62bfe51373f73a590dbb10fd32972fdd29c03f76b1/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
-               "https://files.pythonhosted.org/packages/1b/8a/7d6bd07d58cbe7421f77d0785779cf77f30bf5521055858f36568423c1b6/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl")
-source_aarch64=("https://files.pythonhosted.org/packages/e6/3c/3fd0b57a3063113d51efa73262a2836dd353acb6a52b52c770b9fb49ac87/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
-                "https://files.pythonhosted.org/packages/26/1e/368a93685975d2c0e521de8cc4afecb804ca6242213e0a0b2e0ab7ba2fe0/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_aarch64.whl")
-sha256sums_x86_64=('b2d997a41dd615ad2a6b49f48cb2d1ce9ef756190b8f591fcb958277a19fe636'
-                   '5f68f4617d6972b588a6e0684e41091bb5d157d5170ef8535de3e6e888465ea2')
-sha256sums_aarch64=('f82184409d388d1ac4781fe0c981624eb46e0d8472d54ad43be167c080eda424'
-                    'f5f6cca2bcc2185deeeead45a8a7af11dffa93f845f51d204dca5dba3d7802be')
+_harnessver=0.1.53
+source_x86_64=("https://files.pythonhosted.org/packages/70/46/b1b18c3f4247fb9713a902a4ab73f5f8c6e59aaa01cba62b6749f4009dba/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
+               "https://files.pythonhosted.org/packages/2b/9c/96a9f6b088b1a47d01c8b97be1e0ac72a0916a1bb54296efec4a1c3ac436/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl")
+source_aarch64=("https://files.pythonhosted.org/packages/83/77/5dffa76b44e28e2ccd9ba6ffc08963a42c375e16a41b8c6ca43a7564b52d/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
+                "https://files.pythonhosted.org/packages/18/d1/4d475b8f96b5c6187cc3cf8ccde3e0d422197aca1afd1c2708f1648e032a/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_aarch64.whl")
+sha256sums_x86_64=('6876c601f4f997c98c4b375f17f27a80d98724181251e1e17df1fe6a67d0268e'
+                   '5bfd711719961e55152e87e7843cdd34ea8fa482896974c1b12502d2c6ad741e')
+sha256sums_aarch64=('a097487aa76ac2f94a0f6afe1517b6ed4692105e2c04ca24727f25a028582f7b'
+                    '974e03731ca698c2924bba93a531c576ff7b785c316d8d9e00e7700c03ffa362')
 noextract=("mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
            "mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
            "mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl"
