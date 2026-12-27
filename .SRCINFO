@@ -1,6 +1,6 @@
 pkgbase = uni-updater-git
 	pkgdesc = Helper program that updates everything on your system.
-	pkgver = 0.2.4.r0.gcd48fb1
+	pkgver = 0.3.0.r1.g9008d31
 	pkgrel = 1
 	url = https://codeberg.org/TTsdzb/uni-updater
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = uni-updater-git
 	makedepends = cargo
 	makedepends = git
 	depends = gcc-libs
-	provides = uni-updater=0.2.4.r0.gcd48fb1
+	provides = uni-updater=0.3.0.r1.g9008d31
 	conflicts = uni-updater
 	source = uni-updater-git::git+https://codeberg.org/TTsdzb/uni-updater
 	sha512sums = SKIP
