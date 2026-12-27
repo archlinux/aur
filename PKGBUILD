@@ -2,7 +2,7 @@
 
 pkgname=python-download
 _name=${pkgname//-/_}
-pkgver=0.0.4.1
+pkgver=0.0.4.2
 pkgrel=1
 epoch=
 pkgdesc="Python for download."
@@ -30,7 +30,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('f60a4029f8e28ec0720a40dc39986f9afb01dda2c339f6c21c3a87ebc96f19a1')
+sha256sums=('b00a635d9de865cda4c2e0dd84431a1e31aea8c00b6374b177fd5c95e17fe36b')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"

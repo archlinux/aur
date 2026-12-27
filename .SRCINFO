@@ -1,6 +1,6 @@
 pkgbase = python-download
 	pkgdesc = Python for download.
-	pkgver = 0.0.4.1
+	pkgver = 0.0.4.2
 	pkgrel = 1
 	url = https://pypi.org/project/python-download
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = python-download
 	conflicts = python-download
 	options = !strip
 	options = !debug
-	source = python_download-0.0.4.1.tar.gz::https://files.pythonhosted.org/packages/source/p/python_download/python_download-0.0.4.1.tar.gz
-	sha256sums = f60a4029f8e28ec0720a40dc39986f9afb01dda2c339f6c21c3a87ebc96f19a1
+	source = python_download-0.0.4.2.tar.gz::https://files.pythonhosted.org/packages/source/p/python_download/python_download-0.0.4.2.tar.gz
+	sha256sums = b00a635d9de865cda4c2e0dd84431a1e31aea8c00b6374b177fd5c95e17fe36b
 
 pkgname = python-download
