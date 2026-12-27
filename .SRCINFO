@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-mr
 	pkgdesc = Marathi language pack for Firefox Nightly
-	pkgver = 164.0a1.20261226.094350
+	pkgver = 164.0a1.20261227.083849
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-mr
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-mr-164.0a1.20261226.094350.xpi
-	source = firefox-nightly-i18n-mr-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.mr.langpack.xpi
-	sha256sums = 4ad4dbc9fb8398c1a6aca6f4c17716431c998c6c7157a2a78c616bdeea390c59
+	noextract = firefox-nightly-i18n-mr-164.0a1.20261227.083849.xpi
+	source = firefox-nightly-i18n-mr-164.0a1.20261227.083849.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.mr.langpack.xpi
+	sha256sums = 29693c13a85762801206c6872dfce082b6bca02d16259c690ab921980059c2aa
 
 pkgname = firefox-nightly-i18n-mr
