@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=rustconn
 _app_id=io.github.totoshko88.RustConn
-pkgver=0.30.0
+pkgver=0.30.1
 pkgrel=1
 pkgdesc="Modern connection manager for SSH, RDP, VNC, SPICE and more"
 arch=('x86_64')
@@ -32,7 +32,6 @@ optdepends=(
   'bitwarden-cli: Password storage method option'
   'boundary: Boundary CLI'
   'cloudflared: Cloudflare CLI'
-  'evil-winrm: WinRM Client'
   'freerdp: External RDP client fallback'
   'google-cloud-cli: Google Cloud CLI'
   'gtk-vnc: VNC Client option'
@@ -50,8 +49,10 @@ optdepends=(
   'passbolt-cli: Password storage method option'
   'picocom: Serial terminal client'
   'polkit: Elevated priveleges for TFTP'
+  'proton-pass-cli: Proton Pass integration'
   'realvnc-vnc-viewer: VNC client option'
   'remmina: VNC client option'
+  'ruby-evil-winrm: Interactive WinRM Client'
   'tailscale: Tailscale CLI'
   'teleport: Teleport CLI'
   'tigervnc: External VNC client fallback'
@@ -59,7 +60,7 @@ optdepends=(
   'waypipe: Wayland application forwarding for SSH connections'
 )
 source=("RustConn-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f698e3d9069d1c7985918de51dab219fec2d20620ef26f47cda71608892a58a8')
+sha256sums=('aa9fac7ab2b7b9959e68b3320679c66469f0205edc95926613207e3ee6a5c92a')
 
 prepare() {
   cd "RustConn-$pkgver"
