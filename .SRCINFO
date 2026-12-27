@@ -1,0 +1,30 @@
+pkgbase = nvoc-gui
+	pkgdesc = Desktop GUI for nvoc, an overclocking utility for NVIDIA GPUs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/martinstark/nvoc-gui
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = fontconfig
+	makedepends = freetype2
+	makedepends = jq
+	depends = adwaita-fonts
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = nvoc-cli>=0.5.0
+	depends = polkit
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = nvidia-utils: required for GPU communication via NVML
+	optdepends = mate-polkit: password prompt for compositors without a polkit agent, such as Sway
+	optdepends = xdg-desktop-portal: follow the light or dark style of the desktop
+	options = !lto
+	source = nvoc-gui-0.1.0.tar.gz::https://github.com/martinstark/nvoc-gui/archive/v0.1.0.tar.gz
+	sha256sums = bb45c79e557d8b9d6cff4a736c1f0a64cda515bfdba5135152e498c3b71c8c9a
+
+pkgname = nvoc-gui
