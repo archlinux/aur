@@ -1,7 +1,7 @@
 # Maintainer: hotline1337 <denuvo at tuta dot io>
 
 pkgname=nym-vpnd-beta-bin
-_dlver=2026.18.0-beta.1
+_dlver=2026.18.0
 pkgver=2026.18.0
 pkgrel=1
 _release_tag="nym-vpn-v${_dlver}"
@@ -11,8 +11,8 @@ url="https://github.com/nymtech/nym-vpn-client"
 license=("GPL-3.0-only")
 depends=(
   "dbus"
-  "gcc-libs"
   "glibc"
+  "libgcc"
   "libmnl"
   "libnftnl"
   "polkit"
@@ -31,10 +31,10 @@ source_aarch64=(
   "nym-vpnd.service"
   "nym-vpn.conf"
 )
-b2sums_x86_64=('be415618bf933a08a3f022e6b71769b9fdc822896d83dfbee3579c44a13b13a828ab1e920f98d653a62618d3896455156dcb8d9df9d8a425f2856ce997c97473'
+b2sums_x86_64=('f922609d947dc956cc09bc981eaa1e7021347617f98b834e57f582ccf1aa999ae9c848102bfffccac835c1e440ef46d34fe5badf1bb5d8027859686169b582c8'
                'ce22870bc2c4969c77c067047cc5fec0cc32680983071791ca58f0d197c7d82a7c9c2ee0275e80b5c85e912d70144532bc8ff7d82d458ac286d5eaed9f777414'
                'b10f63aa6bfce86012bc46176025a847c2877cd8728652ba7d4dcaeba67d71b6eb35212281da43e117c5c11cae3499f8425c1e486a358047b7340bf613a4b14a')
-b2sums_aarch64=('46a764268da467ba80d1905b8883e62334b6d653720e1356ae937347acbce0752e9e971cb872e8cc358e3e23c14061d88cfc34cee03521aebbe4aa98aeb6a775'
+b2sums_aarch64=('318ac658333d6e153a11e1b2dd90b6fbc84c5b585a2566ab30c5ee10746afbec1a3efe306ff95123e60daa79c8e4349499ee0cc416f7c6668bc04f4f10112171'
                 'ce22870bc2c4969c77c067047cc5fec0cc32680983071791ca58f0d197c7d82a7c9c2ee0275e80b5c85e912d70144532bc8ff7d82d458ac286d5eaed9f777414'
                 'b10f63aa6bfce86012bc46176025a847c2877cd8728652ba7d4dcaeba67d71b6eb35212281da43e117c5c11cae3499f8425c1e486a358047b7340bf613a4b14a')
 
