@@ -1,7 +1,7 @@
 # Maintainer: cinderflaer <https://github.com/cinderflaer>
 
 pkgname=vsection-bin
-pkgver=0.0.3
+pkgver=0.0.4
 pkgrel=1
 pkgdesc="Reproducible, zero-Nix, rootless Linux FHS workspaces for coding agents"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=('vsection')
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::${url}/releases/download/v${pkgver}/vsection-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::${url}/releases/download/v${pkgver}/vsection-v${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('de999947d4d23e6e9856ae50b24d7fef4ac486b558ebb69490fad0565973b385')
-sha256sums_aarch64=('bab6a5ee111ed32af1925f5b84698743742d19094528d8050565f3e6b10c4ff3')
+sha256sums_x86_64=('cc8e856497a9bdc8c4fbf0f6430dc85886bf72bdabfc9246e3749825d7287738')
+sha256sums_aarch64=('7544615ce9e0c982c54207d72b85aa438d2d7b70d997b333a0b53ac704e2c371')
 
 package() {
   install -Dm755 "$srcdir/vsection" "$pkgdir/usr/bin/vsection"
