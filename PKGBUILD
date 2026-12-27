@@ -17,14 +17,14 @@
 API=21
 
 pkgname=kodi-addon-pvr-vdr-vnsi-git
-pkgver=r792.3a1b449
+pkgver=r811.6b4c76c
 pkgrel=1
 pkgdesc='VDR VNSI PVR client addon for Kodi'
 arch=('armv7h' 'i686' 'x86_64')
 url="https://github.com/kodi-pvr/pvr.vdr.vnsi"
-license=('GPL')
+license=('GPL-2.0-only')
 makedepends=('cmake' 'git' 'kodi-dev')
-depends=('kodi' 'kodi-platform')
+depends=('kodi' 'kodi-platform' 'glibc' 'libglvnd' 'libstdc++' 'libgcc')
 provides=('kodi-addon-pvr-vdr-vnsi')
 conflicts=('kodi-addon-pvr-vdr-vnsi' 'kodi-pvr-addons')
 source=("${pkgname}::git+https://github.com/kodi-pvr/pvr.vdr.vnsi.git")
@@ -53,6 +53,7 @@ build() {
     -DCMAKE_INSTALL_LIBDIR=/usr/lib/kodi \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_MODULE_PATH=/usr/lib/kodi \
+    -Wno-author \
     ..
   make
 }
