@@ -1,10 +1,13 @@
 pkgbase = gtksourceviewmm
 	pkgdesc = C++ bindings for the gtksourceview library
 	pkgver = 3.91.1
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://gitlab.gnome.org/GNOME/gtksourceviewmm
 	arch = x86_64
+	arch = i486
+	arch = i686
+	arch = pentium4
 	license = LGPL-2.1-or-later
 	makedepends = git
 	makedepends = gtkmm3-docs

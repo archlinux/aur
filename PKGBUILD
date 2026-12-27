@@ -1,4 +1,5 @@
-# Maintainer: Balló György <ballogyor+arch at gmail dot com>
+# Maintainer: Andreas Baumann <mail@andreasbaumann dot com>
+# Contributor: Balló György <ballogyor+arch at gmail dot com>
 # Contributor: Alexander F. Rødseth <xyproto@archlinux.org>
 # Contributor: Ionut Biru <ibiru@archlinux.org>
 
@@ -8,10 +9,10 @@ pkgname=(
   gtksourceviewmm-docs
 )
 pkgver=3.91.1
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc='C++ bindings for the gtksourceview library'
-arch=(x86_64)
+arch=(x86_64 i486 i686 pentium4)
 url='https://gitlab.gnome.org/GNOME/gtksourceviewmm'
 license=(LGPL-2.1-or-later)
 depends=(
