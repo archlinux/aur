@@ -1,13 +1,14 @@
 pkgbase = uni-updater
 	pkgdesc = Helper program that updates everything on your system.
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/TTsdzb/uni-updater
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
-	source = uni-updater-0.3.0-1.tar.gz::https://codeberg.org/TTsdzb/uni-updater/archive/0.3.0.tar.gz
+	depends = glibc
+	depends = libgcc
+	source = uni-updater-0.3.0-2.tar.gz::https://codeberg.org/TTsdzb/uni-updater/archive/0.3.0.tar.gz
 	sha512sums = 87f176fe2c57e94aafb3889f7dedc1c6fcb87c9d2cebc337e471626b4ce2910b578b5dc6e63a4fef7871558b876bd766faa4195c0a9dee4869ce225494d3ba7b
 
 pkgname = uni-updater

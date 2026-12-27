@@ -3,12 +3,12 @@
 
 pkgname=uni-updater
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Helper program that updates everything on your system.'
 arch=('x86_64')
 url="https://codeberg.org/TTsdzb/uni-updater"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::https://codeberg.org/TTsdzb/uni-updater/archive/$pkgver.tar.gz"
 	)
