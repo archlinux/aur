@@ -1,6 +1,6 @@
 pkgbase = bigtube-bin
 	pkgdesc = Universal Multimedia Downloader (GTK4/libadwaita + GStreamer)
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://github.com/eltonfabricio10/bigtube
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = bigtube-bin
 	provides = bigtube
 	conflicts = bigtube
 	conflicts = bigtube-rs
-	source = bigtube-2.5.0-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.5.0/bigtube-2.5.0-x86_64.tar.gz
-	sha256sums = 40818ad4107b4b0d1783b9ea699be0949ecd5fd0ca3f203967b73033f30ba7b3
+	source = bigtube-2.5.1-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.5.1/bigtube-2.5.1-x86_64.tar.gz
+	sha256sums = e2b201eecc70044e5859a2b7c1c15b244db9d9f89b4e5dfd23b499688d40da8d
 
 pkgname = bigtube-bin
