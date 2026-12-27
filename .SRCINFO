@@ -1,0 +1,20 @@
+pkgbase = prospect-mail-electron
+	pkgdesc = Prospect Mail is an Outlook Electron desktop application for the new design.
+	pkgver = 1.3.3
+	pkgrel = 1
+	url = https://github.com/julian-alarcon/prospect-mail
+	arch = any
+	license = MIT
+	depends = electron44
+	depends = hicolor-icon-theme
+	depends = bash
+	provides = prospect-mail=1.3.3
+	conflicts = prospect-mail
+	source = prospect-mail.sh
+	source = LICENSE::https://github.com/julian-alarcon/prospect-mail/raw/refs/tags/v1.3.3/LICENSE
+	source = prospect-mail-1.3.3.pacman::https://github.com/julian-alarcon/prospect-mail/releases/download/v1.3.3/prospect-mail-1.3.3.pacman
+	sha256sums = 6cb772809b019f0f4433e70a926030e1c76f923417f4b382d26774c405b25156
+	sha256sums = d0e5830cefea162e44ae617ea67300234f69b9fc9c2c9e220ad2b56f9cc189df
+	sha256sums = a1b14e5463ad30a19237fed39814363185fb0267a3d8b70b0900e5098cb3519f
+
+pkgname = prospect-mail-electron
