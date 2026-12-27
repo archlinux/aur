@@ -170,11 +170,12 @@ pkgver() {
 _fd10='fd10_https://www.ibiblio.org//pub/micro/pc-stuff/freedos/files/distributions/1.0/pkgs'
 _fd11='fd11_https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.1/repos'
 _fd12='fd12_https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.2/repos'
-_gnu='gnu_https://www.ibiblio.org/pub/micro/pc-stuff/freedos/gnuish'
-_gnu='gnu_https://mirror.math.princeton.edu/pub/freeDOS/gnuish'
+#_gnu='gnu_https://www.ibiblio.org/pub/micro/pc-stuff/freedos/gnuish'
+#_gnu='gnu_https://mirror.math.princeton.edu/pub/freeDOS/gnuish'
 #_gnu2='gnu_https://ftp.sun.ac.za/ftp/pub/mirrors/freedos/gnuish' # bad SSL/TLS cert according to curl, works in Firefox
 #_gnu2='gnu_https://mirror.math.princeton.edu/pub/freeDOS/gnuish' # no permission
 _gnu2='gnu_https://ftp.sunet.se/mirror/archive/ftp.sunet.se/pub/simtelnet/gnu/gnuish'
+_gnu="${_gnu2}"
 _extras=(
   # Extras originally found in dosemu-freedos-1.0-bin.tgz
   "${_fd10}/bwbasicx.zip" # Bywater Basic Ted A. Campbell
