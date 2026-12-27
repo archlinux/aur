@@ -1,6 +1,6 @@
 pkgbase = cordial-bin
 	pkgdesc = Run Roblox's official Android build natively (downloaded on first run)
-	pkgver = 0.37.3
+	pkgver = 0.37.4
 	pkgrel = 1
 	url = https://github.com/luohoa97/cordial
 	install = cordial-bin.install
@@ -37,11 +37,11 @@ pkgbase = cordial-bin
 	optdepends = openxr: Play in VR
 	optdepends = org.freedesktop.secrets: keep sign-ins in a keyring instead of a file
 	optdepends = vkbasalt: sharpening and anti-aliasing
-	provides = cordial=0.37.3
+	provides = cordial=0.37.4
 	conflicts = cordial
 	options = !strip
 	options = !debug
-	source = https://github.com/luohoa97/cordial/releases/download/v0.37.3/cordial-0.37.3-1-x86_64.pkg.tar.zst
-	sha256sums = d753450afe3adcf6cca55a1182274b9d1bc4d8826a80e09d169af25ce7edcd79
+	source = https://github.com/luohoa97/cordial/releases/download/v0.37.4/cordial-0.37.4-1-x86_64.pkg.tar.zst
+	sha256sums = d1ce75a9594e86eaad7efd2593880fa93c57d4a0994a7b3ae75ea55d9abd508e
 
 pkgname = cordial-bin
