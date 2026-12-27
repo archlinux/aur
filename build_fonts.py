@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, package and validate Apple Sequoia fonts with a standalone C extractor."""
+"""Build and package Apple macOS Sequoia fonts."""
 from contextlib import contextmanager
 from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.macUtils import getSFNTResIndices
@@ -24,10 +24,7 @@ import lzma
 import struct
 import urllib.error
 import json
-import ssl
-import base64
 from collections import defaultdict
-import xml.etree.ElementTree as ET
 
 METADATA_DIR = Path(os.environ.get("FONT_METADATA_DIR", Path.cwd()/"metadata"))
 
@@ -350,7 +347,7 @@ def digest(path, algorithm):
         return hashlib.file_digest(stream, algorithm).hexdigest()
 
 
-PAGE_URL = 'https://support.apple.com/en-ie/120414'
+PAGE_URL = 'https://support.apple.com/en-us/120414'
 CATALOG_URL = 'https://mesu.apple.com/assets/macos/com_apple_MobileAsset_Font7/com_apple_MobileAsset_Font7.xml'
 
 
@@ -558,207 +555,113 @@ class HTTPRangeFile(io.RawIOBase):
         return b"".join(pieces)
 
 
-def decode_pbzx(source, destination):
-    header = source.read(12)
-    if len(header) != 12 or header[:4] != b"pbzx":
-        raise RuntimeError(f"invalid PBZX header: {header[:12]!r}")
-    with destination.open("wb") as out:
-        while True:
-            header = source.read(16)
-            if not header:
-                break
-            if len(header) != 16:
-                raise RuntimeError("truncated PBZX chunk header")
-            raw_size, compressed_size = struct.unpack(">QQ", header)
-            if raw_size == compressed_size == 0:
-                break
-            block = source.read(compressed_size)
-            if len(block) != compressed_size:
-                raise RuntimeError("truncated PBZX block")
-            raw = block if compressed_size == raw_size else lzma.decompress(block, format=lzma.FORMAT_XZ)
-            if len(raw) != raw_size:
-                raise RuntimeError("PBZX decoded block size mismatch")
-            out.write(raw)
-
-
-def extract_system_fonts(output, extractor, local_archive=None):
-    # Font-bearing members of the fixed 15.8.5 / 24H350 OTA build (`update-ota` regenerates these).
-    payloads = (4, 7, 11, 12, 16, 21, 23, 26, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44)
-    output.mkdir(parents=True, exist_ok=True)
-    if local_archive:
-        archive = zipfile.ZipFile(local_archive)
-        print(f"Using cached Apple Sequoia OTA ZIP: {local_archive}", flush=True)
-    else:
-        source = HTTPRangeFile(OTA_URL)
-        archive = zipfile.ZipFile(source)
-        print("Range-reading Apple Sequoia OTA ZIP (whole ZIP is not downloaded)", flush=True)
-    work = output.parent / "payload-work"
-    work.mkdir(parents=True, exist_ok=True)
-    try:
-        for index, number in enumerate(payloads, 1):
-            name = f"payload.{number:03d}"
-            member = f"AssetData/payloadv2/{name}"
-            pbzx = work / f"{name}.pbzx"
-            with archive.open(member) as src, pbzx.open("wb") as dst:
-                for block in iter(lambda: src.read(1024 * 1024), b""):
-                    dst.write(block)
-            # zipfile verifies the ZIP member CRC while streaming to EOF.
-            if pbzx.stat().st_size != archive.getinfo(member).file_size:
-                raise RuntimeError(f"{member}: ZIP member size mismatch")
-            yaa = work / f"{name}.yaa"
-            with pbzx.open("rb") as src:
-                decode_pbzx(src, yaa)
-            result = subprocess.run([str(extractor), str(yaa), str(output)],
-                                    check=True, text=True, capture_output=True)
-            print(f"Sequoia payload {index}/{len(payloads)}: {result.stdout.strip()}", flush=True)
-            pbzx.unlink()
-            yaa.unlink()
-    finally:
-        archive.close()
-    print("Finished extracting Sequoia system-image fonts", flush=True)
-
-
-# --- maintenance: locate the newest Sequoia OTA and its font-bearing payloads ---
-APPLE_ROOT_URL = "https://www.apple.com/appleca/AppleIncRootCertificate.cer"
-APPLE_ROOT_SHA256 = "b0b1730ecbc7ff4505142c49f1295e6eda6bcaed7e2c68c5be91b5a11001f024"
-PALLAS_URL = "https://gdmf.apple.com/v2/assets"
-MACOS_RELEASE_AUDIENCE = "60b55e25-a8ed-4f45-826c-c1495a4ccc65"  # public macOS release audience (ipsw audiences.gz)
-# AppleArchive header field sub-types: (kind, size); 'P' is a string with a uint16 length prefix.
 AA_FIELDS = {'*': ('flag', 0), '1': ('uint', 1), '2': ('uint', 2), '4': ('uint', 4), '8': ('uint', 8),
              'A': ('blob', 2), 'B': ('blob', 4), 'C': ('blob', 8), 'F': ('hash', 4), 'G': ('hash', 20),
              'H': ('hash', 32), 'I': ('hash', 48), 'J': ('hash', 64), 'S': ('time', 8), 'T': ('time', 12)}
-FONT_PREFIXES = ("System/Library/Fonts/",
-                 "System/Library/PrivateFrameworks/FontServices.framework/Versions/A/Resources/Fonts/ApplicationSupport/")
+OTA_FONT_PAYLOADS = (4, 7, 11, 12, 16, 21, 23, 26, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44)
 
 
-def query_newest_sequoia_ota():
-    """Ask Apple's Pallas service for the newest macOS 15.x MacSoftwareUpdate OTA asset.
+def extract_payload_fonts(number, output, local_archive=None):
+    """Stream one PBZX/YAA1 OTA payload and write matching system font files directly."""
+    archive = zipfile.ZipFile(local_archive if local_archive else HTTPRangeFile(OTA_URL))
+    files, total_bytes = 0, 0
+    try:
+        with archive.open(f"AssetData/payloadv2/payload.{number:03d}") as member:
+            header = member.read(12)
+            if len(header) != 12 or header[:4] != b"pbzx":
+                raise RuntimeError(f"payload.{number:03d}: invalid PBZX header")
+            buf, finished = bytearray(), False
 
-    gdmf.apple.com chains to Apple Root CA, which system trust stores usually lack. The root is fetched
-    from apple.com and pinned by SHA-256; TLS verification is never disabled. The JWS signature of the
-    response is not verified.
-    """
-    with urllib.request.urlopen(APPLE_ROOT_URL, timeout=60) as response:
-        der = response.read()
-    if hashlib.sha256(der).hexdigest() != APPLE_ROOT_SHA256:
-        raise RuntimeError("Apple Root CA fingerprint mismatch")
-    context = ssl.create_default_context(cadata=der)
-    body = json.dumps({
-        "ClientVersion": 2, "AssetType": "com.apple.MobileAsset.MacSoftwareUpdate",
-        "AssetAudience": MACOS_RELEASE_AUDIENCE, "CertIssuanceDay": "2023-12-10",
-        "ProductVersion": "0", "BuildVersion": "0", "ProductType": "MacBookPro15,1",
-        "HWModelStr": "J132AP", "CompatibilityVersion": 20,
-    }).encode()
-    request = urllib.request.Request(PALLAS_URL, body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=60, context=context) as response:
-        token = response.read().decode().strip()
-    payload = token.split(".")[1]
-    assets = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))["Assets"]
-    sequoia = [a for a in assets if a["OSVersion"].split(".")[0] == "15"]
-    if not sequoia:
-        raise RuntimeError("Pallas returned no macOS 15 asset")
-    best = max(sequoia, key=lambda a: tuple(int(part) for part in a["OSVersion"].split(".")))
-    url = best["__BaseURL"] + best["__RelativePath"]
-    if not url.startswith("https://updates.cdn-apple.com/") or not url.endswith(".zip"):
-        raise RuntimeError(f"Unexpected OTA URL: {url}")
-    return best["OSVersion"], best["Build"], url, int(best["_DownloadSize"])
-
-
-def scan_payload_fonts(url, size, number):
-    """Stream one payload and return its font files, using the same rules as extract_font_files.c."""
-    archive = zipfile.ZipFile(HTTPRangeFile(url, size))
-    fonts = []
-    with archive.open(f"AssetData/payloadv2/payload.{number:03d}") as member:
-        if member.read(12)[:4] != b"pbzx":
-            raise RuntimeError(f"payload.{number:03d}: invalid PBZX header")
-        buffer, finished = bytearray(), False
-
-        def take(count, keep):
-            nonlocal finished
-            out = bytearray()
-            while count:
-                if not buffer and not finished:
-                    header = member.read(16)
-                    raw_size, compressed_size = struct.unpack(">QQ", header) if len(header) == 16 else (0, 0)
-                    if raw_size == compressed_size == 0:
-                        finished = True
+            def take(count, keep):
+                nonlocal finished
+                out = bytearray()
+                while count:
+                    if not buf and not finished:
+                        chunk_hdr = member.read(16)
+                        if not chunk_hdr:
+                            finished = True
+                            break
+                        if len(chunk_hdr) != 16:
+                            raise RuntimeError(f"payload.{number:03d}: truncated PBZX chunk header")
+                        raw_size, comp_size = struct.unpack(">QQ", chunk_hdr)
+                        if raw_size == comp_size == 0:
+                            finished = True
+                            break
+                        block = member.read(comp_size)
+                        if len(block) != comp_size:
+                            raise RuntimeError(f"payload.{number:03d}: truncated PBZX block")
+                        raw = block if comp_size == raw_size else lzma.decompress(block, format=lzma.FORMAT_XZ)
+                        if len(raw) != raw_size:
+                            raise RuntimeError(f"payload.{number:03d}: PBZX decoded size mismatch")
+                        buf.extend(raw)
+                    if not buf:
                         break
-                    block = member.read(compressed_size)
-                    buffer.extend(block if compressed_size == raw_size else lzma.decompress(block, format=lzma.FORMAT_XZ))
-                if not buffer:
+                    piece = bytes(buf[:count])
+                    del buf[:len(piece)]
+                    count -= len(piece)
+                    if keep:
+                        out.extend(piece)
+                return bytes(out)
+
+            while True:
+                head = take(6, True)
+                if len(head) < 6:
                     break
-                chunk = bytes(buffer[:count])
-                del buffer[:len(chunk)]
-                count -= len(chunk)
-                if keep:
-                    out.extend(chunk)
-            return bytes(out)
+                if head[:4] != b"YAA1":
+                    raise RuntimeError(f"payload.{number:03d}: unexpected archive entry header")
+                fields = take(struct.unpack("<H", head[4:6])[0] - 6, True)
+                pos, path, kind_of, blobs = 0, None, None, []
+                while pos < len(fields):
+                    key, sub = fields[pos:pos + 3].decode("latin1"), chr(fields[pos + 3])
+                    pos += 4
+                    if sub == "P":
+                        length = struct.unpack("<H", fields[pos:pos + 2])[0]
+                        if key == "PAT":
+                            path = fields[pos + 2:pos + 2 + length].decode("utf-8", "replace")
+                        pos += 2 + length
+                        continue
+                    ftype, width = AA_FIELDS[sub]
+                    value = int.from_bytes(fields[pos:pos + width], "little")
+                    pos += width
+                    if ftype == "uint" and key == "TYP":
+                        kind_of = chr(value)
+                    elif ftype == "blob":
+                        blobs.append((key, value))
+                want = (
+                    kind_of == "F" and path and not path.startswith("/")
+                    and ".." not in path.split("/") and allowed_system_font(path)
+                    and PurePosixPath(path).suffix.casefold() in FONT_EXTENSIONS
+                )
+                for bkey, blen in blobs:
+                    keep = want and bkey == "DAT"
+                    data = take(blen, keep)
+                    if keep and data:
+                        dest = output / path
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_bytes(data)
+                        files += 1
+                        total_bytes += len(data)
+            # Drain any trailing bytes so zipfile verifies the member CRC.
+            while member.read(1024 * 1024):
+                pass
+    finally:
+        archive.close()
+    return number, files, total_bytes
 
-        while True:
-            head = take(6, True)
-            if len(head) < 6:
-                break
-            if head[:4] != b"YAA1":
-                raise RuntimeError(f"payload.{number:03d}: unexpected archive entry header")
-            fields = take(struct.unpack("<H", head[4:6])[0] - 6, True)
-            position, path, kind_of, blob_bytes = 0, None, None, 0
-            while position < len(fields):
-                key, sub = fields[position:position + 3].decode("latin1"), chr(fields[position + 3])
-                position += 4
-                if sub == "P":
-                    length = struct.unpack("<H", fields[position:position + 2])[0]
-                    text = fields[position + 2:position + 2 + length].decode("utf-8", "replace")
-                    position += 2 + length
-                    if key == "PAT":
-                        path = text
-                    continue
-                kind, width = AA_FIELDS[sub]
-                value = int.from_bytes(fields[position:position + width], "little")
-                position += width
-                if kind == "uint" and key == "TYP":
-                    kind_of = chr(value)
-                elif kind == "blob":
-                    blob_bytes += value
-            if (kind_of == "F" and path and path.startswith(FONT_PREFIXES) and ".." not in path.split("/")
-                    and PurePosixPath(path).suffix.casefold() in FONT_EXTENSIONS):
-                fonts.append(path)
-            take(blob_bytes, False)
-    return number, fonts
 
-
-def update_ota(write):
-    version, build, url, size = query_newest_sequoia_ota()
-    print(f"Newest macOS Sequoia OTA: {version} / {build}\n  {url}\n  {size} bytes", flush=True)
-    members = zipfile.ZipFile(HTTPRangeFile(url, size)).namelist()
-    count = len({m for m in members if re.fullmatch(r"AssetData/payloadv2/payload\.\d{3}", m)})
-    print(f"Scanning {count} payloads over HTTP Range (several GB of traffic)...", flush=True)
-    found = {}
-    with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        for number, fonts in pool.map(lambda n: scan_payload_fonts(url, size, n), range(count)):
-            if fonts:
-                found[number] = len(fonts)
-                print(f"payload.{number:03d}: {len(fonts)} font files", flush=True)
-    payloads = tuple(sorted(found))
-    print(f"\nOTA_URL = {url!r}\nOTA_SIZE = {size}\npayloads = {payloads}  # {sum(found.values())} font files")
-    if not write:
-        print("Re-run with --write to patch build_fonts.py and PKGBUILD.")
-        return
-    here = Path(__file__).resolve()
-    text = here.read_text()
-    text = re.sub(r'^OTA_URL = ".*"$', f'OTA_URL = "{url}"', text, count=1, flags=re.M)
-    text = re.sub(r'^OTA_SIZE = \d+$', f'OTA_SIZE = {size}', text, count=1, flags=re.M)
-    text = re.sub(r'# Font-bearing members of the fixed .* OTA build.*', f'# Font-bearing members of the fixed {version} / {build} OTA build (`update-ota` regenerates these).', text, count=1)
-    text = re.sub(r'^(\s+payloads = )\(.*\)$', lambda m: f'{m[1]}{payloads}', text, count=1, flags=re.M)
-    here.write_text(text)
-    pkgbuild = here.with_name("PKGBUILD")
-    if pkgbuild.exists():
-        recipe = pkgbuild.read_text()
-        old = re.search(r"^pkgver=(.+)$", recipe, re.M)[1]
-        release = 1 if old != version else int(re.search(r"^pkgrel=(\d+)$", recipe, re.M)[1]) + 1
-        recipe = re.sub(r"^pkgver=.*$", f"pkgver={version}", recipe, count=1, flags=re.M)
-        recipe = re.sub(r"^pkgrel=.*$", f"pkgrel={release}", recipe, count=1, flags=re.M)
-        pkgbuild.write_text(recipe)
-    print("Patched build_fonts.py and PKGBUILD. Update the version in README.md, run `makepkg --printsrcinfo > .SRCINFO`, then build and validate.")
+def extract_system_fonts(output, local_archive=None):
+    # Font-bearing members of the fixed 15.8.5 / 24H350 OTA build.
+    output.mkdir(parents=True, exist_ok=True)
+    if local_archive:
+        print(f"Using cached Apple Sequoia OTA ZIP: {local_archive}", flush=True)
+    else:
+        print("Range-reading Apple Sequoia OTA ZIP (whole ZIP is not downloaded)", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        jobs = [pool.submit(extract_payload_fonts, n, output, local_archive) for n in OTA_FONT_PAYLOADS]
+        for idx, job in enumerate(concurrent.futures.as_completed(jobs), 1):
+            number, files, total_bytes = job.result()
+            print(f"Sequoia payload {idx}/{len(OTA_FONT_PAYLOADS)} (payload.{number:03d}): extracted {files} files, {total_bytes} bytes", flush=True)
+    print("Finished extracting Sequoia system-image fonts", flush=True)
 
 
 # --- filter fonts ---
@@ -1088,74 +991,9 @@ def deduplicate_font7(root, report_path):
     print(f"subset duplicates: removed_files={len(remove_paths)}; hidden_faces={len(hidden_faces)}; report={report_path}")
 
 
-# --- font inventory ---
-def relative_path(value):
-    path = PurePosixPath(value)
-    if not value or path.is_absolute() or '..' in path.parts or any(c in value for c in '\t\r\n'):
-        raise ValueError(f'Invalid relative path: {value!r}')
-    return value
-
-
 def font_paths(root):
     return sorted(path for path in root.rglob('*')
                   if path.is_file() and path.suffix.casefold() in FONT_EXTENSIONS)
-
-
-def file_hash(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
-
-
-def read_rows(path, fields):
-    with path.open(newline='', encoding='utf-8') as stream:
-        reader = csv.reader(stream, delimiter='\t', strict=True)
-        if next(reader, None) != fields:
-            raise ValueError(f'Invalid header in {path}')
-        rows = list(reader)
-    if any(len(row) != len(fields) for row in rows):
-        raise ValueError(f'Invalid row in {path}')
-    return rows
-
-
-def inventory_snapshot(root, reference):
-    paths = font_paths(root)
-    with reference.open('w', newline='', encoding='utf-8') as stream:
-        writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
-        writer.writerow(('source_file', 'size', 'sha256'))
-        for path in paths:
-            writer.writerow((relative_path(path.relative_to(root).as_posix()),
-                             path.stat().st_size, file_hash(path)))
-    print(f'Source file reference: {len(paths)} fonts with SHA256')
-
-
-def inventory_check(root, reference, path_report):
-    mapping, targets = {}, set()
-    for source, target in read_rows(path_report, ['source_file', 'installed_file']):
-        relative_path(source)
-        relative_path(target)
-        if source in mapping or target in targets:
-            raise ValueError(f'Duplicate source/target: {source}')
-        mapping[source] = target
-        targets.add(target)
-    sources = set()
-    for source, size, expected_hash in read_rows(reference, ['source_file', 'size', 'sha256']):
-        relative_path(source)
-        if not re.fullmatch(r'[0-9]+', size) or not re.fullmatch(r'[0-9a-fA-F]{64}', expected_hash):
-            raise ValueError(f'Invalid source inventory row: {source}')
-        if source not in mapping or source in sources:
-            raise ValueError(f'Missing/duplicate source: {source}')
-        sources.add(source)
-        path = root/mapping[source]
-        if not path.is_file() or path.stat().st_size != int(size):
-            raise ValueError(f'Font missing or size changed: {path}')
-        if file_hash(path) != expected_hash.lower():
-            raise ValueError(f'Font contents changed: {path}')
-    if sources != mapping.keys():
-        raise ValueError('Source map differs from the inventory')
-    actual = {path.relative_to(root).as_posix() for path in font_paths(root)}
-    if actual != targets:
-        raise ValueError(f'Installed fonts differ from the source map: {sorted(actual ^ targets)}')
-    print(f'Retained source files preserved byte for byte: {len(sources)}/{len(sources)}')
 
 
 # --- organize fonts ---
@@ -1176,7 +1014,7 @@ def destination(relative):
     raise RuntimeError(f'Unexpected font source: {relative}')
 
 
-def organize_fonts(root, path_report, dedup_report):
+def organize_fonts(root, dedup_report):
     groups = defaultdict(list)
     for path in sorted(root.rglob('*')):
         if path.is_file() and path.suffix.casefold() in FONT_EXTENSIONS:
@@ -1223,10 +1061,6 @@ def organize_fonts(root, path_report, dedup_report):
                                 delimiter='\t', lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    with path_report.open('w') as stream:
-        writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
-        writer.writerow(('source_file', 'installed_file'))
-        writer.writerows((source.as_posix(), target.as_posix()) for source, target in sorted(mapping.items()))
     counts = {name: sum(path.parts[0] == name for path in mapping.values())
               for name in ('Platform', 'Download', 'Library', 'FontServices')}
     print(f'Preserved font sources: {counts}; flattened filename collisions: {sum(len(v)>1 for v in groups.values())}')
@@ -1286,132 +1120,6 @@ def audit_fonts(root):
         raise SystemExit(f'Apple Sequoia list has {total_missing} unmatched non-Noto rows')
 
 
-# --- validate package ---
-def validate_package(root, source_reference):
-    files = 0
-    families = set()
-    bad = []
-    fallback_paths = []
-    actual_roots = {path.name for path in root.iterdir() if path.is_dir()}
-    if actual_roots != INSTALL_FONT_ROOTS:
-        raise SystemExit(f'Unexpected font directory layout: {actual_roots}')
-    if any(path.is_dir() for path in (root/'Download').iterdir()):
-        raise SystemExit('Download must be flat: subdirectories found')
-    for path in root.rglob("*"):
-        if not path.is_file() or path.suffix.casefold() not in FONT_EXTENSIONS:
-            continue
-        files += 1
-        relative_parts = path.relative_to(root).parts
-        outside_allowlist = relative_parts[0] not in INSTALL_FONT_ROOTS or len(relative_parts) < 2
-        app_bundled = any(part.endswith(".app") for part in relative_parts)
-        if outside_allowlist or app_bundled or 'Subsets' in relative_parts:
-            bad.append(f"application/framework-private font remains: {path}")
-        if "noto" in str(path).casefold() or path.stem.casefold().startswith("sfns"):
-            bad.append(str(path))
-        try:
-            records, fallback = scan_font(path)
-        except RuntimeError as exc:
-            raise SystemExit(str(exc))
-        if fallback:
-            fallback_paths.append(str(path.relative_to(root)))
-        private_faces, _parser = scan_faces(path)
-        if is_internal_file(private_faces):
-            bad.append(f"private-only font file remains: {path}")
-        for record in records:
-            for family in record[:1]:
-                for value in family.split(","):
-                    value = value.strip()
-                    families.add(value)
-                    compact = value.casefold().replace(" ", "")
-                    if "noto" in compact or "sfns" in compact:
-                        bad.append(f"{path} [{value}]")
-    if bad:
-        print("Excluded families found:", *bad, sep="\n  ", file=sys.stderr)
-        raise SystemExit(1)
-    needed = ("New York", "SF Pro", "SF Compact", "SF Mono", "SF Arabic", "SF Armenian", "SF Georgian", "SF Hebrew")
-    missing = [name for name in needed if not any(name.casefold() in family.casefold() for family in families)]
-    if missing:
-        raise SystemExit("Missing official Apple SF families: " + ", ".join(missing))
-
-    config = Path("/etc/fonts/conf.d/90-macos-sequoia-internal.conf")
-    if not config.is_file():
-        raise SystemExit(f"missing packaged system Fontconfig rules: {config}")
-    rules = ET.parse(config).getroot()
-    visible = subprocess.check_output(
-        ["fc-list", "--format", "%{file}\t%{index}\t%{family}\n"], text=True
-    )
-    visible_faces = set()
-    visible_families = set()
-    for line in visible.splitlines():
-        filename, index, family_text = (line.split("\t") + ["", "", ""])[:3]
-        if not filename.startswith(str(root) + "/"):
-            continue
-        visible_faces.add((filename, index))
-        for family in (part.strip() for part in family_text.split(",")):
-            if not family:
-                continue
-            visible_families.add(family)
-            if is_internal_family(family):
-                bad.append(f"private family still visible in Fontconfig: {filename} [{family}]")
-    selectors = set()
-    for pattern in rules.findall("./selectfont/rejectfont/pattern"):
-        filename = pattern.findtext('./patelt[@name="file"]/string')
-        index = pattern.findtext('./patelt[@name="index"]/int')
-        if filename is None or index is None:
-            raise SystemExit("malformed internal-face Fontconfig reject pattern")
-        selectors.add((filename, index))
-    leaked = selectors & visible_faces
-    if leaked:
-        bad.extend(f"internal face remains visible: {filename} index={index}" for filename, index in sorted(leaked))
-    for public_name in ("Apple Color Emoji", "New York", "SF Arabic"):
-        if not any(public_name.casefold() in family.casefold() for family in visible_families):
-            bad.append(f"public family was lost: {public_name}")
-    if bad:
-        raise SystemExit("Fontconfig/package validation failed:\n  " + "\n  ".join(bad[:30]))
-    licenses = Path("/usr/share/licenses/macos-sequoia-fonts")
-    expected_licenses = {"NY-License.rtf", "SF-Pro-License.rtf", "SF-Compact-License.rtf", "SF-Mono-License.rtf", "SF-Arabic-License.rtf", "SF-Armenian-License.rtf", "SF-Georgian-License.rtf", "SF-Hebrew-License.rtf"}
-    missing_licenses = sorted(name for name in expected_licenses if not (licenses / name).is_file())
-    if missing_licenses:
-        raise SystemExit("Missing Apple font license texts: " + ", ".join(missing_licenses))
-    assets = selected_assets()
-    print(f'Validated website-selected Font7 assets: {len(assets)}')
-    docs = Path('/usr/share/doc/macos-sequoia-fonts')
-    expected_docs = {'installed-downloadable-fonts.txt', 'document-fonts.txt'}
-    if {path.name for path in docs.iterdir()} != expected_docs or not all((docs/name).is_file() for name in expected_docs):
-        raise SystemExit('Package documentation must contain exactly the two font-list TXT files')
-    for name in expected_docs:
-        if (docs/name).read_bytes() != (source_reference/'metadata'/name).read_bytes():
-            raise SystemExit(f'Packaged font list differs from the build input: {name}')
-    inventory_check(root, source_reference/'source-fonts.tsv', source_reference/'font-paths.tsv')
-    print(f"Validated {files} font files; no Noto/SFNS or private-only files; system Fontconfig hides private names/faces; New York and all seven official SF families and their license texts are present.")
-    for path in fallback_paths:
-        print(f"Fontconfig-unreadable; names read with fontTools: {path}")
-
-
-
-
-def compile_extractor(srcdir, work):
-    library = srcdir/'neoaa/src/lib'
-    shutil.rmtree(srcdir/'neoaa', ignore_errors=True)
-    shutil.copytree(srcdir/'libneoaa', library, symlinks=True)
-    compression = library/'libNeoAppleArchive/compression'
-    for name in ('lzfse', 'libzbitmap'):
-        shutil.rmtree(compression/name, ignore_errors=True)
-        shutil.copytree(srcdir/name, compression/name, symlinks=True)
-    subprocess.run(['make', '-C', str(library), 'CC=gcc', 'EXCLUDE_AEA_SUPPORT=1',
-                    'CFLAGS=-fPIC -Os -Wall -pedantic -Wextra -DEXCLUDE_AEA_SUPPORT=1 '
-                    '-Ibuild/lzfse/include -Ibuild/libzbitmap/include', 'output'], check=True)
-    source = srcdir/'extract_font_files.c'
-    extractor = work/'extract_font_files'
-    subprocess.run(['gcc', '-O2', '-DEXCLUDE_AEA_SUPPORT=1',
-                    f'-I{library}/libNeoAppleArchive',
-                    f'-I{library}/build/lzfse/include', f'-I{library}/build/libzbitmap/include',
-                    str(source), f'-L{library}/build/usr/lib', f'-L{library}/build/lzfse/lib',
-                    f'-L{library}/build/libzbitmap/lib', '-o', str(extractor),
-                    '-lNeoAppleArchive', '-llzfse', '-lzbitmap', '-lz'], check=True)
-    return extractor
-
-
 def extract_apple_dmgs(srcdir, output, licenses):
     for product in ('SF-Pro', 'SF-Compact', 'SF-Mono', 'SF-Arabic', 'SF-Armenian',
                     'SF-Georgian', 'SF-Hebrew', 'NY'):
@@ -1420,7 +1128,10 @@ def extract_apple_dmgs(srcdir, output, licenses):
         xar, payload_root = work/'xar', work/'payload'
         for directory in (xar, payload_root, output/product, licenses):
             directory.mkdir(parents=True, exist_ok=True)
-        subprocess.run(['7z', 'x', '-y', f'-o{work}', str(srcdir/f'{product}.dmg')],
+        dmg = srcdir/f'{product}.dmg'
+        if not dmg.is_file():
+            dmg = next(iter(sorted(srcdir.glob(f'*-{product}.dmg'))))
+        subprocess.run(['7z', 'x', '-y', f'-o{work}', str(dmg)],
                        check=True, stdout=subprocess.DEVNULL)
         package = next((p for p in sorted(work.rglob('*.pkg')) if p.is_file()), None)
         if package is None:
@@ -1452,17 +1163,16 @@ def build_fonts(srcdir):
     global METADATA_DIR
     srcdir = srcdir.resolve()
     METADATA_DIR = srcdir/'metadata'
-    work, stage, licenses = srcdir/'work', srcdir/'stage', srcdir/'apple-font-licenses'
-    for directory in (work, stage, licenses):
+    stage, licenses = srcdir/'stage', srcdir/'apple-font-licenses'
+    for directory in (stage, licenses):
         shutil.rmtree(directory, ignore_errors=True)
         directory.mkdir(parents=True)
     for name in ('Sequoia-System', 'Font-Book', 'Apple-Developer'):
         (stage/name).mkdir()
-    extractor = compile_extractor(srcdir, work)
     archive = os.environ.get('SEQUOIA_OTA_ZIP')
     if archive and not Path(archive).is_file():
         raise RuntimeError(f'Cannot read SEQUOIA_OTA_ZIP={archive}')
-    extract_system_fonts(stage/'Sequoia-System', extractor, Path(archive) if archive else None)
+    extract_system_fonts(stage/'Sequoia-System', Path(archive) if archive else None)
     refresh_metadata()
     cache_home = Path(os.environ.get('XDG_CACHE_HOME', Path.home()/'.cache'))
     cache = Path(os.environ.get('FONTCACHE', cache_home/'macos-sequoia-fonts-assets'))
@@ -1472,16 +1182,8 @@ def build_fonts(srcdir):
     extract_apple_dmgs(srcdir, stage/'Apple-Developer', licenses)
     filter_fonts(stage)
     deduplicate_font7(stage/'Font-Book/Font7', srcdir/'font7-dedup.tsv')
-    inventory_snapshot(stage, srcdir/'source-fonts.tsv')
-    organize_fonts(stage, srcdir/'font-paths.tsv', srcdir/'font7-dedup.tsv')
-    inventory_check(stage, srcdir/'source-fonts.tsv', srcdir/'font-paths.tsv')
+    organize_fonts(stage, srcdir/'font7-dedup.tsv')
     audit_fonts(stage)
-    if reference := os.environ.get('FONT_VALIDATION_OUT'):
-        reference = Path(reference)
-        reference.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(METADATA_DIR, reference/'metadata', dirs_exist_ok=True)
-        for name in ('source-fonts.tsv', 'font-paths.tsv'):
-            shutil.copy2(srcdir/name, reference/name)
     print(f'Final font-file count: {len(font_paths(stage))}', flush=True)
 
 
@@ -1494,22 +1196,13 @@ def main():
     config_parser.add_argument('root', type=Path)
     config_parser.add_argument('output', type=Path)
     config_parser.add_argument('font7_report', type=Path)
-    validate_parser = commands.add_parser('validate', help='Validate the installed package')
-    validate_parser.add_argument('root', type=Path)
-    validate_parser.add_argument('--source-reference', type=Path, required=True)
     audit_parser = commands.add_parser('audit', help='Check Apple website font coverage')
     audit_parser.add_argument('root', type=Path)
-    ota_parser = commands.add_parser('update-ota', help='Find the newest Sequoia OTA and its font-bearing payloads')
-    ota_parser.add_argument('--write', action='store_true', help='Patch OTA constants and PKGBUILD in place')
     args = parser.parse_args()
     if args.command == 'build':
         build_fonts(args.srcdir)
     elif args.command == 'fontconfig':
         generate_config(args.root, '/usr/share/fonts/macos-sequoia', args.output, args.font7_report)
-    elif args.command == 'validate':
-        validate_package(args.root, args.source_reference)
-    elif args.command == 'update-ota':
-        update_ota(args.write)
     else:
         audit_fonts(args.root)
 

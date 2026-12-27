@@ -1,51 +1,56 @@
-# Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
+# Maintainer: monsoon235 <29970829+monsoon235@users.noreply.github.com>
 pkgname=macos-sequoia-fonts
 pkgver=15.8.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Apple macOS Sequoia fonts from system directories, website-selected Font7, and official Apple Fonts'
 arch=('any')
-url='https://support.apple.com/en-eg/120414'
-license=('custom:Apple')
-makedepends=('gcc' 'zlib' '7zip' 'libarchive' 'python-fonttools' 'git')
+url='https://support.apple.com/en-us/120414'
+license=('LicenseRef-Apple')
+makedepends=('python' '7zip' 'libarchive' 'python-fonttools')
 depends=('fontconfig')
 install=macos_sequoia_fonts.install
 
 # makepkg sets LANG=C while archiving; retain UTF-8 for non-ASCII font paths.
 export LC_ALL=C.UTF-8
 
-_libneoaa_commit='c1bdecd059e4b57347f859fc7b3e7be94a4e405e'
-_lzfse_commit='e634ca58b4821d9f3d560cdc6df5dec02ffc93fd'
-_libzbitmap_commit='574abeae25b25c3319b9b6a9225cc7464e08ae88'
-
 source=(
   'build_fonts.py'
-  'extract_font_files.c'
   'NOTICE.txt'
-  'SF-Pro.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg'
-  'SF-Compact.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg'
-  'SF-Mono.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg'
-  'SF-Arabic.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Arabic.dmg'
-  'SF-Armenian.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Armenian.dmg'
-  'SF-Georgian.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Georgian.dmg'
-  'SF-Hebrew.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Hebrew.dmg'
-  'NY.dmg::https://devimages-cdn.apple.com/design/resources/download/NY.dmg'
-  "libneoaa::git+https://github.com/0xilis/libNeoAppleArchive.git#commit=${_libneoaa_commit}"
-  "lzfse::git+https://github.com/lzfse/lzfse.git#commit=${_lzfse_commit}"
-  "libzbitmap::git+https://github.com/eafer/libzbitmap.git#commit=${_libzbitmap_commit}"
+  "${pkgname}-${pkgver}-SF-Pro.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
+  "${pkgname}-${pkgver}-SF-Compact.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg"
+  "${pkgname}-${pkgver}-SF-Mono.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg"
+  "${pkgname}-${pkgver}-SF-Arabic.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Arabic.dmg"
+  "${pkgname}-${pkgver}-SF-Armenian.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Armenian.dmg"
+  "${pkgname}-${pkgver}-SF-Georgian.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Georgian.dmg"
+  "${pkgname}-${pkgver}-SF-Hebrew.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Hebrew.dmg"
+  "${pkgname}-${pkgver}-NY.dmg::https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
 )
-noextract=('SF-Pro.dmg' 'SF-Compact.dmg' 'SF-Mono.dmg' 'SF-Arabic.dmg' 'SF-Armenian.dmg' 'SF-Georgian.dmg' 'SF-Hebrew.dmg' 'NY.dmg')
-# Apple may replace the public font downloads at these stable URLs.
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+noextract=(
+  "${pkgname}-${pkgver}-SF-Pro.dmg"
+  "${pkgname}-${pkgver}-SF-Compact.dmg"
+  "${pkgname}-${pkgver}-SF-Mono.dmg"
+  "${pkgname}-${pkgver}-SF-Arabic.dmg"
+  "${pkgname}-${pkgver}-SF-Armenian.dmg"
+  "${pkgname}-${pkgver}-SF-Georgian.dmg"
+  "${pkgname}-${pkgver}-SF-Hebrew.dmg"
+  "${pkgname}-${pkgver}-NY.dmg"
+)
+# Local files are pinned; Apple may replace the public font DMGs at their stable URLs.
+sha256sums=(
+  '49e8edb7f095e0f7689e5f72a468ad79da809ff96dd99c118d8e947f44351f79'
+  'cca08fb1fa3b9097ad7d810c7533162b0673b563c60ae27fe3800a0b22c37999'
+  'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
+)
 
 build() {
-  python "$srcdir/build_fonts.py" build "$srcdir"
+  python -B "$srcdir/build_fonts.py" build "$srcdir"
 }
 
 package() {
   local install_root="$pkgdir/usr/share/fonts/macos-sequoia"
   install -d "$install_root" "$pkgdir/usr/share/doc/$pkgname" "$pkgdir/usr/share/licenses/$pkgname"
   cp -a "$srcdir/stage/." "$install_root/"
-  python "$srcdir/build_fonts.py" fontconfig "$install_root" \
+  python -B "$srcdir/build_fonts.py" fontconfig "$install_root" \
     "$pkgdir/etc/fonts/conf.d/90-macos-sequoia-internal.conf" "$srcdir/font7-dedup.tsv"
   cp -a "$srcdir/apple-font-licenses/." "$pkgdir/usr/share/licenses/$pkgname/"
   install -m 0644 "$srcdir/metadata/installed-downloadable-fonts.txt" "$srcdir/metadata/document-fonts.txt" \
