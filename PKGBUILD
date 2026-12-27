@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=liney-bin
-pkgver=1.3.34
+pkgver=1.3.35
 pkgrel=1
 pkgdesc='Unofficial LINE desktop client for Linux, packaged from the upstream Liney release'
 arch=('x86_64')
@@ -22,7 +22,7 @@ _deb="Liney-${pkgver}-amd64.deb"
 _license="Liney-${pkgver}-LICENSE"
 source=("$url/releases/download/v$pkgver/$_deb"
         "$_license::https://raw.githubusercontent.com/Cytech-Team/Liney/v$pkgver/LICENSE")
-sha256sums=('3dff9d79e5747964642110ee1de8cf69f49bb63166cab83ad908556959f81e01' 'b5097c45019b7a75b1f95772aef9a58445ff0e0882f49bec19b17ebfc6fbb103')
+sha256sums=('b47ed44ed5181bfe91503123f3464b2f514035fcbf3a4a2930ff341e3f2b33c2' 'b5097c45019b7a75b1f95772aef9a58445ff0e0882f49bec19b17ebfc6fbb103')
 noextract=("$_deb")
 
 package() {
