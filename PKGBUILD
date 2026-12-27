@@ -1,7 +1,7 @@
 # Maintainer: Tom Davenport <tom at tomdavenport dot co dot uk>
 
 pkgname=create-egregore
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc='Set up Egregore shared cognition workspaces for Claude Code or Codex'
 arch=('any')
@@ -19,7 +19,7 @@ source=(
   'LICENSE'
 )
 sha256sums=(
-  '11b8c1d4bba1bc29a463f1340418bdeba370d906146e1d83eed3bd70c638455f'
+  '38aae3987b4664936171dfe88ce11867120c43fb0ed0da6aed8426540e8434ab'
   '209c1cd2733a2bc403232f439e185db49ff94b516190cd7b17c5a3d2c256dd80'
 )
 
