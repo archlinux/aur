@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=RustyCrew
+GenericName=Coding agents
+Comment=Run a crew of coding agents
+Exec=rustycrew-desktop
+Icon=io.github.turoyt.RustyCrew
+Terminal=false
+Categories=Development;
+Keywords=agent;code;terminal;git;
+StartupNotify=true
+StartupWMClass=io.github.turoyt.RustyCrew
