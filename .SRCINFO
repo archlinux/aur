@@ -24,6 +24,6 @@ pkgbase = kerminal
 	conflicts = kerminal-bin
 	options = !lto
 	source = kerminal-3.2.5.tar.gz::https://github.com/klpod221/kerminal/archive/refs/tags/v3.2.5.tar.gz
-	sha256sums = 79ff70490f0cc810dd2707329e3972bc267928644c4f741e48895f746e3ee957
+	sha256sums = faa9ccd43a366830d9501474cc894638952fc69ac1fb47f4fb11cd2dc3c245a0
 
 pkgname = kerminal

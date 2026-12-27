@@ -14,7 +14,7 @@ provides=('kerminal')
 conflicts=('kerminal-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('79ff70490f0cc810dd2707329e3972bc267928644c4f741e48895f746e3ee957')
+sha256sums=('faa9ccd43a366830d9501474cc894638952fc69ac1fb47f4fb11cd2dc3c245a0')
 
 prepare() {
     cd "kerminal-$pkgver"
