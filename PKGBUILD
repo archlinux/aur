@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=hyperframes
-pkgver=0.10.74
+pkgver=0.10.77
 pkgrel=1
 pkgdesc="Render HTML, CSS and JavaScript to video with a local CLI and agent skills"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz"
         "${pkgname}-agent-plugin-${pkgver}.zip::${url}/releases/download/v${pkgver}/${pkgname}-agent-plugin.zip"
         'system-packages.patch')
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('2f84637ca9235ab6dc3e103e09e3ff985a16d8c2d7bb6d6c6bf56dac8d483928'
-            'eb225cc8bdbc6404765c9073c012948154690663c1660408672af329e1871267'
+sha256sums=('e8de58401551272215ca110b27b5759f5c9adf9f504183e12e876b8b43014c94'
+            '416a221a02f372bd6a58090f22307cded7dce74d81922ae59480a70a5203f2dc'
             '0b060ab9a993a6532c5eae105e1ae1600293c3e75534f8b7f7b62fa1bd1c15a6')
 
 package() {
