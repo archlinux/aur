@@ -1,20 +1,18 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=haveibeenpwned-downloader
 pkgname=$_name-git
-pkgver=r62.6b5eec3
+pkgver=r80.9939f08
 pkgrel=1
 pkgdesc="A tool to download all Pwned Passwords hash ranges and save them offline"
 arch=(x86_64)
 url=https://github.com/HaveIBeenPwned/PwnedPasswordsDownloader
 license=(BSD-3-Clause)
-_dotnet_version=8.0
 depends=(
-    dotnet-runtime-$_dotnet_version
-    gcc-libs
+    dotnet-runtime
     glibc
 )
 makedepends=(
-    dotnet-sdk-$_dotnet_version
+    dotnet-sdk
     git
 )
 source=($_name::git+https://github.com/HaveIBeenPwned/PwnedPasswordsDownloader.git)
@@ -43,7 +41,7 @@ build() {
     export DOTNET_CLI_TELEMETRY_OPTOUT=true
     dotnet publish \
         --no-restore \
-        --framework net$_dotnet_version \
+        --framework net11.0 \
         --runtime linux-x64 \
         --no-self-contained \
         --configuration release \
