@@ -1,19 +1,21 @@
 pkgbase = thorium
 	pkgdesc = A highly scalable, distributed malware analysis and data generation framework
 	pkgver = 1.8.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cisagov.github.io/thorium/
 	arch = x86_64
 	license = LicenseRef-custom
 	makedepends = cargo-nightly
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = openssl
 	depends = xz
 	depends = zlib
 	options = !lto
 	source = thorium::git+https://github.com/cisagov/thorium.git#tag=1.8.1
+	source = swagger-ui-5.17.14.zip::https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14.zip
 	b2sums = 71842e8efa776304512f4e9fe6cc2264eaff45e9b34c0017022e4f0fab4b7ab284a14589ab046a56595b671dcdd718cd81869e875ae08cbc3541ab21f03f5567
+	b2sums = a7ae0b0a89676ab5fd2f945ec0a1b888a43e23e4093cadb4e7c825826a7424c90ce8eaa70ba0a67e3fb95dc2aa5e81668a4d4e25943370cc939dfe8ede730b03
 
 pkgname = thorium
