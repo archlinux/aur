@@ -1,7 +1,7 @@
 # Maintainer: DawnMagnet <DawnMagnet@users.noreply.github.com>
 pkgname=memprocfs
-pkgver=5.19.7
-pkgrel=20261219
+pkgver=5.19.8
+pkgrel=20261226
 pkgdesc="MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system."
 arch=('x86_64' 'aarch64')
 url="https://github.com/ufrisk/MemProcFS"
@@ -21,10 +21,10 @@ options=('!strip')
 # and 5.16.14-20260211 > 5.16-9.20260104. A newer build number bumps pkgver.
 # A rebuilt asset of the same build number bumps pkgrel via the date.
 # The release tag (v5.16, v5.19, ...) stays in the download URL path.
-source_x86_64=("https://github.com/ufrisk/MemProcFS/releases/download/v5.19/MemProcFS_files_and_binaries_v5.19.7-linux_x64-20261219.tar.gz")
-source_aarch64=("https://github.com/ufrisk/MemProcFS/releases/download/v5.19/MemProcFS_files_and_binaries_v5.19.7-linux_aarch64-20261219.tar.gz")
-sha256sums_x86_64=('4e1c45fd0fe84d445c548849f15bedc947dd39c70c788fd0c7bd28edfd283571')
-sha256sums_aarch64=('92dd54e006c91d695e7898c0c5e82bfe7016a0fd5dc3f9bf82f1da599a49ba44')
+source_x86_64=("https://github.com/ufrisk/MemProcFS/releases/download/v5.19/MemProcFS_files_and_binaries_v5.19.8-linux_x64-20261226.tar.gz")
+source_aarch64=("https://github.com/ufrisk/MemProcFS/releases/download/v5.19/MemProcFS_files_and_binaries_v5.19.8-linux_aarch64-20261226.tar.gz")
+sha256sums_x86_64=('6456c4f5bfce391ef26a70228c86a31f7c4892cedf12ed60f8cff873e423c6b4')
+sha256sums_aarch64=('0cdacb989896376cd144155bef24b59aa86a55d30c1b2ee9bccfcf6931d953b0')
 
 package() {
     cd "$srcdir"
