@@ -2,7 +2,7 @@
 # Maintainer: alcxyz <alcxyz@users.noreply.github.com>
 
 pkgname='canopy-bin'
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Terminal UI for tracking tasks across work management backends'
 url='https://github.com/alcxyz/canopy'
@@ -13,10 +13,10 @@ conflicts=('canopy')
 optdepends=('azure-cli: Azure DevOps sign-in' 'xdg-utils: open items in the browser' 'wl-clipboard: copy to the clipboard on Wayland' 'xclip: copy to the clipboard on X11' 'xsel: copy to the clipboard on X11')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v${pkgver}/canopy_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8aeb359cfd079e18a23c3fcc3504298d863b4c04c688eb40c4af485e370c5d01')
+sha256sums_aarch64=('4bdd9ac8e0b12adcea2f5be7674e36bbd3bf2213f0d7f711e9f8dace5221cb63')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v${pkgver}/canopy_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('35c7586be18c262840052d759aa00dbab7dac816270dd4f0a6065ebc4c2cac46')
+sha256sums_x86_64=('392c87b80079ef92119f4e153eaec49ff3f5b6d32f29b060a369727a96e2617e')
 
 package() {
   install -Dm755 "./canopy" "${pkgdir}/usr/bin/canopy"

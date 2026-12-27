@@ -1,6 +1,6 @@
 pkgbase = canopy-bin
 	pkgdesc = Terminal UI for tracking tasks across work management backends
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/alcxyz/canopy
 	license = MIT
@@ -12,10 +12,10 @@ pkgbase = canopy-bin
 	conflicts = canopy
 	provides = canopy
 	arch = aarch64
-	source_aarch64 = canopy-bin_0.3.0_aarch64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v0.3.0/canopy_0.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 8aeb359cfd079e18a23c3fcc3504298d863b4c04c688eb40c4af485e370c5d01
+	source_aarch64 = canopy-bin_0.4.0_aarch64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v0.4.0/canopy_0.4.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4bdd9ac8e0b12adcea2f5be7674e36bbd3bf2213f0d7f711e9f8dace5221cb63
 	arch = x86_64
-	source_x86_64 = canopy-bin_0.3.0_x86_64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v0.3.0/canopy_0.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 35c7586be18c262840052d759aa00dbab7dac816270dd4f0a6065ebc4c2cac46
+	source_x86_64 = canopy-bin_0.4.0_x86_64.tar.gz::https://github.com/alcxyz/canopy/releases/download/v0.4.0/canopy_0.4.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 392c87b80079ef92119f4e153eaec49ff3f5b6d32f29b060a369727a96e2617e
 	
 pkgname = canopy-bin
