@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A Rust-first framework for building programming languages and DSLs with declarative definitions, extensible behavior, and automatically generated tooling"
 
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ conflicts=("${pkgname%-bin}")
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('644fe042154f3fb75a25befcb57319270b86f34cbd6ff4d1fbcbb14dcd9640eb')
+sha256sums_x86_64=('197a51cb5ead35aca0b6497591db15b1eabfc7b7aa4ea57b8d1bfe1c92c21b47')
 
 
 case ${CARCH} in

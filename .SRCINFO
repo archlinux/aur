@@ -1,6 +1,6 @@
 pkgbase = langmeld-bin
 	pkgdesc = A Rust-first framework for building programming languages and DSLs with declarative definitions, extensible behavior, and automatically generated tooling
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/Slyverr/langmeld
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = langmeld-bin
 	provides = langmeld
 	conflicts = langmeld
 	options = !strip
-	source_x86_64 = langmeld-x86_64-0.9.0.tgz::https://github.com/Slyverr/langmeld/releases/download/v0.9.0/langmeld-v0.9.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 644fe042154f3fb75a25befcb57319270b86f34cbd6ff4d1fbcbb14dcd9640eb
+	source_x86_64 = langmeld-x86_64-0.9.1.tgz::https://github.com/Slyverr/langmeld/releases/download/v0.9.1/langmeld-v0.9.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 197a51cb5ead35aca0b6497591db15b1eabfc7b7aa4ea57b8d1bfe1c92c21b47
 
 pkgname = langmeld-bin
