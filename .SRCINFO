@@ -1,17 +1,17 @@
 pkgbase = pencil-bin
 	pkgdesc = Sketching and GUI prototyping/wireframing tool
-	pkgver = 3.1.1
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = http://pencil.evolus.vn/
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
 	depends = alsa-lib
 	depends = gtk3
 	depends = nss
 	provides = pencil
 	conflicts = pencil
 	replaces = evolus-pencil-bin
-	source = https://pencil.evolus.vn/dl/V3.1.1.ga/Pencil_3.1.1.ga_amd64.deb
-	sha256sums = b05492667f78d3aa5f548618d35f52c3385d4e8844a8e4d885f69d2d85040c02
+	source = https://pencil.evolus.vn/dl/V4.1.0.ga/Pencil_4.1.0.ga_amd64.deb
+	sha256sums = b33389c299c7bcbc7684e6191a5346699dd19329071d5941c0b71d9b237044f9
 
 pkgname = pencil-bin
