@@ -1,5 +1,5 @@
 pkgname=tlp-ui-rs-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Desktop editor for TLP power management settings"
 url="https://github.com/kralonur/tlp-ui-rs"
@@ -12,7 +12,7 @@ conflicts=('tlp-ui-rs')
 options=('!debug' '!strip')
 
 source_x86_64=("$url/releases/download/v$pkgver/tlp-ui-rs-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d793f01dc0427d3cd22649b994565d8c94a226a1e8cc147d73ed6aeff777bdd1')
+sha256sums_x86_64=('65ff37c3985cafc76507c792c1ec70823056b808ec7ef4fb747a457245755098')
 
 package() {
   cd "$srcdir/tlp-ui-rs-v$pkgver-$CARCH-unknown-linux-gnu"

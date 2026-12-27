@@ -1,6 +1,6 @@
 pkgbase = tlp-ui-rs-bin
 	pkgdesc = Desktop editor for TLP power management settings
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/kralonur/tlp-ui-rs
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = tlp-ui-rs-bin
 	depends = libxkbcommon-x11
 	depends = vulkan-icd-loader
 	depends = wayland
-	provides = tlp-ui-rs=0.1.0
+	provides = tlp-ui-rs=0.2.0
 	conflicts = tlp-ui-rs
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/kralonur/tlp-ui-rs/releases/download/v0.1.0/tlp-ui-rs-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d793f01dc0427d3cd22649b994565d8c94a226a1e8cc147d73ed6aeff777bdd1
+	source_x86_64 = https://github.com/kralonur/tlp-ui-rs/releases/download/v0.2.0/tlp-ui-rs-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 65ff37c3985cafc76507c792c1ec70823056b808ec7ef4fb747a457245755098
 
 pkgname = tlp-ui-rs-bin
