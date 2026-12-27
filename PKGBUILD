@@ -6,7 +6,7 @@ _appname=${_gitname%-releases}
 pkgname=${_appname}-bin
 pkgdesc="A terminal built from the ground up to run coding agents and your own local agents"
 
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc' 'libsoup3' 'gtk3' 'gdk-pixbuf2' 'webkit2gtk-4.1' 'dbus
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname^}_${pkgver}_${_barch[0]}.deb")
-sha256sums_x86_64=('3a06cab8c94def9ebf9b2968b6343bd28db906026b333e8939043ee90b9e0998')
+sha256sums_x86_64=('a27264e26021630305b33e3432c285727459ba6d530aaedfabe8b435590c5388')
 
 
 package() {
