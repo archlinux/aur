@@ -1,7 +1,7 @@
 # Maintainer: colegeming <collegeming@outlook.com>
 
 pkgname=openchamber-arch-bin
-pkgver=2.12.0
+pkgver=2.12.1
 pkgrel=1
 pkgdesc='OpenChamber desktop application (official prebuilt Linux binary)'
 arch=('x86_64' 'aarch64')
@@ -29,15 +29,15 @@ conflicts=(
 # The payload is the upstream .deb; only the license text comes from the repo at
 # the release tag (see [extras.license] in metadata.toml).
 source_x86_64=(
-    "OpenChamber-${pkgver}-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-2.12.0-linux-amd64.deb"
-    "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.12.0/LICENSE"
+    "OpenChamber-${pkgver}-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-2.12.1-linux-amd64.deb"
+    "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.12.1/LICENSE"
 )
-sha256sums_x86_64=('f69fdbd949b9c8c688108133936e08f53e3b0ce6594f39b0c6fbd0a02065cfa8' '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
+sha256sums_x86_64=('8eed353f784d8965f3da110656c345ae34ef514ab2d5fcd2d8c347efce4e2463' '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
 source_aarch64=(
-    "OpenChamber-${pkgver}-linux-arm64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-2.12.0-linux-arm64.deb"
-    "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.12.0/LICENSE"
+    "OpenChamber-${pkgver}-linux-arm64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-2.12.1-linux-arm64.deb"
+    "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.12.1/LICENSE"
 )
-sha256sums_aarch64=('cf92ca7b3107cfe577a121a66e04c4d8b559c10105edecaca97a397340510930' '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
+sha256sums_aarch64=('41fb887c17a17f7c203c7964b8e086c4276c7c0084a496f599637a7ce65d8933' '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
 
 package() {
     local deb
