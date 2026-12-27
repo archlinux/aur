@@ -1,8 +1,8 @@
 # Maintainer: Ryan Petris <ryan@petris.net>
 
 pkgname=pacdb
-pkgver=1.1.1
-pkgrel=2
+pkgver=1.1.3
+pkgrel=1
 pkgdesc='Pacman Database to SQLite Converter'
 url='https://github.com/ryanpetris/pacdb'
 arch=('any')
@@ -21,7 +21,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/ryanpetris/${pkgname}/archive/v${pkgver}.tar.gz"
 )
 b2sums=(
-    'b7895d8f5e5920365fdb3709f21831ddfd45d13610a293dac1003dce095461f51a9bf0605e53f107693ea52be76ee552037ff719a49a8cb394a8dde99d88ac58'
+    '23a4ab5837b94ca834fdf8195997e2acdfad629d3cdbec256b1e0710089d521c774ae6b8fe9bd258b73b378ba6d782aa1124a6cb94be40f759ee979efd0051e0'
 )
 
 build() {

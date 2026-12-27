@@ -1,7 +1,7 @@
 pkgbase = pacdb
 	pkgdesc = Pacman Database to SQLite Converter
-	pkgver = 1.1.1
-	pkgrel = 2
+	pkgver = 1.1.3
+	pkgrel = 1
 	url = https://github.com/ryanpetris/pacdb
 	arch = any
 	license = GPL-3.0-only
@@ -11,7 +11,7 @@ pkgbase = pacdb
 	makedepends = python-wheel
 	depends = pacman
 	depends = python3
-	source = pacdb-1.1.1.tar.gz::https://github.com/ryanpetris/pacdb/archive/v1.1.1.tar.gz
-	b2sums = b7895d8f5e5920365fdb3709f21831ddfd45d13610a293dac1003dce095461f51a9bf0605e53f107693ea52be76ee552037ff719a49a8cb394a8dde99d88ac58
+	source = pacdb-1.1.3.tar.gz::https://github.com/ryanpetris/pacdb/archive/v1.1.3.tar.gz
+	b2sums = 23a4ab5837b94ca834fdf8195997e2acdfad629d3cdbec256b1e0710089d521c774ae6b8fe9bd258b73b378ba6d782aa1124a6cb94be40f759ee979efd0051e0
 
 pkgname = pacdb
