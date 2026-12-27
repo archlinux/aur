@@ -5,7 +5,7 @@ _pkgname=oyo
 _execname=oy
 
 pkgname=${_pkgname}
-pkgver=0.1.72
+pkgver=0.1.73
 pkgrel=1
 pkgdesc="A diff viewer that works two ways: step through changes or review a classic scrollable diff"
 
@@ -18,7 +18,7 @@ provides=("${_execname}")
 makedepends=('rust')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_pkgauthor}/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5ce616b8d6c409055afb6ee31574d580840e2f8a4af80b922326ab1171b7115b')
+sha256sums=('ce2a47a5fa438b2882dfd3854d1148b1b9418f96367dd69769bf79c3eaad1a2a')
 
 prepare() {
 	cd ${srcdir}/${pkgname}-${pkgver}/ || exit 1
