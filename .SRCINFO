@@ -1,14 +1,14 @@
 pkgbase = sdrtop
 	pkgdesc = Terminal monitor for SDR hardware
 	pkgver = 0.8.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/musithang/sdrtop
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = airspy: AirSpy support
 	optdepends = hackrf: HackRF support
 	optdepends = rtl-sdr: RTL-SDR support

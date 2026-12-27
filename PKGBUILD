@@ -2,12 +2,12 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=sdrtop
 pkgver=0.8.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal monitor for SDR hardware'
 arch=('x86_64' 'aarch64')
 url='https://github.com/musithang/sdrtop'
 license=('GPL-3.0')
-depends=('gcc-libs')
+depends=('libgcc')
 optdepends=(
     'airspy: AirSpy support'
     'hackrf: HackRF support'
