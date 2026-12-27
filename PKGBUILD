@@ -3,7 +3,7 @@
 
 pkgname=magic-context-dashboard-bin
 _pkgname=magic-context-dashboard
-pkgver=0.21.7
+pkgver=0.21.8
 pkgrel=1
 pkgdesc="Dashboard for Magic Context"
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=("${_pkgname}")
 options=('!strip')
 source=("${_pkgname}-${pkgver}.deb::https://github.com/cortexkit/magic-context/releases/download/dashboard-v${pkgver}/magic-context-dashboard-linux-x64.deb"
         "LICENSE::https://raw.githubusercontent.com/cortexkit/magic-context/dashboard-v${pkgver}/LICENSE")
-sha256sums=('4dab3c8ff105c07711af86ed9f1f2845de6a2106bcf1b7dee6991a5af61a8925'
+sha256sums=('4d851cc2739c8ebcb82fe490108a01df7592b0fb425dc8ccc8d51a4f103ca69d'
             '66d8947518a0b3efefa01a1615249f6e2d99b9308379628dafb0abcabc8b128a')
 noextract=("${_pkgname}-${pkgver}.deb")
 
