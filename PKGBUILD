@@ -6,7 +6,7 @@
 # Contributor: jebaum <jebaum at ucla dot edu>
 
 pkgname=fzf-git
-pkgver=v0.76.0.r35.g1ae21f2
+pkgver=v0.77.0.r4.gf344eab
 pkgrel=1
 epoch=2
 pkgdesc="Command-line fuzzy finder"
