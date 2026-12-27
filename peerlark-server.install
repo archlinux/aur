@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'EOF'
+==> To set the server up:
+    1. Make its secret (and keep a copy):
+         sudo sh -c 'umask 077; head -c 32 /dev/urandom | base64 > /etc/peerlark/server.secret'
+    2. Edit /etc/peerlark/server.env.
+    3. sudo systemctl enable --now peerlark-server
+    4. sudo peerlark-server login --name <you>
+       prints a link to the web interface, where you set the network up.
+EOF
+}
