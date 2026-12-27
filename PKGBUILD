@@ -1,13 +1,13 @@
-# Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
+# Maintainer: monsoon235 <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-vulkan-bin
 pkgver=b13732
-pkgrel=1
+pkgrel=2
 pkgdesc='llama.cpp upstream prebuilt binaries with the Vulkan backend'
 arch=('x86_64')
 url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 # Vulkan loader is the system interface; users provide a Vulkan ICD for their GPU.
-depends=('glibc' 'gcc-libs' 'openssl-3' 'vulkan-icd-loader')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'openssl-3' 'vulkan-icd-loader')
 # Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
 # its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
 # its libraries private under /usr/lib/llama.cpp-*.
@@ -30,7 +30,7 @@ package() {
     cp -a "$upstream/." "$pkgdir/usr/lib/llama.cpp-vulkan/"
     install -Dm644 "$upstream/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     rm "$pkgdir/usr/lib/llama.cpp-vulkan/LICENSE"
-    for executable in "$upstream"/llama-*; do
+    for executable in "$upstream"/llama "$upstream"/llama-* "$upstream"/ggml-rpc-server; do
         [[ -f "$executable" && -x "$executable" && "$executable" != *.so* ]] || continue
         ln -s "../lib/llama.cpp-vulkan/${executable##*/}" "$pkgdir/usr/bin/${executable##*/}"
     done

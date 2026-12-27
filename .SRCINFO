@@ -1,12 +1,14 @@
 pkgbase = llama.cpp-vulkan-bin
 	pkgdesc = llama.cpp upstream prebuilt binaries with the Vulkan backend
 	pkgver = b13732
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
 	depends = openssl-3
 	depends = vulkan-icd-loader
 	provides = llama.cpp
