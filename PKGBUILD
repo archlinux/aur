@@ -1,7 +1,7 @@
 # Maintainer: cinderflaer <https://github.com/cinderflaer>
 
 pkgname=fireblood-bin
-pkgver=0.1.8
+pkgver=0.1.9
 _gecko_ver=6.7.5
 pkgrel=1
 pkgdesc="Low-RAM Gecko/Fission browser runtime, drop-in allocator, smart cache, and Code-Mode MCP in Pure Blood"
@@ -33,7 +33,7 @@ source=(
   "LICENSE"
 )
 sha256sums=(
-  'd56c74fdddb8d8c144c1edbd402f714a89dd15fc11d5e715394590b87e62f3e1'
+  'fbdd3c74a578b512b0b7be10363702efe1336653bb16fefafc75e6da652949c5'
   '9f8329ef1f94b60f291281f9da8f35a0ee9d5872c3a1fef9dba7629eca24a0b1'
   'a03e71b1404fe09f89121288083325754432e8087d8278dad41c0bcec953c4bd'
   '6d7eecc2bcf415a81b98c0e7fa26877b4e4d6cfe2b1d575591126ad990a35f5f'
@@ -43,12 +43,13 @@ package() {
   local fb_dir="$srcdir/fireblood-$pkgver"
   local rt_dir="$pkgdir/usr/lib/fireblood/runtime"
 
-  # Install Pure-Blood binaries (fireblood embeds libbloodalloc.so, theme, and fireblood-user.js)
   install -Dm755 "$fb_dir/fireblood" "$pkgdir/usr/bin/fireblood"
   ln -s fireblood "$pkgdir/usr/bin/fireblood-d"
   install -Dm755 "$fb_dir/fireblood-mcp" "$pkgdir/usr/bin/fireblood-mcp"
+  if [[ -f "$fb_dir/fireblood-tool" ]]; then
+    install -Dm755 "$fb_dir/fireblood-tool" "$pkgdir/usr/bin/fireblood-tool"
+  fi
 
-  # Install Gecko runtime under /usr/lib/fireblood/runtime
   install -dm755 "$rt_dir"
   cp -a "$srcdir/waterfox/." "$rt_dir/"
 
@@ -68,6 +69,8 @@ pref("privacy.exposeContentTitleInWindow", false);
 pref("privacy.exposeContentTitleInWindow.pbm", false);
 pref("toolkit.tabbox.switchByScrolling", true);
 pref("mousewheel.with_alt.action", 0);
+pref("mousewheel.with_meta.action", 0);
+pref("mousewheel.with_win.action", 0);
 pref("ui.key.menuAccessKeyFocuses", false);
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.startup.upgradeDialog.enabled", false);
