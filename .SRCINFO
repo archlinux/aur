@@ -1,0 +1,16 @@
+pkgbase = gibdns-luadns
+	pkgdesc = gibdns provider for LuaDNS
+	pkgver = 0.4.0
+	pkgrel = 2
+	url = https://gitfield.org/gibdns/gibdns-luadns
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	depends = glibc
+	depends = ca-certificates
+	options = !debug
+	source = gibdns-luadns-0.4.0.tar.gz::https://gitfield.org/api/v1/repos/gibdns/gibdns-luadns/archive/v0.4.0.tar.gz
+	b2sums = 13e328acf3ab3f3825cc130872ff1711dab7f56e29d1d21978eefa06278a44416a56bab4c8728c862e1fc12f824baa1cfc00edc53c963d14fe696b47b4150496
+
+pkgname = gibdns-luadns
