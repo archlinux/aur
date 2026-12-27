@@ -4,7 +4,7 @@
 
 pkgname=minecraft-launcher
 pkgver=2.1.3
-pkgrel=4
+pkgrel=5
 epoch=1
 pkgdesc="Official Minecraft Launcher"
 arch=('x86_64')
