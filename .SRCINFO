@@ -1,6 +1,6 @@
 pkgbase = ytm-rs-bin
 	pkgdesc = Aeri, a native YouTube Music client
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/grapedjuice/ytm-rs
@@ -22,13 +22,13 @@ pkgbase = ytm-rs-bin
 	depends = libxkbcommon-x11
 	depends = webkit2gtk-4.1
 	optdepends = libpulse: song recognition via parec
-	provides = ytm-rs=1:0.5.0
-	provides = aeri-bin=1:0.5.0
+	provides = ytm-rs=1:0.5.1
+	provides = aeri-bin=1:0.5.1
 	conflicts = ytm-rs
-	noextract = ytm-rs-0.5.0-1-x86_64.pkg.tar.zst
+	noextract = ytm-rs-0.5.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-0.5.0-1-x86_64.pkg.tar.zst
-	sha256sums = d2b0f7ac4c3d938c49befa5f07beaedd56b37fdf6552abce725fa6e06438a69e
+	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.1/ytm-rs-0.5.1-1-x86_64.pkg.tar.zst
+	sha256sums = dae561c2beaad4db333fed7fd6ac9f0831bdac9608c9e8d75ae2e0392a7b8070
 
 pkgname = ytm-rs-bin

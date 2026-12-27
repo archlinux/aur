@@ -1,7 +1,7 @@
 # Maintainer: Niyoko Yuliawan (niyoko on the AUR)
 
 pkgname=ytm-rs-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 # Upstream returned to its 0.x version series after v2.0.2.
 epoch=1
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 _archive="ytm-rs-$pkgver-1-${arch[0]}.pkg.tar.zst"
 source=("$url/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('d2b0f7ac4c3d938c49befa5f07beaedd56b37fdf6552abce725fa6e06438a69e')
+sha256sums=('dae561c2beaad4db333fed7fd6ac9f0831bdac9608c9e8d75ae2e0392a7b8070')
 
 package() {
   # Copy the payload without the upstream pacman metadata.
