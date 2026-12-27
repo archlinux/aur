@@ -1,6 +1,6 @@
 pkgbase = qhotkey-git
 	pkgdesc = Library for creating global shortcut/hotkey for desktop Qt6 applications (git version)
-	pkgver = 1.5.0.r11.g6c0e984
+	pkgver = 1.5.0.r13.g4e3a244
 	pkgrel = 1
 	url = https://github.com/Skycoder42/QHotkey/
 	arch = x86_64
@@ -15,8 +15,9 @@ pkgbase = qhotkey-git
 	sha256sums = SKIP
 
 pkgname = qhotkey-qt6-git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libx11
 	depends = qt6-base
 	provides = qhotkey-qt6
@@ -24,8 +25,9 @@ pkgname = qhotkey-qt6-git
 
 pkgname = qhotkey-qt5-git
 	pkgdesc = Library for creating global shortcut/hotkey for desktop Qt5 applications (git version)
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libx11
 	depends = qt5-base
 	depends = qt5-x11extras

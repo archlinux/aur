@@ -1,8 +1,10 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgbase=qhotkey-git
-pkgname=('qhotkey-qt6-git' 'qhotkey-qt5-git')
-pkgver=1.5.0.r11.g6c0e984
+pkgname=(
+    'qhotkey-qt6-git'
+    'qhotkey-qt5-git')
+pkgver=1.5.0.r13.g4e3a244
 pkgrel=1
 pkgdesc='Library for creating global shortcut/hotkey for desktop Qt6 applications (git version)'
 arch=('x86_64')
@@ -28,7 +30,7 @@ build() {
         '-DCMAKE_BUILD_TYPE:STRING=None'
         '-DCMAKE_INSTALL_PREFIX:PATH=/usr'
         '-DBUILD_SHARED_LIBS:BOOL=ON'
-        '-Wno-dev')
+        '-Wno-author')
     
     cmake -B build-qt6 -S QHotkey \
         -DCMAKE_INSTALL_INCLUDEDIR:PATH='include/qhotkey-qt6' \
@@ -40,14 +42,16 @@ build() {
     cmake -B build-qt5 -S QHotkey \
         -DCMAKE_INSTALL_INCLUDEDIR:PATH='include/qhotkey-qt5' \
         -DCMAKE_INSTALL_LIBDIR:PATH='lib/qhotkey-qt5' \
+        -DQT_DEFAULT_MAJOR_VERSION:STRING='5' \
         "${_common_opts[@]}"
     cmake --build build-qt5
 }
 
 package_qhotkey-qt6-git() {
     depends=(
-        'gcc-libs'
         'glibc'
+        'libgcc'
+        'libstdc++'
         'libx11'
         'qt6-base')
     provides=('qhotkey-qt6')
@@ -59,7 +63,7 @@ package_qhotkey-qt6-git() {
     # create symlinks on the default paths, for the Qt6 library to be the default one
     
     install -d -m755 "${pkgdir}/usr/lib/cmake"
-    ln -s ../qhotkey-qt6/cmake/QHotkey "${pkgdir}/usr/lib/cmake/QHotkey"
+    ln -sr "${pkgdir}/usr/lib/qhotkey-qt6/cmake/QHotkey" "${pkgdir}/usr/lib/cmake/QHotkey"
     
     local _file
     while read -r -d '' _file
@@ -76,8 +80,9 @@ package_qhotkey-qt6-git() {
 package_qhotkey-qt5-git() {
     pkgdesc="$(sed '/Qt6/s/6/5/' <<< "$pkgdesc")"
     depends=(
-        'gcc-libs'
         'glibc'
+        'libgcc'
+        'libstdc++'
         'libx11'
         'qt5-base'
         'qt5-x11extras')
