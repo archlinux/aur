@@ -10,9 +10,10 @@ pkgdesc="Official Minecraft Launcher"
 arch=('x86_64')
 url="https://mojang.com/"
 license=('custom')
-depends=('gtk3' 'libgcc' 'libstdc++' 'zlib' 'libgpg-error')
+depends=('gtk3' 'libgcc' 'libstdc++' 'zlib' 'libgpg-error' 'nss' 'alsa-lib')
 optdepends=('flite: narrator support'
-            'org.freedesktop.secrets: persistent login support'
+            'libsecret: persistent login support (together with an org.freedesktop.secrets provider)'
+            'org.freedesktop.secrets: persistent login support (together with libsecret)'
             'orca: screen reader support')
 conflicts=('minecraft-launcher-beta')
 provides=('minecraft-launcher-beta')
