@@ -1,6 +1,6 @@
 pkgbase = ming-cli-bin
 	pkgdesc = Command-line client and daemon for MingHub
-	pkgver = 0.1.42
+	pkgver = 0.1.46
 	pkgrel = 1
 	url = https://ca-x.github.io/minghub-web/
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = ming-cli-bin
 	conflicts = ming-cli-git
 	options = !strip
 	options = !debug
-	source_x86_64 = ming-cli-bin-0.1.42-x86_64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.42/ming-cli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 56bd03115636b3ed1d889d0a91fe512049e731c438afb212943867b75daec4fe
-	source_aarch64 = ming-cli-bin-0.1.42-aarch64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.42/ming-cli-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 653e0cf44a9de544ca1d6358598a061400966d1a5109db549e4686974bb1b857
+	source_x86_64 = ming-cli-bin-0.1.46-x86_64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.46/ming-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 524620cebd8d164bd0482d92655ae2fa4bdf6a37be0ebfb476170d9ec68a81e1
+	source_aarch64 = ming-cli-bin-0.1.46-aarch64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.46/ming-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 59a5816a3c8d6ebea660f346d7db21b35d70017fb9001edf47c5f29e505c939f
 
 pkgname = ming-cli-bin
