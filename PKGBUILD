@@ -1,6 +1,6 @@
 # Maintainer: Evandro Begati <evandroalb at gmail dot com>
 pkgname=ultrarig-installer-blackbox-bin
-pkgver=14.1
+pkgver=15
 pkgrel=1
 pkgdesc="Unofficial package of the UltraRig firmware installer for the Black Box (beta). Support: https://github.com/manuaguirre9/ultrarig"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 _tag="alpha${pkgver}-blackbox"
 _file="UltraRig-alpha${pkgver}-blackbox-linux-x64.tar.gz"
 source=("https://github.com/manuaguirre9/ultrarig/releases/download/${_tag}/${_file}")
-sha256sums=('df6f77a1acf84c53be64c060deb1a27ae015988d2197c723c34a6f4c020060cb')
+sha256sums=('cbaa7b41d765ebadfcd19e6d0edecab071694ff135a8cbcf2b602e72f3781702')
 
 package() {
   local _dir=/opt/ultrarig-installer-blackbox
