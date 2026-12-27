@@ -2,7 +2,7 @@
 
 pkgname=halley-git
 _pkgname=halley
-pkgver=r2162.6926f91
+pkgver=r2196.27005ea
 pkgrel=1
 pkgdesc="Spatial Wayland compositor built around infinite workspace navigation"
 arch=('x86_64')
@@ -85,6 +85,16 @@ package() {
     install -Dm644 "packaging/systemd-user/$portal.service.d/halley-session.conf" \
       "$pkgdir/usr/lib/systemd/user/$portal.service.d/halley-session.conf"
   done
+
+  for shell in bash zsh fish; do
+    target/release/halleyctl completions "$shell" > "halleyctl.$shell"
+  done
+  install -Dm644 halleyctl.bash \
+    "$pkgdir/usr/share/bash-completion/completions/halleyctl"
+  install -Dm644 halleyctl.zsh \
+    "$pkgdir/usr/share/zsh/site-functions/_halleyctl"
+  install -Dm644 halleyctl.fish \
+    "$pkgdir/usr/share/fish/vendor_completions.d/halleyctl.fish"
 
   install -Dm644 "LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
