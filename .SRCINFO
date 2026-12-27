@@ -1,17 +1,18 @@
 pkgbase = min-ed-launcher
 	pkgdesc = Minimal Elite Dangerous Launcher
 	pkgver = 0.14.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rfvgyhn/min-ed-launcher
 	install = min-ed-launcher.install
 	arch = x86_64
 	license = MIT
 	checkdepends = desktop-file-utils
 	makedepends = dotnet-sdk-10.0-bin>=10.0.13.sdk402
+	makedepends = git
 	depends = hicolor-icon-theme
 	depends = libstdc++
 	options = !strip
-	source = https://github.com/rfvgyhn/min-ed-launcher/archive/refs/tags/v0.14.0.tar.gz
-	sha256sums = 3d235419414a9a70a3a728aef8663241d72ba898c0b9c17dceabfda390a911a3
+	source = min-ed-launcher::git+https://github.com/rfvgyhn/min-ed-launcher.git#tag=v0.14.0
+	sha256sums = 1b9deab61189deee4cf2e08949000872e2113726a99b2422b47149c5228af5ed
 
 pkgname = min-ed-launcher
