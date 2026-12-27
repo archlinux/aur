@@ -1,6 +1,6 @@
 pkgbase = concat
 	pkgdesc = Free and open-source CapCut replacement, a video editor with a Rust engine
-	pkgver = 0.2.14
+	pkgver = 0.2.15
 	pkgrel = 1
 	url = https://github.com/jub0t/Concat
 	arch = x86_64
@@ -30,9 +30,9 @@ pkgbase = concat
 	noextract = skia-binaries-30669978c3f39a73e8a7-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-vulkan.tar.gz
 	options = !debug
 	options = !lto
-	source = concat-0.2.14.tar.gz::https://github.com/jub0t/Concat/archive/refs/tags/v0.2.14.tar.gz
+	source = concat-0.2.15.tar.gz::https://github.com/jub0t/Concat/archive/refs/tags/v0.2.15.tar.gz
 	source = https://github.com/rust-skia/skia-binaries/releases/download/0.157.0/skia-binaries-30669978c3f39a73e8a7-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-vulkan.tar.gz
-	sha256sums = 325117595a6d93fb6d2a23ae674beacf90f97abdb7bfcb7029f95fdaeead5bc0
+	sha256sums = 30c7ffc0a5ae97ee25940b2b3ed50e0a11a31308fb735b296734cd7ece3acf10
 	sha256sums = 6e3dbc01dd725d31598513f24a3eb4cdd161eaf7530d355839f4447f01f94fbc
 
 pkgname = concat

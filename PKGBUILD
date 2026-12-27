@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=concat
-pkgver=0.2.14
+pkgver=0.2.15
 pkgrel=1
 pkgdesc="Free and open-source CapCut replacement, a video editor with a Rust engine"
 arch=('x86_64')
@@ -34,7 +34,7 @@ options=('!debug' '!lto')
 # Only tags that start with a version are packaged, and pkgver drops their
 # hyphens (v0.2.2-alpha.1 -> 0.2.2alpha.1), which pacman sorts older than a
 # later plain 0.2.2, so no epoch is needed. See pkg.sh.
-_tag="v0.2.14"
+_tag="v0.2.15"
 # skia-bindings, behind Slint's Skia renderer, does not build Skia: it
 # downloads prebuilt Skia libraries from its own release page unless it is
 # handed them. Handing them over keeps that binary under makepkg's checksums
@@ -46,7 +46,7 @@ _skia_key="30669978c3f39a73e8a7-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-p
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/jub0t/Concat/archive/refs/tags/${_tag}.tar.gz"
         "https://github.com/rust-skia/skia-binaries/releases/download/${_skia}/skia-binaries-${_skia_key}.tar.gz")
 noextract=("skia-binaries-${_skia_key}.tar.gz")
-sha256sums=('325117595a6d93fb6d2a23ae674beacf90f97abdb7bfcb7029f95fdaeead5bc0' '6e3dbc01dd725d31598513f24a3eb4cdd161eaf7530d355839f4447f01f94fbc')
+sha256sums=('30c7ffc0a5ae97ee25940b2b3ed50e0a11a31308fb735b296734cd7ece3acf10' '6e3dbc01dd725d31598513f24a3eb4cdd161eaf7530d355839f4447f01f94fbc')
 
 # GitHub names the tarball's top folder after the repository, so it carries
 # upstream's capitalisation: "Concat" since the repository was renamed after
