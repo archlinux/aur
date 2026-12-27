@@ -1,5 +1,7 @@
 /*.pkg.tar.zst
 /*.deb
+/*.zip
+/*.tar.gz
 /data.tar.xz
 /control.tar.xz
 /pkg
