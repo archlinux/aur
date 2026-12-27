@@ -10,7 +10,7 @@ depends=('gtk3')
 provides=('substitcher')
 conflicts=('substitcher')
 source=("https://github.com/mrfragger/substitcher/releases/download/v${pkgver}/substitcher-x64.AppImage")
-sha256sums=('2976f17ee4cd61b75750a989170e3e2da13edba75a684735c4a7a35b5b70789d')
+sha256sums=('6c573f71c23cfe444c71a77a182289e0d36c8db0a3bf1c958930f8d48ae05fec')
 
 package() {
     install -Dm755 "$srcdir/substitcher-x64.AppImage" "$pkgdir/opt/substitcher/substitcher.AppImage"
