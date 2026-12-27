@@ -3,33 +3,39 @@
 
 pkgname=nectarlink-bin
 pkgver=0.1.7
-pkgrel=3
+pkgrel=4
 pkgdesc="Your Android phone and your PC, working as one"
 url="https://nectarlink.org"
 arch=('x86_64' 'aarch64')
 # GPL-3.0-or-later with the upstream app-store exception; core libraries are MPL-2.0
 license=('GPL-3.0-or-later' 'MPL-2.0')
-depends=('gtk3' 'nss' 'alsa-lib' 'hicolor-icon-theme'
-         'libxcb' 'xcb-util' 'xcb-util-cursor' 'xcb-util-image'
-         'xcb-util-keysyms' 'xcb-util-renderutil' 'xcb-util-wm'
-         'libxkbcommon-x11')
+depends=(
+    'alsa-lib'
+    'hicolor-icon-theme'
+    'libxcb'
+    'libxkbcommon-x11'
+    'xcb-util'
+    'xcb-util-cursor'
+    'xcb-util-image'
+    'xcb-util-keysyms'
+    'xcb-util-renderutil'
+    'xcb-util-wm'
+)
 optdepends=(
-    'v4l2loopback-dkms: phone as webcam'
+    'android-tools: Elevated mode over USB via adb'
+    'ffmpeg: hardware-accelerated screen sharing and video decoding'
     'pipewire-pulse: phone as microphone and audio'
+    'v4l2loopback-dkms: phone as webcam'
 )
 provides=("nectarlink=${pkgver}")
 conflicts=('nectarlink' 'nectarlink-git')
 options=('!strip' '!debug')
-install=nectarlink-bin.install
+install="${pkgname}.install"
 
-source=(
-    'nectarlink-desktop.sh'
-    'nectarlink-bin.install'
-)
+source=('nectarlink-desktop.sh')
 source_x86_64=("nectarlink-v${pkgver}-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("nectarlink-v${pkgver}-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-aarch64.tar.gz")
-sha256sums=('ca0ded7bd6fa4a6ae85c62d21954a77cd48ff6522f1b89bfaf6e14704d2536f6'
-            '7a29c11637416a51f148c110a3b2a0da900465d66935b59b727517f53f6a0d72')
+sha256sums=('e4539c9debf380ddac6a194a61c68c3b145852bcc222bec4431d8b6449059b18')
 sha256sums_x86_64=('1a965ced7421efe2783a6ee17b95fb293d8e375b558902b1f26fa9f3bf5f79fc')
 sha256sums_aarch64=('d4b0b087fbfaa1addb2f798a0172483c39009ce0715fa2388bf37db2564886ae')
 
@@ -50,8 +56,6 @@ package() {
         "${_srcdir}"/libnectarlink-video-ffmpeg*.so
     install -Dm0644 -t \
         "${_appdir}" \
-        "${_srcdir}/LICENSE" \
-        "${_srcdir}/THIRD-PARTY-NOTICES.txt" \
         "${_srcdir}/VERSION" \
         "${_srcdir}/qt.conf" \
         "${_srcdir}"/nectarlink_*.qm
