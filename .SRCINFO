@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-rocm-stable-bin
 	pkgdesc = llama.cpp official stable release prebuilt binaries with the ROCm backend
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = llama.cpp-rocm-stable-bin
 	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = llama.cpp-rocm-stable-bin-1.1.1.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-rocm-10.0-x64.tar.gz
-	sha256sums = 5ceb725790715a57e3dce0f4098bb46e8794fcc7cebb1d8af828d033d6a5f911
+	source = llama.cpp-rocm-stable-bin-1.2.0.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-rocm-10.0-x64.tar.gz
+	sha256sums = 3f1557a2e9a5c19f4eebb2d43a8b5a3a98c82a89083e9e0b2ea7134480437ad0
 
 pkgname = llama.cpp-rocm-stable-bin

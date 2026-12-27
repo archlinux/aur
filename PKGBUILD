@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-rocm-stable-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the ROCm backend'
 arch=('x86_64')
@@ -16,10 +16,10 @@ conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12977
+_build=b13368
 _rocmver=10.0
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-rocm-${_rocmver}-x64.tar.gz")
-sha256sums=('5ceb725790715a57e3dce0f4098bb46e8794fcc7cebb1d8af828d033d6a5f911')
+sha256sums=('3f1557a2e9a5c19f4eebb2d43a8b5a3a98c82a89083e9e0b2ea7134480437ad0')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable
