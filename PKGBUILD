@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=stroma
-_tag=v0.1.0-beta.27
-pkgver=0.1.0beta27
+_tag=v0.1.0-beta.28
+pkgver=0.1.0beta28
 pkgrel=1
 # The Genoma tag Stroma is built against: its renderer is compiled in, from
 # the checkout beside Stroma's (Cargo.toml's `../Genoma` paths).
@@ -46,7 +46,7 @@ makedepends=('cargo' 'clang' 'git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "genoma-${_genoma#v}.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/$_genoma.tar.gz")
-sha256sums=('7beedaad9b023c0144865ba8e79de0f0c79b9c229fce6685d107c970839daef6'
+sha256sums=('387571bdf76c226887ac765fcdff079be66c1f3f34cd87aad1fc08369ffb8892'
             '40838a171047c11133ecd02e5ca6b0ecec02757152ba6553b0f5a5529baa93e3')
 
 prepare() {
