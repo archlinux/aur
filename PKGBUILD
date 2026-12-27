@@ -1,7 +1,7 @@
 # Maintainer: levinion <levinnion@gmail.com>
 pkgname=fzfmenu
 epoch=1
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="An application launcher based on fzf"
 url="https://github.com/levinion/fzfmenu"
@@ -11,7 +11,7 @@ depends=('fzf')
 makedepends=('cargo')
 conflicts=('fzfmenu-bin' 'fzfmenu-git')
 source=("fzfmenu-${pkgver}.tar.gz::https://github.com/levinion/fzfmenu/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1680cd3dd0b8e411a49e3fce6f40dd62d9ab09a85ceb4d9dbdd022af42f97c39')
+sha256sums=('2ed3263656b1f489411bc68c2e621cded5360d4f5b1f568980db5851e2bb862a')
 
 build() {
   cd "${srcdir}/fzfmenu-${pkgver}" && cargo build --release --locked
