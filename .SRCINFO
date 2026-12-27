@@ -1,0 +1,21 @@
+pkgbase = anycpc
+	pkgdesc = Amstrad CPC emulator
+	pkgver = 1.0.4
+	pkgrel = 1
+	url = https://github.com/freanux/anycpc
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libstdc++
+	depends = openal>=1.21.0
+	depends = qt6-base
+	depends = qt6-svg
+	depends = sdl2-compat
+	depends = zlib
+	source = anycpc-1.0.4.tar.gz::https://github.com/freanux/anycpc/archive/refs/tags/v1.0.4.tar.gz
+	sha256sums = 778ab627bc3dbc24dcf738034d1e9114fadf8fefe00f1b065a74577cdb0f241c
+
+pkgname = anycpc
