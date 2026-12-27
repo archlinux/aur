@@ -1,0 +1,17 @@
+pkgbase = python-pyshifty
+	pkgdesc = Python bindings for the shifty SHACL engine
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/gtfierro/shifty
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-maturin
+	depends = python
+	optdepends = python-rdflib: rdflib integration
+	source = https://files.pythonhosted.org/packages/source/p/pyshifty/pyshifty-0.7.0.tar.gz
+	sha256sums = d775d67c2b10a725b15ce94ea090e9ba1ccadd88b7f68d5e05472ba0ad969b18
+
+pkgname = python-pyshifty
