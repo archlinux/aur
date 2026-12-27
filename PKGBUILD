@@ -1,5 +1,5 @@
 pkgname=blood-lang
-pkgver=0.0.24
+pkgver=0.0.25
 pkgrel=1
 # The Blood compiler is written in Blood. This is the release that upstream pins
 # in .github/release/seed.json to compile pkgver. The package does not install it.
@@ -22,7 +22,7 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${url}/releases/download/v${_seedver}/blood-${_seedver}-linux-x86_64.tar.gz"
 )
-sha256sums=('d0b45f925c7cfda0a01e962b4dc43f0cb86ddc4f083b1c7a436238d7e17ceeab'
+sha256sums=('26bbe6ab2fc277aca02817b9020e592d89e1af0b32552dfbc6a0aa7e460205ca'
             '22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a')
 
 prepare() {
