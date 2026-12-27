@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=wine-staging-git
-pkgver=11.0rc2.r0.gbe758e63
+pkgver=12.0rc3.r0.g7f2b0278
 pkgrel=1
 pkgdesc='A compatibility layer for running Windows programs (staging branch, git version)'
 arch=('x86_64')
@@ -12,10 +12,11 @@ depends=(
     'desktop-file-utils'
     'fontconfig'
     'freetype2'
-    'gcc-libs'
     'gettext'
     'glib2'
     'glibc'
+    'hicolor-icon-theme'
+    'libgcc'
     'libpcap'
     'libunwind'
     'libx11'
@@ -24,6 +25,7 @@ depends=(
     'libxi'
     'libxkbcommon'
     'libxrandr'
+    'ntsync-autoload'
     'systemd-libs'
     'wayland')
 makedepends=(
@@ -62,7 +64,12 @@ optdepends=(
     'ffmpeg'
     'giflib'
     'gnutls'
+    'gst-libav'
+    'gst-plugins-bad'
+    'gst-plugins-base'
     'gst-plugins-base-libs'
+    'gst-plugins-good'
+    'gst-plugins-ugly'
     'gstreamer'
     'gtk3'
     'libgphoto2'
@@ -154,4 +161,7 @@ package() {
     
     # wine binfmt
     install -D -m644 "${srcdir}/wine-binfmt.conf" "${pkgdir}/usr/lib/binfmt.d/wine.conf"
+    
+    # icon
+    install -D -m644 "${srcdir}/wine/dlls/wineandroid.drv/wine.svg" -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
 }

@@ -1,6 +1,6 @@
 pkgbase = wine-staging-git
 	pkgdesc = A compatibility layer for running Windows programs (staging branch, git version)
-	pkgver = 11.0rc2.r0.gbe758e63
+	pkgver = 12.0rc3.r0.g7f2b0278
 	pkgrel = 1
 	url = https://www.wine-staging.com/
 	install = wine-staging-git.install
@@ -37,10 +37,11 @@ pkgbase = wine-staging-git
 	depends = desktop-file-utils
 	depends = fontconfig
 	depends = freetype2
-	depends = gcc-libs
 	depends = gettext
 	depends = glib2
 	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libpcap
 	depends = libunwind
 	depends = libx11
@@ -49,6 +50,7 @@ pkgbase = wine-staging-git
 	depends = libxi
 	depends = libxkbcommon
 	depends = libxrandr
+	depends = ntsync-autoload
 	depends = systemd-libs
 	depends = wayland
 	optdepends = alsa-lib
@@ -58,7 +60,12 @@ pkgbase = wine-staging-git
 	optdepends = ffmpeg
 	optdepends = giflib
 	optdepends = gnutls
+	optdepends = gst-libav
+	optdepends = gst-plugins-bad
+	optdepends = gst-plugins-base
 	optdepends = gst-plugins-base-libs
+	optdepends = gst-plugins-good
+	optdepends = gst-plugins-ugly
 	optdepends = gstreamer
 	optdepends = gtk3
 	optdepends = libgphoto2
@@ -77,8 +84,8 @@ pkgbase = wine-staging-git
 	optdepends = vulkan-icd-loader
 	optdepends = wine-gecko
 	optdepends = wine-mono
-	provides = wine-staging=11.0rc2.r0.gbe758e63
-	provides = wine=11.0rc2
+	provides = wine-staging=12.0rc3.r0.g7f2b0278
+	provides = wine=12.0rc3
 	provides = wine-wow64
 	conflicts = wine
 	conflicts = wine-wow64
