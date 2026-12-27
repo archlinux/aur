@@ -3,7 +3,7 @@
 # Contributor: yochananmarqos <mark dot wagie at tutanota dot com>
 
 pkgname=winegui
-pkgver=4.5.2
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="A user-friendly WINE graphical interface (build from source)"
 arch=('x86_64')
@@ -11,7 +11,8 @@ url="https://gitlab.melroy.org/melroy/winegui"
 license=('AGPL3')
 depends=(
 	'cabextract' # used by winetricks
-	'gtkmm-4.0'
+    'gtkmm-4.0'
+    'libadwaita'
 	'p7zip'
 	'unzip'
 	'util-linux' # provides taskset
@@ -29,11 +30,11 @@ optdepends=(
 makedepends=(
 	'cmake'
 	'git'
-	'json-glib'
+	'nlohmann-json'
 	'ninja'
 )
 source=("https://winegui.melroy.org/downloads/WineGUI-Source-v$pkgver.tar.gz")
-sha256sums=('8d621c176beac8cd8d82ad30489a051671fc394fd32426ee6ae6c8e318fa008d')
+sha256sums=('8d8b44f43e8da007eb78061c32186b5bf3e5154b26a53d350d2626921977fecb')
 
 build() {
 	cmake -GNinja -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_BUILD_TYPE=Release -DCHECK_FOR_UPDATE=OFF -DGSETTINGS_COMPILE:BOOL=FALSE -B build_prod
