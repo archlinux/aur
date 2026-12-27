@@ -1,6 +1,6 @@
 pkgbase = unsloth-whisper.cpp-rocm-git
 	pkgdesc = Unsloth's whisper.cpp fork with ROCm/HIP backend (host-native GPU target, full bundled ggml)
-	pkgver = v1.9.6.unsloth.25
+	pkgver = v1.9.6.unsloth.26
 	pkgrel = 1
 	url = https://github.com/unslothai/whisper.cpp
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = unsloth-whisper.cpp-rocm-git
 	depends = hipblaslt
 	provides = unsloth-whisper.cpp
 	conflicts = unsloth-whisper.cpp
-	source = whisper.cpp-v1.9.6-unsloth.25.tar.gz::https://github.com/unslothai/whisper.cpp/archive/refs/tags/v1.9.6-unsloth.25.tar.gz
-	sha256sums = 671fb0a18649c2d9a45151a11c3fb2d0fe59b7faa8505599074539e05479f2bf
+	source = whisper.cpp-v1.9.6-unsloth.26.tar.gz::https://github.com/unslothai/whisper.cpp/archive/refs/tags/v1.9.6-unsloth.26.tar.gz
+	sha256sums = b70410d0591b0a3bcf1aa3a62436ed54098afc53f1c51115d559ef5a5e7aed0f
 
 pkgname = unsloth-whisper.cpp-rocm-git
