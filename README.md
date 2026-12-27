@@ -186,3 +186,9 @@ export AZUR_CURSOR_SCALE=1080
 
 - 不想要全屏嵌套窗口可设 `export AZUR_GAMESCOPE_FULLSCREEN=0`
 - 想让启动器也被套住（旧行为）可设 `export AZUR_GAMESCOPE_WHOLE=1`
+
+### 游戏更新后资源包改名
+
+游戏更新资源后，补丁改过的 bundle 会被改名（例如 `f6jqmitat0xua7bsrctuq.r`），
+状态检测按补丁的特征字节识别，所以 `--nofade status` 仍会显示「已应用（游戏更新后资源包已改名）」。
+这种情况下旧备份对应旧文件名，`--nofade restore` 无法还原；需要还原时用官方启动器的修复功能。

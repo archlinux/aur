@@ -503,6 +503,8 @@ else
     fi
 fi
 NOFADE_REL=".res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r"
+# 补丁内容的特征字节（原版资源里没有；游戏更新改名后用它在 BundleFiles 里认）
+NOFADE_SIG_HEX="66f3460f86ff752b9fdd04111d017d00ec2ca033c81f2dd3ccc8512e0094c42e2a0100003b014cf2da2f092ef142be25fb88c93028bb895be3ce550272fb314f5dea0200670100007ab5886232e8bbfb0300890100009ddb44c8336422b70400"
 
 nofade_target() { printf '%s\n' "$GAME_DIR/AzurPromilia_Data/$NOFADE_REL"; }
 
@@ -522,6 +524,32 @@ nofade_require_target() {
 
 nofade_backup() { printf '%s\n' "$GAME_DIR/.nofade-backup/rjmh704fkrsjimysndpsg.r"; }
 nofade_md5()    { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
+
+# 补丁内容是否还在某个 bundle 里（游戏更新后资源包会改名）。
+# 用补丁独有的特征字节在 4~8MB 的候选 bundle 里找，找到就打印路径。
+nofade_find_applied() {
+    local d="$GAME_DIR/AzurPromilia_Data/.res/default_package/BundleFiles"
+    [ -d "$d" ] || return 0
+    python3 - "$d" "$NOFADE_SIG_HEX" <<'PYEOF'
+import os, sys, mmap
+d, sig = sys.argv[1], bytes.fromhex(sys.argv[2])
+for f in sorted(os.listdir(d)):
+    p = os.path.join(d, f)
+    try:
+        sz = os.path.getsize(p)
+        if sz < 4_000_000 or sz > 8_000_000:
+            continue
+        with open(p, 'rb') as fh:
+            mm = mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ)
+            hit = mm.find(sig) >= 0
+            mm.close()
+        if hit:
+            print(p)
+            break
+    except OSError:
+        pass
+PYEOF
+}
 
 nofade_meta() {
     [ -f "$NOFADE_DIR/patch.json" ] || return 1
@@ -549,7 +577,14 @@ EOF
 
     case "$sub" in
         status)
-            nofade_require_target
+            if [ ! -f "$tgt" ]; then
+                if [ -n "$(nofade_find_applied)" ]; then
+                    echo "状态：已应用反虚化（游戏更新后资源包已改名）"
+                    echo "  当前生效文件：$(basename "$(nofade_find_applied)")"
+                    return 0
+                fi
+                nofade_require_target
+            fi
             cur="$(nofade_md5 "$tgt")"
             if   [ "$cur" = "$patched" ]; then echo "状态：已应用反虚化"
             elif [ "$cur" = "$orig" ];    then echo "状态：原始资源（未应用）"
@@ -571,6 +606,10 @@ EOF
 EOF
                 return 2
             fi
+            if [ ! -f "$tgt" ] && [ -n "$(nofade_find_applied)" ]; then
+                echo "反虚化已在生效（游戏更新后资源包已改名：$(basename "$(nofade_find_applied)")），无需重复安装"
+                return 0
+            fi
             nofade_require_target
             cur="$(nofade_md5 "$tgt")"
             [ "$cur" = "$patched" ] && { echo "已经是反虚化状态，无需重复安装"; return 0; }
@@ -591,6 +630,10 @@ EOF
             fi
             ;;
         restore)
+            if [ ! -f "$tgt" ] && [ -n "$(nofade_find_applied)" ]; then
+                die "游戏更新后资源包已改名（$(basename "$(nofade_find_applied)")），旧备份对应旧文件名，无法用本工具还原。
+  如需还原：用官方启动器/游戏修复功能重新下载资源。"
+            fi
             bk="$(nofade_backup)"
             [ -f "$bk" ] || die "没有找到备份：$bk"
             cp -f -- "$bk" "$tgt"
@@ -609,10 +652,12 @@ nofade_state_word() {
     [ -f "$NOFADE_DIR/patch.json" ] || { printf '%s' "未就绪（需自备补丁文件）"; return; }
     tgt="$(nofade_target)"
     if [ ! -f "$tgt" ]; then
-        if game_ready; then
-            printf '%s' "不适用（游戏已更新，资源包已变）"
-        else
+        if ! game_ready; then
             printf '%s' "未安装本体"
+        elif [ -n "$(nofade_find_applied)" ]; then
+            printf '%s' "已应用（游戏更新后资源包已改名）"
+        else
+            printf '%s' "不适用（游戏已更新，资源包已变）"
         fi
         return
     fi
