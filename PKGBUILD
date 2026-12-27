@@ -3,12 +3,12 @@
 
 pkgname=furmark
 pkgver=2.11.0.4
-pkgrel=2
+pkgrel=3
 pkgdesc='Lightweight but intensive GPU stress test and benchmarking tool for OpenGL and Vulkan'
 arch=('x86_64' 'aarch64')
 url='https://www.geeks3d.com/furmark/v2/'
 license=('LicenseRef-FurMark-EULA')
-depends=(gcc-libs opengl-driver glu libxcb)
+depends=(glibc libgcc libstdc++ libglvnd glu libx11)
 optdepends=('vulkan-driver: Vulkan benchmark support')
 makedepends=('7zip')
 source=('furmark-gui.desktop' 'https://geeks3d.com/furmark/i/20240220-furmark-logo-02.png')
