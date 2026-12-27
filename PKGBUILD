@@ -2,16 +2,16 @@
 
 pkgname=wlr-which-key
 pkgver=1.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Keymap manager for wlroots-based compositors"
 arch=(x86_64)
 url="https://github.com/MaxVerevkin/$pkgname"
 license=(GPL-3.0-only)
 depends=(
   cairo
-  gcc-libs
   glib2
   glibc
+  libgcc
   libxkbcommon
   pango
 )

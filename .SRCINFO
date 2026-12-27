@@ -1,15 +1,15 @@
 pkgbase = wlr-which-key
 	pkgdesc = Keymap manager for wlroots-based compositors
 	pkgver = 1.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MaxVerevkin/wlr-which-key
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = rust
 	depends = cairo
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
+	depends = libgcc
 	depends = libxkbcommon
 	depends = pango
 	options = !debug
