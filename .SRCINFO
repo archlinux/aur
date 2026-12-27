@@ -1,6 +1,6 @@
 pkgbase = tributary-bin
 	pkgdesc = A high-performance, Rhythmbox-style media manager (Pre-compiled Binary)
-	pkgver = 0.7.6
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/jm2/tributary
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = tributary-bin
 	depends = dbus
 	provides = tributary
 	conflicts = tributary
-	source = tributary-bin-0.7.6.pkg.tar.zst::https://github.com/jm2/tributary/releases/download/v0.7.6/tributary-x86_64.pkg.tar.zst
-	sha256sums = f6eb4b6957fd3a0b29efe0ad1558380a51825a32dde9fed0b38f0d7c8dbe4c02
+	source = tributary-bin-0.8.0.pkg.tar.zst::https://github.com/jm2/tributary/releases/download/v0.8.0/tributary-x86_64.pkg.tar.zst
+	sha256sums = 237107c483b0a22402d8d305ea5941b9b86ff0ee3681de79d7b87b43bba34e15
 
 pkgname = tributary-bin
