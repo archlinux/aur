@@ -3,13 +3,13 @@
 _pkgname=liboqs
 pkgname=$_pkgname-git
 pkgver=0.16.0.r144.g3868cd0
-pkgrel=1
+pkgrel=2
 pkgdesc="C library for prototyping and experimenting with quantum-resistant cryptography"
 arch=(x86_64)
 url="https://openquantumsafe.org/liboqs/"
 license=(MIT)
 depends=(
-    gcc-libs
+    libgcc
     openssl
 )
 makedepends=(

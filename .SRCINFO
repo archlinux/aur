@@ -1,7 +1,7 @@
 pkgbase = liboqs-git
 	pkgdesc = C library for prototyping and experimenting with quantum-resistant cryptography
 	pkgver = 0.16.0.r144.g3868cd0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://openquantumsafe.org/liboqs/
 	arch = x86_64
 	license = MIT
@@ -14,7 +14,7 @@ pkgbase = liboqs-git
 	makedepends = git
 	makedepends = ninja
 	makedepends = python
-	depends = gcc-libs
+	depends = libgcc
 	depends = openssl
 	provides = liboqs
 	conflicts = liboqs
