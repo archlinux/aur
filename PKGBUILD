@@ -9,13 +9,12 @@
 # build it by hand: copy the root frenly.desktop beside it, set pkgver, run `updpkgsums`.
 #
 # It takes the place of frenfoil-bin, the package from before the Frenly rename, which stays on the AUR
-# as it was: an upgrade replaces it, and /usr/bin/frenfoil stays, a link for users' scripts and
-# autostart entries.
+# as it was: an upgrade replaces it.
 
 pkgname=frenly-bin
 _pkgname=frenly
 _former=frenfoil
-pkgver=0.65.3
+pkgver=0.65.4
 pkgrel=1
 pkgdesc='e2e-only messenger on its own protocol, post-quantum'
 arch=('x86_64')
@@ -37,7 +36,7 @@ source=("${_pkgname}-${pkgver}-linux-x64.zip::${_relbase}/${_pkgname}-${pkgver}-
         "${_pkgname}.desktop")
 # Placeholders, not SKIP: an unverified download is worse than a build that refuses to start.
 # CI substitutes the real hashes; building this dir by hand fails until `updpkgsums` is run.
-sha256sums=('3714cd95371f5be229705916ba7a37f88414457da991fd3be2f034e64a60e5a6' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
+sha256sums=('e6551bccc9acef26fcec670b0b3fcbbf4d637e904efe4120a279274151722660' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
 
 package() {
 	install -dm755 "$pkgdir/opt/$_pkgname"
@@ -48,7 +47,6 @@ package() {
 
 	install -dm755 "$pkgdir/usr/bin"
 	ln -s "/opt/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
-	ln -s "/opt/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_former"
 
 	install -Dm644 "${_pkgname}.desktop" \
 		"$pkgdir/usr/share/applications/$_pkgname.desktop"
