@@ -5,7 +5,7 @@
 # picture data out of process (Raster, SVG, HEIC, AVIF).
 
 pkgname=meridian-picture-loader
-pkgver=0.7.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Decodes one picture for Meridian, shut off from everything but its input and output'
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=(
   'dav1d: AV1/AVIF decoding'
 )
 source=("$pkgname-$pkgver.crate::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('d1314740d6b7f9aff313b9baeeb08df2f909e174b09cb087adf0c128c35cf88f')
+sha256sums=('99770d1b37e476ec16d29da4f0a652f2baa856a682c83793a17133cc786ee398')
 
 build() {
   cd "$pkgname-$pkgver"
