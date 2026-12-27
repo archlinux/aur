@@ -1,7 +1,7 @@
 pkgbase = geogebra-6-electron
 	pkgdesc = Dynamic mathematics software with interactive graphics, algebra and spreadsheet
 	pkgver = 6.0.940.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.geogebra.org/
 	arch = any
 	license = LicenseRef-GeoGebra
@@ -16,7 +16,7 @@ pkgbase = geogebra-6-electron
 	source = geogebra.desktop
 	source = geogebra-mime.xml
 	sha256sums = 934c84dbe2940478f495199f974d5c5ceb7599317c940bae140a6debfed69278
-	sha256sums = 62d6d48511ec9a3d08440d0bba7e6da35e61f84348729872941f66f2f8f15e57
+	sha256sums = 45ea134c3858b154f2c360c94438307d78786dee137806fea1320861fe0bacab
 	sha256sums = d81270ac2a7702246633fe11f448bd809e9250e2057077195eeabdc32b64ac46
 	sha256sums = e8f3ac2c91daf1bb38ef4dddf705d341c3d8028aa4afb9b74a2d1a78a9953b98
 	sha256sums = 100dd83e61057b9a104630ea39a84d967475d459ab38e29783a7587b3acfb6a4
