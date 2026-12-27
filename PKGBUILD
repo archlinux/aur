@@ -1,6 +1,6 @@
 # Maintainer: FXS <admin@fxs.life>
 pkgname=rustle
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 pkgdesc="A modern music player built with Rust and iced, supporting NetEase Cloud Music"
 arch=('x86_64')
@@ -23,7 +23,7 @@ if [[ $_build_pipewire == true ]]; then
     _packages+=(-p rustle-pipewire)
 fi
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('86031ada77ccce4c8aeb3370f5a17a12f27b463e4a7b5401696e0835c30c3da2')
+sha256sums=('76a5e74fb511da20098be40b1e6ca1d9c0b54ad87edcdce61e9467ca9893f452')
 
 prepare() {
     cd "Rustle-$pkgver"
