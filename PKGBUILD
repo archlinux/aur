@@ -20,9 +20,9 @@ pkgdesc="The GNU Compiler Collection (${_majorver}.x.x)"
 arch=('x86_64')
 url='https://gcc.gnu.org'
 license=('GPL-2.0-only' 'LGPL-2.1-only' 'GPL-3.0-only' 'LGPL-3.0-only' 'GFDL-1.3-only' 'custom')
-depends=('glibc' 'gcc-libs' 'binutils' 'python' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'binutils' 'python' 'zlib')
 makedepends=('libmpc' 'doxygen' 'python' 'subversion' 'flex')
-options=('!emptydirs' '!strip' '!buildflags')
+options=('!emptydirs' '!strip' '!buildflags' '!debug')
 options+=('!lto')
 source=(
   "https://gcc.gnu.org/pub/gcc/releases/gcc-${pkgver}/gcc-${pkgver}.tar.xz"
