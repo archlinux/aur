@@ -2,7 +2,7 @@
 
 
 # Helper variables for updaurpkg (https://aur.archlinux.org/packages/updaurpkg-git)
-_upstreamver='v1.2.4'
+_upstreamver='v1.3.0'
 _upstreamver_regex='^v[0-9]+\.[0-9]+\.[0-9]+$'
 _source_type='github-tags'
 _repo='AstroDogeDX/CVRX'
@@ -10,16 +10,36 @@ _repo='AstroDogeDX/CVRX'
 pkgname='cvrx'
 _pkgname='CVRX'
 pkgver="${_upstreamver#v}"
-pkgrel=3
+pkgrel=1
 pkgdesc="A standalone companion app for ChilloutVR that expands the user experience!"
 url="https://github.com/${_repo}"
 depends=(
     'alsa-lib'
+    'at-spi2-core'
+    'cairo'
+    'dbus'
+    'expat'
+    'glib2'
+    'glibc'
     'gtk3'
+    'libcups'
+    'libgcc'
     'libnotify'
+    'libx11'
+    'libxcb'
+    'libxcomposite'
+    'libxdamage'
+    'libxext'
+    'libxfixes'
+    'libxkbcommon'
+    'libxrandr'
     'libxss'
     'libxtst'
+    'mesa'
+    'nspr'
     'nss'
+    'pango'
+    'systemd-libs'
     'xdg-utils'
 )
 makedepends=(
@@ -27,10 +47,10 @@ makedepends=(
     'unzip'
     'zip'
 )
-license=('MIT')
+license=('MIT AND Apache-2.0')
 arch=('x86_64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_upstreamver}.tar.gz" "only-linux.patch" "cvrx.desktop")
-sha256sums=('bf15e104e2f70a82e505e970e61bdbaeb219662d1d2cb5d519c021fcc46cf788'
+sha256sums=('a4cbdb9846e09ab94be1c4d240c7b9e6f6e04327cf1da38eebd2f9cc584162c7'
             'a50972522ddc85fa4d86c639939547b008c84ca294cc7a16244249f2a2036528'
             'cbf5f1c452810bd4c2f88de6785ff0cacc4030edb91fe33e08fa30086ea682dd')
 
@@ -57,6 +77,6 @@ package() {
     ln -s "/opt/${_pkgname}-linux-x64/cvrx" "${pkgdir}/usr/bin/cvrx"
 
     install -Dm644 "${srcdir}/cvrx.desktop" "${pkgdir}/usr/share/applications/cvrx.desktop"
-    install -Dm644 icon/cvrx-logo.png "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/cvrx.png"
+    install -Dm644 icon/cvrx-logo.png "${pkgdir}/usr/share/pixmaps/cvrx.png"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
