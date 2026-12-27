@@ -1,7 +1,7 @@
 pkgbase = paseo-bun-bin
 	pkgdesc = Paseo native Bun AOT desktop and daemon with Elysia, Tauri v2 and UI performance patches (release binaries)
 	pkgver = 0.22.4
-	pkgrel = 5
+	pkgrel = 7
 	url = https://github.com/maci0/paseo-bun
 	arch = x86_64
 	license = Apache-2.0
@@ -26,9 +26,9 @@ pkgbase = paseo-bun-bin
 	conflicts = paseo-bun
 	options = !strip
 	options = !debug
-	source = paseo-bun-desktop-0.22.4-bun.5-linux-x64-aot-r5.tar.gz::https://github.com/maci0/paseo-bun/releases/download/bun-aot-v0.22.4-bun.5/paseo-bun-desktop-0.22.4-bun.5-linux-x64-aot.tar.gz
-	source = https://github.com/maci0/paseo-bun/releases/download/bun-aot-v0.22.4-bun.5/paseo-gpui-0.22.4-bun.5-linux-x64.tar.gz
-	sha256sums = 4e2f77911630fa508a2931f422d693f8ed07f09424e2cc8162452ca7fd7a98c8
-	sha256sums = af01cb4149e5f4811471134e53a5892435594968447695e6a8368a754bc23a14
+	source = paseo-bun-desktop-0.22.4-bun.7-linux-x64-aot-r7.tar.gz::https://github.com/maci0/paseo-bun/releases/download/bun-aot-v0.22.4-bun.7/paseo-bun-desktop-0.22.4-bun.7-linux-x64-aot.tar.gz
+	source = https://github.com/maci0/paseo-bun/releases/download/bun-aot-v0.22.4-bun.7/paseo-gpui-0.22.4-bun.7-linux-x64.tar.gz
+	sha256sums = 3f725cf9e90eccd7f23ccabb79d44de1b147ab99471c2a8b220a436b444df3f0
+	sha256sums = ed972b3bf0ad8375aede475ebb0e208a9cb7876e9e5c8c5e2135293718c8673c
 
 pkgname = paseo-bun-bin
