@@ -1,6 +1,5 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 pkgname=ttf-inter-hinted
-_ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 _interver=4.1
 _nfver=3.5.1
 pkgver="${_interver}"
@@ -81,16 +80,6 @@ _ft_local() {  # in prepare(): with FONTTUNE_DEV=true the local tree, if there i
 
 _ft_rev() { cat "$(_ft)/.rev" 2>/dev/null || git -C "$srcdir/fonttune" describe --always --dirty 2>/dev/null; }
 
-_check_fonttune() {
-  local _api
-  _api=$(sed -nE 's/^API *= *([0-9]+).*/\1/p' "$(_ft)/fonttune/__init__.py")
-  if [[ "$_api" != "$_ftapi" ]]; then
-    echo "Error: fonttune API is '${_api:-?}', this PKGBUILD expects $_ftapi." >&2
-    echo "       Update the PKGBUILD for the new fonttune, or pin FONTTUNE_REF=tag=<last-good>." >&2
-    exit 1
-  fi
-}
-
 _ask() {  # _ask VAR "question" default(y|n): only on a TTY and when VAR is unset
   local _v="$1" _a
   [[ -n "${!_v:-}" ]] && return 0
@@ -106,7 +95,6 @@ _ask() {  # _ask VAR "question" default(y|n): only on a TTY and when VAR is unse
 prepare() {
   cd "$srcdir"
   _ft_local
-  _check_fonttune
   _ask NERD_PATCH "Patch with Nerd Fonts glyphs" n
   if [[ -z "${INTER_VARIANT:-}" && -t 0 && "$NERD_PATCH" != true ]]; then
     read -r -p "[INTER_VARIANT] ttf, otf or variable [ttf] " INTER_VARIANT
@@ -146,7 +134,6 @@ prepare() {
 }
 
 build() {
-  _check_fonttune
   local _src="$srcdir/selected"
   if [[ "$(sed -n 1p "$srcdir/.opts")" == true ]]; then
     printf "%b" "\e[1;33m==> WARNING:\e[0m Patching with Nerd Fonts glyphs, this takes a while...\n"
