@@ -2,7 +2,7 @@
 # Contributor: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=reminal
-pkgver=3.22.106
+pkgver=3.22.113
 pkgrel=1
 pkgdesc="Access the windows, desktops and terminals of your machines from any browser"
 arch=(x86_64 aarch64)
@@ -12,7 +12,7 @@ depends=(glibc)
 makedepends=(go)
 options=(!debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f3057e12d6ec278feda1e7f8b634a5fc3a6b87c0edccdb74e6bd626f58b0a11b')
+sha256sums=('1857a449b0982edb29bd1bbff1cc73940dfd121eaf9e5d265bca592fc852e030')
 
 _pkgname="${pkgname^}"
 
