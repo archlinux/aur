@@ -1,7 +1,7 @@
 # Maintainer: Nasir A. <112448715+NasirA1991@users.noreply.github.com>
 # Rendered by .github/workflows/aur-git.yml.
 pkgname=platinumspoon-git
-pkgver=1.7.2
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Bulk downloader for supported file hosts and direct links (git)"
 arch=('any')
@@ -24,8 +24,8 @@ sha256sums=('SKIP')
 pkgver() {
     cd "$srcdir/$pkgname"
     local base
-    base=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//') || base=1.7.2
-    printf '%s.r%s.g%s' "${base:-1.7.2}" \
+    base=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//') || base=1.8.0
+    printf '%s.r%s.g%s' "${base:-1.8.0}" \
         "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
@@ -41,6 +41,9 @@ package() {
     local _dir="$pkgdir/usr/share/platinumspoon"
     install -Dm0644 -t "$_dir" $(ls *.py | grep -v '^test_') \
         PlatinumSpoon.png PlatinumSpoon.ico
+    # The provider core package must be installed beside the root modules
+    # (providers.py imports host_providers statically).
+    install -Dm0644 -t "$_dir/host_providers" host_providers/*.py
     install -Dm0644 -t "$_dir/theme_assets" theme_assets/*
     python -m compileall -q -s "$pkgdir" -p / "$_dir"
 
