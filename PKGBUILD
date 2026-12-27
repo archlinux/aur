@@ -5,8 +5,8 @@
 
 pkgname=okular-vim-colemak
 _pkgname=okular
-pkgver=25.08.2
-pkgrel=2
+pkgver=26.12.0
+pkgrel=1
 pkgdesc="Document Viewer with colemak vim-binding"
 arch=(x86_64)
 url='https://apps.kde.org/okular/'
@@ -14,9 +14,7 @@ license=(GPL-2.0-or-later LGPL-2.0-or-later)
 depends=(discount
          djvulibre
          freetype2
-         gcc-libs
          glibc
-         plasma-activities
          karchive
          kbookmarks
          kcolorscheme
@@ -28,9 +26,7 @@ depends=(discount
          ki18n
          kiconthemes
          kio
-         kitemviews
          kparts
-         kpty
          ktextwidgets
          kwallet
          kwidgetsaddons
@@ -38,12 +34,13 @@ depends=(discount
          kxmlgui
          libkexiv2
          libspectre
+         libstdc++
          libtiff
-         phonon-qt6
          poppler-qt6
          purpose
          qt6-base
          qt6-declarative
+         qt6-multimedia
          qt6-speech
          qt6-svg
          threadweaver
@@ -60,7 +57,7 @@ groups=(kde-applications
         kde-graphics)
 conflicts=('okular')
 source=(https://download.kde.org/stable/release-service/$pkgver/src/$_pkgname-$pkgver.tar.xz)
-sha256sums=('de401cd34376d678a16a361473514844f78800b398e3b0db6bde85a09e635392')
+sha256sums=('f082e32237f241631ff57e0bda49892450dea4d12f0ab305f5bee19f58243e0c')
 
 options=(!zipman)
 provides=("okular");
