@@ -7,7 +7,7 @@ _pkgname=tetrio-desktop
 _electron=electron
 pkgname=tetrio-desktop-electron
 pkgver=11
-pkgrel=1
+pkgrel=2
 pkgdesc='TETR.IO desktop client, using the system Electron package'
 arch=('x86_64')
 provides=("${_pkgname}")
@@ -27,7 +27,7 @@ sha256sums=(
     '30d09f2e6ae122e906257554206272b0b45097aa2d822c5c8dbf51a8eda37d14'
     'e36fa282854c1fe3f6ee12a4e53c0a5b410a9cd5289e6f6250b7fcdd3c63cc2b'
     '86bef551ba0a8f868659488edb1e7768bf844264d29fe84615525b759c8f1238'
-    '9e4bb8545a2b0d2f6d552933c3de905a9b12b398582b6987e4589e2a088b640b'
+    '08f47c49a7643a9334fc54e3165d913d1fd2dc2444e431050ac17c0b92a16c74'
     '7551ee514200d99a7ff1728ecbc48f290e2e2123b60bfdfb655e1fa61da92290')
 
 prepare() {
