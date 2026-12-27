@@ -1,6 +1,6 @@
 # Maintainer: bjesus <github@yoavmoshe.com>
 pkgname=chords
-pkgver=0.3.1
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='A native GNOME music chords viewer'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('gtk4' 'libadwaita' 'sqlite')
 makedepends=('cargo' 'glib2')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('884f78f0fd7725ed3c58f07ba3fc22118ec9dea90b91ffb0268daf8bba5efeb2')
+sha256sums=('30ee8314e5f6a0f4219e94bfc20c85bfb202fff4bc0ebdc9a328709fc24e553c')
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
