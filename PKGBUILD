@@ -1,7 +1,7 @@
 # Maintainer: adelmonte
 pkgname=ukigen
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.1.7
+pkgrel=1
 pkgdesc='Fast UKI and initramfs builder; drop-in for ukify/eukify and booster'
 arch=('x86_64')
 url='https://github.com/adelmonte/ukigen'
@@ -16,7 +16,7 @@ backup=('etc/ukigen.toml')
 # zstd-sys compiles C; makepkg's -flto=auto turns it into GCC bitcode rust-lld can't link.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('673a4163a18bcb391910cfdbc66b9e763634f27fcf08aac7785bd86cfc3f3d9d')
+sha256sums=('2c1e4c069d739008b9e37c3735843d7411e9332d5b0bb34b70321b6709d6b5e9')
 
 prepare() {
   cd "$pkgname-$pkgver"

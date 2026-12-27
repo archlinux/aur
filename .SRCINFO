@@ -1,7 +1,7 @@
 pkgbase = ukigen
 	pkgdesc = Fast UKI and initramfs builder; drop-in for ukify/eukify and booster
-	pkgver = 0.1.1
-	pkgrel = 2
+	pkgver = 0.1.7
+	pkgrel = 1
 	url = https://github.com/adelmonte/ukigen
 	arch = x86_64
 	license = LGPL-2.1-or-later AND MIT
@@ -22,7 +22,7 @@ pkgbase = ukigen
 	conflicts = systemd-ukify
 	options = !lto
 	backup = etc/ukigen.toml
-	source = ukigen-0.1.1.tar.gz::https://github.com/adelmonte/ukigen/archive/v0.1.1.tar.gz
-	sha256sums = 673a4163a18bcb391910cfdbc66b9e763634f27fcf08aac7785bd86cfc3f3d9d
+	source = ukigen-0.1.7.tar.gz::https://github.com/adelmonte/ukigen/archive/v0.1.7.tar.gz
+	sha256sums = 2c1e4c069d739008b9e37c3735843d7411e9332d5b0bb34b70321b6709d6b5e9
 
 pkgname = ukigen
