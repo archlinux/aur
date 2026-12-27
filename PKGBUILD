@@ -157,7 +157,7 @@ set -u
 _pkgname='rustdesk'
 pkgname="${_pkgname}"
 pkgname+="-git"
-pkgver=1.5.3.r11720.ga0c0963
+pkgver=1.5.5.r11882.ged3a570
 pkgrel=1
 _pkgver="${pkgver%.r*}"
 _sfx=''
@@ -195,16 +195,17 @@ _dpr=('gtk3' 'xdotool' 'libxcb' 'libxfixes' 'alsa-lib' 'libva' 'libappindicator-
 depends=("${_dpr[@]}" 'pulse-native-provider' 'gst-plugins-base-libs')
 depends+=('hicolor-icon-theme' 'xdg-utils')
 depends+=('xdg-user-dirs')
-depends+=('glibc' 'gcc-libs' 'glib2' 'libxtst' 'libepoxy' 'gdk-pixbuf2' 'cairo' 'at-spi2-core' 'dbus' 'gstreamer' 'pango' 'libx11' 'fontconfig' 'libxkbcommon' 'libpulse')
+depends+=('glibc' 'libgcc' 'libstdc++' 'glib2' 'libxtst' 'libepoxy' 'gdk-pixbuf2' 'cairo' 'at-spi2-core' 'dbus' 'gstreamer' 'pango' 'libx11' 'fontconfig' 'libxkbcommon' 'libpulse')
 _mdp=('unzip' 'git' 'cmake' 'gcc' 'curl' 'wget' 'yasm' 'nasm' 'zip' 'make' 'pkg-config' 'clang') # from Readme.MD
 makedepends=("${_mdp[@]}" 'rust' 'python' 'python-yaml' 'python-toml')
 makedepends+=('ninja' 'patchelf') # 'meson' 'pkgconf' # vcpkg makedepends are found in clean chroot. Some tools cmake always uses its own.
+optdepends=('wayland')
 if [ ! -z "${_opt_CLANG}" ] && [[ "${_opt_CLANG}" != '+'* ]]; then
   makedepends+=("clang${_opt_CLANG}")
 fi
 _fn_hwcodec "${_pkgver}" # makedepends
 if [ "${#_opt_hwcodec_py[@]}" -gt 0 ]; then
-  optdepends=( # lifted from libva::PKGBUILD
+  optdepends+=( # lifted from libva::PKGBUILD
     'intel-media-driver: h264 h265/HEVC support for Intel Quick Sync GPUs (>= Broadwell)'
     'libva-intel-driver: h264 support for Intel Quick Sync GPUs (<= Haswell)'
     'libva-mesa-driver: h264 h265/HEVC support for AMD and NVIDIA GPUs'

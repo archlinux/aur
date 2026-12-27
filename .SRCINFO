@@ -1,6 +1,6 @@
 pkgbase = rustdesk-git
 	pkgdesc = Yet another remote desktop software, written in Rust. Works out of the box, no configuration required. Great alternative to TeamViewer and AnyDesk!
-	pkgver = 1.5.3.r11720.ga0c0963
+	pkgver = 1.5.5.r11882.ged3a570
 	pkgrel = 1
 	url = https://rustdesk.com/
 	install = rustdesk.install
@@ -41,7 +41,8 @@ pkgbase = rustdesk-git
 	depends = xdg-utils
 	depends = xdg-user-dirs
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = libxtst
 	depends = libepoxy
@@ -57,11 +58,12 @@ pkgbase = rustdesk-git
 	depends = libpulse
 	depends = zlib
 	depends = libdrm
+	optdepends = wayland
 	optdepends = intel-media-driver: h264 h265/HEVC support for Intel Quick Sync GPUs (>= Broadwell)
 	optdepends = libva-intel-driver: h264 support for Intel Quick Sync GPUs (<= Haswell)
 	optdepends = libva-mesa-driver: h264 h265/HEVC support for AMD and NVIDIA GPUs
 	optdepends = libva-utils: vainfo query codec support
-	provides = rustdesk=1.5.3
+	provides = rustdesk=1.5.5
 	conflicts = rustdesk
 	noextract = meson-1.9.0.tar.gz
 	noextract = pkgconf-pkgconf-pkgconf-3.0.3.tar.gz
