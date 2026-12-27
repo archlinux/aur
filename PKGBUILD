@@ -1,9 +1,9 @@
 # Maintainer: Bill Sideris <bill88t@feline.gr>
 pkgbase=nirikat
 pkgname=nirikat-git
-pkgver=r6.gae85ed0
+pkgver=r17.gcc846b5
 pkgrel=1
-pkgdesc='Android KitKat-inspired status bar, notifications and app launcher for Niri'
+pkgdesc='Android KitKat-inspired status bar, notifications, app launcher and on-screen keyboard for Niri'
 arch=('any')
 url='https://github.com/bill88t/nirikat'
 license=('LicenseRef-unknown')
@@ -14,6 +14,8 @@ depends=(
     'python-setproctitle'
     'python-cairo'
     'gtk-layer-shell'
+    'wayland'
+    'libxkbcommon'
     'libdbusmenu-gtk3'
 )
 makedepends=('git')
@@ -48,5 +50,6 @@ package() {
     install -Dm644 config.toml "$pkgdir/etc/kitkat-statusbar/config.toml"
     install -Dm755 packaging/nirikat-bar "$pkgdir/usr/bin/nirikat-bar"
     install -Dm755 packaging/nirikat-launcher "$pkgdir/usr/bin/nirikat-launcher"
+    install -Dm755 packaging/nirikat-keyboard "$pkgdir/usr/bin/nirikat-keyboard"
     ln -s nirikat-bar "$pkgdir/usr/bin/kitkat-statusbar"
 }
