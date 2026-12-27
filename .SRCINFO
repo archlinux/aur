@@ -24,7 +24,6 @@ pkgbase = openmodelica-git
 	depends = blas
 	depends = lapack
 	depends = util-linux-libs
-	depends = libffi
 	depends = zip
 	depends = unzip
 	depends = hdf5
