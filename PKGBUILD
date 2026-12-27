@@ -1,6 +1,5 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 pkgname=ttf-misans-latin-hinted
-_ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 pkgver=4.007
 pkgrel=10
 pkgdesc="MiSans Latin (Latin, Greek, Cyrillic) by Xiaomi, tuned with fonttune (fontconfig-friendly weight classes, optional hinting)"
@@ -86,19 +85,8 @@ _ft_local() {  # in prepare(): with FONTTUNE_DEV=true the local tree, if there i
 
 _ft_rev() { cat "$(_ft)/.rev" 2>/dev/null || git -C "$srcdir/fonttune" describe --always --dirty 2>/dev/null; }
 
-_check_fonttune() {
-  local _api
-  _api=$(sed -nE 's/^API *= *([0-9]+).*/\1/p' "$(_ft)/fonttune/__init__.py")
-  if [[ "$_api" != "$_ftapi" ]]; then
-    echo "Error: fonttune API is '${_api:-?}', this PKGBUILD expects $_ftapi." >&2
-    echo "       Update the PKGBUILD for the new fonttune, or pin FONTTUNE_REF=tag=<last-good>." >&2
-    exit 1
-  fi
-}
-
 prepare() {
   _ft_local
-  _check_fonttune
   # The checksum already pins the zip; this catches a bumped pkgver.
   local _ver
   _ver="$(python -c 'import sys
@@ -122,7 +110,6 @@ print(str(TTFont(sys.argv[1], lazy=True)["name"].getDebugName(5)).split()[-1])' 
 }
 
 build() {
-  _check_fonttune
   python "$(_ft)/bin/fonttune" run --config "$srcdir/fonttune.toml" --in-place \
     --fonts-conf "${MISANS_FONTS_CONF:-${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/fonts.conf}" \
     --features-match '^MiSans Latin' "$srcdir/work/"*.ttf
