@@ -1,0 +1,23 @@
+pkgbase = ame-lyrics-git
+	pkgdesc = Find time-synced lyrics (LRC) from LRCLIB, NetEase and Kugou, with a cache
+	pkgver = r5.6c30363
+	pkgrel = 1
+	url = https://github.com/TatsuyaM2667/ame-lyrics
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	depends = curl
+	optdepends = ame-yatagarasu: used instead of curl when installed
+	provides = ame-lyrics
+	conflicts = ame-lyrics
+	conflicts = ame-shell
+	source = ame-lyrics::git+https://github.com/TatsuyaM2667/ame-lyrics.git
+	sha256sums = SKIP
+	source_x86_64 = https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz
+	sha256sums_x86_64 = d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea
+	source_aarch64 = https://ziglang.org/download/0.13.0/zig-linux-aarch64-0.13.0.tar.xz
+	sha256sums_aarch64 = 041ac42323837eb5624068acd8b00cd5777dac4cf91179e8dad7a7e90dd0c556
+
+pkgname = ame-lyrics-git
