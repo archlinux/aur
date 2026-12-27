@@ -10,6 +10,7 @@ pkgdesc='Fast messaging system built on sockets. C and C++ bindings. aka 0MQ, ZM
 arch=(x86_64)
 url='http://www.zeromq.org'
 license=(MPL-2.0)
+# zeromq also has util-linux, which libzmq does not use
 depends=(
   lib32-glibc
   lib32-gnutls
@@ -37,6 +38,7 @@ build() {
   # assertions use __FILE__, which would embed $srcdir in the library
   export CXXFLAGS+=" -fmacro-prefix-map=$srcdir=."
 
+  # WITH_LIBBSD: only used for strlcpy, which glibc has
   local cmake_options=(
     -S "$pkgname"
     -B build
