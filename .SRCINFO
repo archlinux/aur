@@ -1,7 +1,7 @@
 pkgbase = comic-caret
 	pkgdesc = A hand-drawn monospaced font for code and terminals, derived from Comic Shanns Mono
 	pkgver = 2.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sunshine-syz/comic-caret
 	arch = any
 	license = MIT
@@ -9,8 +9,8 @@ pkgbase = comic-caret
 	options = !strip
 	source = https://github.com/sunshine-syz/comic-caret/releases/download/v2.9/ComicCaret-2.9.zip
 	source = https://github.com/sunshine-syz/comic-caret/releases/download/v2.9/ComicCaretNerdFont-2.9.zip
-	sha256sums = 939f8fa1e1755fff9d637870cbb2df4513a96728e735520585b7bba94a2f9eb1
-	sha256sums = 125bd793956df102ca4fde2aa80821bbe6768c50883a3829c6a618d8d8bf6242
+	sha256sums = c2aa6a140e05777ed1f89ffe2ba1f00bcd777ec14cc75fd4cc4333c55ee59c8c
+	sha256sums = 9d45128c484d970e96fa2baffb1cd6b8ed8ecee263f1f0f650f91bbd7db86dda
 
 pkgname = ttf-comic-caret
 	pkgdesc = A hand-drawn monospaced font for code and terminals, derived from Comic Shanns Mono (TTF)

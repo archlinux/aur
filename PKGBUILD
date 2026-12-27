@@ -11,7 +11,7 @@ pkgname=(ttf-${_gitname} ttf-${_gitname}-nerd otf-${_gitname} otf-${_gitname}-ne
 pkgdesc="A hand-drawn monospaced font for code and terminals, derived from Comic Shanns Mono"
 
 pkgver=2.9
-pkgrel=1
+pkgrel=2
 _gitversion=v${pkgver}
 
 arch=('any')
@@ -28,8 +28,8 @@ options=('!strip')
 
 source=("${_ghurl}/releases/download/${_gitversion}/${_fontname}-${pkgver}.zip"
 		"${_ghurl}/releases/download/${_gitversion}/${_nerdfontname}-${pkgver}.zip")
-sha256sums=('939f8fa1e1755fff9d637870cbb2df4513a96728e735520585b7bba94a2f9eb1'
-            '125bd793956df102ca4fde2aa80821bbe6768c50883a3829c6a618d8d8bf6242')
+sha256sums=('c2aa6a140e05777ed1f89ffe2ba1f00bcd777ec14cc75fd4cc4333c55ee59c8c'
+            '9d45128c484d970e96fa2baffb1cd6b8ed8ecee263f1f0f650f91bbd7db86dda')
 
 
 package_ttf-comic-caret() {
