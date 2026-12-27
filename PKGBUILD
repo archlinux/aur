@@ -27,7 +27,7 @@ pkgdesc="The GNU Compiler Collection for multilib (${_majorver}.x)"
 arch=('x86_64')
 url='https://gcc.gnu.org'
 license=('GPL-2.0-only' 'LGPL-2.1-only' 'GPL-3.0-only' 'LGPL-3.0-only' 'GFDL-1.3-only' 'custom')
-depends=('glibc' 'gcc-libs' 'zlib' 'lib32-zlib' 'libmpc>=0.8.1' 'lib32-glibc')
+depends=('glibc' 'libgcc' 'zlib' 'lib32-zlib' 'libmpc>=0.8.1' 'lib32-glibc')
 makedepends=( # https://gcc.gnu.org/install/prerequisites.html
   'binutils>=2.28'
   'gcc-libs-multilib'
@@ -57,7 +57,7 @@ checkdepends=('dejagnu' 'inetutils')
 provides=("gcc${_majorver}=${pkgver}") # no version as it is completely contained in the name
 conflicts=("gcc${_majorver}")
 #conflicts+=('gcc63-multilib') # temporary
-options=('!emptydirs' '!strip' '!buildflags')
+options=('!emptydirs' '!strip' '!buildflags' '!debug')
 options+=('!lto')
 source=(
   #"git+https://gcc.gnu.org/git/gcc.git#commit=${_commit}"
