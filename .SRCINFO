@@ -1,6 +1,6 @@
 pkgbase = konvert
 	pkgdesc = Fast, lightweight, native right-click file converter and optimizer for Linux (Dolphin, Nautilus, Nemo, Thunar)
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/enesehs/konvert
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = konvert
 	optdepends = oxipng: Lossless PNG optimization
 	optdepends = qpdf: PDF page split and reorder
 	optdepends = python-nautilus: Dynamic cascading context menus in GNOME Files
-	source = konvert-0.6.1.tar.gz::https://github.com/enesehs/konvert/archive/refs/tags/v0.6.1.tar.gz
-	sha256sums = 3abecc14e3f77e8074d6208848df74998716ff6f3eb7b8b86512e99b53ae144f
+	source = konvert-0.6.2.tar.gz::https://github.com/enesehs/konvert/archive/refs/tags/v0.6.2.tar.gz
+	sha256sums = 742483636664ebc7818956d65250c3c59994a949946c6b380ccb1913b7408b25
 
 pkgname = konvert

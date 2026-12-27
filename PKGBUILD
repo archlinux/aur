@@ -1,6 +1,6 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (Dolphin, Nautilus, Nemo, Thunar)"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=(
     'python-nautilus: Dynamic cascading context menus in GNOME Files'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3abecc14e3f77e8074d6208848df74998716ff6f3eb7b8b86512e99b53ae144f')
+sha256sums=('742483636664ebc7818956d65250c3c59994a949946c6b380ccb1913b7408b25')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
