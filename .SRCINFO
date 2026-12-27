@@ -1,0 +1,19 @@
+pkgbase = gibdns-porkbun-git
+	pkgdesc = gibdns provider for Porkbun DNS (git version)
+	pkgver = 0.0.0.r1.g53a7a86
+	pkgrel = 1
+	url = https://gitfield.org/gibdns/gibdns-porkbun
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	makedepends = git
+	depends = glibc
+	depends = ca-certificates
+	provides = gibdns-porkbun
+	conflicts = gibdns-porkbun
+	options = !debug
+	source = gibdns-porkbun-git::git+https://gitfield.org/gibdns/gibdns-porkbun.git
+	b2sums = SKIP
+
+pkgname = gibdns-porkbun-git
