@@ -1,7 +1,7 @@
 # Maintainer: Kotz <kotz at getgoogleoff dot me>
 
 pkgname='json2sharp-bin'
-pkgver='2.0.0.0'
+pkgver='2.1.0.0'
 pkgrel=1
 pkgdesc='CLI tool for converting JSON objects to class definitions'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('json2sharp')
 options=('!strip')
 source_x86_64=("https://github.com/Kaoticz/Json2Sharp/releases/download/${pkgver}/Json2Sharp_linux-x64.zip")
 source_aarch64=("https://github.com/Kaoticz/Json2Sharp/releases/download/${pkgver}/Json2Sharp_linux-arm64.zip")
-sha256sums_x86_64=('1c0105432f1f4fec3b7e2b419e3cf7fc0bf3a0907b1b27d62d40d4e3c09c34eb')
-sha256sums_aarch64=('73efd7cff4e6dc5221cd41b5b029ad6f97f6fcbc0ae7da4d81257f666c17c406')
+sha256sums_x86_64=('2648fcad1f3362c12f209c47db51420324e22508a27bd55aeada371c555c64b6')
+sha256sums_aarch64=('e2a6e863d024cab68b6cf1b6c1200f2dc325313ca8de1a22b2d1fc4e36359493')
 
 package()
 {
