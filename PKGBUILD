@@ -2,12 +2,12 @@
 _pkgname=futo-notes
 pkgname=${_pkgname}-bin
 pkgver=2.0.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, private, local-first notes"
 arch=('x86_64')
 url="https://notes.futo.tech"
 license=('LicenseRef-SourceFirst-1.1')
-depends=('hicolor-icon-theme')
+depends=('hicolor-icon-theme' 'libgcc' 'libstdc++')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip')
