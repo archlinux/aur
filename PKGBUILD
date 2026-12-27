@@ -1,21 +1,23 @@
 # Maintainer: Ayad Seghiri <seghiri.ayad@univ-khenchela.dz>
 pkgname=python-tornet
-pkgver=2.2.0
-pkgdesc="TorNet is a Python package that automates IP address changes using Tor. It is a top tool for securing your networks by frequently changing your IP address, making it difficult for trackers to pinpoint your location."
+pkgver=2.2.2
 pkgrel=1
+pkgdesc="Rotate Tor exit IPs and check them through Tor's SOCKS proxy"
 arch=('any')
 url="https://github.com/ayadseghairi/tornet"
 license=('MIT')
-depends=('python')
-source=("https://github.com/ayadseghairi/tornet/releases/download/2.2.0/python_tornet-${pkgver}.tar.gz")
-sha256sums=('SKIP')
+depends=('python' 'python-requests' 'python-pysocks' 'tor')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+source=("https://files.pythonhosted.org/packages/source/p/python-tornet/python_tornet-${pkgver}.tar.gz")
+sha256sums=('79aa34729542cbacc27142f6d3266f2f8d7b0b14e628c7205925801142afe9b4')
 
 build() {
-    cd "$srcdir/python_tornet-${pkgver}"
-    python setup.py build
+    cd "python_tornet-${pkgver}"
+    python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "$srcdir/python_tornet-${pkgver}"
-    python setup.py install --root="$pkgdir/" --optimize=1
+    cd "python_tornet-${pkgver}"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
