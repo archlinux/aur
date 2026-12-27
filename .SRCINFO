@@ -1,6 +1,6 @@
 pkgbase = stable-diffusion.cpp-vulkan-bin
 	pkgdesc = stable-diffusion.cpp upstream Linux x86_64 prebuilt binaries with the Vulkan backend
-	pkgver = master_1221_9e2415c
+	pkgver = master_1350_f8259ea
 	pkgrel = 1
 	url = https://github.com/leejet/stable-diffusion.cpp
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = stable-diffusion.cpp-vulkan-bin
 	conflicts = stable-diffusion.cpp-rocm-bin
 	options = !strip
 	options = !debug
-	source = stable-diffusion.cpp-vulkan-bin-master_1221_9e2415c.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1221-9e2415c/sd-master-9e2415c-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
-	sha256sums = 213228b823a942aed6e04409a51651cfd3d32a0fdcb3a96a6cbf406b990fc34e
+	source = stable-diffusion.cpp-vulkan-bin-master_1350_f8259ea.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+	sha256sums = d0af70cf5fc3d8517d46b1d5b3bac4180535057c6c970992869e67f0f2c83a41
 
 pkgname = stable-diffusion.cpp-vulkan-bin
