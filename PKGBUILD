@@ -6,8 +6,8 @@
 pkgname=python-flask-admin
 _pkgname=flask-admin
 _name=flask_admin
-pkgver=2.2.1
-pkgrel=2
+pkgver=2.2.2
+pkgrel=1
 pkgdesc="Simple and extensible admin interface framework for Flask"
 url="https://github.com/pallets-eco/flask-admin/"
 depends=(python python-flask python-jinja python-markupsafe python-werkzeug python-wtforms)
@@ -26,7 +26,7 @@ optdepends=('python-flask-sqlalchemy: SQLAlchemy backend'
             'python-redis: Redis console'
             'python-flask-babel: translations')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('08b4b6b63d2100598add70c1dc9a695f484e3c16c894c09ac70af26acb26a87d')
+sha256sums=('37f2b165dfc1c8864a43a56ef94c710e595a21fd46a37181a68c9cf3d29c60fb')
 
 build() {
     cd "$srcdir/$_name-$pkgver"

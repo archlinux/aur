@@ -1,7 +1,7 @@
 pkgbase = python-flask-admin
 	pkgdesc = Simple and extensible admin interface framework for Flask
-	pkgver = 2.2.1
-	pkgrel = 2
+	pkgver = 2.2.2
+	pkgrel = 1
 	url = https://github.com/pallets-eco/flask-admin/
 	arch = any
 	license = BSD-3-Clause
@@ -25,7 +25,7 @@ pkgbase = python-flask-admin
 	optdepends = python-tablib: export support
 	optdepends = python-redis: Redis console
 	optdepends = python-flask-babel: translations
-	source = https://files.pythonhosted.org/packages/source/f/flask_admin/flask_admin-2.2.1.tar.gz
-	sha256sums = 08b4b6b63d2100598add70c1dc9a695f484e3c16c894c09ac70af26acb26a87d
+	source = https://files.pythonhosted.org/packages/source/f/flask_admin/flask_admin-2.2.2.tar.gz
+	sha256sums = 37f2b165dfc1c8864a43a56ef94c710e595a21fd46a37181a68c9cf3d29c60fb
 
 pkgname = python-flask-admin
