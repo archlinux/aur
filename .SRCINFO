@@ -1,6 +1,6 @@
 pkgbase = vedi
 	pkgdesc = Fast pager for reading, selecting and copying text with the keyboard or mouse
-	pkgver = 2.19.0
+	pkgver = 2.20.0
 	pkgrel = 1
 	url = https://github.com/dlh/vedi
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = vedi
 	conflicts = vedi
 	provides = vedi
 	
-	source = vedi_2.19.0.tar.gz::https://github.com/dlh/vedi/releases/download/v2.19.0/vedi-2.19.0.tar.gz
-	sha256sums = f1577c2dfa98fc149c771b0cf1eaf7dde62fb79857fc057cba5b229c28cd05cc
+	source = vedi_2.20.0.tar.gz::https://github.com/dlh/vedi/releases/download/v2.20.0/vedi-2.20.0.tar.gz
+	sha256sums = 7da666374c5f7acba4fd865ff266b16f9840a7b4469f2a09d7ade312d65f19e0
 	
 pkgname = vedi
