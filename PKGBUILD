@@ -31,6 +31,7 @@ source=(
   '0002-gcc-4.9-__res_state.patch' # https://gcc.gnu.org/bugzilla/attachment.cgi?id=41922
   '0003-gcc-4.9-ustate.patch'
   '0004-glibc-2.31-libsanitizer.patch'
+  '0005-kernel-7.1-remove-linux-scc.patch'
   '78_all-libsanitizer-Fix-build-with-glibc-2.42.patch'
   '79_all-sanitizer_common-Remove-reference-to-obsolete-termio.patch'
 )
@@ -42,6 +43,7 @@ md5sums=('87c24a4090c1577ba817ec6882602491'
          'f4d0a6afd0a61392b08d34b47d5ea526'
          '4bf02ae62e3e90c3a511c31527c8da39'
          'b05cdc7644512ea986ecf256c2850486'
+         'c6ce5901f84e7796b2cd43e5a6e14bea'
          '0ca216af666669239bb5bab91332a9dc'
          '39fe3813c06ae8adf559339e73e1aad4')
 sha256sums=('6c11d292cd01b294f9f84c9a59c230d80e9e4a47e5c6355f046bb36d4f358092'
@@ -52,6 +54,7 @@ sha256sums=('6c11d292cd01b294f9f84c9a59c230d80e9e4a47e5c6355f046bb36d4f358092'
             'dbc29290f3f9abe45b0ddf8bf12f8e74fd0c65a11dafecab495d44f6ae9f9428'
             '531f00fff2a1b790a8c5145aa86f62d17cb7c1d76d92849710f01a5529b88d6d'
             '1c6109d9b3d67bf71c04c13349d22336d4721ebf57c92d94f0809d8295d0cc83'
+            '33c8ea70f18e5b0cecd289d22f14a77a5ddf36517f79b1555619e4676518bf51'
             '8cfc1a2443046484748006a033ad471284219634d0fa87beaf8db121a8eb0cd4'
             '321d89d5af8df8a7550e9a6a099f3cf1c174d4e932d5a007624baa7f72809f00')
 
