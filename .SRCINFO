@@ -1,6 +1,6 @@
 pkgbase = generic-daw-git
 	pkgdesc = An early-in-development, open source, cross-platform digital audio workstation (DAW) built in Rust.
-	pkgver = r1934.33f3ecb6
+	pkgver = r1968.3fc77d60
 	pkgrel = 1
 	url = https://github.com/generic-daw/generic-daw
 	arch = x86_64
@@ -15,8 +15,8 @@ pkgbase = generic-daw-git
 	conflicts = generic-daw
 	options = !lto
 	source = git+https://github.com/generic-daw/generic-daw.git
-	source = lucide-static-1.33.0.ttf::https://unpkg.com/lucide-static@1.33.0/font/Lucide.ttf
+	source = lucide-static-1.74.0.ttf::https://unpkg.com/lucide-static@1.74.0/font/Lucide.ttf
 	sha256sums = SKIP
-	sha256sums = ef5dcd7e5d79d3d1ac729615f7d2672eab02adb5915054ab0b6545563a730248
+	sha256sums = 977e63af75da2f7e7db9c7d096960e892195620c1aa7bf6c3f924a8ac3119412
 
 pkgname = generic-daw-git

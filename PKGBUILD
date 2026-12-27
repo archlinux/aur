@@ -2,7 +2,7 @@
 
 pkgname=generic-daw-git
 _pkgname=generic-daw
-pkgver=r1934.33f3ecb6
+pkgver=r1968.3fc77d60
 pkgrel=1
 pkgdesc="An early-in-development, open source, cross-platform digital audio workstation (DAW) built in Rust."
 arch=('x86_64')
@@ -14,11 +14,11 @@ conflicts=("${_pkgname}")
 options=(!lto)
 source=(
     "git+https://github.com/generic-daw/generic-daw.git"
-    "lucide-static-1.33.0.ttf::https://unpkg.com/lucide-static@1.33.0/font/Lucide.ttf"
+    "lucide-static-1.74.0.ttf::https://unpkg.com/lucide-static@1.74.0/font/Lucide.ttf"
 )
 sha256sums=(
     SKIP
-    "ef5dcd7e5d79d3d1ac729615f7d2672eab02adb5915054ab0b6545563a730248"
+    "977e63af75da2f7e7db9c7d096960e892195620c1aa7bf6c3f924a8ac3119412"
 )
 
 pkgver() {
@@ -30,7 +30,7 @@ pkgver() {
 prepare() {
     cd "${_pkgname}"
 
-    install ../lucide-static-1.33.0.ttf Lucide.ttf
+    install ../lucide-static-1.74.0.ttf Lucide.ttf
 
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target host-tuple
