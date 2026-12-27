@@ -1,7 +1,7 @@
 # Maintainer: Clemens Brunner <clemens dot brunner at gmail dot com>
 pkgname=python-pybv
 _name=${pkgname#python-}
-pkgver=0.8.1
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="A lightweight I/O utility for the BrainVision data format"
 arch=('any')
@@ -20,7 +20,7 @@ install=
 changelog=
 source=(https://files.pythonhosted.org/packages/source/${_name:0:1}/$_name/$_name-$pkgver.tar.gz)
 noextract=()
-sha256sums=('31cd29612d8d35eda752b992e79da1db9d81bdf9e703743cd863ab2eeb446f22')
+sha256sums=('42d69939132f7e48057156ecece21ed73efc19d8e4c9eec4ee42654a9da57569')
 
 build() {
     cd "$srcdir/$_name-$pkgver"
