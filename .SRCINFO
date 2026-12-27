@@ -1,10 +1,10 @@
 pkgbase = plot
 	pkgdesc = Plot on the command line
 	pkgver = 0.5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/annacrombie/plot
 	arch = x86_64
-	license = custom:MIT
+	license = MIT
 	checkdepends = valgrind
 	makedepends = meson
 	makedepends = ninja
