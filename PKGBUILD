@@ -7,8 +7,11 @@ arch=("i686" "x86_64")
 url="http://martin.hinner.info/mscompress/"
 license=("GPL2")
 #source=("ftp://ftp.penguin.cz/pub/users/mhi/mscompress/$pkgname-$pkgver.tar.bz2")
-source=("https://mirrors.kernel.org/gentoo/distfiles/$pkgname-$pkgver.tar.bz2")
+#source=("https://mirrors.kernel.org/gentoo/distfiles/$pkgname-$pkgver.tar.bz2")
+source=("https://distfiles.gentoo.org/distfiles/52/mscompress-0.3.tar.bz2")
+#source=("https://web.archive.org/web/20050518054116id_/ftp://ftp.penguin.cz/pub/users/mhi/mscompress/mscompress-0.3.tar.bz2")
 sha1sums=('76fd76b08ca62b20cf4aacef78e5030a4b08c285')
+sha256sums=('cdc3bf66865da9700d5f52a06602dfe3f9a6510bc53b97342957b1d71f026b77')
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
