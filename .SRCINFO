@@ -1,0 +1,19 @@
+pkgbase = r-muspadata
+	pkgdesc = Multi-sample multi-group spatially resolved transcriptomic data
+	pkgver = 1.6.0
+	pkgrel = 2
+	url = https://bioconductor.org/packages/muSpaData
+	arch = any
+	license = MIT
+	depends = r-experimenthub
+	optdepends = r-biocstyle
+	optdepends = r-ggplot2
+	optdepends = r-knitr
+	optdepends = r-r.utils
+	optdepends = r-rmarkdown
+	optdepends = r-spatialexperiment
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/muSpaData_1.6.0.tar.gz
+	md5sums = 56feb4cbb62edd0e76cef260cf90957f
+	b2sums = fbb876856a69698df17402aa7e8d53a6bcfd02e4e3a5bbbaf1c3911d14e5e013f4c2c317771b45b416f640cfec25273c00347f80b8920131a90bbb991707e6fc
+
+pkgname = r-muspadata
