@@ -4,19 +4,27 @@
 
 pkgname=unofficial-homestuck-collection
 pkgver=2.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc="The Unofficial Homestuck Collection"
 arch=('x86_64')
 url='https://homestuck.giovanh.com/unofficial-homestuck-collection/'
 license=('GPL-3.0-or-later' 'LicenseRef-chrome' 'LicenseRef-electron')
-makedepends=('nodejs-lts-jod' 'gendesk' 'yarn' 'electron' 'python' 'python-setuptools' 'git')
+makedepends=(
+    'electron'
+    'gendesk'
+    'git'
+    'libxcrypt-compat' # needed by the fpm binary electron-builder downloads
+    'nodejs-lts-jod'
+    'python'
+    'python-setuptools'
+    'yarn'
+)
 depends=(
     'alsa-lib'
     'at-spi2-core'
     'cairo'
     'dbus'
     'expat'
-    'gcc-libs'
     'gdk-pixbuf2'
     'glib2'
     'glibc'
@@ -24,10 +32,11 @@ depends=(
     'hicolor-icon-theme'
     'libcups'
     'libdrm'
+    'libgcc'
+    'libstdc++' # needed by the Flash plugin in the asset pack
     'libx11'
     'libxcb'
     'libxcomposite'
-    'libxcrypt-compat'
     'libxcursor'
     'libxdamage'
     'libxext'
