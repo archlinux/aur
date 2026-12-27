@@ -1,7 +1,7 @@
 pkgbase = python-basiciw
 	pkgdesc = Retrieve information such as ESSID or signal quality from wireless cards
 	pkgver = 0.2.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/enkore/basiciw
 	arch = x86_64
 	license = MIT
