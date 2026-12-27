@@ -4,7 +4,7 @@ pkgbase=vosk-api-git
 pkgname=(
     'vosk-api-git'
     'python-vosk-git')
-pkgver=0.3.50.r20.g625e44c
+pkgver=0.3.50.r34.g62eff59
 pkgrel=1
 _model_small_ver=0.15
 _model_spk_ver=0.4
@@ -87,7 +87,7 @@ build() {
     cmake -B build-clapack -S clapack \
         -DCMAKE_C_STANDARD:STRING='17' \
         -DCMAKE_POLICY_VERSION_MINIMUM:STRING='3.5.0' \
-        -Wno-dev
+        -Wno-author
     cmake --build build-clapack
     while read -r -d '' _file
     do
@@ -153,8 +153,9 @@ check() {
 
 package_vosk-api-git() {
     depends=(
-        'gcc-libs'
-        'glibc')
+        'glibc'
+        'libgcc'
+        'libstdc++')
     optdepends=(
         'java-runtime: for java bindings')
     provides=('vosk-api')
@@ -186,5 +187,5 @@ package_python-vosk-git() {
     _site_pkgs="$(python -c 'import site; print(site.getsitepackages()[0])')"
     python -m installer --destdir="$pkgdir" vosk-api/python/dist/*.whl
     rm "${pkgdir}${_site_pkgs}/vosk/libvosk.so"
-    ln -s ../../../libvosk.so "${pkgdir}${_site_pkgs}/vosk/libvosk.so"
+    ln -sr "${pkgdir}/usr/lib/libvosk.so" "${pkgdir}${_site_pkgs}/vosk/libvosk.so"
 }

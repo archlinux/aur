@@ -1,6 +1,6 @@
 pkgbase = vosk-api-git
 	pkgdesc = Offline speech recognition toolkit (git version)
-	pkgver = 0.3.50.r20.g625e44c
+	pkgver = 0.3.50.r34.g62eff59
 	pkgrel = 1
 	url = https://alphacephei.com/vosk/
 	arch = x86_64
@@ -40,8 +40,9 @@ pkgbase = vosk-api-git
 	sha256sums = 0cb76c2257a233bd5b08cb120c21d2a86082fb4ff108f40108d82bbbea01d568
 
 pkgname = vosk-api-git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	optdepends = java-runtime: for java bindings
 	provides = vosk-api
 	conflicts = vosk-api
@@ -54,6 +55,6 @@ pkgname = python-vosk-git
 	depends = python-srt
 	depends = python-tqdm
 	depends = python-websockets
-	depends = vosk-api-git=0.3.50.r20.g625e44c
+	depends = vosk-api-git=0.3.50.r34.g62eff59
 	provides = python-vosk
 	conflicts = python-vosk
