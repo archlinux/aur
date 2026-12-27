@@ -4,12 +4,12 @@
 pkgname=speedynote-bin
 _tagname='1.1.4'
 pkgver=${_tagname//-/.}
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple note app with good performance and PDF import support"
 arch=('x86_64')
 url="https://github.com/alpha-liu-01/SpeedyNote"
 license=('MIT')
-depends=('qt6-base' 'qt6-multimedia' 'poppler-qt6' 'sdl2-compat' 'glibc' 'gcc-libs')
+depends=('qt6-base' 'qt6-multimedia' 'poppler-qt6' 'sdl2-compat' 'glibc' 'libgcc' 'libstdc++')
 provides=('speedynote')
 conflicts=('speedynote' 'speedynote-git')
 source=("$pkgname-$pkgver.deb::https://github.com/alpha-liu-01/SpeedyNote/releases/download/v$_tagname/speedynote_${_tagname}-1_amd64.deb"
