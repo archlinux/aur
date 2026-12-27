@@ -1,13 +1,13 @@
 pkgbase = gori
 	pkgdesc = TUI web proxy (MITM) for inspecting, intercepting and replaying HTTP traffic.
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/hahwul/gori
 	arch = x86_64
 	license = Apache-2.0
-	source = gori-0.11.1::https://github.com/hahwul/gori/releases/download/v0.11.1/gori-v0.11.1-linux-x86_64
-	source = LICENSE-gori-0.11.1::https://raw.githubusercontent.com/hahwul/gori/refs/tags/v0.11.1/LICENSE
-	sha256sums = SKIP
-	sha256sums = SKIP
+	source = gori-0.12.0::https://github.com/hahwul/gori/releases/download/v0.12.0/gori-v0.12.0-linux-x86_64
+	source = LICENSE-gori-0.12.0::https://raw.githubusercontent.com/hahwul/gori/refs/tags/v0.12.0/LICENSE
+	sha256sums = 7fa1f4dbc7a140f1f9d4ec5117456baabf47ff99d3c40b42a30a52703c0c3554
+	sha256sums = c08cc1193b0e4b93e80ad4369dad510de8de3a071f7b931dfd321f157fb8e029
 
 pkgname = gori
