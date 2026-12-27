@@ -2,14 +2,15 @@
 
 pkgname=goose-desktop
 pkgver=1.64.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Goose Desktop (built from source) - an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM"
 arch=("x86_64")
 url="https://github.com/aaif-goose/goose"
 license=("Apache-2.0")
 depends=(
   "glibc"
-  "gcc-libs"
+  "libgcc"
+  "libstdc++"
   "gtk3"
   "libnotify"
   "nss"
