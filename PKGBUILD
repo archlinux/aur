@@ -1,6 +1,6 @@
 # Maintainer: Ramana Kumar <ramana@member.fsf.org>
 pkgname=besu
-pkgver=26.11.1
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="Hyperledger Ethereum Mainnet and Permissioned Network Client"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('java-runtime>=11' 'jemalloc')
 replaces=('pantheon')
 #changelog=
 source=("https://github.com/hyperledger/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('28336f46c44d6660e203546b51b8c81eea0cd3499ceff0d3e716f6b029e5e4f7')
+sha256sums=('4783f63c72b534f89494267513b7e1d25d4c4ab6499a02c9c92e6c2a110b6df2')
 
 check() {
   "$pkgname-$pkgver/bin/$pkgname" --version
