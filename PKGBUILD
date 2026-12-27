@@ -2,7 +2,7 @@
 #pigment-launcher but already compiled. github actions builds the tarball from the release tag:
 #https://github.com/SpeeNotPee/Pigment/blob/main/.github/workflows/release.yml
 pkgname=pigment-launcher-bin
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Roblox launcher and manager for Linux (drives the Sober runtime) — prebuilt"
 #sober dropped arm in sept 2026, so x86_64 is the only arch that can actually run roblox
@@ -19,7 +19,7 @@ optdepends=('flatpak: required to install and run the Sober runtime'
 options=('!debug')
 install=pigment-launcher-bin.install
 source=("$url/releases/download/v$pkgver/pigment-launcher-$pkgver-x86_64.tar.gz")
-sha256sums=('c81c6148e02f4dcbd159a382a1dcff050b749bee284f36b56bbc4dff5b08ab08')
+sha256sums=('f454fe99fde856fe2cc2d50912741d69102fc189d0e36d23427ee2d0eed49e14')
 
 package() {
   cp -a usr "$pkgdir/"

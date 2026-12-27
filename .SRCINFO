@@ -1,6 +1,6 @@
 pkgbase = pigment-launcher-bin
 	pkgdesc = Roblox launcher and manager for Linux (drives the Sober runtime) — prebuilt
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/SpeeNotPee/Pigment
 	install = pigment-launcher-bin.install
@@ -11,10 +11,10 @@ pkgbase = pigment-launcher-bin
 	optdepends = flatpak: required to install and run the Sober runtime
 	optdepends = xdg-utils: to set Pigment as the default roblox:// handler
 	optdepends = kservice: kbuildsycoca6, refreshes KDE menus after a handler change
-	provides = pigment-launcher=0.2.4
+	provides = pigment-launcher=0.2.5
 	conflicts = pigment-launcher
 	options = !debug
-	source = https://github.com/SpeeNotPee/Pigment/releases/download/v0.2.4/pigment-launcher-0.2.4-x86_64.tar.gz
-	sha256sums = c81c6148e02f4dcbd159a382a1dcff050b749bee284f36b56bbc4dff5b08ab08
+	source = https://github.com/SpeeNotPee/Pigment/releases/download/v0.2.5/pigment-launcher-0.2.5-x86_64.tar.gz
+	sha256sums = f454fe99fde856fe2cc2d50912741d69102fc189d0e36d23427ee2d0eed49e14
 
 pkgname = pigment-launcher-bin
