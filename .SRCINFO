@@ -1,17 +1,17 @@
 pkgbase = hjkl-bin
 	pkgdesc = Vim-modal terminal editor built on the hjkl engine (binary release)
-	pkgver = 0.48.0
+	pkgver = 0.49.0
 	pkgrel = 1
 	url = https://www.kryptic.sh/projects/hjkl/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = libxcb
-	provides = hjkl=0.48.0
+	provides = hjkl=0.49.0
 	conflicts = hjkl
-	source_x86_64 = hjkl-v0.48.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v0.48.0/hjkl-v0.48.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 65c340b22ede8598e9f0f7ceca63dd85c2f88d53fca797acb2a4946a78ac7442
-	source_aarch64 = hjkl-v0.48.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v0.48.0/hjkl-v0.48.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = fd2e982f8e723c6d53feedb99633ab56abb325f22b90868ddb061a94b1155d2b
+	source_x86_64 = hjkl-v0.49.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v0.49.0/hjkl-v0.49.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2d5c527ea4716467d937ede3dc1892db58d22068eec77d7e47947442ad04edd5
+	source_aarch64 = hjkl-v0.49.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v0.49.0/hjkl-v0.49.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 57e944cc8c46f0c72334252458f67c7dc8345da2c0af28fe642718aec47eb77b
 
 pkgname = hjkl-bin

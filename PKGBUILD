@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=hjkl-bin
 _pkgname=hjkl
-pkgver=0.48.0
+pkgver=0.49.0
 pkgrel=1
 pkgdesc="Vim-modal terminal editor built on the hjkl engine (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ depends=('libxcb')
 
 source_x86_64=("hjkl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v${pkgver}/hjkl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hjkl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v${pkgver}/hjkl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('65c340b22ede8598e9f0f7ceca63dd85c2f88d53fca797acb2a4946a78ac7442')
-sha256sums_aarch64=('fd2e982f8e723c6d53feedb99633ab56abb325f22b90868ddb061a94b1155d2b')
+sha256sums_x86_64=('2d5c527ea4716467d937ede3dc1892db58d22068eec77d7e47947442ad04edd5')
+sha256sums_aarch64=('57e944cc8c46f0c72334252458f67c7dc8345da2c0af28fe642718aec47eb77b')
 
 package() {
     install -Dm755 "$srcdir/hjkl" "$pkgdir/usr/bin/hjkl"
