@@ -6,7 +6,6 @@ pkgbase = bochs
 	arch = x86_64
 	arch = pentium4
 	arch = i686
-	arch = i486
 	license = LGPL
 	depends = libgcc
 	depends = libstdc++
