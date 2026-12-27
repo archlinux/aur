@@ -1,7 +1,7 @@
 # Maintainer: username227 <gfrank227 at gmail dot com> 
 
 pkgname=deemix-remastered
-pkgver=2.6.9
+pkgver=2.6.10
 pkgrel=1
 pkgdesc='Deemix Remastered is exactly what it sounds like: the classic downloader, remastered. Download music from deezer.'
 url=https://github.com/DRAZY/deemix-remastered
@@ -12,7 +12,7 @@ depends=('electron' 'hicolor-icon-theme')
 makedepends=('git' 'npm' 'nodejs' 'libxcrypt-compat')
 source=("git+$url#tag=v${pkgver}"
 		"deemix-app.desktop")
-b2sums=('2c9252596c932e043aa71b9ae44cb884916fe63703193ea81c4c9854c9b1a2433fcac00ee5f1d039b8dfb4af0c40776ce496340fb976471561ff0ec2c9ee3287'
+b2sums=('5f6fd888199f47aa7984f97b5a0230bfbb5cc5406b93146a086450dfe7911fa967bd799b91805abc741aef55564f7fdd8a9571c698e1412f20689fee80ff5fd7'
         '974c2586ac5a59e6ace3d6313f013ddb3cd153553d35e3dd0efbb86005043c88aad23c7cb47b666185f71706357e455258fac1a89c6684c85af8b8f8821be6a4')
 options=(!debug)
 build() {
