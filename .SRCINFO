@@ -1,6 +1,6 @@
 pkgbase = companion-satellite
 	pkgdesc = Bitfocus Companion Satellite - connects local Stream Decks to a remote Companion instance
-	pkgver = 3.9.1
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://github.com/bitfocus/companion-satellite
 	install = companion-satellite.install
@@ -17,7 +17,7 @@ pkgbase = companion-satellite
 	depends = hidapi
 	depends = fontconfig
 	depends = systemd-libs
-	source = companion-satellite-3.9.1.tar.gz::https://github.com/bitfocus/companion-satellite/archive/refs/tags/v3.9.1.tar.gz
-	sha256sums = 163060d700c724026f80d1f0ab64c87e8a7b3a8b88037f9457109b19562a1b8e
+	source = companion-satellite-3.10.0.tar.gz::https://github.com/bitfocus/companion-satellite/archive/refs/tags/v3.10.0.tar.gz
+	sha256sums = a2aa1ca7102647f4f2f36200c7ac1338689a9cb702c444036a88cb468c46c355
 
 pkgname = companion-satellite
