@@ -1,0 +1,16 @@
+pkgbase = gibdns-cloudflare
+	pkgdesc = gibdns provider for Cloudflare DNS
+	pkgver = 0.4.0
+	pkgrel = 2
+	url = https://gitfield.org/gibdns/gibdns-cloudflare
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	makedepends = go
+	depends = glibc
+	depends = ca-certificates
+	options = !debug
+	source = gibdns-cloudflare-0.4.0.tar.gz::https://gitfield.org/api/v1/repos/gibdns/gibdns-cloudflare/archive/v0.4.0.tar.gz
+	b2sums = f1884a8024d91f22a910061ff07e0d0e00253985bd0cc1b643b3d4bc8d3be0dd87e3c80e4b229deb1530cf925f9b4af8720d9639069b64bcf8027b08d45402b5
+
+pkgname = gibdns-cloudflare
