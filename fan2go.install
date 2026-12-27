@@ -1,7 +1,7 @@
 # Upgrade warnings for the fan2go and fan2go-git Arch packages.
 #
 # Maintained in https://github.com/markusressel/fan2go/tree/master/packaging/aur and copied into both AUR packages by
-# packaging/aur/publish.sh. See RELEASING.md for how to add an entry.
+# releasekit (releasekit.toml). See RELEASING.md for how to add an entry.
 #
 # Each entry starts with a line "== <version>", followed by the upgrade notes for that version. post_upgrade prints
 # every entry whose version is newer than the installed one and not newer than the new one. Keep entries ordered
@@ -9,6 +9,13 @@
 
 _fan2go_upgrade_notes() {
 	cat <<'NOTES'
+== 1.0.0
+Run `sudo fan2go -c /etc/fan2go/fan2go.yaml config validate` before restarting: fan2go 1.0.0 refuses old config forms and names the fix.
+Every duration needs a unit (`tempSensorPollingRate: 200` becomes `200ms`). NVIDIA fans take PWM values 0..255 instead of percent.
+cmd fans and sensors run as the user fan2go: add `runAsRoot: true` to commands that need root.
+Replace your own copy of fan2go.service in /etc/systemd/system, if you have one, with the new unit.
+A failing sensor hands its fans back to the BIOS (onSensorFailure: restore); set `onSensorFailure: max` for full speed.
+statistics.host defaults to 127.0.0.1; environment overrides need the FAN2GO_ prefix; config errors exit with 78.
 NOTES
 }
 

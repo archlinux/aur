@@ -1,10 +1,10 @@
 # Maintainer: markusressel <mail+archlinuxaur@markusressel.de>
 #
 # This file is maintained in https://github.com/markusressel/fan2go/tree/master/packaging/aur/fan2go-git
-# and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
+# and published to the AUR with releasekit (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=fan2go-git
-pkgver=0.16.0.r332.g50c8216
-pkgrel=2
+pkgver=0.16.0.r465.g5fd4b9a
+pkgrel=1
 pkgdesc="A simple daemon providing dynamic fan speed control based on temperature sensors"
 arch=('x86_64')
 url="https://github.com/markusressel/fan2go"
@@ -22,7 +22,9 @@ sha256sums=('SKIP')
 
 pkgver() {
 	cd "$srcdir/${pkgname%-git}"
-	git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+	# without pre-release tags: pacman sorts 1.0.0.rc.1.r3.gabc1234 after 1.0.0.r0.gabc1234, so users who built it
+	# wouldn't get the release
+	git describe --long --tags --exclude '*-*' | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
@@ -47,6 +49,11 @@ package() {
 	cd "$srcdir/${pkgname%-git}"
 	install -Dt ${pkgdir}/usr/bin -m755 bin/fan2go
 	install -Dt ${pkgdir}/usr/lib/systemd/system/ -m644 fan2go.service
+	# the user that cmd fans and sensors run as, pacman creates it with systemd-sysusers (the CI of a pull request
+	# builds master, which may not have the file yet)
+	if [ -f packaging/sysusers/fan2go.conf ]; then
+		install -Dm644 packaging/sysusers/fan2go.conf "${pkgdir}/usr/lib/sysusers.d/fan2go.conf"
+	fi
 	install -Dt ${pkgdir}/usr/share/${pkgname%-git} -m644 fan2go.yaml
 	install -Dt "${pkgdir}/usr/share/licenses/${pkgname}" -m644 LICENSE
 }
