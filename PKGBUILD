@@ -17,7 +17,7 @@
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
          plasma-fusion-copytext plasma-fusion-style plasma-fusion-launcherentry)
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
