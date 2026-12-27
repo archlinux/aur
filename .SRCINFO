@@ -1,6 +1,6 @@
 pkgbase = maptool-bin
 	pkgdesc = An open source virtual tabletop program
-	pkgver = 1.18.9
+	pkgver = 1.18.10
 	pkgrel = 1
 	url = https://www.rptools.net/toolbox/maptool/
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = maptool-bin
 	optdepends = gvfs: access virtual filesystem
 	provides = maptool
 	conflicts = maptool
-	source = https://github.com/RPTools/maptool/releases/download/1.18.9/maptool_1.18.9-amd64.deb
-	sha256sums = bbce0a5d699aceb7d04ffd6fa5ad5835e4cc6f9abba1dde35e5a1c8164bf3649
+	source = https://github.com/RPTools/maptool/releases/download/1.18.10/maptool_1.18.10-amd64.deb
+	sha256sums = 2bdc79389c396965aeb4aefd918c302e084ecbb1799fd0f5f98cede42251b0eb
 
 pkgname = maptool-bin
