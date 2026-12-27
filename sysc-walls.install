@@ -43,9 +43,12 @@ post_upgrade() {
 
 SYSC-WALLS UPGRADED
 
-v1.4.1 changes:
-  - Find sysc-walls-display beside the install path and under ~/.local/bin.
-  - Preserve animation.file when saving daemon config.
+v1.5.0 changes:
+  - "sysc-walls-client set" saves several settings at once, or none of them.
+  - New settings for artwork, date and time, and their position.
+  - Custom artwork is kept, and idle.min_duration is honoured.
+  - "sysc-walls-daemon -stop" stops the running daemon.
+  - The ansi-love effect is gone; the default effect is used in its place.
 
 Restart the service to apply changes:
     systemctl --user restart sysc-walls.service
