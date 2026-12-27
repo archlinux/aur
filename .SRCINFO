@@ -11,6 +11,7 @@ pkgbase = obs-downstream-keyer
 	makedepends = vulkan-headers
 	depends = obs-studio>=30
 	depends = glibc
+	depends = libgcc
 	depends = libstdc++
 	depends = qt6-base
 	source = obs-downstream-keyer::git+https://github.com/exeldro/obs-downstream-keyer#commit=b3d1a8b337b83dc9d543f77cbffff237c9b429d0

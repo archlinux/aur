@@ -7,7 +7,7 @@ pkgdesc="Add a Downstream Keyer dock to OBS studio"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/downstream-keyer.1254/"
 license=("GPL-2.0-or-later")
-depends=("obs-studio>=30" "glibc" "libstdc++" "qt6-base")
+depends=("obs-studio>=30" "glibc" "libgcc" "libstdc++" "qt6-base")
 makedepends=("cmake" "git" "vulkan-headers")
 source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=b3d1a8b337b83dc9d543f77cbffff237c9b429d0")
 sha256sums=("SKIP")
