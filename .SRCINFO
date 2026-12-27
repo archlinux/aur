@@ -1,6 +1,6 @@
 pkgbase = oh-my-posh
 	pkgdesc = A prompt theme engine for any shell.
-	pkgver = 33.4.2
+	pkgver = 33.6.1
 	pkgrel = 1
 	url = https://github.com/JanDeDobbeleer/oh-my-posh
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = oh-my-posh
 	makedepends = go
 	makedepends = gcc
 	depends = glibc
-	source = oh-my-posh-33.4.2.tar.gz::https://github.com/JanDeDobbeleer/oh-my-posh/archive/v33.4.2.tar.gz
-	sha256sums = a9eb658527d143390c370dd7191d1043815ffba0e52c28b316d5899c719e17ef
+	source = oh-my-posh-33.6.1.tar.gz::https://github.com/JanDeDobbeleer/oh-my-posh/archive/v33.6.1.tar.gz
+	sha256sums = 81f57901a729ebfda11f769ebb9c929c360a58c5e9ebed3ffc7f260c0f71977c
 
 pkgname = oh-my-posh
