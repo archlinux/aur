@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r112.g69a5a2e
+pkgver=r113.gc47608e
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -63,8 +63,8 @@ optdepends=(
   'zbar: scan code tool'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r112.g69a5a2e/speshell-r112.g69a5a2e-x86_64.tar.zst')
-sha256sums=('d1681ac716574fe6e21e9e361aad173e9d65c84ae2bb244f8e0cb480f2ca1f72')
+source=('https://github.com/vcoscrato/speshell/releases/download/r113.gc47608e/speshell-r113.gc47608e-x86_64.tar.zst')
+sha256sums=('69cb3b1d3ef897a89a60bef51018bab4a023b205eb28ae4704f57ae59b9e0ac2')
 
 package() {
   cp -a usr "$pkgdir/"
