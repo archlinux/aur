@@ -1,8 +1,8 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=crossdock
-pkgver=0.2.0
+pkgver=0.4.1
 pkgrel=1
-pkgdesc="Publish packages as signed apt, pacman, RPM and GooGet repositories (with server and systemd units)"
+pkgdesc="Publish packages as signed apt, pacman, RPM, GooGet and Munki repositories (with server and systemd units)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jm2/crossdock"
 license=('GPL-3.0-or-later')
@@ -12,7 +12,7 @@ optdepends=('gnupg: sign with a GnuPG keyring or smartcard (signing.gnupg_home)'
             'firewalld: the bundled crossdock service definition')
 backup=('etc/crossdock/crossdock.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cfbf0ee3f1589c3e95e711c2c0554dc331ec98e3740f6fce32cc65cc07180b2e')
+sha256sums=('6a359ed1b07c1671c41d9a64e67446877ea697e339aaaf7ac00802ee9fbd2bbd')
 
 # Arch Go package guidelines: the repository's go, never a downloaded
 # toolchain (go.mod pins go1.27.3), modules fetched in prepare(), and a PIE
