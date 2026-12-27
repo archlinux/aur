@@ -1,7 +1,7 @@
 # Maintainer: Philip Hauser
 # SPDX-License-Identifier: 0BSD
 pkgname=apex-gp-bin
-pkgver=0.12.7
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Open-wheel racing game with steering wheel force feedback'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('apex-gp')
 options=('!strip' '!debug')
 _dist="ApexGP-${pkgver}-linux-x86_64"
 source=("$url/dl/$_dist.tar.gz" 'apex-gp.desktop')
-sha256sums=('4c88ad5f2a55930827216ed9fa2eb88c974fd8348667cf5208055eae6a0612c9'
+sha256sums=('3156747bb479a8e3ee0e547cd6d8a07865f94d889b558a3b8109d940eb16e0ad'
             'd2f109fd04d30e24f10afd1691da0e7b6bac174d83de70bedb5cb77c15b66891')
 
 build() {
