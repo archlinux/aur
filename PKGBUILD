@@ -2,8 +2,8 @@
 
 _pkgname=wechat-devtools
 pkgname="${_pkgname}"-appimage
-pkgver=2.02.2612010
-pkgrel=4
+pkgver=2.02.2612020
+pkgrel=1
 pkgdesc="The development tools for wechat projects"
 arch=(x86_64)
 url="https://github.com/msojocs/wechat-web-devtools-linux"
@@ -29,7 +29,7 @@ source_x86_64=(
     'wechat-devtools.desktop'
 )
 noextract=("${_appimage}")
-sha256sums_x86_64=('743c2b073c667a72fe2d5205e403bca2767c586c45694324b1ae111db0973653'
+sha256sums_x86_64=('67d72215c405577069891f78897fb4ad6b75f72d75b20636c619dee4e0654e27'
                    'c1079fb390d01702e00e9789e9fd9a9d363be19d5ca8c45dc4c4538c8d8d368c')
 
 prepare() {

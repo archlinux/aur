@@ -1,7 +1,7 @@
 pkgbase = wechat-devtools-appimage
 	pkgdesc = The development tools for wechat projects
-	pkgver = 2.02.2612010
-	pkgrel = 4
+	pkgver = 2.02.2612020
+	pkgrel = 1
 	url = https://github.com/msojocs/wechat-web-devtools-linux
 	arch = x86_64
 	license = MIT
@@ -15,11 +15,11 @@ pkgbase = wechat-devtools-appimage
 	depends = nss
 	conflicts = wechat-devtools
 	conflicts = wechat-devtools-bin
-	noextract = wechat-devtools-appimage-2.02.2612010.AppImage
+	noextract = wechat-devtools-appimage-2.02.2612020.AppImage
 	options = !strip
-	source_x86_64 = wechat-devtools-appimage-2.02.2612010.AppImage::https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v2.02.2612010-1/WeChat_Dev_Tools_v2.02.2612010-1_x86_64_linux.AppImage
+	source_x86_64 = wechat-devtools-appimage-2.02.2612020.AppImage::https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v2.02.2612020-1/WeChat_Dev_Tools_v2.02.2612020-1_x86_64_linux.AppImage
 	source_x86_64 = wechat-devtools.desktop
-	sha256sums_x86_64 = 743c2b073c667a72fe2d5205e403bca2767c586c45694324b1ae111db0973653
+	sha256sums_x86_64 = 67d72215c405577069891f78897fb4ad6b75f72d75b20636c619dee4e0654e27
 	sha256sums_x86_64 = c1079fb390d01702e00e9789e9fd9a9d363be19d5ca8c45dc4c4538c8d8d368c
 
 pkgname = wechat-devtools-appimage
