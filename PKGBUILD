@@ -5,7 +5,7 @@
 pkgname=wps-office-2019-freetype
 _pkgname=wps-office
 pkgver=11.1.0.11723
-pkgrel=1
+pkgrel=2
 _ftver=2.13.3
 pkgdesc='WPS Office 2019 English edition with a private FreeType compatibility fix'
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('LicenseRef-WPS-EULA' 'FTL OR GPL-2.0-or-later')
 depends=('fontconfig' 'libxrender' 'desktop-file-utils' 'shared-mime-info'
          'xdg-utils' 'glu' 'sdl2-compat' 'libxml2-legacy' 'libpulse'
          'hicolor-icon-theme' 'libxss' 'sqlite' 'libtool' 'libxslt'
-         'libjpeg-turbo' 'libtiff5' 'glibc' 'gcc-libs' 'zlib' 'bzip2'
+         'libjpeg-turbo' 'libtiff5' 'glibc' 'libgcc' 'libstdc++' 'zlib' 'bzip2'
          'libpng' 'harfbuzz' 'brotli' 'libxrandr' 'libxkbcommon' 'qrencode'
          'nspr' 'libxv' 'libxdamage' 'libxkbcommon-x11' 'libice' 'nss'
          'gtk3' 'libsm' 'libxcomposite' 'libxtst' 'qt5-base' 'gdk-pixbuf2'
