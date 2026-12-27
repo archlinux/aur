@@ -1,12 +1,12 @@
 # Maintainer: Jason Scurtu <code@xarbit.dev>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 #
-# Development AUR package — builds the latest `main`. CI renders 2.0.0.r1787.g02b3489b
+# Development AUR package — builds the latest `main`. CI renders 2.0.0.r1803.g1b73e779
 # with the current VCS version (base.r<count>.g<sha>) so the AUR page
 # shows a live version; pkgver() recomputes it at build time. CI keeps
 # this in sync — edit this template, not the AUR repo.
 pkgname=plasma6-applets-appgrid-git
-pkgver=2.0.0.r1787.g02b3489b
+pkgver=2.0.0.r1803.g1b73e779
 pkgrel=1
 pkgdesc="An application launcher for KDE Plasma that you arrange yourself (development build source)"
 arch=('x86_64')
