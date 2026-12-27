@@ -1,17 +1,17 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=sysc-terminal
-pkgver=0.3.1
-pkgrel=2
+pkgver=0.3.3
+pkgrel=1
 pkgdesc="Live terminal-art wallpapers for Niri"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Nomadcxx/sysc-terminal"
 license=('MIT' 'CC0-1.0' 'CC-BY-4.0' 'CC-BY-NC-4.0' 'CC-BY-SA-4.0' 'CC-BY-NC-SA-4.0')
 depends=('niri' 'ttf-jetbrains-mono')
 optdepends=('sysc-shell: select effects from the desktop')
-makedepends=('go>=1.26.4')
+makedepends=('go>=1.26.10')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nomadcxx/sysc-terminal/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5db50bc5c14c782eba6db4a882a88c4c185788c6c1938824652934f69a3b4ced')
+sha256sums=('08f2834fd1043d3e5f896a09340b1c4e3836f1b0972105d2bfde505af43c2569')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"

@@ -6,7 +6,7 @@ post_install() {
                        ▀▀▀▀  ▀▀▀▀▀ ▀▀▀▀   ▀▀▀▀ ▀     ▀
                       //  SEE YOU SPACE COWBOY //
 
-v0.3.1 halves wallpaper blur cost, damages only changed cells, and keeps wide glyphs painted.
+v0.3.3 fixes effects that never started on sysc-compositor.
 
 Select an effect in sysc-shell Settings, or run sysc-terminal --list.
 Docs: https://nomadcxx.github.io/sysc/docs/
