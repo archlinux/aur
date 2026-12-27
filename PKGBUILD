@@ -3,18 +3,25 @@
 pkgname=serial-monitor-rust-bin
 _pkgname=serial-monitor-rust
 pkgver=0.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Serial Monitor and Plotter written in Rust (pre-compiled binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/hacknus/serial-monitor-rust"
 license=('GPL3')
 options=('!strip' '!debug')
 depends=(
-  'gtk3'
-  'libxcb'
-  'openssl'
-  'gcc-libs'
+  'libgcc'
+  'libglvnd'
   'libudev.so'
+  'libx11'
+  'libxcb'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxrender'
+  'openssl'
+  'wayland'
 )
 provides=('serial-monitor-rust')
 conflicts=('serial-monitor-rust')
