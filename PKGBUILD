@@ -1,7 +1,7 @@
 # Maintainer: sum01 <sum01@protonmail.com>
 pkgname=cpp-httplib-compiled
 _pkgname='cpp-httplib'
-pkgver=0.72.0
+pkgver=0.73.0
 pkgrel=1
 pkgdesc='A C++ HTTP/HTTPS server and client library (compiled version)'
 arch=('x86_64' 'i686')
@@ -14,7 +14,7 @@ depends=('openssl>=3' 'zlib' 'brotli' 'zstd')
 makedepends=('cmake>=3.28' 'python>=3' 'ninja>=1.11')
 checkdepends=('gtest')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/yhirose/cpp-httplib/archive/v$pkgver.tar.gz")
-sha512sums=('46698c700a05a787885d77c66ef2ab5ff4ffc1bb9395bad2510fffa8faca5517c209ab1f9242e018501724d582280a558fed11692449403c4688c669b9fa3634')
+sha512sums=('db708970080dc0ceb27b048d48826e0d36d5cbeeb562137027c475c20583276117b757b39ad6a3a712c55a72e32cc82715f13088150619559ec44154e77d827f')
 build() {
 	mkdir -p "$srcdir/$_pkgname-$pkgver/build"
 	cd "$srcdir/$_pkgname-$pkgver/build"
