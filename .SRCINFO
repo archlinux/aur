@@ -1,15 +1,15 @@
 pkgbase = rav1d
 	pkgdesc = An AV1 cross-platform decoder
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/memorysafety/rav1d/
 	arch = x86_64
 	license = BSD-2-Clause
 	checkdepends = meson
 	makedepends = cargo
 	makedepends = nasm
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	source = https://github.com/memorysafety/rav1d/archive/v1.1.0/rav1d-1.1.0.tar.gz
 	source = 010-rav1d-fix-warnings-with-newer-toolchains.patch
 	source = rav1d.pc.in

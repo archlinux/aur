@@ -2,14 +2,14 @@
 
 pkgname=rav1d
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='An AV1 cross-platform decoder'
 arch=('x86_64')
 url='https://github.com/memorysafety/rav1d/'
 license=('BSD-2-Clause')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc')
 makedepends=(
     'cargo'
     'nasm')
