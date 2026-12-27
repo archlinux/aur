@@ -6,7 +6,7 @@ _appname=oy
 pkgname=${_gitname}-bin
 pkgdesc="A diff viewer that works two ways: step through changes or review a classic scrollable diff"
 
-pkgver=0.1.72
+pkgver=0.1.73
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -48,7 +48,7 @@ sha256sums=('ada39b6fcd5ff630d02ab5b802a0000cc688ef6c1f1e05778e363db63d1df4a3'
             '7d1c3a6497dcab5f41745e3cac597e0e9ec2fc02e2fc3d9803b3c1ecc42d0f99'
             'ec6ac087fa0b1328a204bf06cd45098f4ec1155898ef926986dc78ff737376c7'
             '6a3476fa886d241ec2a08b6739b2f927b7cc071b4a160797aa7b51622fdaf7c9'
-            'ee067e304a7cdcc0a52a47e9afadb8decc8e68c272c34a4b2a9487bbd1cb7286'
+            '3375bd05b81cc54b7e6925c4c4942e94be4b12d58f6f50d800441505f2026edb'
             '263bebbff5b861829ff8bc01779e97ebdcfdf0d2a69123b9fdc25ad92f8fffc5'
             '5468cb844c9ee70fdf2506a9df700c86e7ec960dfbf18e5f59ecf14f8128a72a'
             'd21b588b43d757e3d442de40f0d183aa7f6e94202973c5bd4d10c38154599866'
@@ -58,7 +58,7 @@ sha256sums=('ada39b6fcd5ff630d02ab5b802a0000cc688ef6c1f1e05778e363db63d1df4a3'
             'e87471d7c2944cfe49c9e1254ac14fe8fc1dda5826b079d3a488c53dd314918b'
             'd81308529db4f60ab7b16e2c913c346808dc31c84b8e57ac602069e32e720b94'
             '2f10208524d1fe121283259377cad67b846a4ddde30a513968a355e468dde978')
-sha256sums_x86_64=('a7db570c249f99db741ed64b38096e8c012c61e7eb5e02fdc6f6fda8c70298e3')
+sha256sums_x86_64=('289e2ec024a071accadfc3b6b5e64fb0d902a1454fd01a5410b869efb69f7ff1')
 
 
 package() {
