@@ -1,6 +1,6 @@
 pkgbase = openchamber
 	pkgdesc = Desktop and web interface for OpenCode AI agent
-	pkgver = 2.12.0
+	pkgver = 2.12.1
 	pkgrel = 1
 	url = https://github.com/btriapitsyn/openchamber
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = openchamber
 	makedepends = patchelf
 	depends = nodejs
 	depends = bash
-	noextract = web-2.12.0.tgz
-	source = https://registry.npmjs.org/@openchamber/web/-/web-2.12.0.tgz
-	sha256sums = 408f39b95cf0656a86bcff203b22f3f40240ccd17106291a48b0556f465ab4ab
+	noextract = web-2.12.1.tgz
+	source = https://registry.npmjs.org/@openchamber/web/-/web-2.12.1.tgz
+	sha256sums = f26bd5669f865740a8dbd23a0b545d07af0472480b0805c7df20ff3fece383aa
 
 pkgname = openchamber
