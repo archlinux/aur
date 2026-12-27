@@ -175,6 +175,8 @@ azur-promilia --cursor-scale 1080     # 4K 输出下按 1080p 基准，光标约
 ```
 
 - 需要安装 `gamescope`（`optdepends`）
+- **只启动游戏本体**，官方启动器不参与、也不会被套进 gamescope
+  （登录/更新/下载仍用普通 `azur-promilia`）
 - 只影响这个游戏进程的光标，**不动桌面光标**
 - 长期生效写进 `~/.config/azur-promilia/env`：
 
@@ -183,3 +185,4 @@ export AZUR_CURSOR_SCALE=1080
 ```
 
 - 不想要全屏嵌套窗口可设 `export AZUR_GAMESCOPE_FULLSCREEN=0`
+- 想让启动器也被套住（旧行为）可设 `export AZUR_GAMESCOPE_WHOLE=1`

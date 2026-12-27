@@ -59,6 +59,14 @@ ensure_layout() {
 }
 
 setup_env() {
+    # gamescope 嵌套模式需要 Wayland 会话环境；终端里启动时可能没带
+    if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -d "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" ]; then
+        for _w in "$XDG_RUNTIME_DIR"/wayland-*; do
+            [ -S "$_w" ] && { export WAYLAND_DISPLAY="${_w##*/}"; break; }
+        done
+    fi
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
     export STEAM_COMPAT_DATA_PATH="$PREFIX_DIR"
     export STEAM_COMPAT_CLIENT_INSTALL_PATH="${STEAM_COMPAT_CLIENT_INSTALL_PATH:-$HOME/.steam/steam}"
     export WINEDEBUG="${AZUR_WINEDEBUG:--all}"
@@ -83,21 +91,26 @@ setup_env() {
     [ -n "${AZUR_DXVK_HUD:-}" ] && export DXVK_HUD="$AZUR_DXVK_HUD"
 
     RUN=()
+    GS=()
 
     # 游戏用的是 Unity 自绘的 32×32 硬件光标，系统光标设置（XCURSOR_SIZE / Xcursor.size）
-    # 对比无效。唯一可行的放大方式是用 gamescope 包一层，--cursor-scale-height 按输出高度
+    # 对游戏无效。唯一可行的放大方式是用 gamescope 包一层，--cursor-scale-height 按输出高度
     # 线性放大光标（AZUR_CURSOR_SCALE=1080 表示 4K 输出下按 1080p 基准缩放，光标约 ×2）。
+    # 默认用「分离模式」：官方启动器在 gamescope 外，只有游戏本体在里面（防止启动器也被套住）。
     if [ -n "${AZUR_CURSOR_SCALE:-}" ]; then
         have gamescope || die "AZUR_CURSOR_SCALE 需要安装 gamescope"
-        local res gs
+        local res
         res="$(xrandr --current 2>/dev/null | awk '/\*/ {print $1; exit}')"
         res="${res:-3840x2160}"
-        gs=(gamescope -W "${res%x*}" -H "${res#*x}" --cursor-scale-height "$AZUR_CURSOR_SCALE")
+        GS=(gamescope -W "${res%x*}" -H "${res#*x}" --cursor-scale-height "$AZUR_CURSOR_SCALE")
         if [ "${AZUR_GAMESCOPE_FULLSCREEN:-1}" = "1" ]; then
-            gs+=(-f)
+            GS+=(-f)
         fi
-        gs+=(--)
-        RUN=("${gs[@]}")
+        GS+=(--)
+        # 兼容旧行为：AZUR_GAMESCOPE_WHOLE=1 时整条链路（含启动器）都放进 gamescope
+        if [ "${AZUR_GAMESCOPE_WHOLE:-0}" = "1" ]; then
+            RUN=("${GS[@]}")
+        fi
     fi
 
     if [ "${AZUR_MANGOHUD:-0}" = "1" ]; then
@@ -379,7 +392,31 @@ start_game() {
     fi
 
     x11_preflight
+
+    # 分离模式：启动器在 gamescope 外，游戏本体在 gamescope 内
+    if [ "${#GS[@]}" -gt 0 ]; then
+        start_split
+        return
+    fi
+
     exec ${RUN[@]+"${RUN[@]}"} "$PROTON" run "$(win_path "$launcher")"
+}
+
+# 分离模式：只启动游戏本体，并把它单独放进 gamescope（官方启动器不参与，
+# 所以启动器不会被套进 gamescope）。登录态持久化在共享状态里，本体可直接启动。
+# 需要启动器（登录/更新/下载）时用不带 --cursor-scale 的普通启动。
+start_split() {
+    local win_game
+    game_ready || die "游戏本体未安装，先用 azur-promilia 打开启动器安装"
+    win_game="$(win_path "$GAME_DIR/AzurPromilia.exe")"
+
+    echo "启动游戏本体（gamescope 内，光标缩放 ${AZUR_CURSOR_SCALE}）……"
+    # gamescope 的“主进程”是 bash 等待脚本：proton run 会提前返回，必须自己等游戏退出，
+    # 否则 gamescope 会立刻关闭、游戏被 systemd 收养，光标缩放也失效。
+    "${GS[@]}" bash -c '
+        "$1" run "$2" -start=azurpromilia_launcher
+        while pgrep -x AzurPromilia.ex >/dev/null 2>&1; do sleep 2; done
+    ' _ "$PROTON" "$win_game"
 }
 
 bridge_login() {
@@ -422,7 +459,8 @@ usage() {
   --bridge        桥接登录：登录面板显示在 Linux 原生窗口（登录失效时用）
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
-  --cursor-scale H 用 gamescope 放大游戏内光标（按高度 H 基准，4K 下写 1080）
+  --cursor-scale H 只启动游戏本体并用 gamescope 放大光标（按高度 H 基准，4K 下写 1080）
+                  启动器不参与、不会被套进 gamescope；登录/更新仍用不带此参数的启动
   --nofade        反虚化补丁：status | install --accept-risk | restore
                   （仅国服；资源随包分发，默认不应用）
 
