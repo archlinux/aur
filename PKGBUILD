@@ -2,7 +2,7 @@
 
 pkgname=python-crowdin-api-client
 pkgdesc='Lightweight interface to the Crowdin API'
-pkgver=1.30.0
+pkgver=1.30.1
 pkgrel=1
 url='https://support.crowdin.com/api/v2/'
 license=('MIT')
@@ -29,7 +29,7 @@ source=(
   "git+https://github.com/crowdin/crowdin-api-client-python.git#tag=$pkgver"
 )
 sha256sums=(
-  '1c013e7d9529dd18d3d21b41616d03d87ccceb1dc9e88ea53127d6f9791dea39'
+  'c53f740b3080c7c600fbfb568a12003807fcbdeb0951a50fc931e96d08b4ca7f'
 )
 
 build() {
