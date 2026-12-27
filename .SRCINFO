@@ -1,0 +1,22 @@
+pkgbase = ultrarig-installer-cube-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for the Cube Baby (beta). Support: https://github.com/manuaguirre9/ultrarig
+	pkgver = 39
+	pkgrel = 1
+	url = https://ultrarig.app/cube
+	arch = x86_64
+	license = LicenseRef-PolyForm-Strict-1.0.0
+	depends = polkit
+	depends = glibc
+	depends = libxcb
+	depends = fontconfig
+	depends = freetype2
+	depends = systemd-libs
+	depends = zlib
+	options = !strip
+	options = !debug
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/cube-u39/UltraRig-Cube-Installer-U39-14fab-linux-x64.tar.gz
+	source = LICENSE-39.md::https://raw.githubusercontent.com/manuaguirre9/ultrarig/cube-u39/LICENSE.md
+	sha256sums = 3a3e00508f81d1e5a12ff4d8d5b24c3d36da4d5d3ca0d6b0e16f67c0c1a6aa9d
+	sha256sums = 9e3e496485a5187844245b76ad148e7287e3cc70a109c6662179e793173cc88c
+
+pkgname = ultrarig-installer-cube-bin
