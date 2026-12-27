@@ -5,7 +5,7 @@ _pkgname=numr
 pkgname=${_pkgname}-bin
 pkgdesc="A text calculator for natural language expressions with a vim-style TUI"
 
-pkgver=0.11.2
+pkgver=0.12.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -30,11 +30,11 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[1]}.tar.gz")
 sha256sums=('7851847b55641a91669dd13de53acadab3c574d7ae2161247942ca0a2ed84044'
             '06fc42628c1b79425dea3e8941ccda9e006159ddcb7a23dae8b616247060d958'
-            '3c7df587f68df2d1d9a4731f5f6d7081395c4c2299db62db2311f75628ead20a'
+            '6e8f95bb4c256c5b1dad4f9bea13bf48638aaa9f5ef2773c9d3fe45d96b9a44a'
             'b482cc658077327484af6eda7d096e79614371f2015210d57f808c8a42b97a2f'
             'd606ed9e171d1b6c0fc38573e5509c4b70d9df40c8a736c78455382c7559ea2b')
-sha256sums_x86_64=('56fcb9e6f59fab203ab084eeeee346e13c400fa47e74ffcd7c23f49cc3886182')
-sha256sums_aarch64=('ccff749d1f5dcd66e9ed70ab0e873d2af3dc261ee59064987ee0adcd8b8de4f2')
+sha256sums_x86_64=('0844c7638a98da23481f3ad4a31b0865a083dbb552dba29530de873e6468d651')
+sha256sums_aarch64=('f742c87db1ae72fb1ad75c14c4e3901260418f6b2f7a6f193f2ec5c3d7504183')
 
 
 package() {
