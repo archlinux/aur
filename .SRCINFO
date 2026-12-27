@@ -1,6 +1,6 @@
 pkgbase = updo
 	pkgdesc = Uptime monitoring CLI tool with alerting and advanced settings
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Owloops/updo
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = updo
 	depends = glibc
 	options = strip
 	options = buildflags
-	source = https://github.com/Owloops/updo/archive/refs/tags/v0.6.2/updo-0.6.2.tar.gz
-	sha256sums = 02672dd148135d78edb18ee88e9fd6b6b208c42a2a6922970d4eb38e482cc26b
+	source = https://github.com/Owloops/updo/archive/refs/tags/v0.6.3/updo-0.6.3.tar.gz
+	sha256sums = 98a11d602d3345fa3bff30520ee166fae2cf6b584e8a61484f594050f3457721
 
 pkgname = updo
