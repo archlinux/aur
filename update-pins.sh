@@ -44,7 +44,10 @@ case "$readme_pin" in "$preset_pin"*) ;; *)
     esac ;;
 esac
 # this media type makes the API answer with the bare full SHA
+# GITHUB_TOKEN, when set (CI), lifts the unauthenticated 60 requests/hour
+# limit that shared runner IPs run into (a 403); it is sent to the API only
 harness_commit=$(curl -fsSL -H 'Accept: application/vnd.github.sha' \
+    ${GITHUB_TOKEN:+-H "Authorization: Bearer ${GITHUB_TOKEN}"} \
     "https://api.github.com/repos/deepseek-ai/deepseek-harness/commits/${readme_pin}")
 
 package_terminal=$(upstream tools/packaging/package_terminal.py)
