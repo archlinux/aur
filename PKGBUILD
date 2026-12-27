@@ -2,13 +2,12 @@
 pkgname=flyline-bin
 _pkgname=flyline
 pkgver=1.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Bash plugin to replace readline for a modern line editing experience: syntax highlighting, agent integration, rich prompts, tooltips, fuzzy history search, and more'
 arch=(
     'x86_64'
     'aarch64'
     'riscv64'
-    'armv7'
 )
 url='https://github.com/HalFrgrd/flyline'
 license=(
@@ -17,7 +16,6 @@ license=(
 )
 depends=(
     'bash' 
-    'gcc-libs'
 )
 options=(
     !lto

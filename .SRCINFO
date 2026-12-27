@@ -1,16 +1,14 @@
 pkgbase = flyline-bin
 	pkgdesc = Bash plugin to replace readline for a modern line editing experience: syntax highlighting, agent integration, rich prompts, tooltips, fuzzy history search, and more
 	pkgver = 1.11.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/HalFrgrd/flyline
 	arch = x86_64
 	arch = aarch64
 	arch = riscv64
-	arch = armv7
 	license = MIT
 	license = GPL-3.0-only
 	depends = bash
-	depends = gcc-libs
 	provides = libflyline.so.1.11.0
 	conflicts = flyline
 	conflicts = flyline-git
@@ -29,7 +27,5 @@ pkgbase = flyline-bin
 	sha256sums_aarch64 = 4bd49880574d7ab5700fee579b7131fc7caae468d36d391e2986cb370d1a7816
 	source_riscv64 = libflyline-1.11.0.tar.gz::https://github.com/HalFrgrd/flyline/releases/download/v1.11.0/libflyline-v1.11.0-riscv64gc-unknown-linux-gnu.tar.gz
 	sha256sums_riscv64 = 0f575262a38e5e1a232e9b0b98ad49b75a26d69b22e85a91d9643e8ffcf8c25f
-	source_armv7 = libflyline-1.11.0.tar.gz::https://github.com/HalFrgrd/flyline/releases/download/v1.11.0/libflyline-v1.11.0-armv7-unknown-linux-gnueabihf.tar.gz
-	sha256sums_armv7 = 61eb1a10a1c623e6e5dad23999372bc4fef4ecdd6ae7b9de4ad329b841d8bcb1
 
 pkgname = flyline-bin
