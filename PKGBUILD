@@ -2,7 +2,7 @@
 
 pkgname=mornye-git
 _pkgname=mornye
-pkgver=5.5.5.r1.ga0de389
+pkgver=5.6.0.r1.ga9aeac6
 pkgrel=1
 pkgdesc='Desktop music player and library manager built with Flutter and Rust (git version)'
 arch=('x86_64' 'aarch64')
@@ -52,6 +52,7 @@ optdepends=(
   'gst-plugins-base: additional GStreamer audio codecs'
   'gst-plugins-good: additional GStreamer audio codecs'
   'gnome-keyring: secure extension credentials if no Secret Service is running'
+  'libayatana-appindicator: system tray icon support'
   'xdg-utils: open external links and folders'
 )
 provides=("${_pkgname}")
@@ -153,8 +154,16 @@ package() {
   done
   ln -s "../lib/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 
-  install -Dm644 "linux/packaging/${app_id}.desktop" \
-    "${pkgdir}/usr/share/applications/${app_id}.desktop"
+  if [[ -f "linux/packaging/translate_desktop_entry.awk" ]]; then
+    install -dm755 "${pkgdir}/usr/share/applications"
+    awk -f "linux/packaging/translate_desktop_entry.awk" \
+      lib/l10n/arb/app_*.arb "linux/packaging/${app_id}.desktop" \
+      > "${pkgdir}/usr/share/applications/${app_id}.desktop"
+    chmod 644 "${pkgdir}/usr/share/applications/${app_id}.desktop"
+  else
+    install -Dm644 "linux/packaging/${app_id}.desktop" \
+      "${pkgdir}/usr/share/applications/${app_id}.desktop"
+  fi
   install -Dm644 "linux/packaging/${app_id}.metainfo.xml" \
     "${pkgdir}/usr/share/metainfo/${app_id}.metainfo.xml"
 
