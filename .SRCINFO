@@ -1,0 +1,17 @@
+pkgbase = mezzo
+	pkgdesc = Privacy-focused front-end for Tenor GIFs
+	pkgver = 1.5.3
+	pkgrel = 2
+	url = https://gitfield.org/fsky/mezzo
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = go
+	depends = glibc
+	depends = ca-certificates
+	options = !debug
+	backup = etc/conf.d/mezzo
+	source = mezzo-1.5.3.tar.gz::https://gitfield.org/api/v1/repos/fsky/mezzo/archive/v1.5.3.tar.gz
+	b2sums = c5b022f96c98cce9c3636b186886349a0dae5294d793e4e8b10befbb33cf9ee79882bf3cc27a0deb1af226360dba88cdf1beb37f2b1c8685b9898c04f8cb5f50
+
+pkgname = mezzo
