@@ -12,7 +12,7 @@
 # Maintainer: Bryan C. Everly <bryan@theeverlys.com>
 pkgbase=restate
 pkgname=(restate restate-proxy)
-pkgver=6.0.0.7
+pkgver=6.0.0.12
 pkgrel=1
 pkgdesc="Record what makes a machine different from a fresh install"
 arch=(x86_64 aarch64)
@@ -24,7 +24,7 @@ makedepends=(perl)
 # The release attaches the packages alone; a debug package would be a third.
 options=(!debug)
 source=("$pkgbase-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('90eb5987c46671ee3b9f5060c53415edabc3b43744fe6230fc12d0153bb8ec6d')
+sha256sums=('2bec1ce7f475d93225e9507588da05d65d0a479642ab7cc49c7add8360b25747')
 
 # The Makefile appends its own flags to makepkg's CFLAGS, which it exports.
 build() {
