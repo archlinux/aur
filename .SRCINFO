@@ -1,6 +1,6 @@
 pkgbase = digimem
 	pkgdesc = Two-way face sync between digiKam and Nextcloud Memories
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/keithvassallomt/digikam-memories-sync
 	arch = any
@@ -18,10 +18,10 @@ pkgbase = digimem
 	optdepends = openssh: reaching a remote digiKam or Nextcloud database over an SSH tunnel
 	optdepends = org.freedesktop.secrets: somewhere to keep the Nextcloud app password other than a file
 	conflicts = digimem-bin
-	source = digimem-0.4.1.tar.gz::https://github.com/keithvassallomt/digikam-memories-sync/archive/refs/tags/v0.4.1.tar.gz
+	source = digimem-0.5.0.tar.gz::https://github.com/keithvassallomt/digikam-memories-sync/archive/refs/tags/v0.5.0.tar.gz
 	source = digimem.service
 	source = linux-only.patch
-	sha256sums = 56080ab2a4361a1a950169ba47d8cf231413315c7db8e41a04c6539ede6e82a0
+	sha256sums = 0a8fd04e79846adbf27b84350e9692877a853e7ac8927c60aa8e95f36c054d9f
 	sha256sums = 6d2a621e3653a18fc9e20f103f160cdc3f026898222760924c8bbce7394cfed9
 	sha256sums = 5aec14555ff70e1748833885f4c57033533b0adddf82da4f0200305c41188693
 

@@ -3,7 +3,7 @@
 # Partly based on digimem-bin PKGBUILD by upstream creator K. Vassallo
 pkgname=digimem
 _upstream_name=digikam-memories-sync
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Two-way face sync between digiKam and Nextcloud Memories"
 arch=('any')
@@ -33,7 +33,7 @@ source=(
     "${pkgname}.service"
     'linux-only.patch'
 )
-sha256sums=('56080ab2a4361a1a950169ba47d8cf231413315c7db8e41a04c6539ede6e82a0'
+sha256sums=('0a8fd04e79846adbf27b84350e9692877a853e7ac8927c60aa8e95f36c054d9f'
             '6d2a621e3653a18fc9e20f103f160cdc3f026898222760924c8bbce7394cfed9'
             '5aec14555ff70e1748833885f4c57033533b0adddf82da4f0200305c41188693')
 
