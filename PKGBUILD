@@ -2,14 +2,13 @@
 
 pkgname=sunshine-beta-bin
 _pkgname=sunshine-beta-bin
-pkgver=2026.1226.15905
+pkgver=2026.1227.43211
 _gittag=v$pkgver
 pkgrel=1
 pkgdesc="A self-hosted game stream host for Moonlight"
 url="https://app.lizardbyte.dev"
 source=(
-  "$_pkgname-$pkgver.pkg.tar.zst"::"https://github.com/LizardByte/Sunshine/releases/download/$_gittag/sunshine-$pkgver-1-x86_64.pkg.tar.zst"
-  "$_pkgname-$pkgver.desktop"::"https://github.com/LizardByte/Sunshine/blob/master/packaging/linux/dev.lizardbyte.app.Sunshine.desktop"
+  "$_pkgname-$pkgver.pkg.tar.zst"::"https://github.com/SunshineStream/Sunshine/releases/download/$_gittag/sunshine-$pkgver-1-x86_64.pkg.tar.zst"
   "sunshine-capabilities.hook"
   "sunshine-beta-bin.install"
 )
@@ -18,28 +17,37 @@ license=('GPL-3.0-only')
 depends=(
   'avahi'
   'curl'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
   'libayatana-appindicator'
   'libcap'
   'libdrm'
   'libevdev'
-  'libpipewire'
-  'miniupnpc'
+  'libgcc'
   'libmfx'
   'libnotify'
+  'libpipewire'
   'libpulse'
+  'libstdc++'
   'libva'
   'libx11'
   'libxcb'
   'libxfixes'
   'libxrandr'
   'libxtst'
+  'mesa'
+  'miniupnpc'
   'numactl'
   'openssl'
   'opus'
+  'qt6-base'
+  'qt6-svg'
   'udev'
   'vulkan-icd-loader'
+  'wayland'
   'which'
-  'qt6-base'
 )
 optdepends=(
   'cuda: Nvidia GPU encoding support'
@@ -50,8 +58,7 @@ install=sunshine-beta-bin.install
 conflicts=('sunshine' 'sunshine-git' 'sunshine-bin')
 replaces=('sunshine-bin')
 provides=('sunshine-bin')
-sha256sums=('a96a54f006a99e1007bb2f88d8ffb13abd5ebfa80bc7ed16ec84430de99fa20e'
-            'SKIP'
+sha256sums=('c258df6415a53805e91e15a71c55e2945d51d8e019a8dc790d2b497f1280b11c'
             'f0ec806b7922e48bb7127046cf4b72f907220fb5ad136b72cdb1af3239c3a963'
             '7d135a13d5690569080ab7eb5553580cc6bd115586f6a0d4bb7324a3a22c87d9')
 
@@ -64,8 +71,8 @@ package() {
     install -Dm755 "usr/bin/sunshine" "$pkgdir/usr/bin/sunshine"
   fi
 
-  cp -r "usr/lib" "$pkgdir/usr"
-  cp -r "usr/share" "$pkgdir/usr" 2>/dev/null || true
+  cp -a "usr/lib" "$pkgdir/usr"
+  cp -a "usr/share" "$pkgdir/usr"
 
   install -Dm644 "$srcdir/sunshine-capabilities.hook" \
     "$pkgdir/usr/share/libalpm/hooks/sunshine-capabilities.hook"
