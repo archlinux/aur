@@ -1,7 +1,7 @@
 # Maintainer: Patrick Northon <northon_patrick3@yahoo.ca>
 
 pkgname=open-tv
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc='Fast & Simple IPTV app'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('ffmpeg' 'mpv' 'yt-dlp' 'libayatana-appindicator' 'librsvg' 'webkit2gtk
 makedepends=('npm' 'rust' 'dpkg')
 checkdepends=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('bbf5f35639ae2fe2b017d92f410eea5187f091f14fe316e7820cbfc8b6f0292645c904fd07169e0d132c17dde150d88332024610c2c09a341f31abc8bade9117')
+b2sums=('339730fb424a531a364dd1399ce8c178d70f18e482e01e16e1ff8ca2545bbff331591555f5dbbb5949af118da72c8dfaf15868586cd202ba911accf1e0221096')
 options=('!lto')
 
 _srcdir="$pkgname-$pkgver"
