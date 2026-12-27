@@ -1,10 +1,11 @@
 pkgbase = libfronius
 	pkgver = 1.4.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ahpohl/libfronius
 	arch = x86_64
 	arch = aarch64
 	license = MIT
+	checkdepends = catch2
 	makedepends = cmake
 	makedepends = git
 	makedepends = doxygen
