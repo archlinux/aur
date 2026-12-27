@@ -2,7 +2,7 @@
 pkgname=ultimatevocalremovergui
 _repo=ultimatevocalremovergui
 pkgver=6.0.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Ultimate Vocal Remover 6: PySide6 desktop app and CLI for AI music source separation'
 arch=('any')
 url='https://github.com/Anjok07/ultimatevocalremovergui'
@@ -12,7 +12,7 @@ depends=(
   'python'
   'python-beartype'
   'python-einops'
-  'python-julius-git'
+  'python-julius'
   'python-librosa'
   'python-matchering'
   'python-ml-collections'
@@ -33,12 +33,15 @@ depends=(
   'python-torchaudio'
   'python-tqdm'
   'python-yaml'
+  'qt6-multimedia'
+  'qt6-svg'
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 optdepends=(
   'ffmpeg: MP3 export and additional audio formats'
   'rubberband: Time Stretch and Change Pitch audio tools'
   'python-diffq: quantized Demucs models'
+  'xdg-utils: open folders and web pages'
 )
 provides=('uvr6')
 conflicts=('uvr6')
@@ -53,6 +56,12 @@ prepare() {
   cd "${_repo}-${pkgver}"
   # When installed into a read-only system site-packages directory, keep models in user_data_dir/models
   sed -i 's/if not env and models_beside_settings():/if not env and (models_beside_settings() or not os.access(self.base_dir, os.W_OK)):/' uvr6/paths.py
+  # The wheel leaves out most of the pictures (icons, banner, splash) and one bundled license
+  sed -i 's|"ui/resources/img/\*",|"ui/resources/**/*", "archs/muscriptor/LICENSE",|' pyproject.toml
+  grep -qF '"ui/resources/**/*"' pyproject.toml
+  # On Wayland a window is matched with uvr6.desktop by this name; without it, it says python3
+  sed -i 's|^\( *\)app\.setOrganizationName(.*|&\n\1app.setDesktopFileName("uvr6")|' uvr6/app.py
+  grep -qF 'app.setDesktopFileName("uvr6")' uvr6/app.py
 }
 
 build() {
