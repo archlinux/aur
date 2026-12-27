@@ -1,7 +1,7 @@
 pkgbase = azur-promilia-launcher
 	pkgdesc = 蓝色星原：旅谣 Linux 启动器（dwproton + azur 补丁 + SDK 桥接登录）
 	pkgver = 1.0.0
-	pkgrel = 21
+	pkgrel = 22
 	url = https://github.com/puji4810/azur-sdk-qt
 	install = azur-promilia-launcher.install
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = azur-promilia-launcher
 	optdepends = lsof: X11 连接数预检
 	options = !strip
 	source = azur-sdk-qt::git+https://github.com/puji4810/azur-sdk-qt.git
-	source = azur-nofade::git+https://github.com/le0nxx/azurpromilia-nofade.git#commit=1f0fe3c923a0aa6a5803dd0852f0843e818c251d
+	source = azur-nofade::git+https://github.com/le0nxx/blob-mirror.git#commit=a4311f00a5817c7a4796073bbc7427cbaf816635
 	source = azur-promilia.sh
 	source = azur-promilia.desktop
 	source = azur-promilia-login.desktop
