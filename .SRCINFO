@@ -1,0 +1,23 @@
+pkgbase = wiimplay
+	pkgdesc = UPnP control point for WiiM music streamers, with a GTK3 UI, tray icon and MPRIS
+	pkgver = 0.3
+	pkgrel = 1
+	url = https://github.com/shumatech/wiimplay
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = go
+	depends = cairo
+	depends = fontconfig
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = pango
+	source = wiimplay-0.3.tar.gz::https://github.com/shumatech/wiimplay/archive/refs/tags/v0.3.tar.gz
+	source = com.shumatech.wiimplay.desktop
+	sha256sums = 3e09bc5e7f2c7ae33f06e7dd831d96f5056d44ffa65986f7b494651db32ea738
+	sha256sums = 639fb91b29db10eaa1de60f5fcc4e2d261e1822e55e774421741a6eeb50a063e
+
+pkgname = wiimplay
