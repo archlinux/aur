@@ -1,0 +1,22 @@
+pkgbase = vulkan-vrooom
+	pkgdesc = Vulkan Rust Out-of-Order Machine - Vulkan 1.4 ICD with Cranelift JIT (Software Rasterizer)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/google/vrooom
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = clang
+	makedepends = rust
+	makedepends = wayland-protocols
+	depends = glibc
+	depends = libgcc
+	depends = libxcb
+	depends = wayland
+	depends = vulkan-icd-loader
+	provides = vulkan-driver
+	conflicts = vulkan-vrooom-git
+	source = vrooom-0.1.0.tar.gz::https://github.com/google/vrooom/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 6cb116e7b2d4d70ea78e36bede9e1fe7610e28e3c86fd7256c3196bb7850be90
+
+pkgname = vulkan-vrooom
