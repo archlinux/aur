@@ -1,6 +1,6 @@
 pkgbase = jackal-agent
 	pkgdesc = Jac-native terminal coding agent with an interactive jackal CLI
-	pkgver = 0.1.0.r95.g4946e48
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/chess10kp/jackal
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = jackal-agent
 	conflicts = jackal
 	conflicts = jackal-agent-git
 	noextract = neojac-0.8.4-linux-x86_64.gz
-	source = jackal-4946e48cee01e4fde573eb4e540120d40d016991.tar.gz::https://github.com/chess10kp/jackal/archive/4946e48cee01e4fde573eb4e540120d40d016991.tar.gz
+	source = jackal-0.2.1.tar.gz::https://github.com/chess10kp/jackal/archive/refs/tags/v0.2.1.tar.gz
 	source = https://github.com/jaseci-labs/neojac/releases/download/v0.8.4/neojac-0.8.4-linux-x86_64.gz
 	source = LICENSE
-	sha256sums = 9ded2c9eed0d47604029405ff317e69524b5d63d032e9b3cc6079e1deb3ce4ee
+	sha256sums = c77087257886c375d6a6d14eb1ec39509da87204c33ddbd0d91864ffcc041bda
 	sha256sums = 2fb664d2718c0951459ccbc1e91a418afa3189eac8dc26042b5adba0f3d561de
 	sha256sums = 7e19c23e45c24985f9e96fbff693cd0464ad6ca2e1cf2f9df5bdb7bc93f83009
 
