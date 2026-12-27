@@ -1,13 +1,15 @@
 pkgbase = tinyobjloader
 	pkgdesc = Tiny but powerful single file wavefront obj loader
-	pkgver = 2.0.0rc13
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/tinyobjloader/tinyobjloader
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
-	depends = gcc-libs
-	source = tinyobjloader-2.0.0rc13.tar.gz::https://github.com/tinyobjloader/tinyobjloader/archive/v2.0.0rc13.tar.gz
-	sha256sums = 0feb92b838f8ce4aa6eb0ccc32dff30cb64a891e0ec3bde837fca49c78d44334
+	depends = libstdc++
+	depends = libgcc
+	depends = glibc
+	source = tinyobjloader-2.0.1.tar.gz::https://github.com/tinyobjloader/tinyobjloader/archive/v2.0.1.tar.gz
+	sha256sums = ef3b16bf969698337a1107e2f1d16c7cf7c50d87b881ccf2721e02f1244fb116
 
 pkgname = tinyobjloader

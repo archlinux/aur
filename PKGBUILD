@@ -1,7 +1,7 @@
 # Maintainer: Otreblan <otreblain@gmail.com>
 
 pkgname=tinyobjloader
-pkgver=2.0.0rc13
+pkgver=2.0.1
 pkgrel=1
 epoch=
 pkgdesc="Tiny but powerful single file wavefront obj loader "
@@ -9,14 +9,14 @@ arch=('x86_64')
 url="https://github.com/tinyobjloader/tinyobjloader"
 license=('MIT')
 groups=()
-depends=('gcc-libs')
+depends=('libstdc++' 'libgcc' 'glibc')
 makedepends=('cmake')
 checkdepends=()
 optdepends=()
 provides=()
 conflicts=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('0feb92b838f8ce4aa6eb0ccc32dff30cb64a891e0ec3bde837fca49c78d44334')
+sha256sums=('ef3b16bf969698337a1107e2f1d16c7cf7c50d87b881ccf2721e02f1244fb116')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
