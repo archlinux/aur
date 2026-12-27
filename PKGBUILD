@@ -9,7 +9,7 @@ url="https://github.com/fventuri/codecserver-mbelib-module"
 license=('GPL-3.0-only')
 provides=('codecserver-mbelib-module')
 conflicts=('codecserver-mbelib-module')
-depends=('glibc' 'gcc-libs' 'mbelib' 'protobuf' 'codecserver')
+depends=('glibc' 'libstdc++' 'mbelib' 'protobuf' 'codecserver')
 makedepends=('git' 'cmake' 'patch')
 source=(
   "$pkgname"::git+https://github.com/fventuri/codecserver-mbelib-module.git
