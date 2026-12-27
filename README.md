@@ -192,3 +192,9 @@ export AZUR_CURSOR_SCALE=1080
 游戏更新资源后，补丁改过的 bundle 会被改名（例如 `f6jqmitat0xua7bsrctuq.r`），
 状态检测按补丁的特征字节识别，所以 `--nofade status` 仍会显示「已应用（游戏更新后资源包已改名）」。
 这种情况下旧备份对应旧文件名，`--nofade restore` 无法还原；需要还原时用官方启动器的修复功能。
+
+## 退出游戏后清理后台
+
+游戏主进程退出后，启动器会按 prefix 环境变量（`STEAM_COMPAT_DATA_PATH`）找出
+仍属于该前缀的 Wine / 启动器 / CEF 进程，先 `SIGTERM` 再 `SIGKILL`，
+避免官方启动器的托盘图标在系统托盘里残留。只影响本游戏的 prefix，不会动其它 Wine 程序。

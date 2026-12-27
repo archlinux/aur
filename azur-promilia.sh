@@ -399,7 +399,38 @@ start_game() {
         return
     fi
 
-    exec "$PROTON" run "$(win_path "$GAME_DIR/AzurPromilia.exe")" -start=azurpromilia_launcher
+    "$PROTON" run "$(win_path "$GAME_DIR/AzurPromilia.exe")" -start=azurpromilia_launcher
+    cleanup_wine_leftovers
+}
+
+# 游戏主进程退出后，清掉这个 prefix 下残留的 Wine / 启动器 / CEF 后台进程，
+# 否则官方启动器会继续留在系统托盘（StatusNotifier）。
+cleanup_wine_leftovers() {
+    local d p pid killed=0
+    for d in /proc/[0-9]*; do
+        pid="${d#/proc/}"
+        case "$pid" in ''|*[!0-9]*) continue ;; esac
+        [ "$pid" = "$$" ] && continue
+        [ "$pid" = "$PPID" ] && continue
+        [ -r "$d/environ" ] || continue
+        if { tr '\0' '\n' < "$d/environ"; } 2>/dev/null \
+             | grep -qx "STEAM_COMPAT_DATA_PATH=$PREFIX_DIR"; then
+            kill -TERM "$pid" 2>/dev/null && killed=$((killed + 1))
+        fi
+    done
+    [ "$killed" -eq 0 ] && return 0
+    sleep 2
+    for d in /proc/[0-9]*; do
+        pid="${d#/proc/}"
+        case "$pid" in ''|*[!0-9]*) continue ;; esac
+        [ "$pid" = "$$" ] && continue
+        [ "$pid" = "$PPID" ] && continue
+        [ -r "$d/environ" ] || continue
+        if { tr '\0' '\n' < "$d/environ"; } 2>/dev/null \
+             | grep -qx "STEAM_COMPAT_DATA_PATH=$PREFIX_DIR"; then
+            kill -KILL "$pid" 2>/dev/null || true
+        fi
+    done
 }
 
 # 分离模式：只启动游戏本体，并把它单独放进 gamescope（官方启动器不参与，
@@ -417,6 +448,9 @@ start_split() {
         "$1" run "$2" -start=azurpromilia_launcher
         while pgrep -x AzurPromilia.ex >/dev/null 2>&1; do sleep 2; done
     ' _ "$PROTON" "$win_game"
+
+    # 游戏退出：清掉残留的启动器/CEF/Wine 后台（托盘图标不再残留）
+    cleanup_wine_leftovers
 }
 
 bridge_login() {
