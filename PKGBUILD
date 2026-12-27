@@ -1,6 +1,6 @@
 # Maintainer: Feeeeddmmmeee <disfigured.catacombs@proton.me>
 pkgname='tempest'
-pkgver=1.0.0
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="A thunderstorm simulation in your terminal!"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=(
 makedepends=('git' 'cmake')
 conflicts=('tempest-git' 'python-tempest')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Feeeeddmmmeee/tempest/archive/v${pkgver}.tar.gz")
-sha256sums=('188a7dfb0f20705f04e51fc5278ce8473db039e89936ef37bd098d4ad4adafd1')
+sha256sums=('2cff38d40d192cbaa99db2f5dc7b6a01d3069072180bf0f03c12d04e28fefdc5')
 
 build() {
 	cmake -S "${pkgname}-${pkgver}" -B build \

@@ -1,6 +1,6 @@
 pkgbase = tempest
 	pkgdesc = A thunderstorm simulation in your terminal!
-	pkgver = 1.0.0
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/Feeeeddmmmeee/tempest
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = tempest
 	depends = notcurses
 	conflicts = tempest-git
 	conflicts = python-tempest
-	source = tempest-1.0.0.tar.gz::https://github.com/Feeeeddmmmeee/tempest/archive/v1.0.0.tar.gz
-	sha256sums = 188a7dfb0f20705f04e51fc5278ce8473db039e89936ef37bd098d4ad4adafd1
+	source = tempest-1.0.3.tar.gz::https://github.com/Feeeeddmmmeee/tempest/archive/v1.0.3.tar.gz
+	sha256sums = 2cff38d40d192cbaa99db2f5dc7b6a01d3069072180bf0f03c12d04e28fefdc5
 
 pkgname = tempest
