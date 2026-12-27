@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=gnome-shell-extension-quick-settings-scroll
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Makes the GNOME Quick Settings menu scroll when it is taller than the screen"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=(
   'jq'
 )
 source=("git+https://github.com/Disk-MTH/Quick-Settings-Scroll.git#tag=v$pkgver")
-sha256sums=('d96de8c57f4355f0da577146cd69582209496cd6dda9b770e43ffaad74ff512f')
+sha256sums=('54f8759fc59c0d3d6a844347702a579c8f3f13f1117fccf76cecc842f88ad8db')
 
 build() {
   cd Quick-Settings-Scroll
