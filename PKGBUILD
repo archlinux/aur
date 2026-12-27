@@ -2,12 +2,12 @@
 
 pkgname=codebase-memory-mcp
 pkgver=0.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc="High-performance code intelligence MCP server with persistent knowledge graph"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DeusData/codebase-memory-mcp"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib')
 optdepends=('git: git-history change-coupling analysis')
 conflicts=("${pkgname}-bin" "${pkgname}-ui-bin" "${pkgname}-git")
 options=('!lto' '!debug')

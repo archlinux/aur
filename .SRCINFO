@@ -1,13 +1,14 @@
 pkgbase = codebase-memory-mcp
 	pkgdesc = High-performance code intelligence MCP server with persistent knowledge graph
 	pkgver = 0.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/DeusData/codebase-memory-mcp
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	optdepends = git: git-history change-coupling analysis
 	conflicts = codebase-memory-mcp-bin
