@@ -3,7 +3,7 @@
 _name=ButterflyPACK
 pkgname=butterflypack-cuda
 pkgver=5.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Mathematical software for rapidly solving large-scale dense linear systems with butterfly and low-rank compression (with CUDA)"
 arch=('x86_64')
 url="https://github.com/liuyangzhuan/$_name"
@@ -35,10 +35,12 @@ provides=("butterflypack=$pkgver")
 conflicts=('butterflypack')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'magma-offset-precisions.patch'
-        'device-gemm-before-sm80.patch')
+        'device-gemm-before-sm80.patch'
+        'parsec-5.patch')
 sha256sums=('2da6962ae22cd1f136cf2b2982b6789f561bb455fadeb97c5b9df068f1139112'
             '1a9c3789fd0698b8d12b65efdb76679f4010a42e33b15cfad0c199ac6a90537e'
-            'fac301ac1b659822a464024bf874772c6f785e4990bd54a1f1c208c8618e8feb')
+            'fac301ac1b659822a464024bf874772c6f785e4990bd54a1f1c208c8618e8feb'
+            'a86e71d6687518f1c0b0264e5672ad24d2d7d10eb95a0cd3900662e1d1f2de3a')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -54,6 +56,8 @@ prepare() {
   patch -Np1 -i ../device-gemm-before-sm80.patch
   # Make the is_complex_scalar specialization inline, since GCC 16 exports it from every object that includes the header (multiple definitions when linking)
   sed -i 's/^template<> constexpr bool is_complex_scalar/template<> inline constexpr bool is_complex_scalar/' GPU_BACKEND/gpu_common/device_scalar.hpp
+  # Port the PaRSEC factorization to PaRSEC 5, and take a block's size only from the process that computed it (it crashed on several processes)
+  patch -Np1 -i ../parsec-5.patch
 }
 
 build() {
