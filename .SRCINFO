@@ -1,6 +1,6 @@
 pkgbase = seebeck
 	pkgdesc = Agent-first, zero-Docker Linux hardware fleet monitor (stateless HTTP GET node + central monitor)
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/jandrus/seebeck
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = seebeck
 	makedepends = nodejs
 	makedepends = npm
 	options = !lto
-	source = seebeck-0.2.3.tar.gz::https://github.com/jandrus/seebeck/archive/refs/tags/v0.2.3.tar.gz
-	sha256sums = 669efea00fa3e16528ccc6629cf0327a632d949bdcd8a9c53fd2cdee8f1115e4
+	source = seebeck-0.2.4.tar.gz::https://github.com/jandrus/seebeck/archive/refs/tags/v0.2.4.tar.gz
+	sha256sums = fa4f06598da8d142c8b9966c0e76e6b71ed82934d2ebaeb9cafb025dbfd03a5c
 
 pkgname = seebeck-node
 	pkgdesc = Seebeck stateless, strictly read-only HTTP GET Linux hardware telemetry daemon
