@@ -2,7 +2,7 @@
 # Contributor: Mateusz Galazyn <carbolymer@gmail.com>
 
 pkgname='tdarr'
-pkgver=3.12.00
+pkgver=3.14.00
 pkgrel=1
 pkgdesc='Transcoding application manager for processing media libraries. Server + Node'
 arch=('x86_64')
@@ -30,8 +30,8 @@ noextract=(
   'Tdarr_Node.zip'
 )
 sha256sums=(
-	    '117deb9cd5e8b7b717bb7010481f0d9a5f1a0a3363fe2ddf4634b3228c01b07e'
-	    '57238abd6957dc560d23fffed6ca51d01746b2387aafbacf29bbcdf8a402fe7f'
+	    'ae7730235efb94a01011e04810946248e0283d6e050d04f540a4a7694bb3da70'
+	    '4699863576514510e3164954ccc9a2b2fa8f8ead7ea008958ae7ca951d57d935'
             '95e7c43861b6af12ff935063ede0287b6bb2d753299c5f26ca8e1841727dbdbb'
             'cb11e62960ae73e21a13db5df0ad30d2ffff930108dc2d8e4321079a31c30d4e'
             '3400d977769056ad626c065ada7fe74f3a2370b4faa090706110e7acedf70ffc'
