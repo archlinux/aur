@@ -2,12 +2,12 @@
 
 pkgname=thinkrail
 pkgver=0.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight IDE for vibe coding with the pi agent (desktop app and browser-based CLI)"
 arch=('x86_64')
 url="https://github.com/JetBrains/thinkrail"
 license=('Apache-2.0')
-depends=('cairo' 'gcc-libs' 'gdk-pixbuf2' 'git' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'icu'
+depends=('cairo' 'libgcc' 'libstdc++' 'gdk-pixbuf2' 'git' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'icu'
          'libayatana-appindicator' 'librsvg' 'libsoup3' 'libx11' 'webkit2gtk-4.1')
 optdepends=('xdg-utils: open the browser when launching the CLI'
             'xorg-xwayland: run the desktop app on Wayland, it only speaks X11'

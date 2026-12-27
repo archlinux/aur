@@ -1,14 +1,15 @@
 pkgbase = thinkrail
 	pkgdesc = Lightweight IDE for vibe coding with the pi agent (desktop app and browser-based CLI)
 	pkgver = 0.6.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/JetBrains/thinkrail
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = bun
 	makedepends = patch
 	depends = cairo
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = gdk-pixbuf2
 	depends = git
 	depends = glib2
