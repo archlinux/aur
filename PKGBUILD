@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-cuda-stable-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the CUDA backend'
 arch=('x86_64')
@@ -17,10 +17,10 @@ conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12977
+_build=b13368
 _cudaver=13.5
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-cuda-${_cudaver}-x64.tar.gz")
-sha256sums=('2681e4e0c6ce86cd6ff90130b830a8afbeeb8da66ecb31003c22fd9b3e12b043')
+sha256sums=('5e02a5c20816617e12a1a80bccb28adb796effd60a277280bedece458d7f3ebd')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable

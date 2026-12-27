@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-cuda-stable-bin
 	pkgdesc = llama.cpp official stable release prebuilt binaries with the CUDA backend
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = llama.cpp-cuda-stable-bin
 	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = llama.cpp-cuda-stable-bin-1.1.1.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-cuda-13.5-x64.tar.gz
-	sha256sums = 2681e4e0c6ce86cd6ff90130b830a8afbeeb8da66ecb31003c22fd9b3e12b043
+	source = llama.cpp-cuda-stable-bin-1.2.0.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-cuda-13.5-x64.tar.gz
+	sha256sums = 5e02a5c20816617e12a1a80bccb28adb796effd60a277280bedece458d7f3ebd
 
 pkgname = llama.cpp-cuda-stable-bin
