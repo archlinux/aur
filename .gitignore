@@ -1,0 +1,6 @@
+pkg/
+src/
+gravecord-git/
+*.pkg.tar.zst
+*.tar.gz
+*.log
