@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=kuraokami-git
-pkgver=r126.a3e1c12
+pkgver=r128.98625db
 pkgrel=1
 pkgdesc="Tiny, fast, power-friendly, animation-focused GPU terminal emulator written in Odin"
 arch=('x86_64' 'aarch64')
@@ -41,7 +41,7 @@ build() {
 
 check() {
 	cd kuraokami
-	PATH="$(_odin_path):$PATH" odin test src -extra-linker-flags:"-L$PWD/lib" \
+	PATH="$(_odin_path):$PATH" odin test src -extra-linker-flags:"-L$PWD/lib" -define:ODIN_TEST_THREADS=1 \
 		-define:COMPRESS_OUTPUT_ALLOCATE_MAX=268435456
 }
 
