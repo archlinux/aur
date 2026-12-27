@@ -1,14 +1,17 @@
 pkgbase = desproxy
 	pkgdesc = TCP tunnel for HTTP proxies
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
-	url = https://github.com/gilcu3/desproxy/
+	url = https://github.com/gilcu3/desproxy
 	arch = i686
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
+	checkdepends = python
+	makedepends = git
 	depends = glibc
-	source = git+https://github.com/gilcu3/desproxy/
-	md5sums = SKIP
+	depends = libevent
+	options = !emptydirs
+	source = git+https://github.com/gilcu3/desproxy.git#tag=v0.1.2
+	sha256sums = 41b37cff18451dd3b0b6175feb9c6faad14f73f1f178edce6f93320356f25c6a
 
 pkgname = desproxy
-
