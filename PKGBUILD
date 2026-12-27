@@ -5,21 +5,15 @@
 _name='csview'
 pkgname="${_name}-git"
 pkgver=1.3.4.r30.gcb2178a
-pkgrel=2
+pkgrel=3
 pkgdesc='Pretty and fast csv viewer for cli with cjk/emoji support (development version)'
 arch=('x86_64')
 url='https://github.com/wfxr/csview'
 license=('MIT OR Apache-2.0')
 provides=("${_name}")
 conflicts=("${_name}")
-depends=(
-  'gcc-libs'
-  'glibc'
-)
-makedepends=(
-  'cargo'
-  'git'
-)
+depends=('glibc' 'libgcc')
+makedepends=('cargo' 'git')
 
 source=("${pkgname}::git+${url}")
 sha256sums=('SKIP')
