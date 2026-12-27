@@ -6,7 +6,7 @@
 # (via scripts/update-pkg.sh) -- pkgver and the sha256sums are rewritten by it.
 
 pkgname=botmux-bin
-pkgver=3.92.0
+pkgver=3.94.0
 pkgrel=1
 pkgdesc='Bridge IM chats (Feishu/Lark) to AI coding CLIs (Claude Code, Codex, ...) running in tmux'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/deepcoldy/botmux/v
 source_x86_64=("botmux-${pkgver}-x86_64::https://github.com/deepcoldy/botmux/releases/download/v${pkgver}/botmux-linux-x64")
 source_aarch64=("botmux-${pkgver}-aarch64::https://github.com/deepcoldy/botmux/releases/download/v${pkgver}/botmux-linux-arm64")
 sha256sums=('7ea5cdd2b6c40102cd99b1bc4b1ca556288b384dd2dffd3f627b323f9baf2be4')
-sha256sums_x86_64=('98c54258ee3268a0ca42925e368213ce4ae9fed4f09e4d50c724b79c54829b6d')
-sha256sums_aarch64=('0d2cd7a5f4a37e6b025fc57cc43ac99e79936f651efa8cf7d2f633018d23f627')
+sha256sums_x86_64=('4f06d19ce83f411464de42f88571f68941f2af4c1fa742adf00760698cb6a7dc')
+sha256sums_aarch64=('86a7b9d5b916351e84b494a7b1faf13f438ac9c7d2e8cd529321cdb7210d77af')
 
 package() {
   install -Dm755 "${srcdir}/botmux-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/botmux"
