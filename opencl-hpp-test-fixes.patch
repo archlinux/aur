@@ -1,0 +1,13 @@
+diff --git a/cmake/CheckOpenCLHPP.cmake b/cmake/CheckOpenCLHPP.cmake
+index 8a84b0c..ac33585 100644
+--- a/cmake/CheckOpenCLHPP.cmake
++++ b/cmake/CheckOpenCLHPP.cmake
+@@ -26,7 +26,7 @@ macro(check_opencl_hpp_support RESULT_VAR)
+         platforms[0].getDevices(CL_DEVICE_TYPE_ALL, &devices);
+ 
+         cl::Context context(devices[0], nullptr, nullptr, nullptr, &err);
+-        cl::CommandQueue queue(context, devices[0], 0, err);
++        cl::CommandQueue queue(context, devices[0], 0, &err);
+         return 0;
+     }
+     " ${RESULT_VAR})

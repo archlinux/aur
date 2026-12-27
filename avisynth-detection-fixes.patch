@@ -1,0 +1,13 @@
+diff --git a/cmake/dependency/avisynth.cmake b/cmake/dependency/avisynth.cmake
+index fb7dc4b..a49a632 100644
+--- a/cmake/dependency/avisynth.cmake
++++ b/cmake/dependency/avisynth.cmake
+@@ -1,7 +1,7 @@
+ if(NOT TARGET dep::avisynth)
+     add_library(dep_avisynth INTERFACE IMPORTED)
+     if(AC_PATH_AVISYNTH_SDK)
+-        set(dep_avisynth_PATH ${AC_PATH_AVISYNTH_SDK}/include)
++        set(dep_avisynth_PATH ${AC_PATH_AVISYNTH_SDK})
+     else()
+         set(dep_avisynth_PATH
+             "C:/Program Files (x86)/AviSynth+/FilterSDK/include"

@@ -1,0 +1,28 @@
+pkgbase = anime4kcpp
+	pkgdesc = A high performance anime upscaler
+	pkgver = 3.2.0
+	pkgrel = 1
+	url = https://github.com/TianZerL/Anime4KCPP
+	arch = x86_64
+	license = MIT
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = cmake
+	makedepends = qt6-tools
+	depends = opencv
+	depends = ocl-icd
+	depends = opencl-clhpp
+	depends = ffmpeg
+	depends = qt6-base
+	depends = vapoursynth
+	depends = avisynthplus
+	depends = stb
+	conflicts = anime4kcpp-git
+	source = anime4kcpp::git+https://github.com/TianZerL/Anime4KCPP.git#tag=v3.2.0
+	source = opencl-hpp-test-fixes.patch
+	source = avisynth-detection-fixes.patch
+	sha256sums = 1a088fd64367a95107cd2d23e29583d14df4ddee289b8367bfa6561fc7f06f49
+	sha256sums = e8fde98e7fb89687eaf8cb1c716e233b0233840a2393471218ce23fe402244f8
+	sha256sums = 0a4d0b0ab4c665a7a36e23025659756920663e76aa216d870bdc754961d191b4
+
+pkgname = anime4kcpp
