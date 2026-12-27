@@ -4,12 +4,12 @@
 pkgname=kwin-decoration-sierra-breeze-enhanced-git
 _gitname=SierraBreezeEnhanced
 pkgver=r260.4a4f085
-pkgrel=1
+pkgrel=2
 pkgdesc="A fork of BreezeEnhanced to make it (arguably) more minimalistic and informative (git version)"
 arch=('x86_64')
 url="https://github.com/kupiqu/SierraBreezeEnhanced"
 license=('GPL-3.0-or-later')
-depends=('kwin')
+depends=('kwin' 'libstdc++')
 makedepends=('git' 'cmake' 'extra-cmake-modules')
 source=("git+${url}.git")
 sha256sums=('SKIP')
