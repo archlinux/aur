@@ -3,7 +3,7 @@
 _name=seacas
 pkgname=seacas-cuda
 pkgver=2026.08.11
-pkgrel=3
+pkgrel=4
 pkgdesc="Sandia Engineering Analysis Code Access System: Exodus II, IOSS and mesh tools (with CUDA)"
 arch=('x86_64')
 url="https://github.com/sandialabs/$_name"
@@ -18,7 +18,7 @@ depends=('glibc'
          'netcdf-openmpi'
          'pnetcdf-openmpi'
          'cgns-parallel'
-         'matio'
+         'libmatio'
          'metis'
          'parmetis'
          'trilinos-zoltan'
@@ -103,7 +103,61 @@ build() {
   export PATH="/opt/cuda/bin:$PATH"
   export OMPI_CXX=/usr/bin/nvcc_wrapper
   export CPLUS_INCLUDE_PATH="$srcdir/fmt-include"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_CXX_STANDARD=20 -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DSEACASExodus_ENABLE_STATIC=OFF -DSeacas_ENABLE_ALL_PACKAGES=ON -DSeacas_ENABLE_ALL_OPTIONAL_PACKAGES=ON -DSeacas_ENABLE_SECONDARY_TESTED_CODE=ON -DSeacas_ENABLE_Fortran=ON -DSeacas_ENABLE_OpenMP=ON -DSeacas_SKIP_FORTRANCINTERFACE_VERIFY_TEST=ON -DENABLE_ExoNull=ON -DSEACASExodus_ENABLE_THREADSAFE=ON -DTPL_ENABLE_MPI=ON -DTPL_ENABLE_Pthread=ON -DTPL_ENABLE_DLlib=ON -DTPL_ENABLE_Zlib=ON -DTPL_ENABLE_X11=ON -DTPL_ENABLE_fmt=ON -DTPL_ENABLE_HDF5=ON -DHDF5_ALLOW_PACKAGE_PREFIND=OFF -DTPL_ENABLE_Netcdf=ON -DTPL_ENABLE_Pnetcdf=ON -DTPL_Netcdf_Enables_PNetcdf=ON -DTPL_ENABLE_CGNS=ON -DTPL_ENABLE_Matio=ON -DTPL_ENABLE_METIS=ON -DTPL_ENABLE_ParMETIS=ON -DTPL_ENABLE_Zoltan=ON -DTPL_ENABLE_ADIOS2=ON -DADIOS2_LIBRARY_NAMES="adios2_c;adios2_cxx;adios2_c_mpi;adios2_cxx_mpi" -DTPL_ENABLE_Catalyst2=ON -DTPL_Catalyst2_INCLUDE_DIRS="/usr/include/catalyst-2.1;/usr/include/conduit" -DTPL_Catalyst2_LIBRARIES="/usr/lib/libcatalyst.so;/usr/lib/libconduit.so" -DTPL_ENABLE_AWSSDK=ON -DTPL_ENABLE_Cereal=ON -DTPL_ENABLE_Kokkos=ON -DTPL_Kokkos_INCLUDE_DIRS=/usr/include -DTPL_Kokkos_LIBRARIES=/usr/lib/libkokkoscore.so -DTPL_ENABLE_CUDA=ON -DCUDA_LIBRARY_DIRS=/opt/cuda/lib64 -DCMAKE_CXX_STANDARD_LIBRARIES=/opt/cuda/targets/x86_64-linux/lib/stubs/libcuda.so -DTPL_ENABLE_Faodel=ON -DFaodel_INCLUDE_DIRS=/usr/include/faodel -DFaodel_LIBRARY_NAMES="kelpie;dirman;opbox;lunasa;nnti;faodel-services;whookie;faodel-common;sbl;faodel-tcmalloc;faodel-spinlock" -DTPL_ENABLE_DataWarp=OFF -DTPL_ENABLE_Pamgen=ON -DGENERATE_BISON_FILES=ON -DSeacas_ENABLE_TESTS=OFF -Wno-dev
+  local _cmake_options=(-DCMAKE_INSTALL_PREFIX=/usr
+                        -DCMAKE_BUILD_TYPE=None
+                        -DCMAKE_C_COMPILER=mpicc
+                        -DCMAKE_CXX_COMPILER=mpicxx
+                        -DCMAKE_Fortran_COMPILER=mpif90
+                        -DCMAKE_CXX_STANDARD=20
+                        -DBUILD_SHARED_LIBS=ON
+                        -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                        -DSEACASExodus_ENABLE_STATIC=OFF
+                        -DSeacas_ENABLE_ALL_PACKAGES=ON
+                        -DSeacas_ENABLE_ALL_OPTIONAL_PACKAGES=ON
+                        -DSeacas_ENABLE_SECONDARY_TESTED_CODE=ON
+                        -DSeacas_ENABLE_Fortran=ON
+                        -DSeacas_ENABLE_OpenMP=ON
+                        -DSeacas_SKIP_FORTRANCINTERFACE_VERIFY_TEST=ON
+                        -DENABLE_ExoNull=ON
+                        -DSEACASExodus_ENABLE_THREADSAFE=ON
+                        -DTPL_ENABLE_MPI=ON
+                        -DTPL_ENABLE_Pthread=ON
+                        -DTPL_ENABLE_DLlib=ON
+                        -DTPL_ENABLE_Zlib=ON
+                        -DTPL_ENABLE_X11=ON
+                        -DTPL_ENABLE_fmt=ON
+                        -DTPL_ENABLE_HDF5=ON
+                        -DHDF5_ALLOW_PACKAGE_PREFIND=OFF
+                        -DTPL_ENABLE_Netcdf=ON
+                        -DTPL_ENABLE_Pnetcdf=ON
+                        -DTPL_Netcdf_Enables_PNetcdf=ON
+                        -DTPL_ENABLE_CGNS=ON
+                        -DTPL_ENABLE_Matio=ON
+                        -DTPL_ENABLE_METIS=ON
+                        -DTPL_ENABLE_ParMETIS=ON
+                        -DTPL_ENABLE_Zoltan=ON
+                        -DTPL_ENABLE_ADIOS2=ON
+                        -DADIOS2_LIBRARY_NAMES="adios2_c;adios2_cxx;adios2_c_mpi;adios2_cxx_mpi"
+                        -DTPL_ENABLE_Catalyst2=ON
+                        -DTPL_Catalyst2_INCLUDE_DIRS="/usr/include/catalyst-2.1;/usr/include/conduit"
+                        -DTPL_Catalyst2_LIBRARIES="/usr/lib/libcatalyst.so;/usr/lib/libconduit.so"
+                        -DTPL_ENABLE_AWSSDK=ON
+                        -DTPL_ENABLE_Cereal=ON
+                        -DTPL_ENABLE_Kokkos=ON
+                        -DTPL_Kokkos_INCLUDE_DIRS=/usr/include
+                        -DTPL_Kokkos_LIBRARIES=/usr/lib/libkokkoscore.so
+                        -DTPL_ENABLE_CUDA=ON
+                        -DCUDA_LIBRARY_DIRS=/opt/cuda/lib64
+                        -DCMAKE_CXX_STANDARD_LIBRARIES=/opt/cuda/targets/x86_64-linux/lib/stubs/libcuda.so
+                        -DTPL_ENABLE_Faodel=ON
+                        -DFaodel_INCLUDE_DIRS=/usr/include/faodel
+                        -DFaodel_LIBRARY_NAMES="kelpie;dirman;opbox;lunasa;nnti;faodel-services;whookie;faodel-common;sbl;faodel-tcmalloc;faodel-spinlock"
+                        -DTPL_ENABLE_DataWarp=OFF
+                        -DTPL_ENABLE_Pamgen=ON
+                        -DGENERATE_BISON_FILES=ON
+                        -DSeacas_ENABLE_TESTS=OFF
+                        -Wno-dev)
+  cmake -S . -B build "${_cmake_options[@]}"
   cmake --build build
 }
 
