@@ -1,6 +1,6 @@
 pkgbase = vectorcraft-nightly-bin
 	pkgdesc = VectorCraft vector illustration editor - upstream nightly binary
-	pkgver = 0.27.0.nightly.20261223.51386875022.1.g4fb9c3339196
+	pkgver = 0.27.0.nightly.20261226.51996635963.1.g3b552152b099
 	pkgrel = 1
 	url = https://github.com/storytold/vectorcraft
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = vectorcraft-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/vectorcraft/releases/download/v0.27.0-nightly.20261223.51386875022.1.g4fb9c3339196/vectorcraft-0.27.0-nightly.20261223.51386875022.1.g4fb9c3339196-linux-x86_64-nightly.tar.gz
-	sha256sums = 77c9553bd7ed24c268a268b3a49f221b4e1b0d02044dc45930ecf717bbd9547d
+	source = https://github.com/storytold/vectorcraft/releases/download/v0.27.0-nightly.20261226.51996635963.1.g3b552152b099/vectorcraft-0.27.0-nightly.20261226.51996635963.1.g3b552152b099-linux-x86_64-nightly.tar.gz
+	sha256sums = 01cc7cf53d7c7703fa9993090afecac35e35cd7977092ae805c2530d838dab8b
 
 pkgname = vectorcraft-nightly-bin
