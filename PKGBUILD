@@ -3,16 +3,16 @@
 
 pkgname=eza-git
 _pkgname="${pkgname%-git}"
-pkgver=0.20.7.r0.g29afcb5
+pkgver=0.23.4.r42.g471bfbc
 pkgrel=1
 pkgdesc='A modern replacement for ls (community fork of exa)'
 arch=(x86_64)
 url='https://github.com/eza-community/eza'
 license=('EUPL-1.2')
 depends=(
-  gcc-libs
-  glibc
-  libgit2
+  glibc   # libc.so.6, libm.so.6
+  libgcc  # libgcc_s.so.1
+  libgit2 # libgit2.so.1.9
 )
 makedepends=(
   cargo

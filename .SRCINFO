@@ -1,6 +1,6 @@
 pkgbase = eza-git
 	pkgdesc = A modern replacement for ls (community fork of exa)
-	pkgver = 0.20.7.r0.g29afcb5
+	pkgver = 0.23.4.r42.g471bfbc
 	pkgrel = 1
 	url = https://github.com/eza-community/eza
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = eza-git
 	makedepends = cargo
 	makedepends = git
 	makedepends = pandoc
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libgit2
 	provides = eza
 	provides = exa
@@ -21,7 +21,7 @@ pkgbase = eza-git
 	sha256sums = SKIP
 
 pkgname = eza-git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libgit2
 	depends = libgit2.so
