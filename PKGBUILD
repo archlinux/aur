@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=rivulet-engine-bin
-pkgver=0.38.1 # renovate: datasource=github-releases depName=rivulet-kodi/rivulet-engine
+pkgver=0.38.2 # renovate: datasource=github-releases depName=rivulet-kodi/rivulet-engine
 pkgrel=1
 pkgdesc="IPv6-capable, pure-Go drop-in for Stremio's streaming server with HLS transcoding and DLNA casting"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -26,9 +26,9 @@ source_aarch64=("${pkgname%%-bin}-${pkgver}-aarch64.tar.gz::${url}/releases/down
 source_armv7h=("${pkgname%%-bin}-${pkgver}-armv7h.tar.gz::${url}/releases/download/v${pkgver}/rivulet-engine_Linux_armv7.tar.gz")
 sha256sums=('098d596087516d030133260bd64f5b9a9ee5e31e39c52fda8117506710fa61b4'
             '69228f65218726406a63ae0789d3f52fb05070ff7608e26ca6eb5af0c0713d88')
-sha256sums_x86_64=('2cb7c7b5638cdec6c1df1282ecaac088b4e3c8071da46e83ba8c9fc28d4f2fe9')
-sha256sums_aarch64=('a1f95947776e37c31954cad60838fec569c785d9e6be28739748760c7755cb33')
-sha256sums_armv7h=('7aed273b31a1df2575547ea60fdbdd88e2b02ca354ec048fbd141e3b2fb0be0c')
+sha256sums_x86_64=('4a2b79f800e69469f6bcdf16f2c18e80463962a7f813a92572668d75b81cde3e')
+sha256sums_aarch64=('ed8f1f20d9f5419878ccd72779268da8b905a6a36e1ac5ec21f2826d7d11f532')
+sha256sums_armv7h=('63ea12668c1f0b0ab9eca20806da23303e604d1601155e78904a0bec3c214193')
 
 package() {
   # Install binary
