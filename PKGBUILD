@@ -2,7 +2,7 @@
 # Maintainer: Douglas de Moura <douglas at demoura dot dev>
 
 pkgname='chroncal-bin'
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc='Terminal-first calendar, todo, and journal manager'
 url='https://github.com/DouglasdeMoura/chroncal'
@@ -12,16 +12,16 @@ provides=('chroncal')
 conflicts=('chroncal')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v${pkgver}/chroncal_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('5b5e36ceb6fb5533081bd969ba5108202602ae7c0e45083588cbb2383a4e3a4d')
+sha256sums_aarch64=('39169b6fe6eafcaa819cc6ce3be0a3b803b193f728255d4ea8e3f9055b22bad0')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v${pkgver}/chroncal_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('85576d7f3d6d53aaec7620acea1c1fb4e73e49ead7d279f1b22e6141f59f0bc8')
+sha256sums_armv7h=('7d553c0d47c49d69f113be482cb612e25cb79d52a75e39e53937e6991326d6b6')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v${pkgver}/chroncal_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('ed35367c4ef6ca0ab839dd8b39344edc64cea7d06e98d029ff73b44d775ccf8c')
+sha256sums_i686=('b5b26a4864f7f3820babff9f9be0cd897d9a7d9df8c6857b43da04bc8e557eef')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/DouglasdeMoura/chroncal/releases/download/v${pkgver}/chroncal_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('0bca39de9152b39d585c35f8260d16fd051988a10f80bcc368a4480e43b6df7a')
+sha256sums_x86_64=('d45bac808232a77eb235b4337750b1695b1b5659b8fbd5a4be9f66ed1b0ffa7b')
 
 package() {
   install -Dm755 "./chroncal" "${pkgdir}/usr/bin/chroncal"
