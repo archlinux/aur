@@ -1,6 +1,6 @@
 # Maintainer: shreudi
 pkgname=matus-shell-git
-pkgver=r61.5c265e0
+pkgver=r105.4ccee6f
 pkgrel=1
 pkgdesc="Material 3 Expressive Quickshell desktop shell for Hyprland (git)"
 arch=('x86_64')
@@ -18,6 +18,7 @@ depends=(
   'cpupower'
   'ddcutil'
   'ffmpeg'
+  'fish'
   'fontconfig'
   'git'
   'gnome-keyring'
@@ -71,7 +72,6 @@ optdepends=(
   'qtengine: Qt theming engine for Matugen'
   'kitty: Kitty terminal config in matus-dots'
   'foot: Default terminal in matus-dots Hyprland bindings'
-  'fish: Default shell in matus-dots Foot config and Fish dotfiles'
   'thunar: Default file manager in matus-dots Hyprland bindings'
   'btop: System monitor in matus-dots Hyprland bindings'
   'yazi: Yazi theme in matus-dots'
