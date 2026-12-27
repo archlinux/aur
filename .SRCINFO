@@ -1,7 +1,7 @@
 pkgbase = kwin-effects-better-blur-dx-x11
 	pkgdesc = KWin Better Blur DX effect fork with window class force blur feature (X11)
 	pkgver = 2.6.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/xarblu/kwin-effects-better-blur-dx
 	install = kwin-effects-better-blur-dx-x11.install
 	arch = x86_64
@@ -16,6 +16,7 @@ pkgbase = kwin-effects-better-blur-dx-x11
 	depends = kglobalaccel
 	depends = kcmutils
 	depends = libepoxy
+	depends = libstdc++
 	depends = kwin-x11
 	source = kwin-effects-better-blur-dx-x11-2.6.0.tar.gz::https://github.com/xarblu/kwin-effects-better-blur-dx/archive/refs/tags/v2.6.0.tar.gz
 	sha256sums = ab205ef7ca700cfe8cdb8201934b59a9d734ddf3a98afc5cdf65b153538fe497
