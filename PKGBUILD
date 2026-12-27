@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A modern terminal mail client for Gmail and Microsoft 365, with an MCP server for AI agents"
 
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('00b45914af7f8de4f3a18ef8ea4a0af28739824a1691dabc6cc4bb77ae57e5ea')
-sha256sums_aarch64=('b2fdb789f505aae2461fd27f18ead21f0ae040393e91ab7d9fae0519f8598734')
+sha256sums_x86_64=('5fbc34a7dafd9cae1de40261851989cc2423fd83f69e7fff372815fbde2f6109')
+sha256sums_aarch64=('3b7d166c0b7fe5adb26db038804de7be0dcbc8bd871ad994d27c82964aaa1232')
 
 
 case ${CARCH} in
