@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-rocm-bin
-pkgver=b13146
+pkgver=b13468
 pkgrel=1
 pkgdesc='llama.cpp upstream prebuilt binaries with the ROCm backend'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 _rocmver=10.0
 source=("https://github.com/ggml-org/llama.cpp/releases/download/${pkgver}/llama-${pkgver}-bin-ubuntu-rocm-${_rocmver}-x64.tar.gz")
-sha256sums=('32d7a1951d0d0022a5a1c0dd952299fe8899180102f5a950d780c569ee12c463')
+sha256sums=('edc8af6129f54553980025ff7c65c05a00298c6328b9cc5c8d794b13c5f66dda')
 
 package() {
     local upstream="$srcdir/llama-$pkgver" executable
