@@ -1,6 +1,6 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 pkgname=splashboard
-pkgver=2.10.2
+pkgver=2.10.4
 pkgrel=1
 pkgdesc='A customizable terminal splash screen with plugin-based data sources'
 arch=(
@@ -11,17 +11,19 @@ arch=(
 url='https://github.com/unhappychoice/splashboard'
 license=('ISC')
 depends=(
-    'gcc-libs'
     'glibc'
     'zlib'
     'git'
 )
 makedepends=('cargo')
-options=(!lto !debug)
+options=(
+    !lto
+    !debug
+)
 provides=('splashboard')
 conflicts=('splashboard-git' 'splashboard-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('31062162eddf624449e826141b2f61d1ffeea0fb6cb50384547305010bdcf9c8')
+sha256sums=('20f62e95ab57b0f07cf6778ce915a0ca081d859763db43f3344ab07333b5f225')
 
 prepare() {
     cd "$pkgname-$pkgver"

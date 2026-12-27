@@ -1,6 +1,6 @@
 pkgbase = splashboard
 	pkgdesc = A customizable terminal splash screen with plugin-based data sources
-	pkgver = 2.10.2
+	pkgver = 2.10.4
 	pkgrel = 1
 	url = https://github.com/unhappychoice/splashboard
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = splashboard
 	arch = riscv64
 	license = ISC
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
 	depends = zlib
 	depends = git
@@ -17,7 +16,7 @@ pkgbase = splashboard
 	conflicts = splashboard-bin
 	options = !lto
 	options = !debug
-	source = splashboard-2.10.2.tar.gz::https://github.com/unhappychoice/splashboard/archive/refs/tags/v2.10.2.tar.gz
-	sha256sums = 31062162eddf624449e826141b2f61d1ffeea0fb6cb50384547305010bdcf9c8
+	source = splashboard-2.10.4.tar.gz::https://github.com/unhappychoice/splashboard/archive/refs/tags/v2.10.4.tar.gz
+	sha256sums = 20f62e95ab57b0f07cf6778ce915a0ca081d859763db43f3344ab07333b5f225
 
 pkgname = splashboard
