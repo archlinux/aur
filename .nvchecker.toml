@@ -1,0 +1,5 @@
+["voxl"]
+source = "github"
+github = "tembo/voxl"
+use_latest_release = true
+prefix = "v"
