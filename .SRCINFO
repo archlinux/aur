@@ -1,6 +1,6 @@
 pkgbase = openomsi-bin
 	pkgdesc = OMSI 2 recreated from scratch in Rust, compatible with every map and mod; pre-built upstream binary
-	pkgver = 0.3.62
+	pkgver = 0.3.64
 	pkgrel = 1
 	url = https://openomsi.org/
 	arch = x86_64
@@ -35,9 +35,9 @@ pkgbase = openomsi-bin
 	conflicts = openomsi
 	source = LICENSE
 	sha256sums = 4cfc1a0e645c6506a80022ac1423d598e0a4a27d62ebd3d8d96b518278b74525
-	source_x86_64 = openOMSI-0.3.62-linux-x64.zip::https://github.com/openOMSI-org/openOMSI/releases/download/v0.3.62/openOMSI-0.3.62-linux-x64.zip
-	sha256sums_x86_64 = a3394e488d3800c4c1cc2534a2a2cf49fe87ae8884bde04c18f2b8483b721f0c
-	source_aarch64 = openOMSI-0.3.62-linux-arm64.zip::https://github.com/openOMSI-org/openOMSI/releases/download/v0.3.62/openOMSI-0.3.62-linux-arm64.zip
-	sha256sums_aarch64 = 8193f3ff247bc456c1b135e9d0cb2accf0ec8b76577844e7efebd056b1cbbc20
+	source_x86_64 = openOMSI-0.3.64-linux-x64.zip::https://github.com/openOMSI-org/openOMSI/releases/download/v0.3.64/openOMSI-0.3.64-linux-x64.zip
+	sha256sums_x86_64 = 5198b2f13e1872966c159cc064594a4ae2a9ce565851691dc0ea188d2b5afdd1
+	source_aarch64 = openOMSI-0.3.64-linux-arm64.zip::https://github.com/openOMSI-org/openOMSI/releases/download/v0.3.64/openOMSI-0.3.64-linux-arm64.zip
+	sha256sums_aarch64 = 5903cbb214955c8e0f17ef932e2cab7d647d5403a2e98dc21f1d286f6df1115d
 
 pkgname = openomsi-bin

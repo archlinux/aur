@@ -1,5 +1,5 @@
 pkgname=openomsi-bin
-pkgver=0.3.62
+pkgver=0.3.64
 pkgrel=1
 pkgdesc="OMSI 2 recreated from scratch in Rust, compatible with every map and mod; pre-built upstream binary"
 arch=('x86_64' 'aarch64')
@@ -41,8 +41,8 @@ source=('LICENSE')
 source_x86_64=("openOMSI-${pkgver}-linux-x64.zip::${_baseurl}/openOMSI-${pkgver}-linux-x64.zip")
 source_aarch64=("openOMSI-${pkgver}-linux-arm64.zip::${_baseurl}/openOMSI-${pkgver}-linux-arm64.zip")
 sha256sums=('4cfc1a0e645c6506a80022ac1423d598e0a4a27d62ebd3d8d96b518278b74525')
-sha256sums_x86_64=('a3394e488d3800c4c1cc2534a2a2cf49fe87ae8884bde04c18f2b8483b721f0c')
-sha256sums_aarch64=('8193f3ff247bc456c1b135e9d0cb2accf0ec8b76577844e7efebd056b1cbbc20')
+sha256sums_x86_64=('5198b2f13e1872966c159cc064594a4ae2a9ce565851691dc0ea188d2b5afdd1')
+sha256sums_aarch64=('5903cbb214955c8e0f17ef932e2cab7d647d5403a2e98dc21f1d286f6df1115d')
 
 package() {
   cd "$srcdir"
