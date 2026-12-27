@@ -1,0 +1,22 @@
+pkgbase = ame-airpods-git
+	pkgdesc = Read AirPods head gestures and battery level over Bluetooth as JSON lines
+	pkgver = r3.2233a3b
+	pkgrel = 1
+	url = https://github.com/TatsuyaM2667/ame-airpods
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	depends = bluez-utils
+	provides = ame-airpods
+	conflicts = ame-airpods
+	conflicts = ame-shell
+	source = ame-airpods::git+https://github.com/TatsuyaM2667/ame-airpods.git
+	sha256sums = SKIP
+	source_x86_64 = https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz
+	sha256sums_x86_64 = d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea
+	source_aarch64 = https://ziglang.org/download/0.13.0/zig-linux-aarch64-0.13.0.tar.xz
+	sha256sums_aarch64 = 041ac42323837eb5624068acd8b00cd5777dac4cf91179e8dad7a7e90dd0c556
+
+pkgname = ame-airpods-git
