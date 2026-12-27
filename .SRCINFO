@@ -1,0 +1,22 @@
+pkgbase = dux-shell-plugin-dankcalendar
+	pkgdesc = CalDAV and Google calendar plugin for Dux Shell (DMS)
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/alcxyz/DankCalendar
+	install = dux-shell-plugin-dankcalendar.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	makedepends = python
+	depends = dux-shell>=2.0.0
+	depends = glibc
+	depends = libnotify
+	depends = libsecret
+	depends = org.freedesktop.secrets
+	depends = tzdata
+	source = DankCalendar::git+https://github.com/alcxyz/DankCalendar.git#commit=3e4a507fc1118016b5e2ff7bbef7ef8332e5f5f1
+	sha256sums = SKIP
+
+pkgname = dux-shell-plugin-dankcalendar

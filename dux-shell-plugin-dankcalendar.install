@@ -1,0 +1,9 @@
+post_install() {
+  echo ':: Enable DankCalendar in the Dux Shell plugin settings, then add it to the bar.'
+  echo ':: Files from a manual install are used instead of this package. To use the package, remove'
+  echo '::   ~/.config/dms/plugins/DankCalendar and ~/.local/bin/dankcalendar'
+}
+
+post_upgrade() {
+  echo ':: Restart Dux Shell to load the new DankCalendar version.'
+}
