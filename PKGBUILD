@@ -3,7 +3,7 @@
 # Maintainer: tpaau <tpaau-17db@tutamail.com>
 
 pkgname=chilen
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
@@ -23,7 +23,7 @@ makedepends=(
 	cmake
 )
 source=("chilen::git+${url}#tag=v${pkgver}")
-b2sums=('ede550623925e58ba1ecbbd0fe65164973d444f11df0c8f5de5e4b731f0c0d778e18c11f15cb9ba7849d6cae424dc5684c184c0c8f89ebc862d90be3454cdab3')
+b2sums=('db938bef3d7fd94c7b05fef85cf622df211baa7c7f00b39f62824732cefdcecb95be547e04af5ff02bea7714a635b927ce56874e63813157d899afa254ceae0c')
 
 prepare() {
 	cd "${srcdir}/chilen"

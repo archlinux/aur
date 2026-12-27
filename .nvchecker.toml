@@ -1,0 +1,4 @@
+[chilen]
+source = "git"
+git = "https://github.com/Chilen-dev/chilen.git"
+prefix = "v"
