@@ -6,7 +6,7 @@ _appname=EdenText
 pkgname=${_appname,,}-bin
 pkgdesc="Powerful local Word Processor for docx and odt"
 
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname,,}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('a97e28c2b1456c69459692d539e1b22a2127bb95337b6cd7ed5f2404ccf02d65'
+sha256sums=('7b52f781ae22743633aa54404ef642985f60dfabf35b3f92b241f4d2e971c821'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('7754c1adf6e71d6a06e6cca21a686e3d7f8bfe0a9678f0cdb021d3aae67687f3')
+sha256sums_x86_64=('05c2e3903eb4ec44791b7106d53a947702e8bf7c6a72a1defac67b10764ab337')
 
 
 package() {
