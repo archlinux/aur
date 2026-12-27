@@ -2,7 +2,7 @@
 # Contributor: David Birks <david@birks.dev>
 
 pkgname=gascity-bin
-pkgver=1.5.1
+pkgver=1.5.3
 pkgrel=1
 pkgdesc='Orchestration-builder SDK for multi-agent coding workflows'
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ conflicts=('gascity' 'graphviz')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/gastownhall/gascity/releases/download/v${pkgver}/gascity_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/gastownhall/gascity/releases/download/v${pkgver}/gascity_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('3a405a5455eb6216f7f65d4516a614e4913d83bc8964df8800e0533ab2d40044')
-sha256sums_aarch64=('e75083c01562b1a66cb1931c336139693f51effa0e48dc91c402556bddf50e72')
+sha256sums_x86_64=('4399a4e926cf75338978a0cc0ac29f90448549cc3f61d8947f14672b6b73e4bb')
+sha256sums_aarch64=('adbc8e08dbe8df347400fc8be7c2b0e9eb947e1394b55bf3aef2f1b877eaf691')
 
 package() {
   install -Dm755 gc "${pkgdir}/usr/bin/gc"
