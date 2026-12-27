@@ -1,6 +1,6 @@
 pkgbase = strata-engine-rocm
 	pkgdesc = Strata inference engine for AMD GPUs using ROCm/HIP
-	pkgver = 0.2.38
+	pkgver = 0.2.44
 	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = strata-engine-rocm
 	options = !debug
 	options = !lto
 	options = !strip
-	source = strata-engine-rocm-0.2.38.tar.gz::https://github.com/Niko1221/Strata/archive/refs/tags/v0.2.38.tar.gz
-	sha256sums = fab52f3218c0f99d58650f1694be0d452bdf4cc97a0646fa9b1faed00a96827e
+	source = strata-engine-rocm-0.2.44.tar.gz::https://github.com/Niko1221/Strata/archive/refs/tags/v0.2.44.tar.gz
+	sha256sums = 453b3c2697ffeef54a3253b554d0ba03664eefe4726a7bbb19452bb6152653bd
 
 pkgname = strata-engine-rocm
