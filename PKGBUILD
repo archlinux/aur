@@ -3,7 +3,7 @@
 _pkgbase="piper-voices"
 pkgname="$_pkgbase-common"
 pkgver=1.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Voices for Piper text to speech system (common files)"
 url="https://huggingface.co/rhasspy/$_pkgbase"
 license=("MIT")
@@ -19,7 +19,7 @@ source=(
  "piper-dispatcher"
 )
 b2sums=('SKIP'
-        'ad4ff21c47b05bd7aef709c32ee5b1af0add40f070b649df0c62740ed46a19a87920d8099de331fd52c51e13692868630732cbd7ce6b1cc98ede59e831473f3f'
+        '590aa70df0e54b75f561206b69ece1ba72eebef164afb2ac79cdf48b79bc8820ff6a3b24a375fbdf6b8cb344ce45ebe72e0f8d2fa08c29ace4591fad386265bb'
         '2dfdfe1d849ae26928754ec29a5f41036f91a11f9a51d201537bdfc61ff99ecd33c54b44120cb3feeeed28b5053b711e6111fc381f6182832b9909069fb138ce')
 options=("!strip")
 install="$pkgname.install"
