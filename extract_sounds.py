@@ -10,6 +10,7 @@ import concurrent.futures
 import hashlib
 import io
 import lzma
+import os
 import struct
 import subprocess
 import sys
@@ -88,6 +89,22 @@ FILES = {
         "d5f917c513e96f77ab510fcaf206f6eb0253a9385c1c4be6309d6f48ca072307"),
     'reflection': (40, TONES + 'Ringtones/Reflection.m4r',
         "2f33e643c3cc58ce2b30a39d33b55f7077f93061a7767349b50a6b42602f6ea1"),
+    'payment-success': (40, CORE + 'system/payment_success.aif',
+        "2103685898efa7bab9c06ab5ccde5bcedf13b1090dcce6a1e8dbb4d56fec53f2"),
+    'payment-failure': (40, CORE + 'system/payment_failure.aif',
+        "1e21871cc30bb9c002979b51e9c49ca6d3c0ec05b344c0ed44a20eb273b5ae5f"),
+    'mail-fetch-error': (39, MAIL + 'Mail Fetch Error.aiff',
+        "2e11b4c0b2112fec4e1a817922783cca4470b69273011f83a50bc44ababe71e3"),
+    'slow-keys': (40, CORE + 'accessibility/Slow Keys, Key Registered.aif',
+        "5053fdb3bec76b3d9515b903ad54b6e342a8426f74583287c0c468808aec625c"),
+    'sticky-keys-modifier': (40, CORE + 'accessibility/Sticky Keys MODIFER.aif',
+        "3c2a071b53aa30dbcc8d2f9e318c792ecb0921a9b934a32d86bebad3dd015916"),
+    'facetime-join': (41, CORE + 'facetime/multiway_join.caf',
+        "54583e36956825fbf6c03b59023a8c13a5eb81916d607963d43e7429d00f5cb5"),
+    'facetime-leave': (41, CORE + 'facetime/multiway_leave.caf',
+        "09479555bb409b454be98a33c11e88a15862af78edba73af43143c8b1989d6e6"),
+    'invitation': (41, 'System/Library/CoreServices/Finder.app/Contents/Resources/Invitation.aiff',
+        "26255282df2e9d5c16c18a5d869d221b788e7a8d0b010a68694303fd67c172a8"),
 }
 
 # freedesktop / KDE event name -> key in FILES. Events macOS has no sound for are left
@@ -118,6 +135,15 @@ EVENTS = {
     "complete-media-burn": "burn-complete",
     "alarm-clock-elapsed": "radar",
     "phone-incoming-call": "reflection",
+    "outcome-success": "payment-success",
+    "outcome-failure": "payment-failure",
+    "complete-media-error": "mail-fetch-error",
+    "button-pressed": "slow-keys",
+    "button-pressed-modifier": "sticky-keys-modifier",
+    "message-contact-in": "facetime-join",
+    "message-contact-out": "facetime-leave",
+    "message-attention": "invitation",
+    "message-highlight": "invitation",
 }
 
 # Alert sounds under the names macOS shows since Big Sur (the files keep the old names).
@@ -282,9 +308,17 @@ def encode(source, destination):
 def build(originals, stage):
     sources = {key: originals / (key + Path(path).suffix) for key, (_, path, _) in FILES.items()}
     for directory, table in (("stereo", EVENTS), ("alerts", ALERTS)):
-        (stage / directory).mkdir(parents=True, exist_ok=True)
+        out_dir = stage / directory
+        out_dir.mkdir(parents=True, exist_ok=True)
+        encoded = {}
         for name, key in table.items():
-            encode(sources[key], stage / directory / f"{name}.oga")
+            target = out_dir / f"{name}.oga"
+            target.unlink(missing_ok=True)
+            if key in encoded:
+                os.symlink(encoded[key], target)
+            else:
+                encode(sources[key], target)
+                encoded[key] = target.name
     print(f"Built {len(EVENTS)} theme events and {len(ALERTS)} alert sounds", flush=True)
 
 
