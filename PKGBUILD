@@ -2,7 +2,7 @@
 # Contributor: Andrej Radović <r.andrej@gmail.com>
 
 pkgname=python-copier
-pkgver=9.19.1
+pkgver=9.19.2
 pkgrel=1
 pkgdesc='Library and command-line utility for rendering projects templates'
 arch=('any')
@@ -45,12 +45,11 @@ optdepends=(
   'git: VCS support'
 )
 
-_commit=5d95bfa
 source=(
-  "git+https://github.com/copier-org/copier.git#commit=$_commit"
+  "git+https://github.com/copier-org/copier.git#tag=v$pkgver"
 )
 sha256sums=(
-  'e0781ac6fee154ecefe0a18eedfd16391de2ba90879994fbc0952827e9d44902'
+  '012f64ad593103c5c9332f4d70ab9c39751c29f06262488404693db273dd3de2'
 )
 
 build() {
