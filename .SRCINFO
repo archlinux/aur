@@ -1,7 +1,7 @@
 pkgbase = hermes-conduit-desktop
 	pkgdesc = Desktop client for Hermes Agent
-	pkgver = 1.2.5
-	pkgrel = 4
+	pkgver = 1.2.6
+	pkgrel = 1
 	url = https://hermesconduit.app/desktop/
 	arch = x86_64
 	license = MIT
@@ -63,9 +63,9 @@ pkgbase = hermes-conduit-desktop
 	conflicts = hermes-conduit-desktop-bin
 	options = !strip
 	options = !debug
-	source = Conduit-linux-amd64-1.2.5.deb::https://github.com/kaishi00/hermes-conduit-desktop/releases/download/v1.2.5/Conduit-linux-amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/kaishi00/hermes-conduit-desktop/v1.2.5/LICENSE
-	sha256sums = 5e063716440aa15e2f11be0577966c0472afd65d1f077c06628894121227bc00
+	source = Conduit-linux-amd64-1.2.6.deb::https://github.com/kaishi00/hermes-conduit-desktop/releases/download/v1.2.6/Conduit-linux-amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/kaishi00/hermes-conduit-desktop/v1.2.6/LICENSE
+	sha256sums = d94be932b4dc90081a425f6c421680cef5e139c40a442288652d184804ad1634
 	sha256sums = a79909e43affaf08d52a35ea44dfb52ee23fff5281eb241d2c97fca23bc5b91b
 
 pkgname = hermes-conduit-desktop

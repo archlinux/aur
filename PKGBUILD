@@ -1,8 +1,8 @@
 # hermes-conduit-desktop
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + /etc/ssl/certs trust from Conduit 1.2.5 amd64 deb, resolved against core+extra 2026-12-26
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + /etc/ssl/certs trust from Conduit 1.2.6 amd64 deb, resolved against core+extra 2026-12-27
 pkgname=hermes-conduit-desktop
-pkgver=1.2.5
-pkgrel=4
+pkgver=1.2.6
+pkgrel=1
 pkgdesc="Desktop client for Hermes Agent"
 arch=('x86_64')
 url="https://hermesconduit.app/desktop/"
@@ -66,7 +66,7 @@ makedepends=('xz'
              'zstd')
 source=("Conduit-linux-amd64-${pkgver}.deb::https://github.com/kaishi00/hermes-conduit-desktop/releases/download/v${pkgver}/Conduit-linux-amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/kaishi00/hermes-conduit-desktop/v${pkgver}/LICENSE")
-sha256sums=('5e063716440aa15e2f11be0577966c0472afd65d1f077c06628894121227bc00'
+sha256sums=('d94be932b4dc90081a425f6c421680cef5e139c40a442288652d184804ad1634'
             'a79909e43affaf08d52a35ea44dfb52ee23fff5281eb241d2c97fca23bc5b91b')
 prepare() {
     local deb="${srcdir}/Conduit-linux-amd64-${pkgver}.deb"
