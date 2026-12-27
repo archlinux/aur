@@ -4,8 +4,8 @@
 # publishes it, so do not change it in the AUR.
 
 pkgname=usql-bin
-pkgver=0.22.1
-pkgrel=2
+pkgver=0.22.2
+pkgrel=1
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://usql.app"
@@ -22,11 +22,11 @@ source_armv6h=("$_repo/releases/download/v$pkgver/usql-$pkgver-linux-arm.tar.bz2
 source_armv7h=("$_repo/releases/download/v$pkgver/usql-$pkgver-linux-arm.tar.bz2")
 source_aarch64=("$_repo/releases/download/v$pkgver/usql-$pkgver-linux-arm64.tar.bz2")
 
-sha256sums=('f8c11d14acbe3325a0085121c80592f6c33d482791f18e49588180f04e78226a')
-sha256sums_x86_64=('78c3a9601ffbc03527c50e6efd99b19572562e095e2493e93029650ccc23bf43')
-sha256sums_armv6h=('4e2b23d9380caf2d07e13ce90f5f04bdba3ee0ec17e9ccf849eef976d1ca7a26')
-sha256sums_armv7h=('4e2b23d9380caf2d07e13ce90f5f04bdba3ee0ec17e9ccf849eef976d1ca7a26')
-sha256sums_aarch64=('0ab474cd4872ac8864d412bc6476dbc20dc3927a194aeaf093858ca990334feb')
+sha256sums=('57b4d79b743284fd11b49ef693991b0287d13a36e318901d79c325382ebbab2a')
+sha256sums_x86_64=('85e6c299ef2f5e26265a4633efe837d3b815d45548b26818051b1eee028d2bbe')
+sha256sums_armv6h=('aeee866ed22d32959b3aef94d7351cb5869eda3260a4623e2e94b80f291721ff')
+sha256sums_armv7h=('aeee866ed22d32959b3aef94d7351cb5869eda3260a4623e2e94b80f291721ff')
+sha256sums_aarch64=('b7c30f7c046237935077020ea09b6b596a49f0ee44e48fc6e41e56245eaff115')
 
 check() {
     ./usql --version
