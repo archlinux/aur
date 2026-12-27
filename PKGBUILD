@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=infr-bin
 _pkgname=infr
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Pure-Rust LLM inference engine with an OpenAI-compatible server (binary release)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,36 @@ optdepends=('vulkan-driver: a Vulkan driver for your GPU (mesa, nvidia-utils, ..
 
 source_x86_64=("infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('2666cdad867f6f346e75a31e2eee2f3387ac4aa4cf55d18e36b431067c19f294')
-sha256sums_aarch64=('43068f131b431f718073aac0c81448e9018f374104f05d16873c537e704653e3')
+sha256sums_x86_64=('78e981ac2a654e39309ab16c269c78203c51393af2542ee0aa4a6df2aa73dc32')
+sha256sums_aarch64=('a95613894453fba6ff1b53af2e0415762971c5d2c75226a28690ec0ea2c586c8')
+
+# Installs every man page `$1 --man-dir` writes, each in its own section.
+_install_man_pages() {
+    local dir page file section dest
+    dir=$(mktemp -d "$srcdir/$1-man.XXXXXX") || return 1
+    "$srcdir/$1" --man-dir "$dir" || return 1
+    [ -s "$dir/$1.1" ] || { echo "$1: --man-dir wrote no $1.1" >&2; return 1; }
+    for page in "$dir"/* "$dir"/.[!.]* "$dir"/..?*; do
+        # A pattern that matches nothing stays as it is.
+        [ -e "$page" ] || [ -L "$page" ] || continue
+        file=${page##*/}
+        section=
+        case "$file" in
+            .*) ;;
+            ?*.[1-9]) section=${file##*.} ;;
+        esac
+        if [ -z "$section" ] || [ -L "$page" ] || [ ! -f "$page" ] || [ ! -s "$page" ]; then
+            echo "$1: --man-dir wrote '$file', which is not a man page" >&2
+            return 1
+        fi
+        dest="$pkgdir/usr/share/man/man$section/$file"
+        if [ -e "$dest" ]; then
+            echo "$1: --man-dir wrote '$file', which another binary already installed" >&2
+            return 1
+        fi
+        install -Dm644 "$page" "$dest" || return 1
+    done
+}
 
 package() {
     install -Dm755 "$srcdir/infr" "$pkgdir/usr/bin/infr"
@@ -35,7 +63,5 @@ package() {
     "$srcdir/infr" --completions fish >"$srcdir/infr.fish"
     [ -s "$srcdir/infr.fish" ] || { echo "infr: --completions fish produced no output" >&2; false; }
     install -Dm644 "$srcdir/infr.fish" "$pkgdir/usr/share/fish/vendor_completions.d/infr.fish"
-    "$srcdir/infr" --man >"$srcdir/infr.man"
-    [ -s "$srcdir/infr.man" ] || { echo "infr: --man produced no output" >&2; false; }
-    install -Dm644 "$srcdir/infr.man" "$pkgdir/usr/share/man/man1/infr.1"
+    _install_man_pages infr
 }
