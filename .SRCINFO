@@ -1,25 +1,21 @@
 pkgbase = linkerd-bin
-	pkgdesc = Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x
+	pkgdesc = Ultralight, security-first service mesh for Kubernetes. Final public stable release builds
 	pkgver = 2.14.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://linkerd.io/
 	arch = x86_64
-	arch = arm
-	arch = armv6h
-	arch = armv7h
 	arch = aarch64
-	license = Apache
-	depends = glibc
+	arch = armv7h
+	license = Apache-2.0
+	provides = linkerd=2.14.10
 	conflicts = linkerd
+	options = !strip
+	options = !debug
 	source_x86_64 = linkerd-2.14.10-x86_64::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-amd64
 	sha256sums_x86_64 = 15cc620084b07e2154d3f299b5c6c4cfdafe947d89355a60221eb98c2cf0b55f
-	source_arm = linkerd-2.14.10-arm::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-arm
-	sha256sums_arm = 0863040e10507d784989b17692225b918f596d14f0454f1c0046299339bbcdb3
-	source_armv6h = linkerd-2.14.10-armv6h::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-arm
-	sha256sums_armv6h = 0863040e10507d784989b17692225b918f596d14f0454f1c0046299339bbcdb3
-	source_armv7h = linkerd-2.14.10-armv7h::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-arm
-	sha256sums_armv7h = 0863040e10507d784989b17692225b918f596d14f0454f1c0046299339bbcdb3
 	source_aarch64 = linkerd-2.14.10-aarch64::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-arm64
 	sha256sums_aarch64 = 33ff2a414e1078ad3a39f8d5c69fe4b895721f067e45a820bdd16ded560b99ed
+	source_armv7h = linkerd-2.14.10-armv7h::https://github.com/linkerd/linkerd2/releases/download/stable-2.14.10/linkerd2-cli-stable-2.14.10-linux-arm
+	sha256sums_armv7h = 0863040e10507d784989b17692225b918f596d14f0454f1c0046299339bbcdb3
 
 pkgname = linkerd-bin
