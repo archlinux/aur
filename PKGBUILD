@@ -1,4 +1,4 @@
-# Maintainer:  aik2 <aik2mlj at gmail dot com>
+# Maintainer: aik2 <code at lejun dot site>
 
 pkgname=canvas-downloader
 pkgver=0.4.2
