@@ -1,0 +1,25 @@
+pkgbase = python-davinci-drc
+	pkgdesc = Hierarchical DRC engine for large IC layouts
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://github.com/IHP-GmbH/davinci
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = gcc
+	makedepends = cython
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
+	depends = zlib
+	depends = python
+	depends = python-numpy
+	source = davinci::git+https://github.com/IHP-GmbH/davinci#tag=v1.4.0
+	b2sums = 16ad32b55cb0f8d1aac3f2bf12a65e41a16cd3aecd46958b5c98a53c94d9e18a216a59c1396fbfc69bee54a9363ffb8147950c4d2b27005d6b44a39dc2afc058
+
+pkgname = python-davinci-drc

@@ -1,0 +1,4 @@
+[python-davinci-drc]
+source = "git"
+git = "https://github.com/IHP-GmbH/davinci.git"
+prefix = "v"
