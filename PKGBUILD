@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=macos-sequoia-cursor-theme
-pkgver=15.8.3
+pkgver=15.8.5
 pkgrel=1
 pkgdesc='macOS Sequoia cursor theme for KDE Plasma and other XCursor desktops (cursors extracted from Apple at build time)'
 arch=('any')
@@ -13,7 +13,7 @@ install="${pkgname}.install"
 # entry would mean downloading the whole 15 GB ZIP. Each file is pinned by SHA-256 in
 # extract_cursors.py.
 source=('extract_cursors.py' 'index.theme' 'NOTICE.txt')
-sha256sums=('3e2d536349ff227a1b283f66bfcfcd5170ec09d2c3f8aee166e9260dbe626059'
+sha256sums=('7f9806fe7c7dfef334bfb5205a09c3c9fc013cdcda9209cc209e34ad39d9e275'
             '29fe18dc5edeb03fcf8cadee9325fe381449148f3fa372313a7e0fef61a658d9'
             '31a9dd8d0c8a616cd22eada1b52cf4eda6aaf0473d89a4eae1d4d5f24519f763')
 

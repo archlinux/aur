@@ -1,7 +1,7 @@
 # macos-sequoia-cursor-theme
 
-XCursor theme (KDE Plasma and other desktops) made from the cursors of macOS Sequoia 15.8.3
-(24H241). The repository holds only packaging scripts; the cursors are Apple's (see
+XCursor theme (KDE Plasma and other desktops) made from the cursors of macOS Sequoia 15.8.5
+(24H350). The repository holds only packaging scripts; the cursors are Apple's (see
 `NOTICE.txt`) and are range-read from Apple's OTA image during `makepkg`.
 
 - Installed to `/usr/share/icons/macos-sequoia/`, nominal sizes 24, 30, 36, 48, 72 and 96

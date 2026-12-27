@@ -24,10 +24,10 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
-# macOS Sequoia 15.8.3 (24H241) full OTA, the same image as macos-sequoia-fonts.
-OTA_URL = ("https://updates.cdn-apple.com/2026FallFCS/2db371bc-ae91-458f-a169-2ea575bb2b7e/"
-           "com_apple_MobileAsset_MacSoftwareUpdate/d0016a40184caa9a22a8c0bfb155556c288fb28d.zip")
-OTA_SIZE = 15642867282
+# macOS Sequoia 15.8.5 (24H350) full OTA, the same image as macos-sequoia-fonts.
+OTA_URL = ("https://updates.cdn-apple.com/2026FallFCS/7950f49d-8ba4-403a-8453-753692d3ed5f/"
+           "com_apple_MobileAsset_MacSoftwareUpdate/12206eb9a2ac8b8a6ff5e043a4d9505f3580ec4f.zip")
+OTA_SIZE = 15628942913
 BLOCK = 8 * 1024 * 1024
 
 SKYLIGHT = "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/CursorAsset"
@@ -37,7 +37,7 @@ HISERVICES = ("System/Library/Frameworks/ApplicationServices.framework/Versions/
 # key: (OTA payload number, path inside the image, SHA-256)
 FILES = {
     'skylight': (32, SKYLIGHT,
-        "6cffb07a0396082fd29a88bd1437a7fc0cb2eccffec3238a4627d23c17aa3e28"),
+        "32f12121a4cbc10777e5a16867b3a5d7bf6afab5983d30b0b1ae0825e7fc3909"),
     'pointinghand.pdf': (42, HISERVICES + 'pointinghand/cursor.pdf',
         "8c59f02be443f2b6955c688d64eb184a2274e5d59be0aea85c8f3097b8575010"),
     'pointinghand.plist': (44, HISERVICES + 'pointinghand/info.plist',
