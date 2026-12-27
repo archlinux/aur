@@ -1,6 +1,6 @@
 # Maintainer: Jonian Guveli <https://github.com/jonian/>
 pkgname=gnome-shell-extension-systemd-manager
-pkgver=20
+pkgver=21
 pkgrel=1
 pkgdesc="Gnome Shell extension to manage systemd services"
 arch=("any")
@@ -10,7 +10,7 @@ depends=("gnome-shell")
 provides=("gnome-shell-extension-systemd-manager")
 conflicts=("gnome-shell-extension-systemd-manager-git")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-md5sums=('d163d00bd303d6a10f8f0dd917bbfb7c')
+md5sums=('531bf738e510ac93f51c6b13dcd8e9ff')
 
 package() {
   install -d "$pkgdir/usr/share/gnome-shell/extensions" \
