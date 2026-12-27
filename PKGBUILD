@@ -1,7 +1,7 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 _pkgname=waydroid-helper
 pkgname=${_pkgname}-git
-pkgver=r365.ced4f33
+pkgver=r377.5b640d4
 pkgrel=1
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 # Casilda and libmanette are built as native shared libraries for the target architecture.
