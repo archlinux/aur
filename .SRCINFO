@@ -1,0 +1,15 @@
+pkgbase = detour-bin
+	pkgdesc = Detour desktop app (Tauri shell around detour-core)
+	pkgver = 0.7.3
+	pkgrel = 1
+	url = https://detourssh.com/
+	arch = x86_64
+	license = AGPLv3
+	depends = libappindicator
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	provides = detour
+	source = detour-bin-0.7.3-amd64.deb::https://github.com/INotSleep/Detour/releases/download/v0.7.3/Detour_0.7.3_amd64.deb
+	sha256sums = 29d9bb49a19a4d2c388b9955dba3cb6ef6248ed016de7a470156816be8798507
+
+pkgname = detour-bin
