@@ -1,6 +1,6 @@
 pkgbase = aws-sam-cli-bin
 	pkgdesc = CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
-	pkgver = 1.175.0
+	pkgver = 1.176.0
 	pkgrel = 1
 	url = https://github.com/aws/aws-sam-cli
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = aws-sam-cli-bin
 	optdepends = docker
 	provides = aws-sam-cli
 	conflicts = aws-sam-cli
-	source = aws-sam-cli-linux-1.175.0-x86_64.zip::https://github.com/aws/aws-sam-cli/releases/download/v1.175.0/aws-sam-cli-linux-x86_64.zip
-	sha256sums = 395d589b626b7e499679bf7f388a25bf827478f8de4c476771eb4acaa013b819
+	source = aws-sam-cli-linux-1.176.0-x86_64.zip::https://github.com/aws/aws-sam-cli/releases/download/v1.176.0/aws-sam-cli-linux-x86_64.zip
+	sha256sums = 6336cb2bda82e4e7ee4dcf986453fea2b314cdbabc1854595c3539e4061ec1dc
 
 pkgname = aws-sam-cli-bin
