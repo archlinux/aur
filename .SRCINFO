@@ -1,6 +1,6 @@
 pkgbase = omarchy-himmelblau
 	pkgdesc = Experimental explicit Omarchy companion for an existing Himmelblau installation
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/9spokes-oss/omarchy-himmelblau
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = omarchy-himmelblau
 	depends = python
 	depends = patch
 	depends = pam
-	source = omarchy-himmelblau-0.8.0.tar.gz::https://github.com/9spokes-oss/omarchy-himmelblau/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = bd8deebe4f8658ed727054f4d81b5a4bc05bb9a93d7f60f1ec4979a3a3985ff6
+	source = omarchy-himmelblau-0.8.1.tar.gz::https://github.com/9spokes-oss/omarchy-himmelblau/archive/refs/tags/v0.8.1.tar.gz
+	sha256sums = d0957f0171eeb37d648d15e9725af00959f13bd519fb980c1b2fa30f76fc7409
 
 pkgname = omarchy-himmelblau
