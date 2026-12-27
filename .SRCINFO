@@ -1,7 +1,7 @@
 pkgbase = colloid-gtk-theme-fixed-git
 	pkgdesc = Colloid GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)
 	pkgver = 2026.08.08.r3.gfe11342.f42.934e5b2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/vinceliuice/Colloid-gtk-theme
 	install = colloid-gtk-theme-fixed.install
 	arch = any
