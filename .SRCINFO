@@ -1,0 +1,24 @@
+pkgbase = molia-bin
+	pkgdesc = Multi-source music player with local playback, lyrics and LX sources
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/StillMisty/molia
+	install = molia-bin.install
+	arch = x86_64
+	license = Apache-2.0
+	depends = gtk3
+	depends = libx11
+	depends = libxi
+	depends = mpv
+	depends = libsecret
+	depends = xdg-utils
+	depends = desktop-file-utils
+	optdepends = gnome-shell-extension-appindicator: tray icon in GNOME
+	provides = molia
+	conflicts = molia
+	options = !strip
+	options = !debug
+	source = molia-0.5.0-linux-x64.tar.gz::https://github.com/StillMisty/molia/releases/download/v0.5.0/molia-0.5.0-linux-x64.tar.gz
+	sha256sums = d03f079bdb6bd32f4f712a020e3f6dd6fb716572f2d46c6dc2a490b4f929a19c
+
+pkgname = molia-bin
