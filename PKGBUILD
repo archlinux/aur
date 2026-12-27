@@ -4,7 +4,8 @@
 
 pkgname=piliplus-bin
 _pkgname=piliplus
-pkgver=2.2.1
+pkgver=2.2.2pre2
+_tag=2.2.2-pre2
 pkgrel=1
 url="https://github.com/bggRGjQaUbCoE/PiliPlus"
 pkgdesc="A Bilibili third-party client built with Flutter. | 使用Flutter开发的BiliBili第三方客户端"
@@ -13,12 +14,12 @@ license=('GPL-3.0-or-later')
 depends=('gtk3' 'mpv' 'webkit2gtk-4.1')
 provides=('piliplus')
 conflicts=('piliplus' 'piliplus-git')
-source_x86_64=("https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_linux_2.2.1%2B5655_amd64.tar.gz"
-               "com.example.piliplus-${pkgver}.desktop::https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/${pkgver}/assets/linux/com.example.piliplus.desktop")
+source_x86_64=("https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_linux_2.2.2%2B5726_amd64.tar.gz"
+               "com.example.piliplus-${pkgver}.desktop::https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/${_tag}/assets/linux/com.example.piliplus.desktop")
 
 options=('!debug' '!strip')
 
-sha256sums_x86_64=('b85113370f88c2fc8cc70789a74915825ff9104d242b856571da13726b316667'
+sha256sums_x86_64=('f90e3d3c44fe9bc7a68cb8c1ac738d82adc2b23487bf75d930ee6fdcd4aa11e8'
                    '7cf1d7180a033f0ba86cc03a0ba652f0e96095713485e25f4a5f9ebf0abbe27c')
 
 package() {
