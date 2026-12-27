@@ -1,10 +1,10 @@
 # Maintainer: Vadim Gerasimov <angryvadik@gmail.com>
 pkgname=media-server
-pkgver=0.9.6
+pkgver=0.10.0
 pkgrel=1
 # Web client release to bundle. Must share the same minor version as pkgver
 # (the project keeps the server and web-client minor versions in lockstep).
-_webver=0.9.2
+_webver=0.10.0
 pkgdesc="Self-hosted media server"
 arch=('x86_64')
 url="https://github.com/dog4ik/media-server"
@@ -19,7 +19,7 @@ source=(
 )
 # git source uses SKIP (tag-pinned); tarball pins a real checksum (`updpkgsums`).
 sha256sums=('SKIP'
-            'dc9ebf27be0a750db10caf62ba04668f138bd6523952ab2ac8223fa7989cab55')
+            'f3891f4176fa4fdf676945aa3dd568b2ed87d4bbc5aca29bfcbcbb4efd2efc67')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
