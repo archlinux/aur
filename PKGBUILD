@@ -5,7 +5,7 @@ _pkgname=rune
 _binaryname=rune
 pkgdesc="Fast, GPU-rendered, keyboard-driven IDE for power users"
 pkgver=1.4.4
-pkgrel=1
+pkgrel=2
 arch=('x86_64' 'aarch64')
 url="https://github.com/unstablebuild/rune"
 license=('GPL-3.0-or-later')
@@ -13,6 +13,7 @@ license=('GPL-3.0-or-later')
 # debugedit fails to parse its DWARF, producing a useless debug package
 options=('!strip' '!debug')
 depends=(
+    'hicolor-icon-theme'
     'libx11'
     'libxcursor'
     'libxext'
