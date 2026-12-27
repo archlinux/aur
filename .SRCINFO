@@ -1,6 +1,6 @@
 pkgbase = rscode
 	pkgdesc = Visual Studio Code rebuilt in Rust (native GPUI port)
-	pkgver = 1.151.0.5
+	pkgver = 1.151.0.6
 	pkgrel = 2
 	url = https://github.com/rokartur/rscode
 	arch = x86_64
@@ -50,7 +50,7 @@ pkgbase = rscode
 	options = !strip
 	options = !debug
 	options = !lto
-	source = rscode::git+https://github.com/rokartur/rscode.git#tag=v1.151.0.5
+	source = rscode::git+https://github.com/rokartur/rscode.git#tag=v1.151.0.6
 	source = upstream::git+https://github.com/microsoft/vscode.git#tag=1.151.0
 	sha256sums = SKIP
 	sha256sums = SKIP
