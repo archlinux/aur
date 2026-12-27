@@ -1,0 +1,15 @@
+pkgbase = turbosqueeze
+	pkgdesc = Realtime multithreaded compression library for C/C++
+	pkgver = 2.2
+	pkgrel = 1
+	url = https://github.com/julienperriercornet/turbosqueeze/
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = https://github.com/julienperriercornet/turbosqueeze/archive/v2.2/turbosqueeze-2.2.tar.gz
+	sha256sums = c81bc05d4aa7a40e920ee197dc469be21dabca6a29fc655c5c34f2461f5b64de
+
+pkgname = turbosqueeze
