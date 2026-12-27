@@ -1,6 +1,6 @@
 pkgbase = aurgus-bin
 	pkgdesc = AUR helper that audits PKGBUILDs before building them (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/prietus/aurgus
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = aurgus-bin
 	optdepends = bubblewrap: build packages in a sandbox
 	provides = aurgus
 	conflicts = aurgus
-	source_x86_64 = https://github.com/prietus/aurgus/releases/download/v0.3.0/aurgus-0.3.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 905d6db08de39944d437620053ed78a70e16b67800273ad910922eb991a7d761
-	source_aarch64 = https://github.com/prietus/aurgus/releases/download/v0.3.0/aurgus-0.3.0-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 77349a141ba30ecf487a15210127999486935d476586236945bdcc492a5d8bb9
+	source_x86_64 = https://github.com/prietus/aurgus/releases/download/v0.3.1/aurgus-0.3.1-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 34eef2aa4bf247f2c8a9ae91cd174729a5a0d082d01a78d9c99ade6b618e6c64
+	source_aarch64 = https://github.com/prietus/aurgus/releases/download/v0.3.1/aurgus-0.3.1-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 231668d14d9058bbea85f09fa5fa07a8522f468064743ab39e499c038ca5d0d9
 
 pkgname = aurgus-bin
