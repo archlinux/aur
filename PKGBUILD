@@ -2,7 +2,7 @@
 
 pkgname=cc-multitool-git
 _pkgname=cc-multitool
-pkgver=0.1.0_r1_g4cdce53
+pkgver=0.2.0_r0_g25c8350
 pkgrel=1
 pkgdesc='Installer for a way to use Claude Code: preferences, hooks, skills and settings from a menu (git version)'
 arch=('x86_64' 'aarch64')
