@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
-_tag=0.1.8
+_tag=0.1.9
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon)'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -18,7 +18,7 @@ optdepends=(
 options=('!lto')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('4a447d086484f3dbe9db139be53927a77d788296449b525dba0e1cc8a65033ce')
+sha256sums=('59159b87ffac2ca4a63c2e5984e12eb206df80df7c70fabcad8c3a7448a466c8')
 
 prepare() {
   cd "Gefach-${_tag#v}"
@@ -47,6 +47,7 @@ package() {
   install -Dm755 "target/release/gefnag" "${pkgdir}/usr/bin/gefnag"
   install -Dm755 "clients/gefach-sensible-terminal" "${pkgdir}/usr/bin/gefach-sensible-terminal"
   install -Dm755 "clients/gefach-config-wizard" "${pkgdir}/usr/bin/gefach-config-wizard"
+  install -Dm755 "clients/gefach-update-wizard" "${pkgdir}/usr/bin/gefach-update-wizard"
 
   install -Dm644 "docs/rc.xml" "${pkgdir}/etc/xdg/gefach/rc.xml"
   install -Dm644 "docs/menu.xml" "${pkgdir}/etc/xdg/gefach/menu.xml"
