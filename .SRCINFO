@@ -1,6 +1,6 @@
 pkgbase = agent-box
 	pkgdesc = Run coding agents in rootless Podman workspace boxes
-	pkgver = 0.6.8
+	pkgver = 0.7.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/rus364/agent-box
@@ -15,7 +15,7 @@ pkgbase = agent-box
 	depends = git
 	optdepends = github-cli: forward GitHub authentication
 	optdepends = tmux: detachable host sessions
-	source = agent_box_tool-0.6.8.tar.gz::https://github.com/rus364/agent-box/releases/download/v0.6.8/agent_box_tool-0.6.8.tar.gz
-	sha256sums = 75ddca10d9a8b4ac0e652456ce47d01a03901d133ee1a483acf051469ff30a53
+	source = agent_box_tool-0.7.0.tar.gz::https://github.com/rus364/agent-box/releases/download/v0.7.0/agent_box_tool-0.7.0.tar.gz
+	sha256sums = ba4383321f41e551243cbd0c3621c4c055cbb48d2c852e52e3c7ba40c4cf1ec4
 
 pkgname = agent-box
