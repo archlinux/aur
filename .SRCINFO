@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-openvino-stable-bin
 	pkgdesc = llama.cpp official stable release prebuilt binaries with the OpenVINO backend
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = llama.cpp-openvino-stable-bin
 	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = llama.cpp-openvino-stable-bin-1.1.1.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-openvino-2026.5-x64.tar.gz
-	sha256sums = 0edee1d1305417614648490fb093edbcb594a36e8323d8debca1d2b65c3b7740
+	source = llama.cpp-openvino-stable-bin-1.2.0.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-openvino-2026.5.1-x64.tar.gz
+	sha256sums = c6387ba97d5df24db233e40fea4c584cf84bdff53f6f4208f18ae90a800e70a5
 
 pkgname = llama.cpp-openvino-stable-bin
