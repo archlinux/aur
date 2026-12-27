@@ -15,8 +15,8 @@ arch=('x86_64')
 arch+=('i686')
 url='https://gcc.gnu.org/gcc-5/'
 license=('GPL-2.0-only' 'LGPL-2.1-only' 'GPL-3.0-only' 'LGPL-3.0-only' 'GFDL-1.3-only' 'custom')
-depends=('glibc' 'gcc-libs' 'bash' 'binutils' 'libmpc' 'zlib')
-options=('!emptydirs' '!strip' '!buildflags')
+depends=('glibc' 'libgcc' 'bash' 'binutils' 'libmpc' 'zlib')
+options=('!emptydirs' '!strip' '!buildflags' '!debug')
 options+=('!lto')
 source=(
   "https://gcc.gnu.org/pub/gcc/releases/gcc-${pkgver}/gcc-${pkgver}.tar.xz"
