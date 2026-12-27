@@ -2,7 +2,7 @@
 
 pkgbase=aivpn
 pkgname=('aivpn-client' 'aivpn-server' 'aivpn-kernel-dkms')
-pkgver=1.3.3
+pkgver=1.3.5
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/infosave2007/aivpn"
@@ -16,7 +16,7 @@ source=(
     'aivpn-server.install'
     'aivpn-client@.service'
 )
-sha512sums=('ac2d03d3627e26329f67cd7e85bdba669233a1755c664e3e2b1d180c56310f1388ad9e86ff049e737da1b4baf9445843321bb9933c8c99166b43e774495a0cb7'
+sha512sums=('dc53ae30007d75bde2c86e184aeb5b722ffd57a74bf9e268931cddcc4e555314829ef1585af6efe5b73a05d6db713ec4d948d5e742c17ff8915a807616a27f2a'
             'd9b68153914a3ce30c4cc23fc6e1a13b4460e0d6ccaf5e9945bd1a46bd780239ee8bd62e3627e13b082d47dded074eacd5d9109cd04afa6fcfa1a0561cc94197'
             '7862443dbfd9aedc8c1c279f6c4532c9ac8359329ea076f967c6cbad77f83b6506cd124d815bbaf48356dbdb8c27c537fdfb187c7c48755728603bf4beed6409'
             '649912ba3d34ec82c9d1360d1e0d572c727834ee2ce321da84211fd89159884ead1417ac1d9320b13694247cc08896105116c104733f38271c43740485e03942'
