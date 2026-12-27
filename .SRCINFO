@@ -1,6 +1,6 @@
 pkgbase = transom
 	pkgdesc = Sharp remote desktops over RDP (GTK 4, HiDPI-correct)
-	pkgver = 0.1.4
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/jm2/transom
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = transom
 	optdepends = vulkan-icd-loader: GTKs Vulkan renderer, needed to show hardware-decoded video
 	options = !lto
 	options = !debug
-	source = transom-0.1.4.tar.gz::https://github.com/jm2/transom/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = 4c8a3be85680ed5a66dabb2828b19fd098e949f1b9111e2b3871d1f9aa67c6b3
+	source = transom-0.2.1.tar.gz::https://github.com/jm2/transom/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = bd809fe3340cd473b73b98db3eea880cad6dad08128d71d3b4d897d2234801e7
 
 pkgname = transom
