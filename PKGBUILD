@@ -1,7 +1,7 @@
 # Maintainer: Adam Perkowski <adas1per@protonmail.com>
 # https://github.com/adamperkowski/PKGBUILDs
 
-# Co-Maintainer: Harsh Vyapari <harshv5094@gmail.com>
+# Co-Maintainer: Harsh Vyapari <harshvy5094@proton.me>
 # https://github.com/harshv5094
 
 pkgname=linutil
