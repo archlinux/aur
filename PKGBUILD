@@ -3,7 +3,7 @@
 # Contributor: Matthew Sexton <wsdmatty@gmail.com>
 # Contributor: Lorenz Wellmer
 pkgname=clockify-desktop
-pkgver=2.8.3
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="Truly free time tracker for teams, Desktop App"
 arch=("x86_64")
@@ -14,7 +14,7 @@ depends=("alsa-lib" "at-spi2-core" "cairo" "dbus" "expat" "libgcc" "glib2"
          "libx11" "libxcb" "libxcomposite" "libxdamage" "libxext" "libxfixes"
          "libxkbcommon" "libxrandr" "mesa" "nspr" "nss" "pango" "systemd-libs")
 source=("$pkgname-$pkgver.deb::https://clockify.me/downloads/Clockify_Setup_x64.deb")
-sha512sums=("33a82b60a06e7ac7402b53081cbed83ab207830201b48926310d323ebadb6d2aef2703189e4cd1f9475ef91b238a66f121e81bd0d97f2b42763f59d46fc2e557")
+sha512sums=("2110422a28dd017b5af4ef7f3d525283121e53bf2fac7464b9d5fbc472b89a458421690cc51b6db0836ada42dd4d0f216b23d96a66fc5b619d7a078c7e8df0c2")
 
 package() {
     # Extract package data
