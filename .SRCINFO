@@ -1,6 +1,6 @@
 pkgbase = rail-bin
 	pkgdesc = A modern terminal mail client for Gmail and Microsoft 365, with an MCP server for AI agents
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/vitosans/rail
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = rail-bin
 	provides = rail
 	conflicts = rail
 	options = !strip
-	source_x86_64 = rail-x86_64-0.11.0.tgz::https://github.com/vitosans/rail/releases/download/v0.11.0/rail-v0.11.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 292c8adc2643b7b319090c2158b0069108cd952653a9ff7cd1076879da006e59
-	source_aarch64 = rail-aarch64-0.11.0.tgz::https://github.com/vitosans/rail/releases/download/v0.11.0/rail-v0.11.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 6ba8f9cb9db20f4aba417f5c1287a8e234b16794b10483f44200c9e32cb29be8
+	source_x86_64 = rail-x86_64-0.12.0.tgz::https://github.com/vitosans/rail/releases/download/v0.12.0/rail-v0.12.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 00b45914af7f8de4f3a18ef8ea4a0af28739824a1691dabc6cc4bb77ae57e5ea
+	source_aarch64 = rail-aarch64-0.12.0.tgz::https://github.com/vitosans/rail/releases/download/v0.12.0/rail-v0.12.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b2fdb789f505aae2461fd27f18ead21f0ae040393e91ab7d9fae0519f8598734
 
 pkgname = rail-bin
