@@ -1,6 +1,6 @@
 # Maintainer: ALIBI Ghazi <123127137+GhaziAlibi@users.noreply.github.com>
 pkgname=deskstream-bin
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Share your screen to a browser at a high frame rate, through your own server (ready-built)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=("deskstream=$pkgver")
 conflicts=('deskstream')
 options=('!strip' '!debug')
 source=("deskstream-$pkgver-arch-x86_64.tar.gz::$url/releases/download/v$pkgver/deskstream-linux-arch-x86_64.tar.gz")
-sha256sums=('02b0d81a9d07d79f076196f33281c20140bc44146b2be53e7b7eb3393f11e62d')
+sha256sums=('cfdcd732e0bcee3d57f811d3c210ab6572bfd7a9f8bc7ab6430e6eeebef56580')
 
 package() {
   cd deskstream-linux-arch-x86_64
