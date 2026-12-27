@@ -1,6 +1,6 @@
 pkgbase = hylki-bin
 	pkgdesc = GNOME-native email client built with Rust, GTK4 and libadwaita (binary release)
-	pkgver = 2.3.1
+	pkgver = 2.3.2
 	pkgrel = 1
 	url = https://github.com/hyprlab/hylki
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = hylki-bin
 	optdepends = nautilus-python: attach files from GNOME Files
 	optdepends = org.freedesktop.secrets: store credentials and the mail cache key
 	optdepends = xdg-utils: open sign-in links when the desktop portal is unavailable
-	provides = hylki=2.3.1
+	provides = hylki=2.3.2
 	conflicts = hylki
 	conflicts = hylki-git
 	options = !debug
 	options = !strip
-	source = https://github.com/hyprlab/hylki/releases/download/v2.3.1/hylki_2.3.1-1_amd64.deb
-	sha256sums = bd04decd42bdb7cd780ce817804cfce3f266faf3754423e199e2e49aca67cb92
+	source = https://github.com/hyprlab/hylki/releases/download/v2.3.2/hylki_2.3.2-1_amd64.deb
+	sha256sums = af761bf6944d89f020fd7364190f8ff725ee34cc1978fc7dac2eec771d2ee14f
 
 pkgname = hylki-bin
