@@ -1,0 +1,24 @@
+pkgbase = wayland-use
+	pkgdesc = Lets AI agents use background windows on Hyprland with JavaScript, over MCP or the command line
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/OneNoted/wayland-use
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = at-spi2-core
+	depends = cairo
+	depends = glibc
+	depends = hyprland>=0.57.1
+	depends = libevdev
+	depends = libgcc
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = wayland
+	optdepends = ffmpeg: record what agents do
+	options = !debug
+	options = !lto
+	source = https://github.com/OneNoted/wayland-use/releases/download/v0.1.1/wayland-use-0.1.1-source.tar.gz
+	sha256sums = e44559b8b872f5f82a756f5a102a7f06ff8639037a7e0ab47fa00aedc9ed8e9a
+
+pkgname = wayland-use
