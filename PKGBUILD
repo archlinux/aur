@@ -1,42 +1,35 @@
 # Maintainer: robertfoster
 pkgname=meshcore-open-bin
 _pkgname="${pkgname%-bin}"
-pkgver=99.0.5 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
-_build=31 # pubspec.yaml build number, part of the asset name; bump it with pkgver
-pkgrel=2
+pkgver=99.0.6 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
+_build=32 # pubspec.yaml build number, part of the asset name; bump it with pkgver
+pkgrel=1
 pkgdesc="Open-source Flutter client for MeshCore LoRa mesh networking devices"
 arch=('x86_64')
 url="https://github.com/zjs81/meshcore-open"
 license=('MIT')
-depends=('glibc' 'gtk3' 'libgcc' 'libstdc++' 'xdg-user-dirs' 'zlib')
-makedepends=('patchelf')
+depends=('glibc' 'gtk3' 'libgcc' 'libgomp' 'libstdc++' 'xdg-user-dirs' 'zlib')
 optdepends=('vulkan-icd-loader: GPU acceleration for on-device message translation')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip')
-# Since 99.0.5 the Linux bundle is a zip whose top directory is bundle/.
-source=("${pkgname}-${pkgver}.zip::${url}/releases/download/BETA-${pkgver}/${_pkgname}-${pkgver}%2B${_build}-linux-x64.zip"
+# Since 99.0.6 the only Linux asset is an AppImage; usr/bin in it is the Flutter bundle.
+source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/BETA-${pkgver}/${_pkgname}-${pkgver}%2B${_build}-linux-x86_64.AppImage"
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/zjs81/meshcore-open/BETA-${pkgver}/LICENSE"
   "${_pkgname}.desktop")
 
 prepare() {
-  cd "${srcdir}/bundle"
+  cd "${srcdir}"
+  chmod +x "${pkgname}-${pkgver}.AppImage"
+  "./${pkgname}-${pkgver}.AppImage" --appimage-extract >/dev/null
 
-  # the bundle is AOT (lib/libapp.so carries the Dart snapshots), so the leftover
-  # JIT kernel is 132 MiB of never-loaded payload
-  rm data/flutter_assets/kernel_blob.bin
+  cd squashfs-root/usr/bin
 
-  # upstream ships build-host RUNPATHs, so these plugins cannot find the
-  # libraries shipped next to them (libflutter_linux_gtk.so, libonnxruntime.so.1)
-  # $ORIGIN is a literal for the dynamic linker, not a shell variable
-  local _lib
-  for _lib in libfile_selector_linux_plugin libflutter_onnxruntime_plugin \
-    liburl_launcher_linux_plugin; do
-    # shellcheck disable=SC2016
-    patchelf --set-rpath '$ORIGIN' "lib/${_lib}.so"
-  done
+  # xdg-user-dirs provides it
+  rm xdg-user-dir
 
   # upstream duplicates every versioned library as a full copy
+  rm lib/libonnxruntime.so.1.*
   local _soname
   for _soname in lib/*.so.0 lib/libonnxruntime.so.1; do
     ln -sf "${_soname##*/}" "${_soname%.[01]}"
@@ -45,17 +38,18 @@ prepare() {
 
 package() {
   install -d "${pkgdir}/usr/lib/${_pkgname}" "${pkgdir}/usr/bin"
-  cp -a "${srcdir}/bundle/." "${pkgdir}/usr/lib/${_pkgname}/"
+  # only the bundle: the libraries in usr/lib are Ubuntu copies of system ones
+  cp -a "${srcdir}/squashfs-root/usr/bin/." "${pkgdir}/usr/lib/${_pkgname}/"
   ln -s "/usr/lib/${_pkgname}/meshcore_open" "${pkgdir}/usr/bin/${_pkgname}"
 
   install -Dm644 "${srcdir}/${_pkgname}.desktop" \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-  install -Dm644 "${srcdir}/bundle/data/flutter_assets/assets/images/mesh-icon.png" \
+  install -Dm644 "${srcdir}/squashfs-root/usr/bin/data/flutter_assets/assets/images/mesh-icon.png" \
     "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
   install -Dm644 "${srcdir}/LICENSE-${pkgver}" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums=('167ee95366b0829215fedb733c0046b62e3049abff4ec6c847bd1bd39501bf0a'
+sha256sums=('92a12ff01079c2da3a1877585b3be1a0cbada433ac60ee526da59747e874a3fd'
             '00fb1faaf18628b7be50522b3ae5c42af771ac3bb1e7907dd35338f39fb000fa'
             '42ab4bb9a565b5caa26d77cca02d7cdc044b7b2703275e500ef579b699c62d36')
