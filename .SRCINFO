@@ -1,6 +1,6 @@
 pkgbase = runecord-git
 	pkgdesc = Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)
-	pkgver = 0.5.5.r134.g9bc514f
+	pkgver = 0.5.6.r136.g454d641
 	pkgrel = 1
 	url = https://github.com/chess10kp/runecord
 	arch = x86_64
