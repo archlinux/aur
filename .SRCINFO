@@ -1,7 +1,7 @@
 pkgbase = strumpack
 	pkgdesc = STRUctured Matrix PACKage: sparse direct solver and preconditioner with hierarchical low-rank compression
 	pkgver = 8.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pghysels/STRUMPACK
 	arch = x86_64
 	license = BSD-3-Clause-LBNL
@@ -22,7 +22,7 @@ pkgbase = strumpack
 	depends = zfp
 	depends = butterflypack
 	depends = combblas
-	depends = sz3
+	depends = sz
 	depends = zstd
 	depends = papi
 	source = STRUMPACK-8.1.0.tar.gz::https://github.com/pghysels/STRUMPACK/archive/refs/tags/v8.1.0.tar.gz
