@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=lyr-bin
 _pkgname=lyr
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Desktop status bar for Linux (Wayland), Windows and macOS (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ depends=('glibc' 'gcc-libs' 'wayland' 'vulkan-icd-loader' 'libxkbcommon' 'fontco
 
 source_x86_64=("lyr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v${pkgver}/lyr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("lyr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v${pkgver}/lyr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('8c275972d922ed344863adb34230b9cd6fffe935ddcdc40f090245cd1c2a611c')
-sha256sums_aarch64=('0bc5de8b1328c3546dfa07662d41fc14407b0b811f6d2b5d193be80fcc6c68e4')
+sha256sums_x86_64=('01777d8139d61b1de236ca219ca86a51ec4a99b49766b6ba69177963b086e608')
+sha256sums_aarch64=('a2f24a2919ce6e10071d3e1cda2b6ab57f1ba2b803d19cc9b3488f9ab27e09d6')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
