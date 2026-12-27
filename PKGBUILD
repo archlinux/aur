@@ -1,6 +1,6 @@
 # Maintainer: 0-don <https://github.com/0-don>
 pkgname=werkright-bin
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 pkgdesc="Connects your own AI assistant to werkright, a CLI and MCP server for job search and applications"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('werkright')
 options=('!debug')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/werkright-linux-x64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/werkright-linux-arm64.tar.gz")
-sha256sums_x86_64=('50427d8116694c33214eee7263be3015e0f39c2f48ff7e3fc9c4928ddc10e3b9')
-sha256sums_aarch64=('f366d36367ad150a6372cf7b9390f183009c7471e401ca3d90558263846f68c3')
+sha256sums_x86_64=('97df030fa040341f13129bf619e8ba756f856981bbfd59459ae8822a6905c79b')
+sha256sums_aarch64=('226f0ae596c2d3d03fd964febae2e2bf37cf839d443995986c43ddb4f5f48424')
 
 package() {
   install -Dm755 werkright "$pkgdir/usr/bin/werkright"
