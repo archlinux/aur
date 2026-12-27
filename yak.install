@@ -1,0 +1,22 @@
+post_install() {
+    printf '%s\n' \
+        'Known breaking upgrades: 0.5.x -> 0.6.x; 0.6.x -> 0.7.x.' \
+        'If reusing older state, back it up and ask yak for a read-only plugin audit.'
+}
+
+_yak_migration_notice() {
+    printf '\nWARNING: %s is a major breaking upgrade.\n' "$1"
+    cat <<'EOF'
+The binary update does not update plugins or migrate data. Back up your state.
+Restart yak, then paste:
+Check my installed plugins and data for compatibility with this yak version. Preserve user data; propose updates and migrations, then wait for approval for each plugin or file change. Do not add optional plugins.
+EOF
+}
+
+post_upgrade() {
+    case "$2:$1" in
+        0.5.*:0.6.*) _yak_migration_notice '0.5.x -> 0.6.x' ;;
+        0.6.*:0.7.*) _yak_migration_notice '0.6.x -> 0.7.x' ;;
+        0.5.*:0.7.*) _yak_migration_notice '0.5.x -> 0.6.x -> 0.7.x' ;;
+    esac
+}

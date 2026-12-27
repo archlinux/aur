@@ -4,12 +4,13 @@
 
 pkgname=rust-yak
 _pkgname=yak
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='A plugin-based harness for LLMs in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/imjiaoyuan/yak'
 license=('MIT')
+install=yak.install
 depends=('glibc' 'gcc-libs')
 makedepends=('rust' 'gcc')
 provides=("${_pkgname}=${pkgver}")
@@ -17,7 +18,7 @@ conflicts=('yak' 'yak-bin' 'yak-git' 'rust-yak-bin' 'rust-llm' 'rust-llm-bin')
 source=(
     "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('b7a906eceb88c1923d1b196a26e4a03a27b423dc52f0cb8aff8db43b34727bd5')
+sha256sums=('868e0eee10cfbf16d0dea6fed3ad0e3d67fc0a37794380d607ed868dd8286e43')
 
 # Release profile already sets lto=thin and strip=true. crates.io is reached
 # during build() (small four-crate dependency set), matching the common
