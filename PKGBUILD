@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ggbio
-_pkgver=1.61.0
+_pkgver=1.62.3
 pkgname=r-${_pkgname,,}
-pkgver=1.61.0
+pkgver=1.62.3
 pkgrel=1
 pkgdesc='Visualization tools for genomic data'
 arch=('any')
@@ -52,7 +52,7 @@ optdepends=(
   r-vsn
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('1a98e282c89e37c50cf30e18847b285791f01d382835e048dcde2eeff0e891d4')
+sha256sums=('e37ea39ec25202a9226f362a80f0c6a730d412c8fb87e71b8b8a42a9d73cae06')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
