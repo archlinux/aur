@@ -2,7 +2,7 @@
 
 pkgname=paseo-bin
 pkgver=0.22.4
-pkgrel=1
+pkgrel=2
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (Electron desktop app)"
 arch=('x86_64')
 url="https://paseo.sh"
@@ -14,7 +14,7 @@ depends=(
     'cairo'
     'dbus'
     'expat'
-    'gcc-libs'
+    'libgcc' 'libstdc++'
     'git'
     'glib2'
     'glibc'
