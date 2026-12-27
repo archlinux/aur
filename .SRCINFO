@@ -18,7 +18,7 @@ pkgbase = opentodolist
 	depends = qtkeychain-qt6
 	provides = opentodolist
 	conflicts = opentodolist
-	source = opentodolist::git+https://gitlab.com/rpdev/opentodolist.git#commit=01631553920c8f37886e77f406e3b78c9557d361
+	source = opentodolist::git+https://gitlab.com/rpdev/opentodolist.git#commit=0124c1f33048695f5a8fbd794aa9225401304698
 	md5sums = SKIP
 
 pkgname = opentodolist

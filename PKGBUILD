@@ -1,5 +1,5 @@
 # Maintainer: Martin Hoeher <martin@rpdev.net>
-# Automatically released from https://gitlab.com/rpdev/opentodolist/-/pipelines/3235418658
+# Automatically released from https://gitlab.com/rpdev/opentodolist/-/pipelines/3251982611
 pkgname=opentodolist
 pkgver=3.53.0
 pkgrel=1
