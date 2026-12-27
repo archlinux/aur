@@ -1,0 +1,4 @@
+[python-mwclient]
+source = "git"
+git = "https://github.com/mwclient/mwclient.git"
+prefix = "v"
