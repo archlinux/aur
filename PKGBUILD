@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal-based note-taking app built around the idea of buffers and blocks."
 
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('23ba276fb3211ca119cf6e1b3ff3c6de7c765db1270c8cc124739d4633de6c5e')
-sha256sums_aarch64=('031330307c760958c8558a2c027d454491545106663ffc4233823ce11e292c27')
+sha256sums_x86_64=('2b306af951f43f518fe1e0156a3944aca347e210556a1f586373186d92e543ca')
+sha256sums_aarch64=('0fe0d553d341a8965fdc75e75d280526d19fe877e093d884d4e5444fe1874a60')
 
 case ${CARCH} in
   ${arch[0]})
