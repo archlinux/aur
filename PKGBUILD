@@ -2,7 +2,7 @@
 
 pkgname=clock-tui-bin
 _pkgname=clock-tui
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="A terminal clock app with clock, timer, stopwatch, countdown, and clock widgets (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.tar.gz")
-sha256sums_x86_64=('755da0f2979136cfcf64dc04f37d1817ec70f6085b485bfbb348ea672db5e1ee')
-sha256sums_aarch64=('825b815b199fc2e0c8b0ed082477a35628f244400272ced201b2f96c728579ff')
+sha256sums_x86_64=('8a60110c9df485d5d9e885b2384b9c05b5ea6a855c4d7dfaced660e05ff8618d')
+sha256sums_aarch64=('d654da2dfdbc5f2ece15887d20e5d2f2d49442895dc49e9a3433227a8f2550b9')
 
 package() {
     install -Dm0755 -t "$pkgdir/usr/bin/"                 "tclock"
