@@ -4,7 +4,7 @@
 _pkgname=syswatch
 pkgname=${_pkgname}-bin
 pkgdesc="Single-host system diagnostics TUI"
-pkgver=0.14.7
+pkgver=0.15.0
 pkgrel=1
 arch=('x86_64' 'aarch64')
 _barch=('linux-x86_64-static' 'linux-aarch64-static')
@@ -22,10 +22,10 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/v
 
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_pkgname}-${_barch[1]}.tar.gz")
 
-sha256sums=('bb31263561365f7db9e7d13935990a7793fd4b4ec759950c0ef5101d9a57414c'
+sha256sums=('48fc4e446cf3fcebea22cbdfd1738e69d7b62cbaff110dca22da1259b83b15af'
             'e78d969849862ac5abf431de8929c62759311a0cc58fd404eaf30996ab3f9162')
-sha256sums_x86_64=('8e85f2c68b61941bd820309662463bb5c2d6c01efcb5f4be665564db6e253291')
-sha256sums_aarch64=('98f3b090d8b51f72394f8a75630da7a0529d8013ce3cfa27f14220c0b7a0a631')
+sha256sums_x86_64=('045d023f8cd7659e9cc13f1fade77cc4c2e05c873676237bf2bf739d30ee9670')
+sha256sums_aarch64=('b5debf92ed8590272ab03e47e2d57338bfa5d5352cf6ac981cb508dbdcda8531')
 
 
 case ${CARCH} in
