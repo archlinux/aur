@@ -6,8 +6,8 @@
 # Contributor: Ray Powell <ray_al@xphoniexx.net>
 
 pkgname=mcomix-git
-pkgver=3.0.0.r16.g4a91687
-pkgrel=2
+pkgver=3.2.0.r11.g453d4d3
+pkgrel=1
 pkgdesc='A user-friendly, customizable image viewer specifically designed to handle comic books'
 arch=('any')
 url='https://sourceforge.net/projects/mcomix/'
