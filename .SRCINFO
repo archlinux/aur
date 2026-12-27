@@ -1,0 +1,20 @@
+pkgbase = sap
+	pkgdesc = Simple Audio Player: a terminal music player and library manager
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/shumatech/sap
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	depends = libpipewire
+	options = !lto
+	source = sap-0.1.0.tar.gz::https://github.com/shumatech/sap/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 69dc5c7b1d7bb8c2b4f4ce8086fb784cfb0df3f0924b8a806fd736203de6737e
+
+pkgname = sap
