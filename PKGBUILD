@@ -2,7 +2,7 @@
 
 pkgname=python-concurrenttools
 _name=${pkgname//-/_}
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 epoch=
 pkgdesc="Python concurrent tools."
@@ -28,7 +28,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('eec794611ef9297e517d62371db08f419cba3c0a25a9c21081551d8ea3cea524')
+sha256sums=('cd3a18bda23a154978d18b2ab47662118725e8b1657727ea9011264f8545d9a6')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
