@@ -1,6 +1,6 @@
 pkgbase = emutastic-bin
 	pkgdesc = Beautiful retro game library and emulation frontend (libretro)
-	pkgver = 1.9.8
+	pkgver = 1.9.9
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/Emutastic-For-Linux
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = emutastic-bin
 	optdepends = gtk3: the Xbox 360 core (Xenia for Emutastic) loads it
 	provides = emutastic
 	conflicts = emutastic
-	noextract = Emutastic-1.9.8-linux-x64.tar.gz
+	noextract = Emutastic-1.9.9-linux-x64.tar.gz
 	options = !strip
-	source = https://github.com/codingncaffeine/Emutastic-For-Linux/releases/download/v1.9.8/Emutastic-1.9.8-linux-x64.tar.gz
-	source = https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.8/LICENSE
-	source = emutastic-logo.png::https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.8/src/Emutastic/Assets/banners%20and%20icons/emutastic-logo.png
-	sha256sums = 1d2496ae2de722bea9e47aae8a371b453d1a1454f22571b9b7aab5688cbdba36
+	source = https://github.com/codingncaffeine/Emutastic-For-Linux/releases/download/v1.9.9/Emutastic-1.9.9-linux-x64.tar.gz
+	source = https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.9/LICENSE
+	source = emutastic-logo.png::https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.9/src/Emutastic/Assets/banners%20and%20icons/emutastic-logo.png
+	sha256sums = 3da763a3a298e320de90e04ae9e47f25bf88c7e65a62998896c20c05b2d9bf0d
 	sha256sums = SKIP
 	sha256sums = SKIP
 
