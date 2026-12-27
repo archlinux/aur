@@ -5,7 +5,7 @@
 pkgname=pdf2htmlex
 _p2hname=pdf2htmlEX
 pkgver=0.18.8.rc1
-pkgrel=5
+pkgrel=6
 _popplerver=0.89.0
 _popplerurl="https://poppler.freedesktop.org/poppler"
 _popplerdataver=0.4.9
@@ -16,7 +16,7 @@ pkgdesc="Convert PDF to HTML without losing text or format."
 arch=('x86_64')
 url="https://github.com/pdf2htmlEX/pdf2htmlEX"
 license=('GPL-3.0-or-later')
-depends=('fontconfig' 'freetype2' 'libjpeg-turbo' 'cairo' 'python3' 'libxml2' 'libiconv')
+depends=('fontconfig' 'freetype2' 'libjpeg-turbo' 'cairo' 'python3' 'libxml2' 'libiconv' 'libgcc' 'libstdc++')
 # gnu-libiconv-dev libpng-dev glib-dev libxml2-dev
 makedepends=('cmake' 'git' 'glib2-devel')
 # pkgconfig ruby openjdk8 jq

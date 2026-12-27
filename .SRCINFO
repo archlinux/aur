@@ -1,7 +1,7 @@
 pkgbase = pdf2htmlex
 	pkgdesc = Convert PDF to HTML without losing text or format.
 	pkgver = 0.18.8.rc1
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/pdf2htmlEX/pdf2htmlEX
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -15,6 +15,8 @@ pkgbase = pdf2htmlex
 	depends = python3
 	depends = libxml2
 	depends = libiconv
+	depends = libgcc
+	depends = libstdc++
 	optdepends = ttfautohint: Provides automated hinting process for web fonts
 	source = pdf2htmlEX-poppler-0.89.0.tar.xz::https://poppler.freedesktop.org/poppler-0.89.0.tar.xz
 	source = pdf2htmlEX-poppler-data-0.4.9.tar.gz::https://poppler.freedesktop.org/poppler-data-0.4.9.tar.gz
