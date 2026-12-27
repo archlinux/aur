@@ -20,13 +20,13 @@ pkgdesc="The GNU Compiler Collection for multilib (${_pkgver}.x)"
 arch=('x86_64')
 url='https://gcc.gnu.org'
 license=('GPL-2.0-only' 'LGPL-2.1-only' 'GPL-3.0-only' 'LGPL-3.0-only' 'GFDL-1.3-only' 'custom')
-depends=('glibc' 'lib32-glibc' 'gcc-libs' 'lib32-gcc-libs' 'bash' 'zlib')
+depends=('glibc' 'lib32-glibc' 'libgcc' 'lib32-gcc-libs' 'bash' 'zlib')
 makedepends=('binutils>=2.25' 'libmpc' 'doxygen')
 makedepends+=('lib32-glibc>=2.20' 'texinfo')
 checkdepends=('dejagnu' 'inetutils')
 provides=("gcc${_pkgver//\./}") # no version as it is completely contained in the name
 conflicts=("gcc${_pkgver//\./}")
-options=('!emptydirs' '!strip' '!buildflags')
+options=('!emptydirs' '!strip' '!buildflags' '!debug')
 options+=('!lto')
 source=(
   "https://gcc.gnu.org/pub/gcc/releases/gcc-${pkgver}/gcc-${pkgver}.tar.bz2"
@@ -74,7 +74,7 @@ fi
 #_libdir="usr/lib/gcc/${CHOST}/${pkgver}"
 
 prepare() {
-  set -u
+  local -; set -u
   cd "${_basedir}"
 
   # link isl for in-tree build
@@ -122,12 +122,10 @@ prepare() {
 
   rm -rf 'gcc-build'
   mkdir 'gcc-build'
-
-  set +u
 }
 
 build() {
-  set -u
+  local -; set -u
   cd "${_basedir}/gcc-build"
 
   if [ ! -s 'Makefile' ]; then
@@ -180,11 +178,10 @@ build() {
 
   # make documentation
   make -s -j1 -C "${CHOST}/libstdc++-v3/doc" 'doc-man-doxygen'
-  set +u
 }
 
 _check_disabled() {
-  set -u
+  local -; set -u
   cd "${_basedir}/gcc-build"
 
   # increase stack size to prevent test failures
@@ -194,11 +191,10 @@ _check_disabled() {
   # do not abort on error as some are "expected"
   make -j1 -k check || :
   "${srcdir}/${_basedir}/contrib/test_summary"
-  set +u
 }
 
 package() {
-  set -u
+  local -; set -u
   cd "${_basedir}/gcc-build"
 
   # The GCC 4.9 library is otherwise found incorrectly zhen invoking host tools
@@ -218,6 +214,5 @@ package() {
   # Install Runtime Library Exception
   install -Dpm644 '../COPYING.RUNTIME' \
     "${pkgdir}/usr/share/licenses/${pkgname}/RUNTIME.LIBRARY.EXCEPTION" || :
-  set +u
 }
 set +u
