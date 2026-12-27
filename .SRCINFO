@@ -1,14 +1,14 @@
 pkgbase = spacectl-bin
 	pkgdesc = Spacelift client and CLI
-	pkgver = v1.26.0
+	pkgver = v1.30.0
 	pkgrel = 1
 	url = https://github.com/spacelift-io/spacectl
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	source_x86_64 = spacectl-v1.26.0-x86_64::https://github.com/spacelift-io/spacectl/releases/download/v1.26.0/spacectl_1.26.0_linux_amd64.zip
-	sha256sums_x86_64 = 88862d6115f4f7fbd29e9991d85f72d816ff8e3ee85a6b6d441d20bc5b217599
-	source_aarch64 = spacectl-v1.26.0-aarch64::https://github.com/spacelift-io/spacectl/releases/download/v1.26.0/spacectl_1.26.0_linux_arm64.zip
-	sha256sums_aarch64 = 3149296771650a5306634b06ab192a44c31585be759e47362b3b9d3c971c95a1
+	source_x86_64 = spacectl-v1.30.0-x86_64::https://github.com/spacelift-io/spacectl/releases/download/v1.30.0/spacectl_1.30.0_linux_amd64.zip
+	sha256sums_x86_64 = f7ea11044bdaf06ec9c760003e002aad2635749bf1f488f6204dc3d83d3aaf82
+	source_aarch64 = spacectl-v1.30.0-aarch64::https://github.com/spacelift-io/spacectl/releases/download/v1.30.0/spacectl_1.30.0_linux_arm64.zip
+	sha256sums_aarch64 = cd477088c4ad257f290351f081f4eebd8baa8c577cdd540e8ab874221aa802bc
 
 pkgname = spacectl-bin
