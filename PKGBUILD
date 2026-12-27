@@ -1,13 +1,13 @@
 # Maintainer: Ateles
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=sdrtop-git
-pkgver=0.8.5.r17.gbb38195
+pkgver=0.8.5.r39.g19bcd91
 pkgrel=1
 pkgdesc='Terminal monitor for SDR hardware'
 arch=('x86_64' 'aarch64')
 url='https://github.com/musithang/sdrtop'
 license=('GPL-3.0')
-depends=('gcc-libs')
+depends=('libgcc')
 optdepends=(
     'airspy: AirSpy support'
     'hackrf: HackRF support'
