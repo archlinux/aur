@@ -1,0 +1,7 @@
+post_install() {
+  cat <<'TEXT'
+Run `lamhix` to start it, and `lamhix autostart on` to have your desktop start it when you
+sign in. Next to dwm, sway or Hyprland, start `lamhix --hidden` in what they run themselves.
+More: https://github.com/lamhix/lamhix/blob/main/docs/linux.md
+TEXT
+}
