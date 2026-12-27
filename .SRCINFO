@@ -1,13 +1,14 @@
 pkgbase = dbx-mcp-server-bin
 	pkgdesc = MCP server for DBX — query databases from Claude Code, Cursor, and other AI agents
 	pkgver = 0.4.155
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/t8y2/dbx/tree/main/packages/mcp-server
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	optdepends = dbx: desktop app to configure the database connections the MCP server reuses
 	provides = dbx-mcp-server
 	conflicts = dbx-mcp-server
