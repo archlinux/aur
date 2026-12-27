@@ -1,7 +1,7 @@
 [obs-rust-nightly]
 source = "git"
 git = "https://github.com/obs-rust/obs-studio.git"
-prefix = 'obs-studio-rust-v'
 include_regex = 'obs-studio-rust-v.*'
-from_pattern = 'obs-studio-rust-v(\d+\.\d+\.\d+)-beta\.(\d+)'
-to_pattern = '\1beta.\2'
+prefix = 'obs-studio-rust-v'
+from_pattern = '(\d+\.\d+\.\d+)-(beta\.\d+)'
+to_pattern = '\1\2'
