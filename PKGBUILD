@@ -2,12 +2,12 @@
 
 pkgname=obs-roi-ui
 pkgver=1.1.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Region of Interest Editor for OBS Studio 30.1+"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/encoder-region-of-interest-editor.1904/"
 license=(GPL-2.0-or-later)
-depends=("obs-studio>=30.1" "glibc" "gcc-libs" "ffmpeg" "qt6-base>=6.10")
+depends=("obs-studio>=30.1" "glibc" "libgcc" "libstdc++" "ffmpeg" "qt6-base>=6.10")
 makedepends=("cmake" "git")
 options=("debug")
 source=("$pkgname::git+https://github.com/derrod/$pkgname#tag=$pkgver")
