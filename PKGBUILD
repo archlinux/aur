@@ -8,7 +8,10 @@ pkgdesc="Python library providing function decorators for configurable backoff a
 arch=('any')
 url="https://github.com/litl/backoff"
 license=('MIT')
-depends=('python')
+depends=(
+  'python'
+  'python-typing_extensions'
+)
 makedepends=(
   'python-build'
   'python-installer'
