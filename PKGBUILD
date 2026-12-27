@@ -1,6 +1,6 @@
 # Maintainer: Evandro Begati <evandroalb at gmail dot com>
 pkgname=ultrarig-installer-tank-v2-bin
-pkgver=14.1
+pkgver=15
 pkgrel=1
 pkgdesc="Unofficial package of the UltraRig firmware installer for Tank-G and Tank-B v2 (beta). Support: https://github.com/manuaguirre9/ultrarig"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 _tag="alpha${pkgver}"
 _file="UltraRig-alpha${pkgver}-v2-linux-x64.tar.gz"
 source=("https://github.com/manuaguirre9/ultrarig/releases/download/${_tag}/${_file}")
-sha256sums=('0443fa2cb591df2ed7c834d14eff08586ba71d0ea8ede7587a95a0b0e5ef28e0')
+sha256sums=('71b2116c500ac227aee1c00d08eddf24465552a5607b4a884c2d4af415570ac5')
 
 package() {
   local _dir=/opt/ultrarig-installer-tank-v2
