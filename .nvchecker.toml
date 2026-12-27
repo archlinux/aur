@@ -1,4 +1,5 @@
 [pulsar-bin]
-source = "git"
-git = "https://github.com/pulsar-edit/pulsar.git"
+source = "github"
+github = "pulsar-edit/pulsar"
+use_latest_release = true
 prefix = "v"
