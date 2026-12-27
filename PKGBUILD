@@ -8,11 +8,10 @@ pkgdesc='Wayland client for HDRezka (prebuilt)'
 arch=('x86_64')
 url='https://github.com/sachesi/movo'
 license=('GPL-3.0-only')
-depends=('fontconfig' 'libpipewire' 'libxkbcommon' 'openh264' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+depends=('fontconfig' 'libpipewire' 'libxkbcommon' 'openh264' 'hicolor-icon-theme' 'gcc-libs' 'glibc' 'meridian-picture-loader')
 optdepends=(
   'mpv: optional external player'
   'vulkan-icd-loader: client-side rendering on Wayland'
-  'meridian-picture-loader: decode poster images'
 )
 conflicts=('movo')
 provides=('movo')
