@@ -2,7 +2,7 @@
 # Contributor: David Runge <dvzrv at archlinux dot org>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=python-click-repl
-pkgver=0.3.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Subcommand REPL for click apps"
 arch=('any')
@@ -12,22 +12,23 @@ depends=(
     'python'
     'python-click>=7.0'
     'python-prompt_toolkit>=3.0.36'
+    'python-typing_extensions>=4.7.0'
 )
 makedepends=(
     'python-build'
     'python-installer'
     'python-setuptools'
 )
-source=("https://files.pythonhosted.org/packages/source/c/click-repl/click-repl-$pkgver.tar.gz")
-sha512sums=('ce6763c8b194c7e8c2100dc140c3af9696e3528e5d74befa98129cde2cff98df7e3c26de65ae42dff8c001b85264e4a7094f1de9421129cd986415e4f3a5a1fa')
+source=("https://files.pythonhosted.org/packages/source/c/click-repl/click_repl-$pkgver.tar.gz")
+sha512sums=('de694e977097d81a272c73ecc5d5f41edd3621fecbecd45105fcf181ccddf9759b9aaf88b6e3bcbf106f95de54c848d6f96adedac5fc9b9f3a234e90e72c0366')
 
 build() {
-    cd "click-repl-$pkgver"
+    cd "click_repl-$pkgver"
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "click-repl-$pkgver"
+    cd "click_repl-$pkgver"
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
