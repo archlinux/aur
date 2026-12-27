@@ -16,8 +16,10 @@ makedepends=('cargo' 'git')
 optdepends=(
   'gnupg: OpenPGP (sign, encrypt, decrypt; YubiKey through scdaemon)'
   'chromium: the original view (V): HTML drawn by a browser engine'
+  'poppler: PDF attachments shown as text inside Orion'
   'libsecret: passwords and OAuth tokens in the system keyring (secret-tool)'
   'xdg-utils: open links and attachments (xdg-open)'
+  'firefox: verification codes at the field that asks for them (the extension in contrib/browser)'
 )
 # Cargo does its own (thin) LTO; makepkg's LTO flags break some -sys crates.
 options=('!lto')
@@ -51,6 +53,9 @@ package() {
   # The user service, pointing at the packaged binary.
   install -Dm644 contrib/orion-mail.service "$pkgdir/usr/lib/systemd/user/orion-mail.service"
   sed -i 's|^ExecStart=.*|ExecStart=/usr/bin/orion-mail daemon|' "$pkgdir/usr/lib/systemd/user/orion-mail.service"
+  # Lets Firefox start orion-mail for the extension that offers verification codes.
+  install -Dm644 contrib/browser/orion_mail.json -t "$pkgdir/usr/lib/mozilla/native-messaging-hosts/"
+  install -Dm644 contrib/browser/extension/* -t "$pkgdir/usr/share/doc/$pkgname/examples/browser-extension/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 contrib/waybar.jsonc -t "$pkgdir/usr/share/doc/$pkgname/examples/"
