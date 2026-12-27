@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=stable-diffusion.cpp-rocm-bin
-pkgver=master_1221_9e2415c
+pkgver=master_1350_f8259ea
 pkgrel=1
 pkgdesc='stable-diffusion.cpp upstream Linux x86_64 prebuilt binaries with the ROCm backend'
 arch=('x86_64')
@@ -10,11 +10,11 @@ depends=('glibc' 'gcc-libs' 'hip-runtime-amd' 'hipblas' 'hipblaslt' 'rocblas')
 provides=('stable-diffusion.cpp')
 conflicts=('stable-diffusion.cpp' 'stable-diffusion.cpp-git' 'stable-diffusion.cpp-vulkan-bin')
 options=('!strip' '!debug')
-_upstream_tag=master-1221-9e2415c
-_commit=9e2415c
+_upstream_tag=master-1350-f8259ea
+_commit=f8259ea
 _rocm_version=10.1.0
 source=("${pkgname}-${pkgver}.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/${_upstream_tag}/sd-master-${_commit}-bin-Linux-Ubuntu-24.04-x86_64-rocm-${_rocm_version}.zip")
-sha256sums=('20ca6c64b09e9bbdf087f66c6561e08545056010e609d990c10e9a34b7066760')
+sha256sums=('045f714b300eb14146f997728342bf34b4afff9f3e24109cdac993dded72f764')
 
 package() {
     local upstream="$srcdir/build/bin" executable license_file
