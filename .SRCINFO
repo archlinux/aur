@@ -1,0 +1,24 @@
+pkgbase = firecrest-bin
+	pkgdesc = Graphical client of the AirVPN Suite's Bluetit daemon
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://airvpn.org/linux/firecrest
+	install = firecrest.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = desktop-file-utils
+	depends = bluetit
+	depends = gtk4
+	provides = firecrest
+	conflicts = firecrest
+	source_x86_64 = https://eddie.website/repository/Firecrest/0.1.0/Firecrest-x86_64-0.1.0.tar.gz
+	source_x86_64 = https://eddie.website/repository/Firecrest/0.1.0/Firecrest-x86_64-0.1.0.tar.gz.sha512
+	sha512sums_x86_64 = a31e3f728e532f77f9d9568b8100153bdd3baeb4c4ead287b5ebca9735a55e5ccd27c453ef04ee87358a75adbc43854f61b7d15d955dc8787aaae480ca703dae
+	sha512sums_x86_64 = 60d0c27dc20846b62e2ce79f57e33703795ff250e16b291e436b6ae5febdaed8d93a21a648c3b328d002b990eba7ab0ac8e1269199ceb201fde5f82e98a940fa
+	source_aarch64 = https://eddie.website/repository/Firecrest/0.1.0/Firecrest-aarch64-0.1.0.tar.gz
+	source_aarch64 = https://eddie.website/repository/Firecrest/0.1.0/Firecrest-aarch64-0.1.0.tar.gz.sha512
+	sha512sums_aarch64 = a29d4c2a76de6fd9b3d33f777a67378feef217dbebdb98320ce9fd0460de3b0a58dbabbef68d0a9646ad343578929e248c3773c50ca684ccf20acb88f4e9bda0
+	sha512sums_aarch64 = a6e09b0d4d9acfbb01f558e3124f49e10e1f2f501b2c8f9d55cf1461ac900a61267ecdd96cc5f715a1c9e051d23f91af4201bec4cff15081b9d02a4f098ec819
+
+pkgname = firecrest-bin
