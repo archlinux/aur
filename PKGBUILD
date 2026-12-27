@@ -1,11 +1,11 @@
 pkgname=polaris-gamestream-bin
 pkgver=1.5.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Linux-first game streaming host"
 arch=('x86_64')
 url="https://github.com/papi-ux/polaris"
 license=('GPL3')
-depends=('avahi' 'bash' 'boost-libs' 'curl' 'grim' 'labwc' 'libayatana-appindicator' 'libboost_filesystem.so=1.92.0-64' 'libboost_locale.so=1.92.0-64' 'libboost_log.so=1.92.0-64' 'libboost_program_options.so=1.92.0-64' 'libboost_thread.so=1.92.0-64' 'libcap' 'libdrm' 'libei' 'libevdev' 'libmfx' 'libnotify' 'libpulse' 'libva' 'libx11' 'libxcb' 'libxfixes' 'libxi' 'libxrandr' 'libxtst' 'mesa' 'miniupnpc' 'numactl' 'openssl' 'opus' 'pipewire' 'python' 'udev' 'util-linux' 'vulkan-icd-loader' 'wayland' 'which' 'wlr-randr' 'xorg-xdpyinfo' 'xorg-xwayland')
+depends=('avahi' 'bash' 'boost-libs' 'curl' 'grim' 'labwc' 'libayatana-appindicator' 'libboost_filesystem.so=1.93.0-64' 'libboost_locale.so=1.93.0-64' 'libboost_log.so=1.93.0-64' 'libboost_program_options.so=1.93.0-64' 'libboost_thread.so=1.93.0-64' 'libcap' 'libdrm' 'libei' 'libevdev' 'libmfx' 'libnotify' 'libpulse' 'libva' 'libx11' 'libxcb' 'libxfixes' 'libxi' 'libxrandr' 'libxtst' 'mesa' 'miniupnpc' 'numactl' 'openssl' 'opus' 'pipewire' 'python' 'udev' 'util-linux' 'vulkan-icd-loader' 'wayland' 'which' 'wlr-randr' 'xorg-xdpyinfo' 'xorg-xwayland')
 
 # Gamescope Stream is opt-in. The default headless_stream/Private Stream path
 # needs neither: the units shipped below are only started if the user enables
@@ -27,7 +27,7 @@ source=(
 )
 noextract=("Polaris-arch-x86_64-${pkgver}.pkg.tar.zst")
 sha256sums=(
-  '77cdb7fc8bf95c13c7dfddadf28ef3f6c039d3181ee7df993cd9f44ef365f6a4'
+  'f6b0338506fefcdc0d5f679a2be73511c432cc63f134a3873d253144f16f918d'
   '5624a06e2507d06915a3df15a0fe2a1a1c3d46f9d21e4919d681a0060256b99b'
   '27fae7f9855014de720cdf1ccb6da3ba1d65d3f394c4ad455f2745fa27fa119a'
   'f635c147fa32badf28e9d8b1eb12cdff87b0fecdb06a50e8f621e255e058cffa'
