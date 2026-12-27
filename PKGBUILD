@@ -1,7 +1,7 @@
 # Maintainer: @aardbol
 pkgname=picocrypt-ng-bin
 _pkgname=Picocrypt-NG
-pkgver=3.0
+pkgver=3.1
 pkgrel=1
 pkgdesc="A very small, very simple, yet very secure encryption tool. (GUI)"
 arch=('x86_64' 'aarch64')
