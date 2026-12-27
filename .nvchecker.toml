@@ -1,0 +1,5 @@
+[paramaxis-bin]
+source = "github"
+github = "UCSLabs/paramaxis"
+use_latest_release = true
+prefix = "v"
