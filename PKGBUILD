@@ -1,6 +1,6 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=rawline-bin
-pkgver=1.2.5
+pkgver=1.2.6
 pkgrel=1
 pkgdesc="Cross-platform GUI proxy utility (binary release)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ conflicts=('qthrone' 'qthrone-bin')
 replaces=('qthrone-bin')
 options=('!strip' '!debug')
 source=("https://github.com/ttrroyy/Rawline/releases/download/rawline-${pkgver}/Rawline-${pkgver}-arch-x86_64.pkg.tar.zst")
-sha256sums=('0b3cd2cfaa64bd78806fc0d2274ffad0a9730186c32b25094b569cc8deb52f47')
+sha256sums=('dce7c08635810d9433c98b3934b5ba50c9ba6f2e6ce5199d5be98311f4fe0d69')
 
 package() {
     cp -a "${srcdir}"/* "${pkgdir}/"
