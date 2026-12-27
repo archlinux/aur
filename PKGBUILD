@@ -1,14 +1,15 @@
 pkgname='mautrix-telegram'
 pkgver=0.2612.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Matrix-Telegram hybrid puppeting/relaybot bridge"
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://github.com/mautrix/telegram"
 license=('AGPL-3.0-or-later')
 depends=(
   'glibc'
-  'gcc-libs'
   'libolm'
+  'libgcc'
+  'libstdc++'
 )
 makedepends=(
   'go'
