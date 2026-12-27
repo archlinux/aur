@@ -1,0 +1,36 @@
+pkgbase = puls-player-bin
+	pkgdesc = Calm music player with crossfade, visualisations, listening statistics and phone sync (already built)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/Martin3225/Puls
+	arch = x86_64
+	license = MIT
+	depends = ffmpeg
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = kdbusaddons
+	depends = kwayland
+	depends = kwindowsystem
+	depends = libgcc
+	depends = libpipewire
+	depends = libstdc++
+	depends = mpvqt
+	depends = pipewire
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = sqlite
+	depends = taglib
+	optdepends = deno: downloads and videos from YouTube
+	optdepends = kdeconnect: synchronisation with a phone
+	optdepends = qt6-imageformats: covers in WebP
+	optdepends = rsync: synchronisation with a phone
+	optdepends = yt-dlp: downloads and videos from YouTube
+	provides = puls=1.1.0
+	conflicts = puls
+	options = !strip
+	options = !debug
+	source = https://github.com/Martin3225/Puls/releases/download/v1.1.0/puls-1.1.0-arch-x86_64.tar.zst
+	b2sums = 8b1497c7776ca8fffcae8e1f485be25040f9b41dbdc6132023d7c0b72ac63e6183587c419f361a61c0ba22df6a87bad91c122d92a799dfe07cf6d00aa9adb25d
+
+pkgname = puls-player-bin
