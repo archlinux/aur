@@ -10,7 +10,7 @@
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.37.4
+pkgver=0.37.5
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -96,7 +96,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('92df49f3d6513d692229bc58174678bb5dcd7453a3cdd32feae98a47a7e89fd1'
+sha256sums=('35c3191c5f3bf6292bdf43b1d9348fff68b600ece1010607aff6a32981bfcabc'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
