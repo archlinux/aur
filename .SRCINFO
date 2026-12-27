@@ -1,17 +1,17 @@
 pkgbase = fitocromo
 	pkgdesc = Image and video viewer for Linux, a Genoma app in Bioma's style
-	pkgver = 1.0.3
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Fitocromo
 	arch = any
 	license = MIT
-	depends = genoma>=0.1.43
+	depends = genoma>=0.1.58
 	depends = hicolor-icon-theme
 	depends = xdg-utils
 	optdepends = gst-libav: videos in H.264, H.265 and most other codecs
 	optdepends = gst-plugin-va: videos decoded on the GPU
 	optdepends = gst-plugins-bad: AV1 and other video codecs
-	source = fitocromo-1.0.3.tar.gz::https://github.com/AkusenArcade/Fitocromo/archive/refs/tags/v1.0.3.tar.gz
-	sha256sums = c3a0d1eb20eb7a7e9031d85abc410c33f0747b03ae3919fbe1151e4fc39c776f
+	source = fitocromo-1.1.0.tar.gz::https://github.com/AkusenArcade/Fitocromo/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 8413846e85fba6976144a9f70ed2cd42f264f7bb12b2bbbd006bbc201bb0879c
 
 pkgname = fitocromo
