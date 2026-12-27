@@ -7,7 +7,7 @@ pkgbase = uutils-awk-git
 	license = MIT
 	makedepends = rust
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = rust-src: optimize with RUSTC_BOOTSTRAP=1
 	source = uutils-awk::git+https://github.com/uutils/awk.git
 	b2sums = SKIP

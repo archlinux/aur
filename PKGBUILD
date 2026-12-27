@@ -11,7 +11,7 @@ pkgdesc="Rust implementation of gawk"
 arch=('x86_64')
 url="https://github.com/uutils/awk"
 license=('MIT')
-depends=(gcc-libs)
+depends=(libgcc)
 makedepends=(rust git)
 optdepends=("rust-src: optimize with RUSTC_BOOTSTRAP=1")
 source=("uutils-awk::git+${url}.git")
