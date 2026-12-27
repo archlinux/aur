@@ -6,7 +6,7 @@
 # pkgver and sha256sums are rewritten and pushed to the AUR by the release workflow
 # (publish-aur-oversea in .github/workflows/desktop-release.yml). Do not edit them by hand.
 pkgname=aceround-bin
-pkgver=0.3.41
+pkgver=0.3.42
 pkgrel=1
 pkgdesc="AceRound — Real-time Interview Copilot and OA Copilot (community-supported Linux edition)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("aceround-exam-${pkgver}-amd64.deb::https://dl.aceround.app/desktop/aceround-exam-${pkgver}-amd64.deb")
 noextract=("aceround-exam-${pkgver}-amd64.deb")
-sha256sums=('010bf9fd0bcc0360eb4ce455009f1c40c120c4be81e3503f5ca4d715b44f2ca8')
+sha256sums=('7f3a6e45afe7a88f28402ffc7b7e238bdc004973942681882b8c14ff4b92a056')
 
 package() {
   cd "$srcdir"
