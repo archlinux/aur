@@ -1,19 +1,19 @@
 # Maintainer: Patrick Northon <northon_patrick3@yahoo.ca>
 
 pkgname=asset-ripper
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='Tool for extracting assets from Unity serialized files and asset bundles.'
 arch=('x86_64')
 url='https://assetripper.github.io/AssetRipper/'
 license=('GPL-3.0-only')
 depends=('dbus' 'glibc' 'xdg-utils')
-makedepends=('dotnet-sdk-bin')
+makedepends=('dotnet-sdk' 'aspnet-targeting-pack')
 optdepends=('firefox' 'chromium')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AssetRipper/AssetRipper/archive/refs/tags/$pkgver.tar.gz")
 
-sha256sums=('889c041aef269c1f26af1452b22f85e08c6903dbf6657d611f3ca9f3f2259bb6')
+sha256sums=('81766578f03cb1383cd7dde4dac75cfcb004ef4ee5b2d307f85158e51e95315c')
 
 _srcdir="AssetRipper-$pkgver"
 _exeName="AssetRipper.GUI.Free"
