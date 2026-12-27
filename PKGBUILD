@@ -3,7 +3,7 @@
 # Maintainer: tpaau <tpaau-17db@tutamail.com>
 
 pkgname=chilen
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
@@ -18,22 +18,21 @@ depends=(
 	hicolor-icon-theme
 )
 makedepends=(
-	git
 	cargo-nightly
 	cmake
 )
-source=("chilen::git+${url}#tag=v${pkgver}")
-b2sums=('db938bef3d7fd94c7b05fef85cf622df211baa7c7f00b39f62824732cefdcecb95be547e04af5ff02bea7714a635b927ce56874e63813157d899afa254ceae0c')
+source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('da78f47180bc2cbcc28fcea81c7dbcd002e61b9f39cfcf09156ae3d5cdb87e3f639e89f5614b7203e871dfcee457d36d6b78181affab712344c2458e4eb99d57')
 
 prepare() {
-	cd "${srcdir}/chilen"
+	cd "${srcdir}/chilen-${pkgver}"
 
 	export RUSTUP_TOOLCHAIN=nightly
 	cargo fetch --locked --target $(rustc --print host-tuple)
 }
 
 build() {
-	cd "${srcdir}/chilen"
+	cd "${srcdir}/chilen-${pkgver}"
 
 	export RUSTUP_TOOLCHAIN=nightly
 	export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix $srcdir=src"
@@ -42,7 +41,7 @@ build() {
 }
 
 package() {
-	cd "${srcdir}/chilen"
+	cd "${srcdir}/chilen-${pkgver}"
 
 	install -Dm755 -t "${pkgdir}/usr/bin/" target/release/chilen
 
