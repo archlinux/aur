@@ -2,7 +2,7 @@
 
 
 # Helper variables for updaurpkg (https://aur.archlinux.org/packages/updaurpkg-git)
-_upstreamver='v1.3.0'
+_upstreamver='v1.3.1'
 _upstreamver_regex='^v[0-9]+\.[0-9]+\.[0-9]+$'
 _source_type='github-tags'
 _repo='AstroDogeDX/CVRX'
@@ -50,7 +50,7 @@ makedepends=(
 license=('MIT AND Apache-2.0')
 arch=('x86_64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_upstreamver}.tar.gz" "only-linux.patch" "cvrx.desktop")
-sha256sums=('a4cbdb9846e09ab94be1c4d240c7b9e6f6e04327cf1da38eebd2f9cc584162c7'
+sha256sums=('57679081e484808cd1bc93670787aef12d586302dcf846a8692e7d45fa333ab9'
             'a50972522ddc85fa4d86c639939547b008c84ca294cc7a16244249f2a2036528'
             'cbf5f1c452810bd4c2f88de6785ff0cacc4030edb91fe33e08fa30086ea682dd')
 

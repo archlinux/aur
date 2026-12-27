@@ -1,6 +1,6 @@
 pkgbase = cvrx
 	pkgdesc = A standalone companion app for ChilloutVR that expands the user experience!
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/AstroDogeDX/CVRX
 	arch = x86_64
@@ -35,10 +35,10 @@ pkgbase = cvrx
 	depends = pango
 	depends = systemd-libs
 	depends = xdg-utils
-	source = cvrx-1.3.0.tar.gz::https://github.com/AstroDogeDX/CVRX/archive/refs/tags/v1.3.0.tar.gz
+	source = cvrx-1.3.1.tar.gz::https://github.com/AstroDogeDX/CVRX/archive/refs/tags/v1.3.1.tar.gz
 	source = only-linux.patch
 	source = cvrx.desktop
-	sha256sums = a4cbdb9846e09ab94be1c4d240c7b9e6f6e04327cf1da38eebd2f9cc584162c7
+	sha256sums = 57679081e484808cd1bc93670787aef12d586302dcf846a8692e7d45fa333ab9
 	sha256sums = a50972522ddc85fa4d86c639939547b008c84ca294cc7a16244249f2a2036528
 	sha256sums = cbf5f1c452810bd4c2f88de6785ff0cacc4030edb91fe33e08fa30086ea682dd
 
