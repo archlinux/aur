@@ -1,6 +1,6 @@
 pkgbase = platinumspoon-bin
 	pkgdesc = Bulk downloader for supported file hosts and direct links (binary release)
-	pkgver = 1.7.2
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/NasirA1991/PlatinumSpoon
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = platinumspoon-bin
 	conflicts = platinumspoon-git
 	options = !strip
 	options = !debug
-	source = platinumspoon-bin-1.7.2.tar.gz::https://github.com/NasirA1991/PlatinumSpoon/releases/download/v1.7.2/PlatinumSpoon-1.7.2-linux-x86_64.tar.gz
-	sha256sums = f7ff37570f03f8a8be1223125bfba01fa429022bcf525b85d6fb1e8702b9aedd
+	source = platinumspoon-bin-1.8.0.tar.gz::https://github.com/NasirA1991/PlatinumSpoon/releases/download/v1.8.0/PlatinumSpoon-1.8.0-linux-x86_64.tar.gz
+	sha256sums = 9877e080a4a73f9a50da10a869602246e60ef3e5e7978e1a7fcab00f63e64efd
 
 pkgname = platinumspoon-bin
