@@ -1,6 +1,6 @@
 # Maintainer: Victor RH <blitzkriegfc@gmail.com>
 pkgname=steamos-add-to-steam
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Replicates the Steam Deck 'Add to Steam' functionality for KDE Plasma 6 on Arch Linux.
 This package adds a context menu item to launchers and Dolphin service menus,
