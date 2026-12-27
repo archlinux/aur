@@ -9,7 +9,7 @@ url="https://www.mozilla.org/firefox/"
 _url=https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi
 
 _version=164.0a1
-pkgver=164.0a1.20261226.094350
+pkgver=164.0a1.20261227.083849
 
 depends=("firefox-nightly")
 
@@ -25,7 +25,7 @@ source=("${_pkgname_base}-${_language_short}-${pkgver}.xpi::$_url/firefox-${_ver
 # Don't extract anything
 noextract=("${_pkgname_base}-${_language_short}-${pkgver}.xpi")
 
-sha256sums=('5431a700def395415f1b44a2fb277a5a6271157dfdfe92158a2a60a50f572f57')
+sha256sums=('28fabe025b41c627471fdcc7c2908461e5af4664c0760ef4aa1a503333d5244f')
 
 package() {
   install -Dm644 "${_pkgname_base}-${_language_short}-${pkgver}.xpi" \
