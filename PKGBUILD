@@ -1,9 +1,9 @@
 # Maintainer: MiaoZkai <a123456qwe1911@outlook.com>
-# Unofficial community build for OpenRemote 0.4.2 Linux Wayland host fixes.
+# Unofficial community build for OpenRemote 0.5.0 Linux Wayland host fixes.
 # Uses the prebuilt binary tree from the GitHub release published by MiaoZeKai.
 pkgname=openremote-wayland-fix-bin
-pkgver=0.4.2
-pkgrel=5
+pkgver=0.5.0
+pkgrel=1
 pkgdesc="OpenRemote Linux Wayland/KDE/Denial fix（AI开发, unofficial）"
 arch=('x86_64')
 url="https://github.com/MiaoZeKai/open-remote"
@@ -14,8 +14,8 @@ provides=('openremote-wayland-fix')
 conflicts=('openremote-wayland-fix')
 options=('!strip' '!debug')
 install='openremote-wayland-fix.install'
-source=("https://github.com/MiaoZeKai/open-remote/releases/download/v0.4.2-wayland-fix-5/openremote-wayland-fix-${pkgver}.tar.zst")
-sha256sums=('53963e0b930a51b2b22c3040df6d09530fdecb203110283d0cfbb5341816d5c1')
+source=("https://github.com/MiaoZeKai/open-remote/releases/download/v0.5.0-wayland-fix-1/openremote-wayland-fix-${pkgver}.tar.zst")
+sha256sums=('49af6cb28041c13eb7e01ecdb41197e5b239239ab8e39a7edc80e323968cdb3e')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/opt" "$pkgdir/"
