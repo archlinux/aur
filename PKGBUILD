@@ -4,7 +4,7 @@
 
 pkgbase=limine-bootsmith-git
 pkgname=('limine-bootsmith-git' 'limine-bootsmith-hooks-git')
-pkgver=0.4.0.r0.g90a75a6
+pkgver=0.6.0.r0.g30016a4
 pkgrel=1
 pkgdesc='Build initramfs images and keep the Limine boot menu in sync with installed kernels'
 arch=('x86_64')
@@ -12,7 +12,7 @@ url='https://github.com/Nekumiko/limine-bootsmith'
 license=('MIT AND GPL-2.0-only')
 depends=('glibc' 'libgcc' 'pacman' 'util-linux')
 # The Cargo manifest requires Rust 1.100.1 or later.
-makedepends=('cargo' 'efibootmgr' 'git')
+makedepends=('cargo' 'cmark' 'efibootmgr' 'git' 'python>=3.11')
 optdepends=(
   'booster: build initramfs images with Booster'
   'cryptsetup: resolve encrypted root devices'
@@ -53,6 +53,7 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   cargo build --frozen --release --bin "$_source_dir" \
     --target "$_rust_target" --target-dir "$srcdir/target"
+  CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$srcdir/target" ./scripts/build-man "$srcdir/man"
 }
 
 _install_licenses() {
@@ -70,8 +71,15 @@ package_limine-bootsmith-git() {
   _install_licenses
 
   local docdir="$pkgdir/usr/share/doc/$pkgname"
-  install -Dm644 README.md -t "$docdir"
-  install -Dm644 docs/guide.md -t "$docdir/docs"
+  DESTDIR="$pkgdir" PREFIX=/usr ./scripts/install-man "$srcdir/man"
+  install -Dm644 README.md CONTRIBUTING.md -t "$docdir"
+  ln -s "../../licenses/$pkgname/LICENSE" "$docdir/LICENSE"
+  ln -s "../../licenses/$pkgname/LICENSES" "$docdir/LICENSES"
+  ln -s "../../licenses/$pkgname/THIRD_PARTY_NOTICES.md" "$docdir/THIRD_PARTY_NOTICES.md"
+  install -Dm644 docs/*.md -t "$docdir/docs"
+  install -Dm644 docs/assets/bootsmith.svg -t "$docdir/docs/assets"
+  install -Dm644 crates/limine-config/README.md -t "$docdir/crates/limine-config"
+  install -Dm644 man/README.md -t "$docdir/man"
   install -Dm644 packaging/arch/{README.md,settings.toml.example,*.hook,*.install} \
     -t "$docdir/packaging/arch"
   install -Dm755 packaging/arch/{limine-bootsmith-hook,limine-mkinitcpio-install,limine-update} \

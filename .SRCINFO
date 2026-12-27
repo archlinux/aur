@@ -1,13 +1,15 @@
 pkgbase = limine-bootsmith-git
 	pkgdesc = Build initramfs images and keep the Limine boot menu in sync with installed kernels
-	pkgver = 0.4.0.r0.g90a75a6
+	pkgver = 0.6.0.r0.g30016a4
 	pkgrel = 1
 	url = https://github.com/Nekumiko/limine-bootsmith
 	arch = x86_64
 	license = MIT AND GPL-2.0-only
 	makedepends = cargo
+	makedepends = cmark
 	makedepends = efibootmgr
 	makedepends = git
+	makedepends = python>=3.11
 	depends = glibc
 	depends = libgcc
 	depends = pacman
@@ -25,19 +27,19 @@ pkgbase = limine-bootsmith-git
 	sha256sums = SKIP
 
 pkgname = limine-bootsmith-git
-	provides = limine-bootsmith=0.4.0.r0.g90a75a6
+	provides = limine-bootsmith=0.6.0.r0.g30016a4
 	conflicts = limine-bootsmith
 
 pkgname = limine-bootsmith-hooks-git
 	pkgdesc = Pacman hooks to rebuild initramfs images and update the Limine boot menu
 	install = limine-bootsmith-hooks.install
-	depends = limine-bootsmith-git=0.4.0.r0.g90a75a6-1
+	depends = limine-bootsmith-git=0.6.0.r0.g30016a4-1
 	depends = bash
 	depends = efibootmgr
 	depends = initramfs
 	depends = limine>=12
 	optdepends = cachyos-recovery: CachyOS Recovery environment for snapshot rollback
-	provides = limine-bootsmith-hooks=0.4.0.r0.g90a75a6
+	provides = limine-bootsmith-hooks=0.6.0.r0.g30016a4
 	conflicts = limine-bootsmith-hooks
 	conflicts = limine-entry-tool
 	conflicts = limine-booster
