@@ -17,14 +17,14 @@
 API=21
 
 pkgname=kodi-addon-pvr-hts-git
-pkgver=r1132.bc4a254
+pkgver=r1134.3afc127
 pkgrel=1
 pkgdesc='Tvheadend HTSP PVR client addon for Kodi'
 arch=('armv7h' 'i686' 'x86_64')
 url="https://github.com/kodi-pvr/pvr.hts"
 license=('GPL-2.0-only')
 makedepends=('cmake' 'git' 'kodi-dev')
-depends=('glibc' 'gcc-libs' 'kodi' 'kodi-platform')
+depends=('glibc' 'kodi' 'kodi-platform' 'libgcc' 'libstdc++')
 provides=('kodi-addon-pvr-hts')
 conflicts=('kodi-addon-pvr-hts' 'kodi-pvr-addons')
 source=("${pkgname}::git+https://github.com/kodi-pvr/pvr.hts.git"
@@ -60,6 +60,7 @@ build() {
     -DCMAKE_INSTALL_LIBDIR=/usr/lib/kodi \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_MODULE_PATH=/usr/lib/kodi \
+    -Wno-author \
     ..
   make
 }
