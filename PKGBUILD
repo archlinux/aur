@@ -2,13 +2,13 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=1.3.0.r78.g23e46e2
+pkgver=1.4.2.r82.g985e1d4
 pkgrel=1
-pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
+pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with native Live TV/IPTV, remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nightranger73/PlayOnTV"
 license=('CC0-1.0')
-depends=('qt6pas' 'qt6-base' 'libx11' 'hicolor-icon-theme')
+depends=('qt6pas' 'qt6-base' 'libx11' 'hicolor-icon-theme' 'mpv')
 makedepends=('git' 'fpc' 'lazarus-qt6')
 optdepends=(
   'curl: HTTPS PWA icon and cover fetching (falls back to wget if absent)'
@@ -49,7 +49,7 @@ build() {
   if [ -z "${_appver}" ] && [ -f version.inc ]; then
     _appver=$(sed -n "s/.*APP_VERSION = '\([^']*\)'.*/\1/p" version.inc | head -n 1)
   fi
-  [ -z "${_appver}" ] && _appver="1.2.5"
+  [ -z "${_appver}" ] && _appver="1.4.1"
   printf "const\n  APP_VERSION = '%s';\n  GITHUB_REPO = 'nightranger73/PlayOnTV';\n" "${_appver}" > version.inc
   mkdir -p "${srcdir}/lazconfig"
 
