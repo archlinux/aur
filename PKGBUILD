@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=weavon-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Drop-in Pandoc replacement in safe Rust, with built-in PDF engine, Lua filters and citeproc"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('weavon')
 options=('!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/weavon/weavon/releases/download/v${pkgver}/weavon-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/weavon/weavon/releases/download/v${pkgver}/weavon-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('848363283791c439af92ecd895d13e401e6d53badca9bec8fd862354977c728b')
-sha256sums_aarch64=('6d798cc2793da64becfea83db407d26dc96d3be8cc183cbe0f687f245d85a8da')
+sha256sums_x86_64=('01a6ea8d04415f6fe43eb0be061e0eb9e5640bfcd48a2b72b67d6ec1a7a7764a')
+sha256sums_aarch64=('de0d226b56fcbcefd501b77a0b90f17198a1f4fc68900e06d9767afec420eaff')
 
 package() {
     cd "weavon-v${pkgver}-${CARCH}-unknown-linux-gnu"
