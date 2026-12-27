@@ -1,6 +1,6 @@
 pkgbase = tach-bin
 	pkgdesc = Pure-Rust terminal system monitor with braille wave graphs and glow bars
-	pkgver = 0.3.20
+	pkgver = 0.3.21
 	pkgrel = 1
 	url = https://github.com/l1a/tach
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tach-bin
 	provides = tach
 	conflicts = tach
 	options = !strip
-	source_x86_64 = tach-x86_64-0.3.20::https://github.com/l1a/tach/releases/download/v0.3.20/tach-v0.3.20-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1867f2fa65c7e4a2828db9e583893377725291e77d44045da0a04d3d10937123
-	source_aarch64 = tach-aarch64-0.3.20.tgz::https://github.com/l1a/tach/releases/download/v0.3.20/tach-v0.3.20-linux-aarch64.tar.gz
-	sha256sums_aarch64 = cd9dc5ab8e695d91a736c18321eebe7c82773244287cd70623cce0a36a1bb3ea
+	source_x86_64 = tach-x86_64-0.3.21::https://github.com/l1a/tach/releases/download/v0.3.21/tach-v0.3.21-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7f4d1b618ee2a6212e930e647b0dcb399eafa606654dc3e519b13b3b4e232c50
+	source_aarch64 = tach-aarch64-0.3.21.tgz::https://github.com/l1a/tach/releases/download/v0.3.21/tach-v0.3.21-linux-aarch64.tar.gz
+	sha256sums_aarch64 = abb9b233f8a2be5058aef1efbdfd2d27d553cbf972fc78ce7ed7bce55d10b643
 
 pkgname = tach-bin
