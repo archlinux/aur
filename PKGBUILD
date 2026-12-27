@@ -3,8 +3,8 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=yt-dlp-ejs-anyruntime
-pkgver=0.8.0
-pkgrel=3
+pkgver=0.9.0
+pkgrel=1
 pkgdesc='External JavaScript for yt-dlp supporting many runtimes (supports other than Deno)'
 conflicts=(yt-dlp-ejs)
 provides=(yt-dlp-ejs)
@@ -26,7 +26,7 @@ makedepends=(git
              python-installer)
 checkdepends=(python-pytest)
 source=(git+https://github.com/yt-dlp/ejs#tag=$pkgver)
-sha256sums=('90b1d3285609709ec364fbd97ab3344346f21e1649484bf163a2b5c12f660082')
+sha256sums=('eb6ddc52153b5017106c9e1ec7873e37e22149a87805e2c9f1ce8223cc24ac12')
 
 build() {
   cd ejs
