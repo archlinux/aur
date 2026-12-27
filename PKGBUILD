@@ -1,14 +1,14 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=charles-bundled-java
 pkgver=5.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Web debugging proxy application (Standalone version using bundled Java)"
 arch=('x86_64')
 url="https://www.charlesproxy.com"
 license=('LicenseRef-Charles')
 conflicts=('charles')
 provides=('charles')
-depends=('hicolor-icon-theme')
+depends=('hicolor-icon-theme' 'libgcc' 'libstdc++')
 source=(https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy5/charles-proxy5_${pkgver}_amd64.deb)
 sha256sums=('c136b8602a23c6f9011b1add51fda34f689ecd14b682c94c58b6c6a5493b5106')
 
