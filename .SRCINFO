@@ -1,0 +1,18 @@
+pkgbase = python-julius
+	pkgdesc = Fast PyTorch based DSP for audio and 1D signals
+	pkgver = 0.2.8
+	pkgrel = 1
+	url = https://github.com/adefossez/julius
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-resampy
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = python
+	depends = python-pytorch
+	source = https://files.pythonhosted.org/packages/source/j/julius/julius-0.2.8.tar.gz
+	sha256sums = d691e651200930affea4f6c849c26e95fec846087281ae3d1a7757eac90253d5
+
+pkgname = python-julius
