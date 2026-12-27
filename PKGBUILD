@@ -2,14 +2,14 @@
 
 pkgbase=libfronius
 pkgname=('libfronius' 'libfronius-docs')
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/ahpohl/libfronius"
 license=('MIT')
 makedepends=('cmake' 'git' 'doxygen' 'pkgconf' 'libmodbus')
 source=("$pkgname-$pkgver::git+https://github.com/ahpohl/libfronius.git#tag=v${pkgver}")
-sha256sums=('ae0e59188f11524360b9da8dcb77859a823f0599ea9d39d0ee70cc4165f84998')
+sha256sums=('916270d1210576e73024900fcaeef67a2ba5c400c012f945f4707d040675f008')
 
 build() {
   cd "$srcdir/$pkgbase-$pkgver"
