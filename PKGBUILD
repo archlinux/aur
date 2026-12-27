@@ -5,8 +5,8 @@
 # Contributor: liberodark
 
 pkgname=frostwire
-pkgver=7.2.1
-_build=341
+pkgver=7.2.3
+_build=343
 pkgrel=1
 pkgdesc='An easy to use cloud downloader, BitTorrent client'
 arch=('any')
@@ -16,7 +16,7 @@ depends=('bash' 'java-runtime')
 makedepends=('gendesk' 'git' 'gradle' 'java-environment')
 source=("git+https://github.com/frostwire/frostwire.git#tag=${pkgname}-desktop-${pkgver}-build-${_build}"
         "${pkgname}.sh")
-sha256sums=('5fdf27b4c776c52f879469b6dfb5122d8be1ce759adc1c047817021b64724c4c'
+sha256sums=('d03d3de2a0454eb54b6df26185c27c58c154e58bc995fe4e9693b4b032a80cab'
             '40b5ba9e018022270c57b7cc7e11124b7829d2a50035dc07382e60409e2e0152')
 
 prepare() {
