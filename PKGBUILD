@@ -1,7 +1,7 @@
 # Maintainer: klpod221 <klpod221@gmail.com>
 pkgname=kerminal-bin
 _pkgname=kerminal
-pkgver=3.2.4
+pkgver=3.2.5
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator and SSH manager with multi-device sync (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
 source=("$_pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/klpod221/kerminal/v$pkgver/LICENSE")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('5e4ade714915d53b26c1adaf9f630721e1b8df5f8ff238c27fbc7e50cefcb92e')
-sha256sums_aarch64=('efae45b8b55f9e019565ada7417d9ffeaacadf0a8526b3d5228064eb3c779a7b')
+sha256sums_x86_64=('6b8cbc57039e32344574f04b51010e2f0da36ce20136ae68e3f03c11f278f6ea')
+sha256sums_aarch64=('bbe9e7a90348ababd11db31c5af412c25ebebd130a6dad6c0c5d99d04eb99a63')
 
 package() {
     install -Dm755 "$srcdir/kerminal" "$pkgdir/usr/bin/kerminal"
