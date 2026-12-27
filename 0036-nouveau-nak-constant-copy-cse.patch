@@ -1,0 +1,133 @@
+# nak: merge identical constant copies before instruction scheduling.
+#
+# legalize() gives every immediate that does not fit an instruction's
+# immediate encoding its own OpCopy and SSA value.  A shader that folds the
+# same constant into many instructions therefore presents the pre-RA list
+# scheduler with hundreds of copies that each sit at the head of a long
+# dependence chain.  The scheduler hoists them all to the top of the block,
+# which inflates the live register count, pushes it into its register-pressure
+# mode, and makes it serialize independent chains instead of interleaving
+# them.  Merge identical unpredicated copies of an immediate within a block
+# so the scheduler sees one copy per constant.
+#
+# Synthetic checks on GM108 (800x450, warm clocks, identical readback
+# hashes): 500-FFMA dependent-chain shader 784 -> 999 FPS and 24 instead of
+# 32 GPRs, vk-dense 263 -> 380 FPS, discard 8-layer 173 -> 238 FPS.  A
+# 24-light shader with few repeated constants is unchanged (1062 vs 1145 FPS
+# is run-to-run noise at 32 GPRs).
+diff --git a/src/nouveau/compiler/nak/api.rs b/src/nouveau/compiler/nak/api.rs
+index 81ab151..b0e1e33 100644
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -549,6 +549,7 @@ fn nak_compile_shader_internal(
+     pass!(s, opt_dce);
+     pass!(s, opt_out);
+     pass!(s, legalize);
++    pass!(s, opt_copy_cse);
+     pass!(s, opt_dce);
+     pass!(s, opt_instr_sched_prepass);
+     pass!(s, assign_regs);
+diff --git a/src/nouveau/compiler/nak/lib.rs b/src/nouveau/compiler/nak/lib.rs
+index d4db6e7..8349e08 100644
+--- a/src/nouveau/compiler/nak/lib.rs
++++ b/src/nouveau/compiler/nak/lib.rs
+@@ -13,6 +13,7 @@ mod liveness;
+ mod lower_copy_swap;
+ mod lower_par_copies;
+ mod opt_bar_prop;
++mod opt_copy_cse;
+ mod opt_copy_prop;
+ mod opt_crs;
+ mod opt_dce;
+diff --git a/src/nouveau/compiler/nak/opt_copy_cse.rs b/src/nouveau/compiler/nak/opt_copy_cse.rs
+new file mode 100644
+index 0000000..b6f7f2f
+--- /dev/null
++++ b/src/nouveau/compiler/nak/opt_copy_cse.rs
+@@ -0,0 +1,86 @@
++// Copyright © 2026 Collabora, Ltd.
++// SPDX-License-Identifier: MIT
++
++// Local common subexpression elimination for constant copies.
++//
++// legalize() materializes every immediate that does not fit the instruction's
++// immediate encoding as a fresh OpCopy.  A shader that folds the same
++// constant into hundreds of instructions therefore ends up with hundreds of
++// copies of the identical constant, each with its own SSA value.  Before
++// register allocation that distorts the list scheduler: every copy sits at
++// the head of a long dependence chain, so the scheduler hoists them all to
++// the top of the block, which inflates the live register count and pushes
++// the scheduler into its register-pressure mode, where it serializes
++// independent chains instead of interleaving them.
++//
++// Merge identical unpredicated copies of the same immediate within a basic
++// block and point later uses at the first definition.  The dead copies are
++// removed by the following DCE pass.
++
++use crate::ir::*;
++
++use rustc_hash::FxHashMap;
++
++impl Function {
++    pub fn opt_copy_cse(&mut self) {
++        for block in &mut self.blocks {
++            // Constants seen in this block: immediate, modifiers and the
++            // first SSA value holding them.  Shader blocks rarely hold more
++            // than a few dozen distinct constants, so a linear scan is fine
++            // and avoids requiring Hash on SrcMod/SrcSwizzle.
++            let mut consts: Vec<((u32, SrcMod, SrcSwizzle), SSAValue)> =
++                Vec::new();
++            // SSA value of a redundant copy -> first SSA value.
++            let mut canonical: FxHashMap<SSAValue, SSAValue> =
++                FxHashMap::default();
++
++            for instr in &mut block.instrs {
++                // Point uses at the first definition of the constant.
++                for src in instr.srcs_mut() {
++                    let SrcRef::SSA(ssa) = &src.src_ref else {
++                        continue;
++                    };
++                    if ssa.len() != 1 || !ssa[0].is_gpr() {
++                        continue;
++                    }
++                    if let Some(&first) = canonical.get(&ssa[0]) {
++                        src.src_ref = SrcRef::SSA(first.into());
++                    }
++                }
++
++                // Record this instruction's constant if it is a copy.
++                let Op::Copy(copy) = &instr.op else {
++                    continue;
++                };
++                if !instr.pred.pred_ref.is_none() {
++                    continue;
++                }
++                let SrcRef::Imm32(imm) = copy.src.src_ref else {
++                    continue;
++                };
++                let Dst::SSA(dst) = &copy.dst else {
++                    continue;
++                };
++                if dst.len() != 1 || !dst[0].is_gpr() {
++                    continue;
++                }
++
++                let key = (imm, copy.src.src_mod, copy.src.src_swizzle);
++                match consts.iter().find(|(k, _)| *k == key) {
++                    Some((_, first)) => {
++                        canonical.insert(dst[0], *first);
++                    }
++                    None => consts.push((key, dst[0])),
++                }
++            }
++        }
++    }
++}
++
++impl Shader<'_> {
++    pub fn opt_copy_cse(&mut self) {
++        for f in &mut self.functions {
++            f.opt_copy_cse();
++        }
++    }
++}

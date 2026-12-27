@@ -6,30 +6,34 @@
 # with a derivative group always execute full quads (or a
 # linear group), so select NonDivergent there, mirroring the
 # Blackwell+ selection.  Derivative values are then correct
-# on Maxwell.  Advertising
+# on Maxwell.  The NonDivergent selection is gated to SM50+
+# (the range where the features are advertised); SM20/SM32 keep
+# the Auto behavior they had.  Advertising
 # VK_KHR_compute_shader_derivatives on MAXWELL_A is done in
-# 0047.
+# 0032.
 #
 --- a/src/nouveau/compiler/nak/from_nir.rs
 +++ b/src/nouveau/compiler/nak/from_nir.rs
-@@ -2500,7 +2500,9 @@
+@@ -2500,7 +2500,10 @@
  
                      // Starting with Blackwell, the shader stage now affects
                      // fswzadd so we need to use fswzadd.ndv
 -                    let deriv_mode = if self.sm.sm() >= 100 {
 +                    let deriv_mode = if self.sm.sm() >= 100 ||
-+                                        matches!(self.info.stage, ShaderStageInfo::Compute(_))
++                                        (self.sm.sm() >= 50 &&
++                                         matches!(self.info.stage, ShaderStageInfo::Compute(_)))
 +                    {
                          TexDerivMode::NonDivergent
                      } else {
                          TexDerivMode::Auto
-@@ -2561,7 +2563,9 @@
+@@ -2561,7 +2564,10 @@
  
                      // Starting with Blackwell, the shader stage now affects
                      // fswzadd so we need to use fswzadd.ndv
 -                    let deriv_mode = if self.sm.sm() >= 100 {
 +                    let deriv_mode = if self.sm.sm() >= 100 ||
-+                                        matches!(self.info.stage, ShaderStageInfo::Compute(_))
++                                        (self.sm.sm() >= 50 &&
++                                         matches!(self.info.stage, ShaderStageInfo::Compute(_)))
 +                    {
                          TexDerivMode::NonDivergent
                      } else {

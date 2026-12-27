@@ -1,0 +1,24 @@
+# NVK: gate the literal-constant cbuf reservation to MAXWELL_A+.
+#
+# The SHADER_DATA cbuf reservation for NAK-promoted literals makes
+# sense only where literal promotion to the constant bank is active
+# (NAK promotion already requires sm >= 50).  On Fermi/Kepler, don't
+# spend a constant-buffer slot on shaders that only carry literals
+# the SM20/SM30 backends never promote, keeping their previous cbuf
+# layout.
+#
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+index 7fb555e..c8f137b 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -448,7 +448,9 @@ build_cbuf_map(nir_shader *nir, struct lower_descriptors_ctx *ctx)
+     * there is data to put there so we don't take a cbuf slot away from
+     * descriptor cbufs on shaders that don't need it.
+     */
+-   if (nir->constant_data_size > 0 || nir_has_promotable_literals(nir)) {
++   if (nir->constant_data_size > 0 ||
++       (ctx->dev_info->cls_eng3d >= MAXWELL_A &&
++        nir_has_promotable_literals(nir))) {
+       ctx->cbuf_map->cbufs[ctx->cbuf_map->cbuf_count++] = (struct nvk_cbuf) {
+          .type = NVK_CBUF_TYPE_SHADER_DATA,
+       };

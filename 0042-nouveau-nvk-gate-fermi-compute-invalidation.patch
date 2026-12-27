@@ -1,0 +1,52 @@
+# NVK: gate Fermi compute shader-cache invalidation to binding changes.
+#
+# Re-running INVALIDATE_SHADER_CACHES_NO_WFI on every Fermi compute
+# dispatch costs a drain even when the consecutive dispatch reuses the
+# same program and constant buffers.  Only emit the invalidation when
+# the shader changed or a constant-buffer binding was actually
+# emitted; unchanged consecutive dispatches reuse the hardware caches.
+# The first dispatch in every command buffer still invalidates
+# because the last-shader tracking resets with command-buffer state.
+#
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index e7d4a25..71674f2 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -402,6 +402,7 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
+    const uint32_t min_cbuf_alignment = nvk_min_cbuf_alignment(&pdev->info);
+ 
+    const bool shader_changed = (shader != cmd->state.cs.fermi_last_shader);
++   bool emitted_cbuf = false;
+ 
+    const bool gfx_queue =
+       (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) != 0;
+@@ -486,6 +487,7 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
+             P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_B(p, ba.base_addr >> 32);
+             P_NV90C0_SET_CONSTANT_BUFFER_SELECTOR_C(p, ba.base_addr);
+          }
++         emitted_cbuf = true;
+       }
+ 
+       P_IMMD(p, NV90C0, BIND_CONSTANT_BUFFER, {
+@@ -548,11 +550,16 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
+       cmd->state.cs.fermi_last_shader = shader;
+    }
+ 
+-   P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES_NO_WFI, {
+-      .instruction = shader_changed,
+-      .uniform = shader_changed,
+-      .constant = CONSTANT_TRUE,
+-   });
++   /* Re-run the shader-cache invalidation only when the program or a
++    * constant-buffer binding changed; unchanged consecutive dispatches
++    * reuse the hardware caches. */
++   if (shader_changed || emitted_cbuf) {
++      P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES_NO_WFI, {
++         .instruction = shader_changed,
++         .uniform = shader_changed,
++         .constant = CONSTANT_TRUE,
++      });
++   }
+ }
+ 
+ static VkResult

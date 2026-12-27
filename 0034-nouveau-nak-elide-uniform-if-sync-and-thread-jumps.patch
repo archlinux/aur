@@ -1,0 +1,135 @@
+# Elide pre-Volta SSY/SYNC reconvergence state around uniform ifs in NAK.
+# A branch whose condition is uniform across the warp and that executes in
+# uniform control flow (NIR marks both arms non-divergent) never diverges, so
+# the SIMT stack push/pop is dead weight.  On Maxwell this removes the SSY
+# instruction, the NOP NAK emits after every exec-latency op, and turns the
+# arm-exit SYNC into a plain branch that the jump-threading pass can fold.
+#
+# Also run NAK's existing jump-threading and fall-through pass on pre-Turing
+# shaders, teaching its CFG rewriter about pre-Volta Sync/Brk/Cont edges and
+# making it skip non-Bra terminators during trivial-block threading.  The
+# pass now runs to a fixed point and always performs fall-through conversion.
+#
+# The elision is gated to sm >= 50 (SM50..<70); Fermi and Kepler keep
+# the previous SSY/SYNC emission until they have hardware validation.
+# (0037 later gates the api.rs pass enable to sm >= 50 as well.)
+diff --git a/src/nouveau/compiler/nak/api.rs b/src/nouveau/compiler/nak/api.rs
+index 24b967d..a826373 100644
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -557,6 +557,7 @@ fn nak_compile_shader_internal(
+     if nak.sm >= 70 {
+         pass!(s, opt_jump_thread);
+     } else {
++        pass!(s, opt_jump_thread);
+         pass!(s, opt_crs);
+     }
+ 
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+index d165808..6b65fdd 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -4623,10 +4623,12 @@ impl<'a> ShaderFromNir<'a> {
+         if self.sm.sm() < 70 {
+             if let Some(ni) = nb.following_if() {
+                 let fb = ni.following_block();
+-                b.push_op(OpSSy {
+-                    target: self.get_block_label(fb),
+-                });
+-                self.push_crs(fb, SyncType::Sync);
++                if self.sm.sm() < 50 || Self::if_needs_sync(ni) {
++                    b.push_op(OpSSy {
++                        target: self.get_block_label(fb),
++                    });
++                    self.push_crs(fb, SyncType::Sync);
++                }
+             } else if let Some(nl) = nb.following_loop() {
+                 let fb = nl.following_block();
+                 b.push_op(OpPBk {
+@@ -4743,6 +4745,15 @@ impl<'a> ShaderFromNir<'a> {
+         self.cfg.add_node(nb.index, bb);
+     }
+ 
++    /// Returns true if this `if` can diverge and therefore needs the
++    /// pre-Volta SIMT reconvergence stack (SSY/SYNC).  If the condition is
++    /// uniform and we are not already inside divergent control flow, both
++    /// arms have `divergent == false` and every invocation takes the same
++    /// path, so no reconvergence barrier is needed.
++    fn if_needs_sync(ni: &nir_if) -> bool {
++        ni.first_then_block().divergent || ni.first_else_block().divergent
++    }
++
+     fn parse_if(
+         &mut self,
+         ssa_alloc: &mut SSAValueAllocator,
+@@ -4752,7 +4763,7 @@ impl<'a> ShaderFromNir<'a> {
+         self.parse_cf_list(ssa_alloc, phi_map, ni.iter_then_list());
+         self.parse_cf_list(ssa_alloc, phi_map, ni.iter_else_list());
+ 
+-        if self.sm.sm() < 70 {
++        if self.sm.sm() < 70 && (self.sm.sm() < 50 || Self::if_needs_sync(ni)) {
+             let next_block = ni.cf_node.next().unwrap().as_block().unwrap();
+             self.pop_crs(next_block, SyncType::Sync);
+         }
+diff --git a/src/nouveau/compiler/nak/opt_jump_thread.rs b/src/nouveau/compiler/nak/opt_jump_thread.rs
+index b484fde..1880435 100644
+--- a/src/nouveau/compiler/nak/opt_jump_thread.rs
++++ b/src/nouveau/compiler/nak/opt_jump_thread.rs
+@@ -73,7 +73,9 @@ fn jump_thread(func: &mut Function) -> bool {
+         let block_label = func.blocks[i].label;
+         match &func.blocks[i].instrs[..] {
+             [instr] => {
+-                if instr.is_branch_always_taken() {
++                if instr.is_branch_always_taken()
++                    && matches!(instr.op, Op::Bra(_) | Op::Exit(_))
++                {
+                     // Upholds invariant 2 because we updated the branch above
+                     replacements.insert(block_label, clone_branch(&instr.op));
+                 }
+@@ -126,6 +128,15 @@ fn rewrite_cfg(func: &mut Function) {
+                 Op::Bra(bra) => {
+                     builder.add_edge(block.label, bra.target);
+                 }
++                Op::Sync(sync) => {
++                    builder.add_edge(block.label, sync.target);
++                }
++                Op::Brk(brk) => {
++                    builder.add_edge(block.label, brk.target);
++                }
++                Op::Cont(cont) => {
++                    builder.add_edge(block.label, cont.target);
++                }
+                 Op::Exit(_) => (),
+                 _ => unreachable!(),
+             };
+@@ -139,7 +150,9 @@ fn rewrite_cfg(func: &mut Function) {
+ }
+ 
+ /// Replace jumps to the following block with fall-through
+-fn opt_fall_through(func: &mut Function) {
++fn opt_fall_through(func: &mut Function) -> bool {
++    let mut progress = false;
++
+     for i in 0..func.blocks.len() - 1 {
+         let remove_last_instr = match func.blocks[i].branch() {
+             Some(b) => match &b.op {
+@@ -151,15 +164,16 @@ fn opt_fall_through(func: &mut Function) {
+ 
+         if remove_last_instr {
+             func.blocks[i].instrs.pop();
++            progress = true;
+         }
+     }
++
++    progress
+ }
+ 
+ impl Function {
+     pub fn opt_jump_thread(&mut self) {
+-        if jump_thread(self) {
+-            opt_fall_through(self);
+-        }
++        while jump_thread(self) | opt_fall_through(self) {}
+     }
+ }
+ 

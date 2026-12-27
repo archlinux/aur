@@ -1,0 +1,693 @@
+# NVK/NAK: implement cooperativeMatrix on Maxwell (SM50/SM52), the
+# replication-lowering path.
+#
+# Maxwell has no tensor cores, so the HMMA layouts in
+# nak_nir_lower_cmat cannot be used there and
+# VK_KHR_cooperative_matrix was gated to TURING_A.
+#
+# On SM50/SM52, lower cooperative matrix operations with a
+# full-replication layout instead: every invocation holds every
+# component of the matrix (only the 4x4 float32 shape is advertised,
+# i.e. 16 components in array-of-vec4 storage).  Loads are performed
+# redundantly by every invocation, muladd is a plain per-element
+# FMA loop with no shuffle/ballot communication, converts/transposes
+# are index permutations, reductions fold locally with the provided
+# combine function, and stores are performed only by global
+# invocation zero.  After lowering, only ordinary ALU/load/store
+# NIR remains for the SM50 backend.
+#
+# Advertise VK_KHR_cooperative_matrix and the cooperativeMatrix
+# feature from MAXWELL_A up to (but not including) PASCAL_A, backed
+# by a single 4x4x4 float32 property entry at subgroup scope.
+# Turing+ keeps the tensor-core path unchanged.
+#
+# GCM is skipped for these shaders in nak_optimize_nir: it moves
+# deref instructions and can rewrite their sources to phis, which
+# the pointer-as-array deref chains produced by this lowering do
+# not survive (nir_opt_gcm corrupts the IR and later passes crash
+# in mark_deref_used).
+#
+# No new driver logging.
+#
+diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
+index 0249661..f0c3d3a 100644
+--- a/src/nouveau/compiler/nak_nir.c
++++ b/src/nouveau/compiler/nak_nir.c
+@@ -237,7 +237,12 @@ nak_optimize_nir(nir_shader *nir, const struct nak_compiler *nak)
+          LOOP_OPT_NOT_IDEMPOTENT(nir, nir_opt_loop_unroll);
+       }
+       LOOP_OPT(nir, nir_opt_remove_phis);
+-      LOOP_OPT_NOT_IDEMPOTENT(nir, nir_opt_gcm, false);
++      /* GCM moves deref instructions and can rewrite their sources
++       * to phis; the pointer-as-array deref chains produced by the
++       * SM50 cooperative-matrix replication lowering do not survive
++       * that, so skip GCM for those shaders. */
++      if (nak->sm >= 60 || !nir->info.cs.has_cooperative_matrix)
++         LOOP_OPT_NOT_IDEMPOTENT(nir, nir_opt_gcm, false);
+       LOOP_OPT(nir, nir_opt_undef);
+    } while (progress);
+    OPT(nir, nir_lower_undef_to_zero, NULL);
+diff --git a/src/nouveau/compiler/nak_nir_lower_cmat.c b/src/nouveau/compiler/nak_nir_lower_cmat.c
+index a5a762d..458a642 100644
+--- a/src/nouveau/compiler/nak_nir_lower_cmat.c
++++ b/src/nouveau/compiler/nak_nir_lower_cmat.c
+@@ -1086,6 +1086,574 @@ lower_cmat_impl(nir_function_impl *impl,
+    return nir_progress(progress, impl, nir_metadata_control_flow);
+ }
+ 
++
++/* Pre-Turing (SM50/SM52) cooperative matrix lowering.
++ *
++ * Maxwell has no tensor cores, so instead of the HMMA layouts above
++ * we use a full-replication layout: every invocation holds every
++ * component of the matrix (advertised component count is therefore
++ * rows*cols, currently only the 4x4 float shape, i.e. one vec16).
++ * Loads are performed redundantly by every invocation, muladd is a
++ * plain per-element FMA loop with no shuffle/ballot communication,
++ * and stores are performed only by global invocation zero.  After
++ * lowering, ordinary ALU/load/store NIR remains for the SM50
++ * backend.
++ */
++#define SM50_CMAT_MAX_ROWS 4
++#define SM50_CMAT_MAX_COLS 4
++
++static struct glsl_cmat_description
++sm50_desc_from_type(const struct glsl_type *type);
++
++static unsigned
++sm50_get_cmat_length(struct glsl_cmat_description desc)
++{
++   unsigned len = desc.rows * desc.cols;
++   assert(len > 0 && len <= NIR_MAX_VEC_COMPONENTS);
++   return len;
++}
++
++/* Storage for a cooperative matrix is an array of vec4s (the
++ * 4x4 float shape is four vec4s).  SSA values assembled from it are
++ * plain vec16s.  A single vec16 variable trips the split/shrink
++ * var passes in nak_optimize_nir, hence the array storage. */
++static nir_def *
++sm50_load_cmat_src(nir_builder *b, nir_src src)
++{
++   nir_deref_instr *deref = nir_src_as_deref(src);
++   struct glsl_cmat_description desc = sm50_desc_from_type(deref->type);
++   const unsigned len = sm50_get_cmat_length(desc);
++   assert(len % 4 == 0);
++   nir_def *comps[NIR_MAX_VEC_COMPONENTS];
++   for (unsigned i = 0; i < len / 4; i++) {
++      nir_deref_instr *elem =
++         nir_build_deref_array(b, deref, nir_imm_int(b, i));
++      nir_def *v = nir_load_deref(b, elem);
++      for (unsigned c = 0; c < 4; c++)
++         comps[i * 4 + c] = nir_channel(b, v, c);
++   }
++   return nir_vec(b, comps, len);
++}
++
++static void
++sm50_store_cmat_deref(nir_builder *b, nir_deref_instr *deref, nir_def *val)
++{
++   struct glsl_cmat_description desc = sm50_desc_from_type(deref->type);
++   const unsigned len = sm50_get_cmat_length(desc);
++   assert(val->num_components == len);
++   assert(len % 4 == 0);
++   for (unsigned i = 0; i < len / 4; i++) {
++      nir_deref_instr *elem =
++         nir_build_deref_array(b, deref, nir_imm_int(b, i));
++      nir_def *chunk = nir_vec(b, (nir_def *[]){
++         nir_channel(b, val, i * 4 + 0), nir_channel(b, val, i * 4 + 1),
++         nir_channel(b, val, i * 4 + 2), nir_channel(b, val, i * 4 + 3)}, 4);
++      nir_store_deref(b, elem, chunk, 0xf);
++   }
++}
++
++static void
++sm50_store_cmat_src(nir_builder *b, nir_src dst_src, nir_def *val)
++{
++   sm50_store_cmat_deref(b, nir_src_as_deref(dst_src), val);
++}
++
++static struct glsl_cmat_description
++sm50_desc_from_type(const struct glsl_type *type)
++{
++   if (glsl_type_is_cmat(type))
++      return *glsl_get_cmat_description(type);
++   /* Derefs are remapped to array-of-vec4 storage before intrinsics
++    * are processed; only the advertised 4x4 shape is supported, so
++    * the description is fully determined by the element type. */
++   assert(glsl_type_is_array(type));
++   const struct glsl_type *elem =
++      glsl_get_array_element(glsl_get_array_element(type));
++   struct glsl_cmat_description desc = {
++      .element_type = glsl_get_base_type(elem),
++      .use = GLSL_CMAT_USE_ACCUMULATOR,
++      .rows = 4,
++      .cols = 4,
++   };
++   return desc;
++}
++
++static struct glsl_cmat_description
++sm50_cmat_src_desc(nir_src src)
++{
++   nir_deref_instr *deref = nir_src_as_deref(src);
++   return sm50_desc_from_type(deref->type);
++}
++
++static const struct glsl_type *
++sm50_remap_matrix_type(struct hash_table *mapping, const struct glsl_type *orig)
++{
++   struct hash_entry *entry = _mesa_hash_table_search(mapping, orig);
++   if (entry)
++      return entry->data;
++
++   const struct glsl_type *new_type = orig;
++
++   if (glsl_type_is_cmat(orig)) {
++      struct glsl_cmat_description desc = *glsl_get_cmat_description(orig);
++      /* Only the advertised 4x4 shape is supported on SM50. */
++      assert(desc.rows == 4 && desc.cols == 4);
++      new_type = glsl_array_type(
++         glsl_vector_type(desc.element_type, 4),
++         sm50_get_cmat_length(desc) / 4, 0);
++   } else if (glsl_type_is_array(orig)) {
++      const struct glsl_type *elem_type = glsl_get_array_element(orig);
++      const struct glsl_type *new_elem_type =
++         sm50_remap_matrix_type(mapping, elem_type);
++      if (elem_type != new_elem_type) {
++         new_type = glsl_array_type(new_elem_type, glsl_get_length(orig),
++                                    glsl_get_explicit_stride(orig));
++      }
++   } else if (glsl_type_is_struct(orig)) {
++      unsigned i;
++      for (i = 0; i < orig->length; i++) {
++         const struct glsl_type *field_type = glsl_get_struct_field(orig, i);
++         if (field_type != sm50_remap_matrix_type(mapping, field_type))
++            break;
++      }
++      if (i < orig->length) {
++         struct glsl_struct_field *fields =
++            malloc(sizeof(struct glsl_struct_field) * orig->length);
++         memcpy(fields, orig->fields.structure,
++                sizeof(struct glsl_struct_field) * i);
++         for (; i < orig->length; i++) {
++            fields[i] = *glsl_get_struct_field_data(orig, i);
++            fields[i].type = sm50_remap_matrix_type(mapping, fields[i].type);
++         }
++         new_type = glsl_struct_type(fields, orig->length,
++                                     glsl_get_type_name(orig),
++                                     glsl_struct_type_is_packed(orig));
++         free(fields);
++      }
++   }
++
++   _mesa_hash_table_insert(mapping, orig, (void *)new_type);
++   return new_type;
++}
++
++static bool
++sm50_lower_cmat_load_store(nir_builder *b, nir_intrinsic_instr *intr)
++{
++   const bool is_load = intr->intrinsic == nir_intrinsic_cmat_load;
++   const struct glsl_cmat_description desc =
++      sm50_cmat_src_desc(intr->src[is_load ? 0 : 1]);
++   const enum glsl_matrix_layout layout = nir_intrinsic_matrix_layout(intr);
++   nir_deref_instr *deref = nir_src_as_deref(intr->src[is_load ? 1 : 0]);
++   nir_def *stride = intr->src[2].ssa;
++   const unsigned rows = desc.rows, cols = desc.cols;
++   const unsigned elem_size_B =
++      glsl_base_type_bit_size(desc.element_type) / 8;
++
++   /* Scalar-cast the pointer deref so ptr_as_array indexes elements. */
++   nir_deref_instr *scalar_deref = nir_build_deref_cast(
++      b, &deref->def, deref->modes,
++      glsl_scalar_type(desc.element_type), elem_size_B);
++
++   const unsigned idx_bits = deref->def.bit_size;
++   nir_def *stride64 = nir_u2uN(b, stride, idx_bits);
++
++   nir_def *vals[NIR_MAX_VEC_COMPONENTS];
++   if (!is_load) {
++      nir_def *src = sm50_load_cmat_src(b, intr->src[1]);
++      for (unsigned i = 0; i < rows * cols; i++)
++         vals[i] = nir_channel(b, src, i);
++   }
++
++   /* Stores are performed by global invocation zero only; every
++    * invocation holds the full matrix under the replication layout. */
++   if (!is_load) {
++      nir_def *gid = nir_load_global_invocation_id(b, 32);
++      nir_def *pred = nir_ieq_imm(b, nir_channel(b, gid, 0), 0);
++      pred = nir_iand(b, pred, nir_ieq_imm(b, nir_channel(b, gid, 1), 0));
++      pred = nir_iand(b, pred, nir_ieq_imm(b, nir_channel(b, gid, 2), 0));
++      nir_push_if(b, pred);
++   }
++
++   for (unsigned r = 0; r < rows; r++) {
++      for (unsigned c = 0; c < cols; c++) {
++         nir_def *offset;
++         if (layout == GLSL_MATRIX_LAYOUT_ROW_MAJOR)
++            offset = nir_iadd_imm(b, nir_imul_imm(b, stride64, r), c);
++         else
++            offset = nir_iadd_imm(b, nir_imul_imm(b, stride64, c), r);
++
++         nir_deref_instr *iter =
++            nir_build_deref_ptr_as_array(b, scalar_deref, offset);
++         if (is_load)
++            vals[r * cols + c] = nir_load_deref(b, iter);
++         else
++            nir_store_deref(b, iter, vals[r * cols + c], 1);
++      }
++   }
++
++   if (!is_load)
++      nir_pop_if(b, NULL);
++
++   if (is_load) {
++      nir_def *mat = nir_vec(b, vals, rows * cols);
++      sm50_store_cmat_src(b, intr->src[0], mat);
++   }
++
++   nir_instr_remove(&intr->instr);
++   return true;
++}
++
++static nir_def *
++sm50_convert_elem(nir_builder *b, nir_def *elem,
++                  enum glsl_base_type src_type, enum glsl_base_type dst_type)
++{
++   if (src_type == dst_type)
++      return elem;
++   nir_op op = nir_type_conversion_op(
++      nir_get_nir_type_for_glsl_base_type(src_type),
++      nir_get_nir_type_for_glsl_base_type(dst_type),
++      nir_rounding_mode_undef);
++   return nir_build_alu1(b, op, elem);
++}
++
++static bool
++sm50_lower_cmat_muladd(nir_builder *b, nir_intrinsic_instr *intr)
++{
++   const struct glsl_cmat_description a_desc = sm50_cmat_src_desc(intr->src[1]);
++   const struct glsl_cmat_description b_desc = sm50_cmat_src_desc(intr->src[2]);
++   const struct glsl_cmat_description c_desc = sm50_cmat_src_desc(intr->src[3]);
++   nir_def *a = sm50_load_cmat_src(b, intr->src[1]);
++   nir_def *bmat = sm50_load_cmat_src(b, intr->src[2]);
++   nir_def *cmat = sm50_load_cmat_src(b, intr->src[3]);
++
++   b->fp_math_ctrl = nir_intrinsic_fp_math_ctrl(intr);
++
++   const unsigned m = a_desc.rows, k = a_desc.cols, n = b_desc.cols;
++   const unsigned accum_bits = glsl_base_type_bit_size(c_desc.element_type);
++   const bool is_float = glsl_base_type_is_float(c_desc.element_type);
++   const bool a_signed =
++      a_desc.element_type == GLSL_TYPE_INT || a_desc.element_type == GLSL_TYPE_INT8 ||
++      a_desc.element_type == GLSL_TYPE_INT16;
++   const bool b_signed =
++      b_desc.element_type == GLSL_TYPE_INT || b_desc.element_type == GLSL_TYPE_INT8 ||
++      b_desc.element_type == GLSL_TYPE_INT16;
++
++   nir_def *out[NIR_MAX_VEC_COMPONENTS];
++   for (unsigned i = 0; i < m; i++) {
++      for (unsigned j = 0; j < n; j++) {
++         nir_def *acc = nir_channel(b, cmat, i * n + j);
++         acc = sm50_convert_elem(b, acc, c_desc.element_type, c_desc.element_type);
++         for (unsigned kk = 0; kk < k; kk++) {
++            nir_def *av = nir_channel(b, a, i * k + kk);
++            nir_def *bv = nir_channel(b, bmat, kk * n + j);
++            if (is_float) {
++               av = nir_f2fN(b, av, accum_bits);
++               bv = nir_f2fN(b, bv, accum_bits);
++               acc = nir_ffma(b, av, bv, acc);
++            } else {
++               av = a_signed ? nir_i2iN(b, av, accum_bits)
++                             : nir_u2uN(b, av, accum_bits);
++               bv = b_signed ? nir_i2iN(b, bv, accum_bits)
++                             : nir_u2uN(b, bv, accum_bits);
++               acc = nir_iadd(b, nir_imul(b, av, bv), acc);
++            }
++         }
++         out[i * n + j] = acc;
++      }
++   }
++
++   nir_def *ret = nir_vec(b, out, m * n);
++   sm50_store_cmat_src(b, intr->src[0], ret);
++   nir_instr_remove(&intr->instr);
++   b->fp_math_ctrl = nir_fp_fast_math;
++   return true;
++}
++
++static bool
++sm50_lower_cmat_convert(nir_builder *b, nir_intrinsic_instr *intr)
++{
++   const bool transpose = intr->intrinsic == nir_intrinsic_cmat_transpose;
++   const struct glsl_cmat_description dst_desc = sm50_cmat_src_desc(intr->src[0]);
++   const struct glsl_cmat_description src_desc = sm50_cmat_src_desc(intr->src[1]);
++   nir_def *src = sm50_load_cmat_src(b, intr->src[1]);
++
++   b->fp_math_ctrl = nir_intrinsic_fp_math_ctrl(intr);
++
++   nir_def *out[NIR_MAX_VEC_COMPONENTS];
++   const unsigned drows = dst_desc.rows, dcols = dst_desc.cols;
++   for (unsigned idx = 0; idx < drows * dcols; idx++) {
++      unsigned sidx;
++      if (transpose) {
++         unsigned r = idx / dcols, c = idx % dcols;
++         sidx = c * src_desc.cols + r;
++      } else {
++         sidx = idx;
++      }
++      out[idx] = sm50_convert_elem(b, nir_channel(b, src, sidx),
++                                   src_desc.element_type,
++                                   dst_desc.element_type);
++   }
++   nir_def *ret = nir_vec(b, out, drows * dcols);
++   sm50_store_cmat_src(b, intr->src[0], ret);
++   nir_instr_remove(&intr->instr);
++   b->fp_math_ctrl = nir_fp_fast_math;
++   return true;
++}
++
++static bool
++sm50_lower_cmat_reduce(nir_builder *b, nir_cmat_call_instr *call)
++{
++   nir_deref_instr *dst_deref = nir_src_as_deref(call->params[0]);
++   const struct glsl_cmat_description src_desc =
++      sm50_cmat_src_desc(call->params[1]);
++   const nir_cmat_reduce reduce = nir_cmat_call_reduce_flags(call);
++   nir_function *fnptr = call->callee;
++   const bool is_finish = call->op == nir_cmat_call_op_reduce_finish;
++
++   const unsigned rows = src_desc.rows, cols = src_desc.cols;
++   nir_def *comps[NIR_MAX_VEC_COMPONENTS];
++   nir_def *src0 = sm50_load_cmat_src(b, call->params[1]);
++   for (unsigned i = 0; i < rows * cols; i++)
++      comps[i] = nir_channel(b, src0, i);
++
++   nir_variable *tmp = nir_local_variable_create(
++      b->impl, glsl_get_bare_type(fnptr->params[0].type), "cmat_reduce_tmp");
++   nir_deref_instr *tmp_deref = nir_build_deref_var(b, tmp);
++
++   if (is_finish) {
++      nir_def *src1 = sm50_load_cmat_src(b, call->params[2]);
++      for (unsigned i = 0; i < rows * cols; i++) {
++         nir_call(b, fnptr, &tmp_deref->def, comps[i],
++                  nir_channel(b, src1, i));
++         comps[i] = nir_load_deref(b, tmp_deref);
++      }
++   }
++
++   if (reduce & NIR_CMAT_REDUCE_ROW) {
++      for (unsigned i = 0; i < rows; i++) {
++         nir_def *acc = comps[i * cols];
++         for (unsigned j = 1; j < cols; j++) {
++            nir_call(b, fnptr, &tmp_deref->def, acc, comps[i * cols + j]);
++            acc = nir_load_deref(b, tmp_deref);
++         }
++         for (unsigned j = 0; j < cols; j++)
++            comps[i * cols + j] = acc;
++      }
++   }
++   if (reduce & NIR_CMAT_REDUCE_COLUMN) {
++      for (unsigned j = 0; j < cols; j++) {
++         nir_def *acc = comps[j];
++         for (unsigned i = 1; i < rows; i++) {
++            nir_call(b, fnptr, &tmp_deref->def, acc, comps[i * cols + j]);
++            acc = nir_load_deref(b, tmp_deref);
++         }
++         for (unsigned i = 0; i < rows; i++)
++            comps[i * cols + j] = acc;
++      }
++   }
++
++   nir_def *mat = nir_vec(b, comps, rows * cols);
++   sm50_store_cmat_deref(b, dst_deref, mat);
++   nir_instr_remove(&call->instr);
++   return true;
++}
++
++static bool
++sm50_lower_cmat_impl(nir_function_impl *impl, struct hash_table *type_mapping)
++{
++   bool progress = false;
++
++   nir_foreach_function_temp_variable(var, impl) {
++      const struct glsl_type *new_type = sm50_remap_matrix_type(type_mapping, var->type);
++      if (new_type != var->type) {
++         var->type = new_type;
++         progress = true;
++      }
++   }
++
++   /* Remap deref types up front so helpers can build plain array
++    * derefs on them (cast derefs in the chain break the split/shrink
++    * var passes). */
++   nir_foreach_block(block, impl) {
++      nir_foreach_instr(instr, block) {
++         if (instr->type == nir_instr_type_deref) {
++            nir_deref_instr *deref = nir_instr_as_deref(instr);
++            deref->type = sm50_remap_matrix_type(type_mapping, deref->type);
++         }
++      }
++   }
++
++   nir_builder b = nir_builder_create(impl);
++   nir_foreach_block_reverse_safe(block, impl) {
++      nir_foreach_instr_reverse_safe(instr, block) {
++         b.cursor = nir_before_instr(instr);
++
++         switch (instr->type) {
++         case nir_instr_type_intrinsic: {
++            nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
++            switch (intr->intrinsic) {
++            case nir_intrinsic_cmat_length: {
++               struct glsl_cmat_description desc = sm50_cmat_src_desc(intr->src[0]);
++               nir_def_replace(&intr->def,
++                               nir_imm_int(&b, sm50_get_cmat_length(desc)));
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_construct: {
++               nir_deref_instr *dst = nir_src_as_deref(intr->src[0]);
++               struct glsl_cmat_description desc =
++                  sm50_desc_from_type(dst->type);
++               nir_def *r = nir_replicate(&b, intr->src[1].ssa,
++                                          sm50_get_cmat_length(desc));
++               sm50_store_cmat_deref(&b, dst, r);
++               nir_instr_remove(&intr->instr);
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_extract: {
++               nir_def *mat = sm50_load_cmat_src(&b, intr->src[0]);
++               nir_def_replace(&intr->def,
++                               nir_vector_extract(&b, mat, intr->src[1].ssa));
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_insert: {
++               nir_def *mat = sm50_load_cmat_src(&b, intr->src[2]);
++               nir_def *r = nir_vector_insert(&b, mat, intr->src[1].ssa,
++                                              intr->src[3].ssa);
++               sm50_store_cmat_src(&b, intr->src[0], r);
++               nir_instr_remove(&intr->instr);
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_load:
++            case nir_intrinsic_cmat_store:
++               progress |= sm50_lower_cmat_load_store(&b, intr);
++               break;
++            case nir_intrinsic_cmat_muladd:
++               progress |= sm50_lower_cmat_muladd(&b, intr);
++               break;
++            case nir_intrinsic_cmat_binary_op: {
++               b.fp_math_ctrl = nir_intrinsic_fp_math_ctrl(intr);
++               nir_def *sa = sm50_load_cmat_src(&b, intr->src[1]);
++               nir_def *sb = sm50_load_cmat_src(&b, intr->src[2]);
++               nir_def *ret = nir_build_alu2(&b, nir_intrinsic_alu_op(intr), sa, sb);
++               sm50_store_cmat_src(&b, intr->src[0], ret);
++               nir_instr_remove(&intr->instr);
++               b.fp_math_ctrl = nir_fp_fast_math;
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_unary_op: {
++               b.fp_math_ctrl = nir_intrinsic_fp_math_ctrl(intr);
++               nir_def *sa = sm50_load_cmat_src(&b, intr->src[1]);
++               nir_def *ret = nir_build_alu1(&b, nir_intrinsic_alu_op(intr), sa);
++               sm50_store_cmat_src(&b, intr->src[0], ret);
++               nir_instr_remove(&intr->instr);
++               b.fp_math_ctrl = nir_fp_fast_math;
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_scalar_op: {
++               b.fp_math_ctrl = nir_intrinsic_fp_math_ctrl(intr);
++               nir_def *sa = sm50_load_cmat_src(&b, intr->src[1]);
++               nir_def *ret = nir_build_alu2(&b, nir_intrinsic_alu_op(intr), sa,
++                                             intr->src[2].ssa);
++               sm50_store_cmat_src(&b, intr->src[0], ret);
++               nir_instr_remove(&intr->instr);
++               b.fp_math_ctrl = nir_fp_fast_math;
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_convert:
++            case nir_intrinsic_cmat_transpose:
++               progress |= sm50_lower_cmat_convert(&b, intr);
++               break;
++            case nir_intrinsic_cmat_bitcast: {
++               nir_def *sa = sm50_load_cmat_src(&b, intr->src[1]);
++               sm50_store_cmat_src(&b, intr->src[0], sa);
++               nir_instr_remove(&intr->instr);
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_get_coordinate: {
++               struct glsl_cmat_description desc = nir_intrinsic_cmat_desc(intr);
++               nir_def *idx = intr->src[0].ssa;
++               nir_def *row = nir_udiv_imm(&b, idx, desc.cols);
++               nir_def *col = nir_umod_imm(&b, idx, desc.cols);
++               nir_def_replace(&intr->def, nir_vec(&b, (nir_def *[]){row, col}, 2));
++               progress = true;
++               break;
++            }
++            case nir_intrinsic_cmat_copy:
++               nir_build_copy_deref(&b, intr->src[0].ssa, intr->src[1].ssa);
++               nir_instr_remove(&intr->instr);
++               progress = true;
++               break;
++            default:
++               break;
++            }
++            break;
++         }
++         case nir_instr_type_deref: {
++            nir_deref_instr *deref = nir_instr_as_deref(instr);
++            const struct glsl_type *new_type =
++               sm50_remap_matrix_type(type_mapping, deref->type);
++            if (new_type != deref->type) {
++               deref->type = new_type;
++               progress = true;
++            }
++            break;
++         }
++         case nir_instr_type_cmat_call: {
++            nir_cmat_call_instr *call = nir_instr_as_cmat_call(instr);
++            switch (call->op) {
++            case nir_cmat_call_op_reduce:
++            case nir_cmat_call_op_reduce_finish:
++               progress |= sm50_lower_cmat_reduce(&b, call);
++               break;
++            default:
++               /* 2x2/per-element/tensor ops are not advertised. */
++               UNREACHABLE("unsupported SM50 cooperative matrix op");
++            }
++            break;
++         }
++         default:
++            break;
++         }
++      }
++   }
++
++   return nir_progress(progress, impl, nir_metadata_control_flow);
++}
++
++static bool
++nak_nir_lower_cmat_sm50(nir_shader *nir)
++{
++   bool progress = false;
++
++   if (!nir->info.cs.has_cooperative_matrix)
++      return false;
++
++   struct hash_table *type_mapping = _mesa_pointer_hash_table_create(NULL);
++
++   nir_foreach_variable_with_modes(var, nir, nir_var_shader_temp) {
++      const struct glsl_type *new_type = sm50_remap_matrix_type(type_mapping, var->type);
++      if (new_type != var->type) {
++         var->type = new_type;
++         progress = true;
++      }
++   }
++
++   nir_foreach_function_impl(impl, nir) {
++      if (sm50_lower_cmat_impl(impl, type_mapping))
++         progress = true;
++   }
++
++   _mesa_hash_table_destroy(type_mapping, NULL);
++   return progress;
++}
++
+ bool
+ nak_nir_lower_cmat(nir_shader *nir, const struct nak_compiler *nak)
+ {
+@@ -1095,6 +1663,10 @@ nak_nir_lower_cmat(nir_shader *nir, const struct nak_compiler *nak)
+        !nir->info.cs.has_cooperative_matrix)
+       return false;
+ 
++   /* Maxwell has no tensor cores: use the replication lowering. */
++   if (nak->sm < 60)
++      return nak_nir_lower_cmat_sm50(nir);
++
+    struct hash_table *type_mapping = _mesa_pointer_hash_table_create(NULL);
+ 
+    /* Remap all cmat shader temp var to array of scalars */
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+index 61a16a5..f0062e1 100644
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -122,7 +122,7 @@ nvk_get_device_extensions(const struct nvk_instance *instance,
+       .KHR_buffer_device_address = true,
+       .KHR_calibrated_timestamps = true,
+       .KHR_compute_shader_derivatives = info->cls_eng3d >= MAXWELL_A,
+-      .KHR_cooperative_matrix = info->cls_eng3d >= TURING_A,
++      .KHR_cooperative_matrix = info->cls_eng3d >= MAXWELL_A,
+       .KHR_copy_commands2 = true,
+       .KHR_copy_memory_indirect = info->cls_eng3d >= KEPLER_A,
+       .KHR_create_renderpass2 = true,
+@@ -506,7 +506,9 @@ nvk_get_device_features(const struct nv_device_info *info,
+ 
+       /* VK_KHR_cooperative_matrix */
+       /* TU11X can run coop matrix but the performances are abysal */
+-      .cooperativeMatrix = info->cls_eng3d >= TURING_A && !is_tu11x,
++      .cooperativeMatrix = (info->cls_eng3d >= MAXWELL_A &&
++                            info->cls_eng3d < PASCAL_A) ||
++                           (info->cls_eng3d >= TURING_A && !is_tu11x),
+       .cooperativeMatrixRobustBufferAccess = false,
+ 
+       /* VK_KHR_compute_shader_derivatives */
+@@ -2052,6 +2054,29 @@ nvk_GetPhysicalDeviceCooperativeMatrixPropertiesKHR(VkPhysicalDevice physicalDev
+    VK_FROM_HANDLE(nvk_physical_device, pdev, physicalDevice);
+    VK_OUTARRAY_MAKE_TYPED(VkCooperativeMatrixPropertiesKHR, out, pProperties, pPropertyCount);
+ 
++   /* Maxwell (SM50/SM52) has no tensor cores; cooperative matrix is
++    * lowered with a full-replication layout in NAK (every invocation
++    * holds all 16 components of the 4x4 float shape). */
++   if (pdev->info.cls_eng3d >= MAXWELL_A &&
++       pdev->info.cls_eng3d < PASCAL_A) {
++      vk_outarray_append_typed(VkCooperativeMatrixPropertiesKHR, &out, p)
++      {
++         *p = (struct VkCooperativeMatrixPropertiesKHR){
++            .sType = VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_KHR,
++            .MSize = 4,
++            .NSize = 4,
++            .KSize = 4,
++            .AType = VK_COMPONENT_TYPE_FLOAT32_KHR,
++            .BType = VK_COMPONENT_TYPE_FLOAT32_KHR,
++            .CType = VK_COMPONENT_TYPE_FLOAT32_KHR,
++            .ResultType = VK_COMPONENT_TYPE_FLOAT32_KHR,
++            .saturatingAccumulation = false,
++            .scope = VK_SCOPE_SUBGROUP_KHR
++         };
++      }
++      return vk_outarray_status(&out);
++   }
++
+    if (pdev->info.cls_compute < VOLTA_COMPUTE_A)
+       return VK_SUCCESS;
+ 

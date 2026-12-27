@@ -1,0 +1,22 @@
+# NVK: cache the NVK_SYNC_ERROR_CHECK debug option.
+#
+# debug_get_bool_option() parses the environment on every fence
+# wait when sync error checking is consulted.  Cache the option in
+# a static tri-state evaluated once per process.
+#
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
+index f89d035..e83c2a3 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
+@@ -274,7 +274,10 @@ nvkmd_nouveau_exec_ctx_sync(struct nvkmd_ctx *_ctx,
+     * DRM_NOUVEAU_EXEC ioctl to every sync; keep it opt-in for debugging so
+     * the normal fence-wait path costs one ioctl instead of two.
+     */
+-   if (debug_get_bool_option("NVK_SYNC_ERROR_CHECK", false)) {
++   static int sync_error_check = -1;
++   if (unlikely(sync_error_check < 0))
++      sync_error_check = debug_get_bool_option("NVK_SYNC_ERROR_CHECK", false);
++   if (sync_error_check) {
+       struct drm_nouveau_exec empty = {
+          .channel = ctx->req.channel,
+       };

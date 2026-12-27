@@ -1,0 +1,379 @@
+# NVK: emulate conservative rasterization with an injected geometry shader.
+#
+# VK_EXT_conservative_rasterization was gated to MAXWELL_B and later.
+# On MAXWELL_A (GM107/GM108) the hardware priv-register path in NVK
+# (NV9097_SET_FALCON04 -> 0x418800) traps the GR/FECS engine:
+#   gr: FECS MTHD subc 1 class 80011944 mthd 1944 data 00000000
+#   gr: FECS ucode error 2   (repeated, GPU wedged, display frozen)
+# and nouveau's Gallium driver likewise only programs conservative
+# raster state at class_3d >= GM200_3D_CLASS.
+#
+# Advertise the extension on MAXWELL_A and emulate it in an injected
+# geometry shader (reusing the pre-Maxwell-B VS-layer GS injection
+# path) that offsets each triangle's edges in pixel space:
+#   OVERESTIMATE: expand every edge by 0.7071 + extra pixels (pixel
+#                 half-diagonal, so every pixel square that overlaps the
+#                 primitive is covered);
+#   UNDERESTIMATE: shrink every edge by 0.7071 pixels (a pixel center
+#                 inside the shrunk triangle is fully covered).
+# The GS reads the viewport transform from new root-descriptor fields
+# written at viewport flush time (nir_load_viewport_scale/offset are
+# lowered to those fields by nvk_nir_lower_descriptors).
+#
+# No private registers or Falcon commands are emitted below MAXWELL_B;
+# MAXWELL_B+ keeps the existing hardware path unchanged.
+#
+# Properties reported on MAXWELL_A: primitiveOverestimationSize =
+# sqrt(2)/2, primitiveUnderestimation = true, no point/line
+# conservative rasterization, no degenerate primitive rasterization,
+# no post-depth coverage.
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index e139905..8504008 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -43,6 +43,11 @@ struct nvk_root_descriptor_table {
+          } mesh;
+          uint32_t draw_index;
+          uint32_t view_index;
++         /* Viewport 0 transform, used by the injected conservative
++          * rasterization geometry shader to expand edges in pixel
++          * space (pre-Maxwell-B software emulation). */
++         float viewport_scale[3];
++         float viewport_offset[3];
+          struct nak_sample_location sample_locations[NVK_MAX_SAMPLES];
+          struct nak_sample_mask sample_masks[NVK_MAX_SAMPLES];
+          uint32_t __padding;
+@@ -64,7 +69,7 @@ struct nvk_root_descriptor_table {
+    uint64_t printf_buffer_addr;
+ 
+    /* enfore total structure alignment to 0x100 as needed pre pascal */
+-   uint8_t __padding[0xa0];
++   uint8_t __padding[0x88];
+ 
+    /*
+     * Arrays with dynamic (shader-provided) indices need to fit in a single
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index f96974b..fd69061 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -2813,6 +2813,30 @@ nvk_flush_vp_state(struct nvk_cmd_buffer *cmd)
+          nvk_emit_scissor(cmd, p, s, i);
+       }
+    }
++
++   /* Keep viewport 0's transform in the root table for the injected
++    * conservative-rasterization geometry shader.  This must happen after
++    * the last use of the push buffer p above because flushing the root
++    * table emits its own packets. */
++   if ((BITSET_TEST(dyn->dirty, MESA_VK_DYNAMIC_VP_VIEWPORTS) ||
++        BITSET_TEST(dyn->dirty, MESA_VK_DYNAMIC_VP_VIEWPORT_COUNT) ||
++        vp_broadcast_dirty) && dyn->vp.viewport_count > 0) {
++      const VkViewport *vp0 = &dyn->vp.viewports[0];
++      const float scale[3] = {
++         vp0->width * 0.5f,
++         vp0->height * 0.5f,
++         0.5f * (vp0->maxDepth - vp0->minDepth),
++      };
++      const float offset[3] = {
++         vp0->x + vp0->width * 0.5f,
++         vp0->y + vp0->height * 0.5f,
++         0.5f * (vp0->maxDepth + vp0->minDepth),
++      };
++      nvk_descriptor_state_set_root_array(cmd, &cmd->state.gfx.descriptors,
++                                          draw.viewport_scale, 0, 3, scale);
++      nvk_descriptor_state_set_root_array(cmd, &cmd->state.gfx.descriptors,
++                                          draw.viewport_offset, 0, 3, offset);
++   }
+ }
+ 
+ static uint32_t
+@@ -3200,7 +3224,10 @@ nvk_flush_rs_state(struct nvk_cmd_buffer *cmd)
+    if (BITSET_TEST(dyn->dirty, MESA_VK_DYNAMIC_RS_CONSERVATIVE_MODE) ||
+        BITSET_TEST(dyn->dirty, MESA_VK_DYNAMIC_RS_EXTRA_PRIMITIVE_OVERESTIMATION_SIZE)) {
+       if (nvk_cmd_buffer_3d_cls(cmd) < MAXWELL_B) {
+-         assert(dyn->rs.conservative_mode == VK_CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT);
++         /* Pre-Maxwell-B: conservative rasterization is emulated with an
++          * injected geometry shader that expands (or shrinks) triangles
++          * in pixel space.  The hardware priv-register path traps in the
++          * GR/FECS engine on GM107, so nothing is emitted here. */
+       } else if (dyn->rs.conservative_mode == VK_CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT) {
+          P_IMMD(p, NVB197, SET_CONSERVATIVE_RASTER, ENABLE_FALSE);
+       } else {
+diff --git a/src/nouveau/vulkan/nvk_cmd_meta.c b/src/nouveau/vulkan/nvk_cmd_meta.c
+index 9f201f6..5289c0c 100644
+--- a/src/nouveau/vulkan/nvk_cmd_meta.c
++++ b/src/nouveau/vulkan/nvk_cmd_meta.c
+@@ -51,6 +51,7 @@ nvk_device_init_meta(struct nvk_device *dev)
+ 
+    dev->meta.use_gs_for_layer = pdev->info.cls_eng3d < MAXWELL_B;
+    dev->vk.emulate_vs_layer_with_gs = pdev->info.cls_eng3d < MAXWELL_B;
++   dev->vk.emulate_conservative_raster_with_gs = pdev->info.cls_eng3d < MAXWELL_B;
+    dev->meta.use_rect_list_pipeline = true;
+    dev->meta.cmd_bind_map_buffer = nvk_cmd_bind_map_buffer;
+    dev->meta.max_bind_map_buffer_size_B = 64 * 1024; /* TODO */
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+index 9550d4c..7fb555e 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -1395,6 +1395,12 @@ try_lower_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
+    case nir_intrinsic_load_view_index:
+       return lower_sysval_to_root_table(b, intrin, draw.view_index, ctx);
+ 
++   case nir_intrinsic_load_viewport_scale:
++      return lower_sysval_to_root_table(b, intrin, draw.viewport_scale, ctx);
++
++   case nir_intrinsic_load_viewport_offset:
++      return lower_sysval_to_root_table(b, intrin, draw.viewport_offset, ctx);
++
+    case nir_intrinsic_load_input_attachment_coord:
+    case nir_intrinsic_load_depth_input_attachment_coord:
+    case nir_intrinsic_load_stencil_input_attachment_coord:
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+index 05abd8a..61a16a5 100644
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -229,7 +229,7 @@ nvk_get_device_extensions(const struct nvk_instance *instance,
+       .EXT_buffer_device_address = true,
+       .EXT_calibrated_timestamps = true,
+       .EXT_conditional_rendering = true,
+-      .EXT_conservative_rasterization = info->cls_eng3d >= MAXWELL_B,
++      .EXT_conservative_rasterization = info->cls_eng3d >= MAXWELL_A,
+       .EXT_color_write_enable = true,
+       .EXT_custom_border_color = true,
+       .EXT_debug_marker = true,
+@@ -1169,12 +1169,22 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+       /* VK_KHR_copy_memory_indirect */
+       .supportedQueues = VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT,
+ 
+-      /* VK_EXT_conservative_rasterization */
+-      .primitiveOverestimationSize = info->cls_eng3d >= VOLTA_A ? 1.0f / 512.0f : 0.0,
++      /* VK_EXT_conservative_rasterization
++       *
++       * Pre-Maxwell-B has no rasterizer support (the priv-register path
++       * traps in the GR/FECS engine on GM107).  It is emulated with an
++       * injected geometry shader that expands (OVERESTIMATE) or shrinks
++       * (UNDERESTIMATE) each triangle by a pixel-space edge offset, so
++       * the guaranteed overestimation is the pixel half-diagonal
++       * (sqrt(2)/2) and points/lines are not supported. */
++      .primitiveOverestimationSize =
++         info->cls_eng3d >= VOLTA_A ? 1.0f / 512.0f :
++         info->cls_eng3d < MAXWELL_B ? 0.70710678f : 0.0f,
+       .maxExtraPrimitiveOverestimationSize = 0.75,
+       .extraPrimitiveOverestimationSizeGranularity = 0.25,
+-      .primitiveUnderestimation = info->cls_eng3d >= VOLTA_A,
+-      .conservativePointAndLineRasterization = true,
++      .primitiveUnderestimation =
++         info->cls_eng3d >= VOLTA_A || info->cls_eng3d < MAXWELL_B,
++      .conservativePointAndLineRasterization = info->cls_eng3d >= MAXWELL_B,
+       .degenerateLinesRasterized = info->cls_eng3d >= VOLTA_A,
+       .degenerateTrianglesRasterized = info->cls_eng3d >= PASCAL_A,
+       .fullyCoveredFragmentShaderInputVariable = false,
+diff --git a/src/vulkan/runtime/vk_device.h b/src/vulkan/runtime/vk_device.h
+index 0aaaf23..d5e1e7b 100644
+--- a/src/vulkan/runtime/vk_device.h
++++ b/src/vulkan/runtime/vk_device.h
+@@ -149,6 +149,11 @@ struct vk_device {
+     * RT_ARRAY_INDEX attribute to the rasterizer (pre-Maxwell-B NVK). */
+    bool emulate_vs_layer_with_gs;
+ 
++   /** Emulate conservative rasterization with an injected geometry
++    * shader (edge expansion/shrink in pixel space).  Set by drivers whose
++    * rasterizer has no conservative support (pre-Maxwell-B NVK). */
++   bool emulate_conservative_raster_with_gs;
++
+    /** Acceleration structure build vtable for common BVH building. */
+    const struct vk_acceleration_structure_build_ops *as_build_ops;
+ 
+diff --git a/src/vulkan/runtime/vk_pipeline.c b/src/vulkan/runtime/vk_pipeline.c
+index 650fcab..b5717ca 100644
+--- a/src/vulkan/runtime/vk_pipeline.c
++++ b/src/vulkan/runtime/vk_pipeline.c
+@@ -2079,16 +2079,34 @@ vk_vs_layer_gs_topology(VkPrimitiveTopology topology, unsigned *vertices_in,
+  * RT_ARRAY_INDEX attribute to the rasterizer, so fragments from a
+  * VS that writes gl_Layer are discarded.  Emulate the VS layer
+  * output with an injected geometry shader that forwards all VS
+- * outputs and writes gl_Layer from the VS's layer varying. */
++ * outputs and writes gl_Layer from the VS's layer varying.
++ *
++ * The same geometry shader also emulates conservative rasterization on
++ * hardware without rasterizer support: each triangle's edges are offset
++ * in pixel space (expanded for OVERESTIMATE, shrunk for UNDERESTIMATE)
++ * using the viewport transform from the root table. */
+ static VkResult
+ vk_graphics_pipeline_emulate_vs_layer(
+    struct vk_device *device,
+    struct vk_graphics_pipeline_compile_info *compile_info,
+    struct vk_pipeline_layout *pipeline_layout,
+    VkPipelineCreateFlags2KHR pipeline_flags,
+-   VkPrimitiveTopology topology)
++   VkPrimitiveTopology topology,
++   VkConservativeRasterizationModeEXT cons_mode,
++   float cons_extra,
++   VkPolygonMode poly_mode)
+ {
+-   if (!device->emulate_vs_layer_with_gs)
++   const bool emulate_layer = device->emulate_vs_layer_with_gs;
++   const bool triangle_topology =
++      topology == VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST ||
++      topology == VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP ||
++      topology == VK_PRIMITIVE_TOPOLOGY_TRIANGLE_FAN;
++   const bool emulate_cons =
++      device->emulate_conservative_raster_with_gs &&
++      cons_mode != VK_CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT &&
++      triangle_topology && poly_mode == VK_POLYGON_MODE_FILL;
++
++   if (!emulate_layer && !emulate_cons)
+       return VK_SUCCESS;
+ 
+    unsigned vertices_in;
+@@ -2136,7 +2154,7 @@ vk_graphics_pipeline_emulate_vs_layer(
+       else if (var->data.location == VARYING_SLOT_VIEWPORT)
+          viewport_var = var;
+    }
+-   if (layer_var == NULL && viewport_var == NULL) {
++   if (!emulate_cons && layer_var == NULL && viewport_var == NULL) {
+       ralloc_free(vs_nir);
+       return VK_SUCCESS;
+    }
+@@ -2214,6 +2232,7 @@ vk_graphics_pipeline_emulate_vs_layer(
+    };
+    struct gs_pair pairs[128];
+    unsigned pair_count = 0;
++   int pos_pair = -1;
+    nir_variable *layer_in = NULL, *viewport_in = NULL;
+    nir_foreach_variable_with_modes(var, vs_clone, nir_var_shader_out) {
+       unsigned idx = 0;
+@@ -2242,6 +2261,8 @@ vk_graphics_pipeline_emulate_vs_layer(
+          layer_in = in_var;
+       else if (outs[idx].orig_data.location == VARYING_SLOT_VIEWPORT)
+          viewport_in = in_var;
++      else if (outs[idx].orig_data.location == VARYING_SLOT_POS)
++         pos_pair = pair_count;
+       pairs[pair_count++] = (struct gs_pair) {
+          .in_var = in_var,
+          .out_var = out_var,
+@@ -2263,12 +2284,92 @@ vk_graphics_pipeline_emulate_vs_layer(
+       viewport_out->data.location = VARYING_SLOT_VIEWPORT;
+    }
+ 
++   /* Conservative rasterization: expand (OVERESTIMATE) or shrink
++    * (UNDERESTIMATE) each triangle by offsetting its edges in pixel
++    * space.  The guaranteed overestimate is the pixel half-diagonal so
++    * every pixel whose square overlaps the primitive is covered. */
++   nir_def *cons_pos[3] = { NULL, NULL, NULL };
++   if (emulate_cons && pos_pair >= 0) {
++      const float pixel_offset =
++         cons_mode == VK_CONSERVATIVE_RASTERIZATION_MODE_OVERESTIMATE_EXT
++            ? 0.70710678f + cons_extra : -0.70710678f;
++      nir_def *scale = nir_trim_vector(b, nir_load_viewport_scale(b), 2);
++      nir_def *offset = nir_trim_vector(b, nir_load_viewport_offset(b), 2);
++      nir_def *p[3], *w[3], *s[3];
++      for (unsigned i = 0; i < 3; i++) {
++         nir_deref_instr *in_deref =
++            nir_build_deref_array_imm(b, nir_build_deref_var(b, pairs[pos_pair].in_var), i);
++         p[i] = nir_load_deref(b, in_deref);
++         w[i] = nir_channel(b, p[i], 3);
++         nir_def *invw = nir_fdiv(b, nir_imm_float(b, 1.0f),
++                                  nir_fmax(b, w[i], nir_imm_float(b, 1e-9f)));
++         nir_def *ndc2 = nir_fmul(b, nir_trim_vector(b, p[i], 2),
++                                  nir_vec2(b, invw, invw));
++         s[i] = nir_fadd(b, nir_fmul(b, ndc2, scale), offset);
++      }
++      nir_def *eps = nir_imm_float(b, 1e-12f);
++      nir_def *n[3], *c[3], *elen[3];
++      for (unsigned i = 0; i < 3; i++) {
++         unsigned j = (i + 1) % 3, k = (i + 2) % 3;
++         nir_def *e = nir_fsub(b, s[j], s[k]);
++         nir_def *n0 = nir_vec2(b, nir_channel(b, e, 1),
++                                nir_fneg(b, nir_channel(b, e, 0)));
++         elen[i] = nir_fsqrt(b, nir_fdot2(b, n0, n0));
++         nir_def *nrm = nir_fdiv(b, n0, nir_fmax(b, elen[i], eps));
++         nir_def *toward = nir_fdot2(b, nrm, nir_fsub(b, s[i], s[j]));
++         n[i] = nir_bcsel(b, nir_flt(b, nir_imm_float(b, 0.0f), toward),
++                          nir_fneg(b, nrm), nrm);
++         c[i] = nir_fadd(b, nir_fdot2(b, n[i], s[j]),
++                         nir_imm_float(b, pixel_offset));
++      }
++      nir_def *s2[3];
++      for (unsigned i = 0; i < 3; i++) {
++         unsigned ea = (i + 1) % 3, eb = (i + 2) % 3;
++         nir_def *na = n[ea], *nb = n[eb];
++         nir_def *ca = c[ea], *cb = c[eb];
++         nir_def *det = nir_fsub(b,
++            nir_fmul(b, nir_channel(b, na, 0), nir_channel(b, nb, 1)),
++            nir_fmul(b, nir_channel(b, na, 1), nir_channel(b, nb, 0)));
++         nir_def *adet = nir_fmax(b, nir_fabs(b, det), eps);
++         nir_def *dets = nir_bcsel(b, nir_flt(b, det, nir_imm_float(b, 0.0f)),
++                                   nir_fneg(b, adet), adet);
++         nir_def *ix = nir_fdiv(b,
++            nir_fsub(b, nir_fmul(b, ca, nir_channel(b, nb, 1)),
++                        nir_fmul(b, cb, nir_channel(b, na, 1))), dets);
++         nir_def *iy = nir_fdiv(b,
++            nir_fsub(b, nir_fmul(b, nir_channel(b, na, 0), cb),
++                        nir_fmul(b, nir_channel(b, nb, 0), ca)), dets);
++         s2[i] = nir_vec2(b, ix, iy);
++      }
++      nir_def *d10 = nir_fsub(b, s[1], s[0]);
++      nir_def *d20 = nir_fsub(b, s[2], s[0]);
++      nir_def *area = nir_fsub(b,
++         nir_fmul(b, nir_channel(b, d10, 0), nir_channel(b, d20, 1)),
++         nir_fmul(b, nir_channel(b, d10, 1), nir_channel(b, d20, 0)));
++      nir_def *valid = nir_flt(b, nir_imm_float(b, 1e-6f), nir_fabs(b, area));
++      for (unsigned i = 0; i < 3; i++) {
++         valid = nir_iand(b, valid,
++            nir_iand(b, nir_flt(b, nir_imm_float(b, 0.0f), w[i]),
++                        nir_flt(b, nir_imm_float(b, 1e-6f), elen[i])));
++      }
++      for (unsigned i = 0; i < 3; i++) {
++         nir_def *ndc2 = nir_fdiv(b, nir_fsub(b, s2[i], offset), scale);
++         nir_def *clip2 = nir_fmul(b, ndc2, nir_vec2(b, w[i], w[i]));
++         nir_def *clip4 = nir_vec4(b, nir_channel(b, clip2, 0),
++                                      nir_channel(b, clip2, 1),
++                                      nir_channel(b, p[i], 2), w[i]);
++         cons_pos[i] = nir_bcsel(b, valid, clip4, p[i]);
++      }
++   }
++
+    for (unsigned v = 0; v < vertices_in; v++) {
+       for (unsigned p = 0; p < pair_count; p++) {
+          nir_deref_instr *in_deref =
+             nir_build_deref_array_imm(b, nir_build_deref_var(b, pairs[p].in_var), v);
+-         nir_store_var(b, pairs[p].out_var, nir_load_deref(b, in_deref),
+-                       pairs[p].write_mask);
++         nir_def *val = nir_load_deref(b, in_deref);
++         if (emulate_cons && (int)p == pos_pair && v < 3 && cons_pos[v] != NULL)
++            val = cons_pos[v];
++         nir_store_var(b, pairs[p].out_var, val, pairs[p].write_mask);
+       }
+       if (layer_in != NULL) {
+          nir_deref_instr *layer_deref =
+@@ -2313,6 +2414,13 @@ vk_graphics_pipeline_emulate_vs_layer(
+       _mesa_blake3_update(&gs_ctx, &vertices_in, sizeof(vertices_in));
+       _mesa_blake3_update(&gs_ctx, &input_primitive, sizeof(input_primitive));
+       _mesa_blake3_update(&gs_ctx, &output_primitive, sizeof(output_primitive));
++      const unsigned char cons_salt = emulate_cons ? 0x2B : 0x00;
++      _mesa_blake3_update(&gs_ctx, &cons_salt, sizeof(cons_salt));
++      if (emulate_cons) {
++         _mesa_blake3_update(&gs_ctx, &cons_mode, sizeof(cons_mode));
++         _mesa_blake3_update(&gs_ctx, &cons_extra, sizeof(cons_extra));
++         _mesa_blake3_update(&gs_ctx, &pos_pair, sizeof(pos_pair));
++      }
+       _mesa_blake3_final(&gs_ctx, gs_key);
+    }
+ 
+@@ -2524,9 +2632,14 @@ vk_create_graphics_pipeline(struct vk_device *device,
+       }
+ 
+       if (!is_library && state_tmp.ia) {
++         const struct vk_rasterization_state *rs =
++            state_tmp.rs != NULL ? state_tmp.rs : &pipeline->linked.dynamic.rs;
+          result = vk_graphics_pipeline_emulate_vs_layer(
+             device, &compile_info, pipeline_layout, pipeline_flags,
+-            (VkPrimitiveTopology)state_tmp.ia->primitive_topology);
++            (VkPrimitiveTopology)state_tmp.ia->primitive_topology,
++            rs->conservative_mode,
++            rs->extra_primitive_overestimation_size,
++            rs->polygon_mode);
+          if (result != VK_SUCCESS)
+             goto fail_stages;
+       }

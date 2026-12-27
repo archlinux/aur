@@ -16,6 +16,19 @@
 # The MME macro ABI is unchanged, so pre-Turing device-generated
 # commands replay is unaffected.
 #
+# Single-draw fast path (2026-12-27 review): for maxDrawCount == 1
+# without an enclosing conditional render, avoid the compute pre-pass
+# and render-enable round-trip.  NVK_MME_SET_DRAW_COUNT copies the
+# 32-bit count into MME scratch from an indirect push segment, then
+# NVK_MME_DRAW[_INDEXED]_IF_COUNTED loads the indirect draw parameters
+# and emits the draw only when the count is non-zero.  The
+# conditional-render case keeps the pre-pass so the compare can AND
+# both enables; maxDrawCount > 1 keeps the flag-slot path.  Verified
+# with the Mesa MME simulator on the Fermi-class macro encoding (count
+# 0 emits no draw methods, non-zero emits exactly one draw, and all
+# parameter words are consumed exactly) and hardware-verified on GM108
+# with vk_draw_indirect_count (including maxDrawCount=1).
+#
 # The hardware render-enable compare tests the 16-byte block at
 # the flag address against the following 16-byte block, so each
 # flag slot is 32 bytes: a flag block followed by an all-zero
@@ -27,9 +40,24 @@
 # Advertise VK_KHR_draw_indirect_count and drawIndirectCount from
 # MAXWELL_A.  No new driver logging.
 #
+#
+# Device-generated commands multi-draw indirect count
+# (folded in): the DRAW_COUNT / DRAW_INDEXED_COUNT
+# preprocess builders emitted the Turing DMA macro ABI,
+# which traps on pre-Turing MME (no DMA read; the macro
+# consumed address words as a huge count ->
+# TOO_FEW_PARAMS).  Expand those tokens on pre-Turing
+# classes through the same compute-prepass flag
+# mechanism, looping to the same per-draw emission as
+# the CPU entrypoints, and ungate
+# deviceGeneratedCommandsMultiDrawIndirectCount for
+# MAXWELL_A.
+#
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 23d814d..8b4d7f6 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.c
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
-@@ -67,6 +67,7 @@
+@@ -67,6 +67,7 @@ nvk_destroy_cmd_buffer(struct vk_command_buffer *vk_cmd_buffer)
     nvk_cmd_pool_free_qmd_list(pool, &cmd->owned_qmd);
     util_dynarray_fini(&cmd->pushes);
     util_dynarray_fini(&cmd->copy_memory_indirect_temps);
@@ -37,7 +65,7 @@
     vk_command_buffer_finish(&cmd->vk);
     vk_free(&pool->vk.alloc, cmd);
  }
-@@ -102,6 +103,7 @@
+@@ -102,6 +103,7 @@ nvk_create_cmd_buffer(struct vk_command_pool *vk_pool,
     list_inithead(&cmd->owned_qmd);
     cmd->pushes = UTIL_DYNARRAY_INIT;
     cmd->copy_memory_indirect_temps = UTIL_DYNARRAY_INIT;
@@ -45,7 +73,7 @@
  
     cmd->prev_subc = ffs(nvk_cmd_buffer_subchannel_mask(cmd)) - 1;
  
-@@ -131,9 +133,12 @@
+@@ -131,9 +133,12 @@ nvk_reset_cmd_buffer(struct vk_command_buffer *vk_cmd_buffer,
     cmd->push_mem_limit = NULL;
     cmd->push = (struct nv_push) {0};
     cmd->cond_render_mem = NULL;
@@ -58,9 +86,11 @@
  
     memset(&cmd->state, 0, sizeof(cmd->state));
  }
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index 226964c..e139905 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.h
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
-@@ -296,8 +296,12 @@
+@@ -291,8 +291,12 @@ struct nvk_cmd_buffer {
     uint32_t upload_offset;
  
     struct nvk_cmd_mem *cond_render_mem;
@@ -73,7 +103,7 @@
  
     struct nvk_cmd_mem *push_mem;
     uint32_t *push_mem_limit;
-@@ -499,6 +503,15 @@
+@@ -494,6 +498,15 @@ void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
                                    struct nvk_fermi_su_cache_slot *su_cache,
                                    uint8_t subc);
  
@@ -89,9 +119,162 @@
  void nvk_cmd_dispatch_shader(struct nvk_cmd_buffer *cmd,
                               struct nvk_shader *shader,
                               const void *push_data, size_t push_size,
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index 0530cb4..f96974b 100644
 --- a/src/nouveau/vulkan/nvk_cmd_draw.c
 +++ b/src/nouveau/vulkan/nvk_cmd_draw.c
-@@ -5508,14 +5508,98 @@
+@@ -4931,15 +4931,13 @@ nvk_mme_build_draw_loop(struct mme_builder *b,
+ }
+ 
+ static void
+-nvk_mme_build_draw(struct mme_builder *b,
+-                   struct mme_value draw_index)
++nvk_mme_build_draw_values(struct mme_builder *b,
++                          struct mme_value vertex_count,
++                          struct mme_value instance_count,
++                          struct mme_value first_vertex,
++                          struct mme_value first_instance,
++                          struct mme_value draw_index)
+ {
+-   /* These are in VkDrawIndirectCommand order */
+-   struct mme_value vertex_count = mme_load(b);
+-   struct mme_value instance_count = mme_load(b);
+-   struct mme_value first_vertex = mme_load(b);
+-   struct mme_value first_instance = mme_load(b);
+-
+    struct mme_draw_params params = {
+       .first_vertex = first_vertex,
+       .first_instance = first_instance,
+@@ -4989,6 +4987,20 @@ nvk_mme_build_draw(struct mme_builder *b,
+       nvk_mme_unspill(b, DRAW_IDX, draw_index);
+ }
+ 
++static void
++nvk_mme_build_draw(struct mme_builder *b,
++                   struct mme_value draw_index)
++{
++   /* These are in VkDrawIndirectCommand order */
++   struct mme_value vertex_count = mme_load(b);
++   struct mme_value instance_count = mme_load(b);
++   struct mme_value first_vertex = mme_load(b);
++   struct mme_value first_instance = mme_load(b);
++
++   nvk_mme_build_draw_values(b, vertex_count, instance_count,
++                             first_vertex, first_instance, draw_index);
++}
++
+ void
+ nvk_mme_draw(struct mme_builder *b)
+ {
+@@ -5105,16 +5117,14 @@ nvk_mme_build_draw_indexed_loop(struct mme_builder *b,
+ }
+ 
+ static void
+-nvk_mme_build_draw_indexed(struct mme_builder *b,
+-                           struct mme_value draw_index)
++nvk_mme_build_draw_indexed_values(struct mme_builder *b,
++                                  struct mme_value index_count,
++                                  struct mme_value instance_count,
++                                  struct mme_value first_index,
++                                  struct mme_value vertex_offset,
++                                  struct mme_value first_instance,
++                                  struct mme_value draw_index)
+ {
+-   /* These are in VkDrawIndexedIndirectCommand order */
+-   struct mme_value index_count = mme_load(b);
+-   struct mme_value instance_count = mme_load(b);
+-   struct mme_value first_index = mme_load(b);
+-   struct mme_value vertex_offset = mme_load(b);
+-   struct mme_value first_instance = mme_load(b);
+-
+    struct mme_draw_params params = {
+       .base_vertex = vertex_offset,
+       .first_vertex = vertex_offset,
+@@ -5166,6 +5176,22 @@ nvk_mme_build_draw_indexed(struct mme_builder *b,
+       nvk_mme_unspill(b, DRAW_IDX, draw_index);
+ }
+ 
++static void
++nvk_mme_build_draw_indexed(struct mme_builder *b,
++                           struct mme_value draw_index)
++{
++   /* These are in VkDrawIndexedIndirectCommand order */
++   struct mme_value index_count = mme_load(b);
++   struct mme_value instance_count = mme_load(b);
++   struct mme_value first_index = mme_load(b);
++   struct mme_value vertex_offset = mme_load(b);
++   struct mme_value first_instance = mme_load(b);
++
++   nvk_mme_build_draw_indexed_values(b, index_count, instance_count,
++                                     first_index, vertex_offset,
++                                     first_instance, draw_index);
++}
++
+ void
+ nvk_mme_draw_indexed(struct mme_builder *b)
+ {
+@@ -5173,6 +5199,60 @@ nvk_mme_draw_indexed(struct mme_builder *b)
+    nvk_mme_build_draw_indexed(b, draw_index);
+ }
+ 
++/* Pre-Turing single-draw drawIndirectCount fast path: the count is
++ * loaded into MME scratch by one macro call, then a second macro call
++ * consumes the indirect draw parameters and emits the draw only when
++ * the count is non-zero.  This avoids the compute count-normalization
++ * pre-pass and its compute-to-3D sync for maxDrawCount == 1. */
++void
++nvk_mme_set_draw_count(struct mme_builder *b)
++{
++   if (b->devinfo->cls_eng3d >= TURING_A)
++      return;
++
++   nvk_mme_load_to_scratch(b, DRAW_COUNT);
++}
++
++void
++nvk_mme_draw_if_counted(struct mme_builder *b)
++{
++   if (b->devinfo->cls_eng3d >= TURING_A)
++      return;
++
++   struct mme_value count = nvk_mme_load_scratch(b, DRAW_COUNT);
++   struct mme_value vertex_count = mme_load(b);
++   struct mme_value instance_count = mme_load(b);
++   struct mme_value first_vertex = mme_load(b);
++   struct mme_value first_instance = mme_load(b);
++
++   mme_if(b, ine, count, mme_zero()) {
++      mme_free_reg(b, count);
++      nvk_mme_build_draw_values(b, vertex_count, instance_count,
++                                first_vertex, first_instance, mme_zero());
++   }
++}
++
++void
++nvk_mme_draw_indexed_if_counted(struct mme_builder *b)
++{
++   if (b->devinfo->cls_eng3d >= TURING_A)
++      return;
++
++   struct mme_value count = nvk_mme_load_scratch(b, DRAW_COUNT);
++   struct mme_value index_count = mme_load(b);
++   struct mme_value instance_count = mme_load(b);
++   struct mme_value first_index = mme_load(b);
++   struct mme_value vertex_offset = mme_load(b);
++   struct mme_value first_instance = mme_load(b);
++
++   mme_if(b, ine, count, mme_zero()) {
++      mme_free_reg(b, count);
++      nvk_mme_build_draw_indexed_values(b, index_count, instance_count,
++                                        first_index, vertex_offset,
++                                        first_instance, mme_zero());
++   }
++}
++
+ VKAPI_ATTR void VKAPI_CALL
+ nvk_CmdDrawIndexed(VkCommandBuffer commandBuffer,
+                    uint32_t indexCount,
+@@ -5481,14 +5561,117 @@ nvk_mme_draw_indirect_count(struct mme_builder *b)
     }
  }
  
@@ -121,6 +304,25 @@
 +      assert(stride >= cmd_size);
 +   } else {
 +      stride = cmd_size;
++   }
++
++   const bool use_cond = cmd->cond_render_active && cmd->cond_render_mem != NULL;
++   if (pInfo->maxDrawCount == 1 && !use_cond) {
++      /* Single-draw fast path: load the count into MME scratch, then
++       * conditionally issue the draw directly on 3D without a compute
++       * pre-pass or SET_GLOBAL_RENDER_ENABLE round-trip. */
++      struct nv_push *p = nvk_cmd_buffer_push(cmd, 1);
++      P_1INC(p, NV9097, CALL_MME_MACRO(NVK_MME_SET_DRAW_COUNT));
++      nv_push_update_count(p, 1);
++      nvk_cmd_buffer_push_indirect(cmd, pInfo->countAddressRange.address, 4);
++
++      p = nvk_cmd_buffer_push(cmd, 1);
++      P_1INC(p, NV9097, CALL_MME_MACRO(indexed
++                                         ? NVK_MME_DRAW_INDEXED_IF_COUNTED
++                                         : NVK_MME_DRAW_IF_COUNTED));
++      nv_push_update_count(p, cmd_size / 4);
++      nvk_cmd_buffer_push_indirect(cmd, pInfo->addressRange.address, cmd_size);
++      return VK_SUCCESS;
 +   }
 +
 +   VkResult result = nvk_cmd_write_draw_indirect_count_flags(cmd, pInfo);
@@ -192,7 +394,7 @@
  
     nvk_cmd_flush_gfx_state(cmd);
  
-@@ -5569,8 +5653,13 @@
+@@ -5542,8 +5725,13 @@ nvk_CmdDrawIndexedIndirectCount2KHR(VkCommandBuffer commandBuffer,
  {
     VK_FROM_HANDLE(nvk_cmd_buffer, cmd, commandBuffer);
  
@@ -208,7 +410,7 @@
  
     nvk_cmd_flush_gfx_state(cmd);
  
-@@ -6172,6 +6261,9 @@
+@@ -6145,6 +6333,9 @@ nvk_cmd_begin_cond_render_copy_engine(struct nvk_cmd_buffer *cmd,
        P_NV90C0_SET_GLOBAL_RENDER_ENABLE_B(p, tmp_addr & 0xfffffff0);
        P_NV90C0_SET_GLOBAL_RENDER_ENABLE_C(p, inverted ? MODE_RENDER_IF_EQUAL : MODE_RENDER_IF_NOT_EQUAL);
     }
@@ -218,7 +420,7 @@
  }
  
  void
-@@ -6250,6 +6342,9 @@
+@@ -6223,6 +6414,9 @@ nvk_CmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer)
  {
     VK_FROM_HANDLE(nvk_cmd_buffer, cmd, commandBuffer);
  
@@ -228,9 +430,115 @@
     struct nv_push *p = nvk_cmd_buffer_push(cmd, 4);
     if (nvk_cmd_buffer_last_subchannel(cmd) == SUBC_NV9097) {
        /* The GLOBAL variant sets render enable across both 3d and compute */
+diff --git a/src/nouveau/vulkan/nvk_cmd_indirect.c b/src/nouveau/vulkan/nvk_cmd_indirect.c
+index 5f9ca03..3f2ab78 100644
 --- a/src/nouveau/vulkan/nvk_cmd_indirect.c
 +++ b/src/nouveau/vulkan/nvk_cmd_indirect.c
-@@ -1303,6 +1303,205 @@
+@@ -664,9 +664,72 @@ build_draw_indexed(nir_builder *b, struct nvk_nir_push *p, nir_def *token_addr)
+    nvk_nir_push_dw(b, p, first_instance);
+ }
+ 
++/* Pre-Turing DRAW_COUNT(_INDEXED) expansion cap.  The Turing MME
++ * loops read the count buffer and draw structs with DMA reads and
++ * emit one macro call per sequence, but pre-Turing MME has no DMA
++ * read: the macro consumes draw structs from the push fifo.  The
++ * preprocess shader therefore expands the token into one
++ * NVK_MME_DRAW[_INDEXED] call per draw (copying each struct from
++ * the draw buffer), bounded by this cap; draws beyond the cap are
++ * dropped.  The cap also bounds the per-sequence preprocess stream
++ * size, which is computed at layout creation time. */
++#define NVK_DGC_PRE_TURING_MAX_DRAW_COUNT 1024
++
++static void
++build_draw_count_pre_turing(nir_builder *b, struct nvk_nir_push *p,
++                            nir_def *token_addr, bool indexed)
++{
++   nir_def *addr_lo = load_global_dw(b, token_addr, 0);
++   nir_def *addr_hi = load_global_dw(b, token_addr, 1);
++   nir_def *stride  = load_global_dw(b, token_addr, 2);
++   nir_def *count   = load_global_dw(b, token_addr, 3);
++
++   nir_variable *draw_addr_var =
++      nir_local_variable_create(b->impl, glsl_uint64_t_type(), "dgc_draw_addr");
++   nir_store_var(b, draw_addr_var,
++                 nir_iadd(b, nir_u2u64(b, addr_lo),
++                          nir_imul_imm(b, nir_u2u64(b, addr_hi), 1ull << 32)),
++                 0x1);
++   nir_variable *i_var =
++      nir_local_variable_create(b->impl, glsl_uint_type(), "dgc_draw_idx");
++   nir_store_var(b, i_var, nir_imm_int(b, 0), 0x1);
++
++   nir_push_loop(b);
++   {
++      nir_def *i = nir_load_var(b, i_var);
++      nir_break_if(b, nir_uge(b, i, count));
++      nir_break_if(b, nir_uge_imm(b, i, NVK_DGC_PRE_TURING_MAX_DRAW_COUNT));
++
++      nir_def *draw_addr = nir_load_var(b, draw_addr_var);
++      if (!indexed) {
++         nvk_nir_P_1INC(b, p, NV9097, CALL_MME_MACRO(NVK_MME_DRAW), 5);
++         nvk_nir_push_dw(b, p, i); /* draw_index */
++         for (uint32_t w = 0; w < 4; w++)
++            nvk_nir_push_dw(b, p, load_global_dw(b, draw_addr, w));
++      } else {
++         nvk_nir_P_1INC(b, p, NV9097, CALL_MME_MACRO(NVK_MME_DRAW_INDEXED), 6);
++         nvk_nir_push_dw(b, p, i); /* draw_index */
++         for (uint32_t w = 0; w < 5; w++)
++            nvk_nir_push_dw(b, p, load_global_dw(b, draw_addr, w));
++      }
++
++      nir_iadd_to_var(b, draw_addr_var, nir_u2u64(b, stride));
++      nir_iadd_to_var_imm(b, i_var, 1);
++   }
++   nir_pop_loop(b, NULL);
++
++   p->max_dw_count += NVK_DGC_PRE_TURING_MAX_DRAW_COUNT * (indexed ? 7 : 6);
++}
++
+ static void
+-build_draw_count(nir_builder *b, struct nvk_nir_push *p, nir_def *token_addr)
++build_draw_count(nir_builder *b, struct nvk_nir_push *p, nir_def *token_addr,
++                 const struct nvk_physical_device *pdev)
+ {
++   if (pdev->info.cls_eng3d < TURING_A) {
++      build_draw_count_pre_turing(b, p, token_addr, false);
++      return;
++   }
++
+    nir_def *addr_lo = load_global_dw(b, token_addr, 0);
+    nir_def *addr_hi = load_global_dw(b, token_addr, 1);
+    nir_def *stride  = load_global_dw(b, token_addr, 2);
+@@ -682,8 +745,14 @@ build_draw_count(nir_builder *b, struct nvk_nir_push *p, nir_def *token_addr)
+ 
+ static void
+ build_draw_indexed_count(nir_builder *b, struct nvk_nir_push *p,
+-                         nir_def *token_addr)
++                         nir_def *token_addr,
++                         const struct nvk_physical_device *pdev)
+ {
++   if (pdev->info.cls_eng3d < TURING_A) {
++      build_draw_count_pre_turing(b, p, token_addr, true);
++      return;
++   }
++
+    nir_def *addr_lo = load_global_dw(b, token_addr, 0);
+    nir_def *addr_hi = load_global_dw(b, token_addr, 1);
+    nir_def *stride  = load_global_dw(b, token_addr, 2);
+@@ -771,11 +840,11 @@ build_process_gfx_cmd_seq(nir_builder *b, struct nvk_nir_push *p,
+          break;
+ 
+       case VK_INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_INDEXED_COUNT_EXT:
+-         build_draw_indexed_count(b, p, token_addr);
++         build_draw_indexed_count(b, p, token_addr, pdev);
+          break;
+ 
+       case VK_INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_COUNT_EXT:
+-         build_draw_count(b, p, token_addr);
++         build_draw_count(b, p, token_addr, pdev);
+          break;
+ 
+       case VK_INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_EXT:
+@@ -1303,6 +1372,205 @@ get_copy_indirect_shader(struct nvk_device *dev,
     return VK_SUCCESS;
  }
  
@@ -436,9 +744,11 @@
  VKAPI_ATTR void VKAPI_CALL
  nvk_CmdCopyMemoryIndirectKHR(VkCommandBuffer commandBuffer,
                               const VkCopyMemoryIndirectInfoKHR* info)
+diff --git a/src/nouveau/vulkan/nvk_device.c b/src/nouveau/vulkan/nvk_device.c
+index 417ceef..1c5676b 100644
 --- a/src/nouveau/vulkan/nvk_device.c
 +++ b/src/nouveau/vulkan/nvk_device.c
-@@ -456,6 +456,9 @@
+@@ -456,6 +456,9 @@ nvk_DestroyDevice(VkDevice _device, const VkAllocationCallbacks *pAllocator)
     if (dev->copy_indirect)
        vk_shader_destroy(&dev->vk, &dev->copy_indirect->vk, &dev->vk.alloc);
  
@@ -448,9 +758,11 @@
     if (dev->nvkmd)
        nvk_device_finish_meta(dev);
  
+diff --git a/src/nouveau/vulkan/nvk_device.h b/src/nouveau/vulkan/nvk_device.h
+index ea15ac9..5bbffb3 100644
 --- a/src/nouveau/vulkan/nvk_device.h
 +++ b/src/nouveau/vulkan/nvk_device.h
-@@ -68,6 +68,7 @@
+@@ -68,6 +68,7 @@ struct nvk_device {
  
     struct nvk_shader *copy_queries;
     struct nvk_shader *copy_indirect;
@@ -458,9 +770,49 @@
  };
  
  VK_DEFINE_HANDLE_CASTS(nvk_device, vk.base, VkDevice, VK_OBJECT_TYPE_DEVICE)
+diff --git a/src/nouveau/vulkan/nvk_mme.c b/src/nouveau/vulkan/nvk_mme.c
+index e93729d..3c66708 100644
+--- a/src/nouveau/vulkan/nvk_mme.c
++++ b/src/nouveau/vulkan/nvk_mme.c
+@@ -37,6 +37,9 @@ static const nvk_mme_builder_func mme_builders[NVK_MME_COUNT] = {
+    [NVK_MME_SET_VIEWPORT_MIN_MAX_Z]        = nvk_mme_set_viewport_min_max_z,
+    [NVK_MME_SET_Z_CLAMP]                   = nvk_mme_set_z_clamp,
+    [NVK_MME_SET_STATISTICS_COUNTERS]       = nvk_mme_set_statistics_counters,
++   [NVK_MME_SET_DRAW_COUNT]                = nvk_mme_set_draw_count,
++   [NVK_MME_DRAW_IF_COUNTED]               = nvk_mme_draw_if_counted,
++   [NVK_MME_DRAW_INDEXED_IF_COUNTED]       = nvk_mme_draw_indexed_if_counted,
+    [NVK_MME_DRAW_MESH]                     = nvk_mme_draw_mesh,
+    [NVK_MME_DRAW_MESH_INDIRECT]            = nvk_mme_draw_mesh_indirect,
+    [NVK_MME_DRAW_MESH_INDIRECT_COUNT]      = nvk_mme_draw_mesh_indirect_count,
+diff --git a/src/nouveau/vulkan/nvk_mme.h b/src/nouveau/vulkan/nvk_mme.h
+index 99fb9c0..0670309 100644
+--- a/src/nouveau/vulkan/nvk_mme.h
++++ b/src/nouveau/vulkan/nvk_mme.h
+@@ -41,6 +41,9 @@ enum nvk_mme {
+    NVK_MME_SET_VIEWPORT_MIN_MAX_Z,
+    NVK_MME_SET_Z_CLAMP,
+    NVK_MME_SET_STATISTICS_COUNTERS,
++   NVK_MME_SET_DRAW_COUNT,
++   NVK_MME_DRAW_IF_COUNTED,
++   NVK_MME_DRAW_INDEXED_IF_COUNTED,
+    NVK_MME_DRAW_MESH,
+    NVK_MME_DRAW_MESH_INDIRECT,
+    NVK_MME_DRAW_MESH_INDIRECT_COUNT,
+@@ -242,6 +245,9 @@ void nvk_mme_set_shading_rate_control(struct mme_builder *b);
+ void nvk_mme_set_anti_alias(struct mme_builder *b);
+ void nvk_mme_draw(struct mme_builder *b);
+ void nvk_mme_draw_indexed(struct mme_builder *b);
++void nvk_mme_set_draw_count(struct mme_builder *b);
++void nvk_mme_draw_if_counted(struct mme_builder *b);
++void nvk_mme_draw_indexed_if_counted(struct mme_builder *b);
+ void nvk_mme_draw_indirect(struct mme_builder *b);
+ void nvk_mme_draw_indexed_indirect(struct mme_builder *b);
+ void nvk_mme_draw_indirect_count(struct mme_builder *b);
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+index 8e2ab4e..a1ca5b6 100644
 --- a/src/nouveau/vulkan/nvk_physical_device.c
 +++ b/src/nouveau/vulkan/nvk_physical_device.c
-@@ -132,7 +132,7 @@
+@@ -132,7 +132,7 @@ nvk_get_device_extensions(const struct nvk_instance *instance,
        .KHR_descriptor_update_template = true,
        .KHR_device_address_commands = true,
        .KHR_device_group = true,
@@ -469,7 +821,7 @@
        .KHR_driver_properties = true,
        .KHR_dynamic_rendering = true,
        .KHR_dynamic_rendering_local_read = true,
-@@ -416,7 +416,7 @@
+@@ -416,7 +416,7 @@ nvk_get_device_features(const struct nv_device_info *info,
  
        /* Vulkan 1.2 */
        .samplerMirrorClampToEdge = true,
@@ -478,3 +830,12 @@
        .storageBuffer8BitAccess = true,
        .uniformAndStorageBuffer8BitAccess = true,
        .storagePushConstant8 = true,
+@@ -1234,7 +1234,7 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+       .supportedIndirectCommandsShaderStagesPipelineBinding = supported_shader_stages,
+       .supportedIndirectCommandsShaderStagesShaderBinding = supported_shader_stages,
+       .deviceGeneratedCommandsTransformFeedback = true,
+-      .deviceGeneratedCommandsMultiDrawIndirectCount = info->cls_eng3d >= TURING_A,
++      .deviceGeneratedCommandsMultiDrawIndirectCount = info->cls_eng3d >= MAXWELL_A,
+ 
+       /* VK_EXT_extended_dynamic_state3 */
+       .dynamicPrimitiveTopologyUnrestricted = true,

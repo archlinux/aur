@@ -1,0 +1,41 @@
+# nak: run the newer NAK passes only where they were tested.
+#
+# opt_copy_cse, opt_mov_prop, opt_jump_thread and opt_crs have only run on
+# Maxwell 1 hardware; Fermi and Kepler keep the pipeline they were tested
+# with until then.  Everything else is unchanged.  Y-vs-Z head-to-head over
+# vk-stress64, vk-dense, vk-loop and vk-gr-stress64: identical hashes, medians
+# within run-to-run noise.
+diff --git a/src/nouveau/compiler/nak/api.rs b/src/nouveau/compiler/nak/api.rs
+index b0e1e33..5b15b70 100644
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -549,18 +549,26 @@ fn nak_compile_shader_internal(
+     pass!(s, opt_dce);
+     pass!(s, opt_out);
+     pass!(s, legalize);
+-    pass!(s, opt_copy_cse);
++    // The three passes below have only run on Maxwell 1 hardware; Fermi and
++    // Kepler keep the pipeline they were tested with until then.
++    if nak.sm >= 50 {
++        pass!(s, opt_copy_cse);
++    }
+     pass!(s, opt_dce);
+     pass!(s, opt_instr_sched_prepass);
+     pass!(s, assign_regs);
+     pass!(s, lower_par_copies);
+     pass!(s, lower_copy_swap);
+-    pass!(s, opt_mov_prop);
++    if nak.sm >= 50 {
++        pass!(s, opt_mov_prop);
++    }
+     if nak.sm >= 70 {
+         pass!(s, opt_jump_thread);
+-    } else {
++    } else if nak.sm >= 50 {
+         pass!(s, opt_jump_thread);
+         pass!(s, opt_crs);
++    } else {
++        pass!(s, opt_crs);
+     }
+ 
+     s.remove_annotations();
