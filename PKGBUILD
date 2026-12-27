@@ -3,7 +3,7 @@
 _pkgname=pi
 pkgname=pi-coding-agent
 pkgver=1.12.0
-pkgrel=1
+pkgrel=2
 pkgdesc="AI coding agent for the terminal — minimal, extensible and optimized for tool use"
 arch=('x86_64' 'aarch64')
 url="https://github.com/earendil-works/pi"
@@ -18,6 +18,7 @@ optdepends=(
 )
 options=('!strip' '!debug')
 conflicts=('pi')
+provides=('pi')
 
 source=("${url}/releases/download/v${pkgver}/pi-${pkgver}-source.tar.gz")
 sha256sums=('fd11c78280adc9c2c06e4c013e7639c598d4cc8e9a260c25160c294e7b64689d')
