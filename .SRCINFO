@@ -1,0 +1,31 @@
+pkgbase = pi-roam-bin
+	pkgdesc = Pi agent workspace and web server (official stable binaries)
+	pkgver = 1.12.0.r202612251826
+	pkgrel = 1
+	url = https://pi.dev/roam
+	arch = x86_64
+	license = MIT
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	depends = glibc
+	depends = gcc-libs
+	depends = coreutils
+	optdepends = npm: npm plugins
+	optdepends = git: Git plugins
+	optdepends = openssh: remote machines
+	provides = pi-roam=1.12.0
+	conflicts = pi-roam
+	noextract = pi-roam-202612251826.tar.gz
+	noextract = node-v26.15.1-esbuild-0.28.2-linux-x64-atomic-5d56a4356945d72d0279f4c3.tar.gz
+	noextract = pi-env-1.12.0-build.202612251826-linux-x64.tar.gz
+	options = !strip
+	options = !debug
+	source = https://dl.earendil.com/pi-roam/stable/files/pi-roam-202612251826.tar.gz
+	source = https://dl.earendil.com/pi-roam/stable/files/node-v26.15.1-esbuild-0.28.2-linux-x64-atomic-5d56a4356945d72d0279f4c3.tar.gz
+	source = https://dl.earendil.com/pi-roam/stable/files/pi-env-1.12.0-build.202612251826-linux-x64.tar.gz
+	source = LICENSE
+	sha256sums = b69a0d18d857765331dd8b400cf1a202bb94a198bf40f7af49f1339801846d09
+	sha256sums = 5d56a4356945d72d0279f4c3639103a393dd7d19750bddb0033239e29a54c8bf
+	sha256sums = 5090ed977ab3f19048a67545edac188b574af3f74d3e2d03eee02c1e45fa971d
+	sha256sums = 4780a6e9d4b2213784027092b8f305d49059728495fab1ddb93f3c6fb8b283c7
+
+pkgname = pi-roam-bin
