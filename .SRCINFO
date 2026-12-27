@@ -1,6 +1,6 @@
 pkgbase = jas-git
 	pkgdesc = JAS — Jackson's App Sensei: self-hosted iOS IPA signing + install server (Leptos fullstack)
-	pkgver = 0.1.0.r17.gb8613f1
+	pkgver = 0.1.0.r23.g04c941e
 	pkgrel = 1
 	url = https://github.com/jkcoxson/jas
 	install = jas.install

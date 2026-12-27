@@ -1,6 +1,6 @@
 # Maintainer: alexytomi <alexytomi101@gmail.com>
 pkgname=jas-git
-pkgver=0.1.0.r17.gb8613f1
+pkgver=0.1.0.r23.g04c941e
 pkgrel=1
 pkgdesc="JAS — Jackson's App Sensei: self-hosted iOS IPA signing + install server (Leptos fullstack)"
 arch=('x86_64')
@@ -53,7 +53,7 @@ prepare() {
 
 build() {
   cd "$srcdir/jas" || exit
-  rustup run stable cargo leptos build --release
+  rustup run stable cargo-leptos build --release
 }
 
 package() {
