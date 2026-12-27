@@ -2,13 +2,13 @@
 
 pkgname=deepcode-cli
 pkgver=0.7.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal AI coding assistant optimized for the deepseek-v4 model (deep thinking, agent skills, MCP)"
 # 0.4.0 keeps sharp external to the JS bundle; its native addon is platform-specific.
 arch=('x86_64' 'aarch64')
 url="https://github.com/lessweb/deepcode-cli"
 license=('MIT')
-depends=('nodejs>=22' 'glibc' 'gcc-libs')
+depends=('nodejs>=22' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('npm')
 provides=('deepcode')
 conflicts=('deepcode-cli-bin')

@@ -1,7 +1,7 @@
 pkgbase = deepcode-cli
 	pkgdesc = Terminal AI coding assistant optimized for the deepseek-v4 model (deep thinking, agent skills, MCP)
 	pkgver = 0.7.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lessweb/deepcode-cli
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,8 @@ pkgbase = deepcode-cli
 	makedepends = npm
 	depends = nodejs>=22
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	provides = deepcode
 	conflicts = deepcode-cli-bin
 	options = !strip
