@@ -1,0 +1,25 @@
+pkgbase = ame-smooth-git
+	pkgdesc = Reduce audio dropouts by tuning a running PipeWire (realtime priority, minimum quantum)
+	pkgver = r1.fb0ca32
+	pkgrel = 1
+	url = https://github.com/TatsuyaM2667/ame-smooth
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = pkgconf
+	depends = glibc
+	depends = pipewire
+	depends = rtkit
+	depends = dbus
+	provides = ame-smooth
+	conflicts = ame-smooth
+	conflicts = ame-shell
+	source = ame-smooth::git+https://github.com/TatsuyaM2667/ame-smooth.git
+	sha256sums = SKIP
+	source_x86_64 = https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz
+	sha256sums_x86_64 = d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea
+	source_aarch64 = https://ziglang.org/download/0.13.0/zig-linux-aarch64-0.13.0.tar.xz
+	sha256sums_aarch64 = 041ac42323837eb5624068acd8b00cd5777dac4cf91179e8dad7a7e90dd0c556
+
+pkgname = ame-smooth-git
