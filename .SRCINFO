@@ -1,7 +1,7 @@
 pkgbase = libfprint-goodix-5125
 	pkgdesc = libfprint with the Goodix USB 27c6:5125 driver (Huawei MateBook / Honor MagicBook, firmware APP12508/APP12509)
 	pkgver = 1.94.100.r4bc1f30
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sorguido/goodix-27c6-5125
 	install = libfprint-goodix-5125.install
 	arch = x86_64
@@ -30,9 +30,13 @@ pkgbase = libfprint-goodix-5125
 	source = pr-62-enrollment-lifecycle.patch
 	source = pr-61-fresh-preprocessor.patch
 	source = goodix-5125-release-recovery.patch
+	source = 99-goodix-fprint-reset
+	source = kde-pam
 	sha256sums = SKIP
 	sha256sums = d678d785e598afdffdc81c796ca3a8f06a64a6de2490c70b233851b255118861
 	sha256sums = 0e57ed9a463b70abc274849957f4c4a01b395ce7eb16416b670adee944f78898
 	sha256sums = a0518b77d41ec321507c74aad1bdd9ee498140503c0001efeaf64eb87d46fca3
+	sha256sums = d33435f177b3ac317fc06676f2dd5c40e8a2de8702f41f0b415146e8e8a9d401
+	sha256sums = 14cc5fe2425f38546854a09b13809bbae6eff197107612f52e5cabae305bcf96
 
 pkgname = libfprint-goodix-5125

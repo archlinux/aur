@@ -1,0 +1,20 @@
+#!/bin/sh
+# Reset Goodix USB 27c6:5125 after resume: if suspend hit an active Identify,
+# touch interrupts stop arriving until the USB endpoints are re-enumerated.
+[ "$1" = "post" ] || exit 0
+
+pkill -TERM -x fprintd 2>/dev/null || true
+sleep 1
+
+for d in /sys/bus/usb/devices/*; do
+    [ -f "$d/idVendor" ] || continue
+    [ "$(cat "$d/idVendor" 2>/dev/null)" = "27c6" ] || continue
+    [ "$(cat "$d/idProduct" 2>/dev/null)" = "5125" ] || continue
+    [ -e "$d/driver" ] || continue
+    name=${d##*/}
+    echo "$name" > /sys/bus/usb/drivers/usb/unbind 2>/dev/null || true
+    echo "$name" > /sys/bus/usb/drivers/usb/bind 2>/dev/null || true
+done
+
+sleep 2
+exit 0

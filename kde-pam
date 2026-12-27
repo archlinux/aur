@@ -1,0 +1,20 @@
+#%PAM-1.0
+# Password-only auth for kscreenlocker: fingerprint is handled by the separate
+# non-interactive service /usr/lib/pam.d/kde-fingerprint, so pam_fprintd must not
+# also run here and claim the reader a second time.
+
+auth       required                    pam_shells.so
+auth       requisite                   pam_nologin.so
+auth       requisite                   pam_faillock.so      preauth
+-auth      [success=2 default=ignore]  pam_systemd_home.so
+auth       [success=1 default=bad]     pam_unix.so          try_first_pass nullok
+auth       [default=die]               pam_faillock.so      authfail
+auth       optional                    pam_permit.so
+auth       required                    pam_env.so
+auth       required                    pam_faillock.so      authsucc
+
+account    include                     system-local-login
+
+password   include                     system-local-login
+
+session    include                     system-local-login

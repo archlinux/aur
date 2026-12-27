@@ -9,9 +9,12 @@ post_install() {
   if [ ! -d "$_state" ]; then
     install -d -m 0700 -o root -g root "$_state"
   fi
-  echo ":: Goodix 27c6:5125 driver installed."
-  echo "   Restart fprintd, then enroll:  sudo systemctl restart fprintd && fprintd-enroll"
-  echo "   Or in KDE System Settings -> Users -> Fingerprints."
+  echo ":: Goodix 27c6:5125 driver installed (replaces system libfprint; 27c6:5125 only)."
+  echo ":: Resume USB reset hook installed: /usr/lib/systemd/system-sleep/99-goodix-fprint-reset"
+  echo ":: PAM is not modified automatically. Keep password login enabled."
+  echo "::   For Plasma lock screen PAM template (password-only kde stack), see:"
+  echo "::   /usr/share/libfprint-goodix-5125/kde-pam (do not overwrite an existing custom /etc/pam.d/kde)"
+  echo ":: After PAM changes restart fprintd: sudo systemctl restart fprintd && fprintd-enroll"
 }
 
 post_upgrade() {
