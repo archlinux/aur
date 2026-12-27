@@ -2,7 +2,7 @@
 
 pkgname=onorca-bin
 pkgver=1.4.323
-pkgrel=1
+pkgrel=2
 pkgdesc="Orca - next-gen IDE for working with a fleet of parallel coding agents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/stablyai/orca"
@@ -17,7 +17,7 @@ depends=(
     'cairo'
     'dbus'
     'expat'
-    'gcc-libs'
+    'libgcc' 'libstdc++'
     'glib2'
     'glibc'
     'gtk3'
