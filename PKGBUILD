@@ -1,14 +1,20 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
+# This file is contrib/aur/usql/PKGBUILD of xo/usql. The workflow aur.yml
+# publishes it, so do not change it in the AUR.
+
 pkgname=usql
 pkgver=0.22.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
-url="https://github.com/xo/usql"
+url="https://usql.app"
+_repo="https://github.com/xo/usql"
 license=('MIT')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('go')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+optdepends=('unixodbc: open databases through ODBC')
+source=("$pkgname-$pkgver.tar.gz::$_repo/archive/v$pkgver.tar.gz")
 sha256sums=('8cf1289f427268031e41a5c8ba6a3d843b0a26fc8f6da346f59e9531323c2a83')
 
 build() {
@@ -19,10 +25,8 @@ build() {
     export CGO_CXXFLAGS="${CXXFLAGS}"
     export CGO_LDFLAGS="${LDFLAGS}"
 
-    TAGS="most sqlite_app_armor sqlite_fts5 sqlite_introspect sqlite_json1 sqlite_math_functions sqlite_stat4 sqlite_vtable no_adodb"
-
     go build \
-        -tags="$TAGS" \
+        -tags="$(./build.sh -T)" \
         -trimpath \
         -buildmode=pie \
         -mod=readonly \
@@ -31,6 +35,11 @@ build() {
                   -X github.com/xo/usql/text.CommandName=$pkgname
                   -X github.com/xo/usql/text.CommandVersion=$pkgver" \
         -o $pkgname
+
+    # usql writes its own man pages
+    ./$pkgname __docs man > usql.1
+    ./$pkgname __docs usql-commands > usql-commands.1
+    ./$pkgname __docs usqlrc > usqlrc.5
 }
 
 check() {
@@ -43,6 +52,8 @@ package() {
     install -Dm755 $pkgname -t "$pkgdir/usr/bin"
     install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
     install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+    install -Dm644 usql.1 usql-commands.1 -t "$pkgdir/usr/share/man/man1"
+    install -Dm644 usqlrc.5 -t "$pkgdir/usr/share/man/man5"
 
     # Generate and install shell completions
     install -dm755 "${pkgdir}/usr/share/bash-completion/completions"
