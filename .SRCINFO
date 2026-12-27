@@ -1,6 +1,6 @@
 pkgbase = plasma6-applets-appgrid-git
 	pkgdesc = An application launcher for KDE Plasma that you arrange yourself (development build source)
-	pkgver = 2.0.0.r1804.gd509cdc0
+	pkgver = 2.0.0.r1805.g8c6faab9
 	pkgrel = 1
 	url = https://appgrid.xarbit.dev
 	install = plasma6-applets-appgrid.install
