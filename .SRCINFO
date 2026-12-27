@@ -1,6 +1,6 @@
 pkgbase = littera-bin
 	pkgdesc = Local voice dictation for Linux/Wayland (prebuilt binary)
-	pkgver = 1.4.1
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/RouHim/littera
 	install = littera-bin.install
@@ -19,7 +19,7 @@ pkgbase = littera-bin
 	provides = littera
 	conflicts = littera
 	options = !strip
-	source_x86_64 = https://github.com/RouHim/littera/releases/download/v1.4.1/littera-1.4.1-x86_64.tar.gz
-	sha256sums_x86_64 = e243b0bc2a8e760313812df700b71f0229ba416f84f7d7297b24b091c450c36b
+	source_x86_64 = https://github.com/RouHim/littera/releases/download/v1.5.0/littera-1.5.0-x86_64.tar.gz
+	sha256sums_x86_64 = 62750eeb5fef5ce6d0c4ee12e683d4690e3ecde4cdbb24b614d3e532118c9fac
 
 pkgname = littera-bin

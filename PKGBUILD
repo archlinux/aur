@@ -2,7 +2,7 @@
 # Prebuilt binary from the upstream GitHub release. The archive carries
 # baseline-x86-64 code (TRANSCRIBE_X86_CONSERVATIVE), not -march=native.
 pkgname=littera-bin
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Local voice dictation for Linux/Wayland (prebuilt binary)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('littera')
 install=littera-bin.install
 options=(!strip)
 source_x86_64=("$url/releases/download/v$pkgver/littera-$pkgver-x86_64.tar.gz")
-sha256sums_x86_64=('e243b0bc2a8e760313812df700b71f0229ba416f84f7d7297b24b091c450c36b')
+sha256sums_x86_64=('62750eeb5fef5ce6d0c4ee12e683d4690e3ecde4cdbb24b614d3e532118c9fac')
 
 package() {
     local src="$srcdir/littera-$pkgver-x86_64"
