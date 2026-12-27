@@ -1,6 +1,6 @@
 pkgbase = myground
 	pkgdesc = Self-hosting platform — hold your ground
-	pkgver = 0.1.119
+	pkgver = 0.1.120
 	pkgrel = 1
 	url = https://github.com/backmeupplz/myground
 	install = myground.install
@@ -9,7 +9,7 @@ pkgbase = myground
 	makedepends = cargo
 	makedepends = bun-bin
 	depends = docker
-	source = myground-0.1.119.tar.gz::https://github.com/backmeupplz/myground/archive/refs/tags/v0.1.119.tar.gz
-	sha256sums = 0dde2fb392ef2abe4d6a36a4640acefac57e857692655f10cb19340972550066
+	source = myground-0.1.120.tar.gz::https://github.com/backmeupplz/myground/archive/refs/tags/v0.1.120.tar.gz
+	sha256sums = e41f934250151f0e46b731c2981f8b866de89cc6a78857eac3a229276a08a527
 
 pkgname = myground
