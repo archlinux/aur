@@ -53,7 +53,6 @@ package() {
   meson install -C build --destdir "$pkgdir"
 
   install -vDm 644 $_pkgbase-$pkgver/COPYING -t "$pkgdir/usr/share/licenses/$pkgname/"
-  install -vDm 644 $_pkgbase-$pkgver/{NEWS,README.md} -t "$pkgdir/usr/share/doc/$pkgname/"
 
   cd "$pkgdir/usr"
 
