@@ -1,19 +1,21 @@
 pkgbase = perl-pgplot
 	pkgdesc = PGPLOT module for Perl
-	pkgver = 2.37
+	pkgver = 2.38
 	pkgrel = 1
 	url = https://metacpan.org/dist/PGPLOT
 	arch = x86_64
 	license = Artistic-1.0-Perl OR GPL-1.0-or-later
+	checkdepends = perl-pdl
 	makedepends = perl-devel-checklib
 	makedepends = perl-extutils-f77
+	makedepends = perl-pdl
 	depends = perl
 	depends = pgplot
 	depends = glibc
 	depends = libgfortran.so=5-64
 	optdepends = perl-pdl
 	options = !emptydirs
-	source = perl-pgplot-2.37.tar.gz::https://cpan.metacpan.org/authors/id/E/ET/ETJ/PGPLOT-2.37.tar.gz
-	sha256sums = 93e81cd313d1b98abe071374d7c297d850344689c171b6f47fd0fd1424ac142f
+	source = perl-pgplot-2.38.tar.gz::https://cpan.metacpan.org/authors/id/E/ET/ETJ/PGPLOT-2.38.tar.gz
+	sha256sums = 7cd63355e4a0512b5a7a0abd879feb8dee88c0ddc892a24887826c8f3bf09278
 
 pkgname = perl-pgplot
