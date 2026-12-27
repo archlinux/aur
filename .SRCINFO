@@ -1,6 +1,6 @@
 pkgbase = koushi-matrix-bin
 	pkgdesc = Koushi — a Matrix desktop client.
-	pkgver = 0.42.5
+	pkgver = 0.42.6
 	pkgrel = 1
 	url = https://github.com/matrix-org/matrix-rust-sdk
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = koushi-matrix-bin
 	depends = libayatana-appindicator
 	depends = webkit2gtk-4.1
 	depends = gtk3
+	depends = libgcc
 	optdepends = gst-plugins-good: audio and video playback
 	optdepends = gst-libav: H.264 and AAC playback
 	provides = koushi-desktop
@@ -27,7 +28,7 @@ pkgbase = koushi-matrix-bin
 	conflicts = koushi-matrix
 	options = !strip
 	options = !debug
-	source_x86_64 = Koushi_0.42.5_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.42.5/Koushi-linux-x64-pacman.tar.gz
-	sha512sums_x86_64 = 52584325c2ce6270612941b49b621c9d69bc8994f846030a83aa9484dc012f03dc064e2a378e2630af18f8963a418fd988c6f89be8ef92ffe4bc409b1301557c
+	source_x86_64 = Koushi_0.42.6_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.42.6/Koushi-linux-x64-pacman.tar.gz
+	sha512sums_x86_64 = bbf1d297cb955ab4ccbc5cba31e08d8af025a88764e366d10df6d073674ff374f5436a65a600ce3e5755b344296357736ce18c14faae2ba6a478ba622353ea34
 
 pkgname = koushi-matrix-bin
