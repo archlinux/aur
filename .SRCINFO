@@ -1,11 +1,20 @@
 pkgbase = kubent-bin
 	pkgdesc = Easily check your kubernetes cluster for use of deprecated APIs
 	pkgver = 0.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/doitintl/kube-no-trouble
 	arch = x86_64
+	arch = aarch64
 	license = MIT
-	source = https://github.com/doitintl/kube-no-trouble/releases/download/0.7.3/kubent-0.7.3-linux-amd64.tar.gz
-	md5sums = 81a4c852a8de6e191bbf1671d8b24599
+	provides = kubent=0.7.3
+	conflicts = kubent
+	options = !strip
+	options = !debug
+	source = kubent-0.7.3-LICENSE::https://raw.githubusercontent.com/doitintl/kube-no-trouble/0.7.3/LICENSE
+	sha256sums = 95f6ea4436bccebd048f37527977b67b066e9fde7d0ed060ac56726ca5ac9bc9
+	source_x86_64 = https://github.com/doitintl/kube-no-trouble/releases/download/0.7.3/kubent-0.7.3-linux-amd64.tar.gz
+	sha256sums_x86_64 = ac96ace138f18a864a6b5bd64643cecbab2887f868da35853812cfdecd307b6d
+	source_aarch64 = https://github.com/doitintl/kube-no-trouble/releases/download/0.7.3/kubent-0.7.3-linux-arm64.tar.gz
+	sha256sums_aarch64 = f6f669e19414b6ea3201103791d5c0965ad5c6f20cd6efbd5265d08d7bf6e478
 
 pkgname = kubent-bin
