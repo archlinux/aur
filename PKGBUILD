@@ -6,7 +6,7 @@ pkgdesc="AppImage manager written in C++ and gtkmm-4.0 (development version)"
 arch=('x86_64')
 url="https://github.com/ryanmferreira/pig-appimage-manager-gtk"
 license=('GPL-3.0-or-later')
-depends=('gtkmm-4.0' 'tomlplusplus')
+depends=('gtkmm-4.0' 'tomlplusplus' 'libappimage')
 makedepends=('git' 'cmake' 'ninja' 'clang')
 
 source=("$pkgname::git+$url.git")

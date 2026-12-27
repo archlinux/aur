@@ -11,6 +11,7 @@ pkgbase = pig-appimage-manager
 	makedepends = clang
 	depends = gtkmm-4.0
 	depends = tomlplusplus
+	depends = libappimage
 	source = pig-appimage-manager::git+https://github.com/ryanmferreira/pig-appimage-manager-gtk.git
 	sha256sums = SKIP
 
