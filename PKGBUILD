@@ -1,7 +1,7 @@
 # Maintainer: eon <eon@localhost>
 pkgname=azur-promilia-launcher
 pkgver=1.0.0
-pkgrel=20
+pkgrel=21
 pkgdesc="蓝色星原：旅谣 Linux 启动器（dwproton + azur 补丁 + SDK 桥接登录）"
 arch=('x86_64')
 url="https://github.com/puji4810/azur-sdk-qt"
@@ -17,9 +17,9 @@ install=azur-promilia-launcher.install
 # 反虚化补丁（仅国服）：上游仓库 HEAD 已移除该资源（提交在侧支上），
 # 这里固定到仍包含 patch.json 与 .r 的提交。资源随包分发但默认不应用，
 # 需显式执行 azur-promilia --nofade install --accept-risk。
-_nofade_commit=a5b6fc3d5e6bd7bd5de7d11b13357043eb0af3dd
+_nofade_commit=1f0fe3c923a0aa6a5803dd0852f0843e818c251d
 source=("azur-sdk-qt::git+https://github.com/puji4810/azur-sdk-qt.git"
-        "azur-nofade::git+https://github.com/username-1234567/azurpromilia-switcher.git#commit=$_nofade_commit"
+        "azur-nofade::git+https://github.com/le0nxx/azurpromilia-nofade.git#commit=$_nofade_commit"
         "azur-promilia.sh"
         "azur-promilia.desktop"
         "azur-promilia-login.desktop"

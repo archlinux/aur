@@ -135,7 +135,7 @@ azur-promilia --fix-x     # 重启 Xwayland，清空连接（会断开本会话�
 
 ### 来源与版本
 
-上游 [azurpromilia-switcher](https://github.com/username-1234567/azurpromilia-switcher) 的
+镜像仓库 [le0nxx/azurpromilia-nofade](https://github.com/le0nxx/azurpromilia-nofade)（源自 username-1234567/azurpromilia-switcher）的
 `azp/patches/cn/nofade/` 曾包含这套资源，后来从默认分支移除（提交仍在侧支上）。
 本包固定到仍包含它的提交 `a5b6fc3d`，资源随包分发但**不默认应用**。
 
