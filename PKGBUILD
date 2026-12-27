@@ -1,8 +1,8 @@
 # Maintainer: cinderflaer <https://github.com/cinderflaer>
 
 pkgname=fireblood-bin
-pkgver=0.1.9
-_gecko_ver=6.7.5
+pkgver=0.1.10
+_gecko_ver=0.1.10
 pkgrel=1
 pkgdesc="Low-RAM Gecko/Fission browser runtime, drop-in allocator, smart cache, and Code-Mode MCP in Pure Blood"
 arch=('x86_64')
@@ -28,13 +28,13 @@ conflicts=('fireblood' 'fireblood-mcp')
 options=('!strip' '!debug')
 source=(
   "fireblood-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/fireblood-${pkgver}-linux-x86_64.tar.gz"
-  "waterfox-${_gecko_ver}.tar.bz2::https://cdn.waterfox.com/waterfox/releases/${_gecko_ver}/Linux_x86_64/waterfox-${_gecko_ver}.tar.bz2"
+  "gargoyle-${_gecko_ver}-linux-x86_64.tar.xz::${url}/releases/download/v${pkgver}/gargoyle-${_gecko_ver}-linux-x86_64.tar.xz"
   "fireblood.desktop"
   "LICENSE"
 )
 sha256sums=(
-  'fbdd3c74a578b512b0b7be10363702efe1336653bb16fefafc75e6da652949c5'
-  '9f8329ef1f94b60f291281f9da8f35a0ee9d5872c3a1fef9dba7629eca24a0b1'
+  '7e84b92b570ba3ec2b278eee1f90f4f6fdb271dacb96ab111a449f6b7224a04a'
+  '87a0cdd0562e9425893f027cff9c9659d7ad8a3155d2d2c349696e849bee67fc'
   'a03e71b1404fe09f89121288083325754432e8087d8278dad41c0bcec953c4bd'
   '6d7eecc2bcf415a81b98c0e7fa26877b4e4d6cfe2b1d575591126ad990a35f5f'
 )
@@ -51,13 +51,16 @@ package() {
   fi
 
   install -dm755 "$rt_dir"
-  cp -a "$srcdir/waterfox/." "$rt_dir/"
+  cp -a "$srcdir/gargoyle/." "$rt_dir/" 2>/dev/null || cp -a "$srcdir/firefox/." "$rt_dir/"
 
   if [[ -f "$rt_dir/application.ini" ]]; then
     sed -i \
       -e 's/^Vendor=BrowserWorks$/Vendor=Fireblood/' \
+      -e 's/^Vendor=Mozilla$/Vendor=Fireblood/' \
       -e 's/^Name=Waterfox$/Name=Fireblood/' \
+      -e 's/^Name=Firefox$/Name=Fireblood/' \
       -e 's/^RemotingName=waterfox$/RemotingName=fireblood/' \
+      -e 's/^RemotingName=firefox-default$/RemotingName=fireblood/' \
       -e 's/^Profile=Waterfox$/Profile=Fireblood/' \
       "$rt_dir/application.ini"
   fi
@@ -76,7 +79,7 @@ pref("browser.aboutwelcome.enabled", false);
 pref("browser.startup.upgradeDialog.enabled", false);
 EOF
 
-  ln -s /usr/lib/fireblood/runtime/waterfox "$pkgdir/usr/bin/fireblood-browser"
+  ln -s /usr/lib/fireblood/runtime/firefox "$pkgdir/usr/bin/fireblood-browser"
 
   install -Dm644 "$fb_dir/fireblood-logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/fireblood.svg"
   install -Dm644 "$srcdir/fireblood.desktop" "$pkgdir/usr/share/applications/fireblood.desktop"
