@@ -1,0 +1,22 @@
+pkgbase = jvstus
+	pkgdesc = Strict PascalCase esoteric scripting language with Scratch-style layers, Peter native Wayland UI, and Bait Rage
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/cinderflaer/jvstus
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = clang
+	makedepends = lld
+	depends = glibc
+	noextract = blood-0.0.25-linux-x86_64.tar.gz
+	noextract = blood-0.0.25-linux-arm64.tar.gz
+	options = !lto
+	source = jvstus-0.5.0.tar.gz::https://github.com/cinderflaer/jvstus/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = dccde099231fba8fc2228d8cecb550d013606222a243ce7c577e2cd7a1041299
+	source_x86_64 = blood-0.0.25-linux-x86_64.tar.gz::https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84
+	source_aarch64 = blood-0.0.25-linux-arm64.tar.gz::https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz
+	sha256sums_aarch64 = 68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249
+
+pkgname = jvstus
