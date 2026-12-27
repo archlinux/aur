@@ -1,7 +1,7 @@
 pkgbase = openchamber-desktop-bin
 	pkgdesc = Agentic Development Environment based on OpenCode AI agent
 	pkgver = 2.12.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://openchamber.dev
 	arch = x86_64
 	license = MIT
@@ -10,6 +10,7 @@ pkgbase = openchamber-desktop-bin
 	makedepends = zstd
 	depends = alsa-lib
 	depends = at-spi2-core
+	depends = ca-certificates-mozilla>=3.131.1
 	depends = cairo
 	depends = dbus
 	depends = expat

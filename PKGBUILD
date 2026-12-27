@@ -1,14 +1,15 @@
 # openchamber-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.12.1 amd64 deb, resolved against core+extra 2026-12-27
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system /etc/ssl trust from OpenChamber 2.12.1 amd64 deb, resolved against core+extra 2026-12-27
 pkgname=openchamber-desktop-bin
 pkgver=2.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
 license=('MIT')
 depends=('alsa-lib'
          'at-spi2-core'
+         'ca-certificates-mozilla>=3.131.1'
          'cairo'
          'dbus'
          'expat'
