@@ -1,6 +1,6 @@
 # Maintainer: Adrian Schmitz <zetabite.horzion@gmail.com>
 pkgname=irony-mod-manager-bin
-pkgver=1.28.117
+pkgver=1.28.118
 pkgrel=1
 pkgdesc="A mod manager and launcher for Paradox Interactive games"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=("$pkgname-$pkgver.zip::https://github.com/bcssov/IronyModManager/release
         "$pkgname.sh"
         "$pkgname.README.md"
         "disable-update.patch")
-sha256sums=('fbdd85cb0d7df2a6bffd0a80f0ee532d1db96767e625bb2effc316255dfd9363'
+sha256sums=('c4dd3f07480a2cba225ef68148a920ec21ea457169beba742533a49c71cb5888'
             '3986b286a65add808bcd9be696501e685c4ee712b2c25139449bb282263e7e47'
             'ebcfea161fa2d12de5122f8a9163b4ce830e3e2d4d4b3ce9e16f175a18bf222a'
             'bf522e178388d52f959348e0a0406a37ff16181b50eb848398a753cd6ebe1237'
