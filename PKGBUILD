@@ -1,7 +1,7 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=git-dupe
 # renovate: datasource=github-releases depName=BrianWeiHaoMa/git-dupe
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Plain Git versioning for the files that are yours, not the project's: notes, scripts, skills, and agent instructions"
 url='https://github.com/BrianWeiHaoMa/git-dupe'
@@ -15,7 +15,7 @@ source=(
 #  "${pkgname}-${pkgver}.tar.gz::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate"
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('5a113368b79d77d68fa604e29d08101bc088a6ccda8574535b2857dafe740e72')
+sha256sums=('44a7fd63a4e0d5f8b34c4a42be2f02a29a36a5ab1cc7d0a90b90322c70619419')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
