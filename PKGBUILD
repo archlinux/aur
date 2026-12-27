@@ -1,13 +1,13 @@
 # Maintainer: beelzy
 pkgname=rstmcpp-git
-pkgver=1640486611.536830f
+pkgver=1794184505.1a2980a
 pkgrel=1
 pkgdesc="A tool that converts wav files to .bcstm or .bcwav"
 arch=('i686' 'x86_64')
 url="https://gitlab.com/beelzy/rstmcpp"
 license=('ISC')
 sha256sums=('SKIP' 'SKIP')
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 makedepends=('git')
 
 _gitroot='https://gitlab.com/beelzy/rstmcpp.git'
