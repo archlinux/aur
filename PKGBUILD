@@ -7,7 +7,7 @@ arch=('i686' 'x86_64' 'aarch64')
 url="https://gitlab.com/beelzy/kame-tools"
 license=('MIT')
 makedepends=('git' 'zip')
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 
 _gitroot='https://gitlab.com/beelzy/kame-tools.git'
 _gitname='kame-tools'
