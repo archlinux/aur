@@ -5,7 +5,7 @@
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server and
 # the optional sudo approval service (docs/sudo-approver.md).
 pkgname=workfort
-pkgver=0.103.1
+pkgver=0.103.2
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d33e6898d4476ec4660c8519ff45dae0c54bd22e7d2eed4ec83e7b1f2964ff76')
+sha256sums=('efef7f27e2145ea22e568cd707ba4598d18efff6962972519f9a27b386821263')
 
 # User tool managers (mise) put shims ahead of /usr/bin. Cargo runs rustc from
 # inside git dependency checkouts (~/.cargo/git/checkouts/...), where a mise
