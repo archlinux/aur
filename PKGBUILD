@@ -3,9 +3,9 @@
 pkgname=orchis-theme-fixed-git
 _name=orchis-theme
 _fixes=orchis
-pkgver=2026.07.07.r5.ga4c48a4.f27.d02adf2
+pkgver=2026.07.07.r5.ga4c48a4.f40.1137c9b
 pkgrel=1
-pkgdesc="Orchis, a Material Design GTK theme, Dracula colors, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
+pkgdesc="Orchis, a Material Design GTK theme, Dracula colors by default, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
 url='https://github.com/vinceliuice/Orchis-theme'
 license=('GPL-3.0-or-later')
@@ -88,24 +88,92 @@ prepare() {
   done
 }
 
-# Window buttons: macOS-style (red/yellow/green circles, a darker dot on hover) or Orchis' own
-# Material glyph buttons; the fixes take both from the theme's $mac_style, so the same package
-# serves either and the theme names do not change. mac_buttons=true|false makepkg decides without
-# asking; otherwise makepkg asks on the terminal (default: normal), and builds normal when there is
-# no terminal (chroot, CI, AUR helpers that detach it).
-package() {
-  cd "${_name}"
-  local tweaks=(dracula) answer=
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
+  fi
+  read -r -a words <<< "${answer//,/ }"
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
+      return 1
+    fi
+  done
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
+# succeeds for macOS-style window buttons
+_ask_mac_buttons() {
+  local answer=
   if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
-    read -r -p "Orchis window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty || true
+    read -r -p "Orchis window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
     [[ ${answer,,} == m* ]] && mac_buttons=true
   fi
-  if [[ ${mac_buttons:-} == true ]]; then
-    tweaks+=(macos)
+  [[ ${mac_buttons:-} == true ]]
+}
+
+# prints the corner radius in px (theme_round)
+_ask_round() {
+  local answer=${theme_round:-}
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    read -r -p "Orchis corner radius in px, 2-16 [12] " answer </dev/tty 2>/dev/tty || true
+  fi
+  answer=${answer%px}
+  answer=${answer:-12}
+  if ! [[ $answer =~ ^[0-9]+$ ]] || ((10#$answer < 2 || 10#$answer > 16)); then
+    error "corner radius '$answer': a number from 2 to 16"
+    return 1
+  fi
+  printf '%s\n' "$answer"
+}
+
+# Window buttons: Orchis' Material glyphs or its macOS circles; the fixes take both from the theme's
+# $mac_style, so the theme names do not change.
+package() {
+  cd "${_name}"
+  local list scheme colors accents tweaks radius args mac=()
+  list=$(_pick "${theme_colors:-}" 'Orchis colors' 'dracula' \
+    default nord dracula) || return 1
+  mapfile -t colors <<< "$list"
+  [[ -n $list ]] || { error 'Orchis: choose at least one of the colors'; return 1; }
+  list=$(_pick "${theme_accents:-}" 'Orchis accents' 'all' \
+    default purple pink red orange yellow green teal grey) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'Orchis: choose at least one of the accents'; return 1; }
+  list=$(_pick "${theme_tweaks:-}" 'Orchis tweaks' 'none' \
+    solid compact black primary submenu dock) || return 1
+  mapfile -t tweaks <<< "$list"
+  [[ -n $list ]] || tweaks=()
+  radius=$(_ask_round) || return 1
+  if _ask_mac_buttons; then
+    mac=(macos)
   fi
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
   install -d "${pkgdir}/usr/share/themes"
-  # every accent, Dracula colors, 12px corners
-  # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -t all --tweaks "${tweaks[@]}" --round 12px -d "${pkgdir}/usr/share/themes"
+  for scheme in "${colors[@]}"; do
+    args=("${tweaks[@]}" "${mac[@]}")
+    [[ $scheme == default ]] || args+=("$scheme")
+    # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
+    TERM=${TERM:-dumb} ./install.sh -t "${accents[@]}" ${args[0]+--tweaks "${args[@]}"} \
+      --round "${radius}px" -d "${pkgdir}/usr/share/themes"
+  done
 }
