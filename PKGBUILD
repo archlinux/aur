@@ -1,24 +1,16 @@
-# Maintainer: carlos <carlos.quin.node47@gmail.com>
-# Upstream: https://github.com/s1dashu/quiet-md
-# 解包官方 AppImage，不编译
+# Maintainer: Neal Peng <vimlinux@proton.me>
+# Contributor: carlos.quin
 
 pkgname=quiet-md-bin
-pkgver=0.2.0
+pkgver=0.2.17
 pkgrel=1
-pkgdesc='本地优先的富文本笔记，GPUI 绘制，兼容飞书 DocxXML（官方 AppImage 解包）'
+pkgdesc='Quiet: local-first notes editor and command-line client (official binaries)'
 arch=('x86_64')
 url='https://quiet.md'
 license=('MIT')
-provides=('quiet-md')
-conflicts=('quiet-md')
-
-# 上游在 Ubuntu 22.04 上构建（glibc 2.35 基线），捆绑的是 libxkbcommon*、
-# libxcb-xkb、libXau、libXdmcp、libbsd、libmd。装到系统后用 Arch 自己的库：
-# 直接链接 libxcb、libxkbcommon、libxkbcommon-x11；dlopen 加载 libX11-xcb、
-# libwayland-client、libvulkan（ldd 看不见）。libX11-xcb.so.1 在 libx11 里
-# （Arch 没有 libx11-xcb 包），libx11 也带 libxkbcommon 要的 Compose 数据。
-# Arch 的 glibc 提供 BSD 函数，libbsd/libmd 不需要。
 depends=(
+  'glibc'
+  'libgcc'
   'fontconfig'
   'hicolor-icon-theme'
   'libx11'
@@ -30,41 +22,24 @@ depends=(
   'xdg-utils'
 )
 optdepends=(
-  'noto-fonts: 界面字体（Noto Sans）'
-  'noto-fonts-cjk: 中文界面和文档需要的 Noto Sans CJK'
-  'xdg-desktop-portal: 打开、保存文件时的选择框'
-  'mesa: 硬件 Vulkan 驱动'
-  'vulkan-swrast: 无硬件驱动时的软件 Vulkan（虚拟机）'
+  'noto-fonts-cjk: CJK font rendering'
+  'webkit2gtk-4.1: printing and PDF export'
+  'xdg-desktop-portal: native file picker'
 )
-makedepends=('imagemagick')
+provides=("quiet-md=$pkgver")
+conflicts=('quiet-md')
+options=('!strip')
 
-source=("quiet-md-$pkgver-x86_64.AppImage::https://github.com/s1dashu/quiet-md/releases/download/v$pkgver/quiet-md-$pkgver-x86_64.AppImage")
-sha256sums=('f18369a219057c23ea7e0eddc570850ceaded01ae887adab5d6b04b06cb29a6b')
+_archive="quiet-md-bin-$pkgver-$pkgrel-x86_64.pkg.tar.zst"
 
-prepare() {
-  chmod +x "$srcdir/quiet-md-$pkgver-x86_64.AppImage"
-  APPIMAGE_EXTRACT_AND_RUN=1 "$srcdir/quiet-md-$pkgver-x86_64.AppImage" --appimage-extract
-}
+source_x86_64=("$pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v$pkgver/$_archive")
+sha256sums_x86_64=('aa278e1d4d218c424052b17e9296e16ab7346793b6e359ba6dbfd489714f28b3')
+
+noextract=("$pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 
 package() {
-  cd "$srcdir/squashfs-root"
-  install -Dm755 usr/bin/quiet_md "$pkgdir/usr/bin/quiet_md"
-
-  # linuxdeploy 在 desktop 条目里加了 X-AppImage-Version，去掉后与上游一致
-  sed '/^X-AppImage-Version=/d' com.s1dashu.quietmd.desktop > "$srcdir/com.s1dashu.quietmd.desktop"
-  install -Dm644 "$srcdir/com.s1dashu.quietmd.desktop" \
-    "$pkgdir/usr/share/applications/com.s1dashu.quietmd.desktop"
-
-  for size in 48 64 128 256 512; do
-    dir="$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps"
-    mkdir -p "$dir"
-    magick com.s1dashu.quietmd.png -resize "${size}x${size}" "$dir/com.s1dashu.quietmd.png"
-  done
-
-  install -Dm644 usr/share/doc/quiet-md/LICENSE \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 usr/share/doc/quiet-md/THIRD_PARTY.md \
-    "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY.md"
-
-  # usr/lib 里捆绑的 Ubuntu 库和 usr/share/X11 不装，用系统的
+  bsdtar -xf "$srcdir/$pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst" -C "$pkgdir" \
+    --exclude .PKGINFO \
+    --exclude .BUILDINFO \
+    --exclude .MTREE
 }
