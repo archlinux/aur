@@ -38,7 +38,7 @@ optdepends=(
   'hunspell-en_us: spell checking in English (or another hunspell dictionary)'
 )
 provides=(gravecord)
-conflicts=(gravecord gravecord-nightly-bin)
+conflicts=(gravecord gravecord-nightly-bin gravecord-git)
 options=(!strip !debug)
 _archive="gravecord-$pkgver-1-x86_64.pkg.tar.zst"
 source=("$_archive::$url/releases/download/v$pkgver/$_archive")
