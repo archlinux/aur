@@ -2,7 +2,7 @@
 # Maintainer: make0x20
 
 pkgname='mkl-bin'
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Mookie Launcher - A terminal command launcher menu'
 url='https://github.com/make0x20/mkl'
@@ -11,14 +11,14 @@ license=('GPL-3.0')
 provides=('mkl')
 conflicts=('mkl')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.binary::https://github.com/make0x20/mkl/releases/download/v0.2.3/mkl_linux_arm64")
-sha256sums_aarch64=('a6e63ffb1b59404ba6660f0468414f5e0e2be7a56890b6424a0b5c2f692bb69a')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.binary::https://github.com/make0x20/mkl/releases/download/v0.2.4/mkl_linux_arm64")
+sha256sums_aarch64=('7f7be53fd6b78e7b532869dcc3ebd7b406f15119078ebbf218335c16cfbe5349')
 
-source_i686=("${pkgname}_${pkgver}_i686.binary::https://github.com/make0x20/mkl/releases/download/v0.2.3/mkl_linux_386")
-sha256sums_i686=('c280959c6523ca82187b9cc0cfac54773a4fe796bc675041573aae0fde055979')
+source_i686=("${pkgname}_${pkgver}_i686.binary::https://github.com/make0x20/mkl/releases/download/v0.2.4/mkl_linux_386")
+sha256sums_i686=('459670ea61a2a0bdd60ce0ea078dc5cf35f1abfa2ddacac2caabc23399bf4007')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.binary::https://github.com/make0x20/mkl/releases/download/v0.2.3/mkl_linux_amd64")
-sha256sums_x86_64=('7051dfbbf8c211f611389395264d76d337af56bc4740840e34442b9eb79fe0bf')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.binary::https://github.com/make0x20/mkl/releases/download/v0.2.4/mkl_linux_amd64")
+sha256sums_x86_64=('209397bcb985ec1febe209252345b9ce8298949b1320a2d44b2c25244a91a9d6')
 
 package() {
   install -Dm755 "${srcdir}/mkl-bin_${pkgver}_x86_64.binary" "${pkgdir}/usr/bin/mkl"
