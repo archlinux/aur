@@ -1,11 +1,12 @@
 pkgbase = openfst
 	pkgdesc = Library for constructing, combining, optimizing, and searching weighted finite-state transducers (FSTs)
 	pkgver = 1.8.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.openfst.org
 	arch = x86_64
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	options = !libtool
 	options = !lto
