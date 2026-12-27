@@ -3,9 +3,9 @@
 pkgname=jasper-gtk-theme-fixed-git
 _name=jasper-gtk-theme
 _fixes=jasper
-pkgver=r121.gec9f301.f30.5060d58
+pkgver=r121.gec9f301.f36.6d25e69
 pkgrel=1
-pkgdesc="Jasper GTK theme, Dracula colors, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
+pkgdesc="Jasper GTK theme, Dracula colors by default, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
 url='https://github.com/vinceliuice/Jasper-gtk-theme'
 license=('GPL-3.0-or-later')
@@ -96,24 +96,78 @@ prepare() {
   done
 }
 
-# Window buttons: macOS-style (red/yellow/green circles, a darker dot on hover) or Jasper's own
-# 22px glyph circles; the fixes take both from the theme's $window_button, so the same package
-# serves either and the theme names do not change. mac_buttons=true|false makepkg decides without
-# asking; otherwise makepkg asks on the terminal (default: normal), and builds normal when there is
-# no terminal (chroot, CI, AUR helpers that detach it).
-package() {
-  cd "${_name}"
-  local tweaks=(dracula) answer=
+# Build-time questions. Each has a variable that answers it without asking (theme_accents,
+# theme_colors, theme_tweaks, mac_buttons, ...); otherwise makepkg asks on the terminal, and takes
+# the default shown on Enter or when there is no terminal (chroot, CI, detached AUR helpers).
+# _pick PRESET QUESTION DEFAULT CHOICE... prints the chosen choices, one per line.
+_pick() {
+  local answer=$1 question=$2 default=$3 menu='' word i
+  shift 3
+  local -a choices=("$@") words=() chosen=()
+  if [[ -z $answer ]] && { : </dev/tty; } 2>/dev/null; then
+    for i in "${!choices[@]}"; do menu+=" $((i + 1))) ${choices[i]}"; done
+    printf '%s:%s\n' "$question" "$menu" >/dev/tty
+    read -r -p "  numbers or names, 'all' or 'none' [$default] " answer </dev/tty 2>/dev/tty || true
+  fi
+  read -r -a words <<< "${answer//,/ }"
+  ((${#words[@]})) || read -r -a words <<< "$default"
+  for word in "${words[@]}"; do
+    word=${word,,}
+    if [[ $word == all ]]; then
+      chosen+=("${choices[@]}")
+    elif [[ $word == none ]]; then
+      continue
+    elif [[ $word =~ ^[1-9][0-9]?$ ]] && ((word <= ${#choices[@]})); then
+      chosen+=("${choices[word - 1]}")
+    elif [[ " ${choices[*]} " == *" $word "* ]]; then
+      chosen+=("$word")
+    else
+      error "$question: unknown answer '$word' (one of: ${choices[*]}, all, none)"
+      return 1
+    fi
+  done
+  ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
+}
+
+# succeeds for macOS-style window buttons
+_ask_mac_buttons() {
+  local answer=
   if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
-    read -r -p "Jasper window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty || true
+    read -r -p "Jasper window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
     [[ ${answer,,} == m* ]] && mac_buttons=true
   fi
-  if [[ ${mac_buttons:-} == true ]]; then
-    tweaks+=(macos)
+  [[ ${mac_buttons:-} == true ]]
+}
+
+# light and dark. Window buttons: Jasper's glyph circles or its macOS ones; the fixes take both
+# from the theme's $window_button, so the theme names do not change. The default accent is teal.
+package() {
+  cd "${_name}"
+  local list scheme colors accents tweaks args mac=()
+  list=$(_pick "${theme_colors:-}" 'Jasper colors' 'dracula' \
+    default nord dracula) || return 1
+  mapfile -t colors <<< "$list"
+  [[ -n $list ]] || { error 'Jasper: choose at least one of the colors'; return 1; }
+  list=$(_pick "${theme_accents:-}" 'Jasper accents' 'all' \
+    default purple pink red orange yellow green blue grey) || return 1
+  mapfile -t accents <<< "$list"
+  [[ -n $list ]] || { error 'Jasper: choose at least one of the accents'; return 1; }
+  list=$(_pick "${theme_tweaks:-}" 'Jasper tweaks' 'none' \
+    black) || return 1
+  mapfile -t tweaks <<< "$list"
+  [[ -n $list ]] || tweaks=()
+  if _ask_mac_buttons; then
+    mac=(macos)
   fi
+  # each run removes the themes of the runs before it: the colors go side by side
+  sed -i 's/clean_theme && install_theme/install_theme/' install.sh
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -d "${pkgdir}/usr/share/themes"
-  # every accent, light and dark, Dracula colors
-  # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
-  TERM=${TERM:-dumb} ./install.sh -t all -c light dark --tweaks "${tweaks[@]}" -d "${pkgdir}/usr/share/themes"
+  for scheme in "${colors[@]}"; do
+    args=("${tweaks[@]}" "${mac[@]}")
+    [[ $scheme == default ]] || args+=("$scheme")
+    # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
+    TERM=${TERM:-dumb} ./install.sh -t "${accents[@]}" -c light dark ${args[0]+--tweaks "${args[@]}"} \
+      -d "${pkgdir}/usr/share/themes"
+  done
 }
