@@ -2,13 +2,13 @@
 # Maintainer: yobson <aur at yobson dot xyz>
 pkgname=soundux-git
 pkgver=0.2.7.r141.ge028452
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc="A cross-platform soundboard - unstable development version"
 arch=('x86_64')
 url="https://soundux.rocks"
 license=('GPL-3.0-or-later')
-depends=('pulse-native-provider' 'webkit2gtk-4.1' 'libappindicator-gtk3' 'lsb-release')
+depends=('pulse-native-provider' 'webkit2gtk-4.1' 'libappindicator-gtk3' 'libgcc' 'libstdc++' 'lsb-release')
 optdepends=('youtube-dl: unmaintained downloader integration' 'yt-dlp-drop-in: recommended downloader integration' 'ffmpeg: downloader integration' 'pipewire: pipewire backend' 'libwnck3: icon support on X11')
 makedepends=('git' 'pkgconf' 'cmake' 'ninja' 'pipewire')
 conflicts=('soundux')
