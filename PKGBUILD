@@ -1,7 +1,7 @@
 # Maintainer: Feeeeddmmmeee <disfigured.catacombs@proton.me>
 pkgname='tempest-git'
 _pkgname='tempest'
-pkgver=r72.a0443f9
+pkgver=1.0.3.r3.g84f4ac1
 pkgrel=1
 pkgdesc="A thunderstorm simulation in your terminal!"
 arch=('x86_64')
@@ -18,6 +18,7 @@ provides=('tempest')
 conflicts=('tempest' 'python-tempest')
 source=("git+$url")
 sha256sums=('SKIP')
+options=('!debug')
 
 pkgver() {
 	cd "${_pkgname}"
