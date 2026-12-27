@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=meros-evidence-index
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Index Markdown evidence, inspect backlinks and recover local Meros index snapshots'
 arch=('x86_64' 'aarch64')
@@ -9,17 +9,17 @@ license=('MIT OR Apache-2.0')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 source=("$url/releases/download/v$pkgver/meros-$pkgver-source.tar.gz")
-sha256sums=('38a075b9ba75fd927b9b6bb87497533284bea5ee57b20573ea86ac8ca75634be')
+sha256sums=('4abfb490f0f417a87a51aa252fb1cc72bf492041d8bb16826a04679ebca4859a')
 
 build() {
   cd "meros-$pkgver/tools/evidence-index"
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/build --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
   cargo build --release --locked --target-dir target
 }
 
 check() {
   cd "meros-$pkgver/tools/evidence-index"
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/build --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
   cargo test --release --locked --target-dir target
 }
 
