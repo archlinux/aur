@@ -1,0 +1,41 @@
+pkgbase = softscreen-bin
+	pkgdesc = Share and receive screens on the local network
+	pkgver = 0.2.3
+	pkgrel = 1
+	url = https://github.com/ryanpetris/softscreen
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = glib2
+	depends = glibc>=2.43
+	depends = gst-plugin-pipewire
+	depends = gst-plugins-bad
+	depends = gst-plugins-bad-libs
+	depends = gst-plugins-base
+	depends = gst-plugins-base-libs
+	depends = gst-plugins-good
+	depends = gstreamer
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libnice
+	depends = libpipewire
+	depends = libxkbcommon
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = libx11: X11 display support
+	optdepends = libxcb: X11 display support
+	optdepends = libxcursor: X11 display support
+	optdepends = libxi: X11 display support
+	optdepends = libxkbcommon-x11: X11 display support
+	optdepends = xdg-desktop-portal: Wayland screen capture with a ScreenCast backend
+	optdepends = zenity: X11 pickers without a desktop portal
+	provides = softscreen=0.2.3
+	conflicts = softscreen
+	noextract = softscreen-0.2.3-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = https://github.com/ryanpetris/softscreen/releases/download/v0.2.3/softscreen-0.2.3-1-x86_64.pkg.tar.zst
+	b2sums = c846395ed817f9452e5e1f0e3100fc054590d2305ac178696f26c2e393cd0a298da2feeb594ca7d7ae98881d04f0aaff4b601af22068a33b93d466b5ea7b7e77
+
+pkgname = softscreen-bin
