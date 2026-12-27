@@ -1,8 +1,8 @@
 # Maintainer: desbma
 # shellcheck disable=SC2034,SC2148,SC2154,SC2164
 pkgname=shh
-pkgver=2026.3.8
-pkgrel=2
+pkgver=2026.12.27
+pkgrel=1
 pkgdesc='Automatic systemd service hardening guided by strace profiling'
 arch=('x86_64')
 url="https://github.com/desbma/${pkgname}"
@@ -11,7 +11,7 @@ depends=('libgcc'
          'strace')
 makedepends=('cargo' 'systemd')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/desbma/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=('75ab6b2b50c6348c50fa0841059cb1e83730fa14941d420cb0326763283a5c1408815674381fbd3f8e3f7c8189ffb01f2d3220335f383c4c34323351f208cefc')
+sha512sums=('62a3a33cbabf695d5d7c11a0dc8a7e87aa4cb1c453d0db441a5372ddb7a29a7afd2e95d03b45b508647c09f6e923ebdd83037efa4f1668f3f47e3bb43da0fa6e')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
@@ -25,7 +25,6 @@ build() {
 
     mkdir -p target/man
     cargo run --frozen --features generate-extras -- gen-man-pages ./target/man/
-    rm target/man/shh-gen-*
 
     mkdir -p target/shellcompletions
     cargo run --frozen --features generate-extras -- gen-shell-completions ./target/shellcompletions
