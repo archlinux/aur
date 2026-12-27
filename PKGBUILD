@@ -2,7 +2,7 @@
 # Maintainer: Amirhesam Bandegan <amirhesambnd1387@gmail.com>
 
 pkgname=atoll
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Native cross-platform Dynamic Island & Desktop HUD built with C++20 and Qt 6/QML"
 arch=('x86_64')
@@ -33,7 +33,7 @@ source=(
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-	'f8836bb60a604440fef3c0779a6f252f243676c8393ad2359d153e23f6c261ab'
+	'f22a2040b44f73d424fce5d55d8d050331c78ca44ffec32822334e733d285489'
 )
 
 build() {
