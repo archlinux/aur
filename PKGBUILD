@@ -3,12 +3,12 @@
 
 pkgname=nyrna
 pkgver=2.27.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Suspend games and applications at any time and resume whenever you wish'
 arch=('x86_64')
 url="https://github.com/Merrit/nyrna"
 license=('GPL-3.0-or-later')
-depends=('glib2' 'gtk3' 'libkeybinder3' 'libappindicator-gtk3' 'util-linux' 'wmctrl' 'xz')
+depends=('glib2' 'gtk3' 'libgcc' 'libkeybinder3' 'libappindicator-gtk3' 'libstdc++' 'util-linux' 'wmctrl' 'xz')
 optdepends=('xdotool: X11 support')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'unzip' 'fvm')
 source=(
