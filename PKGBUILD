@@ -1,11 +1,11 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=DESpace
-_pkgver=1.6.1
+_pkgver=2.6.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="a framework to discover spatially variable genes"
+pkgdesc="a framework to discover spatially variable genes and differential spatial patterns across conditions"
 arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
@@ -13,22 +13,26 @@ depends=(
   r-assertthat
   r-biocgenerics
   r-biocparallel
-  r-cowplot
   r-data.table
   r-dplyr
   r-edger
   r-ggforce
   r-ggnewscale
   r-ggplot2
-  r-ggpubr
   r-limma
   r-patchwork
   r-s4vectors
   r-scales
+  r-scuttle
+  r-sf
   r-spatialexperiment
+  r-spatstat.explore
+  r-spatstat.geom
   r-summarizedexperiment
+  r-terra
 )
 checkdepends=(
+  r-muspadata
   r-statmod
   r-testthat
 )
@@ -37,15 +41,17 @@ optdepends=(
   r-concaveman
   r-experimenthub
   r-knitr
+  r-muspadata
   r-purrr
+  r-reshape2
   r-rmarkdown
-  r-scuttle
   r-spatiallibd
   r-testthat
+  r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1b1542360cdb68f94b56182f5006ddd6')
-b2sums=('f38434d3de3068f5b3c86b0ace59217befc7bb2c4190de28964d3583a8ad4d5acdba41301b32a47cd23be395fb78d7d067947c4a982dd94acfae4f8611c3e451')
+md5sums=('8b8d666edda7c9c0dc16b65b0a543e5e')
+b2sums=('99ba66fcf90c9a2e00757cfe93f46199bd929e7a7d7d7289f8450d6210b1de3f24df312e9964baa1d681430883f103a73e47d92b5e7e329909ed81d7be14c9e4')
 
 build() {
   mkdir build
