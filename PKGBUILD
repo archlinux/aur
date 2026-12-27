@@ -9,12 +9,13 @@ arch=(i686 x86_64 aarch64)
 url='https://github.com/EnyoYoen/Fast-Discord'
 license=('MIT')
 depends=(
-  gcc-libs
-  glibc
-  libsodium
-  opus
-  qt5-base
-  qt5-multimedia
+  glibc          # libc.so.6
+  libgcc         # libgcc_s.so.1
+  libsodium      # libsodium.so.26
+  libstdc++      # libstdc++.so.6
+  opus           # libopus.so.0
+  qt5-base       # libQt5Core.so.5, libQt5Gui.so.5, libQt5Network.so.5, libQt5Widgets.so.5
+  qt5-multimedia # libQt5Multimedia.so.5
   qt5-websockets
 )
 makedepends=(cmake git)
