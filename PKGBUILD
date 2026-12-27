@@ -2,7 +2,7 @@
 
 pkgname=typst-lsp-bin
 pkgver=0.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A brand-new language server for Typst"
 arch=("x86_64" "armv7h" "aarch64")
 url="https://github.com/nvarner/typst-lsp"
@@ -17,7 +17,7 @@ sha256sums_armv7h=('e3846178adc18b380e1dd4d9154b31cb7985a4ddb3cfcc804b2859b0852d
 sha256sums_aarch64=('42b367f4e53803e7f42f4de9330c56bdacd82cf1c4dd3004e594f506348356f7')
 
 provides=("typst-lsp")
-depends=("glibc" "gcc-libs")
+depends=("glibc" "libgcc")
 
 package() {
   cd "$srcdir/"
