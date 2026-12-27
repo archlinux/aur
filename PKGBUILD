@@ -4,14 +4,14 @@
 # https://github.com/michaellass/AUR
 
 pkgname=kodi-platform-git
-pkgver=r61.809c5e9
+pkgver=r69.844cf3e
 pkgrel=1
 pkgdesc='Kodi platform support library'
 arch=('armv7h' 'i686' 'x86_64')
 url="https://github.com/xbmc/kodi-platform"
-license=('GPL')
+license=('GPL-2.0-or-later')
 makedepends=('cmake' 'git' 'kodi-dev')
-depends=('kodi' 'p8-platform')
+depends=('kodi' 'p8-platform' 'tinyxml' 'libstdc++' 'libgcc' 'glibc')
 provides=('kodi-platform')
 conflicts=('kodi-platform')
 source=("${pkgname}::git+https://github.com/xbmc/kodi-platform.git")
