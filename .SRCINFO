@@ -3,8 +3,10 @@ pkgbase = libmirisdr5-git
 	pkgver = r32.e9cd752
 	pkgrel = 1
 	url = https://github.com/ericek111/libmirisdr-5
-	arch = any
-	license = GPL
+	arch = x86_64
+	arch = armv7h
+	arch = aarch64
+	license = GPL-2.0-or-later
 	makedepends = git
 	makedepends = cmake
 	depends = libusb>=1.0

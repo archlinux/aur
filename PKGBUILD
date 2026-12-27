@@ -3,9 +3,9 @@ pkgname=libmirisdr5-git
 pkgver=r32.e9cd752
 pkgrel=1
 pkgdesc="LibUSB driver for Mirics MSi001 + MSi2500 SDR devices"
-arch=('any')
+arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/ericek111/libmirisdr-5"
-license=('GPL')
+license=('GPL-2.0-or-later')
 depends=('libusb>=1.0')
 makedepends=('git' 'cmake')
 # libmirisdr-git is there only for soapyosmo-git
