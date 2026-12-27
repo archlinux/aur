@@ -1,12 +1,13 @@
 pkgbase = ente-cli
 	pkgdesc = A Command Line Utility for exporting data from Ente.
 	pkgver = 0.4.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ente.com
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
+	makedepends = git
 	depends = dbus
 	depends = glibc
 	depends = libgcc
