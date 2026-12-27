@@ -1,31 +1,47 @@
 pkgbase = giligili-bin
 	pkgdesc = A native Bilibili desktop client
-	pkgver = 0.1.24
+	pkgver = 0.1.25
 	pkgrel = 1
 	url = https://giligili.wenmou.top/
 	arch = x86_64
 	license = MIT
+	depends = alsa-lib
 	depends = fontconfig
+	depends = freetype2
+	depends = fribidi
 	depends = glib-networking
 	depends = glib2
 	depends = glibc
+	depends = gnutls
+	depends = harfbuzz
+	depends = lcms2
 	depends = libcrypto.so=4-64
 	depends = libgcc
 	depends = libglvnd
-	depends = libmpv.so=2-64
+	depends = libpulse
 	depends = libssl.so=4-64
+	depends = libstdc++
+	depends = libva
+	depends = libvdpau
+	depends = libx11
 	depends = libxcb
+	depends = libxext
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
+	depends = libxpresent
+	depends = libxrandr
+	depends = libxss
 	depends = mesa
-	depends = mpv
 	depends = openssl
+	depends = vulkan-icd-loader
 	depends = wayland
-	provides = giligili=0.1.24
+	depends = zimg
+	depends = zlib
+	provides = giligili=0.1.25
 	conflicts = giligili
 	options = !strip
 	options = !debug
-	source = giligili-0.1.24-arch-x64.pkg.tar.zst::https://github.com/mengdehong/GiliGili/releases/download/v0.1.24/giligili-arch-x64.pkg.tar.zst
-	sha256sums = 5feb159b3e0d975efa72afd11b528d334424fb31dfd986bb0534207da993e0e4
+	source = giligili-0.1.25-arch-x64.pkg.tar.zst::https://github.com/mengdehong/GiliGili/releases/download/v0.1.25/giligili-arch-x64.pkg.tar.zst
+	sha256sums = 8995c7a7f7272130c742c659a099d03dca84929979317df43ac307ade24ab446
 
 pkgname = giligili-bin
