@@ -160,3 +160,19 @@ azur-promilia --nofade restore           # 从备份还原
 
 想用自备的补丁文件时，把 `patch.json` 和 `rjmh704fkrsjimysndpsg.r` 放到
 `~/.local/share/azur-promilia/nofade/`，或设 `AZUR_NOFADE_DIR` 指向该目录。
+
+## 4K 下鼠标光标太小
+
+Wine 的 X11 光标由 libXcursor 加载，读取 `XCURSOR_SIZE`。用启动参数放大：
+
+```bash
+azur-promilia --cursor-size 48     # 4K 下常用 48～64
+```
+
+想长期生效，写进本地配置 `~/.config/azur-promilia/env`：
+
+```bash
+export AZUR_CURSOR_SIZE=48
+```
+
+不写则跟随桌面（默认 24）。

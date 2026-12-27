@@ -79,6 +79,9 @@ setup_env() {
     # 帧率监控默认关闭；设置 AZUR_DXVK_HUD 才启用
     [ -n "${AZUR_DXVK_HUD:-}" ] && export DXVK_HUD="$AZUR_DXVK_HUD"
 
+    # 4K 下 Wine 的 X11 光标偏小：AZUR_CURSOR_SIZE=48 可放大（libXcursor 读取）
+    [ -n "${AZUR_CURSOR_SIZE:-}" ] && export XCURSOR_SIZE="$AZUR_CURSOR_SIZE"
+
     RUN=()
     if [ "${AZUR_MANGOHUD:-0}" = "1" ]; then
         have mangohud || die "AZUR_MANGOHUD=1 但未安装 mangohud"
@@ -402,6 +405,7 @@ usage() {
   --bridge        桥接登录：登录面板显示在 Linux 原生窗口（登录失效时用）
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
+  --cursor-size N 放大/缩小游戏内鼠标光标（4K 下写 48，默认跟随桌面）
   --nofade        反虚化补丁：status | install --accept-risk | restore
                   （仅国服；资源随包分发，默认不应用）
 
@@ -551,6 +555,23 @@ guide_nofade() {
     echo "  azur-promilia --nofade install --accept-risk"
     echo "  azur-promilia --nofade restore"
 }
+
+# --cursor-size 可放在任意位置，其余参数原样交给后面的模式分发
+_rest=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --cursor-size)
+            [ $# -ge 2 ] || die "--cursor-size 需要数值，例如 --cursor-size 48"
+            export AZUR_CURSOR_SIZE="$2"
+            shift 2
+            ;;
+        *)
+            _rest+=("$1")
+            shift
+            ;;
+    esac
+done
+set -- "${_rest[@]+"${_rest[@]}"}"
 
 MODE="${1:-}"
 case "$MODE" in
