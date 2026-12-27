@@ -1,7 +1,7 @@
 pkgbase = ppd-rs
 	pkgdesc = Ultra-low-RAM standalone Rust replacement for tuned-ppd and power-profiles-daemon
 	pkgver = 0.1.2
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/hereparvezali/ppd-rs
 	arch = x86_64
 	arch = aarch64
@@ -18,6 +18,6 @@ pkgbase = ppd-rs
 	conflicts = tlp-pd
 	backup = etc/ppd-rs.conf
 	source = ppd-rs-0.1.2.tar.gz::https://github.com/hereparvezali/ppd-rs/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = 3ad916830c5014aa77e90dd408cf933b1078840a325db4a8f10c50c298d307bd
+	sha256sums = 6b6fd07865da1840b014e3c945a6ce41fcb86d87a6f45945d79c5cfac7df23c6
 
 pkgname = ppd-rs
