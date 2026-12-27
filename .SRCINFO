@@ -1,8 +1,8 @@
 pkgbase = mxtui-git
 	pkgdesc = Lightweight, keyboard-first Matrix client for the terminal
-	pkgver = 0.1.0.r0.ge77a853
+	pkgver = 0.1.1.r2.ge1dfb47
 	pkgrel = 1
-	url = https://git.punjwani.pm/Mattia/MxTUI
+	url = https://github.com/MattiaPun/MxTUI
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -15,7 +15,7 @@ pkgbase = mxtui-git
 	provides = mxtui
 	conflicts = mxtui
 	options = !debug
-	source = git+https://git.punjwani.pm/Mattia/MxTUI.git
+	source = git+https://github.com/MattiaPun/MxTUI.git
 	sha256sums = SKIP
 
 pkgname = mxtui-git

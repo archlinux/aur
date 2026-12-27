@@ -2,11 +2,11 @@
 
 pkgname=mxtui-git
 _pkgname=MxTUI
-pkgver=0.1.0.r0.ge77a853
+pkgver=0.1.1.r2.ge1dfb47
 pkgrel=1
 pkgdesc="Lightweight, keyboard-first Matrix client for the terminal"
 arch=('x86_64' 'aarch64')
-url="https://git.punjwani.pm/Mattia/MxTUI"
+url="https://github.com/MattiaPun/MxTUI"
 license=('MIT')
 makedepends=('go>=2:1.27' 'git')
 optdepends=('libnotify: desktop notifications'
