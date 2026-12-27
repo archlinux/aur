@@ -1,0 +1,21 @@
+pkgbase = bartizan
+	pkgdesc = SSH terminals and remote browsing
+	pkgver = 0.11.15
+	pkgrel = 1
+	url = https://github.com/ryanpetris/bartizan
+	arch = x86_64
+	license = MIT
+	makedepends = nodejs>=24
+	makedepends = npm
+	makedepends = python
+	depends = electron44
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = openssh
+	optdepends = xdg-utils: open links in an external browser
+	source = bartizan-0.11.15.tar.gz::https://github.com/ryanpetris/bartizan/archive/v0.11.15.tar.gz
+	b2sums = a61392908ce2a537fe155ca6766a6704e4e250ff9ad6a02ee0fd84e0b0030b994a6862389e502aa5d225db90aaa980c83ad0cfad0599746cda36fa88ad5abedc
+
+pkgname = bartizan
