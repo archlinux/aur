@@ -1,13 +1,14 @@
 pkgbase = vvenc
 	pkgdesc = A H.266/VVC (Versatile Video Coding) encoder
 	pkgver = 1.14.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/fraunhoferhhi/vvenc/
 	arch = x86_64
 	license = BSD-3-Clause-Clear
 	makedepends = cmake
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	source = https://github.com/fraunhoferhhi/vvenc/archive/v1.14.0/vvenc-1.14.0.tar.gz
 	sha256sums = dd43d061d59dbc0d9b9ae5b99cb40672877dd811646228938f065798939ee174
 

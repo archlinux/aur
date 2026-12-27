@@ -3,14 +3,15 @@
 
 pkgname=vvenc
 pkgver=1.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A H.266/VVC (Versatile Video Coding) encoder'
 arch=('x86_64')
 url='https://github.com/fraunhoferhhi/vvenc/'
 license=('BSD-3-Clause-Clear')
 depends=(
-    'gcc-libs'
-    'glibc')
+    'glibc'
+    'libgcc'
+    'libstdc++')
 makedepends=(
     'cmake')
 source=("https://github.com/fraunhoferhhi/vvenc/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
@@ -24,7 +25,7 @@ build() {
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
         -DCMAKE_SKIP_RPATH:BOOL='YES' \
         -DVVENC_INSTALL_FULLFEATURE_APP:BOOL='ON' \
-        -Wno-dev
+        -Wno-author
     cmake --build build
 }
 
