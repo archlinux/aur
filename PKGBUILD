@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=bioma-shell
-_tag=v1.0.0-beta.116
-pkgver=1.0.0beta116
+_tag=v1.0.0-beta.118
+pkgver=1.0.0beta118
 pkgrel=1
 pkgdesc="Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ depends=(
     # the version this release was made against, within the same minor series.
     # Never an exact pin: AUR helpers install a rebuilt dependency in its own
     # transaction, and an exact pin on the installed shell refuses it.
-    'genoma>=0.1.46'
+    'genoma>=0.1.58'
     'genoma<0.2.0'
     'python'
     # The calendar's recurrences, and the feed addresses it keeps in the
@@ -106,6 +106,7 @@ optdepends=(
     'floema: the suite'"'"'s terminal (AUR)'
     'meristema: the suite'"'"'s calculator, which a sum in the launcher goes on in (AUR)'
     'stigma: the suite'"'"'s screenshot editor, which a screenshot'"'"'s notification offers (AUR)'
+    'soma: the suite'"'"'s system monitor, which the vitals cell opens (AUR)'
     'whisper-cpp: dictation, the engine'
     'ggml-vulkan: dictation on the GPU; without it, the CPU'
     'whisper.cpp-model-large-v3-turbo-q5_0: dictation, the model (AUR)'
@@ -125,7 +126,7 @@ install=bioma-shell.install
 # but one switched off here must not come back with the next update.
 backup=('etc/xdg/autostart/bioma.desktop')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('da19e5e942fc3df73584f080fe5fd7f555c1d6f3284786f5704b156fa4a1c69b')
+sha256sums=('9e893fdfa31a02745dccc0d736e4beaa70bbcd0e1abd9c396dadbd3c92dc4cae')
 
 _srcdir() {
     printf '%s/Bioma-%s' "$srcdir" "${_tag#v}"
