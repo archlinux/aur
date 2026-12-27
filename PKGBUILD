@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Interactive ls built with rust"
 
-pkgver=1.9.3
+pkgver=1.10.0
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -33,7 +33,7 @@ optdepends=(
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('32d85f223c5e86751c9755be94f94b26f3f42450caa31b5d787bfec48afed47b')
+sha256sums=('e6c9d99216e8cd6c9e263514a1278fcc1e96b49ebe1220ac7531452d8ee95b7d')
 
 
 prepare() {

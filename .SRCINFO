@@ -1,6 +1,6 @@
 pkgbase = lsi
 	pkgdesc = Interactive ls built with rust
-	pkgver = 1.9.3
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/aissasell/lsi
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = lsi
 	provides = lsi
 	options = !lto
 	options = !strip
-	source = lsi-1.9.3.tgz::https://github.com/aissasell/lsi/archive/1.9.3.tar.gz
-	sha256sums = 32d85f223c5e86751c9755be94f94b26f3f42450caa31b5d787bfec48afed47b
+	source = lsi-1.10.0.tgz::https://github.com/aissasell/lsi/archive/1.10.0.tar.gz
+	sha256sums = e6c9d99216e8cd6c9e263514a1278fcc1e96b49ebe1220ac7531452d8ee95b7d
 
 pkgname = lsi
