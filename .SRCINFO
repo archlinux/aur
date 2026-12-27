@@ -1,0 +1,28 @@
+pkgbase = clash-phoenix-bin
+	pkgdesc = Native GPUI desktop interface for Mihomo
+	pkgver = 2.8.0
+	pkgrel = 1
+	url = https://github.com/luminebitten/clash-phoenix
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = openssl
+	depends = vulkan-icd-loader
+	depends = wayland
+	depends = xdg-utils
+	provides = clash-phoenix=2.8.0
+	conflicts = clash-phoenix
+	options = !strip
+	options = !debug
+	source = https://github.com/luminebitten/clash-phoenix/releases/download/v2.8.0/Clash.Phoenix-2.8.0-archlinux-x86_64.tar.gz
+	sha256sums = 440bd069667ba8a1cdbf28759756f40dc9cd29171efc7ed773db87e076ff2cbe
+
+pkgname = clash-phoenix-bin
