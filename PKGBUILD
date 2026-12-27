@@ -11,7 +11,7 @@ pkgdesc="Rust implementation of grep"
 arch=('x86_64')
 url="https://github.com/uutils/grep"
 license=('MIT')
-depends=(gcc-libs oniguruma)
+depends=(libgcc oniguruma)
 makedepends=(pkgconf rust git)
 optdepends=("rust-src: optimize with RUSTC_BOOTSTRAP=1")
 conflicts=(uutils-grep)

@@ -8,7 +8,7 @@ pkgbase = uutils-grep-git
 	makedepends = pkgconf
 	makedepends = rust
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	depends = oniguruma
 	optdepends = rust-src: optimize with RUSTC_BOOTSTRAP=1
 	provides = uutils-grep
