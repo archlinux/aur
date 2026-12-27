@@ -2,7 +2,7 @@
 pkgname=nuvio-desktop-bin
 _pkgver=0.1.45-beta
 pkgver=0.1.45beta
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop media app to browse, organize, and play media from sources you add"
 arch=('x86_64')
 
@@ -18,13 +18,14 @@ depends=(
   'expat'
   'fontconfig'
   'freetype2'
-  'gcc-libs'
   'glib-networking'
   'glibc'
   'gst-libav'
   'gst-plugins-good'
+  'libgcc'
   'libglvnd'
   'libpng'
+  'libstdc++'
   'libx11'
   'libxcomposite'
   'libxext'
