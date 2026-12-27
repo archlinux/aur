@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GSVA
-_pkgver=3.0.11
+_pkgver=3.0.14
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -33,17 +33,12 @@ depends=(
   r-summarizedexperiment
 )
 optdepends=(
-  r-arrow
   r-batchtools
   r-biocstyle
   r-bluster
-  r-data.table
-  r-dbi
   r-doparallel
-  r-duckdb
   r-edger
   r-foreach
-  r-future
   r-genefilter
   r-ggplot2
   r-ggspavis
@@ -54,24 +49,18 @@ optdepends=(
   r-org.hs.eg.db
   r-parallelly
   r-patchwork
-  r-plotly
-  r-promises
   r-rcolorbrewer
   r-rmarkdown
   r-runit
   r-scrapper
-  r-shiny
-  r-shinybusy
-  r-shinydashboard
-  r-shinyjs
   r-stexampledata
   r-sva
   r-tenxpbmcdata
   r-tenxvisiumdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ae841224c2512e0dbfd37a42cdc55a5d')
-b2sums=('9674cbc83a0440b5224de06cb98326d58c3f02916a044426be045616f32a19e40c165f03d0b0a54b2a4575db3c343558d0c824fd270019583263ca49920ee429')
+md5sums=('670bb9a630a86e5462b4ca8f064ff35b')
+b2sums=('5af4ec132f043686a092bfcb5d3ac51b855801cde2c65a6b77bee9bebc2cf59e913c45c372a3aff67e179889496456f4d984e8fc6ad60d694b9e844d27332f7a')
 
 build() {
   mkdir build
