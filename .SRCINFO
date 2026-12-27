@@ -1,0 +1,20 @@
+pkgbase = lull
+	pkgdesc = A calm markdown editor with vim keys
+	pkgver = 1.2
+	pkgrel = 1
+	url = https://git.flouda.net/arch/lull
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = gtksourceview5
+	depends = gdk-pixbuf2
+	depends = tree-sitter
+	depends = tree-sitter-markdown
+	depends = hicolor-icon-theme
+	source = lull-1.2.tar.gz::https://git.flouda.net/arch/lull/archive/v1.2.tar.gz
+	sha256sums = bf30ce1f8e2f341b6601a7723ef3ed03e97ba38778bb1b9b94cd748a76238bed
+
+pkgname = lull
