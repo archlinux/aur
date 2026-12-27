@@ -15,18 +15,17 @@ and a `/usr/bin/codemeyo` launcher, plus a desktop entry and icon.
 
 ## Source URL
 
-Upstream publishes Linux builds only through the e-mail form at
-<https://codemeyo.com/download/linux>; the form streams the file and exposes no
-versioned URL. The desktop auto-updater serves the very same artifact from a
-public, login-free endpoint:
+Upstream's download page asks visitors who are not signed in for an e-mail
+address and a browser check. The desktop app's updater is public and describes
+the latest release, including its download URL:
 
 ```
-https://codemeyo.com/api/v1/updater/files/91
+https://codemeyo.com/api/v1/updater/latest/linux-x86_64
 ```
 
-`91` currently maps to `CodeMeYo_2.0.2_amd64.AppImage` (sha256
-`14cc29…f588`), which is exactly the file the download form returns. The
-`_fileid` variable in the PKGBUILD tracks it.
+For 2.1.5 that URL is `https://codemeyo.com/api/v1/updater/files/171`
+(`CodeMeYo_2.1.5_amd64.AppImage`, sha256 `28bcbc…5d7b`). The `_fileid` variable
+in the PKGBUILD tracks it. Old ids stop resolving after a newer release.
 
 ### Why `makepkg` used to fail with HTTP 403
 
@@ -50,12 +49,10 @@ changes; if upstream ever serves these files without the firewall, the
 
 ## Updating
 
-1. Download the latest Linux AppImage from the form and note its filename.
-2. Find the matching public id by checking
-   `https://codemeyo.com/api/v1/updater/files/<id>` — the
-   `Content-Disposition` header reports the filename. Ids are sequential, so
-   start near the current `_fileid`.
-3. Update `pkgver`, `_fileid`, and `sha256sums`, then run
+1. Fetch `https://codemeyo.com/api/v1/updater/latest/linux-x86_64` and read
+   `version` and the file id at the end of `url`.
+2. Update `pkgver`, `_fileid` and `sha256sums` (the JSON also carries a
+   minisign `signature` for the file), then run
    `makepkg --printsrcinfo > .SRCINFO` and rebuild.
 
 ## Notes

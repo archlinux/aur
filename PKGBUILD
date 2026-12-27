@@ -1,7 +1,7 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 
 pkgname=codemeyo-bin
-pkgver=2.0.2
+pkgver=2.1.5
 pkgrel=1
 pkgdesc='Multi-LLM autonomous coding agent with Claude, GPT, Grok, Gemini, DeepSeek, Mistral, Ollama and Groq support'
 arch=('x86_64')
@@ -12,16 +12,14 @@ provides=('codemeyo')
 conflicts=('codemeyo')
 options=('!strip' '!debug')
 
-# Upstream gates the Linux installer behind an e-mail form at
-# https://codemeyo.com/download/linux, so no versioned download URL exists.
-# The desktop updater serves the exact same artifact from a public file id;
-# this package tracks that endpoint.
+# Upstream's download page sits behind an e-mail form and a browser check. The
+# app's own updater is public and serves the same AppImage:
+#   https://codemeyo.com/api/v1/updater/latest/linux-x86_64
 #
-# To update, download the latest Linux AppImage from the form, then locate the
-# matching public id at https://codemeyo.com/api/v1/updater/files/<id> (its
-# Content-Disposition header carries the file name). Bump pkgver, _fileid and
-# the checksums.
-_fileid=91
+# To update, read "version" and the file id at the end of "url" from that JSON,
+# then bump pkgver, _fileid and the checksums. Old file ids stop resolving once
+# a newer release is out.
+_fileid=171
 
 # codemeyo.com is fronted by a firewall that answers HTTP 403 to curl's stock
 # User-Agent ("curl/8.x") on a cold connection; any browser-like UA passes and
@@ -35,7 +33,7 @@ DLAGENTS=('http::/usr/bin/curl -fLC - -A Mozilla/5.0 --retry 5 --retry-delay 10 
 source=("CodeMeYo_${pkgver}_amd64.AppImage::https://codemeyo.com/api/v1/updater/files/${_fileid}"
         'codemeyo.desktop'
         'codemeyo.png')
-sha256sums=('14cc293cce335ecbd4f50df481ff5871c8f8fa1cbcdf4cb85ef17ea00082f588'
+sha256sums=('28bcbcfb520847017d82c63e2736c6a71e1a8f07c83d43581d06ff0242145d7b'
             '322b6c50a4e434e57cd88498159573981321c3187039e7dbaf94d6485718d61c'
             '6c7660390d65217fe8de0892862254f47aee77e0af7096c75b8bfe168c5403f7')
 
