@@ -2,7 +2,7 @@
 
 pkgauthor="ashuttl"
 pkgname="linecast"
-pkgver=2.15.2
+pkgver=2.16.0
 pkgrel=1
 pkgdesc="Weather, sunlight, tides, radar, the moon, and maps, in your terminal"
 
@@ -24,7 +24,7 @@ depends=('python' 'python-truststore')
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/v${pkgver}.tar.gz")
-sha256sums=('7ad0d9a659becbcc5e0950b6c7964f007812f46a127285993007a574280faef3')
+sha256sums=('80f974db9d7777f07ae9f2d5b56848574599bf49f1e987cc9eb5ea683c73c5b2')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
