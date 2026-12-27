@@ -2,7 +2,7 @@
 _pkgname=anymex
 _PkgName=AnymeX
 pkgname=${_pkgname}-bin
-pkgver=3.2.3
+pkgver=3.2.4
 pkgrel=1
 arch=(x86_64)
 pkgdesc='An Open Source app for Tracking Multi Service (AL, MAL, SIMKL)'
@@ -12,10 +12,10 @@ provides=(${_pkgname}=${pkgver})
 depends=('libepoxy' 'gdk-pixbuf2' 'pango' 'webkit2gtk-4.1' 'harfbuzz' 'libsoup3' 'glibc' 'fontconfig' 'cairo' 'hicolor-icon-theme' 'glib2' 'gcc-libs' 'mpv' 'zlib-ng-compat' 'gtk3' 'at-spi2-core')
 conflicts=(anymex)
 _appimage="${_PkgName}-${pkgver}.AppImage"
-source=("${_appimage}::${url}/releases/download/v3.2.3/${_PkgName}-Linux.AppImage"
-        "LICENSE-${pkgver}.md::https://raw.githubusercontent.com/RyanYuuki/AnymeX/refs/tags/v3.2.3/LICENSE.md")
+source=("${_appimage}::${url}/releases/download/v3.2.4/${_PkgName}-Linux.AppImage"
+        "LICENSE-${pkgver}.md::https://raw.githubusercontent.com/RyanYuuki/AnymeX/refs/tags/v3.2.4/LICENSE.md")
 noextract=(${_appimage})
-sha256sums=('47ba6117b156b14a902da839d6142a1d6e758d1cd459b17b1b3f8324e19e09ed' 'SKIP')
+sha256sums=('d3958dab68d1c304e57e60d7fcbca3e1706409f03d2b95ab10f142e9756e23f9' 'SKIP')
 
 prepare() {
     chmod +x "${_appimage}"
