@@ -24,13 +24,13 @@ fi
 
 pkgname=obs-face-tracker
 pkgver=0.9.1
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="This plugin provide video filters for face detection and face tracking for mainly a speaking person"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/face-tracker.1294/"
 license=(GPL-2.0-or-later)
-depends=("obs-studio>=31" "obs-face-tracker-dlib-models-git" "glibc" "gcc-libs" "qt6-base")
+depends=("obs-studio>=31" "obs-face-tracker-dlib-models-git" "glibc" "libgcc" "libstdc++" "qt6-base")
 makedepends=("cmake" "git")
 options=('debug')
 source=(
@@ -74,7 +74,8 @@ build() {
   -DLINUX_PORTABLE=OFF \
   -DQT_VERSION=6 \
   -DDLIB_USE_CUDA=$OBS_FT_ENABLE_CUDA \
-  -DENABLE_DATAGEN=ON
+  -DENABLE_DATAGEN=ON \
+  -DCMAKE_CXX_FLAGS="-Wno-error=deprecated-declarations -Wno-error=unused-but-set-variable -Wno-error=maybe-uninitialized"
 
   make -C build
   
