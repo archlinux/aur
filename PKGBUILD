@@ -3,12 +3,12 @@
 
 pkgname=recompia-bin
 pkgver=0.28.3 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
-pkgrel=1
+pkgrel=2
 pkgdesc="Pokopia recompilation launcher with multiplayer support (requires game files)"
 arch=('x86_64')
 url="https://github.com/Dittobyte/Recompia"
 license=('GPL-3.0-only' 'MIT' 'BSD-3-Clause' 'Apache-2.0' 'CC0-1.0' 'custom')
-depends=('bash' 'coreutils' 'glibc' 'gcc-libs' 'fuse2' 'gtk3' 'webkit2gtk-4.1' 'vulkan-icd-loader' 'xdg-utils')
+depends=('bash' 'coreutils' 'glibc' 'libgcc' 'libstdc++' 'fuse2' 'gtk3' 'webkit2gtk-4.1' 'vulkan-icd-loader' 'xdg-utils')
 optdepends=('steam: install Proton Experimental to build shaders and run the game'
             'umu-launcher: alternative Proton runner without Steam'
             'wine: alternative Windows runtime')
