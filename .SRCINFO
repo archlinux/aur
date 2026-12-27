@@ -1,0 +1,20 @@
+pkgbase = inkpot-git
+	pkgdesc = A paint program for Linux where everything you draw stays an object
+	pkgver = 1.5.0.r2.ga8dae9c
+	pkgrel = 1
+	url = https://github.com/Neklor/Inkpot
+	arch = any
+	license = GPL-3.0
+	makedepends = cmake
+	makedepends = pkgconf
+	makedepends = git
+	makedepends = vulkan-headers
+	makedepends = svgo
+	depends = qt6-base
+	depends = libheif
+	depends = libglvnd
+	provides = inkpot
+	source = git+https://github.com/Neklor/Inkpot.git
+	sha256sums = SKIP
+
+pkgname = inkpot-git
