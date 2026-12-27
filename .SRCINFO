@@ -1,6 +1,6 @@
 pkgbase = angie-mod-njs
 	pkgdesc = nginScript module for angie
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/nginx/njs
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = angie-mod-njs
 	makedepends = angie-src
 	depends = angie
 	depends = libxslt
-	source = njs-1.0.2.tar.gz::https://github.com/nginx/njs/archive/refs/tags/1.0.2.tar.gz
-	sha256sums = 84a114499fa6878d3ec52b99c1cf2874a91eb0d915408f418a2b1279519f09ae
+	source = njs-1.0.3.tar.gz::https://github.com/nginx/njs/archive/refs/tags/1.0.3.tar.gz
+	sha256sums = 05e5a4d29aeeef7b6aa53d7824a5e56d628495555e03eea7835ac000bae63f06
 
 pkgname = angie-mod-njs

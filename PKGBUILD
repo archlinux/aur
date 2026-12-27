@@ -1,7 +1,7 @@
 # Maintainer: Vladislav Minakov <v@minakov.pro>
 
 pkgname=angie-mod-njs
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='nginScript module for angie'
 arch=('x86_64')
@@ -10,7 +10,7 @@ makedepends=('angie-src')
 url="https://github.com/nginx/njs"
 license=('CUSTOM')
 source=(njs-$pkgver.tar.gz::https://github.com/nginx/njs/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=('84a114499fa6878d3ec52b99c1cf2874a91eb0d915408f418a2b1279519f09ae')
+sha256sums=('05e5a4d29aeeef7b6aa53d7824a5e56d628495555e03eea7835ac000bae63f06')
 
 prepare() {
 	mkdir -p build
