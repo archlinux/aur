@@ -1,6 +1,6 @@
 pkgbase = r-reticulate
 	pkgdesc = Interface to 'Python'
-	pkgver = 1.47.0
+	pkgver = 1.48.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=reticulate
 	arch = x86_64
@@ -34,10 +34,11 @@ pkgbase = r-reticulate
 	optdepends = r-glue
 	optdepends = r-knitr
 	optdepends = r-pillar
+	optdepends = r-pkgload
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/reticulate_1.47.0.tar.gz
-	md5sums = 1817969be3b4e43bcaabe22e4d3cecc1
-	b2sums = c114a5bfe34a0db4789396883d1c6220a03add3fcdca568d7b8c49fe85b2ea6c835d15bbe111176cf5db055cabcc7987152eb4d9fa230a94649006ae00aa969e
+	source = https://cran.r-project.org/src/contrib/reticulate_1.48.0.tar.gz
+	md5sums = d14572d40462d96255caf42dc8ac2d6e
+	b2sums = 4901953e0fd7098e1e6082a511ef161c5f09c77b97222c6c4713f93e516789cba9079d899425058fefffb1627469685084b04a3fe0192e245cfe118e1e49289b
 
 pkgname = r-reticulate
