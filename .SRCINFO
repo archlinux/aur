@@ -1,7 +1,7 @@
 pkgbase = gnome-webapps-git
 	pkgdesc = Install websites as desktop applications on the GNOME desktop.
-	pkgver = 0.6.0.r0.g7482f2c
-	pkgrel = 3
+	pkgver = 0.6.0.r33.g3261b11
+	pkgrel = 2
 	url = https://codeberg.org/eyekay/webapps
 	arch = any
 	license = GPL-3.0-or-later

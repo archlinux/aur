@@ -2,7 +2,7 @@
 
 pkgname=gnome-webapps-git
 pkgver=0.6.0.r33.g3261b11
-pkgrel=1
+pkgrel=2
 pkgdesc="Install websites as desktop applications on the GNOME desktop."
 arch=("any")
 
@@ -41,6 +41,12 @@ sha256sums=(
     'SKIP'
 )
 
+prepare() {
+    cd "${srcdir}/${pkgname%-git}"
+
+    # Strict validation needs network access and fails on dead screenshot URLs
+    sed -i "s/'validate', appstream_file/'validate-relax', '--nonet', appstream_file/" data/meson.build
+}
 
 build() {
     arch-meson ${pkgname%-git} build
