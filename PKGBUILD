@@ -1,7 +1,7 @@
-# Contributor: taotieren <admin@taotieren.com>
+# Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=fantascene-dynamic-wallpaper
-pkgver=2.1.6
+pkgver=2.1.8
 pkgrel=1
 pkgdesc="dynamic wallpaper. A very nice animated wallpaper on X11 systems.Support Movie and Web animated wallpaper."
 arch=($CARCH)
@@ -12,7 +12,6 @@ conflicts=(${pkgname} ${pkgname}-git)
 _qt=qt6
 depends=(
     glib2
-    libgcc_s.so
     libstdc++.so
     libglvnd
     libx11
@@ -23,16 +22,16 @@ depends=(
     ${_qt}-charts
     ${_qt}-base
     ${_qt}-multimedia
+    ${_qt}-webengine
 )
 makedepends=(
     git
     ${_qt}-tools
-    ${_qt}-webengine
-    pkgconfig
+    pkgconf
     make
 )
 source=("${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('3fd78e82aa951985b0fd7d4299ee3500d1af24fbcd21a4576d972429f60962ca')
+sha256sums=('4d783c439ba42f2ae2643bd92b15a234420361a7239582edd2f431d5cddf8c60')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
