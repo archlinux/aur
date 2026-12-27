@@ -1,7 +1,7 @@
 pkgbase = csview-git
-	pkgdesc = Pretty and fast csv viewer for cli with cjk/emoji support
+	pkgdesc = Pretty and fast csv viewer for cli with cjk/emoji support (development version)
 	pkgver = 1.3.4.r30.gcb2178a
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wfxr/csview
 	arch = x86_64
 	license = MIT OR Apache-2.0
