@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=carryout
-pkgver=0.2.0
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Resumable, verifying downloader for multi-part Google Takeout exports"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('65372e94bf36ed2de49e9dba3cc75341db8bfec567fd6d97d411bced684039f9')
+sha256sums=('8a4aacf7be70a35ec0f01e23dfd9918dfb960232c7b1d23def22e6fb5d61361f')
 
 # Arch Go package guidelines: the repository's go, never a downloaded
 # toolchain (go.mod asks for go1.24), modules fetched in prepare() (there are
