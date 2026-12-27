@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=recount3
-_pkgver=1.24.21
+_pkgver=1.24.22
 pkgname=r-${_pkgname,,}
-pkgver=1.24.21
+pkgver=1.24.22
 pkgrel=1
 pkgdesc='Explore and download data from the recount3 project'
 arch=('any')
@@ -34,7 +34,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('43197ee858bcb59193b794e867db2e2dd5780bde00cf82da16b5d7af8322408a')
+sha256sums=('e85ec5283359b68043c4e08b20a0e59390496082cbbeee37263b1dcb82b0085b')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
