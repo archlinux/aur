@@ -3,16 +3,16 @@
 pkgname=knap-bin
 _pkgname=knap
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Ultra-lightweight pure-Rust native Obsidian-flavored Markdown previewer with CJK+Latin Knuth-Plass line breaking'
 arch=('x86_64')
 url='https://github.com/AkiraLyu/knap'
 license=('MIT')
 depends=(
   'fontconfig'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
 )
 optdepends=(
   'wayland: Wayland display support'

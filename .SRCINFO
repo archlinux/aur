@@ -1,14 +1,14 @@
 pkgbase = knap-bin
 	pkgdesc = Ultra-lightweight pure-Rust native Obsidian-flavored Markdown previewer with CJK+Latin Knuth-Plass line breaking
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AkiraLyu/knap
 	arch = x86_64
 	license = MIT
 	depends = fontconfig
-	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	optdepends = wayland: Wayland display support
 	optdepends = libxkbcommon: Wayland keyboard input
 	optdepends = libx11: X11 display support
