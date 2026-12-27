@@ -3,7 +3,7 @@
 # under resources/bin, so it doesn't depend on the upmix-core-bin package.
 
 pkgname=upmix-desktop-bin
-pkgver=2.0.1
+pkgver=2.0.3
 pkgrel=3
 pkgdesc="Stereo to 5.1 upmixer: Electron + Chromium GUI with liquid/frosted glass, Material You, Monet (prebuilt)"
 arch=('x86_64')
