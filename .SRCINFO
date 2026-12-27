@@ -1,7 +1,7 @@
 pkgbase = tuigreet-conway
-	pkgdesc = Tuigreet with a personal Carbon-14 Conway Life theme
+	pkgdesc = tuigreet with an animated Conway's Game of Life background
 	pkgver = 0.11.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ScottishTapWater/tuigreet-conway
 	arch = x86_64
 	license = GPL-3.0-only

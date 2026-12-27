@@ -1,8 +1,8 @@
 # Maintainer: James McMahon
 pkgname=tuigreet-conway
 pkgver=0.11.2
-pkgrel=1
-pkgdesc='Tuigreet with a personal Carbon-14 Conway Life theme'
+pkgrel=2
+pkgdesc="tuigreet with an animated Conway's Game of Life background"
 arch=('x86_64')
 url='https://github.com/ScottishTapWater/tuigreet-conway'
 license=('GPL-3.0-only')
