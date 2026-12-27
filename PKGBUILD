@@ -3,7 +3,7 @@
 pkgname=flashburn
 pkgver=0.1.0
 pkgrel=1
-pkgdesc="Terminal wizard for writing disk images to USB sticks and SD cards"
+pkgdesc="TUI disk image writer for USB sticks and SD cards with checksum verification and compressed image support, written in Rust"
 arch=('x86_64')
 url="https://github.com/enemyrpg/flashburn"
 license=('GPL-3.0-only')
