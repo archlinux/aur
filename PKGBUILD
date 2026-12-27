@@ -3,12 +3,12 @@
 pkgname=qqm-bin
 _pkgname=qqm
 pkgver=0.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="go-musicfox style QQ Music terminal player with background daemon and MPRIS support (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jinzhongjia/QQMusicApi-rs"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'alsa-lib')
+depends=('glibc' 'libgcc' 'libstdc++' 'alsa-lib')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
