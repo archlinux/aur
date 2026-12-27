@@ -2,7 +2,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=subsync-studio
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Desktop editor for adjusting subtitle timing against video'
 arch=('x86_64')
@@ -51,4 +51,4 @@ package() {
     DESTDIR="$pkgdir" PREFIX=/usr BINARY="$srcdir/target/release/$pkgname" bash scripts/install.sh
 }
 
-sha256sums=('079222f5881df1d44e6cae1678af21e309689813359c26b8e262a1b8d44f056f')
+sha256sums=('c1101b426456a536d9f4d2e859f456cb5f4e0f9ae13956180272f3bbc59e946f')

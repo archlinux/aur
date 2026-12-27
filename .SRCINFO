@@ -1,6 +1,6 @@
 pkgbase = subsync-studio
 	pkgdesc = Desktop editor for adjusting subtitle timing against video
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/isac322/subsync-studio
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = subsync-studio
 	depends = xdg-desktop-portal
 	optdepends = xdg-desktop-portal-gtk: File chooser on desktops without a file chooser portal
 	options = !lto
-	source = subsync-studio-0.1.1.tar.gz::https://github.com/isac322/subsync-studio/archive/v0.1.1.tar.gz
-	sha256sums = 079222f5881df1d44e6cae1678af21e309689813359c26b8e262a1b8d44f056f
+	source = subsync-studio-0.2.0.tar.gz::https://github.com/isac322/subsync-studio/archive/v0.2.0.tar.gz
+	sha256sums = c1101b426456a536d9f4d2e859f456cb5f4e0f9ae13956180272f3bbc59e946f
 
 pkgname = subsync-studio
