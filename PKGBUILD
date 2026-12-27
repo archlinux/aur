@@ -2,13 +2,13 @@
 # Co-Maintainer: Misaka13514 <Misaka13514 at gmail dot com>
 
 pkgname=speedynote-git
-pkgver=0.7.1.r0.g99dcf07
+pkgver=2.0.0.alpha1.r4.ge3f01e2
 pkgrel=1
 pkgdesc="A simple note app with good performance and PDF import support"
 arch=('x86_64')
 url="https://github.com/alpha-liu-01/SpeedyNote"
 license=('MIT')
-depends=('qt6-base' 'qt6-multimedia' 'poppler-qt6' 'sdl2-compat' 'hicolor-icon-theme' 'glibc' 'gcc-libs')
+depends=('qt6-base' 'qt6-svg' 'libmupdf' 'hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('git' 'cmake' 'qt5-tools')
 provides=('speedynote')
 conflicts=('speedynote' 'speedynote-bin')
@@ -46,7 +46,7 @@ package() {
   # DESTDIR="$pkgdir" cmake --install build
 
   # install main application
-  install -Dm755 build/NoteApp "$pkgdir/usr/bin/speedynote"
+  install -Dm755 build/speedynote "$pkgdir/usr/bin/speedynote"
 
   # install translations
   # install -Dm644 build/app_*.qm -t "$pkgdir/usr/share/speedynote/translations/"
