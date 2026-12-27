@@ -1,0 +1,9 @@
+post_install() {
+  if [ -d /usr/share/camofox-browser-bin/camoufox ]; then
+    chmod -R a+rX /usr/share/camofox-browser-bin/camoufox
+  fi
+}
+
+post_upgrade() {
+  post_install
+}

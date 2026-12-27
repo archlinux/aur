@@ -1,14 +1,18 @@
 # Maintainer: coffee <coffee@coffeecat.top>
 # Contributor: coffee
 #
-# Camoufox browser binary (~633MB) is downloaded from GitHub releases at build
-# time and bundled in the package, so pacman manages its lifecycle.
-# The download URL is resolved from the API at build time — no hardcoded
-# asset URL. npm handles Node.js deps.
+# Camoufox browser binary (~1.3GB) is mirrored by the camofox-browser project
+# in its GitHub releases and bundled in the package, so pacman manages its
+# lifecycle. The version is pinned to the npm package's browser-pin.json and
+# verified during build; npm handles Node.js deps.
 
 pkgname=camofox-browser-bin
 pkgver=1.20.0
-pkgrel=1
+pkgrel=2
+install='camofox-browser-bin.install'
+_camoufox_version=158.0.1-beta.41
+_camoufox_mirror=camoufox-backup-428447379
+_camoufox_zip="camoufox-${_camoufox_version}-lin.x86_64.zip"
 pkgdesc="Anti-detection browser server for AI agents — REST API wrapping Camoufox stealth browser engine (Firefox fork with C++-level fingerprint spoofing)"
 arch=('x86_64')
 url="https://github.com/jo-inc/camofox-browser"
@@ -18,8 +22,11 @@ optdepends=(
   'yt-dlp: YouTube transcript extraction plugin'
 )
 makedepends=('nodejs>=22')
-source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/@askjo/camofox-browser/-/camofox-browser-${pkgver}.tgz")
-sha256sums=('SKIP')
+source=(
+  "${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/@askjo/camofox-browser/-/camofox-browser-${pkgver}.tgz"
+  "${_camoufox_zip}::https://github.com/jo-inc/camofox-browser/releases/download/${_camoufox_mirror}/${_camoufox_zip}"
+)
+sha256sums=('SKIP' '3f2eb1d0451fa58e45e43e55f5e6181565069791ae60c0574f0ceb1f01341c33')
 
 prepare() {
   cd "${srcdir}"
@@ -32,7 +39,16 @@ build() {
   # Install production deps (skip scripts to avoid impit's only-allow pnpm check)
   npm install --production --no-audit --no-fund --ignore-scripts 2>&1
 
-  # Rebuild better-sqlite3 native addon (required by camoufox-js)
+  # The npm wrapper pins the Camoufox build it was tested against. Fail early
+  # if the pinned browser source and browser-pin.json ever drift apart.
+  PIN_TAG=$(PIN_FILE="${srcdir}/package/node_modules/camoufox/dist/data-files/browser-pin.json" \
+    node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.env.PIN_FILE, "utf8")).tag || ""))')
+  if [ "${PIN_TAG}" != "v${_camoufox_version}" ]; then
+    echo "ERROR: camofox-browser ${pkgver} pins Camoufox ${PIN_TAG}, but _camoufox_version is v${_camoufox_version}" >&2
+    exit 1
+  fi
+
+  # Rebuild better-sqlite3 native addon (required by camoufox)
   # npm 12 blocks install scripts by default (allow-scripts=[]);
   # we allow it via project-local .npmrc then rebuild only this package.
   echo 'allow-scripts=better-sqlite3' > "${srcdir}/package/.npmrc"
@@ -55,81 +71,6 @@ build() {
   mv package "camofox-browser-${pkgver}"
   tar czf "camofox-browser-${pkgver}-bundle.tgz" "camofox-browser-${pkgver}"
 
-  # Resolve the latest compatible Camoufox browser binary from GitHub releases
-  # Same logic as camoufox-js's CamoufoxFetcher: queries
-  # https://api.github.com/repos/daijro/camoufox/releases and picks the first
-  # non-prerelease/non-draft asset matching camoufox-*-*-lin.x86_64.zip
-  # Uses GITHUB_TOKEN env var if available (5000 req/hr vs 60/hr unauthenticated).
-  echo ":: Querying GitHub releases for Camoufox binary..."
-  cat > "${srcdir}/resolve-camoufox.mjs" << 'NODESCRIPT'
-let data = '';
-process.stdin.on('data', c => data += c);
-process.stdin.on('end', () => {
-  if (!data.trim()) {
-    console.error('Error: Empty response from GitHub API (rate limited or network error).');
-    console.error('Set GITHUB_TOKEN env var for authenticated requests (5000 req/hr).');
-    process.exit(1);
-  }
-  let resp;
-  try {
-    resp = JSON.parse(data);
-  } catch (e) {
-    console.error('Error: Failed to parse GitHub API response:', data.substring(0, 300));
-    process.exit(1);
-  }
-  if (!Array.isArray(resp)) {
-    console.error('Error: GitHub API:', resp.message || JSON.stringify(resp).substring(0, 200));
-    if (resp.message && resp.message.includes('rate limit')) {
-      console.error('Set GITHUB_TOKEN env var for authenticated requests (5000 req/hr).');
-    }
-    process.exit(1);
-  }
-  for (const rel of resp) {
-    if (rel.prerelease || rel.draft) continue;
-    for (const asset of rel.assets) {
-      if (asset.name.includes('lin') && asset.name.includes('x86_64')) {
-        process.stdout.write(asset.name + '\n');
-        process.stdout.write(asset.browser_download_url + '\n');
-        process.stdout.write(String(asset.size) + '\n');
-        process.exit(0);
-      }
-    }
-  }
-  console.error('Error: No compatible Camoufox release found in', resp.length, 'releases.');
-  process.exit(1);
-});
-NODESCRIPT
-
-  # Build curl command with optional GitHub token for higher rate limit
-  GITHUB_AUTH=()
-  if [ -n "${GITHUB_TOKEN:-}" ]; then
-    GITHUB_AUTH=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
-  fi
-  CAMOUFOX_INFO=$(curl -sS "${GITHUB_AUTH[@]}" \
-    "https://api.github.com/repos/daijro/camoufox/releases?per_page=5" | \
-    node "${srcdir}/resolve-camoufox.mjs")
-  CAMOUFOX_FILENAME=$(echo "$CAMOUFOX_INFO" | sed -n '1p')
-  CAMOUFOX_URL=$(echo "$CAMOUFOX_INFO" | sed -n '2p')
-  CAMOUFOX_SIZE=$(echo "$CAMOUFOX_INFO" | sed -n '3p')
-
-  if [ -z "$CAMOUFOX_FILENAME" ]; then
-    echo "Error: could not find a compatible Camoufox release!"
-    exit 1
-  fi
-
-  echo ":: Found: $CAMOUFOX_FILENAME ($((CAMOUFOX_SIZE / 1024 / 1024))MB)"
-  echo ":: URL: $CAMOUFOX_URL"
-
-  # Download with retries and progress
-  curl -L --retry 3 --retry-delay 5 \
-    -o "${srcdir}/${CAMOUFOX_FILENAME}" \
-    "$CAMOUFOX_URL"
-
-  echo ":: Download complete."
-
-  # Record sha256 for verification
-  sha256sum "${srcdir}/${CAMOUFOX_FILENAME}" \
-    > "${srcdir}/${CAMOUFOX_FILENAME}.sha256"
 }
 
 package() {
@@ -151,22 +92,29 @@ package() {
   fi
 
   # Extract Camoufox browser binary to package share dir
-  CAMOUFOX_ZIP=$(ls "${srcdir}"/camoufox-*-lin.x86_64.zip 2>/dev/null | head -1)
+  CAMOUFOX_ZIP=$(ls "${srcdir}"/camou{fox,cat}-*-lin.x86_64.zip 2>/dev/null | head -1)
   if [ -n "$CAMOUFOX_ZIP" ]; then
     PKG_CACHE="${pkgdir}/usr/share/${pkgname}/camoufox"
     mkdir -p "$PKG_CACHE"
     unzip -qo "$CAMOUFOX_ZIP" -d "$PKG_CACHE"
+    # Some fonts in the upstream archive are mode 0600; make the bundled
+    # browser readable by normal users before the launcher copies it.
+    chmod -R a+rX "$PKG_CACHE"
 
     # Write version.json from zip filename
-    # Filename: camoufox-<VERSION>-<RELEASE>-lin.x86_64.zip
+    # Filename: camoufox-<VERSION>-<RELEASE>-lin.x86_64.zip or
+    #           camoucat-<VERSION>-<RELEASE>-lin.x86_64.zip
     BASENAME=$(basename "$CAMOUFOX_ZIP" .zip)
-    # Strip prefix 'camoufox-' and suffix '-lin.x86_64'
+    # Strip upstream repo prefix and suffix '-lin.x86_64'
     VERREL="${BASENAME#camoufox-}"
+    VERREL="${VERREL#camoucat-}"
     VERREL="${VERREL%-lin.x86_64}"
     RELEASE="${VERREL##*-}"
     VERSION="${VERREL%-*}"
     echo "{\"version\":\"$VERSION\",\"release\":\"$RELEASE\"}" \
       > "$PKG_CACHE/version.json"
+    # camoufox 0.5.x cleans flat caches that lack this marker.
+    touch "$PKG_CACHE/.0.5_FLAG"
 
     # Remove empty addon dirs (UBO download fails from addons.mozilla.org)
     find "$PKG_CACHE/addons" -type d -empty -delete 2>/dev/null || true
@@ -188,9 +136,18 @@ set -euo pipefail
 PKG_CACHE="/usr/share/camofox-browser-bin/camoufox"
 USER_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/camoufox"
 
-if [ ! -f "$USER_CACHE/version.json" ] && [ -f "$PKG_CACHE/version.json" ]; then
-    mkdir -p "$USER_CACHE"
-    cp -a "$PKG_CACHE/." "$USER_CACHE/"
+if [ -f "$PKG_CACHE/version.json" ]; then
+    PKG_VER="$(cat "$PKG_CACHE/version.json")"
+    USER_VER="$(cat "$USER_CACHE/version.json" 2>/dev/null || true)"
+    if [ "$USER_VER" != "$PKG_VER" ] || [ ! -f "$USER_CACHE/.0.5_FLAG" ]; then
+        TMP_CACHE="${USER_CACHE}.new.$$"
+        rm -rf "$TMP_CACHE"
+        mkdir -p "$TMP_CACHE"
+        cp -a "$PKG_CACHE/." "$TMP_CACHE/"
+        touch "$TMP_CACHE/.0.5_FLAG"
+        rm -rf "$USER_CACHE"
+        mv "$TMP_CACHE" "$USER_CACHE"
+    fi
 fi
 
 exec /usr/lib/node_modules/@askjo/camofox-browser/bin/camofox-browser.js "$@"
