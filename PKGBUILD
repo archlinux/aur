@@ -3,12 +3,16 @@
 # .github/workflows/release.yml. For a source build see the -git variant.
 _pkgname=aoostar-lcd
 pkgname=${_pkgname}-bin
-pkgver=1.1.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Glanceable front-panel status display for the AOOSTAR WTR MAX home server'
 arch=('x86_64')
 url='https://github.com/nietonchique/aoostar-lcd'
-license=('MIT' 'Apache')
+if (( $(vercmp "$pkgver" 1.2.0) > 0 )); then
+  license=('LicenseRef-MITNC-1.0 AND (MIT OR Apache-2.0) AND OFL-1.1')
+else
+  license=('MIT' 'Apache')
+fi
 depends=('glibc' 'gcc-libs' 'systemd-libs')
 optdepends=('smartmontools: disk temperatures and SMART health data'
             'zfs-utils: ZFS pool usage page'
@@ -17,11 +21,9 @@ optdepends=('smartmontools: disk temperatures and SMART health data'
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 backup=('etc/aoostar-lcd.toml')
-# The `name::url` form keeps a version+arch-unique local filename in the
-# makepkg cache. Checksum below must be updated from the release's
-# SHA256SUMS.txt asset (or `updpkgsums`) on every version bump.
+# Keep each release in a separate makepkg cache entry.
 source=("${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('7162c1246ac9b0f89f126b2afbea9505a1fbe56a7ac4bf75f1372c03c20d052d')
+sha256sums=('e1044419b550f203213e114be7f0dd41be2d139caa68f4114ba87b2a530cd287')
 
 # No build(): nothing to compile, no makedepends. The tarball carries a
 # top-level dir that makepkg extracts into $srcdir automatically.
@@ -35,6 +37,12 @@ package() {
   install -Dm644 config.example.toml "${pkgdir}/etc/aoostar-lcd.toml"
 
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-  install -Dm644 LICENSE-MIT    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
-  install -Dm644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
+  local notices="${pkgdir}/usr/share/licenses/${pkgname}"
+  if (( $(vercmp "$pkgver" 1.2.0) > 0 )); then
+    install -Dm644 LICENSE "$notices/LICENSE"
+    install -Dm644 -t "$notices/asterctl-lcd" asterctl-lcd/LICENSE-{MIT,APACHE}
+    install -Dm644 -t "$notices/fonts" fonts/OFL{,-Noto}.txt
+  else
+    install -Dm644 -t "$notices" LICENSE-MIT LICENSE-APACHE
+  fi
 }
