@@ -1,5 +1,5 @@
 pkgname=banchoxterm
-pkgver=1.5.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc='Multi-protocol terminal emulator and remote session manager'
 arch=('x86_64')
@@ -9,13 +9,13 @@ depends=('qt6-base>=6.12.0' 'qt6-serialport>=6.12.0' 'freerdp' 'kwindowsystem')
 makedepends=('cmake' 'ninja' 'qt6-tools>=6.12.0' 'desktop-file-utils' 'pkgconf' 'git')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/Gargadon/banchoxterm/archive/refs/tags/v${pkgver}.tar.gz"
-  'qtermwidget::git+https://github.com/Gargadon/qtermwidget.git#commit=481b1f7deaa75268cf74c6e4e516b30211f6c73c'
+  'qtermwidget::git+https://github.com/Gargadon/qtermwidget.git#commit=bf0f064fe6247f9afdc3f1fe46dcbf396abe933b'
   # The SSH BREAK adapter uses private APIs from this upstream-pinned version.
   'libssh2::git+https://github.com/libssh2/libssh2.git#tag=libssh2-1.11.1'
   'libsodium::git+https://github.com/jedisct1/libsodium.git#tag=1.0.20-RELEASE'
   'libvncserver::git+https://github.com/LibVNC/libvncserver.git#tag=LibVNCServer-0.9.14'
 )
-sha256sums=('4c786c4b0f19bef5f39ecce6efcf52907437dbbe235070cad36912ca1897d93c'
+sha256sums=('01249817b6b9e5df8a476cebc95637bb0ee6339fe1f717ac3cbdc95e9c30634f'
             'SKIP'
             'SKIP'
             'SKIP'
