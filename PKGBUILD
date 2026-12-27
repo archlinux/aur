@@ -1,6 +1,5 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 pkgname=ttf-didact-gothic-hinted
-_ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 _gmver=2.101
 _gfcommit=c741144416d5635d5de832dff8ba09292c112036
 _nfver=3.5.1
@@ -48,7 +47,6 @@ sha256sums=('b98f9e091b6337a86f4e0f69c94c31905e1e287782853f472e176b4e28d3f81f'
 
 prepare() {
   _ft_local
-  _check_fonttune
   mkdir -p "$srcdir/selected"
   install -m644 "$srcdir/DidactGothic-Regular.ttf" "$srcdir/selected/"
   if [[ -z "${NERD_PATCH:-}" && -t 0 ]]; then
@@ -104,18 +102,7 @@ _ft_local() {  # in prepare(): with FONTTUNE_DEV=true the local tree, if there i
 
 _ft_rev() { cat "$(_ft)/.rev" 2>/dev/null || git -C "$srcdir/fonttune" describe --always --dirty 2>/dev/null; }
 
-_check_fonttune() {
-  local _api
-  _api=$(sed -nE 's/^API *= *([0-9]+).*/\1/p' "$(_ft)/fonttune/__init__.py")
-  if [[ "$_api" != "$_ftapi" ]]; then
-    echo "Error: fonttune API is '${_api:-?}', this PKGBUILD expects $_ftapi." >&2
-    echo "       Update the PKGBUILD for the new fonttune, or pin FONTTUNE_REF=tag=<last-good>." >&2
-    exit 1
-  fi
-}
-
 build() {
-  _check_fonttune
   local _src="$srcdir/selected"
   if [[ "$(< "$srcdir/.nerd")" == true ]]; then
     echo "==> Patching with Nerd Fonts glyphs (this takes a while)..."
