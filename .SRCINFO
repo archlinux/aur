@@ -1,7 +1,7 @@
 pkgbase = stuff-git
 	pkgdesc = lightweight file manager
 	pkgver = r0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/hyperpuncher/stuff
 	arch = x86_64
 	arch = aarch64
@@ -18,7 +18,6 @@ pkgbase = stuff-git
 	depends = sdl3
 	depends = sdl3_image
 	depends = sdl3_ttf
-	depends = systemd-libs
 	depends = ttf-font
 	depends = udisks2
 	depends = wayland

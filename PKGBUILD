@@ -1,13 +1,13 @@
 # Maintainer: hyperpuncher
 pkgname=stuff-git
 pkgver=r0
-pkgrel=4
+pkgrel=5
 pkgdesc='lightweight file manager'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/stuff'
 license=('MIT AND Zlib AND ISC')
 depends=('dbus' 'fontconfig' 'glib2' 'glibc' 'hicolor-icon-theme' 'libarchive' 'sdl3'
-	'sdl3_image' 'sdl3_ttf' 'systemd-libs' 'ttf-font' 'udisks2' 'wayland')
+	'sdl3_image' 'sdl3_ttf' 'ttf-font' 'udisks2' 'wayland')
 optdepends=('polkit-agent: authentication prompts for protected storage operations'
 	'xdg-desktop-portal: application chooser and desktop font settings')
 provides=("stuff=$pkgver")
