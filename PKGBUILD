@@ -1,7 +1,7 @@
 # Maintainer: Maik Broemme <mbroemme@libmpq.org>
 pkgname="libmpq"
 pkgdesc="A cross-platform C library for manipulating Blizzard MPQ (MoPaQ) v1-v4 archives with encryption, compression and signing support"
-pkgver="0.9.1"
+pkgver="0.9.2"
 pkgrel="1"
 arch=("x86_64")
 url="https://libmpq.org/"
@@ -15,7 +15,7 @@ source=(
   "https://github.com/mbroemme/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
 )
 sha256sums=(
-  "f509600b927859b953a675ba7c35b6eca29d972ba1c1b00f9ce29d2cdb4c6a0a"
+  "39722f95792fcc637bca87714131b2cccd24b584e700b7b8c65eace63fdb8cf7"
 )
 
 prepare() {
