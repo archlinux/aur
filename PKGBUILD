@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=sqeel-bin
 _pkgname=sqeel
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Vim-modal SQL client for the terminal with LSP-aware editing (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ depends=('libxcb' 'gcc-libs')
 
 source_x86_64=("sqeel-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v${pkgver}/sqeel-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("sqeel-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/sqeel/releases/download/v${pkgver}/sqeel-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('294179c831e8fbe0fb4d553b4de45306f1740c1a3fb1819fd643321c82089de1')
-sha256sums_aarch64=('c67b5e1c0b7634506afedfacaf081f4994837d07d3301c926cabb2b6621a20a6')
+sha256sums_x86_64=('ae143767d8c5fdc1f2ae6e622d3ddd0b67fc73a93496aa08f1a094e39a88cb36')
+sha256sums_aarch64=('56126a8711f2e535c55ed0d9a80a4e8d4efa88ad20c93943fb6612cb7aab1621')
 
 package() {
     install -Dm755 "$srcdir/sqeel" "$pkgdir/usr/bin/sqeel"
