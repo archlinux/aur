@@ -3,7 +3,7 @@
 pkgname="fastermp-server-bin"
 _pkgname="fastermp-server"
 # server build from `sixm-server --version` (update.json gives the client build); upstream serves the tarball under an unversioned name
-pkgver=198
+pkgver=213
 pkgrel=1
 pkgdesc="Dedicated FasterMP multiplayer server for Grand Theft Auto VI"
 arch=("x86_64")
@@ -19,7 +19,7 @@ source=("${_pkgname}-${pkgver}.tar.gz::https://fastermp.app/downloads/sixm-serve
         "${_pkgname}@.socket"
         "${_pkgname}.sysusers")
 # the tarball's sum matches https://fastermp.app/downloads/SHA256SUMS.txt
-sha256sums=('e486538f8d3d5d53874e3558c355c1d457dea1932dbf7f4a35df4b98456246f0'
+sha256sums=('4de85922fc628f9143c428c54477027778e3579736c77e18e6b6f594d0107914'
             '04f30b709310b415f53f4415edece381c737e499d4941de90e3350b7cc12d44f'
             'e1771414987b4bd83b9199ae235717b1eca981b332488f6efdc39733deb826a9'
             '81c251fffa1cd029118f4c2c941100beb08477df48fcc2f73e3b1bec8259e19b')
