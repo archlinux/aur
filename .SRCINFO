@@ -1,6 +1,6 @@
 pkgbase = ultrarig-installer-tank-v1-bin
 	pkgdesc = Unofficial package of the UltraRig firmware installer for Tank-G and Tank-B v1 (beta). Support: https://github.com/manuaguirre9/ultrarig
-	pkgver = 14.1
+	pkgver = 15
 	pkgrel = 1
 	url = https://ultrarig.app
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = ultrarig-installer-tank-v1-bin
 	depends = zlib
 	options = !strip
 	options = !debug
-	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1/UltraRig-alpha14.1-v1-linux-x64.tar.gz
-	sha256sums = e8574885fae2c06089a94f77020e30ebf06c63b4df6f22e1c7c3fc7b8529abd0
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha15/UltraRig-alpha15-v1-linux-x64.tar.gz
+	sha256sums = 6e186a3e7cf391949115342cdc9ee647dfc6a1be6e6bb788a849f61236ca6700
 
 pkgname = ultrarig-installer-tank-v1-bin
