@@ -1,0 +1,24 @@
+pkgbase = antigravity-translucent
+	pkgdesc = True compositor-level semi-transparent background patch for Antigravity App (synced with Aether)
+	pkgver = 0.4.4
+	pkgrel = 1
+	url = https://github.com/clague/agy-aether
+	install = antigravity-translucent.install
+	arch = any
+	license = MIT
+	depends = antigravity
+	depends = python
+	source = runtime.cjs
+	source = patch-asar.py
+	source = antigravity-translucent
+	source = 90-antigravity-translucent.hook
+	source = config.example.json
+	source = LICENSE
+	sha256sums = 1f1b774ba823410091f048f26fd2528ce9855881c2d544bedb68a532b9991fef
+	sha256sums = 2930fa67f8806664a8608854afdfaa87b8945851648ec4a376ef1c6172c79348
+	sha256sums = 383d41ad44347018cbb99e1339b8c59e7e0daf9c719a4070feb5ba92ce3b0317
+	sha256sums = fa5e15297ee4a7afc124ce10ac3530422e59f4a76d523bc2ff9309481888ae6a
+	sha256sums = 0afea323a4cc66aa6a8eb5ecaf308721cb451109682d65113da914feeaa883cf
+	sha256sums = 5f8f7b043d167461ae397248c253c38bf7dc99c87a781aa89b051b5d9fe6905c
+
+pkgname = antigravity-translucent

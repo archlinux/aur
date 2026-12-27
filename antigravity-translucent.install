@@ -1,0 +1,19 @@
+post_install() {
+    /usr/bin/python3 /usr/lib/antigravity-translucent/patch-asar.py apply || true
+    cat <<'EOF'
+==> antigravity-translucent installed.
+    Restart Antigravity App to activate compositor-level background translucency.
+    Opacity follows Aether's appearance.transparency.base by default.
+    Configure via: ~/.config/antigravity-translucent.json
+      or CLI:      antigravity-translucent status | set-opacity 0.80 | follow-aether off
+    Kill switch:   ANTIGRAVITY_TRANSLUCENT=0 antigravity
+EOF
+}
+
+post_upgrade() {
+    /usr/bin/python3 /usr/lib/antigravity-translucent/patch-asar.py apply || true
+}
+
+pre_remove() {
+    /usr/bin/python3 /usr/lib/antigravity-translucent/patch-asar.py restore || true
+}

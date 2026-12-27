@@ -1,0 +1,386 @@
+#!/usr/bin/env python3
+"""CLI helper for antigravity-translucent configuration and ASAR patching."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+XDG_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+XDG_STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state"))
+USER_CONFIG = XDG_CONFIG / "antigravity-translucent.json"
+AETHER_SHELL_CONFIG = XDG_CONFIG / "aether/shell.json"
+LEGACY_SHELL_CONFIG = XDG_CONFIG / "caelestia/shell.json"
+AETHER_SCHEME = XDG_STATE / "aether/scheme.json"
+LEGACY_SCHEME = XDG_STATE / "caelestia/scheme.json"
+PATCHER = Path("/usr/lib/antigravity-translucent/patch-asar.py")
+DEFAULT_ASAR = Path("/opt/Antigravity/resources/app.asar")
+DIAG_PATH = Path(tempfile.gettempdir()) / f"antigravity-translucent-{os.getuid()}.json"
+
+DEFAULTS: dict[str, Any] = {
+    "enabled": True,
+    "followAether": True,
+    "opacity": 0.82,
+    "layersOpacity": None,
+    "sidebarOpacity": None,
+    "cardOpacity": None,
+    "mutedOpacity": None,
+    "codeBgOpacity": None,
+    "stickyOpacity": None,
+    "popoverOpacity": None,
+    "blurPx": 36,
+    "neutralizeOpaqueContainers": False,
+}
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def save_config(cfg: dict[str, Any]) -> None:
+    USER_CONFIG.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=".agy-trans.", suffix=".tmp", dir=str(USER_CONFIG.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_name, 0o644)
+        os.replace(tmp_name, USER_CONFIG)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def clamp(val: Any, lo: float, hi: float, fallback: float) -> float:
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return fallback
+    return max(lo, min(hi, num))
+
+
+def effective_config() -> tuple[dict[str, Any], dict[str, Any]]:
+    raw = dict(DEFAULTS)
+    raw.update(load_json(USER_CONFIG))
+
+    shell = load_json(AETHER_SHELL_CONFIG) or load_json(LEGACY_SHELL_CONFIG)
+    scheme = load_json(AETHER_SCHEME) or load_json(LEGACY_SCHEME)
+    is_light = str(scheme.get("mode", "dark")).lower() == "light"
+
+    trans = shell.get("appearance", {}).get("transparency", {}) if isinstance(shell.get("appearance"), dict) else {}
+    aether_info: dict[str, Any] = {"found": bool(trans), "schemeMode": "light" if is_light else "dark"}
+
+    base_opacity = clamp(raw.get("opacity"), 0.15, 1.0, float(DEFAULTS["opacity"]))
+    layers_opacity = (
+        0.0 if raw.get("layersOpacity") is None else clamp(raw.get("layersOpacity"), 0.0, 0.95, 0.0)
+    )
+    aether_enabled: bool | None = None
+
+    follow = bool(raw.get("followAether", True))
+    if follow and isinstance(trans, dict) and trans:
+        aether_enabled = trans.get("enabled", True) is not False
+        t_base = trans.get("base")
+        t_layers = trans.get("layers")
+        aether_info["enabled"] = aether_enabled
+        aether_info["base"] = t_base
+        aether_info["layers"] = t_layers
+        if not aether_enabled:
+            base_opacity = 1.0
+            layers_opacity = 1.0
+        else:
+            if isinstance(t_base, (int, float)):
+                # Match Aether's Colours.qml: light mode subtracts 0.1 from base transparency.
+                base_opacity = clamp(float(t_base) - (0.1 if is_light else 0.0), 0.15, 0.98, base_opacity)
+            if raw.get("layersOpacity") is None and isinstance(t_layers, (int, float)):
+                layers_opacity = clamp(float(t_layers), 0.0, 0.95, 0.0)
+
+    enabled = bool(raw.get("enabled", True)) and (not follow or not aether_info["found"] or aether_enabled is not False)
+
+    sidebar_default = clamp(
+        min(max(layers_opacity, 0.22), 0.50) if layers_opacity > 0 else 0.22,
+        0.0,
+        0.90,
+        0.22,
+    )
+    sidebar_opacity = (
+        1.0
+        if not enabled
+        else (
+            sidebar_default
+            if raw.get("sidebarOpacity") is None
+            else clamp(raw.get("sidebarOpacity"), 0.0, 0.90, sidebar_default)
+        )
+    )
+    muted_default = clamp(max(layers_opacity, 0.30), 0.0, 0.90, 0.30)
+    muted_opacity = (
+        1.0
+        if not enabled
+        else (
+            muted_default
+            if raw.get("mutedOpacity") is None
+            else clamp(raw.get("mutedOpacity"), 0.0, 0.90, muted_default)
+        )
+    )
+    card_default = clamp(max(layers_opacity, 0.50), 0.0, 0.95, 0.50)
+    card_opacity = (
+        1.0
+        if not enabled
+        else (
+            card_default
+            if raw.get("cardOpacity") is None
+            else clamp(raw.get("cardOpacity"), 0.0, 0.95, card_default)
+        )
+    )
+    code_bg_opacity = (
+        1.0
+        if not enabled
+        else (
+            0.45
+            if raw.get("codeBgOpacity") is None
+            else clamp(raw.get("codeBgOpacity"), 0.0, 1.0, 0.45)
+        )
+    )
+    sticky_opacity = (
+        1.0
+        if not enabled
+        else (
+            0.50
+            if raw.get("stickyOpacity") is None
+            else clamp(raw.get("stickyOpacity"), 0.0, 0.90, 0.50)
+        )
+    )
+    popover_opacity = (
+        1.0
+        if not enabled
+        else (
+            0.80
+            if raw.get("popoverOpacity") is None
+            else clamp(raw.get("popoverOpacity"), 0.20, 0.98, 0.80)
+        )
+    )
+    blur_px = (
+        0
+        if not enabled
+        else int(round(clamp(raw.get("blurPx"), 0, 80, 36)))
+    )
+    sticky_blur_px = 0 if not enabled else int(round(blur_px * 0.67))
+
+    eff = {
+        "enabled": enabled,
+        "opacity": round(base_opacity if enabled else 1.0, 4),
+        "layersOpacity": round(layers_opacity if enabled else 1.0, 4),
+        "sidebarOpacity": round(sidebar_opacity, 4),
+        "cardOpacity": round(card_opacity, 4),
+        "mutedOpacity": round(muted_opacity, 4),
+        "codeBgOpacity": round(code_bg_opacity, 4),
+        "stickyOpacity": round(sticky_opacity, 4),
+        "popoverOpacity": round(popover_opacity, 4),
+        "blurPx": blur_px,
+        "stickyBlurPx": sticky_blur_px,
+        "neutralizeOpaqueContainers": raw.get("neutralizeOpaqueContainers", False) is True,
+    }
+    return eff, aether_info
+
+
+def run_patcher(action: str, asar: Path) -> int:
+    patcher = PATCHER
+    if not patcher.is_file():
+        local = Path(__file__).resolve().parent / "patch-asar.py"
+        if local.is_file():
+            patcher = local
+    cmd = ["python3", str(patcher), action, "--asar", str(asar)]
+    return subprocess.run(cmd, check=False).returncode
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Manage Antigravity background translucency.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_status = sub.add_parser("status", help="Show patch, config, Aether sync, and runtime status")
+    p_status.add_argument("--asar", type=Path, default=DEFAULT_ASAR)
+
+    p_opacity = sub.add_parser("set-opacity", help="Set base background opacity (0.15-1.0)")
+    p_opacity.add_argument("value", type=float)
+    p_opacity.add_argument("--keep-follow", action="store_true", help="Do not turn off followAether")
+
+    p_layers = sub.add_parser("set-layers", help="Override layer surface opacity (0.0-0.95)")
+    p_layers.add_argument("value", type=float)
+
+    p_sidebar = sub.add_parser("set-sidebar", help="Override sidebar surface opacity (0.0-1.0)")
+    p_sidebar.add_argument("value", type=float)
+
+    p_card = sub.add_parser("set-card", help="Override card surface opacity (0.0-1.0)")
+    p_card.add_argument("value", type=float)
+
+    p_sticky = sub.add_parser("set-sticky", help="Override sticky bar opacity (0.0-0.90)")
+    p_sticky.add_argument("value", type=float)
+
+    p_popover = sub.add_parser("set-popover", help="Override popover overlay opacity (0.20-0.98)")
+    p_popover.add_argument("value", type=float)
+
+    p_blur = sub.add_parser("set-blur", help="Override in-app backdrop blur strength (0-80 px)")
+    p_blur.add_argument("value", type=int)
+
+    p_follow = sub.add_parser("follow-aether", help="Toggle syncing opacity with Aether shell.json")
+    p_follow.add_argument("state", choices=["on", "off"])
+
+    sub.add_parser("enable", help="Enable translucency in user config")
+    sub.add_parser("disable", help="Disable translucency in user config")
+
+    p_apply = sub.add_parser("apply", help="Apply ASAR patch (usually requires root)")
+    p_apply.add_argument("--asar", type=Path, default=DEFAULT_ASAR)
+
+    p_restore = sub.add_parser("restore", help="Restore unpatched ASAR (usually requires root)")
+    p_restore.add_argument("--asar", type=Path, default=DEFAULT_ASAR)
+
+    args = parser.parse_args()
+
+    if args.cmd == "status":
+        rc = run_patcher("status", args.asar)
+        eff, aether_info = effective_config()
+        print(f"config:    {USER_CONFIG} ({'exists' if USER_CONFIG.is_file() else 'defaults'})")
+        if aether_info.get("found"):
+            print(
+                f"aether:    enabled={aether_info.get('enabled')} "
+                f"base={aether_info.get('base')} layers={aether_info.get('layers')} "
+                f"mode={aether_info.get('schemeMode')}"
+            )
+        else:
+            print(f"aether:    not found (scheme mode={aether_info.get('schemeMode')})")
+        print(f"effective: {json.dumps(eff)}")
+        diag = load_json(DIAG_PATH)
+        if diag:
+            boot_seeds = (
+                f" bootSeeds={diag.get('usedBootSeeds')}"
+                if "usedBootSeeds" in diag
+                else ""
+            )
+            print(
+                f"runtime:   pid={diag.get('pid')} updated={diag.get('updatedAt')} "
+                f"active={diag.get('active')} vars={diag.get('matchedVarCount')}"
+                f"{boot_seeds} tagged={json.dumps(diag.get('taggedCounts'))}"
+            )
+        else:
+            print(f"runtime:   no diagnostic snapshot yet ({DIAG_PATH})")
+        return rc
+
+    if args.cmd == "set-opacity":
+        if not (0.15 <= args.value <= 1.0):
+            print("Opacity must be between 0.15 and 1.0", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["opacity"] = round(args.value, 4)
+        if not args.keep_follow:
+            cfg["followAether"] = False
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: opacity={cfg['opacity']} followAether={cfg['followAether']}")
+        return 0
+
+    if args.cmd == "set-layers":
+        if not (0.0 <= args.value <= 0.95):
+            print("Layers opacity must be between 0.0 and 0.95", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["layersOpacity"] = round(args.value, 4)
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: layersOpacity={cfg['layersOpacity']}")
+        return 0
+
+    if args.cmd == "set-sidebar":
+        if not (0.0 <= args.value <= 1.0):
+            print("Sidebar opacity must be between 0.0 and 1.0", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["sidebarOpacity"] = round(args.value, 4)
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: sidebarOpacity={cfg['sidebarOpacity']}")
+        return 0
+
+    if args.cmd == "set-card":
+        if not (0.0 <= args.value <= 1.0):
+            print("Card opacity must be between 0.0 and 1.0", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["cardOpacity"] = round(args.value, 4)
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: cardOpacity={cfg['cardOpacity']}")
+        return 0
+
+    if args.cmd == "set-sticky":
+        if not (0.0 <= args.value <= 0.90):
+            print("Sticky opacity must be between 0.0 and 0.90", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["stickyOpacity"] = round(args.value, 4)
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: stickyOpacity={cfg['stickyOpacity']}")
+        return 0
+
+    if args.cmd == "set-popover":
+        if not (0.20 <= args.value <= 0.98):
+            print("Popover opacity must be between 0.20 and 0.98", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["popoverOpacity"] = round(args.value, 4)
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: popoverOpacity={cfg['popoverOpacity']}")
+        return 0
+
+    if args.cmd == "set-blur":
+        if not (0 <= args.value <= 80):
+            print("Blur must be between 0 and 80", file=sys.stderr)
+            return 1
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["blurPx"] = args.value
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: blurPx={cfg['blurPx']}")
+        return 0
+
+    if args.cmd == "follow-aether":
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["followAether"] = args.state == "on"
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: followAether={cfg['followAether']}")
+        return 0
+
+    if args.cmd in ("enable", "disable"):
+        cfg = dict(DEFAULTS)
+        cfg.update(load_json(USER_CONFIG))
+        cfg["enabled"] = args.cmd == "enable"
+        save_config(cfg)
+        print(f"Updated {USER_CONFIG}: enabled={cfg['enabled']}")
+        return 0
+
+    if args.cmd in ("apply", "restore"):
+        return run_patcher(args.cmd, args.asar)
+
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

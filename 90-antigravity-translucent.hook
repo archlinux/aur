@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = opt/Antigravity/resources/app.asar
+
+[Action]
+Description = Re-applying antigravity-translucent patch to Antigravity app.asar...
+When = PostTransaction
+Exec = /usr/bin/python3 /usr/lib/antigravity-translucent/patch-asar.py apply

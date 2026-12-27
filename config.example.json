@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "followAether": true,
+  "opacity": 0.82,
+  "layersOpacity": null,
+  "sidebarOpacity": null,
+  "cardOpacity": null,
+  "mutedOpacity": null,
+  "codeBgOpacity": null,
+  "stickyOpacity": null,
+  "popoverOpacity": null,
+  "blurPx": 36,
+  "neutralizeOpaqueContainers": false
+}
