@@ -1,12 +1,12 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo-desktop-bin
-pkgver=0.11.4
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Desktop client for mcbtodo workspaces (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcbtodo-desktop'
 license=('Apache-2.0')
-depends=('mcbtodo-workspace-ipc-9' 'glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcommon-x11'
+depends=('mcbtodo-workspace-ipc-12-segments-v2.plan-set-v1.vault-v1' 'glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcommon-x11'
          'fontconfig' 'freetype2' 'noto-fonts' 'noto-fonts-cjk' 'wayland' 'libxcb'
          'libx11' 'vulkan-icd-loader' 'vulkan-driver')
 provides=("mcbtodo-desktop=$pkgver")
@@ -15,15 +15,16 @@ options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("mcbtodo-desktop-$pkgver-linux-x86_64.tar.gz::$_release/mcbtodo-desktop-linux-x86_64.tar.gz")
 source_aarch64=("mcbtodo-desktop-$pkgver-linux-aarch64.tar.gz::$_release/mcbtodo-desktop-linux-aarch64.tar.gz")
-sha256sums_x86_64=('c00c63aadb4c4345306145e4f4cdbb64f5ad46d6b430d20b1402fd1cd8c0024c')
-sha256sums_aarch64=('e441a6202aee106771ebbfa4b37cc17cbe5db44005b51d3927a8ed5e96bbc00b')
+sha256sums_x86_64=('03acb27dcb33653da61b30692ee33c6a8883fef40f1af4ec7f519bd8abd57d53')
+sha256sums_aarch64=('1c7f2151e8978e17d3a4f2ec823513454a94e13898651f294ba821f8fbfddb1a')
 
 check() {
   cd "$srcdir/usr"
   [[ $(./bin/mcbtodo-desktop --version) == "mcbtodo-desktop $pkgver" ]] &&
-    [[ $(./bin/mcbtodo-desktop --build-info) == '{"version":"0.11.4","sdk":"0.11.1","workspace_ipc":9}' ]] &&
+    [[ $(./bin/mcbtodo-desktop --build-info) == '{"version":"0.12.0","sdk":"0.12.0","workspace_ipc":12,"workspace_contract":"segments-v2.plan-set-v1.vault-v1"}' ]] &&
     [[ $(<share/doc/mcbtodo-desktop/requires.json) == '{
-  "workspace_ipc": 9
+  "workspace_contract": "segments-v2.plan-set-v1.vault-v1",
+  "workspace_ipc": 12
 }' ]]
 }
 
