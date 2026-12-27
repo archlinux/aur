@@ -1,6 +1,6 @@
 pkgbase = kache-bin
 	pkgdesc = Content-addressed zero-copy build cache for Rust, C/C++ and more (prebuilt binary)
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/kunobi-ninja/kache
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = kache-bin
 	license = Apache-2.0
 	provides = kache
 	conflicts = kache
-	source_x86_64 = kache-2.6.0-x86_64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 8777f1ed84f04a5951e1d556599e5ab5fbd25ce7f547e324a9392b7c82db958f
-	source_aarch64 = kache-2.6.0-aarch64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 5e7e27f5fedf0370003ea36f1c18b5493d58f0802830026a6d818fd2748cf7f0
+	source_x86_64 = kache-2.6.1-x86_64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 3a7632357b7eaa6f470bd6ed157cab92be81681c56999d5a966d721c390a9e03
+	source_aarch64 = kache-2.6.1-aarch64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 7ca3eb864b2ae61a72d4ee1067c512002d77380300b14360d3bd8b942a9e63bd
 
 pkgname = kache-bin
