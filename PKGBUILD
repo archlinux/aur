@@ -16,9 +16,9 @@ options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
 source=("$_pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/klpod221/kerminal/v$pkgver/LICENSE")
-sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('6b8cbc57039e32344574f04b51010e2f0da36ce20136ae68e3f03c11f278f6ea')
-sha256sums_aarch64=('bbe9e7a90348ababd11db31c5af412c25ebebd130a6dad6c0c5d99d04eb99a63')
+sha256sums=('SKIP')
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
 
 package() {
     install -Dm755 "$srcdir/kerminal" "$pkgdir/usr/bin/kerminal"
