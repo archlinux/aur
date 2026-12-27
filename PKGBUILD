@@ -1,13 +1,15 @@
-# Maintainer: Jonatan Jonasson <notes@madeingotland.com>
+# Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=openai-codex-reasoning
 pkgver=0.180.0
-pkgrel=2
+pkgrel=3
 pkgdesc="OpenAI Codex CLI with raw reasoning traces enabled by default"
 arch=('x86_64' 'aarch64')
 url="https://github.com/openai/codex"
 license=('Apache-2.0')
 depends=(
+  'bzip2'
+  'libcap'
   'openssl'
   'gcc-libs'
   'glibc'
@@ -27,18 +29,12 @@ conflicts=(
   'openai-codex-reasoning-bin'
 )
 replaces=('openai-codex-reasoning-bin')
-options=('!lto')
+options=('!debug' '!lto')
 
-_upstream_tag="rust-v${pkgver}"
-_upstream_commit='cc8ab2ea5654c15673ca3095fee461c88429a0c3'
 _source_dir='codex'
 source=(
-  "${_source_dir}::git+https://github.com/openai/codex.git#commit=${_upstream_commit}"
+  "${_source_dir}::git+https://github.com/openai/codex.git#tag=rust-v${pkgver}"
   'default-raw-reasoning.patch'
-)
-sha256sums=(
-  'SKIP'
-  'dd39bdc924e771e1400f3fbb98c8b48767ed135f0c79a9b99b8ee7da95627758'
 )
 
 prepare() {
@@ -110,3 +106,5 @@ package() {
   install -Dm644 "${srcdir}/${_source_dir}/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
+sha256sums=('f20e16fa1a28ce528b98808f075533a2f46b3516031e418fe6004bab4d76242c'
+            'dd39bdc924e771e1400f3fbb98c8b48767ed135f0c79a9b99b8ee7da95627758')

@@ -1,13 +1,15 @@
 pkgbase = openai-codex-reasoning
 	pkgdesc = OpenAI Codex CLI with raw reasoning traces enabled by default
 	pkgver = 0.180.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/openai/codex
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
 	makedepends = git
+	depends = bzip2
+	depends = libcap
 	depends = openssl
 	depends = gcc-libs
 	depends = glibc
@@ -18,10 +20,11 @@ pkgbase = openai-codex-reasoning
 	conflicts = openai-codex-bin
 	conflicts = openai-codex-reasoning-bin
 	replaces = openai-codex-reasoning-bin
+	options = !debug
 	options = !lto
-	source = codex::git+https://github.com/openai/codex.git#commit=cc8ab2ea5654c15673ca3095fee461c88429a0c3
+	source = codex::git+https://github.com/openai/codex.git#tag=rust-v0.180.0
 	source = default-raw-reasoning.patch
-	sha256sums = SKIP
+	sha256sums = f20e16fa1a28ce528b98808f075533a2f46b3516031e418fe6004bab4d76242c
 	sha256sums = dd39bdc924e771e1400f3fbb98c8b48767ed135f0c79a9b99b8ee7da95627758
 
 pkgname = openai-codex-reasoning
