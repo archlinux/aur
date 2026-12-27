@@ -3,7 +3,7 @@
 # Maintainer: tpaau <tpaau-17db@tutamail.com>
 
 pkgname=chilen-bin
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
@@ -20,7 +20,7 @@ depends=(
 provides=(chilen)
 conflicts=(chilen)
 source=("${url}/releases/download/v${pkgver}/chilen-${pkgver}-linux-x86_64.tar.xz")
-b2sums=('eee011b27083a89836b89ff422ec5da2c4a9c41b51f98e5cd881464cb55cf9dc75dbc9e48bbe4e6111690b74672ac4e30916eb50319f55ea500e7c87612926ff')
+b2sums=('c53bd644f7e7e7ff87dd3fa994826be93debbb5d5b30e9de8e44e028b2a1362342618c5ce995f3dcc84a2081260b89679e1276c6fc2197c93fb90ba745ae790a')
 
 package() {
 	cd "${srcdir}"
