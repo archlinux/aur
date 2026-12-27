@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=all-smi-bin
-pkgver=0.31.2
+pkgver=0.31.3
 pkgrel=1
 pkgdesc='Command-line utility for monitoring GPU hardware (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source_aarch64=("all-smi-${pkgver}-aarch64.tar.gz::${_release}/all-smi-linux-aar
 sha256sums=('64316c3974ec055c4edf9ace4366a658eb3f5f75bcd2d2d2eabe1eb698841d61'
             '3c515d5ed296f482bebc0ad16508cf4010004722adc959df1378f42bc4d20f1c'
             'e7d8f95f2c0511f675eb91ae351fc13333e065704047fce1f33268e9a77d7e5b')
-sha256sums_x86_64=('0d510001add29df9a4f1b1927ae7d098b5ed587a485b2e101cf6297e7dce6b5e')
-sha256sums_aarch64=('3243640369f1ca91383e490b2ece2168adc7b8ad4d16d25cc67e1ce457713138')
+sha256sums_x86_64=('eda5d730aa414ec0f150184d3e38cbe72e9dbe5418a326eca8b0495df7af4aba')
+sha256sums_aarch64=('4ea3543012433e070c5c6b39fb63084e81e040333a8f64b0c43ed758b3611adb')
 
 package() {
   install -Dm755 all-smi -t "${pkgdir}/usr/bin"
