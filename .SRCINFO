@@ -1,6 +1,6 @@
 pkgbase = grandorgue
 	pkgdesc = Virtual Pipe Organ Software
-	pkgver = 3.16.3.1
+	pkgver = 3.17.3.1
 	pkgrel = 1
 	url = https://github.com/GrandOrgue/grandorgue
 	arch = i686
@@ -23,7 +23,7 @@ pkgbase = grandorgue
 	conflicts = grandorgue-git
 	conflicts = grandorgue-bin
 	options = !debug
-	source = git+https://github.com/GrandOrgue/grandorgue.git#tag=3.16.3-1
-	sha256sums = SKIP
+	source = git+https://github.com/GrandOrgue/grandorgue.git#tag=3.17.3-1
+	sha256sums = d4f4847d3be10ed1f5d03f85d91380656619f82c3fad98e822e8deb330d85368
 
 pkgname = grandorgue

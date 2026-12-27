@@ -1,28 +1,41 @@
-# Maintainer: SClause <arch at sclause dot net>
-_pkgname=grandorgue
-pkgname="$_pkgname"
-_version=3.16.3
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: SClause <arch at sclause dot net>
+
+_name=grandorgue
+pkgname="$_name"
+_version=3.17.3
 _build=1
 pkgver="${_version}.${_build}"
 pkgrel=1
 pkgdesc="Virtual Pipe Organ Software"
 arch=('i686' 'x86_64')
-url="https://github.com/GrandOrgue/$_pkgname"
+url="https://github.com/GrandOrgue/$_name"
 license=('GPL-2.0-or-later')
+conflicts=("${_name}-git" "${_name}-bin")
 depends=(wxwidgets-gtk3 wavpack fftw jack rtmidi rtaudio portaudio zita-convolver yaml-cpp)
 makedepends=(git cmake docbook-xsl imagemagick inkscape)
-conflicts=(grandorgue-git grandorgue-bin)
+
 source=("git+$url.git#tag=${_version}-${_build}")
-sha256sums=('SKIP')
+sha256sums=('d4f4847d3be10ed1f5d03f85d91380656619f82c3fad98e822e8deb330d85368')
 options=(!debug)
 
+prepare() {
+	cd "$_name"
+	git submodule init
+	git submodule update
+}
+
 build() {
-	cd "$_pkgname"
-	cmake -B build -DCMAKE_INSTALL_PREFIX=/usr -DUSE_INTERNAL_RTAUDIO=Off -DUSE_INTERNAL_PORTAUDIO=Off -DUSE_INTERNAL_ZITACONVOLVER=Off -DBUILD_VERSION=${_build}
+	cd "$_name"
+	cmake -B build \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DUSE_INTERNAL_RTAUDIO=Off -DUSE_INTERNAL_PORTAUDIO=Off \
+		-DUSE_INTERNAL_ZITACONVOLVER=Off -DBUILD_VERSION=${_build}
 	cmake --build build
 }
 
 package() {
-	cd "$_pkgname"
+	cd "$_name"
 	DESTDIR="$pkgdir" cmake --install build
 }
+
