@@ -1,8 +1,8 @@
 diff --git a/src/ui/mod.rs b/src/ui/mod.rs
-index 40ee3b7..c6abaef 100644
+index e370908..097b886 100644
 --- a/src/ui/mod.rs
 +++ b/src/ui/mod.rs
-@@ -76,7 +76,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
+@@ -79,7 +79,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
          Err(e) => return Err(format!("port {port}: {e}\nAnother program uses it. Choose another one with --port N")),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -12,11 +12,11 @@ index 40ee3b7..c6abaef 100644
 +        .or_else(|| exe.parent().map(|d| d.to_path_buf()))
 +        .unwrap_or_else(|| exe.clone());
 +    let _ = std::fs::create_dir_all(&root);
-     let kept = Kept::load(&root);
+     let (kept, link) = (Kept::load(&root), connect::Link::load(&root));
      let (tx, rx) = channel();
-     let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default() });
+     let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default(), link: Mutex::new(link) });
 diff --git a/src/ui/models.rs b/src/ui/models.rs
-index bdb4764..b7d71fc 100644
+index 26f7633..3c9056b 100644
 --- a/src/ui/models.rs
 +++ b/src/ui/models.rs
 @@ -50,7 +50,11 @@ impl Found {
