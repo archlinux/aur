@@ -1,6 +1,6 @@
 pkgbase = obs-teleport
 	pkgdesc = An OBS Studio plugin for an open NDI-like replacement.
-	pkgver = 0.7.7
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://obsproject.com/forum/resources/teleport.1445/
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = obs-teleport
 	depends = glibc
 	depends = libjpeg-turbo
 	options = debug
-	source = obs-teleport-0.7.7.tar.gz::https://github.com/fzwoch/obs-teleport/archive/0.7.7.tar.gz
-	sha256sums = 93b36f7c159b34bef8e6572482ae627a18a503d1501ad2b7da734dbc06d73187
+	source = obs-teleport-0.8.1.tar.gz::https://github.com/fzwoch/obs-teleport/archive/0.8.1.tar.gz
+	sha256sums = 53fe8a683100cbd603814cc758c146d0ab79fe158bde7cd810a9d58f081c1b45
 
 pkgname = obs-teleport

@@ -1,7 +1,7 @@
 # Maintainer: tytan652 <tytan652@tytanium.xyz>
 
 pkgname=obs-teleport
-pkgver=0.7.7
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="An OBS Studio plugin for an open NDI-like replacement."
 arch=("x86_64" "aarch64")
@@ -11,14 +11,7 @@ depends=("obs-studio" "glibc" "libjpeg-turbo")
 makedepends=("go")
 options=('debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/fzwoch/obs-teleport/archive/$pkgver.tar.gz")
-sha256sums=("93b36f7c159b34bef8e6572482ae627a18a503d1501ad2b7da734dbc06d73187")
-
-prepare() {
-  cd "$pkgname-$pkgver"
-
-  sed -i 's|C.tj3Init(C.TJINIT_COMPRESS)|C.tj3InitVersion(C.TJINIT_COMPRESS, 3001000)|g' packet.go
-  sed -i 's|C.tj3Init(C.TJINIT_DECOMPRESS)|C.tj3InitVersion(C.TJINIT_COMPRESS, 3001000)|g' packet.go
-}
+sha256sums=("53fe8a683100cbd603814cc758c146d0ab79fe158bde7cd810a9d58f081c1b45")
 
 build() {
   cd "$pkgname-$pkgver"
