@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=macos-sequoia-sound-theme
-pkgver=15.8.3
+pkgver=15.8.5
 pkgrel=1
 pkgdesc='macOS Sequoia sound theme for KDE Plasma and other freedesktop desktops (sounds extracted from Apple at build time)'
 arch=('any')
@@ -16,7 +16,7 @@ install="${pkgname}.install"
 # source=() entry would mean downloading the whole 15 GB ZIP. Each file is pinned by
 # SHA-256 in extract_sounds.py.
 source=('extract_sounds.py' 'index.theme' 'NOTICE.txt')
-sha256sums=('f6e6776a0093b5d88abedcb096e4875defbe7325d68671acee63ec9e942073e8'
+sha256sums=('f101c0a033a15cb2537468d9867a467365b5868950048ef3a69664c079502b08'
             '6050fd9ded5f96c853c176bc424a11149122baef061ca9bead0e936b8e36f343'
             '62ba6d58d369d6951ce008a24b47a9c5e884862c85085bddd750422a5df14996')
 

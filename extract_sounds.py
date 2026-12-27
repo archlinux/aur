@@ -18,10 +18,10 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-# macOS Sequoia 15.8.3 (24H241) full OTA, the same image as macos-sequoia-fonts.
-OTA_URL = ("https://updates.cdn-apple.com/2026FallFCS/2db371bc-ae91-458f-a169-2ea575bb2b7e/"
-           "com_apple_MobileAsset_MacSoftwareUpdate/d0016a40184caa9a22a8c0bfb155556c288fb28d.zip")
-OTA_SIZE = 15642867282
+# macOS Sequoia 15.8.5 (24H350) full OTA, the same image as macos-sequoia-fonts.
+OTA_URL = ("https://updates.cdn-apple.com/2026FallFCS/7950f49d-8ba4-403a-8453-753692d3ed5f/"
+           "com_apple_MobileAsset_MacSoftwareUpdate/12206eb9a2ac8b8a6ff5e043a4d9505f3580ec4f.zip")
+OTA_SIZE = 15628942913
 BLOCK = 8 * 1024 * 1024
 
 CORE = "System/Library/Components/CoreAudio.component/Contents/SharedSupport/SystemSounds/"

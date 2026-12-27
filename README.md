@@ -1,6 +1,6 @@
 # macos-sequoia-sound-theme
 
-KDE Plasma / freedesktop sound theme made from macOS Sequoia 15.8.3 (24H241) system sounds.
+KDE Plasma / freedesktop sound theme made from macOS Sequoia 15.8.5 (24H350) system sounds.
 The repository holds only packaging scripts; the sounds are Apple's (see `NOTICE.txt`) and are
 range-read from Apple's OTA image during `makepkg`, then converted to Ogg Vorbis.
 
