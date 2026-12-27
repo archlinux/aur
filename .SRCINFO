@@ -9,6 +9,6 @@ pkgbase = ignorefs
 	depends = python-fuse
 	depends = python-pathspec
 	source = ignorefs-1.0.3.tar.gz::https://github.com/ryanpetris/ignorefs/archive/v1.0.3.tar.gz
-	sha512sums = 1cb7d73b1ca62fd0b45028dcb5ce5b57a02a3026cacf179a240117379af5d2c082d47a0b3e2adf85b050f05381ace155c8cce492c448050f711429c09314e8f6
+	b2sums = e03ec951c3683300c616d6f0809e93898222f849b7e1d74fdcb6e1dd4d7f4d98df343ae5a552aeef89f0c30b423ba3c93f89ddeeea5508b388c762d0719242cd
 
 pkgname = ignorefs
