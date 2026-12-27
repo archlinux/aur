@@ -22,7 +22,7 @@ pkgname+=(lib32-gst-plugins-ugly)
 ((LIB32GST_DISABLE_AV)) || pkgname+=(lib32-gst-libav)
 readonly LIB32GST_DISABLE_{AV,BAD}
 
-pkgver=1.28.9
+pkgver=1.28.10
 pkgrel=1
 pkgrel_arch=2 # pkgrel of the Arch gstreamer tag to fetch patches from
 pkgdesc="Multimedia graph framework (32-bit)"
@@ -103,7 +103,7 @@ makedepends=(
 	"${_bad_depends[@]}"
 
 	# Only needed at build time
-	# bluez-libs provides headers only, the plugin talks to BlueZ over D-Bus
+	# The bluez plugin does not link to bluez-libs, it talks to BlueZ over D-Bus
 	lib32-bluez-libs
 	lib32-ladspa
 	lib32-shaderc
@@ -129,11 +129,15 @@ source=(
 
 	# Disable tests that fail for reasons outside this package
 	0003-HACK-meson-Disable-broken-tests-lib32.patch
+
+	# Fix a test that relies on an undefined return value, which breaks it on 32-bit
+	0004-camerabin-Fix-timer-callback-in-test.patch
 )
-b2sums=('515aff0af4cc758c52bcbf4604e1db7b15888b7e339c657ade0211384b579b03d9bfb6283287afe588ff5b571f5bdd9ee739623d4c79b30257607740b1e4aa44'
-        'e72bc27b05782637affe803ae36648bded04587c945dfc129ae8d6d11bb8e402dc87266ad6ef57776ca6df0010871e01c6033811a7958468a536629fc813d2dc'
+b2sums=('c8d33de7c40943877a65714523fb4dbf2dc16e6e5d953450e8dded9d60d4bcdfc44ea0aaa8de43e70b71f4f3adc3da50bd1b2e1fb6d645981fd78cca5e891e50'
+        'df25383dc8c77f8b4b31e634001abd1438d88eb9cc42c55473ce8b6461db506e234ffd4905a00fe3c434a0ce63e187ccb38d37ed7808bd7be3c3e4c02f426b8c'
         'f8c9252c286339c92ae857b3d1f20448759cc8cf07bb7ac55a2aaa4207858cff5b26bea867f1ffd166f2f45f4faf9a3e1ec29a6db344017c15d3c3dd34adba8e'
-        '5fbe1068a3ea83be1e252cf946fb3ad7f66d56dfc4bdff04d543155801624b7d9e9cd54113a5403d1ba0f1812dc663094a105ddc86c43fcee9d269c58e0b307f')
+        '5fbe1068a3ea83be1e252cf946fb3ad7f66d56dfc4bdff04d543155801624b7d9e9cd54113a5403d1ba0f1812dc663094a105ddc86c43fcee9d269c58e0b307f'
+        'a32f12fccc2931532363ab25f6f14ddb22be40bb2598749650f0c15fb10a6b52c27bcd66657d56c9fe708306469ec8da351bd906ad21744f4e3feb77094a4217')
 #validpgpkeys=(D637032E45B8C6585B9456565D2EEE6F6F349D7C) # Tim Müller <tim@gstreamer-foundation.org>
 
 pkgver() {
@@ -237,12 +241,12 @@ build() {
 
 		# Disabled until the outdated or broken lib32 dependency is fixed
 		-D gst-plugins-bad:libde265=disabled	# lib32-libde265 1.0.16 vs 1.1.3
-		-D gst-plugins-bad:gme=disabled		# lib32-libgme 0.6.4 vs 0.6.5
-		-D gst-plugins-bad:srtp=disabled		# lib32-libsrtp 2.7.0 vs 2.8.2
+		-D gst-plugins-bad:gme=disabled		# lib32-libgme 0.6.4 vs 0.6.6
+		-D gst-plugins-bad:srtp=disabled		# lib32-libsrtp 2.7.0 vs 2.8.3
 		-D gst-plugins-bad:lv2=disabled		# lib32-lilv 0.24.26 vs 0.28.0
 		-D gst-plugins-bad:neon=disabled		# lib32-neon 0.35.0 vs 0.37.1
 		-D gst-plugins-bad:sbc=disabled		# lib32-sbc 2.0 vs 2.2
-		-D gst-plugins-bad:wildmidi=disabled	# lib32-wildmidi 0.4.6 vs 0.5.0
+		-D gst-plugins-bad:wildmidi=disabled	# lib32-wildmidi 0.4.6 vs 0.5.2
 		-D gst-plugins-bad:teletext=disabled		# lib32-zvbi 0.2.44 vs 0.2.46
 		-D gst-plugins-ugly:cdio=disabled		# lib32-libcdio 2.2.0 vs 2.4.0
 		-D gst-plugins-bad:openexr=disabled	# lib32-openexr and lib32-imath orphaned

@@ -1,0 +1,92 @@
+From: Gijs Vermeulen <gijsvrm@gmail.com>
+Date: Sun, 27 Dec 2026 02:30:00 +0100
+Subject: [PATCH] tests: camerabin: Fix timer callback
+
+g_main_loop_quit() returns void but was used as a GSourceFunc, so GLib
+read an undefined return value. On 32-bit x86 it is non-zero, which keeps
+the timer repeating. The timers of earlier recordings then cut later ones
+short, and on a slow machine no frame is recorded in time:
+
+  No headers or buffers on pad muxer:video
+---
+diff --git a/subprojects/gst-plugins-bad/tests/check/elements/camerabin.c b/subprojects/gst-plugins-bad/tests/check/elements/camerabin.c
+index b4a84c5ca0c..a21d14dfb5d 100644
+--- a/subprojects/gst-plugins-bad/tests/check/elements/camerabin.c
++++ b/subprojects/gst-plugins-bad/tests/check/elements/camerabin.c
+@@ -40,6 +40,13 @@
+ #define CAPTURE_COUNT 3
+ #define VIDEO_DURATION 5
+ 
++static gboolean
++quit_main_loop_once (gpointer loop)
++{
++  g_main_loop_quit (loop);
++  return G_SOURCE_REMOVE;
++}
++
+ #define VIDEO_PAD_SUPPORTED_CAPS "video/x-raw, format=RGB, width=600, height=480"
+ #define IMAGE_PAD_SUPPORTED_CAPS "video/x-raw, format=RGB, width=800, height=600"
+ 
+@@ -1144,7 +1151,7 @@ GST_START_TEST (test_single_video_recording)
+   fail_unless (!idle);
+ 
+   /* Record for one seconds  */
+-  g_timeout_add_seconds (VIDEO_DURATION, (GSourceFunc) g_main_loop_quit,
++  g_timeout_add_seconds (VIDEO_DURATION, quit_main_loop_once,
+       main_loop);
+   g_main_loop_run (main_loop);
+ 
+@@ -1210,7 +1217,7 @@ GST_START_TEST (test_multiple_video_recordings)
+     g_object_get (camera, "idle", &idle, NULL);
+     fail_unless (!idle);
+ 
+-    g_timeout_add_seconds (VIDEO_DURATION, (GSourceFunc) g_main_loop_quit,
++    g_timeout_add_seconds (VIDEO_DURATION, quit_main_loop_once,
+         main_loop);
+     g_main_loop_run (main_loop);
+ 
+@@ -1280,7 +1287,7 @@ GST_START_TEST (test_image_video_cycle)
+     g_object_set (camera, "location", vid_filename, NULL);
+ 
+     g_signal_emit_by_name (camera, "start-capture", NULL);
+-    g_timeout_add_seconds (VIDEO_DURATION, (GSourceFunc) g_main_loop_quit,
++    g_timeout_add_seconds (VIDEO_DURATION, quit_main_loop_once,
+         main_loop);
+     g_main_loop_run (main_loop);
+     g_signal_emit_by_name (camera, "stop-capture", NULL);
+@@ -1494,7 +1501,7 @@ GST_START_TEST (test_video_capture_with_tags)
+ 
+     g_signal_emit_by_name (camera, "start-capture", NULL);
+ 
+-    g_timeout_add_seconds (3, (GSourceFunc) g_main_loop_quit, main_loop);
++    g_timeout_add_seconds (3, quit_main_loop_once, main_loop);
+     g_main_loop_run (main_loop);
+ 
+     g_signal_emit_by_name (camera, "stop-capture", NULL);
+@@ -1594,7 +1601,7 @@ GST_START_TEST (test_idle_property)
+   fail_unless (!idle);
+ 
+   /* Record for one seconds  */
+-  g_timeout_add_seconds (VIDEO_DURATION, (GSourceFunc) g_main_loop_quit,
++  g_timeout_add_seconds (VIDEO_DURATION, quit_main_loop_once,
+       main_loop);
+   g_main_loop_run (main_loop);
+ 
+@@ -1670,7 +1677,7 @@ GST_START_TEST (test_image_custom_filter)
+   fail_unless (camera != NULL);
+   g_signal_emit_by_name (camera, "start-capture", NULL);
+ 
+-  g_timeout_add_seconds (3, (GSourceFunc) g_main_loop_quit, main_loop);
++  g_timeout_add_seconds (3, quit_main_loop_once, main_loop);
+   g_main_loop_run (main_loop);
+ 
+   /* check that we got a preview image */
+@@ -1750,7 +1757,7 @@ GST_START_TEST (test_video_custom_filter)
+   fail_unless (camera != NULL);
+   g_signal_emit_by_name (camera, "start-capture", NULL);
+ 
+-  g_timeout_add_seconds (VIDEO_DURATION, (GSourceFunc) g_main_loop_quit,
++  g_timeout_add_seconds (VIDEO_DURATION, quit_main_loop_once,
+       main_loop);
+   g_main_loop_run (main_loop);
+   g_signal_emit_by_name (camera, "stop-capture", NULL);

@@ -4,3 +4,4 @@
 !.gitignore
 !0002-Allow-disabling-gstreamer.patch
 !0003-HACK-meson-Disable-broken-tests-lib32.patch
+!0004-camerabin-Fix-timer-callback-in-test.patch
