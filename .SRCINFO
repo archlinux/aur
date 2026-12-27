@@ -1,15 +1,17 @@
 pkgbase = mousiki
 	pkgdesc = Fast, customizable TUI music player
-	pkgver = 1.0
+	pkgver = 1.26.12.26.b5
 	pkgrel = 1
 	url = https://github.com/itzender5820/mousiki
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cmake
+	depends = curl
 	depends = gcc-libs
 	depends = glibc
-	source = mousiki-1.0.tar.gz::https://github.com/itzender5820/mousiki/archive/V1.0.tar.gz
-	sha256sums = fa7c40ac5b2eb5bab0d7ae6f0657843bafc56a3405b860bddfdb1fb885670bd5
+	depends = zlib
+	source = mousiki-1.26.12.26.b5.tar.gz::https://github.com/itzender5820/mousiki/archive/v1.26.12.26.b5.tar.gz
+	sha256sums = 17214f7e52d168b8bb1e51eb755be76ee0ede46d86d0202c9d4f483c2c976c87
 
 pkgname = mousiki

@@ -1,16 +1,16 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mousiki
-pkgver=1.0
+pkgver=1.26.12.26.b5
 pkgrel=1
 pkgdesc="Fast, customizable TUI music player"
 arch=('x86_64' 'aarch64')
 url="https://github.com/itzender5820/mousiki"
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('curl' 'gcc-libs' 'glibc' 'zlib')
 makedepends=('cmake')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/V${pkgver}.tar.gz")
-sha256sums=('fa7c40ac5b2eb5bab0d7ae6f0657843bafc56a3405b860bddfdb1fb885670bd5')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
+sha256sums=('17214f7e52d168b8bb1e51eb755be76ee0ede46d86d0202c9d4f483c2c976c87')
 
 build() {
   cmake -B build -S "${pkgname}-${pkgver}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
