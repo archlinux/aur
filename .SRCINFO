@@ -1,0 +1,20 @@
+pkgbase = cc-hw-bin
+	pkgdesc = Books RAM, CPU threads and GPU for the jobs of several Claude Code sessions on one computer (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/claude-hw-sharing
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = libgcc
+	optdepends = claude-code: the program whose sessions share the computer, if not installed another way
+	optdepends = nvidia-utils: GPU and VRAM use on NVIDIA cards
+	optdepends = systemd: RAM cap and measured RAM for every job (without it jobs are only booked)
+	provides = cc-hw=0.1.0
+	conflicts = cc-hw
+	options = !debug
+	options = !strip
+	source = cc-hw-0.1.0-linux-x86_64.tar.gz::https://github.com/TheElevatedOne/claude-hw-sharing/releases/download/0.1.0/cc-hw-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 5a6ca3474cccc24ba9a5fd9738e84241ba3cd918c676aed0bbe698bc87d9de44
+
+pkgname = cc-hw-bin
