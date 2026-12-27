@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ff
 	pkgdesc = Fulah language pack for Firefox Nightly
-	pkgver = 164.0a1.20261226.094350
+	pkgver = 164.0a1.20261227.083849
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ff
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ff-164.0a1.20261226.094350.xpi
-	source = firefox-nightly-i18n-ff-164.0a1.20261226.094350.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ff.langpack.xpi
-	sha256sums = 02d3900efde97107cd58a4d7658fb05431822b12d401c024d6e7ede28bf1aaa8
+	noextract = firefox-nightly-i18n-ff-164.0a1.20261227.083849.xpi
+	source = firefox-nightly-i18n-ff-164.0a1.20261227.083849.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ff.langpack.xpi
+	sha256sums = 9fa062ce3ff963e249d0a9c2f5bf9e93f98d26d4a01f280e2602173c1bf1513b
 
 pkgname = firefox-nightly-i18n-ff
