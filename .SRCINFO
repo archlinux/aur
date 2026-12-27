@@ -1,0 +1,29 @@
+pkgbase = boardmarked-bin
+	pkgdesc = Animated live wallpapers for Wayland (Hyprland, KDE, niri, Sway), GPU shaders
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/molostovvs/boardmarked
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	license = MIT
+	license = HPND-sell-variant
+	license = LGPL-2.1-or-later
+	license = OFL-1.1
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxkbcommon
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = shaderc: use your own scenes
+	optdepends = xdg-desktop-portal: follow the dark or light theme of the desktop
+	optdepends = xdg-utils: open config.toml, your scenes and their sources from boardmarked-gui
+	provides = boardmarked=1.0.0
+	conflicts = boardmarked
+	options = !strip
+	options = !debug
+	source = https://github.com/molostovvs/boardmarked/releases/download/v1.0.0/boardmarked-1.0.0-x86_64-linux.tar.gz
+	sha256sums = 931fe00e38bc4a8e447ff4bd7de730e0232dfc658904c965c6de868592715797
+
+pkgname = boardmarked-bin
