@@ -1,0 +1,11 @@
+post_install() {
+    echo ">>> joy2con-bin: finish setup as your normal user:"
+    echo ">>>   joy2con setup                         # one-time Bluetooth settings (asks for your password)"
+    echo ">>>   systemctl --user enable --now joy2con # start the driver now and at login"
+    echo ">>>   joy2con status                        # check driver status"
+    echo ">>>   (For the KDE/Qt desktop app, use the 'joy2con-git' package.)"
+}
+
+post_upgrade() {
+    echo ">>> joy2con-bin: restart the driver to use the new version: systemctl --user restart joy2con"
+}
