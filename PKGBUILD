@@ -15,9 +15,9 @@ depends=('alsa-lib')
 #depends+=('gnuplot' 'libxtst' 'libxss' 'nodejs' 'nss' 'gconf')
 #depends+=('gtk2')
 depends+=('git')
-depends+=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'cairo' 'at-spi2-core' 'mesa' 'dbus' 'libxrandr' 'libxext' 'libxcomposite' 'libx11' 'libcups' 'systemd-libs' 'pango' 'libxkbcommon' 'libxcb' 'libxfixes' 'libxdamage' 'expat' 'nss' 'nspr')
+depends+=('glibc' 'libgcc' 'glib2' 'gtk3' 'cairo' 'at-spi2-core' 'mesa' 'dbus' 'libxrandr' 'libxext' 'libxcomposite' 'libx11' 'libcups' 'systemd-libs' 'pango' 'libxkbcommon' 'libxcb' 'libxfixes' 'libxdamage' 'expat' 'nss' 'nspr')
 #provides=('git-it')
-options=('!strip')
+options=('!strip' '!debug')
 _srcdir='Git-it-linux-x64'
 _file="${_srcdir}-${pkgver}.zip"
 source=(
@@ -34,7 +34,7 @@ sha256sums=('2c990d2e5e8afa4e8cc5fa950e2c76e65150f5d0dc9ac8a2e7888471831f96b9'
             '55ff797c3449f24f5e53186f3e08aacd98b832b7191b8893c2d7b26b52e2a375')
 
 package() {
-  set -u
+  local -; set -u
   install -d "${pkgdir}/opt/"
 
   bsdtar --no-same-owner -C "${pkgdir}/opt/" -xf "${_file}"
@@ -48,6 +48,5 @@ package() {
   install -Dpm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
   install -Dpm644 "${pkgname}.png" -t "${pkgdir}/usr/share/pixmaps"
   install -Dpm644 "${pkgdir}/opt/git-it/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  set +u
 }
 set +u
