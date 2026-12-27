@@ -17,7 +17,7 @@ _gfx=('gfx906'
       'gfx1152'
       'gfx1201')
 pkgname=libceed-rocm
-pkgver=1.1.0
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Code for Efficient Extensible Discretizations (with ROCm)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ provides=("libceed=$pkgver"
           'libceed.so')
 conflicts=('libceed')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d38f14d01344ce4e4a0d61aa18d6ca73492e4c25c19624b40155667a16fee080')
+sha256sums=('2f749e03f8a5cff04585a5d7a387628b138db63d7991736c9078069b6676cfeb')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -49,7 +49,17 @@ prepare() {
 
 build() {
   cd "$_name-$pkgver"
-  make configure prefix=/usr OPENMP=1 OPT="-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fopenmp-simd" XSMM_DIR=/usr ROCM_DIR=/opt/rocm MAGMA_DIR=/opt/rocm HIPCCFLAGS="-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fPIC -munsafe-fp-atomics ${_gfx[*]/#/--offload-arch=}" CFLAGS="$CFLAGS -ffp-contract=fast -fPIC -std=c11 -MMD -MP" CXXFLAGS="$CXXFLAGS -ffp-contract=fast -fPIC -std=c++11 -MMD -MP" FFLAGS="$FFLAGS -ffp-contract=fast -fPIC -cpp -MMD -MP"
+  local _make_options=(prefix=/usr
+                       OPENMP=1
+                       "OPT=-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fopenmp-simd"
+                       XSMM_DIR=/usr
+                       ROCM_DIR=/opt/rocm
+                       MAGMA_DIR=/opt/rocm
+                       "HIPCCFLAGS=-O2 -march=x86-64 -mtune=generic -ffp-contract=fast -fPIC -munsafe-fp-atomics ${_gfx[*]/#/--offload-arch=}"
+                       "CFLAGS=$CFLAGS -ffp-contract=fast -fPIC -std=c11 -MMD -MP"
+                       "CXXFLAGS=$CXXFLAGS -ffp-contract=fast -fPIC -std=c++11 -MMD -MP"
+                       "FFLAGS=$FFLAGS -ffp-contract=fast -fPIC -cpp -MMD -MP")
+  make configure "${_make_options[@]}"
   make
 }
 
