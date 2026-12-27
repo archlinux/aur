@@ -2,7 +2,7 @@
 # Contributor: dude <brrtsm@gmail.com>
 
 pkgname=(hledger-bin hledger-ui-bin hledger-web-bin)
-pkgver=2.0
+pkgver=2.0.2
 pkgrel=1
 pkgdesc='Easy-to-use command-line/curses/web plaintext accounting tool'
 arch=('x86_64')
@@ -13,7 +13,7 @@ _url=https://github.com/simonmichael/hledger
 source=(
     hledger-${pkgver}.tar.gz::$_url/releases/download/${pkgver}/hledger-linux-x64.tar.gz
 )
-sha256sums=('59863ba8f20c9db697b152472a4f962322b62f368751a7ef9ba305ef77cffc70')
+sha256sums=('86760358210eee46e083fcd195d55ddbeea050cc3a351da84f27fa2b1abedb30')
 
 _common_package() {
     _pkgname="$1"
