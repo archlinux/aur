@@ -4,7 +4,7 @@
 
 pkgbase=limine-bootsmith
 pkgname=('limine-bootsmith' 'limine-bootsmith-hooks')
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Build initramfs images and keep the Limine boot menu in sync with installed kernels'
 arch=('x86_64')
@@ -12,7 +12,7 @@ url='https://github.com/Nekumiko/limine-bootsmith'
 license=('MIT AND GPL-2.0-only')
 depends=('glibc' 'libgcc' 'pacman' 'util-linux')
 # The Cargo manifest requires Rust 1.100.1 or later.
-makedepends=('cargo' 'efibootmgr' 'git')
+makedepends=('cargo' 'cmark' 'efibootmgr' 'git' 'python>=3.11')
 optdepends=(
   'booster: build initramfs images with Booster'
   'cryptsetup: resolve encrypted root devices'
@@ -28,7 +28,7 @@ optdepends=(
 _source_dir="$pkgbase-$pkgver"
 _rust_target="$CARCH-unknown-linux-gnu"
 source=("$_source_dir::git+$url.git#tag=v$pkgver")
-sha256sums=('78504bb3d8de2eb62289298bc9e203e59b73c3716ead09d4ff3614e1384b5ec0')
+sha256sums=('53dc329565982721ee97c0b2619129a65528a81aeabcf0ffb34f00e712266653')
 
 prepare() {
   cd "$srcdir/$_source_dir"
@@ -41,6 +41,7 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   cargo build --frozen --release --bin "$pkgbase" \
     --target "$_rust_target" --target-dir "$srcdir/target"
+  CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$srcdir/target" ./scripts/build-man "$srcdir/man"
 }
 
 _install_licenses() {
@@ -55,8 +56,15 @@ package_limine-bootsmith() {
   _install_licenses
 
   local docdir="$pkgdir/usr/share/doc/$pkgname"
-  install -Dm644 README.md -t "$docdir"
-  install -Dm644 docs/guide.md -t "$docdir/docs"
+  DESTDIR="$pkgdir" PREFIX=/usr ./scripts/install-man "$srcdir/man"
+  install -Dm644 README.md CONTRIBUTING.md -t "$docdir"
+  ln -s "../../licenses/$pkgname/LICENSE" "$docdir/LICENSE"
+  ln -s "../../licenses/$pkgname/LICENSES" "$docdir/LICENSES"
+  ln -s "../../licenses/$pkgname/THIRD_PARTY_NOTICES.md" "$docdir/THIRD_PARTY_NOTICES.md"
+  install -Dm644 docs/*.md -t "$docdir/docs"
+  install -Dm644 docs/assets/bootsmith.svg -t "$docdir/docs/assets"
+  install -Dm644 crates/limine-config/README.md -t "$docdir/crates/limine-config"
+  install -Dm644 man/README.md -t "$docdir/man"
   install -Dm644 packaging/arch/{README.md,settings.toml.example,*.hook,*.install} \
     -t "$docdir/packaging/arch"
   install -Dm755 packaging/arch/{limine-bootsmith-hook,limine-mkinitcpio-install,limine-update} \
