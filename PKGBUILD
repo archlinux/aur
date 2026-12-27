@@ -5,22 +5,20 @@
 # packaging/PKGBUILD is a separate binary-only variant used by CI
 # to build the release .pkg.tar.zst.
 pkgname=stashee
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Glass-styled tiling terminal workspace over tmux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/eeegoloauq/stashee-terminal"
 license=('MIT')
 depends=('gtk4' 'libadwaita' 'vte4' 'tmux')
-makedepends=('cargo')
-optdepends=('wl-clipboard: mouse-selection copy on Wayland'
-            'xclip: mouse-selection copy on X11'
-            'pipewire: microphone capture for voice input')
+makedepends=('cargo' 'glib2-devel')
+optdepends=('pipewire: microphone capture for voice input')
 # makepkg's C/C++ LTO flags break ring's native assembly when a user
 # selects lld (the default on some Arch derivatives such as Omarchy).
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('37bb31a03649c11c0237855637c6014530e9890e2a715a2dd3ef422d624da3b7')
+sha256sums=('81190cfc0061eff86add5fd12d0b6ebaf7491d69693e8d9cd1dd9e540c784b2d')
 
 prepare() {
   cd "stashee-terminal-$pkgver"

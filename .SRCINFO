@@ -1,21 +1,20 @@
 pkgbase = stashee
 	pkgdesc = Glass-styled tiling terminal workspace over tmux
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/eeegoloauq/stashee-terminal
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
+	makedepends = glib2-devel
 	depends = gtk4
 	depends = libadwaita
 	depends = vte4
 	depends = tmux
-	optdepends = wl-clipboard: mouse-selection copy on Wayland
-	optdepends = xclip: mouse-selection copy on X11
 	optdepends = pipewire: microphone capture for voice input
 	options = !lto
-	source = stashee-0.2.0.tar.gz::https://github.com/eeegoloauq/stashee-terminal/archive/v0.2.0.tar.gz
-	sha256sums = 37bb31a03649c11c0237855637c6014530e9890e2a715a2dd3ef422d624da3b7
+	source = stashee-0.2.2.tar.gz::https://github.com/eeegoloauq/stashee-terminal/archive/v0.2.2.tar.gz
+	sha256sums = 81190cfc0061eff86add5fd12d0b6ebaf7491d69693e8d9cd1dd9e540c784b2d
 
 pkgname = stashee
