@@ -1,6 +1,6 @@
 pkgbase = lazydb-bin
 	pkgdesc = A beautiful and convenient TUI database client with MCP support.
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/yelog/lazydb
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = lazydb-bin
 	license = MIT OR Apache-2.0
 	depends = glibc
 	depends = libgcc
-	provides = lazydb=0.4.0
+	provides = lazydb=0.4.1
 	conflicts = lazydb
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/yelog/lazydb/releases/download/v0.4.0/lazydb_0.4.0_x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = d10c9746f699660ce0d3d83875154cd619f46c3dcf60b2a055b78901f41b9ff5
-	source_aarch64 = https://github.com/yelog/lazydb/releases/download/v0.4.0/lazydb_0.4.0_aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 4f72608bafcdb1546d420a72ea5ce6a9f56ac68f4549de126dd173f814ba0bf4
+	source_x86_64 = https://github.com/yelog/lazydb/releases/download/v0.4.1/lazydb_0.4.1_x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 9d9bd30300f6048d2da62d7fd691474b9a23e18b680aa3a87a1ea0075891ff75
+	source_aarch64 = https://github.com/yelog/lazydb/releases/download/v0.4.1/lazydb_0.4.1_aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 33093771fc9f51eef6e20444661d696aaa0ca9ac8afb08deb66631b70d34c1f8
 
 pkgname = lazydb-bin

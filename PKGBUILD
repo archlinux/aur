@@ -1,6 +1,6 @@
 # Maintainer: Fred Junior <https://github.com/fredjunior54>
 pkgname=lazydb-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="A beautiful and convenient TUI database client with MCP support."
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=("lazydb=$pkgver")
 conflicts=('lazydb')
 source_x86_64=("${url}/releases/download/v${pkgver}/lazydb_${pkgver}_x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${url}/releases/download/v${pkgver}/lazydb_${pkgver}_aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('d10c9746f699660ce0d3d83875154cd619f46c3dcf60b2a055b78901f41b9ff5')
-sha256sums_aarch64=('4f72608bafcdb1546d420a72ea5ce6a9f56ac68f4549de126dd173f814ba0bf4')
+sha256sums_x86_64=('9d9bd30300f6048d2da62d7fd691474b9a23e18b680aa3a87a1ea0075891ff75')
+sha256sums_aarch64=('33093771fc9f51eef6e20444661d696aaa0ca9ac8afb08deb66631b70d34c1f8')
 
 package() {
   cd "$srcdir/lazydb_${pkgver}_${CARCH}-unknown-linux-gnu"
