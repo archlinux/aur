@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=hudr-bin
 _pkgname=hudr
-pkgver=0.7.2
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Fast, zero-fork, cross-platform statusline renderer for LLM tools (binary release)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("hudr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v${pkgver}/hudr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hudr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v${pkgver}/hudr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('048f2f25da6597eb3fbd0a420c68c025a16313a39a31e1131ed7265911d3cec3')
-sha256sums_aarch64=('bc55f32c05a60f05b9f2a176513e3e6bd67ce09ee941087d8720f685835d6f15')
+sha256sums_x86_64=('5d24ef7d84accae746b5273996d76146b975c324ca210139372ed1efde4c8595')
+sha256sums_aarch64=('967c6fd2df2e4a57369151ec9dc77564248c675e7bbf00573accc8ecc9b51ed6')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
