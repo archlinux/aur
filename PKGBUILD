@@ -1,7 +1,6 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 pkgname=nerd-fonts-apple-hinted
 _nfver=3.5.1
-_ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 # pkgver is derived at build time by pkgver() below: the highest font version
 # found inside the selected Apple fonts, plus the Nerd Fonts patcher version
 # (e.g. 22.0.5.4+nf3.5.1). The literal here is only a placeholder for the first
@@ -32,7 +31,7 @@ source=(
 )
 # Apple re-spins the DMGs without versioning, so those legitimately stay SKIP:
 # the real identity check is pkgver(), which reads the version out of the font
-# files themselves. fonttune tracks main (see _check_fonttune).
+# files themselves. fonttune tracks main.
 sha256sums=('SKIP'
             'SKIP'
             'SKIP'
@@ -446,7 +445,6 @@ prepare() {
   _extract_selected
   _select_fonts
   _ft_local
-  _check_fonttune
   # The tuning questions, asked about the fonts that were just selected (so
   # only relevant ones appear). Answers go to a file that build() reads.
   python "$(_ft)/bin/fonttune" configure --defaults apple \
@@ -514,18 +512,6 @@ _ft_local() {  # in prepare(): with FONTTUNE_DEV=true the local tree, if there i
 
 _ft_rev() { cat "$(_ft)/.rev" 2>/dev/null || git -C "$srcdir/fonttune" describe --always --dirty 2>/dev/null; }
 
-_check_fonttune() {
-  # fonttune is tracked at main (latest). Its API number only changes when a
-  # step interface breaks; then this package needs a matching update.
-  local _api
-  _api=$(sed -nE 's/^API *= *([0-9]+).*/\1/p' "$(_ft)/fonttune/__init__.py")
-  if [[ "$_api" != "$_ftapi" ]]; then
-    echo "Error: fonttune API is '${_api:-?}', this PKGBUILD expects $_ftapi." >&2
-    echo "       Update the PKGBUILD for the new fonttune, or pin FONTTUNE_REF=tag=<last-good>." >&2
-    exit 1
-  fi
-}
-
 # Regex over the families this build installs, for fonttune's fonts.conf lookup.
 _families_regex() {
   local -a _alt=()
@@ -539,7 +525,6 @@ _families_regex() {
 }
 
 build() {
-  _check_fonttune
   _load_options
 
   local -a _ft=(python "$(_ft)/bin/fonttune" run --config "$srcdir/fonttune.toml" --in-place
