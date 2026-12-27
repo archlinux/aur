@@ -1,6 +1,6 @@
 pkgbase = radius2-git
 	pkgdesc = fast binary emulation and symbolic execution framework using radare2
-	pkgver = r195.782737b
+	pkgver = r320.ee755cf
 	pkgrel = 1
 	url = https://github.com/radareorg/radius2
 	arch = x86_64
@@ -9,13 +9,11 @@ pkgbase = radius2-git
 	makedepends = git
 	depends = boolector
 	depends = radare2
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = radius2
 	conflicts = radius2
 	source = git+https://github.com/radareorg/radius2
-	source = Cargo.toml.patch
 	sha256sums = SKIP
-	sha256sums = 5d10a10a3a75927e0d728eaa0120aceab9c4f7258d46268ecb07acc5b111fc16
 
 pkgname = radius2-git
