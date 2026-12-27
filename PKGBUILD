@@ -1,40 +1,44 @@
-# Maintainer: Frederik Schwan <freswa at archlinux dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
+# Contributor: Frederik Schwan <freswa at archlinux dot org>
 
 pkgname=slk
-pkgver=0.53.0
+pkgver=0.68.1
 pkgrel=1
-pkgdesc=' A blazingly fast Slack TUI '
-arch=(x86_64)
+pkgdesc='A blazingly fast Slack TUI'
+arch=(x86_64 aarch64)
 url='https://github.com/gammons/slk'
 license=(MIT)
-depends=(
-  glibc
-)
-makedepends=(
-  git
-  go
-)
-source=(git+$url#tag=v$pkgver)
-b2sums=('42ed13631301c8ecde91a5679c98fc1c8587ec1275fd735e13b46d7cfa642729de558a24ad8a712aceb5272a4f89258e92c41d925817860aa306a9fcc09626e1')
+depends=(glibc)
+makedepends=(git go xorg-server)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('813bbf08aad98a5760489cc0a20d98069a9e2bbef645b4c33da6d7c1547310d6')
 
 prepare(){
-  cd ${pkgname}
-  export GOPATH="${srcdir}"
-  go mod download -modcacherw
+    export GOPATH="${srcdir}"
+
+    cd "$pkgname-$pkgver"
+    go mod download -modcacherw
 }
 
 build() {
-  cd ${pkgname}
-  export CGO_LDFLAGS="${LDFLAGS}"
-  export CGO_CFLAGS="${CFLAGS}"
-  export CGO_CPPFLAGS="${CPPFLAGS}"
-  export CGO_CXXFLAGS="${CXXFLAGS}"
-  export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build ./cmd/slk
+    export CGO_LDFLAGS="${LDFLAGS}"
+    export CGO_CFLAGS="${CFLAGS}"
+    export CGO_CPPFLAGS="${CPPFLAGS}"
+    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+
+    cd "$pkgname-$pkgver"
+    go build -tags 'goolm,sqlite_fts5' ./cmd/slk
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    go test -tags 'goolm,sqlite_fts5' ./...
 }
 
 package() {
-  cd ${pkgname}
-  install -Dm755 slk "${pkgdir}"/usr/bin/slk
-  install -Dm644 -t "${pkgdir}"/usr/share/licenses/${pkgname}/ LICENSE
+    cd "$pkgname-$pkgver"
+    install -Dm755 "$pkgname" -t "$pkgdir/usr/bin/"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+    install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
 }
