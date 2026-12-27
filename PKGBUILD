@@ -1,6 +1,6 @@
 # Maintainer: Ramazan <YalvacRamazan@github.com>
 pkgname=petbottle-bin
-pkgver=0.1.15.r97.g0f8ce76
+pkgver=0.1.15.r99.g5378ed8
 _appver=0.1.15
 _release_tag="v${pkgver}"
 pkgrel=1
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::https://github.com/YalvacRamazan/Petbottle-public/releases/download/${_release_tag}/petbottle_${_appver}_amd64.deb"
         "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/${_release_tag}/LICENSE"
         "${pkgname}-${pkgver}-NOTICE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/${_release_tag}/NOTICE")
-sha256sums=('aac10df83814af1103a59125146fbf39a90f5ef197df23bab07520d371cf4b55'
+sha256sums=('0ac25006eb86610d58abefe8381b48315077b7f824e68d2610c9f184e70d713c'
             'c03f28748a6623bf525d22774a99d82e510e00f8ae1911ad1f199909b2f832b2'
             'b348337202807b86e98a5737da09d74dc193488b7a5fd68ba8a22f9fd90fc5ae')
 

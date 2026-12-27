@@ -1,6 +1,6 @@
 pkgbase = petbottle-bin
 	pkgdesc = Yerel not uygulamasi
-	pkgver = 0.1.15.r97.g0f8ce76
+	pkgver = 0.1.15.r99.g5378ed8
 	pkgrel = 1
 	url = https://github.com/YalvacRamazan/Petbottle-public
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = petbottle-bin
 	conflicts = petbottle
 	options = !strip
 	options = !debug
-	source = petbottle-bin-0.1.15.r97.g0f8ce76.deb::https://github.com/YalvacRamazan/Petbottle-public/releases/download/v0.1.15.r97.g0f8ce76/petbottle_0.1.15_amd64.deb
-	source = petbottle-bin-0.1.15.r97.g0f8ce76-LICENSE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/v0.1.15.r97.g0f8ce76/LICENSE
-	source = petbottle-bin-0.1.15.r97.g0f8ce76-NOTICE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/v0.1.15.r97.g0f8ce76/NOTICE
-	sha256sums = aac10df83814af1103a59125146fbf39a90f5ef197df23bab07520d371cf4b55
+	source = petbottle-bin-0.1.15.r99.g5378ed8.deb::https://github.com/YalvacRamazan/Petbottle-public/releases/download/v0.1.15.r99.g5378ed8/petbottle_0.1.15_amd64.deb
+	source = petbottle-bin-0.1.15.r99.g5378ed8-LICENSE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/v0.1.15.r99.g5378ed8/LICENSE
+	source = petbottle-bin-0.1.15.r99.g5378ed8-NOTICE::https://raw.githubusercontent.com/YalvacRamazan/Petbottle-public/v0.1.15.r99.g5378ed8/NOTICE
+	sha256sums = 0ac25006eb86610d58abefe8381b48315077b7f824e68d2610c9f184e70d713c
 	sha256sums = c03f28748a6623bf525d22774a99d82e510e00f8ae1911ad1f199909b2f832b2
 	sha256sums = b348337202807b86e98a5737da09d74dc193488b7a5fd68ba8a22f9fd90fc5ae
 
