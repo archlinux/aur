@@ -2,7 +2,7 @@
 pkgname=rustconn-ru
 _pkgname=rustconn
 _app_id=io.github.zbndev.RustConnRu
-pkgver=0.29.0
+pkgver=0.30.1
 pkgrel=1
 # A new translation of the same pkgver needs a new fork tag and pkgrel.
 _tag="v${pkgver}-ru.1"
@@ -65,7 +65,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=('rustconn' 'rustconn-appimage' 'rustconn-bin')
 
 source=("RustConn-${_tag#v}.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('fbc44c82d396f7767a6235c91b3e4b4cc059b0294d9c00869118775265e04611')
+sha256sums=('32c0b13a0b5a0ddcfb8911e094a053f746bea74ad5643b3321cb95e3591b4d84')
 
 prepare() {
   cd "$_srcdir"
