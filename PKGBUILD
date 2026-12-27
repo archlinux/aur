@@ -3,8 +3,8 @@
 pkgname=magnetic-gtk-theme-fixed-git
 _name=magnetic-gtk-theme
 _fixes=magnetic
-pkgver=r53.g6d315e6.f18.d6f3d52
-pkgrel=2
+pkgver=r53.g6d315e6.f37.1137c9b
+pkgrel=1
 pkgdesc="Magnetic GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
 url='https://github.com/vinceliuice/Magnetic-gtk-theme'
@@ -136,8 +136,8 @@ package() {
     default purple pink red orange yellow green teal grey) || return 1
   mapfile -t accents <<< "$list"
   [[ -n $list ]] || { error 'Magnetic: choose at least one of the accents'; return 1; }
-  list=$(_pick "${theme_tweaks:-}" 'Magnetic tweaks (normal: normal sidebar)' 'float' \
-    float black outline normal) || return 1
+  list=$(_pick "${theme_tweaks:-}" 'Magnetic tweaks' 'float' \
+    float black outline) || return 1
   mapfile -t tweaks <<< "$list"
   [[ -n $list ]] || tweaks=()
   # each run removes the themes of the runs before it: the colors go side by side
