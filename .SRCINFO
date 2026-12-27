@@ -1,6 +1,6 @@
 pkgbase = rustycrew-desktop-bin
 	pkgdesc = Run Claude Code, Codex and other coding agents in a desktop window
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/TuroYT/rustycrew
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = rustycrew-desktop-bin
 	depends = libsoup3
 	depends = webkit2gtk-4.1
 	optdepends = github-cli: pull requests
-	provides = rustycrew-desktop=0.2.0
+	provides = rustycrew-desktop=0.3.0
 	conflicts = rustycrew-desktop
 	options = !strip
 	options = !debug
@@ -26,9 +26,9 @@ pkgbase = rustycrew-desktop-bin
 	source = io.github.turoyt.RustyCrew.svg
 	sha256sums = 3972138f87c3c77395381aae7da308a227097ae3adb41c129b3e411ccbee2fb6
 	sha256sums = c5faac8e5a3338dfa160867152c3778b496efa2a258358560b8734012c96d863
-	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.2.0/rustycrew-desktop-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a9541753bbdfdb35834545394cac385c8f4381ecec4b47cad8592e0b8f6edc3a
-	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.2.0/rustycrew-desktop-v0.2.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 639820c84aa924507859b51eeb21002e967d4e82a1ce4ee9f3a09ebd8dd55e1b
+	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.0/rustycrew-desktop-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = afdce96e728dcdb84978b9c2aa71c5b1cb58a19c5613ae5245e6b5c3e96c5848
+	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.0/rustycrew-desktop-v0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6e6c51e20fa06a5df3a87f2f2deadc68ccfcf6a21db07f911cfc048a9bbf9e49
 
 pkgname = rustycrew-desktop-bin
