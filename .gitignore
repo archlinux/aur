@@ -1,0 +1,6 @@
+# build leftovers (not part of the AUR repository)
+src/
+pkg/
+*.pkg.tar.zst
+*.log
+*.tar.gz
