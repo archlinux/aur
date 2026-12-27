@@ -2,7 +2,7 @@
 # pkgver is rewritten from the git tag by .github/workflows/release.yml.
 
 pkgname=archtoys
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="PowerToys-style tools for Linux: color picker, text extractor, screen ruler"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('tesseract: Text Extractor (Archtoys can also install it when you tu
             'tesseract-data-osd: lets Text Extractor find the writing system by itself')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Mujtaba1i/Archtoys/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8e62a65e0252e62ce8f9aab929602d357e17c8666e1c8e15e0c722950eb712c4')
+sha256sums=('6d83798f2f7e2b22cd82667b9d83c1c3cbb029a14fe25262937008c447b69727')
 
 prepare() {
   cd "Archtoys-${pkgver}"
@@ -62,4 +62,5 @@ WRAP
 
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 data/colornames-LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/colornames-LICENSE.txt"
+  install -Dm644 data/hamr-LICENSE.txt "${pkgdir}/usr/share/licenses/${pkgname}/hamr-LICENSE.txt"
 }
