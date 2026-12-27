@@ -8,6 +8,7 @@ pkgbase = csview
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
+	conflicts = csview-git
 	source = csview-1.3.4.tar.gz::https://github.com/wfxr/csview/archive/v1.3.4.tar.gz
 	sha256sums = 91fadcddef511265f4bf39897ce4a65c457ac89ffd8dd742dc209d30bf04d6aa
 
