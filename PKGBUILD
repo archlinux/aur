@@ -2,12 +2,7 @@
 # Contributor: dude <brrtsm@gmail.com>
 
 pkgname=(hledger-bin hledger-ui-bin hledger-web-bin)
-# The 1.51.2 release was updated in-place, I'm pretending this was a 1.51.2.1
-# patch release instead so as to avoid collisions in pacman's source cache.
-# However, I'm leaving the pkgver in place to avoid miscommunications with
-# upstream
 pkgver=2.0
-_pkgver="$pkgver".1
 pkgrel=1
 pkgdesc='Easy-to-use command-line/curses/web plaintext accounting tool'
 arch=('x86_64')
@@ -16,7 +11,7 @@ license=('GPL-3.0-or-later')
 optdepends=('asciinema: hledger demo support')
 _url=https://github.com/simonmichael/hledger
 source=(
-    hledger-${_pkgver}.tar.gz::$_url/releases/download/${pkgver}/hledger-linux-x64.tar.gz
+    hledger-${pkgver}.tar.gz::$_url/releases/download/${pkgver}/hledger-linux-x64.tar.gz
 )
 sha256sums=('59863ba8f20c9db697b152472a4f962322b62f368751a7ef9ba305ef77cffc70')
 

@@ -6,7 +6,7 @@ pkgbase = hledger-bin
 	arch = x86_64
 	license = GPL-3.0-or-later
 	optdepends = asciinema: hledger demo support
-	source = hledger-2.0.1.tar.gz::https://github.com/simonmichael/hledger/releases/download/2.0/hledger-linux-x64.tar.gz
+	source = hledger-2.0.tar.gz::https://github.com/simonmichael/hledger/releases/download/2.0/hledger-linux-x64.tar.gz
 	sha256sums = 59863ba8f20c9db697b152472a4f962322b62f368751a7ef9ba305ef77cffc70
 
 pkgname = hledger-bin
