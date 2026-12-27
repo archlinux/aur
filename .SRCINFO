@@ -1,6 +1,6 @@
 pkgbase = xone-dkms
 	pkgdesc = Modern Linux driver for Xbox One and Xbox Series X|S controllers
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/dlundqvist/xone
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = xone-dkms
 	makedepends = git
 	depends = dkms
 	depends = xone-dongle-firmware
-	source = dlundqvist.xone::git+https://github.com/dlundqvist/xone.git#tag=v0.6.1
-	sha256sums = fcaa6da76094f4b6060d97de03760063659a6d7a66f75a4c4e7815c470b41957
+	source = dlundqvist.xone::git+https://github.com/dlundqvist/xone.git#tag=v0.6.2
+	sha256sums = 9733e691cb8e1de60b06ef8db46c97159a361d2e1b1407afb88d3c35c8f174f0
 
 pkgname = xone-dkms
