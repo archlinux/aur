@@ -1,15 +1,15 @@
 # Maintainer: tytan652 <tytan652@tytanium.xyz>
 
 pkgname=obs-transition-table
-pkgver=0.2.7
-pkgrel=2
+pkgver=0.3.1
+pkgrel=1
 pkgdesc="Plugin for OBS Studio to add a Transition Table to the tools menu"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/transition-table.1174/"
 license=("GPL-2.0-or-later")
-depends=("obs-studio>=28" "glibc" "gcc-libs" "qt6-base")
+depends=("obs-studio>=28" "glibc" "libgcc" "libstdc++" "qt6-base")
 makedepends=("cmake" "git")
-source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=1a85ab9de529ff521b7acad206ab55f4da72ac73")
+source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=eb06df8e24ce9939cd9644ba2c3932d42cb42573")
 sha256sums=("SKIP")
 
 build() {
