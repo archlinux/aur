@@ -1,6 +1,6 @@
 pkgbase = tpdf
 	pkgdesc = A terminal PDF viewer written in Rust, with vim key-bindings and watch mode.
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://www.github.com/NiJingzhe/TermPDF
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = tpdf
 	depends = libpdfium
 	conflicts = tpdf-git
 	conflicts = tpdf-bin
-	source = git+https://www.github.com/NiJingzhe/TermPDF.git#tag=v0.5.2
-	sha256sums = 3a7306b418169fc5b6e9a8fa4a6b232e92791f1bee5092ff2407e9f79f97d9f0
+	source = git+https://www.github.com/NiJingzhe/TermPDF.git#tag=v0.6.0
+	sha256sums = 7ab1d2fd4b21698c9796ab3b38ca5d3d3936ffb1bef437e68b52d2d01ca67704
 
 pkgname = tpdf
