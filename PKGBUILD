@@ -1,7 +1,7 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 pkgname=waydroid-helper
-pkgver=0.3.5
-pkgrel=2
+pkgver=0.3.6
+pkgrel=1
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 arch=('x86_64' 'aarch64')
 _upstream=https://github.com/waydroid-helper
@@ -22,7 +22,7 @@ makedepends=(
 optdepends=('bindfs: shared folders support')
 
 # Keep these revisions in sync with the Meson wraps in the release archive.
-_casilda=abb43362fc6ffcb24ffd5c0def2bc4a853ab9c33
+_casilda=a1b4de68907073c92b66ce1f810f94ade698f546
 _libmanette=f04d4ebaac8043dc54570769f441ef421ba7042a
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
@@ -30,8 +30,8 @@ source=(
   "libmanette-$_libmanette.tar.gz::$_upstream/libmanette/archive/$_libmanette.tar.gz"
 )
 sha256sums=(
-  '8ab2dfee3138bff86e9b8e8b37e4cc5cabd0643be57cb775e6c6e71372752987'
-  'c819cf8c308eb9e9f9574b6a1b30c802f67a09980e9aab1e29ee3f0e0563378f'
+  'caea9d5cf7e1fb7aaebb7381eae5bbbe1b1ca43a8fd5864fe26649395bee9083'
+  'af3b9482f6d9864374bb05a73720ec238315046f41df808fa67f8f9b02faa892'
   '909afc1a9d6a7ebfda13fd9ded30ddaebdd494433859ac1e6504b42433294384'
 )
 
