@@ -1,0 +1,153 @@
+commit 590355ef1b9d55ac7491baadec7f1183fbc8c374
+Author: Torleif Skår <torleif.skaar@gmail.com>
+Date:   Sun Dec 27 19:43:19 2026 +0100
+
+    fix superlu complex to singlecomplex
+
+diff --git a/packages/amesos2/src/Amesos2_Superlu_FunctionMap.hpp b/packages/amesos2/src/Amesos2_Superlu_FunctionMap.hpp
+index ae54c3bc591..50eaaead70a 100644
+--- a/packages/amesos2/src/Amesos2_Superlu_FunctionMap.hpp
++++ b/packages/amesos2/src/Amesos2_Superlu_FunctionMap.hpp
+@@ -199,8 +199,8 @@ at_plus_a(
+                           float, float *, SuperLUStat_t*, int *);
+ 
+       extern void
+-      cCompRow_to_CompCol(int, int, int, complex*, int*, int*,
+-            complex **, int **, int **);
++      cCompRow_to_CompCol(int, int, int, singlecomplex*, int*, int*,
++            singlecomplex **, int **, int **);
+       extern void
+       cgssvx(SLU::superlu_options_t *, SLU::SuperMatrix *, int *, int *, int *,
+              char *, float *, float *, SLU::SuperMatrix *, SLU::SuperMatrix *,
+@@ -236,13 +236,13 @@ at_plus_a(
+ #endif
+               SLU::SuperLUStat_t*, int *);
+       extern void
+-      cCreate_CompCol_Matrix(SLU::SuperMatrix *, int, int, int, complex *,
++      cCreate_CompCol_Matrix(SLU::SuperMatrix *, int, int, int, singlecomplex *,
+                              int *, int *, SLU::Stype_t, SLU::Dtype_t, SLU::Mtype_t);
+       extern void
+-      cCreate_CompRow_Matrix(SLU::SuperMatrix *, int, int, int, complex *,
++      cCreate_CompRow_Matrix(SLU::SuperMatrix *, int, int, int, singlecomplex *,
+                              int *, int *, SLU::Stype_t, SLU::Dtype_t, SLU::Mtype_t);
+       extern void
+-      cCreate_Dense_Matrix(SLU::SuperMatrix *, int, int, complex *, int,
++      cCreate_Dense_Matrix(SLU::SuperMatrix *, int, int, singlecomplex *, int,
+                            SLU::Stype_t, SLU::Dtype_t, SLU::Mtype_t);
+ 
+        extern void
+@@ -775,20 +775,20 @@ namespace Amesos2 {
+ 
+     template<class view_t>
+     static void create_CompCol_Matrix(SLU::SuperMatrix* A, int m, int n, int nnz,
+-          Teuchos::Array<SLU::C::complex> & convert_nzval, view_t & nzval,
++          Teuchos::Array<SLU::C::singlecomplex> & convert_nzval, view_t & nzval,
+           int* rowind, int* colptr,
+           SLU::Stype_t stype, SLU::Dtype_t dtype, SLU::Mtype_t mtype)
+     {
+       convert_nzval.resize(nnz);
+       for(int i = 0; i < nnz; ++i) {
+-        convert_nzval[i] = Teuchos::as<SLU::C::complex>(nzval(i));
++        convert_nzval[i] = Teuchos::as<SLU::C::singlecomplex>(nzval(i));
+       }
+       SLU::C::cCreate_CompCol_Matrix(A, m, n, nnz, convert_nzval.data(), rowind, colptr,
+ 				     stype, dtype, mtype);
+     }
+ 
+     static void create_CompRow_Matrix(SLU::SuperMatrix* A, int m, int n, int nnz,
+-          SLU::C::complex* nzval, int* rowind, int* colptr,
++          SLU::C::singlecomplex* nzval, int* rowind, int* colptr,
+           SLU::Stype_t stype, SLU::Dtype_t dtype, SLU::Mtype_t mtype)
+     {
+       SLU::C::cCreate_CompRow_Matrix(A, m, n, nnz, nzval, rowind, colptr,
+@@ -797,7 +797,7 @@ namespace Amesos2 {
+ 
+     template<class view_t>
+     static void create_Dense_Matrix(SLU::SuperMatrix* X, int m, int n,
+-          Teuchos::Array<SLU::C::complex> & convert_x, view_t & x,
++          Teuchos::Array<SLU::C::singlecomplex> & convert_x, view_t & x,
+           int ldx, SLU::Stype_t stype,
+           SLU::Dtype_t dtype, SLU::Mtype_t mtype)
+     {
+@@ -805,7 +805,7 @@ namespace Amesos2 {
+       int write_index = 0;
+       for(int j = 0; j < n; ++j) {
+         for(int i = 0; i < m; ++i) { // layout left
+-          convert_x[write_index++] = Teuchos::as<SLU::C::complex>(x(i,j));
++          convert_x[write_index++] = Teuchos::as<SLU::C::singlecomplex>(x(i,j));
+         }
+       }
+       SLU::C::cCreate_Dense_Matrix(X, m, n, convert_x.data(), ldx, stype, dtype, mtype);
+@@ -813,7 +813,7 @@ namespace Amesos2 {
+ 
+     template<class view_t>
+     static void convert_back_Dense_Matrix(
+-          Teuchos::Array<SLU::C::complex> & convert_x, view_t & x)
++          Teuchos::Array<SLU::C::singlecomplex> & convert_x, view_t & x)
+     {
+       int read_index = 0;
+       for(int j = 0; j < static_cast<int>(x.extent(1)); ++j) {
+diff --git a/packages/amesos2/src/Amesos2_Superlu_TypeMap.hpp b/packages/amesos2/src/Amesos2_Superlu_TypeMap.hpp
+index 5023f2e1b06..179fc03a493 100644
+--- a/packages/amesos2/src/Amesos2_Superlu_TypeMap.hpp
++++ b/packages/amesos2/src/Amesos2_Superlu_TypeMap.hpp
+@@ -76,18 +76,18 @@ namespace Teuchos {
+  */
+ 
+ template <>
+-class ValueTypeConversionTraits<SLU::C::complex, Kokkos::complex<float>>
++class ValueTypeConversionTraits<SLU::C::singlecomplex, Kokkos::complex<float>>
+ {
+ public:
+-  static SLU::C::complex convert( const Kokkos::complex<float> t ) {
+-    SLU::C::complex ret;
++  static SLU::C::singlecomplex convert( const Kokkos::complex<float> t ) {
++    SLU::C::singlecomplex ret;
+     ret.r = t.real();
+     ret.i = t.imag();
+     return( ret );
+   }
+ 
+-  static SLU::C::complex safeConvert( const Kokkos::complex<float> t ) {
+-    SLU::C::complex ret;
++  static SLU::C::singlecomplex safeConvert( const Kokkos::complex<float> t ) {
++    SLU::C::singlecomplex ret;
+     ret.r = t.real();
+     ret.i = t.imag();
+     return( ret );
+@@ -116,14 +116,14 @@ public:
+ // Also convert from SLU types
+ 
+ template <>
+-class ValueTypeConversionTraits<Kokkos::complex<float>, SLU::C::complex>
++class ValueTypeConversionTraits<Kokkos::complex<float>, SLU::C::singlecomplex>
+ {
+ public:
+-  static Kokkos::complex<float> convert( const SLU::C::complex t ) {
++  static Kokkos::complex<float> convert( const SLU::C::singlecomplex t ) {
+     return ( Kokkos::complex<float>( t.r, t.i ) );
+   }
+ 
+-  static Kokkos::complex<float> safeConvert( const SLU::C::complex t ) {
++  static Kokkos::complex<float> safeConvert( const SLU::C::singlecomplex t ) {
+     return ( Kokkos::complex<float>( t.r, t.i ) );
+   }
+ };
+@@ -181,7 +181,7 @@ template <>
+ struct TypeMap<Superlu,std::complex<float> >
+ {
+   static SLU::Dtype_t dtype;
+-  typedef SLU::C::complex convert_type; // to create array before calling superlu
++  typedef SLU::C::singlecomplex convert_type; // to create array before calling superlu
+   typedef Kokkos::complex<float> type;
+   typedef float magnitude_type;
+ };
+@@ -201,7 +201,7 @@ template <>
+ struct TypeMap<Superlu,Kokkos::complex<float> >
+ {
+   static SLU::Dtype_t dtype;
+-  typedef SLU::C::complex convert_type; // to create array before calling superlu
++  typedef SLU::C::singlecomplex convert_type; // to create array before calling superlu
+   typedef Kokkos::complex<float> type;
+   typedef float magnitude_type;
+ };

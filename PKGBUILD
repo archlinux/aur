@@ -2,7 +2,7 @@
 _pkgname=trilinos
 pkgname="${_pkgname}16"
 pkgver=16.2.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Algorithms and solutions of large-scale, complex multi-physics engineering and scientific problems - 16.X branch"
 arch=('x86_64')
 url="https://github.com/trilinos/Trilinos"
@@ -14,7 +14,7 @@ depends=(
 	'openmpi'
 	'parmetis'
 	'metis'
-	#'superlu' # TODO: Doesn't compile ATM
+	'superlu'
 	'superlu_dist'
 	'suitesparse'
 	'libgfortran'
@@ -34,11 +34,13 @@ source=(
     "0001-epextra-openmp-linkage-workaround.patch"
     "0002-fix-kokkos-cmake-use-install_includedir.patch"
     "0003-fix-superludist.patch"
+    "0004-fix-superlu-complex-def.patch"
 )
 b2sums=('6983395fcedffd6de4896512333c3f383aed2781b7db4ef6906bbffcad524bc2130c7e5837a026f6d3b6b1cbf55ade0e6dc13024513648d8f57c3ceffcbeef3d'
         '76bcd57791866166387af5bd4b2984b9344c766f0a838fd5d0f32ae7670d181a17470efc429aef774b7e6feca68d1d407211bfdee885eaf8536f751b304c76d2'
         '3a11a4ebaf068da3f84e43ec475c7befd6fe3dfcc8b4705c9414218673055f8d2f856eff9e113a8759ffa18c22468e30e86be9b0391a4b546ed1a6e2f746df47'
-        'ef2b115c0c729015ec3c3777a2b25ae06e8de0fefee1e2d3135835e7c61c7609135db1cbeb680d691289a172b592ceb2ee3d4930f682f3b1570c81687beb471f')
+        'ef2b115c0c729015ec3c3777a2b25ae06e8de0fefee1e2d3135835e7c61c7609135db1cbeb680d691289a172b592ceb2ee3d4930f682f3b1570c81687beb471f'
+        'a5b2b8ae0859a51514395bf46b6a8fb48744868cd65195c78114cfd604cec303eba72833cbf0bdf30d9f9ddeba7b709fd69eab762174f18090a814c803eaa0c2')
 
 prepare() {
 	cd "${_pkgname}"
@@ -53,6 +55,13 @@ prepare() {
 
 	# Call signature changed for dSolveInit and zSolveInit in superlu_dist 9.3.0
 	patch -Np1 < ../0003-fix-superludist.patch
+
+	# Definition for SuperLU changed from "complex" to "singlecomplex" in v7.0.1
+	patch -Np1 < ../0004-fix-superlu-complex-def.patch
+
+	# SuperLU_dist already has defined "__SUPERLU_ENUM_CONSTS"
+	# We need to undef if to include the definitions required for the particular namespace
+	sed -i '/#include "slu_util.h"/i #undef __SUPERLU_ENUM_CONSTS' packages/amesos2/src/Amesos2_Superlu_FunctionMap.hpp
 }
 
 build() {
@@ -74,8 +83,7 @@ build() {
 		-D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES=OFF
 		-D TPL_ENABLE_AMD=ON
 		-D TPL_ENABLE_BLAS=ON
-		# SuperLU - Doesn't compile
-		# -DTPL_ENABLE_SuperLU=ON
+		-D TPL_ENABLE_SuperLU=ON
 		# Xyce beta options - ShyLu-Basker
 		-D Trilinos_ENABLE_OpenMP=ON
 		-D Trilinos_ENABLE_ShyLU_NodeBasker=ON
@@ -110,8 +118,8 @@ build() {
 
 	local amesos_options=(
 		-D Amesos_ENABLE_KLU=ON
-		# SuperLU - Doesn't compile
-		# -D Amesos_ENABLE_SuperLU=ON
+		# SuperLU
+		-D Amesos_ENABLE_SuperLU=ON
 		# SuperLUDist
 		-D Amesos_ENABLE_SuperLUDist=ON
 	)
