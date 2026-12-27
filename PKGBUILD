@@ -6,7 +6,7 @@
 # Contributor: Pieter Kokx <pieter $at$ kokx $dot$ .nl>
 
 pkgname=whatpulse
-pkgver=7.0
+pkgver=7.0.3
 pkgrel=1
 pkgdesc="Measures your keyboard, mouse, app usage, network traffic and uptime."
 arch=('x86_64')
@@ -35,7 +35,7 @@ source_x86_64=("${pkgname}-${pkgver}-amd64.AppImage::https://releases.whatpulse.
 sha256sums=('1684ff01ea3521a9a0dc3a13454c76a0085135698a602ee5ff80018b485520c8'
             '4298c2809c78bd35e2640e2a27b4a16794d83008574c9a1fa410ee4d79455c4e'
             'cfea47f15bb3ba2494a7b1d50367139dc12709fc1e8ba0b25d86ee5f09748619')
-sha256sums_x86_64=('caaa6eb39c10ee679f1536d991b54ca3318332a7fcdc3674c8aaf4c9a2d3c83d')
+sha256sums_x86_64=('fb10fd4157bc0b700c55ade37c675f20fdce8e807aded7e4102fa07013634153')
 
 prepare() {
     chmod +x "${pkgname}-${pkgver}-amd64.AppImage"
