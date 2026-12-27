@@ -2,13 +2,13 @@
 # This PKGBUILD is heavily inspired by the bash-language-server PKGBUILD
 pkgname=awk-language-server
 pkgver=0.10.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Language server for the AWK programming language'
 arch=(x86_64)
 url="https://github.com/Beaglefoot/awk-language-server"
 license=(MIT)
-depends=('nodejs' 'glibc' 'gcc-libs')
-makedepends=(jq yarn typescript)
+depends=('nodejs' 'glibc' 'libgcc' 'libstdc++')
+makedepends=(jq yarn typescript node-gyp)
 source=("$pkgname-$pkgver.zip::$url/archive/server-$pkgver.tar.gz")
 sha256sums=('2db57f386ccb69e62d195939fd3a8e8391ac50a6c344f596b0dd6431ae044853')
 

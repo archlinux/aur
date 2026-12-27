@@ -1,16 +1,18 @@
 pkgbase = awk-language-server
 	pkgdesc = Language server for the AWK programming language
 	pkgver = 0.10.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Beaglefoot/awk-language-server
 	arch = x86_64
 	license = MIT
 	makedepends = jq
 	makedepends = yarn
 	makedepends = typescript
+	makedepends = node-gyp
 	depends = nodejs
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	source = awk-language-server-0.10.6.zip::https://github.com/Beaglefoot/awk-language-server/archive/server-0.10.6.tar.gz
 	sha256sums = 2db57f386ccb69e62d195939fd3a8e8391ac50a6c344f596b0dd6431ae044853
 
