@@ -17,7 +17,7 @@ arch=('x86_64')
 url="https://lilypond.org"
 license=('FDL1.3' 'GPL3' 'custom:OFL')
 groups=('pro-audio')
-depends=('gcc-libs' 'ghostscript' 'glibc' 'gsfonts' 'guile')
+depends=('libgcc' 'libstdc++' 'ghostscript' 'glibc' 'gsfonts' 'guile')
 makedepends=('fontconfig' 'fontforge' 'freetype2' 'glib2' 'imagemagick' 'pango'
 'python' 'rsync' 't1utils' 'texinfo' 'texlive-core' 'tex-gyre-fonts'
 'texlive-langcyrillic' 'texlive-metapost' 'texlive-fontutils'
