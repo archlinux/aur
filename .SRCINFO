@@ -1,14 +1,15 @@
 pkgbase = goose-lang
 	pkgdesc = Memory-safe systems language with no heap allocator, GC, or lifetime annotations
 	pkgver = 2026.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/aardappel/goose
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cmake
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	optdepends = gcc: goose build (native executables)
 	optdepends = git: fetching packages into ~/.goose
 	conflicts = goose

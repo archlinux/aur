@@ -1,12 +1,12 @@
 # Maintainer: Collen Jones <collenjones@gmail.com>
 pkgname=goose-lang
 pkgver=2026.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Memory-safe systems language with no heap allocator, GC, or lifetime annotations"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aardappel/goose"
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake')
 optdepends=('gcc: goose build (native executables)'
   'git: fetching packages into ~/.goose')
