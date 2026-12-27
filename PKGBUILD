@@ -2,7 +2,7 @@
 
 pkgname=token-monitor-appimage
 pkgver=0.114.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Real-time token, cost, and AI limits widget for AI coding tools (AppImage)'
 arch=('x86_64')
 url='https://github.com/Javis603/token-monitor'
@@ -33,7 +33,7 @@ source=(
   "${_license}::https://raw.githubusercontent.com/Javis603/token-monitor/v${pkgver}/LICENSE"
 )
 noextract=("${_appimage}")
-sha256sums=('ed94e79b7cd11f37c009a7725088f9c6fdbad7b1386e52965707befbd619aabf'
+sha256sums=('cf9536343d5ef463300eb302ab7d60a2e0aebf550b8269859ff996a35daa6f8a'
             'ca66b161bd2a769b6dc6f29da3ac42e28362f555f586bb49b2e128f886e53176'
             'a47fdfe634cd20878646402151137f58a12a0cf92658be88279b00b1ce0e0855'
             'b11708f0fbba1ad1f847dd23002123c74e37daaa514200e34b39dd6dd9d4bf27'

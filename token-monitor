@@ -1,2 +1,19 @@
 #!/bin/sh
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${DISPLAY:-}" ]; then
+  use_x11=1
+  for arg in "$@"; do
+    case "$arg" in
+      --)
+        break
+        ;;
+      --ozone-platform|--ozone-platform=*|--appimage-*)
+        use_x11=0
+        break
+        ;;
+    esac
+  done
+  if [ "$use_x11" -eq 1 ]; then
+    exec /opt/token-monitor-appimage/token-monitor.AppImage --ozone-platform=x11 "$@"
+  fi
+fi
 exec /opt/token-monitor-appimage/token-monitor.AppImage "$@"
