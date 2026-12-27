@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=webarchive
-pkgver=1.2.3
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="Browse offline ZIM archives"
 arch=('any')
@@ -14,8 +14,12 @@ depends=(
   'webkitgtk-6.0'
 )
 makedepends=('meson')
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
+)
 source=("WebArchive-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fa984085d1845100952e32a2ca78d6b6474f8c2a26d2a195b719cc2c7a757c18')
+sha256sums=('b5e23c661e403af212a899f82bda34f2d34222f257c13f64504705c58723423f')
 
 build() {
   arch-meson "WebArchive-$pkgver" build
