@@ -1,31 +1,32 @@
 _java=25
-_suffix=-ce
+_variant=-ce
+_suffix=-bin # The aur/jdk-graalvm-ce-bin does not provide jdk-graalvm-ce, and it is the only packaged graalvm jdk on aur.
 pkgname=spotube
-pkgver=6.2.0
+pkgver=6.3.0
 pkgrel=1
 pkgdesc="Open source music client! Available for both desktop & mobile!"
 arch=("x86_64" "aarch64")
 url="https://spotube.org/"
 license=("AGPL-3.0-or-later")
-depends=("libstdc++" "glibc" "webkit2gtk-4.1" "libsoup3" "gtk3" "cairo" "libvlc" "vlc-plugins-base"
+depends=("libgcc"  "libstdc++" "glibc" "webkit2gtk-4.1" "libsoup3" "gtk3" "cairo" "systemd-libs"
          "alsa-lib" "libglvnd" "libxtst" "libxi" "libxrender" "fontconfig" "freetype2" "zlib"
-         "libxext" "libx11")
+         "libxext" "libx11" "gdk-pixbuf2" "glib2" "dbus" "pango")
 # It does not provide jdk$_java-gravvalvm
-makedepends=("git" "rustup" "patchelf" "jdk$_java-graalvm$_suffix-bin" "git-cliff")
+makedepends=("git" "rustup" "patchelf" "jdk$_java-graalvm$_variant$_suffix" "git-cliff")
 options=(!lto)
 source=("git+https://github.com/team-spotube/spotube.git#tag=v${pkgver/.beta/-beta}"
         0002-remove-spotube-non-linux.diff
         0003-apply-build-flags.diff)
-sha256sums=('10dadf853c86ac0d0d12e81cec605f62299c1687b367438252a61fc99090c0c8'
-            '5d22e66b0c70f4a5b709635e686755fcbe9afe7a2f9b9b588c8eaed78a16c458'
-            'be082df5c1d6ebabea5b0864b074913384f3e2ecee6013e7879bd83e0768f5de')
+sha256sums=('c072f3acc5cc5db3886b996704b37c37f8b7e5103b793df0fa2ad52c3ba1b28c'
+            '077cb912cb5067c38de1607783b5f34c32788f1aeedb811f983768a6c250dde8'
+            '46c9e55481335f5677ff27c76be4ce56ce5245500709d0261b7ad4d284e0c736')
 
 prepare() {
     cd "$srcdir/$pkgname"
     patch -Np1 -i ../0002-remove-spotube-non-linux.diff
     patch -Np1 -i ../0003-apply-build-flags.diff
     # https://github.com/gobley/gobley/issues/298
-    export RUSTUP_TOOLCHAIN=1.99.0
+    export RUSTUP_TOOLCHAIN=1.99
     export RUSTUP_HOME="$srcdir/rustup"
     rustup toolchain install
 }

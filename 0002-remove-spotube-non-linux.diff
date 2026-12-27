@@ -1,5 +1,5 @@
 diff --git a/composeApp/build.gradle.kts b/composeApp/build.gradle.kts
-index 23eb6515..c8beac38 100644
+index 0648e904..2fc06879 100644
 --- a/composeApp/build.gradle.kts
 +++ b/composeApp/build.gradle.kts
 @@ -18,7 +18,7 @@
@@ -20,15 +20,15 @@ index 23eb6515..c8beac38 100644
      alias(libs.plugins.composeMultiplatform)
      alias(libs.plugins.composeCompiler)
      alias(libs.plugins.composeHotReload)
-@@ -177,6 +177,7 @@ kotlin {
+@@ -185,6 +185,7 @@ kotlin {
      // Note: For Android application modules, androidTarget() is still required as of AGP 8.x.
      // The deprecation warning is expected. For libraries, use the androidKotlinMultiplatformLibrary plugin instead.
      // Full migration support for applications will be available in AGP 9.0.0+
 +/*
      androidTarget {
          compilerOptions {
-             jvmTarget.set(JvmTarget.JVM_11)
-@@ -193,6 +194,7 @@ kotlin {
+             jvmTarget.set(JvmTarget.JVM_17)
+@@ -201,6 +202,7 @@ kotlin {
          }
      }
  
@@ -36,7 +36,7 @@ index 23eb6515..c8beac38 100644
      jvm()
      jvmToolchain(21)
  
-@@ -300,12 +302,14 @@ kotlin {
+@@ -308,12 +310,14 @@ kotlin {
              implementation(libs.kotlinx.coroutines.test)
          }
          // Shared code between mobile targets (Android + iOS)
@@ -51,7 +51,7 @@ index 23eb6515..c8beac38 100644
          // Shared code between Java compatible targets (Android + Desktop)
          val androidJvmMain by creating {
              dependsOn(commonMain)
-@@ -314,6 +318,7 @@ kotlin {
+@@ -322,6 +326,7 @@ kotlin {
                  implementation(libs.ktor.client.okhttp)
              }
          }
@@ -59,7 +59,7 @@ index 23eb6515..c8beac38 100644
          androidMain {
              dependsOn(mobileMain)
              dependsOn(androidJvmMain)
-@@ -341,6 +346,7 @@ kotlin {
+@@ -351,6 +356,7 @@ kotlin {
          val iosSimulatorArm64Main by getting {
              dependsOn(iosMain)
          }
@@ -67,7 +67,7 @@ index 23eb6515..c8beac38 100644
          jvmMain {
              dependsOn(androidJvmMain)
              dependencies {
-@@ -367,6 +373,7 @@ kotlin {
+@@ -372,6 +378,7 @@ kotlin {
      }
  }
  
@@ -75,15 +75,15 @@ index 23eb6515..c8beac38 100644
  android {
      namespace = "org.spotube.spotube"
      compileSdk = libs.versions.android.compileSdk.get().toInt()
-@@ -442,6 +449,7 @@ dependencies {
+@@ -450,6 +457,7 @@ dependencies {
      coreLibraryDesugaring(libs.desugar.jdk.libs)
      debugImplementation(libs.compose.uiTooling)
  }
 +*/
  
- nucleus.application {
-     mainClass = "org.spotube.spotube.MainKt"
-@@ -646,6 +654,8 @@ tasks.withType<ComposeHotRun>().configureEach {
+ // Installed plugins are loaded directly from their extracted packages. We never enable
+ // ZiplineLoader's optional SQLite download cache; keeping its JDBC driver also runs
+@@ -666,6 +674,8 @@ tasks.withType<ComposeHotRun>().configureEach {
  }
  
  cargo {
@@ -92,7 +92,7 @@ index 23eb6515..c8beac38 100644
      // Gobley defaults desktop to the debug profile, which ships an unstripped ~31 MB library
      if (isProductionBuild) jvmVariant = Variant.Release
      builds.jvm {
-@@ -656,11 +666,13 @@ cargo {
+@@ -676,11 +686,13 @@ cargo {
  // Gobley adds build/intermediates/rust/<triple>/<variant> as a jniLibs source dir, but AGP leaves source dirs
  // that don't exist at configuration time out of the merge inputs. On a clean build (CI) libcompose_app.so would
  // then silently miss the APK and crash at runtime with UnsatisfiedLinkError, so create the dirs up front.
