@@ -1,8 +1,8 @@
 # Maintainer:  Radu Potop <radu at wooptoo dot com>
 
 pkgname=amber-search-git
-pkgver=0.6.1
-pkgrel=2
+pkgver=0.6.1.100.g435b
+pkgrel=1
 pkgdesc="A code search and replace tool written in Rust. Inspired by ack, ag, and grep."
 arch=('x86_64' 'i686')
 url="https://github.com/dalance/amber"

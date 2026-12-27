@@ -1,7 +1,7 @@
 pkgbase = amber-search-git
 	pkgdesc = A code search and replace tool written in Rust. Inspired by ack, ag, and grep.
-	pkgver = 0.6.1
-	pkgrel = 2
+	pkgver = 0.6.1.100.g435b
+	pkgrel = 1
 	url = https://github.com/dalance/amber
 	arch = x86_64
 	arch = i686
