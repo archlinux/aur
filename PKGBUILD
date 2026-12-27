@@ -1,14 +1,14 @@
 # Maintainer: Cyril <cyrwae[at]hotmail[dot]com>
 pkgname=python-brickschema
 _name=${pkgname#python-}
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="A library for working with the Brick ontology for buildings (brickschema.org)"
 arch=('x86_64')
 url="https://brickschema.org/"
 license=('BSD')
 groups=()
-depends=('python-owlrl' 'python-pyshacl')
+depends=('python-owlrl' 'python-pyshacl' 'python-pyshifty' 'python-rdflib' 'python-reasonable')
 makedepends=(python-build python-installer python-wheel python-hatchling)
 optdepends=()
 provides=('python-brickschema')
@@ -20,7 +20,7 @@ install=
 changelog=
 source=(https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz)
 noextract=()
-sha512sums=('97a058c25d69cd4fb9eb22c2ac4880769b0c1f6b415b1d5b797e45fbd7ad5c0a28fef86724d37650d1f28c07e733351348173a958ce5d2621b438a0bc9bd687a')
+sha512sums=('0ca672237e9f5ff8d5d12541cd19a7a4e9590fe506c0f68df171933f08d01f019306b11d3995be3ae6bedf752226b35742d4819fe1ff3148e18afc03abf7748a')
 
 build() {
     cd "${_name}-${pkgver}"

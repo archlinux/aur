@@ -1,6 +1,6 @@
 pkgbase = python-brickschema
 	pkgdesc = A library for working with the Brick ontology for buildings (brickschema.org)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://brickschema.org/
 	arch = x86_64
@@ -11,8 +11,11 @@ pkgbase = python-brickschema
 	makedepends = python-hatchling
 	depends = python-owlrl
 	depends = python-pyshacl
+	depends = python-pyshifty
+	depends = python-rdflib
+	depends = python-reasonable
 	provides = python-brickschema
-	source = https://files.pythonhosted.org/packages/source/b/brickschema/brickschema-0.8.0.tar.gz
-	sha512sums = 97a058c25d69cd4fb9eb22c2ac4880769b0c1f6b415b1d5b797e45fbd7ad5c0a28fef86724d37650d1f28c07e733351348173a958ce5d2621b438a0bc9bd687a
+	source = https://files.pythonhosted.org/packages/source/b/brickschema/brickschema-0.9.0.tar.gz
+	sha512sums = 0ca672237e9f5ff8d5d12541cd19a7a4e9590fe506c0f68df171933f08d01f019306b11d3995be3ae6bedf752226b35742d4819fe1ff3148e18afc03abf7748a
 
 pkgname = python-brickschema
