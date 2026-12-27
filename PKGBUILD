@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=better-vault-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Open-source NotebookLM alternative: bring-your-own-model notebooks for your sources"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ _deb_x86_64="better-vault-${pkgver}-linux-amd64.deb"
 _deb_aarch64="better-vault-${pkgver}-linux-arm64.deb"
 source=("LICENSE::${_gh}/raw/v${pkgver}/LICENSE")
 sha256sums=('484eaa20650e66f9b14bc710a4a39898f47b327d05ee1f2df6264e03dbbca858')
-sha256sums_x86_64=('20544c74329a38be5c08d48021313c57b5dc68dbef7fa70f45e88d1f60605445')
-sha256sums_aarch64=('9f83d74dc430c0af3f85999510bae7166b74f320c1d5dd817468a092ed2af28a')
+sha256sums_x86_64=('cedf90efd162aaacd21da0be4c269756a96021756b618e595ec9ee8551b490ae')
+sha256sums_aarch64=('67ccc43eb3080a72f4fb94880226adecc1c49389991d4bc20c747742328f4067')
 source_x86_64=("${_deb_x86_64}::${_gh}/releases/download/v${pkgver}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::${_gh}/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
