@@ -32,6 +32,11 @@ case "$1" in # case-default-ok: a plain removal keeps the store
 purge | 0) rm --recursive --force /var/lib/gb-runtime-pool /var/lib/gb-runtime-containerd /var/lib/glovebox/k3s \
   /etc/glovebox/admin.kubeconfig /etc/glovebox/launcher.token /etc/glovebox/launcher-ca.crt /etc/glovebox/cni ;;
 esac
+# `glovebox setup` loaded this SELinux policy. The full list also names a disabled policy, which
+# would keep a new install unconfined.
+if command -v semodule >/dev/null && semodule --list-modules=full | grep --quiet '^400 glovebox '; then
+  semodule --remove glovebox
+fi
 
 }
 
@@ -101,11 +106,10 @@ esac
 function pre_remove() {
 #!/bin/sh
 # A removal is refused while a session runs. postremove.sh stops the runtime after it. dpkg passes
-# `remove` for a removal and rpm passes 0. pacman calls this only for a removal, with the old
-# version, which alone holds a dot.
+# `remove` for a removal and rpm passes 0.
 case "$1" in # case-default-ok: an upgrade runs preinstall.sh itself
 # A failure here keeps the package under dpkg and rpm. pacman ignores it, so glovebox.hook refuses.
-remove | 0 | *.*) sh /usr/lib/glovebox/preinstall.sh ;;
+remove | 0) sh /usr/lib/glovebox/preinstall.sh ;;
 esac
 
 }
