@@ -4,7 +4,7 @@
 pkgbase=lib-pcanbasic
 pkgname=('lib-pcanbasic' 'lib32-pcanbasic')
 pkgver=5.0.2.14
-pkgrel=1
+pkgrel=2
 pkgdesc="API for the development of applications with PEAK CAN connection for Linux"
 arch=('x86_64' 'aarch64')
 url="https://www.peak-system.com/fileadmin/media/linux/can-pcan-basic.php"
@@ -44,14 +44,15 @@ package_lib-pcanbasic() {
 
     cd "$srcdir/PCAN-Basic_Linux-$pkgver/libpcanbasic"
 
-    install -Dm755 pcanbasic/lib/libpcanbasic.so \
-        "$pkgdir/usr/lib/libpcanbasic.so"
-
     install -Dm755 pcanbasic/lib/libpcanbasic.so."${pkgver%.*}" \
         "$pkgdir/usr/lib/libpcanbasic.so.${pkgver%.*}"
 
-    install -Dm755 pcanbasic/lib/libpcanbasic.so."${pkgver%%.*}" \
-        "$pkgdir/usr/lib/libpcanbasic.so.${pkgver%%.*}"
+    ln -s "/usr/lib/libpcanbasic.so.${pkgver%.*}" \
+        $pkgdir/usr/lib/libpcanbasic.so.${pkgver%%.*}
+
+    ln -s "/usr/lib/libpcanbasic.so.${pkgver%.*}" \
+        "$pkgdir/usr/lib/libpcanbasic.so"
+
 }
 
 # 32-bit package
@@ -63,12 +64,12 @@ package_lib32-pcanbasic() {
 
     cd "$srcdir/PCAN-Basic_Linux-$pkgver/libpcanbasic"
 
-    install -Dm755 pcanbasic/lib32/libpcanbasic.so \
-        "$pkgdir/usr/lib32/libpcanbasic.so"
-
     install -Dm755 pcanbasic/lib32/libpcanbasic.so."${pkgver%.*}" \
         "$pkgdir/usr/lib32/libpcanbasic.so.${pkgver%.*}"
 
-    install -Dm755 pcanbasic/lib32/libpcanbasic.so."${pkgver%%.*}" \
-        "$pkgdir/usr/lib32/libpcanbasic.so.${pkgver%%.*}"
+    ln -s "/usr/lib32/libpcanbasic.so.${pkgver%.*}" \
+        $pkgdir/usr/lib32/libpcanbasic.so.${pkgver%%.*}
+
+    ln -s "/usr/lib32/libpcanbasic.so.${pkgver%.*}" \
+        "$pkgdir/usr/lib32/libpcanbasic.so"
 }
