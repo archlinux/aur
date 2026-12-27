@@ -1,7 +1,7 @@
 pkgbase = rust-yak
 	pkgdesc = A plugin-based harness for LLMs in Rust
 	pkgver = 0.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/imjiaoyuan/yak
 	install = yak.install
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = rust-yak
 	makedepends = rust
 	makedepends = gcc
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = yak=0.7.1
 	conflicts = yak
 	conflicts = yak-bin

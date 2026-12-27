@@ -5,13 +5,13 @@
 pkgname=rust-yak
 _pkgname=yak
 pkgver=0.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A plugin-based harness for LLMs in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/imjiaoyuan/yak'
 license=('MIT')
 install=yak.install
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('rust' 'gcc')
 provides=("${_pkgname}=${pkgver}")
 conflicts=('yak' 'yak-bin' 'yak-git' 'rust-yak-bin' 'rust-llm' 'rust-llm-bin')
