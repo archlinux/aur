@@ -14,11 +14,12 @@ arch=('i686' 'x86_64')
 url='http://zbackup.org'
 #_giturl='https://github.com/zbackup/zbackup'
 _giturl='https://github.com/davidbartonau/zbackup'
-license=('GPL2')
+license=('GPL-2.0-or-later')
 depends=('xz' 'openssl' 'protobuf')
-depends+=('lzo' 'gcc-libs' 'glibc' 'abseil-cpp' 'zlib')
+depends+=('lzo' 'libgcc' 'libstdc++' 'glibc' 'abseil-cpp' 'zlib')
 makedepends=('cmake' 'libunwind')
 checkdepends=('python')
+options=('!debug')
 _srcdir="${_pkgname}-${pkgver}"
 source=(
   #"${_srcdir}.tar.gz::${_giturl}/archive/${pkgver}.tar.gz"
@@ -50,15 +51,14 @@ if [ "${pkgname%-git}" != "${pkgname}" ]; then
   provides=("${_pkgname}=${pkgver%.r*}")
   conflicts=("${_pkgname}")
 pkgver() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   git describe --tags | sed -E -e 's/([^-]*-g)/r\1/' -e 's/-/./g'
-  set +u
 }
 fi
 
 prepare() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   local _seds=(
     -e '# PR-154'
@@ -82,11 +82,10 @@ prepare() {
   done
   #cd '..'; cp -pr "${_srcdir}" 'a'; ln -s "${_srcdir}" 'b'; cd "${_srcdir}"; false
   # diff -pNaru5 'a' 'b' > "0000-$RANDOM.patch"
-  set +u
 }
 
 build() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   #export CC=clang
   #export CXX=clang
@@ -110,11 +109,10 @@ build() {
     cmake 'tools/tartool' -B'build-tartool' "${_cmakeflags[@]}"
   fi
   make -C 'build-tartool' -j1
-  set +u
 }
 
 check() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
 
   rm -rf 'Arch.test'
@@ -144,7 +142,7 @@ check() {
 }
 
 package() {
-  set -u
+  local -; set -u
   cd "${_srcdir}"
   make -C 'build-zbackup' -j1 DESTDIR="${pkgdir}" install
   install -Dpm644 'README.md' -t "${pkgdir}/usr/share/doc/${_pkgname}"
@@ -153,6 +151,5 @@ package() {
   make -C 'build-tartool' -j1 DESTDIR="${pkgdir}" install
 
   install -Dpm644 licenses/* -t "${pkgdir}/usr/share/licenses/${_pkgname}"
-  set +u
 }
 set +u
