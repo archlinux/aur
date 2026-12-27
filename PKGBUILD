@@ -1,6 +1,6 @@
 # Maintainer: inventory69 <inventory69@users.noreply.github.com>
 pkgname=simple-notes-desktop-bin
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc="Cross-platform note-taking app with WebDAV sync, built with Tauri"
 arch=('x86_64')
@@ -22,7 +22,7 @@ options=('!strip')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Simple.Notes.Desktop_${pkgver}_amd64.deb"
         "LICENSE")
 # Eine Zeile lassen: die Skripte ersetzen per sed nur den ersten Eintrag (die .deb).
-sha256sums=('6d2042832658caab42b17f5336075807d67868074f256bf236dc8ee2a057bb88' '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
+sha256sums=('9f29625986eedc7a6dbfcadd50c473a3421d7197b5687ad5a639c81e2a2bde17' '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
 
 package() {
   # Extract data from deb package
