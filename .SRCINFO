@@ -1,6 +1,6 @@
 pkgbase = synapse-admin
 	pkgdesc = A Matrix administration panel using react-admin
-	pkgver = 0.11.4
+	pkgver = 0.11.6
 	pkgrel = 1
 	url = https://github.com/Awesome-Technologies/synapse-admin
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = synapse-admin
 	makedepends = nodejs
 	makedepends = yarn
 	optdepends = nginx: reverse-proxy
-	source = synapse-admin-0.11.4::git+https://github.com/Awesome-Technologies/synapse-admin.git#tag=0.11.4
-	sha512sums = 99fe6677a7f774cf3df674bc5dc0082340e94ee64114fef2d5102f42509e5ec3cd0b41aec549586e60436165576c40c009423e6d9c2f6b46a80fe7877ebaf61a
+	source = synapse-admin-0.11.6::git+https://github.com/Awesome-Technologies/synapse-admin.git#tag=0.11.6
+	sha512sums = 1086f39af8c4cbfd8983d77aacbceee1aeb046167ef07fe24c7ce7b2176b8fd59d8e687a365616d7c6e34bd335c4522d32dcfdf4bbbac825abb2a699836c54ae
 
 pkgname = synapse-admin
