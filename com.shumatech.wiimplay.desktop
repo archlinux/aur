@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=WiiM Play
+GenericName=Music Streamer Control
+Comment=Control playback on WiiM music streamers
+Icon=wiimplay
+Exec=wiimplay
+Terminal=false
+StartupNotify=true
+StartupWMClass=wiimplay
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=WiiM;UPnP;MPRIS;music;
