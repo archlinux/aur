@@ -1,6 +1,6 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ provides=('konvert')
 conflicts=('konvert')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/konvert-v$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/konvert-v$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('c73ff02f394472f1577fd5bc1c89c02ee88cb071131e69ccecaa085f78722f6a')
-sha256sums_aarch64=('bd8bdaf6ee3253450c5b105e880e99505c6cb388124f5a7fe5a87e535fbca6b6')
+sha256sums_x86_64=('af2f6022d4c3519b9ef68fbbf5c7155c21e184d13149ba1859946622cce26c8a')
+sha256sums_aarch64=('4ebf458dca3eb26c367708a8a92dc70656b565e479343f6c380327a8d2b7b15e')
 
 package() {
     local pkg_dir="$srcdir/konvert-v${pkgver}-linux-${CARCH}"
