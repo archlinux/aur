@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=deckcraft-private-bin
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 PowerPoint 替代（演示文稿），上游 storytold/deckcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/deckcraft/releases/download/v${pkgver}/deckcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('7ea716982332429fb721644b8ecc724b111569c5ea6de54c193941b100250178')
+sha256sums=('f3d742d22ece1889af345e2a511ed84674ec73de93aeb6aa6a51151a15408a19')
 
 package() {
   bsdtar -xf "$srcdir/deckcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
