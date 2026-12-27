@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=gatr-bin
 _pkgname=gatr
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Machine-wide lock that keeps heavy agent work out of performance runs (binary release)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("gatr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v${pkgver}/gatr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("gatr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v${pkgver}/gatr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('34149fc9c350437934bc6d146e06e7d15d7fdc117b752efd6c796f06e3949ec5')
-sha256sums_aarch64=('39f97a3af04cb79ba545bd1f8a73dab61eaf891aa2e47097c80aeafdc8bac133')
+sha256sums_x86_64=('913cad52c36eec7c14627aab7b8e9e3107fac9b50d62b15ac50c1990c7a6e6a2')
+sha256sums_aarch64=('638f2552c69e7c0889339be39a9154b62b7699c6f6f3c28086ccef8e714f123b')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
