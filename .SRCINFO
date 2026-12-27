@@ -1,13 +1,13 @@
 pkgbase = ris-mcp-ts
 	pkgdesc = MCP server for the Austrian Legal Information System (RIS)
-	pkgver = 1.10.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/Honeyfield-Org/ris-mcp-ts
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	source = ris-mcp-ts-1.10.0.tar.gz::https://github.com/Honeyfield-Org/ris-mcp-ts/archive/refs/tags/v1.10.0.tar.gz
-	sha256sums = 7f4bde44e469a999202b58cac799ca0963755924690b1595181d841917902373
+	source = ris-mcp-ts-2.0.0.tar.gz::https://github.com/Honeyfield-Org/ris-mcp-ts/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 38c325a2e4640dc9688fa94554b5f16fb305e5ace912476b6b949ab3b8e02558
 
 pkgname = ris-mcp-ts

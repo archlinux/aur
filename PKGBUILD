@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=ris-mcp-ts
-pkgver=1.10.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='MCP server for the Austrian Legal Information System (RIS)'
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7f4bde44e469a999202b58cac799ca0963755924690b1595181d841917902373')
+sha256sums=('38c325a2e4640dc9688fa94554b5f16fb305e5ace912476b6b949ab3b8e02558')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
