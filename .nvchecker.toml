@@ -1,0 +1,5 @@
+[nexus-launcher-bin]
+source = "git"
+git = "https://github.com/domsvoboda/nexus-launcher.git"
+include_regex = 'native-v[\d.]+'
+prefix = "native-v"

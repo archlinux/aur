@@ -2,7 +2,7 @@
 
 pkgname=nexus-launcher-bin
 _pkgname=nexus-launcher
-pkgver=0.6.1
+pkgver=0.6.4
 pkgrel=1
 _appimage="$_pkgname-$pkgver-x86_64.AppImage"
 pkgdesc='Xbox-inspired launcher for Microsoft Store PC games on Linux, built on Xodus'
@@ -26,6 +26,7 @@ depends=(
   xdg-desktop-portal
   xdg-utils
 )
+makedepends=(7zip)
 optdepends=(
   'org.freedesktop.secrets: keep the Xbox account signed in'
   'steam: Add to Steam integration'
@@ -48,12 +49,13 @@ source=(
   org.xodusgaming.nexus.desktop
 )
 noextract=("$_appimage")
-sha256sums=('8b5a52e4f571ac8d443aa334f5ceb2de4aaebf7ab08f7b3543add8cf1db69ce4'
-            '95c2043dd74cc48c867c308acde9c5ab5ee8d23b3b970e813f5a625946fbc480')
+sha256sums=(
+  '6e9b3ac063951e2a81dc6a2852d78288487b5383f5d50b3a610e99bf05f106eb'
+  '95c2043dd74cc48c867c308acde9c5ab5ee8d23b3b970e813f5a625946fbc480'
+)
 
 prepare() {
-  chmod +x "$_appimage"
-  "./$_appimage" --appimage-extract > /dev/null
+  7z x -osquashfs-root "./$_appimage"
 }
 
 package() {
