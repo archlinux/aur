@@ -2,7 +2,7 @@
 
 pkgname=cc-multitool-bin
 _pkgname=cc-multitool
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Installer for a way to use Claude Code: preferences, hooks, skills and settings from a menu (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("$_pkgname")
 options=('!debug' '!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-arm64.tar.gz::$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('ac5a0856ec87d8af9b5544dc009c3cda40e9878fda33ab857e058246bdf7ecf8')
-sha256sums_aarch64=('21aa4b541ed8d1da9506b43015d7aee0bde4d3cf6c3aca3aefc5af9efabf9063')
+sha256sums_x86_64=('fda1e6c917efdc457aafd224ba7614c7e662ff805100a18cb91a8b1c948cfafc')
+sha256sums_aarch64=('8435da93a0d6c3363e03f422c4ef8033252b8fd5c53d83e656cb05f32faafda3')
 
 package() {
   cd "$_pkgname-$pkgver-linux-${CARCH/aarch64/arm64}"
