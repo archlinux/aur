@@ -1,6 +1,6 @@
 pkgbase=qbittorrent-enhanced-ua
 pkgname=(qbittorrent-enhanced-ua qbittorrent-enhanced-ua-nox)
-pkgver=5.3.1.10
+pkgver=5.3.2.10
 pkgrel=1
 pkgdesc='An advanced BitTorrent client programmed in C++, based on Qt toolkit and libtorrent-rasterbar (Enhanced Edition with original user-agent)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ _tag="release-${pkgver}"
 _snapshot="${_repo}-${_tag}"
 
 source=("${url}/archive/${_tag}/${_snapshot}.tar.gz")
-sha256sums=('7eb7778f013a38bdc4fe21f000556d5f92138a1c157a1b8c4c7e46c2f1261458')
+sha256sums=('43d3af0473380e49f673298044a10c1a35aa37ee72c98d444045ed0c77cc37b4')
 
 prepare() {
     cd "${_snapshot}"
