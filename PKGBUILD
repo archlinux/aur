@@ -1,6 +1,6 @@
 # Maintainer: Jeremy Huang <jeremyhuang55555@gmail.com>
 pkgname=jcode-bin
-pkgver=1.11.7
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="AI coding agent powered by Claude and ChatGPT"
 arch=('x86_64')
@@ -8,8 +8,8 @@ url="https://github.com/1jehuang/jcode"
 license=('MIT')
 provides=('jcode')
 conflicts=('jcode')
-source=("https://github.com/1jehuang/jcode/releases/download/v1.11.7/jcode-linux-x86_64.tar.gz")
-sha256sums=('b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f')
+source=("https://github.com/1jehuang/jcode/releases/download/v1.12.0/jcode-linux-x86_64.tar.gz")
+sha256sums=('eef849b09705cf414eb81b6ebda7458caa5500c48113cda91393c6e053f4dc3c')
 
 package() {
     install -Dm755 "${srcdir}/jcode-linux-x86_64" "${pkgdir}/usr/lib/jcode/jcode-linux-x86_64"
