@@ -1,58 +1,59 @@
 # Maintainer: Tyler Thompson <dhopcs@proton.me>
 
 pkgname=serial-monitor-rust
-pkgver=0.3.5.1
+_pkgname=serial-monitor-rust
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="Serial Monitor and Plotter written in Rust"
 arch=('x86_64' 'aarch64')
 url="https://github.com/hacknus/serial-monitor-rust"
 license=('GPL3')
+options=('!lto')
 depends=(
-  'gtk3'
+  'libgcc'
+  'libglvnd'
+  'libudev.so'
+  'libx11'
   'libxcb'
-  'openssl'
-  'gcc-libs'
-  "udev"
-  'libusb'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxrender'
+  'wayland'
 )
 makedepends=(
   'rust'
   'cargo'
-  'cmake'
-  'openssl'
-  'clang'
   'pkg-config'
-  'udev'
-  'git'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/hacknus/serial-monitor-rust/archive/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+conflicts=('serial-monitor-rust-bin' 'serial-monitor-rust-git')
+source=("$_pkgname-$pkgver.zip::https://github.com/hacknus/serial-monitor-rust/archive/v$pkgver.zip")
+sha256sums=('b0cf6ced0874f893fc71da034a54f588c1af34d09edca54c300ff1b1e75565fd')
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
 
 build() {
-  cd "$pkgname-$pkgver"
-  export RUSTFLAGS="-C link-arg=-Wl,--allow-multiple-definition"
-  
-  # Build with release optimizations and no debug symbols
-  CARGO_PROFILE_RELEASE_DEBUG=false cargo build --release
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
 }
 
 package() {
-  cd "$pkgname-$pkgver"
-  
-  # Create directories
-  install -dm755 "$pkgdir/usr/bin"
-  install -dm755 "$pkgdir/usr/share/applications"
-  install -dm755 "$pkgdir/usr/share/pixmaps"
-  
-  # Install binary
-  install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/serial-monitor"
-  
-  # Install desktop icon
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 "target/release/serial-monitor-rust" "$pkgdir/usr/bin/serial-monitor-rust"
+
   if [ -f "icons/install.png" ]; then
     install -Dm644 "icons/install.png" "$pkgdir/usr/share/pixmaps/serial-monitor.png"
   fi
-  
-  # Create desktop file
+
+  install -dm755 "$pkgdir/usr/share/applications"
   cat > "$pkgdir/usr/share/applications/serial-monitor.desktop" << EOF
 [Desktop Entry]
 Type=Application
@@ -60,7 +61,7 @@ Name=Serial Monitor
 GenericName=Serial Monitor
 Comment=Serial Monitor and Plotter
 Icon=serial-monitor
-Exec=serial-monitor
+Exec=serial-monitor-rust
 Terminal=false
 Categories=Development;Electronics;
 EOF
