@@ -40,7 +40,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('6af2eb70733e16c65476b5b81b76539476072d72c00bee487717bbf6d05800c3')
+sha256sums=('b5008158ff95779bdaa26b9aff6c9720b2fddb18c365c5953dea0378203fc186')
 
 build() {
     cd "OkShell-$pkgver"
