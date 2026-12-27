@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-cuda-bin
-pkgver=b13146
+pkgver=b13732
 pkgrel=1
 pkgdesc='llama.cpp upstream prebuilt binaries with the CUDA backend'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 _cudaver=13.5
 source=("https://github.com/ggml-org/llama.cpp/releases/download/${pkgver}/llama-${pkgver}-bin-ubuntu-cuda-${_cudaver}-x64.tar.gz")
-sha256sums=('56958b6dacec8448e20d7baab3bdae3cd6f4fa3be3d26926455a2ac4ca634d25')
+sha256sums=('863cd828bb9dfd34ccbd54451290f7ba4dce3e557e1ae3d2a30f9994ef73e34e')
 
 package() {
     local upstream="$srcdir/llama-$pkgver" executable
