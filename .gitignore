@@ -1,4 +1,4 @@
 /chinesesubfinder
 /pkg
 /src
-*.pkg.tar.zst
+*.pkg.tar.*

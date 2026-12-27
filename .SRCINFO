@@ -1,9 +1,8 @@
 pkgbase = chinesesubfinder
 	pkgdesc = Automated Chinese subtitle download | 自动化中文字幕下载
 	pkgver = 0.55.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ChineseSubFinder/ChineseSubFinder
-	install = chinesesubfinder.install
 	arch = i686
 	arch = pentium4
 	arch = x86_64
@@ -14,18 +13,15 @@ pkgbase = chinesesubfinder
 	arch = riscv64
 	license = MIT
 	makedepends = npm
-	makedepends = git
 	makedepends = go
 	depends = ffmpeg
-	source = chinesesubfinder::git+https://github.com/ChineseSubFinder/ChineseSubFinder.git#tag=v0.55.3
+	source = chinesesubfinder-0.55.3.tar.gz::https://github.com/ChineseSubFinder/ChineseSubFinder/archive/refs/tags/v0.55.3.tar.gz
 	source = chinesesubfinder.service
 	source = chinesesubfinder.sysusers
-	source = chinesesubfinder.tmpfiles
 	source = chinesesubfinder.user.service
-	sha256sums = SKIP
-	sha256sums = cc25beda2192dec17dfe75cd4bb4a7feba21e11db4768da8ab288f00e8cc9fa9
+	sha256sums = 7d93df21d7d1ac29548dca5e8039d6693af5443960752f69b98af0b57bfce0c8
+	sha256sums = cd5f85d90b7db81111adb87fd76dc7c848cc8432e89e8f95b51044297a395ad5
 	sha256sums = cc3df12c95f8e467ef7cbf8a4e2abd7f863320be6f914ac0c1e77e68afaee1f8
-	sha256sums = 4ddd99ba5b6722a66f27762614320cd700b044b8e983962c83e208f5610d960a
-	sha256sums = baae520a0946a43bb796c3e3e24d2c62d94108f4aa90380d5cfb17daaac9edda
+	sha256sums = 0613832db31340dfc4827be052d00f17a7272a3471b7df0af4dc172ab55b6ff0
 
 pkgname = chinesesubfinder

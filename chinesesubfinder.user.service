@@ -1,11 +1,12 @@
 [Unit]
-Description = Automated Chinese subtitle download.
-Wants = network-online.target
-After = network-online.target
+Description=Automated Chinese subtitle download.
+Wants=network-online.target
+After=network-online.target
 
 [Service]
-Restart = on-failure
-ExecStart = /usr/bin/chinesesubfinder --setconfigselfpath %h/.local/share/chinesesubfinder
+StateDirectory=chinesesubfinder
+Restart=on-failure
+ExecStart=/usr/bin/chinesesubfinder --setconfigselfpath %S/chinesesubfinder
 
 [Install]
-WantedBy = default.target
+WantedBy=default.target
