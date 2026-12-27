@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=TETR.IO (VSync)
-Comment=Puzzle together in this modern yet familiar online stacker! (Safe Mode)
+Comment=Puzzle together in this modern yet familiar online stacker! (VSync enabled)
 Exec=/usr/bin/tetrio-desktop
 Terminal=false
 Type=Application
