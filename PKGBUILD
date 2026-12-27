@@ -1,16 +1,16 @@
 # Maintainer: tytan652 <tytan652@tytanium.xyz>
 
 pkgname=obs-media-controls
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Add Media Controls Dock to OBS"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/media-controls.1032/"
 license=("GPL-2.0-or-later")
-depends=("obs-studio>=28" "gcc-libs" "glibc" "qt6-base")
+depends=("obs-studio>=28" "glibc" "libgcc" "libstdc++" "qt6-base")
 makedepends=("cmake" "git")
 options=('debug')
-source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=2c031f7cbfbd0d2bbc1d07998eef84444efdb2ce")
+source=("$pkgname::git+https://github.com/exeldro/$pkgname#commit=fb64cb118842b51665adfadca340354c6083b6d0")
 sha256sums=("SKIP")
 
 build() {

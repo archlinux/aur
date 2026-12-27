@@ -1,6 +1,6 @@
 pkgbase = obs-media-controls
 	pkgdesc = Add Media Controls Dock to OBS
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://obsproject.com/forum/resources/media-controls.1032/
 	arch = x86_64
@@ -9,11 +9,12 @@ pkgbase = obs-media-controls
 	makedepends = cmake
 	makedepends = git
 	depends = obs-studio>=28
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
 	options = debug
-	source = obs-media-controls::git+https://github.com/exeldro/obs-media-controls#commit=2c031f7cbfbd0d2bbc1d07998eef84444efdb2ce
+	source = obs-media-controls::git+https://github.com/exeldro/obs-media-controls#commit=fb64cb118842b51665adfadca340354c6083b6d0
 	sha256sums = SKIP
 
 pkgname = obs-media-controls
