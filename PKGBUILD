@@ -2,7 +2,7 @@
 
 pkgname=kibi-bin
 pkgver=0.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A tiny text editor, written in Rust"
 url="https://github.com/ilai-deutel/kibi"
 makedepends=('slsa-verifier')

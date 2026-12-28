@@ -1,7 +1,7 @@
 pkgbase = kibi-bin
 	pkgdesc = A tiny text editor, written in Rust
 	pkgver = 0.3.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ilai-deutel/kibi
 	arch = x86_64
 	arch = i686
