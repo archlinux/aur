@@ -1,6 +1,6 @@
 pkgbase = inventory-md
 	pkgdesc = A flexible markdown-based inventory management system
-	pkgver = 0.17.0
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/tobixen/inventory-md
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = inventory-md
 	optdepends = python-niquests: category lookups
 	optdepends = python-yaml: YAML configuration
 	backup = etc/inventory-md/example.conf
-	source = inventory-md-0.17.0.tar.gz::https://github.com/tobixen/inventory-md/archive/refs/tags/v0.17.0.tar.gz
-	sha256sums = 6591661c6d9fea9f05479dfaec7247163dcad94cf29e5ffb1e7c8fcea6405225
+	source = inventory-md-0.18.0.tar.gz::https://github.com/tobixen/inventory-md/archive/refs/tags/v0.18.0.tar.gz
+	sha256sums = 3920cb023204bb846caeabfb00e47ce7e07b7de45065bfc358a82a538e2b18f8
 
 pkgname = inventory-md

@@ -1,6 +1,6 @@
 # Maintainer: Tobias Brox <t-arch@tobixen.no>
 pkgname=inventory-md
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="A flexible markdown-based inventory management system"
 url="https://github.com/tobixen/inventory-md"
@@ -22,7 +22,7 @@ optdepends=(
 )
 backup=('etc/inventory-md/example.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tobixen/inventory-md/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6591661c6d9fea9f05479dfaec7247163dcad94cf29e5ffb1e7c8fcea6405225')
+sha256sums=('3920cb023204bb846caeabfb00e47ce7e07b7de45065bfc358a82a538e2b18f8')
 
 build() {
     cd "${pkgname}-${pkgver}"
