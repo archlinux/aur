@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=stevedore
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 _srcdir="stevedore-${pkgver}"
 pkgdesc="A fast, keyboard-driven terminal UI for managing Docker containers and Compose stacks"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('613b959de1ec6ba7b3de20b61b391ba49d8d8da910aeb90473169e43a7a459ca')
+sha256sums=('88f56815664cf2f41cbf6aa8773a6db5560c268eedbe6a64d2047495d76b1634')
 
 prepare() {
   cd "${_srcdir}"
