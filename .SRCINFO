@@ -1,6 +1,6 @@
 pkgbase = pideck-bin
 	pkgdesc = Desktop workbench for managing local AI coding agent sessions (prebuilt binary)
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/ayuayue/PiDeck
 	arch = x86_64
@@ -40,18 +40,18 @@ pkgbase = pideck-bin
 	optdepends = git: Git integration
 	optdepends = libappindicator: system tray support
 	optdepends = org.freedesktop.secrets: secret storage backend
-	provides = pideck=0.15.0
-	provides = pi-desktop=0.15.0
+	provides = pideck=0.16.0
+	provides = pi-desktop=0.16.0
 	conflicts = pideck
 	conflicts = pi-desktop
-	noextract = PiDeck_0.15.0_amd64.deb
-	noextract = PiDeck_0.15.0_arm64.deb
+	noextract = PiDeck_0.16.0_amd64.deb
+	noextract = PiDeck_0.16.0_arm64.deb
 	options = !strip
 	source = LICENSE
 	sha256sums = 032c3da0b36939e15b0ba21974baeecf2d0afbdf410a66bd76c2ba28e5baccab
-	source_x86_64 = PiDeck_0.15.0_amd64.deb::https://github.com/ayuayue/PiDeck/releases/download/v0.15.0/PiDeck_0.15.0_amd64.deb
-	sha256sums_x86_64 = dd7a66b0f4cc418ee0a05f3f99c3dad5a38675f865c4ce09664f7aefcd5283ea
-	source_aarch64 = PiDeck_0.15.0_arm64.deb::https://github.com/ayuayue/PiDeck/releases/download/v0.15.0/PiDeck_0.15.0_arm64.deb
-	sha256sums_aarch64 = b59ebe0188cb538a0417943aa6b702607edb30545c93f9f25f1f64da5048db2e
+	source_x86_64 = PiDeck_0.16.0_amd64.deb::https://github.com/ayuayue/PiDeck/releases/download/v0.16.0/PiDeck_0.16.0_amd64.deb
+	sha256sums_x86_64 = 0938f806f62f108178ac03e248e40f5ab6107da2a13f5c3fbc2b83057efa16bd
+	source_aarch64 = PiDeck_0.16.0_arm64.deb::https://github.com/ayuayue/PiDeck/releases/download/v0.16.0/PiDeck_0.16.0_arm64.deb
+	sha256sums_aarch64 = 479980189b343ab2430b0ee7e75c140d74c3d56c2c5a064d4a0c77e144d689a1
 
 pkgname = pideck-bin
