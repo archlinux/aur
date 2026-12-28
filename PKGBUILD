@@ -1,6 +1,6 @@
 # Maintainer: injiniero <sslapp at gmail dot com>
 pkgname=scid-vs-qt-git
-pkgver=5.0.r287.2af8d45
+pkgver=5.03.r312.f163b82
 pkgrel=1
 pkgdesc="Chess database and analysis program, a Qt 6 version of Scid vs PC"
 arch=(x86_64)
@@ -10,12 +10,14 @@ depends=(qt6-base zlib qt6-quick3d qt6-multimedia hicolor-icon-theme)
 makedepends=(git cmake ninja)
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=($pkgname::git://git.code.sf.net/p/scid-vs-qt/code)
+source=($pkgname::git+https://git.code.sf.net/p/scid-vs-qt/code)
 sha256sums=('SKIP')
 
 pkgver() {
 	cd "$pkgname"
-	printf "5.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+	local _ver
+	_ver=$(sed -n 's/^project(.*VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+	printf "%s.r%s.%s" "$_ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
