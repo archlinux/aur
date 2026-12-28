@@ -1,6 +1,6 @@
 # Maintainer: klpod221 <klpod221@gmail.com>
 pkgname=kreq
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Pure-Rust GPUI API client with collections, environments, and multi-format importers (built from source)"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ provides=('kreq')
 conflicts=('kreq-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7e346d98dfd61261528776439e37cfebba1ee8a7089d1404c0baefb1688b5922')
+sha256sums=('d2c06cf770411107063e74e247ab6ace7b129e8ded277c2b7db790a21eed9c6e')
 
 prepare() {
     cd "kreq-$pkgver"
