@@ -1,6 +1,6 @@
 pkgbase = pocketcli
 	pkgdesc = Terminal UI client for Pocket Casts - browse podcasts, sync playback, manage subscriptions
-	pkgver = 1.13.1
+	pkgver = 1.13.2
 	pkgrel = 1
 	url = https://github.com/foforivera/pocketcli
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = pocketcli
 	depends = python-httpx
 	depends = mpv
 	optdepends = mpv-mpris: media keys and desktop media widgets
-	source = pocketcli.py::https://raw.githubusercontent.com/foforivera/pocketcli/v1.13.1/pocketcli.py
-	sha256sums = 6e1c8b43f690d3aa6451a7eb232e2183d0aa2a206aecda9376fafac15c774f1d
+	source = pocketcli.py::https://raw.githubusercontent.com/foforivera/pocketcli/v1.13.2/pocketcli.py
+	sha256sums = 750582b808eb52c548c26262fa6ed8d7963b112b695c2c25dcc3fc3dd1a3eb75
 
 pkgname = pocketcli
