@@ -1,6 +1,6 @@
 pkgbase = stroma
 	pkgdesc = A Wayland compositor for gaming, streaming and content creation, the Bioma suite's (beta)
-	pkgver = 0.1.0beta29
+	pkgver = 0.1.0beta30
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Stroma
 	arch = x86_64
@@ -29,9 +29,9 @@ pkgbase = stroma
 	optdepends = xdg-terminal-exec: the terminal on Mod+T
 	optdepends = bioma-shell: the Bioma shell, which gives the windows its look
 	options = !lto
-	source = stroma-0.1.0beta29.tar.gz::https://github.com/AkusenArcade/Stroma/archive/refs/tags/v0.1.0-beta.29.tar.gz
-	source = genoma-0.1.59.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.59.tar.gz
-	sha256sums = 91dbfb1037ded3cd8064c2dc8fe95781ea90374798109668e31ac8a2e7cf453d
-	sha256sums = 40a6dc7347b9c04aff864f352c0c6abd5cb32fb52ba15555080396a598a86e81
+	source = stroma-0.1.0beta30.tar.gz::https://github.com/AkusenArcade/Stroma/archive/refs/tags/v0.1.0-beta.30.tar.gz
+	source = genoma-0.1.60.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.60.tar.gz
+	sha256sums = a2d10e9b9fb7d4f0cbce411867b353e15fdb1d8dfcbdb4152356058c281db9f5
+	sha256sums = bdba9e3c21d77d7a98a83268cde4ad75b14c593d49b2345fa07a1c8197710729
 
 pkgname = stroma
