@@ -1,0 +1,3 @@
+post_install() { /usr/bin/bash /usr/lib/tempest/policy-sync --package; }
+post_upgrade() { post_install; }
+post_remove() { echo 'Retained the TEMPEST store and local configuration. Check SELINUXTYPE before reboot.'; }

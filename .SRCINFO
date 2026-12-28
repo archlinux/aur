@@ -1,0 +1,25 @@
+pkgbase = tempest-selinux-policy
+	pkgdesc = TEMPEST modular Arch SELinux reference policy with Podman MCS support
+	pkgver = 0.0.1
+	pkgrel = 20261020
+	url = https://github.com/ItzELECTR0/tempest-selinux
+	install = tempest-selinux-policy.install
+	arch = any
+	groups = selinux
+	license = GPL-2.0-only
+	checkdepends = libsepol>=3.9
+	checkdepends = setools
+	makedepends = git
+	makedepends = python>=3.10
+	makedepends = checkpolicy>=3.9
+	makedepends = semodule-utils>=3.9
+	depends = policycoreutils>=3.9
+	optdepends = tempest-selinux-utils: manage logins and maintain user runtime labels
+	provides = selinux-refpolicy-arch=0.0.1
+	conflicts = selinux-refpolicy-arch
+	conflicts = selinux-refpolicy-arch-mcs-git
+	conflicts = selinux-policy-tempest-git
+	source = https://github.com/ItzELECTR0/tempest-selinux/releases/download/v0.0.1/tempest-selinux-policy-0.0.1.tar.xz
+	sha256sums = 16a147f24c01110d5283befca6b698bbb42cbf8f5c8eb9d323e544060ec2cba7
+
+pkgname = tempest-selinux-policy
