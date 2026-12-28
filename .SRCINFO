@@ -1,6 +1,6 @@
 pkgbase = norte
 	pkgdesc = Two-pane file manager on one Rust core: terminal, native window, CLI and MCP server for AI agents
-	pkgver = 1.0.0beta.6
+	pkgver = 1.0.0beta.7
 	pkgrel = 1
 	url = https://github.com/compilando/norte
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = norte
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = norte-1.0.0beta.6.tar.gz::https://github.com/compilando/norte/archive/refs/tags/v1.0.0-beta.6.tar.gz
-	sha256sums = fc2ccc96532aa9440a9de11c7f771a80bfa3fd2f285d26d57c4e7b64c61088be
+	source = norte-1.0.0beta.7.tar.gz::https://github.com/compilando/norte/archive/refs/tags/v1.0.0-beta.7.tar.gz
+	sha256sums = e05ac1dfb5af7b5c8222b425d7b7b7bac4e8f30807909513ffc5fda7ce79e1ef
 
 pkgname = norte

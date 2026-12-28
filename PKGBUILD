@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=norte
-pkgver=1.0.0beta.6
+pkgver=1.0.0beta.7
 pkgrel=1
 _tag="v${pkgver/beta/-beta}"
 _srcdir="norte-${_tag#v}"
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('fc2ccc96532aa9440a9de11c7f771a80bfa3fd2f285d26d57c4e7b64c61088be')
+sha256sums=('e05ac1dfb5af7b5c8222b425d7b7b7bac4e8f30807909513ffc5fda7ce79e1ef')
 
 prepare() {
   cd "${_srcdir}"
