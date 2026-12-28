@@ -1,7 +1,7 @@
 pkgbase = mechrevocenterdistro
 	pkgdesc = Linux control center for MECHREVO laptops
-	pkgver = 1.0.0
-	pkgrel = 5
+	pkgver = 1.0.1
+	pkgrel = 1
 	url = https://github.com/Matvel007/MechrevoCenterDistro
 	install = mechrevocenterdistro.install
 	arch = x86_64
@@ -18,12 +18,11 @@ pkgbase = mechrevocenterdistro
 	depends = coreutils
 	depends = polkit
 	depends = dkms
-	depends = libkscreen
-	depends = kscreen
 	depends = systemd
+	optdepends = libkscreen: refresh rate control in KDE Plasma (kscreen-doctor)
 	optdepends = linux-headers: INOU driver for the standard Arch kernel
 	optdepends = linux-lts-headers: INOU driver for the LTS kernel
-	source = mechrevocenterdistro::git+https://github.com/Matvel007/MechrevoCenterDistro.git#tag=v1.0.0-5
+	source = mechrevocenterdistro::git+https://github.com/Matvel007/MechrevoCenterDistro.git#tag=v1.0.1-1
 	sha256sums = SKIP
 
 pkgname = mechrevocenterdistro
