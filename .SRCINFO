@@ -1,0 +1,26 @@
+pkgbase = lorex-cloud-client
+	pkgdesc = Lorex security camera and recorder client (uses Wine)
+	pkgver = 1.0.0.R.230608
+	pkgrel = 1
+	url = https://www.lorex.com/blogs/help/lorex-mobile-apps-software-downloads
+	arch = x86_64
+	license = LicenseRef-Lorex
+	makedepends = 7zip
+	makedepends = clang
+	makedepends = imagemagick
+	makedepends = lld
+	depends = hicolor-icon-theme
+	depends = wine
+	options = !strip
+	source = https://cdn.lorex.com/downloads/apps_updates/Lorex-Cloud-Client/General_LorexCloud-Win64_International_IS_V1.0.0.R.230608-2025-2-12-8.15.55.exe
+	source = lorex-cloud-client.desktop
+	source = lorex-cloud-client.sh
+	source = joinleaf.c
+	source = lorex-start.c
+	sha256sums = 27102be1ac5365720c67aff60c80fe6bdf3db096dd9aba540d51ad1d57e74a78
+	sha256sums = 584a3a45285503d53c2f8104b0fbba6c7f4656d380dc84fafd71b06827b549f3
+	sha256sums = a90fc1503c62426ba25ffc75ab8a3a9755dd12130c8ce34a7cd6f7ab092de31a
+	sha256sums = d0fdb7b0bbcbae5bb9b73e8b37deaca377ba0a2b10f4af8944c3f12dc0ea7b43
+	sha256sums = 0a2d0cb6f6c3681bb2d7378bdf1a6eea55941d9440ff951ff81e4ad68f3faf19
+
+pkgname = lorex-cloud-client

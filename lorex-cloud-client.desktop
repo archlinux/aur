@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lorex Cloud
+Comment=View Lorex cameras and recorders
+Exec=lorex-cloud-client
+Icon=lorex-cloud-client
+Categories=AudioVideo;Video;
+StartupWMClass=lorexcloud.exe
