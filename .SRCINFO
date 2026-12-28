@@ -1,6 +1,6 @@
 pkgbase = invocra-bin
 	pkgdesc = A terminal dashboard for GitLab CI across projects and servers, with per-project branch selection
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/dsszs3333/invocra
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = invocra-bin
 	provides = invocra
 	conflicts = invocra
 	options = !debug
-	source = invocra-bin-0.4.0-LICENSE::https://raw.githubusercontent.com/dsszs3333/invocra/v0.4.0/LICENSE
+	source = invocra-bin-0.5.0-LICENSE::https://raw.githubusercontent.com/dsszs3333/invocra/v0.5.0/LICENSE
 	sha256sums = 066e03e8962b6c5b088bea744134186355f57bbf2b7d0f0e97dcafc2fd5ae755
-	source_x86_64 = invocra-bin-0.4.0-x86_64.tar.gz::https://github.com/dsszs3333/invocra/releases/download/v0.4.0/invocra-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9dd6d3de37d075d34d9db580594e79361399087b59d7fea8c1a6c15e6c5489dc
+	source_x86_64 = invocra-bin-0.5.0-x86_64.tar.gz::https://github.com/dsszs3333/invocra/releases/download/v0.5.0/invocra-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b527791e62cfbedcd1820189285dd9a8c973c459c5fe6d490223068047d83c53
 
 pkgname = invocra-bin
