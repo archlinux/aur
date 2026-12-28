@@ -1,6 +1,7 @@
+epoch=1
 # Maintainer: CallMeAlphabet
 pkgname=fasthex-bin
-pkgver=51
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="fasthex, a very fast hex dumper, prebuilt binary"
 arch=('x86_64')
