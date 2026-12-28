@@ -1,7 +1,7 @@
 # Maintainer: Philippe Widmer <pw@earthwave.ch>
 
 pkgname=anycpc
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc='Amstrad CPC emulator'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libstdc++'
          'openal>=1.21.0' 'qt6-base' 'qt6-svg' 'sdl2-compat' 'zlib')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('778ab627bc3dbc24dcf738034d1e9114fadf8fefe00f1b065a74577cdb0f241c')
+sha256sums=('f0bd0d8649bdb4dc962e6032da43443c6abb4c11e22ca089e3893768aa24aa60')
 
 build() {
     mkdir -p "$srcdir/build"
