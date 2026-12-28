@@ -1,23 +1,19 @@
 # Maintainer: Spinu Alexandru <spinualexandru@outlook.com>
 pkgname=asus-rog-touchpad-numpad
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Linux driver for ASUS ROG laptop touchpad numpad overlay with LED backlight control"
 arch=('x86_64')
 url="https://github.com/spinualexandru/asus-rog-touchpad-driver"
 license=('GPL-2.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc' 'systemd-libs')
 makedepends=('cargo' 'git')
 install=$pkgname.install
 backup=('etc/modules-load.d/i2c-dev.conf')
 _reponame=asus-rog-touchpad-driver
-source=("git+$url.git#branch=main")
+# Commit of the v$pkgver tag
+source=("git+$url.git#commit=700159221135a62992ef3acde0d185995a4d0ed2")
 sha256sums=('SKIP')
-
-pkgver() {
-    cd "$_reponame"
-    sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1
-}
 
 prepare() {
     cd "$_reponame"
