@@ -1,0 +1,27 @@
+pkgbase = kreq
+	pkgdesc = Pure-Rust GPUI API client with collections, environments, and multi-format importers (built from source)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/klpod221/kreq
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = fontconfig
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = vulkan-icd-loader
+	provides = kreq
+	conflicts = kreq-bin
+	options = !lto
+	source = kreq-0.2.0.tar.gz::https://github.com/klpod221/kreq/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 7e346d98dfd61261528776439e37cfebba1ee8a7089d1404c0baefb1688b5922
+
+pkgname = kreq
