@@ -1,6 +1,6 @@
 # Maintainer: Fofo Rivera <foforivera@gmail.com>
 pkgname=pocketcli
-pkgver=1.13.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="Terminal UI client for Pocket Casts - browse podcasts, sync playback, manage subscriptions"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python' 'python-httpx' 'mpv')
 optdepends=('mpv-mpris: media keys and desktop media widgets')
 source=("pocketcli.py::https://raw.githubusercontent.com/foforivera/pocketcli/v${pkgver}/pocketcli.py")
-sha256sums=('279be1c9faa384b5faf87ad6140c40d7d187309f9ec39410c6ee005985f31705')
+sha256sums=('6e1c8b43f690d3aa6451a7eb232e2183d0aa2a206aecda9376fafac15c774f1d')
 
 package() {
     install -Dm755 "${srcdir}/pocketcli.py" "${pkgdir}/usr/bin/pocketcli"
