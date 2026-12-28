@@ -45,6 +45,7 @@ optdepends=(
     'dxlaprs-lora-git: decode LoRa data (LoRaWAN, LoRa APRS, Meshtastic, FANET)'
     # libraries
     'python-protobuf: decode Meshtastic messages'
+    'python-acme>=1.12.0: obtain and renew TLS certificates from Lets Encrypt'
     # tools
     'imagemagick: automatically convert received images to the PNG format'
     'sox: sound processing tools'
