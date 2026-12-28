@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=trzsz-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc="The go version of trzsz, makes all terminals that support local shell to support trzsz ( trz / tsz ).(Prebuilt version)"
 arch=(
@@ -20,10 +20,10 @@ source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.tar.gz::${_ghurl}/releases/down
 source_i686=("${pkgname%-bin}-${pkgver}-i686.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_linux_i386.tar.gz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_linux_x86_64.tar.gz")
 sha256sums=('30fbfa725e8534e0f14891463caa18acf797242ed834801b74d2fdb8476b7eda')
-sha256sums_aarch64=('c8f2be073f33d50b2f8cc4a9425128bedec32347f36ca83879429945644fbbee')
-sha256sums_armv7h=('874f451d4c6eab9f9d0857bb453ceb5f471cc4f90dfa95397dd8c0b0244008ef')
-sha256sums_i686=('de280107e368f1b8ed3195e52e09cc6fb950cea6837fc20757dd0abb36ed4996')
-sha256sums_x86_64=('a22fbde0060bf79b801d753e5afa62db11d65332ac44110ffcd3618acdb26c6f')
+sha256sums_aarch64=('7e8f4f0a9d49356bafb78934a02d91bb21c2453bd16f19397d216c2b52822628')
+sha256sums_armv7h=('3f33f36767bef4f8cb95032baf2977e13996c80bbb46761acc75e9c380df1967')
+sha256sums_i686=('ad01206ba92be24cb597fda43d77a90d51b3814b2a0bb16fe234a5fa842a5206')
+sha256sums_x86_64=('2369e36657ffb729ef126fded5f96a09aaa1baab9df63d78f5131159391f7bdc')
 _get_app_dir() {
 	local _d
 	while read -r _d; do
