@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hermes-hud
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="TUI monitor for the Hermes AI agent"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python' 'python-textual' 'python-yaml')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/joeynyc/hermes-hud/archive/v${pkgver}.tar.gz")
-sha256sums=('742e8f47f9e53c938a22cdc9b544c9d6b1cd19395346cc7f128c89b2f151045c')
+sha256sums=('e802865d06ce764366d42be1f8d1a94b0983a80ac1ddc80251d79c8a6485afeb')
 
 build() {
   cd "hermes-hud-${pkgver}"
