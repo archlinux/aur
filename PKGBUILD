@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r874.ga92d3b8
+pkgver=0.1.4.r1213.gde75147
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -108,12 +108,13 @@ optdepends=(
   'openssh: Connect in terminal in the Tailscale plugin'
   'nm-connection-editor: adds and changes VPN profiles in NetworkManager'
   'networkmanager-openvpn: connects and imports OpenVPN profiles in the VPN plugin'
-  'cups: lpstat and ipptool, which list your printers and their changes in the Printers plugin'
-  'cups-pk-helper: adds, removes and sets the default printer in the Printers plugin'
-  'system-config-printer: Print Settings, for drivers, paper size and quality in the Printers plugin'
+  'cups: the printing service, which the Printers plugin lists, finds and changes printers through'
+  'cups-pk-helper: adds, removes and changes printers in the Printers plugin'
+  'ipp-usb: finds printers connected by USB in the Printers plugin'
   'imv: opens a saved screenshot from its Capture notification'
   'satty: edits a saved screenshot from its Capture notification'
   'mpv: plays a saved recording from its Capture notification'
+  'ki18n: finds your time zone when Clock uses Automatic'
   'google-chrome: opens a calendar day in a Google Chrome profile'
   'brave-bin: opens a calendar day in a Brave profile'
   'vivaldi: opens a calendar day in a Vivaldi profile'
