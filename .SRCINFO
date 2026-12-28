@@ -1,7 +1,7 @@
 pkgbase = gui.for.clash
 	pkgdesc = GUI.for.Clash Modern A GUI program developed by vue3 + wails.
 	pkgver = 1.30.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/GUI-for-Cores/GUI.for.Clash
 	install = gui.for.clash.install
 	arch = x86_64
