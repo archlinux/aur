@@ -1,0 +1,21 @@
+pkgbase = ugram-git
+	pkgdesc = Multi-modal Telegram desktop client (Web K fork with X, WhatsApp, Reddit tabs and sharing bridge)
+	pkgver = 1.0.0.r5831.g3af6c1d
+	pkgrel = 1
+	url = https://github.com/brauliobo/ugram
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = nodejs>=22
+	makedepends = pnpm
+	depends = electron
+	provides = ugram
+	conflicts = ugram
+	source = git+https://github.com/brauliobo/ugram.git
+	source = ugram.sh
+	source = ugram.desktop
+	sha256sums = SKIP
+	sha256sums = 73153bdc1acb8eb1c26e1177569482ee64358ec4b95c109ead523a8b222173bb
+	sha256sums = 719d1ae635b15382551f7bbfac8f76d8c5d4a1396651892e38fef33b592b56c8
+
+pkgname = ugram-git

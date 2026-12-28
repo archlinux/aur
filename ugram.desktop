@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Ugram
+Comment=Multi-modal Telegram desktop client with X, WhatsApp, and Reddit tabs
+GenericName=Messenger
+Exec=ugram %u
+Icon=ugram
+Type=Application
+Terminal=false
+StartupWMClass=ugram
+Categories=Network;InstantMessaging;Chat;
+MimeType=x-scheme-handler/tg;x-scheme-handler/ugram;
+Keywords=telegram;whatsapp;x;reddit;chat;messenger;ugram;
