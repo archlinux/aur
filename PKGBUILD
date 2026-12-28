@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=tree-sitter-matlab
 pkgname=python-${_base}
-pkgver=1.3.5
+pkgver=1.3.6
 pkgrel=1
 pkgdesc="MATLAB tree-sitter parser"
 arch=(any)
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(python)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('5c6bf7885875bd5f2010e7d9f8308a5f3c76c84f3daebbaa2cab27dc81fb4ae06eb81bcdb551fc94253e887f565b298e9da1541d925ebf7e971ff09f9393cc4b')
+sha512sums=('4cfb53da9beaaab035a6eb2e71f57b281aee42e2eb3e5f3f9f3fd3127709532e0d34c4e22972e495c1a6325f911a24214c7e70f80f6d558142c92a9a2c3f865d')
 
 build() {
   cd ${_base}-${pkgver}
