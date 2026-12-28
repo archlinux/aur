@@ -2,7 +2,7 @@
 
 pkgbase=radicle-git
 pkgname=(radicle-{cli,node}-git)
-pkgver=1.10.1.r8.gea66c657d
+pkgver=1.11.0.r34.g6147f8b0c
 pkgrel=1
 pkgdesc="open source, peer-to-peer code collaboration stack built on Git"
 arch=('x86_64')
