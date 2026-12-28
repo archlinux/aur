@@ -1,27 +1,27 @@
 # Maintainer: Ben Song <bensongsyz@gmail.com>
+# Contributor: Integral <integral@member.fsf.org>
 # Contributor: kfgz <kfgz at interia dot pl>
 # Contributor: Philipp 'TamCore' B. <philipp at tamcore dot eu>
 
 pkgname=stressapptest
 pkgver=1.0.11
-_pkgver=v${pkgver}
-pkgrel=1
+pkgrel=2
 pkgdesc="Stressful Application Test (or stressapptest, its unix name)"
-url="https://github.com/stressapptest/stressapptest"
-license=('APACHE')
-arch=('i686' 'x86_64')
+arch=('x86_64' 'aarch64' 'riscv64')
+url="https://github.com/${pkgname}/${pkgname}"
+license=('Apache-2.0')
 depends=('gcc-libs' 'libaio')
-makedepends=()
-source=("https://github.com/${pkgname}/${pkgname}/archive/${_pkgver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 md5sums=('bf1c1d73b44b65f8a1584a61b4605097')
+sha256sums=('91b6eefe49718a8c7c4de6e2bd81144db7b5612aeadb24e00e142d54fe9281cf')
 
 build() {
-  cd "${srcdir}"/"${pkgname}-${pkgver}"
-  ./configure --prefix=/usr
-  make
+	cd "${pkgname}-${pkgver}/"
+	./configure --prefix=/usr
+	make
 }
 
 package() {
-  cd "${srcdir}"/"${pkgname}-${pkgver}"
-  make DESTDIR="${pkgdir}" install
+	cd "${pkgname}-${pkgver}/"
+	make DESTDIR="${pkgdir}" install
 }
