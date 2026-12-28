@@ -1,6 +1,6 @@
 # Maintainer: coxackie <22049642+coxackie@users.noreply.github.com>
 pkgname=geezer
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Native Deezer music player for GNOME'
 arch=(x86_64)
@@ -14,7 +14,7 @@ depends=(glibc libgcc glib2 cairo graphene hicolor-icon-theme 'gtk4>=1:4.18' 'li
 optdepends=('gst-plugin-pipewire: native PipeWire audio output'
             'gst-plugins-base: ALSA audio output')
 source=("$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('297120a1600af0fd5a34734e195cfba713df9c249ad70c2908efab6394038206')
+sha256sums=('f8f5eb787626fdf724990cc9d39d763e519fd24bd9aeda9896656716cbd35934')
 
 build() {
     make -C "$pkgname-$pkgver" PREFIX=/usr
