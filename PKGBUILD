@@ -1,7 +1,7 @@
 # Maintainer: sbysb <sbysb@protonmail.com>
 pkgname=ouijit-bin
 pkgver=1.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Kanban terminal manager for CLI agent workflows with git worktree isolation'
 arch=('x86_64')
 url='https://github.com/ouijit/ouijit'
@@ -65,12 +65,9 @@ package() {
     "${pkgdir}/opt/ouijit/resources/app/node_modules/node-pty/deps" \
     "${pkgdir}/opt/ouijit/resources/app/node_modules/node-pty/third_party/conpty"
 
-  # Normalize permissions
-  find "${pkgdir}/opt/ouijit" -type d -exec chmod 755 {} +
-  find "${pkgdir}/opt/ouijit" -type f -exec chmod 644 {} +
-  chmod 755 "${pkgdir}/opt/ouijit/ouijit"
+  # Normalize permissions, preserving upstream's executable bits
+  chmod -R u=rwX,go=rX "${pkgdir}/opt/ouijit"
   chmod 4755 "${pkgdir}/opt/ouijit/chrome-sandbox"
-  chmod 755 "${pkgdir}/opt/ouijit/chrome_crashpad_handler"
 
   # Symlink binary into PATH
   install -dm755 "${pkgdir}/usr/bin"

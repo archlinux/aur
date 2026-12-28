@@ -1,7 +1,7 @@
 pkgbase = ouijit-bin
 	pkgdesc = Kanban terminal manager for CLI agent workflows with git worktree isolation
 	pkgver = 1.14.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ouijit/ouijit
 	arch = x86_64
 	license = AGPL-3.0-or-later
