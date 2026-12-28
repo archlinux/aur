@@ -1,6 +1,6 @@
 pkgbase = maa-assistant-arknights
-	pkgver = 6.23.5
-	pkgrel = 3
+	pkgver = 6.24.0beta.1
+	pkgrel = 1
 	url = https://github.com/MaaAssistantArknights/MaaAssistantArknights
 	install = maa-assistant-arknights.install
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = maa-assistant-arknights
 	optdepends = android-tools: connect to Android devices with adb
 	optdepends = python: use the Python bindings
 	optdepends = python-requests: run the bundled Python sample
-	source = git+https://github.com/MaaAssistantArknights/MaaAssistantArknights.git#tag=v6.23.5
+	source = git+https://github.com/MaaAssistantArknights/MaaAssistantArknights.git#tag=v6.24.0-beta.1
 	source = git+https://github.com/MaaXYZ/MaaUtils.git
 	source = FastDeploy-e11935e4595360e7038573db1a7ab08dd0e096ec.tar.gz::https://github.com/MaaXYZ/FastDeploy/archive/e11935e4595360e7038573db1a7ab08dd0e096ec.tar.gz
-	md5sums = 8db363c2fac72eb8d5fb8ad638f792a5
+	md5sums = df0d0582e4fcd0df15be413d4c8ecf75
 	md5sums = SKIP
 	md5sums = 4d8a06e81d5f3ccfe12ddcdaed8bbfcf
 
