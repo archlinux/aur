@@ -4,12 +4,12 @@
 pkgname=canvas-downloader-bin
 _name=canvas-downloader
 pkgver=0.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Download and organize all your course materials from Canvas LMS 📚'
 arch=('x86_64')
 url='https://github.com/aik2mlj/canvas-downloader'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'openssl')
+depends=('libgcc')
 optdepends=(
     'bash-completion: bash completions'
     'zsh: zsh completions'
