@@ -1,7 +1,7 @@
 pkgbase = epson-printer-utility
 	pkgdesc = Utility for monitoring Epson printer status, ink levels and errors
 	pkgver = 1.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://download-center.epson.com/
 	install = epson-printer-utility.install
 	arch = x86_64

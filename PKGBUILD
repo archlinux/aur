@@ -7,7 +7,8 @@
 # for this vendor-supplied binary package.
 pkgname=epson-printer-utility
 pkgver=1.2.3
-pkgrel=1
+pkgrel=2
+_debrel=1
 pkgdesc='Utility for monitoring Epson printer status, ink levels and errors'
 arch=('x86_64')
 url='https://download-center.epson.com/'
@@ -30,7 +31,7 @@ install="$pkgname.install"
 _module_uuid='03f784ec-c903-4727-a1d5-72b17c870976'
 
 source_x86_64=(
-	"https://download-center.epson.com/f/module/${_module_uuid}/${pkgname}_${pkgver}-${pkgrel}_amd64.deb"
+	"https://download-center.epson.com/f/module/${_module_uuid}/${pkgname}_${pkgver}-${_debrel}_amd64.deb"
 	'ecbd.service'
 	'LICENSE'
 	'AVASYSPL.en.txt'
