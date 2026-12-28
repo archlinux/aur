@@ -4,7 +4,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc="Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon applet"
 arch=('any')
-url="https://github.com"
+url="https://github.com/mithereal/remote-code-server-setup"
 license=('MIT')
 depends=(
   'bash'
@@ -20,7 +20,7 @@ depends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('235ff4de6b630876ea3a2b0d5e2c1bd1c4d0dfbeeb61ec9c988b341d383bb10d')
+sha256sums=('6bbaf1a054388d3bfb5e64e589a6771bc369881ae030616db8d508756c7a8405')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
