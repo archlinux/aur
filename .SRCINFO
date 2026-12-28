@@ -1,6 +1,6 @@
 pkgbase = winegui
 	pkgdesc = A user-friendly WINE graphical interface (build from source)
-	pkgver = 5.0.0
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://gitlab.melroy.org/melroy/winegui
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = winegui
 	depends = python
 	optdepends = ccache: Speeds up rebuilds
 	optdepends = graphviz
-	source = https://winegui.melroy.org/downloads/WineGUI-Source-v5.0.0.tar.gz
-	sha256sums = 8d8b44f43e8da007eb78061c32186b5bf3e5154b26a53d350d2626921977fecb
+	source = https://winegui.melroy.org/downloads/WineGUI-Source-v5.1.0.tar.gz
+	sha256sums = 535544ec043d7077e70470e8f5bcf34da74db28e1673a7c7a2224a04bf9c3cc0
 
 pkgname = winegui
