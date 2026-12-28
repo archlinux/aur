@@ -1,0 +1,254 @@
+# Native zero-execution-extract KBUILD.kl recipe for qt-design-studio-bin:
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (symlinking the 7z archives without
+#     flattening them together).
+#   - `entry package` runs strictly offline (`net:none`, `pivot_root`, Landlock,
+#     hardened seccomp, `map_root=true`), extracts each Qt Online Repository
+#     archive into `/opt/qt-design-studio` with `bsdtar`, and writes the
+#     reproducible Qt Creator kit XML registrations declaratively (zero
+#     execution of upstream binaries, telemetry plugin omitted).
+#   - `maur` synthesizes `entry pack` (`.PKGINFO` + `LC_CTYPE=C.UTF-8` +
+#     `.MTREE` + root-owned `.pkg.tar.zst`) and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "qt-design-studio-bin"
+  version     = "4.8.3"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "UI design and development environment for Qt Quick applications (official Qt binaries)"
+  url         = "https://www.qt.io/product/ui-design-tools"
+  arch        = ["x86_64"]
+  license     = ["GPL-3.0-only WITH Qt-GPL-exception-1.0"]
+  depends     = [
+    "bash",
+    "brotli",
+    "bzip2",
+    "dbus",
+    "e2fsprogs",
+    "expat",
+    "fontconfig",
+    "freetype2",
+    "glib2",
+    "glibc",
+    "keyutils",
+    "krb5",
+    "libdrm",
+    "libffi",
+    "libgcc",
+    "libgcrypt",
+    "libglvnd",
+    "libgpg-error",
+    "libpng",
+    "libsecret",
+    "libstdc++",
+    "libx11",
+    "libxau",
+    "libxcb",
+    "libxdmcp",
+    "libxkbcommon",
+    "libxkbcommon-x11",
+    "openssl",
+    "pcre2",
+    "systemd-libs",
+    "tpm2-tss",
+    "util-linux-libs",
+    "wayland",
+    "xcb-util",
+    "xcb-util-cursor",
+    "xcb-util-image",
+    "xcb-util-keysyms",
+    "xcb-util-renderutil",
+    "xcb-util-wm",
+    "zlib",
+    "zstd"
+  ]
+  makedepends = ["libarchive"]
+  optdepends  = [
+    "cmake: export and build CMake Qt Quick projects",
+    "git: version control integration",
+    "ninja: fast builds for exported CMake projects"
+  ]
+  provides    = ["qt-design-studio=4.8.3"]
+  conflicts   = ["qt-design-studio"]
+  options     = ["!debug", "!strip"]
+  noextract   = [
+    "4.8.3-0-202609070646qtcreator.7z",
+    "4.8.3-0-202609070646designstudio_base.7z",
+    "4.8.3-0-202609070646qt6_design_studio_reduced_version.7z",
+    "4.8.3-0-202609070646qt6_qmlpuppet.7z",
+    "4.8.3-0-202609070646effect_bundle.7z",
+    "4.8.3-0-202609070646docs.7z",
+    "4.8.3-0-202609070646content.7z"
+  ]
+  sources     = [
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646qtcreator.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646designstudio_base.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646qt6_design_studio_reduced_version.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646qt6_qmlpuppet.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646effect_bundle.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646docs.7z",
+    "https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/tools_qtdesignstudio_generation2/qt.tools.qtdesignstudio/4.8.3-0-202609070646content.7z"
+  ]
+  sha256sums  = [
+    "b5846bd225ff6f85748ca130f8f98b97824d31ddd98de9bb3adc7bdc6898c7d5",
+    "fb6428060a4f12724e4ce138e6620543346184d9bcf2fafce1564c84abe5050b",
+    "7eab5c81ce2eef4bd74f05ceb8953b4a3be2b4830103f021316e5c196f546049",
+    "bc7709882db00d899b6f59494e6e3ebc5c7acb5c1f38414af882b511c80e6ee3",
+    "ce465eec919ffc7ef74138cc55bb69c5f3cb248cc6a7cde308693ed5547684d3",
+    "10c516305ef31c36d4d929c48b85730abc6063e449c46c7040717388ccd03f9d",
+    "08d83f8bdec101bb7d6f35150eb253a692a1538b8fb2a094054e9db665bd2165"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:2fy7a67wppgdx7slagw5m2sl/org.tangled.track.ticket/1"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    STAMP  = "4.8.3-0-202609070646"
+    OPTDIR = "$PKGDIR/opt/qt-design-studio"
+    SDKDIR = "$OPTDIR/share/qtcreator/QtProject/qtdesignstudio"
+  }
+
+  fs.mkdir $OPTDIR
+  fs.mkdir "$OPTDIR/qt6_design_studio_reduced_version"
+  fs.mkdir "$OPTDIR/share/doc/qtcreator"
+
+  run bsdtar -C $OPTDIR -xf "$SRCDIR/${STAMP}qtcreator.7z"
+  run bsdtar -C $OPTDIR -xf "$SRCDIR/${STAMP}designstudio_base.7z"
+  run bsdtar -C $OPTDIR -xf "$SRCDIR/${STAMP}qt6_design_studio_reduced_version.7z"
+  run bsdtar -C "$OPTDIR/qt6_design_studio_reduced_version" -xf "$SRCDIR/${STAMP}qt6_qmlpuppet.7z"
+  run bsdtar -C $OPTDIR -xf "$SRCDIR/${STAMP}effect_bundle.7z"
+  run bsdtar -C "$OPTDIR/share/doc/qtcreator" -xf "$SRCDIR/${STAMP}docs.7z"
+  run bsdtar -C $OPTDIR -xf "$SRCDIR/${STAMP}content.7z"
+
+  run test -x "$OPTDIR/bin/qtdesignstudio"
+  run test -x "$OPTDIR/qt6_design_studio_reduced_version/bin/qmlpuppet-4.8.3"
+
+  run chmod -R "u=rwX,go=rX" $OPTDIR
+
+  # Register the bundled Qt 6 Design Studio kit declaratively (identical to
+  # upstream installscript.qs sdktool operations, without executing sdktool).
+  fs.mkdir $SDKDIR
+
+  fs.write "$SDKDIR/toolchains.xml" '''
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QtCreatorToolChains>
+<qtcreator>
+ <data>
+  <variable>ToolChain.0</variable>
+  <valuemap type="QVariantMap">
+   <value type="QString" key="ProjectExplorer.CustomToolChain.TargetAbi">x86-linux-generic-elf-64bit</value>
+   <value type="QString" key="ProjectExplorer.GccToolChain.Path">not_existing</value>
+   <valuelist type="QVariantList" key="ProjectExplorer.GccToolChain.SupportedAbis">
+    <value type="QString">x86-linux-generic-elf-64bit</value>
+   </valuelist>
+   <value type="QString" key="ProjectExplorer.GccToolChain.TargetAbi">x86-linux-generic-elf-64bit</value>
+   <value type="bool" key="ProjectExplorer.ToolChain.Autodetect">true</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.DisplayName">mock C compiler</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.Id">ProjectExplorer.ToolChain.Custom:{9799e31f-e3d0-47cb-8bc1-1d0806d0ed23}</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.LanguageV2">C</value>
+  </valuemap>
+ </data>
+ <data>
+  <variable>ToolChain.1</variable>
+  <valuemap type="QVariantMap">
+   <value type="QString" key="ProjectExplorer.CustomToolChain.TargetAbi">x86-linux-generic-elf-64bit</value>
+   <value type="QString" key="ProjectExplorer.GccToolChain.Path">not_existing</value>
+   <valuelist type="QVariantList" key="ProjectExplorer.GccToolChain.SupportedAbis">
+    <value type="QString">x86-linux-generic-elf-64bit</value>
+   </valuelist>
+   <value type="QString" key="ProjectExplorer.GccToolChain.TargetAbi">x86-linux-generic-elf-64bit</value>
+   <value type="bool" key="ProjectExplorer.ToolChain.Autodetect">true</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.DisplayName">mock C++ compiler</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.Id">ProjectExplorer.ToolChain.Custom:{c702c2f1-69f7-41b6-a4b1-77569d527e28}</value>
+   <value type="QString" key="ProjectExplorer.ToolChain.LanguageV2">Cxx</value>
+  </valuemap>
+ </data>
+ <data>
+  <variable>ToolChain.Count</variable>
+  <value type="int">2</value>
+ </data>
+ <data>
+  <variable>Version</variable>
+  <value type="int">1</value>
+ </data>
+</qtcreator>
+''' mode=0644 atomic=true
+
+  fs.write "$SDKDIR/qtversion.xml" '''
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QtCreatorQtVersions>
+<qtcreator>
+ <data>
+  <variable>QtVersion.0</variable>
+  <valuemap type="QVariantMap">
+   <valuelist type="QVariantList" key="Abis"/>
+   <value type="int" key="Id">-1</value>
+   <value type="QString" key="Name">Designer specialized Qt %{Qt:Version}</value>
+   <value type="QString" key="QMakePath">/opt/qt-design-studio/qt6_design_studio_reduced_version/bin/qmake</value>
+   <value type="QString" key="QtVersion.Type">Qt4ProjectManager.QtVersion.Desktop</value>
+   <value type="QString" key="autodetectionSource">SDK.qt.tools.qtdesignstudio_qt6</value>
+   <value type="bool" key="isAutodetected">true</value>
+   <value type="QString" key="overrideFeatures">QtStudio</value>
+  </valuemap>
+ </data>
+ <data>
+  <variable>Version</variable>
+  <value type="int">1</value>
+ </data>
+</qtcreator>
+''' mode=0644 atomic=true
+
+  fs.write "$SDKDIR/profiles.xml" '''
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QtCreatorProfiles>
+<qtcreator>
+ <data>
+  <variable>Profile.0</variable>
+  <valuemap type="QVariantMap">
+   <value type="bool" key="PE.Profile.AutoDetected">true</value>
+   <valuemap type="QVariantMap" key="PE.Profile.Data">
+    <value type="QString" key="PE.Profile.DeviceType">Desktop</value>
+    <valuemap type="QVariantMap" key="PE.Profile.ToolChainsV3">
+     <value type="QString" key="C">ProjectExplorer.ToolChain.Custom:{9799e31f-e3d0-47cb-8bc1-1d0806d0ed23}</value>
+     <value type="QString" key="Cxx">ProjectExplorer.ToolChain.Custom:{c702c2f1-69f7-41b6-a4b1-77569d527e28}</value>
+    </valuemap>
+    <value type="QString" key="QtSupport.QtInformation">SDK.qt.tools.qtdesignstudio_qt6</value>
+   </valuemap>
+   <value type="QString" key="PE.Profile.Icon"></value>
+   <value type="QString" key="PE.Profile.Id">{63f87550-2541-4163-9631-08b7fea781da}</value>
+   <value type="QString" key="PE.Profile.Name">Desktop Qt %{Qt:Version}</value>
+   <value type="bool" key="PE.Profile.SDK">true</value>
+  </valuemap>
+ </data>
+ <data>
+  <variable>Profile.Count</variable>
+  <value type="int">1</value>
+ </data>
+ <data>
+  <variable>Profile.Default</variable>
+  <value type="QString">{63f87550-2541-4163-9631-08b7fea781da}</value>
+ </data>
+ <data>
+  <variable>Version</variable>
+  <value type="int">1</value>
+ </data>
+</qtcreator>
+''' mode=0644 atomic=true
+
+  fs.mkdir "$PKGDIR/usr/bin"
+  fs.write "$PKGDIR/usr/bin/qtdesignstudio" '''
+#!/bin/sh
+exec /opt/qt-design-studio/bin/qtdesignstudio "$@"
+''' mode=0755 atomic=true
+
+  run install -Dm644 "$OPTDIR/share/applications/io.qt.qtdesignstudio.desktop" "$PKGDIR/usr/share/applications/io.qt.qtdesignstudio.desktop"
+  run install -Dm644 "$OPTDIR/share/metainfo/io.qt.qtdesignstudio.appdata.xml" "$PKGDIR/usr/share/metainfo/io.qt.qtdesignstudio.appdata.xml"
+  fs.mkdir "$PKGDIR/usr/share/icons"
+  run cp -a "$OPTDIR/share/icons/hicolor" "$PKGDIR/usr/share/icons/"
+  run install -Dm644 "$OPTDIR/share/qtcreator/debugger/LICENSE.GPL3-EXCEPT" "$PKGDIR/usr/share/licenses/$NAME/LICENSE.GPL3-EXCEPT"
+}

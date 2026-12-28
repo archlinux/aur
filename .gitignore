@@ -1,0 +1,11 @@
+/src/
+/pkg/
+/.kbuild/
+/.home/
+/.maur.lock
+/.maur-packagelist
+/*.7z
+/*.7z.part
+/*.pkg.tar.*
+/*.src.tar.*
+/*.log
