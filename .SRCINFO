@@ -16,6 +16,6 @@ pkgbase = diffslicer-desktop-bin
 	optdepends = mesa: OpenGL fallback driver for wgpu rendering
 	conflicts = diffslicer-desktop-git
 	source = https://github.com/diffslicer/diffslicer/releases/download/0.1.5/diffslicer-desktop-0.1.5-x86_64.tar.gz
-	sha256sums = 85a2c7b8e0917eb479de9814958a95090012d549a6b0f4006e6619236b3133ee
+	sha256sums = e88849d4516e01a25554c9dad253343d26bedda3e144576288faf6a24c3fa9e9
 
 pkgname = diffslicer-desktop-bin

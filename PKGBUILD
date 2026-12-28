@@ -32,7 +32,7 @@ optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
 source=("https://github.com/diffslicer/diffslicer/releases/download/$pkgver/diffslicer-desktop-$pkgver-x86_64.tar.gz")
 # Filled in with the real digest by the release workflow's aur-sync job on
 # the AUR copy after every release; this in-repo template stays SKIP.
-sha256sums=('85a2c7b8e0917eb479de9814958a95090012d549a6b0f4006e6619236b3133ee')
+sha256sums=('e88849d4516e01a25554c9dad253343d26bedda3e144576288faf6a24c3fa9e9')
 
 package() {
   install -Dm755 usr/bin/diffslicer-desktop \
