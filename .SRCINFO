@@ -1,27 +1,21 @@
 pkgbase = rare
 	pkgdesc = Open source alternative for Epic Games Launcher, using Legendary
-	pkgver = 1.12.0
+	pkgver = 1.12.0.247
 	pkgrel = 1
 	url = https://github.com/RareDevs/Rare
 	arch = any
 	license = GPL3
 	makedepends = git
-	makedepends = python-build
-	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-setuptools
-	makedepends = python-setuptools-scm
+	makedepends = patchelf
+	makedepends = python
+	depends = clang
+	depends = lld
 	depends = pyside6
-	depends = python-requests
-	depends = python-qtawesome
-	depends = python-orjson
-	depends = python-vdf
-	depends = legendary-rare
 	optdepends = wine: run Windows games
 	optdepends = proton: run Windows games
-	optdepends = python-pypresence: Discord RPC integration
-	optdepends = python-pywebview: embedded browser for logging in
-	source = git+https://github.com/RareDevs/Rare.git#tag=1.12.0
-	sha256sums = SKIP
+	source = git+https://github.com/RareDevs/Rare.git#tag=1.12.0.247
+	source = rare.sh
+	sha256sums = 41f6a6e6a61041d5b88b805bde465cff24516d102540470c2b8adba05238c7bf
+	sha256sums = 175c6284247bd9f40b2057d80a33498f8b54d1249468bbb2d0c26b497f912e43
 
 pkgname = rare
