@@ -1,0 +1,23 @@
+pkgbase = riftdoor-bin
+	pkgdesc = Post-quantum private network for all your devices
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://riftdoor.com
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	depends = iproute2
+	optdepends = iptables: be an exit for your other devices
+	provides = riftdoor
+	conflicts = riftdoor
+	options = !debug
+	options = !strip
+	source_x86_64 = https://github.com/backmeupplz/riftdoor/releases/download/v0.1.3/riftdoor-0.1.3-amd64.deb
+	sha256sums_x86_64 = afdef22d07da296be6dc7597744c72b79428efe9bac54ce18b94d16df1b3e800
+	source_aarch64 = https://github.com/backmeupplz/riftdoor/releases/download/v0.1.3/riftdoor-0.1.3-arm64.deb
+	sha256sums_aarch64 = 53332adcf93ccec93a5c27ee858014c9f387a1ec736c01376a5fdbb6d16a66c4
+	source_armv7h = https://github.com/backmeupplz/riftdoor/releases/download/v0.1.3/riftdoor-0.1.3-armhf.deb
+	sha256sums_armv7h = 3dcec850c44b8018391f9976b47d605def7d6c85d23bd4f7bd9ca0a2ea80d67f
+
+pkgname = riftdoor-bin
