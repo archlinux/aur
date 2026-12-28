@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=pixelflasher
-pkgver=12.4.0.0
+pkgver=12.5.0.0
 pkgrel=1
 pkgdesc="Pixel™ phone flashing GUI utility with features."
 arch=('any')
@@ -38,7 +38,7 @@ options=('!strip')
 source=("PixelFlasher-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'git+https://android.googlesource.com/platform/system/update_engine.git'
         'PixelFlasher.desktop')
-sha256sums=('e12b3367f4a373f48e640a3cb1b5a55d61ef456edbef98e79919e95689e17d04'
+sha256sums=('506f8f939e33ccf4bca746d04012efe05afdb50ae9a8d06f7112673b0666a41d'
             'SKIP'
             'cd96ad8759d7cb5b530aa7b542b422be5f08d92ad92f28fcdf8413d3015dc7cb')
 
