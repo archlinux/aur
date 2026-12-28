@@ -4,7 +4,7 @@
 
 pkgname=balena-etcher
 _pkgname=etcher
-pkgver=2.1.9
+pkgver=2.1.12
 pkgrel=1
 pkgdesc='Flash OS images to SD cards & USB drives, safely and easily'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -26,11 +26,11 @@ source=("${_github_url}/archive/refs/tags/v${pkgver}.tar.gz"
   "etcher-util"
   'skip-build-util.patch'
 )
-sha256sums=('27819c1b62fa52546569e09c63952b4faeee9eb3f9ad2fdf0e23e7a2f1e6b842'
-            '6c5fb48aeb636272689c86d7cf9beea4515214636bc617a61c3e8387628b3415'
+sha256sums=('dcf941c52de7005e248aaec3bc159fc49c8d6fc35e92ddff81db79ef8cb9efa4'
+            '0a2c2f8241164f446b55bb10165e88bc399f628c3b3aad5a6517628075d39239'
             '7482eb18af030eb6d2b44850f23ecb99cd9198f642ac3b22b2f9f2ef0c8944d4'
             '515006160d41edc043425c741d5c83797bd4ff5e5cf8352fbc921e97c53de078'
-            'fe13789032dfbb26577123fc64c35445d148606f54c304fd1c75438ca09b7a54')
+            '55f97aa861682b59788fe1d4a5e0dffaf7d4592c2186ac280ddc0e01453e9e30')
 prepare() {
   cd "${_pkgname}-${pkgver}"
   patch --strip=1 <${srcdir}/skip-build-util.patch
@@ -129,7 +129,7 @@ package() {
   _appdir="${pkgdir}/usr/lib/${pkgname}"
   install -d "${_appdir}"
 
-  cp -a out/balenaEtcher-linux-*/resources/* "${_appdir}"
+  cp -a out/Etcher-linux-*/resources/* "${_appdir}"
   cp -a out/sidecar/src "${_appdir}/utils"
 
   install -Dm755 ${srcdir}/${pkgname} "${pkgdir}/usr/bin/${pkgname}"

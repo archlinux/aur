@@ -1,6 +1,6 @@
 pkgbase = balena-etcher
 	pkgdesc = Flash OS images to SD cards & USB drives, safely and easily
-	pkgver = 2.1.9
+	pkgver = 2.1.12
 	pkgrel = 1
 	url = https://balena.io/etcher
 	arch = x86_64
@@ -21,15 +21,15 @@ pkgbase = balena-etcher
 	conflicts = etcher-bin
 	options = !debug
 	options = !strip
-	source = https://github.com/balena-io/etcher/archive/refs/tags/v2.1.9.tar.gz
+	source = https://github.com/balena-io/etcher/archive/refs/tags/v2.1.12.tar.gz
 	source = balena-etcher.desktop
 	source = balena-etcher
 	source = etcher-util
 	source = skip-build-util.patch
-	sha256sums = 27819c1b62fa52546569e09c63952b4faeee9eb3f9ad2fdf0e23e7a2f1e6b842
-	sha256sums = 6c5fb48aeb636272689c86d7cf9beea4515214636bc617a61c3e8387628b3415
+	sha256sums = dcf941c52de7005e248aaec3bc159fc49c8d6fc35e92ddff81db79ef8cb9efa4
+	sha256sums = 0a2c2f8241164f446b55bb10165e88bc399f628c3b3aad5a6517628075d39239
 	sha256sums = 7482eb18af030eb6d2b44850f23ecb99cd9198f642ac3b22b2f9f2ef0c8944d4
 	sha256sums = 515006160d41edc043425c741d5c83797bd4ff5e5cf8352fbc921e97c53de078
-	sha256sums = fe13789032dfbb26577123fc64c35445d148606f54c304fd1c75438ca09b7a54
+	sha256sums = 55f97aa861682b59788fe1d4a5e0dffaf7d4592c2186ac280ddc0e01453e9e30
 
 pkgname = balena-etcher

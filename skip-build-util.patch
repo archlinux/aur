@@ -1,15 +1,6 @@
 --- a/forge.sidecar.ts
 +++ b/forge.sidecar.ts
-@@ -12,8 +12,6 @@
- 
- import debug from 'debug';
- 
--import { preparePkgNode } from './forge.pkg-node';
--
- const log = debug('sidecar');
- 
- function isStartScrpt(): boolean {
-@@ -73,36 +71,9 @@
+@@ -71,36 +71,9 @@
  			: // otherwise build in arch-specific directory within binDir
  				path.resolve(binDir, arch, binName);
  
@@ -43,19 +34,9 @@
 -				binPath,
 -			],
 -		]);
-+		// etcher-util runs on the system node with its own node_modules,
++		// etcher-util runs on the bundled node with its own node_modules,
 +		// so neither the rebuild nor pkg is needed here
 +		commands.push(['install', ['-Dm644', '/dev/null', binPath]]);
  	});
  
  	commands.forEach(([cmd, args, opt]) => {
-@@ -154,9 +125,6 @@
- 			},
- 			generateAssets: async (_config, platform, arch) => {
- 				log('generateAssets', { platform, arch });
--				for (const buildArch of arch.split(',')) {
--					await preparePkgNode(buildArch);
--				}
- 				build(SRC_DIR, arch, BIN_DIR, BIN_NAME);
- 			},
- 			packageAfterCopy: async (
