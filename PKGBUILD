@@ -1,6 +1,6 @@
 # Maintainer: Tuncay Eşsiz <tuncayessiz9@gmail.com>
 pkgname=appimagemanager
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Install, update, and remove AppImages on Linux"
 arch=('x86_64' 'aarch64')
@@ -16,6 +16,9 @@ depends=(
 makedepends=(
     'cargo'
 )
+checkdepends=(
+    'bubblewrap'
+)
 optdepends=(
     'fuse2: Run unextracted Type 2 AppImages via FUSE2'
     'fuse3: Alternative FUSE implementation'
@@ -24,7 +27,7 @@ optdepends=(
 # makepkg's -flto turns the bundled SQLite into GCC bitcode, which rust-lld cannot link.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tunjayoff/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('ee183f33d403a0653e01509583ef6b98bf581fdb3496ae5713729ecdbfd9bc14')
+sha256sums=('5cb8c48cd08eef8db0f77a706fcce3e52c3cfc8398ddccd9552b62119bfde409')
 
 # Arch's own `rust` package needs no setup. With rustup, respect the active toolchain and fall back
 # to stable only when there is none.
