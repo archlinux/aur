@@ -1,0 +1,36 @@
+# NAK/SM20: set OpBar destination register to rZ (Dst::None) instead of r0.
+#
+# In SM20Op for OpBar, encoding bits 14..20 were never written and stayed
+# at 0 ($r0).  envydis confirmed the emitted encoding was:
+#   fff01c04 50ee0000 -> bar popc 0x1 $r0 0x0 0x0 0x1
+# Every bar.sync on Fermi (GF106 / NVC3 / SM21) overwrote $r0 with the
+# barrier popcount (e.g. 0x40 = 64 for an 8x8 workgroup), silently
+# corrupting whichever live value RA placed in $r0 — including
+# gl_LocalInvocationIndex in bare barrier() shaders and shared-memory
+# convolution kernels.
+#
+# Setting e.set_dst(14..20, &Dst::None) encodes rZ (63):
+#   ffffdc04 50ee0000 -> bar popc 0x1 0x0 0x0 0x0 0x1
+#
+# Verified on GF106 (all 0 kernel faults):
+#   t_r0 (bare barrier):          64/64 bad -> 0/64
+#   test_sh64 (4096 B shared):    42/64 bad -> 0/64
+#   test_sh64_dbg (4096 B copy): 504/512 bad -> 0/512
+#   realesr-animevideov3-x4:     72.8% zero (22.7,13.5,29.3) -> 0.0% (92.3,123.1,162.8)
+#   realesr-animevideov3-x2:    100.0% zero                  -> 0.0% (92.5,123.0,163.0)
+#   realesr-animevideov3-x4 grad: MAD 5.89/255 (0.0% zero)
+#   realesrgan-x4plus -t 32:    100.0% zero                  -> 0.0% (92.3,122.3,161.2)
+#   realesrgan-x4plus-anime -t 32: 0.0% zero (89.0,119.0,159.7)
+#
+# SM20-only code path (sm20.rs).
+#
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -2946,6 +2946,7 @@
+ 
+         e.set_field(5..7, 0_u8); // 0: .popc, 1: .and, 2: .or
+         e.set_field(7..9, 0_u8); // 0: .sync, 1: .arv, 2: .red
++        e.set_dst(14..20, &Dst::None);
+         e.set_reg_src(20..26, &0.into());
+         e.set_reg_src(26..32, &0.into());
+         e.set_bit(46, false); // src1_is_imm

@@ -1,0 +1,72 @@
+# NAK: make the per-shader summary respect NAK_DEBUG=cycles and add
+# optional stats-file logging.
+#
+# The summary block (stage, instruction count, static cycles, GPRs,
+# spills) was gated on DEBUG.print() only, so NAK_DEBUG=cycles - the
+# flag that exists precisely for cycle counts - printed nothing,
+# while print dumped full IR after every pass.  Gate the summary on
+# print || cycles, keep the hex dumps under print only, and when
+# NAK_STATS_FILE is set append one line per shader (instrs >= 100)
+# to that file.  Used to profile shader compile cost/cycles in real
+# applications without capturing stderr.
+#
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -421,12 +421,38 @@
+             hdr: sph::encode_header(sm, info, fs_key),
+         };
+ 
+-        if DEBUG.print() {
++        let stats_file = std::env::var("NAK_STATS_FILE").ok();
++        if DEBUG.print() || DEBUG.cycles() || stats_file.is_some() {
+             let stage_name = unsafe {
+                 let c_name = _mesa_shader_stage_to_string(c_info.stage as u32);
+                 CStr::from_ptr(c_name).to_str().expect("Invalid UTF-8")
+             };
+ 
++            if let Some(path) = &stats_file {
++                if c_info.num_instrs >= 100 {
++                    use std::io::Write;
++                    if let Ok(mut f) = std::fs::OpenOptions::new()
++                        .create(true)
++                        .append(true)
++                        .open(&path)
++                    {
++                        let _ = writeln!(
++                            f,
++                            "stage={} instrs={} cycles={} gprs={} warps={} spills_mem={} spills_reg={} fills_mem={} fills_reg={}",
++                            stage_name,
++                            c_info.num_instrs,
++                            c_info.num_static_cycles,
++                            c_info.num_gprs,
++                            c_info.max_warps_per_sm,
++                            c_info.num_spills_to_mem,
++                            c_info.num_spills_to_reg,
++                            c_info.num_fills_from_mem,
++                            c_info.num_fills_from_reg,
++                        );
++                    }
++                }
++            }
++
+             eprintln!("Stage: {}", stage_name);
+             eprintln!("Instruction count: {}", c_info.num_instrs);
+             eprintln!("Static cycle count: {}", c_info.num_static_cycles);
+@@ -439,11 +465,13 @@
+             eprintln!("SLM size: {}", c_info.slm_size);
+             eprintln!("Shared size: {shared_mem}");
+ 
+-            if c_info.stage != MESA_SHADER_COMPUTE {
+-                eprint_hex("Header", &c_info.hdr);
+-            }
++            if DEBUG.print() {
++                if c_info.stage != MESA_SHADER_COMPUTE {
++                    eprint_hex("Header", &c_info.hdr);
++                }
+ 
+-            eprint_hex("Encoded shader", &code);
++                eprint_hex("Encoded shader", &code);
++            }
+         }
+ 
+         let bin = nak_shader_bin {

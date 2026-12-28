@@ -1,0 +1,23 @@
+# NVK: gate shaderStorageImageMultisample to Kepler+.
+#
+# On Fermi (cls_eng3d < KEPLER_A), NVK uses bound SU descriptors instead
+# of nak_nir_lower_image_addrs.c / bindless_image_* lowering, so
+# GLSL_SAMPLER_DIM_MS (8) reaches from_nir.rs::get_image_dim() and panics
+# ("Unsupported image dimension: 8"), returning VK_ERROR_UNKNOWN from
+# vkCreateComputePipelines().
+#
+# Fixes the 4/5 failures in
+# dEQP-VK.synchronization.op.single_queue.*.write_image_compute_multisample_read_resolve_image.image_64x64_r32_uint
+# (all 5 now cleanly report NotSupported, 0 failures, 0 panics).
+#
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -377,7 +377,7 @@
+       .shaderTessellationAndGeometryPointSize = true,
+       .shaderImageGatherExtended = true,
+       .shaderStorageImageExtendedFormats = true,
+-      .shaderStorageImageMultisample = true,
++      .shaderStorageImageMultisample = info->cls_eng3d >= KEPLER_A,
+       .shaderStorageImageReadWithoutFormat = info->cls_eng3d >= MAXWELL_A,
+       .shaderStorageImageWriteWithoutFormat = true,
+       .shaderUniformBufferArrayDynamicIndexing = true,

@@ -1,0 +1,41 @@
+# NAK: keep phi-web home register stable across blocks.
+#
+# After each block, assign_regs unconditionally overwrote the phi
+# web's preferred register with whatever register that block's
+# member happened to get -- including fallbacks taken when the
+# current home register was busy.  Later blocks in the web then
+# prefer the fallback register, diverging from earlier members and
+# generating parallel copies on every edge between the two homes
+# (the copies survive post-RA mov-prop because both homes stay
+# live across the join).
+#
+# Only set the web home when it has none yet, so a transient
+# fallback no longer poisons the rest of the web.
+#
+# Measured on a 304-shader replay corpus (GM108): total static
+# instructions 89319 -> 89108, static cycles 419842 -> 418517, no
+# GPR-count increases, no new spills, no asserts; the largest
+# shader drops 908 -> 901 instructions.
+#
+--- a/src/nouveau/compiler/nak/assign_regs.rs
++++ b/src/nouveau/compiler/nak/assign_regs.rs
+@@ -1367,10 +1367,17 @@
+             }
+         }
+ 
+-        // Update phi_webs with the registers assigned in this block
++        // Update phi_webs with the registers assigned in this block.
++        // Only set webs that have no home yet: overwriting with a
++        // fallback assignment made when the home register was busy
++        // poisons later blocks in the web (they then prefer the
++        // fallback register, diverging from earlier members and
++        // generating copies on every edge between the two homes).
+         for ra in self.ra.values() {
+             for (ssa, reg) in &ra.ssa_reg {
+-                phi_webs.set(*ssa, *reg);
++                if phi_webs.get(*ssa).is_none() {
++                    phi_webs.set(*ssa, *reg);
++                }
+             }
+         }
+ 

@@ -1,0 +1,95 @@
+# NAK prepass: reject candidate orders that are cycle-worse than the
+# original schedule.
+#
+# opt_instr_sched_prepass tries register-limit targets tightest-first
+# and accepts the first order that satisfies the limit; it never
+# compares estimated cycles across candidates (or against the
+# original order).  Tightening serializes dependency chains -
+# consumers land just after their producers to keep live ranges
+# short - and the postpass then pads those chains with long stalls.
+# Measured on GM108 (vk_gamefill big-ALU shader): 16,218 static
+# cycles with the original order vs 62,440 with the prepass order at
+# similar register counts, ~30% slower end-to-end (3.5 -> 4.5 FPS
+# when the prepass is bypassed); textured shaders are unaffected
+# either way.
+#
+# Estimate both orders by forward simulation over the dependency
+# graph (1 instr/cycle issue, producer->consumer latencies; edges
+# are reversed in graph.g, so a node's outgoing edges are its
+# producers) and return None - keeping the original order, or trying
+# the next-looser schedule type - when the candidate is cycle-worse.
+# Equal-cycle candidates are still accepted, preserving the
+# occupancy benefit of tighter schedules.
+#
+# Corpus (build-tree ICD, fresh cache per run, hashes unchanged):
+# big-ALU 3.5 -> 4.7 FPS, mix 6.7 -> 8.3, submit-heavy 0.7 -> 1.0,
+# textured 10.6 -> 10.6.
+#
+--- a/src/nouveau/compiler/nak/opt_instr_sched_prepass.rs
++++ b/src/nouveau/compiler/nak/opt_instr_sched_prepass.rs
+@@ -639,6 +639,25 @@
+     }
+ }
+ 
++/* Estimate the issue cycles of a schedule unit under a given order
++ * by forward simulation over the dependency graph (1 instr/cycle
++ * issue, producer->consumer edge latencies).  Edges in graph.g point
++ * consumer->producer (the graph is reversed for the backward
++ * scheduler), so a node's outgoing edges are its producers. */
++fn estimate_order_cycles(g: &DepGraph, order: &[usize]) -> u32 {
++    let mut issue_cycle = vec![0u32; g.nodes.len()];
++    let mut next_free = 0u32;
++    for &idx in order {
++        let mut t = next_free;
++        for edge in &g.nodes[idx].outgoing_edges {
++            t = max(t, issue_cycle[edge.head_idx] + edge.label.latency);
++        }
++        issue_cycle[idx] = t;
++        next_free = t + 1;
++    }
++    next_free
++}
++
+ fn sched_buffer(
+     max_regs: PerRegFile<i32>,
+     instrs: &[Instr],
+@@ -660,12 +679,26 @@
+ 
+     new_order.reverse();
+ 
++    /* Tightening the register limit serializes dependency chains:
++     * consumers are scheduled just after their producers to keep
++     * live ranges short, which the postpass then has to pad with
++     * long stalls (measured on GM108: one pure-ALU shader went
++     * from 16k to 62k static cycles this way).  Only accept orders
++     * that are not cycle-worse than the original schedule. */
++    let orig_cycles =
++        estimate_order_cycles(&graph.g, &graph.orig_order);
++    let new_cycles = estimate_order_cycles(&graph.g, &new_order);
++    if new_cycles > orig_cycles {
++        return None;
++    }
++
+     Some(InstructionOrder { order: new_order })
+ }
+ 
+ struct ScheduleUnitGraph {
+     g: DepGraph,
+     init_ready_list: Vec<usize>,
++    orig_order: Vec<usize>,
+ }
+ 
+ impl ScheduleUnitGraph {
+@@ -678,7 +711,11 @@
+         // save_graphviz(instrs, &g).unwrap();
+         g.reverse();
+ 
+-        ScheduleUnitGraph { g, init_ready_list }
++        ScheduleUnitGraph {
++            g,
++            init_ready_list,
++            orig_order: (0..instrs.len()).collect(),
++        }
+     }
+ }
+ 

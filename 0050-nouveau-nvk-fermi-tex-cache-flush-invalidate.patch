@@ -1,0 +1,226 @@
+# NVK: version Fermi descriptor tables and gate TIC/TSC cache flushes.
+#
+# nvk_cmd_buffer_emit_bound_tex() issued TSC_FLUSH/TIC_FLUSH only
+# when a bind index changed.  Descriptor heap contents can change
+# under an unchanged index (vkUpdateDescriptorSets rewriting a
+# slot, or a destroyed view/sampler slot reused by a new one), in
+# which case the bind is skipped as unchanged but the hardware
+# descriptor cache keeps serving the stale texture or sampler.
+# Always flushing on every bind was correct but over-invalidated
+# the whole cache.  Track a version on the image and sampler
+# descriptor tables, bump it on every table write/clear, stamp each
+# cached Fermi TIC/TSC slot with the versions it was bound against,
+# and issue TSC_FLUSH/TIC_FLUSH only when a bind changed or a cached
+# slot's descriptor table version is stale.  Steady-state draws and
+# dispatches with unchanged tables skip the flush, while slot reuse
+# still forces one.
+#
+# Additionally, Fermi 3D (NV9097) and compute (NV90C0) texture
+# bindings alias the same hardware TIC/TSC state (Gallium
+# invalidates all 3D textures/samplers after compute for this
+# reason), but NVK kept separate per-engine caches and trusted
+# them across engine switches.  Invalidate the graphics tex/su
+# caches at the end of Fermi compute setup and the compute
+# tex/su caches on graphics flush, gated by per-state usage flags
+# so an engine switch that never bound textures does not clear the
+# other engine's cache.
+#
+# Method audit (same investigation): NV90C0 BIND_TEXTURE_SAMPLER
+# 0x0228 / BIND_TEXTURE_HEADER 0x022c / INVALIDATE_*_CACHE
+# 0x1330/0x1334 and NV9097 0x2400+0x20*group binds with
+# 0x1330/0x1334 flushes all match cl90c0.h/cl9097.h and Gallium
+# nvc0 (NVC0_CP) usage; subchannels were already correct.
+#
+# Fermi-only code paths; Maxwell+ unaffected.
+#
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1538,9 +1538,14 @@
+       return 0;
+ 
+    const struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++   const uint32_t image_version =
++      nvk_descriptor_table_version(&dev->images);
++   const uint32_t sampler_version =
++      nvk_descriptor_table_version(&dev->samplers);
+    uint32_t unnorm_mask = 0;
+    bool emitted_tsc = false;
+    bool emitted_tic = false;
++   bool stale_descriptor = false;
+    struct nv_push *p = NULL;
+    for (uint32_t slot = 0; slot < map->tex_count; slot++) {
+       const struct nvk_bound_tex *bt = &map->texs[slot];
+@@ -1575,10 +1580,15 @@
+          if (tex_cache[slot].valid) {
+             emit_tsc = emit_tsc && (tex_cache[slot].tsc != tsc_val);
+             emit_tic = (tex_cache[slot].tic != tic_val);
++            if (tex_cache[slot].tsc_version != sampler_version ||
++                tex_cache[slot].tic_version != image_version)
++               stale_descriptor = true;
+          }
+          if (slot < 16)
+             tex_cache[slot].tsc = tsc_val;
+          tex_cache[slot].tic = tic_val;
++         tex_cache[slot].tsc_version = sampler_version;
++         tex_cache[slot].tic_version = image_version;
+          tex_cache[slot].valid = true;
+       }
+ 
+@@ -1606,13 +1616,17 @@
+     * Gallium always follows the binds with TSC_FLUSH/TIC_FLUSH
+     * (nvc0_compute.c:125,140; nvc0_tex.c:610,732) and NVK did not.
+     *
+-    * Always flush when textures are bound through here: descriptor
+-    * heap contents can change under an unchanged index (e.g.
+-    * vkUpdateDescriptorSets rewriting a slot), in which case the
+-    * bind above is skipped as unchanged but the hardware cache
+-    * would keep serving the stale descriptor without the flush.
++    * Flush when a bind changed or when the image/sampler descriptor
++    * tables were written since the last time this cache observed
++    * them: descriptor heap contents can change under an unchanged
++    * index (e.g. vkUpdateDescriptorSets rewriting a slot, or an
++    * image view/sampler being destroyed and recreated in the same
++    * heap slot), in which case the bind above is skipped as
++    * unchanged but the hardware cache keeps serving the stale
++    * descriptor without the flush.  The per-slot table versions
++    * tracked above detect exactly those rewrites.
+     */
+-   if (tsc_flush_mthd != 0 || tic_flush_mthd != 0) {
++   if (emitted_tsc || emitted_tic || stale_descriptor) {
+       struct nv_push *pf = nvk_cmd_buffer_push(cmd, 8);
+       if (tsc_flush_mthd != 0) {
+          __push_mthd(pf, subc, tsc_flush_mthd);
+@@ -1623,8 +1637,6 @@
+          P_INLINE_DATA(pf, 0);
+       }
+    }
+-   (void)emitted_tsc;
+-   (void)emitted_tic;
+    return unnorm_mask;
+ }
+ 
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -225,9 +225,15 @@
+    /* Fermi NV9097/NV90C0 share HW constant buffer selector state */
+    bool fermi_cb0_dirty;
+ 
++   /* Set when a graphics draw may have bound Fermi TIC/TSC descriptors, so
++    * the next compute dispatch knows to drop its cached bindings. */
++   bool fermi_tex_used;
++
+    struct nvk_fermi_tex_cache_slot {
+       uint32_t tsc;
+       uint32_t tic;
++      uint32_t tsc_version;
++      uint32_t tic_version;
+       bool valid;
+    } fermi_tex[MESA_SHADER_MESH + 1][128];
+ 
+@@ -259,6 +265,9 @@
+    } fermi_cb[16];
+    struct nvk_fermi_tex_cache_slot fermi_tex[128];
+    struct nvk_fermi_su_cache_slot fermi_su[8];
++   /* Set when a compute dispatch may have bound Fermi TIC/TSC descriptors,
++    * so the next graphics flush knows to drop its cached bindings. */
++   bool fermi_tex_used;
+    /* Cache of last uploaded Fermi compute root descriptor table so
+     * identical consecutive dispatches reuse the same VA and hit
+     * fermi_cb[0] (avoiding NV90C0/NV9097 WFI re-priming). */
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -251,6 +251,9 @@
+                                    &cmd->state.cs.shader->bound_su_map,
+                                    cmd->state.cs.fermi_su,
+                                    SUBC_NV90C0);
++      if (cmd->state.cs.shader->bound_tex_map.tex_count > 0 ||
++          cmd->state.cs.shader->bound_su_map.su_count > 0)
++         cmd->state.cs.fermi_tex_used = true;
+    }
+ 
+    if (NAK_CAN_PRINTF)
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4506,6 +4506,29 @@
+ 
+    struct nvk_descriptor_state *desc = &cmd->state.gfx.descriptors;
+ 
++   bool gfx_has_bind = false;
++   for (mesa_shader_stage stage = 0; stage < MESA_SHADER_MESH_STAGES; stage++) {
++      const struct nvk_shader *shader = cmd->state.gfx.shaders[stage];
++      if (shader == NULL)
++         continue;
++      if (shader->bound_tex_map.tex_count > 0 ||
++          shader->bound_su_map.su_count > 0) {
++         gfx_has_bind = true;
++         break;
++      }
++   }
++
++   /* Graphics texture binds alias compute TIC/TSC state on Fermi;
++    * drop the compute tex/su caches before binding graphics state
++    * (mirrors the invalidation in nvk_cmd_dispatch_fermi_setup). */
++   if (gfx_has_bind && cmd->state.cs.fermi_tex_used) {
++      for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.cs.fermi_tex); i++)
++         cmd->state.cs.fermi_tex[i].valid = false;
++      for (unsigned i = 0; i < ARRAY_SIZE(cmd->state.cs.fermi_su); i++)
++         cmd->state.cs.fermi_su[i].valid = false;
++      cmd->state.cs.fermi_tex_used = false;
++   }
++
+    for (mesa_shader_stage stage = 0; stage < MESA_SHADER_MESH_STAGES; stage++) {
+       const struct nvk_shader *shader = cmd->state.gfx.shaders[stage];
+       if (shader == NULL)
+@@ -4552,6 +4575,7 @@
+ 
+    if (NAK_CAN_PRINTF)
+       nvk_cmd_buffer_flush_printf_buffer(cmd, &cmd->state.gfx.descriptors);
++
+ }
+ 
+ void
+--- a/src/nouveau/vulkan/nvk_descriptor_table.c
++++ b/src/nouveau/vulkan/nvk_descriptor_table.c
+@@ -120,6 +120,7 @@
+    assert(desc_size == table->desc_size);
+    memcpy(map, desc_data, table->desc_size);
+    nvk_mem_arena_set_map_dirty(&table->arena);
++   p_atomic_inc(&table->version);
+ }
+ 
+ static void
+@@ -130,6 +131,7 @@
+ 
+    memset(map, 0, table->desc_size);
+    nvk_mem_arena_set_map_dirty(&table->arena);
++   p_atomic_inc(&table->version);
+ }
+ 
+ static VkResult
+--- a/src/nouveau/vulkan/nvk_descriptor_table.h
++++ b/src/nouveau/vulkan/nvk_descriptor_table.h
+@@ -20,6 +20,11 @@
+    uint32_t next_desc; /**< Next unallocated descriptor */
+    uint32_t free_count; /**< Size of free_table */
+ 
++   /* Incremented whenever a descriptor entry is written or cleared.  Fermi
++    * command buffers compare this against cached heap indices to know when a
++    * hardware TIC/TSC cache flush is required. */
++   uint32_t version;
++
+    /* Bitset of all descriptors currently in use.  This is the single source
+     * of truth for what is and isn't free.  The free_table and next_desc are
+     * simply hints to make finding a free descrptor fast.  Every free
+@@ -62,6 +67,12 @@
+    nvk_mem_arena_flush_map(dev, &table->arena);
+ }
+ 
++static inline uint32_t
++nvk_descriptor_table_version(const struct nvk_descriptor_table *table)
++{
++   return p_atomic_read(&table->version);
++}
++
+ static inline uint64_t
+ nvk_descriptor_table_base_address(struct nvk_descriptor_table *table)
+ {

@@ -1,0 +1,192 @@
+# NAK: lower SM20 shuffle/read_invocation using a dont_unroll loop.
+#
+# build_sm20_shuffle_scalar() previously unrolled 32 nir_ballot() calls
+# per 32-bit component and 64 per 64-bit component, causing severe
+# compile-time blowup in dEQP-VK.subgroups.{clustered,arithmetic}.*
+# 64-bit vector tests (timing out at 30-45s after only a few cases).
+#
+# Keep <= 8-bit unrolled, loop 16/32-bit scalars, combine 64-bit lo/hi
+# halves into a single 32-iteration dont_unroll loop (preventing
+# nir_opt_loop_unroll from re-expanding it), collect target intrinsics
+# before mutating CF, and report nir_metadata_none.
+#
+# Verified on GF106:
+#   subgroups.clustered.compute.*u64vec4*:  7/7 supported PASS in 17.1s (was timeout)
+#   subgroups.arithmetic.compute.*u64vec4*: 21/21 supported PASS in 23.1s (was timeout)
+#   subgroups.shuffle.compute.*u64vec4*:    14/14 supported PASS in 1.6s
+#
+# SM20-only code path (nak->sm < 30).
+#
+--- a/src/nouveau/compiler/nak_nir.c
++++ b/src/nouveau/compiler/nak_nir.c
+@@ -1626,9 +1626,48 @@
+    }
+ 
+    if (val->bit_size == 64) {
+-      nir_def *lo = build_sm20_shuffle_scalar(b, nir_unpack_64_2x32_split_x(b, val), id);
+-      nir_def *hi = build_sm20_shuffle_scalar(b, nir_unpack_64_2x32_split_y(b, val), id);
+-      return nir_pack_64_2x32_split(b, lo, hi);
++      nir_def *lo = nir_unpack_64_2x32_split_x(b, val);
++      nir_def *hi = nir_unpack_64_2x32_split_y(b, val);
++
++      nir_variable *res_lo_var =
++         nir_local_variable_create(b->impl, glsl_uint_type(), NULL);
++      nir_variable *res_hi_var =
++         nir_local_variable_create(b->impl, glsl_uint_type(), NULL);
++      nir_variable *bit_var =
++         nir_local_variable_create(b->impl, glsl_uint_type(), NULL);
++
++      nir_store_var(b, res_lo_var, nir_imm_int(b, 0), 1);
++      nir_store_var(b, res_hi_var, nir_imm_int(b, 0), 1);
++      nir_store_var(b, bit_var, nir_imm_int(b, 0), 1);
++
++      nir_loop *loop = nir_push_loop(b);
++      loop->control = nir_loop_control_dont_unroll;
++      {
++         nir_def *bit = nir_load_var(b, bit_var);
++         nir_def *mask = nir_ishl(b, nir_imm_int(b, 1), bit);
++
++         nir_def *set_lo = nir_ine_imm(b, nir_iand(b, lo, mask), 0);
++         nir_def *bal_lo = nir_ballot(b, 1, 32, set_lo);
++         nir_def *bit_lo = nir_iand_imm(b, nir_ushr(b, bal_lo, id), 1u);
++         nir_store_var(b, res_lo_var,
++                       nir_ior(b, nir_load_var(b, res_lo_var),
++                               nir_ishl(b, bit_lo, bit)), 1);
++
++         nir_def *set_hi = nir_ine_imm(b, nir_iand(b, hi, mask), 0);
++         nir_def *bal_hi = nir_ballot(b, 1, 32, set_hi);
++         nir_def *bit_hi = nir_iand_imm(b, nir_ushr(b, bal_hi, id), 1u);
++         nir_store_var(b, res_hi_var,
++                       nir_ior(b, nir_load_var(b, res_hi_var),
++                               nir_ishl(b, bit_hi, bit)), 1);
++
++         nir_def *next = nir_iadd_imm(b, bit, 1);
++         nir_store_var(b, bit_var, next, 1);
++         nir_break_if(b, nir_uge_imm(b, next, 32));
++      }
++      nir_pop_loop(b, loop);
++
++      return nir_pack_64_2x32_split(b, nir_load_var(b, res_lo_var),
++                                       nir_load_var(b, res_hi_var));
+    }
+ 
+    const unsigned orig_bits = val->bit_size;
+@@ -1636,42 +1675,93 @@
+       val = nir_u2u32(b, val);
+    assert(val->bit_size == 32);
+ 
+-   nir_def *res = nir_imm_int(b, 0);
+-   for (unsigned bit = 0; bit < orig_bits; bit++) {
+-      nir_def *set = nir_test_mask(b, val, 1u << bit);
++   if (orig_bits <= 8) {
++      nir_def *res = nir_imm_int(b, 0);
++      for (unsigned bit = 0; bit < orig_bits; bit++) {
++         nir_def *set = nir_test_mask(b, val, 1u << bit);
++         nir_def *bal = nir_ballot(b, 1, 32, set);
++         nir_def *bit_val = nir_iand_imm(b, nir_ushr(b, bal, id), 1u);
++         res = nir_ior(b, res, nir_ishl_imm(b, bit_val, bit));
++      }
++      return orig_bits < 32 ? nir_u2uN(b, res, orig_bits) : res;
++   }
++
++   nir_variable *res_var =
++      nir_local_variable_create(b->impl, glsl_uint_type(), NULL);
++   nir_variable *bit_var =
++      nir_local_variable_create(b->impl, glsl_uint_type(), NULL);
++
++   nir_store_var(b, res_var, nir_imm_int(b, 0), 1);
++   nir_store_var(b, bit_var, nir_imm_int(b, 0), 1);
++
++   nir_loop *loop = nir_push_loop(b);
++   loop->control = nir_loop_control_dont_unroll;
++   {
++      nir_def *bit = nir_load_var(b, bit_var);
++      nir_def *mask = nir_ishl(b, nir_imm_int(b, 1), bit);
++      nir_def *set = nir_ine_imm(b, nir_iand(b, val, mask), 0);
+       nir_def *bal = nir_ballot(b, 1, 32, set);
+       nir_def *bit_val = nir_iand_imm(b, nir_ushr(b, bal, id), 1u);
+-      res = nir_ior(b, res, nir_ishl_imm(b, bit_val, bit));
++      nir_store_var(b, res_var,
++                    nir_ior(b, nir_load_var(b, res_var),
++                            nir_ishl(b, bit_val, bit)), 1);
++
++      nir_def *next = nir_iadd_imm(b, bit, 1);
++      nir_store_var(b, bit_var, next, 1);
++      nir_break_if(b, nir_uge_imm(b, next, orig_bits));
+    }
++   nir_pop_loop(b, loop);
+ 
++   nir_def *res = nir_load_var(b, res_var);
+    return orig_bits < 32 ? nir_u2uN(b, res, orig_bits) : res;
+ }
+ 
+ static bool
+-nak_nir_lower_sm20_shuffle_instr(nir_builder *b, nir_intrinsic_instr *intrin,
+-                                 UNUSED void *cb_data)
++nak_nir_lower_sm20_shuffle(nir_shader *nir)
+ {
+-   if (intrin->intrinsic != nir_intrinsic_shuffle &&
+-       intrin->intrinsic != nir_intrinsic_read_invocation)
+-      return false;
+-
+-   b->cursor = nir_before_instr(&intrin->instr);
+-
+-   nir_def *val = intrin->src[0].ssa;
+-   nir_def *id = intrin->src[1].ssa;
+-   nir_def *comps[NIR_MAX_VEC_COMPONENTS];
+-   for (unsigned c = 0; c < intrin->num_components; c++)
+-      comps[c] = build_sm20_shuffle_scalar(b, nir_channel(b, val, c), id);
++   bool progress = false;
+ 
+-   nir_def_replace(&intrin->def, nir_vec(b, comps, intrin->num_components));
+-   return true;
+-}
++   nir_foreach_function_impl(impl, nir) {
++      struct util_dynarray instrs;
++      util_dynarray_init(&instrs, NULL);
++
++      nir_foreach_block(block, impl) {
++         nir_foreach_instr(instr, block) {
++            if (instr->type != nir_instr_type_intrinsic)
++               continue;
++            nir_intrinsic_instr *intrin = nir_instr_as_intrinsic(instr);
++            if (intrin->intrinsic == nir_intrinsic_shuffle ||
++                intrin->intrinsic == nir_intrinsic_read_invocation) {
++               util_dynarray_append(&instrs, intrin);
++            }
++         }
++      }
++
++      if (util_dynarray_num_elements(&instrs, nir_intrinsic_instr *) == 0) {
++         util_dynarray_fini(&instrs);
++         continue;
++      }
++
++      nir_builder b = nir_builder_create(impl);
++      util_dynarray_foreach(&instrs, nir_intrinsic_instr *, intrinp) {
++         nir_intrinsic_instr *intrin = *intrinp;
++         b.cursor = nir_before_instr(&intrin->instr);
++
++         nir_def *val = intrin->src[0].ssa;
++         nir_def *id = intrin->src[1].ssa;
++         nir_def *comps[NIR_MAX_VEC_COMPONENTS];
++         for (unsigned c = 0; c < intrin->num_components; c++)
++            comps[c] = build_sm20_shuffle_scalar(&b, nir_channel(&b, val, c), id);
++
++         nir_def_replace(&intrin->def, nir_vec(&b, comps, intrin->num_components));
++      }
++
++      util_dynarray_fini(&instrs);
++      nir_progress(true, impl, nir_metadata_none);
++      progress = true;
++   }
+ 
+-static bool
+-nak_nir_lower_sm20_shuffle(nir_shader *nir)
+-{
+-   return nir_shader_intrinsics_pass(nir, nak_nir_lower_sm20_shuffle_instr,
+-                                     nir_metadata_control_flow, NULL);
++   return progress;
+ }
+ 
+ void
