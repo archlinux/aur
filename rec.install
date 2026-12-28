@@ -1,0 +1,8 @@
+post_install() {
+  setcap cap_sys_admin+ep usr/lib/rec/gsr-kms-server
+  echo "rec sets no shortcuts by itself. Copy them from https://rec.saeed.cool/install.html"
+}
+
+post_upgrade() {
+  setcap cap_sys_admin+ep usr/lib/rec/gsr-kms-server
+}
