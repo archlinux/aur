@@ -1,6 +1,6 @@
 pkgbase = dooble-git
 	pkgdesc = Web browser based on QtWebEngine
-	pkgver = 2026.08.20.r0.g4f10357
+	pkgver = 2026.12.25.r1.ga632253
 	pkgrel = 1
 	url = https://textbrowser.github.io/dooble
 	arch = x86_64
@@ -18,6 +18,6 @@ pkgbase = dooble-git
 	source = dooble.sh
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = 3a1457d397f4de6102c5722d7cae9e43da056117504d04ae74c5f8fec5c5fd52
+	sha256sums = 0a3da9eefe26c92eea78d805d61e1033a81163dfce738a220fdd16ee076aa6b8
 
 pkgname = dooble-git
