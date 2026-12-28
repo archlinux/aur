@@ -1,0 +1,4 @@
+post_install() {
+  echo "  To change the settings without a password prompt, enable the service:"
+  echo "  systemctl enable --now plasmavantage-noroot.service"
+}
