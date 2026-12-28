@@ -1,0 +1,29 @@
+pkgbase = rens-git
+	pkgdesc = Native Kubernetes desktop app, the Freelens experience written in Rust
+	pkgver = 0.1.10.r124.g96ef52f
+	pkgrel = 1
+	url = https://github.com/rvvg/rens
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libglvnd
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = kubectl: cluster shells and kubectl actions
+	optdepends = helm: chart installation, upgrades and rollbacks
+	provides = rens
+	conflicts = rens
+	options = !lto
+	source = rens::git+https://github.com/rvvg/rens.git#branch=develop
+	sha256sums = SKIP
+
+pkgname = rens-git
