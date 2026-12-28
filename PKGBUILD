@@ -1,8 +1,8 @@
 # Maintainer: asm0dey <pavel.finkelshtein@gmail.com>
 
 pkgname=atomdrift-scan
-pkgver=3.3.0
-pkgrel=2
+pkgver=3.4.2
+pkgrel=1
 pkgdesc='ML-powered malware classification using cleave static analysis'
 arch=('x86_64')
 url='https://github.com/atomdrift-project/scan'
@@ -16,7 +16,7 @@ provides=('atomscan' 'ascan')
 # cannot consume, breaking the final link. Disable LTO for a portable build.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('78bd65b8552ab276df7d6b879e0cdc787fa323b5da4429d1c2978c95e32ef606')
+sha256sums=('e7b0569c790c46cfb72475f5a2bc1a902086c6e3f21393d7d89f66b18ba68506')
 
 prepare() {
     cd "scan-$pkgver"
