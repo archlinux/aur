@@ -3,15 +3,15 @@
 _pkgname=mimic
 _pkgbase=$_pkgname-bpf
 pkgname=($_pkgbase $_pkgbase-dkms)
-pkgver=0.7.1
-pkgrel=2
+pkgver=0.7.2
+pkgrel=1
 pkgdesc="eBPF UDP -> TCP obfuscator"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/hack3ric/$_pkgname"
 license=('GPL-2.0-only')
 makedepends=('git' 'clang' 'bpf' 'ruby-ronn-ng' 'libbpf' 'libffi' 'libxdp')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/hack3ric/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('814bf87e6905586217329ff495f7549523b7cbd619c0aafc71f534e09848a5494d5e2ca60538f9a206442099b111ed0c3d7d4c15ce224a57fbd37c7a9de8d496')
+b2sums=('838575836ff95ee94e384572a948aa84f54d86e4d15409179a670a9e3beed5ee34fc54393d62d8a7b495b69edb077b2d75720634755cf451a276f64c85e222c8')
 
 prepare() {
   cd $_pkgname-$pkgver
@@ -37,7 +37,6 @@ package_mimic-bpf() {
   install -Dm755 "$srcdir/$_pkgname-$pkgver/out/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
   install -Dm644 "$srcdir/$_pkgname-$pkgver/out/$_pkgname.1.gz" "$pkgdir/usr/share/man/man1/$_pkgname.1.gz"
   install -Dm644 "$srcdir/$_pkgname-$pkgver/install/eth0.conf" "$pkgdir/etc/mimic/eth0.conf"
-  install -Dm644 "$srcdir/$_pkgname-$pkgver/install/$_pkgname.sysusers" "$pkgdir/usr/lib/sysusers.d/$_pkgname.conf"
   install -Dm644 "$srcdir/$_pkgname-$pkgver/install/$_pkgname@.service" "$pkgdir/usr/lib/systemd/system/$_pkgname@.service"
 }
 

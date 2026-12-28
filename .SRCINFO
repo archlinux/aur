@@ -1,7 +1,7 @@
 pkgbase = mimic-bpf
 	pkgdesc = eBPF UDP -> TCP obfuscator
-	pkgver = 0.7.1
-	pkgrel = 2
+	pkgver = 0.7.2
+	pkgrel = 1
 	url = https://github.com/hack3ric/mimic
 	arch = x86_64
 	arch = aarch64
@@ -14,20 +14,20 @@ pkgbase = mimic-bpf
 	makedepends = libbpf
 	makedepends = libffi
 	makedepends = libxdp
-	source = mimic-0.7.1.tar.gz::https://github.com/hack3ric/mimic/archive/refs/tags/v0.7.1.tar.gz
-	b2sums = 814bf87e6905586217329ff495f7549523b7cbd619c0aafc71f534e09848a5494d5e2ca60538f9a206442099b111ed0c3d7d4c15ce224a57fbd37c7a9de8d496
+	source = mimic-0.7.2.tar.gz::https://github.com/hack3ric/mimic/archive/refs/tags/v0.7.2.tar.gz
+	b2sums = 838575836ff95ee94e384572a948aa84f54d86e4d15409179a670a9e3beed5ee34fc54393d62d8a7b495b69edb077b2d75720634755cf451a276f64c85e222c8
 
 pkgname = mimic-bpf
 	depends = glibc
 	depends = libgcc
 	depends = libbpf
 	depends = libffi
-	depends = mimic-bpf-modules=0.7.1
+	depends = mimic-bpf-modules=0.7.2
 	optdepends = libxdp: Load multiple XDP programs on one network interface
 
 pkgname = mimic-bpf-dkms
 	pkgdesc = eBPF UDP -> TCP obfuscator - DKMS module
 	arch = any
 	depends = dkms
-	provides = mimic-bpf-modules=0.7.1
-	conflicts = mimic-bpf-modules=0.7.1
+	provides = mimic-bpf-modules=0.7.2
+	conflicts = mimic-bpf-modules=0.7.2
