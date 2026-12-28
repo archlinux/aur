@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 
 pkgname=rust-glancer
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Lightweight Rust language server optimized for low memory usage'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ makedepends=('rustup')
 # still gets fat LTO from the dist profile.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('ee847e9044534a2cf665a81bcf127e5fa3306a862c9037c84274cc67e9cfda55dc26f79038f29141417aa339a4606a899b6f723917ee386e0d8203be19c93e02')
+b2sums=('e6d4ee772c84e230bc1aca38562c42c4d739056760a861ae1f429d244bd46f6a10275d5c3933ccb9a8e4d6ff0b6576b6ced6c888077f4658dae167d625e0afbe')
 
 prepare() {
   cd "$pkgname-$pkgver"
