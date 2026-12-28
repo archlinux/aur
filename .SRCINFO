@@ -1,7 +1,7 @@
 pkgbase = maur
 	pkgdesc = Sandboxed Arch Linux multi-forge package orchestrator powered by kline
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tangled.org/kzhrv.tngl.sh/maur
 	arch = x86_64
 	license = Apache-2.0
@@ -17,6 +17,7 @@ pkgbase = maur
 	depends = libffi
 	depends = pacman
 	depends = zstd
+	optdepends = kline: standalone CLI for static plan verification (kline check/verify/diff) and authoring KBUILD.kl recipes
 	optdepends = maur-tangled: decentralized Tangled discovery, provenance, and publishing
 	optdepends = aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review
 	options = !debug

@@ -18,7 +18,7 @@
 meta {
   name          = "maur"
   version       = "0.2.1"
-  release       = 1
+  release       = 2
   kline_version = "0.2.1"
   maintainer    = "s-k <aur at kzhrv most-common gtld>"
   description   = "Sandboxed Arch Linux multi-forge package orchestrator powered by kline"
@@ -42,6 +42,7 @@ meta {
     "ghc-static"
   ]
   optdepends    = [
+    "kline: standalone CLI for static plan verification (kline check/verify/diff) and authoring KBUILD.kl recipes",
     "maur-tangled: decentralized Tangled discovery, provenance, and publishing",
     "aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review"
   ]

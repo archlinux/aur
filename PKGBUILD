@@ -2,7 +2,7 @@
 # Maintainer: s-k <aur at kzhrv most-common gtld>
 pkgname=maur
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Sandboxed Arch Linux multi-forge package orchestrator powered by kline'
 arch=('x86_64')
 url='https://tangled.org/kzhrv.tngl.sh/maur'
@@ -24,6 +24,7 @@ makedepends=(
   'ghc-static'
 )
 optdepends=(
+  'kline: standalone CLI for static plan verification (kline check/verify/diff) and authoring KBUILD.kl recipes'
   'maur-tangled: decentralized Tangled discovery, provenance, and publishing'
   'aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review'
 )
