@@ -1,0 +1,14 @@
+pkgbase = jds-labs-core
+	pkgdesc = EQ tool for JDS amps
+	pkgver = 1.5.1
+	pkgrel = 1
+	url = https://core.jdslabs.com/download-native-app
+	arch = x86_64
+	license = LicenseRef-custom
+	options = !strip
+	source = JDS Labs Core-1.5.1.AppImage::https://jds-core-releases.nyc3.digitaloceanspaces.com/updates/JDS%20Labs%20Core-1.5.1.AppImage
+	source = LICENSE.jds-labs-core
+	sha256sums = 68cae9734b31e674bb7f2fd9f6d4444981ca720e80bbb00d5b0939870cb2d1e6
+	sha256sums = a75d4569aca00f9b8df5696067e3f9fdff49681549dcf56bb646d576db1835c7
+
+pkgname = jds-labs-core
