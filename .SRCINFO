@@ -1,6 +1,6 @@
 pkgbase = nimbus-beacon-node
 	pkgdesc = Nimbus Ethereum consensus client (beacon node)
-	pkgver = 26.12.0
+	pkgver = 26.12.1
 	pkgrel = 1
 	url = https://github.com/status-im/nimbus-eth2
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = nimbus-beacon-node
 	conflicts = nimbus-beacon-node-bin
 	options = !strip
 	options = !buildflags
-	source = nimbus-eth2::git+https://github.com/status-im/nimbus-eth2.git#tag=v26.12.0?submodules
-	sha256sums = 0df3e7f99cc71af06ade17a06f85a63005ec74f768cba3d1b76258dac7d0559e
+	source = nimbus-eth2::git+https://github.com/status-im/nimbus-eth2.git#tag=v26.12.1?submodules
+	sha256sums = e6ef1d985d52c0f9ab8704e2a5e90bdcdde7aa6157d057b3704923fdf508c8dc
 
 pkgname = nimbus-beacon-node
