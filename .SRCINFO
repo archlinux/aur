@@ -1,6 +1,6 @@
 pkgbase = json-repair-bin
 	pkgdesc = Repair malformed JSON from LLMs
-	pkgver = 0.0.21
+	pkgver = 0.0.22
 	pkgrel = 1
 	url = https://github.com/RealAlexandreAI/json-repair
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = json-repair-bin
 	provides = json-repair
 	conflicts = json-repair
 	options = !debug
-	source_x86_64 = json-repair-bin-0.0.21-x86_64.tar.gz::https://github.com/RealAlexandreAI/json-repair/releases/download/v0.0.21/jsonrepair_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = b0ecf7a84ce64021399395b887692c75eaa12e08fc80b2388d6e6a37809928d9
-	source_aarch64 = json-repair-bin-0.0.21-aarch64.tar.gz::https://github.com/RealAlexandreAI/json-repair/releases/download/v0.0.21/jsonrepair_Linux_arm64.tar.gz
-	sha256sums_aarch64 = ac3d78ad12c5eac231eca0302748eeef6191d96d019e0e0701e517c8330edd32
+	source_x86_64 = json-repair-bin-0.0.22-x86_64.tar.gz::https://github.com/RealAlexandreAI/json-repair/releases/download/v0.0.22/jsonrepair_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 688d58b452af7909559aa1ba15361270970ac61b188aa5cc4fedd2616e595501
+	source_aarch64 = json-repair-bin-0.0.22-aarch64.tar.gz::https://github.com/RealAlexandreAI/json-repair/releases/download/v0.0.22/jsonrepair_Linux_arm64.tar.gz
+	sha256sums_aarch64 = c2d492339772d86a19cbf1ffcffd817de9c08c0a1d1b7b67ef8e97a263d651dc
 
 pkgname = json-repair-bin
