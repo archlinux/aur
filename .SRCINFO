@@ -1,6 +1,6 @@
 pkgbase = brave-nightly-bin
 	pkgdesc = Web browser that blocks ads and trackers by default (nightly binary release).
-	pkgver = 1.104.26
+	pkgver = 1.104.30
 	pkgrel = 1
 	url = https://brave.com/download-nightly
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = brave-nightly-bin
 	options = !strip
 	source = brave-nightly-bin.sh
 	sha512sums = 191500db5dd9692d362745e0055f9ac570c7ca2043edcf3e2eb9dcf8039615022f3459c909ed29d89410886481723d2d439086f1938249674ea32654819190c4
-	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.104.26/brave-browser-nightly_1.104.26_amd64.deb
-	sha512sums_x86_64 = 385cc77d790a00988ed33ec8fa1fafc073cefc57e5be4de63c2e4ebde2e54bad669411d866380246e60aa4e728d4a8585078b4f869c80e23bb072b5b28b8f7c9
-	source_aarch64 = https://github.com/brave/brave-browser/releases/download/v1.104.26/brave-browser-nightly_1.104.26_arm64.deb
-	sha512sums_aarch64 = 112ef5d7e49dbd80573effd2d8a5b91323805c0bd15b9a5ce9b9789b90d05850e09d324400638c981253f451431351fd70ef0b9063cc4a1474296787096b32c9
+	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.104.30/brave-browser-nightly_1.104.30_amd64.deb
+	sha512sums_x86_64 = 3e94c6b158efb446bbe5861328f8af4dac3087b21f4a5e44e50608c06bbd4352b1b9a9c931d32b71a96081c44cd64ccc14231198cb24cfb2ceab9632318868d0
+	source_aarch64 = https://github.com/brave/brave-browser/releases/download/v1.104.30/brave-browser-nightly_1.104.30_arm64.deb
+	sha512sums_aarch64 = d88b674368d20fa82e0b705d7066ae21d91f7123c1565c7753744b7a53c9a8978b369152035b65b8117430e2e3c9201b9cf3df2ee93c172c1ec07e858865d7d1
 
 pkgname = brave-nightly-bin
