@@ -1,21 +1,27 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('python-seekpath')
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc="A module to obtain and visualize k-vector coefficients and obtain band paths in the Brillouin zone of crystal structures"
 arch=('any')
-url="https://github.com/giovannipizzi/seekpath"
+url="https://github.com/materialscloud-org/seekpath"
 license=('MIT')
-depends=("python-numpy" "spglib")
+depends=("python-numpy" "python-packaging" "spglib>=1.14.1")
 optdepends=("python-scipy")
 makedepends=(
-    'python-setuptools'
-    'python'
-    "python-flit-core"
+    'python-build'
+    'python-installer'
+    "python-flit-core>=3.4"
+    "python-flit-core<5"
 )
-source=("${url}/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0b83b02c815e87a89fb329f5b75c9cc5dd9bb22b4c98881722ff2ba08bc27b6a')
+source=("seekpath-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('27f000678ba43f3fc5523eb9811d4e0470bb61cab520cc55120c87be3047a9b4')
+
+prepare() {
+  # Allow the flit-core 4 series shipped by Arch.
+  sed -i "s/flit_core >=3.4,<4/flit_core >=3.4,<5/" "$srcdir/seekpath-$pkgver/pyproject.toml"
+}
 
 build() {
   cd "$srcdir"/seekpath-$pkgver/
@@ -26,5 +32,6 @@ build() {
 
 package() {
   cd "$srcdir"/seekpath-$pkgver/
-  PIP_CONFIG_FILE=/dev/null pip install --isolated --root="$pkgdir" --ignore-installed --no-deps dist/*.whl
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
