@@ -1,0 +1,15 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6b431d59..31ec7d8b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -182,10 +182,8 @@ SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+ # setup compiler flags for debug vs release compiles
+ add_option(-Wall)
+ if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+-  add_option(-g3)
+   add_option(-Og)
+ else()
+-  add_option(-O3)
+   add_option(-g)
+   add_definitions(-DNDEBUG)
+   add_option(-fomit-frame-pointer)
