@@ -2,7 +2,7 @@
 # Contributor: sukanka <su975853527@gmail.com>
 
 _pkgname=S4Arrays
-_pkgver=1.14.3
+_pkgver=1.14.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-hdf5array
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b22d4711281527afca091cb350966332')
-b2sums=('4a043c98ecdea2dc7c99ff1bc8601c7ca7db243709b093366e39a2a453e1aa33a9e08b4c6a2869f21729f3af712a201325f568a0aa1cf89b2b4b40c6ae175f16')
+md5sums=('a17362a0daaeeff20a9d3980a745b834')
+b2sums=('a82fbd944c4524ee3cbbce085066a173f5637ea6dd66d4a936cc8be4bab3420ff60ef9f2fd124c39f4984a6943e49c758cdf277374ea5a51c1d22f1409481f50')
 
 build() {
   mkdir build
