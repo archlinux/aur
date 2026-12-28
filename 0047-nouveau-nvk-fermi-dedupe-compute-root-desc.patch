@@ -1,0 +1,84 @@
+# NVK: deduplicate unchanged Fermi compute root descriptor uploads.
+#
+# In nvk_cmd_dispatch_fermi(), nvk_cmd_buffer_upload_data() previously
+# allocated a fresh root_desc_addr on every dispatch even when the root
+# descriptor table bytes were identical.  That missed fermi_cb[0] and
+# forced 0033's two WAIT_FOR_IDLEs (NV90C0 + NV9097) plus
+# INVALIDATE_SHADER_CACHES_NO_WFI(constant) on every dispatch.
+#
+# Cache the last uploaded compute root descriptor snapshot and VA inside
+# nvk_compute_state (cleared automatically by memset in
+# nvk_cmd_invalidate_compute_state(), and cleared explicitly in
+# nvk_CmdDispatchIndirect2KHR() because NV9039 updates cs.group_count
+# on the GPU).  WAIT_REF_COUNT(1) is intentionally retained after
+# END_GRID (removing it alongside root dedup caused un-barriered
+# consecutive dispatches to overlap in bench_compute_dispatch: got 2
+# instead of 256).
+#
+# Measured on GF106 (bench_compute_dispatch 10000, 3 runs, PASS 256/256):
+#   no_barrier:   51,512 -> 156,542..166,301 disp/s (3.16x)
+#   with_barrier: 46,610 -> 123,445..124,650 disp/s (2.66x)
+#
+# Fermi-only code path (cls_compute < KEPLER_COMPUTE_A).
+#
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -259,6 +259,13 @@
+    } fermi_cb[16];
+    struct nvk_fermi_tex_cache_slot fermi_tex[128];
+    struct nvk_fermi_su_cache_slot fermi_su[8];
++   /* Cache of last uploaded Fermi compute root descriptor table so
++    * identical consecutive dispatches reuse the same VA and hit
++    * fermi_cb[0] (avoiding NV90C0/NV9097 WFI re-priming). */
++   uint64_t fermi_last_root_addr;
++   uint32_t fermi_last_root_size;
++   bool fermi_last_root_valid;
++   alignas(16) char fermi_last_root[sizeof(struct nvk_root_descriptor_table)];
+    bool active_compute_invocations_query;
+ };
+ 
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -585,11 +585,27 @@
+ 
+    uint64_t root_desc_addr = 0;
+    if (root_size > 0) {
+-      VkResult result = nvk_cmd_buffer_upload_data(cmd, root, root_size,
+-                                                   min_cbuf_alignment,
+-                                                   &root_desc_addr);
+-      if (result != VK_SUCCESS)
+-         return result;
++      if (cmd->state.cs.fermi_last_root_valid &&
++          root_size == cmd->state.cs.fermi_last_root_size &&
++          root_size <= sizeof(cmd->state.cs.fermi_last_root) &&
++          memcmp(root, cmd->state.cs.fermi_last_root, root_size) == 0) {
++         root_desc_addr = cmd->state.cs.fermi_last_root_addr;
++      } else {
++         VkResult result = nvk_cmd_buffer_upload_data(cmd, root, root_size,
++                                                      min_cbuf_alignment,
++                                                      &root_desc_addr);
++         if (result != VK_SUCCESS)
++            return result;
++
++         if (root_size <= sizeof(cmd->state.cs.fermi_last_root)) {
++            memcpy(cmd->state.cs.fermi_last_root, root, root_size);
++            cmd->state.cs.fermi_last_root_addr = root_desc_addr;
++            cmd->state.cs.fermi_last_root_size = root_size;
++            cmd->state.cs.fermi_last_root_valid = true;
++         } else {
++            cmd->state.cs.fermi_last_root_valid = false;
++         }
++      }
+    }
+ 
+    if (shader != NULL) {
+@@ -859,6 +875,9 @@
+       nvk_cmd_buffer_push_indirect(cmd, dispatch_addr,
+                                    sizeof(VkDispatchIndirectCommand));
+ 
++      /* NV9039 updates cs.group_count in root_desc_addr on the GPU. */
++      cmd->state.cs.fermi_last_root_valid = false;
++
+       if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT)
+          cmd->state.gfx.fermi_cb0_dirty = true;
+ 

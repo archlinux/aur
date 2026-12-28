@@ -1,0 +1,69 @@
+# NVK: restore Fermi draw CB0 across vkCmdExecuteCommands.
+#
+# On Fermi (GF106 / NVC3), NV9097 (subch 0) and NV90C0 (subch 1) share
+# SET_CONSTANT_BUFFER_SELECTOR_{A,B,C}.  Secondary command buffers skip
+# nvk_cmd_restore_fermi_cb0() at begin (only primaries run it), so they
+# start with fermi_cb0_dirty == false and inherit the live selector from
+# the primary command buffer.  If the primary ran compute before executing
+# a secondary, indirect draws with first_instance in the secondary see the
+# stale compute CB0 selector.
+#
+# Restore draw CB0 in nvk_CmdExecuteCommands() on Fermi graphics queues
+# when fermi_cb0_dirty is set, and mark fermi_cb0_dirty = true afterwards
+# because a secondary may itself have dispatched compute.
+#
+# Fixes all 8 failures in
+# dEQP-VK.draw.dynamic_rendering.partial_secondary_cmd_buff.indirect_draw.*data_from_compute.*
+# (22/22 supported pass, 44/44 across all dynamic_rendering indirect_draw
+# data_from_compute tests).
+#
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -425,6 +425,15 @@
+    if (commandBufferCount == 0)
+       return;
+ 
++   /* On Fermi, secondary command buffers start with fermi_cb0_dirty == false
++    * and inherit the live NV9097/NV90C0 shared CB0 selector from the primary.
++    * Restore draw CB0 before replaying secondaries if the primary ran compute. */
++   if (nvk_device_physical(nvk_cmd_buffer_device(cmd))->info.cls_eng3d < KEPLER_A &&
++       (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) &&
++       cmd->state.gfx.fermi_cb0_dirty) {
++      nvk_cmd_restore_fermi_cb0(cmd);
++   }
++
+    nvk_cmd_buffer_flush_push(cmd, false);
+ 
+    for (uint32_t i = 0; i < commandBufferCount; i++) {
+@@ -468,6 +477,10 @@
+     */
+    nvk_cmd_invalidate_graphics_state(cmd);
+    nvk_cmd_invalidate_compute_state(cmd);
++   if (nvk_device_physical(nvk_cmd_buffer_device(cmd))->info.cls_eng3d < KEPLER_A &&
++       (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT)) {
++      cmd->state.gfx.fermi_cb0_dirty = true;
++   }
+ }
+ 
+ enum nvk_barrier {
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -371,6 +371,7 @@
+ 
+ void nvk_cmd_invalidate_graphics_state(struct nvk_cmd_buffer *cmd);
+ void nvk_cmd_invalidate_compute_state(struct nvk_cmd_buffer *cmd);
++void nvk_cmd_restore_fermi_cb0(struct nvk_cmd_buffer *cmd);
+ 
+ void nvk_cmd_bind_shaders(struct vk_command_buffer *vk_cmd,
+                           uint32_t stage_count,
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -749,7 +749,7 @@
+    BITSET_SET(dyn->dirty, MESA_VK_DYNAMIC_RS_DEPTH_CLIP_ENABLE);
+ }
+ 
+-static void
++void
+ nvk_cmd_restore_fermi_cb0(struct nvk_cmd_buffer *cmd)
+ {
+    const struct nvk_device *dev = nvk_cmd_buffer_device(cmd);

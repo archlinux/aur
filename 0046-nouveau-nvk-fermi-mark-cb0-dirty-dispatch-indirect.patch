@@ -1,0 +1,27 @@
+# NVK: mark fermi_cb0_dirty after nvk_CmdDispatchIndirect2KHR.
+#
+# On Fermi (GF106 / NVC3), nvk_CmdDispatchIndirect2KHR() calls
+# nvk_cmd_dispatch_fermi_setup() which switches the shared NV9097/NV90C0
+# constant-buffer selector to the compute root descriptor buffer (size
+# 0x100/0x800), but forgot to set cmd->state.gfx.fermi_cb0_dirty = true.
+#
+# When a 3D meta op (copy_buffer_to_image / blit_image) followed an
+# indirect dispatch on a graphics queue, it skipped
+# nvk_cmd_restore_fermi_cb0() and loaded push constants at c[0][0x700]
+# into the small compute CB0 selector, triggering CCACHE [INTR
+# LDCONST_OOB] and PAGE_NOT_PRESENT READ at 0x0 (channel killed).
+#
+# Fermi-only code path (cls_compute < KEPLER_COMPUTE_A).
+#
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -857,6 +857,9 @@
+       nvk_cmd_buffer_push_indirect(cmd, dispatch_addr,
+                                    sizeof(VkDispatchIndirectCommand));
+ 
++      if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT)
++         cmd->state.gfx.fermi_cb0_dirty = true;
++
+       return;
+    }
+ 

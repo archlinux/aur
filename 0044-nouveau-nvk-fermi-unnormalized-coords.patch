@@ -1,0 +1,388 @@
+# NVK: emulate unnormalizedCoordinates samplers on Fermi (< KEPLER_A).
+#
+# NV9097/NV90C0 TEXSAMP1 has no FLOAT_COORD_NORMALIZATION field, and
+# TEXHEADV2_NORMALIZED_COORDS is hardcoded true in NIL, so samplers created
+# with unnormalizedCoordinates = VK_TRUE sampled in normalized space on
+# Fermi (e.g., (0.5, 0.5) of a 220x220 texture returned (110, 110) instead
+# of (0, 0), and (1.5, 0.5) returned border black).
+#
+# Track unnormalized samplers in a 4096-bit device bitset (atomically set
+# in nvk_CreateSampler / cleared in nvk_DestroySampler), compute a per-stage
+# 32-bit bitmask in nvk_cmd_buffer_emit_bound_tex(), publish it in root
+# descriptor padding (fermi_unnorm_tex_mask[6], zero size change to
+# nvk_root_descriptor_table), and in nvk_nir_lower_descriptors.c normalize
+# 1D/2D coords (and txd gradients) by dividing by textureSize(tex, 0)
+# under a uniform if on the mask bit.  Normalized draws skip txs/frcp;
+# Kepler+ is completely unaffected.
+#
+# Verified on GF106M: test_12_3 (including lin_unnorm_220x220) 0 failures,
+# vk_smoke ALL PASS, zero kernel errors.
+#
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index e4156a6..f87857e 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1510,7 +1510,7 @@ nvk_cmd_buffer_read_sampled_image_desc(const struct nvk_descriptor_state *desc,
+    return img_desc;
+ }
+ 
+-void
++uint32_t
+ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+                               const struct nvk_descriptor_state *desc,
+                               const struct nvk_bound_tex_map *map,
+@@ -1522,8 +1522,10 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+                               uint32_t tic_flush_mthd)
+ {
+    if (map->tex_count == 0)
+-      return;
++      return 0;
+ 
++   const struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++   uint32_t unnorm_mask = 0;
+    bool emitted_tsc = false;
+    bool emitted_tic = false;
+    struct nv_push *p = NULL;
+@@ -1542,6 +1544,11 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+             : nvk_cmd_buffer_read_sampled_image_desc(desc, bt->samp_set,
+                                                      bt->samp_desc_offset);
+          tsc_idx = samp_desc.sampler_index;
++         if (slot < 32 && tsc_idx < 4096 &&
++             (__atomic_load_n(&dev->fermi_unnorm_samplers[BITSET_BITWORD(tsc_idx)],
++                              __ATOMIC_RELAXED) & BITSET_BIT(tsc_idx))) {
++            unnorm_mask |= (1u << slot);
++         }
+       }
+ 
+       uint32_t tsc_val = (tsc_idx << 12) | (slot << 4) | 1;
+@@ -1605,6 +1612,7 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+    }
+    (void)emitted_tsc;
+    (void)emitted_tic;
++   return unnorm_mask;
+ }
+ 
+ static struct nvk_fermi_su_descriptor
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index 8504008..e497898 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -68,8 +68,12 @@ struct nvk_root_descriptor_table {
+ 
+    uint64_t printf_buffer_addr;
+ 
++   /* Per-stage bitmask of Fermi bound texture slots using an
++    * unnormalizedCoordinates sampler (0..4 = gfx stages, 5 = compute). */
++   uint32_t fermi_unnorm_tex_mask[6];
++
+    /* enfore total structure alignment to 0x100 as needed pre pascal */
+-   uint8_t __padding[0x88];
++   uint8_t __padding[0x70];
+ 
+    /*
+     * Arrays with dynamic (shader-provided) indices need to fit in a single
+@@ -487,15 +491,15 @@ VkResult nvk_cmd_flush_cs_qmd(struct nvk_cmd_buffer *cmd,
+ void nvk_cmd_flush_gfx_dynamic_state(struct nvk_cmd_buffer *cmd);
+ void nvk_cmd_flush_gfx_shaders(struct nvk_cmd_buffer *cmd);
+ void nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd);
+-void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+-                                   const struct nvk_descriptor_state *desc,
+-                                   const struct nvk_bound_tex_map *map,
+-                                   struct nvk_fermi_tex_cache_slot *tex_cache,
+-                                   uint8_t subc,
+-                                   uint32_t bind_tsc_mthd,
+-                                   uint32_t bind_tic_mthd,
+-                                   uint32_t tsc_flush_mthd,
+-                                   uint32_t tic_flush_mthd);
++uint32_t nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
++                                       const struct nvk_descriptor_state *desc,
++                                       const struct nvk_bound_tex_map *map,
++                                       struct nvk_fermi_tex_cache_slot *tex_cache,
++                                       uint8_t subc,
++                                       uint32_t bind_tsc_mthd,
++                                       uint32_t bind_tic_mthd,
++                                       uint32_t tsc_flush_mthd,
++                                       uint32_t tic_flush_mthd);
+ 
+ void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
+                                   const struct nvk_descriptor_state *desc,
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index 309881a..86ed172 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -238,12 +238,15 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
+ 
+    if (nvk_cmd_buffer_compute_cls(cmd) < KEPLER_COMPUTE_A &&
+        cmd->state.cs.shader != NULL) {
+-      nvk_cmd_buffer_emit_bound_tex(cmd, desc,
+-                                    &cmd->state.cs.shader->bound_tex_map,
+-                                    cmd->state.cs.fermi_tex,
+-                                    SUBC_NV90C0, 0x0228, 0x022c,
+-                                    0x1330 /* TSC_FLUSH */,
+-                                    0x1334 /* TIC_FLUSH */);
++      uint32_t unnorm_mask =
++         nvk_cmd_buffer_emit_bound_tex(cmd, desc,
++                                       &cmd->state.cs.shader->bound_tex_map,
++                                       cmd->state.cs.fermi_tex,
++                                       SUBC_NV90C0, 0x0228, 0x022c,
++                                       0x1330 /* TSC_FLUSH */,
++                                       0x1334 /* TIC_FLUSH */);
++      nvk_descriptor_state_set_root(cmd, desc, fermi_unnorm_tex_mask[5],
++                                    unnorm_mask);
+       nvk_cmd_buffer_emit_bound_su(cmd, desc,
+                                    &cmd->state.cs.shader->bound_su_map,
+                                    cmd->state.cs.fermi_su,
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index fd07f50..7d07b4a 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4513,13 +4513,18 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
+ 
+       if (shader->bound_tex_map.tex_count > 0) {
+          uint32_t group = nvk_cbuf_binding_for_stage(stage, false);
+-         nvk_cmd_buffer_emit_bound_tex(cmd, desc, &shader->bound_tex_map,
+-                                       cmd->state.gfx.fermi_tex[stage],
+-                                       SUBC_NV9097,
+-                                       0x2400 + 0x20 * group,
+-                                       0x2404 + 0x20 * group,
+-                                       0x1330 /* TSC_FLUSH */,
+-                                       0x1334 /* TIC_FLUSH */);
++         uint32_t unnorm_mask =
++            nvk_cmd_buffer_emit_bound_tex(cmd, desc, &shader->bound_tex_map,
++                                          cmd->state.gfx.fermi_tex[stage],
++                                          SUBC_NV9097,
++                                          0x2400 + 0x20 * group,
++                                          0x2404 + 0x20 * group,
++                                          0x1330 /* TSC_FLUSH */,
++                                          0x1334 /* TIC_FLUSH */);
++         if (stage < 5)
++            nvk_descriptor_state_set_root(cmd, desc,
++                                          fermi_unnorm_tex_mask[stage],
++                                          unnorm_mask);
+       }
+ 
+       if (shader->bound_su_map.su_count > 0)
+diff --git a/src/nouveau/vulkan/nvk_device.h b/src/nouveau/vulkan/nvk_device.h
+index 5bbffb3..45be346 100644
+--- a/src/nouveau/vulkan/nvk_device.h
++++ b/src/nouveau/vulkan/nvk_device.h
+@@ -54,6 +54,9 @@ struct nvk_device {
+    struct nvkmd_mem *zero_page;
+    struct nvk_descriptor_table images;
+    struct nvk_descriptor_table samplers;
++   /* Per-sampler unnormalizedCoordinates flag for Fermi (< KEPLER_A),
++    * whose NV9097_TEXSAMP1 has no FLOAT_COORD_NORMALIZATION field. */
++   BITSET_DECLARE(fermi_unnorm_samplers, 4096);
+    struct nvk_edb_bview_cache edb_bview_cache;
+    struct nvk_heap shader_heap;
+    struct nvk_heap event_heap;
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+index c8f137b..508b253 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -1512,13 +1512,110 @@ try_add_bound_tex(struct nvk_bound_tex_map *map,
+    return true;
+ }
+ 
++/* Fermi (< KEPLER_A) has no per-sampler FLOAT_COORD_NORMALIZATION field,
++ * and TEXHEADV2_NORMALIZED_COORDS is hardcoded true.  When a sampler uses
++ * unnormalizedCoordinates, normalize coords (and txd gradients) in-shader
++ * by dividing by textureSize(tex, 0), gated on a per-stage root bitmask. */
++static void
++maybe_scale_fermi_unnorm_coord(nir_builder *b, nir_tex_instr *tex,
++                               uint32_t slot,
++                               const struct lower_descriptors_ctx *ctx)
++{
++   if (ctx->dev_info->cls_eng3d >= KEPLER_A || slot >= 32 ||
++       !nir_tex_instr_need_sampler(tex))
++      return;
++
++   switch (tex->op) {
++   case nir_texop_tex:
++   case nir_texop_txl:
++   case nir_texop_txb:
++   case nir_texop_txd:
++   case nir_texop_tg4:
++      break;
++   default:
++      return;
++   }
++
++   if (tex->sampler_dim != GLSL_SAMPLER_DIM_1D &&
++       tex->sampler_dim != GLSL_SAMPLER_DIM_2D)
++      return;
++
++   if (tex->is_array)
++      return;
++
++   int coord_idx = nir_tex_instr_src_index(tex, nir_tex_src_coord);
++   if (coord_idx < 0)
++      return;
++
++   const unsigned dim_comps =
++      (tex->sampler_dim == GLSL_SAMPLER_DIM_1D) ? 1 : 2;
++   nir_def *orig_coord = tex->src[coord_idx].src.ssa;
++   if (orig_coord->num_components < dim_comps)
++      return;
++
++   uint32_t mask_idx =
++      (b->shader->info.stage == MESA_SHADER_COMPUTE ||
++       b->shader->info.stage == MESA_SHADER_KERNEL)
++      ? 5 : (uint32_t)b->shader->info.stage;
++   if (mask_idx >= 6)
++      return;
++
++   int ddx_idx = nir_tex_instr_src_index(tex, nir_tex_src_ddx);
++   int ddy_idx = nir_tex_instr_src_index(tex, nir_tex_src_ddy);
++   nir_def *orig_ddx = ddx_idx >= 0 ? tex->src[ddx_idx].src.ssa : NULL;
++   nir_def *orig_ddy = ddy_idx >= 0 ? tex->src[ddy_idx].src.ssa : NULL;
++
++   b->cursor = nir_before_instr(&tex->instr);
++   nir_def *mask =
++      load_root_table(b, 1, 32, fermi_unnorm_tex_mask[mask_idx], ctx);
++   nir_def *is_unnorm = nir_test_mask(b, mask, 1u << slot);
++
++   nir_push_if(b, is_unnorm);
++   nir_tex_instr *txs = nir_tex_instr_create(b->shader, 1);
++   txs->op = nir_texop_txs;
++   txs->sampler_dim = tex->sampler_dim;
++   txs->is_array = false;
++   txs->dest_type = nir_type_int32;
++   txs->texture_index = slot;
++   txs->src[0] = nir_tex_src_for_ssa(nir_tex_src_lod, nir_imm_int(b, 0));
++   nir_def_init(&txs->instr, &txs->def, dim_comps, 32);
++   nir_builder_instr_insert(b, &txs->instr);
++
++   nir_def *inv_size = nir_frcp(b, nir_i2f32(b, &txs->def));
++   nir_def *scaled_coord =
++      nir_fmul(b, nir_trim_vector(b, orig_coord, dim_comps), inv_size);
++   if (orig_coord->num_components > dim_comps) {
++      nir_scalar comps[NIR_MAX_VEC_COMPONENTS];
++      for (unsigned i = 0; i < dim_comps; i++)
++         comps[i] = nir_get_scalar(scaled_coord, i);
++      for (unsigned i = dim_comps; i < orig_coord->num_components; i++)
++         comps[i] = nir_get_scalar(orig_coord, i);
++      scaled_coord = nir_vec_scalars(b, comps, orig_coord->num_components);
++   }
++   nir_def *scaled_ddx = orig_ddx ? nir_fmul(b, orig_ddx, inv_size) : NULL;
++   nir_def *scaled_ddy = orig_ddy ? nir_fmul(b, orig_ddy, inv_size) : NULL;
++   nir_pop_if(b, NULL);
++
++   nir_def *new_coord = nir_if_phi(b, scaled_coord, orig_coord);
++   nir_src_rewrite(&tex->src[coord_idx].src, new_coord);
++   if (orig_ddx)
++      nir_src_rewrite(&tex->src[ddx_idx].src,
++                      nir_if_phi(b, scaled_ddx, orig_ddx));
++   if (orig_ddy)
++      nir_src_rewrite(&tex->src[ddy_idx].src,
++                      nir_if_phi(b, scaled_ddy, orig_ddy));
++   b->cursor = nir_after_instr(&tex->instr);
++}
++
+ static void
+ emit_fermi_tex_waterfall(nir_builder *b, nir_tex_instr *tex, nir_def *idx,
+-                         const uint32_t *slots, uint32_t count)
++                         const uint32_t *slots, uint32_t count,
++                         const struct lower_descriptors_ctx *ctx)
+ {
+    assert(count >= 1);
+    if (count == 1) {
+       tex->texture_index = slots[0];
++      maybe_scale_fermi_unnorm_coord(b, tex, slots[0], ctx);
+       return;
+    }
+ 
+@@ -1529,6 +1626,7 @@ emit_fermi_tex_waterfall(nir_builder *b, nir_tex_instr *tex, nir_def *idx,
+          nir_instr_as_tex(nir_instr_clone(b->shader, &tex->instr));
+       clone->texture_index = slots[i];
+       nir_builder_instr_insert(b, &clone->instr);
++      maybe_scale_fermi_unnorm_coord(b, clone, slots[i], ctx);
+       results[i] = &clone->def;
+       nir_push_else(b, NULL);
+    }
+@@ -1537,6 +1635,7 @@ emit_fermi_tex_waterfall(nir_builder *b, nir_tex_instr *tex, nir_def *idx,
+       nir_instr_as_tex(nir_instr_clone(b->shader, &tex->instr));
+    last->texture_index = slots[count - 1];
+    nir_builder_instr_insert(b, &last->instr);
++   maybe_scale_fermi_unnorm_coord(b, last, slots[count - 1], ctx);
+    nir_def *res = &last->def;
+ 
+    for (int i = (int)count - 2; i >= 0; i--) {
+@@ -1627,6 +1726,7 @@ lower_tex(nir_builder *b, nir_tex_instr *tex,
+          uint32_t slot;
+          if (try_add_bound_tex(ctx->bound_tex_map, &entry, &slot)) {
+             tex->texture_index = slot;
++            maybe_scale_fermi_unnorm_coord(b, tex, slot, ctx);
+             return true;
+          }
+       } else if ((!tex_const && (same_samp || !need_samp || samp_const ||
+@@ -1674,7 +1774,7 @@ lower_tex(nir_builder *b, nir_tex_instr *tex,
+             }
+ 
+             if (ok) {
+-               emit_fermi_tex_waterfall(b, tex, dyn_idx, slots, count);
++               emit_fermi_tex_waterfall(b, tex, dyn_idx, slots, count, ctx);
+                return true;
+             }
+          }
+@@ -2009,7 +2109,7 @@ nvk_nir_lower_descriptors(nir_shader *nir,
+ 
+    bool pass_lower_descriptors =
+       nir_shader_instructions_pass(nir, try_lower_descriptors_instr,
+-                                   nir_metadata_control_flow,
++                                   nir_metadata_none,
+                                    (void *)&ctx);
+    bool pass_lower_ssbo =
+       nir_shader_instructions_pass(nir, lower_ssbo_descriptor_instr,
+diff --git a/src/nouveau/vulkan/nvk_sampler.c b/src/nouveau/vulkan/nvk_sampler.c
+index 3b0cd98..7d61701 100644
+--- a/src/nouveau/vulkan/nvk_sampler.c
++++ b/src/nouveau/vulkan/nvk_sampler.c
+@@ -355,6 +355,15 @@ nvk_CreateSampler(VkDevice device,
+          }
+ 
+          sampler->planes[0].desc_index = desc_index;
++         if (pdev->info.cls_eng3d < KEPLER_A && desc_index < 4096) {
++            BITSET_WORD mask = BITSET_BIT(desc_index);
++            if (state.unnormalized_coordinates)
++               __atomic_fetch_or(&dev->fermi_unnorm_samplers[BITSET_BITWORD(desc_index)],
++                                 mask, __ATOMIC_RELAXED);
++            else
++               __atomic_fetch_and(&dev->fermi_unnorm_samplers[BITSET_BITWORD(desc_index)],
++                                  ~mask, __ATOMIC_RELAXED);
++         }
+       }
+    }
+ 
+@@ -401,6 +410,15 @@ nvk_CreateSampler(VkDevice device,
+             }
+ 
+             sampler->planes[1].desc_index = desc_index;
++            if (pdev->info.cls_eng3d < KEPLER_A && desc_index < 4096) {
++               BITSET_WORD mask = BITSET_BIT(desc_index);
++               if (chroma_state.unnormalized_coordinates)
++                  __atomic_fetch_or(&dev->fermi_unnorm_samplers[BITSET_BITWORD(desc_index)],
++                                    mask, __ATOMIC_RELAXED);
++               else
++                  __atomic_fetch_and(&dev->fermi_unnorm_samplers[BITSET_BITWORD(desc_index)],
++                                     ~mask, __ATOMIC_RELAXED);
++            }
+          }
+       }
+    }
+@@ -423,8 +441,13 @@ nvk_DestroySampler(VkDevice device,
+ 
+    if (dev->nvkmd) {
+       for (uint8_t plane = 0; plane < sampler->plane_count; plane++) {
+-         nvk_descriptor_table_remove(dev, &dev->samplers,
+-                                     sampler->planes[plane].desc_index);
++         uint32_t desc_index = sampler->planes[plane].desc_index;
++         if (nvk_device_physical(dev)->info.cls_eng3d < KEPLER_A &&
++             desc_index < 4096) {
++            __atomic_fetch_and(&dev->fermi_unnorm_samplers[BITSET_BITWORD(desc_index)],
++                               ~BITSET_BIT(desc_index), __ATOMIC_RELAXED);
++         }
++         nvk_descriptor_table_remove(dev, &dev->samplers, desc_index);
+       }
+ 
+    }

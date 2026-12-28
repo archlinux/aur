@@ -1,0 +1,184 @@
+# NVK/NAK: raise Fermi active texture/sampler limits, cap BIND_TSC slots,
+# and encode the TSC slot in SM20 texture instructions.
+#
+# Found during TODO §12.3 investigation on GF106M (NVC3 / SM21):
+#
+# 1. NVK never programmed NV9097_SET_BINDING_CONTROL_TEXTURE(0..4)
+#    (0x2200 + 0x10*i) or NV90C0_SET_BINDING_CONTROL_TEXTURE (0x0210).
+#    At the hardware reset default (MAX_ACTIVE_HEADERS__4), every texture
+#    slot >= 4 silently returned (0, 0, 0, 0) on both 3D (NV9097) and
+#    compute (NV90C0), linear and optimal.  Program __32 headers / __16
+#    samplers (0x54, matching Gallium nvc0_screen.c and NVK_MAX_BOUND_TEX).
+#
+# 2. NV9097/NV90C0 hardware only accepts sampler slots 0..15; binding
+#    slot >= 16 triggers DATA_ERROR 0x04 [INVALID_VALUE] on method 0x0228.
+#    Skip BIND_TSC for slot >= 16 in nvk_cmd_buffer_emit_bound_tex() and
+#    report max*Samplers = 16 on cls_eng3d < KEPLER_A.
+#
+# 3. SM20 OpTex/OpTld4/OpTmml/OpTxd/OpTxq left bits 40..45 (TSC slot s)
+#    at 0 when encoding TexRef::Bound(idx), forcing every texture on Fermi
+#    to sample with sampler slot 0 instead of its own bound sampler
+#    (matching nv50_ir_emit_nvc0.cpp:1366,1418).  Encode idx in bits 40..45
+#    for sm < 30 && idx < 16.
+#
+# Verified on GF106M: multi-texture compute/fragment (slots 0..15) went
+# from 4/16 OK to 16/16 OK (64/64 array/sep/linear/optimal/lod), multi32
+# passes with zero DATA_ERRORs, and distinct-sampler compute test passes
+# (NEAREST/CLAMP vs LINEAR/REPEAT).
+#
+diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
+index fc641d0..c2339e2 100644
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -1714,6 +1714,9 @@ impl SM20Op for OpTex {
+         match self.tex {
+             TexRef::Bound(idx) => {
+                 e.set_field(32..40, idx);
++                if e.sm.sm() < 30 && idx < 16 {
++                    e.set_field(40..45, idx);
++                }
+                 e.set_bit(50, false); // .b
+             }
+             TexRef::CBuf { .. } => {
+@@ -1799,6 +1802,9 @@ impl SM20Op for OpTld4 {
+         match self.tex {
+             TexRef::Bound(idx) => {
+                 e.set_field(32..40, idx);
++                if e.sm.sm() < 30 && idx < 16 {
++                    e.set_field(40..45, idx);
++                }
+                 e.set_bit(50, false); // .b
+             }
+             TexRef::CBuf { .. } => {
+@@ -1845,6 +1851,9 @@ impl SM20Op for OpTmml {
+         match self.tex {
+             TexRef::Bound(idx) => {
+                 e.set_field(32..40, idx);
++                if e.sm.sm() < 30 && idx < 16 {
++                    e.set_field(40..45, idx);
++                }
+                 e.set_bit(50, false); // .b
+             }
+             TexRef::CBuf { .. } => {
+@@ -1880,6 +1889,9 @@ impl SM20Op for OpTxd {
+         match self.tex {
+             TexRef::Bound(idx) => {
+                 e.set_field(32..40, idx);
++                if e.sm.sm() < 30 && idx < 16 {
++                    e.set_field(40..45, idx);
++                }
+                 e.set_bit(50, false); // .b
+             }
+             TexRef::CBuf { .. } => {
+@@ -1915,6 +1927,9 @@ impl SM20Op for OpTxq {
+         match self.tex {
+             TexRef::Bound(idx) => {
+                 e.set_field(32..40, idx);
++                if e.sm.sm() < 30 && idx < 16 {
++                    e.set_field(40..45, idx);
++                }
+                 e.set_bit(50, false); // .b
+             }
+             TexRef::CBuf { .. } => {
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 8b4d7f6..e4156a6 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1547,14 +1547,17 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+       uint32_t tsc_val = (tsc_idx << 12) | (slot << 4) | 1;
+       uint32_t tic_val = (tic_idx << 9) | (slot << 1) | 1;
+ 
+-      bool emit_tsc = true;
++      /* Fermi NV9097/NV90C0 only accept sampler slots 0..15; binding
++       * slot >= 16 triggers DATA_ERROR [INVALID_VALUE]. */
++      bool emit_tsc = (slot < 16);
+       bool emit_tic = true;
+       if (tex_cache != NULL && slot < 128) {
+          if (tex_cache[slot].valid) {
+-            emit_tsc = (tex_cache[slot].tsc != tsc_val);
++            emit_tsc = emit_tsc && (tex_cache[slot].tsc != tsc_val);
+             emit_tic = (tex_cache[slot].tic != tic_val);
+          }
+-         tex_cache[slot].tsc = tsc_val;
++         if (slot < 16)
++            tex_cache[slot].tsc = tsc_val;
+          tex_cache[slot].tic = tic_val;
+          tex_cache[slot].valid = true;
+       }
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index 71674f2..309881a 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -152,6 +152,12 @@ nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
+ 
+       P_MTHD(p, NV90C0, SET_SHADER_SHARED_MEMORY_SIZE);
+       P_NV90C0_SET_SHADER_SHARED_MEMORY_SIZE(p, 0);
++
++      P_MTHD(p, NV90C0, SET_BINDING_CONTROL_TEXTURE);
++      P_NV90C0_SET_BINDING_CONTROL_TEXTURE(p, {
++         .max_active_samplers = MAX_ACTIVE_SAMPLERS__16,
++         .max_active_headers = MAX_ACTIVE_HEADERS__32,
++      });
+    }
+ 
+    return VK_SUCCESS;
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index fd69061..fd07f50 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -620,6 +620,15 @@ nvk_push_draw_state_init(struct nvk_queue *queue, struct nv_push *p)
+    P_IMMD(p, NV9097, SET_POINT_CENTER_MODE, V_OGL);
+    P_IMMD(p, NV9097, SET_EDGE_FLAG, V_TRUE);
+    P_IMMD(p, NV9097, SET_SAMPLER_BINDING, V_INDEPENDENTLY);
++   if (pdev->info.cls_eng3d < KEPLER_A) {
++      for (unsigned i = 0; i < 5; i++) {
++         P_MTHD(p, NV9097, SET_BINDING_CONTROL_TEXTURE(i));
++         P_NV9097_SET_BINDING_CONTROL_TEXTURE(p, i, {
++            .max_active_samplers = MAX_ACTIVE_SAMPLERS__16,
++            .max_active_headers = MAX_ACTIVE_HEADERS__32,
++         });
++      }
++   }
+    P_IMMD(p, NV9097, SET_PRIMITIVE_TOPOLOGY_CONTROL, OVERRIDE_USE_SEPARATE_TOPOLOGY_STATE);
+ 
+    uint64_t zero_addr = dev->zero_page->va->addr;
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+index f0062e1..5b97dbe 100644
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -897,7 +897,7 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+       .sparseAddressSpaceSize = NVK_SPARSE_ADDR_SPACE_SIZE,
+       .maxBoundDescriptorSets = NVK_MAX_SETS,
+       .maxPerStageDescriptorSamplers =
+-         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++         info->cls_eng3d < KEPLER_A ? 16 : NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorStorageBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorSampledImages =
+@@ -908,7 +908,7 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+          info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageResources = UINT32_MAX,
+       .maxDescriptorSetSamplers =
+-         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++         info->cls_eng3d < KEPLER_A ? 16 : NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUniformBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+       .maxDescriptorSetStorageBuffers = NVK_MAX_DESCRIPTORS,
+@@ -1073,7 +1073,7 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+       .robustBufferAccessUpdateAfterBind = true,
+       .quadDivergentImplicitLod = info->cls_eng3d >= TURING_A,
+       .maxPerStageDescriptorUpdateAfterBindSamplers =
+-         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++         info->cls_eng3d < KEPLER_A ? 16 : NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUpdateAfterBindUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUpdateAfterBindStorageBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUpdateAfterBindSampledImages =
+@@ -1084,7 +1084,7 @@ nvk_get_device_properties(const struct nvk_instance *instance,
+          info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageUpdateAfterBindResources = UINT32_MAX,
+       .maxDescriptorSetUpdateAfterBindSamplers =
+-         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++         info->cls_eng3d < KEPLER_A ? 16 : NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUpdateAfterBindUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUpdateAfterBindUniformBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+       .maxDescriptorSetUpdateAfterBindStorageBuffers = NVK_MAX_DESCRIPTORS,
