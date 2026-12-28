@@ -1,19 +1,19 @@
 # Maintainer: Hunter <leij49456@gmail.com>
 
 pkgname=occam-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Dependency-aware minimizer for multi-statement SQL'
 arch=('x86_64')
 url='https://github.com/lei-jia-xing/occam'
 license=('MIT')
 depends=('glibc' 'gmp')
-optdepends=('duckdb: native DuckDB result oracle')
+optdepends=('duckdb: native DuckDB result oracle' 'sqlite: native SQLite result oracle')
 provides=('occam')
 conflicts=('occam')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/occam-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('e89cf75fb94add5a5894442f98d0a3260c35f6bbaa0ac2e0dc17b0e2f68eaaa5')
+sha256sums_x86_64=('eae7c1dc2a18ab6d890ad4f10ef74d464e4e863cd796686de8288a63ff1fddaf')
 
 build() {
   local shell

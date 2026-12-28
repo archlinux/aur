@@ -1,6 +1,6 @@
 pkgbase = occam-bin
 	pkgdesc = Dependency-aware minimizer for multi-statement SQL
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/lei-jia-xing/occam
 	arch = x86_64
@@ -8,11 +8,12 @@ pkgbase = occam-bin
 	depends = glibc
 	depends = gmp
 	optdepends = duckdb: native DuckDB result oracle
+	optdepends = sqlite: native SQLite result oracle
 	provides = occam
 	conflicts = occam
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/lei-jia-xing/occam/releases/download/v0.4.0/occam-v0.4.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e89cf75fb94add5a5894442f98d0a3260c35f6bbaa0ac2e0dc17b0e2f68eaaa5
+	source_x86_64 = https://github.com/lei-jia-xing/occam/releases/download/v0.5.0/occam-v0.5.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = eae7c1dc2a18ab6d890ad4f10ef74d464e4e863cd796686de8288a63ff1fddaf
 
 pkgname = occam-bin
