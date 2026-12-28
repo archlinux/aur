@@ -10,10 +10,10 @@ This reverts commit 41638606054a09867fe3f9a2b5523aa4678cbfa5.
  1 file changed, 8 insertions(+), 17 deletions(-)
 
 diff --git a/wpa_supplicant/events.c b/wpa_supplicant/events.c
-index 4f85da193608..919a0732b813 100644
+index a4de0a0cb7d3..25563094b892 100644
 --- a/wpa_supplicant/events.c
 +++ b/wpa_supplicant/events.c
-@@ -4925,23 +4925,14 @@ static int wpa_supplicant_event_assoc(struct wpa_supplicant *wpa_s,
+@@ -4909,23 +4909,14 @@ static int wpa_supplicant_event_assoc(struct wpa_supplicant *wpa_s,
  		    wpa_key_mgmt_wpa_psk(wpa_s->key_mgmt)) ||
  		   ((wpa_s->drv_flags2 & WPA_DRIVER_FLAGS2_OWE_OFFLOAD_STA) &&
  		    wpa_s->key_mgmt == WPA_KEY_MGMT_OWE)) {

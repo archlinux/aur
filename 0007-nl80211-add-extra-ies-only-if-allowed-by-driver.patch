@@ -30,7 +30,7 @@ Origin: http://lists.infradead.org/pipermail/hostap/2022-January/040185.html
  3 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/src/drivers/driver.h b/src/drivers/driver.h
-index ea5e28be0b74..5134cbd276c5 100644
+index 21b99f84de9d..a16bb5fe6cf9 100644
 --- a/src/drivers/driver.h
 +++ b/src/drivers/driver.h
 @@ -2601,6 +2601,9 @@ struct wpa_driver_capa {
@@ -44,7 +44,7 @@ index ea5e28be0b74..5134cbd276c5 100644
  	int sched_scan_supported;
  
 diff --git a/src/drivers/driver_nl80211_capa.c b/src/drivers/driver_nl80211_capa.c
-index 245f643e2c72..43ce198340ee 100644
+index 6858d427f9cc..0a8178d2695d 100644
 --- a/src/drivers/driver_nl80211_capa.c
 +++ b/src/drivers/driver_nl80211_capa.c
 @@ -1370,6 +1370,10 @@ static int wiphy_info_handler(struct nl_msg *msg, void *arg)
