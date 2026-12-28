@@ -2,8 +2,8 @@
 
 pkgname=yewtube-git
 _pkgname=yewtube
-pkgver=2.12.1.r1.g81f7a65
-pkgrel=1
+pkgver=2.13.1.r0.g3598958
+pkgrel=1.1
 pkgdesc="Terminal based YouTube player and downloader. No Youtube API key required."
 url='https://github.com/mps-youtube/yewtube'
 arch=('any')
@@ -12,7 +12,6 @@ depends=(
     python
     python-brotli
     python-httpx
-    python-pafy
     python-pip
     python-pycryptodomex
     python-pylast
@@ -22,14 +21,13 @@ depends=(
     python-setuptools
     python-websockets
     youtube-search-python-git
-    panda3d-git
+    yt-dlp
 )
 makedepends=(
     git
     python-build
     python-installer
     python-wheel
-    panda3d-git
 )
 optdepends=(
     'mpv: Alternative to mplayer for playback'
