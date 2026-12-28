@@ -3,7 +3,7 @@
 pkgname=yewtube-git
 _pkgname=yewtube
 pkgver=2.13.1.r0.g3598958
-pkgrel=1.1
+pkgrel=2
 pkgdesc="Terminal based YouTube player and downloader. No Youtube API key required."
 url='https://github.com/mps-youtube/yewtube'
 arch=('any')
