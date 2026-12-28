@@ -1,6 +1,6 @@
 pkgbase = loki-vl-proxy-bin
 	pkgdesc = Loki-compatible API proxy for VictoriaLogs
-	pkgver = 2.499.1
+	pkgver = 2.500.0
 	pkgrel = 1
 	url = https://github.com/reliablyobserve/loki-vl-proxy
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = loki-vl-proxy-bin
 	provides = loki-vl-proxy
 	conflicts = loki-vl-proxy
 	options = !debug
-	source = loki-vl-proxy-bin-2.499.1-LICENSE::https://raw.githubusercontent.com/reliablyobserve/loki-vl-proxy/v2.499.1/LICENSE
+	source = loki-vl-proxy-bin-2.500.0-LICENSE::https://raw.githubusercontent.com/reliablyobserve/loki-vl-proxy/v2.500.0/LICENSE
 	sha256sums = 3d5c69d1a5e5ac0a98438bf911525865b6b750e83d5af2e45503e392dad8cdc5
-	source_x86_64 = loki-vl-proxy-bin-2.499.1-x86_64::https://github.com/reliablyobserve/loki-vl-proxy/releases/download/v2.499.1/loki-vl-proxy-linux-amd64
-	sha256sums_x86_64 = 71f1b5fd2fe391242fd8846e1df9cddf56e35bcd8baea175e54069d789db040d
-	source_aarch64 = loki-vl-proxy-bin-2.499.1-aarch64::https://github.com/reliablyobserve/loki-vl-proxy/releases/download/v2.499.1/loki-vl-proxy-linux-arm64
-	sha256sums_aarch64 = c86afd4d8f10f5c83112f6fe6d444c15fa065d78de6c5a623df91984a39b6b10
+	source_x86_64 = loki-vl-proxy-bin-2.500.0-x86_64::https://github.com/reliablyobserve/loki-vl-proxy/releases/download/v2.500.0/loki-vl-proxy-linux-amd64
+	sha256sums_x86_64 = 92e326dd1a3048cee5a5f7a98781d01e9f3fd0f905ee44d170e33c457081d355
+	source_aarch64 = loki-vl-proxy-bin-2.500.0-aarch64::https://github.com/reliablyobserve/loki-vl-proxy/releases/download/v2.500.0/loki-vl-proxy-linux-arm64
+	sha256sums_aarch64 = 42564e8c37e0fa80a6170a19044f95ad3a276a726aa4d683e90305b0d2d353a4
 
 pkgname = loki-vl-proxy-bin
