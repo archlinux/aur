@@ -1,6 +1,6 @@
 # Maintainer: Ilyas Khallouki <khalloukielias@gmail.com>
 pkgname=hypruse
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc="Computer use for Hyprland: semantic desktop state over IPC plus vision and native Wayland input, in one MCP server"
 arch=('any')
@@ -11,7 +11,7 @@ optdepends=('wl-clipboard: opt-in clipboard tool (HYPRUSE_CLIPBOARD=1)'
             'imagemagick: numbered Set-of-Marks captures (marks tool)')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('dab3267de1caa07b6933b1d6b386df4e6834e00b6e0ac5751c70b72f31f07002')
+sha256sums=('7b850fbdf7c88767b1821f2dd1c44c8602bd35e2ec2d68ea77a2f2e4ec92cb07')
 
 build() {
   cd "$pkgname-$pkgver"
