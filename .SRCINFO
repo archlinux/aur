@@ -1,0 +1,24 @@
+pkgbase = tempest-selinux-utils
+	pkgdesc = TEMPEST SELinux boolean, login and runtime labeling utilities
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/ItzELECTR0/tempest-selinux
+	arch = x86_64
+	license = GPL-2.0-only
+	checkdepends = desktop-file-utils
+	makedepends = zig>=0.16
+	depends = libselinux
+	depends = libsemanage
+	depends = json-c
+	depends = policycoreutils
+	depends = selinux-python
+	depends = systemd
+	depends = procps-ng
+	depends = glibc
+	optdepends = sudo: terminal elevation
+	optdepends = opendoas: preferred terminal elevation
+	optdepends = tempest-selinux-policy: runtime labels and TEMPEST login profiles
+	source = https://github.com/ItzELECTR0/tempest-selinux/releases/download/v0.0.1/tempest-selinux-utils-0.0.1.tar.xz
+	sha256sums = 4169873a8fc91146124fd3acb4c8d81396afc810195dbe1c30c967f4d602ce34
+
+pkgname = tempest-selinux-utils
