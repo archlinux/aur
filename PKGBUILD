@@ -1,6 +1,6 @@
 # Maintainer: Valentin Lukyanets <valikluks95@gmail.com>
 pkgname=sppy
-pkgver=0.9.0
+pkgver=0.9.4
 pkgrel=1
 pkgdesc="Watch videos in sync with friends: a Syncplay alternative (mpv or VLC)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
   'sppy.desktop')
-sha256sums=('fa566efe905fc93e2fdbedc788285ca2649a278db45ba8f39b02abec3af30bb2'
+sha256sums=('be0d0c4526e181f1aaac41e56afc3ca5e1faacf85d687d8f3e617a00c16eb7d4'
             '2f47059f4e4b3ffd331f13adcaadf07a0b1eeab53c488d2e964e12154c252326')
 
 prepare() {
