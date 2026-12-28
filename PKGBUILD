@@ -6,11 +6,11 @@ pkgname=diffslicer-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r132.g07a9f2e
+pkgver=r133.g4c88d44
 pkgrel=1
 pkgdesc="Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
-url="https://github.com/s3rius/diffslicer"
+url="https://github.com/diffslicer/diffslicer"
 license=('MIT')
 # This package and the -bin one install the same files (binary, desktop
 # entry, icons) and cannot coexist.

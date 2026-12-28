@@ -1,8 +1,8 @@
 pkgbase = diffslicer-desktop-git
 	pkgdesc = Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories
-	pkgver = r132.g07a9f2e
+	pkgver = r133.g4c88d44
 	pkgrel = 1
-	url = https://github.com/s3rius/diffslicer
+	url = https://github.com/diffslicer/diffslicer
 	arch = x86_64
 	license = MIT
 	makedepends = bzip2
@@ -23,7 +23,7 @@ pkgbase = diffslicer-desktop-git
 	optdepends = mesa: OpenGL fallback driver for wgpu rendering
 	conflicts = diffslicer-desktop-bin
 	options = !lto
-	source = diffslicer-desktop-git::git+https://github.com/s3rius/diffslicer.git
+	source = diffslicer-desktop-git::git+https://github.com/diffslicer/diffslicer.git
 	sha256sums = SKIP
 
 pkgname = diffslicer-desktop-git
