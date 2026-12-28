@@ -2,15 +2,14 @@
 
 pkgname=libfprint-ft9201
 pkgver=1.94.4_20250219
-pkgrel=1
+pkgrel=2
 pkgdesc="Proprietary driver for FocalTech FT9201, FT9349 and HOLTEK fingerprint readers"
 arch=('x86_64')
 url="https://github.com/ryenyuku/libfprint-ft9201"
 license=('unknown')
 groups=('fprint')
-depends=('gcc-libs' 'glib2' 'glibc' 'libgudev' 'libgusb' 'openssl' 'pixman' 'nss')
+depends=('libgcc' 'glib2' 'glibc' 'libgudev' 'libgusb' 'openssl' 'pixman')
 makedepends=('tar' 'patchelf')
-optdepends=('fprintd: D-Bus service to access fingerprint readers')
 provides=('libfprint-2.so' 'libfprint=1.94.4')
 conflicts=('libfprint')
 source=("https://github.com/ryenyuku/libfprint-ft9201/releases/download/1.94.4_20250219/libfprint-2-2_1.94.4+tod1-0ubuntu1.22.04.2_amd64_20250219.deb"
