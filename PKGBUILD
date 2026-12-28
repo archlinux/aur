@@ -4,7 +4,7 @@ pkgname="${_appname// /-}-bin"
 _pkgname=YouTube-Music-for-Desktop
 _shortname=ytmdesktop2
 _debname="net.venipa.${_shortname%2}"
-pkgver=1.12.2
+pkgver=1.12.3
 _electronversion=43
 pkgrel=1
 pkgdesc="Beautiful Youtube Music desktop app with customizations for users and developers."
@@ -29,10 +29,10 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-arm64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.AppImage")
 sha256sums=('33c4de6d76721945c9346b3b1024fe56f2fbb6bebbb0e761656232520a6defa6'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('cc015c07b8cc9739e16109409a0ef056996b14afe32be8368e47f4a1a740c1f2')
-sha256sums_x86_64=('43667197226ab6f9387133b9b78695b4ee3719647be55345590255e96f0bf7bd')
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums_aarch64=('9de63d98e8a899344fc48e45c25969e0c8099ac36a10c268b497c1d5a297f23a')
+sha256sums_x86_64=('fb0adc46329b8e92756af51394b2b5638e138c6a4239b56edd841f3a5f5809c9')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
