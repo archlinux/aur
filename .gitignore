@@ -1,5 +1,9 @@
-*.pkg.tar.xz
-*.pkg.tar.zst
-*.deb
-pkg/
-src/
+# Ignore everything by default.
+*
+
+# Files intentionally tracked in the AUR repository.
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!epson-printer-utility.install
+!epson-printer-utility.desktop
