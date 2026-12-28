@@ -1,4 +1,4 @@
-7Z=pkg/7zip-natspec/usr/bin/7z
+7Z=pkg/7zip-natspec/usr/lib/7zip/7z
 PKGVER=$(shell awk -F'= ' '/pkgver/{print $$2}' <pkg/7zip-natspec/.PKGINFO)
 
 .PHONY: all clean test check
@@ -14,8 +14,8 @@ clean:
 	rm -rf src pkg *.pkg.tar.*
 
 test: $(7Z)
-	$(7Z) l test_SHIFT_JIS.zip | grep -qe '解凍すると文字化けするかも.txt'
-	$(7Z) l test_UTF8.zip | grep -qe 'UTF-8固有文字列_( ◕‿‿◕ ).txt'
+	LC_ALL=ja_JP.UTF-8 $(7Z) l test_SHIFT_JIS.zip | grep -qe '解凍すると文字化けするかも.txt'
+	LC_ALL=ja_JP.UTF-8 $(7Z) l test_UTF8.zip | grep -qe 'UTF-8固有文字列_( ◕‿‿◕ ).txt'
 
 check:
 	namcap PKGBUILD
