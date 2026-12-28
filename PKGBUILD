@@ -1,5 +1,5 @@
 # Maintainer: kobe-koto <k [at] koto [dot] cc>
-_versioncode=56
+_versioncode=57
 _pkgname=fluent-lyrics
 pkgname=${_pkgname}-bin
 pkgver="0.0.$_versioncode"
@@ -31,8 +31,8 @@ source_aarch64=(
 sha256sums=('29a9f40ec748ba132cd776862f99f84442f8018e1d4b6996691ee9ddf7ad917d'
             '22bda8e153e0a8b97c2657a1fb49c9d0907b93e0b83e2a15664019d14ae97f3e'
             '8e331b6e8925e78030fdc86417e7f8fbf987a30261d1cf09432e5baaff027282')
-sha256sums_x86_64=('9cc0f70f7f76ad0fda95443eecf2033f3978d7e473e223dd4575bdc3d2461b24')
-sha256sums_aarch64=('6f3cbfab080ba286d71efab05ef0010320e50a564ae54092b3f905ad4efdd5d3')
+sha256sums_x86_64=('25f7a755d27d5148a46082e76c4bf3e2d823601816fd8354c4d862187575f90e')
+sha256sums_aarch64=('73bf901dabd03c8bc0abd610d56791652ed9d9b261e11725992e1e35bf117a4e')
 
 package() {
   install -d "$pkgdir/usr/lib/fluent-lyrics"
