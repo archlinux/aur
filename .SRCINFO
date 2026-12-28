@@ -1,6 +1,6 @@
 pkgbase = vkpost
 	pkgdesc = A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/KowabungaOfficial/vkPost
 	install = vkpost.install
@@ -23,7 +23,7 @@ pkgbase = vkpost
 	optdepends = curl: downloading shaders with vkpost shaders install
 	optdepends = librashader: RetroArch shader presets (.slangp)
 	backup = etc/vkPost.conf
-	source = vkPost-1.1.0.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.1.0.tar.gz
-	b2sums = 3ccaeaa4e46c8dd8f5293fa55549b65c6ea4f6bdb128aa07ebfb1ce9dd1b4b94d40b6a4d9f87057c88550c2190e6bbdf1c0e94c24f66fd34770880db3ec47124
+	source = vkPost-1.2.0.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.2.0.tar.gz
+	b2sums = b74ba0906fb4b829385320f1a670f2828d055e459568d08e6179a0a2106421eb66dde23f61de46b7802994dd5957aaca193745ed8138dd497b165cd285f06926
 
 pkgname = vkpost
