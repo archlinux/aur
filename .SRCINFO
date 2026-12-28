@@ -1,6 +1,6 @@
 pkgbase = viewrs-bin
 	pkgdesc = Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI
-	pkgver = 0.2.36
+	pkgver = 0.2.37
 	pkgrel = 1
 	url = https://github.com/pandaJS404/ViewRS
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = viewrs-bin
 	conflicts = viewrs
 	options = !strip
 	options = !debug
-	source = https://github.com/pandaJS404/ViewRS/releases/download/v0.2.36/ViewRS-v0.2.36-linux-x64.deb
-	sha256sums = 68fa0a5123e08f3944ee3be1d6bb75cdd3eb0105eba90cc24f58f267ba2a42fb
+	source = https://github.com/pandaJS404/ViewRS/releases/download/v0.2.37/ViewRS-v0.2.37-linux-x64.deb
+	sha256sums = b86158fc178b9711b1ead8ad86e9b6f0052c4fe0dcf790bb41777f15ecd11d08
 
 pkgname = viewrs-bin
