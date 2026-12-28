@@ -6,7 +6,7 @@ pkgname="$_name"
 _version=3.17.3
 _build=1
 pkgver="${_version}.${_build}"
-pkgrel=2
+pkgrel=3
 pkgdesc="Virtual Pipe Organ Software"
 arch=('i686' 'x86_64')
 url="https://github.com/GrandOrgue/$_name"
@@ -29,6 +29,7 @@ build() {
 	cd "$_name"
 	cmake -B build \
 		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DRELEASE_FLAG=On -DGO_SPLIT_DEBUG_SYMBOLS=On \
 		-DUSE_INTERNAL_CPPTRACE=Off \
 		-DUSE_INTERNAL_RTAUDIO=Off \
 		-DUSE_INTERNAL_PORTAUDIO=Off \

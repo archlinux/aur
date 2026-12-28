@@ -1,7 +1,7 @@
 pkgbase = grandorgue
 	pkgdesc = Virtual Pipe Organ Software
 	pkgver = 3.17.3.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/GrandOrgue/grandorgue
 	arch = i686
 	arch = x86_64
