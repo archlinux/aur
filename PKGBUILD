@@ -4,12 +4,12 @@
 
 pkgname=audiowmark
 pkgver=0.6.5
-pkgrel=3
+pkgrel=4
 pkgdesc='Audio and video watermarking'
 arch=(x86_64 aarch64)
 url='https://uplex.de/audiowmark/'
 license=(GPL-3.0-or-later)
-depends=(bash gcc-libs glibc libgcrypt)
+depends=(bash glibc libgcc libgcrypt libstdc++)
 makedepends=(autoconf-archive ffmpeg fftw libsndfile mpg123 zita-resampler)
 groups=(pro-audio)
 source=("https://github.com/swesterfeld/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.zst"
