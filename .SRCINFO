@@ -1,7 +1,7 @@
 pkgbase = windscribe-v2-bin
 	pkgdesc = Windscribe GUI tool for Linux
 	pkgver = 2.26.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://windscribe.com/knowledge-base/articles/how-to-set-up-windscribe-on-linux
 	install = windscribe-v2-bin.install
 	arch = x86_64
@@ -14,7 +14,8 @@ pkgbase = windscribe-v2-bin
 	depends = glibc>=2.28
 	depends = glib2
 	depends = zlib
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = dbus
 	depends = libglvnd
 	depends = fontconfig
