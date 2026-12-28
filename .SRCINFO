@@ -1,6 +1,6 @@
 pkgbase = hasklets
 	pkgdesc = Desktop widgets for Wayland (weather, system, media, music servers, disks, processes, calendar, journal, backups, batteries) in Haskell
-	pkgver = 0.1.12.0
+	pkgver = 0.1.13.0
 	pkgrel = 1
 	url = https://github.com/prietus/hasklets
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = hasklets
 	optdepends = systemd: the journal widget
 	optdepends = upower: the batteries widget
 	options = !lto
-	source = hasklets-0.1.12.0.tar.gz::https://github.com/prietus/hasklets/archive/v0.1.12.0.tar.gz
-	sha256sums = ac7a869c91ce2d11f2087da028fabd5f7ecff86b67e222d3e42817fe0f83e38e
+	source = hasklets-0.1.13.0.tar.gz::https://github.com/prietus/hasklets/archive/v0.1.13.0.tar.gz
+	sha256sums = 46db0335dd48fa6d618d3f52de5f053acefdd5022d090ddab02c1e87b1684cef
 
 pkgname = hasklets
