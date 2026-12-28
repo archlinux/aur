@@ -1,0 +1,17 @@
+pkgbase = harmonize-git
+	pkgdesc = Create and synchronize transcoded copies of audio folders
+	pkgver = 1.0.2.r36.g3fe0372
+	pkgrel = 1
+	url = https://github.com/andrewrabert/harmonize
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = harmonize
+	conflicts = harmonize
+	source = git+https://github.com/andrewrabert/harmonize.git
+	sha256sums = SKIP
+
+pkgname = harmonize-git
