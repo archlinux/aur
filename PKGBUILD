@@ -1,6 +1,6 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ optdepends=(
 )
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fad063ce16472da2fd1e25be7954ff10268c738cd2097bbb2ae3c385b2229e16')
+sha256sums=('3aae09653a1dcde2c921b175172c211d6d4cb5d54ef2e4174d2d6412d7791819')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
