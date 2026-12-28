@@ -1,12 +1,11 @@
 pkgbase = appattic-bin
 	pkgdesc = Leftovers, stale apps, unused packages, and disk usage (AppImage)
 	pkgver = 3.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/maci0/appattic
 	arch = x86_64
 	license = LicenseRef-proprietary
 	license = Apache-2.0
-	license = OFL-1.1
 	depends = fuse2
 	depends = hicolor-icon-theme
 	provides = appattic-qt

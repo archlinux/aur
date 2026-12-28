@@ -1,11 +1,11 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic-bin
 pkgver=3.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage (AppImage)"
 arch=('x86_64')
 url="https://github.com/maci0/appattic"
-license=('LicenseRef-proprietary' 'Apache-2.0' 'OFL-1.1')
+license=('LicenseRef-proprietary' 'Apache-2.0')
 depends=('fuse2' 'hicolor-icon-theme')
 provides=('appattic-qt')
 conflicts=('appattic-qt')
