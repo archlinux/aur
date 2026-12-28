@@ -1,6 +1,6 @@
 pkgbase = brash-bin
 	pkgdesc = A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish.
-	pkgver = 0.1.64
+	pkgver = 0.1.65
 	pkgrel = 1
 	url = https://github.com/qtx-es/brash
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = brash-bin
 	provides = brash
 	conflicts = brash
 	options = !strip
-	source = README-0.1.64.md::https://raw.githubusercontent.com/qtx-es/brash/v0.1.64/README.md
-	source = GUIDE-0.1.64.md::https://raw.githubusercontent.com/qtx-es/brash/v0.1.64/GUIDE.md
+	source = README-0.1.65.md::https://raw.githubusercontent.com/qtx-es/brash/v0.1.65/README.md
+	source = GUIDE-0.1.65.md::https://raw.githubusercontent.com/qtx-es/brash/v0.1.65/GUIDE.md
 	sha256sums = da959e45f0ab5d5da2b694096ad4ad6d8e92758574bdde2992ea9868d7bd3dc3
 	sha256sums = 7b8ce3b33b894c79d439c4838a1b0ffdcad360a7e59f9273d4522513e22508e3
-	source_x86_64 = brash-x86_64-0.1.64.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.64/brash-0.1.64-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 0085aeff8afc3c7652fb1055b2bc2dd51c207113654cd04bbfa18a067f51998f
-	source_aarch64 = brash-aarch64-0.1.64.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.64/brash-0.1.64-1-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = 6bf4a19e0654c1e520e17d891012c1b05de00cc2c3e08f76345f1ae2b642253a
+	source_x86_64 = brash-x86_64-0.1.65.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.65/brash-0.1.65-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 17543890ac28f9aa05775874a6e672a485e44c607f8bcbeb0154d05ea5abf1d5
+	source_aarch64 = brash-aarch64-0.1.65.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.65/brash-0.1.65-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 5651a0cf5152da507232b726b5d4e66f71919b05243f194fabacc01d894d9a8b
 
 pkgname = brash-bin
