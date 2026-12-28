@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-bin
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=("iput=${pkgver}" 'iput-cli')
 conflicts=('iput' 'iput-git' 'iput-cli' 'iput-cli-bin' 'iput-cli-git')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/iput-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('43b30c2e0d300f27e347b32a009f1ea2ae670ac5719b51cb86f45e82c37eb5f8')
+sha256sums=('6ba095ff02cd7bb4fd45b9e5fdb5b4696c814038ae1ada1329bc3aa86a567e3a')
 
 package() {
     cp -a "${srcdir}/iput-${pkgver}-linux-x86_64/usr" "${pkgdir}/"
