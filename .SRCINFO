@@ -1,6 +1,6 @@
 pkgbase = icloudpd-bin
 	pkgdesc = A command-line tool to download photos from iCloud
-	pkgver = 1.36.2
+	pkgver = 1.37.0
 	pkgrel = 1
 	url = https://github.com/icloud-photos-downloader/icloud_photos_downloader
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = icloudpd-bin
 	conflicts = icloudpd
 	source = LICENSE::https://github.com/icloud-photos-downloader/icloud_photos_downloader/raw/master/LICENSE.md
 	sha256sums = bb04f6adb55cf312f3f5fefc559bf332bc8fb2bd680e309041449c18644ae385
-	source_x86_64 = icloudpd-bin-1.36.2-x86_64::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.36.2/icloudpd-1.36.2-linux-amd64
-	sha256sums_x86_64 = d9bc47de4c2e92a8fe38fec7c7351983168fc121534474ecc7784d4b55702d5d
-	source_aarch64 = icloudpd-bin-1.36.2-aarch64::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.36.2/icloudpd-1.36.2-linux-arm64
-	sha256sums_aarch64 = 5ee9c8d4b153e47910505f6acb8e497b1da4ad1747db4f8da4e2124bfde245ee
-	source_armv7h = icloudpd-bin-1.36.2-armv7h::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.36.2/icloudpd-1.36.2-linux-arm32v7
-	sha256sums_armv7h = 669c8250c8c9573c3079d595bbbf2f9d67380a8aa6905d6c6732dd5d22c54ef2
+	source_x86_64 = icloudpd-bin-1.37.0-x86_64::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.37.0/icloudpd-1.37.0-linux-amd64
+	sha256sums_x86_64 = e8b1b6fca1fe3c61d0ceacfc92c0af078cffce292c3a1f221f59d3eda964d5c6
+	source_aarch64 = icloudpd-bin-1.37.0-aarch64::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.37.0/icloudpd-1.37.0-linux-arm64
+	sha256sums_aarch64 = 765e8d8cf8f31e818bd81c325cab4f42194e83ab5bdca5f607586c0304864fcd
+	source_armv7h = icloudpd-bin-1.37.0-armv7h::https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/download/v1.37.0/icloudpd-1.37.0-linux-arm32v7
+	sha256sums_armv7h = 0c77efad3547a672a41b5fe135a4150b430a9711a01915a966651ebca1415fef
 
 pkgname = icloudpd-bin
