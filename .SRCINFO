@@ -1,6 +1,6 @@
 pkgbase = cpa-usage-keeper-systemd-bin
 	pkgdesc = CPA usage persistence and analytics dashboard (prebuilt binary with systemd service)
-	pkgver = 2.2.3
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/Willxup/cpa-usage-keeper
 	install = cpa-usage-keeper.install
@@ -18,9 +18,9 @@ pkgbase = cpa-usage-keeper-systemd-bin
 	sha256sums = bb8358668d819291ca111df9ba81dbbbcc7ee47f2bae22fce8da616aca2a2ad7
 	sha256sums = 881ae236ce3f3e5c1bf8aa806a288ac67accf1a0bb848fd4baa3d16df84d81a0
 	sha256sums = 69319d4ab7251749afddd8cdb697020a438b18e93edc6bfaac7db4ebe10608cd
-	source_x86_64 = cpa-usage-keeper-systemd-bin-2.2.3-amd64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.3/cpa-usage-keeper_v2.2.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = c1e802b261d2b3d6477ad82a825c4d17ebda3d456af52352115e1dcad1a57082
-	source_aarch64 = cpa-usage-keeper-systemd-bin-2.2.3-arm64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.3/cpa-usage-keeper_v2.2.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = 31fcfb5bf17e16aa2e6c397786f27ebc1f8927218b0c8f8803efd94aa757a731
+	source_x86_64 = cpa-usage-keeper-systemd-bin-2.3.0-amd64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6c918b1f6d12f7ccd01717c45d934090e52f3d6e7ce117c9047a108af6a3ed10
+	source_aarch64 = cpa-usage-keeper-systemd-bin-2.3.0-arm64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 725e18d9a56cc7fbb4b90cc5c4d8d082a8d8c796c728a4d76d0cca7f4d4bf46d
 
 pkgname = cpa-usage-keeper-systemd-bin
