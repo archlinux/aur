@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-ecp5-nightly
-pkgver=20261227_nextpnr_0.11.1_243_g5042bfdc
+pkgver=20261228_nextpnr_0.11.1_247_g1d2a4934
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - for ecp5"
@@ -26,7 +26,7 @@ conflicts=(
 replaces=()
 provides=("nextpnr-ecp5=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=5042bfdc"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=1d2a4934"
 )
 sha256sums=(
 	"SKIP"
