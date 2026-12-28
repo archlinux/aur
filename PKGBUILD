@@ -19,7 +19,7 @@ pkgname=(
 )
 pkgver=1.12.4
 _realver=${pkgver/_/-}
-pkgrel=2
+pkgrel=3
 pkgdesc='A identity management service and clients.'
 url='https://github.com/kanidm/kanidm'
 source=(
@@ -45,6 +45,11 @@ build () {
 	--package kanidm_unix_int \
 	--package nss_kanidm \
 	--package pam_kanidm
+
+  # Where these end up below target/ depends on cargo's build dir layout
+  # (changed in newer cargo versions), so collect them in one place.
+  mkdir -p completions
+  find target/release/build -type f -path '*/completions/*' -exec cp -t completions {} +
 }
 
 package_kanidm () {
@@ -56,7 +61,7 @@ package_kanidm () {
 }
 
 package_kanidm-clients () {
-  depends=("libgit2")
+  depends=("glibc" "libgcc" "systemd-libs")
   pkgdesc='kanidm client to interact with kanidm identity management server.'
   backup=("etc/kanidm/config")
 
@@ -66,15 +71,15 @@ package_kanidm-clients () {
 
   install -Dm755 target/release/kanidm "${pkgdir}/usr/bin/kanidm"
 
-  install -Dm644 target/release/build/completions/_kanidm "${pkgdir}/usr/share/zsh/site-functions/_kanidm"
+  install -Dm644 completions/_kanidm "${pkgdir}/usr/share/zsh/site-functions/_kanidm"
 
-  install -Dm644 target/release/build/completions/kanidm.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm"
+  install -Dm644 completions/kanidm.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm"
 
-  install -Dm644 target/release/build/completions/kanidm.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm.fish"
+  install -Dm644 completions/kanidm.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm.fish"
 }
 
 package_kanidm-server () {
-  depends=("libgit2")
+  depends=("glibc" "libgcc")
   pkgdesc='kanidm server for idendity management, supports RADIUS, ssh key management.'
   backup=("etc/kanidm/server.toml")
 
@@ -87,11 +92,11 @@ package_kanidm-server () {
   install -Dm755 target/release/kanidm-ipa-sync "${pkgdir}/usr/bin/kanidm-ipa-sync"
   install -Dm755 target/release/kanidm-mail-sender "${pkgdir}/usr/bin/kanidm-mail-sender"
 
-  install -Dm644 target/release/build/completions/_kanidmd "${pkgdir}/usr/share/zsh/site-functions/_kanidmd"
+  install -Dm644 completions/_kanidmd "${pkgdir}/usr/share/zsh/site-functions/_kanidmd"
 
-  install -Dm644 target/release/build/completions/kanidmd.bash "${pkgdir}/usr/share/bash-completion/completions/kanidmd"
+  install -Dm644 completions/kanidmd.bash "${pkgdir}/usr/share/bash-completion/completions/kanidmd"
 
-  install -Dm644 target/release/build/completions/kanidmd.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidmd.fish"
+  install -Dm644 completions/kanidmd.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidmd.fish"
 
 
   # add web-ui files
@@ -100,7 +105,7 @@ package_kanidm-server () {
 }
 
 package_kanidm-unixd-clients () {
-  depends=("tpm2-tss")
+  depends=("glibc" "libgcc" "pam" "tpm2-tss")
   pkgdesc='kanidm localhost resolver to resolve posix identities to a kanidm instance.'
   backup=("etc/kanidm/unixd")
 
@@ -119,15 +124,15 @@ package_kanidm-unixd-clients () {
   install -Dm755 target/release/kanidm_unixd "${pkgdir}/usr/bin/kanidm_unixd"
   install -Dm755 target/release/kanidm_unixd_tasks "${pkgdir}/usr/bin/kanidm_unixd_tasks"
 
-  install -Dm644 target/release/build/completions/_kanidm_ssh_authorizedkeys_direct "${pkgdir}/usr/share/zsh/site-functions/_kanidm_ssh_authorizedkeys_direct"
-  install -Dm644 target/release/build/completions/_kanidm_ssh_authorizedkeys "${pkgdir}/usr/share/zsh/site-functions/_kanidm_ssh_authorizedkeys"
-  install -Dm644 target/release/build/completions/_kanidm_unix "${pkgdir}/usr/share/zsh/site-functions/_kanidm_unix"
+  install -Dm644 completions/_kanidm_ssh_authorizedkeys_direct "${pkgdir}/usr/share/zsh/site-functions/_kanidm_ssh_authorizedkeys_direct"
+  install -Dm644 completions/_kanidm_ssh_authorizedkeys "${pkgdir}/usr/share/zsh/site-functions/_kanidm_ssh_authorizedkeys"
+  install -Dm644 completions/_kanidm_unix "${pkgdir}/usr/share/zsh/site-functions/_kanidm_unix"
 
-  install -Dm644 target/release/build/completions/kanidm_ssh_authorizedkeys_direct.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_ssh_authorizedkeys_direct"
-  install -Dm644 target/release/build/completions/kanidm_ssh_authorizedkeys.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_ssh_authorizedkeys"
-  install -Dm644 target/release/build/completions/kanidm_unix.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_unix"
+  install -Dm644 completions/kanidm_ssh_authorizedkeys_direct.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_ssh_authorizedkeys_direct"
+  install -Dm644 completions/kanidm_ssh_authorizedkeys.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_ssh_authorizedkeys"
+  install -Dm644 completions/kanidm_unix.bash "${pkgdir}/usr/share/bash-completion/completions/kanidm_unix"
 
-  install -Dm644 target/release/build/completions/kanidm_ssh_authorizedkeys_direct.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_ssh_authorizedkeys_direct.fish"
-  install -Dm644 target/release/build/completions/kanidm_ssh_authorizedkeys.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_ssh_authorizedkeys.fish"
-  install -Dm644 target/release/build/completions/kanidm_unix.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_unix.fish"
+  install -Dm644 completions/kanidm_ssh_authorizedkeys_direct.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_ssh_authorizedkeys_direct.fish"
+  install -Dm644 completions/kanidm_ssh_authorizedkeys.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_ssh_authorizedkeys.fish"
+  install -Dm644 completions/kanidm_unix.fish "${pkgdir}/usr/share/fish/vendor_completions.d/kanidm_unix.fish"
 }

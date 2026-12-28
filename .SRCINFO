@@ -1,7 +1,7 @@
 pkgbase = kanidm
 	pkgdesc = A identity management service and clients.
 	pkgver = 1.12.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/kanidm/kanidm
 	arch = x86_64
 	arch = aarch64
@@ -22,15 +22,21 @@ pkgname = kanidm
 
 pkgname = kanidm-clients
 	pkgdesc = kanidm client to interact with kanidm identity management server.
-	depends = libgit2
+	depends = glibc
+	depends = libgcc
+	depends = systemd-libs
 	backup = etc/kanidm/config
 
 pkgname = kanidm-server
 	pkgdesc = kanidm server for idendity management, supports RADIUS, ssh key management.
-	depends = libgit2
+	depends = glibc
+	depends = libgcc
 	backup = etc/kanidm/server.toml
 
 pkgname = kanidm-unixd-clients
 	pkgdesc = kanidm localhost resolver to resolve posix identities to a kanidm instance.
+	depends = glibc
+	depends = libgcc
+	depends = pam
 	depends = tpm2-tss
 	backup = etc/kanidm/unixd
