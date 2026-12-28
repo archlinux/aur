@@ -4,7 +4,7 @@
 
 pkgname=dpp-git
 _pkgname=DPP
-pkgver=10.1.6.r6.786ceb2e
+pkgver=10.1.7.r11.faa26a48
 pkgrel=1
 pkgdesc="Lightweight and Scalable C++ Discord API Bot Library - git version"
 arch=('x86_64')

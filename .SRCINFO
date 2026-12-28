@@ -1,6 +1,6 @@
 pkgbase = dpp-git
 	pkgdesc = Lightweight and Scalable C++ Discord API Bot Library - git version
-	pkgver = 10.1.6.r6.786ceb2e
+	pkgver = 10.1.7.r11.faa26a48
 	pkgrel = 1
 	url = https://dpp.dev/
 	install = dpp-git.install

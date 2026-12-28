@@ -1,3 +1,11 @@
+# 10.1.7-1 / 2026-12-28
+
+* bump to new library version
+	* thread safety fixes
+	* C++ modules support
+	* new modal components
+	* see library changelog for full list
+
 # 10.1.6-1 / 2026-05-29
 
 * bump to new library version
