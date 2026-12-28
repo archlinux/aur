@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SC-Sim
+Comment=Symulator jazdy po prawdziwym świecie
+Exec=sc-sim
+Icon=sc-sim
+StartupWMClass=SC-Sim
+Categories=Game;Simulation;
+Terminal=false
