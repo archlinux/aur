@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty-bin
-pkgver=0.0.9
+pkgver=0.0.10
 pkgrel=1
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -26,9 +26,9 @@ optdepends=(
 provides=('witty')
 conflicts=('witty')
 source_x86_64=("witty-${pkgver}-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-x86_64.tar.gz")
-sha256sums_x86_64=('a7763b3c27f9c7cd6f5bdddce9e3369e4e5f6c84df433fcec8a7e303d4a78ac0')
+sha256sums_x86_64=('12ed7c323d42440854e1bf849328f95e7c4d0eeb8f6876b1e4c67b6e2dbf91c3')
 source_aarch64=("witty-${pkgver}-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-aarch64.tar.gz")
-sha256sums_aarch64=('ff85d4f42990d55227eef02a6f935d881f3d399747b87449b2085052466bb4f4')
+sha256sums_aarch64=('46a35e63e9a41699d0b38081ac1a3960377cd9b6a536029b3b65ee30c3d8afaa')
 
 package() {
   local root="${srcdir}/witty"
@@ -49,6 +49,14 @@ package() {
     install -dm755 "${pkgdir}/usr/share"
     cp -a "${root}/share/." "${pkgdir}/usr/share/"
   fi
+
+  for doc in LICENSE NOTICE; do
+    if [[ -f "${root}/${doc}" ]]; then
+      install -Dm644 "${root}/${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
+    elif [[ -f "${root}/share/licenses/witty/${doc}" ]]; then
+      install -Dm644 "${root}/share/licenses/witty/${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
+    fi
+  done
 
   for desktop in "${pkgdir}"/usr/share/applications/*.desktop; do
     [[ -f "$desktop" ]] || continue
