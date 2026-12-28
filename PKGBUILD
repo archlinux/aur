@@ -4,7 +4,7 @@
 # Builds the source repository's default branch, not this local checkout.
 
 pkgname=melba-git
-pkgver=0.5.2.5.g752c2a8
+pkgver=0.5.3.3.gd27bf8e
 pkgrel=1
 pkgdesc="Apple Music, native and fast — melbad playback daemon + egui client + optional terminal UI"
 arch=('x86_64' 'aarch64')
