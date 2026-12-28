@@ -2,7 +2,7 @@
 
 pkgname=blud-bin
 pkgver=0.24.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
 url='https://github.com/OneNoted/blud'
@@ -42,6 +42,7 @@ package() {
   install -Dm755 blud "$pkgdir/usr/lib/blud/blud"
   install -Dm755 lib/libwgpu_native.so "$pkgdir/usr/lib/blud/lib/libwgpu_native.so"
   install -Dm644 -t "$pkgdir/usr/lib/blud/fonts" fonts/*.ttf
+  install -Dm644 -t "$pkgdir/usr/lib/blud/sounds" sounds/*.wav
   install -Dm644 -t "$pkgdir/usr/lib/blud/plates" plates/plates.js
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/blud/blud "$pkgdir/usr/bin/blud"

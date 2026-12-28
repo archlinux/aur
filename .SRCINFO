@@ -1,7 +1,7 @@
 pkgbase = blud-bin
 	pkgdesc = Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all
 	pkgver = 0.24.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/OneNoted/blud
 	arch = x86_64
 	license = MIT
