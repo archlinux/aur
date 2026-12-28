@@ -1,6 +1,6 @@
 pkgbase = deceptifeed-bin
 	pkgdesc = Honeypot servers with an integrated threat feed
-	pkgver = 0.70.0
+	pkgver = 0.80.0
 	pkgrel = 1
 	url = https://github.com/r-smith/deceptifeed
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = deceptifeed-bin
 	provides = deceptifeed
 	conflicts = deceptifeed
 	options = !debug
-	source = deceptifeed-bin-0.70.0-LICENSE::https://raw.githubusercontent.com/r-smith/deceptifeed/v0.70.0/LICENSE
+	source = deceptifeed-bin-0.80.0-LICENSE::https://raw.githubusercontent.com/r-smith/deceptifeed/v0.80.0/LICENSE
 	sha256sums = 56b0a39da2f45f9db6713737ed461a3b36225240ee51bac2bd9cb1d0fc510364
-	source_x86_64 = deceptifeed-bin-0.70.0-x86_64.tar.gz::https://github.com/r-smith/deceptifeed/releases/download/v0.70.0/deceptifeed_0.70.0_linux_x64.tar.gz
-	sha256sums_x86_64 = d07647090a1934839036d288b0fea57e77f6cf1c9f524396fec985f604e3a0b6
-	source_aarch64 = deceptifeed-bin-0.70.0-aarch64.tar.gz::https://github.com/r-smith/deceptifeed/releases/download/v0.70.0/deceptifeed_0.70.0_linux_ARM64.tar.gz
-	sha256sums_aarch64 = d88a193d25fcedb412696d00dd780d27e5c80914c8e96c7929165ef94636cd2a
+	source_x86_64 = deceptifeed-bin-0.80.0-x86_64.tar.gz::https://github.com/r-smith/deceptifeed/releases/download/v0.80.0/deceptifeed_0.80.0_linux_x64.tar.gz
+	sha256sums_x86_64 = e5b6a6b52e1ed7f2d008ef38125987c02f98ebdc8d6749a40913c95210c65564
+	source_aarch64 = deceptifeed-bin-0.80.0-aarch64.tar.gz::https://github.com/r-smith/deceptifeed/releases/download/v0.80.0/deceptifeed_0.80.0_linux_ARM64.tar.gz
+	sha256sums_aarch64 = cf32073ea5b624a7979d30f5c53a4322ca2d948cc08a88bf198ad93f3d28ff2d
 
 pkgname = deceptifeed-bin
