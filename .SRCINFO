@@ -9,11 +9,12 @@ pkgbase = foreman-git
 	license = MIT
 	makedepends = cargo
 	makedepends = git
+	depends = bzip2
 	depends = glibc
 	depends = libgcc
+	depends = openssl-3
 	provides = foreman=1.7.3.r0.g658424f
 	conflicts = foreman
-	options = !lto
 	source = foreman::git+https://github.com/Roblox/foreman
 	md5sums = SKIP
 
