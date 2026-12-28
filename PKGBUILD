@@ -1,6 +1,6 @@
 # Maintainer: orb1n
 pkgname=deepl-cli
-pkgver=2.0.2
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="DeepL CLI is a comprehensive, developer-friendly command-line tool that integrates DeepL's powerful Translate, Write, and Voice APIs."
 arch=(any)
@@ -11,7 +11,7 @@ makedepends=('python3')
 provides=("deepl")
 conflicts=("deepl")
 source=("deepl-cli-$pkgver.tar.gz::https://github.com/DeepLcom/deepl-cli/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3406aba7c5536d70d64f0c8d0eba5f87d65735ba247d014d8ebf92e58a389880')
+sha256sums=('6ebf60e7e1e6319c70f9893f0208d4e4da947478317a6ee2656a2bde7b802474')
 
 build() {
 	cd "$srcdir"/deepl-cli-$pkgver/
