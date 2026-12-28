@@ -4,7 +4,7 @@
 # the tree under /opt/xnulinux is root-owned and the boot script writes the modules into it.
 pkgbase=xnulinux
 pkgname=(xnulinux xnulinux-dkms)
-pkgver=2026.12.7
+pkgver=2026.12.8
 pkgrel=1
 pkgdesc='XNU as a loadable kernel module inside arm64 Linux (macOS personality)'
 arch=(aarch64)
@@ -36,8 +36,8 @@ source=(
   "https://github.com/AFK-surf/xnulinux/releases/download/v$pkgver/apple-kc-kit.tar.gz"
   'dkms-modules.patch'
 )
-sha256sums=('96802a67d2af82771524a68740f6bc5d89df147bbd800f207df7935687148514'
-            '234f3fe60f89195046508f99e44bd168608fc323f4cbe93954edc3cba2142c1b'
+sha256sums=('4a72731f3cb1014998c02d6bed29f95be4505231d05806cbb5c26754032a2600'
+            'e83df8016600e07ad8b874409b992e335a8f5950833ecff4717d7b938a28cc1c'
             '26b7610199dfdd55c430ad3f9dada2e8093a0fa220b0816c95c6e5b58b589dff')
 
 prepare() {
