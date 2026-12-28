@@ -1,6 +1,6 @@
 # Maintainer: safalski serena@safallama.com.np
 pkgname=rawdogg-bin
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 pkgdesc="Nepali typing trainer. No IME, no translation layer."
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('qt6-base' 'qt6-declarative' 'libxkbcommon' 'xkeyboard-config' 'sqlite'
 provides=('rawdogg')
 conflicts=('rawdogg')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver-x86_64.tar.gz")
-sha256sums=('1f82c1a46aab7ca660cc2093db5f9827d96ab5a7d1f551805761884a5d16e53c')
+sha256sums=('dee5ecd0f43239de938c42a0b008fbeed814b7bdc2ddd7f1429795318ecc30fb')
 
 package() {
   cp -r "$srcdir/usr" "$pkgdir/"
