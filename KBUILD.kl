@@ -12,7 +12,7 @@
 meta {
   name        = "maur-bin"
   version     = "0.2.1"
-  release     = 1
+  release     = 2
   maintainer  = "s-k <aur at kzhrv most-common gtld>"
   description = "Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)"
   url         = "https://tangled.org/kzhrv.tngl.sh/maur"
@@ -28,6 +28,7 @@ meta {
     "zstd"
   ]
   optdepends  = [
+    "kline: standalone CLI for static plan verification (kline check/verify/diff) and authoring KBUILD.kl recipes",
     "maur-tangled: decentralized Tangled discovery, provenance, and publishing",
     "aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review"
   ]
