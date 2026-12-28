@@ -9,6 +9,7 @@ arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url='https://www.uiua.org/'
 license=('MIT')
 depends=('alsa-lib' 'glibc' 'libffi' 'libgcc')
+# clang is required for bindgen in v4l.
 makedepends=('cargo' 'clang' 'git')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)
