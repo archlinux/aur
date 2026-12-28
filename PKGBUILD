@@ -1,6 +1,6 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland'
 arch=(x86_64)
@@ -13,7 +13,7 @@ checkdepends=(dbus)
 # libdeflate-sys builds C code: GCC LTO objects cannot be linked by rustc's lld
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('968c45091fb5bee94fda3c08b9d6a55ca2297827e02689411dac5e852c92198f')
+sha256sums=('73a6ae2408b2f15423f417375ec820cfc65df5fbb70f46e0d9634ad525b7f56b')
 
 prepare() {
   cd "$pkgname-$pkgver"

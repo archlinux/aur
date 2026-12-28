@@ -1,6 +1,6 @@
 pkgbase = bentwire
 	pkgdesc = Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/mschabhuettl/bentwire
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = bentwire
 	depends = libxkbcommon
 	optdepends = espeak-ng: speech output
 	options = !lto
-	source = bentwire-0.15.0.tar.gz::https://github.com/mschabhuettl/bentwire/archive/v0.15.0/bentwire-0.15.0.tar.gz
-	sha256sums = 968c45091fb5bee94fda3c08b9d6a55ca2297827e02689411dac5e852c92198f
+	source = bentwire-0.16.0.tar.gz::https://github.com/mschabhuettl/bentwire/archive/v0.16.0/bentwire-0.16.0.tar.gz
+	sha256sums = 73a6ae2408b2f15423f417375ec820cfc65df5fbb70f46e0d9634ad525b7f56b
 
 pkgname = bentwire
