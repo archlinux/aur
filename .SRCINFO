@@ -1,6 +1,6 @@
 pkgbase = oxysol-bin
 	pkgdesc = Solitaire collection with Klondike, Spider, FreeCell, Pyramid and more
-	pkgver = 0.7.269
+	pkgver = 0.8.164
 	pkgrel = 1
 	url = https://github.com/beoArcha/oXyFlow.Solitaire
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = oxysol-bin
 	provides = oxysol
 	conflicts = oxysol
 	options = !debug
-	source_x86_64 = oxysol-bin-0.7.269-x86_64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.7.269/oxysol-v0.7.269-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = e4cd4860eae88d8c5d329424d05eeb085b56f8960eb1bdcacd64aba1227993ad
-	source_aarch64 = oxysol-bin-0.7.269-aarch64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.7.269/oxysol-v0.7.269-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 48cfb8342fd664a6ecdcc3bd6de5c24ae0931ee6d54b49c64f08c4d79a9db47f
+	source_x86_64 = oxysol-bin-0.8.164-x86_64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.8.164/oxysol-v0.8.164-x86_64-unknown-linux-musl-portable.tar.gz
+	sha256sums_x86_64 = 3bec7f2f37897d80f1688f9c81adbcda0c2e2e73651cdc6400ac958297855a20
+	source_aarch64 = oxysol-bin-0.8.164-aarch64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.8.164/oxysol-v0.8.164-aarch64-unknown-linux-musl-portable.tar.gz
+	sha256sums_aarch64 = 7511bd0711cb78e35c85f7a45fec5ba5d2adb986d9206572d4e49d57b1fcba67
 
 pkgname = oxysol-bin
