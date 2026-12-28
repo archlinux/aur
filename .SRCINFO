@@ -1,6 +1,6 @@
 pkgbase = mxtui
 	pkgdesc = Lightweight, keyboard-first Matrix client for the terminal
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/MattiaPun/MxTUI
 	arch = aarch64
@@ -14,7 +14,7 @@ pkgbase = mxtui
 	conflicts = mxtui
 	provides = mxtui
 	
-	source = https://github.com/MattiaPun/MxTUI/releases/download/v0.2.0/mxtui-0.2.0.tar.gz
-	sha256sums = 3a320d6a9cfe0185103bc068aef9797d4d9141e7579129a961233315f5a54cd9
+	source = https://github.com/MattiaPun/MxTUI/releases/download/v0.3.0/mxtui-0.3.0.tar.gz
+	sha256sums = 656c9c43ab25beaa53187cfc05ba5722cca49916e383336271830543a00e9cf1
 	
 pkgname = mxtui

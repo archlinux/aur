@@ -2,7 +2,7 @@
 # Maintainer: MattiaPun <mattia@punjwani.pm>
 
 pkgname='mxtui'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Lightweight, keyboard-first Matrix client for the terminal'
 url='https://github.com/MattiaPun/MxTUI'
@@ -13,7 +13,7 @@ conflicts=('mxtui')
 makedepends=('go>=2:1.27')
 optdepends=('libnotify: desktop notifications' 'xdg-utils: open links and files' 'wl-clipboard: copy text and paste pictures on Wayland' 'xclip: copy text and paste pictures on X11')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/MattiaPun/MxTUI/releases/download/v${pkgver}/mxtui-${pkgver}.tar.gz")
-sha256sums=('3a320d6a9cfe0185103bc068aef9797d4d9141e7579129a961233315f5a54cd9')
+sha256sums=('656c9c43ab25beaa53187cfc05ba5722cca49916e383336271830543a00e9cf1')
 build() {
   cd "mxtui-$pkgver"
   export CGO_ENABLED=0
