@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=isocast
-pkgver=0.0.10
+pkgver=0.0.17
 pkgrel=1
 url="https://$pkgname.xyz"
 _url="https://github.com/R44VC0RP/$pkgname"
@@ -10,17 +10,37 @@ arch=(x86_64)
 license=(MIT Apache-2.0)
 depends=(alsa-lib
          fontconfig
+         freetype2
          glibc # libc.so libm.so
+         gst-libav
+         gst-plugins-base
          gst-plugins-base-libs
+         gst-plugins-good
+         gstreamer
+         gtk4
          libgcc
+         libglvnd
          libpipewire
-         openh264)
+         libx11
+         libxcursor
+         libxi
+         libxkbcommon
+         libxkbcommon-x11
+         libxrandr
+         openh264
+         openssl
+         vulkan-driver
+         vulkan-icd-loader
+         wayland
+         webkitgtk-6.0)
 makedepends=(cargo
              clang
-             cmake)
+             cmake
+             nasm
+     ninja)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('a6f2059a4f6d3541bec6bf0cee68473973bf8d81eb8deb64da56e1308c0098c4')
+sha256sums=('e8b57a6172dd7ee6ad708c9b8a1b31fa3767348bbee1304010922b4c0c9dc179')
 
 _srcenv() {
 	cd "$_archive"
@@ -36,7 +56,8 @@ _srcenv() {
 	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 	export CARGO_TARGET_DIR=target
 	export RUSTUP_TOOLCHAIN=stable
-	CFLAGS+=' -fno-lto'
+	CFLAGS+=' -ffat-lto-objects'
+	CPPFLAGS+=' -ffat-lto-objects'
 }
 
 prepare() {
@@ -53,6 +74,6 @@ package() {
 	depends+=(libasound.so
 	          libgcc_s.so)
 	cd "$_archive"
-	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"{,d,-ui}
+	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"{,d,-rune,-vst2}
 	install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE-{APACHE,MIT}
 }
