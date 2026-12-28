@@ -42,7 +42,7 @@ options=('!strip' '!debug')
 _source_ryujinx() {
   _pkgsrc="ryubing"
   _pkgext="tar.gz"
-  source=("${_pkgname}-canary-$_pkgver.$_pkgext"::"$url/archive/Canary-$_pkgver.$_pkgext")
+  source=("${_pkgname}-canary-$_pkgver.$_pkgext"::"https://git.ryujinx.app/api/v1/repos/projects/Ryubing/archive/Canary-$_pkgver.$_pkgext")
   sha256sums=('SKIP')
 }
 
