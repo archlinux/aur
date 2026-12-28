@@ -2,12 +2,12 @@
 
 pkgname=asciinema-agg
 pkgver=1.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="asciinema gif generator"
 arch=(x86_64)
 url=https://github.com/asciinema/agg
 license=(Apache-2.0)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc)
 makedepends=(cargo)
 options=(!lto)
 source=(https://github.com/asciinema/agg/archive/v$pkgver/agg-$pkgver.tar.gz)
@@ -16,7 +16,7 @@ sha256sums=('8170119502ad2c1c697e5cd4d050d87c425ecee726c5f6c3c2140703bcb31bb3')
 prepare() {
   cd agg-$pkgver
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
