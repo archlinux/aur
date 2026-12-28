@@ -1,8 +1,8 @@
 pkgbase = remote-code-server-setup
-	pkgdesc = Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon applet
+	pkgdesc = Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon/KDE/GNOME applets
 	pkgver = 0.1.0
 	pkgrel = 1
-	url = https://github.com/mithereal/remote-code-server-setup
+	url = https://github.com
 	install = remote-code-server-setup.install
 	arch = any
 	license = MIT
@@ -16,7 +16,7 @@ pkgbase = remote-code-server-setup
 	depends = libadwaita
 	depends = python-cairo
 	depends = sudo
-	source = remote-code-server-setup-0.1.0.tar.gz::https://github.com/mithereal/remote-code-server-setup/archive/refs/tags/v0.1.0.tar.gz
+	source = remote-code-server-setup-0.1.0.tar.gz::https://github.com/archive/refs/tags/v0.1.0.tar.gz
 	sha256sums = 6bbaf1a054388d3bfb5e64e589a6771bc369881ae030616db8d508756c7a8405
 
 pkgname = remote-code-server-setup
