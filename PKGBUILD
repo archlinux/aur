@@ -3,7 +3,7 @@
 _pkgname=opentubex
 _ghurl='https://github.com/OpenTubeX/OpenTubeX'
 pkgname=${_pkgname}-nightly-bin
-pkgver=0.39.1.nightly.4651
+pkgver=0.39.1.nightly.4691
 pkgrel=1
 # Nightlies follow the release they are numbered after, so 0.37.0.nightly.2527
 # sorts between 0.37.0 and 0.37.1. Earlier versions of this package used epoch 1.
@@ -20,7 +20,7 @@ arch=('x86_64' 'aarch64')
 url='https://opentubex.org'
 license=('AGPL-3.0-or-later')
 options=('!strip')
-depends=('ttf-liberation' 'alsa-lib' 'at-spi2-core' 'gtk3' 'libnotify' 'libsecret' 'libxss'
+depends=('ttf-liberation' 'alsa-lib' 'at-spi2-core' 'gtk3' 'libgcc' 'libnotify' 'libsecret' 'libxss'
          'libxtst' 'nss' 'util-linux-libs' 'xdg-utils')
 optdepends=('ffmpeg: Use the system FFmpeg when installed before first launch; configurable later in Settings'
             'yt-dlp: Use the system yt-dlp when installed before first launch; configurable later in Settings')
@@ -36,5 +36,5 @@ package() {
     ln -s "/opt/OpenTubeX/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('f472f77f6761fca85aaddce11b162460cc1ddaa99029a21c15cf28a319e7b394')
-sha256sums_aarch64=('b97903ae244361b4e1792288017068ce3ee31b3a8941a115c0ff61e90f36d545')
+sha256sums_x86_64=('ff295f694cfbb3856056b9eff724be23de7ff0ff8f963d625d4749a6f1eb654a')
+sha256sums_aarch64=('c1189b31e39378d7dc54b763ee075fea9cd1b8ac8b885b000910a0b87262cf18')
