@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=infr-bin
 _pkgname=infr
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="Pure-Rust LLM inference engine with an OpenAI-compatible server (binary release)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ optdepends=('vulkan-driver: a Vulkan driver for your GPU (mesa, nvidia-utils, ..
 
 source_x86_64=("infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('78e981ac2a654e39309ab16c269c78203c51393af2542ee0aa4a6df2aa73dc32')
-sha256sums_aarch64=('a95613894453fba6ff1b53af2e0415762971c5d2c75226a28690ec0ea2c586c8')
+sha256sums_x86_64=('21f2d92a3f24effb207ba7a777218e9bdd07754855807f520ac66d647d4821d7')
+sha256sums_aarch64=('ef24858d1e7cb6877121600feca6c76b7430edcadec202f856aec8e303f16f12')
 
 # Installs every man page `$1 --man-dir` writes, each in its own section.
 _install_man_pages() {
