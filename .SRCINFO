@@ -1,6 +1,6 @@
 pkgbase = kicad-routing-tools
 	pkgdesc = Rust-accelerated autorouter and routing tools for KiCad (pcbnew plugin and CLI)
-	pkgver = 0.25.1
+	pkgver = 0.25.3
 	pkgrel = 1
 	url = https://github.com/drandyhaas/KiCadRoutingTools
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = kicad-routing-tools
 	depends = python-shapely
 	optdepends = python-pillow: board and placement rendering
 	options = !lto
-	source = kicad-routing-tools-0.25.1.tar.gz::https://github.com/drandyhaas/KiCadRoutingTools/archive/refs/tags/v0.25.1.tar.gz
-	sha256sums = 27854c7ddab4620fa7e3467e7bd3d7f0f0ac51eace6db5bb992dc6c80d4e8d7f
+	source = kicad-routing-tools-0.25.3.tar.gz::https://github.com/drandyhaas/KiCadRoutingTools/archive/refs/tags/v0.25.3.tar.gz
+	sha256sums = c645c294d73fcf3909263037e57d1dfa764a4f57bd70add0c38932a0eb9495c8
 
 pkgname = kicad-routing-tools
