@@ -1,5 +1,5 @@
 diff --git a/tools/start.py b/tools/start.py
-index 90d2014..973d02c 100644
+index 3c85a84..da6059c 100644
 --- a/tools/start.py
 +++ b/tools/start.py
 @@ -11,7 +11,8 @@ model; they are passed on as options here. Needs nothing but Python.
@@ -21,3 +21,12 @@ index 90d2014..973d02c 100644
          return [x for o, v in mine.items() if o in KNOWN and re.fullmatch(r"[\w.]+", str(v)) and (o != "kv-window" or mine.get("kv-spill")) for x in ("--" + o, str(v))]
      except FileNotFoundError: return []
      except (OSError, ValueError, AttributeError): say(model, "settings.json cannot be read and is ignored"); return []
+@@ -90,7 +91,7 @@ def start(model, again):
+         if os.path.exists(f"{LOGS}/{f}.log"): os.replace(f"{LOGS}/{f}.log", f"{LOGS}/{f}.prev.log")
+     opts = chosen(model); say(model, f"starting Pyroclast ({MODELS[model]}) on http://127.0.0.1:{PORT}/v1" + (f", settings: {' '.join(opts)}" if opts else ""))
+     with open(f"{LOGS}/server.log", "wb") as out, open(f"{LOGS}/engine.log", "wb") as err:  # a session of its own: closing the terminal does not end it
+-        p = subprocess.Popen([EXE, "serve", "--model", model, *opts], cwd=ROOT, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
++        p = subprocess.Popen([EXE, "serve", "--model", model, *opts], cwd=HOME, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
+     with open(os.open(NOTE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf8") as f: json.dump(dict(pid=p.pid, env=env), f)
+     open_page(model, env)
+     for i in range(300):

@@ -1,0 +1,16 @@
+diff --git a/src/pins.rs b/src/pins.rs
+index 9489cac..7019569 100644
+--- a/src/pins.rs
++++ b/src/pins.rs
+@@ -42,7 +42,10 @@ impl Note {
+     fn learn(&mut self, booted: u64) { if let Some((g, at)) = self.trying.take() { if at < booted { self.failed(g); } } }
+ }
+ 
+-fn file() -> Option<PathBuf> { Some(std::env::current_exe().ok()?.with_file_name("page-lock.txt")) }
++fn file() -> Option<PathBuf> {
++    let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast").join("page-lock.txt"));
++    home.or_else(|| std::env::current_exe().ok().map(|e| e.with_file_name("page-lock.txt")))
++}
+ fn read() -> Note { file().and_then(|f| std::fs::read_to_string(f).ok()).map_or(Note::default(), |t| Note::parse(&t)) }
+ /// Reaches the drive before it returns: the PC may go down right after. Without a place to write there is no help, but no harm either.
+ fn write(n: &Note) {
