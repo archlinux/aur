@@ -1,6 +1,6 @@
 pkgbase = python-pytaglib
 	pkgdesc = Python audio tagging library
-	pkgver = 3.2.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/supermihi/pytaglib
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = python-pytaglib
 	makedepends = python-wheel
 	depends = python
 	depends = taglib
-	source = pytaglib-3.2.0.tar.gz::https://github.com/supermihi/pytaglib/archive/v3.2.0.tar.gz
-	sha512sums = b69135539558f8f6216dee588baf2b4b47500de0da2e9a43f45f5f0e0a4c6195463c452268bee50828c53b63e3dcc2aa3dd9af56e3dac1a67948b31e7254eae1
+	source = pytaglib-4.0.1.tar.gz::https://github.com/supermihi/pytaglib/archive/v4.0.1.tar.gz
+	sha512sums = ffe4e1256618e09a5112e9379f6d5e463a70b5c41cedf3f42deef797aa5d94b6a061a90e106e406b9f90b6619fb261037a47fbbc69b5ca2e92e2f2edc13d08d3
 
 pkgname = python-pytaglib
