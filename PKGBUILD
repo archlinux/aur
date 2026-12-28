@@ -1,15 +1,17 @@
 pkgname=iroh
-pkgver=0.16.2
+pkgver=1.7.0
 pkgrel=1
-pkgdesc='IPFS reimagined'
+pkgdesc='Relay and DNS servers for iroh, p2p QUIC connections dialed by public key'
 arch=(x86_64 aarch64)
 url='https://github.com/n0-computer/iroh'
-license=('MIT or Apache-2.0')
-depends=(gcc-libs)
+license=('MIT OR Apache-2.0')
+depends=(glibc libgcc_s.so)
 makedepends=(cargo)
-checkdepends=()
-source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-b2sums=('d2343efdadd23cc908d752de8ba2b08421b9186b96970ac5f596bb60bc985a29493d29f21269055e8bf6f0e1ac9f14c0e8780d2de31b5bc0e61f0fbc24397c75')
+provides=("iroh-relay=$pkgver" "iroh-dns-server=$pkgver")
+conflicts=(iroh-relay iroh-dns-server)
+options=(!lto)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('6a9267d7030208e2dcd23d37a78056108143dee1178c54588a04528668136a9544a0a959a2ec7b9f0612808fcadf2eda80dd103ca04b8b95dfeb1aeb63917355')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -23,11 +25,15 @@ build() {
 
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    cargo build --frozen --release --all-features
+    cargo build --frozen --release \
+        -p iroh-relay -p iroh-dns-server \
+        --features iroh-relay/server \
+        --bin iroh-relay --bin iroh-dns-server
 }
 
 package() {
     cd "$pkgname-$pkgver"
 
-    install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
+    install -Dm0755 -t "$pkgdir/usr/bin/" target/release/iroh-relay target/release/iroh-dns-server
+    install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE-MIT
 }
