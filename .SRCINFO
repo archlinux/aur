@@ -1,0 +1,16 @@
+pkgbase = sara
+	pkgdesc = Architecture documents and requirements as an interconnected knowledge graph
+	pkgver = 0.12.9
+	pkgrel = 1
+	url = https://github.com/cledouarec/sara
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = sara-0.12.9.tar.gz::https://github.com/cledouarec/sara/archive/refs/tags/sara-cli-v0.12.9.tar.gz
+	sha256sums = 9535847b37b725ca8c2cac36b8b96bed28902ac69e72139815259a6d7efb7da1
+
+pkgname = sara
