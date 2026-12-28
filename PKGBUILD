@@ -5,7 +5,7 @@
 # das pkgver, pkgrel und die Prüfsumme setzt. Änderungen am Paket hier, nicht im AUR.
 
 pkgname=franko
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc='Lean, fast IMAP mail client'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ optdepends=(
 # C-Code, den der Bau mitübersetzt (SQLite, ring).
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1361ad70b0b67f8242a85641ca80bd5a85a91558ff735eecb69c18f04129ae21')
+sha256sums=('6a20f1f56cc81a22280cff35dc184a2a9f4919533ca4d5a645f95b484b373cf3')
 
 prepare() {
   cd "$pkgname-$pkgver"
