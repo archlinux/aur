@@ -1,6 +1,6 @@
 pkgbase = xlings
 	pkgdesc = Universal package infrastructure with OS-like SubOS isolation
-	pkgver = 2026.12.28.2
+	pkgver = 2026.12.29.1
 	pkgrel = 1
 	url = https://github.com/openxlings/xlings
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = xlings
 	options = !strip
 	options = !debug
 	options = !lto
-	source = https://github.com/openxlings/xlings/releases/download/v2026.12.28.2/xlings-2026.12.28.2.tar.gz
+	source = https://github.com/openxlings/xlings/releases/download/v2026.12.29.1/xlings-2026.12.29.1.tar.gz
 	source = https://github.com/mcpp-community/mcpp/releases/download/v2026.12.26.1/mcpp-2026.12.26.1-openkal-bundle.tar.gz
-	sha256sums = 9ccd0afa4000e82e31796cbadef8983fd858b1015535879c7ad72bf0121ae87d
+	sha256sums = 8887c7cc1938a9a62e5f11c35514f727bb2f710deac5f4510b00a4a0c351ddcc
 	sha256sums = cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523
 
 pkgname = xlings
