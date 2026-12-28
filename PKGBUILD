@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=blud-bin
-pkgver=0.17.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
@@ -50,4 +50,4 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" licenses/*.txt
 }
-sha256sums=('a590672b66b7499a7f235c864aece0b5b899ba0cf771fa70c35557a82d1f74e2')
+sha256sums=('b58da16b9f891a2204f9296d65f8cab437c8c66d61a943ae5ab47536b759ae1c')
