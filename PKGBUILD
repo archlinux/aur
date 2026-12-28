@@ -1,6 +1,6 @@
 # Maintainer: itzlassejlv <hello@lassejlv.dk>
 pkgname=arego
-_version='1.1.4'
+_version='1.1.5'
 _releases='https://releases.arego.design'
 pkgver=${_version//-/_}
 pkgrel=1
@@ -11,12 +11,12 @@ license=('Apache-2.0')
 depends=('glibc' 'glib2' 'gcc-libs' 'fontconfig' 'freetype2' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'libx11' 'libxcursor' 'libxi' 'wayland' 'vulkan-icd-loader' 'hicolor-icon-theme' 'shared-mime-info' 'desktop-file-utils')
 optdepends=('vulkan-driver: GPU rendering (mesa provides one)'
             'xdg-desktop-portal-impl: open and save dialogs (from your desktop, or xdg-desktop-portal-gtk)'
-            'org.freedesktop.secrets: stay signed in and remember your Figma token (gnome-keyring, kwallet, keepassxc)')
+            'org.freedesktop.secrets: keep your session in a keyring and remember your Figma token (gnome-keyring, kwallet, keepassxc)')
 options=('!strip' '!debug')
 source_x86_64=("Arego-$_version-linux-x86_64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-x86_64.tar.gz")
-sha256sums_x86_64=('acfff2442baa491fc0f59843204ad94eddc005df7d40ecced1a71baed4e59019')
+sha256sums_x86_64=('ca9a700a6b7a7a24019913caa76993d9435f6023f59bede171baabaf3cb5490d')
 source_aarch64=("Arego-$_version-linux-arm64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-arm64.tar.gz")
-sha256sums_aarch64=('9857ec74dad7ea2de521b3fcea54da8d258aa5aa02e9f76aa390ccd6d24a3efa')
+sha256sums_aarch64=('3d8493b96db2cd6107530320fa1182a353033191bb6ec515d4913874b92f099a')
 
 package() {
     case "$CARCH" in
