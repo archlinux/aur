@@ -1,0 +1,13 @@
+pkgbase = gnome-shell-extension-focus-changer-git
+	pkgdesc = GNOME shell extension to change focus between windows in all directions using your keyboard
+	pkgver = 26.r48.g6c82d26
+	pkgrel = 1
+	url = https://github.com/martinhjartmyr/gnome-shell-extension-focus-changer
+	arch = any
+	license = GPL-2.0-or-later
+	makedepends = git
+	depends = gnome-shell
+	source = gnome-shell-extension-focus-changer-git::git+https://github.com/martinhjartmyr/gnome-shell-extension-focus-changer.git
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-focus-changer-git
