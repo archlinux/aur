@@ -2,16 +2,22 @@
 # Builds rove from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-rove
 _app=rove
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
+_cef=158.0.7-1
 pkgdesc="Chromium browser that blocks ads and cookie banners, and that AI apps can use over MCP"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('cef>=158' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('alsa-lib' 'at-spi2-core' 'dbus' 'expat' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'hicolor-icon-theme' 'libpulse'
+  'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss'
+  'systemd-libs')
 makedepends=('cargo')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e946a6f2d9a3637d432fbd41d09323c00163f274398c9e3440cffc93b91a6587')
+options=('!strip')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz"
+  "$url/releases/download/rove-cef-$_cef/rove-cef-$_cef-x86_64.tar.xz")
+sha256sums=('84f0fb6caae1e27bd17427578ee6e653fd379c50dc915f4d7161d8f316bcf472'
+            '6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -23,6 +29,7 @@ build() {
   cd "soroi-desktop-$_app-v$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export CEF_PATH="$srcdir/rove-cef"
   cargo build --frozen --release -p "$_app"
 }
 
@@ -30,12 +37,16 @@ check() {
   cd "soroi-desktop-$_app-v$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export CEF_PATH="$srcdir/rove-cef"
   cargo test --frozen -p "$_app"
 }
 
 package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/rove "$pkgdir/usr/bin/rove"
+  install -d "$pkgdir/usr/lib/rove"
+  cp -r "$srcdir/rove-cef/." "$pkgdir/usr/lib/rove/"
+  chmod 4755 "$pkgdir/usr/lib/rove/chrome-sandbox"
   install -Dm644 apps/rove/assets/rove.desktop "$pkgdir/usr/share/applications/rove.desktop"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/rove/assets/icons/rove-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/rove.png"
