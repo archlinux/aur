@@ -67,7 +67,6 @@ build() {
     cmake -B build \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
-        -DWORLD_BUILD_TESTS=ON \
         -Wno-author
 
     cmake --build build --parallel "$(nproc)"
