@@ -1,24 +1,20 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('phonors')
-pkgver=0.9.1
-pkgrel=2
+pkgver=0.10.0
+pkgrel=1
 pkgdesc="A Python module implemented in Rust for Phonopy"
-arch=('any')
+arch=('x86_64')
 url="https://github.com/phonopy/phonors"
-license=('BSD')
+license=('BSD-3-Clause')
 provides=('python-phonors')
 depends=(
     "python"
 )
-optdepends=(
-
-)
 makedepends=(
     'maturin'
-    'python-build'
     'python-installer'
-    'python-wheel'
+    git
     'rust'
 )
 
@@ -28,7 +24,7 @@ sha256sums=('SKIP')
 
 
 # 调优开关：设为 1 启用 target-cpu=native
-_use_native_opt=1
+_use_native_opt=0
 
 build() {
     cd "$srcdir"/"$pkgname"
@@ -38,13 +34,12 @@ build() {
         export RUSTFLAGS='-C target-cpu=native'
     fi
 
-    maturin build --release --strip --manylinux
+    maturin build --release --locked --strip --compatibility linux
 }
 
 
 package() {
   cd "$srcdir"/"$pkgname"
-  PIP_CONFIG_FILE=/dev/null pip install \
-    --no-index --isolated --root="$pkgdir" \
-    --ignore-installed --no-deps target/wheels/*.whl
+  python -m installer --destdir="$pkgdir" target/wheels/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

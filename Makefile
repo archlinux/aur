@@ -13,7 +13,7 @@ md5:
 release:
 	makepkg --printsrcinfo > .SRCINFO
 	git add .
-	git commit -m "update: 0.9.1"
+	git commit -m "update: 0.10.0"
 	git push
 
 .PHONY: test
