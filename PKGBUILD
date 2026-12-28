@@ -7,7 +7,7 @@
 # package in Arch Linux, then "aur" pushes it.
 
 pkgname=resinview-bin
-pkgver=0.9.4
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="Prepare and check resin (MSLA) prints: orient, support, hollow and slice STL to .pm7, analyse sliced files"
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('resinview')
 conflicts=('resinview')
 options=('!strip' '!debug')
 source=("https://resinview.spectronet.org/downloads/v${pkgver}/resinview-v${pkgver}-linux-amd64.tar.gz")
-sha256sums=('962bf8fe98c3c9f4328f36e74d32cca5101395e3cb2c5a3b1f15338e06c9ea3b')
+sha256sums=('0508237648ae6026c6888562cac838fc6f24c7fcf83a2ccb9cef6d877fa625f3')
 
 package() {
   cd "resinview-v${pkgver}-linux-amd64"
