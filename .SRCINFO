@@ -1,0 +1,32 @@
+pkgbase = tempest-selinux-manager
+	pkgdesc = Qt Quick frontend for the TEMPEST SELinux utilities
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/ItzELECTR0/tempest-selinux
+	arch = x86_64
+	license = GPL-2.0-only
+	checkdepends = desktop-file-utils
+	makedepends = zig>=0.17
+	makedepends = cmake
+	makedepends = ninja
+	depends = qt6-base
+	depends = qt6-declarative>=6.10
+	depends = qt6-svg
+	depends = polkit
+	depends = libselinux
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = https://github.com/ItzELECTR0/tempest-selinux/releases/download/v0.0.1/tempest-selinux-manager-0.0.1.tar.xz
+	sha256sums = 0694b25fcb37da2f15f4efad3ea1d1d33365a4d9dfb36f06396dd33eedde2871
+
+pkgname = tempest-selinux-manager
+	depends = qt6-base
+	depends = qt6-declarative>=6.10
+	depends = qt6-svg
+	depends = polkit
+	depends = libselinux
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = tempest-selinux-utils>=0.0.1
