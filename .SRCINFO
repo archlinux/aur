@@ -1,0 +1,28 @@
+pkgbase = samurai-mod-manager-uv
+	pkgdesc = Mod manager for Cyberpunk 2077 on Linux (private Python dependencies built with uv)
+	pkgver = 0.9.1.r1
+	pkgrel = 1
+	url = https://github.com/ptm4/cyberpunk2077-mod-manager-linux
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = uv
+	makedepends = meson-python
+	makedepends = python-wheel
+	makedepends = gobject-introspection
+	depends = 7zip
+	depends = python
+	depends = gtk4>=4.12
+	depends = gobject-introspection-runtime
+	depends = cairo
+	optdepends = unrar: Extract additional RAR formats
+	optdepends = protontricks: Install Windows runtimes
+	provides = samurai-mod-manager=0.9.1.r1
+	conflicts = samurai-mod-manager
+	source = samurai-555c9567d7bf16d44b3fd6a105e9b645c4d5caf4.tar.gz::https://github.com/ptm4/cyberpunk2077-mod-manager-linux/archive/555c9567d7bf16d44b3fd6a105e9b645c4d5caf4.tar.gz
+	source = https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz
+	source = https://files.pythonhosted.org/packages/bb/5e/19ab2572981a996ce96b853a189d2dcced40506b67d9555a7568457abcf2/pycairo-1.29.2.tar.gz
+	sha256sums = cab47d774e2770a953b284b8b8631a937d8164e54e0153c769022a0c2c6ad2f2
+	sha256sums = 8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9
+	sha256sums = 3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489
+
+pkgname = samurai-mod-manager-uv
