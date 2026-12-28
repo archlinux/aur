@@ -7,7 +7,7 @@ _obs_studio=obs-studio
 pkgbase=obs-rust-git
 _pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-git" "$_obs_studio-rust-plugin-browser-git")
-pkgver=1.1.1.r0.g15594df
+pkgver=1.1.2.r168.g11d73d8
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -90,6 +90,7 @@ build() {
     -DENABLE_BROWSER=ON
     -DCEF_API_VERSION=$_cef_api_version
     -DENABLE_VST=ON
+    -DENABLE_VST3=ON
     -DENABLE_VLC=OFF
     -DENABLE_NEW_MPEGTS_OUTPUT=OFF
     -DENABLE_AJA=OFF
