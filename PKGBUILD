@@ -1,12 +1,12 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=dealve-tui-bin
 pkgver=1.0.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Delve into game deals from your terminal'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kurama/dealve-tui'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'openssl')
+depends=('glibc' 'libgcc' 'openssl-3')
 provides=('dealve-tui' 'dealve')
 conflicts=('dealve-tui')
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/dealve-linux-x86_64")

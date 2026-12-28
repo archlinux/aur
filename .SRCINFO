@@ -1,14 +1,14 @@
 pkgbase = dealve-tui-bin
 	pkgdesc = Delve into game deals from your terminal
 	pkgver = 1.0.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/kurama/dealve-tui
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
-	depends = openssl
+	depends = libgcc
+	depends = openssl-3
 	provides = dealve-tui
 	provides = dealve
 	conflicts = dealve-tui
