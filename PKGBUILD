@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=clarabel
-_pkgver=0.11.3
+_pkgver=0.11.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -26,8 +26,8 @@ optdepends=(
   r-tinytest
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('192e92c684776dfa34e7a294c3e674ef')
-b2sums=('112ac6ad2d8ee9931293e4ba42a6325a9002552fbd2342bab5bc0a4f63a8d99537237fba08ab937198dbb26a3c227c2e8edd612f2f7490dc3c98d40d7fc19583')
+md5sums=('171cc71e7871a1f48f22d50f5c059eac')
+b2sums=('57a2f853d1a53a627dade08f128f167fe7f965a571720008918616873a79f1fb223afc0ec52fa17a0ff51a10bad585e11742712dc710b71462e6ddda616b8008')
 
 build() {
   mkdir build
