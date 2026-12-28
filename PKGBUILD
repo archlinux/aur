@@ -14,7 +14,7 @@ conflicts=('open-cad-studio')
 
 noextract=("OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage")
 source=("OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage::https://github.com/HakanSeven12/OpenCADStudio/releases/download/v${pkgver}/OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage")
-sha256sums=('c726cb9587d388fc4f2cbaf5fe4072a17811d7ad29727130fc350126450f45c2')
+sha256sums=('f46e061359345ea916d5f45f76e6c53cfd4c183c5129f47853d1e0ebb782703d')
 
 options=('!strip')
 
