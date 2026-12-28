@@ -2,7 +2,7 @@
 # Made from linux/packaging/aur-cli/PKGBUILD in https://github.com/backmeupplz/plaintext: for each release its release
 # workflow fills in the version and the sums from the release's SHA256SUMS, signed by the release key, and pushes it here.
 pkgname=plaintext-bin
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
 pkgdesc='Post-quantum, end-to-end encrypted password manager: command line and MCP server'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/backmeupplz/plaintex
 source_x86_64=("plaintext-$pkgver-$pkgrel-x86_64.tar.gz::$_release/plaintext-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("plaintext-$pkgver-$pkgrel-aarch64.tar.gz::$_release/plaintext-aarch64-unknown-linux-musl.tar.gz")
 sha256sums=('2c25f03189db7cff9d30559cef7c46f381e4287c0cf868f1cb1c191fa7cddc97')
-sha256sums_x86_64=('08008cb51e85feaf9550a9a14259bd8e5a63c7180a779f1721cc98da3b38c65b')
-sha256sums_aarch64=('03dc713221d5a49e5d0d4ce548dc60b3da0dabaa4ba21c70addb88c478add080')
+sha256sums_x86_64=('378c0b076aeaf2417e37e5fd25be64f9c1027ad6af0241e709cb6bbc0caf4b97')
+sha256sums_aarch64=('cb308fa7f1aef7856ec9d4d9411d609e3e2a75c1d459a74d55c70233b6ef354d')
 
 package() {
   install -Dm755 plaintext "$pkgdir/usr/bin/plaintext"
