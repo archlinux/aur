@@ -1,10 +1,10 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=akima
-_pkgver=0.6-3.4
+_pkgver=0.6-3.6
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=6
+pkgrel=1
 pkgdesc="Interpolation of Irregularly and Regularly Spaced Data"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -16,8 +16,8 @@ makedepends=(
   gcc-fortran
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('55d36a85ecb1c2f82d22bdcec6f9ee3e')
-b2sums=('688c8d0319290f16379c526fae9a2b7ee7cd69704dae0a4b8f1387f14d92780f2d3c657d0d1fac3fc3239ae58ba183b1a8a5d522c23c85c88c15452acb9af8c0')
+md5sums=('fc24e4bbb9b7c27863307a1a760208e6')
+b2sums=('f2a9529433fbcc0319f3168be5c590baa3331b9e2a84b901ddf2af087f1c52008a46a872d3252466b60e5faeea16528c8aec8de8afdb214f6f48c894b703392a')
 
 build() {
   mkdir build
