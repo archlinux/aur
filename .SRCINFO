@@ -1,0 +1,38 @@
+pkgbase = libfprint-focaltech-moh
+	pkgdesc = EXPERIMENTAL Focaltech MoH support
+	pkgver = 1.94.100
+	pkgrel = 1
+	url = https://https://fprint.freedesktop.org/
+	arch = x86_64
+	groups = fprint
+	license = LGPL-2.1-or-later
+	checkdepends = cairo
+	checkdepends = umockdev
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = gtk-doc
+	makedepends = meson
+	makedepends = python-cairo
+	makedepends = python-gobject
+	makedepends = systemd
+	depends = libgcc
+	depends = glib2
+	depends = glibc
+	depends = libgudev
+	depends = libgusb
+	depends = openssl
+	depends = pixman
+	provides = libfprint-2.so
+	provides = libfprint=1.94.100
+	conflicts = libfprint
+	source = git+https://gitlab.freedesktop.org/libfprint/libfprint.git#tag=v1.94.100
+	source = 0001-focaltech-moh-support.patch
+	source = 0002-focaltech-moh-add-more-pids.patch
+	source = 0003-focaltech-moh-experimental.patch
+	sha256sums = 18fcee9ffb2adb9ba2ea229850e9266d0bcad2df5fad556beffce6c8ba84f192
+	sha256sums = 1b931a050637989e17f5bc10e7977bff577cf77b09b06c9373be7579f06562fd
+	sha256sums = c990148949781d7b95e064e647b93b3274b2e342d3f5f3e4b505edbc4efc60bb
+	sha256sums = 730c0d2402200e343da642230d6c48ae1102c1404c364d5656c7ad035cb2320c
+
+pkgname = libfprint-focaltech-moh

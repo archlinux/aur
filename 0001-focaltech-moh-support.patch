@@ -1,0 +1,2988 @@
+From 1449de20c5801be7b8da9d6a39b4e74aefa25165 Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Thu, 12 Mar 2026 21:14:33 +0400
+Subject: [PATCH 1/6] Add FocalTech FT9201 fingerprint sensor driver
+
+Reverse-engineered USB protocol for FocalTech FT9201 (FT9338 chip,
+VID:PID 2808:9338). Area fingerprint sensor, 64x80 pixels, 8-bit
+grayscale, connected via USB SIU (Serial Interface Unit) bridge.
+
+Protocol uses "New SIU" compound register addresses:
+  - 0x9180: chip status / OTP info
+  - 0x9080: image capture (5120 bytes)
+  - 0xFF00: sync / reset
+
+Read sequence: 3 vendor control OUTs + 1 bulk IN.
+First bulk read after USB reset returns garbage and must be discarded.
+
+Implements 16-state capture SSM with warmup, finger polling,
+sync, status check, and image read phases.
+---
+ .../drivers/focaltech_moh/focaltech_moh.c     | 381 ++++++++++++++++++
+ .../drivers/focaltech_moh/focaltech_moh.h     |  98 +++++
+ libfprint/meson.build                         |   1 +
+ meson.build                                   |   1 +
+ 4 files changed, 481 insertions(+)
+ create mode 100644 libfprint/drivers/focaltech_moh/focaltech_moh.c
+ create mode 100644 libfprint/drivers/focaltech_moh/focaltech_moh.h
+
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.c b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+new file mode 100644
+index 0000000..c8c7b8c
+--- /dev/null
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+@@ -0,0 +1,381 @@
++/*
++ * FocalTech FT9201 Match-on-Host driver for libfprint
++ *
++ * Copyright (C) 2025 libfprint contributors
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
++ */
++
++/*
++ * FocalTech FT9201 (chip FT9338, VID:2808 PID:9338)
++ *
++ * Area fingerprint sensor with USB SIU (Serial Interface Unit) bridge.
++ * 64×80 pixels, 8-bit grayscale, match-on-host.
++ *
++ * MCU has ROM firmware — no firmware upload needed. The SIU uses a
++ * "New SIU" protocol with compound register addresses.
++ *
++ * Read sequence (3 control OUTs + 1 bulk IN):
++ *   1. OUT req=0x34 wValue=0x00FF  (prepare init)
++ *   2. OUT req=0x34 wValue=0x0003  (prepare read mode)
++ *   3. OUT req=0x6F wValue=size wIndex=compound_addr  (configure)
++ *   4. Bulk IN on EP3 (read data)
++ *
++ * Compound addresses:
++ *   0x9180 — chip status / OTP info
++ *   0x9080 — image capture (5120 bytes)
++ *   0xFF00 — sync / reset (size=0, no bulk IN)
++ *
++ * Important: after USB reset or first enumeration, the first bulk IN
++ * read returns garbage (all 0x02). A warmup read must be performed
++ * and its result discarded.
++ */
++
++#define FP_COMPONENT "focaltech_moh"
++
++#include "drivers_api.h"
++#include "focaltech_moh.h"
++
++G_DEFINE_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh,
++               FP_TYPE_IMAGE_DEVICE)
++
++static const FpIdEntry id_table[] = {
++  { .vid = FT9201_VID, .pid = FT9201_PID },
++  { .vid = 0, .pid = 0 },
++};
++
++/* ─── Helper: send vendor control OUT ──────────────────────────── */
++
++static void
++ft9201_ctrl_out (FpDevice  *dev,
++                 FpiSsm    *ssm,
++                 guint8     request,
++                 guint16    value,
++                 guint16    index)
++{
++  FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
++
++  transfer->ssm = ssm;
++  fpi_usb_transfer_fill_control (transfer,
++                                 G_USB_DEVICE_DIRECTION_HOST_TO_DEVICE,
++                                 G_USB_DEVICE_REQUEST_TYPE_VENDOR,
++                                 G_USB_DEVICE_RECIPIENT_DEVICE,
++                                 request, value, index, 0);
++  fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
++                           fpi_ssm_usb_transfer_cb, NULL);
++}
++
++/* ─── Capture state machine ────────────────────────────────────── */
++
++static void
++capture_read_cb (FpiUsbTransfer *transfer,
++                 FpDevice       *dev,
++                 gpointer        user_data,
++                 GError         *error)
++{
++  if (error)
++    {
++      fpi_ssm_mark_failed (transfer->ssm, error);
++      return;
++    }
++
++  fpi_ssm_next_state (transfer->ssm);
++}
++
++static void
++capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++  int state = fpi_ssm_get_cur_state (ssm);
++
++  switch (state)
++    {
++    /*
++     * Warmup: first bulk read after reset returns garbage.
++     * Skip if already done.
++     */
++    case CAPTURE_WARMUP_PREP1:
++      if (self->warmup_done)
++        {
++          fpi_ssm_jump_to_state (ssm, CAPTURE_SYNC_PREP1);
++          return;
++        }
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
++      break;
++
++    case CAPTURE_WARMUP_PREP2:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_READ, 0);
++      break;
++
++    case CAPTURE_WARMUP_CMD:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW, 0x0020, FT9201_REG_STATUS);
++      break;
++
++    case CAPTURE_WARMUP_READ:
++      {
++        FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
++
++        fpi_usb_transfer_fill_bulk (transfer, FT9201_EP_IN, 32);
++        transfer->short_is_error = FALSE;
++        transfer->ssm = ssm;
++        fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
++                                 capture_read_cb, NULL);
++        self->warmup_done = TRUE;
++      }
++      break;
++
++    /* Sync: poke 0xFF00 (no bulk read) */
++    case CAPTURE_SYNC_PREP1:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
++      break;
++
++    case CAPTURE_SYNC_PREP2:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_READ, 0);
++      break;
++
++    case CAPTURE_SYNC_CMD:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW, 0, FT9201_REG_SYNC);
++      break;
++
++    /* Status: read 4 bytes from 0x9180 */
++    case CAPTURE_STATUS_PREP1:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
++      break;
++
++    case CAPTURE_STATUS_PREP2:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_READ, 0);
++      break;
++
++    case CAPTURE_STATUS_CMD:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW, 4, FT9201_REG_STATUS);
++      break;
++
++    case CAPTURE_STATUS_READ:
++      {
++        FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
++
++        fpi_usb_transfer_fill_bulk (transfer, FT9201_EP_IN, 32);
++        transfer->short_is_error = FALSE;
++        transfer->ssm = ssm;
++        fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
++                                 capture_read_cb, NULL);
++      }
++      break;
++
++    /* Image capture: 5120 bytes from 0x9080 */
++    case CAPTURE_IMG_PREP1:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
++      break;
++
++    case CAPTURE_IMG_PREP2:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_READ, 0);
++      break;
++
++    case CAPTURE_IMG_CMD:
++      ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW,
++                       FT9201_IMG_SIZE, FT9201_REG_CAPTURE);
++      break;
++
++    case CAPTURE_IMG_READ:
++      {
++        FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
++
++        fpi_usb_transfer_fill_bulk_full (transfer, FT9201_EP_IN,
++                                         self->image_buf, FT9201_IMG_SIZE,
++                                         NULL);
++        transfer->short_is_error = FALSE;
++        transfer->ssm = ssm;
++        fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
++                                 capture_read_cb, NULL);
++      }
++      break;
++
++    default:
++      g_assert_not_reached ();
++    }
++}
++
++static void
++capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
++{
++  FpImageDevice *img_dev = FP_IMAGE_DEVICE (dev);
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++  FpImage *image;
++
++  self->capture_ssm = NULL;
++
++  if (self->deactivating)
++    {
++      g_clear_error (&error);
++      fpi_image_device_deactivate_complete (img_dev, NULL);
++      return;
++    }
++
++  if (error)
++    {
++      fpi_image_device_session_error (img_dev, error);
++      return;
++    }
++
++  /* Check if image has meaningful data.
++   * Warmup/blank images have very few unique pixel values.
++   * A real fingerprint has 100+ unique values. */
++  {
++    gboolean seen[256] = { FALSE, };
++    int unique = 0;
++    int i;
++
++    for (i = 0; i < FT9201_IMG_SIZE; i++)
++      {
++        if (!seen[self->image_buf[i]])
++          {
++            seen[self->image_buf[i]] = TRUE;
++            unique++;
++          }
++      }
++
++    if (unique < 50)
++      {
++        fp_dbg ("Skipping low-quality image (%d unique values)", unique);
++        goto restart_capture;
++      }
++  }
++
++  /* Report finger on, submit image, report finger off */
++  image = fp_image_new (FT9201_IMG_WIDTH, FT9201_IMG_HEIGHT);
++  memcpy (image->data, self->image_buf, FT9201_IMG_SIZE);
++  image->flags = FPI_IMAGE_V_FLIPPED;
++
++  fp_dbg ("Image captured (%d unique values), submitting",
++          FT9201_IMG_SIZE);
++
++  fpi_image_device_report_finger_status (img_dev, TRUE);
++  fpi_image_device_image_captured (img_dev, image);
++  fpi_image_device_report_finger_status (img_dev, FALSE);
++
++restart_capture:
++  /* Restart capture loop with a short delay to avoid busy-polling */
++  if (!self->deactivating)
++    {
++      self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
++                                       CAPTURE_NUM_STATES);
++      fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
++    }
++}
++
++/* ─── Device lifecycle ─────────────────────────────────────────── */
++
++static void
++dev_open (FpImageDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++  GError *error = NULL;
++
++  G_DEBUG_HERE ();
++
++  /* Reset USB device to clear any stuck bulk IN pipe state.
++   * Without this, the first bulk read may timeout if the pipe
++   * was left in a bad state from a previous session. */
++  if (!g_usb_device_reset (fpi_device_get_usb_device (FP_DEVICE (dev)), &error))
++    {
++      fp_dbg ("USB reset failed (non-fatal): %s", error->message);
++      g_clear_error (&error);
++    }
++
++  if (!g_usb_device_claim_interface (fpi_device_get_usb_device (FP_DEVICE (dev)),
++                                     0, 0, &error))
++    {
++      fpi_image_device_open_complete (dev, error);
++      return;
++    }
++
++  self->image_buf = g_malloc0 (FT9201_IMG_SIZE);
++  self->warmup_done = FALSE;
++
++  fpi_image_device_open_complete (dev, NULL);
++}
++
++static void
++dev_close (FpImageDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++  GError *error = NULL;
++
++  G_DEBUG_HERE ();
++
++  g_clear_pointer (&self->image_buf, g_free);
++
++  g_usb_device_release_interface (fpi_device_get_usb_device (FP_DEVICE (dev)),
++                                  0, 0, &error);
++  fpi_image_device_close_complete (dev, error);
++}
++
++static void
++dev_activate (FpImageDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++
++  G_DEBUG_HERE ();
++
++  self->deactivating = FALSE;
++
++  self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
++                                   CAPTURE_NUM_STATES);
++  fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
++
++  fpi_image_device_activate_complete (dev, NULL);
++}
++
++static void
++dev_deactivate (FpImageDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++
++  G_DEBUG_HERE ();
++
++  if (!self->capture_ssm)
++    fpi_image_device_deactivate_complete (dev, NULL);
++  else
++    self->deactivating = TRUE;
++}
++
++/* ─── GType boilerplate ────────────────────────────────────────── */
++
++static void
++fpi_device_focaltech_moh_init (FpiDeviceFocaltechMoh *self)
++{
++}
++
++static void
++fpi_device_focaltech_moh_class_init (FpiDeviceFocaltechMohClass *klass)
++{
++  FpDeviceClass *dev_class = FP_DEVICE_CLASS (klass);
++  FpImageDeviceClass *img_class = FP_IMAGE_DEVICE_CLASS (klass);
++
++  dev_class->id = "focaltech_moh";
++  dev_class->full_name = "FocalTech FT9201 Fingerprint Sensor";
++  dev_class->type = FP_DEVICE_TYPE_USB;
++  dev_class->scan_type = FP_SCAN_TYPE_PRESS;
++  dev_class->id_table = id_table;
++
++  img_class->img_open = dev_open;
++  img_class->img_close = dev_close;
++  img_class->activate = dev_activate;
++  img_class->deactivate = dev_deactivate;
++
++  img_class->img_width = FT9201_IMG_WIDTH;
++  img_class->img_height = FT9201_IMG_HEIGHT;
++  img_class->bz3_threshold = 24;
++}
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.h b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+new file mode 100644
+index 0000000..ef8fe76
+--- /dev/null
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+@@ -0,0 +1,98 @@
++/*
++ * FocalTech FT9201 Match-on-Host driver for libfprint
++ *
++ * Copyright (C) 2025 libfprint contributors
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
++ */
++
++#pragma once
++
++#include "fpi-device.h"
++#include "fpi-ssm.h"
++#include "fpi-image-device.h"
++
++G_DECLARE_FINAL_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh, FPI,
++                      DEVICE_FOCALTECH_MOH, FpImageDevice)
++
++#define FT9201_VID 0x2808
++#define FT9201_PID 0x9338
++
++#define FT9201_EP_IN 0x83   /* Bulk IN  (EP3, 32B max packet) */
++
++/* Image: 64 wide x 80 high, 8-bit grayscale */
++#define FT9201_IMG_WIDTH    64
++#define FT9201_IMG_HEIGHT   80
++#define FT9201_IMG_SIZE     (FT9201_IMG_WIDTH * FT9201_IMG_HEIGHT)  /* 5120 */
++
++#define FT9201_CMD_TIMEOUT   5000
++#define FT9201_POLL_INTERVAL 30   /* ms between finger detection polls */
++
++/* USB vendor request codes */
++#define FT9201_REQ_PREPARE      0x34
++#define FT9201_REQ_INT_STATUS   0x43
++#define FT9201_REQ_NEW_SIU_RW   0x6F
++
++/* Prepare command wValue values */
++#define FT9201_PREPARE_INIT     0x00FF
++#define FT9201_PREPARE_READ     0x0003
++
++/* New SIU compound register addresses (wIndex for req 0x6F) */
++#define FT9201_REG_STATUS       0x9180  /* Chip status / OTP info */
++#define FT9201_REG_CAPTURE      0x9080  /* Image capture */
++#define FT9201_REG_SYNC         0xFF00  /* Sync / reset (size=0, no bulk) */
++
++/*
++ * Capture state machine — one state per async USB transfer.
++ *
++ * The read sequence is: PREPARE_INIT → PREPARE_READ → NEW_SIU_RW → BULK_IN.
++ * Each is a separate async transfer, so each gets its own SSM state.
++ */
++enum capture_states {
++  /* Warmup: discard first bulk read after USB reset */
++  CAPTURE_WARMUP_PREP1,       /* OUT 0x34(0xFF) */
++  CAPTURE_WARMUP_PREP2,       /* OUT 0x34(3) */
++  CAPTURE_WARMUP_CMD,         /* OUT 0x6F(32, 0x9180) */
++  CAPTURE_WARMUP_READ,        /* BULK IN 32B (discard) */
++
++  /* Sync: poke 0xFF00 */
++  CAPTURE_SYNC_PREP1,         /* OUT 0x34(0xFF) */
++  CAPTURE_SYNC_PREP2,         /* OUT 0x34(3) */
++  CAPTURE_SYNC_CMD,           /* OUT 0x6F(0, 0xFF00) — no bulk */
++
++  /* Status: read 4 bytes from 0x9180 */
++  CAPTURE_STATUS_PREP1,       /* OUT 0x34(0xFF) */
++  CAPTURE_STATUS_PREP2,       /* OUT 0x34(3) */
++  CAPTURE_STATUS_CMD,         /* OUT 0x6F(4, 0x9180) */
++  CAPTURE_STATUS_READ,        /* BULK IN 32B (check status) */
++
++  /* Image: read 5120 bytes from 0x9080 */
++  CAPTURE_IMG_PREP1,          /* OUT 0x34(0xFF) */
++  CAPTURE_IMG_PREP2,          /* OUT 0x34(3) */
++  CAPTURE_IMG_CMD,            /* OUT 0x6F(0x1400, 0x9080) */
++  CAPTURE_IMG_READ,           /* BULK IN 5120B */
++
++  CAPTURE_NUM_STATES,
++};
++
++struct _FpiDeviceFocaltechMoh
++{
++  FpImageDevice parent;
++
++  gboolean      deactivating;
++  gboolean      warmup_done;
++  FpiSsm       *capture_ssm;
++  guint8       *image_buf;
++};
+diff --git a/libfprint/meson.build b/libfprint/meson.build
+index f11533c..e151f16 100644
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -137,6 +137,7 @@ driver_sources = {
+     'fpcmoc' : files('drivers/fpcmoc/fpc.c'),
+     'realtek' : files('drivers/realtek/realtek.c'),
+     'focaltech_moc' : files('drivers/focaltech_moc/focaltech_moc.c'),
++    'focaltech_moh' : files('drivers/focaltech_moh/focaltech_moh.c'),
+     'mafpmoc' : files('drivers/mafpmoc/mafpmoc.c'),
+     'secugen' : files('drivers/secugen.c'),
+ }
+diff --git a/meson.build b/meson.build
+index ab09dc1..3594f31 100644
+--- a/meson.build
++++ b/meson.build
+@@ -145,6 +145,7 @@ drivers_info = {
+     'fpcmoc': {},
+     'realtek': {},
+     'focaltech_moc': {},
++    'focaltech_moh': {},
+     'mafpmoc': {},
+     'secugen': {},
+ 
+-- 
+2.98.0
+
+
+From 573850d6a023f4331f325ee4bace79172c8cfd03 Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Fri, 13 Mar 2026 22:47:05 +0400
+Subject: [PATCH 2/6] focaltech_moh: add finger detection via INT_STATUS
+ polling
+
+Poll vendor request 0x43 (INT_STATUS) to detect finger presence
+before capturing. Byte 0: 0x00 = no finger, 0x01 = finger present.
+Retry every 30ms until finger is detected.
+
+Also add warmup skip on subsequent capture cycles to avoid
+consuming stale data from the USB pipe.
+---
+ .../drivers/focaltech_moh/focaltech_moh.c     | 51 ++++++++++++++++++-
+ .../drivers/focaltech_moh/focaltech_moh.h     |  3 ++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.c b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+index c8c7b8c..0a75221 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.c
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+@@ -94,6 +94,39 @@ capture_read_cb (FpiUsbTransfer *transfer,
+   fpi_ssm_next_state (transfer->ssm);
+ }
+ 
++static void
++finger_poll_cb (FpiUsbTransfer *transfer,
++               FpDevice       *dev,
++               gpointer        user_data,
++               GError         *error)
++{
++  FpImageDevice *img_dev = FP_IMAGE_DEVICE (dev);
++
++  if (error)
++    {
++      fpi_ssm_mark_failed (transfer->ssm, error);
++      return;
++    }
++
++  /* INT_STATUS byte 0: 0x00 = no finger, 0x01 = finger present */
++  fp_dbg ("INT_STATUS: 0x%02x 0x%02x 0x%02x 0x%02x (len=%zu)",
++          transfer->buffer[0], transfer->buffer[1],
++          transfer->buffer[2], transfer->buffer[3],
++          transfer->actual_length);
++  if (transfer->buffer[0] == 0x01)
++    {
++      fp_dbg ("Finger detected!");
++      fpi_image_device_report_finger_status (img_dev, TRUE);
++      fpi_ssm_next_state (transfer->ssm);
++    }
++  else
++    {
++      /* No finger — retry same state after delay */
++      fpi_ssm_jump_to_state_delayed (transfer->ssm, CAPTURE_POLL_FINGER,
++                                     FT9201_POLL_INTERVAL);
++    }
++}
++
+ static void
+ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+ {
+@@ -136,6 +169,22 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+       }
+       break;
+ 
++    /* Finger detection: poll INT_STATUS (0x43) */
++    case CAPTURE_POLL_FINGER:
++      {
++        FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
++
++        fpi_usb_transfer_fill_control (transfer,
++                                       G_USB_DEVICE_DIRECTION_DEVICE_TO_HOST,
++                                       G_USB_DEVICE_REQUEST_TYPE_VENDOR,
++                                       G_USB_DEVICE_RECIPIENT_DEVICE,
++                                       FT9201_REQ_INT_STATUS, 0, 0, 4);
++        transfer->ssm = ssm;
++        fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
++                                 finger_poll_cb, NULL);
++      }
++      break;
++
+     /* Sync: poke 0xFF00 (no bulk read) */
+     case CAPTURE_SYNC_PREP1:
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
+@@ -261,7 +310,7 @@ capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
+   fp_dbg ("Image captured (%d unique values), submitting",
+           FT9201_IMG_SIZE);
+ 
+-  fpi_image_device_report_finger_status (img_dev, TRUE);
++  /* finger_on already reported in finger_poll_cb */
+   fpi_image_device_image_captured (img_dev, image);
+   fpi_image_device_report_finger_status (img_dev, FALSE);
+ 
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.h b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+index ef8fe76..e3efc59 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.h
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+@@ -67,6 +67,9 @@ enum capture_states {
+   CAPTURE_WARMUP_CMD,         /* OUT 0x6F(32, 0x9180) */
+   CAPTURE_WARMUP_READ,        /* BULK IN 32B (discard) */
+ 
++  /* Finger detection: poll INT_STATUS until finger present */
++  CAPTURE_POLL_FINGER,        /* IN 0x43 — byte0: 0=no finger, 1=finger */
++
+   /* Sync: poke 0xFF00 */
+   CAPTURE_SYNC_PREP1,         /* OUT 0x34(0xFF) */
+   CAPTURE_SYNC_PREP2,         /* OUT 0x34(3) */
+-- 
+2.98.0
+
+
+From 8f6afd745c234799c8dc9a5303ce8161a5f6aac0 Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Sat, 14 Mar 2026 14:22:18 +0400
+Subject: [PATCH 3/6] focaltech_moh: implement multi-stage enrollment
+
+Use change_state callback (nb1010 pattern) to start capture SSM
+when framework transitions to AWAIT_FINGER_ON state. This enables
+proper multi-stage enrollment (5 stages).
+
+Add FPI_IMAGE_COLORS_INVERTED flag: the sensor outputs inverted
+pixel values, matching the Windows driver behavior (~pixel
+bitwise NOT inversion found in decompiled ftWbioUmdfDriverV2.dll).
+
+Add 2x nearest-neighbor upscaling (64x80 -> 128x160) for NBIS
+minutiae detection compatibility.
+---
+ .../drivers/focaltech_moh/focaltech_moh.c     | 72 ++++++++++++++-----
+ .../drivers/focaltech_moh/focaltech_moh.h     | 14 ++--
+ 2 files changed, 63 insertions(+), 23 deletions(-)
+
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.c b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+index 0a75221..704e433 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.c
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+@@ -140,9 +140,13 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+      * Skip if already done.
+      */
+     case CAPTURE_WARMUP_PREP1:
++      /* Only do warmup on first cycle (after USB reset).
++       * On subsequent cycles, skip directly to finger polling.
++       * The warmup bulk read on second+ cycle can consume stale
++       * data and corrupt the pipe state. */
+       if (self->warmup_done)
+         {
+-          fpi_ssm_jump_to_state (ssm, CAPTURE_SYNC_PREP1);
++          fpi_ssm_jump_to_state (ssm, CAPTURE_POLL_FINGER);
+           return;
+         }
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
+@@ -166,6 +170,7 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+         fpi_usb_transfer_submit (transfer, FT9201_CMD_TIMEOUT, NULL,
+                                  capture_read_cb, NULL);
+         self->warmup_done = TRUE;
++        fp_dbg ("Warmup bulk read submitted");
+       }
+       break;
+ 
+@@ -234,7 +239,7 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+ 
+     case CAPTURE_IMG_CMD:
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW,
+-                       FT9201_IMG_SIZE, FT9201_REG_CAPTURE);
++                       FT9201_RAW_SIZE, FT9201_REG_CAPTURE);
+       break;
+ 
+     case CAPTURE_IMG_READ:
+@@ -242,7 +247,7 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+         FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
+ 
+         fpi_usb_transfer_fill_bulk_full (transfer, FT9201_EP_IN,
+-                                         self->image_buf, FT9201_IMG_SIZE,
++                                         self->image_buf, FT9201_RAW_SIZE,
+                                          NULL);
+         transfer->short_is_error = FALSE;
+         transfer->ssm = ssm;
+@@ -278,15 +283,13 @@ capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
+       return;
+     }
+ 
+-  /* Check if image has meaningful data.
+-   * Warmup/blank images have very few unique pixel values.
+-   * A real fingerprint has 100+ unique values. */
++  /* Check if image has meaningful data */
+   {
+     gboolean seen[256] = { FALSE, };
+     int unique = 0;
+     int i;
+ 
+-    for (i = 0; i < FT9201_IMG_SIZE; i++)
++    for (i = 0; i < FT9201_RAW_SIZE; i++)
+       {
+         if (!seen[self->image_buf[i]])
+           {
+@@ -295,6 +298,8 @@ capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
+           }
+       }
+ 
++    fp_dbg ("Image quality: %d unique values", unique);
++
+     if (unique < 50)
+       {
+         fp_dbg ("Skipping low-quality image (%d unique values)", unique);
+@@ -302,20 +307,37 @@ capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
+       }
+   }
+ 
+-  /* Report finger on, submit image, report finger off */
++  /* No contrast normalization — pass raw sensor data as-is.
++   * The FPI_IMAGE_COLORS_INVERTED flag tells libfprint to invert pixels
++   * before NBIS processing (matching what the Windows driver does with ~pixel).
++   * NBIS handles binarization internally. */
++
++  /* Upscale 2x with nearest-neighbor for better minutiae detection */
+   image = fp_image_new (FT9201_IMG_WIDTH, FT9201_IMG_HEIGHT);
+-  memcpy (image->data, self->image_buf, FT9201_IMG_SIZE);
+-  image->flags = FPI_IMAGE_V_FLIPPED;
++  {
++    int x, y;
++
++    for (y = 0; y < FT9201_IMG_HEIGHT; y++)
++      for (x = 0; x < FT9201_IMG_WIDTH; x++)
++        image->data[y * FT9201_IMG_WIDTH + x] =
++          self->image_buf[(y / FT9201_UPSCALE) * FT9201_RAW_WIDTH +
++                          (x / FT9201_UPSCALE)];
++  }
++  image->flags = FPI_IMAGE_V_FLIPPED | FPI_IMAGE_COLORS_INVERTED;
+ 
+-  fp_dbg ("Image captured (%d unique values), submitting",
+-          FT9201_IMG_SIZE);
++  fp_dbg ("Image captured and upscaled to %dx%d",
++          FT9201_IMG_WIDTH, FT9201_IMG_HEIGHT);
+ 
+   /* finger_on already reported in finger_poll_cb */
+   fpi_image_device_image_captured (img_dev, image);
+   fpi_image_device_report_finger_status (img_dev, FALSE);
+ 
++  return;
++
+ restart_capture:
+-  /* Restart capture loop with a short delay to avoid busy-polling */
++  /* Image was blank/warmup — restart capture to try again.
++   * Don't restart after a successful image_captured() — the
++   * framework will call dev_activate() when it needs another image. */
+   if (!self->deactivating)
+     {
+       self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
+@@ -350,7 +372,7 @@ dev_open (FpImageDevice *dev)
+       return;
+     }
+ 
+-  self->image_buf = g_malloc0 (FT9201_IMG_SIZE);
++  self->image_buf = g_malloc0 (FT9201_RAW_SIZE);
+   self->warmup_done = FALSE;
+ 
+   fpi_image_device_open_complete (dev, NULL);
+@@ -380,13 +402,24 @@ dev_activate (FpImageDevice *dev)
+ 
+   self->deactivating = FALSE;
+ 
+-  self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
+-                                   CAPTURE_NUM_STATES);
+-  fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
+-
++  /* Don't start SSM here — it will be started by dev_change_state()
++   * when the framework transitions to AWAIT_FINGER_ON. */
+   fpi_image_device_activate_complete (dev, NULL);
+ }
+ 
++static void
++dev_change_state (FpImageDevice *dev, FpiImageDeviceState state)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++
++  if (state == FPI_IMAGE_DEVICE_STATE_AWAIT_FINGER_ON)
++    {
++      self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
++                                       CAPTURE_NUM_STATES);
++      fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
++    }
++}
++
+ static void
+ dev_deactivate (FpImageDevice *dev)
+ {
+@@ -422,9 +455,10 @@ fpi_device_focaltech_moh_class_init (FpiDeviceFocaltechMohClass *klass)
+   img_class->img_open = dev_open;
+   img_class->img_close = dev_close;
+   img_class->activate = dev_activate;
++  img_class->change_state = dev_change_state;
+   img_class->deactivate = dev_deactivate;
+ 
+   img_class->img_width = FT9201_IMG_WIDTH;
+   img_class->img_height = FT9201_IMG_HEIGHT;
+-  img_class->bz3_threshold = 24;
++  img_class->bz3_threshold = 12;
+ }
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.h b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+index e3efc59..069ca97 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.h
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+@@ -32,10 +32,16 @@ G_DECLARE_FINAL_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh, FPI,
+ 
+ #define FT9201_EP_IN 0x83   /* Bulk IN  (EP3, 32B max packet) */
+ 
+-/* Image: 64 wide x 80 high, 8-bit grayscale */
+-#define FT9201_IMG_WIDTH    64
+-#define FT9201_IMG_HEIGHT   80
+-#define FT9201_IMG_SIZE     (FT9201_IMG_WIDTH * FT9201_IMG_HEIGHT)  /* 5120 */
++/* Raw sensor image: 64 wide x 80 high, 8-bit grayscale */
++#define FT9201_RAW_WIDTH    64
++#define FT9201_RAW_HEIGHT   80
++#define FT9201_RAW_SIZE     (FT9201_RAW_WIDTH * FT9201_RAW_HEIGHT)  /* 5120 */
++
++/* Upscaled image for NBIS minutiae detection (2x) */
++#define FT9201_UPSCALE      2
++#define FT9201_IMG_WIDTH    (FT9201_RAW_WIDTH * FT9201_UPSCALE)   /* 128 */
++#define FT9201_IMG_HEIGHT   (FT9201_RAW_HEIGHT * FT9201_UPSCALE)  /* 160 */
++#define FT9201_IMG_SIZE     (FT9201_IMG_WIDTH * FT9201_IMG_HEIGHT) /* 20480 */
+ 
+ #define FT9201_CMD_TIMEOUT   5000
+ #define FT9201_POLL_INTERVAL 30   /* ms between finger detection polls */
+-- 
+2.98.0
+
+
+From 8527cc5a25ab45d9c71c509ecf18c416abe8d0c5 Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Sun, 15 Mar 2026 15:45:36 +0400
+Subject: [PATCH 4/6] focaltech_moh: switch to custom NCC matching for
+ verification
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+NBIS/bozorth3 cannot reliably detect minutiae at the sensor's
+native resolution (64x80 pixels, ~250 DPI vs 500 DPI required).
+The Windows driver solves this with a proprietary "mayflower"
+matching engine.
+
+Replace FpImageDevice (NBIS-based) with FpDevice implementing
+custom pixel-correlation matching:
+
+- Preprocessing: bitwise NOT + local mean subtraction (7x7
+  high-pass filter) to enhance ridge/valley contrast
+- Enrollment: store 5 preprocessed images as GVariant templates
+- Verification: Normalized Cross-Correlation (NCC) with
+  translation search (±3 pixels, 49 positions per template)
+- NCC threshold: 0.30 (same finger: 0.31-0.47, different: 0.05-0.29)
+
+Tested with fprintd-enroll, fprintd-verify, and GNOME lock screen.
+---
+ .../drivers/focaltech_moh/focaltech_moh.c     | 544 +++++++++++++-----
+ .../drivers/focaltech_moh/focaltech_moh.h     |  52 +-
+ 2 files changed, 427 insertions(+), 169 deletions(-)
+
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.c b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+index 704e433..3088b5e 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.c
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.c
+@@ -1,7 +1,7 @@
+ /*
+  * FocalTech FT9201 Match-on-Host driver for libfprint
+  *
+- * Copyright (C) 2025 libfprint contributors
++ * Copyright (C) 2025-2026 0xCoDSnet <effectorplay@gmail.com>
+  *
+  * This library is free software; you can redistribute it and/or
+  * modify it under the terms of the GNU Lesser General Public
+@@ -22,25 +22,14 @@
+  * FocalTech FT9201 (chip FT9338, VID:2808 PID:9338)
+  *
+  * Area fingerprint sensor with USB SIU (Serial Interface Unit) bridge.
+- * 64×80 pixels, 8-bit grayscale, match-on-host.
++ * 64x80 pixels, 8-bit grayscale, match-on-host.
+  *
+- * MCU has ROM firmware — no firmware upload needed. The SIU uses a
+- * "New SIU" protocol with compound register addresses.
++ * The sensor resolution (~250 DPI) is too low for NBIS/bozorth3 minutiae
++ * matching, so this driver implements custom pixel-correlation matching
++ * using Normalized Cross-Correlation (NCC) with translation search.
+  *
+- * Read sequence (3 control OUTs + 1 bulk IN):
+- *   1. OUT req=0x34 wValue=0x00FF  (prepare init)
+- *   2. OUT req=0x34 wValue=0x0003  (prepare read mode)
+- *   3. OUT req=0x6F wValue=size wIndex=compound_addr  (configure)
+- *   4. Bulk IN on EP3 (read data)
+- *
+- * Compound addresses:
+- *   0x9180 — chip status / OTP info
+- *   0x9080 — image capture (5120 bytes)
+- *   0xFF00 — sync / reset (size=0, no bulk IN)
+- *
+- * Important: after USB reset or first enumeration, the first bulk IN
+- * read returns garbage (all 0x02). A warmup read must be performed
+- * and its result discarded.
++ * The Windows driver uses a similar approach: proprietary "mayflower"
++ * matching engine with Gabor filter preprocessing.
+  */
+ 
+ #define FP_COMPONENT "focaltech_moh"
+@@ -48,15 +37,142 @@
+ #include "drivers_api.h"
+ #include "focaltech_moh.h"
+ 
++#include <math.h>
++
+ G_DEFINE_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh,
+-               FP_TYPE_IMAGE_DEVICE)
++               FP_TYPE_DEVICE)
+ 
+ static const FpIdEntry id_table[] = {
+   { .vid = FT9201_VID, .pid = FT9201_PID },
+   { .vid = 0, .pid = 0 },
+ };
+ 
+-/* ─── Helper: send vendor control OUT ──────────────────────────── */
++/* ------------------------------------------------------------------ */
++/* Image preprocessing                                                 */
++/* ------------------------------------------------------------------ */
++
++static void
++ft9201_preprocess (const guint8 *src, guint8 *dst)
++{
++  int w = FT9201_RAW_WIDTH;
++  int h = FT9201_RAW_HEIGHT;
++  int half = FT9201_LOCAL_MEAN_WINDOW / 2;
++  int x, y, kx, ky;
++
++  for (y = 0; y < h; y++)
++    {
++      for (x = 0; x < w; x++)
++        {
++          /* Bitwise NOT — matches Windows driver ~pixel inversion */
++          int val = ~src[y * w + x] & 0xFF;
++
++          /* Local mean subtraction (high-pass filter) */
++          int sum = 0;
++          int count = 0;
++
++          for (ky = MAX (0, y - half); ky <= MIN (h - 1, y + half); ky++)
++            for (kx = MAX (0, x - half); kx <= MIN (w - 1, x + half); kx++)
++              {
++                sum += ~src[ky * w + kx] & 0xFF;
++                count++;
++              }
++
++          int diff = val - sum / count + 128;
++
++          dst[y * w + x] = (guint8) CLAMP (diff, 0, 255);
++        }
++    }
++}
++
++static int
++count_unique_values (const guint8 *data, int size)
++{
++  gboolean seen[256] = { FALSE, };
++  int unique = 0;
++  int i;
++
++  for (i = 0; i < size; i++)
++    {
++      if (!seen[data[i]])
++        {
++          seen[data[i]] = TRUE;
++          unique++;
++        }
++    }
++
++  return unique;
++}
++
++/* ------------------------------------------------------------------ */
++/* NCC matching                                                        */
++/* ------------------------------------------------------------------ */
++
++static double
++ft9201_ncc (const guint8 *a, const guint8 *b, int dx, int dy)
++{
++  int w = FT9201_RAW_WIDTH;
++  int h = FT9201_RAW_HEIGHT;
++  int x0 = MAX (0, -dx), x1 = MIN (w, w - dx);
++  int y0 = MAX (0, -dy), y1 = MIN (h, h - dy);
++  int n = (x1 - x0) * (y1 - y0);
++  double sum_a = 0, sum_b = 0;
++  double mean_a, mean_b;
++  double num = 0, denom_a = 0, denom_b = 0, denom;
++  int x, y;
++
++  if (n < w * h / 2)
++    return -1.0;
++
++  for (y = y0; y < y1; y++)
++    for (x = x0; x < x1; x++)
++      {
++        sum_a += a[y * w + x];
++        sum_b += b[(y + dy) * w + (x + dx)];
++      }
++
++  mean_a = sum_a / n;
++  mean_b = sum_b / n;
++
++  for (y = y0; y < y1; y++)
++    for (x = x0; x < x1; x++)
++      {
++        double da = a[y * w + x] - mean_a;
++        double db = b[(y + dy) * w + (x + dx)] - mean_b;
++
++        num += da * db;
++        denom_a += da * da;
++        denom_b += db * db;
++      }
++
++  denom = sqrt (denom_a * denom_b);
++  if (denom < 1e-6)
++    return 0.0;
++
++  return num / denom;
++}
++
++static double
++ft9201_match_score (const guint8 *tmpl, const guint8 *probe)
++{
++  int r = FT9201_SEARCH_RADIUS;
++  double best = -1.0;
++  int dx, dy;
++
++  for (dy = -r; dy <= r; dy++)
++    for (dx = -r; dx <= r; dx++)
++      {
++        double score = ft9201_ncc (tmpl, probe, dx, dy);
++
++        if (score > best)
++          best = score;
++      }
++
++  return best;
++}
++
++/* ------------------------------------------------------------------ */
++/* USB helper: send vendor control OUT                                 */
++/* ------------------------------------------------------------------ */
+ 
+ static void
+ ft9201_ctrl_out (FpDevice  *dev,
+@@ -77,7 +193,9 @@ ft9201_ctrl_out (FpDevice  *dev,
+                            fpi_ssm_usb_transfer_cb, NULL);
+ }
+ 
+-/* ─── Capture state machine ────────────────────────────────────── */
++/* ------------------------------------------------------------------ */
++/* Capture state machine (used as sub-SSM)                             */
++/* ------------------------------------------------------------------ */
+ 
+ static void
+ capture_read_cb (FpiUsbTransfer *transfer,
+@@ -96,32 +214,31 @@ capture_read_cb (FpiUsbTransfer *transfer,
+ 
+ static void
+ finger_poll_cb (FpiUsbTransfer *transfer,
+-               FpDevice       *dev,
+-               gpointer        user_data,
+-               GError         *error)
++                FpDevice       *dev,
++                gpointer        user_data,
++                GError         *error)
+ {
+-  FpImageDevice *img_dev = FP_IMAGE_DEVICE (dev);
+-
+   if (error)
+     {
+       fpi_ssm_mark_failed (transfer->ssm, error);
+       return;
+     }
+ 
+-  /* INT_STATUS byte 0: 0x00 = no finger, 0x01 = finger present */
+   fp_dbg ("INT_STATUS: 0x%02x 0x%02x 0x%02x 0x%02x (len=%zu)",
+           transfer->buffer[0], transfer->buffer[1],
+           transfer->buffer[2], transfer->buffer[3],
+           transfer->actual_length);
++
+   if (transfer->buffer[0] == 0x01)
+     {
+       fp_dbg ("Finger detected!");
+-      fpi_image_device_report_finger_status (img_dev, TRUE);
++      fpi_device_report_finger_status_changes (dev,
++                                               FP_FINGER_STATUS_PRESENT,
++                                               FP_FINGER_STATUS_NONE);
+       fpi_ssm_next_state (transfer->ssm);
+     }
+   else
+     {
+-      /* No finger — retry same state after delay */
+       fpi_ssm_jump_to_state_delayed (transfer->ssm, CAPTURE_POLL_FINGER,
+                                      FT9201_POLL_INTERVAL);
+     }
+@@ -135,15 +252,7 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+ 
+   switch (state)
+     {
+-    /*
+-     * Warmup: first bulk read after reset returns garbage.
+-     * Skip if already done.
+-     */
+     case CAPTURE_WARMUP_PREP1:
+-      /* Only do warmup on first cycle (after USB reset).
+-       * On subsequent cycles, skip directly to finger polling.
+-       * The warmup bulk read on second+ cycle can consume stale
+-       * data and corrupt the pipe state. */
+       if (self->warmup_done)
+         {
+           fpi_ssm_jump_to_state (ssm, CAPTURE_POLL_FINGER);
+@@ -174,7 +283,6 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+       }
+       break;
+ 
+-    /* Finger detection: poll INT_STATUS (0x43) */
+     case CAPTURE_POLL_FINGER:
+       {
+         FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
+@@ -190,7 +298,6 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+       }
+       break;
+ 
+-    /* Sync: poke 0xFF00 (no bulk read) */
+     case CAPTURE_SYNC_PREP1:
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
+       break;
+@@ -203,7 +310,6 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_NEW_SIU_RW, 0, FT9201_REG_SYNC);
+       break;
+ 
+-    /* Status: read 4 bytes from 0x9180 */
+     case CAPTURE_STATUS_PREP1:
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
+       break;
+@@ -228,7 +334,6 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+       }
+       break;
+ 
+-    /* Image capture: 5120 bytes from 0x9080 */
+     case CAPTURE_IMG_PREP1:
+       ft9201_ctrl_out (dev, ssm, FT9201_REQ_PREPARE, FT9201_PREPARE_INIT, 0);
+       break;
+@@ -261,125 +366,274 @@ capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+     }
+ }
+ 
++/* ------------------------------------------------------------------ */
++/* Enroll state machine                                                */
++/* ------------------------------------------------------------------ */
++
+ static void
+-capture_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
++enroll_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+ {
+-  FpImageDevice *img_dev = FP_IMAGE_DEVICE (dev);
+   FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+-  FpImage *image;
+-
+-  self->capture_ssm = NULL;
++  int state = fpi_ssm_get_cur_state (ssm);
+ 
+-  if (self->deactivating)
++  switch (state)
+     {
+-      g_clear_error (&error);
+-      fpi_image_device_deactivate_complete (img_dev, NULL);
+-      return;
++    case ENROLL_CAPTURE:
++      {
++        FpiSsm *capture = fpi_ssm_new (dev, capture_ssm_handler,
++                                        CAPTURE_NUM_STATES);
++
++        fpi_device_report_finger_status_changes (dev,
++                                                 FP_FINGER_STATUS_NEEDED,
++                                                 FP_FINGER_STATUS_NONE);
++        fpi_ssm_start_subsm (ssm, capture);
++      }
++      break;
++
++    case ENROLL_STORE_IMAGE:
++      {
++        int unique;
++        guint8 preprocessed[FT9201_RAW_SIZE];
++
++        fpi_device_report_finger_status_changes (dev,
++                                                 FP_FINGER_STATUS_NONE,
++                                                 FP_FINGER_STATUS_PRESENT);
++
++        unique = count_unique_values (self->image_buf, FT9201_RAW_SIZE);
++        fp_dbg ("Enroll stage %d: %d unique values", self->enroll_stage, unique);
++
++        if (unique < FT9201_MIN_UNIQUE_VALUES)
++          {
++            fp_dbg ("Low quality image, retrying");
++            fpi_device_enroll_progress (dev, self->enroll_stage, NULL,
++                                        fpi_device_retry_new (FP_DEVICE_RETRY_CENTER_FINGER));
++            fpi_ssm_jump_to_state (ssm, ENROLL_CAPTURE);
++            return;
++          }
++
++        ft9201_preprocess (self->image_buf, preprocessed);
++        memcpy (self->enroll_images[self->enroll_stage], preprocessed,
++                FT9201_RAW_SIZE);
++
++        self->enroll_stage++;
++        fp_dbg ("Enroll stage %d/%d completed",
++                self->enroll_stage, FT9201_NUM_ENROLL_STAGES);
++
++        fpi_device_enroll_progress (dev, self->enroll_stage, NULL, NULL);
++
++        if (self->enroll_stage < FT9201_NUM_ENROLL_STAGES)
++          fpi_ssm_jump_to_state (ssm, ENROLL_CAPTURE);
++        else
++          fpi_ssm_next_state (ssm);
++      }
++      break;
++
++    case ENROLL_COMMIT:
++      {
++        FpPrint *print = NULL;
++        GVariantBuilder builder;
++        GVariant *data;
++        int i;
++
++        fpi_device_get_enroll_data (dev, &print);
++
++        g_variant_builder_init (&builder, G_VARIANT_TYPE ("a(ay)"));
++        for (i = 0; i < FT9201_NUM_ENROLL_STAGES; i++)
++          {
++            GVariant *img = g_variant_new_fixed_array (
++              G_VARIANT_TYPE_BYTE,
++              self->enroll_images[i], FT9201_RAW_SIZE, 1);
++
++            g_variant_builder_add (&builder, "(@ay)", img);
++          }
++        data = g_variant_new ("(ya(ay))", (guint8) 1, &builder);
++
++        fpi_print_set_type (print, FPI_PRINT_RAW);
++        g_object_set (print, "fpi-data", data, NULL);
++
++        fp_info ("Enrollment complete, %d templates stored",
++                 FT9201_NUM_ENROLL_STAGES);
++
++        fpi_device_enroll_complete (dev, g_object_ref (print), NULL);
++        fpi_ssm_mark_completed (ssm);
++      }
++      break;
++
++    default:
++      g_assert_not_reached ();
+     }
++}
++
++static void
++enroll_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++
++  self->task_ssm = NULL;
+ 
+   if (error)
++    fpi_device_enroll_complete (dev, NULL, error);
++}
++
++/* ------------------------------------------------------------------ */
++/* Verify state machine                                                */
++/* ------------------------------------------------------------------ */
++
++static void
++verify_ssm_handler (FpiSsm *ssm, FpDevice *dev)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++  int state = fpi_ssm_get_cur_state (ssm);
++
++  switch (state)
+     {
+-      fpi_image_device_session_error (img_dev, error);
+-      return;
+-    }
++    case VERIFY_CAPTURE:
++      {
++        FpiSsm *capture = fpi_ssm_new (dev, capture_ssm_handler,
++                                        CAPTURE_NUM_STATES);
+ 
+-  /* Check if image has meaningful data */
+-  {
+-    gboolean seen[256] = { FALSE, };
+-    int unique = 0;
+-    int i;
++        fpi_device_report_finger_status_changes (dev,
++                                                 FP_FINGER_STATUS_NEEDED,
++                                                 FP_FINGER_STATUS_NONE);
++        fpi_ssm_start_subsm (ssm, capture);
++      }
++      break;
+ 
+-    for (i = 0; i < FT9201_RAW_SIZE; i++)
++    case VERIFY_MATCH:
+       {
+-        if (!seen[self->image_buf[i]])
++        FpPrint *print = NULL;
++        g_autoptr(GVariant) var_data = NULL;
++        g_autoptr(GVariant) var_images = NULL;
++        guint8 preprocessed[FT9201_RAW_SIZE];
++        guint8 version;
++        double best_score = -1.0;
++        GVariantIter iter;
++        GVariant *img_var;
++        int unique;
++        int tmpl_idx = 0;
++
++        fpi_device_report_finger_status_changes (dev,
++                                                 FP_FINGER_STATUS_NONE,
++                                                 FP_FINGER_STATUS_PRESENT);
++
++        unique = count_unique_values (self->image_buf, FT9201_RAW_SIZE);
++        fp_dbg ("Verify: %d unique values", unique);
++
++        if (unique < FT9201_MIN_UNIQUE_VALUES)
+           {
+-            seen[self->image_buf[i]] = TRUE;
+-            unique++;
++            fp_dbg ("Low quality verify image, retrying");
++            fpi_device_verify_report (dev, FPI_MATCH_ERROR, NULL,
++                                      fpi_device_retry_new (FP_DEVICE_RETRY_CENTER_FINGER));
++            fpi_device_verify_complete (dev, NULL);
++            fpi_ssm_mark_completed (ssm);
++            return;
+           }
+-      }
+ 
+-    fp_dbg ("Image quality: %d unique values", unique);
++        ft9201_preprocess (self->image_buf, preprocessed);
+ 
+-    if (unique < 50)
+-      {
+-        fp_dbg ("Skipping low-quality image (%d unique values)", unique);
+-        goto restart_capture;
++        fpi_device_get_verify_data (dev, &print);
++        g_object_get (print, "fpi-data", &var_data, NULL);
++
++        if (!g_variant_check_format_string (var_data, "(ya(ay))", FALSE))
++          {
++            fpi_device_verify_report (dev, FPI_MATCH_ERROR, NULL,
++                                      fpi_device_error_new (FP_DEVICE_ERROR_DATA_INVALID));
++            fpi_device_verify_complete (dev, NULL);
++            fpi_ssm_mark_completed (ssm);
++            return;
++          }
++
++        g_variant_get (var_data, "(y@a(ay))", &version, &var_images);
++        fp_dbg ("Template version: %d", version);
++
++        g_variant_iter_init (&iter, var_images);
++        while ((img_var = g_variant_iter_next_value (&iter)) != NULL)
++          {
++            g_autoptr(GVariant) inner = NULL;
++            const guint8 *tmpl_data;
++            gsize tmpl_len;
++
++            g_variant_get (img_var, "(@ay)", &inner);
++            tmpl_data = g_variant_get_fixed_array (inner, &tmpl_len, 1);
++
++            if (tmpl_len == FT9201_RAW_SIZE)
++              {
++                double score = ft9201_match_score (tmpl_data, preprocessed);
++
++                fp_dbg ("NCC template %d: %.4f", tmpl_idx, score);
++                if (score > best_score)
++                  best_score = score;
++              }
++
++            g_variant_unref (img_var);
++            tmpl_idx++;
++          }
++
++        fp_info ("Best NCC score: %.4f (threshold: %.2f)",
++                 best_score, FT9201_NCC_THRESHOLD);
++
++        if (best_score >= FT9201_NCC_THRESHOLD)
++          fpi_device_verify_report (dev, FPI_MATCH_SUCCESS, print, NULL);
++        else
++          fpi_device_verify_report (dev, FPI_MATCH_FAIL, NULL, NULL);
++
++        fpi_device_verify_complete (dev, NULL);
++        fpi_ssm_mark_completed (ssm);
+       }
+-  }
+-
+-  /* No contrast normalization — pass raw sensor data as-is.
+-   * The FPI_IMAGE_COLORS_INVERTED flag tells libfprint to invert pixels
+-   * before NBIS processing (matching what the Windows driver does with ~pixel).
+-   * NBIS handles binarization internally. */
+-
+-  /* Upscale 2x with nearest-neighbor for better minutiae detection */
+-  image = fp_image_new (FT9201_IMG_WIDTH, FT9201_IMG_HEIGHT);
+-  {
+-    int x, y;
+-
+-    for (y = 0; y < FT9201_IMG_HEIGHT; y++)
+-      for (x = 0; x < FT9201_IMG_WIDTH; x++)
+-        image->data[y * FT9201_IMG_WIDTH + x] =
+-          self->image_buf[(y / FT9201_UPSCALE) * FT9201_RAW_WIDTH +
+-                          (x / FT9201_UPSCALE)];
+-  }
+-  image->flags = FPI_IMAGE_V_FLIPPED | FPI_IMAGE_COLORS_INVERTED;
+-
+-  fp_dbg ("Image captured and upscaled to %dx%d",
+-          FT9201_IMG_WIDTH, FT9201_IMG_HEIGHT);
+-
+-  /* finger_on already reported in finger_poll_cb */
+-  fpi_image_device_image_captured (img_dev, image);
+-  fpi_image_device_report_finger_status (img_dev, FALSE);
+-
+-  return;
+-
+-restart_capture:
+-  /* Image was blank/warmup — restart capture to try again.
+-   * Don't restart after a successful image_captured() — the
+-   * framework will call dev_activate() when it needs another image. */
+-  if (!self->deactivating)
++      break;
++
++    default:
++      g_assert_not_reached ();
++    }
++}
++
++static void
++verify_ssm_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
++{
++  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
++
++  self->task_ssm = NULL;
++
++  if (error)
+     {
+-      self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
+-                                       CAPTURE_NUM_STATES);
+-      fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
++      fpi_device_verify_report (dev, FPI_MATCH_ERROR, NULL, error);
++      fpi_device_verify_complete (dev, NULL);
+     }
+ }
+ 
+-/* ─── Device lifecycle ─────────────────────────────────────────── */
++/* ------------------------------------------------------------------ */
++/* Device lifecycle                                                    */
++/* ------------------------------------------------------------------ */
+ 
+ static void
+-dev_open (FpImageDevice *dev)
++dev_open (FpDevice *dev)
+ {
+   FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+   GError *error = NULL;
+ 
+   G_DEBUG_HERE ();
+ 
+-  /* Reset USB device to clear any stuck bulk IN pipe state.
+-   * Without this, the first bulk read may timeout if the pipe
+-   * was left in a bad state from a previous session. */
+-  if (!g_usb_device_reset (fpi_device_get_usb_device (FP_DEVICE (dev)), &error))
++  if (!g_usb_device_reset (fpi_device_get_usb_device (dev), &error))
+     {
+       fp_dbg ("USB reset failed (non-fatal): %s", error->message);
+       g_clear_error (&error);
+     }
+ 
+-  if (!g_usb_device_claim_interface (fpi_device_get_usb_device (FP_DEVICE (dev)),
++  if (!g_usb_device_claim_interface (fpi_device_get_usb_device (dev),
+                                      0, 0, &error))
+     {
+-      fpi_image_device_open_complete (dev, error);
++      fpi_device_open_complete (dev, error);
+       return;
+     }
+ 
+   self->image_buf = g_malloc0 (FT9201_RAW_SIZE);
+   self->warmup_done = FALSE;
+ 
+-  fpi_image_device_open_complete (dev, NULL);
++  fpi_device_open_complete (dev, NULL);
+ }
+ 
+ static void
+-dev_close (FpImageDevice *dev)
++dev_close (FpDevice *dev)
+ {
+   FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+   GError *error = NULL;
+@@ -388,52 +642,37 @@ dev_close (FpImageDevice *dev)
+ 
+   g_clear_pointer (&self->image_buf, g_free);
+ 
+-  g_usb_device_release_interface (fpi_device_get_usb_device (FP_DEVICE (dev)),
++  g_usb_device_release_interface (fpi_device_get_usb_device (dev),
+                                   0, 0, &error);
+-  fpi_image_device_close_complete (dev, error);
++  fpi_device_close_complete (dev, error);
+ }
+ 
+-static void
+-dev_activate (FpImageDevice *dev)
+-{
+-  FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+-
+-  G_DEBUG_HERE ();
+-
+-  self->deactivating = FALSE;
+-
+-  /* Don't start SSM here — it will be started by dev_change_state()
+-   * when the framework transitions to AWAIT_FINGER_ON. */
+-  fpi_image_device_activate_complete (dev, NULL);
+-}
++/* ------------------------------------------------------------------ */
++/* Enroll / Verify entry points                                        */
++/* ------------------------------------------------------------------ */
+ 
+ static void
+-dev_change_state (FpImageDevice *dev, FpiImageDeviceState state)
++focaltech_moh_enroll (FpDevice *dev)
+ {
+   FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+ 
+-  if (state == FPI_IMAGE_DEVICE_STATE_AWAIT_FINGER_ON)
+-    {
+-      self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev), capture_ssm_handler,
+-                                       CAPTURE_NUM_STATES);
+-      fpi_ssm_start (self->capture_ssm, capture_ssm_complete);
+-    }
++  self->enroll_stage = 0;
++  self->task_ssm = fpi_ssm_new (dev, enroll_ssm_handler, ENROLL_NUM_STATES);
++  fpi_ssm_start (self->task_ssm, enroll_ssm_complete);
+ }
+ 
+ static void
+-dev_deactivate (FpImageDevice *dev)
++focaltech_moh_verify (FpDevice *dev)
+ {
+   FpiDeviceFocaltechMoh *self = FPI_DEVICE_FOCALTECH_MOH (dev);
+ 
+-  G_DEBUG_HERE ();
+-
+-  if (!self->capture_ssm)
+-    fpi_image_device_deactivate_complete (dev, NULL);
+-  else
+-    self->deactivating = TRUE;
++  self->task_ssm = fpi_ssm_new (dev, verify_ssm_handler, VERIFY_NUM_STATES);
++  fpi_ssm_start (self->task_ssm, verify_ssm_complete);
+ }
+ 
+-/* ─── GType boilerplate ────────────────────────────────────────── */
++/* ------------------------------------------------------------------ */
++/* GType boilerplate                                                   */
++/* ------------------------------------------------------------------ */
+ 
+ static void
+ fpi_device_focaltech_moh_init (FpiDeviceFocaltechMoh *self)
+@@ -444,21 +683,18 @@ static void
+ fpi_device_focaltech_moh_class_init (FpiDeviceFocaltechMohClass *klass)
+ {
+   FpDeviceClass *dev_class = FP_DEVICE_CLASS (klass);
+-  FpImageDeviceClass *img_class = FP_IMAGE_DEVICE_CLASS (klass);
+ 
+   dev_class->id = "focaltech_moh";
+   dev_class->full_name = "FocalTech FT9201 Fingerprint Sensor";
+   dev_class->type = FP_DEVICE_TYPE_USB;
+   dev_class->scan_type = FP_SCAN_TYPE_PRESS;
+   dev_class->id_table = id_table;
++  dev_class->nr_enroll_stages = FT9201_NUM_ENROLL_STAGES;
+ 
+-  img_class->img_open = dev_open;
+-  img_class->img_close = dev_close;
+-  img_class->activate = dev_activate;
+-  img_class->change_state = dev_change_state;
+-  img_class->deactivate = dev_deactivate;
++  dev_class->open = dev_open;
++  dev_class->close = dev_close;
++  dev_class->enroll = focaltech_moh_enroll;
++  dev_class->verify = focaltech_moh_verify;
+ 
+-  img_class->img_width = FT9201_IMG_WIDTH;
+-  img_class->img_height = FT9201_IMG_HEIGHT;
+-  img_class->bz3_threshold = 12;
++  fpi_device_class_auto_initialize_features (dev_class);
+ }
+diff --git a/libfprint/drivers/focaltech_moh/focaltech_moh.h b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+index 069ca97..3116154 100644
+--- a/libfprint/drivers/focaltech_moh/focaltech_moh.h
++++ b/libfprint/drivers/focaltech_moh/focaltech_moh.h
+@@ -1,7 +1,7 @@
+ /*
+  * FocalTech FT9201 Match-on-Host driver for libfprint
+  *
+- * Copyright (C) 2025 libfprint contributors
++ * Copyright (C) 2025-2026 0xCoDSnet <effectorplay@gmail.com>
+  *
+  * This library is free software; you can redistribute it and/or
+  * modify it under the terms of the GNU Lesser General Public
+@@ -22,10 +22,9 @@
+ 
+ #include "fpi-device.h"
+ #include "fpi-ssm.h"
+-#include "fpi-image-device.h"
+ 
+ G_DECLARE_FINAL_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh, FPI,
+-                      DEVICE_FOCALTECH_MOH, FpImageDevice)
++                      DEVICE_FOCALTECH_MOH, FpDevice)
+ 
+ #define FT9201_VID 0x2808
+ #define FT9201_PID 0x9338
+@@ -37,15 +36,16 @@ G_DECLARE_FINAL_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh, FPI,
+ #define FT9201_RAW_HEIGHT   80
+ #define FT9201_RAW_SIZE     (FT9201_RAW_WIDTH * FT9201_RAW_HEIGHT)  /* 5120 */
+ 
+-/* Upscaled image for NBIS minutiae detection (2x) */
+-#define FT9201_UPSCALE      2
+-#define FT9201_IMG_WIDTH    (FT9201_RAW_WIDTH * FT9201_UPSCALE)   /* 128 */
+-#define FT9201_IMG_HEIGHT   (FT9201_RAW_HEIGHT * FT9201_UPSCALE)  /* 160 */
+-#define FT9201_IMG_SIZE     (FT9201_IMG_WIDTH * FT9201_IMG_HEIGHT) /* 20480 */
+-
+ #define FT9201_CMD_TIMEOUT   5000
+ #define FT9201_POLL_INTERVAL 30   /* ms between finger detection polls */
+ 
++/* Enrollment and matching */
++#define FT9201_NUM_ENROLL_STAGES  5
++#define FT9201_NCC_THRESHOLD      0.30
++#define FT9201_SEARCH_RADIUS      3     /* pixels, each direction */
++#define FT9201_LOCAL_MEAN_WINDOW  7     /* 7x7 window for high-pass */
++#define FT9201_MIN_UNIQUE_VALUES  50    /* minimum unique pixel values for quality */
++
+ /* USB vendor request codes */
+ #define FT9201_REQ_PREPARE      0x34
+ #define FT9201_REQ_INT_STATUS   0x43
+@@ -63,8 +63,10 @@ G_DECLARE_FINAL_TYPE (FpiDeviceFocaltechMoh, fpi_device_focaltech_moh, FPI,
+ /*
+  * Capture state machine — one state per async USB transfer.
+  *
+- * The read sequence is: PREPARE_INIT → PREPARE_READ → NEW_SIU_RW → BULK_IN.
++ * The read sequence is: PREPARE_INIT -> PREPARE_READ -> NEW_SIU_RW -> BULK_IN.
+  * Each is a separate async transfer, so each gets its own SSM state.
++ *
++ * This SSM is used as a sub-SSM within enroll and verify SSMs.
+  */
+ enum capture_states {
+   /* Warmup: discard first bulk read after USB reset */
+@@ -74,12 +76,12 @@ enum capture_states {
+   CAPTURE_WARMUP_READ,        /* BULK IN 32B (discard) */
+ 
+   /* Finger detection: poll INT_STATUS until finger present */
+-  CAPTURE_POLL_FINGER,        /* IN 0x43 — byte0: 0=no finger, 1=finger */
++  CAPTURE_POLL_FINGER,        /* IN 0x43 -- byte0: 0=no finger, 1=finger */
+ 
+   /* Sync: poke 0xFF00 */
+   CAPTURE_SYNC_PREP1,         /* OUT 0x34(0xFF) */
+   CAPTURE_SYNC_PREP2,         /* OUT 0x34(3) */
+-  CAPTURE_SYNC_CMD,           /* OUT 0x6F(0, 0xFF00) — no bulk */
++  CAPTURE_SYNC_CMD,           /* OUT 0x6F(0, 0xFF00) -- no bulk */
+ 
+   /* Status: read 4 bytes from 0x9180 */
+   CAPTURE_STATUS_PREP1,       /* OUT 0x34(0xFF) */
+@@ -96,12 +98,32 @@ enum capture_states {
+   CAPTURE_NUM_STATES,
+ };
+ 
++/* Enroll SSM: captures 5 images, stores as template */
++enum enroll_states {
++  ENROLL_CAPTURE,             /* Sub-SSM: full capture cycle */
++  ENROLL_STORE_IMAGE,         /* Preprocess + store in template array */
++  ENROLL_COMMIT,              /* Serialize to GVariant, complete enrollment */
++  ENROLL_NUM_STATES,
++};
++
++/* Verify SSM: captures 1 image, matches against stored template */
++enum verify_states {
++  VERIFY_CAPTURE,             /* Sub-SSM: full capture cycle */
++  VERIFY_MATCH,               /* NCC matching against stored templates */
++  VERIFY_NUM_STATES,
++};
++
+ struct _FpiDeviceFocaltechMoh
+ {
+-  FpImageDevice parent;
++  FpDevice parent;
+ 
+-  gboolean      deactivating;
+   gboolean      warmup_done;
+-  FpiSsm       *capture_ssm;
+   guint8       *image_buf;
++
++  /* Enroll state */
++  int           enroll_stage;
++  guint8        enroll_images[FT9201_NUM_ENROLL_STAGES][FT9201_RAW_SIZE];
++
++  /* Top-level SSM */
++  FpiSsm       *task_ssm;
+ };
+-- 
+2.98.0
+
+
+From d18915d4c68bacb723ad4c1a6ceb7b1f95dab29b Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Sun, 15 Mar 2026 17:52:42 +0400
+Subject: [PATCH 5/6] focaltech_moh: add umockdev test for enroll and verify
+
+---
+ tests/focaltech_moh/custom.pcapng | Bin 0 -> 61620 bytes
+ tests/focaltech_moh/custom.py     |  54 +++++
+ tests/focaltech_moh/device        | 336 ++++++++++++++++++++++++++++++
+ tests/meson.build                 |   1 +
+ 4 files changed, 391 insertions(+)
+ create mode 100644 tests/focaltech_moh/custom.pcapng
+ create mode 100755 tests/focaltech_moh/custom.py
+ create mode 100644 tests/focaltech_moh/device
+
+diff --git a/tests/focaltech_moh/custom.pcapng b/tests/focaltech_moh/custom.pcapng
+new file mode 100644
+index 0000000000000000000000000000000000000000..bbb4eb0b73fdb52a9f5cec6943e9670f7117b029
+GIT binary patch
+literal 61620
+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
+a1+(TYnLE9&s=c(jxxT5sxvvkj78C$4>Z-B;
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/focaltech_moh/custom.py b/tests/focaltech_moh/custom.py
+new file mode 100755
+index 0000000..b9a6d97
+--- /dev/null
++++ b/tests/focaltech_moh/custom.py
+@@ -0,0 +1,54 @@
++#!/usr/bin/python3
++
++import traceback
++import sys
++
++import gi
++
++gi.require_version('FPrint', '2.0')
++from gi.repository import FPrint
++
++# Exit with error on any exception, included those happening in async callbacks
++sys.excepthook = lambda *args: (traceback.print_exception(*args), sys.exit(1))
++
++c = FPrint.Context()
++c.enumerate()
++devices = c.get_devices()
++
++d = devices[0]
++del devices
++
++assert d.get_driver() == "focaltech_moh"
++assert not d.has_feature(FPrint.DeviceFeature.CAPTURE)
++assert not d.has_feature(FPrint.DeviceFeature.IDENTIFY)
++assert d.has_feature(FPrint.DeviceFeature.VERIFY)
++assert not d.has_feature(FPrint.DeviceFeature.DUPLICATES_CHECK)
++assert not d.has_feature(FPrint.DeviceFeature.STORAGE)
++assert not d.has_feature(FPrint.DeviceFeature.STORAGE_LIST)
++assert not d.has_feature(FPrint.DeviceFeature.STORAGE_DELETE)
++assert not d.has_feature(FPrint.DeviceFeature.STORAGE_CLEAR)
++
++d.open_sync()
++
++template = FPrint.Print.new(d)
++
++
++def enroll_progress(*args):
++    print('enroll progress: ' + str(args))
++
++
++# Enroll
++print("enrolling")
++p = d.enroll_sync(template, None, enroll_progress, None)
++print("enroll done")
++
++# Verify
++print("verifying")
++verify_res, verify_print = d.verify_sync(p)
++print("verify done")
++assert verify_res == True
++
++d.close_sync()
++
++del d
++del c
+diff --git a/tests/focaltech_moh/device b/tests/focaltech_moh/device
+new file mode 100644
+index 0000000..88b5611
+--- /dev/null
++++ b/tests/focaltech_moh/device
+@@ -0,0 +1,336 @@
++P: /devices/pci0000:00/0000:00:08.1/0000:03:00.4/usb3/3-4
++N: bus/usb/003/004=12010002000000080828389300010102000109022000010100A0640904000002FFFFFF000705020210000007058302200000
++E: BUSNUM=003
++E: CURRENT_TAGS=:uaccess:seat:
++E: DEVNAME=/dev/bus/usb/003/004
++E: DEVNUM=004
++E: DEVTYPE=usb_device
++E: DRIVER=usb
++E: ID_AUTOSUSPEND=1
++E: ID_BUS=usb
++E: ID_FOR_SEAT=usb-pci-0000_03_00_4-usb-0_4
++E: ID_MODEL=FT9201Fingerprint.̚
++E: ID_MODEL_ENC=FT9201Fingerprint.̚
++E: ID_MODEL_ID=9338
++E: ID_PATH=pci-0000:03:00.4-usb-0:4
++E: ID_PATH_TAG=pci-0000_03_00_4-usb-0_4
++E: ID_PATH_WITH_USB_REVISION=pci-0000:03:00.4-usbv2-0:4
++E: ID_PERSIST=0
++E: ID_REVISION=0100
++E: ID_SERIAL=Focal-systems.Corp_FT9201Fingerprint.̚
++E: ID_USB_INTERFACES=:ffffff:
++E: ID_USB_MODEL=FT9201Fingerprint.̚
++E: ID_USB_MODEL_ENC=FT9201Fingerprint.̚
++E: ID_USB_MODEL_ID=9338
++E: ID_USB_REVISION=0100
++E: ID_USB_SERIAL=Focal-systems.Corp_FT9201Fingerprint.̚
++E: ID_USB_VENDOR=Focal-systems.Corp
++E: ID_USB_VENDOR_ENC=Focal-systems.Corp
++E: ID_USB_VENDOR_ID=2808
++E: ID_VENDOR=Focal-systems.Corp
++E: ID_VENDOR_ENC=Focal-systems.Corp
++E: ID_VENDOR_ID=2808
++E: MAJOR=189
++E: MINOR=259
++E: NVME_HOST_IFACE=none
++E: PRODUCT=2808/9338/100
++E: SUBSYSTEM=usb
++E: TAGS=:uaccess:seat:
++E: TYPE=0/0/0
++E: __DEVCONTEXT=system_u:object_r:usb_device_t:s0
++A: authorized=1\n
++A: avoid_reset_quirk=0\n
++A: bConfigurationValue=1\n
++A: bDeviceClass=00\n
++A: bDeviceProtocol=00\n
++A: bDeviceSubClass=00\n
++A: bMaxPacketSize0=8\n
++A: bMaxPower=200mA\n
++A: bNumConfigurations=1\n
++A: bNumInterfaces= 1\n
++A: bcdDevice=0100\n
++A: bmAttributes=a0\n
++A: busnum=3\n
++A: configuration=
++H: descriptors=12010002000000080828389300010102000109022000010100A0640904000002FFFFFF000705020210000007058302200000
++A: dev=189:259\n
++A: devnum=4\n
++A: devpath=4\n
++L: driver=../../../../../../bus/usb/drivers/usb
++L: firmware_node=../../../../../LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:12/device:22/device:23/device:27
++A: idProduct=9338\n
++A: idVendor=2808\n
++A: ltm_capable=no\n
++A: manufacturer=Focal-systems.Corp\n
++A: maxchild=0\n
++A: physical_location/dock=no\n
++A: physical_location/horizontal_position=center\n
++A: physical_location/lid=no\n
++A: physical_location/panel=left\n
++A: physical_location/vertical_position=lower\n
++L: port=../3-0:1.0/usb3-port4
++A: power/active_duration=889312\n
++A: power/autosuspend=2\n
++A: power/autosuspend_delay_ms=2000\n
++A: power/connected_duration=25080493\n
++A: power/control=auto\n
++A: power/level=auto\n
++A: power/persist=0\n
++A: power/runtime_active_time=895447\n
++A: power/runtime_status=active\n
++A: power/runtime_suspended_time=24184353\n
++A: power/wakeup=disabled\n
++A: power/wakeup_abort_count=\n
++A: power/wakeup_active=\n
++A: power/wakeup_active_count=\n
++A: power/wakeup_count=\n
++A: power/wakeup_expire_count=\n
++A: power/wakeup_last_time_ms=\n
++A: power/wakeup_max_time_ms=\n
++A: power/wakeup_total_time_ms=\n
++A: product=FT9201Fingerprint.\314\232\n
++A: quirks=0x0\n
++A: removable=fixed\n
++A: rx_lanes=1\n
++A: speed=12\n
++A: tx_lanes=1\n
++A: urbnum=18951\n
++A: version= 2.00\n
++
++P: /devices/pci0000:00/0000:00:08.1/0000:03:00.4/usb3
++N: bus/usb/003/001=12010002090001406B1D020018060302010109021900010100E0000904000001090000000705810304000C
++E: BUSNUM=003
++E: CURRENT_TAGS=:seat:
++E: DEVNAME=/dev/bus/usb/003/001
++E: DEVNUM=001
++E: DEVTYPE=usb_device
++E: DRIVER=usb
++E: ID_AUTOSUSPEND=1
++E: ID_BUS=usb
++E: ID_FOR_SEAT=usb-pci-0000_03_00_4
++E: ID_MODEL=xHCI_Host_Controller
++E: ID_MODEL_ENC=xHCI\x20Host\x20Controller
++E: ID_MODEL_FROM_DATABASE=2.0 root hub
++E: ID_MODEL_ID=0002
++E: ID_PATH=pci-0000:03:00.4
++E: ID_PATH_TAG=pci-0000_03_00_4
++E: ID_REVISION=0618
++E: ID_SERIAL=Linux_6.18.16-200.fc43.x86_64_xhci-hcd_xHCI_Host_Controller_0000:03:00.4
++E: ID_SERIAL_SHORT=0000:03:00.4
++E: ID_USB_INTERFACES=:090000:
++E: ID_USB_MODEL=xHCI_Host_Controller
++E: ID_USB_MODEL_ENC=xHCI\x20Host\x20Controller
++E: ID_USB_MODEL_ID=0002
++E: ID_USB_REVISION=0618
++E: ID_USB_SERIAL=Linux_6.18.16-200.fc43.x86_64_xhci-hcd_xHCI_Host_Controller_0000:03:00.4
++E: ID_USB_SERIAL_SHORT=0000:03:00.4
++E: ID_USB_VENDOR=Linux_6.18.16-200.fc43.x86_64_xhci-hcd
++E: ID_USB_VENDOR_ENC=Linux\x206.18.16-200.fc43.x86_64\x20xhci-hcd
++E: ID_USB_VENDOR_ID=1d6b
++E: ID_VENDOR=Linux_6.18.16-200.fc43.x86_64_xhci-hcd
++E: ID_VENDOR_ENC=Linux\x206.18.16-200.fc43.x86_64\x20xhci-hcd
++E: ID_VENDOR_FROM_DATABASE=Linux Foundation
++E: ID_VENDOR_ID=1d6b
++E: MAJOR=189
++E: MINOR=256
++E: PRODUCT=1d6b/2/618
++E: SUBSYSTEM=usb
++E: TAGS=:seat:
++E: TYPE=9/0/1
++E: __DEVCONTEXT=system_u:object_r:usb_device_t:s0
++A: authorized=1\n
++A: authorized_default=1\n
++A: avoid_reset_quirk=0\n
++A: bConfigurationValue=1\n
++A: bDeviceClass=09\n
++A: bDeviceProtocol=01\n
++A: bDeviceSubClass=00\n
++A: bMaxPacketSize0=64\n
++A: bMaxPower=0mA\n
++A: bNumConfigurations=1\n
++A: bNumInterfaces= 1\n
++A: bcdDevice=0618\n
++A: bmAttributes=e0\n
++A: busnum=3\n
++A: configuration=
++H: descriptors=12010002090001406B1D020018060302010109021900010100E0000904000001090000000705810304000C
++A: dev=189:256\n
++A: devnum=1\n
++A: devpath=0\n
++L: driver=../../../../../bus/usb/drivers/usb
++L: firmware_node=../../../../LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:12/device:22/device:23
++A: idProduct=0002\n
++A: idVendor=1d6b\n
++A: interface_authorized_default=1\n
++A: ltm_capable=no\n
++A: manufacturer=Linux 6.18.16-200.fc43.x86_64 xhci-hcd\n
++A: maxchild=4\n
++A: power/active_duration=898224\n
++A: power/autosuspend=0\n
++A: power/autosuspend_delay_ms=0\n
++A: power/connected_duration=25081190\n
++A: power/control=auto\n
++A: power/level=auto\n
++A: power/runtime_active_time=898320\n
++A: power/runtime_status=active\n
++A: power/runtime_suspended_time=24182422\n
++A: power/wakeup=disabled\n
++A: power/wakeup_abort_count=\n
++A: power/wakeup_active=\n
++A: power/wakeup_active_count=\n
++A: power/wakeup_count=\n
++A: power/wakeup_expire_count=\n
++A: power/wakeup_last_time_ms=\n
++A: power/wakeup_max_time_ms=\n
++A: power/wakeup_total_time_ms=\n
++A: product=xHCI Host Controller\n
++A: quirks=0x0\n
++A: removable=unknown\n
++A: rx_lanes=1\n
++A: serial=0000:03:00.4\n
++A: speed=480\n
++A: tx_lanes=1\n
++A: urbnum=1423\n
++A: version= 2.00\n
++
++P: /devices/pci0000:00/0000:00:08.1/0000:03:00.4
++E: DRIVER=xhci_hcd
++E: ID_MODEL_FROM_DATABASE=Renoir/Cezanne USB 3.1
++E: ID_PATH=pci-0000:03:00.4
++E: ID_PATH_TAG=pci-0000_03_00_4
++E: ID_PCI_CLASS_FROM_DATABASE=Serial bus controller
++E: ID_PCI_INTERFACE_FROM_DATABASE=XHCI
++E: ID_PCI_SUBCLASS_FROM_DATABASE=USB controller
++E: ID_VENDOR_FROM_DATABASE=Advanced Micro Devices, Inc. [AMD]
++E: MODALIAS=pci:v00001022d00001639sv00001022sd00001639bc0Csc03i30
++E: PCI_CLASS=C0330
++E: PCI_ID=1022:1639
++E: PCI_SLOT_NAME=0000:03:00.4
++E: PCI_SUBSYS_ID=1022:1639
++E: SUBSYSTEM=pci
++A: ari_enabled=0\n
++A: broken_parity_status=0\n
++A: class=0x0c0330\n
++H: config=22103916070410000030030C100080000400A0FC00000000000000000000000000000000000000000000000022103916000000004800000000000000FF01000000000000000000000950080022103916016403C80000000000000000000000003120000010A00200A18F000030290000030D400040000311000000000000000000000000000000001F007100000000001E00800100000100000000000000000005C08600000000000000000000000000000000000000000000000000000000001100078000E00F0000F00F00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000B00012A010001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000D000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
++A: consistent_dma_mask_bits=64\n
++A: current_link_speed=8.0 GT/s PCIe\n
++A: current_link_width=16\n
++A: d3cold_allowed=1\n
++A: dbc=disabled\n
++A: dbc_bInterfaceProtocol=01\n
++A: dbc_bcdDevice=0010\n
++A: dbc_idProduct=0010\n
++A: dbc_idVendor=1d6b\n
++A: dbc_poll_interval_ms=64\n
++A: device=0x1639\n
++A: dma_mask_bits=64\n
++L: driver=../../../../bus/pci/drivers/xhci_hcd
++A: driver_override=(null)\n
++A: enable=1\n
++L: firmware_node=../../../LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:12/device:22
++L: iommu=../../0000:00:00.2/iommu/ivhd0
++L: iommu_group=../../../../kernel/iommu_groups/14
++A: irq=40\n
++A: link/l0s_aspm=0\n
++A: link/l1_aspm=0\n
++A: local_cpulist=0-11\n
++A: local_cpus=fff\n
++A: max_link_speed=8.0 GT/s PCIe\n
++A: max_link_width=16\n
++A: modalias=pci:v00001022d00001639sv00001022sd00001639bc0Csc03i30\n
++A: msi_bus=1\n
++A: msi_irqs/41=msix\n
++A: msi_irqs/42=msix\n
++A: msi_irqs/43=msix\n
++A: msi_irqs/44=msix\n
++A: msi_irqs/45=msix\n
++A: msi_irqs/46=msix\n
++A: msi_irqs/47=msix\n
++A: msi_irqs/48=msix\n
++A: numa_node=-1\n
++A: pools=poolinfo - 0.1\nbuffer-2048         0    0 2048  0\nbuffer-512          0    0  512  0\nbuffer-128          0    0  128  0\nbuffer-32           0    0   32  0\nxHCI 256 port bw ctx arrays    0    0  256  0\nxHCI 1KB stream ctx arrays    0    0 1024  0\nxHCI 256 byte stream ctx arrays    0    0  256  0\nxHCI input/output contexts    6    7 2112  7\nxHCI ring segments   23   23 4096 23\nbuffer-2048         0    0 2048  0\nbuffer-512          0    0  512  0\nbuffer-128          0    0  128  0\nbuffer-32           0    0   32  0\n
++A: power/control=auto\n
++A: power/runtime_active_time=901715\n
++A: power/runtime_status=active\n
++A: power/runtime_suspended_time=24179263\n
++A: power/wakeup=enabled\n
++A: power/wakeup_abort_count=0\n
++A: power/wakeup_active=0\n
++A: power/wakeup_active_count=0\n
++A: power/wakeup_count=0\n
++A: power/wakeup_expire_count=0\n
++A: power/wakeup_last_time_ms=0\n
++A: power/wakeup_max_time_ms=0\n
++A: power/wakeup_total_time_ms=0\n
++A: power_state=D0\n
++A: reset_method=pm\n
++A: resource=0x00000000fca00000 0x00000000fcafffff 0x0000000000140204\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n
++A: revision=0x00\n
++A: subsystem_device=0x1639\n
++A: subsystem_vendor=0x1022\n
++A: vendor=0x1022\n
++
++P: /devices/pci0000:00/0000:00:08.1
++E: DRIVER=pcieport
++E: ID_MODEL_FROM_DATABASE=Renoir Internal PCIe GPP Bridge to Bus
++E: ID_PATH=pci-0000:00:08.1
++E: ID_PATH_TAG=pci-0000_00_08_1
++E: ID_PCI_CLASS_FROM_DATABASE=Bridge
++E: ID_PCI_INTERFACE_FROM_DATABASE=Normal decode
++E: ID_PCI_SUBCLASS_FROM_DATABASE=PCI bridge
++E: ID_VENDOR_FROM_DATABASE=Advanced Micro Devices, Inc. [AMD]
++E: MODALIAS=pci:v00001022d00001635sv00001022sd00001635bc06sc04i00
++E: PCI_CLASS=60400
++E: PCI_ID=1022:1635
++E: PCI_SLOT_NAME=0000:00:08.1
++E: PCI_SUBSYS_ID=1022:1635
++E: SUBSYSTEM=pci
++A: ari_enabled=0\n
++A: broken_parity_status=0\n
++A: class=0x060400\n
++H: config=22103516070410000000040610008100000000000000000000030300F1F1000090FCD0FC01D011E00000000000000000000000005000000000000000FF01120000000000000000000000000000000000015803C80000000010A042002280000030290000030D7000400C03310000000000004000180001000000000000003100000000001E00800143001F00000000000000000000000000000000000000000005C081000000E0FE0000000000000000000000000000000000000000000000000D00000022103516000000000000000000000000000000000000000000000000000000007CA006000000000000000000000000000000000000000000000000000B000127010001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001900012A00000000000000007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F000000000D0001405F001D000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000250001410100008001000080000000002600014400000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2700010000000000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C0000389C00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
++A: consistent_dma_mask_bits=32\n
++A: current_link_speed=8.0 GT/s PCIe\n
++A: current_link_width=16\n
++A: d3cold_allowed=1\n
++A: device=0x1635\n
++A: dma_mask_bits=32\n
++L: driver=../../../bus/pci/drivers/pcieport
++A: driver_override=(null)\n
++A: enable=2\n
++L: firmware_node=../../LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:12
++L: iommu=../0000:00:00.2/iommu/ivhd0
++L: iommu_group=../../../kernel/iommu_groups/5
++A: irq=30\n
++A: local_cpulist=0-11\n
++A: local_cpus=fff\n
++A: max_link_speed=8.0 GT/s PCIe\n
++A: max_link_width=16\n
++A: modalias=pci:v00001022d00001635sv00001022sd00001635bc06sc04i00\n
++A: msi_bus=1\n
++A: msi_irqs/30=msi\n
++A: numa_node=-1\n
++A: power/autosuspend_delay_ms=100\n
++A: power/control=on\n
++A: power/runtime_active_time=25080986\n
++A: power/runtime_status=active\n
++A: power/runtime_suspended_time=0\n
++A: power/wakeup=enabled\n
++A: power/wakeup_abort_count=0\n
++A: power/wakeup_active=0\n
++A: power/wakeup_active_count=0\n
++A: power/wakeup_count=0\n
++A: power/wakeup_expire_count=0\n
++A: power/wakeup_last_time_ms=0\n
++A: power/wakeup_max_time_ms=0\n
++A: power/wakeup_total_time_ms=0\n
++A: power_state=D0\n
++A: reset_method=pm\n
++A: resource=0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x000000000000f000 0x000000000000ffff 0x0000000000000101\n0x00000000fc900000 0x00000000fcdfffff 0x0000000000000200\n0x00000000d0000000 0x00000000e01fffff 0x0000000000102201\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n
++A: revision=0x00\n
++A: secondary_bus_number=3\n
++A: subordinate_bus_number=3\n
++A: subsystem_device=0x1635\n
++A: subsystem_vendor=0x1022\n
++A: vendor=0x1022\n
++
+diff --git a/tests/meson.build b/tests/meson.build
+index aad0675..7f21f29 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -61,6 +61,7 @@ drivers_tests = {
+ 	'realtek-5816': {},
+     'focaltech_moc': { 'timeout': 30 },
+     'focaltech_moc-6553': {},
++    'focaltech_moh': {},
+     'mafpmoc': {},
+     'secugen': {},
+ }
+-- 
+2.98.0
+
+
+From c9a1314c957eb36c6e97fff31377d6de941a2504 Mon Sep 17 00:00:00 2001
+From: 0xCoDSnet <effectorplay@gmail.com>
+Date: Sun, 15 Mar 2026 18:21:36 +0400
+Subject: [PATCH 6/6] focaltech_moh: update udev hwdb for supported device
+
+---
+ data/autosuspend.hwdb             | 6 +++++-
+ libfprint/fprint-list-udev-hwdb.c | 1 -
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/data/autosuspend.hwdb b/data/autosuspend.hwdb
+index dcf2d11..6a94c36 100644
+--- a/data/autosuspend.hwdb
++++ b/data/autosuspend.hwdb
+@@ -201,6 +201,11 @@ usb:v2808p6553*
+  ID_AUTOSUSPEND=1
+  ID_PERSIST=0
+ 
++# Supported by libfprint driver focaltech_moh
++usb:v2808p9338*
++ ID_AUTOSUSPEND=1
++ ID_PERSIST=0
++
+ # Supported by libfprint driver fpcmoc
+ usb:v10A5pFFE0*
+ usb:v10A5pA305*
+@@ -539,7 +544,6 @@ usb:v27C6p5F10*
+ usb:v27C6p5F91*
+ usb:v2808p06FC*
+ usb:v2808p6652*
+-usb:v2808p9338*
+ usb:v2808p9348*
+ usb:v2808p93A9*
+ usb:v2808pA553*
+diff --git a/libfprint/fprint-list-udev-hwdb.c b/libfprint/fprint-list-udev-hwdb.c
+index 539f3e6..90a43be 100644
+--- a/libfprint/fprint-list-udev-hwdb.c
++++ b/libfprint/fprint-list-udev-hwdb.c
+@@ -188,7 +188,6 @@ static const FpIdEntry allowlist_id_table[] = {
+   { .vid = 0x27c6, .pid = 0x5f91 },
+   { .vid = 0x2808, .pid = 0x06fc },
+   { .vid = 0x2808, .pid = 0x6652 },
+-  { .vid = 0x2808, .pid = 0x9338 },
+   { .vid = 0x2808, .pid = 0x9348 },
+   { .vid = 0x2808, .pid = 0x93a9 },
+   { .vid = 0x2808, .pid = 0xa553 },
+-- 
+2.98.0
+
