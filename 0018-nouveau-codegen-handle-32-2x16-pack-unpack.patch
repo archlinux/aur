@@ -1,0 +1,61 @@
+From: Twilight0 <twilight0@vivaldi.net>
+Subject: [PATCH] nouveau/codegen: handle nir_op pack/unpack_32_2x16 ops
+
+Handle nir_op_unpack_32_2x16, nir_op_unpack_32_2x16_split_x,
+nir_op_unpack_32_2x16_split_y, nir_op_pack_32_2x16, and
+nir_op_pack_32_2x16_split in nv50_ir_from_nir.cpp.
+
+Fixes Cemu OpenGL 4.6 shader translation failures:
+  ERROR: unknown nir_op unpack_32_2x16_split_y
+  nvc0_program_translate:660 - shader translation failed: -2
+
+Fixes: https://github.com/Twilight0/mesa-aliveos/issues/2
+---
+--- a/src/gallium/drivers/nouveau/codegen/nv50_ir_from_nir.cpp
++++ b/src/gallium/drivers/nouveau/codegen/nv50_ir_from_nir.cpp
+@@ -2789,6 +2789,45 @@
+       mkOp1(OP_SPLIT, dType, getSSA(), getSrc(&insn->src[0]))->setDef(1, newDefs[0]);
+       break;
+    }
++   case nir_op_unpack_32_2x16: {
++      LValues &newDefs = convert(&insn->def);
++      Value *src = getSrc(&insn->src[0]);
++      Value *tmpH = getSSA();
++      mkCvt(OP_CVT, TYPE_U16, newDefs[0], TYPE_U32, src);
++      mkOp2(OP_SHR, TYPE_U32, tmpH, src, loadImm(NULL, 16));
++      mkCvt(OP_CVT, TYPE_U16, newDefs[1], TYPE_U32, tmpH);
++      break;
++   }
++   case nir_op_unpack_32_2x16_split_x: {
++      LValues &newDefs = convert(&insn->def);
++      mkCvt(OP_CVT, TYPE_U16, newDefs[0], TYPE_U32, getSrc(&insn->src[0]));
++      break;
++   }
++   case nir_op_unpack_32_2x16_split_y: {
++      LValues &newDefs = convert(&insn->def);
++      Value *tmp = getSSA();
++      mkOp2(OP_SHR, TYPE_U32, tmp, getSrc(&insn->src[0]), loadImm(NULL, 16));
++      mkCvt(OP_CVT, TYPE_U16, newDefs[0], TYPE_U32, tmp);
++      break;
++   }
++   case nir_op_pack_32_2x16: {
++      LValues &newDefs = convert(&insn->def);
++      Value *tmpL = getSSA();
++      Value *tmpH = getSSA();
++      mkCvt(OP_CVT, TYPE_U32, tmpL, TYPE_U16, getSrc(&insn->src[0], 0));
++      mkCvt(OP_CVT, TYPE_U32, tmpH, TYPE_U16, getSrc(&insn->src[0], 1));
++      mkOp3(OP_INSBF, TYPE_U32, newDefs[0], tmpH, mkImm(0x1010), tmpL);
++      break;
++   }
++   case nir_op_pack_32_2x16_split: {
++      LValues &newDefs = convert(&insn->def);
++      Value *tmpL = getSSA();
++      Value *tmpH = getSSA();
++      mkCvt(OP_CVT, TYPE_U32, tmpL, TYPE_U16, getSrc(&insn->src[0]));
++      mkCvt(OP_CVT, TYPE_U32, tmpH, TYPE_U16, getSrc(&insn->src[1]));
++      mkOp3(OP_INSBF, TYPE_U32, newDefs[0], tmpH, mkImm(0x1010), tmpL);
++      break;
++   }
+    // special instructions
+    case nir_op_fsign:
+    case nir_op_isign: {
