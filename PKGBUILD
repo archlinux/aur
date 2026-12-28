@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=openkara-bin
-pkgver=0.32.1
+pkgver=0.33.0
 pkgrel=1
 pkgdesc='Desktop karaoke app with on-device AI stem separation and synced lyrics (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("openkara-${pkgver}-NOTICE::https://raw.githubusercontent.com/thedavidwe
 source_x86_64=("${url}/releases/download/v${pkgver}/openkara_${pkgver}_amd64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/openkara_${pkgver}_arm64.deb")
 sha256sums=('ce7da51a4f821d2011aae21e7f8c354f50673029f2dcc53889fd6ae1cd684680')
-sha256sums_x86_64=('b187373cde82cb287e0a74e010d6c2f8fcc20656beaf5a32d3da06b305d81b9b')
-sha256sums_aarch64=('45b4220ec23e074321f373dffa9d653b4e7fb4fba59ad485a92d60434e23af89')
+sha256sums_x86_64=('5c35920cfcf23590f6e8fdd524ed6a0dff9ff50b2aa63ebb1e2df99ddb7fdd60')
+sha256sums_aarch64=('c23069b8acf2036bb5a7fa8bd82946cc648b0c352ae6c167883fc5f08ab5dbcf')
 
 prepare() {
   bsdtar -xf data.tar.gz

@@ -1,6 +1,6 @@
 pkgbase = openkara-bin
 	pkgdesc = Desktop karaoke app with on-device AI stem separation and synced lyrics (prebuilt)
-	pkgver = 0.32.1
+	pkgver = 0.33.0
 	pkgrel = 1
 	url = https://github.com/thedavidweng/openkara
 	arch = x86_64
@@ -27,14 +27,14 @@ pkgbase = openkara-bin
 	depends = webkitgtk-6.0
 	depends = xdg-utils
 	optdepends = gst-libav: AAC and M4A files
-	provides = openkara=0.32.1
+	provides = openkara=0.33.0
 	conflicts = openkara
 	options = !debug
-	source = openkara-0.32.1-NOTICE::https://raw.githubusercontent.com/thedavidweng/openkara/v0.32.1/NOTICE
+	source = openkara-0.33.0-NOTICE::https://raw.githubusercontent.com/thedavidweng/openkara/v0.33.0/NOTICE
 	sha256sums = ce7da51a4f821d2011aae21e7f8c354f50673029f2dcc53889fd6ae1cd684680
-	source_x86_64 = https://github.com/thedavidweng/openkara/releases/download/v0.32.1/openkara_0.32.1_amd64.deb
-	sha256sums_x86_64 = b187373cde82cb287e0a74e010d6c2f8fcc20656beaf5a32d3da06b305d81b9b
-	source_aarch64 = https://github.com/thedavidweng/openkara/releases/download/v0.32.1/openkara_0.32.1_arm64.deb
-	sha256sums_aarch64 = 45b4220ec23e074321f373dffa9d653b4e7fb4fba59ad485a92d60434e23af89
+	source_x86_64 = https://github.com/thedavidweng/openkara/releases/download/v0.33.0/openkara_0.33.0_amd64.deb
+	sha256sums_x86_64 = 5c35920cfcf23590f6e8fdd524ed6a0dff9ff50b2aa63ebb1e2df99ddb7fdd60
+	source_aarch64 = https://github.com/thedavidweng/openkara/releases/download/v0.33.0/openkara_0.33.0_arm64.deb
+	sha256sums_aarch64 = c23069b8acf2036bb5a7fa8bd82946cc648b0c352ae6c167883fc5f08ab5dbcf
 
 pkgname = openkara-bin
