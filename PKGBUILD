@@ -1,23 +1,22 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Source package. `0.17.1` and `5b4fa539655af6c8e44c89d23aaba924d82e6f96c87507ab0cac4fb4ec0c3fb3` are substituted by
+# Source package. `0.18.0` and `525d3d43a256369f3e871cecfc56439f870f04a23bf9293a40b7596f5c3b6743` are substituted by
 # .github/workflows/aur.yaml from the published release, and the result is
 # pushed to the AUR. Edit this template, never the PKGBUILD in the AUR
 # repository: that one is regenerated at every release.
 
 pkgname=over
-pkgver=0.17.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="A git-based file overlay manager (dotfiles as overlays)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/noirbizarre/over"
 license=('MIT')
 
-# zlib because libgit2 links the system one rather than bundling it: the
-# binaries really do need libz.so.1, and namcap errors on a needed library
-# left undeclared.
+# libgit2, OpenSSL and zlib are linked statically by the `vendored` feature, so
+# they are not runtime dependencies.
 # Native Git implements diff, commit and configured filter execution at runtime.
-depends=('gcc-libs' 'git' 'glibc' 'zlib')
+depends=('gcc-libs' 'git' 'glibc')
 
 # cmake, because `git2` is built with the `vendored` feature (vendored-libgit2
 # + vendored-openssl) — libgit2 and OpenSSL are compiled from source rather
@@ -40,7 +39,7 @@ conflicts=('over-bin')
 options=('!lto' '!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('5b4fa539655af6c8e44c89d23aaba924d82e6f96c87507ab0cac4fb4ec0c3fb3')
+sha256sums=('525d3d43a256369f3e871cecfc56439f870f04a23bf9293a40b7596f5c3b6743')
 
 prepare() {
 	cd "$pkgname-$pkgver"
