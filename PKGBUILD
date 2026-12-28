@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=canceR
-_pkgver=1.42.0
+_pkgver=1.48.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,8 +32,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5d2578ea1b01f1a410e3a5a8ebc44bc5')
-b2sums=('e74af3ba09eef778e4483eb52ff549bc44ac650e719142e7d533cee4fa2325c054e85a5cfe5d69feb1e091b5ee7ad1db775a9f8ce77827fa90f45b298be6dc9c')
+md5sums=('5d29df5de9cbb631cfacca89532b47b6')
+b2sums=('cd6606290ffb8f7ce58cb7ff8fb28fddf97f6bf84a240b798925b949c5ff30ff46b6cc5ecb8c78e4bc7551a650846c83cc680c7d82145d1ca66d8b40cd9a939a')
 
 build() {
   mkdir build
