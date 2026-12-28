@@ -1,7 +1,7 @@
 # Maintainer: Clash Phoenix contributors <noreply@github.com>
 # Template: scripts/release/arch-package.sh fills in pkgver and sha256sums.
 pkgname=clash-phoenix-bin
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='Native GPUI desktop interface for Mihomo'
 arch=('x86_64')
@@ -13,16 +13,17 @@ depends=('fontconfig' 'freetype2' 'glibc' 'gtk3' 'libayatana-appindicator' 'libg
 provides=("clash-phoenix=$pkgver")
 conflicts=('clash-phoenix')
 options=('!strip' '!debug')
+install=pre-remove.sh
 source=("$url/releases/download/v$pkgver/Clash.Phoenix-$pkgver-archlinux-x86_64.tar.gz")
-sha256sums=('440bd069667ba8a1cdbf28759756f40dc9cd29171efc7ed773db87e076ff2cbe')
+sha256sums=('40ad91bc5a4ab0a24fcb1fe66a1d81a7dbf8fe457a66ef24656ea02be4e87e68')
 
 package() {
   cd "clash-phoenix-$pkgver-x64"
 
   # Same layout as the deb and rpm: the application finds its helpers beside itself.
   local lib="$pkgdir/usr/lib/clash-phoenix"
-  install -Dm755 -t "$lib" clash-phoenix verge-mihomo \
-    clash-verge-service clash-verge-service-install clash-verge-service-uninstall
+  install -Dm755 -t "$lib" clash-phoenix phoenix-mihomo \
+    clash-phoenix-service clash-phoenix-service-install clash-phoenix-service-uninstall
   cp -R resources "$lib/"
   install -d "$pkgdir/usr/bin"
   ln -s ../lib/clash-phoenix/clash-phoenix "$pkgdir/usr/bin/clash-phoenix"
