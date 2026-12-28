@@ -1,7 +1,7 @@
 # Maintainer: Sheyiyuan <https://github.com/Sheyiyuan>
 pkgname=rakka-runner
-pkgver=0.1.0rc1
-_tag=v0.1.0-rc.1
+pkgver=0.1.0rc2
+_tag=v0.1.0-rc.2
 pkgrel=1
 pkgdesc='Fast Wayland-native application and file launcher built with tiny-skia, cosmic-text, and koakuma'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
   'fcitx5: CJK input method support via Wayland text-input-v3'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('a4487cab13eafc18ffe95507887a276a585257413ed776f7b153d8e386631e0f')
+sha256sums=('331b570749ca1397629e40d7e1c678ae93ab8ddce58b4c0e5bd6dd15fb149c73')
 
 prepare() {
   cd "rakka-${_tag#v}"
