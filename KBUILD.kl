@@ -1,0 +1,49 @@
+# Native KBUILD.kl recipe for aur-diff-check-bin:
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking the prebuilt release
+#     tarball into `$MAUR_SRCDIR/aur-diff-check-<ver>-x86_64-linux`).
+#   - `entry package` runs strictly offline (`net:none`, `pivot_root`, Landlock,
+#     hardened seccomp, `map_root=true`) and stages the prebuilt binaries, Lua
+#     hook, documentation, and license into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "aur-diff-check-bin"
+  version     = "0.1.0"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "Review AUR and Tangled packaging diffs with Jev through OpenRouter (prebuilt binaries)"
+  url         = "https://tangled.org/kzhrv.tngl.sh/aur-diff-check"
+  arch        = ["x86_64"]
+  license     = ["Apache-2.0"]
+  depends     = ["glibc"]
+  provides    = ["aur-diff-check=0.1.0"]
+  conflicts   = ["aur-diff-check"]
+  options     = ["!debug", "!strip"]
+  sources     = [
+    "aur-diff-check-0.1.0-x86_64-linux.tar.zst::https://github.com/kzhrv/aur-diff-check/releases/download/v0.1.0/aur-diff-check-0.1.0-x86_64-linux.tar.zst"
+  ]
+  sha256sums  = [
+    "dbd32b8fa355882f468d57e0360f6c9cd9e68ac7c570a4735fec0c0be90e6927"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:cepyyu22d2eocaecm3xs7krw/org.tangled.track.ticket/1"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    STAGE  = "$SRCDIR/aur-diff-check-${VER}-x86_64-linux"
+  }
+
+  run install -Dm755 "$STAGE/bin/aur-diff-check" "$PKGDIR/usr/bin/aur-diff-check"
+  run install -Dm755 "$STAGE/bin/aur-diff-review" "$PKGDIR/usr/bin/aur-diff-review"
+  run install -Dm755 "$STAGE/bin/aur-diff-hook" "$PKGDIR/usr/bin/aur-diff-hook"
+  run install -Dm644 "$STAGE/share/aur-diff-check/aur_diff_check.lua" "$PKGDIR/usr/share/aur-diff-check/aur_diff_check.lua"
+  run install -Dm644 "$STAGE/share/doc/aur-diff-check/README.md" "$PKGDIR/usr/share/doc/aur-diff-check/README.md"
+  run install -Dm644 "$STAGE/share/licenses/aur-diff-check/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+}

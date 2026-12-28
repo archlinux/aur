@@ -1,0 +1,16 @@
+pkgbase = aur-diff-check-bin
+	pkgdesc = Review AUR and Tangled packaging diffs with Jev through OpenRouter (prebuilt binaries)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://tangled.org/kzhrv.tngl.sh/aur-diff-check
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	provides = aur-diff-check=0.1.0
+	conflicts = aur-diff-check
+	options = !debug
+	options = !strip
+	source = aur-diff-check-0.1.0-x86_64-linux.tar.zst::https://github.com/kzhrv/aur-diff-check/releases/download/v0.1.0/aur-diff-check-0.1.0-x86_64-linux.tar.zst
+	sha256sums = dbd32b8fa355882f468d57e0360f6c9cd9e68ac7c570a4735fec0c0be90e6927
+
+pkgname = aur-diff-check-bin
