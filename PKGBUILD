@@ -6,7 +6,7 @@
 # on the AUR directly.
 
 pkgname=tooka
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="A rule-based automatic file sorter"
 arch=('i686' 'x86_64' 'aarch64' 'riscv64')
@@ -17,7 +17,7 @@ makedepends=('cargo')
 conflicts=('tooka-git' 'tooka-cli')
 replaces=('tooka-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6b22bdf7f44163011676cc6b75b4fb592d9c4ab3da968238a1ff039bf2c24e67')
+sha256sums=('5c583c1d65bef57810c8c1580c32d83c6bb471e1fdf5338730dfbe7b73e3b69b')
 
 
 prepare() {
