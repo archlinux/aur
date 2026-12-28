@@ -1,11 +1,13 @@
 # Maintainer: Phillip Schichtel <phillip@schich.tel>
 # Contributor: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
+pkgauthor=superradcompany
 pkgname=microsandbox
 pkgdesc="Easy, fast and local-first microVM runtime"
 
 pkgver=0.8.7
 pkgrel=2
+_gitversion=v${pkgver}
 
 arch=('x86_64' 'aarch64')
 
@@ -18,17 +20,18 @@ depends=('glibc' 'libgcc' 'bzip2')
 
 options=('!strip' '!lto')
 
-source=("git+https://github.com/superradcompany/microsandbox.git#tag=v${pkgver}")
-sha256sums=('51efb90ea0a3218e4035c86129d749a219a6f0f1fe87d9b562fe0db3eace4e0b')
+source=("git+https://github.com/${pkgauthor}/${pkgname}.git?tag=${_gitversion}")
+sha256sums=('SKIP')
+
 
 prepare() {
-	cd "microsandbox"
+	cd "${pkgname}"
+
 	git submodule update --init --recursive vendor/libkrunfw
 }
 
-
 build() {
-	cd "microsandbox"
+	cd "${pkgname}"
 
 	# Guest agent: static musl binary that msb embeds and runs as PID 1 inside the VM
 	local _musl="${CARCH}-unknown-linux-musl"
@@ -53,7 +56,7 @@ build() {
 }
 
 package() {
-	cd "microsandbox"
+	cd "${pkgname}"
 
 	install -dm755 "${pkgdir}"/usr/{bin,lib}
 
