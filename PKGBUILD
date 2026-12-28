@@ -4,16 +4,16 @@
 
 _pyname=fastprogress
 pkgname=python-$_pyname
-pkgver=1.1.6
+pkgver=1.1.10
 pkgrel=1
 pkgdesc='Simple and flexible progress bar for Jupyter Notebook and console'
 arch=(any)
 url='https://github.com/fastai/fastprogress'
 license=(Apache-2.0)
-depends=(ipython python-matplotlib)
-mmakedepends=(python-setuptools python-build python-installer python-wheel)
+depends=(ipython python-matplotlib python-fastcore)
+makedepends=(python-setuptools python-build python-installer python-wheel)
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=('0e255500537f5b5c2ce644c3bbe7a7da55819a3ec9ac9f6258adc68c8ced8e16')
+sha256sums=('12acd9b3864c2cc8e13d2259450921cf6349f9ca28fc8a2a1d595f8ee0e6b88f')
 
 build() {
   cd "$srcdir/$_pyname-$pkgver"

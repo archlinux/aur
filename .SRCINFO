@@ -1,13 +1,18 @@
 pkgbase = python-fastprogress
 	pkgdesc = Simple and flexible progress bar for Jupyter Notebook and console
-	pkgver = 1.1.6
+	pkgver = 1.1.10
 	pkgrel = 1
 	url = https://github.com/fastai/fastprogress
 	arch = any
 	license = Apache-2.0
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
 	depends = ipython
 	depends = python-matplotlib
-	source = python-fastprogress-1.1.6.tar.gz::https://github.com/fastai/fastprogress/archive/refs/tags/1.1.6.tar.gz
-	sha256sums = 0e255500537f5b5c2ce644c3bbe7a7da55819a3ec9ac9f6258adc68c8ced8e16
+	depends = python-fastcore
+	source = python-fastprogress-1.1.10.tar.gz::https://github.com/fastai/fastprogress/archive/refs/tags/1.1.10.tar.gz
+	sha256sums = 12acd9b3864c2cc8e13d2259450921cf6349f9ca28fc8a2a1d595f8ee0e6b88f
 
 pkgname = python-fastprogress
