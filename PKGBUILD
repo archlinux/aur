@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
-pkgver=0.0.10
+pkgver=0.0.11
 pkgrel=1
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (source build)"
 arch=('x86_64' 'aarch64')
@@ -17,10 +17,7 @@ depends=(
   'libxi'
   'libxrandr'
 )
-# Build against the exact V, vc, and vlang/ui commits pinned by upstream
-# witty (.github/scripts/install-v.sh and install_ui.vsh/install-ui.sh),
-# applying .github/scripts/patch-v.sh when present (required for 0.0.9;
-# retired for upcoming unpatched upstream V releases).
+# Build against unpatched upstream V (distro vlang package).
 makedepends=(
   'clang'
   'fontconfig'
@@ -31,6 +28,7 @@ makedepends=(
   'ncurses'
   'oniguruma'
   'pkgconf'
+  'vlang'
   'wayland'
   'wayland-protocols'
 )
@@ -42,36 +40,14 @@ optdepends=(
 )
 provides=('witty')
 conflicts=('witty-bin')
-_vcommit=abb0ed032a38b4830b3198cd508ef89ce24699bb
-_vccommit=188583a143782b69329b3d453217a2b5a05c2668
-_uicommit=dcdfbf56aea88fff443897a386297c4567526ffb
+_uicommit=888288ffe96f3e042cb3505ca7a9a71ef4c1445b
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
-        "v-${_vcommit}.tar.gz::https://github.com/vlang/v/archive/${_vcommit}.tar.gz"
-        "vc-${_vccommit}.tar.gz::https://github.com/vlang/vc/archive/${_vccommit}.tar.gz"
         "ui-${_uicommit}.tar.gz::https://github.com/vlang/ui/archive/${_uicommit}.tar.gz")
-sha256sums=('ffbaea1f442f02cfa392149b0c7a54175992ffa778864f0c535c9247668e1e0a'
-            'aa279833c85933722318454a5e6f1d035b07ab2aa16a1105a27e530f726113e2'
-            'b942f06b159d5c4cdafa0741a60b4ddc5a61f72f1a7079fbef3deddb665d932d'
-            'b0deef7e857d201de65cdffa0b747c6af50e7661f5eb91dfdaacd3dabfab398c')
+sha256sums=('192fae843d4b2fd53acfb1bc9868c336a0c7330c1a59d35d91e06328d2e05407'
+            'a882e73cb2a8aa1332fb7bd7039ba0942b4b46c9f37ed20bf0c067d6971a3a25')
 
 prepare() {
-  local v_dir="${srcdir}/v-${_vcommit}"
   local witty_dir="${srcdir}/witty-${pkgver}"
-
-  if [[ -f "${witty_dir}/.github/scripts/patch-v.sh" ]]; then
-    if [[ ! -d "${v_dir}/.git" ]]; then
-      git -C "$v_dir" init --quiet
-      git -C "$v_dir" config user.name "AUR Builder"
-      git -C "$v_dir" config user.email "builder@localhost"
-      git -C "$v_dir" add -A
-      git -C "$v_dir" commit --quiet -m "base"
-    fi
-
-    bash "${witty_dir}/.github/scripts/patch-v.sh" "$v_dir" Linux
-  fi
-
-  rm -rf "${v_dir}/vc"
-  mv "${srcdir}/vc-${_vccommit}" "${v_dir}/vc"
 
   mkdir -p "${witty_dir}/.witty-build/ui-modules"
   rm -rf "${witty_dir}/.witty-build/ui-modules/ui"
@@ -80,14 +56,10 @@ prepare() {
 }
 
 build() {
-  local v_dir="${srcdir}/v-${_vcommit}"
   local witty_dir="${srcdir}/witty-${pkgver}"
 
-  make -C "$v_dir" local=1 CC=clang VFLAGS='-cc clang'
-
   cd "$witty_dir" || return 1
-  export PATH="${v_dir}:${PATH}"
-  export VEXE="${v_dir}/v"
+  export VEXE="$(command -v v)"
   export VFLAGS='-cc clang'
   export WITTY_BACKEND=c
 
