@@ -5,7 +5,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=slack-cli
-pkgver=4.15.0
+pkgver=4.17.0
 pkgrel=1
 pkgdesc="Command-line interface for building apps on the Slack Platform."
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/slackapi/slack-cli/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('b194cfb8616e3d39396079cf6825939e05ae21ea5250f4ef1ff441a263bbeb3a91ebff336cc501ada76b56de887c31c7e2831aab323f2e7244db885a229caa72')
+b2sums=('46181771ec6d7e3fdec420a741faaace559e17b3c107f8057257396c215ae6d2273739bab9637bc381f474a6c35c73ce3bd89e910a0c06bf153f68d89f4cd3a3')
 
 prepare(){
   cd "$pkgname-$pkgver"
