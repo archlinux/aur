@@ -2,7 +2,7 @@
 # Maintainer: BlindSpot Software <services@blindspot.software>
 
 pkgname='fwci-bin'
-pkgver=0.26.0
+pkgver=0.26.1
 pkgrel=1
 pkgdesc='CLI Tooling for FirmwareCI - binary distribution'
 url='https://firmware-ci.com/'
@@ -13,10 +13,10 @@ conflicts=('fwci')
 depends=('git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/${pkgver}/fwci-${pkgver}.linux-arm64.tar.gz")
-sha256sums_aarch64=('3cdb5bae5eb02cb9b1c050e1320a56147e658ef939f2ca4e6ab99bf6f52839b9')
+sha256sums_aarch64=('2caa768bbd291a4db349bad9d8cd3d5012cd123a7183550739cf8018aa6b3c85')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/${pkgver}/fwci-${pkgver}.linux-amd64.tar.gz")
-sha256sums_x86_64=('5502922c447219ede794145ea88b6aa7c3dd9b8af528fb3fb8f816a8f75e3b8a')
+sha256sums_x86_64=('bd46e1a3104cea1d6aae51a931a110e79c313d5906078c58f60ac09b6ec0ca15')
 
 package() {
   install -Dm755 ./fwci-*.linux-* "${pkgdir}/usr/bin/fwci"
