@@ -1,6 +1,6 @@
 pkgbase = python-free-proxy
 	pkgdesc = Free proxy scraper written in python
-	pkgver = 1.3.1
+	pkgver = 1.3.2
 	pkgrel = 1
 	url = https://github.com/jundymek/free-proxy
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-free-proxy
 	depends = python-aiohttp
 	depends = python-lxml
 	depends = python-requests
-	source = https://files.pythonhosted.org/packages/source/f/free_proxy/free_proxy-1.3.1.tar.gz
-	sha256sums = 7ba89972ac2e0888a6c3b3e603a7b8a0f097c562532558745734c2bf06d988ff
+	source = https://files.pythonhosted.org/packages/source/f/free_proxy/free_proxy-1.3.2.tar.gz
+	sha256sums = 386708ce6d17e33624a6c008d7e97c59e99a7c70ce10cfbf2a412268975bdaac
 
 pkgname = python-free-proxy
