@@ -2,7 +2,7 @@
 
 pkgname=nudl
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial downloader for Hyundai, Kia and Genesis (HMG) infotainment navigation firmware"
 arch=('x86_64')
 url="https://github.com/chenxiaolong/nudl"
@@ -22,6 +22,9 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  # aws-lc-sys links to libcrypto-awslc when it happens to be installed, and the
+  # package would then depend on it without saying so; always use the bundled copy
+  export AWS_LC_SYS_USE_SYSTEM=0
   cargo build --frozen --release --package nudl
 }
 
