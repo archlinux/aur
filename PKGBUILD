@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=noop-jin
-pkgver=1.4.7
+pkgver=1.4.8
 pkgrel=1
 pkgdesc="Your own AI team: daemon and CLI running a fleet of coding agents (jinzhongjia's fork), with primary and worker services"
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ source=(
     'noop-primary.service'
     'noop-worker.service'
 )
-sha256sums=('2e6cc2c014cfd1f036063492b9d4dabee398a0678da57f67dbb027025e717761'
+sha256sums=('1284c5b2fb81f2a8823d22e2def499f08021fd20c6ab0c32f374b771f43c3f93'
             '92bf93ef6ad3dde7efb05c9d975aabf6c64b655d7326a83bedf88827a816e7c3'
             'a48cc4bb2aa9b81b86a26ffa738d2c022d6e74765ae767ca0d4a3451b66fb0b4'
             '2e8d02bcd5fa51a4c846b893393b858fc997c655a60d91f72f0fe2e3a0e6fac8')
