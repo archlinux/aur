@@ -1,7 +1,7 @@
 # Maintainer: uwuclxdy <37777261+uwuclxdy@users.noreply.github.com>
 
 pkgname=zluda-preview-bin
-pkgver=7.preview.28
+pkgver=7.preview.29
 pkgrel=1
 pkgdesc='CUDA on AMD GPUs (pre-release ZLUDA binary).'
 arch=('x86_64')
@@ -12,14 +12,14 @@ provides=('zluda')
 conflicts=('zluda' 'zluda-git' 'nvidia-utils')
 options=(!strip !debug)
 
-_tag=v7-preview.28
-_commit=ad4e0ac0
+_tag=v7-preview.29
+_commit=1c68aba5
 
 source=(
     "zluda-linux-${_commit}.tar.gz::https://github.com/vosen/ZLUDA/releases/download/${_tag}/zluda-linux-${_commit}.tar.gz"
     "LICENSE-MIT::https://raw.githubusercontent.com/vosen/ZLUDA/${_tag}/LICENSE-MIT"
 )
-sha256sums=('a4be745b52f25e22f9ee75f39f7ccd8c3f1a523a2f869592e378acd3d666ed56'
+sha256sums=('5c473572d89bcee70b2130d5499336f885f016bb62735faaad2fee0cb447727d'
             '23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3')
 
 package() {
