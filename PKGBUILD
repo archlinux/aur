@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'qt6-charts' 'hicolor
 
 options=('!strip')
 
-source=("${pkgname}-${pkgver}::git+${_ghurl}.git#tag=v${pkgver}")
+source=("${pkgname}-${pkgver}::git+${_ghurl}.git#tag=${_gitversion}")
 sha256sums=('96143600fcc9fb0da42485e907cd05daa378e601eac2d3cf6d13081db3cdfa0f')
 
 _srcdir="${pkgname}-${pkgver}"
