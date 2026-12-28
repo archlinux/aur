@@ -1,0 +1,24 @@
+pkgbase = tianyiyun-bin
+	pkgdesc = Third-party Linux client for Ecloud.第三方天翼云盘 Linux 客户端
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://cloud.189.cn
+	arch = aarch64
+	arch = x86_64
+	license = LicenseRef-tianyiyun
+	makedepends = imagemagick
+	depends = electron39
+	provides = tianyiyun=0.1.0
+	conflicts = tianyiyun
+	source = LICENSE.html::https://cloud.189.cn/web/static/licence/service_agreement.html
+	source = tianyiyun.js
+	source = tianyiyun.sh
+	sha256sums = b1858a7f1cc7629529fc7351bb22e1cc34e9a4f7d816ea50cd2ab966812befb6
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
+	source_aarch64 = tianyiyun-0.1.0-aarch64.deb::https://github.com/kota-rina3/hokeshi/releases/download/tianyiyun0.1.0/tianyiyun.ecloud189.otohime_0.1.0_arm64.deb
+	sha256sums_aarch64 = 803759c8b72e532117769b9ec00f507b7b1059cd0b36c56acef9e5f616f2e2fd
+	source_x86_64 = tianyiyun-0.1.0-x86_64.deb::https://github.com/kota-rina3/hokeshi/releases/download/tianyiyun0.1.0/tianyiyun.ecloud189.otohime_0.1.0_amd64.deb
+	sha256sums_x86_64 = ad7b0e0054536395c51e729b2c83f60c71aeb2b11f0098a862926d48c1e72b90
+
+pkgname = tianyiyun-bin
