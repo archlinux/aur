@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mootool-next-tauri-bin
 _pkgname=MooTool-Next-Tauri
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Handy tool set for developers."
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/next-tauri-v${pkgver}/${_pkgname}-${pkgver}-linux-x64.deb"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/rememberber/MooTool/next-tauri-v${pkgver}/LICENSE.txt"
 )
-sha256sums=('2c9860e950e7c7e4ec091a64bb7dd345086cb5d351253b1f44ea5f9b4829d395'
+sha256sums=('a2489cfe6bd82b2fb1297e7e6c548d0907df261b34d0563791132b93373cfcef'
             '91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"

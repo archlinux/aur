@@ -1,6 +1,6 @@
 pkgbase = mootool-next-tauri-bin
 	pkgdesc = Handy tool set for developers.
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://mootool.luoboduner.com/
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = mootool-next-tauri-bin
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	depends = libpipewire
-	provides = mootool-next-tauri=1.0.2
+	provides = mootool-next-tauri=1.1.0
 	conflicts = mootool-next-tauri
 	options = !strip
-	source = mootool-next-tauri-1.0.2.deb::https://github.com/rememberber/MooTool/releases/download/next-tauri-v1.0.2/MooTool-Next-Tauri-1.0.2-linux-x64.deb
-	source = LICENSE-1.0.2::https://raw.githubusercontent.com/rememberber/MooTool/next-tauri-v1.0.2/LICENSE.txt
-	sha256sums = 2c9860e950e7c7e4ec091a64bb7dd345086cb5d351253b1f44ea5f9b4829d395
+	source = mootool-next-tauri-1.1.0.deb::https://github.com/rememberber/MooTool/releases/download/next-tauri-v1.1.0/MooTool-Next-Tauri-1.1.0-linux-x64.deb
+	source = LICENSE-1.1.0::https://raw.githubusercontent.com/rememberber/MooTool/next-tauri-v1.1.0/LICENSE.txt
+	sha256sums = a2489cfe6bd82b2fb1297e7e6c548d0907df261b34d0563791132b93373cfcef
 	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
 
 pkgname = mootool-next-tauri-bin
