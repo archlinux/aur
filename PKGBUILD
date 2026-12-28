@@ -3,7 +3,7 @@
 # Contributor: Javier Tiá <javier dot tia at gmail dot com>
 pkgname=vnote-bin
 _pkgname=VNote
-pkgver=4.21.0
+pkgver=4.22.0
 pkgrel=1
 pkgdesc="A Qt-based, free and open source note-taking application, focusing on Markdown now."
 arch=(
@@ -37,8 +37,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.AppImage")
 sha256sums=('b7809c741076bf1cefd65d9a2c3b9d32e12e7cff606d2b5552007c4291d8e65d')
-sha256sums_aarch64=('f11725962bea911ace1a6fcaf6606eaaab7878df3313214a1f3a873427bdd1da')
-sha256sums_x86_64=('072f93f95a94bbe3b16544efa469f8934ff6906c25676ddf7bbfb6deddb35546')
+sha256sums_aarch64=('0af16fc112544ad2dd8aff9303f3414b8911857c81e289b873f78e9ce57d1dc6')
+sha256sums_x86_64=('9cc8e689493dc01e52acf9b459d974bd7cbb72a46e23068f82419b9c8f577fcf')
 _get_app_dir() {
 	printf '%s\n' "${srcdir}/squashfs-root"
 }
