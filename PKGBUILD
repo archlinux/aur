@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openflare-bin
-pkgver=4.4.2
+pkgver=4.4.3
 pkgrel=1
 pkgdesc="Distributed reverse proxy and edge security gateway"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Rain-kl
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openflare_cli_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openflare_cli_v${pkgver}_linux_arm64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('c86be51ac2a5a89cac9d90a1125ac28918bef53466f57b9067ea170f45bb2b6a')
-sha256sums_aarch64=('b57201e4a414234315ca5f52e6b4d481dcd0823d11c3f1eb34d9ffaa35ac71a1')
+sha256sums_x86_64=('7df31cccb8864d4e8951afeb1585d2ba237815bf276e704be148bdec503737bb')
+sha256sums_aarch64=('3be49cdb820b0f795ed0bb04222017dc05b82de9bcf5d05a0e492dfd0ef94d3f')
 
 package() {
   local _dir
