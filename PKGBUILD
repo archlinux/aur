@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 pkgname=actual-ai
 pkgver=3.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Automatic classification of transactions for Actual Budget using AI (OpenAI, Anthropic, Gemini, Ollama)"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/sakowicz/actual-ai"

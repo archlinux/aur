@@ -1,7 +1,7 @@
 pkgbase = actual-ai
 	pkgdesc = Automatic classification of transactions for Actual Budget using AI (OpenAI, Anthropic, Gemini, Ollama)
 	pkgver = 3.3.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sakowicz/actual-ai
 	arch = x86_64
 	arch = aarch64
