@@ -1,6 +1,6 @@
 pkgbase = simple-irc-client-bin
 	pkgdesc = An open source project that provides a minimalist IRC client for users who don't need all the bells and whistles of a full-featured IRC client.
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://simpleircclient.com/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = simple-irc-client-bin
 	depends = webkit2gtk-4.1
 	depends = libappindicator
 	depends = libayatana-appindicator
-	provides = simple-irc-client=2.2.0
+	provides = simple-irc-client=2.2.1
 	conflicts = simple-irc-client
-	source = simple-irc-client-2.2.0.rpm::https://github.com/Simple-Irc-Client/desktop/releases/download/v2.2.0/Simple-Irc-Client-2.2.0-1.x86_64.rpm
-	sha256sums = 205dc0ff90d9060935e1b5645697e722ea8073a5b3838407ad945d42d366b76c
+	source = simple-irc-client-2.2.1.deb::https://github.com/Simple-Irc-Client/desktop/releases/download/v2.2.1/Simple-Irc-Client_2.2.1_amd64.deb
+	sha256sums = 8199cb3ec33f6695f25ea3cd01c90bdf024cfd09443a9002f66926fd7affa5e2
 
 pkgname = simple-irc-client-bin
