@@ -19,9 +19,11 @@ pkgbase = actual-ai
 	source = actual-ai.service
 	source = actual-ai.sysusers
 	source = actual-ai-datadir.patch
+	source = actual-ai-env.patch
 	sha256sums = 283b18dab974944a799995eec9a633ae56dc5ad92cfb532ac6830da3e039ffd8
 	sha256sums = f51d2e9fc654f110ebd8e59005dabb0b2f045842957345c437b8a1346d5bb7dd
 	sha256sums = 08c9a00c3b89a18de3c11fbd7fb74d1f1cc2a50bc204a6f9c402ae96444c0b1a
 	sha256sums = b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f
+	sha256sums = a7132c0785d862a247e50c93a336feca03bbd21bc702771d437736a9cc2b5785
 
 pkgname = actual-ai

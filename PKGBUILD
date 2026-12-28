@@ -12,15 +12,18 @@ backup=('etc/actual-ai/actual-ai.env')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.service"
         "$pkgname.sysusers"
-        "$pkgname-datadir.patch")
+        "$pkgname-datadir.patch"
+        "$pkgname-env.patch")
 sha256sums=('283b18dab974944a799995eec9a633ae56dc5ad92cfb532ac6830da3e039ffd8'
             'f51d2e9fc654f110ebd8e59005dabb0b2f045842957345c437b8a1346d5bb7dd'
             '08c9a00c3b89a18de3c11fbd7fb74d1f1cc2a50bc204a6f9c402ae96444c0b1a'
-            'b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f')
+            'b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f'
+            'a7132c0785d862a247e50c93a336feca03bbd21bc702771d437736a9cc2b5785')
 
 prepare() {
   cd "$pkgname-$pkgver"
   patch -Np1 --fuzz=0 -i "$srcdir/$pkgname-datadir.patch"
+  patch -Np1 --fuzz=0 -i "$srcdir/$pkgname-env.patch"
   npm pkg set --json allowScripts.better-sqlite3=true
   npm ci --omit=dev --cache "$srcdir/npm-cache"
 }

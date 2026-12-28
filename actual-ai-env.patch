@@ -1,0 +1,24 @@
+Use safe defaults in the example config installed as /etc/actual-ai/actual-ai.env
+
+Upstream's .env.example targets its docker-compose setup: it points at the
+actual_server container and sets NODE_TLS_REJECT_UNAUTHORIZED=0, which turns
+off TLS certificate verification for every connection, LLM APIs included.
+This points at a local server and leaves TLS verification on, keeping the
+setting as a commented-out opt-in.
+
+--- a/.env.example
++++ b/.env.example
+@@ -1,10 +1,11 @@
+-ACTUAL_SERVER_URL=http://actual_server:5006
++ACTUAL_SERVER_URL=http://localhost:5006
+ ACTUAL_PASSWORD=
+ # Instead of ACTUAL_PASSWORD on OpenID-only servers (see README)
+ ACTUAL_SESSION_TOKEN=
+ ACTUAL_BUDGET_ID=
+ CLASSIFICATION_SCHEDULE_CRON="0 */4 * * *"
+-NODE_TLS_REJECT_UNAUTHORIZED=0
++# Only for a server with a self-signed certificate: disables TLS verification
++# NODE_TLS_REJECT_UNAUTHORIZED=0
+ 
+ # Feature flags - can be specified as an array 
+ FEATURES='["suggestNewCategories", "rerunMissedTransactions", "classifyOnStartup", "syncAccountsBeforeClassify"]'
