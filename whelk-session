@@ -19,6 +19,11 @@ if /usr/lib/whelk/keep-settings save; then
     /usr/lib/whelk/keep-settings restore-at-exit || true
 fi
 
+# Lock the screen before the computer sleeps.
+systemd-run --user --quiet --collect --unit="whelk-lock-$$" \
+  --setenv=HYPRLAND_INSTANCE_SIGNATURE --setenv=WAYLAND_DISPLAY --setenv=OMARCHY_PATH \
+  /usr/lib/whelk/lock-before-suspend || true
+
 # The first login has no theme, which leaves the desktop black. Headless mode
 # picks one, light if the desktop is, without touching the configs of other apps.
 if [[ ! -s $HOME/.local/state/omarchy/current/theme.name ]]; then

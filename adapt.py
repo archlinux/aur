@@ -136,6 +136,51 @@ fi
 mkdir -p "$(dirname "$canonical")"
 """))
 
+# Choosing a default browser changes the default and nothing else. Upstream also adds
+# its extensions, writes browser policy in /etc, and installs a missing browser with both.
+path = root / "bin/omarchy-default-browser"; text = path.read_text()
+head, start, rest = text.partition('if omarchy-cmd-missing "$command"; then\n'); body, end, tail = rest.partition("\nfi\n")
+if "omarchy-install-browser-extensions" not in body or "omarchy-install-browser" in tail: sys.exit("omarchy-default-browser: install step moved")
+path.write_text(head + start + '  echo "$name is not installed." >&2\n  exit 1' + end + tail)
+path = root / "default/omarchy/omarchy-menu.jsonc"; menu = json.loads(path.read_text())
+commands = dict(re.findall(r'browser="([\w-]+)"; command="([\w-]+)"', head))
+rows = {k.rpartition(".")[2]: v for k, v in menu.items() if k.startswith("setup.default.browser.")}
+if not rows or rows.keys() != commands.keys(): sys.exit("omarchy-menu.jsonc: default browsers changed")
+for name, row in rows.items(): row["when"] = f"omarchy-cmd-present {commands[name]}"
+path.write_text(json.dumps(menu, ensure_ascii=False, indent=2) + "\n")
+
+# Leave the session to another screen locker that already has it.
+edit("bin/omarchy-shell", ('[[ -n ${OMARCHY_PATH:-} ]] || fail "OMARCHY_PATH is not set"\n', """if [[ "$1 $2" == "lock lock" ]] && /usr/lib/whelk/locked-elsewhere; then
+  (( QUIET )) || echo "ok"
+  exit 0
+fi
+[[ -n ${OMARCHY_PATH:-} ]] || fail "OMARCHY_PATH is not set"
+"""))
+edit("bin/omarchy-restart-shell", ("if omarchy-hyprland-session-locked; then\n", "if omarchy-hyprland-session-locked && ! /usr/lib/whelk/locked-elsewhere; then\n"))
+# Whelk has no passwordless login, the other reason to skip the lock.
+edit("bin/omarchy-system-sleep-lock", ("if omarchy-setup-security-passwordless-login --active; then\n", "if /usr/lib/whelk/locked-elsewhere 15; then\n"),
+     ("""# When passwordless login is active, waking from sleep should also stay
+# passwordless: skip locking, still reconcile clamshell state, and release the
+# sleep inhibitor immediately.
+""", """# whelk: another screen locker already has the session. hypridle may have started it
+# only now, so wait 1.5 of the 4 seconds there are by default.
+"""))
+
+# Whelk's problems are not Omarchy's: never send its logs to their server.
+edit("bin/omarchy-debug", ("""if ping -c 1 8.8.8.8 >/dev/null 2>&1; then
+  OPTIONS=("Upload log" "${OPTIONS[@]}")
+fi
+""", ""))
+path = root / "bin/omarchy-debug"; text = path.read_text()
+head, start, rest = text.partition('  "Upload log")\n'); body, end, tail = rest.partition("    ;;\n")
+if "logs.omarchy.org" not in body or "logs.omarchy.org" in tail: sys.exit("omarchy-debug: upload moved")
+path.write_text(head + tail)
+edit("default/agents/skills/omarchy-contribute/SKILL.md", ("""
+# Interactive variant: `omarchy-debug` offers to upload the log to
+# logs.omarchy.org (expires after 24h) and prints a shareable URL to
+# include in the issue.
+""", ""))
+
 # The boot splash colors belong to Omarchy's login screen.
 (root / "bin/omarchy-theme-set-splash").write_text("#!/bin/bash\n\n# omarchy:hidden=true\n\n# whelk: no boot splash to color.\nexit 0\n")
 
@@ -170,7 +215,8 @@ for path in root.glob("bin/omarchy*"):
             r"omarchy-(theme-set-(herdr|hermes|claude|pi|t3code|vscode|obsidian)|install-ai-|branch|channel|dev-|version-(branch|channel))", path.name):
         reword_lines(path, r"^# omarchy:summary=|^\s*(echo|printf|fail|die|warn|note|gum|usage|omarchy-notification-send)\b|\becho \"|\bGROUP_DESCRIPTIONS\[(?!branch|channel|dev)")
 edit("bin/omarchy", ("\nOmarchy command center\n", "\nWhelk command center\n"), ("known to the Omarchy command", "known to the Whelk command"),
-     ("Update Omarchy and system packages\n", "Update all packages with pacman\n"))
+     ("Update Omarchy and system packages\n", "Update all packages with pacman\n"),
+     ("  omarchy-debug               Print", "  omarchy doctor              Check that Whelk is set up and working\n  omarchy-debug               Print"))
 edit("bin/omarchy-menu-keybindings", ("/Omarchy menu/", "/Whelk menu/"))
 edit("bin/omarchy-launch-floating-terminal-with-presentation", ("--title=Omarchy", "--title=Whelk"))
 

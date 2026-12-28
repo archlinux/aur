@@ -26,7 +26,7 @@ pkgname='whelk-shell'
 _tag='v4.6.3'
 _commit='470ba00c2fc246eaa5903863d9a81c48225687e1'
 pkgver="${_tag#v}"
-pkgrel=4
+pkgrel=5
 pkgdesc='Omarchy shell and plugin system for a stock Arch Linux + Hyprland desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy'
@@ -88,6 +88,8 @@ optdepends=(
   'fzf: package picker in the Install menu'
   'btop: activity monitor'
   'fastfetch: About window'
+  'inxi: hardware details in whelk debug'
+  'expac: package list in whelk debug'
 )
 
 makedepends=('python-fonttools' 'librsvg')
@@ -100,8 +102,11 @@ source=('adapt.py'
         'env'
         'fonts.conf'
         'keep-settings'
+        'lock-before-suspend'
+        'locked-elsewhere'
         'unavailable'
         'omarchy-dns'
+        'omarchy-doctor'
         'omarchy-launch-files'
         'omarchy-launch-files-cwd'
         'omarchy-lock-password.pam'
@@ -119,19 +124,22 @@ source=('adapt.py'
         "osaka-jade--vscode.json::${_osakaurl}/vscode.json"
         "osaka-jade--preview.png::${_osakaurl}/preview.png"
         "osaka-jade--LICENSE::${_osakaurl}/LICENSE")
-sha256sums=('08faadcfa307f151c9e5df18a59920a0ec7ff7a63346f07915ea70b7cb57cea9'
-            'e0b441fb20d674522191bd6626ca0847e771c88d312eb209471dc043f58fc216'
+sha256sums=('9b07ab7a65beda8f91f6d72d4c33838c3ad6106e84ccdc9bac4ccd9dfba11fcb'
+            'ab00621a053392d695d0a4ebcad6522355126efbc25d142bd0e7debe305a8420'
             'df031b6a9d07dbbf16b3ace7aecf6a84b1473eb256d016ea10ffe3c3bcbca855'
             '9595d378965c6c8b4c7d744a2281a3454a7f3c51d25b98e4d6ab073ab2a9525a'
             'e00c699d41252a947d5c057c3bbebb50638a0c89563f963b8cebed521dc5469c'
+            '1ee4287d20a11a23e85bf380d3687865787faeefed076825a2d9b08442e06d22'
+            'f88fd14ed4b75903508ed58d40c8f4a19631f43a35d3336b1113f99a807413c3'
             '60a0a3ddceffa6fec36e22ff53b4a898fcce2a2a162503b17d715f0f14bb3ca0'
             'b2e7d6341cb8d2c9d9a90839378cdf9318c71e2ad80937686a6a5a1d1d041925'
+            '9bd73c9a3a4a8d77fbfeec1b5cb72bd751d49cfa595291d07a09cac2fd823226'
             '66f5d3c973e6c8a25fd43b5492b6bb0e9ef1585862cd681e9f1bd44aadcafef0'
             'f3e5b8ba3018ea61e921553ae309d241f29cf4e70f62c82c0448744aaf7a6de7'
             '4eeebb258427892348ff336ee6e9c3d737ae547b10de2a5fc32ba8bb83012f7c'
             '1b14901905ca97bde0f3ffd36286c9f3ec51a9f7064948a47523efee274fcdc9'
             '36821ff61e386cdf00f9263391e4bd1437bd4206df76fef7ff68751b32f0f954'
-            'cdb7b023614d5bb10b6d8247a7bc610824f2e4fd21332cd4b17179807da1cd03'
+            '832e1166828cce408986557b9e30abee7fea5e6d08eeb1e18aa3c42519b868e1'
             '1f975a397a7d37c330dd3e44e5f7e41169a08234726ab95e1b5a7d4186daf6c7'
             '2cd335a597123adb6070824a46ef9665b4f8b272546cd10c2d4f7a95668fd6f4'
             'f280ad27c797869e8a4a91b9dfdaf00fd556b9ef8fcacee69b202e46094bf340'
@@ -221,7 +229,7 @@ LUA
   grep -q '_omarchy_complete omarchy whelk$' "$pkgdir/usr/share/omarchy/default/bash/completions"
   # Standard Arch tools in place of commands that need a full Omarchy install.
   local command
-  for command in update update-firmware dns launch-files launch-files-cwd; do
+  for command in update update-firmware dns doctor launch-files launch-files-cwd; do
     install -Dm755 "$srcdir/omarchy-$command" "$pkgdir/usr/bin/omarchy-$command"
   done
   while read -r command; do
@@ -230,7 +238,7 @@ LUA
     install -m755 "$srcdir/unavailable" "$pkgdir/usr/bin/omarchy-$command"
   done < "$srcdir/blocked.txt"
 
-  install -Dm755 "$srcdir/keep-settings" "$pkgdir/usr/lib/whelk/keep-settings"
+  install -Dm755 "$srcdir/keep-settings" "$srcdir/lock-before-suspend" "$srcdir/locked-elsewhere" -t "$pkgdir/usr/lib/whelk/"
   install -Dm644 "$srcdir/fonts.conf" "$pkgdir/usr/share/omarchy/default/fonts/whelk-fonts.conf"
 
   # Without this file the lock screen refuses to lock.

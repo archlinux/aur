@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Locks the screen before the computer sleeps, however the sleep was started.
+# Upstream runs this monitor from a systemd unit, which every desktop would load.
+# whelk-session runs it in a temporary unit of its own instead.
+
+# The monitor ends after each sleep.
+while :; do omarchy-system-sleep-monitor; sleep 2; done &
+
+# Hyprland's event socket closes when it exits; systemd then stops the monitor too.
+while socat -u "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" /dev/null; do sleep 1; done

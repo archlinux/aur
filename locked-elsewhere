@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# Succeeds when a screen locker other than Whelk's own has locked the session.
+# Asking the shell to lock as well makes it crash, or take the lock from the other one.
+
+# Usage: locked-elsewhere [tries]
+# With more tries, a locker that has just started gets a tenth of a second for each.
+
+for (( i = ${1:-1}; i > 0; i-- )); do
+  pgrep -u "$UID" -x 'hyprlock|swaylock|gtklock' >/dev/null || exit 1
+  timeout 0.5s omarchy-hyprland-session-locked && exit 0
+  sleep 0.1
+done
+exit 1

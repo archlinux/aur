@@ -72,3 +72,4 @@ update-qualcomm-device-trees
 update-system-pkgs
 update-system-pkgs-when-conflicted
 upgrade-to-quattro
+upload-log

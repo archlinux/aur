@@ -1,0 +1,95 @@
+#!/bin/bash
+
+# omarchy:summary=Check that Whelk is set up and working
+# omarchy:examples=omarchy doctor
+
+# whelk: looks for problems that show no error. Changes nothing. Exits 1 if
+# something is broken.
+
+broken=0
+good() { printf '  ok       %s\n' "$1"; }
+note() { printf '  note     %s\n' "$1"; }
+bad() { printf '  PROBLEM  %s\n           %s\n' "$1" "$2"; broken=1; }
+
+if [[ -z ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
+  echo "Run this in a terminal inside Whelk: this is not a Hyprland session." >&2
+  exit 1
+fi
+
+echo "Session"
+# "uwsm check" also accepts sessions that uwsm did not start.
+if systemctl --user --quiet is-active 'wayland-wm@*.service'; then
+  good "started through uwsm"
+else
+  note "not started through uwsm; \"Hyprland (uwsm-managed)\" on the login screen cleans up better at logout"
+fi
+if [[ -n ${OMARCHY_PATH:-} && -f $OMARCHY_PATH/shell/shell.qml ]]; then
+  good "OMARCHY_PATH is $OMARCHY_PATH"
+else
+  bad "OMARCHY_PATH is not set, or has no shell in it" "Start the shell with whelk-session, then open a new terminal."
+fi
+errors=$(hyprctl configerrors 2>/dev/null)
+if [[ $errors =~ [^[:space:]] && $errors != "no errors" ]]; then
+  bad "Hyprland found errors in its config" "See them with: hyprctl configerrors"
+else
+  good "Hyprland config has no errors"
+fi
+
+echo "Shell"
+if omarchy-shell shell ping >/dev/null 2>&1; then
+  good "running and answering"
+else
+  bad "not running, or not answering" "Your Hyprland config must start whelk-session. To restart it: whelk restart shell"
+fi
+owner=$(busctl --user status org.freedesktop.Notifications 2>/dev/null | sed -n 's/^Comm=//p')
+case $owner in
+  quickshell | qs | .quickshell*) good "shows notifications" ;;
+  "") note "nothing shows notifications" ;;
+  *) bad "$owner shows notifications instead of Whelk" "Stop starting $owner in your Hyprland config." ;;
+esac
+others=$(pgrep -u "$UID" -lx 'waybar|hypridle|swayidle' | cut -d' ' -f2 | sort -u | paste -sd' ')
+[[ -z $others ]] || note "also running: $others. Whelk has its own bar, idle timer and lock screen"
+
+echo "Lock screen"
+if [[ $(omarchy-shell lock status 2>/dev/null | jq -r .passwordPam 2>/dev/null) == "true" ]]; then
+  good "can lock"
+else
+  bad "cannot lock" "Check that the shell runs and /etc/pam.d/omarchy-lock-password exists; whelk-shell installs it."
+fi
+# For about two seconds after a sleep nothing waits for the next one.
+for _ in 1 2 3 4; do
+  waiting=$(systemd-inhibit --list --json=short 2>/dev/null |
+    jq --argjson uid "$UID" 'any(.[]; .uid == $uid and .why == "Lock screen before suspend")' 2>/dev/null)
+  [[ $waiting != "true" ]] || break
+  sleep 1
+done
+if [[ $waiting == "true" ]]; then
+  good "locks before suspend"
+else
+  bad "does not lock before suspend" "Log out and in. If it stays: journalctl --user -u 'whelk-lock-*'"
+fi
+
+echo "Optional tools"
+# Any terminal and file manager will do, so ask what Whelk would open.
+terminal=$(xdg-terminal-exec --print-id 2>/dev/null)
+terminal=${terminal%%:*}
+if [[ -z $terminal ]]; then
+  note "no terminal found: install foot, alacritty, ghostty or kitty"
+elif cat "${XDG_CONFIG_HOME:-$HOME/.config}"/{,*-}xdg-terminals.list /etc/xdg/{,*-}xdg-terminals.list \
+  "$OMARCHY_PATH"/session-data/xdg-terminal-exec/*.list 2>/dev/null | cut -d: -f1 | grep -qxF "$terminal"; then
+  good "terminal: ${terminal%.desktop}"
+else
+  # In no list of preferred terminals, so it is only the first one found.
+  note "terminal: ${terminal%.desktop}, picked automatically. To choose: whelk default terminal <name>"
+fi
+files=$(xdg-mime query default inode/directory 2>/dev/null)
+if [[ -n $files ]]; then good "file manager: ${files%.desktop}"; else note "no file manager found: install nautilus or any other"; fi
+missing=$(LC_ALL=C pacman -Qi whelk-shell 2>/dev/null |
+  sed -n '/^Optional Deps/,/^Required By/{/^Required By/d; /\[installed\]$/d; s/^Optional Deps *: //; s/^ *//; /^foot:/d; /^nautilus:/d; p}' | grep -vx None)
+if [[ -n $missing ]]; then
+  while IFS= read -r tool; do note "not installed: $tool"; done <<<"$missing"
+else
+  good "all others installed"
+fi
+
+exit "$broken"
