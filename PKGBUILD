@@ -1,6 +1,6 @@
 # Maintainer: Erik <kocierik@github>
 pkgname=lazyansible-bin
-pkgver=1.0.4
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A lazy TUI for Ansible — browse inventory, run playbooks, stream logs"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_aarch64=(
 )
 
 # Run `updpkgsums` after each release to refresh these.
-sha256sums_x86_64=('e60433dd91d2cf42cdf2938de9e9b0908232e7f19c8e59f8ab39c1b0a03514fc')
-sha256sums_aarch64=('3f16cbf0f63c2f13cf4b018d3f5e2f402715797107a4731d6560e8468e9726e8')
+sha256sums_x86_64=('b15147fa6fda058aff49611a02e768908f766a6e9af3a11dc01e4dcfcdb4b093')
+sha256sums_aarch64=('d2afd69f2b95b743c84cbb2c59a05af7c14758f5a2b532f682098d5f577a8f73')
 
 package() {
   install -Dm755 lazyansible          "${pkgdir}/usr/bin/lazyansible"
