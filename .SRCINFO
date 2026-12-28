@@ -1,0 +1,32 @@
+pkgbase = snx-rs-bin
+	pkgdesc = Rust client for Checkpoint VPN tunnels (precompiled binary with WebKit/SSO support)
+	pkgver = 6.9.1
+	pkgrel = 1
+	url = https://github.com/ancwrd1/snx-rs
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	options = !strip
+	options = !debug
+	source_x86_64 = snx-rs-v6.9.1-webkit-linux-x86_64.tar.xz::https://github.com/ancwrd1/snx-rs/releases/download/v6.9.1/snx-rs-v6.9.1-webkit-linux-x86_64.tar.xz
+	sha256sums_x86_64 = e5fac839eba752df43a8bd0a8cfe60bd0beaccd11f5cec9a3d00a1573dba0c88
+	source_aarch64 = snx-rs-v6.9.1-webkit-linux-arm64.tar.xz::https://github.com/ancwrd1/snx-rs/releases/download/v6.9.1/snx-rs-v6.9.1-webkit-linux-arm64.tar.xz
+	sha256sums_aarch64 = 111ebbc73a85715f90d69c053377c561151b42aba5654ef9a8ce3e800df4be14
+
+pkgname = snx-rs-headless-bin
+	depends = glibc
+	depends = libgcc
+	provides = snx-rs-headless
+	conflicts = snx-rs-headless
+
+pkgname = snx-rs-bin
+	depends = snx-rs-headless-bin
+	depends = fontconfig
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = webkitgtk-6.0
+	provides = snx-rs
+	conflicts = snx-rs
