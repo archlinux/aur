@@ -1,12 +1,14 @@
 pkgbase = openflap
 	pkgdesc = A game about bouncing balls through holes
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/jazztickets/openflap
 	arch = i686
 	arch = x86_64
 	license = GPL3
 	makedepends = cmake
+	depends = libstdc++
+	depends = libgcc
 	depends = sdl3
 	depends = sdl3_ttf
 	depends = sdl3_mixer
