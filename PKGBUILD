@@ -8,16 +8,16 @@ pkgname=(
   'handbrake-llvm-optimized-cli'
 )
 
-# Follow handbrakes most current stable branch 1.11.x
-# https://github.com/HandBrake/HandBrake/commits/1.11.x/
-readonly _commit=49b25b128189011c3e19a851d5ca06cb63d31233
+# Follow handbrakes most current stable branch 1.12.x
+# https://github.com/HandBrake/HandBrake/commits/1.12.x/
+readonly _commit=66763bd695207d8cb1a37f6789cb8aba48500b10
 
 pkgver() {
   git -C HandBrake/ gc --auto --prune=now
   git -C HandBrake/ describe ${_commit} | sed -e 's/^v//g' -e 's/-/.r/' -e 's/-/./'
 }
 
-pkgver=1.11.2.r1.g49b25b128
+pkgver=1.12.0.r3.g66763bd69
 pkgrel=1
 arch=('x86_64')
 url="https://handbrake.fr/"
@@ -30,6 +30,7 @@ _commondeps=(
   'libass'
   'libgcc'
   'libjpeg-turbo'
+  'libdovi'
   'libogg'
   'libstdc++'
   'libtheora'
@@ -72,7 +73,7 @@ makedepends=(
   'lld'
   'llvm'
   # AMD VCE encoding on Linux requires Vulkan
-  'vulkan-headers'
+  #'vulkan-headers'  'cargo-c'
   "${_commondeps[@]}"
   "${_guideps[@]}"
 )
@@ -117,6 +118,7 @@ build() {
     --lto=on
     --enable-qsv
     --enable-vce
+    -–enable-libdovi
   )
 
   cd "${srcdir}/HandBrake" || exit

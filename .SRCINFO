@@ -1,5 +1,5 @@
 pkgbase = handbrake-llvm-optimized
-	pkgver = 1.11.2.r1.g49b25b128
+	pkgver = 1.12.0.r3.g66763bd69
 	pkgrel = 1
 	url = https://handbrake.fr/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = handbrake-llvm-optimized
 	makedepends = clang>=23
 	makedepends = lld
 	makedepends = llvm
-	makedepends = vulkan-headers
+	makedepends = cargo-c
 	makedepends = bzip2
 	makedepends = fribidi
 	makedepends = jansson
@@ -23,6 +23,7 @@ pkgbase = handbrake-llvm-optimized
 	makedepends = libass
 	makedepends = libgcc
 	makedepends = libjpeg-turbo
+	makedepends = libdovi
 	makedepends = libogg
 	makedepends = libstdc++
 	makedepends = libtheora
@@ -50,7 +51,7 @@ pkgbase = handbrake-llvm-optimized
 	makedepends = libgudev
 	makedepends = pango
 	options = !lto
-	source = HandBrake::git+https://github.com/HandBrake/HandBrake.git#tag=49b25b128189011c3e19a851d5ca06cb63d31233
+	source = HandBrake::git+https://github.com/HandBrake/HandBrake.git#tag=66763bd695207d8cb1a37f6789cb8aba48500b10
 	sha256sums = SKIP
 
 pkgname = handbrake-llvm-optimized
@@ -64,6 +65,7 @@ pkgname = handbrake-llvm-optimized
 	depends = libass
 	depends = libgcc
 	depends = libjpeg-turbo
+	depends = libdovi
 	depends = libogg
 	depends = libstdc++
 	depends = libtheora
@@ -107,6 +109,7 @@ pkgname = handbrake-llvm-optimized-cli
 	depends = libass
 	depends = libgcc
 	depends = libjpeg-turbo
+	depends = libdovi
 	depends = libogg
 	depends = libstdc++
 	depends = libtheora
