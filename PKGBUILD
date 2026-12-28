@@ -10,7 +10,7 @@
 # package of that name exists.
 
 pkgname=joyint-jyn-bin
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='Jyn, a personal task manager: plain YAML files, CLI-first'
 arch=('x86_64' 'aarch64')
@@ -20,10 +20,10 @@ depends=('gcc-libs' 'glibc')
 provides=('jyn')
 conflicts=('jyn')
 options=('!strip' '!debug')
-source_x86_64=("jyn-cli-x86_64-0.9.3.tar.xz::https://github.com/joyint/jyn/releases/download/v0.9.3/jyn-cli-x86_64-unknown-linux-gnu.tar.xz")
-source_aarch64=("jyn-cli-aarch64-0.9.3.tar.xz::https://github.com/joyint/jyn/releases/download/v0.9.3/jyn-cli-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('dafa87d9621c3f3662415bbbab1367b03fd65bf6c49d0c6afe0f2b8050ba9779')
-sha256sums_aarch64=('7be23fe01a00aa120652462c20218b3ed2cb93ef2416b68341f98af22102a548')
+source_x86_64=("jyn-cli-x86_64-0.9.4.tar.xz::https://github.com/joyint/jyn/releases/download/v0.9.4/jyn-cli-x86_64-unknown-linux-gnu.tar.xz")
+source_aarch64=("jyn-cli-aarch64-0.9.4.tar.xz::https://github.com/joyint/jyn/releases/download/v0.9.4/jyn-cli-aarch64-unknown-linux-gnu.tar.xz")
+sha256sums_x86_64=('eeba377f46b7913b7f38f0192e238ca28150644ce42e69b86b339ba13e4aa59d')
+sha256sums_aarch64=('89831bee12a6c1ec5aee5269116c110e079f9c9b517672e31ff3c2fcc7fe2eae')
 
 package() {
   cd "jyn-cli-${CARCH}-unknown-linux-gnu"
