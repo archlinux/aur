@@ -3,7 +3,7 @@
 _pluginname=obs-soundboard
 pkgname=$_pluginname
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OBS plugin that adds a soundboard dock"
 arch=("x86_64" "aarch64")
 url="https://obsproject.com/forum/resources/soundboard-dock.1470/"
@@ -12,7 +12,7 @@ depends=("obs-studio>=28" "glibc" "gcc-libs" "qt6-base")
 makedepends=("cmake")
 options=('debug')
 source=("$_pluginname-$pkgver.tar.gz"::"https://github.com/cg2121/$_pluginname/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=(""6d727f3552b3113f91fac66f8c9862c3c43e80a77a45e82bd68abbae76e767d2)
+sha256sums=("ee4e1633100eede1246d5ecb202930bef124cd3985dc3d43faee0f7f3293788d")
 
 build() {
   cmake -B build -S "$_pluginname-$pkgver" \
