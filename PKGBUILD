@@ -12,16 +12,16 @@ provides=('proxyaudit')
 conflicts=('proxyaudit')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_arm64.tar.gz")
-sha256sums_aarch64=('36e76680840b30a955324212173856a34ba9b8e3a20693aab805d1ff8ef2649c')
+sha256sums_aarch64=('bad6f37b054005944268a894477a6e449fdb91900619eafe257ecdec9bab2664')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_armv7.tar.gz")
-sha256sums_armv7h=('975c5b276acd7a5a359d371b749212b98486b652dc0b1c5038b1a111b2e2f37f')
+sha256sums_armv7h=('164a138796b22b823f053fb8960f6699056039b3c510d3925a976cd770bd02de')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_i386.tar.gz")
-sha256sums_i686=('aebf16dbb5c4c91871f3345781cc0b481cc5e602517f6c362f24adb5078c265f')
+sha256sums_i686=('84939f68f909797f1cff28b53b1a83a2f807ab192ef23721bcd186cac00934ff')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('99599a68c653ffcad832108b349cb2827bdd4e43a3ce349229f68940afb756e4')
+sha256sums_x86_64=('4daa31f1c3a5f2c88c9e1dd119ed0bd9f495e60327dceb79ec6f6b14dc12df38')
 
 package() {
   install -Dm755 "./proxyaudit" "${pkgdir}/usr/bin/proxyaudit"
