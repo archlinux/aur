@@ -1,29 +1,29 @@
 pkgbase = telegram-desktop-kdefix
 	pkgdesc = Telegram Desktop client with KDE unread counter bug reverted
-	pkgver = 7.4.4
+	pkgver = 7.5.4
 	pkgrel = 1
 	url = https://desktop.telegram.org/
 	arch = x86_64
 	license = GPL-3.0-or-later WITH OpenSSL-exception
 	makedepends = boost
-	makedepends = boost-libs
 	makedepends = cargo
 	makedepends = cmake
 	makedepends = git
 	makedepends = glib2-devel
 	makedepends = gobject-introspection
-	makedepends = just
-	makedepends = qt6-shadertools
 	makedepends = gperf
-	makedepends = libtg_owt
+	makedepends = libepoxy
+	makedepends = libva
 	makedepends = microsoft-gsl
 	makedepends = ninja
+	makedepends = protobuf
 	makedepends = python
+	makedepends = qt6-shadertools
 	makedepends = range-v3
 	makedepends = tl-expected
 	makedepends = vulkan-headers
+	makedepends = yasm
 	depends = abseil-cpp
-	depends = ada
 	depends = cairo
 	depends = ffmpeg
 	depends = fontconfig
@@ -33,6 +33,8 @@ pkgbase = telegram-desktop-kdefix
 	depends = hunspell
 	depends = kcoreaddons
 	depends = libavif
+	depends = libdispatch
+	depends = libdrm
 	depends = libfido2
 	depends = libgcc
 	depends = libheif
@@ -59,32 +61,50 @@ pkgbase = telegram-desktop-kdefix
 	depends = opus
 	depends = pango
 	depends = pipewire
+	depends = qrcodegencpp-cmake
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
 	depends = qt6-svg
 	depends = qt6-wayland
 	depends = rnnoise
-	depends = tlottie
+	depends = ttf-opensans
 	depends = xxhash
 	depends = zlib
-	optdepends = geoclue: geoinformation support
 	optdepends = crow-translate: translation provider
+	optdepends = enchant: system spellcheck dictionaries support
+	optdepends = geoclue: geoinformation support
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)
 	optdepends = webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)
 	optdepends = xdg-desktop-portal: desktop integration
 	provides = telegram-desktop
 	conflicts = telegram-desktop
 	options = !debug
-	source = https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.4/tdesktop-7.4.4-full.tar.gz
-	source = git+https://github.com/tdlib/td.git#commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
-	source = wallet-engine-0.0.7.tar.gz::https://github.com/i582/wallet-engine/archive/refs/tags/v0.0.7.tar.gz
-	source = https://github.com/desktop-app/patches/raw/refs/heads/master/wallet-engine.patch
+	source = https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/tdesktop-7.5.4-full.tar.gz
+	source = git+https://github.com/tdlib/td.git#commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+	source = git+https://github.com/desktop-app/tg_owt.git#commit=b0f60203a4348eb4062346a18276170a499f9234
+	source = git+https://gitlab.com/chromiumsrc/libyuv.git
+	source = git+https://github.com/cisco/sframe.git
+	source = git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+	source = git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+	source = git+https://github.com/dkaraush/tinyasr.git#commit=bd8e59900de75a18ce1dc0041d6afb703a53c117
+	source = git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+	source = git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
+	source = git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
+	source = tdesktop-rust.lib.rs
 	source = 0001-kde-theme-injection-fix.patch
-	sha512sums = fc597cf9a04edd6228fc06503ca11a37590f4bc423612137ea1a953206c01da33cc8fa8177956f5175922ce848939f64166f4a12a9e07a3824731906549088de
-	sha512sums = dd4741b3621c5e76ba7c9eee44ffd41b1e6b6c24fdb19988efd780d307aff79a9dcfd710be9ad63db6857cbbd71c273c54d82be524a5326fc22f1233d9eb6ca2
-	sha512sums = f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6
-	sha512sums = 79460145f706d3eb244335700a30be2e6862db2bcda042244cf45ec5227956130a366c54a4240167327e33fde4c9fa671305a7f942acedd17e994d24e0612a2b
+	sha512sums = 41befaf4f4edbc3130387837f327fd2b95ddae4e9eb7a62cb6c256779c46506a0cff9189af63607a9728d7142d68111122a3062e59bf03f458198779e934f44e
+	sha512sums = b224a8488ce904af4c9aa03384878811af2fb779aee2bd7daa76acbd3adfd5e0688340e4eea619f069c324397dc0422002526b2f9445c9f3bc0344c767fbbd54
+	sha512sums = a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1
+	sha512sums = 65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41
+	sha512sums = 953299d85152a59e2f95dc86cb37f4140f79baee3ad04ae676ae01fd23ea970c6ae10a0cbb6427748cf47e2ef98a6dfa53f74955118fe17261d1f7903582be73
+	sha512sums = d1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e
+	sha512sums = 2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c
+	sha512sums = 2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567
+	sha512sums = d495686b7993dbc3f92de5e0198d06d5248d987c4580f9814bb784a6593cd2ec1447e735472ed0ef80371a25f405ca4aa6fa8825721ffb89472fec704b1ad05b
 	sha512sums = 6544086fd4946384509c053edd447a59e9ae405af65f9a7fa632ae5734099ef57b7211b7dbebf7a0c38665e05dd7c4d2414fa5d2cb5c6ee718cc5e824f5f509a
 
 pkgname = telegram-desktop-kdefix
