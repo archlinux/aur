@@ -1,0 +1,9 @@
+post_install() {
+  echo ':: Start recording your clipboard, now and at every login (as your user, not root):'
+  echo '     systemctl --user enable --now yankitd'
+  echo ':: Then set a key that opens it: yankit settings'
+}
+
+post_upgrade() {
+  echo ':: To use the new version now: systemctl --user restart yankitd'
+}
