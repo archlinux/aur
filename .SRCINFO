@@ -1,0 +1,22 @@
+pkgbase = mootool-next-tauri-bin
+	pkgdesc = Handy tool set for developers.
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://mootool.luoboduner.com/
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libpipewire
+	provides = mootool-next-tauri=1.0.2
+	conflicts = mootool-next-tauri
+	options = !strip
+	source = mootool-next-tauri-1.0.2.deb::https://github.com/rememberber/MooTool/releases/download/next-tauri-v1.0.2/MooTool-Next-Tauri-1.0.2-linux-x64.deb
+	source = LICENSE-1.0.2::https://raw.githubusercontent.com/rememberber/MooTool/next-tauri-v1.0.2/LICENSE.txt
+	sha256sums = 2c9860e950e7c7e4ec091a64bb7dd345086cb5d351253b1f44ea5f9b4829d395
+	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
+
+pkgname = mootool-next-tauri-bin
