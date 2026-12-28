@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=czg
-pkgver=1.14.1
+pkgver=1.14.2
 pkgrel=1
 pkgdesc="Interactive Commitizen CLI for writing conventional commit messages"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('git' 'nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/czg/-/czg-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('13eb12d5e454426e61d56920c75a537c9510a9eb20e8d6ecb41c757883d28d62')
+sha256sums=('984b93afdb70de23d5eb70a8472992cfb8e690729664ad1f1b3e3d263fa185ed')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
