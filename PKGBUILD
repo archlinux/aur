@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=gnome-shell-extension-emoji-copy
-pkgver=42
+pkgver=43
 pkgrel=1
 pkgdesc="simplify emoji selection and clipboard management"
 arch=(any)
@@ -10,7 +10,7 @@ license=(GPL-3.0-or-later)
 depends=(gnome-shell)
 makedepends=(python python-requests zip)
 source=(emoji-copy-$pkgver.tar.gz::${url}/archive/v$pkgver.tar.gz)
-sha256sums=('e2b5eaa516fe43e3e852fad87a9a6763f1580fd38c2118acc332fe735e612f5c')
+sha256sums=('514b8f5bbc85ec2b82de71994db226b22413aa64f7b4c80b9a6728d1c28fe0dc')
 
 build() {
   cd Emoji-Copy-$pkgver

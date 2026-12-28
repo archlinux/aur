@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-emoji-copy
 	pkgdesc = simplify emoji selection and clipboard management
-	pkgver = 42
+	pkgver = 43
 	pkgrel = 1
 	url = https://github.com/FelipeFTN/emoji-copy
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = gnome-shell-extension-emoji-copy
 	makedepends = python-requests
 	makedepends = zip
 	depends = gnome-shell
-	source = emoji-copy-42.tar.gz::https://github.com/FelipeFTN/emoji-copy/archive/v42.tar.gz
-	sha256sums = e2b5eaa516fe43e3e852fad87a9a6763f1580fd38c2118acc332fe735e612f5c
+	source = emoji-copy-43.tar.gz::https://github.com/FelipeFTN/emoji-copy/archive/v43.tar.gz
+	sha256sums = 514b8f5bbc85ec2b82de71994db226b22413aa64f7b4c80b9a6728d1c28fe0dc
 
 pkgname = gnome-shell-extension-emoji-copy
