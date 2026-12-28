@@ -1,6 +1,6 @@
 # Waydroid generates waydroid_base.prop during `waydroid init`, which runs after
 # this package is installed, so pacman can neither own that file nor patch it at
-# build time. Appending here is the only place it can happen.
+# build time. Editing it here is the only place it can happen.
 
 _props() {
     local prop=/var/lib/waydroid/waydroid_base.prop
@@ -17,26 +17,29 @@ _props() {
         return 0
     fi
 
-    # Idempotent: drop any previous copies before appending.
-    sed -i '/^ro\.adb\.secure=/d;/^ro\.debuggable=/d;/^ro\.build\.selinux=/d
-            /^ro\.build\.tags=/d;/^ro\.product\.build\.tags=/d
-            /^ro\.vendor\.build\.tags=/d;/^ro\.odm\.build\.tags=/d
-            /^persist\.waydroid\.fake_wifi=/d' "$prop"
-
     # The first seven make Apple Music stop refusing to run on what it reads as
     # a rooted device. fake_wifi is a stock Waydroid property: the container's
     # bridged network presents as Ethernet, and Apple only serves Lossless over
     # Wi-Fi.
-    cat >> "$prop" <<'PROPS'
-ro.adb.secure=1
+    local props='ro.adb.secure=1
 ro.debuggable=0
 ro.build.selinux=1
 ro.build.tags=release-keys
 ro.product.build.tags=release-keys
 ro.vendor.build.tags=release-keys
 ro.odm.build.tags=release-keys
-persist.waydroid.fake_wifi=com.apple.android.music
-PROPS
+persist.waydroid.fake_wifi=com.apple.android.music'
+
+    # `waydroid upgrade` regenerates waydroid_base.prop from waydroid.cfg, so
+    # the properties have to be in both to survive it and to apply now.
+    local cfg=/var/lib/waydroid/waydroid.cfg keys
+    keys=$(sed 's/=.*//;s/\./\\./g' <<< "$props" | paste -sd'|')
+    sed -nE "s/^($keys) *[=:] */\1=/Ip" "$cfg" | grep -vxF "$props" \
+        | sed 's/^/:: replacing your setting in waydroid.cfg: /'
+    sed -i -E "/^($keys) *[=:]/Id" "$prop" "$cfg"
+    echo "$props" >> "$prop"
+    grep -q '^\[properties\]' "$cfg" || echo '[properties]' >> "$cfg"
+    sed -i '/^\[properties\]/r /dev/stdin' "$cfg" <<< "$props"
     echo ":: applied 8 container properties"
 }
 
@@ -69,9 +72,11 @@ _restart() {
 _reload_pipewire() {
     local u uid
     u="${SUDO_USER:-$(logname 2>/dev/null)}"
-    [ -n "$u" ] && [ "$u" != "root" ] || return 0
-    uid=$(id -u "$u" 2>/dev/null) || return 0
-    [ -d "/run/user/$uid" ] || return 0
+    uid=$(id -u "$u" 2>/dev/null)
+    if [ "${uid:-0}" = 0 ] || [ ! -d "/run/user/$uid" ]; then
+        echo ":: restart pipewire or log in again to load the rate config"
+        return 0
+    fi
 
     echo ":: reloading pipewire"
     timeout 30 sudo -u "$u" XDG_RUNTIME_DIR="/run/user/$uid" \
@@ -85,9 +90,8 @@ post_install() {
     _reload_pipewire
     cat <<'EOM'
 
-==> Installed. The container properties are applied, and the container and
-    pipewire have been reloaded, so the patched HAL and the rate config are
-    live. If the container was not running, start it when you want it:
+==> Installed. Anything that still needs doing is listed above. If the
+    container was not running, start it when you want it:
 
       sudo systemctl start waydroid-container
 
@@ -118,6 +122,12 @@ post_upgrade() {
 }
 
 post_remove() {
-    echo ":: The container properties were left in /var/lib/waydroid/waydroid_base.prop."
-    echo "   Remove the ro.*.build.tags / ro.adb.secure / fake_wifi lines to revert."
+    cat <<'EOM'
+:: The container properties were left in place. To revert them, delete these
+   from [properties] in /var/lib/waydroid/waydroid.cfg, then run
+   'sudo waydroid upgrade -o':
+     ro.adb.secure, ro.debuggable, ro.build.selinux, ro.build.tags,
+     ro.product.build.tags, ro.vendor.build.tags, ro.odm.build.tags,
+     persist.waydroid.fake_wifi
+EOM
 }

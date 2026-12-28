@@ -2,16 +2,13 @@
 
 pkgname=waydroid-apple-music
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Bit-perfect Apple Music on Waydroid: patched audio HAL, container properties, and app settings. Works with any Waydroid image; ships neither the image nor the app."
 arch=('x86_64')
-url="https://github.com/kanya-approve/android_hardware_waydroid-hires"
+url="https://github.com/waydroid/android_hardware_waydroid"
 license=('Apache-2.0')
 
 depends=('waydroid')
-
-# android-ndk is an AUR package, so plain `makepkg -s` cannot resolve it -
-# build through an AUR helper or install it first.
 makedepends=('android-ndk')
 
 optdepends=('pipewire-audio: sample-rate switching for bit-perfect output')
@@ -30,7 +27,7 @@ _media=41c2d1ab132fd5388d39418507263e77483fe987           # lineage-20.0
 _core=c0500ffe2cc283d61f1e3db1b2c979bfbd9beb8c            # lineage-20.0
 _logging=373d54e772f303c441faf2e584a2edf3601b4181         # lineage-20.0
 _alsa=8a1eff33a2430b29ea2fc11f32a0a349e90c1c93            # lineage-17.1, Waydroid's alsa fork
-_halurl=https://github.com/kanya-approve/android_hardware_waydroid-hires
+_halurl=https://github.com/waydroid/android_hardware_waydroid
 _ndkapi=33                                                # Android 13
 _ndkarch=i686                                             # /vendor/lib/hw is 32-bit
 _module=audio.primary.waydroid
@@ -42,8 +39,13 @@ source=('99-waydroid-hires.conf'
         "core-${_core}.tar.gz::https://github.com/LineageOS/android_system_core/archive/${_core}.tar.gz"
         "logging-${_logging}.tar.gz::https://github.com/LineageOS/android_system_logging/archive/${_logging}.tar.gz"
         "alsa-${_alsa}.tar.gz::https://github.com/WayDroid/android_external_alsa-lib/archive/${_alsa}.tar.gz")
-sha256sums=('SKIP'
-            'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('f2af175c64d869454e5a72afc7705a235a576787607a2074f824a26c499c8951'
+            '6d12880211002a2346ca4f2481900f673a9ab6e7983f86c4057d0ce11ac559fc'
+            '4b2b04cd024f830e3dc319babb046d579e7bb86869dd47bda522513bb4ec41e2'
+            '4b4e7db22251b57c0504eb06810ea130d56c349aeaed868d6cfd8ec51c69fa99'
+            '0dd1102e904e3400dff7ebd972ff891871b19f5536cc97cfb63a05a001cd108b'
+            'bc4076e414632c9e9d9372df9bd82e6ce4fb125836cd52759f53f6285e8810ae'
+            '8735e86a9b168ffac97c674f0e7cb4944085f4aa86efbcba6f2069d3f1c1642b')
 
 prepare() {
     # alsa-lib generates asoundlib.h and version.h during its own build - the
@@ -92,7 +94,7 @@ build() {
         -I"${srcdir}/android_external_alsa-lib-${_alsa}/android"
         -I"${srcdir}/android_external_alsa-lib-${_alsa}/include"
     )
-    local src="${srcdir}/android_hardware_waydroid-hires-${_hal}/audio/audio_hw.c"
+    local src="${srcdir}/android_hardware_waydroid-${_hal}/audio/audio_hw.c"
     [ -f "$src" ] || { error "HAL source missing at $src"; return 1; }
 
     msg2 "pass 1: discovering undefined symbols"
@@ -158,7 +160,7 @@ package() {
     local _overlay="${pkgdir}/var/lib/waydroid/overlay"
     install -Dm644 "${srcdir}/${_module}.so" \
         "${_overlay}/vendor/lib/hw/${_module}.so"
-    install -Dm644 "${srcdir}/android_hardware_waydroid-hires-${_hal}/audio/audio_policy_configuration.xml" \
+    install -Dm644 "${srcdir}/android_hardware_waydroid-${_hal}/audio/audio_policy_configuration.xml" \
         "${_overlay}/vendor/etc/audio_policy_configuration.xml"
 
     # Let PipeWire follow the source rate instead of resampling to a fixed one.
