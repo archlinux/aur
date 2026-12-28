@@ -1,18 +1,21 @@
 pkgbase = kolimi-desktop
-	pkgdesc = Kolimi desktop client: browse, share, and keep a local folder in sync
-	pkgver = 0.7.0
+	pkgdesc = Kolimi desktop client: modern native Rust UI for self-hosted files and sync
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/chaitanyayeleti/kolimi
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
 	makedepends = rust
+	makedepends = clang
 	makedepends = pkgconf
-	depends = webkit2gtk-4.1
-	depends = gtk3
-	depends = libayatana-appindicator
+	depends = gtk4>=4.14
 	options = !lto
-	source = kolimi-desktop-0.7.0.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v0.7.0.tar.gz
-	sha256sums = 2a9a2ef33d6a70be68920b9244dd64b7905ec0225d1aeee4690dc06316f19e1f
+	source = kolimi-desktop-0.8.0.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v0.8.0.tar.gz
+	sha256sums = cf720a1418e8617cef5c6e67d29335cb352f2853d231b8a24cea7c86e0faaa90
+	source_x86_64 = nsh-0.8.0-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5
+	source_aarch64 = nsh-0.8.0-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz
+	sha256sums_aarch64 = e5e0d2682134d42f060d3e081e18db92f96632b795269995d5ddeb85867a2e23
 
 pkgname = kolimi-desktop
