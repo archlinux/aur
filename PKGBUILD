@@ -1,16 +1,16 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hyphy
-pkgver=2.5.103
+pkgver=2.5.104
 pkgrel=1
 pkgdesc="Hypothesis testing on genetic sequences using phylogenies"
 arch=('x86_64' 'aarch64')
 url="https://github.com/veg/hyphy"
 license=('MIT')
-depends=('cblas' 'curl' 'gcc-libs' 'glibc' 'zlib')
+depends=('cblas' 'curl' 'glibc' 'libgcc' 'libgomp' 'libstdc++' 'zlib')
 makedepends=('cmake')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e3602aa3add7f4d88c18038828bc49080a749dd377f9d41c92933fbf07d846c2')
+sha256sums=('608b16322071453812be3c032d9ab575c74d245969c03dca298b2a041933d6a0')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -26,7 +26,6 @@ build() {
     -DBLAS_LIBRARIES=/usr/lib/libcblas.so
     -DCMAKE_DISABLE_FIND_PACKAGE_MPI=ON
   )
-  # The build machine's AVX support must not decide what the package requires.
   if [[ $CARCH == x86_64 ]]; then
     _opts+=(-DNOAVX=ON -DNOAVX2=ON -DNOSSE4=ON)
   fi
