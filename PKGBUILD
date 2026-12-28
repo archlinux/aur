@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kubecm
-pkgver=0.36.0
+pkgver=0.36.1
 pkgrel=1
 pkgdesc='Manage your kubeconfig more easily'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ae03e76d4401c1d705a4a2684d5ba2eef8e8eb47a30df5bb80abfb65ba19f34a')
+sha256sums=('49647814efd10e35f061e53a0d254c93c5aa32d67f893afa88e83ee9624304c4')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
