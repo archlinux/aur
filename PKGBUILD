@@ -1,7 +1,7 @@
 # Maintainer: spaciousejar <thedarkspacian@proton.me>
 
 pkgname=vicine
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="Search, stream, and download movies, series and anime from the terminal"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('yt-dlp: downloads'
 makedepends=('cargo')
 source=("${url}/archive/v${pkgver}.tar.gz")
 # The release AUR workflow updates pkgver and sha256sums on publish.
-sha256sums=('65c13a66a654a16b955fd1694e30c5e2f769a23cd49b40711eee7d88038766a8')
+sha256sums=('d153a78037d6e0add745d8823b102c2a7402a77afa00841c6d6929969f475004')
 
 prepare() {
     cd "${pkgname}-cli-${pkgver}"
