@@ -5,11 +5,11 @@
 # `lightforge`.
 
 pkgname=lightforge-bin
-pkgver=1.0.0beta.15
+pkgver=1.0.0beta.16
 pkgrel=1
 # See the note in the `lightforge` PKGBUILD for why the version loses its
 # hyphen here.
-_tag=v1.0.0-beta.15
+_tag=v1.0.0-beta.16
 pkgdesc='Install, update and play World of Warcraft on Linux, and a home for all your other Battle.net games'
 arch=('x86_64')
 url='https://github.com/LightforgeProject/lightforge'
@@ -28,9 +28,9 @@ conflicts=('lightforge')
 # builds an empty `-debug` package out of what it does not find.
 options=('!debug' '!strip')
 source=("lightforge-${_tag#v}-x86_64-linux.tar.gz::$url/releases/download/$_tag/lightforge-${_tag#v}-x86_64-linux.tar.gz")
-# Of the tarball attached to the v1.0.0-beta.15 release, as published in its
+# Of the tarball attached to the v1.0.0-beta.16 release, as published in its
 # SHA256SUMS. Regenerate with `updpkgsums` if the artifacts are ever rebuilt.
-sha256sums=('b6286101f06ed01c4cc0e3201e17b46583947cbdc6afd781602071e249135002')
+sha256sums=('4ef5d4041833bd040af11e0a4b720eaead33fd8acdafabcc00c2a24f1deff45f')
 _srcdir="lightforge-${_tag#v}"
 
 package() {
