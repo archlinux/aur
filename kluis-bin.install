@@ -1,0 +1,14 @@
+post_install() {
+  modprobe uhid >/dev/null 2>&1 || true
+  udevadm control --reload-rules >/dev/null 2>&1 || true
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl enable --now kluis-uhid.service >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl disable --now kluis-uhid.service >/dev/null 2>&1 || true
+}
