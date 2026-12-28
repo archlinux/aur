@@ -1,21 +1,25 @@
 pkgbase = le-git
 	pkgdesc = A text editor in memorial to Norton Editor with block and binary operations
-	pkgver = 1.16.8
+	pkgver = 1.16.8.r46.g30ce8ee
 	pkgrel = 1
 	url = https://github.com/lavv17/le
 	arch = i686
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = git
+	depends = glibc
+	depends = libstdc++
+	depends = ncurses
+	depends = bash
+	depends = hicolor-icon-theme
 	provides = le=1.16.8
 	conflicts = le
-	source = git://git.sv.gnu.org/gnulib
-	source = git://github.com/lavv17/le.git
+	options = !debug
+	source = git+https://https.git.savannah.gnu.org/git/gnulib.git/
+	source = git+https://github.com/lavv17/le.git
 	md5sums = SKIP
-	md5sums = 94a24b344084324f07ab1a4fd3181fda
+	md5sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = le-git
-	depends = gcc-libs
-	depends = ncurses

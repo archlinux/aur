@@ -6,20 +6,22 @@
 set -u
 _pkgname='le'
 pkgname="${_pkgname}-git"
-pkgver='1.16.8'
-pkgrel='1'
+pkgver=1.16.8.r46.g30ce8ee
+pkgrel=1
 pkgdesc='A text editor in memorial to Norton Editor with block and binary operations'
 arch=('i686' 'x86_64')
 #url='https://directory.fsf.org/wiki/Le_editor'
 url="https://github.com/lavv17/${_pkgname}"
-license=('GPL3')
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libstdc++' 'ncurses' 'bash' 'hicolor-icon-theme')
 makedepends=('git')
+options=('!debug')
 #_verwatch=("${url}/releases" "${url#*github.com}/archive/v\(.*\)\.tar\.gz" 'l')
 _srcdir="${_pkgname}-${pkgver}"
 #source=("http://fossies.org/linux/misc/${_pkgname}-${pkgver}.tar.xz")
 #source=("http://lav.yar.ru/download/le/${_pkgname}-${pkgver}.tar.gz")
 source=(
-  'git://git.sv.gnu.org/gnulib'
+  'git+https://https.git.savannah.gnu.org/git/gnulib.git/'
   "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 md5sums=('SKIP'
@@ -33,19 +35,22 @@ if [ "${pkgname%-git}" != "${pkgname}" ]; then # this is easily done with case
   provides=("${_pkgname}=${pkgver%%.r*}")
   conflicts=("${_pkgname}")
   _srcdir="${_pkgname}"
-  source=('git://git.sv.gnu.org/gnulib' "${url//https:/git:}.git")
+  source=('git+https://https.git.savannah.gnu.org/git/gnulib.git/' "git+${url}.git")
+  md5sums[0]='SKIP'
+  md5sums[1]='SKIP'
   sha256sums[0]='SKIP'
   sha256sums[1]='SKIP'
 pkgver() {
+  local -
   set -u
   cd "${_srcdir}"
   #printf "%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)" | sed 's|-|.|g'
   git describe --long | sed -e 's:^v::g' -e 's/\([^-]*-g\)/r\1/' -e 's/-/./g'
-  set +u
 }
 fi
 
 build() {
+  local -
   set -u
   cd "${_srcdir}"
   if [ ! -s 'Makefile' ]; then
@@ -58,14 +63,12 @@ build() {
     fi
   fi
   nice make -s
-  set +u
 }
 
 package() {
+  local -
   set -u
-  depends=('gcc-libs' 'ncurses')
   cd "${_srcdir}"
   make -j1 DESTDIR="${pkgdir}" install
-  set +u
 }
 set +u
