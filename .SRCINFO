@@ -1,14 +1,17 @@
 pkgbase = sidplayfp
 	pkgdesc = Sidplay2 fork with improved filter emulation
 	pkgver = 3.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/libsidplayfp/sidplayfp
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = libsidplayfp
-	depends = libgcc
-	depends = glibc
 	depends = libstdc++
+	optdepends = pipewire-pulse: PulseAudio backend (via PipeWire)
+	optdepends = pulseaudio: PulseAudio backend
+	optdepends = pipewire-jack: JACK backend (via PipeWire)
+	optdepends = jack2: JACK backend
+	optdepends = alsa-lib: ALSA backend
 	source = sidplayfp-3.4.0.tar.gz::https://github.com/libsidplayfp/sidplayfp/archive/refs/tags/v3.4.0.tar.gz
 	sha256sums = 4da7365384774343e23649b6f62ea65b58217f77c25e51408ec8639a18fd7e61
 
