@@ -6,8 +6,8 @@
 
 _pkgname=stellarium
 pkgname=${_pkgname}-lite
-pkgver=26.3
-pkgrel=2
+pkgver=26.4
+pkgrel=1
 pkgdesc="Stellarium without GPS and Telescope Control support (no gpsd and libindi dependencies)"
 arch=(x86_64)
 url="https://${_pkgname}.org"
@@ -20,7 +20,7 @@ _patches=()
 source=(https://github.com/Stellarium/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz{,.asc}
         ${_patches[@]/#/https://github.com/Stellarium/stellarium/commit/})
 validpgpkeys=('79151C2E6351E7278DA1A730BF38D4D02A328DFF') # Alexander Wolf <alex.v.wolf@gmail.com>
-sha256sums=('dc153809be4450e0da20099e68ec95d1b6e22f19b33cb0019588475e0d080585'
+sha256sums=('dd0c83b01c2898508d681ec888a165e4891a863c2eff1df7bf7c8a6627b992c9'
             'SKIP')
 
 prepare() {

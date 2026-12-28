@@ -1,7 +1,7 @@
 pkgbase = stellarium-lite
 	pkgdesc = Stellarium without GPS and Telescope Control support (no gpsd and libindi dependencies)
-	pkgver = 26.3
-	pkgrel = 2
+	pkgver = 26.4
+	pkgrel = 1
 	url = https://stellarium.org
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -19,10 +19,10 @@ pkgbase = stellarium-lite
 	depends = qt6-multimedia
 	optdepends = man-db: manual pages for stellarium
 	conflicts = stellarium
-	source = https://github.com/Stellarium/stellarium/releases/download/v26.3/stellarium-26.3.tar.gz
-	source = https://github.com/Stellarium/stellarium/releases/download/v26.3/stellarium-26.3.tar.gz.asc
+	source = https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4.tar.gz
+	source = https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4.tar.gz.asc
 	validpgpkeys = 79151C2E6351E7278DA1A730BF38D4D02A328DFF
-	sha256sums = dc153809be4450e0da20099e68ec95d1b6e22f19b33cb0019588475e0d080585
+	sha256sums = dd0c83b01c2898508d681ec888a165e4891a863c2eff1df7bf7c8a6627b992c9
 	sha256sums = SKIP
 
 pkgname = stellarium-lite
