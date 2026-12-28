@@ -10,7 +10,7 @@
 # package is reproducible from the AUR alone. install.sh still owns the
 # installed file layout; this file only adds the packaged systemd unit.
 pkgname=ai-sandbox
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Sandboxed coding-agent runtime with git push protection"
 arch=('any')

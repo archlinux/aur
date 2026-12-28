@@ -1,6 +1,6 @@
 pkgbase = ai-sandbox
 	pkgdesc = Sandboxed coding-agent runtime with git push protection
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/renyuneyun/ai-sandbox
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = ai-sandbox
 	optdepends = playwright-mcp: the Playwright MCP server for the optional on-host browser service (AUR)
 	optdepends = bash-completion: tab-completion for ai-sandbox and oc-sandbox in bash
 	optdepends = zsh: tab-completion for ai-sandbox and oc-sandbox in zsh
-	source = ai-sandbox-0.11.1.tar.gz::https://github.com/renyuneyun/ai-sandbox/archive/refs/tags/v0.11.1.tar.gz
+	source = ai-sandbox-0.12.0.tar.gz::https://github.com/renyuneyun/ai-sandbox/archive/refs/tags/v0.12.0.tar.gz
 	sha256sums = e757cc67452fbcf6788eddc84ac9367c852baeff18782867a5dc9f36ddefdceb
 
 pkgname = ai-sandbox
