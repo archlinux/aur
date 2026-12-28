@@ -3,7 +3,7 @@
 _pkgname=nyxt
 pkgname="${_pkgname}-cef"
 pkgver=5.3.3
-pkgrel=2
+pkgrel=3
 pkgdesc="The hacker's web browser, built on Common Lisp and CEF (default renderer)"
 arch=('x86_64')
 url="https://nyxt-browser.com"
@@ -214,12 +214,16 @@ package() {
   # locate-library's executable-library-pathname fallback finds it at
   # runtime (the nyxt.sh wrapper execs /usr/lib/nyxt/nyxt, so argv[0]
   # resolves to /usr/lib/nyxt/).
+  #
+  # Only needed for Lisp-side clipboard operations (copy-url, REPL
+  # pushes). CEF page copy/paste works without it, so a missing file
+  # is a warning, not a build failure.
   local _clipboard_so
   _clipboard_so=$(find "${srcdir}" -type f -name 'libcl-clipboard.so' | head -n1)
   if [ -n "${_clipboard_so}" ]; then
     install -m 755 "${_clipboard_so}" "${pkgdir}/usr/lib/${_pkgname}/"
   else
-    error "libcl-clipboard.so not found in build tree"
+    warning "libcl-clipboard.so not found; Lisp-side clipboard operations may be unavailable"
   fi
 
   # Remove $srcdir RPATH/RUNPATH embedded by CMake in the CEF binaries.
