@@ -2,14 +2,14 @@
 
 pkgname=hyphy3
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 _eigenver=3.4.0
 pkgdesc="Differentiable molecular evolution and selection analysis on genetic sequences"
 arch=('x86_64' 'aarch64')
 url="https://github.com/veg/hyphy-3"
 license=('MIT' 'MPL-2.0')
 depends=('glibc' 'libgcc' 'libstdc++' 'openmp' 'sqlite')
-makedepends=('clang' 'cmake')
+makedepends=('clang' 'cmake' 'ninja')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "https://gitlab.com/libeigen/eigen/-/archive/${_eigenver}/eigen-${_eigenver}.tar.gz")
@@ -18,7 +18,7 @@ sha256sums=('b8734c4a351711d4ac29e39a3ca335f1823ab4410c5c3438577acaf45edfae19'
 
 build() {
   export CC=clang CXX=clang++
-  cmake -B build -S "hyphy-3-${pkgver}" \
+  cmake -B build -S "hyphy-3-${pkgver}" -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_DISABLE_FIND_PACKAGE_Python=ON \

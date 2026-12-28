@@ -1,7 +1,7 @@
 pkgbase = hyphy3
 	pkgdesc = Differentiable molecular evolution and selection analysis on genetic sequences
 	pkgver = 0.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/veg/hyphy-3
 	arch = x86_64
 	arch = aarch64
@@ -9,6 +9,7 @@ pkgbase = hyphy3
 	license = MPL-2.0
 	makedepends = clang
 	makedepends = cmake
+	makedepends = ninja
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
