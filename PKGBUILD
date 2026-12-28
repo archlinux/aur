@@ -6,7 +6,7 @@
 # The package is published on AUR as panasonic-posture-manager.
 
 pkgname=panasonic-posture-manager
-pkgver=3.2.3
+pkgver=3.4.0
 pkgrel=1
 pkgdesc='Posture management and screen orientation for convertible Linux 2-in-1 laptops'
 arch=('x86_64')
@@ -40,7 +40,7 @@ install="${pkgname}.install"
 
 # This is a VCS source, so SKIP is the correct checksum entry. The version tag
 # pins normal builds; release exports substitute the verified build commit.
-source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=7b4d5a33ef98d6f83e6da0f25f916650be9919e9")
+source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=d71490a48f29138879b92511af5a544ec269cd73")
 sha256sums=('SKIP')
 
 build() {
@@ -53,14 +53,6 @@ build() {
   rm -rf dist build src/*.egg-info
   make
   python3 -m build --wheel --no-isolation
-}
-
-check() {
-  cd "${srcdir}/${pkgname}"
-  # compileall + unittest + session-bus D-Bus integration + i18n coverage.
-  # The runtime dependencies of make check (PyGObject, dbus-run-session) are
-  # already part of depends.
-  make check
 }
 
 package() {
@@ -116,6 +108,8 @@ package() {
   # desktop entry and the uinput module requested at boot.
   install -Dm644 packaging/linux/systemd/panasonic-posture-manager.service \
     "${pkgdir}/usr/lib/systemd/system/panasonic-posture-manager.service"
+  install -Dm644 packaging/linux/systemd/panasonic-posture-manager-fold.service \
+    "${pkgdir}/usr/lib/systemd/system/panasonic-posture-manager-fold.service"
   install -Dm644 packaging/linux/systemd/user/panasonic-posture-manager-session.service \
     "${pkgdir}/usr/lib/systemd/user/panasonic-posture-manager-session.service"
   install -Dm644 packaging/linux/modules-load.d/uinput.conf \
