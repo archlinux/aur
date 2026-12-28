@@ -2,7 +2,7 @@
 
 pkgname=dir2opds-bin
 pkgver=1.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Self-hosted OPDS ebook server for any folder"
 arch=('x86_64' 'aarch64')
 url="https://github.com/dubyte/dir2opds"
@@ -19,5 +19,5 @@ sha256sums_aarch64=('bb4e4da2a05c58e718ca2af067823e89ef8a5223eabd193077b88b7dcdc
 package() {
   install -Dm755 "dir2opds" "${pkgdir}/usr/bin/dir2opds"
   install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  install -Dm644 "README.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm644 "README.md" "CHANGELOG.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
 }

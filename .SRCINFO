@@ -1,7 +1,7 @@
 pkgbase = dir2opds-bin
 	pkgdesc = Self-hosted OPDS ebook server for any folder
 	pkgver = 1.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/dubyte/dir2opds
 	arch = x86_64
 	arch = aarch64
