@@ -78,7 +78,7 @@ pkgbase = wine-osu-spectator
 	makedepends = glu
 	makedepends = gst-libav
 	makedepends = libsm
-	makedepends = gcc-libs
+	makedepends = libgcc
 	makedepends = libunwind
 	makedepends = lib32-libxkbcommon
 	makedepends = libvulkan.so=1-32
@@ -129,7 +129,7 @@ pkgbase = wine-osu-spectator
 	depends = glu
 	depends = gst-libav
 	depends = libsm
-	depends = gcc-libs
+	depends = libgcc
 	depends = libunwind
 	depends = lib32-libxkbcommon
 	depends = libvulkan.so=1-32

@@ -204,7 +204,7 @@ depends=(
   ffmpeg              freetype2
   gst-plugins-good    glu
   gst-libav           libsm
-  gcc-libs            libunwind
+  libgcc              libunwind
 )
 
 makedepends=(autoconf bison ccache perl fontforge flex gawk
