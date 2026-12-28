@@ -3,7 +3,7 @@
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
 pkgname='caelestia-shell'
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=2
 pkgdesc='The desktop shell for the Caelestia dotfiles'
 arch=('x86_64' 'aarch64')
@@ -56,7 +56,7 @@ provides=($pkgname)
 conflicts=($pkgname-git)
 _pkg="${pkgname}-v${pkgver}"
 source=("${url}/releases/download/v${pkgver}/${_pkg}.tar.gz")
-sha256sums=('575a7d6b762280bbf0abc4af07d39f5d7e086e953cfb2bf9299df8e927776ebd')
+sha256sums=('81f3ff2c4e258d6c4884e52594249589f38fdaeab8b427e1d4680ce5146442b6')
 
 build() {
     cd "${srcdir}/${_pkg}"
