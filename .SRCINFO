@@ -1,6 +1,6 @@
 pkgbase = sofawave
 	pkgdesc = IPTV player for your own Xtream Codes or M3U subscription (no content included)
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://sofawave.agyuz.com
 	arch = x86_64
@@ -41,12 +41,12 @@ pkgbase = sofawave
 	depends = systemd-libs
 	depends = xdg-utils
 	depends = zlib
-	noextract = sofawave-0.3.2-amd64.deb
+	noextract = sofawave-0.4.0-amd64.deb
 	options = !strip
 	options = !debug
-	source = https://sofawave.agyuz.com/downloads/linux/sofawave-0.3.2-amd64.deb
+	source = https://sofawave.agyuz.com/downloads/linux/sofawave-0.4.0-amd64.deb
 	source = LICENSE.sofawave
-	sha512sums = 6636e534a130c96683186053aa0e688ee32a654fb4eb49eda7e27f9d85666744df5f355e3c3841400ea00be820859fbe5de132a04a59c466e364ec83f3caaee9
+	sha512sums = b01eb0f9ea0e001ac6fc908236648cbbe597a67f07061333f04bce79b79828dd9523276a561a959fe9329684f177c97bd664cc18700e32333b802a8a72812ca1
 	sha512sums = 4c190e40e75f4602f45c0c036e73a4d7fc90f4b20c254078f5ec897f9938631fe4f06d37b15e7956d8cd7c61eda64edb5e572fdee2d56a9e9cff8d579f460018
 
 pkgname = sofawave
