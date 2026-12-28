@@ -1,6 +1,6 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=streaming-lan-cast
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 pkgdesc="Local helper that casts the video in a browser tab to DLNA/UPnP and Google Cast devices (pairs with the Streaming LAN Cast browser extension)"
 arch=('any')
@@ -17,7 +17,7 @@ install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/fabriziosantidev/streaming-lan-cast/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname.service"
         "$pkgname.sh")
-sha256sums=('a31a45703f5c11b31df2eaac5a611c462d1236358f5121eb81f1bc019b382205'
+sha256sums=('ffe53b528cbfc55e96cdf30847a29c7d264c1f5c2f6df874d12e992f58addae9'
             '39a79fffd96be55ae88ac943873ee6ad81103427c68c13f35e20a0057909c374'
             'ae1f3f69e9509dcd90c6b7d1c0f5c5ef780f3f15123d91b77d9efaf13634695c')
 
