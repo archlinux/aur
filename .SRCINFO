@@ -1,13 +1,13 @@
 pkgbase = simple-icons
 	pkgdesc = Free SVG icons for popular brands.
-	pkgver = 16.41.0
+	pkgver = 16.42.0
 	pkgrel = 1
 	url = https://simpleicons.org/
 	arch = any
 	license = CC0-1.0
 	conflicts = simple-icons
 	options = !strip
-	source = simple-icons-16.41.0.tar.gz::https://github.com/simple-icons/simple-icons/archive/refs/tags/16.41.0.tar.gz
-	sha256sums = 69d46ee638397b27e6f3f9acbe414e682ea0770193c18bd0e523367b4542ae0d
+	source = simple-icons-16.42.0.tar.gz::https://github.com/simple-icons/simple-icons/archive/refs/tags/16.42.0.tar.gz
+	sha256sums = a2cf3dfc610da548253cc2372537eaa06cad6799a52bbd37d5c3c7292ab5bcdc
 
 pkgname = simple-icons
