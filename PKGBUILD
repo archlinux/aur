@@ -10,8 +10,10 @@ license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('be6a315de01abead33e0a90c9df65a668ceb0261f919e0d56b61d3572fa993c0')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+        'pqsniff@.service')
+sha256sums=('be6a315de01abead33e0a90c9df65a668ceb0261f919e0d56b61d3572fa993c0'
+            '779d3ffd5cb34115fbbcb8f7826c269a7679bbce438c0c0ff75ed28666b99022')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -36,7 +38,6 @@ check() {
 package() {
   cd "${pkgname}-${pkgver}"
   install -Dm755 target/release/pqsniff -t "${pkgdir}/usr/bin"
-  sed 's|/usr/local/bin/pqsniff|/usr/bin/pqsniff|' contrib/systemd/pqsniff.service > pqsniff.service
-  install -Dm644 pqsniff.service -t "${pkgdir}/usr/lib/systemd/system"
+  install -Dm644 "${srcdir}/pqsniff@.service" -t "${pkgdir}/usr/lib/systemd/system"
   install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

@@ -13,6 +13,8 @@ pkgbase = pqsniff
 	depends = libgcc
 	options = !lto
 	source = pqsniff-0.3.0.tar.gz::https://github.com/xydac/pqsniff/archive/refs/tags/v0.3.0.tar.gz
+	source = pqsniff@.service
 	sha256sums = be6a315de01abead33e0a90c9df65a668ceb0261f919e0d56b61d3572fa993c0
+	sha256sums = 779d3ffd5cb34115fbbcb8f7826c269a7679bbce438c0c0ff75ed28666b99022
 
 pkgname = pqsniff
