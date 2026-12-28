@@ -7,17 +7,17 @@
 # build unconditionally; it is not packaged, so `pip check` reports it.
 pkgname=python-nvidia-cutlass-dsl
 _pypi=nvidia_cutlass_dsl
-pkgver=4.8.0
+pkgver=4.9.1
 pkgrel=1
 pkgdesc='NVIDIA CuTe DSL (the cutlass Python module), CUDA 13 build'
 arch=('any')
 url='https://pypi.org/project/nvidia-cutlass-dsl/'
 license=('LicenseRef-NVIDIA-Software-License-Agreement')
-depends=('python' "python-nvidia-cutlass-dsl-libs-base=${pkgver}" "python-nvidia-cutlass-dsl-libs-cu13=${pkgver}")
+depends=('python' "python-nvidia-cutlass-dsl-libs-base" "python-nvidia-cutlass-dsl-libs-cu13")
 makedepends=('python-installer')
-source=("https://files.pythonhosted.org/packages/e4/f4/e96f452f7975dd2fd4d2a4af88c63205431dad7efbe63aff6e3a4b1ada17/${_pypi}-${pkgver}-py3-none-any.whl")
+source=("https://files.pythonhosted.org/packages/bb/bd/c1702e2fa7fd6be10f147880ee848e47ae81447ff3d13fbb524151feb9d6/${_pypi}-${pkgver}-py3-none-any.whl")
 noextract=("${source[0]##*/}")
-sha256sums=('24f996e0e5fa88c8b417f4893e615af135bdfdfdbdbed7e239faf36a88df711b')
+sha256sums=('e14b7b59dd8dd43f01e73a3b82d88a51020af5a37f209ff25777591bab26e9e4')
 
 package() {
   python -m installer --destdir="$pkgdir" "$srcdir/${source[0]##*/}"
