@@ -12,7 +12,7 @@
 
 pkgname=ragtime-git
 _name=ragtime
-pkgver=0.5.0beta.r71.ge843274
+pkgver=1.0.1.r0.g3aac0dc
 pkgrel=1
 pkgdesc='Chat and file transfer over HF with Data2G (git main)'
 arch=(x86_64 aarch64)
@@ -68,6 +68,10 @@ package() {
     install -Dm755 sotto-out/libsotto.so.0 -t "$pkgdir/usr/lib/ragtime"
 
     install -Dm644 $_name/packaging/linux/ragtime.desktop -t "$pkgdir/usr/share/applications"
+    # wxWidgets looks in /usr/share/locale by itself.
+    install -dm755 "$pkgdir/usr/share"
+    cp -r --no-preserve=ownership build/app/locale "$pkgdir/usr/share/locale"
+
     install -Dm644 $_name/app/res/ragtime.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
     install -Dm644 $_name/app/res/ragtime.png -t "$pkgdir/usr/share/icons/hicolor/256x256/apps"
 
