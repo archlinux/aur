@@ -1,17 +1,17 @@
 # Maintainer: yuhldr <yuhldr@qq.com>
 
 pkgname=('python-phonopy')
-pkgver=4.15.1
+pkgver=4.16.0
 pkgrel=1
 pkgdesc="Phonopy is an open source package for phonon calculations at harmonic and quasi-harmonic levels"
 arch=('any')
 url="https://github.com/phonopy/phonopy"
-license=('BSD')
+license=('BSD-3-Clause')
 depends=(
     "python-numpy"
     "python-scipy"
-    "phonors>=0.9.1"
-    "phonors<0.10"
+    "phonors>=0.10.0"
+    "phonors<0.11"
     "python-yaml"
     "python-matplotlib"
     "spglib>=2.5"
@@ -25,7 +25,7 @@ makedepends=(
     git
     python-build
     python-installer
-    python-setuptools
+    "python-setuptools>=77"
     python-setuptools-scm
 )
 
@@ -41,4 +41,5 @@ build() {
 package() {
   cd "$srcdir"/phonopy
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
