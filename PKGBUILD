@@ -5,8 +5,8 @@
 # runtime, the Rust core and nfqws2. The GitHub release also ships the same
 # bundle as .deb/.rpm, produced by scripts/build_linux_bundle.sh.
 pkgname=zapret-zen-bin
-pkgver=3.1
-pkgrel=3
+pkgver=3.2
+pkgrel=1
 pkgdesc="Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle)"
 arch=('x86_64')
 url="https://github.com/peshk0v/Zapret-Zen"
@@ -37,12 +37,12 @@ install="$pkgname.install"
 # Тег релиза может быть как `3.0`, так и `v3.0`: pkgver всегда без `v`,
 # а `_tag` хранит точное имя тега. Job publish-aur обновляет обе переменные
 # и подставляет sha256sums из SHA256SUMS.txt релиза.
-_tag=3.1
+_tag=3.2
 _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('b9049f4bc790790eada5fd3f28893daa1e91221662b901090d293225b036a9c8')
+sha256sums=('a4b53601ff5be982f8f132d9605434fd1e8a5e0806f39d1d429fdf68ba5444de')
 
 package() {
   cd "$srcdir"
