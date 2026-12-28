@@ -1,6 +1,6 @@
 # Maintainer: klpod221 <klpod221@gmail.com>
 pkgname=kerminal
-pkgver=3.2.5
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator and SSH manager with multi-device sync (built from source)"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ provides=('kerminal')
 conflicts=('kerminal-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ee544f822437ca28eb89e372762a3c61579313858a8d4c7206bbb475c4d695fb')
+sha256sums=('9b5a2d41b15fac90192ad69af57b11b3d4b65cd3d862046fdc0d524f1cc7ae21')
 
 prepare() {
     cd "kerminal-$pkgver"
