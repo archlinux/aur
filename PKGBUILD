@@ -5,7 +5,7 @@
 # shellcheck disable=SC2034
 # shellcheck disable=SC2154
 pkgname=vicinae
-pkgver=0.31.2
+pkgver=0.31.3
 pkgrel=1
 pkgdesc="A focused launcher for your desktop — native, fast, extensible"
 arch=('x86_64' 'aarch64')
@@ -43,7 +43,7 @@ source=(
   "vicinae.hook"
 )
 
-sha256sums=('b7581eac665d6ddf706a7ce8c83408822c106ca557e0a601e17b2d95a62e5f4b'
+sha256sums=('708e1222082bc525cdb249b3c647cb27615fbc4bcd2a0b26d3d05956fd0f241b'
             '196fc6a6afea06fc94d6ca4ff45c422bdef02aa25b8f2a80579dce27e56a2ae1')
 
 prepare() {
