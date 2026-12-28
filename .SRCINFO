@@ -1,6 +1,6 @@
 pkgbase = codemark-bin
 	pkgdesc = A semantic code bookmarking system for humans and agents
-	pkgver = 0.10.0
+	pkgver = 0.10.1
 	pkgrel = 1
 	url = https://github.com/DanielCardonaRojas/codemark
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = codemark-bin
 	provides = codemark-tui
 	conflicts = codemark
 	options = !strip
-	source_x86_64 = codemark-x86_64-0.10.0.txz::https://github.com/DanielCardonaRojas/codemark/releases/download/0.10.0/codemark-cli-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 3227d9c3c374043e7d0681987b61080a3444e00f58fec7ea8bd0c95db8366054
+	source_x86_64 = codemark-x86_64-0.10.1.txz::https://github.com/DanielCardonaRojas/codemark/releases/download/0.10.1/codemark-cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = bc7301f3fe935e10170331b906ea9249728a1fe7989ab9b8746cb8e27daae592
 
 pkgname = codemark-bin
