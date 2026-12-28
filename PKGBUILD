@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=drydock
-pkgver=1.3.1
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="A live TUI dashboard for a fleet of git repos"
 arch=(x86_64)
@@ -12,7 +12,7 @@ checkdepends=(git)
 depends=(glibc libgcc)
 options=(!lto)
 source=($pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-sha256sums=('a22ee71cb99f98b6f3d2b769cccd7f629323c9f3463cbe1914de95c6042da229')
+sha256sums=('06a716f95e0f0a33674088e8bc6a5c94d96ede7386d231fe42a4426ddbdb3f53')
 
 prepare() {
   cd $pkgname-$pkgver
