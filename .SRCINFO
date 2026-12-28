@@ -1,6 +1,6 @@
 pkgbase = speshell-system-bin
 	pkgdesc = Plan and apply declarative Arch Linux configurations
-	pkgver = r113.gc47608e
+	pkgver = r129.g9018911
 	pkgrel = 1
 	url = https://github.com/vcoscrato/speshell
 	arch = x86_64
@@ -17,11 +17,12 @@ pkgbase = speshell-system-bin
 	depends = tar
 	depends = zstd
 	optdepends = paru: AUR packages (or yay)
+	optdepends = git: sharing the configuration between computers
 	provides = speshell-system
 	conflicts = speshell-system
 	options = !strip
 	options = !debug
-	source = https://github.com/vcoscrato/speshell/releases/download/r113.gc47608e/speshell-system-r113.gc47608e-x86_64.tar.zst
-	sha256sums = 0e30e725355c8b5e5cd84c91860911bc0d636618999203310fcc514f6b06e01e
+	source = https://github.com/vcoscrato/speshell/releases/download/r129.g9018911/speshell-system-r129.g9018911-x86_64.tar.zst
+	sha256sums = e664240ac6f7856bbd9ef7fa95bf3f3c4052edbeddd399fa992f8b5cf780cb16
 
 pkgname = speshell-system-bin
