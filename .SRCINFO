@@ -1,8 +1,8 @@
 pkgbase = irlume
 	pkgdesc = Face authentication for Linux: IR cameras, consent-gated, photo-spoofing resistant, TPM-sealed, password always works
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
-	url = https://github.com/archledger/irlume
+	url = https://irlume.org/
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = rust
@@ -21,7 +21,7 @@ pkgbase = irlume
 	depends = pam
 	depends = polkit
 	depends = dbus
-	source = git+https://github.com/archledger/irlume.git#tag=v0.20.0?signed
+	source = git+https://github.com/archledger/irlume.git#tag=v0.21.0?signed
 	source = glintr100.onnx::https://github.com/archledger/irlume/releases/download/models-v2/glintr100.onnx
 	source = face_detection_yunet_2023mar.onnx::https://github.com/archledger/irlume/releases/download/models-v2/face_detection_yunet_2023mar.onnx
 	source = face_landmark.onnx::https://github.com/archledger/irlume/releases/download/models-v2/face_landmark.onnx
