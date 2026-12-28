@@ -1,23 +1,29 @@
 pkgbase = smog-bin
 	pkgdesc = Turn data into unreadable noise.
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/orbitbits/smog
 	install = smog.install
 	arch = x86_64
-	license = custom
+	license = GPL-3.0-only
 	depends = glibc
 	depends = gcc-libs
+	optdepends = libxkbcommon: window mode (SMOG_USE_GUI=1)
+	optdepends = wayland: window mode on Wayland
+	optdepends = libx11: window mode on X11
+	optdepends = libxcursor: window mode on X11
+	optdepends = libxi: window mode on X11
+	optdepends = libxkbcommon-x11: window mode on X11
 	options = !strip
 	options = !debug
-	source = smog-0.3.2-linux-x86_64::https://raw.githubusercontent.com/orbitbits/smog/binaries/v0.3.2/smog-0.3.2-linux-x86_64
-	source = SHA256SUMS::https://raw.githubusercontent.com/orbitbits/smog/binaries/v0.3.2/SHA256SUMS
-	source = SHA256SUMS.sig::https://raw.githubusercontent.com/orbitbits/smog/binaries/v0.3.2/SHA256SUMS.sig
-	source = LICENSE::https://raw.githubusercontent.com/orbitbits/smog/main/LICENSE
+	source = smog-0.4.0-linux-x86_64::https://github.com/orbitbits/smog/releases/download/v0.4.0/smog-0.4.0-linux-x86_64
+	source = SHA256SUMS::https://github.com/orbitbits/smog/releases/download/v0.4.0/SHA256SUMS
+	source = SHA256SUMS.sig::https://github.com/orbitbits/smog/releases/download/v0.4.0/SHA256SUMS.sig
+	source = smog-0.4.0.1::https://raw.githubusercontent.com/orbitbits/smog/v0.4.0/docs/man/dist/smog.1
 	validpgpkeys = DE28149E82A46E5182C42E716FC4906130203368
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = b6f62366c51f557cfb766ccfa00cca1cdc10342b1b02a6313b0f410092dfefea
+	sha256sums = 2c928a69a6188b24da14b0e855c2b11958b2d35c09cb4ebc94a9c9ab576cdf4b
 
 pkgname = smog-bin
