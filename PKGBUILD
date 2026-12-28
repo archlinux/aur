@@ -9,7 +9,7 @@ _pkghash=4e960a1d
 _snapid=qc6MFRM433ZhI1XjVzErdHivhSOhlpf0
 _snaprev=88
 _execwrapper=appimage-exec-wrapper
-pkgrel=1
+pkgrel=2
 pkgdesc="Plex desktop client for linux"
 arch=('x86_64')
 url='http://plex.tv'
@@ -22,13 +22,14 @@ depends=(libgl
   ffmpeg
   fontconfig
   freetype2
-  gcc-libs
   glib2
   glibc
   harfbuzz
   lcms2
   libdrm
+  libgcc
   libjpeg-turbo
+  libstdc++
   libwebp
   libx11
   libxcb
