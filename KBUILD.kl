@@ -1,0 +1,59 @@
+# Native KBUILD.kl recipe for kline-bin:
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking the prebuilt release
+#     tarball into `$MAUR_SRCDIR/kline-<ver>-x86_64-linux`).
+#   - `entry package` runs strictly offline (`net:none`, `pivot_root`, Landlock,
+#     hardened seccomp, `map_root=true`) and stages the prebuilt binary, man
+#     page, docs, example `.kl` scripts, and license into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "kline-bin"
+  version     = "0.2.1"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "Continuation-passing process orchestration shell and Linux isolation substrate (prebuilt binary)"
+  url         = "https://tangled.org/kzhrv.tngl.sh/kline"
+  arch        = ["x86_64"]
+  license     = ["Apache-2.0"]
+  depends     = [
+    "glibc",
+    "gmp"
+  ]
+  provides    = ["kline=0.2.1"]
+  conflicts   = ["kline"]
+  options     = [
+    "!debug",
+    "!strip"
+  ]
+  sources     = [
+    "kline-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/kline/releases/download/v0.2.1/kline-0.2.1-x86_64-linux.tar.zst"
+  ]
+  sha256sums  = [
+    "e64eeee29f8000c6ca43566e7f1ad9da9e95f1b3d278b6af0e7c4b9fbbbb9bb0"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:yv4uecwmub2ywsstb5irhdhc/org.tangled.track.ticket/1"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    STAGE  = "$SRCDIR/kline-${VER}-x86_64-linux"
+  }
+
+  run install -Dm755 "$STAGE/bin/kline" "$PKGDIR/usr/bin/kline"
+  run install -Dm644 "$STAGE/share/man/man1/kline.1" "$PKGDIR/usr/share/man/man1/kline.1"
+  run install -Dm644 "$STAGE/share/licenses/kline/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+  run install -Dm644 "$STAGE/share/doc/kline/README.md" "$PKGDIR/usr/share/doc/kline/README.md"
+  run install -Dm644 "$STAGE/share/doc/kline/PRIMER.md" "$PKGDIR/usr/share/doc/kline/PRIMER.md"
+  run install -Dm644 "$STAGE/share/doc/kline/examples/hello.kl" "$PKGDIR/usr/share/doc/kline/examples/hello.kl"
+  run install -Dm644 "$STAGE/share/doc/kline/examples/pipeline.kl" "$PKGDIR/usr/share/doc/kline/examples/pipeline.kl"
+  run install -Dm644 "$STAGE/share/doc/kline/examples/recipe.kl" "$PKGDIR/usr/share/doc/kline/examples/recipe.kl"
+  run install -Dm644 "$STAGE/share/doc/kline/examples/sandbox.kl" "$PKGDIR/usr/share/doc/kline/examples/sandbox.kl"
+  run install -Dm644 "$STAGE/share/doc/kline/examples/service.kl" "$PKGDIR/usr/share/doc/kline/examples/service.kl"
+}

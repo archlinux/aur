@@ -1,0 +1,17 @@
+pkgbase = kline-bin
+	pkgdesc = Continuation-passing process orchestration shell and Linux isolation substrate (prebuilt binary)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://tangled.org/kzhrv.tngl.sh/kline
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	depends = gmp
+	provides = kline=0.2.1
+	conflicts = kline
+	options = !debug
+	options = !strip
+	source = kline-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/kline/releases/download/v0.2.1/kline-0.2.1-x86_64-linux.tar.zst
+	sha256sums = e64eeee29f8000c6ca43566e7f1ad9da9e95f1b3d278b6af0e7c4b9fbbbb9bb0
+
+pkgname = kline-bin
