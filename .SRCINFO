@@ -1,6 +1,6 @@
 pkgbase = nextai-translator-bin
 	pkgdesc = Browser extension and cross-platform desktop application for translation based on ChatGPT API.基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用
-	pkgver = 0.6.86
+	pkgver = 0.6.87
 	pkgrel = 1
 	url = https://github.com/nextai-translator/nextai-translator
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = nextai-translator-bin
 	depends = webkit2gtk-4.1
 	depends = xdotool
 	depends = openssl-3
-	provides = nextai-translator=0.6.86
+	provides = nextai-translator=0.6.87
 	conflicts = nextai-translator
 	conflicts = openai-translator
-	source = nextai-translator-0.6.86.deb::https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.86/NextAI.Translator_0.6.86_amd64.deb
-	sha256sums = 271ee246144a16e87a1c9981ad71cf913c24034e87c437babdae03005e17d0ce
+	source = nextai-translator-0.6.87.deb::https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.87/NextAI.Translator_0.6.87_amd64.deb
+	sha256sums = fe8f07818334583e6cc7f4ac4985628178534cf89d667b9403a7acbb4eb4a651
 
 pkgname = nextai-translator-bin
