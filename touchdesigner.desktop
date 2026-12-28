@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TouchDesigner (install)
+Comment=Download and install TouchDesigner
+Exec=touchdesigner install
+Icon=touchdesigner
+Terminal=true
+Categories=Graphics;
