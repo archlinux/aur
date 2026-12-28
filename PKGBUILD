@@ -2,8 +2,8 @@
 
 pkgname='wormhole-net-bin'
 pkgver='1.0.0.0'
-pkgrel=1
-pkgdesc='CLI tool for the Wormhole file sharing web application'
+pkgrel=2
+pkgdesc='End-to-end encrypted file sharing from your terminal'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kaoticz/Wormhole.NET'
 license=('Apache-2.0')

@@ -1,7 +1,7 @@
 pkgbase = wormhole-net-bin
-	pkgdesc = CLI tool for the Wormhole file sharing web application
+	pkgdesc = End-to-end encrypted file sharing from your terminal
 	pkgver = 1.0.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Kaoticz/Wormhole.NET
 	arch = x86_64
 	arch = aarch64
