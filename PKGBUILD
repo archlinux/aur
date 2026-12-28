@@ -1,7 +1,7 @@
 # Maintainer: Timofey Titovets
 pkgname=rens-git
 pkgver=0.1.10.r124.g96ef52f
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Kubernetes desktop app, the Freelens experience written in Rust'
 arch=('x86_64')
 url='https://github.com/rvvg/rens'
@@ -38,7 +38,8 @@ build() {
 check() {
   cd rens
   export CARGO_TARGET_DIR=target
-  cargo test --frozen --workspace --profile ci
+  # This test starts an interactive shell, which takes the terminal of makepkg.
+  cargo test --frozen --workspace --profile ci -- --skip a_shell_keeps_the_cluster
 }
 
 package() {

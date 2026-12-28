@@ -1,7 +1,7 @@
 pkgbase = rens-git
 	pkgdesc = Native Kubernetes desktop app, the Freelens experience written in Rust
 	pkgver = 0.1.10.r124.g96ef52f
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rvvg/rens
 	arch = x86_64
 	license = Apache-2.0
