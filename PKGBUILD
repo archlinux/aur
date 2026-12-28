@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=mdcng
-pkgver=1.50.6
+pkgver=1.50.7
 pkgrel=1
 pkgdesc="MDC next generation - Yet another Movie Data Capture tool"
 arch=('x86_64' 'aarch64')
