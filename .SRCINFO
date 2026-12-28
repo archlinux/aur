@@ -1,12 +1,12 @@
 pkgbase = termtastic-bin
 	pkgdesc = Feature-rich handmade Meshtastic console client
 	pkgver = 1.8.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/acelot/termtastic
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
-	depends = gcc-libs
+	depends = libgcc
 	provides = termtastic
 	conflicts = termtastic
 	source = LICENSE::https://raw.githubusercontent.com/acelot/termtastic/v1.8.3/LICENSE
