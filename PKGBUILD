@@ -1,6 +1,6 @@
 # Maintainer: Twilight0 <https://github.com/Twilight0>
 pkgname=nouveau-utils
-pkgver=2.9.0
+pkgver=2.9.2
 pkgrel=1
 pkgdesc="Userspace dynamic frequency governor, CLI management tool, and interactive TUI for Nouveau"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=(
 provides=('nouveau-utils')
 backup=('etc/nouveau-dynclockd.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Twilight0/nouveau-utils/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('691ce83126419f93e2eb63f226a15ba6b0d0eb7e66db3a2ff6fd2a0e7e55702f')
+sha256sums=('f7bc46576ada0afe0fa324085bcfb7472d1876c7b3d89debc29bba223ff546e7')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
