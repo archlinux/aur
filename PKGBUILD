@@ -16,6 +16,8 @@ depends=(
 	# TODO reenable when libgit2>=2.0.0
 	# 'libgit2' 'libgit2.so'
 	'zlib' 'libz.so'
+	'git'
+	'openssh'
 )
 makedepends=(
 	'git'
