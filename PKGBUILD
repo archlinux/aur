@@ -2,8 +2,8 @@
 
 pkgname=muse-code-bin
 _pkgname=muse
-_realver="1.5.4-R11531.1"
-pkgver=1.5.4.r11531.1
+_realver="1.5.5-R11585.1"
+pkgver=1.5.5.r11585.1
 pkgrel=1
 pkgdesc="Terminal-based AI coding agent powered by Meta's Muse Spark (dev.meta.ai)"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64::https://lookaside.facebook.com/look
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=${_realver}&file=muse-aarch64-linux")
 
 sha256sums=('596efb580ea11892824063c79d8d6dae49af5c655e8f0d388c5683af50c9989e' 'a1fe34c465c57feccf4bc4eeb992f96827815a475d840753a8f0a974ddae2f94' '4de84ac87ab129d081a064c11f2d55226c9c1ae478897cd02b17c0c28adbf7c0' 'e1b73add774113722e0452c860f83bc4ec3e8d5189897c302cd8856a681fa050')
-sha256sums_x86_64=('1c0648c6ebae998b31b94e5ff9f5d6779332ec4cd6b61b0e68b273905bb7f8c8')
-sha256sums_aarch64=('517597153eda8db27efa99b318e663b6e8efb7ea88f0c4131626a77ceda6c018')
+sha256sums_x86_64=('cd34211ca3e22a1847108c0ea2631a54f5e682b5c4ccda2312443685cde409af')
+sha256sums_aarch64=('ca1f71034563d1542d8a0d3a78cf1f2ecc1aa9342fa2976de66de3f04e102a13')
 
 package() {
   install -Dm755 "${srcdir}/${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/lib/muse/muse"
