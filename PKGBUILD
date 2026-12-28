@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=pun
-pkgver=0.4.14
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="The ultrafast unified PHP toolchain. Format, lint, analyse and install your packages."
 url="https://punphp.com/"
@@ -13,7 +13,7 @@ makedepends=('cargo' 'git' 'openssl')
 checkdepends=('nodejs' 'php')
 source=("git+https://github.com/shipfastlabs/pun.git#tag=v${pkgver}"
         'arch-test-fixtures.patch')
-b2sums=('a2150dcbd751622691fdc92ae2e7dd84ceb0bcdc7576719c9b3fc377b4a05e3fd16a63d58753bce92f8952939f113c110f7e7463fc1817d1de403b874f62167c'
+b2sums=('d1ca158abb7b6c92465c1b75524e3a50c89f57ed1a7482651db255ce46ff2e4527f1871fba2ed32bb6321121325294a02c9c132fa1f0542d64350158bd3d22e7'
         'e7661908e9927f798173cb2311cbb2d1d36acac13a86fa99a3abd42c082bbe63b340288152355bdac91767d2ecf44d7a56c1b0047fc27b2cd3e9135827c3d742')
 
 prepare() {
