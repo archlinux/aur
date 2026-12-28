@@ -1,6 +1,6 @@
 pkgbase = python-treescope
-	pkgdesc = A neural network library and ecosystem for JAX designed for flexibility
-	pkgver = 0.1.9
+	pkgdesc = An interactive HTML pretty-printer and array visualizer for ML research in IPython notebooks
+	pkgver = 0.1.11
 	pkgrel = 1
 	url = https://github.com/google-deepmind/treescope
 	arch = any
@@ -11,8 +11,10 @@ pkgbase = python-treescope
 	makedepends = python-installer
 	makedepends = python-flit-core
 	makedepends = python-wheel
+	makedepends = curl
+	makedepends = python
 	depends = python-numpy
-	source = treescope-0.1.9.tar.gz::https://github.com/google-deepmind/treescope/archive/refs/tags/v0.1.9.tar.gz
-	sha256sums = 6427be603289b87116c931c22fff196ec3a180ca218da46cf974a5e590b4b2df
+	source = treescope-0.1.11.tar.gz::https://github.com/google-deepmind/treescope/archive/refs/tags/v0.1.11.tar.gz
+	sha256sums = 75f895bce9650684920273ebff97711e2206541e47481a48fad1a8458efa4572
 
 pkgname = python-treescope

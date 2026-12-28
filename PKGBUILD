@@ -2,19 +2,24 @@
 
 pkgname=python-treescope
 _pkgname=${pkgname#python-}
-pkgver=0.1.9
+pkgver=0.1.11
 pkgrel=1
-pkgdesc='A neural network library and ecosystem for JAX designed for flexibility'
+pkgdesc='An interactive HTML pretty-printer and array visualizer for ML research in IPython notebooks'
 arch=('any')
 url='https://github.com/google-deepmind/treescope'
 license=('Apache-2.0')
 groups=('deepmind' 'jax')
 depends=('python-numpy')
 makedepends=('python-build' 'python-installer' 'python-flit-core'
-             'python-wheel')
+             'python-wheel' 'curl' 'python')
 optdepends=()
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6427be603289b87116c931c22fff196ec3a180ca218da46cf974a5e590b4b2df')
+sha256sums=('75f895bce9650684920273ebff97711e2206541e47481a48fad1a8458efa4572')
+
+pkgver() {
+  curl -fsSL "https://api.github.com/repos/google-deepmind/treescope/releases/latest" \
+    | python -c 'import json,sys; print(json.load(sys.stdin)["tag_name"].lstrip("v"))'
+}
 
 build() {
     python -m build -nw $_pkgname-$pkgver
