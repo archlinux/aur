@@ -1,6 +1,6 @@
 pkgbase = my-perfect-zsh
 	pkgdesc = Fast, private, reversible Zsh configuration installer
-	pkgver = 0.1.42
+	pkgver = 0.1.43
 	pkgrel = 1
 	url = https://gfardad.github.io/my-perfect-zsh/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = my-perfect-zsh
 	optdepends = fzf: fuzzy finder
 	source = my-perfect-zsh
 	source = LICENSE
-	sha256sums = c93aa1502d0668cd878f7a0cc9732dd0f88ec11737762b6e1b2a44af055bf62a
+	sha256sums = e0c5abec87d76d2a3ec6ae0571efd6788c776e7b4b3ee6e66630b5681ebef26b
 	sha256sums = 2b7169f1b8f4b6755ac94cc2c8379fb00501e6ed320c2433e43d0f1cf340901d
 
 pkgname = my-perfect-zsh
