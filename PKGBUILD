@@ -1,7 +1,7 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 # Maintainer: Eric Kochen <eric@getpurple.sh>
 pkgname=purple
-pkgver=4.3.3
+pkgver=4.4.0
 pkgrel=1
 pkgdesc='Terminal SSH manager with provider sync, tunnels, containers and an MCP server'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 options=(!lto !debug)
 conflicts=('purple-git' 'purple-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e3aede9258f132498484ab2bf16909b8ae475c5db2cf732caac61ff7157fdbe6')
+sha256sums=('f18ca8c6b37f04a0654381c55d1a04a9d86099428f140d02af4048d86003b95d')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -31,6 +31,7 @@ package() {
     cd "$pkgname-$pkgver"
     install -Dm0755 -t "$pkgdir/usr/bin" 'target/release/purple'
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
+    echo "paru -S $pkgname" | install -Dm644 /dev/stdin "$pkgdir/usr/lib/purple/update-command"
     install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
 }
 
