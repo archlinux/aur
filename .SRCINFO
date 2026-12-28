@@ -1,0 +1,24 @@
+pkgbase = tarpi-tract
+	pkgdesc = Roleplay from the command line. (Tract LocalOnnx runtime)
+	pkgver = 0.25.1
+	pkgrel = 1
+	url = https://github.com/qxb3/tarpi
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	provides = tarpi
+	conflicts = tarpi
+	conflicts = tarpi-onnx
+	conflicts = tarpi-tract-onnx
+	conflicts = tarpi-bin
+	conflicts = tarpi-bin-tract
+	conflicts = tarpi-bin-onnx
+	conflicts = tarpi-bin-tract-onnx
+	source = tarpi-0.25.1.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.25.1.tar.gz
+	sha256sums = f3a581aa85f9f169c401100f3c413a1c8f2ca83e9946a5fe70f03611ae2e1246
+
+pkgname = tarpi-tract
