@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mass Projector
+Name[pt_BR]=Projetor de Missa
+Comment=Projects the Mass slides
+Comment[pt_BR]=Projeta os slides da missa
+Exec=projetor-missa %f
+Icon=projetor-missa
+Terminal=false
+Categories=Office;Presentation;
+MimeType=application/x-projetor-missa;
+StartupWMClass=projetor-missa

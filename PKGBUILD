@@ -5,7 +5,7 @@
 # runs on Arch.
 pkgname=projetor-missa-bin
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Projects Catholic Mass slides (ODP/PPTX song files) from a .missa file, with a visual editor (Portuguese UI)"
 arch=('x86_64')
 url="https://gitlab.com/denisfalqueto/projetor-missa"
@@ -23,17 +23,17 @@ provides=('projetor-missa')
 conflicts=('projetor-missa')
 options=('!strip' '!debug')
 _packages="https://gitlab.com/api/v4/projects/denisfalqueto%2Fprojetor-missa/packages/generic/projetor-missa/v${pkgver}"
-# The 1.5.0 tarball does not ship the LICENSE or the icon yet, so they come from the tag.
-# From the next version on they are inside the tarball (projetor-missa/LICENSE and
-# projetor-missa/icone.svg): drop the last two sources and checksums and use those paths in package().
-_raw="${url}/-/raw/v${pkgver}"
 source=("projetor-missa-linux-x86_64-${pkgver}.tar.gz::${_packages}/projetor-missa-linux-x86_64.tar.gz"
-        "LICENSE-${pkgver}::${_raw}/LICENSE"
-        "icone-${pkgver}.svg::${_raw}/site/imagens/icone.svg")
+        # Same launchers and .missa file type as packaging/instalar.sh, but system-wide.
+        # The app's interface is in Portuguese, so the launchers keep a pt_BR translation.
+        'projetor-missa.desktop'
+        'projetor-missa-editor.desktop'
+        'projetor-missa.xml')
 # Refresh with `updpkgsums` after publishing a new version.
 sha256sums=('8ac9a661ca7966ef7b12836453fcd2aad90da50603d6e09ecdf435b36f1f2471'
-            '13e593b3091e033c99ce73387dc6d333160ac60c02a5ee54d1c984b6113ccbfe'
-            'c34712e19ce4b032b6dc7165e14ebc122421f5154ae6bde517bc88b9d1b59454')
+            'db0eecc4b5152b2b1073170354c69b9ad504f3c573ac41f5d48d5d854e79ddbf'
+            '6d341c1fc6642783bda9847b270e24c7c995560c7dc96e53704103e89963eacc'
+            '61ec235ad9c3f4443b2f069f56e813b4574001d0b1925d1dc7ff934a38e1122d')
 
 package() {
   cd "${srcdir}/projetor-missa"
@@ -45,53 +45,12 @@ package() {
     cp -r docs "${pkgdir}/usr/share/doc/projetor-missa/"
     chmod -R u=rwX,go=rX "${pkgdir}/usr/share/doc/projetor-missa/docs"
   fi
-  install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "${srcdir}/icone-${pkgver}.svg" \
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 icone.svg \
     "${pkgdir}/usr/share/icons/hicolor/scalable/apps/projetor-missa.svg"
 
-  # Same launchers and .missa file type as packaging/instalar.sh, but system-wide.
   # The pacman hooks update the MIME database, the desktop database and the icon cache.
-  # The app's interface is in Portuguese, so the launchers keep a pt_BR translation.
-  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/projetor-missa.desktop" <<DESKTOP
-[Desktop Entry]
-Type=Application
-Name=Mass Projector
-Name[pt_BR]=Projetor de Missa
-Comment=Projects the Mass slides
-Comment[pt_BR]=Projeta os slides da missa
-Exec=projetor-missa %f
-Icon=projetor-missa
-Terminal=false
-Categories=Office;Presentation;
-MimeType=application/x-projetor-missa;
-StartupWMClass=projetor-missa
-DESKTOP
-
-  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/projetor-missa-editor.desktop" <<DESKTOP
-[Desktop Entry]
-Type=Application
-Name=Mass Editor
-Name[pt_BR]=Editor de Missa
-Comment=Creates and edits the Mass files of the Mass Projector
-Comment[pt_BR]=Cria e altera os arquivos de missa do Projetor de Missa
-Exec=projetor-missa --editor %f
-Icon=projetor-missa
-Terminal=false
-Categories=Office;Presentation;
-MimeType=application/x-projetor-missa;
-StartupWMClass=projetor-missa-editor
-DESKTOP
-
-  install -Dm644 /dev/stdin "${pkgdir}/usr/share/mime/packages/projetor-missa.xml" <<MIME
-<?xml version="1.0" encoding="UTF-8"?>
-<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-projetor-missa">
-    <comment>Mass Projector Mass file</comment>
-    <comment xml:lang="pt_BR">Missa do Projetor de Missa</comment>
-    <sub-class-of type="application/yaml"/>
-    <sub-class-of type="text/plain"/>
-    <glob pattern="*.missa"/>
-  </mime-type>
-</mime-info>
-MIME
+  install -Dm644 -t "${pkgdir}/usr/share/applications" \
+    "${srcdir}/projetor-missa.desktop" "${srcdir}/projetor-missa-editor.desktop"
+  install -Dm644 "${srcdir}/projetor-missa.xml" "${pkgdir}/usr/share/mime/packages/projetor-missa.xml"
 }

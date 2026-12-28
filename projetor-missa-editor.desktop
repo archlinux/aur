@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mass Editor
+Name[pt_BR]=Editor de Missa
+Comment=Creates and edits the Mass files of the Mass Projector
+Comment[pt_BR]=Cria e altera os arquivos de missa do Projetor de Missa
+Exec=projetor-missa --editor %f
+Icon=projetor-missa
+Terminal=false
+Categories=Office;Presentation;
+MimeType=application/x-projetor-missa;
+StartupWMClass=projetor-missa-editor

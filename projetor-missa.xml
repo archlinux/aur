@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-projetor-missa">
+    <comment>Mass Projector Mass file</comment>
+    <comment xml:lang="pt_BR">Missa do Projetor de Missa</comment>
+    <sub-class-of type="application/yaml"/>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.missa"/>
+  </mime-type>
+</mime-info>
