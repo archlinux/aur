@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=termtastic-git
-pkgver=1.7.0.r1.g5288eb4
+pkgver=1.8.3.r0.g80fd4ef
 pkgrel=1
 pkgdesc='Feature-rich handmade Meshtastic console client'
 arch=('x86_64' 'aarch64')
 url='https://github.com/acelot/termtastic'
 license=('GPL-3.0-only')
-depends=('gcc-libs')
+depends=('libgcc')
 optdepends=()
 makedepends=('cargo' 'git')
 provides=('termtastic')
