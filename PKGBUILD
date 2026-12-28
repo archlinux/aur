@@ -3,7 +3,7 @@
 # Based on PMS PKGBUILD
 
 pkgname=ums
-pkgver=15.10.0
+pkgver=15.11.0
 pkgrel=1
 pkgdesc="Universal Media Server: a DLNA-compliant UPnP Media Server."
 arch=('i686' 'x86_64' 'aarch64' 'arm' 'armv6h' 'armv7h')
@@ -32,12 +32,12 @@ source=('ums.desktop'
 sha256sums=('0cdadbabef215b6539e56755147a8f626d9f1fadfb85e2e5b7f7f1b66f1cdef9'
             '1f6efefa58dde9148396bd9236a6985db0fa27f1c767067b52bfae1832f32284'
             '7fd36db71f39fde3d515c697101190f979b308d910b3c4210b90422669683ab0')
-sha256sums_i686=('b4556e8ac0d5f4f044b4f3d1dee8b7da53c2f5ee9fe4ecbd479db2756064c40d')
-sha256sums_x86_64=('27c2cadeaf4bd0b9f4817c09736d23629dca28cd4e9ee2d235ff914a29a674f0')
-sha256sums_aarch64=('5af9d69f33ee12a7b73be1a228474a9393f46931e8c9b38d934b3209b7b9cbc9')
-sha256sums_arm=('59a6a703d0f0b407fe0fd4995350ca53ddf96956f62b85c3b0979bdd7276b71e')
-sha256sums_armv6h=('b6f00e78fae36f17edd744772bf3d034f4a6ec4b72b94faa78adf7304c111a69')
-sha256sums_armv7h=('b6f00e78fae36f17edd744772bf3d034f4a6ec4b72b94faa78adf7304c111a69')
+sha256sums_i686=('21123f1c1eb2172253f432a76a32cb07e76d7efdc5598b15acb7bd3b200662cf')
+sha256sums_x86_64=('de9fd2f117b5a70cbc562a9655ad33afa3b24c19258e0393076055f95b1a845c')
+sha256sums_aarch64=('cb4e79501c07f8b93663a91cac1839c165b00421efa317e3e416efa39fc8ea63')
+sha256sums_arm=('c741612b6b9d2d22f13736b9a57cfe3602f69da6b6a763630b19e9c12c7199fa')
+sha256sums_armv6h=('5859a3d88064d22487374708170ff9567f79eb5a2a5bc1539d5516754ce2a547')
+sha256sums_armv7h=('5859a3d88064d22487374708170ff9567f79eb5a2a5bc1539d5516754ce2a547')
 
 package() {
   mkdir -p "${pkgdir}/opt/ums"
