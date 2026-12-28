@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=codeburn-desktop-bin
-pkgver=0.9.29
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="CodeBurn Desktop — Electron app fed by the codeburn CLI, for AI coding token/cost observability"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('codeburn-desktop')
 options=('!strip')
 source=("codeburn-desktop-${pkgver}.deb::https://github.com/getagentseal/codeburn/releases/download/desktop-v${pkgver}/codeburn-desktop_${pkgver}_amd64.deb"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/getagentseal/codeburn/desktop-v${pkgver}/LICENSE")
-sha256sums=('b36f19bf2a6a25bd808805cb2c85737b44939efcc8bea892091b125c7e20d8b5'
+sha256sums=('385a613f72642ff778892f103a651f0c2bff37cf13f573c2df4eea758300db4d'
             '25dd3389bfc55f463f9745c6fa3f4193bb31b58157a6861836b62bf91f6b76e5')
 
 package() {
