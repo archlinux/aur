@@ -1,12 +1,14 @@
+# Maintainer: kralonur
+
 pkgname=tlp-ui-rs-bin
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop editor for TLP power management settings"
-url="https://github.com/kralonur/tlp-ui-rs"
 arch=('x86_64')
+url="https://github.com/kralonur/tlp-ui-rs"
 license=('MIT OR Apache-2.0')
-depends=('tlp' 'polkit' 'gcc-libs' 'glibc' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
-         'vulkan-icd-loader' 'wayland')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxcb' 'libxkbcommon'
+         'libxkbcommon-x11' 'polkit' 'tlp' 'vulkan-icd-loader' 'wayland')
 provides=("tlp-ui-rs=$pkgver")
 conflicts=('tlp-ui-rs')
 options=('!debug' '!strip')

@@ -1,17 +1,18 @@
 pkgbase = tlp-ui-rs-bin
 	pkgdesc = Desktop editor for TLP power management settings
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kralonur/tlp-ui-rs
 	arch = x86_64
 	license = MIT OR Apache-2.0
-	depends = tlp
-	depends = polkit
-	depends = gcc-libs
 	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
+	depends = polkit
+	depends = tlp
 	depends = vulkan-icd-loader
 	depends = wayland
 	provides = tlp-ui-rs=0.2.0
