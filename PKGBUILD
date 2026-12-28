@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=templ
-pkgver=0.3.1100
+pkgver=0.3.1118
 pkgrel=1
 pkgdesc="A language for writing HTML user interfaces in Go"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(glibc)
 makedepends=(go)
 checkdepends=(gopls prettier)
 source=(https://github.com/a-h/templ/archive/v${pkgver}/$pkgname-$pkgver.tar.gz)
-sha256sums=('9f1b7f1aa87f10d2eab5ade1e732a6c48d3a26b40762f6e005bbc9efdcfeca99')
+sha256sums=('b4c5560a8148634e37030c3bce1a9d64a7f75657480a2725c3bd7b25f3aab5ad')
 
 prepare() {
   cd $pkgname-$pkgver
