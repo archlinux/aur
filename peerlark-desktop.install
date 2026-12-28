@@ -1,13 +1,21 @@
 post_install() {
-  echo "The app needs Peerlark's service: systemctl enable --now weft-service"
+  echo "The app needs Peerlark's service: systemctl enable --now peerlark-service"
   echo "To manage networks without a password: sudo peerlark service allow"
 }
 
 post_upgrade() {
+  # it was called weft-service: the link of `systemctl enable` follows
+  local wants=etc/systemd/system/multi-user.target.wants
+  if [ -L $wants/weft-service.service ] && [ ! -e etc/systemd/system/weft-service.service ]; then
+    [ -L $wants/peerlark-service.service ] ||
+      ln -s /usr/lib/systemd/system/peerlark-service.service $wants/peerlark-service.service
+    rm -f $wants/weft-service.service
+    systemctl daemon-reload || true
+  fi
   # connected networks are units of their own, and stay connected
-  systemctl try-restart weft-service.service || true
+  systemctl try-restart peerlark-service.service || true
 }
 
 pre_remove() {
-  systemctl disable --now weft-service.service || true
+  systemctl disable --now peerlark-service.service || true
 }
