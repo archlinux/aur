@@ -1,6 +1,6 @@
 pkgbase = soroi-mcp
 	pkgdesc = MCP server for the Soroi Desktop apps: Claude finds files, checks disk space, updates apps, adds Dispatch tasks and looks through videos
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = soroi-mcp
 	depends = gcc-libs
 	depends = glibc
 	optdepends = ffmpeg: frames and subtitles of videos
-	source = soroi-mcp-0.3.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-mcp-v0.3.0.tar.gz
-	sha256sums = 3cd49c4b5ec37a1fb639aa0d8753bfe70deccfdced9d16cd0a8e211d34a03698
+	source = soroi-mcp-0.4.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-mcp-v0.4.0.tar.gz
+	sha256sums = 797acfcc1f2d56858912314912c4f87cc2a83961bffe27253d726f7b94e3c561
 
 pkgname = soroi-mcp
