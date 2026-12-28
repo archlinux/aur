@@ -2,22 +2,21 @@
 # Installs the prebuilt nib binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-nib-bin
 _app=nib
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="A fast modal editor for the terminal: Vim keys, language servers, git and a file tree with no plugins to set up (prebuilt binary)"
+pkgdesc="A minimal code editor with Vim keys, made to review the code your AI agent writes (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'ripgrep')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'ripgrep')
 optdepends=('git: change marks, blame, diffs and the git graph'
             'wl-clipboard: share the clipboard on Wayland'
-            'xclip: share the clipboard on X11'
-            'ttf-geist-mono-nerd: file icons, any Nerd Font works')
+            'xclip: share the clipboard on X11')
 provides=('soroi-nib')
 conflicts=('soroi-nib')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('f763e92efdac427caa8ed759e318b51fb5c8f6bbbb3e8ed9277b991273938e72')
+sha256sums_x86_64=('9bce012aeb8909ea25a70571fd8f5c21674f4b41873bfb3613eae3019b1f69f4')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
