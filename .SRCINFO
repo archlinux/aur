@@ -1,14 +1,27 @@
 pkgbase = python-json-repair
-	pkgdesc = Repair invalid JSON documents
-	pkgver = 0.61.5
+	pkgdesc = A package to repair broken json strings
+	pkgver = 0.64.11
 	pkgrel = 1
-	url = https://github.com/joseph-bing/json-repair
+	url = https://github.com/mangiucugna/json_repair
 	arch = any
 	license = MIT
+	checkdepends = python-coverage
+	checkdepends = python-flask
+	checkdepends = python-flask-cors
+	checkdepends = python-pytest
+	checkdepends = python-pytest-benchmark
+	checkdepends = python-pytest-mypy
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = python-json-repair-0.61.5.tar.gz::https://files.pythonhosted.org/packages/source/j/json-repair/json_repair-0.61.5.tar.gz
-	sha256sums = 965cc39a7cddc84aad0a1b00a4ce44906cf14893bd0e3890a386d28ca21dd0f0
+	depends = python
+	depends = python-jsonschema
+	depends = python-pydantic
+	provides = python-json-repair
+	conflicts = python-json-repair
+	source = json-repair::git+https://github.com/mangiucugna/json_repair.git#tag=v0.64.11
+	sha256sums = bf6c9e38e14ac80e348fdb6106d8839c40ff5828259fd197abd6b48359f863b9
 
 pkgname = python-json-repair

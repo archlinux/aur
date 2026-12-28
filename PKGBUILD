@@ -1,24 +1,62 @@
-# Maintainer: enihcam <enihcam@archlinux.us>
+# Maintainer: taotieren <admin@taotieren.com>
+# Contributor: enihcam <enihcam@archlinux.us>
 
 pkgname=python-json-repair
-pkgver=0.61.5
+_name=${pkgname#python-}
+pkgver=0.64.11
 pkgrel=1
-pkgdesc="Repair invalid JSON documents"
+pkgdesc="A package to repair broken json strings"
+provides=(${pkgname})
+conflicts=(${pkgname})
 arch=('any')
-url="https://github.com/joseph-bing/json-repair"
+url="https://github.com/mangiucugna/json_repair"
+_pydeps=(
+    jsonschema
+    pydantic
+)
+depends=(
+    'python'
+    "${_pydeps[@]/#/python-}"
+)
+makedepends=(
+    git
+    'python-build'
+    'python-installer'
+    'python-setuptools'
+    'python-wheel'
+)
+checkdepends=(
+    python-coverage
+    python-flask
+    python-flask-cors
+    python-pytest
+    python-pytest-benchmark
+    python-pytest-mypy
+)
+optdepends=()
 license=('MIT')
-makedepends=('python-build' 'python-installer' 'python-wheel' )
-depends=()
+source=("${_name}::git+${url}.git#tag=v$pkgver")
+sha256sums=('bf6c9e38e14ac80e348fdb6106d8839c40ff5828259fd197abd6b48359f863b9')
 
-source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/j/json-repair/json_repair-0.61.5.tar.gz")
-sha256sums=('965cc39a7cddc84aad0a1b00a4ce44906cf14893bd0e3890a386d28ca21dd0f0')
+prepare() {
+    git -C "${srcdir}/${_name}" clean -dfx
+}
 
 build() {
-    cd "$srcdir/${pkgname#python-}-$pkgver"
+    cd "${srcdir}/${_name}"
     python -m build --wheel --no-isolation
 }
 
+check() {
+	cd "${srcdir}/${_name}"
+	
+    export PYTHONPATH="${srcdir}/${_name}/src${PYTHONPATH:+:${PYTHONPATH}}"
+	pytest -x
+}
+
 package() {
-    cd "$srcdir/${pkgname#python-}-$pkgver"
-    python -m installer --destdir="$pkgdir" dist/*.whl
+    cd "${srcdir}/${_name}"
+    python -m installer --destdir="${pkgdir}" dist/*.whl
+    install -vDm0644 *.md -t "${pkgdir}/usr/share/doc/${pkgname}/"
+    install -vDm0644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
