@@ -1,6 +1,6 @@
 pkgbase = dot-cli-git
 	pkgdesc = Declarative dotfiles CLI for macOS, Linux, WSL, and PowerShell
-	pkgver = 0.2.574
+	pkgver = 0.2.575
 	pkgrel = 1
 	url = https://github.com/sebastienrousseau/dotfiles
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = dot-cli-git
 	provides = dotfiles
 	conflicts = dot
 	conflicts = dotfiles
-	source = dot-0.2.574.tar.gz::https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.574/dot-0.2.574.tar.gz
-	sha256sums = 49f64a8d5a1e2d551641d9a5f867d7123057c9943d23be0e65fd6071b539dc4c
+	source = dot-0.2.575.tar.gz::https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.575/dot-0.2.575.tar.gz
+	sha256sums = a4b09d21ee4ac598b9f9b9fae68004a9ebdc6add64714bd1b70a89ec58ad6adb
 
 pkgname = dot-cli-git
