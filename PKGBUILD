@@ -1,132 +1,75 @@
-# Maintainer: msojocs <jiyecafe@gmail.com>
+# Maintainer: Maverick <owsmyf@gmail.com>
+# Contributor: msojocs <jiyecafe@gmail.com>
 # Contributor: ccat3z <c0ldcat3z@gmail.com>
 # Contributor: bruceutut <zttt183525594@gmail.com>
 
-# 方法参考
-# https://github.com/msojocs/wechat-web-devtools-linux
-# https://github.com/dragonation/wechat-devtools
-# https://github.com/cytle/wechat_web_devtools
-
-_wechat_devtools_ver="1.06.2308310"
-# https://servicewechat.com/wxa-dev-logic/download_redirect?type=x64&from=mpwiki&download_version=1052203030&version_type=1
-_wechat_devtools_url="https://servicewechat.com/wxa-dev-logic/download_redirect?type=x64&from=mpwiki&download_version=${_wechat_devtools_ver//\./}&version_type=1"
-# _wechat_devtools_url="https://dldir1.qq.com/WechatWebDev/release/p-ae42ee2cde4d42ee80ac60b35f183a99/wechat_devtools_1.05.2201240_x64.exe"
-_wechat_devtools_md5="2e73b7fc2eb617b4a745c35e4fd63133"
-
-_wechat_devtools_exe="wechat_devtools_${_wechat_devtools_ver}_x64.exe"
-_nwjs_ver="0.55.0"
-_install_dir="/opt/wechat-devtools"
-_node_version="16.4.2"
-
 pkgname=wechat-devtools
-pkgver="${_wechat_devtools_ver}"  # 主版本号
-pkgrel=1   # 修订版本号release
-epoch=2    # 大版本迭代强制更新（维护者变更，尽量不用）
-pkgdesc="WeChat Devtools For Linux. "
-arch=("x86_64")
-url="https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html"
-license=('unknown')
-depends=('gconf' 'libxkbfile')
-makedepends=('p7zip' 'python2' 'openssl' 'gcc' 'make' 'libssh2' 'krb5')
-# compiler 用于可视化,以及编译
-source=("nwjs-v${_nwjs_ver}.tar.gz::https://npm.taobao.org/mirrors/nwjs/v${_nwjs_ver}/nwjs-sdk-v${_nwjs_ver}-linux-x64.tar.gz"
-        "${_wechat_devtools_exe}::${_wechat_devtools_url}"
-        "node-v${_node_version}.tar.gz::https://npm.taobao.org/mirrors/node/v${_node_version}/node-v${_node_version}-linux-x64.tar.gz"
-        "compiler-v${_wechat_devtools_ver}-${pkgrel}.tar.gz::https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v${_wechat_devtools_ver}-${pkgrel}/compiler.tar.gz"
-        "wechat-devtools.desktop"
-        "logo.svg"
-        "wechat-devtools"
-        "wechat-devtools-cli"
-        "fix-cli.sh"
-        "fix-menu.sh"
-        "fix-core.sh"
-        "rebuild-node-modules.sh"
-        "fix-package-name.js"
-        "wxvpkg_pack.js"
-        "wxvpkg_unpack.js"
-        "fix-other.sh")
-md5sums=('ac7680788544c457daee11aaf69798fe'
-         '2e73b7fc2eb617b4a745c35e4fd63133'
-         '4d14589085ebbf79ce504dc27330d33b'
-         'ffa370a96aca134ea7a2c2d5d658b561'
-         '4d3f5273be80a74741c841fcfa4185d3'
-         '0f4353664123320280ea4d6bb295dce2'
-         'ae685283b21becd9c097aca4571f7556'
-         '912b5948dc8a968e1b53390173c9d363'
-         '951538b31000bf541446502069dcd92f'
-         'b4cab718cc7a9181c776eab8bf932df4'
-         'ae62f9e78e4a3d0addb3c55c34333b87'
-         'd39251e3b81e7e48506d0a8211a2c5d3'
-         'd43f68ce696b5dad3ea4e7ff89b9d4ad'
-         '38f8ed65b632c50ee5cef1231984f224'
-         '005ce9329dfbd97106daab0f2ca4a90e'
-         '5b24e5f379987f008bacda92d77fb2c8')
-options=('!strip')
+pkgver=2.02.2612020
+pkgrel=1
+epoch=2
+pkgdesc="The development tools for wechat projects"
+arch=(x86_64)
+url="https://github.com/msojocs/wechat-web-devtools-linux"
+license=("MIT")
+depends=(
+    "alsa-lib"
+    "at-spi2-core"
+    "gtk3"
+    "libcups"
+    "libxkbcommon"
+    "mesa"
+    "nss"
+)
+conflicts=(
+    "wechat-devtools-appimage"
+    "wechat-devtools-bin"
+)
+makedepends=("imagemagick")
+options=(!strip)
+_appimage="${pkgname}-${pkgver}.AppImage"
+source_x86_64=(
+    "${_appimage}::https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v${pkgver}-1/WeChat_Dev_Tools_v${pkgver}-1_x86_64_linux.AppImage"
+    'wechat-devtools.desktop'
+)
+noextract=("${_appimage}")
+sha256sums_x86_64=('67d72215c405577069891f78897fb4ad6b75f72d75b20636c619dee4e0654e27'
+                   'c1079fb390d01702e00e9789e9fd9a9d363be19d5ca8c45dc4c4538c8d8d368c')
 
 prepare() {
-    7z x -owechat_devtools ${_wechat_devtools_exe} code/package.nw
-    mv wechat_devtools/code/package.nw package.nw
-    rm -rf wechat_devtools
-    ls | grep node-*linux* | xargs -I{} mv {} node
-    ls | grep nwjs-*linux* | xargs -I{} mv {} nwjs
-
-    mkdir -p tools
-    for file in *.js *.sh; do
-        mv $file tools;
-    done
-}
-
-_log() {
-    echo -e "\e[1;34m$@\e[0m"
-}
-
-build() {
-    # prepare node
-    _log "prepare node v${_node_version}"
-    export PATH="$srcdir/node/bin:$PATH"
-
-    # prepare nw-gyp
-    _log "prepare nw-gyp"
-    node --version
-    npm uninstall node-gyp -g
-    npm install nw-gyp node-gyp -g
-
-    # node bin
-    _log "copy node exectuable"
-    cp "$(which node)" "${srcdir}/node.${_node_version}"
-
-    # run fix scripts
-    export NW_PACKAGE_DIR="${srcdir}/package.nw"
-    export NW_VERSION=$_nwjs_ver
-    # fix-package-name.js使用
-    export srcdir=$srcdir
-    export WINE=false
-
-    for script in fix-package-name.js fix-cli.sh fix-other.sh fix-menu.sh fix-core.sh rebuild-node-modules.sh; do
-        _log "run ${script}"
-        "${srcdir}/tools/${script}"
-    done
-
-    # cleanup
-    _log "done"
+    chmod +x "${_appimage}"
+    ./"${_appimage}" --appimage-extract >/dev/null
 }
 
 package() {
-    mkdir -p "${pkgdir}${_install_dir}"
-    cd "${pkgdir}${_install_dir}"
+    # Install the extracted AppImage contents
+    install -dm755 "${pkgdir}/opt/${pkgname}"
+    cp -a "${srcdir}/squashfs-root/bin" \
+          "${srcdir}/squashfs-root/electron" \
+          "${srcdir}/squashfs-root/resources" \
+          "${pkgdir}/opt/${pkgname}/"
+    chmod -R a+rX "${pkgdir}/opt/${pkgname}"
 
-    cp -r "${srcdir}/nwjs" .
-    cp -r "${srcdir}/package.nw" .
-    find ./package.nw -type d | xargs -I {} chmod -R a+rx {}
+    # Command-line entry points (GUI and CLI)
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s "/opt/${pkgname}/bin/wechat-devtools" \
+        "${pkgdir}/usr/bin/wechat-devtools"
+    ln -s "/opt/${pkgname}/bin/wechat-devtools-cli" \
+        "${pkgdir}/usr/bin/wechat-devtools-cli"
 
-    cp ${srcdir}/node.${_node_version} nwjs/node
-    cd nwjs && ln -s node node.exe && ln -s ../package.nw package.nw
+    install -Dm644 "${srcdir}/wechat-devtools.desktop" \
+        "${pkgdir}/usr/share/applications/wechat-devtools.desktop"
 
-    install -Dm755 "${srcdir}/wechat-devtools" "${pkgdir}${_install_dir}/bin/wechat-devtools"
-    install -Dm755 "${srcdir}/wechat-devtools-cli" "${pkgdir}${_install_dir}/bin/wechat-devtools-cli"
-    install -Dm644 "${srcdir}/wechat-devtools.desktop" "${pkgdir}/usr/share/applications/wechat-devtools.desktop"
-    install -Dm644 "${srcdir}/logo.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/wechat-devtools.svg"
-    mkdir -p "${pkgdir}/usr/bin"
-    ln -s "${_install_dir}/bin/wechat-devtools" "${pkgdir}/usr/bin/wechat-devtools"
-    ln -s "${_install_dir}/bin/wechat-devtools-cli" "${pkgdir}/usr/bin/wechat-devtools-cli"
+    # Icons in multiple sizes plus pixmaps fallback, so every desktop
+    # environment's menu can resolve the themed icon name
+    install -Dm644 "${srcdir}/squashfs-root/wechat-devtools.png" \
+        "${pkgdir}/usr/share/icons/hicolor/512x512/apps/wechat-devtools.png"
+    install -Dm644 "${srcdir}/squashfs-root/wechat-devtools.png" \
+        "${pkgdir}/usr/share/pixmaps/wechat-devtools.png"
+    for _size in 256 128 64 48; do
+        magick "${srcdir}/squashfs-root/wechat-devtools.png" \
+            -resize "${_size}x${_size}" \
+            "${srcdir}/wechat-devtools-${_size}.png"
+        install -Dm644 "${srcdir}/wechat-devtools-${_size}.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/wechat-devtools.png"
+    done
 }
