@@ -1,13 +1,13 @@
 pkgbase = cencli-bin
 	pkgdesc = Command line interface for interacting with Censys
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://docs.censys.com/docs/platform-cli
 	arch = x86_64
 	license = Apache-2.0
 	options = !strip
 	options = !debug
-	source = https://github.com/censys/cencli/releases/download/v1.3.0/cencli_1.3.0_linux_amd64.tar.gz
-	sha256sums = 4c3bb68ff7d25ca1de5c4281efdc058ba20c20ddda84fbcf01d5ff19dbe5ac5f
+	source = https://github.com/censys/cencli/releases/download/v1.3.1/cencli_1.3.1_linux_amd64.tar.gz
+	sha256sums = 140313e87a1a6aae45737404055e1ec9502edb14407754d4da8b5bd2763bef8b
 
 pkgname = cencli-bin
