@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tokless-bin
-pkgver=1.0.28
+pkgver=1.0.29
 pkgrel=1
 pkgdesc="Set up coding agents with tools and unified instructions quickly"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/HoangP8
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/tokless-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/tokless-linux-arm64")
 sha256sums=('fc3da431c0e6225cc9f28425fa7b6f22b0f1e0a4a14821d2e600469643928a83')
-sha256sums_x86_64=('42e7fe2ac238e32e712036f9b8a02a366fa7c8b24cc29ff8eeb6598fc8b4ec61')
-sha256sums_aarch64=('310f24df145140f4c9a902a8221c4b1d4e1cc28e1b8cf834cebb51250d2bd5bd')
+sha256sums_x86_64=('8861b72fb272e86866aadf6d664b9194a5ce18f81f7b40ad96aeeeb0630cd634')
+sha256sums_aarch64=('3e1966759ca7f9e6fb50eaf5dd7a2b3129b658264c5cefc12cc6edc878065fac')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/tokless"
