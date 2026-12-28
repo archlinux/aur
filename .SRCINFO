@@ -1,7 +1,7 @@
 pkgbase = chatterino2-bin
 	pkgdesc = A chat client for Twitch.tv.
 	pkgver = 2.5.6
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/chatterino/chatterino2
 	arch = x86_64
 	license = MIT
@@ -15,12 +15,13 @@ pkgbase = chatterino2-bin
 	depends = qt6-svg
 	depends = qtkeychain-qt6
 	depends = hunspell
+	depends = boost-libs
 	optdepends = streamlink: For piping streams to video players
 	optdepends = qt6-wayland: Wayland support
 	provides = chatterino
 	conflicts = chatterino
 	options = !strip
-	source = chatterino2-bin-2.5.6-3.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-20261205T195037/chatterino-arch-linux-x86_64.tar.zst
-	sha256sums = c2396ce469cb5cb0e8d0be04af04e28cc4ec04d89d15e2a88f86ac4cdbc67b7c
+	source = chatterino2-bin-2.5.6-4.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-20261228T095555/chatterino-arch-linux-x86_64.tar.zst
+	sha256sums = 053e145868446134ec962369dd706601f0f2da6f55f8021acb0aa529911a9b7c
 
 pkgname = chatterino2-bin

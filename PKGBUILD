@@ -4,21 +4,21 @@
 _pkgname='chatterino2'
 pkgname=${_pkgname}-bin
 pkgver=2.5.6
-_id=20261205T195037
-pkgrel=3
+_id=20261228T095555
+pkgrel=4
 pkgdesc='A chat client for Twitch.tv.'
 arch=('x86_64')
 url="https://github.com/chatterino/${_pkgname}"
 license=('MIT')
 depends=(gdk-pixbuf2 glib2 hicolor-icon-theme libnotify openssl
-	qt6-{base,imageformats,svg} qtkeychain-qt6 hunspell)
+	qt6-{base,imageformats,svg} qtkeychain-qt6 hunspell boost-libs)
 optdepends=('streamlink: For piping streams to video players'
 'qt6-wayland: Wayland support')
 provides=(chatterino)
 conflicts=(chatterino)
 options=(!strip) #done
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-${_id}/chatterino-arch-linux-${arch}.tar.zst")
-sha256sums=('c2396ce469cb5cb0e8d0be04af04e28cc4ec04d89d15e2a88f86ac4cdbc67b7c')
+sha256sums=('053e145868446134ec962369dd706601f0f2da6f55f8021acb0aa529911a9b7c')
 
 package() {
     install -Dm755 usr/bin/chatterino "${pkgdir}"/usr/bin/chatterino
