@@ -13,6 +13,7 @@ pkgbase = tesseract-timer-git
 	depends = libxkbcommon
 	provides = tesseract-timer
 	conflicts = tesseract-timer
+	options = !lto
 	source = git+https://github.com/cappsyco/tesseract.git
 	sha256sums = SKIP
 

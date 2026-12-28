@@ -17,6 +17,7 @@ makedepends=(
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
+options=('!lto')
 source=('git+https://github.com/cappsyco/tesseract.git')
 sha256sums=('SKIP')
 
