@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=SDV
 pkgname=python-${_base,,}
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Generate synthetic data for single table, multi table and sequential data"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(python-boto3 python-botocore python-cloudpickle python-graphviz
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('5210c783db9123a0ac771fa8f5e54f72d7ee36c8c166a265298885c3b67469e5b530101f17492b45472e48579de6d407092514c6c9bdf72aa57181ec5fedc649')
+sha512sums=('940e3f88a3704316e0d34c4d89fbd5b5913aceca77d3dd8906e7694e595e9ae318e78b1660e2dcf97d86b919451b856a2625b17f34395588855eb99d1f5ffef0')
 
 build() {
   cd ${_base}-${pkgver}
