@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=arules
-_pkgver=1.7.15
+_pkgver=1.7.16
 pkgname=r-${_pkgname,,}
-pkgver=1.7.15
+pkgver=1.7.16
 pkgrel=1
 pkgdesc='Mining Association Rules and Frequent Itemsets'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
   r-xml
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e8f56ff9613912dc007adb015c2c4a50efd8418930c59e289eebd01d9b70caeb')
+sha256sums=('f3832948a9ba51383a3719afe65af5f6a9d4cee2d2f297d325256641867a5e33')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
