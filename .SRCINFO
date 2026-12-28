@@ -1,6 +1,6 @@
 pkgbase = pesign-git
 	pkgdesc = Linux tools for signed PE-COFF binaries - GIT Version
-	pkgver = 117
+	pkgver = 117.r0.gb279940
 	pkgrel = 1
 	url = https://github.com/rhboot/pesign
 	arch = x86_64
@@ -34,7 +34,6 @@ pkgbase = pesign-git
 	md5sums = b1922bd2262384374c4aa9262005abcb
 	md5sums = fa384b4a114ed22c4f15678b296f21ac
 	md5sums = a2c1342392f98dc0dff5864129689171
-	sha512sums = SKIP
 	b2sums = SKIP
 	b2sums = 3db9069b0a8173b7a186ded334beccfddaf8d19a03923671fc6a004a8f32cafeb3394e9db5ba543827fe14d6a4d10e4741d7572f486c821b003da2d1a0e11577
 	b2sums = c4a1934f747207ffc6414db831ef138318a062e3b7186891e5294b7fb87b843204070573c762aa8da519f9c076601d8d343fcd2c336c9f7f78ee32781e930def

@@ -6,7 +6,7 @@
 
 set -u
 pkgname=pesign
-pkgver=117
+pkgver=117.r0.gb279940
 pkgrel=1
 pkgdesc="Linux tools for signed PE-COFF binaries"
 arch=(x86_64)
@@ -64,13 +64,12 @@ if [[ "${pkgname}" = *'-git' ]]; then
   _srcdir="${pkgname%-git}"
   source[0]="git+${url}.git"
   md5sums[0]='SKIP'
-  sha512sums[0]='SKIP'
   b2sums[0]='SKIP'
 pkgver() {
   local -
   set -u
   cd "${_srcdir}"
-  git describe --tags | sed -e 's/\([^-]*-g\)/r\1/' -e 's/-/./g'
+  git describe --long --abbrev=7 | sed -e 's/\([^-]*-g\)/r\1/' -e 's/-/./g'
 }
 elif [ "${pkgver}" != "${_pkgver}" ]; then
   source[0]="${source[0]//${pkgver}/${_pkgver}}"
