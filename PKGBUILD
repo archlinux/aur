@@ -1,6 +1,6 @@
 # Maintainer: Skiftsu <skiftsuemail at proton dot me>
 pkgname=waoden-git
-pkgver=0.1.0
+pkgver=0.2.0.r0.gf4d7710
 pkgrel=1
 pkgdesc="Desktop GUI client for managing Linux packages"
 arch=('x86_64')
@@ -22,7 +22,6 @@ depends=(
     'qt6-svg'
     'resvg'
     'syntax-highlighting'
-    'systemd-libs'
     'yaml-cpp'
     'zlib'
 )
@@ -31,7 +30,6 @@ makedepends=(
     'cmake>=4.0'
     'ninja'
     'qt6-tools'
-    'vulkan-headers'
 )
 provides=("waoden")
 conflicts=('waoden')
@@ -54,6 +52,7 @@ build() {
         -G Ninja \
         -DCMAKE_BUILD_TYPE=None \
         -DBUILD_TESTING=OFF \
+        -DCMAKE_SKIP_INSTALL_RPATH=ON \
         -DCMAKE_INSTALL_PREFIX=/usr
     cmake --build build
 }
