@@ -1,13 +1,13 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=ampscan-bin
 pkgver=1.6.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Audit IPv4/IPv6 networks for ports exploitable in DDoS amplification attacks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/gondimcodes/ampscan'
 license=('GPL-3.0-only')
 depends=('glibc' 'libgcc')
-depends_x86_64=('openssl')
+depends_x86_64=('openssl-3')
 provides=('ampscan')
 conflicts=('ampscan')
 options=('!debug')

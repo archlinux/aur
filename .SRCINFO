@@ -1,7 +1,7 @@
 pkgbase = ampscan-bin
 	pkgdesc = Audit IPv4/IPv6 networks for ports exploitable in DDoS amplification attacks
 	pkgver = 1.6.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/gondimcodes/ampscan
 	arch = x86_64
 	arch = aarch64
@@ -16,7 +16,7 @@ pkgbase = ampscan-bin
 	sha256sums = 81fe8d9b674ab0283df4c14eb5c4b51574cb04048222f58d6746fcbdfaf38a07
 	sha256sums = d5cd9fe0211b0b49b8d7cc139a513167d0f7158fab1a3873d7110d2e52d28218
 	source_x86_64 = ampscan-bin-1.6.5-x86_64.tar.gz::https://github.com/gondimcodes/ampscan/releases/download/v1.6.5/ampscan-v1.6.5-x86_64-unknown-linux-gnu.tar.gz
-	depends_x86_64 = openssl
+	depends_x86_64 = openssl-3
 	sha256sums_x86_64 = b48380d0ee22e5d62e9325e68e2442c4147c8a0912b489cb0c8ecf362a7ad5b8
 	source_aarch64 = ampscan-bin-1.6.5-aarch64.tar.gz::https://github.com/gondimcodes/ampscan/releases/download/v1.6.5/ampscan-v1.6.5-aarch64-unknown-linux-gnu.tar.gz
 	sha256sums_aarch64 = ee82251659e04efe20bcc12a0eee1d529363225114e4cbdc4bcaac76a8f43a0b
