@@ -59,9 +59,6 @@ edit("default/hypr/bindings/utilities.lua",
      ('o.bind("SUPER + CTRL + K", "Herdr keybindings", "omarchy-menu-herdr-keybindings")\n', ""),
      ('o.bind("SUPER + CTRL + S", "Share", { menu = "share" })\n', ""))
 
-# Clipboard images open in satty instead of Omarchy's screenshot app.
-edit("bin/omarchy-clipboard-open", ('exec omasnap --notify "$path"', 'exec satty --filename "$path" --copy-command wl-copy'))
-
 # Record into ~/Videos even if nothing has created it yet.
 edit("bin/omarchy-capture-screenrecording", ('if [[ ! -d $OUTPUT_DIR ]]; then\n', 'mkdir -p "$OUTPUT_DIR"\nif [[ ! -d $OUTPUT_DIR ]]; then\n'))
 
@@ -114,8 +111,10 @@ for name, key in ("capture-screenrecording", "capture.recording"), ("chromium-yt
          (f'      --action "$(omarchy-i18n {key}{cut})" omacut \\\n', ""))
 
 # No border around the selection: it is still on screen when the picture is taken.
-edit("bin/omarchy-capture-region", ('$(slurp "$@"', '$(slurp -w 0 "$@"'))
-for name in "text", "qr": edit(f"bin/omarchy-capture-{name}", ("$(slurp 2>", "$(slurp -w 0 2>"))
+# A grey backdrop shows the selection on white and on dark screens. -B is the same
+# color for the window and monitor boxes, which cover the backdrop.
+edit("bin/omarchy-capture-region", ('$(slurp "$@"', '$(slurp -b "#808080b3" -B "#808080b3" -w 0 "$@"'))
+for name in "text", "qr": edit(f"bin/omarchy-capture-{name}", ("$(slurp 2>", '$(slurp -b "#808080b3" -w 0 2>'))
 
 # One instructions file for every coding agent replaces files other desktops use
 # too: never as a side effect, and only after asking.

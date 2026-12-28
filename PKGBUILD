@@ -26,7 +26,7 @@ pkgname='whelk-shell'
 _tag='v4.6.3'
 _commit='470ba00c2fc246eaa5903863d9a81c48225687e1'
 pkgver="${_tag#v}"
-pkgrel=3
+pkgrel=4
 pkgdesc='Omarchy shell and plugin system for a stock Arch Linux + Hyprland desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy'
@@ -68,9 +68,9 @@ optdepends=(
   'whelk-backgrounds: wallpapers for every theme'
   'foot: terminal (or alacritty, ghostty, kitty)'
   'nautilus: file manager (or any other)'
-  'grim: screenshots and text capture'
-  'slurp: screenshots, recordings and color picking'
-  'satty: draw on screenshots'
+  'grim: text and QR capture'
+  'slurp: select an area to record or read text and QR codes from'
+  'omasnap: take screenshots and draw on them'
   'hyprpicker: color picker, and freezes the screen while selecting'
   'wl-clipboard: clipboard history'
   'gpu-screen-recorder: screen recording'
@@ -101,7 +101,6 @@ source=('adapt.py'
         'fonts.conf'
         'keep-settings'
         'unavailable'
-        'omarchy-capture-screenshot'
         'omarchy-dns'
         'omarchy-launch-files'
         'omarchy-launch-files-cwd'
@@ -120,13 +119,12 @@ source=('adapt.py'
         "osaka-jade--vscode.json::${_osakaurl}/vscode.json"
         "osaka-jade--preview.png::${_osakaurl}/preview.png"
         "osaka-jade--LICENSE::${_osakaurl}/LICENSE")
-sha256sums=('6225c44e7d68e8852ee164e067e92061ebe245a59fe96a7e0eaac687a5160f6b'
+sha256sums=('08faadcfa307f151c9e5df18a59920a0ec7ff7a63346f07915ea70b7cb57cea9'
             'e0b441fb20d674522191bd6626ca0847e771c88d312eb209471dc043f58fc216'
             'df031b6a9d07dbbf16b3ace7aecf6a84b1473eb256d016ea10ffe3c3bcbca855'
             '9595d378965c6c8b4c7d744a2281a3454a7f3c51d25b98e4d6ab073ab2a9525a'
             'e00c699d41252a947d5c057c3bbebb50638a0c89563f963b8cebed521dc5469c'
             '60a0a3ddceffa6fec36e22ff53b4a898fcce2a2a162503b17d715f0f14bb3ca0'
-            '1ee830ee9a4ccbee995660a72f313880cf3a3c5c5f936d8ca6b68f6cfbffa8a4'
             'b2e7d6341cb8d2c9d9a90839378cdf9318c71e2ad80937686a6a5a1d1d041925'
             '66f5d3c973e6c8a25fd43b5492b6bb0e9ef1585862cd681e9f1bd44aadcafef0'
             'f3e5b8ba3018ea61e921553ae309d241f29cf4e70f62c82c0448744aaf7a6de7'
@@ -223,7 +221,7 @@ LUA
   grep -q '_omarchy_complete omarchy whelk$' "$pkgdir/usr/share/omarchy/default/bash/completions"
   # Standard Arch tools in place of commands that need a full Omarchy install.
   local command
-  for command in update update-firmware dns launch-files launch-files-cwd capture-screenshot; do
+  for command in update update-firmware dns launch-files launch-files-cwd; do
     install -Dm755 "$srcdir/omarchy-$command" "$pkgdir/usr/bin/omarchy-$command"
   done
   while read -r command; do
