@@ -1,8 +1,9 @@
-# Maintainer: theonegis
+# Maintainer: agony <27015 at riseup dot net>
+# Contributor: theonegis
 # SPDX-License-Identifier: 0BSD
 
 pkgname=ibis-office-bin
-pkgver=0.8.12
+pkgver=0.8.14
 pkgrel=1
 pkgdesc='Rust and GPU-powered office suite for Word, Excel, and PowerPoint documents'
 arch=('x86_64')
@@ -28,7 +29,7 @@ options=('!strip' '!debug')
 _appimage="ibisOffice-$pkgver-Linux.AppImage"
 source=("$url/releases/download/v$pkgver/$_appimage")
 noextract=("$_appimage")
-sha256sums=('029200e7fba292489bf56bf33c58b0b25447fda3c2679e3f9cd41d44ba8f6f1c')
+sha256sums=('1c231999106ca1fb09197ea8fd6b4f03d8ec3b21e8d1c57aa6965a5abe431653')
 
 prepare() {
   # The upstream AppImage runtime can extract the payload without FUSE.
@@ -41,6 +42,7 @@ package() {
   cd "$srcdir/squashfs-root"
 
   install -Dm755 usr/bin/ibisOffice "$pkgdir/usr/bin/ibisOffice"
+  install -Dm755 usr/lib/libibis_vba.so "$pkgdir/usr/lib/libibis_vba.so"
   install -Dm644 usr/share/applications/ibisoffice.desktop \
     "$pkgdir/usr/share/applications/ibisoffice.desktop"
 
