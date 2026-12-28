@@ -5,7 +5,7 @@ pkgname="$_pkgname-git"
 # Placeholder only: pkgver() derives the real version from git describe at build time, so this
 # line does not need to change on every push. Same shape as caelestia-shell-git and
 # midnight-shell-git.
-pkgver=2.5.0.r366.gd08c615
+pkgver=2.5.0.r383.g1632cd2
 pkgrel=1
 pkgdesc='Caelestia Shell with the plugin system (git)'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ url='https://github.com/deeadly137/caelestia-plugins'
 license=('GPL-3.0-only')
 depends=(
     'caelestia-lib'
-    'caelestia-cli-git>=1.1.4.r6' # the C++ rewrite; the Python CLI crashes on the lib's scheme.json
+    'caelestia-cli'
     'git'
     'quickshell-git'
     'glibc'

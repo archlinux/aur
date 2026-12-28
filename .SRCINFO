@@ -1,6 +1,6 @@
 pkgbase = caelestia-shell-plugins-git
 	pkgdesc = Caelestia Shell with the plugin system (git)
-	pkgver = 2.5.0.r366.gd08c615
+	pkgver = 2.5.0.r383.g1632cd2
 	pkgrel = 1
 	url = https://github.com/deeadly137/caelestia-plugins
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = caelestia-shell-plugins-git
 	makedepends = ninja
 	makedepends = qt6-shadertools
 	depends = caelestia-lib
-	depends = caelestia-cli-git>=1.1.4.r6
+	depends = caelestia-cli
 	depends = git
 	depends = quickshell-git
 	depends = glibc
