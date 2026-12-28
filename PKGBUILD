@@ -2,14 +2,13 @@
 
 pkgname=qhostty
 pkgver=1.4.0_qhostty9
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Qt 6 frontend for the Ghostty terminal core'
 arch=(x86_64 aarch64)
 url='https://github.com/dr460nf1r3/qhostty'
 license=(MIT)
 depends=(fontconfig
   freetype2
-  gcc-libs
   glibc
   harfbuzz
   kcolorscheme
@@ -20,8 +19,10 @@ depends=(fontconfig
   kparts
   kwindowsystem
   'layer-shell-qt>=6.6'
+  libgcc
   libglvnd
   libpng
+  libstdc++
   libxcb
   libxkbcommon
   libxkbcommon-x11
