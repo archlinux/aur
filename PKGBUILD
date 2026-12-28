@@ -2,7 +2,7 @@
 
 pkgname=fortune-mod-zh-gushici
 pkgver=1.0.0
-pkgrel=6
+pkgrel=7
 pkgdesc="Chinese poems for fortune-mod。用于fortune的中文古詩詞，收錄傳世經典詩詞、辭賦、駢文與富有韻律的短篇散文"
 arch=(any)
 url="https://github.com/levinit/fortune-zh-gushici"
@@ -13,7 +13,7 @@ install="$pkgname.install"
 source=("build.py::https://raw.githubusercontent.com/levinit/fortune-zh-gushici/main/build.py"
 	"gushici.yaml::https://raw.githubusercontent.com/levinit/fortune-zh-gushici/main/gushici.yaml"
 	"$pkgname.install")
-sha256sums=('6c0fa676342566e24fb1cd36b800109ec80493c9976f041526f7040d667ba24d'
+sha256sums=('ebcda1f95e5369dcc4267d133c59099d51ae278ac59b02c89b937ea1fd8a208a'
             'SKIP'
             'e0ed51b55622d33ce608f5ef17d4908349fb744b38795ab8f31642c9e9b0f010')
 
