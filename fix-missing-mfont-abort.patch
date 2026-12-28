@@ -1,0 +1,16 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -1603,6 +1603,13 @@
+ 	ptr = rxvt_fallback_mfont_x11 (r);
+ 	rxvt_dbgmsg ((DBG_VERBOSE, DBG_MAIN, " load mfont (%s)\n", ptr));
+ 	xfont = XLoadQueryFont(r->Xdisplay, ptr);
++	if (IS_NULL(xfont))
++	{
++	    /* last resort: "fixed" is built into the X server */
++	    rxvt_msg (DBG_ERROR, DBG_MAIN, msg, ptr);
++	    ptr = "fixed";
++	    xfont = XLoadQueryFont(r->Xdisplay, ptr);
++	}
+ 	if (NOT_NULL(xfont))
+ 	    r->h->rs[Rs_mfont+idx] = ptr;
+ 	else
