@@ -4,8 +4,8 @@
 # Contributor: TingPing <tingping@tingping.se>
 
 pkgname=ditrigon
-pkgver=1.6.0
-pkgrel=3
+pkgver=1.6.1
+pkgrel=1
 pkgdesc='A popular and easy to use graphical IRC (chat) client'
 arch=('x86_64')
 url='https://github.com/bluewww/ditrigon'
@@ -19,7 +19,7 @@ optdepends=('enchant: Spell check'
             'perl: Perl plugin'
             'python-cffi: Python plugin')
 source=("git+https://github.com/bluewww/ditrigon.git#tag=v${pkgver}")
-sha256sums=('23da16b15091922e06eb5dc4db9818c8dcd0ee7626b56a18caf49365195f2e83')
+sha256sums=('56803c621f1820e02f21ce766deb3e4208b00d2acf9ee9122c1c1d7c7720c5d6')
 options=(!debug)
 
 prepare() {
