@@ -1,6 +1,6 @@
 pkgbase = grappa-bin
 	pkgdesc = Always-on IRC bouncer with a REST/WebSocket API and bundled cicchetto web client (official binary)
-	pkgver = 1.7.1
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/vjt/grappa-irc
 	install = grappa.install
@@ -21,14 +21,14 @@ pkgbase = grappa-bin
 	optdepends = perl-image-exiftool: remove metadata from image uploads
 	optdepends = ffmpeg: remove metadata from video uploads
 	optdepends = nginx: HTTPS reverse proxy
-	provides = grappa=1.7.1
+	provides = grappa=1.8.0
 	conflicts = grappa
-	noextract = grappa-bin-v1.7.1-grappa-1.7.1-1-x86_64.pkg.tar.zst
+	noextract = grappa-bin-v1.8.0-grappa-1.8.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = grappa-bin-v1.7.1-grappa-1.7.1-1-x86_64.pkg.tar.zst::https://github.com/vjt/grappa-irc/releases/download/v1.7.1/grappa-1.7.1-1-x86_64.pkg.tar.zst
+	source = grappa-bin-v1.8.0-grappa-1.8.0-1-x86_64.pkg.tar.zst::https://github.com/vjt/grappa-irc/releases/download/v1.8.0/grappa-1.8.0-1-x86_64.pkg.tar.zst
 	source = README.md
-	sha256sums = 39367a8958a63065779664989c5f5b9956d4d6b87af9005a909d7e2661063a57
+	sha256sums = a57731a06e819d5b899671df6eb5b8e05ffb3e4858c51015f7ff8a026fd978ec
 	sha256sums = 1d037e0e576fb87f6b7abe29004060184b874a9e7794dea1e1a32faa2878286c
 
 pkgname = grappa-bin
