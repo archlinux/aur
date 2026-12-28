@@ -1,0 +1,239 @@
+diff --git a/tests/exporters/common/test_tasks_manager.py b/tests/exporters/common/test_tasks_manager.py
+index a2e7f37..6be03ca 100644
+--- a/tests/exporters/common/test_tasks_manager.py
++++ b/tests/exporters/common/test_tasks_manager.py
+@@ -14,11 +14,17 @@
+ # limitations under the License.
+ import importlib
+ import inspect
++import tempfile
+ from typing import Optional, Set
+ from unittest import TestCase
+ 
+ import pytest
+-from transformers import BertConfig, Pix2StructForConditionalGeneration, VisualBertForQuestionAnswering
++from transformers import (
++    BertConfig,
++    Pix2StructForConditionalGeneration,
++    VisualBertConfig,
++    VisualBertForQuestionAnswering,
++)
+ from transformers.testing_utils import slow
+ 
+ from optimum.exporters.onnx.model_configs import BertOnnxConfig
+@@ -172,7 +178,10 @@ class TasksManagerTestCase(TestCase):
+         model = TasksManager.get_model_from_task("image-to-text", "google/pix2struct-base")
+         self.assertTrue(isinstance(model, Pix2StructForConditionalGeneration))
+ 
+-        model = TasksManager.get_model_from_task("question-answering", "uclanlp/visualbert-vqa")
++        # the weights of uclanlp/visualbert-vqa are in a format that torch.load no longer reads safely
++        with tempfile.TemporaryDirectory() as tmpdirname:
++            VisualBertForQuestionAnswering(VisualBertConfig(num_hidden_layers=1)).save_pretrained(tmpdirname)
++            model = TasksManager.get_model_from_task("question-answering", tmpdirname)
+         self.assertTrue(isinstance(model, VisualBertForQuestionAnswering))
+ 
+     def test_library_detection(self):
+diff --git a/tests/fx/optimization/fx_tracer.py b/tests/fx/optimization/fx_tracer.py
+new file mode 100644
+index 0000000..a149dbb
+--- /dev/null
++++ b/tests/fx/optimization/fx_tracer.py
+@@ -0,0 +1,87 @@
++"""Replacement for transformers.utils.fx.symbolic_trace, which transformers 5 removed."""
++
++import operator
++
++import torch
++from torch.fx import GraphModule, Proxy, Tracer
++from torch.fx.node import map_aggregate
++
++
++class ValueProxy(Proxy):
++    """Proxy that also holds the value of its node for the example inputs, to resolve control flow while tracing."""
++
++    def __getattr__(self, name):
++        attribute = getattr(self.value, name)
++        if callable(attribute):
++            return super().__getattr__(name)
++        if isinstance(attribute, (torch.Tensor, torch.Size)):
++            return self.tracer.create_proxy("call_function", getattr, (self, name), {})
++        return attribute
++
++    def __iter__(self):
++        return (self[i] for i in range(len(self.value)))
++
++    def __bool__(self):
++        return bool(self.value)
++
++    def __len__(self):
++        return len(self.value)
++
++    def __index__(self):
++        return operator.index(self.value)
++
++
++class ValueTracer(Tracer):
++    proxy_buffer_attributes = True
++
++    def __init__(self, example_inputs):
++        super().__init__()
++        self.example_inputs = example_inputs
++        self.evaluating = False
++
++    def evaluate(self, kind, target, args, kwargs):
++        if kind == "placeholder":
++            return self.example_inputs[target]
++        if kind == "get_attr":
++            return operator.attrgetter(target)(self.root)
++        if kind == "call_function":
++            return target(*args, **kwargs)
++        if kind == "call_method":
++            return getattr(args[0], target)(*args[1:], **kwargs)
++        return self.root.get_submodule(target)(*args, **kwargs)
++
++    def create_proxy(self, kind, target, args, kwargs, *other_args, **other_kwargs):
++        proxy = super().create_proxy(kind, target, args, kwargs, *other_args, **other_kwargs)
++        args, kwargs = map_aggregate((args, kwargs), lambda x: x.value if isinstance(x, ValueProxy) else x)
++        self.evaluating = True
++        try:
++            proxy.value = self.evaluate(kind, target, args, kwargs)
++        finally:
++            self.evaluating = False
++        return proxy
++
++    def proxy(self, node):
++        return ValueProxy(node, self)
++
++    def getattr(self, attr, attr_val, parameter_proxy_cache):
++        return attr_val if self.evaluating else super().getattr(attr, attr_val, parameter_proxy_cache)
++
++    def call_module(self, m, forward, args, kwargs):
++        return forward(*args, **kwargs) if self.evaluating else super().call_module(m, forward, args, kwargs)
++
++    def create_args_for_root(self, root_fn, is_module, concrete_args=None):
++        def forward(root, *inputs):
++            return root_fn(root, **dict(zip(self.example_inputs, inputs)))
++
++        return forward, [self.root] + [self.create_proxy("placeholder", name, (), {}) for name in self.example_inputs]
++
++
++def symbolic_trace(model, input_names, disable_check=False):
++    image_size = getattr(getattr(model.config, "vision_config", model.config), "image_size", 224)
++    example_inputs = {
++        name: torch.rand(2, 3, image_size, image_size)
++        if name == "pixel_values"
++        else torch.ones(2, 16, dtype=torch.long)
++        for name in input_names
++    }
++    return GraphModule(model, ValueTracer(example_inputs).trace(model))
+diff --git a/tests/fx/optimization/test_transformations.py b/tests/fx/optimization/test_transformations.py
+index 3aaa7fe..9a4a281 100644
+--- a/tests/fx/optimization/test_transformations.py
++++ b/tests/fx/optimization/test_transformations.py
+@@ -16,10 +16,10 @@ import operator
+ import unittest
+ 
+ import torch
++from fx_tracer import symbolic_trace
+ from parameterized import parameterized
+ from transformers import AutoModel, AutoModelForImageClassification, AutoTokenizer, BertModel
+ from transformers.models.bert.modeling_bert import BertSelfAttention
+-from transformers.utils.fx import symbolic_trace
+ 
+ from optimum.fx.optimization import (
+     ChangeTrueDivToMulByInverse,
+@@ -294,7 +294,12 @@ def test_fuse_bias_in_linear():
+ 
+ 
+ def test_change_truediv_to_mul_by_inverse():
+-    _, traced = get_bert_model()
++    # transformers 5 multiplies by the inverse in BERT itself, so there is no division left in it
++    class DivModel(torch.nn.Module):
++        def forward(self, x):
++            return x / 8.0 + x * 2.0
++
++    traced = torch.fx.symbolic_trace(DivModel())
+ 
+     orig_num_truediv = sum((1 if node.target == operator.truediv else 0 for node in traced.graph.nodes))
+     orig_num_mul = sum((1 if node.target == operator.mul else 0 for node in traced.graph.nodes))
+diff --git a/tests/pipelines/test_pipelines.py b/tests/pipelines/test_pipelines.py
+index b006096..3a8fd71 100644
+--- a/tests/pipelines/test_pipelines.py
++++ b/tests/pipelines/test_pipelines.py
+@@ -74,6 +74,10 @@ class ORTPipelineTest(unittest.TestCase):
+             self.assertIn("score", result[0])
+             self.assertIn("word", result[0])
+ 
++    @pytest.mark.skipif(
++        is_transformers_version(">=", "5"),
++        reason="requires transformers < v5 since this pipeline was removed",
++    )
+     def test_question_answering_pipeline(self):
+         """Test question answering ORT pipeline"""
+         pipe = optimum_pipeline(task="question-answering", accelerator="ort")
+@@ -113,7 +117,8 @@ class ORTPipelineTest(unittest.TestCase):
+ 
+     def test_text_generation_pipeline(self):
+         """Test text generation ORT pipeline"""
+-        pipe = optimum_pipeline(task="text-generation", accelerator="ort")
++        # the default model has 3B parameters since transformers v5
++        pipe = optimum_pipeline(task="text-generation", model="openai-community/gpt2", accelerator="ort")
+         self.assertIsInstance(pipe, Pipeline)
+         text = "The future of AI is"
+         result = pipe(text, **GENERATE_KWARGS)
+@@ -123,6 +128,10 @@ class ORTPipelineTest(unittest.TestCase):
+         self.assertIn("generated_text", result[0])
+         self.assertTrue(result[0]["generated_text"].startswith(text))
+ 
++    @pytest.mark.skipif(
++        is_transformers_version(">=", "5"),
++        reason="requires transformers < v5 since this pipeline was removed",
++    )
+     def test_summarization_pipeline(self):
+         """Test summarization ORT pipeline"""
+         pipe = optimum_pipeline(task="summarization", accelerator="ort")
+@@ -134,6 +143,10 @@ class ORTPipelineTest(unittest.TestCase):
+         self.assertGreater(len(result), 0)
+         self.assertIn("summary_text", result[0])
+ 
++    @pytest.mark.skipif(
++        is_transformers_version(">=", "5"),
++        reason="requires transformers < v5 since this pipeline was removed",
++    )
+     def test_translation_pipeline(self):
+         """Test translation ORT pipeline"""
+         pipe = optimum_pipeline(task="translation_en_to_de", accelerator="ort")
+@@ -145,6 +158,10 @@ class ORTPipelineTest(unittest.TestCase):
+         self.assertGreater(len(result), 0)
+         self.assertIn("translation_text", result[0])
+ 
++    @pytest.mark.skipif(
++        is_transformers_version(">=", "5"),
++        reason="requires transformers < v5 since this pipeline was removed",
++    )
+     def test_text2text_generation_pipeline(self):
+         """Test text2text generation ORT pipeline"""
+         pipe = optimum_pipeline(task="text2text-generation", accelerator="ort")
+@@ -183,7 +200,10 @@ class ORTPipelineTest(unittest.TestCase):
+ 
+     def test_image_segmentation_pipeline(self):
+         """Test image segmentation ORT pipeline"""
+-        pipe = optimum_pipeline(task="image-segmentation", accelerator="ort")
++        # the default model needs timm
++        pipe = optimum_pipeline(
++            task="image-segmentation", model="nvidia/segformer-b0-finetuned-ade-512-512", accelerator="ort"
++        )
+         self.assertIsInstance(pipe, Pipeline)
+         image = self._create_dummy_image()
+         result = pipe(image)
+@@ -209,6 +229,10 @@ class ORTPipelineTest(unittest.TestCase):
+         self.assertGreater(len(result), 0)
+         self.assertIn("generated_text", result[0])
+ 
++    @pytest.mark.skipif(
++        is_transformers_version(">=", "5"),
++        reason="requires transformers < v5 since this pipeline was removed",
++    )
+     def test_image_to_image_pipeline(self):
+         """Test image to image ORT pipeline"""
+         pipe = optimum_pipeline(task="image-to-image", accelerator="ort")

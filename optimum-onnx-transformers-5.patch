@@ -1,0 +1,181 @@
+diff --git a/optimum/exporters/onnx/model_patcher.py b/optimum/exporters/onnx/model_patcher.py
+index b21aa92..df10880 100644
+--- a/optimum/exporters/onnx/model_patcher.py
++++ b/optimum/exporters/onnx/model_patcher.py
+@@ -191,6 +191,19 @@ def override_arguments(args, kwargs, forward_signature, model_kwargs: dict[str,
+     return args, kwargs
+ 
+ 
++def get_forward_signature(forward):
++    """Returns the signature of a forward method, in which `cache` keeps the name it had before transformers v5.27: `past_key_values`."""
++    signature = inspect.signature(forward)
++    if "cache" not in signature.parameters or "past_key_values" in signature.parameters:
++        return signature
++    return signature.replace(
++        parameters=[
++            param.replace(name="past_key_values") if name == "cache" else param
++            for name, param in signature.parameters.items()
++        ]
++    )
++
++
+ def preprocess_encoder_outputs(encoder_outputs):
+     if is_transformers_version(">=", "4.54") and isinstance(encoder_outputs, (list, tuple)):
+         encoder_outputs = BaseModelOutput(*encoder_outputs)
+@@ -404,18 +417,25 @@ else:
+ # Custom vectorized implementation of sdpa_mask without using vmap
+ def sdpa_mask_without_vmap(
+     batch_size: int,
+-    cache_position: torch.Tensor,
+-    kv_length: int,
++    cache_position: torch.Tensor | None = None,
++    kv_length: int | None = None,
+     kv_offset: int = 0,
+     mask_function: Callable | None = None,
+     attention_mask: torch.Tensor | None = None,
+     local_size: int | None = None,
+     allow_is_causal_skip: bool = True,
++    q_length: int | None = None,
++    q_offset: int = 0,
++    device: torch.device | None = None,
+     **kwargs,
+ ) -> torch.Tensor | None:
+     if mask_function is None:
+         mask_function = causal_mask_function
+ 
++    # transformers>=5 passes the length and offset of the queries instead of their positions
++    if cache_position is None:
++        cache_position = torch.arange(q_length, dtype=torch.long, device=device) + q_offset
++
+     q_length = cache_position.shape[0]
+     # Potentially pad the 2D mask, and slice it correctly
+     if _prepare_padding_mask_slice:
+@@ -519,7 +539,7 @@ def onnx_compatible_movedim(self: torch.Tensor, dim1, dim2) -> torch.Tensor:
+ 
+ 
+ def patched_dynamic_layer_update(
+-    self, key_states: torch.Tensor, value_states: torch.Tensor, cache_kwargs: dict[str, Any] | None = None
++    self, key_states: torch.Tensor, value_states: torch.Tensor, *args, **kwargs
+ ) -> tuple[torch.Tensor, torch.Tensor]:
+     if self.keys is None:
+         self.keys = key_states
+@@ -594,7 +614,7 @@ class ModelPatcher:
+ 
+         @functools.wraps(self.orig_forward)
+         def patched_forward(*args, **kwargs):
+-            signature = inspect.signature(self.orig_forward)
++            signature = get_forward_signature(self.orig_forward)
+             args, kwargs = override_arguments(args, kwargs, signature, model_kwargs=self.model_kwargs)
+ 
+             # Transformers doesn't always respect the config.use_cache attribute
+@@ -624,8 +644,14 @@ class ModelPatcher:
+                 elif kwargs.get("encoder_outputs") is not None:
+                     kwargs["encoder_outputs"] = preprocess_encoder_outputs(kwargs["encoder_outputs"])
+ 
++            if "past_key_values" in kwargs and "cache" in inspect.signature(self.orig_forward).parameters:
++                kwargs["cache"] = kwargs.pop("past_key_values")
++
+             outputs = self.orig_forward(*args, **kwargs)
+ 
++            if isinstance(outputs, dict) and "cache" in outputs:
++                outputs = {"past_key_values" if name == "cache" else name: value for name, value in outputs.items()}
++
+             # This code block handles different cases of the filtered_outputs input to align it with the expected
+             # format of outputs. It is common for the output type of a model to vary, such as tensor, list,
+             # tuple, etc. For Transformers models, the output is encapsulated in a ModelOutput object that
+@@ -664,6 +690,7 @@ class ModelPatcher:
+ 
+             return filtered_outputs
+ 
++        patched_forward.__signature__ = get_forward_signature(self.orig_forward)
+         self.patched_forward = patched_forward
+ 
+     def patch_ops(self):
+diff --git a/optimum/onnxruntime/modeling_decoder.py b/optimum/onnxruntime/modeling_decoder.py
+index 2735193..d0e2fff 100644
+--- a/optimum/onnxruntime/modeling_decoder.py
++++ b/optimum/onnxruntime/modeling_decoder.py
+@@ -294,6 +294,10 @@ class ORTModelForCausalLM(ORTModel, GenerationMixin):
+ 
+         out_seq_len = past_seq_len + in_seq_len
+ 
++        # generate() drops the attention masks that are full of ones since transformers v5.27
++        if attention_mask is None and "attention_mask" in self.input_names:
++            attention_mask = torch.ones((batch_size, out_seq_len), dtype=torch.long, device=self.device)
++
+         # Prepare position_ids
+         if position_ids is None and "position_ids" in self.input_names:
+             if self.config.model_type == "opt":
+@@ -429,11 +433,18 @@ class ORTModelForCausalLM(ORTModel, GenerationMixin):
+ 
+         return CausalLMOutputWithPast(logits=logits, past_key_values=past_key_values)
+ 
++    def is_remote_code(self) -> bool:
++        return False
++
+     def prepare_inputs_for_generation(self, *args, **kwargs):
+         if is_transformers_version("<", "4.46.0"):
+             return self._prepare_inputs_for_generation_legacy(*args, **kwargs)
+-        else:
+-            return super().prepare_inputs_for_generation(*args, **kwargs)
++
++        model_inputs = super().prepare_inputs_for_generation(*args, **kwargs)
++        # past_key_values is named cache since transformers v5.27
++        if "cache" in model_inputs:
++            model_inputs["past_key_values"] = model_inputs.pop("cache")
++        return model_inputs
+ 
+     # Adapted from transformers.models.gpt_bigcode.modeling_gpt_bigcode.GPTBigCodeForCausalLM.prepare_inputs_for_generation
+     def _prepare_inputs_for_generation_legacy(
+diff --git a/optimum/onnxruntime/pipelines.py b/optimum/onnxruntime/pipelines.py
+index b959e2c..5373ced 100644
+--- a/optimum/onnxruntime/pipelines.py
++++ b/optimum/onnxruntime/pipelines.py
+@@ -119,7 +119,9 @@ def ort_infer_framework_load_model(
+     if isinstance(model, str):
+         model_kwargs.pop("framework", None)
+         model_kwargs.pop("torch_dtype", None)  # not supported for ORTModel
++        model_kwargs.pop("dtype", None)  # not supported for ORTModel
+         model_kwargs.pop("_commit_hash", None)  # not supported for ORTModel
++        model_kwargs.pop("code_revision", None)  # not supported for ORTModel
+         model_kwargs.pop("model_classes", None)
+         ort_model_class = get_ort_model_class(task, config, model, **model_kwargs)
+         ort_model = ort_model_class.from_pretrained(model, **model_kwargs)
+@@ -134,6 +136,11 @@ def ort_infer_framework_load_model(
+     return "pt", ort_model
+ 
+ 
++# transformers>=5 replaced infer_framework_load_model with load_model, which only returns the model
++def ort_load_model(model, **kwargs):
++    return ort_infer_framework_load_model(model, **kwargs)[1]
++
++
+ @contextlib.contextmanager
+ def patch_pipelines_to_load_ort_model():
+     if hasattr(transformers.pipelines, "infer_framework_load_model"):
+@@ -145,10 +152,13 @@ def patch_pipelines_to_load_ort_model():
+         finally:
+             transformers.pipelines.infer_framework_load_model = original_infer_framework_load_model
+     else:
++        original_load_model = transformers.pipelines.load_model
++
++        transformers.pipelines.load_model = ort_load_model
+         try:
+             yield
+         finally:
+-            pass
++            transformers.pipelines.load_model = original_load_model
+ 
+ 
+ # The docstring is simply a copy of transformers.pipelines.pipeline's doc with minor modifications
+@@ -340,6 +350,10 @@ def pipeline(  # noqa: D417
+             " as ONNX Runtime is the only supported backend. Please remove the `accelerator` argument."
+         )
+ 
++    # not supported for ORTModel, and transformers>=5 passes the unknown ones to the pipeline
++    for unsupported_kwarg in ("framework", "device_map", "torch_dtype"):
++        kwargs.pop(unsupported_kwarg, None)
++
+     version_dependent_kwargs = {}
+     if is_transformers_version(">=", "4.46.0"):
+         # processor argument was added in transformers v4.46.0
