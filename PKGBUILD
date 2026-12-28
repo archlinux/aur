@@ -9,7 +9,6 @@ url='https://github.com/dr460nf1r3/qhostty'
 license=(MIT)
 depends=(fontconfig
   freetype2
-  gcc-libs
   glibc
   harfbuzz
   kcolorscheme
@@ -20,8 +19,10 @@ depends=(fontconfig
   kparts
   kwindowsystem
   'layer-shell-qt>=6.6'
+  libgcc
   libglvnd
   libpng
+  libstdc++
   libxcb
   libxkbcommon
   libxkbcommon-x11
