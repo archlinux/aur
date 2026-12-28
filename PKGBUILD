@@ -2,7 +2,7 @@
 
 pkgname=xdg-desktop-portal-generic
 pkgver=4.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Generic XDG desktop portal backend for Wayland compositors (experimental, see .install notes)'
 arch=('x86_64')
 url='https://github.com/lamco-admin/xdg-desktop-portal-generic'
@@ -10,13 +10,31 @@ license=('MIT' 'Apache-2.0')
 depends=('xdg-desktop-portal' 'pipewire' 'libxkbcommon' 'wayland')
 makedepends=('cargo' 'clang' 'pkgconf')
 # libspa-sys builds a C shim; GCC LTO objects in it can't be resolved by the
-# lld link upstream uses (undefined spa_buffer_find_meta_data_libspa_rs).
+# linker rustc uses (undefined spa_buffer_find_meta_data_libspa_rs).
+# options=('!lto') stops makepkg from adding LTOFLAGS, but it does not remove
+# -flto if the builder already has it in CFLAGS, CXXFLAGS or LDFLAGS.
 options=('!lto')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         '0001-fix-input-capture-for-deskflow-on-wayland.patch')
 sha256sums=('8678900fef35ea04ca00f49fcb39b33182b89e623804aff424afd9f5673a2003'
             '8c6391f10aeaa444dd089062a61ae8132d0166156aced5eec947ac442f29db86')
+
+_strip_lto() {
+  # Drop -flto / -flto=... so the libspa-sys C shim is ordinary object code.
+  local _var _tok _out
+  for _var in CFLAGS CXXFLAGS LDFLAGS; do
+    _out=
+    for _tok in ${!_var}; do
+      case $_tok in
+        -flto|-flto=*) ;;
+        *) _out="${_out:+$_out }$_tok" ;;
+      esac
+    done
+    printf -v "$_var" '%s' "$_out"
+  done
+  export CFLAGS CXXFLAGS LDFLAGS
+}
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -26,6 +44,7 @@ prepare() {
 }
 
 build() {
+  _strip_lto
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
@@ -33,6 +52,7 @@ build() {
 }
 
 check() {
+  _strip_lto
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo test --release --frozen -- --test-threads=1
