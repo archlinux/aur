@@ -2,7 +2,7 @@
 _base=scikit-fem
 pkgname=python-${_base}
 pkgdesc="Simple finite element assemblers"
-pkgver=12.0.2
+pkgver=13.0.0
 pkgrel=1
 arch=(x86_64)
 url="https://github.com/kinnala/${_base}"
@@ -11,7 +11,7 @@ depends=(python-scipy)
 makedepends=(python-build python-installer python-flit-core)
 checkdepends=(python-pytest python-matplotlib python-meshio python-jax python-shapely)
 source=(https://pypi.org/packages/source/${_base::1}/${_base//-/_}/${_base//-/_}-${pkgver}.tar.gz)
-sha512sums=('58e85c67df6737160a82586158df83611dbae3f22b946eafdb798953f7888d28d190985a8fcd382cd9b24d86e353156ecadcaacdf86902182399cdf90ab1b00c')
+sha512sums=('f94af767063ba5627fb49a8aba8389df3cdf29cbbe11658b930ffae8a07645999678a033f9cc422c07189d65b30a6f67cc90ee3a3d6142367b0bbeb53b28bf35')
 
 build() {
   cd ${_base}-${pkgver}
