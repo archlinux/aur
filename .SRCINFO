@@ -1,6 +1,6 @@
 pkgbase = infr-bin
 	pkgdesc = Pure-Rust LLM inference engine with an OpenAI-compatible server (binary release)
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://www.kryptic.sh/projects/infr/
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = infr-bin
 	depends = gcc-libs
 	depends = vulkan-icd-loader
 	optdepends = vulkan-driver: a Vulkan driver for your GPU (mesa, nvidia-utils, ...)
-	provides = infr=0.11.1
+	provides = infr=0.12.0
 	conflicts = infr
-	source_x86_64 = infr-v0.11.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v0.11.1/infr-v0.11.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 21f2d92a3f24effb207ba7a777218e9bdd07754855807f520ac66d647d4821d7
-	source_aarch64 = infr-v0.11.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v0.11.1/infr-v0.11.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ef24858d1e7cb6877121600feca6c76b7430edcadec202f856aec8e303f16f12
+	source_x86_64 = infr-v0.12.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v0.12.0/infr-v0.12.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e2d480344274caca872f0773959e1dea013046f2b3261666a1e1f6c4bdf14e92
+	source_aarch64 = infr-v0.12.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v0.12.0/infr-v0.12.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0a128a803a63414e7dfdbcb3d326b5dae0cbb73d043cf5472e63ac6f5ef2d140
 
 pkgname = infr-bin
