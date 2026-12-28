@@ -1,7 +1,7 @@
 pkgbase = lib32-qt4
 	pkgdesc = A cross-platform application and UI framework (32-bit)
 	pkgver = 4.8.7
-	pkgrel = 16
+	pkgrel = 17
 	url = http://www.qt.io
 	arch = x86_64
 	license = GPL3
@@ -28,13 +28,11 @@ pkgbase = lib32-qt4
 	depends = lib32-libxi
 	depends = lib32-libxrandr
 	depends = lib32-libxv
-	depends = lib32-openssl
 	depends = lib32-sqlite
 	optdepends = lib32-icu: Unicode support
 	optdepends = lib32-libxcursor: Xcursor support
 	optdepends = lib32-libxfixes: Xfixes support
 	optdepends = lib32-libxinerama: Xinerama support
-	optdepends = lib32-sni-qt: StatusNotifierItem (AppIndicators) support
 	conflicts = lib32-qt
 	replaces = lib32-qt<=4.8.4
 	options = staticlibs

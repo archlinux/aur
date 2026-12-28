@@ -8,20 +8,19 @@
 
 pkgname=lib32-qt4
 pkgver=4.8.7
-pkgrel=16
+pkgrel=17
 pkgdesc='A cross-platform application and UI framework (32-bit)'
 arch=('x86_64')
 url='http://www.qt.io'
 license=('GPL3' 'LGPL' 'FDL' 'custom')
 depends=("${pkgname#lib32-}" 'lib32-alsa-lib' 'lib32-dbus' 'lib32-fontconfig' 'lib32-glib2'
          'lib32-libgl' 'lib32-libmng' 'lib32-libpng' 'lib32-libsm' 'lib32-libtiff'
-         'lib32-libxi' 'lib32-libxrandr' 'lib32-libxv' 'lib32-openssl' 'lib32-sqlite')
+         'lib32-libxi' 'lib32-libxrandr' 'lib32-libxv' 'lib32-sqlite')
 makedepends=('cups' 'gcc-multilib'  'lib32-gtk2' 'lib32-icu' 'lib32-libcups' 'lib32-libxfixes' 'lib32-mesa')
 optdepends=('lib32-icu: Unicode support'
             'lib32-libxcursor: Xcursor support'
             'lib32-libxfixes: Xfixes support'
-            'lib32-libxinerama: Xinerama support'
-            'lib32-sni-qt: StatusNotifierItem (AppIndicators) support')
+            'lib32-libxinerama: Xinerama support')
 options=('staticlibs') # libQtUiTools builds as static only FS#36606
 conflicts=('lib32-qt')
 replaces=('lib32-qt<=4.8.4')
@@ -129,8 +128,16 @@ prepare() {
   # Fix error: undefined reference to 'cti_vm_throw' (https://bugs.gentoo.org/581022)
   patch -p1 -i "$srcdir"/fix-cti_vm_throw.patch
 
+  ###TODO: 'lib32-openssl' -openssl-linked
+  # Fix build with OpenSSL 4
+  #sed -i \
+  #    -e 's/serialNumber->length/q_ASN1_STRING_length(serialNumber)/g' \
+  #    -e 's/serialNumber->data\[a\]/q_ASN1_STRING_data(serialNumber)[a]/g' \
+  #    src/network/ssl/qsslcertificate.cpp
+
   echo "QMAKE_CXXFLAGS += -std=gnu++98" >> src/3rdparty/javascriptcore/JavaScriptCore/JavaScriptCore.pri
   echo "QMAKE_CXXFLAGS += -std=gnu++98" >> src/plugins/accessible/qaccessiblebase.pri
+  echo 'QMAKE_CXXFLAGS += -std=gnu++98' >> mkspecs/common/gcc-base.conf
 }
 
 build() {
@@ -155,7 +162,7 @@ build() {
     -no-phonon-backend \
     -no-webkit \
     -graphicssystem raster \
-    -openssl-linked \
+    -no-openssl \
     -nomake demos \
     -nomake examples \
     -nomake docs \
