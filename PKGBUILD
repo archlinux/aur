@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=appofholding-bin
-pkgver=0.13.8
+pkgver=0.13.9
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/appofholding'
@@ -14,9 +14,9 @@ optdepends=('zsync: delta updates for AppImages that publish .zsync files' 'libn
 provides=("appofholding=$pkgver")
 conflicts=('appofholding' 'oysterav<0.5.0' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('appofholding-0.13.8-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/appofholding/releases/download/v0.13.8/appofholding-0.13.8-1-x86_64.pkg.tar.zst')
+source=('appofholding-0.13.9-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/appofholding/releases/download/v0.13.9/appofholding-0.13.9-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('4407908280af30ab6e70c74428ba841aed033a6a1564610a4a265170a56a448a')
+sha256sums=('7c360648d5cba67a822bccd7c7269985873249b838c04f5ddedd59a5e3295ba4')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
