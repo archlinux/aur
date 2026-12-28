@@ -3,12 +3,12 @@
 _pkgname=yakuake
 pkgname=yakuake-wayland-fixes
 pkgver=25.12.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Drop-down terminal for KDE with Wayland fixes (toggle, KeepAbove, hardening)'
 arch=(x86_64)
 url='https://apps.kde.org/yakuake/'
 license=(GPL-2.0-or-later)
-depends=(gcc-libs glibc karchive kcolorscheme kconfig kconfigwidgets kcoreaddons
+depends=(glibc libstdc++ karchive kcolorscheme kconfig kconfigwidgets kcoreaddons
          kcrash kdbusaddons kglobalaccel ki18n kiconthemes kio knewstuff
          knotifications knotifyconfig konsole kparts kstatusnotifieritem kwayland
          kwidgetsaddons kwindowsystem kxmlgui qt6-base)

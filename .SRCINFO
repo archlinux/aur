@@ -1,13 +1,13 @@
 pkgbase = yakuake-wayland-fixes
 	pkgdesc = Drop-down terminal for KDE with Wayland fixes (toggle, KeepAbove, hardening)
 	pkgver = 25.12.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://apps.kde.org/yakuake/
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = extra-cmake-modules
-	depends = gcc-libs
 	depends = glibc
+	depends = libstdc++
 	depends = karchive
 	depends = kcolorscheme
 	depends = kconfig
