@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agentrq-bin
-pkgver=0.33.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="Human-in-the-loop realtime task manager for AI agents"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agentrq_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agentrq_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('bf79b906a3b3832a376467d12545440ec23f820d8ec324114daed61d762faf39')
-sha256sums_aarch64=('7781090ecb8c45544fa86f4caabd50e3c11dd8a98e07d242ff444df99e4a02d3')
+sha256sums_x86_64=('6cc4e8371d4017899fd1d9031ac75dee106dab5e053bb077f23a13a4c3941034')
+sha256sums_aarch64=('2c5be425dfbfb7aa611b370213c3d9edc678be5878491a330b7f400e30cc2da2')
 
 package() {
   local _dir
