@@ -2,7 +2,7 @@
 # Contributor: carlos.quin
 
 pkgname=quiet-md-bin
-pkgver=0.2.17
+pkgver=0.2.19
 pkgrel=1
 pkgdesc='Quiet: local-first notes editor and command-line client (official binaries)'
 arch=('x86_64')
