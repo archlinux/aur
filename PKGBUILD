@@ -3,7 +3,7 @@
 _pkgname=nyxt
 pkgname="${_pkgname}-cef"
 pkgver=5.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc="The hacker's web browser, built on Common Lisp and CEF (default renderer)"
 arch=('x86_64')
 url="https://nyxt-browser.com"
@@ -11,6 +11,9 @@ license=('BSD-3-Clause')
 
 # Disable automatic stripping globally to protect the Lisp heap.
 # We manually strip the CEF shared libraries at the end of package().
+# Note: the dumped `nyxt` SBCL image retains build-time source pathnames
+# in its source-location table. This is cosmetic and safe at runtime
+# (verified working with $srcdir removed).
 options=('!strip')
 
 install=nyxt.install
@@ -56,33 +59,12 @@ sha256sums=('4a14216dd0ad5896dd59b62236caf33b8a6e3550935efa314ac9817bb39db518'
 prepare() {
   cd "${_pkgname}-${pkgver}"
 
-  export XDG_CACHE_HOME="${srcdir}/cache"
-  export ASDF_OUTPUT_TRANSLATIONS="${srcdir}/asdf-cache:${srcdir}/asdf-cache:"
-
   ocicl -c never install
 
   local _core
   _core=$(ls ocicl/cl-cef-*/source/lisp/core.lisp)
   local _lib
   _lib=$(ls ocicl/cl-cef-*/source/lisp/library.lisp)
-
-  # ------------------------------------------------------------------
-  # PATCH 0: rewrite absolute ocicl source pathnames to the installed
-  # system path, so the dumped core does not bake in the build dir.
-  #
-  # The cl-clipboard (and any other ocicl) ASDF systems record their
-  # source directory as an absolute pathname at load time; that pathname
-  # is what the 77 "common-lisp"/ocicl strings in the binary are.
-  # Same mechanism as PATCH 2, but for the ocicl dependency tree, which
-  # lives outside Nyxt's source/ and is not touched by those seds.
-  # ------------------------------------------------------------------
-  local _ocicl_dir
-  _ocicl_dir=$(ls -d ocicl/cl-clipboard-* 2>/dev/null | head -1)
-  sed -i "s|${srcdir}/${_pkgname}-${pkgver}/ocicl/cl-clipboard-[^/]*|/usr/share/${_pkgname}|g" \
-    "$_ocicl_dir/cl-clipboard.asd" 2>/dev/null || true
-
-  find ocicl -type f \( -name '*.asd' -o -name '*.lisp' \) \
-    -exec sed -i "s|${srcdir}/${_pkgname}-${pkgver}/ocicl|/usr/share/${_pkgname}|g" {} +
 
   # ------------------------------------------------------------------
   # PATCH 1: bake the build-time CEF switches into command-line-argv.
@@ -160,7 +142,7 @@ prepare() {
 
   # CEF hardcodes -Werror and -D_FORTIFY_SOURCE=2; Arch injects =3.
   # Strip both across the whole tree to avoid the GCC redefinition error.
-  find . -type f \( -name CMakeLists.txt -o -name '*.cmake' \) \
+  find . -type f \( -name 'CMakeLists.txt' -o -name '*.cmake' \) \
     -exec sed -i -e 's/-Werror//g' -e 's/-D_FORTIFY_SOURCE=[0-9]//g' {} +
 }
 
@@ -228,10 +210,17 @@ package() {
   install -m 644 ${_pkgname}.asd "${pkgdir}/usr/share/${_pkgname}/"
   cp -r source libraries "${pkgdir}/usr/share/${_pkgname}/"
 
-  # Install cl-clipboard's native library from the CEF build dir, not from a
-  # find over the whole srcdir (which can pick a copy carrying build-tree paths).
-  find "${_cef_build}" -maxdepth 1 -type f -name 'libcl-clipboard.so' \
-    -exec install -m 755 {} "${pkgdir}/usr/lib/${_pkgname}/" \;
+  # Install cl-clipboard's native library beside the executable so
+  # locate-library's executable-library-pathname fallback finds it at
+  # runtime (the nyxt.sh wrapper execs /usr/lib/nyxt/nyxt, so argv[0]
+  # resolves to /usr/lib/nyxt/).
+  local _clipboard_so
+  _clipboard_so=$(find "${srcdir}" -type f -name 'libcl-clipboard.so' | head -n1)
+  if [ -n "${_clipboard_so}" ]; then
+    install -m 755 "${_clipboard_so}" "${pkgdir}/usr/lib/${_pkgname}/"
+  else
+    error "libcl-clipboard.so not found in build tree"
+  fi
 
   # Remove $srcdir RPATH/RUNPATH embedded by CMake in the CEF binaries.
   # The wrapper sets LD_LIBRARY_PATH=/usr/lib/nyxt, so the libraries
