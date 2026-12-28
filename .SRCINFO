@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-trs
 	pkgdesc = Chicahuaxtla Triqui language pack for Firefox Nightly
-	pkgver = 164.0a1.20261227.083849
+	pkgver = 164.0a1.20261228.092813
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-trs
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-trs-164.0a1.20261227.083849.xpi
-	source = firefox-nightly-i18n-trs-164.0a1.20261227.083849.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.trs.langpack.xpi
-	sha256sums = 1702364c0bfeb8d4144f7ceadac61be777c95cc420214eaad02c15a220bc42cf
+	noextract = firefox-nightly-i18n-trs-164.0a1.20261228.092813.xpi
+	source = firefox-nightly-i18n-trs-164.0a1.20261228.092813.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.trs.langpack.xpi
+	sha256sums = 76ea2d9e89773e126b3165ce9dc073b153e0482913ccbd11b4ef44376f1ce5b6
 
 pkgname = firefox-nightly-i18n-trs
