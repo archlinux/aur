@@ -3,7 +3,7 @@ _variant=-ce
 _suffix=-bin # The aur/jdk-graalvm-ce-bin does not provide jdk-graalvm-ce, and it is the only packaged graalvm jdk on aur.
 pkgname=spotube
 pkgver=6.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Open source music client! Available for both desktop & mobile!"
 arch=("x86_64" "aarch64")
 url="https://spotube.org/"
@@ -33,7 +33,7 @@ prepare() {
 
 build() {
     # Or they'll download another graalvm jdk
-    export GRAALVM_HOME="/usr/lib/jvm/java-$_java-graalvm$_suffix"
+    export GRAALVM_HOME="/usr/lib/jvm/java-$_java-graalvm$_variant"
     export JAVA_HOME="$GRAALVM_HOME"
     export PATH="$JAVA_HOME/bin:$PATH"
     # Uniffi depends on the non-stripped binary to generate

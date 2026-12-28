@@ -1,7 +1,7 @@
 pkgbase = spotube
 	pkgdesc = Open source music client! Available for both desktop & mobile!
 	pkgver = 6.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://spotube.org/
 	arch = x86_64
 	arch = aarch64
