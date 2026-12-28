@@ -1,15 +1,15 @@
 pkgbase = whelk
 	pkgdesc = The Whelk desktop for Hyprland: shell, wallpapers and the tools they use
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/whelk-desktop/whelk-pkgs
 	arch = any
 	license = MIT
 	depends = whelk-shell
 	depends = whelk-backgrounds
+	depends = omasnap
 	depends = grim
 	depends = slurp
-	depends = satty
 	depends = hyprpicker
 	depends = gpu-screen-recorder
 	depends = ffmpeg

@@ -4,7 +4,7 @@
 
 pkgname='whelk'
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='The Whelk desktop for Hyprland: shell, wallpapers and the tools they use'
 arch=('any')
 url='https://github.com/whelk-desktop/whelk-pkgs'
@@ -13,7 +13,7 @@ depends=(
   'whelk-shell'
   'whelk-backgrounds'
   # screenshots, recording, text and QR capture, color picker
-  'grim' 'slurp' 'satty' 'hyprpicker' 'gpu-screen-recorder' 'ffmpeg' 'tesseract-data-eng' 'zbar'
+  'omasnap' 'grim' 'slurp' 'hyprpicker' 'gpu-screen-recorder' 'ffmpeg' 'tesseract-data-eng' 'zbar'
   'wl-clipboard'
   # sound, brightness, night light, Bluetooth, battery
   'libpulse' 'brightnessctl' 'hyprsunset' 'bluez' 'bluez-utils' 'upower' 'power-profiles-daemon'
