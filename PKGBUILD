@@ -14,7 +14,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.sysusers"
         "$pkgname-datadir.patch")
 sha256sums=('283b18dab974944a799995eec9a633ae56dc5ad92cfb532ac6830da3e039ffd8'
-            '4a56c57e74eeeb18b900871a9575bbbbfb94ca4a04cc214965eae58f9fb35df7'
+            'f51d2e9fc654f110ebd8e59005dabb0b2f045842957345c437b8a1346d5bb7dd'
             '08c9a00c3b89a18de3c11fbd7fb74d1f1cc2a50bc204a6f9c402ae96444c0b1a'
             'b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f')
 
