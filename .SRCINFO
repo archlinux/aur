@@ -1,0 +1,17 @@
+pkgbase = iroh-c-ffi
+	pkgdesc = C library and header for iroh, p2p QUIC connections dialed by public key
+	pkgver = 0.101.0.r10.g83d2f9d
+	pkgrel = 1
+	url = https://github.com/n0-computer/iroh-c-ffi
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc_s.so
+	provides = libiroh_c_ffi.so
+	options = !lto
+	source = iroh-c-ffi-0.101.0.r10.g83d2f9d.tar.gz::https://github.com/n0-computer/iroh-c-ffi/archive/83d2f9da4fd23821c7d324d63513bdb1cfc0ac2b.tar.gz
+	b2sums = 5e12cb7ff3db6fb7ab809b490c49caf5815b1db93c2e4cdced2ae676e7c3e56e80a370e6fc2dba650045b86595328819536526fbe881390164ca0d4edd598e13
+
+pkgname = iroh-c-ffi
