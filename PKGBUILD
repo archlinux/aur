@@ -1,6 +1,6 @@
 # Maintainer: James H <james@jamesmcmahon.co.uk>
 pkgname=linear-electron-appimage
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Unofficial Linear desktop app (linear-electron-appimage)'
 arch=('x86_64' 'aarch64')
@@ -10,13 +10,13 @@ provides=("linear-electron=$pkgver")
 conflicts=(linear-electron linear-electron-git linear-electron-bin )
 options=('!strip' '!debug')
 depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'libxrandr' 'libxkbcommon' 'libdrm' 'mesa' 'libnotify' 'xdg-utils' 'fuse3')
-source_x86_64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.2/linear-electron-x86_64-v0.2.2.AppImage)
-sha256sums_x86_64=(ca4eab85fcc7e432624b5fb9998c0cc2df020ed177069d0182e0b7b6628c6541)
-source_aarch64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.2/linear-electron-aarch64-v0.2.2.AppImage)
-sha256sums_aarch64=(3d853bc960a66240eab5b53ec6f2705636e904a33893dbc91bf7f62e3205f9aa)
-source=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.2/linear-electron-0.2.2.tar.gz)
-sha256sums=(e909bb20de314247e9faef402c29fe13fd6e8cfeebfe23424e0cabd3e00431ff)
-noextract=('linear-electron-x86_64-v0.2.2.AppImage' 'linear-electron-aarch64-v0.2.2.AppImage')
+source_x86_64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.3/linear-electron-x86_64-v0.2.3.AppImage)
+sha256sums_x86_64=(d63b08b3f3a7ec5f068f2da0bbe5c264bdb0ed41fb019ccf6251d1d34c739c88)
+source_aarch64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.3/linear-electron-aarch64-v0.2.3.AppImage)
+sha256sums_aarch64=(058b7c2dd713104875e020b29e4b71c66c245dad6be8f970c087d985d2b89719)
+source=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.3/linear-electron-0.2.3.tar.gz)
+sha256sums=(59521a37cc729b64abe5979e89e29e3fd384e80d7491a2519346aadcb893c7c9)
+noextract=('linear-electron-x86_64-v0.2.3.AppImage' 'linear-electron-aarch64-v0.2.3.AppImage')
 
 package() {
   install -Dm755 "linear-electron-$CARCH-v$pkgver.AppImage" "$pkgdir/opt/linear-electron/linear-electron.AppImage"
