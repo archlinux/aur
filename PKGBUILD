@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=tssh-bin
-pkgver=0.1.29
+pkgver=0.1.30
 pkgrel=1
 pkgdesc="An ssh client designed as a drop-in replacement for the openssh client. It aims to provide complete compatibility with openssh, mirroring all its features, while also offering additional useful features not found in the openssh client."
 arch=(
@@ -23,9 +23,9 @@ options=(
 	'!debug'
 )
 sha256sums=('fd6a46d903e2a0a2ca996372c4cd844110a4ca435ecdd339324655ee0aafc67e')
-sha256sums_aarch64=('a9e2b3586cd7bbcce745be5bdfbe52d50a14cdc763aa7197f31c143f743b5ac1')
-sha256sums_i686=('afd9dc82c0837dbda82da7aff7db3f800344eb9ae9c6df1e4e341c1846712882')
-sha256sums_x86_64=('638a19d07798623dcb841fdf607f3440e4cb9d963150e9ad2dee92c8b91a198b')
+sha256sums_aarch64=('23a59ba461207cd6b60682b0116bbee6e10521c94d786e76fc6325955baf95ac')
+sha256sums_i686=('00a614fe521684ebafcf269a611a7c8f3cb6a8bc317bca1ea519c2697010d281')
+sha256sums_x86_64=('f4bf6447735e5dd56409ce5c3309262b89b9a809253f37c91aa41636f21dba86')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}_${pkgver}_"*/"${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
