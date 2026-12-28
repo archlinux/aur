@@ -2,12 +2,12 @@
 pkgname=fingertip-git
 _pkgname=fingertip
 pkgver=0.0.4.beta2.r27.g364f9ff
-pkgrel=1
+pkgrel=2
 pkgdesc='Menubar app running a lightweight decentralized Handshake resolver with stateless DANE (bundles hnsd)'
 arch=(x86_64 aarch64)
 url=https://github.com/randomlogin/fingertip
 license=(Apache-2.0 MIT)
-depends=(getdns gtk3 libappindicator-gtk3 unbound)
+depends=(getdns gtk3 libappindicator-gtk3 unbound xdg-utils zenity)
 makedepends=(git go)
 provides=(fingertip)
 conflicts=(fingertip)
