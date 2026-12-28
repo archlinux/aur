@@ -1,0 +1,30 @@
+pkgbase = samurai-mod-manager-appimage
+	pkgdesc = Mod manager for Cyberpunk 2077 on Linux (AppImage built from source)
+	pkgver = 0.9.1.r1
+	pkgrel = 1
+	url = https://github.com/ptm4/cyberpunk2077-mod-manager-linux
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = squashfs-tools
+	makedepends = python
+	makedepends = python-gobject
+	makedepends = gtk4>=4.12
+	depends = 7zip
+	depends = glibc
+	depends = fuse2
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	depends = shared-mime-info
+	optdepends = unrar: Extract additional RAR formats
+	optdepends = protontricks: Install Windows runtimes
+	provides = samurai-mod-manager=0.9.1.r1
+	conflicts = samurai-mod-manager
+	noextract = runtime-657374641
+	options = !strip
+	options = !debug
+	source = samurai-555c9567d7bf16d44b3fd6a105e9b645c4d5caf4.tar.gz::https://github.com/ptm4/cyberpunk2077-mod-manager-linux/archive/555c9567d7bf16d44b3fd6a105e9b645c4d5caf4.tar.gz
+	source = runtime-657374641::https://api.github.com/repos/AppImage/type2-runtime/releases/assets/657374641
+	sha256sums = cab47d774e2770a953b284b8b8631a937d8164e54e0153c769022a0c2c6ad2f2
+	sha256sums = 617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
+
+pkgname = samurai-mod-manager-appimage
