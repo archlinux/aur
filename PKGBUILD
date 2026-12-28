@@ -1,26 +1,26 @@
 # Maintainer: OldJobobo
 pkgbase=splinterm-bin
 pkgname=('splinterm-bin' 'splinterm-mcp-bin')
-pkgver=0.2.0
+pkgver=0.3.0
 # Candidate template only; publish after verified GitHub release publication.
 # Candidate tooling must bind the commit and checksums.
 pkgrel=1
-_commit=1f129ff88c1cfdcd498ec44eed38b3328d9c94a1
+_commit=074a04d7d646bb937f90bb15576907bb8390368b
 arch=('x86_64')
 url='https://github.com/ministry-of-taste/splinterm'
 license=('MIT' 'Apache-2.0')
 options=('!strip' '!debug')
 source=(
-  "splinterm-$pkgver-$CARCH.pkg.tar.zst::https://github.com/ministry-of-taste/splinterm/releases/download/v0.2.0/splinterm-$_commit-$CARCH.pkg.tar.zst"
-  "splinterm-mcp-$pkgver-$CARCH.pkg.tar.zst::https://github.com/ministry-of-taste/splinterm/releases/download/v0.2.0/splinterm-mcp-$_commit-$CARCH.pkg.tar.zst"
+  "splinterm-$pkgver-$CARCH.pkg.tar.zst::https://github.com/ministry-of-taste/splinterm/releases/download/v0.3.0/splinterm-$_commit-$CARCH.pkg.tar.zst"
+  "splinterm-mcp-$pkgver-$CARCH.pkg.tar.zst::https://github.com/ministry-of-taste/splinterm/releases/download/v0.3.0/splinterm-mcp-$_commit-$CARCH.pkg.tar.zst"
 )
 noextract=(
   "splinterm-$pkgver-$CARCH.pkg.tar.zst"
   "splinterm-mcp-$pkgver-$CARCH.pkg.tar.zst"
 )
 sha256sums=(
-  '61936ffb9df2917e25e69e65360c4813103da265dae4697d4043e78ff73c48ee'
-  '9841678a36fb518db2bd9d6dd683bb7f2ec46f2541bb614d6c52f7b748fb9dda'
+  'eef90e4c04dd5bff6012a2d3e934fa6548526926892c517b7e05fdffc7285f6b'
+  'be8d389b3d6ecee43a245b2b73f9b10184771b3fd0d25cc96089b52904e399b0'
 )
 
 _extract_payload() {
