@@ -1,6 +1,6 @@
 pkgbase = zapfast
 	pkgdesc = Fast native WhatsApp client built with Rust and egui
-	pkgver = 0.22.2
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://zapfast.rocks
 	install = zapfast.install
@@ -36,7 +36,7 @@ pkgbase = zapfast
 	replaces = fastsapp
 	options = !debug
 	options = !lto
-	source = zapfast-0.22.2.tar.gz::https://github.com/crmne/zapfast/archive/refs/tags/v0.22.2.tar.gz
-	sha256sums = c6e7ca03e11dcb79d15cf0be9067b46ca83bd3406527d4f97b51954139dc99e7
+	source = zapfast-0.23.0.tar.gz::https://github.com/crmne/zapfast/archive/refs/tags/v0.23.0.tar.gz
+	sha256sums = 650daccf616f4164946cd4efa37c0022125e92ad840df3a1fe227418c08cc5fa
 
 pkgname = zapfast
