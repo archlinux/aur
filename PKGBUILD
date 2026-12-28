@@ -2,7 +2,7 @@
 # Contributor: SteamedFish <steamedfish@hotmail.com>
 pkgname=python-nemo-toolkit
 pkgver=2.7.3
-pkgrel=4
+pkgrel=5
 pkgdesc="NeMo - a toolkit for Conversational AI and Speech/NLP processing by NVIDIA"
 arch=(any)
 url="https://github.com/nvidia/nemo"
@@ -20,6 +20,9 @@ prepare() {
   # Lightning 2.6 support backported from upstream NVIDIA-NeMo/NeMo@8bc3920bdd
   # (runtime files only; DistributedCheckpointIO kept for 2.7.3's Megatron code).
   patch -Np1 -i "${srcdir}/nemo-lightning-2.6.patch"
+  # PyTorch 2.16 removed torch.jit.script. Run these functions eagerly,
+  # as in NVIDIA-NeMo/NeMo@3e6c5d03cc (the import-time decorators only).
+  find nemo/collections -name '*.py' -exec sed -i '/^@torch[.]jit[.]script$/d' {} +
 }
 
 build() {
