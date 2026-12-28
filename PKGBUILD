@@ -2,9 +2,9 @@
 
 pkgname=shottino-bin
 pkgver=0.4.3
-pkgrel=5
+pkgrel=6
 # Shottino has its own version, independent of the containing Grappa release.
-_upstream_tag=v1.7.1
+_upstream_tag=v1.8.0
 _asset=shottino-0.4.3-1-x86_64.pkg.tar.zst
 pkgdesc='Terminal client and IRC bridge for Grappa with an ncurses interface (official binary)'
 arch=('x86_64')
@@ -22,7 +22,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${_upstream_tag}-${_asset}::${url}/releases/download/${_upstream_tag}/${_asset}"
         'README.md')
 noextract=("${pkgname}-${_upstream_tag}-${_asset}")
-sha256sums=('9318ce92e5d9cc96a18170bbb1e0443d62b51c648e35ca3b31b9de02e3747418'
+sha256sums=('9769013d9fbabdbe81fb3a8374f757be8bf0a1a50e0d4a7426be72ef9d573951'
             '9e10e292cb2f14c8bb99fcbf5c65c20b7309d6ee8655a3a8d3212c38a1fdb8e6')
 
 package() {
