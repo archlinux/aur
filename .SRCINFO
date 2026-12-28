@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-panel-corners
 	pkgdesc = A gnome-shell extension to keep the old topbar corners, which were removed for GNOME 42
-	pkgver = 16
+	pkgver = 17
 	pkgrel = 1
 	url = https://github.com/aunetx/panel-corners
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = gnome-shell-extension-panel-corners
 	makedepends = jq
 	makedepends = zip
 	depends = gnome-shell
-	source = panel-corners-16.tar.gz::https://github.com/aunetx/panel-corners/archive/refs/tags/v16.tar.gz
-	sha256sums = 9ce9964265fc27927263b636bb8a1439c160bf3512f08146e3a71922db30d519
+	source = panel-corners-17.tar.gz::https://github.com/aunetx/panel-corners/archive/refs/tags/v17.tar.gz
+	sha256sums = f45c35c965758584d378ea0ee400b44081fd93a2819567864f9f9701de1364eb
 
 pkgname = gnome-shell-extension-panel-corners
