@@ -6,7 +6,7 @@
 _pkgbase=lv2
 pkgname=lib32-lv2
 pkgver=1.18.10
-pkgrel=3
+pkgrel=4
 pkgdesc="Plugin standard for audio systems (32-bit)"
 arch=(x86_64)
 url="https://lv2plug.in/"
@@ -17,7 +17,7 @@ depends=(
 makedepends=(
   codespell
   flake8
-  lib32-gcc-libs
+  lib32-gcc-libs # meson's compiler check links with -m32
   meson
   python-black
   python-pylint
@@ -37,6 +37,7 @@ build() {
   export CXX='g++ -m32'
   export PKG_CONFIG='/usr/bin/i686-pc-linux-gnu-pkg-config'
 
+  # plugins: only examples, which lv2-example-plugins has
   arch-meson $_pkgbase-$pkgver build \
     --libdir='/usr/lib32' \
     -Ddocs=disabled \
