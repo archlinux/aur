@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=canboat
-pkgver=10.1.0
+pkgver=10.2.0
 pkgrel=1
 epoch=
 pkgdesc="CAN Boat provides NMEA 2000 and NMEA 0183 utilities. It contains a NMEA 2000 PGN decoder and can read and write N2K messages. It is not meant as an end-user tool but as a discovery mechanism for delving into NMEA 2000 networks."
@@ -37,7 +37,7 @@ install=
 changelog=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('f0b74bf27ec2975f94aed23e2eb8fc72d06adc2a94c064b5e99fd624bb30fc56')
+sha256sums=('d90dddfcf837c246d8f8fbdffb224e0e8f6653d00dbc1eb4a5b921a5e9af0e28')
 #validpgpkeys=()
 
 prepare() {
