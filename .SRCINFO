@@ -1,6 +1,6 @@
 pkgbase = visipass-bin
 	pkgdesc = Password manager for coding agents: they find, use and save secrets without seeing them
-	pkgver = 0.17.5
+	pkgver = 0.17.6
 	pkgrel = 1
 	url = https://github.com/VisiOffice/VisiPass
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = visipass-bin
 	optdepends = zenity: fallback approval dialog
 	provides = visipass
 	conflicts = visipass
-	source_x86_64 = https://github.com/VisiOffice/VisiPass/releases/download/v0.17.5/visipass-0.17.5-linux-x86_64.tar.gz
-	sha256sums_x86_64 = bd89b58dfb06b5dce31cd53fe39f5064cf48fd457a514d3918286ed3f4811f64
-	source_aarch64 = https://github.com/VisiOffice/VisiPass/releases/download/v0.17.5/visipass-0.17.5-linux-aarch64.tar.gz
-	sha256sums_aarch64 = c645ba34acd5a43a2a9c8cbafb5afad8c9a1fa0a8089c59ee7de69a539b599e2
+	source_x86_64 = https://github.com/VisiOffice/VisiPass/releases/download/v0.17.6/visipass-0.17.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = aae8cc832107770174ae103acfa38809c40914ab81df6745737bc50abfb80baf
+	source_aarch64 = https://github.com/VisiOffice/VisiPass/releases/download/v0.17.6/visipass-0.17.6-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 6ba017e7a137c70a20228acea4a4351314f671488008be2dce8fcc12b1642c53
 
 pkgname = visipass-bin
