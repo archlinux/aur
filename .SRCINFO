@@ -1,6 +1,6 @@
 pkgbase = autark-bin
 	pkgdesc = Open-source AI team on your PC. A manager delegates to specialist agents that work in parallel, use your apps, and report back. Bring your own models.
-	pkgver = 0.3.75
+	pkgver = 0.3.76
 	pkgrel = 1
 	url = https://openautark.com
 	arch = x86_64
@@ -11,16 +11,16 @@ pkgbase = autark-bin
 	depends = python
 	depends = python-gobject
 	depends = electron45
-	provides = autark=0.3.75
+	provides = autark=0.3.76
 	conflicts = autark
 	options = !emptydirs
-	source = autark-0.3.75.deb::https://github.com/teydra/OpenAutark/releases/download/v0.3.75/autark-linux-x64.deb
-	source = LICENSE-0.3.75.md::https://raw.githubusercontent.com/teydra/OpenAutark/v0.3.75/LICENSE.md
+	source = autark-0.3.76.deb::https://github.com/teydra/OpenAutark/releases/download/v0.3.76/autark-linux-x64.deb
+	source = LICENSE-0.3.76.md::https://raw.githubusercontent.com/teydra/OpenAutark/v0.3.76/LICENSE.md
 	source = autark.js
 	source = autark.sh
-	sha256sums = 67b58eb4e6c7d4b5f45a7361d951d07e745ad8d1ba53251a35989307db99c871
-	sha256sums = ceee0d5f487c6ffa866a37a60035a5d7395bbc889d3714c888c340934e05e4aa
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = ded5648d55829a755166a6cd93b5cfad795d075ceec6414b562906433008bb8c
+	sha256sums = b43615e1626094868cd8097c611870ff1f3277524945b2700e11318e07daadbe
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = autark-bin
