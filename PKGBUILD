@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=git-koi-bin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Draw a pixel-art koi GIF from a GitHub account's public activity"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/git-koi-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/git-koi-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('1beeefb7e8710e49bb79bde311e422f2e2dc65f3f3a2c261b7fe8a16a07074e7')
-sha256sums_aarch64=('b244d01a7faeed8ce2dd8143c360f6cae61eb857179bbeba29cd80570de6d74b')
+sha256sums_x86_64=('4c1d1d2622ac80ac4d84cafce57ad3aa624ae215d062eeb1b161896b69f6408f')
+sha256sums_aarch64=('1e589e43be6744d8657afcc5f3c925b530af99fa981e4ac42549e21e65de0763')
 
 package() {
   local _dir
