@@ -1,7 +1,7 @@
 # Maintainer: Damon Petta <d at disassemble dot net>
 
 pkgname=sanpedro
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Self-governing libkrun microVM jails for agents, corporate stacks, and isolated work'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=(
 )
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-b2sums=('ab4cc55a3687c053ba907bb4fc37e30cbfa43507a1e615f544a305ec8c2437b0553898ff84e5f000c684b357068b009c2ceadcd38caef2adb203f0c6d4010343')
+b2sums=('cb73b4cc3838b4d672bf789402b0c04ab040182126c5a9fe90029891f3057b8a01adf16ea1708bd3716c9039f4d9b17f97f9a6eb6745b049594d7cee9fba4f48')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -58,7 +58,8 @@ package() {
         rootfs/zshrc \
         rootfs/starship.toml \
         rootfs/chromium-flags.conf \
-        rootfs/pipewire-virtio-snd.conf
+        rootfs/pipewire-virtio-snd.conf \
+        rootfs/sommelier-cursor-scaling.patch
     install -Dm0755 "kernel/build.sh" "$pkgdir/usr/share/$pkgname/kernel/build.sh"
     install -Dm0644 "kernel/Containerfile" "$pkgdir/usr/share/$pkgname/kernel/Containerfile"
 
