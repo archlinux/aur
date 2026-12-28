@@ -1,22 +1,23 @@
 pkgbase = peerlark
 	pkgdesc = Post-quantum overlay network: a mesh VPN with certificates, relays and a firewall (formerly Weft)
-	pkgver = 0.3.3
+	pkgver = 0.3.4
 	pkgrel = 1
-	url = https://github.com/justusjz/weft
+	url = https://github.com/justusjz/peerlark
+	install = peerlark.install
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	provides = weft-vpn=0.3.3
+	provides = weft-vpn=0.3.4
 	conflicts = weft-vpn
 	conflicts = weft
 	conflicts = weft-bin
 	replaces = weft-vpn
 	options = !lto
 	options = !debug
-	source = peerlark-0.3.3.tar.gz::https://github.com/justusjz/weft/archive/refs/tags/v0.3.3.tar.gz
-	sha256sums = f272534482c2c36844f1e4c84ded2a10d6b62ce020fe542133bece71b1b0201d
+	source = peerlark-0.3.4.tar.gz::https://github.com/justusjz/peerlark/archive/refs/tags/v0.3.4.tar.gz
+	sha256sums = e908f0a0ed75a6aed59d60501517aedab2dee73bb1f2fe2881c543d8eba31d62
 
 pkgname = peerlark

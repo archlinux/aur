@@ -1,0 +1,8 @@
+# also when it takes the place of weft-vpn, which is an installation
+post_install() {
+  /usr/lib/peerlark/installed.sh
+}
+
+post_upgrade() {
+  /usr/lib/peerlark/installed.sh
+}
