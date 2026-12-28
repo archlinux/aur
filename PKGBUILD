@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=calabi-bin
-pkgver=2.14.0
+pkgver=2.15.0
 pkgrel=1
 pkgdesc="Self-hosted HTTPS tunnels and private end-to-end encrypted mesh"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/calabin
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/calabi-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/calabi-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('debb8824b70173148c0bc26efc795218269f5e02891aa27a444fa1bf9d2903f9')
-sha256sums_aarch64=('4fe10d0a46c02330be19763c255e77e80beeb9a44c548eee9c3b0cf74b6547a9')
+sha256sums_x86_64=('50f13a2c961d1c1c39ee4404299f14230cdcea30c6eb21a0ad870d819bed7efd')
+sha256sums_aarch64=('0bfa0893bc96b71b8bb5a322518044da06151682a62cbb9ddaf359f86476daf1')
 
 package() {
   install -Dm755 "calabi" "${pkgdir}/usr/bin/calabi"
