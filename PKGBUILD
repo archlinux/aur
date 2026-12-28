@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rss-funnel-bin
-pkgver=0.1.4
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Self-hosted RSS multi-tool"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/rss-funnel-${pkgver}-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/rss-funnel-${pkgver}-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('1a64752716b144cc10d2cc589dec4d04ad0f5280b9d1867c0fa27d465f098898')
-sha256sums_aarch64=('c29eae534e2acf6a422f19a5d1b53ba35330071ae92420f4052b03a428364586')
+sha256sums_x86_64=('ea68e6515cd77065512c685b82007a32682ec4e02c2663dfece2542c25ee2239')
+sha256sums_aarch64=('020e1bee3cfc2a4409c4e6fe6f5acad019f4ac4d77a06eabf6f6668f54f2d5e9')
 
 package() {
   local _dir
