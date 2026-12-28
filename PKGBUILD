@@ -2,13 +2,13 @@
 pkgname=remya-screen-capture-bin
 pkgdesc="Screen capture, recording and editing for Hyprland"
 _app_id=remya_screen_capture
-_upstream_ver=0.7.1
-pkgver=0.7.1
+_upstream_ver=0.8.0
+pkgver=0.8.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-screen-capture"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
-depends=('remya-core>=0.6.0' 'gtk3' 'gtk-layer-shell>=0.6' 'wayland' 'hyprland' 'grim>=1.5'
+depends=('remya-core>=0.7.0' 'gtk3' 'gtk-layer-shell>=0.6' 'wayland' 'hyprland' 'grim>=1.5'
          'wl-clipboard' 'libpulse' 'pipewire' 'pipewire-audio' 'fontconfig' 'gpu-screen-recorder'
          'ffmpeg' 'mpv' 'libepoxy' 'xdg-utils' 'glibc' 'gcc-libs')
 optdepends=(
@@ -39,5 +39,5 @@ package() {
 provides=("remya-screen-capture=${pkgver}")
 conflicts=('remya-screen-capture' 'remya-screen-capture-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('046772fb5e3699d81fa705487cba72d150f3138bdc0f162b58ef405d7da1c015')
+sha256sums=('56df733118ceddc9fc75f3369ca1da98ac90f95652f9fca8465b1a4f7a24df65')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
