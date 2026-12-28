@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Fireblood
+Name=Octopus
 GenericName=Web Browser
 Comment=Low-RAM Gecko/Fission browser runtime, allocator, smart cache, and Code-Mode MCP
 Exec=fireblood %U

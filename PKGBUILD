@@ -1,16 +1,17 @@
 # Maintainer: cinderflaer <https://github.com/cinderflaer>
 
 pkgname=fireblood-bin
-pkgver=0.1.14
-_gecko_ver=0.1.14
+pkgver=0.2.0
+_gecko_ver=0.2.0
 pkgrel=1
 pkgdesc="Low-RAM Gecko/Fission browser runtime, drop-in allocator, smart cache, and Code-Mode MCP in Pure Blood"
 arch=('x86_64')
-url="https://github.com/cinderflaer/fireblood"
+url="https://github.com/cinderflaer/octopus"
 license=('MIT' 'MPL-2.0')
 depends=(
   'alsa-lib'
   'dbus-glib'
+  'ffmpeg'
   'glibc'
   'gtk3'
   'libxt'
@@ -18,7 +19,6 @@ depends=(
   'nss'
 )
 optdepends=(
-  'ffmpeg: H.264/AAC/MP3 media playback'
   'libva: hardware VA-API video decoding'
   'pipewire: PipeWire audio and Wayland screen sharing'
   'sqlite: WAL checkpointing for live cookie snapshots in fireblood-mcp'
@@ -33,9 +33,9 @@ source=(
   "LICENSE"
 )
 sha256sums=(
-  '359e852b29236f02259ff51bda6be59fdbe95be76a21b2900824f087ac2f9183'
-  'e91ade788526bcba64990bfecfe15162270656e6beb8b3dd972b5d224baf07c5'
-  'a03e71b1404fe09f89121288083325754432e8087d8278dad41c0bcec953c4bd'
+  'acf554219e0c9e3085d05c18d72b396ca44d833ec829b02fa8dda3d6c451aa8b'
+  '1e34d6bc9eccb44559ddebe234edfd2a544ac40562f97c635839001dc32c367b'
+  '639c49327c67ecce099fff4c127e7bdba4fb9849fecee68c0d895b68b6f57cd1'
   '6d7eecc2bcf415a81b98c0e7fa26877b4e4d6cfe2b1d575591126ad990a35f5f'
 )
 
@@ -55,13 +55,16 @@ package() {
 
   if [[ -f "$rt_dir/application.ini" ]]; then
     sed -i \
-      -e 's/^Vendor=BrowserWorks$/Vendor=Fireblood/' \
-      -e 's/^Vendor=Mozilla$/Vendor=Fireblood/' \
-      -e 's/^Name=Waterfox$/Name=Fireblood/' \
-      -e 's/^Name=Firefox$/Name=Fireblood/' \
+      -e 's/^Vendor=BrowserWorks$/Vendor=Octopus/' \
+      -e 's/^Vendor=Mozilla$/Vendor=Octopus/' \
+      -e 's/^Vendor=Fireblood$/Vendor=Octopus/' \
+      -e 's/^Name=Waterfox$/Name=Octopus/' \
+      -e 's/^Name=Firefox$/Name=Octopus/' \
+      -e 's/^Name=Fireblood$/Name=Octopus/' \
       -e 's/^RemotingName=waterfox$/RemotingName=fireblood/' \
       -e 's/^RemotingName=firefox-default$/RemotingName=fireblood/' \
-      -e 's/^Profile=Waterfox$/Profile=Fireblood/' \
+      -e 's/^Profile=Waterfox$/Profile=Octopus/' \
+      -e 's/^Profile=Fireblood$/Profile=Octopus/' \
       "$rt_dir/application.ini"
   fi
 
