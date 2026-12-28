@@ -5,7 +5,7 @@ _gitauthor=epasveer
 _gitname=seer
 _appname=${_gitname}gdb
 pkgname=${_gitname}-gdb
-pkgdesc="A gui frontend to gdb"
+pkgdesc="A GUI frontend to GDB"
 
 pkgver=2.8
 pkgrel=1
