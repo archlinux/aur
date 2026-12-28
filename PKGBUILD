@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=vlang-science-studio-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Reactive scientific computing workbench and desktop app (prebuilt binary)"
 arch=('x86_64')
@@ -12,6 +12,7 @@ depends=(
   'gtk3'
   'hicolor-icon-theme'
   'libsoup3'
+  'sqlite'
   'webkit2gtk-4.1'
 )
 provides=('vlang-science-studio')
@@ -22,7 +23,7 @@ source_x86_64=(
   "vlang-science-studio-${pkgver}-LICENSE::https://raw.githubusercontent.com/vlang-science/studio/v${pkgver}/LICENSE"
 )
 sha256sums_x86_64=(
-  '7552e741e594f2f9e8a10599946bf2acb3e9067599f1e036de56d625a704f424'
+  'add99ba801b17c90db27b6d19bbe61d520a1ea9e9fdda0f6b73b3442d3b03700'
   'f47fa0b3409efd551d50697a59a6259db2c7815ec161cf92a36320ac3a149598'
 )
 
