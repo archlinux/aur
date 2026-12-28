@@ -21,6 +21,14 @@ sha256sums=(
     '9b23d77c6f20a07af22c419854b981388ade609d7da4ed496c264e61b2d272ab'
 )
 
+# Cargo compiles C dependencies such as ring through the cc crate, which honours
+# CFLAGS. With makepkg's LTO option GCC emits LTO-only objects that a linker
+# without the GCC LTO plugin, such as rust-lld, cannot link. Keep machine code
+# in the objects so the build links with any linker.
+case "${CFLAGS-}" in
+    *-flto*) export CFLAGS="$CFLAGS -ffat-lto-objects" ;;
+esac
+
 pkgver() {
     source "$srcdir/git-version-$_helper.sh" || return 1
     arch_pkgver "$srcdir/recursh"
