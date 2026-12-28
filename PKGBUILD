@@ -1,7 +1,7 @@
 # Maintainer: rahmerh <rahmerh@users.noreply.github.com>
 
 pkgname=sax-git
-pkgver=1.1.0.r7.gfad8e29
+pkgver=1.1.0.r20.g414555b
 pkgrel=1
 pkgdesc="A simple but smart archiving and extraction tool (latest Git commit)"
 arch=('x86_64')
