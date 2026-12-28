@@ -1,6 +1,6 @@
 pkgbase = anibeam
 	pkgdesc = Browse, play and track a local anime library (Qt 6 and libmpv)
-	pkgver = 2.5.1
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/marcusbandit/Anibeam
 	arch = x86_64
@@ -15,11 +15,10 @@ pkgbase = anibeam
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
-	depends = anirss>=0.6.0
 	depends = qbittorrent-nox
 	optdepends = org.freedesktop.secrets: tracker sign-ins kept in the keyring rather than a file
 	options = !lto
-	source = anibeam-2.5.1.tar.gz::https://github.com/marcusbandit/Anibeam/archive/refs/tags/v2.5.1.tar.gz
-	sha256sums = 39cfd8c219fd5c7be74b9a5c6a3adc2f1d68e73338dd82cd1e075093db95b7e1
+	source = anibeam-2.7.0.tar.gz::https://github.com/marcusbandit/Anibeam/archive/refs/tags/v2.7.0.tar.gz
+	sha256sums = 88436d6194152762427dae13d486209136f6b12b168ab42dfe50c2e497ebeb09
 
 pkgname = anibeam
