@@ -1,6 +1,6 @@
 pkgbase = dwellir-cli-bin
 	pkgdesc = Dwellir CLI - Blockchain RPC infrastructure from your terminal
-	pkgver = 0.10.2
+	pkgver = 0.10.3
 	pkgrel = 1
 	url = https://github.com/dwellir-public/cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = dwellir-cli-bin
 	license = MIT
 	provides = dwellir-cli
 	conflicts = dwellir-cli
-	source_x86_64 = dwellir-linux-amd64-0.10.2.tar.gz::https://github.com/dwellir-public/cli/releases/download/v0.10.2/dwellir_linux_amd64.tar.gz
-	sha256sums_x86_64 = cc264fe47c67afa1fef5e7339668142bcb02ed3dac8e56ca354bf1207735d407
-	source_aarch64 = dwellir-linux-arm64-0.10.2.tar.gz::https://github.com/dwellir-public/cli/releases/download/v0.10.2/dwellir_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4f6f94afccd326b25bf17913b22883eb95e128978c1ddebf71d819ed4d89848f
+	source_x86_64 = dwellir-linux-amd64-0.10.3.tar.gz::https://github.com/dwellir-public/cli/releases/download/v0.10.3/dwellir_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5b48fda47cbcf8849ad95f12fc48e9e60af7486406c89a36c4d43dd5c369ca17
+	source_aarch64 = dwellir-linux-arm64-0.10.3.tar.gz::https://github.com/dwellir-public/cli/releases/download/v0.10.3/dwellir_linux_arm64.tar.gz
+	sha256sums_aarch64 = a283066e3d9c3ce6dc3e78530ac1034f96cd00f63db1ed2458089e4513d248aa
 
 pkgname = dwellir-cli-bin
