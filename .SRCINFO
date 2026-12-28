@@ -1,0 +1,20 @@
+pkgbase = soroi-nib
+	pkgdesc = A fast modal editor for the terminal: Vim keys, language servers, git and a file tree with no plugins to set up
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = ripgrep
+	optdepends = git: change marks, blame, diffs and the git graph
+	optdepends = wl-clipboard: share the clipboard on Wayland
+	optdepends = xclip: share the clipboard on X11
+	optdepends = ttf-geist-mono-nerd: file icons, any Nerd Font works
+	source = soroi-nib-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/nib-v0.1.0.tar.gz
+	sha256sums = b14c0f9e7ec424062127baef3984083e401a338aa685f1f6959efc67389722f3
+
+pkgname = soroi-nib
