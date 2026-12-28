@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
 arch=(x86_64 aarch64)
@@ -14,8 +14,17 @@ conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('8b4eeb142b02b4d775024f812bea2b52772b7ee5c80e9759c5a0a3dd3feb8c07')
-sha256sums_aarch64=('30f8f9be717c20dc7c6fd87b82a3164d95c6eae3b265e5079d71811e0cacbeed')
+sha256sums_x86_64=('3956e3a138d8c306f16d2e49dec2bc837bce0006f57b0de8e5e76b00b7378746')
+sha256sums_aarch64=('d1c8b2ef84e5a8dfd7b3af901ce5021a11b827e842d002b9a3d61b3997142522')
+
+check() {
+  cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
+  # The prebuilt binaries load and run here (glibc, libxkbcommon, alsa-lib).
+  for b in bentwired bentwire bentwire-notify bentwire-mqtt; do
+    ./"$b" --help >/dev/null
+  done
+  ./bentwire-convert 2>&1 | grep -q '^usage: bentwire-convert'
+}
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
