@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pocket-tts
-pkgver=4.0.1
+pkgver=4.0.2
 pkgrel=1
 pkgdesc="Kyutai's pocket-sized text-to-speech on the CPU, without Python"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cargo' 'cmake')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4599639eadb01bbbc086dc983e5be774f22b8dec9e13769d53899b9de29c047e')
+sha256sums=('716d6ed1a142bebb110e5f3163a860a0613c898d4b43e003fcb2d1369daf9f41')
 
 prepare() {
   cd "${pkgname}-${pkgver}/rust"
