@@ -1,6 +1,6 @@
 pkgbase = audiovek-cli
 	pkgdesc = Control Bose Bluetooth headphones and speakers from the command line
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/airvzxf/audiovek
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = audiovek-cli
 	provides = bose-connect-cli
 	conflicts = bose-connect-cli
 	replaces = bose-connect-cli
-	source = audiovek-cli-0.18.0.tar.gz::https://github.com/airvzxf/audiovek/archive/refs/tags/v0.18.0.tar.gz
-	sha256sums = dcd64cfada3557f3b2fa60176ffe804666aa37d01c0fdeb61b576cb94ee1df61
+	source = audiovek-cli-0.19.0.tar.gz::https://github.com/airvzxf/audiovek/archive/refs/tags/v0.19.0.tar.gz
+	sha256sums = 7f1f94ddf0ba65347d17705427e7634e3ed20df9a6cb83fb236422734fa36b4e
 
 pkgname = audiovek-cli
