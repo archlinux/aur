@@ -1,6 +1,6 @@
 pkgbase = culo-git
 	pkgdesc = ncurses-less terminal editor with nano keybindings. extremely fast and small, mostly compatible with nano syntax highlighting
-	pkgver = 0.r249.g816757a
+	pkgver = 0.r326.gfa9069c
 	pkgrel = 1
 	url = https://github.com/rofl0r/culo
 	arch = x86_64
