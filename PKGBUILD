@@ -2,7 +2,7 @@
 # Maintainer: Peter Severin <peter@wireframesketcher.com>
 
 pkgname=wireframesketcher
-pkgver=7.5.0
+pkgver=7.5.1
 pkgrel=1
 pkgdesc="WireframeSketcher, wireframing tool for professionals (Trial)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ _watch=('https://wireframesketcher.com/version')
 license=('nonfree')
 depends=('gtk3' 'webkit2gtk-4.1')
 source_x86_64=("http://cdn.wireframesketcher.com/studio/dist/WireframeSketcher-${pkgver}_amd64.deb")
-sha512sums_x86_64=('85bf67eaae9713d0e40c5cbe457f12f27655dc24fd9e60d05671cda4774794bf61102b9c5402a622837c7bd72fac56f55fed317aee4d2d4d9731c62a9a0f6a8a')
+sha512sums_x86_64=('a9c6609e86b66914445772c0da99697e8539d3fba7809bf076367b197f24d9c0b4fc3b6b0d9fac1b268464db82df36ba6fa333b0ab1aa414033c98829d112655')
 
 package () {
     cd $srcdir
