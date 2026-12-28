@@ -1,7 +1,7 @@
 pkgbase = multica-bin
 	pkgdesc = The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills
-	pkgver = 0.17.4
-	pkgrel = 2
+	pkgver = 0.18.0
+	pkgrel = 1
 	url = https://github.com/multica-ai/multica
 	arch = x86_64
 	arch = aarch64
@@ -10,9 +10,9 @@ pkgbase = multica-bin
 	conflicts = multica
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-cli-0.17.4-linux-amd64.tar.gz
-	sha256sums_x86_64 = 4183a3b9c33d87f5f4c94748f74ddcbbcd11a8dd7590d1d69102381b8f1bf443
-	source_aarch64 = https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-cli-0.17.4-linux-arm64.tar.gz
-	sha256sums_aarch64 = 85b5afcaba26e1006a4250a758f1a9e5f9787afb9a94937d9ea07cd3a62e26ef
+	source_x86_64 = https://github.com/multica-ai/multica/releases/download/v0.18.0/multica-cli-0.18.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 9c1bb83ba409e3fd6cb89e42ab84a7608027781226b8a40622b7d458158836a8
+	source_aarch64 = https://github.com/multica-ai/multica/releases/download/v0.18.0/multica-cli-0.18.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 93c50104aa89411466b937b4a56deb514edca16513613e5992749fd3a2e40895
 
 pkgname = multica-bin
