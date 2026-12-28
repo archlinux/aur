@@ -1,6 +1,6 @@
 _UpstreamPkgName=VCEEnc
 pkgname=${_UpstreamPkgName,,}
-pkgver=9.13
+pkgver=9.26
 pkgrel=1
 pkgdesc="AMD Video Codec based command line encoder"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=(git+${url}.git#tag=${pkgver}
         git+https://github.com/clMathLibraries/clRNG.git
         git+https://github.com/cubicdaiya/dtl
 	0001-fix-Use-system-AMF-headers-instead-of-submodules.patch)
-sha256sums=('33327a5c5cb8820d3cf8396a294459e4b63c1c824b8eb345921dda9bec02c687'
+sha256sums=('122ca041cc7f3f419cdf1c41a92781e3097098b911c2b66efc8ce910700085a7'
             'SKIP'
             'SKIP'
             'SKIP'

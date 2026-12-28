@@ -1,6 +1,6 @@
 pkgbase = vceenc
 	pkgdesc = AMD Video Codec based command line encoder
-	pkgver = 9.13
+	pkgver = 9.26
 	pkgrel = 1
 	url = https://github.com/rigaya/VCEEnc
 	arch = x86_64
@@ -20,12 +20,12 @@ pkgbase = vceenc
 	depends = libdovi
 	depends = libhdr10plus-rs
 	depends = amf-amdgpu-pro
-	source = git+https://github.com/rigaya/VCEEnc.git#tag=9.13
+	source = git+https://github.com/rigaya/VCEEnc.git#tag=9.26
 	source = git+https://github.com/tplgy/cppcodec.git
 	source = git+https://github.com/clMathLibraries/clRNG.git
 	source = git+https://github.com/cubicdaiya/dtl
 	source = 0001-fix-Use-system-AMF-headers-instead-of-submodules.patch
-	sha256sums = 33327a5c5cb8820d3cf8396a294459e4b63c1c824b8eb345921dda9bec02c687
+	sha256sums = 122ca041cc7f3f419cdf1c41a92781e3097098b911c2b66efc8ce910700085a7
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
