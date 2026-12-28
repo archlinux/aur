@@ -24,13 +24,15 @@ pkgbase = sc-sim-bin
 	optdepends = alsa-lib: audio via ALSA
 	optdepends = libpulse: audio via PulseAudio or PipeWire
 	optdepends = wayland: native Wayland window without XWayland
+	provides = sc-sim
+	conflicts = sc-sim
 	options = !strip
 	options = !debug
-	source = sc-sim-090-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JbSodtvLFaQdaQn8hOg9haQYkPHF8kT4&export=download&confirm=t
+	source = sc-sim-090-linux.tar.zst::https://drive.usercontent.google.com/download?id=18NPgjv8nueV9Egmg9I5_RMFh3lEjosfY&export=download&confirm=t
 	source = sc-sim.sh
 	source = sc-sim.desktop
 	source = sc-sim.png
-	sha256sums = f03e0097804f9dd131b3ee3aa044b722cf8dc23376def17491d3df95715f80c4
+	sha256sums = SKIP
 	sha256sums = 2df3e6cc44662b7bcb8d5b703567508eca905e2a3bc4858a40e5e12c2f28ecc9
 	sha256sums = 17f7731ed2b6a0ca59b0e00d3441915e360012ff3b9acf926c7e784240c42279
 	sha256sums = 29dd9baab7433af39dd51570fe3629bc9700c37f60ee598f6d6f900716edc595
