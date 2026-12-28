@@ -1,29 +1,15 @@
 # Maintainer: PIWI10 <150927871+PIWI10@users.noreply.github.com>
+# Renamed: this package only brings in dionysos-bin and keeps the former command. It can be removed.
 pkgname=dionysos-glass-bin
-pkgver=2026.12.1
-_tag="glass-$pkgver"
+pkgver=2026.12.2
 pkgrel=1
-pkgdesc="Discord in a Rust window (fork of Dorion, CEF) with Vencord built in and a frosted glass theme"
+pkgdesc="Renamed to dionysos-bin (transitional package, safe to remove)"
 arch=('x86_64')
-url="https://github.com/PIWI10/dionysos-glass"
+url="https://github.com/PIWI10/dionysos"
 license=('GPL-3.0-only')
-depends=('gtk3' 'nss' 'alsa-lib' 'mesa' 'libayatana-appindicator' 'libxkbcommon-x11')
-optdepends=('xdg-desktop-portal: screen sharing on Wayland'
-            'pipewire: PC sound in screen sharing')
-provides=('dionysos-glass')
-conflicts=('dionysos-glass')
-options=('!strip' '!debug')
-source=("dionysos-glass-$pkgver.tar.gz::$url/releases/download/$_tag/dionysos-glass-linux-x86_64.tar.gz"
-        "dionysos-glass-$pkgver.desktop::https://raw.githubusercontent.com/PIWI10/dionysos-glass/$_tag/packaging/dionysos-glass.desktop")
-sha256sums=('e460126e9d348c82b198cf67b0f44427be2f17d747fbec2a43632111fe50697f'
-            'c1915ce2ed9ef18bef12f28ab209cc139aacdefc53aec4af06918f7dcf902c2d')
+depends=('dionysos-bin')
 
 package() {
-  install -d "$pkgdir/usr/lib" "$pkgdir/usr/bin"
-  cp -a --no-preserve=ownership dionysos-glass "$pkgdir/usr/lib/dionysos-glass"
-  install -Dm644 "$pkgdir/usr/lib/dionysos-glass/dionysos-glass.png" \
-    "$pkgdir/usr/share/icons/hicolor/512x512/apps/dionysos-glass.png"
-  rm "$pkgdir/usr/lib/dionysos-glass/dionysos-glass.png"
-  ln -s /usr/lib/dionysos-glass/dionysos-glass "$pkgdir/usr/bin/dionysos-glass"
-  install -Dm644 "dionysos-glass-$pkgver.desktop" "$pkgdir/usr/share/applications/dionysos-glass.desktop"
+  install -d "$pkgdir/usr/bin"
+  ln -s dionysos "$pkgdir/usr/bin/dionysos-glass"
 }
