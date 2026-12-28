@@ -26,6 +26,7 @@ pkgbase = ladybird
 	depends = ffmpeg
 	depends = fontconfig
 	depends = glib2
+	depends = libatomic
 	depends = libdrm
 	depends = libgl
 	depends = libpipewire
