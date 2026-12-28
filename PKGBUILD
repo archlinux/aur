@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='iamigrate-bin'
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='CIAM identity migration toolkit — export, map, validate, and import users into Auth0.'
 url='https://github.com/cerberauth/iamigrate'
@@ -12,16 +12,16 @@ provides=('iamigrate')
 conflicts=('iamigrate')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/iamigrate/releases/download/v${pkgver}/iamigrate_Linux_arm64.tar.gz")
-sha256sums_aarch64=('ea7937d029484e8bdddbc9c63a4dc6ece5f95fc5960d2755ffca830029e71cce')
+sha256sums_aarch64=('a099162cb537c38fda6a952af740acf122c9ea11bdafee3e3060023a2ea1fdc2')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/iamigrate/releases/download/v${pkgver}/iamigrate_Linux_armv7.tar.gz")
-sha256sums_armv7h=('c877936294515442a1353b1b03e26c44657a45f79e9cd905405667da2a7abd97')
+sha256sums_armv7h=('047ebdb06909cf1277b36b6bc730c8ca99e468613c0c72531ac8c608b6e5d8b8')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/iamigrate/releases/download/v${pkgver}/iamigrate_Linux_i386.tar.gz")
-sha256sums_i686=('f6a5fa9bbffad7292cb917222a4a27c753f99615a2f9f85543b1f00d71519913')
+sha256sums_i686=('0218c3e35ffc2e4885c30209e7179a1a9a4635f31d0aa33119ee547e73cbb95b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/iamigrate/releases/download/v${pkgver}/iamigrate_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('d5451d57026902ce6f35232c8774c6a7a7b9f648bd414016122887b77c0ae3b1')
+sha256sums_x86_64=('be2647146d9b5d2eec782d983c61ebc30e23a6c9dba9e52faf4d34fb63f8ef0b')
 
 package() {
   install -Dm755 "./iamigrate" "${pkgdir}/usr/bin/iamigrate"
