@@ -3,7 +3,7 @@
 
 pkgname=obs-advanced-scene-switcher
 pkgver=1.37.2
-pkgrel=2
+pkgrel=3
 pkgdesc="An automated scene switcher for OBS Studio"
 arch=(x86_64 aarch64)
 url="https://obsproject.com/forum/resources/advanced-scene-switcher.395/"
@@ -26,15 +26,18 @@ optdepends+=('libpipewire: PipeWire MIDI backend')
 source=(
   "$pkgname::git+https://github.com/WarmUpTill/SceneSwitcher.git#commit=6b8e666d5826d3c0784d2bd16c1d309b296f1b7b"
   system-libraries.patch
+  libremidi-pipewire-loop-enter.patch
   'libremidi::git+https://github.com/celtera/libremidi.git#commit=e9d3851b4e97ef6ef1d465d9a8983a96a290c6c7'
 )
 sha256sums=('SKIP'
             'bfc5140adf59cbe403a7c28d9e5eec974ebebfd8032779d8e925b65a034bafa1'
+            'fb5a91ce808bccf11da085d9121811a04306d79780d53f0b1d9010a7e247758e'
             'SKIP')
 
 prepare() {
   cd "$srcdir/$pkgname"
   patch -Np1 -i "$srcdir/system-libraries.patch"
+  patch -d "$srcdir/libremidi" -Np1 -i "$srcdir/libremidi-pipewire-loop-enter.patch"
   rmdir deps/libremidi
   ln -s "$srcdir/libremidi" deps/libremidi
 }

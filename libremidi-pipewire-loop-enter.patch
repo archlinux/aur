@@ -1,0 +1,60 @@
+Subject: Backport PipeWire loop enter/leave to libremidi 4.5.0
+Upstream: https://github.com/celtera/libremidi/commit/1b07bebcd8f28587b5ba9f7e41dcd78a54cf9fa6
+
+--- a/include/libremidi/backends/pipewire/context.hpp
++++ b/include/libremidi/backends/pipewire/context.hpp
+@@ -170,7 +170,9 @@
+ 
+     // Add a manual 1ms event loop iteration at the end of
+     // ctor to ensure synchronous clients will still see the ports
++    pw_loop_enter(this->lp);
+     pw_loop_iterate(this->lp, 1);
++    pw_loop_leave(this->lp);
+   }
+ 
+   void initialize_observation()
+--- a/include/libremidi/backends/pipewire/helpers.hpp
++++ b/include/libremidi/backends/pipewire/helpers.hpp
+@@ -148,10 +148,17 @@
+   {
+     // Note: called from a std::jthread.
+     assert(this->global_context);
++    auto lp = this->global_context->lp;
++    if (!lp)
++      return;
++
+     if (int fd = this->global_context->get_fd(); fd != -1)
+     {
+       fds[0] = {.fd = fd, .events = POLLIN, .revents = 0};
+       current_state = poll_state::in_poll;
++
++      // pw_loop_iterate requires the loop to be entered first.
++      pw_loop_enter(lp);
+ 
+       for (;;)
+       {
+@@ -166,12 +173,9 @@
+         // Check pipewire fd:
+         if (fds[0].revents & POLLIN)
+         {
+-          if (auto lp = this->global_context->lp)
+-          {
+-            int result = pw_loop_iterate(lp, 0);
+-            if (result < 0)
+-              std::cerr << "pw_loop_iterate: " << spa_strerror(result) << "\n";
+-          }
++          int result = pw_loop_iterate(lp, 0);
++          if (result < 0)
++            std::cerr << "pw_loop_iterate: " << spa_strerror(result) << "\n";
+           fds[0].revents = 0;
+         }
+ 
+@@ -181,6 +185,8 @@
+           break;
+         }
+       }
++
++      pw_loop_leave(lp);
+     }
+     current_state = poll_state::not_in_poll;
+   }
