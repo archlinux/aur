@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=flowrs-bin
-pkgver=0.18.7
+pkgver=0.18.8
 pkgrel=1
 _tag="flowrs-tui-v${pkgver}"
 pkgdesc="TUI for Apache Airflow"
@@ -14,7 +14,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/${_tag}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/flowrs-tui-x86_64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('f0a8c05eab8c0feec46fce49325008c1a93482c99d91476ab3486246ce8742df')
+sha256sums_x86_64=('55b633d2ae1a40a8b0a535e98e450ad34a7432a0d7997a1d2a41de8cb880604f')
 
 package() {
   install -Dm755 "flowrs-tui-x86_64-unknown-linux-gnu/flowrs" "${pkgdir}/usr/bin/flowrs"
