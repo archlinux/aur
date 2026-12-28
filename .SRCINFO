@@ -1,0 +1,16 @@
+pkgbase = rscue
+	pkgdesc = Fast Rust evaluator, validator and exporter for the CUE configuration language
+	pkgver = 0.18.0
+	pkgrel = 1
+	url = https://github.com/cuenv/cuenv
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = rscue-0.18.0.tar.gz::https://github.com/cuenv/cuenv/archive/refs/tags/rscue/0.18.0.tar.gz
+	sha256sums = f63d71693c1c204fe190e33ed69cad2e53df45d825230931620f0fb459e85ef8
+
+pkgname = rscue
