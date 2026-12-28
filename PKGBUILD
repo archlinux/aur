@@ -4,11 +4,11 @@ pkgname=rare-bin
 pkgver=1.12.0.247
 pkgrel=1
 pkgdesc="Open source alternative for Epic Games Launcher, using Legendary"
-arch=('any')
+arch=('x86_64')
 url="https://github.com/RareDevs/Rare"
 license=('GPL3')
 depends=(
-  gcc-libs
+  libgcc
 )
 makedepends=(
 )
