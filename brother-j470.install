@@ -10,7 +10,8 @@ post_install() {
       systemctl --user enable --now brother-j470
     Then add the print queue:
       lpadmin -p MFC-J470DW -E \
-        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere
+        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere \
+        -o print-scaling-default=none
     Guide: /usr/share/doc/brother-j470/usage.md
 MSG
 }
@@ -23,7 +24,8 @@ post_upgrade() {
     Then delete and re-add the print queue so CUPS sees any new options:
       lpadmin -x MFC-J470DW
       lpadmin -p MFC-J470DW -E \
-        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere
+        -v ipp://localhost:8631/ipp/print/MFC-J470DW -m everywhere \
+        -o print-scaling-default=none
 MSG
 }
 
