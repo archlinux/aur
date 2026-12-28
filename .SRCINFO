@@ -1,0 +1,24 @@
+pkgbase = yourflix-bin
+	pkgdesc = Video player for Linux that shows your local media files in a beautiful Netflix-like interface (prebuilt)
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://github.com/itsfoss/yourflix
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = patchelf
+	depends = gtk3
+	depends = libepoxy
+	depends = mpv
+	depends = zlib
+	depends = gcc-libs
+	depends = glibc
+	provides = yourflix
+	conflicts = yourflix
+	options = !strip
+	options = !debug
+	source = yourflix-bin-0.1.3-linux-x64.tar.xz::https://github.com/itsfoss/yourflix/releases/download/v0.1.3/yourflix-0.1.3-linux-x64.tar.xz
+	source = LICENSE::https://github.com/itsfoss/yourflix/raw/v0.1.3/LICENSE
+	sha256sums = ed44e09a9da8f7c727aa63ff2aafc9270c96243f3766dcf77b7196f6e9501232
+	sha256sums = e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052
+
+pkgname = yourflix-bin
