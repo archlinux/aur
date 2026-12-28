@@ -1,0 +1,21 @@
+pkgbase = systemd-oomd-defaults-cachyos
+	pkgdesc = CachyOS configuration files for systemd-oomd
+	pkgver = 1.4.9
+	pkgrel = 1
+	url = https://github.com/CachyOS/CachyOS-Settings
+	arch = any
+	license = GPL-2.0-or-later
+	depends = systemd
+	depends = bash
+	depends = coreutils
+	provides = systemd-oomd-defaults
+	conflicts = systemd-oomd-defaults
+	conflicts = cachyos-settings
+	source = systemd-oomd-defaults-cachyos-1.4.9-system.conf::https://raw.githubusercontent.com/CachyOS/CachyOS-Settings/refs/tags/1.4.9/usr/lib/systemd/system/system.slice.d/10-oomd-per-slice-defaults.conf
+	source = systemd-oomd-defaults-cachyos-1.4.9-session.conf::https://raw.githubusercontent.com/CachyOS/CachyOS-Settings/refs/tags/1.4.9/usr/lib/systemd/user/session.slice.d/10-ignore-session-slice.conf
+	source = systemd-oomd-defaults-cachyos-1.4.9-generator::https://raw.githubusercontent.com/CachyOS/CachyOS-Settings/refs/tags/1.4.9/usr/lib/systemd/user-generators/cachyos-oomd-generator
+	sha256sums = 4a428558b1936b01eeed5714ce1886d8febf7557c669d451558316e65abe8f6b
+	sha256sums = 806e6963480166682b812ba36692c8741864cb1aa36a18144330e77f06707115
+	sha256sums = 3d9d4d5090634bed44486e1d0099258dad7bbf3bc3643c4f719129cd66b6e091
+
+pkgname = systemd-oomd-defaults-cachyos
