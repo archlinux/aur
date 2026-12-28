@@ -1,13 +1,14 @@
 pkgbase = choria-git
 	pkgdesc = Finally, an MMORPG that's all about grinding and doing chores
-	pkgver = v1.1.1.r20.g19e3295
+	pkgver = v1.1.2.r509.gec13db0
 	pkgrel = 1
 	url = https://choria.gitlab.io
 	arch = i686
 	arch = x86_64
 	license = GPL3
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libstdc++
+	depends = libgcc
 	depends = sdl3
 	depends = openal
 	depends = libvorbis
