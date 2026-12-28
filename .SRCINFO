@@ -1,19 +1,19 @@
 pkgbase = wavy-bin
 	pkgdesc = YouTube Music als Desktop-App: Equalizer, Live-Wallpaper, Karaoke-Lyrics, Discord-Status, Zusammen hören, RGB im Beat.
-	pkgver = 1.1.7
+	pkgver = 1.1.8
 	pkgrel = 1
 	url = https://jedplayyt.github.io/wavy/
 	arch = x86_64
 	license = LicenseRef-unknown
 	depends = electron45
 	depends = python
-	provides = wavy=1.1.7
+	provides = wavy=1.1.8
 	conflicts = wavy
-	source = wavy-1.1.7.deb::https://github.com/JedPlayYT/wavy/releases/download/v1.1.7/Wavy-1.1.7-amd64.deb
+	source = wavy-1.1.8.deb::https://github.com/JedPlayYT/wavy/releases/download/v1.1.8/Wavy-1.1.8-amd64.deb
 	source = wavy.js
 	source = wavy.sh
-	sha256sums = 339f70e30d23f6edb0cf7843eed811a8c5fde81068e83c99e753239e31c23d6e
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 12529da94880608ecb67ca429c24371ec8d43f7dfa821ee7401b8a1e5126d578
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = wavy-bin
