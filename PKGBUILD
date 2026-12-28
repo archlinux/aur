@@ -1,7 +1,7 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=paseo-bun-bin
 pkgver=0.22.4
-pkgrel=7
+pkgrel=8
 pkgdesc='Paseo native Bun AOT desktop and daemon with Elysia, Tauri v2 and UI performance patches (release binaries)'
 arch=('x86_64')
 url='https://github.com/maci0/paseo-bun'
@@ -14,12 +14,12 @@ provides=("paseo-bun=$pkgver")
 conflicts=('paseo-bun')
 options=('!strip' '!debug')
 _upstreamver=0.22.4
-_distver=0.22.4-bun.7
+_distver=0.22.4-bun.8
 _release=bun-aot-v${_distver}
 source=("paseo-bun-desktop-${_distver}-linux-x64-aot-r${pkgrel}.tar.gz::${url}/releases/download/${_release}/paseo-bun-desktop-${_distver}-linux-x64-aot.tar.gz"
         "${url}/releases/download/${_release}/paseo-gpui-${_distver}-linux-x64.tar.gz")
-sha256sums=('3f725cf9e90eccd7f23ccabb79d44de1b147ab99471c2a8b220a436b444df3f0'
-            'ed972b3bf0ad8375aede475ebb0e208a9cb7876e9e5c8c5e2135293718c8673c')
+sha256sums=('1c152644e72d1ed77ccd20b6fca99f023ebcae28dddef0de10f6c2411235b810'
+            '41247da0fdd0752cb67242e86982dad14b11b758d4961232301296c8b4efde19')
 
 check() {
   [[ $("$srcdir/paseo-bun/paseo-bun" --version) == "$_upstreamver" ]]
