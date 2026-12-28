@@ -1,6 +1,6 @@
 pkgbase = agent-kwin
 	pkgdesc = MCP server and CLI for Linux desktop GUI automation on KDE Plasma 6 Wayland
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/isac322/agent-kwin
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = agent-kwin
 	provides = kwin-mcp
 	conflicts = kwin-mcp
 	replaces = kwin-mcp
-	source = agent-kwin-1.0.2.tar.gz::https://github.com/isac322/agent-kwin/archive/refs/tags/v1.0.2.tar.gz
-	sha256sums = e664fc8c9a75809566847ec633d10d25c1c1244077786721a3805705117d3382
+	source = agent-kwin-1.1.0.tar.gz::https://github.com/isac322/agent-kwin/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 0f5823a352dc636b6e4c0ad7468fbf3039fd17e31a57629523afa8a6bcd4a6aa
 
 pkgname = agent-kwin

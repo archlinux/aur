@@ -1,7 +1,7 @@
 # Maintainer: crl <crl18039102576@126.com>
 
 pkgname=agent-kwin
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="MCP server and CLI for Linux desktop GUI automation on KDE Plasma 6 Wayland"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ provides=('kwin-mcp')
 conflicts=('kwin-mcp')
 replaces=('kwin-mcp')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e664fc8c9a75809566847ec633d10d25c1c1244077786721a3805705117d3382')
+sha256sums=('0f5823a352dc636b6e4c0ad7468fbf3039fd17e31a57629523afa8a6bcd4a6aa')
 
 prepare() {
   cd "$pkgname-$pkgver/crates/$pkgname"
