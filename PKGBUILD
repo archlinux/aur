@@ -1,6 +1,6 @@
 # Maintainer: James H <james@jamesmcmahon.co.uk>
 pkgname=linear-electron
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Unofficial Linear desktop app (linear-electron)'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ conflicts=(linear-electron-git linear-electron-bin linear-electron-appimage )
 options=('!strip' '!debug')
 depends=('electron44' 'xdg-utils')
 makedepends=('jq')
-source=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.2/linear-electron-0.2.2.tar.gz)
-sha256sums=(e909bb20de314247e9faef402c29fe13fd6e8cfeebfe23424e0cabd3e00431ff)
+source=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.3/linear-electron-0.2.3.tar.gz)
+sha256sums=(59521a37cc729b64abe5979e89e29e3fd384e80d7491a2519346aadcb893c7c9)
 
 package() {
   cd "linear-electron-$pkgver"
