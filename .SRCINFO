@@ -1,14 +1,14 @@
 pkgbase = ladybug-bin
 	pkgdesc = In-process property graph database management system (GDBMS) built for query speed and scalability
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://ladybugdb.com
 	arch = x86_64
 	license = MIT
 	replaces = kuzu-bin
-	source = ladybug-bin-v0.24.0.tar.gz::https://github.com/ladybugdb/ladybug/releases/download/v0.24.0/lbug_cli-linux-x86_64.tar.gz
-	source = libladybug-bin-v0.24.0.tar.gz::https://github.com/ladybugdb/ladybug/releases/download/v0.24.0/liblbug-linux-x86_64.tar.gz
-	sha256sums = 86b810f293364747368f4730db82ba47463867b1cbc9ff261affe3049bf387a9
-	sha256sums = 3a2214065255dde3172523f93e5df627cf957e66caa273cc745a70b88b8aaff3
+	source = ladybug-bin-v0.24.1.tar.gz::https://github.com/ladybugdb/ladybug/releases/download/v0.24.1/lbug_cli-linux-x86_64.tar.gz
+	source = libladybug-bin-v0.24.1.tar.gz::https://github.com/ladybugdb/ladybug/releases/download/v0.24.1/liblbug-linux-x86_64.tar.gz
+	sha256sums = 429bff2dde2e464f16a8fe3387bbff45df167cac3e900fa4b6263a04addaa27a
+	sha256sums = a9bf7cebb2f6e8f4c2429792dca31c425dba85e6dbe47bad4491e934b96794da
 
 pkgname = ladybug-bin
