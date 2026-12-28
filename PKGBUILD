@@ -1,6 +1,6 @@
 # Maintainer: safalski serena@safallama.com.np
 pkgname=rawdogg
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 pkgdesc="Nepali typing trainer. No IME, no translation layer."
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'libxkbcommon' 'xkeyboard-config' 'sqlite' 'noto-fonts' 'gcc-libs' 'glibc')
 makedepends=('git' 'cmake' 'ninja')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('ef18df30e0c882d1866cbb1711cb8fb5d07f3422ace41a677a14e9d3e9614a93')
+sha256sums=('9b6c9a39f36452994230128201840fbf5241487e71190a0b86e81c134e3311ff')
 
 build() {
   cmake -S "$pkgname" -B build -G Ninja -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr -Wno-dev
