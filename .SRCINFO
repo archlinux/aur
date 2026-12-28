@@ -1,13 +1,13 @@
 pkgbase = rhai-tools
 	pkgdesc = Tools for the Rhai language, including rhai-repl, rhai-run, and rhai-dbg
-	pkgver = 1.27.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://rhai.rs/
 	arch = x86_64
 	license = APACHE
 	license = MIT
 	makedepends = cargo
-	source = rhai-1.27.0.tar.gz::https://github.com/rhaiscript/rhai/archive/v1.27.0.tar.gz
-	sha256sums = 27f8b34917a778116bd5959a1b3064f1c4cdb2e3153cf31d13c8ea2cbd30e937
+	source = rhai-1.28.0.tar.gz::https://github.com/rhaiscript/rhai/archive/v1.28.0.tar.gz
+	sha256sums = 4d5b2de774c912ec1a8a0e064faeaa51fc2fedafe72feb09f5b8127e11cbd3fe
 
 pkgname = rhai-tools
