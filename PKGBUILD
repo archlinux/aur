@@ -2,7 +2,7 @@
 _base=findiff
 pkgname=python-${_base}
 pkgdesc="Python package for finite difference derivatives in any number of dimensions"
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 arch=(any)
 url="https://github.com/maroba/${_base}"
@@ -11,7 +11,7 @@ depends=(python-scipy python-sympy)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(https://pypi.org/packages/source/${_base::1}/${_base}/${_base}-${pkgver}.tar.gz)
-sha512sums=('ffe20fa4130cdf96cf1668b51f6b73a35cf1a862fbfd230c357ddef2f0b4693a3894297709ff12108c386dd4d329fda1ee49e8c34b4502afdc985c4a847dac19')
+sha512sums=('93d4d9d838e34c6fb96c81988e198460a6678aec86e12d124d00344119f418682af77fe3a8c828784a34148a7ca60d1890962f9fcd5136b7cef35860490564de')
 
 build() {
   cd ${_base}-${pkgver}
