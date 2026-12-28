@@ -1,6 +1,6 @@
 pkgbase = keen-code-bin
 	pkgdesc = Context-aware terminal coding agent
-	pkgver = 0.81.0
+	pkgver = 0.82.0
 	pkgrel = 1
 	url = https://github.com/mochow13/keen-code
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = keen-code-bin
 	provides = keen-code
 	conflicts = keen-code
 	options = !debug
-	source_x86_64 = keen-code-bin-0.81.0-x86_64.tar.gz::https://github.com/mochow13/keen-code/releases/download/v0.81.0/keen_0.81.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 5b24912eaf31a5f956b7d128a5bfe754d409ba72d36a71d02abab94c8d5fd07a
-	source_aarch64 = keen-code-bin-0.81.0-aarch64.tar.gz::https://github.com/mochow13/keen-code/releases/download/v0.81.0/keen_0.81.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 17926a6d2936e9999a53072604b9b90f27cded7d1b13cfe6751d675847be5325
+	source_x86_64 = keen-code-bin-0.82.0-x86_64.tar.gz::https://github.com/mochow13/keen-code/releases/download/v0.82.0/keen_0.82.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = fd369d4f3bae6f623badf8f91c2334f0bf3b49124e2043b6e0d50716c0fc980e
+	source_aarch64 = keen-code-bin-0.82.0-aarch64.tar.gz::https://github.com/mochow13/keen-code/releases/download/v0.82.0/keen_0.82.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 565064a736cd64371911f599733bb073b1c39064b369907c4d17d1ccbc7afe06
 
 pkgname = keen-code-bin
