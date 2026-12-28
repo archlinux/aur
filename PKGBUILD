@@ -1,5 +1,5 @@
 pkgname=verde-bin
-pkgver=0.1.140
+pkgver=0.1.141
 pkgrel=1
 pkgdesc='Desktop GUI for coding agents like Codex and OpenCode'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/JonathanRiche/verde/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'abe880b3760966d3a64b65aeed121935980d6b6b10bfb1342ba3ef63c31abf2f'
+  '55e570edad51192a96de7b4aef3f8012c0a2cb813570d28fc73d027d199b9ee8'
   '9952749c80ab34ca65ef1b4e8653dcf5760361aecc44dfd7dc398d991e7d9f3e'
 )
 
