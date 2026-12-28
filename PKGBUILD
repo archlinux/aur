@@ -2,7 +2,7 @@
 _base=K3D
 pkgname=python-${_base,,}
 pkgdesc="3D visualization library"
-pkgver=3.3.1
+pkgver=3.4.1
 pkgrel=1
 arch=(any)
 url="https://github.com/${_base}-tools/${_base}-jupyter"
@@ -13,7 +13,7 @@ makedepends=(python-build python-installer python-hatch-nodejs-version python-ha
 checkdepends=(python-pytest)
 optdepends=('jupyterlab: for notebook support')
 source=(${_base}-jupyter-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('bd16bf7e8f93d20d8813477df43968203e00bf10f14a8c2776eb80981ddf172a5d3673161e1aeda9bebd13ce709c410efd05f27363a7064d471a07dd39d6e3eb')
+sha512sums=('930685cad55a29eb401250161c66dcfae8b5ecae82a1a5c1e39795004b9ec1c6c084bf7c62e8fbaa62d155f2366626bbbe799d4eaf69cd947050c220c2e99de7')
 
 build() {
   cd ${_base}-jupyter-${pkgver}
