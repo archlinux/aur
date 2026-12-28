@@ -15,18 +15,21 @@
 # ffmpeg) through a RUNPATH that points at the upstream build tree and ends in
 # an empty entry, i.e. the current directory. It is rewritten to $ORIGIN/../lib.
 #
-# This tracks the beta lane only. There is no stable caldera-music-bin yet:
-# stable (1.1.0) still ships the older layout (wrapper script, upgrade.sh, no
-# share/ web app, no calderactl). A stable package will follow once it matches
-# beta. Upstream publishes no checksums, so the sums below are pinned from the
+# This tracks the beta channel, which like upstream's `install.sh --beta` means
+# the newest build across the stable and beta lanes. caldera-music-bin tracks
+# stable only.
+#
+# Upstream publishes no checksums, so the sums below are pinned from the
 # downloaded tarballs.
 #
 # To bump:
+#   curl -fsSL https://releases.caldera.homes/music/headless/latest/latest.json
 #   curl -fsSL https://releases.caldera.homes/music/headless/beta/latest/latest.json
+#   take whichever version is newer,
 #   then set _upver, run updpkgsums, makepkg --printsrcinfo > .SRCINFO
 #
 pkgname=caldera-music-beta-bin
-_upver=1.2.0-beta.38
+_upver=1.2.1
 pkgver=${_upver//-/}
 pkgver=${pkgver//beta./beta}
 pkgrel=1
@@ -55,9 +58,9 @@ noextract=("caldera-music-$_upver-x86_64.tar.gz"
            "caldera-music-$_upver-armv7h.tar.gz")
 sha256sums=('f7cfc22555d54cad4f907e2edc539266ee6a5916e48d3d169f015abe1415fc89'
             '912fb61bce6c0888bd5154c1e3fd12a141a7509f3e3c3b56f288bae6249ba922')
-sha256sums_x86_64=('3bce64630ed27f1c9dae3d380e6c939d5a3e28a6af6aae4b2209a3307c139907')
-sha256sums_aarch64=('56700b07edf1315261e1476ab89fcfcb368820d62d812c29a58432e59606b304')
-sha256sums_armv7h=('411779f403ac4501f40002d53df3cc3f1e4f321a2e06a56b61c4397bd447af9c')
+sha256sums_x86_64=('284e32c37bf557c5059b8e546c926eb5c3fc440a2b8e3e887c766896246c5f90')
+sha256sums_aarch64=('bf8f75dadc8887a237c099e073213d3cf8edac63e8c6de2df7494edcb9f043fc')
+sha256sums_armv7h=('99a8caf5e0eaa75139483d29b22a8b21b0b886b76cb6c3879eac9af90148f09a')
 
 prepare() {
     rm -rf caldera-music
