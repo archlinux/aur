@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=seriation
-_pkgver=1.6.0
+_pkgver=1.6.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,7 +31,6 @@ checkdepends=(
   r-umap
 )
 optdepends=(
-  r-cba
   r-corrgram
   r-corrplot
   r-corrr
@@ -39,26 +38,23 @@ optdepends=(
   r-dendextend
   r-dendser
   r-doparallel
-  r-dplyr
   r-dt
   r-ga
   r-ggplot2
-  r-heatmaply
   r-keras
   r-knitr
   r-rmarkdown
   r-rtsne
   r-scales
   r-smacof
-  r-tensorflow
   r-testthat
   r-umap
   r-vegan
   r-viridis
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ac4c3b71dc79d24196c7921254e92092')
-b2sums=('b20341bc09db2fc17e7fb49c1ca55bd4bdc11264ab0d1f7f5edacd0befdc63991dfcaaad9d7d1da312b0f8dbd947b12f81b3f1c9b440967c81017b41727393d6')
+md5sums=('fa17149d531c5da8fbc72bcee198964e')
+b2sums=('009eb0556249e6a922f29b2eaca6ed430bf2a36f831663f5fc3894fb5923faaca61d37cd7f7f3d5b2098ed6474252bd061ab7903ec829dcfbf40a634691820f2')
 
 build() {
   mkdir build
