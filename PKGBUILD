@@ -4,12 +4,12 @@
 
 pkgname=flightgear-openscenegraph-git
 pkgver=3.6.5.r206.g9090931c7
-pkgrel=5
+pkgrel=6
 pkgdesc="An open source, high performance real-time graphics toolkit"
 arch=(x86_64)
 url="https://gitlab.com/flightgear/openscenegraph"
 license=('custom:OSGPL')
-depends=(glibc gcc-libs ffmpeg4.4 libglvnd libxinerama)
+depends=(glibc libgcc libstdc++ ffmpeg4.4 libglvnd libxinerama)
 makedepends=(git cmake fontconfig gdal gst-plugins-base-libs jasper librsvg libvncserver openexr poppler-glib)
 
 # fail to build with: opencascade
