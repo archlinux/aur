@@ -2,20 +2,19 @@
 # Builds nib from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-nib
 _app=nib
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="A fast modal editor for the terminal: Vim keys, language servers, git and a file tree with no plugins to set up"
+pkgdesc="A minimal code editor with Vim keys, made to review the code your AI agent writes"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'ripgrep')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'ripgrep')
 optdepends=('git: change marks, blame, diffs and the git graph'
             'wl-clipboard: share the clipboard on Wayland'
-            'xclip: share the clipboard on X11'
-            'ttf-geist-mono-nerd: file icons, any Nerd Font works')
+            'xclip: share the clipboard on X11')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('b14c0f9e7ec424062127baef3984083e401a338aa685f1f6959efc67389722f3')
+sha256sums=('cdd47d80c05c0866dcaf39e5d06d501cd838a8391a89f274548b7dc023347687')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
