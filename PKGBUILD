@@ -2,12 +2,12 @@
 
 pkgname=matrirc
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="irc gateway to matrix"
 arch=(x86_64)
 url="https://github.com/martinetd/matrirc"
 license=('WTFPL')
-depends=('gcc-libs' 'glibc' 'openssl' 'sqlite')
+depends=('glibc' 'libgcc' 'openssl' 'sqlite')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/martinetd/${pkgname}/archive/refs/tags/${pkgver}.tar.gz"
         "${pkgname}.service"
@@ -21,7 +21,10 @@ sha256sums=('a139d022b23951694f403f7b392d72ff887f26f3dce394f4c1f796f3054116d1'
 prepare() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  # update openssl related crates to follow system openssl version,
+  # otherwise build() fails due to version mismatch.
+  cargo update openssl openssl-sys
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
