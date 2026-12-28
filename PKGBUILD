@@ -1,7 +1,7 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Nextcloud FUSE client: on-demand download, offline pinning and two-way sync'
 arch=('x86_64' 'aarch64')
@@ -31,6 +31,11 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p ncfuse
+  mkdir -p "$srcdir/completions"
+  target/release/ncfuse completions bash > "$srcdir/completions/ncfuse"
+  target/release/ncfuse completions zsh > "$srcdir/completions/_ncfuse"
+  target/release/ncfuse completions fish > "$srcdir/completions/ncfuse.fish"
+  target/release/ncfuse manpages "$srcdir/man"
 }
 
 check() {
@@ -48,6 +53,15 @@ package() {
     contrib/systemd/ncfuse@.service \
     contrib/systemd/ncfuse-headless@.service \
     contrib/systemd/ncfuse-applet.service
+  install -Dm644 contrib/ncfuse.desktop \
+    "$pkgdir/usr/share/applications/ncfuse.desktop"
+  install -Dm644 "$srcdir/completions/ncfuse" \
+    "$pkgdir/usr/share/bash-completion/completions/ncfuse"
+  install -Dm644 "$srcdir/completions/_ncfuse" \
+    "$pkgdir/usr/share/zsh/site-functions/_ncfuse"
+  install -Dm644 "$srcdir/completions/ncfuse.fish" \
+    "$pkgdir/usr/share/fish/vendor_completions.d/ncfuse.fish"
+  install -Dm644 -t "$pkgdir/usr/share/man/man1" "$srcdir/man/"*.1
   install -Dm644 contrib/config.example.toml \
     "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
