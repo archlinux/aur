@@ -2,7 +2,7 @@
 
 pkgname=miao-bin
 _pkgname=miao
-pkgver=0.5.50
+pkgver=0.5.51
 pkgrel=1
 pkgdesc="Terminal AI coding agent that works with your own model providers"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/miao-linux-x64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/miao-linux-arm64.tar.gz")
-sha256sums_x86_64=('26fc324ac1b04baf56c553804b8cb0057aeb548134e265d81affcdc5f632407a')
-sha256sums_aarch64=('91b1dc8063bd7e463035cb17d4625228e5e6c5110f5d5ddbb80f8307f9ec6cd3')
+sha256sums_x86_64=('46aafc8bfa5bef750917e480f8240f55c759fb2c125cdbc0aa17def3631ee054')
+sha256sums_aarch64=('b94a3b196aa6909fbc292f888942e9db58610e0538b4606cb303696c2c87f689')
 
 package() {
   install -Dm755 miao miao-remote -t "${pkgdir}/usr/bin"
