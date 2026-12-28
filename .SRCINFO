@@ -1,13 +1,13 @@
 pkgbase = npq
 	pkgdesc = Safely install npm packages by auditing them before the install stage
-	pkgver = 3.27.9
+	pkgver = 3.27.10
 	pkgrel = 1
 	url = https://github.com/lirantal/npq
 	arch = any
 	license = Apache-2.0
 	depends = nodejs>=24
 	depends = npm>=11.10
-	source = npq-3.27.9.tar.gz::https://github.com/lirantal/npq/archive/refs/tags/v3.27.9.tar.gz
-	sha256sums = 864d817d6fbdefaf623b012d1c0b456342055307f8954854ec1bfb8eabd773ab
+	source = npq-3.27.10.tar.gz::https://github.com/lirantal/npq/archive/refs/tags/v3.27.10.tar.gz
+	sha256sums = 43ca21da055eb7f655e4efd77c829d6820511ee2d2bf12f9483c9844fc0bf0b0
 
 pkgname = npq
