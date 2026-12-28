@@ -1,0 +1,16 @@
+pkgbase = python-charcut
+	pkgdesc = Character-based MT evaluation and difference highlighting
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://github.com/BramVanroy/CharCut
+	arch = any
+	license = GPL-3.0-only
+	checkdepends = python-pytest
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	source = charcut-1.1.1.tar.gz::https://github.com/BramVanroy/CharCut/archive/refs/tags/v1.1.1.tar.gz
+	sha256sums = 3a24d5a1c7a75da1123877bba90c4be895510bf1552300f16e3adcb3d7806b84
+
+pkgname = python-charcut
