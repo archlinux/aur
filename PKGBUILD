@@ -1,7 +1,7 @@
 # Maintainer: Chuanshanjia <1845776552@qq.com>
 
 pkgname=qualcomm-software-center
-pkgver=1.34.0
+pkgver=1.35.0
 pkgrel=1
 pkgdesc="Qualcomm Software Center - Discover and download software distributions, service tasks, tools and change requests"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!emptydirs')
 source=("https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_Software_Center/Linux/Debian/${pkgver}/QualcommSoftwareCenter${pkgver}.Linux-x86.deb"
         "qualcomm-software-center.sh"
         "qualcomm-software-center.install")
-sha256sums=('a99c7736c43cd4d2c55ab7f422a16320838a022ee5a7f753f42c5d3aa91e809f'
+sha256sums=('7a7c02b8309a8188d59f94bca7922dea4f391eb0c16f459b9ab04d2401d3570a'
             '0fc617df91468164544287aefecc2ed2d46be6883ae391df23d56c1c00b02d44'
             '98afada75658fbd6b03a53f0e09120b18b236b09965a8acecbf14aceead081f5')
 
