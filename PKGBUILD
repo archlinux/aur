@@ -12,7 +12,7 @@ set -u
 pkgname='ckmame'
 #pkgname+='-git'
 pkgver=3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='check ROM sets for MAME'
 arch=('i686' 'x86_64')
 url='https://www.nih.at/ckmame/'
@@ -23,6 +23,7 @@ depends=('glibc' 'gcc-libs' 'zlib>=1.1.2' 'libxml2' 'libzip>=1.8.0' 'sqlite3')
 depends+=('libarchive') # optional, but always available in Arch
 makedepends=('cmake')
 checkdepends=('perl')
+options=('!debug')
 #_verwatch=("${url}" '.*Current version: \([0-9\.]\+\).*' 'f')
 _giturl='https://github.com/nih-at/ckmame'
 _verwatch=("${url}" "${pkgname}-\([0-9\.]\+\)\.tar\.xz" 'l')
@@ -44,14 +45,15 @@ if [ "${pkgname%-git}" != "${pkgname}" ] || [ ! -z "${_commit}" ]; then
   provides=("${_srcdir}=${pkgver%.r*}")
   conflicts=("${_srcdir}")
 pkgver() {
+  local -
   set -u
   cd "${_srcdir}"
   git describe --long --tags --abbrev=7 | sed -e 's:^v::g' -e 's/\([^-]*-g\)/r\1/' -e 's/-/./g'
-  set +u
 }
 fi
 
 prepare() {
+  local -
   set -u
   cd "${_srcdir}"
   local _pt
@@ -65,10 +67,10 @@ prepare() {
   done
   #cd '..'; cp -pr "${_srcdir}" 'a'; ln -s "${_srcdir}" 'b'; cd "${_srcdir}"; false
   # diff -pNaru5 'a' 'b' > 'new.patch'
-  set +u
 }
 
 build() {
+  local -
   set -u
   cd "${_srcdir}"
   if [ ! -d 'build.Arch' ]; then
@@ -82,17 +84,17 @@ build() {
     popd > /dev/null
   fi
   make -C 'build.Arch' VERBOSE=1
-  set +u
 }
 
 check() {
+  local -
   set -u
   cd "${_srcdir}"
   make -C 'build.Arch' test
-  set +u
 }
 
-package() {
+ackage() {
+  local -
   set -u
   cd "${_srcdir}"
 
@@ -100,7 +102,6 @@ package() {
 
   # Install a license file
   install -Dm644 'LICENSE' -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  set +u
 }
 
 set +u
