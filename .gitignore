@@ -1,0 +1,10 @@
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!*.patch
+!PKGBUILD
+!actual-ai.service
+!actual-ai.sysusers
+!actual-ai.tmpfiles

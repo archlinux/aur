@@ -1,0 +1,4 @@
+[actual-ai]
+source = "git"
+git = "https://github.com/sakowicz/actual-ai.git"
+include_regex = '[0-9.]+'
