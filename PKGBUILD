@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
-pkgver=0.0.9
+pkgver=0.0.10
 pkgrel=1
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (source build)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,9 @@ depends=(
   'libxrandr'
 )
 # Build against the exact V, vc, and vlang/ui commits pinned by upstream
-# witty (.github/scripts/install-v.sh and install-ui.sh), patched via
-# .github/scripts/patch-v.sh, instead of the rolling distro vlang package.
+# witty (.github/scripts/install-v.sh and install_ui.vsh/install-ui.sh),
+# applying .github/scripts/patch-v.sh when present (required for 0.0.9;
+# retired for upcoming unpatched upstream V releases).
 makedepends=(
   'clang'
   'fontconfig'
@@ -41,31 +42,33 @@ optdepends=(
 )
 provides=('witty')
 conflicts=('witty-bin')
-_vcommit=e83d5a08c41121a418b345bf2a88f47d84eef025
-_vccommit=dcf7c6cafab57381d087aa7d63de2e22e229cf6f
-_uicommit=f4e1cfb82d6f304e5b59592506b6f50d58e0083e
+_vcommit=abb0ed032a38b4830b3198cd508ef89ce24699bb
+_vccommit=188583a143782b69329b3d453217a2b5a05c2668
+_uicommit=dcdfbf56aea88fff443897a386297c4567526ffb
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
         "v-${_vcommit}.tar.gz::https://github.com/vlang/v/archive/${_vcommit}.tar.gz"
         "vc-${_vccommit}.tar.gz::https://github.com/vlang/vc/archive/${_vccommit}.tar.gz"
         "ui-${_uicommit}.tar.gz::https://github.com/vlang/ui/archive/${_uicommit}.tar.gz")
-sha256sums=('f6be669bf86eee069ee5849145d97d12bac432a91e5d772f637bdad48acccf94'
-            'fddb54b2a99d161a90e22d531d46fec257a23fdca1baed7657bc82e28053089d'
-            '11b6b8cfcc2aeec33a2957eae3209eef0cfd0ade2428cb274bc97da344390dc9'
-            '6a45738e1b19438dadb7048fd3507fe8bbb9719f35ed441c53b33a11e1333d6a')
+sha256sums=('ffbaea1f442f02cfa392149b0c7a54175992ffa778864f0c535c9247668e1e0a'
+            'aa279833c85933722318454a5e6f1d035b07ab2aa16a1105a27e530f726113e2'
+            'b942f06b159d5c4cdafa0741a60b4ddc5a61f72f1a7079fbef3deddb665d932d'
+            'b0deef7e857d201de65cdffa0b747c6af50e7661f5eb91dfdaacd3dabfab398c')
 
 prepare() {
   local v_dir="${srcdir}/v-${_vcommit}"
   local witty_dir="${srcdir}/witty-${pkgver}"
 
-  if [[ ! -d "${v_dir}/.git" ]]; then
-    git -C "$v_dir" init --quiet
-    git -C "$v_dir" config user.name "AUR Builder"
-    git -C "$v_dir" config user.email "builder@localhost"
-    git -C "$v_dir" add -A
-    git -C "$v_dir" commit --quiet -m "base"
-  fi
+  if [[ -f "${witty_dir}/.github/scripts/patch-v.sh" ]]; then
+    if [[ ! -d "${v_dir}/.git" ]]; then
+      git -C "$v_dir" init --quiet
+      git -C "$v_dir" config user.name "AUR Builder"
+      git -C "$v_dir" config user.email "builder@localhost"
+      git -C "$v_dir" add -A
+      git -C "$v_dir" commit --quiet -m "base"
+    fi
 
-  bash "${witty_dir}/.github/scripts/patch-v.sh" "$v_dir" Linux
+    bash "${witty_dir}/.github/scripts/patch-v.sh" "$v_dir" Linux
+  fi
 
   rm -rf "${v_dir}/vc"
   mv "${srcdir}/vc-${_vccommit}" "${v_dir}/vc"
@@ -98,6 +101,12 @@ build() {
 package() {
   install -dm755 "${pkgdir}/usr"
   cp -a "${srcdir}/stage/usr/." "${pkgdir}/usr/"
+
+  for doc in LICENSE NOTICE; do
+    if [[ -f "${srcdir}/witty-${pkgver}/${doc}" ]]; then
+      install -Dm644 "${srcdir}/witty-${pkgver}/${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
+    fi
+  done
 
   for desktop in "${pkgdir}"/usr/share/applications/*.desktop; do
     [[ -f "$desktop" ]] || continue
