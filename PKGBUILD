@@ -16,9 +16,9 @@
 # package; both conflict, and this one sorts first for provider prompts.
 
 pkgname=unsloth-llama.cpp-rocm-bin
-pkgver=b13683.mix.249bb36
-_commit='b13683-mix-249bb36'
-pkgrel=2
+pkgver=b13729.mix.2232914
+_commit='b13729-mix-2232914'
+pkgrel=1
 # namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
 # lookups and redirections are unavailable; skip detection there so it can
 # still lint the metadata. Real makepkg (host and chroot) is unrestricted.
