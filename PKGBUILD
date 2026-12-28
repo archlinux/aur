@@ -1,6 +1,6 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 pkgname=tmuxai
-pkgver=2.7.0
+pkgver=2.7.1
 pkgrel=1
 pkgdesc='AI-powered, non-intrusive terminal assistant for tmux'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 depends=('tmux' 'glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/alvinunreal/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a64d54e0cfc79ceef0b97403abbc241f66651fbc1a93f76b246462b6940dce65')
+sha256sums=('46a3a47b13adfae8eb66832e4b278e533408536e779040a4b565c67beae8583b')
 
 build() {
     cd "$pkgname-$pkgver"
