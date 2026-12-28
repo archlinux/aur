@@ -14,7 +14,7 @@
 # build()).
 pkgbase=nimdow-wl-git
 pkgname=(nimdow-wl-git nimdow-wl-desktop-git)
-pkgver=0.11.1.r608.g4442645
+pkgver=0.12.0.r610.gf3e79ed
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url='https://github.com/Vyrnexis/nimdow-wl'
