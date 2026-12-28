@@ -20,8 +20,7 @@ depends=('glibc' 'libgcc' 'bzip2')
 
 options=('!strip' '!lto')
 
-source=("git+https://github.com/${pkgauthor}/${pkgname}.git?tag=${_gitversion}")
-sha256sums=('SKIP')
+source=("git+https://github.com/${pkgauthor}/${pkgname}.git#tag=${_gitversion}")
 
 
 validpgpkeys=(
@@ -74,3 +73,4 @@ package() {
 	install -Dm644 "completions/msb.bash" "${pkgdir}/usr/share/bash-completion/completions/msb"
 	install -Dm644 "completions/msb.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/msb.fish"
 }
+sha256sums=('51efb90ea0a3218e4035c86129d749a219a6f0f1fe87d9b562fe0db3eace4e0b')
