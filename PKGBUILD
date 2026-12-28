@@ -1,18 +1,17 @@
 # Maintainer: tunalad <tunalad@proton.me>
 pkgname=hlam
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Half-Life Asset Manager'
 arch=('x86_64')
 url='https://github.com/SamVanheer/HalfLifeAssetManager'
 license=('custom:HLAM')
 depends=(
     'glibc'
-    'gcc-libs'
+    'libgcc'
+    'libstdc++'
     'openal'
     'qt5-base'
-    'qt5-x11extras'
-    'qt5-tools'
 )
 makedepends=()
 source=("https://github.com/SamVanheer/HalfLifeAssetManager/releases/download/HLAM-V${pkgver}/halflifeassetmanager_${pkgver}_amd64.deb"
