@@ -1,11 +1,11 @@
 pkgbase = linuxfiles-bin
 	pkgdesc = Moved to creel-bin: LinuxFiles is called Creel now (empty package)
 	pkgver = 0.1.0alpha18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MemerGamer/Creel
 	install = linuxfiles-bin.install
 	arch = any
 	license = MIT
-	depends = creel-bin>=0.1.0alpha18
+	optdepends = creel-bin: LinuxFiles under its new name
 
 pkgname = linuxfiles-bin

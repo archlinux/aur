@@ -1,10 +1,11 @@
 post_install() {
   cat <<'EOF'
-==> LinuxFiles is called Creel now and comes from the package creel-bin.
-==> Your settings, tags and saved passwords are taken over at the first start of Creel.
-==> This package is empty. Remove it and keep Creel with:
-      sudo pacman -D --asexplicit creel-bin
+==> LinuxFiles is called Creel now. This package is empty; the app is in creel-bin.
+==> Install Creel from the AUR, for example:
+      paru -S creel-bin
+==> Then remove this package:
       sudo pacman -R linuxfiles-bin
+==> Your settings, tags and saved passwords are taken over at the first start of Creel.
 EOF
 }
 
