@@ -1,8 +1,8 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # Contributor: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname=goenv
-pkgver=3.2.3
+pkgver=3.2.4
 pkgrel=1
 pkgdesc="Like pyenv and rbenv, but for Go."
 license=(MIT)
@@ -12,7 +12,7 @@ depends=(bash)
 makedepends=(go)
 checkdepends=(git)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056')
+sha256sums=('17c9d570b33aeb15a242145fc258220f540e285704445c4a2551226dd1c9ae87')
 
 prepare() {
     cd "$srcdir/$pkgname-$pkgver"

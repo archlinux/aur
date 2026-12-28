@@ -1,6 +1,6 @@
 pkgbase = goenv
 	pkgdesc = Like pyenv and rbenv, but for Go.
-	pkgver = 3.2.3
+	pkgver = 3.2.4
 	pkgrel = 1
 	url = https://github.com/go-nv/goenv
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = goenv
 	checkdepends = git
 	makedepends = go
 	depends = bash
-	source = goenv-3.2.3.tar.gz::https://github.com/go-nv/goenv/archive/3.2.3.tar.gz
-	sha256sums = 8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056
+	source = goenv-3.2.4.tar.gz::https://github.com/go-nv/goenv/archive/3.2.4.tar.gz
+	sha256sums = 17c9d570b33aeb15a242145fc258220f540e285704445c4a2551226dd1c9ae87
 
 pkgname = goenv
