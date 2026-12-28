@@ -1,6 +1,6 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky-bin
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (pre-built binary)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/cranky-v${pkgver}-${CARCH}.tar.gz"
         "cranky.service::${url}/raw/v${pkgver}/contrib/systemd/cranky.service"
         "cranky-uwsm.service::${url}/raw/v${pkgver}/contrib/systemd/cranky-uwsm.service")
-sha256sums=('630fb724dffa64638d58ba476807c90b38d24f780e3e9bea80135c629a989290'
+sha256sums=('cb69bc49e15d63db2775455768d4162b2f9fe0a1c8d106b54be11c189dba2876'
             'e3a56c7a2b8475f6f0a0908e8d91c0b1bcc965f6e3fdf51834a9359d76d446d4'
             'b763a0d9cdea72b009466e03fec984ae069dd3f373346c869ce4edd87f7c0382')
 
