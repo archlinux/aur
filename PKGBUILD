@@ -1,7 +1,7 @@
 # Maintainer: Stéphane Jourdois <stephane@jourdois.fr>
 # Rename to PKGBUILD when publishing the wlr-utils-bin AUR package.
 pkgname=wlr-utils-bin
-pkgver=1.12.2
+pkgver=1.12.3
 pkgrel=1
 pkgdesc='Native screen tools for wlroots compositors: pick, switch, capture, inspect and annotate (prebuilt binaries)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('wlr-utils')
 conflicts=('wlr-utils')
 _archive="wlr-utils-$CARCH-unknown-linux-gnu"
 source=("$_archive-$pkgver.tar.xz::$url/releases/download/v$pkgver/$_archive.tar.xz")
-sha256sums=('cd2003abe7b1b7a66acbe43c5ea8a3c48cdf22324a13bcfeda3be01029b47d70')
+sha256sums=('564213d88c0631084d08da871e923f5f413576d2336cab5af4a5920f48183329')
 
 package() {
 	# The cargo-dist archive unpacks into a single top-level directory named after
