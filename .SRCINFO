@@ -1,0 +1,25 @@
+pkgbase = soroi-chat-bin
+	pkgdesc = Chat: channels and direct messages of your Soroi workspace, live in a native window (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = xdg-utils: open links, files and the Soroi sign-in
+	optdepends = zenity: pick files with the attach button
+	provides = soroi-chat
+	conflicts = soroi-chat
+	options = !debug
+	source_x86_64 = soroi-chat-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-chat-v0.1.0/soroi-chat-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d32c35583706d8bc409909dd04aa445da3707ad447e1b6300351d11f1e87492f
+
+pkgname = soroi-chat-bin
