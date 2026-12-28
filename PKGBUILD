@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=logchef-bin
-pkgver=2.10.0
+pkgver=2.11.0
 pkgrel=1
 pkgdesc="Self-hosted log analytics for ClickHouse, VictoriaLogs and Grafana Loki"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/logchef_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/logchef_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('f5c41075c6f5357de26a0063d6f799db102e090f1049cb24e9956ced7e0f0fd7')
-sha256sums_aarch64=('230c6fa7403f354dc920636485ff20a7f5ca553caa07bbcd03c103e584d777cc')
+sha256sums_x86_64=('6e323ee35320fc4b771bc156dd7f28964dbef2e35b860e03dd5a5afc3c7574bf')
+sha256sums_aarch64=('5add041713ae8a571fd85f3dabb717211ec59885fe7a87e77c8e2454b265295e')
 
 package() {
   install -Dm755 "logchef" "${pkgdir}/usr/bin/logchef"
