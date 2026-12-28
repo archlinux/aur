@@ -1,0 +1,18 @@
+pkgbase = mcore-bin
+	pkgdesc = MCore — Lightweight GTK4/Libadwaita hardware control and installer assistant for MSI laptops (msi-ec)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/MerlinHermes04/MCore
+	arch = x86_64
+	license = MIT
+	depends = gtk4
+	depends = libadwaita
+	depends = polkit
+	optdepends = dkms: install msi-ec kernel module via DKMS
+	optdepends = git: clone msi-ec source repository
+	provides = mcore
+	conflicts = mcore
+	source = https://github.com/MerlinHermes04/MCore/releases/download/v0.1.0/mcore-v0.1.0-x86_64-linux.tar.gz
+	sha256sums = 1edaeabd211bb587ac717e9f0e7502e67527682eca899415a62aecbf9fee8951
+
+pkgname = mcore-bin
