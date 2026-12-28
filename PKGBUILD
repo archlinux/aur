@@ -1,10 +1,10 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tcltk2
-_pkgver=1.2-11
+_pkgver=1.6.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=6
+pkgrel=1
 pkgdesc="Tcl/Tk Additions"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -13,9 +13,14 @@ depends=(
   r
   tk
 )
+optdepends=(
+  r-covr
+  r-knitr
+  r-rmarkdown
+)
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8c2bb042e85986436eaf4b3e49e242ec')
-b2sums=('4864384637398419273373e7778a116cd9042278282eb2259aa6d1540524ed5b06edcd1a5606ec9ae118b72987bfd7a3202ad4a2e416040cc80b16a21f82834f')
+md5sums=('23e4cdc6c229a799c75e3684f2db6954')
+b2sums=('c516781bcb7a38905cf08088cb924a389b1613a18fcee686e704a8efb1e6af27f797728ba0afacc0aba95d7e80092e51f363fde3e0dd4f2c7178a5d546c1bb7b')
 
 build() {
   mkdir build
@@ -26,6 +31,5 @@ package() {
   install -d "$pkgdir/usr/lib/R/library"
   cp -a --no-preserve=ownership "build/$_pkgname" "$pkgdir/usr/lib/R/library"
 
-  install -d "$pkgdir/usr/share/licenses/$pkgname"
-  ln -s "/usr/lib/R/library/$_pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "$_pkgname/LICENSE.note" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

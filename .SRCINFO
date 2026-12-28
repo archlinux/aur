@@ -1,14 +1,17 @@
 pkgbase = r-tcltk2
 	pkgdesc = Tcl/Tk Additions
-	pkgver = 1.2.11
-	pkgrel = 6
+	pkgver = 1.6.1
+	pkgrel = 1
 	url = https://cran.r-project.org/package=tcltk2
 	arch = any
 	license = LGPL-3.0-only AND LicenseRef-tcltk2
 	depends = r
 	depends = tk
-	source = https://cran.r-project.org/src/contrib/tcltk2_1.2-11.tar.gz
-	md5sums = 8c2bb042e85986436eaf4b3e49e242ec
-	b2sums = 4864384637398419273373e7778a116cd9042278282eb2259aa6d1540524ed5b06edcd1a5606ec9ae118b72987bfd7a3202ad4a2e416040cc80b16a21f82834f
+	optdepends = r-covr
+	optdepends = r-knitr
+	optdepends = r-rmarkdown
+	source = https://cran.r-project.org/src/contrib/tcltk2_1.6.1.tar.gz
+	md5sums = 23e4cdc6c229a799c75e3684f2db6954
+	b2sums = c516781bcb7a38905cf08088cb924a389b1613a18fcee686e704a8efb1e6af27f797728ba0afacc0aba95d7e80092e51f363fde3e0dd4f2c7178a5d546c1bb7b
 
 pkgname = r-tcltk2
