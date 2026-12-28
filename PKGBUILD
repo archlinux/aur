@@ -3,7 +3,7 @@
 
 pkgname=qoredb-bin
 _pkgname=qoredb
-pkgver=0.1.42
+pkgver=0.1.44
 pkgrel=1
 pkgdesc="Next gen database client — lightweight alternative to DBeaver/pgAdmin (binary release)"
 arch=('x86_64')
@@ -33,7 +33,7 @@ options=('!strip' '!debug')
 
 _deb="QoreDB_${pkgver}_amd64.deb"
 source=("${_deb}::${url}/releases/download/v${pkgver}/QoreDB_${pkgver}_amd64.deb")
-sha256sums=('cd69054241c196a0279acc4446bff7b19e17df60418c417cb76fbe35438a8945')
+sha256sums=('821f830352df54bf1612c2d8748056fc50d2d97dc8a57f1456e7879a01d83432')
 
 noextract=("${_deb}")
 
