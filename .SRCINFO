@@ -1,6 +1,6 @@
 pkgbase = mimic-bpf-git
 	pkgdesc = eBPF UDP -> TCP obfuscator
-	pkgver = 0.7.1.r6.5df4c27
+	pkgver = 0.7.2.r18.7586fd3
 	pkgrel = 1
 	url = https://github.com/hack3ric/mimic
 	arch = x86_64
@@ -12,26 +12,14 @@ pkgbase = mimic-bpf-git
 	makedepends = bpf
 	makedepends = ruby-ronn-ng
 	makedepends = libbpf
-	makedepends = libffi
 	makedepends = libxdp
+	depends = glibc
+	depends = libgcc
+	depends = libbpf
+	optdepends = libxdp: Load multiple XDP programs on one network interface
+	provides = mimic-bpf
+	conflicts = mimic-bpf
 	source = git+https://github.com/hack3ric/mimic#branch=master
 	b2sums = SKIP
 
 pkgname = mimic-bpf-git
-	depends = glibc
-	depends = libgcc
-	depends = libbpf
-	depends = libffi
-	depends = mimic-bpf-modules=0.7.1.r6.5df4c27
-	optdepends = libxdp: Load multiple XDP programs on one network interface
-	provides = mimic-bpf
-	conflicts = mimic-bpf
-
-pkgname = mimic-bpf-dkms-git
-	pkgdesc = eBPF UDP -> TCP obfuscator - DKMS module
-	arch = any
-	depends = dkms
-	provides = mimic-bpf-modules=0.7.1.r6.5df4c27
-	provides = mimic-bpf-dkms
-	conflicts = mimic-bpf-modules=0.7.1.r6.5df4c27
-	conflicts = mimic-bpf-dkms
