@@ -1,6 +1,6 @@
 pkgbase = freefall-bin
 	pkgdesc = Native Linux WebRTC client and click-through ink overlay for OpenAI Skydive
-	pkgver = 0.19.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/colonelpanic8/freefall
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = freefall-bin
 	conflicts = freefall
 	conflicts = freefall-git
 	options = !debug
-	source = https://github.com/colonelpanic8/freefall/releases/download/v0.19.0/freefall-v0.19.0-linux-x86_64.tar.gz
-	sha256sums = a9fabe8300f409f158fc44a7c08a6855a994df56d03ec1a454188d7d3c0b9b5e
+	source = https://github.com/colonelpanic8/freefall/releases/download/v0.20.0/freefall-v0.20.0-linux-x86_64.tar.gz
+	sha256sums = 2b180753d37e1a44f1b29a411d7fca15a6da9f38cf4e62f2c9f7db74ce68431d
 
 pkgname = freefall-bin
