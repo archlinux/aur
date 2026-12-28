@@ -1,5 +1,5 @@
 # Maintainer: Felipe BF <fprgw32 at gmail dot com>
-# Maintainer: Mark Wagie <mark.wagie@proton.me>
+# Contributor: Mark Wagie <mark.wagie@proton.me>
 
 _name=python-libei
 pkgname="${_name}"
