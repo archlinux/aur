@@ -1,8 +1,8 @@
 # Maintainer: TheGuit <theguit@theguit.net>
 # Published by TheGuit/arkeep-aur until arkeep-io/arkeep#334 lets GoReleaser publish it.
 pkgname='arkeep-agent-bin'
-pkgver=0.13.2
-pkgrel=2
+pkgver=0.14.0
+pkgrel=1
 pkgdesc='Arkeep backup agent (restic-based), prebuilt binary'
 url='https://github.com/arkeep-io/arkeep'
 arch=('aarch64' 'armv7h' 'x86_64')
@@ -19,9 +19,9 @@ options=('!strip' '!debug')
 
 _release="https://github.com/arkeep-io/arkeep/releases/download/v${pkgver}"
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::${_release}/arkeep-agent_linux_arm64.tar.gz")
-sha256sums_aarch64=('ff01694145a53e81fcc825ab37bd23ecc211801b8568e3839e6ec8394ef145f1')
-sha256sums_armv7h=('c4de1c8e45b6c2fce608996892532d6fc5652b29a893f59b3c20a9c0a792b59c')
-sha256sums_x86_64=('d004fe7902cdcb538c2e20c766e445e31c06f12c1fa27e08126925d2b95fa316')
+sha256sums_aarch64=('371a00de9108f06e51c0dde43ea487da0868bd49af632b35b233b86fea02f6b1')
+sha256sums_armv7h=('6b4ef63a58971db4d32f51803913ee4cbed91360426b3efd6aafe45f2e2add11')
+sha256sums_x86_64=('379f02927eff7f6f322a9a78ba5ae35901811dd57ace2bda2d5c4286ec0681f8')
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::${_release}/arkeep-agent_linux_arm.tar.gz")
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::${_release}/arkeep-agent_linux_amd64.tar.gz")
 
