@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=thinkrail-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Vibe code with pi in a lightweight, real IDE - The Vibe You Need'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ provides=('thinkrail')
 conflicts=('thinkrail')
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/JetBrains/thinkrail/releases/download/v${pkgver}/thinkrail-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/JetBrains/thinkrail/releases/download/v${pkgver}/thinkrail-linux-arm64")
-sha256sums_x86_64=('0d4f9eab18f585097231a8f67bbc48840c124e3f0afe81fed4cf183d0f78652c')
-sha256sums_aarch64=('f3afce8d480d203095d398202100b98fc1ddd688918931257329e33b362e4129')
+sha256sums_x86_64=('5ae641d77495f3cef7c404ebf3f0550419ceab37442e00b9a99e377a6d9c4060')
+sha256sums_aarch64=('aa405b55a15689c0700774c438c0f861d79b078fcb3966c00990d17ebedf74a4')
 
 package() {
   local source_file
