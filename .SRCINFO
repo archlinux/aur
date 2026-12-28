@@ -21,6 +21,6 @@ pkgbase = ialauncher-git
 	source = ialauncher::git+https://github.com/rtts/ialauncher.git
 	source = 0001-Add-CLI-options-list-download-start.patch
 	sha256sums = SKIP
-	sha256sums = 8ef8dba23442dfb2a811ff1657e9b0f677864a7182a65621a587a4ee4d74a4f4
+	sha256sums = b922bdb97e256c221640ba6b81a30fa09e184eee1c655b03c8d6b0337ea215e4
 
 pkgname = ialauncher-git
