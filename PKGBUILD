@@ -5,7 +5,7 @@
 # TODO: Upstream license is unknown
 
 pkgname=bug-clicker-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Customizable desktop pet clicker"
 arch=('any')
@@ -18,7 +18,7 @@ source=("bug-clicker-${pkgver}.asar::https://github.com/BUG-INVADE/Bug-Clicker-d
         "bug-clicker.sh"
         "bug-clicker.desktop")
 noextract=("bug-clicker-${pkgver}.asar")
-sha256sums=('d939e0a5b1e88b9478d574b04bcc34ec5d8b8f37b88fd97669e368983a5e4947'
+sha256sums=('2be5697626b27b9786176f330225ab06bf2d51f961f8c6f45067ef124990735a'
             'b596a32feac2f57a5477695bd80fc5807aadd7038771c64df73d3e831656ffc6'
             'd2be2320d010908592fe869c88e86c2dd8666a3bbf86efa97dfc99894e7beedd')
 
