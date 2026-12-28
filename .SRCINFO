@@ -5,6 +5,7 @@ pkgbase = actual-ai
 	url = https://github.com/sakowicz/actual-ai
 	arch = x86_64
 	arch = aarch64
+	arch = riscv64
 	license = MIT
 	makedepends = npm
 	makedepends = node-gyp

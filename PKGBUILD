@@ -3,7 +3,7 @@ pkgname=actual-ai
 pkgver=3.3.4
 pkgrel=1
 pkgdesc="Automatic classification of transactions for Actual Budget using AI (OpenAI, Anthropic, Gemini, Ollama)"
-arch=('x86_64' 'aarch64')
+arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/sakowicz/actual-ai"
 license=('MIT')
 depends=('nodejs>=22')
