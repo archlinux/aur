@@ -1,13 +1,13 @@
 pkgbase = rwork
 	pkgdesc = 润工作整合即时沟通、云文档、音视频会议、工作台等功能于一体，助力个人与企业开启未来办公新模式！
-	pkgver = 7.32.0
+	pkgver = 7.54.4
 	pkgrel = 1
 	url = https://rwork.crc.com.cn/gxlog/index.html
 	arch = x86_64
 	license = LicenseRef-rwork
 	options = !strip
 	options = !debug
-	source = https://rwork.crc.com.cn/download/Rwork3.0-linux_x64-7.32.0.deb
-	md5sums = 3ea588611a117c2b6d1ebd4b1d27d266
+	source = https://rwork.crc.com.cn/download/Rwork3.0-linux_x64-7.54.4.deb
+	md5sums = f8a62ebb108b60bf42d37f8227eaf2a4
 
 pkgname = rwork
