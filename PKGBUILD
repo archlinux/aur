@@ -10,6 +10,7 @@
 # stay in lib32-gst-plugins-bad instead of their own packages.
 # Upstream: https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer
 
+# Not in Arch: set either of these to 1 in the environment to skip building those packages
 declare -Ii LIB32GST_DISABLE_AV LIB32GST_DISABLE_BAD
 
 pkgbase=lib32-gst-bad-ugly
@@ -115,11 +116,10 @@ makedepends=(
 checkdepends=(xorg-server-xvfb)
 # Used by the jifmux test, which is skipped without it
 ((LIB32GST_DISABLE_BAD)) || checkdepends+=(lib32-libexif)
-options=(!debug)
 
 _archsrc="https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/raw/$pkgver-$pkgrel_arch"
 source=(
-	"git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git#tag=$pkgver"
+	"git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git?signed#tag=$pkgver"
 
 	# Arch's patch to disable broken tests
 	"0001-HACK-meson-Disable-broken-tests.patch::$_archsrc/0001-HACK-meson-Disable-broken-tests.patch?ref_type=tags&inline=false"
@@ -138,12 +138,7 @@ b2sums=('c8d33de7c40943877a65714523fb4dbf2dc16e6e5d953450e8dded9d60d4bcdfc44ea0a
         'f8c9252c286339c92ae857b3d1f20448759cc8cf07bb7ac55a2aaa4207858cff5b26bea867f1ffd166f2f45f4faf9a3e1ec29a6db344017c15d3c3dd34adba8e'
         '5fbe1068a3ea83be1e252cf946fb3ad7f66d56dfc4bdff04d543155801624b7d9e9cd54113a5403d1ba0f1812dc663094a105ddc86c43fcee9d269c58e0b307f'
         'a32f12fccc2931532363ab25f6f14ddb22be40bb2598749650f0c15fb10a6b52c27bcd66657d56c9fe708306469ec8da351bd906ad21744f4e3feb77094a4217')
-#validpgpkeys=(D637032E45B8C6585B9456565D2EEE6F6F349D7C) # Tim Müller <tim@gstreamer-foundation.org>
-
-pkgver() {
-	cd gstreamer
-	git describe --tags | sed 's/[^-]*-g/r&/;s/-/+/g'
-}
+validpgpkeys=(D637032E45B8C6585B9456565D2EEE6F6F349D7C) # Tim Müller <tim@gstreamer-foundation.org>
 
 prepare() {
 	cd gstreamer
@@ -231,6 +226,7 @@ build() {
 		-D gst-plugins-bad:wasapi=disabled
 		-D gst-plugins-bad:wpe=disabled
 		-D gst-plugins-ugly:sidplay=disabled
+		-D libnice=disabled
 		-D orc-source=system
 		-D package-origin="https://www.archlinux.org/"
 
@@ -270,8 +266,7 @@ build() {
 		-D gst-plugins-bad:ladspa-rdf=enabled
 
 		# Disabled for lack of a 32-bit dependency
-		-D libnice=disabled		# no lib32-libnice
-		-D gst-plugins-bad:webrtc=disabled	# needs libnice
+		-D gst-plugins-bad:webrtc=disabled	# no lib32-libnice
 		-D gst-plugins-bad:chromaprint=disabled	# no lib32-chromaprint
 		-D gst-plugins-bad:lc3=disabled		# no lib32-liblc3
 		-D gst-plugins-bad:ldac=disabled	# no lib32-libldac
@@ -335,6 +330,7 @@ _install_bin() {
 package_lib32-gst-plugins-bad-libs() {
 	pkgdesc+=" - bad"
 	depends=("${_core_depends[@]}" "${_bad_libs_depends[@]}")
+	# The -latest packages are the former names of these packages
 	replaces=('lib32-gst-plugins-bad-libs-latest')
 
 	_root; local files=(

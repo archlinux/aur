@@ -92,12 +92,12 @@ pkgbase = lib32-gst-bad-ugly
 	makedepends = lib32-ffmpeg
 	makedepends = lib32-glib2
 	makedepends = lib32-glibc
-	options = !debug
-	source = git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git#tag=1.28.10
+	source = git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git?signed#tag=1.28.10
 	source = 0001-HACK-meson-Disable-broken-tests.patch::https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/raw/1.28.10-2/0001-HACK-meson-Disable-broken-tests.patch?ref_type=tags&inline=false
 	source = 0002-Allow-disabling-gstreamer.patch
 	source = 0003-HACK-meson-Disable-broken-tests-lib32.patch
 	source = 0004-camerabin-Fix-timer-callback-in-test.patch
+	validpgpkeys = D637032E45B8C6585B9456565D2EEE6F6F349D7C
 	b2sums = c8d33de7c40943877a65714523fb4dbf2dc16e6e5d953450e8dded9d60d4bcdfc44ea0aaa8de43e70b71f4f3adc3da50bd1b2e1fb6d645981fd78cca5e891e50
 	b2sums = df25383dc8c77f8b4b31e634001abd1438d88eb9cc42c55473ce8b6461db506e234ffd4905a00fe3c434a0ce63e187ccb38d37ed7808bd7be3c3e4c02f426b8c
 	b2sums = f8c9252c286339c92ae857b3d1f20448759cc8cf07bb7ac55a2aaa4207858cff5b26bea867f1ffd166f2f45f4faf9a3e1ec29a6db344017c15d3c3dd34adba8e
