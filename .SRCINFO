@@ -1,0 +1,18 @@
+pkgbase = maverick
+	pkgdesc = Scrolling tiling window manager for X11 with live window previews and TOML configuration
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/Azytar/Maverick
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = libx11
+	depends = libxcb
+	optdepends = alacritty: default terminal shortcut
+	optdepends = rofi: default application launcher shortcuts
+	source = maverick-2.0.0.tar.gz::https://github.com/Azytar/Maverick/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 6ee4668a8617c854fa09767b6801e86593bf4c29074772ebc2d89562836ed699
+
+pkgname = maverick
