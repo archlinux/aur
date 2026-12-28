@@ -1,7 +1,7 @@
 # Maintainer: jsjolund <j dot sjolund at gmail dot com>
 
 pkgname=zabbix-agent2-plugin-nvidia-gpu
-pkgver=8.0.0
+pkgver=8.0.1
 pkgrel=1
 epoch=1
 pkgdesc="Loadable plugin for Nvidia GPU integration in Zabbix agent2"
@@ -15,7 +15,7 @@ source=(
 	"$url/$pkgname-$pkgver.tar.gz"
 	"nvidia.conf"
 )
-sha256sums=("d973861871828f2275bd8d6c13257aa0c380f61a4096333143a15bf2da329bb4"
+sha256sums=("54c3a479bd1c2c7a0071d2b9faf29ec2a32c18cb67d2794ac68f5654094a0d14"
             "a1bc60b828016590d0606bc194c393e792c257114addb9347969d79711ac0f2d")
 
 build() {

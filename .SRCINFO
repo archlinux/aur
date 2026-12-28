@@ -1,6 +1,6 @@
 pkgbase = zabbix-agent2-plugin-nvidia-gpu
 	pkgdesc = Loadable plugin for Nvidia GPU integration in Zabbix agent2
-	pkgver = 8.0.0
+	pkgver = 8.0.1
 	pkgrel = 1
 	epoch = 1
 	url = https://cdn.zabbix.com/zabbix-agent2-plugins/sources/nvidia-gpu
@@ -8,12 +8,12 @@ pkgbase = zabbix-agent2-plugin-nvidia-gpu
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	depends = zabbix-agent2>=8.0.0
+	depends = zabbix-agent2>=8.0.1
 	depends = nvidia-utils
 	backup = etc/zabbix/zabbix_agent2.d/plugins.d/nvidia.conf
-	source = https://cdn.zabbix.com/zabbix-agent2-plugins/sources/nvidia-gpu/zabbix-agent2-plugin-nvidia-gpu-8.0.0.tar.gz
+	source = https://cdn.zabbix.com/zabbix-agent2-plugins/sources/nvidia-gpu/zabbix-agent2-plugin-nvidia-gpu-8.0.1.tar.gz
 	source = nvidia.conf
-	sha256sums = d973861871828f2275bd8d6c13257aa0c380f61a4096333143a15bf2da329bb4
+	sha256sums = 54c3a479bd1c2c7a0071d2b9faf29ec2a32c18cb67d2794ac68f5654094a0d14
 	sha256sums = a1bc60b828016590d0606bc194c393e792c257114addb9347969d79711ac0f2d
 
 pkgname = zabbix-agent2-plugin-nvidia-gpu
