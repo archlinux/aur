@@ -2,7 +2,7 @@
 
 pkgname=mind-elixir
 _pkgname=mind-elixir
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc='Lightweight privacy-focused mind mapping tool (prebuilt binary)'
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('NOASSERTION')
 depends=('gtk3' 'hicolor-icon-theme' 'webkit2gtk-4.1')
 provides=("mind-elixir-bin=${pkgver}")
 options=('!strip')
-source=("Mind.Elixir_${pkgver}_amd64.deb::https://github.com/SSShooter/Mind-Elixir-App-Release/releases/download/app-v${pkgver}/Mind.Elixir_${pkgver}_amd64.deb")
-sha256sums=('5f5551dcd7e8168702f54ae8d08c9b1b32baaf83917aa772b5b227898170385d')
+source=("Mind.Elixir_${pkgver}_amd64.deb::https://github.com/SSShooter/Mind-Elixir-App-Release/releases/download/v${pkgver}/Mind.Elixir_${pkgver}_amd64.deb")
+sha256sums=('b85d5aded1103c2a146979fcb36998654cc1df67a5b0dd0a497babb3cbec17b1')
 
 package() {
   local _extractdir
