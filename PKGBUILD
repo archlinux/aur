@@ -1,7 +1,7 @@
 # Maintainer: Eli Fereira <eli@fereira.net>
 
 pkgname=colibri-social-bin
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Call, chat, and hang out on a platform built for you!"
 url="https://github.com/colibri-social/colibri.social"
@@ -29,7 +29,7 @@ source=(
   "LICENSE_$pkgver::$_rawurl/LICENSE"
 )
 sha256sums=(
-  'e4367f9eca53217b73bae88008aa7850e7a5cb3eb9f1093b60e280ff5b7d3c13'
+  '2fab43acb76263b44142f411b3c5615efa27e813106eed2916d4c07851335230'
   'SKIP'
 )
 
