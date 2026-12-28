@@ -1,0 +1,101 @@
+# These functions do what upstream's install.sh does after "pacman -U". pacman
+# runs as root, so they reach into the systemd of the user.
+
+# _user_systemctl <user> <arguments>
+_user_systemctl() {
+  local user="$1"
+  shift
+  systemctl --user -M "$user@" "$@" </dev/null 2>/dev/null
+}
+
+# Whoever called pacman through sudo, doas or pkexec, else whoever sits at the
+# PC. Prints nothing if that is nobody but root.
+_installing_user() {
+  local user="${SUDO_USER:-${DOAS_USER:-}}" session
+  if [ -z "$user" ] && [ -n "${PKEXEC_UID:-}" ]; then
+    user="$(id -nu "$PKEXEC_UID" 2>/dev/null)"
+  fi
+  if [ -z "$user" ] || [ "$user" = root ]; then
+    user=""
+    session="$(loginctl show-seat seat0 -P ActiveSession 2>/dev/null)"
+    if [ -n "$session" ] && [ "$(loginctl show-session "$session" -P Class 2>/dev/null)" = user ]; then
+      user="$(loginctl show-session "$session" -P Name 2>/dev/null)"
+    fi
+  fi
+  [ "$user" = root ] || echo "$user"
+}
+
+# _first_start <user>: turn on the start with the desktop, start the host and
+# open the console in the browser. Fails if the user has no desktop running.
+_first_start() {
+  _user_systemctl "$1" daemon-reload
+  _user_systemctl "$1" enable --quiet rubylight.service || return 1
+  _user_systemctl "$1" show-environment | grep -qE '^(WAYLAND_)?DISPLAY=.' || return 1
+  # Only once pacman is done: its hooks reload the user's systemd, and a start
+  # at the same moment fails. ExitType: the browser may live on in this unit.
+  systemd-run --user -M "$1@" --quiet --collect -p ExitType=cgroup \
+    /bin/sh -c 'n=0
+      while [ -e /var/lib/pacman/db.lck ] && [ "$n" -lt 600 ]; do sleep 1; n=$((n + 1)); done
+      exec /usr/bin/rubylight-start' </dev/null 2>/dev/null
+}
+
+# Restart the host of every user who runs it, so it does not keep running the
+# old version. Not during a stream: Rubylight blocks sleep for as long as one
+# runs.
+_restart_hosts() {
+  local unit uid user
+  systemctl list-units 'user@*.service' --state=active --plain --no-legend |
+    while read -r unit _; do
+      uid="${unit#user@}"
+      uid="${uid%.service}"
+      user="$(id -nu "$uid" 2>/dev/null)" || continue
+      _user_systemctl "$user" is-active --quiet rubylight.service || continue
+      if systemd-inhibit --list --no-legend | grep -q "^Rubylight  *$uid .* block *\$"; then
+        echo ">>> Rubylight is streaming. Restart it afterwards to use the new version:"
+        echo "      systemctl --user restart rubylight.service"
+      else
+        _user_systemctl "$user" daemon-reload
+        _user_systemctl "$user" restart --no-block rubylight.service
+      fi
+    done
+}
+
+post_install() {
+  local user
+  sh /usr/lib/rubylight/postinstall
+
+  if [ -d /run/systemd/system ]; then
+    user="$(_installing_user)"
+    if [ -n "$user" ] && _user_systemctl "$user" is-active --quiet rubylight.service; then
+      # upstream's own package was here before and its host still runs
+      _restart_hosts
+      return 0
+    fi
+    _restart_hosts
+    if [ -n "$user" ] && _first_start "$user"; then
+      echo ">>> Rubylight starts as soon as pacman is done, and from now on with your"
+      echo "    desktop. Set a password in the browser window: https://localhost:47990"
+      return 0
+    fi
+  fi
+
+  echo ">>> Open Rubylight from the application menu, or run rubylight-start as your"
+  echo "    own user. Its console opens in your browser: https://localhost:47990"
+}
+
+post_upgrade() {
+  sh /usr/lib/rubylight/postinstall
+  [ ! -d /run/systemd/system ] || _restart_hosts
+}
+
+post_remove() {
+  cat <<'MSG'
+
+  Rubylight keeps running until you stop it, as your own user:
+
+    systemctl --user disable --now rubylight.service
+
+  Settings and pairings stay in ~/.config/rubylight.
+
+MSG
+}
