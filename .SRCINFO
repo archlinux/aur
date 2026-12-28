@@ -1,0 +1,17 @@
+pkgbase = python-coheriq
+	pkgdesc = A dispatch decorator framework for QC and HPC
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/Qiskit/coheriq
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = python
+	source = coheriq::git+https://github.com/Qiskit/coheriq.git#tag=0.2.0
+	b2sums = 7db3cf24d30f4288e9674cf00950be4c758843e01b87a8785b78e2b0cee457aa0b57fa2d69530e869bd005494dd65052784fd6d9973a884743d0cce0c4a4dcde
+
+pkgname = python-coheriq
