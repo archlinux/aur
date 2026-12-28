@@ -7,7 +7,7 @@
 # binary, see resinview-bin.
 
 pkgname=resinview
-pkgver=0.9.4
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="Prepare and check resin (MSLA) prints: orient, support, hollow and slice STL to .pm7, analyse sliced files"
 # cimgui-go ships its prebuilt Dear ImGui and GLFW for x86-64 Linux only.
@@ -24,7 +24,7 @@ conflicts=('resinview-bin')
 # Go side's C code against them buys nothing and can break the link.
 options=('!lto')
 source=("git+https://git.spectronet.org/public-access/resinview.git#tag=v${pkgver}")
-sha256sums=('1bc212f94b4c67f7545bfaa0dba3725c3ddad3d4e68fbadddf1037a0a0847b87')
+sha256sums=('74ba76b61ac574c5c7ed7eb75c7938d9f9f7a2420ca9cab3389ced38cd1c5e38')
 
 prepare() {
   cd resinview
