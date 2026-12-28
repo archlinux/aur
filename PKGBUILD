@@ -2,7 +2,7 @@
 
 pkgname=arkha-bin
 _pkgname=arkha
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc='A fast graphical file manager (prebuilt binary)'
 arch=('x86_64')
@@ -43,7 +43,7 @@ options=('!debug')
 # locale/, manual/, LICENSE and README.md. The checksum is set for each release (updpkgsums, then
 # makepkg --printsrcinfo > .SRCINFO).
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz")
-sha256sums_x86_64=('7e9414cf0ad30fec677bf5dd51ed4c24caee0d7987261bbea752d32b98837b87')
+sha256sums_x86_64=('935ffb9017a1b83ac5ad06b2b04837629c1c32f462736bb3c4070590ee78d170')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH"
