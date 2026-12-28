@@ -1,13 +1,13 @@
 pkgbase = ps3-disc-dumper-bin
 	pkgdesc = A handy utility to make decrypted PS3 disc dumps
 	pkgver = 4.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/13xforever/ps3-disc-dumper
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = zlib
-	depends = gcc-libs
+	depends = libstdc++
 	provides = ps3-disc-dumper
 	conflicts = ps3-disc-dumper
 	options = !strip

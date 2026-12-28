@@ -1,14 +1,14 @@
 # Maintainer: Viraaj Basi <viraajbasi@gmail.com>
 pkgname=ps3-disc-dumper-bin
 pkgver=4.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A handy utility to make decrypted PS3 disc dumps"
 arch=('x86_64')
 provides=('ps3-disc-dumper')
 conflicts=('ps3-disc-dumper')
 url="https://github.com/13xforever/ps3-disc-dumper"
 license=('MIT')
-depends=('glibc' 'zlib' 'gcc-libs')
+depends=('glibc' 'zlib' 'libstdc++')
 options=('!strip')
 source=(
 	"https://github.com/13xforever/${pkgname/-bin/}/releases/download/v${pkgver}/${pkgname/-bin/}_linux_v${pkgver}.zip"
