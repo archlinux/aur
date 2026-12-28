@@ -1,7 +1,7 @@
 # Maintainer: Adiker <https://github.com/Adiker>
 # SPDX-License-Identifier: GPL-3.0-only
 pkgname=lumalink-bin
-pkgver=0.4.4
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Desktop controller for Bluetooth Low Energy lights (prebuilt)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 _archive="lumalink-$pkgver-1-x86_64.pkg.tar.zst"
 source=("$url/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('d0a7f8c84d7cd52e3d4cf81b52f8340602a795ea05d71583e360a977888decfb')
+sha256sums=('7f20567d58e45ffe9d842a7bc840c70d30078d4dc856ce74fff46e390dea180e')
 
 package() {
     bsdtar -xf "$srcdir/$_archive" -C "$pkgdir" usr
