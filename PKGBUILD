@@ -1,6 +1,6 @@
 # Note: repository is not public yet
 pkgname=bakbak-bin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Offline push-to-talk voice dictation (prebuilt binary)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ depends=(
 )
 install=bakbak.install
 source=("bakbak-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/v${pkgver}/bakbak-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('ad69b38ff3bdec8ea947f225f07c7c1d706156b296f9252e858b2ed29dc6f784')
+sha256sums=('69047408daa53c20be53a37a22c930b4a97eb754fa291b5f082e3e3d9e249dcd')
 
 package() {
   cd "bakbak-${pkgver}-linux-x86_64"
