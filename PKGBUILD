@@ -1,18 +1,18 @@
 # Maintainer: Mazhar Hussain <realmazharhussain@gmail.com>
 pkgname=nautilus-code
-pkgver=0.5
+pkgver=0.6
 pkgrel=1
 pkgdesc="Adds right-click menu items to open current folder in code editors"
 arch=(any)
 url="https://github.com/realmazharhussain/nautilus-code"
 license=('AGPL3')
-depends=('libnautilus-extension')
+depends=('python-nautilus')
 makedepends=('git' 'meson')
 optdepends=("code: for 'Open in VSCode' menu item"
             "gnome-builder: for 'Open in Builder' menu item")
 backup=()
 source=("${pkgname}-${pkgver}.tar.gz"::"$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b395a29e412ee873a6a3108b4257837efc4cb8f2584a4f808cc9b720543e5065')
+sha256sums=('f110cf6a075d70a0ee8211d39e243feee126cbcba4ccc6daf4550af4f72f69c1')
 
 prepare() {
   cd "$srcdir/$pkgname-${pkgver}"
