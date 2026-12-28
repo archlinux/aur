@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=uu-remote-linux-bin
-pkgver=0.2.88
+pkgver=0.2.92
 pkgrel=1
 pkgdesc='Unofficial Linux host and viewer for NetEase UU Remote (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -49,8 +49,8 @@ sha256sums=(
   '1bba2b6ada40e980c23c4a78188d694e8c8bc39c3d39e9ffb8a41947501da48e'
   'df21d14e39e6912261e9ecdc2422d242612053beb2cbc3a8755938020abf3e6f'
 )
-sha256sums_x86_64=('c075a039a0cebb2212e9fbf4243f10519f9db4abaf7fb145b2890f1916ba0d14')
-sha256sums_aarch64=('9e541cb23563dd049747bd25545cc1aed9b2c84a990eaeea31de925ee6448c8a')
+sha256sums_x86_64=('6ed307269ff6dc27c43f847b444f46f871a58d9d9127198e93667d30c0963aee')
+sha256sums_aarch64=('cbd8481a0146d597de3967924e7ce528b5dac767ea897ed5618b78b6b31e3d4e')
 
 package() {
   local _dir="uu-remote-linux-v${pkgver}-${CARCH}-linux"
