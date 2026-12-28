@@ -1,6 +1,6 @@
 pkgbase = namida-beta-bin
 	pkgdesc = A Beautiful and Feature-rich Music Player, With YouTube & Video Support Built in Flutter
-	pkgver = 8.9.0
+	pkgver = 9.0.0
 	pkgrel = 1
 	url = https://github.com/namidaco/namida-snapshots
 	arch = x86_64
@@ -60,7 +60,7 @@ pkgbase = namida-beta-bin
 	depends = glibc
 	provides = namida
 	conflicts = namida
-	source = namida-v8.9.0-beta.linux.tar.gz::https://github.com/namidaco/namida-snapshots/releases/download/8.9.0-beta%2B261219180/namida-v8.9.0-beta.linux.tar.gz
-	sha256sums = c722a84971398338b7d3774b94b98d9a2399fbf526a95b41a62af7c22979a901
+	source = namida-v9.0.0-beta.linux.tar.gz::https://github.com/namidaco/namida-snapshots/releases/download/9.0.0-beta%2B261228186/namida-v9.0.0-beta.linux.tar.gz
+	sha256sums = 13478395430319e57b9235e3f079c9c73c9a98d965f7a33a1184ca87896d5591
 
 pkgname = namida-beta-bin
