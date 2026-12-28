@@ -1,6 +1,6 @@
 # Maintainer: mFat (https://github.com/mfat)
 pkgname=gtkghostty
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='GTK 4 terminal widget on libghostty-vt'
 arch=(x86_64 aarch64)
@@ -11,7 +11,7 @@ makedepends=(gobject-introspection meson vala)
 checkdepends=(python-gobject python-pytest xdotool xorg-server-xvfb xorg-xauth xorg-xmodmap)
 optdepends=('python-gobject: use from Python')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d4ec07f1d2fe7d5471e3076398cba46ebe15d806509b5704343f2e809bcdf192')
+sha256sums=('3c3e6c5c8a98468fa964b50ab1a6c1f210238c7d2c2edbd52169759b5b8a6d08')
 
 build() {
   arch-meson "$pkgname-$pkgver" build -Dvapi=true

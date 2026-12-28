@@ -1,6 +1,6 @@
 pkgbase = gtkghostty
 	pkgdesc = GTK 4 terminal widget on libghostty-vt
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/mfat/gtkghostty
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = gtkghostty
 	depends = libghostty-vt
 	depends = pango
 	optdepends = python-gobject: use from Python
-	source = gtkghostty-0.12.0.tar.gz::https://github.com/mfat/gtkghostty/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = d4ec07f1d2fe7d5471e3076398cba46ebe15d806509b5704343f2e809bcdf192
+	source = gtkghostty-0.13.0.tar.gz::https://github.com/mfat/gtkghostty/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 3c3e6c5c8a98468fa964b50ab1a6c1f210238c7d2c2edbd52169759b5b8a6d08
 
 pkgname = gtkghostty
