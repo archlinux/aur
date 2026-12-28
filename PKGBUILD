@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=packet
 pkgver=0.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A Quick Share client for Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nozwock/packet"
@@ -11,12 +11,14 @@ depends=(
   'libadwaita'
 )
 makedepends=(
+  'appstream'
   'blueprint-compiler'
   'cargo'
   'git'
   'meson'
   'protobuf'
 )
+checkdepends=('desktop-file-utils')
 optdepends=(
   'nautilus-python: Nautilus integration'
   'python-dbus: Needed for Nautilus extension'

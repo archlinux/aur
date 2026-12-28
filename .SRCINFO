@@ -1,11 +1,13 @@
 pkgbase = packet
 	pkgdesc = A Quick Share client for Linux
 	pkgver = 0.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nozwock/packet
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
+	checkdepends = desktop-file-utils
+	makedepends = appstream
 	makedepends = blueprint-compiler
 	makedepends = cargo
 	makedepends = git
