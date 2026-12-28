@@ -1,0 +1,22 @@
+pkgbase = squeezer
+	pkgdesc = Local desktop app to convert video, audio, images and PDFs, and compress images and PDFs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/rootedsage-sh/squeezer
+	arch = x86_64
+	license = MIT
+	license = OFL-1.1
+	checkdepends = ffmpeg
+	makedepends = cargo
+	makedepends = nasm
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = hicolor-icon-theme
+	optdepends = ffmpeg: convert audio and video files
+	options = !lto
+	source = squeezer-0.1.0.tar.gz::https://github.com/rootedsage-sh/squeezer/archive/refs/tags/v0.1.0.tar.gz
+	source = squeezer.desktop
+	sha256sums = aa4eab704fcc1552879308390eeaccc4c0dac7dc9f233879c8a9d458fbda0bab
+	sha256sums = 1d66b041a7730ee566a844b6a0e49db8b193af5ca01b5c2f1b31c666f0ce9d78
+
+pkgname = squeezer

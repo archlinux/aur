@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Squeezer
+Comment=Convert video, audio, images and PDFs
+Exec=squeezer %F
+Icon=squeezer
+Categories=Graphics;Utility;
+MimeType=application/pdf;image/jpeg;image/png;image/webp;image/gif;image/tiff;image/bmp;image/svg+xml;video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;audio/mpeg;audio/mp4;audio/x-wav;audio/flac;audio/ogg;
