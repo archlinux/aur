@@ -1,17 +1,18 @@
 # Maintainer: Adrian Grzeca <adrian@grzeca.me>
 
 pkgname=data2g
-pkgver=0.6.1
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='HF data modem on the SSTVAE OFDM waveform (VARA-compatible host ports, KISS): host, GUI and tools'
 arch=(x86_64 aarch64)
 url='https://github.com/arodland/Data2G'
 license=(Artistic-2.0 Apache-2.0)
-depends=(glibc libgcc libstdc++ hamlib qt6-base qt6-multimedia qt6-websockets zlib)
+# alsa-lib and libpulse: miniaudio, the sound card backend, opens them at run time.
+depends=(alsa-lib glibc hamlib libgcc libpulse libstdc++ qt6-base qt6-websockets zlib)
 makedepends=(cmake ninja)
 optdepends=('rtkit: real-time priority for the audio threads without extra permissions')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4cf43d3b83a87572bf811ae33b44df8da0c9373224bacad460bf2f12837794c0')
+sha256sums=('d802ff24e4c66fba1d62a4317ef1624c3a5ea3af5fc5005654db7dcdd2067a4f')
 
 build() {
     # System Hamlib (the same version upstream pins in native/cmake/hamlib.cmake),
