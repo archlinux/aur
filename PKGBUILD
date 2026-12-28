@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=xtool
-pkgver=1.25.1
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="Cross-platform Xcode replacement."
 arch=('x86_64')
@@ -21,7 +21,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/xtool-org/$pkgname/archive/refs/tags/$pkgver.tar.gz"
 )
-b2sums=('c6d72120906b922510b974a998b9acd1dbf10062913af882f7e446fcd021e481c2505ee8c87e1545d2708f0acfae4a29c51c4a78bebf8b6155047d551553991d')
+b2sums=('be7ec3a8eca4e6c1476744de5bea4485372d8f9f518249768e5989ef09190502407f12dc7cb04f1e0ba22d3db9b85d1b53ad3c766983fd596f9d54ff5731cd2d')
 
 build() {
   cd "$pkgname-$pkgver"
