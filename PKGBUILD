@@ -1,6 +1,6 @@
 # Maintainer: araaha <ara.ahady at gmail dot com>
 pkgname=yavcpdf
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='A minimal, keyboard-driven PDF viewer'
 arch=('x86_64')
@@ -30,7 +30,7 @@ optdepends=(
 )
 conflicts=('yavcpdf-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/araaha/yavcpdf/releases/download/v$pkgver/yavcpdf-$pkgver.tar.gz")
-sha256sums=('4c59c0b861ce5d3af1a5d0e3b482ce7d91d8207a81dba8744b83a312c2bcc813')
+sha256sums=('0c5f6bf19575665e8d29181b0d5806ee422fae9ecb52b8d502b8e31928e6a1e7')
 
 prepare() {
   cd "$pkgname-$pkgver"
