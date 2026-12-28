@@ -2,7 +2,7 @@
 
 pkgname=another-bin
 _pkgname=another
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Mirror and control Android phones from the desktop, with a CLI and an MCP server"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/zfinix
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/Another_${pkgver}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb")
 sha256sums=('a4e7ee481d42fd4e46eaaec7b5ca7b369e8bf08dff7718561fc4949da6b8d685')
-sha256sums_x86_64=('4a3024f045f15941f06c8e14528bc889fe4eea3635005805fd45fcac4a0d50a3')
+sha256sums_x86_64=('b87488066d502a8b73fac282e15e31bf1bf519415c03d958f691240241cc512e')
 
 package() {
   bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xpf - -C "${pkgdir}"
