@@ -8,13 +8,12 @@ pkgdesc='Command line tool to manage Roblox assets'
 arch=('aarch64' 'arm' 'armv6h' 'armv7h' 'i686' 'x86_64')
 url='https://github.com/Roblox/tarmac'
 license=('MIT')
-depends=('glibc' 'libgcc')
+depends=('glibc' 'libgcc' 'openssl-3')
 makedepends=('cargo' 'git')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)
 source=("${_pkgname}::git+${url}")
 md5sums=('SKIP')
-options=(!lto)
 
 pkgver() {
     cd $_pkgname
@@ -31,6 +30,8 @@ prepare() {
 build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
+    export OPENSSL_LIB_DIR=/usr/lib/openssl-3
+    export OPENSSL_INCLUDE_DIR=/usr/include/openssl-3
 
     cd $_pkgname
     cargo build --frozen --release
@@ -39,6 +40,8 @@ build() {
 check() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
+    export OPENSSL_LIB_DIR=/usr/lib/openssl-3
+    export OPENSSL_INCLUDE_DIR=/usr/include/openssl-3
 
     cd $_pkgname
     cargo test --frozen
