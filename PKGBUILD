@@ -1,5 +1,5 @@
 pkgname=ljprint-git
-pkgver=r10.c068452
+pkgver=r11.eec87ba
 pkgrel=1
 pkgdesc="BLE CLI for LuckJingle / DingDang thermal printers (reverse-engineered protocol)"
 arch=('any')
@@ -8,7 +8,6 @@ license=('GPL-3.0-or-later')
 depends=(
   'python'
   'python-bleak'
-  'python-numpy'
   'python-pillow'
   'poppler'
   'python-barcode'
