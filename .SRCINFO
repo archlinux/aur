@@ -12,7 +12,7 @@ pkgbase = min-ed-launcher
 	depends = hicolor-icon-theme
 	depends = libstdc++
 	options = !strip
-	source = min-ed-launcher::git+https://github.com/rfvgyhn/min-ed-launcher.git#tag=v0.14.0
+	source = min-ed-launcher-0.14.0::git+https://github.com/rfvgyhn/min-ed-launcher.git#tag=v0.14.0
 	sha256sums = 1b9deab61189deee4cf2e08949000872e2113726a99b2422b47149c5228af5ed
 
 pkgname = min-ed-launcher

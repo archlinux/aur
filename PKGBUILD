@@ -20,15 +20,15 @@ depends=(
 checkdepends=(
     'desktop-file-utils'
 )
-source=("${pkgname}::git+${url}.git#tag=v0.14.0")
+source=("${pkgname}-${pkgver}::git+${url}.git#tag=v${pkgver}")
 sha256sums=('1b9deab61189deee4cf2e08949000872e2113726a99b2422b47149c5228af5ed')
 
 prepare() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
 }
 
 build() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
 
     dotnet restore -r linux-x64
     dotnet publish src/MinEdLauncher/MinEdLauncher.fsproj -r linux-x64 \
@@ -37,13 +37,13 @@ build() {
 }
 
 check() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     dotnet test
     desktop-file-validate "resources/min-ed-launcher.desktop"
 }
 
 package() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
 
     install -Dm 644 LICENSE \
         -t "$pkgdir/usr/share/licenses/$pkgname"
@@ -57,5 +57,5 @@ package() {
         -t "$pkgdir/usr/share/applications"
 
     install -Dm 644 resources/min-ed-launcher.svg \
-        -t "$pkgdir/usr/share/icons/hicolor/scalable"
+        -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
 }
