@@ -2,16 +2,17 @@
 
 pkgname=greycard-bin
 pkgver=0.15.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A raw photo editor with a scene-referred, color-managed pipeline"
 arch=('x86_64' 'aarch64')
 url="https://greycard.org"
 license=('GPL-3.0-or-later')
 depends=(
   'fontconfig'
-  'gcc-libs'
   'glibc'
   'hicolor-icon-theme'
+  'libgcc'
+  'libstdc++'
   'libx11'
   'libxcursor'
   'libxi'
