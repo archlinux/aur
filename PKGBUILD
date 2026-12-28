@@ -20,6 +20,9 @@ makedepends=(
 	'jq'
 	'libgit2' 'libgit2.so'
 )
+checkdepends=(
+  'procps-ng'
+)
 source=(
 	"radicle-gui::git+https://$_node/${_rid#rad:}.git"
 	"radicle-explorer.config.json"

@@ -6,6 +6,7 @@ pkgbase = radicle-explorer-git
 	arch = x86_64
 	license = GPL-3.0-only
 	license = Apache-2.0 OR MIT
+	checkdepends = procps-ng
 	makedepends = git
 	makedepends = cargo
 	makedepends = asciidoctor
