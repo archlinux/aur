@@ -1,0 +1,12 @@
+pkgbase = tempest-selinux
+	pkgdesc = TEMPEST SELinux policy, utilities and desktop manager
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/ItzELECTR0/tempest-selinux
+	arch = any
+	license = GPL-2.0-only
+
+pkgname = tempest-selinux
+	depends = tempest-selinux-policy
+	depends = tempest-selinux-utils
+	depends = tempest-selinux-manager
