@@ -4,7 +4,7 @@ pkgname=emporio-bin
 _pkgname=emporio
 _appid=io.github.m0rf30.emporio
 # renovate: datasource=github-releases depName=M0Rf30/emporio
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc="A Flatpak app store: Flathub browsing, updates, permission overrides and repository management (binary release)"
 arch=(x86_64 aarch64)
@@ -28,8 +28,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a171483349ad9d08ed7325dc9bf574c836d4690ccecc7541127daa345e52e972')
-sha256sums_aarch64=('c8376d4fd67f37dad956c80c5a0d92c7d17e34fc00be2540bad069662b0cb47c')
+sha256sums_x86_64=('35289aae2dbee1a87fd0a610c8dd170e4194842c66738f84eed9a9a0e5998eab')
+sha256sums_aarch64=('df749fe30dc47733e49324238845085ec8164896cddf9edbbbf71bb737a84795')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
