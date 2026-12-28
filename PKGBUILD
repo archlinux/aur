@@ -2,7 +2,7 @@
 
 pkgname=python-elm327-emulator
 _name=${pkgname#python-}
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 epoch=
 pkgdesc="ELM327 Emulator for testing software interfacing OBDII via ELM327 adapter."
@@ -15,7 +15,7 @@ conflicts=(${_name} ${pkgname})
 depends=(
     python
     python-daemon
-    python-lockfile
+    python-pyserial
     python-yaml
     # AUR
     python-obd
@@ -27,20 +27,16 @@ makedepends=(
     python-wheel
     python-setuptools
 )
+optdepends=(
+  'python-lockfile: Platform-independent file locking module'
+)
 options=('!strip' '!debug')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
 noextract=()
-sha256sums=('3ca4ce404d9b6e013814f1df7fb113b7bb50b8cfa6b40edd3c082b1d6cf77c9f')
+sha256sums=('9773ae7657ffe1ed7eb0ec3fc67a891534c5631c0901d170d74b276dd9e670a5')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
-    cd "${srcdir}/${_name}"
-    sed -i 's/from pkg_resources import parse_version/from packaging.version import parse as parse_version/' setup.py
-    cat > pyproject.toml <<'EOF'
-[build-system]
-requires = ["setuptools>=80", "wheel"]
-build-backend = "setuptools.build_meta"
-EOF
 }
 
 build() {
@@ -52,6 +48,4 @@ package() {
     cd "${srcdir}/${_name}"
     python -m installer --destdir="${pkgdir}" dist/*.whl
     install -vDm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
-    #     install -dm 644 "$pkgdir/usr/share/doc/$pkgname/"
-    #     cp -r documentation/*.md "$pkgdir/usr/share/doc/$pkgname/"
 }
