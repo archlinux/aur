@@ -2,7 +2,7 @@
 
 _pkgname=EstiSketch
 pkgname=${_pkgname,,}
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='2D/30 architectural drafting and construction estimation tool'
 arch=(x86_64)
@@ -19,7 +19,7 @@ makedepends=(cargo
              python-setuptools)
 _archive="$_pkgname-$pkgver"
 source=("$url/archive/$pkgver/$_archive.tar.gz")
-sha256sums=('7165a9e6c4cb9137fb54a055f708b0a1c54db8cbac4d818ad6ff62288c0b6cf7')
+sha256sums=('409cf0497e16d88e43438ac1db3a648aa154ec83aec8377741f819cd0ca268a3')
 
 _srcenv() {
 	cd "$_archive"
