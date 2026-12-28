@@ -1,6 +1,6 @@
 pkgbase = obscura-browser-bin
 	pkgdesc = The headless browser for AI agents and web scraping (binary release)
-	pkgver = 0.2.9
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/h4ckf0r0day/obscura
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = obscura-browser-bin
 	license = Apache-2.0
 	depends = gcc-libs
 	depends = glibc
-	provides = obscura-browser=0.2.9
+	provides = obscura-browser=0.3.0
 	conflicts = obscura-browser
-	source = LICENSE-0.2.9::https://github.com/h4ckf0r0day/obscura/raw/v0.2.9/LICENSE
+	source = LICENSE-0.3.0::https://github.com/h4ckf0r0day/obscura/raw/v0.3.0/LICENSE
 	sha256sums = 50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a
-	source_x86_64 = obscura-0.2.9-x86_64-linux.tar.gz::https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-linux.tar.gz
-	sha256sums_x86_64 = c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25
-	source_aarch64 = obscura-0.2.9-aarch64-linux.tar.gz::https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-linux.tar.gz
-	sha256sums_aarch64 = ef709abd0ebe8f1c777c8bf6b143420a9469a4982e3426f3eb626adcf029a527
+	source_x86_64 = obscura-0.3.0-x86_64-linux.tar.gz::https://github.com/h4ckf0r0day/obscura/releases/download/v0.3.0/obscura-x86_64-linux.tar.gz
+	sha256sums_x86_64 = ec768f4ebe0148c32985e62114397a86974691e9f0364d14b24057aab4df1bdd
+	source_aarch64 = obscura-0.3.0-aarch64-linux.tar.gz::https://github.com/h4ckf0r0day/obscura/releases/download/v0.3.0/obscura-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 36175040350220dcb4b73624b5b056aa975b6fcb4a455f1e58ace0bcf7366082
 
 pkgname = obscura-browser-bin
