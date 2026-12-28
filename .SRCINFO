@@ -1,6 +1,6 @@
 pkgbase = dpp-bin
 	pkgdesc = Lightweight and Scalable C++ Discord API Bot Library - binary version
-	pkgver = 10.1.6
+	pkgver = 10.1.7
 	pkgrel = 1
 	url = https://dpp.dev/
 	changelog = dpp-bin.changelog
@@ -12,8 +12,8 @@ pkgbase = dpp-bin
 	depends = zlib
 	depends = opus
 	depends = nlohmann-json
-	source = https://raw.githubusercontent.com/Henonicks/dpp-bin/main/dpp-10.1.6-1-x86_64.pkg.tar.zst
+	source = https://raw.githubusercontent.com/Henonicks/dpp-bin/main/dpp-10.1.7-1-x86_64.pkg.tar.zst
 	validpgpkeys = EDCEFB1FDAFFAC7952EED46F9927644B850BDD23
-	sha256sums = 835fa0a625706d92176fe50a34a100bfb31368ee42e52a43ea20b5fce02e3feb
+	sha256sums = d6363a35b226f67595ec1a8f46a3e84e1dcea6ad60ba3bcce4da2057b9092c4b
 
 pkgname = dpp-bin
