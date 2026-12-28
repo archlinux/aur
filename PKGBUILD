@@ -1,7 +1,7 @@
 # Maintainer: dmitrysvd
 # This PKGBUILD was generated with the assistance of AI.
 pkgname=defuddle
-pkgver=0.18.1
+pkgver=0.19.13
 pkgrel=1
 pkgdesc="Extract article content and metadata from web pages"
 arch=('any')
@@ -10,11 +10,10 @@ license=('MIT')
 depends=('nodejs')
 makedepends=('npm')
 optdepends=('linkedom: for node/cli support'
-            'mathml-to-latex: for math conversion'
             'temml: for math conversion'
             'turndown: for markdown output')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('613c5149fb9758a870db5de26f354a43d271e3366dc111da4431bd750bd68313')
+sha256sums=('0484d69e3440772670ae8f3a21846fe5186da09ccbff63ba45c0c93f6219e49e')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
