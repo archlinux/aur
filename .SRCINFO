@@ -1,6 +1,6 @@
 pkgbase = sfptool
 	pkgdesc = Desktop utility for reading and programming SFP and QSFP transceivers
-	pkgver = 1.12.1
+	pkgver = 1.13.1
 	pkgrel = 1
 	url = https://jonasled.dev/jonasled/sfp-tool
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = sfptool
 	depends = libayatana-appindicator
 	provides = sfptool
 	conflicts = sfptool-bin
-	source = sfp-tool-v1.12.1.tar.gz::https://jonasled.dev/jonasled/sfp-tool/archive/v1.12.1.tar.gz
+	source = sfp-tool-v1.13.1.tar.gz::https://jonasled.dev/jonasled/sfp-tool/archive/v1.13.1.tar.gz
 	source = transceivertool-811da32d7b3bc7b8138fee5b18ae847da470c161.tar.gz::https://github.com/robinchrist/TransceiverTool/archive/811da32d7b3bc7b8138fee5b18ae847da470c161.tar.gz
 	source = cppcodec-v0.2.tar.gz::https://github.com/tplgy/cppcodec/archive/refs/tags/v0.2.tar.gz
 	sha256sums = 1ca24251f38f987ecde3458697ee11243967d50fa496d8f3c54d41f61fb09333
