@@ -1,6 +1,6 @@
 pkgbase = waterfox
 	pkgdesc = A customizable, privacy‑focused web browser
-	pkgver = 6.7.10
+	pkgver = 6.7.11
 	pkgrel = 1
 	url = https://github.com/BrowserWorks/waterfox
 	arch = x86_64
@@ -56,11 +56,11 @@ pkgbase = waterfox
 	options = !lto
 	options = !makeflags
 	options = !strip
-	source = waterfox-6.7.10.tar.gz::https://github.com/BrowserWorks/waterfox/archive/refs/tags/6.7.10.tar.gz
-	source = waterfox-6.7.10-locales.tar.gz::https://github.com/BrowserWorks/l10n/archive/8aeab32f70a816008b30dcc3a3e9cbfd5ee20f12.tar.gz
+	source = waterfox-6.7.11.tar.gz::https://github.com/BrowserWorks/waterfox/archive/refs/tags/6.7.11.tar.gz
+	source = waterfox-6.7.11-locales.tar.gz::https://github.com/BrowserWorks/l10n/archive/65aeb6f9468f239968e2ef19408858acbc8d3955.tar.gz
 	source = waterfox.desktop
-	sha256sums = e1e7bd831e0316f997afe3d2bdefa5ab257d0f3c1d335343f3fe38e45bcbe561
-	sha256sums = 16a943789e3d1ebe9b51ebff57e59706b8324f64edacd45c550ff3cf5a4015fb
+	sha256sums = 47159639a60c8d77c1c106f8e2182b4dc843f7afa1f92850effb89620c617024
+	sha256sums = d929ac9c02b6ec103a70ea2c2af0339d80dfcde7499faa1a00912de43d199a4c
 	sha256sums = 9345cdf0e1a537d8ff23b5db0eadaaec5868f7588de86a260da27f5015c2d286
 
 pkgname = waterfox

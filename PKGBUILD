@@ -14,7 +14,7 @@
 
 _pkgname="waterfox"
 pkgname="$_pkgname"
-pkgver=6.7.10
+pkgver=6.7.11
 pkgrel=1
 pkgdesc="A customizable, privacy‑focused web browser"
 url="https://github.com/BrowserWorks/waterfox"
@@ -112,8 +112,8 @@ source=(
   "$_pkgsrc-locales.$_pkgext"::"https://github.com/BrowserWorks/l10n/archive/$_commit_l10n.$_pkgext"
   "$_pkgname.desktop"
 )
-sha256sums=('e1e7bd831e0316f997afe3d2bdefa5ab257d0f3c1d335343f3fe38e45bcbe561'
-  '16a943789e3d1ebe9b51ebff57e59706b8324f64edacd45c550ff3cf5a4015fb'
+sha256sums=('47159639a60c8d77c1c106f8e2182b4dc843f7afa1f92850effb89620c617024'
+  'd929ac9c02b6ec103a70ea2c2af0339d80dfcde7499faa1a00912de43d199a4c'
   '9345cdf0e1a537d8ff23b5db0eadaaec5868f7588de86a260da27f5015c2d286')
 
 _calc_parallel_jobs() {
