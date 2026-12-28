@@ -13,7 +13,7 @@ pkgbase = tarmac
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	options = !lto
+	depends = openssl-3
 	source = tarmac-0.8.2.tar.gz::https://github.com/Roblox/tarmac/archive/v0.8.2.tar.gz
 	b2sums = 03156598b14b2eb6e78884d7d71f19504b77998b4d821c1a66df5fbd33d60b913b7338bd27985d1ddb23fff432dc7e0145ea792e3a1abf7785568082df18e7df
 
