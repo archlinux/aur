@@ -3,9 +3,10 @@
 pkgbase=copt
 pkgname=('copt' 'python-coptpy')
 pkgver=9.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A mathematical optimization solver for large-scale optimization problems"
 arch=('x86_64')
+options=('!strip')
 url="https://www.shanshu.ai/copt"
 license=('custom:COPT-EULA')
 makedepends=('python')

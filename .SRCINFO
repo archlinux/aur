@@ -1,11 +1,12 @@
 pkgbase = copt
 	pkgdesc = A mathematical optimization solver for large-scale optimization problems
 	pkgver = 9.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.shanshu.ai/copt
 	arch = x86_64
 	license = custom:COPT-EULA
 	makedepends = python
+	options = !strip
 	source = https://pub.shanshu.ai/download/copt/9.0.1/linux64/CardinalOptimizer-9.0.1-lnx64.tar.gz
 	sha256sums = d2314e13c453d7250afbfaa08ca50b3cbb3e52c3327676205cd79527c6e5e928
 
