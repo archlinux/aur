@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d457de8a20e97d0dbefca0c18bf49afdcf82c6f2f5d3ff2426432335e11f65a4')
+sha256sums=('0081387d47768646467e507ef0d689826618c98cd355bfb2d09ae7d8bd6bb038')
 
 build() {
   cd $pkgbase-$pkgver
@@ -96,6 +96,7 @@ package_rivermonad-dotfiles() {
               'gcc: `theme` draws again a wallpaper that was deleted'
               'imagemagick: `theme` draws again a wallpaper that was deleted'
               'firefox: the browser on Super+B'
+              'brightnessctl: the brightness keys of a laptop'
               'waybar: the alternative bar (needs the rivermonad modules, see contrib/waybar)')
 
   cd $pkgbase-$pkgver/examples/dotfiles

@@ -1,6 +1,6 @@
 pkgbase = rivermonad
 	pkgdesc = xmonad-style tiling window manager for the river Wayland compositor
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/prietus/rivermonad
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = rivermonad
 	optdepends = kanshi: monitor resolution and scale, started by the session
 	optdepends = river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)
 	optdepends = libnotify: notifications when the configuration fails to compile
-	source = rivermonad-0.9.0.tar.gz::https://github.com/prietus/rivermonad/archive/v0.9.0.tar.gz
-	sha256sums = d457de8a20e97d0dbefca0c18bf49afdcf82c6f2f5d3ff2426432335e11f65a4
+	source = rivermonad-0.10.0.tar.gz::https://github.com/prietus/rivermonad/archive/v0.10.0.tar.gz
+	sha256sums = 0081387d47768646467e507ef0d689826618c98cd355bfb2d09ae7d8bd6bb038
 
 pkgname = rivermonad
 	optdepends = foot: the default terminal
@@ -32,7 +32,7 @@ pkgname = rivermonad
 pkgname = rivermonad-dotfiles
 	pkgdesc = A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots
 	arch = any
-	depends = rivermonad=0.9.0
+	depends = rivermonad=0.10.0
 	depends = waymobar>=0.7.0
 	depends = bgmonad
 	depends = hasklets>=0.1.10.0
@@ -70,4 +70,5 @@ pkgname = rivermonad-dotfiles
 	optdepends = gcc: `theme` draws again a wallpaper that was deleted
 	optdepends = imagemagick: `theme` draws again a wallpaper that was deleted
 	optdepends = firefox: the browser on Super+B
+	optdepends = brightnessctl: the brightness keys of a laptop
 	optdepends = waybar: the alternative bar (needs the rivermonad modules, see contrib/waybar)
