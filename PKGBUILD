@@ -1,7 +1,7 @@
 # Maintainer: Jos Dehaes <jos dot dehaes at gmail dot com>
 
 pkgname=yserver
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
 pkgdesc='A modern X11 server written from scratch in Rust (DRM/KMS + Vulkan)'
 url='https://github.com/joske/yserver'
@@ -23,7 +23,7 @@ optdepends=('vulkan-driver: required Vulkan implementation for your GPU'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Fill with `updpkgsums` once v1.4.0 is tagged. Not SKIP: that is for VCS
 # sources, and a fixed tarball must be verified.
-sha256sums=('b7487d696b8f9607f00c3a968bc203087d26fc28e7931d5ef52d05614158d87a')
+sha256sums=('25aabe4d1f10104242906b37bbe04db8d5893fc8321335ceee1c86f5c66b800e')
 
 # Rust LTO is controlled by the cargo profile, not makepkg's C toolchain flags.
 options=('!lto')
