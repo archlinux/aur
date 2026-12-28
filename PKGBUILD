@@ -3,7 +3,7 @@
 pkgname=hypr-network-manager-git
 _pkgname=hypr-network-manager
 pkgdesc="Themeable NetworkManager applet for Hyprland"
-pkgver=0.2.0.r492.gae6f029
+pkgver=0.3.0.r766.gecf1384
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/hypr-nm/hypr-network-manager"
@@ -13,10 +13,26 @@ depends=(
   gtk4
   gtk4-layer-shell
   json-glib
+  libsecret
+  libnl
   networkmanager
+  polkit
+  # Hotspot runtime dependencies. The privileged hypr-hotspot-helper wrapper
+  # validates arguments and invokes the vendored hypr-create-ap script
+  # (installed under /usr/lib/hypr-network-manager/) which uses these tools
+  # to bring up hostapd/dnsmasq and NAT rules. When absent the app falls back
+  # to the limited native NetworkManager hotspot (no internet sharing).
+  hostapd
+  dnsmasq
+  iptables
+  iproute2
+  iw
+  procps-ng
+  util-linux
 )
 
 makedepends=(
+  gettext
   git
   meson
   ninja
@@ -50,10 +66,17 @@ build() {
 
   meson setup build \
     --prefix=/usr \
+    --libexecdir=lib \
     --buildtype=release \
     -Dstrip=true
 
   meson compile -C build
+}
+
+check() {
+  cd "$_pkgname"
+
+  meson test -C build --print-errorlogs
 }
 
 package() {
@@ -61,7 +84,11 @@ package() {
 
   DESTDIR="$pkgdir" meson install -C build
 
+  if [[ "$_pkgname" != "$pkgname" && -d "$pkgdir/usr/share/licenses/$_pkgname" ]]; then
+    rm -rf "$pkgdir/usr/share/licenses/$_pkgname"
+  fi
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 scripts/hypr-create-ap/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE.create_ap"
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
