@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=hghub
-pkgver=0.0.11
+pkgver=0.0.12
 pkgrel=1
 pkgdesc="Plug-in media player"
 arch=($CARCH)
@@ -32,7 +32,7 @@ backup=()
 options=(!debug !strip !lto)
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-sha256sums=('9174fa143748449f656c059626ebcf898947f7969499e18b692e12f424e79c66')
+sha256sums=('1ca71c6958ab1335dde3c855b70b59e4167a50c70419e071294d7552ad1a3bb9')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
