@@ -1,5 +1,5 @@
 pkgname=ljprint-git
-pkgver=r11.eec87ba
+pkgver=r13.eb36a6c
 pkgrel=1
 pkgdesc="BLE CLI for LuckJingle / DingDang thermal printers (reverse-engineered protocol)"
 arch=('any')
@@ -56,5 +56,5 @@ package() {
     "$pkgdir/usr/share/zsh/site-functions/_luckjingle_print"
 
   install -Dm644 README.md PROTOCOL.md -t "$pkgdir/usr/share/doc/$pkgname"
-  install -Dm644 templates/luckjingle-58mm.odt -t "$pkgdir/usr/share/doc/$pkgname/templates"
+  install -Dm644 templates/* -t "$pkgdir/usr/share/doc/$pkgname/templates"
 }
