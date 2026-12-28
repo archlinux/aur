@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 _base=fastecdsa
 pkgname=python-${_base}
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="Fast elliptic curve digital signatures"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(python gmp)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest-cov)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('e11b19de81e97affce3100e3ba434891fd7fda8616320d5afded6a87b4728d43336d13beed2e5402ee2be1f76f8b53c35037e0a6a2234c037b20a22291bc9e73')
+sha512sums=('24d845eb390f7f021353330be401edd6c4091f9e3d215396f31c9335e1d5a65b44307cdbe2a5e7f4a3e3ba2a25ee3a9cf113033d1bcc200859d162b24acb75b3')
 # validpgpkeys=('67C1C1178894F9017D47AC0E15AB0E7C8A4019BF')
 
 build() {
