@@ -1,6 +1,6 @@
 # Maintainer: Kreuder <mk@singular.de>
 pkgname=drew
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Image annotation for Wayland. Bells and whistles included'
 arch=('any')
@@ -23,7 +23,7 @@ makedepends=(
   'gettext'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mkay/drew/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('60c1f9d0deca0dfa2ad6a3becb1fd4a94b4e67a55de900c6e8480bbbb0ee9508')
+sha256sums=('24d2aa9065c113d7d77298cd40b1d03ce111952823b015c232443005c2abfe06')
 
 build() {
   arch-meson "$pkgname-$pkgver" build
