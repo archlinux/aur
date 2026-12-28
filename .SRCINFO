@@ -29,7 +29,7 @@ pkgbase = gt4-rspec-bin
 	replaces = gt4-specii-revisited-bin
 	options = !strip
 	options = !debug
-	source = gt4-rspec-bin-1.2.0rc1-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v1.2.0-rc1/gt4r-specii-linux-x86_64.tar.gz
+	source = gt4-rspec-bin-1.2.0rc1-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v1.2.0-rc1/gt4-r-spec-linux-x86_64.tar.gz
 	sha256sums = 0d9cbbdd08537f394ccd28e8ae095454ec31ac718e5df862aca678768cdc0c79
 
 pkgname = gt4-rspec-bin

@@ -21,7 +21,7 @@ provides=('gt4-rspec' 'gt4-specii-revisited')
 conflicts=('gt4-rspec' 'gt4-specii-revisited' 'gt4-specii-revisited-bin')
 replaces=('gt4-specii-revisited-bin')
 options=('!strip' '!debug')
-source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${_tag}/gt4r-specii-linux-${arch[0]}.tar.gz")
+source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${_tag}/gt4-r-spec-linux-${arch[0]}.tar.gz")
 sha256sums=('0d9cbbdd08537f394ccd28e8ae095454ec31ac718e5df862aca678768cdc0c79')
 
 package() {
