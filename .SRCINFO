@@ -1,6 +1,6 @@
 pkgbase = ps5upload-bin
 	pkgdesc = All-in-one PS5 companion app for uploading, installing and managing games over the network (prebuilt)
-	pkgver = 14.0.12
+	pkgver = 14.0.14
 	pkgrel = 1
 	url = https://github.com/phantomptr/ps5upload
 	arch = x86_64
@@ -17,17 +17,17 @@ pkgbase = ps5upload-bin
 	depends = libgcc
 	depends = libsoup3
 	depends = webkit2gtk-4.1
-	provides = ps5upload=14.0.12
+	provides = ps5upload=14.0.14
 	conflicts = ps5upload
 	options = !strip
 	options = !debug
-	source = UnRAR-license-14.0.12.txt::https://raw.githubusercontent.com/phantomptr/ps5upload/v14.0.12/LICENSES/UnRAR-license.txt
-	source = UnRAR-exception-14.0.12.md::https://raw.githubusercontent.com/phantomptr/ps5upload/v14.0.12/LICENSES/UnRAR-exception.md
+	source = UnRAR-license-14.0.14.txt::https://raw.githubusercontent.com/phantomptr/ps5upload/v14.0.14/LICENSES/UnRAR-license.txt
+	source = UnRAR-exception-14.0.14.md::https://raw.githubusercontent.com/phantomptr/ps5upload/v14.0.14/LICENSES/UnRAR-exception.md
 	sha256sums = d462353c1ec39604430d578dba3076833cf5af897d1542b3b052b38cfde2e2d0
 	sha256sums = b6596371fc9f4da30b64d30813b798b545b08ecc754547ed1b10c923ffb84666
-	source_x86_64 = ps5upload-bin-14.0.12-x86_64.deb::https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/PS5Upload-14.0.12-linux-x64.deb
-	sha256sums_x86_64 = a3f4ffef4795fe36652f14200df4d4d0643dcd1ecb1bf7faaca54dbc039d78c5
-	source_aarch64 = ps5upload-bin-14.0.12-aarch64.deb::https://github.com/phantomptr/ps5upload/releases/download/v14.0.12/PS5Upload-14.0.12-linux-arm64.deb
-	sha256sums_aarch64 = 9bcc85906d349217d28dd9cbc1ce9bcfc084935e4a335399d86f6da40a60f7e7
+	source_x86_64 = ps5upload-bin-14.0.14-x86_64.deb::https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/PS5Upload-14.0.14-linux-x64.deb
+	sha256sums_x86_64 = 49d12c4633830098f77c4bb073f1af8364f9e40cc3617834bb14346332ca2965
+	source_aarch64 = ps5upload-bin-14.0.14-aarch64.deb::https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/PS5Upload-14.0.14-linux-arm64.deb
+	sha256sums_aarch64 = 29b42e77472fb317357146fd8950ed49f473da4970ccf25589106b154c2cfc42
 
 pkgname = ps5upload-bin
