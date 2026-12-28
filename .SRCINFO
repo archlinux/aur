@@ -1,0 +1,17 @@
+pkgbase = slibc-git
+	pkgdesc = Simple C library with useful routines, handy to have ready for use in personal projects
+	pkgver = r12.96c5760
+	pkgrel = 1
+	url = https://git.seppia.net/seppia/slibc.git
+	arch = i686
+	arch = x86_64
+	arch = aarch64
+	arch = arm
+	license = GPLv3
+	makedepends = git
+	provides = slibc
+	conflicts = slibc
+	source = git+https://git.seppia.net/seppia/slibc.git
+	sha512sums = SKIP
+
+pkgname = slibc-git
