@@ -2,7 +2,7 @@
 
 _pkgname=hare-toml
 pkgname=hare-toml-git
-pkgver=0.2.0.r1.gad5daee
+pkgver=0.2.1.r0.g9d093e8
 pkgrel=1
 pkgdesc='TOML implementation for Hare'
 arch=('any')

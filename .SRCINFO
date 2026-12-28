@@ -1,6 +1,6 @@
 pkgbase = hare-toml-git
 	pkgdesc = TOML implementation for Hare
-	pkgver = 0.2.0.r1.gad5daee
+	pkgver = 0.2.1.r0.g9d093e8
 	pkgrel = 1
 	url = https://codeberg.org/lunacb/hare-toml
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = hare-toml-git
 	checkdepends = hare-json
 	makedepends = git
 	depends = hare
-	provides = hare-toml=0.2.0.r1.gad5daee
+	provides = hare-toml=0.2.1.r0.g9d093e8
 	conflicts = hare-toml
 	source = git+https://codeberg.org/lunacb/hare-toml
 	md5sums = SKIP
