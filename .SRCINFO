@@ -1,6 +1,6 @@
 pkgbase = unisic-git
 	pkgdesc = Screenshot & screen-recorder for Linux
-	pkgver = 0.8.4.r15.ga01aeb2
+	pkgver = 0.8.11.r0.g920675c4
 	pkgrel = 1
 	url = https://unisic.app/
 	arch = any
