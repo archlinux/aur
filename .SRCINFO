@@ -1,6 +1,6 @@
 pkgbase = openasr-bin
 	pkgdesc = Local-first speech-to-text with no cloud or telemetry
-	pkgver = 0.2.9
+	pkgver = 0.2.10
 	pkgrel = 1
 	url = https://github.com/QuintinShaw/openasr
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = openasr-bin
 	provides = openasr
 	conflicts = openasr
 	options = !debug
-	source_x86_64 = openasr-bin-0.2.9-x86_64.tar.gz::https://github.com/QuintinShaw/openasr/releases/download/v0.2.9/openasr-0.2.9-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4782cfef2d2f4f279eeeeed90ca792474f65077946ef00cb5140815421a77718
-	source_aarch64 = openasr-bin-0.2.9-aarch64.tar.gz::https://github.com/QuintinShaw/openasr/releases/download/v0.2.9/openasr-0.2.9-linux-arm64.tar.gz
-	sha256sums_aarch64 = 83c9eac81f5cde4c0e69a942f4b8bf24117e668609ff3b8852de3b13e89aecba
+	source_x86_64 = openasr-bin-0.2.10-x86_64.tar.gz::https://github.com/QuintinShaw/openasr/releases/download/v0.2.10/openasr-0.2.10-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e78d3565a98021c20407c42d08b11ce083556b682a0e24f5621c792df9619908
+	source_aarch64 = openasr-bin-0.2.10-aarch64.tar.gz::https://github.com/QuintinShaw/openasr/releases/download/v0.2.10/openasr-0.2.10-linux-arm64.tar.gz
+	sha256sums_aarch64 = 6c0533f1fb0cd646b84ffdc9c24b628eb8d77ea3dc33c257eb7414c7cf9bcec1
 
 pkgname = openasr-bin
