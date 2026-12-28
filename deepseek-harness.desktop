@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=DeepSeek Harness
+Comment=Electron desktop shell for the DeepSeek Harness agent runtime
+Exec=/usr/bin/deepseek-harness %U
+Terminal=false
+Type=Application
+Icon=deepseek-harness
+StartupWMClass=deepseek-harness
+MimeType=x-scheme-handler/dsh;
+Categories=Development;
