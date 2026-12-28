@@ -1,4 +1,5 @@
-# Maintainer: autumnontape <autumn at cyfox dot net>
+# Maintainer: thr <r at sledinmay dot com>
+# Contributor: autumnontape <autumn at cyfox dot net>
 # Contributor: Frederic Bezies <fredbezies at gmail dot com>
 # Contributor: Beej <beej@beej.us>
 # Contributor: Michael Smith <michael at diglumi dot com>
@@ -6,45 +7,42 @@
 # Contributor: Eric Forgeot < http://ifiction.free.fr >
 
 pkgname=gargoyle
-pkgver=2026.1.1
-pkgrel=3
+pkgver=2026.2
+pkgrel=1
 pkgdesc="Interactive Fiction multi-interpreter that supports all major IF formats."
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://ccxvii.net/gargoyle/"
-license=('GPL-3.0-only AND Artistic-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT AND OFL-1.1'
-         'GPL-2.0-only AND Artistic-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT AND OFL-1.1')
-depends=('sdl2_mixer' 'sdl2' 'freetype2' 'qt6-base' 'fontconfig' 'libjpeg-turbo' 'libpng' 'zlib' 'fmt'
-         'hicolor-icon-theme')
-makedepends=('cmake' 'pkgconfig' 'desktop-file-utils')
+license=('GPL-2.0-only AND GPL-3.0-only AND LGPL-2.1-or-later AND Artistic-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT AND OFL-1.1 AND LicenseRef-GeneralUser-GS')
+depends=('freetype2' 'qt6-base' 'qt6-multimedia' 'fontconfig' 'zlib' 'fmt' 'libopenmpt'
+	'libsndfile' 'mpg123' 'hicolor-icon-theme')
+makedepends=('cmake' 'pkgconfig')
 optdepends=('speech-dispatcher: Text-to-Speech')
-provides=('gargoyle')
 conflicts=('gargoyle-mod')
 replaces=('gargoyle-mod')
 backup=('etc/garglk.ini')
 #groups=(inform)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/garglk/garglk/archive/${pkgver}.tar.gz")
-sha256sums=('14e904d70d2968be3f6be298ffd14fd124a060d5176f5b0158749acbb90149f4')
+sha256sums=('7423157548a8293981a4d437f39a272050d13455b924fc35c6e68f9a96b992a5')
 
-build() {
+prepare() {
 	cd "${srcdir}/garglk-${pkgver}"
-
 	# Extract the license for Git from the readme
 	sed -n '/Copyright (c)/,/DEALINGS IN THE SOFTWARE\./p' \
 		terps/git/README.txt > terps/git/LICENSE
+}
 
-	mkdir -p build
-	cd build
+build() {
+	cd "${srcdir}/garglk-${pkgver}"
 	# the Arch package guidelines say to use
 	# /usr/lib instead of /usr/libexec.
-	cmake .. -DWITH_TTS=DYNAMIC -DCMAKE_INSTALL_LIBEXECDIR=lib -DCMAKE_INSTALL_PREFIX=/usr
-	make
+	cmake -B build -DSOUND=QT -DIMAGES=QT -DWITH_TTS=DYNAMIC -DCMAKE_INSTALL_LIBEXECDIR=lib \
+		-DCMAKE_INSTALL_PREFIX=/usr
+	cmake --build build
 }
 
 package() {
-	cd "${srcdir}/garglk-${pkgver}/build"
-	make DESTDIR="$pkgdir/" install
-
-	cd -
+	cd "${srcdir}/garglk-${pkgver}"
+	DESTDIR="$pkgdir/" cmake --install build
 	local gsrcdir="${srcdir}/garglk-${pkgver}"
 
 	# Install default config
@@ -65,4 +63,12 @@ package() {
 		"$pkgdir/usr/share/licenses/${pkgname}/MIT-Glulxe.txt"
 	install -m644 "$gsrcdir/licenses/Charis SIL.txt" \
 		"$pkgdir/usr/share/licenses/${pkgname}/OFL-1.1.txt"
+	install -m644 "$gsrcdir/licenses/unifont.txt" \
+		"$pkgdir/usr/share/licenses/${pkgname}"
+	install -m644 "$gsrcdir/licenses/hqx.txt" \
+		"$pkgdir/usr/share/licenses/${pkgname}/LGPL-2.1-hqx.txt"
+	install -m644 "$gsrcdir/licenses/xbrz.txt" \
+		"$pkgdir/usr/share/licenses/${pkgname}/GPL-3.0-xBRZ.txt"
+	install -m644 "$gsrcdir/licenses/GeneralUser GS.txt" \
+		"$pkgdir/usr/share/licenses/${pkgname}/GeneralUser-GS.txt"
 }
