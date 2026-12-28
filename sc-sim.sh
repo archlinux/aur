@@ -11,7 +11,8 @@ if ! cmp -s "$S/VERSION.txt" "$D/VERSION.txt" || [ ! -x "$D/SC-Sim" ] || [ ! -x 
     if [ -L "$D/$n" ] || [ ! -e "$D/$n" ]; then ln -sfn "$p" "$D/$n"; fi
   done
   cp -rn --no-preserve=mode "$S/heights/." "$D/heights/" || true
+  rm -f "$D/simulator" "$D/simulator.pck"
   cp --no-preserve=mode "$S/VERSION.txt" "$D/VERSION.txt"
 fi
 cd "$D"
-exec ./simulator "$@"
+exec ./SC-Sim "$@"
