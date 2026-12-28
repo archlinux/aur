@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=crossfyre-toolchain-bin
-pkgver=0.1.50
+pkgver=0.1.54
 pkgrel=1
 pkgdesc="Recon and vulnerability scanning engines with live dashboards for finding subdomains, open ports"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/clicksw
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/crossfyre-toolchain-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/crossfyre-toolchain-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('153d5b1a5996146d0aa1594b1418c467220291e00931c3e0383515ad5779c9be')
-sha256sums_x86_64=('e46935bc98badfb42ee81c1c4b3e3d1047b542db5458c3c9d971849bf63805f7')
-sha256sums_aarch64=('ef685e878ff88812fb69793052b0252b5f5ce8ceddc72af7d381e7ebd3d9d3f4')
+sha256sums_x86_64=('dd2e6014030321000e413eb4f8c12d306bb00e003f871c0de1579022d6a57904')
+sha256sums_aarch64=('f259acceb61cd490f5058b393e61a99a774bedbf496b44b8aabd8f9e542a6358')
 
 package() {
   install -d "${pkgdir}/opt/${pkgname}" "${pkgdir}/usr/bin"
