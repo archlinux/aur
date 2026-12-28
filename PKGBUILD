@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
 _upstream_ver=1.28.7
-pkgver=1.28.7.3.r0.ga4c8658
+pkgver=1.28.7.4.r0.g2af18a3
 pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (git version)'
 arch=('x86_64')
