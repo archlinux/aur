@@ -1,0 +1,13 @@
+post_install() {
+  cat <<'EOF'
+==> LinuxFiles is called Creel now and comes from the package creel-bin.
+==> Your settings, tags and saved passwords are taken over at the first start of Creel.
+==> This package is empty. Remove it and keep Creel with:
+      sudo pacman -D --asexplicit creel-bin
+      sudo pacman -R linuxfiles-bin
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
