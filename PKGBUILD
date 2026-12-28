@@ -1,16 +1,17 @@
 # Maintainer: Kovács Bálint-Hunor <kovacsbalinthunor@protonmail.com>
 pkgname=nodash-bin
-pkgver=1.0.5
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="A modern terminal-based project launcher and manager for nvm node projects written in Rust"
+pkgdesc="A modern terminal-based project launcher and manager for nvm node projects written in Blood"
 arch=('x86_64')
 url="https://github.com/MemerGamer/nodash"
 license=('MIT')
-depends=()
+depends=('glibc>=2.34')
 provides=('nodash')
 conflicts=('nodash')
+options=('!strip') # keep the program exactly as released
 source=("https://github.com/MemerGamer/nodash/releases/download/v$pkgver/nodash-linux-v$pkgver")
-sha256sums=('94387d39e0bdd9e96ab75ef9e5b03bf548bfae2ea01818044c5ab27aa750e294')
+sha256sums=('06eb27da7f0e95faca440626b4190ef1cffaaaf8dc25b52b93917560eee4c748')
 
 package() {
     install -Dm755 "nodash-linux-v$pkgver" "$pkgdir/usr/bin/nodash"
