@@ -1,6 +1,6 @@
 pkgbase = alchitry-labs-beta-bin
 	pkgdesc = Alchitry Labs - The Easiest Way to Program FPGAs (Beta Binary Release)
-	pkgver = 2.0.64
+	pkgver = 2.0.65
 	pkgrel = 1
 	url = https://alchitry.com/alchitry-labs
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = alchitry-labs-beta-bin
 	provides = alchitry-labs-beta
 	conflicts = alchitry-labs-beta
 	options = !strip
-	source = alchitry-labs-beta-bin-2.0.64.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2-Beta/releases/download/2.0.64/alchitry-labs-beta-2.0.64-linux-amd64.tar.gz
-	sha256sums = d157d9392a9447a1567f045ae4f71cff7aec54c474328530297399ef89ab31fd
+	source = alchitry-labs-beta-bin-2.0.65.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2-Beta/releases/download/2.0.65/alchitry-labs-beta-2.0.65-linux-amd64.tar.gz
+	sha256sums = 45eb045d1dabcbeea2399987b25b47dfb01470cc02ec4ea086f56a098c1e799d
 
 pkgname = alchitry-labs-beta-bin
