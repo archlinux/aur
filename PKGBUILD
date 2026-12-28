@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi
-pkgver=0.22.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Roleplay from the command line."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -8,12 +8,12 @@ url="https://github.com/qxb3/tarpi"
 license=('MIT')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
-conflicts=('tarpi-bin')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d678475b23d73baace80d27360f186e37b93716527acd4eb9f2183ec90c9470c')
+conflicts=('tarpi-tract' 'tarpi-onnx' 'tarpi-tract-onnx' 'tarpi-bin' 'tarpi-bin-tract' 'tarpi-bin-onnx' 'tarpi-bin-tract-onnx')
+source=("tarpi-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('f3a581aa85f9f169c401100f3c413a1c8f2ca83e9946a5fe70f03611ae2e1246')
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "tarpi-$pkgver"
   export CARGO_HOME="$srcdir/.cargo"
   # Arch's rustc defaults to lld, which drops ring's native asm archive at
   # link time (undefined ring_core_* symbols) under fat LTO; bfd (the
@@ -27,7 +27,7 @@ build() {
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "tarpi-$pkgver"
   export CARGO_HOME="$srcdir/.cargo"
   export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-fuse-ld=bfd"
   unset CFLAGS CPPFLAGS
@@ -35,7 +35,7 @@ check() {
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "tarpi-$pkgver"
   install -Dm755 target/release/tarpi "$pkgdir/usr/bin/tarpi"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
