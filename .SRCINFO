@@ -1,16 +1,18 @@
 pkgbase = weektodo-bin
-	pkgdesc = A Free and Open Source Weekly Planner. Stop prioritizing what's on your schedule and start scheduling your priorities.(Prebuilt version.Use system-wide electron)
-	pkgver = 2.2.0
-	pkgrel = 6
+	pkgdesc = A Free and Open Source Weekly Planner. Stop prioritizing what's on your schedule and start scheduling your priorities.
+	pkgver = 3.0.0
+	pkgrel = 1
 	url = https://weektodo.me/
+	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = electron25
-	provides = weektodo=2.2.0
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	provides = weektodo=3.0.0
 	conflicts = weektodo
-	source = weektodo-2.2.0.pacman::https://github.com/manuelernestog/weektodo/releases/download/v2.2.0/WeekToDo-2.2.0.pacman
-	source = weektodo.sh
-	sha256sums = 098a3556bad8d2af812d25f17d1f8ffcf67b8225ebc9816d2631596d722c59af
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	source_aarch64 = weektodo-3.0.0-aarch64.deb::https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_arm64.deb
+	sha256sums_aarch64 = 528e539ce47026836ecf60fab1e6a201349906c2b6a25f85ea89bc54ace9e8f4
+	source_x86_64 = weektodo-3.0.0-x86_64.deb::https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb
+	sha256sums_x86_64 = 58114733863a74b4c845027e8cef47e7e9917e65b5e9da52c2ddca914eedc0d5
 
 pkgname = weektodo-bin
