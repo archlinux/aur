@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=harmony-bin
 _pkgname=Harmony
-pkgver=2.1.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A desktop music library manager for old-school DJs. It organizes a local collection of tracks, folders and playlists, with import, metadata editing, audio analysis/playback and Traktor NML support."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 	'alsa-lib'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
-sha256sums=('42232f110fdbd77f38cf18449a1f4c9599905709ff2a2c31bb2db49f707661e3')
+sha256sums=('20b0902c0aaf36a288cd60e94c319560c7e8ee668ac8ee4fde71d915c575552f')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
