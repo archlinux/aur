@@ -10,13 +10,13 @@
 # back to main.
 
 pkgname=ttymap
-pkgver=0.18.1
+pkgver=0.19.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kohei-Wada/ttymap'
 license=('MIT' 'Apache-2.0' 'OFL-1.1' 'ODbL-1.0')
-depends=('gcc-libs' 'git' 'openssl')
+depends=('git' 'glibc' 'libgcc' 'openssl')
 makedepends=('cargo')
 # mlua compiles Lua 5.4 from vendored C sources. Under makepkg's
 # default `lto` option that C code is built with -flto=auto, so the
@@ -24,7 +24,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('151c262ad8f76ee61ce5ae9fc4368e20dd165e1a90f55dd803dda88aa4bea91b')
+sha256sums=('f0738f267a11493d65fbf29e01b57fdb8f400e8b04ca3e1fd699ab4ca24ad56d')
 
 prepare() {
   cd "$pkgname-$pkgver"
