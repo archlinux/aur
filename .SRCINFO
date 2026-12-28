@@ -1,6 +1,6 @@
 pkgbase = boring-registry-bin
 	pkgdesc = Simple Terraform provider and module registry
-	pkgver = 0.21.1
+	pkgver = 0.21.2
 	pkgrel = 1
 	url = https://github.com/boring-registry/boring-registry
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = boring-registry-bin
 	provides = boring-registry
 	conflicts = boring-registry
 	options = !debug
-	source_x86_64 = boring-registry-bin-0.21.1-x86_64.tar.gz::https://github.com/boring-registry/boring-registry/releases/download/v0.21.1/boring-registry_0.21.1_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 3f35ce6380157a0e630d3b0a376b1f0d546897b8f82c1eb55db0a5eefa7462cf
-	source_aarch64 = boring-registry-bin-0.21.1-aarch64.tar.gz::https://github.com/boring-registry/boring-registry/releases/download/v0.21.1/boring-registry_0.21.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 890dfee384476251769d54dd1553e174195b1d31f1459761da9b8d1317bfc36b
+	source_x86_64 = boring-registry-bin-0.21.2-x86_64.tar.gz::https://github.com/boring-registry/boring-registry/releases/download/v0.21.2/boring-registry_0.21.2_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 2451ef17429042c2d579238b85f6df65531bfeaaa2956be2d809bb70879cf7f4
+	source_aarch64 = boring-registry-bin-0.21.2-aarch64.tar.gz::https://github.com/boring-registry/boring-registry/releases/download/v0.21.2/boring-registry_0.21.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 3939592e1ee774aa982df73f68698a14b983c7916f7ac71fcd41653a203d97f3
 
 pkgname = boring-registry-bin
