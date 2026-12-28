@@ -5,9 +5,9 @@
 # aarch64 tester: Irissman    <irissman@probus.ca>
 # armv7h tester: kauron
 pkgname=duplicati-canary-bin
-pkgver=2.4.2.100
+pkgver=2.4.2.102
 pkgrel=1
-_date=2026-12-12
+_date=2026-12-26
 _branch=canary
 pkgdesc="A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers"
 url="http://duplicati.com"
@@ -42,8 +42,8 @@ sha256sums=('fbc76396405c645a3b9b7f00973540d4824f0cf634fa8369c6dfe2dd711cb38c'
             'b9389b399467f3e02aa8e76bb98f6efbca1166fbc4d0bdf939493f8403462959'
             '173462a64fc5eaca287bf4b0b082206ea0e99edf846dc84487d73a0b14d8ef76'
             'bdd48fd1bdce9fd0181ed018acc494c875a8a42ab6fe3a17eb6a29fecf0d2451')
-sha256sums_x86_64=('cdc45b8e9f69c1015984bff2bfe928b07a5835976c5926be6fee6cdaa3923eab')
-sha256sums_aarch64=('22497287b9e19e8c3f9cc5c3f2e3100bf9d7791e866ce5110507176283287821')
+sha256sums_x86_64=('b09880b7ecc50c5e372ff8fcb81fd52efe1840c7bd7cddab261866a9c740fd73')
+sha256sums_aarch64=('81789a38a8765e3b6bb01bc7fe4e1a938156701668858e199e642fce8637ffe4')
 
 arch=('x86_64' 'aarch64')
 depends=()
