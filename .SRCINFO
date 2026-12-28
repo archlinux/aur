@@ -1,6 +1,6 @@
 pkgbase = remya-core-bin
 	pkgdesc = Shared Remya daemon, updater and CLI
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/remya-apps/remya-core
 	install = remya-core.install
@@ -34,11 +34,11 @@ pkgbase = remya-core-bin
 	optdepends = hyprsunset: night light
 	optdepends = hyprpaper: image wallpapers
 	optdepends = mpvpaper: video wallpapers
-	provides = remya-core=0.6.0
+	provides = remya-core=0.7.0
 	conflicts = remya-core
 	conflicts = remya-core-git
 	options = !strip
-	source = remya_core-0.6.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-core/releases/download/v0.6.0/remya_core-0.6.0-linux-x86_64.tar.zst
-	sha256sums = 0d9f0359a4e4f77bcbc5c756215a574f830e0c05da7340625230b92db49802b1
+	source = remya_core-0.7.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-core/releases/download/v0.7.0/remya_core-0.7.0-linux-x86_64.tar.zst
+	sha256sums = 42434339219733467d21a555cbddc7f24484c4ed7c118a421b84ea31ec0ebbdf
 
 pkgname = remya-core-bin
