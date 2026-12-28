@@ -5,7 +5,7 @@ pkgname=microsandbox
 pkgdesc="Easy, fast and local-first microVM runtime"
 
 pkgver=0.8.7
-pkgrel=1
+pkgrel=2
 
 arch=('x86_64' 'aarch64')
 
@@ -18,8 +18,8 @@ depends=('glibc' 'libgcc' 'bzip2')
 
 options=('!strip' '!lto')
 
-source=("git+https://github.com/superradcompany/microsandbox.git#commit=051eb600cca8c47147264ee5cb90a490ec14b395")
-sha256sums=('2e7ae9440473bfbf6075a3c286f1f05900c233f52501a81e01ade735820458cd')
+source=("git+https://github.com/superradcompany/microsandbox.git#tag=v${pkgver}")
+sha256sums=('51efb90ea0a3218e4035c86129d749a219a6f0f1fe87d9b562fe0db3eace4e0b')
 
 prepare() {
 	cd "microsandbox"
