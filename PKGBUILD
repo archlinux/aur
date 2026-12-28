@@ -1,4 +1,5 @@
-# Maintainer: Mark Wagie <mark dot wagie at proton dot me>
+# Maintainer:
+# Contributror: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=legendary-rare
 pkgver=1.12.0
 pkgrel=2
