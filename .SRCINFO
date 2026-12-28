@@ -1,7 +1,7 @@
 pkgbase = ticemu
 	pkgdesc = Third-party TI-84 Plus CE / TI-83 Premium CE emulator, focused on developer features
-	pkgver = 2.0
-	pkgrel = 4
+	pkgver = 3.0.3
+	pkgrel = 1
 	url = https://ce-programming.github.io/CEmu/
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -14,13 +14,12 @@ pkgbase = ticemu
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
-	source = ticemu::git+https://github.com/CE-Programming/CEmu.git#tag=v2.0
+	depends = lua54
+	depends = hicolor-icon-theme
+	depends = capstone
+	source = ticemu::git+https://github.com/CE-Programming/CEmu.git#tag=v3.0.3
 	source = git+https://github.com/CE-Programming/zdis.git
-	source = git+https://github.com/adriweb/tivars_lib_cpp.git
-	source = mainwindow.patch::https://github.com/CE-Programming/CEmu/commit/3e43e0358846f18d9246e9252d1fe0966aa26a14.patch
-	sha256sums = 26caa28b049d4ac199eaee8853f9a3ba0de2d36872a4fab1befc890176fc23a1
+	sha256sums = ec81d1e7ec51b67415e96f217917efc3ba1aecb41913ca20b3edcf6c8024789c
 	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = b4c8982ee46da04eb5da1852f84159a3d179ab128caad77c98e3099f63446d01
 
 pkgname = ticemu
