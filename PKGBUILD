@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=claude-swap
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Switch between Claude Code accounts with rate-limit rotation and a usage dashboard"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python' 'python-textual' 'python-truststore')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 source=("https://files.pythonhosted.org/packages/source/c/claude_swap/claude_swap-${pkgver}.tar.gz")
-sha256sums=('b9fb71a5755d48370dae3a164aeb898e81f6d3cb091ca5563814c0cc185a226f')
+sha256sums=('5ae8b8834463e4005457e922aa68eff43a7e3e19c5fb143c2614e8835ea02b7c')
 
 build() {
   cd "claude_swap-${pkgver}"
