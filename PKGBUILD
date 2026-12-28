@@ -12,7 +12,7 @@ pkgdesc='An open source Linux client for Google Drive with support for the new D
 arch=('i686' 'x86_64')
 url='https://github.com/vitalif/grive2'
 license=('GPL2')
-depends=('yajl' 'curl' 'libgcrypt' 'boost-libs' 'gcc-libs' 'json-c' 'expat')
+depends=('yajl' 'curl' 'libgcrypt' 'boost-libs' 'libgcc' 'libstdc++' 'json-c' 'expat')
 optdepends=("inotify-tools: scheduled syncs and syncs on file change events"
 	"cppunit: unit tests"
 	"binutils: backtrace and libiberty")
