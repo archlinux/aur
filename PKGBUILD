@@ -1,12 +1,12 @@
 # Maintainer: Nebulosa <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=atch
-pkgver=0.5
+pkgver=0.6
 pkgrel=1
 pkgdesc="Lets you attach and detach terminal sessions"
 arch=(x86_64)
 url="https://github.com/mobydeck/$pkgname"
-license=(GPL-2.0-only)
+license=(GPL-3.0-or-later)
 depends=(glibc)
 makedepends=(
   bash
@@ -14,17 +14,16 @@ makedepends=(
 )
 options=(!debug)
 source=($url/archive/$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('14b65911c9ddcdb53458a6e980cecf13446d5181623f707907726af3dd8ed75066f1906652921dd3f5c454f9dfbb33461ca4036dc1b81f0b4bb04ed6b2a99db2')
+b2sums=('91fd05ddab3ec5089f980a784b1b152cf4e45e98ca88dab524c6ab9f6589b3d08a24991f13a14b0b30d48103eba0ccf31705971ddee0e873ab54b7213f1151df')
 
 prepare() {
   cd $pkgname-$pkgver
   sed -i 's/pandoc --standalone -t man/lowdown -s -Tman/' makefile
-  sed -i 's/\$(STATIC_FLAG)//' makefile
 }
 
 build() {
   cd $pkgname-$pkgver
-  make CC="gcc $CFLAGS -I. -Wno-unused-result" LDFLAGS="$LDFLAGS" VERSION="$pkgver"
+  make STATIC_FLAG= CC="gcc $CFLAGS -I. -Wno-unused-result" LDFLAGS="$LDFLAGS" VERSION="$pkgver"
   make man
 }
 
