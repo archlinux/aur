@@ -5,6 +5,7 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
+StateDirectory=workbuddy2api-panel
 User=workbuddy2api-panel
 Restart=on-failure
 WorkingDirectory=/var/lib/workbuddy2api-panel
