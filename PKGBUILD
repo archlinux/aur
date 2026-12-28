@@ -9,7 +9,7 @@
 
 pkgname=ttymap-bin
 _pkgname=ttymap
-pkgver=0.18.1
+pkgver=0.19.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=("$_pkgname")
 options=('!debug')
 _archive="$_pkgname-v$pkgver-$CARCH-unknown-linux-gnu"
 source_x86_64=("$_archive.tar.gz::$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums_x86_64=('2a2bc4067a8afb99a0e77a2c0cd2a43010bc09ad9e3091745532505dfec6d363')
+sha256sums_x86_64=('54019ce862f3f942aa42ac8e21775b643d081bf0c5e7f63b30fbc97af3c8d80a')
 
 package() {
   cd "$_archive"
