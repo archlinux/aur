@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ptouch-rs
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Brother P-Touch label printer driver and tools for Linux"
 arch=($CARCH)
@@ -27,7 +27,7 @@ backup=()
 options=('!lto' !debug !strip)
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('48c079970298b828ff91622e34b0b4854498d30ec6eed14caf8e15b95c1130e6')
+sha256sums=('6153f8a865ba34a0424b311c500740fa1023a2ab6abd2644c333abd9cdedf936')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx

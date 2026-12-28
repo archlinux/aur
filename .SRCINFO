@@ -1,6 +1,6 @@
 pkgbase = ptouch-rs
 	pkgdesc = Brother P-Touch label printer driver and tools for Linux
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/vowstar/ptouch-rs
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = ptouch-rs
 	options = !lto
 	options = !debug
 	options = !strip
-	source = ptouch-rs::git+https://github.com/vowstar/ptouch-rs.git#tag=v0.19.1
-	sha256sums = 48c079970298b828ff91622e34b0b4854498d30ec6eed14caf8e15b95c1130e6
+	source = ptouch-rs::git+https://github.com/vowstar/ptouch-rs.git#tag=v0.20.0
+	sha256sums = 6153f8a865ba34a0424b311c500740fa1023a2ab6abd2644c333abd9cdedf936
 
 pkgname = ptouch-rs
