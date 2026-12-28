@@ -1,6 +1,6 @@
 pkgbase = matrix-rat-bin
 	pkgdesc = End-to-end encrypted Matrix client with mouse support
-	pkgver = 1.9.3
+	pkgver = 1.9.4
 	pkgrel = 1
 	url = https://github.com/tylerstyle/matrix-rat
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = matrix-rat-bin
 	provides = matrix-rat
 	conflicts = matrix-rat
 	options = !debug
-	source_x86_64 = matrix-rat-bin-1.9.3-x86_64.tar.gz::https://github.com/tylerstyle/matrix-rat/releases/download/v1.9.3/matrix-rat-1.9.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9ce64769bb1e8c609d96de9bce5ac170631cd5a23157112a4da18217a6d690ec
-	source_aarch64 = matrix-rat-bin-1.9.3-aarch64.tar.gz::https://github.com/tylerstyle/matrix-rat/releases/download/v1.9.3/matrix-rat-1.9.3-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d06aa8c9a82e573d41061750b2eaa0c704662ef4cc9980fb9baf481f773d900d
+	source_x86_64 = matrix-rat-bin-1.9.4-x86_64.tar.gz::https://github.com/tylerstyle/matrix-rat/releases/download/v1.9.4/matrix-rat-1.9.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7ab8092e5ccd96ef0abcdab0ad0677ec86da9b16700ec6dca2c919054463de42
+	source_aarch64 = matrix-rat-bin-1.9.4-aarch64.tar.gz::https://github.com/tylerstyle/matrix-rat/releases/download/v1.9.4/matrix-rat-1.9.4-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 870e52531383fd8dde77dbfd347c8ce9b4e311064e0c25429b844902034fd48c
 
 pkgname = matrix-rat-bin
