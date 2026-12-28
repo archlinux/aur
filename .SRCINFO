@@ -1,13 +1,13 @@
 pkgbase = acton-ai-bin
 	pkgdesc = Actor-based AI framework with a scriptable CLI and persistent sessions
-	pkgver = 0.44.0
+	pkgver = 0.44.1
 	pkgrel = 1
 	url = https://github.com/Govcraft/acton-ai
 	arch = x86_64
 	license = MIT
 	provides = acton-ai
 	conflicts = acton-ai
-	source = https://github.com/Govcraft/acton-ai/releases/download/v0.44.0/acton-ai-0.44.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 9274385a3421fc618caec79ebdc9f5ab499fe1952856b33317b22794e59f191d
+	source = https://github.com/Govcraft/acton-ai/releases/download/v0.44.1/acton-ai-0.44.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 4ccd32213f93b0147936c47036d2be93b687f6de7a92ea6595f9c947b6acef01
 
 pkgname = acton-ai-bin
