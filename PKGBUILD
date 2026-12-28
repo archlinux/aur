@@ -18,7 +18,8 @@ makedepends=(
 	'npm'
 	'pnpm'
 	'jq'
-	'libgit2' 'libgit2.so'
+	# TODO reenable when libgit2>=2.0.0
+	# 'libgit2' 'libgit2.so'
 )
 checkdepends=(
   'procps-ng'
@@ -76,7 +77,8 @@ build() {
 	CFLAGS+=" -ffat-lto-objects"
 	CXXFLAGS+=" -ffat-lto-objects"
 
-	export LIBGIT2_NO_VENDOR=1
+	# TODO reenable when libgit2>=2.0.0
+	# export LIBGIT2_NO_VENDOR=1
 	export RADICLE_VERSION="$pkgver"
 	cargo build \
 		-p radicle-httpd \
@@ -145,7 +147,9 @@ package_radicle-httpd-git() {
 	depends=(
 		'glibc'
 		'libgcc' 'libgcc_s.so'
-		'libgit2' 'libgit2.so'
+		# TODO reenable when libgit2>=2.0.0
+		# 'libgit2' 'libgit2.so'
+		'zlib' 'libz.so'
 		'radicle-node'
 	)
 	provides=('radicle-httpd')
