@@ -2,22 +2,30 @@
 # Installs the prebuilt rove binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-rove-bin
 _app=rove
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
+_cef=158.0.7-1
 pkgdesc="Chromium browser that blocks ads and cookie banners, and that AI apps can use over MCP (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('cef>=158' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('alsa-lib' 'at-spi2-core' 'dbus' 'expat' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'hicolor-icon-theme' 'libpulse'
+  'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss'
+  'systemd-libs')
 provides=('soroi-rove')
 conflicts=('soroi-rove')
 options=('!debug' '!strip')
-source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('f8b68b69b255cdbd9242031471f7e9cd940ea3898ec5044f841eec1aa59d8048')
+source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz"
+  "$url/releases/download/rove-cef-$_cef/rove-cef-$_cef-x86_64.tar.xz")
+sha256sums_x86_64=('d58450ec33cd858c1c5cfdca0eaf835e35dbcb8b17e9539214a552a8df189cd7'
+                   '6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 rove "$pkgdir/usr/bin/rove"
+  install -d "$pkgdir/usr/lib/rove"
+  cp -r "$srcdir/rove-cef/." "$pkgdir/usr/lib/rove/"
+  chmod 4755 "$pkgdir/usr/lib/rove/chrome-sandbox"
   install -Dm644 rove.desktop "$pkgdir/usr/share/applications/rove.desktop"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/rove-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/rove.png"
