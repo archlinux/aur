@@ -1,6 +1,6 @@
 pkgbase = ghf-bin
 	pkgdesc = Counts a repository's code, tests, comments and docs, and finds its useless tests
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/OneNoted/ghf
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = ghf-bin
 	provides = ghf
 	conflicts = ghf
 	options = !debug
-	source_x86_64 = https://github.com/OneNoted/ghf/releases/download/v0.3.1/ghf-0.3.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bc84babfae3eb6b324c0e6171cc0ccb767a7b30406b514213843342a616a87ab
-	source_aarch64 = https://github.com/OneNoted/ghf/releases/download/v0.3.1/ghf-0.3.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 7a4fe0188d325f7b08f3e21bf0af0b0bf9e21eb8f8fa3ecf4cc11980b1b20ed1
+	source_x86_64 = https://github.com/OneNoted/ghf/releases/download/v0.3.2/ghf-0.3.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f629c08fb930767efecd19795c3e5245f2b3831536495f5ac92514f0e6c588b0
+	source_aarch64 = https://github.com/OneNoted/ghf/releases/download/v0.3.2/ghf-0.3.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 1b587f8d7fd5bd0ee647e223f492c53773512cbf043c237af44dd012097ebe49
 
 pkgname = ghf-bin

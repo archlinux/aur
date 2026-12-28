@@ -1,7 +1,7 @@
-# Maintainer: Jonatan Jonasson <notes@madeingotland.com>
+# Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=ghf-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Counts a repository's code, tests, comments and docs, and finds its useless tests"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,6 @@ conflicts=('ghf')
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/ghf-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/ghf-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bc84babfae3eb6b324c0e6171cc0ccb767a7b30406b514213843342a616a87ab')
-sha256sums_aarch64=('7a4fe0188d325f7b08f3e21bf0af0b0bf9e21eb8f8fa3ecf4cc11980b1b20ed1')
 
 package() {
   cd "ghf-$pkgver-$CARCH-unknown-linux-gnu"
@@ -30,3 +28,5 @@ package() {
   install -Dm644 completions/_ghf "$pkgdir/usr/share/zsh/site-functions/_ghf"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD-PARTY-NOTICES.md
 }
+sha256sums_x86_64=('f629c08fb930767efecd19795c3e5245f2b3831536495f5ac92514f0e6c588b0')
+sha256sums_aarch64=('1b587f8d7fd5bd0ee647e223f492c53773512cbf043c237af44dd012097ebe49')
