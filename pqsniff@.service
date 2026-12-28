@@ -1,0 +1,20 @@
+[Unit]
+Description=pqsniff: passive TLS/QUIC handshake logger on %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/pqsniff -i %i -d /var/log/pqsniff/%i
+Restart=always
+DynamicUser=yes
+LogsDirectory=pqsniff/%i
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

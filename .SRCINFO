@@ -11,9 +11,9 @@ pkgbase = pqsniff-bin
 	provides = pqsniff=0.3.0
 	conflicts = pqsniff
 	source = pqsniff-0.3.0-LICENSE::https://raw.githubusercontent.com/xydac/pqsniff/v0.3.0/LICENSE
-	source = pqsniff-0.3.0.service::https://raw.githubusercontent.com/xydac/pqsniff/v0.3.0/contrib/systemd/pqsniff.service
+	source = pqsniff@.service
 	sha256sums = ee2c6f19d2a940b46c4a0c59f712dc9f3979598427a665520962cbadbb9d74d9
-	sha256sums = abe69a91d623f26f77363c1365d9636202f26e8b31203538db6e26008fdb5b15
+	sha256sums = 779d3ffd5cb34115fbbcb8f7826c269a7679bbce438c0c0ff75ed28666b99022
 	source_x86_64 = pqsniff-0.3.0-x86_64::https://github.com/xydac/pqsniff/releases/download/v0.3.0/pqsniff-x86_64-unknown-linux-musl
 	sha256sums_x86_64 = 1e0ca065ed187215536b6ed0510798cb51c6f7dfc73ca62d2f962361769eeaa1
 	source_aarch64 = pqsniff-0.3.0-aarch64::https://github.com/xydac/pqsniff/releases/download/v0.3.0/pqsniff-aarch64-unknown-linux-musl
