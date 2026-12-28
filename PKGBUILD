@@ -2,7 +2,7 @@
 # Contributor: Marcin Mielniczuk <marmistrz dot dev at zoho dot eu>
 _backend=openmpi
 pkgname=ampi-${_backend}
-pkgver=8.1.2
+pkgver=8.1.3
 pkgrel=1
 pkgdesc="Adaptive Message Passing Interface, OpenMPI backend"
 arch=(x86_64)
@@ -11,7 +11,7 @@ url="http://charm.cs.uiuc.edu/research/ampi"
 depends=(openmpi)
 makedepends=(gcc-fortran)
 source=(charm-${pkgver}.tar.gz::https://github.com/UIUC-PPL/charm/archive/v${pkgver}.tar.gz)
-sha512sums=('c9f8c0a6702cf3140923c9d52c423af4f5cebdd322a5a1813163519e9e459450c3ad39334f8b4bc67778afc5ab2589bcd5648a67baf9c7c5344fe2b61c6ae98a')
+sha512sums=('80482c3e0028b30e6459b94a36cc937827ea57660d2aba82a22b516b11382fc1f040cf4b42b8358b6565b77150a9dd8a7345ec966b416e04331f39b75dbfdcce')
 
 build() {
   cd charm-${pkgver}
