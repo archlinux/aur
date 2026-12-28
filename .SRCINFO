@@ -1,6 +1,6 @@
 pkgbase = vera-bin
 	pkgdesc = Local code search with BM25, vector similarity and reranking
-	pkgver = 3.0.1
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/VeraTools/vera
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = vera-bin
 	provides = vera
 	conflicts = vera
 	options = !debug
-	source = vera-bin-3.0.1-LICENSE::https://raw.githubusercontent.com/VeraTools/vera/v3.0.1/LICENSE
+	source = vera-bin-3.1.0-LICENSE::https://raw.githubusercontent.com/VeraTools/vera/v3.1.0/LICENSE
 	sha256sums = 012a6c80a8db91d19822d5f9582fdbdfbe515f16838e8329e4be339c97f869b3
-	source_x86_64 = vera-bin-3.0.1-x86_64.tar.gz::https://github.com/VeraTools/vera/releases/download/v3.0.1/vera-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b56a5742c5429cc13f6bafc4f588c184db79a24fa59cf1dcf57085182491178c
-	source_aarch64 = vera-bin-3.0.1-aarch64.tar.gz::https://github.com/VeraTools/vera/releases/download/v3.0.1/vera-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = a8340514dfbd10c8abe2e59982220dcb91e3a5755f58bdf98ff3f255decf86cd
+	source_x86_64 = vera-bin-3.1.0-x86_64.tar.gz::https://github.com/VeraTools/vera/releases/download/v3.1.0/vera-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 258ee1e60f8334b0b601ab3372a5d2e49415ba6b47d0a233c288206d75fc8d68
+	source_aarch64 = vera-bin-3.1.0-aarch64.tar.gz::https://github.com/VeraTools/vera/releases/download/v3.1.0/vera-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b013b47d8110579878c6b9ee80284b58fb8893931cd64c78d98e3cace1931b13
 
 pkgname = vera-bin
