@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=json-repair-bin
-pkgver=0.0.20
+pkgver=0.0.21
 pkgrel=1
 pkgdesc="Repair malformed JSON from LLMs"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/jsonrepair_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/jsonrepair_Linux_arm64.tar.gz")
-sha256sums_x86_64=('8d7f828d6da86340de712a47b84679ef2bf8d6c40ba79997671b5e28f837246c')
-sha256sums_aarch64=('ccd94eb2b061464e6141ee46ce71df2e165dba209c4f405f2c0b380afac931b8')
+sha256sums_x86_64=('b0ecf7a84ce64021399395b887692c75eaa12e08fc80b2388d6e6a37809928d9')
+sha256sums_aarch64=('ac3d78ad12c5eac231eca0302748eeef6191d96d019e0e0701e517c8330edd32')
 
 package() {
   install -Dm755 "jsonrepair" "${pkgdir}/usr/bin/jsonrepair"
