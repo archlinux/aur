@@ -2,18 +2,19 @@
 
 pkgname="git-igitt-bin"
 pkgdesc="Interactive Git terminal application to browse and visualize Git history graphs in a comprehensible way, following different branching models."
-pkgver="0.1.18"
+pkgver="0.2.1"
+_pkgvertag=v${pkgver}
 pkgrel=1
 url="https://github.com/mlange-42/git-igitt"
 license=('MIT')
 source=(
-    "https://github.com/mlange-42/git-igitt/releases/download/${pkgver}/git-igitt-${pkgver}-linux-amd64.tar.gz"
-    "https://raw.githubusercontent.com/mlange-42/git-igitt/${pkgver}/LICENSE"
+    "https://github.com/mlange-42/git-igitt/releases/download/${_pkgvertag}/git-igitt-${_pkgvertag}-linux-amd64.tar.gz"
+    "https://raw.githubusercontent.com/mlange-42/git-igitt/${_pkgvertag}/LICENSE"
     )
-sha256sums=('cabc31029ceae9fc10b8579a6d3b51fa3355d3cbb0f0ce80ab3d46e709a51481'
+sha256sums=('28af6d75a889854941427534a822a2a7ab7bc5a9f15cb9ac626fc2b787001934'
             'ac572723009f6bfd4ae3fc2df3bc7bf86a705793ce5dee704502ef80619faff4')
 arch=("x86_64")
-depends=(zlib glibc gcc-libs)
+depends=(zlib glibc libgcc)
 conflicts=(git-igitt)
 provides=(git-igitt)
 
