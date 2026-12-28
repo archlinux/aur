@@ -1,4 +1,4 @@
-# Maintainer:
+# Maintainer: aur.chaotic.cx
 
 ## options
 if [[ (-z "$_srcinfo" && -z "$_pkgver") ]]; then
@@ -13,7 +13,7 @@ export DOTNET_SYSTEM_NET_DISABLEIPV6
 
 _pkgname="ryujinx"
 pkgname="$_pkgname-canary"
-pkgver=1.4.4
+pkgver=1.4.18
 pkgrel=1
 pkgdesc="Experimental Nintendo Switch Emulator written in C#"
 url="https://git.ryujinx.app/projects/Ryubing"
