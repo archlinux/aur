@@ -1,6 +1,6 @@
 pkgbase = ech0-bin
 	pkgdesc = Self-hosted lightweight publishing platform for sharing short posts and ideas
-	pkgver = 6.0.1
+	pkgver = 6.1.0
 	pkgrel = 1
 	url = https://github.com/lin-snow/ech0
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = ech0-bin
 	conflicts = ech0
 	options = !strip
 	options = !debug
-	source = ech0-6.0.1-LICENSE::https://raw.githubusercontent.com/lin-snow/ech0/v6.0.1/LICENSE
+	source = ech0-6.1.0-LICENSE::https://raw.githubusercontent.com/lin-snow/ech0/v6.1.0/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = ech0-6.0.1-x86_64.tar.gz::https://github.com/lin-snow/ech0/releases/download/v6.0.1/ech0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 563d9ad6a96d730c036da74561025f8ccd2bab1e7decc3841df57a91aa86ec59
-	source_aarch64 = ech0-6.0.1-aarch64.tar.gz::https://github.com/lin-snow/ech0/releases/download/v6.0.1/ech0-linux-arm64.tar.gz
-	sha256sums_aarch64 = fe01223fe4488d1a4affabe122198af81bf69edfc4dfe3309dacb2cba251c851
+	source_x86_64 = ech0-6.1.0-x86_64.tar.gz::https://github.com/lin-snow/ech0/releases/download/v6.1.0/ech0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 9c18509aabef5d6a0783b29d3c52e1414862af7e79468e65930c1051acd8c3db
+	source_aarch64 = ech0-6.1.0-aarch64.tar.gz::https://github.com/lin-snow/ech0/releases/download/v6.1.0/ech0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 377c696348e2eb5985de4e8bf0f7c03dd12dfe73b21202d0e87785683ec40663
 
 pkgname = ech0-bin
