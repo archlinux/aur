@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sqwatch
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 _srcdir="sqwatch-${pkgver}"
 pkgdesc="A live SLURM queue dashboard"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('735cd5651fffba05cb0bfebf6e8fa0e0a61f51cdac5d32e98289385c635478ea')
+sha256sums=('1fb588d2764d55dbc5e874486acfe2124640ce0782a1ebd34ed77df4e1200840')
 
 prepare() {
   cd "${_srcdir}"

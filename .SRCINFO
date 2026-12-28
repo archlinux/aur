@@ -1,6 +1,6 @@
 pkgbase = sqwatch
 	pkgdesc = A live SLURM queue dashboard
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/fedonman/sqwatch
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = sqwatch
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = sqwatch-0.3.0.tar.gz::https://github.com/fedonman/sqwatch/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 735cd5651fffba05cb0bfebf6e8fa0e0a61f51cdac5d32e98289385c635478ea
+	source = sqwatch-0.4.0.tar.gz::https://github.com/fedonman/sqwatch/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 1fb588d2764d55dbc5e874486acfe2124640ce0782a1ebd34ed77df4e1200840
 
 pkgname = sqwatch
