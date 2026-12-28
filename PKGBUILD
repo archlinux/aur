@@ -1,6 +1,6 @@
 appname="zen-adblocker"
 pkgname="${appname}"-bin
-pkgver="0.30.0"
+pkgver="0.32.0"
 pkgrel=1
 pkgdesc="An open-source system-wide ad-blocker and privacy guard"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=("Zen_linux_amd64_${pkgver}.tar.gz::https://github.com/irbis-sh/zen-deskt
         "${appname}.desktop"
         "appicon.png::https://github.com/irbis-sh/zen-desktop/blob/v${pkgver}/assets/appicon.png?raw=true"
         "LICENSE::https://github.com/irbis-sh/zen-desktop/blob/v${pkgver}/LICENSE?raw=true")
-sha256sums=('f426623237f1119a38fcaf368fa4fbd7ad41c10af5eeaec2bb8f19d703f00694'
+sha256sums=('3760d7fcc226619be35720b8dcb874f84e5c14cfc670a245416468e561cbb7ac'
             '7b6c41cdbef78fc8e8dec47f3e56124496b4f782c397b25b635e81481c2640e8'
             '86c811ab545ee63d398ddc2da04a75d968d349102a4b73a087e01cebc346f1e2'
             '99c93a427534ef439924e7ed801092a7f3dea6b8029f2973e4238bca008e9d1e')
