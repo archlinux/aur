@@ -1,7 +1,7 @@
 # Maintainer: dmitrysvd
 
 pkgname=yandex-music
-pkgver=5.128.0
+pkgver=5.133.2
 pkgrel=1
 pkgdesc="Official Yandex Music App for Linux"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=(
 )
 options=('!strip' '!debug')
 source=("https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_amd64_${pkgver}.deb")
-sha256sums=('36f35a8d3b30d2cc72f378a7800ab70abdf8af37150e9692009f8e97d93223e9')
+sha256sums=('5e26fe32548eb3f111fffe52b5612bf72cfab42b79eaec5988c8298bbe7e77af')
 
 package() {
     bsdtar -xf data.tar.* --directory "${pkgdir}"
