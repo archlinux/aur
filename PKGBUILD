@@ -1,15 +1,15 @@
 # Maintainer: wzl <git@wzl.cc>
 
 pkgname=nvpair-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='NVIDIA Personal AI Router for local inference (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/NVIDIA/Personal-AI-Router'
 license=('Apache-2.0')
 depends=(
-  'alsa-lib' 'at-spi2-core' 'cairo' 'cups' 'dbus' 'expat' 'gcc-libs'
-  'glib2' 'glibc' 'gtk3' 'libnotify' 'libsecret' 'libx11' 'libxcb'
+  'alsa-lib' 'at-spi2-core' 'cairo' 'cups' 'dbus' 'expat'
+  'glib2' 'glibc' 'gtk3' 'libgcc' 'libnotify' 'libsecret' 'libx11' 'libxcb'
   'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
   'libxrandr' 'libxss' 'libxtst' 'mesa' 'nspr' 'nss' 'pango'
   'systemd-libs' 'util-linux-libs' 'xdg-utils'
@@ -28,8 +28,8 @@ source_x86_64=(
 source_aarch64=(
   "${pkgname}-${pkgver}-aarch64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v${pkgver}/NVPAIR-Setup-${pkgver}-arm64.deb"
 )
-sha256sums_x86_64=('f8d3134b4477748c6e8f29a1a1b1c16b30a86dda5d9fc2941fc26e40ef81e402')
-sha256sums_aarch64=('8aea392088827a53fc6c2ea6d87921fa43246784109f18636722799097017828')
+sha256sums_x86_64=('4056516b92b2caee92f7b4eba980096063b3b985a0da614a1b6d690d864b4c0d')
+sha256sums_aarch64=('ea74f2d7c6762770268d427e99c401503597e8a76e87c34ea5ff89e03973211b')
 noextract=(
   "${pkgname}-${pkgver}-x86_64.deb"
   "${pkgname}-${pkgver}-aarch64.deb"

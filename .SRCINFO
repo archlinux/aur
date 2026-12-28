@@ -1,6 +1,6 @@
 pkgbase = nvpair-bin
 	pkgdesc = NVIDIA Personal AI Router for local inference (prebuilt binary)
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/NVIDIA/Personal-AI-Router
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = nvpair-bin
 	depends = cups
 	depends = dbus
 	depends = expat
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
 	depends = gtk3
+	depends = libgcc
 	depends = libnotify
 	depends = libsecret
 	depends = libx11
@@ -37,14 +37,14 @@ pkgbase = nvpair-bin
 	depends = xdg-utils
 	optdepends = libappindicator: system tray integration
 	optdepends = ollama: local inference backend
-	provides = nvpair=1.1.1
+	provides = nvpair=1.2.0
 	conflicts = nvpair
-	noextract = nvpair-bin-1.1.1-x86_64.deb
-	noextract = nvpair-bin-1.1.1-aarch64.deb
+	noextract = nvpair-bin-1.2.0-x86_64.deb
+	noextract = nvpair-bin-1.2.0-aarch64.deb
 	options = !strip
-	source_x86_64 = nvpair-bin-1.1.1-x86_64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v1.1.1/NVPAIR-Setup-1.1.1-amd64.deb
-	sha256sums_x86_64 = f8d3134b4477748c6e8f29a1a1b1c16b30a86dda5d9fc2941fc26e40ef81e402
-	source_aarch64 = nvpair-bin-1.1.1-aarch64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v1.1.1/NVPAIR-Setup-1.1.1-arm64.deb
-	sha256sums_aarch64 = 8aea392088827a53fc6c2ea6d87921fa43246784109f18636722799097017828
+	source_x86_64 = nvpair-bin-1.2.0-x86_64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v1.2.0/NVPAIR-Setup-1.2.0-amd64.deb
+	sha256sums_x86_64 = 4056516b92b2caee92f7b4eba980096063b3b985a0da614a1b6d690d864b4c0d
+	source_aarch64 = nvpair-bin-1.2.0-aarch64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v1.2.0/NVPAIR-Setup-1.2.0-arm64.deb
+	sha256sums_aarch64 = ea74f2d7c6762770268d427e99c401503597e8a76e87c34ea5ff89e03973211b
 
 pkgname = nvpair-bin
