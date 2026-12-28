@@ -1,16 +1,17 @@
+epoch=1
 # Maintainer: CallMeAlphabet
 pkgname=fasthex
-pkgver=25
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="fasthex, a very fast hex dumper, builds from source"
 arch=('x86_64')
 url="https://github.com/CallMeAlphabet/fasthex"
 license=('Apache-2.0')
 depends=('gcc-libs')
-makedepends=('rustup')
+makedepends=('cargo')
 provides=('fasthex')
 conflicts=('fasthex-bin')
-_commit=eba9eb2f854baa174f6df9458bf1da2cda615e73
+_commit=97f5e7322846edd8672aac7c4d5d35b5e085a5f7
 source=("fasthex-$pkgver-$_commit.tar.gz::https://github.com/CallMeAlphabet/fasthex/archive/$_commit.tar.gz")
 sha256sums=('SKIP')
 
@@ -24,7 +25,7 @@ prepare() {
 
 build() {
     cd "$srcdir/build"
-    export RUSTUP_TOOLCHAIN=nightly
+    export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release
 }
