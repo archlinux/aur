@@ -1,6 +1,6 @@
 pkgbase = jimmy-bin
 	pkgdesc = Convert notes from many note apps to Markdown
-	pkgver = 1.1.31
+	pkgver = 1.1.32
 	pkgrel = 1
 	url = https://github.com/marph91/jimmy
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = jimmy-bin
 	provides = jimmy
 	conflicts = jimmy
 	options = !debug
-	source = jimmy-bin-1.1.31-LICENSE::https://raw.githubusercontent.com/marph91/jimmy/v1.1.31/license
+	source = jimmy-bin-1.1.32-LICENSE::https://raw.githubusercontent.com/marph91/jimmy/v1.1.32/license
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = jimmy-bin-1.1.31-x86_64::https://github.com/marph91/jimmy/releases/download/v1.1.31/jimmy-linux
-	sha256sums_x86_64 = b586c09f634530d0bd3d346496870930d840901187dc97e7c01b7c3212963a03
-	source_aarch64 = jimmy-bin-1.1.31-aarch64::https://github.com/marph91/jimmy/releases/download/v1.1.31/jimmy-linux-aarch64
-	sha256sums_aarch64 = 6aaf1a13be9fe1839699ff427a9606a6d3c905d946f4f3547baf60eab57d9aaf
+	source_x86_64 = jimmy-bin-1.1.32-x86_64::https://github.com/marph91/jimmy/releases/download/v1.1.32/jimmy-linux
+	sha256sums_x86_64 = 8cb9c97d566e1612aae413e6f9e58740b3c50f7cc89a42be02f6f061d4579eb3
+	source_aarch64 = jimmy-bin-1.1.32-aarch64::https://github.com/marph91/jimmy/releases/download/v1.1.32/jimmy-linux-aarch64
+	sha256sums_aarch64 = 79a6ba663fec3de5915eaf94cc00fb00d41be72313eda0cf32c5937ea08b307d
 
 pkgname = jimmy-bin
