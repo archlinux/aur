@@ -1,6 +1,6 @@
 pkgbase = apple-fonts
 	pkgdesc = Fonts for Apple platforms, including San Francisco and New York typefaces
-	pkgver = 7.0.6
+	pkgver = 2026.12.15
 	pkgrel = 1
 	url = https://developer.apple.com/fonts/
 	arch = any
@@ -8,17 +8,21 @@ pkgbase = apple-fonts
 	makedepends = 7zip
 	makedepends = libarchive
 	provides = ttf-font
-	noextract = SF-Pro-7.0.6.dmg
-	noextract = SF-Compact-7.0.6.dmg
-	noextract = SF-Mono-7.0.6.dmg
-	noextract = NY-7.0.6.dmg
-	source = SF-Pro-7.0.6.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg
-	source = SF-Compact-7.0.6.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg
-	source = SF-Mono-7.0.6.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg
-	source = NY-7.0.6.dmg::https://devimages-cdn.apple.com/design/resources/download/NY.dmg
-	sha256sums = a9094f0de9b789d73544ee50fc52a0884d4a9f7fcf62de52974e3204f3a74a62
-	sha256sums = 2c89003967be59a6867aa5de12066352d9a6b44b785cf2b9ff88ef0d77ff28fc
-	sha256sums = 6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a7945
-	sha256sums = 1c2eedb4526cc0f326f8b7ea978f5a433756476a2c8c56072537608edb88f8f4
+	provides = otf-san-francisco=27.3.1796975369
+	provides = otf-san-francisco-mono=6.0.1.1726709071
+	provides = otf-new-york=6.0.1.1726709071
+	conflicts = otf-san-francisco
+	conflicts = otf-san-francisco-mono
+	conflicts = otf-new-york
+	options = !strip
+	options = !debug
+	source = SF-Pro-27.3.1796975369.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg
+	source = SF-Compact-27.3.1796975360.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg
+	source = SF-Mono-6.0.1.1726709071.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg
+	source = NY-6.0.1.1726709071.dmg::https://devimages-cdn.apple.com/design/resources/download/NY.dmg
+	b2sums = 6f7203c355b7fcf1adc9b0de66be0cef97714dbb3858c1add11cb6bbc95af511e065e6f2b6f81e76aed3079d2c4ce84bc5e09345e94fa45e72c8a63c88633f74
+	b2sums = ca1144db7b7e683a7235ff5c98db414b26e1d80732eef0bbf0a9a302533c5d0c538d05315454e9df67e0d3369c83669410d2391e34b888da644974c7dce4eae2
+	b2sums = 30173a54d20baff87ed6e307beeeb92a6073bd618e8db805d8d0cf9329a962956e787ca569fcfbf3d80f4f66c5a441c3febfc7d72441460b58dd68189dc67f80
+	b2sums = 032b9cd4f116962dff5dffeb90d0493240d35f3f4446bced65cfd9fc7547fdef4ea9746228af5325d301d910e6c92f5cc3bc71dd8383f9234b24263c03a864b5
 
 pkgname = apple-fonts

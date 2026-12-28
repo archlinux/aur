@@ -1,0 +1,8 @@
+[apple-fonts]
+source = "jq"
+url = "https://tinyutils.dev/api/http-headers?url=https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
+filter = '''
+  .headers["last-modified"]
+  | strptime("%a, %d %b %Y %H:%M:%S GMT")
+  | strftime("%Y.%m.%d")
+'''
