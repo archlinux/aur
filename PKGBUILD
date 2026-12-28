@@ -23,7 +23,9 @@ makedepends=(
   git
   cmake
 )
+# zeromq's optional cppzmq is left out, it only has headers
 provides=(libzmq.so)
+# zeromq does not check the tag's signature
 source=(
   "$pkgname::git+https://github.com/zeromq/libzmq?signed#tag=v$pkgver"
 )
