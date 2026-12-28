@@ -1,20 +1,30 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=Rsolnp
-_pkgver=1.16
+_pkgver=2.0.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=7
+pkgrel=1
 pkgdesc="General Non-Linear Optimization"
-arch=(any)
+arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
-license=('GPL-2.0-or-later')
+license=('GPL-2.0-only')
 depends=(
+  r-future.apply
+  r-numderiv
+  r-rcpp
   r-truncnorm
 )
+makedepends=(
+  r-rcpparmadillo
+)
+optdepends=(
+  r-knitr
+  r-rmarkdown
+)
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('507e1e1a64f5f1d32b7e4e12ed19599f')
-b2sums=('ab72c3ac0ffd9f29a70553841fe59571a5ba3e05f3efb72377219159b9b8ca9563c6006a41e5450fddcaa75982bc0db8f297797ca0166683bfe902425c1aef06')
+md5sums=('077f7421b25aecc4aec5c5b500786380')
+b2sums=('f3007c393e1f15d6b3783206eb7d3d88dc556bd6dfe3f988f1e94f48a7ec7b4ba48c85c143fdb84826babe6730c130f4f1899137ab00b966332346a6c5a597c2')
 
 build() {
   mkdir build
