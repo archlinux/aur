@@ -2,7 +2,7 @@
 
 pkgname='min-ed-launcher'
 pkgver=0.14.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Minimal Elite Dangerous Launcher'
 url='https://github.com/rfvgyhn/min-ed-launcher'
 arch=('x86_64')
