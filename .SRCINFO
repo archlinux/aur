@@ -1,0 +1,24 @@
+pkgbase = shelf-books-bin
+	pkgdesc = Read and manage your books: ebooks, PDFs and comics, with catalogue and sync
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/shelf-books/desktop
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	provides = shelf-books
+	conflicts = shelf-books
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/shelf-books/desktop/releases/download/v0.1.0/shelf-books-0.1.0-linux-x64.tar.gz
+	sha256sums_x86_64 = e419fcd1275ca2ae196085341065a90e2d8da6603101e97a540f39a3f30b6896
+	source_aarch64 = https://github.com/shelf-books/desktop/releases/download/v0.1.0/shelf-books-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = eb1c6771cc515a3d18547f67dee77567f430c2ca901b31b0c7b06130ebcb4040
+
+pkgname = shelf-books-bin
