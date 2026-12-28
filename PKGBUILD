@@ -2,7 +2,7 @@
 pkgname=easytv-bin
 _pkgname=easyTV
 _zhsname='极简TV'
-pkgver=3.0.2
+pkgver=3.0.4
 pkgrel=1
 pkgdesc="A lightweight IPTV player, supports all platforms and Android TV big screens. Welcome to download and experience!(Prebuilt version)一款轻量级IPTV播放器"
 arch=(
@@ -29,8 +29,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
 sha256sums=('ed29e69fccc7077eb337382e4b22599586eadb471e18198e59ad0c8219752be8'
             'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
-sha256sums_aarch64=('221c11dad20059da913fbd520b98176cba25d7580e0b9099ddf414f8dc16d2a1')
-sha256sums_x86_64=('9ea12e1ece346f1f9a016794732086beda08b7f36e22542bf64ad519c7433e1d')
+sha256sums_aarch64=('6dd1befe686a0e14f8aa4b58bc443f85db4224b5b471952cf2f4531a7d7cea17')
+sha256sums_x86_64=('ee62097f3d713ebc3cd1212fe8a945e03e8b3f69ba35c1a597ae7c8c941f5591')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/lib/${pkgname%-bin}-live/data/flutter_assets/assets/images/logo.png"
