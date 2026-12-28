@@ -1,0 +1,9 @@
+[Desktop Entry]
+Categories=Development;
+Comment=Terminal and remote sessions over SSH, SFTP, RDP and VNC
+Exec=mobarust
+StartupWMClass=mobarust
+Icon=mobarust
+Name=MobaRust
+Terminal=false
+Type=Application
