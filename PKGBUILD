@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=slasha-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Self-hosted PaaS in a single binary that runs on any server"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/slashac
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/slasha-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/slasha-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('67de0ab8847012e9ce62d52a651e155dc7a6065895404eaef3621ab3c77aaebc')
-sha256sums_x86_64=('02b3970e6df82db3deaccf6b7a3e4137197b4ea5fd4cb24fef9299f475a7b5c9')
-sha256sums_aarch64=('206e6be98265f87597e2de1a8beb221bb41ea22489ec18b6c04e5f19026d06c0')
+sha256sums_x86_64=('f636ec68d047c2c9f77ef35a3d73d0ff009ae8aafe43ad69fcdfa560cec61783')
+sha256sums_aarch64=('c8fc17f8b298c18148f31c7c7c4ac5132f1ece81aa8a945d58f2782d95e7be1c')
 
 package() {
   install -Dm755 "slasha" "${pkgdir}/usr/bin/slasha"
