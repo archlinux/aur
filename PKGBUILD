@@ -36,8 +36,7 @@ build() {
   # without prebuilds/ it loads build/Release/better_sqlite3.node
   cd node_modules/better-sqlite3
   node-gyp rebuild --release --force_build=1
-  rm -r prebuilds deps src
-  find build -mindepth 1 -not -path build/Release -not -path build/Release/better_sqlite3.node -delete
+  rm -r prebuilds
 }
 
 package() {
@@ -53,4 +52,9 @@ package() {
   install -Dm644 "$srcdir/$pkgname.sysusers" "$pkgdir/usr/lib/sysusers.d/$pkgname.conf"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  # Only the addon is needed at runtime; the sources stay in $srcdir for the debug package
+  cd "$pkgdir/usr/lib/$pkgname/node_modules/better-sqlite3"
+  rm -r deps src
+  find build -mindepth 1 -not -path build/Release -not -path build/Release/better_sqlite3.node -delete
 }
