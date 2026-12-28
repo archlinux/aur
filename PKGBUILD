@@ -1,7 +1,7 @@
 # Maintainer: hexchain
 
 pkgname=jsonnet-language-server
-pkgver=0.15.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='A Language Server Protocol (LSP) server for Jsonnet'
 url='https://github.com/grafana/jsonnet-language-server'
@@ -10,7 +10,7 @@ arch=('x86_64')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/grafana/jsonnet-language-server/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('10c994c911d302be3fff8168c1d0f359f3e7fb83500a508f9baa778620b19e29821cdd283db7ab1bc9ee4e2c09011024a2c99df031d41fa90f645cc91cc88090')
+sha512sums=('f8438a8592fbaa7a14db072e36f9ff04b49a1420c7231d591bff7ba110fcccd56e053d8f5f40f473c24c114ba9aa243038e92e098b98f48a529b420c35dec18e')
 
 prepare() {
     mkdir -p "$srcdir/build"
