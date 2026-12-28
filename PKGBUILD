@@ -1,6 +1,6 @@
 # Maintainer: Thomas Kuschel <oe1tkt@gmail.com>
 pkgname=cuptime
-pkgver=1.3.4
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Fast, lightweight C replacement for tuptime, a historical system uptime tracker"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('sqlite')
 install=cuptime.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a6c46fedbc4f1f99f85201051bce1059b289f35680f68b5629e40f9ffc7c5434')
+sha256sums=('e2655402eba828ba91d8dd9ee1d09cdafec64587e251945819126ee5018076d2')
 
 build() {
     cd "$srcdir/${pkgname}-${pkgver}"
