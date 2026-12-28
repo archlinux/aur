@@ -1,5 +1,5 @@
 pkgname=dsd-neo-git
-pkgver=2.14.1.r132.g9844a62
+pkgver=2.14.1.r134.g7228d55
 pkgrel=1
 pkgdesc="Modular C/C++ digital voice decoder with SDR support and trunking. Supports DMR, P25 Phase 1/2, NXDN, D-STAR, YSF, M17, dPMR, X2-TDMA, EDACS/ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
@@ -20,6 +20,8 @@ depends=(
     'codec2'
     'curl'
     'expat'
+    'qt6-base>=6.10'
+    'qt6-declarative>=6.10'
 )
 makedepends=(
     'git'
@@ -73,6 +75,7 @@ build() {
     cmake -B build -S "$pkgname" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
+        -DDSD_ENABLE_QT_UI=ON \
         -DDSD_ENABLE_FAST_MATH=ON \
         -DDSD_ENABLE_NATIVE=OFF \
         -DFETCHCONTENT_SOURCE_DIR_DSD_TETRA_CRYPTO="$srcdir/TETRA_crypto-$_tetra_crypto_sha" \
