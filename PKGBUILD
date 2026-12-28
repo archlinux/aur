@@ -1,9 +1,10 @@
-# Maintainer: maromnztt <mmanzotti at dc.uba.ar>
+# Maintainer: agony <27015 at riseup dot net>
+# Contributor: maromnztt <mmanzotti at dc.uba.ar>
 
 _gitpkgname=plasmavantage
 pkgname=plasma6-applets-plasmavantage
-pkgver=0.29
-pkgrel=2
+pkgver=0.31
+pkgrel=1
 pkgdesc="Plasmoid for KDE Plasma 6 for controlling certain features of Lenovo laptops."
 arch=(any)
 url="https://gitlab.com/Scias/$_gitpkgname"
@@ -21,7 +22,7 @@ optdepends=(
     "lenovolegionlinux-git: Additional features for Lenovo Legion laptops"
 )
 source=("$url/-/archive/$pkgver/$_gitpkgname-$pkgver.tar.gz")
-sha256sums=('93ac8416a83867319d76d30017b4c12e46da4b487001ad20bffd744eb8770b8d')
+sha256sums=('0504cabaa347cc36e6f8827ca110549ed68181b916ff0cc9bf5e16bcc42932f5')
 install=.install
 
 package() {
