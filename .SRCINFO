@@ -1,6 +1,6 @@
 pkgbase = tree-sitter-swift
 	pkgdesc = Swift grammar for tree-sitter
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://github.com/alex-pinkus/tree-sitter-swift
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = tree-sitter-swift
 	depends = glibc
 	provides = libtree-sitter-swift.so
 	options = staticlibs
-	source = tree-sitter-swift-0.7.3-src.tar.gz::https://github.com/alex-pinkus/tree-sitter-swift/archive/refs/tags/0.7.3.tar.gz
-	sha256sums = e380cd99f7e3d8ef784550afbfba67690c6e905d5bb64232264b39a22d03d28b
+	source = tree-sitter-swift-0.7.4-src.tar.gz::https://github.com/alex-pinkus/tree-sitter-swift/archive/refs/tags/0.7.4.tar.gz
+	sha256sums = 3e451bde981f0110cdc2028b5b4a9dd7752fe77778f1a22607ddbf752ae7efd3
 
 pkgname = tree-sitter-swift
