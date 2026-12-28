@@ -8,7 +8,7 @@ pkgdesc='Toolchain manager for Roblox projects'
 arch=('aarch64' 'x86_64')
 url='https://github.com/Roblox/foreman'
 license=('MIT')
-depends=('glibc' 'libgcc')
+depends=('bzip2' 'glibc' 'libgcc' 'openssl-3')
 makedepends=('unzip')
 provides=("${_pkgname}=${pkgver}")
 conflicts=($_pkgname)

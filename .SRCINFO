@@ -7,8 +7,10 @@ pkgbase = foreman-bin
 	arch = x86_64
 	license = MIT
 	makedepends = unzip
+	depends = bzip2
 	depends = glibc
 	depends = libgcc
+	depends = openssl-3
 	provides = foreman=1.7.3
 	conflicts = foreman
 	source_aarch64 = foreman-1.7.3-aarch64.zip::https://github.com/Roblox/foreman/releases/download/v1.7.3/foreman-linux-arm64.zip
