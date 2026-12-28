@@ -1,7 +1,7 @@
 pkgbase = k3k-bin
 	pkgdesc = Kubernetes in Kubernetes: CLI to create and manage K3s clusters in Kubernetes
 	pkgver = 1.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rancher/k3k
 	arch = x86_64
 	arch = aarch64
@@ -12,9 +12,9 @@ pkgbase = k3k-bin
 	source = README.md-1.3.0::https://raw.githubusercontent.com/rancher/k3k/v1.3.0/README.md
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 963b4a32b5280e8492f16214da4ee6d9c3664bb3ea19161caf7c1b5ed5804b07
-	source_x86_64 = k3k-bin-1.3.0::https://github.com/rancher/k3k/releases/download/v1.3.0/k3kcli-linux-amd64
+	source_x86_64 = k3k-bin-1.3.0-x86_64::https://github.com/rancher/k3k/releases/download/v1.3.0/k3kcli-linux-amd64
 	sha256sums_x86_64 = 56538cd94c2e851acc6b2f2e3ea19930d750b83d09428d23981990287c83e3e7
-	source_aarch64 = k3k-bin-1.3.0::https://github.com/rancher/k3k/releases/download/v1.3.0/k3kcli-linux-arm64
-	sha256sums_aarch64 = 56538cd94c2e851acc6b2f2e3ea19930d750b83d09428d23981990287c83e3e7
+	source_aarch64 = k3k-bin-1.3.0-aarch64::https://github.com/rancher/k3k/releases/download/v1.3.0/k3kcli-linux-arm64
+	sha256sums_aarch64 = c9ffd425e52c6091314aed273b80c4703f5af127181b22ba229e2158185a1f4d
 
 pkgname = k3k-bin
