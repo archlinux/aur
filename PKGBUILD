@@ -1,7 +1,7 @@
 # Maintainer: Youcef <youcef.nafa@gmail.com>
 
 pkgname=openusage.sh
-pkgver=0.26.3
+pkgver=0.27.0
 pkgrel=1
 pkgdesc='Terminal-first local quota and usage tracking dashboard for AI coding tools'
 arch=('x86_64')
@@ -9,7 +9,7 @@ url='https://github.com/janekbaraniewski/openusage'
 license=('MIT')
 depends=('glibc')
 source=("https://github.com/janekbaraniewski/openusage/releases/download/v${pkgver}/openusage_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('171aae210ff93f423b0a7b6be276a1ccda2045c53ebe9db6362364b841225960')
+sha256sums=('835d0c397e1f3a7318227db1fe7dd7e38bffd5c4b2719c4280c01190dd26227c')
 
 prepare() {
     cd "$srcdir"
