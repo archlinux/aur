@@ -3,7 +3,7 @@
 # Contributor: Gabriel M. Dutra <0xdutra@gmail.com>
 
 pkgname=terraform-docs
-pkgver=0.24.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Generate documentation from Terraform modules in various output formats"
 arch=(x86_64 i686 armv7h aarch64)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(go)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('e3c971a1f2a02732d964e19e65c901b4e02cca62c4b748c05d22e9690d055540')
+sha256sums=('eef26f765a2193b7f8e4010082a53e0f3ea46ed61b1b61abeb607d75e09caecc')
 
 prepare() {
   cd $pkgname-$pkgver
