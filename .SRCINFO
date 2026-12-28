@@ -6,12 +6,14 @@ pkgbase = waybar-timer
 	changelog = .CHANGELOG
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	arch = armv6h
 	arch = armv7h
 	license = MIT
 	makedepends = cargo
+	depends = libgcc
 	provides = waybar_timer
-	source = https://github.com/jbirnick/waybar-timer/archive/refs/tags/v0.4.tar.gz
+	source = waybar-timer-0.4.tar.gz::https://github.com/jbirnick/waybar-timer/archive/refs/tags/v0.4.tar.gz
 	sha256sums = a49bbac83b2d36c1c5a3f3aab77cc72ff3a07334bac26d698107bd82af6cc057
 
 pkgname = waybar-timer
