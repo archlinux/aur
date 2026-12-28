@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=jimmy-bin
-pkgver=1.1.32
+pkgver=1.1.34
 pkgrel=1
 pkgdesc="Convert notes from many note apps to Markdown"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/marph91
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/jimmy-linux")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/jimmy-linux-aarch64")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('8cb9c97d566e1612aae413e6f9e58740b3c50f7cc89a42be02f6f061d4579eb3')
-sha256sums_aarch64=('79a6ba663fec3de5915eaf94cc00fb00d41be72313eda0cf32c5937ea08b307d')
+sha256sums_x86_64=('229313fa98e2a73c65d6090e454ea1c62ee4c33b59a88808b02abf3ebfc4aea2')
+sha256sums_aarch64=('aba961b581f3fe96e2ce6ef36c33ffdd6a596e9634d4c82133034a7e6e7c8b2b')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/jimmy"
