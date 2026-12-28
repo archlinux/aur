@@ -1,6 +1,6 @@
 pkgbase = pwm-d77
 	pkgdesc = PipaWindowManager, a Penrose Lib Tiling Window Manager
-	pkgver = 0.6.13
+	pkgver = 0.6.14
 	pkgrel = 1
 	url = https://github.com/dani-77/pwm
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = pwm-d77
 	provides = pwm
 	conflicts = pwm
 	backup = etc/xdg/pwm/startup.sh
-	source = pwm-0.6.13.tar.gz::https://github.com/dani-77/pwm/archive/refs/tags/0.6.13.tar.gz
-	sha256sums = 9bbd1ae365f6b262e0c13587e200d13fc405e6e35a5a67449b87319e79fc0606
+	source = pwm-0.6.14.tar.gz::https://github.com/dani-77/pwm/archive/refs/tags/0.6.14.tar.gz
+	sha256sums = acb687cb700ef3a059d1fb501ff52fea2efc94a11244688f1f35780e3747cbff
 
 pkgname = pwm-d77
