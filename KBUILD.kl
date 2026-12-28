@@ -1,0 +1,101 @@
+# Native KBUILD.kl recipe for maur-tangled (built offline from source):
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking `maur-<ver>` into
+#     `$MAUR_SRCDIR`).
+#   - `entry prepare` prefetches Cargo crates with `--locked` into
+#     `$SRCDIR/.cargo-home`.
+#   - `entry build` compiles `maur-tangled` strictly offline (`--offline
+#     --locked`) with `--remap-path-prefix` for clean builds without `$srcdir`
+#     references.
+#   - `entry check` runs offline library unit tests (`cargo test --lib`).
+#   - `entry package` stages the stripped binary, `tangled-maur` symlink, and
+#     Apache-2.0 license into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "maur-tangled"
+  version     = "0.2.1"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "Tangled / AT Protocol companion bridge for maur"
+  url         = "https://tangled.org/kzhrv.tngl.sh/maur"
+  arch        = ["x86_64"]
+  license     = ["Apache-2.0"]
+  depends     = [
+    "git",
+    "glibc",
+    "libgcc"
+  ]
+  makedepends = [
+    "cargo",
+    "cmake"
+  ]
+  optdepends  = [
+    "maur: sandboxed Arch Linux multi-forge package orchestrator"
+  ]
+  options     = [
+    "!debug",
+    "!lto",
+    "!strip"
+  ]
+  sources     = [
+    "maur-0.2.1.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.1.tar.gz"
+  ]
+  sha256sums  = [
+    "a85e090281192fcecb0ab3bb8ce6a716035799c64f42e15fb48f8097457fd6aa"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:uu2wao4zpd4k47fadquzyra7/org.tangled.track.ticket/1"
+}
+
+entry prepare {
+  let {
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  fs.mkdir "$SRCDIR/.cargo-home"
+  env.set CARGO_HOME "$SRCDIR/.cargo-home"
+  cd "$SRCDIR/maur-${VER}/tangled"
+  run cargo fetch --locked
+}
+
+entry build {
+  let {
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  env.set CARGO_HOME "$SRCDIR/.cargo-home"
+  env.set RUSTFLAGS "--remap-path-prefix=$SRCDIR=."
+  cd "$SRCDIR/maur-${VER}/tangled"
+  run cargo build --release --offline --locked "--target-dir=$SRCDIR/target"
+}
+
+entry check {
+  let {
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  env.set CARGO_HOME "$SRCDIR/.cargo-home"
+  env.set RUSTFLAGS "--remap-path-prefix=$SRCDIR=."
+  cd "$SRCDIR/maur-${VER}/tangled"
+  cargo test --lib --offline --locked "--target-dir=$SRCDIR/target"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    BIN    = "$PKGDIR/usr/bin/maur-tangled"
+  }
+
+  run install -Dm755 "$SRCDIR/target/release/maur-tangled" $BIN
+  run strip --strip-unneeded $BIN
+  run ln -s maur-tangled "$PKGDIR/usr/bin/tangled-maur"
+  run install -Dm644 "$SRCDIR/maur-${VER}/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+}

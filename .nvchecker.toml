@@ -1,0 +1,5 @@
+[maur-tangled]
+source = "github"
+github = "kzhrv/maur"
+use_max_release = true
+prefix = "v"
