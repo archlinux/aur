@@ -412,13 +412,10 @@ post_upgrade() {
     _print_variants
 
     echo ""
-    echo "    What's new in 1.4.4:"
-    echo "      * Automatic language detection (language = \"auto\") for Cohere"
-    echo "        Transcribe 2.0 and 2.0 Nano."
-    echo "      * Push-to-talk standby capture now opens on demand so the mic"
-    echo "        closes and the GTK4 OSD hides immediately on hotkey release."
-    echo "      * Restored dotool typing for non-ASCII XKB layouts."
-    echo "      * Fixed voxtype keys check doubled URLs and saved custom keys."
+    echo "    What's new in 1.4.5:"
+    echo "      * Preserved the systemd runtime directory across automatic"
+    echo "        restarts (RuntimeDirectoryPreserve=restart) so GPU crash"
+    echo "        quarantine triggers instead of restarting in a loop (#1294)."
     echo ""
     _print_omarchy_hint
     echo "    Restart the daemon to apply updates:"
