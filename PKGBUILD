@@ -6,12 +6,12 @@
 
 pkgname=afnix
 pkgver=4.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Multi-threaded functional programming language'
 arch=('x86_64')
 url='http://www.afnix.org'
 license=('LicenseRef-AFNIX')
-depends=('ncurses' 'gcc-libs')
+depends=('ncurses' 'libgcc' 'libstdc++')
 source=("${url}/ftp/afnix-src-${pkgver}.tgz"
         "gcc16-fixes.patch")
 sha256sums=('8b971594990aafab02f7dca3750485142facdfcf00827f6a7ac1409784c9752e'
