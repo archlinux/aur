@@ -16,7 +16,7 @@
 # Maintainer: Iewnfod <iewnfoddd@outlook.com>
 
 pkgname=yet-another-cisco-connect-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Multi-profile Cisco Secure Client (AnyConnect) client with a local SOCKS5 proxy"
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ optdepends=(
 # dpkg arches (amd64/arm64).
 source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/yet-another-cisco-connect_${pkgver}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v${pkgver}/yet-another-cisco-connect_${pkgver}_arm64.deb")
-sha256sums_x86_64=('e45faab53d0cab329f7bc4a0510d7350b3098fac7aad3bf05f00ff4de7687365')
-sha256sums_aarch64=('36b6cd04c0f4e1a3aa9cccaaee024d0b1ab59a1ce3dd0fee76c1adb13105becd')
+sha256sums_x86_64=('2747cd9c8bfaf8e9c1a72e1a9566aaed8c035466a037d76673bdceb01903e342')
+sha256sums_aarch64=('ecb3165965c29890e98ca8f5f4d451104ed21e1fd304fdf6b8ae601132efd8ee')
 
 # No arch-independent sources — empty arrays keep makepkg's parser happy.
 source=()
