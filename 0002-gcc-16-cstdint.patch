@@ -1,0 +1,30 @@
+diff -pNaru5 a/src/Hashes.h b/src/Hashes.h
+--- a/src/Hashes.h	2025-01-20 09:42:38.000000000 -0500
++++ b/src/Hashes.h	2026-12-27 23:44:39.248360576 -0500
+@@ -36,10 +36,11 @@
+ 
+ #include <memory>
+ #include <string>
+ #include <unordered_map>
+ #include <vector>
++#include <cstdint>
+ 
+ class HashesContexts;
+ 
+ class Hashes {
+ public:
+diff -pNaru5 a/src/ParserSource.h b/src/ParserSource.h
+--- a/src/ParserSource.h	2025-01-20 09:42:38.000000000 -0500
++++ b/src/ParserSource.h	2026-12-27 23:46:11.168779455 -0500
+@@ -36,10 +36,11 @@
+ 
+ #include <memory>
+ #include <optional>
+ #include <string>
+ #include <vector>
++#include <cstdint>
+ 
+ class ParserSource;
+ 
+ typedef std::shared_ptr<ParserSource> ParserSourcePtr;
+     

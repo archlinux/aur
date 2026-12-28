@@ -9,7 +9,8 @@ pkgbase = ckmame
 	checkdepends = perl
 	makedepends = cmake
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib>=1.1.2
 	depends = libxml2
 	depends = libzip>=1.8.0
@@ -17,7 +18,10 @@ pkgbase = ckmame
 	depends = libarchive
 	options = !debug
 	source = https://www.nih.at/ckmame/ckmame-3.0.tar.xz
+	source = 0002-gcc-16-cstdint.patch
 	md5sums = 3dae8ce2d2327784bdfbb56a60a415d8
+	md5sums = b52ab6744516fa249bd5cb0709271eee
 	sha256sums = 9a0a2b364fec534aade6adb4afdcd50b6ee0a9e12312846edac446e0091d5ec3
+	sha256sums = 4ba947ca90abee87265959d06a2638a313d3becc4ac15f2000371a8a5db4c3a0
 
 pkgname = ckmame
