@@ -1,5 +1,5 @@
 pkgname=termilyon
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 pkgdesc="GTK4 and VTE based terminal emulator with tabs, splits, and SSH tooling"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('gcc-libs' 'glib2' 'gtk4' 'hicolor-icon-theme' 'vte4')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('733d63d34b73ff2488d1ae63e217bcb4c3142ab6dc7620e03cb5009e8dd15b33')
+sha256sums=('d3263016009d32db0ecd6b41245550406256a31801cab5fc440e941db85fe40d')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
