@@ -1,20 +1,26 @@
 pkgbase = pcm
 	pkgdesc = Processor Counter Monitor
-	pkgver = 202409
+	pkgver = 202604
 	pkgrel = 1
 	url = https://github.com/intel/pcm
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = cmake
 	makedepends = git
-	makedepends = ninja
 	depends = bash
-	depends = gcc-libs
 	depends = glibc
-	source = pcm::git+https://github.com/intel/pcm#tag=202409
-	source = simdjson::git+https://github.com/simdjson/simdjson.git
+	depends = libgcc
+	depends = libstdc++
+	depends = openssl
+	depends = simdjson
+	optdepends = python: perfmon scripts
+	options = !debug
+	source = pcm::git+https://github.com/intel/pcm#tag=202604
 	source = perfmon::git+https://github.com/intel/perfmon.git
-	b2sums = 3da732646dc8bfb8f5da1212f43491d36227229febe32a58448984675d988c5274c3275aa94aec1a1f8e09052bd5c69a9bea2116a63be53d530fee5f3096e008
+	source = pugixml::git+https://github.com/zeux/pugixml.git
+	source = Intel-PMT::git+https://github.com/intel/Intel-PMT.git
+	b2sums = e69a2f6c4325727bd9325c8af7c7b35e57ad9be9b75c42095535e22408c641f8525887a743784cc6e81b0ca1c041a6383ac584104ca3a7adffe52c77ddb83400
+	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
 
