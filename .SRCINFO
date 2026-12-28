@@ -1,6 +1,6 @@
 pkgbase = linux-wallpaperengine-azpepoze-bin
 	pkgdesc = Plays Wallpaper Engine projects as animated wallpapers on Linux (prebuilt)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/AzPepoze/linux-wallpaperengine
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = linux-wallpaperengine-azpepoze-bin
 	optdepends = qt6-webengine: web wallpapers
 	provides = linux-wallpaperengine
 	conflicts = linux-wallpaperengine
-	source = linux-wallpaperengine-azpepoze-bin-0.3.0.tar.gz::https://github.com/AzPepoze/linux-wallpaperengine/releases/download/v0.3.0/linux-wallpaperengine-0.3.0-x86_64.tar.gz
-	sha256sums = 58afeec45a982f66e9a5bad1cd6fb4d20498aebabfc2f155fba8bb70a8804f4f
+	source = linux-wallpaperengine-azpepoze-bin-0.3.1.tar.gz::https://github.com/AzPepoze/linux-wallpaperengine/releases/download/v0.3.1/linux-wallpaperengine-0.3.1-x86_64.tar.gz
+	sha256sums = c972f049c91876f9ef193c3b0649c2206d530c3aa33a640e43251086bdba996c
 
 pkgname = linux-wallpaperengine-azpepoze-bin
