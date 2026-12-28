@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='proxyaudit-bin'
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Reverse proxy / API gateway security scanner.'
 url='https://github.com/cerberauth/proxyaudit'
@@ -12,16 +12,16 @@ provides=('proxyaudit')
 conflicts=('proxyaudit')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_arm64.tar.gz")
-sha256sums_aarch64=('22e163b2490f0fb1d3d529fab56b752a5bbf40d0fb3b28e80b63307054445fe0')
+sha256sums_aarch64=('36e76680840b30a955324212173856a34ba9b8e3a20693aab805d1ff8ef2649c')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_armv7.tar.gz")
-sha256sums_armv7h=('709ac5af164264c79aace19679ddde5e7895755161ea3cbdce3c1ca555f4a97a')
+sha256sums_armv7h=('975c5b276acd7a5a359d371b749212b98486b652dc0b1c5038b1a111b2e2f37f')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_i386.tar.gz")
-sha256sums_i686=('d099f50ee659b5463f70d7351f21cc5408ec62163b892066f859876178a13a25')
+sha256sums_i686=('aebf16dbb5c4c91871f3345781cc0b481cc5e602517f6c362f24adb5078c265f')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/proxyaudit/releases/download/v${pkgver}/proxyaudit_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('12788375bddd95e985fe859150fce9ed81e2572d6398272ca5821e43d052cb54')
+sha256sums_x86_64=('99599a68c653ffcad832108b349cb2827bdd4e43a3ce349229f68940afb756e4')
 
 package() {
   install -Dm755 "./proxyaudit" "${pkgdir}/usr/bin/proxyaudit"
