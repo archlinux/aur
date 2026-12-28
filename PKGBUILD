@@ -3,13 +3,13 @@
 
 pkgname=keymapper
 pkgver=5.8.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform context-aware keyremapper"
 arch=(i686 x86_64 armv7h aarch64)
 url=https://github.com/houmain/keymapper
 license=(GPL-3.0-or-later)
-depends=(dbus gcc-libs libappindicator-gtk3 libusb libx11 libxkbcommon
-         libxkbcommon-x11 wayland)
+depends=(dbus glibc glib2 libappindicator-gtk3 libgcc libstdc++ libusb libx11
+         libxkbcommon libxkbcommon-x11 wayland)
 makedepends=(cmake)
 source=(${url}/archive/$pkgver/$pkgname-$pkgver.tar.gz)
 sha256sums=('77ff0b5c48955fba8c997a064145fe2dabbeaefed4125e3dc7aec3d053446a55')
