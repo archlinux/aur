@@ -2,7 +2,7 @@
 
 _name=banks
 pkgname=python-${_name}
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 pkgdesc="LLM prompt language based on Jinja"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('python')
 makedepends=('python-hatchling' 'python-build' 'python-installer' 'python-wheel')
 checkdepends=()
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('a7ca5c250b605ae90cfd6e4ca5dd6ce2ee377d5d59021b6feba44e345910026d')
+sha256sums=('dbee5b5197b76372ef6333fee8dae3a5ea1ac283ba37aa7540be32295786a341')
 
 build() {
     cd "${srcdir}"/${_name//-/_}-${pkgver}
