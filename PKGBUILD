@@ -4,7 +4,7 @@ pkgver=1.2.0
 pkgrel=1
 pkgdesc='Fast screenshot annotation tool for Wayland'
 arch=('x86_64')
-url='https://git.arch-box.net/LukasVH/markr'
+url='https://git.arch-box.net/fastr/markr'
 license=('GPL-3.0-or-later')
 # Most of these are loaded at runtime, so ldd and namcap do not see them.
 depends=('fontconfig' 'glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi'
