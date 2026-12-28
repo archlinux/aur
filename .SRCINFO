@@ -11,6 +11,9 @@ pkgbase = actual-ai
 	makedepends = node-gyp
 	makedepends = python
 	depends = nodejs>=22
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	backup = etc/actual-ai/actual-ai.env
 	source = actual-ai-3.3.4.tar.gz::https://github.com/sakowicz/actual-ai/archive/refs/tags/3.3.4.tar.gz
 	source = actual-ai.service

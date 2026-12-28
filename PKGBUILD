@@ -6,7 +6,7 @@ pkgdesc="Automatic classification of transactions for Actual Budget using AI (Op
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/sakowicz/actual-ai"
 license=('MIT')
-depends=('nodejs>=22')
+depends=('nodejs>=22' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('npm' 'node-gyp' 'python')
 backup=('etc/actual-ai/actual-ai.env')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
