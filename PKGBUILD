@@ -2,14 +2,14 @@
 
 pkgname=clipvault
 pkgver=1.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Clipboard history manager for Wayland, inspired by cliphist"
 provides=("$pkgname")
 conflicts=("$pkgname")
 arch=('x86_64' 'aarch64')
 url="https://github.com/rolv-apneseth/clipvault"
 license=('AGPL-3.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 optdepends=(
     'wl-clipboard: update history on Wayland clipboard events (recommended way to use clipvault)'
 )
