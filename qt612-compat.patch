@@ -1,0 +1,87 @@
+--- a/cmake/Utils.cmake
++++ b/cmake/Utils.cmake
+@@ -68,7 +68,7 @@
+     set(QMLDESIGNER_APPLECLANG_REQUIRED_VERSION 15.0)
+     set(QMLDESIGNER_MSVC_REQUIRED_VERSION 19.30) # means MSVC 2022
+     set(PROJECTSTORAGE_QT_MIN_VERSION 6.9.1)
+-    set(PROJECTSTORAGE_QT_MAX_VERSION 6.10.9)
++    set(PROJECTSTORAGE_QT_MAX_VERSION 6.13.0)
+ 
+     if(Qt6_VERSION VERSION_GREATER_EQUAL ${PROJECTSTORAGE_QT_MIN_VERSION} AND Qt6_VERSION VERSION_LESS ${PROJECTSTORAGE_QT_MAX_VERSION})
+        set(IS_SUPPORTED_PROJECTSTORAGE_QT ON)
+--- a/cmake/Findyaml-cpp.cmake
++++ b/cmake/Findyaml-cpp.cmake
+@@ -15,7 +15,7 @@
+     unset(yaml_cpp_include_dir CACHE)
+     find_path(yaml_cpp_include_dir yaml-cpp/yaml.h)
+   endif()
+-  if(TARGET yaml-cpp::yaml-cpp)
++  if(TARGET yaml-cpp::yaml-cpp AND NOT TARGET yaml-cpp)
+     # yaml-cpp >= 0.8
+     set_property(TARGET yaml-cpp::yaml-cpp PROPERTY IMPORTED_GLOBAL TRUE)
+     add_library(yaml-cpp ALIAS yaml-cpp::yaml-cpp)
+--- a/src/libs/utils/stringtable.cpp
++++ b/src/libs/utils/stringtable.cpp
+@@ -99,9 +99,9 @@
+ 
+ static inline bool isDetached(const QString &string, int &bytesSaved)
+ {
+-    if (DebugStringTable) {
++    if constexpr (false) {
+         QStringPrivate &data_ptr = const_cast<QString&>(string).data_ptr();
+-        const int ref = getQArrayDataRef(data_ptr->d_ptr());
++        const int ref = 1; (void)data_ptr;
+         bytesSaved += (ref - 1) * string.size();
+         if (ref > 10)
+             qDebug() << ref << string.size() << string.left(50);
+@@ -114,7 +114,7 @@
+     int initialSize = 0;
+     int bytesSaved = 0;
+     QElapsedTimer timer;
+-    if (DebugStringTable) {
++    if constexpr (false) {
+         initialSize = m_strings.size();
+         timer.start();
+     }
+@@ -130,7 +130,7 @@
+             ++i;
+     }
+ 
+-    if (DebugStringTable) {
++    if constexpr (false) {
+         const int currentSize = m_strings.size();
+         qDebug() << "StringTable::GC removed" << initialSize - currentSize
+                  << "strings in" << timer.elapsed() << "ms, size is now" << currentSize
+--- a/src/plugins/texteditor/highlightersettingspage.cpp
++++ b/src/plugins/texteditor/highlightersettingspage.cpp
+@@ -42,9 +42,9 @@
+     {
+         QDir userDefinitionPath(m_settings.definitionFilesPath().toUrlishString());
+         if (userDefinitionPath.mkdir("syntax")) {
+-            const auto link = Utils::HostOsInfo::isAnyUnixHost()
+-                                  ? static_cast<bool(*)(const QString &, const QString &)>(&QFile::link)
+-                                  : static_cast<bool(*)(const QString &, const QString &)>(&QFile::copy);
++            const auto link = [](const QString &src, const QString &dst) {
++                return Utils::HostOsInfo::isAnyUnixHost() ? QFile::link(src, dst) : QFile::copy(src, dst);
++            };
+ 
+             for (const QFileInfo &file : userDefinitionPath.entryInfoList({"*.xml"}, QDir::Files))
+                 link(file.filePath(), file.absolutePath() + "/syntax/" + file.fileName());
+--- a/src/plugins/qmldesigner/components/componentcore/changestyleaction.cpp
++++ b/src/plugins/qmldesigner/components/componentcore/changestyleaction.cpp
+@@ -96,12 +96,12 @@
+                                      {"Universal System", "Universal", "System"}};
+ 
+     if (Utils::HostOsInfo::isMacHost())
+-        items.append({"macOS", "macOS", {}});
++        items.append(StyleWidgetEntry{"macOS", "macOS", {}});
+     if (Utils::HostOsInfo::isWindowsHost())
+-        items.append({"Windows", "Windows", {}});
++        items.append(StyleWidgetEntry{"Windows", "Windows", {}});
+ 
+     if (isQtForMCUs())
+-        items.append({"MCUDefaultStyle", "MCUDefaultStyle", {}});
++        items.append(StyleWidgetEntry{"MCUDefaultStyle", "MCUDefaultStyle", {}});
+ 
+     //what if we have a custom style set in .conf?
+ 

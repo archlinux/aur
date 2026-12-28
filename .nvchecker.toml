@@ -1,0 +1,5 @@
+[qt-design-studio]
+source = "git"
+git = "https://github.com/qt-creator/qt-creator.git"
+prefix = "qds/v"
+include_regex = 'qds/v[0-9]+\.[0-9]+\.[0-9]+'
