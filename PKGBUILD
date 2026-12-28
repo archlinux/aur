@@ -1,6 +1,6 @@
 # Maintainer: Jimmy Bonney <jimmy at furtivebot dot com>
 pkgname=scrollshot-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Wayland scrolling screenshot tool for wlroots-based compositors"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('scrollshot')
 conflicts=('scrollshot' 'scrollshot-git')
 options=(!debug)
 source=("${url}/releases/download/v${pkgver}/scrollshot-v${pkgver}-x86_64-linux.tar.gz")
-sha256sums=('6fe39b48119f20e36bd6fd81f8a416d47208e755f28e4c739e24c95353a3c6a9')
+sha256sums=('b7e546a6a8da921588213753c866f95d5b11687b0b1e0a2e733371f8f7031466')
 
 package() {
     install -Dm755 "scrollshot" "${pkgdir}/usr/bin/scrollshot"
