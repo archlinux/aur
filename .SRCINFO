@@ -1,6 +1,6 @@
 pkgbase = abb-agent
 	pkgdesc = Replacement for the Synology Active Backup for Business Linux agent: any distro and kernel, first-class btrfs, bare-metal restore (https://github.com/rylos/abb-agent)
-	pkgver = 0.2.26
+	pkgver = 0.2.27
 	pkgrel = 1
 	url = https://github.com/rylos/abb-agent
 	install = abb-agent.install
@@ -14,7 +14,7 @@ pkgbase = abb-agent
 	conflicts = abb-agent-bin
 	options = !lto
 	backup = etc/abb-agent.toml
-	source = abb-agent-0.2.26.tar.gz::https://github.com/rylos/abb-agent/archive/v0.2.26.tar.gz
-	sha256sums = 37927ea42375c86d2909d660cc3f1dc724786ea3abd8673d282aeb3ec6572574
+	source = abb-agent-0.2.27.tar.gz::https://github.com/rylos/abb-agent/archive/v0.2.27.tar.gz
+	sha256sums = 20063538787bc25f115fb067d79cfb367d1f17c5412f7c0e228f59c257d9386d
 
 pkgname = abb-agent
