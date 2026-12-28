@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi-onnx
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 pkgdesc="Roleplay from the command line. (ONNX Runtime LocalOnnx runtime)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -11,7 +11,7 @@ makedepends=('cargo')
 conflicts=('tarpi' 'tarpi-tract' 'tarpi-tract-onnx' 'tarpi-bin' 'tarpi-bin-tract' 'tarpi-bin-onnx' 'tarpi-bin-tract-onnx')
 provides=('tarpi')
 source=("tarpi-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f916f8a59f994dc761cd4cea397f38ef5796b8f416d9e51196e89a7b1796060a')
+sha256sums=('443406777c16b0d2464f6c6a5b35ba7277d1977dfdc499251d88c86567c247b2')
 
 build() {
   cd "tarpi-$pkgver"
