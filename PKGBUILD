@@ -1,6 +1,6 @@
 # Maintainer: Jimmy <jimmy@somewm.org>
 pkgname=somewm
-pkgver=1.4.7
+pkgver=1.4.8
 pkgrel=1
 pkgdesc="AwesomeWM ported to Wayland - 100% Lua API compatible"
 arch=('x86_64')
@@ -45,7 +45,7 @@ optdepends=(
 provides=('somewm')
 conflicts=('somewm-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/trip-zip/somewm/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e9e2b7f2e3f23c4c2ac96fdfe838365dc1f5f6674440376bf932a3c403b17a3d')
+sha256sums=('04a12ae432af6a759a0488ccd356c627eec4a8fe491f6bb9687336db89bae330')
 
 build() {
     cd "$pkgname-$pkgver"
