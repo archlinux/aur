@@ -4,8 +4,9 @@ post_install() {
   ------------
   Turn data into unreadable noise.
 
-  pipe anything into chaos:
-    smog < file > noise
+  See the options and examples:
+    smog --help
+    man smog
 
 EOF
 

@@ -1,13 +1,21 @@
 # Maintainer: William Canin <hello.williamcanin@gmail.com>
 
 pkgname=smog-bin
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Turn data into unreadable noise."
 arch=('x86_64')
 url="https://github.com/orbitbits/smog"
-license=('custom')
+license=('GPL-3.0-only')
 depends=('glibc' 'gcc-libs')
+optdepends=(
+  'libxkbcommon: window mode (SMOG_USE_GUI=1)'
+  'wayland: window mode on Wayland'
+  'libx11: window mode on X11'
+  'libxcursor: window mode on X11'
+  'libxi: window mode on X11'
+  'libxkbcommon-x11: window mode on X11'
+)
 install='smog.install'
 options=('!strip' '!debug')
 
@@ -20,17 +28,17 @@ options=('!strip' '!debug')
 validpgpkeys=('DE28149E82A46E5182C42E716FC4906130203368')
 
 source=(
-  "smog-$pkgver-linux-x86_64::https://raw.githubusercontent.com/orbitbits/smog/binaries/v$pkgver/smog-$pkgver-linux-x86_64"
-  "SHA256SUMS::https://raw.githubusercontent.com/orbitbits/smog/binaries/v$pkgver/SHA256SUMS"
-  "SHA256SUMS.sig::https://raw.githubusercontent.com/orbitbits/smog/binaries/v$pkgver/SHA256SUMS.sig"
-  "LICENSE::https://raw.githubusercontent.com/orbitbits/smog/main/LICENSE"
+  "smog-$pkgver-linux-x86_64::https://github.com/orbitbits/smog/releases/download/v$pkgver/smog-$pkgver-linux-x86_64"
+  "SHA256SUMS::https://github.com/orbitbits/smog/releases/download/v$pkgver/SHA256SUMS"
+  "SHA256SUMS.sig::https://github.com/orbitbits/smog/releases/download/v$pkgver/SHA256SUMS.sig"
+  "smog-$pkgver.1::https://raw.githubusercontent.com/orbitbits/smog/v$pkgver/docs/man/dist/smog.1"
 )
 
 sha256sums=(
   'SKIP'         # binary — verified via GPG
   'SKIP'         # SHA256SUMS — verified via GPG (SHA256SUMS.sig)
   'SKIP'         # GPG signature
-  'b6f62366c51f557cfb766ccfa00cca1cdc10342b1b02a6313b0f410092dfefea' # LICENSE - manual: sha256sum LICENSE
+  '2c928a69a6188b24da14b0e855c2b11958b2d35c09cb4ebc94a9c9ab576cdf4b' # man page, calculated by main.sh
 )
 
 prepare() {
@@ -44,6 +52,13 @@ package() {
   install -Dm755 "$srcdir/smog-$pkgver-linux-x86_64" \
     "$pkgdir/usr/bin/smog"
 
-  install -Dm644 "$srcdir/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/smog-$pkgver.1" \
+    "$pkgdir/usr/share/man/man1/smog.1"
+
+  "$pkgdir/usr/bin/smog" --completions bash |
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/bash-completion/completions/smog"
+  "$pkgdir/usr/bin/smog" --completions zsh |
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_smog"
+  "$pkgdir/usr/bin/smog" --completions fish |
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/smog.fish"
 }
