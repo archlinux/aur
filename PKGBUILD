@@ -5,12 +5,12 @@ _name=Fluida.lv2
 _plugin_uri="https://github.com/brummer10/$_name"
 pkgname=${_name,,}
 pkgver=0.9.6
-pkgrel=1
+pkgrel=2
 pkgdesc='An LV2 plugin which wraps the fluidsynth SF2 soundfont player'
 arch=(x86_64 aarch64)
 url="https://github.com/brummer10/$_name"
 license=(GPL-2.0-only MIT)
-depends=(cairo gcc-libs glibc libx11)
+depends=(cairo glibc libgcc libstdc++ libx11)
 makedepends=(fluidsynth lv2 xxd)
 checkdepends=(lv2lint)
 optdepends=('lv2-host: for loading the LV2 format plugin')
@@ -25,11 +25,25 @@ build() {
 
 check() {
   cd $_name-v$pkgver
-  lv2lint -s '_Z*' -Mpack -I bin/$_name "$_plugin_uri"
+
+  local lv2specs=(
+    atom buf-size core data-access dynmanifest event instance-access log midi
+    morph options parameters patch port-groups port-props resize-port schemas
+    state time ui units uri-map urid worker)
+
+  mkdir -p .lv2
+
+  for spec in ${lv2specs[@]}; do
+    ln -vsf /usr/lib/lv2/$spec.lv2 .lv2
+  done
+
+  ln -vsf "${PWD}"/bin/$_name .lv2
+  echo "Checking $_name.lv2 with lv2lint ..."
+  LV2_PATH="${PWD}/.lv2" lv2lint -M pack -s '_Z*' "$_plugin_uri"
 }
 
 package() {
-  depends+=(libfluidsynth.so)
+  depends+=(libcairo.so libfluidsynth.so)
   cd $_name-v$pkgver
   make DESTDIR="$pkgdir" PREFIX=/usr install
   install -vDm 644 README.md -t "$pkgdir"/usr/share/doc/$pkgname
