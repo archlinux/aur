@@ -29,7 +29,7 @@ optdepends=('bubblewrap: host-native sandbox backend on Linux (the default there
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # GitHub's generated archives are byte-stable in practice but can be rebuilt;
 # if a checksum mismatch ever appears, run `updpkgsums` and rebuild.
-sha256sums=('e757cc67452fbcf6788eddc84ac9367c852baeff18782867a5dc9f36ddefdceb')
+sha256sums=('c4c2e31009d738373f8339745d7f85e532562abaf3636b25c0d407058c7c487d')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
