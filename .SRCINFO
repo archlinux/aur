@@ -1,7 +1,7 @@
 pkgbase = ttl
 	pkgdesc = Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo and ECMP
 	pkgver = 0.28.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lance0/ttl
 	install = ttl.install
 	arch = x86_64

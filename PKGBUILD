@@ -2,7 +2,7 @@
 
 pkgname=ttl
 pkgver=0.28.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo and ECMP'
 url="https://github.com/lance0/ttl"
 license=('MIT' 'Apache-2.0')
@@ -24,6 +24,8 @@ build() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
+    # Always build the bundled AWS-LC, never link to a system copy
+    export AWS_LC_SYS_USE_SYSTEM=0
     cargo build --frozen --release
 }
 
