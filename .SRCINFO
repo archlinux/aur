@@ -1,6 +1,6 @@
 pkgbase = winegui-bin
 	pkgdesc = A user-friendly WINE graphical interface
-	pkgver = 5.0.0
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://gitlab.melroy.org/melroy/winegui
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = winegui-bin
 	depends = python
 	provides = winegui
 	conflicts = winegui
-	source = winegui-bin-5.0.0.tar.gz::https://winegui.melroy.org/downloads/WineGUI-v5.0.0.tar.gz
-	md5sums = 5b857ee2da409f14983e603e35d409f2
+	source = winegui-bin-5.1.0.tar.gz::https://winegui.melroy.org/downloads/WineGUI-v5.1.0.tar.gz
+	md5sums = 935d4ea2a4bd13f3c0402e8e3602d584
 
 pkgname = winegui-bin
