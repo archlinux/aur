@@ -1,21 +1,19 @@
 # Maintainer: Zynix <crossmacro@zynix.net>
 pkgname=crossmacro-git
-pkgver=1.5.3.r1.g490a2c5
+pkgver=1.5.3.r70.gd77197a
 pkgrel=1
 pkgdesc="Development snapshot of CrossMacro mouse and keyboard macro automation"
 arch=('x86_64' 'aarch64')
 url="https://github.com/alper-han/CrossMacro"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'zlib' 'openssl' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxi' 'libxcursor' 'libxrandr' 'polkit' 'libxtst' 'shadow' 'systemd' 'systemd-libs' 'libxkbcommon' 'icu')
-makedepends=('dotnet-sdk>=10.0' 'clang' 'zlib' 'git')
+depends=('glibc' 'libgcc' 'zlib' 'openssl' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxi' 'libxcursor' 'libxrandr' 'polkit' 'libxtst' 'shadow' 'systemd' 'systemd-libs' 'libxkbcommon' 'icu')
+makedepends=('dotnet-sdk-10.0' 'clang' 'zlib' 'git')
 conflicts=('crossmacro')
 provides=('crossmacro')
 options=('!strip')
-source=("crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=490a2c5bd6645ee058cea1593a491abaea9d1d75"
-        "crossmacro.sysusers"
-        "crossmacro-modules.conf")
+source=("crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=d77197a9b03d9a66e73af72adfad7663f1af279a"
+        "crossmacro.sysusers")
 sha256sums=('SKIP'
-            'SKIP'
             'SKIP')
 install=crossmacro.install
 
@@ -79,7 +77,7 @@ package() {
         "$pkgdir/usr/lib/systemd/system/crossmacro.service"
     install -Dm644 "$srcdir/crossmacro.sysusers" \
         "$pkgdir/usr/lib/sysusers.d/crossmacro.conf"
-    install -Dm644 "$srcdir/crossmacro-modules.conf" \
+    install -Dm644 "scripts/assets/crossmacro-modules.conf" \
         "$pkgdir/usr/lib/modules-load.d/crossmacro.conf"
     install -Dm644 "scripts/assets/99-crossmacro.rules" \
         "$pkgdir/usr/lib/udev/rules.d/99-crossmacro.rules"

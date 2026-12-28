@@ -1,18 +1,18 @@
 pkgbase = crossmacro-git
 	pkgdesc = Development snapshot of CrossMacro mouse and keyboard macro automation
-	pkgver = r.
+	pkgver = 1.5.3.r70.gd77197a
 	pkgrel = 1
 	url = https://github.com/alper-han/CrossMacro
 	install = crossmacro.install
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
-	makedepends = dotnet-sdk>=10.0
+	makedepends = dotnet-sdk-10.0
 	makedepends = clang
 	makedepends = zlib
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	depends = openssl
 	depends = fontconfig
@@ -32,10 +32,8 @@ pkgbase = crossmacro-git
 	provides = crossmacro
 	conflicts = crossmacro
 	options = !strip
-	source = crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=490a2c5bd6645ee058cea1593a491abaea9d1d75
+	source = crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=d77197a9b03d9a66e73af72adfad7663f1af279a
 	source = crossmacro.sysusers
-	source = crossmacro-modules.conf
-	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 
