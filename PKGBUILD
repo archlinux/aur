@@ -1,7 +1,7 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 pkgname=frostedglass-icon-theme
-pkgver=6.0.48
-pkgrel=2
+pkgver=6.0.53
+pkgrel=1
 pkgdesc="Frosted milky-glass icon theme for GNOME with selectable folder colours"
 arch=('any')
 url="https://www.gnome-look.org/p/2383782"
@@ -21,7 +21,7 @@ options=('!strip')
 # When upstream releases a new version, bump pkgver and _sha256.
 _project=2383782
 _tarball="frostedglass-icon-theme-${pkgver}.tar.gz"
-_sha256='1a88854175b31c2a54d65c8bbdab372d51112467d2c603a99b1584f31eb20499'
+_sha256='a6099804738f682d8b328daa46354f45c5901be59a26ac432b4f3f348f447487'
 
 # Everything the theme itself carries is chosen at build time. When makepkg
 # runs in a terminal you are asked; otherwise the defaults below are used.
