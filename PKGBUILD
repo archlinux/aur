@@ -35,7 +35,7 @@ build() {
   # without prebuilds/ it loads build/Release/better_sqlite3.node
   cd node_modules/better-sqlite3
   node-gyp rebuild --release --force_build=1
-  rm -r prebuilds
+  rm -r prebuilds deps src
   find build -mindepth 1 -not -path build/Release -not -path build/Release/better_sqlite3.node -delete
 }
 
@@ -43,6 +43,7 @@ package() {
   cd "$pkgname-$pkgver"
   install -d "$pkgdir/usr/lib/$pkgname"
   cp -r dist node_modules package.json "$pkgdir/usr/lib/$pkgname/"
+  rm -r "$pkgdir/usr/lib/$pkgname/dist/tests"
   mkdir "$pkgdir/usr/lib/$pkgname/src"
   cp -r src/templates "$pkgdir/usr/lib/$pkgname/src/"
 
