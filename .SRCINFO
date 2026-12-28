@@ -1,0 +1,32 @@
+pkgbase = mobarust-bin
+	pkgdesc = Terminal and remote sessions over SSH, SFTP, RDP and VNC (prebuilt binary)
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/OthmaneBlial/MobaRust
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libsoup3
+	depends = wayland
+	depends = webkit2gtk-4.1
+	depends = zlib
+	optdepends = mosh: terminals that survive a change of network
+	optdepends = org.freedesktop.secrets: saved passwords in the system keychain
+	provides = mobarust=0.3.1
+	conflicts = mobarust
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/OthmaneBlial/MobaRust/releases/download/v0.3.1/MobaRust-0.3.1-linux-x64.tar.gz
+	sha256sums_x86_64 = 45f813fa59036171a74e424e4883591bfe1af57eff1ab35da79b683491ad6745
+	source_aarch64 = https://github.com/OthmaneBlial/MobaRust/releases/download/v0.3.1/MobaRust-0.3.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = b935a9d44d2354e1a28af9da5a9ceb11c0543d871a40bd3716b27f1112b2a4e4
+
+pkgname = mobarust-bin
