@@ -1,27 +1,36 @@
 pkgbase = katrain
-	pkgdesc = A tool for analyzing and playing go with AI feedback from KataGo.
-	pkgver = 1.14.0
-	pkgrel = 1
+	pkgdesc = Tool for analyzing and playing go with AI feedback from KataGo
+	pkgver = 1.21.0
+	pkgrel = 2
 	url = https://github.com/sanderland/katrain
 	arch = i686
 	arch = x86_64
 	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-hatchling
+	makedepends = chrpath
 	depends = python
-	depends = python-certifi
-	depends = python-chardet
-	depends = cython
-	depends = python-docutils
-	depends = python-idna
-	depends = python-kivy>=2.0.0
-	depends = python-kivymd
-	depends = python-pillow
-	depends = python-pygame
-	depends = python-pygments
-	depends = python-requests
-	depends = python-urllib3
-	depends = python-numpy
-	depends = libzip
-	source = https://github.com/sanderland/katrain/archive/v1.14.0.tar.gz
-	sha256sums = 97a7a34618ddcb79a83f94c3059c29bdbcdf107b6c6bd0ed6bb7e1fc87501d02
+	depends = python-screeninfo>=0.8.1
+	depends = python-screeninfo<0.9
+	depends = python-chardet>=5.2.0
+	depends = python-docutils>=0.21.2
+	depends = python-ffpyplayer>=4.5.1
+	depends = python-urllib3>2.2.2
+	depends = python-kivy>=2.3.1
+	depends = python-websocket-client>=1.9.0
+	depends = python-certifi>=2026.2.25
+	depends = python-pysgf>=1.0.0
+	depends = python-pysgf<2
+	optdepends = opencl-icd-loader: for bundled KataGo
+	optdepends = opencl-driver: for bundled KataGo
+	optdepends = xclip
+	optdepends = python-yappi: for profiling
+	source = katrain-1.21.0.tar.gz::https://github.com/sanderland/katrain/archive/v1.21.0.tar.gz
+	source = katrain.desktop
+	sha256sums = 2defca41c81ca591ea2cdd26bbcc42856aa6d1fe81f5086606b26a69476f104b
+	sha256sums = f3fbcf752aeeb2d70fc3afd22b3cf5abfa3f6a77f483ef90d897f145a4092635
 
 pkgname = katrain
