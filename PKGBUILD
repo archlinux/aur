@@ -1,7 +1,7 @@
 # Maintainer: dekart811 <mail@dekart811.net>
 
 pkgname=arkha
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc='A fast graphical file manager'
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ options=('!debug')
 # The release's sources, as GitHub packs the tag v$pkgver. The checksum is
 # set for each release (updpkgsums, then makepkg --printsrcinfo > .SRCINFO).
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bb98ed4ea498df287a25d22aded13ac69768bccb007592c176120061891bc62a')
+sha256sums=('2c5d37be13942645666332ed4dbca973d7d999a0551b378317ba02a9ac627a10')
 
 prepare() {
   cd "$pkgname-$pkgver"
