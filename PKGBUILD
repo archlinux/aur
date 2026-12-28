@@ -9,7 +9,7 @@ url="https://codeberg.org/lunacb/${pkgname}"
 license=('MIT')
 depends=('hare')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('1a85c06ae10442f34a00dd9e76772a511dc49416e3aa28e9e45839f9b49879d47615f09645b9655d8232a7a8bb5f420e078b0a6d71b58dd041ce3918a202bfa7')
+b2sums=('4ea1b204607469aee353dc2f8e9aa980a6d415874f394cb44326353baf1115a085d0eb2168f1a344fed020eacdec8efe5b7c031d3f223a0d4cc116a5a63715d2')
 
 check() {
   cd $pkgname
