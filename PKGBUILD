@@ -3,7 +3,7 @@
 # Contributor: Julian <juliannfairfax at protonmail dot com>
 
 pkgname=flare
-pkgver=0.23.3
+pkgver=0.23.4
 pkgrel=1
 pkgdesc="Chat with your friends on Signal"
 url="https://gitlab.com/schmiddi-on-mobile/$pkgname"
@@ -14,7 +14,7 @@ depends=("libadwaita" "libsecret" "protobuf" "gst-libav" "gtksourceview5")
 optdepends=("feedbackd: for vibrating notifications"
   "libspelling: for spell-checking support")
 source=("https://gitlab.com/schmiddi-on-mobile/$pkgname/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=("199b71147cb7e11d62f5bceb8a1114e40af074f05f9c9c8a9983973703f812d1")
+sha256sums=("c5e6c0d32ade13eeaf4e8032ba44577feb2b9b4ee8beaebc1e3ec72af260d673")
 options=(!lto)
 
 build() {
