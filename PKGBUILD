@@ -2,7 +2,7 @@
 # Maintainer: MattiaPun <mattia@punjwani.pm>
 
 pkgname='mxtui-bin'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Lightweight, keyboard-first Matrix client for the terminal'
 url='https://github.com/MattiaPun/MxTUI'
@@ -13,10 +13,10 @@ conflicts=('mxtui')
 optdepends=('libnotify: desktop notifications' 'xdg-utils: open links and files' 'wl-clipboard: copy text and paste pictures on Wayland' 'xclip: copy text and paste pictures on X11')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/MattiaPun/MxTUI/releases/download/v${pkgver}/MxTUI_linux_arm64.tar.gz")
-sha256sums_aarch64=('d425cf5ef9c2e70a3f4753ccaebe6e2c838d8875477b7b95079d43fdf45cfbe8')
+sha256sums_aarch64=('0f292a93f5886bb5ccbc5247eec0e28e6220aee0bada4c8150223ad74002fed4')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/MattiaPun/MxTUI/releases/download/v${pkgver}/MxTUI_linux_amd64.tar.gz")
-sha256sums_x86_64=('3f664ce07d4f321c3218aba3ae0069bde2d82a8c82137a854603a06ece0e9be7')
+sha256sums_x86_64=('d40ae4a55251430b6606f5f095acf28854ebdf07a5a7118f97d615e51810ae14')
 
 package() {
   install -Dm755 mxtui "$pkgdir/usr/bin/mxtui"
