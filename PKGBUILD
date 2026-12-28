@@ -1,14 +1,15 @@
 # Maintainer: OldJobobo
 pkgbase=splinterm
 pkgname=('splinterm' 'splinterm-mcp')
-pkgver=0.2.0
-_upstream_ver=0.2.0
-_commit=1f129ff88c1cfdcd498ec44eed38b3328d9c94a1
+pkgver=0.3.0
+_upstream_ver=0.3.0
+_commit=074a04d7d646bb937f90bb15576907bb8390368b
 # Candidate template only; publish after verified GitHub release publication.
 # Candidate tooling must bind the new archive checksum and source commit.
 pkgrel=1
 arch=('x86_64')
-options=('!strip')
+# Rust's linker needs native QuickJS objects. Disable makepkg's GCC LTO.
+options=('!strip' '!lto')
 url='https://github.com/ministry-of-taste/splinterm'
 license=('MIT' 'Apache-2.0')
 makedepends=(
@@ -32,7 +33,7 @@ source=(
   "https://github.com/ministry-of-taste/splinterm/releases/download/v$_upstream_ver/$pkgbase-$_upstream_ver.tar.gz"
 )
 sha256sums=(
-  '285d2eb815bbf90cd83bcdf79d8a1ed4b8106586a7cd34dca42d50b505a1428f'
+  '43808013e83cd3ecb01431b4bdca549b21709a512c7e1f1cd0fd30085cec3bbe'
 )
 
 prepare() {

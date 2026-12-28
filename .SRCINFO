@@ -1,5 +1,5 @@
 pkgbase = splinterm
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/ministry-of-taste/splinterm
 	arch = x86_64
@@ -21,8 +21,9 @@ pkgbase = splinterm
 	makedepends = wayland
 	makedepends = xdg-terminal-exec
 	options = !strip
-	source = https://github.com/ministry-of-taste/splinterm/releases/download/v0.2.0/splinterm-0.2.0.tar.gz
-	sha256sums = 285d2eb815bbf90cd83bcdf79d8a1ed4b8106586a7cd34dca42d50b505a1428f
+	options = !lto
+	source = https://github.com/ministry-of-taste/splinterm/releases/download/v0.3.0/splinterm-0.3.0.tar.gz
+	sha256sums = 43808013e83cd3ecb01431b4bdca549b21709a512c7e1f1cd0fd30085cec3bbe
 
 pkgname = splinterm
 	pkgdesc = Persistent Wayland terminal for humans and bounded automation
@@ -45,6 +46,6 @@ pkgname = splinterm
 
 pkgname = splinterm-mcp
 	pkgdesc = Policy-scoped MCP stdio adapter for Splinterm
-	depends = splinterm=0.2.0-1
+	depends = splinterm=0.3.0-1
 	depends = gcc-libs
 	depends = glibc

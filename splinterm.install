@@ -14,10 +14,10 @@ post_install() {
 
 post_upgrade() {
   echo 'This package never restarts user services: a running splinterd keeps the previous build, and its shells, until it restarts or upgrades.'
-  echo 'Upgrading from 0.1.x: a 0.1 daemon cannot hand its shells to 0.2, so the move to 0.2 needs one restart, which ends every running shell. Save work first.'
+  echo 'Save your work before upgrading from 0.1.x or 0.2.0 to 0.3.0. The daemon protocol has changed. Restarting ends every running shell.'
   echo '  The next Splinterm launch asks before restarting a daemon that may still run shells; choosing Not now changes nothing.'
   echo '  To restart it yourself, from a terminal Splinterm does not own: systemctl --user daemon-reload && systemctl --user restart splinterd.service'
-  echo 'Within 0.2: run splinterm upgrade to see whether a live upgrade can move the running shells to this build without ending them.'
+  echo 'For compatible builds, run splinterm upgrade to check live upgrade support. Reconnect MCP clients after updating.'
   echo 'After a restart, reopen your Splinterm Windows: a client that is already running keeps the old binary and is refused.'
   echo 'Before downgrading to 0.1.x, stop splinterd.service yourself or use the guarded installer: the 0.1 launcher restarts an incompatible daemon without asking.'
   echo 'On Omarchy, check the integration with: splinterm integration omarchy status'
