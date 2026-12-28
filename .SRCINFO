@@ -1,7 +1,7 @@
 pkgbase = rootapp-bin
 	pkgdesc = Root App is a new Discord alternative, designed for gaming communities and large online groups
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.rootapp.com
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -43,7 +43,7 @@ pkgbase = rootapp-bin
 	optdepends = xdg-desktop-portal-gtk: file-picker and settings backend on GTK desktops
 	optdepends = xdg-desktop-portal-kde: file-picker and screen-share backend on KDE Plasma
 	optdepends = xdg-desktop-portal-wlr: screen-share backend on wlroots compositors
-	optdepends = xdg-desktop-portal-hyprland: window and region screen share backend on Hyprland (the app registers global hotkeys through X11 XRecord in libuiohook, so they stay unavailable on Wayland)
+	optdepends = xdg-desktop-portal-hyprland: window and region screen share backend on Hyprland
 	optdepends = xdg-desktop-portal-cosmic: xdg-desktop-portal backend on the COSMIC desktop environment
 	optdepends = xdg-desktop-portal-dde: xdg-desktop-portal backend on the Deepin desktop environment
 	optdepends = xdg-desktop-portal-lxqt: xdg-desktop-portal backend using Qt, KDE Frameworks and libfm-qt

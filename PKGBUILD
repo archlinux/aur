@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 1.0.0 x86_64 AppImage, resolved against core+extra 2026-12-22
 pkgname=rootapp-bin
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -47,7 +47,7 @@ optdepends=('xdg-desktop-portal: file-picker and screen-share dialogs'
             'xdg-desktop-portal-gtk: file-picker and settings backend on GTK desktops'
             'xdg-desktop-portal-kde: file-picker and screen-share backend on KDE Plasma'
             'xdg-desktop-portal-wlr: screen-share backend on wlroots compositors'
-            'xdg-desktop-portal-hyprland: window and region screen share backend on Hyprland (the app registers global hotkeys through X11 XRecord in libuiohook, so they stay unavailable on Wayland)'
+            'xdg-desktop-portal-hyprland: window and region screen share backend on Hyprland'
             'xdg-desktop-portal-cosmic: xdg-desktop-portal backend on the COSMIC desktop environment'
             'xdg-desktop-portal-dde: xdg-desktop-portal backend on the Deepin desktop environment'
             'xdg-desktop-portal-lxqt: xdg-desktop-portal backend using Qt, KDE Frameworks and libfm-qt'
