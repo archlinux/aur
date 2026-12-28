@@ -1,20 +1,24 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=truncreg
-_pkgver=0.2-5
+_pkgver=0.3-0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=4
+pkgrel=1
 pkgdesc="Truncated Gaussian Regression Models"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
-license=('GPL-2.0-or-later')
+license=('GPL-2.0-only OR GPL-3.0-only')
 depends=(
   r-maxlik
 )
+optdepends=(
+  r-crch
+  r-distributions3
+)
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('6ddc73494a349da69b23f859ffe89a54')
-b2sums=('b9b229a93b11c1030f8d3ecf2a3d94cbccda8cddbdf19ee0f8a13469d47ac620312e30a910ad3e8b5fd3b935722ad9b00c52c6e135c7be5f5d4bd6fbc3670030')
+md5sums=('c53950e7845ffcee72eeac08c34b2778')
+b2sums=('2bfac4be7faec30599268deb8c6b7c0650ba0df18cf8b8e0d3b812d5688ab5450099c50f0e4df652124553fd4bc805dd4380a2534791c526d0d13f37c36b9cd4')
 
 build() {
   mkdir build
