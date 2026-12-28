@@ -1,7 +1,7 @@
 pkgbase = fprintd-clients-git
 	pkgdesc = Fprintd without the daemon (debian/clients-only git branch)
 	pkgver = 1.90.1.r3.ga6ec9a2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.freedesktop.org/uunicorn/fprintd
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -24,6 +24,8 @@ pkgbase = fprintd-clients-git
 	conflicts = fprintd
 	conflicts = fprintd-clients
 	source = fprintd-clients-git::git+https://gitlab.freedesktop.org/uunicorn/fprintd.git#branch=debian/clients-only
+	source = 0001-disable-systemd-reactivated.diff
 	sha256sums = SKIP
+	sha256sums = 05e537a783302f0b01984eee00368deb2bc846bfd16b8892a21aff79c9b7a6ab
 
 pkgname = fprintd-clients-git

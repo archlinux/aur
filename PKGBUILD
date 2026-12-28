@@ -3,7 +3,7 @@
 # Contributor: Matthew Murray <matt@mattmurr.xyz>
 pkgname=fprintd-clients-git
 pkgver=1.90.1.r3.ga6ec9a2
-pkgrel=1
+pkgrel=2
 pkgdesc='Fprintd without the daemon (debian/clients-only git branch)'
 arch=(x86_64)
 license=('GPL-2.0-or-later')
@@ -32,12 +32,22 @@ conflicts=(
 )
 provides=(fprintd-clients)
 url="https://gitlab.freedesktop.org/uunicorn/fprintd"
-source=("${pkgname}::git+${url}.git#branch=debian/clients-only")
-sha256sums=('SKIP')
+source=(
+  "${pkgname}::git+${url}.git#branch=debian/clients-only"
+  "0001-disable-systemd-reactivated.diff"
+)
+sha256sums=('SKIP'
+            '05e537a783302f0b01984eee00368deb2bc846bfd16b8892a21aff79c9b7a6ab')
 
 pkgver() {
 	cd "$pkgname"
 	git describe --long | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+  cd "$pkgname"
+  patch --forward --strip=1 --no-backup-if-mismatch \
+        --input="${srcdir}/0001-disable-systemd-reactivated.diff"
 }
 
 build() {
