@@ -1,8 +1,8 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=shuvarie-bin
-pkgver=0.7.0
-pkgrel=2
+pkgver=0.7.1
+pkgrel=1
 epoch=
 pkgdesc="sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183')"
 arch=("x86_64" "aarch64")
@@ -28,8 +28,8 @@ source_aarch64=(
     "shuvarie-aarch64-v${pkgver}.tar.gz::${_repourl}/releases/download/v${pkgver}/shuvarie-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 noextract=()
-sha256sums_x86_64=('92e7dd77f4a57e822caad6d2534a8a0f973c93e4997cb6326daa77dd29273638')
-sha256sums_aarch64=('d3a4a734fcda874383c1fd23fc6c793fff8db951f744c5604622e228be549a23')
+sha256sums_x86_64=('4c33297b5365914ee7bbc429b52f7d8dc6474b18c646c347ca78a28567d5afff')
+sha256sums_aarch64=('4ad9ec5aea583b8c7591cf0c044fc4d81f4e70b0c35a51403e3072e68c6c8ecf')
 validpgpkeys=()
 
 _dirname="shuvarie-$pkgver"
